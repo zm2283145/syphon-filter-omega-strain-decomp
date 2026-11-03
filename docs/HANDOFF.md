@@ -5,6 +5,67 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Further owned temporaries, native containers and SDK contracts (2026-11-03)
+
+- Fresh live Git/report baseline is b184609b, **14,300/14,351,96.62%,51
+  remaining**. No new completed C routine, tracked source/config/tool change
+  or redundant full build. All new proofs/candidates below remain private.
+- Actor's actual16B plane constructor80B/assignment16B/destructor68B ALL
+  independently MATCH, with exact retained-object sizes and clean ancillary
+  checks. Paired actual header/binding13 provenance supports an owned plane
+  temporary, real RETAIL floorPlaneF0 field and automatic cleanup. One caller
+  composition STILL12008B/796 plus SIZE; all333 call offsets/targets unchanged.
+  Three C shim names become proven native names; no header-offset transplant,
+  dangling temporary, new arithmetic or whole-source safety claim. Human
+  ACTOR_RESEARCH.md and actor_native_plane_temporary artifacts preserve details.
+- HandleDeath's real16B CrossFade float constructor140B is ska.hh/binding13;
+  copy40B has binding13 but NO function DIE/header owner. An ordinary implicit
+  copy fixture emits only a synthetic36B value wrapper, not native40B ctor;
+  it remains visible/unknown-address, not a successful gate. No no-inline
+  workaround or dependent caller trial. Conditional construction/lifetime and
+  original inline packet/header coverage still need actual source evidence.
+- Generator's real12B cLList/std::list/allocator-EBO and nontrivial iterator
+  VALUE/copy/end/insert graph was missing from the manual C bridge. Full native
+  provider group plus456B insert/16B filename data freshly MATCH before one
+  complete composition. Main1364B STILL23, native message dtor96B and full24B
+  table MATCH, ancillary clean. All33 direct+one indirect targets correct in
+  order; complete main text AND ordered resolved relocations IDENTICAL to
+  previous natural23. This concrete container graph is now represented; no
+  further iterator/matrix/ctor-argument/depth variants. Gameplay generator_native_list.
+- Natural implicit tRGBA assignment emits actual40B/MULTIDEF body MATCH in a
+  private pointer-member ODR witness, but that witness ALSO emits .init36B,
+  .ctor4B, .data12B and .bss12B: full witness is NOT clean/stageable, nothing
+  suppressed. One qualified Vision natural-assignment diagnostic under its
+  unchanged inferred aligned16 type remains632B/28, ancillary empty and NO
+  witness/helper emissions. Original implicit source/alignment not established
+  merely by this body match. Graphics ongoing/vision_fx retains full metadata.
+- Bounded raw alignment review fully consumes4342 Jan/4148 Oct selected class
+  and member records: no parser truncation or hidden custom alignment attr.
+  tRGBA and known vector/matrix controls contain only sibling/size/name.
+  All19 Jan/18 Oct distinct direct-color member layouts are16-aligned, strong
+  corroboration but not proof of global-type versus explicit member alignment.
+  No alignment compile grid or source-layout change follows that ambiguity.
+- Lens actual GetCompMat const/reference getter has paired xlib.hh/binding13
+  provenance, versus GLOBAL xlib.cc cache-update method. Complete40B getter
+  MATCH first, then one inline getter-operation composition on the existing
+  defined-shift/ordinary-conversion branch STILL5716B/1176 plus SIZE, ancillary
+  empty; exact finding set unchanged. Historical scalar-conversion asm and
+  signed-shift recipes stay rejected. Graphics ongoing/lensflares evidence.
+- Original graphdev.c's include chain reaches eekernel.h's void scePrintf;
+  reconstructed GS TU used int. Exact original SDK archive3-body/68B rodata
+  gate PASS precedes one contract correction: still884B/13, complete68B data
+  MATCH, both local helpers MATCH, identical main code hash. No signature,
+  expression, compiler-version or packing grid. parent_gs_contract_1103/NOTES.md.
+- First GCC29 input on /mnt/d failed with file-size/datatype/init_parse error;
+  byte-identical private WSL-filesystem staging fixed it with unchanged flags,
+  SHA manifests and synchronized results. This was NOT a stopped VM or a new
+  source failure; do not force VM lifecycle changes or count that invocation.
+- Bounded original SDK crypto-provenance search found zero exact-name hits for
+  five remaining crypto routines in83 archives/33,287,726 bytes across EE/lib
+  and GCC/ee/lib. No new original-source/handwriting proof or policy change.
+  Do not repeat this finite scan without a new artifact/name premise. Evidence:
+  parent_crypto_provenance_1103. Private prototypes/artifacts/user drafts intact.
+
 ## Native static allocator, header-new and collision composition rounds (2026-11-03)
 
 - Live source remains **14,300/14,351,96.62%,51 remaining** at b8ecd7b8.

@@ -5,6 +5,129 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Resolved Actor regions, literal MSL headers and compiler provenance (2026-11-03)
+
+- Fresh WSL build/report.json at live69eab995 remains **14,300/14,351,
+  96.62%,51 remaining** (96.616066 precise). No completed ordinary C function
+  or tracked source/config/tool integration. Root user drafts remain intact;
+  all compiler/header/prototype artifacts below stay private.
+- Actor's actual retail Ray ctor184B/dtor68B and canonical assignment128B ALL
+  MATCH before one real aligned112B Ray temporary/native cleanup composition.
+  Both prototypes have older leading-float/enum layouts and different ctor
+  sizes; their offsets were NOT transplanted into retail. Existing destination
+  initialization/C boundary remains explicit, no guessed default ctor. Caller
+  ties12008B/796 plus SIZE with all333 ordered targets/offsets unchanged.
+- Fresh retained-object Actor map resolves EVERY relocation, zero unknowns:
+  796 unique strict word differences plus SIZE,26 shifted call sites. Of the
+  same-position differences386 are stack addresses; call-anchored alignment
+  reduces apparent opcode/scheduling differences to17 pairs. Its matching
+  alignment is diagnostic, never a comparison mask or semantic proof.
+- Paired original29-instruction landing CFGs expose a real source difference:
+  staged uchar temporaries narrow truth with ANDI, while originals/retail use
+  MOVE. One ordinary short-circuit logical assignment preserves guards, FP
+  subtraction and NaN comparison behavior. Parent independently compares the
+  retained ELF objects: EXACTLY ONE text word changes,2CD4 ANDI->MOVE; all raw
+  relocations and every other word identical. Entire116B region now agrees
+  after the existing8B shift. Whole strict result stays796/SIZE, not a new
+  function. Preferred actor_logical_landing_assignment.c; next investigate
+  genuinely missing operations in anchored residuals before further trials.
+  Human ACTOR_RESEARCH.md/actor_cluster_map; parent_landing_review_1103.
+- Actual static quaternion GetIdentity VALUE factory32B independently MATCHes
+  under its existing canonical profile; both originals prove header/binding13
+  and VALUE return, but no named-result local or original ChildOff expression.
+  One natural factory value passed to the proven const-ref quatVec ctor is
+  legal semantically yet worsens caller796->797, still12008B/SIZE. It creates
+  an address materialization but also changes translation evaluation/stack
+  placement.333 ordered targets exact, ancillary empty, no new helper. Keep
+  logical796; do not retry return/materialization/depth/profile variants.
+- Bounded installed MSL inventory finds four roots but only TWO exact byte
+  families across vector/list/iterator/mslconfig/utility/memory:7103 and8100.
+  Paired original3.5/3.6 header CUs and numerous exact statement-line anchors
+  agree locally with newer8100. Selected cleanup/accessor bodies are normalized
+  identical across families; no family/DEBUG/flag grid is justified. This does
+  not establish full original-header byte identity or frontend version.
+- Previous AgentData trials projected selected template layers. A distinct
+  literal complete-vector primitive fixture preserves190 byte-identical
+  staged headers/SHA manifest. Actual MW help requires -I- before system roots
+  for angle includes. Actual vendor PS2 prefix enables builtin wchar_t and
+  explicitly erases GCC's pedantic __extension__ marker; isolating those two
+  documented compatibility prerequisites repairs genuine parse failures.
+  Same-installation MSL project XML corroborates its GCC-C/prefix chain.
+  Neither setup repair proves original-game wchar or optimization policy;
+  whole vendor prefix/other policies were not imported or headers edited.
+- Complete-header fixture now compiles: SIX existing native body statuses MATCH,
+  including nonPOD vector deleter128B and clear124B/128B padded span (projected
+  clear was140B), real timer ctor/dtor, achievement copy88B and requirement POD
+  copy. Independent outgoing-call audit validates the first FIVE; POD copy's
+  emitted initializer target was initially unmapped, so that status alone was
+  NOT a complete native gate. Its exact paired identity33B860 is now proved;
+  private mapping/target validation must precede dependent caller use. Remaining
+  ctor/destructor gates FAIL: array ctors60vs48, POD vector/imp188vs236
+  (240B padded comparison span),
+  requirement array104vs96 and achievement112vs96. Unknown compressed-pair,
+  initialization and exception bodies, unresolved allocation/throw calls and
+  unplaceable rodata remain visible. Whole fixture NOT ready, no AgentData
+  caller/count; next trace actual allocator/destructor operations, not flags.
+  Paired248B native requirement initializers independently prove max count
+  06000000 and fprintf/abort with exact vector-length-error string, source
+  vector803. Installed header803 is specifically the _MSL_NO_EXCEPTIONS error
+  branch; compiler exceptions remain unchanged. One private source-contract
+  correction is authorized from this proof, with unresolved allocation/extra
+  bodies retained; no optimization or exception-flag sweep is authorized.
+  That correction now compiles after the SAME vendor's mw_stdarg.h prefix
+  prerequisite, staged unchanged/SHA checked. The six local body statuses
+  remain, PODcopy's internal target now resolves to33B860, and unwanted throw/
+  exception bodies naturally disappear through the proved header branch.
+  Initially allocator.allocate is only a declaration. ONE actual allocation
+  body then represents bin0/unsigned count/allocator.hh line92/retail guard
+  depth operations: undefined list becomes empty, but init still160B versus
+  exact retail280B/288B padded (both prototypes248B). Allocator remains an
+  emitted unknown-address call; data placement still FAIL. No made-up alias.
+  Follow-up paired allocator.hh records prove actual UiPCv API (unused const
+  void* hint omitted by raw DWARF), with MULTIDEF header-owned60B ORIGINAL
+  instantiations. Current one-argument specialization is incomplete. Next
+  reconstruct actual header-owned two-argument operation from those bodies;
+  prototype60B calibration is NOT a retail gate or proof of original default
+  spelling. Keep retail depth delta and actual target/provider validation.
+  Gameplay agent_data/full_header_fixture; graphics msl_revision and
+  msl_wchar_prerequisite retain exact setup/primary proofs and failures.
+- Independent literal complete-list primitive fixture uses its OWN190-header
+  staging/manifest. Initial explicit-instantiation syntax fails with no body
+  verdict; documented syntax plus a natural ODR consumer repairs fixture setup.
+  Actual begin12B/end12B/cLListIterator ctor16B ALL MATCH and contain ZERO calls
+  or relocations, independently checked. Unknown68B witness/member-pointer
+  data remain visible; whole fixture FAIL. Fourth generic conversion ctor is
+  NOT emitted, hence not gated. No forced emission/Render caller; compare its
+  actual source/lifetime operation to current projection first. Graphics
+  ongoing/interface_model/full_list_header records complete evidence. Paired
+  generic-ctor raw parameter renders reference, but actual mangling says VALUE
+  and installed source1221 takes VALUE. This positively demonstrates lowered
+  nontrivial-value passing in DWARF, not an original source-reference contract.
+  Current projected operation already correctly uses VALUE/copy; no missing
+  lifetime operation or Render trial. Cross-check mangling/header when using
+  raw formals elsewhere; do not launch generic reference/value variants.
+- Parent found actual SDK EE GCC3.2-ee-040921 while locating C headers. ONE
+  unchanged ordinary KM getter with standard O2/G0 tests its distinct backend
+  against the already documented allocator mismatch. Direct /mnt/d specs
+  access hits known legacy EOVERFLOW; five exact components staged on WSL
+  ext4/SHA verified, then real compile succeeds12B but STILL two wrong words:
+  address register15 versus retail2. No compiler/profile/flag/source grid.
+  Package postdates prototypes; no original-frontend provenance claim.
+  parent_gcc32_sdk_1103 and parent_msl_inventory_1103 preserve evidence.
+- Correct historical compiler inference: existing PURE synthetic frontend3.0.0
+  objects linked by CW38 produce exactly the originals'2.4.1.01 .comment.
+  Thus that whole-ELF string is a LINKER stamp; it does NOT identify each
+  original frontend or prove mw304. README already states this correctly;
+  two older handoff assertions below are corrected. Product folder, frontend,
+  library-version and ELF-comment labels are distinct. No version sweep follows.
+  Graphics compiler_comment_provenance retains hashes/actual input-output chain.
+- Fire's empty8B vector default constructor is proved in BOTH prototypes.
+  Their bounds initialization writes XYZ only before XYZW VU operations, with
+  no W store, VF0 seed or initializing ctor call. Do not invent a default W
+  value or a blanket whole-source definedness claim; gameplay fire_native
+  w_lane_audit preserves exact scopes. Three private matching lanes continue;
+  no publication, redundant full build or user action is needed.
+
 ## Native conditional values and further primary-boundary review (2026-11-03)
 
 - Fresh live baseline009ee371 remains **14,300/14,351,96.62%,51 remaining**
@@ -2938,8 +3061,10 @@ This is the state as the last Claude session stopped (usage limit).
      often identical apart from a source change (GuiEquipmentPane_Cycle went from 84 to 6 diff
      lines that way).
 
-   The prototypes were built with MW 2.4.1 = our `mw304`, so a draft can be calibrated against the
-   prototype first.
+   A draft can be calibrated against prototype code where its frontend/context
+   is independently established. The whole-ELF `2.4.1.01` comment is a linker
+   stamp, not evidence that a particular unit used `mw304` (see the current
+   compiler-comment correction above).
 2. Closest open near misses (2–6 diff lines, all register allocation):
    - GuiObjectives_SetTab
    - func_00400F20: last function of the AgentPacking unit; stage the whole unit `0x400990`
@@ -3153,8 +3278,9 @@ approved):
 - **SCUS_973.97**, the online beta (January 2004). Closest to retail; prefer it.
 - **SCUS_972.64**, an October 2003 build.
 
-Both were built with "MW MIPS C Compiler (2.4.1.01)", the compiler our `mw304` kind already
-uses (retail game code mostly matches build 38). Each has a full symbol table with mangled C++
+Both carry the linker-written comment "MW MIPS C Compiler (2.4.1.01)"; this
+does not identify their per-unit frontends or establish `mw304` provenance.
+Retail game code mostly matches build 38. Each has a full symbol table with mangled C++
 names, relocations, and Metrowerks DWARF v1 debug info: compile units with original source paths
 (`C:\SFO\Code\SFOGame\Source\*.cc`, `Libs\SFOLobby\...`), struct/class layouts with member
 names, and every function's parameters and locals in declaration order. The game uses PS2 SDK 2.8.

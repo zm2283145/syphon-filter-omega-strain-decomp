@@ -481,7 +481,8 @@ def obj_form(it):
 def object_macro(name, vals):
     """`#define D (*(T*)&D)` (or `((T*)&D)` for an array) to use an object that is
     already declared with another type as the block's declaration says."""
-    vals = [v for v in vals if v != "extern"]
+    # A language-linkage specifier is not part of the object's cast type.
+    vals = [v for v in vals if v not in ("extern", '"C"')]
     if vals[-1:] != [";"] or vals.count(name) != 1 or "(" in vals or "=" in vals or "," in vals:
         return None
     k = vals.index(name)

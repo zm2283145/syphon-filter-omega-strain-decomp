@@ -5,6 +5,148 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Four complete original source files consolidated (2026-11-03)
+
+- The human explicitly requested more complete-file merges. Parent held all
+  matching compilers, inventoried the entire configured original source ranges
+  (not merely the interval between first/last C parts), and selected a small
+  batch of fully C-owned sections. Other modules remain split where data,
+  declarations or whole-unit code differences prevent a verified merge.
+- Eight parts now form FOUR complete files in the existing original layout:
+  SFOGame/Source/player_msg.c (nine source blocks), Insignia.c (eight),
+  Libs/SFOLib/Source/hog.c (13), and libinit.c (16). No header/template owner
+  reassignment, assembly reclassification or newly matched-function credit.
+- Fixed object_macro's real C-linkage parsing bug: extern "C" was incorrectly
+  included in generated object cast types, producing invalid ("C" char*)
+  casts. Three regressions cover scalar/array declarations and actual merged
+  synthesis; the two direct cases fail before the fix. C linkage remains in
+  declarations; only the cast-type token list excludes it.
+- Canonicalized two ignored FileIO returns in hog to int, matching actual
+  definitions. libinit now declares its two actual function addresses as
+  functions instead of char objects, preserves their existing pointer views
+  explicitly, and uses the actual void SFOPreparePowerOff return. No callback
+  arity or input behavior was invented. Whole-unit code AND data checks pass
+  for every merge before application; native MW38 choices remain unchanged.
+- Updated splat/data ownership and compiler selections, removed only the four
+  retired part files. Root user scratch/private prototypes/artifacts preserved.
+  Readiness/failed-module logs, source identities, backups and full validation
+  evidence remain private in parent_merge_readiness_1103.
+- Final full workflow reproduces retail SHA-256
+  9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6,
+  rebuilds EVERY objdiff report target, passes182 WSL tests and completes final
+  synchronization WSL_ROUND_OK. Windows:182 tests pass, six skips. The unchanged
+  human_46 health check separately reports ALL3 MATCH after normal WSL reopening.
+  Final sources include the token-identical three-line whitespace cleanup.
+- Coverage stays14,300/14,351,96.616066%,51 remaining. Report units decrease
+  5619->5615 (complete5571->5567), reflecting four retired parts, not lost
+  functions. Full logs/known-unit JSON/hash/report proof persist in private
+  final_verification, since idle WSL reopening clears /tmp logs. Compiler holds
+  released after final synchronization; save this verified batch locally only.
+- Matching continues independently: human PositionLeg1528B/23 and gameplay
+  Sphere1304B/12 retained-object semantic maps, with original histories read
+  before any new premise. No source/flag grids are authorized by these maps.
+  Graphics' bounded primary-manual diagnostic audit finds final-disassembly
+  and debug-info options, but no documented IR/register-allocation trace.
+  Optimizations3/4 are explicitly not debug-safe; optimized variable locations
+  are evidence, not complete per-PC lifetime proof. No diagnostic compile or
+  acceptance-profile change followed. compiler_diagnostics retains scope/limits.
+
+## Allocator source reconstruction and independent near-miss maps (2026-11-03)
+
+- Fresh Git819d22e8/report baseline remains **14,300/14,351,96.62%,51
+  remaining**. No new completed C routine or tracked source/config/tool change;
+  this checkpoint records private research. Nine root user drafts untouched.
+- Paired allocator.hh methods prove actual allocate(uint,const void*) API;
+  raw DWARF omits the unused hint. The method calls GLOBAL operator new with
+  n*sizeof(T),bin0,allocator.hh,line92, rather than the prior direct allocator
+  approximation. Canonical retail2098E0/60B plus16B filename data freshly MATCH
+  under its actual default-MW/O1 profile. Main_6's real new188B gate uses its
+  configured MW38: an initial wrong-profile diagnostic was discarded as setup,
+  not a source failure. Actual mem.icc source proof is graphics ongoing/
+  xlib_init/native_new_owner, not the older parent_xlib_init directory.
+- Supported class instantiation emits no method, so it is NOT a successful
+  gate. One ordinary PMF ODR witness then emits actual UiPCv method60B MATCH;
+  its sole call+24 resolves exactly to real new13D5C0. Whole witness FAILS:
+  init36B/ctor4B/BSS12B/PMF data12B/filename13B are ALL retained and inventoried.
+  No artifact suppression or original PMF/default-spelling claim follows.
+- ONE dependent complete-vector primitive composition, with no witness and
+  unchanged AgentData MW38 profile, restores the actual header-owned allocator
+  and proven inline global-new/guard graph. Requirement init improves160->248B,
+  26 word differences plus SIZE versus exact retail280B/288B padded; both
+  originals248B are distinct references. Entire24B error-string DATA MATCH,
+  undefined/literals empty, six earlier native body/target gates retained.
+  Unknown standalone allocator disappears naturally; compressed-pair/implicit
+  vector/imp outputs and ctor/dtor failures remain. No AgentData main trial.
+- Init fprintf+58/abort+60/lock+80/Allocate+AC all match retail targets/offsets.
+  Then candidate calls timer destructor12F530 at+BC, while retail expands
+  unlock/depth decrement inline. All allocation/cleanup operations ARE present;
+  remaining32B gap is this concrete cleanup boundary. Installed manual says
+  default smart inlining uses four passes, later passes restricted to small
+  functions. Same-depth ctor already expands, so a numeric-depth policy cannot
+  be inferred. No depth/heuristic/profile grid follows. Need original lexical/
+  declaration evidence, not another invented wrapper. Gameplay full_header_fixture
+  preserves complete source/objects/call graphs/manual excerpts and failures.
+- QuaternionVelocity's unchanged504B/17 object now has a fully resolved map:
+  15 GPR differences and two address-setup permutations, no unresolveds/data/
+  literals/calls. Prefix symbolic inspection accounts for every instruction
+  and all20 memory accesses/VU operands; remaining tail is byte-identical.
+  Both original496B prefixes exactly match retail throughD4, with genuine later
+  shortest-flag/version changes. No missing arithmetic/CFG operation emerged.
+  One consistent ACTIVE copy-constraint clarification (=r->=&r,+r->+&r) makes
+  early overwrite/late destination intent explicit; ALL retained ELF sections
+  remain byte-identical/17. Unused SetP3 caveat remains; no blanket safety claim.
+  Human velocity_cluster_map and quaternion_velocity_copy_contract_safe.
+- Camera's analogous scale scratch clarification +r->+&r retains2136B/same13
+  strict offsets and clean ancillary checks; no retained-object byte-identity
+  claim because its verifier removed the object. Primary PS2 manual distinguishes
+  named brace-asm automatic analysis from string-asm explicit GCC operands,
+  but does NOT establish '&' enforcement/ignored strings. These are precautionary
+  contract clarifications, not proof an old MW binary actually miscompiled.
+  Graphics constraint_safety/VENDOR_SEMANTICS.md preserves that qualification.
+- New retail Camera owner proof closes prior B0 storage uncertainty: ctor
+  17FAE4 calls real172B initializer17F8B0 on collision owner+90, creating byte1
+  and full zero vectorsA0/B0 in a48B transition subtree. SetCollection20DEE0
+  already updates B0 towardA0; Sweep consumes it. NextFrame/constructor also
+  confirm the collision owner at camera+70 and its result70/hit60 fields.
+  No extra Sweep operation or original class
+  name is inferred from the older Jan90B/Oct80B owners. No owner-only compile.
+- Independent paired ManRender and Subtitle lowered-ABI audits find current
+  aggregate contracts already correct. No NxM fourth row/body is recovered;
+  old ManRender2 stays unsafe. Subtitle still needs actual original prologue
+  expression/helper identity; no reference/value/row/order/flags probe follows.
+  Graphics lowered_abi_review and camera_reference_review/retail_owner record
+  exact native signatures, initialized storage and remaining evidence needs.
+- PlayerInput's retained repaired17792B/439 map accounts for417 stack-layout
+  effects plus22 already-closed scheduling words. ALL362 conditional branch
+  words,306 direct call offsets/targets and9 indirect call instructions agree.
+  Zero-speed stack load versus MTC1 supplies the same proved+0; paired originals
+  agree on that branch structure. No new arithmetic/byte-boolean operation gap
+  or source trial. Gameplay player_input/cfg_audit_1103 preserves full proof.
+- Parent tests ONE unchanged RemoteDisconnect source on newly found SDK GCC3.2
+  for its specific known synthetic-USE reorg obstacle, not a compiler grid.
+  Fresh2.96 reproduces580B/four strict words; same standard flags/source on3.2
+  yield576B/136 differences plus size, clean ancillary. No original frontend
+  provenance claim, profile addition or follow-up flag search. Exact source/
+  compiler hashes and objects: parent_gcc32_network_1103. This backend is closed
+  for this premise; old argument/label/return/liveness grids remain closed.
+- HandleDeath natural7240B/17 retained map resolves all relocations, including
+  48B local jump data. Eight words are PG/address scheduling and nine are
+  role-consistent CFD/event object slots. All arithmetic/conditional branches
+  and101 ordered targets agree; only PG call moves1410->1408. Owned ranges
+  stay disjoint and paired cleanup topology agrees. No absent operation or
+  source trial. Human death_cluster_map retains complete evidence.
+- Jump's unchanged natural4608B/36 capture preserves both native96B/112B dtor
+  gates. All68 conditional branches,80 direct call offsets/targets,two indirect
+  calls and unconditional branches agree. All36 differences are in case21
+  message-copy/Queue window6DC..76C. January's corresponding160B block matches
+  every nonrelocation word; October adds only three frame displacements.
+  Both original blocks cover one source line. No missed boolean/copy operation
+  emerged; no source retry. Gameplay jump_cfg_audit_1103 preserves full proof.
+- The human then requested more complete-file consolidation. All matching
+  compilers were held before parent integration/build; root user drafts and
+  private research remain intact. The separate verified merge checkpoint
+  records the separately authorized source/tool changes and final state.
+
 ## Resolved Actor regions, literal MSL headers and compiler provenance (2026-11-03)
 
 - Fresh WSL build/report.json at live69eab995 remains **14,300/14,351,

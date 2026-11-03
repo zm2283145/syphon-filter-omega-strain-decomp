@@ -42,6 +42,16 @@ class CallMacroTests(unittest.TestCase):
         self.assertEqual(a, b)
 
 
+class ObjectMacroTests(unittest.TestCase):
+    def test_c_linkage_is_not_part_of_array_cast_type(self):
+        vals = [value for _, value in mu.sig('extern "C" char D[];')]
+        self.assertEqual(mu.object_macro("D", vals), "#define D ((char*)&D)")
+
+    def test_c_linkage_is_not_part_of_scalar_cast_type(self):
+        vals = [value for _, value in mu.sig('extern "C" unsigned int D;')]
+        self.assertEqual(mu.object_macro("D", vals), "#define D (*(unsigned int*)&D)")
+
+
 @unittest.skipUnless(shutil.which("cpp"), "needs a C preprocessor")
 class PinnedPrototypeTests(unittest.TestCase):
     MACRO = "#define DTOR(n, base) void* base(void* self, short d); void* n(void* s, short d) { return base(s, 0); }\n"
@@ -89,6 +99,15 @@ class PinnedPrototypeTests(unittest.TestCase):
         b = chunk("func_00100010", "int f();\nvoid k(void) { f(2, 0); }\n")
         text = self.synth([a, b])
         self.assertIn("#if 0 /* merge_units */\nint f();\n#endif /* merge_units */\n", text)
+
+    def test_c_linkage_object_conflict_generates_valid_cast(self):
+        a = chunk("func_00100000", '#pragma cplusplus on\nextern "C" char D;\n'
+                  'extern "C" char* g(void) { return &D; }\n', True)
+        b = chunk("func_00100010", '#pragma cplusplus on\nextern "C" char D[];\n'
+                  'extern "C" char* k(void) { return D; }\n', True)
+        text = self.synth([a, b])
+        self.assertIn("#define D ((char*)&D)", text)
+        self.assertNotIn('(("C" char', text)
 
 
 if __name__ == "__main__":

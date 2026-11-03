@@ -131,7 +131,8 @@ How each block is put together:
   early block's calls still give the retail code.
 - **Conflicting object declarations** (`extern char D_X;` against
   `char D_X[]`): the same approach with `#define D_X (*(T*)&D_X)` or
-  `((T*)&D_X)`.
+  `((T*)&D_X)`. An `extern "C"` linkage specifier stays in declarations but
+  is excluded from the generated cast type.
 - **Pinned prototypes** (`hidden_protos`). The merged text is run through the
   host C preprocessor (`cpp`, once without and once with `__cplusplus`), so
   the tool also sees prototypes that a macro declares

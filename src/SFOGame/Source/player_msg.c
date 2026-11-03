@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/player_msg: 8 files, 0020FEB0-00210170
+ * SFOGame/Source/player_msg: 9 files, 0020FEB0-002103A0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -55,10 +55,12 @@ extern char D_004DAE50[];
 #endif /* merge_units */
 #define D_004DAE50 ((char*)&D_004DAE50) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char D_004DCF10[];
 #endif /* merge_units */
 #define D_004DCF10 ((char*)&D_004DCF10) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(M_20FFD0* m, void* type);
@@ -66,12 +68,14 @@ extern void cMessage_ctor_cMessageNameR(M_20FFD0* m, void* type);
 void* cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 extern void SfxAtmosphericParticleEffect_eAtmosphericEffect(int b);
 #if 0 /* merge_units */
 extern void cMessage_dtor(M_20FFD0* m, int flags);
 #endif /* merge_units */
 void cMessage_dtor(void*, int); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
+
 
 void cAtmosphericEffectMsg_NetReceive(void) {
     M_20FFD0 m;
@@ -113,15 +117,18 @@ extern void* D_004DAE50;
 #endif /* merge_units */
 #define D_004DAE50 (*(void **)&D_004DAE50) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void* D_004DCF10;
 #endif /* merge_units */
 #define D_004DCF10 (*(void **)&D_004DCF10) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern ByteEvent* cMessage_ctor_cMessageNameR(ByteEvent*, char*);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) ((ByteEvent *)cMessage_ctor_cMessageNameR((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 /* Base vtable D_004DCF10 is set first, then the derived one. */
@@ -154,10 +161,12 @@ extern char D_004DCF10[];
 #define D_004DCF10 ((char*)&D_004DCF10) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(M_002101D0* m, void* type);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 extern void QueueMessage_cMessageR_cSystemP_int(M_002101D0* m, void* target, int flags);
@@ -165,6 +174,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(M_002101D0* m, void* target, int
 extern void cMessage_dtor(M_002101D0* m, int flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
+
 
 void cMaxActiveNpcCountMsg_NetReceive(void* target) {
     M_002101D0 m;
@@ -201,3 +211,27 @@ int cMaxActiveNpcCountMsg_GetMsgId(void) {
 static inline void merge_flush_func_00210390(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00210390 */
+
+/* merge_units: begin GameGOBJ_2103A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#if 0 /* merge_units */
+extern "C" char D_004DAE70[];
+#endif /* merge_units */
+#define D_004DAE70 ((char*)&D_004DAE70) /* merge_units */
+
+
+struct Msg_002103A0 : ClonedMessageBase {
+    int a24;
+};
+
+#undef CLONE_BODY /* merge_units */
+#define CLONE_BODY(p, s) p->vtable = D_004DCF10; p->vtable = D_004DAE70; p->a24 = s->a24;
+
+extern "C" { char D_004A41B8[] = "player_msg.hh"; }
+DEFINE_MESSAGE_CLONE(cMaxActiveNpcCountMsg_Clone, Msg_002103A0, 40, D_004A41B8, 59, CLONE_BODY)
+#undef D_004DAE70 /* merge_units */
+static inline void merge_flush_GameGOBJ_2103A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GameGOBJ_2103A0 */

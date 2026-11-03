@@ -12,6 +12,11 @@ See [the current handoff](docs/HANDOFF.md) for active matching work, validation
 and known blockers, and [the saved report](progress/report.json) for exact
 totals. The entries below are historical, with their original dates and counts.
 
+Four more completed original sections now compile as single files:
+`player_msg.c`, `Insignia.c`, `hog.c`, and `libinit.c`. Eight part files became
+four complete files in their existing prototype-derived directories. This is
+source consolidation; it adds no matched functions.
+
 ## Decisions needed (owner)
 
 1. **Exact compiler build.** The game code is Metrowerks CodeWarrior PS2.

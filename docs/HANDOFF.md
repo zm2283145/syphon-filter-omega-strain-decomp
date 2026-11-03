@@ -5,6 +5,59 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Native conditional values and further primary-boundary review (2026-11-03)
+
+- Fresh live baseline009ee371 remains **14,300/14,351,96.62%,51 remaining**
+  (96.616066 precise). No new completed C routine/source integration/full build.
+  Only handoff documentation is tracked; all proofs/drafts stay private.
+- Actor ChildOff now owns actual aligned32B cQuatVec, with actual quaternion
+  identity locals. Paired quatVec.hh/binding13 constructor28B MATCHes under
+  existing canonical peephole-off profile; canonical consumer248B MATCHes and
+  synchronously copies the input, never stores its pointer. One caller ties
+  12008B/796 plus SIZE; all333 targets AND offsets unchanged. Consumer's native
+  identity remains unknown/canonical, and existing translation ABI view remains
+  explicit. Human actor_native_child_quatvec_owner artifacts/ACTOR_RESEARCH.md.
+- HandleDeath native CrossFade copy40B CAN be reconstructed as an ordinary C++
+  member-initializer constructor from known native identity/four-float layout,
+  without claiming original implicit/source-header spelling. That body AND
+  native float140B independently MATCH, exact retained sizes/clean ancillary.
+  Earlier implicit36B wrapper is still not a native constructor gate. Body
+  reconstruction and original inline/header-policy proof are separate questions.
+- ONE naturally scoped conditional CrossFade value owns its result through
+  AddRequest. First version's V4 reinterpret field caused MW illegal-data-size
+  error/no result. Both original RequestStream layouts prove actual CFD@8;
+  restoring that real field and named stores makes the SAME conditional compile.
+  Exact7240B/17 findings versus prior8;48B jump data MATCH, ancillary empty.
+  All101 ordered targets exact, native float/copy calls at exact retail offsets;
+  existing PG ctor remains+1408 versus+1410. No extra copies/emissions, no
+  branch-local borrow or new reinterpret field read. Old C-shim boundary caveat
+  remains; no whole-source safety/count claim or constructor/condition grid.
+  Human death_crossfade_native_members_proof/death_native_crossfade_conditional.
+- Full alignment-format review completes68463 Jan/64026 Oct aggregate headers:
+  only sibling/byte_size/name, no parser truncation/custom alignment attribute.
+  Independent4342/4148 class/member control records fully consumed too; no
+  custom member alignment attrs. Scope is actual aggregate/member records,
+  not every compiler/ELF format. Color-member layout corroboration still does
+  not establish global-type versus member alignment; no alignment trial.
+- Graphics VP getter bodies and InterfaceModel inner iterator operation already
+  match current semantic operations. Mutable-reference spelling is unused here;
+  no name-only/qualification-only probe or invented GetFOV identity. Existing
+  scalar-conversion/packing/inline-depth families remain closed.
+- AgentData static initializer independently anchors rating owner532AD0 and
+  its size word532AD4. January achievement arrays5/80B versus October3/48B;
+  rating array16B both, no const/volatile. Outer cArray Size returns int in
+  BOTH, and retail uses signed comparisons33691C/336944. Thus an unsigned-size
+  probe would be wrong despite unsigned vector storage; no caller compile.
+  Original implicit vector/imp destruction graph remains unresolved. Gameplay
+  ongoing/agent_data/NOTES.md preserves exact owner and return/branch evidence.
+- Parent rejected repeat Mem timer-class renaming: actual guard operations and
+  calls already inline, no new active source difference. KM/Nelly/CalcCost
+  histories already close generic data/TU/return/filename/register/compiler
+  probes; original ELFs lack STT_FILE boundaries, GuiMapScreen carryover is not
+  real getter ownership. GCC /mnt/d staging limitation was already R167-known.
+  Private parent_history_review_1103 records selected history/remaining needs.
+  No source/policy reclassification, new aliases, publication or user action.
+
 ## Further owned temporaries, native containers and SDK contracts (2026-11-03)
 
 - Fresh live Git/report baseline is b184609b, **14,300/14,351,96.62%,51

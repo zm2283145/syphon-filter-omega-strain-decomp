@@ -1,5 +1,17 @@
 # Matching decomp — progress log
 
+## Latest verified snapshot (2026-11-03)
+
+The current report records **14,300/14,351 functions, 96.62% matched code,
+and 51 functions remaining**. Documented original handwritten assembly counts
+under the existing source policy; unfinished C/C++ candidates do not count.
+The complete executable, including remaining assembly, reproduces retail
+SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+
+See [the current handoff](docs/HANDOFF.md) for active matching work, validation
+and known blockers, and [the saved report](progress/report.json) for exact
+totals. The entries below are historical, with their original dates and counts.
+
 ## Decisions needed (owner)
 
 1. **Exact compiler build.** The game code is Metrowerks CodeWarrior PS2.

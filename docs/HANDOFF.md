@@ -5,6 +5,73 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Native static allocator, header-new and collision composition rounds (2026-11-03)
+
+- Live source remains **14,300/14,351,96.62%,51 remaining** at b8ecd7b8.
+  The preceding42 commits were pushed per the human's current-sync request;
+  subsequent research is local. No new ordinary C acceptance in these rounds.
+- Mem Init_void's fresh1492B baseline has20 comparator findings but17 distinct
+  fully resolved word offsets; do not compare old24 lab lines as an improvement.
+  Actual union/header/bin types, true Allocate/Deallocate native calls and
+  original void* memFull locals preserve identical code. Both actual setters
+  MATCH first. No current undefined-symbol blocker with eight-digit D_ names.
+- Both raw prototypes prove separate cMemMan static mInitFlag uchar,
+  mDefaultBin int and mMemBin[4], rather than the old synthetic24B object.
+  Restored native static Allocate independently MATCH204B before composing
+  BOTH Init callers: unchanged1492B/20 and628B/four findings, ancillary empty.
+  This is actual global object ownership, not another wrapper/class spelling.
+- Correct old linker-anchor interpretation: original January _end553A80 and
+  October _end534280 equal their heap-section starts; both Init functions use
+  _end+2000 and _end+4000. Retail unnamed heap starts598980, supporting that
+  _end correspondence, not59A980. One same-anchor expression control ties20.
+  Four void sources have identical fully relocated1492B hashes/17 actual word
+  offsets,17 direct calls at exact retail offsets/targets; int caller6 calls
+  likewise exact. Evidence and closed trials: parent_mem_void_1103/NOTES.md.
+- XLib's original global operator new(size,bin,constfile,line) source is mem.icc;
+  timer members are mem.hh, binding13 in BOTH prototypes. Initial external
+  timer definitions outline calls and fail116B versus188B; no caller followed.
+  Restoring only actual header-inline property then MATCHes native new188B
+  AND emitted timer destructor, ancillary empty. One gated ordinary-C XLib
+  composition still3456B versus3816B,511 findings including SIZE; destructor
+  MATCH, ancillary empty. Existing frame/conversion caveats remain explicit.
+  Exact source/ownership/gates: graphics ongoing/xlib_init/native_new_owner.
+- Ledge's actual nested cArray/MSL iterator has mutable Face* storage even in
+  ConstIterator. Native const data()8B MATCH first; one real value-construction
+  graph composition gives215 versus213 differences at exact3716B,32 ordered
+  targets correct, ancillary empty. Keep both checkpoints, no iterator grid.
+- Sphere's later12 branch had lost seven previously proven Box/vector APIs
+  while gaining newer FaceLocator/movement/property owners. All32 canonical
+  provider functions freshly MATCH under their actual configured profiles,
+  then the complete combined graph STILL1304B/12,27 ordered targets correct,
+  ancillary empty. Not another value/ref/copy grid or new function count.
+  Gameplay ongoing/{ledge/native_iterator_graph,sphere_native/combined_actual_dependencies}.
+- Actor now has its real128B point-mass aggregate at RETAIL2E0, replacing
+  disconnected active mass/position/previous/velocity/force views. All54 Jan
+  and48 Oct layout copies agree; five canonical helpers MATCH before caller.
+  One ownership repair preserves12008B/796 plus SIZE and all333 ordered call
+  targets; full call-offset list unchanged. Extra source/API caveats remain.
+- Actor's identified unary quaternion VALUE operator initially failed: retained
+  ELF size48B, not44B despite absence of a SIZE diagnostic against aligned48B
+  span. Carrying existing canonical opt_common_subs-off profile alone still
+  fails. Both raw prototypes instead prove copy/assignment are binding13 in
+  actual quaternion.icc. Restoring ONLY that header-inline property removes
+  a real copy-ctor call; native unary44B now MATCHes, ancillary empty. One
+  genuine native VALUE-call composition on PM128 STILL796 plus SIZE/12008B,
+  all333 call offsets/targets unchanged. Previous failures and positive gate
+  objects retained; no POD/return/copy/flag grid or whole-source legality claim.
+  Human ACTOR_RESEARCH.md and actor_native_unary_value_owner artifacts.
+- Monster char[16]-to-u128 C lvalue reads have no established general alias
+  permission. Canonical memcpy under its actual gcc29 profile MATCHes; one
+  representation-copy control worsens164 and FAILS data. Accepted sibling
+  LQ/SQ byte-copy idiom also independently MATCHes native copy ctor16B before
+  one bounded repair:824B versus728B,192 including SIZE, DATAFAIL. Both remain
+  private. No claim original source used memcpy/asm, no further copy/mask grid.
+- Updated PROGRESS.md's leading snapshot to current verified totals; its old
+  dated entries remain historical. Only documentation is tracked this round;
+  all canonical gates are already owned routines, not new C matches. Original
+  inline Init/source-boundary evidence remains needed before reopening closed
+  store/liveness/context families. No full build or publication was needed.
+
 ## Further native-call composition and scalar-contract reviews (2026-11-03)
 
 - Fresh WSL report remains **14,300/14,351,96.62%,51 remaining** following

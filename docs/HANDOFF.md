@@ -5,6 +5,86 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Resolved near misses and one smaller Aim discrepancy (2026-11-03)
+
+- Fresh source baseline ac728baf and WSL report remain **14,300/14,351,
+  96.616066% code, 51 remaining**. No newly completed routine, source/config
+  change or additional full build in this research checkpoint. The four-file
+  consolidation below is already fully verified. Root user drafts preserved.
+- AimNext's native-Lerp capture is 3336B versus retail3120B. Both original
+  3120B bodies differ from retail ONLY46 relocation words; all213 VU and47
+  FPU arithmetic/compare operations in the candidate agree in order. Three
+  extra sign-extension pairs follow LB bone indices, not Dot result extraction;
+  do not reopen closed Dot/copy/char/profile grids on that mistaken premise.
+- One concrete operation discrepancy DID justify a source trial: FMinR's
+  float result initializer emitted an extra MTC1 zero at54 immediately before
+  MIN.S completely overwrote it. Both originals have the same MIN.S at54 with
+  no zero, and their actual MIN<float> bodies agree with canonical Math_MinF.
+  Fresh configured playerControls_13 provider gate: ALL28 functions and16B
+  data MATCH. Removing ONLY this unused initializer improves820->807 strict
+  words, same3336B/SIZE; all43 targets and their old/new offsets unchanged,
+  no undefined/data/literals/unresolveds. This is a near miss, NOT a match.
+- Preferred private source is resume_net_1102/ongoing/
+  aimcomponent_fminr_unused_seed_removed.c, raw SHA-256
+  b7369a6ea5507a8cf21abd75985bd9e89dd4b3aba04979d2ad60c817b47f7883.
+  Parent independently confirms the sole source edit,51 changed prefix words,
+  identical text relocations and ENTIRE tail from120 onward byte-identical.
+  Parent evidence: parent_aim_fminr_review_1103/review_objects.py +evidence.json;
+  agent provider/caller objects, manifests and aim_fminr_cluster_map retained.
+  Named-brace MIN fully writes the result; no uninitialized read introduced.
+  Other seeds/helpers/flags unchanged; no blanket whole-source safety claim.
+- PositionLeg1528B/23: both originals differ from retail only11 relocation
+  words. Current8 calls AND offsets,18 control words and94 fixed VU words
+  exact;23 remaining are address/GPR/scheduling roles. Sphere1304B/12: every
+  difference is an ADDIU stack displacement mapping five real expression
+  scratch roles;13 branches and27 calls AND offsets exact. Raw helper returns
+  are already unqualified VALUE; original debug gives no missing lexical order.
+  Neither map supplies a new copy/return/declaration/depth premise.
+- Tracking1936B/8: all20 conditional words and27 calls AND offsets exact;
+  only the weighted-position copy/address register cluster differs. Machine
+  5572B/10: all87 conditional words,144 direct calls AND offsets and14 JALR
+  words exact. Six differences swap rectangle setup registers; four swap
+  frontend/message registers. Natural destructors and24B jump table MATCH.
+  No omitted scalar/math/cleanup operation found. Private gameplay maps:
+  sphere_cfg_audit_1103, tracking_cfg_audit_1103, machine_cfg_audit_1103.
+- SDK DispEnv884B/13: ten instruction permutations schedule calibration loads
+  against height arithmetic; three are the same64-bit OR union with different
+  association/dead temporary roles. All control words/targets exact; complete
+  three-body/68B data gate retained. No packing/OR/source-order/profile grid.
+  XLib Init paired lexical traversal exposes no missing32B named local or
+  aggregate-return call. Its46 retail JALs/17 targets include no outlined
+  VALUE return; unexplained frame space is not proof of color/vector temps.
+  Graphics gs_dispenv/operand_map and xlib_init/aggregate_lifetime_review.
+- ONE vendor -dis run on the EXISTING Velocity object decodes all126 words
+  identically to retained disassembly, without recompilation or object change.
+  It exposes no IR/lifetimes/register-allocation rationale. Compiler diagnostics
+  remain observational; no undocumented code-generation profile follows.
+- Parent bounded crypto review confirms md5Encode is an eight-byte LD/byte
+  store loop, not generic four-byte MD5 Encode; longReverse/SHAtoByte use real
+  packed MMI permutation. Mixed-island ownership remains unproven. No scalar
+  asm transcription, handwriting promotion, compiler download or C credit.
+  parent_crypto_semantics_1103 records extents, evidence and limits privately.
+- Fresh crypto direct-call review resolves seven real calls: md5Encode lengths
+  8/16; longReverse lengths64/56 plus a REAL third order argument (unused in
+  island body). SHAtoByte caller clamps above20 but has no lower-bound/multiple
+  check; final eight-byte load includes four state bytes and context+54 order.
+  Do not invent a20-byte u64 overlay, entry guard or narrower load contract.
+  Actual alias-safe original source ownership remains unknown; no C trial.
+- Subsequent independent operations reviews: CalculateResultPose1216B/127 is
+  entirely GPR allocation, with two exact calls/offsets and no extra initializer;
+  original-to-retail field changes are already represented. InterfaceModel's
+  matrices/colors/list objects perform required initialization; no FMinR-like
+  unused result seed. GCD604B/20 and CheckBullet BOTH have their output zeros
+  in retail AND original inline callers, despite standalone primitives omitting
+  them. CheckBullet's retail-added y-radius subtraction is already present.
+  Preserve these distinct caller facts; do not generalize the Aim seed fix.
+  Private result_cluster_map, interface_model/output_operation_audit,
+  gcd_operation_audit_1103 and check_bullets_native/output_seed_audit_1103.
+- Next experiments require a concrete new source-operation/header ownership
+  premise, especially actual inline GetRot/packet-install/weighted-sum graphs
+  or AgentData cleanup lexical context. Read COMPLETE selected histories;
+  no duplicate unchanged captures or closed parameter/copy/profile grids.
+
 ## Four complete original source files consolidated (2026-11-03)
 
 - The human explicitly requested more complete-file merges. Parent held all

@@ -5,6 +5,50 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Exact ResultPose enum owner and bounded header evidence (2026-11-03)
+
+- Live60e01b5b and fresh WSL report: **14,300/14,351,96.616066%,51
+  remaining**,5615 units. No newly matched routine or tracked source/config
+  change. Existing verified retail build/hash remains the ac728baf batch.
+- A targeted neighboring-humanIk review covers45 January/43 October function
+  records and NextFrame/Intermediate/Base/six ReorderList boundaries. Same
+  rendered enum name does NOT mean same owner: ResultPose's nested enum has
+  five values; IntermediatePose's different nested enum has seven. Both raw
+  enum records AND native ReorderList mangles independently establish this.
+  Do not transplant Intermediate's getter graph as a shared Result witness.
+- ONE genuinely untried nominal owner correction restores actual
+  nHumanIk::cBoneIk::cResultPose::eAnimSource and ANIM_SOURCE names/values in
+  the preferred ResultPose source. Its scope shell is NEVER instantiated;
+  no guessed enclosing layout/padding or new alias. Fresh native sign88B and
+  Lerp96B gates BOTH MATCH before caller:1216B/same127, two exact call targets
+  AND offsets, ancillary empty. Parent independently verifies every ELF
+  section's payload/type/flags/size identical and raw source/object hashes.
+  Prefer result_pose_exact_source_enum_owner.c; evidence result_exact_source_
+  enum_owner* and parent_result_enum_review_1103. No width/order/return grid.
+- Ledge neighboring original initializer is96B/24 instructions in all three
+  builds, differing only by the original named-local stack base. Both flags
+  and bitsets are cleared, then the face-list reference is rooted. Actual
+  result is8B, outer validator20B; no list/plane/weak/Ray result member.
+  Accepted humanCollision_2 already has every effect; Validate receives an
+  existing result. No invented default/member graph was compiled. Ray's
+  generated default adapter remains a separate recorded source-boundary gap.
+  Gameplay ledge/result_owner_audit_1103 retains paired raw witnesses.
+- Timer raw audit:221 January/216 October class duplicates omit ALL method
+  children. Emitted ctor/dtor are direct mem.hh header-CU children with one
+  consecutive source line each, no inline/declaration/specification relation.
+  This does not distinguish in-class bodies from out-of-class inline bodies;
+  do not infer that distinction from header-CU ancestry or undocumented tags.
+  Actual guard cleanup boundary remains correct. No rearrangement/profile
+  experiment; graphics requirement_cleanup_review preserves exact limits.
+- Parent inspected a distinct retained metadata lead: each original .mwcats
+  is248B/31 records, ALL mapping exact early C++ runtime addresses AND sizes.
+  No game/IK/graphics matching target entry or per-function optimizer setting
+  emerges. Observed tag2 is not interpreted as an undocumented compiler flag.
+  No frontend/profile trial. parent_compiler_attributes_1103 holds reproducible
+  symbol/extent checks privately. Closed .comment linker-stamp result unchanged.
+- Nine root drafts and private artifacts preserved. Documentation-only
+  checkpoint; no duplicate full build, source credit or push.
+
 ## Resolved near misses and one smaller Aim discrepancy (2026-11-03)
 
 - Fresh source baseline ac728baf and WSL report remain **14,300/14,351,

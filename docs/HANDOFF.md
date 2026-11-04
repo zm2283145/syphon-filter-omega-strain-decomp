@@ -5,6 +5,80 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Aim native value graph removes surplus class assignments (2026-11-03)
+
+- Fresh source/report remain **14,300/14,351,96.616066%,51 remaining**.
+  Live documentation HEAD20e9dd99; last fully verified source ac728baf.
+  NO new completed match or production source/config change in this round.
+- Concrete new source gap: after replacing POD math with real quaternion
+  special members, old VALUE wrappers and default-then-assignment scaffolding
+  retain extra actual class copies. Paired original/retail instruction windows
+  prove each surplus separately; this is not permission to remove arbitrary
+  copies or rerun return/operand/declaration/inline-depth grids.
+- GetRotated(delta) native72B MATCH first. Initial Rotate graph with named t
+  FAILS108B versus92: an extra native assignment, unlike old POD canonical
+  human_90 source. Direct real reference-return composition
+  `return *this = GetRotated(delta);` then MATCHes92B, clean. Operand order is
+  delta*this; result owns initialized storage until assignment completes.
+- ONE first native Rotate site improves preferred807/3336B->700/3320B.
+  Propagating ONLY the two other proven active assign-back sites gives
+  684/3288B. Each removes one specific third post-VU copy, matching original
+  two-copy graphs; return-only products initially unchanged. Historical
+  AimHead GetRotated failure is a DIFFERENT caller, not this reconstruction.
+- Fresh native Lerp96B gate precedes direct class-member assignments: first
+  680/3272B, second680/3256B. Both original three-copy surplus sites now have
+  exactly two copies. Fresh native product72B gate precedes analogous direct
+  q20/q40 assignments:675/3240B then672/3224B. The next-q2 input copy is a
+  separate real operation, explicitly excluded from the q20 surplus count.
+- UpperBodyLook_TargetQuat's configured humanIk_15 ALL3 functions MATCH first.
+  Paired call line109 has hidden result DIRECTLY in named targetRotation_
+  WorldSpace; old d assignment copied through another slot. ONE owned native
+  VALUE initialization at first definition removes that extra copy:
+  668 strict differences plus SIZE,3208B versus retail3120B. d remains
+  alive for all later uses; no parameter/operand/profile change.
+- Paired named-local/first-use lines then justify individual natural native
+  product VALUE initializations: e3192B/662, g3176B/649, e2 3160B/642,
+  g2 3144B/631. Each removes precisely its observed second post-product copy;
+  conditional lifetimes/operand orientation remain valid. Final independent
+  first-conjugate copy audit finds one more real surplus; existing48B native
+  GetConjugate gate precedes direct owned c initialization at paired line106.
+  Final **3128B/521 strict differences plus SIZE versus retail3120B**.
+- Preferred current source: resume_net_1102/ongoing/
+  aimcomponent_native_inverse_value_initialized.c, raw SHA-256
+  a27bd4e9fd60a42b6b8eef559b626dbb9a104cdf13f7dc8da1eea0fde8cca0fb.
+  Every checkpoint preserves all43 ordered call targets,213 fixed VU words
+  and47 FPU arithmetic/compare words; undefined/data/literals empty and no
+  unresolved relocations. Parent independently verifies retained source/object
+  hashes and these complete streams through parent_aim_rotate_review_1103/
+  review_candidate.py. Objects/full operation maps/manifests remain private.
+  Early Rotate raw counts include one extra trailing NOP; it was NOT hidden.
+- Separate native GetConjugate48 gate MATCHes with current native special
+  members; its first-site807/3336B branch ties, changing only four stack-role
+  words. API-only substitution differs from the later independently diagnosed
+  surplus assignment corrected by the final owned initialization; keep both.
+- Final521 freeze has ZERO unresolved relocations. LQ29 and SQ29 counts equal
+  retail, and product/Lerp/conjugate/external-result role counts agree. Exact
+  remaining mnemonic delta:+3 DSLL32,+3 DSRA32,-3 ADDIU,-1 DADDU, NET two words
+  (eight bytes). This is NOT only two words left to match:521 strict findings
+  still include shifted operations, GPR/stack roles and addresses. Mnemonic
+  totals are not full semantic/source-safety proof. Partial ABI/type-punning
+  views and exact header context remain caveats. aim_inverse_init_cluster_map/
+  FROZEN_521.json and full resolved map preserve proof/limits; older631 and ALL
+  individual checkpoints retained. Family frozen; no old char/index/peephole/
+  operand/helper grid reopened. Current fixed-array operator[] is already active.
+- Independent transfer reviews prevent incorrect deletions elsewhere:
+  PlayerInput439 has exactly matching vector-copy instruction counts/positions
+  except ONE known SQ schedule;417 findings are stack roles. nCAS TargetInfo
+  48B is distinct from unrelated28B network owner; current payload lifetimes
+  are correct. Lens default/assignment/return-copy operations are EXPLICIT in
+  retail, including Scale and matrix-vector return copies. Vision28 has two
+  numeric conversions in BOTH; retail repeats register transfers. No missing
+  arithmetic or justified speculative copy/constructor trial in those lanes.
+- Parent's new exact KM-name search:83 SDK archives/33,287,726 bytes, zero
+  KM_GetSoftwareID/KM_GetSoftwareKeyPair hits. This does not prove assembly
+  ownership/foreign compiler. No repeat getter flags/register/source grid;
+  parent_km_provenance_1103 preserves scope. Root drafts intact; no push.
+
 ## Exact ResultPose enum owner and bounded header evidence (2026-11-03)
 
 - Live60e01b5b and fresh WSL report: **14,300/14,351,96.616066%,51

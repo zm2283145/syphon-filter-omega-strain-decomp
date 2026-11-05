@@ -5,6 +5,34 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Near-miss readiness after Lobby verification (2026-11-05 UTC)
+
+- Live source remains7668b3bf, **14,299/14,351 functions, 96.572365% code,
+  52 remaining**. Normal sfos3 health and approved cache10da7bce.../types/checker
+  hashes are unchanged. All three agents resumed bounded independent reviews;
+  no target compiler, source/config edit or full build followed.
+- Human cross-checked ONLY the new NPC/Lobby receipts against retained human
+  source/call evidence. Neither receipt binds to those active types/calls;
+  no cross-API type, alias or source-context transfer follows. Exact limits and
+  input hashes: human_review_1104/new_receipt_human_crosscheck_1105.json.
+- Subtitle's actual font/packet, matrix VALUE/reference and native storage
+  contracts were already consumed. Its missing witness remains the original
+  line593 expression or distinct active helper body; no repeat of those grids.
+  Fire's native9 source likewise already uses the available base/SafePtr/math
+  contracts. The missing inline expression/copy context and W representation
+  obligation remain; no guessed initializer or forced scale trial. Graphics
+  NOTES and collision_review_1104/fire_primary_witness_checkpoint.json retain
+  details. Gameplay manifest now347 files/ten retained objects.
+- Parent independently checked32 bound source/evidence inputs, unchanged report
+  SHA c20f4768... and all nine user drafts. Two exact public network-name queries
+  supplied no independent original source/header witness, only an index citing
+  this project; no global source-absence claim or code import. Existing Grid
+  packet/ABI and crypto provenance closures were respected. Private receipt:
+  parent_readiness_1105_0930/review.json. No new C match or policy change.
+- All agents are compiler-idle and reusable, no hold pending. Continue when an
+  actual new header/source/active helper or provider contract changes a retained
+  caller; do not repeat these bounded readiness questions or closed grids.
+
 ## Verified partial Lobby source grouping (2026-11-05 UTC)
 
 - Source totals remain **14,299/14,351 functions, 96.572365% code,

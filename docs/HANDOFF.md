@@ -5,6 +5,59 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Machine string ownership and pending native gates (2026-11-04)
+
+- Live52288406; source baseline ac728baf remains **14,300/14,351,
+  96.616066%,51 remaining**. Another normal guest health/known-unit invocation
+  fails CreateInstance/0xd0000035 before starting. Compiler holds persist;
+  no shared-VM shutdown/reset/service change. Windows resolves the error to
+  STATUS_OBJECT_NAME_COLLISION; privileged HCS inspection is unavailable.
+  This error text does not diagnose a particular guest/kernel cause.
+- Machine has a newly evidenced active owner gap: actual cString is12B,
+  deriving at0 from12B std::basic_string<char,char_traits<char>,cAllocator<char>>,
+  no extra fields (140Jan/138Oct type records). Current preferred10-word source
+  instead has opaque16B strings and explicit base lifetime calls. Actual Jan
+  title/message locals and retail both use base ctor/c_str/dtor directly at
+  the same object slots, so no forced external derived call is justified.
+- Stale P1 destructor aliases MUST NOT be reused:135A60 is cFileMan cleanup,
+  135B90 object-list cleanup. Correct derived cString destructor is138350,
+  base String_Dtor138B70. Derived ctor1F12D0 already has correct canonical owner.
+  Parent independently confirms both original40/88B wrappers' complete
+  non-JAL words and every actual callee. October __dl__FPv is100790 versus
+  Jan/retail100740; resolve original symbols per version, never copy offsets.
+- Correct138350 owner has stronger corroboration than body shape: BOTH native
+  Console arrays are cString[22]/[20],12B stride, using actual original string
+  ctor/dtor callbacks. Delay-slot-aware independent parent trace confirms
+  shipping Console+50/+70 pass ctor298690/dtor138350 and same12/22/20 arguments.
+  parent_machine_string_review_1104/evidence.json preserves validation; raw
+  caller/body/class evidence also in collision_review_1104. Shipping base dtor
+  has real differences; no original-base body equality or new C match claimed.
+- native_machine_string_gate.cc and machine_native_strings_draft.cc are UNRUN.
+  Exact40/88 gates and all ancillary/section/call obligations precede ONE natural
+  caller test. Opaque12B base is an explicit ABI view, not full MSL source.
+  Existing noncontiguous helper ownership/MULTIDEF obligations remain, even if
+  main later matches. No weak/drop, text strip, field/register/inline-depth grid.
+- Graphics ManRender paired ownership now resolves skeleton cXform* versus bone
+  cXformNode& (derived192B/base96B), persistent inherited matrix cache@10,
+  needsUpdate@50 and actual virtual dispatch. GetMatrix60B/Xform8B raw bodies
+  agree across originals/retail. manrender_native_borrow_gate.c is UNRUN;
+  preserve complete objects/hashes/sections/calls before any caller composition.
+  No surplus copy or permission for a48-to64 matrix bridge follows.
+- Human Jump review independently restores true const GetHealthState byte enum
+  and controller IsPlayer unsigned-byte identities. October health slotFC
+  differs from Jan/retail108; same physical slot is not a cross-version proof.
+  No missing initialization/copy/cleanup operation, so no trial. Death resolver
+  caller inventory11Jan/7Oct exposes no additional sized hidden helper/header
+  owner; existing resolver output and packet cleanup graph remain complete.
+- Vision finds real tIRGBA::operator=(const tRGBA&)108B, but it scales ALL four
+  channels128, not active RGB255/alpha128. No unproved rescaling/reassociation
+  trial. Actual tFxParms+30 is float flairIntsy, not a hidden conversion object.
+  Original SetMode differs from retail and supplies no blanket input-range proof.
+- All pending gates remain private, no source/config/tool integration or new
+  full build. Root drafts intact, no push. Restore healthy sfos3 and known
+  matched human_46 BEFORE explicit release; prioritize CheckBullet/Tracking,
+  then the new Machine/ManRender native gates with complete retained evidence.
+
 ## Native caller drafts and held-source input reviews (2026-11-04)
 
 - Live Git7a526920; last verified source ac728baf, **14,300/14,351,

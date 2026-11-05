@@ -5,6 +5,94 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Successive native-helper reviews and bounded SDK check (2026-11-04)
+
+- Fresh sfos3 report/rank remain **14,300/14,351,96.616066%,51 remaining**.
+  Live documentation baseline6d072f88; last fully verified source ac728baf.
+  No new completed function, production source/config/tool change or full build.
+- Reused three separate private lanes: human_review_1104 (human/IK),
+  graphics_review_1104 (graphics), collision_review_1104 (gameplay/collision).
+  Parent alone edits tracked files and integrates. WSL startup was slow; all
+  agents acknowledged a compilation hold, and no VM reset/shutdown occurred.
+  Known configured human_46 mw38 then completed ALL3 MATCH with empty ancillary
+  and exit0 before explicit hold release. Proof saved in parent_km_2952_1104/
+  health_human46.json. A later failed read was simply missing WSL rg; use Python.
+- ONE previously unrecorded target-specific existing SDK artifact was tested:
+  EE-GCC2.95.2 SN BUILD v2.73a, standard -O2 -G0, unchanged r191 mutable-array
+  KM getter. Fresh comparison gives12B, DIFF0/8: address base remains v1 instead
+  of retail v0, ancillary empty. Complete compiler/source/object hashes and
+  output retained in parent_km_2952_1104. No flags/version grid, speculative
+  alias, scalar assembly, register pin or handwritten-ownership claim follows.
+  The recorded extracted-ROM hash is NOT a new entire-retail verification.
+- Ray diagnostic's seven calls are FOUR distinct bodies: GetZero, vector copy
+  four times, Get0001, FaceLocator ctor. Previous physical-C provider gates and
+  Sphere's reference-local copy body did not independently gate all exact
+  diagnostic bodies. New isolated native gates now do: copy16B, GetZero68B,
+  Get0001 28B, Locator16B MATCH, no undefined/data/literals or helper calls.
+  Initial Get0001 extraction32B failed because taking copyctor out of class
+  lost its implicit inline status; restoring the EXACT original in-class body
+  makes28B MATCH. Keep the failed extraction separate, not a caller defect.
+- Crucially, guard-last diagnostic GetZero source already compiles into exact
+  canonical store order. Suspected helper-body discrepancy is DISPROVED. No
+  body correction remains to compose, so no repeat of unchanged generated Ray
+  default276B/zero-call versus220B/seven-call adapter. The real visibility
+  asymmetry still needs original evidence. Full gates/hashes/sections/calls:
+  collision_review_1104/NOTES.md and fixture_helpers*.json; private only.
+- Graphics rejected a new texture-accessor-chain premise before compilation:
+  BOTH actual prototype symbol tables have cTexture methods (Jan14/Oct15),
+  neither an emitted GetInfo/GetHeader. Absence does not prove no inline helper.
+  A second, distinct witness query finds zero DWARF inlined_subroutine records
+  globally in BOTH ELFs, independently confirmed by flat DIE walks. Only
+  .debug/.line provide source metadata; no embedded source/macro/header text.
+  Display's raw vendor at_230 field points to gXLib, not a helper declaration;
+  no undocumented attribute meaning inferred. Line593 columns are unspecified.
+  These channels do not recover its original expression. No cached-texture,
+  declaration/return/depth/pragma grid repeated. graphics_review_1104 retains
+  exact paired records; lane now reviews InterfaceModel/003E57B0 histories.
+- Fire's actual scale chain (static-reference VU0Scale -> named-result member
+  product -> scalar-left forwarding) now has BOTH native44B API gates MATCH
+  using frozen Fire9's unchanged copy ctor. ONE dependent composition FAILS:
+  1032B versus1040B,167 non-size findings plus SIZE, ancillary empty. It removes
+  two old scale zero-setup words, shifting later positions; no unexplained
+  source gain claimed. Parent independently rechecks complete source/object
+  hashes, gates, ancillary and all six direct targets plus CreateXform JALR
+  against retail. parent_native_review_1104/fire_review.json and fire_source.diff
+  preserve validation; collision_review_1104 holds all sections/negatives.
+  Frozen native-owner9 remains preferred; no seed/order/depth grid follows.
+- Human/IK found actual paired quaternion.icc scalar44B and addition44B
+  identities, distinct from the vector counterparts used in Tracking's
+  surrogate V. Both actual quaternion primitives hash-equal their vector
+  counterparts AND retail, but classes remain distinct16B/four-float owners,
+  no inheritance. Original rot is quaternion and pos vector in BOTH prototypes.
+  Scalar44B gate MATCHes. Addition first gate40B lacks ONLY one address
+  recomputation before the existing copy; native body is44B, checker aligned
+  span48B. Parent independently confirms raw ELF bodies and hashes in
+  parent_native_review_1104/tracking_first_gate_review.json. Do not transplant
+  ska_25's opt_common_subs pragma as assumed human source context.
+- ONE addition memory-effect repair is prepared, not passed: reuse established
+  vector native VU addition block's explicit memory clobber, preserving actual
+  quaternion owner/special members and paired arithmetic. No scalar asm or
+  flag grid. tracking_quaternion_weighted_primitives_memory.c has NO confirmed
+  object/JSON. Caller must preserve vector pos/ScaleV/Add2 unchanged and gate
+  newly altered constructor semantics before composition. Aim521/Actor796 frozen.
+- Later WSL gate invocation FAILED HCS_E_TERMINATED; collision and parent normal
+  reopen then FAILED CreateInstance/0xd0000035 before any compiler launch.
+  ALL three lanes acknowledged a renewed health/compiler HOLD. Windows lists
+  sfos3 Running and services Running, but guest invocation still fails; host
+  memory snapshot alone does not diagnose cause. No shutdown/reset/restart,
+  service/config change or successful second health check is claimed. Earlier
+  human_46 success predates this failure and does NOT release this new hold.
+  Preserve private drafts; normal health plus known matched unit must pass
+  before explicit compiler release. Continue Windows-only read-only research.
+- CheckBullet actual member GetLength48B/GetLengthSquared40B identities are
+  paired; native_bullet_length.cc plus bullet_length_names.json in collision
+  lane are UNRUN after the WSL failure. Keep both inline zero seeds and actual
+  y-radius clipping; no dependent caller before exact primitive gate.
+- Nine root user drafts preserved, no push or binary/artifact commit. Continue
+  new ordinary-source premises and independent near-miss reviews. Full source
+  integration still requires coordinated holds, all report targets/regressions,
+  entire retail SHA, final WSL_ROUND_OK and synchronization before any credit.
+
 ## Aim native value graph removes surplus class assignments (2026-11-03)
 
 - Fresh source/report remain **14,300/14,351,96.616066%,51 remaining**.

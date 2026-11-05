@@ -11,6 +11,11 @@ This is the working state and the routine for whoever continues this project
   the older no-shutdown/no-reset restriction below. Preserve saved distributions,
   project files and all scratch; no distribution erase/unregister or Windows
   reboot is part of this recovery. All matching compiler holds remain active.
+- The user subsequently said they are unavailable to approve the administrator
+  prompt right now. Leave the existing request pending and do not open further
+  prompts or repeat approval requests while they are unavailable. Continue quiet
+  state checks; resume matching automatically only after WSL recovery and the
+  required known-unit verification. This does not revoke reset authorization.
 - Parent rechecked live Git at d61dd97b: only the nine root user drafts remain
   untracked, no target compiler process, source ac728baf still the last verified
   14,300/14,351 (96.616066%, 51 remaining) baseline. All three matching lanes

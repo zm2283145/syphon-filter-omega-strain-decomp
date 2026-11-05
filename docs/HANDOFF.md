@@ -5,6 +5,42 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## User-authorized WSL reset and administrator prompt (2026-11-05 UTC)
+
+- The user now explicitly authorizes a full WSL reset if needed. This supersedes
+  the older no-shutdown/no-reset restriction below. Preserve saved distributions,
+  project files and all scratch; no distribution erase/unregister or Windows
+  reboot is part of this recovery. All matching compiler holds remain active.
+- Parent rechecked live Git at d61dd97b: only the nine root user drafts remain
+  untracked, no target compiler process, source ac728baf still the last verified
+  14,300/14,351 (96.616066%, 51 remaining) baseline. All three matching lanes
+  were idle/reserved before recovery; no agent compiler was interrupted.
+- Normal guest invocation still failed CreateInstance/0xd0000035. Parent then
+  ran the newly authorized wsl --shutdown: exit0, all three distributions listed
+  Stopped and old vmmemWSL disappeared. Recovery10 nevertheless failed the same
+  CreateInstance error before bash/known human_46 could launch. No passing
+  health_recovery10_human46.json or compiler gate exists.
+- Windows confirms the normal session is NOT administrator. Direct
+  Restart-Service WslService was denied: Cannot open WslService on computer '.'.
+  This is an actual Windows privilege boundary, not missing user authorization.
+- Parent prepared private parent_wsl_reset_1105/restart_wsl_service.ps1 and
+  launched ONE normal Start-Process -Verb RunAs administrator prompt, hidden
+  helper window. It performs wsl --shutdown, restarts only WslService, waits
+  for Running, and retains service_restart.log/service_restart_result.json.
+  No distro deletion, service configuration or filesystem cleanup. The source
+  script is reviewable; no binaries/private reset artifacts enter Git.
+- At this checkpoint the Windows consent prompt is still pending (consent
+  process50332; launching tool session55143). No helper result/log exists yet.
+  Inspect those files and the existing launch session before starting another
+  reset; do NOT stack helper/UAC prompts. The user has been told to approve
+  the normal Windows administrator prompt. Successful service restart alone
+  does not release holds: retry normal guest health and require human_46 ALL3
+  MATCH, empty ancillary findings and process exit0 before explicit release.
+- The existing heartbeat remains active and its prompt now records the reset
+  authorization and pending administrator step. Pending Tracking/ResultPose,
+  CheckBullet/Machine/Generator and ManRender sources remain intact and UNRUN.
+  No production source/config/tool changes, full build, new C credit or push.
+
 ## Velocity, Ledge and Lens bounded reviews during recovery9 hold (2026-11-05 UTC)
 
 - Live documentation started at 6733ff9d; verified source remains ac728baf,

@@ -5,6 +5,63 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Recovered round completed: five caller nonmatches, no new C credit (2026-11-05 UTC)
+
+- Live source baseline remains ac728baf: **14,300/14,351 functions,
+  96.616066% code, 51 remaining**. WSL recovery11 is verified; the earlier
+  pending-administrator and unavailable-user states are obsolete. All ten
+  approved private compiler invocations finished and all three compilers are
+  now idle. No new production source/config/tool integration or full build.
+- Human's first repaired memory-effect gate now MATCHes scalar44/addition44,
+  preserving the earlier40B addition failure. Active vector24/axis36/quaternion132
+  constructors also MATCH with exact trig targets. Unique run directories and
+  complete receipts are in human_review_1104/recovery11_review/
+  20261105T060137Z-d109c5ab/summary.json and its four referenced runs.
+- The ONE dependent native-axis Tracking caller is worse:1928B versus1936B,
+  374 nonSIZE plus1SIZE comparator findings (not asserted unique word count),
+  all27 ordered call targets exact but17 offsets differ. Freeze this failure;
+  preferred8 stays preferred. The independent ResultPose outer-owner caller
+  remains1216B/127; its raw function bytes AND normalized function relocations
+  are identical to previous127 (text SHAb48feb1075863fc186e4e25820a54115e46c918733579b543785fd4ec1850866).
+  No caller source/profile/copy/return variant follows those tested premises.
+- Gameplay native CheckBullet48/40 and Machine40/88 gates MATCH exactly.
+  ONE dependent caller each still ties1636B/81 and5572B/10 respectively;
+  ONE Generator4B field-owner caller ties1364B/23, raw main code identical to
+  retained natural23. All five gameplay run directories are synchronized and
+  manifest-verified; post_recovery_results.json records exact receipts/hashes,
+  ordered calls, all functions/ancillary/coverage and ownership obligations.
+- Machine emits the additional REAL cString destructor138350/88B MATCH,
+  alongside three matching message destructors and24B table49C500 MATCH.
+  Exact-function-set guard flags the extra helper for original header ownership
+  review; it is NOT silently dropped or counted. Generator's Move96/table24
+  MATCH; existing AllocGuard .dtors_drop helper likewise remains retained and
+  explicitly flagged. Main nonmatches already prevent production acceptance.
+- Graphics native GetMatrix60B/Xform8B gates MATCH, exactly two functions,
+  clean ancillary, exact virtual JALR/slot58 and no uncovered executable bytes.
+  Retained run: manrender_native_borrow_runs/20261105T055554_488243Z;
+  object SHAb024422aee5f43cb053d77a65a644a3642d946b0b2866790d59e1a77957a864b.
+  This does not solve ManRender or its unsafe48-to64 NxM bridge, and supplies
+  no missing operation in the current proxy. No full caller was forced.
+- Parent independently verifies all TEN retained object hashes/metadata/compiler
+  bindings, human source/cache snapshots and303 gameplay manifest file hashes:
+  parent_recovery11_results_1105/verify_receipts.py/review.json. Exactly five
+  primitive-gate passes and five full-caller nonmatches; **zero newly accepted
+  C functions**. No helper proof is counted twice. All previous failed inputs,
+  objects, exception metadata, literals, calls and root user scratch survive.
+- Subsequent bounded reviews close PositionLeg's native-entry premise (already
+  tested23; current legal lifetimes/8calls/18control/94VU map complete) and
+  DisplayLastFrame's owner/input premise (January screen200/vram24 versus
+  October192 explains old offsets; only actual const blended call37B330).
+  No missing active operation warrants another owner/macro/packing/depth grid.
+  Parent's distinct MemBin Init emitted-symbol query also finds no new body in
+  either original, not permission to invent an inline signature/source context.
+- Read the updated lane notes/readiness status before any next round: the ten
+  historical commands are executed, NOT still UNRUN. Select a genuinely new
+  primary-supported source-operation/ownership premise; do not repeat these
+  five caller trials or refactor checkers to fill time. Parent still coordinates
+  holds before integration/configure/full builds. Any future accepted caller
+  requires complete wsl_round.sh final WSL_ROUND_OK and retail SHA verification.
+
 ## WSL recovered and private matching lanes released (2026-11-05 UTC)
 
 - The user returned and requested the administrator prompt again. Live evidence

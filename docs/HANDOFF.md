@@ -5,6 +5,57 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Actor, requirement helper and repaired PlayerInput reviews (2026-11-05 UTC)
+
+- Live8364c962; source ac728baf and saved report remain **14,300/14,351,
+  96.616066% code, 51 remaining**. Normal sfos3 read succeeds; approved fresh
+  metadata remains54206369fc24ff2cf7225d7f4c87a72b53e6f5301460d75138a8dfe84988782b.
+  Three reused lanes completed independent history/primary-evidence reviews,
+  without forcing another compiler trial. All compilers are idle.
+- Actor canonical40B at1E53F0 remains an ALREADY-TESTED ownership ambiguity:
+  ACTOR_RESEARCH.md64..70 records exact canonical gate and worse12016B/1281
+  POD VALUE caller. Preferred legal796 survives. Narrow paired Z-method query
+  finds actual SetZ receiver-reference12B, constZ float8B, mutableZ float&8B;
+  none identifies the copy-and-replace-Z helper's source ownership. GetZero
+  itself changes Jan reference68B/Oct VALUE32B. No shape-derived alias or
+  repeated40B/333-target scan. actor_canonical_z_identity_review.json preserves
+  the exact missing witness: actual method/header/caller contract tied to this
+  operation, distinguishing VALUE from constructor/explicit output.
+- Graphics requirement248/280 missing-operation premise was already closed by
+  requirement_cleanup_review and full_header_fixture/header_owned_uipcv_call_graph.
+  Persistent allocator reference, separate allocation/copy full expressions,
+  automatic1B timer guard and lock/depth/conditional-unlock/decrement effects
+  are all represented. Existing init calls native destructor12F530 atBC before
+  memcpy atD0; retail expands that cleanup. No absent construction/cleanup or
+  extended allocator temporary follows. requirement248_existing_census_review.json
+  hashes seven prior witnesses. Full literal fixture still FAILS with seven
+  unknown functions and real ctor/dtor mismatches; old helper/data passes are
+  not acceptance. No nullable-this, wrapper, header or profile trial.
+- IMPORTANT PlayerInput checkpoint distinction: historical22 is unsafe research
+  with expired center/matrix subobjects and an undersized128B sound event.
+  Preferred repaired legality_audit/native_both_returned_references.c is439:
+  417 layout findings plus the22 closed scheduling clusters. It is NOT another
+  accepted source correction or new loss of coverage; this function stays asm.
+  Existing cfg/return-copy audits already map362 control words,306 direct
+  targets/offsets,9 JALRs and all wide/VU transfer operations.
+- Fresh paired PlayerInput owner graph confirms actual method
+  cPlayerControls::NextFrame(float,cPlayerCamera&,cGOBJ*), PlaySoundMsg1C0 with
+  SndFx190 at30, target message60 with target-info30 at30 and MotionParams20.
+  An unrelated same-name target-info1C is NOT an alias witness. Existing safe
+  owned stick/camera/center/matrix/message lifetimes represent these operations.
+  paired_player_owned_graph.json/player_operation_boundary_review.json retain
+  evidence. Missing witness is original aim/Euler/Move evaluation and sound
+  cleanup/header outlining, not another aggregate/return/layout grid.
+- Parent's distinct _initSeq provider review reads the retained older SDK
+  ext.o ECOFF .mdebug: concrete ext.c/mpeg.h names and50 raw local records,
+  no source text/path. SDK body still788B, not retail680B. Bounded named-file
+  searches and four exact public-name queries find no source witness. Private
+  parent_initseq_source_review_1105 contains exact scope/records/limits. No
+  uninitialized q, dummy cancellation, flags or reorg experiment was revived.
+- No compiler/source/config/tool integration, full build, new C credit or push
+  in this review round. Preserve all prior ten-run receipts and failure bodies.
+  Select genuinely new primary evidence; do not repeat these closed questions.
+
 ## Recovered round completed: five caller nonmatches, no new C credit (2026-11-05 UTC)
 
 - Live source baseline remains ac728baf: **14,300/14,351 functions,

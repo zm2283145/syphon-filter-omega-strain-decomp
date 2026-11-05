@@ -5,6 +5,48 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Two isolated native-owner drafts while compilers remain held (2026-11-04)
+
+- Liveca43d2e2; verified source ac728baf still **14,300/14,351,
+  96.616066%,51 remaining**. Parent normal recovery7 fails0xd0000035 before
+  guest startup. Shared VM untouched, no Windows target-compiler bypass or
+  fresh acceptance. Prior restoration request remains pending; do not repeat it.
+- ResultPose exact-enum127 had never restored its OUTER owner: all six retained
+  sources still used free C entry. BOTH actual originals prove
+  CalculateResultPose__Q28nHumanIk15cHumanIkRoutineFv, void, non-static/non-const,
+  only this formal,1216B (Jan1C6370/Oct1C3BE0). New UNRUN
+  human_review_1104/result_pose_native_outer_draft.c restores ONLY namespace/
+  member entry and same self alias, qualifying global ::cBoneIk to avoid the
+  existing nested-enum shell. Fields, body/math/helper/profile text unchanged;
+  no class inheritance/layout/virtual ownership guessed. Draft SHAd3676cd9fd5f30c7fc5e7b2e140929b19cf4e1da64bfd49015690a219c2731de.
+  Exact raw contracts/diff/manifest/checker retained. No127 gain claim.
+- Generator natural23 and its native-list successor still use char key[32]
+  over actual4B cObjectId at+C. BOTH raw inheritance chains prove cGenerator
+  ->cGOBJ->cSystemContainer->cSystem (all base offsets0), mObjectId+C, unsigned
+  mId@0;178Jan/167Oct ID records agree. Old gv81 i4 instead used32B Oid_A and
+  changed Ref_A; parent native_ctor32 combined field/params/ctor/new/copy changes.
+  Neither is this isolated actual4B field restoration.
+- UNRUN collision_review_1104/generator_field_owner_draft.cc changes ONLY
+  leading4B to actual unsigned member view plus opaque28B, address/value uses;
+  remaining offsets, Ref_A, local g, constructor/allocation/matrix/message/list
+  code/order/profiles stay fixed. Draft SHAbb54dec8745bc35a1a9f1de1f1faddba140a17542d8c6611baf5c0af15af5795.
+  Paired owner chain,54 old-script controls,diff/invariant hashes/manifest
+  preserved. No new alias or full cSystem/cObjectId/header-layout claim.
+  Existing emitted96B message destructor/24B table remain explicit obligations.
+- Graphics NxM shape question was ALREADY closed by corrected decoder:
+  parent_arrays_1103/verify_prototypes.json covers13 records per original,
+  all float[3][4], three16B groups/48B. Historical float[4][3] comments and old
+  P1 text are pre-fix. No rerender, fourth row, bridge/copy/math trial follows.
+- Parent's distinct network-source-provider query searches four exact native
+  names in83 installed SDK archives/33,287,726B: zero raw/defined hits/errors.
+  Not a compiler/handwritten-source attribution. Private project DME files are
+  documented LevelLoadMemory ports/goldens, not original SDK source witnesses.
+  parent_network_archive_review_1104 retains bounded scope; no source grid.
+- All new drafts remain UNRUN until healthy sfos3+known human_46 MATCH+explicit
+  release. No production source/config/tool edit, new full build, C credit or
+  push. Pending CheckBullet/Machine/Tracking/ManRender gates stay preserved;
+  these two owner-only drafts can follow without reopening old failed grids.
+
 ## AgentData extent and Actor output exclusions during health hold (2026-11-04)
 
 - Source remains ac728baf, **14,300/14,351,96.616066%,51 remaining**.

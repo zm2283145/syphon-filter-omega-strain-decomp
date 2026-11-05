@@ -5,6 +5,46 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## WSL recovered and private matching lanes released (2026-11-05 UTC)
+
+- The user returned and requested the administrator prompt again. Live evidence
+  showed the EXISTING prompt had just been approved: elevated helper43400
+  restarted WslService successfully, shutdown exit0, service Running, no error.
+  No duplicate prompt was needed. Exact result/log remain privately retained in
+  parent_wsl_reset_1105/service_restart_result.json and service_restart.log.
+  This supersedes the older unavailable-user/pending-prompt checkpoints below.
+- Parent recovery11 then started a normal sfos3 bash and known human_46 checker:
+  ALL THREE functions MATCH, undefined/data/literals empty, process exit0.
+  health_recovery11_human46.json preserves the result. Linux kernel reports
+  6.18.54.1-microsoft-standard-WSL2. Normal subsequent metadata commands also
+  complete with exit0; a root systemd-user-session warning does not negate the
+  completed bash/compiler checks. Do not reset again merely for that warning.
+- Fresh ~/sfos-decomp metadata SHA is
+  54206369fc24ff2cf7225d7f4c87a72b53e6f5301460d75138a8dfe84988782b,
+  independently copied to recovery11_fresh_check_symbols.json. types.h SHA
+  113e2e564717bed46c3c0b9cdfc0b2c3525615c1e517a8c8cea04fc8b5db36b4;
+  checker SHA2ace9c9b496d6e3af44ee07fe247f14e23ac6818b0b1b7ef7ef0c1425be778b2.
+  Whole original ELF SHA9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6
+  was rechecked. This is input/health verification, NOT a new full rebuild.
+  The Linux sync workspace has no .git by design; Windows Git is authoritative.
+- Parent explicitly released the THREE existing private matching lanes using
+  that approved fresh cache. Human: ONE memory-effect44B gate, active24/36/132B
+  constructor gate, native Tracking caller only with both passing receipts,
+  independent ONE ResultPose outer-owner caller. Gameplay: CheckBullet48/40B,
+  Machine40/88B and each single dependent natural caller only after its gates;
+  ONE isolated Generator field-only caller. Graphics: ONE native ManRender
+  borrow60/8B gate; no forced full caller follows a helper pass.
+- Each agent rereads its complete history and readiness notes, compiles only
+  within its private lane with at most one compiler process, retains every
+  success/failure object/section/call/ancillary finding, and makes no tracked
+  source/config changes or configure/full build. Parent alone integrates and
+  must coordinate another compiler hold before source integration/full builds.
+- Last verified source remains ac728baf, **14,300/14,351 functions,
+  96.616066% code, 51 remaining**. No new accepted match during the outage;
+  raw helper proofs and prepared drafts do not count. Full wsl_round.sh final
+  WSL_ROUND_OK, all objdiff targets/regressions, complete retail SHA and sync
+  still precede ANY new source credit/commit. Nine root user drafts preserved.
+
 ## User-authorized WSL reset and administrator prompt (2026-11-05 UTC)
 
 - The user now explicitly authorizes a full WSL reset if needed. This supersedes

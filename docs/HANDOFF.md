@@ -5,6 +5,58 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Verified partial Lobby source grouping (2026-11-05 UTC)
+
+- Source totals remain **14,299/14,351 functions, 96.572365% code,
+  52 remaining**: 3,535,576/3,661,064 code bytes, 5615 units/5566 complete.
+  This moves one already matched function into its confirmed original section;
+  it creates no new C match or completed module. The NPC type repair and
+  WriteFile withdrawal remain intact.
+- Paired original GLOBAL definition DIEs directly under SFOLobby_Lobby.cc
+  confirm LobbyScreenStart at retail4518F0, together with the preceding
+  SetDisplay/Exit/Intel methods. Parent independently checked both ELF hashes
+  and raw definition ancestry. The three retail helpers at451AE0/451B00/451B30
+  have no established paired identity/source owner; adjacency and the old
+  Main title do not establish one. They remain in the existing separate tail.
+  graphics_review_1104/LOBBY_SPLIT_OWNERSHIP.md and lobby_split_ownership.json
+  preserve exact evidence; ownership JSON SHA
+  590d8463848e98d1de9a5d3faece766f3181486fcba4c46ca2f2d3c74b71cbdf.
+- Read COMPLETE R165/R166 before another Lobby trial. The rejected whole merge
+  changed early callback code after exposing SetError's definition. This new
+  PARTIAL scope retains the current first unit verbatim, including its tested
+  GetSlot adapters, and appends ONLY Start. SetError and the other unknown
+  helpers remain external. Start's cleanup uses the existing LobbyArray pointer
+  declaration via an explicit cast of its existing handle; no argument or
+  operation was added. The tail retains its GetMillisecs declaration.
+- Two sequential private compiler runs passed the whole linked text/padding,
+  all22 prefix and3 tail function checks, the existing16B data block, and empty
+  undefined/literal checks. Parent inventoried177/5 linked calls and confirmed
+  no extra executable function or nonzero unowned executable bytes. Complete
+  sources, compiler commands/logs, sections, symbols, relocations and linked
+  objects survive in parent_lobby_partial_1105/runs/20261105T090210Z-15674344.
+  Prefix object SHA6738c6c3c4cc7ca395a5e455d387b390e8f388d059f90a110f6f7bb9edbc29a3;
+  tail SHA75d12eb5fa8a4c2403ce084541e93abcc5886f6ee53ff60daba18c092c9215cb.
+- All THREE agents acknowledged compilation holds before tracked integration.
+  Only the two existing Lobby files and their split boundary changed: ROM3518F0
+  becomes351AE0. Compiler overrides, tu_ranges, data boundaries and unknown
+  helper ownership stay unchanged. Full wsl_round.sh rebuilt both units and
+  every report target, passed182 tests, synchronized src/config/include/report
+  and printed WSL_ROUND_OK. Post-round human_46 is ALL3 MATCH/empty ancillary;
+  complete synchronized-tree hashes and exact live source hashes passed.
+  Entire rebuilt ELF SHA remains
+  9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+  final_verification/summary.json retains receipts; wrapper finished
+  VERIFIED_LOBBY_PARTIAL_OK/exit0. All nine root user drafts are unchanged.
+- Only the two Lobby report-unit entries changed; all report measures are
+  identical. New saved report SHA is
+  c20f4768f266e8e4ac62a8e979aea85066459720d0301dc19245028238089e4a.
+  NEW parent-approved fresh sfos3 check_symbols SHA is
+  10da7bce644405327a4457c49a7efaaf5d610d0cfcbaa1c3db3ff68942a6eef8;
+  this supersedes1189... below. types.h/checker hashes remain unchanged.
+  Parent releases all holds after final verification. No repeat of the private
+  partial check or rejected whole merge; select genuinely new supported caller
+  premises and preserve all closed near-miss findings.
+
 ## Verified NPC empty-comparator hierarchy (2026-11-05 UTC)
 
 - Verified source totals stay **14,299/14,351 functions,96.572365% code,

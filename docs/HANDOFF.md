@@ -5,6 +5,40 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## AgentData extent and Actor output exclusions during health hold (2026-11-04)
+
+- Source remains ac728baf, **14,300/14,351,96.616066%,51 remaining**.
+  Live documentation03d9ff1e. Normal parent health attempt6 still fails
+  CreateInstance/0xd0000035 before the guest/checker starts. Holds remain;
+  restoration was requested once. Do not repeat notifications for this same
+  unchanged failure or reset the shared VM. All prepared native gates remain UNRUN.
+- AgentData actual outer extent differs by version:52January full class records
+  agreeB74,45October agreeB28, no inheritance. Each original InitAgentData allocates
+  its own class size. Old native outer scaffolds stopB68; copying January size
+  still misses the shippingB78 allocation and Reset byte atB74. Parent directly
+  confirms immutable retail words1367A0=24050B78,1367B4=0C0DAC60 (Allocate36B180),
+  1367F0=0C0CD9C0 (ctor336700),336410=A2A00B74 (SB zero,B74(s5)).
+  Other shipping tail stores atB68/B6C/B70/B71/B72 are retained in graphics
+  agentdata_extent/paired_owner_and_retail_extent.json. No B74 field name,
+  initializer, inheritance, source body or matching gain inferred. Local
+  achievement/container sizes stay correct; extent alone does not justify
+  another timer/MSL/compiler-context probe. No new source draft was compiled.
+- Actor796's active physical query-height helper1E5990/116B writes BOTH float
+  outputs on every return path. Parent independently decodes actual FPR
+  definitions and ordinary, non-annulled BC1T delay store44 plus JR delay70.
+  Equality path defines ratio1; other path defines it by division. Caller hz/hs
+  are distinct and consumed afterward. No missing seed/owned return/copy is
+  exposed. human_review_1104/actor_query_height_output_review.json and
+  parent_actor_output_review_1104/NOTES.md preserve evidence and ABI limits.
+  No original owner/formal ordering or extra divide guard is invented.
+- Fire W query was ALREADY closed by retained w_lane_audit: default constructors
+  are empty, min/max XYZ stores leave W unknown before lane-wide arithmetic.
+  Re-reading it does not justify a new initializer/precondition/representation
+  or source-safety claim. Do not repeat that query as an untested premise.
+- Last synchronized report snapshot SHA9bc8d0d12c564731636b617b7f6bd7007396bdf22fa13a2e4656a26dc375ed75
+  still has5615 units/5567 complete. This is a saved verified report, NOT a fresh
+  WSL rebuild/acceptance. Root drafts intact; no code/config/tool change or push.
+
 ## Machine string ownership and pending native gates (2026-11-04)
 
 - Live52288406; source baseline ac728baf remains **14,300/14,351,

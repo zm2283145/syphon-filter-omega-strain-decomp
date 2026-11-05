@@ -5,6 +5,73 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Aim, Monster, SDK producer and fileman ownership reviews (2026-11-05 UTC)
+
+- Live fbe06765; verified source remains ac728baf at **14,300/14,351 functions,
+  96.616066% code, 51 remaining**. Normal sfos3 health succeeds; fresh metadata
+  SHA54206369fc24ff2cf7225d7f4c87a72b53e6f5301460d75138a8dfe84988782b
+  is unchanged. No target compiler trial or source/configuration change occurred
+  in these bounded reviews; the saved report and all prior objects survive.
+- Aim521's retained seven signed-byte extension pairs are now mapped at
+  6C/90/AC/530/710/734/9E0; retail has four at8C/A8/708/72C. Every input is
+  an actual receiver LB at+1/+2/+3, not a pointer or vector-to-scalar transfer.
+  The three extra roles are the first bone quaternion, reference-bone limits
+  and child-bone limits. Old820-era coordinates are stale. Current native
+  entry, fixed BoneIk[21] references and member operations are already present;
+  folded address expressions reach the same subobjects. Exact inline operator[]
+  source remains un-emitted in both originals. No char/index/enum/profile retry.
+  human_review_1104/aim521_index_contract_review.json retains the bounded proof.
+- Monster405660's paired actual constructor owners have no bases; all three
+  direct calls and21 direct member-store operation/offset/word triples agree
+  with retail. Two FileMan member lifetimes and empty matrix/box/vector helper
+  operations were already represented and gated. Historical22 remains unsafe
+  char16-to-u128 lvalue research; the legal824B copy control fails SIZE/DATA.
+  No initializer or new copy gate is missing. Original packing/representation
+  copy expressions remain the missing witness, not another constructor grid.
+  collision_review_1104/monster_operation_boundary_review.json records this
+  distinction; its311-file manifest retains all ten prior objects.
+- GS producer review finds only the already-known older graphdev.c in the
+  installed source directory, no build-rule witness in its three immediate
+  ancestors. That source lacks the actual model-calibration/0x50 operations.
+  The exact graph003 SDK object and68B rodata gate are already proved; object
+  metadata supplies no new source/options. Do not rerun provider/flag grids.
+  graphics_review_1104/gs_producer_boundary_review.json preserves exact scope.
+- Parent considered the prior fileman merge's C-tag visibility error, then
+  STOPPED before compiling or changing source: paired primary ownership does
+  not support folding the whole fileman_2 tail into fileman.cc. Ten tail
+  functions at36E600..36ED3C directly belong to xform.hh/xform.icc; vector
+  destructor36E6E0 has no definition DIE in either original. All eleven have
+  binding13. Four earlier cFileMan constructors are genuine GLOBAL fileman.cc
+  definitions. The old map explicitly says hdr-nearest/nodebug-nearest;
+  its inferred object field and tu_ranges span are not emitting-.cc proof.
+  Preserve existing header/helper placement; no reassignment or new C credit.
+  graphics_review_1104/FILEMAN_TAIL_OWNERSHIP.md and fileman_tail_ownership.json
+  retain raw paired DIE ancestry. Parent rechecked both ELF hashes, all three
+  source/range hashes and the direct-header versus actual-.cc distinction.
+- All three agents acknowledged a temporary compiler hold for that review.
+  Parent canceled consolidation and explicitly RELEASED the hold after normal
+  sfos3 health and unchanged metadata. Subsequent human JumpInit and graphics
+  InterfaceModel_Render reviews also found no missing active operation.
+- Jump natural36 already has exact80 calls/offsets,68 conditional words and
+  two indirects; all36 findings are in the closed case21 copy/Queue window.
+  A distinct checkpoint/event audit confirms four automatic7-event/timed-array
+  scopes, live consumer-before-cleanup and AddI's8B event/20B value insertion
+  followed by reverse cleanup. January uses cArray, October cAssocArray and
+  no standalone TimedEvent DIE: no identity transplant. Existing accepted
+  human_8/11/43/44 corroborate these operations. No missing lexical/header
+  witness or compiler trial. jump_checkpoint_owner_review.json retains proof;
+  natural36 survives, unsafe scalar-nop3 and failed axis678 stay separate.
+- InterfaceModel's distinct Size-input check confirms October's exact native
+  cLList<InterfaceElement*>::Size()const is signed int/8B, plain receiver LW,
+  linklist.hh; January has no exact emitted symbol. Shipping LW+BLEZ matches
+  current signed size>0. Existing active matrix/color/iterator/call lifetimes
+  were already censused. interface_size_boundary.json closes this input
+  question; original packed-color expansion/iterator emission is still missing.
+- Current next lanes: human HandleDeath, graphics func_003E57B0, collision
+  GetCollisionDist's synchronous output contract. Read complete histories;
+  compile only for a genuinely new primary-supported source premise. No full
+  build or source acceptance occurred in this research checkpoint.
+
 ## Actor, requirement helper and repaired PlayerInput reviews (2026-11-05 UTC)
 
 - Live8364c962; source ac728baf and saved report remain **14,300/14,351,

@@ -5,6 +5,54 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Velocity, Ledge and Lens bounded reviews during recovery9 hold (2026-11-05 UTC)
+
+- Live documentation started at 6733ff9d; verified source remains ac728baf,
+  **14,300/14,351 functions, 96.616066% code, 51 remaining**. Normal recovery9
+  again fails CreateInstance/0xd0000035 before guest/known-unit launch. Parent
+  saved the result in parent_bullet_length_review_1105/health_recovery9.json.
+  No compiler process, hold release, VM reset/shutdown or repeated notification.
+- Human's velocity_outer_lifetime_review.json confirms actual void non-const
+  UpdateVelocity(float,float) on cSplinedMotion_QuaternionLERP<1>, derived from
+  the original 192B base. Generic member-body context was ALREADY exercised by
+  retained native_conjugate/native_reference_multiply experiments. Raw owner
+  records do not expose the template parameter kind/declaration, so neither
+  template<int>/bool guessing nor an original-size transplant is justified.
+  Active Conj/VX, delta/projected rotation and in-place velocity lifetimes are
+  complete. Preferred 504B/17 source remains unchanged; no new owner draft.
+- Gameplay's paired_ledge_io_graph.json/ledge_io_boundary_review.json prove
+  both original Validate bodies are 3716B with the same 32 direct-call offsets.
+  Actual cBitArray is signed int chunks[1], 4B, already represented correctly.
+  Both originals and retail load cache byte at +24, clear existing chunk at +44,
+  publish byte at +E58 and return the EXISTING self+4 reference at +E60.
+  Native Detect returns uchar, but original callers discard it and reload the
+  feature byte; current source preserves that operation. No missing result,
+  aggregate, default or temporary lifetime. Ray default220B/seven-calls versus
+  parameterized184B/zero-calls visibility remains the explicit unresolved
+  boundary; completed helper gates do not justify another uniform inline grid.
+- Graphics lens_texture_borrow_contracts.json confirms original persistent
+  texture TEX0 unsigned-long reference, manager TEX0 reference, XLib manager
+  reference and unsigned-int TxtrAddr. Paired 8/24/8/36B bodies equal retail.
+  TEX1 manager20B has exact non-J/JAL words and a real texture tailcall to
+  shipping3BB620; the current external getter retains its cache update.
+  Current legal Lens already uses the same borrows and uint>>5 calculation.
+  Complete value-assignment history confirms required matrix initialization;
+  no Aim-like surplus copy or new source-operation premise was found.
+- Parent independently validates pending CheckBullet48/40 native identities
+  against both immutable originals and the full retail ELF: four exact complete
+  bodies, zero link calls, canonical183350/373290 aliases confirmed. Evidence,
+  source/input hashes and limits: parent_bullet_length_review_1105/audit.py,
+  evidence.json and NOTES.md. This does NOT pass either target compiler gate,
+  remove caller output seeds or authorize an emitted V4-to-cVector helper alias.
+- All three lanes remain reserved and held. No source draft/grid/target run
+  resulted from these bounded reviews. Pending Tracking, ResultPose, CheckBullet,
+  Machine, Generator and ManRender sources/hashes stay unchanged and UNRUN.
+  Use the prior section's unique-run readiness commands only after normal sfos3
+  health, known human_46 and explicit parent release; do not repeat these closed
+  reviews merely to fill held rounds. Saved report SHA remains
+  9bc8d0d12c564731636b617b7f6bd7007396bdf22fa13a2e4656a26dc375ed75.
+  No production source/config/tool change, full build, new C credit or push.
+
 ## Pending near-miss gate readiness under unchanged health hold (2026-11-05 UTC)
 
 - Live source baseline remains ac728baf: **14,300/14,351 functions,

@@ -5,6 +5,47 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Verified NPC empty-comparator hierarchy (2026-11-05 UTC)
+
+- Verified source totals stay **14,299/14,351 functions,96.572365% code,
+  52 remaining**; report SHA remains
+  f8dfbd69158248e37852669072a1a07dcb8ab37453624f49ae3f4be0f3939b22.
+  This is an original-type reconstruction in an already matched728B routine,
+  with zero new function credit. The previous WriteFile rejection stays intact.
+- A concrete new source lead was npc_12.c's artificial char comparator tag.
+  Parent and human did NOT classify representation copying alone as automatic
+  undefined behavior. Both prototypes instead identify the actual remove_if
+  pred formal as8B binder2nd: empty unary_function base at0, empty equal_to op
+  at0, and value-reference at4. equal_to inherits an empty binary_function;
+  all three empty types are1B with NO data fields in both originals.
+- ONE private source probe restores just that empty base/tag hierarchy,
+  preserving the existing pointer member, external ABI view and caller graph.
+  Source SHA173254690244f2a95671cf8a0747e9a598c0bca4665e3b2450562bfc3a34da8a;
+  object SHAd2a9053ffa3c3f0ae6fd28dace9a0143af062e4883ca21c39507ed4f12f9314f.
+  Exact728B MATCH, one function,23 direct calls/offsets and both virtual JALR
+  words/offsets exact; empty undefined/data/literals, no unowned executable
+  bytes. All11 sections/26 symbols/45 relocations are retained. No scalar
+  initializer, profile, alias, old grid or new helper ownership was introduced.
+- Parent independently verified both ELF hashes, the actual formal/base/field
+  evidence, frozen ready manifest and complete object inventory, and confirmed
+  the sole declaration substitution. It was folded into existing npc_12.c;
+  no helper moved. Surrogate names and unchanged partial NPC/Actor/list pointer
+  views remain qualified; this is not whole-header or whole-source certification.
+  Private evidence: human_review_1104/npc_empty_predicate_1105 and
+  ready_candidates/npc_empty_tag_1105; parent_npc_empty_tag_1105/review.json.
+- All THREE agents acknowledged compiler holds before integration. Full
+  wsl_round.sh compiled the changed NPC unit, rebuilt all report targets,
+  passed182 tests, printed WSL_ROUND_OK and completed synchronization. Parent
+  then checked identical src/config/include/report hashes, exact live source,
+  unchanged totals and human_46 ALL3 MATCH/empty ancillary. Entire rebuilt ELF
+  SHA remains9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+  parent_npc_empty_tag_1105/final_verification retains all logs/summary;
+  wrapper ended VERIFIED_NPC_EMPTY_TAG_OK/exit0. No redundant source probe.
+- Approved fresh sfos3 metadata SHA remains
+  1189265c81f7a5dbb05d3922d717f8b2fa57468a67e96475ca97a00ce0f80fc2.
+  Parent released all holds after final verification. Preserve closed near-miss
+  gates/readiness and select genuinely new supported source premises.
+
 ## Verified correction: reject counted WriteFile's undefined C (2026-11-05 UTC)
 
 - Corrected verified source coverage is **14,299/14,351 functions,

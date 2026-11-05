@@ -46,9 +46,11 @@ public:
     unsigned char b3 : 5;
 };
 
-/* Stateless comparator tag; its (uninitialised) byte is copied into the predicate. */
-struct Empty_A890 { char c; };
-struct Pred_A890 {
+/* Paired original equal_to/binder2nd empty base/tag hierarchy; no scalar tag value. */
+struct BinaryFunction_A890 {};
+struct UnaryFunction_A890 {};
+struct Empty_A890 : BinaryFunction_A890 {};
+struct Pred_A890 : UnaryFunction_A890 {
     Empty_A890 e;
     cNPC_A890** self;
     Pred_A890(const Empty_A890& c, cNPC_A890** s) : e(c), self(s) {}

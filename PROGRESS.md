@@ -17,6 +17,10 @@ assembly because it reads an automatic integer before initialization. This
 withdraws one function and 1,600 bytes of invalid C credit. The complete retail
 rebuild still matches exactly; all report targets and 182 tests passed.
 
+The NPC pickup-state routine now uses the prototypes' empty comparator hierarchy
+in place of an artificial scalar tag. All 728 code bytes remain identical;
+this original-type correction preserves the matched-function totals.
+
 Four more completed original sections now compile as single files:
 `player_msg.c`, `Insignia.c`, `hog.c`, and `libinit.c`. Eight part files became
 four complete files in their existing prototype-derived directories. This is

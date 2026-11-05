@@ -5,6 +5,64 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Pending near-miss gate readiness under unchanged health hold (2026-11-05 UTC)
+
+- Live source baseline remains ac728baf: **14,300/14,351 functions,
+  96.616066% code, 51 remaining**. Documentation started at b2cd1535.
+  Normal recovery8 fails CreateInstance/0xd0000035 before guest/checker launch;
+  no human_46 result exists for it. Windows process inventory shows no target
+  compiler. All holds persist, shared VM untouched, prior restoration request
+  remains pending. No repeat notification or Windows target-compiler bypass.
+- Parent independently checks the pending Tracking 24/36/132B constructor
+  premises against immutable original and retail ELFs, not old Windows assembly.
+  Five emitted records (24/132 in both, 36 January only) have zero non-JAL
+  differences from shipping. Each actual 132B body calls its own cosf then sinf;
+  shipping matches the draft's canonical 121688/121928 targets. Evidence and
+  input/source hashes: parent_native_constructor_review_1105/audit.py,
+  evidence.json and NOTES.md. This is raw premise validation, not a new C gate.
+- The retail initialization-store window 1B1248..12D4 also includes the next
+  GetTransform_WorldSpace call to 132400 at 1B12CC; quaternion.z is stored in its
+  ordinary delay slot. Parent corrected an initial too-narrow two-call audit
+  assertion after inspecting all three calls. The prepared caller already has
+  this getter. No additional constructor helper/copy or new source variant.
+- Three existing lanes reviewed their pending checkers without target execution.
+  Old same-stem checkers can overwrite evidence, discard failed objects/logs
+  through compile_with, omit executable sections or fail to enforce complete
+  function sets. Use the new retained private readiness runners, not an old
+  same-stem retry. All sources and all new target gates remain **UNRUN**.
+- Graphics verify_manrender_native_borrow_gate.py now additionally requires
+  exact 60/8B emitted bodies (not aligned 64/16 spans), rejects conflicting fresh
+  native aliases and attempts metadata inventory on any failed compiler object.
+  Existing all-section/function/executable-coverage/full-diagnostic retention
+  stays intact. manrender_pending_runner_static_review.json records source and
+  runner hashes/virtual slot 58. No new graphics source premise was found.
+- Gameplay collision_review_1104/run_pending_gate.py and pending_gate_plan.json
+  prepare separate CheckBullet 48/40B, Machine 40/88B and Generator field-only
+  caller 1364+96B/table 24B commands. POST_RECOVERY_READINESS.md contains exact
+  sequential commands and source/helper ownership limits. Execution is sfos3
+  only, requires explicit parent release plus parent-approved fresh metadata
+  hash, uses an exclusive lane lock and unique UTC/UUID evidence directories.
+  Full logs/objects/sections/symbols/relocations/calls and ancillary results stay
+  retained; readable failed/partial objects get best-effort inventories with
+  parse errors visible. Exact defined-function sets reject extra known MATCH
+  helpers too; existing AllocGuard/header ownership must still be reviewed.
+- Human private run_pending_match.py/pending_runner_spec.json prepare pinned
+  Tracking memory-contract, active constructors, dependent native caller and
+  ResultPose outer-owner cases. Tracking caller remains conditional on both
+  passing primitive receipts with matching source/compiler/flags/fresh metadata
+  and intact full objects. RUNNER_READINESS.md has exact sequential commands.
+  Explicit parent release and approved fresh-cache SHA are required; readable
+  failed objects, all symbols, JAL/JALR/branch-link calls and executable coverage
+  stay visible. Old checkers were archived before guarded-entrypoint repair.
+  Seven Python AST checks and four unchanged source hashes pass; the runner's
+  runtime behavior is still untested. No runner execution substitutes for
+  health/known-unit/release.
+- Parent independently checks Python syntax only for completed private runner
+  changes. Synchronized report SHA remains
+  9bc8d0d12c564731636b617b7f6bd7007396bdf22fa13a2e4656a26dc375ed75.
+  No source/config/tool integration, full build, C credit or push. Root user
+  scratch and all previous successful/failed experiment artifacts are intact.
+
 ## Two isolated native-owner drafts while compilers remain held (2026-11-04)
 
 - Liveca43d2e2; verified source ac728baf still **14,300/14,351,

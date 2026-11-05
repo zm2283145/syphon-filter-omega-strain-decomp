@@ -5,6 +5,61 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Native caller drafts and held-source input reviews (2026-11-04)
+
+- Live Git7a526920; last verified source ac728baf, **14,300/14,351,
+  96.616066%,51 remaining**. Normal parent guest health attempt still fails
+  CreateInstance/0xd0000035 BEFORE the guest/checker starts. Prior known-unit
+  success predates this renewed failure. All three compiler holds remain;
+  no reset/shutdown/service change, source integration or match credit.
+- Tracking now has separate UNRUN semantic-AA and actual-native-axis caller
+  drafts. BOTH original Tracking bodies lack the shipping-added180-degree
+  branch: do NOT substitute the paired120B enum-axis constructor there.
+  Actual shipping1B1248..12CC builds vector(0,0,1,0) atsp1B0, copies XYZ/angle
+  into axis-angle1C0/1CC, then cos/sin quaternion250. This supports January's
+  actual cAxisAngle(const cVector&,float)36B, not the inactive enum overload.
+  October has NO emitted36B witness; no false paired standalone claim.
+- Actual active constructor gate source tracking_native_active_constructors.c
+  in human_review_1104 prepares24B vector(float4),36B vector-axis and132B
+  quaternion(axis-angle). Checker suffix _check.py; all UNRUN. Require health
+  plus known matched human_46, explicit release, exact scalar/add44 memory
+  repair gate, and all actual active constructor gates before ONE caller trial.
+  Native caller tracking_quaternion_weighted_native_axis_caller_draft.c SHA
+  ec7e91c8b33b806008d57cc3be5cac2b3fbc3e1af93d26fbfffecf85cb465833.
+  Diff/manifest prove vector V/position helper region/position expression
+  unchanged. AA semantic draft kept separate. Fully initialized owned values
+  stay alive through consumers; inherited partial ABI/constraint caveats remain.
+- CheckBullet's UNRUN bullet_native_length_draft.cc changes ONLY free Length
+  calls to actual const members, retaining both zero seeds/shipping clipping.
+  Paired source lines prove named center is initialized then subtracted before
+  GetLength, and aimAt.y zero precedes GetLengthSquared. No lifetime/copy
+  deletion follows. bullet_receiver_ownership.json/bullet_composition.json
+  retain exact sources/hashes/dependencies; native48/40 gates still UNRUN.
+- Camera independent return audit confirms owned member returns in BOTH
+  versions and retail (Jan self+70,Oct+60,retail+70), no local-result escape.
+  Original1312/1024B versus shipping2136B are real behavior differences.
+  Shape search's19 supposed sphere matches per prototype are unrelated
+  VectorKey records, not permission for a sphere/helper alias. Existing
+  matrix108/scale44 proofs and failed scale caller were not repeated.
+  collision_review_1104/camera_value_graph_review.json closes this premise.
+- Graphics ManDMA raw3472B bodies are identical in both prototypes and retail;
+  zero calls/COP2,62LQ/58SQ, all120 wide accesses based on SP. Scalar/pointer
+  local trees contain no aggregate-valued local. No Aim-like removable class
+  copy/returned-value graph emerges. Ordinary3232B delay baseline still fails;
+  historical90 transcribes scalar DIV/MFLO and remains research-only.
+- Constructor QZero clears specific hand/weight/channel byte ranges, conditional
+  on valid construction/reaching the clear. Parent independently checks66/56
+  actual cMan records: preserved+2C04 member is cSkeleton*, and BOTH ctor DIEs
+  name local bones. Existing physical source reads/preserves that input before
+  clearing. The clear does NOT prove its incoming lifetime, whole-constructor
+  defined behavior, external blend storage, aliasing or signed-range contracts.
+  No initialization/precondition invented, no accepted source altered.
+  parent_mandma_input_review_1104/evidence.json preserves precise limits.
+- Three separate lanes continue Windows-only near-miss reviews while held:
+  human Jump/Tracking, graphics ManRender, gameplay Machine/CheckBullet. Root
+  user drafts intact. These are source-evidence checkpoints, not full-retail
+  rebuilds/new C matches. Continue from exact pending gates after verified health.
+
 ## Successive native-helper reviews and bounded SDK check (2026-11-04)
 
 - Fresh sfos3 report/rank remain **14,300/14,351,96.616066%,51 remaining**.

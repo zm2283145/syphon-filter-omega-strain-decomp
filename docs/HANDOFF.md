@@ -67,10 +67,32 @@ This is the working state and the routine for whoever continues this project
   current signed size>0. Existing active matrix/color/iterator/call lifetimes
   were already censused. interface_size_boundary.json closes this input
   question; original packed-color expansion/iterator emission is still missing.
-- Current next lanes: human HandleDeath, graphics func_003E57B0, collision
-  GetCollisionDist's synchronous output contract. Read complete histories;
-  compile only for a genuinely new primary-supported source premise. No full
-  build or source acceptance occurred in this research checkpoint.
+- Further Death and Pack reviews also close without a source trial. Death's
+  natural7240B/17 already represents the owned playback group, resolver output,
+  selected crossfade value, two56B event lifetimes and101 ordered targets.
+  Remaining8 scheduling/9 local-address findings need original packet-install
+  header/lexical context; old8 scaffolds remain rejected. Pack's paired cPlane
+  assignment16/C8/ctor80/dtor68/ctor24 do not identify the retail-added96/8/44
+  helpers. Current active plane outputs are already represented; no alias or
+  repeat true-plane/Dest-destructor trial. death_operation_closure_1105.json
+  and pack_plane_native_ops.json bind these bounded reviews.
+- GetCollisionDist604B/20 already has exact4 conditionals,10 direct targets
+  and one indirect call; keep the actual Length zero seed. A distinct paired
+  LOS service control audit shows mode0's normal-return graph reaches the
+  blocked-byte setter, and the core writes the intersection before explicit
+  true. Parent independently checked retail13A5D0/13A5DC and3C2998/3C2A34.
+  The service copies point/face output even on misses; complete definedness
+  there and underlying indirect callbacks remain UNPROVED. This is a bounded
+  control/output result, not whole-engine or whole-source legality approval,
+  a reason to add an output seed, or a new C match. See collision_review_1104/
+  gcd_los_output_boundary_review.json and retained raw paired service bodies.
+- Human's bounded new-lead search currently identifies no distinct unused
+  primary witness that changes its safest remaining callers. Preserve readiness
+  and failure artifacts; do not manufacture a source/context grid or repeat
+  closed audits. New rounds require a genuinely new supported source premise.
+  Parent answered the user's direct status question candidly: no new fully
+  verified function matches in recent rounds. Automatic follow-up stays active.
+  No full build or source acceptance occurred in this research checkpoint.
 
 ## Actor, requirement helper and repaired PlayerInput reviews (2026-11-05 UTC)
 

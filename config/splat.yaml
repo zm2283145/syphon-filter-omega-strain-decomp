@@ -4030,7 +4030,7 @@ segments:
       - [0x3526D0, c, Libs/SFOLobby/SFOLobby/SFOLobby_Main_3]
       - [0x352A70, c, Libs/SFOLobby/SFOLobby/SFOLobby_Main_4]
       - [0x3536B0, c, Libs/SFOLobby/SFOLobby/SFOLobby_Main_5]
-      - [0x353C70, c, Libs/SFOLobby/SFOLobby/SFOLobby_Main_2]
+      - [0x353E20, c, Libs/SFOLobby/SFOLobby/SFOLobby_Main_2]
       - [0x353F30, c, Libs/SFOLobby/SFOLobby/SFOLobby_Headset]
       - [0x354110, c, SFOGame/Source/GuiStartMenu]
       - [0x354120, c, SFOGame/Source/GuiStartMenu_2]

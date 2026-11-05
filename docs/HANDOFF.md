@@ -5,6 +5,66 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Verified Init-only Main source grouping (2026-11-05 UTC)
+
+- Verified coverage remains **14,299/14,351 functions, 96.572365% code,
+  52 remaining**, with3,535,576/3,661,064 code bytes and5615 units/5566 complete.
+  This groups an existing420B C function with confirmed original neighbours;
+  it adds ZERO matched functions and does not complete Main or reduce its five
+  part files. The ordinary near-miss readiness findings below remain closed.
+- With no supported new caller trial, parent selected a distinct secondary
+  ownership question. Graphics and parent checked the five Main parts in TEXT
+  order: Main, Main_3, Main_4, Main_5, Main_2. Both original ELFs give GLOBAL
+  direct SFOLobby_Main.cc definitions for23 mapped functions, including all
+  five Main_5 functions and Main_2's Init/constructor. Parent independently
+  checked both ELF hashes and the seven selected raw definition chains.
+  main_parts_ownership.json SHA
+  2083c1e577a233f52881a03acdba29437194549f66d0b20d3fcc9420cff232cb;
+  graphics_review_1104/MAIN_PARTS_OWNERSHIP.md retains boundaries and limits.
+- The Main_3 caller4526D0/getter452A60 and Main_4 callback452A70 still lack
+  paired identity/owner evidence. The callback's address use does not resolve
+  that gap or its native ABI. Whole Main_5+Main_2 is also blocked by separate
+  data word3C193C..3C1940; do not absorb it. The historical unspecified Main
+  0xD10/0xD00 failure remains closed. No whole-part retry or header helper move.
+- The NEW supported scope moves ONLY Init453C70 into Main_5. Its block defines
+  no data/static/literal. Constructor453E20 and its12B MediusLobby literal
+  remain in Main_2, while Main_5 retains only its original44B rodata. Existing
+  declarations are reconciled with the preceding definitions; seven list and
+  two receiver pointer casts preserve the actual arguments. No call, operation,
+  initializer, alias, pragma or compiler profile was added. Existing partial
+  external ABI views and the retained constructor's global-view macro remain
+  qualified; this is not whole-source/type certification.
+- Exactly TWO sequential private checks passed: prefix6 functions and tail1,
+  whole linked text/padding,44B rodata/12B data, empty undefined/literals and
+  no extra executable functions or nonzero unowned executable bytes. Parent
+  inventoried71/18 linked calls. Complete sources, commands/logs, objects,
+  sections, symbols and relocations survive in parent_main_partial_1105/runs/
+  20261105T112457Z-36cae5a6. Prefix object SHA
+  43911d9884119c963752a9ddee48f444e0f8e614542608e2d60ebf11e8887c24;
+  tail SHAfe8ac82a2e64d03701633ff05ba0c4d552e366f64631c592ed35d7bbe41a1a67.
+- All THREE agents acknowledged holds before integration. Only the two Main
+  files and text boundary353C70->353E20 changed; data boundaries, compiler
+  overrides, tu_ranges and unknown owners remain unchanged. Full wsl_round.sh
+  rebuilt both units/all report targets, passed182 tests, synchronized complete
+  src/config/include/report and printed WSL_ROUND_OK. Post-round human_46 is
+  ALL3 MATCH/empty ancillary; full synchronized-tree and live-source hashes
+  passed. Entire rebuilt retail SHA remains
+  9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+  final_verification/summary.json retains receipts; wrapper finished
+  VERIFIED_MAIN_PARTIAL_OK/exit0. parent_review.json/post_round_review.json
+  retain independent checks.
+- Only the two Main report-unit entries changed. Function fields are identical
+  except expected object-relative addresses: Init0->1472, ctor432->0. All seven
+  remain100%; aggregate fuzzy96.57252->96.57250 changes no matched coverage.
+  Two overly broad preliminary report assertions and corrected diagnostics are
+  retained; no comparer mask, source change or compiler retry followed them.
+  New report SHAa6fd1121cf797185cf24d4f94e8a247e7d2f26eecac4c0d7dc4632f021068372.
+  NEW approved sfos3 check_symbols SHA
+  faff78096721697c2ffa43a47126c3f1d11d83b586db9c8ac7cb7f778cdba95d
+  supersedes10da... below; types.h/checker unchanged. All nine user drafts are
+  unchanged. Parent releases holds after final verification; no repeat of this
+  completed Init-only proof or blocked whole folds.
+
 ## Near-miss readiness after Lobby verification (2026-11-05 UTC)
 
 - Live source remains7668b3bf, **14,299/14,351 functions, 96.572365% code,

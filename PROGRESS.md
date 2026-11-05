@@ -1,9 +1,9 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-11-03)
+## Latest verified snapshot (2026-11-05)
 
-The current report records **14,300/14,351 functions, 96.62% matched code,
-and 51 functions remaining**. Documented original handwritten assembly counts
+The current report records **14,299/14,351 functions, 96.57% matched code,
+and 52 functions remaining**. Documented original handwritten assembly counts
 under the existing source policy; unfinished C/C++ candidates do not count.
 The complete executable, including remaining assembly, reproduces retail
 SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
@@ -11,6 +11,11 @@ SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
 See [the current handoff](docs/HANDOFF.md) for active matching work, validation
 and known blockers, and [the saved report](progress/report.json) for exact
 totals. The entries below are historical, with their original dates and counts.
+
+One older SDK file-writing reconstruction was returned to ordinary unmatched
+assembly because it reads an automatic integer before initialization. This
+withdraws one function and 1,600 bytes of invalid C credit. The complete retail
+rebuild still matches exactly; all report targets and 182 tests passed.
 
 Four more completed original sections now compile as single files:
 `player_msg.c`, `Insignia.c`, `hog.c`, and `libinit.c`. Eight part files became

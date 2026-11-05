@@ -2006,7 +2006,7 @@ segments:
       - [0x1B8C10, c, lib/func_002B8C10]
       - [0x1B9108, asm]
       - [0x1B96D0, c, lib/func_002B96D0]
-      - [0x1B98D0, c, lib/func_002B98D0]
+      - [0x1B98D0, asm]
       - [0x1B9F10, c, lib/func_002B9F10]
       - [0x1BA110, c, lib/func_002BA110]
       - [0x1BA220, c, lib/func_002BA220]

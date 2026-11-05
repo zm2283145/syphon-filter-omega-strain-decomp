@@ -5,6 +5,58 @@ This is the working state and the routine for whoever continues this project
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
 
+## Verified correction: reject counted WriteFile's undefined C (2026-11-05 UTC)
+
+- Corrected verified source coverage is **14,299/14,351 functions,
+  96.572365% code, 52 remaining**. Matched code is3,535,576/3,661,064B;
+  5615 report units/5566 complete. This supersedes ac728baf's source-credit
+  snapshot below. No new ordinary C match: one older1600B C match is rejected.
+  The entire rebuilt retail ELF remains byte-identical, SHA-256
+  9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+- The separate COUNTED SDK routine func_002B98D0 read automatic int position
+  in initial-allocation max(size,position), before its first position=off.
+  This is not the already-rejected unmatched CreateFile2B9108. Fresh sfos3
+  retail has SP+2A8 loads at2B9B04/2B9B10 before first store2B9BC4; no earlier
+  pointer to that local is passed out. The historical acceptance explicitly
+  admitted this read. An unchanged fresh compiler check still MATCHes1600B,
+  empty undefined/data/literals; byte equality does not establish defined C.
+- Independent human review confirms benign mode8417,size0,cl=-1,extra0,
+  off0,len1 passes the routine's guards with successful allocation calls.
+  Producer2B5490/dispatcher2B5BA8 do not exclude initial allocation; accepted
+  chain trace(-1) returns0 and search/insertion preserve the entry. Primary
+  RETAIL CreateFile sets non-directory cluster=-1/size0 at2B929C..2B9398 and
+  calls insertion2B93FC. A root-level new-file path avoids CreateFile's separate
+  uninitialized-n branch. No complete runtime-state enumeration is claimed.
+- Both unchecked clock calls also lack a guarantee of initialized timestamp
+  bytes: accepted2BBF98 can return0 without writing output. The int read is
+  the decisive undefined-C defect; do not overstate every unsigned-char read
+  as a proven trap. No guessed position initializer, incoming-stack ABI, RTC
+  seed, success precondition or ordinary scalar-assembly transcription.
+- Parent preserved the original C/config/report and root user-draft hashes,
+  then removed only that C source/override and restored ROM1B98D0 to ordinary
+  UNMATCHED asm in its existing SDK section. No handwriting reclassification
+  or new source/assembly credit. Prior source, complete object/section inputs
+  and fresh retail windows remain private in parent_writefile_definedness_1105.
+  Its first private harness missed the configure import path AFTER retaining
+  the object; continuation compared that SAME object without recompiling.
+  This was no VM/compiler failure. Independent human review and addendum are
+  in human_review_1104/writefile_definedness_1105/review-20261105T073252Z-dbcaf92f.
+- All THREE agents acknowledged holds before integration. Full wsl_round.sh
+  rebuilt every objdiff target, passed182 tests, synchronized src/config/include
+  and report, and printed final WSL_ROUND_OK. Parent then verified full SHA,
+  exact new counts, complete synchronized-tree hashes and human_46 ALL3 MATCH
+  with empty ancillary. final_verification/summary.json and all logs preserve
+  receipts; wrapper finished VERIFIED_WRITEFILE_WITHDRAWAL_OK/exit0.
+- NEW approved sfos3 check_symbols SHA is
+  1189265c81f7a5dbb05d3922d717f8b2fa57468a67e96475ca97a00ce0f80fc2;
+  saved progress/report.json SHA is
+  f8dfbd69158248e37852669072a1a07dcb8ab37453624f49ae3f4be0f3939b22.
+  Old5420... cache bindings below are historical, not approval for new runs.
+  Parent explicitly RELEASED all three holds after verification. No full build
+  remains pending. Graphics Init and collision Sweep also closed their bounded
+  unused-witness questions without a new probe; see latest lane readiness notes.
+  Continue only genuinely new supported premises, preserving all prior failures.
+
 ## Aim, Monster, SDK producer and fileman ownership reviews (2026-11-05 UTC)
 
 - Live fbe06765; verified source remains ac728baf at **14,300/14,351 functions,

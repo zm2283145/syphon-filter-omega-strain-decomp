@@ -2088,7 +2088,6 @@ segments:
       - [0x1C6370, c, SFOGame/Source/NetCreateBlastMsg]
       - [0x1C65E0, c, SFOGame/Source/NetCreateBlastMsg_3]
       - [0x1C6690, c, SFOGame/Source/NetCreateCharacterMsg]
-      - [0x1C7560, c, SFOGame/Source/NetCreateCharacterMsg_4]
       - [0x1C7810, c, SFOGame/Source/NetGenerator]
       - [0x1C7C00, c, main/gameFrontEnd/func_002C7C00]
       - [0x1C7C40, c, main/gameFrontEnd/gameFrontEnd_2C7C40]

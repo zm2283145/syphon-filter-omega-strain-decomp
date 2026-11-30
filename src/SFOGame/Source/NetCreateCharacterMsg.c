@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/NetCreateCharacterMsg: 5 files, 002C6690-002C72A0
+ * SFOGame/Source/NetCreateCharacterMsg: 7 files, 002C6690-002C7560
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -88,11 +88,13 @@ void cHuman_CreateGobjController(Actor* a, int n, int b, Comp* c);
 void cHuman_CreateGobjController(void*, int, int, void*); /* merge_units */
 #define cHuman_CreateGobjController(a0, a1, a2, a3) (cHuman_CreateGobjController((void *)(a0), (a1), (a2), (void *)(a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cGOBJ_SetHitpoints(Actor* a, int h, int f);
 #endif /* merge_units */
 void cGOBJ_SetHitpoints(void*, int, int); /* merge_units */
 #define cGOBJ_SetHitpoints(a0, a1, a2) (cGOBJ_SetHitpoints((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 void cMessage_ctor_cMessageNameR(void* e, char* t);
 void QueueMessage_cMessageR_cSystemP_int(void* e, Actor* a, int f);
@@ -103,17 +105,20 @@ int cNetObj_AddSystem(int id, int b, Actor* a);
 int cNetObj_AddSystem(int, int, void*); /* merge_units */
 #define cNetObj_AddSystem(a0, a1, a2) (cNetObj_AddSystem((a0), (a1), (void *)(a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cHuman_SetNetworkID(Actor* a, int id);
 #endif /* merge_units */
 void cHuman_SetNetworkID(void*, int); /* merge_units */
 #define cHuman_SetNetworkID(a0, a1) (cHuman_SetNetworkID((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cHuman_SetupNetworkFields(Actor* a, int r);
 #endif /* merge_units */
 void cHuman_SetupNetworkFields(void*, int); /* merge_units */
 #define cHuman_SetupNetworkFields(a0, a1) (cHuman_SetupNetworkFields((void *)(a0), (a1))) /* merge_units */
+
 
 }
 
@@ -333,11 +338,13 @@ void cGOBJ_SetHitpoints(Actor_002C6B70* a, int h, int f);
 #endif /* merge_units */
 #define cGOBJ_SetHitpoints(a0, a1, a2) (cGOBJ_SetHitpoints((void *)(a0), (a1), (a2))) /* merge_units */
 
+
 Comp* cNetPlayer_ctor(void* p, int a, Actor_002C6B70* o);
 #if 0 /* merge_units */
 void cHuman_CreateGobjController(Actor_002C6B70* a, int n, int b, Comp* c);
 #endif /* merge_units */
 #define cHuman_CreateGobjController(a0, a1, a2, a3) (cHuman_CreateGobjController((void *)(a0), (a1), (a2), (void *)(a3))) /* merge_units */
+
 
 unsigned char cHuman_IsInvulnerable(Game*);
 void cHuman_SetInvulnerable(Actor_002C6B70* a, int f);
@@ -346,15 +353,18 @@ int cNetObj_AddSystem(int id, int b, Actor_002C6B70* a);
 #endif /* merge_units */
 #define cNetObj_AddSystem(a0, a1, a2) (cNetObj_AddSystem((a0), (a1), (void *)(a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cHuman_SetNetworkID(Actor_002C6B70* a, int id);
 #endif /* merge_units */
 #define cHuman_SetNetworkID(a0, a1) (cHuman_SetNetworkID((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cHuman_SetupNetworkFields(Actor_002C6B70* a, int r);
 #endif /* merge_units */
 #define cHuman_SetupNetworkFields(a0, a1) (cHuman_SetupNetworkFields((void *)(a0), (a1))) /* merge_units */
+
 
 void Hud_AppendCalloutName(char*, Actor_002C6B70*, int, int);
 void cHud_SetCallout(int, char*, char*, int, int, int, float, float);
@@ -649,19 +659,24 @@ typedef struct {
     short count;
     char pad60[0xC];
 } SaveHeader;
-extern int NetRegisterMessageStart(void* stream);
+extern int NetRegisterMessageStart(void);
+#if 0 /* merge_units */
 extern int NetMessageField(SaveHeader* hdr, void* dst, int size, int count);
-extern int NetRegisterApplicationMessage(int* out, void (*cb)(void));
-extern void netCreateNPC_netCreateNPCCallback(void);
+#endif /* merge_units */
+int NetMessageField(void* f, void* buf, int size, int count); /* merge_units */
+#define NetMessageField(a0, a1, a2, a3) (NetMessageField((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
-/* Reads the save header fields in order; returns the first error, or 0. */
-int netCreateNPC_InitNet(void* stream)
+extern int NetRegisterApplicationMessage(void* out, void* cb);
+extern int netCreateNPC_netCreateNPCCallback(int, int, int, void*);
+
+/* Registers NPC message fields and records the handle on success. */
+void netCreateNPC_InitNet(void)
 {
     SaveHeader hdr;
     int handle;
     int err;
     hdr.vtable = D_004DE158;
-    err = NetRegisterMessageStart(stream);
+    err = NetRegisterMessageStart();
     if (err == 0) {
         err = NetMessageField(&hdr, &hdr.version, 4, 1);
         if (err == 0) {
@@ -689,8 +704,111 @@ int netCreateNPC_InitNet(void* stream)
             }
         }
     }
-    return err;
+    return;
 }
+#undef NetMessageField /* merge_units */
 static inline void merge_flush_func_002C7460(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002C7460 */
+
+/* merge_units: begin func_002C7560 */
+#pragma push /* merge_units */
+typedef struct {
+    void* vtable;
+    int version;
+    int header[6];
+    int count;
+    short ids[6];
+    char data[0x400];
+} Save7560;
+extern int NetMessageField(void* f, void* buf, int size, int count);
+#if 0 /* merge_units */
+extern int NetRegisterApplicationMessage(void* out, void* fn);
+#endif /* merge_units */
+#define NetRegisterApplicationMessage(a0, a1) (NetRegisterApplicationMessage((a0), (a1))) /* merge_units */
+
+extern void netCreatePlayer_netCreatePlayerCallback(void);
+void netCreatePlayer_InitNet(void)
+{
+    int handle;
+    Save7560 f;
+    f.vtable = D_004DE148;
+    NetRegisterMessageStart();
+    if (NetMessageField(&f, &f.version, 4, 1) == 0 &&
+        NetMessageField(&f, f.header, 4, 6) == 0 &&
+        NetMessageField(&f, &f.count, 4, 1) == 0 &&
+        NetMessageField(&f, f.ids, 2, 6) == 0 &&
+        NetMessageField(&f, f.data, 1, 0x400) == 0 &&
+        NetRegisterApplicationMessage(&handle, netCreatePlayer_netCreatePlayerCallback) == 0)
+        D_0051EE70 = handle;
+}
+#undef NetRegisterApplicationMessage /* merge_units */
+static inline void merge_flush_func_002C7560(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002C7560 */
+
+/* merge_units: begin func_002C7630 */
+#pragma push /* merge_units */
+#pragma opt_propagation off
+#pragma cplusplus on
+
+extern "C" {
+extern void* cMemMan_Allocate(int pool, int size, char* file, int line);
+extern char D_004AC960[];
+extern char D_004DE168[];
+extern unsigned char D_005721D0;
+extern unsigned char D_005723C8;
+#if 0 /* merge_units */
+extern void netCreateNPC_HandleNetNPCCreate(void* msg, int target);
+#endif /* merge_units */
+#define netCreateNPC_HandleNetNPCCreate(a0, a1) (netCreateNPC_HandleNetNPCCreate((Msg *)(a0), (a1))) /* merge_units */
+
+extern void cNetObj_AddHumanToQueue(int target, int id, void* msg, int flag);
+}
+
+struct V6 { float f[6]; };
+
+struct MsgBase {
+    void* vt;
+    MsgBase(const MsgBase&) { vt = D_004DE168; }
+};
+
+struct MsgMid : MsgBase {
+    MsgMid(const MsgMid& o) : MsgBase(o) { vt = D_004DE158; }
+};
+
+struct Msg7630 : MsgMid {
+    int id;
+    V6 v;
+    short arr[6];
+    char name[0x20];
+    unsigned char c1;
+    unsigned char c2;
+    short slot;
+    static void* operator new(unsigned int size) {
+        AllocGuard guard;
+        return cMemMan_Allocate(0, size, D_004AC960, 0x2D);
+    }
+};
+
+extern "C" int netCreateNPC_netCreateNPCCallback(int unused1, int unused2, int target, void* src)
+{
+    if (!D_005723C8) {
+        D_005723C8 = 1;
+    }
+    Msg7630* s = static_cast<Msg7630*>(src);
+    if (D_005721D0) {
+        if (D_005721D0) {
+            netCreateNPC_HandleNetNPCCreate(s, target);
+        } else {
+            Msg7630* p = new Msg7630(*s);
+            cNetObj_AddHumanToQueue(target, s->id, p, 0);
+        }
+    }
+    D_005723C8 = 0;
+    return 0x50;
+}
+#undef netCreateNPC_HandleNetNPCCreate /* merge_units */
+static inline void merge_flush_func_002C7630(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002C7630 */

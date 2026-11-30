@@ -1,9 +1,1632 @@
+## Continuing after the verified GS match
+
+- `checkpoint_tracking_actual_accessors.json`: prefer
+  `tracking_actual_accessor_members.c`. Both originals prove actual const
+  cTreeNode Data/Parent signatures and all four const/nonconst8B bodies equal
+  respective retail. Exact C++ const8/8 primitives pass standard/full-ownedGNU
+  before replacing C pointer-return shims with actual member/reference calls.
+  MainGNU1936B/8 has identical complete linked bytes and all call targets/offsets
+  to prior. Relocation names change; no full-object identity claim. Data0/parentB0
+  retained, child storage explicitly opaque; no original whole-owner/header or
+  outer retail-signature proof. No expression/operand/ABI/context/profile grid.
+  All12 production hashes unchanged;40 remain; no integration/build/commit/push.
+- `checkpoint_result_pose_native_graph.json`: prefer
+  `result_pose_native_successor_context.c`. Actual unsigned128/refThis-reference
+  copy graph passes16/16 normal-copy and88/96 exact-inline-class math gates,
+  standard/full-ownedGNU before caller. Main changes12 real words; same1216B/
+  127 failure offsets, NOT same bytes. Every post8C operand follows one uniform
+  injective GPR-role rotation, diagnostic only; all127 still fail. Actual12B
+  vector-deleter receiver/4B compressed capacity pair with empty1B allocator
+  restores real8B member getter; direct this removes extra self alias. Genuine
+  immediate getter suffix groupGNU1216/127+8MATCH, complete main bytes equal
+  copy graph. Sym-on debug code/relocs equal, and current nested scopes also
+  flatten: no original hoist/lifetime inference. BoneList order143 worse;
+  copy-output127 differs/no gain; register hint byte/reloc-identical; natural
+  if-selector1184 wrongsize. Initial non-inline fixture100B Lerp retained;
+  corrected caller-inline fixture88/96 plus full normal16/16 all exact, nothing
+  discarded. No copy/type/hint/selector/context/decl/depth grid. All12 accepted
+  hashes unchanged;40 remain; no production edits/integration/rebuild/commit/push.
+- `checkpoint_result_pose_owner.json`: both original BoneIk records prove
+  256B, six exact offsets and nHumanIk namespace. Unify separate enum-only and
+  physical field classes into one original identity; assert offsets/size.
+  Prefer `result_pose_private_rotation_selector.c`, whose mechanically unchanged
+  rotation selector is explicitly a private reconstruction, no original GetRot
+  API/body claim. Every allocation/relocation stays1216B/127; partial subviews
+  remain. No selector/namespace/return/depth grid. UpstreamHEAD stillb8ecd7b8;
+  read-only public exact-symbol searches find no original codec/SDK witness.
+  All12 accepted hashes unchanged;40 remain; no production edits/integration/
+  rebuild/fetch/pull/commit/push.
+- `checkpoint_result_pose_providers.json`: actual original bone data getter
+  returns cBone*&;8B provider exact standard/full-ownedGNU before caller.
+  Prefer `result_pose_data_reference_contract.c`: both Begin/End result views
+  corrected, every allocation/relocation stays1216B/127. Genuine unchanged
+  ApplyGunRecoil860B immediate predecessor MATCHes first; literal shared-TU
+  control fullGNU860MATCH+1216/127, complete main bytes equal prior. All helpers
+  and allocated metadata retained. No further prefix/context grid. Type-signature
+  channel finds7 providers per original, no quaternion-return BoneIk/eAnimSource
+  provider; finite negative only, GetRot still unknown. All12 accepted hashes
+  unchanged;40 remain; no production edits/integration/rebuild/commit/push.
+- `checkpoint_request_matrix_contracts.json`: Death now prefers
+  `death_native_request_reference_contract.c`: true leading request reference
+  types from both originals; retail extra float retained. Every allocated byte
+  and relocation equals7240B/8 reference. No inline installer/layout recovered.
+  Both original scalar matrix ctor/Set104B bodies equal retail; actual Set
+  returns cMatrix&. Member104B independently MATCH standard/full-ownedGNU
+  first. Actual default+Set caller17792B/46 has all306 native calls/offsets and
+  48Bdata exact; retain Player27. Same46 as old void C shim is NOT byte/reloc
+  identity. Identical ctor/Set bodies do not permit target substitution. No
+  constructor/visibility/type/depth grid. All12 accepted hashes unchanged;
+  40 remain; no production edits/integration/rebuild/commit/push.
+- `checkpoint_mem_void_native_pair.json`: both originals prove actual
+  four-argument static Deallocate(int,void*,constchar*,int), including unused
+  first formal recorded in October.76B body independently MATCH standard and
+  full-ownedGNU before both caller compositions. Keep actual204B Allocate;
+  prefer `mem_void_native_allocator_pair.c`. Every allocated byte/relocation
+  equals1492B/17raw +normal120B Timer reference. Inline bin Init remains
+  unresolved; no new count or extension. All12 accepted hashes unchanged;
+  40 remain; no production edits/integration/rebuild/commit/push.
+- `checkpoint_mem_void_allocator.json`: actual204B static Allocate body
+  independently MATCHes standard and genuine full-ownedGNU before caller.
+  Compose true four-argument/formal-reassignment/default-bin/recursive Init
+  graph into both void-initializer allocation sites, replacing simplified
+  AllocMM. All allocated bytes AND relocation identities equal1492B/17raw
+  reference plus exact normal120B Timer destructor. Prefer
+  `mem_void_actual_allocator_composition.c`. Bin Init inline body/interface
+  remains inferred, no source-wide/original-image certificate or new credit.
+  All12 accepted hashes unchanged;40 remain; no integration/rebuild/commit/push.
+- `checkpoint_player_transform_contracts.json`: prefer
+  `player_input_native_transform_contracts.c`. Both original records prove
+  E8/F4 actual const cMatrix value returns; actual const cVector E4 retained.
+  Restore known game method names, remove obsolete Ev40/MtxR transform return
+  placeholders and return-type template. Every allocated byte AND relocation
+  identity equals17792B/27 GNU reference;48BdataMATCH,native4192Bframe.
+  Physical virtual-slot view is explicit, not complete cGOBJ owner recovery;
+  Euler/scaffold questions from prior checkpoint remain. All12 accepted hashes
+  unchanged;40 remain; no production edits/integration/rebuild/commit/push.
+- `checkpoint_player_euler.json`: both original class records prove Euler
+  xyz+uintpad at0/4/8/12,16B. Actual8B default/20B xyz/32B xyz-only copy ctor
+  bodies independently MATCH retail. True Euler owner/const-ref-result ABI,
+  opaque physical copies without scalar pad reads, and removal of two inherited
+  overwritten-zero PADDUB scaffolds gives17768B,24B short,48B jump dataDIFF;
+  all306 ordered direct targets equal. Original inline assignment remains
+  unresolved. Closest17792B/27 is diagnostic, no whole-source certificate.
+  Actual nontrivial matrix named-value control17792B/67,dataMATCH, is worse.
+  PrototypeControls320/304 andCamera2512/2416 differ; do not transplant layouts
+  or invent padded/method-only receiver classes. No receiver trial performed.
+  All12 accepted hashes unchanged;40 remain; no integration/commit/push.
+- `checkpoint_player_frame.json`: PlayerInput17792B/439->27 after removing
+  inherited unused320B V4[20] and dead constructor. Full1C0 sound storage and
+  returned matrix/vector lifetime repairs remain. Frame now native4192B;
+  all306 direct calls/362 conditional words/9 indirect calls and offsets exact;
+  48B jump table MATCH. Prefer `player_input_typed_matrix_members.c`, whose
+  allocations/relocations equal no-dummy GNU reference. All27 failures remain;
+  existing PADDUB scaffolds/H2b w require review, no source-wide certificate.
+  Debug stack map identified real dummy; no invented union/overlap was used.
+  Genuine full-expression control135 and actual-matrix control46 are closed.
+  Jump explicit base/action copy composition passes112B primitive gate first;
+  all allocated bytes/relocations equal actual-reference4608B/36 +exact normal
+  dtors. Prefer `jump_verified_base_copy_composition.c`. All12 accepted hashes
+  unchanged;40 remain; no integration, production rebuild, commit or push.
+- `checkpoint_owned_native_groups.json`: genuine whole-owned GNU links
+  confirm Jump4608B/36 +normal112/96B destructors exact, Interface1388B/192
+  +all3 iterators exact, allocator1492B/17raw +Timer120B exact. Duplicate ELF
+  section NAMES only are made unique; every payload/symbol/relocation is pinned
+  unchanged before GNU. All helpers/allocated metadata remain; unknown exception
+  metadata is explicitly placed beyond retailROM for diagnostics, not a game
+  image/original metadata-layout proof. Every raw difference still fails.
+  Jump now prefers `jump_original_reference_copy.c`: actual original refThis
+  reference/128-bit local graph passes16B C++ ctor gate first. Two actual ADDIU
+  pointer setups6FC/700 swap; same36 failure offsets/calls/relocs and exact dtor
+  payloads, NOT same main bytes. Allocator1000/1491 real caller-value runs
+  finish unchanged20standard/17raw. Jump queue search reaches8000 attempts,
+  only91 actual compiler runs/one scored baseline, unchanged36. Both closed
+  without extension.12 complete/40 remain; work continues without integration.
+- `checkpoint_call_copy_controls.json`: Interface now prefers truthful
+  `interface_copy_memory_contract.c`, after native40B/40B copy gates and both
+  prototypes/five matched retail caller witnesses prove assignment23E150.
+  Every allocation/relocation stays1388B/192 plus3 exact iterators;750/2120
+  real color-call expression runs finish unchanged. Ledge ordinary separate
+  ctor184B MATCH, but generated wrapper120B fails; one depth-one mechanism
+  gives148B/9calls versus220B/7native and4 exact helper bodies. All diagnostic
+  init/BSS/arraydtor/unknowns retained; no Validate trial or follow-up grid.
+  Death stream-before-PG controlGNU7240B/11 has all101 calls/offsets exact;
+  remaining11 are s0/s3/s1 role-cycle words. Keep preferred8 separately. Early
+  borrowed receiver grows7248B and fails. Void allocator now prefers
+  `mem_void_clean_shared_init.c`, removing stale drop text/unused section;
+  all allocations/relocations stay1492B/20standard(17distinct)+Timer120MATCH.
+  Bounded1000 caller-value runs underway.12 complete/40 remain; work continues.
+- `checkpoint_result_pose_allocation.json`: all127 strict ResultPose words
+  differ only in integer operand fields; one injective role map covers EVERY
+  operand after the last call. This is diagnostic, not a renamed/masked match.
+  Actual original math records prove128-bit scratch/reference inputs. Both88B
+  and96B primitives independently MATCH with explicit reference addresses,
+  early-clobber and real memory effects; preferred caller now
+  `result_pose_reference_constraints.c`, every allocated byte/relocation still
+  identical to genuine GNU1216B/127. Direct block reference operands fail to
+  compile; no dependent trial for that form. Bounded1000/3046 actual caller-value
+  compiler runs finish unchanged; no reseed/extension.12 complete/40 remain.
+- `checkpoint_result_pose_selection.json`:1280 bounded native/candidate
+  instruction-execution cases pass all25 source-choice pairs, both dot-sign
+  paths,0/1/2/4 bones, weights0/.5/1, exact external writes/canaries, stack
+  reads-after-writes and saved registers. A mutated limb selector is detected.
+  Unit-quaternion/control/memory domain only, not general FP/hardware or an
+  original GetRot API proof. Preferred `result_pose_native_vector_size.c`
+  corrects the actual live unsigned32 size_ at4/data_ at8, proved in BOTH exact
+  cBone* vector-deleter instances. All allocated bytes/relocations equal the
+  genuine GNU1216B/127 reference. No new count. Agent's explicit constructor-
+  member instantiation spelling is rejected by the legacy parser; no usable
+  object/primitive or dependent caller. No force_active/dummy/syntax grid.
+- `checkpoint_death_stream_prefix.json` restores the actual live
+  `cSkaAnimationSet*` field at stream+0. Preferred research now
+  `death_native_typed_animation_set.c`; every allocated byte/relocation identity
+  equals the prior GNU7240B/8 dummy-free event/clear source. This remains an
+  explicit24B borrowed prefix. Prototype System streamC0 is NOT the retained
+  retail34 path; no original System/unused queue layout transplant. Ordinary
+  real PG copy-initialization also gives identical output; keep direct init and
+  close that spelling control. No new match/count; work continues.
+- `checkpoint_native_operation_contracts.json` closes Interface's two real
+  translation-at-site controls: independent24B VU helper and16B type-width
+  gates pass first, but whole1388B/192 stays.17 raw words change:15 GPR operands
+  and two setup words310/314 swap with their existing LO16. All3 iterators and
+  other allocations remain exact; every word stays in standard comparison.
+  Jump now prefers `jump_full_owned_copy_contract.c`:
+  both natural112B/96B destructors retained normally, copy early-clobber fixed,
+  complete original byte enum/owner extents asserted; all allocated bytes/
+  relocations still4608B/36 and both destructors exact. Existing16B copy gate
+  passes first. No weak/drop or dummy mode block; retained exception/RTTI and
+  other raw header views are not blanket certificates. Original manuals yield
+  no documented EE conversion-carrier builtin, so no guessed builtin/Vision
+  caller probe. No new count;12 complete/40 remain, work continues.
+- `checkpoint_death_defined_clear.json` supersedes the initial event8 draft.
+  The inherited dead `if(0)` assembly mode selector is removed. The EXISTING
+  real48B name clear is expanded at its actual site as volatile quadword ASM;
+  its36B native constructor body independently GNU MATCHes before the caller.
+  Final `death_native_events_defined_clear.c` remains full GNU7240B/8, with
+  every allocated byte/relocation identity equal to the eight-word diagnostic, actual
+  event-stack repair intact, all101 ordered targets/data/metadata retained.
+  Packet+9C float view is also code-identical. Deletion/nonvolatile controls
+  are7080B and fail. Actual member/const input and original msg_Int reference
+  control is7240B/95 and fails; no receiver/type/profile grid. No whole-source
+  certificate or new count:12 complete/40 remain. Shared void/int allocator
+  bin initialization also stays byte/relocation-identical1492B/17 +timer120.
+- `checkpoint_death_native_events.json` gives a stronger HandleDeath draft:
+  actual56B event/base owners and natural external ctor/dtor temporaries reduce
+  full GNU7240B text from17 to8 strict words. All9 old CFD/event stack-address
+  differences now match. Sole main/all101 ordered direct targets/48B rodata
+  pass; all exception metadata is retained. No padded wrapper, weak/drop or
+  discarded destructor. Initial `death_native_event_temporaries.c` has size,
+  byte-enum and all5 field-offset assertions. Remaining8 are the already-known
+  request-stream/PG setup schedule13FC..141C (PG call1408 versus1410). Other
+  raw ABI/header views remain caveats; no whole-source certificate, match,
+  integration or full-retail rerun.12 complete/40 remain; work continues.
+- `checkpoint_native_ownership_cleanup.json` removes Ledge's unused empty Ray
+  constructor/adapters without changing any allocated byte or relocation:
+  3716B/215 stays. Original static-array callback ABI is explicit, but automatic
+  static-array/default-argument source ownership remains unrecovered. Actual
+  paired `cMemMan::Init()` static-method definition and recursive member call
+  also preserve all1492B/17 distinct words and the120B exact timer destructor;
+  all allocated bytes and identity-resolved relocations agree. No follow-up
+  allocator overload/store/profile grid. Ledge's bounded1000/1044 compiled/
+  attempted ray-input expression search finished without improvement; native
+  helpers/types/ABI stayed frozen. No reseed/extension or new credit.
+- `checkpoint_completed_native_expression_searches.json` closes all six bounded
+  expression searches: Velocity5000, Tracking5000, Camera1500, Sphere1500,
+  GCD1500 and PositionLeg1500 compiler runs, with no improvement. Scored cases
+  and distinct emitted texts are recorded separately from rejected/failed
+  compiler runs in `expression_search_output_coverage.json`. Native helpers,
+  actual types/ABI, intrinsic operand contracts and policy stayed frozen;
+  no reseed/extension or dependent GNU/full-build rerun. GCD retains its exact
+  96B LOS destructor. A combined Velocity shortest/Dot condition also stays
+  504B/17. All12 accepted source hashes are unchanged;40 still remain.
+- **12 of the original 52 are complete; 40 remain.** Continue through the next
+  checkpoints. No commit or push was made.
+- `checkpoint_value_expression_searches.json` closes Velocity5000/7001 and
+  Tracking5000/19897 compiled/attempted searches at504B/17 and1936B/8, with no
+  improvement. Both parser baselines are text-hash-identical to prior retained
+  objects; actual C++ intrinsic/copy/type graphs and compiler policies stayed
+  frozen. No reseed/extension, GNU/model rerun, integration or new code credit.
+- Camera1500 and Sphere1500 bounded real-expression searches completed in
+  `camera_expression_search.log` and `sphere_expression_search.log`. They vary
+  real caller value temporaries, preserving exact native helper bodies, types
+  and complete interfaces. Sphere's fresh1304B/12 and macro/parser baseline
+  pass; its12 findings are all stack addresses. Any candidate requires lifetime,
+  call and full-retail gates. No field-offset edits or masked comparisons.
+- `camera_typed_zero_equivalence.json` removes the camera static-zero vector's
+  int-pointer lvalue access: direct x/y/z/w float assignments emit the same20B
+  four-store primitive. The entire2136B/13 object is allocated-byte/relocation
+  identical to the frozen caller; no scale/wrapper/ABI/profile change or new
+  credit. Ledger now prefers `camera_typed_zero.c`, with wider header/owner
+  and existing target-extension limits explicit.
+- `remaining_40_ledger.json` now consolidates all40 reviewed size/score/source
+  boundaries, including true body versus checker padding and distinct versus
+  duplicate findings. All six bounded expression searches are now completed;
+  their frozen intrinsic/type graphs are not new helper/depth grids.
+- `checkpoint_native_graph_review.json` verifies authentic R3.04 MPTP1's
+  98 MSL8100 headers are byte-identical to the original AgentData fixture.
+  No dependent header trial. Standalone unused imp-constructor specializations
+  emit no functions, so no positive primitive gate. Moving the requirements
+  destructor declaration before the containing achievement definition still
+  leaves all8 function texts identical to the816B implicit-achievement control;
+  its88B requirements body still emits. Do not claim an external boundary.
+- Velocity's one pure-output diagnostic is492B versus actual504B (checker
+  span512B), so it is rejected. The504B/17 source stays separate. A bounded
+  real-expression temporary search completed in `velocity_value_search.log`;
+  all actual C++ intrinsic/copy bodies, operand contracts, types and policy are
+  frozen. Parser-only declarations are never compiled; no agents or new credit.
+- Related Medius source remains assembly for both open targets. Native range
+  review finds no positive560B packet-owner witness: another656B frame belongs
+  to a different512B send buffer. No shared-type or Named padding inference.
+- `checkpoint_ledge_components.json` retains the actual16B face-list iterator
+  graph with defined named-component access, unsigned bit construction and no
+  unused tagged copy overload. All allocated bytes/relocations equal the freshly
+  captured3716B/215 reference. Simpler partial213 source remains separate;
+  neither matches. Existing exact8B data-getter identity only, no new code credit.
+- `pack_implicit_plane_equivalence.json` records the actual cPlane16/abcd0
+  owner and a real GNU-linked16B assignment helper match. The full typed packet
+  source remains1300B versus1460B, with exact120B normal timer and no extra
+  destination destructor. Explicit wire owners/C representation images pass
+  two2048-case byte/ABI models; these do not prove full packet equivalence.
+- Agent implicit array destruction leaves all8 emitted function texts identical
+  to the808B baseline. Both Vision C-word-image diagnostics, including live SF
+  observations between extractions, leave identical28B/oneTRUNC/oneMFC/threeSW;
+  native needs3 transfers. No dependent caller or barrier/profile grid.
+- `checkpoint_completed_search_boundaries.json` records completed Remote
+  conditional5,000/6,198 and allocator5,000/8,667 compiled/attempted searches,
+  both still four words. All earlier Remote/MPEG/Nelly20,000-case searches also
+  finished without an improvement. These search processes are now finished.
+- Agent implicit allocator construction loses a previously exact helper (9/16
+  versus10/16). Implicit achievement destruction gives816B versus actual812B,
+  retains176B frame and changes the loop cleanup to vector destruction. The
+  declaration-only specialization does not establish the intended boundary;
+  its88B array destructor still emits. Do not infer success from rounded816B
+  checker extent, suppress helpers, or launch further ownership/depth variants.
+  Append exception/void-return diagnostics both leave48B unchanged versus28B.
+- `mpeg_movie_owner_path.json` verifies the game's global decoder55C480,
+  separate heap1 buffer3, work-area/backpointer chain and error callback. The
+  single public-owner restrict control still emits exactly the old680B/four-word
+  linked text (receipt153440Z-54a6dc8d). Keep the broader nonrestrict typed source;
+  no new qualifier or pointer-order grid. Authentic list8301 changes only DEBUG
+  owner validation on Generator's path; no new caller compile was justified.
+- `tracking_tree_data_equivalence.json` is the latest Tracking view: actual
+  Data-at0/parentB0/childrenB4 inside theD0 tree base replaces whole-root char
+  storage. Unused children remain explicitly opaque. Preferred research source
+  `tracking_tree_data_view.c` is byte/relocation-identical1936B/eight words to
+  the GNU-linked reference; no blanket lifetime/constructor certificate or credit.
+- `checkpoint_local_source_searches.json` records the completed MPEG512+1524
+  real-value combinations (still680B/four words) and Nelly20,000 local AST
+  compilations (still116B/three words). Existing asm constraints, bindings,
+  signatures, layouts and compiler profiles were frozen; no dummy operations,
+  padding, remote workers or extra agents. No improving candidate or new credit.
+- AgentData's explicit scoped achievement temporary remains808B with unresolved
+  cleanup edges visible. Its cVector append primitive fails48B against actual28B
+  (checker extent32B). Native directly tail-jumps to the expected vector insert;
+  it does not call an additional push_back wrapper. No dependent caller trial.
+  Both prototype file-symbol tables lack all STT_FILE records, which cannot
+  establish audio assembly provenance. Named's560B local owner remains unproved:
+  same-size Medius/Decal classes and game cMessage-derived cNetMsg are unrelated.
+  Do not count or AST-search the old unproved body[0x20C] padding candidate.
+  Remote's constrained AST search finished20,000 compilations/24,985 attempts,
+  still580B/four words. MPEG also finished20,000/26,653, still680B/four words.
+  All12 accepted source hashes remain unchanged; no new full build was needed.
+- `checkpoint_tracking_typed_owner.json` records actual paired32B cQuatVec,
+  80B tData and B0 TreeNodeData field layouts, plus the actual reference-returning
+  Data API. `tracking_typed_transform_view.c` replaces the size-one cQuatVec and
+  char-to-quaternion cast with actual nested typed member references. Every
+  allocated byte and relocation stays identical to the GNU-linked1936B/eight-word
+  reference. Wider root/children/Human owners remain partial ABI views; no blanket
+  lifetime certificate, full header recovery, new GNU-link/model result or credit.
+  The ledger now retains this stronger source. Both original machine frame-handler
+  local lists were saved; no missing operation or new viewport/frontend premise.
+- `checkpoint_bullet_matrix_boundary.json` records the next collision audit.
+  Primary matrix refThis/reg0/reg1 quad copying independently matches40B;
+  composing it in the real value-return inversion wrapper also matches188B
+  under a genuine GNU link. Plain C copying matches40B alone but gives176B
+  in that wrapper. The original vector refThis/reg copy matches16B as well.
+- These helper matches do not complete another of the52. Bullet's corrected
+  early-clobber source remains1636B/78 standard findings (77 distinct resolved
+  words). Both inline Center windows have three GPR quad copies and an A0
+  PADDUB zero; the earlier detector omitted A0 and has been corrected.
+- Quad matrix copying restores Bullet's opening instruction sequence through
+  +0x98, but the whole caller grows to1644B. Actual value-return composition
+  gives1684B; actual in-place member gives1644B. Six genuine member declarations
+  and the verified vector copy do not fix the caller. Sound DT136B stays MATCH
+  and all ancillary findings are empty. Center remains100B/19 versus116B.
+  No source credit or production code/config edit; all12 source hashes verified.
+- The paired native hit/done flags are unsigned char; fixing the draft bools,
+  and restoring its recorded xzdist local, leave1644B unchanged. Later reading
+  `resume_fire_1102/check_bullets/NOTES.md` confirms this prefix/size problem was
+  already closed there. The latest receipts independently confirm that result;
+  do not restart copy/return/depth variants from these standalone matches.
+- `checkpoint_mpeg_primary_owners.json` records a fresh released witness:
+  CW R3.5's ezmpeg sample contains680B initSeq whose entire instruction sequence
+  equals retail after explicitly listed callee addresses and a24B context-prefix
+  shift. This is binary provenance, not a C match. Its DWARF covers application
+  sources only. SDK2.5 init.o is680B but ECOFF contains no private C type records.
+- SDK2.5 Create/update and the actual retail update108B40 establish two64-bit
+  image fields at+18/+20 within104B image records. Public libmpeg.h supplies the
+  full72B sceMpeg owner. `initseq_public_decoder_owner.c` retains these supported
+  layouts with compile-time ABI checks. Its allocated text is exactly the old
+  680B/four-word candidate, so no count improvement or full-build run. Receipt
+  `20261130T133826Z-bece8be9`; ledger now points to this stronger typed source.
+  All12 production hashes remain unchanged; continue other unresolved leads.
+- `checkpoint_tracking_memory_boundary.json` retains the next1936B/8 audit.
+  Four actual Vector/Quaternion copy members each match16B. Their composition
+  and early-clobber annotation leave all allocated bytes/relocations identical.
+  GNU-linked receipt135435Z-31372610 confirms exact differing offsets274,278,
+  27C,280,288,28C,2A4,2A8. Two draft type-punning constructs were then repaired:
+  false cVector assignment on a VP row, and128-bit C lvalue access to a float
+  matrix. Actual quadword representation copies keep the entire output exact
+  to that eight-word candidate. Preferred private source is now
+  `tracking_matrix_representation_copies.c`; no blanket ownership certificate.
+- A concrete MW38 constraint diagnostic emits the same safe52B code with/without
+  early-clobber; it does not prove general enforcement or an old miscompile.
+  A normal matrix-copy ASM block matches40B but fails the188B wrapper with31
+  words, so no dependent trial. MPEG ordinary dimension register hints still4.
+  Remote has no open PRs; its three other heads are already local ancestors.
+  All12 production source hashes verified; no production edit or new credit.
+- `checkpoint_cw36_research.json` records newly inspected authentic R3.5/R3.6
+  MSL8301 headers (98 private C++ headers) and both shipped compiler identities.
+  Existing CW38 and CW52 produce identical allocated helper bytes;141 relocations
+  agree after two references to one renamed local label are resolved by actual
+  section/value. Ten of16 helpers match. CW74 gives one match and data failure.
+  Installed tools and the original191-header fixture remain unchanged.
+- Declaration/definition separation gives twelve standard code matches among22
+  emitted helpers, including both48B array ctors. Their OWNED implementations
+  are still52B versus32B, so these two caller findings do not pass the full
+  graph. All emitted bodies are retained. Concrete constructor definitions and
+  local cleanup policy do not fix the graph; explicit constructor-instantiation
+  syntax is rejected by this legacy frontend. No further order/depth grid.
+- The full class with authentic headers remains848B versus812B and fails data
+  placement. Correcting its independently observed reserve-before-expansion-flag
+  order leaves it unchanged. No new match or integration; all12 production
+  source hashes remain unchanged. Continue other functions from this checkpoint.
+- Latest private controls are in `checkpoint_compiler_diagnostics.json` and
+  `mpeg_arena_context_review.json`. MPEG arena/context boundaries give680B/12
+  and680B/22, worse than the retained4. Nelly's in-place union-publication
+  barrier gives112B/21 versus116B, worse than retained116B/3. Generated assembly
+  confirms its early stack adjustment originates in GCC.
+- CW38 folds both initialized division diagnostics to a returned1 despite
+  empty constraints; no native DMA delay instruction is recovered in C.
+  Adding the actual matched Script_setFxLightDist prefix leaves Vision's
+  entire632B body and relocations identical, still28 differences; prefix stays
+  MATCH. These are diagnostics, not new source credit or whole-TU proof.
+- Two optional user choices remain pending: additional agents require explicit
+  opt-in, and four native-state routines may only become documented assembly
+  exceptions if the owner explicitly chooses that scope change. No agents,
+  assembly reclassification or assumed approval follows from silence. Continue
+  independently on the other36. All12 production source hashes remain verified.
+- `src/lib/libgraph/func_00102B40.c` now owns the exact 884-byte
+  `sceGsSetDefDispEnv` and its 52-byte string at 498110. Existing GCC29 suffices;
+  no compiler patch, profile, comparator or symbol-alias change was needed.
+- Receipt `20261130T095042Z-551242e3` has zero differing linked words, all direct
+  call offsets/targets equal, data MATCH and no undefined/literal findings.
+  Full executable SHA-256 remains
+  `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+  All report targets and 203 tests pass; the report is 14311/14351 functions,
+  3552328/3661064 code bytes (97.0299%).
+- The SDK's actual 40-byte, eight-aligned bitfield owner is retained, with
+  compile-time field-offset/extent checks and representation byte copies.
+  Mode/interlace snapshots, the unsigned mode-range test, actual progressive
+  field expression structure and initialized PMODE register view recover the
+  code. Bounded signed multiplication replaces negative signed shifts;
+  vertical additions wrap unsigned32 before masking and conversion to int.
+  Error printing supplies its actual unsigned argument. There is no ordinary
+  instruction template, dummy operand, inserted padding or missing argument.
+- Arithmetic audit covers every nonzero signed16 width, every signed16 height
+  and 36155 vertical-wrap cases. This is arithmetic/layout validation, not a
+  BIOS service, hardware exception or timing model.
+- A [separate PS2 GS reconstruction](https://github.com/lombyte-project/Lombyte/blob/1901ffd94eba6f53f2de2a7c6101bb44f2b5f25e/src/sdk/graph/sce_gs_set_def_disp_env.c)
+  supplied a useful value/statement comparison. It is not recovered Sony
+  source. Its full/adapted references stay private; the production standalone
+  source was built from our existing SDK-owner draft and records the comparison.
+  The installed 991111-01 control also works, but no new producer is required.
+- `checkpoint_gs.json`, `preservation_gs.json`, `gs_full_round.log`,
+  `gs_tests.log` and `gs_defined_arithmetic_audit.json` retain the complete
+  evidence. The eleven previously accepted sources remain unchanged.
+- MPEG's preferred source stays 680B/four words under unmodified 991111-01
+  (`20261130T095413Z-a309e726`). The external MPEG frame-size draft has a
+  different layout and explicitly uses a scalar-store fakematch; do not copy
+  that workaround. The minimal first-image/product dependency was 680B/15.
+- `mem_bin_init_primary_contract.json` inventories both original cMemBin
+  records and emitted methods. No Init method/interface was recovered; field
+  metadata does not exclude an unrecorded inline method. No new caller trial
+  follows from this absence alone.
+- Post-GS controls: normal cTimerDisable ownership preserves Init_void1492B/17
+  and all17 call offsets/targets; its normal120B destructor MATCHes. Actual
+  static allocator-definition composition leaves Init_int628B/12, worse than4.
+  NamedObject remains560B/4; combining validation grows it to568B.
+- Fire's intrinsic constructor also crashes under installed CW50. Concrete
+  read helpers, complete C-union owners and explicit void-pointer intrinsic
+  arguments still fail CW38 with exit-11. No partial output or typed-stream
+  shortcut is accepted; see `fire_intrinsic_boundary_review.json`.
+- `remaining_40_ledger.json` derives all40 functions from38 ASM report units
+  and indexes eleven retained source proofs. Report function addresses are
+  section offsets, so add their unit bases when resolving actual addresses.
+- `checkpoint_agent_fire_storage.json` continues this checkpoint with no new
+  coverage. AgentData's real capacity-accessor definition closes the matching
+  copy-helper call edges, but the full fixture still fails. Actual unsigned
+  vector indexing restores the native loop calculation; main remains808B
+  versus812B, including a different frame. Cleanup compositions do not fix it.
+- Fire's native-storage audit found18 loose retail POP files, one FIR block
+  each,120 records and1942 aligned, in-bounds serialized word reads. Both
+  prototypes agree on the20B population owner. The native local file handle
+  starts empty, and LoadFireObjs explicitly aligns the cursor. A conditional
+  C-reader control compiles1040B/9; this does not establish arbitrary-buffer,
+  allocator/language-lifetime, failure-path or full C++ initialization safety.
+- Actual scalar vector scaling independently MATCHes44B with Fire's copy and
+  inline policy (`110723Z-fee6ee15`), but composing it produces1032B versus1040B
+  and166 differing words (`110741Z-b6892775`). Reject that caller. No new
+  production source, alias, compiler profile, commit or push follows.
+- Fire's C-reader1040B/9 passes1920 bounded comparisons over120 retail records
+  across single-player, cached-host, uncached-host and guest states. Complete
+  memory/access/call/register results and an independent field/canary oracle
+  agree; a shifted-read negative control is detected. Modular callees,
+  binary32 arithmetic, original w-lane initialization and language-lifetime
+  limits remain explicit. CW50 leaves the same9 differences. The native two
+  zeroed scalar-transfer workspaces explain the8-byte member-composition
+  shrink; restoring them gives1040B/27, so do not add a copy wrapper to fill it.
+- `machine_static_quit_review.json` gates the real cDME::Quit static byte
+  provider at48B/MATCH and retains its observed pointer-call form in Machine.
+  Main remains5572B/10, with all3 natural message destructors and24B data MATCH.
+  All10 allocated sections and696 relocations equal the retained object after
+  the one independently proven Quit-name normalization. Direct calls remove8
+  actual code bytes; the20B checker gap includes padding. This is interface
+  reconstruction, not new coverage or a reason to repeat the viewport grids.
+
+## Continuing Monster representation reconstruction
+
+- Work continues with **11 of the original52 completed;41 remain**. No new
+  function integration, full-build claim, commit or push at this checkpoint.
+- Monster now has a reconstructed name-copy source at the correct728B,
+  **22 differing words**, and all32B dataMATCH. Both actual FileMan constructor
+  calls and strCpyPad keep their retail offsets/targets. The C++ constructor
+  initializes two complete16-byte union owners; a reader defined in C accesses
+  their unsigned128 representation. The reverse char-array C++ pointer casts
+  are gone. This C/C++ boundary is a reconstruction, not recovered source.
+- A384-case bounded software model passes complete backing memory and ordered
+  reads/writes/calls, all128bit callee GPRs, FPR/VU0 states, and an independent
+  twelve-value name/mask and full owner/canary oracle. Cases include256 bit
+  basis images. Real external-call source contracts are modeled stubs, not
+  hardware, exception or whole-runtime validation. No match credit follows.
+- The prior legal opaque-copy constructor was824B with DATAFAIL. A precise
+  read-only16B copy primitive matches, but its constructor composition is832B
+  and fails data placement. Static C union providers lose the real local-owner
+  stack work and give696B/DATAFAIL. Keep these as failures.
+- The MPEG initializer remains680B/4 after all120 genuine pointer-address
+  orderings; only its existing ordering retains4. Ordinary even-height /2
+  emits identical text. The supported991111a producer also retains4, and
+  NellyLog2 stays116B/3. Do not repeat those searches.
+- checkpoint_monster_representation.json binds the sources, linked receipt,
+  software model, negative controls and unchanged eleven production hashes.
+
+## Continuing initialized MPEG reconstruction
+
+- Production remains **11/52 completed;41 remain**. Work continues without a
+  new integration, full-build claim, commit or push at this checkpoint.
+- _initSeq has improved from the defined-source102-word control to exact680B
+  and **FOUR differing words**. Two independent scheduling swaps remain;
+  all13 direct calls and the final tail target/offset already agree.
+- Best initseq_readonly_dimension_values.c uses only initialized real
+  scalar workspaces, object addresses and empty observations. No old q or
+  cancelling expression, inserted instruction, filler or extra formal.
+  Native-width unsigned multiplication preserves the same machine text and
+  removes overflow restrictions. Actual header/extension writers establish
+  the14bit field domain; no invented2048 input ceiling is needed.
+- A4096-case independent caller model covers3072resize/1024unchanged paths,
+  including3241 wrapped products, exact backing bytes/read-write traces,
+  actual API arguments and full128bit preserved registers. Source-derived
+  API stubs and scalar software modeling are not hardware validation.
+- A pinned-FP control is actually miscompiled and fails the negative model;
+  keep the context compiler-owned. Restoring repeated h>>1 expressions fixes
+  the third image call's argument setup. No assembler stage disagreement was
+  established: first and third repeated calls had initially been confused.
+- checkpoint_initseq_initialized_values.json binds sources, receipts, proofs
+  and failures. All eleven accepted production source hashes remain unchanged.
+
+- The cleaner MPEG draft removes unnecessary fixed bindings and uses read-only
+  observations of published owners/dimensions; all680bytes remain identical to
+  the previous four-word candidate. Its own4096-case report passes.
+- Remote media-return correction leaves580B/4;18 actual provider bodies and
+  their156B data table freshlyMATCH. Mem Init now preserves628B/4 with a
+  normal120B timer destructor MATCH and correct lock-return declarations.
+- Machine message-box contracts were freshly checked against the retail
+  provider and both prototypes. Existing native member/viewport experiments
+  already close that source family. These controls add no full matches.
+
+## Continuing storage and conversion research
+
+- Verified production remains **11/52 completed;41 remain**. Work continues;
+  no new integration, full-build claim, commit or push.
+- Aim best remains3120B/58words; full actual input-owner sizes and offsets
+  now pass sixteen assertions. Explicit owned544B temporary storage reproduces
+  the native640B frame but its93-word result is worse. A960-case independent
+  byte-copy model checks the initialized tied-source quad-copy primitive.
+- Related PC codec log/floor sources explain a float/long union structure,
+  but differ from the PS2 target and establish no original assembler source.
+  Full external sources are not copied. Actual GCC296 C conversion uses the
+  same native funct0x24; register lifetime/allocation is the unresolved issue.
+  New InvLog word-image candidate136B/33words has empty ancillary gates;
+  native is152B. No fabricated frame, NOP or scalar instruction template.
+- PositionLeg primary-reference/early-clobber copies preserve1528B/23words.
+  Actual Rotate/GetRotated value composition produces1520B and is retained
+  as a failed caller control. Component matches do not establish full callers.
+- checkpoint_storage_and_cast_research.json records receipts and limits;
+  checkpoint_aim_register_views.json now points to the layout-checked source.
+  All eleven accepted production source hashes remain unchanged.
+
+## Continuing AimComponent reconstruction (2026-11-30)
+
+- Verified production remains **11/52 completed; 41 remain**. Work continues;
+  no new integration, full-build claim, commit or push at this research checkpoint.
+- AimComponent has improved from3128B/521words to **exact3120B/58words**.
+  All43 direct call targets AND physical offsets, all213 fixed VU arithmetic
+  words and all47 FPU arithmetic words equal retail. This is still not a match.
+- New initialized signed-byte word views remove only the three redundant native
+  sign extensions; ordinary loads remain C. A1024-case micro model checks all256
+  byte images, full128bitGPR results/readtraces and an independent address oracle.
+- Independently MATCHed JointInfo8B getters, actual target1240B member provider,
+  Quaternion16B copy/assignment, GetConjugate48B and GetRotated72B/Rotate92B
+  components support the reconstruction. Paired original named locals restore
+  child lifetimes; unnamed matrix rotation is value-constructed. Original
+  source/header spelling is not claimed from equivalent reconstruction APIs.
+- Actual reference-local brace-copy form triggers CW38 CInline.c494 internal
+  errors in the full caller; GCC operand-form quad copies avoid it and preserve
+  the caller bytes. Inactive aliasing copies/unused synthetic helpers removed.
+- Best source `build/agents/continue_1129_network/aim_native_world_rotation_values.c`;
+  receipt20261130T062308Z-7edfc413. Full new history, failures, hashes and limits
+  are in checkpoint_aim_register_views.json. Continue through remaining stack
+  placement/register differences; all eleven production hashes unchanged.
+
+## Continuing complete-owner and compiler research (2026-11-30)
+
+- Verified production remains **11/52 completed; 41 remain**. Work continues;
+  no commit, push, new match credit or full-build claim in this research batch.
+- Complete AgentData B78 layout passes all29 offset assertions. Primary
+  cArrayCapacity::Int method DIEs independently confirm int return in both
+  prototypes. Manual C ABI lifetimes and used initialization helpers are
+  not exact; natural thin member cleanup reproduces BOTH96B achievement and
+  requirement-array destructors, but its88B vector wrapper misses native240B.
+  All extra emissions remain visible. A diagnostic exception-disabled build
+  removes undefined cleanup references but is not a whole-source acceptance.
+- Remote's targeted -fno-thread-jumps control retains580B/4words. MW's int/FPR
+  empty-observation micro generates the same oneMFC baseline; no Vision caller
+  trial follows. Fire's real used non-template4B copy helper avoids the compiler
+  crash but produces1184B versus native1040B, with all ancillary gates empty.
+- `build/agents/continue_1129_network/checkpoint_complete_owner_research.json`
+  binds sources, findings and limits. All eleven accepted production source
+  hashes still equal the verified NetIInitialize checkpoint.
+
+## Continuing native template and allocator research (2026-11-30)
+
+- Production remains **11/52 newly completed;41 remain**. No new full-game
+  acceptance/build/count. Work continues; nothing committed or pushed.
+- AgentData literal-MSL initializer33B860 now MATCHes its FULL280B retail body
+  with an explicit reconstruction inline policy. Whole24B data also MATCHes.
+  This is an already-owned provider, not new coverage or original-pragma proof.
+  One complete fixture has8/15 matching bodies; a separate actual-call-policy
+  fixture has10/17, including both96B requirement/achievement destructors.
+  Other source context matches both48B cArray constructors, but fails other
+  methods/data. These are separate gates; no single clean full graph is claimed.
+  All orphan methods and allocations are retained. All191 staged-header hashes
+  remain unchanged. RetailB78/observedbyteB74 evidence is preserved; no partial
+  wrong-sized outer AgentData constructor is tried.
+- Fire's standard byte-read repair produces1224B/12actualmemcpy calls. Its
+  actual compiler-known __memcpy intrinsic has separately verified4B/16B
+  components, but the full used-template caller crashes both Wibo and the
+  SAME compiler natively on Windows. Failure is saved, no output accepted.
+  Its16B primitive is4LWC1/4SWC1, so no dependent Monster trial is justified.
+- Real cTimerDisable ownership/normal120B destructor freshly MATCHes alongside
+  a628B MemInit mode-view control. Main still5words versus old4word baseline;
+  no weak-discard bytes, phony helpers, scalar ASM or code/data masking.
+  NamedObject validatedID/S0 phase worsens66words. Nelly's116B/3word result
+  also reproduces under laterGCC29; its4,173-case model remains private proof,
+  not byte equality or independent EE hardware validation.
+- `build/agents/continue_1129_network/checkpoint_native_components_research.json`
+  binds full results, sources, failures, provider identities and limitations.
+  All eleven production source hashes still equal checkpoint_netinit.json.
+
+## Continuing Nelly/GS compiler research (2026-11-29)
+
+- Production remains **14,310/14,351; 11 of the original52 completed;41 remain**.
+  No new integration/full build/count in this research checkpoint; work continues.
+- NellyLog2 now **116B/THREE strict word differences**, ancillary gates empty,
+  from initialized actual input/mask/exponent register images. All scalar code
+  remains C; every constraint template is empty. Native NOP/late SP allocation
+  still differs from the candidate's early SP plus temporary AND/MOVE pair.
+  Do not add a NOP, fake frame owner or ordinary instruction template.
+- `nelly_shifted_exponent_publication.c`, receipt20261130T043712Z-20453624:
+  **4,173** whole-body software comparisons pass an independent arithmetic
+  oracle, exact stack read/write traces/final bytes, all final128-bit GPRs,
+  and preserved FPRs. Binary32 model is not independent EE hardware/ISA proof.
+  In-place-mask, nomove, assemblerO0/O2, no-sched2 andR4000 controls are saved;
+  none is exact. Older10-word baseline is no longer the closest reconstruction.
+- New GS primitive controls show oldGCC restrict is honored by normal stores
+  but lost through builtin memcpy. An actual8-aligned compatible8B structure
+  copy lowers to one SD; the full safe caller still864B/datafails. Neither that
+  premise nor scalar mode snapshots, initialized height/LO/field-union views,
+  or an actual shared packet-building block yields a match. Alternate40B word
+  packet retains884B/13 and68BdataMATCH, but is not recovered-header/type proof.
+- Unmodified990721 cc1 read-only disassembly identifies why InvLog2's C cast
+  emits fptosi: its5900 feature bit disables the SF-to-SI truncation pattern.
+  Existing-mips3/R4000 controls don't clear that bit. No compiler patch or
+  invented retail helper alias. New Remote GCC2.95.3 control grows616B.
+- Private `build/agents/continue_1129_network/checkpoint_nelly_research.json`
+  binds source SHA, receipts, model, bounded failures and limits. Existing
+  production source/config/tool bytes remain at the verified NetIInitialize
+  checkpoint. No commit/push; continue with remaining functions.
+
 # Handoff: continuing the matching decompilation
 
 This is the working state and the routine for whoever continues this project
 (person or AI agent). Read [README.md](../README.md) for setup,
 [PROGRESS.md](../PROGRESS.md) for the evidence and history, and
 [MATCHING_TECHNIQUES.md](MATCHING_TECHNIQUES.md) before matching any function.
+
+## Exact NetIInitialize checkpoint; continue matching (2026-11-29)
+
+- Verified **14310/14351 functions,97.0058% code,41 remaining**, or3551444/
+  3661064 code bytes. ELEVEN completed in this pass: previous ten plus
+  NetIInitialize. No commit/push; continue across checkpoints.
+- src/lib/func_002DF290.c is1008B, source SHA-256
+  05e28bb2bed1d5ede53e4f6c243aebd062dfe44b1fbb3f83b13451f6a1a8b757.
+  Production full-body receipt20261130T032443Z-658d0f91 and independent standard
+  gate netinit_standard_production_gate.json pass every function/data/literal/
+  call check. Existing gcc296g0 profile; no new flags, tools or scalar asm.
+- Paired metadata supplies real28B input/24B output,128B RSA keypair and48B
+  address-list with two24B records. Callback has one actual typed data argument.
+  Review found clock output writes TWO words, so source owns8 bytes. The actual
+  platform initializer always returns zero, proving the nonnull timestamp is
+  initialized; no fake seed input is introduced. The seed helper retains its
+  real int-return/unsigned-argument declaration. Initialized status/V0 and
+  version-destination/result-owner views recover the original setup order.
+- Only18 empty asm templates retain initialized arguments, word images and
+  memory publication. The first memset's returned destination supplies a real
+  byte observation, avoiding an unrelated address temporary across the call;
+  the dead fill workspace then allows exact LUI/MOVE/LOW second-call setup.
+  netinit_source_contract.json records source, ABI, clock and owner evidence.
+- netinit_full_round.log ends22:23:54 WSL_ROUND_OK; full retail SHA-256 remains
+  9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+  netinit_ninja.log/netinit_tests.log retain rebuild/203 passing tests. End2DF680
+  is the next function start; no padding or function-count adjustment.
+- netinit_semantics.json:512 bounded cases,ten result-path categories, null/
+  aligned8/aligned4 key cases, independent complete-memory oracle, exact API
+  argument/read/write traces, timestamp bytes and128-bit register preservation.
+  Stub failures additionally exercise checks whose current helper always succeeds;
+  this is not hardware/source-provenance proof. Fresh metadata SHA
+  8858f1e29f251958fb0451d5a3fb1a4ba9c7f83fadd135278eee17712c44c283;
+  netinit_metadata_review.json proves names/starts/explicit ends unchanged.
+  checkpoint_netinit.json/preservation_netinit.json record preservation.
+- Display remains uncounted: retained MW428B/seven-word difference and phased
+  GCC416/420B candidates pass4096 independent-oracle cases each (12288 total)
+  in display_semantics.json, including every MMIO byte, traces and preserved
+  registers. Numeric/named empty MW clobber controls did not preserve an incoming
+  a0; do not assume GCC clobber behavior from syntax acceptance. Other candidates
+  and old failed grids remain historical research, with no partial credit.
+
+## Exact EndChain/BeginChain checkpoint; continue matching (2026-11-29)
+
+- Current verified coverage: **14309/14351 functions,96.9783% code,42 remaining**,
+  or3550436/3661064 code bytes. TEN completed functions in this continuous pass:
+  longReverse,GridProcessDataPack,md5Encode,SHAtoByte,KM_GetSoftwareID,
+  md5Transform,SHSTransform,InsertChain,EndChain,BeginChain. No commit or push.
+  The active goal continues across checkpoints until the remaining work is done.
+- New src/lib/func_00375AC0.c SHA-256:
+  bd1761a8f8f0a4f618ef331dfc1ab7af26a18a18650b879b04725ef54b87fc0f;
+  func_00375C30.c SHA-256:
+  da9c9ada8a65d6c2e700f744e7688564988140ee10b056eb326ca31ea579a07d.
+  Final full-body production receipts respectively
+  continue_1129_network/runs/20261130T022550Z-6719b94b and
+  continue_1129_network/runs/20261130T022551Z-782fdc89. All128/160B match;
+  undefined/data/literals/calls empty. dma_labels8_production_gate.json records
+  independent standard compile_with checks of the actual production sources.
+- All shifts,ORs,count rounding,branches,buffer/packet stores and returns remain
+  C. Only empty initialized register views and publication scheduling barriers
+  use asm. Shared gcc296labels8 / ee-gcc2.96-labels8 adds -falign-labels=8 to
+  normal GCC296 O2/G0; only these two units use it. No scalar instruction/NOP/
+  padding templates. No original compiler/source/handwritten classification claim.
+  The compiler option is documented by the primary GCC optimize-options manual:
+  https://gcc.gnu.org/onlinedocs/gcc-3.0.4/gcc/Optimize-Options.html.
+- BeginChain represents the sixth real ABI argument as the incoming TTE word
+  tested by retail BEQZ; argument count/registers are unchanged. Canonical byte/
+  bool callers are included. Buffer reserve/payload calculations use unsigned32
+  address arithmetic rather than out-of-bounds typed pointer arithmetic. Correct
+  signed-word register views retain tag bits. dma_end_begin_source_contract.json
+  records domains and review; normal GCC path convention does not change the
+  original dmaman.cc range or provide handwritten-source credit.
+- dma_end_begin_full_round.log ends21:24:28 WSL_ROUND_OK. Complete retail SHA-256:
+  9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+  dma_end_begin_ninja.log and dma_end_begin_tests.log retain full build/203 tests.
+  Ends375B40/375CD0 equal the following code starts; no new alignment gaps or
+  false functions. Fresh metadata SHA
+  7a639d83f0614860a48272d4fa97ef98cce0017793bb036dd4a9e06ccffd40b6;
+  dma_end_begin_metadata_review.json proves names/starts/explicit ends unchanged.
+- dma_end_begin_semantics.json retains8192 bounded independent-oracle cases:
+  End empty1367/inactive1365/active1364; Begin space/fallback with plain/TTE
+  returns all covered. Complete fixture bytes, memory traces, return values,
+  stack and all128 bits of preserved GPRs pass. This is a software subset model,
+  not independent hardware/ISA or original-producer proof. Final preservation
+  audit: checkpoint_dma_end_begin.json/preservation_dma_end_begin.json.
+- Active next source is XLib_DisplayLastFrame. New phased scalar C with explicit
+  MMIO workspace/register views reaches416B under296 and420B under29, compared
+  with actual428B. Most scalar/packet operations match; missing delay/alignment
+  bytes and a few conversion schedules remain. Flag -mno-check-zero-division
+  is a private reconstruction control under the valid positive-width API domain,
+  not original-option proof. No new graphics function is counted. GS's disjoint
+  output restriction control leaves the864B/data-failing copy source unchanged
+  (20261130T022138Z-109332cd). NetInit store/barrier grids remain closed.
+
+## Exact InsertChain checkpoint; continue matching (2026-11-29)
+
+- Verified coverage: **14307/14351 functions,96.9704% code,44 remaining**,
+  or3550148/3661064 code bytes. EIGHT functions completed in this continuous
+  pass: longReverse,GridProcessDataPack,md5Encode,SHAtoByte,KM_GetSoftwareID,
+  md5Transform,SHSTransform,cDmaMan_InsertChain. No commit or push. Keep going.
+- New src/lib/func_00375A30.c source SHA-256:
+  d7e84014ca6ea7c2ed79329badbc731a6193ef5a799f5fc2b7186bb5f3fb7372.
+  Production receipt: continue_1129_network/runs/20261130T021421Z-602879ed;
+  standard compile_with: dma_standard_production_gate.json. Entire144B body
+  MATCH, no unresolved symbols,data,literals or calls. Profile is existing
+  gcc296g0 / ee-gcc2.96-G0; no new flags and no scalar instruction templates.
+- All bounds/count/tag/address arithmetic, branches and memory accesses remain
+  C. Original aligned containing storage domains are explicit. Typed manager
+  pointer-slot access avoids a register-variable address spill. Full register
+  field views preserve canonical signed count bits and fix OR operand order;
+  real publication boundaries retain store order. Source review/contract in
+  dma_insert_source_contract.json; original source/compiler still unknown.
+  Existing integrator places GCC reconstructions under src/lib; the known
+  Libs/SFOLib/Source/dmaman.cc range remains in tu_ranges.txt. No handwritten
+  reclassification or source-ownership inference supplies credit.
+- dma_insert_full_round.log ends21:11:45 WSL_ROUND_OK. Full executable SHA-256:
+  9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+  dma_insert_ninja.log and dma_insert_tests.log retain full rebuild/203 tests.
+  Exact end375AC0 is the next function start; no new padding or fake function.
+- dma_insert_semantics.json:4096 bounded cases,2048 overrun,2048 publication,
+  981 negative counts; independent tag and mutation oracle, full fixture bytes/
+  canaries, exact read/write traces and128-bit callee-saved register retention.
+  These supplement the whole-body and retail executable checks, not hardware
+  validation or original-source provenance proof.
+- Fresh metadata SHA6b82a502b94769cd436009227e8727ac8850cb42118470bd572e745a5812d228;
+  dma_metadata_review.json proves names/starts/explicit ends unchanged.
+  checkpoint_dma_insert.json/preservation_dma_insert.json retain the baseline
+  audit. Source/tools/config are synchronized; previous user work survives.
+- Active next candidates: dma_end_cursor_join.c matches128B with
+  -falign-labels=8 (20261130T020821Z-f3ce9f78); dma_begin_publication_exit.c
+  matches160B with the same flag (20261130T021328Z-58ac1cc0). Both use only
+  scalar C and empty initialized register/publication views. Begin represents
+  the actual incoming TTE argument word, preserving the six real ABI arguments;
+  original header spelling is not claimed. A common publication boundary keeps
+  the adjusted/unadjusted return join, without branch/NOP assembly.
+- dma_end_begin_semantics.json records8192 bounded cases: empty/inactive/active
+  End paths and space/fallback, plain/TTE Begin paths; exact memory traces,
+  complete bytes, return cursors and all128-bit callee-saved registers pass.
+  Both still need the shared labels8 production profile, standard gates,
+  full retail rebuild/tests, metadata/preservation checkpoint before credit.
+
+## Exact SHA transform checkpoint; continue matching (2026-11-29)
+
+- Current verified coverage: **14306/14351 functions,96.9665% code,45 remaining**,
+  or3550004/3661064 code bytes. SEVEN completed functions in this continuous
+  pass: longReverse,GridProcessDataPack,md5Encode,SHAtoByte,KM_GetSoftwareID,
+  md5Transform,SHSTransform. Keep working across checkpoints. No commit/push.
+- New src/lib/func_004B13D0.c SHA-256:
+  d0d60653e3f22641f717713703875b7015d3fb52a08c24509a5fe7938f46dd88.
+  Production standalone receipt: continue_1129_network/runs/20261130T015651Z-f9115168.
+  Its entire8008B body matches; undefined/data/literals/calls are empty.
+  sha_standard_production_gate.json separately verifies standard compile_with.
+- Source keeps all80 scalar SHA1 rounds,64 expansion words and final state
+  writes in unsigned C. Aligned Word128[6] local objects snapshot/restore the
+  complete incoming GPR16..21 images using SQ/LQ. No scalar instruction,
+  branch or NOP templates. Compiler owns96-byte frame, SP and return code.
+  sha_source_contract.json records input domains and source review.
+- gcc296sha / ee-gcc2.96-sha reserves16..21 and disables branch-delay scheduling.
+  Only this unit uses it. tools/gcc_modern_as.py runs original GCC with -S,
+  then passes its unchanged generated text to existing modern R5900 gas.
+  Both Linux and Windows/WSL paths use the same stages; no text/object patch.
+  Configure/checker/integration/clone maps agree; existing comparison gates
+  are unchanged. The wrapper is a scoped Ninja dependency.
+- Original296 gas and990721 gas both expand MOVE to DADDU and leave a single
+  differing word at+1C. Modern gas expands it to OR, yielding exact8008B from
+  the IDENTICAL unmodified GCC assembly (hash aebf9a2ae98c3a19542226a2e97bfc289f67f16906eb0e6effcae905d2d29f86).
+  sha_assembler_move_control.json/sha_modern_assembler_move_control.json retain
+  controls. The upstream alias change is documented at
+  https://sourceware.org/legacy-ml/binutils/2015-07/msg00376.html.
+  This reconstruction does NOT identify the original game producer/options.
+- sha_full_round.log ends20:55:43 WSL_ROUND_OK. sha_ninja.log verifies complete
+  retail SHA-2569924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6;
+  sha_tests.log records203 passing tests. Actual end4B3318, next code4B3320:
+  existing fold_padding preserves8 alignment bytes outside function extents.
+  No extra functions are invented; total remains14351.
+- sha_kernel_semantics.json records2098 candidate comparisons:1040 random/edge
+  cases per candidate at context offsets0/4/8/12,7 standard SHA1 vectors/9 blocks,
+  complete ring/state/backing bytes, exact346-read and276-write-byte traces,
+  stack canaries and all128-bit preserved GPRs. Bounded model, not hardware
+  emulation or independent producer proof. No credit until full rebuild passed.
+- Complete fresh metadata SHA f652b5697029c46980e2189afea075bdd5dad98560c5bfd6c754eb3da09df2e2;
+  sha_metadata_review.json proves ALL names, starts and explicit ends unchanged.
+  checkpoint_sha.json/preservation_sha.json retain the baseline audit.
+  Production source/tools/config remain synchronized; user drafts preserved.
+- Further private controls: modern gas leaves Nelly's mask-view112B candidate
+  unmatched (20261130T015034Z-cd8ea9d2), so no assembler-only solution there.
+  Remote initialized-argument helper phases expand to612B; caller-local phases
+  improve to588B but remain worse than580B/4-word baseline. Volatile/first-only
+  commits do not solve it. These are research only, not stageable matches.
+  DMA's formerly unrun C siblings now checked: EndChain128B/20 differences,
+  BeginChain168B/23. Current address-image C reconstruction removes8 conversion
+  bytes from InsertChain, yielding144B; opt_propagation off gives20 word diffs.
+  Continue source/register lifetime review; no DMA match is counted.
+
+## Exact MD5 transform checkpoint; continue matching (2026-11-29)
+
+- Verified coverage: **14305/14351 functions,96.7477% code,46 remaining**,
+  or3541996/3661064 code bytes. SIX functions completed in this continuous
+  pass: longReverse,GridProcessDataPack,md5Encode,SHAtoByte,KM_GetSoftwareID,
+  md5Transform. Keep working across checkpoints. No commit or push.
+- New src/lib/func_004AE1C0.c has SHA-256
+  6e5f2e7471a3471d95efcfa8a533bba5169981edda2d02bfb0464e15cfa1d16a.
+  Production standalone receipt: continue_1129_network/runs/20261130T014406Z-5892caa1.
+  Entire3496B body matches; no undefined symbols, extra data/literals or calls.
+  md5_standard_production_gate.json independently records standard compile_with.
+- All64 unsigned scalar rounds, word loads and arithmetic remain C. Real typed
+  local Word128[5] storage captures/restores all128 bits of s0..s4 via native
+  16-byte copies. The compiler owns frame allocation, SP adjustments, return
+  and delay NOP. The packed tail uses LQ/PPACW/PADDW/SQ with the original
+  rounded address behavior. Full-register views have initialized low32 bits;
+  every unspecified upper bit is discarded. md5_source_contract.json records
+  domain/review details; original source and producer options remain unknown.
+- gcc296md5 maps to ee-gcc2.96-md5; shared GCC296_MD5_FLAGS reserves16..20
+  and disables branch delay scheduling. Only this unit uses the profile.
+  -ffixed protects entry hardware snapshots before explicitly bound state
+  definitions. Source has no ordinary scalar instruction/branch/NOP templates.
+  Existing comparison/data/literal/relocation/call gates are unchanged.
+- md5_full_round.log ends20:43:12 WSL_ROUND_OK; md5_ninja.log confirms the
+  complete retail SHA-2569924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+  md5_tests.log records203 passing tests. Actual end4AEF68 precedes next code
+  at4AEF70: existing fold_padding safely retains eight zero alignment bytes
+  outside function extents; total function count14351 is unchanged.
+- md5_exact_boundary_semantics.json retains2098 candidate comparisons,
+  seven standard MD5 vectors/nine blocks,1040 random/edge cases per candidate,
+  exact69-read traces, backing bytes/canaries and all128-bit preserved GPRs.
+  Another512 basis cases prove packed upper-lane independence. These bounded
+  checks supplement exact binary/full-build validation, not hardware emulation.
+- Fresh complete metadata pin59714b6de0f626ea2495eb7b89f56eb76b7e5c470e535c108cb0037525917114;
+  md5_metadata_review.json proves names/starts/explicit ends unchanged.
+  A premature review during configure saw a partial transient cache and was
+  discarded; final review was refreshed only after the successful full round.
+  Research runners now use immutable reviewed metadata snapshots.
+- Active SHA research: sha_pointer_lifetimes.c reproduces8008B with exactly
+  one differing word at+1C (assembler MOVE expands to DADDU rather than OR).
+  ALL80 rounds, four in-place ring expansions, state writes and restore/return
+  already match. gcc29 backend changes are worse and not promoted. Unmodified
+  GCC296 assembly under older990721 gas still differs at the same MOVE.
+  Continue assembler/source investigation and behavioral checks; SHA is NOT
+  counted. checkpoint_md5.json/preservation_md5.json retain the preservation
+  audit. Prior dirty user work/root drafts remain protected.
+
+## Exact software-ID getter checkpoint; continue matching (2026-11-29)
+
+- Current verified coverage: **14304/14351 functions,96.6522% code,47 remaining**,
+  or3538500/3661064 code bytes. This continuation has FIVE completed functions:
+  longReverse,GridProcessDataPack,md5Encode,SHAtoByte,KM_GetSoftwareID. No push.
+  Keep working across checkpoints; this is not completion of the active goal.
+- New src/lib/func_00476998.c is a plain return of D_00497E50[0], retaining the
+  existing mutable8-byte object. Actual production source SHA-256:
+  fe805de5fac32c2de8f634e5a0ff7d2a45492e27ba70655cf3b42a0648e66feb.
+  Its entire12B body matches; no undefined symbols, extra data/literals or calls.
+  Standalone production receipt: continue_1129_network/runs/20261130T004046Z-33ff26db.
+- The new gcc296v0 checker/integration kind maps to ee-gcc2.96-v0. Shared
+  tools/gcc_profiles.py reserves numeric GPRs3..25 and30 with -ffixed-N;
+  only this no-argument/no-call getter uses the profile. This makes the high
+  address and result share v0, without any source assembly, numeric address
+  alias or constant return. It does NOT recover the original compiler options.
+  Standard compile_with control still finds the usual two words under gcc296g0
+  and exact MATCH under gcc296v0; id_standard_gate.json retains both objects.
+  configure, checker, integrator and clone kind maps agree; comparison logic
+  and data/call/relocation gates are unchanged.
+- id_full_round.log ends19:41:01 WSL_ROUND_OK. Full original/rebuilt SHA-256:
+  9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+  id_ninja.log/id_tests.log retain full build and203 passing tests. There is no
+  new padding gap: actual getter end and next function start are both4769A4.
+  Fresh symbol-cache SHA c83e48a0110f4371eb3c9f54ffc85a3069f359b8dc53e68989809ae6d2dc21b6;
+  id_metadata_review.json proves ALL names/starts/explicit ends unchanged.
+  checkpoint_id.json/preservation_id.json record the final preservation audit.
+- Additional private research since the byte checkpoint: swapping original
+  GCC990721/296 assemblers or stripping APP comments leaves Nelly's112B mask
+  candidate unchanged. APP-stripped assembly is diagnostic ONLY. C-union/raw
+  register/nomove/producer controls do not improve the retained116B/10-word
+  Log2 source. A restricted raw register-pool control emits120B, also not exact.
+  The original four-byte input view remains distinct from a widened unknown
+  register view. New early-GCC InvLog2 casts emit unresolved fptosi, so that
+  backend trial is closed; no unknown helper binding was fabricated.
+- A defined signed SI view removes328B of Lens packet-shift repair overhead:
+  lens_defined_word_view.c is5348B, tying the old ordinary-C baseline, still
+  short of retail5388B. C-cast boundaries do not fix it; a tied FPU-view caller
+  is5300B and also fails. The separate16B conversion primitive matches an
+  ALREADY-owned function, so no duplicate credit. New caller-owned references
+  preserve Sphere1304B but worsen12->48 words. DMA C/register controls also
+  fail; prepared sibling sources have NOT been verified. Preserve all these
+  as research, rather than stageable matches. after_bytes_research.json and
+  full unique run artifacts retain positive and failed trials.
+- Old caches/runners stay immutable. New post-getter private runners are
+  run_candidate_registers_after_id.py/run_candidate_profile_after_id.py with
+  the reviewed c83e48a0 cache pin. No new function has been credited without
+  its full retail build. No source/root draft/previous dirty work is discarded.
+
+## Exact byte-conversion checkpoint; continue matching (2026-11-29)
+
+- Verified totals are now **14303/14351 functions,96.6519% code,48 remaining**,
+  or3538488/3661064 matched code bytes. Four functions completed during this
+  continuous pass: longReverse,GridProcessDataPack,md5Encode,SHAtoByte. No push.
+- New sources src/lib/func_004AEF70.c and func_004B3350.c independently recompile
+  and link to EXACT92/116-byte retail bodies; undefined/data/literals/calls are
+  empty. Receipts continue_1129_network/runs/20261129T234312Z-8b244ead and
+  20261129T234313Z-d0557b20. Source SHA-256 respectively:
+  dcf3b1a0b93b452608df45b8780994a201c5170dec3acd36aa30c879e47c2b49;
+  75906aa8c845505825bc4c8625fcb59db5e7aa18253749abcdf98023a8a9af75.
+  Integration normalizes CRLF to LF. Actual normalized production sources are
+  independently recompiled in runs/20261130T000107Z-a2b69787 and
+  20261130T000108Z-f3ebf2b0, both complete MATCH, with the source hashes above.
+- The new low-byte helper ties a QI output in t0 to its initialized DI input
+  with constraint0. The template is empty: it preserves all hardware bits and
+  exposes the low8 as the byte result. This is a target register view, not an
+  uninitialized output or scalar-instruction transcription. C generates every
+  LD/SB/DSRL and loop update. SHA alone retains actual PEXTLB/PREVH/PPACB.
+  The [GCC2.95.3 manual](https://gcc.gnu.org/onlinedocs/gcc-2.95.3/gcc_4.html),
+  sections4.32/4.34, documents tied locations and local register operands; the
+  low-byte interpretation is specific to this EE register/mode contract.
+- Reads use byte-copy semantics through eight-byte-aligned address parameters,
+  not a nominal Word64 lvalue overlay on caller byte storage. Unconditional
+  first iterations, signed countdown decisions and SHA's partial final word
+  remain exactly as retail. No entry guard, narrower state array or new input
+  initialization is invented. Register/scheduling controls reconstruct output;
+  original source spelling or handwritten ownership is not claimed.
+- bytes_full_round.log ends18:48:05 WSL_ROUND_OK;203 tests and full hash pass.
+  Its INTERIM14303/14353 report contains two padding-only functions from new
+  split boundaries. byte_padding_audit.json verifies old explicit function ends,
+  no old function starts, and exact zero ranges4AEFCC..4AEFD0 (4B) and
+  4B33C4..4B33D0 (12B). Generated data regions now begin at these addresses;
+  data_gen folds each into its following original data span. Old d_004AEFD0.c
+  and d_004B33D0.c are therefore replaced by d_004AEFCC.c and d_004B33C4.c.
+  Byte payloads are unchanged, including headers represented as generated words.
+  bytes_padding_full_round.log ends18:54:00 WSL_ROUND_OK, again203 tests and
+  final correct14303/14351 report. Both complete ELF SHA-256 values remain
+  9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+- tied_encoder_semantics.json adds7728 bounded cases over CURRENT linked
+  bodies: whole memory/canaries, wide-read traces, output addresses, preserved
+  GPRs, negative/zero/partial counts, eight separate output alignments and six
+  overlaps. Existing independent byte oracle and selected manual-checked MMI
+  model are reused read-only. This is software-subset validation, not hardware
+  or whole-ISA/source-provenance proof. Earlier frozen diagnostics are intact.
+- Fresh final metadata SHA4dd44ec5. Relative to Grid's old48f0429c, ONLY two
+  names/starts are added: jtbl_004ADFF0 and jtbl_004AE040 inside its already exact
+  156B .rodata. All existing names/addresses and explicit ends are unchanged.
+  bytes_metadata_review.json records full differences. Initial overly narrow
+  metadata review failed; its receipt is preserved. A subsequent Nelly diagnostic
+  ran before that audit was resolved, never as an accepted match. Its symbols,
+  extent, ROM and code were unaffected by these data labels; no checker relaxed.
+- Current private Nelly lead: nelly_tied_clean.c with matching register views,
+  initialized word storage and real scalar C arithmetic. GCC990721 emits116B
+  with10 raw word differences (runs/20261129T235757Z-6551409e); standard296G0
+  emits116B/11 (235807Z-7c7afd31). Last56B exact. Prefix register/zero-extension
+  scheduling and one SW/DSRL pair remain. No source promotion, original-producer
+  assertion or new C credit. Widened scratch variant112B is separately rejected.
+- Other retained private controls: RemoteDisconnect call-setup/merge barriers,
+  NamedObject result-lifetime constraints, Velocity typed packed outputs, Sphere
+  owned/borrowed transform gates, getter memory operands, GS byte copies and
+  several Nelly producer/word representations. None completes another function.
+  Preserve failures, including C89 syntax and producer-specific parser errors.
+  Source bodies/sections/relocations/linked bytes are never filtered for a score.
+- Executable crypto metadata review finds no target-name debug records and no
+  ECOFF .mdebug in either original prototype. Broad source-string candidates
+  include irrelevant shadows/NetShatter names, not crypto filenames. Local exact
+  source-name and public exact-query checks recover no PS2 rt_crypt implementation.
+  Embedded revision strings name md5_platform.c but do not prove C versus inline
+  assembly authorship. No classification change follows negative availability.
+- User source work and nine root drafts remain preserved. Keep progressing from
+  this checkpoint; do not stop merely because it passes. No commit/push yet.
+
+## Continuous matching: exact packed reversal and Grid (2026-11-29)
+
+- `longReverse` is integrated in src/lib/func_004B3320.c, source SHA-256
+  201b83d4720b54746857ff4ebf70f41182d53f0dfe7f41b050dd4858c8b518ad.
+  Its complete 44-byte linked body matches retail. Scalar memory operations
+  and control remain C, byte copies avoid a typed storage overlay, and only
+  PEXTLB/PREVH/PPACB are instruction assembly. The helper pins its actual
+  operand to t0; three commented compiler barriers and assembler nomove retain
+  scalar update order and automatic branch-delay nops. The assembler default
+  is restored after the function. This is a reconstruction, not proof that the
+  original developer used these exact source controls.
+- Full workflow succeeds (full_round.log, WSL_ROUND_OK), retail SHA-256 remains
+  9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6,
+  and all203 tests pass. Verified report:14300/14351,96.57356% code,51 remaining.
+- `GridProcessDataPack` now has a standalone exact2660-byte body and exact
+  156-byte switch table at4ADFF0. Three empty clobber barriers expose actual
+  caller-clobbered v0/a1 boundaries before the existing calls; no scalar
+  instructions, invented calls or data effects are added. Receipt:
+  continue_1129_network/runs/20261129T225947Z-b4faebcb/result.json.
+  Pending source:build/pending/continue_1129_grid/gcc296g0_002EE798.c.
+  Full workflow now succeeds (grid_full_round.log:18:04:42 WSL_ROUND_OK),
+  including203 tests (grid_tests.log) and unchanged full retail hash above.
+  Source src/lib/func_002EE798.c SHA-256:
+  1d944f963b1dee61f8385d0b2912345102fdee6bc67961ba395938152851d3f9.
+  Its generated table replaces the previous raw src/data/d_004ADFF0.c table.
+  Current verified totals:14301/14351,96.64622% code,50 remaining.
+- The first Grid standalone link failed because the private script omitted
+  spaces around linker assignments. The failed object and log remain at
+  runs/20261129T225922Z-4984c228; the repaired harness recompiles and links the
+  same source independently. This is a harness formatting fix, not a change
+  to the comparison rules. The current runner pins fresh metadata5f3cfac7;
+  refresh and preserve metadata after a full split before reusing it.
+  The Grid split's cache48f0429c has identical names/starts/ends to5f3cfac7;
+  grid_metadata_review.json records this, and run_candidate_grid.py pins it.
+- md5Encode's byte-representation control produces124B versus92B: its seven
+  serial shifts and all stores appear in order, but GCC adds eight ANDI.
+  It remains private. The previous diagnostic136B source is retained.
+- Keep progressing across checkpoints. No commits or pushes in this pass;
+  preserve all pre-existing source changes and nine root draft files.
+
+## Defined MD5 quadword-address reconstruction (2026-11-29)
+
+- Continued after the ISA correction: preferred private MD5 source now models
+  final quadword address rounding explicitly in C. It uses the original scalar
+  word-alignment domain instead of assuming a sixteen-byte-aligned context.
+  The frozen earlier3368B diagnostic remains separately qualified and preserved.
+- New standard gcc296g0 body is **3380B versus retail3496B**; all source/object
+  sections, sole function, relocations and full linked payload are retained.
+  Undefined/data/literals are empty. This is NOT an instruction match or a
+  claim of original source ownership; no scalar instruction assembly is added.
+- Same complete retail and new linked bodies agree with a separately expressed
+  rounded-address/compression oracle for **1040 edge/random cases** at offsets
+  0/4/8/12 modulo16, including the original writes before a misaligned context.
+  Seven standard MD5 messages add9 compression blocks and agree with hashlib.
+  Selected ISA mappings are manual-checked; general memory/exception/timing and
+  hardware validation remain outside this bounded software-model result.
+- The first rounded source used a declaration after statements, rejected by the
+  legacy compiler. Its source/log is frozen in resume_1129_md5transform_rounded.
+  Moving only the declaration to the C89 declaration block yields the retained
+  successful source/run in resume_1129_md5transform_rounded_c89; no profile grid.
+- Preferred source and proof: build/agents/resume_1129_md5transform_rounded_c89/
+  md5_transform.c, result.json and semantics.json. Aggregate receipt:
+  build/agents/resume_1129_reverse/checkpoint_final.json. Total continuation:
+  nine compiler attempts/seven successful objects, eight link attempts/seven
+  successful links, **7875 bounded model cases**. No accepted source promotion;
+  still **14,299/14,351 functions, 96.572365% code, 52 remaining**. Existing
+  production changes/drafts remain intact; no full build, commit or push.
+
+## ISA alignment correction for crypto research (2026-11-29)
+
+- The [EE instruction manual](https://docs.alexrp.com/mips/ee_insns.pdf)
+  distinguishes LD's required eight-byte alignment (printed71) from LQ/SQ's
+  sixteen-byte address rounding (printed141/287). Therefore the MD5 candidate's
+  sixteen-byte context alignment is an EXTRA UNPROVED precondition, not implied
+  by successful retail LQ/SQ. Its269 model blocks remain restricted to that
+  domain; no all-input equivalence or ready candidate is claimed. The earlier
+  source comment/receipt inference is qualified by alignment_errata.json.
+- Checked the model's selected PEXTLB/PREVH/PPACB/PPACW/PADDW lane operations
+  against the manual. This is not full ISA verification or hardware execution.
+  Frozen compiler inputs/objects are unchanged; coverage still52 remaining.
+
+## MD5 producer boundary and SDK byte search (2026-11-29)
+
+- Followed the five-source checkpoint with ONE standard MW38 producer test,
+  motivated by the original SQ/LQ save sequence. Source adapts only the vendor
+  128-bit type and standard memcpy declaration, retaining C rounds and the
+  actual cache/MMI primitives. It emits **4620 bytes and 70 real memcpy calls**
+  versus retail3496B/no calls. This producer/source composition is not a match.
+- The first ordinary standalone link lacked memcpy's address. Preserved that
+  failure, then linked the SAME object using the already-defined canonical
+  memcpy125F38; all70 targets resolve there. No callee/body is suppressed and
+  no compiler retry, intrinsic/profile/size grid or synthetic copy wrapper follows.
+  Installed PS2 cstring merely includes string.h; the available C include tree
+  does not provide a new special memcpy declaration supporting another trial.
+- A distinct code-byte availability search checks five exact non-relocating
+  retail prefixes across83 SDK archives/33,287,726 bytes in the two previously
+  inventoried SDK roots. Zero hits. Unlike the prior symbol-name query, this
+  can detect a retained prefix without its known symbol name. Its finite negative
+  result supplies no original object/source provenance or global absence proof.
+- Extra evidence: build/agents/resume_1129_md5transform_mw38/resolved_result.json
+  and build/agents/resume_1129_crypto_archive_bytes/result.json. Total this
+  continuation: seven compiler attempts, six successful complete objects;
+  five direct successful links plus the failed/resolved MW link pair.
+  Coverage and production state remain unchanged: **52 functions remaining**.
+
+## Crypto C reconstruction checkpoints (2026-11-29)
+
+- Coverage remains **14,299/14,351 functions, 96.572365% code, 52 remaining**;
+  3,535,576/3,661,064 bytes, 5614 units/5565 complete. **Zero new matches.**
+  WSL sfos3 is healthy; retail and existing rebuilt executable still have
+  SHA-256 9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6.
+- Established five complete private C research baselines. All ordinary memory,
+  loop and round arithmetic stays in C. longReverse/SHAtoByte retain only the
+  actual three packed MMI operations; MD5 retains its cache hint and packed
+  final accumulation. SHSTransform contains no assembly. No fixed registers,
+  scalar instruction assembly, volatile-buffer fiction, new profile or flag grid.
+- Four/eight-byte alignment follows the LW/LD access domain, NOT recovered
+  original parameter declarations. MD5's sixteen-byte assumption is separately
+  unproved: LQ/SQ round addresses, as corrected in the newer ISA note above. Typed pointers carry alignment
+  into builtin byte copies; no typed Word64/Word128 lvalue is dereferenced and
+  no pointer is advanced as an array of those objects. Pointer advancement uses
+  the containing byte storage. This is qualified source-contract research,
+  not a new whole-engine alignment proof or source ownership classification.
+
+| Function | Retail body | Candidate body | Same-offset differing words |
+| --- | ---: | ---: | ---: |
+| longReverse | 44 | 44 | 8 |
+| md5Encode | 92 | 136 | 23, plus 44 candidate bytes |
+| SHAtoByte | 116 | 156 | 29, plus 40 candidate bytes |
+| md5Transform | 3496 | 3368 | 842, plus 128 retail bytes |
+| SHSTransform | 8008 | 7992 | 1998, plus 16 retail bytes |
+
+- longReverse improves the previous 80-byte copy baseline to the actual 44-byte
+  extent, but still differs in register allocation, count/store order and delay
+  slot scheduling. No volatile/pinning/barrier retry follows. The other new
+  baselines are complete reconstructions, not claims of improved positional
+  closeness over every historical draft. Transform size closeness is not MATCH.
+- Five complete successful objects and ordinary GNU links retain all allocated
+  payload, exactly one function each, no relocations, unresolved interfaces,
+  data, literals or discarded helpers. Six compiler attempts total: old GCC
+  rejects named asm operands in the first MD5 attempt; the same operation is
+  expressed with positional operands in a distinct retained source/run.
+- Private bounded instruction models execute both whole retail and linked
+  candidate bodies: **6,826 cases** including 538 compression blocks and
+  fourteen standard digest vectors. Independent byte/compression oracles,
+  Python hashlib digests, overlap/partial-count cases and canaries pass.
+  SHA also preserves the original four in-place message-ring expansions,
+  not merely the final digest. These are software-model checks, NOT hardware
+  or independent ISA validation, original-source proof, or byte-match acceptance.
+- Initial fixture failures (wrong MD5 edge-input length, SHA step bound below
+  the complete 2002-word retail body, then an unsupported DADDU move) are
+  retained; only fixture code changed, with the same compiled objects reused.
+  Exact raw function ranges are used for final comparisons. The unchanged
+  checker still reports historical padded/island spans for some crypto units;
+  those findings are retained, not masked or used as equality evidence.
+- Evidence and full sources/objects/linked ELFs/inventories are private under
+  build/agents/resume_1129_reverse, resume_1129_md5encode,
+  resume_1129_shatobyte, resume_1129_md5transform (syntax failure),
+  resume_1129_md5transform_positional and resume_1129_shstransform.
+  resume_1129_reverse/checkpoint_complete.json binds all five sources/results.
+  The independent preservation audit checks 6199 tracked/user paths and full
+  Windows/WSL source/config/include manifests; all nine root drafts, saved
+  report, metadata and existing repairs are unchanged. No production edit or
+  source promotion, full build, commit, push or assembly reclassification.
+- Do not repeat these unchanged sources, compiler profiles or the prior closed
+  helper/context grids. Original producer/declaration context is still needed
+  for a justified matching refinement; generic public algorithm names do not
+  prove original PS2 handwritten ownership. Preserve these complete C baselines
+  for future independently supported work on the actual operation graph.
+
+## Packed-byte C-loop boundary (2026-11-10 UTC)
+
+- Baseline/final remain **14,299/14,351 functions, 96.572365% code,
+  52 remaining**, or 3,535,576/3,661,064 bytes; 5614 units/5565 complete.
+  **Zero new matches, zero improved remaining near misses, no promoted source.**
+  Refreshed report/dirty state/coordination; no other active session was
+  working in this decomp checkout.
+- Reviewed fresh small and larger candidates against their current histories.
+  Do not reopen FatFormat from the R190 loop-reconstruction suggestion without
+  resolving its later-documented clock-output issue: the actual ReadClock can
+  return without writing the automatic RTC buffer. No formatter source variant
+  or clock initializer/check was introduced.
+- Selected `longReverse` at 4B3320 instead. The historical exact-looking
+  wrapper transcribes scalar loads/stores/counters/branches into assembly and
+  remains inadmissible. One new source expresses those operations in C and
+  limits assembly to PEXTLB/PREVH/PPACB, the three real EE MMI instructions.
+  It preserves the observed three-argument ABI, including unused order, and
+  the unconditional first iteration. Unsigned countdown arithmetic avoids
+  signed subtraction overflow; the actual caller counts are 56 and 64.
+- The candidate uses eight-byte builtin copies through a byte pointer, not a
+  nominal u64 overlay of the callers' byte-array storage. One standard
+  `gcc296g0` compile emits **80 bytes versus retail's 44-byte body** (48-byte
+  padded span). The byte copies become LDL/LDR and SDL/SDR sequences plus a
+  stack temporary, not retail's direct LD/SD. The intrinsic gets v0 rather
+  than t0, and the pointer increment enters the BGTZ delay slot instead of
+  preceding an unfilled slot. No aligned-pointer, union, register, barrier,
+  profile or compiler-version grid follows.
+- A normal GNU link retains all 80 allocated text bytes, one function and no
+  helpers, relocations, undefined symbols, data or literals; no sections are
+  discarded. No equality is claimed from instruction normalization or a
+  body prefix. This does not establish original C/assembly ownership, and no
+  source-policy classification or mixed crypto-island boundary is changed.
+- A private bounded instruction fixture executes both actual complete bodies
+  for 408 cases: aligned 56/64-byte inputs, three unused order values, fixed
+  patterns and deterministic random data. Both agree with an independent
+  per-32-bit byte-reversal oracle, retain surrounding canaries, and preserve
+  stack/cursor/count behavior. This is a limited software model, not hardware
+  execution, independent ISA validation, all-argument safety or acceptance.
+- Complete source, compiler logs, object/section/symbol/relocation inventory,
+  linked ELF, disassemblies, behavioral fixture and preservation receipt are
+  private under `build/agents/near_misses_1110_batch9/`; exactly one compile
+  and one link. The remaining source/producer or justified memory-access
+  contract is not supplied by this failed byte-copy formulation. Existing
+  repairs, saved metrics, tools/tests, user drafts and branch remain intact.
+
+## Audio representation-copy control (2026-11-10 UTC)
+
+- Baseline/final remain **14,299/14,351 functions, 96.572365% code,
+  52 remaining**, or 3,535,576/3,661,064 bytes; 5614 units/5565 complete.
+  **Zero new matches, zero improved remaining near misses, no promoted source.**
+- Reviewed the NellyLog2/InvLog2 and CalcCostFunc source histories before
+  choosing a single new control, not a width/bitfield/volatile/flag sweep.
+  Retail NellyLog2's 116-byte body masks the first float representation to
+  32 bits but reuses a stack slot for the mantissa and exponent conversions.
+  The ordinary GCC 2.96 baseline instead sign-extends extracted fields and
+  converts the exponent via MTC1 rather than a second SW/LWC1 pair.
+- One source variant replaces only the input union assignment with
+  `__builtin_memcpy(&u, &x, sizeof(x))`. The entire eight-byte union is
+  zero-initialized first; compile-time size checks verify float/int = 4 and
+  unsigned long = 8. This probes block-copy versus union-member lowering
+  without out-of-bounds pointer punning, scalar assembly, imposed registers,
+  volatile storage, barriers or a changed optimization profile.
+- Both actual standard GCC 2.96 objects emit **124 bytes**, versus retail's
+  116-byte body (120-byte span to the next function). The copy changes input
+  normalization from the baseline's matching LUI/DSRL32 mask sequence to
+  shifts and a move; field sign extensions and register exponent conversion
+  remain. It is not an improvement. This specific defined-copy alternative
+  does not explain the original representation/scheduling boundary. It does
+  not establish that the original source was assembly or identify its compiler.
+- Exactly two compiles and two ordinary GNU links retain the full object text,
+  with no discarded sections, extra allocated payload, helpers, relocations,
+  data, literals or unresolved symbols. Neither candidate is accepted; no
+  prefix/size/similarity result is credited. Complete private source, objects,
+  inventories, linked ELFs, disassemblies and preservation receipt are under
+  `build/agents/near_misses_1110_batch8/`. Existing repairs, report, diagnostic
+  and drafts remain unchanged; only these progress notes are updated.
+
+## Allocator linked boundary and source-evidence limit (2026-11-10 UTC)
+
+- Baseline/final remain **14,299/14,351 functions, 96.572365% code,
+  52 remaining**, or 3,535,576/3,661,064 bytes; 5614 units/5565 complete.
+  **Zero new matches, zero improved remaining near misses, no promoted source.**
+  Refreshed report/dirty state/coordination; this was the only active session
+  working in this decomp checkout.
+- Reviewed current safe candidate histories, then selected the clean
+  cMemMan::Init(int,uint,uint) boundary rather than reopening Ray/Grid,
+  AgentData or Machine. The original source/allocation-lifetime grids are
+  already exhausted. Resolved the previously unclassified `at_230` reference
+  list in BOTH original Init records: its four targets are global-variable
+  DIEs for mMemBin, m_bEnable, mDefaultBin and mInitFlag. This particular list
+  does not expose a missing inline Init/allocator interface; no generic
+  interpretation of that vendor attribute was added to the parser.
+- One fresh standard MW38 compile of the UNCHANGED native_static_int.c
+  checkpoint reproduces **628 bytes/four strict differences**, empty
+  undefined/data/literal results. The source retains its old diagnostic
+  inline_depth(16); this is not evidence that retail used that policy, and
+  no new flag, pragma, source operation or fake size use was introduced.
+- A genuine GNU link resolves the known original globals/Allocate callee,
+  places the complete body at 36B3B0 and RETAINS the entire emitted guard at
+  12F530. Full linked text still differs only at **+A8/+AC/+B0/+B8**: the
+  first SLL/ADDU uses v1 instead of retail v0, and the two LUI address
+  materializations exchange order. All six direct call targets AND offsets
+  agree with retail. The existing diagnostic reports instruction differences,
+  no branch/slot change; no relocations are masked into an equality claim.
+- **Extent correction:** the retail cTimerDisable destructor is **120 bytes**
+  at 12F530..12F5A8, followed by eight padding bytes, not the older 104-byte
+  prototype/helper label. All 120 emitted AllocGuard-surrogate bytes match
+  retail after the normal link. An initial private harness asserted the old
+  size and stopped; the actual ELF tail/recorded extent corrected the
+  assertion and the SAME object was reused. No extra compiler run or helper
+  suppression followed. The 12-byte .exceptix and 15-byte .exception
+  bookkeeping are inventoried and excluded as in the unchanged project
+  build; no executable helper or game data is discarded by this private link.
+- This confirms the known allocation-address/register-coalescing boundary,
+  not a cure or a new original-source reconstruction. Existing experiments
+  can alter the chain by inventing post-call size liveness, but do not supply
+  a faithful operation. No new primary source/lifetime/producer evidence was
+  found to justify a safe variant, so this batch stops at that evidence limit
+  rather than repeating a grid or modifying instruction words.
+- Private complete source/object/section/symbol/relocation, linked ELF,
+  branch report and paired debug-reference receipts are under
+  `build/agents/near_misses_1110_batch6/`; one compiler run and one link.
+  src/config/include/report/metadata, both retail/rebuilt ELF hashes, branch
+  diagnostic/tests and nine drafts are preserved. Only these existing
+  progress notes changed and were synchronized to WSL. No full game rebuild
+  was needed without a production change; no commit/push/branch/port change.
+
+## Normal-profile Ray prerequisite checkpoint (2026-11-10 UTC)
+
+- Baseline and final remain **14,299/14,351 functions, 96.572365% code,
+  52 remaining**, or 3,535,576/3,661,064 bytes, with 5614 units/5565 complete.
+  **Zero new matches and no improved remaining whole-function near miss.**
+  Existing production repairs, branch diagnostic and user drafts are preserved.
+- Refreshed the report, dirty state and coordination before selection; no other
+  active session was working in this decomp checkout. Reviewed current closed
+  candidate histories. No Grid/linker, AgentData, Machine, source-expression
+  permutation or compiler-version grid was repeated.
+- Found a concrete confounder in the earlier Ray default-wrapper experiment:
+  `generated_wrapper.cc` explicitly forced `inline_depth(8)`. One control
+  removes that unsupported override and otherwise retains the semantic fixture,
+  helper implementations, real native two-reference signature and diagnostic
+  seven-element array. No new inlining pragma or compiler flag is introduced.
+  The installed manual documents normal smart inlining as four passes with
+  small-function restrictions after the first; forcing numeric depth is not
+  the same policy.
+- Normal MW38 emits a **240-byte** generated `__defctor`, versus the old
+  276-byte fixture and retail's **220-byte actual body** (224 with padding).
+  It has two direct calls, to GetZero and the vector copy constructor, versus
+  retail's seven. Its two emitted helper bodies independently MATCH, but are
+  already counted. The wrapper still evaluates the Zero guard before the first
+  VF0 default-start store; retail performs the VF0 store/copy first. Unknown
+  array destructor/initializer ownership, 12+784 bytes BSS, ctor entry and the
+  runtime-name import remain inventoried. The entire fixture FAILS acceptance;
+  the 36-byte reduction is a prerequisite diagnostic, NOT new function credit
+  or an improved Validate result.
+- A second, separate normal-profile fixture defines the actual parameterized
+  native Ray constructor with the same member-initialization graph and helper
+  bodies. Its complete **184-byte** function MATCHes, with zero calls and
+  empty undefined/data/literal findings; its sole allocated payload is that
+  body. A normal standalone GNU link at 1E5550, with only the two actual
+  zero-vector data symbols resolved, retains exactly 184 allocated text bytes,
+  no unresolved symbols, and raw bytes identical to retail. No section or
+  helper suppression is needed. This is a new clean native-source primitive
+  proof of an ALREADY-COUNTED function, not a new game match.
+- Reused the branch diagnostic on the complete linked primitive (zero word
+  differences) and its branch/slot decoder on the wrapper guards. Both guards
+  are ordinary BNE, not likely branches. Retail guard +2C has an `addiu a1`
+  slot; candidate guard +18 has a receiver-copy slot. Together with first VF0
+  offsets +14 versus +5C and the explicit call inventories, this distinguishes
+  evaluation/inlining boundaries from Grid's unrelated annulment-bit issue.
+  Raw object relocation fields are not masked into a match claim.
+- The normal-profile improvement does not explain the original default
+  expression/helper visibility boundary or its evaluation order. No depth
+  sweep, invented wrapper, declaration-only retry or dependent Validate/static
+  array integration follows the failed prerequisite. The existing actual
+  callback remains unchanged; source/default-argument composition or original
+  producer evidence is still needed before replacing it.
+- Exactly two compiler runs and one standalone primitive link were made.
+  Full sources, compiler logs, objects, section/symbol/relocation inventories,
+  disassemblies, linked ELF and branch/call receipts are private under
+  `build/agents/near_misses_1110_batch5/`. No production source/config/header/
+  saved-report/tool/test changed, so no redundant full game rebuild was run.
+  Only existing progress documentation is updated; no commit, push, branch
+  mutation or port modification was made.
+
+## Branch diagnostics and compiler-phase checkpoint (2026-11-10 UTC)
+
+- This continuation adds **zero newly matched functions**. Baseline and final
+  coverage remain **14,299/14,351 functions, 96.572365% code, 52 remaining**,
+  or 3,535,576/3,661,064 bytes, with 5614 units/5565 complete. All prior
+  production repairs, source/config/include manifests, saved report, retail
+  and rebuilt executable hashes, metadata and nine root drafts are preserved.
+  No new game-source variant is introduced or promoted.
+- Added the narrowly scoped `tools/branch_diff.py`, documented in
+  MATCHING_TECHNIQUES. It compares explicit body ranges in linked little-endian
+  MIPS ELF32 executables, retains every raw word difference, distinguishes
+  common integer-branch condition/target/likely changes, and reports slots,
+  their GPR effects, executable relocations and bounded first-access witnesses.
+  Slot-only changes retain preceding recognized branch/jump/call context.
+  Unknown instructions and calls/control flow stop the witness. It neither
+  infers ABI clobbers nor proves liveness, safe memory access, equivalence or
+  whole-object acceptance. Exit zero means diagnostic completed, not MATCH.
+- All **21 focused tests** pass on Windows and in the WSL build environment,
+  including synthetic ELF/relocation, annulment, slot-only, unknown-instruction,
+  invalid-input and scan-boundary cases. Python 3.10 syntax is retained.
+  The ordinary matching and acceptance pipeline is unchanged.
+- Applied the tool to the full retained GridProcessDataPack native-linked ELF
+  from the preceding batch, at 2EE798 for its exact 2660-byte body. It confirms
+  only **+3D4/+4CC/+698**, each retail `bne` versus candidate `bnel`, XOR
+  40000000, with identical conditions, registers, targets and slot words and
+  no relocations on those words or slots. All three fall-through witnesses
+  immediately stop at calls; that is deliberately NOT a dead-register proof.
+- Recompiled the unchanged complete source with diagnostic-only `-da
+  -save-temps`, then reused N1's existing read-only `reorgtrace.py` and focused
+  `mtlr2.py`. The three plain jumps in `.28.mach` become annulled `jump_insn/u`
+  target-slot sequences in `.29.dbr`. The current compiler's opposite-thread
+  resource sets contain the corresponding slot-written registers:
+
+| Offset | Identical slot instruction | Branch / slot / opposite-thread UID | Live GPR |
+|---|---|---|---|
+| +3D4 | `lw v0,104(sp)` | 877 / 2665 / 3185 | v0 |
+| +4CC | `slt v0,s0,a3` | 1099 / 1132 / 3189 | v0 |
+| +698 | `addiu a1,a1,20` | 1546 / 2970 / 3207 | a1 |
+
+- Focused first-site tracing enters resource scan block 33 with v0 already
+  marked live and retains that result. All allocated payload and relocations
+  from the normal diagnostic compile and both read-only debugger replays are
+  identical. The focused `.s` differs textually only in its `.file` source
+  path; normal assembly of it also preserves the complete payload/relocations.
+  No optimizer state, instructions, helpers or compiler passes are patched.
+- This refreshes and operationalizes A2/N1's existing reorg findings; it is
+  not a newly discovered compiler mechanism or original retail RTL. It makes
+  the next hypothesis falsifiable at a specific pass/register/resource set
+  instead of inviting another blind expression/flag grid. A justified change
+  must explain the opposite-path liveness while preserving the complete
+  required body, calls, table and ownership. No such new source evidence was
+  recovered; original source/CFG or producer context remains the blocker.
+  Do not simply replace `bnel` with `bne`, infer deadness across a call,
+  rerun the closed source grids, or repeat the excluded two-linker test.
+- Complete compiler/RTL/GDB outputs and equivalence receipts are private in
+  `build/agents/near_misses_1110_batch4/`, chiefly `branch_report.json`,
+  `audit.json` and `runs/20261110T062803Z-ee896bc1/`. Only the diagnostic,
+  focused tests and related documentation are new deliverables. No redundant
+  full game rebuild was needed, and no commit, push, branch mutation or port
+  modification was made.
+
+## Remaining-function difficulty and linker boundary checkpoint (2026-11-10 UTC)
+
+- This continuation adds **zero newly matched functions**. Baseline and final
+  coverage remain **14,299/14,351 functions, 96.572365% code, 52 remaining**,
+  or 3,535,576/3,661,064 bytes, with 5614 units/5565 complete. All preceding
+  production repairs and all nine root drafts are preserved; nothing from
+  this private batch is promoted into src/config/report.
+- The apparent small remainder is misleading: 99.63766% of functions are
+  complete, but 125,488 code bytes remain. PlayerInput_Update (17,792),
+  ActorPhys_RunResponse (12,016), ManRender (10,628), SHSTransform (8,008),
+  and HandleDeath (7,240) account for **44.37% of the remaining code**.
+  Some are substantial incomplete reconstructions, not just a few scheduling
+  differences.
+- Tested a distinct toolchain-boundary hypothesis rather than another source
+  grid: could linking the clean GridProcessDataPack near miss with the
+  Metrowerks linker change its remaining branch instructions? Compiled the
+  retained source-contract-supported native_wire_header_object.c ONCE with
+  the standard gcc296g0 profile. Complete object inventory has exactly one
+  2660-byte function, a matching 156-byte table, no unresolved interfaces,
+  no pooled literals and no additional nonempty allocated payload.
+- GNU ld and the linker bundled with the working MW38 compiler both produce
+  **identical complete function and table bytes** at their actual retail
+  addresses. Native MW output has exactly the full CODE2660/TABLE156 payload,
+  no unresolved symbols, and every direct/indirect call agrees with retail.
+  Three strict differences remain at **+3D4/+4CC/+698**: candidate `bnel`
+  versus retail `bne`, each XOR 40000000. These control whether the delay
+  instruction executes on fall-through; they are not safely ignored padding.
+  Switching between these two linkers does not repair the near miss.
+- The tested MW linker reports **3.0 build 25, March 12 2003**. It is an
+  available era-compatible tool, NOT proved to be the exact original retail
+  linker. The result excludes the tested GNU-versus-MW link boundary as an
+  explanation, not every hypothetical original producer/postprocessing step.
+  Original source or compiler-stage liveness evidence is still needed before
+  reopening Grid's closed source/return/storage/CFG grids.
+- Initial LCF diagnostics are preserved: assignments must follow MEMORY and
+  be inside SECTIONS; forced no-dead-stripping also rejects referenced empty
+  sections. The successful run uses documented default dead stripping with
+  the sole whole function rooted as main. Full output inventories and exact
+  text/table comparisons establish that no helper or nonempty payload was
+  hidden. A segment-name parser correction handles native CODE/TABLE output;
+  it does not change the object or emitted bytes. All source, compiler/link
+  logs, complete objects/ELFs, sections/symbols/relocations and independent
+  preservation evidence are private under `build/agents/near_misses_1110_batch3/`,
+  principally `runs/20261110T060749Z-402c97ee/` and `audit.json`.
+- Other established blockers remain distinct: Machine's exact-size body has
+  ten words plus noncontiguous source-data ownership; AgentData needs real
+  vector ctor/dtor and cleanup boundaries; Human/Ray work needs original
+  temporary/default-wrapper inline context. Earlier prototype layouts can
+  differ from retail. SDK/other historical drafts that read uninitialized
+  locals or use dangling references/scalar assembly cannot be promoted just
+  because they match bytes. Compiler identity or handwritten origin remains
+  a hypothesis where no primary producer evidence proves it.
+- The latest MPEG source-witness review and bounded installed legacy-SDK
+  inventory supply no new ext.c/private mpeg.h implementation or justified
+  source operation; no old _initSeq grid was rerun. No new AgentData caller
+  trial was made without its required cleanup/interface evidence. No
+  production source/config/header/report changed, so no redundant full game
+  rebuild/test round was needed. No commit, push, branch mutation or port
+  modification was made.
+
+## AgentData native-initialization checkpoint (2026-11-10 UTC)
+
+- This continuation adds **zero newly matched functions**. Baseline and final
+  coverage remain **14,299/14,351 functions, 96.572365% code, 52 remaining**,
+  or 3,535,576/3,661,064 bytes; report units remain 5614/5565 complete. All
+  preceding uncommitted NetCreate repairs and all nine user drafts are intact.
+  No candidate from this continuation is promoted into src/config/report.
+- The new premise is ordinary native member initialization, including the
+  compiler-generated five-element achievement-array construction, rather than
+  the old free-C/manual-construction or receiver-pin scaffolds. Paired raw
+  metadata confirms eight/nine int chunks for the objective/bonus bit arrays
+  and the 200-byte MediusServerData layout. January's five achievements and
+  2932-byte AgentData are version-specific; October has three achievements
+  and a different outer size. The private source is an ABI reconstruction
+  with opaque vector interfaces, not a recovered complete original header.
+  Its B74 outer-size assertion describes January, not a valid complete
+  retail class: shipping allocation requests B78 and Reset writes byte B74.
+  Do not instantiate that partial layout as a retail object or invent a tail
+  initializer; this correction alone does not solve the cleanup blockers.
+- A natural generic cBitArray bool constructor first passes an independent
+  primitive gate: native specialization <8> at 1B78F0 is exactly 40 bytes,
+  with empty undefined/data/literal results and exact standalone linked text.
+  This reproduces already-counted code and supplies no new matching credit.
+  No scalar assembly, receiver pin, forced-inlining policy, synthetic
+  destructor or new discard section is used in the new source.
+- The first natural AgentData diagnostic emits 848 bytes. Retail's actual
+  function body is **812 bytes**; the next-function span including padding
+  is 816. A source-contract correction reduces the diagnostic to **832 bytes**,
+  still 20 bytes beyond the actual body (16 beyond the padded span).
+  Six cArray capacity-constructor specializations in EACH
+  original symbol table prove the const cArrayCapacity&/bool interface.
+  Existing matched cEdgeGroup and cSkaPlaybackItem constructors establish
+  construction -> reserve -> expansion-byte publication order. Correcting
+  the initial diagnostic's by-value capacity and premature flag publication
+  accounts for this bounded retry; no expression/profile/declaration grid
+  follows.
+- Both diagnostics reproduce the first **292 bytes** of AgentData's actual
+  constructor after resolving every relocation in that prefix, including
+  vector construction at +74/+C0 and __construct_array at +B4 with the native
+  achievement ctor/dtor addresses. The first differing instruction is +124.
+  Prefix SHA-256 is
+  `4e9d38bc5e31b9f787d2eeda400fc088fe8bfa0cc057b85cb1bf6a4d958305e8`.
+  This is a validated initialization-prefix checkpoint, NOT a function match
+  or an improvement over every historical, differently constrained draft.
+- Whole-object acceptance still FAILS: unresolved vector constructor and
+  destructor interfaces, three unknown cArray cleanup bodies, and inexact
+  requirement/achievement array destructors remain visible. In particular,
+  the standard comparator's MATCH for the emitted achievement-array ctor
+  does not certify its still-undefined vector-ctor target. Do not alias that
+  target to a shape-compatible __vector_imp helper or suppress the extra
+  cleanups. Actual achievement and timer destructor bodies match, but are
+  already counted. Original vector/default-construction and cleanup
+  boundaries remain the next source need; opaque declarations do not solve
+  them. The 832-byte draft stays private and unpromoted.
+- Sources, primary/contract receipts, both compiler runs, complete objects,
+  sections/relocations, the helper's linked ELF and preservation audits are
+  retained under `build/agents/near_misses_1110_batch2/`. The corrected
+  checkpoint is `runs/20261110T054532Z-2482d490/`; the earlier source/object
+  remains under `runs/20261110T053948Z-08a18bf6/`. No tracked source,
+  configuration, header or saved-report change was needed, so no redundant
+  full retail rebuild/test round was run for these private experiments.
+  The prior verified retail ELF/report hashes remain unchanged. No commit,
+  push, branch mutation, port modification or unrelated workload was made.
+
+## Verified NetCreate contract repair and near-miss batch (2026-11-10 UTC)
+
+- Baseline and final coverage are **14,299/14,351 functions, 96.572365% code,
+  52 remaining**, or 3,535,576/3,661,064 code bytes. There are **zero new
+  function matches and no improved near-miss word count** in this batch.
+  Source consolidation reduces report units 5615 -> 5614 and complete units
+  5566 -> 5565; it does not change matched coverage.
+- Continued the retained, previously blocked NetCreate source-contract work.
+  Both immutable prototype hashes agree with the existing raw ownership and
+  formal receipts. Both NPC/Player InitNet definitions are void, zero-argument
+  `Fv` methods. The NPC callback's native `FiiiPv` name establishes four
+  explicit arguments (int, int, int, void*) and its raw return type is int.
+  Optimized formal counts are not used to invent a smaller callback arity.
+  The unsupported stream input and void(void) callback declaration are gone;
+  `machine_2.c` now declares the actual void, zero-argument InitNet methods.
+  Registration error checks and message construction are unchanged.
+- All seven functions have paired GLOBAL definitions directly under
+  NetCreateCharacterMsg.cc, not inferred neighboring ownership. The normal
+  `merge_units.py --jobs 1 -v SFOGame/Source/NetCreateCharacterMsg` operation
+  now combines the two parts into `NetCreateCharacterMsg.c`. Only the retired
+  `_4` text boundary and compiler override are removed. No data boundary,
+  helper ownership, compiler profile, assembly, alias or header is added.
+  Registration retains the accepted provider's opaque void*/void* ABI view;
+  this does not certify a complete original network header or all message
+  layouts. The callback converts its actual void* payload to the existing
+  local message view.
+- Private compiler/link checks reproduce all seven functions and whole
+  linked text/padding, with empty undefined/data/literal findings and no
+  nonzero unowned executable bytes. All seven affected machine-unit functions
+  also match. The existing 120-byte AllocGuard destructor in `.dtors_drop`
+  is explicitly inventoried and byte/relocation-identical to the accepted
+  baseline, not a new suppressed helper. An initial extern "C" declaration in
+  a C-mode block failed to parse; the corrected ordinary C declaration and
+  every compiler output/object remain retained. A preliminary overly broad
+  executable-function assertion is also preserved alongside the explicit
+  baseline guard comparison; no source or comparison mask changed for it.
+- The full `wsl_round.sh` completed with `WSL_ROUND_OK`, rebuilt all report
+  targets, and passed 182 tests. Retail and rebuilt ELF SHA-256 remain
+  `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+  Post-round checks confirm NetCreate's seven functions, machine_2's seven
+  and the known human_46 control's three all MATCH. Only the combined NetCreate
+  report entry changes, besides deletion of `_4`; all seven normalized
+  function fields and every other report unit are unchanged. Complete
+  Windows/WSL src/config/include/report hashes agree; all nine user root
+  drafts are unchanged. No commit, push or branch change was made.
+- New report SHA-256:
+  `756c97e6710beec80860cad0b5346dc11e50c21192979a6c49df7a271219b4b6`.
+  Fresh sfos3 check_symbols SHA-256:
+  `ac1777741c290905fc0b3e6f673c2e9b9db1210753e6c3fcfcb2f2e5921482a7`.
+  This supersedes `faff7809...` for future trials; do not overwrite historical
+  receipts. Full logs, preintegration snapshots, compiler commands, complete
+  objects/sections/relocations and final summary are retained under
+  `build/agents/near_misses_1110/`.
+- The bounded near-miss trial exposes the actual adjacent four-function
+  `machine_5.c` prefix to the retained native-string cMachine caller. All four
+  prefix functions and four emitted destructors match; NextFrame stays
+  **5572 bytes / 10 differing words**, with clean calls/undefined/literals.
+  The prefix/main data cannot be laid out contiguously in emission order, so
+  this combined candidate is not stageable. Its extra real cString destructor
+  remains visible; no discard or new ownership is invented. Complete receipt:
+  `near_misses_1110/machine_context/20261110T050414Z-88b3919f/result.json`.
+  This source-visibility premise is now tested; do not repeat it or reopen the
+  closed local/order/profile grids without genuinely new source evidence.
 
 ## Verified Init-only Main source grouping (2026-11-05 UTC)
 

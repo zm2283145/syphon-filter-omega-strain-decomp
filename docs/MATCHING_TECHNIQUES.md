@@ -21,6 +21,56 @@ only after the full build prints the `OK:` line.
   `sd` register saves, `lui $at` + `mtc1` float constants. MW saves s-registers with `sq`.
 - Build 52 reproduces both b38 and b50 output; no other CodeWarrior build fits the game better.
 
+- GS register packing can retain the real SDK bitfield structures while using
+  eight-byte representation copies, with field offsets and alignment checked.
+  In `sceGsSetDefDispEnv`, actual mode/interlace snapshots and a mode-range test
+  recover reuse across calibration branches. Progressive field expression
+  structure matters to register allocation. A bounded signed multiplication
+  can replace a potentially negative signed shift without changing the native
+  instructions; unsigned vertical accumulation is cast to int after its 12-bit
+  mask. An initialized PMODE register view uses an empty template. The exact
+  884-byte function, 52-byte string and full retail hash were verified under
+  existing GCC29. Do not infer original source or compiler flags from this.
+
+- A native register preservation boundary may use actual aligned Word128 local
+  storage and documented SQ/LQ copies for all incoming128-bit EE register bits.
+  md5Transform reserves16..20 from the automatic allocator before capturing
+  those registers, then uses explicitly bound initialized scalar C state. Its
+  gcc296md5 profile also disables branch-delay scheduling; nomove keeps the
+  compiler-generated return NOP. All64 scalar rounds remain C. Initialized
+  low-word/full-register views feed PPACW only where bit-selection checks show
+  every unspecified upper lane is discarded. This is a target reconstruction
+  contract, not proof of original source or flags. The full retail SHA remains
+  mandatory; arbitrary scalar instruction asm and dummy operands are excluded.
+
+- A compiler/assembler reconstruction profile can resolve an alias difference
+  without changing generated text. SHSTransform's original GCC296 output differs
+  only at MOVE under its bundled gas (DADDU); the existing modern R5900 gas emits
+  OR and matches the entire8008B. gcc_modern_as.py compiles to a temporary -S file
+  and assembles it verbatim. Record the identical assembly hash, both assembler
+  hashes and complete-body checks; do not normalize instructions or infer that
+  the original game used a modern assembler. Upstream alias rationale:
+  https://sourceware.org/legacy-ml/binutils/2015-07/msg00376.html.
+
+- Scalar C can reconstruct the DMA tag helpers without transcribing DSLL/SLL/OR
+  instructions. Initialized word/full-register field views preserve canonical
+  bits; typed slot reads avoid taking the address of a fixed register variable.
+  Register lifetimes at conditional count rounding and publication joins retain
+  the native branches and stores. EndChain/BeginChain also need the genuine
+  compiler option -falign-labels=8, shared by gcc296labels8 configure/checker
+  profiles. Keep every computation and branch in C, record ABI/address domains,
+  and verify all tag bytes, store traces, return cursors and full retail hash.
+
+- Recover complete callees and objects before accepting a scheduling match.
+  NetIInitialize's clock writes8 bytes even though its caller consumes only the
+  first word. Following the platform initialization chain proves both words
+  initialized. Preserve the actual seed helper's int return declaration; a
+  commented initialized status/V0 view and version-pointer/result-owner views
+  recover ordering without changing that contract. A publication observation
+  through memset's actual returned destination avoids keeping a separate global
+  address across the call and can change argument scheduling without an opcode.
+  Full1008B, all ancillary checks and retail SHA still have to match.
+
 ## Acceptance
 
 - Every function line MATCH, no UNDEF line except `__dl__FPv`, any DATA line MATCH, one function per file.
@@ -29,6 +79,61 @@ only after the full build prints the `OK:` line.
 - Inline asm only for instructions C cannot express (VU0/COP2, MMI, `max.s`/`min.s`/`abs.s`, the
   documented 16-byte copy idioms). Scheduling barriers and weak stubs carry a one-line comment.
   Never transcribe ordinary compiled code into asm.
+
+- GCC delay-slot near misses can need a commented empty clobber barrier at a
+  real call boundary. GridProcessDataPack's two v0 boundaries before
+  GridExpandConnections and one a1 boundary before InvalidateConnection remove
+  three likely-branch differences without emitting instructions. Check actual
+  ABI clobbers and operand liveness first; arbitrary register clobbers may worsen
+  allocation. longReverse's MMI operand is bound inside its inline helper; an
+  outer C register binding alone was optimized away. Its assembler `nomove`
+  preserves scalar update order while retaining automatic delay nops; restore
+  `move` after the function. Neither technique proves original source spelling.
+
+- A tied register view can expose a low byte without ordinary instruction asm:
+  initialized DI input and QI output use the same GPR via an output `=r` and
+  input `0`; the empty template leaves the hardware register unchanged. A local
+  t0 output binding plus serial read/write scheduling constraints matches the
+  byte stores in md5Encode/SHAtoByte without GCC's redundant ANDI. Keep the
+  output's low-bit interpretation, mode sizes and input initialization explicit;
+  do not generalize to unsupported register classes or unknown upper bits.
+  This is a compiler/target contract, not an original-header recovery claim.
+
+- A dedicated allocation profile can resolve a tiny leaf getter without source
+  assembly: KM_GetSoftwareID's gcc296v0/ee-gcc2.96-v0 profile reserves numeric
+  registers3..25 and30, allowing its high address to share v0 with the result.
+  The C source reads the existing mutable object. Shared gcc_profiles.py keeps
+  configure and standalone compiler flags consistent, with matching kind maps
+  in integration and clone tools. This profile is scoped to the no-argument,
+  no-call getter; it is a reconstruction control, not original-option proof.
+  The ordinary G0 control still differs, and the restricted compile, exact body,
+  data/call checks, full retail hash and203 tests all pass.
+
+## Diagnosing branch-delay near misses
+
+After the normal compiler/whole-object checks, compare already-linked ELF
+files at the function's recorded address and **body size**, not the distance
+to the next function:
+
+```sh
+python tools/branch_diff.py orig/SCUS_972.64 build/private/candidate.elf \
+  --address 0x2ee798 --size 2660
+```
+
+The JSON distinguishes common integer-branch condition/operand, target and
+likely-opcode differences, records both delay-slot instructions and executable
+relocations, and shows a bounded first-access witness for each slot-written GPR.
+Slot-only changes retain the preceding recognized branch/jump/call context.
+Every differing word remains visible; relocation fields are not masked.
+Inputs must be linked little-endian MIPS ELF32 executables with file-backed
+code. Relocatable objects and invalid ranges are rejected.
+
+This is diagnostic only: a call/control boundary, unknown instruction, range
+end or 16-instruction limit stops the witness. It does not prove compiler
+liveness, that a load cannot fault, ABI clobbers, or behavioral equivalence.
+Use retained RTL/reorg traces for those compiler decisions, and the normal
+compiler/link/data/full-build gates for acceptance. Exit 0 means the diagnostic
+completed, including when differences remain; it never certifies a match.
 
 ## CodeWarrior: general
 

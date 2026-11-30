@@ -16,6 +16,10 @@ compiler (if any) produces the retail bytes:
   gcc    EE-GCC 2.95.3 (-O2 -G0), for library code under src/lib/
   gcc296 EE-GCC 2.96 (-O2), Linux build; through WSL on Windows
   gcc296g0 the same with -G0 (no gp-relative data), as used by part of the library
+  gcc296v0 -G0, reserving other allocatable GPRs for the argument-free software-ID getter
+  gcc296md5 -G0, reserving the MD5 kernel's explicit register images; no branch delay scheduling
+  gcc296sha -G0, six reserved SHA register images and unchanged GCC output through modern gas
+  gcc296labels8 -G0, retaining eight-byte alignment at DMA branch targets and joins
   gcc29  EE-GCC 2.9-ee-991111 (-O2 -G0), the older SCE SDK code (s-registers saved 16 bytes apart); through WSL
   gcc29a EE-GCC 2.9-ee-991111a (-O2 -G0), including its original assembler
   gcc29as296 the 991111 compiler with the EE-GCC 2.96 assembler (.tools/eegcc/ee-gcc2.9-991111-as296),
@@ -54,6 +58,7 @@ from elftools.elf.relocation import RelocationSection
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lit_pool  # noqa: E402
+from gcc_profiles import GCC296_LABELS8_FLAGS, GCC296_MD5_FLAGS, GCC296_SHA_FLAGS, GCC296_V0_FIXED
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 0x100000
@@ -134,14 +139,25 @@ def compile_with(kind, src, incs, dirs):
         cc = Path(dirs[kind]) / "mwccps2.exe"; flags = MWFLAGS
     elif kind == "gcc":
         cc = ROOT / ".tools" / "eegcc" / "ee-gcc2.95.3-136" / "bin" / "ee-gcc.exe"; flags = GCCFLAGS
-    elif kind in ("gcc296", "gcc296g0", "gcc29", "gcc29a", "gcc29as296"):
+    elif kind in ("gcc296", "gcc296g0", "gcc296v0", "gcc296md5", "gcc296sha", "gcc296labels8", "gcc29", "gcc29a", "gcc29as296"):
         build = {"gcc29": "ee-gcc2.9-991111", "gcc29a": "ee-gcc2.9-991111a", "gcc29as296": "ee-gcc2.9-991111-as296"}.get(kind, "ee-gcc2.96")
         d = ROOT / ".tools" / "eegcc" / build
         if not (d / "bin" / "ee-gcc").exists():
             return None, f"{build} not installed under .tools/eegcc (tools/setup_tools.py makes it)"
-        flags = ["-c", "-O2", "-w"] + (["-G0"] if kind in ("gcc296g0", "gcc29", "gcc29a", "gcc29as296") else [])
+        flags = ["-c", "-O2", "-w"] + (["-G0"] if kind in ("gcc296g0", "gcc296v0", "gcc296md5", "gcc296sha", "gcc296labels8", "gcc29", "gcc29a", "gcc29as296") else [])
+        if kind == "gcc296v0":
+            flags += GCC296_V0_FIXED
+        elif kind == "gcc296md5":
+            flags += GCC296_MD5_FLAGS
+        elif kind == "gcc296sha":
+            flags += GCC296_SHA_FLAGS
+        elif kind == "gcc296labels8":
+            flags += GCC296_LABELS8_FLAGS
         fd, out = tempfile.mkstemp(suffix=".o", dir=ROOT / "build"); os.close(fd); os.unlink(out)
         cmd = ([sys.executable, str(ROOT / "tools" / "wsl_gcc.py"), str(d)] if IS_WINDOWS else [str(d / "bin" / "ee-gcc")])
+        if kind == "gcc296sha":
+            assembler = ROOT / ".tools" / "binutils" / ("mips-ps2-decompals-as.exe" if IS_WINDOWS else "mips-ps2-decompals-as")
+            cmd = [sys.executable, str(ROOT / "tools/gcc_modern_as.py"), str(d), str(assembler)]
         r = subprocess.run(cmd + flags + incs + ["-o", out, str(src)], capture_output=True, text=True, cwd=ROOT)
         if r.returncode or not os.path.exists(out):
             return None, (r.stdout[-3000:] + r.stderr[-1500:]).strip()

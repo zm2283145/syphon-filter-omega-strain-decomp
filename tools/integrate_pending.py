@@ -47,7 +47,7 @@ from pathlib import Path
 
 BASE = 0x100000
 OVR = {"mw304": "cwps2-3.04", "mw38": "cwps2-3.0b38", "mw50": "cwps2-3.0b50", "gcc296": "ee-gcc2.96",
-       "gcc296g0": "ee-gcc2.96-G0", "gcc29": "ee-gcc2.9-991111", "gcc29a": "ee-gcc2.9-991111a", "gcc29as296": "ee-gcc2.9-991111-as296"}
+       "gcc296g0": "ee-gcc2.96-G0", "gcc296v0": "ee-gcc2.96-v0", "gcc296md5": "ee-gcc2.96-md5", "gcc296sha": "ee-gcc2.96-sha", "gcc296labels8": "ee-gcc2.96-labels8", "gcc29": "ee-gcc2.9-991111", "gcc29a": "ee-gcc2.9-991111a", "gcc29as296": "ee-gcc2.9-991111-as296"}
 MW_KINDS = ("mw", "mw304", "mw38", "mw50")
 PIECE_TYPES = (".data", ".rodata", ".sdata")  # configure.DATA_PIECE_TYPES
 SEG = re.compile(r"(\s*)- \[0x([0-9A-F]+), ([.\w]+)(?:, ([^\]]+))?\]\s*$")

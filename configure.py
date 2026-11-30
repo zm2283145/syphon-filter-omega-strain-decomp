@@ -23,6 +23,8 @@ from pathlib import Path
 
 import yaml
 
+from tools.gcc_profiles import GCC296_LABELS8_FLAGS, GCC296_MD5_FLAGS, GCC296_SHA_FLAGS, GCC296_V0_FIXED
+
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "config"
 SPLAT_YAML = CONFIG / "splat.yaml"
@@ -213,12 +215,19 @@ def mwcc_path(version, directories, required=True):
 
 
 # Flags for EE-GCC builds other than the default 2.95.3 (GCCFLAGS).
-GCC_VERSION_FLAGS = {"ee-gcc2.96": "-c -O2 -w", "ee-gcc2.96-G0": "-c -O2 -G0 -w"}
+GCC_VERSION_FLAGS = {
+    "ee-gcc2.96": "-c -O2 -w",
+    "ee-gcc2.96-G0": "-c -O2 -G0 -w",
+    "ee-gcc2.96-v0": "-c -O2 -G0 -w " + " ".join(GCC296_V0_FIXED),
+    "ee-gcc2.96-md5": "-c -O2 -G0 -w " + " ".join(GCC296_MD5_FLAGS),
+    "ee-gcc2.96-sha": "-c -O2 -G0 -w " + " ".join(GCC296_SHA_FLAGS),
+    "ee-gcc2.96-labels8": "-c -O2 -G0 -w " + " ".join(GCC296_LABELS8_FLAGS),
+}
 # Override values that are a flag profile of an installed build, not a build of their own.
-GCC_PROFILE_BUILDS = {"ee-gcc2.96-G0": "ee-gcc2.96"}
+GCC_PROFILE_BUILDS = {"ee-gcc2.96-G0": "ee-gcc2.96", "ee-gcc2.96-v0": "ee-gcc2.96", "ee-gcc2.96-md5": "ee-gcc2.96", "ee-gcc2.96-sha": "ee-gcc2.96", "ee-gcc2.96-labels8": "ee-gcc2.96"}
 
 
-def gcc_command(version, wrap):
+def gcc_command(version, wrap, assembler=None):
     """Command for an EE-GCC build under .tools/eegcc, or None if unavailable.
 
     Windows builds run directly (or under wibo/wine elsewhere). The decomp.me
@@ -226,6 +235,11 @@ def gcc_command(version, wrap):
     WSL (tools/wsl_gcc.py) on Windows."""
     directory = ROOT / ".tools" / "eegcc" / GCC_PROFILE_BUILDS.get(version, version)
     exe, elf = directory / "bin" / "ee-gcc.exe", directory / "bin" / "ee-gcc"
+    if version == "ee-gcc2.96-sha":
+        if elf.is_file() and assembler and (not IS_WINDOWS or shutil.which("wsl")):
+            return (f"{cmd_path(sys.executable)} tools/gcc_modern_as.py "
+                    f"{cmd_path(directory)} {cmd_path(assembler)}")
+        return None
     if exe.is_file():
         return wrap + cmd_path(exe)
     if elf.is_file():
@@ -346,7 +360,7 @@ def main():
         wrapper = (str(local_wibo) if local_wibo.exists() else None) or shutil.which("wibo") or shutil.which("wine") or "wibo"
     wrap = (f"{cmd_path(wrapper) if Path(wrapper).exists() else wrapper} " if wrapper else "")
     cc = wrap + cmd_path(compilers[args.compiler])
-    gccs = {version: gcc_command(version, wrap) for version in set(overrides.values()) if version.startswith("ee-gcc")}
+    gccs = {version: gcc_command(version, wrap, prefix + "as" + EXE) for version in set(overrides.values()) if version.startswith("ee-gcc")}
     for version in sorted(v for v, c in gccs.items() if c is None):
         count = sum(1 for v in overrides.values() if v == version)
         print(f"warning: EE-GCC {version!r} not found or not runnable; building its {count} units from assembly "
@@ -543,7 +557,9 @@ def main():
         # gets the alignment its retail address implies, like the GCC units.
         if rule == "cc" and align != 16:
             rule = "cc_aligned"
-        lines.append(f"build {ninja_path(obj)}: {rule} {ninja_path(src)}")
+        compiler_dependency = (" | tools/gcc_modern_as.py" if rule == "gcc" and
+                               overrides.get(src.relative_to("src").with_suffix("").as_posix()) == "ee-gcc2.96-sha" else "")
+        lines.append(f"build {ninja_path(obj)}: {rule} {ninja_path(src)}{compiler_dependency}")
         if rule != "cc":
             lines.append(f"  align = {align}")
         if rule == "gcc":

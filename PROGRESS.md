@@ -1,9 +1,9 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-11-05)
+## Latest verified snapshot (2026-11-30)
 
-The current report records **14,299/14,351 functions, 96.57% matched code,
-and 52 functions remaining**. Documented original handwritten assembly counts
+The current report records **14,311/14,351 functions, 97.0299% matched code,
+and 40 functions remaining**. Documented original handwritten assembly counts
 under the existing source policy; unfinished C/C++ candidates do not count.
 The complete executable, including remaining assembly, reproduces retail
 SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
@@ -11,6 +11,192 @@ SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
 See [the current handoff](docs/HANDOFF.md) for active matching work, validation
 and known blockers, and [the saved report](progress/report.json) for exact
 totals. The entries below are historical, with their original dates and counts.
+
+The latest checkpoint completes `sceGsSetDefDispEnv` (884 bytes), including its
+52-byte string, under the existing GCC29 profile. Original SDK field owners
+remain intact; byte copies, defined packing arithmetic and an initialized PMODE
+view reproduce all linked instructions and call offsets. The full retail hash,
+all report targets and 203 tests pass. Arithmetic checks cover all nonzero
+16-bit widths, all 16-bit heights and 36,155 vertical-offset cases. Twelve of
+the original 52 functions are complete; work continues on the remaining 40.
+
+The preceding checkpoint completes `NetIInitialize` (1008 bytes) under the existing
+GCC296G0 profile. Public input/result/address/key/callback owners are typed from
+paired primary metadata. The clock owns its actual eight-byte timestamp, and
+all helper declarations retain their established return contracts. Scalar code
+and calls remain C; initialized empty register and memory views retain status,
+argument and publication order. Full-body/function/data/call checks, complete
+retail SHA-256 and203 tests pass. Another512 cases check ten path categories,
+aligned key copies, complete memory/canaries, API arguments and128-bit registers.
+Eleven functions have completed in this pass; work continues on the remaining41.
+
+The next checkpoint completes `cDmaMan_EndChain_int_ulongP` (128 bytes) and
+`cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc` (160 bytes). All count,
+tag, pointer, branch and return operations are C; empty initialized views and
+publication boundaries preserve the observed ordering. Their scoped shared
+GCC296 labels8 profile retains eight-byte branch-target alignment. Standard
+checks, independently linked full bodies, complete retail SHA-256 and203 tests
+pass. Another8192 bounded cases check all paths, bytes, memory traces, returned
+cursors and128-bit register preservation. Ten functions have completed in this
+pass, and work continues on the remaining42.
+
+The next checkpoint completes `cDmaMan_InsertChain` (144 bytes) with all tag
+shifts, arithmetic, pointer/packet stores and control in C. Initialized register
+views and memory commit boundaries use only empty assembly templates. Standard
+GCC296G0 produces the exact full body without a new flag profile. Complete
+retail SHA-256 and203 tests pass. Another4096 bounded instruction-model cases
+check both overrun and publication paths, full bytes, traces and preserved GPRs.
+Eight functions have completed in this pass; work continues on the remaining44.
+`EndChain` and `BeginChain` now have private exact128/160-byte C candidates
+with8-byte branch-label alignment; their full-build acceptance is still pending.
+
+The next checkpoint completes `SHSTransform` (8008 bytes). All80 SHA1 rounds,
+four in-place message-ring expansions and state writes remain unsigned C.
+Six real 128-bit register snapshots preserve its EE ABI. Its scoped compiler
+profile uses unmodified GCC output through the existing modern R5900 assembler;
+that assembler's MOVE expansion resolves the final one-word difference without
+rewriting assembly or object bytes. Standard and independently linked body/data/
+call checks, the complete retail SHA-256 and203 tests pass. Another2098 bounded
+candidate comparisons preserve exact read/write traces and all register bits.
+Seven functions have completed in this pass; work continues on the remaining45.
+
+The next checkpoint completes `md5Transform` (3496 bytes). All64 scalar MD5
+rounds are unsigned C. Real 128-bit register snapshots and the packed state
+tail use the documented native copy/MMI primitives, with initialized register
+views and commented scheduling boundaries. Its scoped `gcc296md5` profile
+protects the entry snapshots from automatic allocation; compiler frame/return
+code and every retail byte match. Standalone function/data/call checks, the
+full retail SHA-256 and203 tests pass. Another2098 bounded model comparisons
+and512 bit-selection cases support the source contract. The eight alignment
+bytes after its true end stay outside function extents. Six functions have
+completed in this pass; work continues on the remaining46.
+
+The next checkpoint completes `KM_GetSoftwareID` (12 bytes) as a plain C
+read of its existing mutable input object. A dedicated `gcc296v0` allocation
+profile reserves the other allocator registers so GCC shares the address high
+part with its return register. This is a reconstruction control, not a claim
+about original compiler options. The standard checker, independent full-body
+link, full retail SHA-256 and all203 tests pass. Five new functions are now
+counted during this continuous pass; work continues on the remaining47.
+
+The continuous matching pass completes `longReverse` (44 bytes). Its scalar
+loads, stores and loop remain C; the three EE packed-byte operations use their
+hardware intrinsic, with documented register and scheduling constraints.
+Standalone function/data/call checks and the full retail rebuild pass, including
+203 tests. Evidence is retained in `build/agents/continue_1129_network`.
+`GridProcessDataPack` also completes its exact 2660-byte code and 156-byte
+jump-table checks and full retail rebuild, with all203 tests passing. Both
+functions are counted. The next checkpoint also completes `md5Encode` (92 bytes)
+and `SHAtoByte` (116 bytes), using tied-register byte views to avoid redundant
+mask instructions. All scalar loads/stores/shifts/control remain C; SHA retains
+only its three real MMI instructions. Both full retail builds pass203 tests;
+the final layout reclassifies4+12 bytes of alignment padding as data so they
+do not become false functions. Another7728 bounded byte-oracle/model checks
+pass, including partial counts and overlapping buffers. All four new functions
+are counted, and work continues. Private NellyLog2 research now has a116-byte,
+10-word near miss under GCC990721 (11 under standard GCC296G0); it is not counted.
+
+The latest crypto reconstruction checkpoints add **zero matches**. Five complete
+private C baselines now reproduce the observed memory/algorithm behavior in bounded
+software-model checks. longReverse shrinks from 80 to the actual 44-byte extent,
+but still has eight instruction differences. Complete MD5 and SHA transforms pass
+independent compression checks and fourteen standard digest vectors; their output
+instructions still differ substantially. All five full objects/links retain their
+entire payload with no undefined/data/literal failures. The alignment assumptions,
+failed compiler/fixture attempts and 6,826 model cases are documented in HANDOFF.
+No candidate is promoted; production source, report and retail hash are unchanged.
+The next checkpoint repairs the MD5 quadword-address model after checking the EE
+instruction manual: the preferred3380B C source explicitly rounds the tail address
+and agrees with retail for1049 cases across all four word-aligned context offsets.
+This supersedes the extra alignment assumption in the earlier3368B diagnostic,
+without claiming a byte match. Total private model cases this continuation:7875.
+
+
+The preceding packed-byte continuation adds **no new matches or improved near
+misses**. A fresh `longReverse` reconstruction uses assembly only for its three
+EE packed-byte instructions; C generates all memory operations and loop control,
+with byte copies instead of an unproved 64-bit typed overlay. Standard GCC 2.96
+emits 80 bytes against retail's 44: the copies introduce a stack temporary and
+unaligned copy sequences, and register/delay-slot choices differ. A private
+instruction-subset check agrees with a separate byte-reversal oracle for 408
+cases in the observed aligned 56/64-byte caller domain; this is not hardware
+execution, original-source proof or matching acceptance. The candidate remains
+private and unpromoted.
+
+The preceding audio continuation also added **no new matches or improved near misses**.
+One bounded NellyLog2 control replaces the first float-to-union assignment
+with a defined four-byte builtin copy into the same zero-initialized object.
+Standard GCC 2.96 emits 124 bytes for both the ordinary baseline and the copy,
+against retail's 116-byte body. The copy loses the matching opening mask
+sequence and still converts the exponent through a register instead of retail's
+stack slot. Both complete objects link without extra data, literals, helpers
+or unresolved symbols, but neither function matches. This excludes that
+specific copy-lowering explanation, not C reconstruction generally or any
+particular original compiler. The private control is not promoted.
+
+The preceding allocator continuation also added **no new matches or improved
+near misses**. A fresh complete compile/link of its 628-byte initializer still has
+four address-generation differences, with all six call targets and offsets
+exact. The full emitted timer-guard destructor also links exactly at its
+actual retail size of **120 bytes**; the older 104-byte prototype label is
+not the retail extent. Paired debug-reference records supply only the known
+globals, not a missing inline interface. No justified source fix emerged, so
+no artificial lifetime use or repeated source grid was introduced.
+
+The preceding matching continuation also added **no new function matches**. A bounded
+Ledge prerequisite check removes an unproven forced inline-depth override from
+the earlier generated Ray-constructor fixture. Normal smart inlining reduces
+that private wrapper from 276 to 240 bytes, still beyond retail's 220-byte body,
+with only two of seven required calls. The same native initialization graph's
+separate 184-byte parameterized constructor compiles and links exactly under
+the normal profile, but that constructor is already counted. No remaining
+function improves, and the failed wrapper is not substituted into Validate.
+
+The preceding continuation delivered
+`tools/branch_diff.py` to make branch-delay near misses easier to investigate.
+It reports every raw word difference, branch/slot semantics, executable
+relocations and bounded register first-access evidence without relaxing
+acceptance. Its 21 focused tests pass on Windows and in the WSL build checkout.
+
+Applied to the complete GridProcessDataPack candidate, it isolates the same
+three `bne`/`bnel` differences. Reused read-only compiler tracing identifies
+the delayed-branch pass and its opposite-path live registers (`v0`, `v0`, `a1`)
+at those exact sites; the traced outputs preserve all allocated payload and
+relocations. This supplies a precise condition for a future source-supported
+hypothesis, not recovered original source, a safe branch patch, or a new match.
+No new game-source variant is promoted.
+
+The preceding distinct linker-boundary experiment compiled the clean
+GridProcessDataPack candidate once:
+GNU and the bundled Metrowerks linker produce identical complete 2,660-byte
+function and 156-byte table output, still three branch words short of retail.
+This is not a linker-substitution fix; no source is promoted. The bundled
+linker is not proved to be the exact original retail linker.
+
+Only 52 functions remain, but they contain 125,488 code bytes. The five largest
+account for 44.37% of that remainder. Other near misses depend on original
+C++ lifetime/inlining and cleanup interfaces, exact compiler scheduling, or
+data ownership; unsafe byte-matching tricks do not qualify as source matches.
+
+The preceding private native-member AgentData reconstruction reproduces its
+first 292 bytes exactly.
+Correcting the prototype-supported capacity-reference contract and reserve/flag
+order reduces that diagnostic from 848 to 832 bytes, against an **812-byte body**
+(816 bytes including following padding). Its January-sized outer layout is
+also not a recovered complete retail class.
+Its remaining vector and cleanup boundaries are unresolved; it is not integrated.
+A standalone natural bit-array constructor is exact, but is already-counted code.
+
+The preceding verified production pass restores the
+prototype-supported zero-argument `InitNet` contracts and NPC callback signature,
+then consolidates all seven `NetCreateCharacterMsg.cc` functions into one
+byte-identical source file. The affected machine caller remains exact. Report
+units decrease from 5,615 to 5,614; matched functions and bytes are unchanged.
+The full retail rebuild, all report targets and 182 tests pass.
+
+An actual adjacent-source-context trial for `cMachine::NextFrame` still has ten
+differing words at the exact 5,572-byte extent. Its data layout also prevents
+integration; it remains a private near miss, not a counted match.
 
 One older SDK file-writing reconstruction was returned to ordinary unmatched
 assembly because it reads an automatic integer before initialization. This

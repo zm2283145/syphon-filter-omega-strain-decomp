@@ -3307,7 +3307,6 @@
   "SFOGame/Source/NIEvent_7": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_11": "cwps2-3.0b38",
   "SFOGame/Source/NIEvent_12": "cwps2-3.0b38",
-  "SFOGame/Source/NetCreateCharacterMsg": "cwps2-3.0b38",
   "SFOGame/Source/NetMsg_3": "cwps2-3.0b38",
   "SFOGame/Source/NetNPC_14": "cwps2-3.0b38",
   "SFOGame/Source/NetNPCMsgs": "cwps2-3.0b38",
@@ -3519,5 +3518,18 @@
   "SFOGame/Source/player_msg": "cwps2-3.0b38",
   "SFOGame/Source/Insignia": "cwps2-3.0b38",
   "Libs/SFOLib/Source/hog": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/libinit": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/libinit": "cwps2-3.0b38",
+  "SFOGame/Source/NetCreateCharacterMsg": "cwps2-3.0b38",
+  "lib/func_004B3320": "ee-gcc2.96-G0",
+  "lib/func_002EE798": "ee-gcc2.96-G0",
+  "lib/func_004AEF70": "ee-gcc2.96-G0",
+  "lib/func_004B3350": "ee-gcc2.96-G0",
+  "lib/func_00476998": "ee-gcc2.96-v0",
+  "lib/func_004AE1C0": "ee-gcc2.96-md5",
+  "lib/func_004B13D0": "ee-gcc2.96-sha",
+  "lib/func_00375A30": "ee-gcc2.96-G0",
+  "lib/func_00375AC0": "ee-gcc2.96-labels8",
+  "lib/func_00375C30": "ee-gcc2.96-labels8",
+  "lib/func_002DF290": "ee-gcc2.96-G0",
+  "lib/libgraph/func_00102B40": "ee-gcc2.9-991111"
 }

@@ -1,0 +1,101 @@
+{
+  "verified_utc": "2026-11-30T21:57:23.625886+00:00",
+  "completed_of_original_52": 12,
+  "remaining": 40,
+  "matched_functions": 14311,
+  "total_functions": 14351,
+  "matched_code_bytes": 3552328,
+  "total_code_bytes": 3661064,
+  "retail_and_rebuilt_executable_sha256": "9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6",
+  "unit_tests_passed": 203,
+  "checks": [
+    "All twelve source SHA-256 values equal the individually accepted checkpoint.",
+    "Fresh complete WSL build prints the exact retail SHA-256 OK line.",
+    "All objdiff report targets rebuilt; report regenerated and published locally.",
+    "Full unittest discovery passes all203 tests.",
+    "Nine scratch source drafts remain unchanged and outside the commit."
+  ],
+  "verification_command": "bash tools/workflow/wsl_round.sh <checkout-as-WSL-path> -",
+  "source_policy": "Scalar computations/control stay in C. Documented target copy/MMI primitives, initialized empty register/publication views and scoped compiler reconstruction profiles are explained in the source and docs/MATCHING_TECHNIQUES.md. Exact output is not a claim of recovered original source or compiler flags.",
+  "sources": {
+    "src/lib/func_004B3320.c": {
+      "function": "longReverse",
+      "bytes": 44,
+      "sha256": "201b83d4720b54746857ff4ebf70f41182d53f0dfe7f41b050dd4858c8b518ad",
+      "compiler_profile": "ee-gcc2.96-G0"
+    },
+    "src/lib/func_002EE798.c": {
+      "function": "GridProcessDataPack",
+      "bytes": 2660,
+      "sha256": "1d944f963b1dee61f8385d0b2912345102fdee6bc67961ba395938152851d3f9",
+      "compiler_profile": "ee-gcc2.96-G0"
+    },
+    "src/lib/func_004AEF70.c": {
+      "function": "md5Encode",
+      "bytes": 92,
+      "sha256": "dcf3b1a0b93b452608df45b8780994a201c5170dec3acd36aa30c879e47c2b49",
+      "compiler_profile": "ee-gcc2.96-G0"
+    },
+    "src/lib/func_004B3350.c": {
+      "function": "SHAtoByte",
+      "bytes": 116,
+      "sha256": "9a144fb4e4d60420b0b607f63db26bf0b0427791e3a0706de6c764f6762f6de5",
+      "compiler_profile": "ee-gcc2.96-G0"
+    },
+    "src/lib/func_00476998.c": {
+      "function": "KM_GetSoftwareID",
+      "bytes": 12,
+      "sha256": "fe805de5fac32c2de8f634e5a0ff7d2a45492e27ba70655cf3b42a0648e66feb",
+      "compiler_profile": "ee-gcc2.96-v0"
+    },
+    "src/lib/func_004AE1C0.c": {
+      "function": "md5Transform",
+      "bytes": 3496,
+      "sha256": "6e5f2e7471a3471d95efcfa8a533bba5169981edda2d02bfb0464e15cfa1d16a",
+      "compiler_profile": "ee-gcc2.96-md5"
+    },
+    "src/lib/func_004B13D0.c": {
+      "function": "SHSTransform",
+      "bytes": 8008,
+      "sha256": "d0d60653e3f22641f717713703875b7015d3fb52a08c24509a5fe7938f46dd88",
+      "compiler_profile": "ee-gcc2.96-sha"
+    },
+    "src/lib/func_00375A30.c": {
+      "function": "cDmaMan_InsertChain",
+      "bytes": 144,
+      "sha256": "d7e84014ca6ea7c2ed79329badbc731a6193ef5a799f5fc2b7186bb5f3fb7372",
+      "compiler_profile": "ee-gcc2.96-G0"
+    },
+    "src/lib/func_00375AC0.c": {
+      "function": "cDmaMan_EndChain_int_ulongP",
+      "bytes": 128,
+      "sha256": "bd1761a8f8f0a4f618ef331dfc1ab7af26a18a18650b879b04725ef54b87fc0f",
+      "compiler_profile": "ee-gcc2.96-labels8"
+    },
+    "src/lib/func_00375C30.c": {
+      "function": "cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc",
+      "bytes": 160,
+      "sha256": "da9c9ada8a65d6c2e700f744e7688564988140ee10b056eb326ca31ea579a07d",
+      "compiler_profile": "ee-gcc2.96-labels8"
+    },
+    "src/lib/func_002DF290.c": {
+      "function": "NetIInitialize",
+      "bytes": 1008,
+      "sha256": "05e28bb2bed1d5ede53e4f6c243aebd062dfe44b1fbb3f83b13451f6a1a8b757",
+      "compiler_profile": "ee-gcc2.96-G0"
+    },
+    "src/lib/libgraph/func_00102B40.c": {
+      "function": "sceGsSetDefDispEnv",
+      "bytes": 884,
+      "sha256": "9486cf123e36f4ac90a10f8afbe0417d283512cd5a911a6dfc93b07681f87c21",
+      "compiler_profile": "ee-gcc2.9-991111"
+    }
+  },
+  "formatting_recheck": {
+    "verified_utc": "2026-11-30T21:57:06.403527+00:00",
+    "all_five_affected_complete_objects_byte_identical": true,
+    "retail_sha256_reverified": true,
+    "all_report_targets_rebuilt": true,
+    "unit_tests_passed": 203
+  }
+}

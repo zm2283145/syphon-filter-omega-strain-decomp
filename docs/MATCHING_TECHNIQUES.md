@@ -197,6 +197,8 @@ completed, including when differences remain; it never certifies a match.
 - GameGOBJ_46 (cPathedGOBJ::cPathedGOBJ) is built after human_39: no function of GameGOBJ.cc before it, and no
   file between, makes a two-GPR helper call; the nearest earlier one in retail order is human.cc's implicit
   double add in cHuman::NextFrame.
+- GuiOmegaStrain_5 (GuiOmegaStrain::onWake) is built after GameGOBJ_46, a substitute: the nearest earlier game
+  source with a two-GPR helper call, decals.cc, writes its calls by hand; GameGOBJ_46's is the next natural one.
 
 ## CodeWarrior: C++
 

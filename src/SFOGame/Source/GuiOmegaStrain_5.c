@@ -127,8 +127,12 @@ extern char g_Game[];
 extern char D_004BA9F8[];
 }
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
-/* TU context: a preceding function in the original file used soft-double arithmetic */
-__declspec(weak) __declspec(DROPDTOR) int k7_ctx(double a, double b) { return a >= b; }
+/* Built in the same compiler invocation as GameGOBJ_46.c (config/same_invocation.json; docs/MATCHING_TECHNIQUES.md,
+ * "Compiler state between source files"), a substitute predecessor: no earlier function of GuiOmegaStrain.cc, and no
+ * game source between it and decals.cc, makes a two-GPR helper call; decals.cc writes its soft-double calls by hand,
+ * so the nearest earlier natural one is GameGOBJ_46's implicit double compare. It leaves a1 marked in mwccps2's
+ * helper-call argument masks, so the values live across onWake's implicit float-to-double conversion avoid a1.
+ * Compiled alone, GuiOmegaStrain_onWake differs in 13 words. */
 struct cArray {
     int x0; int count; tRequirementInfo* data; unsigned char mCanExpand;
     cArray() { func_00296F20(this); mCanExpand = 1; }

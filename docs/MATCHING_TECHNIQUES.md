@@ -194,6 +194,9 @@ completed, including when differences remain; it never certifies a match.
   predecessor. Write such helper calls as the natural expression, not as explicit calls, or they cannot
   set the state for the units after them; and use this option instead of a dropped stand-in function
   that makes the helper call inside the unit.
+- GameGOBJ_46 (cPathedGOBJ::cPathedGOBJ) is built after human_39: no function of GameGOBJ.cc before it, and no
+  file between, makes a two-GPR helper call; the nearest earlier one in retail order is human.cc's implicit
+  double add in cHuman::NextFrame.
 
 ## CodeWarrior: C++
 

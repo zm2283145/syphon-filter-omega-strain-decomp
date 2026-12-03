@@ -54,8 +54,11 @@ struct PathObj {
     float fE0;
     int fE4;
 };
-#pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
-__declspec(weak) __declspec(DROPDTOR) int k6_ctx(double a, double b) { return a >= b; }
+/* Built in the same compiler invocation as human_39.c (config/same_invocation.json; docs/MATCHING_TECHNIQUES.md,
+ * "Compiler state between source files"): the functions of GameGOBJ.cc before this one make no two-GPR helper call;
+ * the nearest earlier source in retail link order that does is human.cc (cHuman::NextFrame's implicit double add,
+ * human_39.c). It leaves a1 marked in mwccps2's helper-call argument masks, so the values live across the implicit
+ * float-to-double conversion below avoid a1. Compiled alone, cPathedGOBJ_ctor differs in 22 words. */
 extern "C" {
 extern char D_004DB280[];
 extern float D_0048A9B8[];

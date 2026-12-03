@@ -43,3 +43,18 @@ __ct__5cGOBJFRC9cObjectIdQ25cGOBJ8eClassIDRC11cSubclassId = 0x003CF0E0;
 __dt__5cGOBJFv = 0x003CEF20;
 __vt__8cFireObj = 0x004DC970;
 cFireObj_ctor_cPopulationR = 0x002625B0; /* the C++ unit defines __ct__8cFireObjFR11cPopulation; asm callers use the config name */
+/* Native C++ names referenced by SFOGame/Source/machine/func_00167C40.c (cMachine::NextFrame); each is the retail
+   routine already named in symbol_addrs.txt (cPauseMusicMsg_ctor, cDME_Quit, cPauseMusicMsg_dtor, cNextFrameMsg_dtor,
+   cStartLevelMsg_dtor) or the retail data label (vtables D_004D97F0 / D_004D9160 / D_004DADD0, message names D_005436B0 / D_004F5380).
+   The unit's own copies of the three destructors are weak and go to .dtors_drop. */
+__ct__Q28nMSGGAME14cPauseMusicMsgFb = 0x0020E860;
+Quit__4cDMEFv = 0x00169360;
+__dt__Q28nMSGGAME14cPauseMusicMsgFv = 0x00169270;
+__dt__Q27nMSGLIB13cNextFrameMsgFv = 0x00133900;
+__dt__Q28nMSGGAME14cStartLevelMsgFv = 0x00169210;
+__vt__Q28nMSGGAME14cPauseMusicMsg = 0x004D97F0;
+__vt__Q27nMSGLIB13cNextFrameMsg = 0x004D9160;
+__vt__Q28nMSGGAME14cStartLevelMsg = 0x004DADD0;
+mName__Q27nMSGLIB13cNextFrameMsg = 0x005436B0;
+mName__Q28nMSGGAME14cStartLevelMsg = 0x004F5380;
+cMachine_NextFrame = 0x00167C40; /* the C++ unit defines NextFrame__8cMachineFv; asm callers use the config name */

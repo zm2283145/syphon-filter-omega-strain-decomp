@@ -81,3 +81,18 @@ __ct__10cAgentDataFv = 0x00336700;
 Reset__Q210cAgentData12tAchievementFv = 0x00336D40;
 "__dt__41cArray<Q210cAgentData17eRequirementState>Fv" = 0x00336BF0;
 cAgentData_ctor = 0x00336700; /* the C++ unit defines __ct__10cAgentDataFv; asm callers use the config name */
+/* Native C++ names referenced by SFOGame/Source/human/func_001914C0.c (cHuman::HandleJumpInit); each is the retail
+   routine already named in symbol_addrs.txt (cSkaRequestStream_AddRequest, cSkaAnimEndedMessage_dtor,
+   cCharActionMsg_Vector_dtor, cCharActionMsg_dtor) or the retail data label (vtables D_004DFD80 / D_004E0840 /
+   D_004E0140 / D_004DA930, animation-event message name D_00542B60).
+   The unit's own copies of the three destructors are weak and go to .dtors_drop. */
+cSkaRequestStream_AddRequestE = 0x003AD500; /* same routine; second C prototype taking the out-of-line event objects by pointer */
+__vt__8cMessage = 0x004DFD80;
+__vt__Q27nMSGLIB14cCharActionMsg = 0x004E0840;
+__vt__Q27nMSGLIB21cCharActionMsg_Vector = 0x004E0140;
+__vt__20cSkaAnimEndedMessage = 0x004DA930;
+g_NativeAnimationEventClass = 0x00542B60;
+__dt__20cSkaAnimEndedMessageFv = 0x0018A260;
+__dt__Q27nMSGLIB21cCharActionMsg_VectorFv = 0x0014EDE0;
+__dt__Q27nMSGLIB14cCharActionMsgFv = 0x00140D40;
+cHuman_HandleJumpInit = 0x001914C0; /* the C++ unit defines HandleJumpInit__6cHumanFRCQ27nMSGLIB14cCharActionMsg; asm callers use the config name */

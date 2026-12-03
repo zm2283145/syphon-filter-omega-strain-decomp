@@ -748,7 +748,7 @@ segments:
       - [0x090FF0, c, SFOGame/Source/human_11]
       - [0x0912E0, c, SFOGame/Source/human_41]
       - [0x091390, c, SFOGame/Source/human_42]
-      - [0x0914C0, asm]
+      - [0x0914C0, c, SFOGame/Source/human/func_001914C0]
       - [0x0926C0, c, SFOGame/Source/human_43]
       - [0x092FB0, c, SFOGame/Source/human_44]
       - [0x095900, c, SFOGame/Source/human_45]

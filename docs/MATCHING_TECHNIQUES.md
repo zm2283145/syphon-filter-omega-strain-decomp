@@ -168,6 +168,29 @@ completed, including when differences remain; it never certifies a match.
 - `#pragma optimization_level 3` plus an asm barrier reproduces "b + delay slot, unfilled beqz,
   jr ra; nop" with label padding.
 
+## Compiler state between source files
+
+- mwccps2 3.0b38 keeps the argument-register masks of its runtime-helper calls in process statics
+  (0x565f78 GPRs, 0x565f7c FPRs in the executable) that are never cleared, not even between source
+  files of one compiler run. Once any implicit helper call with two GPR arguments has been compiled
+  (64-bit `*`, `/`, `%` -> `__muldi3`/`__udivdi3`/...; double arithmetic or compares -> `dpadd`,
+  `_dpfge`, ...), every later implicit helper call (e.g. `(float)` of an `unsigned long` ->
+  `_f_ulltof`) is emitted with a1 marked as used, so values live across it avoid a1. Explicit calls
+  of a declared helper (`_dpfge(a, b)`) are ordinary calls and set nothing.
+- The original build compiled many sources per compiler run, so a unit can depend on what was
+  compiled before it. Symptom: a1 avoided around a helper call although nothing in the unit uses a
+  two-GPR helper earlier.
+- `config/same_invocation.json` maps such a unit to the earlier unit(s) to compile before it, in one
+  invocation: `{"SFOGame/Source/machine/func_00167C40": ["SFOGame/Source/npc_44"]}`. The unit is
+  then built by `tools/compile_after.py` (`mwccps2 ... -o DIR/ earlier.c unit.c`; objects are named
+  after the sources, only the unit's object is kept; the earlier units still build from their own
+  rules). All must use the same compiler; the earlier sources and their includes are dependencies.
+  Prefer an earlier unit of the same original batch (retail link order, `config/tu_ranges.txt`)
+  whose source makes the implicit helper call. Check with
+  `tools/check_match.py UNIT.c -c mw38 --after src/EARLIER.c`.
+- Example: cMachine::NextFrame (machine.cc) follows npc.cc/Node.cc/path.cc in retail; npc_44's
+  `(double)distance > 6.0` sets the state (Node.cc's compare is written as an explicit call).
+
 ## CodeWarrior: C++
 
 - Virtual calls (`lw $t9, slot(vt); jalr $t9`): a local C++ class with numbered, declared-but-undefined

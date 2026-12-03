@@ -4,13 +4,23 @@
  * CodeWarrior PS2 3.0b38, default flags; pragmas cplusplus on, RTTI off. Asm callers use the config name
  * cMachine_NextFrame, which config/extra.ld points at this unit's NextFrame__8cMachineFv.
  *
- * Owner-approved matching devices (each also commented where it is used):
+ * Built in the same compiler invocation as earlier units (config/same_invocation.json; docs/MATCHING_TECHNIQUES.md,
+ * "Compiler state between source files"): mwccps2 keeps the argument-register masks of its runtime-helper calls in
+ * process statics that are never cleared, and the original build compiled many sources per compiler run. Retail
+ * compiled machine.cc after npc.cc/Node.cc, which call two-argument double compare helpers, so the implicit
+ * (float)(unsigned long) conversion helper call at the first viewport reset is emitted with a1 marked as used and
+ * the viewport index and rect pointer avoid a1 (retail: a2/a3). The build compiles this file after npc_44.c, the
+ * nearest earlier unit whose source makes such an implicit call ((double)distance > 6.0). Compiled alone it differs
+ * in 9 words at 0xA40-0xA84.
+ *
+ * Remaining matching devices (each also commented where it is used):
  * - QuitBoxA holds the quit-message callee in the function-pointer local `pf`, declared before `fe`; this orders
  *   the callee-saved registers as retail (message s4, front end s5). No instruction is added.
- * - VPTicks ends the viewport stores with a Metrowerks asm statement `move a2, i / move a3, r` that ties the
- *   viewport index and rect pointer to a2/a3 as retail; both moves are self-moves and no code is emitted.
- * - inherited from the earlier lane base: `#pragma opt_rotateloops off` and the `i < sh + 1` bound of the
- *   divide loop in DivTime, and GCC-style asm for the VU0 identity-matrix store (sqc2/qmfc2/pcpyud/pexcw).
+ * - inherited from the earlier lane base: the `i < sh + 1` bound of the divide loop in DivTime (retail computes
+ *   sh + 1 at run time), the `((T(*)())f)()` cast calls that give retail's lui/addiu/jalr calls to the cDME
+ *   inlines, and GCC-style asm for the VU0 identity-matrix store (sqc2/qmfc2/pcpyud/pexcw).
+ * Removed: the Metrowerks asm register tie (`move a2, i / move a3, r`) with its merged VPTicks inline, and
+ * `#pragma opt_rotateloops off`.
  *
  * Integration: the message destructors (cStartLevelMsg 0x169210 and cPauseMusicMsg 0x169270, owned by machine_9;
  * cNextFrameMsg 0x133900, owned elsewhere) are user-declared weak and placed in .dtors_drop, so only NextFrame lands
@@ -176,7 +186,6 @@ void GuiManager_DestroyWidget(VObj*, void*, int);
 void GuiManager_NextFrame(VObj*, float);
 void GuiCanvas_ProcessInput_void(VObj*);
 void XLib_NextFrame(XLibT*);
-float _f_ulltof(U64);
 void DequeueMessages(void);
 void cMotionManager_NextFrame(float);
 void* cSystemContainer_GetSystem(void*, void*);
@@ -245,7 +254,6 @@ static inline int DivTime(void)
     bit = 1 << sh;
     d <<= sh;
     q = 0;
-    #pragma opt_rotateloops off
     for (i = 0; i < sh + 1; i++) {
         long r = (long)((U64)n - (U64)d);
         if (r >= 0) {
@@ -287,15 +295,6 @@ struct cStartLevelMsg:public cMessage { static cMessageName mName;cStartLevelMsg
 typedef char CheckMessage24[sizeof(cMessage)==0x24?1:-1];
 typedef char CheckPause28[sizeof(nMSGGAME::cPauseMusicMsg)==0x28?1:-1];
 
-/* MATCHING DEVICE (work2_machine): the Metrowerks asm statement `move a2, i / move a3, r`
- * names the physical registers a2 and a3, so the colourer merges the viewport index `i`
- * and the rect pointer `r` with them (retail: index a2, rect a3; without it rect lands on
- * a1). Both moves become self-moves and are deleted: no instruction is emitted. The
- * statement is also a scheduling fence, so it sits after the viewport stores, inside the
- * same inline as the timer read, where it does not disturb retail's order. */
-static inline U64 VPTicks(void) { const tRECT* r = &D_00539170; int i = D_00538C60; unsigned int s; Viewport* v = &g_Video.vp[i]; v->win = *r; v->isOnScreen = 1; v->isDirty = 1; asm { move a2, i
- move a3, r } s = (unsigned int)*(volatile int*)0x10000800 + (unsigned int)g_TimerAccum; return (U64)g_TickCounter64 + (unsigned int)(int)((float)s / 5.76f); }
-static inline void ResetViewportA(void) { int i = D_00538C60; const tRECT& r = D_00539170; int j = i; Viewport* v = &g_Video.vp[j]; v->win = r; v->isOnScreen = 1; v->isDirty = 1; }
 static inline void ResetViewport(void)
 {
     const tRECT& r = D_00539170; Viewport* v = &g_Video.vp[D_00538C60]; v->win = r;
@@ -332,7 +331,6 @@ static inline void QuitBoxB(void)
 {
     char* title; int resetID; FrontEnd* fe; char* msg; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(D_0049C4B8); resetID = R1(); fe = g_Game.mFrontEnd; msg = ((char*(*)())cDME_GetQuitMessage)(); cGameFrontEnd_PushMessageBox(fe, 2, title, msg, Gui_Canvas(), resetID);
 }
-
 unsigned char cMachine::NextFrame()
 {
     int currentTime;
@@ -499,8 +497,9 @@ unsigned char cMachine::NextFrame()
                 U64 time;
                 float fstep;
                 XLib_NextFrame(&g_Video);
-                time = VPTicks();
-                fstep = _f_ulltof(time - D_004EE478) / 100000.0f;
+                ResetViewport();
+                time = GetTicks();
+                fstep = (float)(time - D_004EE478) / 100000.0f;
                 DequeueMessages();
                 nGobjManager_PurgeRemovals();
                 cMotionManager_NextFrame(fstep);

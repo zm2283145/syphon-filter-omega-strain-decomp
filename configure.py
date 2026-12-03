@@ -203,6 +203,53 @@ def compiler_overrides(path, subs):
     return overrides
 
 
+def same_invocation(path, subs, overrides):
+    """{unit: [earlier units]} of config/same_invocation.json: each listed unit is
+    compiled in ONE Metrowerks invocation after the earlier units' sources, as the
+    original build did, because mwccps2 carries some state from file to file
+    (docs/MATCHING_TECHNIQUES.md). Only the unit's own object is kept."""
+    if not path.exists():
+        return {}
+    try:
+        table = json.loads(path.read_text())
+    except (OSError, ValueError) as error:
+        sys.exit(f"Cannot read {path}: {error}")
+    if not isinstance(table, dict) or any(
+        not isinstance(earlier, list) or not earlier or not all(isinstance(n, str) for n in earlier)
+        for earlier in table.values()
+    ):
+        sys.exit(f"{path}: expected a JSON object mapping C unit names to lists of earlier C unit names")
+    units = {name for _, typ, name in subs if typ == "c"}
+    for name, earlier in table.items():
+        for other in [name, *earlier]:
+            if other not in units or data_only(other):
+                sys.exit(f"{path}: unknown C unit {other}")
+            if other.startswith("lib/"):
+                sys.exit(f"{path}: {other} is an EE-GCC unit; only Metrowerks units share an invocation")
+            if overrides.get(other) != overrides.get(name):
+                sys.exit(f"{path}: {other} is not built with the same compiler as {name}")
+        if len({Path(n).name for n in [name, *earlier]}) != len(earlier) + 1:
+            sys.exit(f"{path}: {name}: the sources of one invocation need distinct file names")
+    return table
+
+
+def included_files(source, seen=None):
+    """Files a source includes (beside it, in include/ or src/), recursively."""
+    seen = set() if seen is None else seen
+    for line in source.read_text(errors="replace").splitlines():
+        m = re.match(r'\s*#\s*include\s*[<"]([^>"]+)[>"]', line)
+        if not m:
+            continue
+        for directory in (source.parent, Path("include"), Path("src")):
+            found = directory / m.group(1)
+            if found.is_file():
+                if found not in seen:
+                    seen.add(found)
+                    included_files(found, seen)
+                break
+    return seen
+
+
 def mwcc_path(version, directories, required=True):
     directory = directories.get(version, ROOT / ".tools" / "mwcc" / version)
     compiler = directory / "mwccps2.exe"
@@ -334,6 +381,7 @@ def main():
     cfg = yaml.safe_load(SPLAT_YAML.read_text())
     subs = subsegments(cfg)
     overrides = compiler_overrides(CONFIG / "compiler_overrides.json", subs)
+    after = same_invocation(CONFIG / "same_invocation.json", subs, overrides)
     # The default compiler is required. A per-unit compiler that is not
     # installed (a licensed CodeWarrior build, say) is optional: its units are
     # then built from their retail assembly, so the build still matches.
@@ -514,6 +562,11 @@ def main():
         "rule cc",
         "  command = $cc $cflags -o $out $in",
         "  description = CC $in",
+        # config/same_invocation.json: one compiler run over the earlier units'
+        # sources ($before) and this unit; only this unit's object is kept
+        "rule cc_after",
+        "  command = $python tools/compile_after.py $out $before $in -- $cc $cflags",
+        "  description = CC $in (after $before)",
         "rule cc_aligned",
         "  command = $python tools/compile_aligned.py $objcopy $align $out $in -- $cc $cflags",
         "  description = CC $in",
@@ -560,8 +613,17 @@ def main():
             rule = "cc_aligned"
         compiler_dependency = (" | tools/gcc_modern_as.py" if rule == "gcc" and
                                overrides.get(src.relative_to("src").with_suffix("").as_posix()) == "ee-gcc2.96-sha" else "")
+        earlier = [Path("src") / (n + ".c") for n in after.get(src.relative_to("src").with_suffix("").as_posix(), [])]
+        if earlier:
+            if rule != "cc":
+                sys.exit(f"config/same_invocation.json: {src} is not a 16-byte aligned Metrowerks unit")
+            rule = "cc_after"
+            inputs = sorted({*earlier, *(f for e in earlier for f in included_files(e))}, key=lambda p: p.as_posix())
+            compiler_dependency = " | " + " ".join(ninja_path(p) for p in inputs) + " tools/compile_after.py"
         lines.append(f"build {ninja_path(obj)}: {rule} {ninja_path(src)}{compiler_dependency}")
-        if rule != "cc":
+        if earlier:
+            lines.append(f"  before = {' '.join(p.as_posix() for p in earlier)}")
+        elif rule != "cc":
             lines.append(f"  align = {align}")
         if rule == "gcc":
             lines.append(f"  vram = {vram:#x}")

@@ -2,6 +2,7 @@
 """Compile a C file and report, per function, whether it matches the retail code.
 
 usage: python tools/check_match.py FILE.c [-c mw,mw304,mw38,mw50,gcc,gcc296,gcc296g0,gcc29,gcc29a,gcc29as296] [-I DIR ...]
+                                    [--after EARLIER.c ...]
 
 Run from the repository root after a configure + build (it reads
 build/orig/SCUS_972.64.rom and splat's asm/). Each compiler in -c is tried in
@@ -24,6 +25,10 @@ compiler (if any) produces the retail bytes:
   gcc29a EE-GCC 2.9-ee-991111a (-O2 -G0), including its original assembler
   gcc29as296 the 991111 compiler with the EE-GCC 2.96 assembler (.tools/eegcc/ee-gcc2.9-991111-as296),
          for SDK objects whose delay slots were filled by the newer gas (libcdvd sceCdRead, ...)
+
+--after (Metrowerks only, repeatable) compiles FILE.c in one compiler
+invocation after the given sources, as the build does for the units in
+config/same_invocation.json; only FILE.c's object is checked.
 
 Relocated fields are masked, then call targets and %hi/%lo pairs are checked
 against the retail addresses (template clones are not interchangeable).
@@ -130,7 +135,7 @@ def wrapper():
     return [str(w)] if w.exists() else [shutil.which("wibo") or shutil.which("wine") or "wibo"]
 
 
-def compile_with(kind, src, incs, dirs):
+def compile_with(kind, src, incs, dirs, after=()):
     if kind == "mw":
         cc = ROOT / ".tools" / "mwcc" / "mwcps2-3.0.3-020716" / "mwccps2.exe"; flags = MWFLAGS
     elif kind in dirs:
@@ -164,6 +169,21 @@ def compile_with(kind, src, incs, dirs):
         return out, None
     else:
         return None, f"unknown compiler {kind}"
+    if after:
+        if flags is not MWFLAGS:
+            return None, "--after works with the Metrowerks compilers only"
+        scratch = Path(tempfile.mkdtemp(dir=ROOT / "build"))
+        code, text = run_limited(wrapper() + [str(cc)] + flags + incs + ["-o", str(scratch) + "/"]
+                                 + [str(a) for a in after] + [str(src)])
+        obj = scratch / (src.stem + ".o")
+        fd, out = tempfile.mkstemp(suffix=".o", dir=ROOT / "build"); os.close(fd)
+        ok = not code and obj.exists()
+        if ok:
+            os.replace(obj, out)
+        else:
+            os.unlink(out)
+        shutil.rmtree(scratch, ignore_errors=True)
+        return (out, None) if ok else (None, text[-4500:].strip())
     fd, out = tempfile.mkstemp(suffix=".o", dir=ROOT / "build"); os.close(fd); os.unlink(out)
     code, text = run_limited(wrapper() + [str(cc)] + flags + incs + ["-o", out, str(src)])
     if code or not os.path.exists(out):
@@ -488,6 +508,8 @@ def main():
     ap.add_argument("--cw38", default=os.environ.get("CW38_DIR"))
     ap.add_argument("--cw50", default=os.environ.get("CW50_DIR"))
     ap.add_argument("--json", action="store_true", help="print one JSON object instead of text")
+    ap.add_argument("--after", action="append", default=[], metavar="EARLIER.c",
+                    help="compile FILE.c after this source in the same Metrowerks invocation; repeatable")
     args = ap.parse_args()
     rom = (ROOT / "build" / "orig" / "SCUS_972.64.rom").read_bytes()
     names, starts = symbols()
@@ -495,7 +517,8 @@ def main():
     report = {}
     for kind in args.compilers.split(","):
         obj, err = compile_with(kind, Path(args.source).resolve(), incs,
-                                {"mw304": args.cw304, "mw38": args.cw38, "mw50": args.cw50})
+                                {"mw304": args.cw304, "mw38": args.cw38, "mw50": args.cw50},
+                                [Path(a).resolve() for a in args.after])
         if obj is None:
             report[kind] = {"error": err}
         else:

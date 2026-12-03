@@ -58,3 +58,9 @@ __vt__Q28nMSGGAME14cStartLevelMsg = 0x004DADD0;
 mName__Q27nMSGLIB13cNextFrameMsg = 0x005436B0;
 mName__Q28nMSGGAME14cStartLevelMsg = 0x004F5380;
 cMachine_NextFrame = 0x00167C40; /* the C++ unit defines NextFrame__8cMachineFv; asm callers use the config name */
+/* Native C++ names referenced by SFOGame/Source/humanCollision/func_001EDD10.c (cLedgeValidator::cSingleResult::Validate);
+   each is the retail routine already named in symbol_addrs.txt (cCollisionProbe_Ray_ctor, cCollisionProbe_Ray_opAssign,
+   cCollisionProbe_Ray_dtor). The unit's own inline copies are weak and go to .dtors_drop. */
+__ct__19cCollisionProbe_RayFRC7cVectorRC7cVector = 0x001E5550;
+__as__19cCollisionProbe_RayFRC19cCollisionProbe_Ray = 0x001E54D0;
+__dt__19cCollisionProbe_RayFv = 0x001E5480;

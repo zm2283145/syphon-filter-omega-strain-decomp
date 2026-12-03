@@ -1,14 +1,33 @@
 /* 001EDD10 cLedgeValidator::cSingleResult::Validate(const cVector&, const cVector&, const cVector&,
  * const cArray<cCollisionFace>&) (humanCollision.cc, 3716 bytes). Function-level official MATCH (mw38).
- * Out-of-line callees are reached through their retail symbols (cCollisionProbe_Ray_ctor/_opAssign/_dtor,
- * std_vector_deleter_cCollisionFace_data_void); the inline ~cCollisionProbe_Ray forwarder is weak and placed
- * in .dtors_drop (DROPDTOR idiom) so only Validate lands in .text. The static local probe[7] and its guard
- * are written out by hand (D_004F5000 / D_004F4FF8 / D_004F4FE8 are owned elsewhere).
- * Inline asm only for lq/sq quadword copies and VU0 macro-mode arithmetic.
- * Matching devices: see the comment above SETP. */
+ *
+ * Each probe is set with one plain statement `probe[i].Set(start, vector)`, where
+ *     inline void cCollisionProbe_Ray::Set(const cVector& start, const cVector& vec) { *this = cCollisionProbe_Ray(start, vec); }
+ * (the member's name is a guess: it is never emitted out of line).
+ *
+ * The unit is built with `#pragma inline_bottom_up on` (CodeWarrior "Bottom-up Inlining"; no always_inline, no
+ * inline_depth). In bottom-up mode mwccps2 b38 expands an inline call only when the callee's whole flattened body
+ * fits the size limit, runs eight rounds, and in the last round expands whatever inline call is still visible one
+ * level deep. Set never fits (its constructor and operator= are too big), so its two arguments are evaluated here
+ * left to right as ordinary temporaries; in the last round Set is expanded, its cCollisionProbe_Ray temporary is
+ * created after every other inlinee local, and the constructor, operator= and (empty) destructor stay real calls.
+ * That is the retail frame and call sequence; the same mode also reproduces the retail __defctor__ thunk at 001EEBD0.
+ *
+ * Integration idioms (not matching devices):
+ *  - extern "C" cLedgeValidator_cSingleResult_Validate(self, ...) for the configured symbol name;
+ *  - the inline constructor / destructor / operator= of cCollisionProbe_Ray are weak and placed in .dtors_drop
+ *    (DROPDTOR idiom, as in the cMachine::NextFrame unit) so only Validate lands in .text; config/extra.ld aliases
+ *    their native names to the retail routines (cCollisionProbe_Ray_ctor / _opAssign / _dtor);
+ *  - operator= is the memberwise copy the compiler would generate, written out so it can carry the DROPDTOR attribute;
+ *  - the function-local `static cCollisionProbe_Ray probe[7]` and its guard are written out on the retail labels
+ *    (D_004F5000 / D_004F4FF8 / D_004F4FE8), because uninitialised data cannot be linked from a C unit; a real
+ *    static local gives identical function bytes;
+ *  - cVector::GetZero()'s local static likewise uses the retail labels D_004E1D88 / D_004E1D90.
+ * Remaining non-plain element: operator+ returns through the tagged copy constructor cVector(const cVector&, short)
+ * (lq/sq through one register); the plain copy constructor leaves 46 words (register of the third sum's return copy).
+ * Inline asm only for lq/sq quadword copies and VU0 macro-mode arithmetic. */
 #pragma cplusplus on
-#pragma always_inline on
-#pragma inline_depth(8)
+#pragma inline_bottom_up on
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
 
 struct cVector {
@@ -17,6 +36,7 @@ struct cVector {
     cVector(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
     cVector(const cVector& o) { cVector* pd = this; const cVector* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } }
     cVector(const cVector& o, short) { const cVector* ps = &o; asm volatile { lq ps, 0(ps); sq ps, 0(this) } }
+    cVector& operator=(const cVector& o) { cVector* pd = this; const cVector* ps = &o; __int128 q; asm volatile { lq q, 0(ps); sq q, 0(pd) } return *this; }
     const float& operator[](int i) const { return i == 0 ? x : i == 1 ? y : i == 2 ? z : w; }
     cVector operator*(float) const;
     cVector operator+(const cVector&) const;
@@ -46,26 +66,36 @@ struct cCollisionFace {
     char pad50[0x20];
 };
 
-struct cCollisionProbe_Ray;
 extern "C" {
-void cCollisionProbe_Ray_ctor(cCollisionProbe_Ray*, const cVector*, const cVector*);
-void cCollisionProbe_Ray_opAssign(cCollisionProbe_Ray*, const cCollisionProbe_Ray*);
-void* cCollisionProbe_Ray_dtor(void* p, short f);
+extern signed char D_004E1D88;
+extern cVector D_004E1D90;
 void* const* std_vector_deleter_cCollisionFace_data_void(const void*);
 }
+/* cVector::GetZero(): function-local static zero vector; its storage and guard are owned by another unit. */
+static inline const cVector& GetZero() { if (!D_004E1D88) { D_004E1D90.x = 0.0f; D_004E1D90.y = 0.0f; D_004E1D90.z = 0.0f; D_004E1D90.w = 0.0f; D_004E1D88 = 1; } return D_004E1D90; }
+static inline cVector Get0001() { cVector result; cVector* q = &result; asm { sqc2 vf0, 0x0(q) } return result; }
+struct cCollisionModel_FaceLocator { int a, b; cCollisionModel_FaceLocator() : a(0), b(0) {} } __attribute__((aligned(16)));
+
 struct cCollisionProbe_Ray {
-    cCollisionProbe_Ray(const cVector& s, const cVector& d) { cCollisionProbe_Ray_ctor(this, &s, &d); }
-    __declspec(weak) __declspec(DROPDTOR) ~cCollisionProbe_Ray() { cCollisionProbe_Ray_dtor(this, -1); }
-    cCollisionProbe_Ray& operator=(const cCollisionProbe_Ray& o) { cCollisionProbe_Ray_opAssign(this, &o); return *this; }
+    __declspec(weak) __declspec(DROPDTOR) cCollisionProbe_Ray(const cVector& start, const cVector& vec)
+        : hit(0), collisionNormal(GetZero()), collisionPoint(Get0001()), rayVector(vec), rayStartPoint(start),
+          mRequiredFaceProperties(0), mRejectedFaceProperties(0), mCollideContinueProperties(0), mCollideContinueCallback(0) {}
+    __declspec(weak) __declspec(DROPDTOR) ~cCollisionProbe_Ray() {}
+    __declspec(weak) __declspec(DROPDTOR) cCollisionProbe_Ray& operator=(const cCollisionProbe_Ray& o) {
+        hit = o.hit; collisionNormal = o.collisionNormal; collisionPoint = o.collisionPoint; collisionFaceLocator = o.collisionFaceLocator;
+        rayVector = o.rayVector; rayStartPoint = o.rayStartPoint; mRequiredFaceProperties = o.mRequiredFaceProperties;
+        mRejectedFaceProperties = o.mRejectedFaceProperties; mCollideContinueProperties = o.mCollideContinueProperties;
+        mCollideContinueCallback = o.mCollideContinueCallback; return *this;
+    }
+    void Set(const cVector& start, const cVector& vec) { *this = cCollisionProbe_Ray(start, vec); }
     unsigned char hit;
-    char pad1[0xF];
     cVector collisionNormal;
     cVector collisionPoint;
-    int loc[4];
+    cCollisionModel_FaceLocator collisionFaceLocator;
     cVector rayVector;
     cVector rayStartPoint;
-    unsigned char c60, c61, c62;
-    int i64;
+    unsigned char mRequiredFaceProperties, mRejectedFaceProperties, mCollideContinueProperties;
+    void* mCollideContinueCallback;
 };
 
 template<class T> struct cAllocator {};
@@ -131,6 +161,7 @@ void __register_global_object(void* obj, void* dtor, void* rec);
  * generated callback returns its object address, which the runtime ignores.
  * Default-argument spelling is not recovered by this ABI view. */
 void* cCollisionProbe_Ray_defctor(cCollisionProbe_Ray*);
+void* cCollisionProbe_Ray_dtor(void* p, short f);
 void func_001EEBB0(void);
 int cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_bool(cCollisionProbe_Ray* p, const cCollisionFace* f, int b);
 cBitArray* cLedgeValidator_cSingleResult_Validate(cSingleResult* self, const cVector& ledgeInteractionPoint, const cVector& unitLedgeXYNormal, const cVector& unitLedgeVector, const cArray<cCollisionFace>& faceList);
@@ -140,23 +171,6 @@ static inline unsigned char Has(const unsigned char* p, int m) { return p[0] & m
 static inline bool Detect(cCollisionProbe_Ray& p, const cCollisionFace& f) { cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_bool(&p, &f, 0); return p.hit; }
 
 #define probe D_004F5000
-/* MATCHING DEVICES (owner-relaxed rules, 2026-12-03). Retail evaluates S then D left to right as plain
- * temporaries of Validate (all operator results in inline round 1), allocates the seven 112-byte
- * cCollisionProbe_Ray temporaries after every inlinee local, and materialises both argument addresses
- * only at the constructor call. No recovered natural spelling gives all three, so:
- *  1. SetProbe -> SetProbeInner: 2-deep forwarding inline wrapper. Steers the frame slot of the Ray
- *     temporary (it becomes an object of inline round 2, i.e. after all vector results).
- *  2. (void)(S), (void)(D): the two argument expressions are evaluated as discarded operands of a comma
- *     expression. Steers evaluation order and creation order of the vector temporaries (inline call
- *     arguments would bind right to left and defer the operator expansions by one round).
- *  3. (&up)[-2-7*i] / (&up)[-8-7*i]: the S and D temporaries of statement i are named by their frame
- *     position relative to the named local `up` (7 vector temporaries per statement, S first, D last).
- *     Steers where `addiu a1/a2,sp,N` is emitted: only an address-of-local expression is materialised at
- *     the call; a pointer or reference variable would be loaded early and held in a1.
- * The generated code is byte-identical to retail, which reads exactly these slots. */
-static inline void SetProbeInner(cCollisionProbe_Ray& p, const cVector& d, const cVector& s) { p = cCollisionProbe_Ray(s, d); }
-static inline void SetProbe(cCollisionProbe_Ray& p, const cVector& d, const cVector& s) { SetProbeInner(p, d, s); }
-#define SETP(i, S, D) ((void)(S), (void)(D), SetProbe(probe[i], (&up)[-8-7*(i)], (&up)[-2-7*(i)]))
 
 cBitArray* cLedgeValidator_cSingleResult_Validate(cSingleResult* self, const cVector& ledgeInteractionPoint, const cVector& unitLedgeXYNormal, const cVector& unitLedgeVector, const cArray<cCollisionFace>& faceList)
 {
@@ -172,15 +186,15 @@ cBitArray* cLedgeValidator_cSingleResult_Validate(cSingleResult* self, const cVe
             __register_global_object(0, (void*)func_001EEBB0, D_004F4FE8);
             D_004F4FF8 = 1;
         }
-        SETP(0, ledgeInteractionPoint + forward * -0.25f + up * 2.0f + right * -1.0f, up * -4.0f);
-        SETP(1, ledgeInteractionPoint + forward * -0.25f + up * 2.0f + right * 1.0f, up * -4.0f);
+        probe[0].Set(ledgeInteractionPoint + forward * -0.25f + up * 2.0f + right * -1.0f, up * -4.0f);
+        probe[1].Set(ledgeInteractionPoint + forward * -0.25f + up * 2.0f + right * 1.0f, up * -4.0f);
         float kBlockingFloorPreventingHanging_TestStartPointOffsetHeight = 2.0f;
-        SETP(2, ledgeInteractionPoint + forward * -0.25f + up * kBlockingFloorPreventingHanging_TestStartPointOffsetHeight + right * 0.0f,
+        probe[2].Set(ledgeInteractionPoint + forward * -0.25f + up * kBlockingFloorPreventingHanging_TestStartPointOffsetHeight + right * 0.0f,
                              up * (-7.5f - kBlockingFloorPreventingHanging_TestStartPointOffsetHeight));
-        SETP(3, ledgeInteractionPoint + forward * -2.0f + up * 2.0f + right * -1.0f, forward * 4.0f);
-        SETP(4, ledgeInteractionPoint + forward * -2.0f + up * 2.0f + right * 1.0f, forward * 4.0f);
-        SETP(5, ledgeInteractionPoint + forward * -2.0f + up * -2.0f + right * -1.0f, forward * 4.0f);
-        SETP(6, ledgeInteractionPoint + forward * -2.0f + up * -2.0f + right * 1.0f, forward * 4.0f);
+        probe[3].Set(ledgeInteractionPoint + forward * -2.0f + up * 2.0f + right * -1.0f, forward * 4.0f);
+        probe[4].Set(ledgeInteractionPoint + forward * -2.0f + up * 2.0f + right * 1.0f, forward * 4.0f);
+        probe[5].Set(ledgeInteractionPoint + forward * -2.0f + up * -2.0f + right * -1.0f, forward * 4.0f);
+        probe[6].Set(ledgeInteractionPoint + forward * -2.0f + up * -2.0f + right * 1.0f, forward * 4.0f);
 
         for (ConstIterator curr = faceList.Begin(), end = faceList.End(); curr != end; ++curr) {
             const cCollisionFace& face = *curr;

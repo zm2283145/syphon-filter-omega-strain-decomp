@@ -3146,5 +3146,6 @@
   "SFOGame/Source/targetManager/func_0022BA30": "cwps2-3.0b38",
   "Libs/SFOLib/Source/collision/func_003BDA00": "cwps2-3.0b38",
   "SFOGame/Source/human/func_001B0F30": "cwps2-3.0b38",
-  "SFOGame/Source/humanCollision/func_001EDD10": "cwps2-3.0b38"
+  "SFOGame/Source/humanCollision/func_001EDD10": "cwps2-3.0b38",
+  "Libs/SFOLib/Source/manUtils/func_00405660": "cwps2-3.0b38"
 }

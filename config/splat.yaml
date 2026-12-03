@@ -954,7 +954,7 @@ segments:
       - [0x0ED820, c, SFOGame/Source/humanCollision_34]
       - [0x0ED8A0, c, SFOGame/Source/humanCollision_35]
       - [0x0ED8D0, c, SFOGame/Source/humanCollision_36]
-      - [0x0EDD10, asm]
+      - [0x0EDD10, c, SFOGame/Source/humanCollision/func_001EDD10]
       - [0x0EEBA0, c, SFOGame/Source/humanCollision_37]
       - [0x0EEDC0, c, SFOGame/Source/humanCollision_38]
       - [0x0EEF30, c, SFOGame/Source/humanCollision_39]

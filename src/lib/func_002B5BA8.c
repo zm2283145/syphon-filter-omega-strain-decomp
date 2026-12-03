@@ -9,10 +9,10 @@ extern int SignalSema(int);
 extern void func_002BC7C8(void);
 extern int _sceMcFatGetInfo(int, int);
 extern int _sceMcFatReadFile(int, char *, int, int, int);
-extern int func_002B98D0(int, char *, int, int, int);
+extern int _sceMcFatWriteFile(int, char *, int, int, int);
 extern int _sceMcFatFormat(int);
 extern int _sceMcFatCreateFile(int, char *, int);
-extern int func_002B9F10(int, char *);
+extern int _sceMcFatDeleteFile(int, char *);
 extern int _sceMcFatChDir(int, char *, int);
 extern int _sceMcFatGetDir(int, char *, int, int, int, int);
 extern int func_002BA6C8(int, char *, unsigned short);
@@ -49,7 +49,7 @@ void basic_thread(void)
             D_00506640.x8 = _sceMcFatReadFile(D_00506640.a, D_00506640.name, D_00506640.xC, D_00506640.x10, D_00506640.x14);
             break;
         case 4:
-            D_00506640.x8 = func_002B98D0(D_00506640.a, D_00506640.name, D_00506640.xC, D_00506640.x10, D_00506640.x14);
+            D_00506640.x8 = _sceMcFatWriteFile(D_00506640.a, D_00506640.name, D_00506640.xC, D_00506640.x10, D_00506640.x14);
             break;
         case 1:
             D_00506640.x8 = _sceMcFatFormat(D_00506640.a);
@@ -58,7 +58,7 @@ void basic_thread(void)
             D_00506640.x8 = _sceMcFatCreateFile(D_00506640.a, D_00506640.name, D_00506640.xC);
             break;
         case 6:
-            D_00506640.x8 = func_002B9F10(D_00506640.a, D_00506640.name);
+            D_00506640.x8 = _sceMcFatDeleteFile(D_00506640.a, D_00506640.name);
             break;
         case 9:
             D_00506640.x8 = _sceMcFatCreateFile(D_00506640.a, D_00506640.name, D_00506640.xC);

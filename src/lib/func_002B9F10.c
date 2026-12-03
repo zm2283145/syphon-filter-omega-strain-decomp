@@ -13,7 +13,7 @@ extern int _sceMcFatWriteFatData(int,int,int,int*);
 extern int _sceMcFatGetNextClust(int,int,int*);
 extern int _sceMcFatFlushFatCache(int);
 extern int func_002BAD48(int);
-int func_002B9F10(int dev, char *path)
+int _sceMcFatDeleteFile(int dev, char *path)
 {
     MCEnt st;
     char full[0x80];

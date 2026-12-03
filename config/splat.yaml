@@ -1129,7 +1129,7 @@ segments:
       - [0x10C9F0, c, SFOGame/Source/gameCameraCollision_2]
       - [0x10CC20, c, SFOGame/Source/gameCameraCollision_3]
       - [0x10CC50, c, SFOGame/Source/gameCameraCollision_4]
-      - [0x10D680, asm]
+      - [0x10D680, c, SFOGame/Source/gameCameraCollision/func_0020D680]
       - [0x10DEE0, c, SFOGame/Source/gameCameraCollision_5]
       - [0x10E220, c, SFOGame/Source/game_msg]
       - [0x10E350, c, SFOGame/Source/game_msg_2]

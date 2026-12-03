@@ -1219,7 +1219,7 @@ segments:
       - [0x12A360, c, SFOGame/Source/frontCharacter_3]
       - [0x12A770, c, SFOGame/Source/frontCharacter_4]
       - [0x12A840, c, SFOGame/Source/targetManager]
-      - [0x12A8C0, asm]
+      - [0x12A8C0, c, SFOGame/Source/targetManager/func_0022A8C0]
       - [0x12AB20, c, SFOGame/Source/targetManager_2]
       - [0x12ABC0, c, SFOGame/Source/targetManager_3]
       - [0x12BA30, asm]

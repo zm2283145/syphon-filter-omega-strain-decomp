@@ -1222,7 +1222,7 @@ segments:
       - [0x12A8C0, c, SFOGame/Source/targetManager/func_0022A8C0]
       - [0x12AB20, c, SFOGame/Source/targetManager_2]
       - [0x12ABC0, c, SFOGame/Source/targetManager_3]
-      - [0x12BA30, asm]
+      - [0x12BA30, c, SFOGame/Source/targetManager/func_0022BA30]
       - [0x12C0A0, c, SFOGame/Source/targetManager_4]
       - [0x12C180, c, SFOGame/Source/targetManager_5]
       - [0x12C440, c, SFOGame/Source/targetManager_6]

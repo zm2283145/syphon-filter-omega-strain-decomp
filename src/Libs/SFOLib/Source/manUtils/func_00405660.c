@@ -1,18 +1,18 @@
 /* Monster::Monster()  --  retail 0x00405660, 728 bytes, compiler mw38 (cwps2-3.0b38), C++ via pragmas.
  * Prototype counterpart: __ct__7MonsterFv (SCUS_973.97 early proto 0x3F1220, same 728-byte body).
- * Function-level MATCH with tools/check_match.py; one-function unit, verified by a full build.
- *
- * MATCHING DEVICES (see the two comments in the body):
- *   1. TYPE_MASK: pcpyld done in place in TYPE_MASK2's register + sq in the same asm statement.
- *   2. FULL_MASK: pcpyld done in place in the 0xFF register (SEX_MASK2/SUB_MASK1) + sq in the same asm statement.
- * Both follow from how mwcc b38 schedules/colours this block: pass 1 runs in register-pressure mode
- * (prefers instructions that kill a value, penalises new definitions) and MW asm statements that name a
- * physical register (kfrom's `zero`) are scheduling fences.  Everything else is ordinary C++ plus the
- * pcpyld / lq / sq / VU0 inline-asm helpers the previous candidates already used.
+ * CLEAN version: replaces the published unit (two 2-instruction asm { pcpyld; sq } statements).
+ *   TYPE_MASK: ordinary kpair(TYPE_MASK1, TYPE_MASK2) + C++ member store (no device was needed once
+ *              FULL_MASK is right).
+ *   FULL_MASK: kinto(SEX_MASK2, lowHalf): single-instruction pcpyld inline helper that builds the pair
+ *              in its own by-value 128-bit `hi` parameter and returns it; the store is a C++ assignment.
+ *              The 0xFF high half is the SEX_MASK2 local (the prototype has no locals for FULL_MASK and
+ *              keeps 0xFF in SEX_MASK2's register up to this statement).
+ * Build setting: #pragma inline_bottom_up on (the setting the other clean units use); the function also
+ * matches with no inline pragma and with the old always_inline on + inline_depth(8).
+ * No volatile, barriers, pins, frame-relative addressing or multi-instruction asm.
  */
 #pragma cplusplus on
-#pragma always_inline on
-#pragma inline_depth(8)
+#pragma inline_bottom_up on
 typedef unsigned long u64;
 typedef __int128 u128;
 struct cVector {
@@ -62,6 +62,7 @@ Monster* Monster_ctor(Monster* self);
 }
 static inline u128 kfrom(u64 v) { u128 r; asm { pcpyld r, zero, v } return r; }
 static inline u128 kpair(u64 hi, u128 lo) { u128 r; asm { pcpyld r, hi, lo } return r; }
+static inline u128 kinto(u128 hi, long lo) { asm { pcpyld hi, hi, lo } return hi; }
 Monster* Monster_ctor(Monster* self)
 {
     S16 blankName;
@@ -96,26 +97,11 @@ Monster* Monster_ctor(Monster* self)
     self->SUB_MASK = kpair(SUB_MASK1, SUB_MASK2);
     TYPE_MASK1 = 0xFFFFFFFF0000;
     TYPE_MASK2 = 0;
-    /* MATCHING DEVICE: the pair is built in place in TYPE_MASK2's register and stored from
-       the same asm statement (retail: move a1,zero; pcpyld a1,t1,a1; sq a1,0x70(s0)).  With
-       a separate result temporary the pass-1 register-pressure scheduler sees an extra
-       definition and hoists the LOD/FULL constant pieces ahead of the SUB/TYPE stores. */
-    asm { pcpyld TYPE_MASK2, TYPE_MASK1, TYPE_MASK2
-          sq TYPE_MASK2, 112(self) }   /* self->TYPE_MASK */
+    self->TYPE_MASK = kpair(TYPE_MASK1, TYPE_MASK2);
     LOD_MASK1 = 0xFF00FFFFFFFFFFFF;
     LOD_MASK2 = 0xFFFFFFFFFFFFFFFF;
     self->LOD_MASK = kpair(LOD_MASK1, LOD_MASK2);
-    {
-        /* MATCHING DEVICE: FULL_MASK = (0xFF, 0xFFFF00FFFFFFFF00) is built in place in the
-           register that has held the 0xFF constant since SEX_MASK2 (SUB_MASK1 shares it), and
-           stored from the same asm statement (retail: pcpyld v0,v0,v1; sq v0,0x90(s0)).  This
-           keeps that register live until the store, so the LOD temporaries are coloured v1/a0/a1
-           and the result stays on v0.  The low half is a signed constant so that no
-           zero-extending pcpyld is emitted for it. */
-        long FULL_LO = (long)0xFFFF00FFFFFFFF00;
-        asm { pcpyld SEX_MASK2, SEX_MASK2, FULL_LO
-              sq SEX_MASK2, 144(self) }   /* self->FULL_MASK */
-    }
+    self->FULL_MASK = kinto(SEX_MASK2, (long)0xFFFF00FFFFFFFF00);
     NAMEL_MASK2 = 0xFFFFFFFFFF00;
     self->NAMEL_MASK = kfrom(NAMEL_MASK2);
     X_MASK2 = 0xFFFFFF00;

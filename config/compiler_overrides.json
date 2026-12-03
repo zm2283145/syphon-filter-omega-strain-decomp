@@ -3533,5 +3533,6 @@
   "lib/func_002DF290": "ee-gcc2.96-G0",
   "lib/libgraph/func_00102B40": "ee-gcc2.9-991111",
   "SFOGame/Source/humanIk/func_001D1140": "cwps2-3.0b38",
-  "SFOGame/Source/Generator/func_0021E0C0": "cwps2-3.0b38"
+  "SFOGame/Source/Generator/func_0021E0C0": "cwps2-3.0b38",
+  "SFOGame/Source/VisionFxMan/func_0025F930": "cwps2-3.0b38"
 }

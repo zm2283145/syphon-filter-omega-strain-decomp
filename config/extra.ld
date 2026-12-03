@@ -30,3 +30,10 @@ __dt__8cMessageFv = 0x003C9D60;
 "insert__Q23std67__list_deleter<16cSafePtr<5cGOBJ>,30cAllocator<16cSafePtr<5cGOBJ>>>FQ33std67__list_deleter<16cSafePtr<5cGOBJ>,30cAllocator<16cSafePtr<5cGOBJ>>>19generic_iterator<0>RC16cSafePtr<5cGOBJ>" = 0x00222980;
 "__vt__Q27nMSGLIB9cMoveMsgF" = 0x004D9360; /* vtable of nMSGLIB::cMoveMsg_Template<false> (D_004D9360) */
 cGenerator_NetSpawn = 0x0021E0C0; /* the C++ unit defines NetSpawn__10cGeneratorFRCQ28nMSGGAME22cNetGeneratorCreateMsg; asm callers use the config name */
+/* Native C++ names referenced by SFOGame/Source/VisionFxMan/func_0025F930.c (cVisionFxMan::DeactivateFx); each is the
+   retail routine already named in symbol_addrs.txt (XLib_ClearScreen_tIRGBAR_bool_uint, cScreenTile_Render, cSyncBar_Render, XLib_ScreenBlur). */
+ClearScreen__4XLibFRC6tIRGBAbUi = 0x0037A1C0;
+Render__11cScreenTileCFv = 0x0025EC20;
+Render__8cSyncBarCFv = 0x0025E750;
+ScreenBlur__4XLibFv = 0x0037B770;
+cVisionFxMan_DeactivateFx = 0x0025F930; /* the C++ unit defines DeactivateFx__12cVisionFxManFv; asm callers use the config name */

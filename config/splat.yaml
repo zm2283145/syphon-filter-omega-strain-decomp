@@ -1563,7 +1563,7 @@ segments:
       - [0x15E4A0, c, SFOGame/Source/VisionFxMan_2]
       - [0x15E530, c, SFOGame/Source/VisionFxMan_3]
       - [0x15F270, c, SFOGame/Source/VisionFxMan_4]
-      - [0x15F930, asm]
+      - [0x15F930, c, SFOGame/Source/VisionFxMan/func_0025F930]
       - [0x15FBB0, c, SFOGame/Source/VisionFxMan_6]
       - [0x160940, c, SFOGame/Source/VisionFxMan_5]
       - [0x160ED0, c, SFOGame/Source/hud_util]

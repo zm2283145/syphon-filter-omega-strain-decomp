@@ -3136,5 +3136,6 @@
   "lib/medius/medius_120": "ee-gcc2.96-G0",
   "lib/medius/medius_121": "ee-gcc2.96-G0",
   "lib/func_002B98D0": "ee-gcc2.96-G0",
-  "Libs/SFOLib/Source/manUtils/func_00405A60": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/manUtils/func_00405A60": "cwps2-3.0b38",
+  "SFOGame/Source/humanIk/func_001D02B0": "cwps2-3.0b38"
 }

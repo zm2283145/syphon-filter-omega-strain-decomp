@@ -1,4 +1,6 @@
-/* Complete pointer-form canonical C ABI. CodeWarrior accepts the address-of-temporary extension; matrix lifetime covers the consuming full expression. */
+/* Complete pointer-form canonical C ABI. CodeWarrior accepts the address-of-temporary extension; matrix lifetime covers the consuming full expression.
+   Plain source: no volatile reads, scheduling barriers, tied asm or inline-asm constants. The only non-plain element is the
+   .set noreorder/.set reorder pair inside the VU0 asm of the local cMatrix(const cQuaternion&) constructor (see there). */
 #pragma cplusplus on
 #include "types.h"
 #pragma always_inline on
@@ -55,15 +57,19 @@ static inline cVector ZeroW() { return Zero(); }
 struct cQuaternion { float x,y,z,w; } __attribute__((aligned(16)));
 struct cMatrix {
     float m[4][4];
+    /* matrix.icc cMatrix::cMatrix(const cQuaternion&): VU0 quaternion -> rotation matrix. The register-only vector
+       maths sits under .set noreorder (as in the VU0 scale helper above); the quaternion load before it and the four
+       row stores after it are ordinary reorderable code. That is what retail's schedule of the code following the
+       inlined constructor shows: the stores start a fresh scheduling region together with the call's argument setup. */
     cMatrix(const cQuaternion& q) {
         cMatrix* mm = this; const cQuaternion* qp = &q;
         __asm__ volatile(
-            "lqc2 $vf1, 0x0(%1); vadd.xyzw $vf2, $vf1, $vf1; vaddw.xyz $vf3, $vf0, $vf0w; vmulx.w $vf8, $vf0, $vf0x; vmulx.w $vf9, $vf0, $vf0x;"
+            "lqc2 $vf1, 0x0(%1); .set noreorder; vadd.xyzw $vf2, $vf1, $vf1; vaddw.xyz $vf3, $vf0, $vf0w; vmulx.w $vf8, $vf0, $vf0x; vmulx.w $vf9, $vf0, $vf0x;"
             "vmuly.xyzw $vf5, $vf1, $vf2y; vmulz.xyzw $vf6, $vf1, $vf2z; vmulx.xyzw $vf4, $vf1, $vf2x; vmulx.w $vf10, $vf0, $vf0x;"
             "vsubay.x $ACC, $vf3, $vf5y; vmsubz.x $vf8, $vf3, $vf6z; vsubw.x $vf9, $vf5, $vf6w; vaddw.x $vf10, $vf6, $vf5w;"
             "vaddw.y $vf8, $vf4, $vf6w; vsubax.y $ACC, $vf3, $vf4x; vmsubz.y $vf9, $vf3, $vf6z; vsubw.y $vf10, $vf6, $vf4w;"
             "vsubw.z $vf8, $vf4, $vf5w; vaddw.z $vf9, $vf5, $vf4w; vsubax.z $ACC, $vf3, $vf4x; vmsuby.z $vf10, $vf3, $vf5y;"
-            "sqc2 $vf0, 0x30(%0); sqc2 $vf8, 0x0(%0); sqc2 $vf9, 0x10(%0); sqc2 $vf10, 0x20(%0)"
+            ".set reorder; sqc2 $vf0, 0x30(%0); sqc2 $vf8, 0x0(%0); sqc2 $vf9, 0x10(%0); sqc2 $vf10, 0x20(%0)"
             : : "r"(mm), "r"(qp) : "memory");
     }
 } __attribute__((aligned(16)));
@@ -124,33 +130,6 @@ void cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc(Probe* s
 int ColQuery_ExecuteThunk(Probe* p, int a, int b);
 const cVector& CameraCol_Sweep(CameraCol* self, const cVector& target);
 }
-/* MATCHING DEVICES (owner-relaxed rules, 2026-12-03). Retail's second transformed-probe call schedules its
-   argument setup differently from what plain C gives; this pass-through wrapper only steers instruction order
-   and register choice, every emitted instruction is the compiler's own argument setup for the same call:
-   - empty tied asm on p/s: keeps &probe and &from materialised (a0/a2) before the first barrier;
-   - c2/d1 locals: put the second 0.05f and 0.0f before the first barrier;
-   - `.set at` asm statements: scheduling barriers (emit no code) splitting the argument setup;
-   - lui/ori/mtc1 on $3: the first 0.05f constant, written per instruction to pin its scratch register to v1
-     (dead caller-saved at this point) and stop it being merged with the other 0.05f;
-   - empty tied asm on d: places &dir (a3) between ori and mtc1. */
-static inline void WT(Probe* p, const cVector* sc, const cVector* d, const cVector* s, float d2, float r, const CollisionFaceArray* f, const cMatrix* m)
-{
-    float c2 = 0.05f;
-    float d1 = 0.0f;
-    Probe* p2;
-    const cVector* s2;
-    __asm__("" : "=r"(p2) : "0"(p));
-    __asm__("" : "=r"(s2) : "0"(s));
-    __asm__ volatile(".set at");
-    float c1;
-    __asm__ volatile("lui $3, 0x3d4c");
-    __asm__ volatile(".set at");
-    __asm__ volatile("ori $3, $3, 0xcccd");
-    const cVector* dd;
-    __asm__("" : "=r"(dd) : "0"(d));
-    __asm__ volatile("mtc1 $3, %0" : "=f"(c1));
-    ColQuery_InitTransformedThunk(p2, f, r, c1, c2, d1, d2, s2, dd, 0, m, sc);
-}
 const cVector& CameraCol_Sweep(CameraCol* self, const cVector& target)
 {
     self->hit = 0;
@@ -170,8 +149,7 @@ const cVector& CameraCol_Sweep(CameraCol* self, const cVector& target)
         cVector to = c + start;
         cVector dir = to - from;
         if (e.useTransform)
-            /* matching device: volatile reads keep these three loads ahead of the 0.05f constant in the schedule (both calls) */
-            ColQuery_InitTransformedThunk(&probe, *(CollisionFaceArray* volatile*)&self->collection, *(volatile float*)&e.radius, 0.05f, 0.05f, 0.0f, *(volatile float*)&e.radius, &from, &dir, 0, &cMatrix(self->rot), &e.scale);
+            ColQuery_InitTransformedThunk(&probe, self->collection, e.radius, 0.05f, 0.05f, 0.0f, e.radius, &from, &dir, 0, &cMatrix(self->rot), &e.scale);
         else
             cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc(&probe, self->collection, e.radius, 0.05f, 0.05f, 0.0f, e.radius, from, dir, 0);
         probe.b110 = 0;
@@ -191,7 +169,7 @@ const cVector& CameraCol_Sweep(CameraCol* self, const cVector& target)
         cVector to = self->result + e.offset;
         cVector dir = to - from;
         if (e.useTransform)
-            WT(&probe2, &e.scale, &dir, &from, *(volatile float*)&e.radius, *(volatile float*)&e.radius, *(CollisionFaceArray* volatile*)&self->collection, &cMatrix(self->rot));
+            ColQuery_InitTransformedThunk(&probe2, self->collection, e.radius, 0.05f, 0.05f, 0.0f, e.radius, &from, &dir, 0, &cMatrix(self->rot), &e.scale);
         else
             cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc(&probe2, self->collection, e.radius, 0.05f, 0.05f, 0.0f, e.radius, from, dir, 0);
         probe2.b110 = 0;

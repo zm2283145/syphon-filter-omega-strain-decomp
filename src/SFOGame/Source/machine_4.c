@@ -196,11 +196,10 @@ static inline void ZOff_66840(Slot_66840* s) {
     s->b104 = 0;
 }
 static inline void Dirty_66840(void) { D_00538C68 = 1; }
-/* Same-unit context: MW carries soft-double helper state between functions; an earlier
- * implicit 2-argument helper call (_dpfge) is needed for this function's register colouring.
- * The stub lives in .dtors_drop, which the link discards. */
-#pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
-__declspec(weak) __declspec(DROPDTOR) int k7_ctx(double a, double b) { return a >= b; }
+/* Built in the same compiler invocation as Node_4.c (config/same_invocation.json; docs/MATCHING_TECHNIQUES.md,
+ * "Compiler state between source files"): retail compiled machine.cc after Node.cc, whose implicit double compare
+ * leaves a1 marked in mwccps2's helper-call argument masks, so the values live across the implicit
+ * (float)(unsigned long) conversions below avoid a1. Compiled alone, loadingThread differs in 7 words from 0x30C. */
 void loadingThread(void) {
     Q_66840 spr[1032];
     Col_66840 base;

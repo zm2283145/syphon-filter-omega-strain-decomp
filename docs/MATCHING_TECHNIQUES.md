@@ -190,8 +190,10 @@ completed, including when differences remain; it never certifies a match.
   `tools/check_match.py UNIT.c -c mw38 --after src/EARLIER.c`.
 - Example: cMachine::NextFrame (machine.cc) follows npc.cc/Node.cc/path.cc in retail; path.cc calls no
   two-GPR helper, so the state comes from Node.cc: Node_4's `(double)a >= 6.2` in cNode::cNode. The
-  build compiles it after Node_4, its original predecessor. Write such helper calls as the natural
-  expression, not as explicit calls, or they cannot set the state for the units after them.
+  build compiles it, and loadingThread's unit machine_4 (also machine.cc), after Node_4, their original
+  predecessor. Write such helper calls as the natural expression, not as explicit calls, or they cannot
+  set the state for the units after them; and use this option instead of a dropped stand-in function
+  that makes the helper call inside the unit.
 
 ## CodeWarrior: C++
 

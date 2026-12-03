@@ -37,3 +37,9 @@ Render__11cScreenTileCFv = 0x0025EC20;
 Render__8cSyncBarCFv = 0x0025E750;
 ScreenBlur__4XLibFv = 0x0037B770;
 cVisionFxMan_DeactivateFx = 0x0025F930; /* the C++ unit defines DeactivateFx__12cVisionFxManFv; asm callers use the config name */
+/* Native C++ names referenced by SFOGame/Source/fire/func_002625B0.c (cFireObj::cFireObj(cPopulation&)); each is the
+   retail routine/object already named in symbol_addrs.txt (cGOBJ_ctor, cGOBJ_dtor, D_004DC970). */
+__ct__5cGOBJFRC9cObjectIdQ25cGOBJ8eClassIDRC11cSubclassId = 0x003CF0E0;
+__dt__5cGOBJFv = 0x003CEF20;
+__vt__8cFireObj = 0x004DC970;
+cFireObj_ctor_cPopulationR = 0x002625B0; /* the C++ unit defines __ct__8cFireObjFR11cPopulation; asm callers use the config name */

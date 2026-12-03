@@ -1370,7 +1370,7 @@ segments:
       - [0x1619B0, c, SFOGame/Source/hud_radar_5]
       - [0x161AF0, c, SFOGame/Source/hud_radar_6]
       - [0x161BD0, c, SFOGame/Source/fire]
-      - [0x1625B0, asm]
+      - [0x1625B0, c, SFOGame/Source/fire/func_002625B0]
       - [0x1629C0, c, SFOGame/Source/taser]
       - [0x162A20, c, SFOGame/Source/taser_2]
       - [0x162E00, c, SFOGame/Source/taser_3]

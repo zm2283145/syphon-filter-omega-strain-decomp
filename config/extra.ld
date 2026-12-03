@@ -96,3 +96,19 @@ __dt__20cSkaAnimEndedMessageFv = 0x0018A260;
 __dt__Q27nMSGLIB21cCharActionMsg_VectorFv = 0x0014EDE0;
 __dt__Q27nMSGLIB14cCharActionMsgFv = 0x00140D40;
 cHuman_HandleJumpInit = 0x001914C0; /* the C++ unit defines HandleJumpInit__6cHumanFRCQ27nMSGLIB14cCharActionMsg; asm callers use the config name */
+/* Native C++ names referenced by SFOGame/Source/human/func_0018A950.c (cHuman::HandleDeath); each is the retail
+   routine already named in symbol_addrs.txt (cSkaPlaybackGroupId_ctor_int,
+   cSkaRequestStream_AnimationPacket_GetAnimationAndPlaybackGroupId, cSkaCrossFadeDuration_ctor_cSkaCrossFadeDurationR,
+   cSkaCrossFadeDuration_ctor_float, cSkaAnimEndedMessage_ctor_void, cSkaRequestStream_AddRequest,
+   cSkaRequestStream_AnimationPacket_GetInstruction / _GetAnimCheckpoints / _GetDuration); its destructor reference
+   __dt__20cSkaAnimEndedMessageFv is defined above (cHuman::HandleJumpInit). The unit defines only cHuman_HandleDeath
+   (extern "C"), so asm callers need no config-name line. */
+__ct__19cSkaPlaybackGroupIdFi = 0x0018A700;
+GetAnimationAndPlaybackGroupId__33cSkaRequestStream_AnimationPacketCFRPC8cSkaNodeR19cSkaPlaybackGroupIdRC16cSkaAnimationSet = 0x0018A420;
+__ct__21cSkaCrossFadeDurationFRC21cSkaCrossFadeDuration = 0x0018A350;
+__ct__21cSkaCrossFadeDurationFf = 0x0018A380;
+__ct__20cSkaAnimEndedMessageFv = 0x0018A300;
+NativeEventAddRequest = 0x003AD500;
+GetInstruction__33cSkaRequestStream_AnimationPacketCFv = 0x0018A2F0;
+GetAnimCheckpoints__33cSkaRequestStream_AnimationPacketCFv = 0x0018A2E0;
+GetDuration__33cSkaRequestStream_AnimationPacketCFv = 0x0018A2D0;

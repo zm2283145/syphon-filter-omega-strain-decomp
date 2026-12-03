@@ -3150,5 +3150,6 @@
   "Libs/SFOLib/Source/manUtils/func_00405660": "cwps2-3.0b38",
   "SFOGame/Source/machine/func_00167C40": "cwps2-3.0b38",
   "SFOGame/Source/AgentData/func_00336700": "cwps2-3.0b38",
-  "SFOGame/Source/human/func_001914C0": "cwps2-3.0b38"
+  "SFOGame/Source/human/func_001914C0": "cwps2-3.0b38",
+  "SFOGame/Source/human/func_0018A950": "cwps2-3.0b38"
 }

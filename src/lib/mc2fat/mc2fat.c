@@ -1,5 +1,5 @@
 /*
- * lib/mc2fat: Sony libmc2 FAT layer (fat.o), 002B6318-002B9108
+ * lib/mc2fat: Sony libmc2 FAT layer (fat.o), 002B6318-002BAA20
  * One translation unit (Sony libmc2 fat.o); each `merge_units: begin` block is one function.
  */
 extern char * Libc_Strcpy();
@@ -32,6 +32,16 @@ int _sceMcFatSearchFile();
 int _SetEntryByPos();
 int _GetFreeEntrySize(int dev, unsigned int cl, int n, int *err);
 int _CreateEntry();
+int _sceMcFatCreateFile(int dev,char *path,int mode);
+int _sceMcFatReadFile(int idx, char *path, char *buf, int off, int len);
+int _sceMcFatWriteFile(int dev,char *path,char *data,int off,int len);
+int _sceMcFatDeleteFile(int dev, char *path);
+int _sceMcFatChDir(int idx, char *path, char *out);
+int _sceMcFatGetDir();
+int func_002BA6C8(int idx, int path, unsigned short mode);
+int _sceMcFatRename(int idx, char *path, char *newname);
+int func_002BA950(int a, int b);
+int _sceMcpInit(void);
 /* merge_units: begin func_002B6318 */
 
 int func_002B6318(char* s, char c)
@@ -969,3 +979,552 @@ int _CreateEntry(int dev, MCEnt_8C10 *entry, int cl, int skip, int *err)
     }
 }
 /* merge_units: end func_002B8C10 */
+/* merge_units: begin func_002B9108 */
+/* libmc2 directory layout, shared with the matching neighbouring units. */
+typedef struct { unsigned char zero,sec,min,hour,day,month; unsigned short year; } MCDate_9108;
+typedef struct { char b[32]; } MCName_9108;
+typedef struct { unsigned short mode,pad; int size; MCDate_9108 created; int cl,index; MCDate_9108 modified; int f20; char pad24[0x1c]; MCName_9108 name; char rest[0x1a0]; } MCEnt_9108;
+struct Tail3_9108 { short a; signed char b; } __attribute__((packed));
+extern MCEnt_9108 D_00513DC0_9108[] __asm__("D_00513DC0");
+static __inline__ int BCD_9108(unsigned int v) { int d=(v>>4)*10; return d+(v&15); }
+int _sceMcFatCreateFile(int dev,char *path,int mode)
+{
+    MCEnt_9108 st;
+    MCEnt_9108 ent;
+    char full[0x80];
+    unsigned char rtc[8];
+    int err;
+    int root;
+    int count;
+    int free;
+    int cl;
+    int dir;
+    int index;
+    MCEnt_9108 *p;
+    err=func_002B8188(dev,path,full);
+    if (err) return err;
+    mode=mode?mode:0x8417;
+    dir=mode&0x20;
+    if (dir && _get_dir_nest(full)>=2) return 0x81019004;
+    root=_get_dir_nest(full)==1;
+    err=_sceMcFatSearchFile(dev,full,&st,0,0);
+    if (err!=0x81010002) return err;
+    if (!root && st.size-count>=20) return 0x81010017;
+    free=_sceMcFatGetFreeClustSize(dev,&err);
+    if (err) return err;
+    count=_GetFreeEntrySize(dev,st.cl,st.size,&err);
+    if (err) return err;
+    { int required=dir?2:1; free+=(err<count); if(free<required)return 0x8101001c; }
+    if (dir) {
+        cl=_sceMcFatGetFreeClust(dev,&err);
+        if (err) return err;
+        _sceMcFatWriteFatData(dev,cl,-1,&err);
+        if (err) return err;
+    }
+    _sceMcCoreReadClock(dev,rtc);
+    memset(&ent,0,0x200);
+    ent.mode=mode;
+    ent.created.month=BCD_9108(rtc[6]);
+    ent.created.year=BCD_9108(rtc[7])+2000;
+    ent.created.day=BCD_9108(rtc[5]);
+    ent.created.hour=BCD_9108(rtc[3]);
+    ent.created.min=BCD_9108(rtc[2]);
+    ent.created.sec=BCD_9108(rtc[1]);
+    ent.pad=0;
+    ent.created.zero=0;
+    ent.cl=dir?cl:-1;
+    ent.modified=ent.created;
+    ent.size=dir?2:0;
+    ent.index=0;
+    ent.f20=0;
+    __builtin_memcpy(ent.name.b,strrchr(full,'/')+1,32);
+    index=_CreateEntry(dev,&ent,st.cl,st.size,&err);
+    if(index<0)return err;
+    if(dir) {
+        p=D_00513DC0_9108;
+        memset(p,0,0x200);
+        p->mode=0x8427;
+        p->created.month=BCD_9108(rtc[6]);
+        p->created.year=BCD_9108(rtc[7])+2000;
+        p->created.day=BCD_9108(rtc[5]);
+        p->created.hour=BCD_9108(rtc[3]);
+        p->created.min=BCD_9108(rtc[2]);
+        p->created.sec=BCD_9108(rtc[1]);
+        p->pad=0;
+        p->modified=p->created;
+        p->index=index;
+        __builtin_memcpy(p->name.b,".",2);
+        p->size=0;
+        p->cl=0;
+        p++;
+        memset(p,0,0x200);
+        p->mode=0x8427;
+        p->created.year=BCD_9108(rtc[7])+2000;
+        p->created.month=BCD_9108(rtc[6]);
+        p->created.day=BCD_9108(rtc[5]);
+        p->created.hour=BCD_9108(rtc[3]);
+        p->created.min=BCD_9108(rtc[2]);
+        p->created.sec=BCD_9108(rtc[1]);
+        p->created.zero=0;
+        p->pad=0;
+        p->modified=p->created;
+        p->size=0;
+        p->cl=0;
+        p->index=0;
+        p->f20=0;
+        __builtin_memcpy(p->name.b,"..",3);
+        if(!func_002BB2E8(dev,D_00513DC0_9108,ent.cl,1))return 0x8101006f;
+    }
+    if(!_sceMcFatFlushFatCache(dev))return 0x8101006f;
+    if (func_002BAD48(dev) == 0) return 0x8101006f;
+    return err;
+}
+/* merge_units: end func_002B9108 */
+/* merge_units: begin func_002B96D0 */
+/* _sceMcFatReadFile: libmc2 file read (read len bytes at off from path into buf). */
+typedef struct { unsigned short mode; unsigned short pad; int size; int f8; int fC; int cl; char pad2[0x1EC]; } MC2Dirent_96D0;
+extern char D_00513DC0_96D0[] __asm__("D_00513DC0");
+int _sceMcFatReadFile(int idx, char *path, char *buf, int off, int len)
+{
+    MC2Dirent_96D0 st;
+    char full[0x80];
+    int err;
+    int r;
+    int total;
+    int cl;
+    int n;
+    char *p;
+
+    r = func_002B8188(idx, path, full);
+    if (r) return r;
+    if (_sceMcFatSearchFile(idx, full, &st, 0, 0) != 0x81010011) return err;
+    if (!(unsigned short)(st.mode & 1)) return 0x8101000D;
+    if (st.mode & 0x2000) return 0x8101000D;
+    if (st.mode & 0x20) return 0x81010002;
+    if (st.size < off) return 0x81010016;
+    p = buf;
+    if (len == 0) len = st.size - off;
+    if (st.size < len + off) len = st.size - off;
+    cl = st.cl;
+    total = len;
+    while (len) {
+        if (off < 0x400) {
+            err = func_002BB2D0(idx, D_00513DC0_96D0, cl, 1);
+            if (!err) return 0x8101006F;
+            n = 0x400 - off;
+            if (n < len) {
+                memcpy(p, D_00513DC0_96D0 + off, n);
+                p += n;
+                len = len + off - 0x400;
+                off = 0;
+            } else {
+                memcpy(p, D_00513DC0_96D0 + off, len);
+                break;
+            }
+        }
+        cl = _sceMcFatGetNextClust(idx, cl, &err);
+        if (err) return err;
+        if (cl == -1) return 0x81019002;
+        if (off) off -= 0x400;
+        cl &= 0x7FFFFFFF;
+    }
+    return total;
+}
+/* merge_units: end func_002B96D0 */
+/* merge_units: begin func_002B98D0 */
+typedef struct { unsigned char zero,sec,min,hour,day,month; unsigned short year; } MCDate_98D0;
+typedef struct { unsigned short mode,pad; int size; MCDate_98D0 created; int cl,index; MCDate_98D0 modified; int f20; char pad24[0x3c]; unsigned char extra; char rest[0x19f]; } MCEnt_98D0;
+extern char D_00513DC0_98D0[] __asm__("D_00513DC0");
+static __inline__ int BCD_98D0(unsigned int v) { int d=(v>>4)*10; return d+(v&15); }
+/* _sceMcFatWriteFile: libmc2 file write (name from the SDK libmc2 fat.o; basic_thread dispatcher). */
+int _sceMcFatWriteFile(int dev,char *path,char *data,int off,int len)
+{
+    MCEnt_98D0 st;
+    char full[0x80];
+    unsigned char rtc[8];
+    int parent,index;
+    int err;
+    int io;
+    int total;
+    /* Retail behaviour, kept as source (owner ruling 2026-12-03): on the first-cluster
+       allocation path the size update reads position before it is first assigned. */
+    int position;
+    int n;
+    int cl;
+    int old;
+    int need;
+    int have;
+    int sum;
+    char *p;
+    char *cache;
+    err=func_002B8188(dev,path,full);
+    if(err)return err;
+    err=_sceMcFatSearchFile(dev,full,&st,&parent,&index);
+    if(err!=0x81010011)return err;
+    if(st.extra)return 0x81019002;
+    { int mode=st.mode&0xf000; if(mode!=0x8000 && mode!=0xa000)return 0x81019002; }
+    { int mode=st.mode&0xf00; if(mode!=0x400 && mode!=0)return 0x81019002; }
+    if(!(st.mode&2))return 0x8101000d;
+    if(st.mode&0x20)return 0x81010002;
+    if(st.size<off)return 0x81010016;
+    need=(off+len+0x3ff)/0x400;
+    have=_fat_chain_trace(dev,st.cl);
+    if(have<0)return have;
+    if(have<need) {
+        int space=_sceMcFatGetFreeClustSize(dev,&err);
+        if(err)return err;
+        if(space<need-have)return 0x8101001c;
+    }
+    if(st.cl==-1) {
+        cl=_sceMcFatGetFreeClust(dev,&err);
+        if(err)return err;
+        _sceMcFatWriteFatData(dev,cl,-1,&err);
+        if(err)return err;
+        st.cl=cl;
+        _sceMcCoreReadClock(dev,rtc);
+        st.size=st.size<position?position:st.size;
+        st.modified.month=BCD_98D0(rtc[6]);
+        st.modified.year=BCD_98D0(rtc[7])+2000;
+        st.modified.day=BCD_98D0(rtc[5]);
+        st.modified.hour=BCD_98D0(rtc[3]);
+        st.modified.min=BCD_98D0(rtc[2]);
+        st.modified.sec=BCD_98D0(rtc[1]);
+        err=_SetEntryByPos(dev,&st,parent,index);
+        if(err)return err;
+        io=_sceMcFatFlushFatCache(dev);
+        if(!io)goto fail;
+        io=func_002BAD48(dev);
+        if(!io)goto fail;
+    }
+    p=data;
+    cache=D_00513DC0_98D0;
+    total=len;
+    cl=st.cl;
+    position=off;
+for (;;) {
+        if(off<0x400) {
+            sum=off+len;
+            if(sum<0x400) {
+                if(position<st.size) {
+                    io=func_002BB2D0(dev,D_00513DC0_98D0,cl,1);
+                    if(!io)goto fail;
+                }
+            }
+            n=0x400-off;
+            if(n<len) {
+                {char *dst=(char*)off; dst+=(unsigned int)cache; memcpy(dst,p,n); }
+                io=func_002BB2E8(dev,cache,cl,1);
+                if(!io)goto fail;
+                p+=n;
+                len=sum-0x400;
+                position=position-off+0x400;
+                off=0;
+            } else {
+                {char *dst=(char*)off; dst+=(unsigned int)cache; memcpy(dst,p,len); }
+                io=func_002BB2E8(dev,cache,cl,1);
+                if(!io)goto fail;
+                position+=len;
+                goto finished;
+            }
+        }
+        old=cl;
+        cl=_sceMcFatGetNextClust(dev,old,&io);
+        if(io)return io;
+        if(cl==-1) {
+            cl=_sceMcFatGetFreeClust(dev,&err);
+            if(err)return err;
+            _sceMcFatWriteFatData(dev,cl,-1,&err);
+            if(err)return err;
+            _sceMcFatWriteFatData(dev,old,cl|0x80000000,&err);
+            if(err)return err;
+        }
+        off=off?off-0x400:off;
+        cl&=0x7fffffff;
+        continue;
+    }
+finished:
+    io=_sceMcFatFlushFatCache(dev);
+    if(!io)return 0x8101006f;
+    io=func_002BAD48(dev);
+    if(!io)return 0x8101006f;
+    _sceMcCoreReadClock(dev,rtc);
+    st.size=st.size<position?position:st.size;
+    st.mode|=0x80;
+    st.modified.year=BCD_98D0(rtc[7])+2000;
+    st.modified.month=BCD_98D0(rtc[6]);
+    st.modified.day=BCD_98D0(rtc[5]);
+    st.modified.hour=BCD_98D0(rtc[3]);
+    st.modified.min=BCD_98D0(rtc[2]);
+    st.modified.sec=BCD_98D0(rtc[1]);
+    err=_SetEntryByPos(dev,&st,parent,index);
+    if(!err)goto last;
+    return err;
+fail:
+    return 0x8101006f;
+last:
+    io=func_002BAD48(dev);
+    return io?total:0x8101006f;
+}
+/* merge_units: end func_002B98D0 */
+/* merge_units: begin func_002B9F10 */
+typedef struct { unsigned char zero,sec,min,hour,day,month; unsigned short year; } MCDate_9F10;
+typedef struct { unsigned short mode,pad; int size; MCDate_9F10 created; int cl,index; MCDate_9F10 modified; int f20; char pad24[0x3c]; unsigned char extra; char rest[0x19f]; } MCEnt_9F10;
+typedef struct { int busy; char pad[0x894]; } MCPortTail_9F10;
+extern MCPortTail_9F10 D_00513518_9F10[] __asm__("D_00513518");
+int _sceMcFatDeleteFile(int dev, char *path)
+{
+    MCEnt_9F10 st;
+    char full[0x80];
+    char tmp[0x80];
+    int parent, index;
+    int cnt;
+    int err;
+    int cur, cl;
+    err = func_002B8188(dev, path, full);
+    if (err) return err;
+    err = _sceMcFatSearchFile(dev, full, &st, &parent, &index);
+    if (err != 0x81010011) return err;
+    if (!(st.mode & 2)) return 0x8101000D;
+    if (st.mode & 0x20) {
+        Libc_Strcpy(tmp, full);
+        Libc_Strcat(tmp, "/*");
+        err = _sceMcFatGetDir(dev, tmp, 0, -1, 0, &cnt);
+        if (err) return err;
+        if (cnt > 0) return 0x8101005A;
+    }
+    st.mode ^= 0x8000;
+    err = _SetEntryByPos(dev, &st, parent, index);
+    if (err) return err;
+    if (!func_002BAD48(dev)) goto fail;
+    { int first = st.cl;
+    if (first == -1) return 0;
+    cl = first; }
+    while (1) {
+        cur = cl;
+        cl = _sceMcFatGetNextClust(dev, cur, &err);
+        if (err) return err;
+        if (cl == -3) break;
+        if (!(cl & 0x80000000)) break;
+        _sceMcFatWriteFatData(dev, cur, cl ^ 0x80000000, &err);
+        if (err) return err;
+        if (cl == -1) break;
+        cl &= 0x7FFFFFFF;
+    }
+    if (!_sceMcFatFlushFatCache(dev)) goto fail;
+    if (!func_002BAD48(dev)) {
+fail:
+        return 0x8101006F;
+    }
+    D_00513518_9F10[dev].busy = 0;
+    return 0;
+}
+/* merge_units: end func_002B9F10 */
+/* merge_units: begin func_002BA110 */
+typedef struct { char cwd[0x898]; } MC2Port_A110;
+extern MC2Port_A110 D_00513490_A110[] __asm__("D_00513490");
+int _sceMcFatChDir(int idx, char *path, char *out)
+{
+    unsigned short st[0x100];
+    char name[0x80];
+    int r;
+    r = func_002B8188(idx, path, name);
+    if (r) return r;
+    if (strcmp(name, "/") == 0) {
+        Libc_Strcpy(D_00513490_A110[idx].cwd, name);
+        if (out) Libc_Strcpy(out, name);
+        return 0;
+    }
+    r = _sceMcFatSearchFile(idx, name, st, 0, 0);
+    if (r != 0x81010011) return r;
+    if (!(st[0] & 0x20)) return 0x81010014;
+    Libc_Strcpy(D_00513490_A110[idx].cwd, name);
+    Libc_Strcat(D_00513490_A110[idx].cwd, "/");
+    if (out) Libc_Strcpy(out, name);
+    return 0;
+}
+/* merge_units: end func_002BA110 */
+/* merge_units: begin func_002BA220 */
+typedef struct { unsigned char zero, sec, min, hour, day, month; unsigned short year; } MCDate_A220;
+typedef struct {
+    unsigned short mode, pad; int size; MCDate_A220 created; int cl; int index; MCDate_A220 modified;
+    int f20; char pad24[0x1C]; char name[0x20]; char rest[0x1A0];
+} MCEnt_A220;
+typedef struct { unsigned short mode; unsigned short pad; int f4; int f8; int fC; int f10; char pad2[0x1EC]; } MCDirInfo_A220;
+typedef struct { MCDate_A220 created; MCDate_A220 modified; int size; unsigned short mode; short pad; char name[0x20]; } MCDirOut_A220;
+typedef struct { int x; char pad[0x894]; } E2BA220_A220;
+extern E2BA220_A220 D_00513514_A220[] __asm__("D_00513514");
+extern MCEnt_A220 D_00513DC0_A220[] __asm__("D_00513DC0");
+/* getdir: list the entries of a memory card directory matching a name pattern */
+int _sceMcFatGetDir(int dev, char *path, int start, int max, MCDirOut_A220 *out, int *count)
+{
+    char buf[0x80];
+    char dir[0x80];
+    char pat[0x40];
+    MCEnt_A220 ent;
+    MCDirInfo_A220 st;
+    int err;
+    int done = 0;
+    int n, i, cl;
+
+    if (!func_002BC788(dev)) return 0x81010013;
+    if (D_00513514_A220[dev].x == 0) return 0x8101006F;
+    if (!_make_path(dev, path, buf) || !strcmp(buf, "/")) return 0x81010016;
+    Libc_Strcpy(dir, buf);
+    *strrchr(dir, '/') = 0;
+    Libc_Strcpy(pat, dir + strlen(dir) + 1);
+    if (strlen(dir) == 0) {
+        err = _sceMcFatSearchFile(dev, "/", &st, 0, 0);
+        if (err != 0x81010011) return err;
+    } else {
+        err = _sceMcFatSearchFile(dev, dir, &st, 0, 0);
+        if (err != 0x81010011) return err;
+    }
+    if (!(st.mode & 0x20)) return 0x81010014;
+    err = _GetEntryByPos(dev, &ent, st.f10, 0);
+    if (err) {
+        if (err == 0x81010002) err = 0x81019002;
+        return err;
+    }
+    if (!(ent.mode & 0x8000)) return 0x81019002;
+    if (strcmp(ent.name, ".")) return 0x81019002;
+    err = _GetEntryByPos(dev, &ent, st.f10, 1);
+    if (err) {
+        if (err == 0x81010002) err = 0x81019002;
+        return err;
+    }
+    if (!(ent.mode & 0x8000)) return 0x81019002;
+    if (strcmp(ent.name, "..")) return 0x81019002;
+    n = 0;
+    if (start + 2 >= st.f4) {
+        if (count) *count = 0;
+        return 0;
+    }
+    cl = st.f10;
+    start += 2;
+    do {
+        if (start < 2) {
+            if (!func_002BB2D0(dev, D_00513DC0_A220, cl, 1)) return 0x8101006F;
+            for (i = start; i < 2; i++) {
+                ent = D_00513DC0_A220[i];
+                ent.name[0x1F] = 0;
+                if (!(ent.mode & 0x8000)) continue;
+                if (ent.mode & 0x2000) continue;
+                if (!isWildFit(ent.name, pat)) continue;
+                if (out && max > 0) {
+                    out->created = ent.created;
+                    out->modified = ent.modified;
+                    out->size = ent.size;
+                    out->mode = ent.mode;
+                    Libc_Strcpy(out->name, ent.name);
+                    out++;
+                }
+                n++;
+                if (max > 0 && n >= max) {
+                    done = 1;
+                    break;
+                }
+            }
+            start = 0;
+        }
+        if (done == 1) break;
+        cl = _sceMcFatGetNextClust(dev, cl, &err);
+        if (err) return err;
+        if (cl == -1) break;
+        if (start) start -= 2;
+        cl &= 0x7FFFFFFF;
+    } while (!done);
+    if (count) *count = n;
+    return 0;
+}
+/* merge_units: end func_002BA220 */
+/* merge_units: begin func_002BA6C8 */
+
+int func_002BA6C8(int idx, int path, unsigned short mode)
+{
+    char name[0x80];
+    unsigned short st[0x100];
+    int x, y;
+    int r;
+    r = func_002B8188(idx, path, name);
+    if (r) return r;
+    r = _sceMcFatSearchFile(idx, name, st, &x, &y);
+    if (r != 0x81010011) return r;
+    if (!(st[0] & 0x20)) return 0x81010014;
+    st[0] = (st[0] & 0xE7F0) | (mode & 0x180F);
+    r = _SetEntryByPos(idx, st, x, y);
+    if (r) return r;
+    return func_002BAD48(idx) ? 0 : 0x8101006F;
+}
+/* merge_units: end func_002BA6C8 */
+/* merge_units: begin func_002BA790 */
+typedef struct { int x; char pad[0x894]; } E2BA790_A790;
+extern E2BA790_A790 D_00513514_A790[] __asm__("D_00513514");
+int _sceMcFatRename(int idx, char *path, char *newname)
+{
+    unsigned short st[0x100];
+    char name[0x80];
+    char buf[0x80];
+    int x, y;
+    int r;
+    if (!func_002BC788(idx)) return 0x81010013;
+    if (D_00513514_A790[idx].x == 0) return 0x8101006F;
+    if (!_make_path(idx, path, name)) return 0x81010016;
+    if (strchr(newname, '/')) return 0x81010016;
+    Libc_Strcpy(buf, name);
+    Libc_Strcpy(strrchr(buf, '/') + 1, newname);
+    if (!isCorrFname(path)) return 0x81010016;
+    if (!isCorrFname(newname)) return 0x81010016;
+    if (!isCorrNameSize(path)) return 0x8101005B;
+    if (!isCorrNameSize(newname)) return 0x8101005B;
+    r = _sceMcFatSearchFile(idx, buf, st, &x, &y);
+    if (r != 0x81010002) return r;
+    r = _sceMcFatSearchFile(idx, name, st, &x, &y);
+    if (r != 0x81010011) return r;
+    Libc_Strcpy((char *)st + 0x40, newname);
+    r = _SetEntryByPos(idx, st, x, y);
+    if (r) return r;
+    return func_002BAD48(idx) ? 0 : 0x8101006F;
+}
+/* merge_units: end func_002BA790 */
+/* merge_units: begin func_002BA950 */
+
+int func_002BA950(int a, int b)
+{
+    char buf[0x200];
+    char name[0x80];
+    int err;
+    int v;
+    err = func_002B8188(a, b, name);
+    if (err) return err;
+    err = _sceMcFatSearchFile(a, name, buf, 0, 0);
+    if (err != 0x81010011) return err;
+    if (!(*(unsigned short *)buf & 0x20)) return 0x81010014;
+    v = _GetFreeEntrySize(a, *(int *)(buf + 0x10), *(int *)(buf + 4), &err);
+    return err ? err : v;
+}
+/* merge_units: end func_002BA950 */
+/* merge_units: begin func_002BA9E8 */
+#include "types.h"
+
+
+extern char D_005141C0_A9E8[] __asm__("D_005141C0");
+int _sceMcpInit(void) {
+    int a0, v0, v1;
+    int cond;
+
+    a0 = 0 + -1;
+    v0 = (int)D_005141C0_A9E8;
+    v1 = 0 + 1;
+L002BA9F8:;
+    v1 = v1 + -1;
+    *(int*)(char*)v0 = a0;
+    *(int*)((char*)v0 + 12) = 0;
+    cond = v1 >= 0;
+    v0 = v0 + 8208;
+    if (cond) goto L002BA9F8;
+    v0 = 0 + 1;
+    goto ret;
+ret:
+    return v0;
+}
+/* merge_units: end func_002BA9E8 */

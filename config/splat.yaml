@@ -1373,7 +1373,7 @@ segments:
       - [0x11D420, c, SFOGame/Source/Generator_9]
       - [0x11D4D0, c, SFOGame/Source/Generator_5]
       - [0x11D6C0, c, SFOGame/Source/Generator_6]
-      - [0x11E0C0, asm]
+      - [0x11E0C0, c, SFOGame/Source/Generator/func_0021E0C0]
       - [0x11E620, c, SFOGame/Source/Generator_7]
       - [0x120350, c, SFOGame/Source/Generator_8]
       - [0x121BC0, c, SFOGame/Source/Generator_21]

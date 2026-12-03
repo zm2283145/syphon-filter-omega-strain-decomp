@@ -18,3 +18,15 @@ SECTIONS {
   .ipa_002690E0 0x002690E0 (NOLOAD) : { *(.ipa_002690E0) }
   .ipa_00269830 0x00269830 (NOLOAD) : { *(.ipa_00269830) }
 }
+/* Native C++ names referenced by SFOGame/Source/Generator/func_0021E0C0.c (cGenerator::NetSpawn); each is the retail
+   routine already named in symbol_addrs.txt (cGenInfoObject_*, cNPCInfoObject_*, cMessage_*, std_list_deleter_cSafePtr_cGOBJ_insert). */
+__ct__14cGenInfoObjectFv = 0x0043B190;
+GetOwner__14cGenInfoObjectFR9cObjectId = 0x00439C70;
+__ct__14cNPCInfoObjectFv = 0x00436C00;
+SetOwner__14cNPCInfoObjectFR9cObjectIdi = 0x00434600;
+__dt__14cNPCInfoObjectFv = 0x00436BA0;
+__ct__8cMessageFRC12cMessageName = 0x003C9E30;
+__dt__8cMessageFv = 0x003C9D60;
+"insert__Q23std67__list_deleter<16cSafePtr<5cGOBJ>,30cAllocator<16cSafePtr<5cGOBJ>>>FQ33std67__list_deleter<16cSafePtr<5cGOBJ>,30cAllocator<16cSafePtr<5cGOBJ>>>19generic_iterator<0>RC16cSafePtr<5cGOBJ>" = 0x00222980;
+"__vt__Q27nMSGLIB9cMoveMsgF" = 0x004D9360; /* vtable of nMSGLIB::cMoveMsg_Template<false> (D_004D9360) */
+cGenerator_NetSpawn = 0x0021E0C0; /* the C++ unit defines NetSpawn__10cGeneratorFRCQ28nMSGGAME22cNetGeneratorCreateMsg; asm callers use the config name */

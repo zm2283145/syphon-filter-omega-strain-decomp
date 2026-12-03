@@ -3140,5 +3140,6 @@
   "SFOGame/Source/humanIk/func_001D02B0": "cwps2-3.0b38",
   "SFOGame/Source/humanIk/func_001DD6A0": "cwps2-3.0b38",
   "SFOGame/Source/fire/func_002625B0": "cwps2-3.0b38",
-  "SFOGame/Source/targetManager/func_0022A8C0": "cwps2-3.0b38"
+  "SFOGame/Source/targetManager/func_0022A8C0": "cwps2-3.0b38",
+  "SFOGame/Source/gameCamera/func_00180580": "cwps2-3.0b38"
 }

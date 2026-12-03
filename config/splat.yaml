@@ -643,7 +643,7 @@ segments:
       - [0x07F860, c, SFOGame/Source/gameCamera_21]
       - [0x07F8B0, c, SFOGame/Source/gameCamera_22]
       - [0x07F9F0, c, SFOGame/Source/gameCamera_24]
-      - [0x080580, asm]
+      - [0x080580, c, SFOGame/Source/gameCamera/func_00180580]
       - [0x080780, c, SFOGame/Source/gameCamera_25]
       - [0x0807A0, c, main/gameCamera/gameCamera_1807A0]
       - [0x080B50, c, main/func_00180B50]

@@ -920,7 +920,7 @@ segments:
       - [0x0DB9A0, c, SFOGame/Source/humanIk_40]
       - [0x0DBA60, c, SFOGame/Source/humanIk_47]
       - [0x0DD0C0, c, SFOGame/Source/humanIk_15]
-      - [0x0DD6A0, asm]
+      - [0x0DD6A0, c, SFOGame/Source/humanIk/func_001DD6A0]
       - [0x0DE2D0, c, SFOGame/Source/humanIk_43]
       - [0x0DF1F0, c, SFOGame/Source/humanIk_44]
       - [0x0DF4D0, c, SFOGame/Source/humanIk_45]

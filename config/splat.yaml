@@ -2935,7 +2935,7 @@ segments:
       - [0x2BCDD0, c, Libs/SFOLib/Source/collision]
       - [0x2BD0A0, c, Libs/SFOLib/Source/collision_2]
       - [0x2BD450, c, Libs/SFOLib/Source/collision_20]
-      - [0x2BDA00, asm]
+      - [0x2BDA00, c, Libs/SFOLib/Source/collision/func_003BDA00]
       - [0x2BDF20, c, Libs/SFOLib/Source/collision_4]
       - [0x2BF250, c, Libs/SFOLib/Source/collision_3]
       - [0x2BFAB0, c, Libs/SFOLib/Source/collision_8]

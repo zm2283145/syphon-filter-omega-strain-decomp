@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/inventory: 6 files, 00470800-00470870
+ * SFOGame/Source/inventory: 7 files, 00470800-00470CF0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -47,11 +47,13 @@ extern void cMessage_ctor_cMessageNameR(InvMsg_h5* msg, void* name);
 void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 extern void QueueMessage_cMessageR_cSystemP_int(InvMsg_h5* msg, void* target, int flags);
 #if 0 /* merge_units */
 extern void cMessage_dtor(InvMsg_h5* msg, int flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 
 extern void std_vector_imp_tItem_insert(Inventory_h5* inv, InvPair_h5* pos, int n, InvPair_h5* val);
 #pragma opt_strength_reduction off
@@ -130,6 +132,7 @@ extern void cInventory_Add_int_int_bool(void*, int, int, int);
 
 
 
+
 #pragma opt_strength_reduction off
 void cInventory_Add_charP_int(void* inv, char* name, int n) {
     cInventory_Add_int_int_bool(inv, Pt2_FindDef(nGlobalization_GetStringIndex(name)), n, 0);
@@ -156,10 +159,12 @@ extern void cMessage_ctor_cMessageNameR(M_00470B20* m, void* type);
 
 
 
+
 #if 0 /* merge_units */
 extern void cMessage_dtor(M_00470B20* m, int flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 
 
 
@@ -170,10 +175,12 @@ extern void cInventory_Add_int_int_bool(void* mgr, int a, int b, int c);
 
 
 
+
 #if 0 /* merge_units */
 extern void cInventory_Remove_int_int_bool(void* mgr, int a, int b, int c);
 #endif /* merge_units */
 #define cInventory_Remove_int_int_bool(a0, a1, a2, a3) (cInventory_Remove_int_int_bool((a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 
@@ -216,6 +223,7 @@ extern signed char* D_005061D0;
 #define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
 
 
+
 extern int D_00587FC8;      /* cNetInventoryMsg message type id */
 
 /* Serialize: 16-bit value (low byte first), then two bytes. */
@@ -239,3 +247,41 @@ int cNetInventoryMsg_v05(void) {
 static inline void merge_flush_func_00470C40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00470C40 */
+
+/* merge_units: begin func_00470CF0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "msg_clone.h"
+extern "C" char D_004C3348[];
+#if 0 /* merge_units */
+extern "C" char D_004DCF10[];
+#endif /* merge_units */
+#define D_004DCF10 ((char*)&D_004DCF10) /* merge_units */
+
+extern "C" char D_004DFD80[];
+#if 0 /* merge_units */
+extern "C" char D_004E1AC0[];
+#endif /* merge_units */
+#define D_004E1AC0 ((char*)&D_004E1AC0) /* merge_units */
+
+MSG_CLONE_BEGIN(cNetInventoryMsg_Clone, 0x28, D_004C3348, 0x36)
+    p->vt = D_004DFD80;
+    F(int, 0x4) = S(int, 0x4);
+    F(int, 0x8) = S(int, 0x8);
+    F(int, 0xC) = S(int, 0xC);
+    F(int, 0x10) = S(int, 0x10);
+    F(int, 0x14) = S(int, 0x14);
+    F(int, 0x18) = S(int, 0x18);
+    F(int, 0x1C) = S(int, 0x1C);
+    F(char, 0x20) = S(char, 0x20);
+    p->vt = D_004DCF10;
+    p->vt = D_004E1AC0;
+    F(short, 0x24) = S(short, 0x24);
+    F(char, 0x26) = S(char, 0x26);
+    F(char, 0x27) = S(char, 0x27);
+MSG_CLONE_END
+#undef D_004DCF10 /* merge_units */
+#undef D_004E1AC0 /* merge_units */
+static inline void merge_flush_func_00470CF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00470CF0 */

@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/gamelight: 19 files, 00178EF0-00179A90
+ * SFOGame/Source/gamelight: 26 files, 00178EF0-00179B00
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -27,10 +27,12 @@ extern "C" void cGameSceneLight_getSOBJClassId();
 extern "C" int cGameSceneLight_getSOBJClassId(void); /* merge_units */
 #define cGameSceneLight_getSOBJClassId() ((void)cGameSceneLight_getSOBJClassId()) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void cGameSceneLight_ScriptHandleMessage();
 #endif /* merge_units */
 extern "C" int cGameSceneLight_ScriptHandleMessage(int a0, int a1); /* merge_units */
+
 
 extern "C" void cSystem_ScriptGetObjectId();
 extern "C" void cSystem_SendCreated();
@@ -64,9 +66,25 @@ extern "C" void cGameLight_TurnOff();
 struct cGameLight_00179A90; /* merge_units */
 extern "C" void cGameLight_TurnOff(cGameLight_00179A90* self); /* merge_units */
 
+
+#if 0 /* merge_units */
 extern "C" void cGameLight_TurnOn();
+#endif /* merge_units */
+struct SceneLight_00179B00; /* merge_units */
+extern "C" void cGameLight_TurnOn(SceneLight_00179B00* self); /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void cGameLight_Deactivate();
+#endif /* merge_units */
+struct C6Own_179B70; /* merge_units */
+extern "C" void cGameLight_Deactivate(C6Own_179B70* self); /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void cGameLight_Activate();
+#endif /* merge_units */
+struct cGameLight_00179BB0; /* merge_units */
+extern "C" void cGameLight_Activate(cGameLight_00179BB0* self, void* arg); /* merge_units */
+
 extern "C" void cGameLight_NextFrame();
 extern "C" void cGameLight_Load();
 extern "C" void cGameLight_Init();
@@ -425,11 +443,17 @@ struct C5Sub {
     virtual void Method30(); /* +0x30 */
 };
 struct C5Light { char pad[0x60]; C5Sub* sub; };
+#if 0 /* merge_units */
 extern "C" void cGOBJ_Deactivate(C5Light* p);
+#endif /* merge_units */
+extern "C" void cGOBJ_Deactivate(void*); /* merge_units */
+#define cGOBJ_Deactivate(a0) (cGOBJ_Deactivate((void *)(a0))) /* merge_units */
+
 extern "C" void cGameDirectionalLight_Deactivate(C5Light* p) {
     cGOBJ_Deactivate(p);
     p->sub->Method30();
 }
+#undef cGOBJ_Deactivate /* merge_units */
 static inline void merge_flush_func_001791C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001791C0 */
@@ -453,7 +477,12 @@ typedef struct SceneLight {
     Light* light; /* +0x60 */
 } SceneLight;
 
+#if 0 /* merge_units */
 extern "C" void cGOBJ_Activate(SceneLight* self, void* arg);
+#endif /* merge_units */
+extern "C" void cGOBJ_Activate(void*, void*); /* merge_units */
+#define cGOBJ_Activate(a0, a1) (cGOBJ_Activate((void *)(a0), (a1))) /* merge_units */
+
 
 /* Virtual 0x15: runs the base handler, then the light's virtual +0x2C. */
 extern "C" void cGameDirectionalLight_Activate(SceneLight* self, void* arg)
@@ -461,6 +490,7 @@ extern "C" void cGameDirectionalLight_Activate(SceneLight* self, void* arg)
     cGOBJ_Activate(self, arg);
     self->light->Method2C();
 }
+#undef cGOBJ_Activate /* merge_units */
 static inline void merge_flush_func_00179200(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00179200 */
@@ -524,6 +554,7 @@ extern char D_004DA1D0[];
 #endif /* merge_units */
 #define D_004DA1D0 ((char*)&D_004DA1D0) /* merge_units */
 
+
 extern char D_004DA0B0[];
 extern char D_004DA070[];
 extern char g_LightMgr[];
@@ -534,11 +565,13 @@ void cGOBJ_ctor(GLight* obj, int* id, int kind, void* type);
 void cGOBJ_ctor(void*, int*, int, void*); /* merge_units */
 #define cGOBJ_ctor(a0, a1, a2, a3) (cGOBJ_ctor((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 GLt* cLightMan_AddLight(void* pool, int n);
 #endif /* merge_units */
 void* cLightMan_AddLight(void*, int); /* merge_units */
 #define cLightMan_AddLight(a0, a1) ((GLt *)cLightMan_AddLight((a0), (a1))) /* merge_units */
+
 
 V4* tRGBA_ctor_tRGBR_float(V4* out, V3* in, float w);
 void cLightSrc_ctor_eLightSrcTypes_tRGBAR(GLt* l, int a, V4* c);
@@ -784,11 +817,13 @@ extern char D_004D9F50[];
 #endif /* merge_units */
 #define D_004D9F50 ((char*)&D_004D9F50) /* merge_units */
 
+
 extern char D_004DF700[];
 #if 0 /* merge_units */
 void cGOBJ_ctor(GLight_00179620* obj, int* id, int kind, void* type);
 #endif /* merge_units */
 #define cGOBJ_ctor(a0, a1, a2, a3) (cGOBJ_ctor((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -797,10 +832,12 @@ PLt* cLightMan_AddLight(void* pool, int n);
 #define cLightMan_AddLight(a0, a1) ((PLt *)cLightMan_AddLight((a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(PLt* l, int a, V4* c, V4* pos, int b);
 #endif /* merge_units */
 #define cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(a0, a1, a2, a3, a4) ((void)cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint((DirLight *)(a0), (unsigned char)(a1), (V4c *)(a2), (V4c *)(a3), (unsigned char)(a4))) /* merge_units */
+
 
 
 void cVector_ctor_float_float_float_float(V4* v, float x, float y, float z, float w);
@@ -810,10 +847,12 @@ void LightEffect_SetInner(PLt* l, float v);
 #define LightEffect_SetInner(a0, a1) (LightEffect_SetInner((GameLightParams *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void LightEffect_SetOuter(PLt* l, float v);
 #endif /* merge_units */
 #define LightEffect_SetOuter(a0, a1) (LightEffect_SetOuter((GameLightParams *)(a0), (a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -822,10 +861,12 @@ void cSceneLight_Init(PLt* l);
 #define cSceneLight_Init(a0) (cSceneLight_Init((S794 *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cLightSrc_SetId(PLt* l, int id);
 #endif /* merge_units */
 #define cLightSrc_SetId(a0, a1) (cLightSrc_SetId((GameLightParams *)(a0), (a1))) /* merge_units */
+
 
 
 float Libc_Cosf(float a);
@@ -970,3 +1011,241 @@ extern "C" void cGameLight_TurnOff(cGameLight_00179A90* self)
 static inline void merge_flush_func_00179A90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00179A90 */
+
+/* merge_units: begin func_00179B00 */
+#pragma push /* merge_units */
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+
+typedef struct SceneLight_00179B00 {
+    char pad[0x2C];
+    unsigned char enabled;   /* +0x2C */
+    unsigned char active;    /* +0x2D */
+    unsigned char paused;    /* +0x2E */
+    char pad2F[0x60 - 0x2F];
+    Light* light;            /* +0x60 */
+    unsigned char triggered; /* +0x64 */
+} SceneLight_00179B00;
+
+static inline bool IsLive(SceneLight_00179B00* o)
+{
+    return o->active && o->enabled && !o->paused;
+}
+
+/* One-shot: marks the light triggered and, while the object is live, calls the light's virtual +0x2C. */
+extern "C" void cGameLight_TurnOn(SceneLight_00179B00* self)
+{
+    if (self->triggered)
+        return;
+    self->triggered = 1;
+    if (IsLive(self))
+        self->light->Method2C();
+}
+static inline void merge_flush_func_00179B00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00179B00 */
+
+/* merge_units: begin func_00179B70 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+class C6Obj_179B70 {
+public:
+    int m0;
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10();
+};
+struct C6Own_179B70 { char pad[0x60]; C6Obj_179B70* obj; };
+#if 0 /* merge_units */
+extern "C" void cGOBJ_Deactivate(C6Own_179B70*);
+#endif /* merge_units */
+#define cGOBJ_Deactivate(a0) (cGOBJ_Deactivate((void *)(a0))) /* merge_units */
+
+extern "C" void cGameLight_Deactivate(C6Own_179B70* self) {
+    cGOBJ_Deactivate(self);
+    self->obj->v10();
+}
+#undef cGOBJ_Deactivate /* merge_units */
+static inline void merge_flush_func_00179B70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00179B70 */
+
+/* merge_units: begin func_00179BB0 */
+#pragma push /* merge_units */
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+
+typedef struct cGameLight_00179BB0 { char pad[0x60]; Light* light; /* +0x60 */ } cGameLight_00179BB0;
+
+#if 0 /* merge_units */
+extern "C" void cGOBJ_Activate(cGameLight_00179BB0* self, void* arg);
+#endif /* merge_units */
+#define cGOBJ_Activate(a0, a1) (cGOBJ_Activate((void *)(a0), (a1))) /* merge_units */
+
+
+/* cGOBJ_Activate then light object (+0x60) virtual slot +0x2C. */
+extern "C" void cGameLight_Activate(cGameLight_00179BB0* self, void* arg)
+{
+    cGOBJ_Activate(self, arg);
+    self->light->Method2C();
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00179BB0(void) {}
+#undef cGOBJ_Activate /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00179BB0 */
+
+/* merge_units: begin func_00179BF0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Empty / constant virtual methods.
+ */
+
+
+void cGameLight_NextFrame(void) {
+}
+
+void cGameLight_Load(void) {
+}
+
+void cGameLight_Init(void) {
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00179BF0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00179BF0 */
+
+/* merge_units: begin func_00179C20 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct E4Del { int pad; virtual ~E4Del(); };
+struct E4Inner { int pad; E4Del d; };
+typedef struct {
+    void* vt;
+    char pad[0x5C];
+    E4Del* m60;
+} E4Light;
+#if 0 /* merge_units */
+extern char D_004DA1D0[];
+#endif /* merge_units */
+#define D_004DA1D0 ((char*)&D_004DA1D0) /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void cGOBJ_dtor(void* p, int flag);
+#endif /* merge_units */
+#define cGOBJ_dtor(a0, a1) (cGOBJ_dtor((a0), (a1))) /* merge_units */
+
+extern "C" E4Light* cGameLight_dtor(E4Light* p, short flag)
+{
+    if (p != 0) {
+        p->vt = D_004DA1D0;
+        if (p->m60) {
+            delete p->m60;
+            p->m60 = 0;
+        }
+        cGOBJ_dtor(p, 0);
+        if (flag > 0) {
+            operator_delete(p);
+        }
+    }
+    return p;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00179C20(void) {}
+#undef D_004DA1D0 /* merge_units */
+#undef cGOBJ_dtor /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00179C20 */
+
+/* merge_units: begin func_00179CC0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Light_e1;
+typedef void (*LightFn_e1)(Light_e1*);
+class LightV_e1 { public: int pad; virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void Disable(); };
+struct Light_e1 { int pad; LightFn_e1* vt; int id; };
+#if 0 /* merge_units */
+extern LightFn_e1 D_004DA070[];
+#endif /* merge_units */
+#define D_004DA070 ((LightFn_e1*)&D_004DA070) /* merge_units */
+
+#if 0 /* merge_units */
+extern LightFn_e1 D_004D9240[];
+#endif /* merge_units */
+#define D_004D9240 ((LightFn_e1*)&D_004D9240) /* merge_units */
+
+#if 0 /* merge_units */
+extern LightFn_e1 D_004D9280[];
+#endif /* merge_units */
+#define D_004D9280 ((LightFn_e1*)&D_004D9280) /* merge_units */
+
+#if 0 /* merge_units */
+extern char g_LevelLightsDirty;
+#endif /* merge_units */
+#define g_LevelLightsDirty (*(char*)&g_LevelLightsDirty) /* merge_units */
+
+extern "C" void cLightMan_RemoveLight(void*, Light_e1*);
+extern "C" Light_e1* cParallelLight_dtor(Light_e1* self, short reg)
+{
+    if (self != 0) {
+        self->vt = D_004DA070;
+        if (self != 0) {
+            self->vt = D_004D9240;
+            self->id = -1;
+            ((LightV_e1*)self)->Disable();
+            g_LevelLightsDirty = 1;
+            if (self != 0) {
+                self->vt = D_004D9280;
+            }
+        }
+        if (reg > 0) {
+            cLightMan_RemoveLight(g_LightMgr, self);
+        }
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00179CC0(void) {}
+#undef D_004DA070 /* merge_units */
+#undef D_004D9240 /* merge_units */
+#undef D_004D9280 /* merge_units */
+#undef g_LevelLightsDirty /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00179CC0 */
+
+/* merge_units: begin func_00179D70 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#if 0 /* merge_units */
+extern "C" char D_004DA0B0[];
+#endif /* merge_units */
+#define D_004DA0B0 ((char*)&D_004DA0B0) /* merge_units */
+
+
+typedef struct { void* vt; char pad[0x5C]; VDel* x60; } S_00179D70;
+extern "C" S_00179D70* cGameDirectionalLight_dtor(S_00179D70* self, short flag)
+{
+    if (self) {
+        self->vt = D_004DA0B0;
+        if (self) {
+            self->vt = D_004DA1D0;
+            if (self->x60) {
+                delete self->x60;
+                self->x60 = 0;
+            }
+            cGOBJ_dtor(self, 0);
+        }
+        if (flag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00179D70(void) {}
+#undef D_004DA0B0 /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00179D70 */

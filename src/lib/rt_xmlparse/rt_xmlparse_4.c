@@ -1,141 +1,80 @@
 /*
- * lib/rt_xmlparse: 2 files, 00312A90-00312E28
+ * lib/rt_xmlparse: 2 files, 00310D40-00310F08
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00312A90 */
+/* merge_units: begin func_00310D40 */
+extern int printf(const char *, ...);
+extern int rt_memory_allocate_init_zero(void **pp, unsigned long size);
+extern int func_002FB2D8(void **pp, unsigned long size);
+#if 0 /* merge_units */
+extern void rt_memory_free(void *pp);
+#endif /* merge_units */
+int rt_memory_free(void* pp); /* merge_units */
+#define rt_memory_free(a0) ((void)rt_memory_free((a0))) /* merge_units */
+
+typedef struct { char pad[0x8000]; unsigned int size; char pad2[0x8410 - 0x8004]; int x8410; } Ctx310D40;
+int RtXml_CreateParser(Ctx310D40 **out, int flags, unsigned int size)
+{
+    Ctx310D40 *c = 0;
+    void *h = 0;
+    int r;
+    if (out == 0) {
+        printf(">>>RT_XML_ASSERT in file %s on line %d due to %s\n", "/usr/local/rel-1.50/rt_xmlparse/src/rt_xmlparse.c", 0xF4, "NULL != p_parser");
+        return 3;
+    }
+    *out = 0;
+    if (flags) {
+        printf(">>>RT_XML_ASSERT in file %s on line %d due to %s\n", "/usr/local/rel-1.50/rt_xmlparse/src/rt_xmlparse.c", 0xF6, "RT_XML_ENCODING_ASCII == encoding_type");
+        return 6;
+    }
+    if (size == 0) {
+        printf(">>>RT_XML_ASSERT in file %s on line %d due to %s\n", "/usr/local/rel-1.50/rt_xmlparse/src/rt_xmlparse.c", 0xF7, "0 != memory_ceiling");
+        return 3;
+    }
+    r = rt_memory_allocate_init_zero((void **)&c, 0x8C2C);
+    if (c == 0) {
+        printf(">>>RT_XML_ASSERT in file %s on line %d due to %s\n", "/usr/local/rel-1.50/rt_xmlparse/src/rt_xmlparse.c", 0xFB, "NULL != p_iparser");
+        return 2;
+    }
+    if (r) {
+        printf(">>>RT_XML_ASSERT in file %s on line %d due to %s\n", "/usr/local/rel-1.50/rt_xmlparse/src/rt_xmlparse.c", 0xFC, "RT_MEMORY_OK == memErr");
+        return 2;
+    }
+    c->x8410 = 0x18;
+    c->size = size;
+    r = func_002FB2D8(&h, c->size);
+    if (c == 0 || r != 0) {
+        if ("Couldn't allocate memory ceiling!\n")
+            printf(">>>RT_XML_ASSERT in file %s on line %d due to %s\n", "/usr/local/rel-1.50/rt_xmlparse/src/rt_xmlparse.c", 0x104, "!\"Couldn't allocate memory ceiling!\\n\"");
+        rt_memory_free(&c);
+        return 2;
+    }
+    rt_memory_free(&h);
+    *out = c;
+    return 0;
+}
+#undef rt_memory_free /* merge_units */
+/* merge_units: end func_00310D40 */
+
+/* merge_units: begin func_00310F08 */
 extern char D_004B0DE0[];
 extern char D_004B0E18[];
-extern char D_004B0F38[];
-extern char D_004B1200[];
-extern char D_004B1220[];
-extern int printf(const char *, ...);
-typedef struct { int type; void *a; void *b; char name[0x100]; void **arr; unsigned int n; } Node312A90;
-typedef void (*StartCb312A90)(void *a, char *name, void *user);
-typedef void (*EndCb312A90)(void *a, void *user);
-typedef void (*TextCb312A90)(void *a, void *b, void *user);
-typedef struct {
-    char pad0[0x8008];
-    Node312A90 *doc;
-    char pad1[0x8C18 - 0x800C];
-    void *user;
-    char pad2[4];
-    StartCb312A90 start;
-    EndCb312A90 end;
-    TextCb312A90 text;
-} Ctx312A90;
-extern int RtXml_NodeStackPop(Ctx312A90 *c, Node312A90 **out);
-extern int RtXml_NodeStackPush(Ctx312A90 *c, void *item);
+#if 0 /* merge_units */
+extern void printf(const char *fmt, const char *file, int line, const char *msg);
+#endif /* merge_units */
 
-#define CHK(x, line) \
-    if ((rc = (x)) != 0) { \
-        printf(D_004B0DE0, D_004B0E18, line, D_004B0F38); \
-        return rc; \
-    }
-
-int func_00312A90(Ctx312A90 *c)
+extern int func_00312E28(void *p);
+extern int rt_memory_free(void *pp);
+int RtXml_DestroyParser(void *p)
 {
-    Node312A90 *node = 0;
-    Node312A90 *prev = 0;
-    Node312A90 *child;
-    unsigned int i, j;
-    int rc;
-
-    CHK(RtXml_NodeStackPop(c, &node), 1019);
-    while (node) {
-        CHK(RtXml_NodeStackPop(c, &node), 1023);
+    if (p == 0) {
+        printf(D_004B0DE0, D_004B0E18, 0x116, "NULL != parser");
+        return 3;
     }
-    if (!c->doc)
-        return 0;
-    if (c->start)
-        c->start(c->doc->a, c->doc->name, c->user);
-    CHK(RtXml_NodeStackPush(c, c->doc), 1035);
-    do {
-        CHK(RtXml_NodeStackPop(c, &node), 1039);
-        if (!node)
-            break;
-        j = 0;
-        for (i = 0; i < node->n; i++) {
-            if (prev == node->arr[i]) {
-                j = i + 1;
-                break;
-            }
-        }
-        if (j < node->n) {
-            CHK(RtXml_NodeStackPush(c, node), 1054);
-            if (((Node312A90 *)node->arr[j])->type == 1 && c->start)
-                c->start(((Node312A90 *)node->arr[j])->a, ((Node312A90 *)node->arr[j])->name, c->user);
-            else if (((Node312A90 *)node->arr[j])->type == 2 && c->text)
-                c->text(((Node312A90 *)node->arr[j])->a, ((Node312A90 *)node->arr[j])->b, c->user);
-            CHK(RtXml_NodeStackPush(c, node->arr[j]), 1070);
-        } else if (j == node->n) {
-            if (node->type == 1 && c->end)
-                c->end(node->a, c->user);
-            prev = node;
-        } else {
-            if (D_004B1200)
-                printf(D_004B0DE0, D_004B0E18, 1086, D_004B1220);
-            return 0;
-        }
-    } while (node);
+    if (func_00312E28(p) != 0) printf(D_004B0DE0, D_004B0E18, 0x11A, "RT_XMLPARSE_OK == err");
+    rt_memory_free(&p);
     return 0;
 }
-/* merge_units: end func_00312A90 */
-
-/* merge_units: begin func_00312E28 */
-typedef struct { char pad[0x10C]; void **arr; unsigned int n; } Node312E28;
-typedef struct { char pad0[0x8008]; Node312E28 *doc; } Ctx312E28;
-#if 0 /* merge_units */
-extern int RtXml_NodeStackPop(Ctx312E28 *c, Node312E28 **out);
-#endif /* merge_units */
-#define RtXml_NodeStackPop(a0, a1) (RtXml_NodeStackPop((Ctx312A90 *)(a0), (Node312A90 * *)(a1))) /* merge_units */
-
-#if 0 /* merge_units */
-extern int RtXml_NodeStackPush(Ctx312E28 *c, void *item);
-#endif /* merge_units */
-#define RtXml_NodeStackPush(a0, a1) (RtXml_NodeStackPush((Ctx312A90 *)(a0), (a1))) /* merge_units */
-
-extern int func_00313150(Ctx312E28 *c);
-int func_00312E28(Ctx312E28 *c)
-{
-    Node312E28 *node = 0;
-    Node312E28 *prev = 0;
-    unsigned int i, j;
-    int rc;
-
-    CHK(RtXml_NodeStackPop(c, &node), 1108);
-    while (node) {
-        CHK(RtXml_NodeStackPop(c, &node), 1112);
-    }
-    if (!c->doc)
-        return 0;
-    CHK(RtXml_NodeStackPush(c, c->doc), 1118);
-    do {
-        CHK(RtXml_NodeStackPop(c, &node), 1122);
-        if (!node)
-            break;
-        for (i = 0, j = 0; i < node->n; i++) {
-            if (prev == node->arr[i]) {
-                j = i + 1;
-                break;
-            }
-        }
-        if (j < node->n) {
-            CHK(RtXml_NodeStackPush(c, node), 1137);
-            CHK(RtXml_NodeStackPush(c, node->arr[j]), 1139);
-        } else if (j == node->n) {
-            if ((rc = func_00313150(c)) != 0)
-                printf(D_004B0DE0, D_004B0E18, 1144, D_004B0F38);
-            prev = node;
-        } else {
-            if (D_004B1200)
-                printf(D_004B0DE0, D_004B0E18, 1149, D_004B1220);
-            return 0;
-        }
-    } while (node);
-    return 0;
-}
-#undef RtXml_NodeStackPop /* merge_units */
-#undef RtXml_NodeStackPush /* merge_units */
-/* merge_units: end func_00312E28 */
+/* merge_units: end func_00310F08 */

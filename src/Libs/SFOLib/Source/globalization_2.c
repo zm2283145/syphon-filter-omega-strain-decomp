@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/globalization: 5 files, 003FD2C0-003FD6B0
+ * Libs/SFOLib/Source/globalization: 11 files, 003FD2C0-003FDA40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -15,7 +15,11 @@
 #include "types.h"
 #include "loose04_types.h"
 
+#if 0 /* merge_units */
 extern void nGlobalization_GetString_charP(void);
+#endif /* merge_units */
+int nGlobalization_GetString_charP(); /* merge_units */
+
 
 void func_003FD2C0(void) {
     nGlobalization_GetString_charP();
@@ -29,9 +33,23 @@ static inline void merge_flush_func_003FD2C0(void) {} /* merge_units */
 typedef struct { int w[4]; } SD2D0;
 extern unsigned char D_0055D450;
 extern void std_basic_string_char_char_traits_char_ctor_charP(SD2D0* s, const char* c);
+#if 0 /* merge_units */
 extern int func_003FD740(SD2D0* s);
+#endif /* merge_units */
+int func_003FD740(); /* merge_units */
+
+#if 0 /* merge_units */
 extern void String_Dtor(SD2D0* s, int del);
+#endif /* merge_units */
+void String_Dtor(void*, int); /* merge_units */
+#define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
 extern const char* std_basic_string_char_char_traits_char_c_str(SD2D0* s);
+#endif /* merge_units */
+void* std_basic_string_char_char_traits_char_c_str(void*); /* merge_units */
+#define std_basic_string_char_char_traits_char_c_str(a0) ((const char *)std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
+
 extern void Libc_Strcpy(char* d, const char* s);
 int func_003FD2D0(char* buf)
 {
@@ -49,6 +67,8 @@ int func_003FD2D0(char* buf)
     String_Dtor(&s, 0);
     return 1;
 }
+#undef String_Dtor /* merge_units */
+#undef std_basic_string_char_char_traits_char_c_str /* merge_units */
 static inline void merge_flush_func_003FD2D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FD2D0 */
@@ -112,10 +132,12 @@ extern int D_0055CA90;
 #define D_0055CA90 (*(int*)&D_0055CA90) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern unsigned int strlen(const char*);
 #endif /* merge_units */
 #define strlen(a0) ((unsigned int)strlen((a0))) /* merge_units */
+
 
 
 
@@ -176,3 +198,293 @@ unsigned char CharMap_Lookup(unsigned short c)
 static inline void merge_flush_func_003FD6B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FD6B0 */
+
+/* merge_units: begin func_003FD740 */
+#pragma push /* merge_units */
+/* func_003FD740: converts a UTF-8 string in place to the game's local character set (globalization). */
+
+typedef union String {
+    struct {
+        unsigned int cap;
+        int size;
+        char* data;
+    } l;
+    struct {
+        unsigned char isLong : 1;
+        unsigned char size : 7;
+        char data[11];
+    } s;
+} String;
+
+typedef struct CharMap {
+    char pad[0x5C0];
+    unsigned char* page[256];
+} CharMap;
+#if 0 /* merge_units */
+extern CharMap D_0055CA90;
+#endif /* merge_units */
+#define D_0055CA90 (*(CharMap*)&D_0055CA90) /* merge_units */
+
+extern void std_basic_string_char_char_traits_char_reserve(String* s, int n);
+#if 0 /* merge_units */
+extern const unsigned char* std_basic_string_char_char_traits_char_c_str(String* s);
+#endif /* merge_units */
+#define std_basic_string_char_char_traits_char_c_str(a0) ((const unsigned char *)std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
+
+extern void std_basic_string_char_char_traits_char_opAddAssign(String* s, char c);
+extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* d, String* s);
+#if 0 /* merge_units */
+extern void String_Dtor(String* s, int del);
+#endif /* merge_units */
+#define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
+
+
+/* Inlined UTF-8 decoder. Locals as below (q first-byte pointer, continuation loop re-indexes base + at,
+ * which MW strength-reduces from a fresh p + pos); the declaration order sets retail's colouring. */
+static inline void Utf8Decode(unsigned int* ch, int* len, const unsigned char* base, int at)
+{
+    int n;
+    const unsigned char* q;
+    unsigned int v;
+    int c;
+    int i;
+    *ch = 0;
+    q = base + at;
+    if (q == 0) {
+        *len = 0;
+        return;
+    }
+    c = *q;
+    if (c & 0x80) {
+        if (c >= 0xC0 && c < 0xFE) {
+            if (c >> 5 == 6)
+                n = 1;
+            else if (c >> 4 == 0xE)
+                n = 2;
+            else if (c >> 3 == 0x1E)
+                n = 3;
+            else if (c >> 2 == 0x3E)
+                n = 4;
+            else if (c >> 1 == 0x7E)
+                n = 5;
+            else {
+                *len = -1;
+                return;
+            }
+            v = ((1 << (6 - n)) - 1) & c;
+            for (i = 1; i <= n; i++) {
+                int b;
+                if (!(base + at)[i]) {
+                    *len = -i;
+                    return;
+                }
+                b = (base + at)[i] & 0xFF;
+                if (!(b & 0x80)) {
+                    *len = -i;
+                    return;
+                }
+                if (b & 0x40) {
+                    *len = -i;
+                    return;
+                }
+                v <<= 6;
+                v += b & 0x3F;
+            }
+            *ch = v;
+            *len = n + 1;
+            return;
+        }
+        *len = -1;
+        return;
+    }
+    *ch = c;
+    *len = 1;
+}
+
+int func_003FD740(String* str)
+{
+    unsigned int ch;
+    String out;
+    int pos;
+    const unsigned char* p;
+    int n;
+    int len;
+    if (!D_0055D450)
+        return 0;
+    if (str->l.cap & 1)
+        len = str->l.size;
+    else
+        len = (unsigned char)str->s.size;
+    if (len == 0)
+        return 1;
+    { String* o = (String*)((char*)&out + 0); o->l.cap = 0; o->l.size = 0; o->l.data = 0; }
+    std_basic_string_char_char_traits_char_reserve(&out, len);
+    pos = 0;
+    p = std_basic_string_char_char_traits_char_c_str(str);
+    while (pos <= len) {
+        Utf8Decode(&ch, &n, p, pos);
+        if (n <= 0) {
+            if (n == 0)
+                break;
+            pos -= n;
+        } else {
+            if (ch < 0x10000) {
+                unsigned short w = ch;
+                unsigned char* page = D_0055CA90.page[(w >> 8) & 0xFF];
+                unsigned char c = page ? page[w & 0xFF] : 0xFF;
+                if (c != 0xFF) {
+                    if (ch < 0x20)
+                        std_basic_string_char_char_traits_char_opAddAssign(&out, c);
+                    else
+                        std_basic_string_char_char_traits_char_opAddAssign(&out, (unsigned char)(c + 0x20));
+                }
+            }
+            pos += n;
+        }
+    }
+    std_basic_string_char_char_traits_char_assign_basicstringR(str, &out);
+    String_Dtor(&out, 0);
+    return 1;
+}
+#undef D_0055CA90 /* merge_units */
+#undef std_basic_string_char_char_traits_char_c_str /* merge_units */
+#undef String_Dtor /* merge_units */
+static inline void merge_flush_func_003FD740(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FD740 */
+
+/* merge_units: begin func_003FDA40 */
+#pragma push /* merge_units */
+typedef union { __int128 q; char c[16]; } NA40;
+extern void* memset(void* d, int c, unsigned int n);
+extern char* strncpy(char* d, const char* s, unsigned int n);
+#if 0 /* merge_units */
+extern unsigned int strlen(const char* s);
+#endif /* merge_units */
+#define strlen(a0) ((unsigned int)strlen((a0))) /* merge_units */
+
+extern char Libc_Tolower(char c);
+__int128 nGlobalization_MakeTag(const char* s)
+{
+    NA40 r;
+    char* p;
+    int n;
+    int i;
+    memset(r.c, 0, 16);
+    strncpy(r.c, s, 16);
+    p = r.c;
+    n = strlen(p);
+    for (i = 0; i < n; i++, p++)
+        *p = Libc_Tolower(*p);
+    return r.q;
+}
+#undef strlen /* merge_units */
+static inline void merge_flush_func_003FDA40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FDA40 */
+
+/* merge_units: begin globalization_3FDAE0 */
+#pragma push /* merge_units */
+typedef struct { int a; int b; char* items; } T3FDAE0;
+extern char D_004BE400[];
+extern int D_0055CA80;
+extern char* D_0055CA48;
+extern T3FDAE0* D_0055CA50;
+char* nGlobalization_GetStringTag(int i)
+{
+    if (i < 0) return D_004BE400;
+    if (i < D_0055CA80) return D_0055CA48 + i * 16;
+    return D_0055CA50->items + (i - D_0055CA80) * 16;
+}
+static inline void merge_flush_globalization_3FDAE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end globalization_3FDAE0 */
+
+/* merge_units: begin func_003FDB40 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * globalization.cc: localized text lookup.
+ */
+
+
+extern int GetIndexFromLabel(int key);
+extern int nGlobalization_GetString_int(int id);
+
+int nGlobalization_GetStringIndex(int key) {
+    return GetIndexFromLabel(key);
+}
+
+/* Resolve a key to a string id, then to its text. */
+int nGlobalization_GetString_charP(int key) {
+    return nGlobalization_GetString_int(GetIndexFromLabel(key));
+}
+static inline void merge_flush_func_003FDB40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FDB40 */
+
+/* merge_units: begin func_003FDB80 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+int cMemMan_Deallocate();
+
+extern int* D_0055CA78;
+int nGlobalization_GetString_int(int id)
+{
+    return id >= 0 ? D_0055CA78[id] : 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003FDB80(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_003FDB80 */
+
+/* merge_units: begin func_003FDBB0 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+int Alloc_Lock(int);                                    
+int EnableIntc(int);                                  
+int std_vector_pod_int_resize(char *, int, int *);                
+int std_vector_deleter_1_dtor(int, int);                            
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+#if 0 /* merge_units */
+extern int D_0055CA50;
+#endif /* merge_units */
+#define D_0055CA50 (*(int*)&D_0055CA50) /* merge_units */
+
+
+extern char D_0055CA70;
+extern int D_0055D460;
+extern int D_0055D468;
+
+void nGlobalization_UnloadLevelStrings(void) {
+    int sp2C;
+    int temp_s0;
+
+    temp_s0 = D_0055CA50;
+    if (temp_s0 != 0) {
+        if (g_ProfileLockEnabled != 0) {
+            Alloc_Lock(9);
+        }
+        g_ProfileLockDepth += 1;
+        if ((temp_s0 != 0) && (temp_s0 != 0) && (temp_s0 != 0)) {
+            std_vector_deleter_1_dtor(temp_s0, 0);
+        }
+        cMemMan_Deallocate(0, temp_s0, "globalization.cc", 0x9B);
+        if (g_ProfileLockEnabled != 0) {
+            EnableIntc(9);
+        }
+        D_0055CA50 = 0;
+        g_ProfileLockDepth -= 1;
+    }
+    sp2C = 0;
+    std_vector_pod_int_resize(&D_0055CA70, D_0055CA80, &sp2C);
+    D_0055D460 = D_0055D468;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003FDBB0(void) {}
+#undef D_0055CA50 /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FDBB0 */

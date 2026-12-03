@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/gobj: 17 files, 003CC8E0-003CCF30
+ * Libs/SFOLib/Source/gobj: 18 files, 003CC8E0-003CD5C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -87,17 +87,20 @@ extern void cMessage_ctor_cMessageNameR(ValueMsg* msg, void* type);
 void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(ValueMsg* msg, void* target, int flags);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cMessage_dtor(ValueMsg* msg, int flags);
 #endif /* merge_units */
 void cMessage_dtor(void*, int); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
+
 
 
 /* Sets the value; in networked mode (unless silent) broadcasts it as message kind 4. */
@@ -190,16 +193,19 @@ void cMessage_ctor_cMessageNameR(Msg_3CCB00* m, void* type);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(Msg_3CCB00* m, void* target, int f);
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cMessage_dtor(Msg_3CCB00* m, int f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
+
 
 
 }
@@ -327,6 +333,7 @@ extern "C" {
 #if 0 /* merge_units */
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 #endif /* merge_units */
+
 extern char D_004BD228[]; }
 class C3CCF30 { public: virtual void Destroy(int flags); };
 struct O3CCF30 { char pad[0x58]; C3CCF30* m; };
@@ -563,3 +570,35 @@ extern "C" MtxQ4 cGOBJ_GetMatrix(OwnerQ4* o)
 static inline void merge_flush_func_003CD520(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003CD520 */
+
+/* merge_units: begin func_003CD5C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vslot_classes.h"
+
+typedef struct Node_3CD5C0 { void* vt; unsigned char pad[0xC]; unsigned char data[0x40]; unsigned char dirty; } Node_3CD5C0;
+typedef struct { unsigned char pad0[0x50]; Node_3CD5C0* node; } Obj_3CD5C0;
+#if 0 /* merge_units */
+extern "C" unsigned char g_IdentityMatrix[];
+#endif /* merge_units */
+#define g_IdentityMatrix ((unsigned char*)&g_IdentityMatrix) /* merge_units */
+
+extern "C" void cGOBJ_CreateMovementInfo_cMatrixR(Obj_3CD5C0* o, void* data);
+
+extern "C" void cGOBJ_CreateMovementInfo_void(Obj_3CD5C0* o)
+{
+    Node_3CD5C0* n = o->node;
+    void* d;
+    if (n) {
+        if (n->dirty)
+            ((VSlots67*)n)->slot20();
+        d = n->data;
+    } else {
+        d = g_IdentityMatrix;
+    }
+    cGOBJ_CreateMovementInfo_cMatrixR(o, d);
+}
+#undef g_IdentityMatrix /* merge_units */
+static inline void merge_flush_func_003CD5C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003CD5C0 */

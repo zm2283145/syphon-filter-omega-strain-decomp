@@ -1,5 +1,5 @@
 /*
- * main/envSettings: 5 files, 001780A0-001781A0
+ * main/envSettings: 7 files, 001780A0-00178420
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -156,7 +156,13 @@ struct Light_ { char pad[0x18]; float invLen2; char pad1C[4]; V4E dir; };
 extern "C" {
 extern char g_LightMgr[];
 extern float D_00554ED4;
+#if 0 /* merge_units */
 EV3* tRGB_opAssign(EV3* dst, EV3* src);
+#endif /* merge_units */
+struct EnvVec3; /* merge_units */
+EnvVec3* tRGB_opAssign(EnvVec3* dst, EnvVec3* src); /* merge_units */
+#define tRGB_opAssign(a0, a1) ((EV3 *)tRGB_opAssign((EnvVec3 *)(a0), (EnvVec3 *)(a1))) /* merge_units */
+
 Light_* cLightMan_GetLightSource(void* mgr, int type, int id);
 void cEnvMan_SetCurrent(EnvCtl* c, Env* e);
 }
@@ -215,5 +221,41 @@ void cEnvMan_SetCurrent(EnvCtl* c, Env* e)
         if (!(f < 0.0f)) D_00554ED4 = f;
     }
 }
+#undef tRGB_opAssign /* merge_units */
+static inline void merge_flush_func_001781A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001781A0 */
+
+/* merge_units: begin func_00178420 */
+#pragma push /* merge_units */
+#include "envSettings_types.h"
+
+EnvVec3* tRGB_opAssign(EnvVec3* dst, EnvVec3* src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+    return dst;
+}
+static inline void merge_flush_func_00178420(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00178420 */
+
+/* merge_units: begin func_00178440 */
+#pragma push /* merge_units */
+typedef struct { int a[4]; unsigned char active; float t; float dur; float frac; } S178;
+void cEnvMan_NextFrame(S178* s, float dt) {
+    if (s->active) {
+        s->t += dt;
+        if (s->t < s->dur) {
+            s->frac = s->t / s->dur;
+        } else {
+            s->t = 0.0f;
+            s->dur = 0.0f;
+            s->frac = 1.0f;
+            s->active = 0;
+        }
+    }
+}
+static inline void merge_flush_func_00178440(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00178440 */

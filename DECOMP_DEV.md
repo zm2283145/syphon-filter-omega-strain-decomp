@@ -1,5 +1,9 @@
 # Getting listed on decomp.dev
 
+For current ByteMatch overlay code/data categories and report generation, see
+[Overlay progress](docs/overlay_progress.md). The notes below describe the
+original decomp.dev integration; the workflow artifact remains compatible.
+
 [decomp.dev](https://decomp.dev) shows progress for decompilation projects. It
 reads **objdiff progress reports** (`report.json`, produced by
 `objdiff-cli report generate`) that a project's GitHub Actions workflow uploads

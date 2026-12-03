@@ -14,6 +14,9 @@ See [PROGRESS.md](PROGRESS.md) for the current match percentage, evidence and
 open decisions, and [DECOMP_DEV.md](DECOMP_DEV.md) for listing on decomp.dev.
 To continue the work, start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
+ByteMatch report categories cover [overlays](docs/overlay_progress.md), plus
+separate [IOP, script/mission and VU components](docs/component_progress.md).
+
 ## Original names and source layout
 
 Function names and the source layout come from the game itself. Two prototype

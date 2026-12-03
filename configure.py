@@ -24,6 +24,7 @@ from pathlib import Path
 import yaml
 
 from tools.gcc_profiles import GCC296_LABELS8_FLAGS, GCC296_MD5_FLAGS, GCC296_SHA_FLAGS, GCC296_V0_FIXED
+from tools.overlay_progress import categories as overlay_categories, load_manifest as load_overlays
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "config"
@@ -544,7 +545,7 @@ def main():
         f"  command = $python tools/check_sha256.py $in {EXPECTED_SHA256} $out",
         "  description = CHECK $in",
         "rule report",
-        f"  command = {cmd_path(objdiff)} report generate -p . -o $out",
+        f"  command = {cmd_path(objdiff)} report generate -p . -o build/report.main.json && $python tools/overlay_progress.py build/report.main.json $out",
         "  description = REPORT $out",
         "  pool = console",
         "",
@@ -592,7 +593,8 @@ def main():
         "build build/SCUS_972.64: elf build/SCUS_972.64.rom | config/elf_layout.json tools/elf_rebuild.py",
         "build build/SCUS_972.64.ok: check build/SCUS_972.64",
         f"build targets: phony {targets}",
-        "build build/report.json: report | build/SCUS_972.64.ok targets objdiff.json",
+        "build build/report.json: report | build/SCUS_972.64.ok targets objdiff.json tools/overlay_progress.py config/overlays.json "
+        + " ".join(ninja_path(Path("orig/overlays") / item["file"]) for item in load_overlays(CONFIG / "overlays.json")),
         "build report: phony build/report.json",
         "default build/SCUS_972.64.ok targets",
         "",
@@ -620,7 +622,7 @@ def main():
         "build_target": False,
         "build_base": True,
         "watch_patterns": ["*.c", "*.h", "*.s", "*.yaml", "*.txt"],
-        "progress_categories": CATEGORIES,
+        "progress_categories": CATEGORIES + overlay_categories(load_overlays(CONFIG / "overlays.json")),
         "units": units,
     }
     (ROOT / "objdiff.json").write_text(json.dumps(objdiff_cfg, indent=2) + "\n")

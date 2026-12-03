@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "overlays": [
+    {
+      "id": "dnas",
+      "name": "DNAS (OVL_DNAS.BIN)",
+      "file": "OVL_DNAS.BIN",
+      "sha256": "71fdafe3dd155b9d68984eb9914ad112fc0037502d1029166c2ef8967c8fcdc2",
+      "file_size": 658432,
+      "overlay_id": 3,
+      "load_address": 31883264,
+      "text_size": 461632,
+      "data_size": 196736,
+      "bss_size": 529152
+    }
+  ]
+}

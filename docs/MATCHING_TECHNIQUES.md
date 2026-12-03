@@ -181,15 +181,17 @@ completed, including when differences remain; it never certifies a match.
   compiled before it. Symptom: a1 avoided around a helper call although nothing in the unit uses a
   two-GPR helper earlier.
 - `config/same_invocation.json` maps such a unit to the earlier unit(s) to compile before it, in one
-  invocation: `{"SFOGame/Source/machine/func_00167C40": ["SFOGame/Source/npc_44"]}`. The unit is
+  invocation: `{"SFOGame/Source/machine/func_00167C40": ["SFOGame/Source/Node_4"]}`. The unit is
   then built by `tools/compile_after.py` (`mwccps2 ... -o DIR/ earlier.c unit.c`; objects are named
   after the sources, only the unit's object is kept; the earlier units still build from their own
   rules). All must use the same compiler; the earlier sources and their includes are dependencies.
   Prefer an earlier unit of the same original batch (retail link order, `config/tu_ranges.txt`)
   whose source makes the implicit helper call. Check with
   `tools/check_match.py UNIT.c -c mw38 --after src/EARLIER.c`.
-- Example: cMachine::NextFrame (machine.cc) follows npc.cc/Node.cc/path.cc in retail; npc_44's
-  `(double)distance > 6.0` sets the state (Node.cc's compare is written as an explicit call).
+- Example: cMachine::NextFrame (machine.cc) follows npc.cc/Node.cc/path.cc in retail; path.cc calls no
+  two-GPR helper, so the state comes from Node.cc: Node_4's `(double)a >= 6.2` in cNode::cNode. The
+  build compiles it after Node_4, its original predecessor. Write such helper calls as the natural
+  expression, not as explicit calls, or they cannot set the state for the units after them.
 
 ## CodeWarrior: C++
 

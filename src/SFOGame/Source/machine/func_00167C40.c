@@ -7,11 +7,11 @@
  * Built in the same compiler invocation as earlier units (config/same_invocation.json; docs/MATCHING_TECHNIQUES.md,
  * "Compiler state between source files"): mwccps2 keeps the argument-register masks of its runtime-helper calls in
  * process statics that are never cleared, and the original build compiled many sources per compiler run. Retail
- * compiled machine.cc after npc.cc/Node.cc, which call two-argument double compare helpers, so the implicit
- * (float)(unsigned long) conversion helper call at the first viewport reset is emitted with a1 marked as used and
- * the viewport index and rect pointer avoid a1 (retail: a2/a3). The build compiles this file after npc_44.c, the
- * nearest earlier unit whose source makes such an implicit call ((double)distance > 6.0). Compiled alone it differs
- * in 9 words at 0xA40-0xA84.
+ * compiled machine.cc after npc.cc, Node.cc and path.cc; Node.cc, the last of them to call a two-argument double
+ * helper, compares (double)angle >= 6.2 in cNode::cNode, so the implicit (float)(unsigned long) conversion helper
+ * call at the first viewport reset is emitted with a1 marked as used and the viewport index and rect pointer avoid
+ * a1 (retail: a2/a3). The build compiles this file after Node_4.c, the part of Node.cc with that compare (path.cc
+ * calls no such helper). Compiled alone it differs in 9 words at 0xA40-0xA84.
  *
  * Remaining matching devices (each also commented where it is used):
  * - QuitBoxA holds the quit-message callee in the function-pointer local `pf`, declared before `fe`; this orders

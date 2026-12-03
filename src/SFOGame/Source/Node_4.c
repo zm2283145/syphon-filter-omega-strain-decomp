@@ -153,8 +153,6 @@ void* nGobjManager_LookupGOBJ_int_int(int region, int id);
 void cMatrix_SetAxes(MtxN* m, VP* a, VP* b, VP* c);
 void cMatrix_SetTranslation(MtxN* m, VP* t);
 float Math_Acos(float x);
-double SoftFloat_FloatToDouble(float f);
-int _dpfge(double a, double b);
 NodeN* cNode_ctor_cPopulationR_int(NodeN* self, ReaderN* r, int arg);
 }
 static inline int ReadI(ReaderN* r) { int v = *(int*)r->cur; r->cur += 4; return v; }
@@ -264,7 +262,7 @@ static inline void ReadRels2(ReaderN* r, Vec8* v, const Elem8& e, int n)
                     a = 3.1415927f + (3.1415927f - a);
             }
         }
-        if (_dpfge(SoftFloat_FloatToDouble(a), 6.2))
+        if ((double)a >= 6.2)
             a = 0.0f;
         CopyVP(&self->pos, &t);
         *(float*)&self->pos.w = a;

@@ -2500,7 +2500,7 @@ segments:
       - [0x236170, c, SFOGame/Source/AgentData_31]
       - [0x2361E0, c, SFOGame/Source/AgentData_32]
       - [0x2365A0, c, SFOGame/Source/AgentData_33]
-      - [0x236700, asm]
+      - [0x236700, c, SFOGame/Source/AgentData/func_00336700]
       - [0x236A30, c, SFOGame/Source/AgentData_18]
       - [0x236C50, c, SFOGame/Source/AgentData_36]
       - [0x237030, c, SFOGame/Source/AgentData_37]

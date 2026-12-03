@@ -64,3 +64,20 @@ cMachine_NextFrame = 0x00167C40; /* the C++ unit defines NextFrame__8cMachineFv;
 __ct__19cCollisionProbe_RayFRC7cVectorRC7cVector = 0x001E5550;
 __as__19cCollisionProbe_RayFRC19cCollisionProbe_Ray = 0x001E54D0;
 __dt__19cCollisionProbe_RayFv = 0x001E5480;
+/* Native C++ names referenced by SFOGame/Source/AgentData/func_00336700.c (cAgentData::cAgentData()); each is the
+   retail routine already named in symbol_addrs.txt (std_vector_tMissionStats_ctor, cArray_tAchievement_ctor,
+   cArray_tAchievement_dtor, std_vector_eAchievementState_ctor, std_vector_charPtr_ctor_void_2, std_vector_charPtr_reserve,
+   cArray_eRequirementState_ctor, cArray_eRequirementState_ResizeActual, cAgentData_tAchievement_Reset,
+   cArray_eRequirementState_dtor). The unit's own copies of these helper members are weak and go to .dtors_drop. */
+__ct__10cAgentDataFv = 0x00336700;
+"__ct__Q23std81vector<Q210cAgentData13tMissionStats,41cAllocator<Q210cAgentData13tMissionStats>>Fv" = 0x00336E60;
+"__ct__36cArray<Q210cAgentData12tAchievement>Fv" = 0x00336E10;
+"__dt__36cArray<Q210cAgentData12tAchievement>Fv" = 0x003365A0;
+"__ct__Q23std89vector<Q210cAgentData17eAchievementState,45cAllocator<Q210cAgentData17eAchievementState>>Fv" = 0x00336DF0;
+"__ct__Q23std29vector<PCc,15cAllocator<PCc>>Fv" = 0x002888C0;
+"reserve__Q23std29vector<PCc,15cAllocator<PCc>>FUi" = 0x00336DE0;
+"__ct__41cArray<Q210cAgentData17eRequirementState>Fv" = 0x00336D90;
+"ResizeActual__41cArray<Q210cAgentData17eRequirementState>FiRCQ210cAgentData17eRequirementState" = 0x00336D80;
+Reset__Q210cAgentData12tAchievementFv = 0x00336D40;
+"__dt__41cArray<Q210cAgentData17eRequirementState>Fv" = 0x00336BF0;
+cAgentData_ctor = 0x00336700; /* the C++ unit defines __ct__10cAgentDataFv; asm callers use the config name */

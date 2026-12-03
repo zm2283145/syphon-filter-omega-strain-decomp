@@ -3187,7 +3187,7 @@ segments:
       - [0x304060, c, Libs/SFOLib/Source/manUtils_5]
       - [0x305660, asm]
       - [0x305940, c, Libs/SFOLib/Source/manUtils_7]
-      - [0x305A60, asm, Libs/SFOLib/Source/manUtils/func_00405A60]
+      - [0x305A60, c, Libs/SFOLib/Source/manUtils/func_00405A60]
       - [0x305E10, c, Libs/SFOLib/Source/manUtils_6]
       - [0x306750, c, Libs/SFOLib/Source/manUtils_9]
       - [0x306DC0, c, Libs/SFOLib/Source/manUtils_10]

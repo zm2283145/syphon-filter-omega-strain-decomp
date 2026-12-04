@@ -111,7 +111,7 @@ void cPathNavigatorTransfer_Put(void* dst, Sub_89D0* s);
 void* cPath_ctor(void* p, int arg);
 void cPathTransfer_Put(void* dst, void* obj);
 }
-extern "C" void func_001489D0(char* self, Src_89D0* obj)
+extern "C" void cNetworkTransferNpc_Put(char* self, Src_89D0* obj)
 {
     char* d = (char*)obj;
     Sub_89D0* s;
@@ -190,7 +190,7 @@ void cAiTargetTransfer_Get(void* a, int id, void* b, void* c);
 void cPathNavigatorTransfer_Get(void* dst, Sub_8B50* s);
 void cPathTransfer_Get(void* dst, void* obj);
 }
-extern "C" void func_00148B50(char* self, Src_8B50* obj)
+extern "C" void cNetworkTransferNpc_Get(char* self, Src_8B50* obj)
 {
     char* d = (char*)obj;
     Sub_8B50* s;

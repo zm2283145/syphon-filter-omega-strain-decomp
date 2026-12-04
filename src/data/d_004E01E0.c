@@ -9,10 +9,10 @@ extern void cCharActionMsg_TargetInfo_dtor();
 extern void cInterfaceElement_NumFrames();
 extern void cInterfaceElement_dtor();
 extern void cMessage_getSOBJClassId();
-extern void func_00184EB0();
+extern void cCharActionMsg_Int_dtor();
 
 void *D_004E01E0[8] = {
-    0, 0, &func_00184EB0, &cCharActionMsg_Int_Clone,
+    0, 0, &cCharActionMsg_Int_dtor, &cCharActionMsg_Int_Clone,
     &cCharActionMsg_Int_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 

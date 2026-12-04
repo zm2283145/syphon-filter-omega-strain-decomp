@@ -274,8 +274,8 @@ struct NpcTriple; /* merge_units */
 NpcTriple* cTargetAwareness_ctor(NpcTriple* self); /* merge_units */
 #define cTargetAwareness_ctor(a0) ((void)cTargetAwareness_ctor((NpcTriple *)(a0))) /* merge_units */
 
-void func_00148B50(void*, Npc_A440*);
-void func_00148CD0(Npc_A440*, void*);
+void cNetworkTransferNpc_Get(void*, Npc_A440*);
+void cNPC_Restore_cNetworkTransferNpcR(Npc_A440*, void*);
 void cMessage_ctor_cMessageNameR(Msg_A440*, void*);
 void QueueMessage_cMessageR_cSystemP_int(Msg_A440*, NpcObj_A440*, int);
 #if 0 /* merge_units */
@@ -420,7 +420,7 @@ extern "C" void cNPC_CriticalNextFrame(Npc_A440* self, float dt)
                                 cTargetAwareness_ctor(p);
                                 p += 0x40;
                             } while (p != q + 0x2E0);
-                            func_00148B50(&big, self);
+                            cNetworkTransferNpc_Get(&big, self);
                             o = self->obj;
                             cMessage_ctor_cMessageNameR(&msg, D_00582730);
                             msg.vtable = D_004D9300;
@@ -430,7 +430,7 @@ extern "C" void cNPC_CriticalNextFrame(Npc_A440* self, float dt)
                             cMessage_dtor(&msg, 0);
                             n = o->npc58;
                             n->obj->b14 = 1;
-                            func_00148CD0(n, &big);
+                            cNPC_Restore_cNetworkTransferNpcR(n, &big);
                             n->b169 = 1;
                             printf(D_0049B6D0, id);
                         } else {

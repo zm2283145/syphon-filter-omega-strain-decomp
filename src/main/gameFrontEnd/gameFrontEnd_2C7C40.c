@@ -17,7 +17,7 @@ extern long long cTimer_GetMillisecondTime(void);
 extern int D_0048C368;
 extern int D_0051EF98;
 extern char* Loc_GetCurrentLanguageName_Thunk(void);
-extern void func_002C8840(char* s);
+extern void cGameFrontEnd_DisplayAndFlushImage(char* s);
 void func_002C7C40(int a, int b)
 {
     char buf[0x100];
@@ -27,7 +27,7 @@ void func_002C7C40(int a, int b)
     D_0051EF98 = t;
     fmt = "gamedata\\frontend\\lang\\%s\\%s.tdx";
     sprintf(buf, fmt, Loc_GetCurrentLanguageName_Thunk(), a);
-    func_002C8840(buf);
+    cGameFrontEnd_DisplayAndFlushImage(buf);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002C7C40(void) {}

@@ -30,17 +30,17 @@ struct cNPCCtl {
     unsigned char live; /* +0x5C */
 };
 
-extern "C" void func_001489D0(void* arg, cNPCCtl* self);
+extern "C" void cNetworkTransferNpc_Put(void* arg, cNPCCtl* self);
 
 static inline bool IsLive(GObj* o)
 {
     return o->active && o->enabled && !o->paused;
 }
 
-/* Runs func_001489D0, then virtual +0x48 with the +0x5C flag set to whether the owner is live. */
-extern "C" void func_00148CD0(cNPCCtl* self, void* arg)
+/* Runs cNetworkTransferNpc_Put, then virtual +0x48 with the +0x5C flag set to whether the owner is live. */
+extern "C" void cNPC_Restore_cNetworkTransferNpcR(cNPCCtl* self, void* arg)
 {
-    func_001489D0(arg, self);
+    cNetworkTransferNpc_Put(arg, self);
     self->live = IsLive(self->owner);
     self->Method48();
     self->live = 0;

@@ -27,13 +27,13 @@ void* cGameSystem_GetAgentData(void* list, int idx);
 char* cAgentData_GetUserName(void* ag);
 char* AgentData_GetRankText(void* ag);
 void GuiTextWidget_SetText(W3476B0* w, char* text, int flags);
-void func_003476B0(S3476B0* o);
+void GuiNetMessages_StartLobbyScreen(S3476B0* o);
 }
 static inline W3476B0* cast3476B0(W3476B0* w)
 {
     return (w && w->IsA(D_004A7520)) ? w : 0;
 }
-void func_003476B0(S3476B0* o)
+void GuiNetMessages_StartLobbyScreen(S3476B0* o)
 {
     W3476B0* w;
     if (o->a80) return;

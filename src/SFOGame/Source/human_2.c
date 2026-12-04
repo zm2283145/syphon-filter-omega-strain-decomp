@@ -15,7 +15,7 @@
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(func_00184EB0, D_004E01E0, D_004E0840, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_Int_dtor, D_004E01E0, D_004E0840, cMessage_dtor)
 static inline void merge_flush_func_00184EB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00184EB0 */

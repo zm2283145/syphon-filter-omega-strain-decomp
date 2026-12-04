@@ -176,7 +176,7 @@ extern char* nGobjManager_LookupGOBJ_cObjectIdR(unsigned short* id);
 #define nGobjManager_LookupGOBJ_cObjectIdR(a0) ((char *)nGobjManager_LookupGOBJ_cObjectIdR((int *)(a0))) /* merge_units */
 
 extern void cHuman_CreateGobjController(A2D29C0* a, int n, B2D29C0* b, int c);
-extern void func_00148CD0(M2D29C0* m, void* p);
+extern void cNPC_Restore_cNetworkTransferNpcR(M2D29C0* m, void* p);
 void func_002D29C0(S2D29C0* s, X2D29C0* x)
 {
     A2D29C0* a;
@@ -195,7 +195,7 @@ void func_002D29C0(S2D29C0* s, X2D29C0* x)
     {
         M2D29C0* m = a->x58;
         m->x30->b14 = 1;
-        func_00148CD0(m, p);
+        cNPC_Restore_cNetworkTransferNpcR(m, p);
     }
 }
 #undef nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */

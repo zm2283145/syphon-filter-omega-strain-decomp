@@ -1099,7 +1099,7 @@ void cMessage_ctor_cMessageNameR(void* p, char* name);
 void cNetworkTransferNpc_ctor_void(void* p);
 int cSystem_GetObjectID_void(void* p);
 int cObjectId_GetEncodedValue(int v);
-void func_00148B50(void* p, void* npc);
+void cNetworkTransferNpc_Get(void* p, void* npc);
 void func_00158490(void* p, int v);
 }
 class Snd_8350 { public: VPAD16(a) VPAD4(b) virtual void Stop(); };
@@ -1127,7 +1127,7 @@ extern "C" Ev_8350* cNPC_GetCopyMsg(NPC_8350* self)
         }
         if (p) {
             Ev_Init(p, self->ctl);
-            func_00148B50((char*)p + 0x30, self);
+            cNetworkTransferNpc_Get((char*)p + 0x30, self);
             func_00158490(p, 0x40);
         }
         return p;

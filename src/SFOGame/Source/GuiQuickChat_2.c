@@ -79,7 +79,7 @@ extern char* nGlobalization_GetStringTag(int id);
 extern void Libc_Strcpy(char* d, const char* s);
 extern void cInfoBar_AddMessage(void* list, char* text, void* a, int b, int c);
 #pragma opt_propagation off
-void func_002B1190(int a, int b, int id)
+void GuiQuickChat_HandleMessage(int a, int b, int id)
 {
     char name[0x20];
     char key[0x20];

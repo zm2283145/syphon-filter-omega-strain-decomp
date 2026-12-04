@@ -160,7 +160,7 @@ typedef struct FlagByteObj {
 } FlagByteObj;
 
 /* Clears the flag byte at +0x80 if it is set. */
-void func_00347690(FlagByteObj* obj) {
+void GuiNetMessages_ExitLobbyScreen(FlagByteObj* obj) {
     if (obj->flag) {
         obj->flag = 0;
     }

@@ -20,8 +20,8 @@ extern "C" void GuiNetMessages_GetClassName();
 extern "C" void GuiNetMessages_IsClass();
 extern "C" void GuiNetMessages_onMessage();
 extern "C" void GuiNetMessages_onInput();
-extern "C" void func_00347690();
-extern "C" void func_003476B0();
+extern "C" void GuiNetMessages_ExitLobbyScreen();
+extern "C" void GuiNetMessages_StartLobbyScreen();
 extern "C" void GuiNetMessages_onWake();
 extern "C" void GuiNetMessages_Init();
 extern "C" void GuiWidget_FindPrevFocus();
@@ -49,7 +49,7 @@ extern "C" VtableObject* GuiNetMessages_dtor(VtableObject* self, short deleteFla
     }
     return self;
 }
-void * const D_004DEB10[28] = { (void*)0x0, (void*)0x0, (void*)GuiNetMessages_dtor, (void*)GuiNetMessages_Init, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiNetMessages_onWake, (void*)GuiScreen_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiNetMessages_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiLobbyScreen_onAdvanceTime, (void*)GuiNetMessages_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiNetMessages_GetClassName, (void*)GuiNetMessages_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiScreen_PollLobby, (void*)func_003476B0, (void*)func_00347690, (void*)0x0 };
+void * const D_004DEB10[28] = { (void*)0x0, (void*)0x0, (void*)GuiNetMessages_dtor, (void*)GuiNetMessages_Init, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiNetMessages_onWake, (void*)GuiScreen_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiNetMessages_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiLobbyScreen_onAdvanceTime, (void*)GuiNetMessages_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiNetMessages_GetClassName, (void*)GuiNetMessages_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiNetMessages_StartLobbyScreen, (void*)GuiNetMessages_ExitLobbyScreen, (void*)0x0 };
 static inline void merge_flush_func_00346CC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00346CC0 */

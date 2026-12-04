@@ -149,7 +149,7 @@ static inline void merge_flush_func_002C84B0(void) {}
 
 /* merge_units: begin func_002C8840 */
 #pragma push /* merge_units */
-/* func_002C8840: full-screen textured quad (3 passes). Same tricks as 0025EC20: struct global for D_00539210..D8, GCC-style __asm__ volatile quad copy / identity matrix, umax/vmax defaults assigned after the texture-size reads. */
+/* cGameFrontEnd_DisplayAndFlushImage: full-screen textured quad (3 passes). Same tricks as 0025EC20: struct global for D_00539210..D8, GCC-style __asm__ volatile quad copy / identity matrix, umax/vmax defaults assigned after the texture-size reads. */
 #pragma cplusplus on
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
@@ -249,7 +249,7 @@ static inline unsigned char Prim_002C8840(void) { if (g_DrawMode & 1) return 3; 
 static inline int Mode_002C8840(void) { if (g_DrawMode & 1) return 0x41; return 0x62; }
 
 
-extern "C" void func_002C8840(char* name)
+extern "C" void cGameFrontEnd_DisplayAndFlushImage(char* name)
 {
     Str_002C8840 str;
     int idx;

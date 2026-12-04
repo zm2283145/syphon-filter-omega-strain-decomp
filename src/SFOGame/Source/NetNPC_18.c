@@ -18,7 +18,7 @@ extern A2D5EE0* cNPC_Human(S2D5EE0* s, X2D5EE0* x);
 extern void cNPC_RemoveFromActiveList(D2D5EE0* d);
 extern char* nGobjManager_LookupGOBJ_cObjectIdR(unsigned short* id);
 extern void cHuman_CreateGobjController(A2D5EE0* a, int n, B2D5EE0* b, int c);
-extern void func_00148CD0(M2D5EE0* m, void* p);
+extern void cNPC_Restore_cNetworkTransferNpcR(M2D5EE0* m, void* p);
 void cNetNPC_ConvertToNpc(S2D5EE0* s, X2D5EE0* x)
 {
     A2D5EE0* a = cNPC_Human(s, x);
@@ -35,7 +35,7 @@ void cNetNPC_ConvertToNpc(S2D5EE0* s, X2D5EE0* x)
     {
         M2D5EE0* m = a->x58;
         m->x30->b14 = 1;
-        func_00148CD0(m, x);
+        cNPC_Restore_cNetworkTransferNpcR(m, x);
     }
 }
 static inline void merge_flush_func_002D5EE0(void) {} /* merge_units */

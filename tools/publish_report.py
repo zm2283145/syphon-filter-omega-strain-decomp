@@ -26,7 +26,8 @@ DST = ROOT / "progress" / "report.json"
 
 
 def publish_components():
-    for component in ("IOP", "Scripts", "VU"):
+    # IOP modules are not tracked (owner's decision of 2026-12-03).
+    for component in ("Scripts", "VU"):
         source = ROOT / "build" / "components" / component / "report.json"
         if not source.exists():
             continue

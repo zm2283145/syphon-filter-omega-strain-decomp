@@ -7,8 +7,8 @@ The retail disc's only overlay, `OVL_DNAS.BIN`, was tracked as an unmatched
 region baseline until the owner dropped it on 2026-12-03: DNAS is Sony's
 online-authentication middleware, not game code. `config/overlays.json` now
 has an empty `overlays` list, and the build no longer needs
-`orig/overlays/OVL_DNAS.BIN`. The IOP replacement images (including
-`IRX/DNAS280.IMG`) were dropped from the IOP component on the same day; see
+`orig/overlays/OVL_DNAS.BIN`. The IOP modules (including
+`IRX/DNAS280.IMG`) stopped being tracked on the same day; see
 [Component progress](component_progress.md).
 
 ## Mechanism (kept for possible later use)

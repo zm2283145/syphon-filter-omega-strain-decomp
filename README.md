@@ -17,9 +17,10 @@ The three functions that stay assembly by the owner's decision are listed in
 To continue the work, start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ByteMatch report categories cover the main executable, plus separate
-[IOP module, script/mission and VU components](docs/component_progress.md).
-No loadable overlay and no IOP replacement image is tracked; see
-[Overlay progress](docs/overlay_progress.md).
+[script/mission and VU components](docs/component_progress.md).
+No loadable overlay and no IOP module is tracked (owner's decisions of
+2026-12-03); see [Overlay progress](docs/overlay_progress.md) and
+[Component progress](docs/component_progress.md).
 
 ## Original names and source layout
 

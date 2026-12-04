@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generate unmatched IOP, script and VU component reports from an owned US disc.
+"""Generate unmatched script and VU component reports from an owned US disc.
+
+IOP modules are not tracked (owner's decision of 2026-12-03: the matching 2.8.0
+SDK is not available, so they cannot be worked on).
 
 Only objdiff v2 metadata is written. No game payloads or invented function
 boundaries are emitted. Separate reports keep embedded VU/script accounting
@@ -93,33 +96,6 @@ class Disc:
                 raise ValueError("unsafe HOG member name")
             yield from self.members(path + "/" + name, base + start + offsets[i],
                                     offsets[i + 1] - offsets[i], depth + 1)
-
-
-def elf_sections(blob):
-    if blob[:7] != b"\x7fELF\x01\x01\x01" or struct.unpack_from("<H", blob, 18)[0] != 8:
-        raise ValueError("expected ELF32 little-endian MIPS")
-    offset = struct.unpack_from("<I", blob, 32)[0]
-    stride, count, names_index = struct.unpack_from("<3H", blob, 46)
-    if stride != 40 or not 0 < names_index < count or offset + count * stride > len(blob):
-        raise ValueError("invalid ELF section table")
-    headers = [struct.unpack_from("<10I", blob, offset + i * stride) for i in range(count)]
-    ns = headers[names_index]
-    strings = blob[ns[4]:ns[4] + ns[5]]
-    if len(strings) != ns[5]:
-        raise ValueError("truncated ELF section names")
-    result = []
-    for name, typ, flags, address, fileoff, size, _, _, _, _ in headers:
-        if typ != 8 and fileoff + size > len(blob):
-            raise ValueError("ELF section outside file")
-        end = strings.find(b"\0", name)
-        if end < 0:
-            raise ValueError("invalid ELF section name")
-        if size and flags & 2:
-            result.append(dict(name=strings[name:end].decode("ascii"), offset=fileoff, size=size,
-                               address=address, kind="bss" if typ == 8 else "code" if flags & 4 else "data"))
-    if not any(s["kind"] == "code" for s in result):
-        raise ValueError("module has no allocated executable section")
-    return result
 
 
 class Reader:
@@ -259,7 +235,7 @@ def generate(iso, output):
     if digest != ISO_SHA:
         raise ValueError("ISO SHA-256 differs from the configured NTSC-U disc")
     disc = Disc(iso)
-    iop, scripts, vu = [], [], []
+    scripts, vu = [], []
     try:
         boot = next(x for x in disc.files if x[0] == "SCUS_972.64")
         elf = disc.read(boot[1], boot[2])
@@ -274,12 +250,9 @@ def generate(iso, output):
                     return elf[off + address - start:off + address - start + size]
             raise ValueError("VU range outside executable")
         for path, base, size in disc.files:
-            if path.upper().endswith(".IRX"):
-                blob = disc.read(base, size)
-                iop.append(dict(name=path, sha256=sha(blob), size=size, group="iop_" + path.replace("/", "_").replace(".", "_").lower(), group_name=path, sections=elf_sections(blob)))
-            # IOP replacement images (IRX/IOPRP280.IMG, IRX/DNAS280.IMG and the
-            # NETGUI copy) are not tracked: owner's decision of 2026-12-03, as
-            # the matching 2.8.0 SDK is not available.
+            # IOP modules (.IRX files and the .IMG replacement images) are not
+            # tracked: owner's decision of 2026-12-03, as the matching 2.8.0
+            # SDK is not available.
             for source, address, length in disc.members(path, base, size):
                 if source.upper().endswith(".SO"):
                     blob = disc.read(address, length)
@@ -296,14 +269,14 @@ def generate(iso, output):
     finally:
         disc.stream.close()
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
-    for name, entries in (("IOP", iop), ("Scripts", scripts), ("VU", vu)):
+    for name, entries in (("Scripts", scripts), ("VU", vu)):
         destination = output / name / "report.json"
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(json.dumps(make_report(name, entries), separators=(",", ":")) + "\n")
-    inventory = dict(iso_sha256=digest, executable_sha256=ELF_SHA, iop=iop, scripts=scripts, vu=vu,
-                     scope="Distinct on-disc module/script paths, recursively named HOG archives through depth8; exact shared files are separate installation instances. IOP replacement images (.IMG) are not tracked. Code/data are unmatched region baselines; ELF nonallocated metadata and BSS excluded. Scripts include variable initializer bytecode. VU MPG payloads are code; commands/constants are data. Separate component reports avoid overlap with main's embedded data. No function-count or source-completion claim.")
+    inventory = dict(iso_sha256=digest, executable_sha256=ELF_SHA, scripts=scripts, vu=vu,
+                     scope="Distinct on-disc script paths, recursively named HOG archives through depth8; exact shared files are separate installation instances. IOP modules (.IRX/.IMG) are not tracked. Code/data are unmatched region baselines. Scripts include variable initializer bytecode. VU MPG payloads are code; commands/constants are data. Separate component reports avoid overlap with main's embedded data. No function-count or source-completion claim.")
     (output / "inventory.json").write_text(json.dumps(inventory, indent=2) + "\n")
-    print(json.dumps({name:dict(files=len(entries), **make_report(name, entries)["measures"]) for name, entries in (("IOP", iop), ("Scripts", scripts), ("VU", vu))}, indent=2))
+    print(json.dumps({name:dict(files=len(entries), **make_report(name, entries)["measures"]) for name, entries in (("Scripts", scripts), ("VU", vu))}, indent=2))
 
 
 def main():

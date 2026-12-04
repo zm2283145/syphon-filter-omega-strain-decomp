@@ -32,7 +32,7 @@ jobs:
           python3 - <<'PY'
           import json
           from pathlib import Path
-          for component in ('IOP', 'Scripts', 'VU'):
+          for component in ('Scripts', 'VU'):
               report = json.loads((Path('progress/components') / component / 'report.json').read_text())
               assert report['version'] == 2
               ids = {c['id'] for c in report['categories']}
@@ -41,12 +41,6 @@ jobs:
                   assert int(report['measures'][field]) == sum(int(u['measures'].get(field, 0)) for u in report['units'])
               print(component, report['measures'])
           PY
-
-      - name: Upload IOP module report
-        uses: actions/upload-artifact@v4
-        with:
-          name: IOP_report
-          path: progress/components/IOP/report.json
 
       - name: Upload script and mission report
         uses: actions/upload-artifact@v4

@@ -45,11 +45,6 @@ class ComponentReportTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dp.script_sections(blob)
 
-    def test_elf_rejects_other_architectures_and_truncated_sections(self):
-        for blob in (bytes(64), b"\x7fELF\x01\x01\x01" + bytes(57)):
-            with self.assertRaises(ValueError):
-                dp.elf_sections(blob)
-
 
 if __name__ == "__main__":
     unittest.main()

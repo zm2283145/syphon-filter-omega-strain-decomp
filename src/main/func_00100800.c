@@ -1,5 +1,5 @@
 /* MW C++ runtime NMWException.cpp: __throw_catch_compare (non-WinCE variant), from the CodeWarrior PS2 Runtime source */
-char func_00100800(const char *throwtype, const char *catchtype, long *offset_result)
+char __throw_catch_compare(const char *throwtype, const char *catchtype, long *offset_result)
 {
     const char *cptr1, *cptr2;
 

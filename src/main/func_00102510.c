@@ -18,7 +18,7 @@ typedef struct ActionInfo {
     signed char *p;
 } ActionInfo;
 
-extern unsigned char *func_00100BC0(unsigned char *p, unsigned int *out);
+extern unsigned char *__DecodeUnsignedNumber(unsigned char *p, unsigned int *out);
 
 void func_00102510(ThrowCtx *ctx, ActionInfo *info)
 {
@@ -28,14 +28,14 @@ void func_00102510(ThrowCtx *ctx, ActionInfo *info)
     ctx->x230 = p[0] & 0x20;
     ctx->x22C = p[0] & 0x10;
     ctx->x228 = p[0] & 0xF;
-    q = func_00100BC0((unsigned char *)p + 1, &ctx->x220);
-    q = func_00100BC0(q, &ctx->x224);
+    q = __DecodeUnsignedNumber((unsigned char *)p + 1, &ctx->x220);
+    q = __DecodeUnsignedNumber(q, &ctx->x224);
     if (ctx->x230)
         ctx->x18 = (int)ctx->fp;
     else
         ctx->x18 = ctx->x14;
     if (f)
-        func_00100BC0(q, &ctx->x234);
+        __DecodeUnsignedNumber(q, &ctx->x234);
     else
         ctx->x234 = 0;
 }

@@ -1,4 +1,4 @@
-unsigned char* func_00100BC0(unsigned char* p, unsigned int* out)
+unsigned char* __DecodeUnsignedNumber(unsigned char* p, unsigned int* out)
 {
     unsigned int b = p[0];
     unsigned int b1, b2;

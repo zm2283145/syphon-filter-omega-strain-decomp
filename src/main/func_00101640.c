@@ -18,8 +18,8 @@ typedef struct ActionInfo {
 typedef void (*DtorFn)(void *, int);
 typedef void (*DelFn)(void *);
 
-extern unsigned char *func_00100BC0(unsigned char *p, unsigned int *out);
-extern unsigned char *func_00100C70(unsigned char *p, int *out);
+extern unsigned char *__DecodeUnsignedNumber(unsigned char *p, unsigned int *out);
+extern unsigned char *__DecodeSignedNumber(unsigned char *p, int *out);
 extern void std_terminate(void);
 extern void *func_001025D0(ThrowCtx *ctx, ActionInfo *info);
 extern void func_001021E0(void *x, ActionInfo *info);
@@ -47,13 +47,13 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
         switch (b & 0x1F) {
         case 1: {
             int off;
-            func_00100C70(p + 1, &off);
+            __DecodeSignedNumber(p + 1, &off);
             info->p += off;
             break;
         }
         case 2: {
             int off;
-            unsigned char *q = func_00100C70(p + 1, &off);
+            unsigned char *q = __DecodeSignedNumber(p + 1, &off);
             ((DtorFn)RD32(q))(ctx->x18 + off, -1);
             info->p = q + 4;
             break;
@@ -64,8 +64,8 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             unsigned char *q, *next;
             DtorFn fn;
             signed char cond;
-            q = func_00100C70(p + 1, &off1);
-            q = func_00100C70(q, &off2);
+            q = __DecodeSignedNumber(p + 1, &off1);
+            q = __DecodeSignedNumber(q, &off2);
             fn = (DtorFn)RD32(q);
             next = q + 4;
             if (isreg)
@@ -83,7 +83,7 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             unsigned char *q, *next;
             DtorFn fn;
             void *obj;
-            q = func_00100C70(p + 1, &off);
+            q = __DecodeSignedNumber(p + 1, &off);
             fn = (DtorFn)RD32(q);
             next = q + 4;
             if (isreg)
@@ -101,9 +101,9 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             unsigned char *q, *next;
             DtorFn fn;
             char *ptr;
-            q = func_00100C70(p + 1, &off);
-            q = func_00100BC0(q, &n);
-            q = func_00100BC0(q, &size);
+            q = __DecodeSignedNumber(p + 1, &off);
+            q = __DecodeUnsignedNumber(q, &n);
+            q = __DecodeUnsignedNumber(q, &size);
             fn = (DtorFn)RD32(q);
             next = q + 4;
             ptr = ctx->x18 + off;
@@ -121,8 +121,8 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             unsigned char *q, *next;
             DtorFn fn;
             char *obj;
-            q = func_00100C70(p + 1, &off1);
-            q = func_00100C70(q, &off2);
+            q = __DecodeSignedNumber(p + 1, &off1);
+            q = __DecodeSignedNumber(q, &off2);
             fn = (DtorFn)RD32(q);
             next = q + 4;
             if (isreg)
@@ -139,8 +139,8 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             unsigned char *q, *next;
             DtorFn fn;
             char *obj;
-            q = func_00100C70(p + 1, &off1);
-            q = func_00100C70(q, &off2);
+            q = __DecodeSignedNumber(p + 1, &off1);
+            q = __DecodeSignedNumber(q, &off2);
             fn = (DtorFn)RD32(q);
             next = q + 4;
             if (isreg)
@@ -158,9 +158,9 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             DtorFn fn;
             signed char cond;
             char *obj;
-            q = func_00100C70(p + 1, &off1);
-            q = func_00100C70(q, &off2);
-            q = func_00100C70(q, &off3);
+            q = __DecodeSignedNumber(p + 1, &off1);
+            q = __DecodeSignedNumber(q, &off2);
+            q = __DecodeSignedNumber(q, &off3);
             fn = (DtorFn)RD32(q);
             next = q + 4;
             if (b & 0x40)
@@ -185,10 +185,10 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             unsigned char *q, *next;
             DtorFn fn;
             char *ptr;
-            q = func_00100C70(p + 1, &off1);
-            q = func_00100C70(q, &off2);
-            q = func_00100BC0(q, &n);
-            q = func_00100BC0(q, &size);
+            q = __DecodeSignedNumber(p + 1, &off1);
+            q = __DecodeSignedNumber(q, &off2);
+            q = __DecodeUnsignedNumber(q, &n);
+            q = __DecodeUnsignedNumber(q, &size);
             fn = (DtorFn)RD32(q);
             next = q + 4;
             if (isreg)
@@ -209,7 +209,7 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             unsigned char *q, *next;
             DelFn fn;
             void *obj;
-            q = func_00100C70(p + 1, &off);
+            q = __DecodeSignedNumber(p + 1, &off);
             fn = (DelFn)RD32(q);
             next = q + 4;
             if (isreg)
@@ -227,8 +227,8 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             DelFn fn;
             signed char cond;
             void *obj;
-            q = func_00100C70(p + 1, &off1);
-            q = func_00100C70(q, &off2);
+            q = __DecodeSignedNumber(p + 1, &off1);
+            q = __DecodeSignedNumber(q, &off2);
             fn = (DelFn)RD32(q);
             next = q + 4;
             if (b & 0x40)
@@ -252,7 +252,7 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             if (catcher == p)
                 return;
             { unsigned char *r = p + 1; x = RD32(r); }
-            info->p = func_00100C70(func_00100BC0(p + 5, &a), &c);
+            info->p = __DecodeSignedNumber(__DecodeUnsignedNumber(p + 5, &a), &c);
             break;
         }
         case 13: {
@@ -260,7 +260,7 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             unsigned char *q;
             int *loc;
             DtorFn fn;
-            q = func_00100C70(p + 1, &off);
+            q = __DecodeSignedNumber(p + 1, &off);
             loc = (int *)(ctx->x18 + off);
             fn = (DtorFn)loc[2];
             if (fn) {
@@ -278,9 +278,9 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
             unsigned char *q;
             if (catcher == p)
                 return;
-            q = func_00100BC0(p + 1, &a);
-            q = func_00100BC0(q, &bb);
-            q = func_00100C70(q, &c);
+            q = __DecodeUnsignedNumber(p + 1, &a);
+            q = __DecodeUnsignedNumber(q, &bb);
+            q = __DecodeSignedNumber(q, &c);
             info->p = q + a * 4;
             break;
         }

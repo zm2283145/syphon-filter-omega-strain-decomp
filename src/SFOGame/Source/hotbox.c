@@ -69,7 +69,7 @@ static inline void merge_flush_func_0016F910(void) {}
  */
 
 
-void func_0016F9E0(void) {
+void cGobjController_CriticalNextFrame(void) {
 }
 
 void PlayerComp_OnHitNop(void) {

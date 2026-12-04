@@ -14,7 +14,7 @@ extern void GuiMissionList_onElementRender();
 extern void GuiMissionList_onRowRender();
 extern void GuiMissionList_onSleep();
 extern void GuiMissionList_Wake();
-extern void func_002AC300();
+extern void GuiMissionList_onElementGainFocus();
 extern void GuiMissionList_onAdvanceTime();
 extern void GuiMissionList_onAdd();
 extern void GuiWidget_FindPrevFocus();
@@ -62,7 +62,7 @@ O2AAC60* GuiMissionList_dtor(O2AAC60* self, short del)
     }
     return self;
 }
-void * const D_004DDB80[30] = { (void*)0x0, (void*)0x0, (void*)GuiMissionList_dtor, (void*)GuiMissionList_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionList_Wake, (void*)GuiMissionList_onSleep, (void*)GuiArrayWidget_onGainFocus, (void*)GuiArrayWidget_onLoseFocus, (void*)GuiArrayWidget_onInput, (void*)GuiArrayWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiMissionList_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMissionList_GetClassName, (void*)GuiMissionList_IsClass, (void*)GuiArrayWidget_SetSize, (void*)GuiArrayWidget_onColumnRender, (void*)GuiMissionList_onRowRender, (void*)GuiMissionList_onElementRender, (void*)func_002AC300, (void*)GuiArrayWidget_onElementLoseFocus, (void*)0x0 };
+void * const D_004DDB80[30] = { (void*)0x0, (void*)0x0, (void*)GuiMissionList_dtor, (void*)GuiMissionList_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionList_Wake, (void*)GuiMissionList_onSleep, (void*)GuiArrayWidget_onGainFocus, (void*)GuiArrayWidget_onLoseFocus, (void*)GuiArrayWidget_onInput, (void*)GuiArrayWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiMissionList_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMissionList_GetClassName, (void*)GuiMissionList_IsClass, (void*)GuiArrayWidget_SetSize, (void*)GuiArrayWidget_onColumnRender, (void*)GuiMissionList_onRowRender, (void*)GuiMissionList_onElementRender, (void*)GuiMissionList_onElementGainFocus, (void*)GuiArrayWidget_onElementLoseFocus, (void*)0x0 };
 static inline void merge_flush_func_002AAC60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002AAC60 */

@@ -64,10 +64,10 @@ typedef struct ex_specification {
     char *specs;
 } ex_specification;
 
-extern char *func_00100BC0(char *p, unsigned int *pnum); /* __DecodeUnsignedNumber */
-extern char *func_00100C70(char *p, int *pnum);          /* __DecodeSignedNumber */
+extern char *__DecodeUnsignedNumber(char *p, unsigned int *pnum); /* __DecodeUnsignedNumber */
+extern char *__DecodeSignedNumber(char *p, int *pnum);          /* __DecodeSignedNumber */
 extern void std_terminate(void);                         /* terminate */
-extern int func_00100800(char *throwtype, char *catchtype, long *offset_result); /* __throw_catch_compare */
+extern int __throw_catch_compare(char *throwtype, char *catchtype, long *offset_result); /* __throw_catch_compare */
 extern void func_00101640(ThrowContext *context, ExceptionInfo *info, char *catcher); /* UnwindStack */
 extern exaction_type func_00101E90(ActionIterator *iter); /* NextAction */
 extern void func_001023B0(ThrowContext *context, ExceptionInfo *info, char *address); /* __TransferControl */
@@ -86,16 +86,16 @@ static inline void DecodeCatchBlock(char *ap, ex_catchblock *cb)
     ap += sizeof(exaction_type);
     ap = __DecodeAddress(ap, (void **)&cb->catch_type);
     cb->catch_type = (cb->catch_type ? (cb->catch_type) : 0);
-    ap = func_00100BC0(ap, &cb->pcoffset);
-    ap = func_00100C70(ap, &cb->cinfo_ref);
+    ap = __DecodeUnsignedNumber(ap, &cb->pcoffset);
+    ap = __DecodeSignedNumber(ap, &cb->cinfo_ref);
 }
 
 static inline void DecodeSpecification(char *ap, ex_specification *sp)
 {
     ap += sizeof(exaction_type);
-    ap = func_00100BC0(ap, &sp->nspecs);
-    ap = func_00100BC0(ap, &sp->pcoffset);
-    ap = func_00100C70(ap, &sp->cinfo_ref);
+    ap = __DecodeUnsignedNumber(ap, &sp->nspecs);
+    ap = __DecodeUnsignedNumber(ap, &sp->pcoffset);
+    ap = __DecodeSignedNumber(ap, &sp->cinfo_ref);
     sp->specs = ap;
 }
 
@@ -113,7 +113,7 @@ static inline int IsInSpecification(char *extype, ex_specification *spec)
 
     for (i = 0; i < spec->nspecs; i++) {
         __DecodeAddress(specptr, (void **)&spectype);
-        if (func_00100800(extype, spectype, &dummy))
+        if (__throw_catch_compare(extype, spectype, &dummy))
             return 1;
         specptr += 4;
     }
@@ -162,7 +162,7 @@ char *func_00100F10(ThrowContext *context, ExceptionInfo *info, long *result_off
         switch (action) {
         case 12:
             DecodeCatchBlock(iter.info.action_pointer, &handler);
-            if (!func_00100800(context->throwtype, handler.catch_type, result_offset)) {
+            if (!__throw_catch_compare(context->throwtype, handler.catch_type, result_offset)) {
                 continue;
             }
             break;

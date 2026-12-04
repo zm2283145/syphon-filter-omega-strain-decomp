@@ -204,7 +204,7 @@ typedef struct {
 extern void GuiArrayWidget_onElementGainFocus(S2AC300* s, int a, int b);
 extern void* cDME_GetLobby(void);
 extern void func_00450590(void* p, int a, int b);
-void func_002AC300(S2AC300* s, int a, int sel)
+void GuiMissionList_onElementGainFocus(S2AC300* s, int a, int sel)
 {
     GuiArrayWidget_onElementGainFocus(s, a, sel);
     s->xCC = sel;

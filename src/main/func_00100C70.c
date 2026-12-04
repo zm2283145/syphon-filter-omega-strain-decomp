@@ -1,4 +1,4 @@
-unsigned char* func_00100C70(unsigned char* p, int* out)
+unsigned char* __DecodeSignedNumber(unsigned char* p, int* out)
 {
     int b = (signed char)p[0];
     int b1, b2;

@@ -95,7 +95,7 @@ typedef struct M_7E50 { __int128 q[4]; } M_7E50;
 typedef struct N_7E50 { char pad[0x4C]; char* p30; } N_7E50;
 extern "C" void cMan_GetGunBarrelMatrix(M_7E50* out, void* p, unsigned char f);
 
-extern "C" int func_002D7E50(N_7E50* self, M_7E50* out, int flag)
+extern "C" int cNetPlayer_GetBulletDir(N_7E50* self, M_7E50* out, int flag)
 {
     M_7E50 tmp; int r;
     __int128 qa; __int128 qb; M_7E50* s;
@@ -369,7 +369,7 @@ extern "C" void func_0015B820();
 extern "C" void cGobjController_CleanUpAfterTeleportationOfGobj();
 extern "C" void cGobjController_GetCopyMsg();
 extern "C" void cGobjController_NoticeEnvironmentalDanger();
-extern "C" void func_0016F9E0();
+extern "C" void cGobjController_CriticalNextFrame();
 extern "C" void PlayerComp_OnHitNop();
 extern "C" void PlayerComp_GetDeathCode();
 extern "C" void func_0016FA20();
@@ -387,9 +387,9 @@ extern "C" void cNetPlayer_NoticeDeath();
 
 struct N_7E50; struct M_7E50;
 #if 0 /* merge_units */
-extern "C" int func_002D7E50(N_7E50*, M_7E50*, int);
+extern "C" int cNetPlayer_GetBulletDir(N_7E50*, M_7E50*, int);
 #endif /* merge_units */
-#define func_002D7E50(a0, a1, a2) (func_002D7E50((a0), (a1), (a2))) /* merge_units */
+#define cNetPlayer_GetBulletDir(a0, a1, a2) (cNetPlayer_GetBulletDir((a0), (a1), (a2))) /* merge_units */
 
 extern "C" int cNetPlayer_HandleMessage(void);
 struct HuSelf;
@@ -413,9 +413,9 @@ extern "C" VtableObject* cNetPlayer_dtor(VtableObject* self, short deleteFlag)
     }
     return self;
 }
-void * const D_004DE530[40] = { (void*)0x0, (void*)0x0, (void*)cNetPlayer_dtor, (void*)cNetPlayer_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGameGobjController_v0B, (void*)cGameGobjController_ScriptHandleMessage, (void*)func_0016F9E0, (void*)cNetPlayer_NextFrame, (void*)cGobjController_WantsToBeActive, (void*)Actor_VirtualNop1753D0, (void*)Actor_VirtualNop1753E0, (void*)func_0015B820, (void*)cNetPlayer_IsPlayer, (void*)cGobjController_IsNPC, (void*)cGobjController_IsNetNPC, (void*)cGameGobjController_UpdateToHitProbability, (void*)func_002D7E50, (void*)cNetPlayer_Team, (void*)cGameGobjController_Enemy_int, (void*)cGameGobjController_Enemy_cGOBJP, (void*)cGameGobjController_GetVelocity, (void*)PlayerComp_OnHitNop, (void*)cNetPlayer_NoticeDeath, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)PlayerComp_GetDeathCode, (void*)cNetPlayer_GetControllerType, (void*)cGameGobjController_SetGobj, (void*)func_0016FA20, (void*)cGobjController_GetCopyMsg, (void*)func_001753F0, (void*)cGobjController_NoticeEnvironmentalDanger };
+void * const D_004DE530[40] = { (void*)0x0, (void*)0x0, (void*)cNetPlayer_dtor, (void*)cNetPlayer_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGameGobjController_v0B, (void*)cGameGobjController_ScriptHandleMessage, (void*)cGobjController_CriticalNextFrame, (void*)cNetPlayer_NextFrame, (void*)cGobjController_WantsToBeActive, (void*)Actor_VirtualNop1753D0, (void*)Actor_VirtualNop1753E0, (void*)func_0015B820, (void*)cNetPlayer_IsPlayer, (void*)cGobjController_IsNPC, (void*)cGobjController_IsNetNPC, (void*)cGameGobjController_UpdateToHitProbability, (void*)cNetPlayer_GetBulletDir, (void*)cNetPlayer_Team, (void*)cGameGobjController_Enemy_int, (void*)cGameGobjController_Enemy_cGOBJP, (void*)cGameGobjController_GetVelocity, (void*)PlayerComp_OnHitNop, (void*)cNetPlayer_NoticeDeath, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)PlayerComp_GetDeathCode, (void*)cNetPlayer_GetControllerType, (void*)cGameGobjController_SetGobj, (void*)func_0016FA20, (void*)cGobjController_GetCopyMsg, (void*)func_001753F0, (void*)cGobjController_NoticeEnvironmentalDanger };
 #undef cNetPlayer_NoticeDeath /* merge_units */
-#undef func_002D7E50 /* merge_units */
+#undef cNetPlayer_GetBulletDir /* merge_units */
 #undef cNetPlayer_NextFrame /* merge_units */
 static inline void merge_flush_func_002D8570(void) {} /* merge_units */
 #pragma pop /* merge_units */

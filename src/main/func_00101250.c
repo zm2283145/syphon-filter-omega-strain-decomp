@@ -18,9 +18,9 @@ typedef struct ex_specification {
     char *specs;
 } ex_specification;
 
-extern "C" char *func_00100BC0(char *p, unsigned int *pnum);
-extern "C" char *func_00100C70(char *p, int *pnum);
-extern "C" char func_00100800(const char *throwtype, const char *catchtype, long *offset_result);
+extern "C" char *__DecodeUnsignedNumber(char *p, unsigned int *pnum);
+extern "C" char *__DecodeSignedNumber(char *p, int *pnum);
+extern "C" char __throw_catch_compare(const char *throwtype, const char *catchtype, long *offset_result);
 extern "C" void std_unexpected(void);
 extern "C" void std_terminate(void);
 extern "C" void std_bad_exception_dtor(void);
@@ -39,9 +39,9 @@ static inline char *__DecodeAddress(char *p, void **paddr)
 static inline void DecodeSpecification(char *ap, ex_specification *sp)
 {
     ap += 1;
-    ap = func_00100BC0(ap, &sp->nspecs);
-    ap = func_00100BC0(ap, &sp->pcoffset);
-    ap = func_00100C70(ap, &sp->cinfo_ref);
+    ap = __DecodeUnsignedNumber(ap, &sp->nspecs);
+    ap = __DecodeUnsignedNumber(ap, &sp->pcoffset);
+    ap = __DecodeSignedNumber(ap, &sp->cinfo_ref);
     sp->specs = ap;
 }
 
@@ -54,7 +54,7 @@ static inline int IsInSpecification(char *extype, ex_specification *spec)
 
     for (i = 0; i < spec->nspecs; i++) {
         __DecodeAddress(specptr, (void **)&spectype);
-        if (func_00100800(extype, spectype, &dummy))
+        if (__throw_catch_compare(extype, spectype, &dummy))
             return 1;
         specptr += 4;
     }

@@ -14,7 +14,7 @@ typedef struct { void* vt; char p4[0x1C]; void* arr[29]; char p94[0x7C]; char a1
 extern "C" {
 void cSystem_ctor(M22D4F0*, void*);
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
-void* func_001005E0(void* p, void* ctor, int dtor, int size, int n);
+void* __construct_new_array(void* p, void* ctor, int dtor, int size, int n);
 void std_list_deleter_cSafePtr_cGOBJ_ctor(void*);
 void cTargetManager_Reset(M22D4F0*);
 void std_list_deleter_LosReqElem_ctor(void*);
@@ -38,7 +38,7 @@ extern "C" M22D4F0* cTargetManager_ctor(M22D4F0* m) {
     for (i = 0, off = 0; i < 29; i++, off += 4) {
         n = 29 - i;
         { AllocGuard g; p = cMemMan_Allocate(0, (n << 4) + 0x10, "targetManager.cc", 0x2B); }
-        *(void**)((char*)m + off + 0x20) = func_001005E0(p, (void*)cTargetManager_LosElem_ctor, 0, 0x10, n);
+        *(void**)((char*)m + off + 0x20) = __construct_new_array(p, (void*)cTargetManager_LosElem_ctor, 0, 0x10, n);
     }
     cTargetManager_Reset(m);
     return m;

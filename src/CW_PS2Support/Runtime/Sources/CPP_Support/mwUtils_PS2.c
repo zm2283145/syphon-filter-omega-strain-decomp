@@ -279,7 +279,7 @@ public:
         }
     }
 };
-extern "C" void* func_001005E0(void* block, CD_001005E0 ctor, CD_001005E0 dtor, unsigned int size, unsigned int n)
+extern "C" void* __construct_new_array(void* block, CD_001005E0 ctor, CD_001005E0 dtor, unsigned int size, unsigned int n)
 {
     char* ptr;
     if ((ptr = (char*)block) != 0) {

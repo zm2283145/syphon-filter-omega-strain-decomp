@@ -29,7 +29,7 @@ extern "C" void func_0015B820();
 extern "C" void cGobjController_CleanUpAfterTeleportationOfGobj();
 extern "C" void cGobjController_GetCopyMsg();
 extern "C" void cGobjController_NoticeEnvironmentalDanger();
-extern "C" void func_0016F9E0();
+extern "C" void cGobjController_CriticalNextFrame();
 extern "C" void PlayerComp_OnHitNop();
 extern "C" void func_0016FA00();
 extern "C" void PlayerComp_GetDeathCode();
@@ -65,7 +65,7 @@ extern "C" O3EA5B0* cGobjController_dtor(O3EA5B0* self, short del)
     }
     return self;
 }
-void * const D_004E06C0[40] = { (void*)0x0, (void*)0x0, (void*)cGobjController_dtor, (void*)cSystem_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)func_0016F9E0, (void*)0x0, (void*)cGobjController_WantsToBeActive, (void*)Actor_VirtualNop1753D0, (void*)Actor_VirtualNop1753E0, (void*)func_0015B820, (void*)cGobjController_IsPlayer, (void*)cGobjController_IsNPC, (void*)cGobjController_IsNetNPC, (void*)0x0, (void*)0x0, (void*)cGobjController_Team, (void*)cGobjController_Enemy_int, (void*)cGobjController_Enemy_cGOBJP, (void*)cGobjController_GetVelocity, (void*)PlayerComp_OnHitNop, (void*)func_0016FA00, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)PlayerComp_GetDeathCode, (void*)cGobjController_DetermineDeathType_int, (void*)cGobjController_SetGobj, (void*)func_0016FA20, (void*)cGobjController_GetCopyMsg, (void*)func_001753F0, (void*)cGobjController_NoticeEnvironmentalDanger };
+void * const D_004E06C0[40] = { (void*)0x0, (void*)0x0, (void*)cGobjController_dtor, (void*)cSystem_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)cGobjController_CriticalNextFrame, (void*)0x0, (void*)cGobjController_WantsToBeActive, (void*)Actor_VirtualNop1753D0, (void*)Actor_VirtualNop1753E0, (void*)func_0015B820, (void*)cGobjController_IsPlayer, (void*)cGobjController_IsNPC, (void*)cGobjController_IsNetNPC, (void*)0x0, (void*)0x0, (void*)cGobjController_Team, (void*)cGobjController_Enemy_int, (void*)cGobjController_Enemy_cGOBJP, (void*)cGobjController_GetVelocity, (void*)PlayerComp_OnHitNop, (void*)func_0016FA00, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)PlayerComp_GetDeathCode, (void*)cGobjController_DetermineDeathType_int, (void*)cGobjController_SetGobj, (void*)func_0016FA20, (void*)cGobjController_GetCopyMsg, (void*)func_001753F0, (void*)cGobjController_NoticeEnvironmentalDanger };
 static inline void merge_flush_func_003EA5B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003EA5B0 */

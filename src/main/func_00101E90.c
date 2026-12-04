@@ -18,8 +18,8 @@ typedef struct ActionInfo {
     ThrowCtx ctx;
 } ActionInfo;
 
-extern unsigned char *func_00100BC0(unsigned char *p, unsigned int *out);
-extern unsigned char *func_00100C70(unsigned char *p, int *out);
+extern unsigned char *__DecodeUnsignedNumber(unsigned char *p, unsigned int *out);
+extern unsigned char *__DecodeSignedNumber(unsigned char *p, int *out);
 extern void std_terminate(void);
 extern void *func_001025D0(ThrowCtx *ctx, ActionInfo *info);
 extern void func_001021E0(void *x, ActionInfo *info);
@@ -47,63 +47,63 @@ int func_00101E90(ActionInfo *info)
             switch (p[0] & 0x1F) {
             case 2: {
                 int off;
-                q = func_00100C70(p + 1, &off);
+                q = __DecodeSignedNumber(p + 1, &off);
                 info->p = q + 4;
                 break;
             }
             case 3: {
                 int off1, off2;
-                q = func_00100C70(func_00100C70(p + 1, &off1), &off2);
+                q = __DecodeSignedNumber(__DecodeSignedNumber(p + 1, &off1), &off2);
                 info->p = q + 4;
                 break;
             }
             case 4: {
                 int off;
-                q = func_00100C70(p + 1, &off);
+                q = __DecodeSignedNumber(p + 1, &off);
                 info->p = q + 4;
                 break;
             }
             case 5: {
                 int off;
                 unsigned int n, size;
-                q = func_00100BC0(func_00100BC0(func_00100C70(p + 1, &off), &n), &size);
+                q = __DecodeUnsignedNumber(__DecodeUnsignedNumber(__DecodeSignedNumber(p + 1, &off), &n), &size);
                 info->p = q + 4;
                 break;
             }
             case 6: {
                 int off1, off2;
-                q = func_00100C70(func_00100C70(p + 1, &off1), &off2);
+                q = __DecodeSignedNumber(__DecodeSignedNumber(p + 1, &off1), &off2);
                 info->p = q + 4;
                 break;
             }
             case 7: {
                 int off1, off2;
-                q = func_00100C70(func_00100C70(p + 1, &off1), &off2);
+                q = __DecodeSignedNumber(__DecodeSignedNumber(p + 1, &off1), &off2);
                 info->p = q + 4;
                 break;
             }
             case 8: {
                 int off1, off2, off3;
-                q = func_00100C70(func_00100C70(func_00100C70(p + 1, &off1), &off2), &off3);
+                q = __DecodeSignedNumber(__DecodeSignedNumber(__DecodeSignedNumber(p + 1, &off1), &off2), &off3);
                 info->p = q + 4;
                 break;
             }
             case 9: {
                 int off1, off2;
                 unsigned int n, size;
-                q = func_00100BC0(func_00100BC0(func_00100C70(func_00100C70(p + 1, &off1), &off2), &n), &size);
+                q = __DecodeUnsignedNumber(__DecodeUnsignedNumber(__DecodeSignedNumber(__DecodeSignedNumber(p + 1, &off1), &off2), &n), &size);
                 info->p = q + 4;
                 break;
             }
             case 10: {
                 int off;
-                q = func_00100C70(p + 1, &off);
+                q = __DecodeSignedNumber(p + 1, &off);
                 info->p = q + 4;
                 break;
             }
             case 11: {
                 int off1, off2;
-                q = func_00100C70(func_00100C70(p + 1, &off1), &off2);
+                q = __DecodeSignedNumber(__DecodeSignedNumber(p + 1, &off1), &off2);
                 info->p = q + 4;
                 break;
             }
@@ -112,18 +112,18 @@ int func_00101E90(ActionInfo *info)
                 unsigned int a;
                 int c;
                 { unsigned char *r = p + 1; x = RD32(r); }
-                info->p = func_00100C70(func_00100BC0(p + 5, &a), &c);
+                info->p = __DecodeSignedNumber(__DecodeUnsignedNumber(p + 5, &a), &c);
                 break;
             }
             case 13: {
                 int off;
-                info->p = func_00100C70(p + 1, &off);
+                info->p = __DecodeSignedNumber(p + 1, &off);
                 break;
             }
             case 15: {
                 unsigned int a, bb;
                 int c;
-                info->p = func_00100C70(func_00100BC0(func_00100BC0(p + 1, &a), &bb), &c) + a * 4;
+                info->p = __DecodeSignedNumber(__DecodeUnsignedNumber(__DecodeUnsignedNumber(p + 1, &a), &bb), &c) + a * 4;
                 break;
             }
             default:
@@ -137,7 +137,7 @@ int func_00101E90(ActionInfo *info)
         int off;
         int k;
         while ((k = ((p = info->p)[0] & 0x1F)) == 1) {
-            func_00100C70(p + 1, &off);
+            __DecodeSignedNumber(p + 1, &off);
             info->p += off;
         }
         return k;

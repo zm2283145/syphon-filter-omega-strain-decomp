@@ -31,6 +31,13 @@ changed-header consumers explicitly rebuilt. The 61 focused merger,
 section-data and source-layout checks pass. Compiler execution stays in WSL;
 Windows rules are regenerated without compiler trials.
 
+The source batch is published as `9b9543b0`. A subsequent complete
+`--lookahead 3` pass checks **300 eligible runs** and finds **zero additional
+safe groups**, including 1,540 three-unit and 1,309 four-unit attempts after
+failed pairs. The post-scan source/image/report audit is unchanged. This is
+the current practical stopping point, not proof that further reverse
+engineering cannot enable another merge.
+
 Evidence and the accepted plan are preserved under
 `build/agents/copilot_source_merge_20261204_goal/apiclean1/`; see the
 [December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md).

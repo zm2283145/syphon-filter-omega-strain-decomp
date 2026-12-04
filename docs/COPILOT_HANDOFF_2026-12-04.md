@@ -53,11 +53,26 @@ All renamed definition units individually match, and all declarations,
 macro aliases and live references are updated. The full-image proof includes
 these changes. Anonymous reported functions decrease **1,102 -> 1,099**.
 
+The source batch is published as `9b9543b0`. A concluding complete
+`--lookahead 3` pass checks **300 eligible runs with zero additional accepted
+groups**. It includes 1,540 three-unit and 1,309 four-unit attempts after
+failed pairs. The post-scan audit reconfirms the same 5,069 exact inputs,
+complete retail image and unchanged report. This is a practical stopping
+point for the current methods, not proof that further reverse engineering
+cannot unlock another merge.
+
+Remaining primary boundaries report 1,285 compile failures, 406 code-byte/size
+differences, 109 section-placement failures, 36 link failures and four
+unsupported-section/symbol failures. Keep declaration repair attempts bounded
+unless diagnostics improve; do not guess data placement or retain changed code.
+
 Evidence is preserved under
 `build/agents/copilot_source_merge_20261204_goal/apiclean1/`, including
 `scan-final.log` (the complete pass plus refreshed affected-module results),
 `accepted-plan.json`, individual controls, the name-recovery evidence,
-`native-final/receipt.json`, and the source-layout inventory.
+`native-final/receipt.json`, and the source-layout inventory. The concluding
+pass is recorded in `final-scan.log`, `final-scan-summary.json` and
+`post-scan-audit.json`.
 
 ## Previous continuation: new merge strategies
 

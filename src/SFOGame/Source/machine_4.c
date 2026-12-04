@@ -1,305 +1,671 @@
 /*
- * SFOGame/Source/machine: 3 files, 00166690-00166840
+ * SFOGame/Source/machine: 1 file, 00167C40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00166690 */
+/* merge_units: begin func_00167C40 */
 #pragma push /* merge_units */
+/*
+ * cMachine::NextFrame() - SFOGame/Source/machine.cc, 0x00167C40 (5572 bytes, matched, byte-identical with retail).
+ *
+ * CodeWarrior PS2 3.0b38, default flags; pragmas cplusplus on, RTTI off. Asm callers use the config name
+ * cMachine_NextFrame, which config/extra.ld points at this unit's NextFrame__8cMachineFv.
+ *
+ * Built in the same compiler invocation as earlier units (config/same_invocation.json; docs/MATCHING_TECHNIQUES.md,
+ * "Compiler state between source files"): mwccps2 keeps the argument-register masks of its runtime-helper calls in
+ * process statics that are never cleared, and the original build compiled many sources per compiler run. Retail
+ * compiled machine.cc after npc.cc, Node.cc and path.cc; Node.cc, the last of them to call a two-argument double
+ * helper, compares (double)angle >= 6.2 in cNode::cNode, so the implicit (float)(unsigned long) conversion helper
+ * call at the first viewport reset is emitted with a1 marked as used and the viewport index and rect pointer avoid
+ * a1 (retail: a2/a3). The build compiles this file after Node_4.c, the part of Node.cc with that compare (path.cc
+ * calls no such helper). Compiled alone it differs in 9 words at 0xA40-0xA84.
+ *
+ * Idioms kept (work2_gameclean review, each judged below; none emits extra code):
+ * - QuitBox holds the quit-message getter in the function-pointer local `pf`, declared before `fe` (register
+ *   order of the callee-saved values; see the comment at QuitBox). The same body now serves both call sites
+ *   (QuitBoxB removed), which is what one original inline expanded twice looks like.
+ * - `((T(*)())f)()` calls of the cDME getters: mwcc b38 emits lui/addiu/jalr for ANY explicitly cast function
+ *   designator (identity cast or static_cast, also inside an inline helper) and folds every uncast or propagated
+ *   form to jal; `#pragma far_call` loads the address gp-relative instead. So retail's source called these three
+ *   functions through a cast or pointer expression; the cast is the smallest spelling of that.
+ * - `i < sh + 1` in DivTime: retail keeps the shift count in a register (li v1,30; sllv; dsllv) and computes
+ *   sh + 1 into it once before the loop (addiu v1,v1,1; slt i,v1). b38 calls __udivdi3 for a 64-bit / 100, so
+ *   the shift/subtract loop is hand-written in the original and `sh + 1` iterations is its literal bound
+ *   (`i <= sh` compiles to different code). Judged original, not a device.
+ * - GCC-style asm for the VU0 identity-matrix store (sqc2/qmfc2/pcpyud/pexcw).
+ * Removed earlier: the Metrowerks asm register tie (`move a2, i / move a3, r`) with its merged VPTicks inline, and
+ * `#pragma opt_rotateloops off`. No register-tying asm remains.
+ *
+ * Integration: the message destructors (cStartLevelMsg 0x169210 and cPauseMusicMsg 0x169270, owned by machine_9;
+ * cNextFrameMsg 0x133900, owned elsewhere) are user-declared weak and placed in .dtors_drop, so only NextFrame lands
+ * in .text; the calls resolve to the retail routines through config/extra.ld. The unit owns the 24-byte switch table
+ * at 0x0049C500 (its .rodata). All other data stays extern.
+ */#pragma cplusplus on
+#pragma RTTI off
+#pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
+#if __option(RTTI)
+#error native game RTTI policy must remain off
+#endif
 #include "types.h"
+typedef unsigned long long U64;
+/* Actual native static-member interface; no class allocation or body here. */
+struct cDME { static unsigned char Quit(); };
+typedef unsigned int u32;
+typedef char MachineClockInt32[sizeof(int)==4?1:-1];
+typedef char MachineClockLong64[sizeof(long)==8?1:-1];
+typedef char MachineClockUnsigned64[sizeof(U64)==8?1:-1];
 
-#pragma mpwc_relax on
-int Alloc_Lock(int);
-int EnableIntc(int);
-int cMemMan_Allocate(int, int, char *, int);
-int CreateThread(void *);
-int StartThread(int, int);
-int ChangeThreadPriority(int, int);
-int GetThreadId(void);
-extern int D_0048A030;
-extern int D_0048A040;
-extern int D_0048A048;
-extern char D_0049C390;
-extern char D_004E9B70;
-extern int D_004EE4E8;
-extern unsigned char g_ProfileLockEnabled;
-extern int g_ProfileLockDepth;
+struct cJoystick { char pad[0x14C]; u32 buttons; };
+struct FrontEnd { char pad[0x30]; unsigned char multi; char p31; unsigned char x32; unsigned char x33; unsigned char x34; unsigned char done; char p36[3]; char name[1]; };
+struct VObj {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void Render();                          /* 0x5C */
+    virtual void NextFrame(float);                  /* 0x60 */
+    virtual void AddWidget(void*, int);             /* 0x64 */
+    virtual void RemoveWidget(void*);               /* 0x68 */
+    virtual void v1B(); virtual void v1C();
+    virtual void SetState(int);                     /* 0x74 */
+};
+struct cSKM_GOBJ { char pad[0x2C3B]; signed char loading; };
+struct Player { char pad[0x30]; cSKM_GOBJ* man; };
+struct cScene { char pad[8]; void* activation; };
+struct Fader { int pad; float level; };
+struct Opts { char pad[0x1C]; float scale; };
+struct EOLFlags { unsigned char quitLevel; unsigned char skipStats; unsigned char skipEOL; unsigned char restartLevel; };
+struct Msg { void* vt; char pad[0x2C]; };
+struct tServer { char pad[0x10]; int port; char pad14[0xC]; };
+struct cString { char pad[0x10]; };
+struct tRECT { float x0, y0, x1, y1; };
+struct Viewport { tRECT win; char pad10[0xF0 - 0x10]; int ominz; int pminz; float omaxz; float pmaxz; float fov; unsigned char isOrtho; unsigned char isOnScreen; unsigned char isDirty; char pad107[0x110 - 0x107]; };
+struct XLibT { char pad[0x1F0]; Viewport vp[8]; char padA70[0xA80 - 0xA70]; __int128 view[16][4]; };
+// Only the proven retail frontend pointer is exposed; prefix remains opaque.
+struct GameSystemInterface { char opaque[0xB4]; FrontEnd* mFrontEnd; };
+struct cMachine {
+    unsigned char NextFrame();
+    char pad0[0x2C];
+    char mConsole[0x250 - 0x2C];
+    unsigned char mVideoMode;   /* 0x250 */
+    int mScrResX;               /* 0x254 */
+    int mScrResY;               /* 0x258 */
+    float mTimeStep;            /* 0x25C */
+    int mFrameRateCap;          /* 0x260 */
+    char pad264[0x278 - 0x264];
+    unsigned char mKeyboardHandlerEnabled; /* 0x278 */
+};
 
-typedef struct {
-    int status;
-    void *func;
-    void *stack;
-    int stackSize;
-    void *gpReg;
-    int initPriority;
-    int currentPriority;
-    unsigned int attr;
-    unsigned int option;
-    int waitType;
-    int waitId;
-    int wakeupCount;
-    int pad30[4];
-} TP_00166690;
+extern "C" {
+extern cJoystick D_0055A300;
+extern signed char g_GameState;
+extern signed char g_PrevGameState;
+extern unsigned char g_IsMultiplayer;
+extern signed char g_LoadoutPending;
+extern Player* g_LocalPlayer;
+extern void* g_Hud;
+extern Fader* g_Fader;
+extern GameSystemInterface g_Game;
+extern XLibT g_Video;
+extern Opts* g_OptionsRecord;
+extern long g_TickCounter64;
+extern int g_TimerAccum;
 
-void RegisterVBLANKThread(void *fn) {
-    TP_00166690 tp;
-    int size;
-    int mem;
-
-    size = D_0048A040 + 0x10;
-    if (g_ProfileLockEnabled != 0) {
-        Alloc_Lock(9);
-    }
-    g_ProfileLockDepth += 1;
-    mem = cMemMan_Allocate(0, size, &D_0049C390, 0x770);
-    if (g_ProfileLockEnabled != 0) {
-        EnableIntc(9);
-    }
-    D_004EE4E8 = mem;
-    g_ProfileLockDepth -= 1;
-    tp.status = 0x10;
-    tp.func = fn;
-    tp.stack = (void *)(mem & ~0xF);
-    tp.stackSize = D_0048A040;
-    tp.gpReg = &D_004E9B70;
-    tp.initPriority = 5;
-    tp.waitType = 0;
-    tp.wakeupCount = 0;
-    D_0048A048 = GetThreadId();
-    ChangeThreadPriority(D_0048A048, 0xA);
-    D_0048A030 = CreateThread(&tp);
-    StartThread(D_0048A030, 0);
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00166690(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_00166690 */
-
-/* merge_units: begin func_001667C0 */
-#pragma push /* merge_units */
-extern int D_004EE4C8;
-extern int D_004EE4F8;
-int iWakeupThread(int);
-
-int VBLANKInterruptHandler(int cause) {
-    D_004EE4C8 += 1;
-    if (D_0048A030 != -1) {
-        if (D_004EE4F8 == 0) {
-            iWakeupThread(D_0048A030);
-        } else {
-            D_004EE4F8 -= 1;
-        }
-    }
-    /* ExitHandler(): sync + ei cannot be expressed in C */
-    asm { sync }
-    asm { ei }
-    return -1;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001667C0(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_001667C0 */
-
-/* merge_units: begin func_00166840 */
-#pragma push /* merge_units */
-typedef unsigned long u64x;
-typedef struct { float x, y, z, w; } Col_66840;
-typedef struct { u64x a, b; } __attribute__((aligned(16))) Q_66840;
-typedef struct { Q_66840 r[4]; } Mtx_66840;
-typedef struct {
-    float vp[4];
-    char p10[0xF0 - 0x10];
-    float fF0;
-    float fF4;
-    float fF8;
-    char pFC[0x104 - 0xFC];
-    unsigned char b104;
-    unsigned char b105;
-    unsigned char b106;
-    char p107[0x110 - 0x107];
-} Slot_66840;
-typedef struct {
-    char p0[0x1F0];
-    Slot_66840 slot[8];
-    char pad[0xA80 - 0x1F0 - 8 * 0x110];
-    Mtx_66840 mtx[1];
-} Gs_66840;
-typedef struct { char p0[0x24]; int f24; int f28; } Fx_66840;
-
-extern Gs_66840 g_Video;
+extern int D_004FFC00;
+extern unsigned char D_004FFBB7;
+extern unsigned char D_004FFBB2;
+extern int D_0048A018;
+extern unsigned char D_0048A008;
+extern unsigned char D_0048A020;
+extern int D_0048A028;
+extern int D_005383D4;
+extern int D_005383C0;
+extern const float D_004C1FC8[];
+extern unsigned char D_004EE480;
+extern int D_004EE470;
+extern U64 D_004EE478;
+extern unsigned char D_004EE488;
+extern unsigned char D_004EE490;
+extern unsigned char D_005721B8;
+extern unsigned char D_005721C0;
+extern unsigned char D_005723B0;
+extern unsigned char D_005723B8;
+extern int D_005723F0;
+extern unsigned char D_00572400;
+extern int D_00533CA0;
+extern char D_00533CB0[];
+extern char D_004FFB8C[];
+extern EOLFlags D_004FFD14;
 extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
-extern Col_66840 D_00539170;
-extern int g_DrawMode;
-extern long D_005392D8;
-extern long D_004BC1B0;
-extern int D_0048A050;
-extern int D_004EE4D0;
-extern unsigned char D_004EE4E0;
-extern unsigned char D_004EE4F0;
-extern Fx_66840* D_004EE500;
-extern int D_004EE508;
-extern int D_004EE518;
-extern u64x D_004EE520;
-extern char D_004EE528;
-extern int g_TimerAccum;
-extern u64x g_TickCounter64;
-extern float _f_ulltof(u64x);
-extern void SleepThread(void);
-extern void SuspendThread_2(int);
-extern void ResumeThread(int);
-extern void cHudLoading_SetProgress(float, Fx_66840*);
-extern void cHudLoading_NextFrame(float, Fx_66840*);
-extern void cHudLoading_Render(Fx_66840*);
-extern void cHudLoading_ActivatePressX(Fx_66840*, unsigned char);
-extern void cHudLoading_ActivateHost(Fx_66840*, unsigned char);
-extern void cFont_Display_charP_tRGBAR_int_int_etc(float, int, int, Col_66840*, int, int);
-extern void XLib_NextFrame(Gs_66840*);
-extern void cTextSystem_Render(int);
-extern int GetTextSystem(void);
+extern tRECT D_00539170;
+extern char D_004F2CC0[];
+extern char D_005436B0[];
+extern char D_004F5380[];
+extern char D_00555070[];
+extern U64 D_004BC1B0;
+extern U64 D_005392D8;
+extern char D_004D97F0[];
+extern char D_004D9160[];
+extern char D_004DADD0[];
+extern char D_0049C458[], D_0049C460[], D_0049C468[], D_0049C470[], D_0049C488[], D_0049C490[], D_0049C4A8[];
+extern char D_0049C4B8[], D_0049C4C8[], D_0049C4D8[], D_0049C4E8[];
 
-static inline u64x Now_66840(void) {
-    return g_TickCounter64 + (unsigned int)(int)((float)(unsigned int)(*(volatile int*)0x10000800 + g_TimerAccum) / 5.76f);
+void cJoystick_Poll(cJoystick*);
+void cJoystick_Debounce(cJoystick*);
+void nGobjManager_PurgeRemovals(void);
+void nCallback_Process(int, int);
+void cMachine_KeyboardHandler(cMachine*);
+void* GetFileStreamMan(void);
+int cFileStreamMan_Process(void*);
+void cPauseMusicMsg_ctor(Msg*, int);
+}
+extern "C" {
+void QueueMessage_cMessageR_cSystemP_int(Msg*, void*, int);
+void cMessage_dtor(Msg*, int);
+void cMessage_ctor_cMessageNameR(Msg*, void*);
+void App_BindIopRpc(cMachine*);
+void XLib_Init(XLibT*, int, int, int, int, int, int, int);
+void cMachine_InitFonts(cMachine*);
+void FrontEnd_CreateCanvas(FrontEnd*, int);
+void FrontEnd_SetLoadingScreen(FrontEnd*, int, int, int);
+void func_002C7C40(char*, int);
+int func_002C7CB0(FrontEnd*);
+void cGameSystem_InitFrontEnd(void*);
+void cGameSystem_UpdateFrontEnd(void*);
+int cGameSystem_FrontEndRunning(void*);
+void Renderer_Teardown(XLibT*);
+void cGameSystem_ShutdownFrontEnd(void*);
+void cGameFrontEnd_LobbyUpdate(FrontEnd*);
+int String_CompareNoCase(const char*, const char*);
+void cGameFrontEnd_BuildFinalMovie(FrontEnd*);
+void cGameFrontEnd_Suspend(FrontEnd*, int);
+void cGameSystem_PlayMovie_void(void*);
+void cGameSystem_EndMovie(void*);
+void cGameSystem_UpdateMovie(void*);
+void cHogList_CloseAll(void*);
+U64 cMemBin_GetTotalFreeMem(void*);
+void cMemMan_Init_int_uint_uint(int, u32, u32);
+cMachine* GetMachine(void);
+void cMachine_NetInit(cMachine*);
+void cMachine_NetUpdate(cMachine*);
+void cMan_CheckLoading(void*);
+void cMachine_UnloadLoadingScreen(cMachine*);
+VObj* Gui_Manager(void);
+VObj* Gui_Canvas(void);
+void* GuiManager_OpenGui(VObj*, const char*, const char*);
+void* GuiManager_FindOpenGui(VObj*, const char*);
+void GuiManager_DestroyWidget(VObj*, void*, int);
+void GuiManager_NextFrame(VObj*, float);
+void GuiCanvas_ProcessInput_void(VObj*);
+void XLib_NextFrame(XLibT*);
+void DequeueMessages(void);
+void cMotionManager_NextFrame(float);
+void* cSystemContainer_GetSystem(void*, void*);
+void cHeadSet_NextFrame(int);
+unsigned char cGameFrontEnd_PopMessageBox(FrontEnd*, int);
+
+char* cDME_GetQuitTitle(void);
+char* cDME_GetQuitMessage(void);
+char* nGlobalization_GetString_charP(const char*);
+int cGameFrontEnd_PushMessageBox(FrontEnd*, int, const char*, const char*, VObj*, int);
+void cGameFrontEnd_LobbyDestroy(FrontEnd*, int);
+void std_basic_string_char_char_traits_char_ctor_charP(cString*, const char*);
+const char* std_basic_string_char_char_traits_char_c_str(cString*);
+void String_Dtor(cString*, int);
+void* GetSceneManager(void);
+cScene* cSceneManager_GetSceneBelongingTo(void*, cSKM_GOBJ*);
+int nActivation_IsActivationLoaded(void*);
+void cHud_LoadScopes(void*);
+void cScreenFader_StartFade(Fader*, float, int);
+void cScriptInterpreter_StartLevel(void*);
+void Game_ClearOtherAgentsB70(void*);
+void cBackpack_SaveCratesInfo(void);
+void cMachine_ChooseNetworkServer(cMachine*);
+void cMachine_InitDME(void);
+char* cSFOini_GetKeyValue(const char*);
+int atoi(const char*);
+void cDME_ConnectToGame(int);
+void cMachine_CreateNetworkLobbyScreen(cMachine*);
+void cDME_CreateServerList(void);
+int cDME_GetServerFromList(tServer*);
+void Net_RetryConnect(tServer*);
+void cMachine_UpdateNetworkLobbyScreen(cMachine*, int, int);
+void cMachine_DestroyNetworkLobbyScreen(cMachine*);
+void cNetObj_NextFrame(void);
+int cGameSystem_AllAgentDataReceived(void*);
+void cGameSystem_Render(void*);
+void* GetTextSystem(void);
+void cTextSystem_Render(void*);
+void cMachine_CalcFrameTime(cMachine*, int);
+void cConsole_Deactivate(void*);
+void cGameSystem_Reset(void*);
+void DELETE_DELAYS(void);
+void cMemMan_ReleaseBin(int);
 }
 
-static inline void SetVp_66840(Slot_66840* s, Col_66840* r) {
-    float hh = 0.5f * r->w;
-    float hw = 0.5f * r->z;
-    s->vp[0] = r->x;
-    s->vp[1] = r->y;
-    s->vp[2] = r->z;
-    s->vp[3] = r->w;
-    s->b105 = 1;
-    s->b106 = 1;
-}
-static inline void Push_66840(void) {
-    Mtx_66840* dst;
-    Mtx_66840* src;
-    src = &g_Video.mtx[D_00538C64];
-    dst = &g_Video.mtx[D_00538C64 + 1];
-    { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%2); lq %1, 0x10(%2); sq %0, 0x0(%3); lq %0, 0x20(%2); sq %1, 0x10(%3); lq %1, 0x30(%2); sq %0, 0x20(%3); sq %1, 0x30(%3)" : "=&r"(qa), "=&r"(qb) : "r"(src), "r"(dst) : "memory"); }
-    D_00538C64++;
-}
-static inline void UnitMtx_66840(void* m) {
-    int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(m) : "memory");
-}
-
-static inline void Depth_66840(Slot_66840* s, float n, float f) {
-    s->fF0 = n;
-    s->fF8 = f;
-    s->b106 = 1;
-    s->b104 = 1;
-}
-static inline void ZOff_66840(Slot_66840* s) {
-    s->b106 = 1;
-    s->b104 = 0;
-}
-static inline void Dirty_66840(void) { D_00538C68 = 1; }
-/* Built in the same compiler invocation as Node_4.c (config/same_invocation.json; docs/MATCHING_TECHNIQUES.md,
- * "Compiler state between source files"): retail compiled machine.cc after Node.cc, whose implicit double compare
- * leaves a1 marked in mwccps2's helper-call argument masks, so the values live across the implicit
- * (float)(unsigned long) conversions below avoid a1. Compiled alone, loadingThread differs in 7 words from 0x30C. */
-void loadingThread(void) {
-    Q_66840 spr[1032];
-    Col_66840 base;
-    Col_66840 col;
+enum eGS { GS_0 = 0, GS_FF = 0xFF };
+#define STATE ((unsigned char)g_GameState)
+static inline void SetGameState(int s) { g_PrevGameState = g_GameState; g_GameState = s; }
+static inline int DivTime(void)
+{
+    int bit;
+    long d;
+    int q;
     int i;
-    for (;;) {
-        if (!D_004EE528) {
-            D_004EE520 = Now_66840();
-            D_004EE528 = 1;
+    long n;
+    int sh;
+    int c = (int)((float)((unsigned int)*(volatile int*)0x10000800 + (unsigned int)g_TimerAccum) / 5.76f);
+    /* The native DADDU/DSUBU path wraps machine words; perform arithmetic
+     * in the matching unsigned width before the target signed-word view. */
+    /* Divisor >4 and unsigned32 input imply0 <= c <2^30. Convert the
+     * actual int value directly to U64; the extra unsigned32 narrowing
+     * provided no value information and is not part of the clock operation. */
+    n = (long)((U64)g_TickCounter64 + c);
+    sh = 30;
+    d = 100;
+    bit = 1 << sh;
+    d <<= sh;
+    q = 0;
+    for (i = 0; i < sh + 1; i++) {
+        long r = (long)((U64)n - (U64)d);
+        if (r >= 0) {
+            n = r;
+            q += bit;
         }
-        SuspendThread_2(D_0048A048);
-        while (*(volatile int*)0x1000D000 & 0x100)
-            ;
-        while (*(volatile int*)0x1000D400 & 0x100)
-            ;
-        *(volatile int*)0x1000D020 = 0x400;
-        *(volatile int*)0x1000D080 = 0x70000000;
-        *(volatile int*)0x1000D010 = (unsigned int)&spr[4] & 0x0FFFFFFF;
-        *(volatile int*)0x1000D000 = 0x100;
-        __asm__ volatile ("sync");
-        {
-            Col_66840* fullScreen = &D_00539170;
-            float halfWidth = 0.5f * fullScreen->z;
-            float halfHeight = 0.5f * fullScreen->w;
-            Slot_66840* s = &g_Video.slot[D_00538C60];
-            s->vp[0] = fullScreen->x;
-            s->vp[1] = fullScreen->y;
-            s->vp[2] = fullScreen->z;
-            s->vp[3] = fullScreen->w;
-            s->b105 = 1;
-            s->b106 = 1;
-        }
-        Depth_66840(&g_Video.slot[D_00538C60], 0.0f, 1.0f);
-        Push_66840();
-        UnitMtx_66840(&g_Video.mtx[D_00538C64]);
-        D_00538C68 = 1;
-        D_005392D8 = D_004BC1B0;
-        while (*(volatile int*)0x1000D400 & 0x100)
-            ;
-        for (i = 0; i < 1; i++) {
-            unsigned char show;
-            short on;
-            int h;
-            D_004EE4F8 = D_0048A050 + 1;
-            XLib_NextFrame(&g_Video);
-            g_DrawMode = 0;
-            base.x = 1.0f;
-            base.y = 1.0f;
-            base.z = 1.0f;
-            base.w = 1.0f;
-            show = 1;
-            if (D_004EE4F0 && D_004EE500) {
-                if (D_004EE4E0) {
-                    if (D_004EE500->f28) {
-                        cHudLoading_ActivateHost(D_004EE500, 1);
-                        show = 0;
-                    }
-                } else if (D_004EE500->f24) {
-                    cHudLoading_ActivatePressX(D_004EE500, 1);
-                    show = 0;
-                }
-            }
-            if (show) {
-                h = D_004EE4F0 ? D_004EE518 : D_004EE518;
-                if (h) {
-                    float t = (float)(u64x)((int)Now_66840() % 100000) / 100000.0f;
-                    col.x = base.x;
-                    col.y = base.y;
-                    col.z = base.z;
-                    col.w = base.w;
-                    if (!D_004EE4F0)
-                        col.w = (t > 0.5f) ? 2.0f * (1.0f - t) : 2.0f * t;
-                    cFont_Display_charP_tRGBAR_int_int_etc(0.001f, D_004EE508, h, &col, -0x10E, -0xBE);
-                }
-            }
-            if (D_004EE500) {
-                u64x now = Now_66840();
-                cHudLoading_NextFrame((float)(now - D_004EE520) / 100000.0f, D_004EE500);
-                D_004EE520 = now;
-                cHudLoading_SetProgress((float)D_004EE4C8 / (float)D_004EE4D0, D_004EE500);
-                cHudLoading_Render(D_004EE500);
-                cTextSystem_Render(GetTextSystem());
-            }
-        }
-        D_00538C68 = 1;
-        D_00538C64--;
-        {
-            ZOff_66840(&g_Video.slot[D_00538C60]);
-            *(volatile int*)0x1000D420 = 0x400;
-            *(volatile int*)0x1000D480 = 0x70000000;
-            *(volatile int*)0x1000D410 = (int)&spr[4];
-            *(volatile int*)0x1000D400 = 0x100;
-            __asm__ volatile ("sync");
-            while (*(volatile int*)0x1000D400 & 0x100)
-                ;
-            ResumeThread(D_0048A048);
-        }
-        SleepThread();
+        d >>= 1;
+        bit >>= 1;
     }
+    return q;
 }
-static inline void merge_flush_func_00166840(void) {} /* merge_units */
+static inline U64 GetTicks(void) { return (U64)g_TickCounter64 + (unsigned int)(int)((float)((unsigned int)*(volatile int*)0x10000800 + (unsigned int)g_TimerAccum) / 5.76f); }
+static inline void InitVideo(cMachine* self, int flags, int a, int b, int c)
+{
+    XLib_Init(&g_Video, self->mScrResX, self->mScrResY, 0x20, a, flags, b, c);
+}
+static inline void SetFontScale(void) { D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * g_OptionsRecord->scale); }
+
+#pragma push
+#pragma enumsalwaysint off
+enum eDestinationType { eLOCAL=1,eSM=2,eREMOTE=4,eOWNER=8,eALL=5,eALLREGARDLESS=21,eDESTINATIONONLY=32 };
+#pragma pop
+struct cMessageName { char* m_text; };
+struct cMessage {
+ virtual ~cMessage();
+ cMessageName& mName;int mValidatorID,mSendTime,mUseTime,mNetObjectID,mPriority,mTransportFlags;eDestinationType mDestinationType;
+ cMessage(const cMessageName&);
+ virtual cMessage* Clone()const=0;
+ virtual int Pack(int,unsigned int*,int,int,int,unsigned char*);
+ virtual int getSOBJClassId()const;
+};
+namespace nMSGLIB {
+struct cNextFrameMsg:public cMessage { static cMessageName mName;cNextFrameMsg():cMessage(mName){} __declspec(weak) __declspec(DROPDTOR) ~cNextFrameMsg() {} virtual cMessage* Clone()const; };
+}
+namespace nMSGGAME {
+struct cPauseMusicMsg:public cMessage { unsigned char mPauseFlag;static cMessageName mName;cPauseMusicMsg(bool);__declspec(weak) __declspec(DROPDTOR) ~cPauseMusicMsg() {} virtual cMessage* Clone()const; };
+struct cStartLevelMsg:public cMessage { static cMessageName mName;cStartLevelMsg():cMessage(mName){}__declspec(weak) __declspec(DROPDTOR) ~cStartLevelMsg() {} virtual cMessage* Clone()const;virtual int getSOBJClassId()const; };
+}
+typedef char CheckMessage24[sizeof(cMessage)==0x24?1:-1];
+typedef char CheckPause28[sizeof(nMSGGAME::cPauseMusicMsg)==0x28?1:-1];
+
+static inline void ResetViewport(void)
+{
+    const tRECT& r = D_00539170; Viewport* v = &g_Video.vp[D_00538C60]; v->win = r;
+    v->isOnScreen = 1;
+    v->isDirty = 1;
+}
+static inline bool TestAndClear(unsigned char& f) { if (f) { f = 0; return true; } return false; }
+static inline unsigned char B3() { if (g_IsMultiplayer) return D_005721C0; return 1; }
+static inline unsigned short B4() { if (g_IsMultiplayer) return D_005721C0; return 1; }
+static inline int B5() { if (g_IsMultiplayer) return D_005721C0; return 1; }
+static inline unsigned char B6() { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline bool B1() { if (g_IsMultiplayer) return D_005721C0; return true; }
+static inline bool B2() { return g_IsMultiplayer ? D_005721C0 : true; }
+static inline unsigned short R1() { if (D_005723B0 == 1) return 0x668; return 0x667; }
+static inline unsigned short R2() { return D_005723B0 == 1 ? 0x668 : 0x667; }
+static inline int R3() { if (D_005723B0 == 1) return 0x668; return 0x667; }
+static inline unsigned short R4() { unsigned short r; if (D_005723B0 == 1) r = 0x668; else r = 0x667; return r; }
+typedef char* (*QMF)();
+/* Quit message box, used at both quit tests of NextFrame (one helper; the earlier unit had two bodies).
+ * The quit-message getter is held in the function-pointer local `pf`, declared before `fe`: the callee
+ * address is then a low-numbered virtual register, removed by the colourer's first simplify scan before
+ * `fe` is examined, so `fe` (24 neighbours instead of 25) is coloured after the message (retail: message
+ * s4, front end s5 at the first site; s2/s3 at the second). No instruction is added. */
+static inline void QuitBox(void)
+{
+ char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(D_0049C4B8); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID);
+}
+unsigned char cMachine::NextFrame()
+{
+    int currentTime;
+    int step;
+
+    cJoystick_Poll(&D_0055A300);
+    nGobjManager_PurgeRemovals();
+    currentTime = DivTime();
+    if (D_0048A018 == -1) D_0048A018 = currentTime;
+    step = (int)((u32)currentTime - (u32)D_0048A018);
+    step = (0 > step) ? 0 : step;
+    nCallback_Process(step, D_004FFBB7 ? 0 : step);
+    D_0048A018 = currentTime;
+    nGobjManager_PurgeRemovals();
+    if (this->mKeyboardHandlerEnabled) cMachine_KeyboardHandler(this);
+    {
+        int streamProcessCnt = cFileStreamMan_Process(GetFileStreamMan());
+        if (streamProcessCnt > 40) {
+            QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGGAME::cPauseMusicMsg(true), (&g_Game), 1);
+        } else if (streamProcessCnt == 0) {
+            QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGGAME::cPauseMusicMsg(false), (&g_Game), 1);
+        }
+    }
+    if (STATE == 1) {
+        App_BindIopRpc(this);
+        InitVideo(this, this->mVideoMode, 0x10, 0xFA0, 0x1F4);
+        D_005383D4 = this->mFrameRateCap;
+        SetFontScale();
+        cMachine_InitFonts(this);
+        if (D_004FFBB2) {
+            FrontEnd_CreateCanvas(g_Game.mFrontEnd, 0);
+            FrontEnd_SetLoadingScreen(g_Game.mFrontEnd, 1, 0, 0);
+        } else {
+            func_002C7C40(D_0049C458, 3000);
+        }
+        cGameSystem_InitFrontEnd((&g_Game));
+        SetGameState(2);
+    }
+    if (STATE == 2) {
+        cGameSystem_UpdateFrontEnd((&g_Game));
+        if (!cGameSystem_FrontEndRunning((&g_Game))) {
+            Renderer_Teardown(&g_Video);
+            SetGameState(11);
+        }
+    }
+    if (STATE == 3) {
+        cGameSystem_ShutdownFrontEnd((&g_Game));
+        if (g_Game.mFrontEnd->done) {
+            if (g_Game.mFrontEnd->multi) {
+                g_IsMultiplayer = 1;
+                if (g_Game.mFrontEnd->x32 && !g_Game.mFrontEnd->x33) {
+                    D_0048A008 = 1;
+                    SetGameState(5);
+                } else {
+                    SetGameState(14);
+                }
+            } else {
+                if (g_Game.mFrontEnd->x34) SetGameState(14);
+                else SetGameState(11);
+                g_IsMultiplayer = 0;
+                D_005721B8 = 0;
+            }
+        }
+    } else {
+        cGameFrontEnd_LobbyUpdate(g_Game.mFrontEnd);
+    }
+    if (STATE == 4) {
+        if (!String_CompareNoCase(g_Game.mFrontEnd->name, D_0049C460)) {
+            SetGameState(7);
+        } else {
+            if (!String_CompareNoCase(g_Game.mFrontEnd->name, D_0049C468)) cGameFrontEnd_BuildFinalMovie(g_Game.mFrontEnd);
+            SetGameState(8);
+        }
+        cGameFrontEnd_Suspend(g_Game.mFrontEnd, 0);
+    }
+    {
+        if (STATE == 9 || STATE == 10 || STATE == 11 || STATE == 12 || STATE == 8 || STATE == 7) {
+            u32 movieXInitFlags;
+            if (STATE == 9) {
+                while (!func_002C7CB0(g_Game.mFrontEnd)) ;
+                FrontEnd_SetLoadingScreen(g_Game.mFrontEnd, 0, 0, 0);
+            }
+            movieXInitFlags = this->mVideoMode | 8;
+            if (!(this->mVideoMode & 4)) movieXInitFlags |= 1;
+            InitVideo(this, movieXInitFlags, 0, -1, -1);
+            D_005383D4 = this->mFrameRateCap;
+            SetFontScale();
+            cMachine_InitFonts(this);
+            {
+                cJoystick& js = D_0055A300;
+                D_004EE480 = (js.buttons & 0x40) == 0;
+            }
+            cGameSystem_PlayMovie_void((&g_Game));
+            SetGameState(13);
+        }
+    }
+    if (STATE == 13) {
+        if (D_004FFC00) {
+            cJoystick& js = D_0055A300;
+            if (!D_004EE480) {
+                D_004EE480 = (js.buttons & 0x40) == 0;
+            } else if (js.buttons & 0x40) {
+                cGameSystem_EndMovie((&g_Game));
+                cJoystick_Debounce(&js);
+            }
+        }
+        cGameSystem_UpdateMovie((&g_Game));
+        if (!D_004FFC00) {
+            switch ((unsigned char)g_PrevGameState - 7) { /* states 7..12 */
+            case 0:
+            case 1:
+            case 2:
+                SetGameState(1);
+                break;
+            case 4:
+                SetGameState(14);
+                break;
+            case 5:
+                SetGameState(1);
+                break;
+            case 3:
+                SetGameState(2);
+                break;
+            default:
+                SetGameState(14);
+                break;
+            }
+            Renderer_Teardown(&g_Video);
+        }
+    }
+    if (STATE == 14) {
+        App_BindIopRpc(this);
+        cHogList_CloseAll(D_004FFB8C);
+        Renderer_Teardown(&g_Video);
+        InitVideo(this, this->mVideoMode, 0x10, 0x157C, -1);
+        D_005383D4 = this->mFrameRateCap;
+        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }
+        cMachine_InitFonts(this);
+        cMachine_NetInit(GetMachine());
+        SetGameState(18);
+        D_004EE470 = 1;
+    }
+    cMachine_NetUpdate(this);
+    if (STATE == 18) {
+        cSKM_GOBJ* man = g_LocalPlayer->man;
+        if (man) {
+            if (D_004EE470 && man->loading) {
+                cMan_CheckLoading((char*)man + 0x60);
+                if (!man->loading) {
+                    void* gui;
+                    cMachine_UnloadLoadingScreen(this);
+                    D_004EE470 = 0;
+                    g_LoadoutPending = 1;
+                    D_004EE478 = 0;
+                    cJoystick_Poll(&D_0055A300);
+                    if (g_IsMultiplayer) {
+                        gui = GuiManager_OpenGui(Gui_Manager(), D_0049C470, D_0049C488);
+                    } else {
+                        gui = GuiManager_OpenGui(Gui_Manager(), D_0049C490, D_0049C4A8);
+                    }
+                    Gui_Canvas()->AddWidget(gui, 0);
+                }
+            } else if ((unsigned char)g_LoadoutPending == 1) {
+                U64 time;
+                float fstep;
+                XLib_NextFrame(&g_Video);
+                ResetViewport();
+                time = GetTicks();
+                fstep = (float)(time - D_004EE478) / 100000.0f;
+                DequeueMessages();
+                nGobjManager_PurgeRemovals();
+                cMotionManager_NextFrame(fstep);
+                GuiManager_NextFrame(Gui_Manager(), fstep);
+                GuiCanvas_ProcessInput_void(Gui_Canvas());
+                Gui_Canvas()->NextFrame(fstep);
+                {
+                    void* gameSound = cSystemContainer_GetSystem((&g_Game), D_004F2CC0);
+                    QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGLIB::cNextFrameMsg(), gameSound, 1);
+                }
+                if (g_IsMultiplayer) {
+                    cHeadSet_NextFrame(0);
+                    if (D_00572400) {
+                        void* gui;
+                        g_LoadoutPending = 0;
+                        gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C470);
+                        if (gui) {
+                            Gui_Canvas()->RemoveWidget(gui);
+                            GuiManager_DestroyWidget(Gui_Manager(), gui, 1);
+                        }
+                        gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C490);
+                        if (gui) Gui_Canvas()->RemoveWidget(gui);
+                        while (cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, -1)) ;
+                        ((VObj*)g_LocalPlayer->man)->SetState(4);
+                    }
+                    if (((unsigned char(*)())cDME::Quit)()) QuitBox();
+                    if (TestAndClear(D_005723B8)) {
+                        cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);
+                        if (B3()) {
+                            cString title;
+                            cString message;
+                            std_basic_string_char_char_traits_char_ctor_charP(&title, nGlobalization_GetString_charP(D_0049C4C8));
+                            std_basic_string_char_char_traits_char_ctor_charP(&message, nGlobalization_GetString_charP(D_0049C4D8));
+                            {
+                                const char* m = std_basic_string_char_char_traits_char_c_str(&message);
+                                cGameFrontEnd_PushMessageBox(g_Game.mFrontEnd, 2, std_basic_string_char_char_traits_char_c_str(&title), m, 0, 0);
+                            }
+                            String_Dtor(&message, 0);
+                            String_Dtor(&title, 0);
+                        }
+                    }
+                }
+                Gui_Canvas()->Render();
+                D_004EE478 = time;
+            } else {
+                cSKM_GOBJ* m = g_LocalPlayer->man;
+                cScene* scene = cSceneManager_GetSceneBelongingTo(GetSceneManager(), m);
+                if (nActivation_IsActivationLoaded(scene->activation)) {
+                    cHud_LoadScopes(g_Hud);
+                    cJoystick_Debounce(&D_0055A300);
+                    SetGameState(15);
+                    QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGGAME::cStartLevelMsg(), (&g_Game), 1);
+                    cScreenFader_StartFade(g_Fader, 2.0f, 1);
+                    cScriptInterpreter_StartLevel(D_00555070);
+                    Game_ClearOtherAgentsB70((&g_Game));
+                    cBackpack_SaveCratesInfo();
+                }
+            }
+        }
+    }
+    if (STATE == 5) {
+        if (D_0048A008) {
+            InitVideo(this, this->mVideoMode, 0x10, -1, -1);
+            D_005383D4 = this->mFrameRateCap;
+            SetFontScale();
+            cMachine_InitFonts(this);
+            D_0048A008 = 0;
+        }
+        cMachine_ChooseNetworkServer(this);
+    }
+    if (STATE == 6) {
+        if (D_0048A020) {
+            char* value;
+            cMachine_InitDME();
+            value = cSFOini_GetKeyValue(D_0049C4E8);
+            D_004EE488 = value && atoi(value) == 1;
+            if (D_004EE488) cDME_ConnectToGame(0);
+            cMachine_CreateNetworkLobbyScreen(this);
+            D_0048A020 = 0;
+        }
+        if (!D_004EE488 && !D_004EE490) {
+            tServer server;
+            cDME_CreateServerList();
+            server.port = 0xE4A;
+            if (cDME_GetServerFromList(&server)) {
+                Net_RetryConnect(&server);
+                D_004EE490 = 1;
+            }
+        }
+        cMachine_UpdateNetworkLobbyScreen(this, D_005723F0, D_0048A028);
+        if (D_004EE488 || D_004EE490) {
+            int n = D_005723F0;
+            if (D_0048A028 - 1 == n) {
+                cMachine_DestroyNetworkLobbyScreen(this);
+                Renderer_Teardown(&g_Video);
+                SetGameState(9);
+            }
+        }
+    }
+    {
+        if (STATE == 15 || STATE == 19) {
+            if (g_IsMultiplayer) {
+                cNetObj_NextFrame();
+                if (STATE != 19 && ((unsigned char(*)())cDME::Quit)()) QuitBox();
+                if (TestAndClear(D_005723B8)) cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);
+            }
+            if (STATE == 19 && g_Fader->level == 0.0f && cGameSystem_AllAgentDataReceived((&g_Game))) SetGameState(20);
+            XLib_NextFrame(&g_Video);
+            ResetViewport();
+            DequeueMessages();
+            nGobjManager_PurgeRemovals();
+            QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGLIB::cNextFrameMsg(), (&g_Game), 1);
+            /* Access through the corresponding unsigned type is permitted for int
+     * storage. Keep the actual compound update and avoid a narrowing signed
+     * conversion on the stored result; no new object, volatility or barrier. */
+    ((u32&)g_TimerAccum) += (u32)*(volatile int*)0x10000800;
+            *(volatile int*)0x10000800 = 0;
+            cGameSystem_Render((&g_Game));
+            D_005392D8 = D_004BC1B0;
+            {
+                Viewport* v = &g_Video.vp[D_00538C60];
+                v->ominz = 0;
+                v->omaxz = 1.0f;
+                v->isDirty = 1;
+                v->isOrtho = 1;
+            }
+            {
+                void* m = &g_Video.view[D_00538C64];
+                __int128 t;
+                __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $0; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $0; sq %0, 0x0(%1)" : "=&r"(t) : "r"(m) : "memory");
+                D_00538C68 = 1;
+            }
+            cTextSystem_Render(GetTextSystem());
+            cMachine_CalcFrameTime(this, 1);
+        }
+    }
+    if (STATE == 20) {
+        EOLFlags* eolFlags;
+        cConsole_Deactivate(this->mConsole);
+        cMachine_UnloadLoadingScreen(this);
+        cGameSystem_Reset((&g_Game));
+        DELETE_DELAYS();
+        cHogList_CloseAll(D_004FFB8C);
+        Renderer_Teardown(&g_Video);
+        cMemMan_ReleaseBin(1);
+        D_00533CA0 = 0;
+        cMemMan_ReleaseBin(3);
+        eolFlags = &D_004FFD14;
+        if (eolFlags->skipEOL) SetGameState(1);
+        else SetGameState(12);
+    }
+    if (*(unsigned char*)&g_GameState == 16) {
+        signed char t = g_PrevGameState; g_PrevGameState = g_GameState; g_GameState = t;
+    }
+    return 1;
+}
+
+#if __option(RTTI)
+#error native game RTTI policy must remain off through EOF
+#endif
+static inline void merge_flush_func_00167C40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00166840 */
+/* merge_units: end func_00167C40 */

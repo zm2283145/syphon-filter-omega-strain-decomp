@@ -2738,7 +2738,7 @@ segments:
       - [0x285370, c, Libs/SFOLib/Source/man_3]
       - [0x285D40, c, Libs/SFOLib/Source/man_13]
       - [0x286AD0, c, Libs/SFOLib/Source/man_6]
-      - [0x2870C0, asm]
+      - [0x2870C0, c, Libs/SFOLib/Source/man/func_003870C0]
       - [0x289A50, c, Libs/SFOLib/Source/man_7]
       - [0x28A620, c, Libs/SFOLib/Source/man_8]
       - [0x28C5E0, c, Libs/SFOLib/Source/man_10]

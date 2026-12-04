@@ -140,3 +140,4 @@ __ct__6tIRGBAFiiii = 0x00379760;
 D_0059A980 = 0x0059A980;
 D_0059C980 = 0x0059C980;
 D_01FF0000 = 0x01FF0000;
+cMan_ManRender = 0x003870C0; /* the C++ unit defines ManRender__4cManFR9cSkeletonUiiii; asm callers use the config name */

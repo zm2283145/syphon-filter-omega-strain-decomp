@@ -1,4 +1,4 @@
-"""Retail VU instruction subset shared by the particle and shadow packet checks."""
+"""Execute the retail VU instruction subset used by the packet and visibility checks."""
 
 import re
 import struct
@@ -9,15 +9,22 @@ LANES = "xyzw"
 
 
 def execute(program, pc, end, mem, vf, vi, cycle_limit):
-    """Execute the paired operations used by the packet checks, stopping before end."""
+    """Stop before end, or execute through the E-bit delay pair when end is None."""
     q = literal = clip_flags = cycle = 0
     div_ready = {}
     clip_ready = {}
+    sign_ready = {}
+    sign_flags = 0
     pending = None
     while pc != end:
         assert cycle < cycle_limit, (pc, end)
-        _, upper, lower, _, target = program[pc]
+        _, upper, lower, flags, target = program[pc]
+        if end is None and "E" in flags:
+            end = pc + 2
         q = div_ready.get(cycle, q)
+        if cycle in sign_ready:
+            mask, flags = sign_ready[cycle]
+            sign_flags = (sign_flags & ~mask) | flags
         if cycle in clip_ready:
             clip_flags = ((clip_flags << 6) | clip_ready[cycle]) & 0xFFFFFF
         branch, pending = pending, None
@@ -50,7 +57,9 @@ def execute(program, pc, end, mem, vf, vi, cycle_limit):
                             b = vf[rhs[:-1]][LANES.index(rhs[-1])]
                         else:
                             b = vf[rhs][k]
-                        if op.startswith("MADD"):
+                        if op == "MAX":
+                            value = max(a, b)
+                        elif op.startswith("MADD"):
                             value = vf["ACC"][k] + a * b
                         elif op.startswith("MUL"):
                             value = a * b
@@ -62,6 +71,10 @@ def execute(program, pc, end, mem, vf, vi, cycle_limit):
                             raise AssertionError(upper)
                         value = f32(value)
                     writes.append((dst, k, value))
+                if not op.startswith("FTOI"):
+                    changed = sum(0x80 >> k for _, k, _ in writes)
+                    negative = sum(0x80 >> k for _, k, v in writes if v < 0)
+                    sign_ready[cycle + 4] = (changed, negative)
         op, _, args = lower.partition(" ")
         dst, *src = args.split(", ")
         if op.startswith(("LQ.", "LQI.", "SQI.", "SQ.", "ISW.", "ILW.", "ILWR.")):
@@ -116,6 +129,14 @@ def execute(program, pc, end, mem, vf, vi, cycle_limit):
             div_ready[cycle + 7] = f32(numerator / denominator)
         elif op == "FCAND":
             vi[dst] = int(bool(clip_flags & int(src[0], 16)))
+        elif op == "FCGET":
+            vi[dst] = clip_flags & 0xFFF
+        elif op == "FCSET":
+            clip_flags = int(src[0], 16)
+        elif op == "FMAND":
+            # The visibility program reads sign bits only.
+            assert not (vi[src[0]] & ~0xF0)
+            vi[dst] = sign_flags & vi[src[0]]
         elif op == "FCOR":
             vi[dst] = int((clip_flags | int(src[0], 16)) == 0xFFFFFF)
         elif op == "LOI":

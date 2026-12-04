@@ -111,7 +111,8 @@ static inline void merge_flush_func_0018A8F0(void) {}
 /* merge_units: begin func_0018A950 */
 #pragma push /* merge_units */
 /* cHuman::HandleDeath (retail 0x18A950, 7240 bytes) - function-level MATCH (tools/check_match.py, mw38, ten aliases).
- * Cleaner version of work2_handledeath/final.c (2026-12-03, work2_handledeath_clean). Same externs, aliases and rodata.
+ * Device-free version (2026-12-03, work2_gameclean/handledeath) of work2_handledeath_clean/final_clean.c.
+ * Same externs, aliases and rodata. No register-tying asm statements remain.
  *
  * Build settings (plausibly original, replace `always_inline on`):
  *   exceptions off, inline_bottom_up on, inline_depth(5), inline_max_size(512).
@@ -128,10 +129,16 @@ static inline void merge_flush_func_0018A8F0(void) {}
  *    hand-inlined)
  *  - the open-coded duplicate of the first name clear: QZero_L is used for every clear
  *
- * Devices REMAINING (search DEVICE):
- *  - `Anim_L* an = this;` + `asm { move s3, an }` in Anim_L::InstallPacket (register tying, emits nothing)
- *  - `asm { move s0, px }` in TailA_L (register tying, emits nothing)
- *    Without the two statements: 7240 bytes, 11 words, all GPR colours (stream s0 / instruction s3 / checkpoints s1).
+ *  - the two Metrowerks asm register-tying statements (`asm { move s3, an }` with the `an` copy of `this` in
+ *    Anim_L::InstallPacket, `asm { move s0, px }` in TailA_L). Replaced by two declaration changes in TailA_L:
+ *      1. `Name_L* nm = &tmp;` is declared before `Sel_L* ps = &sel;` (the name argument is set up before the
+ *         packet pointer, so the packet pointer no longer overlaps the name-terminator temporary);
+ *      2. the animation system pointer is a TailA_L local `Sys_L* sys` (declared with the other locals, assigned
+ *         `sys = &actor->sys;` right before `sys->anim.InstallPacket(sel)`, the same pattern as TailB_L/TailC_L)
+ *         instead of a local of the nested An_L() helper, so it is numbered before the packet pointer.
+ *    Together they bring the packet pointer below the colouring limit (24 neighbours, limit 25) in the first
+ *    simplify pass, which gives retail's order: checkpoints s0, instruction s1, stream s3, packet s1, px s0.
+ * Devices REMAINING: none.
  * Retail-faithful constructs kept:
  *  - QZero_L / QCopy_L: 3 x 16-byte sq/lq loops as Metrowerks asm (retail has addi/bgtz loops with a leading nop;
  *    128-bit copy idiom). QZero_L is `asm volatile`: with a plain asm block the compiler treats `name` as never
@@ -1115,18 +1122,12 @@ typedef char playback_group_extent_is_8[(sizeof(cSkaPlaybackGroupId)==8)?1:-1];
 inline void Anim_L::InstallPacket(const Sel_L& packet)
 {
     const cSkaNode* out;
-    /* DEVICE (register tying, see the asm statement after the AddRequest call): named copy of `this`. */
-    Anim_L* an = this;
     cSkaPlaybackGroupId y(-1);
     packet.GetAnimationAndPlaybackGroupId(out,y,*(const cSkaAnimationSet*)this->model);
     if (out) {
         cSkaCrossFadeDuration vec(this->b5 ? this->v : cSkaCrossFadeDuration(cSkaAnimationSet_DefaultCrossFadeDuration(this->model)));
         this->b5 = 0;
         NativeEventAddRequest((cSkaRequestStream*)this, *out, packet.GetInstruction(), vec, y, cSkaAnimEndedMessage(), cSkaAnimEndedMessage(), packet.GetAnimCheckpoints(), packet.GetDuration(), func_0018A2C0(&packet));
-        /* DEVICE: Metrowerks asm register-tying statement. Coalesces the stream pointer with physical s3
-         * (retail colour); the self-move is deleted, nothing is emitted. Without it the pointer is coloured s0
-         * and the instruction/checkpoint temporaries s3/s1 (11 words). */
-        asm { move s3, an }
     }
 }
 typedef struct { char pad[0x2D74]; int voiceId; char pad2[0x2D8C - 0x2D78]; int f2DEC; } V60_L;
@@ -1181,24 +1182,23 @@ static inline void TailA_L(Act_L* actor, unsigned char k1)
     XC x;
     Sel_L sel;
     XC* px;
+    Sys_L* sys;
     x.AddC(5, k1, actor, 1);
     unsigned char one = 1;
     px = &x;
     px->AddC(6, k1, actor, one);
     NmI_L(&tmp, D_0049DBC0);
     {
+        Name_L* nm = &tmp;
         Sel_L* ps = &sel;
         ps->mode = Sel_L::NAME;
-        { Name_L* nm = &tmp; cString16N_3_ctor_cString16NR(ps->sub.c, nm); }
-        /* DEVICE: Metrowerks asm register-tying statement. Keeps the checkpoint pointer on physical s0 (retail
-         * colour) once the stream pointer is tied to s3; nothing is emitted. Placed directly after a call so
-         * it does not fence the scheduler inside a block. */
-        asm { move s0, px }
+        cString16N_3_ctor_cString16NR(ps->sub.c, nm);
         ps->f48 = cSkaRequestStream::INSTRUCTION_InterruptCurrentAnimations_PlayThenResumePrevious;
         cSkaAnimCheckpoints_ctor_cSkaAnimCheckpointsR(&ps->x, *(X_L*)px);
         ps->f98 = -1.0f;
         ps->f9C = 0;
-        An_L(actor)->InstallPacket(sel);
+        sys = &actor->sys;
+        sys->anim.InstallPacket(sel);
         XDtorN2_L((X_L*)((char*)&sel + 0x4C));
     }
     XDtor_L((X_L*)&x);

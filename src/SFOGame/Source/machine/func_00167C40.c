@@ -13,14 +13,21 @@
  * a1 (retail: a2/a3). The build compiles this file after Node_4.c, the part of Node.cc with that compare (path.cc
  * calls no such helper). Compiled alone it differs in 9 words at 0xA40-0xA84.
  *
- * Remaining matching devices (each also commented where it is used):
- * - QuitBoxA holds the quit-message callee in the function-pointer local `pf`, declared before `fe`; this orders
- *   the callee-saved registers as retail (message s4, front end s5). No instruction is added.
- * - inherited from the earlier lane base: the `i < sh + 1` bound of the divide loop in DivTime (retail computes
- *   sh + 1 at run time), the `((T(*)())f)()` cast calls that give retail's lui/addiu/jalr calls to the cDME
- *   inlines, and GCC-style asm for the VU0 identity-matrix store (sqc2/qmfc2/pcpyud/pexcw).
- * Removed: the Metrowerks asm register tie (`move a2, i / move a3, r`) with its merged VPTicks inline, and
- * `#pragma opt_rotateloops off`.
+ * Idioms kept (work2_gameclean review, each judged below; none emits extra code):
+ * - QuitBox holds the quit-message getter in the function-pointer local `pf`, declared before `fe` (register
+ *   order of the callee-saved values; see the comment at QuitBox). The same body now serves both call sites
+ *   (QuitBoxB removed), which is what one original inline expanded twice looks like.
+ * - `((T(*)())f)()` calls of the cDME getters: mwcc b38 emits lui/addiu/jalr for ANY explicitly cast function
+ *   designator (identity cast or static_cast, also inside an inline helper) and folds every uncast or propagated
+ *   form to jal; `#pragma far_call` loads the address gp-relative instead. So retail's source called these three
+ *   functions through a cast or pointer expression; the cast is the smallest spelling of that.
+ * - `i < sh + 1` in DivTime: retail keeps the shift count in a register (li v1,30; sllv; dsllv) and computes
+ *   sh + 1 into it once before the loop (addiu v1,v1,1; slt i,v1). b38 calls __udivdi3 for a 64-bit / 100, so
+ *   the shift/subtract loop is hand-written in the original and `sh + 1` iterations is its literal bound
+ *   (`i <= sh` compiles to different code). Judged original, not a device.
+ * - GCC-style asm for the VU0 identity-matrix store (sqc2/qmfc2/pcpyud/pexcw).
+ * Removed earlier: the Metrowerks asm register tie (`move a2, i / move a3, r`) with its merged VPTicks inline, and
+ * `#pragma opt_rotateloops off`. No register-tying asm remains.
  *
  * Integration: the message destructors (cStartLevelMsg 0x169210 and cPauseMusicMsg 0x169270, owned by machine_9;
  * cNextFrameMsg 0x133900, owned elsewhere) are user-declared weak and placed in .dtors_drop, so only NextFrame lands
@@ -312,24 +319,15 @@ static inline unsigned short R1() { if (D_005723B0 == 1) return 0x668; return 0x
 static inline unsigned short R2() { return D_005723B0 == 1 ? 0x668 : 0x667; }
 static inline int R3() { if (D_005723B0 == 1) return 0x668; return 0x667; }
 static inline unsigned short R4() { unsigned short r; if (D_005723B0 == 1) r = 0x668; else r = 0x667; return r; }
-static inline void PushQ(FrontEnd* fe, char* title, char* msg, int resetID) { cGameFrontEnd_PushMessageBox(fe, 2, title, msg, Gui_Canvas(), resetID); }
-static inline FrontEnd* FE() { return g_Game.mFrontEnd; }
-static inline void PQP(char* title, int resetID, char* msg, FrontEnd* fe) { cGameFrontEnd_PushMessageBox(fe, 2, title, msg, Gui_Canvas(), resetID); }
 typedef char* (*QMF)();
-static inline void PQF(char* title, int resetID, QMF pf, FrontEnd* fe) { cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID); }
-static inline void PQG(char* title, int resetID, FrontEnd* fe, QMF pf) { cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID); }
-/* MATCHING DEVICE (work2_machine): the quit-message callee address is held in the
- * function-pointer local `pf`, declared before `fe`. This gives the jalr-address value a
- * low virtual-register index, so mwcc's simplify pass removes it before it visits `fe`;
- * `fe` then drops below the colour limit and is coloured after the message temp
- * (retail: message s4, front end s5). No instruction is added. */
-static inline void QuitBoxA(void)
+/* Quit message box, used at both quit tests of NextFrame (one helper; the earlier unit had two bodies).
+ * The quit-message getter is held in the function-pointer local `pf`, declared before `fe`: the callee
+ * address is then a low-numbered virtual register, removed by the colourer's first simplify scan before
+ * `fe` is examined, so `fe` (24 neighbours instead of 25) is coloured after the message (retail: message
+ * s4, front end s5 at the first site; s2/s3 at the second). No instruction is added. */
+static inline void QuitBox(void)
 {
  char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(D_0049C4B8); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID);
-}
-static inline void QuitBoxB(void)
-{
-    char* title; int resetID; FrontEnd* fe; char* msg; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(D_0049C4B8); resetID = R1(); fe = g_Game.mFrontEnd; msg = ((char*(*)())cDME_GetQuitMessage)(); cGameFrontEnd_PushMessageBox(fe, 2, title, msg, Gui_Canvas(), resetID);
 }
 unsigned char cMachine::NextFrame()
 {
@@ -525,7 +523,7 @@ unsigned char cMachine::NextFrame()
                         while (cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, -1)) ;
                         ((VObj*)g_LocalPlayer->man)->SetState(4);
                     }
-                    if (((unsigned char(*)())cDME::Quit)()) QuitBoxA();
+                    if (((unsigned char(*)())cDME::Quit)()) QuitBox();
                     if (TestAndClear(D_005723B8)) {
                         cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);
                         if (B3()) {
@@ -603,7 +601,7 @@ unsigned char cMachine::NextFrame()
         if (STATE == 15 || STATE == 19) {
             if (g_IsMultiplayer) {
                 cNetObj_NextFrame();
-                if (STATE != 19 && ((unsigned char(*)())cDME::Quit)()) QuitBoxB();
+                if (STATE != 19 && ((unsigned char(*)())cDME::Quit)()) QuitBox();
                 if (TestAndClear(D_005723B8)) cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);
             }
             if (STATE == 19 && g_Fader->level == 0.0f && cGameSystem_AllAgentDataReceived((&g_Game))) SetGameState(20);

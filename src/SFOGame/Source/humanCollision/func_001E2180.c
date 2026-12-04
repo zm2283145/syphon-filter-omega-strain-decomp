@@ -1,7 +1,8 @@
 /* 001E2180 ActorPhys_RunResponse = cHumanCollisionRoutine::NextFrame_FloorCollision(cSystem&, float, float,
  * const cArray<cCollisionFace>&, const cVector&, const cVector&) (humanCollision.cc), 12016 bytes.
- * OFFICIAL function-level MATCH (mw38) with the three constructor aliases listed in final_integration.md
- * (build/agents/work2_actorphys/offchk.py runs the unmodified tools/check_match.py with them).
+ * OFFICIAL function-level MATCH (mw38). Clean follow-up of the published unit (commit 10e83b27): same structure,
+ * same integration (constructor aliases, DROP section), with every register tie except HoldA_L, the `.word` self-move
+ * and 37 unused helpers removed.
  *
  * Build mode: `#pragma inline_bottom_up on` with the default inliner size limits (retail's mode). Header inlines that
  * retail expands only in the last inliner round carry PAD (see below); everything else is expanded normally.
@@ -9,17 +10,22 @@
  * the retail routines cVector_ctor_void / cVector_ctor_cVectorR / cVector_ctor_float_float_float_float; this unit's
  * own copies are weak and dropped (DROP).
  *
- * MATCHING DEVICES (each is also marked at its site or at the helper that carries it):
+ * How the former register ties were replaced (compiler model: the colourer takes virtual registers in descending
+ * number, lowest free register; named locals are numbered in declaration order, helper parameters/locals at inlining,
+ * expression temporaries at code generation, so they are the highest):
+ *  - `const float` locals: a const float local is materialised at its declaration, so its register is numbered
+ *    before the temporaries of the expression that uses it (fudge, k, c, zc). A const float declared between a store
+ *    and the re-read of the stored member also keeps the re-read alive until the backend's store-to-load forwarding,
+ *    which leaves retail's `mov.s $f1,$f1` at +0x29FC (no `.word` needed).
+ *  - plain accessor inlines (W_L, GetYv_L, GetZv_L) instead of named float locals, so the loaded value is a temporary.
+ *  - declaration order of locals (pb/dt2 before l/z/pa; b before a; nz before top; d before sb; s before d) and
+ *    parameter order of the copy helper Cp2d_L.
+ *  - LtP_L/GtP_L take the two vectors by reference and read b.z before a.z into locals (no PAD, no ties).
+ *
+ * MATCHING DEVICES that remain (each is also marked at its site or at the helper that carries it):
  *  PAD      no-code statements (320 x `(void)0;`) that make a header inline too big for the bottom-up inliner, so it
  *           is expanded one level in the last round like retail's (larger) original. Steers stack-slot order and
  *           virtual-register creation order. On VV::operator- and the helpers that own a late stack local.
- *  TIES     Metrowerks asm statements `mov.s fN, var` / `move rN, var` naming a physical register: the colourer
- *           merges the variable with that register and the self-move is deleted (nothing is emitted). Used for float
- *           temporaries in the floor-force block, the two clamps, the length/dot block, the copy helpers, the
- *           ledge-space compare helpers (LtP_L/GtP_L).
- *  SELFMOV  retail keeps `mov.s $f1,$f1` at +0x29FC between the two halves of the 0.2f constant load. CW deletes every
- *           compiler-generated self-move, so that constant is loaded by a short asm block (lui / .word 0x46000846 /
- *           ori inside .set noreorder, then mtc1). Same idiom as the published Max3_ helper in playerControls_6.c.
  *  NOREORD  `asm { .set noreorder / move a0, x / .set reorder }` before two calls (Ray constructor argument in
  *           RayQInit_L, Los_CombineResult): fixes a0 before the pass-1 scheduler can prefer the other argument.
  *  FRAMEREL `(V4*)&l10D0 - 158` names the level-0 temporary reserved by Cp5c_L's by-value parameter (same device as
@@ -30,8 +36,7 @@
  *           (spill-slot order); FSc_L -> FSb_L two-level forwarding for the face block (same purpose).
  *  A2/xx    assignment through a copy helper with a dead `xx` pointer local (second materialisation of an address).
  *  Inherited from the prior candidate: the raw-offset structs and the *_L helper spellings, `asm { nop }` before
- *  `goto tail`, zero-initialised asm min/max helpers. */
-#pragma cplusplus on
+ *  `goto tail`, zero-initialised asm min/max helpers. */#pragma cplusplus on
 #pragma inline_bottom_up on
 /* MATCHING DEVICE (PAD): no-code statements that make a header inline too big for the bottom-up inliner, so it is
  * expanded one level in the last round like the (larger) retail original; steers stack-slot/vreg creation order. */
@@ -46,14 +51,12 @@ extern "C" { void cVector_ctor_void(void*); V4* cVector_ctor_cVectorR(V4*, V4*);
 static inline void Q1T_L(void* d0, const void* s0) { const void* xx = s0; const void* yy = s0; void* d = d0; __int128 q; const void* s = s0; asm volatile { lq q, 0x0(s); sq q, 0x0(d) } }
 /* MATCHING DEVICE (A2/xx): copy helper with a dead `xx` pointer local, second materialisation of an address (used directly and through VV::A2). */
 static inline void Q1D_L(void* d0, const void* s0) { const void* xx = s0; void* d = d0; __int128 q; const void* s = s0; asm volatile { lq q, 0x0(s); sq q, 0x0(d) } }
-static inline void Q1E_L(void* d0, const void* s0) { void* xx = d0; void* d = d0; __int128 q; const void* s = s0; asm volatile { lq q, 0x0(s); sq q, 0x0(d) } }
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
 /* DROP: out-of-line copies of the header-inline vector constructors are weak and discarded by the link script; calls
  * to them resolve to the retail routines through config/extra.ld aliases (see integration notes). */
 #define DROP __declspec(weak) __declspec(DROPDTOR)
 class VV { public: float x, y, z, w; DROP VV() { cVector_ctor_void(this); } DROP VV(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } DROP VV(const VV& o) { cVector_ctor_cVectorR((V4*)this, (V4*)&o); } VV& operator=(const VV& o) { VV* pd = this; const VV* ps = &o; __int128 q; asm volatile { lq q, 0x0(ps); sq q, 0x0(pd) } return *this; } VV& W1() { w = 1.0f; return *this; } VV& W1p() { VV* pv = this; pv->w = 1.0f; return *pv; } VV& A2(const VV& o) { Q1D_L(this, &o); return *this; } VV& A3(const VV& o) { Q1T_L(this, &o); return *this; } VV operator-(const VV& b) const { PAD VV t; cVector_VU0Add((V4*)&t, (V4*)this, (V4*)&b); return t; } } __attribute__((aligned(16)));
 
-static inline VV SubVI(const VV& a, const VV& b);
 #define AV(v) (*(VV*)&(v))
 class Ctl_L {
 public:
@@ -139,22 +142,6 @@ void cHumanCollisionRoutine_DetectForWater(Phys_L*, V4*, V4*, V4*);
 class PL { public: V4 r, q; PL(const PL& o) { cQuatVec_ctor_cQuatVecR(this, &o); } };
 static inline PL* InvP_L(const PL& p) { PAD  V4 t[2]; return (PL*)cQuatVec_Invert(cQuatVec_ctor_cQuatVecR(t, &p)); }
 static inline float MinZ_L(float a, float b) { float r = 0.0f; asm { min.s r, a, b } return r; }
-static inline VV Lerp_L(const VV& a, const VV& b, float k)
-{
-    VV t; int tk;
-    const VV* pa = &a; const VV* pb = &b; VV* pt = &t;
-    asm {
-        lqc2 vf1, 0x0(pa)
-        lqc2 vf2, 0x0(pb)
-        mfc1 tk, k
-        qmtc2.ni tk, vf3
-        vaddax.xyzw ACC, vf1, vf0x
-        vmaddax.xyzw ACC, vf2, vf3x
-        vmsubx.xyzw vf4, vf1, vf3x
-        sqc2 vf4, 0x0(pt)
-    }
-    return t;
-}
 static inline void QM_L(void* m, void* q) { __asm__ volatile("lqc2 vf1, 0x0(%1); vadd.xyzw vf2, vf1, vf1; vaddw.xyz vf3, vf0, vf0w; vmulx.w vf8, vf0, vf0x; vmulx.w vf9, vf0, vf0x; vmuly.xyzw vf5, vf1, vf2y; vmulz.xyzw vf6, vf1, vf2z; vmulx.xyzw vf4, vf1, vf2x; vmulx.w vf10, vf0, vf0x; vsubay.x ACC, vf3, vf5y; vmsubz.x vf8, vf3, vf6z; vsubw.x vf9, vf5, vf6w; vaddw.x vf10, vf6, vf5w; vaddw.y vf8, vf4, vf6w; vsubax.y ACC, vf3, vf4x; vmsubz.y vf9, vf3, vf6z; vsubw.y vf10, vf6, vf4w; vsubw.z vf8, vf4, vf5w; vaddw.z vf9, vf5, vf4w; vsubax.z ACC, vf3, vf4x; vmsuby.z vf10, vf3, vf5y; sqc2 vf0, 0x30(%0); sqc2 vf8, 0x0(%0); sqc2 vf9, 0x10(%0); sqc2 vf10, 0x20(%0)" : : "r"(m), "r"(q) : "memory"); }
 static inline float Dot3_L(V4* a, V4* b)
 {
@@ -177,7 +164,6 @@ static inline float Dot3_L(V4* a, V4* b)
 static inline VV SubV_L(const VV& a, const VV& b) { PAD  VV t; cVector_VU0Subtract((V4*)&t, (V4*)&a, (V4*)&b); return t; }
 static inline VV SubB_L(const VV& a, const VV& b) { PAD  VV t; V4* s = (V4*)&b; cVector_VU0Add((V4*)&t, (V4*)&a, s); return t; }
 static inline VV SubVS_L(const VV& a, const VV& b) { PAD  VV t; V4* s = (V4*)&a; cVector_VU0Subtract((V4*)&t, s, (V4*)&b); return t; }
-static inline VV SubVI(const VV& a, const VV& b) { return SubVS_L(a, b); }
 extern V4 g_GameGravity;
 static inline unsigned char IsZero4_L(V4* v)
 {
@@ -315,26 +301,7 @@ struct St_L { VV a; VV b; float c; };
 static inline void ZQ_L(void* v) { asm { sq zero, 0(v) } }
 static inline float AbsF_L(float a) { float r; asm { abs.s r, a } return r; }
 static inline float PlaneH_L(V4* pl, float px, float py) { PAD  float d, z, c = cPlane_C(pl); z = 0.0f; if (z != c) { V4 t; float h = -Plane_HeightAt(pl, cVector_ctor_float_float_float_float(&t, px, py, z, 1.0f)); d = h / cPlane_C(pl); } else d = z; return d; }
-static inline float PlaneH_old(V4* pl, float px, float py)
-{
-    float d;
-    if (cPlane_C(pl) != 0.0f) {
-        V4 t;
-        float h = -Plane_HeightAt(pl, cVector_ctor_float_float_float_float(&t, px, py, 0.0f, 1.0f));
-        d = h / cPlane_C(pl);
-    } else d = 0.0f;
-    return d;
-}
 static inline unsigned char Steep_L(const VV& t) { V4* tp = (V4*)&t; return AbsF_L(tp->z) > 0.5f; }
-static inline unsigned char Steep_old(V4* pl)
-{
-    V4 t;
-    t = *(V4*)&cVector_Copy_WSet0(pl);
-    V4* tp = &t;
-    int r = 1;
-    if (AbsF_L(tp->z) <= 0.5f) r = 0;
-    return r;
-}
 static inline unsigned char NLt0_L(float a) { return a >= 0.0f; }
 static inline void InitSphZ_L(Res_L* r, V4* a, V4* b, V4* d, float x, float y, float z) { float xx = x, yy = y; cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc(r, a, xx, yy, yy, z, xx, b, d, 0); }
 static inline V4* ZeroFZ_L(float z) { if (!D_004E1D88) { D_004E1D90F.x = z; D_004E1D88 = 1; D_004E1D90F.y = z; D_004E1D90F.z = z; D_004E1D90F.w = z; } return &D_004E1D90F; }
@@ -360,6 +327,7 @@ static inline void RayQInit_L(RayQ_L* q, V4* to, V4* from) { PAD
 static inline V4I* Zero_L() { if (!D_004E1D88) { D_004E1D90.x = 0; D_004E1D88 = 1; D_004E1D90.y = 0; D_004E1D90.z = 0; D_004E1D90.w = 0; } return &D_004E1D90; }
 static inline V4* XfP_L(const VV& v, void* plc) { return cVector_Transform_cQuaternionR_cVectorR(v, cQuatVec_Rotation(plc), cQuatVec_Translation(plc)); }
 static inline float GetZv_L(const V4& v) { return v.z; }
+static inline float GetYv_L(const V4& v) { return v.y; }
 static inline float GetZ_L(const VV& v) { const VV* pv = &v; return pv->z; }
 static inline float W_L(Root_L* r) { return r->fD0; }
 static inline unsigned char Both2_L(float a, Root_L* rt) { unsigned char r = 0; if (a > 0.0f && W_L(rt) > 0.0f) r = 1; return r; }
@@ -425,24 +393,6 @@ static inline VV SubV2_L(V4* a, V4* b) { PAD  V4 t; cVector_ctor_void(&t); cVect
 static inline VV SubR2_L(V4* a, const VV& b) { PAD  V4 t; cVector_ctor_void(&t); cVector_VU0Add(&t, a, (V4*)&b); return *(VV*)&t; }
 static inline const VV* P_L(const VV& v) { return &v; }
 static inline VV SubtractV_L(V4* a, V4* b) { PAD  V4 t; cVector_ctor_void(&t); cVector_VU0Subtract(&t, a, b); return *(VV*)&t; }
-static inline void LerpTo_L(V4* out, V4* a, V4* b, float k)
-{
-    V4 t; V4* pt; int tk;
-    cVector_ctor_void(&t);
-    V4* pa = a; V4* pb = b;
-    pt = &t;
-    asm {
-        lqc2 vf1, 0x0(pa)
-        lqc2 vf2, 0x0(pb)
-        mfc1 tk, k
-        qmtc2.ni tk, vf3
-        vaddax.xyzw ACC, vf1, vf0x
-        vmaddax.xyzw ACC, vf2, vf3x
-        vmsubx.xyzw vf4, vf1, vf3x
-        sqc2 vf4, 0x0(pt)
-    }
-    cVector_ctor_cVectorR(out, &t);
-}
 
 static inline float ClampX_L(float x, float lo, float hi) { float r = 0.0f; float l = lo; float xx = x; float h = hi; asm { max.s r, xx, l; min.s r, r, h } return r; }
 static inline float ClampY_L(float x, float lo, float hi) { float r = 0.0f; float xx = x; float l = lo; asm { max.s r, xx, l; min.s r, r, hi } return r; }
@@ -450,28 +400,6 @@ static inline float ClampF_L(float x, float lo, float hi) { float r; asm { max.s
 static inline unsigned char HasB0_L(Root_L* r) { return r->iB0 != 0; }
 static inline void SubTo_L(V4* out, V4* a, V4* b) { PAD  V4 t; cVector_ctor_void(&t); cVector_VU0Add(&t, a, b); cVector_ctor_cVectorR(out, &t); }
 static inline void Q1_L(void* d0, const void* s0) { void* d = d0; __int128 q; const void* s = s0; asm volatile { lq q, 0x0(s); sq q, 0x0(d) } }
-static inline unsigned char IsZero3_L(V4* v)
-{
-    int k, fl; unsigned char r;
-    asm {
-        .set noreorder
-        lqc2 vf1, 0(v)
-        vaddx.xyz vf1, vf1, vf0x
-        and r, zero, zero
-        ori k, zero, 0xE
-        vnop
-        vnop
-        vnop
-        vnop
-        cfc2.ni fl, vi17
-        bne k, fl, done
-        nop
-        ori r, zero, 1
-    done:
-        .set reorder
-    }
-    return r;
-}
 static inline void Norm3_L(V4* v) { __asm__ volatile("lqc2 vf1, 0x0(%0); vmul.xyz vf2, vf1, vf1; vmulax.w ACC, vf0, vf2x; vmadday.w ACC, vf0, vf2y; vmaddz.w vf3, vf0, vf2z; vrsqrt Q, vf0w, vf3w; vwaitq; vmulq.xyz vf1, vf1, Q; sqc2 vf1, 0x0(%0)" : : "r"(v) : "memory"); }
 static inline void ObjUpd_L(void* o) { cPointMass_ClearForce(o); cPointMass_ClearAcceleration(o); cPointMass_ClearVelocity(o); }
 
@@ -511,29 +439,6 @@ static inline unsigned char IsZero3i_L(V4* v)
     }
     return r;
 }
-static inline void Tele_L(Root_L* r0, V4* e0, V4* e90, const VV& v)
-{ PAD 
-    char* id;
-    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(r0)) {
-        cSkaAnimAnchor_TreeNode_UpdateTransform(r0);
-        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r0);
-    } else {
-        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r0) + 0x50;
-    }
-    cVector_Rotate_cQuaternionR((V4*)&v, id);
-    if (*cVector_W((V4*)&v) == 1.0f) {
-        cVector_Translate((V4*)&v, e0);
-    } else {
-        VV l200 = cVector_opMul(AV(*e0), *cVector_W((V4*)&v));
-        cVector_Translate((V4*)&v, (V4*)&l200);
-        float s = func_001E5260(&l200);
-        *cVector_W((V4*)&v) = s;
-    }
-    {
-        const V4* pp = (const V4*)&v;
-        e90->z = pp->z;
-    }
-}
 static inline VV& TeleR_L(Root_L* r0, V4* e0, V4* e90, const VV& v)
 { PAD 
     char* id;
@@ -554,145 +459,33 @@ static inline VV& TeleR_L(Root_L* r0, V4* e0, V4* e90, const VV& v)
     }
     return (VV&)v;
 }
-static inline float TeleA_L(Root_L* r0, V4* e0, V4* e90, const VV& v)
-{ PAD 
-    char* id;
-    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(r0)) {
-        cSkaAnimAnchor_TreeNode_UpdateTransform(r0);
-        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r0);
-    } else {
-        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r0) + 0x50;
-    }
-    cVector_Rotate_cQuaternionR((V4*)&v, id);
-    if (*cVector_W((V4*)&v) == 1.0f) {
-        cVector_Translate((V4*)&v, e0);
-    } else {
-        VV l200 = cVector_opMul(AV(*e0), *cVector_W((V4*)&v));
-        cVector_Translate((V4*)&v, (V4*)&l200);
-        float s = func_001E5260(&l200);
-        *cVector_W((V4*)&v) = s;
-    }
-    {
-        const V4* pp = (const V4*)&v;
-        float z = pp->z;
-        e90->z = z;
-        return z;
-    }
-}
-static inline float TeleB_L(Root_L* r0, V4* e0, V4* e90, const VV& v)
-{ PAD 
-    char* id;
-    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(r0)) {
-        cSkaAnimAnchor_TreeNode_UpdateTransform(r0);
-        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r0);
-    } else {
-        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r0) + 0x50;
-    }
-    cVector_Rotate_cQuaternionR((V4*)&v, id);
-    if (*cVector_W((V4*)&v) == 1.0f) {
-        cVector_Translate((V4*)&v, e0);
-    } else {
-        VV l200 = cVector_opMul(AV(*e0), *cVector_W((V4*)&v));
-        cVector_Translate((V4*)&v, (V4*)&l200);
-        float s = func_001E5260(&l200);
-        *cVector_W((V4*)&v) = s;
-    }
-    {
-        const V4* pp = (const V4*)&v;
-        return pp->z;
-    }
-}
-static inline float TeleC_L(Root_L* r0, V4* e0, V4* e90, const VV& v)
-{ PAD 
-    char* id;
-    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(r0)) {
-        cSkaAnimAnchor_TreeNode_UpdateTransform(r0);
-        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r0);
-    } else {
-        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r0) + 0x50;
-    }
-    cVector_Rotate_cQuaternionR((V4*)&v, id);
-    if (*cVector_W((V4*)&v) == 1.0f) {
-        cVector_Translate((V4*)&v, e0);
-    } else {
-        VV l200 = cVector_opMul(AV(*e0), *cVector_W((V4*)&v));
-        cVector_Translate((V4*)&v, (V4*)&l200);
-        float s = func_001E5260(&l200);
-        *cVector_W((V4*)&v) = s;
-    }
-    return GetZv_L(*(const V4*)&v);
-}
-static inline void Cp2X(void* d, const void* s) { const void* ss = s; void* dd = d; __int128 q; asm volatile { lq q, 0x0(ss); sq q, 0x0(dd) } }
-struct Z4c { V4 v; Z4c() { V4* pz = &v; asm { sqc2 vf0, 0(pz) } } };
 struct C4c { V4 v; C4c() {} C4c(const C4c& z) { Q1_L(&v, &z.v); } };
 static inline C4c ZV_L() { C4c r; V4* pz = &r.v; asm { sqc2 vf0, 0(pz) } return r; }
-struct C4x { V4 v; C4x() {} C4x(const C4x& z) { Cp2X(&v, &z.v); } };
-static inline C4x ZX_L() { C4x r; V4* pz = &r.v; asm { sqc2 vf0, 0(pz) } return r; }
-struct QVc { char c[0x20]; QVc(const C4x& q, const VV& v) { cQuatVec_ctor_cQuaternionR_cVectorR(c, (V4*)&q.v, (VV*)&v); } };
 /* MATCHING DEVICE (BYVALUE): by-value placeholder struct; a parameter of this type reserves a level-0 temporary in parse order. */
 struct P4D { V4 v; P4D(const P4D& o) { Q1D_L(&v, &o.v); } };
 static inline void AddQ_L(void* d, P4D t) { PAD __asm__ volatile("lqc2 vf1, 0x0(%1); lqc2 vf2, 0x0(%2); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(%0)" : : "r"(d), "r"(d), "r"(&t) : "memory"); }
-static inline void Cp2X(void* d, const void* s);
 static inline void QSub_L(float d3, void* out, void* q, void* tq2) { PAD  V4 t; cQuaternion_opSub(&t, tq2); LerpAndNormalize(out, q, &t, d3); }
 static inline V4* CP_L(const C4c& c) { return (V4*)&c.v; }
 static inline void* M50b_L(Mdl_L* m) { return m->m50; }
-struct QVd { char c[0x20]; QVd(C4x q, const VV& v) { cQuatVec_ctor_cQuaternionR_cVectorR(c, (V4*)&q.v, (VV*)&v); } };
-struct QVe { char c[0x20]; QVe(const VV& v, const C4x& q) { cQuatVec_ctor_cQuaternionR_cVectorR(c, (V4*)&q.v, (VV*)&v); } };
-struct QVf { char c[0x20]; QVf(const C4x& q, const VV& v) { PAD cQuatVec_ctor_cQuaternionR_cVectorR(c, (V4*)&q.v, (VV*)&v); } };
-struct QVg { char c[0x20]; QVg(const C4x& q, float z) { PAD cQuatVec_ctor_cQuaternionR_cVectorR(c, (V4*)&q.v, (VV*)&VV(0.0f, 0.0f, z, 1.0f)); } };
 static inline void FSb_L(void* dst, void* loc) { void* s0 = cCollisionModel_FaceLocator_ParentModel(loc); void* s7 = cCollisionModel_FaceLocator_FaceIndex(loc); void* tri = cCollisionModel_GetFace(s0, s7); cCollisionFace_Set_cCollisionModelFaceR_uint_cCollisionModelFacePropertiesR_cCollisionModelR(dst, tri, s7, cCollisionModel_GetFaceProperties(s0, cCollisionModel_Face_GetPropertiesIndex(tri)), s0); }
 static inline void CQH3_L(Phys_L* p, unsigned char fb, Root_L* r0, VV* d, float* hz, float* hs) { PAD Pos_L* pp = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(r0)); ActorBody_CalcQueryHeight(d->z, pp->z, p->f370, p->f390, hz, hs, fb); }
-static inline unsigned char LtP_L(float a, float b) { PAD asm { mov.s f0, a
- mov.s f1, b } /* DEVICE: register tie (emits nothing) */ return a < b; }
-static inline unsigned char GtP_L(float a, float b) { PAD asm { mov.s f0, a
- mov.s f1, b } /* DEVICE: register tie (emits nothing) */ return a > b; }
-static inline void Cp2d_L(V4* da, const V4* sa, V4* db, const V4* sb) { __int128 q; asm { move t2, da
- move a1, sb
- move t1, db
+static inline unsigned char LtP_L(const V4& p, const V4& q) { float b = q.z; float a = p.z; return a < b; }
+static inline unsigned char GtP_L(const V4& p, const V4& q) { float b = q.z; float a = p.z; return a > b; }
+static inline void Cp2d_L(V4* da, V4* db, const V4* sb, const V4* sa) { __int128 q; asm {
  lq q, 0x0(sa); sq q, 0x0(da); lq q, 0x0(sb); sq q, 0x0(db) } }
 static inline float RemapRB_L(float x, float lo, float hi, float a, float b) { float z = a; float one = 1.0f; float t = (one / (hi - lo)) * (x - lo); asm { max.s a, t, a; min.s a, a, one } return z + a * (b - z); }
-struct P4T { V4 v; P4T(const P4T& o) { const P4T* ps = &o; asm volatile { lq ps, 0x0(ps); sq ps, 0x0(this) } } };
-struct P4U { V4 v; P4U(const P4U& o) { const P4U* ps = &o; P4U* pd = this; asm volatile { move a1, pd
- lq ps, 0x0(ps); sq ps, 0x0(pd) } } };
-static inline void Cp2b2_L(void* d0, P4U t) { PAD void* d = d0; const void* ps = &t; asm volatile { move v0, ps
- move v1, d
- lq ps, 0x0(ps); sq ps, 0x0(d) } }
 static inline float MulF_L(float a, float b) { return a * b; }
 /* MATCHING DEVICE (BYVALUE): by-value placeholder struct; a parameter of this type reserves a level-0 temporary in parse order. */
 struct C4E { V4 v; C4E(const C4E& o) {} };
-struct QVi { char c[0x20]; QVi(C4E b, C4E v, float z) { C4x a; V4* pz = &a.v; asm { sqc2 vf0, 0(pz) } Cp2X(&b.v, &a.v); v.v.x = 0.0f; v.v.y = 0.0f; v.v.z = z; v.v.w = 1.0f; cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)&v.v); } };
-struct QVj { char c[0x20]; QVj(C4E b, C4E v, float z) { Cp2X(&b.v, &ZX_L().v); v.v.x = 0.0f; v.v.y = 0.0f; v.v.z = z; v.v.w = 1.0f; cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)&v.v); } };
-struct QVk { char c[0x20]; QVk(C4E b, const VV& v) { C4x a; V4* pz = &a.v; asm { sqc2 vf0, 0(pz) } Cp2X(&b.v, &a.v); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)&v); } };
-struct QVl { char c[0x20]; QVl(C4E b, C4E v, float z) { PAD C4x a; V4* pz = &a.v; asm { sqc2 vf0, 0(pz) } { const void* ss = &a.v; void* dd = &b.v; __int128 q; asm volatile { lq q, 0x0(ss); sq q, 0x0(dd) } } v.v.x = 0.0f; v.v.y = 0.0f; v.v.z = z; v.v.w = 1.0f; cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)&v.v); } };
 static inline void Set4_L(V4& d, float a, float b, float c, float e) { d.x = a; d.y = b; d.z = c; d.w = e; }
-static inline void Set4p_L(V4* d, float a, float b, float c, float e) { d->x = a; d->y = b; d->z = c; d->w = e; }
-struct QVs { char c[0x20]; QVs(C4E b, C4E v, const float& zf) { V4 a; V4* pz = &a; asm { sqc2 vf0, 0(pz) } Cp2X(&b.v, &a); Set4_L(v.v, 0.0f, 0.0f, -zf, 1.0f); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)PV_L(AV(v.v))); } };
-struct QVt { char c[0x20]; QVt(C4E b, C4E v, const float& zf) { V4 a; V4* pz = &a; asm { sqc2 vf0, 0(pz) } Cp2X(&b.v, &a); Set4_L(v.v, 0.0f, 0.0f, -zf, 1.0f); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)&v.v); } };
-struct QVu { char c[0x20]; QVu(C4E b, C4E v, Phys_L* p) { V4 a; V4* pz = &a; asm { sqc2 vf0, 0(pz) } Cp2X(&b.v, &a); Set4_L(v.v, 0.0f, 0.0f, -p->f394, 1.0f); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)PV_L(AV(v.v))); } };
-struct QVv { char c[0x20]; QVv(C4E b, C4E v, Phys_L* p) { V4 a; V4* pz = &a; asm { sqc2 vf0, 0(pz) } Cp2X(&b.v, &a); Set4p_L(&v.v, 0.0f, 0.0f, -p->f394, 1.0f); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)PV_L(AV(v.v))); } };
-struct QVw { char c[0x20]; QVw(C4E b, C4E v, const float& zf) { V4 a; V4* pz = &a; asm { sqc2 vf0, 0(pz) } Q1E_L(&b.v, &a); Set4_L(v.v, 0.0f, 0.0f, -zf, 1.0f); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)PV_L(AV(v.v))); } };
-struct QVx { char c[0x20]; QVx(C4E b, C4E v, const float& zf) { V4 a; V4* pz = &a; asm { sqc2 vf0, 0(pz) } Q1E_L(&b.v, &a); Set4_L(v.v, 0.0f, 0.0f, -zf, 1.0f); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)&v.v); } };
-struct QVy { char c[0x20]; QVy(C4E b, C4E v, const float& zf) { V4 a; V4* pz = &a; asm { sqc2 vf0, 0(pz) } VV* pv = (VV*)&v.v; Q1E_L(&b.v, &a); Set4_L(v.v, 0.0f, 0.0f, -zf, 1.0f); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, pv); } };
-struct QVz { char c[0x20]; QVz(C4E b, C4E v, const float& zf) { V4 a; V4* pz = &a; asm { sqc2 vf0, 0(pz) } VV* pv = (VV*)&v.v; { void* xx = &b.v; void* d = &b.v; __int128 q; const void* s = &a; asm volatile { move a1, s
- move a2, pv
- lq q, 0x0(s); sq q, 0x0(d) } } Set4_L(v.v, 0.0f, 0.0f, -zf, 1.0f); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, pv); } };
-struct QV1 { char c[0x20]; QV1(C4E b, C4E v, const float& zf) { V4 a; V4* pz = &a; asm { sqc2 vf0, 0(pz) } { void* xx = &b.v; void* d = &b.v; __int128 q; const void* s = &a; asm volatile { move a1, s
- lq q, 0x0(s); sq q, 0x0(d) } } Set4_L(v.v, 0.0f, 0.0f, -zf, 1.0f); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)PV_L(AV(v.v))); } };
+struct QV1 { char c[0x20]; QV1(C4E b, C4E v, const float& zf) { V4 a; V4* pz = &a; asm { sqc2 vf0, 0(pz) } { void* xx = &b.v; const void* s = &a; void* d = &b.v; __int128 q; asm volatile { lq q, 0x0(s); sq q, 0x0(d) } } Set4_L(v.v, 0.0f, 0.0f, -zf, 1.0f); cQuatVec_ctor_cQuaternionR_cVectorR(c, &b.v, (VV*)PV_L(AV(v.v))); } };
 /* MATCHING DEVICE (HOLD): `move r, r` emits nothing; it keeps the returned pointer in its own early virtual register (spill-slot order). */
 static inline VV& HoldA_L(VV* r) { asm { move r, r } return *r; }
 /* MATCHING DEVICE (HOLD): two-level pass-through forwarding (FSc_L -> FSb_L) for the face block; fixes virtual-register/spill-slot order. */
 static inline void FSc_L(void* dst, void* loc) { FSb_L(dst, loc); }
 /* MATCHING DEVICE (BYVALUE): by-value placeholder struct; a parameter of this type reserves a level-0 temporary in parse order. */
 struct P4R { V4 v; P4R(const P4R& o) {} };
-static inline void Cp5_L(Phys_L* pp, P4R t, void* tp, const void* sa) { PAD const void* sb = &t; void* d = &pp->v2F0; asm volatile { move a0, sa
- move a1, tp
- move v0, sb
- move v1, d
- lq sa, 0x0(sa); sq sa, 0x0(tp); lq sb, 0x0(sb); sq sb, 0x0(d) } }
-static inline void Cp5c_L(void* d0, P4R t, void* tp, const void* sa) { PAD const void* sb = &t; void* d = d0; asm volatile { move a0, sa
- move a1, tp
- move v0, sb
- move v1, d
+static inline void Cp5c_L(void* d0, P4R t, void* tp, const void* sa) { PAD void* d = d0; const void* sb = &t; asm volatile {
  lq sa, 0x0(sa); sq sa, 0x0(tp); lq sb, 0x0(sb); sq sb, 0x0(d) } }
 static inline void QS_L(void* d0, const void* s0) { const void* s = s0; void* d = d0; __int128 q; asm volatile { lq q, 0x0(s); sq q, 0x0(d) } }
 extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4* a2, V4* a3, V4* ground)
@@ -832,16 +625,14 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
                     if (!(r1->fD0 <= 0.0f)) {
                         cVector_ctor_cVectorR(&l1110, (V4*)MMR2_L(cVector_opAdd(d1480, AV(s11D0)), MXc(PLc(cSkaAnimAnchor_GetTransform(r1)))));
                         Q1D_L(&l1100, &l1110);
-                        float z0 = 0.0f; asm { mov.s f0, z0 } /* DEVICE: register tie (emits nothing) */
-                        if (l1110.y <= z0 && !(l1110.z < z0)) {
+                        if (GetYv_L(l1110) <= 0.0f && !(GetZv_L(l1110) < 0.0f)) {
                             float yy = l1110.y, zz = l1110.z;
                             float d = SqrtZ_L(yy * yy + zz * zz);
                             if (d < p->f370) { float k = p->f370 / d; l1100.y *= k; l1100.z *= k; }
                         } else if (!(-l1110.y <= GetZv_L(l1110))) {
                             float a = -p->f370; l1100.y = MinZ_L(a, l1100.y);
                         } else {
-                            float a = p->f370; float b = l1100.z; asm { mov.s f1, a
- mov.s f2, b } /* DEVICE: register tie (emits nothing) */ l1100.z = MaxZ_L(a, b);
+                            float b; float a = p->f370; b = l1100.z; l1100.z = MaxZ_L(a, b);
                         }
                         SubtractTo_L(&l10F0, (V4*)&cVector_GetTransformed(&l1100, cMatrix_ctor_cQuatVecR(MXc().b, cSkaAnimAnchor_GetTransform(r1))), &s11D0);
                         AV(p1150) = LerpV_L(&p1150, &l10F0, r1->fD0);
@@ -950,10 +741,9 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
                 if (!IsZero4_L((V4*)&rf)) {
                     float len;
                     VV lF70 = *(VV*)NZ_L(rf, &len);
-                    float l = len, z = 0.0f; V4* pa = (V4*)&lF70; asm { mov.s f0, l
- move v0, pa } /* DEVICE: register tie (emits nothing) */
+                    V4* pb; float dt2; float l = len, z = 0.0f; V4* pa = (V4*)&lF70;
                     if (z != l) {
-                        V4* pb = &res.v80; float dt2 = Dot3N_L(pa, pb); asm { mov.s f3, dt2 } /* DEVICE: register tie (emits nothing) */ float d = dt2 / l;
+                        pb = &res.v80; dt2 = Dot3N_L(pa, pb); float d = dt2 / l;
                         float one = 1.0f;
                         float t = one - d;
                         p->f2C8 = t;
@@ -1009,8 +799,8 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
  .set reorder } Los_CombineResult(rp, qp, a2); }
                 }
             }
-            float zc = 0.0f; asm { mov.s f0, zc } /* DEVICE: register tie (emits nothing) */
-            if (zc == r1->fD0 && zc == r2->fD0) {
+            const float zc = 0.0f;
+            if (zc == W_L(r1) && zc == W_L(r2)) {
                 p->bDC = 1;
                 p->bDD = 0;
             } else {
@@ -1019,7 +809,7 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
             }
             p->fA20 = 0;
             if (res.b0) {
-                float off, hi, top;
+                float off, hi, nz, top;
                 V4 lEC0, lEB0;
                 p->bE8 = 1;
                 T270_L(p, &res);
@@ -1044,15 +834,13 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
                     lo = MinZ2_L(c2, d);
                 }
                 hit = 1;
-                top = l10E0.z - 0.2f; asm { mov.s f1, top } /* DEVICE: register tie (emits nothing) */
-                if (top - off <= lo && !(res.v30.z <= 0.5f)) {
+                top = l10E0.z - 0.2f;
+                if (top - off <= lo && !((nz = res.v30.z) <= 0.5f)) {
                     if (top <= lo) {
-                        float pz = PMVel_L(p->o2E0).z; float qz = GetZv_L(*ground); float ez = l10E0.z; asm { mov.s f7, pz
- mov.s f5, ez } /* DEVICE: register tie (emits nothing) */
-                        float v = MulF_L(0.2f + (lo - ez), 180.0f) - 30.0f * (pz - qz);
-                        float g5 = 5.0f * g_GameGravity.z; asm { mov.s f1, g5 } /* DEVICE: register tie (emits nothing) */ float lim = AbsZ_L(g5); asm { mov.s f3, v
- mov.s f2, lim } /* DEVICE: register tie (emits nothing) */
-                        float w0 = r0->fD0; asm { mov.s f7, w0 } /* DEVICE: register tie (emits nothing) */
+                        float pz = PMVel_L(p->o2E0).z; float qz = GetZv_L(*ground); const float fudge = 0.2f;
+                        float v = MulF_L(fudge + (lo - l10E0.z), 180.0f) - 30.0f * (pz - qz);
+                        float lim = AbsZ_L(5.0f * g_GameGravity.z);
+                        float w0 = r0->fD0; 
                         if (!(w0 <= 0.0f) && !p->b9C0) {
                             V4 lEA0;
                             ScaleToR_L(&lEA0, *(float*)p->o2E0, VV(0.0f, 0.0f, ClampX_L(v, -lim, lim), 0.0f));
@@ -1063,7 +851,7 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
                     if (!(r0->fD0 <= 0.0f) || !p->b13) p->bDD = 1;
                 }
                 p->f2C4 = l10E0.z - lo;
-                float c = 0.2f; asm { mov.s f2, c } /* DEVICE: register tie (emits nothing) */ p->fA20 = ClampX_L(AbsZ_L((hi - l10E0.z) + c) / 2.5f, 0.0f, 1.0f);
+                const float c = 0.2f; p->fA20 = ClampX_L(AbsZ_L((hi - l10E0.z) + c) / 2.5f, 0.0f, 1.0f);
             }
             if (p->b14 >= 3 && p->bDC && !hasSum) {
                 cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc(&res, a2, 1.0f, 0.05f, 0.05f, 0.0f, 1.0f, &l10C0, (V4*)&VV(0.0f, 0.0f, -15.5f, 0.0f), 0);
@@ -1078,7 +866,7 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
                 { float a = 1.0f; MinZ_L(a, 6.0f * dt); }
                 float c015, n025, n10, n20;
                 V4* p70 = &lE70; V4* pv30 = &res.v30;
-                Cp2d_L(&lE60, &res.v50, &lE90, &lE60); Q1_L(p70, pv30);
+                Cp2d_L(&lE60, &lE90, &lE60, &res.v50); Q1_L(p70, pv30);
                 c015 = 0.15f; n025 = -0.25f; n10 = -10.0f; n20 = -20.0f;
                 SubTo_L(&lE50, (V4*)&func_001E53F0(*(float*)((char*)p + 0xD8), &s40, p70, pv30), a3);
                 V4* n = (V4*)&s40.b;
@@ -1100,8 +888,8 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
                     s1 = Steep_L(cVector_Copy_WSet0(&pl1));
                     s2 = Steep_L(cVector_Copy_WSet0(&pl2));
                     {
-                        unsigned char a1 = LtP_L(lE90.z, lE50.z);
-                        unsigned char a0 = GtP_L(lE90.z, lE50.z);
+                        unsigned char a1 = LtP_L(lE90, lE50);
+                        unsigned char a0 = GtP_L(lE90, lE50);
                         float c = 0.2f; unsigned char v1 = NLt0_L(c + (lE90.z - l10E0.z));
                         float f318;
                         if (*((unsigned char*)p + 0x3D4) && a0) {
@@ -1148,21 +936,12 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
             }
             ((Crv_L*)((char*)p + 0xA0))->F20(dt, f13);
             *(float*)((char*)p + 0xD8) = lE90.z;
-            float tz = TeleR_L(r0, &l10E0, &lE90, VV(0.0f, 0.0f, *(float*)((char*)p + 0xA8), 1.0f)).z; float lz = l10E0.z; int c02i; float c02h; V4* d40 = &p->v40; V4* s90 = &lE90; lE90.z = tz;
-            /* MATCHING DEVICE: retail keeps a self-move `mov.s $f1,$f1` (0x46000846) here, between the two halves of the 0.2f
-             * constant load; CW deletes compiler-generated self-moves, so the constant is loaded by hand around a .word.
-             * `mov.s f1, tz` only ties tz to $f1 (emits nothing). */
-            asm { mov.s f1, tz
- .set noreorder
- lui c02i, 0x3e4c
- .word 0x46000846
- ori c02i, c02i, 0xcccd
- .set reorder }
-            {
-                float dz = tz - lz; asm { mtc1 c02i, c02h
- mov.s f2, c02h }
-                float h = c02h + dz;
-                cVector_opAssign(d40, s90);
+            lE90.z = TeleR_L(r0, &l10E0, &lE90, VV(0.0f, 0.0f, *(float*)((char*)p + 0xA8), 1.0f)).z;
+                        {
+                /* the const local between the store of lE90.z and its re-read keeps the re-read alive until the backend turns it into retail's self-move `mov.s $f1,$f1` (+0x29FC) */
+                const float k = 0.2f;
+                float h = k + (lE90.z - l10E0.z);
+                cVector_opAssign(&p->v40, &lE90);
                 cVector_opAssign(&p->v50, &lE70);
                 p->f60 = h;
                 cVector_opAssign(&p->v70, &p->v40);

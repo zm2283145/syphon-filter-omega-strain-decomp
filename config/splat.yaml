@@ -133,7 +133,7 @@ segments:
       - [0x00BD48, c, main/libmpeg/func_0010BD48]
       - [0x00BD58, c, lib/libmpeg/libmpeg_18]
       - [0x00BF08, c, lib/libmpeg/func_0010BF08]
-      - [0x00C030, asm, lib/libmpeg/func_0010C030]
+      - [0x00C030, c, lib/libmpeg/func_0010C030]
       - [0x00C2D8, c, lib/libmpeg/libmpeg_19]
       - [0x00C658, c, main/libmpeg/libmpeg_10C658]
       - [0x00C688, c, main/libmpeg/func_0010C688]

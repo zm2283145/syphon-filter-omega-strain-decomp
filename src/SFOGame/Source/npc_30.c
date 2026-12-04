@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00158490 */
+/* merge_units: begin cMessage_SetTransportFlags */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -13,7 +13,7 @@
 
 #include "npc_types.h"
 
-void func_00158490(char* self, int value) {
+void cMessage_SetTransportFlags(char* self, int value) {
     *(int*)(self + 0x1C) = value;
 }
 
@@ -22,7 +22,7 @@ int cObjectId_GetEncodedValue(Word* self) {
 }
 static inline void merge_flush_func_00158490(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00158490 */
+/* merge_units: end cMessage_SetTransportFlags */
 
 /* merge_units: begin func_001584B0 */
 #pragma push /* merge_units */

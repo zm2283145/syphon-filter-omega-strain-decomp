@@ -59,7 +59,7 @@ void* nGobjManager_LookupGOBJ_cObjectIdR(int*); /* merge_units */
 #define nGobjManager_LookupGOBJ_cObjectIdR(a0) ((Obj *)nGobjManager_LookupGOBJ_cObjectIdR((a0))) /* merge_units */
 
 
-int func_00159570(void*);
+int cLList_cCAMERA_GOBJPtr_Size_2(void*);
 #if 0 /* merge_units */
 Cam** cLList_cCAMERA_GOBJPtr_Front(void*);
 #endif /* merge_units */
@@ -76,7 +76,7 @@ void cVector_NegateXYZ(V* v);
 void cVector_Rotate_cMatrixR(V* v, Mtx* m);
 void cMatrix_SetTranslation(Mtx* m, V* t);
 }
-static inline Cam* GetCam() { return func_00159570(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0; }
+static inline Cam* GetCam() { return cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0; }
 
 extern "C" void HudRadar_ComputeMarkerMatrix(void)
 {
@@ -349,7 +349,7 @@ static inline float MinF(float a, float b) { float r = 0.0f; __asm__ volatile("m
 static inline V_00261690 SubV(V_00261690 a, V_00261690 b) { V_00261690 r; V_00261690* rp = &r; const V_00261690* ap = &a; const V_00261690* bp = &b; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(rp), "r"(ap), "r"(bp) : "memory"); return r; }
 /* the unused xx reproduces retail's dead addiu of the matrix temporary's address */
 static inline void RotBy(V_00261690* v, M_00261690 m) { void* xx = &m; Rotate_00261690(v, &m, v); }
-static inline void* GetCam_00261690() { if (func_00159570(g_CameraObject)) return *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject); return 0; }
+static inline void* GetCam_00261690() { if (cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObject)) return *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject); return 0; }
 void cHudRadar_Update(Radar* r, Obj_00261690* pl)
 {
     Cam_00261690* cam = (Cam_00261690*)GetCam_00261690();

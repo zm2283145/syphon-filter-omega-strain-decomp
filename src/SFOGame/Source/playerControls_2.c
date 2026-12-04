@@ -220,7 +220,7 @@ void cTimerDisable_ctor(void*);
 void cCharActionMsg_dtor(void*, int);
 void cMatrix_ctor_cMatrixR_cVectorR(void*, int, void*);
 int* cLList_cCAMERA_GOBJPtr_Front(char*);
-int func_00159570(char*);
+int cLList_cCAMERA_GOBJPtr_Size_2(char*);
 void cVector_Copy_WSet0(void*, V4*);
 void cObjectId_ctor_cObjectIdR(void*, char*);
 int cSplinedMotion_cQuaternion_IsTransitionInProgress(char*);
@@ -1210,7 +1210,7 @@ skip:
         if (a) {
             char* hud = g_Hud;
             if (cModeSwitch_12_IsModeActivated(s + 0x38, 1)) {
-                int cur = func_00159570(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0;
+                int cur = cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0;
                 if (D_004FFC10 != cur) {
                     cHud_ClearTargetNow(hud);
                 }

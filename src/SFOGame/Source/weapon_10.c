@@ -22,7 +22,7 @@ typedef struct {
 typedef struct { int a; int b; int c; int d; } E_INV;
 typedef struct { int pad; E_INV e[7]; char pad2[0x88 - 0x74]; void* owner; } INV;
 extern char D_0052ACC8[];
-extern char D_004DE610[];
+extern void* const D_004DE610[];
 extern unsigned char g_IsMultiplayer;
 extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags);
@@ -36,14 +36,14 @@ int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV* self, unsigned char slot, int req,
     if (g_IsMultiplayer && !quiet) {
         Msg_INV msg;
         cMessage_ctor_cMessageNameR(&msg, D_0052ACC8);
-        msg.vtable = D_004DE610;
+        msg.vtable = ((char*)D_004DE610);
         msg.slot = slot;
         msg.value = req;
         msg.op = 4;
         msg.x1C = 0x40;
         msg.kind = 4;
         QueueMessage_cMessageR_cSystemP_int(&msg, self->owner, 0);
-        msg.vtable = D_004DE610;
+        msg.vtable = ((char*)D_004DE610);
         cMessage_dtor(&msg, 0);
     }
     return n;

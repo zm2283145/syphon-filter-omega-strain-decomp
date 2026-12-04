@@ -60,4 +60,9 @@ extern char D_004DCF10[];
     extern "C" { extern char vtableSym[]; }                                  \
     DEFINE_NET_MSG_CLONE_DECLARED_VTABLE(name, size, fileSym, line, vtableSym, copy)
 
+/* Same, for a vtable defined in the same file as `void* const sym[]`. */
+#define DEFINE_NET_MSG_CLONE_PV(name, size, fileSym, line, vtableSym, copy)   \
+    extern "C" { extern void* const vtableSym[]; }                           \
+    DEFINE_NET_MSG_CLONE_DECLARED_VTABLE(name, size, fileSym, line, vtableSym, copy)
+
 #endif /* NET_MSG_CLONE_H */

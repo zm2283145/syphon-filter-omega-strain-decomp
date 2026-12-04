@@ -180,7 +180,7 @@ extern float FlashMinRG, FlashMinB, FlashVel, FlashAcc, FlashMinInner, FlashSque
 extern float D_00497A00, D_00497A08; /* FlashMaxRG, FlashMaxB (unnamed in symbol_addrs) */
 extern char g_CameraObject[];
 extern char g_NpcThinkList[];
-int func_00159570(void*);
+int cLList_cCAMERA_GOBJPtr_Size_2(void*);
 cCAMERA_GOBJ** cLList_cCAMERA_GOBJPtr_Front(void*);
 int cWeapon_GetEquipmentType(void*);
 float GetCollisionDist(cHuman*, tBulletCollisionInfo*, int);
@@ -190,7 +190,7 @@ FWord std_list_deleter_voidPtr_end_void_2(void*);
 void std_list_cActiveListItemPtr_generic_iterator_1_ctor(FWord*, int);
 }
 
-static inline cCAMERA_GOBJ* GetCam() { return func_00159570(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0; }
+static inline cCAMERA_GOBJ* GetCam() { return cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0; }
 
 struct FIter {
     cLLNode* n;

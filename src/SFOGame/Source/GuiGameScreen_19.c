@@ -41,7 +41,7 @@ static inline void merge_flush_func_0045F070(void) {} /* merge_units */
 /* merge_units: begin func_0045F090 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-DEFINE_NET_MSG_CLONE(cClearClientInteractMsg_Clone, 0x24, D_004C2290, 0x86, D_004E16A0, (void)0)
+DEFINE_NET_MSG_CLONE_PV(cClearClientInteractMsg_Clone, 0x24, D_004C2290, 0x86, D_004E16A0, (void)0)
 static inline void merge_flush_func_0045F090(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045F090 */

@@ -185,7 +185,7 @@ typedef struct {
     int f2F0;               /* 0x2F0 */
     unsigned char f2F4;     /* 0x2F4 */
 } Scr_2984D0;
-extern char D_004DD4F0[];
+extern void* const D_004DD4F0[];
 extern void GuiLobbyScreen_ctor(Scr_2984D0* s);
 extern void __construct_array(void* arr, void (*ctor)(void*), void (*dtor)(void*), int size, int count);
 extern void cString_ctor_void(void*);
@@ -195,7 +195,7 @@ Scr_2984D0* GuiCommandCenter_ctor(Scr_2984D0* s)
 {
     int i;
     GuiLobbyScreen_ctor(s);
-    s->vtbl = D_004DD4F0;
+    s->vtbl = ((char*)D_004DD4F0);
     __construct_array(s->f204, cString_ctor_void, String_Dtor_138350, 0xC, 0x11);
     s->f84 = 1;
     s->f1D4 = 0;

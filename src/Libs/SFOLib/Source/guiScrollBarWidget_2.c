@@ -155,13 +155,14 @@ static inline void merge_flush_func_0043BE70(void) {} /* merge_units */
 
 #include "loose05_types.h"
 
-extern char D_004E0F40[]; /* vtable */
+
+extern void* const D_004E0F40[]; /* vtable */
 extern void GuiWidget_ctor(void* self);
 
 /* Constructor: base widget plus zeroed fields. */
 GuiWidget43BEF0* GuiScrollBarWidget_ctor(GuiWidget43BEF0* self) {
     GuiWidget_ctor(self);
-    self->base.vtable = D_004E0F40;
+    self->base.vtable = ((char*)D_004E0F40);
     self->unk54 = 0;
     self->unk58 = 0;
     self->unk5C = 0;
@@ -197,7 +198,7 @@ extern "C" G0043BF50* ConcreteWidgetClassRep_GuiScrollBarWidget_Create(void)
     }
     if (p) {
         GuiWidget_ctor(p);
-        p->vtable = D_004E0F40; GB(0x54) = 0; GW(0x58) = 0; GW(0x5C) = 0; GW(0x60) = 0xA; GB(0x48) = 0; GW(0x4C) = 0; GW(0x50) = 0;
+        p->vtable = ((char*)D_004E0F40); GB(0x54) = 0; GW(0x58) = 0; GW(0x5C) = 0; GW(0x60) = 0xA; GB(0x48) = 0; GW(0x4C) = 0; GW(0x50) = 0;
     }
     return p;
 }

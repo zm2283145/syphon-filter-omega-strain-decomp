@@ -62,6 +62,7 @@ extern Hud32* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(Hud32 **)&D_004FFC04) /* merge_units */
 
+
 extern char D_004AAE80[];
 extern char D_004AAE98[];
 #if 0 /* merge_units */
@@ -418,13 +419,14 @@ extern "C" void GuiOnlineOfflineSelect_onAdd(S2A0970* s)
 
 #include "loose02_types.h"
 
-extern char D_004DD6B0[];   /* GuiOnlineOfflineSelect vtable */
+
+extern void* const D_004DD6B0[];   /* GuiOnlineOfflineSelect vtable */
 extern void GuiWidget_ctor(GuiWidget* self);
 
 /* GuiOnlineOfflineSelect constructor. */
 GuiOnlineOfflineSelect* GuiOnlineOfflineSelect_ctor(GuiOnlineOfflineSelect* self) {
     GuiWidget_ctor(&self->base);
-    self->base.vtable = D_004DD6B0;
+    self->base.vtable = ((char*)D_004DD6B0);
     self->unk48 = 0;
     return self;
 }

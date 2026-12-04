@@ -54,7 +54,7 @@ extern "C" void cSfxScheduler_ClearItemList(int d0, PS0_003EC130 *arg1) {
 #include "specfx_types.h"
 
 /* SpecFx vtable */
-extern char D_004E0760[];
+extern void* const D_004E0760[];
 /* vtable installed while the base part is built */
 extern void cSfxScheduler_Render();
 extern void cSfxScheduler_NextFrame();
@@ -68,7 +68,7 @@ SpecFx* cSfxBundle_ctor(SpecFx* self) {
     std_list_deleter_voidPtr_ctor_void(self->list);
     self->unk0C = 0;
     self->unk10 = 0;
-    self->vtable = D_004E0760;
+    self->vtable = ((char*)D_004E0760);
     nDynamicSfxList_Add(self);
     return self;
 }

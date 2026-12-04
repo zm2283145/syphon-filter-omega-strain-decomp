@@ -62,6 +62,7 @@ static inline void merge_flush_func_001AD750(void) {} /* merge_units */
 
 #include "human_types.h"
 
+
 extern char D_004DCD70[];   /* cAIGOBJMsg vtable */
 extern char D_004DFD80[];   /* Message base vtable */
 extern char D_004E0840[];   /* ArgMsg vtable */
@@ -339,11 +340,11 @@ void operator_delete(void* p);
 
 
 void* cMessage_dtor(void* m, short f);
-extern char D_004DA930[];
+extern void* const D_004DA930[];
 }
 struct M_1ADBE0 { void* vt; };
 struct O_1ADBE0 { char pad[0x5C]; M_1ADBE0 msg; };
-static inline void MDtor_1ADBE0(M_1ADBE0* m) { if (m) { m->vt = D_004DA930; cMessage_dtor(m, 0); } }
+static inline void MDtor_1ADBE0(M_1ADBE0* m) { if (m) { m->vt = ((char*)D_004DA930); cMessage_dtor(m, 0); } }
 extern "C" void* cSkaSystem_RequestTransition_dtor(O_1ADBE0* self, short deleteFlag)
 {
     if (self) {
@@ -523,7 +524,7 @@ MotionReq_c7* cSkaSystem_RequestTransition_ctor(MotionReq_c7* d, MotionReq_c7* s
     d->b60 = s->b60; d->b64 = s->b64; d->b68 = s->b68; d->b6C = s->b6C;
     d->b70 = s->b70; d->b74 = s->b74; d->b78 = s->b78;
     d->c7C = s->c7C;
-    d->vt5C = D_004DA930;
+    d->vt5C = ((char*)D_004DA930);
     d->d80 = s->d80; d->c84 = s->c84; d->d88 = s->d88; d->c8C = s->c8C; d->f90 = s->f90;
     return d;
 }
@@ -545,7 +546,7 @@ AnimEvent* cSkaAnimEndedMessage_ctor_cSkaAnimEndedMessageR(AnimEvent* self, Anim
     self->base.unk18 = src->base.unk18;
     self->base.unk1C = src->base.unk1C;
     self->base.unk20 = src->base.unk20;
-    self->base.vtable = D_004DA930;
+    self->base.vtable = ((char*)D_004DA930);
     self->unk24 = src->unk24;
     self->unk28 = src->unk28;
     self->unk2C = src->unk2C;

@@ -145,7 +145,7 @@ static inline void merge_flush_func_0034F940(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiMissionStatistics message handler (vtable D_004DEE70 slot 13).
+ * GuiMissionStatistics message handler (vtable ((char*)D_004DEE70) slot 13).
  */
 
 
@@ -193,7 +193,7 @@ static inline void merge_flush_func_0034FA80(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiMissionStatistics virtual (vtable D_004DEE70 slot 6).
+ * GuiMissionStatistics virtual (vtable ((char*)D_004DEE70) slot 6).
  */
 
 
@@ -283,11 +283,13 @@ static inline void merge_flush_func_0034FBA0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiMissionStatistics constructor (vtable D_004DEE70).
+ * GuiMissionStatistics constructor (vtable ((char*)D_004DEE70)).
  */
 
 
-extern char D_004DEE70[];       /* GuiMissionStatistics vtable */
+
+
+extern void* const D_004DEE70[];       /* GuiMissionStatistics vtable */
 #if 0 /* merge_units */
 extern int std_vector_MissionStats_ctor(Member34FE40*);
 #endif /* merge_units */
@@ -301,7 +303,7 @@ GuiMissionStatistics* GuiMissionStatistics_ctor(GuiMissionStatistics* self) {
 
     GuiPersonnelScreen_ctor(self);
     member = &self->unk70;
-    self->base.base.vtable = D_004DEE70;
+    self->base.base.vtable = ((char*)D_004DEE70);
     std_vector_MissionStats_ctor(member);
     member->unk0C = 1;
     self->unk6C = 0;

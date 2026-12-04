@@ -214,7 +214,7 @@ extern float D_0048AC40;
 extern float D_0048AC44;
 extern char g_TargetVisMgr;
 WNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* l);
-int func_00159570(void* p);
+int cLList_cCAMERA_GOBJPtr_Size_2(void* p);
 Cam** cLList_cCAMERA_GOBJPtr_Front(void* p);
 Item* cWeapon_GetWeaponEntry(Inv* inv);
 int cGOBJ_Enemy(Tgt* a, Tgt* b);
@@ -292,7 +292,7 @@ Tgt* ChooseTarget(Tgt* self, Tgt* cur, RList* recent)
     V4 off(0.0f, 0.0f, 5.0f, 1.0f);
     Mtx sm = self->GetMtx();
     V4 aim = Xform(sm, off);
-    Cam* cam = func_00159570(&g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(&g_CameraObject) : 0;
+    Cam* cam = cLList_cCAMERA_GOBJPtr_Size_2(&g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(&g_CameraObject) : 0;
     V4 aim2;
     Mtx3 cm = cam->GetMtx();
     aim2 = aim;

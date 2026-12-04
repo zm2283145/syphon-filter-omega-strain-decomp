@@ -389,10 +389,10 @@ int* cLList_cCAMERA_GOBJPtr_Front(PtrVec* v); /* merge_units */
 #define cLList_cCAMERA_GOBJPtr_Front(a0) ((CamHolder_A * *)cLList_cCAMERA_GOBJPtr_Front((PtrVec *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-int func_00159570(void* v);
+int cLList_cCAMERA_GOBJPtr_Size_2(void* v);
 #endif /* merge_units */
-int func_00159570(Word* self); /* merge_units */
-#define func_00159570(a0) (func_00159570((Word *)(a0))) /* merge_units */
+int cLList_cCAMERA_GOBJPtr_Size_2(Word* self); /* merge_units */
+#define cLList_cCAMERA_GOBJPtr_Size_2(a0) (cLList_cCAMERA_GOBJPtr_Size_2((Word *)(a0))) /* merge_units */
 
 Actor_A* cNetObj_GetPlayer(int i);
 float Libc_Cosf(float a);
@@ -445,7 +445,7 @@ extern "C" bool Npc_IsDeadRemovalAllowed(Npc_A* self)
         if (found != self->actor) {
             float maxSq = g_LevelFarDistance * g_LevelFarDistance;
             V_A pos = self->actor->GetPos(-1);
-            Cam_A* c = (func_00159570(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0)->cam;
+            Cam_A* c = (cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0)->cam;
             if (c->b50)
                 c->Update();
             pos.Sub(c->pos);
@@ -482,7 +482,7 @@ extern "C" bool Npc_IsDeadRemovalAllowed(Npc_A* self)
 static inline void merge_flush_func_00159020(void) {}
 #undef std_list_cNPCPtr_begin /* merge_units */
 #undef cLList_cCAMERA_GOBJPtr_Front /* merge_units */
-#undef func_00159570 /* merge_units */
+#undef cLList_cCAMERA_GOBJPtr_Size_2 /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00159020 */
 
@@ -493,7 +493,7 @@ int* cLList_cCAMERA_GOBJPtr_Front(PtrVec* v) {
     return v->data + 2;
 }
 
-int func_00159570(Word* self) {
+int cLList_cCAMERA_GOBJPtr_Size_2(Word* self) {
     return self->value;
 }
 
@@ -642,7 +642,7 @@ struct Npc {
 struct MBase { void* vtable; };
 struct Msg : MBase { char pad[0x1C]; unsigned char kind; char pad2[3]; unsigned char b24; char pad3[0xB]; char data[0x40]; };
 extern "C" {
-extern char g_TeleportMsgClass[], D_004D9360[], D_004EE550[], D_004D9340[], D_004EE698[], D_004D9940[];
+extern char g_TeleportMsgClass[]; extern char D_004D9360[]; extern char D_004EE550[]; extern char D_004D9340[]; extern char D_004EE698[]; extern char D_004D9940[];
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void* cMessage_dtor(void* m, short flags);
 }

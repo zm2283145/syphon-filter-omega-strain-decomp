@@ -104,7 +104,7 @@ typedef struct {
     char padC[0x134 - 0xC4 - sizeof(Part)];
     float scale;
 } Obj;
-extern char D_004DC190[];
+extern void* const D_004DC190[];
 extern void cGOBJ_ctor(Obj* self, int* id, int a2, int a3);
 extern void std_vector_cNIEventBasePtr_ctor(Part* p);
 extern void std_vector_VectorKey_ctor(Part* p);
@@ -118,7 +118,7 @@ Obj* cNIEventBase_ctor(Obj* self, int a2, int a3)
     Part* pc;
     int id = -1;
     cGOBJ_ctor(self, &id, a2, a3);
-    self->vtable = D_004DC190;
+    self->vtable = ((char*)D_004DC190);
     pa = &self->a;
     std_vector_cNIEventBasePtr_ctor(pa);
     pa->enabled = 1;

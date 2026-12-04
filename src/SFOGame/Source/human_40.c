@@ -57,7 +57,7 @@ extern int cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(Curve
 static const float dat_0048A1B8[2] = { 0.0f, 0.0f };
 static const float dat_0048A1C0[2] = { 0.0f, 0.0f };
 extern char D_004DA380[];   /* CurveChannel base vtable */
-extern char D_004DA7D0[];   /* AngleCurve vtable */
+extern void* const D_004DA7D0[];   /* AngleCurve vtable */
 
 Rel* std_vector_cTargetZRotationStackSlot_ctor(Rel* r) {
     r->a = 0;
@@ -76,7 +76,7 @@ CurveChannel* cSplinedMotion_Angle_ctor(CurveChannel* self) {
     self->damping = 0.0f;
     cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(&self->segment, (int)&(*(float*)dat_0048A1B8), (int)&(*(float*)dat_0048A1C0), 0.0f);
     cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_ctor(self->binding, &self->segment);
-    self->vtable = D_004DA7D0;
+    self->vtable = ((char*)D_004DA7D0);
     return self;
 }
 

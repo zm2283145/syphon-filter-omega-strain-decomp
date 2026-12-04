@@ -80,7 +80,7 @@ typedef struct ValueObj {
 
 extern unsigned char g_IsMultiplayer;
 extern char D_00582750[];
-extern char D_004E0EE0[];
+extern void* const D_004E0EE0[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(ValueMsg* msg, void* type);
 #endif /* merge_units */
@@ -110,12 +110,12 @@ void cGOBJ_SetHitpoints(ValueObj* obj, int value, int silent) {
     if (g_IsMultiplayer && !silent) {
         cMessage_ctor_cMessageNameR(&msg, D_00582750);
         msg.flag = 0;
-        msg.vtbl = D_004E0EE0;
+        msg.vtbl = ((char*)D_004E0EE0);
         msg.id = obj->id;
         msg.kind = 4;
         msg.value = value;
         QueueMessage_cMessageR_cSystemP_int(&msg, obj, 0);
-        msg.vtbl = D_004E0EE0;
+        msg.vtbl = ((char*)D_004E0EE0);
         cMessage_dtor(&msg, 0);
     }
 }
@@ -333,6 +333,7 @@ extern "C" {
 #if 0 /* merge_units */
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 #endif /* merge_units */
+
 
 extern char D_004BD228[]; }
 class C3CCF30 { public: virtual void Destroy(int flags); };

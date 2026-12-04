@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002D2C20 */
+/* merge_units: begin cNetNPC_GetNextNode */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -15,14 +15,14 @@
 #include "types.h"
 #include "loose02_types.h"
 
-int func_002D2C20(Controller2D* self) {
+int cNetNPC_GetNextNode(Controller2D* self) {
     return self->unk210;
 }
 
-void func_002D2C30(void) {
+void cNetNPC_SetDesiredDistance(void) {
 }
 
-void func_002D2C40(void) {
+void cNetNPC_CheckHotbox(void) {
 }
 
 void cNetNPC_SetViewConeRadius(void) {
@@ -39,7 +39,7 @@ int cNetNPC_GetDarkness(Controller2D* self) {
 }
 static inline void merge_flush_func_002D2C20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002D2C20 */
+/* merge_units: end cNetNPC_GetNextNode */
 
 /* merge_units: begin func_002D2C90 */
 #pragma push /* merge_units */

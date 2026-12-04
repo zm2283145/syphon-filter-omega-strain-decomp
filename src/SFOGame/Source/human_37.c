@@ -100,15 +100,16 @@ void func_001B4C70(void);
 struct O_1B4C70; /* merge_units */
 void* func_001B4C70(O_1B4C70* self, short deleteFlag); /* merge_units */
 
+
 extern char D_004DACF0[];
-extern char D_004DA930[];
+extern void* const D_004DA930[];
 extern char D_004DA440[];
 extern char D_004DA350[];
 extern "C" void cIkRoutine_dtor_void();
 void * const D_004DA830[4] = { (void*)0x0, (void*)0x0, (void*)cIkRoutine_dtor_void, (void*)0x0 };
 }
 struct M_1B4B10 { void* vt; };
-static inline void Msg_1B4B10(M_1B4B10* m) { if (m) { m->vt = D_004DA930; cMessage_dtor(m, 0); } }
+static inline void Msg_1B4B10(M_1B4B10* m) { if (m) { m->vt = ((char*)D_004DA930); cMessage_dtor(m, 0); } }
 static inline void B2_1B4B10(M_1B4B10* m) { if (m) m->vt = D_004DA350; }
 static inline void D2_1B4B10(M_1B4B10* m) { if (m) { m->vt = D_004DA440; B2_1B4B10(m); } }
 static inline void Arr_1B4B10(void* p, void* dtor, int size, int n) { if (p) __destroy_array(p, dtor, size, n); }
@@ -202,6 +203,8 @@ extern "C" {
 void cHumanCollisionRoutine_cFinalLedgeSearchInfo_dtor(void);
 #endif /* merge_units */
 void* cHumanCollisionRoutine_cFinalLedgeSearchInfo_dtor(void* self, short deleteFlag); /* merge_units */
+
+
 
 
 extern char D_004DAD00[];

@@ -11,7 +11,7 @@
 #include "types.h"
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cNICameraMsg_dtor, D_004DC2D0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cNICameraMsg_dtor, D_004DC2D0, cMessage_dtor)
 static inline void merge_flush_func_00237720(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00237720 */
@@ -38,6 +38,8 @@ int cGameCamera_PushCurrent(int);
 extern char D_004DC2D0;
 #endif /* merge_units */
 #define D_004DC2D0 (*(char*)&D_004DC2D0) /* merge_units */
+
+
 
 
 extern char D_004F7C38;

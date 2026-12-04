@@ -11,7 +11,7 @@
 #include "types.h"
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(GuiMissionStatList_dtor, D_004DEEE0, GuiTextArrayWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(GuiMissionStatList_dtor, D_004DEEE0, GuiTextArrayWidget_dtor)
 static inline void merge_flush_func_00350500(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00350500 */

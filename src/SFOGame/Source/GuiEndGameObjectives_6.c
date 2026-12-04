@@ -39,7 +39,7 @@ static inline void merge_flush_func_00462DD0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
 extern "C" {
-extern char D_004E17C0[];
+extern void* const D_004E17C0[];
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void GuiObjectives_ctor(void* self, int a, int b);
 void cQuipList_ctor(void* p);
@@ -54,7 +54,7 @@ extern "C" O462DE0* GuiEndGameObjectives_Create(void)
     }
     if (p) {
         GuiObjectives_ctor(p, 1, 0);
-        p->vtable = D_004E17C0;
+        p->vtable = ((char*)D_004E17C0);
         cQuipList_ctor(p->p90);
     }
     return p;

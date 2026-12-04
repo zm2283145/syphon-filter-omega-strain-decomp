@@ -71,7 +71,7 @@ struct Dq {
 
 extern "C" {
 extern char D_00542B68[];
-extern char D_004DFBD0[];
+extern void* const D_004DFBD0[];
 void cMessage_ctor_cMessageNameR(NMsg* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, int target, int immediate);
 void* cMessage_dtor(void* m, short flags);
@@ -117,9 +117,9 @@ static inline void NotifySend(NNotify* h, int idx, unsigned char clear)
             int tok = p->id;
             cMessage_ctor_cMessageNameR(&msg, D_00542B68);
             msg.value = tok;
-            msg.vtable = D_004DFBD0;
+            msg.vtable = ((char*)D_004DFBD0);
             QueueMessage_cMessageR_cSystemP_int(&msg, p->target, 1);
-            msg.vtable = D_004DFBD0;
+            msg.vtable = ((char*)D_004DFBD0);
             cMessage_dtor(&msg, 0);
             if ((signed char)idx >= 5) h->active = 0;
             if (clear) { p->id = -1; p->target = 0; }

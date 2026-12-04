@@ -256,10 +256,10 @@ extern M_0570* g_HotboxTracker;
 
 void std_list_imp_voidPtr_remove_if(void* list, Pred_0570 p);
 #if 0 /* merge_units */
-int* func_00170650(void* v, int i);
+int* std_vector_cHotboxPtr_opIndex(void* v, int i);
 #endif /* merge_units */
-int* func_00170650(PtrVec* v, int i); /* merge_units */
-#define func_00170650(a0, a1) (func_00170650((PtrVec *)(a0), (a1))) /* merge_units */
+int* std_vector_cHotboxPtr_opIndex(PtrVec* v, int i); /* merge_units */
+#define std_vector_cHotboxPtr_opIndex(a0, a1) (std_vector_cHotboxPtr_opIndex((PtrVec *)(a0), (a1))) /* merge_units */
 
 }
 extern "C" void ResetInteractBoxes(void)
@@ -270,19 +270,19 @@ extern "C" void ResetInteractBoxes(void)
     M_0570* mgr = g_HotboxTracker;
     int i;
     for (i = 0; i < D_004EE6E4; i++) {
-        key = *func_00170650(g_RuntimeHotboxes, i);
+        key = *std_vector_cHotboxPtr_opIndex(g_RuntimeHotboxes, i);
         std_list_imp_voidPtr_remove_if(g_HotboxList, Pred_0570(e1, &key));
         std_list_imp_voidPtr_remove_if(mgr->list, Pred_0570(e2, &key));
     }
     D_004EE6E4 = 0;
 }
 #undef g_HotboxTracker /* merge_units */
-#undef func_00170650 /* merge_units */
+#undef std_vector_cHotboxPtr_opIndex /* merge_units */
 static inline void merge_flush_func_00170570(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00170570 */
 
-/* merge_units: begin func_00170650 */
+/* merge_units: begin std_vector_cHotboxPtr_opIndex */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -291,12 +291,12 @@ static inline void merge_flush_func_00170570(void) {} /* merge_units */
  */
 
 
-int* func_00170650(PtrVec* v, int i) {
+int* std_vector_cHotboxPtr_opIndex(PtrVec* v, int i) {
     return v->data + i;
 }
 static inline void merge_flush_func_00170650(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00170650 */
+/* merge_units: end std_vector_cHotboxPtr_opIndex */
 
 /* merge_units: begin func_00170660 */
 #pragma push /* merge_units */

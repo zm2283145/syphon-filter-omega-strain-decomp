@@ -362,13 +362,14 @@ static inline void merge_flush_func_00347820(void) {} /* merge_units */
 
 #include "GuiNetMessages_types.h"
 
-extern char D_004DEB10[];   /* GuiNetMessages vtable */
+
+extern void* const D_004DEB10[];   /* GuiNetMessages vtable */
 extern void* GuiLobbyScreen_ctor(void* self);
 
 /* Constructor. */
 GuiNetMessages* GuiNetMessages_ctor(GuiNetMessages* self) {
     GuiLobbyScreen_ctor(self);
-    self->vtable = D_004DEB10;
+    self->vtable = ((char*)D_004DEB10);
     self->unk84 = 9;
     self->unk88 = 0;
     self->unk9C = -1;
@@ -901,6 +902,7 @@ extern void* cMemMan_Allocate(int, int, char*, int);
 #endif /* merge_units */
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+
 
 extern char D_004BA3D0[];
 extern char D_00587C20[];

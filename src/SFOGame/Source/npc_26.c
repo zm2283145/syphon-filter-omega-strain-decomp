@@ -681,7 +681,7 @@ static inline void merge_flush_func_00157AD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00157AD0 */
 
-/* merge_units: begin func_00157D20 */
+/* merge_units: begin cGeneratorMessage_dtor_2 */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -694,10 +694,10 @@ static inline void merge_flush_func_00157AD0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(func_00157D20, D_004DB600, D_004DB660, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cGeneratorMessage_dtor_2, D_004DB600, D_004DB660, cMessage_dtor)
 static inline void merge_flush_func_00157D20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00157D20 */
+/* merge_units: end cGeneratorMessage_dtor_2 */
 
 /* merge_units: begin func_00157D90 */
 #pragma push /* merge_units */
@@ -1100,7 +1100,7 @@ void cNetworkTransferNpc_ctor_void(void* p);
 int cSystem_GetObjectID_void(void* p);
 int cObjectId_GetEncodedValue(int v);
 void cNetworkTransferNpc_Get(void* p, void* npc);
-void func_00158490(void* p, int v);
+void cMessage_SetTransportFlags(void* p, int v);
 }
 class Snd_8350 { public: VPAD16(a) VPAD4(b) virtual void Stop(); };
 typedef struct { char pad[0x58]; Snd_8350* snd; } Ctl_8350;
@@ -1128,7 +1128,7 @@ extern "C" Ev_8350* cNPC_GetCopyMsg(NPC_8350* self)
         if (p) {
             Ev_Init(p, self->ctl);
             cNetworkTransferNpc_Get((char*)p + 0x30, self);
-            func_00158490(p, 0x40);
+            cMessage_SetTransportFlags(p, 0x40);
         }
         return p;
     }

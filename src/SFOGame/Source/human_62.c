@@ -298,7 +298,7 @@ struct cHuman {
 
 extern "C" {
 extern char D_00542B60[];
-extern char D_004DA930[];
+extern void* const D_004DA930[];
 extern char D_004D9DE0[];
 extern char D_004DA870[];
 extern char D_0049D8D0[];
@@ -329,11 +329,11 @@ static inline void MsgInit(cMsg* m0)
 {
     cMsg* m = m0;
     cMessage_ctor_cMessageNameR(m, D_00542B60);
-    m->vtable = D_004DA930;
+    m->vtable = ((char*)D_004DA930);
     m->f24 = 0; m->b28 = 0; m->f2C = 0; m->b30 = 0; m->f34 = 0;
 }
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
-struct cMsgT : cMsg { cMsgT() { MsgInit(this); } __declspec(weak) __declspec(DROPDTOR) ~cMsgT() { vtable = D_004DA930; cMessage_dtor(this, 0); } };
+struct cMsgT : cMsg { cMsgT() { MsgInit(this); } __declspec(weak) __declspec(DROPDTOR) ~cMsgT() { vtable = ((char*)D_004DA930); cMessage_dtor(this, 0); } };
 static inline void AddR(void* s, int* b, int mode, cCrossFade* cf, const cMsg& m1, const cMsg& m2, cAnimCheckpoints* x, float f0, float f1) { void* pg = b + 1; cSkaRequestStream_AddRequest(s, b[0], mode, cf, pg, m1, m2, x, f0, f1); }
 static inline float Inv(float t) { return t != 0.0f ? 1.0f / t : 3.4028235e38f; }
 

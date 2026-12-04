@@ -14,10 +14,11 @@
 #include "types.h"
 #include "path_types.h"
 
-extern char D_004D9720[]; /* sub-object base vtable */
-extern char D_004D9730[]; /* sub-object vtable */
-extern char D_004D9740[]; /* base vtable */
-extern char D_004D9750[]; /* PathLinkedPair vtable */
+
+extern void* const D_004D9720[]; /* sub-object base vtable */
+extern void* const D_004D9730[]; /* sub-object vtable */
+extern void* const D_004D9740[]; /* base vtable */
+extern void* const D_004D9750[]; /* PathLinkedPair vtable */
 
 /*
  * Base constructors are inlined: each vtable slot is written with the base
@@ -31,13 +32,13 @@ PathLinkedPair* cPriorityQueue_cNodeIndex_ctor(PathLinkedPair* self) {
     PathLinkedSub* second;
     PathLinkedSub* first;
 
-    self->vtable = D_004D9740;
-    subVtable = D_004D9730;
+    self->vtable = ((char*)D_004D9740);
+    subVtable = ((char*)D_004D9730);
     second = &self->second;
-    subBaseVtable = D_004D9720;
+    subBaseVtable = ((char*)D_004D9720);
     first = &self->first;
     self->first.vtable = subBaseVtable;
-    vtable = D_004D9750;
+    vtable = ((char*)D_004D9750);
     self->first.vtable = subVtable;
     self->second.vtable = subBaseVtable;
     self->second.vtable = subVtable;

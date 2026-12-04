@@ -24,7 +24,7 @@ static inline void merge_flush_func_00201E90(void) {} /* merge_units */
 /* merge_units: begin func_00201EA0 */
 #pragma push /* merge_units */
 typedef struct { void* vtable; char kind; char pad[11]; Vec4 rot; } MotionNode;
-extern char D_004DFC50[];
+extern void* const D_004DFC50[];
 extern void cQuaternion_GetRotated(Vec4* out, Vec4* a, Vec4* b);
 extern void cQuaternion_ctor_cQuaternionR(Vec4* dst, Vec4* src);
 
@@ -32,7 +32,7 @@ extern void cQuaternion_ctor_cQuaternionR(Vec4* dst, Vec4* src);
 MotionNode* cSkaNode_ctor_cSkaNodeR_cQuaternionR(MotionNode* self, MotionNode* src, Vec4* offset)
 {
     Vec4 q;
-    self->vtable = D_004DFC50;
+    self->vtable = ((char*)D_004DFC50);
     self->kind = src->kind;
     cQuaternion_GetRotated(&q, &src->rot, offset);
     cQuaternion_ctor_cQuaternionR(&self->rot, &q);

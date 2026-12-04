@@ -62,7 +62,7 @@ extern "C" void cIE_GOBJ_TransformPointIntoCamera(V9A60* v)
 #pragma push /* merge_units */
 typedef struct { void* vt; char pad[0x5C]; void* m60; } G9B20;
 extern char D_004E0360[];
-extern char D_004E05A0[];
+extern void* const D_004E05A0[];
 extern void cInterfaceElement_Destroy(void* p);
 extern void* cGOBJ_dtor(void* self, short del);
 extern void operator_delete(void* p);
@@ -71,7 +71,7 @@ G9B20* cMAP_GOBJ_dtor(G9B20* self, short del)
     if (self) {
         self->vt = D_004E0360;
         if (self) {
-            self->vt = D_004E05A0;
+            self->vt = ((char*)D_004E05A0);
             cInterfaceElement_Destroy(self->m60);
             cGOBJ_dtor(self, 0);
         }
@@ -92,7 +92,7 @@ G9BA0* cPIE_GOBJ_dtor(G9BA0* self, short del)
     if (self) {
         self->vt = D_004E0480;
         if (self) {
-            self->vt = D_004E05A0;
+            self->vt = ((char*)D_004E05A0);
             cInterfaceElement_Destroy(self->m60);
             cGOBJ_dtor(self, 0);
         }

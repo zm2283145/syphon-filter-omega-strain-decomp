@@ -124,7 +124,7 @@ static inline void merge_flush_func_00237190(void) {}
 
 /* merge_units: begin func_002371F0 */
 #pragma push /* merge_units */
-extern char D_004DBB20[];
+extern void* const D_004DBB20[];
 
 int cLightBundle_dtor(int a0, int a1) {
     int s0, s1, v0;
@@ -135,7 +135,7 @@ int cLightBundle_dtor(int a0, int a1) {
     s0 = a1;
     if (cond) goto L00237238;
     a1 = 0;
-    v0 = (int)D_004DBB20;
+    v0 = (int)((char*)D_004DBB20);
     *(int*)((char*)s1 + 20) = v0;
     v0 = cSfxBundle_dtor(a0, a1);
     v0 = (short)s0;
@@ -175,6 +175,7 @@ static inline void merge_flush_func_00237250(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "message_clone.h"
+
 
 extern "C" char D_004DCF10[];
 extern "C" char D_004DBB40[];

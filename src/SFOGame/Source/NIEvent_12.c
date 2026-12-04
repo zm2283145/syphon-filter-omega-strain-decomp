@@ -95,7 +95,8 @@ extern void cAssocArray_int_netSystemField_Iterator_ctor(NodeF680** out, void* i
 void cAssocArray_int_netSystemField_Iterator_ctor(void*, void*); /* merge_units */
 #define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) (cAssocArray_int_netSystemField_Iterator_ctor((void *)(a0), (a1))) /* merge_units */
 
-extern char D_004DC2D0[];
+
+extern void* const D_004DC2D0[];
 extern char D_004F7C38[];
 extern unsigned char D_005721D0;
 }
@@ -126,10 +127,10 @@ extern "C" int cNICameraMsg_NICameraCallback(int a0, int a1, int a2, ArgF680* ar
                         if (g_IsMultiplayer && NpcAuth_IsLocal()) {
                             EvF680 e;
                             cMessage_ctor_cMessageNameR(&e, D_004F7C38);
-                            e.vt = D_004DC2D0;
+                            e.vt = ((char*)D_004DC2D0);
                             e.b24 = 0;
                             cNetObj_SendMessage_int_cMessageR_int_int(o->id, &e, -1, -1);
-                            e.vt = D_004DC2D0;
+                            e.vt = ((char*)D_004DC2D0);
                             cMessage_dtor(&e, 0);
                         }
                     }
@@ -139,10 +140,10 @@ extern "C" int cNICameraMsg_NICameraCallback(int a0, int a1, int a2, ArgF680* ar
                         if (g_IsMultiplayer && NpcAuth_IsLocal()) {
                             EvF680 e;
                             cMessage_ctor_cMessageNameR(&e, D_004F7C38);
-                            e.vt = D_004DC2D0;
+                            e.vt = ((char*)D_004DC2D0);
                             e.b24 = 1;
                             cNetObj_SendMessage_int_cMessageR_int_int(o->id, &e, -1, -1);
-                            e.vt = D_004DC2D0;
+                            e.vt = ((char*)D_004DC2D0);
                             cMessage_dtor(&e, 0);
                         }
                     }
@@ -227,6 +228,7 @@ extern void std_tree_pair_int_value_compare_find_intR(Node0023F9A0** out, void* 
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0023F9A0** out, void* in);
 #endif /* merge_units */
 #define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) (cAssocArray_int_netSystemField_Iterator_ctor((void *)(a0), (a1))) /* merge_units */
+
 
 extern char D_004DC2F0[];
 extern char D_004F7C28[];
@@ -321,7 +323,7 @@ typedef struct {
 typedef struct { char pad[0x140]; VObj_23FBB0* obj; } LightP_23FBB0;
 extern "C" {
 extern char D_004DBED0[];
-extern char D_004DC190[];
+extern void* const D_004DC190[];
 extern void std_vector_deleter_FloatKey_dtor(void* p, int f);
 extern void cArray_VisKey_dtor(void* p, int f);
 extern void cArray_VectorKey_dtor(void* p, int f);
@@ -342,7 +344,7 @@ static inline void Del_23FBB0(VObj_23FBB0* p) { if (p) p->Destroy(1); }
 static inline void Base_23FBB0(Light_23FBB0* l)
 {
     if (l) {
-        l->vt = D_004DC190;
+        l->vt = ((char*)D_004DC190);
         cArray_VisKey_dtor(l->mC4, -1);
         cArray_VectorKey_dtor(l->mAC, -1);
         cArray_cNIEventBasePtr_dtor(l->m9C, -1);
@@ -439,7 +441,7 @@ static inline void L1_23FD00(char* p) { if (p) L2_23FD00(p + 4); }
 static inline void Base_23FD00(Obj_23FD00* l)
 {
     if (l) {
-        l->vt = D_004DC190;
+        l->vt = ((char*)D_004DC190);
         cArray_VisKey_dtor(l->mC4, -1);
         cArray_VectorKey_dtor(l->mAC, -1);
         cArray_cNIEventBasePtr_dtor(l->m9C, -1);

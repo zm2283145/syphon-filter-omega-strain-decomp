@@ -29,6 +29,7 @@ typedef struct ElevE6 {
     char key[4];
 } ElevE6;
 
+
 extern "C" char g_Game[];
 extern "C" char D_004DADF0[];
 extern "C" char g_TargetVisMgr[];
@@ -172,7 +173,7 @@ typedef struct cElevatorGOBJ_00215530 {
 
 extern unsigned char g_IsMultiplayer;
 extern char D_004F54C8[];
-extern char D_004DAEF0[]; /* floor message vtable */
+extern void* const D_004DAEF0[]; /* floor message vtable */
 extern void cMessage_ctor_cMessageNameR(FloorMsg* msg, void* name);
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, FloorMsg* msg, int a, int b);
 #if 0 /* merge_units */
@@ -189,11 +190,11 @@ void cElevatorGOBJ_UnlockFloor(cElevatorGOBJ_00215530* self, int floor, int sile
         if (g_IsMultiplayer && !silent) {
             cMessage_ctor_cMessageNameR(&msg, D_004F54C8);
             msg.floor = floor;
-            msg.vtable = D_004DAEF0;
+            msg.vtable = ((char*)D_004DAEF0);
             msg.locked = 0;
             msg.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(self->handle, &msg, -1, -1);
-            msg.vtable = D_004DAEF0;
+            msg.vtable = ((char*)D_004DAEF0);
             cMessage_dtor(&msg, 0);
         }
     }
@@ -244,11 +245,11 @@ void cElevatorGOBJ_LockFloor(cElevatorGOBJ_002155F0* self, int floor, int silent
             ElevatorMsg msg;
             cMessage_ctor_cMessageNameR(&msg, D_004F54C8);
             msg.floor = floor;
-            msg.vtable = D_004DAEF0;
+            msg.vtable = ((char*)D_004DAEF0);
             msg.locked = 1;
             msg.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(self->transport, &msg, -1, -1);
-            msg.vtable = D_004DAEF0;
+            msg.vtable = ((char*)D_004DAEF0);
             cMessage_dtor(&msg, 0);
         }
     }

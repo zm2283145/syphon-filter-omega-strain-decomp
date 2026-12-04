@@ -78,7 +78,7 @@ static inline void merge_flush_func_0017F980(void) {}
 
 /* merge_units: begin func_0017F9B0 */
 #pragma push /* merge_units */
-extern char D_004DA330[]; /* vtable */
+extern void* const D_004DA330[]; /* vtable */
 
 Rel* std_vector_imp_cVector_ctor(Rel* r) {
     r->a = 0;
@@ -89,7 +89,7 @@ Rel* std_vector_imp_cVector_ctor(Rel* r) {
 
 /* Sets the vtable pointer. */
 char* cCollisionRoutine_cBox_ctor(char* self) {
-    *(char**)self = D_004DA330;
+    *(char**)self = ((char*)D_004DA330);
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */

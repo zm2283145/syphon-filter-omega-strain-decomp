@@ -8,6 +8,7 @@
  * null tests), then the inlined middle destructor restores baseVtable and
  * calls baseDtor(self, 0); delete when deleteFlag > 0.
  *   DEFINE_VTABLE2_BASE_DTOR(name, vtableSym, baseVtableSym, baseDtor)
+ *   DEFINE_VTABLE2_BASE_DTOR_PV(...): same, vtableSym declared `void* const []`
  *   DEFINE_VTABLE2_MEMBER_DTOR(name, vtableSym, memberOffset, memberDtor,
  *                              baseVtableSym, baseDtor)
  * C++ only (#pragma cplusplus on before including).
@@ -30,9 +31,9 @@ struct Vtable2Object {
     extern "C" void* name(void* self, short deleteFlag)                       \
     {                                                                         \
         if (self) {                                                           \
-            ((Vtable2Object*)self)->vtable = vtableSym;                       \
+            ((Vtable2Object*)self)->vtable = (void*)vtableSym;                \
             if (self) {                                                       \
-                ((Vtable2Object*)self)->vtable = baseVtableSym;               \
+                ((Vtable2Object*)self)->vtable = (void*)baseVtableSym;        \
                 baseDtor(((Vtable2Object*)self), 0);                          \
             }                                                                 \
             if (deleteFlag > 0)                                               \
@@ -40,6 +41,14 @@ struct Vtable2Object {
         }                                                                     \
         return self;                                                          \
     }
+
+/* Same, for a class vtable defined in the same file as `void* const sym[]`. */
+#define DEFINE_VTABLE2_BASE_DTOR_PV(name, vtableSym, baseVtableSym, baseDtor) \
+    extern "C" {                                                              \
+    extern void* const vtableSym[];                                           \
+    extern char baseVtableSym[];                                              \
+    }                                                                         \
+    DEFINE_VTABLE2_BASE_DTOR_DECLARED_VTABLES(name, vtableSym, baseVtableSym, baseDtor)
 
 #define DEFINE_VTABLE2_MEMBER_DTOR(name, vtableSym, memberOffset, memberDtor, \
                                    baseVtableSym, baseDtor)                   \

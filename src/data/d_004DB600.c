@@ -14,10 +14,10 @@ extern void cSpawnedNPCMsg_Clone();
 extern void cSpawnedNPCMsg_Pack();
 extern void cSpawnedNPCMsg_dtor();
 extern void cSpawnedNPCMsg_getSOBJClassId();
-extern void func_00157D20();
+extern void cGeneratorMessage_dtor_2();
 
 void *D_004DB600[8] = {
-    0, 0, &func_00157D20, &cGeneratorMessage_Clone,
+    0, 0, &cGeneratorMessage_dtor_2, &cGeneratorMessage_Clone,
     &cGeneratorMessage_Pack, &cGeneratorMessageBase_getSOBJClassId, 0, 0,
 };
 

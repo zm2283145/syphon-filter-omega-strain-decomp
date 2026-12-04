@@ -12,7 +12,7 @@
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cNetUpdateStatsMsg_dtor, D_004DA990, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cNetUpdateStatsMsg_dtor, D_004DA990, D_004DCF10, cMessage_dtor)
 static inline void merge_flush_func_001871C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001871C0 */
@@ -21,7 +21,7 @@ static inline void merge_flush_func_001871C0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct { void* vtable; char base[0x20]; int id; unsigned char a; signed char b; char pad2A[6]; } Msg_187230;
 extern char D_004EF008[];
-extern char D_004DA990[];
+extern void* const D_004DA990[];
 extern char D_004DCF10[];
 extern signed char* D_005061D0;
 #if 0 /* merge_units */
@@ -41,7 +41,7 @@ void cNetUpdateStatsMsg_NetReceive(void* self)
 {
     Msg_187230 msg;
     cMessage_ctor_cMessageNameR(&msg, D_004EF008);
-    msg.vtable = D_004DA990;
+    msg.vtable = ((char*)D_004DA990);
     cNetMsg_GetGOBJ(&msg.id);
     ReadU8_187230(&msg.a);
     ReadS8_187230(&msg.b);

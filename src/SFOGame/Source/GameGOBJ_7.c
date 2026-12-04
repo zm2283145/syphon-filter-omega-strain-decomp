@@ -231,7 +231,7 @@ typedef struct {
 } PathObj_f3;
 typedef struct { PathObj_f3* obj; int target; } PathArgs_f3;
 extern char D_004F5450[];
-extern char D_004DAE90[];
+extern void* const D_004DAE90[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(PathMsg_f3* m, void* type);
 #endif /* merge_units */
@@ -262,11 +262,11 @@ static inline void PathObj_SetPos_f3(int idx, PathObj_f3* o)
         o->posCC = idx;
         o->bDC = 0;
         cMessage_ctor_cMessageNameR(&msg, D_004F5450);
-        msg.vtable = D_004DAE90;
+        msg.vtable = ((char*)D_004DAE90);
         msg.kind = 1;
         msg.index = idx;
         QueueMessage_cMessageR_cSystemP_int(&msg, o, 0);
-        msg.vtable = D_004DAE90;
+        msg.vtable = ((char*)D_004DAE90);
         cMessage_dtor(&msg, 0);
     }
 }

@@ -118,7 +118,7 @@ extern "C" {
 extern char D_004EE550[], D_004ED9B8[], D_004EA3E8[];
 extern char g_ScriptAIWaypointReachedMsgKey[], g_ScriptAIDestinationReachedMsgKey[];
 extern char g_ActorActionMsgClass[], g_LosResultMsgClass[], g_CasEventMsgClass[];
-extern char D_004D92E0[], D_004DCD50[], D_004DCCD0[], D_004DCCB0[], D_004E0840[], D_004E0140[], D_004D9340[];
+extern void* const D_004D92E0[]; extern char D_004DCD50[]; extern char D_004DCCD0[]; extern char D_004DCCB0[]; extern char D_004E0840[]; extern char D_004E0140[]; extern char D_004D9340[];
 extern char g_Game[], g_NpcRouteMgr[];
 extern unsigned char g_IsMultiplayer;
 unsigned char cNPC_Update(cNPC*, const cMessage&);
@@ -178,8 +178,8 @@ struct MsgB : cMessage {
 };
 struct cAIModeChangeMsg : MsgB {
     eMode aiMode;
-    cAIModeChangeMsg(eMode m) : MsgB(D_004EA3E8) { vt = D_004D92E0; aiMode = m; }
-    __declspec(weak) __declspec(MSG_DTOR) ~cAIModeChangeMsg() { vt = D_004D92E0; }
+    cAIModeChangeMsg(eMode m) : MsgB(D_004EA3E8) { vt = ((char*)D_004D92E0); aiMode = m; }
+    __declspec(weak) __declspec(MSG_DTOR) ~cAIModeChangeMsg() { vt = ((char*)D_004D92E0); }
 };
 struct cAINodeMsg : MsgB {
     cNode* node; cNode* nextNode;

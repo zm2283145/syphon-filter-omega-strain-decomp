@@ -262,14 +262,14 @@ static inline void merge_flush_func_003E9880(void) {} /* merge_units */
 /* merge_units: begin func_003E9940 */
 #pragma push /* merge_units */
 typedef struct { void* vt; char pad[0x5C]; void* m60; } G9940;
-extern char D_004E05A0[];
+extern void* const D_004E05A0[];
 extern void cInterfaceElement_Destroy(void* p);
 extern void* cGOBJ_dtor(void* self, short del);
 extern void operator_delete(void* p);
 G9940* cIE_GOBJ_dtor(G9940* self, short del)
 {
     if (self) {
-        self->vt = D_004E05A0;
+        self->vt = ((char*)D_004E05A0);
         cInterfaceElement_Destroy(self->m60);
         cGOBJ_dtor(self, 0);
         if (del > 0)

@@ -40,7 +40,7 @@ DEFINE_VT8_CHAIN_DTOR(func_001CA6F0, D_004DAC90, D_004D9DE0)
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-extern char D_004DACB0[];
+extern void* const D_004DACB0[];
 void __destroy_array(void* p, void* dtor, int size, int n);
 void* cGameSound_tSndFxPlayList_dtor(void* self, short deleteFlag);
 void* cSystem_dtor(void* self, short flags);
@@ -54,7 +54,7 @@ struct O1CA750 { void* vtable; char pad[0x2C]; char items[0x32][0x1B0]; };
 extern "C" O1CA750* cGameSound_dtor(O1CA750* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = D_004DACB0;
+        self->vtable = ((char*)D_004DACB0);
         __destroy_array(self->items, (void*)cGameSound_tSndFxPlayList_dtor, 0x1B0, 0x32);
         cSystem_dtor(self, 0);
         if (deleteFlag > 0) operator_delete(self);

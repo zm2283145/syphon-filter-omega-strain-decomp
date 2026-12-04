@@ -18,7 +18,7 @@ typedef struct { char pad[8]; int idx; char padC[2]; unsigned short hi; unsigned
 typedef struct { char pad[0x1C]; Req_00212540* req; } Src_00212540;
 extern "C" {
 extern char D_004F5450[];
-extern char D_004DAE90[];
+extern void* const D_004DAE90[];
 extern int D_004F5488;
 extern unsigned char D_005723C8;
 extern void cMessage_ctor_cMessageNameR(void* m, void* type);
@@ -55,16 +55,16 @@ extern "C" void cPathedGOBJ_PathedGobjUpdateCallback(void* a0, void* a1, int typ
                         o->lift->target = idx;
                         o->fCC = idx;
                         { o->bDC = 0;
-                            cMessage_ctor_cMessageNameR(&m, D_004F5450); m.vtable = D_004DAE90; m.kind = 1; m.arg = idx;
-                            QueueMessage_cMessageR_cSystemP_int(&m, o, 0); m.vtable = D_004DAE90; cMessage_dtor(&m, 0); }
+                            cMessage_ctor_cMessageNameR(&m, D_004F5450); m.vtable = ((char*)D_004DAE90); m.kind = 1; m.arg = idx;
+                            QueueMessage_cMessageR_cSystemP_int(&m, o, 0); m.vtable = ((char*)D_004DAE90); cMessage_dtor(&m, 0); }
                     }
                     { o->bDC = 0;
                         cMessage_ctor_cMessageNameR(&n, D_004F5450);
-                        n.vtable = D_004DAE90;
+                        n.vtable = ((char*)D_004DAE90);
                         n.kind = 1;
                         n.arg = 0;
                         QueueMessage_cMessageR_cSystemP_int(&n, o, 0);
-                        n.vtable = D_004DAE90;
+                        n.vtable = ((char*)D_004DAE90);
                         cMessage_dtor(&n, 0);
                     }
                 }

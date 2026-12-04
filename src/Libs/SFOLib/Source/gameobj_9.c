@@ -165,7 +165,8 @@ typedef struct Actor {
     Tail x2FE0;
 } Actor;
 
-extern char D_004DF740[];
+
+extern void* const D_004DF740[];
 extern void cGOBJ_ctor(Actor* self, int* name, int type, int* extra);
 extern void cMan_ctor(void*);
 extern void cArray_cBoneScale_ctor(void*);
@@ -192,7 +193,7 @@ Actor* cSKM_GOBJ_ctor_cObjectIdR_cSubclassIdR(Actor* me, int* name, int* extra)
     Sub2E50* s;
     Actor* self = me;
     cGOBJ_ctor(me, name, 2, extra);
-    self->vt = D_004DF740;
+    self->vt = ((char*)D_004DF740);
     cMan_ctor(self->x60);
     s = &self->x2E50;
     s->x0 = 0;

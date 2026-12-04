@@ -154,12 +154,12 @@ extern void cSystem_ScriptGetRealObj();
 extern void cSystem_SendCreated();
 extern void func_0015B820();
 extern void func_002D29C0();
-extern void func_002D2C20();
-extern void func_002D2C30();
-extern void func_002D2C40();
-extern void func_002D3F20();
-extern void func_002D3FA0();
-extern void func_002D4640();
+extern void cNetNPC_GetNextNode();
+extern void cNetNPC_SetDesiredDistance();
+extern void cNetNPC_CheckHotbox();
+extern void cNetNPC_SetTeam();
+extern void cNetNPC_NoticeDamage();
+extern void cNetNPC_NoticeDeath();
 
 void *D_004DE200[8] = {
     0, 0, &cLoadMsg_dtor, &cLoadMsg_Clone,
@@ -194,10 +194,10 @@ void *D_004DE2A0[140] = {
     &cNetNPC_NextFrame, &cNPC_WantsToBeActive, &cNetNPC_Activate, &cNetNPC_Deactivate,
     &func_0015B820, &cNetNPC_IsPlayer, &cNetNPC_IsNPC, &cNetNPC_IsNetNPC,
     &cGameGobjController_UpdateToHitProbability, &cNetNPC_GetBulletDir, &cNetNPC_Team, &cGameGobjController_Enemy_int,
-    &cGameGobjController_Enemy_cGOBJP, &cGameGobjController_GetVelocity, &func_002D3FA0, &func_002D4640,
+    &cGameGobjController_Enemy_cGOBJP, &cGameGobjController_GetVelocity, &cNetNPC_NoticeDamage, &cNetNPC_NoticeDeath,
     &cGobjController_CleanUpAfterTeleportationOfGobj, &cNetNPC_DetermineDeathType, &cNetNPC_GetControllerType, &cGameGobjController_SetGobj,
     &cNPC_GetCopyMsg, &cNetNPC_IsNodeInActiveTerrain, &cNPC_v24, &func_002D29C0,
-    &func_002D3F20, &cNetNPC_GetMoveMode, &cNetNPC_UseCurrentLookAt, &cNetNPC_TargetPositionValid,
+    &cNetNPC_SetTeam, &cNetNPC_GetMoveMode, &cNetNPC_UseCurrentLookAt, &cNetNPC_TargetPositionValid,
     &cNetNPC_TargetPositionLastSeen, &cNetNPC_IsTargetVisible, &cNetNPC_GetTargetGobj, &cNPC_SetAimMode_eAimMode_int,
     &cNPC_DeactivateGlobal, &cNPC_DeactivateLocal, &cNPC_Activate_int, &cNPC_WeaponFired,
     &cNetNPC_Sound, &cNetNPC_SelectTravelMode, &cNetNPC_GetRawTravelSpeed, &cNetNPC_SetMode,
@@ -208,11 +208,11 @@ void *D_004DE2A0[140] = {
     &cNetNPC_SetFireMode, &cNetNPC_ResumeAIFiring, &cNetNPC_RequestLookAt_cGOBJP_float_int, &cNetNPC_RequestFacial,
     &cNetNPC_RequestLookAt_cVector_float_int, &cNetNPC_LookAround, &cNPC_StopAndLookAround, &cNetNPC_ResumeAILookAt,
     &cNetNPC_SetTravelSpeed, &cNetNPC_ResumeAITravelSpeed, &cNetNPC_GetTravelSpeed_eTravelSpeed, &cNetNPC_GetTravelSpeed_void,
-    &cNetNPC_RequestAction, &cNetNPC_StopMovement, &cNetNPC_ResumeMovement, &func_002D2C30,
+    &cNetNPC_RequestAction, &cNetNPC_StopMovement, &cNetNPC_ResumeMovement, &cNetNPC_SetDesiredDistance,
     &cNetNPC_DeactivateDead, &Npc_IsCorpseRemovable, &cNetNPC_Kill, &cNetNPC_SetFiringThreshold,
-    &cNetNPC_GetHitPoints, &cNetNPC_SetHitPoints, &func_002D2C40, &cNPC_SetOnFire,
+    &cNetNPC_GetHitPoints, &cNetNPC_SetHitPoints, &cNetNPC_CheckHotbox, &cNPC_SetOnFire,
     &cNetNPC_SetViewConeRadius, &cNetNPC_SetViewConeAngle, &cNPC_InViewCone, &cNetNPC_GetCurrentNode,
-    &func_002D2C20, &cNetNPC_GetDestinationNode, &cNPC_ForceWeaponFire, &cNetNPC_SetGrenadeTarget,
+    &cNetNPC_GetNextNode, &cNetNPC_GetDestinationNode, &cNPC_ForceWeaponFire, &cNetNPC_SetGrenadeTarget,
     &cNPC_SetGrenadeThrowAngle, &cNPC_GetActiveWeapon, &cNetNPC_StoreWeapon, &cNetNPC_DrawWeapon,
     &cNetNPC_ChangeWeapon, &cNetNPC_DropWeapon, &cNPC_AddWeapon, &cNPC_RemoveWeapon,
     &cNPC_GetWeapon, &cNPC_SetWeaponPreference, &cNPC_SetWeaponPreferenceDistance, &cNetNPC_ActivateByRadius,

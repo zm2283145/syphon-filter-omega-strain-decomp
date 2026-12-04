@@ -83,14 +83,15 @@ static inline void merge_flush_func_001644B0(void) {} /* merge_units */
 
 #include "path_types.h"
 
-extern char D_004D96C0[]; /* PathReceiver vtable */
+
+extern void* const D_004D96C0[]; /* PathReceiver vtable */
 extern char g_NpcRouteMgr[]; /* receiver registration data */
 extern void* cSystem_ctor(void* self, void* info);
 extern PathList* std_list_deleter_voidPtr_ctor_void(PathList* list);
 
 PathReceiver* cPathSystem_ctor(PathReceiver* self) {
     cSystem_ctor(self, g_NpcRouteMgr);
-    self->vtable = D_004D96C0;
+    self->vtable = ((char*)D_004D96C0);
     std_list_deleter_voidPtr_ctor_void(&self->listA);
     std_list_deleter_voidPtr_ctor_void(&self->listB);
     return self;
@@ -103,7 +104,7 @@ static inline void merge_flush_func_00164620(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "msg_clone.h"
-extern "C" char D_004D9760[];
+extern "C" void* const D_004D9760[];
 extern "C" char D_004DFD80[];
 MSG_CLONE_BEGIN(cPathMessage_Clone, 0x30, "path.hh", 0x34)
     p->vt = D_004DFD80;
@@ -115,7 +116,7 @@ MSG_CLONE_BEGIN(cPathMessage_Clone, 0x30, "path.hh", 0x34)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004D9760;
+    p->vt = ((char*)D_004D9760);
     F(char, 0x24) = S(char, 0x24);
     F(int, 0x28) = S(int, 0x28);
     F(int, 0x2C) = S(int, 0x2C);

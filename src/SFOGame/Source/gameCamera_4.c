@@ -84,13 +84,13 @@ static inline Crv_F480* Init_F480(Crv_F480* c, float* a, float* b, float dur)
     return c;
 }
 struct Phys_F480 { void* vt; float a; float b; float c; float d; int x14; Crv_F480 crv; Crv_F480* cur; int x34; };
-extern "C" char D_004DA380[];
+extern "C" void* const D_004DA380[];
 /* constructor: vtable, initial values from a/b, an inline constant curve (zero duration) */
 #pragma push
 #pragma opt_unroll_loops off
 extern "C" Phys_F480* cSplinedMotion_float_ctor_floatR_floatR(Phys_F480* p, float* a, float* b)
 {
-    p->vt = D_004DA380;
+    p->vt = ((char*)D_004DA380);
     p->a = *a;
     p->b = *a;
     p->c = *b;
@@ -133,7 +133,7 @@ struct CamCurve_F520 {
     int itIndex;      /* +0xB4 */
 };
 extern "C" {
-extern char D_004DA3B0[];
+extern void* const D_004DA3B0[];
 V4 cVector_opMul(const V4* b, float s);
 Keys_F520* cHermiteSpline_cVector_ctor_cVectorR_cVectorR(Keys_F520* m, const V4* a, const V4* b);
 CamCurve_F520* cSplinedMotion_cVector_ctor(CamCurve_F520* c, const V4* q0, const V4* q1);
@@ -142,7 +142,7 @@ CamCurve_F520* cSplinedMotion_cVector_ctor(CamCurve_F520* c, const V4* q0, const
 #define QCOPY(d, s) { const V4* s_ = (s); V4* d_ = (d); __int128 q_; asm volatile { lq q_, 0(s_); sq q_, 0(d_) } }
 CamCurve_F520* cSplinedMotion_cVector_ctor(CamCurve_F520* c, const V4* q0, const V4* q1)
 {
-    c->vt = D_004DA3B0;
+    c->vt = ((char*)D_004DA3B0);
     QCOPY(&c->from, q0)
     QCOPY(&c->now, q0)
     QCOPY(&c->to, q1)

@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0014B100 */
+/* merge_units: begin cMoveMsg_Template_dtor */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -14,10 +14,10 @@
 
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(func_0014B100, D_004D9360, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cMoveMsg_Template_dtor, D_004D9360, cMessage_dtor)
 static inline void merge_flush_func_0014B100(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0014B100 */
+/* merge_units: end cMoveMsg_Template_dtor */
 
 /* merge_units: begin func_0014B160 */
 #pragma push /* merge_units */

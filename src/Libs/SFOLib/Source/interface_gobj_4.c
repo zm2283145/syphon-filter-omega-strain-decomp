@@ -26,12 +26,13 @@ struct Obj {
     unsigned char unk84; /* +0x84 */
 };
 
-extern char D_004E05A0[];
+
+extern void* const D_004E05A0[];
 extern "C" void nGobjManager_GetNextId(int* name, int id);
 extern "C" void cGOBJ_ctor(Obj* self, int* name, int type, int* extra);
 extern "C" void nGobjManager_AddGOBJ(Obj* self);
 
-/* Constructor: base construct (cGOBJ_ctor, type 0xD with name 0xF3), vtable D_004E05A0, stores owner/value fields, then nGobjManager_AddGOBJ and virtual +0x5C(0). */
+/* Constructor: base construct (cGOBJ_ctor, type 0xD with name 0xF3), vtable ((char*)D_004E05A0), stores owner/value fields, then nGobjManager_AddGOBJ and virtual +0x5C(0). */
 extern "C" Obj* cIE_GOBJ_ctor(Obj* self, void* owner, int* value)
 {
     int extra;
@@ -39,7 +40,7 @@ extern "C" Obj* cIE_GOBJ_ctor(Obj* self, void* owner, int* value)
     extra = 0;
     nGobjManager_GetNextId(&name, 0xF3);
     cGOBJ_ctor(self, &name, 0xD, &extra);
-    *(void**)self = D_004E05A0;
+    *(void**)self = ((char*)D_004E05A0);
     self->owner = owner;
     self->unk64 = 1;
     self->value = *value;

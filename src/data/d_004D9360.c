@@ -3,9 +3,9 @@
 extern void Event_PackHeader();
 extern void cMessage_getSOBJClassId();
 extern void cMoveMsg_Template_Clone();
-extern void func_0014B100();
+extern void cMoveMsg_Template_dtor();
 
 void *D_004D9360[8] = {
-    0, 0, &func_0014B100, &cMoveMsg_Template_Clone,
+    0, 0, &cMoveMsg_Template_dtor, &cMoveMsg_Template_Clone,
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };

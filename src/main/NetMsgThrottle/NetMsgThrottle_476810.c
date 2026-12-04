@@ -20,7 +20,7 @@ extern void cMessage_ctor_cMessageNameR(TossMsg* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(TossMsg* msg, void* target, int flags);
 extern void* cMessage_dtor(void* msg, short flags);
 extern char D_00588038[];
-extern char D_004E1AE0[]; /* body-toss message vtable */
+extern void* const D_004E1AE0[]; /* body-toss message vtable */
 extern char D_004DCF10[]; /* base message vtable */
 
 /* Script native: ActivateBodyToss(target). */
@@ -28,12 +28,12 @@ int Script_ActivateBodyToss(ScriptArgs1* args) {
     TossMsg sent, unused;
     int target = cGOBJ_SOBJ_convert(args->target);
     cMessage_ctor_cMessageNameR(&unused, D_00588038);
-    unused.vtable = D_004E1AE0;
+    unused.vtable = ((char*)D_004E1AE0);
     unused.enable = 1;
     unused.kind = 8;
     unused.size = 0x40;
     cMessage_ctor_cMessageNameR(&sent, D_00588038);
-    sent.vtable = D_004E1AE0;
+    sent.vtable = ((char*)D_004E1AE0);
     sent.enable = 1;
     QueueMessage_cMessageR_cSystemP_int(&sent, (void*)target, 0);
     sent.vtable = D_004DCF10;

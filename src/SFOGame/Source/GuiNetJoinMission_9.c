@@ -26,6 +26,7 @@ typedef struct Screen {
     Obj* item2; /* +0x168 */
 } Screen;
 
+
 extern char D_004A9870[];
 extern "C" char D_004AB648[];
 extern "C" char D_004AB658[];
@@ -65,13 +66,14 @@ extern "C" void GuiNetJoinMission_Init(Screen* self)
 
 #include "loose02_types.h"
 
-extern char D_004DDA50[];   /* GuiNetJoinMission vtable */
+
+extern void* const D_004DDA50[];   /* GuiNetJoinMission vtable */
 extern GuiMenuScreen* GuiMissionLobbyScreen_ctor(GuiMenuScreen* self);
 
 /* GuiNetJoinMission constructor. */
 GuiNetListScreen* GuiNetJoinMission_ctor(GuiNetListScreen* self) {
     GuiMissionLobbyScreen_ctor(&self->base);
-    self->base.base.base.base.vtable = D_004DDA50;
+    self->base.base.base.base.vtable = ((char*)D_004DDA50);
     self->base.base.screenId = 2;
     self->unk160 = 0;
     self->unk164 = 0;

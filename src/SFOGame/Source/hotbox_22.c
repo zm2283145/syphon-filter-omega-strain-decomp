@@ -46,14 +46,14 @@ struct HotboxH {
 };
 extern "C" {
 extern char D_004EE6B8[];
-extern char D_004D9AC0[];
+extern void* const D_004D9AC0[];
 void cGOBJ_ctor(void* self, int* gid, int n, char* cls);
 void std_vector_cGOBJPtr_ctor_void(ItemsH* v);
 }
 extern "C" HotboxH* cHotbox_ctor_cObjectIdR_int_cVector_cVector(HotboxH* self, int* gid, int type, V4H* mn, V4H* mx)
 {
     cGOBJ_ctor(self, gid, 8, D_004EE6B8);
-    self->vt = D_004D9AC0;
+    self->vt = ((char*)D_004D9AC0);
     { ItemsH* it = &self->items; std_vector_cGOBJPtr_ctor_void(it); it->bC = 1; }
     self->bmin.x = 3.4028235e38f;
     self->bmin.y = 3.4028235e38f;
@@ -81,7 +81,7 @@ static inline void merge_flush_func_001734F0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cBuddyHotbox_dtor, D_004D99A0, cHotbox_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cBuddyHotbox_dtor, D_004D99A0, cHotbox_dtor)
 static inline void merge_flush_func_001735E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001735E0 */

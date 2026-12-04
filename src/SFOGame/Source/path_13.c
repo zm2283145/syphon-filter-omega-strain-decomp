@@ -418,7 +418,7 @@ struct SnPath { char pad[0x70]; SnActor* actor; SnRoute* route; };
 struct SnMsg { void* vt; char pad[0x20]; unsigned char kind; char pad25[3]; int id; char pad2c[4]; };
 extern "C" {
 extern char D_004ED9B8[];
-extern char D_004D9760[];
+extern void* const D_004D9760[];
 #if 0 /* merge_units */
 void* cAIPathData_GetNode(int id);
 #endif /* merge_units */
@@ -436,8 +436,8 @@ void QueueMessage_cMessageR_cSystemP_int(SnMsg* m, SnActor* to, int flags);
 void* cMessage_dtor(void* m, short flags);
 }
 static inline void Push(SnRoute* r, int v) { r->nodes[r->count] = v; r->count++; }
-static inline void Construct(SnMsg* m) { cMessage_ctor_cMessageNameR(m, D_004ED9B8); m->vt = D_004D9760; m->kind = 2; m->id = -1; }
-static inline void Destroy(SnMsg* loc) { loc->vt = D_004D9760; cMessage_dtor(loc, 0); }
+static inline void Construct(SnMsg* m) { cMessage_ctor_cMessageNameR(m, D_004ED9B8); m->vt = ((char*)D_004D9760); m->kind = 2; m->id = -1; }
+static inline void Destroy(SnMsg* loc) { loc->vt = ((char*)D_004D9760); cMessage_dtor(loc, 0); }
 #pragma opt_propagation off
 extern "C" bool cPathNavigator_FallToNode(SnPath* self, int node)
 {

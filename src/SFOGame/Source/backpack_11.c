@@ -176,7 +176,7 @@ struct Backpack_00257F30 {
 struct Reader {int version;int a,b;char* cur;};
 struct Weapon {char p0[0x70];int unit;char p74[0x7C];unsigned char kind;};
 extern "C" {
-extern char D_004F7F68[],D_004DC350[],g_IdentityMatrix[];
+extern char D_004F7F68[]; extern char D_004DC350[]; extern char g_IdentityMatrix[];
 extern int g_WeaponDatabase;
 
 void cGOBJ_ctor(Backpack_00257F30*,int*,int,void*);
@@ -505,6 +505,7 @@ typedef struct Msg {
     char data[0x2C];
 } Msg;
 
+
 extern char D_004F7EA0[];
 extern char D_004DC480[];        /* derived message vtable */
 #if 0 /* merge_units */
@@ -574,6 +575,7 @@ extern "C" char D_004DC460[];
 extern "C" char D_004DCF10[];
 #endif /* merge_units */
 #define D_004DCF10 ((char*)&D_004DCF10) /* merge_units */
+
 
 extern "C" char D_004DFD80[];
 MSG_CLONE_BEGIN(cInventoryMsg_Clone, 0x30, "backpack.hh", 0xCB)

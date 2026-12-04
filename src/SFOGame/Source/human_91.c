@@ -246,7 +246,7 @@ extern float g_DefaultMotionTransition;
 extern char D_0049D048[], D_0049DBC0[], D_0049E080[], D_0049E4A0[], D_0049E4D0[], D_0049E500[], D_0049E520[];
 extern char D_0049E540[], D_0049E558[], D_0049E570[], D_0049E590[], D_0049E5B0[], D_0049E5C8[], D_0049E5E0[];
 extern char D_0049E600[], D_0049E620[], D_0049E640[];
-extern char D_004D9180[], D_004D9360[], D_004DA930[], D_004DA950[], D_004DCC70[], D_004E00E0[], D_004E01A0[];
+extern char D_004D9180[]; extern char D_004D9360[]; extern char D_004DA930[]; extern char D_004DA950[]; extern char D_004DCC70[]; extern char D_004E00E0[]; extern char D_004E01A0[];
 extern char D_004E0840[], g_LosCheckService[], D_004FF2B0[], g_Game[], D_00542B60[], g_LosRequestMsgClass[], g_CasEventMsgClass[];
 extern char g_ActorActionMsgClass[], g_TeleportMsgClass[];
 extern signed char D_004EED58;

@@ -15,7 +15,8 @@
 #include "types.h"
 #include "loose02_types.h"
 
-extern char D_004DDB80[];   /* GuiMissionList vtable */
+
+extern void* const D_004DDB80[];   /* GuiMissionList vtable */
 extern Rel* std_vector_SelectElem_ctor(Rel* r);
 extern GuiWidget* GuiArrayWidget_ctor(GuiWidget* self);
 
@@ -25,7 +26,7 @@ GuiMissionListObj* GuiMissionList_ctor(GuiMissionListObj* self) {
 
     GuiArrayWidget_ctor(&self->base);
     items = &self->items;
-    self->base.vtable = D_004DDB80;
+    self->base.vtable = ((char*)D_004DDB80);
     std_vector_SelectElem_ctor(&items->vec);
     items->owned = 1;
     self->unkA8 = 0;

@@ -59,7 +59,7 @@ struct VUM_21ADD0 {
 };
 extern "C" {
 extern char g_GameGobjClassWord[];
-extern char D_004DB4C0[];
+extern void* const D_004DB4C0[];
 extern char D_004A4638[];
 extern char D_004A4640[];
 extern char D_0049C088[];
@@ -166,7 +166,7 @@ extern "C" GObj_21ADD0* cGameGOBJ_ctor(GObj_21ADD0* self, int arg, Reader_21ADD0
     int j;
     gid = -1;
     cGOBJ_ctor(self, &gid, 0xF, g_GameGobjClassWord);
-    *(void**)self = D_004DB4C0;
+    *(void**)self = ((char*)D_004DB4C0);
     {
         RelFlag_21ADD0* rf = &self->r74;
         std_vector_cGOBJPtr_ctor_void(&rf->rel);
@@ -425,6 +425,7 @@ static inline void merge_flush_func_0021B890(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
+
 extern "C" char D_004DAED0[];
 
 struct Msg_0021B970 : ClonedMessageBase {
@@ -451,7 +452,8 @@ static inline void merge_flush_func_0021B970(void) {} /* merge_units */
 
 #pragma cplusplus on
 
-extern "C" char D_004DAEF0[];
+
+extern "C" void* const D_004DAEF0[];
 
 struct Msg_0021BA80 : ClonedMessageBase {
     int a24;
@@ -459,7 +461,7 @@ struct Msg_0021BA80 : ClonedMessageBase {
 };
 
 #undef CLONE_BODY /* merge_units */
-#define CLONE_BODY(p, s) p->vtable = D_004DAEF0; p->a24 = s->a24; p->b28 = s->b28;
+#define CLONE_BODY(p, s) p->vtable = ((char*)D_004DAEF0); p->a24 = s->a24; p->b28 = s->b28;
 
 extern "C" {
 char D_004A4A28[] = "gamegobj.hh";

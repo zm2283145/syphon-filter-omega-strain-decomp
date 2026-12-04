@@ -120,7 +120,8 @@ typedef struct Actor {
     Tail x2FE0;
 } Actor;
 
-extern char D_004DF740[];
+
+extern void* const D_004DF740[];
 #if 0 /* merge_units */
 extern void cGOBJ_ctor(Actor* self, int* name, int type, int* extra);
 #endif /* merge_units */
@@ -159,7 +160,7 @@ Actor* cSKM_GOBJ_ctor_cObjectIdR(Actor* me, int* name)
     Sub2E50* s;
     Actor* self = me;
     cGOBJ_ctor(me, name, 2, &z);
-    self->vt = D_004DF740;
+    self->vt = ((char*)D_004DF740);
     cMan_ctor(self->x60);
     s = &self->x2E50;
     s->x0 = 0;

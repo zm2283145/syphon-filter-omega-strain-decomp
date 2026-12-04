@@ -679,8 +679,9 @@ extern char g_TriggerMsgKey[];
 #endif /* merge_units */
 #define g_TriggerMsgKey ((char*)&g_TriggerMsgKey) /* merge_units */
 
+
 extern char D_004F5450[];
-extern char D_004DAE90[];
+extern void* const D_004DAE90[];
 void cGOBJ_NextFrame(PathObj* o, float dt);
 void PathObj_GetPoint(PathObj* o, V* out, int i);
 void cMatrix_Copy_InvertRotTrans(M* out, M* in);
@@ -720,10 +721,10 @@ struct Notice_00216C60 {
     int nkind;
     int arg;
     char pad2C[4];
-    Notice_00216C60(int k, int a) { Notice_00216C60* p = this; cMessage_ctor_cMessageNameR(p, D_004F5450); p->vtable = D_004DAE90; p->nkind = k; p->arg = a; }
-    Notice_00216C60(Cursor* c) { Notice_00216C60* p = this; int a = c->cur; cMessage_ctor_cMessageNameR(p, D_004F5450); p->vtable = D_004DAE90; p->nkind = 0; p->arg = a; }
+    Notice_00216C60(int k, int a) { Notice_00216C60* p = this; cMessage_ctor_cMessageNameR(p, D_004F5450); p->vtable = ((char*)D_004DAE90); p->nkind = k; p->arg = a; }
+    Notice_00216C60(Cursor* c) { Notice_00216C60* p = this; int a = c->cur; cMessage_ctor_cMessageNameR(p, D_004F5450); p->vtable = ((char*)D_004DAE90); p->nkind = 0; p->arg = a; }
     void Send(void* to) { QueueMessage_cMessageR_cSystemP_int(this, to, 0); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Notice_00216C60() { vtable = D_004DAE90; cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Notice_00216C60() { vtable = ((char*)D_004DAE90); cMessage_dtor(this, 0); }
 };
 
 static inline void Notify(PathObj* o, int kind, int arg) { Notice_00216C60 n(o->cur); n.Send(o); }

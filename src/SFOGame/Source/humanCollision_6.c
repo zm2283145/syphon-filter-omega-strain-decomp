@@ -790,7 +790,7 @@ struct cGameEventMsg;
 
 extern "C" {
 extern char D_004A03C8[];
-extern char D_004DAD20[];
+extern void* const D_004DAD20[];
 extern char D_004F82F0[];
 void* RootCollection_FindByKey(void* coll, void* key, void* obj);
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* root);
@@ -932,11 +932,11 @@ void cHumanCollisionRoutine_HandleAnyLethalCollisions(Actor* self, void* target,
             if (!found) {
                 m = &msg1;
                 cMessage_ctor_cMessageNameR(m, D_004F82F0);
-                m->vtable = D_004DAD20;
+                m->vtable = ((char*)D_004DAD20);
                 m->kind = 2;
                 m->body = body;
                 QueueMessage_cMessageR_cSystemP_int(m, target, 1);
-                msg1.vtable = D_004DAD20;
+                msg1.vtable = ((char*)D_004DAD20);
                 cMessage_dtor(m, 0);
                 sent = true;
             }
@@ -950,12 +950,12 @@ void cHumanCollisionRoutine_HandleAnyLethalCollisions(Actor* self, void* target,
         if (!(V4_Dot3(pa, pb) <= lim)) {
             m = &msg2;
             cMessage_ctor_cMessageNameR(m, D_004F82F0);
-            m->vtable = D_004DAD20;
+            m->vtable = ((char*)D_004DAD20);
             int one = 1;
             m->kind = one;
             m->body = body;
             QueueMessage_cMessageR_cSystemP_int(m, target, one);
-            msg2.vtable = D_004DAD20;
+            msg2.vtable = ((char*)D_004DAD20);
             cMessage_dtor(m, 0);
         }
     }

@@ -207,6 +207,8 @@ static inline void merge_flush_func_0016ABE0(void) {}
  */
 
 
+
+
 extern char D_004EE5D8[];
 extern char D_004EE5E0[];
 extern char D_00555070[];
@@ -504,7 +506,7 @@ static inline void merge_flush_func_0016B310(void) {} /* merge_units */
 extern char D_004D92A0[];
 /* action message with sender vtable */
 extern char D_004D92C0[];
-extern char D_004D9810[];
+extern void* const D_004D9810[];
 /* action message with sender and target vtable */
 extern void Event_PackHeader();
 extern void cMessage_getSOBJClassId();
@@ -522,7 +524,7 @@ extern int cSystem_ctor(void*, int);
 
 void* cAISoundSystem_ctor(void* self) {
     cSystem_ctor(self, (int)D_004EE5C0);
-    *(int*)self = (int)D_004D9810;
+    *(int*)self = (int)((char*)D_004D9810);
     return self;
 }
 

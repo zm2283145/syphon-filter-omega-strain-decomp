@@ -233,7 +233,7 @@ static inline void merge_flush_func_0018D140(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Key_18D1A0;
 typedef struct { char pad[0x320C]; int state; char pad2[0x324C - 0x3210]; int flags; char pad3[0x3314 - 0x3250]; int target; } O_18D1A0;
-extern char D_004DA930[];
+extern void* const D_004DA930[];
 extern char D_00542B60[];
 #if 0 /* merge_units */
 extern Message* cMessage_ctor_cMessageNameR(Message*, void*);
@@ -250,7 +250,7 @@ extern void Secondary_RequestOneShot(int target, Key_18D1A0* key, int n, AnimEve
 static inline AnimEvent* AnimEvent_Init_18D1A0(AnimEvent* self)
 {
     cMessage_ctor_cMessageNameR(&self->base, D_00542B60);
-    self->base.vtable = D_004DA930;
+    self->base.vtable = ((char*)D_004DA930);
     self->unk24 = 0;
     self->unk28 = 0;
     self->unk2C = 0;
@@ -275,7 +275,7 @@ void cHuman_CoverEyes(O_18D1A0* o)
         AnimEvent* pe = &ev; AnimEvent_Init_18D1A0(pe);
         CKC_COPY_S(key.c, "flashbanghide")
         Secondary_RequestOneShot(o->target, &key, 1, &ev);
-        ev.base.vtable = D_004DA930;
+        ev.base.vtable = ((char*)D_004DA930);
         cMessage_dtor(&ev, 0);
         o->flags |= 0x100;
     }
@@ -349,6 +349,7 @@ typedef struct {
     Obj_L* f3474;
 } Act_L;
 
+
 extern "C" char D_004DFD80[]; extern "C" char D_004E0840[]; extern "C" char D_004E0160[];
 #define MSG_HDR \
     void* vtable; int f04; int f08; int f0C; int f10; int f14; int f18; int f1C; signed char f20; char pad21[3]
@@ -384,11 +385,14 @@ extern char D_004E0840[];
 #endif /* merge_units */
 #define D_004E0840 ((char*)&D_004E0840) /* merge_units */
 
+
 extern char D_004DA910[]; 
 #if 0 /* merge_units */
 extern char D_004E0160[];
 #endif /* merge_units */
 #define D_004E0160 ((char*)&D_004E0160) /* merge_units */
+
+
 
 
 extern char g_ActorActionMsgClass[]; extern char g_CasEventMsgClass[]; extern char D_004DA950[];
@@ -786,7 +790,7 @@ static inline void StartPlc_L(Plc_L* out, Act_L* a, Name_L* n)
 static inline void AEvInit_L(AEv_L* e)
 {
     cMessage_ctor_cMessageNameR(e, D_00542B60);
-    e->vtable = D_004DA930;
+    e->vtable = ((char*)D_004DA930);
     e->f24 = 0;
     e->f28 = 0;
     e->f2C = 0;
@@ -1015,9 +1019,9 @@ static inline void AEvRun_L(Act_L* actor, Rate_L* r, X_L* x, int* s2, Sys_L* sys
     { AEv_L* p1 = &e1; AEvInit_L(p1); }
     { AEv_L* p2 = &e2; AEvInit_L(p2); }
     cSkaRequestStream_AddRequest(&sys->anim, (void*)*s2, 0, r, YOf_L(s2), &e1, &e2, x, -1.0f, 0.0f);
-    e2.vtable = D_004DA930;
+    e2.vtable = ((char*)D_004DA930);
     cMessage_dtor(&e2, 0);
-    e1.vtable = D_004DA930;
+    e1.vtable = ((char*)D_004DA930);
     cMessage_dtor(&e1, 0);
 }
 static inline void B4_L(Act_L* actor)

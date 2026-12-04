@@ -9,7 +9,7 @@
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cNetPlayGameMsg_dtor, D_004E0EC0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cNetPlayGameMsg_dtor, D_004E0EC0, cMessage_dtor)
 static inline void merge_flush_func_00429BA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00429BA0 */
@@ -581,6 +581,9 @@ extern int g_DmeConnectMaxRetries;
 extern signed char D_005724B0;
 #endif /* merge_units */
 #define D_005724B0 (*(signed char*)&D_005724B0) /* merge_units */
+
+
+
 
 
 

@@ -79,11 +79,11 @@ static inline void merge_flush_func_002D3EB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002D3EB0 */
 
-/* merge_units: begin func_002D3F20 */
+/* merge_units: begin cNetNPC_SetTeam */
 #pragma push /* merge_units */
 typedef struct { char pad[0x30]; void* net; } Npc3F20;
 extern void cAI_SetTeam(Npc3F20* o, int v);
-void func_002D3F20(Npc3F20* o, int v)
+void cNetNPC_SetTeam(Npc3F20* o, int v)
 {
     cNetNPCMsgs_SendMessage(o->net, 0x24, 8, v, 0, 0, 0);
     if (NpcAuth_IsLocal())
@@ -91,9 +91,9 @@ void func_002D3F20(Npc3F20* o, int v)
 }
 static inline void merge_flush_func_002D3F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002D3F20 */
+/* merge_units: end cNetNPC_SetTeam */
 
-/* merge_units: begin func_002D3FA0 */
+/* merge_units: begin cNetNPC_NoticeDamage */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -102,11 +102,11 @@ static inline void merge_flush_func_002D3F20(void) {} /* merge_units */
  */
 
 
-void func_002D3FA0(void) {
+void cNetNPC_NoticeDamage(void) {
 }
 static inline void merge_flush_func_002D3FA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002D3FA0 */
+/* merge_units: end cNetNPC_NoticeDamage */
 
 /* merge_units: begin func_002D3FB0 */
 #pragma push /* merge_units */
@@ -404,15 +404,15 @@ static inline void merge_flush_func_002D4460(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002D4460 */
 
-/* merge_units: begin func_002D4640 */
+/* merge_units: begin cNetNPC_NoticeDeath */
 #pragma push /* merge_units */
 extern float cWeapon_SetAmmoNpcDeath(int arg);
 extern int cAITarget_dtor(int arg);
 
-int func_002D4640(Controller2D* self) {
+int cNetNPC_NoticeDeath(Controller2D* self) {
     cWeapon_SetAmmoNpcDeath(self->owner->unk3524);
     return cAITarget_dtor(self->unk1AC);
 }
 static inline void merge_flush_func_002D4640(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002D4640 */
+/* merge_units: end cNetNPC_NoticeDeath */

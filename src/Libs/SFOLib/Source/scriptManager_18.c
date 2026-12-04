@@ -15,7 +15,7 @@ struct Param { int kind; };
 struct Desc { char pad[0x10];Param**p; };
 struct Ev { int x0,x4;void*vtable;char*args;int count;Desc*desc; };
 extern "C" {
-extern char D_004BD4C0[],D_004D9DE0[],D_004E00C0[];
+extern char D_004BD4C0[]; extern char D_004D9DE0[]; extern char D_004E00C0[];
 void cMemMan_Deallocate(int,void*,char*,int);void operator_delete(void*);
 }
 static inline void Free(void*p,int line){AllocGuard g;cMemMan_Deallocate(0,p,D_004BD4C0,line);}

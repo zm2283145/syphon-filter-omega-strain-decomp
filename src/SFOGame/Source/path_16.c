@@ -148,7 +148,7 @@ extern cNodeRequest D_004ED9F0;
 extern cDestList D_004EE010;
 extern unsigned char D_004ED9D0;
 extern char g_Game[], g_LosCheckService[], g_NpcRouteMgr[];
-extern char g_LosRequestMsgClass[], D_004D9180[], D_004ED9B8[], D_004D9760[];
+extern char g_LosRequestMsgClass[]; extern char D_004D9180[]; extern char D_004ED9B8[]; extern char D_004D9760[];
 extern const int D_00489FF8;
 extern float g_LevelFarDistance;
 void cArray_FixedCapacity_int_64_ResizeActual(cDestList*, unsigned int, const int*);

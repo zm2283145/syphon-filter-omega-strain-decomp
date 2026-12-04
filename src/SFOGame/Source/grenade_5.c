@@ -134,7 +134,7 @@ extern float D_0048AF38;
 extern float D_004F7FE8;
 extern float D_0048AF40;
 extern float D_0048AF90;
-extern char D_004DC6C0[];
+extern void* const D_004DC6C0[];
 extern char g_IdentityMatrix[];
 void nGobjManager_GetNextId(int* id, int kind);
 void cGOBJ_ctor(void* self, int* gid, int n, int* tag);
@@ -155,7 +155,7 @@ ProjC* cGrenade_ctor(ProjC* self, POwnerC* owner, M4P* mtx, PTypeC* rec)
     tag = 0;
     nGobjManager_GetNextId(&id, 245);
     cGOBJ_ctor(self, &id, 3, &tag);
-    *(char**)self = D_004DC6C0;
+    *(char**)self = ((char*)D_004DC6C0);
     mass = D_0048AF30;
     cVector_ctor_cVectorR(&self->pos, cVector_ctor_float_float_float_float(&V(), 0.0f, 0.0f, 0.0f, 1.0f));
     cVector_ctor_cVectorR(&self->prev, cVector_ctor_float_float_float_float(&V(), 0.0f, 0.0f, 0.0f, 1.0f));

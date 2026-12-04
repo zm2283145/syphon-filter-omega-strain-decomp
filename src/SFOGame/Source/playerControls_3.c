@@ -547,7 +547,7 @@ void cPlayerControls_NetAimWeapon(Input* s, Obj* actor, int* a2, char a3);
 void cPlayerControls_NetSetManualTarget(Input* s, Obj* actor, V* v);
 int cWeapon_GetPoseType(char* inv);
 int cHuman_FlashlightIsOn(Obj* actor);
-int func_00159570(void* p);
+int cLList_cCAMERA_GOBJPtr_Size_2(void* p);
 Obj** cLList_cCAMERA_GOBJPtr_Front(void* p);
 void cHud_ClearTargetNow(char* hud);
 void cHud_SetTarget(char* hud, int* id, int sub);
@@ -697,7 +697,7 @@ extern "C" void cPlayerControls_UpdateTarget(Input* self, void* cam, Obj* actor,
         }
     }
     {
-        Obj* cur = func_00159570(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0;
+        Obj* cur = cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0;
         if (D_004FFC10 != cur) {
             cHud_ClearTargetNow(hud);
         } else {

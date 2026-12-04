@@ -60,7 +60,7 @@ struct PathObj {
  * human_39.c). It leaves a1 marked in mwccps2's helper-call argument masks, so the values live across the implicit
  * float-to-double conversion below avoid a1. Compiled alone, cPathedGOBJ_ctor differs in 22 words. */
 extern "C" {
-extern char D_004DB280[];
+extern void* const D_004DB280[];
 extern float D_0048A9B8[];
 extern char D_004A4550[];
 extern unsigned char g_ProfileLockEnabled;
@@ -88,7 +88,7 @@ PathObj* cPathedGOBJ_ctor(PathObj* self, void* a1, Stream* s)
     V f1, f2;
     { V* pe = &e; }
     cGameGOBJ_ctor(self, a1, s, 2);
-    self->vt = D_004DB280;
+    self->vt = ((char*)D_004DB280);
     { VVec* v = &self->pts; std_vector_cVector_ctor(v); v->flag = 1; }
     { VVec* v = &self->v2; std_vector_cQuaternion_ctor(v); v->flag = 1; }
     { FVec* v = &self->lens; std_vector_float_ctor(v); v->flag = 1; }

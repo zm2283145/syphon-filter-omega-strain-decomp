@@ -30,7 +30,8 @@ extern void cAssocArray_int_netSystemField_Iterator_ctor(Node21D240** out, void*
 Word* cAssocArray_int_netSystemField_Iterator_ctor(Word* dst, Word* src); /* merge_units */
 #define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) ((void)cAssocArray_int_netSystemField_Iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
-extern char D_004DB5E0[];
+
+extern void* const D_004DB5E0[];
 extern char D_004A4A78[];
 extern unsigned char D_005721D0;
 }
@@ -56,11 +57,11 @@ Node21D240* n;
         if (Eq21D240(n, end[0]) ^ 1) {
             Evt21D240 e;
             cMessage_ctor_cMessageNameR(&e, D_004A4A78);
-            e.vt = D_004DB5E0;
+            e.vt = ((char*)D_004DB5E0);
             e.f28 = a->b8;
             e.f24 = a->fC;
             QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
-            e.vt = D_004DB5E0;
+            e.vt = ((char*)D_004DB5E0);
             cMessage_dtor(&e, 0);
         }
     }

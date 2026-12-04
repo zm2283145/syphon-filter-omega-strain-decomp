@@ -10,7 +10,7 @@
 typedef struct { void* vtable; char pad[0x20]; int value; char pad2[8]; } Msg;
 typedef struct { int value; void* target; } S;
 extern char D_00542B68[];
-extern char D_004DFBD0[];
+extern void* const D_004DFBD0[];
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg* m, void* target, int immediate);
 extern void* cMessage_dtor(void* m, short flags);
@@ -21,9 +21,9 @@ void cSkaAnimEvent_Trigger(S* s)
     int value = s->value;
     cMessage_ctor_cMessageNameR(&msg, D_00542B68);
     msg.value = value;
-    msg.vtable = D_004DFBD0;
+    msg.vtable = ((char*)D_004DFBD0);
     QueueMessage_cMessageR_cSystemP_int(&msg, s->target, 1);
-    msg.vtable = D_004DFBD0;
+    msg.vtable = ((char*)D_004DFBD0);
     cMessage_dtor(&msg, 0);
 }
 static inline void merge_flush_func_003ACF60(void) {} /* merge_units */

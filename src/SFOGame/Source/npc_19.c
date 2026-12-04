@@ -102,6 +102,7 @@ static inline void merge_flush_func_0015B430(void) {} /* merge_units */
 
 #pragma cplusplus on
 
+
 extern "C" char D_004D9300[];
 
 struct Msg_0023FF50 : ClonedMessageBase {
@@ -152,7 +153,7 @@ static inline void merge_flush_func_0015B570(void) {} /* merge_units */
 #pragma pop
 
 #pragma cplusplus on
-extern "C" char D_004D9340[];
+extern "C" void* const D_004D9340[];
 MSG_CLONE_BEGIN(cAIMessage_Clone, 0x30, "ai.hh", 0x191)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -163,7 +164,7 @@ MSG_CLONE_BEGIN(cAIMessage_Clone, 0x30, "ai.hh", 0x191)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004D9340;
+    p->vt = ((char*)D_004D9340);
     F(char, 0x24) = S(char, 0x24);
     F(int, 0x28) = S(int, 0x28);
     F(int, 0x2C) = S(int, 0x2C);

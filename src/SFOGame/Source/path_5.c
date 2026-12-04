@@ -78,7 +78,7 @@ extern NodeMgr* D_004FFBE0;
 #define D_004FFBE0 (*(NodeMgr **)&D_004FFBE0) /* merge_units */
 
 extern GroupMgr* D_004FFBE8;
-void cNode_GetLoc(V* out, RNode* n);
+V cNode_GetLoc(RNode* n);
 }
 extern "C" int cAIPathData_GetClosestNodeIndex(int group, const V* pos, int mask, int exclude)
 {
@@ -93,8 +93,7 @@ extern "C" int cAIPathData_GetClosestNodeIndex(int group, const V* pos, int mask
                 RNode* n = nm->nodes[id];
                 if (mask & n->flags) {
                     V d(*pos);
-                    V t;
-                    cNode_GetLoc(&t, n);
+                    V t = cNode_GetLoc(n);
                     d -= t;
                     float l = d.LenSq();
                     if (l < bestd) {

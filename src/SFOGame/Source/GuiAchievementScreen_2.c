@@ -43,7 +43,7 @@ static inline void merge_flush_func_00354440(void) {} /* merge_units */
 
 /* Factory: allocate a 0x8C-byte personnel screen and construct it inline (member at +0x6C, string at +0x80). */
 extern "C" {
-extern char D_004DEF90[];
+extern void* const D_004DEF90[];
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void GuiPersonnelScreen_ctor(void* self);
 #if 0 /* merge_units */
@@ -65,7 +65,7 @@ extern "C" O354490* ConcreteWidgetClassRep_GuiAchievementScreen_Create(void)
     }
     if (p) {
         GuiPersonnelScreen_ctor(p);
-        p->vtable = D_004DEF90;
+        p->vtable = ((char*)D_004DEF90);
         cArray_tAchievementInfo_ctor(p->m6C);
         cString_ctor_void(p->s80);
     }

@@ -58,7 +58,7 @@ typedef struct Path_00219070 {
 extern int g_TriggerMsgKey;
 extern "C" {
 extern char D_004F5450[];
-extern char D_004DAE90[];
+extern void* const D_004DAE90[];
 extern char D_004DAF10[];
 extern char D_004DAE30[];
 extern char g_Game[];
@@ -91,11 +91,11 @@ extern "C" int cPathedGOBJ_HandleMessage(Path_00219070* self, void* ev)
         {
             self->bDC = 0;
             cMessage_ctor_cMessageNameR(&n, D_004F5450);
-            n.vtable = D_004DAE90;
+            n.vtable = ((char*)D_004DAE90);
             n.kind = 1;
             n.arg = -1;
             QueueMessage_cMessageR_cSystemP_int(&n, self, 0);
-            n.vtable = D_004DAE90;
+            n.vtable = ((char*)D_004DAE90);
             cMessage_dtor(&n, 0);
         }
         self->fE0 = 0;
@@ -174,6 +174,7 @@ struct Path {
 };
 
 typedef struct cPathedGOBJ { char pad[0x64]; Path* path; /* +0x64 */ } cPathedGOBJ;
+
 
 extern char g_TargetVisMgr[];
 extern "C" void cGOBJ_Deactivate(cPathedGOBJ* self, void* arg);

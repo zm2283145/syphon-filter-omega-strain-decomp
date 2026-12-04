@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/human: 17 files, 00185210-001861F0
+ * SFOGame/Source/human: 22 files, 00185210-001867C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -39,6 +39,7 @@ extern "C" B7_GObj* cGOBJ_SOBJ_convert(int id);
 #endif /* merge_units */
 extern "C" void* cGOBJ_SOBJ_convert(int); /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((B7_GObj *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 
 
@@ -105,16 +106,16 @@ typedef struct { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; int ho
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(Msg_5410*, void*);
 #endif /* merge_units */
-void cMessage_ctor_cMessageNameR(void* m, void* type); /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+int cMessage_ctor_cMessageNameR(...); /* merge_units */
+
 
 
 
 #if 0 /* merge_units */
 int QueueMessage_cMessageR_cSystemP_int(Msg_5410*, void*, int);
 #endif /* merge_units */
-void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate); /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+int QueueMessage_cMessageR_cSystemP_int(...); /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -124,11 +125,9 @@ Hum_5410* cGOBJ_SOBJ_convert(int);
 
 
 
+
 int cWeapon_ForceHolster(int);
-#if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 
 
@@ -136,6 +135,7 @@ void* cMessage_dtor(void*, short);
 extern int g_HumanActorClassKey;
 #endif /* merge_units */
 #define g_HumanActorClassKey (*(int*)&g_HumanActorClassKey) /* merge_units */
+
 
 
 
@@ -171,10 +171,7 @@ int Script_ForceHolster(int* args)
     return 0;
 }
 #pragma pop
-#undef cMessage_ctor_cMessageNameR /* merge_units */
-#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cGOBJ_SOBJ_convert /* merge_units */
-#undef cMessage_dtor /* merge_units */
 #undef g_HumanActorClassKey /* merge_units */
 static inline void merge_flush_func_00185410(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -205,10 +202,12 @@ extern int g_HumanActorClassKey;
 
 
 
+
 #if 0 /* merge_units */
 extern G_185550* cGOBJ_SOBJ_convert(int handle);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((G_185550 *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 
 
@@ -237,6 +236,7 @@ typedef struct { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; W_1855
 extern G_1855C0* cGOBJ_SOBJ_convert(int handle);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((G_1855C0 *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 
 
@@ -280,18 +280,20 @@ extern int g_HumanActorClassKey;
 
 
 
+
 extern signed char* D_005061D0;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_185630* msg, void* name);
 #endif /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -299,6 +301,7 @@ extern void* cMessage_dtor(void* msg, short flags);
 extern void cWeapon_ForceHolster(void* w);
 #endif /* merge_units */
 #define cWeapon_ForceHolster(a0) ((void)cWeapon_ForceHolster((int)(a0))) /* merge_units */
+
 
 
 
@@ -315,7 +318,6 @@ void cNetForceHolsterMsg_NetReceive(G_185630* g)
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef g_HumanActorClassKey /* merge_units */
-#undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cMessage_dtor /* merge_units */
 #undef cWeapon_ForceHolster /* merge_units */
 static inline void merge_flush_func_00185630(void) {} /* merge_units */
@@ -598,23 +600,26 @@ void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest_5D40* req, int kind, char* na
 void cSndFx_ctor_int_charP_cGOBJP_int(void*, int, char*, void*, int); /* merge_units */
 #define cSndFx_ctor_int_charP_cGOBJP_int(a0, a1, a2, a3, a4) (cSndFx_ctor_int_charP_cGOBJP_int((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(EffectMsg_5D40* msg, SoundRequest_5D40* req, Actor_5D40* self);
 #endif /* merge_units */
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(void*, void*, void*); /* merge_units */
 #define cStopSoundMsg_ctor_cSndFxR_cGOBJP(a0, a1, a2) (cStopSoundMsg_ctor_cSndFxR_cGOBJP((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(EffectMsg_5D40* msg, void* target, int flags);
 #endif /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 
 void* cFileMan_dtor(void* part, short flags);
 #if 0 /* merge_units */
 void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 }
@@ -673,7 +678,6 @@ extern "C" void cHuman_SetParticleEffect(Actor_5D40* self, int idx, int on, floa
 }
 #undef cSndFx_ctor_int_charP_cGOBJP_int /* merge_units */
 #undef cStopSoundMsg_ctor_cSndFxR_cGOBJP /* merge_units */
-#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_00185D40(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -689,6 +693,7 @@ extern "C" {
 void* cGameSystem_GetAgentData(void*, int);
 #endif /* merge_units */
 #define cGameSystem_GetAgentData(a0, a1) (cGameSystem_GetAgentData((a0), (a1))) /* merge_units */
+
 
 int cAgentData_HasSpecialBonus(void*, int);
 extern float D_0048A2D0;
@@ -753,7 +758,11 @@ extern "C" {
 extern char D_004DAE30[];
 extern char g_ActorActionMsgClass[];
 extern "C" void cMessage_getSOBJClassId();
+#if 0 /* merge_units */
 extern "C" void cCharActionMsg_ObjectId_Int_dtor_2();
+#endif /* merge_units */
+void* cCharActionMsg_ObjectId_Int_dtor_2(void* self, short deleteFlag); /* merge_units */
+
 extern "C" void cCharActionMsg_ObjectId_Int_Pack();
 extern "C" void cCharActionMsg_ObjectId_Int_Clone();
 void * const D_004E0180[8] = { (void*)0x0, (void*)0x0, (void*)cCharActionMsg_ObjectId_Int_dtor_2, (void*)cCharActionMsg_ObjectId_Int_Clone, (void*)cCharActionMsg_ObjectId_Int_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
@@ -763,10 +772,12 @@ void cHuman_SetParticleEffect(Npc_00186360* self, int a, int b, float f);
 #endif /* merge_units */
 #define cHuman_SetParticleEffect(a0, a1, a2, a3) (cHuman_SetParticleEffect((Actor_5D40 *)(a0), (a1), (a2), (a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cSndFx_ctor_int_charP_cGOBJP_int(Req_00186360* r, int a, char* name, int b, int c);
 #endif /* merge_units */
 #define cSndFx_ctor_int_charP_cGOBJP_int(a0, a1, a2, a3, a4) (cSndFx_ctor_int_charP_cGOBJP_int((void *)(a0), (a1), (a2), (void *)(a3), (a4))) /* merge_units */
+
 
 void cPlaySoundMsg_ctor_cSndFxR(Snd_00186360* e, Req_00186360* r, void* owner);
 #if 0 /* merge_units */
@@ -774,17 +785,26 @@ void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2_00186360* e, Req_00186360* r, void* 
 #endif /* merge_units */
 #define cStopSoundMsg_ctor_cSndFxR_cGOBJP(a0, a1, a2) (cStopSoundMsg_ctor_cSndFxR_cGOBJP((void *)(a0), (void *)(a1), (a2))) /* merge_units */
 
+
+#if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(void* m, void* type);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
+#endif /* merge_units */
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void* cFileMan_dtor(void* s, short flag);
 #endif /* merge_units */
-#define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
+#define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
+
 
 }
 static inline int GetId_00186360(Obj_00186360* o, int& t)
@@ -872,3 +892,215 @@ extern "C" void Actor_Ignite(Npc_00186360* self, unsigned char on, Obj_00186360*
 static inline void merge_flush_func_00186360(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00186360 */
+
+/* merge_units: begin func_00186670 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Two-level destructor: restore vtables, run base destructor, optionally delete. */
+DEFINE_VTABLE2_BASE_DTOR_PV(cCharActionMsg_ObjectId_Int_dtor_2, D_004E0180, D_004E0840, cMessage_dtor)
+static inline void merge_flush_func_00186670(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00186670 */
+
+/* merge_units: begin func_001866E0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+
+
+struct VC001866E0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(...); };
+extern "C" {
+int cMessage_ctor_cMessageNameR(...);                       
+int QueueMessage_cMessageR_cSystemP_int(...);                      
+#if 0 /* merge_units */
+void* cMessage_dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void cCharActionMsg_Scalar_dtor();
+#endif /* merge_units */
+void* cCharActionMsg_Scalar_dtor(void* self, short deleteFlag); /* merge_units */
+
+extern "C" void cCharActionMsg_Scalar_Pack();
+extern "C" void cCharActionMsg_Scalar_Clone();
+void * const D_004E01C0[8] = { (void*)0x0, (void*)0x0, (void*)cCharActionMsg_Scalar_dtor, (void*)cCharActionMsg_Scalar_Clone, (void*)cCharActionMsg_Scalar_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+#if 0 /* merge_units */
+extern char D_004E0840;
+#endif /* merge_units */
+#define D_004E0840 (*(char*)&D_004E0840) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern char g_ActorActionMsgClass;
+#endif /* merge_units */
+#define g_ActorActionMsgClass (*(char*)&g_ActorActionMsgClass) /* merge_units */
+
+/* Warning: Gap in callee-saved word stack region.
+ * Saved: [0x0, 0x10, 0x14, 0x18, 0x1c, 0x20, 0x24, 0x28, 0x2c, 0x30, 0x34], gap at: 0x8. */
+}
+extern "C" void cHuman_SetDeaf(char * arg0, int arg1, float farg0) {
+    struct { char * f40[7]; int f5C; signed char f60[4]; int f64; signed char f68[4]; float f6C; } sl;
+    void **temp_a0;
+
+    F_(arg0, 0x33AC, float) = farg0;
+    if (F_(arg0, 0x14, unsigned char) != 0) {
+        temp_a0 = (void **)(F_(arg0, 0x58, int));
+        if (temp_a0 != NULL) {
+            ((VC001866E0 *)(temp_a0))->v19();
+        }
+    }
+    if ((g_IsMultiplayer != 0) && (arg1 == 0)) {
+        cMessage_ctor_cMessageNameR(sl.f40, &g_ActorActionMsgClass);
+        sl.f64 = 0x46;
+        sl.f68[0] = 3;
+        sl.f40[0] = &(*(char*)D_004E01C0);
+        sl.f60[0] = 4;
+        sl.f5C = 0x40;
+        sl.f6C = farg0;
+        QueueMessage_cMessageR_cSystemP_int(sl.f40, arg0, 0);
+        sl.f40[0] = &D_004E0840;
+        cMessage_dtor(sl.f40, 0);
+    }
+}
+#undef cMessage_dtor /* merge_units */
+#undef D_004E0840 /* merge_units */
+#undef g_ActorActionMsgClass /* merge_units */
+static inline void merge_flush_func_001866E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001866E0 */
+
+/* merge_units: begin func_001867C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Two-level destructor: restore vtables, run base destructor, optionally delete. */
+DEFINE_VTABLE2_BASE_DTOR_PV(cCharActionMsg_Scalar_dtor, D_004E01C0, D_004E0840, cMessage_dtor)
+static inline void merge_flush_func_001867C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001867C0 */
+
+/* merge_units: begin func_00186830 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Ctl_6830 { VPAD16(a) VPAD2(b) VPAD1(c) virtual int IsPlayer(); };
+struct Hum_6830 { char pad[0x14]; unsigned char alive; char pad15[0x43]; Ctl_6830* ctl; char pad5c[0x33A8 - 0x5C]; float blind; };
+struct Msg_6830 { void* vt; char pad[0x1C]; unsigned char kind; char pad21[3]; int id; unsigned char sub; char pad29[3]; float v; };
+extern "C" {
+void ScreenFx_Start(void*, int, float, float, float, float);
+#if 0 /* merge_units */
+void cMessage_ctor_cMessageNameR(Msg_6830*, void*);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+void QueueMessage_cMessageR_cSystemP_int(Msg_6830*, void*, int);
+#endif /* merge_units */
+
+
+extern void* g_VisionFxMan;
+extern float D_0048A2C8;
+extern void* const D_004E01C0[];
+}
+static inline unsigned char IsPlayer_6830(Hum_6830* h) { unsigned char r = 0; if (h->ctl && h->ctl->IsPlayer()) r = 1; return r; }
+/* blind an actor: store the amount, flash the screen for the player, broadcast */
+#pragma push
+#pragma opt_propagation off
+extern "C" void cHuman_SetBlinded(Hum_6830* h, int silent, float v)
+{
+    h->blind = v;
+    if (h->alive && IsPlayer_6830(h)) ScreenFx_Start(g_VisionFxMan, 1, 0.0f, D_0048A2C8, v, v);
+    if (g_IsMultiplayer && !silent) {
+        Msg_6830 m;
+        cMessage_ctor_cMessageNameR(&m, g_ActorActionMsgClass);
+        m.id = 0x45;
+        m.sub = 3;
+        m.vt = ((char*)D_004E01C0);
+        m.kind = 4;
+        m.v = v;
+        QueueMessage_cMessageR_cSystemP_int(&m, h, 0);
+        m.vt = D_004E0840;
+        cMessage_dtor(&m, 0);
+    }
+}
+#pragma pop
+static inline void merge_flush_func_00186830(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00186830 */
+
+/* merge_units: begin func_00186950 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(8)
+/* cHuman::HandleBlast: work out where a blast came from relative to the body; a blast from
+   behind keeps the given death type, one from the front bumps it to the next type and turns the
+   target heading towards the blast. */
+/* lq/sq quadword copies: 128-bit moves have no C equivalent */
+struct cVector {
+    float x, y, z, w;
+    cVector() {}
+    cVector(const cVector& o) { cVector* d = this; const cVector* s = &o; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(s) : "memory"); }
+    cVector& operator=(const cVector& o) { cVector* d = this; const cVector* s = &o; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(s) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+struct cMatrix { cVector r[4]; cMatrix() {} };
+struct cEulerAngle_T { float x, y, z; cEulerAngle_T() { x = 0.0f; y = 0.0f; z = 0.0f; } };
+struct cTargetZRotationStackSlot { int id; float angle; };
+struct cHuman {
+    VPAD32(a) VPAD8(b) VPAD4(c) VPAD2(d) virtual cVector GetTargetPosition(int sub) const;
+    VPAD8(e) VPAD4(f) virtual cMatrix GetMatrix() const;
+    char pad4[0x3030 - 4];
+    char motionParams[0x58];        /* 0x3030 */
+    char zRotationStack[0x14];      /* 0x3088 */
+};
+extern "C" {
+int GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(const cMatrix& m, const cVector& p, cEulerAngle_T* out);
+float Libc_Atan2f(float y, float x);
+double SoftFloat_FloatToDouble(float f);
+cTargetZRotationStackSlot* cArray_cTargetZRotationStackSlot_opIndex(void* a, int i);
+void cHumanMotionParams_UpdateTargetZRotation_AfterChangeInStack_AndSetNewTransitionDuration(void* p, float d);
+unsigned char cHuman_HandleBlast(cHuman* self, const cVector* blastOrigin, unsigned char deathTypeFromBehind);
+}
+/* abs.s: no C equivalent */
+static inline float AbsZ(float x) { float r = 0.0f; asm { abs.s r, x } return r; }
+static inline float Atan2(float a, float b) { return Libc_Atan2f(a, b); }
+static inline float ZAngle(const cMatrix& m)
+{
+    cVector x = m.r[0];
+    cVector y = m.r[1];
+    float yz = y.z;
+    if (x.z < yz)
+        return Atan2(x.y, x.x);
+    return Libc_Atan2f(-y.x, y.y);
+}
+
+unsigned char cHuman_HandleBlast(cHuman* self, const cVector* blastOrigin, unsigned char deathTypeFromBehind)
+{
+    cEulerAngle_T result;
+    if (blastOrigin) {
+        cMatrix mat = self->GetMatrix();
+        mat.r[3] = self->GetTargetPosition(-1);
+        GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(mat, *blastOrigin, &result);
+    }
+    /* fabsf(z) > 1.57 in double; the float-to-double helper is named explicitly (MW calls it fptodp) */
+    if (SoftFloat_FloatToDouble(AbsZ(result.z)) > 1.57) {
+        if (result.z > 0.0f)
+            result.z -= 3.14f;
+        else
+            result.z += 3.14f;
+    } else {
+        deathTypeFromBehind = deathTypeFromBehind + 1;
+    }
+    if (AbsZ(result.z) > 0.3f) {
+        float baseZAngle = ZAngle(self->GetMatrix()); baseZAngle += result.z;
+        cArray_cTargetZRotationStackSlot_opIndex(self->zRotationStack, *(int*)(self->zRotationStack + 16))->angle = baseZAngle;
+        cHumanMotionParams_UpdateTargetZRotation_AfterChangeInStack_AndSetNewTransitionDuration(self->motionParams, 0.5f);
+    }
+    return deathTypeFromBehind;
+}
+static inline void merge_flush_func_00186950(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00186950 */

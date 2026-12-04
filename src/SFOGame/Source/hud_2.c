@@ -129,7 +129,7 @@ struct Hud { char pad[0x7C]; SprVec v; int cur; };
 extern "C" {
 extern char g_CameraObject[];
 extern void* D_004FFC10;
-int func_00159570(void*);
+int cLList_cCAMERA_GOBJPtr_Size_2(void*);
 void** cLList_cCAMERA_GOBJPtr_Front(void*);
 void cHud_ActivateAimCursor(Hud*);
 void cHud_DeactivateAimCursor(Hud*);
@@ -149,7 +149,7 @@ void cInterfaceElement_Activate(void*, int); /* merge_units */
 void cAnimator_SetFrame(Spr*, float);
 void cAnimator_AnimateTo(Spr*, float);
 }
-static inline void* GetCam() { if (func_00159570(g_CameraObject)) return *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject); return 0; }
+static inline void* GetCam() { if (cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObject)) return *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject); return 0; }
 static inline bool IsNoCross(Ent* e) {
     unsigned char b = 0;
     unsigned int k = e->type - 3;

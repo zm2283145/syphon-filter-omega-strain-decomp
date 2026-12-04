@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * Address lies after guiMLTextWidget.cc (ends 0x0043E330); the vtable D_004E1040
+ * Address lies after guiMLTextWidget.cc (ends 0x0043E330); the vtable ((char*)D_004E1040)
  * points into that file, so this is probably its widget constructor.
  */
 
@@ -18,7 +18,7 @@ extern float D_004C0100;
 unsigned int D_004C0104[1] = { 0x0 };
 unsigned int D_004C0108[1] = { 0x0 };
 unsigned int D_004C010C[1] = { 0x0 };
-extern char D_004E1040[]; /* vtable */
+extern void* const D_004E1040[]; /* vtable */
 extern int std_list_deleter_voidPtr_ctor_void(List* list);
 extern void GuiWidget_ctor(void* self);
 
@@ -30,7 +30,7 @@ GuiWidget43E5D0* GuiMLTextWidget_ctor(GuiWidget43E5D0* self) {
     float a;
 
     GuiWidget_ctor(self);
-    self->base.vtable = D_004E1040;
+    self->base.vtable = ((char*)D_004E1040);
     std_list_deleter_voidPtr_ctor_void(&self->lines);
     self->unk48 = 0;
     self->unk4C = 0;

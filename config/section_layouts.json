@@ -222,17 +222,6 @@
       "D_004D9890"
     ]
   },
-  "SFOGame/Source/hotbox": {
-    "merge_data/d_0049C808": [
-      "@47"
-    ],
-    "merge_data/d_0049CA48": [
-      "@109"
-    ],
-    "merge_data/d_004E0860": [
-      "D_004E0860"
-    ]
-  },
   "SFOGame/Source/player_4": {
     "merge_data/d_0049CAE8": [
       "@196"
@@ -2282,17 +2271,6 @@
       "D_004D90A0"
     ]
   },
-  "SFOGame/Source/human_3": {
-    "merge_data/d_0048A2F8": [
-      "D_0048A2F8"
-    ],
-    "merge_data/d_0049D8D0": [
-      "@298"
-    ],
-    "merge_data/d_004E0180": [
-      "D_004E0180"
-    ]
-  },
   "SFOGame/Source/humanAnimData_21": {
     "merge_data/d_004A3B60": [
       "@29",
@@ -2777,6 +2755,91 @@
     ],
     "merge_data/d_004E13D0": [
       "D_004E13D0"
+    ]
+  },
+  "SFOGame/Source/ai_15": {
+    "merge_data/d_004DCC10": [
+      "D_004DCC10"
+    ],
+    "merge_data/d_004DCD10": [
+      "D_004DCD10"
+    ],
+    "merge_data/d_004DCD30": [
+      "D_004DCD30"
+    ]
+  },
+  "SFOGame/Source/hotbox": {
+    "merge_data/d_0049C808": [
+      "@47"
+    ],
+    "merge_data/d_0049CA48": [
+      "@109"
+    ],
+    "merge_data/d_004E0860": [
+      "D_004E0860"
+    ],
+    "merge_data/d_004E0880": [
+      "D_004E0880"
+    ]
+  },
+  "SFOGame/Source/human_3": {
+    "merge_data/d_0048A2F8": [
+      "D_0048A2F8"
+    ],
+    "merge_data/d_0049D8D0": [
+      "@298"
+    ],
+    "merge_data/d_004E0180": [
+      "D_004E0180"
+    ],
+    "merge_data/d_004E01C0": [
+      "D_004E01C0"
+    ]
+  },
+  "SFOGame/Source/human_5": {
+    "merge_data/d_0049E210": [
+      "@2070"
+    ],
+    "merge_data/d_004DCEF0": [
+      "D_004DCEF0"
+    ]
+  },
+  "SFOGame/Source/Generator_2": {
+    "merge_data/d_004A4A78": [
+      "D_004A4A78"
+    ],
+    "merge_data/d_004DB5E0": [
+      "D_004DB5E0"
+    ]
+  },
+  "SFOGame/Source/gameGobjController": {
+    "merge_data/d_004A69C0": [
+      "D_004A69C0"
+    ],
+    "merge_data/d_004DBA00": [
+      "D_004DBA00"
+    ]
+  },
+  "SFOGame/Source/SpecFxDefs": {
+    "merge_data/d_004A6E38": [
+      "D_004A6E38"
+    ],
+    "merge_data/d_004DBAC0": [
+      "D_004DBAC0"
+    ]
+  },
+  "Libs/SFOLib/Source/guiDecorator": {
+    "merge_data/d_004BF0C0": [
+      "@131",
+      "@140",
+      "@149",
+      "@158",
+      "@167",
+      "@176"
+    ],
+    "merge_data/d_004E0960": [
+      "D_004E0960",
+      "D_004E09B0"
     ]
   }
 }

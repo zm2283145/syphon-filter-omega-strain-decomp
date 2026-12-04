@@ -184,7 +184,7 @@ void* std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(void*, void*);
 
 
 
-void cNode_GetLoc(V* out, void* node);
+V cNode_GetLoc(void* node);
 Obj* cNetObj_GetPlayer(int i);
 Obj** cLList_cCAMERA_GOBJPtr_Front(void* v);
 float Libc_Cosf(float a);
@@ -241,8 +241,7 @@ extern "C" int cGenerator_CheckSpawnNode(Gen* self, void* node)
         for (it = b; End(&e, self), it.n != e.n; it.n = it.n->next) {
             Tgt* t = HGet(&it.n->h);
             if (t->State() != 3) {
-                V d;
-                cNode_GetLoc(&d, node);
+                V d = cNode_GetLoc(node);
                 t->GetMtx().SubT(d);
                 if (d.LenSq() < 9.0f) found = true;
             }
@@ -253,8 +252,7 @@ extern "C" int cGenerator_CheckSpawnNode(Gen* self, void* node)
             for (int i = 0; i < 4; i++) {
                 Obj* p = cNetObj_GetPlayer(i);
                 if (p) {
-                    V d;
-                    cNode_GetLoc(&d, node);
+                    V d = cNode_GetLoc(node);
                     d.SubEq(SubPos(p->sub));
                     if (d.LenSq() < self->radius) {
                         r = 0;
@@ -264,15 +262,13 @@ extern "C" int cGenerator_CheckSpawnNode(Gen* self, void* node)
             }
         } else {
             Obj* p = g_LocalPlayer->obj;
-            V d;
-            cNode_GetLoc(&d, node);
+            V d = cNode_GetLoc(node);
             d.SubEq(SubPos(p->sub));
             if (d.LenSq() < self->radius) r = 0;
         }
         if ((unsigned char)r == 1) {
             float ang = 0.87266463f;
-            V d;
-            cNode_GetLoc(&d, node);
+            V d = cNode_GetLoc(node);
             d.SubEq(SubPos((*cLList_cCAMERA_GOBJPtr_Front(g_CameraObject))->sub));
             d.z = 0.0f;
             d.Normalize();
@@ -287,8 +283,7 @@ extern "C" int cGenerator_CheckSpawnNode(Gen* self, void* node)
                 if (g_IsMultiplayer) cl = cGOBJ_GetClosestPlayer(node, 0);
                 Svc* svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
                 V end;
-                V start;
-                cNode_GetLoc(&start, node);
+                V start = cNode_GetLoc(node);
                 start.z += 6.0f;
                 end = SubPos((*cLList_cCAMERA_GOBJPtr_Front(g_CameraObject))->sub);
                 end.AddEq(SubMtx((*cLList_cCAMERA_GOBJPtr_Front(g_CameraObject))->sub).r1 * 1.5f);

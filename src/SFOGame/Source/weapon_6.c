@@ -155,7 +155,7 @@ typedef struct { char pad[0x60]; char equip[0x24A2 - 0x60]; char flags[1]; } Act
 typedef struct { void** held; E_INV e[7]; char pad2[0x84 - 0x74]; unsigned char cur; char pad85[3]; Actor_INV* owner; } INV;
 typedef struct { char pad[0x30]; unsigned char type; char pad31[0x70 - 0x31]; int clip; int ammoType; char pad78[0xF0 - 0x78]; unsigned char kind; char padF1[0x13C - 0xF1]; int equip; } WDB;
 extern char D_0052ACC8[];
-extern char D_004DE610[];
+extern void* const D_004DE610[];
 extern unsigned char g_IsMultiplayer;
 #if 0 /* merge_units */
 extern int g_WeaponDatabase;
@@ -243,14 +243,14 @@ void cWeapon_Add(INV* self, int id, unsigned char ammo, int unused, unsigned cha
     if (g_IsMultiplayer && !quiet) {
         Msg_INV msg;
         cMessage_ctor_cMessageNameR(&msg, D_0052ACC8);
-        msg.vtable = D_004DE610;
+        msg.vtable = ((char*)D_004DE610);
         msg.op = 5;
         msg.value = ammo | (preload << 1);
         msg.slot = id;
         msg.x1C = 0x40;
         msg.kind = 4;
         QueueMessage_cMessageR_cSystemP_int(&msg, self->owner, 0);
-        msg.vtable = D_004DE610;
+        msg.vtable = ((char*)D_004DE610);
         cMessage_dtor(&msg, 0);
     }
 }

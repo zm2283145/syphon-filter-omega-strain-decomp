@@ -90,7 +90,7 @@ struct CamCurve_F6A0 {
     int itIndex;      /* +0xB4 */
 };
 extern "C" {
-extern char D_004DA350[];
+extern void* const D_004DA350[];
 V4_0017F6A0 cQuaternion_opMul_float(const V4_0017F6A0* b, float s);
 Keys_F6A0* cHermiteSpline_cQuaternion_ctor_cQuaternionR_cQuaternionR(Keys_F6A0* m, const V4_0017F6A0* a, const V4_0017F6A0* b);
 CamCurve_F6A0* cSplinedMotion_cQuaternion_ctor(CamCurve_F6A0* c, const V4_0017F6A0* q0, const V4_0017F6A0* q1);
@@ -99,7 +99,7 @@ CamCurve_F6A0* cSplinedMotion_cQuaternion_ctor(CamCurve_F6A0* c, const V4_0017F6
 #define QCOPY(d, s) { const V4_0017F6A0* s_ = (s); V4_0017F6A0* d_ = (d); __int128 q_; asm volatile { lq q_, 0(s_); sq q_, 0(d_) } }
 CamCurve_F6A0* cSplinedMotion_cQuaternion_ctor(CamCurve_F6A0* c, const V4_0017F6A0* q0, const V4_0017F6A0* q1)
 {
-    c->vt = D_004DA350;
+    c->vt = ((char*)D_004DA350);
     QCOPY(&c->from, q0)
     QCOPY(&c->now, q0)
     QCOPY(&c->to, q1)

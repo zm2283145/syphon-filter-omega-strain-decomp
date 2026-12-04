@@ -1,20 +1,10 @@
 /*
- * SFOGame/Source/GuiGameScreen: 6 files, 0045E8C0-0045EBC0
+ * SFOGame/Source/GuiGameScreen: 7 files, 0045E730-0045E8C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0045E8C0 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-#include "vtable2_base_dtor.h"
-
-DEFINE_VTABLE2_BASE_DTOR(cClearClientInteractMsg_dtor, D_004E16A0, D_004DCF10, cMessage_dtor)
-static inline void merge_flush_func_0045E8C0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0045E8C0 */
-
-/* merge_units: begin func_0045E930 */
+/* merge_units: begin func_0045E730 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
@@ -23,6 +13,92 @@ static inline void merge_flush_func_0045E8C0(void) {} /* merge_units */
 extern "C" {
 #include "net_local_id.h"
 }
+struct Ctl_E730 { VPAD16(a) VPAD2(b) VPAD1(c) virtual int isNet(); };
+struct Ent_E730 { char pad[0xC]; unsigned int h; char pad10[0x48]; Ctl_E730* ctl; };
+typedef struct { char* vt; char pad[0x18]; int f1C; signed char f20; char pad21[0xF]; } Msg_E730;
+extern "C" {
+extern char D_00586170[];
+extern "C" void cMessage_getSOBJClassId();
+#if 0 /* merge_units */
+extern "C" void cClearClientInteractMsg_dtor();
+#endif /* merge_units */
+void* cClearClientInteractMsg_dtor(void* self, short deleteFlag); /* merge_units */
+
+extern "C" void cClearClientInteractMsg_Clone();
+extern "C" void cClearClientInteractMsg_v04();
+extern "C" void cClearClientInteractMsg_v05();
+extern "C" void cNetMsg_Pack();
+void * const D_004E16A0[8] = { (void*)0x0, (void*)0x0, (void*)cClearClientInteractMsg_dtor, (void*)cClearClientInteractMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cClearClientInteractMsg_v04, (void*)cClearClientInteractMsg_v05 };
+extern char D_004DCF10[];
+#if 0 /* merge_units */
+void cMessage_ctor_cMessageNameR(Msg_E730* m, void* type);
+#endif /* merge_units */
+int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+void cNetObj_SendMessage_int_cMessageR_int_int(int to, Msg_E730* m, int a, int b);
+#endif /* merge_units */
+void cNetObj_SendMessage_int_cMessageR_int_int(int, void*, int, int); /* merge_units */
+#define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) (cNetObj_SendMessage_int_cMessageR_int_int((a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
+void* cMessage_dtor(void* m, short flags);
+void ClearInteract_void(void);
+}
+static inline int OwnerOf_E730(Ent_E730* e)
+{
+    if (g_IsMultiplayer) {
+        unsigned char ok = 0;
+        Ctl_E730* c = e->ctl;
+        if (c && c->isNet()) ok = 1;
+        if (ok) return ((e->h & 0x7F000000) >> 24) - 1;
+        return -1;
+    }
+    return 0;
+}
+extern "C" void ClearInteract_cGOBJP(Ent_E730* e)
+{
+    Msg_E730 m;
+    if (g_IsMultiplayer) {
+        cMessage_ctor_cMessageNameR(&m, D_00586170);
+        m.vt = ((char*)D_004E16A0);
+        m.f1C = 0x40;
+        if (!e) {
+            m.f20 = 4;
+            cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
+            ClearInteract_void();
+        } else {
+            int own = OwnerOf_E730(e);
+            if (own != NetLocalId()) cNetObj_SendMessage_int_cMessageR_int_int(0, &m, 0, own);
+            else ClearInteract_void();
+        }
+        m.vt = D_004DCF10;
+        cMessage_dtor(&m, 0);
+    } else {
+        ClearInteract_void();
+    }
+}
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */
+static inline void merge_flush_func_0045E730(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045E730 */
+
+/* merge_units: begin func_0045E8C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable2_base_dtor.h"
+
+DEFINE_VTABLE2_BASE_DTOR_PV(cClearClientInteractMsg_dtor, D_004E16A0, D_004DCF10, cMessage_dtor)
+static inline void merge_flush_func_0045E8C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045E8C0 */
+
+/* merge_units: begin func_0045E930 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(10)
+extern "C" {}
 struct Ctl_E930 { VPAD16(a) VPAD2(b) VPAD1(c) virtual int isNet(); };
 struct Ent_E930 { char pad[0xC]; unsigned int h; char pad10[0x48]; Ctl_E930* ctl; };
 typedef struct { char* vt; char pad[0x18]; int f1C; signed char f20; char pad21[3]; int key; int flag; char pad2C[4]; } Msg_E930;
@@ -30,24 +106,24 @@ extern "C" {
 extern char D_00586158[];
 extern char D_004E1680[];
 int nGlobalization_GetStringIndex(char* s);
-extern char D_004DCF10[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Msg_E930* m, void* type);
 #endif /* merge_units */
-int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
 
-void cNetObj_SendMessage_int_cMessageR_int_int(int to, Msg_E930* m, int a, int b);
+
 #if 0 /* merge_units */
-void* cMessage_dtor(void* m, short flags);
+void cNetObj_SendMessage_int_cMessageR_int_int(int to, Msg_E930* m, int a, int b);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+#define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) (cNetObj_SendMessage_int_cMessageR_int_int((a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void DisplayInteractLabel(char* text, unsigned char flag);
 #endif /* merge_units */
 int DisplayInteractLabel(int, unsigned char); /* merge_units */
 #define DisplayInteractLabel(a0, a1) ((void)DisplayInteractLabel((int)(a0), (a1))) /* merge_units */
+
 
 }
 static inline int OwnerOf_E930(Ent_E930* e)
@@ -92,7 +168,7 @@ extern "C" void DisplayInteract_cGOBJP_charP_eJoystickButton(Ent_E930* e, char* 
     }
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
-#undef cMessage_dtor /* merge_units */
+#undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */
 #undef DisplayInteractLabel /* merge_units */
 static inline void merge_flush_func_0045E930(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -114,26 +190,26 @@ typedef struct EventMsg {
     void* vtbl;
     char pad[0x2C];
 } EventMsg;
-
-extern char D_00586170[];
-extern char D_004E16A0[];
+extern void* const D_004E16A0[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(EventMsg* msg, void* type);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
 
+
 extern void ClearInteract_void(void);
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 /* Constructs a temporary event message around a call to ClearInteract_void. */
 void func_0045EB70(void) {
     EventMsg msg;
     cMessage_ctor_cMessageNameR(&msg, D_00586170);
-    msg.vtbl = D_004E16A0;
+    msg.vtbl = ((char*)D_004E16A0);
     ClearInteract_void();
     msg.vtbl = D_004DCF10;
     cMessage_dtor(&msg, 0);
@@ -156,7 +232,8 @@ int cNetMsg_GetInt(int *);
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
                            
 int nGlobalization_GetStringTag(int);                             
 int DisplayInteractLabel(int, unsigned char);                           
@@ -165,15 +242,18 @@ extern char D_004DCF10;
 #endif /* merge_units */
 #define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char D_004E1680;
 #endif /* merge_units */
 #define D_004E1680 (*(char*)&D_004E1680) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char D_00586158;
 #endif /* merge_units */
 #define D_00586158 (*(char*)&D_00586158) /* merge_units */
+
 
 
 void func_0045EBC0(void) {
@@ -192,11 +272,11 @@ void func_0045EBC0(void) {
     cMessage_dtor(sl.f30, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0045EBC0(void) {}
 #undef cMessage_dtor /* merge_units */
 #undef D_004DCF10 /* merge_units */
 #undef D_004E1680 /* merge_units */
 #undef D_00586158 /* merge_units */
+static inline void merge_flush_func_0045EBC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045EBC0 */
 
@@ -212,6 +292,6 @@ void ClearInteract_void(void)
         GuiGameScreen_ClearInteract(g_Hud->hud, 1);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0045EC60(void) {}
+static inline void merge_flush_func_0045EC60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045EC60 */

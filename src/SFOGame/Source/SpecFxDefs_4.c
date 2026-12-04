@@ -16,7 +16,7 @@ struct Obj { VPAD32(a) VPAD16(b) VPAD4(c) VPAD2(d) VPAD1(e) virtual V4c GetPos()
 struct Msg;
 extern "C" {
 extern char D_004F7C00[];
-extern char D_004DBAC0[];
+extern void* const D_004DBAC0[];
 extern char D_004DCF10[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg* v, void* arg);
@@ -34,7 +34,7 @@ extern void* cMessage_dtor(void* v, short flags);
 extern void SfxLightEffect(M44* m, float a, float b);
 }
 struct Msg { void* vtable; char pad4[0x1C]; unsigned char b20; char pad21[3]; Obj* target; float a; float b;
-    Msg(Obj* o, float a0, float b0) { Msg* s = this; cMessage_ctor_cMessageNameR(s, D_004F7C00); s->vtable = D_004DCF10; s->vtable = D_004DBAC0; s->target = o; s->a = a0; s->b = b0; s->b20 = 4; }
+    Msg(Obj* o, float a0, float b0) { Msg* s = this; cMessage_ctor_cMessageNameR(s, D_004F7C00); s->vtable = D_004DCF10; s->vtable = ((char*)D_004DBAC0); s->target = o; s->a = a0; s->b = b0; s->b20 = 4; }
     __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Msg() { vtable = D_004DCF10; cMessage_dtor(this, 0); }
     void Send(Obj* o) { QueueMessage_cMessageR_cSystemP_int(this, o, 0); }
 };
@@ -172,7 +172,7 @@ extern void* cMessage_dtor(void* msg, short flags);
 void cNetSpawnLightMsg_NetReceive(void* target) {
     EventMsg msg;
     cMessage_ctor_cMessageNameR(&msg, D_004F7C00);
-    msg.vtbl = D_004DBAC0;
+    msg.vtbl = ((char*)D_004DBAC0);
     cNetSpawnLightMsg_UnpackAndProcess(&msg, target);
     msg.vtbl = D_004DCF10;
     cMessage_dtor(&msg, 0);

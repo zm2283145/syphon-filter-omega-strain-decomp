@@ -25,7 +25,7 @@ static inline void merge_flush_func_00457390(void) {} /* merge_units */
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(GuiStartMenu_dtor, D_004E1430, D_004DF5C0, GuiWidget_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(GuiStartMenu_dtor, D_004E1430, D_004DF5C0, GuiWidget_dtor)
 static inline void merge_flush_func_004573C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004573C0 */

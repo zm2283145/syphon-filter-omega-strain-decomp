@@ -1,5 +1,41 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Vtable pointer-array cleanup, API fixes and AI names (vtpv)
+
+A full rescan (lookahead 3) retains **21 more reductions: 4,436 -> 4,415
+units** (523 fewer than the original 4,938), from 17 accepted groups (38
+units -> 17): human -4; player -3; ai and hotbox -2 each; and GameGOBJ,
+gameGobjController, gameSound, Generator, guiDecorator, GuiGameScreen,
+guiTextArrayWidget, npc, SpecFxDefs and weapon -1 each. `guiDecorator` is now
+a single complete unit; the inventory reports 76 complete modules (71
+original-path, 5 inferred) and no required moves.
+
+Shared type/API cleanup (each file was compiled and compared with its
+original object before acceptance):
+
+- vtables defined as `void* const D[N]` are now declared with the same type in
+  every unit of their module (about 120 files), replacing mixed
+  `extern char D[];` declarations that blocked merging with "redeclared"
+  errors. Byte-sensitive uses are spelled `((char*)D)`;
+- new macros `DEFINE_VTABLE2_BASE_DTOR_PV` (`include/vtable2_base_dtor.h`) and
+  `DEFINE_NET_MSG_CLONE_PV` (`include/net_msg_clone.h`) accept such vtables;
+- `cNode_GetLoc` is called by value in path and Generator, `OId::ptr` and
+  `LookupGOBJ(int*)` signatures were aligned in npc, and the
+  guiTextArrayWidget `GetText` call arguments now match their prototype.
+
+Names recovered (token-only renames, also in `config/symbol_addrs.txt`):
+`cMoveMsg_Template_dtor`, `cGeneratorMessage_dtor_2`,
+`cMessage_SetTransportFlags`, `cLList_cCAMERA_GOBJPtr_Size_2`,
+`cNetNPC_SetTeam`, `cNetNPC_NoticeDamage`, `cNetNPC_NoticeDeath`,
+`cNetNPC_SetDesiredDistance`, `cNetNPC_CheckHotbox`, `cNetNPC_GetNextNode`,
+`cGobjController_NoticeDeath` and `std_vector_cHotboxPtr_opIndex`.
+
+The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/vtpv/`.
+
 ## Builtin-pointer merger fix, strcmp/IsClass API cleanup and AI names
 
 A full rescan (lookahead 3) retains **17 more reductions: 4,453 -> 4,436

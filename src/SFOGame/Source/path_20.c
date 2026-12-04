@@ -40,7 +40,7 @@ struct RsPath { char pad[0x48]; int count; int hold; int ev; char pad54[0x70 - 0
 struct RsMsg { void* vt; char pad[0x20]; unsigned char kind; char pad25[3]; int id; char pad2c[4]; };
 extern "C" {
 extern char D_004ED9B8[];
-extern char D_004D9760[];
+extern void* const D_004D9760[];
 void cMessage_ctor_cMessageNameR(RsMsg* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(RsMsg* m, RsActor* to, int flags);
 void* cMessage_dtor(void* m, short flags);
@@ -65,11 +65,11 @@ static inline void Notify(RsPath* p, unsigned char kind, int id)
 {
     RsMsg m;
     cMessage_ctor_cMessageNameR(&m, D_004ED9B8);
-    m.vt = D_004D9760;
+    m.vt = ((char*)D_004D9760);
     m.kind = kind;
     m.id = id;
     QueueMessage_cMessageR_cSystemP_int(&m, Root(p->actor), 0);
-    m.vt = D_004D9760;
+    m.vt = ((char*)D_004D9760);
     cMessage_dtor(&m, 0);
 }
 extern "C" unsigned char cPathNavigator_NextPathSegment(RsPath* p)

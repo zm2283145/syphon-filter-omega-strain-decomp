@@ -9,7 +9,7 @@
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cPathMessage_dtor, D_004D9760, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cPathMessage_dtor, D_004D9760, cMessage_dtor)
 static inline void merge_flush_func_0015EF10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0015EF10 */

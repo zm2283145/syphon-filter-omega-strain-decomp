@@ -16,7 +16,7 @@
 #pragma cplusplus on
 #define NMC_UB(off) (*(unsigned char*)((char*)p + (off)) = *(unsigned char*)((char*)self + (off)))
 #define NMC_F(off) (*(float*)((char*)p + (off)) = *(float*)((char*)self + (off)))
-DEFINE_NET_MSG_CLONE(cNetShockMsg_Clone, 0x30, D_0049D8D0, 0x45BB, D_004DA9F0, NMC_UB(0x24); NMC_F(0x28); NMC_F(0x2C))
+DEFINE_NET_MSG_CLONE_PV(cNetShockMsg_Clone, 0x30, D_0049D8D0, 0x45BB, D_004DA9F0, NMC_UB(0x24); NMC_F(0x28); NMC_F(0x2C))
 #pragma pop /* merge_units */
 /* merge_units: end func_001BAB20 */
 

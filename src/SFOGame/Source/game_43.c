@@ -73,7 +73,7 @@ int std_vector_cGOBJPtr_reserve(int a0, int a1); /* gsynth: defined below */
 int std_vector_cGOBJPtr_reserve(); /* merge_units */
 typedef struct { char pad[0xC]; unsigned char flag; } Sub00136540;
 typedef struct { void* vtable; Sub00136540 sub; char pad[0x14 - 4 - sizeof(Sub00136540)]; int unk14; } Obj00136540;
-extern char D_004D9140[];
+extern void* const D_004D9140[];
 #if 0 /* merge_units */
 extern void std_vector_cGOBJPtr_ctor_void(Sub00136540* sub);
 #endif /* merge_units */
@@ -91,7 +91,7 @@ int std_vector_cGOBJPtr_reserve(); /* merge_units */
 Obj00136540* cCollisionModelList_ctor(Obj00136540* obj, void* src)
 {
     Sub00136540* sub;
-    obj->vtable = D_004D9140;
+    obj->vtable = ((char*)D_004D9140);
     sub = &obj->sub;
     std_vector_cGOBJPtr_ctor_void(sub);
     std_vector_cGOBJPtr_reserve(sub, cArrayCapacity_Int(src));

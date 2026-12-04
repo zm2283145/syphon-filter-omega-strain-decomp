@@ -201,13 +201,14 @@ static inline void merge_flush_func_002AFDC0(void) {} /* merge_units */
 
 #include "loose02_types.h"
 
-extern char D_004DDD40[];   /* GuiNetAgencyCell vtable */
+
+extern void* const D_004DDD40[];   /* GuiNetAgencyCell vtable */
 extern GuiMenuScreen* GuiMissionLobbyScreen_ctor(GuiMenuScreen* self);
 
 /* GuiNetAgencyCell constructor. */
 GuiNetAgencyCell* GuiNetAgencyCell_ctor(GuiNetAgencyCell* self) {
     GuiMissionLobbyScreen_ctor(&self->base);
-    self->base.base.base.base.vtable = D_004DDD40;
+    self->base.base.base.base.vtable = ((char*)D_004DDD40);
     self->unk174 = 0;
     self->unk178 = 0;
     self->unk17C = 0;

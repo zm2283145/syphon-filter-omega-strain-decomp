@@ -122,7 +122,7 @@ public:
 };
 extern "C" {
 extern char D_004ED9B8[];
-extern char D_004D9760[];
+extern void* const D_004D9760[];
 extern char g_Game[];
 extern char g_NpcRouteMgr[];
 void* cMemMan_Allocate(int pool, int size, void* file, int line);
@@ -196,8 +196,8 @@ unsigned char cPathSystem_RestorePath(void*, int, int, void*); /* merge_units */
 #define cPathSystem_RestorePath(a0, a1, a2, a3) (cPathSystem_RestorePath((a0), (a1), (a2), (void *)(a3))) /* merge_units */
 
 }
-static inline void Construct(Msg* m, unsigned char kind, int id) { cMessage_ctor_cMessageNameR(m, D_004ED9B8); m->vt = D_004D9760; m->kind = kind; m->id = id; }
-static inline void Destroy(Msg* loc) { loc->vt = D_004D9760; cMessage_dtor(loc, 0); }
+static inline void Construct(Msg* m, unsigned char kind, int id) { cMessage_ctor_cMessageNameR(m, D_004ED9B8); m->vt = ((char*)D_004D9760); m->kind = kind; m->id = id; }
+static inline void Destroy(Msg* loc) { loc->vt = ((char*)D_004D9760); cMessage_dtor(loc, 0); }
 static inline void Notify(Path* p, unsigned char kind, int id)
 {
     Msg msg;
@@ -774,21 +774,21 @@ extern "C" unsigned char cNodeRequest_Update(Pt1SnSelf* self)
         cMessage_ctor_cMessageNameR(&m, D_004ED9B8);
         m.node = a;
         m.node2 = b;
-        m.vt = D_004D9760;
+        m.vt = ((char*)D_004D9760);
         m.found = 0;
         QueueMessage_cMessageR_cSystemP_int(&m, Pt1Sn_Owner(self), 1);
-        m.vt = D_004D9760;
+        m.vt = ((char*)D_004D9760);
         cMessage_dtor(&m, 0);
         done = 1;
     } else if (!self->count) {
         Pt1SnMsg m;
         self->reported = 1;
         cMessage_ctor_cMessageNameR(&m, D_004ED9B8);
-        m.vt = D_004D9760;
+        m.vt = ((char*)D_004D9760);
         m.found = 1;
         m.node = -1;
         QueueMessage_cMessageR_cSystemP_int(&m, Pt1Sn_Owner(self), 1);
-        m.vt = D_004D9760;
+        m.vt = ((char*)D_004D9760);
         cMessage_dtor(&m, 0);
         done = 1;
     }
@@ -829,7 +829,7 @@ Svc* cSystemContainer_GetSystem(void*, void*);
 #endif /* merge_units */
 #define cSystemContainer_GetSystem(a0, a1) ((Svc *)cSystemContainer_GetSystem((a0), (a1))) /* merge_units */
 
-void cNode_GetLoc(V* out, Node_1BC0* n);
+V cNode_GetLoc(Node_1BC0* n);
 void cNodeRequest_SendLOSRequest(Route_1BC0* r, int idx, unsigned int mask);
 }
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
@@ -852,8 +852,7 @@ void cNodeRequest_SendLOSRequest(Route_1BC0* r, int idx, unsigned int mask)
     else p.z += 2.6f;
     Svc* svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
     Node_1BC0* n = D_004FFBE0->items[idx];
-    V t;
-    cNode_GetLoc(&t, n);
+    V t = cNode_GetLoc(n);
     VSub(&t, &t, &r->pos);
     if (mask & n->flags & 4) t.z -= 3.0f;
     {

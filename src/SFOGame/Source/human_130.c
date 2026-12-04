@@ -15,14 +15,15 @@
 
 #pragma cplusplus on
 
+
 extern "C" char D_004DCF10[];
-extern "C" char D_004DA8B0[];
+extern "C" void* const D_004DA8B0[];
 
 struct Msg_0020FEC0 : ClonedMessageBase {
     char b24;
 };
 
-#define CLONE_BODY(p, s) p->vtable = D_004DCF10; p->vtable = D_004DA8B0; p->b24 = s->b24;
+#define CLONE_BODY(p, s) p->vtable = D_004DCF10; p->vtable = ((char*)D_004DA8B0); p->b24 = s->b24;
 
 extern "C" {
 char D_0049EDA8[] = "human.cc";

@@ -137,7 +137,7 @@ extern float D_004FF088;
 extern float D_004FF070;
 extern float D_0048B278;
 extern cMatrix D_0055A290;
-int func_00159570(void* l);
+int cLList_cCAMERA_GOBJPtr_Size_2(void* l);
 cCAMERA_GOBJ** cLList_cCAMERA_GOBJPtr_Front(void* l);
 cGOBJ* nGobjManager_LookupGOBJ_cObjectIdR(const cObjectId& id);
 float Libc_Cosf(float);
@@ -145,7 +145,7 @@ float Libc_Cosf(float);
 
 extern "C" void cMap_UpdateModelPerspective(cMap* self, float timeStep)
 {
-    cCAMERA_GOBJ* camera = func_00159570(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0;
+    cCAMERA_GOBJ* camera = cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0;
     float angleZ = camera->zAngle;
     cVector cameraLocalTrans(D_004FF080, D_004FF084, D_004FF088, 1.0f);
 

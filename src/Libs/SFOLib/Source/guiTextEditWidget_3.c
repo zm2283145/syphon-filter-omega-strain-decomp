@@ -32,7 +32,7 @@ static inline void merge_flush_func_0041BCE0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
 extern "C" {
-extern char D_004E0A40[];
+extern void* const D_004E0A40[];
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void GuiTextWidget_ctor(void* self);
 
@@ -50,7 +50,7 @@ extern "C" G0041BD30* ConcreteWidgetClassRep_GuiTextEditWidget_Create(void)
     }
     if (p) {
         GuiTextWidget_ctor(p);
-        p->vtable = D_004E0A40; GH(0x14) |= 0x80; GB(0x80) = 0; GW(0x84) = 0x64; GW(0x8C) = 0; GB(0x88) = 0;
+        p->vtable = ((char*)D_004E0A40); GH(0x14) |= 0x80; GB(0x80) = 0; GW(0x84) = 0x64; GW(0x8C) = 0; GB(0x88) = 0;
     }
     return p;
 }

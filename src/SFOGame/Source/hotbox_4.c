@@ -224,7 +224,7 @@ void cGameSystem_PushCamera(void*,void*);
 void cGOBJTriggerEventMsg_ctor(void*,int,int,void*,int);
 void* cMatrix_ctor_cMatrixR_cVectorR(void*,void*,void*);
 int* std_vector_cGOBJPtr_opIndex(PtrVec*,int);
-extern char D_004D9360[],D_004D9940[],D_004DAF10[],D_004DB8D0[],D_004E0880[],D_004EE698[],D_004F7930[],g_Game[],g_TeleportMsgClass[],g_cEnableMsgClass[];
+extern char D_004D9360[]; extern char D_004D9940[]; extern char D_004DAF10[]; extern char D_004DB8D0[]; extern char D_004E0880[]; extern char D_004EE698[]; extern char D_004F7930[]; extern char g_Game[]; extern char g_TeleportMsgClass[]; extern char g_cEnableMsgClass[];
 #if 0 /* merge_units */
 extern int D_004FFBD4;
 #endif /* merge_units */

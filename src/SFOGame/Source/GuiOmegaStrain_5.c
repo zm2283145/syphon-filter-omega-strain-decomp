@@ -23,6 +23,7 @@ struct LEDF0 {
 
 typedef struct { char pad0[0x48]; void* tbl; } OEDF0;
 
+
 extern "C" char g_Game[];
 extern "C" void func_00296F20(LEDF0* l);
 extern "C" void* std_vector_deleter_tRequirementInfo_dtor(void* l, short flags);
@@ -63,7 +64,7 @@ static inline void merge_flush_func_0034EDF0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiOmegaStrain message handler (vtable D_004DEDE0 slot 13).
+ * GuiOmegaStrain message handler (vtable ((char*)D_004DEDE0) slot 13).
  */
 
 #include "loose03_types.h"
@@ -124,6 +125,7 @@ extern char g_Game[];
 #endif /* merge_units */
 #define g_Game ((char*)&g_Game) /* merge_units */
 
+
 extern char D_004BA9F8[];
 }
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
@@ -175,17 +177,19 @@ static inline void merge_flush_func_0034EF10(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiOmegaStrain constructor (vtable D_004DEDE0); derives from GuiPersonnelScreen.
+ * GuiOmegaStrain constructor (vtable ((char*)D_004DEDE0)); derives from GuiPersonnelScreen.
  */
 
 
-extern char D_004DEDE0[];       /* vtable */
+
+
+extern void* const D_004DEDE0[];       /* vtable */
 extern int GuiPersonnelScreen_ctor(GuiPersonnelScreen*);
 
 /* GuiPersonnelScreen subclass constructor (unk64 = 8). */
 GuiPersonnelScreen* GuiOmegaStrain_ctor(GuiPersonnelScreen* self) {
     GuiPersonnelScreen_ctor(self);
-    self->base.vtable = D_004DEDE0;
+    self->base.vtable = ((char*)D_004DEDE0);
     self->unk64 = 8;
     return self;
 }

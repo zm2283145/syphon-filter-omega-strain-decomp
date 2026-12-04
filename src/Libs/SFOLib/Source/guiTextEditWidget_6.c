@@ -184,7 +184,9 @@ void GuiTextEditWidget_onWake(Widget41A* self)
  */
 
 
-extern char D_004E0A40[];         /* Unk41ADC0 vtable */
+
+
+extern void* const D_004E0A40[];         /* Unk41ADC0 vtable */
 extern Unk41ADC0* GuiTextWidget_ctor(Unk41ADC0*);
 
 /* Constructor: runs the parent constructor, then sets flag bit 7. */
@@ -192,7 +194,7 @@ Unk41ADC0* GuiTextEditWidget_ctor_2(Unk41ADC0* self) {
     unsigned int flags;
 
     GuiTextWidget_ctor(self);
-    self->vtable = D_004E0A40;
+    self->vtable = ((char*)D_004E0A40);
     flags = self->flags; /* zero-extended load keeps the match */
     self->flags = flags | 128;
     self->unk80 = 0;

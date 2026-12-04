@@ -702,7 +702,8 @@ void cVector_ctor_cVectorR(V_002810A0*, V_002810A0*);
 #endif /* merge_units */
 #define cVector_ctor_cVectorR(a0, a1) ((void)cVector_ctor_cVectorR((void *)(a0), (void *)(a1))) /* merge_units */
 
-extern char D_004DCDE0[];
+
+extern void* const D_004DCDE0[];
 extern float D_004A9328;
 extern M_002810A0 g_IdentityMatrix;
 }
@@ -741,7 +742,7 @@ struct PlayerCamera {
 extern "C" PlayerCamera* cPlayerCamera_ctor(PlayerCamera* self, int* k, float fov)
 {
     Camera_ConstructFov(self, k, 0, fov);
-    self->vtbl = D_004DCDE0;
+    self->vtbl = ((char*)D_004DCDE0);
     self->flags.Init();
     self->h0.Init();
     self->h1.Init();

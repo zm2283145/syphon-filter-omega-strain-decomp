@@ -90,6 +90,8 @@ static inline void merge_flush_func_0017F1F0(void) {} /* merge_units */
  */
 
 
+
+
 extern char D_0048A158[];
 extern char D_0048A160[];
 extern char D_004DA3E0[]; /* vtable */
@@ -122,7 +124,7 @@ typedef struct {
     Curve curve;
     CurveBinding binding;
 } Obj17F;
-extern char D_004DA380[];
+extern void* const D_004DA380[];
 #if 0 /* merge_units */
 extern float D_0048A158;
 #endif /* merge_units */
@@ -141,7 +143,7 @@ extern void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_
 /* Constructor: default range values, a constant curve and its binding. */
 Obj17F* cSplinedMotion_Scalar_ctor(Obj17F* self)
 {
-    self->vtable = D_004DA380;
+    self->vtable = ((char*)D_004DA380);
     self->min = D_0048A158;
     self->cur = D_0048A158;
     self->max = D_0048A160;

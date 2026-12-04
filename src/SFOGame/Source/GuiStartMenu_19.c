@@ -25,7 +25,7 @@ static inline void merge_flush_GuiWeaponStats_4574E0(void) {} /* merge_units */
 #include "alloc_guard.h"
 extern "C" void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 extern "C" {
-extern char D_004E1490[];
+extern void* const D_004E1490[];
 void GuiWidget_ctor(void* self);
 }
 struct GN457510 { void* vtable; char pad[0x10]; unsigned short flags; };
@@ -38,7 +38,7 @@ extern "C" GN457510* GuiStartMenuBackdrop_Create(void)
     }
     if (p) {
         GuiWidget_ctor(p);
-        p->vtable = D_004E1490;
+        p->vtable = ((char*)D_004E1490);
         p->flags &= ~0x20;
     }
     return p;
@@ -63,6 +63,8 @@ char * cMemMan_Allocate(int, unsigned int, char *, int);
 #endif /* merge_units */
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) ((char *)cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
+
+                      
 
                       
 extern char D_004C1CA0;

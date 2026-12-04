@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/SpecFxDefs: 1 file, 00230470
+ * SFOGame/Source/SpecFxDefs: 3 files, 00230470-002304E0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -11,9 +11,20 @@
 
 extern "C" {
 extern "C" void cMessage_getSOBJClassId();
+#if 0 /* merge_units */
 extern "C" void cNetSpawnLightMsg_Clone();
+#endif /* merge_units */
+struct NetMsgHeader; /* merge_units */
+NetMsgHeader* cNetSpawnLightMsg_Clone(NetMsgHeader* self); /* merge_units */
+#define cNetSpawnLightMsg_Clone(a0) ((void)cNetSpawnLightMsg_Clone((NetMsgHeader *)(a0))) /* merge_units */
+
 extern "C" void cNetSpawnLightMsg_Pack();
+#if 0 /* merge_units */
 extern "C" void cNetSpawnLightMsg_GetMsgId();
+#endif /* merge_units */
+int cNetSpawnLightMsg_GetMsgId(void); /* merge_units */
+#define cNetSpawnLightMsg_GetMsgId() ((void)cNetSpawnLightMsg_GetMsgId()) /* merge_units */
+
 extern "C" void cNetMsg_Pack();
 extern void * const D_004DBAC0[];
 extern char D_004DCF10[];
@@ -33,6 +44,38 @@ extern "C" Vtable2Object* cNetSpawnLightMsg_dtor(Vtable2Object* self, short dele
     return self;
 }
 void * const D_004DBAC0[8] = { (void*)0x0, (void*)0x0, (void*)cNetSpawnLightMsg_dtor, (void*)cNetSpawnLightMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetSpawnLightMsg_Pack, (void*)cNetSpawnLightMsg_GetMsgId };
+#undef cNetSpawnLightMsg_Clone /* merge_units */
+#undef cNetSpawnLightMsg_GetMsgId /* merge_units */
 static inline void merge_flush_func_00230470(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00230470 */
+
+/* merge_units: begin func_002304E0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * cNetSpawnLightMsg class type accessor.
+ */
+
+#include "types.h"
+
+extern int D_004F7C08;   /* cNetSpawnLightMsg class type id */
+
+int cNetSpawnLightMsg_GetMsgId(void) {
+    return D_004F7C08;
+}
+static inline void merge_flush_func_002304E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002304E0 */
+
+/* merge_units: begin func_002304F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "net_msg_clone.h"
+#define NMC_UB(off) (*(unsigned char*)((char*)p + (off)) = *(unsigned char*)((char*)self + (off)))
+#define NMC_F(off) (*(float*)((char*)p + (off)) = *(float*)((char*)self + (off)))
+extern "C" { char D_004A6E38[] = "SpecFxDefs.cc"; }
+DEFINE_NET_MSG_CLONE_PV(cNetSpawnLightMsg_Clone, 0x30, D_004A6E38, 0x6D7, D_004DBAC0, NMC_W(0x24); NMC_F(0x28); NMC_F(0x2C))
+static inline void merge_flush_func_002304F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002304F0 */

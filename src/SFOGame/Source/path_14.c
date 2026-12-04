@@ -57,7 +57,7 @@ struct Msg { void* vt; char pad[0x20]; unsigned char kind; char pad25[3]; int id
 struct Msg2 { void* vt; char pad[0x28]; int ids[3]; float f38; float f3C; float f40; char pad44[0xC]; };
 extern "C" {
 extern char D_004ED9B8[];
-extern char D_004D9760[];
+extern void* const D_004D9760[];
 extern char D_0051F0C0[];
 extern char D_004DE510[];
 extern unsigned char g_IsMultiplayer;
@@ -93,8 +93,8 @@ unsigned char cPathNavigator_NextPathSegment(Path* p);
 void cNetPathMsg_SendPath(Msg2* m, int a, Route* r);
 }
 static inline void Push(Route* r, int v) { r->nodes[r->count] = v; r->count++; }
-static inline void Construct(Msg* m, unsigned char kind, int id) { cMessage_ctor_cMessageNameR(m, D_004ED9B8); m->vt = D_004D9760; m->kind = kind; m->id = id; }
-static inline void Destroy(Msg* loc) { loc->vt = D_004D9760; cMessage_dtor(loc, 0); }
+static inline void Construct(Msg* m, unsigned char kind, int id) { cMessage_ctor_cMessageNameR(m, D_004ED9B8); m->vt = ((char*)D_004D9760); m->kind = kind; m->id = id; }
+static inline void Destroy(Msg* loc) { loc->vt = ((char*)D_004D9760); cMessage_dtor(loc, 0); }
 static inline void Notify(Path* p, unsigned char kind, int id)
 {
     Msg msg;

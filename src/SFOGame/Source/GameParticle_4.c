@@ -136,7 +136,7 @@ static inline void merge_flush_func_001C58A0(void) {} /* merge_units */
 
 /* merge_units: begin func_001C5950 */
 #pragma push /* merge_units */
-extern char D_004DAA10[]; /* vtable of the derived object */
+extern void* const D_004DAA10[]; /* vtable of the derived object */
 extern char D_004DF860[]; /* vtable of its intermediate base */
 #if 0 /* merge_units */
 extern cGOBJ* cGOBJ_ctor(cGOBJ* self, int* desc, int a2, int* a3);
@@ -158,7 +158,7 @@ UnkGobj001C5950* cGameParticle_ctor_cObjectIdR_int(UnkGobj001C5950* self, int* d
     self->unk68 = 0;
     self->unk70 = 1.0f;
     self->base.unk2F = 1;
-    self->base.vtable = D_004DAA10;
+    self->base.vtable = ((char*)D_004DAA10);
     return self;
 }
 #undef cGOBJ_ctor /* merge_units */
@@ -256,7 +256,7 @@ extern "C" Part_59D0* cGameParticle_ctor_cPopulationR(Part_59D0* self, Reader* r
     self->f68 = 0;
     self->f70 = 1.0f;
     self->b2F = 1;
-    *(void**)self = D_004DAA10;
+    *(void**)self = ((char*)D_004DAA10);
     cFileMan_ctor_void(&fe);
     {
         V4 zz;

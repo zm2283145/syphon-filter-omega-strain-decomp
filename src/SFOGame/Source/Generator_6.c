@@ -228,7 +228,7 @@ extern int D_0051F060;
 extern char D_004A4A78[];
 extern char D_0051F058[];
 extern char D_004E0880[];
-extern char D_004DB5E0[];
+extern void* const D_004DB5E0[];
 extern char D_004DE240[];
 int NetGetMyClientIndex(int* slot, int v);
 int cNetObj_GetOwner(int id);
@@ -312,24 +312,24 @@ int cGenerator_SendCreated(GvGen* self, int peer)
             unsigned char on = self->active;
             GvSetMsg* p = &m2;
             cMessage_ctor_cMessageNameR(p, D_004A4A78);
-            p->vt = D_004DB5E0;
+            p->vt = ((char*)D_004DB5E0);
             p->arg = on;
             p->what = 0;
             m2.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(self->id, p, 0, peer);
-            m2.vt = D_004DB5E0;
+            m2.vt = ((char*)D_004DB5E0);
             cMessage_dtor(p, 0);
         }
         {
             float rate = self->rate;
             GvSetMsg* p = &m3;
             cMessage_ctor_cMessageNameR(p, D_004A4A78);
-            p->vt = D_004DB5E0;
+            p->vt = ((char*)D_004DB5E0);
             p->arg = (int)rate;
             p->what = 1;
             m3.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(self->id, p, 0, peer);
-            m3.vt = D_004DB5E0;
+            m3.vt = ((char*)D_004DB5E0);
             cMessage_dtor(p, 0);
         }
         {

@@ -289,7 +289,7 @@ Word* cConstLListIterator_tCalloutPtr_ctor(Word* dst, Word* src); /* merge_units
 
 unsigned char PointInRect(Pt_H* p, Rect_H* r);
 Obj_H* nGobjManager_LookupGOBJ_cObjectIdR(Ent_H* e);
-int func_00159570(void* l);
+int cLList_cCAMERA_GOBJPtr_Size_2(void* l);
 Cam_H** cLList_cCAMERA_GOBJPtr_Front(void* l);
 float Libc_Tanf(float);
 float Libc_Atanf(float);
@@ -356,7 +356,7 @@ extern "C" void cHud_UpdateEdgeCallouts(Hud_H* self)
                 float dist;
                 float vfov;
                 if (!o) continue;
-                cam = func_00159570(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0;
+                cam = cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(g_CameraObject) : 0;
                 node = cam->node;
                 if (node->b50) node->Update();
                 {

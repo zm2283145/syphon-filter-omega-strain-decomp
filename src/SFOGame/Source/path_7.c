@@ -53,7 +53,7 @@ void std_vector_cBox_ctor(BoxVec* v);
 void std_vector_imp_cBox_resize(BoxVec* v, int n, Box* fill);
 int* std_vector_int_opIndex_uint(Region* r, int i);
 void* cAIPathData_GetNode(int id);
-void cNode_GetLoc(V4* out, void* node);
+V4 cNode_GetLoc(void* node);
 void cAIPathData_InitSystem(void);
 }
 
@@ -83,8 +83,7 @@ void cAIPathData_InitSystem(void)
             Region* r = &D_004FFBE8->data[i];
             D_004EE118->data[i].Reset();
             for (int j = 0; j < r->n; j++) {
-                V4 p;
-                cNode_GetLoc(&p, cAIPathData_GetNode(*std_vector_int_opIndex_uint(r, j)));
+                V4 p = cNode_GetLoc(cAIPathData_GetNode(*std_vector_int_opIndex_uint(r, j)));
                 D_004EE118->At(i).Extend(&p);
             }
             Grow(&D_004EE118->At(i), 2.0f);

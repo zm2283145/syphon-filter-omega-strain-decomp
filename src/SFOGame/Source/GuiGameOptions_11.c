@@ -168,7 +168,7 @@ typedef struct {
     SoundRequest r2;
 } G_BA10;
 extern char D_004E1220[];
-extern char D_004DD580[];
+extern void* const D_004DD580[];
 void GuiWidget_ctor(void*);
 void cGameOptions_ctor(void*);
 static inline void Req_Init(SoundRequest* p, int type, __int128 name, Voice_BA10* voice, int x180) {
@@ -187,7 +187,7 @@ G_BA10* GuiGameOptions_ctor(G_BA10* self) {
     GuiWidget_ctor(self);
     self->vtbl = D_004E1220;
     self->x48 = -2;
-    self->vtbl = D_004DD580;
+    self->vtbl = ((char*)D_004DD580);
     cGameOptions_ctor(self->cfg);
     p = &self->r1;
     p->voiceId = -2;

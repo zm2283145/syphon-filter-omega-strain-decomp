@@ -606,7 +606,7 @@ static inline void merge_flush_func_001EEBD0(void) {} /* merge_units */
 typedef struct { void* vt; int f[7]; char b20; char pad21[3]; char b24; char pad25[3]; int w28; } CEv_f4;
 extern "C" {
 extern char D_004DFD80[];
-extern char D_004DAD20[];
+extern void* const D_004DAD20[];
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int, int, char*, int);
 #endif /* merge_units */
@@ -633,7 +633,7 @@ extern "C" CEv_f4* cGameEventMsg_Clone(CEv_f4* src)
         e->f[5] = src->f[5];
         e->f[6] = src->f[6];
         e->b20 = src->b20;
-        e->vt = D_004DAD20;
+        e->vt = ((char*)D_004DAD20);
         e->b24 = src->b24;
         e->w28 = src->w28;
     }
@@ -652,6 +652,8 @@ extern "C" {
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #endif /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+
+
 
 
 extern char D_004DAD40[];

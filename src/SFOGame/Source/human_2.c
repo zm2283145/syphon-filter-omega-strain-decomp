@@ -25,7 +25,7 @@ static inline void merge_flush_func_00184EB0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cNetShockMsg_dtor, D_004DA9F0, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cNetShockMsg_dtor, D_004DA9F0, D_004DCF10, cMessage_dtor)
 static inline void merge_flush_func_00184F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00184F20 */
@@ -61,15 +61,16 @@ void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
+
 extern char D_004EF078[];
-extern char D_004DA9F0[];
+extern void* const D_004DA9F0[];
 extern char D_004DCF10[];
 /* net handler: shock the target to death when it accepts the request */
 void Actor_OnShockMessage(void* target)
 {
     Msg_4F90 m;
     cMessage_ctor_cMessageNameR(&m, D_004EF078);
-    m.vt = D_004DA9F0;
+    m.vt = ((char*)D_004DA9F0);
     cNetMsg_GetChar(&m.on);
     cNetMsg_GetFloat_floatR(&m.a);
     cNetMsg_GetFloat_floatR(&m.b);
@@ -90,6 +91,8 @@ static inline void merge_flush_func_00184F90(void) {} /* merge_units */
  * Original translation unit not identified yet; functions are named by address
  * until real names are known.
  */
+
+
 
 
 extern char g_HumanActorClassKey[];
@@ -150,6 +153,8 @@ void* cMessage_dtor(void*, short);
 extern int g_HumanActorClassKey;
 #endif /* merge_units */
 #define g_HumanActorClassKey (*(int*)&g_HumanActorClassKey) /* merge_units */
+
+
 
 
 extern char D_004DA9D0[];

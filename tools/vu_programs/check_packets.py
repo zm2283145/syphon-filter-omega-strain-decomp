@@ -47,6 +47,9 @@ def execute(program, pc, end, mem, vf, vi, cycle_limit):
                         value = max(
                             -(1 << 31), min((1 << 31) - 1, int(a * (16 if op == "FTOI4" else 1)))
                         )
+                    elif op == "ITOF0":
+                        raw = int(a) & 0xFFFFFFFF
+                        value = f32(raw if raw < 0x80000000 else raw - 0x100000000)
                     else:
                         rhs = rest[0]
                         if rhs == "Q":
@@ -103,6 +106,8 @@ def execute(program, pc, end, mem, vf, vi, cycle_limit):
         elif op == "MFIR.w":
             n = vi[src[0]] & 0xFFFF
             writes.append((dst, 3, n | 0xFFFF0000 if n & 0x8000 else n))
+        elif op == "MTIR":
+            vi[dst] = vf[src[0][:-1]][LANES.index(src[0][-1])] & 0xFFFF
         elif op in ("IADDIU", "IADDI"):
             vi[dst] = vi[src[0]] + int(src[1], 0)
         elif op == "IADD":

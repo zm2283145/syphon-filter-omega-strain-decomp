@@ -8,7 +8,13 @@ from pathlib import Path
 from tools.disc_progress import ELF_SHA, sha, vif_sections, vu_packages
 from tools.format_tools import vudis
 
-from . import check_character_shadow, check_sprites, check_strip, check_visibility
+from . import (
+    check_character_shadow,
+    check_sprites,
+    check_strip,
+    check_visibility,
+    check_vu0_skinning,
+)
 from .fog_shadow import (
     bits,
     f32,
@@ -337,10 +343,12 @@ def main():
         if kind == "VU1" and i in (0, 1, 2, 3, 4)
     }
     ins = pages[0]
-    vis = next(b for kind, page, _, b in vu_packages(elf) if kind == "VU0" and page == 0)
-    vis = instructions(vis)
+    vu0 = {i: instructions(b) for kind, i, _, b in vu_packages(elf) if kind == "VU0"}
+    vis = vu0[0]
     print(f"PASS: {check_visibility.check(vis)} VU0 box visibility records")
     print(f"PASS: {check_visibility.check_queries(vis)} VU0 box and triangle queries")
+    print(f"PASS: {check_vu0_skinning.check(vu0[1])} VU0 rigid and blended positions")
+    print(f"PASS: {check_vu0_skinning.check_load_only(vu0[2])} VU0 header-load dispatch slots")
     count6 = count18 = dispatch = 0
     for off, slope, q in itertools.product(
         (-128, 0, 1, 4096), (-32, 0, 16, 4080), (0.25, 0.5, 1, 2)

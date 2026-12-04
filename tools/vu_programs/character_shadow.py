@@ -1,17 +1,12 @@
 """Character shadow positions and indexed GIF output on VU1 page 3 (program 28)."""
 
 from .fog_shadow import f32
-from .geometry import transform_point
-
-
-def _shadow_clip(packed, columns):
-    local = [f32(v - 32896.0) for v in packed[:3]]
-    return transform_point(local, columns)
+from .geometry import transform_packed_position
 
 
 def rigid_position(packed, columns):
     """Decode one biased VIF position and project it with the active bone matrix."""
-    clip = _shadow_clip(packed, columns)
+    clip = transform_packed_position(packed, columns)
     q = f32(1.0 / clip[3])
     return tuple(f32(v * q) for v in clip)
 
@@ -27,7 +22,7 @@ def blended_positions(packed, groups):
         if not i and (src or dst):
             raise ValueError("the first shadow span starts at zero")
         for j, weight in enumerate(weights):
-            clip = _shadow_clip(packed[src + j], columns)
+            clip = transform_packed_position(packed[src + j], columns)
             q = f32(1.0 / clip[3])
             if i == 0:
                 result[j] = tuple(f32(f32(v * weight) * q) for v in clip)

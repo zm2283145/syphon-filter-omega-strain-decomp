@@ -7,7 +7,7 @@
 
 
 
-glabel func_002F1C38
+glabel lintGetBits
     addiu      $sp, $sp, -0x40
     sq         $t2, 0x30($sp)
     sq         $t1, 0x20($sp)
@@ -43,7 +43,7 @@ glabel func_002F1C38
     addiu      $sp, $sp, 0x40
     jr         $ra
     nop
-endlabel func_002F1C38
+endlabel lintGetBits
 
 
 glabel IsGreater
@@ -580,11 +580,11 @@ glabel MODIP
     addiu      $s6, $s6, -0x80
     addiu      $s7, $s7, -0x80
     or         $a0, $s5, $zero
-    jal        func_002F1C38
+    jal        lintGetBits
     nop
     sw         $v0, 0x0($sp)
     or         $a0, $s6, $zero
-    jal        func_002F1C38
+    jal        lintGetBits
     nop
     sw         $v0, 0x4($sp)
     lwu        $v1, 0x0($sp)
@@ -761,7 +761,7 @@ glabel MODIP
     bnez       $s4, .L002F2640
     nop
     lwu        $a0, 0xC($sp)
-    jal        func_002F1C38
+    jal        lintGetBits
     nop
     sw         $v0, 0x0($sp)
     b          .L002F24D8
@@ -849,14 +849,14 @@ glabel MULT
     sw         $a1, 0x0($sp)
     sw         $a2, 0x4($sp)
     or         $a0, $a1, $zero
-    jal        func_002F1C38
+    jal        lintGetBits
     nop
     or         $t9, $v0, $zero
     addiu      $v1, $v0, 0x1F
     srl        $v0, $v1, 5
     sw         $v0, 0x8($sp)
     lwu        $a0, 0x4($sp)
-    jal        func_002F1C38
+    jal        lintGetBits
     nop
     addu       $t9, $t9, $v0
     addiu      $v1, $v0, 0x1F
@@ -977,14 +977,14 @@ glabel XMOD
     sw         $a2, 0x4($sp)
     sw         $a3, 0x1C($sp)
     or         $a0, $a1, $zero
-    jal        func_002F1C38
+    jal        lintGetBits
     nop
     or         $t9, $v0, $zero
     addiu      $v1, $v0, 0x1F
     srl        $v0, $v1, 5
     sw         $v0, 0x8($sp)
     lwu        $a0, 0x4($sp)
-    jal        func_002F1C38
+    jal        lintGetBits
     nop
     addu       $t9, $t9, $v0
     addiu      $v1, $v0, 0x1F

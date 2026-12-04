@@ -8,7 +8,7 @@
 
 /* Handwritten function */
 
-glabel func_001023B0
+glabel __TransferControl
     lq         $s0, 0x120($a0)
     lq         $s1, 0x130($a0)
     lq         $s2, 0x140($a0)
@@ -34,7 +34,7 @@ glabel func_001023B0
     lw         $v0, 0x224($a0)
     jr         $a2
     sub       $sp, $sp, $v0 /* handwritten instruction */
-endlabel func_001023B0
+endlabel __TransferControl
     nop
     nop
     nop

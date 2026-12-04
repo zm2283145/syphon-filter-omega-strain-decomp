@@ -139,10 +139,10 @@ void MOD(B_002F01E0 *out, B_002F01E0 *in, int c)
 /* merge_units: begin func_002F0360 */
 typedef struct { int w[32]; } B_002F0360;
 #if 0 /* merge_units */
-extern unsigned int func_002F1C38(B_002F0360 *);
+extern unsigned int lintGetBits(B_002F0360 *);
 #endif /* merge_units */
-unsigned int func_002F1C38(void*); /* merge_units */
-#define func_002F1C38(a0) (func_002F1C38((void *)(a0))) /* merge_units */
+unsigned int lintGetBits(void*); /* merge_units */
+#define lintGetBits(a0) (lintGetBits((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 extern void lintSetSmallValue(B_002F0360 *, int);
@@ -188,8 +188,8 @@ void QUO(B_002F0360 *out, B_002F0360 *x, B_002F0360 *y)
     unsigned int ny;
     a = *x;
     b = *y;
-    na = func_002F1C38(&a);
-    nb = func_002F1C38(&b);
+    na = lintGetBits(&a);
+    nb = lintGetBits(&b);
     lintSetSmallValue(&q, 0);
     ny = nb;
     if (nb < na) {
@@ -203,7 +203,7 @@ void QUO(B_002F0360 *out, B_002F0360 *x, B_002F0360 *y)
         }
         if (IsNotSmaller(&a, &b)) {
             lintSubIP(&a, &b);
-            na = func_002F1C38(&a);
+            na = lintGetBits(&a);
             lintSetBit(&q, nb - ny);
         } else if (ny < nb) {
             nb--;
@@ -214,7 +214,7 @@ void QUO(B_002F0360 *out, B_002F0360 *x, B_002F0360 *y)
     }
     *out = q;
 }
-#undef func_002F1C38 /* merge_units */
+#undef lintGetBits /* merge_units */
 #undef lintSetSmallValue /* merge_units */
 #undef ShiftLeft /* merge_units */
 #undef ShiftRight /* merge_units */
@@ -226,9 +226,9 @@ void QUO(B_002F0360 *out, B_002F0360 *x, B_002F0360 *y)
 /* merge_units: begin func_002F0670 */
 typedef struct { int w[32]; } B_002F0670;
 #if 0 /* merge_units */
-extern unsigned int func_002F1C38(B_002F0670 *);
+extern unsigned int lintGetBits(B_002F0670 *);
 #endif /* merge_units */
-#define func_002F1C38(a0) (func_002F1C38((void *)(a0))) /* merge_units */
+#define lintGetBits(a0) (lintGetBits((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 extern void lintSetSmallValue(B_002F0670 *, int);
@@ -268,8 +268,8 @@ void QRMOD(B_002F0670 *x, B_002F0670 *y, B_002F0670 *q, B_002F0670 *r)
     unsigned int ny;
     b = *y;
     *r = *x;
-    na = func_002F1C38(r);
-    nb = func_002F1C38(&b);
+    na = lintGetBits(r);
+    nb = lintGetBits(&b);
     lintSetSmallValue(q, 0);
     ny = nb;
     if (nb < na) {
@@ -283,7 +283,7 @@ void QRMOD(B_002F0670 *x, B_002F0670 *y, B_002F0670 *q, B_002F0670 *r)
         }
         if (IsNotSmaller(r, &b)) {
             lintSubIP(r, &b);
-            na = func_002F1C38(r);
+            na = lintGetBits(r);
             lintSetBit(q, nb - ny);
         } else if (ny < nb) {
             nb--;
@@ -293,7 +293,7 @@ void QRMOD(B_002F0670 *x, B_002F0670 *y, B_002F0670 *q, B_002F0670 *r)
         }
     }
 }
-#undef func_002F1C38 /* merge_units */
+#undef lintGetBits /* merge_units */
 #undef lintSetSmallValue /* merge_units */
 #undef ShiftLeft /* merge_units */
 #undef ShiftRight /* merge_units */
@@ -341,9 +341,9 @@ void GCD(B_002F08D8 *out, B_002F08D8 *x, B_002F08D8 *y)
 typedef struct { int w[32]; } B_002F0BE0;
 extern void __assert(const char *, int, const char *);
 #if 0 /* merge_units */
-extern unsigned int func_002F1C38(B_002F0BE0 *);
+extern unsigned int lintGetBits(B_002F0BE0 *);
 #endif /* merge_units */
-#define func_002F1C38(a0) (func_002F1C38((void *)(a0))) /* merge_units */
+#define lintGetBits(a0) (lintGetBits((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 extern void MOD(B_002F0BE0 *, B_002F0BE0 *, B_002F0BE0 *);
@@ -371,7 +371,7 @@ void EMOD(B_002F0BE0 *out, B_002F0BE0 *base, B_002F0BE0 *exp, B_002F0BE0 *mod)
     unsigned int n;
     unsigned int bit = 1;
     int k = 0;
-    n = func_002F1C38(exp);
+    n = lintGetBits(exp);
     MOD(&t, base, mod);
     if (LargeInt_IsZero(mod)) {
         __assert(D_004AE090, 0x297, D_004AE0C0);
@@ -393,7 +393,7 @@ void EMOD(B_002F0BE0 *out, B_002F0BE0 *base, B_002F0BE0 *exp, B_002F0BE0 *mod)
     }
     *out = r;
 }
-#undef func_002F1C38 /* merge_units */
+#undef lintGetBits /* merge_units */
 #undef MOD /* merge_units */
 #undef LargeInt_IsZero /* merge_units */
 #undef lintSetSmallValue /* merge_units */

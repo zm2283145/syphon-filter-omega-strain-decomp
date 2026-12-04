@@ -1,6 +1,6 @@
 typedef struct { unsigned int w[32]; } B;
 extern void __assert(const char *, int, const char *);
-extern unsigned int func_002F1C38(B *);
+extern unsigned int lintGetBits(B *);
 extern int LargeInt_IsZero(B *);
 /* weak never-linked stub (section discarded at link): steers reorg's delay-slot liveness like retail */
 int __attribute__((weak, section(".dtors_drop"))) IsEven(B *p0) { return 0; }
@@ -55,8 +55,8 @@ void EMODM(B *out, B *base, B *exp, B *mod)
     unsigned int i;
     unsigned int k;
 
-    n = func_002F1C38(mod);
-    ne = func_002F1C38(exp);
+    n = lintGetBits(mod);
+    ne = lintGetBits(exp);
     if (LargeInt_IsZero(mod)) {
         __assert(D_004AE090, 0x3CF, D_004AE0C0);
         *out = *mod;

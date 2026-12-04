@@ -88,7 +88,7 @@ extern void lintRandomize(B2F12A8 *, int);
 #endif /* merge_units */
 #define lintRandomize(a0, a1) (lintRandomize((unsigned int *)(a0), (unsigned int)(a1))) /* merge_units */
 
-extern int func_002F1C38(B2F12A8 *);
+extern int lintGetBits(B2F12A8 *);
 extern B2F12A8 D_0048C4F0;
 extern B2F12A8 D_0048C570;
 extern int D_0048C5F0[];
@@ -104,7 +104,7 @@ void lintPrime(B2F12A8 *p, int bits)
     do {
         lintRandomize(p, bits);
         p->w[0] |= 1;
-        if (bits != func_002F1C38(p)) __assert(D_004AE090, 0x360, D_004AE0C8);
+        if (bits != lintGetBits(p)) __assert(D_004AE090, 0x360, D_004AE0C8);
         n++;
         lintSetBit(p, k);
         lintSetSmallValue(&t, 0xD2);

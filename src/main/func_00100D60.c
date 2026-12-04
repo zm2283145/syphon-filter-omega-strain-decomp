@@ -74,7 +74,7 @@ extern void std_terminate(void);                         /* terminate */
 extern int __throw_catch_compare(char *throwtype, char *catchtype, long *offset_result); /* __throw_catch_compare */
 extern void func_00101640(ThrowContext *context, ExceptionInfo *info, char *catcher); /* UnwindStack */
 extern exaction_type func_00101E90(ActionIterator *iter); /* NextAction */
-extern void func_001023B0(ThrowContext *context, ExceptionInfo *info, char *address); /* __TransferControl */
+extern void __TransferControl(ThrowContext *context, ExceptionInfo *info, char *address); /* __TransferControl */
 
 static inline char *__DecodeAddress(char *p, void **paddr)
 {
@@ -137,7 +137,7 @@ static inline void HandleUnexpected(ThrowContext *context, ExceptionInfo *info, 
     catchinfo->dtor = context->dtor;
     catchinfo->stacktop = unexp;
 
-    func_001023B0(context, info, info->current_function + spec->pcoffset);
+    __TransferControl(context, info, info->current_function + spec->pcoffset);
 }
 
 extern void func_001021E0(char *return_address, ExceptionInfo *info);  /* FindExceptionRecord */
@@ -188,5 +188,5 @@ void func_00100D60(ThrowContext *context)
 
     SetupCatchInfo(context, handler.cinfo_ref, result_offset);
 
-    func_001023B0(context, &info, info.current_function + handler.pcoffset);
+    __TransferControl(context, &info, info.current_function + handler.pcoffset);
 }

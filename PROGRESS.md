@@ -22,6 +22,12 @@ canonical/native audit covers 5,080 exact inputs; all 97 focused checks pass.
 Compiler trials remain isolated in WSL, with invalid literal pools reported
 as rejected candidates rather than aborting the whole scan.
 
+The source/tool batch is published as `ce38d385`. The subsequent complete
+pass checks **301 eligible runs**, including 1,550 three-unit and 1,318
+four-unit lookahead attempts after failed pairs, with **zero further safe
+groups**. This is the new practical stopping point for these methods, not
+proof that further type/ownership recovery cannot unlock more consolidation.
+
 See the [December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md) and
 `build/agents/copilot_source_merge_20261204_goal/newways1/` receipts.
 

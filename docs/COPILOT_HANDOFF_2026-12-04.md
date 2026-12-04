@@ -37,8 +37,24 @@ exiting the complete scan; no byte check was relaxed. Evidence is under
 `scan2.log`, `accepted-plan.json`, `native-final/receipt.json` and the
 source-layout inventory.
 
-After publication, repeat from the new baseline with `--lookahead 3` to
-exercise four-unit candidates and boundaries exposed by these merges.
+The source/tool batch is published as `ce38d385`. A subsequent complete
+`--lookahead 3` pass checks **301 eligible runs** and finds **zero additional
+accepted groups**. It includes 1,550 three-unit and 1,318 four-unit attempts
+after failed pairs. This is the new practical automatic-merge stopping point,
+not proof that further reverse engineering cannot enable another merge.
+
+Remaining primary boundaries report 1,301 compile failures, 401 code-byte/size
+differences, 109 section-placement failures, 36 link failures and four
+unsupported-section/symbol failures. A bounded experiment treating the
+kernel's `dat_<address>` locals as address seeds did not improve the remaining
+`libkernl_21` anchor failure, so it was not added to the tools. No address was
+guessed and no unmatched candidate was retained. No further names were recovered.
+
+The concluding pass and bounded probe are preserved under
+`build/agents/copilot_source_merge_20261204_goal/newways2/`, including
+`scan-summary.json` and the post-scan source/image audit. Future work can
+target the remaining declaration/ABI conflicts or independently prove how to
+split a compiler section spanning multiple retail ranges; neither is bypassed.
 
 ## Previous goal: original safe-merge pass exhausted
 

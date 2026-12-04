@@ -196,6 +196,51 @@ def function_relative(blob, kind):
             struct.pack_into("<I", blob, data_off + r_offset, addend - value)
 
 
+def symbol_relative(blob, kind):
+    """Rewrite the block's R_MIPS_32 relocations against the block's own section
+    symbol as relocations against the data symbol at the addressed offset.
+
+    GNU as resolves a pointer to a local (static) object, e.g. a table of
+    pointers to static strings, to `.rodata` + offset; splat's target writes
+    `.word D_<address>`, a relocation against the label with the offset in the
+    label in place. Both link to the same bytes, but objdiff pairs relocations by
+    symbol and scores the words as different. The base takes the target's form:
+    the relocation names the symbol that holds the offset (one that starts
+    there if any), and the word keeps the offset into that symbol."""
+    secs = sections(blob)
+    data = next((s for s in secs if s[2] == kind), None)
+    if data is None:
+        return
+    data_off, = struct.unpack_from("<I", blob, data[1] + 0x10)
+    syms = symbols(blob, secs)
+    own = {k for k, s in enumerate(syms) if s[4] == 3 and s[5] == data[0]}  # STT_SECTION
+    objects = [(value, sz, k) for k, (_, name, value, sz, typ, shndx) in enumerate(syms)
+               if shndx == data[0] and typ in (0, 1) and name]  # STT_NOTYPE / STT_OBJECT
+    for rel in secs:
+        if rel[3] != SHT_REL:
+            continue
+        info, = struct.unpack_from("<I", blob, rel[1] + 0x1C)
+        if info != data[0]:
+            continue
+        off, = struct.unpack_from("<I", blob, rel[1] + 0x10)
+        for j in range(rel[5] // 8):
+            e = off + 8 * j
+            r_offset, r_info = struct.unpack_from("<II", blob, e)
+            if r_info & 0xFF != R_MIPS_32 or r_info >> 8 not in own:
+                continue
+            addend, = struct.unpack_from("<I", blob, data_off + r_offset)
+            starts = sorted(k for value, _, k in objects if value == addend)
+            inside = sorted((value, k) for value, sz, k in objects if value < addend < value + sz)
+            if starts:
+                value, k = addend, starts[0]
+            elif len(inside) == 1:
+                value, k = inside[0]
+            else:
+                continue
+            struct.pack_into("<I", blob, e + 4, (k << 8) | R_MIPS_32)
+            struct.pack_into("<I", blob, data_off + r_offset, addend - value)
+
+
 def link_block(ld, base, obj, kind, start, pad):
     """`ld -r` OBJ into BASE with all data sections merged into one KIND section laid out from
     START (mod 16), followed by PAD zero bytes."""
@@ -251,6 +296,7 @@ def main():
         name_block(objcopy, base, kind, target_labels(target))
     out = bytearray(open(base, "rb").read())
     function_relative(out, kind)
+    symbol_relative(out, kind)
     secs = sections(out)
     for i, h, name, typ, flags, size, align in secs:
         if name == kind:

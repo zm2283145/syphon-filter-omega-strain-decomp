@@ -17,7 +17,9 @@ The progress report shows **14,348 / 14,348 functions and 3,660,472 /
 `CalcCostFunc`, `NellyLog2`, `NellyInvLog2`) are compiler output kept as
 assembly by the owner's decision and are excluded from that set; they are still
 assembled and linked, and the rebuilt executable matches retail. See
-[docs/remaining_assembly.md](docs/remaining_assembly.md).
+[docs/remaining_assembly.md](docs/remaining_assembly.md). Data: 339,640 /
+339,664 bytes; the remaining 24 bytes (alignment-like zero padding at
+0x10CD28) are explained in [docs/data_split.md](docs/data_split.md).
 To continue the work, start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ByteMatch report categories cover the main executable, plus separate

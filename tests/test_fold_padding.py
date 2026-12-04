@@ -51,6 +51,21 @@ class FoldTests(unittest.TestCase):
         self.assertEqual(segs[1][3], ["# note"])  # comments stay in front of the next subsegment
         self.assertEqual(changes, [(0x14, None), (0x28, 0x30)])
 
+    def test_padding_only_rodata_subsegment_is_dropped(self):
+        segs, changes = self.fold([seg(0x00, "c", "main/func_00100000"), seg(0x14, "rodata"),
+                                   seg(0x20, "c", "main/func_00100020")])
+        self.assertEqual([s[:2] for s in segs], [[0x00, "c"], [0x20, "c"]])
+        self.assertEqual(changes, [(0x14, None)])
+
+    def test_rodata_with_content_or_wrong_alignment_is_kept(self):
+        rom = rom_with({0x00: ADDIU, 0x0C: JR_RA, 0x14: JR_RA, 0x20: ADDIU})
+        segs, changes = self.fold([seg(0x00, "c", "a"), seg(0x14, "rodata"), seg(0x20, "c", "b")], rom=rom)
+        self.assertEqual(changes, [])
+        # zeros 0x14..0x30: aligning 0x14 up to 16 gives 0x20, not 0x30
+        rom = rom_with({0x00: ADDIU, 0x0C: JR_RA, 0x30: ADDIU})
+        segs, changes = self.fold([seg(0x00, "c", "a"), seg(0x14, "rodata"), seg(0x30, "c", "b")], rom=rom)
+        self.assertEqual(changes, [])
+
     def test_idempotent(self):
         segs, _ = self.fold([seg(0x00, "c", "main/func_00100000"), seg(0x14, "asm")])
         again, changes = self.fold(segs)

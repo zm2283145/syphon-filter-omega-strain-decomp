@@ -2927,6 +2927,7 @@ D_00481030 = 0x00481030;
 D_00482110 = 0x00482110;
 D_00482BC0 = 0x00482BC0;
 D_00485E50 = 0x00485E50;
+D_0048943C = 0x0048943C;
 D_00497F50 = 0x00497F50;
 D_004BEDF8 = 0x004BEDF8;
 D_004BEE10 = 0x004BEE10;
@@ -13401,3 +13402,4 @@ func_001479F0 = 0x001479F0; // type:func size:0x8
 // Two independent SDK callback bodies confirmed by both prototype symbol tables.
 func_001184C0 = 0x001184C0; // type:func size:0xD0
 func_00118590 = 0x00118590; // type:func size:0xCC
+D_00542940 = 0x00542940;

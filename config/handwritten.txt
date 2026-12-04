@@ -5,6 +5,8 @@
 # hand-written: kernel syscall stubs, privileged code (eret, cache, mtc0, ei/di),
 # instructions no compiler here emits (addi/sub, plzcw, pabsw-style register
 # saves of caller-saved temporaries), or routines established as hand-written.
+# A rodata piece between code may be listed when it is part of a hand-written object
+# (its source is src/asm/<VRAM>.s from splat's asm/data/<unit>.rodata.s).
 0x000000  # crt0: _start (padduw register clears, syscalls, ei)
 0x000220  # 8-byte syscall stub
 0x0023B0  # setjmp/longjmp-style context save/restore (paddub $v0,$sp, sub $sp)
@@ -14,6 +16,7 @@
 0x00D9B0  # _sceSDC: cache instructions, mtc0
 0x00DAF0  # _sceIDC: cache instructions, mtc0
 0x00FB10  # sceSifWriteBackDCache: cache instructions
+0x00FBBC  # rodata piece: a stray `jr $ra` word after sceSifWriteBackDCache, the tail of that hand-written object
 0x0159E0  # kernel patch syscall stub
 0x015A28  # kernel patch syscall stubs
 0x015B10  # TLB syscall stubs

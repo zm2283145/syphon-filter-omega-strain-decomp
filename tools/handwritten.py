@@ -2,7 +2,8 @@
 """Keep hand-written assembly units as source.
 
 config/handwritten.txt lists asm subsegments (splat.yaml ROM starts) whose
-functions are all hand-written. For each, this writes src/asm/<VRAM>.s from
+functions are all hand-written, and rodata pieces between code that belong to a
+hand-written object (splat's asm/data/<unit>.rodata.s). For each, this writes src/asm/<VRAM>.s from
 splat's disassembly asm/<unit>.s: the same instructions without the
 `nonmatching` markers and the offset/address/bytes comments. configure.py
 assembles it as the unit's base object (the one that is linked) and keeps
@@ -38,7 +39,9 @@ def source_path(start):
 
 
 def asm_path(start, name=None):
-    return Path("asm") / ((name or f"{start:X}") + ".s")
+    path = Path("asm") / ((name or f"{start:X}") + ".s")
+    rodata = Path("asm") / "data" / ((name or f"{start:X}") + ".rodata.s")
+    return rodata if not (ROOT / path).exists() and (ROOT / rodata).exists() else path
 
 
 def convert(text):

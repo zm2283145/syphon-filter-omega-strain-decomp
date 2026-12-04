@@ -125,6 +125,55 @@ relocations all match to `matched_data`. Asm data units have no base object,
 so they only count toward the total. Before this change no C unit had data,
 so matched data was 0 of 339,552 bytes.
 
+## The last unmatched data (2026-12-03)
+
+The report stood at 338,944 / 339,672 data bytes although the executable
+matched retail. Every difference was in how the objdiff base or target
+described the bytes, not in the bytes themselves:
+
+* **Raw function address in a virtual table** (`SFOGame/Source/flashlight`,
+  `main/envSettings/envSettings_1784F0`): the C tables held `(void*)0x1479E0`
+  and `(void*)0x1479F0` - the right word, but no relocation, while the target
+  relocates against `func_001479E0` / `func_001479F0`. The tables now name the
+  functions (defined in `SFOGame/Source/weapon_21.c`).
+* **Pointer to a symbol splat did not know** (`lib/libc/libc_3`,
+  `Libs/989snd/ee/989snd_4`): the target had `.word 0x0048943C` /
+  `.word 0x00542940` without a relocation. Both addresses are now in
+  `config/symbol_addrs.txt`. 0x48943C is newlib's `environ`, which points at
+  the empty initial environment at 0x489438: `src/data/d_00489434.c` now
+  defines the two as separate objects (it had one two-word array) and the
+  `D_0048943C` assignment in `config/extra.ld` is gone. 0x542940 is `.bss`
+  and stays defined in `config/extra.ld`.
+* **Pointers to local data** (`lib/medius/medius_30AB20`): GNU as relocates a
+  table of pointers to static strings against `.rodata` + offset; the target
+  relocates against the string labels. `tools/data_obj.py`
+  (`symbol_relative`) rewrites such relocations of the objdiff base against
+  the data symbol that holds the offset, as `function_relative` already did
+  for jump tables. The link object is unchanged.
+* **Block type** (`lib/medius/medius_18`, `_82`, `_92`): the splat subsegment
+  type did not match the section the unit's compiler emits, so the base and
+  target sections had different names. They are now `.data` (a `-G0`
+  initialised static), `.rodata` (a `-G0` string literal) and `.sdata` (a
+  `-G8` float literal, inside the gp window).
+* **Padding** (`rodata/3F45B8`, 8 zero bytes between two C units): link
+  alignment of the next object reproduces it, so `tools/fold_padding.py` now
+  drops padding-only `rodata` subsegments between code like asm ones; the
+  8 bytes belong to the range of the unit in front and are no longer data.
+* **Hand-written word** (`rodata/10FBBC`): a stray `jr $ra` word right after
+  `sceSifWriteBackDCache` (hand-written cache code, `0x00FB10`) and before the
+  next object. It is the tail of that hand-written object, so it is listed in
+  `config/handwritten.txt` and kept as source in `src/asm/10FBBC.s`
+  (configure.py and tools/handwritten.py accept such rodata pieces).
+
+What remains is **`rodata/10CD28`: 24 zero bytes** between `sceIpuInit` (end
+of `lib/libmpeg/libmpeg_20`, 0x10CD28) and the hand-written kernel syscall
+stubs at 0x10CD40. Aligning 0x10CD28 to the 16 bytes the build gives the next
+object yields 0x10CD30, not 0x10CD40, so this is not plain link alignment;
+the next object may have been 64-byte aligned (0x10CD40 is), but nothing in
+the repository shows which object, if any, held these bytes. They stay an
+asm data unit rather than a made-up definition. The report therefore shows
+339,640 / 339,664 data bytes.
+
 ## Checking a candidate
 
 `tools/check_match.py` now places and compares the data of the file:

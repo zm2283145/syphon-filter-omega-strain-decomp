@@ -108,6 +108,8 @@ extern "C" void cLightSrc_Deactivate();
 extern "C" void cLightSrc_SetPosition();
 extern "C" void cLightSrc_Activate();
 extern "C" void func_001479A0();
+extern "C" void func_001479E0();
+extern "C" void func_001479F0();
 extern "C" void Light_GetCoronaSize();
 extern "C" void Light_GetCoronaFlag();
 extern "C" void PointLightComp_Start();
@@ -148,7 +150,7 @@ extern "C" S_8580* cAmbientLight_dtor(S_8580* self, short flag)
     return s;
 }
 #pragma opt_common_subs reset
-void * const D_004D9F10[16] = { (void*)0x0, (void*)0x0, (void*)cAmbientLight_dtor, (void*)PointLightComp_Start, (void*)0x1479E0, (void*)func_00147A00, (void*)func_00147A10, (void*)func_001479A0, (void*)Light_GetCoronaSize, (void*)Light_GetCoronaFlag, (void*)cLightSrc_SetPosition, (void*)cLightSrc_Activate, (void*)cLightSrc_Deactivate, (void*)0x1479F0, (void*)0x0, (void*)0x0 };
+void * const D_004D9F10[16] = { (void*)0x0, (void*)0x0, (void*)cAmbientLight_dtor, (void*)PointLightComp_Start, (void*)func_001479E0, (void*)func_00147A00, (void*)func_00147A10, (void*)func_001479A0, (void*)Light_GetCoronaSize, (void*)Light_GetCoronaFlag, (void*)cLightSrc_SetPosition, (void*)cLightSrc_Activate, (void*)cLightSrc_Deactivate, (void*)func_001479F0, (void*)0x0, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00178580(void) {}
 #pragma pop /* merge_units */

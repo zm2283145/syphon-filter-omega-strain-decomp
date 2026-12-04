@@ -26,6 +26,10 @@ exactly what the linker will produce:
   start of the next subsegment if that is code (asm, hasm, c);
 - aligning the run's start up to the alignment of its end gives its end.
 
+A `rodata` subsegment between two code subsegments that holds nothing but
+such zero words (splat could not open an asm subsegment on them) is dropped
+under the same rules; one holding anything else is kept.
+
 The rewrite is idempotent; tools/integrate_pending.py applies it after every
 integration, so new C units never leave a padding subsegment behind.
 --check only reports how many subsegments would change (exit 1 if any).
@@ -55,7 +59,7 @@ def fold(segs, end, rom, rom_base=0):
         nxt = segs[i + 1] if i + 1 < len(segs) else None
         stop = nxt[0] if nxt else end
         prev = out[-1] if out else None
-        if typ != "asm" or prev is None or prev[1] not in CODE:
+        if typ not in ("asm", "rodata") or prev is None or prev[1] not in CODE:
             out.append(seg); continue
         x = start
         while x < stop:
@@ -63,7 +67,7 @@ def fold(segs, end, rom, rom_base=0):
             if len(word) < 4 or any(word):
                 break
             x += 4
-        if x == start:
+        if x == start or (typ == "rodata" and x != stop):
             out.append(seg); continue
         if x == stop and (nxt is None or nxt[1] not in CODE):
             out.append(seg); continue

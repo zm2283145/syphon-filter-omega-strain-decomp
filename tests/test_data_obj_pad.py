@@ -83,5 +83,32 @@ class DataObjectPadTests(DataObjectTests):
         self.assertEqual(struct.unpack_from("<4I", blob, off), (8, 16, 8, 16))
 
 
+    # a table of pointers to two static strings: GNU as relocates them against .rodata + offset
+    PTR_SRC = """
+        .section .rodata
+        .balign 4
+    tbl:
+        .word s1, s2
+    s1:
+        .asciz "abc"
+    s2:
+        .asciz "xyz"
+    """
+
+    def test_pointers_to_local_data_become_symbol_relative(self):
+        obj = self.assemble(self.PTR_SRC)
+        base, link = self.dir / "b.o", self.dir / "l.o"
+        subprocess.check_call([sys.executable, str(configure.ROOT / "tools" / "data_obj.py"),
+                               tool("ld"), tool("objcopy"), str(obj), str(base), str(link), "0x100040"])
+        blob = base.read_bytes()
+        secs = data_obj.sections(blob)
+        rodata = next(s for s in secs if s[2] == ".rodata")
+        off, = struct.unpack_from("<I", blob, rodata[1] + 0x10)
+        syms = data_obj.symbols(blob, secs)
+        rel = relocs(blob, ".rodata")
+        self.assertEqual([(r[0], syms[r[2]][1]) for r in rel], [(0, "s1"), (4, "s2")])
+        self.assertEqual(struct.unpack_from("<2I", blob, off), (0, 0))
+
+
 if __name__ == "__main__":
     unittest.main()

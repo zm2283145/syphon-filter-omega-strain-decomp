@@ -501,9 +501,10 @@ def main():
             asm_objs.append((src, obj, next(a for a in (16, 8, 4) if (start + 0x100000) % a == 0)))
             link = obj
             hsrc = Path("src") / "asm" / f"{start + 0x100000:06X}.s"
-            if typ == "asm" and start in handwritten and (ROOT / hsrc).exists():
+            if typ in ("asm", "rodata") and start in handwritten and (ROOT / hsrc).exists():
                 # hand-written assembly kept as source (tools/handwritten.py):
                 # the source copy is linked, splat's disassembly is the target
+                # (a rodata piece: a data word of a hand-written object)
                 base = Path("build") / hsrc.with_suffix(".o")
                 asm_objs.append((hsrc, base, next(a for a in (16, 8, 4) if (start + 0x100000) % a == 0)))
                 link = base

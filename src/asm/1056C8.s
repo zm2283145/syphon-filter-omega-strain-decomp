@@ -977,7 +977,7 @@ endlabel _copyAddRefImage
     nop
 
 
-dlabel func_00106418
+dlabel _copyRefImage
     .word 0x240C0018
     .word 0x3C0A0010
     .word 0x254A6460
@@ -1005,4 +1005,4 @@ dlabel D_00106460
     .word 0x00FF00FF /* invalid instruction */
     .word 0x03E00008
     .word 0x00000000
-enddlabel func_00106418
+enddlabel _copyRefImage

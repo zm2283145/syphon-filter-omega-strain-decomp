@@ -295,8 +295,7 @@ void _getRef0(Mpeg5088 *mp, int *img, int lineOff, int predIdx, int yoff, int h,
 
 /* merge_units: begin func_001054A8 */
 /* libmpeg _doMC (SDK 2.2 mpc.c) on the context-pointer libmpeg: runs the per-reference luma/chroma
-   copy routines, then copies the intra block / prediction / prediction+residual to the destination
-   (func_00106418 = _copyRefImage, _copyAddRefImage = _copyAddRefImage, _Error = _Error). */
+   copy routines, then copies the intra block / prediction / prediction+residual to the destination. */
 
 
 typedef struct {
@@ -324,7 +323,7 @@ typedef struct {
 } Mpeg54A8;
 
 extern void _Error(Mpeg54A8 *mp, char *str);
-extern void func_00106418(int dst, int src);
+extern void _copyRefImage(int dst, int src);
 extern void _copyAddRefImage(int dst, int src, int res);
 
 void _doMC(Mpeg54A8 *mp, int idx)
@@ -341,9 +340,9 @@ void _doMC(Mpeg54A8 *mp, int idx)
         _Error(mp, "intra && skip MB");
     }
     if (mp->rec[idx].intra != 0) {
-        func_00106418(mp->rec[idx].dst, mp->rec[idx].ipuBuf);
+        _copyRefImage(mp->rec[idx].dst, mp->rec[idx].ipuBuf);
     } else if (mp->rec[idx].skip != 0) {
-        func_00106418(mp->rec[idx].dst, mp->refBlockp);
+        _copyRefImage(mp->rec[idx].dst, mp->refBlockp);
     } else {
         _copyAddRefImage(mp->rec[idx].dst, mp->refBlockp, mp->rec[idx].ipuBuf);
     }

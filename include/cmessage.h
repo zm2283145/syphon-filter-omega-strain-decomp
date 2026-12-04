@@ -60,7 +60,7 @@ extern "C" {
 #endif
 void cMessage_ctor_cMessageNameR(void* msg, void* type);              /* 0x003C9E30 */
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);  /* 0x003C9420 */
-void cMessage_dtor(void* msg, int flags);                 /* 0x003C9D60, flags really short */
+void* cMessage_dtor(void* msg, short flags);                 /* 0x003C9D60, flags really short */
 #ifdef __cplusplus
 }
 #endif

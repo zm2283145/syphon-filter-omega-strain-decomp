@@ -36,7 +36,7 @@ extern "C" void cAIMessage_Clone();
 void * const D_004D9340[8] = { (void*)0x0, (void*)0x0, (void*)cAIMessage_dtor, (void*)cAIMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 extern void cMessage_ctor_cMessageNameR(AiMsg_f3* m, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int(AiMsg_f3* m, void* target, int immediate);
-extern void cMessage_dtor(AiMsg_f3* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 extern void cNPC_DoAction(AiChar_f3* c, int a, int b, float f);
 void cNPC_SetMoveMode(AiChar_f3* c, unsigned char state, int prio);
 }

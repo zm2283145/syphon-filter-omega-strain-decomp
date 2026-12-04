@@ -12,7 +12,7 @@
 #pragma mpwc_relax on
 int cMessage_ctor_cMessageNameR(char **, char *);                       
 int nGobjManager_LookupGOBJ_cObjectIdR(int *);                       
-int cMessage_dtor(char **, int);                           
+void* cMessage_dtor(void*, short);                           
 int nHudTargets_RemoveHudObjective(int, int);                            
 extern char D_004DE650;
 extern char D_0052ACF8;

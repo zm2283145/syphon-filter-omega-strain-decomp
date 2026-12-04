@@ -11,7 +11,7 @@
 #define NULL 0
 #pragma mpwc_relax on
 /*fc*/
-int String_Dtor();                         
+void* String_Dtor(void* self, short deleteFlag);                         
 int cInterfaceManager_RemoveInterface();                          
 int GuiDecorator_dtor();                         
 int std_vector_deleter_GuiAnimationTrack_dtor();                         

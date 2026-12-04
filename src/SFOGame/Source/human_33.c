@@ -172,7 +172,7 @@ void* cArray_cSkeletonCenterOfMassContributionPtr_dtor(void* self, short deleteF
 
 
 #if 0 /* merge_units */
-extern void cArray_cSkeletonBBoxContributionPtr_dtor(void* p, int f);
+extern void* cArray_cSkeletonBBoxContributionPtr_dtor(void* p, short f);
 #endif /* merge_units */
 void* cArray_cSkeletonBBoxContributionPtr_dtor(void* self, short deleteFlag); /* merge_units */
 #define cArray_cSkeletonBBoxContributionPtr_dtor(a0, a1) ((void)cArray_cSkeletonBBoxContributionPtr_dtor((a0), (short)(a1))) /* merge_units */
@@ -456,7 +456,7 @@ extern "C" {
 V_001AFD50* cVector_ctor_cVectorR(V_001AFD50* d, const V_001AFD50* s);
 V_001AFD50* cVector_SetW(V_001AFD50* v, float w);
 #if 0 /* merge_units */
-void cSkeletonBBoxContribution_dtor(Sphere* s, int flags);
+void* cSkeletonBBoxContribution_dtor(void* s, short flags);
 #endif /* merge_units */
 void* cSkeletonBBoxContribution_dtor(void* self, short deleteFlag); /* merge_units */
 #define cSkeletonBBoxContribution_dtor(a0, a1) ((void)cSkeletonBBoxContribution_dtor((void *)(a0), (short)(a1))) /* merge_units */

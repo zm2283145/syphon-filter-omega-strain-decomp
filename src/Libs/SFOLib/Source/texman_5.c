@@ -34,7 +34,7 @@ void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_10(voi
 #pragma cplusplus on
 #include "alloc_guard.h"
 extern "C" void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
-extern "C" void cTexture_dtor(void* p, int flags);
+extern "C" void* cTexture_dtor(void* p, short flags);
 extern "C" void opDelete_cTextureP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line)
 {
     AllocGuard guard;

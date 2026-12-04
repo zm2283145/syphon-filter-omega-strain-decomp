@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/globalization: 12 files, 003FD2C0-003FDCA0
+ * Libs/SFOLib/Source/globalization: 16 files, 003FD2C0-003FDEB0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -22,6 +22,7 @@ int nGlobalization_GetString_charP(); /* merge_units */
 
 
 
+
 void func_003FD2C0(void) {
     nGlobalization_GetString_charP();
 }
@@ -40,11 +41,8 @@ extern int func_003FD740(SD2D0* s);
 int func_003FD740(); /* merge_units */
 
 
-#if 0 /* merge_units */
-extern void String_Dtor(SD2D0* s, int del);
-#endif /* merge_units */
-void String_Dtor(void*, int); /* merge_units */
-#define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
+
+extern void* String_Dtor(void* s, short del);
 
 
 #if 0 /* merge_units */
@@ -54,11 +52,13 @@ void* std_basic_string_char_char_traits_char_c_str(void*); /* merge_units */
 #define std_basic_string_char_char_traits_char_c_str(a0) ((const char *)std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void Libc_Strcpy(char* d, const char* s);
 #endif /* merge_units */
 int Libc_Strcpy(char*, int); /* merge_units */
 #define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (int)(a1))) /* merge_units */
+
 
 int func_003FD2D0(char* buf)
 {
@@ -76,7 +76,6 @@ int func_003FD2D0(char* buf)
     String_Dtor(&s, 0);
     return 1;
 }
-#undef String_Dtor /* merge_units */
 #undef std_basic_string_char_char_traits_char_c_str /* merge_units */
 #undef Libc_Strcpy /* merge_units */
 static inline void merge_flush_func_003FD2D0(void) {} /* merge_units */
@@ -144,10 +143,12 @@ extern int D_0055CA90;
 
 
 
+
 #if 0 /* merge_units */
 extern unsigned int strlen(const char*);
 #endif /* merge_units */
 #define strlen(a0) ((unsigned int)strlen((a0))) /* merge_units */
+
 
 
 
@@ -238,6 +239,7 @@ extern CharMap D_0055CA90;
 #define D_0055CA90 (*(CharMap*)&D_0055CA90) /* merge_units */
 
 
+
 extern void std_basic_string_char_char_traits_char_reserve(String* s, int n);
 #if 0 /* merge_units */
 extern const unsigned char* std_basic_string_char_char_traits_char_c_str(String* s);
@@ -245,12 +247,9 @@ extern const unsigned char* std_basic_string_char_char_traits_char_c_str(String*
 #define std_basic_string_char_char_traits_char_c_str(a0) ((const unsigned char *)std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
 
 
+
 extern void std_basic_string_char_char_traits_char_opAddAssign(String* s, char c);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* d, String* s);
-#if 0 /* merge_units */
-extern void String_Dtor(String* s, int del);
-#endif /* merge_units */
-#define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 
 
 
@@ -363,7 +362,6 @@ int func_003FD740(String* str)
 }
 #undef D_0055CA90 /* merge_units */
 #undef std_basic_string_char_char_traits_char_c_str /* merge_units */
-#undef String_Dtor /* merge_units */
 static inline void merge_flush_func_003FD740(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FD740 */
@@ -377,6 +375,7 @@ extern char* strncpy(char* d, const char* s, unsigned int n);
 extern unsigned int strlen(const char* s);
 #endif /* merge_units */
 #define strlen(a0) ((unsigned int)strlen((a0))) /* merge_units */
+
 
 
 extern char Libc_Tolower(char c);
@@ -450,7 +449,7 @@ int nGlobalization_GetString_int(int id)
     return id >= 0 ? D_0055CA78[id] : 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003FDB80(void) {}
+static inline void merge_flush_func_003FDB80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FDB80 */
 
@@ -469,6 +468,7 @@ extern int g_ProfileLockDepth;
 extern int D_0055CA50;
 #endif /* merge_units */
 #define D_0055CA50 (*(int*)&D_0055CA50) /* merge_units */
+
 
 
 
@@ -501,8 +501,8 @@ void nGlobalization_UnloadLevelStrings(void) {
     D_0055D460 = D_0055D468;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003FDBB0(void) {}
 #undef D_0055CA50 /* merge_units */
+static inline void merge_flush_func_003FDBB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FDBB0 */
 
@@ -515,24 +515,39 @@ char * cMemMan_Allocate(int, int, char *, int);
 #if 0 /* merge_units */
 int cMemMan_Deallocate(int, char * , char *, int);
 #endif /* merge_units */
+
                 
 int Libc_Strcpy(char *, int);                            
 int Libc_Strcat(char *, char *);                          
 int cArrayCapacity_Int(int *);                           
-int std_vector_1_reserve(char * , int);                       
-int std_vector_1_ctor(char * );                            
+#if 0 /* merge_units */
+int std_vector_1_reserve(char * , int);
+#endif /* merge_units */
+int std_vector_1_reserve(); /* merge_units */
+                       
+#if 0 /* merge_units */
+int std_vector_1_ctor(char * );
+#endif /* merge_units */
+Rel * std_vector_1_ctor(); /* merge_units */
+                            
 #if 0 /* merge_units */
 int std_vector_deleter_1_dtor(char * , int);
 #endif /* merge_units */
 #define std_vector_deleter_1_dtor(a0, a1) (std_vector_deleter_1_dtor((int)(a0), (a1))) /* merge_units */
+
                          
-int sprintf(char *, char *, int);                           
+#if 0 /* merge_units */
+int sprintf(char *, char *, int);
+#endif /* merge_units */
+int sprintf(void*, const void*, ...); /* merge_units */
+                           
 extern char D_00493A40;
 extern char D_004BE440;
 #if 0 /* merge_units */
 extern char * D_0055CA50;
 #endif /* merge_units */
 #define D_0055CA50 (*(char **)&D_0055CA50) /* merge_units */
+
 
 extern unsigned char D_0055D470;
 
@@ -592,3 +607,192 @@ void nGlobalization_LoadLevelStrings(int arg0, char *arg1) {
 static inline void merge_flush_func_003FDCA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FDCA0 */
+
+/* merge_units: begin func_003FDEB0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * globalization.cc
+ */
+
+
+extern int std_vector_imp_1_reserve(int a0, int a1);
+
+/* Thunk to std_vector_imp_1_reserve. */
+int std_vector_1_reserve(int a0, int a1) {
+    return std_vector_imp_1_reserve(a0, a1);
+}
+
+/* Zero-initialise a three-word record. */
+Rel* std_vector_1_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+static inline void merge_flush_func_003FDEB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FDEB0 */
+
+/* merge_units: begin func_003FDEE0 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+int sprintf(void *, const void *, ...);
+
+#if 0 /* merge_units */
+extern void std_vector_deleter_1_dtor(void* self, short del);
+#endif /* merge_units */
+#define std_vector_deleter_1_dtor(a0, a1) ((void)std_vector_deleter_1_dtor((int)(a0), (int)(a1))) /* merge_units */
+
+extern void operator_delete(void* p);
+void* std_vector_imp_1_dtor(void* self, short del)
+{
+    if (self) {
+        std_vector_deleter_1_dtor(self, 0);
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_vector_deleter_1_dtor /* merge_units */
+static inline void merge_flush_func_003FDEE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FDEE0 */
+
+/* merge_units: begin func_003FDF40 */
+#pragma push /* merge_units */
+#pragma mpwc_relax on
+/*fc*/
+#if 0 /* merge_units */
+int Alloc_Lock();
+#endif /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((int)(a0))) /* merge_units */
+                                    
+#if 0 /* merge_units */
+int EnableIntc();
+#endif /* merge_units */
+#define EnableIntc(a0) (EnableIntc((int)(a0))) /* merge_units */
+                                  
+#if 0 /* merge_units */
+int LoadStrings();
+#endif /* merge_units */
+#define LoadStrings(a0, a1) (LoadStrings((void *)(a0), (void *)(a1))) /* merge_units */
+                       
+#if 0 /* merge_units */
+int cMemMan_Allocate();
+#endif /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) ((int)cMemMan_Allocate((int)(a0), (int)(a1), (void *)(a2), (int)(a3))) /* merge_units */
+                        
+signed char CharMap_Load();
+extern char D_0055CA40;
+extern int D_0055CA74;
+#if 0 /* merge_units */
+extern char D_0055CA90;
+#endif /* merge_units */
+#define D_0055CA90 (*(char*)&D_0055CA90) /* merge_units */
+
+#if 0 /* merge_units */
+extern signed char D_0055D450;
+#endif /* merge_units */
+#define D_0055D450 (*(signed char*)&D_0055D450) /* merge_units */
+
+extern int D_0055D458;
+
+void nGlobalization_LoadCommonStrings(int arg0) {
+    int sp130[68];
+    int sp30[64];
+    int temp_s1;
+
+    sprintf(sp130, "%s\\COMMON\\STRINGS%s.DAT", arg0, F_(&D_00493A40, (D_0055D470 * 4), int));
+    if (g_ProfileLockEnabled != 0) {
+        Alloc_Lock(9);
+    }
+    g_ProfileLockDepth += 1;
+    temp_s1 = cMemMan_Allocate(0, 0x1E000, &D_004BE440, 0x110);
+    if (g_ProfileLockEnabled != 0) {
+        EnableIntc(9);
+    }
+    D_0055D458 = temp_s1;
+    D_0055D460 = temp_s1;
+    D_0055D468 = temp_s1;
+    g_ProfileLockDepth -= 1;
+    LoadStrings(&D_0055CA40, sp130);
+    D_0055CA80 = D_0055CA74;
+    D_0055D468 = D_0055D460;
+    sprintf(sp30, "%s\\COMMON\\sfo_char.map", arg0);
+    D_0055D450 = CharMap_Load(&D_0055CA90, sp30);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+#undef LoadStrings /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
+#undef D_0055CA90 /* merge_units */
+#undef D_0055D450 /* merge_units */
+static inline void merge_flush_func_003FDF40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FDF40 */
+
+/* merge_units: begin func_003FE090 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * globalization.cc: current language selection.
+ */
+
+#include "globalization_types.h"
+
+/* Language names, indexed by language id. */
+extern char D_004BE3C0[];
+extern char D_004BE3C8[];
+extern char D_004BE3D0[];
+extern char D_004BE3D8[];
+extern char D_004BE3E0[];
+extern char D_004BE3E8[];
+extern char D_004BE3F0[];
+static void * const dat_00493A20[8] = { (void*)D_004BE3C0, (void*)D_004BE3C8, (void*)D_004BE3D0, (void*)D_004BE3D8, (void*)D_004BE3E0, (void*)D_004BE3E8, (void*)D_004BE3F0, (void*)0x0 };
+/* STRINGS<suffix>.DAT file suffixes, indexed by language id (index 0 is ""). */
+#if 0 /* merge_units */
+extern char* D_00493A40[LANGUAGE_COUNT + 1];
+#endif /* merge_units */
+#define D_00493A40 ((char **)&D_00493A40) /* merge_units */
+
+
+/* Current language id. */
+#if 0 /* merge_units */
+extern signed char D_0055D470;
+#endif /* merge_units */
+#define D_0055D470 (*(signed char*)&D_0055D470) /* merge_units */
+
+
+
+/* File suffix of the current language. */
+char* Loc_GetLanguageSuffix(void) {
+    return D_00493A40[(unsigned char)D_0055D470];
+}
+
+/* Name of language `id`. */
+char* nGlobalization_GetLanguageName_eLanguage(int id) {
+    return ((char**)dat_00493A20)[id & 255];
+}
+
+/* Name of the current language. */
+char* nGlobalization_GetLanguageName_void(void) {
+    return ((char**)dat_00493A20)[(unsigned char)D_0055D470];
+}
+
+/* Current language id. */
+int Loc_GetLanguage(void) {
+    return D_0055D470;
+}
+
+/* Select the current language. */
+void Loc_SetLanguage(int id) {
+    D_0055D470 = id;
+}
+#undef D_00493A40 /* merge_units */
+#undef D_0055D470 /* merge_units */
+static inline void merge_flush_func_003FE090(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FE090 */

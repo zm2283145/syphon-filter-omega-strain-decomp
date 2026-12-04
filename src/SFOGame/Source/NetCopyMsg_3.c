@@ -27,7 +27,7 @@ void cNetCopyMsg_ctor(Msg5B80* m, Src5B80* src);
 Obj5B80* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 void cNetNPC_ConvertToNpc(Ctl5B80* c, void* payload);
 void func_0042CE10(int* id);
-void cMessage_dtor(void* self, int flags);
+void* cMessage_dtor(void* self, short flags);
 }
 extern "C" int cNetCopyMsg_CopyMsgCallback(int a, int b, int c, Src5B80* src)
 {

@@ -12,7 +12,7 @@
 #pragma mpwc_relax on
 int cMessage_ctor_cMessageNameR(char **, char *);                       
 int QueueMessage_cMessageR_cSystemP_int(char **, int, int);                         
-int cMessage_dtor(char **, int);                           
+void* cMessage_dtor(void*, short);                           
 extern char D_004DCF10;
 extern char D_004E1AE0;
 extern signed char *D_005061D0;

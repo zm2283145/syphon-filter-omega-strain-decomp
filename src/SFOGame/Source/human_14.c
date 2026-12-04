@@ -23,7 +23,7 @@ static inline void merge_flush_func_00199490(void) {} /* merge_units */
 int cMessage_ctor_cMessageNameR(char **, char *);
 void cHuman_RequestEquipGoggles(int o, unsigned char on, int f);
 #if 0 /* merge_units */
-int cMessage_dtor(char **, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -91,9 +91,9 @@ void QueueMessage_cMessageR_cSystemP_int(F2Ev_199590* e, void* tgt, int n);
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
-void cFileMan_dtor(F2Str_199590* s, int f);
+void* cFileMan_dtor(void* s, short f);
 #if 0 /* merge_units */
-void cMessage_dtor(F2Ev_199590* e, int f);
+void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -324,7 +324,7 @@ void cMessage_ctor_cMessageNameR(void* m, void* t);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -335,9 +335,9 @@ void cArray_cTimedEvent_ctor_void(void* p);
 void cSkaAnimEndedMessage_ctor_void(Ev_L* e);
 void cSkaRequestStream_AddRequest(void* ctl, void* id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void func_001BE5A0(void* p, int f);
+void* func_001BE5A0(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 void* func_0018C6A0(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, Anm_L* m);
 unsigned char AnimPriority_Helper3(void* bits, int index);
@@ -623,7 +623,7 @@ void QueueMessage_cMessageR_cSystemP_int(Msg* m, void* to, int f);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

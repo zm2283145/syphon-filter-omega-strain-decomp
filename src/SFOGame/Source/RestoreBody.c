@@ -39,7 +39,7 @@ typedef struct { char q0[0x4]; int a4; int a8; } Arg0025DEF0;
 extern "C" {
 extern void cMessage_ctor_cMessageNameR(Evt0025DEF0* e, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0025DEF0* e, void* obj, int a, int b);
-extern void cMessage_dtor(Evt0025DEF0* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 extern char D_0055C7A0[];
 extern void std_tree_pair_int_value_compare_find_intR(Node0025DEF0** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);

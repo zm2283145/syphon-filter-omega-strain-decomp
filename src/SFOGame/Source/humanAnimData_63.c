@@ -13,7 +13,7 @@ typedef struct { int unused; } Handle;
 extern Name* cString16N_3_ctor_charP(Name* n, const char* s);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(Binding* b, Name* n, void* obj, int a);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(Handle* h, void* obj, Name* n, Binding* b);
-extern void cSkaAnim_dtor(Binding* b, int flags);
+extern void* cSkaAnim_dtor(void* b, short flags);
 /* Registers two named bindings on the object. */
 #pragma optimization_level 1
 void BuildAnimationBlend_Climbs(void* obj)

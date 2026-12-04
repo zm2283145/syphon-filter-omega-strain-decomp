@@ -49,7 +49,7 @@ int cNetObj_SendMessage_int_cMessageR_int_int(int, char**, int, int); /* merge_u
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) ((void)cNetObj_SendMessage_int_cMessageR_int_int((a0), (char * *)(a1), (a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(HudObjMsg_e1* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -103,7 +103,7 @@ extern void cMessage_ctor_cMessageNameR(HudObjMsg_274D40* m, void* type);
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(HudObjMsg_274D40* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -185,7 +185,7 @@ extern void cMessage_ctor_cMessageNameR(HudObjMsg_274EC0* m, void* type);
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(HudObjMsg_274EC0* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -255,7 +255,7 @@ int cMessage_ctor_cMessageNameR(char **, char *);
 int cHudTargetManager_Remove(int, char * , int);              
 int cNetObj_SendMessage_int_cMessageR_int_int(int, char **, int, int);                    
 #if 0 /* merge_units */
-int cMessage_dtor(char **, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
                            
@@ -313,7 +313,7 @@ extern void cMessage_ctor_cMessageNameR(HudObjMsg_2750E0* m, void* type);
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(HudObjMsg_2750E0* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

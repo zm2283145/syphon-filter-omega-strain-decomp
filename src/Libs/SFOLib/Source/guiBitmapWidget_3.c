@@ -11,7 +11,7 @@
 #define NULL 0
 #pragma mpwc_relax on
 int std_basic_string_char_char_traits_char_ctor_charP(char *, char *);                 
-int String_Dtor(char *, int);                            
+void* String_Dtor(void*, short);                            
 int std_basic_string_char_char_traits_char_assign_basicstringR(char * , char *);                       
 int cTexMan_RemoveTexture(int, int, int);                       
 const unsigned int D_004C0018[2] = { 0x0, 0x0 };
@@ -54,7 +54,7 @@ extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_43C89
 #define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) ((void)std_basic_string_char_char_traits_char_assign_basicstringR((char *)(a0), (char *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void String_Dtor(Str_43C890* s, int f);
+extern void* String_Dtor(void* s, short f);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) ((void)String_Dtor((char *)(a0), (a1))) /* merge_units */
 
@@ -152,7 +152,7 @@ extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* d
 
 
 #if 0 /* merge_units */
-extern void String_Dtor(String* s, int flags);
+extern void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) ((void)String_Dtor((char *)(a0), (a1))) /* merge_units */
 

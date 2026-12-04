@@ -129,7 +129,7 @@ extern float g_DefaultMotionTransition;
 void cMessage_ctor_cMessageNameR(void* m, void* t);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
@@ -170,9 +170,9 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_L* s);
 float func_0018A2C0(Sel_L* s);
 void cSkaRequestStream_AddRequest(void* ctl, void* id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void func_001BE5A0(void* p, int f);
+void* func_001BE5A0(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 X_L* cSkaAnimCheckpoints_ScheduleEvent(X_L* x, Range_L* r, int a, void* b);
 void* func_0018C6A0(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, Anm_L* m);
@@ -870,7 +870,7 @@ unsigned char Secondary_RequestOneShot(void*, void*, unsigned char, void*); /* m
 #define Secondary_RequestOneShot(a0, a1, a2, a3) (Secondary_RequestOneShot((void *)(a0), (void *)(a1), (a2), (void *)(a3))) /* merge_units */
 
 void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(SMsg_L* m, void* req, V4_L* pos);
-void cFileMan_dtor(void* p, int f);
+void* cFileMan_dtor(void* p, short f);
 void cGameSystem_PushWeaponCam(void* w, MA_L* a, int f);
 extern float D_0048A268; extern float D_0048A278;
 extern Cam_L* g_HotboxTracker;
@@ -1128,7 +1128,7 @@ extern "C" {
 extern char D_004EEED0[]; extern char D_004DA8D0[]; 
 extern char D_0049DFE0[];
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 

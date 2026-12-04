@@ -349,13 +349,13 @@ void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, void* name, i
 void cStopSoundMsg_ctor_cSndFxR_bool(SoundEventMsg* msg, void* action, int flags);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);
 #if 0 /* merge_units */
-void cFileMan_dtor(void* part, int flags);
+void* cFileMan_dtor(void* part, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 

@@ -38,9 +38,9 @@ void cMessage_ctor_cMessageNameR(void* msg, void* type); /* merge_units */
 extern Obj70200* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Msg70200*, void*, int, int);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg70200*, int);
+extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
-void cMessage_dtor(void* msg, int flags); /* merge_units */
+void* cMessage_dtor(void* msg, short flags); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 }

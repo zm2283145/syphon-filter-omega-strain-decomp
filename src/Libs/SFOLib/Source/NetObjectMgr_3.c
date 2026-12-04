@@ -45,7 +45,7 @@ void std_tree_pair_int_value_compare_insert_one_pairR_3(TransferReferenceInsertR
                    const TransferReferenceValue* value);
 void cMessage_ctor_cMessageNameR(TransferNotice* event, const void* descriptor);
 void QueueMessage_cMessageR_cSystemP_int(TransferNotice* event, cGOBJ* object, int flags);
-void cMessage_dtor(TransferNotice* event, int flags);
+void* cMessage_dtor(void* event, short flags);
 void std_tree_pair_int_value_compare_find_uintR_2(TransferReferenceIterator* result, RbTree* tree, const GobjId* id);
 TransferReferenceIterator std_map_int_tNetActivateTerrainObjectPtr_end(RbTree* tree);
 void cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor(TransferReferenceIterator* result, const TransferReferenceIterator& source);

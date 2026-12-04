@@ -40,7 +40,7 @@ extern char D_004DCD70[];
 extern void cMessage_ctor_cMessageNameR(AIMsg* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(AIMsg* msg, void* target, int flags);
 #if 0 /* merge_units */
-extern void cMessage_dtor(AIMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

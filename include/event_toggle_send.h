@@ -26,7 +26,7 @@ typedef struct ToggleSender {
 
 extern unsigned char g_IsMultiplayer;
 void cMessage_ctor_cMessageNameR(ToggleEventMsg* msg, void* type);
-void cMessage_dtor(ToggleEventMsg* msg, int flags);
+void* cMessage_dtor(void* self, short deleteFlag);
 
 #define DEFINE_EVENT_TOGGLE_SEND(name, typeSym, vtableSym, postFn, newState)  \
     extern char typeSym[];                                                    \

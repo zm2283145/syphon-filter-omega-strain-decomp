@@ -13,7 +13,7 @@
 
 #pragma cplusplus on
 extern "C" {
-void cFileMan_dtor(void* member, int flags);
+void* cFileMan_dtor(void* member, short flags);
 void operator_delete(void* p);
 }
 struct P1C9F10 { char pad[0x20]; char payload[0x48]; char memberA[0x9C]; char memberB[4]; };

@@ -314,7 +314,7 @@ void cAgentData_GetAchievements(void* ag, unsigned char k, Rel_0320* r);
 void cAgentData_GetRatings(void* ag, Rel_0320* r);
 void func_00296FA0(Rel_0320* r);
 #if 0 /* merge_units */
-void func_00299360(Rel_0320* r, int f);
+void* func_00299360(void* r, short f);
 #endif /* merge_units */
 void* func_00299360(void* self, short deleteFlag); /* merge_units */
 #define func_00299360(a0, a1) ((void)func_00299360((void *)(a0), (short)(a1))) /* merge_units */

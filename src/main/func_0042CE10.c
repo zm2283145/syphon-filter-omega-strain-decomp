@@ -4,7 +4,7 @@
 #pragma mpwc_relax on
 int cMessage_ctor_cMessageNameR(char **, char *);                       
 int cNetObj_SendMessage_int_cMessageR_int_int(int, char **, int, int);                    
-int cMessage_dtor(char **, int);                           
+void* cMessage_dtor(void*, short);                           
 int func_0042D300(int *);                             
 extern void cMessage_getSOBJClassId();
 extern void cNetTransferRecvMsg_dtor();

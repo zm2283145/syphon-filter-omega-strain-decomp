@@ -288,7 +288,7 @@ void* cGameSystem_GetAgentData(void* a, int b);
 
 void cAgentData_GetLockedParts_cArrayP(void* ag, Aw_0028ED60* a);
 void Monster_HideLockedPartsTex(void* p, Aw_0028ED60* a);
-void std_vector_charPtr_dtor_void_2(Aw_0028ED60* a, int flags);
+void* std_vector_charPtr_dtor_void_2(void* a, short flags);
 }
 static inline W_0028ED60* FindAs_0028ED60(Self_0028ED60* self, char* name, char* type)
 {

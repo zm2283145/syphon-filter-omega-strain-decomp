@@ -38,7 +38,7 @@ void* GuiManager_OpenGui(void* a, char* b, char* c);
 char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d);
 void std_basic_string_char_char_traits_char_ctor_charP(void* s, char* t);
 void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, const void* s);
-void String_Dtor(void* s, int f);
+void* String_Dtor(void* s, short f);
 char* std_basic_string_char_char_traits_char_c_str(void* s);
 void func_0033D0C0(void* self);
 }
@@ -210,11 +210,11 @@ extern char D_004E1220[];
 extern int D_00532FD8;
 extern void* D_00532FE0;
 #if 0 /* merge_units */
-void String_Dtor(void* p, int f);
+void* String_Dtor(void* p, short f);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
 
-void GuiWidget_dtor(void* p, int f);
+void* GuiWidget_dtor(void* p, short f);
 void operator_delete(void* p);
 }
 extern "C" O33D430* GuiLobbyScreen_dtor(O33D430* self, short del)
@@ -333,7 +333,7 @@ void std_basic_string_char_char_traits_char_assign_basicstringR(void* list, Stri
 #define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((a0), (const void *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void String_Dtor(String* s, int flags);
+void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 

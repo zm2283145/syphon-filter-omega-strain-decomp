@@ -85,12 +85,12 @@ void cNode_GetNodeMatrix(GsMtx* out, GsActor* a);
 GsObj* cHuman_ctor_cMatrix_int_charP_int_etc(void* p, GsMtx* m, int route, int a, int b, void* c, int d, void* e, GsKey* key, int rnd);
 void cNPCInfoObject_ctor(void* ctx);
 void cNPCInfoObject_Add(void* ctx, int* id, int slot);
-void cNPCInfoObject_dtor(void* ctx, int v);
+void* cNPCInfoObject_dtor(void* ctx, short v);
 int NetGetMyClientIndex(int* slot, int v);
 void cBaseObjList_Add(void* reg, GsObj* o);
 int cMessage_ctor_cMessageNameR(void* msg, void* name);
 int QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-int cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 void cEulerAngle_T_1_2_ctor_cMatrixR(GsV4* out, GsMtx* m);
 }
 
@@ -247,7 +247,7 @@ int QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 
 
 #if 0 /* merge_units */
-int cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
@@ -560,7 +560,7 @@ int QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-int cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
@@ -619,7 +619,7 @@ int cNPCInfoObject_IsActiveOnRemote(void*, int*);
 void cNPCInfoObject_SetActive(void*, int*);
 int cNPCInfoObject_GetOwner_cObjectIdR(void*, int*);
 #if 0 /* merge_units */
-void cNPCInfoObject_dtor(void*, int);
+void* cNPCInfoObject_dtor(void*, short);
 #endif /* merge_units */
 #define cNPCInfoObject_dtor(a0, a1) (cNPCInfoObject_dtor((a0), (a1))) /* merge_units */
 

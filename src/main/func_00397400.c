@@ -4,7 +4,7 @@
 #pragma mpwc_relax on
 /*fc*/
 int opDelete_cSkaPlaybackGroupP_int_bool_charP_etc();             
-int cMessage_dtor();                         
+void* cMessage_dtor(void* self, short deleteFlag);                         
 int func_00189FD0();                            
 int cArray_FixedSize_cSkaAnimEvent_7_dtor();                            
 int cLList_cSkaPlaybackGroupPtr_dtor();                            

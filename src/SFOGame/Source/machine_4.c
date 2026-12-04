@@ -164,7 +164,7 @@ void cPauseMusicMsg_ctor(Msg*, int);
 }
 extern "C" {
 void QueueMessage_cMessageR_cSystemP_int(Msg*, void*, int);
-void cMessage_dtor(Msg*, int);
+void* cMessage_dtor(void*, short);
 void cMessage_ctor_cMessageNameR(Msg*, void*);
 void App_BindIopRpc(cMachine*);
 void XLib_Init(XLibT*, int, int, int, int, int, int, int);
@@ -214,7 +214,7 @@ int cGameFrontEnd_PushMessageBox(FrontEnd*, int, const char*, const char*, VObj*
 void cGameFrontEnd_LobbyDestroy(FrontEnd*, int);
 void std_basic_string_char_char_traits_char_ctor_charP(cString*, const char*);
 const char* std_basic_string_char_char_traits_char_c_str(cString*);
-void String_Dtor(cString*, int);
+void* String_Dtor(void*, short);
 void* GetSceneManager(void);
 cScene* cSceneManager_GetSceneBelongingTo(void*, cSKM_GOBJ*);
 int nActivation_IsActivationLoaded(void*);

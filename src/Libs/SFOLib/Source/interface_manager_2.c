@@ -16,7 +16,7 @@ extern int sprintf(char* buf, const char* fmt, ...);
 extern void cFileMan_ctor_void(TextObj* obj);
 extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(TextObj* obj, char* text, int color, int flags);
 extern void cInterface_Refresh(void* target, TextObj* obj);
-extern void cFileMan_dtor(TextObj* obj, int flags);
+extern void* cFileMan_dtor(void* obj, short flags);
 
 /* Builds and attaches a text object for each of the 20 active labels. */
 void cInterfaceManager_Refresh(Label412* self)

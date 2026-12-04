@@ -298,7 +298,7 @@ int Libc_Strcpy(int, int);
 #endif /* merge_units */
 int Libc_Strcpy(...); /* merge_units */
 
-int cMessage_dtor(char **, int);
+void* cMessage_dtor(void*, short);
 int strlen(const char*);
 int cNetObj_GetPlayer(int);
 extern char D_004A6698[];
@@ -462,7 +462,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg* m, void* target, int immedi
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((char * *)(a0), (a1))) /* merge_units */
 
@@ -548,7 +548,7 @@ void QueueMessage_cMessageR_cSystemP_int_int(void*, void*, int, int); /* merge_u
 #define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt22E320* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((char * *)(a0), (a1))) /* merge_units */
 
@@ -674,7 +674,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0022E4F0* e, void* obj, i
 #define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt0022E4F0* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((char * *)(a0), (a1))) /* merge_units */
 
@@ -812,7 +812,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0022E710* e, void* obj, i
 #define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt0022E710* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((char * *)(a0), (a1))) /* merge_units */
 
@@ -1011,7 +1011,7 @@ static inline void merge_flush_func_0022EA20(void) {} /* merge_units */
 extern "C" {
 /*fc*/
                          
-int cGOBJ_dtor(...);                            
+void* cGOBJ_dtor(void* self, short deleteFlag);                            
 int operator_delete(...);
 extern "C" void cGOBJ_ReceiveDamage();
 extern "C" void cGOBJ_CriticalNextFrame();

@@ -31,7 +31,7 @@ typedef struct { char pad[0x18]; int value; } Node_418420;
 typedef struct { Node_418420* n; } MIt_418420;
 typedef struct { char pad[0x10]; int def; } O_418420;
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str_418420* s, char* c);
-extern void String_Dtor(Str_418420* s, int f);
+extern void* String_Dtor(void* s, short f);
 extern void std_basic_string_char_char_traits_char_begin(It_418420* out, Str_418420* s);
 extern void std_basic_string_char_char_traits_char_end(It_418420* out, Str_418420* s);
 extern int std_opNe_wrapiteratorR_wrapiteratorR(It_418420* a, It_418420* b);
@@ -124,7 +124,7 @@ extern void std_basic_string_char_char_traits_char_ctor_charP(Str_4185A0* s, cha
 #define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((Str_418420 *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void String_Dtor(Str_4185A0* s, int f);
+extern void* String_Dtor(void* s, short f);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((Str_418420 *)(a0), (a1))) /* merge_units */
 

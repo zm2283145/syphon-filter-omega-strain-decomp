@@ -104,7 +104,7 @@ extern int GuiLobbyScreen_GetLobbyString(S* self, int a, int b, int c, int d, in
 extern void cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S* d, int e);
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str* s, int c);
 extern int std_basic_string_char_char_traits_char_c_str(Str* s);
-extern void String_Dtor(Str* s, int flags);
+extern void* String_Dtor(void* s, short flags);
 extern int GuiLobbyScreen_PushLobbyScreen(S* self, int v);
 void GuiOnlineOptions_ExitScreen(S* self, int flag)
 {

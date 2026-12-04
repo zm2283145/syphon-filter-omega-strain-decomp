@@ -141,7 +141,7 @@ void cSystem_ActualScheduleDelete(void*,float);
 #endif /* merge_units */
 #define cSystem_ActualScheduleDelete(a0, a1) ((void)cSystem_ActualScheduleDelete((a0), (a1))) /* merge_units */
 
-void cGOBJ_dtor(Backpack*,int);void operator_delete(void*);
+void* cGOBJ_dtor(void*, short);void operator_delete(void*);
 Backpack*cBackpack_dtor(Backpack*self,int flags){
  if(self){self->vt=D_004DC350;if(self->actor){cHotboxMan_RemoveHotbox(g_HotboxTracker,self->actor);nGobjManager_RemoveGOBJ(self->actor);cSystem_ActualScheduleDelete(self->actor,0.1f);self->actor=0;}
  cGOBJ_dtor(self,0);if((short)flags>0)operator_delete(self);}
@@ -391,9 +391,9 @@ extern void cInventoryMsg_UnpackAndProcess(Visitor* v, void* target);
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Visitor* v, int flags);
+extern void* cMessage_dtor(void* v, short flags);
 #endif /* merge_units */
-void cMessage_dtor(void*, int); /* merge_units */
+void* cMessage_dtor(void*, short); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
@@ -520,7 +520,7 @@ extern void cCrateInteractMsg_UnpackAndProcess(Msg* msg, void* target);
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

@@ -29,7 +29,7 @@ extern "C" {
     AoStack*Gui_Canvas();
     void GuiCanvas_SetFocus(void*,void*);
     void std_vector_charPtr_ctor_void_2(AoVec*);
-    void std_vector_charPtr_dtor_void_2(AoVec*,int);
+    void* std_vector_charPtr_dtor_void_2(void*, short);
     char**std_vector_charPtr_opIndex_uint_2(AoVec*,int);
     void std_vector_pod_int_resize(AoVec*,int,int*);
     void cMemCard_GetFilenames(void*,AoVec*);

@@ -89,11 +89,11 @@ void cArray_cTimedEvent_ctor_void(void* p);
 void cAssocArray_cString16N_2_cSkaAnimationBlendPtr_Find(void* it, void* arr, cString16N* key);
 int** cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ConstIterator_opMul(void* it);
 void cMessage_ctor_cMessageNameR(cMsg* m, void* name);
-void cMessage_dtor(cMsg* m, int f);
+void* cMessage_dtor(void* m, short f);
 void cSkaRequestStream_AddRequest(void* s, int n, int mode, cCrossFade* cf, void* pg, const cMsg& m1, const cMsg& m2, cAnimCheckpoints* x, float f0, float f1);
-void func_001BE5A0(void* p, int f);
+void* func_001BE5A0(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void func_0018A210(void);
+void* func_0018A210(void* self, short deleteFlag);
 }
 
 static inline void Prio(char* p0, int k, int v)

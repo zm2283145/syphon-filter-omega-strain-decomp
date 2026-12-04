@@ -141,7 +141,7 @@ void std_swap_vectordeleterR_vectordeleterR_13(PtrVec* a, PtrVec* b); /* merge_u
 #define std_swap_vectordeleterR_vectordeleterR_13(a0, a1) (std_swap_vectordeleterR_vectordeleterR_13((PtrVec *)(a0), (PtrVec *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void std_vector_deleter_cCollisionEdge_dtor(V1EF6C0* a, int f);
+void* std_vector_deleter_cCollisionEdge_dtor(void* a, short f);
 #endif /* merge_units */
 struct ClearBufferVector; /* merge_units */
 ClearBufferVector* std_vector_deleter_cCollisionEdge_dtor(ClearBufferVector* self, short deleteFlag); /* merge_units */

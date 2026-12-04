@@ -1517,7 +1517,7 @@ extern int SFOLobby_GetErrorDetails(S44A420*, int);
 extern List44A420* SFOLobbyList_ctor(List44A420*);
 extern void SFOLobbyList_AllocList(List44A420*, int, int, int);
 #define SFOLobbyList_GetSlot(a0, a1) ((int *)SFOLobbyList_GetSlot((a0), (a1))) /* merge_units */
-extern void SFOLobbyList_dtor(List44A420*, int);
+extern void* SFOLobbyList_dtor(void*, short);
 extern int MediusGetAllClanMessages(void*, void*);
 extern int MediusDeleteClanMessage(void*, void*);
 extern int MediusSendClanMessage(void*, void*);

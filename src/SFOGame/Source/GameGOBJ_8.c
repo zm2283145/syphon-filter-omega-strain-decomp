@@ -62,7 +62,7 @@ extern char g_TriggerMsgKey[], D_004DAF10[];
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg211700*, void*, Pk211700*);
 void* nGobjManager_LookupGOBJ_cObjectIdR(int*);
 void QueueMessage_cMessageR_cSystemP_int_int(Msg211700*, void*, int, int);
-void cMessage_dtor(Msg211700*, int);
+void* cMessage_dtor(void*, short);
 }
 #pragma push
 #pragma opt_propagation off

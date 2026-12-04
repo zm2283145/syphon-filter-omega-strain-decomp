@@ -32,7 +32,7 @@ extern "C" {
 void* cFileMan_ctor_void(void* entry);
 void* cFileMan_ctor_charP_cFileIOP_bool(void* entry, const char* name, void* handle, int extra);
 void* cFileMan_ctor_charP_cHogFileR_bool(void* entry, const char* name, void* handle, int extra);
-void* cFileMan_dtor(void* entry, int flags); /* flags really short */
+void* cFileMan_dtor(void* entry, short flags); /* flags really short */
 #ifdef __cplusplus
 }
 #endif

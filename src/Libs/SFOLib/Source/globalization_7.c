@@ -59,7 +59,7 @@ extern char D_0055CA70[];
 void* cMemMan_Allocate(int, int, char*, int);
 void cFileIO_dtor(void*,int);
 void cFileMan_Close(void*);
-void cFileMan_dtor(void*,int);
+void* cFileMan_dtor(void*, short);
 void cFileMan_ctor_void(void*);
 void ScriptFileBuff_open(void*,char*,int);
 void* cFileMan_Read_void(void*);

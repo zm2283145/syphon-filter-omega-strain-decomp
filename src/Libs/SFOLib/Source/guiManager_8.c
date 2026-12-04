@@ -14,12 +14,12 @@ typedef struct { char data[0xA0]; } HogFile;     /* file object read from a HOG 
 
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(void* list, String* s);  /* list<String>::push_back */
-extern void String_Dtor(String* s, int flags);   /* String dtor */
+extern void* String_Dtor(void* s, short flags);   /* String dtor */
 extern int sprintf(char* buf, const char* fmt, ...);
 extern void cFileMan_ctor_void(HogFile* file);           /* ctor */
 extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(HogFile* file, char* name, int hog, int b);
 extern int GuiManager_ConstructWidgetFromFile(GuiScreenList* self, HogFile* file, int existing);
-extern void cFileMan_dtor(HogFile* file, int flags); /* dtor */
+extern void* cFileMan_dtor(void* file, short flags); /* dtor */
 
 /* Remember name as loaded, open "<name>.GUI" from the given HOG and load its widget tree. */
 int GuiManager_ConstructWidget_cHogFileR_charP_GuiWidgetP(GuiScreenList* self, int hog, const char* name, int existing)

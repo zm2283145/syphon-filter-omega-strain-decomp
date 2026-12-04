@@ -86,7 +86,7 @@ char* strncpy(char* d, const char* s, int n);
 char* nGlobalization_GetString_charP(char* key);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_00294C60* s, const char* c);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str12_00294C60* d, Str_00294C60* s);
-void String_Dtor(Str_00294C60* s, int flags);
+void* String_Dtor(void* s, short flags);
 int cString_Length(Str12_00294C60* s);
 char* std_basic_string_char_char_traits_char_c_str(Str12_00294C60* s);
 #if 0 /* merge_units */

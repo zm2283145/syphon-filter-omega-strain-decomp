@@ -19,9 +19,9 @@ void std_basic_string_char_char_traits_char_ctor_charP(void*, char*); /* merge_u
 #define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void String_Dtor(Str_50A0* s, int f);
+extern void* String_Dtor(void* s, short f);
 #endif /* merge_units */
-void String_Dtor(void* tmp, int flag); /* merge_units */
+void* String_Dtor(void* tmp, short flag); /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 
 extern void std_basic_string_char_char_traits_char_begin(It_50A0* out, Str_50A0* s);
@@ -106,7 +106,7 @@ extern void std_basic_string_char_char_traits_char_substr(void* tmp);
 void std_basic_string_char_char_traits_char_substr(); /* merge_units */
 
 extern void std_basic_string_char_char_traits_char_ctor_basicstringR(void* self, void* tmp);
-extern void String_Dtor(void* tmp, int flag);
+extern void* String_Dtor(void* tmp, short flag);
 
 
 /* Builds a temporary object, applies it to self, then destroys it; returns 0. */
@@ -153,7 +153,7 @@ void std_basic_string_char_char_traits_char_ctor_charP(Str_5310* s, char* c);
 #define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void String_Dtor(Str_5310* s, int f);
+void* String_Dtor(void* s, short f);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -292,7 +292,7 @@ void std_basic_string_char_char_traits_char_assign_basicstringR(void*, void*); /
 #define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((void *)(a0), (void *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void String_Dtor(StrP_5580* s, int f);
+extern void* String_Dtor(void* s, short f);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -305,7 +305,7 @@ void std_basic_string_char_char_traits_char_opAddAssign(void*, char); /* merge_u
 
 extern int std_basic_string_char_char_traits_char_compare_charP(StrP_5580* s, char* c);
 extern void cString_ctor_void(Str2_5580* s);
-extern void String_Dtor_138350(Str2_5580* s, int f);
+extern void* String_Dtor_138350(void* s, short f);
 #if 0 /* merge_units */
 extern Tok_5580* cSkaAnimationSet_cMyIStream_opShr(Tok_5580* self, Str2_5580* out);
 #endif /* merge_units */
@@ -547,7 +547,7 @@ extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_6150*
 
 
 #if 0 /* merge_units */
-extern void String_Dtor(Str_6150* s, int f);
+extern void* String_Dtor(void* s, short f);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 

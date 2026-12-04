@@ -12,7 +12,7 @@ extern void *Gui_Manager(void);
 extern O3534A0 *GuiManager_OpenGui(void *mgr, char *type, char *name);
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str3534A0 *s, char *c);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(void *dst, Str3534A0 *s);
-extern void String_Dtor(Str3534A0 *s, int flags);
+extern void* String_Dtor(void* s, short flags);
 O3534A0 *GuiAchievementScreen_Construct(unsigned char kind)
 {
     char *name;
@@ -144,7 +144,7 @@ extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* d
 #define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((void *)(a0), (Str3534A0 *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void String_Dtor(String* s, int flag);
+extern void* String_Dtor(void* s, short flag);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((Str3534A0 *)(a0), (a1))) /* merge_units */
 
@@ -207,7 +207,7 @@ extern void std_basic_string_char_char_traits_char_assign_basicstringR(String_00
 #define std_basic_string_char_char_traits_char_assign_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_assign_basicstringR((void *)(a0), (Str3534A0 *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void String_Dtor(String_00353850* s, int flags);           /* ~String */
+extern void* String_Dtor(void* s, short flags);           /* ~String */
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((Str3534A0 *)(a0), (a1))) /* merge_units */
 

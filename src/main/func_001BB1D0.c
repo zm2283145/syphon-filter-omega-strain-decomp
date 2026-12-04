@@ -37,7 +37,7 @@ static inline void QuatToMtx(void* a_, const void* b);
 extern "C" void cMatrix_GetRotation(M44* d, const M34* s);
 struct M44 { float m[4][4]; const V& Row(int i) const { return *(const V*)m[i]; } M44() {} M44(const M34& s) { cMatrix_GetRotation(this, &s); } M44(const Q& q) { QuatToMtx(this, &q); } } __attribute__((aligned(16)));
 
-extern "C" { void cMessage_ctor_cMessageNameR(void* m, void* t); void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); void cMessage_dtor(void* m, int f); }
+extern "C" { void cMessage_ctor_cMessageNameR(void* m, void* t); void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); void* cMessage_dtor(void* m, short f); }
 extern char g_ActorActionMsgClass[], D_004E0840[];
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
 struct ActMsg {

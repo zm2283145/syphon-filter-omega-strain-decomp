@@ -73,7 +73,7 @@ static inline void merge_flush_func_00463040(void) {} /* merge_units */
 #define NULL 0
 #pragma mpwc_relax on
 int GuiScoresEquip_dtor(char **, int);                           
-int cFileMan_dtor(char * , int);                         
+void* cFileMan_dtor(void*, short);                         
 int func_00461DC0(char * , int);                         
 int operator_delete(char **);                            
 extern void GuiScoresEquip_onRender();

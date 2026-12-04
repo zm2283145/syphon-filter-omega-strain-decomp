@@ -103,8 +103,8 @@ void cMan_ChangeGunPlacement(WiEquip* e, int a, int b);
 
 void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(WiSnd* e, void* preset, WiId* id);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-void cMessage_dtor(void* msg, int flags);
-void cFileMan_dtor(WiStr* s, int flag);
+void* cMessage_dtor(void* msg, short flags);
+void* cFileMan_dtor(void* s, short flag);
 }
 static inline int WiIsNone(int x) { return x == -1; }
 static inline bool WiBusy(WiOwner* o)

@@ -442,15 +442,15 @@ void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate); 
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cFileMan_dtor(SubObj* s, int flags);
+extern void* cFileMan_dtor(void* s, short flags);
 #endif /* merge_units */
-void cFileMan_dtor(void* member, int flags); /* merge_units */
+void* cFileMan_dtor(void* member, short flags); /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Event* e, int flags);
+extern void* cMessage_dtor(void* e, short flags);
 #endif /* merge_units */
-void cMessage_dtor(void* m, int flags); /* merge_units */
+void* cMessage_dtor(void* m, short flags); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
@@ -586,9 +586,9 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg00239780* m, void* target, in
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
-extern void cFileMan_dtor(void* member, int flags);
+extern void* cFileMan_dtor(void* member, short flags);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg00239780* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -729,7 +729,7 @@ extern char D_004F7C30[];
 extern char D_004DBEB0[];
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 }
 extern "C" void cFXKey_Execute(Ev2399A0* ev, Obj2399A0* o) {
     switch (ev->kind) {

@@ -72,7 +72,7 @@ extern float D_0048A9B0;
 extern int g_HumanActorClassKey;
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
@@ -362,7 +362,7 @@ extern "C" void cMessage_ctor_cMessageNameR(C1Msg_21A9* m, void* type);
 
 extern "C" void cDisableMsg_SendDisabled(C1Msg_21A9* m, int target, int x);
 #if 0 /* merge_units */
-extern "C" void cMessage_dtor(C1Msg_21A9* m, int flags);
+extern "C" void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -437,7 +437,7 @@ extern "C" char g_cEnableMsgClass[];
 extern "C" char D_004E0880[];
 extern "C" void cEnableMsg_SendEnabled(C1Msg_21A9* m, int target);
 #if 0 /* merge_units */
-extern "C" void cMessage_dtor(C1Msg_21A9* m, int flags);
+extern "C" void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -685,7 +685,7 @@ extern void * const D_004DB4C0[];
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void std_vector_deleter_cSafePtr_cGOBJ_dtor(void* p, int f);
 void std_vector_cGOBJPtr_dtor(void* p, int f);
-void cGOBJ_dtor(void* p, int f);
+void* cGOBJ_dtor(void* p, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */

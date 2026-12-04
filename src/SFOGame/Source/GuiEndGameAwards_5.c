@@ -53,10 +53,10 @@ extern unsigned char g_IsMultiplayer;
 int sprintf(char *buf, const char *fmt, ...);
 Agent0450 *cGameSystem_GetAgentData(void *a, int i);
 void std_vector_int_push_back(VecI0450 *v, int *p);
-void func_0013A040(VecI0450 *v, int f);
+void* func_0013A040(void* v, short f);
 void std_vector_int_ctor_void(VecI0450 *v);
 void func_00296FA0(List0450 *l);
-void func_00299360(List0450 *l, short f);
+void* func_00299360(void* l, short f);
 void cAgentData_GetAchievements(Agent0450 *a, unsigned char type, List0450 *out);
 void cAgentData_GetRatings(Agent0450 *a, List0450 *out);
 #if 0 /* merge_units */

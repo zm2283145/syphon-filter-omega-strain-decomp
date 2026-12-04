@@ -31,7 +31,7 @@ extern int D_00506500;
 void Monster_RestoreLockedPartsTex(void* p);
 void cMotionManager_FlushUpdateList(void);
 void GuiEquipmentModify_EmptyQue(void* p);
-void GuiWidget_dtor(void* p, int f);
+void* GuiWidget_dtor(void* p, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */
@@ -250,7 +250,7 @@ void cArray_cTimedEvent_ctor_void(Yy* y);
 void cString16N_3_ctor_cString16NR(void* mr, StrT* s);
 void cSkaAnimCheckpoints_ctor_cSkaAnimCheckpointsR(SelT* d, SelT* s);
 #if 0 /* merge_units */
-void func_001BE5A0(Yy* y, int f);
+void* func_001BE5A0(void* y, short f);
 #endif /* merge_units */
 void* func_001BE5A0(void* self, short flags); /* merge_units */
 #define func_001BE5A0(a0, a1) ((void)func_001BE5A0((void *)(a0), (short)(a1))) /* merge_units */
@@ -262,7 +262,7 @@ void __destroy_array(void* array, void* dtor, unsigned int size, unsigned int co
 #define __destroy_array(a0, a1, a2, a3) (__destroy_array((a0), (a1), (unsigned int)(a2), (unsigned int)(a3))) /* merge_units */
 
 #if 0 /* merge_units */
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 #endif /* merge_units */
 void* func_0018A210(void* self, short flags); /* merge_units */
 #define func_0018A210(a0, a1) ((void)func_0018A210((a0), (short)(a1))) /* merge_units */
@@ -286,8 +286,8 @@ void cMan_SetBoneSet(ManT* m, int a);
 void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, void* name, int a, int b);
 void cPlaySoundMsg_ctor_netPlaySoundMsgR(EffectMsg* msg, SoundRequest* req, void* p);
 void QueueMessage_cMessageR_cSystemP_int(EffectMsg* msg, void* target, int flags);
-void cFileMan_dtor(void* part, int flags);
-void cMessage_dtor(void* msg, int flags);
+void* cFileMan_dtor(void* part, short flags);
+void* cMessage_dtor(void* msg, short flags);
 SelfT* GuiEquipmentSetup_ctor(SelfT* self);
 }
 

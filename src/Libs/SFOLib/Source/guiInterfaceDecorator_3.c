@@ -45,7 +45,7 @@ char* std_basic_string_char_char_traits_char_c_str(void* s);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_416F70* s, char* c);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str_416F70* d, Str_416F70* s);
 #if 0 /* merge_units */
-void String_Dtor(void* s, int f);
+void* String_Dtor(void* s, short f);
 #endif /* merge_units */
 void* String_Dtor(void* self, short deleteFlag); /* merge_units */
 #define String_Dtor(a0, a1) ((void)String_Dtor((a0), (short)(a1))) /* merge_units */

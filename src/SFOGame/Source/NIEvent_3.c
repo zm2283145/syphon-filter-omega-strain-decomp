@@ -28,7 +28,7 @@ int cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 
 int cNetObj_SendMessage_int_cMessageR_int_int(int, Msg_7780 *, int, int);
 #if 0 /* merge_units */
-int cMessage_dtor(Msg_7780 *, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -484,7 +484,7 @@ void cMessage_ctor_cMessageNameR(Msg_7B90* e, void* type);
 
 void QueueMessage_cMessageR_cSystemP_int(Msg_7B90* e, void* target, int a);
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_7B90* e, int f);
+void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -870,7 +870,7 @@ static inline void merge_flush_func_00237F80(void) {} /* merge_units */
 /* merge_units: begin func_00238780 */
 #pragma push /* merge_units */
 #pragma mpwc_relax on
-int cGOBJ_dtor(char **, int);                              
+void* cGOBJ_dtor(void*, short);                              
 int std_vector_cNIEventBasePtr_dtor(char * , int);                         
 int std_vector_deleter_VectorKey_dtor(char * , int);                         
 int std_vector_deleter_VisKey_dtor(int, int);                            

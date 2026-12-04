@@ -209,7 +209,7 @@ extern void cHogFile_Open(O3BC*, char*, int, int);
 extern char* strchr(const char*, int);
 extern void cFileMan_ctor_charP_cHogFileR_bool(H3BC*, char*, O3BC*, int);
 extern void cVU1Model_Load(char*, H3BC*, int);
-extern void cFileMan_dtor(H3BC*, int);
+extern void* cFileMan_dtor(void*, short);
 O3BC* cSLayer_ctor(O3BC* o, S3BC* src, int arg) {
     H3BC h;
     cHogFile_ctor(o);

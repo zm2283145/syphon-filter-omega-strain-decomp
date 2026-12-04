@@ -25,7 +25,7 @@ typedef struct { char pad0[0x48]; void* tbl; } OEDF0;
 
 extern "C" char g_Game[];
 extern "C" void func_00296F20(LEDF0* l);
-extern "C" void std_vector_deleter_tRequirementInfo_dtor(LEDF0* l, int flags);
+extern "C" void* std_vector_deleter_tRequirementInfo_dtor(void* l, short flags);
 extern "C" void* cGameSystem_GetAgentData(void* list, int idx);
 extern "C" void cAgentData_GetRequirements(void* ag, int a, int b, LEDF0* l);
 extern "C" int nGlobalization_GetString_charP(const char* key);
@@ -105,7 +105,7 @@ void func_00296F20(cArray* l);
 #define func_00296F20(a0) (func_00296F20((LEDF0 *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-void std_vector_deleter_tRequirementInfo_dtor(cArray* l, int flags);
+void* std_vector_deleter_tRequirementInfo_dtor(void* l, short flags);
 #endif /* merge_units */
 #define std_vector_deleter_tRequirementInfo_dtor(a0, a1) (std_vector_deleter_tRequirementInfo_dtor((LEDF0 *)(a0), (a1))) /* merge_units */
 

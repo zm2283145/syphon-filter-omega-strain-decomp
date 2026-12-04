@@ -36,12 +36,12 @@ extern void QueueMessage_cMessageR_cSystemP_int(E2SoundMsg*, void*, int);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cFileMan_dtor(void*, int);
+extern void* cFileMan_dtor(void*, short);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(E2SoundMsg*, int);
+extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -196,12 +196,12 @@ extern void QueueMessage_cMessageR_cSystemP_int(EventMsg*, void*, int);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cFileMan_dtor(void*, int);
+extern void* cFileMan_dtor(void*, short);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(EventMsg*, int);
+extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

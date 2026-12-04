@@ -95,7 +95,7 @@ extern char D_004BDC28[];
 void cMemMan_Deallocate(int,void*,char*,int);
 void cFileIO_dtor(void*,int);
 void cFileMan_Close(void*);
-void cFileMan_dtor(void*,int);
+void* cFileMan_dtor(void*, short);
 void cFileMan_ctor_void(void*);
 void cScriptBase_sm_printf(char*,...);
 void cScriptBase_SetGameSymsAdded();

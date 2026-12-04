@@ -67,7 +67,7 @@ extern "C" void GuiWidget_Load();
 extern void * const D_004DD4F0[];
 void __destroy_array(void* p, void* dtor, int size, int n);
 void* String_Dtor_138350(void* self, short deleteFlag);
-void GuiLobbyScreen_dtor(void* self, int flags);
+void* GuiLobbyScreen_dtor(void* self, short flags);
 void operator_delete(void* p);
 }
 struct O294190 { void* vtable; char pad[0x200]; char items[0x11][0xC]; };

@@ -12,7 +12,7 @@
 #pragma mpwc_relax on
 int cMessage_ctor_cMessageNameR(char **, char *);                       
 int QueueMessage_cMessageR_cSystemP_int(char **, int, int);                         
-int cMessage_dtor(char **, int);                           
+void* cMessage_dtor(void*, short);                           
 extern char D_004DCF10;
 extern char D_004DE6F0;
 extern signed char *D_005061D0;
@@ -90,10 +90,10 @@ extern void GuiWidget_onActivate();
 extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
 extern void * const D_004DE710[];
-extern void cFileMan_dtor(void* p, int f);
-extern void String_Dtor(void* p, int f);
+extern void* cFileMan_dtor(void* p, short f);
+extern void* String_Dtor(void* p, short f);
 extern void std_vector_deleter_Section_dtor(void* p, int f);
-extern void GuiWidget_dtor(void* p, int f);
+extern void* GuiWidget_dtor(void* p, short f);
 extern void operator_delete(void* p);
 static inline void M326CC0_dtor(M326CC0* m)
 {

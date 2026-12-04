@@ -148,7 +148,7 @@ extern "C" {
 extern char D_004D9180[]; /* cLosRequestMessage vtable */
 extern char g_Game[], g_LosRequestMsgClass[], g_LosCheckService[];
 void cMessage_ctor_cMessageNameR(void*, void*);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 cSystem* cSystemContainer_GetSystem(void*, void*);
 void* func_0014D460(cHuman* a);
 void* func_0014D450(void* a);

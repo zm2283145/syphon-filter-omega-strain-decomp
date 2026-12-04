@@ -355,7 +355,7 @@ extern signed char D_004EEFC8; extern signed char D_004EEFD0;
 extern float g_DefaultMotionTransition;
 void cMessage_ctor_cMessageNameR(void* m, void* t);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 void cAssocArray_cString16N_3_int_Find(It_L* out, int* tree, Name_L* key);
 void cAssocArray_cString16N_3_int_End(It_L* out, int* tree);
 int cAssocArray_cString16N_3_int_ConstIterator_opNe(It_L* a, It_L* b);
@@ -407,10 +407,10 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_L* s);
 float func_0018A2C0(const Sel_L* s);
 void cSkaRequestStream_AddRequest(void* ctl, void* id, SkaInstruction_L mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void func_001BE5A0(void* p, int f);
+void* func_001BE5A0(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
 #if 0 /* merge_units */
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 #endif /* merge_units */
 #define func_0018A210(a0, a1) ((void)func_0018A210((int)(a0), (a1))) /* merge_units */
 

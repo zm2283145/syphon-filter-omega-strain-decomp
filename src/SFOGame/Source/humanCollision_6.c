@@ -797,7 +797,7 @@ void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* root);
 void* cQuatVec_Translation(void* xf);
 void cMessage_ctor_cMessageNameR(cGameEventMsg* m, void* name);
 void QueueMessage_cMessageR_cSystemP_int(cGameEventMsg* m, void* target, int immediate);
-void cMessage_dtor(cGameEventMsg* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 void cHumanCollisionRoutine_HandleAnyLethalCollisions(Actor* self, void* target, Contact* c);
 }
 

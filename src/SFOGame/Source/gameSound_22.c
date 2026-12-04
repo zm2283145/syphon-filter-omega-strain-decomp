@@ -43,7 +43,7 @@ extern "C" {
 extern char D_004DACB0[];
 void __destroy_array(void* p, void* dtor, int size, int n);
 void* cGameSound_tSndFxPlayList_dtor(void* self, short deleteFlag);
-void cSystem_dtor(void* self, int flags);
+void* cSystem_dtor(void* self, short flags);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */

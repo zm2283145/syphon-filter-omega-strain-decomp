@@ -644,7 +644,7 @@ struct Msg : MBase { char pad[0x1C]; unsigned char kind; char pad2[3]; unsigned 
 extern "C" {
 extern char g_TeleportMsgClass[], D_004D9360[], D_004EE550[], D_004D9340[], D_004EE698[], D_004D9940[];
 void cMessage_ctor_cMessageNameR(void* m, void* type);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 }
 struct MsgA : MBase {
     char pad[0x20]; unsigned char b24; char pad2[3]; int f28;

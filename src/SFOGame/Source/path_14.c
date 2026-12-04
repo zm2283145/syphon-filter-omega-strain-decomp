@@ -76,7 +76,7 @@ void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (void *)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
@@ -310,7 +310,7 @@ void QueueMessage_cMessageR_cSystemP_int(void* m, Actor_00160720* to, int flags)
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (void *)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 

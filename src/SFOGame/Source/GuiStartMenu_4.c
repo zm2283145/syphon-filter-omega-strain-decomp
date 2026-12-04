@@ -26,11 +26,11 @@ static inline void merge_flush_message_4547F0(void) {} /* merge_units */
 int QueueMessage_cMessageR_cSystemP_int();                         
 int cStopSoundMsg_ctor_cSndFxR_bool();                    
 #if 0 /* merge_units */
-int cMessage_dtor();
+void* cMessage_dtor(void* self, short deleteFlag);
 #endif /* merge_units */
                            
 #if 0 /* merge_units */
-int cFileMan_dtor();
+void* cFileMan_dtor(void* self, short deleteFlag);
 #endif /* merge_units */
                             
 int GuiWidget_onDeactivate();                                  

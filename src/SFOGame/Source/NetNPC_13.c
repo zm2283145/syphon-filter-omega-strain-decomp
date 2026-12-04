@@ -188,7 +188,7 @@ extern void cVector_Copy_WSet0(V4* out, void* v);
 extern void cVector_Copy_WSet1(V4* out, void* v);
 extern void cMatrix_ctor_cMatrixR_cVectorR(void* data, void* obj, V4* v);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg* m, void* target, int immediate);
-extern void cMessage_dtor(Msg* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 extern int cWeapon_IsFullyAutomatic(void*);
 extern void cAITarget_Activate(void*);
 extern void cPathNavigator_Activate(void*);
@@ -350,14 +350,14 @@ void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate)
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((Msg *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((Msg *)(a0), (a1))) /* merge_units */
 
 void cNPCInfoObject_ctor(int* t);
 int cNPCInfoObject_GetOwner_cObjectIdR(int* t, void* id);
 void cNetObjectMgr_RemoveFromTerrainActivation(Actor_4460* a);
-void cNPCInfoObject_dtor(int* t, int f);
+void* cNPCInfoObject_dtor(void* t, short f);
 }
 
 static inline bool IsAlive_4460(Actor_4460* a) { return a->x2D && a->x2C && !a->x2E; }

@@ -196,7 +196,7 @@ Mtx* cMatrix_SetTranslation(Mtx* m, V4* v);
 void printf(char* fmt, int n);
 void* cPlaySoundMsg_ctor_cSndFxR(void* m, void* preset, cGOBJ* o);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* dst, int f);
-void* cFileMan_dtor(void* p, int f);
+void* cFileMan_dtor(void* p, short f);
 }
 
 static inline void InvRT(Mtx* m)

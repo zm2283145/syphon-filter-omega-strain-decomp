@@ -472,7 +472,7 @@ extern float D_0048AE20;
 void cMessage_ctor_cMessageNameR(void* m, void* name);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* to, int f);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */

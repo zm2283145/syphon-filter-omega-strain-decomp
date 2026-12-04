@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/particle: 5 files, 00397A80-00397D50
+ * Libs/SFOLib/Source/particle: 9 files, 00397A80-00397DB0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -19,7 +19,7 @@ int cParticleSpray_Definition(ParticleObj* self) {
     return self->unk120;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00397A80(void) {}
+static inline void merge_flush_func_00397A80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00397A80 */
 
@@ -35,14 +35,19 @@ void* cParticleSpray_GetRenderMatrix(Obj128* o)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00397A90(void) {}
+static inline void merge_flush_func_00397A90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00397A90 */
 
 /* merge_units: begin func_00397AB0 */
 #pragma push /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
 int cMemMan_Deallocate();
+#endif /* merge_units */
+void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (void *)(a2), (int)(a3))) /* merge_units */
+
 int strcmp(const void *, const void *);
 
 #pragma cplusplus on
@@ -61,12 +66,14 @@ extern "C" bool cParticleBase_Done(O397AB0* o, float x) {
     return !o->get()->f8F4 && (x - o->f64 > o->f60);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00397AB0(void) {}
+#undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_00397AB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00397AB0 */
 
 /* merge_units: begin func_00397B20 */
 #pragma push /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (void *)(a2), (int)(a3))) /* merge_units */
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -74,18 +81,24 @@ typedef struct { char* name; int pad4; int count; int** refs; } E397B20;
 typedef struct { int pad0; int count; E397B20** items; } L397B20;
 typedef struct { char pad[0x1C]; unsigned char loaded; } S397B20;
 extern void cFileMan_ctor_void(void*);
-extern void cFileMan_dtor(void*, int);
+extern void* cFileMan_dtor(void*, short);
 extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(void*, char*, int, int);
 extern void cParticleSystem_Load_cFileManR(S397B20*, void*);
 extern int cParticleSystem_GetEffectID(void*, char*);
 extern void cTimerDisable_ctor(int* g);
 extern void cTimerDisable_dtor(int* g, int del);
+#if 0 /* merge_units */
 extern void cEffectRequest_dtor(E397B20*, int);
+#endif /* merge_units */
+void* cEffectRequest_dtor(void* self, short flag); /* merge_units */
+#define cEffectRequest_dtor(a0, a1) ((void)cEffectRequest_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 extern void cArray_cEffectRequestPtr_dtor(L397B20*, int);
 #endif /* merge_units */
 void* cArray_cEffectRequestPtr_dtor(void* self, short deleteFlag); /* merge_units */
 #define cArray_cEffectRequestPtr_dtor(a0, a1) ((void)cArray_cEffectRequestPtr_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 
 extern char D_004BC5D0[];
 extern char D_004BC5E0[];
@@ -144,8 +157,10 @@ void cParticleSystem_LoadRequestedEffects(S397B20* self, int arg1)
     cFileMan_dtor(buf, -1);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00397B20(void) {}
+#undef cMemMan_Deallocate /* merge_units */
+#undef cEffectRequest_dtor /* merge_units */
 #undef cArray_cEffectRequestPtr_dtor /* merge_units */
+static inline void merge_flush_func_00397B20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00397B20 */
 
@@ -159,3 +174,163 @@ DEFINE_BASE_DTOR_CHAIN(cArray_cEffectRequestPtr_dtor, std_vector_imp_cEffectRequ
 static inline void merge_flush_func_00397D50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00397D50 */
+
+/* merge_units: begin func_00397DB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "buf_holder_dtor.h"
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_cEffectRequestPtr_1_dtor)
+static inline void merge_flush_func_00397DB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00397DB0 */
+
+/* merge_units: begin func_00397EA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+extern "C" {
+#if 0 /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+#endif /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
+
+
+void* std_vector_intPtr_dtor(void* p, short flags);
+
+#if 0 /* merge_units */
+void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+
+}
+extern "C" void* cEffectRequest_dtor(void* self, short flag)
+{
+    if (self) {
+        void* b = *(void**)self;
+        {
+            AllocGuard g;
+            cMemMan_Deallocate(0, b, "particle.cc", 0x11A0);
+        }
+        {
+            void* m = (char*)self + 4;
+            if (m)
+                std_vector_intPtr_dtor(m, -1);
+        }
+        if (flag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+#undef cMemMan_Deallocate /* merge_units */
+#undef operator_delete /* merge_units */
+static inline void merge_flush_func_00397EA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00397EA0 */
+
+/* merge_units: begin func_00397F80 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+#include "SFOLobby_helpers.h"
+
+int strlen(const char *);
+
+#pragma cplusplus on
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR(std_vector_intPtr_dtor)
+static inline void merge_flush_func_00397F80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00397F80 */
+
+/* merge_units: begin func_00398070 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma opt_strength_reduction off
+extern "C" {
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+extern char D_004BC640[];
+extern char D_004BC650[];
+int strstr(char* s, char* t);
+void Libc_Strcat(char* s, char* t);
+void* opNewArray(unsigned int size, int pool, char* file, int line);
+Rel* std_vector_cEffectRequestPtr_ctor(Rel* r);
+void* cArray_intPtr_ctor(void* self);
+int std_vector_intPtr_push_back(PtrVec* v, int* value);
+int cArray_intPtr_PushBackActual(PtrVec* v, int* value);
+int** std_vector_pod_int_data(void* v);
+}
+
+struct Tbl {
+    PtrVec v;
+    unsigned char flag;
+};
+struct Ent {
+    char* name;
+    PtrVec v;
+    unsigned char flag;
+};
+#if 0 /* merge_units */
+extern "C" Tbl* volatile D_0053BB58;
+#endif /* merge_units */
+#define D_0053BB58 (*(Tbl * volatile*)&D_0053BB58) /* merge_units */
+
+extern "C" int std_vector_cEffectRequestPtr_push_back(Tbl* v, Ent* const& value);
+
+static inline void* New398(int size, int line)
+{
+    AllocGuard g;
+    return cMemMan_Allocate(0, size, D_004BC5D0, line);
+}
+
+static inline void EntInit(Ent* e, char* name, int value)
+{
+    cArray_intPtr_ctor(&e->v);
+    e->name = (char*)opNewArray(strlen(name) + 1, 0, D_004BC650, 0x119C);
+    Libc_Strcpy(e->name, name);
+    cArray_intPtr_PushBackActual(&e->v, &value);
+}
+
+extern "C" void cParticleSystem_RequestEffectLoad(void* self, const char* name, int value)
+{
+    char buf[0x80];
+    Ent* t;
+    Ent* e;
+    int i;
+    Libc_Strcpy(buf, name);
+    if (!strstr(buf, D_004BC640))
+        Libc_Strcat(buf, D_004BC640);
+    if (!D_0053BB58) {
+        Tbl* t = (Tbl*)New398(0x10, 0x11AE);
+        if (t) {
+            std_vector_cEffectRequestPtr_ctor((Rel*)&t->v);
+            t->flag = 1;
+        }
+        D_0053BB58 = t;
+    }
+    for (i = 0; i < D_0053BB58->v.count; i++) {
+        if (!strcmp(((Ent*)D_0053BB58->v.data[i])->name, buf)) {
+            std_vector_intPtr_push_back(&((Ent*)(*std_vector_pod_int_data(D_0053BB58))[i])->v, &value);
+            return;
+        }
+    }
+    e = (Ent*)New398(0x14, 0x11B7);
+    if (e)
+        EntInit(e, buf, value);
+    t = e; std_vector_cEffectRequestPtr_push_back(D_0053BB58, t);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_0053BB58 /* merge_units */
+static inline void merge_flush_func_00398070(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00398070 */

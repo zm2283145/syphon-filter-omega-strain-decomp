@@ -218,7 +218,7 @@ typedef struct { char pad[0x10]; int id; char pad14[0x18]; unsigned char state; 
 extern unsigned char g_IsMultiplayer;
 void cMessage_ctor_cMessageNameR(Msg_1C5680* msg, void* type);
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_1C5680* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

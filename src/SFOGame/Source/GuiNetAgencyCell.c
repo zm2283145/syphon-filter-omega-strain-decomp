@@ -56,9 +56,9 @@ extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
 extern void * const D_004DDD40[];
 extern char D_004DE8A0[];
-extern void String_Dtor(void* p, int f);
-extern void SFOLobbyList_dtor(void* p, int f);
-extern void GuiLobbyScreen_dtor(void* p, int f);
+extern void* String_Dtor(void* p, short f);
+extern void* SFOLobbyList_dtor(void* p, short f);
+extern void* GuiLobbyScreen_dtor(void* p, short f);
 extern void operator_delete(void* p);
 static inline void Base2AEF40(O2AEF40* p)
 {

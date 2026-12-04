@@ -23,8 +23,8 @@ extern char g_Game[];
 void cSndFx_ctor_int_charP_cGOBJP_int(Req_4BA0* r, int a, int id, int b, int c);
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Msg_4BA0* m, Req_4BA0* r, int src);
 void QueueMessage_cMessageR_cSystemP_int(Msg_4BA0* m, void* target, int a);
-void cFileMan_dtor(void* p, int f);
-void cMessage_dtor(Msg_4BA0* m, int f);
+void* cFileMan_dtor(void* p, short f);
+void* cMessage_dtor(void* m, short f);
 void cWeapon_StopLoopingSound(S_4BA0* self, unsigned char slot)
 {
     int* p = (int*)((char*)self->snd + (slot << 2));

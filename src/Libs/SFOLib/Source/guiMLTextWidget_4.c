@@ -37,7 +37,7 @@ void std_list_charPtr_dtor(void* p, int flag);
 void* std_list_charPtr_dtor(void* self, short deleteFlag); /* merge_units */
 #define std_list_charPtr_dtor(a0, a1) ((void)std_list_charPtr_dtor((a0), (short)(a1))) /* merge_units */
 
-void GuiWidget_dtor(void* self, int flag);
+void* GuiWidget_dtor(void* self, short flag);
 void operator_delete(void* p);
 }
 typedef struct { void* vt; char pad[0x6C]; char m70[0xC]; int x7C; } S_E4C0;

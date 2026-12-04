@@ -267,7 +267,7 @@ extern void * const D_004DF020[];
 extern char D_004DF0B0[];
 void operator_delete(void* allocation);
 
-void cFileMan_dtor(void* self, int flags);
+void* cFileMan_dtor(void* self, short flags);
 void* String_Dtor(void* self, short deleteFlag);
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }

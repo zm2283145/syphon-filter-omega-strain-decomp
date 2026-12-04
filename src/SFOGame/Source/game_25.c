@@ -347,15 +347,15 @@ void cGameSystem_DestroyPlayerCameraAndScene(World_36DF0* w);
 void std_list_cCAMERA_GOBJPtr_dtor(void* p, int f);
 void std_list_cGOBJPtr_dtor(void* p, int f);
 void std_map_cString_cSkaAnimationSetPtr_dtor(void* p, int f);
-void String_Dtor(void* p, int f);
+void* String_Dtor(void* p, short f);
 #if 0 /* merge_units */
-void cLList_cHogFile_dtor(void* p, int f);
+void* cLList_cHogFile_dtor(void* p, short f);
 #endif /* merge_units */
 void* cLList_cHogFile_dtor(void* self, short deleteFlag); /* merge_units */
 #define cLList_cHogFile_dtor(a0, a1) ((void)cLList_cHogFile_dtor((a0), (short)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void std_vector_tVUMNamePairPtr_dtor(void* p, int f);
+void* std_vector_tVUMNamePairPtr_dtor(void* p, short f);
 #endif /* merge_units */
 void* std_vector_tVUMNamePairPtr_dtor(void* self, short deleteFlag); /* merge_units */
 #define std_vector_tVUMNamePairPtr_dtor(a0, a1) ((void)std_vector_tVUMNamePairPtr_dtor((a0), (short)(a1))) /* merge_units */

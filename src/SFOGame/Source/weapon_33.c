@@ -12,7 +12,7 @@ int Alloc_Lock();
 int EnableIntc();
 int cDB_LoadDB();
 int cMemMan_Deallocate(int, void*, char*, int);
-int cFileMan_dtor();
+void* cFileMan_dtor(void* self, short deleteFlag);
 int cFileMan_ctor_charP_cFileIOP_bool();
 int sprintf();
 void* memcpy(void*, const void*, unsigned int);

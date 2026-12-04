@@ -13,7 +13,7 @@ TransferTimerIterator std_map_cString_cConsCommandPtr_end_void_2(RbTree* tree);
 void func_0042D0E0(TransferTimerIterator* result, const TransferTimerIterator& source);
 void std_red_black_tree_1_increment(TransferTimerIterator* position);
 void cNPCInfoObject_ctor(int* shared);
-void cNPCInfoObject_dtor(int* shared, short flags);
+void* cNPCInfoObject_dtor(void* shared, short flags);
 cGOBJ* nGobjManager_LookupGOBJ_cObjectIdR(const GobjId* id);
 int cNPCInfoObject_GetOwner_uint(int* shared, unsigned int id);
 void cNPCInfoObject_SetOwner_cObjectIdR_int(int* shared, const GobjId* id, int peer);

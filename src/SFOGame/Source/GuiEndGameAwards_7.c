@@ -36,8 +36,8 @@ extern char D_004DADF0[];
 extern char D_004DAE10[];
 extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEventMsg* msg, void* action, int flags);
 extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);
-extern void cFileMan_dtor(void* part, int flags);
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern void cSndFx_SetSndFx(void* action, int kind, int voice, int a, int b);
 extern void SoundMsg_WrapAction(SoundMsg* msg, void* action);
 

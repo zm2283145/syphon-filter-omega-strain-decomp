@@ -187,7 +187,7 @@ void* cGameSystem_GetAgentData(void*, int);
 void cAgentData_AddScore(void*, int, int);
 void cMessage_ctor_cMessageNameR(void*, void*);
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #if 0 /* merge_units */
 void nGobjManager_RemoveGOBJ(Eff_00259880*);
 #endif /* merge_units */

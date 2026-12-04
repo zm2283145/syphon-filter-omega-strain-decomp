@@ -412,7 +412,7 @@ int cAreaEffect_LOS_Obscured(V* a, V* b, HitSub* s);
 void cLosResult_ctor_cLosResultR(void* d, HitRes* r);
 void std_list_deleter_LosReqElem_insert(void* out, void* map, void* it, const Key* k);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 }
 
 inline RayMsg::RayMsg(void* o, int* r, HitRes* h, const V& s, const V& en, Obj* p, Obj* c, int f, unsigned char bb) { char b2 = bb; RayMsg* m = this; cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass); m->vt = D_004D9180; m->f24 = o; m->f28 = r; m->res = h; m->start = s; m->end = en; m->pl = p; m->cl = c; m->f58 = f; m->b5C = b2; m->start.w = 1.0f; m->end.w = 0.0f; }

@@ -630,7 +630,7 @@ void* cAIPathData_GetNode(int); /* merge_units */
 
 void cMessage_ctor_cMessageNameR(void*, void*);
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 unsigned char cNPC_Attack(Npc* self, Ev* ev);
 }
 

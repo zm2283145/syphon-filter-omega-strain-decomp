@@ -483,8 +483,8 @@ const char* cString_CStr(void* s);
 void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, const char* name, int a, int b);
 void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(SoundMsg* msg, SoundRequest* req, V* pos);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);
-void cFileMan_dtor(void* part, int flags);
-void cMessage_dtor(void* msg, int flags);
+void* cFileMan_dtor(void* part, short flags);
+void* cMessage_dtor(void* msg, short flags);
 #if 0 /* merge_units */
 V* cVector_ctor_float_float_float_float(V* v, float x, float y, float z, float w);
 #endif /* merge_units */

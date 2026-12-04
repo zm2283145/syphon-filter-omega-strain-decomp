@@ -83,7 +83,7 @@ extern char D_004E01A0[];
 extern char D_004E0840[];
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 void cPlayerControls_SetManualAimEyesTargetInHuman(void* self, Obj249580* o, void* target) {
     if (o) {
         Msg249580 m;
@@ -359,7 +359,7 @@ extern "C" void QueueMessage_cMessageR_cSystemP_int(QtMsg* m, void* target, int 
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" void cMessage_dtor(QtMsg* m, int flags);
+extern "C" void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -444,7 +444,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg_00249F40* msg, void* target,
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_00249F40* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -548,7 +548,7 @@ void QueueMessage_cMessageR_cSystemP_int(Msg_24A1C0* m, void* target, int immedi
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_24A1C0* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

@@ -76,7 +76,7 @@ typedef struct { int kind; String name; } Src;
 typedef struct { char pad[0x100]; int kind; String name; } Item;
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* dst, String* src);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* dst, String* src);
-extern void String_Dtor(String* s, int flags);
+extern void* String_Dtor(void* s, short flags);
 #if 0 /* merge_units */
 extern int GuiLobbyScreen_GetLobbyString(Item* it, int id, String* name, int a, int b, int c);
 #endif /* merge_units */

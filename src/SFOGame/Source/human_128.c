@@ -157,8 +157,8 @@ extern char D_004DAE30[];
 extern void cSndFx_ctor_int_charP_cGOBJP_int(F2Req* r, int a, char* b, int c, int d);
 extern void cPlaySoundMsg_ctor_cSndFxR(F2Ev* e, F2Req* r, int preset);
 extern void QueueMessage_cMessageR_cSystemP_int(F2Ev* e, char* tgt, int n);
-extern void cFileMan_dtor(F2Str* s, int flag);
-extern void cMessage_dtor(F2Ev* e, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
+extern void* cMessage_dtor(void* e, short flag);
 extern void cHuman_HandleFootstepEvent(int preset, int a, int b);
 static inline void Play_F2(int preset)
 {

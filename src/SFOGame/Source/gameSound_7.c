@@ -30,8 +30,8 @@ extern int D_004DADF0;
 extern void cSndFx_ctor_int_charP_cGOBJP_int(SndCmd*, signed char, int, int, int);
 extern void cStopSoundMsg_ctor_cSndFxR_bool(EventMsg*, void*, int);
 extern void QueueMessage_cMessageR_cSystemP_int(EventMsg*, void*, int);
-extern void cFileMan_dtor(void*, int);
-extern void cMessage_dtor(EventMsg*, int);
+extern void* cFileMan_dtor(void*, short);
+extern void* cMessage_dtor(void*, short);
 
 /* Global: StopSnd(channel, id) - broadcasts a stop-sound event. */
 void nGameSound_StopSnd_eSndBank_charP(int channel, int id) {

@@ -14,7 +14,7 @@ typedef struct { String name; int id; Vec4f v; float a; float b; int extra[4]; }
 typedef struct { int unk0; int list; int head; } Obj;
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
 extern void std_list_deleter_cText_insert(void* result, void* list, int* where, Entry* entry);
-extern void String_Dtor(String* s, int flags);
+extern void* String_Dtor(void* s, short flags);
 
 /* Appends a named entry (id, vector, two floats) to the object's list. */
 void cTextSystem_Print_charP_cFontR_tRGBAR_float_etc(Obj* self, const char* name, int id, Vec4f* v, float a, float b)

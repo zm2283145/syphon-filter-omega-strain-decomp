@@ -389,7 +389,7 @@ typedef struct { int d[0x2A]; } FEnt;
 extern EntVec D_00532B30;
 extern char D_004B9280[];
 extern void *cFileMan_ctor_void(void *);
-extern void *cFileMan_dtor(void *, int);
+extern void* cFileMan_dtor(void*, short);
 extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(void *, const char *, int, int);
 extern int cFileMan_Open(void *);
 extern char *cFileMan_Read_void(void *);
@@ -566,7 +566,7 @@ ObjectiveRow * * std_vector_deleter_RatingRecord_data(); /* merge_units */
 
 extern void func_00296FA0(TpList* l);
 extern void cAgentData_GetAchievements(TpAgent* self, unsigned char kind, TpList* l);
-extern void* func_00299360(TpList* l, short deleteFlag);
+extern void* func_00299360(void* l, short deleteFlag);
 
 static inline int TpNeq(ObjectiveRow* a, ObjectiveRow* b) { return !(a == b); }
 

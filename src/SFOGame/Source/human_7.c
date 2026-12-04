@@ -34,7 +34,7 @@ static inline void merge_flush_func_00189EE0(void) {} /* merge_units */
 extern "C" {
 void __destroy_array(void* p, void* dtor, int size, int n);
 #if 0 /* merge_units */
-void func_0018A210(void);
+void* func_0018A210(void* self, short deleteFlag);
 #endif /* merge_units */
 void* func_0018A210(void* self, short deleteFlag); /* merge_units */
 
@@ -45,7 +45,7 @@ void operator_delete(void* p);
 
 
 #if 0 /* merge_units */
-void func_001BE5A0(void* p, int f);
+void func_001BE5A0(void* p, short f);
 #endif /* merge_units */
 void func_001BE5A0(void* self, short deleteFlag); /* merge_units */
 #define func_001BE5A0(a0, a1) (func_001BE5A0((a0), (short)(a1))) /* merge_units */
@@ -91,7 +91,7 @@ static inline void merge_flush_func_00189FD0(void) {} /* merge_units */
 #pragma cplusplus on
 extern "C" {
 #if 0 /* merge_units */
-void func_0018A210(void);
+void* func_0018A210(void* self, short deleteFlag);
 #endif /* merge_units */
 
 #if 0 /* merge_units */

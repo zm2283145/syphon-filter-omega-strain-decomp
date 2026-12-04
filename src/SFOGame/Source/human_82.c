@@ -195,7 +195,7 @@ static inline void merge_flush_func_001A32A0(void) {}
 extern "C" {int cMessage_ctor_cMessageNameR(char **, char *);
 int QueueMessage_cMessageR_cSystemP_int(char **, char * , int);
 int cWeapon_HasAnyWeapons(int);
-int cMessage_dtor(char **, int);
+void* cMessage_dtor(void*, short);
 int cWeapon_InitBackpack(int, int);
 int cBackpack_AddFlakJacket(int, int, int);
 int cBackpack_NewBackpack_cHumanP_bool_cObjectIdP(char * , int, int);

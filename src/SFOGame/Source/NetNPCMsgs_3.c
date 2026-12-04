@@ -29,7 +29,7 @@ extern char D_0051F0A8[], D_004DE4D0[];
 extern void cMessage_ctor_cMessageNameR(Msg2D7190* e, void* type);
 extern void** cNetObj_GetNetSystem(int);
 extern void cNetNPCMsgs_DoNPCMethod(void*, int, int, int, int);
-extern void cMessage_dtor(Msg2D7190*, int);
+extern void* cMessage_dtor(void*, short);
 }
 #pragma push
 #pragma opt_propagation off
@@ -84,7 +84,7 @@ extern void cMessage_ctor_cMessageNameR(NetEventMsg* msg, void* type);
 
 extern void QueueMessage_cMessageR_cSystemP_int(NetEventMsg* msg, void* target, int flags);
 #if 0 /* merge_units */
-extern void cMessage_dtor(NetEventMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((Msg2D7190 *)(a0), (a1))) /* merge_units */
 

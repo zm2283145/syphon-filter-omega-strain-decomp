@@ -24,7 +24,7 @@ int sprintf(void *, const void *, ...);
 #pragma cplusplus on
 extern "C" {
 extern void* D_004EA0C0;
-void func_00139DF0(void* p, short f);
+void* func_00139DF0(void* p, short f);
 }
 extern "C" void cCollisionSystem_cBox_UnInitStatics(void)
 {
@@ -164,7 +164,7 @@ void* cDecalMan_ctor(void* p, int a, int b);
 void MissionSelectData_SelectMissionByName(void* a, void* b);
 void cAgentData_StartLevel(void* a, int b);
 int cFileMan_Open(Path_1350E0* p);
-void cFileMan_dtor(void* p, int f);
+void* cFileMan_dtor(void* p, short f);
 void cFileMan_ctor_charP_cFileIOP_bool(Path_1350E0* p, char* name, int a, int b);
 void cParticleSystem_Init(void* p, int n);
 void cSystemContainer_AddSystem(World_1350E0* w, void* p);

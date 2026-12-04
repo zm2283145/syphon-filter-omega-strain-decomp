@@ -30,7 +30,7 @@ void std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, void* s);
 #endif /* merge_units */
 #define std_basic_string_char_char_traits_char_ctor_basicstringR(a0, a1) ((void)std_basic_string_char_char_traits_char_ctor_basicstringR((ShortStr *)(a0), (const ShortStr *)(a1))) /* merge_units */
 void std_make_pair_cString_cConsCommandP(P_0013BD40* d, K_0013BD40* k, int v);
-void std_tree_pair_cString_value_compare_insert_one_pairR(R_0013BD40* r, void* m, Q_0013BD40* q); void String_Dtor(void* p, short f); }
+void std_tree_pair_cString_value_compare_insert_one_pairR(R_0013BD40* r, void* m, Q_0013BD40* q); void* String_Dtor(void* p, short f); }
 extern "C" unsigned char cKeyedRegistry_cString_cConsCommand_Register(void* m, void* key, int v)
 {
     R_0013BD40 r;

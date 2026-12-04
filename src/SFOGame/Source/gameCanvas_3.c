@@ -24,7 +24,7 @@ extern void std_basic_string_char_char_traits_char_ctor_charP(S465*, char*);
 extern char* std_basic_string_char_char_traits_char_c_str(S465*);
 extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int);
 extern void cGameSystem_PauseGame(char*, int);
-extern void String_Dtor(S465*, int);
+extern void* String_Dtor(void*, short);
 extern void cGameFrontEnd_PopMessageBox(int, int);
 extern void GuiCanvas_NextFrame(W465*, float);
 static inline int st465(X465* x) { return x->f1ec; }
@@ -141,16 +141,16 @@ void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 
 
 #if 0 /* merge_units */
-extern void cFileMan_dtor(SoundPart* p, int flags);
+extern void* cFileMan_dtor(void* p, short flags);
 #endif /* merge_units */
-void cFileMan_dtor(void* member, int flags); /* merge_units */
+void* cFileMan_dtor(void* member, short flags); /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(SoundEvent* ev, int flags);
+extern void* cMessage_dtor(void* ev, short flags);
 #endif /* merge_units */
-void cMessage_dtor(void* self, int flags); /* merge_units */
+void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
@@ -204,9 +204,9 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg00239780* m, void* target, in
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 
-extern void cFileMan_dtor(void* member, int flags);
+extern void* cFileMan_dtor(void* member, short flags);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg00239780* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

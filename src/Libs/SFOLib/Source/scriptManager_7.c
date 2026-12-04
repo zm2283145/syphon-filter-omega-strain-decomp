@@ -151,10 +151,10 @@ extern char D_004BD4C0[];
 #endif /* merge_units */
 #define D_004BD4C0 ((char*)&D_004BD4C0) /* merge_units */
 
-void func_0013A040(void* p, int f);
+void* func_0013A040(void* p, short f);
 void std_vector_charPtr_dtor_void(void* p, int f);
 void** std_vector_charPtr_opIndex_uint(void* v, int i);
-void std_vector_intPtr_dtor(void* p, int f);
+void* std_vector_intPtr_dtor(void* p, short f);
 void std_vector_VarDefPtr_dtor(void* p, int f);
 void std_vector_FuncDefPtr_dtor(void* p, int f);
 VObj_3DC8A0** std_vector_SubScriptPtr_opIndex(void* v, int i);

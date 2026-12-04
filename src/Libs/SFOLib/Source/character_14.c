@@ -129,7 +129,7 @@ typedef struct Obj {char pad[0x30];struct Obj*target;} Obj;
 typedef struct ActionMsg {void*vt;char pad[0x18];int kind;char flag;char p21[3];int action;char on;char p29[3];int count;} ActionMsg;
 extern char g_ActorActionMsgClass[],D_004E01E0[],D_004E0840[];extern int D_0055A840;
 Obj*cSystem_SOBJ_convert(int);int*cSystem_GetName(Obj*);
-void cMessage_ctor_cMessageNameR(ActionMsg*,void*);void QueueMessage_cMessageR_cSystemP_int(ActionMsg*,Obj*,int);void cMessage_dtor(ActionMsg*,int);
+void cMessage_ctor_cMessageNameR(ActionMsg*,void*);void QueueMessage_cMessageR_cSystemP_int(ActionMsg*,Obj*,int);void* cMessage_dtor(void*, short);
 int Script_StopPerformingAction(int*args){
  ActionMsg msg;Obj*obj=cSystem_SOBJ_convert(*args);
  int type=*cSystem_GetName(obj);if(type==D_0055A840)obj=obj->target;

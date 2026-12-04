@@ -81,7 +81,7 @@ extern char D_004A6E38[];
 extern char D_004A6F48[];
 extern char D_004DBC70[];
 extern char D_004DF860[];
-void cGOBJ_dtor(void* p, int flag);
+void* cGOBJ_dtor(void* p, short flag);
 void cParticle_dtor(void* p, int flag);
 void operator_delete(void* p);
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);

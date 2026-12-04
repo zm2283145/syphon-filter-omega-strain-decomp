@@ -13,8 +13,8 @@
 /*fc*/
 int QueueMessage_cMessageR_cSystemP_int();                         
 int cStopSoundMsg_ctor_cSndFxR_bool();                    
-int cMessage_dtor();                           
-int cFileMan_dtor();                            
+void* cMessage_dtor(void* self, short deleteFlag);                           
+void* cFileMan_dtor(void* self, short deleteFlag);                            
 int GuiWidget_onSleep();                                  
 int GuiSubTitleDisplay_Clear();                               
 extern char D_004DADF0;

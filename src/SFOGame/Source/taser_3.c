@@ -234,14 +234,14 @@ extern "C" {
 extern void cMessage_ctor_cMessageNameR(void* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
 #if 0 /* merge_units */
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
 extern void cHuman_SetParticleEffect(HTarget_263080* a, int kind, int b, float f);
 extern void cStopSoundMsg_ctor_cSndFxR_cGOBJP(HSnd_263080* e, void* preset, void* owner);
-extern void cFileMan_dtor(HStr_263080* s, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
 extern HHead_263080* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6(HHead_263080* p);
 extern HNode_263080* std_list_deleter_TaserPulse_tail(int* list);
 extern void std_list_deleter_TaserPulse_generic_iterator_ctor(HIter_263080* it, HNode_263080* n);

@@ -731,7 +731,7 @@ static inline void merge_flush_func_003D0850(void) {} /* merge_units */
 int std_basic_string_char_char_traits_char_ctor_charP();                      
 typedef struct { char c; } Tag_08B0;
 int std_basic_string_char_char_traits_char_do_replace(void*, int, int, int, int, Tag_08B0);                  
-int String_Dtor();                            
+void* String_Dtor(void* self, short deleteFlag);                            
 int std_basic_string_char_char_traits_char_assign_basicstringR();                          
 
 void cTextArea_SetText(char * arg0, int arg1) {

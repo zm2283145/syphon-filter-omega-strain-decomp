@@ -22,7 +22,7 @@ extern void std_basic_string_char_char_traits_char_ctor_charP(Str_4C3700* s, con
 extern void std_basic_string_char_char_traits_char_ctor_basicstringR(void* o, Str_4C3700* s);
 extern void* cKeyedAutoRegisterObject_cString_cConsCommand_GetNonConstRegistry(void);
 extern void cKeyedRegistry_cString_cConsCommand_Register(void* a, void* b, void* c);
-extern void String_Dtor(void* s, int f);
+extern void* String_Dtor(void* s, short f);
 extern void __register_global_object(void* obj, void* dtor, void* link);
 
 void StaticInit_game(void)

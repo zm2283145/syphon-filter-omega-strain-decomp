@@ -204,7 +204,7 @@ void cScriptInterpreter_SymbolTable_dtor(void*, int);
 void nArray_InitSlots_intP_int_int_intR(int*, int, int, int*);
 void cArray_FixedCapacity_int_5000_ResizeActual(FA_E2150*, unsigned int, int*);
 void** std_vector_cGroupPtr_opIndex(PV_E2150*, int);
-void std_vector_deleter_cObjectId_dtor(void*, int);
+void* std_vector_deleter_cObjectId_dtor(void*, short);
 void cScriptInterpreter_removeString(Mgr_E2150*, void*);
 void std_vector_pod_int_reserve(PV_E2150*, int);
 void cScriptBase_FreeScriptSyms(void);

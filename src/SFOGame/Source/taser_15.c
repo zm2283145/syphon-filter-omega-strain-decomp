@@ -119,10 +119,10 @@ typedef struct HeldItem {
 
 extern "C" {
 extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern void cHuman_SetParticleEffect(HTarget* a, int kind, int b, float f);
 extern void cPlaySoundMsg_ctor_cSndFxR(HSnd* e, void* preset, void* owner);
-extern void cFileMan_dtor(HStr* s, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
 extern LHead* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6(LHead* p);
 extern LNode* std_list_deleter_TaserPulse_tail(int* list);
 extern void std_list_deleter_TaserPulse_generic_iterator_ctor(It* it, LNode* n);

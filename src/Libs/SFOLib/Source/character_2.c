@@ -30,9 +30,9 @@ void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_3E67C0* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
-void cMessage_dtor(void*, int); /* merge_units */
+void* cMessage_dtor(void*, short); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
@@ -88,14 +88,14 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg_3E6910* m, void* target, int
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_3E6910* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str_3E6910* s, const char* c);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_3E6910* d, Str_3E6910* s);
-extern void String_Dtor(Str_3E6910* s, int f);
+extern void* String_Dtor(void* s, short f);
 extern void std_basic_string_char_char_traits_char_begin(It_3E6910* out, Str_3E6910* s);
 extern void std_basic_string_char_char_traits_char_end(It_3E6910* out, Str_3E6910* s);
 extern int std_opNe_wrapiteratorR_wrapiteratorR(It_3E6910* a, It_3E6910* b);

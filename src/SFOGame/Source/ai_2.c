@@ -429,7 +429,7 @@ void cAITarget_SetAwarenessVisible(Perc* self, AObj* o, unsigned char a, unsigne
 AObj* cHuman_GetFlashlightGobj(AObj* o);
 void cMessage_ctor_cMessageNameR(void*, void*);
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 void cAITarget_UpdateLOS(Perc* self, AObj* obj);
 }
 /* weak message destructors in a dropped section: inlined at the call sites, no body emitted */

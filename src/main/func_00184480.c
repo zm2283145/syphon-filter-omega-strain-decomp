@@ -16,7 +16,7 @@ extern void cVector_Copy_WSet0(Vec4* out, Vec4* v);
 extern void cVector_Copy_WSet1(Vec4* out, Vec4* v);
 extern void cMatrix_ctor_cMatrixR_cVectorR(void* dst, void* basis, Vec4* pos);
 extern void QueueMessage_cMessageR_cSystemP_int(PosMsg* msg, void* target, int flags);
-extern void cMessage_dtor(PosMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 
 /* Sends target a transform message built from xform (translation as a direction or a point). */
 void cHuman_SetRotation(void* target, void* xform)

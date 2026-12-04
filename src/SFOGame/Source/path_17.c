@@ -71,7 +71,7 @@ extern char D_004ED9B8[];
 extern char D_004D9760[];
 extern "C" void cMessage_ctor_cMessageNameR(void* msg, void* name);
 extern "C" void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-extern "C" void cMessage_dtor(void* msg, int flags);
+extern "C" void* cMessage_dtor(void* msg, short flags);
 extern "C" void cNodeRequest_AddNodesToEvaluate(Pt1SnSelf* self, int mode);
 extern "C" Pt1SnNode* cPriorityQueue_cNodeIndex_Pop(void* list);
 #if 0 /* merge_units */
@@ -184,7 +184,7 @@ void cMessage_ctor_cMessageNameR(void*, void*);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 

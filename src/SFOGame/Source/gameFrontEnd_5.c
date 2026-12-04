@@ -206,7 +206,7 @@ extern void cLListIterator_GuiWidgetPtr_opInc(LIt* LIt);
 extern void cLListIterator_GuiWidgetPtr_ctor_cLListIteratorR(LIt* dst, LIt* src);
 extern void GuiWidget_SendMessage(int stack, int widget, unsigned short evt, int a, int b);
 #if 0 /* merge_units */
-extern void cLList_GuiWidgetPtr_dtor(void* LColl, int flag);
+extern void* cLList_GuiWidgetPtr_dtor(void* LColl, short flag);
 #endif /* merge_units */
 void* cLList_GuiWidgetPtr_dtor(void* self, short deleteFlag); /* merge_units */
 #define cLList_GuiWidgetPtr_dtor(a0, a1) ((void)cLList_GuiWidgetPtr_dtor((a0), (short)(a1))) /* merge_units */

@@ -99,7 +99,7 @@ void cInterfaceElement_Destroy(int a);
 void cInterface_dtor(void* p, int f);
 void cGameFrontEnd_DestroyGui(int a);
 void std_list_tCalloutPtr_dtor(void* p, int f);
-void cGOBJ_dtor(void* p, int f);
+void* cGOBJ_dtor(void* p, short f);
 void cInfoBar_dtor(void* p, int f);
 void cHudRadar_dtor(void* p, int f);
 void cHudTargetManager_dtor(void* p, int f);

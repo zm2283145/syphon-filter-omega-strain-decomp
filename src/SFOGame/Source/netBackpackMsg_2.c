@@ -31,7 +31,7 @@ void cHud_Message(int a, char* s);
 void cMessage_ctor_cMessageNameR(M_00281680* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(M_00281680* m, void* target, int flags);
 void cNetObj_SendMessage_int_cMessageR_int_int(int id, M_00281680* m, int a, int b);
-void cMessage_dtor(M_00281680* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 }
 struct C_00281680 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual bool v19(); };
 typedef struct { char pad[0x58]; C_00281680* c58; char pad5c[0x3464 - 0x5C]; O_00281680* p3464; } T_00281680;

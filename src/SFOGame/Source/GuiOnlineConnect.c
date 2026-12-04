@@ -159,7 +159,7 @@ void std_basic_string_char_char_traits_char_append_basicstringR(Str_0029CBB0* d,
 void func_003FD740(Str_0029CBB0* s);
 char* std_basic_string_char_char_traits_char_c_str(Str_0029CBB0* s);
 int cString_Length(Str_0029CBB0* s);
-void String_Dtor(Str_0029CBB0* s, int flags);
+void* String_Dtor(void* s, short flags);
 }
 static inline void SetText_0029CBB0(S_0029CBB0* self, char* key)
 {

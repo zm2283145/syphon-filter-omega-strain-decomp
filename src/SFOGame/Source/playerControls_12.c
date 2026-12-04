@@ -54,7 +54,7 @@ extern char D_004E0840[];
 extern int cWeapon_CanReload(void* owner);
 extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg* msg, void* target, int flags);
-extern void cMessage_dtor(Msg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 /* When enabled and the owner is valid, sends the player a timed message (60). */
 void cPlayerControls_HandleReloadButtonPress(void* self, int enable, Player* p)
 {

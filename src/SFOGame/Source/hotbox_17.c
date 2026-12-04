@@ -97,7 +97,7 @@ typedef struct { char pad[0x49]; unsigned char f49; char pad4A[0x4E]; PtrVec f98
 typedef struct { char pad[0x60]; PtrVec items; char pad6C[0x24]; int f90; int f94; } Obj_1C90;
 void cGOBJTriggerEventMsg_ctor(Msg_1C90* m, int type, int a, int b, Obj_1C90* src);
 int QueueMessage_cMessageR_cSystemP_int(Msg_1C90*, void*, int);
-int cMessage_dtor(Msg_1C90*, int);
+void* cMessage_dtor(void*, short);
 int* cArray_cGameGOBJPtr_opIndex(PtrVec* v, int i);
 int cArray_cGameGOBJPtr_Size(PtrVec* v);
 int** std_vector_pod_int_data(PtrVec* v);

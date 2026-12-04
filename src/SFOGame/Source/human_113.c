@@ -25,10 +25,10 @@ extern void cVector_Copy_WSet0(V4* out, void* v);
 extern void cVector_Copy_WSet1(V4* out, void* v);
 extern void cMatrix_ctor_cMatrixR_cVectorR(void* data, void* obj, V4* v);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg* m, void* target, int immediate);
-extern void cMessage_dtor(Msg* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 void cNPCInfoObject_ctor(int* shared);
 int cNPCInfoObject_IsActiveOnRemote(int* shared, void* id);
-void cNPCInfoObject_dtor(int* shared, short flags);
+void* cNPCInfoObject_dtor(void* shared, short flags);
 void cGOBJ_CriticalNextFrame(struct Npc* self, float dt);
 void Npc_PreUpdate(struct Npc* self, float dt);
 }

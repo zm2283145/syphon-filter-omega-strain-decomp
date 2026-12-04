@@ -89,7 +89,7 @@ char* nGlobalization_GetString_charP(char* key);
 int cGameFrontEnd_PushMessageBox(void* fe, int kind, char* title, char* text, Hud_A190* owner, int id);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_A190* s, char* text);
 char* std_basic_string_char_char_traits_char_c_str(Str_A190* s);
-void String_Dtor(Str_A190* s, int flags);
+void* String_Dtor(void* s, short flags);
 void GuiGameOptions_SelectGroup(Hud_A190* self, int idx);
 void GuiGameOptions_ActivateGroup(Hud_A190* self);
 void GuiGameOptions_RevertProscan(Hud_A190* self, int a);
@@ -105,12 +105,12 @@ void cMessage_ctor_cMessageNameR(void* msg, void* type);
 void cNetObj_SendMessage_int_cMessageR_int_int(int a, void* msg, int b, int c);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);
 #if 0 /* merge_units */
-void cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void cFileMan_dtor(void* part, int flags);
+void* cFileMan_dtor(void* part, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
 

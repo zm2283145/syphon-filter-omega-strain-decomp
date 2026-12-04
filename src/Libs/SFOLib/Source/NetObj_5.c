@@ -105,7 +105,7 @@ typedef struct { int k; Pair_B9C0 p; } Ent_B9C0;
 extern unsigned char D_005724B0;
 Ent_B9C0* std_tree_pair_int_value_compare_cAllocator_pair_find_or_insert_intR_2(void* map, int* key);
 int cNPCInfoObject_ctor(void* ctx);
-int cNPCInfoObject_dtor(void* ctx, int n);
+void* cNPCInfoObject_dtor(void* ctx, short n);
 void cNPCInfoObject_Add(void* ctx, unsigned int* h, int owner);
 void cNetObj_AddPlayer(Obj_B9C0* o)
 {
@@ -213,7 +213,7 @@ int std_tree_pair_int_value_compare_clear_void(int *);
 int std_tree_pair_int_value_compare_cAllocator_pair_clear_void(char *);                               
 int cNPCInfoObject_Clear(char *);                               
 #if 0 /* merge_units */
-int cNPCInfoObject_dtor(char *, int);
+void* cNPCInfoObject_dtor(void*, short);
 #endif /* merge_units */
 #define cNPCInfoObject_dtor(a0, a1) (cNPCInfoObject_dtor((void *)(a0), (a1))) /* merge_units */
 

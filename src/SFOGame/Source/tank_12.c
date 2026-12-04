@@ -107,7 +107,7 @@ void cSndFx_ctor_int_charP_cGOBJP_int(void* req, int type, const char* name, voi
 void cPlaySoundMsg_ctor_cSndFxR(void* ev, void* req, void* owner);
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(void* ev, void* req, void* owner);
 void QueueMessage_cMessageR_cSystemP_int(void* ev, void* to, int f);
-void cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 }
 
 static inline bool IEq(int a, int b) { return a == b; }

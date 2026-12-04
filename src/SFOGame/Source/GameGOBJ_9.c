@@ -100,12 +100,12 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 
 extern void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
 #if 0 /* merge_units */
-extern void cMessage_dtor(void* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
 extern void cPlaySoundMsg_ctor_cSndFxR(LdSnd_00213B20* e, void* preset, Lift_00213B20* l);
-extern void cFileMan_dtor(LdStr_00213B20* s, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
 void cElevatorGOBJ_DoorlessArrive(Lift_00213B20* l)
 {
     LdSnd_00213B20 ev;
@@ -160,7 +160,7 @@ extern void cMessage_ctor_cMessageNameR(LiftMsg_f4*, void*);
 
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int, LiftMsg_f4*, int, int);
 #if 0 /* merge_units */
-extern void cMessage_dtor(LiftMsg_f4*, int);
+extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

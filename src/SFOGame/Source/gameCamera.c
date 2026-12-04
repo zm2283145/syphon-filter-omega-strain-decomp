@@ -73,9 +73,9 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 void cNetMsg_GetGOBJ(void* p);
 void QueueMessage_cMessageR_cSystemP_int(Ev_A080* e, void* target, int a);
 #if 0 /* merge_units */
-void cMessage_dtor(Ev_A080* e, int f);
+void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
-void cMessage_dtor(void*, int); /* merge_units */
+void* cMessage_dtor(void*, short); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
@@ -227,7 +227,7 @@ extern char D_004D9180[];
 extern char g_LosCheckService[];
 void cMessage_ctor_cMessageNameR(void*, void*);
 
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 
 Svc* cSystemContainer_GetSystem(void* a, void* b);
 extern char g_Video[];

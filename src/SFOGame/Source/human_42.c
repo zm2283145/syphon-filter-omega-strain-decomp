@@ -82,7 +82,7 @@ void LosProvider_SeedRegion(void* p, void* r);
 int cLosManager_cCollisionModelList_Game_PerformImmediateRayIntersectionTest(void* mgr, Hit* a, Query* b, const V& c, const V& d, void* e1, void* e2, int g, unsigned char h, unsigned char i, int j, unsigned char k);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 void* cMatrix_GetUnit(void);
 void cVector_Copy_WSet1(V* out, const V* v);
 void cMatrix_ctor_cMatrixR_cVectorR(void* data, void* m, V* v);
@@ -767,7 +767,7 @@ inline Hdl::Hdl(H* a) { obj = a; serial = -1; int m; serial = *(a ? &a->serial :
 
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
 extern "C" { extern char g_ActorActionMsgClass[]; extern char D_004E0840[], D_004D9320[], D_004E01E0[]; extern int D_0048A230;
-void cMessage_ctor_cMessageNameR(void*, void*); void cMessage_dtor(void*, int); }
+void cMessage_ctor_cMessageNameR(void*, void*); void* cMessage_dtor(void*, short); }
 struct MsgB {
     void* vtable; void* type; int pad8[6]; unsigned char kind; char pad21[3];
     MsgB(void* t) { cMessage_ctor_cMessageNameR(this, t); }
@@ -844,7 +844,7 @@ void cStatesWithHistory_1_NextFrame(void*);
 void cStatesWithHistory_1_ClearAllStates(void*);
 void cSKM_GOBJ_NextFrame(H*, float);
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(StopMsg*, void*, H*);
-void cFileMan_dtor(void*, int);
+void* cFileMan_dtor(void*, short);
 void cHuman_SetVisionEffect(H*);
 }
 

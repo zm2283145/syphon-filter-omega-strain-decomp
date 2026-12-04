@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/guiTextWidget: 10 files, 0041C070-0041C6A0
+ * Libs/SFOLib/Source/guiTextWidget: 12 files, 0041C070-0041C870
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -14,7 +14,12 @@
 #pragma pop
 
 /* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
 int cMemMan_Deallocate();
+#endif /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (void *)(a2), (int)(a3))) /* merge_units */
+
 
 #pragma cplusplus on
 struct C0041C070 { float r, g, b, a; };
@@ -26,6 +31,7 @@ extern "C" void cTextArea_SetColor(void* h, C0041C070* c);
 extern "C" void cTextArea_SetColor(void*, void*); /* merge_units */
 #define cTextArea_SetColor(a0, a1) (cTextArea_SetColor((a0), (void *)(a1))) /* merge_units */
 
+
 static inline void Set0041C070(C0041C070* d, const C0041C070& s) { d->r = s.r; d->g = s.g; d->b = s.b; d->a = s.a; }
 extern "C" void GuiTextWidget_SetTextColor(W0041C070* w, Q0041C070* in)
 {
@@ -34,8 +40,9 @@ extern "C" void GuiTextWidget_SetTextColor(W0041C070* w, Q0041C070* in)
     if (w->h) cTextArea_SetColor(w->h, &w->c);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0041C070(void) {}
+#undef cMemMan_Deallocate /* merge_units */
 #undef cTextArea_SetColor /* merge_units */
+static inline void merge_flush_func_0041C070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C070 */
 
@@ -49,7 +56,7 @@ void func_0041C0D0(GuiTextStateOwnerD0* self, unsigned char state)
         self->child->state = state;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0041C0D0(void) {}
+static inline void merge_flush_func_0041C0D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C0D0 */
 
@@ -63,7 +70,7 @@ void GuiTextWidget_SetDisableWrap(GuiTextStateOwnerF0* self, unsigned char state
         self->child->state = state;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0041C0F0(void) {}
+static inline void merge_flush_func_0041C0F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C0F0 */
 
@@ -79,7 +86,7 @@ void GuiTextWidget_SetVerticleJustify(TC110* t, unsigned char mode) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0041C110(void) {}
+static inline void merge_flush_func_0041C110(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C110 */
 
@@ -114,6 +121,7 @@ void GuiWidget_onRender(Self* self);
 void cTextArea_SetColor(Child* c, float* color);
 #endif /* merge_units */
 #define cTextArea_SetColor(a0, a1) (cTextArea_SetColor((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 void TextObj_Draw(Child* c);
@@ -151,21 +159,19 @@ extern "C" void GuiTextWidget_onRender(Self* self)
     D_00538C68 = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0041C150(void) {}
 #undef cTextArea_SetColor /* merge_units */
+static inline void merge_flush_func_0041C150(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C150 */
 
 /* merge_units: begin func_0041C310 */
 #pragma push /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
 #pragma cplusplus on
 
 /* Release the owned record at +0xDC (string member at +0x14) under the allocator guard, reset +0x10. */
 extern "C" {
-#if 0 /* merge_units */
 void* String_Dtor(void* self, short flags);
-#endif /* merge_units */
-int String_Dtor(...); /* merge_units */
 
 void GuiWidget_onSleep(void* self);
 }
@@ -190,7 +196,8 @@ extern "C" void GuiTextWidget_onSleep(O34DB10* o)
 
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0041C310(void) {}
+#undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_0041C310(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C310 */
 
@@ -276,7 +283,7 @@ extern "C" void GuiTextWidget_onWake(GuiText* self)
     self->child->value = self->value;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0041C3E0(void) {}
+static inline void merge_flush_func_0041C3E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C3E0 */
 
@@ -317,12 +324,13 @@ int GuiTextWidget_Load(GuiTextStreamRecord* self, char** cursor)
     return 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0041C560(void) {}
+static inline void merge_flush_func_0041C560(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C560 */
 
 /* merge_units: begin func_0041C6A0 */
 #pragma push /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
 #pragma push
 #pragma cplusplus on
 #pragma pop
@@ -336,13 +344,18 @@ static inline void merge_flush_func_0041C560(void) {}
 
 extern "C" {
 /*fc*/
-int String_Dtor(...);                         
-int GuiWidget_dtor(...);                         
+#if 0 /* merge_units */
+void* String_Dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
+                         
+void* GuiWidget_dtor(void* self, short deleteFlag);                         
 int operator_delete(...);                          
 #if 0 /* merge_units */
 extern char D_004BF2D0;
 #endif /* merge_units */
 #define D_004BF2D0 (*(char*)&D_004BF2D0) /* merge_units */
+
 
 extern "C" void GuiTextWidget_IsClass();
 extern "C" void GuiWidget_onInput();
@@ -351,18 +364,26 @@ extern "C" void GuiTextWidget_UpdateText();
 #if 0 /* merge_units */
 extern "C" void GuiTextWidget_onRender();
 #endif /* merge_units */
+#define GuiTextWidget_onRender(a0) (GuiTextWidget_onRender((Self *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiTextWidget_onSleep();
 #endif /* merge_units */
+#define GuiTextWidget_onSleep(a0) (GuiTextWidget_onSleep((O34DB10 *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiTextWidget_onWake();
 #endif /* merge_units */
+#define GuiTextWidget_onWake(a0) (GuiTextWidget_onWake((GuiText *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiTextWidget_Load();
 #endif /* merge_units */
+#define GuiTextWidget_Load(a0, a1) ((void)GuiTextWidget_Load((GuiTextStreamRecord *)(a0), (char * *)(a1))) /* merge_units */
+
 
 extern "C" void GuiWidget_FindPrevFocus();
 extern "C" void GuiWidget_FindNextFocus();
@@ -413,8 +434,14 @@ extern "C" char * GuiTextWidget_dtor(char * arg0, long long arg1) {
 }
 void * const D_004E0AC0[24] = { (void*)0x0, (void*)0x0, (void*)GuiTextWidget_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiTextWidget_onWake, (void*)GuiTextWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiTextWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiTextWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiTextWidget_GetClassName, (void*)GuiTextWidget_IsClass, (void*)GuiTextWidget_UpdateText };
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0041C6A0(void) {}
+#undef cMemMan_Deallocate /* merge_units */
+#undef String_Dtor /* merge_units */
 #undef D_004BF2D0 /* merge_units */
+#undef GuiTextWidget_onRender /* merge_units */
+#undef GuiTextWidget_onSleep /* merge_units */
+#undef GuiTextWidget_onWake /* merge_units */
+#undef GuiTextWidget_Load /* merge_units */
+static inline void merge_flush_func_0041C6A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C6A0 */
 
@@ -427,6 +454,7 @@ extern void GuiWidget_ctor(W41C7D0* w);
 extern char D_004E0AC0[];
 #endif /* merge_units */
 #define D_004E0AC0 ((char*)&D_004E0AC0) /* merge_units */
+
 
 
 W41C7D0* GuiTextWidget_ctor(W41C7D0* w)
@@ -452,7 +480,44 @@ W41C7D0* GuiTextWidget_ctor(W41C7D0* w)
     return w;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0041C7D0(void) {}
 #undef D_004E0AC0 /* merge_units */
+static inline void merge_flush_func_0041C7D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C7D0 */
+
+/* merge_units: begin func_0041C870 */
+#pragma push /* merge_units */
+typedef struct { char unused; } Alloc;
+typedef struct { int w0; int w1; int w2; } String;
+extern int strlen(const char* s);
+extern void std_basic_string_char_char_traits_char_reserve(String* str, int capacity);
+extern void std_basic_string_char_char_traits_char_do_replace(String* str, int pos, int n, const char* first, const char* last, Alloc alloc);
+
+/* String constructor from a C string. */
+String* String_CtorCStr_41C870(String* self, const char* cstr)
+{
+    Alloc alloc;
+    int len;
+    self->w0 = 0;
+    self->w1 = 0;
+    self->w2 = 0;
+    len = strlen(cstr);
+    std_basic_string_char_char_traits_char_reserve(self, len);
+    std_basic_string_char_char_traits_char_do_replace(self, 0, 0, cstr, cstr + len, alloc);
+    return self;
+}
+static inline void merge_flush_func_0041C870(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0041C870 */
+
+/* merge_units: begin func_0041C8F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "string_replace_range.h"
+
+extern "C" { char D_004BF2F0[] = "basic_string: out_of_range"; }
+extern "C" { char D_004BF310[] = "basic_string: length_error"; }
+DEFINE_STRING_REPLACE_RANGE(func_0041C8F0, D_004BF2F0, D_004BF310, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494110, D_00494118, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+static inline void merge_flush_func_0041C8F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0041C8F0 */

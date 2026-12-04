@@ -66,9 +66,9 @@ void cArray_cTimedEvent_ctor_void(void* p);
 void cSkaAnimEndedMessage_ctor_void(Ev_L* e);
 void cSkaRequestStream_AddRequest(void* ctl, void* id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void func_001BE5A0(void* p, int f);
+void* func_001BE5A0(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 void* func_0018C6A0(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, Anm_L* m);
 unsigned char AnimPriority_Helper3(void* bits, int index);
@@ -320,8 +320,8 @@ extern "C" {
 void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, const char* name, int a, int b);
 void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(SoundMsg* msg, SoundRequest* req, V4* pos);
 void QueueMessage_cMessageR_cSystemP_int(SoundMsg* msg, void* target, int flags);
-void cFileMan_dtor(void* part, int flags);
-void cMessage_dtor(SoundMsg* msg, int flags);
+void* cFileMan_dtor(void* part, short flags);
+void* cMessage_dtor(void* msg, short flags);
 }
 extern char g_Game[];
 extern char D_004DAE30[];

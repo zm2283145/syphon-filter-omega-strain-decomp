@@ -126,7 +126,7 @@ extern char D_004D9180[];
 extern char g_Game[];
 extern char g_LosCheckService[];
 void cMessage_ctor_cMessageNameR(void*, void*);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 Svc* cSystemContainer_GetSystem(void* a, void* b);
 int cAirTaser_LosBlocked(HeldItem* h);
 }
@@ -285,8 +285,8 @@ void LightEffect_SetInner(float f, Light* l);
 void LightEffect_SetOuter(float f, Light* l);
 void* cParticleSystem_GetEffectID(void* a, void* b);
 void* cParticle_ctor(float f, void* mem, void* tex, M* m);
-void cFileMan_dtor(void* p, int k);
-void cMessage_dtor(void* p, int k);
+void* cFileMan_dtor(void* p, short k);
+void* cMessage_dtor(void* p, short k);
 }
 
 static inline void LookAt2(M* mat, V_00265B90& dir, V_00265B90& up)

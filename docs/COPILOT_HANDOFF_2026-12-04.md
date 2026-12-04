@@ -1,5 +1,43 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Carried call macros, C-mode pins and dtor API cleanup
+
+This batch retains **23 more reductions: 4,523 -> 4,500 units** (438 fewer
+than the original 4,938). Gains include scriptBase 13 -> 10,
+GuiSubTitleDisplay 7 -> 4, hudTargets 12 -> 10, specfx 7 -> 5 and one each in
+npc, machine, ai, map, GuiMessageBox, GuiPersonnelMenu, xform, particle, ska,
+mp_vibuf, globalization, guiTextWidget and guiTextListWidget. All remain
+partial; the inventory still confirms 69 complete original-path modules plus
+five inferred completions, with no required moves.
+
+Merger changes (`tools/merge_units.py`, 25 conflict tests):
+
+- prototype pinning follows each item's own `#pragma cplusplus` state;
+- a block declared `f()`/`f(...)` gets a casting call macro when every
+  canonical parameter is a plain word type;
+- a later block that calls a name without declaring it inherits the earlier
+  block's call macro (regenerated for its own C/C++ mode, `#undef`'d at the
+  end); a plain redeclaration clears it;
+- in C mode, pointer arguments are cast through `void *`, and a canonical
+  prototype naming a C++ struct is spelled `struct T` (forward-declared if
+  needed) instead of being rejected.
+
+Shared API cleanup: 43 deleting-destructor style APIs (`cMessage_dtor`,
+`String_Dtor`, `cFileMan_dtor`, `cGOBJ_dtor`, `GuiWidget_dtor`, ...) had
+mixed `(T*, int)` and `(void*, short)` declarations across about 530 sources
+and five headers (`message_two_member_dtor.h`, `queue_two_member_msg.h`,
+`event_toggle_send.h`, `objective_set_label.h`, `two_member_dtor.h`). Every
+call passes a constant flag and no caller uses the result, so declarations
+now use the canonical `void* name(void*, short)` (or `void` where the
+`nested_null_dtor.h` macro defines the base that way). Code is unchanged.
+Merges that the cleanup newly enables are left to the next scan.
+
+The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/modepin/`.
+
 ## Concluding pass after `e4d53404`
 
 The all-module concluding scan (section-aware, lookahead 3) checks **300

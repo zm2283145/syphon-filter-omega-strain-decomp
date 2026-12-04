@@ -43,7 +43,7 @@ static inline void merge_flush_func_00174770(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct O_47F0 { void* vt; char pad[0x1F0]; char m1F4[0x10]; char m204[0x10]; char m214[4]; };
-extern "C" { extern char D_004D9BE0[]; void std_vector_deleter_cObjectId_dtor(void* m, short f); void std_vector_cGOBJPtr_dtor(void* m, short f); void cVUM_GOBJ_dtor(void* p, short f); void operator_delete(void* p); }
+extern "C" { extern char D_004D9BE0[]; void* std_vector_deleter_cObjectId_dtor(void* m, short f); void std_vector_cGOBJPtr_dtor(void* m, short f); void cVUM_GOBJ_dtor(void* p, short f); void operator_delete(void* p); }
 extern "C" O_47F0* cTerrain_dtor(O_47F0* self, short del)
 {
     if (self) {

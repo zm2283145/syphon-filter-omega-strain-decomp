@@ -47,7 +47,7 @@ extern char D_004E0800[];
 extern char D_004BDFB0[];
 void std_list_imp_voidPtr_remove_if(void* list, Pred_8EC0 p);
 char* GetTextSystem(void);
-void String_Dtor(Str_8EC0*, int);
+void* String_Dtor(void*, short);
 void cMemMan_Deallocate(int, void*, char*, int);
 void operator_delete(void*);
 }

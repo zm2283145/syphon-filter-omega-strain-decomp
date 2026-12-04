@@ -32,7 +32,7 @@ extern char D_0049E000[]; extern char D_00504068[]; extern char D_004DCDC0[]; ex
 void cMessage_ctor_cMessageNameR(void* m, void* t);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
@@ -337,7 +337,7 @@ float MotionCtrl_GetSelectorMetric(C5Motion* m, void* arg); /* gsynth: defined b
 #pragma opt_rotateloops off
 extern "C" {
 void cFileMan_ctor_void(void* s);
-void cFileMan_dtor(void* s, int flag);
+void* cFileMan_dtor(void* s, short flag);
 #if 0 /* merge_units */
 void* cFileMan_opAssign(void* d, const void* s);
 #endif /* merge_units */
@@ -495,7 +495,7 @@ void QueueMessage_cMessageR_cSystemP_int(SEv* e, char* tgt, int n);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(SEv* e, int flag);
+void* cMessage_dtor(void* e, short flag);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

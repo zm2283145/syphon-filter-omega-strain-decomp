@@ -67,7 +67,7 @@ public:
     float fA0;
 };
 #if 0 /* merge_units */
-extern "C" void cHermiteSplineWithScaledDuration_cVector_dtor(void*, int);
+extern "C" void* cHermiteSplineWithScaledDuration_cVector_dtor(void*, short);
 #endif /* merge_units */
 extern "C" void* cHermiteSplineWithScaledDuration_cVector_dtor(void* self, short deleteFlag); /* merge_units */
 #define cHermiteSplineWithScaledDuration_cVector_dtor(a0, a1) ((void)cHermiteSplineWithScaledDuration_cVector_dtor((a0), (short)(a1))) /* merge_units */
@@ -481,7 +481,7 @@ struct Cam {
 
 extern "C" {
 #if 0 /* merge_units */
-void cHermiteSplineWithScaledDuration_cVector_dtor(void* p, int f);
+void* cHermiteSplineWithScaledDuration_cVector_dtor(void* p, short f);
 #endif /* merge_units */
 #define cHermiteSplineWithScaledDuration_cVector_dtor(a0, a1) ((void)cHermiteSplineWithScaledDuration_cVector_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -704,7 +704,7 @@ struct Cam_0017D5A0 {
 
 extern "C" {
 #if 0 /* merge_units */
-void cHermiteSplineWithScaledDuration_float_dtor(void* p, int f);
+void* cHermiteSplineWithScaledDuration_float_dtor(void* p, short f);
 #endif /* merge_units */
 void* cHermiteSplineWithScaledDuration_float_dtor(void* self, short deleteFlag); /* merge_units */
 #define cHermiteSplineWithScaledDuration_float_dtor(a0, a1) ((void)cHermiteSplineWithScaledDuration_float_dtor((a0), (short)(a1))) /* merge_units */

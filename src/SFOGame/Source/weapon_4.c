@@ -197,9 +197,9 @@ W_1300* cWeaponDB_GetEntry(void* db, int id);
 
 void cMessage_ctor_cMessageNameR(void* e, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* e, void* target, int a);
-void cMessage_dtor(void* e, int f);
+void* cMessage_dtor(void* e, short f);
 void cPlaySoundMsg_ctor_cSndFxR(void* e, void* preset, void* src);
-void cFileMan_dtor(void* p, int a);
+void* cFileMan_dtor(void* p, short a);
 }
 extern "C" int cWeapon_ReloadIfOutOfAmmo(S_1300* self)
 {
@@ -602,7 +602,7 @@ void QueueMessage_cMessageR_cSystemP_int(Ev_1CD0* e, void* target, int a);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(Ev_1CD0* e, int f);
+void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -717,7 +717,7 @@ void QueueMessage_cMessageR_cSystemP_int(void* msg, void* to, int imm);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(void* msg, int f);
+void* cMessage_dtor(void* msg, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 

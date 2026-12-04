@@ -173,8 +173,8 @@ struct V4_254DA0 {
 } __attribute__((aligned(16)));
 struct Str_254DA0 { char d[0x9C]; };
 struct Str2_254DA0 { char d[0xAC]; };
-extern "C" void cFileMan_dtor(void* s, int flags);
-extern "C" void cMessage_dtor(void* msg, int flags);
+extern "C" void* cFileMan_dtor(void* s, short flags);
+extern "C" void* cMessage_dtor(void* msg, short flags);
 extern "C" char D_004DAE30[];
 #pragma define_section DTOR_DROP_254DA0 ".dtors_drop" far_absolute RX
 struct Req_254DA0 {
@@ -256,12 +256,12 @@ void cWeapon_EqualizeDualWieldAmmo(Inv_254DA0* inv);
 void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(void* m, char* req, V4_254DA0* pos);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
 #if 0 /* merge_units */
-void cFileMan_dtor(void* s, int flags);
+void* cFileMan_dtor(void* s, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (a1))) /* merge_units */
 

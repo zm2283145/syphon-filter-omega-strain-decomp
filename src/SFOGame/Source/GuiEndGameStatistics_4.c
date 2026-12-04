@@ -176,7 +176,7 @@ extern void std_vector_int_push_back(IntVec_463390* v, int* value);
 extern int func_00460B50(IntVec_463390* v);
 extern int* func_00460B40(IntVec_463390* v, int i);
 extern void cQuipList_QueueUp(void* vec, char* name, float seconds);
-extern void func_0013A040(IntVec_463390* v, int flags);
+extern void* func_0013A040(void* v, short flags);
 
 static inline int Pct_463390(Agent_463390* ag, int total, int part)
 {

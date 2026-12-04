@@ -91,7 +91,7 @@ struct It_397170 {
 
 extern "C" {
 extern unsigned int D_004BC478;
-void func_00397400(T_397170* p, int flags);
+void* func_00397400(void* p, short flags);
 }
 
 static inline const int& imin_397170(const int& a, const int& b) { return b < a ? b : a; }

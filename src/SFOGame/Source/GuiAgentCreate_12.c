@@ -29,7 +29,7 @@ extern char D_004DD1B0[];
 extern char g_AgentPartCache[];
 void Monster_RestoreLockedPartsTex(void* p);
 void cMotionManager_FlushUpdateList(void);
-void GuiWidget_dtor(void* p, int f);
+void* GuiWidget_dtor(void* p, short f);
 void operator_delete(void* p);
 
 }
@@ -210,10 +210,10 @@ void cArray_cSkeletonBBoxContributionPtr_ctor(SVec_F760* v, Word_F760* w, unsign
 V4_F760* cVector_ctor_float_float_float_float(V4_F760* v, float x, float y, float z, float w);
 void cSkeletonBBoxContribution_ctor(Sph_F760* s, int bone, float r, V4_F760* off);
 void cArray_cSkeletonBBoxContributionPtr_PushBackActual(SVec_F760* v, Sph_F760** p);
-void cSkeletonBBoxContribution_dtor(Sph_F760* s, int f);
+void* cSkeletonBBoxContribution_dtor(void* s, short f);
 void* cSKM_GOBJ_GetSkeleton_void_2(Model_F760* m);
 void cSkeleton_ResetBBoxContributors(void* n, SVec_F760* v);
-void cArray_cSkeletonBBoxContributionPtr_dtor(SVec_F760* v, int f);
+void* cArray_cSkeletonBBoxContributionPtr_dtor(void* v, short f);
 void cSkaParams_HandleNewAnimationSet(void* a, void* b);
 void cSkaSystem_SetInitialAnimation(void* a);
 void cMan_SetGunOffsets(Man_F760* m);

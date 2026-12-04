@@ -31,7 +31,7 @@ extern char D_004DCF10[];
 void cNIEventBase_SetSpeed(Gun285710*);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 }
 static inline int IsAuth285710(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
 extern "C" void cTank_Move(Tank285710* self, float v) {

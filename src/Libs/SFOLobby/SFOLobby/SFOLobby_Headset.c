@@ -96,8 +96,8 @@ void SFOLobby_AudioStartup(SFOLobby* self) {
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-void cFileMan_dtor(void* member, int flags);
-void GuiWidget_dtor(void* self, int flags);
+void* cFileMan_dtor(void* member, short flags);
+void* GuiWidget_dtor(void* self, short flags);
 void operator_delete(void* allocation);
 extern "C" void GuiWidget_FindPrevFocus();
 extern "C" void GuiWidget_FindNextFocus();

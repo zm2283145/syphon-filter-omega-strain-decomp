@@ -17,7 +17,7 @@ extern char D_004DA8F0[];
 extern char D_004DCF10[];
 extern signed char* D_005061D0;
 extern void cMessage_ctor_cMessageNameR(Msg_197380* msg, void* name);
-extern void cMessage_dtor(Msg_197380* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern void cNetMsg_GetGOBJ(int* out);
 extern void Melee_StartAttack(G_197380* g, int id, int b);
 static inline void ReadS8_197380(signed char* out) { signed char v = *D_005061D0; D_005061D0++; *out = v; }
@@ -57,7 +57,7 @@ extern void cMessage_ctor_cMessageNameR(Msg_197440* msg, void* name);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_197440* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

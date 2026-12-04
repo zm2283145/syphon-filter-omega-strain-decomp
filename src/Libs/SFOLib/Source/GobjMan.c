@@ -66,7 +66,7 @@ static inline void merge_flush_func_0040AE10(void) {} /* merge_units */
 
 #include "loose04_types.h"
 
-extern int String_Dtor_138350(void* obj, int flags);
+extern void* String_Dtor_138350(void* obj, short flags);
 
 void* std_tree_pair_cString_value_compare_node_alloc_void_2(char* self) {
     return self + 4;

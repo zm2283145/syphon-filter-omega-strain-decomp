@@ -13,7 +13,7 @@ typedef struct { char* begin; char* end; char* cap; } String;
 typedef struct { int unk0; int count; String* data; } StringVec;
 
 #if 0 /* merge_units */
-extern void String_Dtor(String* s, int flags);
+extern void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
 void* String_Dtor(void* self, short deleteFlag); /* merge_units */
 #define String_Dtor(a0, a1) ((void)String_Dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -62,7 +62,7 @@ static inline void merge_flush_func_00413850(void) {}
 /*fc*/
 int std_basic_string_char_char_traits_char_ctor_charP();                      
 #if 0 /* merge_units */
-int String_Dtor();
+void* String_Dtor(void* self, short deleteFlag);
 #endif /* merge_units */
                             
 int std_vector_imp_cString_insert();               
@@ -125,7 +125,7 @@ char* std_basic_string_char_char_traits_char_c_str(void*); /* merge_units */
 
 Arc413900* cHogList_Open(int h, char* name, int a, int b);
 #if 0 /* merge_units */
-void String_Dtor(Str413900* s, int flags);
+void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) ((void)String_Dtor((void *)(a0), (short)(a1))) /* merge_units */
 

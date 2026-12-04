@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/xform: 15 files, 0036F010-0036FB90
+ * Libs/SFOLib/Source/xform: 24 files, 0036F010-0036FCF0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -168,11 +168,13 @@ void cArray_cXformNodePtr_Begin(void*, void*); /* merge_units */
 #define cArray_cXformNodePtr_Begin(a0, a1) (cArray_cXformNodePtr_Begin((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cArray_cXformNodePtr_End(It* it, void* c);
 #endif /* merge_units */
 void cArray_cXformNodePtr_End(void*, void*); /* merge_units */
 #define cArray_cXformNodePtr_End(a0, a1) (cArray_cXformNodePtr_End((void *)(a0), (a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -182,11 +184,13 @@ int cArray_cXformNodePtr_ConstIterator_opNe(void*, void*); /* merge_units */
 #define cArray_cXformNodePtr_ConstIterator_opNe(a0, a1) (cArray_cXformNodePtr_ConstIterator_opNe((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void** cArray_cXformNodePtr_ConstIterator_opMul(It* it);
 #endif /* merge_units */
 void** cArray_cXformNodePtr_ConstIterator_opMul(void*); /* merge_units */
 #define cArray_cXformNodePtr_ConstIterator_opMul(a0) (cArray_cXformNodePtr_ConstIterator_opMul((void *)(a0))) /* merge_units */
+
 
 
 void cXformNode_SetNeedsUpdate(void* p);
@@ -197,12 +201,14 @@ void cArray_cXformNodePtr_ConstIterator_opInc(void*); /* merge_units */
 #define cArray_cXformNodePtr_ConstIterator_opInc(a0) (cArray_cXformNodePtr_ConstIterator_opInc((void *)(a0))) /* merge_units */
 
 
+
 void std_vector_pod_int_resize(void* v, int n, int* fill);
 #if 0 /* merge_units */
 M* cMatrix_InvertRot(M* m);
 #endif /* merge_units */
 void* cMatrix_InvertRot(void*); /* merge_units */
 #define cMatrix_InvertRot(a0) ((M *)cMatrix_InvertRot((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -212,11 +218,13 @@ int cMatrix_IsZeroTranslation(void*); /* merge_units */
 #define cMatrix_IsZeroTranslation(a0) (cMatrix_IsZeroTranslation((void *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 V* cMatrix_GetTranslation(M* m);
 #endif /* merge_units */
 void* cMatrix_GetTranslation(void*); /* merge_units */
 #define cMatrix_GetTranslation(a0) ((V *)cMatrix_GetTranslation((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -226,11 +234,13 @@ void cVector_ctor_cVectorR(void*, void*); /* merge_units */
 #define cVector_ctor_cVectorR(a0, a1) (cVector_ctor_cVectorR((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 V* cVector_NegateXYZ(V* a);
 #endif /* merge_units */
 void* cVector_NegateXYZ(void*); /* merge_units */
 #define cVector_NegateXYZ(a0) ((V *)cVector_NegateXYZ((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -240,11 +250,13 @@ void* cVector_Rotate_cMatrixR(void*, void*); /* merge_units */
 #define cVector_Rotate_cMatrixR(a0, a1) ((V *)cVector_Rotate_cMatrixR((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cMatrix_SetTranslation(M* m, V* v);
 #endif /* merge_units */
 void cMatrix_SetTranslation(void*, void*); /* merge_units */
 #define cMatrix_SetTranslation(a0, a1) (cMatrix_SetTranslation((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 }
@@ -333,10 +345,12 @@ void cArray_cXformNodePtr_Begin(It* it, void* c);
 #define cArray_cXformNodePtr_Begin(a0, a1) (cArray_cXformNodePtr_Begin((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cArray_cXformNodePtr_End(It* it, void* c);
 #endif /* merge_units */
 #define cArray_cXformNodePtr_End(a0, a1) (cArray_cXformNodePtr_End((void *)(a0), (a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -345,16 +359,19 @@ int cArray_cXformNodePtr_ConstIterator_opNe(It* a, It* b);
 #define cArray_cXformNodePtr_ConstIterator_opNe(a0, a1) (cArray_cXformNodePtr_ConstIterator_opNe((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void** cArray_cXformNodePtr_ConstIterator_opMul(It* it);
 #endif /* merge_units */
 #define cArray_cXformNodePtr_ConstIterator_opMul(a0) (cArray_cXformNodePtr_ConstIterator_opMul((void *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cArray_cXformNodePtr_ConstIterator_opInc(It* it);
 #endif /* merge_units */
 #define cArray_cXformNodePtr_ConstIterator_opInc(a0) (cArray_cXformNodePtr_ConstIterator_opInc((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -364,10 +381,12 @@ int std_vector_cXformNodePtr_push_back(PtrVec* v, int* value); /* merge_units */
 #define std_vector_cXformNodePtr_push_back(a0, a1) ((void)std_vector_cXformNodePtr_push_back((PtrVec *)(a0), (int *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 M_an_36F390* cMatrix_InvertRot(M_an_36F390* m);
 #endif /* merge_units */
 #define cMatrix_InvertRot(a0) ((M_an_36F390 *)cMatrix_InvertRot((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -376,10 +395,12 @@ int cMatrix_IsZeroTranslation(M_an_36F390* m);
 #define cMatrix_IsZeroTranslation(a0) (cMatrix_IsZeroTranslation((void *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 V_an_36F390* cMatrix_GetTranslation(M_an_36F390* m);
 #endif /* merge_units */
 #define cMatrix_GetTranslation(a0) ((V_an_36F390 *)cMatrix_GetTranslation((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -388,10 +409,12 @@ void cVector_ctor_cVectorR(V_an_36F390* d, V_an_36F390* s);
 #define cVector_ctor_cVectorR(a0, a1) (cVector_ctor_cVectorR((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 V_an_36F390* cVector_NegateXYZ(V_an_36F390* a);
 #endif /* merge_units */
 #define cVector_NegateXYZ(a0) ((V_an_36F390 *)cVector_NegateXYZ((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -400,10 +423,12 @@ V_an_36F390* cVector_Rotate_cMatrixR(V_an_36F390* a, M_an_36F390* b);
 #define cVector_Rotate_cMatrixR(a0, a1) ((V_an_36F390 *)cVector_Rotate_cMatrixR((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cMatrix_SetTranslation(M_an_36F390* m, V_an_36F390* v);
 #endif /* merge_units */
 #define cMatrix_SetTranslation(a0, a1) (cMatrix_SetTranslation((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 }
@@ -515,10 +540,12 @@ void cArray_cXformNodePtr_Begin(It* it, void* c);
 #define cArray_cXformNodePtr_Begin(a0, a1) (cArray_cXformNodePtr_Begin((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cArray_cXformNodePtr_End(It* it, void* c);
 #endif /* merge_units */
 #define cArray_cXformNodePtr_End(a0, a1) (cArray_cXformNodePtr_End((void *)(a0), (a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -527,10 +554,12 @@ int cArray_cXformNodePtr_ConstIterator_opNe(It* a, It* b);
 #define cArray_cXformNodePtr_ConstIterator_opNe(a0, a1) (cArray_cXformNodePtr_ConstIterator_opNe((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void** cArray_cXformNodePtr_ConstIterator_opMul(It* it);
 #endif /* merge_units */
 #define cArray_cXformNodePtr_ConstIterator_opMul(a0) (cArray_cXformNodePtr_ConstIterator_opMul((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -539,10 +568,12 @@ void cArray_cXformNodePtr_ConstIterator_opInc(It* it);
 #define cArray_cXformNodePtr_ConstIterator_opInc(a0) (cArray_cXformNodePtr_ConstIterator_opInc((void *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 M_0036F530* cMatrix_InvertRot(M_0036F530* m);
 #endif /* merge_units */
 #define cMatrix_InvertRot(a0) ((M_0036F530 *)cMatrix_InvertRot((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -551,10 +582,12 @@ int cMatrix_IsZeroTranslation(M_0036F530* m);
 #define cMatrix_IsZeroTranslation(a0) (cMatrix_IsZeroTranslation((void *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 V_0036F530* cMatrix_GetTranslation(M_0036F530* m);
 #endif /* merge_units */
 #define cMatrix_GetTranslation(a0) ((V_0036F530 *)cMatrix_GetTranslation((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -563,10 +596,12 @@ void cVector_ctor_cVectorR(V_0036F530* d, V_0036F530* s);
 #define cVector_ctor_cVectorR(a0, a1) (cVector_ctor_cVectorR((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 V_0036F530* cVector_NegateXYZ(V_0036F530* a);
 #endif /* merge_units */
 #define cVector_NegateXYZ(a0) ((V_0036F530 *)cVector_NegateXYZ((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -575,10 +610,12 @@ V_0036F530* cVector_Rotate_cMatrixR(V_0036F530* a, M_0036F530* b);
 #define cVector_Rotate_cMatrixR(a0, a1) ((V_0036F530 *)cVector_Rotate_cMatrixR((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cMatrix_SetTranslation(M_0036F530* m, V_0036F530* v);
 #endif /* merge_units */
 #define cMatrix_SetTranslation(a0, a1) (cMatrix_SetTranslation((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 }
@@ -686,10 +723,12 @@ void cArray_cXformNodePtr_Begin(It6F6E0* it, void* c);
 
 
 
+
 #if 0 /* merge_units */
 void cArray_cXformNodePtr_End(It6F6E0* it, void* c);
 #endif /* merge_units */
 #define cArray_cXformNodePtr_End(a0, a1) (cArray_cXformNodePtr_End((void *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -700,6 +739,7 @@ int cArray_cXformNodePtr_ConstIterator_opNe(It6F6E0* a, It6F6E0* b);
 
 
 
+
 #if 0 /* merge_units */
 void** cArray_cXformNodePtr_ConstIterator_opMul(It6F6E0* it);
 #endif /* merge_units */
@@ -707,10 +747,12 @@ void** cArray_cXformNodePtr_ConstIterator_opMul(It6F6E0* it);
 
 
 
+
 #if 0 /* merge_units */
 void cArray_cXformNodePtr_ConstIterator_opInc(It6F6E0* it);
 #endif /* merge_units */
 #define cArray_cXformNodePtr_ConstIterator_opInc(a0) (cArray_cXformNodePtr_ConstIterator_opInc((void *)(a0))) /* merge_units */
+
 
 
 
@@ -828,10 +870,12 @@ void cMatrix_InvertRot(M_F920* m);
 
 
 
+
 #if 0 /* merge_units */
 int cMatrix_IsZeroTranslation(M_F920* m);
 #endif /* merge_units */
 #define cMatrix_IsZeroTranslation(a0) (cMatrix_IsZeroTranslation((void *)(a0))) /* merge_units */
+
 
 
 
@@ -842,10 +886,12 @@ V_F920* cMatrix_GetTranslation(M_F920* m);
 
 
 
+
 #if 0 /* merge_units */
 void cVector_ctor_cVectorR(V_F920* d, V_F920* s);
 #endif /* merge_units */
 #define cVector_ctor_cVectorR(a0, a1) (cVector_ctor_cVectorR((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 
@@ -856,10 +902,12 @@ void cVector_NegateXYZ(V_F920* v);
 
 
 
+
 #if 0 /* merge_units */
 void cVector_Rotate_cMatrixR(V_F920* v, M_F920* m);
 #endif /* merge_units */
 #define cVector_Rotate_cMatrixR(a0, a1) ((void)cVector_Rotate_cMatrixR((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 
@@ -870,10 +918,12 @@ void cMatrix_SetTranslation(M_F920* m, V_F920* v);
 
 
 
+
 #if 0 /* merge_units */
 void cArray_cXformNodePtr_Begin(It_F920* it, void* c);
 #endif /* merge_units */
 #define cArray_cXformNodePtr_Begin(a0, a1) (cArray_cXformNodePtr_Begin((void *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -884,10 +934,12 @@ void cArray_cXformNodePtr_End(It_F920* it, void* c);
 
 
 
+
 #if 0 /* merge_units */
 int cArray_cXformNodePtr_ConstIterator_opNe(It_F920* a, It_F920* b);
 #endif /* merge_units */
 #define cArray_cXformNodePtr_ConstIterator_opNe(a0, a1) (cArray_cXformNodePtr_ConstIterator_opNe((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 
@@ -898,10 +950,12 @@ void** cArray_cXformNodePtr_ConstIterator_opMul(It_F920* it);
 
 
 
+
 #if 0 /* merge_units */
 void cArray_cXformNodePtr_ConstIterator_opInc(It_F920* it);
 #endif /* merge_units */
 #define cArray_cXformNodePtr_ConstIterator_opInc(a0) (cArray_cXformNodePtr_ConstIterator_opInc((void *)(a0))) /* merge_units */
+
 
 
 
@@ -1032,3 +1086,276 @@ Rel* std_vector_cXformNodePtr_ctor(Rel* r) {
 static inline void merge_flush_func_0036FCD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0036FCD0 */
+
+/* merge_units: begin func_0036FCF0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/* 64-byte lq/sq copy as GCC-style volatile asm; the unused `xx` reproduces retail's dead addiu */
+struct M4 { __int128 r[4]; };
+static inline void GQR(void* d, const void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
+extern "C" {
+extern char D_004DF640[];
+}
+struct R { int a, b, c; unsigned char own; };
+#if 0 /* merge_units */
+extern "C" R* std_vector_cXformNodePtr_ctor(R* r);
+#endif /* merge_units */
+#define std_vector_cXformNodePtr_ctor(a0) ((R *)std_vector_cXformNodePtr_ctor((Rel *)(a0))) /* merge_units */
+
+struct XBase {
+    void* vt;
+    char pad04[0xC];
+    M4 m;
+    unsigned char dirty;
+};
+struct X : XBase {
+    M4 w;
+    int a0;
+    R rel;
+};
+extern "C" X* cXformNode_ctor_cMatrixR(X* x0, M4* m)
+{
+    R* r;
+    X* x = x0;
+    M4* d2; M4* d;
+    x->vt = D_004DF6A0;
+    d = &x->m; GQR(d, m);
+    x->dirty = 1;
+    x->vt = D_004DF640;
+    void* xx = &x->w; /* dead on purpose: retail keeps this addiu */
+    d2 = &x->w; GQR(d2, m);
+    x->a0 = 0;
+    r = &x->rel; std_vector_cXformNodePtr_ctor(r); r->own = 1;
+    return x;
+}
+#undef std_vector_cXformNodePtr_ctor /* merge_units */
+static inline void merge_flush_func_0036FCF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0036FCF0 */
+
+/* merge_units: begin func_0036FDA0 */
+#pragma push /* merge_units */
+#define std_vector_cXformNodePtr_ctor(a0) ((R *)std_vector_cXformNodePtr_ctor((Rel *)(a0))) /* merge_units */
+#pragma cplusplus on
+
+extern "C" {
+extern M4 g_IdentityMatrix;
+}
+extern "C" X* cXformNode_ctor_void(X* x0)
+{
+    R* r;
+    X* x = x0;
+    const M4* s2;
+    M4* d2;
+    const M4* s;
+    M4* d;
+    x->vt = D_004DF6A0;
+    s = &g_IdentityMatrix; d = &x->m; GQR(d, s);
+    x->dirty = 1;
+    x->vt = D_004DF640;
+    void* xx = &x->w; /* dead on purpose: retail keeps this addiu */
+    s2 = &g_IdentityMatrix; d2 = &x->w; GQR(d2, s2);
+    x->a0 = 0;
+    r = &x->rel; std_vector_cXformNodePtr_ctor(r); r->own = 1;
+    return x;
+}
+#undef std_vector_cXformNodePtr_ctor /* merge_units */
+static inline void merge_flush_func_0036FDA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0036FDA0 */
+
+/* merge_units: begin func_0036FE60 */
+#pragma push /* merge_units */
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_36FE60;
+typedef struct { V4_36FE60 r[4]; } M_36FE60;
+static inline M_36FE60* QuatToMtx_36FE60(M_36FE60* a, V4_36FE60* b)
+{
+    asm {
+        lqc2 vf1, 0x0(b)
+        vadd.xyzw vf2, vf1, vf1
+        vaddw.xyz vf3, vf0, vf0w
+        vmulx.w vf8, vf0, vf0x
+        vmulx.w vf9, vf0, vf0x
+        vmuly.xyzw vf5, vf1, vf2y
+        vmulz.xyzw vf6, vf1, vf2z
+        vmulx.xyzw vf4, vf1, vf2x
+        vmulx.w vf10, vf0, vf0x
+        vsubay.x ACC, vf3, vf5y
+        vmsubz.x vf8, vf3, vf6z
+        vsubw.x vf9, vf5, vf6w
+        vaddw.x vf10, vf6, vf5w
+        vaddw.y vf8, vf4, vf6w
+        vsubax.y ACC, vf3, vf4x
+        vmsubz.y vf9, vf3, vf6z
+        vsubw.y vf10, vf6, vf4w
+        vsubw.z vf8, vf4, vf5w
+        vaddw.z vf9, vf5, vf4w
+        vsubax.z ACC, vf3, vf4x
+        vmsuby.z vf10, vf3, vf5y
+        sqc2 vf0, 0x30(a)
+        sqc2 vf8, 0x0(a)
+        sqc2 vf9, 0x10(a)
+        sqc2 vf10, 0x20(a)
+    }
+    return a;
+}
+static inline void MulRot_36FE60(M_36FE60* s, M_36FE60* d, M_36FE60* r)
+{
+    asm {
+        lqc2 vf4, 0x0(r)
+        lqc2 vf5, 0x10(r)
+        lqc2 vf6, 0x20(r)
+        lqc2 vf8, 0x0(s)
+        lqc2 vf9, 0x10(s)
+        lqc2 vf10, 0x20(s)
+        lqc2 vf11, 0x30(s)
+        vmulax.xyz ACC, vf4, vf8x
+        vmadday.xyz ACC, vf5, vf8y
+        vmaddz.xyz vf8, vf6, vf8z
+        vmulax.xyz ACC, vf4, vf9x
+        vmadday.xyz ACC, vf5, vf9y
+        vmaddz.xyz vf9, vf6, vf9z
+        vmulax.xyz ACC, vf4, vf10x
+        vmadday.xyz ACC, vf5, vf10y
+        vmaddz.xyz vf10, vf6, vf10z
+        vmulax.xyz ACC, vf4, vf11x
+        vmadday.xyz ACC, vf5, vf11y
+        vmaddz.xyz vf11, vf6, vf11z
+        sqc2 vf8, 0x0(d)
+        sqc2 vf9, 0x10(d)
+        sqc2 vf10, 0x20(d)
+        sqc2 vf11, 0x30(d)
+    }
+}
+#pragma opt_common_subs off
+void cXform_Rotate_cQuaternionR(V4_36FE60* a, V4_36FE60* q)
+{
+    M_36FE60 rot;
+    QuatToMtx_36FE60(&rot, q);
+    MulRot_36FE60((M_36FE60*)(a + 1), (M_36FE60*)(a + 1), &rot);
+}
+static inline void merge_flush_func_0036FE60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0036FE60 */
+
+/* merge_units: begin func_0036FF40 */
+#pragma push /* merge_units */
+void cXform_Rotate_cMatrixR(V4* a, V4* b) {
+    char* pv1 = (char*)a + 0x10;
+    asm {
+        lqc2 vf4, 0x0(b)
+        lqc2 vf5, 0x10(b)
+        lqc2 vf6, 0x20(b)
+        lqc2 vf8, 0x0(pv1)
+        lqc2 vf9, 0x10(pv1)
+        lqc2 vf10, 0x20(pv1)
+        lqc2 vf11, 0x30(pv1)
+        vmulax.xyz ACC, vf4, vf8x
+        vmadday.xyz ACC, vf5, vf8y
+        vmaddz.xyz vf8, vf6, vf8z
+        vmulax.xyz ACC, vf4, vf9x
+        vmadday.xyz ACC, vf5, vf9y
+        vmaddz.xyz vf9, vf6, vf9z
+        vmulax.xyz ACC, vf4, vf10x
+        vmadday.xyz ACC, vf5, vf10y
+        vmaddz.xyz vf10, vf6, vf10z
+        vmulax.xyz ACC, vf4, vf11x
+        vmadday.xyz ACC, vf5, vf11y
+        vmaddz.xyz vf11, vf6, vf11z
+        sqc2 vf8, 0x0(pv1)
+        sqc2 vf9, 0x10(pv1)
+        sqc2 vf10, 0x20(pv1)
+        sqc2 vf11, 0x30(pv1)
+    }
+}
+static inline void merge_flush_func_0036FF40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0036FF40 */
+
+/* merge_units: begin func_0036FFB0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Obj370000 virtual (vtable D_004DF6A0 slot 8).
+ */
+
+
+/* Address of the object's 3x4 matrix. */
+Mtx34* cXform_GetMatrix_ParentRelative(Obj370000* self) {
+    return &self->mtx;
+}
+static inline void merge_flush_func_0036FFB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0036FFB0 */
+
+/* merge_units: begin func_0036FFC0 */
+#pragma push /* merge_units */
+#pragma peephole off
+typedef struct { char pad[0x40]; Vec4 v; } S;
+/* Copies the vector at +0x40 of src into dst. */
+void cXform_GetTranslation_ParentRelative(Vec4* dst, S* src) { *dst = src->v; }
+static inline void merge_flush_func_0036FFC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0036FFC0 */
+
+/* merge_units: begin func_0036FFD0 */
+#pragma push /* merge_units */
+typedef struct { __int128 q[4]; } M36FFD0;
+typedef struct { char pad[0x10]; M36FFD0 m; } S36FFD0;
+#pragma peephole off
+void cXform_SetMatrix_ParentRelative(S36FFD0* dst, M36FFD0* src)
+{
+    M36FFD0* d = &dst->m;
+    __int128 qa, qb;
+    qa = src->q[0]; qb = src->q[1];
+    d->q[0] = qa; qa = src->q[2];
+    d->q[1] = qb; qb = src->q[3];
+    d->q[2] = qa;
+    d->q[3] = qb;
+}
+#pragma peephole reset
+static inline void merge_flush_func_0036FFD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0036FFD0 */
+
+/* merge_units: begin func_00370000 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Obj370000 virtual (vtable D_004DF6A0 slot 12).
+ */
+
+
+/* Copy a 3x4 matrix into self->mtx (xyz of each row first, then the w column). */
+void cXform_SetRotationMatrix_ParentRelative(Obj370000* self, Mtx34* src) {
+    self->mtx.m[0][0] = src->m[0][0];
+    self->mtx.m[0][1] = src->m[0][1];
+    self->mtx.m[0][2] = src->m[0][2];
+    self->mtx.m[1][0] = src->m[1][0];
+    self->mtx.m[1][1] = src->m[1][1];
+    self->mtx.m[1][2] = src->m[1][2];
+    self->mtx.m[2][0] = src->m[2][0];
+    self->mtx.m[2][1] = src->m[2][1];
+    self->mtx.m[2][2] = src->m[2][2];
+    self->mtx.m[0][3] = src->m[0][3];
+    self->mtx.m[1][3] = src->m[1][3];
+    self->mtx.m[2][3] = src->m[2][3];
+}
+static inline void merge_flush_func_00370000(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00370000 */
+
+/* merge_units: begin func_00370070 */
+#pragma push /* merge_units */
+#pragma peephole off
+
+typedef struct { char pad[0x40]; Q v; } Obj40;
+
+/* Copies a quadword into the object's field at +0x40. */
+void cXform_SetTranslation_ParentRelative(Obj40* obj, Q* v)
+{
+    obj->v = *v;
+}
+static inline void merge_flush_func_00370070(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00370070 */

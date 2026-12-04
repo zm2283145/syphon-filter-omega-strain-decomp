@@ -188,7 +188,7 @@ extern char* std_basic_string_char_char_traits_char_c_str(String*);
 char* std_basic_string_char_char_traits_char_c_str(void*); /* merge_units */
 #define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
 
-extern void String_Dtor(String*, int);
+extern void* String_Dtor(void*, short);
 
 void GuiLobbyScreen_ContactInviteAgent(O33* self, int buddy, char* name)
 {

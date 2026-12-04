@@ -108,7 +108,7 @@ extern void func_003E46F0(Sub* s, V4* v);
 extern void func_003E46E0(Sub* s, float f);
 extern void** cNetObj_GetNetSystem(int id);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Msg* m, void* o, int a, int b);
-extern void cMessage_dtor(Msg* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 
 #pragma opt_propagation off
 #pragma opt_common_subs off

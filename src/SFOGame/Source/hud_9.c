@@ -262,7 +262,7 @@ struct Marker_H { char pad[0x60]; Sprite_H* f60; char pad64[0xC]; V4_H pos; };
 struct Ent_H { char pad[8]; int id; Sprite_H* sprite; Marker_H* marker; float dist; unsigned char b18; };
 struct Node_H { Node_H* prev; Node_H* next; Ent_H* data; };
 struct Str_H { char pad[0xC]; };
-extern "C" { void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_H* s, const char* c); const char* std_basic_string_char_char_traits_char_c_str(Str_H* s); void String_Dtor(Str_H* s, int f); }
+extern "C" { void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_H* s, const char* c); const char* std_basic_string_char_char_traits_char_c_str(Str_H* s); void* String_Dtor(void* s, short f); }
 struct Hud_H { char pad[0x40]; float f40, f44, f48, f4C; char pad50[0x6E8 - 0x50]; char list[4]; };
 
 extern "C" {

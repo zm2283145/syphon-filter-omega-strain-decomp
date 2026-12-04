@@ -51,7 +51,7 @@ void func_00296F20(void*); /* merge_units */
 #define func_00296F20(a0) (func_00296F20((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void std_vector_deleter_tRequirementInfo_dtor(L34EA00* l, int flags);
+extern void* std_vector_deleter_tRequirementInfo_dtor(void* l, short flags);
 #endif /* merge_units */
 void* std_vector_deleter_tRequirementInfo_dtor(void* self, short deleteFlag); /* merge_units */
 #define std_vector_deleter_tRequirementInfo_dtor(a0, a1) ((void)std_vector_deleter_tRequirementInfo_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -151,7 +151,7 @@ extern void func_00296F20(AwardVec_4EC00*);
 #define func_00296F20(a0) (func_00296F20((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void std_vector_deleter_tRequirementInfo_dtor(AwardVec_4EC00*, int);
+extern void* std_vector_deleter_tRequirementInfo_dtor(void*, short);
 #endif /* merge_units */
 #define std_vector_deleter_tRequirementInfo_dtor(a0, a1) ((void)std_vector_deleter_tRequirementInfo_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

@@ -13,7 +13,7 @@
 extern "C" {
 GuiStreamString* std_basic_string_char_char_traits_char_ctor_charP(GuiStreamString* result, const char* text);
 void std_basic_string_char_char_traits_char_assign_basicstringR(GuiStreamString* destination, const GuiStreamString* source);
-void String_Dtor(GuiStreamString* string, int flags);
+void* String_Dtor(void* string, short flags);
 }
 
 static inline const char* read_string(char** cursor)
@@ -76,9 +76,9 @@ ChildIterator std_list_deleter_voidPtr_begin_void(ChildList* list);
 void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator& source);
 ChildIterator std_list_GuiWidgetPtr_end(ChildList* list);
 void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator& source);
-void cLList_GuiWidgetPtr_dtor(ChildList* list, int flags);
+void* cLList_GuiWidgetPtr_dtor(void* list, short flags);
 #if 0 /* merge_units */
-void String_Dtor(void* string, int flags);
+void* String_Dtor(void* string, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((GuiStreamString *)(a0), (a1))) /* merge_units */
 

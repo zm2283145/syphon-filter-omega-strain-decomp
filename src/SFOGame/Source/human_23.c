@@ -83,9 +83,9 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_898F0* s);
 float func_0018A2C0(Sel_898F0* s);
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, Vec4_898F0* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void func_001BE5A0(void* p, int f);
+void* func_001BE5A0(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void func_0018A210(void);
+void* func_0018A210(void* self, short deleteFlag);
 void cHuman_ResetAnimationSliderValuesToDefaults(Act_898F0* a);
 #if 0 /* merge_units */
 unsigned char AnimPriority_Helper3(void* bits, int index);

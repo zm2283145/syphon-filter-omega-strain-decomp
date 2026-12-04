@@ -24,7 +24,7 @@ int HasBonusLevel__10cAgentDataF1(int, __int128);
 __int128 nGlobalization_MakeTag(char*);
 char* nGlobalization_GetStringTag(int);
 int String_CompareNoCase(char*, char*);
-void func_00299360(List_7020*, int);
+void* func_00299360(void*, short);
 
 #pragma opt_strength_reduction off
 void GuiCommandCenter_ValidateMissions(char* self) {

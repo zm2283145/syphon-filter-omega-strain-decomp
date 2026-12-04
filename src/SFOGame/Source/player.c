@@ -75,7 +75,7 @@ extern void cRestoreBodyMsg_Pack();
 void * const D_004DC7D0[8] = { (void*)0x0, (void*)0x0, (void*)cRestoreBodyMsg_dtor, (void*)cRestoreBodyMsg_Clone, (void*)cRestoreBodyMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 extern void cMessage_ctor_cMessageNameR(Msg_RB* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_RB* msg, void* target, int flags);
-extern void cMessage_dtor(Msg_RB* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern Plr_RB* cGOBJ_SOBJ_convert(void* o);
 int Script_RestoreBody(void** args)
 {

@@ -83,7 +83,7 @@ static inline void merge_flush_func_001B29A0(void) {}
 #pragma cplusplus on
 struct V4_1B2A00 { __int128 q; V4_1B2A00() {} };
 extern "C" {
-void cHermiteSplineWithScaledDuration_cVector_dtor(void* p, int f);
+void* cHermiteSplineWithScaledDuration_cVector_dtor(void* p, short f);
 void* opNew_uint_voidP(unsigned int size, void* p);
 void cHermiteSplineWithScaledDuration_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR_etc(void* c, V4_1B2A00* a, V4_1B2A00* b, V4_1B2A00* d, V4_1B2A00* e, float t);
 }

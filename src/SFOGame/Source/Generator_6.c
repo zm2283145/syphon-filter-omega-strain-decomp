@@ -21,7 +21,7 @@ int cMessage_ctor_cMessageNameR(void* msg, void* name); /* merge_units */
 
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt21D6C0* e, void* obj, int a, int b);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt21D6C0* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -234,7 +234,7 @@ int NetGetMyClientIndex(int* slot, int v);
 int cNetObj_GetOwner(int id);
 int cMessage_ctor_cMessageNameR(void* msg, void* name);
 #if 0 /* merge_units */
-int cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 

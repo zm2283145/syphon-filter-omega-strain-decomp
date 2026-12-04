@@ -61,7 +61,7 @@ extern "C" P1C9F10* cSkaAnimAnchorListEntry_dtor(P1C9F10* self, short deleteFlag
 typedef struct { char d[0x180]; } g2E180;
 typedef struct { int pad0; int size; g2E180* data; } g2Vec180;
 #if 0 /* merge_units */
-extern void cSkaAnimAnchorListEntry_dtor(g2E180* e, int flag);
+extern void* cSkaAnimAnchorListEntry_dtor(void* e, short flag);
 #endif /* merge_units */
 #define cSkaAnimAnchorListEntry_dtor(a0, a1) ((void)cSkaAnimAnchorListEntry_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

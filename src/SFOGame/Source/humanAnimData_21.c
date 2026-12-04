@@ -19,7 +19,7 @@ extern char D_004A3A20[];
 extern void* cString16N_3_ctor_charP(void*, void*);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, float, float, int);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
-extern void cSkaAnim_dtor(void*, int);
+extern void* cSkaAnim_dtor(void*, short);
 extern float Deg2Rad(float);
 extern void* cEulerAngle_T_1_2_ctor_float_float_float(void*, float, float, float);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier_cEulerAngleTR_etc(void*, void*, void*, int, void*, int);
@@ -29,7 +29,7 @@ extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSe
 extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*);
 extern void cQuaternion_GetIdentity(void*);
 extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*);
-extern void cSkaSlider_dtor(void*, int);
+extern void* cSkaSlider_dtor(void*, short);
 extern void cSkaBlendSequenceItem_dtor(void*, int);
 extern void cSkaBlendSequenceExtents_dtor(void*, int);
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int);
@@ -195,7 +195,7 @@ extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(Handle* h, void* o
 #define cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(a0, a1, a2, a3) (cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR((void *)(a0), (a1), (void *)(a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cSkaAnim_dtor(Binding* b, int flags);
+extern void* cSkaAnim_dtor(void* b, short flags);
 #endif /* merge_units */
 #define cSkaAnim_dtor(a0, a1) (cSkaAnim_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -240,7 +240,7 @@ extern Slider* cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(Slider*
 #define cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(a0, a1, a2, a3, a4, a5) (cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc((void *)(a0), (a1), (void *)(a2), (a3), (a4), (void *)(a5))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cSkaSlider_dtor(Slider* s, int flags);
+extern void* cSkaSlider_dtor(void* s, short flags);
 #endif /* merge_units */
 #define cSkaSlider_dtor(a0, a1) (cSkaSlider_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -368,7 +368,7 @@ extern void* cString16N_2_ctor_cStringR(void*, void*);
 #endif /* merge_units */
 char * cString16N_2_ctor_cStringR(); /* merge_units */
 
-extern void String_Dtor_138350(void*, int);
+extern void* String_Dtor_138350(void*, short);
 /* Builds the "blend" selector node over the graph made by BuildAnimationNode_ForRotatingANonTranslatingAnimation and registers it. */
 #pragma optimization_level 1
 int BuildAnimationBlend_ForRotatingANonTranslatingAnimation(void* p0, void* p1, void* p2, void* p3, void* p4, void* p5, void* p6, float f0, float f1, void* p7)

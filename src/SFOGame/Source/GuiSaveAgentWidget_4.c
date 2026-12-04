@@ -237,7 +237,7 @@ extern Wrap_4422D0 g_MemCard;
 
 extern char D_00499C70[];
 Vec_4422D0* std_vector_charPtr_ctor_void_2(Vec_4422D0* v);
-void std_vector_charPtr_dtor_void_2(Vec_4422D0* v, short del);
+void* std_vector_charPtr_dtor_void_2(void* v, short del);
 void cMemCard_GetFilenames(Wrap_4422D0* o, Vec_4422D0* v);
 char** std_vector_charPtr_opIndex_uint_2(Vec_4422D0* v, int i);
 char* strchr(const char* s, int c);

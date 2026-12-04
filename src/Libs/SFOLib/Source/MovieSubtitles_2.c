@@ -161,7 +161,7 @@ static char D_004BEEE0[] = "Color";
 
 extern "C" {
 void std_basic_string_char_char_traits_char_ctor_charP(Key_410630* s, const char* c);
-void String_Dtor(Key_410630* s, short f);
+void* String_Dtor(void* s, short f);
 int cString_Find(void* line, void* key);
 char* cString_CStr(void* line);
 int cString_Length(Key_410630* key);

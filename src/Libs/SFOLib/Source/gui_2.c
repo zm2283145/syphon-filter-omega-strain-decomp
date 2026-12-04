@@ -145,7 +145,7 @@ void* GuiManager_ctor(void* p);
 Canvas414900* AbstractWidgetClassRep_Create(const char* name);
 void std_basic_string_char_char_traits_char_ctor_charP(Str414900* s, const char* cs);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str414900* dst, Str414900* src);
-void String_Dtor(Str414900* s, int flags);
+void* String_Dtor(void* s, short flags);
 }
 
 static inline void* Alloc414900(int n, int line) { AllocGuard g; return cMemMan_Allocate(0, n, D_004BEFB0, line); }

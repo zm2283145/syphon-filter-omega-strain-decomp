@@ -39,7 +39,7 @@ int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */
 
 void cNetObj_SendMessage_int_cMessageR_int_int(int to, Msg_E930* m, int a, int b);
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_E930* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -124,7 +124,7 @@ extern void cMessage_ctor_cMessageNameR(EventMsg* msg, void* type);
 
 extern void ClearInteract_void(void);
 #if 0 /* merge_units */
-extern void cMessage_dtor(EventMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -154,7 +154,7 @@ static inline void merge_flush_func_0045EB70(void) {} /* merge_units */
 int cMessage_ctor_cMessageNameR(char **, char *);                       
 int cNetMsg_GetInt(int *);                            
 #if 0 /* merge_units */
-int cMessage_dtor(char **, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
                            

@@ -47,7 +47,7 @@ Rel* func_00296FA0(Rel* r); /* merge_units */
 #define func_00296FA0(a0) ((void)func_00296FA0((Rel *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void func_00299360(Rows_96B70*, int);
+extern void* func_00299360(void*, short);
 #endif /* merge_units */
 void* func_00299360(void* self, short deleteFlag); /* merge_units */
 #define func_00299360(a0, a1) ((void)func_00299360((void *)(a0), (short)(a1))) /* merge_units */
@@ -59,7 +59,7 @@ Rel* func_00296F20(Rel* r); /* merge_units */
 #define func_00296F20(a0) ((void)func_00296F20((Rel *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void std_vector_deleter_tRequirementInfo_dtor(AwardVec_96B70*, int);
+extern void* std_vector_deleter_tRequirementInfo_dtor(void*, short);
 #endif /* merge_units */
 void* std_vector_deleter_tRequirementInfo_dtor(void* self, short deleteFlag); /* merge_units */
 #define std_vector_deleter_tRequirementInfo_dtor(a0, a1) ((void)std_vector_deleter_tRequirementInfo_dtor((void *)(a0), (short)(a1))) /* merge_units */

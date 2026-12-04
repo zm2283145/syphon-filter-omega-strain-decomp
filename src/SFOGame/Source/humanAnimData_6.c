@@ -17,7 +17,7 @@ typedef struct { B10 m2C0; B8 m2D0; B10 m2D8; B8 m2E8; B10 m2F0; } S2C0;
 extern void* cString16N_3_ctor_charP(void*, void*);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_int_eAxisOfMotion(void*, void*, void*, int, int);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
-extern void cSkaAnim_dtor(void*, int);
+extern void* cSkaAnim_dtor(void*, short);
 extern void* cEulerAngle_T_1_2_ctor_float_float_float(void*, float, float, float);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, float, float, int);
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*);
@@ -26,7 +26,7 @@ extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSe
 extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*);
 extern void cQuaternion_GetIdentity(void*);
 extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*);
-extern void cSkaSlider_dtor(void*, int);
+extern void* cSkaSlider_dtor(void*, short);
 extern void cSkaBlendSequenceItem_dtor(void*, int);
 extern void cSkaBlendSequenceExtents_dtor(void*, int);
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int);
@@ -108,15 +108,15 @@ extern void cSkaSwitchItem_ctor_cString16NR_cSkaAnimationSetR_cSkaInitListOfPoin
 extern void* cSkaInitListOfPointers_cSkaSwitchItem_opShl(void*, void*);
 extern void cSkaSwitch_ctor(void*, int, void*, void*);
 extern void cSkaSwitch_dtor(void*, int);
-extern void cSkaSwitchItem_dtor(void*, int);
-extern void cSkaInitListOfPointers_cSkaTransBLEND_dtor(void*, int);
-extern void cSkaInitListOfPointers_cSkaSwitchItem_dtor(void*, int);
+extern void* cSkaSwitchItem_dtor(void*, short);
+extern void* cSkaInitListOfPointers_cSkaTransBLEND_dtor(void*, short);
+extern void* cSkaInitListOfPointers_cSkaSwitchItem_dtor(void*, short);
 extern void* cSkaPlaybackGroupId_ctor_int(void*, int);
 extern void cSkaAnimationBlend_ctor(void*, void*, void*, void*);
 extern void* cString16N_2_ctor_charP(void*, void*);
 extern void cSkaAnimationSet_CreateAnimationBlend(void*, void*, void*);
 extern void cSkaAnimationBlend_dtor(void*, int);
-extern void cSkaTransBLEND_dtor(void*, int);
+extern void* cSkaTransBLEND_dtor(void*, short);
 /* Builds and registers one block of motion-graph nodes. */
 #pragma optimization_level 1
 void BuildAnimationBlend_Crawl(void* p0)

@@ -689,7 +689,7 @@ static inline void merge_flush_func_001EEDC0(void) {} /* merge_units */
 #pragma cplusplus on
 struct E1EEEC0 { int w[4]; };
 struct V1EEEC0 { int capacity; int count; E1EEEC0* data; };
-extern "C" void cEdgeGroup_dtor(E1EEEC0* e, int flags);
+extern "C" void* cEdgeGroup_dtor(void* e, short flags);
 extern "C" void std_vector_deleter_cEdgeGroup_clear(V1EEEC0* v)
 {
     E1EEEC0* first = v->data;

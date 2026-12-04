@@ -44,12 +44,12 @@ extern void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, void* 
 extern void EffectMsg_WrapRequest(EffectMsg* msg, SoundRequest* req);
 extern void QueueMessage_cMessageR_cSystemP_int(EffectMsg* msg, int target, int flags);
 #if 0 /* merge_units */
-extern void cFileMan_dtor(void* part, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(EffectMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -156,7 +156,7 @@ static inline void merge_flush_func_002C9D50(void) {}
 struct S2C9E20 { char pad[0x25C]; void* p25C; };
 extern "C" {
 void cHogFile_CloseHog(void* p);
-void cHogFile_dtor(void* p, short f);
+void* cHogFile_dtor(void* p, short f);
 }
 extern "C" void cGameFrontEnd_CloseZeusHog(S2C9E20* s)
 {
@@ -184,7 +184,7 @@ extern char D_0048B2F8[];
 char* Loc_GetCurrentLanguageName_Thunk(void);
 void* cHogFile_ctor(void* p);
 #if 0 /* merge_units */
-void cHogFile_dtor(void* p, int flags);
+void* cHogFile_dtor(void* p, short flags);
 #endif /* merge_units */
 #define cHogFile_dtor(a0, a1) (cHogFile_dtor((a0), (short)(a1))) /* merge_units */
 

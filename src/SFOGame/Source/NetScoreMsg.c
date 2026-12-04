@@ -50,7 +50,7 @@ extern char D_0052ACB0[], D_004DE5D0[];
 extern void cMessage_ctor_cMessageNameR(Msg316480* e, void* type);
 extern void** cNetObj_GetNetSystem(int);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Msg316480*, void*, int, int);
-extern void cMessage_dtor(Msg316480*, int);
+extern void* cMessage_dtor(void*, short);
 #pragma push
 #pragma opt_propagation off
 int cNetScoreMsg_ScoreMsgCallback(int a0, int a1, int a2, void* packet) {

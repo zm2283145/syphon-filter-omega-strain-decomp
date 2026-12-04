@@ -355,7 +355,7 @@ extern int* std_vector_int_opIndex_uint_2(Vec_74310* v, int i);
 int * std_vector_int_opIndex_uint_2(); /* merge_units */
 
 
-extern void func_0013A040(void* v, int flag);
+extern void* func_0013A040(void* v, short flag);
 #if 0 /* merge_units */
 extern void std_vector_imp_cObjectId_reserve(Vec_74310* v, int n);
 #endif /* merge_units */

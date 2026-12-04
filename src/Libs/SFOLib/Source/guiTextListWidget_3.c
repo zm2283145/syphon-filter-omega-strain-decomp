@@ -13,7 +13,7 @@ typedef struct { char* begin; char* end; char* cap; } String;
 typedef struct { String name; int unkC; int unk10; } NamedEntry;
 typedef struct { int unk0; int count; NamedEntry* data; } EntryVec;
 
-extern void String_Dtor(String* s, int flags);
+extern void* String_Dtor(void* s, short flags);
 
 static inline void NamedEntry_dtor(NamedEntry* e)
 {

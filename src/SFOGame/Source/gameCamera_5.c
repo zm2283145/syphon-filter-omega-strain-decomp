@@ -358,7 +358,7 @@ Player* cNetObj_GetPlayer(int i);
 int cGameCamera_CanSee(Cam* c, void* target);
 void cMessage_ctor_cMessageNameR(void* e, char* type);
 void QueueMessage_cMessageR_cSystemP_int(void* e, void* to, int f);
-void cMessage_dtor(void* e, int f);
+void* cMessage_dtor(void* e, short f);
 void cGameCamera_NextFrame(Cam* c, float dt);
 }
 

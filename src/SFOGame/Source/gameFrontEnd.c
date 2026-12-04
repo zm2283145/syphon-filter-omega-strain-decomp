@@ -216,7 +216,7 @@ V4_002C8840* cVector_ctor_float_float_float_float(V4_002C8840* o, float x, float
 void XLib_DrawSprites2(void* s);
 void XLib_NextFrame(void* s);
 void cFileMan_ctor_charP_cFileIOP_bool(void* s, char* name, int a, int b);
-void cFileMan_dtor(void* s, int a);
+void* cFileMan_dtor(void* s, short a);
 int cTexMan_AddTextureFromFile_cFileManR(void* m, void* s);
 void cTexMan_RemoveTexture(void* m, int idx, int a, int b);
 }
@@ -679,7 +679,7 @@ void* cSystemContainer_GetSystem(void* a, void* b);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
@@ -911,7 +911,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(FlagMsg* msg, void* target, int 
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(FlagMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

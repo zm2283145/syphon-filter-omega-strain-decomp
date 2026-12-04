@@ -96,9 +96,9 @@ void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(ValueMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
-void cMessage_dtor(void*, int); /* merge_units */
+void* cMessage_dtor(void*, short); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
@@ -202,7 +202,7 @@ void QueueMessage_cMessageR_cSystemP_int(Msg_3CCB00* m, void* target, int f);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_3CCB00* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

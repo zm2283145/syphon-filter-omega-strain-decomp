@@ -195,7 +195,7 @@ void* cGOBJ_GetClosestPlayer(void*, int); /* merge_units */
 Svc* cSystemContainer_GetSystem(void* a, void* b);
 int cMessage_ctor_cMessageNameR(void* m, void* type);
 #if 0 /* merge_units */
-int cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -363,7 +363,7 @@ int cMessage_ctor_cMessageNameR(void*, char*);
 
 int QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 #if 0 /* merge_units */
-int cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -467,7 +467,7 @@ int cMessage_ctor_cMessageNameR(Msg_220D70* msg, void* type);
 
 
 #if 0 /* merge_units */
-int cMessage_dtor(Msg_220D70* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -604,7 +604,7 @@ int cMessage_ctor_cMessageNameR(Msg_0FD0* m, void* type);
 
 void cEnableMsg_SendEnabled(Msg_0FD0* m, int id);
 #if 0 /* merge_units */
-int cMessage_dtor(Msg_0FD0* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -1097,7 +1097,7 @@ int strlen(const char *);
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 extern "C" {
-int cGOBJ_dtor(char *, int);
+void* cGOBJ_dtor(void*, short);
 int std_vector_int_dtor(char *, int);
 int std_list_cSafePtr_cGOBJ_dtor(char *, int);
 int std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter_listdeleter(int *, char *, int *, char **);

@@ -348,7 +348,7 @@ typedef struct { void* vt; int pad[8]; void* who; int pad2[3]; int whoId; int re
 typedef struct { int header; int receiverId; int whoId; } Arg26F1D0;
 extern void* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26F1D0* e, void* obj, int a, int b);
-extern void cMessage_dtor(Evt26F1D0* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #if 0 /* merge_units */
 extern char D_004DCD70[];
 #endif /* merge_units */
@@ -435,7 +435,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26F400* e, void* obj, int
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt26F400* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -516,7 +516,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26F610* e, void* obj, int
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt26F610* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -606,7 +606,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26F850* e, void* obj, int
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt26F850* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -701,7 +701,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26FA90* e, void* obj, int
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt26FA90* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((Evt26F1D0 *)(a0), (a1))) /* merge_units */
 
@@ -823,7 +823,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26FD50* e, void* obj, int
 #define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((Evt26F1D0 *)(a0), (a1), (a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt26FD50* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((Evt26F1D0 *)(a0), (a1))) /* merge_units */
 
@@ -943,7 +943,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Evt270030* e, void* obj, int
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt270030* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -1045,7 +1045,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Evt270210* e, void* obj, int
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt270210* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -1121,7 +1121,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Evt270390* e, void* obj, int
 #define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt270390* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

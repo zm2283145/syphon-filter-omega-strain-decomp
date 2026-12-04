@@ -20,7 +20,7 @@ extern char D_004DBAC0[];
 extern char D_004DCF10[];
 extern void cMessage_ctor_cMessageNameR(Msg* v, void* arg);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg* v, Obj* target, int a2);
-extern void cMessage_dtor(Msg* v, int flags);
+extern void* cMessage_dtor(void* v, short flags);
 extern void SfxLightEffect(M44* m, float a, float b);
 }
 struct Msg { void* vtable; char pad4[0x1C]; unsigned char b20; char pad21[3]; Obj* target; float a; float b;

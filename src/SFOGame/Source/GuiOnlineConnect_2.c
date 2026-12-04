@@ -123,7 +123,7 @@ int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029ED40* 
 Ag_0029ED40* cGameSystem_GetAgentData(void* mgr, int idx);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_0029ED40* s, const char* c);
 char* std_basic_string_char_char_traits_char_c_str(Str_0029ED40* s);
-void String_Dtor(Str_0029ED40* s, int flags);
+void* String_Dtor(void* s, short flags);
 #if 0 /* merge_units */
 G_0029ED40* Gui_Canvas(void);
 #endif /* merge_units */

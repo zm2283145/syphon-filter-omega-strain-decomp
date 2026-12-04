@@ -56,8 +56,8 @@ int cWeapon_StealAmmoFromInactiveWeapons(W_FB90* w, int n, int kind);
 void cSndFx_ctor_int_charP_cGOBJP_int(Req_FB90* r, int a, void* preset, int b, int c);
 void cPlaySoundMsg_ctor_cSndFxR(Snd_FB90* e, Req_FB90* r, void* owner);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-void cMessage_dtor(void* msg, int flags);
-void cFileMan_dtor(Str_FB90* s, int flag);
+void* cMessage_dtor(void* msg, short flags);
+void* cFileMan_dtor(void* s, short flag);
 
 void cWeapon_Reload(W_FB90* self)
 {

@@ -98,8 +98,8 @@ extern unsigned char D_0053B540;
 void cPlaySoundMsg_ctor_cSndFxR(Snd* e, void* r, void* owner);
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2* e, void* r, void* owner);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-void cMessage_dtor(void* m, int flags);
-void cFileMan_dtor(Str* s, int flag);
+void* cMessage_dtor(void* m, short flags);
+void* cFileMan_dtor(void* s, short flag);
 void cVisionFxMan_SetMode(void*, int, int);
 void cHud_UseNightVisionColors(void*, int);
 }
@@ -265,9 +265,9 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_L* s);
 float func_0018A2C0(Sel_L* s);
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void func_001BE5A0(void* p, int f);
+void* func_001BE5A0(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 void cHuman_ResetAnimationSliderValuesToDefaults(Npc* a);
 }
 
@@ -851,7 +851,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(void*, int);
+extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 

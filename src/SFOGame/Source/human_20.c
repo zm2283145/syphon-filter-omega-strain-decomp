@@ -46,8 +46,8 @@ extern char D_004DAE30[];
 extern void cSndFx_ctor_int_charP_cGOBJP_int(E4Req* r, int a, char* b, int c, int d);
 extern void cPlaySoundMsg_ctor_cSndFxR(E4Ev* e, E4Req* r, int preset);
 extern void QueueMessage_cMessageR_cSystemP_int(E4Ev* e, char* tgt, int n);
-extern void cFileMan_dtor(E4Str* s, int flag);
-extern void cMessage_dtor(E4Ev* e, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
+extern void* cMessage_dtor(void* e, short flag);
 void cHuman_HandleLadderStepEvent(int preset)
 {
     E4Req req;
@@ -144,12 +144,12 @@ void QueueMessage_cMessageR_cSystemP_int(SEv* e, char* tgt, int n);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((E4Ev *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void cFileMan_dtor(SStr* s, int flag);
+void* cFileMan_dtor(void* s, short flag);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((E4Str *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(SEv* e, int flag);
+void* cMessage_dtor(void* e, short flag);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((E4Ev *)(a0), (a1))) /* merge_units */
 

@@ -90,7 +90,7 @@ extern void* cEulerAngle_T_1_2_ctor_float_float_float(void*, float, float, float
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, float, float, int);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
 #if 0 /* merge_units */
-extern void cSkaAnim_dtor(void*, int);
+extern void* cSkaAnim_dtor(void*, short);
 #endif /* merge_units */
 #define cSkaAnim_dtor(a0, a1) ((void)cSkaAnim_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -115,7 +115,7 @@ extern void cString_ctor_charP(void*, void*);
 int cString_ctor_charP(); /* merge_units */
 
 extern void BuildAnimationBlend_ForRotatingANonTranslatingAnimation(void*, void*, void*, void*, int, int, int, float, float, int);
-extern void String_Dtor_138350(void*, int);
+extern void* String_Dtor_138350(void*, short);
 /* Builds and registers one block of motion-graph nodes. */
 #pragma optimization_level 1
 void BuildAnimations_JumpFallLand(void* p0)
@@ -366,7 +366,7 @@ typedef struct { B28 mF70; B8 mF98; } SF70;
 extern char D_004A0640[];
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_int_eAxisOfMotion(void*, void*, void*, int, int);
 #if 0 /* merge_units */
-extern void cSkaAnim_dtor(void*, int);
+extern void* cSkaAnim_dtor(void*, short);
 #endif /* merge_units */
 #define cSkaAnim_dtor(a0, a1) ((void)cSkaAnim_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -377,7 +377,7 @@ extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSe
 extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*);
 extern void cQuaternion_GetIdentity(void*);
 extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*);
-extern void cSkaSlider_dtor(void*, int);
+extern void* cSkaSlider_dtor(void*, short);
 extern void cSkaBlendSequenceItem_dtor(void*, int);
 extern void cSkaBlendSequenceExtents_dtor(void*, int);
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int);
@@ -390,21 +390,21 @@ extern void* cSkaInitListOfPointers_cSkaSwitchItem_opShl(void*, void*);
 extern void cSkaSwitch_ctor(void*, int, void*, void*);
 extern void cSkaSwitch_dtor(void*, int);
 #if 0 /* merge_units */
-extern void cSkaSwitchItem_dtor(void*, int);
+extern void* cSkaSwitchItem_dtor(void*, short);
 #endif /* merge_units */
 void* cSkaSwitchItem_dtor(void* self, short deleteFlag); /* merge_units */
 #define cSkaSwitchItem_dtor(a0, a1) ((void)cSkaSwitchItem_dtor((a0), (short)(a1))) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern void cSkaInitListOfPointers_cSkaTransBLEND_dtor(void*, int);
+extern void* cSkaInitListOfPointers_cSkaTransBLEND_dtor(void*, short);
 #endif /* merge_units */
 void* cSkaInitListOfPointers_cSkaTransBLEND_dtor(void* self, short deleteFlag); /* merge_units */
 #define cSkaInitListOfPointers_cSkaTransBLEND_dtor(a0, a1) ((void)cSkaInitListOfPointers_cSkaTransBLEND_dtor((a0), (short)(a1))) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern void cSkaInitListOfPointers_cSkaSwitchItem_dtor(void*, int);
+extern void* cSkaInitListOfPointers_cSkaSwitchItem_dtor(void*, short);
 #endif /* merge_units */
 void* cSkaInitListOfPointers_cSkaSwitchItem_dtor(void* self, short deleteFlag); /* merge_units */
 #define cSkaInitListOfPointers_cSkaSwitchItem_dtor(a0, a1) ((void)cSkaInitListOfPointers_cSkaSwitchItem_dtor((a0), (short)(a1))) /* merge_units */
@@ -415,7 +415,7 @@ extern float Deg2Rad(float);
 #define Deg2Rad(a0) (Deg2Rad((a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cSkaTransBLEND_dtor(void*, int);
+extern void* cSkaTransBLEND_dtor(void*, short);
 #endif /* merge_units */
 void* cSkaTransBLEND_dtor(void* self, short deleteFlag); /* merge_units */
 #define cSkaTransBLEND_dtor(a0, a1) ((void)cSkaTransBLEND_dtor((a0), (short)(a1))) /* merge_units */

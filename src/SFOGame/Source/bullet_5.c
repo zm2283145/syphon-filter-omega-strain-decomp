@@ -41,8 +41,8 @@ extern void cWaterFx_AddBody_cVectorR_float_float(void* fx, float a, float b);
 extern void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, void* name, int a, int b);
 extern void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(SoundMsg* msg, SoundRequest* req, Hit08* hit);
 extern void QueueMessage_cMessageR_cSystemP_int(SoundMsg* msg, void* target, int flags);
-extern void cFileMan_dtor(void* part, int flags);
-extern void cMessage_dtor(SoundMsg* msg, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
+extern void* cMessage_dtor(void* msg, short flags);
 
 /* On a flagged hit, spawns a water splash and broadcasts the impact sound. */
 void cBulletCollideContinueCallback_Trigger(void* self, Hit08* hit, HitFlags* info) {

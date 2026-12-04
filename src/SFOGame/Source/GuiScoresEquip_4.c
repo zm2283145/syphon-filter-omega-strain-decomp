@@ -244,7 +244,7 @@ void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void Monster_RestoreLockedPartsTex(void* p);
 void cMotionManager_FlushUpdateList(void);
 void GuiEquipmentModify_EmptyQue(void* p);
-void GuiWidget_dtor(void* p, int f);
+void* GuiWidget_dtor(void* p, short f);
 void operator_delete(void* p);
 }
 static inline void Del0035D1F0(V0035D1F0* o, int line)
@@ -419,7 +419,7 @@ void cArray_cTimedEvent_ctor_void(Y_D430* y);
 void cString16N_3_ctor_cString16NR(void* mr, Str_D430* s);
 void cSkaAnimCheckpoints_ctor_cSkaAnimCheckpointsR(Sel_D430* d, Sel_D430* s);
 #if 0 /* merge_units */
-void func_001BE5A0(Y_D430* y, int f);
+void* func_001BE5A0(void* y, short f);
 #endif /* merge_units */
 void* func_001BE5A0(void* self, short flags); /* merge_units */
 #define func_001BE5A0(a0, a1) ((void)func_001BE5A0((void *)(a0), (short)(a1))) /* merge_units */
@@ -431,7 +431,7 @@ void __destroy_array(void* array, void* dtor, unsigned int size, unsigned int co
 #define __destroy_array(a0, a1, a2, a3) (__destroy_array((a0), (a1), (unsigned int)(a2), (unsigned int)(a3))) /* merge_units */
 
 #if 0 /* merge_units */
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 #endif /* merge_units */
 void* func_0018A210(void* self, short flags); /* merge_units */
 #define func_0018A210(a0, a1) ((void)func_0018A210((a0), (short)(a1))) /* merge_units */

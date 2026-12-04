@@ -71,7 +71,7 @@ extern char D_004F5448[];
 extern char D_004DAED0[];
 extern void cMessage_ctor_cMessageNameR(void* m, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-extern void cMessage_dtor(void* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #if 0 /* merge_units */
 extern void cElevatorGOBJ_ChooseFloor(Lift_00214C90* l);
 #endif /* merge_units */
@@ -295,9 +295,9 @@ extern "C" void QueueMessage_cMessageR_cSystemP_int(ElevatorMsg* msg, void* queu
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
-extern "C" void cFileMan_dtor(void* member, int flag);
+extern "C" void* cFileMan_dtor(void* member, short flag);
 #if 0 /* merge_units */
-extern "C" void cMessage_dtor(ElevatorMsg* msg, int flag);
+extern "C" void* cMessage_dtor(void* msg, short flag);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

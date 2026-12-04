@@ -93,12 +93,12 @@ extern char g_Game[];
 extern const char* D_0048C160[];
 void std_basic_string_char_char_traits_char_ctor_charP(Str4E40* s, const char* text);
 void std_basic_string_char_char_traits_char_assign_basicstringR(void* dst, Str4E40* s);
-void String_Dtor(Str4E40* s, int flags);
+void* String_Dtor(void* s, short flags);
 W4E40* GuiWidget_FindChild_charP(void* o, char* name);
 void* cGameSystem_GetAgentData(void* p, int i);
 void func_00296FA0(L4E40* l);
 #if 0 /* merge_units */
-void func_00299360(L4E40* l, int flags);
+void* func_00299360(void* l, short flags);
 #endif /* merge_units */
 void* func_00299360(void* self, short deleteFlag); /* merge_units */
 #define func_00299360(a0, a1) ((void)func_00299360((void *)(a0), (short)(a1))) /* merge_units */
@@ -251,8 +251,8 @@ extern int g_Game;
 extern int D_004DADF0;
 extern void cStopSoundMsg_ctor_cSndFxR_bool(EventMsg*, void*, int);
 extern void QueueMessage_cMessageR_cSystemP_int(EventMsg*, void*, int);
-extern void cFileMan_dtor(void*, int);
-extern void cMessage_dtor(EventMsg*, int);
+extern void* cFileMan_dtor(void*, short);
+extern void* cMessage_dtor(void*, short);
 
 /* Clears the pending flag and sends an immediate event message for the target. */
 void GuiPersonnelMenu_StopPlayback(ObjF4* o) {

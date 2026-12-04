@@ -111,7 +111,7 @@ void * const D_004E1AC0[8] = { (void*)0x0, (void*)0x0, (void*)cNetInventoryMsg_d
 extern char D_004DCF10[];
 extern void cMessage_ctor_cMessageNameR(InvMsg_h5* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(InvMsg_h5* msg, void* target, int flags);
-extern void cMessage_dtor(InvMsg_h5* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern void std_vector_imp_tItem_insert(Inventory_h5* inv, InvPair_h5* pos, int n, InvPair_h5* val);
 #pragma opt_strength_reduction off
 int cInventory_Remove_int_int_bool(Inventory_h5* inv, int item, int n, int silent)

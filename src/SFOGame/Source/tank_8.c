@@ -33,7 +33,7 @@ extern char cNetCreateTankMsg_vtable[];
 extern char D_004DCF10[];
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
 extern void cNetCreateTankMsg_UnpackAndProcess(Msg* m, void* target);
-extern void cMessage_dtor(Msg* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 /* Builds a temporary message (value -1), sends it to target, then destroys it. */
 void cNetCreateTankMsg_NetReceive(void* target)
 {

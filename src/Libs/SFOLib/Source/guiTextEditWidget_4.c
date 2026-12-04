@@ -108,7 +108,7 @@ struct O_41A2C0 {
 };
 extern "C" {
 void std_basic_string_char_char_traits_char_ctor_charP(Str_41A2C0* s, char* c);
-void String_Dtor(Str_41A2C0* s, int f);
+void* String_Dtor(void* s, short f);
 void cString_Substr(Str_41A2C0* out, Str_41A2C0* s, int a, int b);
 void opAdd_cStringR_cStringR(Str_41A2C0* out, Str_41A2C0* a, Str_41A2C0* b);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str_41A2C0* d, Str_41A2C0* s);

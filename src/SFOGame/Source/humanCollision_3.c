@@ -30,7 +30,7 @@ static inline void merge_flush_func_001E0E50(void) {} /* merge_units */
 extern int std_vector_pod_int_opAssign(void*, void*);
 extern int std_vector_imp_cEdgeGroup_pop_back(Vec16Array*);
 #if 0 /* merge_units */
-extern int cEdgeGroup_dtor(FlagElem16*, int);
+extern void* cEdgeGroup_dtor(void*, short);
 #endif /* merge_units */
 void* cEdgeGroup_dtor(void* self, short deleteFlag); /* merge_units */
 #define cEdgeGroup_dtor(a0, a1) ((int)cEdgeGroup_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -470,7 +470,7 @@ extern cMessageName D_004A0318;
 extern char D_004DA950[], D_004E0840[], D_004E00E0[], D_004E0140[], D_004DAD40[];
 void cMessage_ctor_cMessageNameR(void* m, cMessageName* n);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */

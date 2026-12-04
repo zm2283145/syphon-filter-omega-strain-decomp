@@ -131,7 +131,7 @@ void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void CCI_Screen_ScreenCleanup(void* characters);
 void cFrontendSystem_DestroySkeletons(FrontEndScene* self, void* archives);
 void cMotionManager_UnInitStatics(void);
-void cLList_cHogFile_dtor(void* p, int f);
+void* cLList_cHogFile_dtor(void* p, short f);
 void cSystemContainer_dtor(void* p, int f);
 void operator_delete(void* p);
 }

@@ -215,7 +215,7 @@ void GuiBitmapWidget_UnloadBitmap(int arg0) {
 int cFileMan_EncodeFilename_charP_cHogFileR_bool();                   
 int std_basic_string_char_char_traits_char_c_str();                          
 int cString_Length();                             
-int cFileMan_dtor();                            
+void* cFileMan_dtor(void* self, short deleteFlag);                            
 int cFileMan_ctor_charP_cFileIOP_bool();                    
 int cFileMan_ctor_void();                               
 int cTexMan_AddTextureFromFile_cFileManR();                        

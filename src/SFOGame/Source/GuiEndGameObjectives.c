@@ -115,10 +115,10 @@ extern "C" void GuiEndGameObjectives_onWake();
 extern void * const D_004E17C0[];
 extern char D_004DF5C0[];
 void operator_delete(void* allocation);
-void cFileMan_dtor(void* self, int flags);
+void* cFileMan_dtor(void* self, short flags);
 void func_00461DC0(void* self, int flags);
 #if 0 /* merge_units */
-void GuiWidget_dtor(void* self, int flags);
+void* GuiWidget_dtor(void* self, short flags);
 #endif /* merge_units */
 #define GuiWidget_dtor(a0, a1) ((void)GuiWidget_dtor((a0), (short)(a1))) /* merge_units */
 

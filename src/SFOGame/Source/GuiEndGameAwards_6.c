@@ -43,8 +43,8 @@ extern char D_004DADF0[];
 extern char D_004DAE10[];
 extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEventMsg_45F4D0* msg, void* action, int flags);
 extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);
-extern void cFileMan_dtor(void* part, int flags);
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern void cSndFx_SetSndFx(void* action, int kind, char* voice, int a, int b);
 extern void SoundMsg_WrapAction(SoundMsg_45F4D0* msg, void* action);
 extern void GuiWidget_SendMessage(void* a, void* b, int c, int d, int e);
@@ -139,12 +139,12 @@ extern void QueueMessage_cMessageR_cSystemP_int(EventMsg*, void*, int);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cFileMan_dtor(void*, int);
+extern void* cFileMan_dtor(void*, short);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(EventMsg*, int);
+extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

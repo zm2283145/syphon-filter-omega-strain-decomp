@@ -322,7 +322,7 @@ void GuiArrayWidget_onSleep(guiTextArrayWidget* self);
 void GuiArrayWidget_onWake(guiTextArrayWidget* self);
 void GuiArrayWidget_onAdd(guiTextArrayWidget* self);
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
-void String_Dtor(void* string, int flags);
+void* String_Dtor(void* string, short flags);
 TextArrayWidgetChild* cTextArea_ctor(TextArrayWidgetChild* child, int x, int y,
                                   int width, int height, int resource, float* color);
 void* Gui_Manager(void);

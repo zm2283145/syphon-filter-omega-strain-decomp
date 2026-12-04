@@ -325,7 +325,7 @@ int cMemMan_Deallocate();
 #pragma cplusplus on
 extern "C" {
 extern char D_004DBD80[];
-void cGOBJ_dtor(void* p, int flag);
+void* cGOBJ_dtor(void* p, short flag);
 void cParticle_dtor(void* p, int flag);
 #if 0 /* merge_units */
 void operator_delete(void* p);

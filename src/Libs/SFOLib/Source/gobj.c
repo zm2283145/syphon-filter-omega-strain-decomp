@@ -88,7 +88,7 @@ extern char g_cDisableMsgClass[];
 extern char D_004E0860[];
 extern void cMessage_ctor_cMessageNameR(Msg003CC2D0* ev, void* desc);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg003CC2D0* ev, void* target, int flags);
-extern void cMessage_dtor(Msg003CC2D0* ev, int flags);
+extern void* cMessage_dtor(void* ev, short flags);
 /* Clear the busy flag and send a message to the object. */
 void SubScript_Disable(Obj003CC2D0* obj)
 {
@@ -125,7 +125,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(Visitor* v, void* target, int fl
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Visitor* v, int flags);
+extern void* cMessage_dtor(void* v, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

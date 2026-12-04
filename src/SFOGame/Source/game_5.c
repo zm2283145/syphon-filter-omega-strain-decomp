@@ -51,7 +51,7 @@ extern "C" unsigned char D_005721C0;
 extern "C" void cMessage_ctor_cMessageNameR(Msg_12FA60* m, void* type);
 extern "C" void QueueMessage_cMessageR_cSystemP_int(Msg_12FA60* m, void* target, int c);
 #if 0 /* merge_units */
-extern "C" void cMessage_dtor(Msg_12FA60* m, int f);
+extern "C" void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 extern "C" void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */

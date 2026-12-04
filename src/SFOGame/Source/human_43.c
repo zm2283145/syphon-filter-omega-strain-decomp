@@ -177,7 +177,7 @@ void* nGobjManager_LookupGOBJ_cObjectIdR(const int*);
 float Libc_Atan2f(float, float);
 void cMessage_ctor_cMessageNameR(void*, void*);
 void QueueMessage_cMessageR_cSystemP_int(const void*, void*, int);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 extern int D_004EE6B8;
 extern char g_ActorActionMsgClass[];
 extern char D_004E0840[], D_004E0140[];

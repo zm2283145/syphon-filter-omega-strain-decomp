@@ -242,7 +242,7 @@ void cMessage_ctor_cMessageNameR(void* m, void* t); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(AnimEvent* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -408,7 +408,7 @@ void cMessage_ctor_cMessageNameR(void* m, void* t);
 
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
@@ -465,9 +465,9 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_L* s);
 float func_0018A2C0(Sel_L* s);
 void cSkaRequestStream_AddRequest(void* ctl, void* id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void func_001BE5A0(void* p, int f);
+void* func_001BE5A0(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 X_L* cSkaAnimCheckpoints_ScheduleEvent(X_L* x, Range_L* r, int a, void* b);
 void* func_0018C6A0(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, Anm_L* m);

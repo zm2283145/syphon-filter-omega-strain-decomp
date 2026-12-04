@@ -63,7 +63,7 @@ typedef struct { char d[0x38]; } B38;
 typedef struct { char d[0x50]; } B50;
 extern void* cString16N_3_ctor_charP(void*, void*);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
-extern void cSkaAnim_dtor(void*, int);
+extern void* cSkaAnim_dtor(void*, short);
 extern void* cSkaAnimPlaybackRange_Normalized_ctor(void*, float, float);
 extern void* cEulerAngle_T_1_2_ctor_float_float_float(void*, float, float, float);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_2(void*, void*, void*, int, int, void*, void*, int, float, int, int);

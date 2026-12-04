@@ -158,7 +158,7 @@ struct Npc_2D63E0 {
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
 extern "C" char D_004E0840[]; 
 #if 0 /* merge_units */
-extern "C" void cMessage_dtor(void* msg, int flags);
+extern "C" void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -191,7 +191,7 @@ void cNetNPC_NodeReachedByLocalNpc(Npc_2D63E0* n, int a);
 void cMessage_ctor_cMessageNameR(void* msg, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);
 #if 0 /* merge_units */
-void cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 

@@ -110,7 +110,7 @@ extern "C" {
 extern char D_004E00E0[], D_004E0840[];
 void cCharActionMsg_ctor_cCharActionMsgR(Msg* d, const Msg* s);
 void cInteractParams_ctor_cInteractParamsR(void* d, const void* s);
-void cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 void cCharActionMsg_ctor_int_eParamType(Msg* m, signed char action, int flag);
 void cInteractParams_ctor_int_cQuatVecR_cGOBJP(void* d, int obj, Pl* pl, int z);
 }
@@ -312,9 +312,9 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_L* s);
 float func_0018A2C0(Sel_L* s);
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void func_001BE5A0(void* p, int f);
+void* func_001BE5A0(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 #if 0 /* merge_units */
 float cSkaParams_GetSliderValue(void* p, int i);
 #endif /* merge_units */
@@ -330,7 +330,7 @@ void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
@@ -691,7 +691,7 @@ void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 

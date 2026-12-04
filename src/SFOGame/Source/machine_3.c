@@ -26,7 +26,7 @@ int cHudLoading_Deactivate(int);
 int cHudLoading_dtor(int, int);
 int cHogFile_GetBlockName(char *, int);
 int cFileMan_Open(char *);
-int cFileMan_dtor(char *, int);
+void* cFileMan_dtor(void*, short);
 int cFileMan_ctor_void(char *);
 int cTexMan_RemoveTextureFromFile(int, char *);
 int cHogList_Close(char *, char *);

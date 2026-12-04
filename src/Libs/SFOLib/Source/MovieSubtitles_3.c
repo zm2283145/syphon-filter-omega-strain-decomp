@@ -614,7 +614,7 @@ static inline void merge_flush_func_00412BF0(void) {}
 #define NULL 0
 #pragma mpwc_relax on
 int std_basic_string_char_char_traits_char_ctor_charP(char *, int);                 
-int String_Dtor(char *, int);                            
+void* String_Dtor(void*, short);                            
 int std_basic_string_char_char_traits_char_find_basicstringR_uint(int, char *, int);                     
 extern char D_004BEDF8[];
 extern char D_004BEE08[];

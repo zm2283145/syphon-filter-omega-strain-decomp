@@ -71,7 +71,7 @@ extern char g_ActorActionMsgClass[];
 extern char D_004E0840[];
 extern void cMessage_ctor_cMessageNameR(TryStandMsg_e8* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(TryStandMsg_e8* msg, void* target, int flags);
-extern void cMessage_dtor(TryStandMsg_e8* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 int cPlayerControls_ExitCrawl_cHumanR(void* self, TryStandActor_e8* actor)
 {
     int blocked = ((actor->flags >> 4) & 1) && actor->phys && actor->phys->crouchBlock;

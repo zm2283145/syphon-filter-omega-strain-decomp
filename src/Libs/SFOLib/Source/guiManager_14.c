@@ -62,7 +62,7 @@ void cAllocator_node_deallocate_nodeP_uint_13(void* self, void* p)
 
 #include "loose04_types.h"
 
-extern int String_Dtor_138350(void* obj, int flags);
+extern void* String_Dtor_138350(void* obj, short flags);
 
 void* std_tree_pair_cString_value_compare_node_alloc_void_3(char* self) {
     return self + 4;

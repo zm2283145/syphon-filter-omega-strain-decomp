@@ -712,9 +712,9 @@ void MsgQueue_EraseFirstPending(void* q);
 void SoundMsg_WrapAction(cMessageX* m, const cSndFx* fx);
 void EffectMsg_WrapRequest(cMessageX* m, const cSndFx* fx);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* to, int immediate);
-void cFileMan_dtor(cFileMan* f, int flags);
+void* cFileMan_dtor(void* f, short flags);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 

@@ -35,7 +35,7 @@ char* std_basic_string_char_char_traits_char_c_str(Str4133B0* s);
 int cHogList_OpenFromHog(int h, char* name, int arc);
 int cHogList_Open(int h, char* name, int a, int b);
 void std_vector_imp_cString_insert(List4133B0* list, Str4133B0* pos, int n, Str4133B0* value);
-void String_Dtor(Str4133B0* s, int flags);
+void* String_Dtor(void* s, short flags);
 }
 
 #pragma push
@@ -85,14 +85,14 @@ char* std_basic_string_char_char_traits_char_c_str(Str4134B0* s);
 #define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((Str4133B0 *)(a0))) /* merge_units */
 
 void cFileMan_ctor_void(Hog4134B0* h);
-void cFileMan_dtor(Hog4134B0* h, int flags);
+void* cFileMan_dtor(void* h, short flags);
 void cFileMan_EncodeFilename_charP_cFileIOP_bool(Hog4134B0* h, char* name, int a, int b);
 void cFileMan_EncodeFilename_charP_cHogFileR_bool(Hog4134B0* h, char* name, int arc, int z);
 int cFileMan_Open(Hog4134B0* h);
 void std_basic_string_char_char_traits_char_ctor_charP(Str4134B0* s, char* src);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str4134B0* dst, Str4134B0* src);
 #if 0 /* merge_units */
-void String_Dtor(Str4134B0* s, int flags);
+void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((Str4133B0 *)(a0), (a1))) /* merge_units */
 

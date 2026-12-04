@@ -107,12 +107,12 @@ void cPlaySoundMsg_ctor_cSndFxR(Snd_2F20* e, void* preset, void* owner);
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2_2F20* e, void* preset, void* owner);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
 #if 0 /* merge_units */
-void cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void cFileMan_dtor(Str_2F20* s, int flag);
+void* cFileMan_dtor(void* s, short flag);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 

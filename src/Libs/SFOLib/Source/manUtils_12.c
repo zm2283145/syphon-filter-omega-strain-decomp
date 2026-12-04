@@ -22,7 +22,7 @@ extern void sprintf(Text*, void*, int, int);
 extern void cHogFile_OpenHog(Msg*, Text*, int, int);
 extern void SKLHog_LoadSKLHog(void*, Msg*);
 extern void cHogFile_CloseHog(Msg*);
-extern void cHogFile_dtor(Msg*, int);
+extern void* cHogFile_dtor(void*, short);
 
 /* Formats a message from (a, b) and posts it to the D_0055D4F8 queue. */
 void SKLHog_LoadIdentities(int a, int b) {

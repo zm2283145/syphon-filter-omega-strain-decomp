@@ -21,7 +21,7 @@ typedef struct Obj84 {
 
 extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const char*);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(String*, String*);
-extern void String_Dtor(String*, int);
+extern void* String_Dtor(void*, short);
 
 /* Sets two string fields and an int. */
 void GuiSlideShow_SetInfo(Obj84* o, const char* name, const char* desc, int value) {
@@ -63,8 +63,8 @@ extern char D_004DADF0[];
 extern void GuiWidget_onSleep(Screen* self);
 extern void cStopSoundMsg_ctor_cSndFxR_bool(Event* e, void* src, int a2);
 extern void QueueMessage_cMessageR_cSystemP_int(Event* e, const char* name, int enable);
-extern void cFileMan_dtor(SubObj* s, int flags);
-extern void cMessage_dtor(Event* e, int flags);
+extern void* cFileMan_dtor(void* s, short flags);
+extern void* cMessage_dtor(void* e, short flags);
 extern void* GetFileStreamMan(void);
 extern void cFileStreamMan_Purge(void* p);
 extern void cMemMan_ReleaseBin(int a0);

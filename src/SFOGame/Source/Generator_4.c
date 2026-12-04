@@ -15,7 +15,7 @@ typedef struct { int kind; int id; signed char b8; char p9[3]; int fC; } Arg21D2
 extern "C" {
 extern void cMessage_ctor_cMessageNameR(Evt21D240* e, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt21D240* e, void* obj, int a, int b);
-extern void cMessage_dtor(Evt21D240* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 extern char D_0055C7A0[];
 extern void std_tree_pair_int_value_compare_find_intR(Node21D240** out, void* map, int* key);
 #if 0 /* merge_units */

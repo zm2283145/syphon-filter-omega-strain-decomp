@@ -15,7 +15,7 @@ extern void* D_004FFC04;
 const unsigned int D_004ABB08[2] = { 0x0, 0x0 };
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* dst, String* src);
-extern void String_Dtor(String* s, int flag);
+extern void* String_Dtor(void* s, short flag);
 #if 0 /* merge_units */
 extern int std_basic_string_char_char_traits_char_c_str(String* s);
 #endif /* merge_units */

@@ -68,7 +68,7 @@ typedef struct { unsigned int word; unsigned int length; char* data; } Str_1BFD6
 typedef struct { char* p; } It_1BFD60;
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str_1BFD60* s, char* c);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_1BFD60* d, Str_1BFD60* s);
-extern void String_Dtor(Str_1BFD60* s, int f);
+extern void* String_Dtor(void* s, short f);
 extern void std_basic_string_char_char_traits_char_begin(It_1BFD60* out, Str_1BFD60* s);
 extern void std_basic_string_char_char_traits_char_end(It_1BFD60* out, Str_1BFD60* s);
 extern int std_opNe_wrapiteratorR_wrapiteratorR(It_1BFD60* a, It_1BFD60* b);

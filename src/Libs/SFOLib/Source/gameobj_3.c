@@ -166,7 +166,7 @@ int cSkaParams_dtor(char* arg0, long long arg1); /* merge_units */
 extern void std_vector_deleter_cSkaPlaybackItem_dtor(void* p, int f);
 extern void std_vector_deleter_cBone_dtor(void* p, int f);
 extern void cMan_dtor(void* p, int f);
-extern void cGOBJ_dtor(void* p, int f);
+extern void* cGOBJ_dtor(void* p, short f);
 #if 0 /* merge_units */
 extern void operator_delete(void* p);
 #endif /* merge_units */

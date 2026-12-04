@@ -124,9 +124,9 @@ extern char* strncpy(char* d, const char* s, int n);
 extern void Libc_Strcpy(char* d, const char* s);
 extern void cFileMan_ctor_charP_cFileManR(Obj8450* o, char* path, void* p);
 #if 0 /* merge_units */
-extern void cFileMan_dtor(Obj8450* o, int f);
+extern void* cFileMan_dtor(void* o, short f);
 #endif /* merge_units */
-void cFileMan_dtor(void* p, int del); /* merge_units */
+void* cFileMan_dtor(void* p, short del); /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
 extern void cMovieSubtitles_Init(void* a, Obj8450* o, int b);
@@ -318,7 +318,7 @@ extern void cMoviePlayer_PurgeBuffers(void* self);
 #endif /* merge_units */
 #define cMoviePlayer_PurgeBuffers(a0) (cMoviePlayer_PurgeBuffers((MovieBuffers *)(a0))) /* merge_units */
 
-extern void cFileMan_dtor(void* p, int del);
+extern void* cFileMan_dtor(void* p, short del);
 extern void operator_delete(void* p);
 void* cMoviePlayer_dtor(void* self, short del)
 {

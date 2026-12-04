@@ -57,7 +57,7 @@ int cGOBJ_CheckSubclassID(); /* merge_units */
 
 void cHuman_Shock(void*, unsigned char, float, float, int);
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_4F90*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -142,7 +142,7 @@ int cMessage_ctor_cMessageNameR(Msg_5140*, void*);
 int QueueMessage_cMessageR_cSystemP_int(Msg_5140*, void*, int);
 Hum_5140* cGOBJ_SOBJ_convert(int);
 #if 0 /* merge_units */
-int cMessage_dtor(Msg_5140*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

@@ -74,9 +74,9 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, EvF680* e, int a, int b);
 #if 0 /* merge_units */
-extern void cMessage_dtor(EvF680* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
-void cMessage_dtor(void*, int); /* merge_units */
+void* cMessage_dtor(void*, short); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 extern void cGameCamera_PushCurrent(void* c);
@@ -214,7 +214,7 @@ extern void cMessage_ctor_cMessageNameR(Evt0023F9A0* e, void* type);
 
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0023F9A0* e, void* obj, int a, int b);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt0023F9A0* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -326,7 +326,7 @@ extern void std_vector_deleter_FloatKey_dtor(void* p, int f);
 extern void cArray_VisKey_dtor(void* p, int f);
 extern void cArray_VectorKey_dtor(void* p, int f);
 extern void cArray_cNIEventBasePtr_dtor(void* p, int f);
-extern void cGOBJ_dtor(void* p, int f);
+extern void* cGOBJ_dtor(void* p, short f);
 #if 0 /* merge_units */
 extern void operator_delete(void* p);
 #endif /* merge_units */
@@ -425,7 +425,7 @@ void std_vector_deleter_FloatKey_dtor(void* p, int f);
 void cArray_VisKey_dtor(void* p, int f);
 void cArray_VectorKey_dtor(void* p, int f);
 void cArray_cNIEventBasePtr_dtor(void* p, int f);
-void cGOBJ_dtor(void* p, int f);
+void* cGOBJ_dtor(void* p, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */

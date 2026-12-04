@@ -134,7 +134,7 @@ extern char g_ActorActionMsgClass[];
 extern char D_004E0840[];
 extern void cMessage_ctor_cMessageNameR(NavDirMsg_h5* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(NavDirMsg_h5* msg, void* target, int flags);
-extern void cMessage_dtor(NavDirMsg_h5* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 
 static inline float h5_fabs(float x) { float r; asm { abs.s r, x } return r; }
 int cHuman_TriggerGetOffLadderRequest(void* actor, float* dir)

@@ -51,7 +51,7 @@ extern void cMessage_ctor_cMessageNameR(Msg_261C90* m, void* type);
 
 extern void cDisableMsg_SendDisabled(Msg_261C90* m, int id, int x);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_261C90* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((ToggleEventMsg *)(a0), (a1))) /* merge_units */
 

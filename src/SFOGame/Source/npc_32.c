@@ -198,7 +198,7 @@ extern char D_0049B730[];
 extern char D_0049B780[];
 
 void cNPCInfoObject_ctor(Lock_A440*);
-void cNPCInfoObject_dtor(Lock_A440*, int);
+void* cNPCInfoObject_dtor(void*, short);
 int cNPCInfoObject_IsActiveOnRemote(Lock_A440*, int*);
 int cNPCInfoObject_GetOwner_cObjectIdR(Lock_A440*, int*);
 int cNPCInfoObject_GetPrevOwner(Lock_A440*, int*);
@@ -279,7 +279,7 @@ void cNPC_Restore_cNetworkTransferNpcR(Npc_A440*, void*);
 void cMessage_ctor_cMessageNameR(Msg_A440*, void*);
 void QueueMessage_cMessageR_cSystemP_int(Msg_A440*, NpcObj_A440*, int);
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_A440*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

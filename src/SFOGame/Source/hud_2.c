@@ -16,7 +16,7 @@ int EnableIntc();
 int cHogList_Open();                     
 int cFileMan_EncodeFilename_charP_cHogFileR_bool();                   
 int cMemMan_Allocate();                        
-int cFileMan_dtor();                            
+void* cFileMan_dtor(void* self, short deleteFlag);                            
 int cFileMan_ctor_void();                               
 int cInterface_ctor();                        
 int sprintf();                      

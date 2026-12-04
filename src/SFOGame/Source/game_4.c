@@ -24,7 +24,7 @@ extern char D_004D91A0[];
 extern char D_004DCF10[];
 extern char g_Game[];
 extern void cMessage_ctor_cMessageNameR(Msg_12F0D0* m, void* type);
-extern void cMessage_dtor(Msg_12F0D0* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 extern void Stream_ReadByte(signed char* out);
 extern void cNetMsg_GetChar(unsigned char* out);
 extern char* cGameSystem_GetAgentData(void*, int);

@@ -44,7 +44,7 @@ void cAITarget_SetTargetPositionLastSeen(SfAiPerception*, AObj*, const V&, int);
 AObj* cNetObj_GetPlayer(int);
 float cWeapon_GetMaxRange(void*);
 void __register_global_object(void*, void*, void*);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 void std_list_deleter_voidPtr_erase_listdeleter(void*, void*, void*);
 void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(void*, void*);
 void std_list_cTargetAwarenessPtr_end_void(void*, void*);

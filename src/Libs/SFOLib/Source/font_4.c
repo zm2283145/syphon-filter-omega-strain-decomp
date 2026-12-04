@@ -36,7 +36,7 @@ extern void cFileMan_Open(FileMan* f);
 extern int cFileMan_GetSize(FileMan* f);
 extern int cFileMan_Read_charPP_int(FileMan* f, unsigned char** out, int size);
 extern void cFileMan_Close(FileMan* f);
-extern void cFileMan_dtor(FileMan* f, int flag);
+extern void* cFileMan_dtor(void* f, short flag);
 extern int cTexMan_AddTextureFromFile_cFileManR(int mgr, FileMan* f);
 extern void* memcpy(void* d, const void* s, unsigned int n);
 extern long long SoftFloat_FloatToDouble(float f);

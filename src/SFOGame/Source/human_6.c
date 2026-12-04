@@ -31,7 +31,7 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_187230* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -148,14 +148,14 @@ void cMessage_ctor_cMessageNameR(void*, void*);
 
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 #if 0 /* merge_units */
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
 
 Svc* cSystemContainer_GetSystem(void*, void*);
 void cPlaySoundMsg_ctor_cSndFxR(void*, void*, Actor*);
-void cFileMan_dtor(void*, int);
+void* cFileMan_dtor(void*, short);
 void cHud_SetCallout(float, int, const int*, void*, int, float, int, int);
 void Actor_Ignite(Actor*, float, int, int, int, int);
 void cGOBJ_ReceiveDamage(Actor*, float, Actor*, unsigned char, unsigned char, int*, unsigned char, V*);

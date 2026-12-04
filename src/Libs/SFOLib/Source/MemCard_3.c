@@ -83,7 +83,7 @@ extern void cFileMan_Read_charPP_int(Res* r, void** out, int z);
 extern void cFileMan_Close(Res* r);
 extern int cMemCard_SaveFile(MC* c, const char* name, void* data, int size, int flag);
 extern int sprintf(char* buf, const char* fmt, ...);
-extern void cFileMan_dtor(Res* r, int flags);
+extern void* cFileMan_dtor(void* r, short flags);
 
 /* the original clears the buffer with this hand-written asm loop (quadwords when both the
  * address and the size are 16-byte aligned, else bytes) */

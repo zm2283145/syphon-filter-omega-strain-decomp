@@ -39,7 +39,7 @@ extern void cNetGrenadeMsg_UnpackAndProcess(Msg* msg, void* target);
 #endif /* merge_units */
 void cNetGrenadeMsg_UnpackAndProcess(); /* merge_units */
 
-extern void cMessage_dtor(Msg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 /* Builds a message on the stack and dispatches it to target. */
 void cNetGrenadeMsg_NetReceive(void* target)
 {

@@ -338,7 +338,7 @@ void operator_delete(void* p);
 
 
 
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 extern char D_004DA930[];
 }
 struct M_1ADBE0 { void* vt; };

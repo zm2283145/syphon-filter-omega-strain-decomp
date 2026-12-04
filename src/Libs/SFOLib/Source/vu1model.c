@@ -720,7 +720,7 @@ int EnableIntc();
 
 int cFileMan_EncodeFilename_charP_cFileManR();
 int cFileMan_EncodeFilename_charP_cFileIOP_bool();
-int cFileMan_dtor();
+void* cFileMan_dtor(void* self, short deleteFlag);
 int cFileMan_ctor_void();
 short cTexMan_AddTextureFromFile_cFileManR(int, void*);
 int sprintf();

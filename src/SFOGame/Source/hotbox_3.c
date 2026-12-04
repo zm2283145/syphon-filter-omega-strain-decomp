@@ -180,7 +180,7 @@ extern "C" IObj_f4* cHotboxMan_CanInteract(Act_f4*, int);
 extern "C" void cMessage_ctor_cMessageNameR(void*, void*);
 extern "C" void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 #if 0 /* merge_units */
-extern "C" void cMessage_dtor(void*, int);
+extern "C" void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 extern "C" void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
@@ -371,7 +371,7 @@ int QueueMessage_cMessageR_cSystemP_int(Msg_1880*, void*, int);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-int cMessage_dtor(Msg_1880*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

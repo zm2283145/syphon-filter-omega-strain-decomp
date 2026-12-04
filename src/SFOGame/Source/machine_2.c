@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/machine: 14 files, 00169210-00169780
+ * SFOGame/Source/machine: 15 files, 00169210-00169960
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -52,7 +52,7 @@ void* cDME_GetQuitMessage(void) {
     return nGlobalization_GetString_charP(D_005721E0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001692F0(void) {}
+static inline void merge_flush_func_001692F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001692F0 */
 
@@ -65,6 +65,7 @@ extern signed char D_005721F0;
 
 
 
+
 #if 0 /* merge_units */
 extern int D_005721E0;
 #endif /* merge_units */
@@ -72,10 +73,12 @@ extern int D_005721E0;
 
 
 
+
 #if 0 /* merge_units */
 extern int nGlobalization_GetString_charP(void*);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) ((int)nGlobalization_GetString_charP((a0))) /* merge_units */
+
 
 
 
@@ -88,10 +91,10 @@ int cDME_GetQuitTitle(void) {
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00169330(void) {}
 #undef D_005721F0 /* merge_units */
 #undef D_005721E0 /* merge_units */
 #undef nGlobalization_GetString_charP /* merge_units */
+static inline void merge_flush_func_00169330(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00169330 */
 
@@ -169,6 +172,7 @@ extern void DME_Update(void);
 #define DME_Update() ((void)DME_Update()) /* merge_units */
 
 
+
 static inline int IsHostGR(void)
 {
     if (g_IsMultiplayer) return D_005721C0;
@@ -192,8 +196,8 @@ void cMachine_NetInit(void)
     if (g_IsMultiplayer) DME_Update();
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001693F0(void) {}
 #undef DME_Update /* merge_units */
+static inline void merge_flush_func_001693F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001693F0 */
 
@@ -241,7 +245,7 @@ void App_BindIopRpc(O169* o) {
     o->b278 = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001694B0(void) {}
+static inline void merge_flush_func_001694B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001694B0 */
 
@@ -286,7 +290,7 @@ void StringPool_Load(F1Game1695* g)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001695C0(void) {}
+static inline void merge_flush_func_001695C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001695C0 */
 
@@ -307,13 +311,14 @@ extern void cSystem_getSOBJClassId();
 extern void cSystem_ScriptHandleMessage();
 extern void * const D_004D97B0[];
 void cDME_dtor(void* p, int f);
-void String_Dtor_138350(void* p, int f);
+void* String_Dtor_138350(void* p, short f);
 void __destroy_array(void* arr, void* dtor, int size, int n);
 void cSystemContainer_dtor(S_96D0* p, int f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
 
 S_96D0* cMachine_dtor(S_96D0* self, short del)
 {
@@ -347,7 +352,12 @@ static inline void merge_flush_func_001696D0(void) {} /* merge_units */
 
 extern "C" {
 /*fc*/
-int cMemMan_Allocate(...);                        
+#if 0 /* merge_units */
+int cMemMan_Allocate(...);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) ((int)cMemMan_Allocate((int)(a0), (unsigned int)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+                        
 int cFont_ctor(...);                             
 int cSystemContainer_ctor_void(...);                                  
 int cConsole_ctor(...);                     
@@ -357,6 +367,7 @@ extern char D_0049C390;
 extern char D_004D97B0;
 #endif /* merge_units */
 #define D_004D97B0 (*(char*)&D_004D97B0) /* merge_units */
+
 
 extern unsigned char g_ProfileLockEnabled;
 extern char D_0055A700;
@@ -394,6 +405,7 @@ extern "C" char * cMachine_ctor(char * arg0) {
     } while (var_s2 < 3);
     return arg0;
 }
+#undef cMemMan_Allocate /* merge_units */
 #undef D_004D97B0 /* merge_units */
 static inline void merge_flush_func_00169780(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -407,13 +419,15 @@ extern char D_004EE1E0[];
 #if 0 /* merge_units */
 void cMachine_ctor(void* p);
 #endif /* merge_units */
-#define cMachine_ctor(a0) ((void)cMachine_ctor((char *)(a0))) /* merge_units */
+#define cMachine_ctor(a0) ((void)cMachine_ctor((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 void cMachine_dtor(void* p, int flags);
 #endif /* merge_units */
-#define cMachine_dtor(a0, a1) ((void)cMachine_dtor((S_96D0 *)(a0), (short)(a1))) /* merge_units */
+#define cMachine_dtor(a0, a1) ((void)cMachine_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 
 void __register_global_object(void* obj, void* dtor, void* link);
 void* GetMachine(void)
@@ -440,6 +454,7 @@ extern S_9920* GetMachine(void);
 #define GetMachine() ((S_9920 *)GetMachine()) /* merge_units */
 
 
+
 unsigned char func_00169920(void)
 {
     unsigned char s = GetMachine()->state;
@@ -452,3 +467,26 @@ unsigned char func_00169920(void)
 static inline void merge_flush_func_00169920(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00169920 */
+
+/* merge_units: begin func_00169960 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "msg_clone.h"
+extern "C" char D_004D97F0[];
+extern "C" char D_004DFD80[];
+MSG_CLONE_BEGIN(cPauseMusicMsg_Clone, 0x28, "gameSound_msg.hh", 0x9C)
+    p->vt = D_004DFD80;
+    F(int, 0x4) = S(int, 0x4);
+    F(int, 0x8) = S(int, 0x8);
+    F(int, 0xC) = S(int, 0xC);
+    F(int, 0x10) = S(int, 0x10);
+    F(int, 0x14) = S(int, 0x14);
+    F(int, 0x18) = S(int, 0x18);
+    F(int, 0x1C) = S(int, 0x1C);
+    F(char, 0x20) = S(char, 0x20);
+    p->vt = D_004D97F0;
+    F(unsigned char, 0x24) = S(unsigned char, 0x24);
+MSG_CLONE_END
+static inline void merge_flush_func_00169960(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00169960 */

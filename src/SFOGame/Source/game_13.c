@@ -101,7 +101,7 @@ void* std_list_cHotboxPtr_dtor(void* self, short deleteFlag); /* merge_units */
 
 
 
-void cSystem_dtor(void* p, short f);
+void* cSystem_dtor(void* p, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */

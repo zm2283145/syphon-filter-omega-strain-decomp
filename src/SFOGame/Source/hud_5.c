@@ -97,7 +97,7 @@ void cNetObj_SendMessage_int_cMessageR_int_int(int, void*, int, int); /* merge_u
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) (cNetObj_SendMessage_int_cMessageR_int_int((a0), (void *)(a1), (a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_242B40* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -227,7 +227,7 @@ extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_242E40* m, int 
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) (cNetObj_SendMessage_int_cMessageR_int_int((a0), (void *)(a1), (a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_242E40* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

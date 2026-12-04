@@ -77,7 +77,7 @@ int opAdd_cStringR_charP(); /* merge_units */
 
 extern char* std_basic_string_char_char_traits_char_c_str(Str_1BFF40* s);
 extern void cFileMan_ctor_charP_cHogFileR_bool(File_1BFF40* f, char* name, void* h, int x);
-extern void String_Dtor(Str_1BFF40* s, int f);
+extern void* String_Dtor(void* s, short f);
 extern void* cLoader_AllocateAndFillAnimationBuffer(void* mgr, File_1BFF40* f);
 extern void std_tree_pair_cString_value_compare_begin(It_1BFF40* out, void* tree);
 #if 0 /* merge_units */
@@ -87,7 +87,7 @@ void std_tree_pair_cString_value_compare_end(); /* merge_units */
 
 extern void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(void* anim, Str_1BFF40* name, void* r);
 extern void std_red_black_tree_1_increment(It_1BFF40* it);
-extern void cFileMan_dtor(File_1BFF40* f, int x);
+extern void* cFileMan_dtor(void* f, short x);
 extern char D_0048B2F8[];
 extern char D_004FFB8C[];
 extern char D_004FFBC0[];
@@ -147,7 +147,7 @@ typedef struct { int w[3]; } String;
 extern void std_basic_string_char_char_traits_char_ctor_basicstringR(String* dst, String* src);
 extern void std_basic_string_char_char_traits_char_append_charP(String* s, int arg);
 #if 0 /* merge_units */
-extern void String_Dtor(String* s, int flags);
+extern void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((Str_1BFF40 *)(a0), (a1))) /* merge_units */
 

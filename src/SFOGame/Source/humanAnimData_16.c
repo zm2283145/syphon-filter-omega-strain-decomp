@@ -65,9 +65,9 @@ void std_basic_string_char_char_traits_char_append_basicstringR(); /* merge_unit
 
 
 #if 0 /* merge_units */
-extern void String_Dtor_138350(Value16* v, int flags);
+extern void* String_Dtor_138350(void* v, short flags);
 #endif /* merge_units */
-void String_Dtor_138350(void*, int); /* merge_units */
+void* String_Dtor_138350(void*, short); /* merge_units */
 #define String_Dtor_138350(a0, a1) (String_Dtor_138350((void *)(a0), (a1))) /* merge_units */
 
 
@@ -139,8 +139,8 @@ char * cString16N_3_ctor_cStringR(); /* merge_units */
 
 
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
-extern void cSkaAnim_dtor(void*, int);
-extern void String_Dtor_138350(void*, int);
+extern void* cSkaAnim_dtor(void*, short);
+extern void* String_Dtor_138350(void*, short);
 
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(void*, void*, void*, int);
 extern void cString16N_3_ctor_void(void*);
@@ -158,7 +158,7 @@ extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSe
 extern void* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(void*, void*);
 extern void cQuaternion_GetIdentity(void*);
 extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*);
-extern void cSkaSlider_dtor(void*, int);
+extern void* cSkaSlider_dtor(void*, short);
 extern void cSkaBlendSequenceItem_dtor(void*, int);
 extern void cSkaBlendSequenceExtents_dtor(void*, int);
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(void*, int);

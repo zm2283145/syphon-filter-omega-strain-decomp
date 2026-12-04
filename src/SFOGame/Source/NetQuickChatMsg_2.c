@@ -49,7 +49,7 @@ extern char D_004DE630[];        /* derived message vtable */
 extern char D_004DCF10[]; /* base message vtable */
 extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name);
 extern void cNetQuickChatMsg_UnpackAndProcess(Msg* msg, void* target);
-extern void cMessage_dtor(Msg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 
 /* Builds a temporary message, sends it to target, then destroys it. */
 void func_00323EA0(void* target) {

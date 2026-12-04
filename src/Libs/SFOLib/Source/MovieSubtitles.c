@@ -108,8 +108,8 @@ extern int GetValue(Str40FBC0* s, Str40FBC0* key);
 #define GetValue(a0, a1) ((int)GetValue((void *)(a0), (Str_40FE50 *)(a1))) /* merge_units */
 
 
-extern void String_Dtor_138350(Str40FBC0* s, int flags);
-extern void String_Dtor(Str40FBC0* s, int flags);
+extern void* String_Dtor_138350(void* s, short flags);
+extern void* String_Dtor(void* s, short flags);
 extern int nSubtitles_GetLanguageId(Str40FBC0* s);
 extern void cSubtitleFeed_ParseINISectionINIT(Subs40FBC0* self, Str40FBC0* s);
 extern void cSubtitleFeed_ParseINISectionFEED(Subs40FBC0* self, Str40FBC0* s);

@@ -11,7 +11,7 @@
  * C++ only (#pragma cplusplus on before including).
  */
 extern "C" {
-void cGOBJ_dtor(void* self, int flags);
+void* cGOBJ_dtor(void* self, short flags);
 void operator_delete(void* allocation);
 }
 

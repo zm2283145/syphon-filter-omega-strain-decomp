@@ -9,7 +9,7 @@
 extern "C" void operator_delete(void* allocation);
 
 #define DEFINE_TWO_MEMBER_DTOR(name, memberDtor, offsetA, offsetB)            \
-    extern "C" void memberDtor(void* member, int flags);                      \
+    extern "C" void* memberDtor(void* member, short flags);                   \
     extern "C" void* name(void* self, short deleteFlag)                       \
     {                                                                         \
         if (self) {                                                           \

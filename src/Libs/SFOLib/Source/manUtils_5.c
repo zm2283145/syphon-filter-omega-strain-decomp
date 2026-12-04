@@ -704,9 +704,9 @@ void cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(void*, void*, int);
 
 
 #if 0 /* merge_units */
-void cFileMan_dtor(Res* r, int flags);
+void* cFileMan_dtor(void* r, short flags);
 #endif /* merge_units */
-void cFileMan_dtor(void* f, int del); /* merge_units */
+void* cFileMan_dtor(void* f, short del); /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
 
@@ -856,7 +856,7 @@ void cFileMan_ctor_void(MC_File* f);
 #define cFileMan_ctor_void(a0) (cFileMan_ctor_void((void *)(a0))) /* merge_units */
 
 
-void cFileMan_dtor(void* f, int del);
+void* cFileMan_dtor(void* f, short del);
 #if 0 /* merge_units */
 void cFileMan_EncodeFilename_charP_cFileIOP_bool(MC_File* f, char* name, int a, int b);
 #endif /* merge_units */
@@ -1016,7 +1016,7 @@ int cFileMan_Open(File* f);
 
 void cFileMan_Close(File* f);
 #if 0 /* merge_units */
-void cFileMan_dtor(File* f, int flags);
+void* cFileMan_dtor(void* f, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 

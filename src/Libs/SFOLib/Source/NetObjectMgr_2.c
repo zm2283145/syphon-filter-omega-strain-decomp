@@ -24,7 +24,7 @@ int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, TransferMessage* 
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 void cNetObjectMgr_TerrainActivation(cGOBJ* object);
 void cNPCInfoObject_ctor(int* shared);
-void cNPCInfoObject_dtor(int* shared, short flags);
+void* cNPCInfoObject_dtor(void* shared, short flags);
 }
 
 static inline PendingTransferController* controller(cGOBJ* object)

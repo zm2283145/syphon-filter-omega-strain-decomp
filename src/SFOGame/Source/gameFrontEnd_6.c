@@ -212,9 +212,9 @@ void cString_ctor_void(Str* s);
 void std_basic_string_char_char_traits_char_ctor_charP(Str* s, const char* c);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str* d, Str* s);
 #if 0 /* merge_units */
-void String_Dtor(Str* s, int f);
+void* String_Dtor(void* s, short f);
 #endif /* merge_units */
-void String_Dtor(void* m, int flags); /* merge_units */
+void* String_Dtor(void* m, short flags); /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 
 void std_list_deleter_MessageBoxEntry_insert(void* ret, void* list, void** it, void* ent);
@@ -339,7 +339,7 @@ static inline void merge_flush_func_002CAE30(void) {}
 #pragma cplusplus on
 extern "C" {
 void operator_delete(void* p);
-void String_Dtor(void* m, int flags);
+void* String_Dtor(void* m, short flags);
 
 
 }
@@ -559,7 +559,7 @@ long long cTimer_GetMillisecondTime(void);
 void FrontEnd_SetLoadingScreen(Self3D0* self, int a, int b, int c);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #if 0 /* merge_units */
 void GuiWidget_SendMessage(Stk3D0* a, Stk3D0* b, int c, int d, int e);
 #endif /* merge_units */

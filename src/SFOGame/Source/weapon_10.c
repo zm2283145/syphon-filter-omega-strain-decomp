@@ -26,7 +26,7 @@ extern char D_004DE610[];
 extern unsigned char g_IsMultiplayer;
 extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags);
-extern void cMessage_dtor(Msg_INV* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern int cWeapon_NeededAmmo(INV* self, unsigned char slot);
 int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV* self, unsigned char slot, int req, int quiet)
 {

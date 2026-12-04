@@ -86,7 +86,7 @@ extern char D_004DE4F0[];
 extern void cMessage_ctor_cMessageNameR(void* msg, void* name);
 extern F1Ent2D7* cNetObj_GetNetSystem(int id);
 extern void QueueMessage_cMessageR_cSystemP_int_int(void* msg, void* queue, int a, int b);
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 int cNetObjectiveMsg_ObjectiveMsgCallback(int a0, int a1, int a2, void* data)
 {
     if (!D_005723C8) D_005723C8 = 1;

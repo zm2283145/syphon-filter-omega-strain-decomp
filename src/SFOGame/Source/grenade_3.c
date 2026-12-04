@@ -99,7 +99,7 @@ extern "C" void cGOBJ_ProcessMessage();
 extern "C" void cGOBJ_HandleMessage();
 extern void * const D_004DC5B0[];
 void std_vector_pod_int_resize(Vec25A* v, int n, int* fill);
-void cGOBJ_dtor(void* self, short flag);
+void* cGOBJ_dtor(void* self, short flag);
 }
 #pragma opt_strength_reduction off
 extern "C" GObj25A* AreaEffect_dtor(GObj25A* self, short deleteFlag) {

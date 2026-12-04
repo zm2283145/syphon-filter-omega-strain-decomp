@@ -158,7 +158,7 @@ extern char D_004B8790[];
 void cString_ctor_void(void* s);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_328140* s, char* c);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328140* d, Str_328140* s);
-void String_Dtor(void* s, int f);
+void* String_Dtor(void* s, short f);
 void std_vector_imp_Slide_insert(void* v, E_328140* pos, int n, E_328140* e);
 
 static inline void CtorE_328140(E_328140* e)
@@ -210,7 +210,7 @@ static inline void merge_flush_func_00328140(void) {} /* merge_units */
 #pragma cplusplus on
 extern "C" void operator_delete(void*);
 #if 0 /* merge_units */
-extern "C" void String_Dtor(void*, short);
+extern "C" void* String_Dtor(void*, short);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((a0), (int)(a1))) /* merge_units */
 
@@ -253,7 +253,7 @@ void std_basic_string_char_char_traits_char_assign_basicstringR(Str_328310* d, S
 
 
 void std_vector_imp_Section_insert(void* v, E_328310* pos, int n, E_328310* e);
-void std_vector_deleter_Slide_dtor(void* s, int f);
+void std_vector_deleter_Slide_dtor(void* s, short f);
 
 int GuiSlideShow_AddSection(O_328310* o, char* s)
 {

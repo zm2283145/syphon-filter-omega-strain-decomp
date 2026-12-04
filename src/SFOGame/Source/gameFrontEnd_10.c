@@ -65,7 +65,7 @@ extern "C" {
 extern char D_004ACF10[];
 void* cDME_GetLobby(void);
 void SFOLobby_AccountScreenExit(void* p);
-void SFOLobbyList_dtor(void* p, int f);
+void* SFOLobbyList_dtor(void* p, short f);
 }
 static inline void Del2CA160(void* p, int line)
 {

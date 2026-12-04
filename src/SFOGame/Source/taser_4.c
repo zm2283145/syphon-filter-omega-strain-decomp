@@ -374,7 +374,7 @@ typedef struct HSnd {
     char pad1B0[0x10];
 } __attribute__((aligned(16))) HSnd;
 typedef struct HNoiseMsg { void* vt; char pad4[0x4C]; } HNoiseMsg;
-extern "C" void cMessage_dtor(void* msg, int flags);
+extern "C" void* cMessage_dtor(void* msg, short flags);
 extern "C" char D_004D92A0[];
 #pragma define_section ALLOC_GUARD_DTOR ".dtors_drop" far_absolute RX
 struct AiMsg : HNoiseMsg { __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~AiMsg() { vt = D_004D92A0; cMessage_dtor(this, 0); } };
@@ -410,10 +410,10 @@ typedef struct HeldItem {
 
 extern "C" {
 extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern void cHuman_SetParticleEffect(HTarget* a, int kind, int b, float f);
 extern void cPlaySoundMsg_ctor_cSndFxR(HSnd* e, void* preset, void* owner);
-extern void cFileMan_dtor(HStr* s, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
 extern void* cSystemContainer_GetSystem(void* w, void* key);
 extern void* cHuman_GetFloorAnchor_void_2(HTarget* a);
 extern V_00264980* cSkaAnimAnchor_GetPosition(void* r);

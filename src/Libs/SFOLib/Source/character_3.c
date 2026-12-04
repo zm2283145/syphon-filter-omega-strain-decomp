@@ -53,7 +53,7 @@ Id_4240* cObjectId_ctor_uint(Id_4240*, int);
 void cInteractParams_ctor_int_cQuatVecR_cObjectIdR(void*, int, Pl_4240*, Id_4240*);
 void** cNetObj_GetNetSystem(int);
 void QueueMessage_cMessageR_cSystemP_int_int(Msg_4240*, void*, int, int);
-void cMessage_dtor(Msg_4240*, int);
+void* cMessage_dtor(void*, short);
 
 int cCharActionMsg_InteractParams_NetCharActionInteractParamsReq(int a, int b, int c, Src_4240* p0)
 {

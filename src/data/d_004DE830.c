@@ -15,7 +15,7 @@ extern void GuiAgentModify_onSleep();
 extern void GuiAgentModify_onWake();
 extern void GuiLobbyScreen_ExitLobbyScreen();
 extern void GuiLobbyScreen_StartLobbyScreen();
-extern void GuiLobbyScreen_dtor();
+extern void* GuiLobbyScreen_dtor(void* self, short deleteFlag);
 extern void GuiLobbyScreen_onAdd();
 extern void GuiLobbyScreen_onAdvanceTime();
 extern void GuiLobbyScreen_onInput();

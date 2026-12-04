@@ -35,7 +35,7 @@ void EnableIntc(int id);
 void* cMemMan_Allocate(int heap, int size, const char* file, int line);
 int std_basic_string_char_char_traits_char_compare_charP(Str* s, const char* t);
 int cInterfaceManager_FindHogFile(Self* self, Str* path, const char* name, unsigned char* flag);
-void String_Dtor(Str* s, int f);
+void* String_Dtor(void* s, short f);
 char* std_basic_string_char_char_traits_char_c_str(Str* s);
 void* cHogList_OpenFromHog(void* files, char* path, int mode);
 void* cHogList_Open(void* files, char* path, int a, int b);
@@ -45,7 +45,7 @@ void cFileMan_EncodeFilename_charP_cHogFileR_bool(Hog* h, char* name, void* arc,
 void* cInterface_ctor(void* p, Hog* h);
 void std_basic_string_char_char_traits_char_ctor_charP(Str* s, const char* t);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str* d, Str* s);
-void cFileMan_dtor(Hog* h, int flags);
+void* cFileMan_dtor(void* h, short flags);
 int cInterfaceManager_AddInterface(Self* self, const char* name);
 }
 

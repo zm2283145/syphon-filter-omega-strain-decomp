@@ -98,7 +98,7 @@ static inline void merge_flush_func_0013B260(void) {} /* merge_units */
 struct E1EEEC0 { int w[4]; };
 struct V1EEEC0 { int capacity; int count; E1EEEC0* data; };
 #if 0 /* merge_units */
-extern "C" void cArray_int_dtor(E1EEEC0* e, int flags);
+extern "C" void* cArray_int_dtor(void* e, short flags);
 #endif /* merge_units */
 extern "C" void* cArray_int_dtor(void* self, short deleteFlag); /* merge_units */
 #define cArray_int_dtor(a0, a1) ((void)cArray_int_dtor((void *)(a0), (short)(a1))) /* merge_units */

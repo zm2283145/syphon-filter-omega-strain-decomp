@@ -383,7 +383,7 @@ struct cTexMan;
 
 extern "C" {
 void cHogFile_ctor(cHogFile*);
-void cHogFile_dtor(cHogFile*, int);
+void* cHogFile_dtor(void*, short);
 void cHogFile_Open(cHogFile*, const char*, char*, int);
 char* cHogFile_GetBlockName(cHogFile*, int);
 char* cHogFile_GetBlock_int(cHogFile*, int);
@@ -404,7 +404,7 @@ void cFileMan_ctor_void(cFileMan*);
 #define cFileMan_ctor_void(a0) ((void)cFileMan_ctor_void((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-void cFileMan_dtor(cFileMan*, int);
+void* cFileMan_dtor(void*, short);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 

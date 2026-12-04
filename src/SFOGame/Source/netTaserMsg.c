@@ -15,7 +15,7 @@ extern char D_004DCDA0[];
 extern char D_004DCF10[];
 extern void cMessage_ctor_cMessageNameR(Visitor* v, void* arg);
 extern void cNetTaserMsg_UnpackAndProcess(void* v, void* target);
-extern void cMessage_dtor(Visitor* v, int flags);
+extern void* cMessage_dtor(void* v, short flags);
 
 /* Constructs a temporary visitor (mode 2) on the stack, applies it to self and destroys it. */
 void cNetTaserMsg_NetReceive(void* self)

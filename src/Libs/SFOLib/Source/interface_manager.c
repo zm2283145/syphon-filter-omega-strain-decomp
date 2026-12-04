@@ -32,7 +32,7 @@ extern void* g_TextureMgr;
 void cInterface_dtor(void* p, int flags);
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 void cFileMan_ctor_void(Hog412CF0* h);
-void cFileMan_dtor(Hog412CF0* h, int flags);
+void* cFileMan_dtor(void* h, short flags);
 char* cHogFile_GetBlockName(Arc412CF0* a, int i);
 void cFileMan_EncodeFilename_charP_cHogFileR_bool(Hog412CF0* h, char* name, Arc412CF0* a, int z);
 int cFileMan_Open(Hog412CF0* h);

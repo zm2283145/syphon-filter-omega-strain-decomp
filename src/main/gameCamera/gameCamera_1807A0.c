@@ -48,8 +48,8 @@ void cCollisionModelList_dtor(void*, int);
 void func_0017ED20(void*, int);
 void cCameraShake_cPulsedShakeMagnitude_dtor(void*, int);
 void cSplinedMotion_Scalar_dtor_void(void*, int);
-void std_vector_deleter_cVector_dtor(void*, int);
-void cGOBJ_dtor(void*, int);
+void std_vector_deleter_cVector_dtor(void*, short);
+void* cGOBJ_dtor(void*, short);
 void operator_delete(void*);
 
 static inline void BaseD(VO* o, void* vt) { if (o) o->vt = vt; }

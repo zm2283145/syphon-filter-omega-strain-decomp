@@ -53,7 +53,7 @@ extern void cNetMsg_Pack();
 void * const D_004DA8B0[8] = { (void*)0x0, (void*)0x0, (void*)cEquipGogglesMsg_dtor, (void*)cEquipGogglesMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cEquipGogglesMsg_Pack, (void*)cEquipGogglesMsg_v05 };
 extern unsigned char g_IsMultiplayer;
 extern Message* cMessage_ctor_cMessageNameR(Message*, void*);
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern int Secondary_RequestOneShot(int target, Key_1992B0* key, int n, AnimEvent* ev);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg3_1992B0* m, void* o, int x);
 extern void* cWeapon_GetGoggleEntry(void* w);

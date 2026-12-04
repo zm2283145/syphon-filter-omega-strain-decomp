@@ -174,7 +174,7 @@ int cSystemContainer_GetSystem(void* a, void* b);
 void cMessage_ctor_cMessageNameR(Msg* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(Msg* m, int target, int immediate);
 #if 0 /* merge_units */
-void cMessage_dtor(Msg* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -271,7 +271,7 @@ void* memcpy(void* d, const void* s, unsigned int n);
 Agent_BD40* cGameSystem_GetAgentData(void* list, int idx);
 int cAgentData_GetStat(Agent_BD40* a, int id);
 void func_00296FA0(Rel_BD40* r);
-void func_00299360(Rel_BD40* r, short f);
+void* func_00299360(void* r, short f);
 void cAgentData_GetRatings(Agent_BD40* a, Rel_BD40* r);
 void cAgentData_GetAchievements(Agent_BD40* a, int k, Rel_BD40* r);
 void cGameFrontEnd_LobbySetAgentStats(void* self, Info_BD40* info);

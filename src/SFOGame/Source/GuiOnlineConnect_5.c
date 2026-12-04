@@ -33,7 +33,7 @@ char* GuiLobbyScreen_GetLobbyString(S_0029D120* self, int a, int b, int c, int d
 void std_basic_string_char_char_traits_char_ctor_charP(Str_0029D120* s, const char* c);
 char* std_basic_string_char_char_traits_char_c_str(Str_0029D120* s);
 int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e);
-void String_Dtor(Str_0029D120* s, int flags);
+void* String_Dtor(void* s, short flags);
 }
 extern "C" void GuiOnlineConnect_ListConfigs(S_0029D120* self)
 {

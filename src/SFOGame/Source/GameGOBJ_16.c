@@ -23,7 +23,7 @@ extern int D_004F5488;
 extern unsigned char D_005723C8;
 extern void cMessage_ctor_cMessageNameR(void* m, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-extern void cMessage_dtor(void* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 extern Obj_00212540* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 extern int NetGetObject(Src_00212540** out);
 }

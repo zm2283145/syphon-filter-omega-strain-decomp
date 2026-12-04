@@ -33,7 +33,7 @@ static inline void merge_flush_func_00139060(void) {} /* merge_units */
 #include "alloc_guard.h"
 extern "C" {
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
-void cHogFile_dtor(void* p, int flags);
+void* cHogFile_dtor(void* p, short flags);
 }
 struct LN_9090 { LN_9090* prev; LN_9090* next; char val[4]; };
 struct L_9090 { int count; };

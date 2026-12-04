@@ -1,6 +1,18 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-04, concluding pass)
+## Latest verified snapshot (2026-12-04, dtor API cleanup)
+
+Carried call macros, mode-aware and C-mode prototype pinning, plus a shared
+cleanup of 43 deleting-destructor APIs to `void* name(void*, short)`, retain
+**23 more reductions: 4,523 -> 4,500 units** (438 fewer than the original
+4,938): scriptBase 13 -> 10, GuiSubTitleDisplay 7 -> 4, hudTargets and specfx
+-2 each, and 15 single reductions. The image keeps retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match, and data stays 339,640 /
+339,664. Layout: 74 complete modules (69 original-path + 5 inferred), no
+moves. See the [December 4 handoff](docs/COPILOT_HANDOFF_2026-12-04.md).
+
+## Previous verified snapshot (2026-12-04, concluding pass)
 
 A concluding all-module scan over 300 eligible runs retains **3 more
 reductions: 4,526 -> 4,523 units** (415 fewer than the original 4,938):

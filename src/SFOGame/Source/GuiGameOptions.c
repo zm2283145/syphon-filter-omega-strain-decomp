@@ -89,8 +89,8 @@ extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
 extern void * const D_004DD580[];
 extern char D_004E1220[];
-extern void cFileMan_dtor(void* p, int f);
-extern void GuiWidget_dtor(void* p, int f);
+extern void* cFileMan_dtor(void* p, short f);
+extern void* GuiWidget_dtor(void* p, short f);
 extern void operator_delete(void* p);
 static inline void M2995D0_dtor(M2995D0* m)
 {

@@ -526,9 +526,9 @@ void cFileMan_Close(void*); /* merge_units */
 #define cFileMan_Close(a0) (cFileMan_Close((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cFileMan_dtor(SklFile_h5* f, int flags);
+extern void* cFileMan_dtor(void* f, short flags);
 #endif /* merge_units */
-void* cFileMan_dtor(void* entry, int flags); /* merge_units */
+void* cFileMan_dtor(void* entry, short flags); /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
 extern int sprintf(char* buf, const char* fmt, ...);
@@ -637,7 +637,7 @@ void cFileMan_Close(cFileMan* f);
 
 
 #if 0 /* merge_units */
-void cFileMan_dtor(cFileMan* f, int del);
+void* cFileMan_dtor(void* f, short del);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -1060,7 +1060,7 @@ extern void cFileMan_Close(FileMan* f);
 
 
 #if 0 /* merge_units */
-extern void cFileMan_dtor(FileMan* f, int a);
+extern void* cFileMan_dtor(void* f, short a);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -1283,7 +1283,7 @@ extern void cFileMan_ctor_void(H2Reg* r);
 
 
 #if 0 /* merge_units */
-extern void cFileMan_dtor(H2Reg* r, int del);
+extern void* cFileMan_dtor(void* r, short del);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 

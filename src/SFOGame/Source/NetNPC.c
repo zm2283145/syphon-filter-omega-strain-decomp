@@ -92,7 +92,7 @@ extern char D_004D9340[];
 void cNPC_Follow_cGOBJP_float_float(Npc2CA0* o);
 void cMessage_ctor_cMessageNameR(Ev2CA0* e, void* type);
 void cNPC_Follow_cMessageR(Npc2CA0* o, Ev2CA0* e);
-void cMessage_dtor(void* self, int flags);
+void* cMessage_dtor(void* self, short flags);
 }
 extern "C" void cNetNPC_NetFollow(Npc2CA0* o, bool on)
 {

@@ -81,7 +81,7 @@ struct Req_EBAD0 {
 
 extern "C" {
 extern char D_004BE010;
-void cFileMan_dtor(char* f, int a);
+void* cFileMan_dtor(void* f, short a);
 }
 
 static inline Sub_EBAD0* ReqSub_EBAD0(Req_EBAD0* r)

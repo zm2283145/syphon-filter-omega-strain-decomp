@@ -86,7 +86,7 @@ extern void cNetSetGobjMsg_Pack();
 void * const D_004E0EE0[8] = { (void*)0x0, (void*)0x0, (void*)cNetSetGobjMsg_dtor, (void*)cNetSetGobjMsg_Clone, (void*)cNetSetGobjMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 extern void cMessage_ctor_cMessageNameR(Msg_3CC5C0* m, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_3CC5C0* m, void* target, int x);
-extern void cMessage_dtor(Msg_3CC5C0* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 
 int Script_cGOBJ_SetHitpoints(int* args) {
     volatile int hp;

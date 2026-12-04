@@ -100,7 +100,7 @@ extern float Deg2Rad(float);
 extern void* cEulerAngle_T_1_2_ctor_float_float_float(void*, float, float, float);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, int, float, float);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
-extern void cSkaAnim_dtor(void*, int);
+extern void* cSkaAnim_dtor(void*, short);
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*);
 extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float);
 extern void cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlendSequenceExtentsR(void*, void*, void*, void*);
@@ -113,9 +113,9 @@ int cQuaternion_GetIdentity(char*); /* merge_units */
 
 extern void cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(void*, int, void*, int, int, void*);
 #if 0 /* merge_units */
-extern void cSkaSlider_dtor(void*, int);
+extern void* cSkaSlider_dtor(void*, short);
 #endif /* merge_units */
-int cSkaSlider_dtor(char*, int); /* merge_units */
+void* cSkaSlider_dtor(void*, short); /* merge_units */
 #define cSkaSlider_dtor(a0, a1) ((void)cSkaSlider_dtor((char *)(a0), (a1))) /* merge_units */
 
 extern void cSkaBlendSequenceItem_dtor(void*, int);
@@ -450,7 +450,7 @@ static inline void merge_flush_func_002006B0(void) {} /* merge_units */
 #pragma mpwc_relax on
 int cSkaNode_ctor_eType_cQuaternionR(char **, int, char *);                
 int cSkaSlider_ctor_cSkaSliderR_cQuaternionR(char *, int, int);                   
-int cSkaSlider_dtor(char *, int);                        
+void* cSkaSlider_dtor(void*, short);                        
 int cSkaAnimationSet_GetNode_cString16NR(int, int);                            
 int cQuaternion_GetIdentity(char *);                            
 int cSkaNode_CheckType(int, int);                          

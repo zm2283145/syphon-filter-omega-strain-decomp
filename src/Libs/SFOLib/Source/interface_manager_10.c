@@ -9,7 +9,7 @@
 #include "types.h"
 typedef struct { char pad[0xC]; } E413F20;
 typedef struct { int x; int size; E413F20* data; } V413F20;
-extern void String_Dtor(void* e, int f);
+extern void* String_Dtor(void* e, short f);
 static inline void destroy_(E413F20* p) { if (p) String_Dtor(p, 0); }
 void std_vector_deleter_cString_clear(V413F20* v)
 {

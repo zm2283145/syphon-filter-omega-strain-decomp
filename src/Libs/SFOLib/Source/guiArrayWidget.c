@@ -42,7 +42,7 @@ void std_swap_vectordeleterR_vectordeleterR_50(PtrVec* a, PtrVec* b) {
 extern "C" {
 void cString_opAssign(void* destination, const void* source);
 void std_vector_deleter_Item_clear(TextListEntryVec* entries);
-void String_Dtor_138350(TextListEntry* entries, int flags);
+void* String_Dtor_138350(void* entries, short flags);
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 void operator_delete(void* allocation);
 void opDelete_ItemP_int_bool_charP_etc(TextListEntry* allocation, int pool, int destroy,

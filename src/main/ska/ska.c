@@ -70,7 +70,7 @@ Obj178* cSkaAnimAnchorListEntry_ctor(Obj178* self, Obj178* other); /* merge_unit
 
 void cString4_opAssign(void* d, E_6840* s);
 void cSkaAnimAnchor_opAssign(void* d, void* s);
-void cSkaAnimAnchorListEntry_dtor(E_6840* p, int flag);
+void* cSkaAnimAnchorListEntry_dtor(void* p, short flag);
 void std_vector_deleter_cSkaAnimAnchorListEntry_clear(V_6840* v);
 void opDelete_cSkaAnimAnchorListEntryP_int_bool_charP_etc(void* p, int a, int b, char* file, int line);
 }

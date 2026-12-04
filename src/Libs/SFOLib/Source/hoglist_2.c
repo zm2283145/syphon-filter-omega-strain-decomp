@@ -34,9 +34,9 @@ void cHogFile_ctor(void*); /* merge_units */
 #define cHogFile_ctor(a0) (cHogFile_ctor((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cHogFile_dtor(O96E0* o, int f);
+extern void* cHogFile_dtor(void* o, short f);
 #endif /* merge_units */
-int cHogFile_dtor(...); /* merge_units */
+void* cHogFile_dtor(void* self, short deleteFlag); /* merge_units */
 
 #if 0 /* merge_units */
 extern void std_list_deleter_cHogFile_insert(N96E0** out, T96E0* self, void* pos, O96E0* v);
@@ -117,7 +117,7 @@ int String_CompareNoCase(void*, char*);
 
 void cHogFile_ctor(void*);
 #if 0 /* merge_units */
-void cHogFile_dtor(void*, int);
+void* cHogFile_dtor(void*, short);
 #endif /* merge_units */
 
 #if 0 /* merge_units */
@@ -134,7 +134,7 @@ int cFileMan_GetSize(void*);
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 int cFileMan_Read_charPP_int(void*, char**, int);
 void cHogFile_Open(void*, char*, char*, int);
-void* cFileMan_dtor(void*, int);
+void* cFileMan_dtor(void*, short);
 }
 static inline Node3F98* EndN(List3F98* l) { Node3F98* r; std_list_deleter_cHogFile_generic_iterator_ctor(&r, std_list_deleter_cHogFile_tail(l)); return r; }
 static inline void Ins(List3F98* l, Elem3F98* v) { Node3F98* ins; Node3F98* pos; pos = &l->sentinel; std_list_deleter_cHogFile_insert(&ins, l, &pos, v); }
@@ -194,7 +194,7 @@ static inline void merge_flush_func_003F9850(void) {} /* merge_units */
 
 extern "C" {
 int cMemMan_Deallocate(...);                     
-int cHogFile_dtor(...);                         
+void* cHogFile_dtor(void* self, short deleteFlag);                         
 extern char D_0049AE60;
 extern unsigned char g_ProfileLockEnabled;
 }

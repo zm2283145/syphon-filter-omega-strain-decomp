@@ -184,7 +184,7 @@ extern void cMessage_ctor_cMessageNameR(Evt4081E0* e, void* type);
 void* nGobjManager_LookupGOBJ_cObjectIdR(int*);
 Obj4081E0** cNetObj_GetNetSystem(int);
 void QueueMessage_cMessageR_cSystemP_int_int(Evt4081E0*, void*, int, int);
-void cMessage_dtor(Evt4081E0*, int);
+void* cMessage_dtor(void*, short);
 }
 #pragma push
 #pragma opt_propagation off

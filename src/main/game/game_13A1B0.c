@@ -64,7 +64,7 @@ void std_red_black_tree_1_increment(C6Node_13A2A0** it) {
 #pragma cplusplus on
 struct N_0013C030 { N_0013C030* left; N_0013C030* right; int f8; char val[4]; };
 extern "C" {
-void String_Dtor(void* p, short f);
+void* String_Dtor(void* p, short f);
 #if 0 /* merge_units */
 void cMemMan_Deallocate(int pool, void* p, const char* file, int line);
 #endif /* merge_units */

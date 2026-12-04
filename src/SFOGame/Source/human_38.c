@@ -233,14 +233,14 @@ int cAssocArray_int_netSystemField_Iterator_opNe(Iter*, Iter*);
 int cAssocArray_int_netSystemField_Erase(char*, Iter*);
 void cNPCInfoObject_ctor(int*);
 void cNPCInfoObject_Deactivate(int*, void*);
-void cNPCInfoObject_dtor(int*, int);
+void* cNPCInfoObject_dtor(void*, short);
 void cNetObj_RemovePlayer_cGOBJP(Npc*);
 void cFlashlight_dtor(void*, int);
 void std_vector_deleter_tItem_dtor(void*, int);
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Msg*, char*, Npc*);
 void QueueMessage_cMessageR_cSystemP_int(Msg*, char*, int);
-void cFileMan_dtor(void*, int);
-void cMessage_dtor(Msg*, int);
+void* cFileMan_dtor(void*, short);
+void* cMessage_dtor(void*, short);
 void Actor_UnlinkAll(Npc*);
 void cCheckpoint_dtor(void*, int);
 void cActivationTracker_dtor(void*, int);
@@ -664,7 +664,7 @@ Rel* cArray_tItem_ctor(Rel* r); /* merge_units */
 void* cFlashlight_ctor(void*, Act_001B5FE0*);
 void cFileMan_ctor_void(Hog*);
 #if 0 /* merge_units */
-void cFileMan_dtor(Hog*, int);
+void* cFileMan_dtor(void*, short);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 

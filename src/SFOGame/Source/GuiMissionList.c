@@ -41,8 +41,8 @@ extern void GuiArrayWidget_onGainFocus();
 extern void * const D_004DDB80[];
 extern char D_004E0D20[];
 extern void std_vector_deleter_SelectElem_dtor_void_2(void* p, int f);
-extern void cArray_int_dtor(void* p, int f);
-extern void GuiWidget_dtor(void* p, int f);
+extern void* cArray_int_dtor(void* p, short f);
+extern void* GuiWidget_dtor(void* p, short f);
 extern void operator_delete(void* p);
 static inline void C2AAC60(void* p) { if (p) std_vector_deleter_SelectElem_dtor_void_2(p, 0); }
 static inline void B2AAC60(void* p) { if (p) C2AAC60(p); }

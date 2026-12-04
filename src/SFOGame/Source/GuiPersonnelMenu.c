@@ -123,7 +123,7 @@ typedef struct { char pad0[0x48]; void* tbl; char pad4C[0x84 - 0x4C]; unsigned c
 extern "C" char g_Game[];
 extern "C" const char* D_0048C160[];
 extern "C" void func_00296F20(L4B50* l);
-extern "C" void std_vector_deleter_tRequirementInfo_dtor(L4B50* l, int flags);
+extern "C" void* std_vector_deleter_tRequirementInfo_dtor(void* l, short flags);
 extern "C" void* cGameSystem_GetAgentData(void* list, int idx);
 extern "C" void cAgentData_GetRequirements(void* ag, int a, int b, L4B50* l);
 extern "C" void* cAgentData_GetLevelPrefix(void* ag, const char* name);

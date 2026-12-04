@@ -51,7 +51,7 @@ void nHumanAnimData_BuildAnimations(Ska_1C01D0* p);
 void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_1C01D0* d, Str_1C01D0* s);
 void std_make_pair_cString_cSkaAnimationSetP(Pair_1C01D0* out, Str_1C01D0* k, Ska_1C01D0* v);
 void std_tree_pair_cString_value_compare_insert_one_pairR_2(Ins_1C01D0* out, void* t, Pair_1C01D0* k);
-void String_Dtor(void* s, int f);
+void* String_Dtor(void* s, short f);
 }
 extern "C" void cLoader_LoadCoreAnimations(void* self, void* fs)
 {

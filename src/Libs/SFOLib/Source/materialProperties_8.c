@@ -48,7 +48,7 @@ typedef struct { int f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c; flo
 extern int String_CompareNoCase(char*, char*);
 extern void std_basic_string_char_char_traits_char_ctor_charP(S409*, char*);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(void*, S409*);
-extern void String_Dtor(S409*, int);
+extern void* String_Dtor(void*, short);
 O409* cMaterialProperties_MatPropInfo_ctor_charP_int_charP_charP_etc(O409* o, char* a, int b, char* c, char* d, float f, unsigned char g) {
     S409 s1;
     S409 s2;

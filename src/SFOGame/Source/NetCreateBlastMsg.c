@@ -36,7 +36,7 @@ extern char D_004DE130[];
 extern void cMessage_ctor_cMessageNameR(Msg2530* m, void* type);
 extern int nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 extern void Blast_Prepare(int obj, int a, float x, float y, float z, int b, int c, int d, int e);
-extern void cMessage_dtor(Msg2530* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 
 #pragma opt_propagation off
 int cNetCreateBlastMsg_NetCreateBlastMsgCallback(int a0, int a1, int a2, Pkt* pkt) {

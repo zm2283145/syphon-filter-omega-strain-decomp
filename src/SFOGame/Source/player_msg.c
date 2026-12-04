@@ -71,9 +71,9 @@ void* cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 
 extern void SfxAtmosphericParticleEffect_eAtmosphericEffect(int b);
 #if 0 /* merge_units */
-extern void cMessage_dtor(M_20FFD0* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
-void cMessage_dtor(void*, int); /* merge_units */
+void* cMessage_dtor(void*, short); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
@@ -171,7 +171,7 @@ extern void cMessage_ctor_cMessageNameR(M_002101D0* m, void* type);
 
 extern void QueueMessage_cMessageR_cSystemP_int(M_002101D0* m, void* target, int flags);
 #if 0 /* merge_units */
-extern void cMessage_dtor(M_002101D0* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

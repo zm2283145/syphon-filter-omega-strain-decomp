@@ -98,7 +98,7 @@ extern int g_DmeLobby;
 extern unsigned char g_DmeLobbyActive;
 void cMessage_ctor_cMessageNameR(NetLevelInfoMsg* m, void* type);
 #if 0 /* merge_units */
-void cMessage_dtor(NetLevelInfoMsg* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -111,7 +111,7 @@ void func_003FBEB0(void);
 void cGenInfoObject_ReleasePrivate(void);
 void cNPCInfoObject_ctor(int* o);
 void cNPCInfoObject_CheckForPendingRelease(int* o);
-void cNPCInfoObject_dtor(int* o, int v);
+void* cNPCInfoObject_dtor(void* o, short v);
 int NetUpdate(void);
 void NetGetClientStatus(unsigned int* out, int net, int i);
 void NetGetClientBufferStatus(int net, int i, int* a, int* b, int* c, int* d);

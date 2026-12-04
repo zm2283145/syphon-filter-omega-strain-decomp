@@ -26,8 +26,8 @@ extern char D_004DAE10[];
 extern void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, int a, int b, int c);
 extern void SoundMsg_WrapAction(SoundMsg* msg, SoundRequest* req);
 extern void QueueMessage_cMessageR_cSystemP_int(SoundMsg* msg, void* target, int flags);
-extern void cFileMan_dtor(void* part, int flags);
-extern void cMessage_dtor(SoundMsg* msg, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
+extern void* cMessage_dtor(void* msg, short flags);
 
 /* Builds a quip sound request and broadcasts it as a sound message. */
 void nGameSound_PlayQuip_charP_cGOBJP_int(int a, int b, int c) {

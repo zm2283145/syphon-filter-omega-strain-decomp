@@ -121,7 +121,7 @@ extern char D_0048B2F8[];
 extern void cFileMan_Read_charPP_int(H178*, void**, int);
 extern void cFileMan_Close(H178*);
 extern void* cFileMan_Read_void(H178*);
-extern void cFileMan_dtor(H178*, int);
+extern void* cFileMan_dtor(void*, short);
 }
 extern "C" Population* cPopulation_ctor(Population* p, char* name, void* arg) {
     char buf[0x90];

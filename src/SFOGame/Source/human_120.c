@@ -43,7 +43,7 @@ void cHuman_SetParticleEffect(Act*, unsigned char, int, float);
 void cSKM_GOBJ_Deactivate(Act*, int);
 int cNPCInfoObject_ctor(int*);
 void cNPCInfoObject_Deactivate(int*, void*);
-int cNPCInfoObject_dtor(int*, int);
+void* cNPCInfoObject_dtor(void*, short);
 void cNetHuman_Deactivate(void*);
 void cHumanCollisionRoutine_HandleHumanDeactivation(VObj*);
 }
@@ -109,7 +109,7 @@ int cSKM_GOBJ_Activate(char * , int);
 int cNetObj_SetOwner(int, int);
 int cNPCInfoObject_SetActive(char *, char * );
 #if 0 /* merge_units */
-int cNPCInfoObject_dtor(char *, int);
+void* cNPCInfoObject_dtor(void*, short);
 #endif /* merge_units */
 #define cNPCInfoObject_dtor(a0, a1) (cNPCInfoObject_dtor((void *)(a0), (a1))) /* merge_units */
 

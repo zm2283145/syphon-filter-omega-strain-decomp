@@ -19,7 +19,7 @@ typedef struct Msg {
 extern char D_00542B60[];
 extern char D_004DA930[];
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
-extern void cMessage_dtor(Msg* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 extern void cSkaRequestStream_AddRequest(void* ctl, int id, int a2, int a3, void* p, Msg* m1, Msg* m2, int a7, float f0, float f1);
 /* Installs a motion on the actor's anim controller (self+0x34) with two empty stack messages. */
 void cSkaSystem_PlayAnimation(char* self, int* motion, int a2, int a3, int a4)
@@ -50,7 +50,7 @@ Rel* func_001A1570(Rel* r); /* gsynth: defined below */typedef struct { char pad
 typedef struct { unsigned char state; char pad[3]; char items[0x38]; Sub sub; } S;
 extern void __construct_array(void* arr, void* ctor, void* dtor, int size, int count);
 extern void cSkaAnimEvent_ctor_void(void);
-extern void func_0018A210(void);
+extern void* func_0018A210(void* self, short deleteFlag);
 #if 0 /* merge_units */
 extern void func_001A1570(Sub*);
 #endif /* merge_units */

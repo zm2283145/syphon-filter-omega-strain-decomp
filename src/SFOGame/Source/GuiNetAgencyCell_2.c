@@ -54,7 +54,7 @@ Ag_002AFA80* cGameSystem_GetAgentData(void* a, int b);
 void Libc_Strcpy(char* d, const char* s);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_002AFA80* s, const char* c);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str_002AFA80* d, Str_002AFA80* s);
-void String_Dtor(Str_002AFA80* s, int flags);
+void* String_Dtor(void* s, short flags);
 char* SFOLobby_CellGetMessage(G_002AFA80* g);
 void GuiTextWidget_SetText(W_002AFA80* w, char* s, int a);
 unsigned char SFOLobby_CellIsPlayerCellLeader(G_002AFA80* g);

@@ -23,7 +23,7 @@ int World_StartAtmosphereEffect_Thunk(int a0, int a1, float f0, float f1, float 
 
 extern void cAtmosphericEffectMsg_ctor(Msg00232730* ev, int kind);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg00232730* ev, void* target, int flags);
-extern void cMessage_dtor(Msg00232730* ev, int flags);
+extern void* cMessage_dtor(void* ev, short flags);
 /* Script global: Belarus snow effect. */
 void Global_SnowBelarus2(void)
 {

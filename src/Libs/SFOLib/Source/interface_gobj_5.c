@@ -64,7 +64,7 @@ typedef struct { void* vt; char pad[0x5C]; void* m60; } G9B20;
 extern char D_004E0360[];
 extern char D_004E05A0[];
 extern void cInterfaceElement_Destroy(void* p);
-extern void cGOBJ_dtor(void* self, short del);
+extern void* cGOBJ_dtor(void* self, short del);
 extern void operator_delete(void* p);
 G9B20* cMAP_GOBJ_dtor(G9B20* self, short del)
 {

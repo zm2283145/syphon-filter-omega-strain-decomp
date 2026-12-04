@@ -664,7 +664,7 @@ Rel* std_vector_cObjectId_ctor_void(Rel* r); /* merge_units */
 #define std_vector_cObjectId_ctor_void(a0) ((void)std_vector_cObjectId_ctor_void((Rel *)(a0))) /* merge_units */
 
 void std_vector_deleter_cObjectId_clear(void*);
-void std_vector_deleter_cObjectId_dtor(void*, int);
+void* std_vector_deleter_cObjectId_dtor(void*, short);
 extern char D_0049EE88[], D_0049F0D0[];
 extern int D_004EE780;
 }

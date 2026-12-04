@@ -135,7 +135,7 @@ extern char D_004D9180[], g_Game[], g_LosRequestMsgClass[], g_LosCheckService[];
 extern void* g_GameGobjClassWord;
 extern Holder_61D0* g_LocalPlayer;
 void cMessage_ctor_cMessageNameR(void*, void*);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 Svc* cSystemContainer_GetSystem(void*, void*);
 void* GetSceneManager(void);
 void* cSceneManager_GetSceneBelongingTo(void* a, void* w);

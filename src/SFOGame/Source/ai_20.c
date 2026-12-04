@@ -32,7 +32,7 @@ void * const D_004DCC10[8] = { (void*)0x0, (void*)0x0, (void*)cAITimeElapsedMsg_
 void cMessage_ctor_cMessageNameR(Ev_F2D0* e, void* type);
 void QueueMessage_cMessageR_cSystemP_int(Ev_F2D0* e, void* target, int a);
 #if 0 /* merge_units */
-void cMessage_dtor(Ev_F2D0* e, int f);
+void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

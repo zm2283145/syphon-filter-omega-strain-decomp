@@ -34,8 +34,8 @@ extern "C" char D_004DADF0[];
 extern "C" char g_TargetVisMgr[];
 extern "C" void cStopSoundMsg_ctor_cSndFxR_cGOBJP(ElevE6Msg* msg, void* key, ElevE6* self);
 extern "C" void QueueMessage_cMessageR_cSystemP_int(ElevE6Msg*, void*, int);
-extern "C" void cFileMan_dtor(void*, int);
-extern "C" void cMessage_dtor(ElevE6Msg*, int);
+extern "C" void* cFileMan_dtor(void*, short);
+extern "C" void* cMessage_dtor(void*, short);
 extern "C" void cGOBJ_Deactivate(ElevE6* self, void* arg);
 extern "C" void cTargetManager_RemoveGobj(void* list, ElevE6* self);
 
@@ -176,7 +176,7 @@ extern char D_004DAEF0[]; /* floor message vtable */
 extern void cMessage_ctor_cMessageNameR(FloorMsg* msg, void* name);
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, FloorMsg* msg, int a, int b);
 #if 0 /* merge_units */
-extern void cMessage_dtor(FloorMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((ElevE6Msg *)(a0), (a1))) /* merge_units */
 
@@ -229,7 +229,7 @@ extern void cNetObj_SendMessage_int_cMessageR_int_int(void* transport, ElevatorM
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(ElevatorMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((ElevE6Msg *)(a0), (a1))) /* merge_units */
 

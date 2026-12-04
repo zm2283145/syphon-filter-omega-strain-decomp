@@ -112,7 +112,7 @@ static inline void merge_flush_func_0045BD30(void) {} /* merge_units */
 /*fc*/
 int cMessage_ctor_cMessageNameR();                       
 int QueueMessage_cMessageR_cSystemP_int();                         
-int cMessage_dtor();                           
+void* cMessage_dtor(void* self, short deleteFlag);                           
 #if 0 /* merge_units */
 int GuiGameScreen_CloseChooseMenu();
 #endif /* merge_units */
@@ -258,7 +258,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(NotifyMsg*, void*, int);
 #endif /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(NotifyMsg*, int);
+extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 
 extern void GuiGameScreen_ReleaseInput(ObjF0*);

@@ -141,7 +141,7 @@ void cBulletManager_NextFrame(float dt);
 void nDynamicSfxList_NextFrame(float dt);
 void cMessage_ctor_cMessageNameR(Msg_133420* m, char* desc);
 void QueueMessage_cMessageR_cSystemP_int(Msg_133420* m, void* target, int immediate);
-void cMessage_dtor(Msg_133420* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 void cVisionFxMan_NextFrame(void* v, float dt);
 void cWaterFx_NextFrame(void* w, float dt);
 void cScreenFader_NextFrame(void* f, float dt);

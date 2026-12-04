@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiSubTitleDisplay: 8 files, 00457AA0-00458280
+ * SFOGame/Source/GuiSubTitleDisplay: 10 files, 00457AA0-004583B0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -23,7 +23,7 @@ int GuiSubTitleDisplay_GetClassName(void) {
     return (int)"GuiSubTitleDisplay";
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00457AA0(void) {}
+static inline void merge_flush_func_00457AA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00457AA0 */
 
@@ -36,7 +36,7 @@ int GuiSubTitleDisplay_IsClass(void* self, const char* name) {
     return strcmp(D_004C1FB0, name) == 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00457AB0(void) {}
+static inline void merge_flush_func_00457AB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00457AB0 */
 
@@ -107,17 +107,20 @@ SIt* std_list_deleter_TextAtom_generic_iterator_ctor(SIt* self, SNode* n);
 int* std_list_deleter_TextAtom_generic_iterator_ctor(int* self, int value); /* merge_units */
 #define std_list_deleter_TextAtom_generic_iterator_ctor(a0, a1) ((SIt *)std_list_deleter_TextAtom_generic_iterator_ctor((int *)(a0), (int)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 SNode* std_list_deleter_TextAtom_tail(SList* l);
 #endif /* merge_units */
 void* std_list_deleter_TextAtom_tail(char* self); /* merge_units */
 #define std_list_deleter_TextAtom_tail(a0) ((SNode *)std_list_deleter_TextAtom_tail((char *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 SNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12(SNode* h);
 #endif /* merge_units */
 void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12(void* self); /* merge_units */
 #define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12(a0) ((SNode *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12((void *)(a0))) /* merge_units */
+
 
 char* strncpy(char* d, const char* s, int n);
 int cFont_GetCharH(int font);
@@ -255,7 +258,12 @@ static inline void merge_flush_func_00457FB0(void) {} /* merge_units */
 #pragma pop
 
 /* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
 int cMemMan_Deallocate();
+#endif /* merge_units */
+void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (void *)(a2), (int)(a3))) /* merge_units */
+
 
 /* True when the queue at +0x6C/+0x70 is empty or its last entry is earlier than the time at +0x54. */
 typedef struct S458030 {
@@ -275,12 +283,14 @@ int GuiSubTitleDisplay_IsFinishedPlaying(S458030* s)
     return s->n == 0 || End458030(s)[-1] < s->t;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00458030(void) {}
+#undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_00458030(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00458030 */
 
 /* merge_units: begin func_00458080 */
 #pragma push /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
 #pragma cplusplus on
 
 /* Release the owned record at +0xA0 (string member at +0x14) under the allocator guard, clear +0xA0/+0xA4. */
@@ -307,7 +317,8 @@ extern "C" void GuiSubTitleDisplay_onSleep(O348AD0* o)
 
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00458080(void) {}
+#undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_00458080(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00458080 */
 
@@ -329,6 +340,7 @@ extern int cFont_GetCharH(int);
 #endif /* merge_units */
 #define cFont_GetCharH(a0) (cFont_GetCharH((a0))) /* merge_units */
 
+
 }
 extern "C" void GuiSubTitleDisplay_onWake(W458* w) {
     C458* obj;
@@ -345,8 +357,8 @@ extern "C" void GuiSubTitleDisplay_onWake(W458* w) {
     w->f78 = (int)(w->f40 / (float)cFont_GetCharH(w->f4c));
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00458140(void) {}
 #undef cFont_GetCharH /* merge_units */
+static inline void merge_flush_func_00458140(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00458140 */
 
@@ -363,20 +375,34 @@ extern "C" {
 #if 0 /* merge_units */
 int cMemMan_Deallocate(...);
 #endif /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+
                          
 int std_vector_float_dtor(...);                         
-int GuiWidget_dtor(...);                         
-int func_004583B0(...);                         
+void* GuiWidget_dtor(void* self, short deleteFlag);                         
+#if 0 /* merge_units */
+int func_004583B0(...);
+#endif /* merge_units */
+void* func_004583B0(void* self, short deleteFlag); /* merge_units */
+                         
 int GuiSubTitleDisplay_DestroyTextLines(...);                            
-int operator_delete(...);                          
+#if 0 /* merge_units */
+int operator_delete(...);
+#endif /* merge_units */
+void operator_delete(void* allocation); /* merge_units */
+#define operator_delete(a0) (operator_delete((void *)(a0))) /* merge_units */
+                          
 #if 0 /* merge_units */
 extern char D_004C1EB0;
 #endif /* merge_units */
 #define D_004C1EB0 (*(char*)&D_004C1EB0) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiSubTitleDisplay_IsClass();
 #endif /* merge_units */
+#define GuiSubTitleDisplay_IsClass(a0, a1) ((void)GuiSubTitleDisplay_IsClass((void *)(a0), (const char *)(a1))) /* merge_units */
+
 
 extern "C" void GuiWidget_onInput();
 extern "C" void GuiWidget_FindPrevFocus();
@@ -397,21 +423,29 @@ extern "C" void GuiSubTitleDisplay_GetClassName();
 #endif /* merge_units */
 #define GuiSubTitleDisplay_GetClassName() ((void)GuiSubTitleDisplay_GetClassName()) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiSubTitleDisplay_onRender();
 #endif /* merge_units */
+#define GuiSubTitleDisplay_onRender(a0) (GuiSubTitleDisplay_onRender((SubW *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiSubTitleDisplay_onAdvanceTime();
 #endif /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiSubTitleDisplay_onSleep();
 #endif /* merge_units */
+#define GuiSubTitleDisplay_onSleep(a0) (GuiSubTitleDisplay_onSleep((O348AD0 *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiSubTitleDisplay_onWake();
 #endif /* merge_units */
+#define GuiSubTitleDisplay_onWake(a0) (GuiSubTitleDisplay_onWake((W458 *)(a0))) /* merge_units */
+
 
 extern void * const D_004E1560[];
 extern unsigned char g_ProfileLockEnabled;
@@ -447,8 +481,39 @@ extern "C" char * GuiSubTitleDisplay_dtor(char * arg0, long long arg1) {
     return arg0;
 }
 void * const D_004E1560[24] = { (void*)0x0, (void*)0x0, (void*)GuiSubTitleDisplay_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiSubTitleDisplay_onWake, (void*)GuiSubTitleDisplay_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiSubTitleDisplay_onRender, (void*)GuiWidget_onAction, (void*)GuiSubTitleDisplay_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiSubTitleDisplay_GetClassName, (void*)GuiSubTitleDisplay_IsClass, (void*)0x0 };
+#undef cMemMan_Deallocate /* merge_units */
+#undef operator_delete /* merge_units */
 #undef D_004C1EB0 /* merge_units */
+#undef GuiSubTitleDisplay_IsClass /* merge_units */
 #undef GuiSubTitleDisplay_GetClassName /* merge_units */
+#undef GuiSubTitleDisplay_onRender /* merge_units */
+#undef GuiSubTitleDisplay_onSleep /* merge_units */
+#undef GuiSubTitleDisplay_onWake /* merge_units */
 static inline void merge_flush_func_00458280(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00458280 */
+
+/* merge_units: begin func_004583B0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "buf_holder_dtor.h"
+#pragma pop
+
+#pragma cplusplus on
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR(func_004583B0)
+static inline void merge_flush_func_004583B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004583B0 */
+
+/* merge_units: begin func_004584A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR(std_vector_cLList_TextAtomPtr_dtor)
+static inline void merge_flush_func_004584A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004584A0 */

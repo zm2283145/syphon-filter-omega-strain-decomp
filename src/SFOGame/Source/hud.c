@@ -42,7 +42,7 @@ int Alloc_Lock(int);
 int EnableIntc(int);                                  
 int cFileMan_EncodeFilename_charP_cHogFileR_bool(char *, char *, int, int);                     
 int cMemMan_Allocate(int, int, char *, int);                        
-int cFileMan_dtor(char *, int);                            
+void* cFileMan_dtor(void*, short);                            
 int cFileMan_ctor_void(char *);                               
 int cInterface_ctor(int, char *);                        
 int sprintf(char *, char *, int);                           

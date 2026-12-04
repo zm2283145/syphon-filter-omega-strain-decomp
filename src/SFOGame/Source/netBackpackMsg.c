@@ -45,7 +45,7 @@ extern char D_004DCEF0[];
 extern char D_004DCF10[];
 extern void cMessage_ctor_cMessageNameR(Visitor* v, void* arg);
 extern void cNetBackpackMsg_UnpackAndProcess(Visitor* v, void* target);
-extern void cMessage_dtor(Visitor* v, int flags);
+extern void* cMessage_dtor(void* v, short flags);
 
 /* Constructs a temporary visitor on the stack, applies it to self and destroys it. */
 void cNetBackpackMsg_NetReceive(void* self)

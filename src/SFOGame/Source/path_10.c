@@ -178,7 +178,7 @@ extern "C" void cPathMessage_Clone();
 void * const D_004D9760[6] = { (void*)0x0, (void*)0x0, (void*)cPathMessage_dtor, (void*)cPathMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId };
 void cMessage_ctor_cMessageNameR(void* msg, void* name);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-void cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 Pt1NsReq* cPathSystem_GetRequestPending(Pt1NsRouter* r, Pt1NsActor* a, int kind);
 void cLList_cPathSystemRequestPtr_Begin(Pt1NsIt* it, void* queue);
 void cConstLListIterator_cPathSystemRequestPtr_opMul(Pt1NsIt* it);

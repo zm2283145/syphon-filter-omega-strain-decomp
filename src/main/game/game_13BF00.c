@@ -16,7 +16,7 @@ DEFINE_NESTED_MEMBER0_DTOR(cKeyedRegistry_cString_cConsCommand_dtor, std_map_cSt
 /* merge_units: begin func_0013BF60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-extern "C" { void* cKeyedAutoRegisterObject_cString_cConsCommand_GetNonConstRegistry(void); void cKeyedRegistry_cString_cConsCommand_Unregister(void* a, void* b, void* c); void String_Dtor(void* p, short f); void operator_delete(void* p); }
+extern "C" { void* cKeyedAutoRegisterObject_cString_cConsCommand_GetNonConstRegistry(void); void cKeyedRegistry_cString_cConsCommand_Unregister(void* a, void* b, void* c); void* String_Dtor(void* p, short f); void operator_delete(void* p); }
 extern "C" void* cConsCommand_dtor(void* self, short del)
 {
     if (self) {

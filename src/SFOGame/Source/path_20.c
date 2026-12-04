@@ -43,7 +43,7 @@ extern char D_004ED9B8[];
 extern char D_004D9760[];
 void cMessage_ctor_cMessageNameR(RsMsg* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(RsMsg* m, RsActor* to, int flags);
-void cMessage_dtor(RsMsg* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #if 0 /* merge_units */
 unsigned char cPathNavigator_StartPathSegment_int(RsPath* p, int seg);
 #endif /* merge_units */

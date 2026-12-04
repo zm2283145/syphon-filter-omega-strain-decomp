@@ -102,7 +102,7 @@ extern "C" {
 extern char D_004BD0B0[];
 extern char D_004A0548[];
 void std_swap_vectordeleterR_vectordeleterR_13(V1EF6C0* a, V1EF6C0* b);
-void std_vector_deleter_cCollisionEdge_dtor(V1EF6C0* a, int f);
+void* std_vector_deleter_cCollisionEdge_dtor(void* a, short f);
 void std_vector_imp_cCollisionEdge_insert(V1EF6C0* v, E1EF6C0* pos, unsigned int n, const E1EF6C0* value);
 }
 inline void* operator new(unsigned int, void* p) { return p; }

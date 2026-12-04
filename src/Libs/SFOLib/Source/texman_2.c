@@ -113,7 +113,7 @@ typedef struct { char pad[0x10]; int count; } E2List;
 extern void cFileMan_ctor_void(void*);
 extern void cFileMan_EncodeFilename_charP_cFileIOP_bool(void*, void*, int, int);
 extern int cTexMan_AddTextureFromFile_cFileManR(E2List*, void*);
-extern void cFileMan_dtor(void*, int);
+extern void* cFileMan_dtor(void*, short);
 int cTexMan_UseMrYuckTexture(E2List* s) {
     char buf[0xA0];
     int r;
@@ -142,7 +142,7 @@ typedef struct {
 } Mgr_381080;
 extern "C" {
 extern char D_004BC2B8[];
-void cTexture_dtor(Obj_381080* o, int flags);
+void* cTexture_dtor(void* o, short flags);
 void std_list_deleter_int_erase_listdeleter_listdeleter(ListNode_381080** result, List_381080* list, ListNode_381080** first, ListNode_381080** last);
 }
 static inline void Free_381080(Obj_381080* o)

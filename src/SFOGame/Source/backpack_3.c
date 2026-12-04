@@ -246,7 +246,7 @@ extern char g_LosRequestMsgClass[];
 extern char D_004D9180[];
 Svc* cSystemContainer_GetSystem(void* a, void* b);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 }
 static inline bool IdEq_002542E0(Tgt* p, Hnd* h) { return p->id == h->id; }
 static inline Tgt* HGet_002542E0(Hnd* h) {

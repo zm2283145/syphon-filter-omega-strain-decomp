@@ -119,7 +119,7 @@ extern char D_004DFBD0[];
 extern void cMessage_ctor_cMessageNameR(void*, void*);
 extern void QueueMessage_cMessageR_cSystemP_int(void*, int, int);
 #if 0 /* merge_units */
-extern void cMessage_dtor(void*, int);
+extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -310,7 +310,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(void* m, int target, int immedia
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(UtMsg* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

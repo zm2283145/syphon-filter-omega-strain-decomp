@@ -64,7 +64,7 @@ void cNetObj_SendMessage_int_cMessageR_int_int(int, void*, int, int); /* merge_u
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_1C6200* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -133,7 +133,7 @@ extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_1C63B0* m, int 
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_1C63B0* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -229,11 +229,11 @@ int QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 int cStopSoundMsg_ctor_cSndFxR_bool(void*, void*, int);
 int cSndFx_ctor_int_charP_cGOBJP_int(void*, int, void*, int, int);
 #if 0 /* merge_units */
-int cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
-int cFileMan_dtor(void*, int);
+void* cFileMan_dtor(void*, short);
 extern char D_004DADF0[];
 extern char g_Game[];
 extern unsigned char func_001C6700(void);

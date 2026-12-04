@@ -109,12 +109,12 @@ int cPlaySoundMsg_ctor_cSndFxR(char **, char * , char * );
 #define cPlaySoundMsg_ctor_cSndFxR(a0, a1, a2) (cPlaySoundMsg_ctor_cSndFxR((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
   
 #if 0 /* merge_units */
-int cMessage_dtor(char **, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
                            
 #if 0 /* merge_units */
-int cFileMan_dtor(char *, int);
+void* cFileMan_dtor(void*, short);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) ((int)cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
                             

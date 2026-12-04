@@ -214,7 +214,7 @@ extern void std_vector_pod_int_resize(Vec40B830* v, int n, int* fill);
 #define std_vector_pod_int_resize(a0, a1, a2) (std_vector_pod_int_resize((void *)(a0), (a1), (a2))) /* merge_units */
 
 
-extern void std_vector_deleter_cObjectId_dtor(void* p, int f);
+extern void* std_vector_deleter_cObjectId_dtor(void* p, short f);
 #if 0 /* merge_units */
 extern void std_vector_cSystemPtr_dtor(void* p, int f);
 #endif /* merge_units */

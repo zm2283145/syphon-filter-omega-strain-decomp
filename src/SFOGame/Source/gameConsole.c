@@ -16,7 +16,7 @@ extern "C" {
 extern Wrap_288510 g_MemCard;
 extern char D_00499C70[];
 Vec_288510* std_vector_charPtr_ctor_void_2(Vec_288510* v);
-void std_vector_charPtr_dtor_void_2(Vec_288510* v, short del);
+void* std_vector_charPtr_dtor_void_2(void* v, short del);
 void cMemCard_GetFilenames(Wrap_288510* o, Vec_288510* v);
 char** std_vector_charPtr_opIndex_uint_2(Vec_288510* v, int i);
 char* strchr(const char* s, int c);

@@ -193,9 +193,9 @@ void func_003FD740(void*); /* merge_units */
 
 
 #if 0 /* merge_units */
-void String_Dtor(Str_002A9A20* s, int flags);
+void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
-void String_Dtor(void*, int); /* merge_units */
+void* String_Dtor(void*, short); /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 
 
@@ -358,7 +358,7 @@ void func_003FD740(Str_002A9BA0* s);
 void GuiTextListWidget_AddItem(List_002A9BA0* l, char* s, int i, int a);
 int strcmp(const char* a, const char* b);
 #if 0 /* merge_units */
-void String_Dtor(Str_002A9BA0* s, int flags);
+void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 

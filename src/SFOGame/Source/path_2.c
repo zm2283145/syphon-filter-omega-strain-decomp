@@ -54,7 +54,7 @@ extern void std_list_cPathSystemRequestPtr_dtor(void* p, int flag);
 void* std_list_cPathSystemRequestPtr_dtor(void* self, short deleteFlag); /* merge_units */
 #define std_list_cPathSystemRequestPtr_dtor(a0, a1) ((void)std_list_cPathSystemRequestPtr_dtor((a0), (short)(a1))) /* merge_units */
 
-extern void cSystem_dtor(void* self, int flag);
+extern void* cSystem_dtor(void* self, short flag);
 extern void operator_delete(void* p);
 typedef struct { void* vt; } S_D170;
 S_D170* cPathSystem_dtor(S_D170* self, short flag)

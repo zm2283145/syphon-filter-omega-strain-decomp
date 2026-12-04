@@ -62,8 +62,8 @@ static inline void merge_flush_func_00460F20(void) {} /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-int cFileMan_dtor(char * , int);                         
-int GuiWidget_dtor(char **, int);                           
+void* cFileMan_dtor(void*, short);                         
+void* GuiWidget_dtor(void*, short);                           
 #if 0 /* merge_units */
 int func_00461DC0(char * , int);
 #endif /* merge_units */

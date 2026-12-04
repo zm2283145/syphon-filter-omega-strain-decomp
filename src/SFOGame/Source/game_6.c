@@ -102,7 +102,7 @@ extern void* cMemMan_Allocate(int, int, char*, int);
 
 
 extern void* cMoviePlayer_ctor(void*, H130*, unsigned char);
-extern void cFileMan_dtor(H130*, int);
+extern void* cFileMan_dtor(void*, short);
 }
 extern "C" void GameFlow_StartMovie(O130* o, void* name, unsigned char flag) {
     int svc;

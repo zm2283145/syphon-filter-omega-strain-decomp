@@ -54,7 +54,7 @@ extern unsigned char D_005723C8;
 extern unsigned char D_005721D0;
 extern char D_0051F098[];
 extern void cMessage_ctor_cMessageNameR(Msg_2D2650* m, void* type);
-extern void cMessage_dtor(Msg_2D2650* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 extern char* nGlobalization_GetStringTag(int);
 extern void* ObjMan_GetService(void);
 extern void cObjectiveMan_SetDisplayLabel(void* mgr, char* key, void* obj, int quiet);

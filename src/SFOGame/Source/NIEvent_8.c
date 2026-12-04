@@ -226,7 +226,7 @@ static inline char* ReadStr_23C3C0(Pop_23C3C0* r)
 extern "C" {
 extern char g_Game[];
 void cFileMan_ctor_void(Obj_23C3C0* o);
-void cFileMan_dtor(Obj_23C3C0* o, int f);
+void* cFileMan_dtor(void* o, short f);
 void cFileMan_EncodeFilename_charP_cHogFileR_bool(Obj_23C3C0* o, char* path, int a, int b);
 int cFileMan_Open(Obj_23C3C0* o);
 void cFileMan_Close(Obj_23C3C0* o);

@@ -105,7 +105,7 @@ void std_vector_pod_int_reserve(void*, int);
 #endif /* merge_units */
 #define std_vector_pod_int_reserve(a0, a1) ((void)std_vector_pod_int_reserve((int)(a0), (a1))) /* merge_units */
 
-void func_0013A040(void*, int);
+void* func_0013A040(void*, short);
 int** std_vector_pod_int_data(void*);
 void std_vector_cGOBJPtr_push_back(void*, int*);
 }

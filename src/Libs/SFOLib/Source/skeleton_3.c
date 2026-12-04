@@ -63,7 +63,7 @@ typedef struct LoadStream {
 extern void cFileMan_ctor_void(LoadStream* s);
 extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(LoadStream* s, int name, int flags, int mode);
 extern void cSkeletonDataBank_AddSkeletonData_charP_cFileManR(int skel, int arg, int name, LoadStream* s);
-extern void cFileMan_dtor(LoadStream* s, int flags);
+extern void* cFileMan_dtor(void* s, short flags);
 
 /* Loads a skeleton through a temporary stream opened on `name`; returns 0. */
 int cSkeletonDataBank_AddSkeletonData_charP_cHogFileR(int skel, int arg, int name, int flags) {

@@ -24,7 +24,7 @@ struct Gun;
 void cNIEventBase_SetSpeed(float f, Gun* g);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, int target, int immediate);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 struct Turret;
 void cTurret_Fire(Turret* t);
 }

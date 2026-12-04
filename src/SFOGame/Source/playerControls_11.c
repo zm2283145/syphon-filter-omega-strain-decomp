@@ -12,7 +12,7 @@ extern char g_ActorActionMsgClass[];
 extern char D_004E0840[];
 extern void cMessage_ctor_cMessageNameR(Ev24A7A0*, void*);
 extern void QueueMessage_cMessageR_cSystemP_int(Ev24A7A0*, void*, int);
-extern void cMessage_dtor(void*, int);
+extern void* cMessage_dtor(void*, short);
 int cPlayerControls_EnterCrawl(void* self, void* target) {
     Ev24A7A0 ev;
     cMessage_ctor_cMessageNameR(&ev, g_ActorActionMsgClass);

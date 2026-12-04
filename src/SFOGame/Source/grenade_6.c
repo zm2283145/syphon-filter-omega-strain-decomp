@@ -406,7 +406,7 @@ extern void cGOBJ_Init();
 extern void cGOBJ_ProcessMessage();
 extern void cGOBJ_HandleMessage();
 extern void * const D_004DC6C0[];
-extern void cGOBJ_dtor(void* p, int flag);
+extern void* cGOBJ_dtor(void* p, short flag);
 extern void operator_delete(void* p);
 D2_Proj* cGrenade_dtor(D2_Proj* p, short flag) {
     if (p != 0) {

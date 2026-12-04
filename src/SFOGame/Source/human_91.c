@@ -332,7 +332,7 @@ void cAIGOBJMsg_ctor(void* e, char* t, char* o);
 void cAIGOBJMsg_dtor(void* e, int f);
 void cMessage_ctor_cMessageR(void* e, char* m);
 void cCharActionMsg_ctor_cCharActionMsgR(void* e, char* m);
-void cMessage_dtor(void* e, int f);
+void* cMessage_dtor(void* e, short f);
 int printf(const char* f, ...);
 void cCollisionFace_dtor(void* p, int f);
 void cCollisionFace_ctor_void(void* p);

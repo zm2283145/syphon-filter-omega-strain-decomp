@@ -9,7 +9,7 @@
 #pragma cplusplus on
 #include "types.h"
 #include "alloc_guard.h"
-extern "C" { void cMemMan_Deallocate(int pool, void* p, char* file, int line); extern char D_0049C390[]; void cHudNetLobby_dtor(void* p, int flags); }
+extern "C" { void cMemMan_Deallocate(int pool, void* p, char* file, int line); extern char D_0049C390[]; void* cHudNetLobby_dtor(void* p, short flags); }
 struct O_166F20 { char pad[0x27C]; void* m; };
 extern "C" void cMachine_DestroyNetworkLobbyScreen(O_166F20* self)
 {
@@ -198,7 +198,7 @@ char * cMemMan_Allocate(int, int, char *, int);
 int func_0027B680();                            
 char * cHudNetLobby_ctor(char * , int, char *);              
 int cFileMan_Open();                             
-int cFileMan_dtor();                            
+void* cFileMan_dtor(void* self, short deleteFlag);                            
 int cFileMan_ctor_charP_cFileIOP_bool();                    
 #if 0 /* merge_units */
 int sprintf();
@@ -319,7 +319,7 @@ int cFileMan_Open(void* a);
 #endif /* merge_units */
 
 #if 0 /* merge_units */
-void cFileMan_dtor(void* a, int b);
+void* cFileMan_dtor(void* a, short b);
 #endif /* merge_units */
 
 #if 0 /* merge_units */
@@ -341,7 +341,7 @@ void func_0027B680(Obj_00167630* o);
 #endif /* merge_units */
 
 #if 0 /* merge_units */
-void cHudNetLobby_dtor(Obj_00167630* o, int flags);
+void* cHudNetLobby_dtor(void* o, short flags);
 #endif /* merge_units */
 #define cHudNetLobby_dtor(a0, a1) (cHudNetLobby_dtor((void *)(a0), (a1))) /* merge_units */
 

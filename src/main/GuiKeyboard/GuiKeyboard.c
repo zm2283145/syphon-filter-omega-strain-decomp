@@ -59,9 +59,9 @@ extern void GuiWidget_onActivate();
 extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
 extern void * const D_004DE790[];
-extern void func_0013A040(void* p, int f);
+extern void* func_0013A040(void* p, short f);
 extern void std_vector_GuiWidgetPtr_dtor(void* p, int f);
-extern void GuiWidget_dtor(void* p, int f);
+extern void* GuiWidget_dtor(void* p, short f);
 extern void operator_delete(void* p);
 O32ACD0* GuiKeyboard_dtor_2(O32ACD0* self, short del)
 {

@@ -152,6 +152,15 @@ class PinnedPrototypeTests(unittest.TestCase):
         self.assertIn("extern \"C\" void f(H* h); /* merge_units */", text)
         self.assertIn("#define f(a0) (f((H *)(a0)))", text)
 
+    def test_c_block_names_a_cpp_struct_definition_as_a_struct_tag(self):
+        a = chunk("func_00100000", "#pragma push\n#pragma cplusplus on\nstruct T { int a; };\n#pragma pop\n"
+                  "void f(void* p, int d);\nvoid g(void* p) { f(p, 0); }\n")
+        b = chunk("func_00100010", "#pragma cplusplus on\nstruct T { int a; };\n"
+                  "extern \"C\" T* f(T* t, short d) { t->a = d; return t; }\n", True)
+        text = self.synth([a, b])
+        self.assertIn("struct T* f(struct T* t, short d); /* merge_units */", text)
+        self.assertIn("#define f(a0, a1) ((void)f((void *)(a0), (short)(a1)))", text)
+
     def test_cplusplus_only_header_declaration_pins_an_object(self):
         # alloc_guard.h declares g_ProfileLockEnabled unsigned, inside #ifdef __cplusplus
         a = chunk("func_00100000", "extern signed char g_ProfileLockEnabled;\n"
@@ -176,6 +185,50 @@ class PinnedPrototypeTests(unittest.TestCase):
         text = self.synth([a, b])
         self.assertIn("#define D ((char*)&D)", text)
         self.assertNotIn('(("C" char', text)
+
+    def test_c_declaration_after_scoped_cplusplus_is_pinned(self):
+        # C++ only around an include: the block's own declaration is still C
+        a = chunk("func_00100000", "#pragma push\n#pragma cplusplus on\n#pragma pop\n"
+                  "int h();\nvoid g(void* p) { h(0, p); }\n", True)
+        b = chunk("func_00100010", "#define DECL(n) void n(int a, void* b);\nDECL(h)\n"
+                  "void k(void) { h(1, 0); }\n")
+        text = self.synth([a, b])
+        self.assertIn("#if 0 /* merge_units */\nint h();\n#endif /* merge_units */\n"
+                      "void h(int a, void* b); /* merge_units */\n", text)
+        self.assertIn("#define h(a0, a1) (h((int)(a0), (void *)(a1)))", text)
+
+    def test_later_block_without_declaration_inherits_the_call_macro(self):
+        a = chunk("func_00100000", "#define DECL(n) void n(int a, void* b);\nDECL(h)\n")
+        b = chunk("func_00100010", "int h(...);\nvoid g(int p) { h(0, p); }\n")
+        c = chunk("func_00100020", "void k(int p) { h(1, p); }\n")
+        d = chunk("func_00100030", "void h(int a, void* b);\nvoid m(void* p) { h(2, p); }\n")
+        text = self.synth([a, b, c, d])
+        mac = "#define h(a0, a1) (h((int)(a0), (void *)(a1))) /* merge_units */\n"
+        blocks = text.split("/* merge_units: begin ")
+        self.assertIn(mac, blocks[2])
+        self.assertIn(mac, blocks[3])
+        self.assertNotIn(mac, blocks[4])
+
+
+class LooseCallMacroTests(unittest.TestCase):
+    def test_unprototyped_and_variadic_calls_cast_word_arguments(self):
+        for mine in ("int f ( )", "int f ( ... )"):
+            with self.subTest(mine=mine):
+                self.assertEqual(
+                    mu.call_macro("f", mine.split(), "void f ( int , void * , char * , int )".split()),
+                    "#define f(a0, a1, a2, a3) (f((int)(a0), (void *)(a1), (char *)(a2), (int)(a3)))")
+
+    def test_narrow_or_floating_parameters_are_not_cast(self):
+        for theirs in ("void f ( short )", "void f ( float )", "void f ( long long )", "void f ( S )"):
+            with self.subTest(theirs=theirs):
+                self.assertIsNone(mu.call_macro("f", "int f ( ... )".split(), theirs.split()))
+
+    def test_c_calls_convert_pointers_through_void_pointer(self):
+        mine, theirs = "void f ( void * , int )".split(), "T * f ( T * , short )".split()
+        self.assertEqual(mu.call_macro("f", mine, theirs),
+                         "#define f(a0, a1) ((void)f((T *)(a0), (short)(a1)))")
+        self.assertEqual(mu.call_macro("f", mine, theirs, c_mode=True),
+                         "#define f(a0, a1) ((void)f((void *)(a0), (short)(a1)))")
 
 
 if __name__ == "__main__":

@@ -235,7 +235,7 @@ int cMessage_ctor_cMessageNameR(Msg_BBA0*, void*);
 
 int cNetMsg_GetInt(int*);
 #if 0 /* merge_units */
-int cMessage_dtor(Msg_BBA0*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

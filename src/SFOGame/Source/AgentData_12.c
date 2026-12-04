@@ -549,7 +549,7 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_333B90* m, void* target, int x);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_333B90* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -630,7 +630,7 @@ extern void cAgentData_AddObjective(void* agent, int bit, int value);
 #define cAgentData_AddObjective(a0, a1, a2) (cAgentData_AddObjective((Pt2_Agent *)(a0), (char *)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

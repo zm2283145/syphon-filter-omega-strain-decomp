@@ -52,7 +52,7 @@ extern char D_0052ACC8[], D_004DE610[];
 extern void cMessage_ctor_cMessageNameR(Msg316D10* e, void* type);
 extern void** cNetObj_GetNetSystem(int);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Msg316D10*, void*, int, int);
-extern void cMessage_dtor(Msg316D10*, int);
+extern void* cMessage_dtor(void*, short);
 #pragma push
 #pragma opt_propagation off
 int cNetWeaponMsg_WeaponMsgCallback(int a0, int a1, int a2, Pk316D10* arg) {

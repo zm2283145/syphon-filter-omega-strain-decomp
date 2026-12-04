@@ -13,7 +13,7 @@ extern char D_00542B68[];
 extern char D_004DFBD0[];
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg* m, void* target, int immediate);
-extern void cMessage_dtor(Msg* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 /* Sends an immediate message carrying s->value to s->target. */
 void cSkaAnimEvent_Trigger(S* s)
 {
@@ -235,7 +235,7 @@ extern void TransitionReq_Construct(void*, float);
 #define TransitionReq_Construct(a0, a1) ((void)TransitionReq_Construct((SkaTransitionReq *)(a0), (a1))) /* merge_units */
 
 extern void __register_global_object(void*, void*, void*);
-extern void func_00397400(void);
+extern void* func_00397400(void* self, short deleteFlag);
 #pragma opt_propagation off
 F6Sel* cSkaRequestStream_GetLatestRequest(F6Ctl* c)
 {

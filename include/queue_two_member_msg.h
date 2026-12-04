@@ -12,8 +12,8 @@ extern unsigned char D_005723C8;
 extern unsigned char D_005721D0;
 extern char g_Game[];
 extern void QueueMessage_cMessageR_cSystemP_int_int(void* msg, void* queue, int a, int b);
-extern void cFileMan_dtor(void* member, int flags);
-extern void cMessage_dtor(void* self, int flags);
+extern void* cFileMan_dtor(void* member, short flags);
+extern void* cMessage_dtor(void* self, short deleteFlag);
 
 #define DEFINE_QUEUE_TWO_MEMBER_MSG(name, msgSize, ctor, vtableSym)          \
     extern char vtableSym[];                                                  \

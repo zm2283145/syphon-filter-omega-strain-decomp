@@ -55,8 +55,8 @@ extern char D_004DAE30[];
 void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, char* name, WObj_2330* a, int b);
 void EffectMsg_WrapRequest(EffectMsg* msg, SoundRequest* req);
 void QueueMessage_cMessageR_cSystemP_int(EffectMsg* msg, void* target, int flags);
-void cFileMan_dtor(void* part, int flags);
-void cMessage_dtor(EffectMsg* msg, int flags);
+void* cFileMan_dtor(void* part, short flags);
+void* cMessage_dtor(void* msg, short flags);
 void cWaterFx_RemoveBody(WMgr_2330* m, WObj_2330* target);
 }
 static inline bool V_2330(WRef_2330* h) { bool isNull = !h->obj; return isNull || h->obj->serial == h->serial; }
@@ -235,12 +235,12 @@ void QueueMessage_cMessageR_cSystemP_int(cMessage* m, void* sys, int f);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((EffectMsg *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void cFileMan_dtor(cFileMan* f, int flags);
+void* cFileMan_dtor(void* f, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(cMessage* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((EffectMsg *)(a0), (a1))) /* merge_units */
 

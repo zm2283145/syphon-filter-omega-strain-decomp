@@ -28,7 +28,7 @@ void std_swap_vectordeleterR_vectordeleterR(V00139920* a, V00139920* b);
 void std_swap_vectordeleterR_vectordeleterR(PtrVec* a, PtrVec* b); /* merge_units */
 #define std_swap_vectordeleterR_vectordeleterR(a0, a1) (std_swap_vectordeleterR_vectordeleterR((PtrVec *)(a0), (PtrVec *)(a1))) /* merge_units */
 
-void func_00139DF0(V00139920* a, int f);
+void* func_00139DF0(void* a, short f);
 }
 extern "C" void std_vector_imp_cCollisionFace_reserve(V00139920* v, unsigned int n)
 {

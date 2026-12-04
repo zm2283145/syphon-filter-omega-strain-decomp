@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiPersonnelMenu: 5 files, 00355270-003556F0
+ * SFOGame/Source/GuiPersonnelMenu: 8 files, 00355270-00355790
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -34,17 +34,24 @@ extern char D_004DAE10[];
 extern char D_004BB0E0[];
 extern char D_004BB0F0[];
 extern Cfg_355490* D_004FFC04;
+#if 0 /* merge_units */
 extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEventMsg_355490* msg, void* action, int flags);
+#endif /* merge_units */
+void cStopSoundMsg_ctor_cSndFxR_bool(void*, void*, int); /* merge_units */
+#define cStopSoundMsg_ctor_cSndFxR_bool(a0, a1, a2) (cStopSoundMsg_ctor_cSndFxR_bool((void *)(a0), (a1), (a2))) /* merge_units */
+
 extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);
 #if 0 /* merge_units */
-extern void cFileMan_dtor(void* part, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 extern void cSndFx_SetSndFx(void* action, int kind, char* voice, int a, int b);
 extern void SoundMsg_WrapAction(SoundMsg_355490* msg, void* action);
@@ -84,6 +91,7 @@ void GuiPersonnelMenu_StartPlayback(Self_355490* self, char* voice)
 {
     PlayVoice_355490(self, voice);
 }
+#undef cStopSoundMsg_ctor_cSndFxR_bool /* merge_units */
 #undef cFileMan_dtor /* merge_units */
 #undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_00355300(void) {} /* merge_units */
@@ -103,14 +111,16 @@ static inline void merge_flush_func_00355400(void) {} /* merge_units */
 /* merge_units: begin func_00355490 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern void cFileMan_dtor(void* part, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 void GuiPersonnelMenu_SetMode(Self_355490* self, int on)
@@ -166,35 +176,46 @@ extern int g_Game;
 #endif /* merge_units */
 #define g_Game (*(int*)&g_Game) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int D_004DADF0;
 #endif /* merge_units */
 #define D_004DADF0 (*(int*)&D_004DADF0) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cStopSoundMsg_ctor_cSndFxR_bool(EventMsg*, void*, int);
 #endif /* merge_units */
-#define cStopSoundMsg_ctor_cSndFxR_bool(a0, a1, a2) (cStopSoundMsg_ctor_cSndFxR_bool((SoundEventMsg_355490 *)(a0), (a1), (a2))) /* merge_units */
+#define cStopSoundMsg_ctor_cSndFxR_bool(a0, a1, a2) (cStopSoundMsg_ctor_cSndFxR_bool((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(EventMsg*, void*, int);
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
-extern void cFileMan_dtor(void*, int);
+extern void* cFileMan_dtor(void*, short);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
-extern void cMessage_dtor(EventMsg*, int);
+extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 extern void GuiWidget_onSleep(ObjF4*);
 extern void* GetFileStreamMan(void);
 extern void cFileStreamMan_Purge(void*);
+#if 0 /* merge_units */
 extern void cMemMan_ReleaseBin(int);
+#endif /* merge_units */
+int cMemMan_ReleaseBin(int); /* merge_units */
+#define cMemMan_ReleaseBin(a0) ((void)cMemMan_ReleaseBin((a0))) /* merge_units */
+
 
 /* Shutdown: base cleanup, sends an immediate event for the target, then notifies the singleton. */
 void GuiPersonnelMenu_onSleep(ObjF4* o) {
@@ -217,6 +238,124 @@ void GuiPersonnelMenu_onSleep(ObjF4* o) {
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cFileMan_dtor /* merge_units */
 #undef cMessage_dtor /* merge_units */
+#undef cMemMan_ReleaseBin /* merge_units */
 static inline void merge_flush_func_003556F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003556F0 */
+
+/* merge_units: begin func_00355790 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * GuiPersonnelMenu virtual (vtable D_004DF020 slot 5).
+ */
+
+#include "loose03_types.h"
+
+extern void GuiPersonnelScreen_onWake(GuiPersonnelScreen*);   /* GuiPersonnelScreen slot 5 */
+extern int cMemMan_ReleaseBin(int);                      /* mem.cc */
+extern int cMemMan_Init_int_uint_uint(int, int, int);            /* mem.cc */
+
+/* Calls the base implementation, then two mem.cc functions. */
+int GuiPersonnelMenu_onWake(GuiPersonnelScreen* self) {
+    GuiPersonnelScreen_onWake(self);
+    cMemMan_ReleaseBin(1);
+    return cMemMan_Init_int_uint_uint(1, 0x100000, 2048);
+}
+static inline void merge_flush_func_00355790(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00355790 */
+
+/* merge_units: begin func_003557D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+
+
+struct VC003557D0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(...); };
+extern "C" {
+int std_basic_string_char_char_traits_char_ctor_charP(...);                 
+void* String_Dtor(void* self, short deleteFlag);                            
+int std_basic_string_char_char_traits_char_assign_basicstringR(...);                          
+#if 0 /* merge_units */
+int GuiPersonnelMenu_SetMode(...);
+#endif /* merge_units */
+#define GuiPersonnelMenu_SetMode(a0, a1) (GuiPersonnelMenu_SetMode((Self_355490 *)(a0), (int)(a1))) /* merge_units */
+                         
+int GuiPersonnelScreen_onAdd(...);                                  
+void **GuiWidget_FindChild_charP(...);                  
+int GuiArrayWidget_SetRowHeight(...);                       
+extern "C" char D_004BB098[];
+extern "C" char D_004BB0A8[];
+extern "C" char D_004BB0B8[];
+extern "C" char D_004BB0C8[];
+static void * const dat_00492C50[2] = { (void*)D_004BB098, (void*)0x0 };
+static void * const dat_00492C58[2] = { (void*)D_004BB0A8, (void*)0x0 };
+static void * const dat_00492C60[2] = { (void*)D_004BB0B8, (void*)0x0 };
+static void * const dat_00492C68[2] = { (void*)D_004BB0C8, (void*)0x0 };
+extern char D_004B88F0;
+extern char D_004BB0F8;
+}
+extern "C" void GuiPersonnelMenu_onAdd(char * arg0) {
+    int sp40[4];
+    int sp30[4];
+    void **temp_v1;
+    void **var_s0;
+    char * temp_a0;
+
+    GuiPersonnelScreen_onAdd();
+    std_basic_string_char_char_traits_char_ctor_charP(sp40, &D_004BB0F8);
+    std_basic_string_char_char_traits_char_assign_basicstringR(arg0 + 0x6C, sp40);
+    String_Dtor(sp40, 0);
+    std_basic_string_char_char_traits_char_ctor_charP(sp30, &D_004BB0F8);
+    std_basic_string_char_char_traits_char_assign_basicstringR(arg0 + 0x78, sp30);
+    String_Dtor(sp30, 0);
+    F_(arg0, 0x84, signed char) = 0;
+    F_(arg0, 0x88, int) = -1;
+    F_(arg0, 0x8C, int) = 0;
+    F_(arg0, 0x90, int) = 0;
+    var_s0 = GuiWidget_FindChild_charP(arg0, (*(int*)dat_00492C60));
+    F_(arg0, 0x98, int) = (int)(((var_s0 != NULL) && (((VC003557D0 *)(var_s0))->v20(&D_004B88F0) != 0)) ? var_s0 : NULL);
+    temp_v1 = (void **)(F_(arg0, 0x98, int));
+    if (temp_v1 != NULL) {
+        F_(temp_v1, 0x70, int) = 0x42B40000;
+    }
+    F_(arg0, 0x9C, int) = (int)(GuiWidget_FindChild_charP(arg0, (*(int*)dat_00492C50)));
+    F_(arg0, 0xA0, int) = (int)(GuiWidget_FindChild_charP(arg0, (*(int*)dat_00492C58)));
+    F_(arg0, 0xA4, int) = (int)(GuiWidget_FindChild_charP(arg0, (*(int*)dat_00492C68)));
+    F_(arg0, 0xF4, signed char) = 0;
+    temp_a0 = (char *)(F_(arg0, 0x48, int));
+    GuiArrayWidget_SetRowHeight(temp_a0, F_(temp_a0, 0x5C, int) - 2);
+    GuiPersonnelMenu_SetMode(arg0, 0);
+}
+#undef GuiPersonnelMenu_SetMode /* merge_units */
+static inline void merge_flush_func_003557D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003557D0 */
+
+/* merge_units: begin func_00355920 */
+#pragma push /* merge_units */
+typedef struct { char unused; } Alloc003491C0; /* empty allocator object passed by value */
+typedef struct { int w0, w4, w8; } Str003491C0;
+extern int strlen(const char* s);
+extern void std_basic_string_char_char_traits_char_reserve(Str003491C0* str, int n);
+extern void std_basic_string_char_char_traits_char_do_replace(Str003491C0* str, int pos, int count, const char* first, const char* last, Alloc003491C0 alloc);
+/* Construct a string from a C string. */
+Str003491C0* String_CtorCStr_355920(Str003491C0* str, const char* s)
+{
+    Alloc003491C0 alloc;
+    int n;
+    str->w0 = 0;
+    str->w4 = 0;
+    str->w8 = 0;
+    n = strlen(s);
+    std_basic_string_char_char_traits_char_reserve(str, n);
+    std_basic_string_char_char_traits_char_do_replace(str, 0, 0, s, s + n, alloc);
+    return str;
+}
+static inline void merge_flush_func_00355920(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00355920 */

@@ -35,7 +35,7 @@ struct HeldItem {
 extern "C" {
 extern void cMessage_ctor_cMessageNameR(void* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern void* cSKM_GOBJ_GetSkeleton_void(Tgt* t);
 extern void cSkeleton_GetBoneToWorldMatrix(M* out, void* skel, signed char code);
 extern void cMatrix_InvertRot(M* m);

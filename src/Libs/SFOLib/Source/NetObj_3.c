@@ -19,7 +19,7 @@
 int cDME_GetTime(int);                               
 int cNetObjectMgr_NextFrame();                                  
 int cNPCInfoObject_Setup(char *);                               
-int cNPCInfoObject_dtor(char *, int);                            
+void* cNPCInfoObject_dtor(void*, short);                            
 int cNPCInfoObject_ctor(char *);                               
 int cHeadSet_NextFrame(int);                                 
 int func_0043AA30(char *);                               

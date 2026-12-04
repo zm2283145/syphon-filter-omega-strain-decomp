@@ -212,7 +212,7 @@ void __destroy_array(void* arr, void* dtor, int size, int count);
 void std_basic_string_char_char_traits_char_ctor_charP(char* s, char* c);
 void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, char* s);
 #if 0 /* merge_units */
-void String_Dtor(void* s, int flag);
+void* String_Dtor(void* s, short flag);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) ((void)String_Dtor((a0), (short)(a1))) /* merge_units */
 

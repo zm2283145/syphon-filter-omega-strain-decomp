@@ -506,11 +506,11 @@ static inline void merge_flush_func_0021BB90(void) {} /* merge_units */
 
 extern "C" {
 #if 0 /* merge_units */
-void cFileMan_dtor(void* member, int flags);
+void* cFileMan_dtor(void* member, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((a0), (a1))) /* merge_units */
 
-void cGOBJ_dtor(void* self, int flags);
+void* cGOBJ_dtor(void* self, short flags);
 extern char D_004DAF30[];
 }
 

@@ -71,7 +71,7 @@ void cHuman_SetupWeaponPickup(char* a);
 void cMessage_ctor_cMessageNameR(void* e, char* t);
 void QueueMessage_cMessageR_cSystemP_int(void* e, char* t, int f);
 #if 0 /* merge_units */
-void cMessage_dtor(void* e, int f);
+void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -263,9 +263,9 @@ void QueueMessage_cMessageR_cSystemP_int(void* m, void* tgt, int n);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (char *)(a1), (a2))) /* merge_units */
 
 
-void cFileMan_dtor(Str_L* s, int flag);
+void* cFileMan_dtor(void* s, short flag);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int flag);
+void* cMessage_dtor(void* m, short flag);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 

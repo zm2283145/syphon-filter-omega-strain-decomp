@@ -64,14 +64,14 @@ Word* cAssocArray_int_tNetObjectPtr_Iterator_ctor(Word* dst, Word* src); /* merg
 #define cAssocArray_int_tNetObjectPtr_Iterator_ctor(a0, a1) ((TransferObjectIterator *)cAssocArray_int_tNetObjectPtr_Iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 void cNPCInfoObject_ctor(int* shared);
-void cNPCInfoObject_dtor(int* shared, short flags);
+void* cNPCInfoObject_dtor(void* shared, short flags);
 int cNPCInfoObject_GetOwner_cObjectIdR(int* shared, const GobjId* id);
 int cNPCInfoObject_GetPrevOwner(int* shared, const GobjId* id);
 void cNPCInfoObject_SetOwner_cObjectIdR_int(int* shared, const GobjId* id, int peer);
 int NetGetMyClientIndex(int* id, int session);
 int cNetObj_GetPlayer(int peer);
 void cMessage_ctor_cMessageNameR(void* notice, const void* descriptor);
-void cMessage_dtor(void* notice, int flags);
+void* cMessage_dtor(void* notice, short flags);
 int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, const void* notice, int flags, int peer);
 void NetObjectMgr_AddTransferTimer(const GobjId* id);
 void cNetObjectMgr_TransferRequest(const GobjId* id, int peer);

@@ -256,7 +256,7 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 
 
 #if 0 /* merge_units */
-void String_Dtor(void* p, int flags);
+void* String_Dtor(void* p, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((TStr *)(a0), (a1))) /* merge_units */
 
@@ -312,7 +312,7 @@ struct It2CE070 { N2CE070* p; };
 struct L2CE070 { int size; };
 extern "C" {
 #if 0 /* merge_units */
-void String_Dtor(void* p, int f);
+void* String_Dtor(void* p, short f);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((TStr *)(a0), (a1))) /* merge_units */
 

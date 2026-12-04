@@ -29,7 +29,7 @@ extern void* nGlobalization_GetString_charP(char* key);
 extern int cObjective_CopyStr(ObjLabelObjective* self, void* text);
 extern void cMessage_ctor_cMessageNameR(ObjLabelMsg* msg, void* name);
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, ObjLabelMsg* msg, int a, int b);
-extern void cMessage_dtor(ObjLabelMsg* msg, int flags);
+extern void* cMessage_dtor(void* self, short deleteFlag);
 extern char* strncpy(char* dst, const char* src, unsigned int n);
 
 #define DEFINE_OBJECTIVE_SET_LABEL(name, labelOffset, msgKind)                \

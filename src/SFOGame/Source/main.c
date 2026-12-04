@@ -99,7 +99,7 @@ void std_red_black_tree_1_balance_erase(RbNode* z, RbNode* root); /* merge_units
 #define std_red_black_tree_1_balance_erase(a0, a1) (std_red_black_tree_1_balance_erase((RbNode *)(a0), (RbNode *)(a1))) /* merge_units */
 
 
-void String_Dtor(void* v, short f);
+void* String_Dtor(void* v, short f);
 }
 extern "C" void std_tree_pair_cString_value_compare_erase(T_C6F0* t, N_C6F0** it)
 {
@@ -454,7 +454,7 @@ extern char *strrchr(const char *, int);
 extern StrObj *std_basic_string_char_char_traits_char_ctor_charP(StrObj *, const char *);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(StrObj *, StrObj *);
 #if 0 /* merge_units */
-extern void String_Dtor(void *, short);
+extern void* String_Dtor(void*, short);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
 

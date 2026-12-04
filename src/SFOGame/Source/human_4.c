@@ -31,7 +31,7 @@ extern "C" {
 int cMessage_ctor_cMessageNameR(...);                       
 int QueueMessage_cMessageR_cSystemP_int(...);                      
 #if 0 /* merge_units */
-int cMessage_dtor(...);
+void* cMessage_dtor(void* self, short deleteFlag);
 #endif /* merge_units */
                            
 extern "C" void cMessage_getSOBJClassId();

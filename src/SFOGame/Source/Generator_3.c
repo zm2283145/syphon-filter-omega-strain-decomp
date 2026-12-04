@@ -37,7 +37,7 @@ void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg0021C9A0* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -91,7 +91,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(E7Msg* msg, void* target, int fl
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(E7Msg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -143,7 +143,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg_21CAF0* m, void* target, int
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_21CAF0* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -196,7 +196,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg_21CB90* m, void* target, int
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_21CB90* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -307,7 +307,7 @@ void* cGOBJ_SOBJ_convert(int); /* merge_units */
 
 void cNPCInfoObject_ctor(int* t);
 int cNPCInfoObject_GetOwner_cObjectIdR(int* t, unsigned int* id);
-void cNPCInfoObject_dtor(int* t, int f);
+void* cNPCInfoObject_dtor(void* t, short f);
 }
 static inline unsigned char F7IsA(F7Gen_21C* g) { unsigned char r = 0; if (g->sub && g->sub->IsA()) r = 1; return r; }
 static inline unsigned char F7IsB(F7Gen_21C* g) { unsigned char r = 0; if (g->sub && g->sub->IsB()) r = 1; return r; }

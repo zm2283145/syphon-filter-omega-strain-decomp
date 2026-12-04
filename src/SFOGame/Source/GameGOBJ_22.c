@@ -67,12 +67,12 @@ extern int g_TeleportMsgClass;
 extern int* cMessage_Name(void* ev);
 extern void cMessage_ctor_cMessageNameR(void* m, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-extern void cMessage_dtor(void* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 extern void cPlaySoundMsg_ctor_cSndFxR(Snd_00219070* e, void* preset, void* owner);
 #if 0 /* merge_units */
-extern void cFileMan_dtor(Str_00219070* s, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
 #endif /* merge_units */
-void cFileMan_dtor(void* p, int flag); /* merge_units */
+void* cFileMan_dtor(void* p, short flag); /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
 
@@ -337,7 +337,7 @@ extern void * const D_004DB280[];
 extern unsigned char g_IsMultiplayer;
 void cMemMan_Deallocate(int heap, void* p, char* file, int line);
 void cGameGOBJ_dtor(void* p, int flag);
-void std_vector_deleter_cVector_dtor(void* p, int flag);
+void std_vector_deleter_cVector_dtor(void* p, short flag);
 int func_00211DA0(void);
 #if 0 /* merge_units */
 void std_vector_float_dtor(void* p, int flag);
@@ -347,7 +347,7 @@ void* std_vector_float_dtor(void* self, short deleteFlag); /* merge_units */
 
 void std_vector_deleter_cQuaternion_dtor(void* p, int flag);
 void NetFreeObject(int a);
-void cFileMan_dtor(void* p, int flag);
+void* cFileMan_dtor(void* p, short flag);
 void operator_delete(void* p);
 }
 struct E_00219470 { char pad[0x48]; char m48[0xE4 - 0x48]; char mE4[4]; };

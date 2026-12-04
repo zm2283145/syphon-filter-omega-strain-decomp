@@ -222,7 +222,7 @@ void cMessage_ctor_cMessageNameR(Msg_B7D0* m, void* name);
 void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_B7D0* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -513,7 +513,7 @@ void cMessage_ctor_cMessageNameR(Msg_23BDC0* msg, void* type);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_23BDC0* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -561,7 +561,7 @@ void cMessage_ctor_cMessageNameR(Msg_23BE50* msg, void* type);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_23BE50* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

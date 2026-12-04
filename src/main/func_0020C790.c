@@ -1,7 +1,7 @@
 #include "types.h"
 extern void cTimerDisable_ctor(void* g);
 extern void cTimerDisable_dtor(void* g, int flags);
-extern void cSkaTransBLEND_dtor(void* p, int flags);
+extern void* cSkaTransBLEND_dtor(void* p, short flags);
 extern void cMemMan_Deallocate(void* a, void* b, void* c, int d);
 #pragma optimization_level 1
 void opDelete_cSkaTransBLENDP_int_bool_charP_etc(void* p, void* pool, int destroy, void* file, int line)

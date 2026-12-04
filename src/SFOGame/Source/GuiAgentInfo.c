@@ -44,7 +44,7 @@ static inline void merge_flush_func_003604E0(void) {} /* merge_units */
 #define NULL 0
 #pragma mpwc_relax on
 int std_basic_string_char_char_traits_char_ctor_charP(char *, char *);                 
-int String_Dtor(char *, int);                            
+void* String_Dtor(void*, short);                            
 int std_basic_string_char_char_traits_char_assign_basicstringR(char * , char *);                       
 const unsigned int D_004BB868[2] = { 0x0, 0x0 };
 
@@ -115,7 +115,7 @@ extern void GuiAgentInfo_AgentInfo_Reset(char*);
 
 
 extern int std_basic_string_char_char_traits_char_ctor_charP(char*, char*);
-extern int String_Dtor(char*, int);
+extern void* String_Dtor(void*, short);
 extern int std_basic_string_char_char_traits_char_assign_basicstringR(char*, char*);
 extern char* cDME_GetLobby(void);
 extern int SFOLobby_CellIsPlayerCellLeader(char*);
@@ -305,7 +305,7 @@ void std_basic_string_char_char_traits_char_assign_basicstringR(void* dst, Str_0
 
 
 #if 0 /* merge_units */
-void String_Dtor(Str_09F0* s, short f);
+void* String_Dtor(void* s, short f);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) ((void)String_Dtor((char *)(a0), (int)(a1))) /* merge_units */
 
@@ -316,7 +316,7 @@ void Libc_Strcpy(char* dst, char* src);
 int cAgentData_GetStat(Agent_09F0* a, int id);
 void func_00296FA0(Rel_09F0* r);
 #if 0 /* merge_units */
-void func_00299360(Rel_09F0* r, short f);
+void* func_00299360(void* r, short f);
 #endif /* merge_units */
 void* func_00299360(void* self, short deleteFlag); /* merge_units */
 #define func_00299360(a0, a1) ((void)func_00299360((void *)(a0), (a1))) /* merge_units */

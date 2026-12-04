@@ -43,7 +43,7 @@ void cTargetManager_RemoveGobj(void*, void*);
 void cSKM_GOBJ_NetDeactivate(void*);
 void cNPCInfoObject_ctor(int*);
 void cNPCInfoObject_Deactivate(int*, void*);
-void cNPCInfoObject_dtor(int*, int);
+void* cNPCInfoObject_dtor(void*, short);
 void cHumanCollisionRoutine_HandleHumanDeactivation(VObj*);
 }
 
@@ -87,7 +87,7 @@ static inline void merge_flush_func_001B4970(void) {}
 /* merge_units: begin func_001B4B10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-extern "C" { void operator_delete(void* p); void cMessage_dtor(void* m, int f); void __destroy_array(void* p, void* dtor, int size, int n);
+extern "C" { void operator_delete(void* p); void* cMessage_dtor(void* m, short f); void __destroy_array(void* p, void* dtor, int size, int n);
 #if 0 /* merge_units */
 void cIkTargetWithSplinedTransition_dtor(void);
 #endif /* merge_units */

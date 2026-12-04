@@ -204,7 +204,7 @@ extern "C" void cGobjController_ScriptGetObjectId();
 #endif /* merge_units */
 
 extern void * const D_004E06C0[];
-void cSystem_dtor(void* p, short f);
+void* cSystem_dtor(void* p, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */

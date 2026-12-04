@@ -156,7 +156,7 @@ int cAgentData_HadSpecialBonus(AgentFAB0 *a, unsigned char i);
 void cAgentData_GetAchievements(AgentFAB0 *a, unsigned char type, ListFAB0 *out);
 void cAgentData_GetRatings(AgentFAB0 *a, ListFAB0 *out);
 void func_00296FA0(ListFAB0 *l);
-void func_00299360(ListFAB0 *l, short f);
+void* func_00299360(void* l, short f);
 void GuiEndGameAwards_PopulateAwards(ObjFAB0 *o);
 }
 

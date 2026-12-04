@@ -23,7 +23,7 @@ void cGameSystem_SetClientPlayerLocation(void* list, int id, int key);
 void cMessage_ctor_cMessageNameR(Msg_2B0F00* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(Msg_2B0F00* m, Hum_2B0F00* h, int a);
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_2B0F00* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */

@@ -244,8 +244,8 @@ extern void GuiWidget_SendMessage(Scr_5CE10* w, Sub_5CE10* to, int ev, int name,
 extern void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, char* name, int a, int b);
 extern void SoundMsg_WrapAction(SoundMsg* msg, SoundRequest* req);
 extern void QueueMessage_cMessageR_cSystemP_int(SoundMsg* msg, void* target, int flags);
-extern void cFileMan_dtor(void* part, int flags);
-extern void cMessage_dtor(SoundMsg* msg, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
+extern void* cMessage_dtor(void* msg, short flags);
 void GuiGameScreen_AddXAAudio(Scr_5CE10* self, char* name, int unused, int sound)
 {
     char* text;
@@ -340,7 +340,7 @@ struct O45D070 { char p[0x30]; M4 mtx; int unk70; };
 struct W45D070 { char p[0x50]; L45D070* label; unsigned char b54, b55; char p56[2]; char m58[0xC]; unsigned char b64; };
 extern "C" {
 void std_basic_string_char_char_traits_char_ctor_charP(void* s);
-void String_Dtor(void* s, int z);
+void* String_Dtor(void* s, short z);
 void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, void* s);
 int cFont_GetStringWidth(int font, const char* s, int n);
 void cInterfaceElement_SetView(O45D070* o, M4* m);

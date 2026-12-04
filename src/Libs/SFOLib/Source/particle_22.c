@@ -77,7 +77,7 @@ void cFileMan_Close(Res* r);
 Def* cParticleSystem_Load_charP_charP_cParticleDefinitionP(Lib* lib, char* str, char* tex, Def* obj);
 void cFileMan_ctor_charP_cFileManR(Res* r, char* name, Res* parent);
 int cTexMan_AddTextureFromFile_cFileManR(void* mgr, Res* r);
-void cFileMan_dtor(Res* r, int f);
+void* cFileMan_dtor(void* r, short f);
 void std_list_cParticleDefinitionPtr_push_back(void* list, Def** v);
 char* strncpy(void* d, const void* s, int n);
 void Libc_Strcat(char* d, const char* s);

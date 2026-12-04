@@ -1402,9 +1402,9 @@ static inline void merge_flush_func_00395910(void) {}
 #pragma cplusplus on
 extern "C" {
 extern char D_004DF970[];
-void cGOBJ_dtor(void* self, int flag);
-void cHogFile_dtor(void* p, int flag);
-void cFileMan_dtor(void* p, int flag);
+void* cGOBJ_dtor(void* self, short flag);
+void* cHogFile_dtor(void* p, short flag);
+void* cFileMan_dtor(void* p, short flag);
 void cVU1Model_dtor(void* p, int flag);
 #if 0 /* merge_units */
 void cCollisionModelMaster_UnLoad(void* p);

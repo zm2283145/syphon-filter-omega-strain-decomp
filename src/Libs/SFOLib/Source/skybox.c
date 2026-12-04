@@ -198,7 +198,7 @@ extern char D_004BD038[];
 extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 void cFileMan_ctor_void(cFileMan* fm);
-void cFileMan_dtor(cFileMan* fm, int f);
+void* cFileMan_dtor(void* fm, short f);
 void cFileMan_EncodeFilename_charP_cHogFileR_bool(cFileMan* fm, const char* name, cHogFile* hog, int b);
 void cFileMan_EncodeFilename_charP_cFileIOP_bool(cFileMan* fm, const char* name, void* io, int b);
 void Alloc_Lock(int);
@@ -468,8 +468,8 @@ static inline void merge_flush_func_003BC520(void) {}
 #pragma cplusplus on
 extern "C" {
 extern char D_004DFC70[];
-void cGOBJ_dtor(void* self, int flag);
-void cHogFile_dtor(void* p, int flag);
+void* cGOBJ_dtor(void* self, short flag);
+void* cHogFile_dtor(void* p, short flag);
 void cVU1Model_dtor(void* p, int flag);
 void cVU1Model_Unload(void* p);
 void operator_delete(void* p);

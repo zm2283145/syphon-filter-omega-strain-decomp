@@ -65,7 +65,7 @@ void func_0013A130(void* m, short f);
 void* func_0013A130(void* self, short deleteFlag); /* merge_units */
 #define func_0013A130(a0, a1) ((void)func_0013A130((a0), (a1))) /* merge_units */
 
-void cSystem_dtor(void* p, short f);
+void* cSystem_dtor(void* p, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */

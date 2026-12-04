@@ -118,7 +118,7 @@ extern "C" {
 extern void cMessage_ctor_cMessageNameR(Evt0042CCC0* e, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0042CCC0* e, void* obj, int a, int b);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Evt0042CCC0* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

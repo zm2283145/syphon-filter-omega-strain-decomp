@@ -26,7 +26,7 @@ int nGlobalization_GetString_int(int);
 int cNetMsg_GetFloat_floatR(float *);                             
 int cNetMsg_GetInt(int *);                            
 #if 0 /* merge_units */
-int cMessage_dtor(char **, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
                            

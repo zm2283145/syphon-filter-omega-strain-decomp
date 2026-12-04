@@ -9,7 +9,7 @@
 #pragma cplusplus on
 #include "types.h"
 extern "C" void operator_delete(void* p);
-extern "C" void cGOBJ_dtor(void* self, int flag);
+extern "C" void* cGOBJ_dtor(void* self, short flag);
 class VDel { public: int a; virtual ~VDel(); };
 extern "C" void cGOBJ_ReceiveDamage();
 extern "C" void cGOBJ_CriticalNextFrame();
@@ -1134,7 +1134,7 @@ extern char D_004DA1D0[];
 #define D_004DA1D0 ((char*)&D_004DA1D0) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" void cGOBJ_dtor(void* p, int flag);
+extern "C" void* cGOBJ_dtor(void* p, short flag);
 #endif /* merge_units */
 #define cGOBJ_dtor(a0, a1) (cGOBJ_dtor((a0), (a1))) /* merge_units */
 

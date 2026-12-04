@@ -388,8 +388,8 @@ extern signed char D_004979B0;
 extern unsigned char g_LevelLightsDirty;
 extern "C" void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(Pt1FsSnd* e, void* preset, Pt1FsId* id);
 extern "C" void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-extern "C" void cMessage_dtor(void* msg, int flags);
-extern "C" void cFileMan_dtor(Pt1FsStr* s, int flag);
+extern "C" void* cMessage_dtor(void* msg, short flags);
+extern "C" void* cFileMan_dtor(void* s, short flag);
 extern "C" void cWeapon_SetHardpointActivation(void* weapons, int item, int state);
 extern "C" Pt1FsLight* cLightMan_AddLight(void* pool, int kind);
 extern "C" Pt1FsV4* tRGBA_ctor_float_float_float_float(Pt1FsV4* out, float r, float g, float b, float a);
@@ -654,9 +654,9 @@ static inline void merge_flush_func_0045BBE0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #pragma mpwc_relax on
-int String_Dtor(char * , int);                         
-int func_0013A040(char * , int);                         
-int GuiWidget_dtor(char **, int);                           
+void* String_Dtor(void*, short);                         
+void* func_0013A040(void*, short);                         
+void* GuiWidget_dtor(void*, short);                           
 #if 0 /* merge_units */
 int operator_delete(char **);
 #endif /* merge_units */

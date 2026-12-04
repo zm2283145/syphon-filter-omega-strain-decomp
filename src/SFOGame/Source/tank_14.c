@@ -47,7 +47,7 @@ extern "C" {
 extern char cTank_vtable[];
 extern char g_TargetVisMgr[];
 void cTargetManager_RemoveGobj(void* mgr, int id);
-void cGOBJ_dtor(void* p, int f);
+void* cGOBJ_dtor(void* p, short f);
 void operator_delete(void* p);
 }
 static inline void Rel285EE0(void* p, int line)

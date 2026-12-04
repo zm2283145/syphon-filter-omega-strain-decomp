@@ -20,7 +20,7 @@ int cNetMsg_GetInt(int*);
 void cNetMsg_GetInt(); /* merge_units */
 
 #if 0 /* merge_units */
-int cMessage_dtor(Msg_7340*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -108,7 +108,7 @@ extern void cMessage_ctor_cMessageNameR(Event001C7500* ev, void* desc);
 
 extern void nGameSound_StopAllQuips(int a);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Event001C7500* ev, int flags);
+extern void* cMessage_dtor(void* ev, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

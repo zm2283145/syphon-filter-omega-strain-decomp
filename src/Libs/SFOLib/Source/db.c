@@ -124,7 +124,7 @@ extern void cGOBJ_Render();
 extern void cGOBJ_ProcessMessage();
 extern void cGOBJ_HandleMessage();
 extern void * const D_004DFE40[];
-extern void cGOBJ_dtor(void* self, short del);
+extern void* cGOBJ_dtor(void* self, short del);
 extern void operator_delete(void* p);
 TC1F0* SubScript_dtor(TC1F0* self, short del)
 {

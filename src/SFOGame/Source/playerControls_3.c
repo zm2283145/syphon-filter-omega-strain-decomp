@@ -524,7 +524,7 @@ extern char D_004E0140[];
 extern char D_004D9320[];
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 void cPlayerControls_DecrementTargetFrameTimer_AndClearStickyTargetedObjectIfNecessary(Input* s, float dt);
 void cHud_SetAimCursorColor(char* hud, float f);
 #if 0 /* merge_units */

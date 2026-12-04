@@ -88,7 +88,7 @@ typedef struct { int kind; int id; int f8; int fC; unsigned char b10; char p11[3
 extern "C" {
 extern void cMessage_ctor_cMessageNameR_messagebaseR(Evt2D7A80* e, void* type, Arg2D7A80* a);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt2D7A80* e, void* obj, int a, int b);
-extern void cMessage_dtor(Evt2D7A80* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 extern char D_0055C7A0[];
 extern void std_tree_pair_int_value_compare_find_intR(Node2D7A80** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);

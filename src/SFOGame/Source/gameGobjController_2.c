@@ -122,7 +122,7 @@ extern char D_004DBA00[]; /* message vtable */
 extern char D_004DCF10[]; /* base message vtable */
 extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg* msg, void* target, int flags);
-extern void cMessage_dtor(Msg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 
 /* Sends target a message carrying the next byte read from the D_005061D0 cursor. */
 void cTimerExpiredMsg_NetReceive(void* target) {

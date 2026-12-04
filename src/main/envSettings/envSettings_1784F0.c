@@ -12,7 +12,7 @@
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" void operator_delete(void* p);
-extern "C" void cGOBJ_dtor(void* self, int flag);
+extern "C" void* cGOBJ_dtor(void* self, short flag);
 class VDel { public: int a; virtual ~VDel(); };
 extern "C" void cGOBJ_ReceiveDamage();
 extern "C" void cGOBJ_NextFrame();

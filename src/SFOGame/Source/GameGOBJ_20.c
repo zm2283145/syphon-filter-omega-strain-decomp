@@ -53,13 +53,13 @@ extern unsigned char g_IsMultiplayer;
 void NetFreeObject(int a);
 void** std_vector_charPtr_opIndex_uint(void* v, int i);
 #if 0 /* merge_units */
-void cFileMan_dtor(void* p, int flag);
+void* cFileMan_dtor(void* p, short flag);
 #endif /* merge_units */
-void* cFileMan_dtor(void* entry, int flags); /* merge_units */
+void* cFileMan_dtor(void* entry, short flags); /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((a0), (a1))) /* merge_units */
 
 void std_vector_cHotboxPtr_dtor(void* p, int flag);
-void func_0013A040(void* p, int flag);
+void* func_0013A040(void* p, short flag);
 void std_vector_charPtr_dtor_void(void* p, int flag);
 #if 0 /* merge_units */
 void std_vector_cGameGOBJPtr_dtor(void* p, int flag);
@@ -317,7 +317,7 @@ extern char D_004DAF10[];
 int* cMessage_Name(void* ev);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #if 0 /* merge_units */
 Obj_216580* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 #endif /* merge_units */

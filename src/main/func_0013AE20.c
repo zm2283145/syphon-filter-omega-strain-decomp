@@ -103,7 +103,7 @@ void cCollisionFace_opAssign(cCollisionFace* d, const cCollisionFace* s);
 void cMessage_ctor_cMessageNameR(void* m, void* name);
 void cLosResult_ctor_cLosResultR(cLosResult* d, cLosResult* s);
 void QueueMessage_cMessageR_cSystemP_int(void* m, cSystem* to, int f);
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 }
 
 struct cMessage {

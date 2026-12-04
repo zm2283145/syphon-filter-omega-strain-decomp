@@ -10,8 +10,8 @@
  * C++ only (#pragma cplusplus on before including).
  */
 extern "C" {
-void cFileMan_dtor(void* member, int flags);
-void cMessage_dtor(void* self, int flags);
+void* cFileMan_dtor(void* member, short flags);
+void* cMessage_dtor(void* self, short deleteFlag);
 void operator_delete(void* allocation);
 }
 

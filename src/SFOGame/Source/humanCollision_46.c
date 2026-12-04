@@ -134,7 +134,7 @@ extern char D_004A03D8[];
 cSystem* cSystemContainer_GetSystem(void*, void*);
 void cAISoundSystemGobjToGobjMessage_ctor(cMessage*, cObjectId*, cObjectId*, int);
 void QueueMessage_cMessageR_cSystemP_int(cMessage*, cSystem*, int);
-void cMessage_dtor(cMessage*, int);
+void* cMessage_dtor(void*, short);
 cSKM_GOBJ* cNetObj_GetPlayer(int);
 unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithHuman(cHumanCollisionRoutine* self, cVector& pos, const cBox& box, cSKM_GOBJ& g, float scale);
 }

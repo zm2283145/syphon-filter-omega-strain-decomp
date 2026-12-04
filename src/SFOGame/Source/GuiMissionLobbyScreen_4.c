@@ -180,7 +180,7 @@ extern int D_00533000;
 void GuiScreen_Wake(O_0033F110* o);
 void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
 void std_basic_string_char_char_traits_char_assign_basicstringR(void* list, String* s);
-void String_Dtor(String* s, int flags);
+void* String_Dtor(void* s, short flags);
 void GuiMissionLobbyScreen_SetDisplayMode(O_0033F110* o, unsigned char mode);
 #if 0 /* merge_units */
 W* GuiWidget_FindChild_charP(void* o, char* name);

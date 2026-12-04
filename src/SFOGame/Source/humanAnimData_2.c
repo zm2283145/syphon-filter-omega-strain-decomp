@@ -41,7 +41,7 @@ typedef struct { char d[0x70]; } B70;
 extern void* cString16N_3_ctor_charP(void*, void*);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(void*, void*, void*, int);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
-extern void cSkaAnim_dtor(void*, int);
+extern void* cSkaAnim_dtor(void*, short);
 #if 0 /* merge_units */
 extern void* cSkaAnimPlaybackRange_Normalized_ctor(void*, float, float);
 #endif /* merge_units */

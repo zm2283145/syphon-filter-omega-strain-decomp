@@ -41,7 +41,7 @@ extern WpnDb_F090* g_WeaponDatabase;
 extern unsigned char D_0051EE38;
 void* cGameSystem_GetAgentData(void* mgr, int idx);
 void std_vector_int_ctor_void(IntVec_F090* v);
-void func_0013A040(IntVec_F090* v, int flags);
+void* func_0013A040(void* v, short flags);
 void cAgentData_GetWeaponIndices(void* agent, IntVec_F090* v);
 Wpn_F090* cWeaponDB_GetEntry(WpnDb_F090* db, int id);
 void GuiEquipmentModify_PrefetchQue(Self_F090* self, int f);
@@ -795,14 +795,14 @@ extern void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, void* 
 extern void cPlaySoundMsg_ctor_netPlaySoundMsgR(SoundMsg* msg, SoundRequest* req, Ent* e);
 extern void QueueMessage_cMessageR_cSystemP_int(SoundMsg* msg, void* target, int flags);
 #if 0 /* merge_units */
-extern void cFileMan_dtor(void* part, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(SoundMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -1110,7 +1110,7 @@ extern int D_00506500;
 void Monster_RestoreLockedPartsTex(void* p);
 void cMotionManager_FlushUpdateList(void);
 void GuiEquipmentModify_EmptyQue(void* p);
-void GuiWidget_dtor(void* p, int f);
+void* GuiWidget_dtor(void* p, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */
@@ -1373,10 +1373,10 @@ void cArray_cSkeletonBBoxContributionPtr_ctor(SVec_1100* v, Word_1100* w, unsign
 V4_1100* cVector_ctor_float_float_float_float(V4_1100* v, float x, float y, float z, float w);
 void cSkeletonBBoxContribution_ctor(Sph_1100* s, int bone, float r, V4_1100* off);
 void cArray_cSkeletonBBoxContributionPtr_PushBackActual(SVec_1100* v, Sph_1100** p);
-void cSkeletonBBoxContribution_dtor(Sph_1100* s, int f);
+void* cSkeletonBBoxContribution_dtor(void* s, short f);
 void* cSKM_GOBJ_GetSkeleton_void_2(Model_1100* m);
 void cSkeleton_ResetBBoxContributors(void* n, SVec_1100* v);
-void cArray_cSkeletonBBoxContributionPtr_dtor(SVec_1100* v, int f);
+void* cArray_cSkeletonBBoxContributionPtr_dtor(void* v, short f);
 void cAssocArray_cString_cSkaAnimationSetPtr_Find(It_1100* it, void* tab, char* key);
 void cAssocArray_cString_cSkaAnimationSetPtr_End(It_1100* it, void* tab);
 int cAssocArray_cString_cSkaAnimationSetPtr_Iterator_opNe(It_1100* a, It_1100* b);
@@ -1387,9 +1387,9 @@ void cArray_FixedSize_cSkaAnimEvent_7_ctor_void(Arr7_1100* a);
 void cArray_cTimedEvent_ctor_void(Y_1100* y);
 void cString16N_3_ctor_cString16NR(void* mr, Str_1100* s);
 void cSkaAnimCheckpoints_ctor_cSkaAnimCheckpointsR(Sel_1100* d, Sel_1100* s);
-void func_001BE5A0(Y_1100* y, int f);
+void* func_001BE5A0(void* y, short f);
 void __destroy_array(void* a, void* dtor, int size, int n);
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 void cSkaPlaybackGroupId_ctor_int(Word_1100* w, int a);
 void cSkaRequestStream_AnimationPacket_GetAnimationAndPlaybackGroupId(Req_1100* r, int* sel, Word_1100* w, void* m);
 float cSkaAnimationSet_DefaultCrossFadeDuration(void* m);

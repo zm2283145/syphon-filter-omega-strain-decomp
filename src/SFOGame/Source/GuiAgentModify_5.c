@@ -577,7 +577,7 @@ void Monster_RestoreLockedPartsTex(void* p);
 
 void cMotionManager_FlushUpdateList(void);
 void GuiEquipmentModify_EmptyQue(void* p);
-void GuiWidget_dtor(void* p, int f);
+void* GuiWidget_dtor(void* p, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */
@@ -796,10 +796,10 @@ void cArray_cSkeletonBBoxContributionPtr_ctor(SVec_E10* v, Word_E10* w, unsigned
 V4_E10* cVector_ctor_float_float_float_float(V4_E10* v, float x, float y, float z, float w);
 void cSkeletonBBoxContribution_ctor(Sph_E10* s, int bone, float r, V4_E10* off);
 void cArray_cSkeletonBBoxContributionPtr_PushBackActual(SVec_E10* v, Sph_E10** p);
-void cSkeletonBBoxContribution_dtor(Sph_E10* s, int f);
+void* cSkeletonBBoxContribution_dtor(void* s, short f);
 void* cSKM_GOBJ_GetSkeleton_void_2(Model_E10* m);
 void cSkeleton_ResetBBoxContributors(void* n, SVec_E10* v);
-void cArray_cSkeletonBBoxContributionPtr_dtor(SVec_E10* v, int f);
+void* cArray_cSkeletonBBoxContributionPtr_dtor(void* v, short f);
 void cSkaParams_HandleNewAnimationSet(void* a, void* b);
 void cSkaSystem_SetInitialAnimation(void* a);
 void cMan_SetGunOffsets(Man_E10* m);
@@ -822,7 +822,7 @@ void* cGameSystem_GetAgentData(void* p, int n);
 
 void cAgentData_GetLockedParts_cArrayP(void* ag, Aw_E10* a);
 void Monster_HideLockedPartsTex(void* db, Aw_E10* a);
-void std_vector_charPtr_dtor_void_2(Aw_E10* a, int flags);
+void* std_vector_charPtr_dtor_void_2(void* a, short flags);
 Self_E10* GuiAgentModify_ctor(Self_E10* self);
 }
 

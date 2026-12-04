@@ -650,7 +650,7 @@ static inline void merge_flush_func_002A2EC0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "gui_widget_vslots.h"
-extern "C" void cFileMan_dtor(void* part, int flags);
+extern "C" void* cFileMan_dtor(void* part, short flags);
 
 typedef struct SoundRequest {
     char pad000[0x48];
@@ -742,8 +742,8 @@ void cMan_AddDisguise(void* skel, int snd);
 void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, void* name, int a, int b);
 void cPlaySoundMsg_ctor_netPlaySoundMsgR(EffectMsg* msg, SoundRequest* req, void* p);
 void QueueMessage_cMessageR_cSystemP_int(EffectMsg* msg, void* target, int flags);
-void cFileMan_dtor(void* part, int flags);
-void cMessage_dtor(void* msg, int flags);
+void* cFileMan_dtor(void* part, short flags);
+void* cMessage_dtor(void* msg, short flags);
 void cGameSystem_SendAgentData(void* a, int b, int c);
 void cSKM_GOBJ_CloneMan(Skel_2A2F00* s, void* src);
 Bk_2A2F00* cHuman_GetAgentData(Pl_2A2F00* p);

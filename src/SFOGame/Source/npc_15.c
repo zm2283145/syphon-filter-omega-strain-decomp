@@ -988,7 +988,7 @@ void __register_global_object(void*, void*, void*);
 void NpcAi_GroundActor(cGOBJ*, unsigned char, int, float);
 void NpcPath_SetHeight(cPathNavigator*, float);
 void cNPCInfoObject_ctor(cNPCInfoObject*);
-void cNPCInfoObject_dtor(cNPCInfoObject*, int);
+void* cNPCInfoObject_dtor(void*, short);
 void NetGetMyClientIndex(int*, int);
 unsigned char cNPCInfoObject_IsInActiveTerrain(cNPCInfoObject*, cObjectId*, int);
 void func_00433F20(cNPCInfoObject*, cObjectId*, unsigned char);
@@ -1002,13 +1002,13 @@ void cNPC_DoAction(cNPC_0014BFF0*, int, int, float);
 void cNPC_SetMoveMode(cNPC_0014BFF0*, int, int);
 void cMessage_ctor_cMessageNameR(void*, void*);
 #if 0 /* merge_units */
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
 void QueueMessage_cMessageR_cSystemP_int(const void*, void*, int);
 void cPlaySoundMsg_ctor_cSndFxR(void*, void*, cGOBJ*);
-void cFileMan_dtor(void*, int);
+void* cFileMan_dtor(void*, short);
 }
 
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX

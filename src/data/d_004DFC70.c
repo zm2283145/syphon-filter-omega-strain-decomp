@@ -54,7 +54,7 @@ extern void cGOBJ_SetTranslation();
 extern void cGOBJ_SetTranslation_ResetPhysics();
 extern void cGOBJ_UpdateMotion();
 extern void cGOBJ_v35();
-extern void cMessage_dtor();
+extern void* cMessage_dtor(void* self, short deleteFlag);
 extern void cMessage_getSOBJClassId();
 extern void cSKYBOX_GOBJ_Init();
 extern void cSKYBOX_GOBJ_Load();
@@ -76,7 +76,7 @@ extern void cSystem_ScriptGetObjectId();
 extern void cSystem_ScriptGetRealObj();
 extern void cSystem_ScriptHandleMessage();
 extern void cSystem_SendCreated();
-extern void cSystem_dtor();
+extern void* cSystem_dtor(void* self, short deleteFlag);
 extern void cSystem_getSOBJClassId();
 extern void func_00140E90();
 

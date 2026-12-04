@@ -623,7 +623,7 @@ extern char g_LosCheckService[];
 extern char g_LosRequestMsgClass[];
 extern char D_004D9180[];
 void cMessage_ctor_cMessageNameR(void*, void*);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 Svc_7C0* cSystemContainer_GetSystem(void*, void*);
 #if 0 /* merge_units */
 Rec_7C0* DecalMgr_AddBloodRecord(Rec_7C0* r, int flags, V_002797C0* pos, V_002797C0* dir, float f, float g, Obj_7C0* parent);

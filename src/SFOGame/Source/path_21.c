@@ -27,7 +27,7 @@ extern "C" {
 extern unsigned char g_IsMultiplayer;
 extern char D_0051F0C0[],D_004DE510[];
 void cMessage_ctor_cMessageNameR(CxStartMsg*,void*);
-void cMessage_dtor(CxStartMsg*,int);
+void* cMessage_dtor(void*, short);
 void cNetPathMsg_SendPath(CxStartMsg*,int,CxStartRoute*);
 void cPathNavigator_SetNodeIndex(CxStartPath*,int);
 int cPathNavigator_NextPathSegment(CxStartPath*);
@@ -158,7 +158,7 @@ void cMessage_ctor_cMessageNameR(void* m, void* type);
 
 void QueueMessage_cMessageR_cSystemP_int(void* m, Actor* to, int flags);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((CxStartMsg *)(a0), (a1))) /* merge_units */
 

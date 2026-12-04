@@ -105,9 +105,9 @@ static inline void merge_flush_func_00147150(void) {}
 #pragma push /* merge_units */
 extern void cWeaponDB_UnloadLevelSpecific(void* self);
 #if 0 /* merge_units */
-extern void cFileMan_dtor(void* p, int flag);
+extern void* cFileMan_dtor(void* p, short flag);
 #endif /* merge_units */
-void* cFileMan_dtor(void* entry, int flags); /* merge_units */
+void* cFileMan_dtor(void* entry, short flags); /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((a0), (a1))) /* merge_units */
 
 extern void cDB_dtor(void* self, int flag);

@@ -74,7 +74,7 @@ void* cSKM_GOBJ_GetSkeleton_void(Obj* o);
 M cSkeleton_GetBoneToWorldMatrix(void* skel, signed char code);
 void cMessage_ctor_cMessageNameR(void*, void*);
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 unsigned char cNPC_CarryBody(Ai* self, Msg* msg);
 }
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX

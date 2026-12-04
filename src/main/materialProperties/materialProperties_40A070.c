@@ -95,7 +95,7 @@ extern "C" {
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 void __destroy_array(void* p, void* dtor, int size, int n);
 void cMaterialProperties_MatPropInfo_dtor(void);
-void String_Dtor_138350(void* self, int flags);
+void* String_Dtor_138350(void* self, short flags);
 }
 extern "C" void opDelete_cMaterialPropertiesP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line)
 {

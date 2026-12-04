@@ -36,7 +36,7 @@ typedef struct { void* vtable; char pad04[0x18]; int size; int pad20; int target
 typedef struct { char pad[0x10]; int id; char pad14[0x18]; unsigned char state; } S_1C5680;
 extern unsigned char g_IsMultiplayer;
 void cMessage_ctor_cMessageNameR(Msg_1C5680* msg, void* type);
-void cMessage_dtor(Msg_1C5680* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 extern char g_cDisableMsgClass[];
 extern char D_004E0860[];
 void cDisableMsg_SendDisabled(Msg_1C5680* msg, int id, int x);

@@ -26,7 +26,7 @@ int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E1A0* 
 void cGameFrontEnd_PlayMusic(void* ui, int a);
 void cGameFrontEnd_PopMessageBox(void* ui, int id);
 void FrontEnd_StopSplashThread(void* ui);
-void String_Dtor(Str_0029E1A0* s, int flags);
+void* String_Dtor(void* s, short flags);
 void GuiOnlineConnect_ListConfigs(S_0029E1A0* self);
 void GuiOnlineConnect_Back(S_0029E1A0* self, int a);
 void cGameFrontEnd_LobbyStartAccountScreen(void* ui);
@@ -299,7 +299,7 @@ char* std_basic_string_char_char_traits_char_c_str(Str_0029E8C0* s);
 #define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((Str_0029E1A0 *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-void String_Dtor(Str_0029E8C0* s, int flags);
+void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((Str_0029E1A0 *)(a0), (a1))) /* merge_units */
 

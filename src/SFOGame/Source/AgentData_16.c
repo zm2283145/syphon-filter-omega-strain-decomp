@@ -69,9 +69,9 @@ void cAgentData_SetBonusBits(AE50* self, int x, int reset); /* merge_units */
 
 void std_vector_charPtr_ctor_void_2(Awd5830 *a);
 #if 0 /* merge_units */
-void std_vector_charPtr_dtor_void_2(Awd5830 *a, int f);
+void* std_vector_charPtr_dtor_void_2(void* a, short f);
 #endif /* merge_units */
-int std_vector_charPtr_dtor_void_2(char*, int); /* merge_units */
+void* std_vector_charPtr_dtor_void_2(void*, short); /* merge_units */
 #define std_vector_charPtr_dtor_void_2(a0, a1) ((void)std_vector_charPtr_dtor_void_2((char *)(a0), (a1))) /* merge_units */
 
 
@@ -561,7 +561,7 @@ static inline void merge_flush_func_00336440(void) {} /* merge_units */
 
 extern "C" {
 int __destroy_array(char * , char *, int, int);
-int std_vector_charPtr_dtor_void_2(char * , int);
+void* std_vector_charPtr_dtor_void_2(void*, short);
 void* std_vector_eAchievementState_dtor(void*, short);
 int std_vector_deleter_tMissionStats_dtor(char * , int);
 void operator_delete(void*);

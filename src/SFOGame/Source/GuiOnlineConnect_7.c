@@ -21,7 +21,7 @@ extern char* GuiLobbyScreen_GetLobbyString(O29D*, int, int, int, int, int);
 extern void std_basic_string_char_char_traits_char_ctor_charP(S29D*, char*);
 extern char* std_basic_string_char_char_traits_char_c_str(S29D*);
 extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int);
-extern void String_Dtor(S29D*, int);
+extern void* String_Dtor(void*, short);
 void GuiOnlineConnect_Back(O29D* o, int show) {
     void* w = GuiManager_OpenGui(Gui_Manager(), "GuiOnlineOfflineSelect", "ONOFFSEL");
     GuiCanvas_Transition(Gui_Canvas(), o, w);

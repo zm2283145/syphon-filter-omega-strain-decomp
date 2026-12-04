@@ -344,7 +344,7 @@ extern void cNetPlayGameMsg_Pack();
 void * const D_004E0EC0[8] = { (void*)0x0, (void*)0x0, (void*)cNetPlayGameMsg_dtor, (void*)cNetPlayGameMsg_Clone, (void*)cNetPlayGameMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name);
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, Msg* msg, int a, int b);
-extern void cMessage_dtor(Msg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 
 /* Sets the D_00572400 flag and broadcasts a NetPlayGameMsg to all machines. */
 void cDME_SendPlayGame(void) {

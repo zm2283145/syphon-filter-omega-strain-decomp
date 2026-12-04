@@ -26,7 +26,7 @@ extern Name* cString16N_3_ctor_charP(Name* n, const char* s);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_int_eAxisOfMotion(Binding* b, Name* n, void* obj, int a, int b2);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier_cEulerAngleTR_etc(Binding* b, Name* n, void* obj, int a, Vec* v, int c);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(Handle* h, void* obj, Name* n, void* node);
-extern void cSkaAnim_dtor(Binding* b, int flags);
+extern void* cSkaAnim_dtor(void* b, short flags);
 extern float Deg2Rad(float deg);
 extern Vec* cEulerAngle_T_1_2_ctor_float_float_float(Vec* v, float x, float y, float z);
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(ChildList* l);
@@ -35,7 +35,7 @@ extern Child* cSkaBlendSequenceItem_ctor_cString16NR_cSkaAnimationSetR_cSkaBlend
 extern ChildList* cSkaInitListOfPointers_cSkaBlendSequenceItem_opShl(ChildList* l, Child* c);
 extern void cQuaternion_GetIdentity(Quat* q);
 extern Slider* cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(Slider* s, int a, ChildList* l, int c, int d, Quat* q);
-extern void cSkaSlider_dtor(Slider* s, int flags);
+extern void* cSkaSlider_dtor(void* s, short flags);
 extern void cSkaBlendSequenceItem_dtor(Child* c, int flags);
 extern void cSkaBlendSequenceExtents_dtor(Range* r, int flags);
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_dtor(ChildList* l, int flags);

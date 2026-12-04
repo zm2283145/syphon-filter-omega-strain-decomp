@@ -36,7 +36,7 @@ void std_basic_string_char_char_traits_char_do_replace(Str_BEB0* s, int pos, int
 char* nGlobalization_GetString_charP(const char* key);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_BEB0* s, const char* c);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str_BEB0* d, Str_BEB0* s);
-void String_Dtor(Str_BEB0* s, int flags);
+void* String_Dtor(void* s, short flags);
 }
 class W_BEB0 {
 public:

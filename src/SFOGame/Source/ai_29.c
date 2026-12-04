@@ -164,7 +164,7 @@ extern void cAIDeactivatedMsg_getSOBJClassId();
 void * const D_004DCD10[8] = { (void*)0x0, (void*)0x0, (void*)cAIDeactivatedMsg_dtor, (void*)cAIDeactivatedMsg_v01, (void*)cAIDeactivatedMsg_Pack, (void*)cAIDeactivatedMsg_getSOBJClassId, (void*)0x0, (void*)0x0 };
 extern void cMessage_ctor_cMessageNameR(E3AIMsgF0* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(E3AIMsgF0* msg, void* target, int flags);
-extern void cMessage_dtor(E3AIMsgF0* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 
 /* cAI virtual slot 0x11: unless disabled, sends the AI-deactivated message to the owner. */
 void cAI_Deactivate(E3cAIF0* self)

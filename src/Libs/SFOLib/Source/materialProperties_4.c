@@ -42,7 +42,7 @@ int cString_Length(MStr* s);
 char* std_basic_string_char_char_traits_char_c_str(MStr* s);
 void std_basic_string_char_char_traits_char_do_replace(MStr* s, int pos, int n, const char* a, const char* b, Alloc al);
 void std_basic_string_char_char_traits_char_ctor_basicstringR(MStr* d, MStr* s);
-void String_Dtor(void* s, int f);
+void* String_Dtor(void* s, short f);
 void Libc_Strcpy(char* d, const char* s);
 char* strstr(const char* a, const char* b);
 void Libc_Strcat(char* d, const char* s);
@@ -55,7 +55,7 @@ void std_tree_pair_cString_value_compare_insert_one_pairR_4(TIns* out, TMap* m, 
 void cFileMan_ctor_void(Res* r);
 void cFileMan_EncodeFilename_charP_cHogFileR_bool(Res* r, char* name, int a, int b);
 int cTexMan_AddTextureFromFile_cFileManR(void* mgr, Res* r);
-void cFileMan_dtor(Res* r, int f);
+void* cFileMan_dtor(void* r, short f);
 void cMaterialPropertiesTable_Init_cHogFileR(MProps* s, int arc);
 }
 

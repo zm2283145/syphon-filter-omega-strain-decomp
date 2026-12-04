@@ -30,9 +30,9 @@ void* ReceiverList_Dtor_3EF5E0(void* self, short deleteFlag); /* merge_units */
 #define ReceiverList_Dtor_3EF5E0(a0, a1) ((void)ReceiverList_Dtor_3EF5E0((a0), (short)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void String_Dtor(void* p, int f);
+void* String_Dtor(void* p, short f);
 #endif /* merge_units */
-void* String_Dtor(void* str, int flags); /* merge_units */
+void* String_Dtor(void* str, short flags); /* merge_units */
 #define String_Dtor(a0, a1) ((void)String_Dtor((a0), (a1))) /* merge_units */
 
 void operator_delete(void* p);
@@ -149,7 +149,7 @@ extern void cMatrix_SetAxes(void* m, V4_EF660* a, V4_EF660* b, V4_EF660* c);
 extern void cMatrix_SetTranslation(void* m, V4_EF660* t);
 extern void cFileMan_ctor_void(FileMan_EF660* f);
 extern void cFileMan_EncodeFilename_charP_cFileManR(FileMan_EF660* f, char* name, int a);
-extern void cFileMan_dtor(FileMan_EF660* f, int flag);
+extern void* cFileMan_dtor(void* f, short flag);
 extern int cTexMan_AddTextureFromFile_cFileManR(TexMgr_EF660* mgr, FileMan_EF660* f);
 extern void func_003F0580(Vec_EF660* v);
 extern void std_vector_pod_AnimType_reserve(Vec_EF660* v, int n);

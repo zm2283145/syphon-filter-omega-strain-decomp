@@ -18,7 +18,7 @@ extern char D_0053B540[];
 extern void* g_TextureMgr;
 extern int sprintf(char*, const char*, ...);
 extern void* cFileMan_ctor_void(void*);
-extern void* cFileMan_dtor(void*, int);
+extern void* cFileMan_dtor(void*, short);
 extern int cFileMan_EncodeFilename_charP_cHogFileR_bool(void*, const char*, int, int);
 extern int cHogList_Open(int, char*, int, int);
 extern void cParticleSystem_RequestEffectLoad(void*, char*, EffSlot*);

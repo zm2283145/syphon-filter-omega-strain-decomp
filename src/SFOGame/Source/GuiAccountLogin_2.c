@@ -67,9 +67,9 @@ void std_basic_string_char_char_traits_char_ctor_charP(void*, const char*); /* m
 
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str_00289440* d, Str_00289440* s);
 #if 0 /* merge_units */
-void String_Dtor(Str_00289440* s, int flags);
+void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
-void String_Dtor(void*, int); /* merge_units */
+void* String_Dtor(void*, short); /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 
 int SFOLobby_GetErrorDetails(void* g, int a);
@@ -609,7 +609,7 @@ int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0028A230* 
 #define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5))) /* merge_units */
 
 #if 0 /* merge_units */
-void String_Dtor(Str_0028A230* s, int flags);
+void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 

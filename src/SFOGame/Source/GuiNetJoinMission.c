@@ -62,9 +62,9 @@ extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
 extern void * const D_004DDA50[];
 extern char D_004DE8A0[];
-extern void String_Dtor(void* p, int f);
-extern void SFOLobbyList_dtor(void* p, int f);
-extern void GuiLobbyScreen_dtor(void* p, int f);
+extern void* String_Dtor(void* p, short f);
+extern void* SFOLobbyList_dtor(void* p, short f);
+extern void* GuiLobbyScreen_dtor(void* p, short f);
 extern void operator_delete(void* p);
 static inline void Base2A8A60(O2A8A60* p)
 {

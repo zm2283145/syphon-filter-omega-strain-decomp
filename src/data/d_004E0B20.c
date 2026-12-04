@@ -10,7 +10,7 @@ extern void GuiWidget_FindPrevFocus();
 extern void GuiWidget_GetClassName();
 extern void GuiWidget_IsClass();
 extern void GuiWidget_Load();
-extern void GuiWidget_dtor();
+extern void* GuiWidget_dtor(void* self, short deleteFlag);
 extern void GuiWidget_onAction();
 extern void GuiWidget_onActivate();
 extern void GuiWidget_onAdd();

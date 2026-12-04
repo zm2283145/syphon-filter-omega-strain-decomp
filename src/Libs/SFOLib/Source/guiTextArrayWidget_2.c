@@ -40,7 +40,7 @@ struct Elem48_00428000; /* merge_units */
 void std_vector_imp_tTextElement_resize(Elem48_00428000ResizeVector* v, unsigned int n, const Elem48_00428000* value); /* merge_units */
 #define std_vector_imp_tTextElement_resize(a0, a1, a2) (std_vector_imp_tTextElement_resize((Elem48_00428000ResizeVector *)(a0), (a1), (const Elem48_00428000 *)(a2))) /* merge_units */
 
-void String_Dtor(void* string, int flags);
+void* String_Dtor(void* string, short flags);
 #if 0 /* merge_units */
 void std_vector_cArray_tTextElementPtr_push_back(TextArrayStore* store, TextArrayRow** row);
 #endif /* merge_units */
@@ -231,9 +231,9 @@ void std_vector_deleter_tTextElement_dtor(TextArrayRow* row, int flags);
 
 
 TextArrayStore* std_vector_cArray_tTextElementPtr_dtor(TextArrayStore* store, short flags);
-void cArray_int_dtor(void* state, int flags);
+void* cArray_int_dtor(void* state, short flags);
 #if 0 /* merge_units */
-void GuiWidget_dtor(guiTextArrayWidget* self, int flags);
+void* GuiWidget_dtor(void* self, short flags);
 #endif /* merge_units */
 void* GuiWidget_dtor(void* self, short deleteFlag); /* merge_units */
 #define GuiWidget_dtor(a0, a1) ((void)GuiWidget_dtor((void *)(a0), (short)(a1))) /* merge_units */

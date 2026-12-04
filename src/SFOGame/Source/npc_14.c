@@ -79,7 +79,7 @@ void* cMatrix_GetUnit(void);
 void cVector_Copy_WSet1(Vec4* out, void* v);
 void cMatrix_ctor_cMatrixR_cVectorR(void* data, void* obj, Vec4* v);
 void QueueMessage_cMessageR_cSystemP_int(Msg* m, void* target, int immediate);
-void cMessage_dtor(Msg* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 void cPathNavigator_AdjustPathForTeleport(void* path, int id);
 void cNPC_SetMoveMode(NPC_AFE0* self, int a, int b);
 void cNetNPCMsgs_SendMessage(void* target, int a, int b, unsigned int c, int d, int e, int f);

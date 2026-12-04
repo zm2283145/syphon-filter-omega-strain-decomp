@@ -54,7 +54,7 @@ static inline void merge_flush_func_0020C9F0(void) {} /* merge_units */
 extern void cTimerDisable_ctor(void* g);
 extern void cTimerDisable_dtor(void* g, int flags);
 #if 0 /* merge_units */
-extern void cSkaSwitchItem_dtor(void* p, int flags);
+extern void* cSkaSwitchItem_dtor(void* p, short flags);
 #endif /* merge_units */
 #define cSkaSwitchItem_dtor(a0, a1) (cSkaSwitchItem_dtor((int)(a0), (a1))) /* merge_units */
 

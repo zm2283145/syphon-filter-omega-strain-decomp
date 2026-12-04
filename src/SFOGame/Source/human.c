@@ -203,9 +203,9 @@ extern char D_004DAE30[];
 extern int D_0048A308;
 extern void cMessage_ctor_cMessageNameR(void* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-extern void cMessage_dtor(void* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern void cPlaySoundMsg_ctor_cSndFxR(Pt1StSnd* e, void* preset, void* owner);
-extern void cFileMan_dtor(Pt1StStr* s, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
 extern void cHuman_SetParticleEffect(Pt1StActor* a, int kind, int b, float f);
 
 void cHuman_Shock(Pt1StActor* a, char flag, int notify, float time, float arg)

@@ -217,7 +217,7 @@ ListC520* std_list_MessageBoxEntry_dtor(ListC520* self, short deleteFlag); /* me
 #define std_list_MessageBoxEntry_dtor(a0, a1) ((void)std_list_MessageBoxEntry_dtor((ListC520 *)(a0), (short)(a1))) /* merge_units */
 
 
-void cSystem_dtor(void* self, int flags);
+void* cSystem_dtor(void* self, short flags);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */

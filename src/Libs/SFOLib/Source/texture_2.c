@@ -431,7 +431,7 @@ static inline void merge_flush_func_003BBA10(void) {} /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-int cFileMan_dtor(char *, int);                            
+void* cFileMan_dtor(void*, short);                            
 int cFileMan_ctor_charP_cFileIOP_bool(char *, char *, int, int);                    
 int XLib_RequestDeleteDmaData(char *, int, int);                       
 int cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(int, char *, int);                       

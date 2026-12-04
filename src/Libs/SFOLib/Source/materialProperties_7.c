@@ -11,7 +11,7 @@ typedef struct { int a; int b; int c; } S92Str;
 typedef struct { S92Str key; unsigned char val; } S92Pair;
 typedef struct { void* it; unsigned char ok; } S92Res;
 extern void std_basic_string_char_char_traits_char_ctor_basicstringR(S92Str* dst, const S92Str* src);
-extern void String_Dtor(S92Str* s, int del);
+extern void* String_Dtor(void* s, short del);
 extern void std_make_pair_cString_uchar(S92Pair* out, S92Str* key, unsigned char val);
 extern void std_tree_pair_cString_value_compare_insert_one_pairR_3(S92Res* out, void* map, S92Pair* p);
 /* Inserts (name, value) into the map; returns whether it was inserted. */

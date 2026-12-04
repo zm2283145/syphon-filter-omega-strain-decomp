@@ -84,7 +84,7 @@ union It { LNode* p; float f; };
 
 extern "C" {
 int cMemMan_Deallocate(...);
-int String_Dtor(...);
+void* String_Dtor(void* self, short deleteFlag);
 int std_list_deleter_voidPtr_erase_listdeleter(...);
 int std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(...);
 int cLListIterator_cHudTargetInfoPtr_ctor_cLListIteratorR(...);

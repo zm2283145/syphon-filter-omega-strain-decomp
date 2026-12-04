@@ -258,9 +258,9 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg*, void*, int, int);
 void QueueMessage_cMessageR_cSystemP_int_int(void*, void*, int, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 #if 0 /* merge_units */
-void cMessage_dtor(Msg*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
-void cMessage_dtor(void*, int); /* merge_units */
+void* cMessage_dtor(void*, short); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 }
 static inline V4_003E49B0* V4_Set(V4_003E49B0* v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; return v; }
@@ -316,7 +316,7 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4AF0*,void*,int,int);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_003E4AF0*,int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -359,7 +359,7 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4BE0*,void*,int,int);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_003E4BE0*,int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -402,7 +402,7 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4CC0*,void*,int,int);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_003E4CC0*,int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -446,7 +446,7 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4DA0*,void*,int,int);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_003E4DA0*,int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -491,7 +491,7 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4E90*,void*,int,int);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_003E4E90*,int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -534,7 +534,7 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4F70*,void*,int,int);
 
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_003E4F70*,int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 

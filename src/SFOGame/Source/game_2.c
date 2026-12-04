@@ -57,7 +57,7 @@ extern char D_004DCF10[];
 extern void cMessage_ctor_cMessageNameR(Msg_12EEE0* m, void* type);
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_12EEE0* m, int b, int c);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_12EEE0* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */

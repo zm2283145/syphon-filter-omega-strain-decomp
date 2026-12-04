@@ -433,7 +433,7 @@ void cNode_GetLoc(SnV4* out, void* node);
 
 void cMessage_ctor_cMessageNameR(SnMsg* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(SnMsg* m, SnActor* to, int flags);
-void cMessage_dtor(SnMsg* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 }
 static inline void Push(SnRoute* r, int v) { r->nodes[r->count] = v; r->count++; }
 static inline void Construct(SnMsg* m) { cMessage_ctor_cMessageNameR(m, D_004ED9B8); m->vt = D_004D9760; m->kind = 2; m->id = -1; }

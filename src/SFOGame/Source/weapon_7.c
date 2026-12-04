@@ -27,7 +27,7 @@ void cMan_RemoveGun(void* eq, unsigned char kind, int slot);
 void cWeaponDB_UnloadWeapon(void* db, int id, int a);
 void cMessage_ctor_cMessageNameR(Ev_2450* e, void* type);
 void QueueMessage_cMessageR_cSystemP_int(Ev_2450* e, void* target, int a);
-void cMessage_dtor(Ev_2450* e, int f);
+void* cMessage_dtor(void* e, short f);
 void cWeapon_RemoveWeapon(S_2450* self, int slot, int unused, int drop, int remote)
 {
     int i = (unsigned char)slot;

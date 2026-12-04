@@ -55,7 +55,7 @@ void cMessage_ctor_cMessageNameR(void* msg, void* type); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((a0), (void *)(a1))) /* merge_units */
 
 extern void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
-extern void cMessage_dtor(void*, int);
+extern void* cMessage_dtor(void*, short);
 #if 0 /* merge_units */
 extern int cLList_cEnvSettingsPtr_Empty(void*);
 #endif /* merge_units */

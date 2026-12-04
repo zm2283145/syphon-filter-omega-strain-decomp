@@ -82,7 +82,7 @@ void * const D_004DAE70[8] = { (void*)0x0, (void*)0x0, (void*)cMaxActiveNpcCount
 extern char D_004DCF10[];
 extern void cMessage_ctor_cMessageNameR(Msg_SM* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_SM* msg, void* target, int flags);
-extern void cMessage_dtor(Msg_SM* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 static inline void SetMax(int n, Plr_SM* p)
 {
     if (p->ctl->local) {

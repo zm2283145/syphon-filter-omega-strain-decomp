@@ -152,7 +152,7 @@ float cVector_Y_void(V*);
 float cVector_Z_void(V*);
 void cMatrix_SetWithAxisAngle(M*, float, float, float, float);
 void cMessage_ctor_cMessageNameR(void*, void*);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 Svc* cSystemContainer_GetSystem(void*, void*);
 V cVector_Cross(V*, V*);
 int cVector_IsZeroXYZ(V*);

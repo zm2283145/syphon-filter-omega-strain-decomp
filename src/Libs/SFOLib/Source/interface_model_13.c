@@ -54,7 +54,7 @@ extern int g_TextureMgr;
 extern char D_004BE048[];
 extern void cFileMan_ctor_void(FileMan05A0* f);
 extern void cFileMan_EncodeFilename_charP_cFileManR(FileMan05A0* f, char* name, int a);
-extern void cFileMan_dtor(FileMan05A0* f, int flag);
+extern void* cFileMan_dtor(void* f, short flag);
 extern int cTexMan_AddTextureFromFile_cFileManR(int mgr, FileMan05A0* f);
 
 static inline void Copy(PStr05A0* buf, char* t, const char* s)

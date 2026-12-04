@@ -290,7 +290,7 @@ extern void std_deque_deleter_cSkaSystem_Request_clear(Deq_3B87A0*);
 
 
 extern void* std_deque_deleter_common_cSkaSystem_Request_front(Deq_3B87A0*);
-extern void func_00397400(void*, int);
+extern void* func_00397400(void*, short);
 #if 0 /* merge_units */
 extern void _cdeque_deleter_int_1_pop_front(Deq_3B87A0*);
 #endif /* merge_units */

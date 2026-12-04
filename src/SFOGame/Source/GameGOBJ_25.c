@@ -90,7 +90,7 @@ extern char g_TriggerMsgKey[];
 extern char D_004DAF10[];
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-void cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 }
 static inline int ObjId214310(Obj214310* o) { return o ? o->id : 0; }
 #pragma push
@@ -145,7 +145,7 @@ extern "C" {
 extern char g_Game[];
 extern char D_004DADF0[];
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(ElevatorMsg214470* msg, int* floors, Lift214470* self);
-void cFileMan_dtor(void* member, int flag);
+void* cFileMan_dtor(void* member, short flag);
 #if 0 /* merge_units */
 Ent214470** std_vector_cGOBJPtr_opIndex(void* list, int i);
 #endif /* merge_units */

@@ -29,7 +29,7 @@ void ScreenFx_Start(void*, int, float, float, float, float);
 void cMessage_ctor_cMessageNameR(Msg_6830*, void*);
 void QueueMessage_cMessageR_cSystemP_int(Msg_6830*, void*, int);
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_6830*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

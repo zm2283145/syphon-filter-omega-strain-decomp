@@ -14,7 +14,7 @@ typedef __int128 Q128;
 #pragma mpwc_relax on
 int std_basic_string_char_char_traits_char_opAddAssign(char *, int);                          
 int std_basic_string_char_char_traits_char_reserve(char *);                              
-int String_Dtor(char *, int);                            
+void* String_Dtor(void*, short);                            
 int std_basic_string_char_char_traits_char_c_str(char *);                             
 int cTextArea_SetText(int, int);                          
 

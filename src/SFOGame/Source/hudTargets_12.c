@@ -88,7 +88,7 @@ void * const D_004DE650[8] = { (void*)0x0, (void*)0x0, (void*)cNetRemoveHudObjec
 extern char* g_Hud;
 extern void cMessage_ctor_cMessageNameR(E2HudMsg*, void*);
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int, E2HudMsg*, int, int);
-extern void cMessage_dtor(E2HudMsg*, int);
+extern void* cMessage_dtor(void*, short);
 extern void cHudTargetManager_Remove(void*, int*, int);
 int Game_RemoveHudObjectiveInt(E2Arg* args) {
     E2GObj* obj;

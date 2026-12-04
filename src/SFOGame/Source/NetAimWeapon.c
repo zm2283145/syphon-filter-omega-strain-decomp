@@ -175,7 +175,7 @@ extern char *nGlobalization_GetStringTag(int);
 extern char *strncpy(char *, const char *, unsigned int);
 extern void cHud_SetCalloutLabel(void *, int *, char *, int, float, float, unsigned char, unsigned char, int);
 extern void cHud_ClearCallout(void *, int *, int, unsigned char, int);
-extern void cMessage_dtor(Msg2C50E0*, int);
+extern void* cMessage_dtor(void*, short);
 }
 #pragma push
 #pragma opt_propagation off

@@ -202,7 +202,7 @@ extern "C" {
 extern unsigned char g_IsMultiplayer;
 void cNPCInfoObject_ctor(int* t);
 int cNPCInfoObject_GetOwner_cObjectIdR(int* t, unsigned int* id);
-void cNPCInfoObject_dtor(int* t, int f);
+void* cNPCInfoObject_dtor(void* t, short f);
 }
 static inline unsigned char G2IsA(G2Gen157* g) { unsigned char r = 0; if (g->sub && g->sub->IsA()) r = 1; return r; }
 static inline unsigned char G2IsB(G2Gen157* g) { unsigned char r = 0; if (g->sub && g->sub->IsB()) r = 1; return r; }
@@ -256,7 +256,7 @@ void cDeactivateMsg_SendDeactivated(void* m, int a, int b);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void cNetObj_SendMessage_int_cMessageR_int_int(int a, void* m, int b, int c);
 #if 0 /* merge_units */
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
@@ -606,7 +606,7 @@ extern void cMessage_ctor_cMessageNameR(Msg_7AD0* msg, void* name);
 
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_7AD0* msg, void* target, int flags);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_7AD0* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -955,7 +955,7 @@ int cWeapon_GetClipSize(int inv, int w);
 int cWeapon_IsFullyAutomatic(int inv);
 void cAI_Activate(Npc *npc);
 #if 0 /* merge_units */
-void cMessage_dtor(Msg *m, int f);
+void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

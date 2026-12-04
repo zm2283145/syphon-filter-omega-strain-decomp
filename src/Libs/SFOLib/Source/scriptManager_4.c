@@ -174,7 +174,7 @@ int String_CompareNoCase(char* a, char* b);
 void* memcpy(void* d, const void* s, unsigned int n);
 void cFileMan_ctor_void(void* h);
 void cFileMan_Close(void* h);
-void cFileMan_dtor(void* h, int f);
+void* cFileMan_dtor(void* h, short f);
 void cFileIO_dtor(void* p, int f);
 int* cFileMan_Read_void(void* h);
 int cFileMan_GetSize(void* h);

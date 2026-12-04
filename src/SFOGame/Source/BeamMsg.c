@@ -86,7 +86,7 @@ void cMessage_ctor_cMessageNameR(Ev_A080* e, void* type);
 void cNetMsg_GetGOBJ(void* p);
 void QueueMessage_cMessageR_cSystemP_int(Ev_A080* e, void* target, int a);
 #if 0 /* merge_units */
-void cMessage_dtor(Ev_A080* e, int f);
+void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */

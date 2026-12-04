@@ -27,7 +27,7 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 
 extern void QueueMessage_cMessageR_cSystemP_int(Msg* v, Obj* target, int a2);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg* v, int flags);
+extern void* cMessage_dtor(void* v, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -91,7 +91,7 @@ void cNetSpawnLightMsg_UnpackAndProcess(); /* merge_units */
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(EventMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
@@ -160,7 +160,7 @@ extern void cMessage_ctor_cMessageNameR(Visitor* v, void* arg);
 
 extern void cNetSpawnParticleMsg_UnpackAndProcess(Visitor* v, void* target);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Visitor* v, int flags);
+extern void* cMessage_dtor(void* v, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

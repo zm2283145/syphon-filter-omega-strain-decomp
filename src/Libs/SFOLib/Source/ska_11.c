@@ -74,7 +74,7 @@ extern char D_00542B68[];
 extern char D_004DFBD0[];
 void cMessage_ctor_cMessageNameR(NMsg* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, int target, int immediate);
-void cMessage_dtor(NMsg* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 int cDequeue_cSkaSystem_Request_ReverseIterator_opEq(void* a, void* b);
 void cSkaSystem_Request_Process(float w, Slot* s, unsigned char* a, float* nw, unsigned char* b, void* p, unsigned char* f, float t);
 int cSkaAnimCheckpoints_HasScheduledEvents(NNotify* n);

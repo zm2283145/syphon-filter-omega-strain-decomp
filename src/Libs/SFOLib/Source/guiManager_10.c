@@ -184,8 +184,8 @@ typedef struct { char p[8]; void* item; } Node419590;
 typedef struct { int size; int pad; Node419590* first; } List419590;
 typedef struct { char p[0x14]; List419590 a; List419590 b; char s[0x10]; } Obj419590;
 extern void GuiManager_DestroyWidget(Obj419590* o, void* item, int f);
-extern void String_Dtor(void* p, int f);
-extern void cLList_GuiWidgetPtr_dtor(void* p, int f);
+extern void* String_Dtor(void* p, short f);
+extern void* cLList_GuiWidgetPtr_dtor(void* p, short f);
 extern void std_map_cString_cFontPtr_dtor(Obj419590* p, int f);
 extern void operator_delete(void* p);
 Obj419590* GuiManager_dtor(Obj419590* self, short del)

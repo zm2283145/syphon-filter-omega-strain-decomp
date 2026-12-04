@@ -25,7 +25,7 @@ typedef struct { int kind; int id; } Arg2D11D0;
 extern "C" {
 extern void cNetGeneratorCreateMsg_ctor(Evt2D11D0* e, Arg2D11D0* a);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt2D11D0* e, void* obj, int a, int b);
-extern void cMessage_dtor(Evt2D11D0* e, int f);
+extern void* cMessage_dtor(void* e, short f);
 extern char D_0055C7A0[];
 extern void** cNetObj_GetNetSystem(int);
 extern Ent2D11D0* std_tree_pair_int_value_compare_find_or_insert(void* map, int* key);

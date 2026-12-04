@@ -62,7 +62,7 @@ void GuiTextArrayWidget_SetText(Wid_1000* w, int col, int row, char* text);
 void GuiTextArrayWidget_SetElementTextColor(Wid_1000* w, int col, int row, char* colour);
 void GuiTextArrayWidget_SetElementTextFormat(Wid_1000* w, int col, int row, int align);
 void func_00296FA0(Vec_1000* v);
-void func_00299360(Vec_1000* v, int f);
+void* func_00299360(void* v, short f);
 void cAgentData_GetRatings(void* ag, Vec_1000* v);
 void cAgentData_GetAchievements(void* ag, int a, Vec_1000* v);
 void GuiBitmapWidget_SetBitmap(void* w, char* name, int img);

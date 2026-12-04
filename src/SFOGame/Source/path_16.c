@@ -155,7 +155,7 @@ void cArray_FixedCapacity_int_64_ResizeActual(cDestList*, unsigned int, const in
 void cPathRequest_AddStartNodeToList(struct cPathRequest*, int);
 void* cSystemContainer_GetSystem(void*, void*);
 void cMessage_ctor_cMessageNameR(void*, void*);
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 void QueueMessage_cMessageR_cSystemP_int(const void*, void*, int);
 cNode* cAIPathData_GetNode(int);
 unsigned char cNodeRequest_Update(cNodeRequest*);

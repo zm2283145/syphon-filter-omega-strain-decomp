@@ -12,7 +12,7 @@ void std_basic_string_char_char_traits_char_ctor_basicstringR(void* d, const voi
 E_3292C0* std_copy_backward_Slide_copy_backward(E_3292C0* first, E_3292C0* last, E_3292C0* result);
 void std_fill_n_Slide_int_fill_n(E_3292C0* p, unsigned int n, const E_3292C0* v);
 void std_swap_vectordeleterR_vectordeleterR_26(V_3292C0* a, V_3292C0* b);
-void std_vector_deleter_Slide_dtor(V_3292C0* v, int f);
+void std_vector_deleter_Slide_dtor(void* v, short f);
 }
 
 static inline void construct(E_3292C0* p, const E_3292C0* s)

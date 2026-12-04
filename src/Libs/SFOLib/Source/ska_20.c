@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/ska: 8 files, 003B43C0-003B47E0
+ * Libs/SFOLib/Source/ska: 11 files, 003B43C0-003B4E70
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -141,9 +141,14 @@ extern "C" void cAssocArray_cString16N_2_cSkaAnimationBlendPtr_Iterator_ctor(Ite
 extern "C" Word* cAssocArray_cString16N_2_cSkaAnimationBlendPtr_Iterator_ctor(Word* dst, Word* src); /* merge_units */
 #define cAssocArray_cString16N_2_cSkaAnimationBlendPtr_Iterator_ctor(a0, a1) ((void)cAssocArray_cString16N_2_cSkaAnimationBlendPtr_Iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
+
 extern "C" void std_tree_pair_cString16N_value_compare_cAllocator_pair_find_cString16NR_2(Iter* out, Tree* t, Name32_4640* key);
 extern "C" void std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_one_pairR_2(Res_4640* out, Tree* t, Pair_4640* v);
+#if 0 /* merge_units */
 extern "C" void* cMemMan_Allocate(int a, int size, char* file, int line);
+#endif /* merge_units */
+extern "C" void** cMemMan_Allocate(...); /* merge_units */
+
 extern "C" char D_004BCD70;
 static inline void QCopy_4640(void* d0, void* s0) { int n = 2; __int128 t; void* s = s0; void* d = d0;
     asm {
@@ -223,12 +228,14 @@ extern void cAssocArray_cString16N_3_int_Iterator_ctor(Iter* out, Iter* in);
 Word * cAssocArray_cString16N_3_int_Iterator_ctor(); /* merge_units */
 
 
+
 extern void std_tree_pair_cString16N_value_compare_cAllocator_pair_find_cString16NR(Iter* out, Tree* t, Name48_4800* key);
 extern void std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_one_pairR(Res_4800* out, Tree* t, Pair_4800* v);
 #if 0 /* merge_units */
 extern int std_vector_cSkaNodePtr_push_back(void* v, int* value);
 #endif /* merge_units */
 int std_vector_cSkaNodePtr_push_back(); /* merge_units */
+
 
 
 extern int D_004BCD60;
@@ -340,23 +347,34 @@ extern "C" {
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #endif /* merge_units */
-#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
 
+
+#if 0 /* merge_units */
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+#endif /* merge_units */
+int cMemMan_Deallocate(...); /* merge_units */
+
 #if 0 /* merge_units */
 void cSkaAnimationSet_AddNode(int* out, Owner_3B49A0* self, void* name, Node_3B49A0* value);
 #endif /* merge_units */
 #define cSkaAnimationSet_AddNode(a0, a1, a2, a3) (cSkaAnimationSet_AddNode((a0), (Self_4800 *)(a1), (Name48_4800 *)(a2), (int)(a3))) /* merge_units */
 
 
+
 Node_3B49A0* cSkaAnim_ctor_cSkaAnimR_eModifier(Node_3B49A0* self, Node_3B49A0* o, unsigned char mode);
 Node_3B49A0* cSkaNode_ctor_cSkaNodeR_cQuaternionR(Node_3B49A0* self, Node_3B49A0* src, V4_3B49A0* offset);
 void cArray_cSkaBlendSequenceItem_ctor_cArrayR(void* d, void* s);
+#if 0 /* merge_units */
 void cArray_cSkaSwitchItem_ctor_cArrayR(void* d, void* s);
+#endif /* merge_units */
+SkaFlaggedVec* cArray_cSkaSwitchItem_ctor_cArrayR(SkaFlaggedVec* dst, SkaFlaggedVec* src); /* merge_units */
+#define cArray_cSkaSwitchItem_ctor_cArrayR(a0, a1) ((void)cArray_cSkaSwitchItem_ctor_cArrayR((SkaFlaggedVec *)(a0), (SkaFlaggedVec *)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 extern char D_004BCD70[];
 #endif /* merge_units */
 #define D_004BCD70 ((char*)&D_004BCD70) /* merge_units */
+
 
 extern char D_004DFC10[];
 extern char D_004DFBF0[];
@@ -428,9 +446,145 @@ extern "C" void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(int* out, Owne
     }
     *out = res;
 }
-#undef cMemMan_Allocate /* merge_units */
 #undef cSkaAnimationSet_AddNode /* merge_units */
+#undef cArray_cSkaSwitchItem_ctor_cArrayR /* merge_units */
 #undef D_004BCD70 /* merge_units */
 static inline void merge_flush_func_003B49A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003B49A0 */
+
+/* merge_units: begin func_003B4E70 */
+#pragma push /* merge_units */
+typedef struct { char b[20]; } Elem20;
+typedef struct { int unk0; int count; Elem20* data; } Vec20;
+typedef struct { void* begin; void* end; void* cap; } VecImpl;
+#if 0 /* merge_units */
+VecImpl* std_vector_imp_cSkaSwitchItem_ctor_vectorimpR(VecImpl* self, Vec20* src); /* gsynth: defined below */
+#endif /* merge_units */
+VecImpl * std_vector_imp_cSkaSwitchItem_ctor_vectorimpR(); /* merge_units */
+
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Part of ska.cc (skeletal animation).
+ */
+
+
+#if 0 /* merge_units */
+extern SkaFlaggedVec* std_vector_imp_cSkaSwitchItem_ctor_vectorimpR(SkaFlaggedVec* dst, SkaFlaggedVec* src);
+#endif /* merge_units */
+VecImpl * std_vector_imp_cSkaSwitchItem_ctor_vectorimpR(); /* merge_units */
+
+
+
+
+/* Copy-construct: copy the array part, then the flag byte. */
+SkaFlaggedVec* cArray_cSkaSwitchItem_ctor_cArrayR(SkaFlaggedVec* dst, SkaFlaggedVec* src) {
+    std_vector_imp_cSkaSwitchItem_ctor_vectorimpR(dst, src);
+    dst->flag = src->flag;
+    return dst;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003B4E70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B4E70 */
+
+/* merge_units: begin func_003B4EB0 */
+#pragma push /* merge_units */
+typedef struct { char unused; } Allocator;
+extern void std_vector_imp_cSkaSwitchItem_init(VecImpl* self, Elem20* first, Elem20* last, Allocator alloc);
+
+/* Copy-constructs the vector from the range of src. */
+VecImpl* std_vector_imp_cSkaSwitchItem_ctor_vectorimpR(VecImpl* self, Vec20* src)
+{
+    Allocator alloc;
+    self->begin = 0;
+    self->end = 0;
+    self->cap = 0;
+    std_vector_imp_cSkaSwitchItem_init(self, src->data, src->data + src->count, alloc);
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003B4EB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B4EB0 */
+
+/* merge_units: begin func_003B4F10 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+
+
+struct VC003B4F10 { virtual int v0(...); };
+extern "C" {
+#if 0 /* merge_units */
+int Alloc_Lock(...);
+#endif /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((int)(a0))) /* merge_units */
+                                    
+#if 0 /* merge_units */
+int EnableIntc(...);
+#endif /* merge_units */
+#define EnableIntc(a0) (EnableIntc((int)(a0))) /* merge_units */
+                                  
+void **cMemMan_Allocate(...);                     
+int cMemMan_Deallocate(...);                     
+#if 0 /* merge_units */
+int cSkaAnimationSet_AddNode(...);
+#endif /* merge_units */
+#define cSkaAnimationSet_AddNode(a0, a1, a2, a3) (cSkaAnimationSet_AddNode((int *)(a0), (Self_4800 *)(a1), (Name48_4800 *)(a2), (int)(a3))) /* merge_units */
+          
+#if 0 /* merge_units */
+void **cSkaAnim_ctor_cSkaAnimDataR(...);
+#endif /* merge_units */
+#define cSkaAnim_ctor_cSkaAnimDataR(a0, a1) ((void * *)cSkaAnim_ctor_cSkaAnimDataR((SkaClip_003B4540 *)(a0), (ClipHdr *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern char D_004BCD70;
+#endif /* merge_units */
+#define D_004BCD70 (*(char*)&D_004BCD70) /* merge_units */
+
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+}
+extern "C" void cSkaAnimationSet_CreateNode_cString16NR_cSkaAnimDataR(int *arg0, int arg1, int arg2, int arg3) {
+    int sp6C;
+    void **var_s0;
+
+    if (g_ProfileLockEnabled != 0) {
+        Alloc_Lock(9);
+    }
+    g_ProfileLockDepth += 1;
+    var_s0 = cMemMan_Allocate(0, 0x50, &D_004BCD70, 0x216);
+    if (g_ProfileLockEnabled != 0) {
+        EnableIntc(9);
+    }
+    g_ProfileLockDepth -= 1;
+    if (var_s0 != NULL) {
+        var_s0 = cSkaAnim_ctor_cSkaAnimDataR(var_s0, arg3);
+    }
+    cSkaAnimationSet_AddNode(&sp6C, arg1, arg2, var_s0);
+    if (sp6C == D_004BCD60) {
+        if (g_ProfileLockEnabled != 0) {
+            Alloc_Lock(9);
+        }
+        g_ProfileLockDepth += 1;
+        ((VC003B4F10 *)(var_s0))->v0(-1);
+        cMemMan_Deallocate(0, var_s0, &D_004BCD70, 0x21C);
+        if (g_ProfileLockEnabled != 0) {
+            EnableIntc(9);
+        }
+        g_ProfileLockDepth -= 1;
+    }
+    *arg0 = sp6C;
+}
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+#undef cSkaAnimationSet_AddNode /* merge_units */
+#undef cSkaAnim_ctor_cSkaAnimDataR /* merge_units */
+#undef D_004BCD70 /* merge_units */
+static inline void merge_flush_func_003B4F10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B4F10 */

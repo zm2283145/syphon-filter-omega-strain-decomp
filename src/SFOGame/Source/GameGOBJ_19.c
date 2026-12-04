@@ -76,9 +76,9 @@ extern int g_LocalPlayer;
 extern char g_Game[];
 extern char D_004DADF0[];
 extern int QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-extern int cMessage_dtor(void* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 extern void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2_00212AE0* e, void* preset, void* owner);
-extern int cFileMan_dtor(Str_00212AE0* s, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
 extern void cGOBJ_Deactivate(SndObj_00212AE0* self, int arg);
 void cSoundGOBJ_Deactivate(SndObj_00212AE0* self, int arg)
 {
@@ -120,13 +120,13 @@ int QueueMessage_cMessageR_cSystemP_int(char **, char *, int);
 int cGOBJ_Activate(char * , int);                       
 int cPlaySoundMsg_ctor_cSndFxR(char **, char * , char * );  
 #if 0 /* merge_units */
-int cMessage_dtor(char **, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
                            
 #if 0 /* merge_units */
-int cFileMan_dtor(char *, int);
+void* cFileMan_dtor(void*, short);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((Str_00212AE0 *)(a0), (a1))) /* merge_units */
 
@@ -219,7 +219,7 @@ extern void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2_00212C80* e, void* preset, vo
 
 
 #if 0 /* merge_units */
-extern int cFileMan_dtor(Str_00212C80* s, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((Str_00212AE0 *)(a0), (a1))) /* merge_units */
 
@@ -524,7 +524,7 @@ void cElevatorGOBJ_EnableCallboxes(Lift* l);
 void cElevatorGOBJ_SeekFloor(Lift* l, int floor, int a2, int a3);
 void cMessage_ctor_cMessageNameR(LuMsg* m, void* type);
 int QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-int cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #if 0 /* merge_units */
 int cPlaySoundMsg_ctor_cSndFxR(LuSnd* e, void* preset, Lift* l);
 #endif /* merge_units */
@@ -532,7 +532,7 @@ int cPlaySoundMsg_ctor_cSndFxR(LuSnd* e, void* preset, Lift* l);
 
 
 #if 0 /* merge_units */
-int cFileMan_dtor(LuStr* s, int flag);
+void* cFileMan_dtor(void* s, short flag);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((Str_00212AE0 *)(a0), (a1))) /* merge_units */
 

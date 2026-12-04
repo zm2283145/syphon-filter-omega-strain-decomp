@@ -88,7 +88,7 @@ extern char g_ActorActionMsgClass[], D_004E0840[];
 void cMessage_ctor_cMessageNameR_messagebaseR(MsgFF140*, void*, PkFF140*);
 void** cNetObj_GetNetSystem(int);
 void QueueMessage_cMessageR_cSystemP_int_int(MsgFF140*, void*, int, int);
-void cMessage_dtor(MsgFF140*, int);
+void* cMessage_dtor(void*, short);
 int cCharActionMsg_NetCharActionReq(int a, int b, int c, PkFF140* p0) {
     MsgFF140 msg;
     PkFF140* p;

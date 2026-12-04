@@ -36,7 +36,7 @@ extern void cSkaAnimEventMessage_Clone();
 void * const D_004DFBD0[8] = { (void*)0x0, (void*)0x0, (void*)cSkaAnimEventMessage_dtor, (void*)cSkaAnimEventMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 extern void cMessage_ctor_cMessageNameR(F6Msg* m, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int(F6Msg* m, int target, int immediate);
-extern void cMessage_dtor(F6Msg* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 static inline int F6LinkValid(F6Link* l) { return l->target != 0 && ~l->id != 0; }
 void cSkaRequestStream_StartPlayingItem(float w, F6Host* h, void* req, int stop)
 {

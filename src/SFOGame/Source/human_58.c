@@ -140,7 +140,7 @@ extern char D_004DA9D0[]; /* message vtable */
 extern char D_004DCF10[]; /* base message vtable */
 extern void cMessage_ctor_cMessageNameR(HumanMsg_00198F90* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(HumanMsg_00198F90* msg, void* target, int flags);
-extern void cMessage_dtor(HumanMsg_00198F90* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 
 /* Stores the byte at +0x346C and, when g_IsMultiplayer is set and not silent, broadcasts it. */
 void Actor_SetStunImmune(Human_00198F90* self, unsigned char value, int silent) {
@@ -194,7 +194,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(HumanMsg_00199040* msg, void* ta
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(HumanMsg_00199040* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((HumanMsg_00198F90 *)(a0), (a1))) /* merge_units */
 
@@ -253,7 +253,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(HumanMsg* msg, void* target, int
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((HumanMsg_00198F90 *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(HumanMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((HumanMsg_00198F90 *)(a0), (a1))) /* merge_units */
 
@@ -290,7 +290,7 @@ extern void cMessage_ctor_cMessageNameR(Msg_199190* msg, void* name);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((HumanMsg_00198F90 *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_199190* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((HumanMsg_00198F90 *)(a0), (a1))) /* merge_units */
 

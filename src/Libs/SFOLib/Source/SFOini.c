@@ -48,7 +48,7 @@ extern char D_004BD1F8[];
 extern char D_004BD200[];
 void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* c);
 void std_basic_string_char_char_traits_char_assign_basicstringR(String* d, String* s);
-void String_Dtor(String* s, int f);
+void* String_Dtor(void* s, short f);
 void std_basic_string_char_char_traits_char_do_replace(String* s, int pos, int n, int first, int last, Tag tag);
 int std_basic_string_char_char_traits_char_find_basicstringR_uint(const String* s, const String* what, unsigned int pos);
 char* std_basic_string_char_char_traits_char_opIndex(String* s, int i);
@@ -193,7 +193,7 @@ int cFileMan_Read_charPP_int(char *, int *, int);
 char * func_0036DD80(char *);
 int cFileMan_Close(char *);
 int cFileMan_Open(char *);
-int cFileMan_dtor(char *, int);
+void* cFileMan_dtor(void*, short);
 int cFileMan_ctor_charP_cFileIOP_bool(char *, int, int, int);
 #if 0 /* merge_units */
 extern int D_00543658;

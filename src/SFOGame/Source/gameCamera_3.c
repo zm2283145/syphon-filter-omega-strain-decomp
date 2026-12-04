@@ -73,7 +73,7 @@ extern char D_004DA330[];
 
 
 #if 0 /* merge_units */
-extern void std_vector_deleter_cVector_dtor(void* p, int f);
+extern void std_vector_deleter_cVector_dtor(void* p, short f);
 #endif /* merge_units */
 void std_vector_deleter_cVector_dtor(void* self, short deleteFlag); /* merge_units */
 #define std_vector_deleter_cVector_dtor(a0, a1) (std_vector_deleter_cVector_dtor((a0), (short)(a1))) /* merge_units */

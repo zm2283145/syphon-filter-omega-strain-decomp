@@ -319,9 +319,9 @@ typedef struct { int id; void* a; } Pair_L;
 extern "C" {
 void cArray_FixedSize_cSkaAnimEvent_7_ctor_void(void* p);
 void cArray_cTimedEvent_ctor_void(void* p);
-void func_001BE5A0(void* p, int f);
+void* func_001BE5A0(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void func_0018A210(void* p, int f);
+void* func_0018A210(void* p, short f);
 }
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
 struct Arr7_L { Pair_L p[7]; Arr7_L() { cArray_FixedSize_cSkaAnimEvent_7_ctor_void(this); } __declspec(weak) __declspec(MSG_DTOR) ~Arr7_L() {} };
@@ -359,7 +359,7 @@ void cSkaSystem_DetachChildrenAnchors_All(void* p);
 void cTreeNode_cSkaSystemPtr_DetachChildren(void* p);
 void cMessage_ctor_cMessageNameR(void* m, char* cls);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
-void cMessage_dtor(void* m, int f);
+void* cMessage_dtor(void* m, short f);
 void cHuman_HandleBodyImpactWithGroundAndReturnAnimationToPlayAndTransitionDuration(Act_L* a, Name_L* n, float* out, int x, int y);
 int cSkaAnimationSet_GetNode_cString16NR(void* lib, Name_L* n);
 void cSkaAnimEndedMessage_ctor_void(Ev_L* e);

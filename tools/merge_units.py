@@ -499,19 +499,44 @@ def object_macro(name, vals):
     return None
 
 
-def call_macro(name, mine, theirs):
+def word_type(t):
+    """True for a parameter type passed as one 32-bit word that a cast from
+    another word type does not change: a pointer, or int/long without short,
+    char, long long, float or double."""
+    if "&" in t or "[" in t:
+        return False
+    if "*" in t:
+        return True
+    return all(v in ("int", "long", "unsigned", "signed", "const", "volatile") for v in t) \
+        and t.count("long") < 2
+
+
+def call_macro(name, mine, theirs, c_mode=False):
     """A function-like macro that calls name with the prototype already in scope
     (theirs), converting the arguments to it and the result to the block's
     own return type (mine), unless the callee returns void:
     `#define f(a0) ((T)f((U)(a0)))`. None if the
-    prototypes do not have the same number of parameters."""
+    prototypes do not have the same number of parameters.
+
+    c_mode: the calls are compiled as C, where a C++ struct tag of theirs is not
+    a type name: pointer arguments are converted through void * instead."""
     a, b = split_proto(name, mine), split_proto(name, theirs)
+    loose = bool(a and b and not a[1] and not b[2] and b[1] and all(word_type(t) for t in b[1]))
+    if loose:
+        # the block declares f() or f(...): its calls pass default-promoted words
+        # in the argument registers, and casts between word types generate no code
+        a = (a[0], [None] * len(b[1]), False)
     if not a or not b or len(a[1]) != len(b[1]) or a[2] or b[2]:
         return None
-    if any(ta != tb and ("&" in ta or "&" in tb) for ta, tb in zip(a[1], b[1])):
+    if not loose and any(ta != tb and ("&" in ta or "&" in tb) for ta, tb in zip(a[1], b[1])):
         return None  # a C++ reference parameter: a cast would not convert the argument
     args = [f"a{i}" for i in range(len(a[1]))]
-    call = ", ".join(f"({' '.join(tb)})({x})" if ta != tb else f"({x})"
+
+    def conv(tb):
+        if c_mode and "*" in tb and "&" not in tb:
+            return "void *"
+        return " ".join(tb)
+    call = ", ".join(f"({conv(tb)})({x})" if ta != tb else f"({x})"
                      for x, ta, tb in zip(args, a[1], b[1]))
     body = f"{name}({call})"
     if a[0] != b[0] and b[0] != ["void"]:
@@ -768,18 +793,39 @@ def pin_decl(it, p, pin, ci, cpp, in_c, types, done, tags=()):
     used = [v for t in [sp[0]] + sp[1] for v in t]
     unknown = [v for v in dict.fromkeys(used) if re.fullmatch(r"[A-Za-z_]\w*", v) and v not in KEYWORDS
                and v not in types]
+    emit = ci < first and not done
     fwd = []
-    for v in unknown:
-        tag = next((t for t in tags if t[1] == v), None)
-        if not cpp or tag is None or ci >= first:
-            return None  # a type that is not in scope here
-        fwd.append(f"{tag[0]} {v}; {TAG}\n")
+    if not cpp:
+        # C: the call macro converts pointer arguments through void *, so only a
+        # non-pointer parameter, or the declaration emitted here, names the types
+        if any(v in unknown for t in sp[1] if "*" not in t for v in t):
+            return None
+        if emit:
+            # a C++ struct (no typedef of its name) is only a type as `struct T`
+            ctags = {}
+            for v in dict.fromkeys(used):
+                tag = next((t for t in tags if t[1] == v), None)
+                if v in unknown and tag is None:
+                    return None  # a type that is not in scope here
+                if tag and not (types.get(v) or "").startswith("typedef"):
+                    ctags[v] = "union" if tag[0] == "union" else "struct"
+                    if v in unknown:
+                        fwd.append(f"{ctags[v]} {v}; {TAG}\n")
+            vals = [w for k, v in enumerate(vals)
+                    for w in ([ctags[v], v] if v in ctags and (k == 0 or vals[k - 1] not in ("struct", "union", "class", "enum"))
+                              else [v])]
+    else:
+        for v in unknown:
+            tag = next((t for t in tags if t[1] == v), None)
+            if tag is None or ci >= first:
+                return None  # a type that is not in scope here
+            fwd.append(f"{tag[0]} {v}; {TAG}\n")
     if cpp and not in_c and '"C"' not in [v for _, v in it.s]:
         return None  # C++ linkage: another function
     text = "".join(fwd)
     if ci < first and not done:
         text += ('extern "C" ' if cpp and not in_c else "") + c_text(vals) + f"; {TAG}\n"
-    mac = call_macro(p[0], p[1], vals)
+    mac = call_macro(p[0], p[1], vals, not cpp)
     if mac:
         text += f"{mac} {TAG}\n"
     return text, bool(mac)
@@ -824,6 +870,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False):
         base = synthesize(chunks, unit_dir, mw, title)
         pinned, tags = hidden_protos(base, chunks, unit_dir)
     pin_done = set()
+    carried = {}  # function -> call macro of the latest block that declared it with one
     for ci, c in enumerate(chunks):
         text = c.text
         # rename conflicting type names and statics (to a fixpoint)
@@ -856,14 +903,51 @@ def synthesize(chunks, unit_dir, mw, title, cast=False):
         items = split_items(text)
         block, undefs = [], []
         in_c = 0  # inside extern "C" { }
+        # C++ mode at the current item (units compile with -lang c; a block may
+        # enable C++ only around an include, between #pragma push and pop)
+        cxx, cxx_stack = False, []
         # functions this block defines: a call macro would rewrite the definition
         here = {it.names[0] for it in items if it.kind == "func" and it.names}
+        # an earlier block's call macro stays in force for a later block that calls the
+        # function without declaring it (its duplicate declaration was dropped when the
+        # blocks were first merged, so it relied on the earlier block's declaration)
+        own = {p[0] for it in items if it.kind == "decl" and (p := proto(it))} | here
+        for it in items:
+            m = re.match(r'\s*#\s*include\s*"([^"]+)"', it.text) if it.pp else None
+            if m and (hp := HEADERS.resolve(m.group(1), unit_dir)):
+                own.update(HEADERS.defs(hp)[2])
+        block_mac, block_plain = {}, set()
+        modes, mode, stack = [], False, []
+        for it in items:
+            pm = re.match(r"\s*#\s*pragma\s+(push|pop|cplusplus\s+(on|off|reset))\b", it.text) if it.pp else None
+            if pm and pm.group(1) == "push":
+                stack.append(mode)
+            elif pm and pm.group(1) == "pop":
+                mode = stack.pop() if stack else False
+            elif pm:
+                mode = pm.group(2) == "on"
+            modes.append(mode)
+        for n, (mine, theirs) in carried.items():
+            if n in own or re.search(r"#\s*define\s+" + re.escape(n) + r"\b", text):
+                continue
+            use = next((md for it, md in zip(items, modes)
+                        if not it.pp and re.search(r"\b" + re.escape(n) + r"\s*\(", it.text)), None)
+            if use is not None and (mac := call_macro(n, mine, theirs, not use)):
+                block.append(f"{mac} {TAG}\n")
+                undefs.append(n)
         for it in items:
             lead = it.lead
             keep = True
             if it.kind == "linkage":
                 in_c += 1 if it.text.rstrip().endswith("{") else -1
             if it.pp:
+                pm = re.match(r"\s*#\s*pragma\s+(push|pop|cplusplus\s+(on|off|reset))\b", it.text)
+                if pm and pm.group(1) == "push":
+                    cxx_stack.append(cxx)
+                elif pm and pm.group(1) == "pop":
+                    cxx = cxx_stack.pop() if cxx_stack else False
+                elif pm:
+                    cxx = pm.group(2) == "on"
                 m = re.match(r'\s*#\s*include\s*(["<][^">]+[">])', it.text)
                 if m:
                     if m.group(1) in includes:
@@ -906,6 +990,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False):
                 p = proto(it)
                 if nt in decl_seen:
                     keep = False
+                    if p:
+                        block_plain.add(p[0])
                 elif p and (ci, p[0]) in kr and p[0] not in protos and p[0] not in macros:
                     # a later C block defines the function with another prototype: declare it
                     # without one here, so that the definition is compatible
@@ -916,27 +1002,32 @@ def synthesize(chunks, unit_dir, mw, title, cast=False):
                 elif p and p[0] in here:
                     pass
                 elif cast and p and len(pinned.get(p[0], ())) == 2 and p[0] not in macros and (ci, p[0]) not in kr \
-                        and (pin := pin_decl(it, p, pinned[p[0]], ci, c.cpp, in_c, types, p[0] in pin_done, tags)):
+                        and (pin := pin_decl(it, p, pinned[p[0]], ci, cxx, in_c, types, p[0] in pin_done, tags)):
                     # a macro or header declares the function with another prototype: declare
                     # it like that (once) and call it through a call macro
                     block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{pin[0]}")
                     if pin[1]:
                         undefs.append(p[0])
+                        block_mac[p[0]] = (p[1], pinned[p[0]][0])
+                    else:
+                        block_plain.add(p[0])
                     pin_done.add(p[0])
                     protos[p[0]] = pinned[p[0]][0]
                     declared.add(p[0])
                     continue
                 elif cast and p and p[0] in protos and protos[p[0]] != p[1] and p[0] not in macros \
-                        and (mac := call_macro(p[0], p[1], protos[p[0]])):
+                        and (mac := call_macro(p[0], p[1], protos[p[0]], not cxx)):
                     n = p[0]
                     block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{mac} {TAG}\n")
                     undefs.append(n)
+                    block_mac[n] = (p[1], protos[n])
                     continue
                 elif cast and p and p[0] in protos and p[0] not in macros \
                         and proto_sig(p[0], p[1]) != proto_sig(p[0], protos[p[0]]):
                     # no call macro possible (another parameter count, `int f();`, variadic):
                     # the calls use the prototype in scope
                     block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n")
+                    block_plain.add(p[0])
                     continue
                 elif cast and not p and (o := obj_form(it)) and len(pinned.get(o[0], ())) == 3 \
                         and o[1] != tuple(pinned[o[0]][0]) and o[0] not in macros \
@@ -958,6 +1049,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False):
                 decl_seen.add(nt)
                 if p:
                     protos.setdefault(p[0], p[1])
+                    block_plain.add(p[0])
                 declared.update(it.names)
             elif it.kind in ("func", "var"):
                 nt = norm(it.text)
@@ -979,6 +1071,9 @@ def synthesize(chunks, unit_dir, mw, title, cast=False):
             if lead.strip():
                 comments.add(lead.strip())
         body = "".join(block).strip("\n") + "\n"
+        for n in block_plain:
+            carried.pop(n, None)
+        carried.update(block_mac)
         out.append(f"\n/* merge_units: begin {c.label} */\n")
         if mw:
             out.append(f"#pragma push {TAG}\n")

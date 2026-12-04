@@ -140,7 +140,7 @@ char* nGlobalization_GetString_charP(const char* key);
 int sprintf(char* buf, const char* fmt, ...);
 void std_basic_string_char_char_traits_char_ctor_charP(Str* s, const char* c);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str* d, Str* s);
-void String_Dtor(void* s, int f);
+void* String_Dtor(void* s, short f);
 __int128 nGlobalization_MakeTag(const char* s);
 unsigned char HasBonusLevel__10cAgentDataF1(Agent* a, __int128 k);
 void GuiMissionStatList_StatsUpdated(void* p);
@@ -210,7 +210,7 @@ extern void cArray_StatsRequirement_ctor(Sub34F670* s);
 extern void std_vector_imp_MissionStats_resize(void* v, int n, T34F670* value);
 extern void std_vector_deleter_StatsRequirement_dtor(Sub34F670* s, int flags);
 #if 0 /* merge_units */
-extern void String_Dtor(T34F670* t, int flags);
+extern void* String_Dtor(void* t, short flags);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
 

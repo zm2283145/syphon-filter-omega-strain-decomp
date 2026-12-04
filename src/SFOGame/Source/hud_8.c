@@ -264,7 +264,7 @@ void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags); /*
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMessage_dtor(Msg_244FA0* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
@@ -394,9 +394,9 @@ extern char g_Game[];
 extern char D_004DAE10[];
 extern char D_004A72A8[];
 void cFileMan_ctor_void(void* m);
-void cFileMan_dtor(void* part, int flags);
+void* cFileMan_dtor(void* part, short flags);
 #if 0 /* merge_units */
-void cMessage_dtor(void* msg, int flags);
+void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -497,7 +497,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int a);
 
 
 #if 0 /* merge_units */
-extern void cFileMan_dtor(void* member, int flags);
+extern void* cFileMan_dtor(void* member, short flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
 
@@ -509,7 +509,7 @@ extern void cMessage_ctor_cMessageNameR(Msg_245560* m, void* type);
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(void* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
@@ -580,7 +580,7 @@ int nGlobalization_GetString_charP(char *);
 int func_0012F2C0(char *);
 void HudTimer_Start_Thunk(int, int, float);
 #if 0 /* merge_units */
-int cMessage_dtor(char **, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

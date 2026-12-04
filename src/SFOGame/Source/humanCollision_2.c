@@ -363,7 +363,7 @@ void cArray_cEdgeGroup_Iterator_opInc(GIt*);
 unsigned char cArray_cEdgeGroup_Iterator_opNe(const GIt*, const GIt*);
 void cEdgeGroup_ctor_cCollisionEdgeP(cEdgeGroup*, const cCollisionEdge*);
 void cArray_cEdgeGroup_PushBackActual(EdgeGroupVec*, const cEdgeGroup*);
-void cEdgeGroup_dtor(cEdgeGroup*, int);
+void* cEdgeGroup_dtor(void*, short);
 void cArray_cCollisionEdge_ConstIterator_opInc(CIt*);
 unsigned char cArray_cCollisionEdge_ConstIterator_opNe(const CIt*, const CIt*);
 int cArray_cEdgeGroup_Size(EdgeGroupVec*);

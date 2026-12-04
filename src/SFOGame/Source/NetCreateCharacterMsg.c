@@ -98,7 +98,7 @@ void cGOBJ_SetHitpoints(void*, int, int); /* merge_units */
 
 void cMessage_ctor_cMessageNameR(void* e, char* t);
 void QueueMessage_cMessageR_cSystemP_int(void* e, Actor* a, int f);
-void cMessage_dtor(void* e, int f);
+void* cMessage_dtor(void* e, short f);
 #if 0 /* merge_units */
 int cNetObj_AddSystem(int id, int b, Actor* a);
 #endif /* merge_units */

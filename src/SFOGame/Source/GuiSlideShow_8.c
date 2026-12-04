@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" void operator_delete(void*);
-extern "C" void String_Dtor(void*, short);
+extern "C" void* String_Dtor(void*, short);
 extern "C" void std_vector_deleter_Slide_dtor(void*, short);
 extern "C" void* GuiSlideShow_Section_dtor(void* self, short del)
 {

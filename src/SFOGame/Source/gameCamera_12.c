@@ -489,7 +489,7 @@ struct Cam310 {
 };
 
 extern "C" {
-void cHermiteSplineWithScaledDuration_float_dtor(void* p, int f);
+void* cHermiteSplineWithScaledDuration_float_dtor(void* p, short f);
 void* opNew_uint_voidP(int size, void* p);
 void cHermiteSplineWithScaledDuration_cQuaternion_ctor(void* p, V* a, V* b, V* c, V* d, float t);
 }

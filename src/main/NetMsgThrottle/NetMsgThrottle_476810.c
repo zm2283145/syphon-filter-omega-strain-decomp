@@ -18,7 +18,7 @@ typedef struct ScriptArgs1 {
 extern int cGOBJ_SOBJ_convert(int handle);
 extern void cMessage_ctor_cMessageNameR(TossMsg* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(TossMsg* msg, void* target, int flags);
-extern void cMessage_dtor(TossMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 extern char D_00588038[];
 extern char D_004E1AE0[]; /* body-toss message vtable */
 extern char D_004DCF10[]; /* base message vtable */

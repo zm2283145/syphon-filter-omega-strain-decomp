@@ -32,8 +32,8 @@ extern void cSndFx_ctor_int_charP_cGOBJP_int(SndReq* req, signed char kind, int 
 extern void SoundMsg_WrapAction(SndMsg* msg, SndReq* req);
 extern void EffectMsg_WrapRequest(SndMsg* msg, SndReq* req);
 extern void QueueMessage_cMessageR_cSystemP_int(SndMsg* msg, void* target, int flags);
-extern void cFileMan_dtor(void* part, int flags);
-extern void cMessage_dtor(SndMsg* msg, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
+extern void* cMessage_dtor(void* msg, short flags);
 
 static inline int Snd_Allowed(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
 

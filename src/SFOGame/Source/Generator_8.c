@@ -230,7 +230,7 @@ void cHuman_CreateGobjController(NpcO_A* o, int n, Ref_A* r, void* c);
 void cNetObj_AddSystem(int id, int v, NpcO_A* o);
 void cMessage_ctor_cMessageNameR(EvM_A* e, char* type);
 void QueueMessage_cMessageR_cSystemP_int_int(const cMessage& e, NpcO_A* o, int a, int b);
-void cMessage_dtor(EvM_A* e, int f);
+void* cMessage_dtor(void* e, short f);
 int cNetObj_GetNetSystem(int id);
 void cHuman_SetupNetworkFields(NpcO_A* o, int v);
 extern char D_004A4A90[];

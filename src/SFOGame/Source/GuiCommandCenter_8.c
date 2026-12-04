@@ -85,7 +85,7 @@ int SFOLobby_GetErrorDetails(int lobby, int a);
 int GuiLobbyScreen_PushLobbyScreen(S_2958B0* self, int a);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_2958B0* s, char* c);
 char* std_basic_string_char_char_traits_char_c_str(Str_2958B0* s);
-void String_Dtor(Str_2958B0* s, int f);
+void* String_Dtor(void* s, short f);
 void Libc_Strcpy(char* d, char* s);
 int std_basic_string_char_char_traits_char_compare_charP(Str_2958B0* s, char* c);
 void MissionSelectData_SelectMission(Lvl_2958B0* l, int lvl);

@@ -12,7 +12,7 @@ typedef struct { char pad[0x18]; unsigned char val; } S4D0Node;
 typedef struct { S4D0Node* n; } S4D0It;
 typedef struct { void* map; int b; unsigned char ready; } S4D0Obj;
 extern void std_basic_string_char_char_traits_char_ctor_charP(S4D0Str* s, const char* c);
-extern void String_Dtor(S4D0Str* s, int del);
+extern void* String_Dtor(void* s, short del);
 extern void std_tree_pair_cString_value_compare_find_cStringR_3(S4D0It* out, void* map, S4D0Str* key);
 #if 0 /* merge_units */
 extern void std_map_cString_char_end(S4D0It* out, void* map);
@@ -80,7 +80,7 @@ struct MStr { int a; int b; int c; };
 extern "C" {
 void cString_ctor_void(MStr* s);
 #if 0 /* merge_units */
-void String_Dtor(void* s, int flag);
+void* String_Dtor(void* s, short flag);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((S4D0Str *)(a0), (a1))) /* merge_units */
 
@@ -130,11 +130,11 @@ void std_tree_pair_cString_value_compare_find_cStringR_3(MIt* out, void* map, MS
 #define std_tree_pair_cString_value_compare_find_cStringR_3(a0, a1, a2) (std_tree_pair_cString_value_compare_find_cStringR_3((S4D0It *)(a0), (a1), (S4D0Str *)(a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void String_Dtor(void* s, int flag);
+void* String_Dtor(void* s, short flag);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((S4D0Str *)(a0), (a1))) /* merge_units */
 
-void String_Dtor_138350(void* s, int flag);
+void* String_Dtor_138350(void* s, short flag);
 #if 0 /* merge_units */
 void std_map_cString_char_end(MIt* out, void* map);
 #endif /* merge_units */

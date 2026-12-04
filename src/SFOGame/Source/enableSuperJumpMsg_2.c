@@ -14,7 +14,7 @@ extern char D_004DCF10[];
 extern void* cGOBJ_SOBJ_convert(int handle);
 extern void cMessage_ctor_cMessageNameR(Msg00326AF0* ev, void* desc);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg00326AF0* ev, void* target, int flags);
-extern void cMessage_dtor(Msg00326AF0* ev, int flags);
+extern void* cMessage_dtor(void* ev, short flags);
 /* Script: EnableSuperJump(obj, enable). */
 int Script_EnableSuperJump_2(int* args)
 {
@@ -65,7 +65,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg* msg, int target, int flags)
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((Msg00326AF0 *)(a0), (void *)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((Msg00326AF0 *)(a0), (a1))) /* merge_units */
 

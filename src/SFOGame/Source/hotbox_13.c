@@ -219,7 +219,7 @@ void std_vector_cGOBJPtr_push_back(Items_172AE0*, int*);
 void cMessage_ctor_cMessageNameR(void*, char*);
 void QueueMessage_cMessageR_cSystemP_int(void*, int, int);
 #if 0 /* merge_units */
-void cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 

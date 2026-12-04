@@ -1089,7 +1089,7 @@ int cMessage_ctor_cMessageNameR(char **, char *);
                        
 int QueueMessage_cMessageR_cSystemP_int(char **, int, int);                           
 #if 0 /* merge_units */
-int cMessage_dtor(char **, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
                            
@@ -1139,7 +1139,7 @@ static inline void merge_flush_func_00225DF0(void) {}
 #pragma push /* merge_units */
 extern char D_004DE4F0[];
 #if 0 /* merge_units */
-extern int cMessage_dtor(void*, int);
+extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -1192,7 +1192,7 @@ int QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (int)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-int cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -1255,7 +1255,7 @@ int QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (int)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-int cMessage_dtor(void* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -1354,7 +1354,7 @@ extern int QueueMessage_cMessageR_cSystemP_int(E7FMsg* msg, void* target, int fl
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (int)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int cMessage_dtor(E7FMsg* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -1918,7 +1918,7 @@ extern int QueueMessage_cMessageR_cSystemP_int(C1Msg_2273* m, void* target, int 
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (int)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int cMessage_dtor(C1Msg_2273* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -2370,7 +2370,7 @@ extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_227A90* m, int 
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) (cNetObj_SendMessage_int_cMessageR_int_int((a0), (void *)(a1), (a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int cMessage_dtor(Msg_227A90* m, int f);
+extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -2527,7 +2527,7 @@ extern void cObjectiveMan_DestroyObjectives(ObjMan00227E60* self);
 #endif /* merge_units */
 #define cObjectiveMan_DestroyObjectives(a0) (cObjectiveMan_DestroyObjectives((void *)(a0))) /* merge_units */
 
-extern void cSystem_dtor(ObjMan00227E60* self, int flags);
+extern void* cSystem_dtor(void* self, short flags);
 #if 0 /* merge_units */
 extern void operator_delete(void* p);
 #endif /* merge_units */
@@ -2618,7 +2618,7 @@ int QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((char * *)(a0), (int)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-int cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((ObjLabelMsg *)(a0), (a1))) /* merge_units */
 
@@ -2712,7 +2712,7 @@ int QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((char * *)(a0), (int)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-int cMessage_dtor(void*, int);
+void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((ObjLabelMsg *)(a0), (a1))) /* merge_units */
 
@@ -3192,7 +3192,7 @@ extern int cMessage_ctor_cMessageNameR(ObjActMsg_e8* msg, void* name);
 
 extern void cActivateMsg_SendActivated(ObjActMsg_e8* msg, int id);
 #if 0 /* merge_units */
-extern int cMessage_dtor(ObjActMsg_e8* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -3248,7 +3248,7 @@ extern int cMessage_ctor_cMessageNameR(Visitor* v, void* arg);
 
 extern void cDeactivateMsg_SendDeactivated(Visitor* v, void* target, int flags);
 #if 0 /* merge_units */
-extern int cMessage_dtor(Visitor* v, int flags);
+extern void* cMessage_dtor(void* v, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
@@ -3290,7 +3290,7 @@ extern "C" int cObjective_getSOBJClassId();
 
 extern char D_004DB7D0[];
 #if 0 /* merge_units */
-void cSystem_dtor(void* self, int flag);
+void* cSystem_dtor(void* self, short flag);
 #endif /* merge_units */
 #define cSystem_dtor(a0, a1) (cSystem_dtor((ObjMan00227E60 *)(a0), (a1))) /* merge_units */
 

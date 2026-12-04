@@ -34,7 +34,7 @@ extern int g_HumanActorClassKey;
 extern void cMessage_ctor_cMessageNameR(Msg_SB* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_SB* msg, void* target, int flags);
 #if 0 /* merge_units */
-extern void cMessage_dtor(Msg_SB* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

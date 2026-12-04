@@ -28,7 +28,7 @@ void * const D_004E16A0[8] = { (void*)0x0, (void*)0x0, (void*)cClearClientIntera
 extern char D_004DCF10[];
 void cMessage_ctor_cMessageNameR(Msg_E730* m, void* type);
 void cNetObj_SendMessage_int_cMessageR_int_int(int to, Msg_E730* m, int a, int b);
-void cMessage_dtor(Msg_E730* m, int flags);
+void* cMessage_dtor(void* m, short flags);
 void ClearInteract_void(void);
 }
 static inline int OwnerOf_E730(Ent_E730* e)

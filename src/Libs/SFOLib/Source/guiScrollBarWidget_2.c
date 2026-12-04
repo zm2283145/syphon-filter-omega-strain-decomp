@@ -234,8 +234,8 @@ extern "C" void GuiBitmapWidget_onRemove();
 extern "C" void GuiBitmapWidget_onSleep();
 extern "C" void GuiBitmapWidget_onWake();
 extern void * const D_004E0FC0[];
-void String_Dtor(void* m, short f);
-void GuiWidget_dtor(void* p, short f);
+void* String_Dtor(void* m, short f);
+void* GuiWidget_dtor(void* p, short f);
 void operator_delete(void* p);
 }
 extern "C" O_001379A0* GuiBitmapWidget_dtor(O_001379A0* self, short del)

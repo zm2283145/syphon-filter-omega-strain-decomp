@@ -394,8 +394,8 @@ extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_onAdd();
 extern "C" void GuiWidget_Load();
 extern void * const D_004E08D0[];
-void cLList_GuiWidgetPtr_dtor(void* p, int f);
-void GuiWidget_dtor(T415F00* p, int f);
+void* cLList_GuiWidgetPtr_dtor(void* p, short f);
+void* GuiWidget_dtor(void* p, short f);
 void operator_delete(void* p);
 }
 extern "C" T415F00* GuiCanvas_dtor(T415F00* self, short flag) {

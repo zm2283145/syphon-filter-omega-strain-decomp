@@ -33,7 +33,7 @@ void GuiOnlineConnect_Advance(O_D390* o);
 void GuiLobbyScreen_PushLobbyScreen(O_D390* o, int a);
 void SFOLobby_ConfigScreenExit(int n);
 void SFOLobbyList_ctor(List_D390* l);
-void SFOLobbyList_dtor(List_D390* l, int flags);
+void* SFOLobbyList_dtor(void* l, short flags);
 void* SFOLobbyList_GetSlot(List_D390* l, int i);
 int SFOLobby_ServerScreenStart(int n, int (*cb)(void), List_D390* l);
 char* cSFOini_GetKeyValue(char* key);
@@ -51,7 +51,7 @@ void SFOLobby_GetPrivacyPolicy(int n);
 Agent_D390* cGameSystem_GetAgentData(char* a, int b);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_D390* s, char* text);
 char* std_basic_string_char_char_traits_char_c_str(Str_D390* s);
-void String_Dtor(Str_D390* s, int flags);
+void* String_Dtor(void* s, short flags);
 }
 static inline bool Start_D390(O_D390* o)
 {
@@ -212,7 +212,7 @@ extern char* std_basic_string_char_char_traits_char_c_str(Str_D980*);
 
 extern void std_basic_string_char_char_traits_char_append_basicstringR(Str_D980*, Str_D980*);
 #if 0 /* merge_units */
-extern void String_Dtor(Str_D980*, int);
+extern void* String_Dtor(void*, short);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((Str_D390 *)(a0), (a1))) /* merge_units */
 
@@ -339,7 +339,7 @@ void std_basic_string_char_char_traits_char_ctor_charP(Str_DAF0*, char*);
 
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str_DAF0*, Str_DAF0*);
 #if 0 /* merge_units */
-void String_Dtor(Str_DAF0*, int);
+void* String_Dtor(void*, short);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((Str_D390 *)(a0), (a1))) /* merge_units */
 

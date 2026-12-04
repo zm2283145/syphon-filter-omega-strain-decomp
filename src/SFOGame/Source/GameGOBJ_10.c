@@ -56,12 +56,12 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 
 extern void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
 #if 0 /* merge_units */
-extern void cMessage_dtor(void* m, int flags);
+extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
 extern void cPlaySoundMsg_ctor_cSndFxR(LdSnd_f3* e, void* preset, Lift_f3* l);
-extern void cFileMan_dtor(LdStr_f3* s, int flag);
+extern void* cFileMan_dtor(void* s, short flag);
 unsigned char cElevatorGOBJ_OpenDoors(Lift_f3* l)
 {
     LdSnd_f3 ev;
@@ -134,7 +134,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(MsgLC* msg, void* target, int fl
 
 
 #if 0 /* merge_units */
-extern void cMessage_dtor(MsgLC* msg, int flags);
+extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 

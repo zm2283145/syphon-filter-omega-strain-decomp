@@ -2720,7 +2720,7 @@ segments:
       - [0x27B770, c, Libs/SFOLib/Source/xlib_8]
       - [0x27B810, c, Libs/SFOLib/Source/xlib_9]
       - [0x27C870, c, Libs/SFOLib/Source/xlib_11]
-      - [0x27E780, asm]
+      - [0x27E780, c, Libs/SFOLib/Source/xlib/func_0037E780]
       - [0x27F670, c, Libs/SFOLib/Source/xlib_6]
       - [0x27FCA0, c, Libs/SFOLib/Source/texman]
       - [0x280170, c, Libs/SFOLib/Source/texman_3]

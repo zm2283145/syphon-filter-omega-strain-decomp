@@ -77,7 +77,7 @@ int String_CompareNoCase(const char* a, const char* b);
 char* strchr(const char* s, int c);
 void Libc_Strcpy(char* d, const char* s);
 int cFileMan_EncodeFilename_charP_cHogFileR_bool(void* h, const char* name, int arg, int opt);
-void* cMemMan_Allocate(int heap, int size, char* file, int line);
+void* cMemMan_Allocate(int heap, unsigned int size, char* file, int line);
 void cScriptVars_initScriptlet(Name_21ADD0* n, char* s);
 void cMatrix_SetAxes(Mat_21ADD0* m, V4_21ADD0* a, V4_21ADD0* b, V4_21ADD0* c);
 void cMatrix_SetTranslation(Mat_21ADD0* m, V4_21ADD0* t);

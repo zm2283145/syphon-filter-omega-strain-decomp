@@ -1,5 +1,209 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Current goal: exhaust safe merges and publish verified batches
+
+The user has requested continued merging and GitHub synchronization until
+no more safe merges can be found. The **4,890-unit verified snapshot** below
+is the publication baseline for that goal. Work stays on the existing `main`
+branch; commit and push only related, verified source/configuration/tool/docs
+changes, preserving unrelated local work.
+
+Run complete section-aware passes, make bounded attempts at declaration/API
+repairs, and repeat after accepted batches. A full pass with no accepted
+candidates is a practical stopping point, not proof that future reverse
+engineering cannot unlock a merge. Record the remaining reasons rather than
+weakening placement checks or changing compiler behavior to force a result.
+Every published batch must reproduce the complete retail image and preserve
+all function/code matches and the established data totals.
+
+Completed original modules belong at the paths recovered in
+`config/tu_ranges.txt` and the private prototype DWARF/map evidence. Keep the
+repository's `.c` compiler-front-end convention for recovered `.cc` files
+unless a separately verified extension change is necessary. For files with
+no original path, choose a conservative subsystem/library location using
+available symbol and ownership evidence, label it as inferred, and do not
+present it as a recovered original path. Moving a source also requires byte
+checks: filename/path-sensitive code generation is a known compiler behavior.
+
+## Previous: section-aware merging and shared API cleanup
+
+The fourth pass retains **17 additional translation-unit reductions**:
+**4,907 -> 4,890 units**, 48 fewer than the original 4,938-unit snapshot.
+These are partial consolidations; the modules are not yet single-source.
+
+| Original source module | Before fourth pass | Current units |
+| --- | ---: | ---: |
+| `SFOGame/Source/AgentData` | 32 | 30 |
+| `SFOGame/Source/GuiAgentCreate` | 18 | 17 |
+| `SFOGame/Source/GuiEquipmentSetup` | 11 | 8 |
+| `SFOGame/Source/GuiZeusShell` | 5 | 3 |
+| `SFOGame/Source/GuiEquipmentModify` | 9 | 7 |
+| `SFOGame/Source/GuiRatings` | 6 | 4 |
+| `SFOGame/Source/GuiRanks` | 4 | 3 |
+| `SFOGame/Source/GuiAgentInfo` | 14 | 10 |
+
+### Section-aware implementation
+
+`tools/merge_units.py --section-aware` now tries nonadjacent data blocks
+without moving or concatenating them. `config/section_layouts.json` maps
+each code owner to exclusive `merge_data/d_<VRAM>` dot subsegments and
+compiler symbol selectors. `tools/section_data.py` requires complete,
+unambiguous ownership and preserves every section's original address,
+order, alignment, data bytes, relocations and padding. Address evidence comes
+from known symbols and the existing retail code-relocation logic factored
+into `check_match.data_addresses`, not a search for byte patterns.
+
+Metrowerks emits multiple distinct ELF sections named `.data`; the helper
+therefore renames by ELF index. Synthetic aliases avoid splat's one-sibling
+per-section-type limitation. The existing sorted `.tail.<VRAM>` link scheme
+still places the data, including all intervening ordinary blocks.
+Comparison targets and compiler-unavailable fallback assemble the aliases
+separately. Focused integration tests cover duplicate-name sections,
+intervening data, relocations, anonymous literal evidence, invalid ownership,
+large alignment, comparison-symbol padding, literal naming and fallback.
+
+Objdiff's report generator normally recombines data sections. Section-aware
+units explicitly set `combineDataSections: false` to retain their reviewed
+block boundaries; other units are unchanged. Comparison-only normalization
+extends each emitted section's terminal symbol over alignment padding and
+uses actual same-section target labels for compiler-local literals. Link
+symbols and retail bytes are not changed by that normalization.
+
+Ordinary adjacent-data merging remains the default. Existing section-aware
+owners can participate in later merges without the flag. Automatic
+`--unmerge` of these owners explicitly refuses to guess per-block ownership.
+See `docs/merge_units.md` and `docs/data_split.md` for the durable formats.
+
+### Shared API cleanup and bounded deferrals
+
+`include/memman_allocate.h` supplies the common C/C++ allocator declaration
+used by the string, guarded allocation and message-clone helpers. Relevant
+explicit consumers now agree on the unsigned byte-count parameter.
+This reconciles the established helper ABI; it is not a claim that the
+original SDK used this exact source declaration. GUI vtable class-name and
+IsClass signatures, plus GuiRanks' opaque PopulateList interface, now agree
+with their definitions without changing emitted bytes.
+
+Do not treat a header-only rebuild as proof: the existing build does not
+track every transitive header dependency. The native verifier explicitly
+forced recompilation of **284 active consumers** of the changed headers in
+the final snapshot. Earlier header-conflict attempts and all later repairs
+are recorded in the round-four logs.
+
+Remaining boundaries were deferred after bounded checks. AgentData's
+`func_00336700` retains references to discarded `.dtors_drop` helpers and
+stays untouched. Other blockers include incompatible iterator/result
+declarations, GUI object views, string-tag overloads, and real code changes
+(for example `0x00364D38` in the AgentInfo scan). Literal pooling/reordering
+that destroys distinct original ranges is still rejected.
+
+### Verification, evidence and publication state
+
+The complete executable is byte-identical to retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+The final native report matches all **14,348 functions and 3,660,472 code
+bytes**, with data still **339,640 / 339,664 bytes** and the same 24-byte
+padding gap. The suite runs **249 tests**, six skipped, with no failures.
+Distinct anonymous function names remain **1,102**; this round did not
+recover additional names.
+
+The final canonical/native file sets and all **5,385 input hashes** agree;
+`configure.py` is also checked separately. No temporary merger sources remain.
+Canonical `build/SCUS_972.64`, its `.ok`, both build reports, and
+`progress/report.json` are refreshed. Windows configuration is regenerated.
+A repeat section-aware dry run leaves GuiZeusShell at three units and the
+verified source/configuration snapshot unchanged.
+
+Receipts, exact input audits, plans, trial logs, header-consumer lists and
+verification helpers are under
+`build/agents/copilot_source_merge_20261204_round4/`.
+The isolated native cache is `/root/copilot-source-merge-dec4` on WSL
+`sfos3`; regenerate Windows configuration separately. Preserve the new
+`src/SFOGame/Source/AgentData_25.c` and the earlier
+`src/SFOGame/Source/GuiAgentInfo_8.c` alongside absorbed-file deletions.
+Suffixes were recycled: use current `splat.yaml`, not old scan filenames.
+
+**No commit or push was made this round.** Local `main` and its published
+baseline remain at `5f7007c03b49172dc2199303395bc8527b6b01d9`, with the
+index empty. The two local passes reduce 4,915 -> 4,890 units. Preserve the
+unrelated existing progress history, `docs/HANDOFF.md`, and research files.
+
+## Previous: published baseline and third verified merge pass
+
+The user requested publication and another merge round. The prior verified
+work was committed and pushed to `origin/main` as
+`5f7007c03b49172dc2199303395bc8527b6b01d9`
+(`Consolidate 23 matching source units and recover 13 function names`).
+GitHub's `main` ref was checked equal to that commit after the push.
+The earlier local VU0 commit `84ca0298` was included by the normal fast-forward
+push. Unrelated progress history, `docs/HANDOFF.md` edits, and research/tool
+files were deliberately left unstaged.
+
+The subsequent third merge pass is **verified but not yet committed or
+pushed**. It reduces the native report **4,915 -> 4,907 units**, or 31 fewer
+units than the original 4,938-unit snapshot.
+
+| Original source module | Before third pass | Current units |
+| --- | ---: | ---: |
+| `SFOGame/Source/GuiAgentCreate` | 20 | 18 |
+| `SFOGame/Source/GuiAgentInfo` | 15 | 14 |
+| `SFOGame/Source/GuiAgentModify` | 9 | 8 |
+| `SFOGame/Source/GuiEquipmentModify` | 11 | 9 |
+| `SFOGame/Source/GuiEquipmentSetup` | 13 | 11 |
+
+These are still partial consolidations. AgentData remains at 32 units.
+The eight new reductions reuse a matching assignment-helper signature:
+pointer return and two compatible element-pointer arguments instead of
+conflicting void/int/local-view declarations. Forward-copy, fill, and
+backward-copy helpers now agree; identical visible element declarations can
+be deduplicated across blocks. GuiEquipmentModify's clear helper also uses
+the erase helper's destructor argument view. Every retained merge passed
+linked retail code/data comparison and the full combined image check.
+
+The complete executable remains byte-identical to retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+The report still matches all **14,348 functions and 3,660,472 code bytes**.
+Data remains **339,640 / 339,664 bytes** with the same 24-byte padding gap.
+This merge-only round leaves distinct anonymous function names at **1,102**.
+The canonical/native input-file sets and all **5,398 input hashes** agree.
+The existing suite ran 238 tests, with six skips and no failures.
+
+Receipts, exact source audit, baseline hashes, trial sources/plans/logs,
+and blocker counts are saved under
+`build/agents/copilot_source_merge_20261204_round3/`.
+Canonical `build/SCUS_972.64`, its `.ok`, and both native report copies are
+refreshed. The private native cache remains `/root/copilot-source-merge-dec4`
+on WSL `sfos3`. Windows build configuration is regenerated separately.
+The new source `src/SFOGame/Source/GuiAgentInfo_8.c` is untracked and must be
+preserved with the other source changes and deleted absorbed units.
+Local `main`/`origin/main` remain at `5f7007c0`, with the index empty.
+
+### How to unlock more merges
+
+Initial diagnostics across the 41 GUI modules scanned in rounds two and three
+recorded 288 blocked boundary decisions: **167 nonadjacent-data ownership,
+90 declaration/compiler errors, and 31 code-byte/size differences**. These
+are diagnostic snapshot counts, not a fresh count after all accepted repairs.
+`round3-boundary-summary.json` gives the per-scan breakdown.
+
+The immediate repeatable win is compatible shared declarations: align return
+types, element-pointer views, destructor flags, and C/C++ linkage, then test
+each boundary. One assignment-helper repair pattern unlocked this pass's
+eight reductions without changing global compiler settings.
+For the larger data-ownership group, a future section-aware merger/linker
+change would need to retain separate per-original-block data sections and
+place every section at its retail range. Do not simply remove the adjacency
+guard, reorder interleaved data, or fold it into one ordinary data section.
+That requires its own focused implementation and exact-image proof.
+
+The remaining eleven split GUI modules, GuiQuickChat through GuiZeusShell,
+were diagnosed in `round3-gui-scan.log`. A bounded QuickChat attempt reconciled
+its location/message declarations but then changed code at `0x002B0F15`;
+all QuickChat source edits were discarded. Factory boundaries still expose
+signed/unsigned allocator and local destructor declaration conflicts.
+No global allocator header change was retained. Prefer a small shared
+declaration fix with explicit byte checks over repeated compiler grids.
+
 ## Publication baseline
 
 The verified 4,915-unit snapshot below is the publication baseline for the next

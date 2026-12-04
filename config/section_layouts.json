@@ -1,0 +1,143 @@
+{
+  "SFOGame/Source/GuiEquipmentSetup": {
+    "merge_data/d_004AB060": [
+      "D_004AB060"
+    ],
+    "merge_data/d_004AB460": [
+      "@39"
+    ]
+  },
+  "SFOGame/Source/GuiEquipmentSetup_2": {
+    "merge_data/d_0048BB00": [
+      "@911",
+      "@913",
+      "@915",
+      "@917"
+    ],
+    "merge_data/d_004AB0E0": [
+      "@147",
+      "@148",
+      "@236",
+      "@237",
+      "@238",
+      "@239",
+      "@240"
+    ]
+  },
+  "SFOGame/Source/GuiEquipmentSetup_4": {
+    "merge_data/d_004AB2E0": [
+      "D_004AB2E0",
+      "D_004AB300"
+    ],
+    "merge_data/d_004AB358": [
+      "D_004AB358"
+    ]
+  },
+  "SFOGame/Source/GuiZeusShell": {
+    "merge_data/d_004ABE98": [
+      "D_004ABE98",
+      "@25"
+    ],
+    "merge_data/d_004DDDE0": [
+      "D_004DDDE0"
+    ]
+  },
+  "SFOGame/Source/GuiZeusShell_2": {
+    "merge_data/d_004ABE88": [
+      "D_004ABE88"
+    ],
+    "merge_data/d_004DDE60": [
+      "D_004DDE60"
+    ]
+  },
+  "SFOGame/Source/GuiEquipmentModify_3": {
+    "merge_data/d_0048C0A8": [
+      "D_0048C0A8"
+    ],
+    "merge_data/d_004AC390": [
+      "@219",
+      "@220",
+      "@221",
+      "@222",
+      "@223",
+      "@224",
+      "@225",
+      "@226",
+      "@227"
+    ]
+  },
+  "SFOGame/Source/GuiEquipmentModify_4": {
+    "merge_data/d_004AC640": [
+      "D_004AC640",
+      "D_004AC660",
+      "D_004AC680"
+    ],
+    "merge_data/d_004AC6D8": [
+      "D_004AC6D8"
+    ]
+  },
+  "SFOGame/Source/AgentData_25": {
+    "merge_data/d_004B9320": [
+      "D_004B9320"
+    ],
+    "merge_data/d_004B9968": [
+      "D_004B9968"
+    ],
+    "merge_data/d_004B9988": [
+      "D_004B9988"
+    ]
+  },
+  "SFOGame/Source/GuiRatings": {
+    "merge_data/d_004BA8F0": [
+      "@27"
+    ],
+    "merge_data/d_004DECC0": [
+      "D_004DECC0"
+    ]
+  },
+  "SFOGame/Source/GuiRatings_2": {
+    "merge_data/d_004BA818": [
+      "D_004BA818",
+      "@112",
+      "@113",
+      "@114",
+      "@149",
+      "@150"
+    ],
+    "merge_data/d_004BA900": [
+      "@7"
+    ]
+  },
+  "SFOGame/Source/GuiRanks": {
+    "merge_data/d_004BA980": [
+      "D_004BA980",
+      "@29"
+    ],
+    "merge_data/d_004DED50": [
+      "D_004DED50"
+    ]
+  },
+  "SFOGame/Source/GuiAgentInfo_5": {
+    "merge_data/d_004BB958": [
+      "@311",
+      "@312"
+    ],
+    "merge_data/d_004BB9D0": [
+      "@472",
+      "@473",
+      "@474"
+    ]
+  },
+  "SFOGame/Source/GuiAgentInfo_6": {
+    "merge_data/d_004BBA30": [
+      "D_004BBA30",
+      "D_004BBA50"
+    ],
+    "merge_data/d_004BBA70": [
+      "D_004BBA70"
+    ],
+    "merge_data/d_004BBBA0": [
+      "@5"
+    ]
+  }
+}

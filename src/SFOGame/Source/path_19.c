@@ -14,9 +14,9 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 extern "C" {
 #if 0 /* merge_units */
-char *cMemMan_Allocate(int, int, char *, int);
+char *cMemMan_Allocate(int, unsigned int, char *, int);
 #endif /* merge_units */
-void* cMemMan_Allocate(int pool, int size, char* file, int line); /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) ((char *)cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
 
 int std_list_deleter_voidPtr_erase_listdeleter_listdeleter(int *, char *, int *, char **);

@@ -63,12 +63,13 @@ def sections(blob):
     return out
 
 
-def grow_last_symbol(blob, secs, index, size):
+def grow_last_symbol(blob, secs, index, size, start=0):
     """Let the block's last data symbol cover the padding to 4 bytes.
 
     objdiff compares data symbol by symbol; the retail item (splat's label)
     runs up to the next 4-byte aligned label, the compiled one ends at its
-    last byte."""
+    last byte. START limits the search to one emitted section within a
+    combined comparison block; SIZE is its padded end offset."""
     symtab = next((s for s in secs if s[3] == 2), None)  # SHT_SYMTAB
     if symtab is None:
         return
@@ -80,7 +81,7 @@ def grow_last_symbol(blob, secs, index, size):
         value, sz = struct.unpack_from("<II", blob, e + 4)
         info, = struct.unpack_from("<B", blob, e + 12)
         shndx, = struct.unpack_from("<H", blob, e + 14)
-        if shndx == index and sz and info & 0xF != 3:  # not STT_SECTION
+        if shndx == index and sz and info & 0xF != 3 and start <= value < size:  # not STT_SECTION
             ends.append((value + sz, e, value))
     if ends:
         end, e, value = max(ends)
@@ -108,17 +109,19 @@ def symbols(blob, secs):
     return out
 
 
-def target_labels(target):
+def target_labels(target, kind=None):
     """{name: block offset} of the retail data labels in the objdiff target.
 
     GCC emits string literals and other anonymous data under local `.LC` labels
     that do not reach the symbol table, so objdiff finds nothing in the base to
     pair with the retail labels and scores the bytes as unmatched. The base gets
     a symbol at each retail label offset that has none (name_block)."""
-    blob = open(target, "rb").read()
+    with open(target, "rb") as source:
+        blob = source.read()
     secs = sections(blob)
     data = {s[0] for s in secs
             if s[4] & SHF_ALLOC and not s[4] & SHF_EXECINSTR and s[5] and s[3] != NOBITS
+            and (kind is None or s[2] == kind)
             and not s[2].startswith(NOT_DATA)}
     if len(data) != 1:
         return {}

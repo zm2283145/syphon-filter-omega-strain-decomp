@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiRatings: 1 file, 0034D1D0
+ * SFOGame/Source/GuiRatings: 2 files, 0034D1D0-0034D270
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -13,8 +13,8 @@
 
 extern "C" {
 extern "C" void GuiPersonnelScreen_ItemGainFocus();
-extern "C" void GuiRatings_GetClassName();
-extern "C" void GuiRatings_IsClass();
+extern "C" const char* GuiRatings_GetClassName(void);
+extern "C" int GuiRatings_IsClass(void* self, const char* name);
 extern "C" void GuiPersonnelScreen_PopulateList();
 extern "C" void GuiPersonnelScreen_ItemAction();
 extern "C" void GuiRatings_onInput();
@@ -65,3 +65,20 @@ void * const D_004DECC0[28] = { (void*)0x0, (void*)0x0, (void*)GuiRatings_dtor, 
 static inline void merge_flush_func_0034D1D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034D1D0 */
+
+/* merge_units: begin func_0034D270 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit: GuiRatings.cc. Functions are named by address
+ * until real names are known.
+ */
+
+
+
+const char* GuiRatings_GetClassName(void) {
+    return "GuiRatings";
+}
+static inline void merge_flush_func_0034D270(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0034D270 */

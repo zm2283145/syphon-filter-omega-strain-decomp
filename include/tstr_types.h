@@ -10,6 +10,7 @@
  * C++ only (#pragma cplusplus on before including).
  */
 #include "alloc_guard.h"
+#include "memman_allocate.h"
 
 template <class T> struct TStrBits {
     T isLong : 1;
@@ -47,7 +48,6 @@ extern "C" {
 extern TStrErr* D_00489738;
 void Libc_Fprintf(int stream, const char* msg);
 void Libc_Abort(void);
-void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void* memcpy(void* d, const void* s, unsigned int n);
 }

@@ -42,7 +42,7 @@ DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiEndGameAwards_Create_void_2, 0
 #include "alloc_guard.h"
 extern "C" {
 extern char D_004E1220[]; extern char D_004E16D0[];
-void* cMemMan_Allocate(int pool, int size, char* file, int line);
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 void GuiWidget_ctor(void* self);
 }
 struct G00462070 { void* vtable; };

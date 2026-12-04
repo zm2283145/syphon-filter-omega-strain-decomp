@@ -11,8 +11,7 @@
  * C++ only (#pragma cplusplus on before including).
  */
 #include "alloc_guard.h"
-
-extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#include "memman_allocate.h"
 extern "C" char D_004DFD80[];
 
 struct ClonedMessageBase {

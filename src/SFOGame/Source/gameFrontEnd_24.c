@@ -45,7 +45,7 @@ static inline void merge_flush_func_002CCE80(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-void* cMemMan_Allocate(int pool, int size, char* file, int line);
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 
 extern char D_004DFD80[];
 extern char D_004DE200[];

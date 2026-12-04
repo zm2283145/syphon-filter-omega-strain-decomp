@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiZeusShell: 1 file, 002B0BB0
+ * SFOGame/Source/GuiZeusShell: 3 files, 002B0BB0-002B0C10
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -13,8 +13,8 @@
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
 extern "C" {
-extern "C" void GuiZeusShell_GetClassName();
-extern "C" void GuiZeusShell_IsClass();
+extern "C" char* GuiZeusShell_GetClassName(void);
+extern "C" int GuiZeusShell_IsClass(void);
 extern "C" void GuiZeusShell_onInput();
 extern "C" void GuiZeusShell_onWake();
 extern "C" void GuiWidget_FindPrevFocus();
@@ -50,3 +50,34 @@ void * const D_004DDDE0[24] = { (void*)0x0, (void*)0x0, (void*)GuiZeusShell_dtor
 static inline void merge_flush_func_002B0BB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002B0BB0 */
+
+/* merge_units: begin func_002B0C10 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+char D_004ABE98[] = "GuiZeusShell";   /* "GuiZeusShell" */
+
+/* Class name getter: "GuiZeusShell". */
+char* GuiZeusShell_GetClassName(void) {
+    return D_004ABE98;
+}
+static inline void merge_flush_func_002B0C10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002B0C10 */
+
+/* merge_units: begin func_002B0C20 */
+#pragma push /* merge_units */
+extern int strcmp(void* obj);
+/* True when strcmp returns 0 for the global object "GuiZeusShell". */
+int GuiZeusShell_IsClass(void)
+{
+    return strcmp("GuiZeusShell") == 0;
+}
+static inline void merge_flush_func_002B0C20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002B0C20 */

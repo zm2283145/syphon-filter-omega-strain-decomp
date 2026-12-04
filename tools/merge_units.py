@@ -6,6 +6,7 @@ usage:
     python tools/merge_units.py --all-complete     # every module with no asm left in its range
     python tools/merge_units.py --all              # every run of adjacent units of one module
     python tools/merge_units.py --dry-run ...      # print the groups, change nothing
+    python tools/merge_units.py --section-aware ... # retain separate nonadjacent data blocks
     python tools/merge_units.py --unmerge UNIT...  # split merged units back into func_<ADDR>.c
 
 Run from the repository root after `python configure.py` (it needs splat's
@@ -26,7 +27,8 @@ retail bytes of all of the group's code and data:
 * one compiler: the group's compiler (a unit built with another Metrowerks or
   EE-GCC build joins if the merged file still matches with one of the two);
 * one data block: the units' data subsegments must be adjacent in
-  config/splat.yaml (they become one `[ROM, .rodata|.data, unit]`);
+  config/splat.yaml (they become one `[ROM, .rodata|.data, unit]`), unless
+  --section-aware can prove separate section ownership and retail placement;
 * the merged file must compile (conflicting declarations of one symbol stop
   the group) and give the same code and data bytes.
 
@@ -53,6 +55,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(1, str(ROOT))
 import integrate_pending as ip  # noqa: E402
+import section_data  # noqa: E402
 try:
     import lit_pool  # noqa: E402  (EE-GCC literal pool, newer trees)
 except ImportError:
@@ -1151,12 +1154,13 @@ def complete_modules(segs):
     return done
 
 
-def data_of(segs):
+def data_of(segs, layouts=None):
     """{unit: [segment index of its data subsegments]}"""
     out = {}
+    owners = {name: unit for unit, layout in (layouts or {}).items() for name in layout}
     for i, (s, t, n, _) in enumerate(segs):
         if t in PIECE_TYPES and n:
-            out.setdefault(n, []).append(i)
+            out.setdefault(owners.get(n, n), []).append(i)
     return out
 
 
@@ -1181,7 +1185,7 @@ def first_error(err):
 
 
 class Checker:
-    def __init__(self, segs, end_off):
+    def __init__(self, segs, end_off, section_aware=False):
         import check_match as cm
         import configure
         self.cm = cm
@@ -1195,6 +1199,10 @@ class Checker:
                 for m in re.finditer(r"^\s*([A-Za-z_.$][\w.$]*)\s*=\s*(0x[0-9A-Fa-f]+)\s*;", f.read_text(), re.M):
                     self.names.setdefault(m.group(1), int(m.group(2), 16))
         self.segs, self.end_off = segs, end_off
+        self.section_aware = section_aware
+        path = ROOT / "config" / "section_layouts.json"
+        self.section_layouts = json.loads(path.read_text()) if path.exists() else {}
+        self.checked_layouts = {}
         prefix = configure.binutils_prefix(None)
         exe = ".exe" if os.name == "nt" else ""
         self.ld = prefix + "ld" + exe
@@ -1261,6 +1269,24 @@ class Checker:
                 return "sections/symbols the build cannot link: " + ",".join(bad + common)
             if datas and not pieces:
                 return "data without a data subsegment"
+            separated = (any(self.segs[i][2] in self.section_layouts for i in text_idx)
+                         or self.section_aware and any(b != a + 1 for a, b in zip(pieces, pieces[1:])))
+            layout = None
+            if separated:
+                specs = [dict(name=self.segs[p][2], start=self.segs[p][0] + BASE,
+                              size=self.nxt(p) - self.segs[p][0], kind=self.segs[p][1])
+                         for p in pieces]
+                try:
+                    with open(obj, "rb") as fh:
+                        references = self.cm.data_addresses(ELFFile(fh), self.rom, self.names)
+                    layout = section_data.infer_pieces(Path(obj).read_bytes(), specs, self.addr_of, references)
+                    selected = section_data.select_sections(Path(obj).read_bytes(), layout)
+                except ValueError as exc:
+                    return "section layout: " + str(exc)
+                renamed = section_data.rename_sections(
+                    Path(obj).read_bytes(),
+                    {i: f".merge_data.{i}" for _, members, _, _ in selected for i in members})
+                Path(obj).write_bytes(renamed)
             tend = self.nxt(text_idx[-1]) + BASE
             lines = ["SECTIONS\n{", f"    _gp = {self.gp:#x};"]
             for n in undef:
@@ -1269,7 +1295,11 @@ class Checker:
                     lines.append(f"    \"{n}\" = {a:#x};")  # quoted: C++ names may hold any character
             lines.append(f"    .text {start:#x} : {{ *(.text*) }}")
             pstart = pend = None
-            if pieces:
+            if layout is not None:
+                for piece, members, _, _ in selected:
+                    lines.append(f"    {section_data.section_name(piece)} {piece['start']:#x} : "
+                                 f"{{ *({' '.join(f'.merge_data.{i}' for i in members)}) }}")
+            elif pieces:
                 pstart = self.segs[pieces[0]][0] + BASE
                 pend = self.nxt(pieces[-1]) + BASE
                 lines.append(f"    .dat {pstart:#x} : {{ *(.data* .rodata* .sdata*) }}")
@@ -1287,6 +1317,8 @@ class Checker:
                 code = t.data() if t is not None else b""
                 d = e.get_section_by_name(".dat")
                 dat = d.data() if d is not None else b""
+                separate_data = [(piece, e.get_section_by_name(section_data.section_name(piece)).data())
+                                 for piece in layout] if layout is not None else []
             end = start + len(code)
             if end > tend:
                 return f"code {len(code):#x} bytes longer than the units ({tend - start:#x})"
@@ -1298,7 +1330,16 @@ class Checker:
             if code != rom:
                 k = next(i for i in range(len(code)) if code[i] != rom[i])
                 return f"code differs at {start + k:08X}"
-            if pieces:
+            if layout is not None:
+                for piece, dat in separate_data:
+                    if (len(dat) + 3) // 4 * 4 != piece["size"]:
+                        return f"data size differs for {piece['name']}"
+                    begin = piece["start"] - BASE
+                    if dat != self.rom[begin:begin + len(dat)] or any(
+                            self.rom[begin + len(dat):begin + piece["size"]]):
+                        return f"data differs at {piece['start']:08X}"
+                self.checked_layouts[(tuple(text_idx), kind)] = layout
+            elif pieces:
                 if (len(dat) + 3) // 4 * 4 != pend - pstart:
                     return f"data {len(dat):#x} bytes vs data subsegments {pend - pstart:#x}"
                 rd = self.rom[pstart - BASE:pstart - BASE + len(dat)]
@@ -1343,7 +1384,8 @@ def plan_run(chk, mod, idx, segs, overrides, dpieces, log):
         if cur is not None and family(kind) == family(cur[0]):
             members = cur[1] + [i]
             ps = pieces_of(members)
-            if not adjacent(ps):
+            if not adjacent(ps) and not chk.section_aware and not any(
+                    segs[j][2] in chk.section_layouts for j in members):
                 log(f"  {name}: data subsegments not adjacent to the group's -> new group")
             else:
                 why = None
@@ -1416,6 +1458,8 @@ def main():
     ap.add_argument("--all-complete", action="store_true")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--section-aware", action="store_true",
+                    help="try nonadjacent data blocks with explicit named-section ownership")
     ap.add_argument("--unmerge", action="store_true", help="split the named merged units into per-function files")
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
     ap.add_argument("-v", "--verbose", action="store_true")
@@ -1426,7 +1470,9 @@ def main():
     overrides = json.loads(op.read_text()) if op.exists() else {}
     if args.unmerge:
         return unmerge(args, y, i0, i1, segs, indent, end_off, overrides, op)
-    dpieces = data_of(segs)
+    lp = ROOT / "config" / "section_layouts.json"
+    layouts = json.loads(lp.read_text()) if lp.exists() else {}
+    dpieces = data_of(segs, layouts)
     allruns = runs(segs)
     if args.all:
         want = {m for m, _ in allruns}
@@ -1439,7 +1485,7 @@ def main():
             sys.exit(f"no units for module(s): {', '.join(sorted(unknown))}")
     todo = [(m, idx) for m, idx in allruns
             if m in want and (len(idx) > 1 or needs_part_name(m, segs[idx[0]][2]))]
-    chk = Checker(segs, end_off)
+    chk = Checker(segs, end_off, args.section_aware)
 
     def work(r):
         m, idx = r
@@ -1468,6 +1514,7 @@ def main():
         bymod.setdefault(m, []).extend(groups)
     rename, drop, new_files, ovr = {}, set(), {}, {}
     old_files = []
+    piece_names, new_layouts = {}, {}
     for m, groups in bymod.items():
         names = name_groups(m, groups, segs)
         for g in groups:
@@ -1475,6 +1522,13 @@ def main():
                 continue
             kind, members, chunks, text, cast = g
             new = names[id(g)]
+            layout = chk.checked_layouts.get((tuple(members), kind))
+            if layout is not None:
+                new_layouts[new] = {}
+                for piece in layout:
+                    alias = f"merge_data/d_{piece['start']:08X}"
+                    piece_names[piece["start"] - BASE] = alias
+                    new_layouts[new][alias] = piece["anchors"]
             if len(members) == 1:
                 # a lone unit renamed to a part file: a merged file keeps its text, a
                 # per-function file becomes a one-block file if that still matches
@@ -1491,6 +1545,8 @@ def main():
                 old_files.append(old)
                 rename[old] = new
                 ovr[new] = kind
+                if old in layouts:
+                    new_layouts[new] = layouts[old]
                 continue
             text = synthesize(chunks, files_dir(m), kind in MW_KINDS, f"{m}: {len(chunks)} files, "
                               f"{segs[members[0]][0] + BASE:08X}-{segs[members[-1]][0] + BASE:08X}", cast)
@@ -1503,7 +1559,9 @@ def main():
     out = []
     for s in segs:
         start, t, n, comments = s
-        if n in rename:
+        if start in piece_names and t in PIECE_TYPES:
+            out.append([start, t, piece_names[start], list(comments)])
+        elif n in rename:
             new = rename[n]
             if t == "c" and out and out[-1][1] == "c" and out[-1][2] == new:
                 out[-1][3] += comments; continue
@@ -1517,6 +1575,8 @@ def main():
             out.append([start, t, n, list(comments)])
     for old in old_files:
         overrides.pop(old, None)
+        layouts.pop(old, None)
+    layouts.update(new_layouts)
     for new, kind in ovr.items():
         if kind in OVR_OF:
             overrides[new] = OVR_OF[kind]
@@ -1533,6 +1593,8 @@ def main():
     y[i0:i1] = ip.dump_segments(out, indent)
     (ROOT / "config" / "splat.yaml").write_text("\n".join(y), newline="\n")
     op.write_text(json.dumps(overrides, indent=2) + "\n", newline="\n")
+    if layouts or lp.exists():
+        lp.write_text(json.dumps(layouts, indent=2) + "\n", newline="\n")
     print(f"merged {len(old_files)} units into {len(new_files)}")
 
 
@@ -1547,6 +1609,8 @@ def unmerge(args, y, i0, i1, segs, indent, end_off, overrides, op):
     out = [list(s) for s in segs]
     writes, unlinks = [], []
     for unit in args.modules:
+        if unit in chk.section_layouts:
+            sys.exit(f"{unit}: section-aware data ownership cannot be unmerged automatically")
         k = next((j for j, s in enumerate(out) if s[1] == "c" and s[2] == unit), None)
         if k is None:
             sys.exit(f"{unit}: not a c unit")

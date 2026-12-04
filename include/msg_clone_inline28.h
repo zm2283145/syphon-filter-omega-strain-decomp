@@ -8,8 +8,7 @@
  * word at +0x24. C++ only (#pragma cplusplus on before including).
  */
 #include "alloc_guard.h"
-
-extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#include "memman_allocate.h"
 
 struct MsgInl28 {
     void* vtable;

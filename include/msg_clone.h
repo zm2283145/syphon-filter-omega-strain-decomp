@@ -8,7 +8,7 @@
  * C++ only (#pragma cplusplus on before including).
  */
 #include "alloc_guard.h"
-extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#include "memman_allocate.h"
 struct MsgCloneObj { void* vt; };
 #define F(ty, off) (*(ty*)((char*)p + (off)))
 #define S(ty, off) (*(ty*)((char*)self + (off)))

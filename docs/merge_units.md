@@ -39,6 +39,8 @@ environment as the build (`CW38_DIR` / `CW50_DIR` / `CW304_DIR`, `build/orig/`,
 
 ```sh
 python tools/merge_units.py --dry-run -v SFOGame/Source/human   # show groups and why they split
+python tools/merge_units.py --section-aware --dry-run -v SFOGame/Source/AgentData
+python tools/merge_units.py --section-aware SFOGame/Source/AgentData
 python tools/merge_units.py SFOGame/Source/human Libs/SFOLib/Source/mem
 python tools/merge_units.py --all-complete    # modules with no asm/hasm/data left in their text range
 python tools/merge_units.py --all             # every module (also folds new per-function units in)
@@ -63,6 +65,31 @@ directories left empty). It does not touch `include/`, `asm/` or
 count. Large original files take a while: each unit that joins a group
 recompiles the whole group so far.
 
+### Section-aware merging
+
+`--section-aware` also tries nonadjacent data blocks without concatenating
+them or moving intervening data. Metrowerks already emits separate ELF data
+sections, often several distinct sections all called `.data`. The checker
+identifies each section by a symbol and proves its retail address from known
+symbols or consistent retail code relocations. It does not search for matching
+byte strings. Every nonempty data section must belong to exactly one original
+range, with unchanged order, alignment, size, bytes, relocations and padding.
+Ambiguous placement, pooled-away blocks, unsupported data and `.bss`/COMMON
+reject the candidate.
+
+Accepted owners are saved in `config/section_layouts.json`. Each entry maps a
+code unit to synthetic `merge_data/d_<VRAM>` dot subsegments and their ELF
+symbol selectors. Those aliases remain at the original addresses in
+`splat.yaml`; they are not additional C units. `configure.py` generates
+per-owner build specifications and separate comparison/link sections. See
+[data_split.md](data_split.md#section-aware-multiple-data-blocks).
+The ordinary adjacent-data path is unchanged. Existing section-aware owners
+can participate in later merges even without passing the flag again.
+
+Always regenerate configuration, rebuild the complete executable, and check
+the data report after applying a merge. A candidate's exact linked bytes are
+necessary but do not alone prove that objdiff describes all data correctly.
+
 `--unmerge` rebuilds a standalone file for each block. Each one starts with
 the declarations it uses from earlier blocks, then the block's text, and is
 checked the same way before anything is written. If any named unit fails,
@@ -70,6 +97,8 @@ nothing changes.
 
 Limitation: when the merged unit's single data subsegment is used by more than
 one block, `--unmerge` cannot split it and stops with "split it by hand".
+Section-aware owners also explicitly refuse automatic `--unmerge`: restoring
+their per-block data ownership requires a reviewed manual split.
 
 On trees with `tools/lit_pool.py`, EE-GCC groups are checked with the same
 `.lit4`/`.lit8` pool redirection as the `gcc` build rule.
@@ -185,7 +214,7 @@ writing:
 - **Different compiler family.** MW and EE-GCC units are never mixed. Two MW
   units built with different kinds (mw38/mw50/mw304/mw) join only if the
   merged file matches with one of the two kinds.
-- **Data pieces not adjacent** in `splat.yaml`. A `data/` unit, another
+- **Data pieces not adjacent**, without `--section-aware`, in `splat.yaml`. A `data/` unit, another
   module's data, or out-of-order data lies between them. This was the most
   common reason. In `SFOGame/Source/AIMsgs` (then `main/aiMsgs`), each function's 12-byte `.data` string is
   followed by a 4-byte zero `data/` filler, and the strings are not in

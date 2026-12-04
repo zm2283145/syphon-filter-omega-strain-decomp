@@ -13,7 +13,7 @@ typedef struct { int key; int val; int x8; } Ent_B060;
 typedef struct N_B060 { struct N_B060* prev; struct N_B060* next; Ent_B060* e; } N_B060;
 typedef struct { int a; int b; } It2_B060;
 extern "C" {
-void* cMemMan_Allocate(int pool, int size, char* file, int line);
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 extern char D_0049B670[];
 extern char D_004EA1B0[];
 void std_list_deleter_voidPtr_begin_void(N_B060** out, void* list);

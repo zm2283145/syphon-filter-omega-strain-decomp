@@ -64,6 +64,55 @@ the unit, at the retail address of the block:
 
 These lines are written by `tools/integrate_pending.py`, never by hand.
 
+## Section-aware multiple data blocks
+
+`tools/merge_units.py --section-aware` can retain several nonadjacent blocks
+for one merged C unit. `config/section_layouts.json` records explicit ownership:
+
+```json
+{
+  "SFOGame/Source/AgentData_25": {
+    "merge_data/d_004B9320": ["D_004B9320"],
+    "merge_data/d_004B9968": ["D_004B9968"],
+    "merge_data/d_004B9988": ["D_004B9988"]
+  }
+}
+```
+
+Each alias has one exclusive `.data`, `.rodata` or `.sdata` dot subsegment
+at its original address. The alias differs from the code-unit name because
+splat associates only one sibling of each section type with a code unit.
+The map uses compiler ELF symbols as selectors, including local literal names
+when retail code relocations prove their addresses. Unknown owners, repeated
+selectors, unowned sections, changed sizes and ambiguous placement are errors.
+
+`configure.py` derives sizes and addresses from `splat.yaml`, writes stable
+specifications under `build/section_layouts/`, and uses `tools/section_data.py`:
+
+* The link object renames each input data section by **ELF index**, not name,
+  to `.tail.<original-block-VRAM>`. This distinguishes duplicate `.data`
+  sections and keeps the existing address-sorted linker layout, including
+  intervening data. Compiler bytes and relocation ownership are unchanged.
+* The objdiff base has one `.data.<VRAM>` / `.rodata.<VRAM>` / `.sdata.<VRAM>`
+  section per block. Its target assembles the code and each alias's separate
+  retail data disassembly with the same names. Assembly fallback uses these
+  same target sections, renamed to the corresponding tail addresses.
+* Comparison-only normalization preserves relocation meaning, extends data
+  symbols over the alignment padding after each emitted section, and pairs
+  compiler-local `@<number>` literals with the actual retail label at the same
+  offset in the same owned target section. It does not rename link symbols,
+  infer placement from byte patterns, or modify retail data.
+* These units set objdiff's `combineDataSections` option to `false`.
+  Report generation otherwise recombines their separate data sections and
+  loses the explicit block boundaries. Other units retain the existing
+  report configuration.
+
+The default one-block path remains unchanged. Section-aware merging still
+requires contiguous code and exact candidate code/data comparison, followed
+by a complete retail-image hash and unchanged objdiff code/data totals.
+Literal pooling or reordering that destroys separate original blocks remains
+a blocker; `.bss`/COMMON and automatic section-aware unmerging are unsupported.
+
 ## Build (configure.py)
 
 The link keeps one fast wildcard for the code and places everything after

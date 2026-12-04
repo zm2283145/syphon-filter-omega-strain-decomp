@@ -2,6 +2,58 @@
 
 ## Latest verified snapshot (2026-12-04)
 
+The **4,890-unit snapshot is the publication baseline** for the continuing
+merge goal: scan all remaining modules, retain only byte-identical batches,
+and synchronize verified work to GitHub. Completed modules use recovered
+original source paths where available; inferred locations remain explicitly
+distinguished. A full pass with no safe candidates is the stopping criterion.
+
+Section-aware merging and shared API cleanup retain **17 more translation-unit
+reductions**, taking the native report **4,907 -> 4,890 units**. AgentData
+decreases 32 -> 30, GuiAgentCreate 18 -> 17, GuiEquipmentSetup 11 -> 8,
+GuiZeusShell 5 -> 3, GuiEquipmentModify 9 -> 7, GuiRatings 6 -> 4,
+GuiRanks 4 -> 3, and GuiAgentInfo 14 -> 10. These remain partial
+consolidations, not completed single-file modules.
+
+Nonadjacent data blocks now keep explicit section ownership and their
+original retail addresses. Shared allocator declarations and compatible GUI
+API signatures remove additional declaration conflicts. The complete image
+still matches retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`;
+all **14,348 functions and 3,660,472 code bytes** remain matched. Data stays
+**339,640 / 339,664 bytes**, including the unchanged 24-byte padding gap.
+The existing suite runs 249 tests with six skips and no failures.
+
+This publication adds 25 reductions beyond `5f7007c0` (4,915 units), covering
+the preceding two verified local passes. Anonymous names remain at 1,102.
+See the [December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md),
+[section-aware usage](docs/merge_units.md#section-aware-merging), and evidence
+under `build/agents/copilot_source_merge_20261204_round4/`.
+
+## Previous verified snapshot (2026-12-04, third resumption)
+
+The previous two-pass work was pushed to `origin/main` as `5f7007c0`:
+23 fewer translation units and 13 recovered names. Unrelated local progress
+history, handoff edits, and research files were excluded from publication.
+
+The next merge-only pass adds **eight further verified reductions**:
+GuiAgentCreate 20 -> 18, GuiAgentInfo 15 -> 14, GuiAgentModify 9 -> 8,
+GuiEquipmentModify 11 -> 9, and GuiEquipmentSetup 13 -> 11.
+The refreshed native report contains **4,907 units**, down from 4,915.
+All **14,348 functions and 3,660,472 code bytes** remain matched; data remains
+339,640 / 339,664 bytes with the same 24-byte padding gap.
+The complete executable still reproduces retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+Anonymous function names remain at 1,102. The exact source audit covers 5,398
+files; 238 existing tests run with six skips and no failures.
+
+These newest eight reductions are local, uncommitted changes on `main`.
+The [December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md) records
+the accepted assignment/copy-helper repairs, the remaining data-section
+blockers, and evidence in `build/agents/copilot_source_merge_20261204_round3/`.
+
+## Previous verified snapshot (2026-12-04, second resumption)
+
 The second consolidation/naming pass preserves the complete retail SHA-256
 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
 The native report now contains **4,915 units**, down eight from 4,923.

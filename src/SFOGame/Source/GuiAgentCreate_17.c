@@ -1,5 +1,5 @@
 /*
- * main/GuiSaveAgentWidget: 6 files, 00291600-00291BF0
+ * SFOGame/Source/GuiAgentCreate: 19 files, 00291600-00292620
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -12,8 +12,9 @@
 #include "range_copy_assign.h"
 
 /* Copy a range of 60-byte elements by assignment. */
-DEFINE_COPY_ELEMENT(Elem60, 60)
+struct Elem60 { int words[15]; };
 DEFINE_RANGE_COPY_ASSIGN(func_00291600, Elem60, cSplinedMotion_Scalar0To1_opAssign)
+static inline void merge_flush_func_00291600(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00291600 */
 
@@ -43,6 +44,7 @@ Obj291* func_00291670(Obj291* dst, Obj291* src) {
     dst->flag = src->flag;
     return dst;
 }
+static inline void merge_flush_func_00291670(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00291670 */
 
@@ -55,6 +57,7 @@ void func_00291700(F291700_t* o, F291700_Src* s, float t) {
     if (t < 0.0f) t = s->def;
     o->t = t;
 }
+static inline void merge_flush_func_00291700(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00291700 */
 
@@ -83,6 +86,7 @@ Float6* func_00291730(Float6* dst, Float6* src) {
     dst->v[5] = src->v[5];
     return dst;
 }
+static inline void merge_flush_func_00291720(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00291720 */
 
@@ -92,6 +96,7 @@ Float6* func_00291730(Float6* dst, Float6* src) {
 #include "vector_insert_fill_obj.h"
 
 DEFINE_VECTOR_INSERT_FILL_OBJ(Vector_Insert_291770, 0x3C, 0x199999, 0xCCCCC, D_004A9B20, D_0049ECF8, 0x5C, opNew_uint_voidP, cSkaSliderValue_ctor_cSkaSliderValueR, std_copy_backward_cSkaSliderValue_copy_backward, std_fill_n_cSkaSliderValue_int_fill_n, std_swap_vectordeleterR_vectordeleterR_9, std_vector_deleter_cSkaSliderValue_dtor)
+static inline void merge_flush_func_00291770(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00291770 */
 
@@ -112,5 +117,208 @@ void func_00291BF0(PtrVec* a, PtrVec* b) {
         b->count = t;
     }
 }
+static inline void merge_flush_func_00291BF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00291BF0 */
+
+/* merge_units: begin GuiSaveAgentWidget_291C30 */
+#pragma push /* merge_units */
+struct Elem60;
+extern struct Elem60* cSplinedMotion_Scalar0To1_opAssign(struct Elem60* p, const struct Elem60* x);
+void func_00291C30(char* p, int n, int x)
+{
+    for (; n != 0; n--) {
+        cSplinedMotion_Scalar0To1_opAssign((struct Elem60*)p, (const struct Elem60*)x);
+        p += 0x3C;
+    }
+}
+static inline void merge_flush_GuiSaveAgentWidget_291C30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiSaveAgentWidget_291C30 */
+
+/* merge_units: begin func_00291C90 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "range_copy_backward_assign.h"
+
+/* Copy a range of 60-byte elements backward by assignment. */
+
+DEFINE_RANGE_COPY_BACKWARD_ASSIGN(func_00291C90, Elem60, cSplinedMotion_Scalar0To1_opAssign)
+static inline void merge_flush_func_00291C90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00291C90 */
+
+/* merge_units: begin func_00291D00 */
+#pragma push /* merge_units */
+extern AnimChannel* cSplinedMotion_float_ctor_cSplinedMotionR(AnimChannel* self, AnimChannel* src);
+extern char D_004DA840[];   /* AnimChannel vtable */
+
+/* AnimChannel copy constructor (inline copy emitted in this unit). */
+AnimChannel* AnimChannel_CopyCtor_291D00(AnimChannel* self, AnimChannel* src) {
+    cSplinedMotion_float_ctor_cSplinedMotionR(self, src);
+    self->base.vtable = D_004DA840;
+    self->wrap = src->wrap;
+    return self;
+}
+static inline void merge_flush_func_00291D00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00291D00 */
+
+/* merge_units: begin func_00291D50 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+extern int D_004DA380;
+
+int func_00291D50(int arg0, int arg1) {
+    int temp_a2;
+    int var_v1;
+
+    temp_a2 = arg0 + 0x18;
+    var_v1 = temp_a2;
+    F_(arg0, 0x0, int) = (int)(&D_004DA380);
+    F_(arg0, 0x4, float) = F_(arg1, 0x4, float);
+    F_(arg0, 0x8, float) = F_(arg1, 0x8, float);
+    F_(arg0, 0xC, float) = F_(arg1, 0xC, float);
+    F_(arg0, 0x10, float) = F_(arg1, 0x10, float);
+    F_(arg0, 0x14, float) = F_(arg1, 0x14, float);
+    do {
+        var_v1 += 8;
+    } while (var_v1 != (temp_a2 + 0x10));
+    F_(temp_a2, 0x0, float) = F_(arg1, 0x18, float);
+    F_(temp_a2, 0x4, float) = F_(arg1, 0x1C, float);
+    F_(temp_a2, 0x8, float) = F_(arg1, 0x20, float);
+    F_(temp_a2, 0xC, float) = F_(arg1, 0x24, float);
+    F_(temp_a2, 0x10, float) = F_(arg1, 0x28, float);
+    F_(temp_a2, 0x14, float) = F_(arg1, 0x2C, float);
+    F_(arg0, 0x30, int) = (int ) (arg0 + 0x18);
+    F_(arg0, 0x34, int) = 0;
+    return arg0;
+}
+static inline void merge_flush_func_00291D50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00291D50 */
+
+/* merge_units: begin func_00291DF0 */
+#pragma push /* merge_units */
+#include "pod8_vector_erase.h"
+
+/* Erase a range from a vector of 8-byte elements. */
+DEFINE_POD8_VECTOR_ERASE(func_00291DF0)
+static inline void merge_flush_func_00291DF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00291DF0 */
+
+/* merge_units: begin func_00291F50 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_insert_fill8.h"
+
+DEFINE_VECTOR_INSERT_FILL8(Vector_Insert_291F50, D_004A9B20, D_0049ECE8, 0x5C, std_swap_vectordeleterR_vectordeleterR_10, std_vector_deleter_cSkaSwitchValue_dtor)
+static inline void merge_flush_func_00291F50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00291F50 */
+
+/* merge_units: begin func_00292390 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+void func_00292390(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+static inline void merge_flush_func_00292390(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00292390 */
+
+/* merge_units: begin func_002923D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_release_dtor.h"
+
+/* Destroy a vector through its allocator, optionally delete. */
+DEFINE_VECTOR_RELEASE_DTOR(func_002923D0, std_vector_deleter_cSkaSliderValue_clear, opDelete_cSkaSliderValueP_int_bool_charP_etc, D_0049ECD8)
+static inline void merge_flush_func_002923D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002923D0 */
+
+/* merge_units: begin func_00292450 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_destroy_release.h"
+
+/* Destroy and free an allocation under the allocator guard. */
+DEFINE_GUARDED_DESTROY_RELEASE(func_00292450, cSplinedMotion_Scalar0To1_dtor)
+static inline void merge_flush_func_00292450(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00292450 */
+
+/* merge_units: begin func_00292530 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_destroy_dtor.h"
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+DEFINE_VECTOR_DESTROY_DTOR(func_00292530, std_vector_deleter_cSkaSwitchValue_clear)
+static inline void merge_flush_func_00292530(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00292530 */
+
+/* merge_units: begin func_00292620 */
+#pragma push /* merge_units */
+/* Vector clear (count = 0). */
+void func_00292620(PtrVec* v) {
+    v->count = 0;
+}
+static inline void merge_flush_func_00292620(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00292620 */
+
+/* merge_units: begin func_00292630 */
+#pragma push /* merge_units */
+typedef struct { char b[0x3C]; } G1E;
+typedef struct { int cap; int count; G1E* data; } G1Arr;
+extern void cSkaSliderValue_dtor(G1E* e, int a);
+void func_00292630(G1Arr* a)
+{
+    G1E* b = a->data;
+    G1E* e = b + a->count;
+    while (b < e) {
+        e--;
+        cSkaSliderValue_dtor(e, -1);
+    }
+    a->count = 0;
+}
+static inline void merge_flush_func_00292630(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00292630 */
+
+/* merge_units: begin func_002926B0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_new.h"
+
+/* Factory: allocate and construct. */
+extern "C" { char D_004A9B70[] = "guiWidget.hh"; }
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiAgentCreate_Create, 0x100, D_004A9B70, GuiAgentCreate_ctor)
+static inline void merge_flush_func_002926B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002926B0 */

@@ -11,6 +11,7 @@
  * C++ only (#pragma cplusplus on before including).
  */
 #include "alloc_guard.h"
+#include "memman_allocate.h"
 
 struct NetMsgHeader {
     void* vtable;
@@ -19,7 +20,6 @@ struct NetMsgHeader {
 };
 
 extern "C" {
-void* cMemMan_Allocate(int pool, int size, char* file, int line);
 extern char D_004DFD80[];
 extern char D_004DCF10[];
 }

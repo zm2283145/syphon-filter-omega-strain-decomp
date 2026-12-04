@@ -381,37 +381,12 @@ def pooled_literals(obj, rom, names):
     return out
 
 
-def data_pieces(e, rom, names):
-    """Place and compare the data a compiled object defines.
-
-    The data sections form one block in object order (the original link kept
-    each object's literals and tables together, see tools/data_obj.py). Its
-    address comes from the %hi/%lo pairs in the code that load it. Returns
-    [] or [{"section", "start", "size", "result"}]; "section" is the block's
-    subsegment type (.rodata if the unit has .rodata or .vtables, else .data)."""
+def data_addresses(e, rom, names):
+    """Data-section base constraints from code's retail %hi/%lo pairs."""
     symtab = e.get_section_by_name(".symtab")
     secs = list(e.iter_sections())
-    out = []
-    for sec in secs:
-        # Unused runtime helpers and label anchors in this section are discarded by the linker.
-        if sec.name == ".dtors_drop":
-            continue
-        if sec["sh_type"] == "SHT_NOBITS" and sec["sh_flags"] & SHF_ALLOC and sec["sh_size"]:
-            out.append({"section": sec.name, "start": None, "size": sec["sh_size"],
-                        "result": "uninitialised data cannot be linked from C; declare it extern"})
-        elif (sec["sh_flags"] & SHF_ALLOC and not sec["sh_flags"] & SHF_EXECINSTR and sec["sh_size"]
-              and sec["sh_type"] != "SHT_NOBITS" and sec.name not in DATA_KINDS
-              and sec.name not in lit_pool.LIT and not sec.name.startswith(NOT_DATA)):
-            out.append({"section": sec.name, "start": None, "size": sec["sh_size"],
-                        "result": "section kind cannot be linked from C yet"})
     members = [i for i, sec in enumerate(secs) if sec.name in DATA_KINDS and sec["sh_size"]]
-    if not members:
-        return out
-    # CodeWarrior emits native virtual tables as initialized read-only data.
-    kind = (".rodata" if any(secs[i].name in (".rodata", ".vtables") for i in members)
-            else next(k for k in (".data", ".sdata") if any(secs[i].name == k for i in members)))
     text_base = text_bases(e, names)
-    # %hi/%lo pairs in code that point into a data section give its address
     seen = {}
     for rs in e.iter_sections():
         if not isinstance(rs, RelocationSection) or rs["sh_info"] not in text_base:
@@ -432,6 +407,33 @@ def data_pieces(e, rom, names):
             off = sym["st_value"] + ((hw & 0xFFFF) << 16) + _sext16(lw)
             rh, = struct.unpack_from("<I", rom, tb + ho - BASE); rl, = struct.unpack_from("<I", rom, tb + lo - BASE)
             seen.setdefault(sym["st_shndx"], set()).add(((rh & 0xFFFF) << 16) + _sext16(rl) - off)
+    return seen
+
+
+def data_pieces(e, rom, names):
+    """Place and compare one object-ordered block of compiler-emitted data."""
+    symtab = e.get_section_by_name(".symtab")
+    secs = list(e.iter_sections())
+    out = []
+    for sec in secs:
+        # Unused runtime helpers and label anchors in this section are discarded by the linker.
+        if sec.name == ".dtors_drop":
+            continue
+        if sec["sh_type"] == "SHT_NOBITS" and sec["sh_flags"] & SHF_ALLOC and sec["sh_size"]:
+            out.append({"section": sec.name, "start": None, "size": sec["sh_size"],
+                        "result": "uninitialised data cannot be linked from C; declare it extern"})
+        elif (sec["sh_flags"] & SHF_ALLOC and not sec["sh_flags"] & SHF_EXECINSTR and sec["sh_size"]
+              and sec["sh_type"] != "SHT_NOBITS" and sec.name not in DATA_KINDS
+              and sec.name not in lit_pool.LIT and not sec.name.startswith(NOT_DATA)):
+            out.append({"section": sec.name, "start": None, "size": sec["sh_size"],
+                        "result": "section kind cannot be linked from C yet"})
+    members = [i for i, sec in enumerate(secs) if sec.name in DATA_KINDS and sec["sh_size"]]
+    if not members:
+        return out
+    kind = (".rodata" if any(secs[i].name in (".rodata", ".vtables") for i in members)
+            else next(k for k in (".data", ".sdata") if any(secs[i].name == k for i in members)))
+    text_base = text_bases(e, names)
+    seen = data_addresses(e, rom, names)
     entry = {"section": kind, "start": None, "size": None}
     out.append(entry)
     if not seen:

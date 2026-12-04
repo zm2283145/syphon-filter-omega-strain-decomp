@@ -25,6 +25,7 @@ import yaml
 
 from tools.gcc_profiles import GCC296_LABELS8_FLAGS, GCC296_MD5_FLAGS, GCC296_SHA_FLAGS, GCC296_V0_FIXED
 from tools.overlay_progress import categories as overlay_categories, load_manifest as load_overlays
+from tools import section_data
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "config"
@@ -100,12 +101,14 @@ def data_only(name):
     return bool(name) and name.startswith("data/")
 
 
-def data_pieces(subs):
+def data_pieces(subs, section_owners=()):
     """{C unit: [(rom start, type)]} for every unit that links its own data."""
     units = {name for _, typ, name in subs if typ == "c"}
     pieces = {}
     for start, typ, name in subs:
         if typ in DATA_PIECE_TYPES:
+            if name in section_owners:
+                continue
             if name not in units and not data_only(name):
                 sys.exit(f"config/splat.yaml: {typ} subsegment at {start:#x} names {name!r}, which is not a C unit")
             if data_only(name) and (name in units or not (ROOT / "src" / (name + ".c")).is_file()):
@@ -410,6 +413,18 @@ def main():
 
     cfg = yaml.safe_load(SPLAT_YAML.read_text())
     subs = subsegments(cfg)
+    seg_vram = cfg["segments"][0]["vram"] - cfg["segments"][0]["start"]
+    try:
+        section_layouts = section_data.load_layouts(CONFIG / "section_layouts.json", subs, seg_vram)
+    except ValueError as exc:
+        sys.exit(str(exc))
+    section_owners = {p["name"] for pieces in section_layouts.values() for p in pieces}
+    section_specs = {}
+    for name, pieces in section_layouts.items():
+        spec = Path("build") / "section_layouts" / (name + ".json")
+        spec.parent.mkdir(parents=True, exist_ok=True)
+        section_data.write_changed(spec, (json.dumps(pieces, indent=2) + "\n").encode())
+        section_specs[name] = spec
     overrides = compiler_overrides(CONFIG / "compiler_overrides.json", subs)
     after = same_invocation(CONFIG / "same_invocation.json", subs, overrides)
     # The default compiler is required. A per-unit compiler that is not
@@ -449,8 +464,7 @@ def main():
     objdiff = args.objdiff or str(ROOT / ".tools" / ("objdiff-cli" + EXE))
 
     asm_objs, c_units, link_objs, units = [], [], [], []
-    carved = data_pieces(subs)
-    seg_vram = cfg["segments"][0]["vram"] - cfg["segments"][0]["start"]
+    carved = data_pieces(subs, section_owners)
     fallback = {n for n, v in overrides.items() if compilers.get(v) is None}
     # The tail - everything from the first data subsegment on: data, the code
     # islands among it, the static initialisers, and the data blocks of C
@@ -461,7 +475,7 @@ def main():
                      default=None)
     in_tail = lambda st: first_data is not None and st >= first_data
     block = {n: p[0][0] + seg_vram for n, p in carved.items()}
-    data_objs, relinks = [], []
+    data_objs, relinks, section_objs, section_fallbacks = [], [], [], []
     ranges = load_ranges(CONFIG / "tu_ranges.txt")
     handwritten = set()
     if (CONFIG / "handwritten.txt").exists():
@@ -548,7 +562,10 @@ def main():
                 obj = Path("build") / "fallback" / (name + ".o")
                 asm_objs.append((target_s, obj, align))
                 link = obj
-                if text_tail is not None or name in block:
+                if name in section_layouts:
+                    link = obj.with_suffix(".link.o")
+                    section_fallbacks.append((obj, link, section_specs[name], text_tail))
+                elif text_tail is not None or name in block:
                     link = obj.with_suffix(".link.o")
                     relinks.append((obj, link, text_tail, block.get(name)))
                 link_objs.append(link)
@@ -556,7 +573,11 @@ def main():
                               "metadata": {"progress_categories": cats, "auto_generated": True}})
                 continue
             out = link = obj
-            if name in carved:
+            if name in section_layouts:
+                out = Path("build") / "src" / (name + ".raw.o")
+                link = Path("build") / "src" / (name + ".link.o")
+                section_objs.append((out, obj, link, section_specs[name], text_tail, target))
+            elif name in carved:
                 # compiled to .raw.o; tools/data_obj.py makes the objdiff base
                 # (obj) and the link object
                 out = Path("build") / "src" / (name + ".raw.o")
@@ -572,6 +593,11 @@ def main():
                           "base_path": str(obj).replace("\\", "/"),
                           "metadata": {"progress_categories": cats, "complete": True,
                                        "source_path": str(src).replace("\\", "/")}})
+
+    # Report generation otherwise recombines data sections, losing explicit block boundaries.
+    for unit in units:
+        if unit["name"] in section_layouts:
+            unit["options"] = {"combineDataSections": False}
 
     py = cmd_path(sys.executable)
     lines = [
@@ -619,6 +645,17 @@ def main():
         "  command = $python tools/tail_obj.py $objcopy $in $out $text $data",
         "  description = TAIL $in",
         "  restat = 1",
+        "rule as_sections",
+        "  command = $python tools/section_data.py target $as $objcopy $align $out $in $layout $asflags",
+        "  description = AS SECTIONS $in",
+        "rule sectionobj",
+        "  command = $python tools/section_data.py object $ld $objcopy $in $out $layout $text $target",
+        "  description = DATA SECTIONS $in",
+        "  restat = 1",
+        "rule sectionfallback",
+        "  command = $python tools/section_data.py fallback $in $out $layout $text",
+        "  description = TAIL SECTIONS $in",
+        "  restat = 1",
         "rule ld",
         "  command = $ld -EL -T build/undefined_syms_auto.txt -T build/undefined_funcs_auto.txt "
         "-T config/extra.ld -T build/link.ld -Map build/SCUS_972.64.map "
@@ -639,9 +676,18 @@ def main():
         "  pool = console",
         "",
     ]
+    section_deps = " tools/section_data.py tools/data_obj.py tools/tail_obj.py"
     for src, obj, align in asm_objs:
-        lines.append(f"build {ninja_path(obj)}: as {ninja_path(src)} | tools/assemble.py config/asm_literal_offsets.json")
+        name = src.with_suffix("").as_posix().removeprefix("asm/") if src.parts[0] == "asm" else None
+        rule = "as_sections" if name in section_specs else "as"
+        deps = section_deps + " " + ninja_path(section_specs[name]) if name in section_specs else ""
+        if name in section_specs:
+            deps += " " + " ".join(ninja_path(Path("asm") / "data" / (p["name"] + p["kind"] + ".s"))
+                                  for p in section_layouts[name])
+        lines.append(f"build {ninja_path(obj)}: {rule} {ninja_path(src)} | tools/assemble.py config/asm_literal_offsets.json{deps}")
         lines.append(f"  align = {align}")
+        if name in section_specs:
+            lines.append(f"  layout = {ninja_path(section_specs[name])}")
     for src, obj, target_s, target, rule, align, vram in c_units:
         # Metrowerks aligns .text to 16; a unit starting on an 8-byte boundary
         # gets the alignment its retail address implies, like the GCC units.
@@ -672,8 +718,16 @@ def main():
             flags = GCC_VERSION_FLAGS.get(overrides[name], GCCFLAGS)
             lines.append(f"  gccflags = {flags} -Iinclude -Isrc")
         name = src.relative_to("src").with_suffix("").as_posix()
-        lines.append(f"build {ninja_path(target)}: {'as_target' if name in carved else 'as'} {ninja_path(target_s)} | tools/assemble.py config/asm_literal_offsets.json")
+        rule = "as_sections" if name in section_specs else "as_target" if name in carved else "as"
+        deps = ""
+        if name in section_specs:
+            deps = section_deps + " " + ninja_path(section_specs[name]) + " " + " ".join(
+                ninja_path(Path("asm") / "data" / (p["name"] + p["kind"] + ".s"))
+                for p in section_layouts[name])
+        lines.append(f"build {ninja_path(target)}: {rule} {ninja_path(target_s)} | tools/assemble.py config/asm_literal_offsets.json{deps}")
         lines.append("  align = 16")
+        if name in section_specs:
+            lines.append(f"  layout = {ninja_path(section_specs[name])}")
     hexa = lambda v: "-" if v is None else f"{v:#x}"
     for raw, base, link, vram, text, target in data_objs:
         lines.append(f"build {ninja_path(base)} {ninja_path(link)}: dataobj {ninja_path(raw)} | {ninja_path(target)}")
@@ -684,6 +738,15 @@ def main():
         lines.append(f"build {ninja_path(link)}: tailobj {ninja_path(obj)}")
         lines.append(f"  text = {hexa(text)}")
         lines.append(f"  data = {hexa(data)}")
+    for raw, base, link, layout, text, target in section_objs:
+        lines.append(f"build {ninja_path(base)} {ninja_path(link)}: sectionobj {ninja_path(raw)} | {ninja_path(target)} {ninja_path(layout)}{section_deps}")
+        lines.append(f"  layout = {ninja_path(layout)}")
+        lines.append(f"  text = {hexa(text)}")
+        lines.append(f"  target = {ninja_path(target)}")
+    for obj, link, layout, text in section_fallbacks:
+        lines.append(f"build {ninja_path(link)}: sectionfallback {ninja_path(obj)} | {ninja_path(layout)}{section_deps}")
+        lines.append(f"  layout = {ninja_path(layout)}")
+        lines.append(f"  text = {hexa(text)}")
     targets = " ".join(ninja_path(u[3]) for u in c_units)
     lines += [
         f"build build/SCUS_972.64.elf: ld | {' '.join(ninja_path(o) for o in link_objs)} build/link.ld build/link.rsp config/extra.ld",
@@ -711,6 +774,10 @@ def main():
             f = ROOT / "asm" / "data" / (name + "." + typ[1:] + ".s")
             if f.exists():
                 provides += block_labels(f)
+    for pieces in section_layouts.values():
+        for piece in pieces:
+            f = ROOT / "asm" / "data" / (piece["name"] + piece["kind"] + ".s")
+            provides += block_labels(f)
     (ROOT / "build" / "link.ld").write_text(link_script(gp, seg["vram"], provides))
 
     objdiff_cfg = {

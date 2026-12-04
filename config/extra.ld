@@ -135,3 +135,8 @@ __vt__Q27nMSGLIB32cCharActionMsg_DestinationParams = 0x004E0100;
 /* Native C++ name referenced by XLib::DrawLensFlares (func_003781B0.c): the out-of-line tIRGBA(int,int,int,int)
    constructor, the retail routine named tIRGBA_ctor in symbol_addrs.txt. */
 __ct__6tIRGBAFiiii = 0x00379760;
+/* Linker-script addresses referenced by cMemMan::Init() (Libs/SFOLib/Source/mem/func_0036B630.c): the end of the
+   program image (_end), _end + 0x2000 and the _stack address. They lie outside every section of the image. */
+D_0059A980 = 0x0059A980;
+D_0059C980 = 0x0059C980;
+D_01FF0000 = 0x01FF0000;

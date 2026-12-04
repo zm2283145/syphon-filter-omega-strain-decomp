@@ -2680,7 +2680,7 @@ segments:
       - [0x26B070, c, Libs/SFOLib/Source/mem]
       - [0x26B250, c, Libs/SFOLib/Source/mem_2]
       - [0x26B3B0, c, Libs/SFOLib/Source/mem/func_0036B3B0]
-      - [0x26B630, asm]
+      - [0x26B630, c, Libs/SFOLib/Source/mem/func_0036B630]
       - [0x26BC10, c, Libs/SFOLib/Source/mem_3]
       - [0x26C030, c, Libs/SFOLib/Source/mem_4]
       - [0x26C4F0, c, Libs/SFOLib/Source/mem_5]

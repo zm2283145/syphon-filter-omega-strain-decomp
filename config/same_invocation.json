@@ -1,6 +1,6 @@
 {
   "SFOGame/Source/GuiOmegaStrain_5": ["SFOGame/Source/GameGOBJ_46"],
   "SFOGame/Source/GameGOBJ_46": ["SFOGame/Source/human_42"],
-  "SFOGame/Source/machine_4": ["SFOGame/Source/Node_4"],
-  "SFOGame/Source/machine/func_00167C40": ["SFOGame/Source/Node_4"]
+  "SFOGame/Source/machine_3": ["SFOGame/Source/Node_4"],
+  "SFOGame/Source/machine_4": ["SFOGame/Source/Node_4"]
 }

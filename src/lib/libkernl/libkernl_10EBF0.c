@@ -2,7 +2,7 @@ extern int SoftFloat_UnpackAndCompare(double, double);
 extern double SoftFloat_DoubleSub(double, double);
 extern double SoftFloat_DoubleMultiply(double, double);
 extern double SoftFloat_DoubleDivide(double, double);
-extern unsigned long func_0011B970(double);
+extern unsigned long __fixunsdfdi(double);
 extern int ftoi(unsigned long);
 extern int kprintf(const char *, ...);
 extern void (*D_004861A4)(int);
@@ -25,7 +25,7 @@ void printfloat(double x)
             e++;
         }
     }
-    n = ftoi(func_0011B970(SoftFloat_DoubleMultiply(x, 1000000.0)));
+    n = ftoi(__fixunsdfdi(SoftFloat_DoubleMultiply(x, 1000000.0)));
     kprintf("0.%d", n);
     if (e >= 0)
         kprintf("e+%d", e);

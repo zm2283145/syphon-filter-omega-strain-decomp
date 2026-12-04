@@ -9,9 +9,9 @@ __asm__(".set nomove\n"
         "dpsub = SoftFloat_DoubleSub\n");
 typedef union { double value; struct { unsigned int lsw; unsigned int msw; } parts; } ieee_double_shape_type;
 #define GET_HIGH_WORD(i,d) do { ieee_double_shape_type gh_u; gh_u.value = (d); (i) = gh_u.parts.msw; } while (0)
-extern double func_0011EDD0(double x, double y);
-extern double func_0011FBF8(double x, double y, int iy);
-extern int func_0011CA20(double x, double *y);
+extern double __kernel_cos(double x, double y);
+extern double __kernel_sin(double x, double y, int iy);
+extern int __ieee754_rem_pio2(double x, double *y);
 
 double Libc_Cos(double x)
 {
@@ -20,16 +20,16 @@ double Libc_Cos(double x)
 
 	GET_HIGH_WORD(ix,x);
 	ix &= 0x7fffffff;
-	if(ix <= 0x3fe921fb) return func_0011EDD0(x,z);
+	if(ix <= 0x3fe921fb) return __kernel_cos(x,z);
 	else if (ix>=0x7ff00000) return x-x;
 	else {
-	    n = func_0011CA20(x,y);
+	    n = __ieee754_rem_pio2(x,y);
 	    switch(n&3) {
-		case 0: return  func_0011EDD0(y[0],y[1]);
-		case 1: return -func_0011FBF8(y[0],y[1],1);
-		case 2: return -func_0011EDD0(y[0],y[1]);
+		case 0: return  __kernel_cos(y[0],y[1]);
+		case 1: return -__kernel_sin(y[0],y[1],1);
+		case 2: return -__kernel_cos(y[0],y[1]);
 		default:
-		        return  func_0011FBF8(y[0],y[1],1);
+		        return  __kernel_sin(y[0],y[1],1);
 	    }
 	}
 }
@@ -180,16 +180,16 @@ double Libc_Sin(double x)
 
 	GET_HIGH_WORD(ix,x);
 	ix &= 0x7fffffff;
-	if(ix <= 0x3fe921fb) return func_0011FBF8(x,z,0);
+	if(ix <= 0x3fe921fb) return __kernel_sin(x,z,0);
 	else if (ix>=0x7ff00000) return x-x;
 	else {
-	    n = func_0011CA20(x,y);
+	    n = __ieee754_rem_pio2(x,y);
 	    switch(n&3) {
-		case 0: return  func_0011FBF8(y[0],y[1],1);
-		case 1: return  func_0011EDD0(y[0],y[1]);
-		case 2: return -func_0011FBF8(y[0],y[1],1);
+		case 0: return  __kernel_sin(y[0],y[1],1);
+		case 1: return  __kernel_cos(y[0],y[1]);
+		case 2: return -__kernel_sin(y[0],y[1],1);
 		default:
-			return -func_0011EDD0(y[0],y[1]);
+			return -__kernel_cos(y[0],y[1]);
 	    }
 	}
 }

@@ -216,7 +216,7 @@ extern void _dispatchMpegCallback(void*, int *);
 #endif /* merge_units */
 #define _dispatchMpegCallback(a0, a1) (_dispatchMpegCallback((int)(a0), (a1))) /* merge_units */
 
-extern void func_0010BD90(void *, const char *);
+extern void _Error(void *, const char *);
 
 void _doCSC2(void *m, unsigned int addr, int n)
 {
@@ -248,7 +248,7 @@ void _doCSC2(void *m, unsigned int addr, int n)
     while (s.cnt < s.total)
         ;
     if (s.done)
-        func_0010BD90(m, "CSC handler error\n");
+        _Error(m, "CSC handler error\n");
     while (REGI(0x10002010) < 0)
         ;
     DisableDmac(3);

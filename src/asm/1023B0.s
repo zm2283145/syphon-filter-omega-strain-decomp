@@ -40,7 +40,7 @@ endlabel __TransferControl
     nop
 
 
-glabel func_00102420
+glabel __throw
     paddub     $v0, $sp, $zero
     addiu      $sp, $sp, -0x2C0
     sq         $s0, 0x120($sp)
@@ -70,7 +70,7 @@ glabel func_00102420
     sw         $a0, 0x0($sp)
     sw         $a1, 0x4($sp)
     sw         $a2, 0x8($sp)
-    jal        func_00100D60
+    jal        __ThrowHandler
     paddub    $a0, $sp, $zero
-endlabel func_00102420
+endlabel __throw
     nop

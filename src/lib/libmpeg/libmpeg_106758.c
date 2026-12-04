@@ -36,7 +36,7 @@ void _dualPrimeVector(Ctx *ctx, int DMV[][2], int *dmvector, int mvx, int mvy)
 #define FIELD(p,o) (*(int *)((char *)(p)+(o)))
 extern unsigned int _ipuVdec(void *,int);
 extern int _peepBit(void *,int),_flushBuf(void *,int);
-extern int func_0010BD58(void *,const char *,int);
+extern int _Error1(void *,const char *,int);
 int _mbAddressIncrement(void *ctx)
 {
  int sum=0, again;
@@ -49,7 +49,7 @@ int _mbAddressIncrement(void *ctx)
    case 0:
     {int v=_peepBit(ctx,11);
      if(FIELD(ctx,0x860) && v==15){_flushBuf(ctx,11);again=1;}
-     else{func_0010BD58(ctx,"Invalid macroblock_address_increment code(0x%08x)",code);FIELD(ctx,0x134)=1;return 1;}}
+     else{_Error1(ctx,"Invalid macroblock_address_increment code(0x%08x)",code);FIELD(ctx,0x134)=1;return 1;}}
     break;
    default:sum+=code;again=0;break;
   }
@@ -64,7 +64,7 @@ extern int _slice0(void *, int);
 extern void _waitIpuIdle(void *);
 extern int _waitBdecOut(void *);
 extern void func_001054A8(void *, int);
-extern void func_0010BD90(void *, const char *);
+extern void _Error(void *, const char *);
 
 int _pictureData0(void *ctx)
 {
@@ -90,7 +90,7 @@ int _pictureData0(void *ctx)
     if (r == 0)
         func_001054A8(ctx, F(ctx, 0x828, int) == 0);
     if (r == 1 || r == 2)
-        func_0010BD90(ctx, "= Skip to the next picture =");
+        _Error(ctx, "= Skip to the next picture =");
     return r == 0;
 }
 /* merge_units: end func_001069F0 */

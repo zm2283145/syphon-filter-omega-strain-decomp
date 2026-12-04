@@ -287,7 +287,7 @@ float SoftFloat_DoubleToFloat(DFtype arg_a)
 /* merge_units: end func_0011C928 */
 
 /* merge_units: begin func_0011C980 */
-unsigned int func_0011C980(DFtype arg_a)
+unsigned int dptoul(DFtype arg_a)
 {
     fp_number_type a;
     FLO_union_type au;
@@ -326,7 +326,7 @@ typedef union { double value; struct { __uint32_t lsw; __uint32_t msw; } parts; 
 #define SET_HIGH_WORD(d,v) do { ieee_double_shape_type sh_u; sh_u.value = (d); sh_u.parts.msw = (v); (d) = sh_u.value; } while (0)
 
 extern double Libc_Fabs(double);
-extern int func_0011F0A8(double*, double*, int, int, int, const __int32_t*);
+extern int __kernel_rem_pio2(double*, double*, int, int, int, const __int32_t*);
 
 static const __int32_t two_over_pi[] = {
 0xA2F983, 0x6E4E44, 0x1529FC, 0x2757D1, 0xF534DD, 0xC0DB62,
@@ -363,7 +363,7 @@ pio2_2t =  2.02226624879595063154e-21,
 pio2_3  =  2.02226624871116645580e-21,
 pio2_3t =  8.47842766036889956997e-32;
 
-__int32_t func_0011CA20(double x, double *y)
+__int32_t __ieee754_rem_pio2(double x, double *y)
 {
 	double z,w,t,r,fn;
 	double tx[3];
@@ -449,7 +449,7 @@ __int32_t func_0011CA20(double x, double *y)
 	tx[2] = z;
 	nx = 3;
 	while(tx[nx-1]==zero) nx--;
-	n  =  func_0011F0A8(tx,y,e0,nx,2,two_over_pi);
+	n  =  __kernel_rem_pio2(tx,y,e0,nx,2,two_over_pi);
 	if(hx<0) {y[0] = -y[0]; y[1] = -y[1]; return -n;}
 	return n;
 }

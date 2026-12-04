@@ -62,7 +62,7 @@ static inline int IsInSpecification(char *extype, ex_specification *spec)
     return 0;
 }
 
-extern "C" void func_00102420(char *throwtype, void *location, void *dtor); /* __throw */
+extern "C" void __throw(char *throwtype, void *location, void *dtor); /* __throw */
 extern char D_00497FD0[];
 
 extern "C" void func_00101250(CatchInfo *catchinfo)
@@ -77,10 +77,10 @@ extern "C" void func_00101250(CatchInfo *catchinfo)
     catch (...) {
         DecodeSpecification(unexp, &spec);
         if (IsInSpecification((char *)((CatchInfo *)&__exception_magic)->typeinfo, &spec))
-            func_00102420(0, 0, 0);
+            __throw(0, 0, 0);
         if (IsInSpecification(D_00497FB0, &spec)) {
             void *e = D_004D9050;
-            func_00102420(D_00497FD0, &e, (void *)std_bad_exception_dtor);
+            __throw(D_00497FD0, &e, (void *)std_bad_exception_dtor);
         }
     }
     std_terminate();

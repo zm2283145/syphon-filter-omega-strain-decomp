@@ -84,7 +84,7 @@ static inline void merge_flush_func_0040FB40(void) {} /* merge_units */
 /* merge_units: begin func_0040FBC0 */
 #pragma push /* merge_units */
 typedef struct { union { struct { unsigned int word; unsigned int length; char* data; } l; struct { unsigned char isLong : 1; unsigned char len : 7; } s; } u; } Str_40FE50;
-char* func_0040FE50(void* a, Str_40FE50* s); /* gsynth: defined below */
+char* GetValue(void* a, Str_40FE50* s); /* gsynth: defined below */
 typedef struct { int a; int b; int c; } Str40FBC0;
 typedef struct {
     char pad00[0x40];
@@ -103,9 +103,9 @@ extern void std_basic_string_char_char_traits_char_opAddAssign(Str40FBC0* s, int
 extern char* cString_opCast_constcharPtr(Str40FBC0* s);
 extern void cString_ctor_charP(Str40FBC0* s, char* cs);
 #if 0 /* merge_units */
-extern int func_0040FE50(Str40FBC0* s, Str40FBC0* key);
+extern int GetValue(Str40FBC0* s, Str40FBC0* key);
 #endif /* merge_units */
-#define func_0040FE50(a0, a1) ((int)func_0040FE50((void *)(a0), (Str_40FE50 *)(a1))) /* merge_units */
+#define GetValue(a0, a1) ((int)GetValue((void *)(a0), (Str_40FE50 *)(a1))) /* merge_units */
 
 
 extern void String_Dtor_138350(Str40FBC0* s, int flags);
@@ -140,19 +140,19 @@ void cSubtitleFeed_ParseINI(Subs40FBC0* self, const char* s, const char* end)
                 Str40FBC0 k2;
                 Str40FBC0 k3;
                 cString_ctor_charP(&k1, D_004BEF08);
-                r = func_0040FE50(&line, &k1);
+                r = GetValue(&line, &k1);
                 String_Dtor_138350(&k1, -1);
                 if (r) {
                     self->mode = 0;
                 } else {
                     cString_ctor_charP(&k2, D_004BEF00);
-                    r = func_0040FE50(&line, &k2);
+                    r = GetValue(&line, &k2);
                     String_Dtor_138350(&k2, -1);
                     if (r) {
                         self->mode = 1;
                     } else {
                         cString_ctor_charP(&k3, D_004BEEF8);
-                        r = func_0040FE50(&line, &k3);
+                        r = GetValue(&line, &k3);
                         String_Dtor_138350(&k3, -1);
                         if (r) self->mode = 2;
                     }
@@ -179,7 +179,7 @@ void cSubtitleFeed_ParseINI(Subs40FBC0* self, const char* s, const char* end)
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0040FBC0(void) {}
-#undef func_0040FE50 /* merge_units */
+#undef GetValue /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040FBC0 */
 
@@ -189,7 +189,7 @@ extern int std_basic_string_char_char_traits_char_find_basicstringR_uint(void* a
 extern char* std_basic_string_char_char_traits_char_c_str(void* a);
 static inline unsigned int Len_40FE50(Str_40FE50* s) { return (s->u.l.word & 1) ? s->u.l.length : (unsigned char)s->u.s.len; }
 #pragma opt_rotateloops off
-char* func_0040FE50(void* a, Str_40FE50* s)
+char* GetValue(void* a, Str_40FE50* s)
 {
     char* p = 0;
     int r = std_basic_string_char_char_traits_char_find_basicstringR_uint(a, s, 0);

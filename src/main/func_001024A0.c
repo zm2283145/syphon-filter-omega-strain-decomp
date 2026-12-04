@@ -1,6 +1,6 @@
 #pragma cplusplus on
 extern "C" unsigned char* __DecodeUnsignedNumber(unsigned char* p, unsigned int* out);
-extern "C" void func_001024A0(signed char* p)
+extern "C" void __SkipUnwindInfo(signed char* p)
 {
     unsigned int v;
     int f = p[0] & 0x40;

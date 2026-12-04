@@ -20,7 +20,7 @@ typedef struct ActionInfo {
 
 extern unsigned char *__DecodeUnsignedNumber(unsigned char *p, unsigned int *out);
 
-void func_00102510(ThrowCtx *ctx, ActionInfo *info)
+void __SetupFrameInfo(ThrowCtx *ctx, ActionInfo *info)
 {
     signed char *p = info->p;
     int f = p[0] & 0x40;

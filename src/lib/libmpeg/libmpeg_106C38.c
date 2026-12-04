@@ -1,7 +1,7 @@
 extern int func_00106B08(int *,int,int *,int *,int *),_waitBdecOut(int *),_peepBit(int *,int),_mbAddressIncrement(int *);
 extern int _decMB0(int *,int *,int *,int *,int *,int *,int *),_skipMB0(int *,int *,int *,int *,int *);
 extern int func_00104730(int *,int,int,int,int,int *,int *,int *);
-extern void func_001054A8(int *,int),func_0010BD90(int *,void *);
+extern void func_001054A8(int *,int),_Error(int *,void *);
 int _slice0(int *m,int limit){
  int state[8],vec0[4],vec1[4],n=0,skip=0,a,b,c;
  int result=func_00106B08(m,limit,&n,&skip,state);
@@ -16,7 +16,7 @@ int _slice0(int *m,int limit){
    skip=_mbAddressIncrement(m);
    if(m[0x134/4]){m[0x134/4]=0;return 1;}
   }
-  if(n>=limit){func_0010BD90(m,"Too many macroblocks in picture");return 2;}
+  if(n>=limit){_Error(m,"Too many macroblocks in picture");return 2;}
   if(skip==1){
    if(!_decMB0(m,&a,&b,&c,state,vec0,vec1)){m[0x134/4]=0;return 1;}
   }else{

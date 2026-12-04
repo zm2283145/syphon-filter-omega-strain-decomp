@@ -72,8 +72,8 @@ extern char *__DecodeUnsignedNumber(char *p, unsigned int *pnum); /* __DecodeUns
 extern char *__DecodeSignedNumber(char *p, int *pnum);          /* __DecodeSignedNumber */
 extern void std_terminate(void);                         /* terminate */
 extern int __throw_catch_compare(char *throwtype, char *catchtype, long *offset_result); /* __throw_catch_compare */
-extern void func_00101640(ThrowContext *context, ExceptionInfo *info, char *catcher); /* UnwindStack */
-extern exaction_type func_00101E90(ActionIterator *iter); /* NextAction */
+extern void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher); /* UnwindStack */
+extern exaction_type NextAction(ActionIterator *iter); /* NextAction */
 extern void __TransferControl(ThrowContext *context, ExceptionInfo *info, char *address); /* __TransferControl */
 
 static inline char *__DecodeAddress(char *p, void **paddr)
@@ -129,7 +129,7 @@ static inline void HandleUnexpected(ThrowContext *context, ExceptionInfo *info, 
 {
     CatchInfo *catchinfo;
 
-    func_00101640(context, info, unexp);
+    UnwindStack(context, info, unexp);
 
     catchinfo = (CatchInfo *)(context->FP + spec->cinfo_ref);
     catchinfo->location = context->location;
@@ -146,8 +146,8 @@ typedef struct ExceptionTableIndex {
     char *exception_table;
 } ExceptionTableIndex;
 
-extern int func_001024F0(ExceptionInfo *info, char *retaddr);   /* __FindExceptionTable */
-extern char *func_001024A0(char *exceptionrecord);               /* __SkipUnwindInfo */
+extern int __FindExceptionTable(ExceptionInfo *info, char *retaddr);   /* __FindExceptionTable */
+extern char *__SkipUnwindInfo(char *exceptionrecord);               /* __SkipUnwindInfo */
 
 static inline ExceptionTableIndex *BinarySearch(ExceptionTableIndex *table, unsigned int tablesize, char *return_address)
 {
@@ -170,7 +170,7 @@ static inline ExceptionTableIndex *BinarySearch(ExceptionTableIndex *table, unsi
     return 0;
 }
 
-void func_001021E0(char *return_address, ExceptionInfo *info)
+void FindExceptionRecord(char *return_address, ExceptionInfo *info)
 {
     ExceptionTableIndex *exceptiontable;
     char *rangetable;
@@ -183,7 +183,7 @@ void func_001021E0(char *return_address, ExceptionInfo *info)
     info->exception_record = 0;
     info->action_pointer = 0;
 
-    if (!func_001024F0(info, return_address))
+    if (!__FindExceptionTable(info, return_address))
         return;
 
     return_address = (char *)((int)return_address & ~1L);
@@ -204,7 +204,7 @@ void func_001021E0(char *return_address, ExceptionInfo *info)
     info->current_function = exceptiontable->function_address;
     return_offset = return_address - exceptiontable->function_address;
 
-    rangetable = func_001024A0(info->exception_record);
+    rangetable = __SkipUnwindInfo(info->exception_record);
 
     for (currentPC = 0;;) {
         rangetable = __DecodeUnsignedNumber(rangetable, &deltaPC);

@@ -1,5 +1,5 @@
 /* newlib 1.9.0 stdlib/strtod.c: _strtod_r, strtod and strtodf. Compiler: EE-GCC 2.96 -O2 -G0. Retail newlib was built with -g. */
-__asm__(".set nomove\n dpadd = SoftFloat_DoubleAdd\n dpsub = SoftFloat_DoubleSub\n dpmul = SoftFloat_DoubleMultiply\n dpdiv = SoftFloat_DoubleDivide\n litodp = SoftFloat_IntToDouble\n dptoli = SoftFloat_DoubleToInt\n dpcmp = SoftFloat_UnpackAndCompare\n __floatdidf = Libgcc_Floatdidf\n __fixdfdi = func_0011BA88\n dptofp = SoftFloat_DoubleToFloat\n");
+__asm__(".set nomove\n dpadd = SoftFloat_DoubleAdd\n dpsub = SoftFloat_DoubleSub\n dpmul = SoftFloat_DoubleMultiply\n dpdiv = SoftFloat_DoubleDivide\n litodp = SoftFloat_IntToDouble\n dptoli = SoftFloat_DoubleToInt\n dpcmp = SoftFloat_UnpackAndCompare\n __floatdidf = Libgcc_Floatdidf\n dptofp = SoftFloat_DoubleToFloat\n");
 typedef unsigned int size_t;
 typedef unsigned int __uint32_t;
 typedef int __int32_t;

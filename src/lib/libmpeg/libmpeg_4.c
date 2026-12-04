@@ -10,14 +10,14 @@
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
 int _pictureData0(char *);                             
-int func_0010BD90();                          
+int _Error();
 
 int _decPicture(char *arg0) {
     int temp_v0;
     char * var_s1;
 
     if ((F_(arg0, 0x18C, int) == 3) && (F_(arg0, 0x138, int) != 0)) {
-        func_0010BD90(arg0, "odd number of field pictures");
+        _Error(arg0, "odd number of field pictures");
         F_(arg0, 0x138, int) = 0;
     }
     switch (F_(arg0, 0x18C, int)) {                         
@@ -32,7 +32,7 @@ int _decPicture(char *arg0) {
         break;
     default:
         var_s1 = (char *)(F_(arg0, 0x1D8, int));
-        func_0010BD90(arg0, "unknown picture sutructure");
+        _Error(arg0, "unknown picture sutructure");
         break;
     }
     temp_v0 = _pictureData0(arg0);

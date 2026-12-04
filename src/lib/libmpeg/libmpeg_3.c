@@ -32,7 +32,7 @@ void _groupOfPicturesHeader(char * arg0) {
 #pragma mpwc_relax on
 int _sendIpuCommand(char * , int);                         
 int _waitIpuIdle(char * );                       
-int func_0010BD90(char * , char *);                       
+int _Error(char * , char *);
 
 void _quantMatrixExtension(char * arg0) {
     int temp_v0;
@@ -53,10 +53,10 @@ void _quantMatrixExtension(char * arg0) {
         _waitIpuIdle(arg0);
     }
     if (_nextBit(arg0, 1) != 0) {
-        func_0010BD90(arg0, "load_chroma_intra_quantizer_matrix == 1");
+        _Error(arg0, "load_chroma_intra_quantizer_matrix == 1");
     }
     if (_nextBit(arg0, 1) != 0) {
-        func_0010BD90(arg0, "load_chroma_non_intra_quantizer_matrix == 1");
+        _Error(arg0, "load_chroma_non_intra_quantizer_matrix == 1");
     }
 }
 /* merge_units: end func_00108790 */

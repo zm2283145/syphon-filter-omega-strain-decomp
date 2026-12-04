@@ -72,8 +72,8 @@ extern char *__DecodeUnsignedNumber(char *p, unsigned int *pnum); /* __DecodeUns
 extern char *__DecodeSignedNumber(char *p, int *pnum);          /* __DecodeSignedNumber */
 extern void std_terminate(void);                         /* terminate */
 extern int __throw_catch_compare(char *throwtype, char *catchtype, long *offset_result); /* __throw_catch_compare */
-extern void func_00101640(ThrowContext *context, ExceptionInfo *info, char *catcher); /* UnwindStack */
-extern exaction_type func_00101E90(ActionIterator *iter); /* NextAction */
+extern void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher); /* UnwindStack */
+extern exaction_type NextAction(ActionIterator *iter); /* NextAction */
 extern void __TransferControl(ThrowContext *context, ExceptionInfo *info, char *address); /* __TransferControl */
 
 static inline char *__DecodeAddress(char *p, void **paddr)
@@ -129,7 +129,7 @@ static inline void HandleUnexpected(ThrowContext *context, ExceptionInfo *info, 
 {
     CatchInfo *catchinfo;
 
-    func_00101640(context, info, unexp);
+    UnwindStack(context, info, unexp);
 
     catchinfo = (CatchInfo *)(context->FP + spec->cinfo_ref);
     catchinfo->location = context->location;
@@ -146,7 +146,7 @@ static inline void DecodeActiveCatchBlock(char *ap, ex_activecatchblock *acb)
     ap = __DecodeSignedNumber(ap, &acb->cinfo_ref);
 }
 
-CatchInfo *func_001014C0(ThrowContext *context, ExceptionInfo *info)
+CatchInfo *FindMostRecentException(ThrowContext *context, ExceptionInfo *info)
 {
     ActionIterator iter;
     exaction_type action;
@@ -168,7 +168,7 @@ CatchInfo *func_001014C0(ThrowContext *context, ExceptionInfo *info)
     iter.context.FP = context->FP;
     iter.context.throwSP = context->throwSP;
     iter.context.target = context->target;
-    for (action = CurrentAction(&iter);; action = func_00101E90(&iter)) {
+    for (action = CurrentAction(&iter);; action = NextAction(&iter)) {
         switch (action) {
         case 13:
             break;

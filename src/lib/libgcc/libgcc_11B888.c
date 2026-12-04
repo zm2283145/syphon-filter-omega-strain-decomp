@@ -56,10 +56,9 @@ SFtype SoftFloat_S64ToFloat(DItype u)
 __asm__(".set nomove\n"
         "dpcmp = SoftFloat_UnpackAndCompare\n"
         "dpmul = SoftFloat_DoubleMultiply\n"
-        "dptoul = func_0011C980\n"
         "__floatdidf = Libgcc_Floatdidf\n"
         "dpadd = SoftFloat_DoubleAdd\n"
-        "dpsub = SoftFloat_DoubleSub");UDItype func_0011B970(DFtype a)
+        "dpsub = SoftFloat_DoubleSub");UDItype __fixunsdfdi(DFtype a)
 {
   DFtype b;
   UDItype v;

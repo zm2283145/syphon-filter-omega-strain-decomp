@@ -78,10 +78,10 @@ int Libc_Atan2f(float f12, float f13) {
 /* merge_units: end func_00121AB8 */
 
 /* merge_units: begin func_00121AD0 */
-extern int func_0011D980(float);
+extern int __ieee754_expf(float);
 
 int Libc_Expf(float f12) {
-    return func_0011D980(f12);
+    return __ieee754_expf(f12);
 }
 /* merge_units: end func_00121AD0 */
 
@@ -95,18 +95,18 @@ void Libc_Fmodf(void) {
 /* merge_units: end libgcc_121AE8 */
 
 /* merge_units: begin func_00121B00 */
-extern int func_0011DDA8(float);
+extern int __ieee754_logf(float);
 
 int Libc_Logf(float f12) {
-    return func_0011DDA8(f12);
+    return __ieee754_logf(f12);
 }
 /* merge_units: end func_00121B00 */
 
 /* merge_units: begin func_00121B18 */
-extern int func_0011E088(float);
+extern int __ieee754_log10f(float);
 
 int Libc_Log10f(float f12) {
-    return func_0011E088(f12);
+    return __ieee754_log10f(f12);
 }
 /* merge_units: end func_00121B18 */
 

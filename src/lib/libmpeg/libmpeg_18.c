@@ -7,22 +7,22 @@
 /* merge_units: begin func_0010BD58 */
 extern int sprintf(char *, const char *, ...);
 #if 0 /* merge_units */
-extern int func_0010BD90(int, char *);
+extern int _Error(int, char *);
 #endif /* merge_units */
-int func_0010BD90(); /* merge_units */
+int _Error(); /* merge_units */
 
-int func_0010BD58(int x, const char *fmt, int a, int b, int c, int d, int e, int f)
+int _Error1(int x, const char *fmt, int a, int b, int c, int d, int e, int f)
 {
     char buf[256];
     sprintf(buf, fmt, a, b, c, d, e, f);
-    return func_0010BD90(x, buf);
+    return _Error(x, buf);
 }
 /* merge_units: end func_0010BD58 */
 
 /* merge_units: begin func_0010BD90 */
 extern int _dispatchMpegCallback(void *o, int *id);
 extern int _ErrMessage(const char *msg);
-int func_0010BD90(char *o, const char *msg)
+int _Error(char *o, const char *msg)
 {
     void *t = *(void **)(o + 0x870);
     if (t != 0 && o != 0 && *(int *)(o + 0xC) != 0) {

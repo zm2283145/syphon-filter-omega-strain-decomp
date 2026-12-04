@@ -1,4 +1,4 @@
-/* MW C++ runtime exception action iterator: skip the current action, return next action kind (cf. func_00101640) */
+/* MW C++ runtime exception action iterator: skip the current action, return next action kind (cf. UnwindStack) */
 #pragma opt_propagation off
 typedef struct ThrowCtx {
     int x0;
@@ -22,13 +22,13 @@ extern unsigned char *__DecodeUnsignedNumber(unsigned char *p, unsigned int *out
 extern unsigned char *__DecodeSignedNumber(unsigned char *p, int *out);
 extern void std_terminate(void);
 extern void *func_001025D0(ThrowCtx *ctx, ActionInfo *info);
-extern void func_001021E0(void *x, ActionInfo *info);
-extern void func_00102510(ThrowCtx *ctx, ActionInfo *info);
+extern void FindExceptionRecord(void *x, ActionInfo *info);
+extern void __SetupFrameInfo(ThrowCtx *ctx, ActionInfo *info);
 
 static inline int IsNull(unsigned char *p) { return !p; }
 #define RD32(q) ((((q)[0] | ((q)[1] << 8)) | ((q)[2] << 16)) | ((q)[3] << 24))
 
-int func_00101E90(ActionInfo *info)
+int NextAction(ActionInfo *info)
 {
     ThrowCtx *ctx = &info->ctx;
     unsigned char *p;
@@ -37,10 +37,10 @@ int func_00101E90(ActionInfo *info)
     for (;;) {
         p = info->p;
         if (IsNull(p) || (p[0] & 0x80)) {
-            func_001021E0(func_001025D0(ctx, info), info);
+            FindExceptionRecord(func_001025D0(ctx, info), info);
             if (info->x4 == 0)
                 std_terminate();
-            func_00102510(ctx, info);
+            __SetupFrameInfo(ctx, info);
             if (info->p == 0)
                 continue;
         } else {

@@ -159,7 +159,7 @@ void sceGifPkAddGsAD(Packet* pkt, unsigned int reg, unsigned long data)
 
 /* merge_units: begin libgraph_104730 */
 /* libmpeg _motionComp0 (SDK 2.2 mpc.c) on the context-pointer libmpeg: the tag loop is split out into dmaRefImage,
-   _getAllRefs is func_00104980, _Error1 is func_0010BD58. */
+   _getAllRefs is func_00104980, _Error1 is _Error1. */
 typedef struct {
     int refBuf;
     int pad4;
@@ -200,7 +200,7 @@ typedef struct {
 
 #define D9_CHCR ((volatile unsigned int *)0x1000D400)
 
-extern void func_0010BD58(Mpeg4730 *, const char *, int);
+extern void _Error1(Mpeg4730 *, const char *, int);
 extern void func_00104980(Mpeg4730 *, int, int, int, int, int (*)[2][2], int (*)[2], int *);
 extern void dmaRefImage(Mpeg4730 *);
 
@@ -218,7 +218,7 @@ int func_00104730(Mpeg4730 *mp, int mba, int inc, int mb_type, int motion_type, 
         mp->rec[mp->cur].busy = 0;
     } else {
         if ((unsigned int)(motion_type - 1) >= 3) {
-            func_0010BD58(mp, "Invalid modion type -- ignored(%d)", motion_type);
+            _Error1(mp, "Invalid modion type -- ignored(%d)", motion_type);
             mp->isError = 1;
             return 0;
         }

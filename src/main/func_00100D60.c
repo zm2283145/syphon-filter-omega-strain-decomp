@@ -72,8 +72,8 @@ extern char *__DecodeUnsignedNumber(char *p, unsigned int *pnum); /* __DecodeUns
 extern char *__DecodeSignedNumber(char *p, int *pnum);          /* __DecodeSignedNumber */
 extern void std_terminate(void);                         /* terminate */
 extern int __throw_catch_compare(char *throwtype, char *catchtype, long *offset_result); /* __throw_catch_compare */
-extern void func_00101640(ThrowContext *context, ExceptionInfo *info, char *catcher); /* UnwindStack */
-extern exaction_type func_00101E90(ActionIterator *iter); /* NextAction */
+extern void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher); /* UnwindStack */
+extern exaction_type NextAction(ActionIterator *iter); /* NextAction */
 extern void __TransferControl(ThrowContext *context, ExceptionInfo *info, char *address); /* __TransferControl */
 
 static inline char *__DecodeAddress(char *p, void **paddr)
@@ -129,7 +129,7 @@ static inline void HandleUnexpected(ThrowContext *context, ExceptionInfo *info, 
 {
     CatchInfo *catchinfo;
 
-    func_00101640(context, info, unexp);
+    UnwindStack(context, info, unexp);
 
     catchinfo = (CatchInfo *)(context->FP + spec->cinfo_ref);
     catchinfo->location = context->location;
@@ -140,10 +140,10 @@ static inline void HandleUnexpected(ThrowContext *context, ExceptionInfo *info, 
     __TransferControl(context, info, info->current_function + spec->pcoffset);
 }
 
-extern void func_001021E0(char *return_address, ExceptionInfo *info);  /* FindExceptionRecord */
-extern void func_00102510(ThrowContext *context, ExceptionInfo *info);  /* __SetupFrameInfo */
-extern CatchInfo *func_001014C0(ThrowContext *context, ExceptionInfo *info); /* FindMostRecentException */
-extern char *func_00100F10(ThrowContext *context, ExceptionInfo *info, long *result_offset); /* FindExceptionHandler */
+extern void FindExceptionRecord(char *return_address, ExceptionInfo *info);  /* FindExceptionRecord */
+extern void __SetupFrameInfo(ThrowContext *context, ExceptionInfo *info);  /* __SetupFrameInfo */
+extern CatchInfo *FindMostRecentException(ThrowContext *context, ExceptionInfo *info); /* FindMostRecentException */
+extern char *FindExceptionHandler(ThrowContext *context, ExceptionInfo *info, long *result_offset); /* FindExceptionHandler */
 
 static inline void SetupCatchInfo(ThrowContext *context, long cinfo_ref, long result_offset)
 {
@@ -162,29 +162,29 @@ static inline void SetupCatchInfo(ThrowContext *context, long cinfo_ref, long re
     }
 }
 
-void func_00100D60(ThrowContext *context)
+void __ThrowHandler(ThrowContext *context)
 {
     ExceptionInfo info;
     char *catchblock;
     ex_catchblock handler;
     long result_offset;
 
-    func_001021E0(context->returnaddr, &info);
+    FindExceptionRecord(context->returnaddr, &info);
 
     if (!info.exception_record)
         std_terminate();
-    func_00102510(context, &info);
+    __SetupFrameInfo(context, &info);
 
     if (!context->throwtype)
-        context->catchinfo = func_001014C0(context, &info);
+        context->catchinfo = FindMostRecentException(context, &info);
     else
         context->catchinfo = 0;
 
-    catchblock = func_00100F10(context, &info, &result_offset);
+    catchblock = FindExceptionHandler(context, &info, &result_offset);
 
     DecodeCatchBlock(catchblock, &handler);
 
-    func_00101640(context, &info, catchblock);
+    UnwindStack(context, &info, catchblock);
 
     SetupCatchInfo(context, handler.cinfo_ref, result_offset);
 

@@ -39,7 +39,7 @@ extern void func_00105088(Ctx *ctx, unsigned char *src, int sfield, int dfield, 
 void func_00105088(); /* merge_units */
 
 extern void _dualPrimeVector(Ctx *ctx, int DMV[][2], int *dmvector, int mvx, int mvy);
-extern int func_0010BD58(void *, const char *, int);
+extern int _Error1(void *, const char *, int);
 
 void func_00104980(Ctx *ctx, int bx, int by, int macroblock_type, int motion_type,
                    int PMV[2][2][2], int motion_vertical_field_select[2][2], int *dmvector)
@@ -74,7 +74,7 @@ void func_00104980(Ctx *ctx, int bx, int by, int macroblock_type, int motion_typ
                 func_00105088(ctx, ctx->forward_reference_frame, 0, 1, 0, 8, bx, by,
                               DMV[1][0], DMV[1][1], 1, 1);
             } else {
-                func_0010BD58(ctx, D_004983A0, motion_type);
+                _Error1(ctx, D_004983A0, motion_type);
             }
         } else {
             unsigned char *predframe[2][2];
@@ -110,7 +110,7 @@ void func_00104980(Ctx *ctx, int bx, int by, int macroblock_type, int motion_typ
                 func_00105088(ctx, predframe[sel][!currentfield], 0, 0, 0, 16, bx, by,
                               DMV[0][0], DMV[0][1], 0, 1);
             } else {
-                func_0010BD58(ctx, D_004983C0, motion_type);
+                _Error1(ctx, D_004983C0, motion_type);
             }
         }
         avg = 1;
@@ -138,7 +138,7 @@ void func_00104980(Ctx *ctx, int bx, int by, int macroblock_type, int motion_typ
                 func_00105088(ctx, motion_vertical_field_select[1][1] ? ctx->field[1][1] : ctx->field[0][1],
                               0, 0, 8, 8, bx, by, PMV[1][1][0], PMV[1][1][1], 0, avg);
             } else {
-                func_0010BD58(ctx, D_004983E0, motion_type);
+                _Error1(ctx, D_004983E0, motion_type);
             }
         }
     }
@@ -296,7 +296,7 @@ void func_00105088(Mpeg5088 *mp, int *img, int lineOff, int predIdx, int yoff, i
 /* merge_units: begin func_001054A8 */
 /* libmpeg _doMC (SDK 2.2 mpc.c) on the context-pointer libmpeg: runs the per-reference luma/chroma
    copy routines, then copies the intra block / prediction / prediction+residual to the destination
-   (func_00106418 = _copyRefImage, func_001063B8 = _copyAddRefImage, func_0010BD90 = _Error). */
+   (func_00106418 = _copyRefImage, func_001063B8 = _copyAddRefImage, _Error = _Error). */
 
 
 typedef struct {
@@ -323,7 +323,7 @@ typedef struct {
     int refBlockp;
 } Mpeg54A8;
 
-extern void func_0010BD90(Mpeg54A8 *mp, char *str);
+extern void _Error(Mpeg54A8 *mp, char *str);
 extern void func_00106418(int dst, int src);
 extern void func_001063B8(int dst, int src, int res);
 
@@ -338,7 +338,7 @@ void func_001054A8(Mpeg54A8 *mp, int idx)
         }
     }
     if (mp->rec[idx].intra != 0 && mp->rec[idx].skip != 0) {
-        func_0010BD90(mp, "intra && skip MB");
+        _Error(mp, "intra && skip MB");
     }
     if (mp->rec[idx].intra != 0) {
         func_00106418(mp->rec[idx].dst, mp->rec[idx].ipuBuf);

@@ -240,10 +240,10 @@ int rt_audio_quit_channel(int a0, int a1) {
 /* merge_units: end func_002F5038 */
 
 /* merge_units: begin func_002F5050 */
-extern int func_002DACB0(int);
+extern int GetState(int);
 
 int rt_audio_get_state(int a0) {
-    return func_002DACB0(a0);
+    return GetState(a0);
 }
 /* merge_units: end func_002F5050 */
 

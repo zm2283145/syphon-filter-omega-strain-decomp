@@ -6,7 +6,7 @@
 
 /* merge_units: begin func_00106E38 */
 #define FIELD(p,o) (*(int *)((char *)(p)+(o)))
-extern int func_0010BD90(void *,const char *);
+extern int _Error(void *,const char *);
 int _skipMB0(void *ctx,int *a,int *b,int *c,int *flags)
 {
  int result=1;
@@ -15,7 +15,7 @@ int _skipMB0(void *ctx,int *a,int *b,int *c,int *flags)
  if(FIELD(ctx,0x168)==2){a[0]=a[1]=a[4]=a[5]=0;}
  if(FIELD(ctx,0x18C)==3)*b=2;
  else{*b=1;c[0]=c[1]=(FIELD(ctx,0x18C)==2);}
- if(FIELD(ctx,0x168)==1){func_0010BD90(ctx,"skiped macroblock in I picure is not allowed");result=0;}
+ if(FIELD(ctx,0x168)==1){_Error(ctx,"skiped macroblock in I picure is not allowed");result=0;}
  *flags&=~1;
  return result;
 }
@@ -26,9 +26,9 @@ int _skipMB0(void *ctx,int *a,int *b,int *c,int *flags)
 #define REG(a) (*(volatile unsigned int *)(a))
 extern int _ipuVdec(void *, int);
 #if 0 /* merge_units */
-extern void func_0010BD90(void *, const char *);
+extern void _Error(void *, const char *);
 #endif /* merge_units */
-#define func_0010BD90(a0, a1) ((void)func_0010BD90((a0), (a1))) /* merge_units */
+#define _Error(a0, a1) ((void)_Error((a0), (a1))) /* merge_units */
 
 extern int _nextBit(void *, int);
 extern void _flushBuf(void *, int);
@@ -49,7 +49,7 @@ int _decMB0(void *m, int *macroblock_type, int *motion_type, int *dct_type,
     REG(0x10002010) = (REG(0x10002010) & 0xF8FFFFFF) | (F(m, 0x168, int) << 24);
     *macroblock_type = _ipuVdec(m, 1);
     if (!*macroblock_type) {
-        func_0010BD90(m, "Invalid macroblock_type code: 0");
+        _Error(m, "Invalid macroblock_type code: 0");
         F(m, 0x134, int) = 1;
         return 0;
     }
@@ -133,7 +133,7 @@ int _decMB0(void *m, int *macroblock_type, int *motion_type, int *dct_type,
     }
     return 1;
 }
-#undef func_0010BD90 /* merge_units */
+#undef _Error /* merge_units */
 /* merge_units: end func_00106EF8 */
 
 /* merge_units: begin func_001073A0 */

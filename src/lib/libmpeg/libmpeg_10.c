@@ -31,7 +31,7 @@ extern char D_00498668[];
 extern int _sysbitGet(BS *bs, int n);
 extern int _sysbitMarker(BS *bs);
 extern void _sysbitJump(BS *bs, int n);
-extern void func_0010BD90(void *ctx, char *msg);
+extern void _Error(void *ctx, char *msg);
 
 int _PES_packet(void *ctx, BS *bs, Hdr *hdr)
 {
@@ -100,7 +100,7 @@ int _PES_packet(void *ctx, BS *bs, Hdr *hdr)
                 _sysbitGet(bs, 32);
             }
             if (pack == 1) {
-                func_0010BD90(ctx, D_00498668);
+                _Error(ctx, D_00498668);
                 return 0;
             }
             if (seq == 1) _sysbitGet(bs, 16);
@@ -158,9 +158,9 @@ int sceMpegInit(void){
 
 extern void *memset(void *, int, unsigned int);
 #if 0 /* merge_units */
-extern void func_0010BD90(void *, const char *);
+extern void _Error(void *, const char *);
 #endif /* merge_units */
-#define func_0010BD90(a0, a1) (func_0010BD90((a0), (char *)(a1))) /* merge_units */
+#define _Error(a0, a1) (_Error((a0), (char *)(a1))) /* merge_units */
 
 extern void _alalcInit(void *, void *, int);
 extern int _alalcAlloc(void *, void *, int, int);
@@ -180,7 +180,7 @@ int sceMpegCreate(char *mp, char *work, int size)
     p = (char *)(((unsigned int)work + 3) >> 2 << 2);
     rem = size - (p - work);
     if (rem < 0x10C0) {
-        func_0010BD90(p, "The size of work area is too small");
+        _Error(p, "The size of work area is too small");
         return 0;
     }
     F_(mp, 0x40, char *) = p;
@@ -252,7 +252,7 @@ int sceMpegCreate(char *mp, char *work, int size)
     F_(p, 0x86C, int) = 0;
     return 1;
 }
-#undef func_0010BD90 /* merge_units */
+#undef _Error /* merge_units */
 /* merge_units: end func_0010AFF8 */
 
 /* merge_units: begin func_0010B208 */

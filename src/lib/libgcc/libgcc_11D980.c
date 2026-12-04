@@ -16,7 +16,7 @@ static const float dat_00499518[4] = { 3.4028235e38f, 0.0f, 1.0f, 0.0f };
 #define halF ((const float*)dat_004994E0)
 #define ln2HI ((const float*)dat_004994F0)
 #define ln2LO ((const float*)dat_004994F8)
-float func_0011D980(float x)
+float __ieee754_expf(float x)
 {
 	const float
 	one	= 1.0,
@@ -150,7 +150,7 @@ const float D_00499528[13] = { 0.0f, -0.0f, 0.69313813f, 9.058001e-6f, 33554432.
 /* merge_units: end func_0011DBD8 */
 
 /* merge_units: begin func_0011DDA8 */
-float func_0011DDA8(float x)
+float __ieee754_logf(float x)
 {
 	const float
 	ln2_hi =   6.9313812256e-01,
@@ -208,14 +208,14 @@ float func_0011DDA8(float x)
 /* merge_units: end func_0011DDA8 */
 
 /* merge_units: begin func_0011E088 */
-extern float func_0011DDA8(float x);
+extern float __ieee754_logf(float x);
 static const float
 two25      =  3.3554432000e+07,
 ivln10     =  4.3429449201e-01,
 log10_2hi  =  3.0102920532e-01,
 log10_2lo  =  7.9034151668e-07;
 static const float zero = 0.0;
-float func_0011E088(float x)
+float __ieee754_log10f(float x)
 {
 	float y,z;
 	int i,k,hx;
@@ -229,7 +229,7 @@ float func_0011E088(float x)
 	hx = (hx&0x007fffff)|((0x7f-i)<<23);
 	y  = (float)(k+i);
 	SET_FLOAT_WORD(x,hx);
-	z  = y*log10_2lo + ivln10*func_0011DDA8(x);
+	z  = y*log10_2lo + ivln10*__ieee754_logf(x);
 	return  z+y*log10_2hi;
 }
 /* merge_units: end func_0011E088 */

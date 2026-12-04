@@ -42,7 +42,7 @@ extern void GetGrid(char *, int);
 
 
 extern int GetSpeakAllowedGrid(char *);
-int func_002DACB0(char *o)
+int GetState(char *o)
 {
     int n = *(int *)(o + 0x98);
     if (n > 0) GetGrid(o, n);

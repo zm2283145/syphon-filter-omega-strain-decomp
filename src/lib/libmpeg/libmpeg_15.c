@@ -7,7 +7,7 @@
 /* merge_units: begin func_0010B690 */
 #define F_(b, o, T) (*(T *)((char *)(b) + (o)))
 
-extern void func_0010BD58(void *, const char *, ...);
+extern void _Error1(void *, const char *, ...);
 extern void scePrintf(const char *);
 extern int _nextHeader(void *);
 extern int _sceMpegFlush(void *);
@@ -27,7 +27,7 @@ int _getpic(char *mp)
     p = F_(mp, 0x40, char *);
     F_(p, 0x0, int) = 0;
     if (F_(p, 0xF0, int) & 0x3F) {
-        func_0010BD58(p, D_004986E8, F_(p, 0xF0, int));
+        _Error1(p, D_004986E8, F_(p, 0xF0, int));
         return -1;
     }
     if (F_(p, 0x10A0, int)) {

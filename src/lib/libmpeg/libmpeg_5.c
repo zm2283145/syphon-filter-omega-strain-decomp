@@ -8,7 +8,7 @@
 typedef struct { char pad[0xF4]; int xF4; int xF8; int xFC; } Mpeg8DF8;
 typedef struct { int x0; int x4; int x8; int xC; int x10; } Pic8DF8;
 extern int sprintf(char *, const char *, ...);
-extern void func_0010BD90(Mpeg8DF8 *, char *);
+extern void _Error(Mpeg8DF8 *, char *);
 int _isOutSizeOK(Mpeg8DF8 *m, Pic8DF8 *p)
 {
     char buf[256];
@@ -18,7 +18,7 @@ int _isOutSizeOK(Mpeg8DF8 *m, Pic8DF8 *p)
     if (!ok) {
         sprintf(buf, "Too small buffer size for %dx%d picture
 ", p->x4, p->x8);
-        func_0010BD90(m, buf);
+        _Error(m, buf);
     }
     return ok;
 }

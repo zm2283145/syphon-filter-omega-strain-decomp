@@ -13,7 +13,7 @@ typedef struct Range10 {
 } Range10;
 
 /* Points both cursor fields at the shared default buffer. */
-int func_001024F0(Range10* obj) {
+int __FindExceptionTable(Range10* obj) {
     obj->start = D_004E1B00;
     obj->cur = D_004E1B00;
     return 1;

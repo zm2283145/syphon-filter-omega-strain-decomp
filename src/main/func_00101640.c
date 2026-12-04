@@ -22,12 +22,12 @@ extern unsigned char *__DecodeUnsignedNumber(unsigned char *p, unsigned int *out
 extern unsigned char *__DecodeSignedNumber(unsigned char *p, int *out);
 extern void std_terminate(void);
 extern void *func_001025D0(ThrowCtx *ctx, ActionInfo *info);
-extern void func_001021E0(void *x, ActionInfo *info);
-extern void func_00102510(ThrowCtx *ctx, ActionInfo *info);
+extern void FindExceptionRecord(void *x, ActionInfo *info);
+extern void __SetupFrameInfo(ThrowCtx *ctx, ActionInfo *info);
 
 #define RD32(q) ((((q)[0] | ((q)[1] << 8)) | ((q)[2] << 16)) | ((q)[3] << 24))
 
-void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
+void UnwindStack(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
 {
     unsigned char *p;
     unsigned char b;
@@ -35,10 +35,10 @@ void func_00101640(ThrowCtx *ctx, ActionInfo *info, unsigned char *catcher)
     for (;;) {
         p = info->p;
         if (p == 0) {
-            func_001021E0(func_001025D0(ctx, info), info);
+            FindExceptionRecord(func_001025D0(ctx, info), info);
             if (info->x4 == 0)
                 std_terminate();
-            func_00102510(ctx, info);
+            __SetupFrameInfo(ctx, info);
             p = info->p;
             if (p == 0)
                 continue;

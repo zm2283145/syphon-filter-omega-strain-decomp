@@ -21,13 +21,13 @@ typedef double DFtype;
 #define WORD_SIZE (sizeof (SItype) * 8)
 #define HIGH_HALFWORD_COEFF (((UDItype) 1) << (WORD_SIZE / 2))
 #define HIGH_WORD_COEFF (((UDItype) 1) << WORD_SIZE)
-extern UDItype func_0011B970(DFtype a);
+extern UDItype __fixunsdfdi(DFtype a);
 
-DItype func_0011BA88(DFtype a)
+DItype __fixdfdi(DFtype a)
 {
   if (a < 0)
-    return - func_0011B970 (-a);
-  return func_0011B970 (a);
+    return - __fixunsdfdi (-a);
+  return __fixunsdfdi (a);
 }
 /* merge_units: end func_0011BA88 */
 
@@ -38,10 +38,9 @@ __asm__(".set nomove\n"
         "fptodp = SoftFloat_FloatToDouble\n"
         "dpcmp = SoftFloat_UnpackAndCompare\n"
         "dpmul = SoftFloat_DoubleMultiply\n"
-        "dptoul = func_0011C980\n"
         "__floatdidf = Libgcc_Floatdidf\n"
         "dpadd = SoftFloat_DoubleAdd\n"
-        "dpsub = SoftFloat_DoubleSub");UDItype func_0011BB00(SFtype original_a)
+        "dpsub = SoftFloat_DoubleSub");UDItype __fixunssfdi(SFtype original_a)
 {
   DFtype a = original_a;
   DFtype b;

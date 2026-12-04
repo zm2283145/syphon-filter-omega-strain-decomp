@@ -14,7 +14,7 @@ typedef union { double value; struct { unsigned int lsw; unsigned int msw; } par
 #define GET_HIGH_WORD(i,d) do { ieee_double_shape_type gh_u; gh_u.value = (d); (i) = gh_u.parts.msw; } while (0)
 #define INSERT_WORDS(d,ix0,ix1) do { ieee_double_shape_type iw_u; iw_u.parts.msw = (ix0); iw_u.parts.lsw = (ix1); (d) = iw_u.value; } while (0)
 
-double func_0011EDD0(double x, double y)
+double __kernel_cos(double x, double y)
 {
 	const double
 	one =  1.00000000000000000000e+00,
@@ -76,7 +76,7 @@ extern const double D_00499A38[];
 #define two24 1.67772160000000000000e+07
 #define twon24 5.96046447753906250000e-08
 
-int func_0011F0A8(double *x, double *y, int e0, int nx, int prec, const __int32_t *ipio2)
+int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const __int32_t *ipio2)
 {
 	__int32_t jz,jx,jv,jp,jk,carry,n,iq[20],i,j,k,m,q0,ih;
 	double z,fw,f[20],fq[20],q[20];

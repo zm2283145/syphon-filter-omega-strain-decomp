@@ -29,7 +29,7 @@ extern void _waitIpuIdle(void *);
 extern int _dispatchMpegCallback(void *, CbData *);
 extern int DIntr(void);
 extern void EIntr(void);
-extern void func_0010BD90(void *, const char *);
+extern void _Error(void *, const char *);
 
 int _waitBdecOut(void *m)
 {
@@ -74,7 +74,7 @@ int _waitBdecOut(void *m)
     }
     F(m, 0x854, int) = n;
     if (REG(0x10002010) & 0x4000) {
-        func_0010BD90(m, "Error code detected(BDEC)");
+        _Error(m, "Error code detected(BDEC)");
         cb2.type = 2;
         _dispatchMpegCallback(F(m, 0x870, void *), &cb2);
         *(unsigned int *)0x10002010 = 0x40000000;

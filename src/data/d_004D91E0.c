@@ -15,11 +15,11 @@ extern void cOutOfAmmoMsg_dtor();
 extern void cOutOfAmmoMsg_v03();
 extern void cPointLight_dtor();
 extern void cSpecFx_dtor();
-extern void func_001479A0();
-extern void func_001479E0();
-extern void func_001479F0();
-extern void func_00147A00();
-extern void func_00147A10();
+extern void cLightSrc_Update();
+extern void cLightSrc_SfxStop();
+extern void cLightSrc_GetAttenDist();
+extern void cSpecFx_SfxUpdate();
+extern void cSpecFx_SfxRender();
 
 void *D_004D91E0[8] = {
     0, 0, &cOutOfAmmoMsg_dtor, &cOutOfAmmoMsg_Clone,
@@ -28,21 +28,21 @@ void *D_004D91E0[8] = {
 
 void *D_004D9200[16] = {
     0, 0, &cPointLight_dtor, &PointLightComp_Start,
-    &func_001479E0, &func_00147A00, &func_00147A10, &func_001479A0,
+    &cLightSrc_SfxStop, &cSpecFx_SfxUpdate, &cSpecFx_SfxRender, &cLightSrc_Update,
     &Light_GetCoronaSize, &Light_GetCoronaFlag, &cLightSrc_SetPosition, &cLightSrc_Activate,
-    &cLightSrc_Deactivate, &func_001479F0, 0, 0,
+    &cLightSrc_Deactivate, &cLightSrc_GetAttenDist, 0, 0,
 };
 
 void *D_004D9240[16] = {
     0, 0, 0, &PointLightComp_Start,
-    &func_001479E0, &func_00147A00, &func_00147A10, &func_001479A0,
+    &cLightSrc_SfxStop, &cSpecFx_SfxUpdate, &cSpecFx_SfxRender, &cLightSrc_Update,
     &Light_GetCoronaSize, &Light_GetCoronaFlag, &cLightSrc_SetPosition, &cLightSrc_Activate,
-    &cLightSrc_Deactivate, &func_001479F0, 0, 0,
+    &cLightSrc_Deactivate, &cLightSrc_GetAttenDist, 0, 0,
 };
 
 void *D_004D9280[8] = {
     0, 0, &cSpecFx_dtor, 0,
-    0, &func_00147A00, &func_00147A10, 0,
+    0, &cSpecFx_SfxUpdate, &cSpecFx_SfxRender, 0,
 };
 
 void *D_004D92A0[8] = {

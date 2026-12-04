@@ -13396,10 +13396,14 @@ func_00364790 = 0x00364790; // type:func size:0x10
 func_003647A0 = 0x003647A0; // type:func size:0x8
 
 // Independent compiled wrappers/getter previously grouped with PointLightComp_Start.
-func_001479E0 = 0x001479E0; // type:func size:0x10
-func_001479F0 = 0x001479F0; // type:func size:0x8
+cLightSrc_SfxStop = 0x001479E0; // type:func size:0x10
+cLightSrc_GetAttenDist = 0x001479F0; // type:func size:0x8
 
 // Two independent SDK callback bodies confirmed by both prototype symbol tables.
-func_001184C0 = 0x001184C0; // type:func size:0xD0
-func_00118590 = 0x00118590; // type:func size:0xCC
+_Cdvd_cbLoop = 0x001184C0; // type:func size:0xD0
+sceCdInitEeCB = 0x00118590; // type:func size:0xCC
 D_00542940 = 0x00542940;
+
+cLightSrc_Update = 0x001479A0; // type:func
+cSpecFx_SfxUpdate = 0x00147A00; // type:func
+cSpecFx_SfxRender = 0x00147A10; // type:func

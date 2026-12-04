@@ -49,11 +49,11 @@ extern void cXform_Transform();
 extern void cXform_Translate();
 extern void cXform_UpdateTreeNode();
 extern void cXform_dtor();
-extern void func_001479A0();
-extern void func_001479E0();
-extern void func_001479F0();
-extern void func_00147A00();
-extern void func_00147A10();
+extern void cLightSrc_Update();
+extern void cLightSrc_SfxStop();
+extern void cLightSrc_GetAttenDist();
+extern void cSpecFx_SfxUpdate();
+extern void cSpecFx_SfxRender();
 
 void *D_004DF640[24] = {
     0, 0, &cXformNode_dtor, &cXformNode_SetMatrix,
@@ -75,7 +75,7 @@ void *D_004DF6A0[24] = {
 
 void *D_004DF700[16] = {
     0, 0, &cSceneLight_dtor, &PointLightComp_Start,
-    &func_001479E0, &func_00147A00, &func_00147A10, &func_001479A0,
+    &cLightSrc_SfxStop, &cSpecFx_SfxUpdate, &cSpecFx_SfxRender, &cLightSrc_Update,
     &Light_GetCoronaSize, &Light_GetCoronaFlag, &cLightSrc_SetPosition, &cSceneLight_Activate,
-    &cSceneLight_Deactivate, &func_001479F0, 0, 0,
+    &cSceneLight_Deactivate, &cLightSrc_GetAttenDist, 0, 0,
 };

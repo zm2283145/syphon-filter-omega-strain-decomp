@@ -84,17 +84,17 @@ extern void cSystem_NetEnable();
 extern void cSystem_ScriptGetObjectId();
 extern void cSystem_SendCreated();
 extern void func_00140E90();
-extern void func_001479A0();
-extern void func_001479E0();
-extern void func_001479F0();
-extern void func_00147A00();
-extern void func_00147A10();
+extern void cLightSrc_Update();
+extern void cLightSrc_SfxStop();
+extern void cLightSrc_GetAttenDist();
+extern void cSpecFx_SfxUpdate();
+extern void cSpecFx_SfxRender();
 
 void *D_004DA070[16] = {
     0, 0, &cParallelLight_dtor, &PointLightComp_Start,
-    &func_001479E0, &func_00147A00, &func_00147A10, &func_001479A0,
+    &cLightSrc_SfxStop, &cSpecFx_SfxUpdate, &cSpecFx_SfxRender, &cLightSrc_Update,
     &Light_GetCoronaSize, &Light_GetCoronaFlag, &cLightSrc_SetPosition, &cLightSrc_Activate,
-    &cLightSrc_Deactivate, &func_001479F0, 0, 0,
+    &cLightSrc_Deactivate, &cLightSrc_GetAttenDist, 0, 0,
 };
 
 void *D_004DA0B0[72] = {

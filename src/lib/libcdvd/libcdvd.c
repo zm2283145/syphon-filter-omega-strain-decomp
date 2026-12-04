@@ -76,7 +76,7 @@ extern int WaitSema(int);
 extern void ExitDeleteThread(void);
 extern int scePrintf(const char *, ...);
 
-void func_001184C0(void *arg)
+void _Cdvd_cbLoop(void *arg)
 {
     int save;
 
@@ -106,7 +106,7 @@ void func_001184C0(void *arg)
     }
 }
 
-/* ---- sceCdInitEeCB (func_00118590) ---- */
+/* ---- sceCdInitEeCB ---- */
 struct ThreadParam { int status; void (*entry)(void *); void *stack; int stackSize; void *gpReg; int initPriority; int currentPriority; unsigned int attr; unsigned int option; int waitType; int waitId; int wakeupCount; };
 #if 0 /* merge_units */
 extern int D_00487894;
@@ -122,9 +122,9 @@ extern int StartThread(int, void *);
 extern int ChangeThreadPriority(int, int);
 extern int GetThreadId(void);
 extern int ReferThreadStatus(int, struct ThreadParam *);
-extern void func_001184C0(void *);
+extern void _Cdvd_cbLoop(void *);
 
-int func_00118590(int priority, void *stack, int stackSize)
+int sceCdInitEeCB(int priority, void *stack, int stackSize)
 {
     int r = 1;
 
@@ -133,7 +133,7 @@ int func_00118590(int priority, void *stack, int stackSize)
         ReferThreadStatus(D_004E9D18, &D_004E9D20);
         D_004E9D50.stackSize = stackSize;
         D_004E9D50.gpReg = 0;
-        D_004E9D50.entry = func_001184C0;
+        D_004E9D50.entry = _Cdvd_cbLoop;
         D_004E9D50.stack = stack;
         D_004E9D50.initPriority = priority;
         D_00487894 = CreateThread(&D_004E9D50);

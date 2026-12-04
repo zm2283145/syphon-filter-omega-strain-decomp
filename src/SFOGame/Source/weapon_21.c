@@ -51,7 +51,7 @@ int Global_ReloadWeapons(void) {
     return cWeaponDB_Reload(db);
 }
 
-void func_001479A0(void) {
+void cLightSrc_Update(void) {
 }
 static inline void merge_flush_func_00147910(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -90,21 +90,21 @@ struct PLC : PLB {
     int pad8[3]; float f14;
 };
 extern "C" void PointLightComp_Start(PLC* c);
-extern "C" void func_001479E0(PLC* c);
-extern "C" float func_001479F0(PLC* c);
+extern "C" void cLightSrc_SfxStop(PLC* c);
+extern "C" float cLightSrc_GetAttenDist(PLC* c);
 void PointLightComp_Start(PLC* c) { c->v09(); }
-void func_001479E0(PLC* c) { c->v0A(); }
-float func_001479F0(PLC* c) { return c->f14; }
+void cLightSrc_SfxStop(PLC* c) { c->v0A(); }
+float cLightSrc_GetAttenDist(PLC* c) { return c->f14; }
 static inline void merge_flush_func_001479D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001479D0 */
 
 /* merge_units: begin func_00147A00 */
 #pragma push /* merge_units */
-void func_00147A00(void) {
+void cSpecFx_SfxUpdate(void) {
 }
 
-void func_00147A10(void) {
+void cSpecFx_SfxRender(void) {
 }
 static inline void merge_flush_func_00147A00(void) {} /* merge_units */
 #pragma pop /* merge_units */

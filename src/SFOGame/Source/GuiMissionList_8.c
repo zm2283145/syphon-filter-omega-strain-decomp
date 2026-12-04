@@ -18,7 +18,7 @@
 extern int GuiMissionList_UpdateLobbyList(GuiMissionList* self);
 
 /* Stores a1 at +0x11C, resets three selection indices to -1 and refreshes. */
-int func_002ACC80(GuiMissionList* self, int a1) {
+int GuiMissionList_SetLobbyList(GuiMissionList* self, int a1) {
     self->unk11C = a1;
     self->unkCC = -1;
     self->unkC4 = -1;

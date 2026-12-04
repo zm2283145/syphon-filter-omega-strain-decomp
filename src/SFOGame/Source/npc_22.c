@@ -14,7 +14,7 @@
 
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cAIMessage_dtor, D_004D9340, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cAIMessage_dtor, D_004D9340, cMessage_dtor)
 static inline void merge_flush_func_0014D610(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014D610 */

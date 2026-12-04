@@ -1,12 +1,73 @@
 /*
- * SFOGame/Source/GameParticle: 5 files, 001C5710-001C59D0
+ * SFOGame/Source/GameParticle: 7 files, 001C5650-001C5710
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_001C5650 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "types.h"
+#include "loose00_types.h"
+
+/* Accessors of the object built by cGameParticle_ctor_cObjectIdR_int. */
+void cGameParticle_NetEnable(UnkGobj001C5950* self) {
+    self->base.unk2C = 1;
+}
+
+void cGameParticle_NetDisable(UnkGobj001C5950* self) {
+    self->base.unk2C = 0;
+}
+
+void cPARTICLE_GOBJ_ScaleBBox(UnkGobj001C5950* self, float value) {
+    self->unk70 = value;
+}
+static inline void merge_flush_func_001C5650(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C5650 */
+
+/* merge_units: begin func_001C5680 */
+#pragma push /* merge_units */
+typedef struct { void* vtable; char pad04[0x18]; int size; int pad20; int target; char pad28[0x8]; } Msg_1C5680;
+typedef struct { char pad[0x10]; int id; char pad14[0x18]; unsigned char state; } S_1C5680;
+extern unsigned char g_IsMultiplayer;
+#if 0 /* merge_units */
+void cMessage_ctor_cMessageNameR(Msg_1C5680* msg, void* type);
+#endif /* merge_units */
+struct ToggleEventMsg; /* merge_units */
+void cMessage_ctor_cMessageNameR(struct ToggleEventMsg* msg, void* type); /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
+void* cMessage_dtor(void* msg, short flags);
+extern char g_cDisableMsgClass[];
+extern char D_004E0860[];
+void cDisableMsg_SendDisabled(Msg_1C5680* msg, int id, int x);
+void cGameParticle_Disable(S_1C5680* self)
+{
+    if (g_IsMultiplayer) {
+        Msg_1C5680 msg;
+        cMessage_ctor_cMessageNameR(&msg, g_cDisableMsgClass);
+        msg.vtable = D_004E0860;
+        msg.target = -1;
+        msg.size = 0x40;
+        cDisableMsg_SendDisabled(&msg, self->id, -1);
+        msg.vtable = D_004E0860;
+        cMessage_dtor(&msg, 0);
+    }
+    self->state = 0;
+}
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+static inline void merge_flush_func_001C5680(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C5680 */
+
 /* merge_units: begin func_001C5710 */
 #pragma push /* merge_units */
-#include "types.h"
 #include "event_toggle_send.h"
 
 /* Post the "on" event and set the state flag. */
@@ -30,16 +91,13 @@ extern void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(M1C5*, R1C5*, int*);
 extern void QueueMessage_cMessageR_cSystemP_int(M1C5*, char*, int);
 extern char g_Game[];
 extern char D_004DAE30[];
-#if 0 /* merge_units */
 extern void* cFileMan_dtor(void*, short);
-#endif /* merge_units */
-void* cFileMan_dtor(void* entry, short flags); /* merge_units */
-#define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((ToggleEventMsg *)(a0), (a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 void cGameParticle_NextFrame(G1C5* g) {
@@ -62,7 +120,6 @@ void cGameParticle_NextFrame(G1C5* g) {
     cFileMan_dtor((char*)&req + 0xE4, -1);
     cFileMan_dtor((char*)&req + 0x48, -1);
 }
-#undef cFileMan_dtor /* merge_units */
 #undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_001C57A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -79,14 +136,6 @@ static inline void merge_flush_func_001C58A0(void) {} /* merge_units */
 
 /* merge_units: begin func_001C5950 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-#include "loose00_types.h"
-
 extern char D_004DAA10[]; /* vtable of the derived object */
 extern char D_004DF860[]; /* vtable of its intermediate base */
 #if 0 /* merge_units */
@@ -94,6 +143,7 @@ extern cGOBJ* cGOBJ_ctor(cGOBJ* self, int* desc, int a2, int* a3);
 #endif /* merge_units */
 void* cGOBJ_ctor(void*, int*, int, void*); /* merge_units */
 #define cGOBJ_ctor(a0, a1, a2, a3) ((cGOBJ *)cGOBJ_ctor((void *)(a0), (a1), (a2), (void *)(a3))) /* merge_units */
+
 
 
 /* Constructor of a cGOBJ-derived object (two inlined constructor levels). */
@@ -141,14 +191,18 @@ extern "C" {
 extern int D_00494178;
 extern int D_005721A8;
 extern unsigned char D_005721C0;
-extern unsigned char g_IsMultiplayer;
 #if 0 /* merge_units */
 void cGOBJ_ctor(Part_59D0*, int*, int, void*);
 #endif /* merge_units */
 #define cGOBJ_ctor(a0, a1, a2, a3) ((void)cGOBJ_ctor((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
+
 void* cFileMan_ctor_void(void* entry);
+#if 0 /* merge_units */
 void* cFileMan_dtor(void* entry, short flags);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
+
 void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(Mtx* m, const V4& a, const V4& b, const V4& c, const V4& t);
 void cMatrix_SetAxes(Mtx* m, V4* a, V4* b, V4* c);
 void cMatrix_SetTranslation(Mtx* m, V4* t);
@@ -259,6 +313,7 @@ extern "C" Part_59D0* cGameParticle_ctor_cPopulationR(Part_59D0* self, Reader* r
     return self;
 }
 #undef cGOBJ_ctor /* merge_units */
+#undef cFileMan_dtor /* merge_units */
 static inline void merge_flush_func_001C59D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C59D0 */

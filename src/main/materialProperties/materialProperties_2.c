@@ -1,16 +1,50 @@
 /*
- * main/materialProperties: 4 files, 0040A070-0040A290
+ * main/materialProperties: 5 files, 00409EC0-0040A070
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin materialProperties_409EC0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "types.h"
+#include "short_string_assign.h"
+struct E409EC0 { ShortStr a; int b; int c; ShortStr d; ShortStr e; int f; float g; char h; };
+static inline void Assign409EC0(ShortStr* self, const ShortStr* src)
+{
+    bool selfLong = ShortStr_IsLong(self);
+    if (!selfLong && !ShortStr_IsLong(src)) {
+        *self = *src;
+    } else {
+        std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR(self, 0, selfLong ? self->u.l.length : ShortStr_ShortLen(self), src);
+    }
+}
+extern "C" E409EC0* cMaterialProperties_MatPropInfo_opAssign(E409EC0* self, const E409EC0* src)
+{
+    Assign409EC0(&self->a, &src->a);
+    self->b = src->b;
+    self->c = src->c;
+    Assign409EC0(&self->d, &src->d);
+    Assign409EC0(&self->e, &src->e);
+    self->f = src->f;
+    self->g = src->g;
+    self->h = src->h;
+    return self;
+}
+static inline void merge_flush_materialProperties_409EC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end materialProperties_409EC0 */
+
 /* merge_units: begin func_0040A070 */
 #pragma push /* merge_units */
-#include "types.h"
 typedef struct { char d[0x38]; } E124;
 typedef struct { char base[0xC]; E124 e[5]; } T124;
 extern void cString_opAssign(T124* d, const T124* s);
+#if 0 /* merge_units */
 extern void cMaterialProperties_MatPropInfo_opAssign(E124* d, const E124* s);
+#endif /* merge_units */
+#define cMaterialProperties_MatPropInfo_opAssign(a0, a1) ((void)cMaterialProperties_MatPropInfo_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
 static inline void t124_assign(T124* d, const T124* s) {
     E124* a;
     const E124* b;
@@ -31,6 +65,8 @@ T124* std_copy_backward_cMaterialProperties_copy_backward(T124* first, T124* las
     }
     return result;
 }
+#undef cMaterialProperties_MatPropInfo_opAssign /* merge_units */
+static inline void merge_flush_func_0040A070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040A070 */
 
@@ -73,6 +109,7 @@ extern "C" S40A110* cMaterialProperties_ctor(S40A110* self, const S40A110* src)
     } while (d != self->e + 5);
     return self;
 }
+static inline void merge_flush_func_0040A110(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040A110 */
 
@@ -84,6 +121,7 @@ extern "C" S40A110* cMaterialProperties_ctor(S40A110* self, const S40A110* src)
 /* Destroy a vector through its allocator, optionally delete. */
 extern "C" { char D_004BEC88[] = "allocator.hh"; }
 DEFINE_VECTOR_RELEASE_DTOR(std_vector_deleter_cMaterialProperties_dtor, std_vector_deleter_cMaterialProperties_clear, opDelete_cMaterialPropertiesP_int_bool_charP_etc, D_004BEC88)
+static inline void merge_flush_func_0040A210(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040A210 */
 
@@ -108,5 +146,6 @@ extern "C" void opDelete_cMaterialPropertiesP_int_bool_charP_etc(void* allocatio
     }
     cMemMan_Deallocate(pool, allocation, file, line);
 }
+static inline void merge_flush_func_0040A290(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040A290 */

@@ -112,7 +112,7 @@ extern "C" int GuiFrontendCanvas_onMessage(void* self, void* sender, int message
 #define NULL 0
 #pragma mpwc_relax on
 int SFOLibInit_RequestCancel(int);                                 
-int func_00465A40();                                  
+int GuiCommonCanvas_ProcessInputEvent();                                  
 extern unsigned char g_DebugTriangle;
 
 void GuiFrontendCanvas_ProcessInputEvent(int d0, char * arg1) {
@@ -132,7 +132,7 @@ void GuiFrontendCanvas_ProcessInputEvent(int d0, char * arg1) {
         }
         return;
     }
-    func_00465A40();
+    GuiCommonCanvas_ProcessInputEvent();
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_004657E0 */

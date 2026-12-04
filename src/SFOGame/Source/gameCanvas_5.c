@@ -12,7 +12,7 @@ typedef struct { unsigned short type; unsigned short b2; char pad4[2]; unsigned 
 typedef struct { char pad[0x6C]; unsigned char b6C; } O_4650C0;
 extern "C" {
 unsigned char func_004651F0(O_4650C0* o);
-void func_00465A40(O_4650C0* o, Ev_4650C0* e);
+void GuiCommonCanvas_ProcessInputEvent(O_4650C0* o, Ev_4650C0* e);
 void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e);
 }
 static inline unsigned char Down_4650C0(Ev_4650C0* e) { unsigned char r = 0; if (e->type == 1 && e->b2 == 0) r = 1; return r; }
@@ -29,7 +29,7 @@ extern "C" void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e)
             else o->b6C = 0;
         }
     }
-    func_00465A40(o, e);
+    GuiCommonCanvas_ProcessInputEvent(o, e);
 }
 static inline void merge_flush_GuiGameScreen_4650C0(void) {} /* merge_units */
 #pragma pop /* merge_units */

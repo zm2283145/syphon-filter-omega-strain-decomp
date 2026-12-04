@@ -74,11 +74,12 @@ int strlen(const char* s);
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void* cHuman_ctor_cMatrix_int_charP_int_etc_2(void* self, M4u m, int x, char* name, int health, WPair* weap, unsigned char type, char* label, int* idp, int flag, int tag, void* src);
-void Global_ResetNpc(GlobalObj* g);
+void Global_ResetNpc(void* g);
 }
 
-void Global_ResetNpc(GlobalObj* g)
+void Global_ResetNpc(void* gp)
 {
+    GlobalObj* g = (GlobalObj*)gp;
     int id;
     WPair weap;
     char name[0x88];

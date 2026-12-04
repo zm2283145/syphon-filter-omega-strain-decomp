@@ -27,7 +27,7 @@ extern void GuiWidget_onRemove();
 extern void GuiWidget_onRender();
 extern void GuiWidget_onSleep();
 extern void GuiWidget_onWake();
-extern void func_00465A40();
+extern void GuiCommonCanvas_ProcessInputEvent();
 
 void *D_004E1A20[28] = {
     0, 0, &GuiCommonCanvas_dtor, &GuiWidget_onAdd,
@@ -36,7 +36,7 @@ void *D_004E1A20[28] = {
     &GuiWidget_onRender, &GuiWidget_onAction, &GuiWidget_onAdvanceTime, &GuiCommonCanvas_onMessage,
     &GuiWidget_Load, &GuiWidget_FindFirstFocus, &GuiWidget_FindLastFocus, &GuiWidget_FindNextFocus,
     &GuiWidget_FindPrevFocus, &GuiCanvas_GetClassName, &GuiCanvas_IsType, &GuiCanvas_Render,
-    &GuiCommonCanvas_NextFrame, &GuiCanvas_PushGui, &GuiCanvas_PopGui, &func_00465A40,
+    &GuiCommonCanvas_NextFrame, &GuiCanvas_PushGui, &GuiCanvas_PopGui, &GuiCommonCanvas_ProcessInputEvent,
 };
 
 void *D_004E1A90[4] = { 0, 0, &GuiGameCanvas_Create, 0 };

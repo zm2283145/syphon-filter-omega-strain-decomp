@@ -71,7 +71,7 @@ static inline void merge_flush_func_00465870(void) {} /* merge_units */
 
 extern int GuiCanvas_ProcessInputEvent(int, int);
 
-int func_00465A40(int a0, int a1) {
+int GuiCommonCanvas_ProcessInputEvent(int a0, int a1) {
     return GuiCanvas_ProcessInputEvent(a0, a1);
 }
 static inline void merge_flush_func_00465A40(void) {} /* merge_units */

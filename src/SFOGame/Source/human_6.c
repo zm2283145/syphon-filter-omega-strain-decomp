@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/human: 11 files, 001871C0-00188070
+ * SFOGame/Source/human: 14 files, 001871C0-00188E60
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -30,10 +30,8 @@ extern void cMessage_ctor_cMessageNameR(Msg_187230* msg, void* name);
 void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
-#if 0 /* merge_units */
+
 extern void* cMessage_dtor(void* msg, short flags);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 extern void cNetMsg_GetGOBJ(int* out);
 extern void cHuman_UpdateStats(void* self, int id, int a, int b);
@@ -52,9 +50,8 @@ void cNetUpdateStatsMsg_NetReceive(void* self)
     cMessage_dtor(&msg, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00187230(void) {}
 #undef cMessage_ctor_cMessageNameR /* merge_units */
-#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_00187230(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00187230 */
 
@@ -76,7 +73,7 @@ int cHuman_GetHealthState(S_1872F0* p) {
     return (int)p->f40 ? 0 : 3;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001872F0(void) {}
+static inline void merge_flush_func_001872F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001872F0 */
 
@@ -150,7 +147,8 @@ void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 Svc* cSystemContainer_GetSystem(void*, void*);
@@ -660,6 +658,7 @@ int cHuman_BulletBlood(Actor_188780* a, V_188780* from, V_188780* dir, int mode,
 
 
 
+
 int cHuman_CheckBullet(Actor_188780* self, Hit_188780* h);
 }
 
@@ -881,3 +880,334 @@ extern "C" RV cHuman_GetTargetPosition(const cHuman* self, int subTarget)
 static inline void merge_flush_func_00188D80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00188D80 */
+
+/* merge_units: begin func_00188E60 */
+#pragma push /* merge_units */
+typedef struct { char pad[0x3204]; int flags; } O_188E60;
+int cHuman_GetMovementState(O_188E60* o)
+{
+    int f = o->flags;
+    if ((f >> 5) & 1) return 2;
+    if (((f >> 1) & 1) || ((f >> 7) & 1) || ((f >> 6) & 1)) return 1;
+    if ((((f >> 3) & 1) || ((f >> 4) & 1)) && (f & 1)) return 4;
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00188E60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00188E60 */
+
+/* merge_units: begin func_00188F00 */
+#pragma push /* merge_units */
+typedef struct { char d[0x9C]; } E4Str;
+typedef struct {
+    char pad0[0x48];
+    E4Str s48;
+    E4Str sE4;
+    char pad180[0x10];
+} __attribute__((aligned(16))) E4Req;
+typedef struct {
+    void* vt;
+    char pad4[0x1C];
+    unsigned char flag;
+    char pad21[0x57];
+    E4Str s78;
+    E4Str s114;
+    char pad1B0[0x10];
+} __attribute__((aligned(16))) E4Ev;
+extern char D_004DAE30[];
+#if 0 /* merge_units */
+extern void cSndFx_ctor_int_charP_cGOBJP_int(E4Req* r, int a, char* b, int c, int d);
+#endif /* merge_units */
+void cSndFx_ctor_int_charP_cGOBJP_int(void*, int, char*, int, int); /* merge_units */
+#define cSndFx_ctor_int_charP_cGOBJP_int(a0, a1, a2, a3, a4) (cSndFx_ctor_int_charP_cGOBJP_int((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cPlaySoundMsg_ctor_cSndFxR(E4Ev* e, E4Req* r, int preset);
+#endif /* merge_units */
+#define cPlaySoundMsg_ctor_cSndFxR(a0, a1, a2) (cPlaySoundMsg_ctor_cSndFxR((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(E4Ev* e, char* tgt, int n);
+#endif /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (a2))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cFileMan_dtor(void* s, short flag);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cMessage_dtor(void* e, short flag);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+void cHuman_HandleLadderStepEvent(int preset)
+{
+    E4Req req;
+    E4Ev ev;
+    cSndFx_ctor_int_charP_cGOBJP_int(&req, 0, "F_LADDER_M", 0, 0);
+    cPlaySoundMsg_ctor_cSndFxR(&ev, &req, preset);
+    ev.flag = 1;
+    QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
+    ev.vt = D_004DAE30;
+    cFileMan_dtor(&ev.s114, -1);
+    cFileMan_dtor(&ev.s78, -1);
+    cMessage_dtor(&ev, 0);
+    cFileMan_dtor(&req.sE4, -1);
+    cFileMan_dtor(&req.s48, -1);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cSndFx_ctor_int_charP_cGOBJP_int /* merge_units */
+#undef cPlaySoundMsg_ctor_cSndFxR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef cFileMan_dtor /* merge_units */
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_00188F00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00188F00 */
+
+/* merge_units: begin func_00188FB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma always_inline on
+#pragma inline_depth(8)
+static inline void Q8FB0(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
+struct V_00188FB0 {
+    float x, y, z, w;
+    V_00188FB0() {}
+    V_00188FB0(int) { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
+    V_00188FB0(float a, float b, float c, float d) { void* xx = this; x = a; y = b; z = c; w = d; }
+    V_00188FB0(const V_00188FB0& o) { V_00188FB0* d = this; Q8FB0(d, &o); }
+    V_00188FB0& operator=(const V_00188FB0& o) { Q8FB0(this, &o); return *this; }
+} __attribute__((aligned(16)));
+struct Q4 { float f[4]; } __attribute__((aligned(16)));
+struct M { Q4 r[3]; V_00188FB0 t; };
+typedef struct { char d[0x9C]; } SStr_00188FB0;
+struct SReq {
+    char pad0[0x48];
+    SStr_00188FB0 s48;
+    SStr_00188FB0 sE4;
+    char pad180[0x10];
+} __attribute__((aligned(16)));
+struct SEv_00188FB0 {
+    void* vt;
+    char pad4[0x1C];
+    unsigned char flag;
+    char pad21[0x57];
+    SStr_00188FB0 s78;
+    SStr_00188FB0 s114;
+    char pad1B0[0x10];
+} __attribute__((aligned(16)));
+struct MatSub { char pad0[0x18]; int fx; int snd; char name[0x18]; };
+struct Mat { MatSub e[5]; };
+struct GB { char p[0x40]; char ref[0x310 - 0x140]; };
+struct Ground {
+    char pad0[0xE4]; float fE4;
+    char padE8[0x100 - 0xE8]; GB b;
+    V_00188FB0 n;
+};
+struct Actor_00188FB0 {
+    char pad0[0x3204]; int flags; char pad3208[4]; int state;
+    char pad3210[0x3310 - 0x3210]; Ground* g;
+};
+extern "C" {
+extern signed char D_004E1D88;
+extern V_00188FB0 D_004E1D90;
+extern char D_0049D920[];
+extern char D_0049D928[];
+extern char D_0049D938[];
+extern char D_0049D950[];
+extern char D_0049D960[];
+extern float g_NegFltMax;
+extern float D_0049CF40;
+extern float D_0049CF38;
+float cHumanCollisionRoutine_GetWaterDepth(Ground* g);
+void cHumanCollisionRoutine_GetFloorContactPoint(V_00188FB0* hit, Ground* g, unsigned char* ok, int n, float r);
+Mat* cCollisionModel_FaceProperties_GetMaterialProperties(void* ref);
+char* cString_CStr(void* p);
+#if 0 /* merge_units */
+void cSndFx_ctor_int_charP_cGOBJP_int(SReq* r, int a, char* b, int c, int d);
+#endif /* merge_units */
+#define cSndFx_ctor_int_charP_cGOBJP_int(a0, a1, a2, a3, a4) (cSndFx_ctor_int_charP_cGOBJP_int((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
+
+
+void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(SEv_00188FB0* e, SReq* r, V_00188FB0* pos);
+#if 0 /* merge_units */
+void cPlaySoundMsg_ctor_cSndFxR(SEv_00188FB0* e, SReq* r, Actor_00188FB0* a);
+#endif /* merge_units */
+#define cPlaySoundMsg_ctor_cSndFxR(a0, a1, a2) (cPlaySoundMsg_ctor_cSndFxR((void *)(a0), (void *)(a1), (Actor *)(a2))) /* merge_units */
+
+
+#if 0 /* merge_units */
+void QueueMessage_cMessageR_cSystemP_int(SEv_00188FB0* e, char* tgt, int n);
+#endif /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (a2))) /* merge_units */
+
+
+#if 0 /* merge_units */
+void* cFileMan_dtor(void* s, short flag);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+void* cMessage_dtor(void* e, short flag);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+
+void cVector_Cross(V_00188FB0* out, const V_00188FB0* a, const V_00188FB0* b);
+int cVector_IsZeroXYZ(const V_00188FB0* v);
+void cVector_GetNormalized_void(V_00188FB0* out, const V_00188FB0* v);
+V_00188FB0* cVector_Normalize_void(V_00188FB0* v);
+void cVector_ctor_cVectorR(V_00188FB0* d, const V_00188FB0* s);
+V_00188FB0* cVector_ctor_float_float_float_float(V_00188FB0* out, float x, float y, float z, float w);
+void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(M* m, V_00188FB0* a, V_00188FB0* b, V_00188FB0* c, V_00188FB0* t);
+void cMatrix_MakeLookAtMatrix_cVectorR(M* m, V_00188FB0* v);
+void cMatrix_SetUnit(M* m);
+void SfxParticleEffect_int_cMatrixR(int id, M* m);
+}
+static inline GB* GetB(Ground* g) { return (GB*)((char*)g + 0x100); }
+static inline MatSub* Sub(Mat* m, unsigned char i) { return &m->e[i]; }
+static inline bool Crouched(Actor_00188FB0* a) { return (a->flags >> 4) & 1; }
+static inline void FrameFromNormal(M* m, V_00188FB0* n)
+{
+    V_00188FB0 up(0.0f, 0.0f, 1.0f, 0.0f);
+    V_00188FB0 c;
+    cVector_Cross(&c, n, &up);
+    if (!cVector_IsZeroXYZ(&c)) {
+        V_00188FB0 b;
+        V_00188FB0 a;
+        V_00188FB0 d;
+        V_00188FB0 t;
+        cVector_GetNormalized_void(&b, n);
+        cVector_ctor_cVectorR(&a, cVector_Normalize_void(&c));
+        cVector_Cross(&d, &a, &b);
+        cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(m, &a, &b, &d, cVector_ctor_float_float_float_float(&t, 0.0f, 0.0f, 0.0f, 1.0f));
+    } else if (!cVector_IsZeroXYZ(n)) {
+        cMatrix_MakeLookAtMatrix_cVectorR(m, n);
+    } else {
+        cMatrix_SetUnit(m);
+    }
+}
+extern "C" void cHuman_HandleFootstepEvent(Actor_00188FB0* a, unsigned char mode, int force)
+{
+    if (a->g == 0)
+        return;
+    unsigned char water = a->g->fE4 != g_NegFltMax;
+    float depth = cHumanCollisionRoutine_GetWaterDepth(a->g);
+    if (!water) {
+        V_00188FB0 hit;
+        unsigned char ok;
+        int n;
+        if (mode == 1)
+            n = 1;
+        else
+            n = 2;
+        cHumanCollisionRoutine_GetFloorContactPoint(&hit, a->g, &ok, n, 2.25f);
+        if (ok) {
+            Mat* mat = cCollisionModel_FaceProperties_GetMaterialProperties(GetB(a->g)->ref);
+            int idx = Crouched(a) ? 4 : 1;
+            int snd = mat->e[(unsigned char)idx].snd;
+            if (snd != -1) {
+                if (snd != -2) {
+                int f = a->flags;
+                char* nm;
+                if (((f >> 2) & 1) || ((f >> 1) & 1) || ((f >> 4) & 1) || a->state == 0x15 || force) {
+                    nm = cString_CStr(Sub(mat, idx)->name);
+                } else {
+                    snd = 1;
+                    nm = D_0049D920;
+                }
+                SReq req;
+                SEv_00188FB0 ev;
+                cSndFx_ctor_int_charP_cGOBJP_int(&req, snd, nm, 0, 0);
+                cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&ev, &req, &hit);
+                ev.flag = 1;
+                QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+                ev.vt = D_004DAE30;
+                cFileMan_dtor(&ev.s114, -1);
+                cFileMan_dtor(&ev.s78, -1);
+                cMessage_dtor(&ev, 0);
+                cFileMan_dtor(&req.sE4, -1);
+                cFileMan_dtor(&req.s48, -1);
+                }
+            } else {
+                int f = a->flags;
+                int k;
+                char* nm;
+                if (((f >> 2) & 1) || ((f >> 1) & 1) || a->state == 0x15 || force) {
+                    k = 0;
+                    nm = D_0049D928;
+                } else {
+                    k = 1;
+                    nm = D_0049D920;
+                }
+                SReq req;
+                SEv_00188FB0 ev;
+                cSndFx_ctor_int_charP_cGOBJP_int(&req, k, nm, 0, 0);
+                cPlaySoundMsg_ctor_cSndFxR(&ev, &req, a);
+                ev.flag = 1;
+                QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
+                ev.vt = D_004DAE30;
+                cFileMan_dtor(&ev.s114, -1);
+                cFileMan_dtor(&ev.s78, -1);
+                cMessage_dtor(&ev, 0);
+                cFileMan_dtor(&req.sE4, -1);
+                cFileMan_dtor(&req.s48, -1);
+            }
+            int fx = mat->e[(unsigned char)idx].fx;
+            if (fx != -1 && fx != -2) {
+                V_00188FB0* src;
+                if (a->g) {
+                    src = &a->g->n;
+                } else {
+                    if (!D_004E1D88) {
+                        D_004E1D90.x = 0.0f;
+                        D_004E1D90.y = 0.0f;
+                        D_004E1D90.z = 0.0f;
+                        D_004E1D90.w = 0.0f;
+                        D_004E1D88 = 1;
+                    }
+                    src = &D_004E1D90;
+                }
+                V_00188FB0 nrm = *src;
+                M m;
+                FrameFromNormal(&m, &nrm);
+                m.t = hit;
+                SfxParticleEffect_int_cMatrixR(fx, &m);
+            }
+        }
+    }
+    if (water) {
+        char* nm;
+        if (!(depth <= D_0049CF40))
+            nm = D_0049D938;
+        else if (!(depth <= D_0049CF38))
+            nm = D_0049D950;
+        else
+            nm = D_0049D960;
+        SReq req;
+        SEv_00188FB0 ev;
+        cSndFx_ctor_int_charP_cGOBJP_int(&req, 0, nm, 0, 0);
+        cPlaySoundMsg_ctor_cSndFxR(&ev, &req, a);
+        ev.flag = 1;
+        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
+        ev.vt = D_004DAE30;
+        cFileMan_dtor(&ev.s114, -1);
+        cFileMan_dtor(&ev.s78, -1);
+        cMessage_dtor(&ev, 0);
+        cFileMan_dtor(&req.sE4, -1);
+        cFileMan_dtor(&req.s48, -1);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cSndFx_ctor_int_charP_cGOBJP_int /* merge_units */
+#undef cPlaySoundMsg_ctor_cSndFxR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef cFileMan_dtor /* merge_units */
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_00188FB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00188FB0 */

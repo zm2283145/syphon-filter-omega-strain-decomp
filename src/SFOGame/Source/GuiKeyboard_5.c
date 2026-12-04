@@ -14,7 +14,7 @@
 
 #include "types.h"
 
-int func_0032C110(char* self) {
+int GuiWidget_GetInterface(char* self) {
     return *(int*)(self + 68);
 }
 static inline void merge_flush_func_0032C110(void) {} /* merge_units */
@@ -425,9 +425,9 @@ Stack_32CA00* Gui_Canvas(void);
 
 W_32CA00*** std_vector_pod_int_data(Vec_32CA00* v);
 #if 0 /* merge_units */
-VC_32CA00* func_0032C110(W_32CA00* w);
+VC_32CA00* GuiWidget_GetInterface(W_32CA00* w);
 #endif /* merge_units */
-#define func_0032C110(a0) ((VC_32CA00 *)func_0032C110((char *)(a0))) /* merge_units */
+#define GuiWidget_GetInterface(a0) ((VC_32CA00 *)GuiWidget_GetInterface((char *)(a0))) /* merge_units */
 
 int GuiKeyboard_IsSpecialKey(Self_32CA00* self, W_32CA00* w);
 }
@@ -440,10 +440,10 @@ static inline void Focus(Self_32CA00* self, W_32CA00* w)
 {
     Stack_32CA00* ss = Gui_Canvas();
     if (w != ss->focus) {
-        if (ss->focus) func_0032C110(ss->focus)->v8();
+        if (ss->focus) GuiWidget_GetInterface(ss->focus)->v8();
         ss->focus = w;
         if (w) {
-            if (!GuiKeyboard_IsSpecialKey(self, w)) func_0032C110(w)->v7();
+            if (!GuiKeyboard_IsSpecialKey(self, w)) GuiWidget_GetInterface(w)->v7();
         }
     }
 }
@@ -466,7 +466,7 @@ extern "C" void GuiKeyboard_Wake(Self_32CA00* self)
 }
 #undef GuiKeyboard_Relabel /* merge_units */
 #undef Gui_Canvas /* merge_units */
-#undef func_0032C110 /* merge_units */
+#undef GuiWidget_GetInterface /* merge_units */
 static inline void merge_flush_func_0032CA00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032CA00 */

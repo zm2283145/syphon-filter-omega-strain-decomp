@@ -29,4 +29,21 @@ struct VtableObject {
         return self;                                                          \
     }
 
+/* Same, for a vtable that is defined in the same file as `void* const sym[]`. */
+#define DEFINE_VTABLE_BASE_DTOR_PV(name, vtableSym, baseDtor)                 \
+    extern "C" {                                                              \
+    extern void* const vtableSym[];                                           \
+    void* baseDtor(void* self, short deleteFlag);                             \
+    }                                                                         \
+    extern "C" void* name(void* self, short deleteFlag)                       \
+    {                                                                         \
+        if (self) {                                                           \
+            ((VtableObject*)self)->vtable = (void*)vtableSym;                 \
+            baseDtor(((VtableObject*)self), 0);                               \
+            if (deleteFlag > 0)                                               \
+                operator_delete(self);                                        \
+        }                                                                     \
+        return self;                                                          \
+    }
+
 #endif /* VTABLE_BASE_DTOR_H */

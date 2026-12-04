@@ -1,16 +1,40 @@
 /*
- * main/GuiKeyboard: 2 files, 00329FD0-0032A050
+ * main/GuiKeyboard: 3 files, 00329F60-00329FD0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin GuiKeyboard_329F60 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct E29F60 { char d[0x2C]; };
+struct Tag29F60 {};
+struct V29F60 { int first; int count; E29F60* buf; unsigned char flag; };
+extern "C" void std_vector_imp_Slide_do_assign(V29F60* self, E29F60* b, E29F60* e, Tag29F60 t);
+extern "C" V29F60* cArray_Slide_opAssign(V29F60* self, V29F60* o)
+{
+    if (self != o) {
+        Tag29F60 t;
+        std_vector_imp_Slide_do_assign(self, o->buf, o->buf + o->count, t);
+    }
+    self->flag = o->flag;
+    return self;
+}
+static inline void merge_flush_GuiKeyboard_329F60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiKeyboard_329F60 */
+
 /* merge_units: begin func_00329FD0 */
 #pragma push /* merge_units */
 typedef struct { int a, b, c; } S29930;
-typedef struct { int first; int count; void* buf; char flag; } V29F60;
-typedef struct { S29930 s0; V29F60 v; int x; } E20;
+typedef struct { int first; int count; void* buf; char flag; } V29F60_00329FD0;
+typedef struct { S29930 s0; V29F60_00329FD0 v; int x; } E20;
 extern void cString_opAssign(S29930* dst, S29930* src);
-extern V29F60* cArray_Slide_opAssign(V29F60* dst, V29F60* src);
+#if 0 /* merge_units */
+extern V29F60_00329FD0* cArray_Slide_opAssign(V29F60_00329FD0* dst, V29F60_00329FD0* src);
+#endif /* merge_units */
+#define cArray_Slide_opAssign(a0, a1) ((V29F60_00329FD0 *)cArray_Slide_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
 E20* std_copy_backward_Section_copy_backward(E20* first, E20* last, E20* result)
 {
     while (first < last) {
@@ -22,6 +46,8 @@ E20* std_copy_backward_Section_copy_backward(E20* first, E20* last, E20* result)
     }
     return result;
 }
+#undef cArray_Slide_opAssign /* merge_units */
+static inline void merge_flush_func_00329FD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00329FD0 */
 
@@ -50,5 +76,6 @@ Rec32A050* GuiSlideShow_Section_ctor(Rec32A050* self, Rec32A050* src) {
     self->unk1C = src->unk1C;
     return self;
 }
+static inline void merge_flush_func_0032A050(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032A050 */

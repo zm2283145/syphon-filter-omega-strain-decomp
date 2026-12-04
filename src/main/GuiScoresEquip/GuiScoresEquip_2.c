@@ -1,5 +1,5 @@
 /*
- * main/GuiScoresEquip: 6 files, 0035E7A0-0035ED90
+ * main/GuiScoresEquip: 7 files, 0035E7A0-0035EDD0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -14,6 +14,7 @@
 /* Copy a range of 60-byte elements by assignment. */
 DEFINE_COPY_ELEMENT(Elem60, 60)
 DEFINE_RANGE_COPY_ASSIGN(func_0035E7A0, Elem60, cSplinedMotion_Scalar0To1_opAssign)
+static inline void merge_flush_func_0035E7A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035E7A0 */
 
@@ -40,6 +41,7 @@ Obj35E* func_0035E810(Obj35E* self, Obj35E* src)
     self->flag = src->flag;
     return self;
 }
+static inline void merge_flush_func_0035E810(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035E810 */
 
@@ -52,6 +54,7 @@ void func_0035E8A0(A2A35E* a, A2B35E* b, float x) {
     if (x < 0.0f) x = b->f10;
     a->f = x;
 }
+static inline void merge_flush_func_0035E8A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035E8A0 */
 
@@ -78,6 +81,7 @@ Float6* func_0035E8D0(Float6* dst, Float6* src) {
     dst->v[5] = src->v[5];
     return dst;
 }
+static inline void merge_flush_func_0035E8C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035E8C0 */
 
@@ -88,6 +92,7 @@ Float6* func_0035E8D0(Float6* dst, Float6* src) {
 
 extern "C" { char D_004BB680[] = "vector::insert length error\n"; }
 DEFINE_VECTOR_INSERT_FILL_OBJ(Vector_Insert_35E910, 0x3C, 0x199999, 0xCCCCC, D_004BB680, D_0049ECF8, 0x5C, opNew_uint_voidP, cSkaSliderValue_ctor_cSkaSliderValueR, std_copy_backward_cSkaSliderValue_copy_backward, std_fill_n_cSkaSliderValue_int_fill_n, std_swap_vectordeleterR_vectordeleterR_9, std_vector_deleter_cSkaSliderValue_dtor)
+static inline void merge_flush_func_0035E910(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035E910 */
 
@@ -108,5 +113,25 @@ void func_0035ED90(PtrVec* a, PtrVec* b) {
         b->count = t;
     }
 }
+static inline void merge_flush_func_0035ED90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035ED90 */
+
+/* merge_units: begin func_0035EDD0 */
+#pragma push /* merge_units */
+typedef struct { char pad[0x3C]; } G4_E3C;
+#if 0 /* merge_units */
+extern void cSplinedMotion_Scalar0To1_opAssign(G4_E3C* d, void* v);
+#endif /* merge_units */
+#define cSplinedMotion_Scalar0To1_opAssign(a0, a1) ((void)cSplinedMotion_Scalar0To1_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
+void func_0035EDD0(G4_E3C* p, unsigned int n, void* v)
+{
+    for (; n != 0; n--, p++) {
+        cSplinedMotion_Scalar0To1_opAssign(p, v);
+    }
+}
+#undef cSplinedMotion_Scalar0To1_opAssign /* merge_units */
+static inline void merge_flush_func_0035EDD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0035EDD0 */

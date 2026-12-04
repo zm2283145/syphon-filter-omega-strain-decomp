@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiStartMenu: 5 files, 00454120-00454440
+ * SFOGame/Source/GuiStartMenu: 10 files, 00454120-004547F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -75,6 +75,7 @@ extern List_00454280* g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(List_00454280 **)&g_Hud) /* merge_units */
 
+
 extern void GuiArrayWidget_GetSelected(Box*, int*, unsigned int*);
 extern void GuiTextListWidget_Clear(Box*);
 extern void GuiTextListWidget_AddItem(Box*, char*, int, int);
@@ -113,11 +114,13 @@ extern G454380* g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(G454380 **)&g_Hud) /* merge_units */
 
+
 extern void GuiWidget_onAdvanceTime(W454380* w);
 #if 0 /* merge_units */
 extern void GuiRadioLog_UpdateRadioLogList(W454380* w);
 #endif /* merge_units */
-#define GuiRadioLog_UpdateRadioLogList(a0) (GuiRadioLog_UpdateRadioLogList((Self *)(a0))) /* merge_units */
+#define GuiRadioLog_UpdateRadioLogList(a0) (GuiRadioLog_UpdateRadioLogList((void *)(a0))) /* merge_units */
+
 
 void GuiRadioLog_onAdvanceTime(W454380* w)
 {
@@ -150,10 +153,15 @@ extern List_454440* g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(List_454440 **)&g_Hud) /* merge_units */
 
+
 extern char D_004DADF0[];
 extern void Libc_Strcpy(char*, char*);
 extern void GuiSubTitleDisplay_Clear(void*);
+#if 0 /* merge_units */
 extern void GuiRadioLog_StartPlayback(S_454440*, char*);
+#endif /* merge_units */
+void GuiRadioLog_StartPlayback(); /* merge_units */
+
 extern void GuiTextListWidget_SetItemState(Box_454440*, int, int);
 extern int GuiWidget_onMessage(S_454440*, void*, unsigned short, int, int);
 
@@ -195,3 +203,205 @@ int GuiRadioLog_HandleEvent(S_454440* self, void* ev, unsigned short code, int a
 static inline void merge_flush_func_00454440(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00454440 */
+
+/* merge_units: begin message_4545A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "message_two_member_dtor.h"
+
+/* Message destructor: payload members, then cMessage base. */
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_004545A0, D_004DADF0)
+static inline void merge_flush_message_4545A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end message_4545A0 */
+
+/* merge_units: begin message_454630 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+/*fc*/
+#if 0 /* merge_units */
+int QueueMessage_cMessageR_cSystemP_int();
+#endif /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (int)(a2))) /* merge_units */
+                         
+#if 0 /* merge_units */
+int cStopSoundMsg_ctor_cSndFxR_bool();
+#endif /* merge_units */
+#define cStopSoundMsg_ctor_cSndFxR_bool(a0, a1, a2) (cStopSoundMsg_ctor_cSndFxR_bool((void *)(a0), (void *)(a1), (int)(a2))) /* merge_units */
+                    
+#if 0 /* merge_units */
+void* cMessage_dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+                           
+#if 0 /* merge_units */
+void* cFileMan_dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
+
+                            
+#if 0 /* merge_units */
+int GuiSubTitleDisplay_Clear();
+#endif /* merge_units */
+#define GuiSubTitleDisplay_Clear(a0) (GuiSubTitleDisplay_Clear((void *)(a0))) /* merge_units */
+                               
+#if 0 /* merge_units */
+extern char D_004DADF0;
+#endif /* merge_units */
+#define D_004DADF0 (*(char*)&D_004DADF0) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern char g_Game;
+#endif /* merge_units */
+#define g_Game (*(char*)&g_Game) /* merge_units */
+
+
+void GuiRadioLog_StopPlayback(char * arg0) {
+    struct { char * f20[8]; signed char f40[88]; int f98[39]; int f134[47]; } sl;
+    int temp_a0;
+
+    cStopSoundMsg_ctor_cSndFxR_bool(sl.f20, arg0 + 0x50, 0);
+    sl.f40[0] = 1;
+    QueueMessage_cMessageR_cSystemP_int(sl.f20, &g_Game, 1);
+    temp_a0 = F_(arg0, 0x4C, int);
+    if (temp_a0 != 0) {
+        GuiSubTitleDisplay_Clear(temp_a0);
+    }
+    sl.f20[0] = &D_004DADF0;
+    cFileMan_dtor(sl.f134, -1);
+    cFileMan_dtor(sl.f98, -1);
+    cMessage_dtor(sl.f20, 0);
+}
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef cStopSoundMsg_ctor_cSndFxR_bool /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef cFileMan_dtor /* merge_units */
+#undef GuiSubTitleDisplay_Clear /* merge_units */
+#undef D_004DADF0 /* merge_units */
+#undef g_Game /* merge_units */
+static inline void merge_flush_message_454630(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end message_454630 */
+
+/* merge_units: begin message_4546C0 */
+#pragma push /* merge_units */
+typedef struct { char pad[0x4C]; void* f4C; char f50[4]; } S_4546C0;
+extern char D_004DAE10[];
+extern void GuiSubTitleDisplay_AddMessage(void*, char*);
+extern void cSndFx_SetSndFx(void* action, int kind, char* name, int a, int b);
+
+void GuiRadioLog_StartPlayback(S_4546C0* self, char* name)
+{
+    SoundEventP m2;
+    SoundEvent m1;
+    char* t;
+
+    cStopSoundMsg_ctor_cSndFxR_bool(&m1, self->f50, 0);
+    m1.kind = 1;
+    QueueMessage_cMessageR_cSystemP_int(&m1, g_Game, 1);
+    if (self->f4C)
+        GuiSubTitleDisplay_Clear(self->f4C);
+    m1.vtable = D_004DADF0;
+    cFileMan_dtor(&m1.req.b, -1);
+    cFileMan_dtor(&m1.req.a, -1);
+    cMessage_dtor(&m1, 0);
+    t = nGlobalization_GetString_charP(name);
+    if (t && self->f4C)
+        GuiSubTitleDisplay_AddMessage(self->f4C, t);
+    cSndFx_SetSndFx(self->f50, 4, name, 0, 0x3E8);
+    SoundMsg_WrapAction(&m2, self->f50);
+    m2.kind = 1;
+    QueueMessage_cMessageR_cSystemP_int(&m2, g_Game, 1);
+    m2.vtable = D_004DAE10;
+    cFileMan_dtor(&m2.req.b, -1);
+    cFileMan_dtor(&m2.req.a, -1);
+    cMessage_dtor(&m2, 0);
+}
+static inline void merge_flush_message_4546C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end message_4546C0 */
+
+/* merge_units: begin message_4547F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Message destructor: payload members, then cMessage base. */
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_004547F0, D_004DAE10)
+static inline void merge_flush_message_4547F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end message_4547F0 */
+
+/* merge_units: begin message_454880 */
+#pragma push /* merge_units */
+#pragma mpwc_relax on
+/*fc*/
+#if 0 /* merge_units */
+int QueueMessage_cMessageR_cSystemP_int();
+#endif /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (int)(a2))) /* merge_units */
+                         
+#if 0 /* merge_units */
+int cStopSoundMsg_ctor_cSndFxR_bool();
+#endif /* merge_units */
+#define cStopSoundMsg_ctor_cSndFxR_bool(a0, a1, a2) (cStopSoundMsg_ctor_cSndFxR_bool((void *)(a0), (void *)(a1), (int)(a2))) /* merge_units */
+                    
+#if 0 /* merge_units */
+void* cMessage_dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+                           
+#if 0 /* merge_units */
+void* cFileMan_dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
+
+                            
+int GuiWidget_onDeactivate();                                  
+#if 0 /* merge_units */
+int GuiSubTitleDisplay_Clear();
+#endif /* merge_units */
+#define GuiSubTitleDisplay_Clear(a0) (GuiSubTitleDisplay_Clear((void *)(a0))) /* merge_units */
+                               
+#if 0 /* merge_units */
+extern char D_004DADF0;
+#endif /* merge_units */
+#define D_004DADF0 (*(char*)&D_004DADF0) /* merge_units */
+
+#if 0 /* merge_units */
+extern char g_Game;
+#endif /* merge_units */
+#define g_Game (*(char*)&g_Game) /* merge_units */
+
+
+void GuiRadioLog_onDeactivate(char * arg0) {
+    struct { char * f20[8]; signed char f40[88]; int f98[39]; int f134[47]; } sl;
+    int temp_a0;
+
+    GuiWidget_onDeactivate();
+    cStopSoundMsg_ctor_cSndFxR_bool(sl.f20, arg0 + 0x50, 0);
+    sl.f40[0] = 1;
+    QueueMessage_cMessageR_cSystemP_int(sl.f20, &g_Game, 1);
+    temp_a0 = F_(arg0, 0x4C, int);
+    if (temp_a0 != 0) {
+        GuiSubTitleDisplay_Clear(temp_a0);
+    }
+    sl.f20[0] = &D_004DADF0;
+    cFileMan_dtor(sl.f134, -1);
+    cFileMan_dtor(sl.f98, -1);
+    cMessage_dtor(sl.f20, 0);
+}
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef cStopSoundMsg_ctor_cSndFxR_bool /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef cFileMan_dtor /* merge_units */
+#undef GuiSubTitleDisplay_Clear /* merge_units */
+#undef D_004DADF0 /* merge_units */
+#undef g_Game /* merge_units */
+static inline void merge_flush_message_454880(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end message_454880 */

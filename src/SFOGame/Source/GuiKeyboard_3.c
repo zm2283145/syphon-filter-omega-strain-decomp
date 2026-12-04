@@ -322,7 +322,7 @@ extern void GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);
 #define GuiWidget_SendMessage(a0, a1, a2, a3, a4) ((void)GuiWidget_SendMessage((a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
 
-extern VO_BA10* func_0032C110(Wid_BA10* w);
+extern VO_BA10* GuiWidget_GetInterface(Wid_BA10* w);
 int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev);
 }
 
@@ -480,10 +480,10 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
         Scr_BA10* st = Gui_Canvas();
         if (w != st->hover) {
             if (st->hover)
-                func_0032C110(st->hover)->Leave();
+                GuiWidget_GetInterface(st->hover)->Leave();
             st->hover = w;
             if (w && !GuiKeyboard_IsSpecialKey(self, w))
-                func_0032C110(w)->Enter();
+                GuiWidget_GetInterface(w)->Enter();
         }
         self->hover = w;
         return 1;

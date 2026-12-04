@@ -1,8 +1,97 @@
 /*
- * SFOGame/Source/map: 4 files, 0026C7E0-0026CA70
+ * SFOGame/Source/map: 5 files, 0026C570-0026C7E0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_0026C570 */
+#pragma push /* merge_units */
+#pragma inline_depth(8)
+#pragma cplusplus on
+#include "types.h"
+#include "vslot_pad.h"
+
+struct V {
+    float x, y, z, w;
+    V() {}
+    float Length() const {
+        float r = 0.0f; const V* p = this; int t;
+        asm { lqc2 vf1, 0x0(p); vmul.xyz vf2, vf1, vf1; vmulax.w ACC, vf0, vf2x; vmadday.w ACC, vf0, vf2y; vmaddz.w vf3, vf0, vf2z; vsqrt Q, vf3w; vwaitq; vaddq.x vf4, vf0, Q; qmfc2.ni t, vf4; mtc1 t, r }
+        return r;
+    }
+    V operator-(const V& b) const {
+        V r; V* pr = &r; const V* pa = this; const V* pb = &b;
+        asm { lqc2 vf1, 0x0(pa); lqc2 vf2, 0x0(pb); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(pr) }
+        return r;
+    }
+    V(const V& o) { const __int128* s = (const __int128*)&o; __int128* d = (__int128*)this; __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s)); *d = t; }
+} __attribute__((aligned(16)));
+struct F4 { float x, y, z, w; F4(const F4& o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
+
+struct PosObj { VPAD32(a) VPAD16(b) VPAD4(c) VPAD2(d) VPAD1(e) virtual V GetPos(); };
+struct CamT { char pad[0x30]; PosObj* target; };
+struct Scr { char pad[0x60]; unsigned char b60; };
+struct Ctx { Scr* scr; };
+struct Self { int f0; int f4; Ctx* ctx; };
+
+extern "C" {
+extern int g_Hud;
+extern char D_004FF090[];
+extern char D_004A8800[];
+extern CamT* g_LocalPlayer;
+extern char g_Video[];
+extern int D_00538C60;
+extern float D_0048B278;
+extern float D_0048B2B0;
+extern float D_004FF084;
+int cHudTargetManager_GetObjectiveTarget(int a);
+char* cHudTargetInfo_GetObjectiveLocationString(int id, char* buf);
+void cInfoBar_AddMessage(int list, char* text, void* color, int a, int b);
+PosObj* nGobjManager_LookupGOBJ_cObjectIdR(int id);
+void cHudTargetManager_SetWaypoint(int a, PosObj* o);
+float Libc_Atanf(float x);
+}
+
+static inline V Sub(const V& a, const V& b) { V r; const V* ap = &a; V* rp = &r; const V* bp = &b; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(rp), "r"(ap), "r"(bp) : "memory"); return r; }
+static inline float AbsF(float a) { float r = 0.0f; asm { abs.s r, a } return r; }
+static inline float Clamp(float x, float lo, float hi) { float r = 0.0f; __asm__ volatile("max.s %0, %1, %2; min.s %0, %0, %3" : "=&f"(r) : "f"(x), "f"(lo), "f"(hi)); return r; }
+
+extern "C" void cMap_ObjectiveSelected(Self* self)
+{
+    if (self->ctx->scr->b60) {
+        char buf[0x100];
+        unsigned char done = 0;
+        int id = cHudTargetManager_GetObjectiveTarget(self->f0);
+        if (id) {
+            char* name = cHudTargetInfo_GetObjectiveLocationString(id, buf);
+            if (name) {
+                cInfoBar_AddMessage(g_Hud + 0x100, name, D_004FF090, 2, 1);
+                done = 1;
+            }
+        }
+        if (!done)
+            cInfoBar_AddMessage(g_Hud + 0x100, D_004A8800, D_004FF090, 2, 1);
+    }
+    if (cHudTargetManager_GetObjectiveTarget(self->f0))
+        cHudTargetManager_SetWaypoint(self->f0, nGobjManager_LookupGOBJ_cObjectIdR(cHudTargetManager_GetObjectiveTarget(self->f0)));
+    else
+        cHudTargetManager_SetWaypoint(self->f0, 0);
+    if (cHudTargetManager_GetObjectiveTarget(self->f0)) {
+        PosObj* o = nGobjManager_LookupGOBJ_cObjectIdR(cHudTargetManager_GetObjectiveTarget(self->f0));
+        CamT* c = g_LocalPlayer;
+        if (c && c->target) {
+            V offset = Sub(c->target->GetPos(), o->GetPos());
+            float k = D_0048B278 * (20.0f + offset.Length());
+            F4 vp = *(F4*)(g_Video + 0x1F0 + D_00538C60 * 0x110);
+            float f = k * (vp.z / vp.w);
+            float r = Libc_Atanf(f / AbsF(D_004FF084));
+            D_0048B2B0 = Clamp(r, D_0048B2B0, 0.78539819f);
+        }
+    }
+}
+static inline void merge_flush_func_0026C570(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0026C570 */
 
 /* merge_units: begin func_0026C7E0 */
 #pragma push /* merge_units */
@@ -12,11 +101,19 @@
  * until real names are known.
  */
 
-#include "types.h"
 #include "map_types.h"
 
+#if 0 /* merge_units */
 extern int cMap_NextObjective(MapEntry* entry);
+#endif /* merge_units */
+int cMap_NextObjective(void*); /* merge_units */
+#define cMap_NextObjective(a0) (cMap_NextObjective((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
 extern int cHudTargetManager_GetObjectiveTarget(MapItem* item);
+#endif /* merge_units */
+#define cHudTargetManager_GetObjectiveTarget(a0) (cHudTargetManager_GetObjectiveTarget((int)(a0))) /* merge_units */
+
 
 void cMap_Update(MapEntry* entry) {
     MapItem* item = entry->item;
@@ -25,28 +122,34 @@ void cMap_Update(MapEntry* entry) {
         cMap_NextObjective(entry);
     }
 }
+#undef cMap_NextObjective /* merge_units */
+#undef cHudTargetManager_GetObjectiveTarget /* merge_units */
 static inline void merge_flush_func_0026C7E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0026C7E0 */
 
 /* merge_units: begin func_0026C830 */
 #pragma push /* merge_units */
-#include "vslot_pad.h"
-
 typedef struct { char pad[0x24]; int state; } Sub26C8;
 typedef struct { Sub26C8* sub; } Self26C8;
 typedef struct { char pad[0x10]; int kind; } Obj26C8;
 #if 0 /* merge_units */
 extern Obj26C8* cHudTargetManager_GetObjectiveTarget(Sub26C8* s);
 #endif /* merge_units */
-#define cHudTargetManager_GetObjectiveTarget(a0) ((Obj26C8 *)cHudTargetManager_GetObjectiveTarget((MapItem *)(a0))) /* merge_units */
+#define cHudTargetManager_GetObjectiveTarget(a0) ((Obj26C8 *)cHudTargetManager_GetObjectiveTarget((int)(a0))) /* merge_units */
+
 
 extern void cHudTargetManager_SetObjectiveTarget(Sub26C8* s, int v);
+#if 0 /* merge_units */
 extern void cMap_ObjectiveSelected(Self26C8* s);
+#endif /* merge_units */
+#define cMap_ObjectiveSelected(a0) (cMap_ObjectiveSelected((void *)(a0))) /* merge_units */
+
 #if 0 /* merge_units */
 extern void cMap_NextObjective(Self26C8* s);
 #endif /* merge_units */
-#define cMap_NextObjective(a0) ((void)cMap_NextObjective((MapEntry *)(a0))) /* merge_units */
+#define cMap_NextObjective(a0) ((void)cMap_NextObjective((void *)(a0))) /* merge_units */
+
 
 void cMap_TargetRemoved(Self26C8* s, Obj26C8* o) {
     unsigned char ok = 1;
@@ -61,9 +164,10 @@ void cMap_TargetRemoved(Self26C8* s, Obj26C8* o) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0026C830(void) {}
 #undef cHudTargetManager_GetObjectiveTarget /* merge_units */
+#undef cMap_ObjectiveSelected /* merge_units */
 #undef cMap_NextObjective /* merge_units */
+static inline void merge_flush_func_0026C830(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0026C830 */
 
@@ -78,12 +182,11 @@ struct M_26C8D0 { int id; char pad[0xC]; int f10; };
 struct Buf_26C8D0 { char b0; char text[0x8F]; };
 extern "C" {
 extern unsigned char g_IsMultiplayer;
-extern int g_Hud;
-Hum_26C8D0* nGobjManager_LookupGOBJ_cObjectIdR(M_26C8D0* id);
 #if 0 /* merge_units */
-int cHudTargetManager_GetObjectiveTarget(int a);
+Hum_26C8D0* nGobjManager_LookupGOBJ_cObjectIdR(M_26C8D0* id);
 #endif /* merge_units */
-#define cHudTargetManager_GetObjectiveTarget(a0) (cHudTargetManager_GetObjectiveTarget((MapItem *)(a0))) /* merge_units */
+#define nGobjManager_LookupGOBJ_cObjectIdR(a0) ((Hum_26C8D0 *)nGobjManager_LookupGOBJ_cObjectIdR((int)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -92,10 +195,12 @@ void cHudTargetManager_SetObjectiveTarget(int a, M_26C8D0* m);
 #define cHudTargetManager_SetObjectiveTarget(a0, a1) (cHudTargetManager_SetObjectiveTarget((Sub26C8 *)(a0), (int)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cMap_ObjectiveSelected(S_26C8D0* s);
 #endif /* merge_units */
-#define cMap_ObjectiveSelected(a0) (cMap_ObjectiveSelected((Self26C8 *)(a0))) /* merge_units */
+#define cMap_ObjectiveSelected(a0) (cMap_ObjectiveSelected((Self *)(a0))) /* merge_units */
+
 
 
 void Hud_FormatPlayerCalloutName(Buf_26C8D0* b, int key, int c);
@@ -127,10 +232,10 @@ void cMap_TargetAdded(S_26C8D0* s, M_26C8D0* m)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0026C8D0(void) {}
-#undef cHudTargetManager_GetObjectiveTarget /* merge_units */
+#undef nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */
 #undef cHudTargetManager_SetObjectiveTarget /* merge_units */
 #undef cMap_ObjectiveSelected /* merge_units */
+static inline void merge_flush_func_0026C8D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0026C8D0 */
 
@@ -149,22 +254,16 @@ struct DbObj { VPAD16(a) VPAD4(b) virtual void Draw(); char pad[0x34]; int kind;
 typedef struct { int a, b, c, d; } DbMap;
 typedef struct { float f; DbObj* o; } DbPair;
 typedef struct { char* p; } DbIt;
-struct Scr { char pad[0x60]; unsigned char b60; };
-struct Ctx { Scr* scr; };
 struct HSelf { char pad0[8]; Ctx* ctx; char padC[4]; char cull[4]; int count; DbObj** objs; char pad1C[4]; Mtx mtx; };
 
 extern "C" {
-extern char g_Video[];
-extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
 extern int g_DrawMode;
 extern int D_005382E4;
 extern char g_CameraObject[];
-extern float D_0048B278;
 extern float D_0048B290;
 extern float D_0048B298;
-extern float D_0048B2B0;
 extern Mtx D_0055C0C0;
 extern char D_0055C100;
 int func_00159570(void* l);

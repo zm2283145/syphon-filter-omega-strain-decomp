@@ -1,10 +1,11 @@
 /*
- * main/game: range (2 files, 00135020-001350E0)
+ * SFOGame/Source/game: 3 files, 00135020-00135970
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* headers shared by the blocks below */
+/* merge_units: begin func_00135020 */
+#pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
 #include "alloc_guard.h"
@@ -19,8 +20,6 @@
 int cMemMan_Deallocate();
 int sprintf(void *, const void *, ...);
 
-/* merge_units: begin func_00135020 */
-#pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
 extern void* D_004EA0C0;
@@ -39,7 +38,7 @@ extern "C" void cCollisionSystem_cBox_UnInitStatics(void)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00135020(void) {}
+static inline void merge_flush_func_00135020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00135020 */
 
@@ -327,6 +326,16 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     cFileMan_dtor(&pf, -1);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001350E0(void) {}
+static inline void merge_flush_func_001350E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001350E0 */
+
+/* merge_units: begin func_00135970 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable_base_dtor.h"
+
+DEFINE_VTABLE_BASE_DTOR(std_list_deleter_voidPtr_dtor, D_004D90E0, cMessage_dtor)
+static inline void merge_flush_func_00135970(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00135970 */

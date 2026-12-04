@@ -1,8 +1,54 @@
 /*
- * Libs/SFOLib/Source/skeleton: 8 files, 003AA230-003AA4E0
+ * Libs/SFOLib/Source/skeleton: 9 files, 003AA160-003AA230
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_003AA160 */
+#pragma push /* merge_units */
+#include "types.h"
+/* cSkeletonDataBank_GetSkeletonData */
+typedef struct { char* name; void* skel; } Pt2_SkelEnt;
+typedef struct Pt2_SkelNode { int pad; struct Pt2_SkelNode* next; Pt2_SkelEnt* e; } Pt2_SkelNode;
+extern char D_005429B0[];
+extern void std_list_deleter_voidPtr_begin_void_2(void*, void*);
+#if 0 /* merge_units */
+extern void std_list_cSkeletonDataBankEntryPtr_generic_iterator_1_ctor(void*, void*);
+#endif /* merge_units */
+int * std_list_cSkeletonDataBankEntryPtr_generic_iterator_1_ctor(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void std_list_cSkeletonDataBankEntryPtr_end_void(void*, void*);
+#endif /* merge_units */
+struct IterRet; /* merge_units */
+struct IterContainer; /* merge_units */
+void std_list_cSkeletonDataBankEntryPtr_end_void(struct IterRet* out, struct IterContainer* c); /* merge_units */
+#define std_list_cSkeletonDataBankEntryPtr_end_void(a0, a1) (std_list_cSkeletonDataBankEntryPtr_end_void((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cConstLListIterator_cSkeletonDataBankEntryPtr_ctor(void*, void*);
+#endif /* merge_units */
+Word * cConstLListIterator_cSkeletonDataBankEntryPtr_ctor(); /* merge_units */
+
+extern int strcmp(const char*, const char*);
+
+void* cSkeletonDataBank_GetSkeletonData(void* list, char* name) {
+    Pt2_SkelNode* end[1];
+    Pt2_SkelNode* it[1];
+    void* b[1];
+    int t[1];
+    Pt2_SkelNode* n;
+    std_list_deleter_voidPtr_begin_void_2(b, list);
+    std_list_cSkeletonDataBankEntryPtr_generic_iterator_1_ctor(it, b[0]);
+    for (n = it[0]; std_list_cSkeletonDataBankEntryPtr_end_void(t, list), cConstLListIterator_cSkeletonDataBankEntryPtr_ctor(end, t), n != end[0]; n = n->next) {
+        if (strcmp(n->e->name, name) == 0) return n->e->skel;
+    }
+    return D_005429B0;
+}
+#undef std_list_cSkeletonDataBankEntryPtr_end_void /* merge_units */
+static inline void merge_flush_func_003AA160(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AA160 */
 
 /* merge_units: begin func_003AA230 */
 #pragma push /* merge_units */
@@ -12,7 +58,6 @@
  * until real names are known.
  */
 
-#include "types.h"
 
 Word* cConstLListIterator_cSkeletonDataBankEntryPtr_ctor(Word* dst, Word* src) {
     dst->value = src->value;
@@ -49,7 +94,7 @@ int* std_list_cSkeletonDataBankEntryPtr_generic_iterator_1_ctor(int* dst, int va
     return dst;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003AA270(void) {}
+static inline void merge_flush_func_003AA270(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AA270 */
 
@@ -75,7 +120,7 @@ int cSkeletonDataBank_AddSkeletonData_charP_cHogFileR(int skel, int arg, int nam
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003AA290(void) {}
+static inline void merge_flush_func_003AA290(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AA290 */
 
@@ -108,17 +153,20 @@ extern void std_list_cSkeletonDataBankEntryPtr_begin(SkIt* out, SkList* l);
 void std_list_cSkeletonDataBankEntryPtr_begin(Iter* out, PtrVec* v); /* merge_units */
 #define std_list_cSkeletonDataBankEntryPtr_begin(a0, a1) (std_list_cSkeletonDataBankEntryPtr_begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern SkIt* cLListIterator_cSkeletonDataBankEntryPtr_ctor(SkIt* dst, SkIt* src);
 #endif /* merge_units */
 Word* cLListIterator_cSkeletonDataBankEntryPtr_ctor(Word* dst, Word* src); /* merge_units */
 #define cLListIterator_cSkeletonDataBankEntryPtr_ctor(a0, a1) ((SkIt *)cLListIterator_cSkeletonDataBankEntryPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_list_cSkeletonDataBankEntryPtr_end_void_2(SkIt* out, SkList* l);
 #endif /* merge_units */
 void std_list_cSkeletonDataBankEntryPtr_end_void_2(Iter* out, Tree* t); /* merge_units */
 #define std_list_cSkeletonDataBankEntryPtr_end_void_2(a0, a1) (std_list_cSkeletonDataBankEntryPtr_end_void_2((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
 
 extern void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(SkIt* out, SkList* l, SkIt* first, SkIt* last);
 void cSkeletonDataBank_Clear(SkList* l);

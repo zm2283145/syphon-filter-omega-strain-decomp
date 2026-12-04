@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/human: 4 files, 00196480-00197310
+ * SFOGame/Source/human: 6 files, 00196480-00197380
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -102,15 +102,18 @@ extern "C" {
 extern char D_004DFD80[];
 #endif /* merge_units */
 #define D_004DFD80 ((char*)&D_004DFD80) /* merge_units */
+
 #if 0 /* merge_units */
 extern char D_004E0840[];
 #endif /* merge_units */
 #define D_004E0840 ((char*)&D_004E0840) /* merge_units */
+
 extern char D_004DA910[]; 
 #if 0 /* merge_units */
 extern char D_004E0160[];
 #endif /* merge_units */
 #define D_004E0160 ((char*)&D_004E0160) /* merge_units */
+
 
 extern char g_ActorActionMsgClass[]; extern char g_CasEventMsgClass[]; extern char D_004DA950[];
 extern char D_00542B60[]; extern char D_004DA930[];
@@ -128,11 +131,7 @@ extern signed char D_004EEFC8; extern signed char D_004EEFD0;
 extern float g_DefaultMotionTransition;
 void cMessage_ctor_cMessageNameR(void* m, void* t);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
-#if 0 /* merge_units */
 void* cMessage_dtor(void* m, short f);
-#endif /* merge_units */
-void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
 void cAssocArray_cString16N_3_int_Find(It_L* out, int* tree, Name_L* key);
 void cAssocArray_cString16N_3_int_End(It_L* out, int* tree);
@@ -869,6 +868,7 @@ unsigned char Secondary_RequestOneShot(Ob2_L* o, Name_L* n, unsigned char kind, 
 unsigned char Secondary_RequestOneShot(void*, void*, unsigned char, void*); /* merge_units */
 #define Secondary_RequestOneShot(a0, a1, a2, a3) (Secondary_RequestOneShot((void *)(a0), (void *)(a1), (a2), (void *)(a3))) /* merge_units */
 
+
 void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(SMsg_L* m, void* req, V4_L* pos);
 void* cFileMan_dtor(void* p, short f);
 void cGameSystem_PushWeaponCam(void* w, MA_L* a, int f);
@@ -1084,7 +1084,6 @@ extern "C" void Melee_StartAttack(MA_L* a, MA_L* t, int flag)
 #undef D_004DFD80 /* merge_units */
 #undef D_004E0840 /* merge_units */
 #undef D_004E0160 /* merge_units */
-#undef cMessage_dtor /* merge_units */
 #undef Secondary_RequestOneShot /* merge_units */
 static inline void merge_flush_func_00196480(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1127,15 +1126,12 @@ typedef struct { MSG_HDR_S7; int id; char pad28[8]; Q_S7 pos; } MsgT_S7;
 extern "C" {
 extern char D_004EEED0[]; extern char D_004DA8D0[]; 
 extern char D_0049DFE0[];
-#if 0 /* merge_units */
-void* cMessage_dtor(void* m, short f);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
 unsigned char Secondary_RequestOneShot(Ob2_S7* o, Name_S7* n, unsigned char kind, AEv_S7* p);
 #endif /* merge_units */
 #define Secondary_RequestOneShot(a0, a1, a2, a3) (Secondary_RequestOneShot((void *)(a0), (void *)(a1), (a2), (void *)(a3))) /* merge_units */
+
 
 }
 
@@ -1197,7 +1193,6 @@ extern "C" void cHuman_ThrowStar(SA_S7* a, int* id, Q_S7* pos)
 }
 
 #pragma pop
-#undef cMessage_dtor /* merge_units */
 #undef Secondary_RequestOneShot /* merge_units */
 static inline void merge_flush_func_00197140(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1212,3 +1207,102 @@ DEFINE_VTABLE2_BASE_DTOR(cNetThrowStarMsg_dtor, D_004DA8D0, D_004DCF10, cMessage
 static inline void merge_flush_func_00197310(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00197310 */
+
+/* merge_units: begin func_00197380 */
+#pragma push /* merge_units */
+typedef struct { void* vtable; char base[0x20]; int id; signed char b; char pad29[3]; } Msg_197380;
+typedef struct { char pad[0x4C]; int classKey; } G_197380;
+extern int g_HumanActorClassKey;
+extern signed char* D_005061D0;
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Msg_197380* msg, void* name);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cMessage_dtor(void* msg, short flags);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+extern void cNetMsg_GetGOBJ(int* out);
+#if 0 /* merge_units */
+extern void Melee_StartAttack(G_197380* g, int id, int b);
+#endif /* merge_units */
+#define Melee_StartAttack(a0, a1, a2) (Melee_StartAttack((void *)(a0), (void *)(a1), (a2))) /* merge_units */
+
+static inline void ReadS8_197380(signed char* out) { signed char v = *D_005061D0; D_005061D0++; *out = v; }
+static inline void ReadI_197380(int* out) { int t; cNetMsg_GetGOBJ(&t); *out = t; }
+void MeleeMsg_CreateFromNet(G_197380* g)
+{
+    Msg_197380 msg;
+    signed char* bp;
+    int* ip;
+    cMessage_ctor_cMessageNameR(&msg, D_004EEEE8);
+    msg.vtable = D_004DA8F0;
+    {
+        int t;
+        cNetMsg_GetGOBJ(&t);
+        bp = &msg.b;
+        ip = &msg.id;
+        ReadS8_197380(bp);
+        *ip = t;
+    }
+    if (g && g->classKey == g_HumanActorClassKey) Melee_StartAttack(g, *ip, *bp != 0);
+    msg.vtable = D_004DCF10;
+    cMessage_dtor(&msg, 0);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef Melee_StartAttack /* merge_units */
+static inline void merge_flush_func_00197380(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00197380 */
+
+/* merge_units: begin func_00197440 */
+#pragma push /* merge_units */
+typedef struct { void* vtable; char base[0x20]; int id; char pad28[8]; Q pos; } Msg_197440;
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Msg_197440* msg, void* name);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void* cMessage_dtor(void* msg, short flags);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+
+extern void cNetMsg_GetID(int* out);
+extern void cNetMsg_GetVector(Q* out);
+extern void* cHuman_SubclassId(void);
+extern int cGOBJ_CheckSubclassID(void* self, void* key);
+#if 0 /* merge_units */
+extern void cHuman_ThrowStar(void* self, int* id, Q* pos);
+#endif /* merge_units */
+#define cHuman_ThrowStar(a0, a1, a2) (cHuman_ThrowStar((void *)(a0), (a1), (void *)(a2))) /* merge_units */
+
+void StarThrowMsg_CreateFromNet(void* self)
+{
+    Msg_197440 msg;
+    int* ip;
+    Q* qp;
+    cMessage_ctor_cMessageNameR(&msg, D_004EEED0);
+    msg.vtable = D_004DA8D0;
+    ip = &msg.id;
+    *ip = -1;
+    cNetMsg_GetID(ip);
+    qp = &msg.pos;
+    cNetMsg_GetVector(qp);
+    if (self && cGOBJ_CheckSubclassID(self, cHuman_SubclassId())) cHuman_ThrowStar(self, ip, qp);
+    msg.vtable = D_004DCF10;
+    cMessage_dtor(&msg, 0);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef cHuman_ThrowStar /* merge_units */
+static inline void merge_flush_func_00197440(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00197440 */

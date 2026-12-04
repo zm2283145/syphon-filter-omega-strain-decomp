@@ -1,5 +1,40 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Rescan after dtor cleanup, npc API fixes and GUI names
+
+A full rescan (lookahead 3) after the destructor API cleanup retains **47 more
+reductions: 4,500 -> 4,453 units** (485 fewer than the original 4,938), from
+42 accepted groups (89 units -> 42). Gains include human -5; path,
+scriptBase, GuiStartMenu, gameSound_msg and gameFrontEnd -3 each; guiManager,
+hotbox, GuiSaveAgentWidget, GuiMissionSetup, GuiAgentModify, game,
+GameParticle, weapon and particle -2 each; and single reductions in about 20
+other modules (AgentData, map, ska, skeleton, NetNPC, GuiKeyboard, ...).
+**GuiObjectives** is now a single file at its original path
+(`src/SFOGame/Source/GuiObjectives.c`). The inventory reports 75 complete
+modules (70 original-path, 5 inferred) and no required moves.
+
+Shared API cleanup (codegen neutral):
+
+- `Global_ResetNpc` is declared and defined as `void Global_ResetNpc(void*)`
+  in npc_5/npc_6, which joins those units;
+- `include/vtable_base_dtor.h` adds `DEFINE_VTABLE_BASE_DTOR_PV`, which
+  declares the vtable as `extern void* const sym[]`; npc_5 and npc_22 use
+  it, which joins npc_4 -> npc_5 and npc_21 -> npc_22.
+
+A function-pointer cast to reuse the result of `void` npc APIs was tried and
+rejected: MetroWerks emits an indirect `jalr` (+8 bytes).
+
+Names recovered (token-only renames, also in `config/symbol_addrs.txt`):
+`GuiCommonCanvas_ProcessInputEvent` (0x00465A40), `GuiTextWidget_SetFont`
+(0x0041C010), `GuiMissionList_SetLobbyList` (0x002ACC80) and
+`GuiWidget_GetInterface` (0x0032C110).
+
+The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/dtorclean/`.
+
 ## Carried call macros, C-mode pins and dtor API cleanup
 
 This batch retains **23 more reductions: 4,523 -> 4,500 units** (438 fewer

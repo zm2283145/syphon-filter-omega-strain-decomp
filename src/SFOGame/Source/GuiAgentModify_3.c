@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiAgentModify: 35 files, 00344AA0-00346180
+ * SFOGame/Source/GuiAgentModify: 38 files, 00344AA0-00346B80
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -399,19 +399,25 @@ static inline void merge_flush_func_00346140(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct { char pad[0x3C]; } G3E_00346180;
 struct Elem60Erase;
+#if 0 /* merge_units */
 extern struct Elem60Erase* cSplinedMotion_Scalar0To1_opAssign(struct Elem60Erase* p, const struct Elem60Erase* x);
+#endif /* merge_units */
+#define cSplinedMotion_Scalar0To1_opAssign(a0, a1) ((struct Elem60Erase *)cSplinedMotion_Scalar0To1_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
 void func_00346180(G3E_00346180* p, int n, int x) {
     for (; n != 0; n--) {
         cSplinedMotion_Scalar0To1_opAssign((struct Elem60Erase*)p, (const struct Elem60Erase*)x);
         p++;
     }
 }
+#undef cSplinedMotion_Scalar0To1_opAssign /* merge_units */
 static inline void merge_flush_func_00346180(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00346180 */
 
 /* merge_units: begin func_003461E0 */
 #pragma push /* merge_units */
+#define cSplinedMotion_Scalar0To1_opAssign(a0, a1) ((struct Elem60Erase *)cSplinedMotion_Scalar0To1_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
 typedef struct Rec3C {
     char b[0x3C];
 } Rec3C;
@@ -425,6 +431,7 @@ Rec3C* func_003461E0(Rec3C* first, Rec3C* last, Rec3C* destEnd) {
     }
     return destEnd;
 }
+#undef cSplinedMotion_Scalar0To1_opAssign /* merge_units */
 static inline void merge_flush_func_003461E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003461E0 */
@@ -565,3 +572,47 @@ DEFINE_VECTOR_DESTROY_DTOR(func_00346A90, std_vector_deleter_cSkaSwitchValue_cle
 static inline void merge_flush_func_00346A90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00346A90 */
+
+/* merge_units: begin func_00346B80 */
+#pragma push /* merge_units */
+void func_00346B80(char* self) {
+    *(int*)(self + 4) = 0;
+}
+static inline void merge_flush_func_00346B80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00346B80 */
+
+/* merge_units: begin func_00346B90 */
+#pragma push /* merge_units */
+typedef struct { char b[0x3C]; } E346;
+typedef struct { int a; int count; E346* data; } H346;
+#if 0 /* merge_units */
+extern void cSkaSliderValue_dtor(E346* e, int flags);
+#endif /* merge_units */
+#define cSkaSliderValue_dtor(a0, a1) (cSkaSliderValue_dtor((void *)(a0), (a1))) /* merge_units */
+
+void func_00346B90(H346* h)
+{
+    E346* begin = h->data;
+    E346* e = begin + h->count;
+    while (begin < e) {
+        e--;
+        cSkaSliderValue_dtor(e, -1);
+    }
+    h->count = 0;
+}
+#undef cSkaSliderValue_dtor /* merge_units */
+static inline void merge_flush_func_00346B90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00346B90 */
+
+/* merge_units: begin func_00346C10 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_new.h"
+
+extern "C" { char D_004BA130[] = "guiWidget.hh"; }
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiAgentModify_Create, 0x160, D_004BA130, GuiAgentModify_ctor)
+static inline void merge_flush_func_00346C10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00346C10 */

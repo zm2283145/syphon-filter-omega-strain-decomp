@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/xdrawprim: 3 files, 003701B0-00370CC0
+ * Libs/SFOLib/Source/xdrawprim: 6 files, 003701B0-00371110
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -18,6 +18,7 @@ extern void XLib_ApplyContext(S* o, unsigned int flags);
 #endif /* merge_units */
 void XLib_ApplyContext(void*, unsigned int); /* merge_units */
 #define XLib_ApplyContext(a0, a1) (XLib_ApplyContext((void *)(a0), (a1))) /* merge_units */
+
 
 extern char D_00538080[];
 extern char D_00537F80[];
@@ -120,6 +121,7 @@ typedef struct { char pad[8]; u64_t f8; char pad10[0x1010]; int cur; char pad102
 extern void XLib_ApplyContext(S_00370550* o, unsigned int flags);
 #endif /* merge_units */
 #define XLib_ApplyContext(a0, a1) (XLib_ApplyContext((void *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -263,6 +265,7 @@ extern "C" unsigned int D_00538080[];
 #endif /* merge_units */
 #define D_00538080 ((unsigned int*)&D_00538080) /* merge_units */
 
+
 extern "C" int D_005380F8[];
 extern "C" int D_00538170;
 extern "C" int D_005381C4;
@@ -270,6 +273,7 @@ extern "C" int D_005381C4;
 extern "C" char D_00537F80[];
 #endif /* merge_units */
 #define D_00537F80 ((char*)&D_00537F80) /* merge_units */
+
 
 extern "C" int D_004932C0[];
 extern "C" int D_004932E0[];
@@ -279,10 +283,12 @@ extern "C" unsigned long* cDmaMan_BeginChain_eDmaChannel_int(void* dma, int ch, 
 #endif /* merge_units */
 #define cDmaMan_BeginChain_eDmaChannel_int(a0, a1, a2) ((unsigned long *)cDmaMan_BeginChain_eDmaChannel_int((a0), (unsigned char)(a1), (a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void cDmaMan_EndChain_int_ulongP(void* dma, int ch, unsigned long* p);
 #endif /* merge_units */
 #define cDmaMan_EndChain_int_ulongP(a0, a1, a2) (cDmaMan_EndChain_int_ulongP((a0), (unsigned char)(a1), (void *)(a2))) /* merge_units */
+
 
 
 inline unsigned long DMATAG3(int qwcnt, eDmaTagIDs tagid, int nxtaddr)
@@ -385,3 +391,167 @@ extern "C" void XLib_DrawDma(XLib* self, const cVector* verts, const tIRGBA* col
 static inline void merge_flush_func_00370CC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00370CC0 */
+
+/* merge_units: begin func_00371110 */
+#pragma push /* merge_units */
+typedef struct { char pad[0x1030]; int n; int pad1034; int base; int* arr; int pend; } S371110;
+int XLib_ValidateBatch(S371110* o)
+{
+    if (o->n > 0 && o->pend > 0) {
+        o->arr[o->n - 1] = o->pend;
+        o->pend = 0;
+    }
+    return o->arr[o->n - o->base] > 0;
+}
+static inline void merge_flush_func_00371110(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00371110 */
+
+/* merge_units: begin func_00371170 */
+#pragma push /* merge_units */
+typedef struct { int pad[0x3F6]; int aFD8; int padFDC; int aFE0; int aFE4; char padFE8[0x10]; } E371170;
+typedef struct { char pad[0x1020]; int cur; char pad1024[0xBC]; unsigned int a10E0; } S371170;
+#if 0 /* merge_units */
+extern int XLib_ValidateBatch(S371170* o);
+#endif /* merge_units */
+#define XLib_ValidateBatch(a0) (XLib_ValidateBatch((void *)(a0))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void XLib_ApplyContext(S371170* o, unsigned int flags);
+#endif /* merge_units */
+#define XLib_ApplyContext(a0, a1) (XLib_ApplyContext((void *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void XLib_DrawDma(S371170* o, int a, int b, int c, int d, int e, int f, int g, int h, int i);
+#endif /* merge_units */
+#define XLib_DrawDma(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9) (XLib_DrawDma((void *)(a0), (void *)(a1), (void *)(a2), (void *)(a3), (void *)(a4), (a5), (a6), (a7), (a8), (unsigned int)(a9))) /* merge_units */
+
+void XLib_DrawSprites(S371170* o)
+{
+    if (XLib_ValidateBatch(o)) {
+        E371170* e;
+        XLib_ApplyContext(o, o->a10E0 | 0x40000);
+        e = (E371170*)((char*)o + o->cur * 56);
+        XLib_DrawDma(o, e->aFD8, e->aFE0, e->aFE4, 0, 2, 6, 0x412412, 6, 0x14);
+    }
+}
+#undef XLib_ValidateBatch /* merge_units */
+#undef XLib_ApplyContext /* merge_units */
+#undef XLib_DrawDma /* merge_units */
+static inline void merge_flush_func_00371170(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00371170 */
+
+/* merge_units: begin func_00371200 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void XLib_ApplyContext(S* o, unsigned int flags);
+#endif /* merge_units */
+#define XLib_ApplyContext(a0, a1) (XLib_ApplyContext((void *)(a0), (a1))) /* merge_units */
+
+
+
+#undef EMIT_BODY /* merge_units */
+#define EMIT_BODY(TAG, REGS, MC, NQ)                                                   \
+    cVU1Man_NewProgBatch(D_00538080);                                                        \
+    cVU1Man_RequestProg(D_00538080, MC);                                              \
+    ep = (E*)((char*)o + o->cur * 56 + 0xFB0);                                        \
+    cDmaMan_RegisterModel(D_00537F80, D_00492F70);                                            \
+    p = (QW*)cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 1, o->base * NQ);                              \
+    for (i = 0; i < o->base; i++) {                                                   \
+        int k = i + (o->n - o->base);                                                 \
+        m = o->arr[k];                                                                \
+        if (m != 0) {                                                                 \
+            ep->pk[k].tag = (long long)m | (0x8000 | ((u64_t)TAG << 32));            \
+            ep->pk[k].regs = o->f8 | REGS;                                            \
+            addr = 0;                                                                 \
+            p = Emit(p, 0xC, addr, (int)&ep->pk[k]);                                  \
+            addr += 0xC;                                                              \
+            p->a = DMATAG3(m, 3, b);                                            \
+            p->b = (u64_t)(unsigned int)(addr | 0x8000 | (m << 16) | 0x6C000000) << 32; \
+            addr += m;                                                                \
+            b += m * 16;                                                              \
+            p++;                                                                      \
+            if (c) {                                                                  \
+                p = Emit(p, m, addr, c);                                              \
+                c += m * 16;                                                          \
+                addr += m;                                                            \
+            }                                                                         \
+            if (d) {                                                                  \
+                p = Emit(p, m, addr, d);                                              \
+                d += m * 16;                                                          \
+                addr += m;                                                            \
+            }                                                                         \
+            if (f) {                                                                  \
+                p = Emit(p, m, addr, f);                                              \
+                f += m * 16;                                                          \
+            }                                                                         \
+            p->a = 0x10000000;                                                        \
+            p->b = (u64_t)(unsigned int)cVU1Man_GetMSCAL(D_00538080, MC) << 32;          \
+            p++;                                                                      \
+        }                                                                             \
+    }                                                                                 \
+    cDmaMan_EndChain_int_ulongP(D_00537F80, 1, p);
+
+static inline void Draw3_1200(S* o, E* e)
+{
+    int b;
+    E* ep;
+    int i;
+    QW* p;
+    int m;
+    int addr;
+    int c;
+    int f;
+    int d;
+    f = e->aFE4;
+    c = e->aFE0;
+    b = e->aFD8;
+    d = 0;
+    if (o->base == 0) return;
+    EMIT_BODY(0x30024000, 0x412, 2, 5)
+}
+
+static inline void Draw2_1200(S* o, E* e)
+{
+    int b;
+    E* ep;
+    int i;
+    QW* p;
+    int m;
+    int addr;
+    int c;
+    int f;
+    int d;
+    c = e->aFE0;
+    b = e->aFD8;
+    d = 0;
+    f = 0;
+    if (o->base == 0) return;
+    EMIT_BODY(0x20024000, 0x41, 1, 4)
+}
+
+void XLib_DrawStrip(S* o)
+{
+    E* e;
+
+    if (o->n > 0 && o->pend > 0) {
+        o->arr[o->n - 1] = o->pend;
+        o->pend = 0;
+    }
+    if (o->arr[o->n - o->base] > 0) {
+        if ((o->a10E0 & 0x400) || (o->a10E0 & 0x1000)) return;
+        XLib_ApplyContext(o, o->a10E0 | 0x40000);
+        e = (E*)((char*)o + 0xFB0 + o->cur * 56);
+        if (o->a10E0 & 1) {
+            Draw3_1200(o, e);
+        } else {
+            Draw2_1200(o, e);
+        }
+    }
+}
+#undef XLib_ApplyContext /* merge_units */
+static inline void merge_flush_func_00371200(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00371200 */

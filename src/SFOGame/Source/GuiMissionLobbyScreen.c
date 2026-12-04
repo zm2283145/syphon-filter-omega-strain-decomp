@@ -30,7 +30,7 @@ extern void *cDME_GetLobby(void);
 extern void SFOLobby_LobbySetDisplay(void *p, int v);
 extern void GuiArrayWidget_SetSelected(void *p, int a, int b);
 extern void GuiMissionList_SetDisplayMode(void *p, unsigned char mode);
-extern void func_002ACC80(void *p, void *cur);
+extern void GuiMissionList_SetLobbyList(void *p, void *cur);
 
 void GuiMissionLobbyScreen_SetDisplayMode(Obj *o, unsigned char mode)
 {
@@ -53,7 +53,7 @@ void GuiMissionLobbyScreen_SetDisplayMode(Obj *o, unsigned char mode)
     if (o->ui) {
         GuiArrayWidget_SetSelected(o->ui, 0, 0);
         GuiMissionList_SetDisplayMode(o->ui, mode);
-        func_002ACC80(o->ui, o->cur);
+        GuiMissionList_SetLobbyList(o->ui, o->cur);
     }
 }
 static inline void merge_flush_func_0033D8E0(void) {} /* merge_units */

@@ -9,7 +9,7 @@
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cAIModeChangeMsg_dtor, D_004D92E0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cAIModeChangeMsg_dtor, D_004D92E0, cMessage_dtor)
 static inline void merge_flush_func_00148580(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00148580 */
@@ -23,7 +23,7 @@ static inline void merge_flush_func_00148580(void) {} /* merge_units */
 
 #include "npc_types.h"
 
-extern int Global_ResetNpc(cNPC* npc);
+extern void Global_ResetNpc(void* g);
 
 /* Script: ResetNpc(npc). */
 int Script_ResetNpc(NpcScriptArgs* args) {

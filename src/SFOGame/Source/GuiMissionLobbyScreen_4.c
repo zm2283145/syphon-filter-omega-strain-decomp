@@ -86,10 +86,10 @@ typedef struct {
 } T3F050;
 extern void GuiScreen_Sleep(T3F050* self);
 #if 0 /* merge_units */
-extern void func_002ACC80(void* p, int f);
+extern void GuiMissionList_SetLobbyList(void* p, int f);
 #endif /* merge_units */
-int func_002ACC80(int, int); /* merge_units */
-#define func_002ACC80(a0, a1) ((void)func_002ACC80((int)(a0), (a1))) /* merge_units */
+int GuiMissionList_SetLobbyList(int, int); /* merge_units */
+#define GuiMissionList_SetLobbyList(a0, a1) ((void)GuiMissionList_SetLobbyList((int)(a0), (a1))) /* merge_units */
 
 extern void SFOLobbyList_ClearAndCompactList(L3F050* l);
 #if 0 /* merge_units */
@@ -103,14 +103,14 @@ void GuiMissionLobbyScreen_onSleep(T3F050* self)
     GuiScreen_Sleep(self);
     self->fA8 = 0;
     if (self->p88)
-        func_002ACC80(self->p88, 0);
+        GuiMissionList_SetLobbyList(self->p88, 0);
     SFOLobbyList_ClearAndCompactList(&self->l0);
     SFOLobbyList_ClearAndCompactList(&self->l1);
     SFOLobbyList_ClearAndCompactList(&self->l2);
     self->b78 = 0;
     Gui_Canvas()->flags &= ~3;
 }
-#undef func_002ACC80 /* merge_units */
+#undef GuiMissionList_SetLobbyList /* merge_units */
 #undef Gui_Canvas /* merge_units */
 static inline void merge_flush_func_0033F050(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -118,7 +118,7 @@ static inline void merge_flush_func_0033F050(void) {} /* merge_units */
 
 /* merge_units: begin func_0033F0C0 */
 #pragma push /* merge_units */
-extern int func_002ACC80(int, int);
+extern int GuiMissionList_SetLobbyList(int, int);
 #if 0 /* merge_units */
 extern int Gui_Canvas(void);
 #endif /* merge_units */
@@ -137,7 +137,7 @@ int GuiMissionLobbyScreen_ExitLobbyScreen(int a0) {
     cond = a0 == 0;
     a1 = 0;
     if (cond) goto L0033F0F0;
-    v0 = func_002ACC80(a0, a1);
+    v0 = GuiMissionList_SetLobbyList(a0, a1);
 L0033F0F0:;
     v0 = Gui_Canvas();
     v1 = *(int*)((char*)v0 + 104);

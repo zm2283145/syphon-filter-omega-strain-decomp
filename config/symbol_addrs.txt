@@ -13477,3 +13477,7 @@ cLightSrc_Update = 0x001479A0; // type:func
 cSpecFx_SfxUpdate = 0x00147A00; // type:func
 cSpecFx_SfxRender = 0x00147A10; // type:func
 cCharActionMsg_ObjectId_Int_dtor_2 = 0x00186670; // type:func
+GuiCommonCanvas_ProcessInputEvent = 0x00465A40; // type:func
+GuiTextWidget_SetFont = 0x0041C010; // type:func
+GuiMissionList_SetLobbyList = 0x002ACC80; // type:func
+GuiWidget_GetInterface = 0x0032C110; // type:func

@@ -21,6 +21,31 @@ class CompilerSelectionTests(unittest.TestCase):
     def write_overrides(self, value):
         self.config.write_text(json.dumps(value))
 
+    def write_untracked(self, text):
+        path = self.root / "untracked_asm.txt"
+        path.write_text(text)
+        return path
+
+    def test_untracked_asm_missing_file_is_empty(self):
+        self.assertEqual(configure.untracked_asm(self.root / "none.txt", self.subs), set())
+
+    def test_untracked_asm_reads_plain_asm_units(self):
+        path = self.write_untracked("# header\n0x310000  # comment\n\n")
+        self.assertEqual(configure.untracked_asm(path, self.subs), {0x310000})
+
+    def test_untracked_asm_rejects_non_asm_units(self):
+        path = self.write_untracked("0x300000\n")
+        with self.assertRaisesRegex(SystemExit, "not a plain asm subsegment"):
+            configure.untracked_asm(path, self.subs)
+
+    def test_untracked_asm_rejects_unknown_and_handwritten(self):
+        with self.assertRaisesRegex(SystemExit, "not a plain asm subsegment"):
+            configure.untracked_asm(self.write_untracked("0x310004\n"), self.subs)
+        with self.assertRaisesRegex(SystemExit, "handwritten"):
+            configure.untracked_asm(self.write_untracked("0x310000\n"), self.subs, {0x310000})
+        with self.assertRaisesRegex(SystemExit, "expected a splat start"):
+            configure.untracked_asm(self.write_untracked("asm/410000\n"), self.subs)
+
     def test_missing_config_preserves_default(self):
         self.assertEqual(configure.compiler_overrides(self.config, self.subs), {})
 

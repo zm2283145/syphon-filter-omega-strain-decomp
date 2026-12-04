@@ -1,9 +1,13 @@
 # Functions that remain assembly
 
 By the owner's decision of 2026-12-03, the last three unmatched functions of
-SCUS_972.64 stay as assembly units. The final state of the main executable is
-**14,348 of 14,351 functions matched in C**; the retail SHA-256 still verifies
-with these three built from assembly.
+SCUS_972.64 stay as assembly units, and (Option A, chosen the same day) they
+are excluded from the progress report. The report therefore shows
+**14,348 / 14,348 functions and 3,660,472 / 3,660,472 code bytes: 100 % of the
+tracked set**. Three functions (592 bytes) are kept as assembly and excluded;
+they are not counted as matched. Of the executable's 14,351 functions,
+14,348 are built from C. The retail SHA-256 still verifies with these three
+built from assembly.
 
 | Function | Address | Size | Unit |
 | --- | --- | --- | --- |
@@ -33,5 +37,17 @@ game code.
 The compilers that produced these functions do not appear to be public, and
 the likelihood that they still exist somewhere is almost zero. The functions
 therefore stay as assembly; no further matching effort is planned unless the
-producing toolchain turns up. No source, splat or build configuration was
-changed for this decision.
+producing toolchain turns up.
+
+## What changed in the build configuration
+
+Only the progress report. `config/untracked_asm.txt` lists the two asm units
+(`0x216ED8` = `asm/316ED8`, `0x223660` = `asm/323660`); `configure.py` still
+assembles and links them exactly as before but does not list them in
+`objdiff.json`. No source, `config/splat.yaml` or link change was made: the
+rebuilt executable and its SHA-256 are unchanged. Consequently the report's
+code total (3,660,472 bytes) is 592 bytes less than the code of the executable
+(3,661,064 bytes), its function total is 14,348 instead of 14,351, and its unit
+total is 4,975 instead of 4,977. The units are not in `config/handwritten.txt`:
+they are compiler output, not hand-written assembly. To track them again,
+remove their lines from `config/untracked_asm.txt` and re-run `configure.py`.

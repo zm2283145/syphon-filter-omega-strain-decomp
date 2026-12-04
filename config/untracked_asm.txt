@@ -1,0 +1,12 @@
+# Plain assembly units left out of the progress report (one splat.yaml ROM start
+# per line; "#" starts a comment).
+#
+# These functions are compiler output, not hand-written assembly. Their compilers
+# are not obtainable, so by the owner's decision of 2026-12-03 they are kept as
+# assembly (see docs/remaining_assembly.md). The units are still assembled and
+# linked exactly like every other asm unit - the executable and its SHA-256 do
+# not change - but configure.py does not list them in objdiff.json, so the
+# progress report counts neither their functions nor their code (592 bytes).
+# Only plain asm subsegments may be listed (not config/handwritten.txt units).
+0x216ED8  # asm/316ED8: CalcCostFunc (324 bytes)
+0x223660  # asm/323660: NellyLog2 (116 bytes), NellyInvLog2 (152 bytes)

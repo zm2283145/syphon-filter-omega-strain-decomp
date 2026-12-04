@@ -203,6 +203,36 @@ def compiler_overrides(path, subs):
     return overrides
 
 
+def untracked_asm(path, subs, handwritten=()):
+    """Read config/untracked_asm.txt: plain asm units left out of the report.
+
+    Each line is a splat start of an asm subsegment (``#`` starts a comment).
+    Such a unit is still assembled and linked exactly as before; it is only
+    not listed in objdiff.json, so the progress report neither counts its
+    functions nor its code.
+    """
+    if not path.exists():
+        return set()
+    asm_units = {start for start, typ, _ in subs if typ == "asm"}
+    starts = set()
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        try:
+            start = int(line, 0)
+        except ValueError:
+            sys.exit(f"{path}:{number}: expected a splat start address, got {line!r}")
+        if start not in asm_units:
+            sys.exit(f"{path}:{number}: {start:#x} is not a plain asm subsegment in config/splat.yaml")
+        if start in handwritten:
+            sys.exit(f"{path}:{number}: {start:#x} is listed in config/handwritten.txt; it cannot also be untracked")
+        if start in starts:
+            sys.exit(f"{path}:{number}: {start:#x} is listed twice")
+        starts.add(start)
+    return starts
+
+
 def same_invocation(path, subs, overrides):
     """{unit: [earlier units]} of config/same_invocation.json: each listed unit is
     compiled in ONE Metrowerks invocation after the earlier units' sources, as the
@@ -439,6 +469,7 @@ def main():
             line = line.split("#", 1)[0].strip()
             if line:
                 handwritten.add(int(line, 0))
+    untracked = untracked_asm(CONFIG / "untracked_asm.txt", subs, handwritten)
     for start, typ, name in subs:
         vram = start + seg_vram
         cats = categories(name, vram, ranges)
@@ -489,6 +520,10 @@ def main():
                 link = obj.with_suffix(".link.o")
                 relinks.append((obj, link, vram, vram))
             link_objs.append(link)
+            if typ == "asm" and start in untracked:
+                # assembled and linked as above, but left out of the progress
+                # report by owner decision (config/untracked_asm.txt)
+                continue
             if typ in ("asm", "hasm"):
                 units.append({"name": f"asm/{start + 0x100000:06X}", "target_path": str(obj).replace("\\", "/"),
                               "metadata": {"progress_categories": cats, "auto_generated": True}})

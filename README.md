@@ -12,7 +12,11 @@ locally in git-ignored folders.
 
 See [PROGRESS.md](PROGRESS.md) for the current match percentage, evidence and
 open decisions, and [DECOMP_DEV.md](DECOMP_DEV.md) for listing on decomp.dev.
-The three functions that stay assembly by the owner's decision are listed in
+The progress report shows **14,348 / 14,348 functions and 3,660,472 /
+3,660,472 code bytes (100 %) of the tracked set**. Three functions (592 bytes:
+`CalcCostFunc`, `NellyLog2`, `NellyInvLog2`) are compiler output kept as
+assembly by the owner's decision and are excluded from that set; they are still
+assembled and linked, and the rebuilt executable matches retail. See
 [docs/remaining_assembly.md](docs/remaining_assembly.md).
 To continue the work, start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
@@ -164,7 +168,9 @@ python tools/publish_report.py   # -> progress/report.json (commit it; CI upload
 
 `objdiff.json` lists one unit per C file (target = the retail code of that
 range, assembled from splat's output; base = the compiled C) and one unit per
-remaining asm chunk (target only, counted as not yet decompiled). Open the
+remaining asm chunk (target only, counted as not yet decompiled), except the
+asm units listed in `config/untracked_asm.txt`, which are built and linked but
+left out of the report. Open the
 repository folder in the objdiff GUI to diff functions interactively.
 
 ## Automatic decompilation of simple functions

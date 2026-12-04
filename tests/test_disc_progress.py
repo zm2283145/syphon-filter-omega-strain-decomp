@@ -1,10 +1,29 @@
 import struct
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from tools import disc_progress as dp
 
 
 class ComponentReportTests(unittest.TestCase):
+    def test_match_requires_complete_independent_rebuild(self):
+        blob = struct.pack("<I", 0x4a010000) + bytes(8)
+        entry = dict(name="VU0/set_0", group="vu0", group_name="VU0", sections=dp.vif_sections(blob))
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "example.vu"
+            path.write_text("source", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "first difference at 0xb"):
+                dp.verify_source(entry, blob, path, lambda _: blob[:-1] + b"x")
+            self.assertNotIn("source_sha256", entry)
+            dp.verify_source(entry, blob, path, {"source": blob}.__getitem__)
+        report = dp.make_report("VU", [entry])
+        self.assertEqual(report["measures"]["matched_code"], "8")
+        self.assertEqual(report["measures"]["complete_data"], "4")
+        self.assertEqual(report["measures"]["complete_units"], 2)
+        self.assertEqual(report["categories"][-1]["measures"], report["measures"])
+        self.assertTrue(all(u["metadata"]["complete"] for u in report["units"]))
+
     def test_vif_separates_microinstructions_from_control_and_constants(self):
         # NOP, MPG(two instruction pairs), STROW(four constants), NOP.
         blob = struct.pack("<2I", 0, 0x4a020000) + bytes(16)

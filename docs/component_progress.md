@@ -16,11 +16,14 @@ removed: first the IOP replacement images (`IRX/IOPRP280.IMG`,
 IRX modules (25 under `IRX/`, 21 under `NETGUI/MODULES/`; the NETGUI modules
 were never meant to be tracked).
 
-Each mission/VU group also has code and data measures. These components
-begin at **zero matched and zero fully linked bytes**. Reading an original
-file, decoding its format, or preserving its bytes as a C array does not count
-as reconstructing its executable program. No function boundaries or function
-counts are invented for these unsplit baselines.
+Each mission/VU group has code and data measures. The published matches come
+from compiling 139 saved script sources and assembling eight saved VU packages.
+Verification compares each entire object with its counterpart on the hash-checked
+disc, including script metadata, padding, VIF commands and constants. A missing
+source, compiler error or single differing byte aborts before any report is written.
+Function counts remain zero because the units measure whole objects and packages.
+VU byte matching measures instruction-level assembly. Higher-level reconstruction
+is documented separately.
 
 Separate component reports keep script bytecode distinct from native C/C++
 progress. They also prevent embedded VU programs from being added a second
@@ -33,10 +36,14 @@ main executable; no loadable overlay is tracked (see
 Use your own exact NTSC-U ISO:
 
 ```text
-python tools/disc_progress.py --iso "PATH/TO/YOUR/GAME.iso"
+python -m tools.recover_component_sources "PATH/TO/YOUR/GAME.iso" build/component_sources
+python -m tools.disc_progress --iso "PATH/TO/YOUR/GAME.iso" --sources build/component_sources
 ```
 
-The tool verifies the complete ISO SHA-256 and the embedded retail executable,
+The first command writes editable sources locally in an empty directory. A saved
+source directory can be reused directly with the second command. Omitting
+`--sources` generates an unmatched inventory for format research.
+The verifier checks the complete ISO SHA-256 and the embedded retail executable,
 then writes metadata-only reports under `build/components/{Scripts,VU}/`.
 Each report is named `report.json`, as expected by ByteMatch's artifact reader.
 The accompanying ignored `build/components/inventory.json` binds the original

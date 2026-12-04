@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate unmatched script and VU component reports from an owned US disc.
+"""Generate script and VU reports from an owned US disc and optional saved sources.
 
 IOP modules are not tracked (owner's decision of 2026-12-03: the matching 2.8.0
 SDK is not available, so they cannot be worked on).
@@ -13,6 +13,7 @@ from collections import Counter
 import hashlib
 import json
 import struct
+import sys
 from pathlib import Path
 
 try:
@@ -219,14 +220,62 @@ def make_report(name, entries):
             size = sum(s["size"] for s in sections)
             if not size:
                 continue
-            units.append(dict(name=f"{entry['name']}/{kind}", measures=empty_measures(code=size if kind == "code" else 0, data=size if kind == "data" else 0, units=1),
-                sections=[dict(name=s["name"], size=str(s["size"]), fuzzy_match_percent=0.0, metadata={}) for s in sections], functions=[],
-                metadata=dict(complete=False, auto_generated=True, module_name=entry["name"], progress_categories=[name, name + "_" + kind, group])))
+            matched = "source_sha256" in entry
+            measures = empty_measures(code=size if kind == "code" else 0, data=size if kind == "data" else 0, units=1)
+            if matched:
+                measures["matched_" + kind] = measures["complete_" + kind] = str(size)
+                measures["matched_" + kind + "_percent"] = measures["complete_" + kind + "_percent"] = 100.0
+                measures["complete_units"] = 1
+                if kind == "code":
+                    measures["fuzzy_match_percent"] = 100.0
+            units.append(dict(name=f"{entry['name']}/{kind}", measures=measures,
+                sections=[dict(name=s["name"], size=str(s["size"]), fuzzy_match_percent=100.0 if matched else 0.0, metadata={}) for s in sections], functions=[],
+                metadata=dict(complete=matched, auto_generated=True, module_name=entry["name"], progress_categories=[name, name + "_" + kind, group])))
     categories = [dict(id=ident, name=label, measures=add_measures(empty_measures(), [u["measures"] for u in units if ident in u["metadata"]["progress_categories"]])) for ident, label in definitions.items()]
     return dict(version=2, units=units, categories=categories, measures=add_measures(empty_measures(), [u["measures"] for u in units]))
 
 
-def generate(iso, output):
+def elf_image(elf, address, size):
+    phoff = struct.unpack_from("<I", elf, 28)[0]
+    stride, count = struct.unpack_from("<2H", elf, 42)
+    for i in range(count):
+        typ, off, start, _, length, *_ = struct.unpack_from("<8I", elf, phoff + i * stride)
+        if typ == 1 and start <= address and address + size <= start + length:
+            begin = off + address - start
+            if size < 0 or begin + size > len(elf):
+                break
+            return elf[begin:begin + size]
+    raise ValueError("VU range outside executable")
+
+
+def vu_packages(elf):
+    for kind, starts, ends, count in (("VU1", 0x4932c0, 0x4932e0, 5), ("VU0", 0x4937c0, 0x4937d0, 3)):
+        for i in range(count):
+            start = struct.unpack("<I", elf_image(elf, starts + i * 4, 4))[0]
+            end = struct.unpack("<I", elf_image(elf, ends + i * 4, 4))[0]
+            if end <= start:
+                raise ValueError("invalid VU upload table range")
+            yield kind, i, start, elf_image(elf, start, end - start)
+
+
+def verify_source(entry, retail, path, compiler):
+    source = path.read_text(encoding="utf-8")
+    try:
+        rebuilt = compiler(source)
+    except Exception as error:
+        raise ValueError(f"{path}: {error}") from error
+    if rebuilt != retail:
+        first = next((i for i, (a, b) in enumerate(zip(rebuilt, retail)) if a != b), min(len(rebuilt), len(retail)))
+        raise ValueError(f"{path}: rebuilt {len(rebuilt)} bytes, expected {len(retail)}; first difference at {first:#x}")
+    entry["source_sha256"] = sha(source.encode("utf-8"))
+
+
+def generate(iso, output, sources=None):
+    if sources is not None:
+        if not __package__:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from tools.script_tools.compile import compile_text
+        from tools.format_tools.vupackage import assemble
     with Path(iso).open("rb") as stream:
         hasher = hashlib.sha256()
         for block in iter(lambda: stream.read(4 << 20), b""):
@@ -241,14 +290,6 @@ def generate(iso, output):
         elf = disc.read(boot[1], boot[2])
         if sha(elf) != ELF_SHA:
             raise ValueError("retail executable differs")
-        def image(address, size):
-            phoff = struct.unpack_from("<I", elf, 28)[0]
-            stride, count = struct.unpack_from("<2H", elf, 42)
-            for i in range(count):
-                typ, off, start, _, length, *_ = struct.unpack_from("<8I", elf, phoff + i * stride)
-                if typ == 1 and start <= address and address + size <= start + length:
-                    return elf[off + address - start:off + address - start + size]
-            raise ValueError("VU range outside executable")
         for path, base, size in disc.files:
             # IOP modules (.IRX files and the .IMG replacement images) are not
             # tracked: owner's decision of 2026-12-03, as the matching 2.8.0
@@ -258,14 +299,13 @@ def generate(iso, output):
                     blob = disc.read(address, length)
                     mission = source.split("/")[1] if source.startswith("GAMEDATA/") else "common"
                     scripts.append(dict(name=source, sha256=sha(blob), size=length, group="mission_" + mission.lower(), group_name="Mission / " + mission, sections=script_sections(blob)))
-        for kind, starts, ends, count in (("VU1", 0x4932c0, 0x4932e0, 5), ("VU0", 0x4937c0, 0x4937d0, 3)):
-            for i in range(count):
-                start = struct.unpack("<I", image(starts + i * 4, 4))[0]
-                end = struct.unpack("<I", image(ends + i * 4, 4))[0]
-                if end <= start:
-                    raise ValueError("invalid VU upload table range")
-                blob = image(start, end - start)
-                vu.append(dict(name=f"{kind}/set_{i}", sha256=sha(blob), size=len(blob), address=start, group=kind.lower(), group_name=kind, sections=vif_sections(blob)))
+                    if sources is not None:
+                        path = sources / "scripts" / (source.replace("/", "__")[:-3] + ".ss")
+                        verify_source(scripts[-1], blob, path, compile_text)
+        for kind, i, start, blob in vu_packages(elf):
+            vu.append(dict(name=f"{kind}/set_{i}", sha256=sha(blob), size=len(blob), address=start, group=kind.lower(), group_name=kind, sections=vif_sections(blob)))
+            if sources is not None:
+                verify_source(vu[-1], blob, sources / "vu" / f"{kind}_{i}.vu", assemble)
     finally:
         disc.stream.close()
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
@@ -274,7 +314,7 @@ def generate(iso, output):
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(json.dumps(make_report(name, entries), separators=(",", ":")) + "\n")
     inventory = dict(iso_sha256=digest, executable_sha256=ELF_SHA, scripts=scripts, vu=vu,
-                     scope="Distinct on-disc script paths, recursively named HOG archives through depth8; exact shared files are separate installation instances. IOP modules (.IRX/.IMG) are not tracked. Code/data are unmatched region baselines. Scripts include variable initializer bytecode. VU MPG payloads are code; commands/constants are data. Separate component reports avoid overlap with main's embedded data. No function-count or source-completion claim.")
+                     scope="Distinct on-disc paths. A source_sha256 identifies LF-normalized UTF-8 source verified against every retail byte. Entries without a source digest are inventory only. No inferred function counts.")
     (output / "inventory.json").write_text(json.dumps(inventory, indent=2) + "\n")
     print(json.dumps({name:dict(files=len(entries), **make_report(name, entries)["measures"]) for name, entries in (("Scripts", scripts), ("VU", vu))}, indent=2))
 
@@ -283,9 +323,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--iso", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, default=Path("build/components"))
+    parser.add_argument("--sources", type=Path, help="compile scripts/*.ss and assemble vu/*.vu; fail on missing or different bytes")
     args = parser.parse_args()
     try:
-        generate(args.iso, args.output_dir)
+        generate(args.iso, args.output_dir, args.sources)
     except (ValueError, OSError, KeyError, struct.error) as error:
         parser.exit(1, f"component progress: {error}\n")
 

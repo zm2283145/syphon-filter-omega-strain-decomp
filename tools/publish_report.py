@@ -36,6 +36,10 @@ def publish_components():
         if report["version"] != 2 or not {component, component + "_code", component + "_data"} <= ids:
             sys.exit(f"Invalid component report: {source}")
         target = ROOT / "progress" / "components" / component / "report.json"
+        if target.exists() and not report["measures"]["complete_units"]:
+            if json.loads(target.read_text())["measures"]["complete_units"]:
+                print(f"{component}: retained verified report; local build contains an inventory only")
+                continue
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
         print(f"{component}: copied verified-disc component report")

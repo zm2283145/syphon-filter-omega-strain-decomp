@@ -117,3 +117,8 @@ GetDuration__33cSkaRequestStream_AnimationPacketCFv = 0x0018A2D0;
    the retail routines already named in symbol_addrs.txt. */
 __ct__2VVFv = 0x0013AB00; /* cVector_ctor_void */
 __ct__2VVFRC2VV = 0x00132020; /* cVector_ctor_cVectorR */
+/* Native C++ names referenced by cInterfaceModel::Render (func_003ED2E0.c); each is the retail routine already named in
+   symbol_addrs.txt (std_list_cInterfaceElementPtr_begin / _end, cLListIterator_cInterfaceElementPtr_ctor). */
+"begin__Q23std26list<P17cInterfaceElement>Fv" = 0x003ED870;
+"end__Q23std26list<P17cInterfaceElement>Fv" = 0x003ED850;
+"__ct__36cLListIterator<P17cInterfaceElement>FRCQ33std26list<P17cInterfaceElement>19generic_iterator<0>" = 0x003ED860;

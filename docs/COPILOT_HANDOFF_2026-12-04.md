@@ -1,6 +1,31 @@
 # GitHub Copilot handoff · December 4, 2026
 
-## Current continuation: void results and native template aliases
+## Concluding pass after `e4d53404`
+
+The all-module concluding scan (section-aware, lookahead 3) checks **300
+eligible runs** and retains **3 more reductions: 4,526 -> 4,523 units**, or
+415 fewer than the original 4,938. Two accepted groups: humanCollision
+**31 -> 29** (absorbing `func_001EDD10`,
+`func_001E2180` and two numbered parts) and interface_model **13 -> 12**
+(absorbing `func_003ED2E0`). Freed numbered suffixes are reused. Both remain
+partial; the inventory still confirms 69 complete original-path modules plus
+five inferred completions, with no required moves.
+
+No wider (lookahead 2/3) attempt succeeds. Remaining boundaries: 1,225
+compile (mostly prototype mismatches between previously separate units, e.g.
+`cWeapon_GetWeaponSlot`, `GuiGameScreen_WeaponSaveTransparency`,
+`GuiEndGameAwards_PopulateAwards`, `PlayGuiSound`/`StopGuiSound`,
+`func_00471EA0`), 412 code, 114 section layout, 34 link and 4
+sections/symbols. These need per-API type reconciliation; the current
+automatic strategies are exhausted.
+
+The complete final-path image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. No headers change. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/apiclean2-conclusion/`.
+
+## Previous continuation: void results and native template aliases
 
 The continuation from `9a8e35d1` retains **48 reductions: 4,574 -> 4,526
 units**, or 412 fewer than the original 4,938. There are 41 accepted groups

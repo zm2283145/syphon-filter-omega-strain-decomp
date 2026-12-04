@@ -1,3 +1,11 @@
+/*
+ * SFOGame/Source/humanCollision: 1 file, 001E2180
+ * One translation unit merged from per-function files by tools/merge_units.py
+ * (docs/merge_units.md); each `merge_units: begin` block is one original file.
+ */
+
+/* merge_units: begin func_001E2180 */
+#pragma push /* merge_units */
 /* 001E2180 ActorPhys_RunResponse = cHumanCollisionRoutine::NextFrame_FloorCollision(cSystem&, float, float,
  * const cArray<cCollisionFace>&, const cVector&, const cVector&) (humanCollision.cc), 12016 bytes.
  * OFFICIAL function-level MATCH (mw38). Clean follow-up of the published unit (commit 10e83b27): same structure,
@@ -84,11 +92,7 @@ typedef struct {
 } Phys_L;
 extern "C" {
 Root_L* RootCollection_FindByKey(void*, void*);
-void cVector_ctor_void(void*);
-void cVector_VU0Scale(float, V4*, V4*);
 VV cVector_opMul(const VV&, float);
-V4* cVector_ctor_cVectorR(V4*, V4*);
-void cVector_VU0Add(V4*, V4*, V4*);
 VV cSkeleton_GetCenterOfMass(Mdl_L*);
 VV cVector_opSub(const VV&, const VV&);
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(Root_L*);
@@ -223,7 +227,7 @@ static inline float SqrtZ_L(float a) { float r = 0.0f; asm { sqrt.s r, a } retur
 extern signed char D_004E1D88;
 extern V4I D_004E1D90;
 #define D_004E1D90F (*(V4*)&D_004E1D90)
-extern V4I D_004E1D90;
+
 typedef struct { unsigned char hit; V4 a; V4 b; char part30[0x10]; V4 to; V4 from; unsigned char b60; unsigned char b61; unsigned char b62; void* p64; } RayQ_L;
 typedef struct { char p[0x70]; } RayP_L;
 extern "C" {
@@ -1028,7 +1032,6 @@ tail:
     if (!p->b13) ObjUpd_L(p->o2E0);
 }
 #pragma pop
-
-
-
-
+static inline void merge_flush_func_001E2180(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001E2180 */

@@ -1,8 +1,36 @@
 /*
- * lib/libmpeg: 6 files, 00108130-00108678
+ * lib/libmpeg: 7 files, 001080C8-00108130
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_001080C8 */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+int _flushBuf(char * , int);                         
+#if 0 /* merge_units */
+int _nextBit();
+#endif /* merge_units */
+unsigned int _nextBit(void*, int); /* merge_units */
+                       
+#if 0 /* merge_units */
+int _extrainfo(char * );
+#endif /* merge_units */
+void _extrainfo(); /* merge_units */
+                            
+
+int _sliceB(char * arg0) {
+    F_(arg0, 0x1CC, int) = _nextBit(arg0, 5);
+    if (_nextBit(arg0, 1) != 0) {
+        _nextBit(arg0, 1);
+        _flushBuf(arg0, 7);
+        _extrainfo(arg0);
+    }
+    return 0;
+}
+/* merge_units: end func_001080C8 */
 
 /* merge_units: begin func_00108130 */
 typedef struct { int a; long b; long c; } Pic8130;
@@ -14,6 +42,7 @@ extern void _groupOfPicturesHeader(void *);
 extern void _pictureHeader(void *);
 #endif /* merge_units */
 void _pictureHeader(); /* merge_units */
+
 
 extern void _dispatchMpegCallback(int, Pic8130 *);
 
@@ -47,28 +76,29 @@ int _nextHeader(char *m)
 /* merge_units: end func_00108130 */
 
 /* merge_units: begin func_00108250 */
-#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
-#define NULL 0
-#define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
 #if 0 /* merge_units */
 int _nextBit();
 #endif /* merge_units */
+
                        
 #if 0 /* merge_units */
 int _extensionAndUserData(char * );
 #endif /* merge_units */
 void _extensionAndUserData(); /* merge_units */
+
                             
 #if 0 /* merge_units */
 int _extrainfo(char * );
 #endif /* merge_units */
 void _extrainfo(); /* merge_units */
+
                             
 #if 0 /* merge_units */
 int _updateTempTackData(char * , int);
 #endif /* merge_units */
 void _updateTempTackData(); /* merge_units */
+
                        
 
 void _pictureHeader(char * arg0) {
@@ -105,10 +135,15 @@ extern void _pictureCodingExtension(void *);
 #endif /* merge_units */
 void _pictureCodingExtension(); /* merge_units */
 
+
 extern void _pictureSpatialScalableExtension(void *);
 extern void _pictureTemporalScalableExtension(void *);
 extern unsigned _peepBit(void *,int),_nextBit(void *,int);
+#if 0 /* merge_units */
 extern void _flushBuf(void *,int);
+#endif /* merge_units */
+#define _flushBuf(a0, a1) ((void)_flushBuf((char *)(a0), (a1))) /* merge_units */
+
 void _extensionAndUserData(void *ctx){
  Handler handlers[11]={_unknown_extension,_sequenceExtension,_sequenceDisplayExtension,_quantMatrixExtension,_copyrightExtension,_sequenceScalableExtension,_unknown_extension,_pictureDisplayExtension,_pictureCodingExtension,_pictureSpatialScalableExtension,_pictureTemporalScalableExtension};unsigned code;
  _nextStartCode(ctx);
@@ -126,6 +161,7 @@ void _extensionAndUserData(void *ctx){
   }
  }
 }
+#undef _flushBuf /* merge_units */
 /* merge_units: end func_00108318 */
 
 /* merge_units: begin func_00108440 */
@@ -147,6 +183,7 @@ typedef struct {
 extern int _nextBit(void *, int);
 #endif /* merge_units */
 #define _nextBit(a0, a1) ((int)_nextBit((a0), (a1))) /* merge_units */
+
 
 
 #define IPU_CTRL ((volatile unsigned int *)0x10002010)
@@ -193,6 +230,7 @@ void _pictureCodingExtension(MpegCtx *m)
 extern int _nextBit(void *, int);
 #endif /* merge_units */
 #define _nextBit(a0, a1) ((int)_nextBit((a0), (a1))) /* merge_units */
+
 
 
 void _extrainfo(void *m)

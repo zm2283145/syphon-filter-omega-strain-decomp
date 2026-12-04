@@ -1,18 +1,17 @@
 /*
- * main/MovieSubtitles: range (2 files, 0040FF20-00410630)
+ * Libs/SFOLib/Source/MovieSubtitles: 5 files, 0040FF20-00410C10
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* headers shared by the blocks below */
+/* merge_units: begin func_0040FF20 */
+#pragma push /* merge_units */
 #include "types.h"
 #pragma push
 #pragma cplusplus on
 #include "alloc_guard.h"
 #pragma pop
 
-/* merge_units: begin func_0040FF20 */
-#pragma push /* merge_units */
 #pragma cplusplus on
 
 typedef struct {
@@ -163,7 +162,7 @@ static char D_004BEEE0[] = "Color";
 extern "C" {
 void std_basic_string_char_char_traits_char_ctor_charP(Key_410630* s, const char* c);
 void String_Dtor(Key_410630* s, short f);
-int cString_Find(void* line, Key_410630* key);
+int cString_Find(void* line, void* key);
 char* cString_CStr(void* line);
 int cString_Length(Key_410630* key);
 int atoi(char* s);
@@ -228,3 +227,257 @@ extern "C" void cSubtitleFeed_ParseINISectionINIT(Font_410630* self, void* line)
 static inline void merge_flush_func_00410630(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_00410630 */
+
+/* merge_units: begin func_00410C10 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+int cMemMan_Deallocate();
+
+extern int std_basic_string_char_char_traits_char_find_basicstringR_uint(void* line, void* key, int start);
+int cString_Find(void* line, void* key) {
+    return std_basic_string_char_char_traits_char_find_basicstringR_uint(line, key, 0);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00410C10(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00410C10 */
+
+/* merge_units: begin func_00410C20 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+typedef struct {
+    char pad00[0x40];
+    unsigned char mode;  /* 0x40 */
+    char pad41[3];
+    int lang;            /* 0x44 */
+    char pad48[0x20];
+    int f68;             /* 0x68 */
+} Subs410C20;
+
+extern "C" {
+int cFileMan_Open(void* file);
+int cFileMan_GetSize(void* file);
+void cFileMan_Read_charPP_int(void* file, char** out, int z);
+void cFileMan_Close(void* file);
+void cSubtitleFeed_ParseINI(Subs410C20* self, const char* s, const char* end);
+}
+
+static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;
+    asm {
+        .set noreorder
+        blez n, done
+        nop
+        andi $v1, dst, 0xF
+        andi $v0, n, 0xF
+        or $v1, $v1, $v0
+        nop
+        bgtz $v1, bytes
+        srl $v0, n, 4
+        nop
+        blez $v0, bytes
+        nop
+        nop
+    quads:
+        addi $v0, $v0, -1
+        sq $zero, 0(dst)
+        bgtz $v0, quads
+        addiu dst, dst, 0x10
+        b done
+        nop
+    bytes:
+        addi n, n, -1
+        sb $zero, 0(dst)
+        bgtz n, bytes
+        addiu dst, dst, 1
+    done:
+        .set reorder
+    }
+}
+
+static inline char* Alloc_410C20(int size)
+{
+    AllocGuard g;
+    return (char*)cMemMan_Allocate(0, size, D_004BEE90, 0x2A9);
+}
+
+static inline void Free_410C20(void* p)
+{
+    AllocGuard g;
+    cMemMan_Deallocate(0, p, D_004BEE90, 0x2C6);
+}
+
+#pragma opt_propagation off
+extern "C" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)
+{
+    int size;
+    char* volatile buf;
+    char* s;
+    char* e;
+    self->lang = lang;
+    self->mode = 0;
+    if ((unsigned char)cFileMan_Open(file)) return;
+    size = cFileMan_GetSize(file);
+    buf = Alloc_410C20(size);
+    MemClear_410C20(buf, size);
+    cFileMan_Read_charPP_int(file, (char**)&buf, 0);
+    cFileMan_Close(file);
+    {
+    unsigned char* u = (unsigned char*)buf;
+    if (u == 0) return;
+    if (size > 3 && u[0] == 0xEF && u[1] == 0xBB && u[2] == 0xBF) {
+        s = (char*)u + 3;
+        e = (char*)u + size - 3;
+    } else {
+        s = buf;
+        e = s + size;
+    }
+    }
+    cSubtitleFeed_ParseINI(self, s, e);
+    Free_410C20(buf);
+    self->f68 = 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00410C20(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00410C20 */
+
+/* merge_units: begin MovieSubtitles_8 */
+#pragma push /* merge_units */
+/* 00410E50 cSubtitleFont::Display(unsigned long*, const char*, const tRGBA&, float, float, const tRECT&, const char*) const
+ * (MovieSubtitles.cc). Locals and statement order follow the prototype DWARF/.line data (cp, charH, imageW, imageH,
+ * minx, maxx, miny, maxy; charSpcW, idx, u0, u1, v0, v1, width, nextChar). Each glyph corner is one GIF vertex macro. */
+#pragma cplusplus on
+
+struct cVector {
+    float x, y, z, w;
+    cVector() {}
+    cVector(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+} __attribute__((aligned(16)));
+struct cMatrix;
+struct tRGBA { float r, g, b, a; };
+struct tRECT { float x, y, w, h; };
+struct tGlyph { float u0, u1, v0, v1; };
+struct cTexInfo { int pad0; unsigned short w; unsigned short h; };
+struct cTexture { char pad[0x44]; cTexInfo* info; };
+struct cTexMan { char pad[8]; cTexture** texs; cTexture** Texs() { return texs; } cTexture* Get(int i) { return texs[i]; } };
+
+/* The texture manager pointer (symbol g_TextureMgr, 0x539248) is a member of the XLib object g_Video (0x5381F0). */
+struct XLib { char pad[0x1058]; cTexMan* texMan; cTexMan* TexMan() const { return texMan; } };
+struct cSubtitleFont {
+    int tex;
+    char pad004[0x90 - 4];
+    unsigned char charHeight;
+    char pad091[3];
+    float spaceWidth;
+    char pad098;
+    unsigned char scale;
+    char pad09A[2];
+    int kernStride;
+    tGlyph glyphs[180];
+    unsigned char hasKern;
+    signed char kern[1];
+};
+
+extern "C" {
+extern XLib g_Video;
+const float* XLib_GetVPScale(const XLib*);
+const float* XLib_GetVPOffset(const XLib*);
+const cMatrix* XLib_GetCompMat(const XLib*);
+cVector cMatrix_opMul_cVectorR(const cMatrix*, const cVector*);
+int nSFO_Macros_FTOI(float);
+}
+
+#define SCE_GS_SET_UV(u, v) ((unsigned long)(u) | ((unsigned long)(v) << 16))
+#define SCE_GS_SET_RGBAQ(r, g, b, a, q) ((unsigned long)(r) | ((unsigned long)(g) << 8) | ((unsigned long)(b) << 16) | ((unsigned long)(a) << 24) | ((unsigned long)(q) << 32))
+#define SCE_GS_SET_XYZ(x, y, z) ((unsigned long)(x) | ((unsigned long)(y) << 16) | ((unsigned long)(z) << 32))
+
+static inline void Project(const cVector& pos, int& sx, int& sy)
+{
+    const float* scale = XLib_GetVPScale(&g_Video);
+    const float* offset = XLib_GetVPOffset(&g_Video);
+    cVector p = cMatrix_opMul_cVectorR(XLib_GetCompMat(&g_Video), &pos);
+    float q = 1.0f / p.w;
+    p.x *= scale[0] * q;
+    p.y *= scale[1] * q;
+    p.x += offset[0];
+    p.y += offset[1];
+    sx = nSFO_Macros_FTOI(p.x);
+    sy = nSFO_Macros_FTOI(p.y);
+}
+struct tAD { unsigned long d, r; };
+/* One GIF A+D pair (data, register) and a one-quadword advance of the packet pointer. */
+static inline void AddAD(unsigned long*& p, unsigned long d, unsigned long r) { p[0] = d; p[1] = r; p = (unsigned long*)((tAD*)p + 1); }
+#define GIF_VERTEX(X, Y, U, V) \
+    { \
+        cVector pos(X, Y, 0.0f, 1.0f); \
+        int sx, sy; \
+        Project(pos, sx, sy); \
+        int r = nSFO_Macros_FTOI(128.0f * irgba.r); \
+        int g = nSFO_Macros_FTOI(128.0f * irgba.g); \
+        int b = nSFO_Macros_FTOI(128.0f * irgba.b); \
+        int a = nSFO_Macros_FTOI(128.0f * irgba.a); \
+        int tu = nSFO_Macros_FTOI(16.0f * U); \
+        int tv = nSFO_Macros_FTOI(16.0f * V); \
+        AddAD(gif, SCE_GS_SET_UV(tu, tv), 3); \
+        AddAD(gif, SCE_GS_SET_RGBAQ(r, g, b, a, 0x3F800000), 1); \
+        AddAD(gif, SCE_GS_SET_XYZ(sx, sy, 0), 5); \
+    }
+
+/* Remaining pragma: retail keeps every version of gif in one register (s2) with one addiu per A+D pair; with lifetime
+ * splitting on, the intermediate pointers become separate temporaries and the stores fold to 16/24/32/40(reg). */
+#pragma push
+#pragma opt_lifetimes off
+
+extern "C" unsigned long* cSubtitleFont_Display(const cSubtitleFont* self, unsigned long* gif, const char* str, const tRGBA& irgba,
+                                                float ix, float iy, const tRECT& disp, const char* strEnd)
+{
+    if (*str == 0)
+        return gif;
+    const unsigned char* cp = (const unsigned char*)str;
+    /* const: keeps charH a variable computed here (prototype: charH in $f2); a non-const charH is propagated into
+     * the hoisted iy - charH and its loads move behind the maxx/miny/maxy stores. */
+    const float charH = self->scale * self->charHeight;
+    float imageW = (int)g_Video.TexMan()->Get(self->tex)->info->w;
+    float imageH = (int)g_Video.TexMan()->Get(self->tex)->info->h;
+    float minx = 0.5f * -disp.w;
+    float maxx = 0.5f * disp.w;
+    float miny = 0.5f * -disp.h;
+    float maxy = 0.5f * disp.h;
+    while (*cp != 0 && cp != (const unsigned char*)strEnd) {
+        float charSpcW = 2.0f;
+        if (*cp != ' ') {
+            int idx = *cp - 33;
+            float u0 = self->glyphs[idx].u0 * imageW;
+            float u1 = self->glyphs[idx].u1 * imageW;
+            float v0 = self->glyphs[idx].v0 * imageH;
+            float v1 = self->glyphs[idx].v1 * imageH;
+            float width = u1 - u0;
+            bool vis = ix >= minx && ix + width <= maxx && iy - charH >= miny && iy <= maxy;
+            if (vis) {
+                GIF_VERTEX(ix, iy, u0, v0)
+                ix += width;
+                GIF_VERTEX(ix, iy - charH, u1, v1)
+            }
+            if (self->hasKern) {
+                unsigned char nextChar = cp[1];
+                signed char k = nextChar - 33;
+                if (k && nextChar != ' ')
+                    charSpcW -= self->kern[k + self->kernStride * idx];
+            }
+        } else {
+            charSpcW = self->spaceWidth;
+        }
+        cp++;
+        ix += charSpcW;
+    }
+    return gif;
+}
+#pragma pop
+static inline void merge_flush_MovieSubtitles_8(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end MovieSubtitles_8 */

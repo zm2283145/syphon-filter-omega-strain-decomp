@@ -2,8 +2,10 @@
 
 ## Latest verified snapshot (2026-12-04)
 
-The first repository-wide section-aware pass retains **290 additional
-translation-unit reductions: 4,890 -> 4,600 units**. The complete executable
+The continuing goal retains **293 additional translation-unit reductions:
+4,890 -> 4,597 units**. The first 290 were published as `13075d8d`; a
+follow-up pass merged two more Checkpoint/gameFrontEnd boundaries, and
+typed message-vtable/API cleanup enabled one more. The complete executable
 still reproduces retail SHA-256
 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`;
 all **14,348 functions and 3,660,472 code bytes** remain matched. Data stays
@@ -19,7 +21,9 @@ are not mistaken for completed original files.
 Compiler trials now run inside isolated WSL using the Linux ELF `wibo`
 runner. The native Windows scan was stopped after legacy compiler crashes
 opened desktop error dialogs; failures remain logged and rejected in WSL.
-The next complete pass checks the remaining boundaries. See the
+The concluding complete pass checks **302 eligible runs with zero additional
+safe merges**. This is the current automatic-merge fixed point, not proof
+that further type recovery cannot unlock another merge. See the
 [December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md) and local
 `build/agents/copilot_source_merge_20261204_goal/` receipts.
 

@@ -1,6 +1,6 @@
 # GitHub Copilot handoff · December 4, 2026
 
-## Current goal: exhaust safe merges and publish verified batches
+## Goal status: current safe-merge pass exhausted
 
 The user has requested continued merging and GitHub synchronization until
 no more safe merges can be found. The **4,890-unit verified snapshot** below
@@ -37,14 +37,58 @@ available symbol and ownership evidence, label it as inferred, and do not
 present it as a recovered original path. Moving a source also requires byte
 checks: filename/path-sensitive code generation is a known compiler behavior.
 
-## Current verified batch: first repository-wide section-aware pass
+## Final verified goal snapshot
+
+The goal retains **293 reductions: 4,890 -> 4,597 units**, or 341 fewer
+than the original 4,938-unit starting snapshot. The first 290 were
+published as `13075d8d`. The subsequent complete pass found two additional
+merges in `Checkpoint` and `gameFrontEnd`; a bounded message API repair
+enabled one more in the inferred `main/NetMsgThrottle` family.
+
+The final complete section-aware scan checks **302 eligible runs and finds
+zero additional accepted groups**. This meets the practical stopping
+criterion for the current pass. Remaining boundaries report incompatible
+declarations/object views, changed code or sizes, unresolved/discarded
+symbols, and data sections without an unambiguous original retail anchor.
+Do not treat this as proof that future reverse engineering cannot enable
+more merging. The body-toss boundary advanced from declaration conflicts
+to an unanchored data section and was deferred rather than guessing.
+
+`net_msg_clone.h` now offers `DEFINE_NET_MSG_CLONE_DECLARED_VTABLE` for
+already-declared typed vtables; the existing macro remains source-compatible.
+The body-toss clone/destructor declarations agree on the actual const
+pointer table, clone result, integer getter and short destructor flag.
+The full rebuild explicitly recompiles **22 changed-header consumers**.
+The original SDK's exact source spelling is not inferred from this repair.
+
+The complete final-path executable still reproduces retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+All **14,348 functions and 3,660,472 code bytes** remain matched. Data is
+still **339,640 / 339,664 bytes**, with the same 24-byte padding gap.
+The canonical/native source-set audit covers **5,092 exact input hashes**,
+with `configure.py` checked separately. Final Windows rules are generated
+without running compiler trials on Windows; the 34 focused checks pass.
+
+The recovered-path complete module count remains **68**, twelve more than
+before the goal, and the final layout inventory requires no further moves.
+AgentData decreases 30 -> 29; Checkpoint ends at seven units, gameFrontEnd
+at ten, and the inferred NetMsgThrottle family at three. No additional
+anonymous names were recovered in this goal batch.
+
+Evidence in `build/agents/copilot_source_merge_20261204_goal/` includes
+`final-exhaustion.json`, the complete `pass4-wsl-scan.log`, the final
+`source-layout-inventory.json`, and `pass3/native-final/receipt.json`.
+Keep compiler execution inside WSL; the Windows crash-dialog mitigation
+does not convert compiler errors into successful trials.
+
+## Previous verified batch: first repository-wide section-aware pass
 
 The complete WSL dry run checked **322 eligible runs**. Its accepted groups
 were rechecked and applied in the isolated native cache: **502 units became
 212**, retaining **290 reductions** and taking the report **4,890 -> 4,600**.
-The previous 4,890-unit baseline was published as `b7f04dfd`; this batch is
-the next verified publication. A second full pass is checking the resulting
-boundaries, so the exhaustion goal is not yet complete.
+The previous 4,890-unit baseline was published as `b7f04dfd`; this batch was
+published as `13075d8d`. The later reductions and concluding full pass are
+recorded above.
 
 The final-path native rebuild reproduces the complete retail SHA-256
 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.

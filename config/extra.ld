@@ -112,3 +112,8 @@ NativeEventAddRequest = 0x003AD500;
 GetInstruction__33cSkaRequestStream_AnimationPacketCFv = 0x0018A2F0;
 GetAnimCheckpoints__33cSkaRequestStream_AnimationPacketCFv = 0x0018A2E0;
 GetDuration__33cSkaRequestStream_AnimationPacketCFv = 0x0018A2D0;
+/* Native C++ names referenced by SFOGame/Source/humanCollision/func_001E2180.c (ActorPhys_RunResponse): the header-inline
+   vector constructors of its local class VV. The unit's own copies are weak and go to .dtors_drop; the calls resolve to
+   the retail routines already named in symbol_addrs.txt. */
+__ct__2VVFv = 0x0013AB00; /* cVector_ctor_void */
+__ct__2VVFRC2VV = 0x00132020; /* cVector_ctor_cVectorR */

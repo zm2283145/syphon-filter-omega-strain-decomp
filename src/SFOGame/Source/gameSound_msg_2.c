@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/gameSound_msg: 7 files, 0020F540-0020FAA0
+ * SFOGame/Source/gameSound_msg: 8 files, 0020F540-0020FD70
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -43,6 +43,7 @@ extern "C" {
 extern int D_004F53C0;
 #endif /* merge_units */
 #define D_004F53C0 (*(int*)&D_004F53C0) /* merge_units */
+
 
 
 void Event_PackHeader(Ev_EF50* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf);
@@ -246,3 +247,13 @@ DEFINE_PAYLOAD_MESSAGE_CLONE(func_0020FCA0, 0x1C0, D_004A4100, 0x57, D_004DAE10,
 static inline void merge_flush_func_0020FCA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0020FCA0 */
+
+/* merge_units: begin GameGOBJ_20FD70 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" { char D_004A4120[] = "gameSound_msg.hh"; }
+DEFINE_PAYLOAD_MESSAGE_CLONE(SoundPosRequest_Clone, 0x1C0, D_004A4120, 0x2F, D_004DAE30, cSndFx_ctor_cSndFxR)
+static inline void merge_flush_GameGOBJ_20FD70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GameGOBJ_20FD70 */

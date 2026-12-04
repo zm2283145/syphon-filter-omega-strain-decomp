@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiOnlineOptions: 1 file, 002A95F0
+ * SFOGame/Source/GuiOnlineOptions: 4 files, 002A95F0-002A9660
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -9,8 +9,17 @@
 #pragma cplusplus on
 #include "types.h"
 extern "C" {
+#if 0 /* merge_units */
 extern "C" void GuiOnlineOptions_GetClassName();
+#endif /* merge_units */
+char* GuiOnlineOptions_GetClassName(void); /* merge_units */
+#define GuiOnlineOptions_GetClassName() ((void)GuiOnlineOptions_GetClassName()) /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void GuiOnlineOptions_IsClass();
+#endif /* merge_units */
+int GuiOnlineOptions_IsClass(void* a0, const char* s); /* merge_units */
+
 extern "C" void GuiOnlineOptions_SaveDone();
 extern "C" void GuiOnlineOptions_onMessage();
 extern "C" void GuiOnlineOptions_HandleInput();
@@ -51,6 +60,70 @@ extern "C" O2A95F0* GuiOnlineOptions_dtor(O2A95F0* self, short deleteFlag)
     return self;
 }
 void * const D_004DDAF0[28] = { (void*)0x0, (void*)0x0, (void*)GuiOnlineOptions_dtor, (void*)GuiOnlineOptions_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiScreen_Wake, (void*)GuiScreen_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiOnlineOptions_HandleInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiLobbyScreen_onAdvanceTime, (void*)GuiOnlineOptions_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiOnlineOptions_GetClassName, (void*)GuiOnlineOptions_IsClass, (void*)GuiOnlineOptions_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiOnlineOptions_Activate, (void*)GuiOnlineOptions_Deactivate, (void*)0x0 };
+#undef GuiOnlineOptions_GetClassName /* merge_units */
 static inline void merge_flush_GuiNetJoinMission_2A95F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiNetJoinMission_2A95F0 */
+
+/* merge_units: begin func_002A9660 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+char D_004AB8F0[] = "GuiOnlineOptions";   /* "GuiOnlineOptions" */
+
+/* Class name getter: "GuiOnlineOptions". */
+char* GuiOnlineOptions_GetClassName(void) {
+    return D_004AB8F0;
+}
+static inline void merge_flush_func_002A9660(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A9660 */
+
+/* merge_units: begin func_002A9670 */
+#pragma push /* merge_units */
+extern int strcmp(const char*, const char*);
+/* Returns whether the string equals the table name. */
+int GuiOnlineOptions_IsClass(void* a0, const char* s) { return strcmp("GuiOnlineOptions", s) == 0; }
+static inline void merge_flush_func_002A9670(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A9670 */
+
+/* merge_units: begin func_002A96A0 */
+#pragma push /* merge_units */
+typedef struct { char d[0x10]; } Str;
+typedef struct { char pad[0x268]; int f268; } Ui;
+typedef struct { char pad[0x98]; int f98; } S;
+extern Ui* D_004FFC04;
+extern char D_004AB808[];
+extern int GuiLobbyScreen_GetLobbyString(S* self, int a, int b, int c, int d, int e);
+extern void cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S* d, int e);
+extern void std_basic_string_char_char_traits_char_ctor_charP(Str* s, int c);
+extern int std_basic_string_char_char_traits_char_c_str(Str* s);
+extern void String_Dtor(Str* s, int flags);
+extern int GuiLobbyScreen_PushLobbyScreen(S* self, int v);
+void GuiOnlineOptions_ExitScreen(S* self, int flag)
+{
+    if (flag && self->f98 == -1) {
+        Str a;
+        Str b;
+        int t;
+        std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0x73, 0, 0, 0, 0));
+        std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, 0x74, 0, 0, 0, 0));
+        t = std_basic_string_char_char_traits_char_c_str(&b);
+        cGameFrontEnd_PushMessageBox(D_004FFC04, 2, (char*)std_basic_string_char_char_traits_char_c_str(&a), t, 0, 0);
+        String_Dtor(&b, 0);
+        String_Dtor(&a, 0);
+    } else if (!GuiLobbyScreen_PushLobbyScreen(self, D_004FFC04->f268)) {
+        Ui* ui = D_004FFC04;
+        cGameFrontEnd_PushMessageBox(ui, 2, D_004AB808, GuiLobbyScreen_GetLobbyString(self, 0x71, 0, 0, 0, 0), 0, 0);
+        D_004FFC04->f268 = 1;
+    }
+}
+static inline void merge_flush_func_002A96A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A96A0 */

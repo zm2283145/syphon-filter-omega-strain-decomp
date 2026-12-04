@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/globalization: 11 files, 003FD2C0-003FDA40
+ * Libs/SFOLib/Source/globalization: 12 files, 003FD2C0-003FDCA0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -21,6 +21,7 @@ extern void nGlobalization_GetString_charP(void);
 int nGlobalization_GetString_charP(); /* merge_units */
 
 
+
 void func_003FD2C0(void) {
     nGlobalization_GetString_charP();
 }
@@ -38,11 +39,13 @@ extern int func_003FD740(SD2D0* s);
 #endif /* merge_units */
 int func_003FD740(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void String_Dtor(SD2D0* s, int del);
 #endif /* merge_units */
 void String_Dtor(void*, int); /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern const char* std_basic_string_char_char_traits_char_c_str(SD2D0* s);
@@ -50,7 +53,13 @@ extern const char* std_basic_string_char_char_traits_char_c_str(SD2D0* s);
 void* std_basic_string_char_char_traits_char_c_str(void*); /* merge_units */
 #define std_basic_string_char_char_traits_char_c_str(a0) ((const char *)std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern void Libc_Strcpy(char* d, const char* s);
+#endif /* merge_units */
+int Libc_Strcpy(char*, int); /* merge_units */
+#define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (int)(a1))) /* merge_units */
+
 int func_003FD2D0(char* buf)
 {
     SD2D0 s;
@@ -69,6 +78,7 @@ int func_003FD2D0(char* buf)
 }
 #undef String_Dtor /* merge_units */
 #undef std_basic_string_char_char_traits_char_c_str /* merge_units */
+#undef Libc_Strcpy /* merge_units */
 static inline void merge_flush_func_003FD2D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FD2D0 */
@@ -133,10 +143,12 @@ extern int D_0055CA90;
 
 
 
+
 #if 0 /* merge_units */
 extern unsigned int strlen(const char*);
 #endif /* merge_units */
 #define strlen(a0) ((unsigned int)strlen((a0))) /* merge_units */
+
 
 
 
@@ -225,11 +237,13 @@ extern CharMap D_0055CA90;
 #endif /* merge_units */
 #define D_0055CA90 (*(CharMap*)&D_0055CA90) /* merge_units */
 
+
 extern void std_basic_string_char_char_traits_char_reserve(String* s, int n);
 #if 0 /* merge_units */
 extern const unsigned char* std_basic_string_char_char_traits_char_c_str(String* s);
 #endif /* merge_units */
 #define std_basic_string_char_char_traits_char_c_str(a0) ((const unsigned char *)std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
+
 
 extern void std_basic_string_char_char_traits_char_opAddAssign(String* s, char c);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* d, String* s);
@@ -237,6 +251,7 @@ extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* d
 extern void String_Dtor(String* s, int del);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((void *)(a0), (a1))) /* merge_units */
+
 
 
 /* Inlined UTF-8 decoder. Locals as below (q first-byte pointer, continuation loop re-indexes base + at,
@@ -363,6 +378,7 @@ extern unsigned int strlen(const char* s);
 #endif /* merge_units */
 #define strlen(a0) ((unsigned int)strlen((a0))) /* merge_units */
 
+
 extern char Libc_Tolower(char c);
 __int128 nGlobalization_MakeTag(const char* s)
 {
@@ -455,6 +471,7 @@ extern int D_0055CA50;
 #define D_0055CA50 (*(int*)&D_0055CA50) /* merge_units */
 
 
+
 extern char D_0055CA70;
 extern int D_0055D460;
 extern int D_0055D468;
@@ -488,3 +505,90 @@ static inline void merge_flush_func_003FDBB0(void) {}
 #undef D_0055CA50 /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FDBB0 */
+
+/* merge_units: begin func_003FDCA0 */
+#pragma push /* merge_units */
+#pragma mpwc_relax on
+                                  
+int LoadStrings(char * , char *);                    
+char * cMemMan_Allocate(int, int, char *, int);                      
+#if 0 /* merge_units */
+int cMemMan_Deallocate(int, char * , char *, int);
+#endif /* merge_units */
+                
+int Libc_Strcpy(char *, int);                            
+int Libc_Strcat(char *, char *);                          
+int cArrayCapacity_Int(int *);                           
+int std_vector_1_reserve(char * , int);                       
+int std_vector_1_ctor(char * );                            
+#if 0 /* merge_units */
+int std_vector_deleter_1_dtor(char * , int);
+#endif /* merge_units */
+#define std_vector_deleter_1_dtor(a0, a1) (std_vector_deleter_1_dtor((int)(a0), (a1))) /* merge_units */
+                         
+int sprintf(char *, char *, int);                           
+extern char D_00493A40;
+extern char D_004BE440;
+#if 0 /* merge_units */
+extern char * D_0055CA50;
+#endif /* merge_units */
+#define D_0055CA50 (*(char **)&D_0055CA50) /* merge_units */
+
+extern unsigned char D_0055D470;
+
+void nGlobalization_LoadLevelStrings(int arg0, char *arg1) {
+    int sp13C;
+    int sp138;
+    int sp30[66];
+    int sp20[4];
+    char * temp_s0;
+    char * temp_s0_2;
+
+    Libc_Strcpy(sp30, arg0);
+    Libc_Strcat(sp30, "\\");
+    Libc_Strcat(sp30, arg1);
+    sprintf(sp20, "\\STRINGS%s.DAT", F_(&D_00493A40, (D_0055D470 * 4), int));
+    Libc_Strcat(sp30, sp20);
+    temp_s0 = D_0055CA50;
+    if (temp_s0 != NULL) {
+        if (g_ProfileLockEnabled != 0) {
+            Alloc_Lock(9);
+        }
+        g_ProfileLockDepth += 1;
+        if ((temp_s0 != NULL) && (temp_s0 != NULL) && (temp_s0 != NULL)) {
+            std_vector_deleter_1_dtor(temp_s0, 0);
+        }
+        cMemMan_Deallocate(0, temp_s0, &D_004BE440, 0x9B);
+        if (g_ProfileLockEnabled != 0) {
+            EnableIntc(9);
+        }
+        D_0055CA50 = NULL;
+        g_ProfileLockDepth -= 1;
+    }
+    sp138 = 0;
+    std_vector_pod_int_resize(&D_0055CA70, D_0055CA80, &sp138);
+    if (D_0055CA50 == NULL) {
+        if (g_ProfileLockEnabled != 0) {
+            Alloc_Lock(9);
+        }
+        g_ProfileLockDepth += 1;
+        temp_s0_2 = cMemMan_Allocate(0, 0x10, &D_004BE440, 0x12C);
+        if (g_ProfileLockEnabled != 0) {
+            EnableIntc(9);
+        }
+        g_ProfileLockDepth -= 1;
+        if (temp_s0_2 != NULL) {
+            sp13C = 0x190;
+            std_vector_1_ctor(temp_s0_2);
+            std_vector_1_reserve(temp_s0_2, cArrayCapacity_Int(&sp13C));
+            F_(temp_s0_2, 0xC, signed char) = 1;
+        }
+        D_0055CA50 = temp_s0_2;
+    }
+    LoadStrings(D_0055CA50, sp30);
+}
+#undef std_vector_deleter_1_dtor /* merge_units */
+#undef D_0055CA50 /* merge_units */
+static inline void merge_flush_func_003FDCA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003FDCA0 */

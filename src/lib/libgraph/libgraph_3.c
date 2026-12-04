@@ -1,8 +1,39 @@
 /*
- * lib/libgraph: 10 files, 00103D68-00104070
+ * lib/libgraph: 12 files, 00103D08-00103D68
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_00103D08 */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+void memclr(signed char *arg0, int arg1) {
+    int var_v0;
+    signed char *var_a0;
+
+    var_a0 = arg0;
+    var_v0 = arg1 - 1;
+    if (arg1 != 0) {
+        do {
+            *var_a0 = 0;
+            var_v0 -= 1;
+            var_a0 += 1;
+        } while (var_v0 != -1);
+    }
+}
+/* merge_units: end func_00103D08 */
+
+/* merge_units: begin func_00103D40 */
+#include "types.h"
+const unsigned int D_00485EE0[10] = { 0x10008000, 0x10009000, 0x1000A000, 0x1000B000, 0x1000B400, 0x1000C000, 0x1000C400, 0x1000C800, 0x1000D000, 0x1000D400 };
+
+int sceDmaGetChan(unsigned int arg0)
+{
+    if (arg0 < 10) {
+        return ((int*)D_00485EE0)[arg0];
+    }
+    return 0;
+}
+/* merge_units: end func_00103D40 */
 
 /* merge_units: begin libgraph_103D68 */
 typedef struct {
@@ -18,13 +49,22 @@ typedef struct {
 
 typedef struct { unsigned char d[0x14]; } sceDmaEnv;
 
+#if 0 /* merge_units */
 extern DmaChan *D_00485EE0[10];
+#endif /* merge_units */
+#define D_00485EE0 ((DmaChan **)&D_00485EE0) /* merge_units */
+
 static int D_00498320[10] = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
+#if 0 /* merge_units */
 extern void memclr(void *, int);
+#endif /* merge_units */
+#define memclr(a0, a1) (memclr((signed char *)(a0), (a1))) /* merge_units */
+
 #if 0 /* merge_units */
 extern int sceDmaPutEnv(sceDmaEnv *);
 #endif /* merge_units */
 int sceDmaPutEnv(); /* merge_units */
+
 
 
 int sceDmaReset(int mode)
@@ -51,6 +91,8 @@ int sceDmaReset(int mode)
         *(volatile unsigned int *)0x1000E000 |= 1;
     return ret;
 }
+#undef D_00485EE0 /* merge_units */
+#undef memclr /* merge_units */
 /* merge_units: end libgraph_103D68 */
 
 /* merge_units: begin libgraph_103E48 */
@@ -120,6 +162,7 @@ extern S4020 D_004E1DB8;
 #endif /* merge_units */
 #define D_004E1DB8 (*(S4020*)&D_004E1DB8) /* merge_units */
 
+
 S4020* sceDmaGetEnv(S4020* d)
 {
     *d = D_004E1DB8;
@@ -135,7 +178,6 @@ S4020* sceDmaGetEnv(S4020* d)
  * until real names are known.
  */
 
-#include "types.h"
 
 int sceDmaPutStallAddr(int a0) {
     int tmp0;
@@ -153,6 +195,7 @@ extern void WaitDma(DmaChan_00104070 *);
 #endif /* merge_units */
 void WaitDma(void*); /* merge_units */
 #define WaitDma(a0) (WaitDma((void *)(a0))) /* merge_units */
+
 
 extern unsigned int CheckAddress(void *);
 void sceDmaSend(DmaChan_00104070 *d, void *tag)
@@ -200,6 +243,7 @@ typedef struct { volatile int chcr; int p0[3]; volatile unsigned int madr; int p
 extern void WaitDma(DmaChan41C8 *);
 #endif /* merge_units */
 #define WaitDma(a0) (WaitDma((void *)(a0))) /* merge_units */
+
 
 
 

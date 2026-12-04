@@ -1,347 +1,126 @@
 /*
- * SFOGame/Source/machine: 7 files, 00165630-00165E60
+ * SFOGame/Source/machine: 14 files, 00169210-00169780
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00165630 */
+/* merge_units: begin func_00169210 */
 #pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "vtable_base_dtor.h"
+#pragma pop
 #include "types.h"
+#include "short_string_data.h"
 
-/* library prototypes shared by the blocks below (C linkage) */
-int sprintf(void *, const void *, ...);
-int strlen(const char *);
+#pragma cplusplus on
 
-typedef struct Game {
-    char pad0[0x250];
-    unsigned char videoMode;
-    char pad251[3];
-    int width;
-    int height;
-    float invFps;
-    int fps;
-} Game;
-
-extern void cSFOini_Load(char* name);
-extern void cGameOptions_LoadDefaults(int);
-extern char* cSFOini_GetKeyValue(char* key);
-extern void printf(char* fmt, ...);
-extern int String_CompareNoCase(char* a, char* b);
-extern int Libc_Strncmp(char* a, char* b, int n);
-extern int atoi(char*);
-extern void Language_FromSystem(int);
-extern char* nGlobalization_GetLanguageName_eLanguage(unsigned char id);
-extern void Loc_SetLanguage(unsigned char id);
-extern char* nGlobalization_GetLanguageName_void(void);
-extern int strstr(char* a, char* b);
-
-extern int g_OptionsRecord;
-extern char D_004FFBB5;
-extern char D_004FFBB1;
-extern int D_00494188;
-
-void cMachine_InitINI(Game* g) {
-    char* s;
-    char* v;
-    int i;
-    int ukEnglish;
-    int j;
-
-    cSFOini_Load("SFO_GAME.INI");
-    cGameOptions_LoadDefaults(g_OptionsRecord);
-    { char* mode = cSFOini_GetKeyValue("BOOT_VIDEOMODE"); printf("videomode: %s\n", mode); }
-    { int pal = String_CompareNoCase(cSFOini_GetKeyValue("BOOT_VIDEOMODE"), "PAL") == 0; if (pal) {
-        g->videoMode = 2;
-        g->width = 0x280;
-        g->height = 0x200;
-        g->fps = 0x32;
-    } else { int pro = String_CompareNoCase(cSFOini_GetKeyValue("BOOT_VIDEOMODE"), "PROSCAN") == 0; if (pro) {
-        g->videoMode = 4;
-        g->width = 0x280;
-        g->height = 0x1E0;
-        g->fps = 0x1E;
-    } else {
-        g->videoMode = 0;
-        g->width = 0x280;
-        g->height = 0x1C0;
-        g->fps = 0x1E;
-    } }}
-    D_004FFBB5 = 1;
-    D_004FFBB1 = 1;
-    g->invFps = 1.0f / g->fps;
-    { char* net = cSFOini_GetKeyValue("NET_BUFFER_SIZE");
-    if (strlen(net) != 0) {
-        D_00494188 = atoi(net);
-    } }
-    /* retail "1" is an 8-byte, 8-aligned literal: a 4-byte wide string */
-    ukEnglish = String_CompareNoCase(cSFOini_GetKeyValue("BOOT_USE_UK_ENGLISH"), (char*)L"1") == 0;
-    s = cSFOini_GetKeyValue("BOOT_LANGUAGE");
-    if (s && *s) {
-        if (String_CompareNoCase(s, "PS2_SETTING") == 0) {
-            Language_FromSystem(ukEnglish);
-        } else {
-            for (i = 0; i < 7; i++) {
-                if (String_CompareNoCase(s, nGlobalization_GetLanguageName_eLanguage(i)) == 0) {
-                    Loc_SetLanguage(i);
-                    break;
-                }
-                if (i == 6) {
-                    Language_FromSystem(ukEnglish);
-                    break;
-                }
-            }
-        }
-    } else {
-        Language_FromSystem(ukEnglish);
-    }
-    v = cSFOini_GetKeyValue("BOOT_VALID_LANGUAGES");
-    if (v && *v) {
-        if (strstr(v, nGlobalization_GetLanguageName_void()) == 0) {
-            for (j = 0; j < 7; j++) {
-                char* name = nGlobalization_GetLanguageName_eLanguage(j);
-                if (Libc_Strncmp(v, name, strlen(name)) == 0) {
-                    Loc_SetLanguage(j);
-                    return;
-                }
-                if (j == 6) {
-                    Loc_SetLanguage(0);
-                }
-            }
-        }
-    }
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00165630(void) {}
+DEFINE_VTABLE_BASE_DTOR(cStartLevelMsg_dtor, D_004DADD0, cMessage_dtor)
+static inline void merge_flush_func_00169210(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00165630 */
+/* merge_units: end func_00169210 */
 
-/* merge_units: begin func_00165950 */
+/* merge_units: begin func_00169270 */
 #pragma push /* merge_units */
-typedef struct { char s[0x80]; } S165;
-typedef struct { float f[9]; } M165;
-typedef struct { float f[3]; } V165;
-typedef struct { int v[3]; } I165;
-typedef struct {
-    S165 name;
-    int i80;
-    M165 m;
-    int iA8;
-    int iAC;
-    V165 v;
-    int iBC;
-    unsigned char bC0;
-    S165 name2;
-    char pad141[3];
-    int i144;
-    int i148;
-    signed char b14C;
-    char pad14D[3];
-    int i150;
-    int i154;
-    int i158;
-    int i15C;
-    int i160;
-    int i164;
-    unsigned char b168;
-} R165;
-typedef struct { char pad[0x248]; int i248; char p24C[0x280 - 0x24C]; int i280[3]; } O165;
-extern R165* cHogList_Open(void*, char*, int, int);
-extern void cFont_Load(int, R165*, int);
-extern int* GetTextSystem(void);
-extern I165 D_0048A060;
-extern char D_0048B2F8[];
-extern char D_0049C360[];
-extern char D_004FFB8C[];
-extern int D_00533868;
-extern int g_InterfaceFont;
-extern S165 D_0055C5D0;
-extern int D_0055C650;
-extern M165 D_0055C654;
-extern int D_0055C678;
-extern int D_0055C67C;
-extern V165 D_0055C680;
-extern int D_0055C68C;
-extern unsigned char D_0055C690;
-extern S165 D_0055C691;
-extern int D_0055C714;
-extern int D_0055C718;
-extern signed char D_0055C71C;
-extern int D_0055C720;
-extern int D_0055C724;
-extern int D_0055C728;
-extern int D_0055C72C;
-extern int D_0055C730;
-extern int D_0055C734;
-extern unsigned char D_0055C738;
+#pragma cplusplus on
 
-void cMachine_InitFonts(O165* o) {
-    char buf[0x50];
-    I165 I165 = D_0048A060;
-    R165* r;
-    int i;
-    int x;
-    sprintf(buf, D_0049C360, D_0048B2F8);
-    r = cHogList_Open(D_004FFB8C, buf, 0, 0);
-    for (i = 0; i < 3; i++) {
-        cFont_Load(o->i280[i], r, I165.v[i]);
-    }
-    x = o->i280[0];
-    *GetTextSystem() = x;
-    o->i248 = x;
-    D_00533868 = x;
-    g_InterfaceFont = o->i280[1];
-    D_0055C5D0 = r->name;
-    D_0055C650 = r->i80;
-    D_0055C654 = r->m;
-    D_0055C678 = r->iA8;
-    D_0055C67C = r->iAC;
-    D_0055C680 = r->v;
-    D_0055C68C = r->iBC;
-    D_0055C690 = r->bC0;
-    D_0055C691 = r->name2;
-    D_0055C714 = r->i144;
-    D_0055C718 = r->i148;
-    D_0055C71C = r->b14C;
-    D_0055C720 = r->i150;
-    D_0055C724 = r->i154;
-    D_0055C728 = r->i158;
-    D_0055C72C = r->i15C;
-    D_0055C730 = r->i160;
-    D_0055C734 = r->i164;
-    D_0055C738 = r->b168;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00165950(void) {}
+/* Message destructor: restore vtable, run cMessage base, optionally delete. */
+DEFINE_VTABLE_BASE_DTOR(cPauseMusicMsg_dtor, D_004D97F0, cMessage_dtor)
+static inline void merge_flush_func_00169270(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00165950 */
+/* merge_units: end func_00169270 */
 
-/* merge_units: begin func_00165BC0 */
+/* merge_units: begin func_001692D0 */
 #pragma push /* merge_units */
-#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
-#define NULL 0
-#pragma mpwc_relax on
-int cNetObj_NetInit();                        
-int cNetObjectiveMsg_InitNet();                             
-int cTeam_InitNet();                                  
-int cHotboxMsg_InitNet();                                  
-int cEndLevelMsg_InitNet();                                  
-int cStopSoundMsg_InitNet();                                  
-int cPlaySoundMsg_InitNet_void();                                  
-int SoundPosRequest_NetRegister();                                  
-int tGimmeTheElevatorMenu_NetRegister();                                  
-int cNetLockElevatorMsg_InitNet();                                  
-int cGOBJTriggerEventMsg_InitNet();                                  
-int cElevatorGOBJ_InitNet();                                  
-int cPathedGOBJ_InitNet();                                  
-int cGeneratorDataMessage_InitNet();                                  
-int cGeneratorMessageBase_InitNet();                                  
-int cRespawnMsg_InitNet();                                  
-int cNotifyCheckpointMsg_InitNet();                                  
-int cAddCheckpointMsg_InitNet();                                  
-int cNICameraMsg_InitNet();                                  
-int cNIShuttle_InitNet();                                  
-int cRestoreBodyMsg_InitNet();                                  
-int cSwitchBodiesMsg_InitNet();                                  
-int cAIUnconsciousMsg_InitNet();                                  
-int cAIDisguiseTakenMsg_InitNet();                                  
-int cAIBodyMovedMsg_InitNet();                                  
-int cAINewAwarenessMsg_InitNet();                                  
-int cAIDestinationReachedMsg_InitNet();                                  
-int cAIWaypointReachedMsg_InitNet();                                  
-int cAIDeadMsg_InitNet();                                  
-int cAIDeactivatedMsg_InitNet();                                  
-int cAIActivatedMsg_InitNet();                                  
-int func_00282240();                                  
-int cNetCalloutMsg_InitNet();                                  
-int cNetCopyMsg_InitNet();                                  
-int cNetCreateBlastMsg_InitNet();                                  
-void netCreateNPC_InitNet(void);
-void netCreatePlayer_InitNet(void);
-int tNetGenerator_InitNet();                                  
-int cNetGeneratorCreateMsg_InitNet();                                  
-int cNetGeneratorDeleteMsg_InitNet();                                  
-int cNetHuman_InitNet();                                  
-int cNetLabelMsg_InitNet();                                  
-int cNetNPCMsgs_InitNet();                                  
-int cNetPathMsg_InitNet();                                  
-int cNetScoreMsg_InitNet();                                  
-int cNetShatterMsg_InitNet();                                  
-int cNetWeaponMsg_InitNet();                                  
-int cNetRemoveHudObjectiveMsg_InitNet();                                  
-int Iop_LoadNetModules(int);                                 
-int cDME_Init();                                  
-extern unsigned char D_004EE530;
-extern signed char D_0051EEA0;
-extern unsigned char D_0051EEA8;
-extern unsigned char D_005723D0;
+/* String character data. */
+DEFINE_SHORT_STRING_DATA(std_basic_string_char_char_traits_char_c_str)
+static inline void merge_flush_func_001692D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001692D0 */
 
-void cMachine_InitDME(void) {
-    if (D_004EE530 == 0) {
-        D_004EE530 = 1;
-        Iop_LoadNetModules(1);
-        if (D_0051EEA8 == 0) {
-            D_0051EEA0 = 1;
-            cDME_Init();
-        }
+/* merge_units: begin func_001692F0 */
+#pragma push /* merge_units */
+extern char D_005721F0;   /* already-initialized flag / instance */
+extern char D_005721E0[];
+extern void* nGlobalization_GetString_charP(void* storage);
+
+/* Lazy singleton: returns the instance if set up, else initializes it. */
+void* cDME_GetQuitMessage(void) {
+    if (D_005721F0) {
+        return &D_005721F0;
     }
-    if (D_005723D0 == 0) {
-        cNetHuman_InitNet();
-        tNetGenerator_InitNet();
-        cNetPathMsg_InitNet();
-        cNetGeneratorCreateMsg_InitNet();
-        cNetGeneratorDeleteMsg_InitNet();
-        cNetObjectiveMsg_InitNet();
-        cNetWeaponMsg_InitNet();
-        cSwitchBodiesMsg_InitNet();
-        cRestoreBodyMsg_InitNet();
-        cGeneratorMessageBase_InitNet();
-        cGeneratorDataMessage_InitNet();
-        cAIDeadMsg_InitNet();
-        cAIDeactivatedMsg_InitNet();
-        cAIActivatedMsg_InitNet();
-        cAIWaypointReachedMsg_InitNet();
-        cAIDestinationReachedMsg_InitNet();
-        cAINewAwarenessMsg_InitNet();
-        cAIBodyMovedMsg_InitNet();
-        cAIUnconsciousMsg_InitNet();
-        cAIDisguiseTakenMsg_InitNet();
-        cEndLevelMsg_InitNet();
-        SoundPosRequest_NetRegister();
-        cPlaySoundMsg_InitNet_void();
-        cStopSoundMsg_InitNet();
-        cNetCreateBlastMsg_InitNet();
-        cNetCalloutMsg_InitNet();
-        cNetShatterMsg_InitNet();
-        cNetRemoveHudObjectiveMsg_InitNet();
-        cNIShuttle_InitNet();
-        cNICameraMsg_InitNet();
-        cNetNPCMsgs_InitNet();
-        cNetCopyMsg_InitNet();
-        cRespawnMsg_InitNet();
-        cNotifyCheckpointMsg_InitNet();
-        cAddCheckpointMsg_InitNet();
-        cNetLabelMsg_InitNet();
-        cHotboxMsg_InitNet();
-        cGOBJTriggerEventMsg_InitNet();
-        cNetLockElevatorMsg_InitNet();
-        cElevatorGOBJ_InitNet();
-        cPathedGOBJ_InitNet();
-        cNetScoreMsg_InitNet();
-        tGimmeTheElevatorMenu_NetRegister();
-        cTeam_InitNet();
-        netCreateNPC_InitNet();
-        netCreatePlayer_InitNet();
-        func_00282240();
-        cNetObj_NetInit();
-        D_005723D0 = 1;
-    }
+    return nGlobalization_GetString_charP(D_005721E0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00165BC0(void) {}
+static inline void merge_flush_func_001692F0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00165BC0 */
+/* merge_units: end func_001692F0 */
 
-/* merge_units: begin func_00165DC0 */
+/* merge_units: begin func_00169330 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern signed char D_005721F0;
+#endif /* merge_units */
+#define D_005721F0 (*(signed char*)&D_005721F0) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern int D_005721E0;
+#endif /* merge_units */
+#define D_005721E0 (*(int*)&D_005721E0) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern int nGlobalization_GetString_charP(void*);
+#endif /* merge_units */
+#define nGlobalization_GetString_charP(a0) ((int)nGlobalization_GetString_charP((a0))) /* merge_units */
+
+
+
+
+/* Returns nGlobalization_GetString_charP(&D_005721E0) when the D_005721F0 flag is set, else 0. */
+int cDME_GetQuitTitle(void) {
+    int r = D_005721F0;
+    if (r != 0) r = nGlobalization_GetString_charP(&D_005721E0);
+    else r = 0;
+    return r;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00169330(void) {}
+#undef D_005721F0 /* merge_units */
+#undef D_005721E0 /* merge_units */
+#undef nGlobalization_GetString_charP /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00169330 */
+
+/* merge_units: begin func_00169360 */
+#pragma push /* merge_units */
+extern char D_005721D8[];
+
+int cDME_Quit(void) {
+    int v0;
+    int cond;
+
+    v0 = *(unsigned char*)(char*)D_005721D8;
+    cond = v0 == 0;
+    if (cond) goto L00169380;
+    v0 = 0 + 1;
+    *(char*)(char*)D_005721D8 = 0;
+    goto L00169388;
+L00169380:;
+    v0 = 0;
+L00169388:;
+    goto ret;
+ret:
+    return v0;
+}
+static inline void merge_flush_func_00169360(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00169360 */
+
+/* merge_units: begin func_00169390 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -350,188 +129,326 @@ static inline void merge_flush_func_00165BC0(void) {}
  */
 
 
-extern char D_0055A700[];
-extern int cUSBKeybd_Init(void* obj);
+extern void* D_004FFC04;
+extern unsigned char g_IsMultiplayer;    /* nonzero in a multiplayer game */
+extern int cNetMsgThrottle_NextFrame(void);
+extern void cGameFrontEnd_LobbyUpdate(void* obj);
+extern int cDME_GetLobby(void);
+extern int DME_Update(void);
 
-int cMachine_InitUSB(void) {
-    return cUSBKeybd_Init(D_0055A700);
+/* Per-frame service: flush network messages in multiplayer, then update D_004FFC04. */
+void cMachine_NetUpdate(void) {
+    if (g_IsMultiplayer != 0) {
+        cNetMsgThrottle_NextFrame();
+        DME_Update();
+    }
+    if (D_004FFC04 != 0 && cDME_GetLobby() != 0) {
+        cGameFrontEnd_LobbyUpdate(D_004FFC04);
+    }
 }
-static inline void merge_flush_func_00165DC0(void) {} /* merge_units */
+static inline void merge_flush_func_00169390(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00165DC0 */
+/* merge_units: end func_00169390 */
 
-/* merge_units: begin func_00165DD0 */
+/* merge_units: begin func_001693F0 */
 #pragma push /* merge_units */
-extern char D_0055A300[];
-void cJoystick_Init(void* p);
-void cJoystick_AddPad(void* p, int a, int b, int c);
-#pragma opt_propagation off
-void cMachine_InitJoystick(void)
-{
-    float f;
-    int v;
-    cJoystick_Init(D_0055A300);
-    f = 56.0f;
-    v = (int)f;
-    cJoystick_AddPad(D_0055A300, 0, 0, v);
-    cJoystick_AddPad(D_0055A300, 1, 0, v);
-}
-#pragma opt_propagation reset
-static inline void merge_flush_func_00165DD0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00165DD0 */
+/* library prototypes shared by the blocks below (C linkage) */
+int sprintf(void *, const void *, ...);
+extern unsigned char D_005721C0;
+extern char g_Game[];
+extern void cDME_StartUpdateThread(void);
+extern void cTeam_Init(void);
+extern void cGameSystem_Init(void* w);
+extern void cDME_JoinGame(void);
+extern void cDME_SetNetReady(void);
+extern void cHuman_LoadNetworkData(void);
+extern void cNetObj_LoadNetworkData(void);
+#if 0 /* merge_units */
+extern void DME_Update(void);
+#endif /* merge_units */
+#define DME_Update() ((void)DME_Update()) /* merge_units */
 
-/* merge_units: begin func_00165E40 */
-#pragma push /* merge_units */
-extern long g_TickCounter64;
-extern int g_TimerAccum;
 
-/* Resets timer state and the EE timer 0 counter register. */
-int cMachine_InitTimers(void)
+static inline int IsHostGR(void)
 {
-    g_TickCounter64 = 0;
-    g_TimerAccum = 0;
-    *(volatile int*)0x10000800 = 0;
+    if (g_IsMultiplayer) return D_005721C0;
     return 1;
 }
-static inline void merge_flush_func_00165E40(void) {} /* merge_units */
+void cMachine_NetInit(void)
+{
+    if (g_IsMultiplayer) cDME_StartUpdateThread();
+    cTeam_Init();
+    cGameSystem_Init(g_Game);
+    if (g_IsMultiplayer) {
+        cDME_JoinGame();
+        cDME_SetNetReady();
+        if (!IsHostGR()) {
+            cHuman_LoadNetworkData();
+            cNetObj_LoadNetworkData();
+        } else {
+            cTeam_Init();
+        }
+    }
+    if (g_IsMultiplayer) DME_Update();
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001693F0(void) {}
+#undef DME_Update /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00165E40 */
+/* merge_units: end func_001693F0 */
 
-/* merge_units: begin func_00165E60 */
+/* merge_units: begin func_001694B0 */
 #pragma push /* merge_units */
-/* cMachine::ShowLoadingScreen: draws a few frames of the loading screen (the hud loading bar,
-   or the screen fader plus the level name and loading text) inside a pushed full-screen
-   viewport and identity view matrix. Render-state idioms as in cMachine_ChooseNetworkServer. */
-#pragma opt_rotateloops off
-#pragma cplusplus on
+typedef struct { char pad[0x278]; unsigned char b278; } O169;
+extern unsigned char D_0048A010;
+extern char D_00555070[];
+extern char D_0048B2F8[];
+extern char g_LevelDirName[];
+extern char D_004FFB8C[];
+extern char g_AgentPartCache[];
+extern void Iop_LoadMcUsbModules(void);
+extern void cMachine_InitUSB(O169*);
+extern int cScriptInterpreter_Init(char*, char*, char*);
+extern int cHogList_Open(char*, char*, int, int);
+extern void cScriptInterpreter_SetHog(char*, int);
+extern void cScriptInterpreter_ExecClientScripts(char*);
+extern void cAgentData_LoadPartData(int);
+extern void cHogList_Close(char*, char*);
+extern void Monster_MonsterInit(char*);
+extern void cMemMan_Init_int_uint_uint(int, int, int);
+extern void cNellyMoser_nmsCreate(void);
+#pragma opt_propagation off
+void App_BindIopRpc(O169* o) {
+    char buf[0x40];
+    if (!D_0048A010) return;
+    D_0048A010 = 0;
+    Iop_LoadMcUsbModules();
+    cMachine_InitUSB(o);
+    if (cScriptInterpreter_Init(D_00555070, D_0048B2F8, g_LevelDirName)) {
+        char* arc;
+        int h;
+        sprintf(buf, "%s\\COMMON\\SCRIPTS.HOG", D_0048B2F8);
+        arc = D_004FFB8C;
+        h = cHogList_Open(arc, buf, 0, 0);
+        cScriptInterpreter_SetHog(D_00555070, h);
+        cScriptInterpreter_ExecClientScripts(D_00555070);
+        cAgentData_LoadPartData(h);
+        cHogList_Close(arc, buf);
+    }
+    Monster_MonsterInit(g_AgentPartCache);
+    cMemMan_Init_int_uint_uint(2, 0xC1C00, 16);
+    cNellyMoser_nmsCreate();
+    o->b278 = 1;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001694B0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_001694B0 */
 
-typedef struct V4_00165E60 { float x, y, z, w; } V4_00165E60;
-typedef struct Mtx_00165E60 { __int128 q[4]; } Mtx_00165E60;
-typedef struct Slot_00165E60 {
-    char pad[0x1F0];
-    float r[4];
-    char pad200[0x2E0 - 0x200];
-    int f2E0;
-    int pad2E4;
-    float f2E8;
-    char pad2EC[0x2F4 - 0x2EC];
-    char f2F4;
-    char f2F5;
-    char f2F6;
-} Slot_00165E60;
-typedef struct Rs_00165E60 {
-    char pad[0xA80];
-    Mtx_00165E60 mtx[1];
-} Rs_00165E60;
-struct tRGBA { float r, g, b, a; tRGBA(float x, float y, float z, float w) { r = x; g = y; b = z; a = w; } };
-struct cScreenFader { char pad[0xC]; unsigned char active; void Enable(unsigned char e) { active = e; } };
-struct cMachine { char pad[0x274]; void* hudLoading; char pad278[0x280 - 0x278]; void* font; };
+/* merge_units: begin func_001695C0 */
+#pragma push /* merge_units */
+typedef struct F1Game1695 { char pad0[0x250]; unsigned char b250; char pad251[3]; int x254; int x258; int pad25C; int x260; } F1Game1695;
+typedef struct F1Cfg1695 { char pad0[0x1C]; float scale; } F1Cfg1695;
+extern unsigned char g_GameState;
+extern F1Cfg1695* g_OptionsRecord;
+extern float D_004C1FC8;
+extern int D_005383D4;
+extern int D_005383C0;
+extern char g_Video[];
+extern void* GetThreadId(void);
+extern void ChangeThreadPriority(void* p, int n);
+extern void SFOLibInit(int n);
+extern void cMachine_InitTimers(F1Game1695* g);
+extern void cMachine_InitINI(F1Game1695* g);
+extern void nGlobalization_LoadCommonStrings(char* name);
+extern void Iop_LoadPadSoundModules(void);
+extern void cMachine_InitJoystick(F1Game1695* g);
+extern void XLib_Init(void* p, int a, int b, int c, int d, int e, int f, int g);
+extern void cMachine_InitFonts(F1Game1695* g);
+extern void FrontEnd_CreateCanvas(void* p, int n);
+extern void FrontEnd_SetLoadingScreen(void* p, int a, void* b, int c);
+void StringPool_Load(F1Game1695* g)
+{
+    ChangeThreadPriority(GetThreadId(), 10);
+    SFOLibInit(1);
+    cMachine_InitTimers(g);
+    cMachine_InitINI(g);
+    nGlobalization_LoadCommonStrings(D_0048B2F8);
+    Iop_LoadPadSoundModules();
+    cMachine_InitJoystick(g);
+    if (g_GameState == 9) {
+        XLib_Init(g_Video, g->x254, g->x258, 0x20, 0x10, g->b250, 4000, 500);
+        D_005383D4 = g->x260;
+        D_005383C0 = (unsigned char)(int)(D_004C1FC8 * g_OptionsRecord->scale);
+        cMachine_InitFonts(g);
+        FrontEnd_CreateCanvas(D_004FFC04, 0);
+        FrontEnd_SetLoadingScreen(D_004FFC04, 1, "ROOT", 0);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001695C0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_001695C0 */
+
+/* merge_units: begin func_001696D0 */
+#pragma push /* merge_units */
+typedef struct { void* vt; char pad[0x28]; char sub[0x18]; char a44[0x108]; char a14C[0x12D]; char m279[4]; } S_96D0;
+extern void cSystem_ScriptGetObjectId();
+extern void cSystem_ScriptGetRealObj();
+extern void cSystem_SendCreated();
+extern void cSystem_NetActivate();
+extern void cSystem_NetDeactivate();
+extern void cSystem_NetEnable();
+extern void cSystem_NetDisable();
+extern void cSystem_IsDeliverable();
+extern void cSystem_IsNetworked();
+extern void cSystemContainer_HandleMessage();
+extern void cSystem_getSOBJClassId();
+extern void cSystem_ScriptHandleMessage();
+extern void * const D_004D97B0[];
+void cDME_dtor(void* p, int f);
+void String_Dtor_138350(void* p, int f);
+void __destroy_array(void* arr, void* dtor, int size, int n);
+void cSystemContainer_dtor(S_96D0* p, int f);
+#if 0 /* merge_units */
+void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+S_96D0* cMachine_dtor(S_96D0* self, short del)
+{
+    if (self) {
+        self->vt = ((char*)D_004D97B0);
+        cDME_dtor(self->m279, -1);
+        if (self->sub) {
+            __destroy_array(self->a14C, String_Dtor_138350, 0xC, 0x14);
+            __destroy_array(self->a44, String_Dtor_138350, 0xC, 0x16);
+        }
+        cSystemContainer_dtor(self, 0);
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004D97B0[16] = { (void*)0x0, (void*)0x0, (void*)cMachine_dtor, (void*)cSystemContainer_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
+#undef operator_delete /* merge_units */
+static inline void merge_flush_func_001696D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001696D0 */
+
+/* merge_units: begin func_00169780 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+
 
 extern "C" {
-extern char g_Video[];
-extern int D_00538C60;
-extern int D_00538C64;
-extern char D_00538C68;
-extern V4_00165E60 D_00539170;
-extern long long D_004BC1B0;
-extern long long D_005392D8;
-extern int g_DrawMode;
-extern cScreenFader* g_Fader;
-extern char g_LevelDirName[];
-extern char D_0049C378[];
-extern char D_0049C380[];
-extern unsigned char D_004EE4E0;
-extern unsigned char D_004EE4F0;
-extern int D_0048A030;
-extern int D_004EE4C8;
-extern int D_004EE4D0;
-int strcmp(const char* a, const char* b);
-void cHudLoading_SetProgress(void* hud, float f);
-void XLib_NextFrame(void* p);
-void cHudLoading_Render(void* hud);
+/*fc*/
+int cMemMan_Allocate(...);                        
+int cFont_ctor(...);                             
+int cSystemContainer_ctor_void(...);                                  
+int cConsole_ctor(...);                     
+int cDME_ctor(...);                            
+extern char D_0049C390;
 #if 0 /* merge_units */
-int GetTextSystem(void);
+extern char D_004D97B0;
 #endif /* merge_units */
-#define GetTextSystem() ((int)GetTextSystem()) /* merge_units */
+#define D_004D97B0 (*(char*)&D_004D97B0) /* merge_units */
 
-void cTextSystem_Render(int a);
-void cScreenFader_Render(cScreenFader* f);
-void cFont_Display_charP_tRGBAR_int_int_etc(float scale, void* font, const char* s, const tRGBA& c, int x, int y);
-void cMachine_ShowLoadingScreen(cMachine* self, const char* strLoading, unsigned char lastMessage);
+extern unsigned char g_ProfileLockEnabled;
+extern char D_0055A700;
+extern int g_FrameCounter;
 }
+extern "C" char * cMachine_ctor(char * arg0) {
+    int var_s2;
+    int var_s1;
+    int var_s0;
 
-#define RS_00165E60 ((Rs_00165E60*)g_Video)
-#define SLOT_00165E60(i) ((Slot_00165E60*)(g_Video + (i) * 0x110))
-
-/* identity-matrix store and 64-byte quad copy: VU0/128-bit moves have no C equivalent */
-static inline void UM_00165E60(void* m) { int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
-static inline void QR_00165E60(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
-
-extern "C" void cMachine_ShowLoadingScreen(cMachine* self, const char* strLoading, unsigned char lastMessage)
-{
-    int i;
-    {
-        int cmp = strcmp(D_0049C380, strLoading ? strLoading : D_0049C378);
-        D_004EE4F0 = lastMessage;
-        D_004EE4E0 = cmp == 0;
-    }
-    if (D_0048A030 != -1)
-        return;
-    {
-        int vpi = (int)&D_00539170;
-        if (self->hudLoading)
-            cHudLoading_SetProgress(self->hudLoading, (float)D_004EE4C8 / (float)D_004EE4D0);
+    cSystemContainer_ctor_void();
+    F_(arg0, 0x0, int) = (int)(&D_004D97B0);
+    cConsole_ctor(arg0 + 0x2C, "1.0", &D_0055A700);
+    cDME_ctor(arg0 + 0x279);
+    F_(arg0, 0x268, int) = 0;
+    F_(arg0, 0x264, int) = 0;
+    var_s2 = 0;
+    g_FrameCounter = 0;
+    var_s0 = 0;
+    F_(arg0, 0x270, int) = 0;
+    F_(arg0, 0x274, int) = 0;
+    F_(arg0, 0x27C, int) = 0;
+    F_(arg0, 0x278, signed char) = 0;
+    do {
         {
-            Slot_00165E60* s = SLOT_00165E60(D_00538C60);
-            V4_00165E60* vp = (V4_00165E60*)vpi;
-            s->r[0] = vp->x;
-            s->r[1] = vp->y;
-            s->r[2] = vp->z;
-            s->r[3] = vp->w;
-            s->f2F5 = 1;
-            s->f2F6 = 1;
+            AllocGuard g;
+        var_s1 = cMemMan_Allocate(0, 0x8A80, &D_0049C390, 0x97);
         }
-    }
-    {
-        Slot_00165E60* s = SLOT_00165E60(D_00538C60);
-        s->f2E0 = 0;
-        *(int*)&s->f2E8 = 0x3F800000;
-        s->f2F6 = 1;
-        s->f2F4 = 1;
-    }
-    QR_00165E60(&RS_00165E60->mtx[D_00538C64 + 1], &RS_00165E60->mtx[D_00538C64]);
-    D_00538C64++;
-    UM_00165E60(&RS_00165E60->mtx[D_00538C64]);
-    D_00538C68 = 1;
-    D_005392D8 = D_004BC1B0;
-    for (i = 0; i < 3; i++) {
-        XLib_NextFrame(g_Video);
-        if (self->hudLoading) {
-            cHudLoading_Render(self->hudLoading);
-            cTextSystem_Render(GetTextSystem());
-        } else {
-            g_Fader->Enable(1);
-            cScreenFader_Render(g_Fader);
-            {
-                tRGBA kStrCol(1.0f, 1.0f, 1.0f, 1.0f);
-                g_DrawMode = 1;
-                cFont_Display_charP_tRGBAR_int_int_etc(0.001f, self->font, g_LevelDirName, kStrCol, -280, -160);
-                cFont_Display_charP_tRGBAR_int_int_etc(0.001f, self->font, strLoading, kStrCol, -280, -184);
-            }
+        if (var_s1 != 0) {
+            var_s1 = cFont_ctor(var_s1);
         }
-    }
-    D_00538C68 = 1;
-    D_00538C64--;
-    {
-        Slot_00165E60* s = SLOT_00165E60(D_00538C60);
-        s->f2F6 = 1;
-        s->f2F4 = 0;
-    }
-    g_Fader->active = 0;
-    cScreenFader_Render(g_Fader);
+        F_((arg0 + var_s0), 0x280, int) = var_s1;
+        var_s2 += 1;
+        var_s0 += 4;
+    } while (var_s2 < 3);
+    return arg0;
 }
-#undef GetTextSystem /* merge_units */
-static inline void merge_flush_func_00165E60(void) {} /* merge_units */
+#undef D_004D97B0 /* merge_units */
+static inline void merge_flush_func_00169780(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00165E60 */
+/* merge_units: end func_00169780 */
+
+/* merge_units: begin func_001698C0 */
+#pragma push /* merge_units */
+extern signed char D_004EE1C0;
+extern char D_004EE1C8[];
+extern char D_004EE1E0[];
+#if 0 /* merge_units */
+void cMachine_ctor(void* p);
+#endif /* merge_units */
+#define cMachine_ctor(a0) ((void)cMachine_ctor((char *)(a0))) /* merge_units */
+
+
+#if 0 /* merge_units */
+void cMachine_dtor(void* p, int flags);
+#endif /* merge_units */
+#define cMachine_dtor(a0, a1) ((void)cMachine_dtor((S_96D0 *)(a0), (short)(a1))) /* merge_units */
+
+void __register_global_object(void* obj, void* dtor, void* link);
+void* GetMachine(void)
+{
+    if (!D_004EE1C0) {
+        cMachine_ctor(D_004EE1E0);
+        __register_global_object(D_004EE1E0, cMachine_dtor, D_004EE1C8);
+        D_004EE1C0 = 1;
+    }
+    return D_004EE1E0;
+}
+#undef cMachine_ctor /* merge_units */
+#undef cMachine_dtor /* merge_units */
+static inline void merge_flush_func_001698C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001698C0 */
+
+/* merge_units: begin func_00169920 */
+#pragma push /* merge_units */
+typedef struct { char pad[0x250]; unsigned char state; } S_9920;
+#if 0 /* merge_units */
+extern S_9920* GetMachine(void);
+#endif /* merge_units */
+#define GetMachine() ((S_9920 *)GetMachine()) /* merge_units */
+
+
+unsigned char func_00169920(void)
+{
+    unsigned char s = GetMachine()->state;
+    unsigned char r = 1;
+    if (s != 0 && s != 4)
+        r = 0;
+    return r;
+}
+#undef GetMachine /* merge_units */
+static inline void merge_flush_func_00169920(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00169920 */

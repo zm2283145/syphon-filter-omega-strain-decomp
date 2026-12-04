@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/DME: 6 files, 00429660-00429770
+ * Libs/SFOLib/Source/DME: 7 files, 00429660-00429B30
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -17,6 +17,7 @@ char * cMemMan_Allocate(int, int, char *, int);
 int std_vector_tServerPtr_push_back(char *, void **);
 #endif /* merge_units */
 int std_vector_tServerPtr_push_back(); /* merge_units */
+
 
 int strncpy(char * , int, int);
 extern char D_004BF9B0; /* "DME.cc" */
@@ -153,6 +154,7 @@ extern unsigned char D_005724B0;
 #define D_005724B0 (*(unsigned char*)&D_005724B0) /* merge_units */
 
 
+
 extern unsigned char D_00572418[];  /* per-client "disconnected" flags */
 extern int g_DmeClientLevelInfo[];
 extern unsigned char D_005721C0;   /* this machine is the host */
@@ -208,6 +210,7 @@ extern char D_005721E0[16];
 #define D_005721E0 ((char*)&D_005721E0) /* merge_units */
 
 
+
 extern int snprintf(char* buf, int size, const char* fmt, ...); /* snprintf-like */
 
 /* Join-failure callback: records the "HOST_DISCONNECT" disconnect reason. */
@@ -241,3 +244,37 @@ void DME_OnClientConnect(Pk429A90* p) {
 static inline void merge_flush_func_00429A90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00429A90 */
+
+/* merge_units: begin func_00429B30 */
+#pragma push /* merge_units */
+/* Stack message object: vtable followed by the base message data. */
+typedef struct Msg {
+    void* vtable;
+    char data[0x2C];
+} Msg;
+
+extern char D_00572400;
+extern char D_00582740[]; /* message type key "NetPlayGameMsg" */
+/* NetPlayGameMsg vtable */
+extern void cMessage_getSOBJClassId();
+extern void cNetPlayGameMsg_dtor();
+extern void cNetPlayGameMsg_Clone();
+extern void cNetPlayGameMsg_Pack();
+void * const D_004E0EC0[8] = { (void*)0x0, (void*)0x0, (void*)cNetPlayGameMsg_dtor, (void*)cNetPlayGameMsg_Clone, (void*)cNetPlayGameMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name);
+extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, Msg* msg, int a, int b);
+extern void cMessage_dtor(Msg* msg, int flags);
+
+/* Sets the D_00572400 flag and broadcasts a NetPlayGameMsg to all machines. */
+void cDME_SendPlayGame(void) {
+    Msg msg;
+    D_00572400 = 1;
+    cMessage_ctor_cMessageNameR(&msg, D_00582740);
+    msg.vtable = ((char*)D_004E0EC0);
+    cNetObj_SendMessage_int_cMessageR_int_int(0, &msg, -1, -1);
+    msg.vtable = ((char*)D_004E0EC0);
+    cMessage_dtor(&msg, 0);
+}
+static inline void merge_flush_func_00429B30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00429B30 */

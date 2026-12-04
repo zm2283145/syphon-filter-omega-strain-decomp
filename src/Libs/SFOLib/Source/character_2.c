@@ -1,87 +1,247 @@
 /*
- * main/scriptManager: 4 files, 003E3DF0-003E3FF0
+ * Libs/SFOLib/Source/character: 3 files, 003E67C0-003E6C50
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003E3DF0 */
+/* merge_units: begin func_003E67C0 */
 #pragma push /* merge_units */
 #include "types.h"
-#pragma cplusplus on
-#include "tree_insert_v8.h"
+typedef struct { void* vt; char pad04[0x18]; int x1C; char pad20[4]; int cat; signed char kind; char pad29[3]; int id; int x30; float val; unsigned char flag; char pad39[3]; } Msg_3E67C0;
+typedef struct { char pad0[0x30]; void* owner; } Pt2_Tgt;
+typedef struct { char pad0[0xC]; int id; } Pt2_Hd;
+extern int D_0055A840;
+const float D_00493938[2] = { -1.0f, 0.0f };
+const float D_00493940[2] = { -2.0f, 0.0f };
+extern char g_ActorActionMsgClass[];
+extern char D_004E0160[];
+extern char D_004E0840[];
+extern int* cSystem_GetName(void);
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Msg_3E67C0* m, void* type);
+#endif /* merge_units */
+void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
-extern "C" { char D_004BDBC8[] = "allocator.hh"; }
-DEFINE_TREE_INSERT_V8(std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_2, TIValueII, D_004BDA80, D_004BDBC8, 0x5C, std_red_black_tree_1_balance_insert)
-#pragma pop /* merge_units */
-/* merge_units: end func_003E3DF0 */
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(Msg_3E67C0* m, void* target, int x);
+#endif /* merge_units */
+void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
-/* merge_units: begin func_003E3F60 */
-#pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
+#if 0 /* merge_units */
+extern void cMessage_dtor(Msg_3E67C0* m, int f);
+#endif /* merge_units */
+void cMessage_dtor(void*, int); /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
-Map* std_tree_pair_int_value_compare_ctor_valuecompareR_cAllocatorR(Map* m, unsigned char* cmp) {
-    m->count = 0;
-    m->head = 0;
-    m->cmp = *cmp;
-    m->hp = &m->head;
-    return m;
+void nCAS_PerformAction_WithObject_cSystemP_eAction_cGOBJP_float_etc(Pt2_Tgt* t, char cat, Pt2_Hd* h, unsigned char flag, float val) {
+    int tmp[1];
+    int* idp;
+    Msg_3E67C0 m;
+    { int k = *cSystem_GetName(); if (k == D_0055A840) t = (Pt2_Tgt*)t->owner; }
+    if (val == (*(float*)D_00493938)) val = -1.0f;
+    else if (val == (*(float*)D_00493940)) val = 3.4028235e38f;
+    if (h) idp = &h->id;
+    else { tmp[0] = -1; idp = tmp; }
+    cMessage_ctor_cMessageNameR(&m, g_ActorActionMsgClass);
+    m.cat = cat;
+    m.kind = 7;
+    m.vt = D_004E0160;
+    m.id = *idp;
+    m.val = val;
+    m.x30 = -1;
+    m.x1C = 0x40;
+    m.flag = flag;
+    QueueMessage_cMessageR_cSystemP_int(&m, t, 0);
+    m.vt = D_004E0840;
+    cMessage_dtor(&m, 0);
 }
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_003E67C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003E3F60 */
+/* merge_units: end func_003E67C0 */
 
-/* merge_units: begin func_003E3F80 */
+/* merge_units: begin func_003E6910 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } T3F80;
-extern void std_tree_pair_int_value_compare_destroy_nodeP(T3F80* t, void* n);
-extern void operator_delete(void* p);
-T3F80* cAssocArray_int_SchedCallbackPtr_dtor(T3F80* t, short del)
+#include "canonical_key_copy.h"
+typedef struct { unsigned int w[3]; } Str_3E6910;
+typedef struct { char* p; } It_3E6910;
+typedef struct { char c[0x30]; } __attribute__((aligned(16))) Key_3E6910;
+typedef struct { void* vt; char pad04[0x18]; int x1C; unsigned char x20; char pad21[3]; int cat; signed char kind; char pad29[3]; int id; Key_3E6910 key; float val; unsigned char flag; } Msg_3E6910;
+extern const float D_00493938[2];
+extern const float D_00493940[2];
+extern char D_004DA910[];
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Msg_3E6910* m, void* type);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(Msg_3E6910* m, void* target, int x);
+#endif /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cMessage_dtor(Msg_3E6910* m, int f);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
+
+
+extern void std_basic_string_char_char_traits_char_ctor_charP(Str_3E6910* s, const char* c);
+extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_3E6910* d, Str_3E6910* s);
+extern void String_Dtor(Str_3E6910* s, int f);
+extern void std_basic_string_char_char_traits_char_begin(It_3E6910* out, Str_3E6910* s);
+extern void std_basic_string_char_char_traits_char_end(It_3E6910* out, Str_3E6910* s);
+extern int std_opNe_wrapiteratorR_wrapiteratorR(It_3E6910* a, It_3E6910* b);
+extern char* std_wrap_iterator_basic_string_char_charPtr_opMul(It_3E6910* a);
+extern void std_wrap_iterator_basic_string_char_charPtr_opInc(It_3E6910* a);
+extern char* std_basic_string_char_char_traits_char_c_str(Str_3E6910* s);
+
+static inline void KQ_Copy(void* dd, void* ss, int nn)
 {
-    if (t) {
-        if (t) {
-            if (t) {
-                if (t->m4)
-                    std_tree_pair_int_value_compare_destroy_nodeP(t, t->m4);
-            }
+    int n = nn; void* d = dd; void* s = ss; __int128 q;
+    asm {
+        .set noreorder
+    lp:
+        lq q, 0(s)
+        addiu d, d, 0x10
+        addi n, n, -1
+        addiu s, s, 0x10
+        bgtz n, lp
+        sq q, -0x10(d)
+        .set reorder
+    }
+}
+static inline Msg_3E6910* Msg_Init(Msg_3E6910* self, char cat, int* idp, Key_3E6910* key, float val, unsigned char flag)
+{
+    cMessage_ctor_cMessageNameR(self, g_ActorActionMsgClass);
+    self->vt = D_004E0840;
+    self->cat = cat;
+    self->kind = 10;
+    self->vt = D_004DA910;
+    self->id = *idp;
+    {
+        int n = 3; void* s = key; void* d = &self->key; __int128 q;
+        asm {
+            .set noreorder
+        lp:
+            lq q, 0(s)
+            addiu d, d, 0x10
+            addi n, n, -1
+            addiu s, s, 0x10
+            bgtz n, lp
+            sq q, -0x10(d)
+            .set reorder
         }
-        if (del > 0)
-            operator_delete(t);
     }
-    return t;
-}
-#pragma pop /* merge_units */
-/* merge_units: end func_003E3F80 */
-
-/* merge_units: begin func_003E3FF0 */
-#pragma push /* merge_units */
-extern void std_vector_cGroupPtr_dtor(void* self, short del);
-extern void std_vector_StringPtr_dtor(void* self, short del);
-extern void std_list_SymbolTablePtr_dtor(void* self, short del);
-extern void std_list_PopVar_dtor(void* self, short del);
-void* cScriptInterpreter_dtor(void* self, short del)
-{
-    if (self) {
-        void* a = (char*)self + 0x4E4C;
-        void* b;
-        void* c;
-        if (a)
-            std_vector_cGroupPtr_dtor(a, -1);
-        b = (char*)self + 0x18;
-        if (b)
-            std_vector_StringPtr_dtor(b, -1);
-        c = (char*)self + 0xC;
-        if (c)
-            std_list_SymbolTablePtr_dtor(c, 0);
-        if (self)
-            std_list_PopVar_dtor(self, 0);
-        if (del > 0)
-            operator_delete(self);
-    }
+    self->val = val;
+    self->flag = flag;
     return self;
 }
+static inline void Str_Ctor(Str_3E6910* self) { unsigned int i; for (i = 0; i < 3; i++) self->w[i] = 0; }
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_rotateloops off
+#pragma opt_unroll_loops off
+#pragma opt_strength_reduction off
+#pragma opt_propagation off
+void nCAS_PerformAction_WithObject_cSystemP_eAction_cGOBJP_charP_etc(Pt2_Tgt* t, char cat, Pt2_Hd* h, const char* name, unsigned char flag, float val)
+{
+    Msg_3E6910* pm;
+    int tmp[1];
+    int* idp;
+    Msg_3E6910 m;
+    Key_3E6910 key;
+    Str_3E6910 s;
+    It_3E6910 it;
+    It_3E6910 end;
+    { int k = *cSystem_GetName(); if (k == D_0055A840) t = (Pt2_Tgt*)t->owner; }
+    if (val == (*(float*)D_00493938)) val = -1.0f;
+    else if (val == (*(float*)D_00493940)) val = 3.4028235e38f;
+    { Str_3E6910* ps = &s; Str_Ctor(ps); }
+    if (*name) {
+        Str_3E6910 t1;
+        cat = 0x25;
+        std_basic_string_char_char_traits_char_ctor_charP(&t1, name);
+        std_basic_string_char_char_traits_char_assign_basicstringR(&s, &t1);
+        String_Dtor(&t1, 0);
+        std_basic_string_char_char_traits_char_begin(&it, &s);
+        std_basic_string_char_char_traits_char_end(&end, &s);
+        while (std_opNe_wrapiteratorR_wrapiteratorR(&it, &end)) {
+            if (*std_wrap_iterator_basic_string_char_charPtr_opMul(&it) >= 'A' && *std_wrap_iterator_basic_string_char_charPtr_opMul(&it) <= 'Z') *std_wrap_iterator_basic_string_char_charPtr_opMul(&it) += 0x20;
+            std_wrap_iterator_basic_string_char_charPtr_opInc(&it);
+        }
+    } else {
+        Str_3E6910 t2;
+        std_basic_string_char_char_traits_char_ctor_charP(&t2, name);
+        std_basic_string_char_char_traits_char_assign_basicstringR(&s, &t2);
+        String_Dtor(&t2, 0);
+    }
+    {
+        char* c = std_basic_string_char_char_traits_char_c_str(&s);
+        CANONICAL_KEY_INIT(key.c, c)
+    }
+    if (h) idp = &h->id;
+    else { tmp[0] = -1; idp = tmp; }
+    pm = &m; Msg_Init(pm, cat, idp, &key, val, flag);
+    m.x20 = 1;
+    m.x1C = 0x40;
+    QueueMessage_cMessageR_cSystemP_int(&m, t, 0);
+    m.vt = D_004E0840;
+    cMessage_dtor(&m, 0);
+    String_Dtor(&s, 0);
+}
+#pragma pop
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_003E6910(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003E3FF0 */
+/* merge_units: end func_003E6910 */
+
+/* merge_units: begin character_3E6C50 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "msg_clone.h"
+#include "vc_copy.h"
+static inline void CpSD(const void* s, void* d) { VCopyF(d, s); }
+extern "C" char D_004DFD80[];
+#if 0 /* merge_units */
+extern "C" char D_004E0840[];
+#endif /* merge_units */
+#define D_004E0840 ((char*)&D_004E0840) /* merge_units */
+
+extern "C" char D_004E0120[];
+MSG_CLONE_BEGIN(cCharActionMsg_MotionParams_Clone, 0x50, "character.hh", 0x3C8)
+    p->vt = D_004DFD80;
+    F(int, 0x4) = S(int, 0x4);
+    F(int, 0x8) = S(int, 0x8);
+    F(int, 0xC) = S(int, 0xC);
+    F(int, 0x10) = S(int, 0x10);
+    F(int, 0x14) = S(int, 0x14);
+    F(int, 0x18) = S(int, 0x18);
+    F(int, 0x1C) = S(int, 0x1C);
+    F(char, 0x20) = S(char, 0x20);
+    p->vt = D_004E0840;
+    F(int, 0x24) = S(int, 0x24);
+    F(char, 0x28) = S(char, 0x28);
+    {
+        char* d = (char*)p + 0x30;
+        char* s = (char*)self + 0x30;
+        CpSD(s, d);
+    }
+    F(float, 0x40) = S(float, 0x40);
+    F(float, 0x44) = S(float, 0x44);
+    F(char, 0x48) = S(char, 0x48);
+    p->vt = D_004E0120;
+MSG_CLONE_END
+#undef D_004E0840 /* merge_units */
+static inline void merge_flush_character_3E6C50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end character_3E6C50 */

@@ -1,90 +1,40 @@
 /*
- * SFOGame/Source/game: 10 files, 0012FBD0-0012FD60
+ * SFOGame/Source/game: 9 files, 00135F50-001361C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0012FBD0 */
+/* merge_units: begin func_00135F50 */
 #pragma push /* merge_units */
+#include "types.h"
 #pragma push
 #pragma cplusplus on
-#include "vtable_base_dtor.h"
+#include "base_dtor_chain.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "member_dtor_chain.h"
 #pragma pop
 
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cEndLevelMsg_dtor, D_004DADB0, cMessage_dtor)
-static inline void merge_flush_func_0012FBD0(void) {} /* merge_units */
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor, func_00135C90)
+static inline void merge_flush_func_00135F50(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0012FBD0 */
+/* merge_units: end func_00135F50 */
 
-/* merge_units: begin func_0012FC30 */
+/* merge_units: begin func_00135FB0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad0[0x3C]; char x3C[0x26]; unsigned char b62; char pad1[0xB4-0x63]; void* pB4; } Obj_0012FC30;
-extern "C" {
-void EventQueue_ClearAll(void);
-void cGameFrontEnd_DestroyGui(void* p);
-void ClearMessages(void);
-void cHogList_CloseAll(void* p);
-}
-extern "C" void cGameSystem_ShutdownFrontEnd(Obj_0012FC30* o)
-{
-    EventQueue_ClearAll();
-    if (o->b62) cGameFrontEnd_DestroyGui(o->pB4);
-    ClearMessages();
-    cHogList_CloseAll(o->x3C);
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0012FC30(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_0012FC30 */
 
-/* merge_units: begin func_0012FC80 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-typedef struct { char pad0[0x62]; unsigned char b62; char p63; unsigned char b64; char pad1[0xB4-0x65]; void* pB4; } Obj_0012FC80;
-extern "C" {
-void cGameFrontEnd_NextFrame(void* p);
-void cGameFrontEnd_Render(void* p);
-}
-extern "C" void cGameSystem_UpdateFrontEnd(Obj_0012FC80* o)
-{
-    if (o->b62 || o->b64) {
-        cGameFrontEnd_NextFrame(o->pB4);
-        cGameFrontEnd_Render(o->pB4);
-    }
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0012FC80(void) {}
+/* Deleting destructor that runs the member destructor. */
+DEFINE_MEMBER_DTOR_CHAIN(func_00135FB0, func_0013A130)
+static inline void merge_flush_func_00135FB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0012FC80 */
+/* merge_units: end func_00135FB0 */
 
-/* merge_units: begin func_0012FCD0 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-typedef struct { char pad[0x2B]; unsigned char b2B; } Sub_0012FCD0;
-typedef struct { char pad0[0x62]; unsigned char b62; char p63; unsigned char b64; char pad1[0xB4-0x65]; Sub_0012FCD0* pB4; } Obj_0012FCD0;
-extern "C" {
-void cGameSystem_InitAgentData(void);
-void cGameFrontEnd_Init(void* p);
-}
-extern "C" void cGameSystem_InitFrontEnd(Obj_0012FCD0* o)
-{
-    cGameSystem_InitAgentData();
-    if (o->b64) {
-        o->pB4->b2B = 1;
-        cGameFrontEnd_Init(o->pB4);
-    } else if (o->b62) {
-        cGameFrontEnd_Init(o->pB4);
-    }
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0012FCD0(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_0012FCD0 */
-
-/* merge_units: begin func_0012FD40 */
+/* merge_units: begin func_00136020 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -92,344 +42,247 @@ static inline void merge_flush_func_0012FCD0(void) {}
  * until real names are known.
  */
 
-#include "types.h"
 
-/* Returns true if byte +0x64 or byte +0x62 of the object is set. */
-int cGameSystem_FrontEndRunning(unsigned char* self) {
-    return self[100] != 0 || self[98] != 0;
+extern int std_vector_imp_cLosRequest_cCollisionModelList_Game_init(Rel*, int, int);
+
+/* Zeroes the three words, then initializes from (a1, a2) via std_vector_imp_cLosRequest_cCollisionModelList_Game_init. */
+Rel* std_vector_imp_cLosRequest_cCollisionModelList_Game_ctor(Rel* r, int a1, int a2) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    std_vector_imp_cLosRequest_cCollisionModelList_Game_init(r, a1, a2);
+    return r;
 }
-static inline void merge_flush_func_0012FD40(void) {} /* merge_units */
+
+/* Clears bytes +0x60, +0x62 and words +0x80, +0x84. */
+char* cLosResult_ctor_void(char* self) {
+    self[96] = 0;
+    self[98] = 0;
+    *(int*)(self + 128) = 0;
+    *(int*)(self + 132) = 0;
+    return self;
+}
+static inline void merge_flush_func_00136020(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0012FD40 */
+/* merge_units: end func_00136020 */
 
-/* merge_units: begin func_0012FD60 */
+/* merge_units: begin func_00136080 */
 #pragma push /* merge_units */
-#pragma push
-#pragma cplusplus on
-#include "alloc_guard.h"
-#pragma pop
+extern char D_004E1D88[];
+extern char D_004E1D90[];
+extern char D_004E1D94[];
+extern char D_004E1D98[];
+extern char D_004E1D9C[];
 
-/* library prototypes shared by the blocks below (C linkage) */
-#include "SFOLobby_helpers.h"
-int cMemMan_Deallocate();
-int sprintf(void *, const void *, ...);
-
-#pragma cplusplus on
-extern "C" {
-float cGameSystem_UpdateTimeStep(void);
-int cMoviePlayer_NextFrame(void*, float);
-void cMoviePlayer_dtor(void*, int);
-void cMemMan_ReleaseBin(int);
-void* cSystemContainer_GetSystem(void*, void*);
-void cGameSound_SetMasterVolume(void*, int, int);
-void GameFlow_StartMovie(void*, void*, int);
-extern char D_0049A890;
-extern char D_004F2CC0[];
-extern int D_004EA048;
-}
-class Q_12FD60 {
-public:
-    char e[0x10][0x80];
-    int cur;
-    int count;
-    bool AtEnd() { return cur == count; }
-    char* Next() {
-        char* r = 0;
-        int i;
-        cur++;
-        i = cur;
-        if (i <= count) r = e[i - 1];
-        return r;
-    }
-};
-typedef struct {
-    char pad[0xAC];
-    Q_12FD60* q;
-    void* b0;
-} S_12FD60;
-
-#pragma opt_common_subs off
-extern "C" void cGameSystem_UpdateMovie(S_12FD60* self)
-{
-    if (self->b0) {
-        bool done = !cMoviePlayer_NextFrame(self->b0, cGameSystem_UpdateTimeStep());
-        if (done) {
-            void* p = self->b0;
-            {
-                AllocGuard g;
-                cMoviePlayer_dtor(p, -1);
-                cMemMan_Deallocate(0, p, &D_0049A890, 0xAE2);
-            }
-            self->b0 = 0;
-            cMemMan_ReleaseBin(1);
-            cGameSound_SetMasterVolume(cSystemContainer_GetSystem(self, D_004F2CC0), 2, D_004EA048);
-        }
-    }
-    if (!self->b0) {
-        Q_12FD60* q = self->q;
-        if (q) {
-            if (!q->AtEnd()) {
-                GameFlow_StartMovie(self, q->Next(), 1);
-            } else {
-                {
-                    AllocGuard g;
-                    cMemMan_Deallocate(0, q, &D_0049A890, 0xAF7);
-                }
-                self->q = 0;
-            }
-        }
-    }
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0012FD60(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_0012FD60 */
-
-/* merge_units: begin func_0012FF50 */
-#pragma push /* merge_units */
-void cGameSystem_EndMovie(int a0) {
-    int v1;
+int cVector_GetZero(void) {
+    int v0;
     int cond;
 
-    a0 = *(int*)((char*)a0 + 176);
-    cond = a0 == 0;
-    if (cond) goto L0012FF70;
-    v1 = *(unsigned char*)((char*)a0 + 561);
-    cond = v1 != 0;
-    v1 = 0 + 1;
-    if (cond) goto L0012FF70;
-    *(char*)((char*)a0 + 565) = v1;
-L0012FF70:;
+    v0 = *(signed char*)(char*)D_004E1D88;
+    cond = v0 != 0;
+    if (cond) goto L001360B8;
+    v0 = 0 + 1;
+    *(int*)(char*)D_004E1D90 = 0;
+    *(char*)(char*)D_004E1D88 = v0;
+    *(int*)(char*)D_004E1D94 = 0;
+    *(int*)(char*)D_004E1D98 = 0;
+    *(int*)(char*)D_004E1D9C = 0;
+L001360B8:;
+    v0 = (int)D_004E1D90;
     goto ret;
-ret:;
+ret:
+    return v0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0012FF50(void) {}
+static inline void merge_flush_func_00136080(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_0012FF50 */
+/* merge_units: end func_00136080 */
 
-/* merge_units: begin func_0012FF80 */
-#pragma push /* merge_units */
-#if 0 /* merge_units */
-int Game_PickAttractMovie(void* o, char* out); /* gsynth: defined below */
-#endif /* merge_units */
-int Game_PickAttractMovie(); /* merge_units */
-
-typedef struct Sub12FF80 {
-    char pad0[0xC4];
-    int id;
-} Sub12FF80;
-
-typedef struct Ent12FF80 {
-    char x0;
-    char name[0x1F];
-} Ent12FF80;
-
-typedef struct Info12FF80 {
-    char pad0[0x38];
-    Ent12FF80 ents[1];
-    char pad58[0xE4];
-    int count;
-    char pad140[0x48];
-    Sub12FF80 sub;
-} Info12FF80;
-
-typedef struct Obj12FF80 {
-    char pad0[0x50];
-    unsigned char state;
-    signed char prev;
-    char pad52[0xF];
-    unsigned char x61;
-    char pad62[0x52];
-    Info12FF80 * volatile info;
-    char padB8[0x88];
-    char name[0x20];
-} Obj12FF80;
-
-extern void *cGameSystem_GetAgentData(void *, int);
-extern int String_CompareNoCase(const char *, const char *);
-#if 0 /* merge_units */
-extern int Game_PickAttractMovie(Obj12FF80 *, char *);
-#endif /* merge_units */
-int Game_PickAttractMovie(); /* merge_units */
-
-
-#if 0 /* merge_units */
-extern void GameFlow_StartMovie(Obj12FF80 *, char *, int);
-#endif /* merge_units */
-#define GameFlow_StartMovie(a0, a1, a2) (GameFlow_StartMovie((void *)(a0), (void *)(a1), (a2))) /* merge_units */
-
-
-extern void cGameSystem_QueueMovie(Obj12FF80 *, char *);
-extern void cGameFrontEnd_BuildFinalMovie(void *);
-extern void cAgentData_UnlockZeus(void *, int, int, int);
-extern void cAgentData_SetZeusItemSeen(void *, int, int, int, int);
-extern void *D_004FFC04;
-extern signed char g_GameState;
-extern signed char g_PrevGameState;
-
-void cGameSystem_PlayMovie_void(Obj12FF80 *o)
-{
-    char out[0x80];
-    char sel[0x90];
-    char buf[0x100];
-    const char *a;
-    const char *b;
-    int i;
-
-    if (o->x61 == 0)
-        return;
-    if (o->state != 8) {
-        sel[0] = 0;
-        switch (o->state) {
-        case 7:
-            a = "";
-            b = "INTRO";
-            if (Game_PickAttractMovie(o, sel) != 0)
-                b = &sel[1];
-            break;
-        case 9:
-            a = "";
-            b = "INTRO";
-            break;
-        case 11:
-            a = o->name;
-            b = "_SOL";
-            break;
-        case 12: {
-            int id;
-            Sub12FF80 *sub;
-            Info12FF80 *in;
-            a = o->name;
-            in = o->info;
-            id = in->sub.id;
-            sub = &in->sub;
-            if (id != -1 && id != 0x11) {
-                cAgentData_UnlockZeus(cGameSystem_GetAgentData(o, -1), id + 1, 6, 2);
-                cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(o, -1), sub->id + 1, 5, 1, 1);
-            }
-            if (String_CompareNoCase(a, "UKRAINE") == 0) {
-                cGameFrontEnd_BuildFinalMovie(o->info);
-                o->prev = *(signed char *)&o->state;
-                o->state = 8;
-                cGameSystem_PlayMovie_void(o);
-                return;
-            }
-            cGameFrontEnd_BuildFinalMovie(D_004FFC04);
-            b = "_EOL";
-            g_PrevGameState = g_GameState;
-            g_GameState = 8;
-            break;
-        }
-        default:
-            return;
-        }
-        sprintf(out, "%s%s.PSS", a, b);
-        GameFlow_StartMovie(o, out, 1);
-    } else {
-        for (i = 0; i < o->info->count; i++) {
-            sprintf(buf, "%s.PSS", o->info->ents[i].name);
-            cGameSystem_QueueMovie(o, buf);
-        }
-    }
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0012FF80(void) {}
-#undef GameFlow_StartMovie /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0012FF80 */
-
-/* merge_units: begin func_001301D0 */
-#pragma push /* merge_units */
-#if 0 /* merge_units */
-int Game_CountAttractMovies(int arg0); /* gsynth: defined below */
-#endif /* merge_units */
-int Game_CountAttractMovies(); /* merge_units */
-
-#if 0 /* merge_units */
-extern int Game_CountAttractMovies(void *);
-#endif /* merge_units */
-int Game_CountAttractMovies(); /* merge_units */
-
-
-extern char D_0049A908[];
-extern int D_004EA050;
-extern int g_TimerAccum;
-
-int Game_PickAttractMovie(void *o, char *out)
-{
-    char buf[0x20];
-    int count;
-    int r;
-    char *d;
-    char *s;
-    char c;
-    int n;
-
-    count = Game_CountAttractMovies(o);
-    r = (*(volatile int *)0x10000800 + g_TimerAccum) % count;
-    if (r == D_004EA050 && count > 1) {
-        r = (r == count - 1) ? 0 : r + 1;
-    }
-    D_004EA050 = r;
-    if (r == 0)
-        Libc_Strcpy(buf, D_0049A908);
-    else
-        sprintf(buf, "DEMO%2.2d", r);
-    d = out + 1;
-    s = buf;
-    n = 0;
-    while ((*d++ = *s++) != 0) {
-        if (++n >= 0x7E) {
-            n++;
-            d[0] = '\n';
-            d[1] = 0;
-            break;
-        }
-    }
-    out[0] = n;
-    return 1;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001301D0(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_001301D0 */
-
-/* merge_units: begin func_001302F0 */
+/* merge_units: begin func_001360D0 */
 #pragma push /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
-#pragma mpwc_relax on
-/*fc*/
-char * cHogList_Open(int, char *, int, int);                 
-int cHogFile_GetBlockIndex();                  
-int cHogList_Close();                       
-extern int D_00489BE0;
+int Alloc_Lock(int);                                    
+int EnableIntc(int);                                  
+int cMemMan_Allocate(int, int, int *, int);                      
+#if 0 /* merge_units */
+int std_vector_cCollisionFace_reserve(int , int);
+#endif /* merge_units */
+int std_vector_cCollisionFace_reserve(); /* merge_units */
+                       
+#if 0 /* merge_units */
+int cArrayCapacity_Int(int *);
+#endif /* merge_units */
+int cArrayCapacity_Int(); /* merge_units */
+                           
+#if 0 /* merge_units */
+int std_vector_cCollisionFace_ctor(int );
+#endif /* merge_units */
+Rel * std_vector_cCollisionFace_ctor(); /* merge_units */
+                            
+int std_vector_imp_cCollisionFace_reserve(int , int);                       
+extern int D_004EA0C0;
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
 
-int Game_CountAttractMovies(int arg0) {
-    int sp50[32];
-    int sp30[8];
-    char * temp_v0;
+void cCollisionSystem_cBox_InitStatics(int arg0) {
+    int sp3C;
+    int temp_s1;
 
-    if (D_00489BE0 != -1) {
-        return D_00489BE0;
-    }
-    sprintf(sp50, "ZMEDIA\\ZMOVIES.HOG");
-    temp_v0 = (char *)(cHogList_Open(arg0 + 0x3C, sp50, 1, 0));
-    if (F_(temp_v0, 0x14C, unsigned char) != 0) {
-        D_00489BE0 = 0;
-loop_5:
-        sprintf(sp30, "DEMO%2.2d.PSS", D_00489BE0 + 1);
-        if (cHogFile_GetBlockIndex(temp_v0, sp30, 1) != -1) {
-            D_00489BE0 += 1;
-            goto loop_5;
+    if (D_004EA0C0 == NULL) {
+        if (g_ProfileLockEnabled != 0) {
+            Alloc_Lock(9);
         }
+        g_ProfileLockDepth += 1;
+        temp_s1 = cMemMan_Allocate(0, 0x10, ((int*)"collision.hh"), 0xAE6);
+        if (g_ProfileLockEnabled != 0) {
+            EnableIntc(9);
+        }
+        g_ProfileLockDepth -= 1;
+        if (temp_s1 != NULL) {
+            sp3C = arg0;
+            std_vector_cCollisionFace_ctor(temp_s1);
+            std_vector_cCollisionFace_reserve(temp_s1, cArrayCapacity_Int(&sp3C));
+            F_(temp_s1, 0xC, signed char) = 1;
+        }
+        D_004EA0C0 = temp_s1;
+        return;
     }
-    cHogList_Close(arg0 + 0x3C, temp_v0);
-    D_00489BE0 += 1;
-    return D_00489BE0;
+    std_vector_imp_cCollisionFace_reserve(D_004EA0C0, arg0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001302F0(void) {}
+static inline void merge_flush_func_001360D0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_001302F0 */
+/* merge_units: end func_001360D0 */
+
+/* merge_units: begin func_001361C0 */
+#pragma push /* merge_units */
+extern int std_vector_imp_cCollisionFace_reserve(int, int);
+
+int std_vector_cCollisionFace_reserve(int a0, int a1) {
+    return std_vector_imp_cCollisionFace_reserve(a0, a1);
+}
+
+int cArrayCapacity_Int(char* self) {
+    return *(int*)(self + 0);
+}
+
+Rel* std_vector_cCollisionFace_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+static inline void merge_flush_func_001361C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001361C0 */
+
+/* merge_units: begin func_00136200 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "trivial_dtor.h"
+#pragma pop
+
+typedef struct F1Los136 { void* vt; char pad4[0x1C]; int x20; char pad24[0xC]; Vec4 v30; char st40[0x20]; int x60; char pad64[0xC]; } F1Los136;
+extern F1Los136* D_004EA0B8;
+extern char D_004DA2F0[];
+#if 0 /* merge_units */
+extern void Alloc_Lock(int);
+#endif /* merge_units */
+#define Alloc_Lock(a0) ((void)Alloc_Lock((a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void EnableIntc(int);
+#endif /* merge_units */
+#define EnableIntc(a0) ((void)EnableIntc((a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cMemMan_Allocate(int, int, char*, int);
+#endif /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) ((void *)cMemMan_Allocate((a0), (a1), (int *)(a2), (a3))) /* merge_units */
+
+extern void cCollisionModelList_ctor(F1Los136* p, int* a, int* b);
+#if 0 /* merge_units */
+extern Vec4* cVector_GetZero(void);
+#endif /* merge_units */
+#define cVector_GetZero() ((Vec4 *)cVector_GetZero()) /* merge_units */
+
+extern void cVector_ctor_cVectorR(Vec4* d, Vec4* s);
+extern void cActivationTracker_ctor(void* p);
+static inline void* f1_Alloc136(int size, char* file, int line)
+{
+    void* p;
+    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    g_ProfileLockDepth++;
+    p = cMemMan_Allocate(0, size, file, line);
+    if (g_ProfileLockEnabled) EnableIntc(9);
+    g_ProfileLockDepth--;
+    return p;
+}
+void cLosRequest_cCollisionModelList_Game_InitStatics(int arg)
+{
+    if (D_004EA0B8 == 0) {
+        F1Los136* p = f1_Alloc136(0x70, "los.hh", 0xAE);
+        if (p) {
+            int b[1];
+            int a[1];
+            b[0] = 2;
+            a[0] = arg;
+            cCollisionModelList_ctor(p, a, b);
+            p->vt = D_004DA2F0;
+            p->x20 = 0;
+            cVector_ctor_cVectorR(&p->v30, cVector_GetZero());
+            cActivationTracker_ctor(p->st40);
+            p->x60 = 0;
+        }
+        D_004EA0B8 = p;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00136200(void) {}
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
+#undef cVector_GetZero /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00136200 */
+
+/* merge_units: begin func_00136300 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Deleting destructor with nothing to destroy. */
+DEFINE_TRIVIAL_DTOR(cActivationTracker_dtor)
+static inline void merge_flush_func_00136300(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00136300 */
+
+/* merge_units: begin func_00136350 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct O_00136350 { void* vt; char m[4]; };
+extern "C" {
+extern char D_004D9140[];
+void std_vector_cGOBJPtr_dtor(void* m, short f);
+#if 0 /* merge_units */
+void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+
+}
+extern "C" O_00136350* cCollisionModelList_dtor(O_00136350* self, short del)
+{
+    if (self) {
+        self->vt = D_004D9140;
+        if (self->m) std_vector_cGOBJPtr_dtor(self->m, -1);
+        if (del > 0) operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00136350(void) {}
+#undef operator_delete /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00136350 */

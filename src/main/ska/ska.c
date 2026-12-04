@@ -1,14 +1,49 @@
 /*
- * main/ska: 2 files, 003B6840-003B6B20
+ * main/ska: 3 files, 003B6740-003B6840
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003B6840 */
+/* merge_units: begin func_003B6740 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
 #include "alloc_guard.h"
+extern "C" {
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+extern char D_004DFD80[];
+extern char D_004DFBD0[];
+}
+struct M1EEDC0 { void* vtable; int w4, w8, wC, w10, w14, w18, w1C; char b20; int w24; };
+extern "C" M1EEDC0* cSkaAnimEventMessage_Clone(M1EEDC0* self)
+{
+    M1EEDC0* p;
+    {
+        AllocGuard guard;
+        p = (M1EEDC0*)cMemMan_Allocate(0, 0x28, "ska.hh", 0xCC2);
+    }
+    if (p) {
+        p->vtable = D_004DFD80;
+        p->w4 = self->w4;
+        p->w8 = self->w8;
+        p->wC = self->wC;
+        p->w10 = self->w10;
+        p->w14 = self->w14;
+        p->w18 = self->w18;
+        p->w1C = self->w1C;
+        p->b20 = self->b20;
+        p->vtable = D_004DFBD0;
+        p->w24 = self->w24;
+    }
+    return p;
+}
+static inline void merge_flush_func_003B6740(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003B6740 */
+
+/* merge_units: begin func_003B6840 */
+#pragma push /* merge_units */
+#pragma cplusplus on
 
 struct E_6840 { char a[0x10]; char b[0x170]; };
 struct V_6840 { unsigned int cap; unsigned int count; E_6840* data; };
@@ -17,7 +52,11 @@ extern "C" {
 extern Err_6840* D_00489738;
 extern char D_004BC4E0[];
 extern char D_004BCFB8[];
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
+#endif /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (int)(a1), (a2), (a3))) /* merge_units */
+
 void Libc_Abort(void);
 void Libc_Fprintf(void* s, char* msg);
 void* opNew_uint_voidP(unsigned int size, void* p);
@@ -27,6 +66,7 @@ void cSkaAnimAnchorListEntry_ctor(void* d, E_6840* s);
 struct Obj178; /* merge_units */
 Obj178* cSkaAnimAnchorListEntry_ctor(Obj178* self, Obj178* other); /* merge_units */
 #define cSkaAnimAnchorListEntry_ctor(a0, a1) ((void)cSkaAnimAnchorListEntry_ctor((Obj178 *)(a0), (Obj178 *)(a1))) /* merge_units */
+
 
 void cString4_opAssign(void* d, E_6840* s);
 void cSkaAnimAnchor_opAssign(void* d, void* s);
@@ -85,6 +125,7 @@ extern "C" void std_vector_imp_cSkaAnimAnchorListEntry_do_assign(V_6840* v, E_68
         }
     }
 }
+#undef cMemMan_Allocate /* merge_units */
 #undef cSkaAnimAnchorListEntry_ctor /* merge_units */
 static inline void merge_flush_func_003B6840(void) {} /* merge_units */
 #pragma pop /* merge_units */

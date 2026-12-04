@@ -1,149 +1,172 @@
 /*
- * SFOGame/Source/GuiAgentLoad: 3 files, 00292A20-00292B90
+ * SFOGame/Source/GuiAgentLoad: 8 files, 002936E0-00293850
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00292A20 */
+/* merge_units: begin func_002936E0 */
 #pragma push /* merge_units */
-#pragma cplusplus on
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
 
 #include "types.h"
-#include "label_text_refresh.h"
+#include "loose02_types.h"
 
-/* Refresh a screen label text. */
-extern "C" { char D_004A9D08[] = "MC_SAVETITLE"; }
-DEFINE_LABEL_TEXT_REFRESH(GuiAgentSave_onWake, D_004A9D08)
-static inline void merge_flush_func_00292A20(void) {} /* merge_units */
+extern char D_004DD460[];   /* GuiSaveAgentWidget vtable */
+extern char D_004E1220[];   /* GuiItem vtable */
+extern int GuiAgentDirectoryWidget_UpdateNameList(GuiSaveAgentWidget* self);
+extern int GuiWidget_onWake(GuiWidget* self);
+extern void GuiWidget_ctor(GuiWidget* self);
+
+/* GuiSaveAgentWidget vtable slot 5: own update, then the base widget's. */
+int GuiAgentDirectoryWidget_onWake(GuiSaveAgentWidget* self) {
+    GuiAgentDirectoryWidget_UpdateNameList(self);
+    return GuiWidget_onWake(&self->base.base);
+}
+
+/* GuiSaveAgentWidget constructor (GuiItem constructor inlined). */
+GuiSaveAgentWidget* GuiAgentDirectoryWidget_ctor(GuiSaveAgentWidget* self, unsigned char arg) {
+    GuiWidget_ctor(&self->base.base);
+    self->base.base.vtable = D_004E1220;
+    self->base.unk48 = -2;
+    self->base.base.vtable = D_004DD460;
+    self->unk78 = 10.0f;
+    self->unk7C = arg;
+    return self;
+}
+static inline void merge_flush_func_002936E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00292A20 */
+/* merge_units: end func_002936E0 */
 
-/* merge_units: begin func_00292AD0 */
+/* merge_units: begin func_00293770 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "event_sound_check.h"
+#include "vtable_base_dtor.h"
 
-/* Play a sound on a matching event. */
-extern "C" { char D_004A9D18[] = "GuiTitleScreen"; }
-extern "C" { char D_004A9D28[] = "titlescr"; }
-DEFINE_EVENT_SOUND_CHECK(GuiAgentLoad_onInput, D_004A9D18, D_004A9D28)
-static inline void merge_flush_func_00292AD0(void) {} /* merge_units */
+/* Derived destructor: restore vtable, run base destructor, optionally delete. */
+DEFINE_VTABLE_BASE_DTOR(GuiSaveAgentWidget_dtor, D_004E1220, GuiWidget_dtor)
+static inline void merge_flush_func_00293770(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00292AD0 */
+/* merge_units: end func_00293770 */
 
-/* merge_units: begin GuiSaveAgentWidget_292B90 */
+/* merge_units: begin func_002937D0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "vslot_pad.h"
-struct Str_00292B90 { char d[0x10]; };
-struct Blk_00292B90 { char d[0x440]; };
-struct Obj_00292B90 {
-    VPAD16(a) VPAD4(b) virtual int IsA(void* t);
-    Str_00292B90 s4;
-    char pad14[0x34];
-    Str_00292B90 s48;
-};
-struct Agent_00292B90 { char pad[0x9A4]; Blk_00292B90* p9A4; };
-struct Mgr_00292B90 { char pad[0x2E]; unsigned char b2E; };
+#include "vtable3_base_dtor.h"
+
+/* Three-level destructor: restore vtables, run base destructor, optionally delete. */
 extern "C" {
-extern char D_004A9870[];
-extern char D_004A9CA0[];
-extern char D_004A9CB8[];
-extern char D_004A9CD0[];
-extern char D_004A9CE8[];
-extern char D_004A9D38[];
-extern char D_004A9D48[];
-extern char D_004A9D58[];
-extern char g_Game[];
+extern "C" void GuiAgentLoad_onInput();
+extern "C" void GuiAgentLoad_onMessage();
+extern "C" void GuiAgentLoad_onWake();
+extern "C" void GuiAgentDirectoryWidget_onAdvanceTime();
 #if 0 /* merge_units */
-extern Mgr_00292B90* D_004FFC04;
+extern "C" void GuiAgentLoad_GetClassName();
 #endif /* merge_units */
-#define D_004FFC04 (*(Mgr_00292B90 **)&D_004FFC04) /* merge_units */
+char* GuiAgentLoad_GetClassName(void); /* merge_units */
+#define GuiAgentLoad_GetClassName() ((void)GuiAgentLoad_GetClassName()) /* merge_units */
 
-extern char D_00493A60;
-extern Blk_00292B90 D_0055D510;
-char* nGlobalization_GetString_charP(char* key);
-char* std_basic_string_char_char_traits_char_c_str(Str_00292B90* s);
-int atoi(char* s);
-Agent_00292B90* cGameSystem_GetAgentData(void* a, int b);
-unsigned char cAgentData_Load(Agent_00292B90* a, char* s, int id);
-void* Gui_Manager(void);
 #if 0 /* merge_units */
-void* GuiManager_OpenGui(void* a, char* b, char* c);
+extern "C" void GuiAgentLoad_IsClass();
 #endif /* merge_units */
-#define GuiManager_OpenGui(a0, a1, a2) ((void *)GuiManager_OpenGui((a0), (a1), (a2))) /* merge_units */
+int GuiAgentLoad_IsClass(void); /* merge_units */
+#define GuiAgentLoad_IsClass() ((void)GuiAgentLoad_IsClass()) /* merge_units */
 
-void* Gui_Canvas(void);
-#if 0 /* merge_units */
-void GuiCanvas_Transition(void* a, void* b, void* c);
-#endif /* merge_units */
-#define GuiCanvas_Transition(a0, a1, a2) (GuiCanvas_Transition((a0), (a1), (int)(a2))) /* merge_units */
-
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e);
-int GuiSaveAgentWidget_OnEvent(void* self, Obj_00292B90* o, int msg);
+extern "C" void GuiSaveAgentWidget_SaveDone();
+extern "C" void GuiWidget_FindPrevFocus();
+extern "C" void GuiWidget_FindNextFocus();
+extern "C" void GuiWidget_FindLastFocus();
+extern "C" void GuiWidget_FindFirstFocus();
+extern "C" void GuiWidget_onAction();
+extern "C" void GuiWidget_onLoseFocus();
+extern "C" void GuiWidget_onGainFocus();
+extern "C" void GuiWidget_onRender();
+extern "C" void GuiWidget_onSleep();
+extern "C" void GuiWidget_onDeactivate();
+extern "C" void GuiWidget_onActivate();
+extern "C" void GuiWidget_onRemove();
+extern "C" void GuiWidget_onAdd();
+extern "C" void GuiWidget_Load();
+extern void * const D_004DD400[];
+void* GuiWidget_dtor(void* self, short deleteFlag);
 }
-
-static inline void QCopy(void* d0, void* s0, int n0) { int n = n0; void* d = d0; void* s = s0;
-    asm {
-        .set noreorder
-    loop:
-        lq $v1, 0(s)
-        addiu d, d, 0x10
-        addi n, n, -1
-        addiu s, s, 0x10
-        bgtz n, loop
-        sq $v1, -0x10(d)
-        .set reorder
-    }
-}
-extern "C" int GuiAgentLoad_onMessage(void* self, Obj_00292B90* o, int msg)
+extern "C" Vtable3Object* GuiAgentLoad_dtor(Vtable3Object* self, short deleteFlag)
 {
-    if ((msg & 0xFFFF) == 2) {
-        Obj_00292B90* p;
-        {
-            unsigned char ok = 0;
-            if (o) {
-                if (o->IsA(D_004A9870)) {
-                    asm { .set reorder }
-                    ok = 1;
-                }
-            }
-            if (ok) { p = o; } else { asm { .set reorder } p = 0; }
-        }
-        o = p;
-        if (o) {
-            int id = atoi(std_basic_string_char_char_traits_char_c_str(&o->s4));
-            Agent_00292B90* ag = (Agent_00292B90*)cGameSystem_GetAgentData(g_Game, -1);
-            unsigned char r = cAgentData_Load(ag, std_basic_string_char_char_traits_char_c_str(&o->s48), id);
-            if (r == 0) {
-                void* pg;
-                D_00493A60 = 0;
-                QCopy(&D_0055D510, ag->p9A4, 0x44);
-                if (D_004FFC04->b2E) {
-                    asm { .set reorder }
-                    pg = GuiManager_OpenGui(Gui_Manager(), D_004A9CA0, D_004A9CB8);
-                } else {
-                    asm { .set reorder }
-                    pg = GuiManager_OpenGui(Gui_Manager(), D_004A9CD0, D_004A9CE8);
-                }
-                GuiCanvas_Transition(Gui_Canvas(), self, pg);
-            } else if (r == 2) {
-                Mgr_00292B90* ui = D_004FFC04;
-                char* t = nGlobalization_GetString_charP(D_004A9D38);
-                cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D48), self, -1);
-            } else {
-                Mgr_00292B90* ui = D_004FFC04;
-                char* t = nGlobalization_GetString_charP(D_004A9D38);
-                cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D58), self, -1);
+    if (self) {
+        self->vtable = ((char*)D_004DD400);
+        if (self) {
+            self->vtable = D_004DD460;
+            if (self) {
+                self->vtable = D_004E1220;
+                GuiWidget_dtor(self, 0);
             }
         }
-        return 1;
+        if (deleteFlag > 0)
+            operator_delete(self);
     }
-    return GuiSaveAgentWidget_OnEvent(self, o, msg);
+    return self;
 }
-#undef D_004FFC04 /* merge_units */
-#undef GuiManager_OpenGui /* merge_units */
-#undef GuiCanvas_Transition /* merge_units */
-static inline void merge_flush_GuiSaveAgentWidget_292B90(void) {} /* merge_units */
+void * const D_004DD400[24] = { (void*)0x0, (void*)0x0, (void*)GuiAgentLoad_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiAgentLoad_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiAgentLoad_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiAgentDirectoryWidget_onAdvanceTime, (void*)GuiAgentLoad_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiAgentLoad_GetClassName, (void*)GuiAgentLoad_IsClass, (void*)GuiSaveAgentWidget_SaveDone };
+#undef GuiAgentLoad_GetClassName /* merge_units */
+#undef GuiAgentLoad_IsClass /* merge_units */
+static inline void merge_flush_func_002937D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end GuiSaveAgentWidget_292B90 */
+/* merge_units: end func_002937D0 */
+
+/* merge_units: begin func_00293850 */
+#pragma push /* merge_units */
+char D_004A9E50[] = "GuiAgentLoad";   /* "GuiAgentLoad" */
+
+/* Class name getter: "GuiAgentLoad". */
+char* GuiAgentLoad_GetClassName(void) {
+    return D_004A9E50;
+}
+static inline void merge_flush_func_00293850(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00293850 */
+
+/* merge_units: begin func_00293860 */
+#pragma push /* merge_units */
+extern void* strcmp(void* key);
+
+/* Returns whether the lookup of "GuiAgentLoad" yields null. */
+int GuiAgentLoad_IsClass(void) {
+    return strcmp("GuiAgentLoad") == 0;
+}
+static inline void merge_flush_func_00293860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00293860 */
+
+/* merge_units: begin func_00293890 */
+#pragma push /* merge_units */
+void GuiSaveAgentWidget_SaveDone(void) {
+}
+static inline void merge_flush_func_00293890(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00293890 */
+
+/* merge_units: begin func_002938A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable2_base_dtor.h"
+
+/* Two-level destructor: restore vtables, run base destructor, optionally delete. */
+DEFINE_VTABLE2_BASE_DTOR(GuiAgentDirectoryWidget_dtor, D_004DD460, D_004E1220, GuiWidget_dtor)
+static inline void merge_flush_func_002938A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002938A0 */
+
+/* merge_units: begin func_00293910 */
+#pragma push /* merge_units */
+char D_004A9E70[] = "GuiSaveAgentWidget";   /* "GuiSaveAgentWidget" */
+
+/* Class name getter: "GuiSaveAgentWidget". */
+char* GuiSaveAgentWidget_GetClassName(void) {
+    return D_004A9E70;
+}
+static inline void merge_flush_func_00293910(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00293910 */

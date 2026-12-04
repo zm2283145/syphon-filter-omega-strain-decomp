@@ -1,72 +1,223 @@
 /*
- * SFOGame/Source/GuiNetAgencyCell: 1 file, 002AEF40
+ * SFOGame/Source/GuiNetAgencyCell: 4 files, 002AFA20-002AFDC0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002AEF40 */
+/* merge_units: begin func_002AFA20 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { void* vt; char pad[0xA8]; char mAC[0x1C]; char mC8[0x1C]; char mE4[0x20]; char m104[0x70]; char m174[4]; } O2AEF40;
-extern void GuiSaveAgentWidget_SaveDone();
-extern void GuiNetAgencyCell_GetClassName();
-extern void GuiNetAgencyCell_IsClass();
-extern void GuiNetAgencyCell_PollLobby();
-extern void GuiNetAgencyCell_SelectAgentRemove();
-extern void GuiNetAgencyCell_onAdvanceTime();
-extern void GuiNetAgencyCell_onMessage();
-extern void GuiNetAgencyCell_Deactivate();
-extern void GuiNetAgencyCell_Activate();
-extern void GuiNetAgencyCell_onAdd();
-extern void GuiMissionLobbyScreen_onInput();
-extern void GuiMissionLobbyScreen_SelectAgentInfo();
-extern void GuiMenuScreen_JoinGame();
-extern void GuiMissionLobbyScreen_SelectAgentChat();
-extern void GuiMissionLobbyScreen_onSleep();
-extern void GuiMissionLobbyScreen_onWake();
-extern void GuiWidget_FindPrevFocus();
-extern void GuiWidget_FindNextFocus();
-extern void GuiWidget_FindLastFocus();
-extern void GuiWidget_FindFirstFocus();
-extern void GuiWidget_onAction();
-extern void GuiWidget_onLoseFocus();
-extern void GuiWidget_onGainFocus();
-extern void GuiWidget_onRender();
-extern void GuiWidget_onDeactivate();
-extern void GuiWidget_onActivate();
-extern void GuiWidget_onRemove();
-extern void GuiWidget_Load();
-extern void * const D_004DDD40[];
-extern char D_004DE8A0[];
-extern void String_Dtor(void* p, int f);
-extern void SFOLobbyList_dtor(void* p, int f);
-extern void GuiLobbyScreen_dtor(void* p, int f);
-extern void operator_delete(void* p);
-static inline void Base2AEF40(O2AEF40* p)
+#include "active_flag_release.h"
+
+/* Stop and release when active. */
+DEFINE_ACTIVE_FLAG_RELEASE(GuiNetAgencyCell_Deactivate, SFOLobby_CellScreenExit)
+static inline void merge_flush_func_002AFA20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AFA20 */
+
+/* merge_units: begin func_002AFA80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Str_002AFA80 { char d[0x10]; };
+struct W_002AFA80 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual int IsA(char* type);
+    char pad4[0x10]; unsigned short flags;
+};
+struct Box_002AFA80 { char pad[0xB4]; unsigned char bB4; unsigned char bB5; };
+struct G_002AFA80 { char pad0[0xE8C]; char name[0x255C - 0xE8C]; int f255C; };
+struct Ag_002AFA80 { char pad[0x8BC]; char name[4]; };
+struct Self_002AFA80 {
+    char pad0[0x80]; unsigned char b80; char pad81[7]; Box_002AFA80* p88; char pad8C[0x18]; W_002AFA80* pA4; char padA8[4];
+    char fAC[0x1C]; char fC8[0x98]; W_002AFA80* p160; W_002AFA80* p164; W_002AFA80* p168; W_002AFA80* p16C; unsigned char b170; char pad171[3];
+    Str_002AFA80 s174;
+};
+extern "C" {
+extern char g_Game[];
+extern char D_004ABCD0[];
+extern char* D_0048BCF0;
+extern char D_004A7520[];
+extern void* D_004FFC04;
+#if 0 /* merge_units */
+G_002AFA80* cDME_GetLobby(void);
+#endif /* merge_units */
+#define cDME_GetLobby() ((G_002AFA80 *)cDME_GetLobby()) /* merge_units */
+
+
+void SFOLobby_MissionScreenExit(G_002AFA80* g);
+void cGameFrontEnd_LobbyCallback(void);
+int func_0044B420(G_002AFA80* g, void* cb, void* a, void* b);
+Ag_002AFA80* cGameSystem_GetAgentData(void* a, int b);
+void Libc_Strcpy(char* d, const char* s);
+void std_basic_string_char_char_traits_char_ctor_charP(Str_002AFA80* s, const char* c);
+void std_basic_string_char_char_traits_char_assign_basicstringR(Str_002AFA80* d, Str_002AFA80* s);
+void String_Dtor(Str_002AFA80* s, int flags);
+char* SFOLobby_CellGetMessage(G_002AFA80* g);
+void GuiTextWidget_SetText(W_002AFA80* w, char* s, int a);
+unsigned char SFOLobby_CellIsPlayerCellLeader(G_002AFA80* g);
+int GuiLobbyScreen_GetLobbyString(Self_002AFA80* self, int a, int b, int c, int d, int e);
+void cGameFrontEnd_PushMessageBox(void* a, int b, char* c, int d, Self_002AFA80* e, int f);
+#if 0 /* merge_units */
+void* GuiWidget_FindChild_charP(Self_002AFA80* self, char* name);
+#endif /* merge_units */
+void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */
+#define GuiWidget_FindChild_charP(a0, a1) (GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */
+
+char* nGlobalization_GetString_charP(char* key);
+}
+static inline W_002AFA80* FindAs_002AFA80(Self_002AFA80* self, char* name, char* type)
 {
-    if (p) {
-        p->vt = D_004DE8A0;
-        if (p->m104)
-            String_Dtor(p->m104, 0);
-        SFOLobbyList_dtor(p->mE4, -1);
-        SFOLobbyList_dtor(p->mC8, -1);
-        SFOLobbyList_dtor(p->mAC, -1);
-        GuiLobbyScreen_dtor(p, 0);
+    W_002AFA80* w = (W_002AFA80*)GuiWidget_FindChild_charP(self, name);
+    return (w && w->IsA(type)) ? w : 0;
+}
+static inline void SetVis_002AFA80(Self_002AFA80* self, W_002AFA80* w)
+{
+    if (w) {
+        if (self->b170)
+            w->flags |= 4;
+        else
+            w->flags &= ~4;
     }
 }
-O2AEF40* GuiNetAgencyCell_dtor(O2AEF40* self, short del)
+extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
 {
-    if (self) {
-        self->vt = ((char*)D_004DDD40);
-        if (self->m174)
-            String_Dtor(self->m174, 0);
-        Base2AEF40(self);
-        if (del > 0)
-            operator_delete(self);
+    G_002AFA80* g;
+    W_002AFA80* w;
+    if (self->b80)
+        return;
+    g = cDME_GetLobby();
+    if (g) {
+        if (g->f255C == 4)
+            SFOLobby_MissionScreenExit(g);
+        if (func_0044B420(g, (void*)cGameFrontEnd_LobbyCallback, self->fC8, self->fAC)) {
+            char* n = g->name;
+            G_002AFA80* g2;
+            if (n) {
+                Str_002AFA80 s;
+                Libc_Strcpy(cGameSystem_GetAgentData(g_Game, -1)->name, n);
+                std_basic_string_char_char_traits_char_ctor_charP(&s, n);
+                std_basic_string_char_char_traits_char_assign_basicstringR(&self->s174, &s);
+                String_Dtor(&s, 0);
+            } else {
+                Str_002AFA80 s2;
+                std_basic_string_char_char_traits_char_ctor_charP(&s2, D_004ABCD0);
+                std_basic_string_char_char_traits_char_assign_basicstringR(&self->s174, &s2);
+                String_Dtor(&s2, 0);
+            }
+            g2 = cDME_GetLobby();
+            if (g2) {
+                char* t = SFOLobby_CellGetMessage(g2);
+                if (self->p160)
+                    GuiTextWidget_SetText(self->p160, t ? t : D_004ABCD0, 0);
+            }
+            self->b170 = SFOLobby_CellIsPlayerCellLeader(g);
+        } else {
+            void* ui = D_004FFC04;
+            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(self, 0x58, 0, 0, 0, 0), self, 0xF);
+        }
     }
+    w = FindAs_002AFA80(self, D_0048BCF0, D_004A7520);
+    if (w)
+        GuiTextWidget_SetText(w, cGameSystem_GetAgentData(g_Game, -1)->name, 0);
+    SetVis_002AFA80(self, self->p168);
+    SetVis_002AFA80(self, self->p16C);
+    SetVis_002AFA80(self, self->pA4);
+    if (self->p164) {
+        char* t = nGlobalization_GetString_charP(self->b170 ? "DestroyCell" : "ResignCell");
+        GuiTextWidget_SetText(self->p164, t ? t : D_004ABCD0, 0);
+    }
+    if (self->p88) {
+        self->p88->bB4 = 1;
+        self->p88->bB5 = 1;
+    }
+    self->b80 = 1;
+}
+#undef cDME_GetLobby /* merge_units */
+#undef GuiWidget_FindChild_charP /* merge_units */
+static inline void merge_flush_func_002AFA80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AFA80 */
+
+/* merge_units: begin func_002AFDC0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct W_002AFDC0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual int IsA(char* type);
+};
+struct S_002AFDC0 {
+    char pad0[0x160]; W_002AFDC0* p160; W_002AFDC0* p164; W_002AFDC0* p168; W_002AFDC0* p16C;
+};
+extern "C" char D_004ABC80[];
+extern "C" char D_004ABC90[];
+extern "C" char D_004ABCA0[];
+static void * const dat_0048BCD8[2] = { (void*)D_004ABC80, (void*)0x0 };
+static void * const dat_0048BCE0[2] = { (void*)D_004ABC90, (void*)0x0 };
+static void * const dat_0048BCE8[2] = { (void*)D_004ABCA0, (void*)0x0 };
+extern "C" {
+extern char* D_0048BCF8;
+extern char D_004A9870[];
+void GuiMissionLobbyScreen_onAdd(S_002AFDC0* self);
+#if 0 /* merge_units */
+void* GuiWidget_FindChild_charP(S_002AFDC0* self, char* name);
+#endif /* merge_units */
+#define GuiWidget_FindChild_charP(a0, a1) (GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */
+
+void func_0041C0D0(W_002AFDC0* w, int a);
+}
+static inline W_002AFDC0* FindAs_002AFDC0(S_002AFDC0* self, char* name, char* type)
+{
+    W_002AFDC0* w = (W_002AFDC0*)GuiWidget_FindChild_charP(self, name);
+    return (w && w->IsA(type)) ? w : 0;
+}
+extern "C" void GuiNetAgencyCell_onAdd(S_002AFDC0* self)
+{
+    GuiMissionLobbyScreen_onAdd(self);
+    self->p164 = FindAs_002AFDC0(self, *(char**)dat_0048BCD8, D_004A9870);
+    self->p168 = FindAs_002AFDC0(self, *(char**)dat_0048BCE0, D_004A9870);
+    self->p16C = FindAs_002AFDC0(self, *(char**)dat_0048BCE8, D_004A9870);
+    self->p160 = FindAs_002AFDC0(self, D_0048BCF8, D_004A7520);
+    if (self->p160)
+        func_0041C0D0(self->p160, 1);
+}
+#undef GuiWidget_FindChild_charP /* merge_units */
+static inline void merge_flush_func_002AFDC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AFDC0 */
+
+/* merge_units: begin GuiNetAgencyCell_2AFF20 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose02_types.h"
+
+extern char D_004DDD40[];   /* GuiNetAgencyCell vtable */
+extern GuiMenuScreen* GuiMissionLobbyScreen_ctor(GuiMenuScreen* self);
+
+/* GuiNetAgencyCell constructor. */
+GuiNetAgencyCell* GuiNetAgencyCell_ctor(GuiNetAgencyCell* self) {
+    GuiMissionLobbyScreen_ctor(&self->base);
+    self->base.base.base.base.vtable = D_004DDD40;
+    self->unk174 = 0;
+    self->unk178 = 0;
+    self->unk17C = 0;
+    self->base.base.screenId = 3;
+    self->unk164 = 0;
+    self->unk168 = 0;
+    self->unk16C = 0;
+    self->unk170 = 0;
     return self;
 }
-void * const D_004DDD40[32] = { (void*)0x0, (void*)0x0, (void*)GuiNetAgencyCell_dtor, (void*)GuiNetAgencyCell_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionLobbyScreen_onWake, (void*)GuiMissionLobbyScreen_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMissionLobbyScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiNetAgencyCell_onAdvanceTime, (void*)GuiNetAgencyCell_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiNetAgencyCell_GetClassName, (void*)GuiNetAgencyCell_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiNetAgencyCell_PollLobby, (void*)GuiNetAgencyCell_Activate, (void*)GuiNetAgencyCell_Deactivate, (void*)GuiMissionLobbyScreen_SelectAgentChat, (void*)GuiMissionLobbyScreen_SelectAgentInfo, (void*)GuiMenuScreen_JoinGame, (void*)GuiNetAgencyCell_SelectAgentRemove, (void*)0x0 };
-static inline void merge_flush_func_002AEF40(void) {} /* merge_units */
+static inline void merge_flush_GuiNetAgencyCell_2AFF20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002AEF40 */
+/* merge_units: end GuiNetAgencyCell_2AFF20 */

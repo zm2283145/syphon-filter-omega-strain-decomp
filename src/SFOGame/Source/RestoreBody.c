@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/RestoreBody: 4 files, 0025DDE0-0025E080
+ * SFOGame/Source/RestoreBody: 5 files, 0025DDE0-0025E100
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -44,7 +44,11 @@ extern char D_0055C7A0[];
 extern void std_tree_pair_int_value_compare_find_intR(Node0025DEF0** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0025DEF0** out, void* in);
+#if 0 /* merge_units */
 extern char D_004DC7D0[];
+#endif /* merge_units */
+#define D_004DC7D0 ((char*)&D_004DC7D0) /* merge_units */
+
 extern char D_004F80A8[];
 extern unsigned char D_005721D0;
 }
@@ -77,6 +81,7 @@ extern "C" int cRestoreBodyMsg_RestoreBodyCallback(int a0, int a1, int a2, Arg00
     return 0xC;
 }
 #pragma pop
+#undef D_004DC7D0 /* merge_units */
 static inline void merge_flush_func_0025DEF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0025DEF0 */
@@ -88,7 +93,10 @@ extern int cMessage_RegisterFields(void* p);
 extern int NetMessageField(void* a, void* b, int c, int d);
 extern int NetRegisterMessage(void* t, int id, void* fn);
 extern int D_004F80A0;
+#if 0 /* merge_units */
 extern int cRestoreBodyMsg_RestoreBodyCallback();
+#endif /* merge_units */
+
 unsigned char cRestoreBodyMsg_InitNet(void) {
     int a[2];
     int buf[2];
@@ -115,3 +123,50 @@ DEFINE_MESSAGE_PACK_PRE(cRestoreBodyMsg_Pack, 12, D_004F80A0, PACK_PRE, PACK_BOD
 static inline void merge_flush_func_0025E080(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0025E080 */
+
+/* merge_units: begin func_0025E100 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+extern "C" {
+#if 0 /* merge_units */
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#endif /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+
+#if 0 /* merge_units */
+extern char D_004DFD80[];
+#endif /* merge_units */
+#define D_004DFD80 ((char*)&D_004DFD80) /* merge_units */
+
+extern char D_004DC7F0[];
+}
+union V4_E100 { struct { float x, y, z, w; } f; struct { char c[16]; } s; };
+struct Msg2530 { void* vtable; int a, b, c, d, e, f, g; char h; char p1[3]; V4_E100 v; };
+extern "C" Msg2530* cSwitchBodiesMsg_Clone(Msg2530* src)
+{
+    Msg2530* p;
+    {
+        AllocGuard guard;
+        p = (Msg2530*)cMemMan_Allocate(0, 0x34, "SwitchBodiesMsg.hh", 0x18);
+    }
+    if (p) {
+        p->vtable = D_004DFD80;
+        p->a = src->a;
+        p->b = src->b;
+        p->c = src->c;
+        p->d = src->d;
+        p->e = src->e;
+        p->f = src->f;
+        p->g = src->g;
+        p->h = src->h;
+        p->vtable = D_004DC7F0;
+        p->v = src->v;
+    }
+    return p;
+}
+#undef cMemMan_Allocate /* merge_units */
+#undef D_004DFD80 /* merge_units */
+static inline void merge_flush_func_0025E100(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0025E100 */

@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/gui: 4 files, 00414620-00414900
+ * Libs/SFOLib/Source/gui: 5 files, 00414620-00414A50
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -80,10 +80,12 @@ extern void **D_00571FB0;
 #define D_00571FB0 (*(void * **)&D_00571FB0) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void **D_00571FB8;
 #endif /* merge_units */
 #define D_00571FB8 (*(void * **)&D_00571FB8) /* merge_units */
+
 
 
 extern unsigned char D_00571FC0;
@@ -131,10 +133,12 @@ extern void* D_00571FB8;
 #endif /* merge_units */
 #define D_00571FB8 (*(void **)&D_00571FB8) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern Canvas414900* D_00571FB0;
 #endif /* merge_units */
 #define D_00571FB0 (*(Canvas414900 **)&D_00571FB0) /* merge_units */
+
 
 void* cMemMan_Allocate(int pool, int size, void* file, int line);
 void* GuiManager_ctor(void* p);
@@ -170,3 +174,16 @@ extern "C" void Gui_Init(const char* name)
 static inline void merge_flush_func_00414900(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00414900 */
+
+/* merge_units: begin func_00414A50 */
+#pragma push /* merge_units */
+extern int strcmp(const char* a, const char* b);
+
+/* Returns whether name equals the class name string "GuiCanvas". */
+int GuiCanvas_IsType(void* self, const char* name)
+{
+    return strcmp("GuiCanvas", name) == 0;
+}
+static inline void merge_flush_func_00414A50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00414A50 */

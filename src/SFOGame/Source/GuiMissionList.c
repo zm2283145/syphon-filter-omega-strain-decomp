@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiMissionList: 1 file, 002AAC60
+ * SFOGame/Source/GuiMissionList: 2 files, 002AAC60-002AAD00
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -8,7 +8,11 @@
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct { void* vt; char pad[0x5C]; char m60[0xAC]; char m10C[4]; } O2AAC60;
+#if 0 /* merge_units */
 extern void GuiMissionList_GetClassName();
+#endif /* merge_units */
+int GuiMissionList_GetClassName(); /* merge_units */
+
 extern void GuiMissionList_IsClass();
 extern void GuiMissionList_onElementRender();
 extern void GuiMissionList_onRowRender();
@@ -66,3 +70,20 @@ void * const D_004DDB80[30] = { (void*)0x0, (void*)0x0, (void*)GuiMissionList_dt
 static inline void merge_flush_func_002AAC60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002AAC60 */
+
+/* merge_units: begin func_002AAD00 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit: GuiMissionList.cc. Functions are named by address
+ * until real names are known.
+ */
+
+
+
+int GuiMissionList_GetClassName(void) {
+    return (int)"GuiMissionList";
+}
+static inline void merge_flush_func_002AAD00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AAD00 */

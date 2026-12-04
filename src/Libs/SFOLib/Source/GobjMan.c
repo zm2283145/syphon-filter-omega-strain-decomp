@@ -1,5 +1,5 @@
 /*
- * main/materialProperties: 6 files, 0040AD30-0040B000
+ * Libs/SFOLib/Source/GobjMan: 7 files, 0040AD30-0040B090
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -26,6 +26,7 @@ void opDelete_nodeP_int_bool_charP_etc_9(void* allocation, int pool, int destroy
     }
     cMemMan_Deallocate(pool, allocation, file, line);
 }
+static inline void merge_flush_func_0040AD30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040AD30 */
 
@@ -37,7 +38,9 @@ extern void cTimerDisable_dtor(int* g, int del);
 #if 0 /* merge_units */
 extern void cMemMan_Deallocate(int heap, void* p, const char* file, int line);
 #endif /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line); /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (char *)(a2), (a3))) /* merge_units */
+
 
 void cAllocator_node_deallocate_nodeP_uint_10(void* self, void* p)
 {
@@ -49,6 +52,7 @@ void cAllocator_node_deallocate_nodeP_uint_10(void* self, void* p)
     }
 }
 #undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_0040AE10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040AE10 */
 
@@ -78,6 +82,7 @@ void cAllocator_pair_cString_destroy_pairP_2(void* self, void* obj) {
 void* std_tree_pair_cString_value_compare_alloc_void_2(void* self) {
     return self;
 }
+static inline void merge_flush_func_0040AE70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040AE70 */
 
@@ -127,6 +132,7 @@ extern "C" void std_tree_pair_cString_value_compare_insert_one_pairR_4(R1C4770* 
         out->inserted = (*(unsigned char*)dat_00493C10);
     }
 }
+static inline void merge_flush_func_0040AEC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040AEC0 */
 
@@ -139,6 +145,7 @@ Map* std_tree_pair_cString_value_compare_ctor_valuecompareR_cAllocatorR_4(Map* m
     m->hp = &m->head;
     return m;
 }
+static inline void merge_flush_func_0040AFE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040AFE0 */
 
@@ -157,5 +164,17 @@ void std_vector_deleter_cMaterialProperties_clear(VB000* v) {
     }
     v->size = 0;
 }
+static inline void merge_flush_func_0040B000(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040B000 */
+
+/* merge_units: begin materialProperties_40B090 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tree_insert_obj.h"
+
+extern "C" { char D_004BEBD0[] = "tree::insert length error\n"; }
+DEFINE_TREE_INSERT_OBJ(std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_3, 0x1C, 0x10, D_004BEBD0, D_004BEC58, 0x5C, opNew_uint_voidP, std_pair_cString_char_ctor, std_red_black_tree_1_balance_insert)
+static inline void merge_flush_materialProperties_40B090(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end materialProperties_40B090 */

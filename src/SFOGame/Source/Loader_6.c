@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/Loader: 9 files, 001C1440-001C1E40
+ * SFOGame/Source/Loader: 13 files, 001C1440-001C29F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -52,11 +52,13 @@ int cPopulation_SeekBlock(PopReader_1C1470* r, int tag);
 int cPopulation_SeekBlock(void* reader, int tag); /* merge_units */
 #define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 Col_1C1470* nGobjManager_LookupGOBJ_int_int(int a, int b);
 #endif /* merge_units */
 void* nGobjManager_LookupGOBJ_int_int(int, int); /* merge_units */
 #define nGobjManager_LookupGOBJ_int_int(a0, a1) ((Col_1C1470 *)nGobjManager_LookupGOBJ_int_int((a0), (a1))) /* merge_units */
+
 
 void cTerrain_AddActivation(Col_1C1470* a, Col_1C1470* b, int c, Col_1C1470* d);
 }
@@ -175,6 +177,7 @@ int cPopulation_SeekBlock(PopReader_1C1770* r, int tag);
 #define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
 
 
+
 void* cGameSceneLight_ctor(void* p, PopReader_1C1770* r);
 void* cGameDirectionalLight_ctor(void* p, PopReader_1C1770* r);
 void cGameLight_dtor(void* p, int f);
@@ -257,10 +260,12 @@ extern void cMachine_ShowLoadingScreen(void* h, void* s, int f);
 #define cMachine_ShowLoadingScreen(a0, a1, a2) (cMachine_ShowLoadingScreen((a0), (char *)(a1), (a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern int cPopulation_SeekBlock(G4PopReader* r, int tag);
 #endif /* merge_units */
 #define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
+
 
 
 extern void cLightMan_AllocateLightSources(void* pool, int type, int count);
@@ -316,6 +321,7 @@ int cPopulation_SeekBlock(PopReader_1C1B60* r, int tag);
 #define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
 
 
+
 Sky_1C1B60* cGameSky_ctor(void* p, void* a, int arc, PopReader_1C1B60* r, int n);
 int cHogList_Open(void* a, char* name, int b, int c);
 }
@@ -358,6 +364,7 @@ extern "C" {
 int cPopulation_SeekBlock(PopReader_1C1CE0* r, int tag);
 #endif /* merge_units */
 #define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
+
 
 
 void* cGameParticle_ctor_cPopulationR(void* p, PopReader_1C1CE0* r);
@@ -468,7 +475,12 @@ void cGameSystem_SetPlayer(void* w, int id);
 void nGobjManager_SetPlayer(NpcObj* o);
 int SKL_FindSex(void* a);
 void cMan_AddDisguise(void* a, int b);
+#if 0 /* merge_units */
 void cBaseObjList_Add(void* reg, NpcObj* o);
+#endif /* merge_units */
+void cBaseObjList_Add(void*, void*); /* merge_units */
+#define cBaseObjList_Add(a0, a1) (cBaseObjList_Add((a0), (void *)(a1))) /* merge_units */
+
 void Monster_MonsterPartMemory(void* a);
 }
 
@@ -597,6 +609,7 @@ extern "C" void cLoader_LoadSKMs(void* unused, PopReader* r, void* arc)
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001C1E70(void) {}
+#undef cBaseObjList_Add /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C1E70 */
 
@@ -617,10 +630,12 @@ void* GetMachine();
 
 
 
+
 #if 0 /* merge_units */
 void cMachine_ShowLoadingScreen(void*, const char*, int);
 #endif /* merge_units */
 #define cMachine_ShowLoadingScreen(a0, a1, a2) (cMachine_ShowLoadingScreen((a0), (char *)(a1), (a2))) /* merge_units */
+
 
 
 
@@ -631,16 +646,23 @@ void* cMemMan_Allocate(int, int, const char*, int);
 
 
 
+
 #if 0 /* merge_units */
 ActTerrain* nGobjManager_LookupGOBJ_int_int(int, int);
 #endif /* merge_units */
 #define nGobjManager_LookupGOBJ_int_int(a0, a1) ((ActTerrain *)nGobjManager_LookupGOBJ_int_int((a0), (a1))) /* merge_units */
 
+
 void cTerrain_InitializeActivation_cPopulationR(void*, PopReader*);
 void cTerrain_InitializeActivation_cPopulationR_cArrayP(void*, PopReader*, LoaderOwnedVec*);
 void std_vector_imp_cObjectId_reserve(void*, int);
 void std_vector_imp_cObjectId_insert(void*, int*, int, int*);
+#if 0 /* merge_units */
 void std_vector_cObjectId_ctor_void(void*);
+#endif /* merge_units */
+Rel* std_vector_cObjectId_ctor_void(Rel* r); /* merge_units */
+#define std_vector_cObjectId_ctor_void(a0) ((void)std_vector_cObjectId_ctor_void((Rel *)(a0))) /* merge_units */
+
 void std_vector_deleter_cObjectId_clear(void*);
 void std_vector_deleter_cObjectId_dtor(void*, int);
 extern char D_0049EE88[], D_0049F0D0[];
@@ -746,5 +768,213 @@ static inline void merge_flush_func_001C24D0(void) {}
 #undef cMachine_ShowLoadingScreen /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 #undef nGobjManager_LookupGOBJ_int_int /* merge_units */
+#undef std_vector_cObjectId_ctor_void /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C24D0 */
+
+/* merge_units: begin func_001C29F0 */
+#pragma push /* merge_units */
+/* Zero-initialise a three-word vector. */
+Rel* std_vector_cObjectId_ctor_void(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+static inline void merge_flush_func_001C29F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C29F0 */
+
+/* merge_units: begin func_001C2A10 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+
+typedef struct { int unk0; int size; unsigned int base; char* cur; } PopReader_1C2A10;
+#if 0 /* merge_units */
+extern int cPopulation_SeekBlock(PopReader_1C2A10* r, int tag);
+#endif /* merge_units */
+#define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
+
+extern void cMachine_ShowLoadingScreen(void* a, char* name, int x);
+extern void cBackpack_NewBackpack_cPopulationR(PopReader_1C2A10* r);
+void cLoader_LoadWeaponCrates(void* a0, PopReader_1C2A10* r)
+{
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A564E49)) {
+        int n;
+        int i;
+        int mis;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        cMachine_ShowLoadingScreen(GetMachine(), "Loading Inventory defs...", 0);
+        for (i = 0; i < n; i++)
+            cBackpack_NewBackpack_cPopulationR(r);
+        mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+        if (mis)
+            r->cur += 4 - mis;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C2A10(void) {}
+#undef cPopulation_SeekBlock /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C2A10 */
+
+/* merge_units: begin func_001C2AE0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct PopReader_1C2AE0 { int version; int size; unsigned int base; char* cur; };
+struct Ctl_1C2AE0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void Refresh();
+    char pad[0x3C];
+    char region[0x10];
+    unsigned char dirty;
+};
+struct Gen_1C2AE0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void Attach(int x);
+    char pad[0x4C];
+    Ctl_1C2AE0* ctl;
+};
+extern "C" {
+#if 0 /* merge_units */
+int cPopulation_SeekBlock(PopReader_1C2AE0* r, int tag);
+#endif /* merge_units */
+#define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
+
+
+
+Gen_1C2AE0* cGenerator_ctor(void* p, PopReader_1C2AE0* r);
+void* nActivation_GetClosestTerrainPiece(void* region);
+#if 0 /* merge_units */
+void cTerrain_AddActivation(void* reg, Gen_1C2AE0* g, int a, int b);
+#endif /* merge_units */
+#define cTerrain_AddActivation(a0, a1, a2, a3) (cTerrain_AddActivation((Col_1C1470 *)(a0), (Col_1C1470 *)(a1), (a2), (Col_1C1470 *)(a3))) /* merge_units */
+
+}
+extern "C" void cLoader_LoadGenerators(void* a0, PopReader_1C2AE0* r)
+{
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A4E4547)) {
+        int n;
+        int i;
+        int mis;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        cMachine_ShowLoadingScreen(GetMachine(), "Loading Generator defs...", 0);
+        for (i = 0; i < n; i++) {
+            Gen_1C2AE0* p;
+            {
+                AllocGuard g;
+                p = (Gen_1C2AE0*)cMemMan_Allocate(0, 0xD4, D_0049EE88, 0x250);
+            }
+            if (p)
+                p = cGenerator_ctor(p, r);
+            nGobjManager_AddGOBJ(p);
+            if (r->version < 0x32) {
+                Ctl_1C2AE0* c = p->ctl;
+                void* reg;
+                if (c->dirty)
+                    c->Refresh();
+                reg = nActivation_GetClosestTerrainPiece(c->region);
+                if (reg)
+                    cTerrain_AddActivation(reg, p, 1, 0);
+                else
+                    p->Attach(1);
+            }
+        }
+        mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+        if (mis)
+            r->cur += 4 - mis;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C2AE0(void) {}
+#undef cPopulation_SeekBlock /* merge_units */
+#undef cTerrain_AddActivation /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C2AE0 */
+
+/* merge_units: begin func_001C2CB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct PopReader_1C2CB0 { int version; int size; unsigned int base; char* cur; };
+struct TerList_1C2CB0 { int a, b, c; unsigned char d; };
+struct Ter_1C2CB0 { char pad[0x1C]; void* reg; };
+struct Level_1C2CB0 { char pad[0xC]; TerList_1C2CB0* ters; };
+extern "C" {
+extern char D_0049F018[];
+extern void* D_004FFD48;
+#if 0 /* merge_units */
+int cPopulation_SeekBlock(PopReader_1C2CB0* r, int tag);
+#endif /* merge_units */
+#define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
+
+void std_vector_cTerrainPtr_ctor(TerList_1C2CB0* l);
+Ter_1C2CB0* cTerrain_ctor(void* p, PopReader_1C2CB0* r, void* a1, int h);
+#if 0 /* merge_units */
+void cBaseObjList_Add(void* reg, Ter_1C2CB0* t);
+#endif /* merge_units */
+#define cBaseObjList_Add(a0, a1) (cBaseObjList_Add((a0), (void *)(a1))) /* merge_units */
+
+void std_vector_cTerrainPtr_push_back(TerList_1C2CB0* l, Ter_1C2CB0** item);
+}
+extern "C" void cLoader_LoadVUMs(Level_1C2CB0* l, void* a1, PopReader_1C2CB0* r, void* arc)
+{
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A524554)) {
+        Ter_1C2CB0* item[1];
+        int n;
+        char name[128];
+        int h;
+        TerList_1C2CB0* list;
+        int i;
+        int mis;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        cMachine_ShowLoadingScreen(GetMachine(), "Initializing Terrain Data...", 0);
+        sprintf(name, D_0049F018, D_0048B2F8, g_LevelDirName, g_LevelDirName);
+        h = cHogList_Open(arc, name, 0, 0);
+        {
+            AllocGuard g;
+            list = (TerList_1C2CB0*)cMemMan_Allocate(0, 0x10, D_0049EE88, 0x230);
+        }
+        if (list) {
+            std_vector_cTerrainPtr_ctor(list);
+            list->d = 1;
+        }
+        l->ters = list;
+        for (i = 0; i < n; i++) {
+            Ter_1C2CB0* t;
+            {
+                AllocGuard g;
+                t = (Ter_1C2CB0*)cMemMan_Allocate(0, 0x260, D_0049EE88, 0x233);
+            }
+            if (t)
+                t = cTerrain_ctor(t, r, a1, h);
+            item[0] = t;
+            void* reg = D_004FFD48;
+            t->reg = reg;
+            cBaseObjList_Add(reg, t);
+            std_vector_cTerrainPtr_push_back(l->ters, item);
+        }
+        mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+        if (mis)
+            r->cur += 4 - mis;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C2CB0(void) {}
+#undef cPopulation_SeekBlock /* merge_units */
+#undef cBaseObjList_Add /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C2CB0 */

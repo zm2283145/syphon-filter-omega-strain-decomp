@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiStartMenu: 9 files, 00455A20-00455C50
+ * SFOGame/Source/GuiStartMenu: 11 files, 00455A20-00456020
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -97,6 +97,7 @@ extern unsigned char* D_004EE620; /* merge_units */
 #define D_004EE620 (*(FlagRow **)&D_004EE620) /* merge_units */
 
 
+
 /* Clears flag bit 0 of byte [col] in row [row] of the global flag table. */
 void TeamDelEnemy_int_int_3(int row, int col)
 {
@@ -118,6 +119,7 @@ typedef struct SlotFlags {
 extern char* D_004EE620; /* table of 16-byte rows of flag bytes */
 #endif /* merge_units */
 #define D_004EE620 (*(char **)&D_004EE620) /* merge_units */
+
 
 
 
@@ -150,12 +152,18 @@ extern void GuiWidget_onWake(W455*);
 extern char* nGlobalization_GetString_charP(char*);
 extern void GuiMLTextWidget_Clear(void*);
 extern void GuiMLTextWidget_AddText(void*, char*);
+#if 0 /* merge_units */
 extern V455* GuiWidget_FindChild_charP(W455*, char*);
+#endif /* merge_units */
+void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */
+#define GuiWidget_FindChild_charP(a0, a1) ((V455 *)GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */
+
 extern char D_004A7520[];
 #if 0 /* merge_units */
 extern char D_004C1A38[];
 #endif /* merge_units */
 #define D_004C1A38 ((char*)&D_004C1A38) /* merge_units */
+
 
 extern char g_LevelDirName[];
 extern void GuiTextWidget_SetText(V455*, char*, int);
@@ -176,6 +184,7 @@ extern "C" void GuiBriefingPane_onWake(W455* w) {
         GuiTextWidget_SetText(p, t ? t : g_LevelDirName, 0);
     }
 }
+#undef GuiWidget_FindChild_charP /* merge_units */
 #undef D_004C1A38 /* merge_units */
 static inline void merge_flush_func_00455CB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -224,7 +233,12 @@ extern void* g_Hud;
 extern char g_Game[];
 void GuiMLTextWidget_ScrollUp(void* p, int v);
 void GuiMLTextWidget_ScrollDown(void* p, int v);
+#if 0 /* merge_units */
 M_455E10* Gui_Canvas(void);
+#endif /* merge_units */
+void* Gui_Canvas(void); /* merge_units */
+#define Gui_Canvas() ((M_455E10 *)Gui_Canvas()) /* merge_units */
+
 void GuiStartMenu_ReturnToMenu(O_455E10* o);
 void cHud_DeactivateObjectiveMenu(void* p);
 void cGameSystem_PauseGame(void* p, int v);
@@ -259,6 +273,101 @@ int GuiBriefingPane_onInput(O_455E10* o, Ev_455E10* ev)
     }
     return 0;
 }
+#undef Gui_Canvas /* merge_units */
 static inline void merge_flush_func_00455E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00455E10 */
+
+/* merge_units: begin func_00456020 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct Widget_456020 {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual int IsA(void* type); /* +0x58 */
+};
+typedef struct Panel_456020 {
+    char pad0[0x14];
+    unsigned short flags;      /* +0x14 */
+    char pad16[0x60 - 0x16];
+    int m60;                   /* +0x60 */
+    char pad64[0x7C - 0x64];
+    Widget_456020* m7C;        /* +0x7C */
+} Panel_456020;
+typedef struct Screen_456020 {
+    char pad[0x48];
+    Panel_456020* panel;       /* +0x48 */
+} Screen_456020;
+extern "C" char D_004C19A0[];
+extern "C" char D_004C19B0[];
+extern "C" char D_004C19C0[];
+static void * const dat_00497980[1] = { (void*)D_004C19A0 };
+static void * const dat_00497988[3] = { (void*)D_004C19B0, (void*)0x0, (void*)D_004C19C0 };
+extern "C" char D_004AAE20[];
+extern "C" char D_004AAE00[];
+extern "C" void GuiWidget_onAdd(Screen_456020* self);
+#if 0 /* merge_units */
+extern "C" Widget_456020* GuiWidget_FindChild_charP(Screen_456020* self, int id);
+#endif /* merge_units */
+#define GuiWidget_FindChild_charP(a0, a1) ((Widget_456020 *)GuiWidget_FindChild_charP((void *)(a0), (char *)(a1))) /* merge_units */
+
+
+extern "C" void GuiBriefingPane_onAdd(Screen_456020* self)
+{
+    Widget_456020* child;
+    GuiWidget_onAdd(self);
+    child = GuiWidget_FindChild_charP(self, (*(int*)dat_00497980));
+    child = (child && child->IsA(D_004AAE20)) ? child : 0;
+    self->panel = (Panel_456020*)child;
+    if (self->panel) {
+        self->panel->m60 = 0;
+        child = GuiWidget_FindChild_charP(self, (*(int*)dat_00497988));
+        child = (child && child->IsA(D_004AAE00)) ? child : 0;
+        self->panel->m7C = child;
+        self->panel->flags |= 0x80;
+    }
+}
+#undef GuiWidget_FindChild_charP /* merge_units */
+static inline void merge_flush_func_00456020(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00456020 */
+
+/* merge_units: begin func_00456100 */
+#pragma push /* merge_units */
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+struct Manager {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void Method68(void* obj); /* +0x68 */
+};
+#if 0 /* merge_units */
+extern "C" Manager* Gui_Canvas(void);
+#endif /* merge_units */
+#define Gui_Canvas() ((Manager *)Gui_Canvas()) /* merge_units */
+
+extern "C" void cHud_DeactivateObjectiveMenu(void* p);
+#if 0 /* merge_units */
+extern "C" void cGameSystem_PauseGame(void* p, int n);
+#endif /* merge_units */
+#define cGameSystem_PauseGame(a0, a1) (cGameSystem_PauseGame((a0), (a1))) /* merge_units */
+
+
+/* Hands self to the manager (virtual +0x68), then cHud_DeactivateObjectiveMenu(g_Hud) and cGameSystem_PauseGame(g_Game, 0). */
+extern "C" void GuiStartMenu_PopStartMenu(void* self)
+{
+    Gui_Canvas()->Method68(self);
+    cHud_DeactivateObjectiveMenu(g_Hud);
+    cGameSystem_PauseGame(g_Game, 0);
+}
+#undef Gui_Canvas /* merge_units */
+#undef cGameSystem_PauseGame /* merge_units */
+static inline void merge_flush_func_00456100(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00456100 */

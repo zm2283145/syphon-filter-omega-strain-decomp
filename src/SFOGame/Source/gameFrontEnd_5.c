@@ -1,358 +1,313 @@
 /*
- * SFOGame/Source/gameFrontEnd: 8 files, 002C9420-002C9A40
+ * SFOGame/Source/gameFrontEnd: 10 files, 002CC730-002CC980
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002C9420 */
+/* merge_units: begin func_002CC730 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x39]; char names[8][32]; char pad2[0x13C - 0x139]; int count; } Menu9420;
-extern char* D_0048C1A0;
-extern char g_Game[];
-extern int sprintf(char* buf, const char* fmt, ...);
-extern void Libc_Strcpy(char* dst, const char* src);
-extern void* cGameSystem_GetAgentData(char* name, int index);
-extern int cAgentData_HasZeusItem(void* agent, int a, int b, int i);
-void cGameFrontEnd_BuildFinalMovie(Menu9420* m)
+
+typedef struct { int size; char hdr[4]; void* first; } ListC730;
+#if 0 /* merge_units */
+extern void std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(void** res, ListC730* l, void** first, void** last);
+#endif /* merge_units */
+void std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(void**, void*, void**, void**); /* merge_units */
+#define std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(a0, a1, a2, a3) (std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter((a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
+extern void operator_delete(void* p);
+ListC730* std_list_imp_MessageBoxEntry_dtor(ListC730* self, short deleteFlag)
 {
-    char num[8];
-    char buf[0x28];
-    int n = 0;
-    void* agent;
-    int i;
-    sprintf(buf, "%s_EOL", D_0048C1A0);
-    n++;
-    Libc_Strcpy(m->names[0], buf);
-    agent = cGameSystem_GetAgentData(g_Game, -1);
-    for (i = 0; i < 10 && n < 8; i++) {
-        if (cAgentData_HasZeusItem(agent, 0, 0x63, i)) {
-            sprintf(num, "%d_%d", 0x11, i + 1);
-            Libc_Strcpy(m->names[n++], num);
-        }
-    }
-    m->count = n;
-}
-static inline void merge_flush_func_002C9420(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_002C9420 */
-
-/* merge_units: begin func_002C9510 */
-#pragma push /* merge_units */
-typedef struct Msg_002C9510 { void* vt; char pad4[0x2C]; } Msg_002C9510;
-typedef struct PStr_002C9510 { unsigned char len; char s[0x80]; } PStr_002C9510;
-typedef struct Self_002C9510 {
-    char pad0[0x28]; unsigned char b28; char pad29[0xE]; unsigned char b37; unsigned char b38;
-    char pad39[0x30C - 0x39]; int f30C;
-} Self_002C9510;
-typedef struct G_002C9510 { char pad[0x2409]; unsigned char b2409; } G_002C9510;
-typedef struct W_002C9510 { char pad[0x278]; unsigned char b278; } W_002C9510;
-extern char D_00571DC0[];
-extern char D_0055A700[];
-extern unsigned char D_0051EF68;
-extern char g_LevelDirName[];
-extern char D_004F2CC0[];
-extern char D_004F5370[];
-extern char D_004F5378[];
-extern char D_004DE220[];
-extern char D_004DE200[];
-extern int g_WeaponDatabase;
-extern char g_Video[];
-void cInterfaceManager_Refresh(void* p);
-#if 0 /* merge_units */
-W_002C9510* GetMachine(void);
-#endif /* merge_units */
-char* GetMachine(void); /* merge_units */
-#define GetMachine() ((W_002C9510 *)GetMachine()) /* merge_units */
-
-void cUSBKeybd_SetKeyMode(void* p);
-#if 0 /* merge_units */
-G_002C9510* cDME_GetLobby(void);
-#endif /* merge_units */
-unsigned char* cDME_GetLobby(void); /* merge_units */
-#define cDME_GetLobby() ((G_002C9510 *)cDME_GetLobby()) /* merge_units */
-
-void cDME_StartUpdateThread(void);
-int Gui_Canvas(void);
-void GuiWidget_SendMessage(int a, int b, int c, int d, int e);
-char* strncpy(char* d, const char* s, int n);
-void* cSystemContainer_GetSystem(void* a, void* b);
-void cMessage_ctor_cMessageNameR(void* m, void* type);
-void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
-#if 0 /* merge_units */
-void cMessage_dtor(void* m, int flags);
-#endif /* merge_units */
-void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
-
-void cGameFrontEnd_PlayMusic(Self_002C9510* self, int v);
-void cDME_StopUpdateThread(void);
-void cMachine_InitFonts(W_002C9510* w);
-void cGameFrontEnd_OpenZeusHog(Self_002C9510* self);
-void cWeaponDB_OpenWeaponsHog(int a);
-void cGameFrontEnd_LobbySendShutdownMessage(int a, int b, int c);
-void XLib_NextFrame(void* p);
-void cGameFrontEnd_Restore(Self_002C9510* self)
-{
-    if (self->b37) {
-        cInterfaceManager_Refresh(D_00571DC0);
-        GetMachine()->b278 = 0;
-        cUSBKeybd_SetKeyMode(D_0055A700);
-        switch (self->b38) {
-        case 0: {
-            unsigned char had = 0;
-            G_002C9510* g = cDME_GetLobby();
-            void* svc;
-            int a;
-            PStr_002C9510 buf;
-            Msg_002C9510 m1;
-            Msg_002C9510 m2;
-            if (g) {
-                had = 1;
-                cDME_StartUpdateThread();
-                if (D_0051EF68)
-                    g->b2409 = 0;
-            }
-            D_0051EF68 = 0;
-            a = Gui_Canvas();
-            GuiWidget_SendMessage(a, Gui_Canvas(), 0x10, 5, 0);
+    if (self) {
+        if (self) {
             {
-                char* d = buf.s;
-                const char* s = g_LevelDirName;
-                int n = 0;
-                while ((*d++ = *s++) != 0) {
-                    if (++n >= 0x7E) {
-                        n++;
-                        *d = '\n';
-                        d[1] = 0;
-                        break;
-                    }
-                }
-                buf.len = n;
+                void* res;
+                void* first;
+                void* last;
+                last = self->hdr;
+                first = self->first;
+                std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(&res, self, &first, &last);
             }
-            strncpy(g_LevelDirName, "FRONTEND", 0x80);
-            svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
-            cMessage_ctor_cMessageNameR(&m1, D_004F5370);
-            m1.vt = D_004DE220;
-            QueueMessage_cMessageR_cSystemP_int(&m1, svc, 1);
-            m1.vt = D_004DE220;
-            cMessage_dtor(&m1, 0);
-            cMessage_ctor_cMessageNameR(&m2, D_004F5378);
-            m2.vt = D_004DE200;
-            QueueMessage_cMessageR_cSystemP_int(&m2, svc, 1);
-            m2.vt = D_004DE200;
-            cMessage_dtor(&m2, 0);
-            strncpy(g_LevelDirName, buf.s, 0x80);
-            {
-                unsigned char o = *(unsigned char*)&self->f30C;
-                self->f30C = 0xFF;
-                cGameFrontEnd_PlayMusic(self, o);
-            }
-            if (had)
-                cDME_StopUpdateThread();
-            break;
         }
-        case 1:
-            cMachine_InitFonts(GetMachine());
-            break;
-        }
-        cGameFrontEnd_OpenZeusHog(self);
-        cWeaponDB_OpenWeaponsHog(g_WeaponDatabase);
-        cGameFrontEnd_LobbySendShutdownMessage(0x2003, 0, 0);
-        self->b37 = 0;
-        self->b28 = 1;
-        XLib_NextFrame(g_Video);
+        if (deleteFlag > 0)
+            operator_delete(self);
     }
-}
-#undef GetMachine /* merge_units */
-#undef cDME_GetLobby /* merge_units */
-#undef cMessage_dtor /* merge_units */
-static inline void merge_flush_func_002C9510(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_002C9510 */
-
-/* merge_units: begin func_002C97A0 */
-#pragma push /* merge_units */
-#pragma push
-#pragma cplusplus on
-#include "vtable_base_dtor.h"
-#pragma pop
-
-#pragma cplusplus on
-
-DEFINE_VTABLE_BASE_DTOR(cLoadMsg_dtor, D_004DE200, cMessage_dtor)
-static inline void merge_flush_func_002C97A0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_002C97A0 */
-
-/* merge_units: begin func_002C9800 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-
-DEFINE_VTABLE_BASE_DTOR(cInitMsg_dtor, D_004DE220, cMessage_dtor)
-static inline void merge_flush_func_002C9800(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_002C9800 */
-
-/* merge_units: begin func_002C9860 */
-#pragma push /* merge_units */
-extern void* cSystemContainer_GetSystem(void* a, void* b);
-extern void cWeaponDB_CloseWeaponsHog(int);
-extern char* GetMachine(void);
-extern void cGameSound_Unload(void*);
-extern void cGameFrontEnd_CloseCharacter(void*, int);
-extern void cGameFrontEnd_CloseZeusHog(void*);
-extern void cUSBKeybd_SetAsciiMode(void*);
-extern unsigned char* cDME_GetLobby(void);
-#if 0 /* merge_units */
-extern char* strncpy(char*, const char*, int);
-#endif /* merge_units */
-#define strncpy(a0, a1, a2) (strncpy((a0), (a1), (a2))) /* merge_units */
-
-extern char D_004ACF48[];
-
-typedef struct {
-    char pad0[0x28];
-    unsigned char f28;
-    char pad29[0xE];
-    unsigned char f37;
-    unsigned char f38;
-} Obj9860;
-
-typedef struct {
-    signed char len;
-    char text[0x80];
-} PStr;
-
-static inline void Copy(PStr* buf, const char* s)
-{
-    char* d;
-    const char* p;
-    int n;
-    n = 0;
-    d = buf->text;
-    p = s;
-    while ((*d++ = *p++) != 0) {
-        if (++n >= 0x7E) {
-            n++;
-            d[0] = '\n';
-            d[1] = 0;
-            break;
-        }
-    }
-    buf->len = n;
-}
-
-void cGameFrontEnd_Suspend(Obj9860* self, unsigned char mode)
-{
-    if (self->f37 == 0) {
-        { char* q = GetMachine(); q[0x278] = 1; }
-        cUSBKeybd_SetAsciiMode(D_0055A700);
-        switch (mode) {
-        case 0: {
-            void* svc;
-            D_0051EF68 = 0;
-            svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
-            if (svc) {
-                PStr save;
-                unsigned char* g;
-                Copy(&save, g_LevelDirName);
-                strncpy(g_LevelDirName, D_004ACF48, 0x80);
-                cGameSound_Unload(svc);
-                strncpy(g_LevelDirName, save.text, 0x80);
-                g = cDME_GetLobby();
-                if (g && g[0x2409] == 0) {
-                    D_0051EF68 = 1;
-                    g[0x2409] = 1;
-                }
-            }
-            break;
-        }
-        case 1:
-            break;
-        }
-
-        cGameFrontEnd_CloseZeusHog(self);
-        cWeaponDB_CloseWeaponsHog(g_WeaponDatabase);
-        cGameFrontEnd_CloseCharacter(self, 1);
-        self->f37 = 1;
-        self->f28 = 0;
-        self->f38 = mode;
-    }
-}
-#undef strncpy /* merge_units */
-static inline void merge_flush_func_002C9860(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_002C9860 */
-
-/* merge_units: begin func_002C99F0 */
-#pragma push /* merge_units */
-typedef struct FlagMsg {
-    void* vtbl;
-    char pad04[0x1C];
-    unsigned char flag;  /* 0x20 */
-    char pad21[0xF];
-} FlagMsg;
-extern char D_004D97F0[];
-extern void cPauseMusicMsg_ctor(FlagMsg* msg);
-#if 0 /* merge_units */
-extern void QueueMessage_cMessageR_cSystemP_int(FlagMsg* msg, void* target, int flags);
-#endif /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
-
-#if 0 /* merge_units */
-extern void cMessage_dtor(FlagMsg* msg, int flags);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
-
-
-/* Broadcasts a flagged message. */
-void cGameFrontEnd_PauseMusic(void) {
-    FlagMsg msg;
-    cPauseMusicMsg_ctor(&msg);
-    msg.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 1);
-    msg.vtbl = D_004D97F0;
-    cMessage_dtor(&msg, 0);
-}
-#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
-#undef cMessage_dtor /* merge_units */
-static inline void merge_flush_func_002C99F0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_002C99F0 */
-
-/* merge_units: begin func_002C9A40 */
-#pragma push /* merge_units */
-#pragma push
-#pragma cplusplus on
-#pragma pop
-
-#pragma cplusplus on
-
-/* Message destructor: restore vtable, run cMessage base, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(func_002C9A40, D_004D97F0, cMessage_dtor)
-static inline void merge_flush_func_002C9A40(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_002C9A40 */
-
-/* merge_units: begin func_002C9AA0 */
-#pragma push /* merge_units */
-#if 0 /* merge_units */
-extern void* cSystemContainer_GetSystem(char* a, char* b);
-#endif /* merge_units */
-#define cSystemContainer_GetSystem(a0, a1) (cSystemContainer_GetSystem((void *)(a0), (void *)(a1))) /* merge_units */
-
-extern void SoundMgr_StopMusic(void* p);
-typedef struct { char pad[0x30C]; int handle; } Obj9AA0;
-void FrontEnd_StopMusic(Obj9AA0* o)
-{
-    void* s = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
-    if (s)
-        SoundMgr_StopMusic(s);
-    o->handle = -1;
+    return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002C9AA0(void) {}
-#undef cSystemContainer_GetSystem /* merge_units */
+static inline void merge_flush_func_002CC730(void) {}
+#undef std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C9AA0 */
+/* merge_units: end func_002CC730 */
+
+/* merge_units: begin func_002CC7B0 */
+#pragma push /* merge_units */
+typedef struct { int size; char hdr[4]; void* first; } ListC7B0;
+#if 0 /* merge_units */
+extern void std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(void** res, ListC7B0* l, void** first, void** last);
+#endif /* merge_units */
+#define std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(a0, a1, a2, a3) (std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter((a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
+
+
+ListC7B0* std_list_deleter_MessageBoxEntry_dtor(ListC7B0* self, short deleteFlag)
+{
+    if (self) {
+        {
+            {
+                void* res;
+                void* first;
+                void* last;
+                last = self->hdr;
+                first = self->first;
+                std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(&res, self, &first, &last);
+            }
+        }
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002CC7B0(void) {}
+#undef std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC7B0 */
+
+/* merge_units: begin func_002CC820 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+#include "SFOLobby_helpers.h"
+
+typedef struct { char name[0x40]; char desc[0x80]; int text; int index; unsigned char a; unsigned char b; } LevelC820;
+extern char* D_0048C160[];
+static const unsigned int dat_004ACB60[20] = { 0x0, 0x1, 0x2, 0xFFFFFFFF, 0x3, 0x4, 0xFFFFFFFF, 0xFFFFFFFF, 0x5, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x6, 0x7, 0xFFFFFFFF, 0xFFFFFFFF, 0x8, 0xFFFFFFFF, 0x0, 0x0 };
+static const unsigned int dat_004ACBB0[8] = { 0x1000000, 0x10000, 0x10000, 0x1000000, 0x0, 0x0, 0x0, 0x0 };
+static const unsigned int dat_004ACBD0[6] = { 0x1000000, 0x10000, 0x10000, 0x1000000, 0x0, 0x0 };
+extern int D_00494198;
+void MissionSelectData_SelectMission(LevelC820* o, int i)
+{
+    if (i >= 0 && i < 0x12) {
+        Libc_Strcpy(o->name, D_0048C160[i]);
+        o->text = ((int*)dat_004ACB60)[i];
+        o->index = i;
+        o->a = ((unsigned char*)dat_004ACBB0)[i];
+        o->b = ((unsigned char*)dat_004ACBD0)[i];
+        D_00494198 = i;
+    } else {
+        o->name[0] = 0;
+        o->desc[0] = 0;
+        o->text = -1;
+        o->index = -1;
+        o->a = 0;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002CC820(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC820 */
+
+/* merge_units: begin func_002CC8E0 */
+#pragma push /* merge_units */
+extern int String_CompareNoCase(const char* a, const char* b);
+#if 0 /* merge_units */
+extern void MissionSelectData_SelectMission(void* o, int i);
+#endif /* merge_units */
+#define MissionSelectData_SelectMission(a0, a1) (MissionSelectData_SelectMission((LevelC820 *)(a0), (a1))) /* merge_units */
+
+
+
+void MissionSelectData_SelectMissionByName(void* o, const char* name)
+{
+    int i;
+    for (i = 0; i < 0x12; i++) {
+        if (String_CompareNoCase(D_0048C160[i], name) == 0) {
+            MissionSelectData_SelectMission(o, i);
+            return;
+        }
+    }
+    MissionSelectData_SelectMission(o, -1);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002CC8E0(void) {}
+#undef MissionSelectData_SelectMission /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC8E0 */
+
+/* merge_units: begin func_002CC980 */
+#pragma push /* merge_units */
+extern int D_0051EEC0[];
+extern int D_0051EF10[];
+extern int nGlobalization_GetStringIndex(const char* key);
+extern int sprintf(char* buf, const char* fmt, ...);
+void SFOLevels_SetupMissionInfo(void)
+{
+    char buf[0x10];
+    int i;
+    for (i = 0; i < 0x12; i++) {
+        D_0051EEC0[i] = nGlobalization_GetStringIndex(D_0048C160[i]);
+        sprintf(buf, "SHORT_LEVEL%d", i);
+        D_0051EF10[i] = nGlobalization_GetStringIndex(buf);
+    }
+}
+static inline void merge_flush_func_002CC980(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC980 */
+
+/* merge_units: begin func_002CCA20 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "gameFrontEnd_types.h"
+
+extern char D_005723D0;     /* setup guard byte */
+extern int nGlobalization_GetLanguageName_void(void);
+
+void FrontEnd_SetOnlineMode(FeItem* item, int value) {
+    D_005723D0 = 0;
+    item->unk30 = value;
+}
+
+int Loc_GetCurrentLanguageName_Thunk(void) {
+    return nGlobalization_GetLanguageName_void();
+}
+static inline void merge_flush_func_002CCA20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CCA20 */
+
+/* merge_units: begin func_002CCA40 */
+#pragma push /* merge_units */
+/* Re-sends an event to every widget of the screen stack's list that is still present in its set. */
+typedef struct LNode {
+    struct LNode* prev;
+    struct LNode* next;
+    int value;
+} LNode;
+typedef struct LIt { LNode* node; } LIt;
+typedef struct LColl { int w[3]; } LColl;
+extern int Gui_Canvas(void);
+extern void std_list_deleter_voidPtr_ctor_void(void* LColl);
+extern void std_list_deleter_voidPtr_begin_void(LIt* out, void* list);
+extern void std_list_GuiWidgetPtr_generic_iterator_ctor(LIt* out, LIt* in);
+extern void std_list_GuiWidgetPtr_end(LIt* out, void* list);
+extern void cLListIterator_GuiWidgetPtr_ctor_listR(LIt* out, LIt* in);
+extern void std_list_GuiWidgetPtr_push_back_GuiWidgetPR(void* list, int* value);
+extern void cLListIterator_GuiWidgetPtr_ctor_void(LIt* LIt);
+extern void cLList_GuiWidgetPtr_Begin(LIt* out, void* v);
+extern void cLListIterator_GuiWidgetPtr_opAssign(LIt* dst, LIt* src);
+extern void cLList_GuiWidgetPtr_End(LIt* out, void* t);
+extern int opNe_cLListIteratorR_cLListIteratorR_6(LIt* a, LIt* b);
+extern int* cLListIterator_GuiWidgetPtr_opMul(LIt* LIt);
+extern void cLListIterator_GuiWidgetPtr_opInc(LIt* LIt);
+extern void cLListIterator_GuiWidgetPtr_ctor_cLListIteratorR(LIt* dst, LIt* src);
+extern void GuiWidget_SendMessage(int stack, int widget, unsigned short evt, int a, int b);
+#if 0 /* merge_units */
+extern void cLList_GuiWidgetPtr_dtor(void* LColl, int flag);
+#endif /* merge_units */
+void* cLList_GuiWidgetPtr_dtor(void* self, short deleteFlag); /* merge_units */
+#define cLList_GuiWidgetPtr_dtor(a0, a1) ((void)cLList_GuiWidgetPtr_dtor((a0), (short)(a1))) /* merge_units */
+
+
+void cGameFrontEnd_LobbySendShutdownMessage(int evt, int a, int b)
+{
+    if (Gui_Canvas()) {
+        LIt last1; LIt found; LIt endB; LIt last2; LIt it1; LIt it2; LIt begin1; LIt etmp1;
+        LIt begin2; LIt etmp98; LIt fit; LIt btmp; LIt fend; LIt etmp2;
+        LColl coll;
+        void* list; LNode* node; void* set; int* val;
+        std_list_deleter_voidPtr_ctor_void(&coll);
+        {
+            list = (char*)Gui_Canvas() + 0x28;
+            std_list_deleter_voidPtr_begin_void(&begin1, list);
+            std_list_GuiWidgetPtr_generic_iterator_ctor(&it1, &begin1);
+            node = it1.node;
+            std_list_GuiWidgetPtr_end(&etmp1, list);
+            cLListIterator_GuiWidgetPtr_ctor_listR(&last1, &etmp1);
+            while (node != last1.node) {
+                std_list_GuiWidgetPtr_push_back_GuiWidgetPR(&coll, &node->value);
+                node = node->next;
+                std_list_GuiWidgetPtr_end(&etmp1, list);
+                cLListIterator_GuiWidgetPtr_ctor_listR(&last1, &etmp1);
+            }
+        }
+        {
+        std_list_deleter_voidPtr_begin_void(&begin2, &coll);
+        std_list_GuiWidgetPtr_generic_iterator_ctor(&it2, &begin2);
+        node = it2.node;
+        std_list_GuiWidgetPtr_end(&etmp2, &coll);
+        cLListIterator_GuiWidgetPtr_ctor_listR(&last2, &etmp2);
+        while (node != last2.node) {
+            std_list_GuiWidgetPtr_end(&etmp98, (char*)Gui_Canvas() + 0x28);
+            cLListIterator_GuiWidgetPtr_ctor_listR(&endB, &etmp98);
+            {
+                val = &node->value;
+                set = (char*)Gui_Canvas() + 0x28;
+                cLListIterator_GuiWidgetPtr_ctor_void(&fit);
+                cLList_GuiWidgetPtr_Begin(&btmp, set);
+                cLListIterator_GuiWidgetPtr_opAssign(&fit, &btmp);
+                cLList_GuiWidgetPtr_End(&fend, set);
+                while (opNe_cLListIteratorR_cLListIteratorR_6(&fit, &fend)) {
+                    { int* p = cLListIterator_GuiWidgetPtr_opMul(&fit); if (*p == *val) break; }
+                    cLListIterator_GuiWidgetPtr_opInc(&fit);
+                    cLList_GuiWidgetPtr_End(&fend, set);
+                }
+            }
+            cLListIterator_GuiWidgetPtr_ctor_cLListIteratorR(&found, &fit);
+            if (found.node != endB.node) {
+                GuiWidget_SendMessage(Gui_Canvas(), node->value, evt, a, b);
+            }
+            node = node->next;
+            std_list_GuiWidgetPtr_end(&etmp2, &coll);
+            cLListIterator_GuiWidgetPtr_ctor_listR(&last2, &etmp2);
+        }
+        }
+        cLList_GuiWidgetPtr_dtor(&coll, 0);
+    }
+}
+#undef cLList_GuiWidgetPtr_dtor /* merge_units */
+static inline void merge_flush_func_002CCA40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CCA40 */
+
+/* merge_units: begin func_002CCCA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "base_dtor_chain.h"
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(GuiWidgetList_dtor, std_list_GuiWidgetPtr_dtor)
+static inline void merge_flush_func_002CCCA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CCCA0 */
+
+/* merge_units: begin func_002CCD00 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "obj_list_dtor.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+#pragma cplusplus on
+
+/* Destroy an object list: erase all nodes, optionally delete. */
+DEFINE_OBJ_LIST_DTOR(std_list_GuiWidgetPtr_dtor)
+static inline void merge_flush_func_002CCD00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CCD00 */
+
+/* merge_units: begin func_002CCD80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(cLList_GuiWidgetPtr_dtor, func_00135C90)
+static inline void merge_flush_func_002CCD80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CCD80 */

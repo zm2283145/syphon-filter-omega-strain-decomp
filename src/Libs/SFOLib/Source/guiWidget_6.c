@@ -1,5 +1,5 @@
 /*
- * main/guiWidget: 8 files, 0041F7A0-0041FAF0
+ * Libs/SFOLib/Source/guiWidget: 10 files, 0041F7A0-0041FFE0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -12,6 +12,7 @@
 
 /* Destroy an object list: erase all nodes, optionally delete. */
 DEFINE_OBJ_LIST_DTOR(ReceiverList_Dtor_41F7A0)
+static inline void merge_flush_func_0041F7A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F7A0 */
 
@@ -24,6 +25,7 @@ DEFINE_OBJ_LIST_DTOR(ReceiverList_Dtor_41F7A0)
 
 /* Destroy an object list, optionally delete. */
 DEFINE_OBJ_LIST_DTOR_SHALLOW(func_0041F820)
+static inline void merge_flush_func_0041F820(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F820 */
 
@@ -56,6 +58,7 @@ extern "C" Data_41F890* GuiWidgetList_FindByName(void* o, const char* key)
     }
     return 0;
 }
+static inline void merge_flush_func_0041F890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F890 */
 
@@ -76,6 +79,7 @@ extern "C" int AbstractWidgetClassRep_Create(int arg0) {
     }
     return 0;
 }
+static inline void merge_flush_func_0041F960(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F960 */
 
@@ -95,12 +99,14 @@ extern L4FreeNode* D_00572118;    /* free-list head */
 #define D_00572118 (*(L4FreeNode **)&D_00572118) /* merge_units */
 
 
+
 /* Pushes node onto the free list. */
 void AbstractWidgetClassRep_AddClassRep(L4FreeNode* node) {
     node->next = D_00572118;
     D_00572118 = node;
 }
 #undef D_00572118 /* merge_units */
+static inline void merge_flush_func_0041F9E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F9E0 */
 
@@ -125,6 +131,7 @@ SsoString* String_CtorCStr_41FA00(SsoString* self, const char* text)
     std_basic_string_char_char_traits_char_do_replace(self, 0, 0, text, text + len, alloc);
     return self;
 }
+static inline void merge_flush_func_0041FA00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041FA00 */
 
@@ -152,6 +159,7 @@ int String_CompareCStr(SsoString_0041FA80* self, const char* text)
         len = self->longLen;
     return std_basic_string_char_char_traits_char_compare_uint_uint_charP_uint(self, 0, len, text, n);
 }
+static inline void merge_flush_func_0041FA80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041FA80 */
 
@@ -163,5 +171,29 @@ int String_CompareCStr(SsoString_0041FA80* self, const char* text)
 extern "C" { char D_004BF3E0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BF400[] = "basic_string: length_error"; }
 DEFINE_STRING_REPLACE_RANGE(func_0041FAF0, D_004BF3E0, D_004BF400, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494120, D_00494128, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+static inline void merge_flush_func_0041FAF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041FAF0 */
+
+/* merge_units: begin func_0041FFE0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "string_compare_range.h"
+
+/* String compare of a substring against a buffer. */
+extern "C" { char D_004BF420[] = "string compare: pos > len"; }
+DEFINE_STRING_COMPARE_RANGE(String_Compare_41FFE0, D_004BF420)
+static inline void merge_flush_func_0041FFE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0041FFE0 */
+
+/* merge_units: begin func_00420110 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "short_string_assign.h"
+
+/* Assign one string to another. */
+DEFINE_SHORT_STRING_ASSIGN(func_00420110)
+static inline void merge_flush_func_00420110(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00420110 */

@@ -2,6 +2,29 @@
 
 ## Latest verified snapshot (2026-12-04)
 
+The first repository-wide section-aware pass retains **290 additional
+translation-unit reductions: 4,890 -> 4,600 units**. The complete executable
+still reproduces retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`;
+all **14,348 functions and 3,660,472 code bytes** remain matched. Data stays
+**339,640 / 339,664 bytes**, including the unchanged 24-byte padding gap.
+
+Twelve additional original modules are now single-source files at their
+recovered paths, bringing the evidence-backed complete original-path count
+to **68**. These include `GuiChatWindow`, `BeamMsg`, `frontend`, `game_msg`,
+`NetAimWeapon`, `RestoreBody`, `USBKeybd`, `console`, `db`, `gobjController`,
+`NetActivateAndControlMsg`, and `NetPlayGameMsg`. Isolated inline/header copies
+are not mistaken for completed original files.
+
+Compiler trials now run inside isolated WSL using the Linux ELF `wibo`
+runner. The native Windows scan was stopped after legacy compiler crashes
+opened desktop error dialogs; failures remain logged and rejected in WSL.
+The next complete pass checks the remaining boundaries. See the
+[December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md) and local
+`build/agents/copilot_source_merge_20261204_goal/` receipts.
+
+## Previous verified snapshot (2026-12-04, section-aware baseline)
+
 The **4,890-unit snapshot is the publication baseline** for the continuing
 merge goal: scan all remaining modules, retain only byte-identical batches,
 and synchronize verified work to GitHub. Completed modules use recovered

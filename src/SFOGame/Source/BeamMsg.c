@@ -1,5 +1,5 @@
 /*
- * main/tank: 6 files, 00282620-00282900
+ * SFOGame/Source/BeamMsg: 8 files, 00282620-00282910
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -12,6 +12,7 @@
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
 DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_void_cSystem_1_dtor)
+static inline void merge_flush_func_00282620(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00282620 */
 
@@ -37,6 +38,7 @@ Rel* std_vector_void_cSystem_ctor(Rel* r) {
 int cBeamMsg_GetMsgId(void) {
     return D_00506218;
 }
+static inline void merge_flush_func_00282710(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00282710 */
 
@@ -49,6 +51,7 @@ int cBeamMsg_GetMsgId(void) {
 extern "C" { char D_004A93C0[] = "BeamMsg.hh"; }
 DEFINE_NET_MSG_CLONE(cBeamMsg_Clone, 0x28, D_004A93C0, 0x19, D_004DCF30,
                      NMC_W(0x24))
+static inline void merge_flush_func_00282740(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00282740 */
 
@@ -69,6 +72,7 @@ void cBeamMsg_SOBJ_init(void) {
 int cBeamMsg_getSOBJClassId(void) {
     return D_00506228;
 }
+static inline void merge_flush_func_00282850(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00282850 */
 
@@ -81,7 +85,12 @@ extern char D_004DCF10[];
 void cMessage_ctor_cMessageNameR(Ev_A080* e, void* type);
 void cNetMsg_GetGOBJ(void* p);
 void QueueMessage_cMessageR_cSystemP_int(Ev_A080* e, void* target, int a);
+#if 0 /* merge_units */
 void cMessage_dtor(Ev_A080* e, int f);
+#endif /* merge_units */
+void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
+#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 void cBeamMsg_NetReceive(void* target)
 {
     Ev_A080 e;
@@ -94,6 +103,8 @@ void cBeamMsg_NetReceive(void* target)
     e.vt = D_004DCF10;
     cMessage_dtor(&e, 0);
 }
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_00282880(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00282880 */
 
@@ -104,5 +115,65 @@ extern void cNetMsg_PutGOBJ(void*);
 void cBeamMsg_Pack(PtrMsg* self) {
     cNetMsg_PutGOBJ(self->who);
 }
+static inline void merge_flush_func_00282900(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00282900 */
+
+/* merge_units: begin func_00282910 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable2_base_dtor.h"
+
+/* Two-level destructor: restore vtables, run base destructor, optionally delete. */
+extern "C" {
+extern "C" void cMessage_getSOBJClassId();
+extern "C" void cNetUpdateTankMsg_Clone();
+extern "C" void cNetUpdateTankMsg_Pack();
+#if 0 /* merge_units */
+extern "C" void cNetUpdateTankMsg_GetMsgId();
+#endif /* merge_units */
+int cNetUpdateTankMsg_GetMsgId(void); /* merge_units */
+#define cNetUpdateTankMsg_GetMsgId() ((void)cNetUpdateTankMsg_GetMsgId()) /* merge_units */
+
+
+extern "C" void cNetMsg_Pack();
+extern void * const D_004DCF50[];
+void* cMessage_dtor(void* self, short deleteFlag);
+}
+extern "C" Vtable2Object* cNetUpdateTankMsg_dtor(Vtable2Object* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004DCF50);
+        if (self) {
+            self->vtable = D_004DCF10;
+            cMessage_dtor(self, 0);
+        }
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004DCF50[8] = { (void*)0x0, (void*)0x0, (void*)cNetUpdateTankMsg_dtor, (void*)cNetUpdateTankMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetUpdateTankMsg_Pack, (void*)cNetUpdateTankMsg_GetMsgId };
+#undef cNetUpdateTankMsg_GetMsgId /* merge_units */
+static inline void merge_flush_func_00282910(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00282910 */
+
+/* merge_units: begin func_00282980 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * cTank script class: script natives, type registration and turret helpers.
+ */
+
+#include "tank_types.h"
+
+extern int D_00506268;
+
+/* Message type id for cNetUpdateTankMsg. */
+int cNetUpdateTankMsg_GetMsgId(void) {
+    return D_00506268;
+}
+static inline void merge_flush_func_00282980(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00282980 */

@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiEndGameStatistics: 3 files, 00462FA0-00463040
+ * SFOGame/Source/GuiEndGameStatistics: 4 files, 00462FA0-00463120
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -13,6 +13,7 @@ typedef struct { char p[0xC]; unsigned char bC; char pD[3]; int f10; char p14[0x
 extern void func_00463040(T462FA0* t);
 #endif /* merge_units */
 Rel * func_00463040(); /* merge_units */
+
 
 extern void cFileMan_ctor_void(void* s);
 static inline void SetH462FA0(int* d, int* p) { int none; *d = *(p ? p : (none = -1, &none)); }
@@ -88,7 +89,11 @@ extern void GuiWidget_onDeactivate();
 extern void GuiWidget_onActivate();
 extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
+#if 0 /* merge_units */
 extern void GuiEndGameStatistics_GetClassName();
+#endif /* merge_units */
+char * GuiEndGameStatistics_GetClassName(); /* merge_units */
+
 extern void GuiEndGameStatistics_IsType();
 extern void GuiEndGameStatistics_HandleInput();
 extern void GuiEndGameStatistics_onAdvanceTime();
@@ -127,3 +132,12 @@ void * const D_004E1840[24] = { (void*)0x0, (void*)0x0, (void*)GuiEndGameStatist
 static inline void merge_flush_func_00463060(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00463060 */
+
+/* merge_units: begin func_00463120 */
+#pragma push /* merge_units */
+char* GuiEndGameStatistics_GetClassName(void) {
+    return "GuiEndGameStatistics";
+}
+static inline void merge_flush_func_00463120(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00463120 */

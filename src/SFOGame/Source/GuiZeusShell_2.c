@@ -1,13 +1,62 @@
 /*
- * SFOGame/Source/GuiZeusShell: 2 files, 002B0D60-002B0E20
+ * SFOGame/Source/GuiZeusShell: 4 files, 002B0C50-002B0D60
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_002B0C50 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "types.h"
+#include "event_sound_check.h"
+
+/* Play a sound on a matching event. */
+extern "C" { char D_004ABE50[] = "GuiCommandCenter"; }
+extern "C" { char D_004ABE68[] = "cmdcentr"; }
+DEFINE_EVENT_SOUND_CHECK(GuiZeusShell_onInput, D_004ABE50, D_004ABE68)
+static inline void merge_flush_func_002B0C50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002B0C50 */
+
+/* merge_units: begin GuiZeusShell_2B0D10 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose02_types.h"
+
+extern char D_004DDDE0[];   /* GuiZeusShell vtable */
+extern int GuiWidget_onWake(GuiWidget* self);
+#if 0 /* merge_units */
+extern void GuiWidget_ctor(GuiWidget* self);
+#endif /* merge_units */
+void GuiWidget_ctor(void* self); /* merge_units */
+#define GuiWidget_ctor(a0) (GuiWidget_ctor((void *)(a0))) /* merge_units */
+
+
+/* GuiZeusShell vtable slot 5: forwards to the base widget. */
+int GuiZeusShell_onWake(GuiWidget* self) {
+    return GuiWidget_onWake(self);
+}
+
+/* GuiZeusShell constructor. */
+GuiWidget* GuiZeusShell_ctor(GuiWidget* self) {
+    GuiWidget_ctor(self);
+    self->vtable = D_004DDDE0;
+    return self;
+}
+#undef GuiWidget_ctor /* merge_units */
+static inline void merge_flush_GuiZeusShell_2B0D10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiZeusShell_2B0D10 */
+
 /* merge_units: begin func_002B0D60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "types.h"
 #include "guarded_new.h"
 
 /* Factory: allocate, run the base constructor, set the vtable. */
@@ -39,7 +88,10 @@ extern "C" void GuiWidget_onAdvanceTime();
 extern "C" void GuiWidget_onRender();
 extern "C" void GuiWidget_onSleep();
 extern "C" void GuiWidget_onMessage();
+#if 0 /* merge_units */
 extern "C" void GuiWidget_onWake();
+#endif /* merge_units */
+
 extern "C" void GuiWidget_onDeactivate();
 extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();

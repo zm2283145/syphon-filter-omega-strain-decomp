@@ -1,8 +1,35 @@
 /*
- * lib/libcdvd: 2 files, 001187D0-00118870
+ * lib/libcdvd: 3 files, 00118718-001187D0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_00118718 */
+typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam8718;
+extern int CreateSema(SemaParam8718 *);
+extern int D_004878A8;
+int D_004878AC = -1;
+int D_004878B0 = -1;
+extern volatile int D_004878A0;
+extern volatile int D_004878B4;
+
+static inline SemaParam8718 *publish(SemaParam8718 *p,int *where,int value){/* Prepare next semaphore argument before publishing its predecessor. */ __asm__ volatile("" : "+r"(p));*where=value;return p;}
+void cmd_sem_init(void)
+{
+    SemaParam8718 p; int value;
+    if (D_004878A8 == -1 || D_004878AC == -1 || D_004878B0 == -1) {
+        p.option = 0;
+        p.initCount = 1;
+        p.maxCount = 1;
+        value = CreateSema(&p);
+        value = CreateSema(publish(&p,&D_004878A8,value));
+        D_004878B0 = CreateSema(publish(&p,&D_004878AC,value));
+        p.initCount = 0;
+        D_004878A0 = CreateSema(&p);
+        D_004878B4 = 0;
+    }
+}
+/* merge_units: end func_00118718 */
 
 /* merge_units: begin func_001187D0 */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -14,8 +41,11 @@ int sceSifRemoveCmdHandler(int);
 int DIntr();
 int EIntr();
 extern int D_00487894;
+#if 0 /* merge_units */
 extern int D_004878A0;
-extern int D_004878A8;
+#endif /* merge_units */
+#define D_004878A0 (*(int*)&D_004878A0) /* merge_units */
+
 extern int D_004878AC;
 extern int D_004878B0;
 extern int D_004878D8;
@@ -39,6 +69,7 @@ void cdvd_exit(void) {
         EIntr();
     }
 }
+#undef D_004878A0 /* merge_units */
 /* merge_units: end func_001187D0 */
 
 /* merge_units: begin func_00118870 */
@@ -52,10 +83,12 @@ extern int DIntr(void);
 #endif /* merge_units */
 #define DIntr() (DIntr()) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void EIntr(void);
 #endif /* merge_units */
 #define EIntr() ((void)EIntr()) /* merge_units */
+
 
 void *sceCdPOffCallback(void *fn, void *arg)
 {

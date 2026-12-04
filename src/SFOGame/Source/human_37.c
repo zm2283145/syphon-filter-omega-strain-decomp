@@ -1,18 +1,208 @@
 /*
- * SFOGame/Source/human: 3 files, 001B4DE0-001B4EF0
+ * SFOGame/Source/human: 8 files, 001B4960-001B4DE0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_001B4960 */
+#pragma push /* merge_units */
+#include "types.h"
+#pragma peephole off
+
+typedef struct { char pad[0x40]; Q q; } Obj40;
+
+/* Copies a 16-byte vector into the object at +0x40. */
+void cXform_SetTranslation(Obj40* self, Q* src)
+{
+    self->q = *src;
+}
+static inline void merge_flush_func_001B4960(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001B4960 */
+
+/* merge_units: begin func_001B4970 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+int cMemMan_Deallocate();
+
+#pragma cplusplus on
+class VObj { public: virtual ~VObj(); };
+extern "C" {
+typedef struct {
+    char pad0[0xC]; char a0C[0x60 - 0xC]; char a60[0x3310 - 0x60];
+    VObj* w3310; VObj* w3314;
+} Act;
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+extern char D_0049D8D0;
+extern char g_TargetVisMgr;
+void Alloc_Lock(int);
+void EnableIntc(int);
+void cMan_UnDead(void*);
+void cTargetManager_RemoveGobj(void*, void*);
+void cSKM_GOBJ_NetDeactivate(void*);
+void cNPCInfoObject_ctor(int*);
+void cNPCInfoObject_Deactivate(int*, void*);
+void cNPCInfoObject_dtor(int*, int);
+void cHumanCollisionRoutine_HandleHumanDeactivation(VObj*);
+}
+
+extern "C" void cHuman_NetDeactivate(Act* a)
+{
+    int loc;
+    VObj* o;
+    cMan_UnDead(a->a60);
+    cTargetManager_RemoveGobj(&g_TargetVisMgr, a);
+    cSKM_GOBJ_NetDeactivate(a);
+    cNPCInfoObject_ctor(&loc);
+    cNPCInfoObject_Deactivate(&loc, a->a0C);
+    if (a->w3310) cHumanCollisionRoutine_HandleHumanDeactivation(a->w3310);
+    o = a->w3310;
+    if (o) {
+        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        g_ProfileLockDepth++;
+        o->~VObj();
+        cMemMan_Deallocate(0, o, &D_0049D8D0, 0x456);
+        if (g_ProfileLockEnabled) EnableIntc(9);
+        g_ProfileLockDepth--;
+        a->w3310 = 0;
+    }
+    o = a->w3314;
+    if (o) {
+        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        g_ProfileLockDepth++;
+        o->~VObj();
+        cMemMan_Deallocate(0, o, &D_0049D8D0, 0x45B);
+        if (g_ProfileLockEnabled) EnableIntc(9);
+        g_ProfileLockDepth--;
+        a->w3314 = 0;
+    }
+    cNPCInfoObject_dtor(&loc, -1);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001B4970(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_001B4970 */
+
+/* merge_units: begin func_001B4B10 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" { void operator_delete(void* p); void cMessage_dtor(void* m, int f); void __destroy_array(void* p, void* dtor, int size, int n);
+#if 0 /* merge_units */
+void cIkTargetWithSplinedTransition_dtor(void);
+#endif /* merge_units */
+struct O_1B4D50; /* merge_units */
+void* cIkTargetWithSplinedTransition_dtor(O_1B4D50* self, short deleteFlag); /* merge_units */
+void cSkaAnimDataIterator_dtor(void); 
+#if 0 /* merge_units */
+void func_001B4C70(void);
+#endif /* merge_units */
+struct O_1B4C70; /* merge_units */
+void* func_001B4C70(O_1B4C70* self, short deleteFlag); /* merge_units */
+
+extern char D_004DACF0[];
+extern char D_004DA930[];
+extern char D_004DA440[];
+extern char D_004DA350[];
+extern "C" void cIkRoutine_dtor_void();
+void * const D_004DA830[4] = { (void*)0x0, (void*)0x0, (void*)cIkRoutine_dtor_void, (void*)0x0 };
+}
+struct M_1B4B10 { void* vt; };
+static inline void Msg_1B4B10(M_1B4B10* m) { if (m) { m->vt = D_004DA930; cMessage_dtor(m, 0); } }
+static inline void B2_1B4B10(M_1B4B10* m) { if (m) m->vt = D_004DA350; }
+static inline void D2_1B4B10(M_1B4B10* m) { if (m) { m->vt = D_004DA440; B2_1B4B10(m); } }
+static inline void Arr_1B4B10(void* p, void* dtor, int size, int n) { if (p) __destroy_array(p, dtor, size, n); }
+struct O_1B4B10 { M_1B4B10 vt; char pad4[0x10]; char a14[0xE0 - 0x14]; char aE0[0x160 - 0xE0]; M_1B4B10 m160; char pad164[0x230 - 0x164];
+  M_1B4B10 m230; char pad234[0x32C - 0x234]; M_1B4B10 m32C; char pad330[0x364 - 0x330]; M_1B4B10 m364; char pad368[0x4A0 - 0x368]; char a4A0[0x380]; };
+extern "C" void* cHumanIkRoutine_dtor(O_1B4B10* self, short deleteFlag)
+{
+    if (self) {
+        self->vt.vt = D_004DACF0;
+        if (self->a4A0) Arr_1B4B10(self->a4A0, (void*)cIkTargetWithSplinedTransition_dtor, 0x1C0, 2);
+        Msg_1B4B10(&self->m364);
+        Msg_1B4B10(&self->m32C);
+        D2_1B4B10(&self->m230);
+        D2_1B4B10(&self->m160);
+        __destroy_array(self->aE0, (void*)cSkaAnimDataIterator_dtor, 0x30, 2);
+        if (self->a14) Arr_1B4B10(self->a14, (void*)func_001B4C70, 8, 0x19);
+        if (self) self->vt.vt = ((char*)D_004DA830);
+        if (deleteFlag > 0) operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001B4B10(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_001B4B10 */
+
+/* merge_units: begin func_001B4C70 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "alloc_guard.h"
+#pragma pop
+
+
+#pragma cplusplus on
+extern "C" {
+}
+struct O_1B4C70 { int vt; void* buf; };
+extern "C" void* func_001B4C70(O_1B4C70* self, short deleteFlag)
+{
+    if (self) {
+        void* b = self->buf;
+        if (b) {
+            {
+                AllocGuard guard;
+                cMemMan_Deallocate(0, b, "humanIk.hh", 0x55C);
+            }
+            self->buf = 0;
+        }
+        if (deleteFlag > 0) operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001B4C70(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_001B4C70 */
+
+/* merge_units: begin func_001B4D50 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+extern char D_004DA410[];
+extern char D_004DA3B0[];
+}
+struct M_1B4D50 { void* vt; };
+static inline void B1_1B4D50(M_1B4D50* m) { if (m) m->vt = D_004DA3B0; }
+static inline void D1_1B4D50(M_1B4D50* m) { if (m) { m->vt = D_004DA410; B1_1B4D50(m); } }
+static inline void B2_1B4D50(M_1B4D50* m) { if (m) m->vt = D_004DA350; }
+static inline void D2_1B4D50(M_1B4D50* m) { if (m) { m->vt = D_004DA440; B2_1B4D50(m); } }
+struct O_1B4D50 { char pad[0x30]; M_1B4D50 a; char pad34[0x100 - 0x34]; M_1B4D50 b; };
+extern "C" void* cIkTargetWithSplinedTransition_dtor(O_1B4D50* self, short deleteFlag)
+{
+    if (self) {
+        D1_1B4D50(&self->b);
+        D2_1B4D50(&self->a);
+        if (deleteFlag > 0) operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001B4D50(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_001B4D50 */
+
 /* merge_units: begin func_001B4DE0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "types.h"
-extern "C" { void operator_delete(void* p); void __destroy_array(void* p, void* dtor, int size, int n); 
+extern "C" {  
 #if 0 /* merge_units */
 void cHumanCollisionRoutine_cFinalLedgeSearchInfo_dtor(void);
 #endif /* merge_units */
 void* cHumanCollisionRoutine_cFinalLedgeSearchInfo_dtor(void* self, short deleteFlag); /* merge_units */
+
 
 extern char D_004DAD00[];
 extern "C" void cHumanCollision_DeltaPosModificationFunction_Floor_Execute();
@@ -74,7 +264,7 @@ public:
     VPAD8(d) VPAD4(e)
     virtual unsigned char Kind();
 };
-struct Act {
+struct Act_001B4F40 {
     char pad0[0xC];
     int wC;
     int w10;
@@ -90,31 +280,28 @@ struct Act {
     void* p3584;
 };
 extern "C" {
-extern unsigned char g_ProfileLockEnabled;
-extern int g_ProfileLockDepth;
+#if 0 /* merge_units */
 extern char D_0049D8D0[];
+#endif /* merge_units */
+#define D_0049D8D0 ((char*)&D_0049D8D0) /* merge_units */
+
 extern int D_00494178;
-extern char g_TargetVisMgr;
 extern int D_005721A8;
 extern unsigned char g_IsMultiplayer;
-void Alloc_Lock(int);
-void EnableIntc(int);
 void* cMemMan_Allocate(int, int, char*, int);
-void* cNetNPC_ctor(void*, void*, Act*);
-void cHuman_InitializationToDoUponActivation(Act*);
-void cHuman_CreateGobjController(Act*, int, int, void*);
-void cSKM_GOBJ_NetActivate(Act*);
-void cHuman_SetupSkelBBoxInfo(Act*);
-void cHuman_SetupCenterOfMassInfo(Act*);
-void cTargetManager_AddGobj(char*, Act*);
+void* cNetNPC_ctor(void*, void*, Act_001B4F40*);
+void cHuman_InitializationToDoUponActivation(Act_001B4F40*);
+void cHuman_CreateGobjController(Act_001B4F40*, int, int, void*);
+void cSKM_GOBJ_NetActivate(Act_001B4F40*);
+void cHuman_SetupSkelBBoxInfo(Act_001B4F40*);
+void cHuman_SetupCenterOfMassInfo(Act_001B4F40*);
+void cTargetManager_AddGobj(char*, Act_001B4F40*);
 int cNetObj_GetOwner(int);
 void NetGetMyClientIndex(int*, int);
-void cNetObj_AddSystem(int, int, Act*);
-void cNPCInfoObject_ctor(int*);
+void cNetObj_AddSystem(int, int, Act_001B4F40*);
 void cNPCInfoObject_SetActive(int*, int*);
-void cNPCInfoObject_dtor(int*, int);
 }
-static inline bool Ready(Act* a)
+static inline bool Ready(Act_001B4F40* a)
 {
     return a->b2D && a->b2C && !a->b2E;
 }
@@ -133,7 +320,7 @@ static inline int Fix(int i)
     if (i == -1) return LocalId();
     return i;
 }
-extern "C" void cHuman_NetActivate(Act* a)
+extern "C" void cHuman_NetActivate(Act_001B4F40* a)
 {
     int loc;
     int idx;
@@ -174,5 +361,6 @@ extern "C" void cHuman_NetActivate(Act* a)
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001B4F40(void) {}
+#undef D_0049D8D0 /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B4F40 */

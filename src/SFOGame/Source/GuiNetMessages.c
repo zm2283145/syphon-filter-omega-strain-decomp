@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiNetMessages: 1 file, 00346CC0
+ * SFOGame/Source/GuiNetMessages: 2 files, 00346CC0-00346D20
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -16,7 +16,12 @@ extern "C" void GuiSaveAgentWidget_SaveDone();
 extern "C" void GuiScreen_PollLobby();
 extern "C" void GuiLobbyScreen_onAdvanceTime();
 extern "C" void GuiScreen_Sleep();
+#if 0 /* merge_units */
 extern "C" void GuiNetMessages_GetClassName();
+#endif /* merge_units */
+int GuiNetMessages_GetClassName(void); /* merge_units */
+#define GuiNetMessages_GetClassName() ((void)GuiNetMessages_GetClassName()) /* merge_units */
+
 extern "C" void GuiNetMessages_IsClass();
 extern "C" void GuiNetMessages_onMessage();
 extern "C" void GuiNetMessages_onInput();
@@ -50,6 +55,24 @@ extern "C" VtableObject* GuiNetMessages_dtor(VtableObject* self, short deleteFla
     return self;
 }
 void * const D_004DEB10[28] = { (void*)0x0, (void*)0x0, (void*)GuiNetMessages_dtor, (void*)GuiNetMessages_Init, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiNetMessages_onWake, (void*)GuiScreen_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiNetMessages_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiLobbyScreen_onAdvanceTime, (void*)GuiNetMessages_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiNetMessages_GetClassName, (void*)GuiNetMessages_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiNetMessages_StartLobbyScreen, (void*)GuiNetMessages_ExitLobbyScreen, (void*)0x0 };
+#undef GuiNetMessages_GetClassName /* merge_units */
 static inline void merge_flush_func_00346CC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00346CC0 */
+
+/* merge_units: begin func_00346D20 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit: GuiNetMessages.cc. Functions are named by address
+ * until real names are known.
+ */
+
+
+
+int GuiNetMessages_GetClassName(void) {
+    return (int)"GuiNetMessages";
+}
+static inline void merge_flush_func_00346D20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00346D20 */

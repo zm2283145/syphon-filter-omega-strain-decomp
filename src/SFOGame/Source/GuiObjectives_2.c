@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiObjectives: 6 files, 003680A0-00368760
+ * SFOGame/Source/GuiObjectives: 7 files, 003680A0-00368E80
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -100,11 +100,13 @@ extern G_368300* g_Hud;
 #define g_Hud (*(G_368300 **)&g_Hud) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void GuiObjectives_SetActiveTab(S_368300* o, int page, int f);
 #endif /* merge_units */
 void GuiObjectives_SetActiveTab(void*, int, int); /* merge_units */
 #define GuiObjectives_SetActiveTab(a0, a1, a2) (GuiObjectives_SetActiveTab((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 M_368300* Gui_Canvas(void);
 void GuiWidget_SendMessage(void* w, void* m, int kind, int v, int f);
@@ -165,6 +167,7 @@ extern void GuiObjectives_UpdateObjectives(S368620* self);
 void GuiObjectives_UpdateObjectives(void*); /* merge_units */
 #define GuiObjectives_UpdateObjectives(a0) (GuiObjectives_UpdateObjectives((void *)(a0))) /* merge_units */
 
+
 extern void GuiTextWidget_SetText(void* text, char* str, int flag);
 extern void GuiTextWidget_SetTextColor(void* text, void* color);
 extern void GuiWidget_onAdvanceTime(S368620* self, float dt);
@@ -175,6 +178,7 @@ extern char g_Game[];
 extern int g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(int*)&g_Hud) /* merge_units */
+
 
 
 extern char D_00587D00[];
@@ -220,16 +224,19 @@ extern void GuiObjectives_UpdateObjectives(S368620_00368760* self);
 #endif /* merge_units */
 #define GuiObjectives_UpdateObjectives(a0) (GuiObjectives_UpdateObjectives((void *)(a0))) /* merge_units */
 
+
 extern void GuiWidget_onWake(S368620_00368760* self);
 #if 0 /* merge_units */
 extern void GuiObjectives_SetActiveTab(S368620_00368760* self, int a, int b);
 #endif /* merge_units */
 #define GuiObjectives_SetActiveTab(a0, a1, a2) (GuiObjectives_SetActiveTab((void *)(a0), (a1), (a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(int*)&g_Hud) /* merge_units */
+
 
 
 void GuiObjectives_onWake(S368620_00368760* self) {
@@ -313,6 +320,7 @@ void Libc_Strcpy(void* d, char* s);
 void GuiTextWidget_SetText(W_3688C0* w, char* s, int f);
 #endif /* merge_units */
 #define GuiTextWidget_SetText(a0, a1, a2) (GuiTextWidget_SetText((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 
 char* nGlobalization_GetString_charP(char* k);
@@ -400,7 +408,12 @@ static inline void merge_flush_func_003688C0(void) {} /* merge_units */
 #include "loose03_types.h"
 
 extern char D_004DF5C0[];       /* GuiObjectives vtable */
+#if 0 /* merge_units */
 extern void GuiWidget_ctor(GuiObjectives*);
+#endif /* merge_units */
+void GuiWidget_ctor(void* self); /* merge_units */
+#define GuiWidget_ctor(a0) (GuiWidget_ctor((void *)(a0))) /* merge_units */
+
 
 /* GuiObjectives constructor. */
 GuiObjectives* GuiObjectives_ctor(GuiObjectives* self, int a1, int a2) {
@@ -415,6 +428,45 @@ GuiObjectives* GuiObjectives_ctor(GuiObjectives* self, int a1, int a2) {
     self->unk89 = a2;
     return self;
 }
+#undef GuiWidget_ctor /* merge_units */
 static inline void merge_flush_func_00368E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00368E10 */
+
+/* merge_units: begin func_00368E80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+
+/* Factory: allocate a 0x8C-byte GuiWidget-derived object and construct it inline. */
+extern "C" {
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+void GuiWidget_ctor(void* self);
+}
+struct O368E80 {
+    void* vtable; char pad4[0x54]; int a58; int a5C; char pad60[0x18];
+    int a78; int a7C; int pad80; int a84; unsigned char a88; unsigned char a89;
+};
+extern "C" O368E80* ConcreteWidgetClassRep_GuiObjectives_Create(void)
+{
+    O368E80* p;
+    {
+        AllocGuard guard;
+        p = (O368E80*)cMemMan_Allocate(0, 0x8C, "guiWidget.hh", 0x2A);
+    }
+    if (p) {
+        GuiWidget_ctor(p);
+        p->vtable = D_004DF5C0;
+        p->a5C = -1;
+        p->a58 = 0;
+        p->a78 = 0;
+        p->a7C = 0;
+        p->a84 = 0;
+        p->a88 = 1;
+        p->a89 = 1;
+    }
+    return p;
+}
+static inline void merge_flush_func_00368E80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00368E80 */

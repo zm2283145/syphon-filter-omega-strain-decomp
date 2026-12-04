@@ -13,8 +13,20 @@ repairs, and repeat after accepted batches. A full pass with no accepted
 candidates is a practical stopping point, not proof that future reverse
 engineering cannot unlock a merge. Record the remaining reasons rather than
 weakening placement checks or changing compiler behavior to force a result.
+The user explicitly permits additional attempts while a candidate keeps
+getting closer: resolving compile/link failures, narrowing a code-size gap,
+or reducing byte differences. Keep evidence of that progress and defer a
+boundary when it stalls rather than imposing a rigid retry count.
 Every published batch must reproduce the complete retail image and preserve
 all function/code matches and the established data totals.
+
+Run speculative compiler trials **inside WSL `sfos3`**, in the isolated
+`/root/copilot-source-merge-dec4` cache, using its Linux ELF `wibo` runner.
+A native Windows all-module scan opened legacy compiler unhandled-exception
+dialogs on the user's desktop and was stopped. No Windows compiler or
+WerFault processes from that scan remained afterward. The replacement WSL
+scan captures diagnostics in logs; do not resume native Windows compiler
+trials or suppress actual compiler failures as successes.
 
 Completed original modules belong at the paths recovered in
 `config/tu_ranges.txt` and the private prototype DWARF/map evidence. Keep the
@@ -24,6 +36,47 @@ no original path, choose a conservative subsystem/library location using
 available symbol and ownership evidence, label it as inferred, and do not
 present it as a recovered original path. Moving a source also requires byte
 checks: filename/path-sensitive code generation is a known compiler behavior.
+
+## Current verified batch: first repository-wide section-aware pass
+
+The complete WSL dry run checked **322 eligible runs**. Its accepted groups
+were rechecked and applied in the isolated native cache: **502 units became
+212**, retaining **290 reductions** and taking the report **4,890 -> 4,600**.
+The previous 4,890-unit baseline was published as `b7f04dfd`; this batch is
+the next verified publication. A second full pass is checking the resulting
+boundaries, so the exhaustion goal is not yet complete.
+
+The final-path native rebuild reproduces the complete retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+All **14,348 functions and 3,660,472 code bytes** match; data remains
+**339,640 / 339,664 bytes**, including the same 24-byte padding gap.
+The exact canonical/native audit covers **5,095 input files**, with
+`configure.py` checked separately. Both generated build reports, the saved
+publication report, executable, `.ok`, and Windows build rules are refreshed.
+The 34 focused source-layout/section-data checks pass.
+
+Twelve additional original modules are now represented by their established
+single `.c` file, bringing the confirmed original-path complete count from
+**56 to 68**:
+
+| Original source directory | Newly completed stems |
+| --- | --- |
+| `Libs/SFOLib/Source` | `NetActivateAndControlMsg`, `NetPlayGameMsg`, `USBKeybd`, `console`, `db`, `gobjController` |
+| `SFOGame/Source` | `BeamMsg`, `GuiChatWindow`, `NetAimWeapon`, `RestoreBody`, `frontend`, `game_msg` |
+
+The layout audit checks the whole recovered TU range, including remaining
+assembly, rather than treating one leftover `src/main/<class>` fragment as
+a completed original file. Existing inline/template copies and compiler-
+family splits are preserved where attribution is uncertain; a matching class
+basename alone does not establish original-file ownership. All confirmed
+completed modules already have the expected source path.
+
+Evidence belongs under
+`build/agents/copilot_source_merge_20261204_goal/`: complete pass logs,
+`pass1/accepted-plan.json`, trial decisions, source baselines, native
+receipts, final reports and the exact installed-source audit. The saved
+report is explicitly refreshed from `build/report.json`; `ninja report`
+does not itself update `progress/report.json`.
 
 ## Previous: section-aware merging and shared API cleanup
 

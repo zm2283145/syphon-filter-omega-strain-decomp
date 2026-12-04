@@ -1,5 +1,5 @@
 /*
- * main/guiTextListWidget: 4 files, 00423250-004233D0
+ * Libs/SFOLib/Source/guiArrayWidget: 5 files, 00423250-004234C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -34,6 +34,7 @@ void* func_00423250(SsoString* str, const char* first, const char* last)
         len = str->longLen;
     return std_basic_string_char_char_traits_char_do_replace(str, 0, len, first, last, alloc);
 }
+static inline void merge_flush_func_00423250(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00423250 */
 
@@ -45,6 +46,7 @@ void* func_00423250(SsoString* str, const char* first, const char* last)
 /* Factory: allocate and construct. */
 extern "C" { char D_004BF5F8[] = "guiWidget.hh"; }
 DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiTextListWidget_Create, 0x100, D_004BF5F8, GuiTextListWidget_ctor)
+static inline void merge_flush_func_004232A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004232A0 */
 
@@ -55,6 +57,7 @@ DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiTextListWidget_Create, 0x100, 
 
 /* Derived destructor: member, then base, optionally delete. */
 DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiArrayWidget_dtor_423350, D_004E0D20, 0x60, func_0013A040, GuiWidget_dtor)
+static inline void merge_flush_func_00423350(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00423350 */
 
@@ -66,5 +69,23 @@ DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiArrayWidget_dtor_423350, D_004E0D20, 0x60, fun
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
 DEFINE_BUF_HOLDER_DTOR(func_004233D0)
+static inline void merge_flush_func_004233D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004233D0 */
+
+/* merge_units: begin guiTextListWidget_4234C0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+
+int GuiArrayWidget_GetClassName(void) {
+    return (int)"GuiArrayWidget";
+}
+static inline void merge_flush_guiTextListWidget_4234C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end guiTextListWidget_4234C0 */

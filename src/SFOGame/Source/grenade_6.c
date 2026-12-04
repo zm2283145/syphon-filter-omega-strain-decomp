@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/grenade: 6 files, 0025C9D0-0025D3D0
+ * SFOGame/Source/grenade: 7 files, 0025C9D0-0025D430
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -58,10 +58,12 @@ extern void cVector_opAssign(V4_0025CA40* dst, V4_0025CA40* src);
 void* cVector_opAssign(void*, void*); /* merge_units */
 #define cVector_opAssign(a0, a1) ((void)cVector_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void tIRGBA_opAssign_tIRGBAR(V4_0025CA40* dst, V4_0025CA40* src);
 #endif /* merge_units */
 Quad * tIRGBA_opAssign_tIRGBAR(); /* merge_units */
+
 
 
 void XLib_NextBatchVert(Strip_0025CA40* s)
@@ -238,6 +240,7 @@ V opMul(float s, const V* v);
 V* cVector_opAssign(V* d, const V* s);
 #endif /* merge_units */
 #define cVector_opAssign(a0, a1) ((V *)cVector_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 void cVector_WSet1(V* v);
 struct VList { int pad0; int count; V* data; };
@@ -419,3 +422,15 @@ void * const D_004DC6C0[68] = { (void*)0x0, (void*)0x0, (void*)cGrenade_dtor, (v
 static inline void merge_flush_func_0025D3D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0025D3D0 */
+
+/* merge_units: begin func_0025D430 */
+#pragma push /* merge_units */
+float D_0048AF70 __attribute__((aligned(8))) = 0.100000002f;
+float D_0048AF78 __attribute__((aligned(8))) = 0.7f;
+float cGrenade_FigureThrowAngle(float t) {
+    if (t > 1.0f) t = 1.0f;
+    return D_0048AF70 + t * (D_0048AF78 - D_0048AF70);
+}
+static inline void merge_flush_func_0025D430(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0025D430 */

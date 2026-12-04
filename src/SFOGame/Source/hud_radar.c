@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/hud_radar: 7 files, 002610F0-00261950
+ * SFOGame/Source/hud_radar: 8 files, 002610F0-002619B0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -58,12 +58,14 @@ Obj* nGobjManager_LookupGOBJ_cObjectIdR(int*);
 void* nGobjManager_LookupGOBJ_cObjectIdR(int*); /* merge_units */
 #define nGobjManager_LookupGOBJ_cObjectIdR(a0) ((Obj *)nGobjManager_LookupGOBJ_cObjectIdR((a0))) /* merge_units */
 
+
 int func_00159570(void*);
 #if 0 /* merge_units */
 Cam** cLList_cCAMERA_GOBJPtr_Front(void*);
 #endif /* merge_units */
 void** cLList_cCAMERA_GOBJPtr_Front(void*); /* merge_units */
 #define cLList_cCAMERA_GOBJPtr_Front(a0) ((Cam * *)cLList_cCAMERA_GOBJPtr_Front((a0))) /* merge_units */
+
 
 void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(Mtx* m, V* a, V* b, V* c, V* t);
 void cMatrix_InvertRot(Mtx* m);
@@ -177,6 +179,7 @@ extern M D_004F82B0;
 #endif /* merge_units */
 #define D_004F82B0 (*(M*)&D_004F82B0) /* merge_units */
 
+
 extern float D_0048B0C8;
 extern int D_0048B0C0;
 extern float D_0048B0D0;
@@ -184,6 +187,7 @@ extern float D_0048B0D0;
 Obj_00261360* nGobjManager_LookupGOBJ_cObjectIdR(int* ref);
 #endif /* merge_units */
 #define nGobjManager_LookupGOBJ_cObjectIdR(a0) ((Obj_00261360 *)nGobjManager_LookupGOBJ_cObjectIdR((a0))) /* merge_units */
+
 
 void cInterfaceElement_SetLocation(void* e, V_00261360* p);
 void cInterfaceElement_SetRotation(void* e, V3* r);
@@ -227,6 +231,7 @@ extern void cAnimator_AnimateTo(M_1540* m, float v);
 #endif /* merge_units */
 void cAnimator_AnimateTo(void* e, float v); /* merge_units */
 #define cAnimator_AnimateTo(a0, a1) (cAnimator_AnimateTo((void *)(a0), (a1))) /* merge_units */
+
 
 extern int D_0048B0B0;
 extern int D_0048B0B8;
@@ -389,6 +394,7 @@ extern "C" {
 extern "C" void cHudRadar_Update();
 #endif /* merge_units */
 
+
 extern "C" void cHudTargetsObserver_dtor();
 extern "C" void cHudTargetsObserver_Update();
 extern "C" void cHudTargetsObserver_TargetAdded();
@@ -409,3 +415,50 @@ void * const D_004DC950[8] = { (void*)0x0, (void*)0x0, (void*)cHudRadar_Update, 
 static inline void merge_flush_func_00261950(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00261950 */
+
+/* merge_units: begin fireObj_2619B0 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+/*fc*/
+int nHud_CreateHudElement(int, char *);                        
+int cInterfaceModel_GetChild(int, char *);                        
+int cInterfaceModel_Activate(int, int, int);                         
+int cAnimator_SetFrame(float, int);
+#if 0 /* merge_units */
+extern char D_004DC930;
+#endif /* merge_units */
+#define D_004DC930 (*(char*)&D_004DC930) /* merge_units */
+
+#if 0 /* merge_units */
+extern char D_004DC950;
+#endif /* merge_units */
+#define D_004DC950 (*(char*)&D_004DC950) /* merge_units */
+
+extern int D_004FFD50;
+extern int D_004FFD58;
+extern int D_004FFD60;
+
+typedef struct { char p0[4]; int f4; int f8; int fC; int f10; int f14; int f18; } PS0_002619B0;
+char * cHudRadar_ctor(PS0_002619B0 *arg0, int arg1) {
+    arg0->f4 = (int)(&D_004DC930);
+    arg0->f4 = (int)(&D_004DC950);
+    arg0->f8 = nHud_CreateHudElement(arg1, "dangermeter");
+    arg0->fC = nHud_CreateHudElement(arg1, "environmentalmeter");
+    arg0->f10 = nHud_CreateHudElement(arg1, "playermarker");
+    arg0->f14 = nHud_CreateHudElement(arg1, "northindicator");
+    cInterfaceModel_Activate(arg1, 1, 0);
+    cInterfaceModel_Activate(cInterfaceModel_GetChild(arg1, "radar"), 1, 1);
+    arg0->f18 = nHud_CreateHudElement(arg1, "selected_waypoint");
+    cAnimator_SetFrame((float) D_0048B0D8, arg0->f18);
+    D_004FFD58 = cInterfaceModel_GetChild(arg1, "radartriangle");
+    D_004FFD50 = cInterfaceModel_GetChild(arg1, "radartriangle");
+    D_004FFD60 = cInterfaceModel_GetChild(arg1, "radarsquare");
+    return arg0;
+}
+#undef D_004DC930 /* merge_units */
+#undef D_004DC950 /* merge_units */
+static inline void merge_flush_fireObj_2619B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end fireObj_2619B0 */

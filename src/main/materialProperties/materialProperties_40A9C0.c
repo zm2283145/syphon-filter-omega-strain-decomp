@@ -1,6 +1,0 @@
-#include "types.h"
-#pragma cplusplus on
-#include "tree_erase3_strval.h"
-
-extern "C" { char D_004BEC68[] = "allocator.hh"; }
-DEFINE_TREE_ERASE3_STRVAL(std_tree_pair_cString_value_compare_destroy_nodeP_4, std_tree_pair_cString_value_compare_alloc_void_2, std_tree_pair_cString_value_compare_node_alloc_void_2, cAllocator_pair_cString_destroy_pairP_2, cAllocator_node_deallocate_nodeP_uint_10, opDelete_nodeP_int_bool_charP_etc_9, D_004BEC68, std_pair_cString_int_dtor, details_compressed_pair_imp_rep_s_2_first_void, std_basic_string_char_char_traits_char_long_cap, std_basic_string_char_char_traits_char_long_pointer, std_basic_string_char_char_traits_char_alloc, opDelete_charP_int_bool_charP_etc, D_0049AE90)

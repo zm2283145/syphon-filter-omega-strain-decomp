@@ -1,232 +1,162 @@
 /*
- * SFOGame/Source/humanAnimData: 1 file, 001F05F0
+ * SFOGame/Source/humanAnimData: 10 files, 001F2870-001F2A00
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001F05F0 */
+/* merge_units: begin func_001F2870 */
 #pragma push /* merge_units */
+#pragma cplusplus on
 #include "types.h"
-typedef struct { char d[0x4]; } B4;
-typedef struct { char d[0x8]; } B8;
-typedef struct { char d[0xC]; } BC;
-typedef struct { char d[0x10]; } B10;
-typedef struct { char d[0x20]; } B20;
-typedef struct { char d[0x30]; } B30;
-typedef struct { char d[0x50]; } B50;
-typedef struct { B8 mA90; BC mA98; } SA90;
-typedef struct { B8 mA80; B8 mA88; } SA80;
-extern void* cString16N_3_ctor_charP(void*, void*);
-extern void* cEulerAngle_T_1_2_ctor_float_float_float(void*, float, float, float);
-extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, float, float, int);
-extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
-extern void cSkaAnim_dtor(void*, int);
-extern void* cSkaAnimPlaybackRange_ctor(void*, float, float);
-extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc(void*, void*, void*, int, int, void*, void*, int, float, int, int);
-extern float nGameUnits_Sec(float);
-extern float Deg2Rad(float);
-extern void* cSkaAnimPlaybackRange_Normalized_ctor(void*, float, float);
-extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_2(void*, void*, void*, int, int, void*, void*, int, float, int, int);
-extern void cString_ctor_charP(void*, void*);
-extern void BuildAnimationBlend_ForRotatingANonTranslatingAnimation(void*, void*, void*, void*, int, int, int, float, float, int);
-extern void String_Dtor_138350(void*, int);
-/* Builds and registers one block of motion-graph nodes. */
-#pragma optimization_level 1
-void BuildAnimations_JumpFallLand(void* p0)
-{
-    B4 vABC;
-    B4 vAB8;
-    B4 vAB4;
-    B4 vAB0;
-    B4 vAAC;
-    B4 vAA8;
-    B4 vAA4;
-    SA90 sA90;
-    SA80 sA80;
-    B10 vA70;
-    B10 vA60;
-    B10 vA50;
-    B10 vA40;
-    B10 vA30;
-    B10 vA20;
-    B10 vA10;
-    B10 vA00;
-    B10 v9F0;
-    B10 v9E0;
-    B10 v9D0;
-    B10 v9C0;
-    B10 v9B0;
-    B30 v980;
-    B30 v950;
-    B10 v940;
-    B50 v8F0;
-    B30 v8C0;
-    B30 v890;
-    B10 v880;
-    B50 v830;
-    B30 v800;
-    B30 v7D0;
-    B10 v7C0;
-    B50 v770;
-    B30 v740;
-    B30 v710;
-    B10 v700;
-    B50 v6B0;
-    B30 v680;
-    B30 v650;
-    B10 v640;
-    B50 v5F0;
-    B30 v5C0;
-    B30 v590;
-    B10 v580;
-    B50 v530;
-    B30 v500;
-    B30 v4D0;
-    B10 v4C0;
-    B50 v470;
-    B20 v450;
-    B30 v420;
-    B20 v400;
-    B30 v3D0;
-    B20 v3B0;
-    B30 v380;
-    B20 v360;
-    B30 v330;
-    B20 v310;
-    B30 v2E0;
-    B20 v2C0;
-    B30 v290;
-    B20 v270;
-    B30 v240;
-    B20 v220;
-    B30 v1F0;
-    B20 v1D0;
-    B30 v1A0;
-    B20 v180;
-    B30 v150;
-    B20 v130;
-    B30 v100;
-    B20 vE0;
-    B30 vB0;
-    B20 v90;
-    B30 v60;
-    float f0;
-    float f1;
-    float f2;
-    float f3;
-    float f4;
-    float f5;
-    float f6;
-    float f7;
-    float f8;
-    float f9;
-    float f10;
-    float f11;
-    float f12;
-    float f13;
-    void* t1;
-    void* t2;
-    void* t3;
-    void* t4;
-    void* t5;
-    void* t6;
-    void* t7;
-    void* t8;
-    void* t9;
-    void* t10;
-    void* t11;
-    void* t12;
-    void* t13;
-    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(&v8F0, cString16N_3_ctor_charP(&v950, "runjump_takeoff"), p0, 0, 1, cEulerAngle_T_1_2_ctor_float_float_float(&v940, 0.0f, 0.0f, 0.0f), -1, 0, 0.0f, 1.0f, 0);
-    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&vABC, p0, cString16N_3_ctor_charP(&v980, "animRunningJumpTakeOff_Left"), &v8F0);
-    cSkaAnim_dtor(&v8F0, -1);
-    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(&v830, cString16N_3_ctor_charP(&v890, "runjump_idle"), p0, 0, 1, cEulerAngle_T_1_2_ctor_float_float_float(&v880, 0.0f, 0.0f, 0.0f), -1, 0, 0.0f, 1.0f, 0);
-    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&vAB8, p0, cString16N_3_ctor_charP(&v8C0, "animRunningJumpIdle_Left"), &v830);
-    cSkaAnim_dtor(&v830, -1);
-    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc(&v770, cString16N_3_ctor_charP(&v7D0, "runjump_land1"), p0, 0, 0, cSkaAnimPlaybackRange_ctor(&sA90.mA98, 0.15f, 0.15f), cEulerAngle_T_1_2_ctor_float_float_float(&v7C0, 0.0f, 0.0f, 0.0f), -1, 1.0f, 0, 1);
-    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&vAB4, p0, cString16N_3_ctor_charP(&v800, "animRunningJumpFall"), &v770);
-    cSkaAnim_dtor(&v770, -1);
-    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc(&v6B0, cString16N_3_ctor_charP(&v710, "runjump_land1"), p0, 0, 0, cSkaAnimPlaybackRange_ctor(&sA90.mA90, nGameUnits_Sec(0.15f), 3.4028235e+38f), cEulerAngle_T_1_2_ctor_float_float_float(&v700, 0.0f, 0.0f, 0.0f), -1, 1.0f, 0, 0);
-    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&vAB0, p0, cString16N_3_ctor_charP(&v740, "animRunningJumpLand"), &v6B0);
-    cSkaAnim_dtor(&v6B0, -1);
-    Deg2Rad(1e+01f);
-    f0 = 0.0f;
-    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(&v5F0, cString16N_3_ctor_charP(&v650, "falling"), p0, 0, 0, cEulerAngle_T_1_2_ctor_float_float_float(&v640, 0.0f, 0.0f, f0), -1, 0, 0.0f, 1.0f, 0);
-    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&vAAC, p0, cString16N_3_ctor_charP(&v680, "animFall"), &v5F0);
-    cSkaAnim_dtor(&v5F0, -1);
-    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc(&v530, cString16N_3_ctor_charP(&v590, "jump_down_from_4_feet"), p0, 0, 0, cSkaAnimPlaybackRange_ctor(&sA80.mA88, nGameUnits_Sec(0.625f), 3.4028235e+38f), cEulerAngle_T_1_2_ctor_float_float_float(&v580, 0.0f, 0.0f, Deg2Rad(1e+01f)), -1, 1.0f, 0, 0);
-    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&vAA8, p0, cString16N_3_ctor_charP(&v5C0, "animLand"), &v530);
-    cSkaAnim_dtor(&v530, -1);
-    cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_2(&v470, cString16N_3_ctor_charP(&v4D0, "animLand"), p0, 0, 0, cSkaAnimPlaybackRange_Normalized_ctor(&sA80.mA80, 0.0f, 0.1f), cEulerAngle_T_1_2_ctor_float_float_float(&v4C0, 0.0f, 0.0f, 0.0f), -1, 1.0f, 0, 0);
-    cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(&vAA4, p0, cString16N_3_ctor_charP(&v500, "animLandFromShortFallFromHang"), &v470);
-    cSkaAnim_dtor(&v470, -1);
-    cString_ctor_charP(&vA70, "JumpUp8To10TakeOff");
-    t1 = cString16N_3_ctor_charP(&v420, "jump_straight_up_for_grab_8_to_10_feet_longer");
-    f1 = Deg2Rad(9e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v450, p0, &vA70, t1, 0, 0, 1, f1, Deg2Rad(9e+01f), 4);
-    String_Dtor_138350(&vA70, -1);
-    cString_ctor_charP(&vA60, "JumpUp10To12TakeOff");
-    t2 = cString16N_3_ctor_charP(&v3D0, "jump_straight_up_for_grab_10_to_12_feet_longer");
-    f2 = Deg2Rad(9e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v400, p0, &vA60, t2, 0, 0, 1, f2, Deg2Rad(9e+01f), 4);
-    String_Dtor_138350(&vA60, -1);
-    cString_ctor_charP(&vA50, "RunningJumpTakeOff_Left");
-    t3 = cString16N_3_ctor_charP(&v380, "animRunningJumpTakeOff_Left");
-    f3 = Deg2Rad(9e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v3B0, p0, &vA50, t3, 0, 0, 1, f3, Deg2Rad(9e+01f), 4);
-    String_Dtor_138350(&vA50, -1);
-    cString_ctor_charP(&vA40, "RunningJumpTakeOff_Right");
-    t4 = cString16N_3_ctor_charP(&v330, "runjump_takeoff");
-    f4 = Deg2Rad(9e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v360, p0, &vA40, t4, 0, 0, 1, f4, Deg2Rad(9e+01f), 4);
-    String_Dtor_138350(&vA40, -1);
-    cString_ctor_charP(&vA30, "JumpUpInAir");
-    t5 = cString16N_3_ctor_charP(&v2E0, "jump_idle_in_air");
-    f5 = Deg2Rad(9e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v310, p0, &vA30, t5, 0, 0, 1, f5, Deg2Rad(9e+01f), -1);
-    String_Dtor_138350(&vA30, -1);
-    cString_ctor_charP(&vA20, "RunningJumpInAir_Left");
-    t6 = cString16N_3_ctor_charP(&v290, "animRunningJumpIdle_Left");
-    f6 = Deg2Rad(9e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v2C0, p0, &vA20, t6, 0, 0, 1, f6, Deg2Rad(9e+01f), -1);
-    String_Dtor_138350(&vA20, -1);
-    cString_ctor_charP(&vA10, "RunningJumpInAir_Right");
-    t7 = cString16N_3_ctor_charP(&v240, "runjump_idle");
-    f7 = Deg2Rad(9e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v270, p0, &vA10, t7, 0, 0, 1, f7, Deg2Rad(9e+01f), -1);
-    String_Dtor_138350(&vA10, -1);
-    cString_ctor_charP(&vA00, "RunningJumpFall");
-    t8 = cString16N_3_ctor_charP(&v1F0, "animRunningJumpFall");
-    f8 = Deg2Rad(9e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v220, p0, &vA00, t8, 0, 0, 1, f8, Deg2Rad(9e+01f), -1);
-    String_Dtor_138350(&vA00, -1);
-    cString_ctor_charP(&v9F0, "ForwardFall");
-    t9 = cString16N_3_ctor_charP(&v1A0, "animRunningJumpFall");
-    f9 = Deg2Rad(35.0f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v1D0, p0, &v9F0, t9, 0, 0, 1, f9, Deg2Rad(35.0f), -1);
-    String_Dtor_138350(&v9F0, -1);
-    cString_ctor_charP(&v9E0, "Fall");
-    t10 = cString16N_3_ctor_charP(&v150, "animFall");
-    f10 = Deg2Rad(5e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v180, p0, &v9E0, t10, 0, 0, 1, f10, Deg2Rad(2e+01f), -1);
-    String_Dtor_138350(&v9E0, -1);
-    cString_ctor_charP(&v9D0, "ForwardFallLand");
-    t11 = cString16N_3_ctor_charP(&v100, "animRunningJumpLand");
-    f11 = Deg2Rad(35.0f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v130, p0, &v9D0, t11, 0, 0, 1, f11, Deg2Rad(35.0f), -1);
-    String_Dtor_138350(&v9D0, -1);
-    cString_ctor_charP(&v9C0, "Land");
-    t12 = cString16N_3_ctor_charP(&vB0, "animLand");
-    f12 = Deg2Rad(5e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&vE0, p0, &v9C0, t12, 0, 0, 1, f12, Deg2Rad(2e+01f), -1);
-    String_Dtor_138350(&v9C0, -1);
-    cString_ctor_charP(&v9B0, "LandFromShortFallFromHang");
-    t13 = cString16N_3_ctor_charP(&v60, "animLandFromShortFallFromHang");
-    f13 = Deg2Rad(5e+01f);
-    BuildAnimationBlend_ForRotatingANonTranslatingAnimation(&v90, p0, &v9B0, t13, 0, 0, 1, f13, Deg2Rad(2e+01f), -1);
-    String_Dtor_138350(&v9B0, -1);
-}
-#pragma optimization_level reset
-static inline void merge_flush_func_001F05F0(void) {} /* merge_units */
+#include "member0_dtor.h"
+DEFINE_MEMBER0_DTOR(cArray_cSkaTransBLEND_dtor, std_vector_cSkaTransBLEND_dtor)
+static inline void merge_flush_func_001F2870(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001F05F0 */
+/* merge_units: end func_001F2870 */
+
+/* merge_units: begin func_001F28D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "direct_base_dtor.h"
+DEFINE_DIRECT_BASE_DTOR(std_vector_cSkaTransBLEND_dtor, std_vector_imp_cSkaTransBLEND_dtor)
+static inline void merge_flush_func_001F28D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F28D0 */
+
+/* merge_units: begin func_001F2930 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_cSkaTransBLEND_dtor, std_vector_deleter_cSkaTransBLEND_dtor)
+static inline void merge_flush_func_001F2930(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2930 */
+
+/* merge_units: begin func_001F2990 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+extern "C" void cSkaSwitch_UpdateNodes();
+extern "C" void cSkaNode_PlaybackGroupId();
+extern void * const D_004DFBB0[];
+void* cArray_cSkaSwitchItem_dtor(void* self, short deleteFlag);
+#if 0 /* merge_units */
+void* cSkaNode_dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+struct VtableChainObject; /* merge_units */
+VtableChainObject* cSkaNode_dtor(VtableChainObject* self, short deleteFlag); /* merge_units */
+#define cSkaNode_dtor(a0, a1) ((void *)cSkaNode_dtor((VtableChainObject *)(a0), (a1))) /* merge_units */
+
+void operator_delete(void* allocation);
+}
+struct O1F2990 { void* vtable; char pad[0x20]; char member[4]; };
+extern "C" O1F2990* cSkaSwitch_dtor(O1F2990* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004DFBB0);
+        cArray_cSkaSwitchItem_dtor(self->member, -1);
+        cSkaNode_dtor(self, 0);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004DFBB0[8] = { (void*)0x0, (void*)0x0, (void*)cSkaSwitch_dtor, (void*)cSkaSwitch_UpdateNodes, (void*)cSkaNode_PlaybackGroupId, (void*)0x0, (void*)0x0, (void*)0x0 };
+#undef cSkaNode_dtor /* merge_units */
+static inline void merge_flush_func_001F2990(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2990 */
+
+/* merge_units: begin func_001F2A00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable_chain_dtor.h"
+
+extern void * const D_004DFC50[];
+extern "C" VtableChainObject* cSkaNode_dtor(VtableChainObject* self,
+                                   short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004DFC50);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004DFC50[8] = { (void*)0x0, (void*)0x0, (void*)cSkaNode_dtor, (void*)0x0, (void*)cSkaNode_PlaybackGroupId, (void*)0x0, (void*)0x0, (void*)0x0 };
+static inline void merge_flush_func_001F2A00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2A00 */
+
+/* merge_units: begin func_001F2A50 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+DEFINE_MEMBER0_DTOR(cArray_cSkaSwitchItem_dtor, std_vector_cSkaSwitchItem_dtor)
+static inline void merge_flush_func_001F2A50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2A50 */
+
+/* merge_units: begin func_001F2AB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+DEFINE_DIRECT_BASE_DTOR(std_vector_cSkaSwitchItem_dtor, std_vector_imp_cSkaSwitchItem_dtor)
+static inline void merge_flush_func_001F2AB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2AB0 */
+
+/* merge_units: begin func_001F2B10 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_cSkaSwitchItem_dtor, std_vector_deleter_cSkaSwitchItem_dtor)
+static inline void merge_flush_func_001F2B10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2B10 */
+
+/* merge_units: begin func_001F2B70 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose01_types.h"
+
+#if 0 /* merge_units */
+extern void* D_004DFBB0;
+#endif /* merge_units */
+#define D_004DFBB0 (*(void **)&D_004DFBB0) /* merge_units */
+
+extern MotionNode* cSkaNode_ctor_eType_cQuaternionR(MotionNode*, int, int);
+#if 0 /* merge_units */
+extern void cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray(int, ObjVec*);
+#endif /* merge_units */
+void cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray(void* src, void* dst); /* merge_units */
+#define cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray(a0, a1) (cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray((void *)(a0), (void *)(a1))) /* merge_units */
+
+
+extern ObjVec* cArray_cSkaSwitchItem_ctor_void(ObjVec*);
+
+/* Constructor of the type-3 motion node (same layout as MotionSlider up to 0x34). */
+MotionSlider* cSkaSwitch_ctor(MotionSlider* self, int a1, int a2, int a3) {
+    cSkaNode_ctor_eType_cQuaternionR(&self->base, 3, a3);
+    self->base.vtable = &D_004DFBB0;
+    self->unk20 = a1;
+    cArray_cSkaSwitchItem_ctor_void(&self->children);
+    cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray(a2, &self->children);
+    return self;
+}
+#undef D_004DFBB0 /* merge_units */
+#undef cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray /* merge_units */
+static inline void merge_flush_func_001F2B70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2B70 */
+
+/* merge_units: begin func_001F2BE0 */
+#pragma push /* merge_units */
+#include "ptr_copy_loop.h"
+#pragma opt_rotateloops off
+DEFINE_PTR_COPY_LOOP(cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray, cLList_cSkaSwitchItemPtr_Size, cArray_cSkaSwitchItem_ReserveActual, cArray_cSkaSwitchItem_Clear, cLList_cSkaSwitchItemPtr_Begin, cLList_cSkaSwitchItemPtr_End, cConstLListIterator_cSkaSwitchItemPtr_opMul, cArray_cSkaSwitchItem_PushBackActual, cConstLListIterator_cSkaSwitchItemPtr_opInc, opNe_cConstLListIteratorR_cConstLListIteratorR_2)
+#pragma opt_rotateloops reset
+static inline void merge_flush_func_001F2BE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2BE0 */

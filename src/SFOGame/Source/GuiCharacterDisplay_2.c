@@ -1,64 +1,49 @@
 /*
- * main/GuiCharacterDisplay: 3 files, 003267D0-00326810
+ * SFOGame/Source/GuiCharacterDisplay: 2 files, 003268A0-00326960
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003267D0 */
+/* merge_units: begin func_003268A0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
+#pragma cplusplus on
+#include "guarded_new.h"
 
-#include "types.h"
+extern "C" { char D_004B8648[] = "guiWidget.hh"; }
+DEFINE_GUARDED_NEW_VT_INT(ConcreteWidgetClassRep_GuiCharacterDisplay_Create, 0x4C, D_004B8648, GuiWidget_ctor, D_004DE670, 0x48, 0)
+static inline void merge_flush_func_003268A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003268A0 */
 
-char D_004B8660[] = "GuiCharacterDisplay";   /* "GuiCharacterDisplay" */
+/* merge_units: begin func_00326960 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable2_base_dtor.h"
 
-/* Class name getter: "GuiCharacterDisplay". */
-char* GuiCharacterDisplay_GetClassName(void) {
-    return D_004B8660;
+extern "C" {
+extern "C" void cMessage_getSOBJClassId();
+extern "C" void cEnableSuperJumpMsg_Clone();
+extern "C" void cEnableSuperJumpMsg_Pack();
+extern "C" void cEnableSuperJumpMsg_GetMsgId();
+extern "C" void cNetMsg_Pack();
+extern void * const D_004DE6F0[];
+extern char D_004DCF10[];
+void* cMessage_dtor(void* self, short deleteFlag);
 }
-#pragma pop /* merge_units */
-/* merge_units: end func_003267D0 */
-
-/* merge_units: begin func_003267E0 */
-#pragma push /* merge_units */
-extern int strcmp(const char*, const char*);
-/* Returns whether the string equals the table name. */
-int GuiCharacterDisplay_IsClass(void* a0, const char* s) { return strcmp("GuiCharacterDisplay", s) == 0; }
-#pragma pop /* merge_units */
-/* merge_units: end func_003267E0 */
-
-/* merge_units: begin func_00326810 */
-#pragma push /* merge_units */
-#include "loose02_types.h"
-
-extern char D_004DE670[];   /* GuiCharacterDisplay vtable */
-extern int GuiWidget_onRender(GuiWidget* self);
-extern int GuiWidget_onWake(GuiWidget* self);
-extern void GuiWidget_ctor(GuiWidget* self);
-
-/* GuiCharacterDisplay vtable slot 10: base call, then the optional callback. */
-void GuiCharacterDisplay_onRender(GuiCharacterDisplay* self) {
-    GuiWidget_onRender(&self->base);
-    if (self->onDestroy != 0) {
-        self->onDestroy();
+extern "C" Vtable2Object* cEnableSuperJumpMsg_dtor(Vtable2Object* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004DE6F0);
+        if (self) {
+            self->vtable = D_004DCF10;
+            cMessage_dtor(self, 0);
+        }
+        if (deleteFlag > 0)
+            operator_delete(self);
     }
-}
-
-/* GuiCharacterDisplay vtable slot 5: forwards to the base widget. */
-int GuiCharacterDisplay_onWake(GuiWidget* self) {
-    return GuiWidget_onWake(self);
-}
-
-/* GuiCharacterDisplay constructor. */
-GuiCharacterDisplay* GuiCharacterDisplay_ctor(GuiCharacterDisplay* self) {
-    GuiWidget_ctor(&self->base);
-    self->base.vtable = D_004DE670;
-    self->onDestroy = 0;
     return self;
 }
+void * const D_004DE6F0[8] = { (void*)0x0, (void*)0x0, (void*)cEnableSuperJumpMsg_dtor, (void*)cEnableSuperJumpMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cEnableSuperJumpMsg_Pack, (void*)cEnableSuperJumpMsg_GetMsgId };
+static inline void merge_flush_func_00326960(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00326810 */
+/* merge_units: end func_00326960 */

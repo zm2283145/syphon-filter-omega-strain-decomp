@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/flashlight: 2 files, 0045AE70-0045B610
+ * SFOGame/Source/flashlight: 7 files, 0045AE70-0045BC10
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -350,10 +350,30 @@ extern char g_LightMgr[];
 extern char D_004D9280[];
 extern char D_004D9240[];
 extern char D_004D9200[];
+#if 0 /* merge_units */
 extern "C" void cDazzleLight_DazzleCoversScreen();
+#endif /* merge_units */
+extern "C" int cDazzleLight_DazzleCoversScreen(void); /* merge_units */
+#define cDazzleLight_DazzleCoversScreen() ((void)cDazzleLight_DazzleCoversScreen()) /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void cDazzleLight_GetDazzlePct();
+#endif /* merge_units */
+struct Float40; /* merge_units */
+extern "C" float cDazzleLight_GetDazzlePct(Float40* self); /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void cDazzleLight_GetAttenDist();
+#endif /* merge_units */
+extern "C" float cDazzleLight_GetAttenDist(void); /* merge_units */
+#define cDazzleLight_GetAttenDist() ((void)cDazzleLight_GetAttenDist()) /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void cDazzleLight_dtor();
+#endif /* merge_units */
+class S_8580; /* merge_units */
+extern "C" S_8580* cDazzleLight_dtor(S_8580* self, short flag); /* merge_units */
+
 extern "C" void cLightSrc_Deactivate();
 extern "C" void cLightSrc_SetPosition();
 extern "C" void cLightSrc_Activate();
@@ -376,7 +396,11 @@ extern "C" Pt1FsV4* tRGBA_ctor_float_float_float_float(Pt1FsV4* out, float r, fl
 extern "C" Pt1FsV4* cVector_ctor_float_float_float_float(Pt1FsV4* out, float x, float y, float z, float w);
 extern "C" void cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(Pt1FsLight* l, int flags, Pt1FsV4* color, Pt1FsV4* pos, int range);
 extern "C" void cTargetManager_AddGobj(void* reg, int id);
+#if 0 /* merge_units */
 extern "C" void cTargetManager_RemoveGobj(void* reg, int id);
+#endif /* merge_units */
+extern "C" int cTargetManager_RemoveGobj(...); /* merge_units */
+
 
 extern "C" void cFlashlight_SetState(Pt1FsSelf* self, int on)
 {
@@ -449,6 +473,243 @@ extern "C" void cFlashlight_SetState(Pt1FsSelf* self, int on)
         }
     }
 }
+#undef cDazzleLight_DazzleCoversScreen /* merge_units */
+#undef cDazzleLight_GetAttenDist /* merge_units */
 static inline void merge_flush_func_0045B610(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045B610 */
+
+/* merge_units: begin flashlight_45B8E0 */
+#pragma push /* merge_units */
+#pragma opt_propagation off
+#pragma cplusplus on
+extern "C" {
+#if 0 /* merge_units */
+extern char D_004E15E0[];
+#endif /* merge_units */
+#define D_004E15E0 ((char*)&D_004E15E0) /* merge_units */
+
+void cLightMan_RemoveLight(void* pool, void* p);
+}
+class S_8580 {
+public:
+    int a;
+    VPAD8(x) VPAD2(y)
+    virtual void Shutdown();
+    int id;
+};
+#define VT(p) (*(void**)((char*)(p) + 4))
+#pragma opt_common_subs off
+extern "C" S_8580* cDazzleLight_dtor(S_8580* self, short flag)
+{
+    S_8580* s = self;
+    if (s) {
+        VT(s) = D_004E15E0;
+        if (s) {
+            VT(s) = D_004D9240;
+            s->id = -1;
+            self->Shutdown();
+            g_LevelLightsDirty = 1;
+            if (s)
+                VT(s) = D_004D9280;
+        }
+        if (flag > 0)
+            cLightMan_RemoveLight(g_LightMgr, s);
+    }
+    return s;
+}
+#pragma opt_common_subs reset
+#undef D_004E15E0 /* merge_units */
+static inline void merge_flush_flashlight_45B8E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end flashlight_45B8E0 */
+
+/* merge_units: begin func_0045B990 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+#include "flashlight.h"
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+
+
+struct VC0045B990 { char vpad[4]; virtual int v0(...); };
+struct VD0045B990 { virtual int v0(...); };
+extern "C" {
+int cMemMan_Deallocate(...);
+int cTargetManager_RemoveGobj(...);
+int operator_delete(...);
+#if 0 /* merge_units */
+extern char g_TargetVisMgr;
+#endif /* merge_units */
+#define g_TargetVisMgr (*(char*)&g_TargetVisMgr) /* merge_units */
+
+extern unsigned char g_ProfileLockEnabled;
+}
+/* Deleting destructor (called as (fl, 1) from 001b57c0); frees the object when (short)flags > 0. */
+extern "C" char * cFlashlight_dtor(Flashlight *fl, long long flags) {
+    void **spot;
+    char * light;
+    char * glare;
+
+    if (fl != NULL) {
+        cTargetManager_RemoveGobj(&g_TargetVisMgr, fl->litSpot);
+        light = (char *)(fl->beamLight);
+        if ((light != NULL) && (light != NULL)) { /* inlined delete */
+            ((VC0045B990 *)(light))->v0(1);
+        }
+        glare = (char *)(fl->glareLight);
+        if ((glare != NULL) && (glare != NULL)) {
+            ((VC0045B990 *)(glare))->v0(1);
+        }
+        spot = (void **)(fl->litSpot);
+        {
+            AllocGuard g;
+        ((VD0045B990 *)(spot))->v0(-1);
+        cMemMan_Deallocate(0, spot, "flashlight.cc", 0x58);
+        }
+        if (((long long) (flags << 0x30) >> 0x30) > 0) {
+            operator_delete(fl);
+        }
+    }
+    return (char *)(fl);
+}
+#undef g_TargetVisMgr /* merge_units */
+static inline void merge_flush_func_0045B990(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045B990 */
+
+/* merge_units: begin func_0045BAD0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma mpwc_relax on
+
+
+struct VC0045BAD0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(); virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29(); virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34(...); };
+extern "C" {
+int nGobjManager_GetNextId(...);
+void **cMemMan_Allocate(...);
+void **cGOBJ_ctor(...);
+extern char D_004C2018;
+extern char g_IdentityMatrix; /* identity matrix */
+}
+extern "C" Flashlight * cFlashlight_ctor(Flashlight * fl, int owner) {
+    int kind;
+    int id;
+    void **spotObj;
+    void **obj;
+
+    {
+        AllocGuard g;
+    obj = cMemMan_Allocate(0, 0x60, &D_004C2018, 0x42); /* "flashlight.cc" */
+    }
+    if (obj != NULL) {
+        kind = 0;
+        nGobjManager_GetNextId(&id, FLASHLIGHT_LITSPOT_ID_CATEGORY);
+        obj = cGOBJ_ctor(obj, &id, 0, &kind);
+    }
+    fl->litSpot = obj;
+    spotObj = (void **)(fl->litSpot);
+    ((VC0045BAD0 *)(spotObj))->v34(&g_IdentityMatrix, 0); /* vcall +0x90: set transform to identity */
+    fl->on = 0;
+    fl->beamLight = 0;
+    fl->glareLight = 0;
+    fl->owner = (void *)owner;
+    *(int *)&fl->beamLength = 0xBF800000; /* -1.0f */
+    *(int *)&fl->beamSpeed = 0;
+    return fl;
+}
+static inline void merge_flush_func_0045BAD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045BAD0 */
+
+/* merge_units: begin func_0045BBE0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Address lies between flashlight.cc (ends 0x0045BAD0) and GuiGameScreen.cc (starts 0x0045BC10).
+ */
+
+#include "loose05_types.h"
+
+const float FlashDazzleSize[4] = { 8.0f, 0.0f, 0.0f, 0.0f };
+
+float cDazzleLight_GetDazzlePct(Float40* self) {
+    return self->unk40;
+}
+
+int cDazzleLight_DazzleCoversScreen(void) {
+    return 0;
+}
+
+float cDazzleLight_GetAttenDist(void) {
+    return (*(float*)FlashDazzleSize);
+}
+static inline void merge_flush_func_0045BBE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045BBE0 */
+
+/* merge_units: begin func_0045BC10 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#pragma mpwc_relax on
+int String_Dtor(char * , int);                         
+int func_0013A040(char * , int);                         
+int GuiWidget_dtor(char **, int);                           
+#if 0 /* merge_units */
+int operator_delete(char **);
+#endif /* merge_units */
+                            
+extern void GuiWidget_FindPrevFocus();
+extern void GuiWidget_FindNextFocus();
+extern void GuiWidget_FindLastFocus();
+extern void GuiWidget_FindFirstFocus();
+extern void GuiWidget_onAction();
+extern void GuiWidget_onLoseFocus();
+extern void GuiWidget_onGainFocus();
+extern void GuiWidget_onSleep();
+extern void GuiWidget_onWake();
+extern void GuiWidget_onDeactivate();
+extern void GuiWidget_onActivate();
+extern void GuiWidget_Load();
+extern void GuiGameScreen_GetClassName();
+extern void GuiGameScreen_IsClass();
+extern void GuiGameScreen_onMessage();
+extern void GuiGameScreen_onInput();
+extern void GuiGameScreen_onRender();
+extern void GuiGameScreen_onAdvanceTime();
+extern void GuiGameScreen_onRemove();
+extern void GuiGameScreen_onAdd();
+extern void * const D_004E1620[];
+
+char **GuiGameScreen_dtor(char **arg0, long long arg1) {
+    char * temp_a0;
+    char * temp_a0_2;
+    char * temp_a0_3;
+
+    if (arg0 != NULL) {
+        temp_a0 = (char *)arg0 + 0x80;
+        *arg0 = &(*(char*)D_004E1620);
+        if (temp_a0 != NULL) {
+            func_0013A040(temp_a0, -1);
+        }
+        temp_a0_2 = (char *)arg0 + 0x70;
+        if (temp_a0_2 != NULL) {
+            func_0013A040(temp_a0_2, -1);
+        }
+        temp_a0_3 = (char *)arg0 + 0x58;
+        if (temp_a0_3 != NULL) {
+            String_Dtor(temp_a0_3, 0);
+        }
+        GuiWidget_dtor(arg0, 0);
+        if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
+            operator_delete(arg0);
+        }
+    }
+    return arg0;
+}
+void * const D_004E1620[24] = { (void*)0x0, (void*)0x0, (void*)GuiGameScreen_dtor, (void*)GuiGameScreen_onAdd, (void*)GuiGameScreen_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiGameScreen_onInput, (void*)GuiGameScreen_onRender, (void*)GuiWidget_onAction, (void*)GuiGameScreen_onAdvanceTime, (void*)GuiGameScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiGameScreen_GetClassName, (void*)GuiGameScreen_IsClass, (void*)0x0 };
+static inline void merge_flush_func_0045BC10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045BC10 */

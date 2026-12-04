@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiAchievementScreen: 1 file, 003533B0
+ * SFOGame/Source/GuiAchievementScreen: 3 files, 003533B0-00353460
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -12,8 +12,18 @@
 
 /* Deleting destructor: string at +0x80, nested member at +0x6C, base GuiWidget_dtor. */
 extern "C" {
+#if 0 /* merge_units */
 extern "C" void GuiAchievementScreen_GetClassName();
+#endif /* merge_units */
+const char* GuiAchievementScreen_GetClassName(void); /* merge_units */
+#define GuiAchievementScreen_GetClassName() ((void)GuiAchievementScreen_GetClassName()) /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void GuiAchievementScreen_IsClass();
+#endif /* merge_units */
+int GuiAchievementScreen_IsClass(void); /* merge_units */
+#define GuiAchievementScreen_IsClass() ((void)GuiAchievementScreen_IsClass()) /* merge_units */
+
 extern "C" void GuiAchievementScreen_ItemAction();
 extern "C" void GuiAchievementScreen_ItemGainFocus();
 extern "C" void GuiAchievementScreen_PopulateList();
@@ -68,6 +78,39 @@ extern "C" O3533B0* GuiAchievementScreen_dtor(O3533B0* self, short deleteFlag)
     return self;
 }
 void * const D_004DEF90[28] = { (void*)0x0, (void*)0x0, (void*)GuiAchievementScreen_dtor, (void*)GuiAchievementScreen_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiAchievementScreen_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiPersonnelScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiPersonnelScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiAchievementScreen_GetClassName, (void*)GuiAchievementScreen_IsClass, (void*)GuiAchievementScreen_PopulateList, (void*)GuiAchievementScreen_ItemGainFocus, (void*)GuiAchievementScreen_ItemAction, (void*)GuiPersonnelScreen_PreviousScreen, (void*)0x0 };
+#undef GuiAchievementScreen_GetClassName /* merge_units */
+#undef GuiAchievementScreen_IsClass /* merge_units */
 static inline void merge_flush_GuiAchievementScreen_3533B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiAchievementScreen_3533B0 */
+
+/* merge_units: begin func_00353460 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * GuiAchievementScreen class-name getter (vtable D_004DEF90 slot 19).
+ */
+
+#include "loose03_types.h"
+
+char D_004BB050[] = "GuiAchievementScreen";       /* "GuiAchievementScreen" */
+
+/* Returns the class name string "GuiAchievementScreen". */
+const char* GuiAchievementScreen_GetClassName(void) {
+    return D_004BB050;
+}
+static inline void merge_flush_func_00353460(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00353460 */
+
+/* merge_units: begin func_00353470 */
+#pragma push /* merge_units */
+extern void* strcmp(void* key);
+
+/* Returns whether the lookup of "GuiAchievementScreen" yields null. */
+int GuiAchievementScreen_IsClass(void) {
+    return strcmp("GuiAchievementScreen") == 0;
+}
+static inline void merge_flush_func_00353470(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00353470 */

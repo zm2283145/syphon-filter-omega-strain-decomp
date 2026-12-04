@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLobby/SFOLobby/SFO_MGCL: 3 files, 004446A0-004446E0
+ * Libs/SFOLobby/SFOLobby/SFO_MGCL: 8 files, 004446A0-00444DD0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -35,6 +35,7 @@ extern int D_004976D8;
 #endif /* merge_units */
 #define D_004976D8 (*(int*)&D_004976D8) /* merge_units */
 
+
 extern char D_005723B8;
 extern char D_00584220[];
 extern unsigned char D_00584231;
@@ -59,7 +60,12 @@ extern char D_00585E70[];
 extern int D_00585E80;
 extern char D_00585E90[];
 int MGCLUpdate(void);
+#if 0 /* merge_units */
 void Libc_Strcpy(char*, char*);
+#endif /* merge_units */
+int Libc_Strcpy(char*, char*); /* merge_units */
+#define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (a1))) /* merge_units */
+
 int MGCLSendServerReport(char*);
 void NetGetLocalTime(int*);
 void NetGetTime(int*);
@@ -136,6 +142,7 @@ int SFOMGCL_Update(int update)
     return ret;
 }
 #undef D_004976D8 /* merge_units */
+#undef Libc_Strcpy /* merge_units */
 static inline void merge_flush_func_004446E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004446E0 */
@@ -171,7 +178,8 @@ extern "C" {
 #if 0 /* merge_units */
 void Libc_Strcpy(char*, const char*);
 #endif /* merge_units */
-#define Libc_Strcpy(a0, a1) (Libc_Strcpy((a0), (char *)(a1))) /* merge_units */
+#define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (char *)(a1))) /* merge_units */
+
 
 
 void MGCLSetDefaultConnectParams(Conn9C0*);
@@ -189,10 +197,19 @@ int SFOMGCL_Update(int);
 #define SFOMGCL_Update(a0) (SFOMGCL_Update((a0))) /* merge_units */
 
 
+
 void SFOLobby_GuiCallback(char*, int, int);
+#if 0 /* merge_units */
 void func_00444DD0(void);
+#endif /* merge_units */
+void func_00444DD0(int d0, int arg1); /* merge_units */
+
 void Callback_MGCLServerSessionBegin(void);
+#if 0 /* merge_units */
 void Callback_MGCLServerAuthentication(void);
+#endif /* merge_units */
+void Callback_MGCLServerAuthentication(int unused0, int unused1, int unused2, const LobbyPayloadResult* result); /* merge_units */
+
 extern unsigned char D_00584232;
 extern unsigned char D_00584233;
 extern unsigned char D_00584235;
@@ -204,6 +221,7 @@ extern int D_00584528;
 extern char* D_00585E60;
 #endif /* merge_units */
 #define D_00585E60 (*(char **)&D_00585E60) /* merge_units */
+
 
 
 extern char D_004C0B38[];
@@ -286,3 +304,281 @@ int SFOMGCL_Connect_MAS(int a, char* b) {
 static inline void merge_flush_func_004449C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004449C0 */
+
+/* merge_units: begin func_00444DD0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern signed char D_00584232;
+#endif /* merge_units */
+#define D_00584232 (*(signed char*)&D_00584232) /* merge_units */
+
+#if 0 /* merge_units */
+extern signed char D_00584233;
+#endif /* merge_units */
+#define D_00584233 (*(signed char*)&D_00584233) /* merge_units */
+
+void func_00444DD0(int d0, int arg1) {
+    switch (arg1) {
+    case 0:
+        D_00584233 = 1;
+        break;
+    default:
+        D_00584233 = 0;
+        break;
+    }
+    D_00584232 = 1;
+}
+#undef D_00584232 /* merge_units */
+#undef D_00584233 /* merge_units */
+static inline void merge_flush_func_00444DD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00444DD0 */
+
+/* merge_units: begin func_00444E10 */
+#pragma push /* merge_units */
+extern char D_005842DC[0x9C];
+
+/* Save a successful callback's payload and record its completion status. */
+void Callback_MGCLServerAuthentication(int unused0, int unused1, int unused2, const LobbyPayloadResult* result)
+{
+    D_00584239 = 1;
+    if (result->status) {
+        D_0058423A = 0;
+    } else {
+        memcpy(D_005842DC, result->payload, sizeof(D_005842DC));
+        D_0058423A = 1;
+    }
+}
+static inline void merge_flush_func_00444E10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00444E10 */
+
+/* merge_units: begin func_00444E70 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+int MGCLClose();                                
+extern unsigned char D_00584518;
+
+int SFOMGCL_Close_API(void) {
+    int temp_v0;
+
+    if (D_00584518 == 0) {
+        return 0;
+    }
+    temp_v0 = MGCLClose();
+    if (temp_v0 == 0) {
+        D_00584518 = 0;
+    }
+    return temp_v0;
+}
+static inline void merge_flush_func_00444E70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00444E70 */
+
+/* merge_units: begin func_00444EC0 */
+#pragma push /* merge_units */
+#define NULL 0
+#pragma mpwc_relax on
+int Libc_Strcpy(char *, char *);                            
+int MGCLInitialize(int *, int *);                    
+int NetGetMyIpAddress(char *);                               
+#if 0 /* merge_units */
+int KM_GetSoftwareID();
+#endif /* merge_units */
+#define KM_GetSoftwareID() (KM_GetSoftwareID()) /* merge_units */
+                                
+#if 0 /* merge_units */
+int memset(int *, int, int);
+#endif /* merge_units */
+#define memset(a0, a1, a2) ((int)memset((void *)(a0), (a1), (unsigned int)(a2))) /* merge_units */
+                              
+#if 0 /* merge_units */
+extern signed char D_00584231;
+#endif /* merge_units */
+#define D_00584231 (*(signed char*)&D_00584231) /* merge_units */
+
+extern char D_00584242;
+extern char D_00584262;
+extern char D_00584282;
+extern char D_005842A2;
+extern int D_005842C4;
+extern char Callback_ServerEndGame;
+extern char Callback_ServerJoinGame;
+
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+
+#pragma opt_dead_assignments off
+int SFOMGCL_Initialize_API(void) {
+    struct { int f20[4]; int f30; int f34; int f38; char * f3C; char * f40; int f44; int f48; int f4C[4]; int f5C; } sl;
+    int temp_v0;
+    int keep;
+
+    if (D_00584518 != 0) {
+        D_00584231 = 1;
+        return 0;
+    }
+    memset(&sl.f30, 0, 0x20);
+    memset(&sl.f5C, 0, 4);
+    sl.f30 = 0;
+    sl.f34 = 0;
+    sl.f3C = &Callback_ServerJoinGame;
+    sl.f38 = 0;
+    sl.f44 = 0;
+    sl.f40 = &Callback_ServerEndGame;
+    sl.f48 = 0x20;
+    sl.f4C[0] = KM_GetSoftwareID();
+    keep = temp_v0 = MGCLInitialize(&sl.f30, &sl.f5C);
+    if (temp_v0 != 0) {
+        return keep;
+    }
+    
+    D_00584231 = 1;
+    NetGetMyIpAddress(sl.f20);
+    Libc_Strcpy(&D_00584242, sl.f20);
+    Libc_Strcpy(&D_00584262, "2002");
+    Libc_Strcpy(&D_00584282, sl.f20);
+    Libc_Strcpy(&D_005842A2, "2002");
+    D_00584518 = (D_005842C4 = 1); 
+    return temp_v0;
+}
+#pragma pop
+#undef KM_GetSoftwareID /* merge_units */
+#undef memset /* merge_units */
+#undef D_00584231 /* merge_units */
+static inline void merge_flush_func_00444EC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00444EC0 */
+
+/* merge_units: begin func_00444FF0 */
+#pragma push /* merge_units */
+#pragma mpwc_relax on
+                            
+#if 0 /* merge_units */
+int memset(char *, int, int);
+#endif /* merge_units */
+#define memset(a0, a1, a2) ((int)memset((void *)(a0), (a1), (unsigned int)(a2))) /* merge_units */
+
+                                
+static const unsigned int dat_004C0B48[2] = { 0x0, 0x0 };
+#if 0 /* merge_units */
+extern char D_00584220;
+#endif /* merge_units */
+#define D_00584220 (*(char*)&D_00584220) /* merge_units */
+
+extern signed char D_00584234;
+#if 0 /* merge_units */
+extern signed char D_00584235;
+#endif /* merge_units */
+#define D_00584235 (*(signed char*)&D_00584235) /* merge_units */
+
+#if 0 /* merge_units */
+extern signed char D_00584236;
+#endif /* merge_units */
+#define D_00584236 (*(signed char*)&D_00584236) /* merge_units */
+
+extern signed char D_00584237;
+extern signed char D_00584238;
+#if 0 /* merge_units */
+extern signed char D_00584239;
+#endif /* merge_units */
+#define D_00584239 (*(signed char*)&D_00584239) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern signed char D_0058423A;
+#endif /* merge_units */
+#define D_0058423A (*(signed char*)&D_0058423A) /* merge_units */
+
+
+extern signed char D_0058423B;
+#if 0 /* merge_units */
+extern signed char D_00584240;
+#endif /* merge_units */
+#define D_00584240 (*(signed char*)&D_00584240) /* merge_units */
+
+extern signed char D_00584241;
+#if 0 /* merge_units */
+extern signed char D_00584242;
+#endif /* merge_units */
+#define D_00584242 (*(signed char*)&D_00584242) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern signed char D_00584262;
+#endif /* merge_units */
+#define D_00584262 (*(signed char*)&D_00584262) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern signed char D_00584282;
+#endif /* merge_units */
+#define D_00584282 (*(signed char*)&D_00584282) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern signed char D_005842A2;
+#endif /* merge_units */
+#define D_005842A2 (*(signed char*)&D_005842A2) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern signed char D_005842C8;
+#endif /* merge_units */
+#define D_005842C8 (*(signed char*)&D_005842C8) /* merge_units */
+
+#if 0 /* merge_units */
+extern signed char D_00584378;
+#endif /* merge_units */
+#define D_00584378 (*(signed char*)&D_00584378) /* merge_units */
+
+extern short D_0058438A;
+extern short D_0058438C;
+
+int SFOMGCL_Initialize_Module(short arg0, short arg1, short arg2, short arg3) {
+    memset(&D_00584220, 0, 0x2F8);
+    Libc_Strcpy(&D_00584220, &(*(char*)dat_004C0B48));
+    D_0058438A = arg0;
+    D_005842C4 = -1;
+    D_0058438C = arg1;
+    D_0058438E = arg2;
+    D_00584390 = arg3;
+    D_00584231 = 0;
+    D_00584232 = 0;
+    D_00584233 = 0;
+    D_00584234 = 0;
+    D_00584235 = 0;
+    D_00584236 = 0;
+    D_00584237 = 0;
+    D_00584238 = 0;
+    D_00584239 = 0;
+    D_0058423A = 0;
+    D_0058423B = 0;
+    D_00584240 = 0;
+    D_00584241 = 0;
+    D_0058423C = 0;
+    D_00584242 = 0;
+    D_00584262 = 0;
+    D_00584282 = 0;
+    D_005842A2 = 0;
+    D_005842C8 = 0;
+    D_00584378 = 0;
+    return 1;
+}
+#undef memset /* merge_units */
+#undef D_00584220 /* merge_units */
+#undef D_00584235 /* merge_units */
+#undef D_00584236 /* merge_units */
+#undef D_00584239 /* merge_units */
+#undef D_0058423A /* merge_units */
+#undef D_00584240 /* merge_units */
+#undef D_00584242 /* merge_units */
+#undef D_00584262 /* merge_units */
+#undef D_00584282 /* merge_units */
+#undef D_005842A2 /* merge_units */
+#undef D_005842C8 /* merge_units */
+#undef D_00584378 /* merge_units */
+static inline void merge_flush_func_00444FF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00444FF0 */

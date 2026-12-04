@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/NetPlayGameMsg: 6 files, 004316E0-004316F0
+ * Libs/SFOLib/Source/NetPlayGameMsg: 8 files, 004316E0-00431960
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -71,7 +71,12 @@ static inline void merge_flush_func_00431750(void) {}
 
 /* merge_units: begin func_00431850 */
 #pragma push /* merge_units */
+#if 0 /* merge_units */
 extern volatile unsigned char D_005723C8;
+#endif /* merge_units */
+extern unsigned char D_005723C8; /* merge_units */
+#define D_005723C8 (*(volatile unsigned char*)&D_005723C8) /* merge_units */
+
 extern unsigned char D_005721D0;
 extern unsigned char D_00572400;
 
@@ -87,6 +92,7 @@ int cNetPlayGameMsg_NetPlayGameMsgCallback(void)
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00431850(void) {}
+#undef D_005723C8 /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00431850 */
 
@@ -96,7 +102,11 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* p);
 extern int NetRegisterMessage(void* t, int id, void* fn);
 extern int D_00582738;
+#if 0 /* merge_units */
 extern int cNetPlayGameMsg_NetPlayGameMsgCallback();
+#endif /* merge_units */
+#define cNetPlayGameMsg_NetPlayGameMsgCallback() (cNetPlayGameMsg_NetPlayGameMsgCallback()) /* merge_units */
+
 
 unsigned char cNetPlayGameMsg_InitNet(void) {
     int buf[4];
@@ -109,6 +119,7 @@ unsigned char cNetPlayGameMsg_InitNet(void) {
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00431890(void) {}
+#undef cNetPlayGameMsg_NetPlayGameMsgCallback /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00431890 */
 
@@ -121,3 +132,66 @@ DEFINE_MESSAGE_PACK_PRE(cNetPlayGameMsg_Pack, 8, D_00582738, PACK_PRE, PACK_BODY
 static inline void merge_flush_func_00431900(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00431900 */
+
+/* merge_units: begin func_00431960 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "msg_clone.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "net_recv_guard.h"
+#pragma pop
+
+#pragma cplusplus on
+extern "C" char D_004E0EE0[];
+extern "C" char D_004DFD80[];
+MSG_CLONE_BEGIN(cNetSetGobjMsg_Clone, 0x30, "NetSetGobjMsg.hh", 0x1A)
+    p->vt = D_004DFD80;
+    F(int, 0x4) = S(int, 0x4);
+    F(int, 0x8) = S(int, 0x8);
+    F(int, 0xC) = S(int, 0xC);
+    F(int, 0x10) = S(int, 0x10);
+    F(int, 0x14) = S(int, 0x14);
+    F(int, 0x18) = S(int, 0x18);
+    F(int, 0x1C) = S(int, 0x1C);
+    F(char, 0x20) = S(char, 0x20);
+    p->vt = D_004E0EE0;
+    F(char, 0x24) = S(char, 0x24);
+    F(int, 0x28) = S(int, 0x28);
+    F(int, 0x2C) = S(int, 0x2C);
+MSG_CLONE_END
+static inline void merge_flush_func_00431960(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00431960 */
+
+/* merge_units: begin func_00431A70 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+void* nGobjManager_LookupGOBJ_cObjectIdR(int*);
+void cGOBJ_SetHitpoints(void*, int, int);
+}
+typedef struct { char pad[8]; char done; char p1[3]; int id; int arg; } T431A70;
+#pragma push
+#pragma opt_propagation off
+extern "C" int cNetSetGobjMsg_NetSetGobjMsgCallback(int a0, int a1, int a2, T431A70* m) {
+    NetRecvGuard g;
+    if (D_005721D0) {
+        T431A70* s = m;
+        /* .set reorder barrier keeps the empty then-arm */
+        if (m->done) asm { .set reorder }
+        else {
+            int id = s->id;
+            void* o = nGobjManager_LookupGOBJ_cObjectIdR(&id);
+            if (o) cGOBJ_SetHitpoints(o, s->arg, 1);
+        }
+    }
+    return 0x14;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00431A70(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_00431A70 */

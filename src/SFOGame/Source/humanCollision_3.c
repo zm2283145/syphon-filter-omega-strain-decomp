@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/humanCollision: 15 files, 001E0E50-001E11F0
+ * SFOGame/Source/humanCollision: 22 files, 001E0E50-001E1990
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -34,6 +34,7 @@ extern int cEdgeGroup_dtor(FlagElem16*, int);
 #endif /* merge_units */
 void* cEdgeGroup_dtor(void* self, short deleteFlag); /* merge_units */
 #define cEdgeGroup_dtor(a0, a1) ((int)cEdgeGroup_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 
 
 
@@ -169,10 +170,12 @@ extern void std_vector_cCollisionEdgePtr_ctor(Obj1E* self);
 #endif /* merge_units */
 Rel * std_vector_cCollisionEdgePtr_ctor(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_vector_cCollisionEdgePtr_push_back(Obj1E* self, int* value);
 #endif /* merge_units */
 int std_vector_cCollisionEdgePtr_push_back(); /* merge_units */
+
 
 
 /* Initializes the object, sets its flag and assigns the given value; returns self. */
@@ -267,11 +270,13 @@ int* std_vector_imp_cCollisionEdgePtr_1_begin(PtrVec* v); /* merge_units */
 #define std_vector_imp_cCollisionEdgePtr_1_begin(a0) ((char *)std_vector_imp_cCollisionEdgePtr_1_begin((PtrVec *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 char* std_vector_imp_cCollisionEdgePtr_1_end(void* v);
 #endif /* merge_units */
 int* std_vector_imp_cCollisionEdgePtr_1_end(PtrVec* v); /* merge_units */
 #define std_vector_imp_cCollisionEdgePtr_1_end(a0) ((char *)std_vector_imp_cCollisionEdgePtr_1_end((PtrVec *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -281,10 +286,12 @@ void std_vector_cCollisionEdgePtr_pointer2iterator(Iter* out, void* self, Iter* 
 #define std_vector_cCollisionEdgePtr_pointer2iterator(a0, a1, a2) (std_vector_cCollisionEdgePtr_pointer2iterator((Iter *)(a0), (a1), (Iter *)(a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_vector_cCollisionEdgePtr_push_back(void* self, char* elem);
 #endif /* merge_units */
 #define std_vector_cCollisionEdgePtr_push_back(a0, a1) ((void)std_vector_cCollisionEdgePtr_push_back((PtrVec *)(a0), (int)(a1))) /* merge_units */
+
 
 
 
@@ -348,6 +355,7 @@ char* std_vector_imp_cCollisionEdgePtr_1_begin(void* v);
 
 
 
+
 #if 0 /* merge_units */
 char* std_vector_imp_cCollisionEdgePtr_1_end(void* v);
 #endif /* merge_units */
@@ -355,10 +363,12 @@ char* std_vector_imp_cCollisionEdgePtr_1_end(void* v);
 
 
 
+
 #if 0 /* merge_units */
 void std_vector_cCollisionEdgePtr_pointer2iterator(It1E1480* out, void* v, char** p);
 #endif /* merge_units */
 #define std_vector_cCollisionEdgePtr_pointer2iterator(a0, a1, a2) (std_vector_cCollisionEdgePtr_pointer2iterator((Iter *)(a0), (a1), (Iter *)(a2))) /* merge_units */
+
 
 
 
@@ -436,3 +446,319 @@ void cArray_cCollisionEdge_Begin(Iter* out, PtrVec* v) {
 static inline void merge_flush_func_001E1580(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001E1580 */
+
+/* merge_units: begin func_001E1600 */
+#pragma push /* merge_units */
+/* ActorPhys_SelectEdgeRequest (retail successor of cHumanCollisionRoutine::TriggerResponseIfLedgeFound,
+ * humanCollision.cc): walks the nine final ledge-search results from last to first, keeps the found
+ * ledge with the highest priority, collects the "only report" subtype bits, sends one climb-failed CAS
+ * event, then fires the action for the chosen ledge and a found-ledge report. Matched by lane X3.
+ * Message objects keep their address in a pointer local (`T* s = this`) as retail does; the dead
+ * volatile-asm trigger selects MW's less-optimised mode (unreduced loops and index arithmetic). */
+#pragma cplusplus on
+#pragma always_inline on
+#pragma inline_depth(8)
+#include "alloc_guard.h" /* ALLOC_GUARD_DTOR: out-of-line dtor copies go to the discarded .dtors_drop */
+
+struct cSystem;
+struct cGOBJ;
+struct cMessageName;
+extern "C" {
+extern cMessageName g_CasEventMsgClass;
+extern cMessageName g_ActorActionMsgClass;
+extern cMessageName D_004A0318;
+extern char D_004DA950[], D_004E0840[], D_004E00E0[], D_004E0140[], D_004DAD40[];
+void cMessage_ctor_cMessageNameR(void* m, cMessageName* n);
+#if 0 /* merge_units */
+void cMessage_dtor(void* m, int flags);
+#endif /* merge_units */
+void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
+#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
+
+void QueueMessage_cMessageR_cSystemP_int(void* m, cSystem* to, int immediate);
+void cCharActionMsg_ctor_int_eParamType(void* m, int action, int type);
+void cInteractParams_ctor_int_cQuatVecR_cGOBJP(void* p, int sub, void* xf, cGOBJ* g);
+}
+
+struct cBitArray1 {
+    int chunks[1];
+    cBitArray1() { int i; for (i = 0; i < 1; i++) chunks[i] = 0; }
+    cBitArray1& operator|=(const cBitArray1& o) { int i; for (i = 0; i < 1; i++) chunks[i] |= o.chunks[i]; return *this; }
+};
+struct Q16 { __int128 q; };
+struct cFinalLedgeSearchInfo {
+    unsigned char mIsLedgeSearchRequested;
+    unsigned char mOnlyReportFoundTypes;
+    unsigned char mIsLedgeFound;
+    char pad3[0x68 - 3];
+    cGOBJ** owner;          /* 0x68 */
+    char pad6C[4];
+    cBitArray1 mSubtypes;   /* 0x70 */
+    float priority;         /* 0x74 */
+    char pad78[8];
+    char mLedgeTransform[0x20]; /* 0x80 */
+};
+struct cArray9 {
+    cFinalLedgeSearchInfo data[9];
+    cFinalLedgeSearchInfo& operator[](int i) { return data[i]; }
+};
+struct cHumanCollisionRoutine {
+    char pad0[0x3E0];
+    cArray9 mFinalLedgeSearchInfoList;
+    char pad980[0x9A7 - 0x980];
+    unsigned char mRunningJumpDestinationType; /* 0x9A7 */
+    char pad9A8[8];
+    Q16 mRunningJumpDestination;               /* 0x9B0 */
+};
+
+struct cCasEventMsg {
+    void* vt; char pad4[0x20]; int type; int id; int arg;
+    cCasEventMsg(int t) { cCasEventMsg* s = this; cMessage_ctor_cMessageNameR(s, &g_CasEventMsgClass); s->vt = D_004DA950; s->type = t; s->id = -1; s->arg = 0; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cCasEventMsg() { vt = D_004DA950; cMessage_dtor(this, 0); }
+};
+struct cCharActionMsg {
+    void* vt; char pad4[0x1C]; unsigned char immediate; char pad21[0xF]; char params[0x30];
+    cCharActionMsg(int sub, void* xf, cGOBJ* g) { cCharActionMsg* s = this; cCharActionMsg_ctor_int_eParamType(s, 0x2A, 0xE); cInteractParams_ctor_int_cQuatVecR_cGOBJP(s->params, sub, xf, g); s->vt = D_004E00E0; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cCharActionMsg() { vt = D_004E0840; cMessage_dtor(this, 0); }
+};
+struct cActorActionMsg {
+    void* vt; char pad4[0x1C]; unsigned char immediate; char pad21[3]; int action; unsigned char kind; char pad29[7]; Q16 dest;
+    cActorActionMsg(signed char a, const Q16& d) { cActorActionMsg* s = this; cMessage_ctor_cMessageNameR(s, &g_ActorActionMsgClass); s->vt = D_004E0840; s->action = a; s->kind = 4; s->vt = D_004E0140; { Q16* pd = &s->dest; __int128 t; /* 128-bit lq/sq copy (asm) */ __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(&d), "r"(pd) : "memory"); } }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cActorActionMsg() { vt = D_004E0840; cMessage_dtor(this, 0); }
+};
+struct cFoundLedgeMsg {
+    void* vt; char pad4[0x20]; int types; char pad28[8];
+    cFoundLedgeMsg(const cBitArray1& b) { cFoundLedgeMsg* s = this; int t = b.chunks[0]; cMessage_ctor_cMessageNameR(s, &D_004A0318); s->vt = D_004DAD40; s->types = t; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cFoundLedgeMsg() { vt = D_004DAD40; cMessage_dtor(this, 0); }
+};
+
+extern "C" void ActorPhys_SelectEdgeRequest(cHumanCollisionRoutine* self, cSystem* eventReceiver)
+{
+    float bestPriority = -3.4028235e38f;
+    int best = -1;
+    unsigned char reportFoundTypes = 0;
+    unsigned char wasClimbFailedMessageSent = 0;
+    cBitArray1 foundTypes;
+    int i;
+    if (0) { asm volatile { nop } } /* owner-approved dead trigger: retail is in MW's less-optimised mode */
+    for (i = 8; i >= 0; i--) {
+        cFinalLedgeSearchInfo* r = &self->mFinalLedgeSearchInfoList[i];
+        if (!r->mIsLedgeSearchRequested)
+            continue;
+        if (r->mIsLedgeFound) {
+            if (!r->mOnlyReportFoundTypes) {
+                if (r->priority > bestPriority) {
+                    bestPriority = r->priority;
+                    best = i;
+                }
+            } else {
+                foundTypes |= r->mSubtypes;
+                reportFoundTypes = 1;
+            }
+        } else if (!r->mOnlyReportFoundTypes) {
+            switch (i) {
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 7:
+            case 8:
+                if (!wasClimbFailedMessageSent) {
+                    {
+                    cCasEventMsg msg(8);
+                    QueueMessage_cMessageR_cSystemP_int(&msg, eventReceiver, 1);
+                    }
+                    wasClimbFailedMessageSent = 1;
+                }
+                break;
+            }
+        } else {
+            reportFoundTypes = 1;
+        }
+    }
+    if (best >= 0) {
+        cFinalLedgeSearchInfo& results = self->mFinalLedgeSearchInfoList[best];
+        switch (best) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 7:
+        case 8: {
+            cGOBJ** o = results.owner;
+            int sub = results.mSubtypes.chunks[0];
+            cCharActionMsg msg(sub, results.mLedgeTransform, *o);
+            msg.immediate = 1;
+            QueueMessage_cMessageR_cSystemP_int(&msg, eventReceiver, 1);
+            break;
+        }
+        case 0: {
+            signed char actionId;
+            if (self->mRunningJumpDestinationType == 1)
+                actionId = 0x15;
+            else if (self->mRunningJumpDestinationType == 2)
+                actionId = 0x16;
+            {
+                cActorActionMsg msg(actionId, self->mRunningJumpDestination);
+                msg.immediate = 1;
+                QueueMessage_cMessageR_cSystemP_int(&msg, eventReceiver, 1);
+            }
+            break;
+        }
+        }
+    }
+    if (reportFoundTypes) {
+        cFoundLedgeMsg msg(foundTypes);
+        QueueMessage_cMessageR_cSystemP_int(&msg, eventReceiver, 1);
+    }
+}
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_001E1600(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001E1600 */
+
+/* merge_units: begin func_001E1990 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable_base_dtor.h"
+DEFINE_VTABLE_BASE_DTOR(cFoundLedgeMsg_dtor, D_004DAD40, cMessage_dtor)
+static inline void merge_flush_func_001E1990(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001E1990 */
+
+/* merge_units: begin func_001E19F0 */
+#pragma push /* merge_units */
+typedef struct { char pad[0xB0]; } B4Coll;
+typedef struct { char pad0[0xC]; B4Coll* c; char pad1[0x990 - 0x10]; float f990; float f994; float f998; char b99C; char b99D; } B4Obj1;
+extern void* RootCollection_FindByKey(void*, void*);
+extern void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);
+extern float* cQuatVec_Translation(void*);
+extern char D_004A03D8[];
+void cHumanCollisionRoutine_DetermineIfHasReachedTopOfLadder(B4Obj1* p) {
+    float* pos = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey((char*)p->c + 0xB0, D_004A03D8)));
+    p->b99D = p->f990 - pos[2] < 0.5f;
+}
+static inline void merge_flush_func_001E19F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001E19F0 */
+
+/* merge_units: begin func_001E1A60 */
+#pragma push /* merge_units */
+typedef struct { char pad0[0xC]; char* c; char pad1[0x990 - 0x10]; float f990; float f994; float f998; char b99C; char b99D; } B4Obj2;
+extern float D_004A0410;
+void cHumanCollisionRoutine_DetermineIfHasReachedBottomOfLadder(B4Obj2* p) {
+    float* pos = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(p->c + 0xB0, D_004A03D8)));
+    p->b99C = (p->f998 + D_004A0410) - pos[2] > -0.5f;
+}
+static inline void merge_flush_func_001E1A60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001E1A60 */
+
+/* merge_units: begin func_001E1AE0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+extern "C" void cGameEventMsg_Clone();
+extern "C" void Event_PackHeader();
+extern "C" void cMessage_getSOBJClassId();
+extern void * const D_004DAD20[];
+void* cMessage_dtor(void* self, short deleteFlag);
+}
+extern "C" VtableObject* cGameEventMsg_dtor(VtableObject* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004DAD20);
+        cMessage_dtor(self, 0);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004DAD20[8] = { (void*)0x0, (void*)0x0, (void*)cGameEventMsg_dtor, (void*)cGameEventMsg_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+static inline void merge_flush_func_001E1AE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001E1AE0 */
+
+/* merge_units: begin func_001E1B40 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+int* std_vector_imp_cGOBJPtr_1_end_void_2(PtrVec* v) {
+    return v->data + v->count;
+}
+
+void std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2(Iter* out, void* self, Iter* src) {
+    out->p = src->p;
+}
+static inline void merge_flush_func_001E1B40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001E1B40 */
+
+/* merge_units: begin func_001E1B70 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+int cVector_Transform_cMatrixR(char * , int);                       
+int cVector_opSub(char *, char * , char * );           
+int cXform_GetMatrix(int);                      
+int cVector_opAssign(char * , int);                           
+int cVector_opMul(float, char *, char *);                        
+int cVector_Cross(char *, char *, char *);                     
+int cCollisionModel_FaceProperties_opAssign(char * , int);                         
+int cCollisionFace_SetUnitNormal(char * , char *);                       
+float cCollisionFace_NormalScale(char * );                          
+int cCollisionModel_FaceLocator_Set(char * , int, int);                      
+signed char cCollisionModel_Face_IsReceiveReflection(char * );                           
+signed char cCollisionModel_Face_IsReceiveShadow(char * );                           
+signed char cCollisionModel_Face_IsCamPassThru(char * );                           
+int cCollisionModel_GetXform(int);                               
+float *cVector_W(char * );                         
+int cCollisionModel_GetVertex(int, unsigned short);                          
+
+/* Warning: Gap in callee-saved word stack region.
+ * Saved: [0x0, 0x10, 0x14, 0x18, 0x1c, 0x20, 0x24, 0x28, 0x2c, 0x30, 0x34, 0x38, 0x3c, 0x40, 0x44, 0x48, 0x4c, 0x50, 0x54, 0x58, 0x5c, 0x60, 0x64, 0x68, 0x6c, 0x70, 0x74], gap at: 0x8. */
+void cCollisionFace_Set_cCollisionModelFaceR_uint_cCollisionModelFacePropertiesR_cCollisionModelR(char * arg0, char * arg1, int arg2, int arg3, char * arg4) {
+    int spB0[4];
+    int spA0[4];
+    int sp90[4];
+    int sp80[4];
+    int temp_s1;
+    float temp_f20;
+    int temp_v0;
+    int temp_v0_2;
+
+    temp_s1 = (int)(arg4);
+    cVector_opAssign(arg0, cCollisionModel_GetVertex(temp_s1, F_(arg1, 0x4, unsigned short)));
+    cVector_opAssign(arg0 + 0x10, cCollisionModel_GetVertex(temp_s1, F_(arg1, 0x6, unsigned short)));
+    cVector_opAssign(arg0 + 0x20, cCollisionModel_GetVertex(temp_s1, F_(arg1, 0x8, unsigned short)));
+    temp_f20 = F_(arg1, 0x0, float);
+    *cVector_W(arg0 + 0x30) = temp_f20;
+    temp_v0 = cCollisionModel_GetXform(temp_s1);
+    if (temp_v0 != 0) {
+        temp_v0_2 = cXform_GetMatrix(temp_v0);
+        cVector_Transform_cMatrixR(arg0, temp_v0_2);
+        cVector_Transform_cMatrixR(arg0 + 0x10, temp_v0_2);
+        cVector_Transform_cMatrixR(arg0 + 0x20, temp_v0_2);
+    }
+    cCollisionModel_FaceProperties_opAssign(arg0 + 0x40, arg3);
+    F_(arg0, 0x50, signed char) = cCollisionModel_Face_IsCamPassThru(arg1);
+    F_(arg0, 0x51, signed char) = cCollisionModel_Face_IsReceiveShadow(arg1);
+    F_(arg0, 0x52, signed char) = cCollisionModel_Face_IsReceiveReflection(arg1);
+    cCollisionModel_FaceLocator_Set(arg0 + 0x60, arg2, temp_s1);
+    cVector_opSub(spB0, arg0 + 0x10, arg0);
+    cVector_opSub(spA0, arg0 + 0x20, arg0);
+    cVector_Cross(sp80, spB0, spA0);
+    cVector_opMul(cCollisionFace_NormalScale(arg0), sp90, sp80);
+    cCollisionFace_SetUnitNormal(arg0, sp90);
+}
+static inline void merge_flush_func_001E1B70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001E1B70 */

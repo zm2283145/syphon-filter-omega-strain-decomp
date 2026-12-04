@@ -1,5 +1,5 @@
 /*
- * main/guiWidget: 4 files, 00420BB0-00420C90
+ * Libs/SFOLib/Source/guiButtonWidget: 6 files, 00420BB0-00420E10
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -14,6 +14,7 @@ extern int strcmp(void*);
 int GuiButtonWidget_IsClass(void) {
     return strcmp(((int*)"GuiButtonWidget")) == 0;
 }
+static inline void merge_flush_func_00420BB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00420BB0 */
 
@@ -33,6 +34,7 @@ void GuiButtonWidget_onWake(int arg0) {
         F_(temp_a0, 0x58, signed char) = 1;
     }
 }
+static inline void merge_flush_func_00420BE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00420BE0 */
 
@@ -63,6 +65,7 @@ extern "C" int GuiButtonWidget_onMessage(Widget* self, Widget* sender, unsigned 
     }
     return GuiWidget_onMessage(self, sender, code);
 }
+static inline void merge_flush_func_00420C20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00420C20 */
 
@@ -81,5 +84,51 @@ extern "C" int GuiButtonWidget_onInput(void* w, Ev420C90* e)
     }
     return 0;
 }
+static inline void merge_flush_func_00420C90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00420C90 */
+
+/* merge_units: begin func_00420D50 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line);
+extern "C" {
+extern char D_004E0C00[];
+void GuiTextWidget_ctor(void* self);
+}
+struct GN457510 { void* vtable; char pad[0x10]; unsigned short flags; };
+extern "C" GN457510* ConcreteWidgetClassRep_GuiButtonWidget_Create(void)
+{
+    GN457510* p;
+    {
+        AllocGuard guard;
+        p = (GN457510*)cMemMan_Allocate(0, 0x80, "guiWidget.hh", 0x2A);
+    }
+    if (p) {
+        GuiTextWidget_ctor(p);
+        p->vtable = D_004E0C00;
+        p->flags |= 0x80;
+    }
+    return p;
+}
+static inline void merge_flush_func_00420D50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00420D50 */
+
+/* merge_units: begin func_00420E10 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit: guiTextListWidget.cc. Functions are named by address
+ * until real names are known.
+ */
+
+
+
+int GuiTextListWidget_GetClassName(void) {
+    return (int)"GuiTextListWidget";
+}
+static inline void merge_flush_func_00420E10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00420E10 */

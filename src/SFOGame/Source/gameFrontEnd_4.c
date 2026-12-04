@@ -1,144 +1,407 @@
 /*
- * main/gameFrontEnd: range (3 files, 002C90F0-002C9270)
+ * SFOGame/Source/gameFrontEnd: 11 files, 002CC0B0-002CC480
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* headers shared by the blocks below */
+/* merge_units: begin func_002CC0B0 */
+#pragma push /* merge_units */
 #include "types.h"
-#include "vslot_pad.h"
-
-/* library prototypes shared by the blocks below (C linkage) */
-int sprintf(void *, const void *, ...);
-
-/* merge_units: begin func_002C90F0 */
-#pragma push /* merge_units */
-typedef struct { char pad[0x24C]; int textIndex; } Ctx9070;
-typedef struct { char pad[0x35]; unsigned char enabled; } Obj9070;
-extern unsigned char g_IsMultiplayer;
-extern Ctx9070* D_004FFC04;
-extern char D_004ACBE8[];
-extern char D_004ACBF8[];
-extern char D_004ACC08[];
-extern char D_004ACC18[];
-static void * const dat_0048C1B0[20] = { (void*)0x0, (void*)0x0, (void*)0x0, (void*)D_004ACBE8, (void*)0x0, (void*)0x0, (void*)D_004ACBF8, (void*)0x0, (void*)0x0, (void*)0x0, (void*)D_004ACC08, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)D_004ACC18, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0 };
-extern char* nGlobalization_GetString_charP(char* key);
-char* cGameFrontEnd_GetPlayerLevelName(Obj9070* o)
-{
-    int i;
-    char* key;
-    if (o->enabled && !g_IsMultiplayer) {
-        i = D_004FFC04->textIndex;
-        if (i != -1) {
-            key = ((char**)dat_0048C1B0)[i];
-            if (key)
-                return nGlobalization_GetString_charP(key);
-        }
-    }
-    return 0;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002C90F0(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_002C90F0 */
-
-/* merge_units: begin func_002C9170 */
-#pragma push /* merge_units */
-void Hud_AppendCalloutName(char* buf, int id, int nameId, int newline); /* gsynth: defined below */
+#pragma push
 #pragma cplusplus on
-class Ctl9170 {
-public:
-    VPAD16(p) VPAD2(q) VPAD1(r)
-    virtual int isTeamed();      /* slot 19 */
-};
-struct Obj9170 { char pad[0xC]; unsigned int flags; char pad2[0x48]; Ctl9170* ctl; };
-extern "C" {
-Obj9170* cNetObj_GetPlayer(int i);
-#if 0 /* merge_units */
-void Hud_AppendCalloutName(int a, Obj9170* o, int key, int c);
-#endif /* merge_units */
-#define Hud_AppendCalloutName(a0, a1, a2, a3) (Hud_AppendCalloutName((char *)(a0), (int)(a1), (a2), (a3))) /* merge_units */
+#include "member_dtor_chain.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "base_dtor_chain.h"
+#pragma pop
 
+#pragma cplusplus on
+
+/* Deleting destructor that runs the member destructor. */
+DEFINE_MEMBER_DTOR_CHAIN(cArray_tAchievementInfo_dtor_void_2, func_00299360)
+static inline void merge_flush_func_002CC0B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC0B0 */
+
+/* merge_units: begin func_002CC120 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(std_vector_tAchievementInfo_dtor_void_2, func_00299360)
+static inline void merge_flush_func_002CC120(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC120 */
+
+/* merge_units: begin func_002CC180 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+Rel* func_002CC180(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
 }
-extern "C" void Hud_FormatPlayerCalloutName(int a, int key, int c)
+static inline void merge_flush_func_002CC180(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC180 */
+
+/* merge_units: begin func_002CC1A0 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+char *strncpy(void *, const void *, int);
+
+#pragma cplusplus on
+#include "direct_base_dtor.h"
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_tAchievementInfo_dtor_void_2, func_00299360)
+static inline void merge_flush_func_002CC1A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC1A0 */
+
+/* merge_units: begin func_002CC200 */
+#pragma push /* merge_units */
+extern void* D_004FFC04;
+extern void cGameFrontEnd_LobbySetAgentStats(void* p);
+void cGameFrontEnd_LobbyStatsCallback(int mode)
 {
-    int i;
-    for (i = 0; i < 4; i++) {
-        Obj9170* o = cNetObj_GetPlayer(i);
-        int k;
-        if (!o)
-            continue;
-        if (g_IsMultiplayer) {
-            unsigned char has = 0;
-            if (o->ctl && o->ctl->isTeamed())
-                has = 1;
-            if (has)
-                k = ((o->flags & 0x7F000000) >> 24) - 1;
-            else
-                k = -1;
-        } else {
-            k = 0;
-        }
-        if (key == k) {
-            Hud_AppendCalloutName(a, o, key, c);
-            return;
-        }
+    switch (mode) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        cGameFrontEnd_LobbySetAgentStats(D_004FFC04);
+        break;
     }
 }
-#undef Hud_AppendCalloutName /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002C9170(void) {}
+static inline void merge_flush_func_002CC200(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_002C9170 */
+/* merge_units: end func_002CC200 */
 
-/* merge_units: begin func_002C9270 */
+/* merge_units: begin func_002CC260 */
 #pragma push /* merge_units */
-#pragma opt_propagation off
-extern void* cHuman_GetAgentData(int id);
-extern char* cAgentData_GetUserName(void* p);
-extern char* cGameSystem_GetClientPlayerName(void* tbl, int id);
-extern char g_Game[];
-extern char D_004ACF28[];
+struct ObjCC260 { char pad[0x310]; unsigned char b310; };
+#if 0 /* merge_units */
+extern struct ObjCC260* D_004FFC04;
+#endif /* merge_units */
+#define D_004FFC04 (*(struct ObjCC260 **)&D_004FFC04) /* merge_units */
 
-typedef struct {
-    char pad[0xB70];
-    unsigned char active;
-} Ent9270;
 
-static inline void Append(char* buf, const char* s)
+
+extern unsigned char g_DebugTriangle;
+extern char D_0055A300[];
+void cGameFrontEnd_Render(struct ObjCC260*);
+void cGameFrontEnd_NextFrame(struct ObjCC260*);
+void cJoystick_Poll(void*);
+void* Gui_Canvas(void);
+void GuiCanvas_ProcessInput_void(void*);
+void GuiWidget_SendChildrenMessage(void*, int, int, int);
+
+void cGameFrontEnd_LobbyCallback(int arg0, int arg1)
 {
-    char* d;
-    const char* p;
-    int n;
-    n = buf[0];
-    d = buf + n + 1;
-    p = s;
-    if (n < 0x7E) {
-        while ((*d++ = *p++) != 0) {
-            if (++n >= 0x7E) {
-                n++;
-                d[0] = '\n';
-                d[1] = 0;
-                break;
+    int i;
+
+    if (g_DebugTriangle != 0) {
+        return;
+    }
+    g_DebugTriangle = 1;
+    if (arg0 == 0) {
+        if (D_004FFC04->b310 == 0 || arg1 == 0x3039) {
+            cGameFrontEnd_NextFrame(D_004FFC04);
+            cGameFrontEnd_Render(D_004FFC04);
+        }
+    } else if (arg0 == 1) {
+        cJoystick_Poll(D_0055A300);
+        GuiCanvas_ProcessInput_void(Gui_Canvas());
+        if (D_004FFC04->b310 == 0) {
+            cGameFrontEnd_NextFrame(D_004FFC04);
+            cGameFrontEnd_Render(D_004FFC04);
+        }
+    } else if (arg0 == 2) {
+        if (arg1 == 2) {
+            GuiWidget_SendChildrenMessage(Gui_Canvas(), 0x2001, 0, 0);
+            if (D_004FFC04->b310 == 0) {
+                for (i = 0; i < 3; i++) {
+                    cGameFrontEnd_NextFrame(D_004FFC04);
+                    cGameFrontEnd_Render(D_004FFC04);
+                }
             }
         }
+    } else if (arg0 == 3) {
+        GuiWidget_SendChildrenMessage(Gui_Canvas(), 0x2002, arg1, 0);
     }
-    buf[0] = n;
-}
-
-
-void Hud_AppendCalloutName(char* buf, int id, int nameId, int newline)
-{
-    char tmp[0x70];
-    char c;
-    if (cHuman_GetAgentData(id) && ((Ent9270*)cHuman_GetAgentData(id))->active) {
-        Append(buf, cAgentData_GetUserName(cHuman_GetAgentData(id)));
-    }
-    c = newline ? '\n' : ' ';
-    sprintf(tmp, D_004ACF28, (char)c, 0x11, cGameSystem_GetClientPlayerName(g_Game, nameId), 0x10);
-    Append(buf, tmp);
+    g_DebugTriangle = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002C9270(void) {}
+static inline void merge_flush_func_002CC260(void) {}
+#undef D_004FFC04 /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C9270 */
+/* merge_units: end func_002CC260 */
+
+/* merge_units: begin func_002CC3E0 */
+#pragma push /* merge_units */
+typedef struct { char pad[0x2C]; unsigned char b2C; char pad2[0x2AC - 0x2D]; char name[0x40]; } ObjC3E0;
+typedef struct { char pad[0x250]; unsigned char mode; } HudC3E0;
+static unsigned int dat_0048C248[2] = { 0x1, 0x0 };
+extern void* g_OptionsRecord;
+extern char D_004ACFA8[];
+extern int D_005383D4;
+extern void cGameOptions_Load(void* p);
+extern void SFOLevels_SetupMissionInfo(void);
+extern char* cSFOini_GetKeyValue(char* key);
+extern void cGameFrontEnd_InitGui(ObjC3E0* o, int a);
+extern HudC3E0* GetMachine(void);
+void cGameFrontEnd_Init(ObjC3E0* o)
+{
+    if ((*(unsigned char*)dat_0048C248)) {
+        char* s;
+        cGameOptions_Load(g_OptionsRecord);
+        o->b2C = 0;
+        SFOLevels_SetupMissionInfo();
+        s = cSFOini_GetKeyValue(D_004ACFA8);
+        if (s)
+            strncpy(o->name, s, 0x40);
+        (*(unsigned char*)dat_0048C248) = 0;
+    }
+    cGameFrontEnd_InitGui(o, 0);
+    D_005383D4 = (GetMachine()->mode == 2) ? 0x32 : 0x3C;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002CC3E0(void) {}
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC3E0 */
+
+/* merge_units: begin func_002CC480 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+typedef struct { int size; char hdr[4]; void* first; } ListC520;
+ListC520* std_list_MessageBoxEntry_dtor(ListC520* self, short deleteFlag); /* gsynth: defined below */
+#pragma cplusplus on
+extern "C" {
+extern "C" void Event_PackHeader();
+extern "C" void cMessage_getSOBJClassId();
+extern "C" void cSystem_ScriptGetObjectId();
+extern "C" void cSystem_ScriptGetRealObj();
+extern "C" void cSystem_SendCreated();
+extern "C" void cSystem_NetActivate();
+extern "C" void cSystem_NetDeactivate();
+extern "C" void cSystem_NetEnable();
+extern "C" void cSystem_NetDisable();
+extern "C" void cSystem_IsDeliverable();
+extern "C" void cNextFrameMsg_dtor();
+extern "C" void cSystem_IsNetworked();
+extern "C" void cNextFrameMsg_Clone();
+extern "C" void cPauseMusicMsg_dtor();
+extern "C" void cPauseMusicMsg_Clone();
+extern "C" void cGameFrontEnd_HandleMessage();
+extern "C" void cSystem_getSOBJClassId();
+extern "C" void cSystem_ScriptHandleMessage();
+extern void * const D_004DE180[];
+void cGameFrontEnd_DestroyGui(void* self);
+#if 0 /* merge_units */
+void std_list_MessageBoxEntry_dtor(void* m, int flags);
+#endif /* merge_units */
+ListC520* std_list_MessageBoxEntry_dtor(ListC520* self, short deleteFlag); /* merge_units */
+#define std_list_MessageBoxEntry_dtor(a0, a1) ((void)std_list_MessageBoxEntry_dtor((ListC520 *)(a0), (short)(a1))) /* merge_units */
+
+
+void cSystem_dtor(void* self, int flags);
+#if 0 /* merge_units */
+void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+
+}
+struct ObjC480 { void* vtable; char pad[0x24]; unsigned char active; char pad2[0x2FC - 0x29]; char member[4]; };
+extern "C" ObjC480* cGameFrontEnd_dtor(ObjC480* self, short deleteFlag)
+{
+    if (self) {
+        void* m;
+        self->vtable = ((char*)D_004DE180);
+        if (self->active)
+            cGameFrontEnd_DestroyGui(self);
+        m = self->member;
+        if (m)
+            std_list_MessageBoxEntry_dtor(m, 0);
+        cSystem_dtor(self, 0);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004DE180[32] = { (void*)0x0, (void*)0x0, (void*)cGameFrontEnd_dtor, (void*)cGameFrontEnd_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0, (void*)0x0, (void*)0x0, (void*)cNextFrameMsg_dtor, (void*)cNextFrameMsg_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)cPauseMusicMsg_dtor, (void*)cPauseMusicMsg_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002CC480(void) {}
+#undef std_list_MessageBoxEntry_dtor /* merge_units */
+#undef operator_delete /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC480 */
+
+/* merge_units: begin func_002CC520 */
+#pragma push /* merge_units */
+extern void std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(void** res, ListC520* l, void** first, void** last);
+#if 0 /* merge_units */
+extern void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+
+ListC520* std_list_MessageBoxEntry_dtor(ListC520* self, short deleteFlag)
+{
+    if (self) {
+        if (self) {
+            if (self) {
+                void* res;
+                void* first;
+                void* last;
+                last = self->hdr;
+                first = self->first;
+                std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(&res, self, &first, &last);
+            }
+        }
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002CC520(void) {}
+#undef operator_delete /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC520 */
+
+/* merge_units: begin func_002CC5A0 */
+#pragma push /* merge_units */
+typedef struct {
+    void* vtable;
+    char p004[0x1C];
+    long long t20;
+    unsigned char b28, b29, b2A, b2B, b2C, b2D, b2E, b2F;
+    unsigned char b30, b31, b32, b33, b34, b35, b36, b37;
+    unsigned char b38;
+    char names[8][32];
+    char p139[3];
+    int count13C;
+    unsigned char b140;
+    char p141[0x3F];
+    int i180;
+    unsigned char b184, b185;
+    char p186[2];
+    unsigned char b188;
+    char p189[0x3F];
+    unsigned char b1C8;
+    char p1C9[0x7F];
+    int i248, i24C;
+    unsigned char b250;
+    char p251[3];
+    int i254, i258, i25C, i260;
+    unsigned char b264, b265;
+    char p266[2];
+    int i268;
+    char name26C[0x40];
+    char name2AC[0x40];
+    unsigned char b2EC;
+    char p2ED[3];
+    int i2F0, i2F4, i2F8;
+    char list2FC[0xC];
+    int i308, i30C;
+    unsigned char b310;
+} ObjC5A0;
+extern char D_0051EE98[];
+#if 0 /* merge_units */
+extern char D_004DE180[];
+#endif /* merge_units */
+#define D_004DE180 ((char*)&D_004DE180) /* merge_units */
+
+
+extern void cSystem_ctor(void* self, void* id);
+extern void std_list_deleter_MessageBoxEntry_ctor(void* list);
+extern void cDME_CreateLobby(void);
+extern void cDME_ActivateLobby(int a);
+ObjC5A0* cGameFrontEnd_ctor(ObjC5A0* o)
+{
+    cSystem_ctor(o, D_0051EE98);
+    o->vtable = D_004DE180;
+    o->i180 = 4;
+    o->b184 = 0;
+    o->b185 = 0;
+    o->b140 = 0;
+    o->b188 = 0;
+    o->b1C8 = 0;
+    o->i248 = -1;
+    o->i24C = -1;
+    o->b250 = 0;
+    std_list_deleter_MessageBoxEntry_ctor(o->list2FC);
+    o->t20 = 0;
+    o->b28 = 0;
+    o->b29 = 0;
+    o->b2B = 0;
+    o->b2C = 0;
+    o->b310 = 0;
+    o->b2D = 0;
+    o->b2F = 0;
+    o->b30 = 0;
+    o->b32 = 0;
+    o->b33 = 0;
+    o->b34 = 0;
+    o->b31 = 0;
+    o->b36 = 0;
+    o->b35 = 0;
+    o->i260 = 0;
+    o->i25C = 0;
+    o->i30C = -1;
+    o->i308 = 0;
+    o->b264 = 0;
+    o->b265 = 0;
+    o->i268 = 0;
+    o->b2EC = 0;
+    o->i2F0 = 0;
+    o->i2F4 = 0;
+    o->i2F8 = 0;
+    o->b2E = 0;
+    o->i258 = 0;
+    o->b37 = 0;
+    o->names[0][0] = 0;
+    o->names[1][0] = 0;
+    o->names[2][0] = 0;
+    o->names[3][0] = 0;
+    o->names[4][0] = 0;
+    o->names[5][0] = 0;
+    o->names[6][0] = 0;
+    o->names[7][0] = 0;
+    o->count13C = 0;
+    cDME_CreateLobby();
+    cDME_ActivateLobby(0);
+    o->name2AC[0] = 0;
+    o->name26C[0] = 0;
+    o->i254 = 4;
+    return o;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002CC5A0(void) {}
+#undef D_004DE180 /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC5A0 */
+
+/* merge_units: begin func_002CC6D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(cLList_MessageBoxEntry_dtor, std_list_imp_MessageBoxEntry_dtor)
+static inline void merge_flush_func_002CC6D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002CC6D0 */

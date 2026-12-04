@@ -1,5 +1,5 @@
 /*
- * main/gobj: 8 files, 003D1400-003D1700
+ * Libs/SFOLib/Source/USBKeybd: 11 files, 003D1400-003D1770
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -20,6 +20,7 @@ void cAllocator_node_deallocate_nodeP_uint_6(void* self, void* p)
         cTimerDisable_dtor(g, -1);
     }
 }
+static inline void merge_flush_func_003D1400(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D1400 */
 
@@ -43,6 +44,7 @@ int alloc_ptr_node_cAllocator_node_allocator_void_2(Word* self) {
 int alloc_ptr_node_cAllocator_node_get_void_2(Word* self) {
     return self[1].value;
 }
+static inline void merge_flush_func_003D1460(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D1460 */
 
@@ -73,6 +75,7 @@ extern "C" SF6_3D1490* cText_ctor(SF6_3D1490* self, const SF6_3D1490* src)
     self->f = src->f;
     return self;
 }
+static inline void merge_flush_func_003D1490(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D1490 */
 
@@ -83,6 +86,7 @@ List* std_list_deleter_cText_ctor(List* l) {
     l->first = l->last = &l->first;
     return l;
 }
+static inline void merge_flush_func_003D1560(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D1560 */
 
@@ -97,6 +101,7 @@ unsigned char cUSBKeybd_KeyToAscii(unsigned char c, int flags)
     if (v >= 0x3A && v < 0x42) return v + 0x46;
     return ((flags & 2) || (flags & 0x20)) ? D_00493840[v - 4] : D_00493800[v - 4];
 }
+static inline void merge_flush_func_003D1580(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D1580 */
 
@@ -118,6 +123,7 @@ unsigned char cUSBKeybd_GetAsciiKey(T1610* p)
     }
     return r;
 }
+static inline void merge_flush_func_003D1610(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D1610 */
 
@@ -126,7 +132,11 @@ unsigned char cUSBKeybd_GetAsciiKey(T1610* p)
 typedef struct { unsigned char m0; unsigned char m1; char pad[0x8E]; char data[8]; int m98; } T1660;
 extern int sceUsbKbRead(unsigned int no, void* data);
 extern int sceUsbKbSync(int mode, int* result);
+#if 0 /* merge_units */
 extern void cUSBKeybd_Init(T1660* kb);
+#endif /* merge_units */
+void cUSBKeybd_Init(); /* merge_units */
+
 int cUSBKeybd_Read(T1660* kb, int flag)
 {
     int v;
@@ -144,6 +154,7 @@ int cUSBKeybd_Read(T1660* kb, int flag)
     v = kb->m1 ? kb->m98 : 0;
     return v != 0;
 }
+static inline void merge_flush_func_003D1660(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D1660 */
 
@@ -166,5 +177,98 @@ int cUSBKeybd_SetKeyMode(Unk3D1700* self) {
     self->unk02 = 1;
     return ret;
 }
+static inline void merge_flush_func_003D1700(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D1700 */
+
+/* merge_units: begin func_003D1770 */
+#pragma push /* merge_units */
+typedef struct { unsigned char m0; unsigned char m1; unsigned char m2; char pad3; char f4[4]; char info[8]; unsigned char m10; } T1770;
+extern int sceUsbKbInit(void* p);
+extern int sceUsbKbGetInfo(void* info);
+extern int sceUsbKbSetLEDStatus(int no, int s);
+extern int sceUsbKbSetLEDMode(int no, int m);
+extern int sceUsbKbSetRepeat(int i, int a, int b);
+extern int sceUsbKbClearRbuf(int i);
+#if 0 /* merge_units */
+extern int sceUsbKbSetCodeType(int i, unsigned int v);
+#endif /* merge_units */
+#define sceUsbKbSetCodeType(a0, a1) (sceUsbKbSetCodeType((a0), (int)(a1))) /* merge_units */
+
+extern int sceUsbKbSetArrangement(int a, int b);
+extern int sceUsbKbSetReadMode(int a, int b);
+void cUSBKeybd_Init(T1770* kb)
+{
+    int r;
+    int i = kb->m0 ? 49999 : 0;
+    if (!kb->m0) {
+        r = sceUsbKbInit(kb->f4);
+        if (r == 0)
+            kb->m0 = 1;
+        else
+            kb->m0 = 0;
+    }
+    do {
+        r = sceUsbKbGetInfo(kb->info);
+        sceUsbKbSync(0, &r);
+    } while (!kb->m10 && ++i < 50000);
+    if (kb->m10 && i < 50000) {
+        r = sceUsbKbSetLEDStatus(0, 1);
+        sceUsbKbSync(0, &r);
+        r = sceUsbKbSetLEDMode(0, 1);
+        sceUsbKbSync(0, &r);
+        sceUsbKbSetRepeat(0, 30, 2);
+        sceUsbKbClearRbuf(0);
+        if (kb->m2 == 1)
+            sceUsbKbSetCodeType(0, 0);
+        else
+            sceUsbKbSetCodeType(0, 1);
+        sceUsbKbSetArrangement(0, 0);
+        sceUsbKbSetReadMode(0, 0);
+        kb->m1 = 1;
+    } else {
+        kb->m1 = 0;
+    }
+}
+#undef sceUsbKbSetCodeType /* merge_units */
+static inline void merge_flush_func_003D1770(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D1770 */
+
+/* merge_units: begin func_003D18D0 */
+#pragma push /* merge_units */
+L4Bytes3* cUSBKeybd_ctor(L4Bytes3* self) {
+    self->unk00 = 0;
+    self->unk01 = 0;
+    self->unk02 = 0;
+    return self;
+}
+static inline void merge_flush_func_003D18D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D18D0 */
+
+/* merge_units: begin func_003D18F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" void operator_delete(void* allocation);
+extern "C" void cCellAnimTexture_Reset();
+extern "C" void cCellAnimTexture_Update();
+extern void * const D_004E0060[];
+extern const unsigned int D_004E0080[];
+struct VC_003D18F0 { char pad[0x10]; void* vtable; };
+extern "C" VC_003D18F0* cCellAnimTexture_dtor(VC_003D18F0* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004E0060);
+        if (self)
+            self->vtable = ((char*)D_004E0080);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004E0060[8] = { (void*)0x0, (void*)0x0, (void*)cCellAnimTexture_Update, (void*)cCellAnimTexture_Reset, (void*)cCellAnimTexture_dtor, (void*)0x0, (void*)0x0, (void*)0x0 };
+const unsigned int D_004E0080[4] = { 0x0, 0x0, 0x0, 0x0 };
+static inline void merge_flush_func_003D18F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D18F0 */

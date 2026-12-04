@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiAgentLoad: 1 file, 00292760
+ * SFOGame/Source/GuiAgentLoad: 3 files, 00292760-002927E0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -13,8 +13,18 @@
 
 /* Three-level destructor: restore vtables, run base destructor, optionally delete. */
 extern "C" {
+#if 0 /* merge_units */
 extern "C" void GuiAgentSave_GetClassName();
+#endif /* merge_units */
+char* GuiAgentSave_GetClassName(void); /* merge_units */
+#define GuiAgentSave_GetClassName() ((void)GuiAgentSave_GetClassName()) /* merge_units */
+
+#if 0 /* merge_units */
 extern "C" void GuiAgentSave_IsClass();
+#endif /* merge_units */
+int GuiAgentSave_IsClass(void); /* merge_units */
+#define GuiAgentSave_IsClass() ((void)GuiAgentSave_IsClass()) /* merge_units */
+
 extern "C" void GuiAgentSave_onInput();
 extern "C" void GuiAgentSave_SaveDone();
 extern "C" void GuiAgentSave_onMessage();
@@ -56,6 +66,39 @@ extern "C" Vtable3Object* GuiAgentSave_dtor(Vtable3Object* self, short deleteFla
     return self;
 }
 void * const D_004DD3A0[24] = { (void*)0x0, (void*)0x0, (void*)GuiAgentSave_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiAgentSave_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiAgentSave_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiAgentDirectoryWidget_onAdvanceTime, (void*)GuiAgentSave_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiAgentSave_GetClassName, (void*)GuiAgentSave_IsClass, (void*)GuiAgentSave_SaveDone };
+#undef GuiAgentSave_GetClassName /* merge_units */
+#undef GuiAgentSave_IsClass /* merge_units */
 static inline void merge_flush_GuiSaveAgentWidget_292760(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiSaveAgentWidget_292760 */
+
+/* merge_units: begin func_002927E0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+char D_004A9E30[] = "GuiAgentSave";   /* "GuiAgentSave" */
+
+/* Class name getter: "GuiAgentSave". */
+char* GuiAgentSave_GetClassName(void) {
+    return D_004A9E30;
+}
+static inline void merge_flush_func_002927E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002927E0 */
+
+/* merge_units: begin func_002927F0 */
+#pragma push /* merge_units */
+extern int strcmp(void* obj);
+/* True when strcmp returns 0 for the global object "GuiAgentSave". */
+int GuiAgentSave_IsClass(void)
+{
+    return strcmp("GuiAgentSave") == 0;
+}
+static inline void merge_flush_func_002927F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002927F0 */

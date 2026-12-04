@@ -4,7 +4,7 @@
 config/section_layouts.json maps each code unit to {data subsegment: [anchors]}.
 Each anchor names one compiler-emitted data section. Every nonempty data
 section must be selected exactly once. Placement requires a known retail
-symbol or consistent code relocations, never a search for matching data.
+symbol or consistent code/data relocations, never a search for matching data.
 """
 import json
 from pathlib import Path
@@ -67,7 +67,7 @@ def data_sections(blob):
 
 
 def select_sections(blob, pieces):
-    """Resolve named anchors to section indices and enforce complete ownership."""
+    """Resolve symbol/index selectors and enforce complete section ownership."""
     import data_obj
     secs, data = data_sections(blob)
     eligible = {s[0] for s in data}
@@ -76,7 +76,12 @@ def select_sections(blob, pieces):
     for piece in pieces:
         members = []
         for anchor in piece["anchors"]:
-            found = {s[-1] for s in symbols if s[1] == anchor and s[-1] in eligible}
+            selector = re.fullmatch(r"section:(\d+):(\.[\w.]+)", anchor)
+            if selector:
+                index = int(selector[1])
+                found = {s[0] for s in data if s[0] == index and s[2] == selector[2]}
+            else:
+                found = {s[-1] for s in symbols if s[1] == anchor and s[-1] in eligible}
             if len(found) != 1:
                 raise ValueError(f"data anchor {anchor!r} must identify exactly one data section")
             index = found.pop()
@@ -121,9 +126,7 @@ def infer_pieces(blob, pieces, address, references=None):
             raise ValueError(f"data section {sec[0]} does not fit one owned retail range")
         anchors = [name for name, _, _ in known] or [
             s[1] for s in symbols if s[-1] == sec[0] and s[4] != 3 and s[1]]
-        if not anchors:
-            raise ValueError(f"data section {sec[0]} has no named selector")
-        owners[0]["anchors"].append(sorted(anchors)[0])
+        owners[0]["anchors"].append(sorted(anchors)[0] if anchors else f"section:{sec[0]}:{sec[2]}")
         expected[sec[0]] = start
     if any(not p["anchors"] for p in out):
         raise ValueError("an owned retail range has no compiler-emitted data")
@@ -173,6 +176,10 @@ def prepare(ld, raw, base, link, pieces, text=None, *, objcopy=None, target=None
     blob = Path(raw).read_bytes()
     secs = data_obj.sections(blob)
     selected = select_sections(blob, pieces)
+    symbols = data_obj.symbols(blob, secs)
+    anonymous = {i for _, members, _, _ in selected for i in members
+                 if not any(name and typ != 3 and shndx == i
+                            for _, name, _, _, typ, shndx in symbols)}
     names = {i: f".merge_data.{i}" for _, members, _, _ in selected for i in members}
     lines = ["SECTIONS {", " .text 0 : { *(.text*) }"]
     for piece, members, _, pad in selected:
@@ -204,6 +211,7 @@ def prepare(ld, raw, base, link, pieces, text=None, *, objcopy=None, target=None
             if rename:
                 subprocess.check_call([objcopy, *rename, str(result)])
         out = bytearray(result.read_bytes())
+    anonymous_ranges = {}
     for piece, members, offsets, _ in selected:
         kind = section_name(piece)
         data_obj.function_relative(out, kind)
@@ -214,9 +222,16 @@ def prepare(ld, raw, base, link, pieces, text=None, *, objcopy=None, target=None
             raise ValueError(f"linked section size differs for {piece['name']}")
         struct.pack_into("<I", out, sec[1] + 0x0C, 0)
         starts = [offsets[i] - piece["start"] for i in members]
+        anonymous_ranges[kind] = [(start, end) for i, start, end in
+                                  zip(members, starts, starts[1:] + [sec[5]]) if i in anonymous]
         for start, end in zip(starts, starts[1:] + [sec[5]]):
             data_obj.grow_last_symbol(out, secs, sec[0], end, start)
     write_changed(base, out)
+    if target is not None:
+        for kind, ranges in anonymous_ranges.items():
+            labels = {name: offset for name, offset in data_obj.target_labels(target, kind).items()
+                      if any(start <= offset < end for start, end in ranges)}
+            data_obj.name_block(objcopy, base, kind, labels)
     names = {i: tail_obj.tail_name(piece["start"]) for piece, members, _, _ in selected for i in members}
     if text is not None:
         names.update({s[0]: tail_obj.tail_name(text) for s in data_obj.sections(blob) if s[2] == ".text"})

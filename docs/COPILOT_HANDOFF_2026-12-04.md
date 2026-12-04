@@ -1,6 +1,46 @@
 # GitHub Copilot handoff · December 4, 2026
 
-## Goal status: current safe-merge pass exhausted
+## Current continuation: new merge strategies
+
+The user requested further merging after the previous automatic fixed point.
+The first new-strategy pass retains **12 reductions: 4,597 -> 4,585 units**,
+starting from published commit `27319c01`. These are actual retained merges,
+not just successful test fixtures. Compiler execution remains isolated in WSL.
+
+Three additional strategies are implemented:
+
+| Strategy | Evidence and limits |
+| --- | --- |
+| Relocation-graph placement | Propagate `R_MIPS_32` pointers, including addends, from already anchored data sections. Reject conflicting evidence and never infer an address from an unseeded cycle. |
+| Anonymous section selectors | Use an explicit ELF index plus section name when no named data symbol exists. Keep exact ownership/order/alignment/size checks; add target labels only to anonymous comparison intervals, not link objects. |
+| Bounded lookahead | `--lookahead 2` tries a group plus two following units after a failed pair. Keep only the complete matching candidate; never cross module/run or compiler-family boundaries. The default remains pairwise. |
+
+The gains are in `libgraph` (1), `libkernl` (2), `libcdvd` (1), `libc` (1),
+`libdbc` (1), `medius` (4) and `libinsck` (2). The complete scan with
+`--lookahead 2` found eleven accepted groups. It did not find a matching
+wider candidate after a failed pair; do not credit the actual reductions to
+lookahead. Proved section placement and anonymous-section support enabled them.
+
+The final-path rebuild reproduces retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+All **14,348 functions and 3,660,472 code bytes** remain matched. Data stays
+**339,640 / 339,664 bytes**, including the same 24-byte padding gap. The
+canonical/native audit covers **5,080 exact inputs**, with `configure.py`
+checked separately. Windows rules are regenerated without compiler trials.
+The layout inventory still confirms 68 complete original-path modules and
+requires no moves.
+
+The 97 focused regression checks pass. Invalid EE-GCC literal pools now
+reject their individual candidates with an explicit diagnostic instead of
+exiting the complete scan; no byte check was relaxed. Evidence is under
+`build/agents/copilot_source_merge_20261204_goal/newways1/`, including
+`scan2.log`, `accepted-plan.json`, `native-final/receipt.json` and the
+source-layout inventory.
+
+After publication, repeat from the new baseline with `--lookahead 3` to
+exercise four-unit candidates and boundaries exposed by these merges.
+
+## Previous goal: original safe-merge pass exhausted
 
 The user has requested continued merging and GitHub synchronization until
 no more safe merges can be found. The **4,890-unit verified snapshot** below

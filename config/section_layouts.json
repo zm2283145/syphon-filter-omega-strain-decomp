@@ -2403,5 +2403,93 @@
     "merge_data/d_004E1AE0": [
       "D_004E1AE0"
     ]
+  },
+  "lib/libgraph/libgraph_7": {
+    "merge_data/d_00485EB0": [
+      "D_00485EB0"
+    ],
+    "merge_data/d_00498100": [
+      "section:7:.rodata"
+    ]
+  },
+  "lib/libkernl/libkernl_11": {
+    "merge_data/d_004861A0": [
+      "dat_004861A0"
+    ],
+    "merge_data/d_004989A0": [
+      "section:7:.rodata"
+    ]
+  },
+  "lib/libkernl/libkernl_23": {
+    "merge_data/d_00486248": [
+      "D_00486248"
+    ],
+    "merge_data/d_00498B00": [
+      "section:7:.rodata"
+    ]
+  },
+  "lib/libcdvd/libcdvd_7": {
+    "merge_data/d_00489428": [
+      "D_00489428"
+    ],
+    "merge_data/d_00498E30": [
+      "section:7:.rodata"
+    ]
+  },
+  "lib/libc/libc_3": {
+    "merge_data/d_00489440": [
+      "D_00489440"
+    ],
+    "merge_data/d_00499E20": [
+      "section:9:.rodata"
+    ]
+  },
+  "lib/libdbc/libdbc": {
+    "merge_data/d_0048B250": [
+      "D_0048B250"
+    ],
+    "merge_data/d_004A8518": [
+      "section:7:.rodata"
+    ]
+  },
+  "lib/medius/medius_16": {
+    "merge_data/d_0048C440": [
+      "D_0048C440"
+    ],
+    "merge_data/d_004AD880": [
+      "section:8:.rodata"
+    ]
+  },
+  "lib/medius/medius_84": {
+    "merge_data/d_00497DA8": [
+      "D_00497DA8"
+    ],
+    "merge_data/d_004C2C98": [
+      "section:8:.rodata"
+    ]
+  },
+  "lib/medius/medius_114": {
+    "merge_data/d_00497DC8": [
+      "D_00497DC8"
+    ],
+    "merge_data/d_004C32E0": [
+      "section:8:.rodata"
+    ]
+  },
+  "lib/medius/medius_119": {
+    "merge_data/d_00497E48": [
+      "D_00497E48"
+    ],
+    "merge_data/d_004C3340": [
+      "section:8:.rodata"
+    ]
+  },
+  "lib/libinsck/libinsck_2": {
+    "merge_data/d_00492CE0": [
+      "D_00492CE0"
+    ],
+    "merge_data/d_004BB490": [
+      "section:7:.rodata"
+    ]
   }
 }

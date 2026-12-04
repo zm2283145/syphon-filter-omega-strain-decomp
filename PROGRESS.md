@@ -2,6 +2,31 @@
 
 ## Latest verified snapshot (2026-12-04)
 
+New proved data-placement strategies retain **12 more translation-unit
+reductions: 4,597 -> 4,585 units**, or 353 fewer than the original 4,938.
+The accepted groups are in `libgraph`, `libkernl`, `libcdvd`, `libc`,
+`libdbc`, `medius` and `libinsck`. These remain partial library consolidations;
+the confirmed original-path complete module count stays at **68**.
+
+Anchored data relocations can now prove additional section addresses, and
+anonymous sections can use explicit ELF index/name selectors. Comparison-only
+labels preserve the data report without changing link symbols or bytes.
+Bounded lookahead is available for failed pairs; this pass's actual gains
+come from the improved section placement, not a successful wider candidate.
+
+The complete final-path executable still reproduces retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+All **14,348 functions and 3,660,472 code bytes** remain matched. Data stays
+**339,640 / 339,664 bytes**, including the same 24-byte padding gap. The
+canonical/native audit covers 5,080 exact inputs; all 97 focused checks pass.
+Compiler trials remain isolated in WSL, with invalid literal pools reported
+as rejected candidates rather than aborting the whole scan.
+
+See the [December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md) and
+`build/agents/copilot_source_merge_20261204_goal/newways1/` receipts.
+
+## Previous verified snapshot (2026-12-04, original goal)
+
 The continuing goal retains **293 additional translation-unit reductions:
 4,890 -> 4,597 units**. The first 290 were published as `13075d8d`; a
 follow-up pass merged two more Checkpoint/gameFrontEnd boundaries, and

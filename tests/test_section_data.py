@@ -79,11 +79,7 @@ class SectionObjectTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.raw = self.root / "raw.o"
-        source = self.root / "raw.s"
-        source.write_text(self.SRC)
-        subprocess.check_call([tool("as"), "-EL", "-march=r5900", "-mabi=eabi", "-G0",
-                               "-no-pad-sections", "-o", str(self.raw), str(source)])
+        self.raw = self.assemble(self.SRC, "raw")
         blob = self.raw.read_bytes()
         # CodeWarrior emits distinct ELF sections with the very same name.
         names = {s[0]: ".data" for s in data_obj.sections(blob) if s[2] in (".data.a", ".data.b")}
@@ -92,6 +88,13 @@ class SectionObjectTests(unittest.TestCase):
             dict(name="merge_data/a", start=0x100040, size=4, kind=".data", anchors=["D_00100040"]),
             dict(name="merge_data/b", start=0x100080, size=8, kind=".data", anchors=["D_00100080"]),
         ]
+
+    def assemble(self, text, name):
+        source, obj = self.root / (name + ".s"), self.root / (name + ".o")
+        source.write_text(text)
+        subprocess.check_call([tool("as"), "-EL", "-march=r5900", "-mabi=eabi", "-G0",
+                               "-no-pad-sections", "-o", str(obj), str(source)])
+        return obj
 
     def linked_image(self, link):
         filler, filler_obj = self.root / "filler.s", self.root / "filler.o"
@@ -237,6 +240,109 @@ class SectionObjectTests(unittest.TestCase):
         subprocess.check_call([tool("as"), "-EL", "-o", str(obj), str(source)])
         with self.assertRaisesRegex(ValueError, "uninitialised data"):
             section_data.select_sections(obj.read_bytes(), [])
+
+    GRAPH = """
+        .set noreorder
+        .text
+        .globl unmapped
+        .type unmapped, @function
+    unmapped:
+        lui $a0, %hi(.Ltable)
+        addiu $a0, $a0, %lo(.Ltable)
+        jr $ra
+        nop
+        .size unmapped, . - unmapped
+        .section .data.root, "aw"
+        .globl root
+    root:
+    .Ltable:
+        .word .Lmiddle + 4
+        .section .data.middle, "aw"
+    .Lmiddle:
+        .word 0, .Lleaf + 4
+        .section .rodata, "a"
+    .Lleaf:
+        .word 0, 0x11223344
+    """
+
+    def graph_object(self, source=None):
+        obj = self.assemble(source or self.GRAPH, "graph")
+        blob = obj.read_bytes()
+        obj.write_bytes(section_data.rename_sections(
+            blob, {s[0]: ".data" for s in data_obj.sections(blob) if s[2].startswith(".data.")}))
+        rom = bytearray(0xC8)
+        struct.pack_into("<4I", rom, 0, 0x3C040010, 0x24840040, 0x03E00008, 0)
+        struct.pack_into("<I", rom, 0x40, 0x100084)
+        struct.pack_into("<2I", rom, 0x80, 0, 0x1000C4)
+        struct.pack_into("<2I", rom, 0xC0, 0, 0x11223344)
+        pieces = [dict(name=f"merge_data/{offset:x}", start=0x100000 + offset, size=size,
+                       kind=kind) for offset, size, kind in
+                  ((0x40, 4, ".data"), (0x80, 8, ".data"), (0xC0, 8, ".rodata"))]
+        return obj, rom, pieces
+
+    def test_data_relocation_chains_place_anonymous_sections_and_link_exactly(self):
+        from elftools.elf.elffile import ELFFile
+        obj, rom, pieces = self.graph_object()
+        for names in ({"unmapped": 0x100000}, {"root": 0x100040}):
+            with self.subTest(names=names), obj.open("rb") as fh:
+                refs = check_match.data_addresses(ELFFile(fh), rom, names)
+                layout = section_data.infer_pieces(obj.read_bytes(), pieces, lambda _: None, refs)
+                self.assertEqual(sum(p["anchors"][0].startswith("section:") for p in layout), 2)
+        base, link, target = (self.root / name for name in ("graph-base.o", "graph-link.o", "target.o"))
+        section_data.prepare(tool("ld"), obj, target, link, layout)
+        subprocess.check_call([tool("objcopy"), "--add-symbol",
+                               "D_00100080=.data.00100080:0,local,object", "--add-symbol",
+                               "D_001000C0=.rodata.001000C0:0,local,object", str(target)])
+        section_data.prepare(tool("ld"), obj, base, link, layout,
+                             objcopy=tool("objcopy"), target=target)
+        compared = base.read_bytes()
+        objects = {name: size for _, name, _, size, typ, _ in
+                   data_obj.symbols(compared, data_obj.sections(compared)) if typ == 1}
+        self.assertEqual(objects, {"D_00100080": 8, "D_001000C0": 8})
+        linked = link.read_bytes()
+        self.assertFalse(any(name.startswith("D_") for _, name, *_ in
+                             data_obj.symbols(linked, data_obj.sections(linked))))
+        script, elf, binary = (self.root / name for name in ("graph.ld", "graph.elf", "graph.bin"))
+        script.write_text("SECTIONS { .text 0x100000 : { *(.text*) } "
+                          ".a 0x100040 : { *(.tail.00100040) } "
+                          ".b 0x100080 : { *(.tail.00100080) } "
+                          ".c 0x1000C0 : { *(.tail.001000C0) } /DISCARD/ : { *(*) } }")
+        subprocess.check_call([tool("ld"), "-EL", "-T", str(script), "-o", str(elf), str(link)])
+        subprocess.check_call([tool("objcopy"), "-O", "binary", str(elf), str(binary)])
+        self.assertEqual(binary.read_bytes(), rom)
+        wrong = [dict(p) for p in layout]
+        wrong[1] = dict(wrong[1], anchors=[wrong[1]["anchors"][0].replace(":.data", ":.rodata")])
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            section_data.select_sections(obj.read_bytes(), wrong)
+
+    def test_conflicting_code_and_data_relocation_anchors_are_rejected(self):
+        from elftools.elf.elffile import ELFFile
+        source = self.GRAPH.replace("jr $ra", "lui $a1, %hi(.Lleaf)\n"
+                                   "addiu $a1, $a1, %lo(.Lleaf)\n        jr $ra")
+        obj, rom, pieces = self.graph_object(source)
+        struct.pack_into("<6I", rom, 0, 0x3C040010, 0x24840040, 0x3C050010,
+                         0x24A500D0, 0x03E00008, 0)
+        with obj.open("rb") as fh:
+            refs = check_match.data_addresses(ELFFile(fh), rom, {"unmapped": 0x100000})
+        self.assertTrue(any(len(values) == 2 for values in refs.values()))
+        with self.assertRaisesRegex(ValueError, "unique retail anchor"):
+            section_data.infer_pieces(obj.read_bytes(), pieces, lambda _: None, refs)
+
+    def test_unanchored_relocation_cycles_do_not_invent_addresses(self):
+        from elftools.elf.elffile import ELFFile
+        obj, rom, pieces = self.graph_object(self.GRAPH.replace(".word 0, 0x11223344",
+                                                               ".word .Ltable, 0x11223344"))
+        with obj.open("rb") as fh:
+            refs = check_match.data_addresses(ELFFile(fh), rom, {})
+        self.assertEqual(refs, {})
+        with self.assertRaisesRegex(ValueError, "unique retail anchor"):
+            section_data.infer_pieces(obj.read_bytes(), pieces, lambda _: None, refs)
+
+    def test_data_relocation_evidence_cannot_read_outside_the_retail_image(self):
+        from elftools.elf.elffile import ELFFile
+        obj, rom, _ = self.graph_object()
+        with obj.open("rb") as fh, self.assertRaisesRegex(ValueError, "outside the image"):
+            check_match.data_addresses(ELFFile(fh), rom[:0x84], {"unmapped": 0x100000})
 
 
 if __name__ == "__main__":

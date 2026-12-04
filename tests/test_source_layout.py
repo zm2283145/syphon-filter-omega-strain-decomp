@@ -2,7 +2,9 @@
 places new functions, merge_units groups and names units per original file."""
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -119,6 +121,66 @@ class ModuleTests(unittest.TestCase):
                 [0x120, "c", "SFOGame/Source/AIMsgs", []],
                 [0x130, "c", "SFOGame/Source/AIMsgs/func_00100130", []]]
         self.assertEqual(mu.runs(segs), [("SFOGame/Source/game", [0, 1]), ("SFOGame/Source/AIMsgs", [2, 3])])
+
+
+class LookaheadTests(unittest.TestCase):
+    def plan(self, accepted, kinds, lookahead):
+        segs = [[0x100 + i * 0x10, "c", f"main/test/unit{i}", []] for i in range(len(kinds))]
+        overrides = {s[2]: kind for s, kind in zip(segs, kinds) if kind != "mw"}
+        calls = []
+
+        def check(text, kind, directory, members, pieces):
+            calls.append(tuple(members))
+            return None if tuple(members) == accepted else "link: missing later definition"
+
+        checker = SimpleNamespace(section_aware=True, section_layouts={}, check=check)
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(mu, "files_dir", return_value=Path(tmp)), \
+                patch.object(mu, "read_chunks", return_value=[]), \
+                patch.object(mu, "synthesize", return_value="candidate"):
+            result = mu.plan_run(checker, "main/test", list(range(len(kinds))), segs,
+                                 overrides, {}, lambda _: None, lookahead)
+        return [g[1] for g in result], calls
+
+    def test_failed_pair_can_merge_with_a_later_definition_without_consuming_the_next_unit(self):
+        groups, _ = self.plan((0, 1, 2), ["mw"] * 4, 1)
+        self.assertEqual(groups, [[0], [1], [2], [3]])
+        groups, calls = self.plan((0, 1, 2), ["mw"] * 4, 2)
+        self.assertEqual(groups, [[0, 1, 2], [3]])
+        self.assertEqual(calls, [(0, 1), (0, 1, 2), (0, 1, 2, 3)])
+
+    def test_lookahead_does_not_cross_compiler_families(self):
+        groups, calls = self.plan((0, 1, 2), ["mw", "mw", "gcc"], 3)
+        self.assertEqual(groups, [[0], [1], [2]])
+        self.assertEqual(calls, [(0, 1)])
+
+    def test_lookahead_is_bounded_and_failed_candidates_preserve_all_units(self):
+        groups, calls = self.plan((0, 1, 2, 3), ["mw"] * 4, 2)
+        self.assertEqual(groups, [[0], [1], [2], [3]])
+        self.assertNotIn((0, 1, 2, 3), calls)
+        groups, _ = self.plan((0, 1, 2, 3), ["mw"] * 4, 3)
+        self.assertEqual(groups, [[0, 1, 2, 3]])
+
+
+class CheckerTests(unittest.TestCase):
+    def test_literal_pool_rejection_fails_the_candidate_without_exiting_or_linking(self):
+        checker = mu.Checker.__new__(mu.Checker)
+        checker.segs = [[0x100, "c", "lib/test/unit", []]]
+        checker.dirs = {}
+        checker.gp = 0x500000
+        checker.objcopy = "unused-objcopy"
+        with tempfile.TemporaryDirectory() as tmp:
+            obj = Path(tmp) / "candidate.o"
+            obj.write_bytes(b"candidate")
+            checker.cm = SimpleNamespace(compile_with=lambda *args: (str(obj), None))
+            with patch.object(mu.lit_pool, "resolve",
+                              side_effect=SystemExit("pooled literals differ from the retail pool")), \
+                    patch.object(mu.subprocess, "run") as run, \
+                    patch.dict(mu.os.environ, {"MERGE_UNITS_KEEP": ""}):
+                reason = checker.check("candidate", "gcc", Path(tmp), [0], [])
+            self.assertEqual(reason, "literal pool: pooled literals differ from the retail pool")
+            run.assert_not_called()
+            self.assertEqual(list(Path(tmp).iterdir()), [])
 
 
 class ReadChunksTests(unittest.TestCase):

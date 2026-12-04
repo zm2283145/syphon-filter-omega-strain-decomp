@@ -37,9 +37,15 @@ Run it from the repository root, after `python configure.py`, in the same
 environment as the build (`CW38_DIR` / `CW50_DIR` / `CW304_DIR`, `build/orig/`,
 `asm/`).
 
+On Windows, run speculative scans inside an isolated WSL checkout with the
+Linux ELF `wibo` runner. Invalid candidates can crash the legacy compiler;
+native Windows trials may open desktop exception dialogs. Keep diagnostics
+in logs and reject failed candidates rather than suppressing their failures.
+
 ```sh
 python tools/merge_units.py --dry-run -v SFOGame/Source/human   # show groups and why they split
 python tools/merge_units.py --section-aware --dry-run -v SFOGame/Source/AgentData
+python tools/merge_units.py --section-aware --lookahead 2 --all --dry-run -v
 python tools/merge_units.py --section-aware SFOGame/Source/AgentData
 python tools/merge_units.py SFOGame/Source/human Libs/SFOLib/Source/mem
 python tools/merge_units.py --all-complete    # modules with no asm/hasm/data left in their text range
@@ -70,8 +76,12 @@ recompiles the whole group so far.
 `--section-aware` also tries nonadjacent data blocks without concatenating
 them or moving intervening data. Metrowerks already emits separate ELF data
 sections, often several distinct sections all called `.data`. The checker
-identifies each section by a symbol and proves its retail address from known
-symbols or consistent retail code relocations. It does not search for matching
+identifies each section by a symbol or explicit ELF-index selector and proves
+its retail address from known symbols or consistent retail relocations.
+Anchored data pointers (`R_MIPS_32`, including their addends) can propagate
+placement through tables to otherwise anonymous strings or tables. Cycles
+without a proven starting address do not establish placement; conflicting
+evidence still rejects the candidate. It does not search for matching
 byte strings. Every nonempty data section must belong to exactly one original
 range, with unchanged order, alignment, size, bytes, relocations and padding.
 Ambiguous placement, pooled-away blocks, unsupported data and `.bss`/COMMON
@@ -101,7 +111,8 @@ Section-aware owners also explicitly refuse automatic `--unmerge`: restoring
 their per-block data ownership requires a reviewed manual split.
 
 On trees with `tools/lit_pool.py`, EE-GCC groups are checked with the same
-`.lit4`/`.lit8` pool redirection as the `gcc` build rule.
+`.lit4`/`.lit8` pool redirection as the `gcc` build rule. Invalid pools reject
+the candidate with a `literal pool:` diagnostic instead of exiting the scan.
 
 It is idempotent. A merged unit (a `c` unit not named `func_XXXXXXXX`) takes
 part in grouping like any other unit, with its blocks as chunks. Text before
@@ -206,6 +217,14 @@ the group's data. The tool emulates the build exactly for this check:
 - the link script's `.text* .data* .rodata* .sdata*`, with everything else
   discarded;
 - undefined symbols resolved from splat's symbol addresses.
+
+`--lookahead 2` additionally tests the current group together with the next
+two units when a pair fails. A later definition or the complete set of data
+owners can make the larger candidate valid even though the pair was not.
+Only the entire byte-identical candidate is retained; no invalid intermediate
+merge is applied. Lookahead never crosses module/run or compiler-family
+boundaries. The default is `1`, preserving ordinary pairwise greedy behavior;
+larger values cost additional compiler trials.
 
 If any part of that fails, the group is closed and a new one starts. The
 reason is printed with `-v`. The splits seen on the tree at the time of

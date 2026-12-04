@@ -1248,7 +1248,11 @@ class Checker:
                 # the gcc rule also points .lit4/.lit8 loads at the retail literal pool (tools/lit_pool.py)
                 extra = []
                 if kind not in MW_KINDS and lit_pool is not None:
-                    for n in lit_pool.resolve(obj, str(ROM_PATH), self.gp, start):
+                    try:
+                        pooled = lit_pool.resolve(obj, str(ROM_PATH), self.gp, start)
+                    except SystemExit as exc:
+                        return "literal pool: " + str(exc)
+                    for n in pooled:
                         extra += ["--remove-section", n]
                 subprocess.run([self.objcopy, "--set-section-alignment", f".text={align}", *extra, obj],
                                check=True)
@@ -1357,8 +1361,8 @@ class Checker:
 
 
 # --------------------------------------------------------------------------- planning
-def plan_run(chk, mod, idx, segs, overrides, dpieces, log):
-    """Greedy grouping of one run. Returns [(kind, [segment index], text or None)]."""
+def plan_run(chk, mod, idx, segs, overrides, dpieces, log, lookahead=1):
+    """Group one run, optionally testing wider candidates after a failed pair."""
     unit_dir = files_dir(mod)
     unit_dir.mkdir(parents=True, exist_ok=True)
     units = []
@@ -1379,34 +1383,50 @@ def plan_run(chk, mod, idx, segs, overrides, dpieces, log):
     def family(k):
         return "mw" if k in MW_KINDS else "gcc"
 
-    cur = None  # [kind, members, chunks, text, cast]
-    for i, name, kind, chunks in units:
-        if cur is not None and family(kind) == family(cur[0]):
-            members = cur[1] + [i]
-            ps = pieces_of(members)
-            if not adjacent(ps) and not chk.section_aware and not any(
-                    segs[j][2] in chk.section_layouts for j in members):
-                log(f"  {name}: data subsegments not adjacent to the group's -> new group")
-            else:
-                why = None
-                cs = cur[2] + chunks
-                for k in dict.fromkeys([cur[0], kind]):
-                    for cast in ([True] if cur[4] else [False, True]):
-                        text = synthesize(cs, unit_dir, family(k) == "mw", mod, cast)
-                        if cast and not cur[4] and (not why.startswith("compile") or f"#if 0 {TAG}" not in text):
-                            continue  # the cast variant only helps against conflicting prototypes
-                        why = chk.check(text, k, unit_dir, members, ps)
-                        if why is None:
-                            break
-                    if why is None:
-                        cur = [k, members, cs, text, cast]
-                        break
-                if why is None:
+    def attempt(cur, following):
+        members = cur[1] + [u[0] for u in following]
+        ps = pieces_of(members)
+        if not adjacent(ps) and not chk.section_aware and not any(
+                segs[j][2] in chk.section_layouts for j in members):
+            return None, "data subsegments not adjacent to the group's"
+        cs = cur[2] + [chunk for u in following for chunk in u[3]]
+        why = None
+        for k in dict.fromkeys([cur[0], *(u[2] for u in following)]):
+            for cast in ([True] if cur[4] else [False, True]):
+                text = synthesize(cs, unit_dir, family(k) == "mw", mod, cast)
+                if cast and not cur[4] and (not why.startswith("compile") or f"#if 0 {TAG}" not in text):
                     continue
-                log(f"  {name}: {why} -> new group")
+                why = chk.check(text, k, unit_dir, members, ps)
+                if why is None:
+                    return [k, members, cs, text, cast], None
+        return None, why
+
+    cur = None  # [kind, members, chunks, text, cast]
+    position = 0
+    while position < len(units):
+        i, name, kind, chunks = units[position]
+        if cur is not None and family(kind) == family(cur[0]):
+            candidate, why = attempt(cur, [units[position]])
+            consumed = 1
+            if candidate is None:
+                for count in range(2, min(lookahead, len(units) - position) + 1):
+                    following = units[position:position + count]
+                    if any(family(u[2]) != family(cur[0]) for u in following):
+                        break
+                    candidate, wider_why = attempt(cur, following)
+                    log(f"  {name}: lookahead {count} units: {wider_why or 'MATCH'}")
+                    if candidate is not None:
+                        consumed = count
+                        break
+            if candidate is not None:
+                cur = candidate
+                position += consumed
+                continue
+            log(f"  {name}: {why} -> new group")
         if cur is not None:
             groups.append(cur)
         cur = [kind, [i], list(chunks), None, False]
+        position += 1
     if cur is not None:
         groups.append(cur)
     return groups
@@ -1460,10 +1480,14 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--section-aware", action="store_true",
                     help="try nonadjacent data blocks with explicit named-section ownership")
+    ap.add_argument("--lookahead", type=int, default=1, metavar="UNITS",
+                    help="try up to UNITS following units after a failed pair (default: 1)")
     ap.add_argument("--unmerge", action="store_true", help="split the named merged units into per-function files")
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
+    if args.lookahead < 1:
+        ap.error("--lookahead must be at least 1")
     os.chdir(ROOT)
     y, i0, i1, segs, indent, end_off = load_layout()
     op = ROOT / "config" / "compiler_overrides.json"
@@ -1490,7 +1514,7 @@ def main():
     def work(r):
         m, idx = r
         lines = []
-        groups = plan_run(chk, m, idx, segs, overrides, dpieces, lines.append)
+        groups = plan_run(chk, m, idx, segs, overrides, dpieces, lines.append, args.lookahead)
         return m, idx, groups, lines
 
     results = []

@@ -1,5 +1,5 @@
 /*
- * lib/libc: 5 files, 00124C58-00124E78
+ * lib/libc: 6 files, 00124C58-00124E98
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -35,6 +35,7 @@ extern int Newlib_FindenvR(int, int, int);
 char * Newlib_FindenvR(); /* merge_units */
 
 
+
 int Newlib_Findenv(int a0, int a1) {
     int tmp0;
 
@@ -49,10 +50,12 @@ extern int D_00489738;
 #endif /* merge_units */
 #define D_00489738 (*(int*)&D_00489738) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int Newlib_FindenvR(int r, int x, void* st);
 #endif /* merge_units */
 char * Newlib_FindenvR(); /* merge_units */
+
 
 int Libc_Getenv(int x)
 {
@@ -100,6 +103,7 @@ extern int Newlib_FindenvR(int a, int b, void* sp);
 #endif /* merge_units */
 #define Newlib_FindenvR(a0, a1, a2) ((int)Newlib_FindenvR((void *)(a0), (const char *)(a1), (int *)(a2))) /* merge_units */
 
+
 /* Calls Newlib_FindenvR with a stack scratch buffer. */
 int Newlib_GetenvR(int a, int b)
 {
@@ -108,3 +112,18 @@ int Newlib_GetenvR(int a, int b)
 }
 #undef Newlib_FindenvR /* merge_units */
 /* merge_units: end libc_124E78 */
+
+/* merge_units: begin libc_124E98 */
+typedef struct { char p[0x30]; int _current_category; const char *_current_locale; } R00124E98;
+extern int strcmp(const char *, const char *);
+extern char D_00499E10[];
+char *Newlib_SetlocaleR(R00124E98 *p, int category, const char *locale)
+{
+    if (locale) {
+        if (strcmp(locale, "C") && strcmp(locale, D_00499E10)) return 0;
+        p->_current_category = category;
+        p->_current_locale = locale;
+    }
+    return "C";
+}
+/* merge_units: end libc_124E98 */

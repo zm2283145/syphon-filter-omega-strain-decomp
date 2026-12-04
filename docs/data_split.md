@@ -82,8 +82,13 @@ for one merged C unit. `config/section_layouts.json` records explicit ownership:
 Each alias has one exclusive `.data`, `.rodata` or `.sdata` dot subsegment
 at its original address. The alias differs from the code-unit name because
 splat associates only one sibling of each section type with a code unit.
-The map uses compiler ELF symbols as selectors, including local literal names
-when retail code relocations prove their addresses. Unknown owners, repeated
+The map normally uses compiler ELF symbols as selectors, including local
+literal names when retail relocations prove their addresses. A completely
+anonymous section uses `section:<ELF-index>:<section-name>` instead; both
+the index and name must match an eligible data section. This identifies the
+section, not its address: placement must still follow known symbols, code
+relocations or `R_MIPS_32` pointers from already anchored data sections.
+Unknown owners, repeated
 selectors, unowned sections, changed sizes and ambiguous placement are errors.
 
 `configure.py` derives sizes and addresses from `splat.yaml`, writes stable
@@ -100,7 +105,9 @@ specifications under `build/section_layouts/`, and uses `tools/section_data.py`:
 * Comparison-only normalization preserves relocation meaning, extends data
   symbols over the alignment padding after each emitted section, and pairs
   compiler-local `@<number>` literals with the actual retail label at the same
-  offset in the same owned target section. It does not rename link symbols,
+  offset in the same owned target section. Fully anonymous section intervals
+receive comparison-only object labels from their own target range, so their
+bytes still count in the data report. It does not rename link symbols,
   infer placement from byte patterns, or modify retail data.
 * These units set objdiff's `combineDataSections` option to `false`.
   Report generation otherwise recombines their separate data sections and

@@ -133,7 +133,8 @@ def name_block(objcopy, base, kind, labels):
     """Add a local object symbol at every retail label offset of the block that has no symbol."""
     if not labels:
         return
-    blob = open(base, "rb").read()
+    with open(base, "rb") as source:
+        blob = source.read()
     secs = sections(blob)
     index = next(s[0] for s in secs if s[2] == kind)
     size = secs[index][5]
@@ -149,7 +150,8 @@ def name_block(objcopy, base, kind, labels):
         args += ["--add-symbol", f"{name}={kind}:{off:#x},local,object"]
     subprocess.check_call([objcopy, *args, base])
     # objcopy cannot set sizes: each added symbol runs to the next symbol or the block end
-    blob = bytearray(open(base, "rb").read())
+    with open(base, "rb") as source:
+        blob = bytearray(source.read())
     secs = sections(blob)
     syms = symbols(blob, secs)
     starts = sorted({value for _, _, value, _, typ, shndx in syms if shndx == index and typ != 3} | {size})
@@ -158,7 +160,8 @@ def name_block(objcopy, base, kind, labels):
         if shndx == index and name in added and not sz:
             nxt = next(s for s in starts if s > value)
             struct.pack_into("<I", blob, e + 8, nxt - value)
-    open(base, "wb").write(blob)
+    with open(base, "wb") as output:
+        output.write(blob)
 
 
 def function_relative(blob, kind):

@@ -382,12 +382,20 @@ def pooled_literals(obj, rom, names):
 
 
 def data_addresses(e, rom, names):
-    """Data-section base constraints from code's retail %hi/%lo pairs."""
+    """Data bases proved by symbols, code pairs and anchored data relocations."""
     symtab = e.get_section_by_name(".symtab")
     secs = list(e.iter_sections())
     members = [i for i, sec in enumerate(secs) if sec.name in DATA_KINDS and sec["sh_size"]]
     text_base = text_bases(e, names)
     seen = {}
+    for sym in symtab.iter_symbols():
+        if sym["st_shndx"] not in members or sym["st_info"]["type"] == "STT_SECTION":
+            continue
+        address = names.get(sym.name)
+        if address is None and re.fullmatch(r"D_[0-9A-F]{8}", sym.name):
+            address = int(sym.name[2:], 16)
+        if address is not None:
+            seen.setdefault(sym["st_shndx"], set()).add(address - sym["st_value"])
     for rs in e.iter_sections():
         if not isinstance(rs, RelocationSection) or rs["sh_info"] not in text_base:
             continue
@@ -407,6 +415,41 @@ def data_addresses(e, rom, names):
             off = sym["st_value"] + ((hw & 0xFFFF) << 16) + _sext16(lw)
             rh, = struct.unpack_from("<I", rom, tb + ho - BASE); rl, = struct.unpack_from("<I", rom, tb + lo - BASE)
             seen.setdefault(sym["st_shndx"], set()).add(((rh & 0xFFFF) << 16) + _sext16(rl) - off)
+    edges = {}
+    for rs in e.iter_sections():
+        source = rs["sh_info"] if isinstance(rs, RelocationSection) else None
+        if source not in members:
+            continue
+        data = secs[source].data()
+        for rel in rs.iter_relocations():
+            if rel["r_info_type"] != 2:  # R_MIPS_32: S + A
+                continue
+            sym = symtab.get_symbol(rel["r_info_sym"])
+            if sym["st_shndx"] not in members:
+                continue
+            offset = rel["r_offset"]
+            if not 0 <= offset <= len(data) - 4:
+                raise ValueError("data relocation lies outside its source section")
+            addend = rel["r_addend"] if rs.is_RELA() else struct.unpack_from("<I", data, offset)[0]
+            edges.setdefault(source, []).append((offset, sym["st_shndx"], sym["st_value"] + addend))
+    pending = list(seen)
+    visited = set()
+    while pending:
+        source = pending.pop()
+        if source in visited or len(seen[source]) != 1:
+            continue
+        visited.add(source)
+        base = next(iter(seen[source]))
+        for offset, target, addend in edges.get(source, []):
+            location = base + offset - BASE
+            if not 0 <= location <= len(rom) - 4:
+                raise ValueError("retail data relocation lies outside the image")
+            value, = struct.unpack_from("<I", rom, location)
+            bases = seen.setdefault(target, set())
+            was_empty = not bases
+            bases.add((value - addend) & 0xFFFFFFFF)
+            if was_empty:
+                pending.append(target)
     return seen
 
 

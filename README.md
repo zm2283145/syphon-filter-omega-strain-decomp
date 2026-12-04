@@ -12,10 +12,14 @@ locally in git-ignored folders.
 
 See [PROGRESS.md](PROGRESS.md) for the current match percentage, evidence and
 open decisions, and [DECOMP_DEV.md](DECOMP_DEV.md) for listing on decomp.dev.
+The three functions that stay assembly by the owner's decision are listed in
+[docs/remaining_assembly.md](docs/remaining_assembly.md).
 To continue the work, start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
-ByteMatch report categories cover [overlays](docs/overlay_progress.md), plus
-separate [IOP, script/mission and VU components](docs/component_progress.md).
+ByteMatch report categories cover the main executable, plus separate
+[IOP module, script/mission and VU components](docs/component_progress.md).
+No loadable overlay and no IOP replacement image is tracked; see
+[Overlay progress](docs/overlay_progress.md).
 
 ## Original names and source layout
 

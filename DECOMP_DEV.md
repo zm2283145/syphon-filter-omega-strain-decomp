@@ -1,6 +1,6 @@
 # Getting listed on decomp.dev
 
-For current ByteMatch overlay code/data categories and report generation, see
+For report generation and the (currently unused) overlay mechanism, see
 [Overlay progress](docs/overlay_progress.md). The notes below describe the
 original decomp.dev integration; the workflow artifact remains compatible.
 

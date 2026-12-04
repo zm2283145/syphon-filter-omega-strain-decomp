@@ -122,45 +122,6 @@ def elf_sections(blob):
     return result
 
 
-def romdir_modules(blob):
-    """Return (name, offset, size) for the ELF modules packed in an IOP ROMDIR image.
-
-    IOPRP/DNAS replacement images begin with a ROMDIR table of 16-byte entries
-    (10-byte name, 16-bit EXTINFO size, 32-bit size). Member payloads follow in
-    table order from offset zero, each padded to 16 bytes; the table itself is
-    the payload of its own ROMDIR entry. Non-ELF members (RESET, ROMDIR,
-    EXTINFO, configuration text) are not modules and are not returned.
-    """
-    if blob[:10] != b"RESET\0\0\0\0\0":
-        raise ValueError("expected an IOP ROMDIR image")
-    entries, at = [], 0
-    while True:
-        if at + 16 > len(blob):
-            raise ValueError("unterminated ROMDIR table")
-        raw = blob[at:at + 10]
-        if raw[0] == 0:
-            break
-        name = raw.rstrip(b"\0")
-        if b"\0" in name or not name.isascii() or not name.decode("ascii").isprintable():
-            raise ValueError("bad ROMDIR member name")
-        entries.append((name.decode("ascii"), struct.unpack_from("<I", blob, at + 12)[0]))
-        at += 16
-    modules, offset, table = [], 0, None
-    for name, size in entries:
-        if offset + size > len(blob):
-            raise ValueError("ROMDIR member outside image")
-        if name == "ROMDIR":
-            table = (offset, size)
-        if blob[offset:offset + 4] == b"\x7fELF":
-            modules.append((name, offset, size))
-        offset += (size + 15) & ~15
-    if table != (0, (len(entries) + 1) * 16):
-        raise ValueError("ROMDIR table does not describe itself")
-    if not modules or len({m[0] for m in modules}) != len(modules):
-        raise ValueError("ROMDIR image has no or duplicate modules")
-    return modules
-
-
 class Reader:
     def __init__(self, blob):
         self.blob, self.at = blob, 0
@@ -299,7 +260,6 @@ def generate(iso, output):
         raise ValueError("ISO SHA-256 differs from the configured NTSC-U disc")
     disc = Disc(iso)
     iop, scripts, vu = [], [], []
-    image_modules = {}
     try:
         boot = next(x for x in disc.files if x[0] == "SCUS_972.64")
         elf = disc.read(boot[1], boot[2])
@@ -317,17 +277,9 @@ def generate(iso, output):
             if path.upper().endswith(".IRX"):
                 blob = disc.read(base, size)
                 iop.append(dict(name=path, sha256=sha(blob), size=size, group="iop_" + path.replace("/", "_").replace(".", "_").lower(), group_name=path, sections=elf_sections(blob)))
-            if path.upper().endswith(".IMG"):
-                blob = disc.read(base, size)
-                group = "iop_" + path.replace("/", "_").replace(".", "_").lower()
-                for module, start, length in romdir_modules(blob):
-                    member = blob[start:start + length]
-                    digest_m = sha(member)
-                    if digest_m in image_modules:
-                        image_modules[digest_m]["also_at"].append(path + "/" + module)
-                        continue
-                    image_modules[digest_m] = dict(name=path + "/" + module, sha256=digest_m, size=length, image_offset=start, also_at=[], group=group, group_name=path, sections=elf_sections(member))
-                    iop.append(image_modules[digest_m])
+            # IOP replacement images (IRX/IOPRP280.IMG, IRX/DNAS280.IMG and the
+            # NETGUI copy) are not tracked: owner's decision of 2026-12-03, as
+            # the matching 2.8.0 SDK is not available.
             for source, address, length in disc.members(path, base, size):
                 if source.upper().endswith(".SO"):
                     blob = disc.read(address, length)
@@ -349,7 +301,7 @@ def generate(iso, output):
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(json.dumps(make_report(name, entries), separators=(",", ":")) + "\n")
     inventory = dict(iso_sha256=digest, executable_sha256=ELF_SHA, iop=iop, scripts=scripts, vu=vu,
-                     scope="Distinct on-disc module/script paths, recursively named HOG archives through depth8; exact shared files are separate installation instances. Modules packed in IOP ROMDIR images (IOPRP/DNAS .IMG) are counted once per distinct module content; byte-identical repeats are listed in also_at. Code/data are unmatched region baselines; ELF nonallocated metadata and BSS excluded. Scripts include variable initializer bytecode. VU MPG payloads are code; commands/constants are data. Separate component reports avoid overlap with main's embedded data. No function-count or source-completion claim.")
+                     scope="Distinct on-disc module/script paths, recursively named HOG archives through depth8; exact shared files are separate installation instances. IOP replacement images (.IMG) are not tracked. Code/data are unmatched region baselines; ELF nonallocated metadata and BSS excluded. Scripts include variable initializer bytecode. VU MPG payloads are code; commands/constants are data. Separate component reports avoid overlap with main's embedded data. No function-count or source-completion claim.")
     (output / "inventory.json").write_text(json.dumps(inventory, indent=2) + "\n")
     print(json.dumps({name:dict(files=len(entries), **make_report(name, entries)["measures"]) for name, entries in (("IOP", iop), ("Scripts", scripts), ("VU", vu))}, indent=2))
 

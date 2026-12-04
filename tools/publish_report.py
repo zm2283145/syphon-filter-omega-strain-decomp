@@ -8,9 +8,10 @@ uploaded. Instead, after a verified local build (`ninja` prints OK) run:
     python tools/publish_report.py
 
 and commit progress/report.json. The GitHub workflow uploads that file as the
-`SCUS_972.64_report` artifact that ByteMatch reads. `ninja report` combines the
-main-only objdiff report with verified overlay region baselines (see
-docs/overlay_progress.md). The report holds only
+`SCUS_972.64_report` artifact that ByteMatch reads. `ninja report` passes the
+objdiff report through tools/overlay_progress.py, which adds overlay region
+baselines only for overlays listed in config/overlays.json; none are listed
+now (see docs/overlay_progress.md). The report holds only
 unit/function names, sizes and match percentages - no game code or data.
 """
 import json

@@ -45,24 +45,6 @@ class ComponentReportTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dp.script_sections(blob)
 
-    def test_romdir_image_lists_only_elf_modules_at_aligned_offsets(self):
-        entry = lambda name, size: name.encode().ljust(10, b"\0") + struct.pack("<HI", 0, size)
-        elf_a, elf_b = b"\x7fELF" + bytes(17), b"\x7fELF" + bytes(5)
-        table = entry("RESET", 0) + entry("ROMDIR", 96) + entry("SYSMEM", len(elf_a)) + entry("IOPBTCONF", 3) + entry("STDIO", len(elf_b)) + bytes(16)
-        blob = table + elf_a.ljust(32, b"\0") + b"abc".ljust(16, b"\0") + elf_b.ljust(16, b"\0")
-        self.assertEqual(dp.romdir_modules(blob), [("SYSMEM", 96, 21), ("STDIO", 144, 9)])
-
-    def test_romdir_rejects_non_images_and_bad_extents(self):
-        entry = lambda name, size: name.encode().ljust(10, b"\0") + struct.pack("<HI", 0, size)
-        bad = (bytes(64),
-               entry("RESET", 0) + entry("ROMDIR", 48),
-               entry("RESET", 0) + entry("ROMDIR", 64) + entry("SYSMEM", 4096) + bytes(16),
-               entry("RESET", 0) + entry("ROMDIR", 32) + entry("SYSMEM", 0) + bytes(16))
-        for blob in bad:
-            with self.subTest(blob=blob):
-                with self.assertRaises(ValueError):
-                    dp.romdir_modules(blob)
-
     def test_elf_rejects_other_architectures_and_truncated_sections(self):
         for blob in (bytes(64), b"\x7fELF\x01\x01\x01" + bytes(57)):
             with self.assertRaises(ValueError):

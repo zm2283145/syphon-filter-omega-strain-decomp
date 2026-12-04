@@ -102,6 +102,18 @@ class OverlayProgressTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(ids.count("overlays"), 1)
 
+    def test_empty_manifest_adds_no_categories_and_keeps_report(self):
+        manifest = self.root / "overlays.json"
+        manifest.write_text(json.dumps(dict(format_version=1, overlays=[])))
+        items = op.load_manifest(manifest)
+        self.assertEqual(items, [])
+        self.assertEqual(op.categories(items), [])
+        original = copy.deepcopy(self.report)
+        # No overlay file is needed when nothing is configured.
+        result = op.augment_report(self.report, items, self.root / "missing")
+        self.assertEqual(result, original)
+        self.assertEqual(self.report, original)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,7 +5,7 @@ their names as report versions/components on the same project:
 
 | Artifact | Category groups | Initial scope |
 | --- | --- | --- |
-| `IOP_report` | IOP, Code, Data, and each module/image path | 46 IRX module files plus 19 distinct modules packed in the IOP images |
+| `IOP_report` | IOP, Code, Data, and each module path | 46 IRX module files (25 under `IRX/`, 21 under `NETGUI/MODULES/`) |
 | `Scripts_report` | Scripts, Code, Data, and each mission/common group | 139 script objects |
 | `VU_report` | VU, Code, Data, VU0, VU1 | Three VU0 and five VU1 upload packages |
 
@@ -17,8 +17,9 @@ counts are invented for these unsplit baselines.
 
 Separate component reports keep script bytecode distinct from native C/C++
 progress. They also prevent embedded VU programs from being added a second
-time to the main executable's byte totals. The main report and its overlay
-categories are described in [Overlay progress](overlay_progress.md).
+time to the main executable's byte totals. The main report tracks only the
+main executable; no loadable overlay is tracked (see
+[Overlay progress](overlay_progress.md)).
 
 ## Regeneration
 
@@ -56,13 +57,9 @@ workflow is ingested.
   and other nonallocated metadata are excluded. Distinct installation paths
   remain distinct module instances, even when they contain identical bytes.
   The IOP replacement images `IRX/IOPRP280.IMG`, `IRX/DNAS280.IMG` and
-  `NETGUI/MODULES/IOPRP280.IMG` are ROMDIR containers of 16 ELF modules each.
-  Their modules are counted **once per distinct module content**: 16 under
-  `IRX/DNAS280.IMG` and the three that differ (CDVDMAN, CDVDFSV, EESYNC) under
-  `IRX/IOPRP280.IMG`. The NETGUI copy is byte-identical to `IRX/IOPRP280.IMG`
-  and adds nothing; repeats are listed as `also_at` in the local inventory.
-  ROMDIR/EXTINFO tables and configuration text are container metadata and are
-  excluded, like ELF headers.
+  `NETGUI/MODULES/IOPRP280.IMG` (ROMDIR containers of IOP kernel modules) are
+  **not tracked**, by the owner's decision of 2026-12-03: the matching 2.8.0
+  SDK is not available, so their modules cannot be worked on.
 - **Scripts:** version 7/8 function bytecode **and variable-initializer
   bytecode** are code. Strings, types, enums, variable/function metadata,
   count/header words and file padding are data. The generator validates each

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Add verified, initially unsplit MWo3 overlay regions to an objdiff v2 report.
 
+With an empty manifest (the current config/overlays.json) the main-only report
+passes through unchanged and no overlay categories are declared.
+
 The overlay header gives region sizes, not function boundaries. No function
 names/counts or match credit are invented. Original binaries stay in orig/.
 """
@@ -51,6 +54,9 @@ def load_manifest(path):
 
 
 def categories(items):
+    # No configured overlay (the current state): no "Overlays" parent either.
+    if not items:
+        return []
     result = [{"id": "overlays", "name": "Overlays"}]
     for item in items:
         prefix = "overlay_" + item["id"]
@@ -141,6 +147,9 @@ def augment_report(report, items, overlay_directory):
     # later real matching results. The input must be the raw main-only report.
     if any(u["name"].startswith("overlays/") for u in report["units"]):
         raise ValueError("input already contains overlay units; use the main-only report")
+    if not items:
+        # Nothing to add: publish the main-only objdiff report as it is.
+        return copy.deepcopy(report)
     definitions = categories(items)
     ids = {c["id"] for c in definitions}
     for item in items:
@@ -166,12 +175,17 @@ def main():
     parser.add_argument("--overlay-dir", type=Path, default=ROOT / "orig/overlays")
     args = parser.parse_args()
     try:
-        result = augment_report(json.loads(args.input.read_text()), load_manifest(args.manifest), args.overlay_dir)
+        items = load_manifest(args.manifest)
+        result = augment_report(json.loads(args.input.read_text()), items, args.overlay_dir)
     except (ValueError, KeyError, OSError) as exc:
         parser.exit(1, f"overlay progress: {exc}\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, separators=(",", ":")) + "\n")
     m = result["measures"]
+    if not items:
+        print(f"Report: {m['matched_code']}/{m['total_code']} code bytes; "
+              f"{m['matched_data']}/{m['total_data']} data bytes (no overlays configured).")
+        return
     print(f"Combined report: {m['matched_code']}/{m['total_code']} code bytes; "
           f"{m['matched_data']}/{m['total_data']} data bytes. Overlay baselines earn zero credit.")
 

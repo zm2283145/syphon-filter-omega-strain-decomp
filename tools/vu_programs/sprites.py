@@ -1,18 +1,14 @@
 """Particle draw packets on VU1 page 1, entries 20, 21, 25 and 26."""
 
 from .fog_shadow import f32
+from .geometry import transform_point
 
 # ID 21 rotates the corner selectors once per particle.
 _TEXTURE_CORNERS = ((1, 1), (1, 0), (0, 0), (0, 1))
 
 
 def project(position, columns, scale, offset):
-    clip = []
-    for axis in range(4):
-        v = f32(columns[0][axis] * position[0])
-        v = f32(v + columns[1][axis] * position[1])
-        v = f32(v + columns[2][axis] * position[2])
-        clip.append(f32(v + columns[3][axis]))
+    clip = transform_point(position, columns)
     q = f32(1.0 / clip[3])
     centre = [f32(offset[c] + f32(clip[c] * scale[c]) * q) for c in range(3)]
     rejected = any(abs(v) > abs(clip[3]) for v in clip[:3])

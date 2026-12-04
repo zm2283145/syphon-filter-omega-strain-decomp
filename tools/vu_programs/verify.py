@@ -8,7 +8,7 @@ from pathlib import Path
 from tools.disc_progress import ELF_SHA, sha, vif_sections, vu_packages
 from tools.format_tools import vudis
 
-from . import check_sprites, check_strip
+from . import check_character_shadow, check_sprites, check_strip
 from .fog_shadow import (
     bits,
     f32,
@@ -334,7 +334,7 @@ def main():
     pages = {
         i: instructions(b)
         for kind, i, _, b in vu_packages(elf)
-        if kind == "VU1" and i in (0, 1, 2, 4)
+        if kind == "VU1" and i in (0, 1, 2, 3, 4)
     }
     ins = pages[0]
     count6 = count18 = dispatch = 0
@@ -429,6 +429,9 @@ def main():
     check_particles(pages[1])
     check_randoms(pages[1])
     print(f"PASS: {check_sprites.check(pages[1])} particle draw packet qwords")
+    print(
+        f"PASS: {check_character_shadow.check(pages[3])} character shadow cache and packet qwords"
+    )
     ins = pages[4]
     cases = 0
     for x, y, q in itertools.product(

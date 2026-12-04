@@ -13464,6 +13464,10 @@ func_003647A0 = 0x003647A0; // type:func size:0x8
 cLightSrc_SfxStop = 0x001479E0; // type:func size:0x10
 cLightSrc_GetAttenDist = 0x001479F0; // type:func size:0x8
 
+cJointInfo_Limits_InJointSpace_001D2870 = 0x001D2870; // type:func
+cCharActionMsg_DestinationParams_Pack = 0x003E57B0; // type:func
+cMatrix_GetTranslation = 0x00133EC0; // type:func
+
 // Two independent SDK callback bodies confirmed by both prototype symbol tables.
 _Cdvd_cbLoop = 0x001184C0; // type:func size:0xD0
 sceCdInitEeCB = 0x00118590; // type:func size:0xCC

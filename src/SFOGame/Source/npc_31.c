@@ -691,7 +691,7 @@ void cMatrix_MakeLookAtMatrix_cVectorR(M* m, V* a);
 void cMatrix_SetUnit(M* m);
 V cNode_GetLoc(void* node);
 int cMoveMsg_Template_1_HasDeltaPosition(void* m);
-V* func_00133EC0(M* m);
+V* cMatrix_GetTranslation(M* m);
 void cVector_Copy_WSet0(V* out, V* v);
 void cVector_Copy_WSet1(V* out, V* v);
 void cMatrix_ctor_cMatrixR_cVectorR(void* data, M* obj, V* v);
@@ -787,10 +787,10 @@ static inline void TeleInit(Msg* m, M* mtx)
     V b2;
     V* v;
     if (cMoveMsg_Template_1_HasDeltaPosition(m)) {
-        cVector_Copy_WSet0(&a2, func_00133EC0(mtx));
+        cVector_Copy_WSet0(&a2, cMatrix_GetTranslation(mtx));
         v = &a2;
     } else {
-        cVector_Copy_WSet1(&b2, func_00133EC0(mtx));
+        cVector_Copy_WSet1(&b2, cMatrix_GetTranslation(mtx));
         v = &b2;
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->data, mtx, v);

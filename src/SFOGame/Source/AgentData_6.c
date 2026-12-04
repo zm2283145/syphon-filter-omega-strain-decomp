@@ -13,6 +13,7 @@
  */
 
 #include "loose03_types.h"
+#include "AgentData_types.h"
 
 /* Inserts count copies of *value at pos (vector insert). */
 extern int std_vector_imp_RatingRecord_insert(Vec24* v, Elem24* pos, int count, Elem24* value);
@@ -27,7 +28,6 @@ int cArray_RatingRecord_PushBackActual(Vec24* v, Elem24* value) {
 /* merge_units: begin func_0032E960 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef union ScriptArg { int i; float f; void* p; unsigned char b; } ScriptArg;
 typedef struct { char data[0x1C]; } RatingReq;
 extern char D_00532AD0[];
 extern void* cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc_2(RatingReq* r, int a, int b, int c, int d, int e, int f);
@@ -35,7 +35,7 @@ extern void* cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc_2(Rating
 extern void cArray_RatingRecord_PushBackActual(void* registry, void* item);
 #endif /* merge_units */
 #define cArray_RatingRecord_PushBackActual(a0, a1) ((void)cArray_RatingRecord_PushBackActual((Vec24 *)(a0), (Elem24 *)(a1))) /* merge_units */
-int Script_cAgentData__RegisterRating_2(ScriptArg* args)
+int Script_cAgentData__RegisterRating_2(AgentScriptArg* args)
 {
     RatingReq r;
     int b2;
@@ -47,7 +47,7 @@ int Script_cAgentData__RegisterRating_2(ScriptArg* args)
     p5[0] = args[5].i;
     p4[0] = args[4].i;
     p3[0] = args[3].i;
-    b2 = args[2].b;
+    b2 = args[2].u8;
     p1[0] = args[1].i;
     p0[0] = args[0].i;
     cArray_RatingRecord_PushBackActual(D_00532AD0, cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc_2(&r, *(int*)p0, *(int*)p1, b2, *(int*)p3, *(int*)p4, *(int*)p5));
@@ -63,7 +63,7 @@ int Script_cAgentData__RegisterRating_2(ScriptArg* args)
 extern void cArray_RatingRecord_PushBackActual(void* registry, void* item);
 #endif /* merge_units */
 #define cArray_RatingRecord_PushBackActual(a0, a1) ((void)cArray_RatingRecord_PushBackActual((Vec24 *)(a0), (Elem24 *)(a1))) /* merge_units */
-int Script_cAgentData__RegisterRating(ScriptArg* args)
+int Script_cAgentData__RegisterRating(AgentScriptArg* args)
 {
     RatingReq r;
     int b2;
@@ -73,7 +73,7 @@ int Script_cAgentData__RegisterRating(ScriptArg* args)
     int p4[1];
     p4[0] = args[4].i;
     p3[0] = args[3].i;
-    b2 = args[2].b;
+    b2 = args[2].u8;
     p1[0] = args[1].i;
     p0[0] = args[0].i;
     cArray_RatingRecord_PushBackActual(D_00532AD0, cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc_2(&r, *(int*)p0, *(int*)p1, b2, *(int*)p3, *(int*)p4, 0));

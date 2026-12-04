@@ -38,7 +38,7 @@ void std_vector_cBone_pointer2iterator(NIt* out, NVec* v, MNode* const& p);
 void cVector_ctor_void(V* v);
 V* cVector_opAssign(V* d, const V* s);
 void cVector_Transform_cMatrixR(V* v, M* m);
-V* func_00133EC0(M* m);
+V* cMatrix_GetTranslation(M* m);
 void cVector_ctor_float_float_float_float(V* d, float x, float y, float z, float w);
 void cVector_opSub(V* d, const V* c, const V* r);
 void cBox_Include(Box* b, const V* v);
@@ -72,7 +72,7 @@ void cSkeleton_UpdateBBox(Ctx* c)
             V p;
             cVector_ctor_void(&p);
             if (!s->local) cVector_Transform_cMatrixR(cVector_opAssign(&p, &s->c), m);
-            else cVector_opAssign(&p, func_00133EC0(m));
+            else cVector_opAssign(&p, cMatrix_GetTranslation(m));
             float r = s->r;
             if (r > 0.0f) {
                 V rv; cVector_ctor_float_float_float_float(&rv, r, r, r, 0.0f);

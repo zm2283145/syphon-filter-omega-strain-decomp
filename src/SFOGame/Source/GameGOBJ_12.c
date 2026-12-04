@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GameGOBJ: 6 files, 0021ADD0-0021B770
+ * SFOGame/Source/GameGOBJ: 11 files, 0021ADD0-0021BD40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -72,6 +72,7 @@ void func_0021B770(Rel_21ADD0* r);
 #endif /* merge_units */
 Rel* func_0021B770(Rel* r); /* merge_units */
 #define func_0021B770(a0) ((void)func_0021B770((Rel *)(a0))) /* merge_units */
+
 
 int String_CompareNoCase(const char* a, const char* b);
 char* strchr(const char* s, int c);
@@ -296,7 +297,7 @@ Rel* func_0021B770(Rel* r) {
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0021B770(void) {}
+static inline void merge_flush_func_0021B770(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021B770 */
 
@@ -331,7 +332,7 @@ TriggerEventMsg* cGOBJTriggerEventMsg_ctor(TriggerEventMsg* m, int event, int pa
     return m;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0021B790(void) {}
+static inline void merge_flush_func_0021B790(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021B790 */
 
@@ -368,7 +369,7 @@ extern "C" Obj0021B830* cDamageCallback_dtor(Obj0021B830* self, short deleteFlag
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0021B830(void) {}
+static inline void merge_flush_func_0021B830(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021B830 */
 
@@ -416,7 +417,7 @@ extern "C" void cDamageCallback_Call(Pt1BdEvent* e)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0021B890(void) {}
+static inline void merge_flush_func_0021B890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021B890 */
 
@@ -438,6 +439,175 @@ char D_004A4A58[] = "gamegobj.hh";
 }
 DEFINE_MESSAGE_CLONE(cElevatorNotice_Clone, Msg_0021B970, 44, D_004A4A58, 49, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0021B970(void) {}
+static inline void merge_flush_func_0021B970(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021B970 */
+
+/* merge_units: begin func_0021BA80 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+#pragma cplusplus on
+
+extern "C" char D_004DAEF0[];
+
+struct Msg_0021BA80 : ClonedMessageBase {
+    int a24;
+    unsigned char b28;
+};
+
+#undef CLONE_BODY /* merge_units */
+#define CLONE_BODY(p, s) p->vtable = D_004DAEF0; p->a24 = s->a24; p->b28 = s->b28;
+
+extern "C" {
+char D_004A4A28[] = "gamegobj.hh";
+}
+DEFINE_MESSAGE_CLONE(cNetLockElevatorMsg_Clone, Msg_0021BA80, 44, D_004A4A28, 163, CLONE_BODY)
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021BA80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BA80 */
+
+/* merge_units: begin func_0021BB90 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#if 0 /* merge_units */
+extern "C" char D_004DAF10[];
+#endif /* merge_units */
+#define D_004DAF10 ((char*)&D_004DAF10) /* merge_units */
+
+
+struct Msg_0021BB90 : ClonedMessageBase {
+    int a24;
+    int a28;
+    int a2C;
+    int a30;
+};
+
+#undef CLONE_BODY /* merge_units */
+#define CLONE_BODY(p, s) p->vtable = D_004DAF10; p->a24 = s->a24; p->a28 = s->a28; p->a2C = s->a2C; p->a30 = s->a30;
+
+extern "C" {
+char D_004A4A38[] = "gamegobj.hh";
+}
+DEFINE_MESSAGE_CLONE(cGOBJTriggerEventMsg_Clone, Msg_0021BB90, 52, D_004A4A38, 112, CLONE_BODY)
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004DAF10 /* merge_units */
+static inline void merge_flush_func_0021BB90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BB90 */
+
+/* merge_units: begin func_0021BCB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" {
+#if 0 /* merge_units */
+void cFileMan_dtor(void* member, int flags);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((a0), (a1))) /* merge_units */
+
+void cGOBJ_dtor(void* self, int flags);
+extern char D_004DAF30[];
+}
+
+struct SoundGobj0021BCB0 {
+    void* vtable;
+    char base[0x5C];
+    char payload[0x48];
+    char memberA[0x9C];
+    char memberB[4];
+};
+
+extern "C" SoundGobj0021BCB0* cSoundGOBJ_dtor(SoundGobj0021BCB0* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = D_004DAF30;
+        if (self->payload) {
+            cFileMan_dtor(self->memberB, -1);
+            cFileMan_dtor(self->memberA, -1);
+        }
+        cGOBJ_dtor(self, 0);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cFileMan_dtor /* merge_units */
+static inline void merge_flush_func_0021BCB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BCB0 */
+
+/* merge_units: begin func_0021BD40 */
+#pragma push /* merge_units */
+/*
+ * Matched functions from GameGOBJ.cc (byte-identical with the retail executable).
+ */
+
+
+void cSoundGOBJ_Init(void) {
+}
+
+void cSoundGOBJ_Load(void) {
+}
+
+int cElevatorGOBJ_IsNetworked(void) {
+    return 1;
+}
+
+/* Set / clear the cGOBJ byte at +0x2C (1 after construction). */
+void cGameGOBJ_NetEnable(cGOBJ* self) {
+    self->unk2C = 1;
+}
+
+void cGameGOBJ_NetDisable(cGOBJ* self) {
+    self->unk2C = 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021BD40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BD40 */
+
+/* merge_units: begin func_0021BD90 */
+#pragma push /* merge_units */
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+struct Target;
+
+/* Virtual-call view of Target: only the slots used here are named (vtable offset in comments). */
+struct Target {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B(); virtual void v1C(); virtual void v1D();
+    virtual void v1E(); virtual void v1F(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v2A(); virtual void v2B();
+    virtual int MethodB8(); /* +0xB8 */
+};
+
+/* Owner of a target object, called only while enabled. */
+typedef struct Holder {
+    char pad[0x60];
+    unsigned char enabled; /* +0x60 */
+    char pad61[3];
+    Target* target; /* +0x64 */
+} Holder;
+
+/* Returns the target's virtual +0xB8 result while enabled, else 0. */
+extern "C" int cGameGOBJ_GetCollisionModel(Holder* self)
+{
+    if (!self->enabled)
+        return 0;
+    return self->target->MethodB8();
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0021BD90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021BD90 */

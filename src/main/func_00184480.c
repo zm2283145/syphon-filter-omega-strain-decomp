@@ -11,7 +11,7 @@ extern char D_0055D4D8[];
 extern char D_004D9DA0[];
 extern void cMessage_ctor_cMessageNameR(PosMsg* msg, void* name);
 extern int cMoveMsg_Template_HasDeltaPosition(PosMsg* msg);
-extern Vec4* func_00133EC0(void* xform);
+extern Vec4* cMatrix_GetTranslation(void* xform);
 extern void cVector_Copy_WSet0(Vec4* out, Vec4* v);
 extern void cVector_Copy_WSet1(Vec4* out, Vec4* v);
 extern void cMatrix_ctor_cMatrixR_cVectorR(void* dst, void* basis, Vec4* pos);
@@ -30,10 +30,10 @@ void cHuman_SetRotation(void* target, void* xform)
     m->vtable = D_004D9DA0;
     m->flag = 1;
     if (cMoveMsg_Template_HasDeltaPosition(m)) {
-        cVector_Copy_WSet0(&dir, func_00133EC0(xform));
+        cVector_Copy_WSet0(&dir, cMatrix_GetTranslation(xform));
         pos = &dir;
     } else {
-        cVector_Copy_WSet1(&point, func_00133EC0(xform));
+        cVector_Copy_WSet1(&point, cMatrix_GetTranslation(xform));
         pos = &point;
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->xform, xform, pos);

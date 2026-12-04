@@ -13,6 +13,7 @@
  */
 
 #include "loose03_types.h"
+#include "AgentData_types.h"
 
 /* Inserts count copies of *value at pos (vector insert). */
 extern int std_vector_imp_tRequirementInfo_insert(Vec28* v, Elem28* pos, int count, Elem28* value);
@@ -30,7 +31,6 @@ int cArray_tRequirementInfo_PushBackActual(Vec28* v, Elem28* value) {
 #pragma cplusplus on
 #include "types.h"
 struct E_32E260 { int id; int pad[4]; int val; };
-struct O_32E260 { int text; int id; char flag; int a; int b; int c; int val; };
 extern "C" {
 extern char g_UnlockRows[];
 E_32E260* std_vector_imp_Record_begin(void* t);
@@ -60,7 +60,7 @@ static inline int Find_32E260(const char* key)
     }
     return -1;
 }
-extern "C" O_32E260* cAgentData_tRequirementInfo_ctor(O_32E260* self, int id, char flag, const char* key, int a, int b, int c)
+extern "C" AgentRequirementInfo* cAgentData_tRequirementInfo_ctor(AgentRequirementInfo* self, int id, char flag, const char* key, int a, int b, int c)
 {
     self->text = nGlobalization_GetString_charP(id);
     self->id = id;

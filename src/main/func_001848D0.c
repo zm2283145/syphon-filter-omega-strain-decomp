@@ -4,7 +4,7 @@ extern char g_TeleportMsgClass[];
 extern char D_004D9360[];
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
 extern int cMoveMsg_Template_1_HasDeltaPosition(Msg* m);
-extern void* func_00133EC0(void* obj);
+extern void* cMatrix_GetTranslation(void* obj);
 extern void cVector_Copy_WSet0(Vec4* out, void* v);
 extern void cVector_Copy_WSet1(Vec4* out, void* v);
 extern void cMatrix_ctor_cMatrixR_cVectorR(void* data, void* obj, Vec4* v);
@@ -22,10 +22,10 @@ void cHuman_SetRotation_ResetPhysics(void* target, void* obj)
     msg.vtable = D_004D9360;
     msg.kind = 1;
     if (cMoveMsg_Template_1_HasDeltaPosition(m)) {
-        cVector_Copy_WSet0(&a, func_00133EC0(obj));
+        cVector_Copy_WSet0(&a, cMatrix_GetTranslation(obj));
         v = &a;
     } else {
-        cVector_Copy_WSet1(&b, func_00133EC0(obj));
+        cVector_Copy_WSet1(&b, cMatrix_GetTranslation(obj));
         v = &b;
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->data, obj, v);

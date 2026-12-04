@@ -2,6 +2,41 @@
 
 ## Latest verified snapshot (2026-12-04)
 
+Shared API repairs and safer resynthesis retain **11 more translation-unit
+reductions: 4,585 -> 4,574 units**, or 364 fewer than the original 4,938.
+**Checkpoint is fully merged** from seven units into
+`src/SFOGame/Source/Checkpoint.c`, matching its recovered original source
+path. AgentData decreases 29 -> 26 and GameGOBJ 33 -> 31. The confirmed
+original-path complete module count rises **68 -> 69**.
+
+The repairs reconcile iterator pointer depth, text lookup arguments,
+allocator results and typed network callbacks. Older untagged empty
+per-block flush helpers are regenerated instead of being mistaken for
+static functions following a function-generating macro. No byte or section
+ownership check was relaxed.
+
+Three original names are recovered with independent prototype/caller or
+class-vtable evidence: `cMatrix_GetTranslation`,
+`cJointInfo_Limits_InJointSpace_001D2870` and
+`cCharActionMsg_DestinationParams_Pack`. The joint-info suffix distinguishes
+an existing separate copy. Anonymous reported functions decrease
+**1,102 -> 1,099**.
+
+The complete final-path executable still reproduces retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+All **14,348 functions and 3,660,472 code bytes** remain matched. Data stays
+**339,640 / 339,664 bytes**, including the same 24-byte padding gap.
+The canonical/native audit covers **5,069 exact inputs**, with thirteen
+changed-header consumers explicitly rebuilt. The 61 focused merger,
+section-data and source-layout checks pass. Compiler execution stays in WSL;
+Windows rules are regenerated without compiler trials.
+
+Evidence and the accepted plan are preserved under
+`build/agents/copilot_source_merge_20261204_goal/apiclean1/`; see the
+[December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md).
+
+## Previous verified snapshot (2026-12-04, new merge strategies)
+
 New proved data-placement strategies retain **12 more translation-unit
 reductions: 4,597 -> 4,585 units**, or 353 fewer than the original 4,938.
 The accepted groups are in `libgraph`, `libkernl`, `libcdvd`, `libc`,

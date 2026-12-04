@@ -64,6 +64,11 @@ different prototypes, C and C++ blocks declaring the same function). Make the
 prototypes agree (a shared header) and rerun; `-v` prints the compiler's first
 error for every split.
 
+Resynthesis also replaces older untagged empty `merge_flush_<block>` helpers
+with tagged helpers under the same block pragmas. This prevents a preceding
+function-generating macro from being mistaken for a conflicting static
+function; nonempty helpers and helpers named for another block are preserved.
+
 The tool rewrites `config/splat.yaml` and `config/compiler_overrides.json`,
 writes the merged files and deletes the per-function files it merged (and
 directories left empty). It does not touch `include/`, `asm/` or

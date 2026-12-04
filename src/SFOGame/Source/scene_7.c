@@ -17,7 +17,7 @@ struct M { V r[4];
 extern "C" {
 M* cMatrix_InvertRot(M* m);
 int cMatrix_IsZeroTranslation(M* m);
-V* func_00133EC0(M* m);
+V* cMatrix_GetTranslation(M* m);
 void cVector_ctor_cVectorR(V* d, V* s);
 V* cVector_NegateXYZ(V* a);
 V* cVector_Rotate_cMatrixR(V* a, M* b);
@@ -30,7 +30,7 @@ extern "C" M cMatrix_Copy_InvertRotTrans(const M* s)
     V tmp;
     cMatrix_InvertRot(pm);
     if (!cMatrix_IsZeroTranslation(pm)) {
-        cVector_ctor_cVectorR(&tmp, func_00133EC0(pm));
+        cVector_ctor_cVectorR(&tmp, cMatrix_GetTranslation(pm));
         cVector_NegateXYZ(&tmp);
         cVector_Rotate_cMatrixR(&tmp, pm);
         cMatrix_SetTranslation(pm, &tmp);

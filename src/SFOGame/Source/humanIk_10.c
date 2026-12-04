@@ -204,7 +204,7 @@ class cJointLimits_001D2C10 { public: float x, y, z, w; } __attribute__((aligned
 
 class cJointInfo { public: char pad[0x30]; };
 
-extern "C" const cJointLimits_001D2C10& func_001D2870(const cJointInfo* self);
+extern "C" const cJointLimits_001D2C10& cJointInfo_Limits_InJointSpace_001D2870(const cJointInfo* self);
 extern "C" const cQuaternion_001D2C10& cJointInfo_CenterPosition_InBoneSpace(const cJointInfo* self);
 
 struct cPose {
@@ -337,9 +337,9 @@ extern "C" void cHumanIkRoutine_PositionArm(void* self, const cVector_001D2C10& 
         rl = &cLA.Rot();
         nIk_TwoLimbIK(newShoulderRot_Local, newElbowRot_Local, desiredWristPos_SkelSpace,
             *rd, *re,
-            func_001D2870(&shoulderIk->jointInfo), cJointInfo_CenterPosition_InBoneSpace(&shoulderIk->jointInfo),
+            cJointInfo_Limits_InJointSpace_001D2870(&shoulderIk->jointInfo), cJointInfo_CenterPosition_InBoneSpace(&shoulderIk->jointInfo),
             *rh, *ri,
-            func_001D2870(&elbowIk->jointInfo), cJointInfo_CenterPosition_InBoneSpace(&elbowIk->jointInfo),
+            cJointInfo_Limits_InJointSpace_001D2870(&elbowIk->jointInfo), cJointInfo_CenterPosition_InBoneSpace(&elbowIk->jointInfo),
             *rl, *rm);
         if (weight < 1.0f) {
             shoulderIk->limbPose.LocalRot() = Blend(shoulderIk->ikAnim.Rot(), newShoulderRot_Local, weight);

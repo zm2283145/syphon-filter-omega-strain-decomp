@@ -55,7 +55,7 @@ float cVector_Z_void(V4*);
 void cMatrix_SetWithAxisAngle(M4*, float, float, float, float);
 V4 cNode_GetLoc(PNode*);
 int cMoveMsg_Template_1_HasDeltaPosition(Msg* m);
-void* func_00133EC0(void* obj);
+void* cMatrix_GetTranslation(void* obj);
 void cVector_Copy_WSet0(V4* out, void* v);
 void cVector_Copy_WSet1(V4* out, void* v);
 void cMatrix_ctor_cMatrixR_cVectorR(void* data, void* obj, V4* v);
@@ -133,7 +133,7 @@ static inline bool NodeActive(PNode* n) { Obj* o = n->obj; bool r = 0; if (o) { 
 
 
 
-static inline void SetMtx(Msg* m, M4* mtx) { V4 a2; V4 b2; V4* v; if (cMoveMsg_Template_1_HasDeltaPosition(m)) { cVector_Copy_WSet0(&a2, func_00133EC0(mtx)); v = &a2; } else { cVector_Copy_WSet1(&b2, func_00133EC0(mtx)); v = &b2; } cMatrix_ctor_cMatrixR_cVectorR(m->data, mtx, v); }
+static inline void SetMtx(Msg* m, M4* mtx) { V4 a2; V4 b2; V4* v; if (cMoveMsg_Template_1_HasDeltaPosition(m)) { cVector_Copy_WSet0(&a2, cMatrix_GetTranslation(mtx)); v = &a2; } else { cVector_Copy_WSet1(&b2, cMatrix_GetTranslation(mtx)); v = &b2; } cMatrix_ctor_cMatrixR_cVectorR(m->data, mtx, v); }
 static inline void SetPt(Msg* m, M4* id, V4* p) { V4 pt; cVector_Copy_WSet1(&pt, p); cMatrix_ctor_cMatrixR_cVectorR(m->data, id, &pt); }
 static inline void MakeRot(M4* m, const V4& ax, float a) { cMatrix_SetWithAxisAngle(m, cVector_X_void((V4*)&ax), cVector_Y_void((V4*)&ax), cVector_Z_void((V4*)&ax), a); }
 extern "C" void cNetNPC_NextFrame(Self* self, float dt)

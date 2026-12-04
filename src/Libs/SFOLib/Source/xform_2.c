@@ -213,10 +213,10 @@ int cMatrix_IsZeroTranslation(void*); /* merge_units */
 
 
 #if 0 /* merge_units */
-V* func_00133EC0(M* m);
+V* cMatrix_GetTranslation(M* m);
 #endif /* merge_units */
-void* func_00133EC0(void*); /* merge_units */
-#define func_00133EC0(a0) ((V *)func_00133EC0((void *)(a0))) /* merge_units */
+void* cMatrix_GetTranslation(void*); /* merge_units */
+#define cMatrix_GetTranslation(a0) ((V *)cMatrix_GetTranslation((void *)(a0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -306,7 +306,7 @@ extern "C" void cXformNode_RemoveParent(Xform* x, int keep)
 #undef cArray_cXformNodePtr_ConstIterator_opInc /* merge_units */
 #undef cMatrix_InvertRot /* merge_units */
 #undef cMatrix_IsZeroTranslation /* merge_units */
-#undef func_00133EC0 /* merge_units */
+#undef cMatrix_GetTranslation /* merge_units */
 #undef cVector_ctor_cVectorR /* merge_units */
 #undef cVector_NegateXYZ /* merge_units */
 #undef cVector_Rotate_cMatrixR /* merge_units */
@@ -377,9 +377,9 @@ int cMatrix_IsZeroTranslation(M_an_36F390* m);
 
 
 #if 0 /* merge_units */
-V_an_36F390* func_00133EC0(M_an_36F390* m);
+V_an_36F390* cMatrix_GetTranslation(M_an_36F390* m);
 #endif /* merge_units */
-#define func_00133EC0(a0) ((V_an_36F390 *)func_00133EC0((void *)(a0))) /* merge_units */
+#define cMatrix_GetTranslation(a0) ((V_an_36F390 *)cMatrix_GetTranslation((void *)(a0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -468,7 +468,7 @@ extern "C" void cXformNode_SetParent(Xform_an_36F390* x, Xform_an_36F390* parent
 #undef std_vector_cXformNodePtr_push_back /* merge_units */
 #undef cMatrix_InvertRot /* merge_units */
 #undef cMatrix_IsZeroTranslation /* merge_units */
-#undef func_00133EC0 /* merge_units */
+#undef cMatrix_GetTranslation /* merge_units */
 #undef cVector_ctor_cVectorR /* merge_units */
 #undef cVector_NegateXYZ /* merge_units */
 #undef cVector_Rotate_cMatrixR /* merge_units */
@@ -552,9 +552,9 @@ int cMatrix_IsZeroTranslation(M_0036F530* m);
 
 
 #if 0 /* merge_units */
-V_0036F530* func_00133EC0(M_0036F530* m);
+V_0036F530* cMatrix_GetTranslation(M_0036F530* m);
 #endif /* merge_units */
-#define func_00133EC0(a0) ((V_0036F530 *)func_00133EC0((void *)(a0))) /* merge_units */
+#define cMatrix_GetTranslation(a0) ((V_0036F530 *)cMatrix_GetTranslation((void *)(a0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -605,7 +605,7 @@ extern "C" void cXformNode_SetTranslation(Xform_0036F530* x, V_0036F530* t)
         v = *t;
         cMatrix_InvertRot(&m);
         if (!cMatrix_IsZeroTranslation(&m)) {
-            cVector_ctor_cVectorR(&tmp, func_00133EC0(&m));
+            cVector_ctor_cVectorR(&tmp, cMatrix_GetTranslation(&m));
             cVector_NegateXYZ(&tmp);
             cVector_Rotate_cMatrixR(&tmp, &m);
             cMatrix_SetTranslation(&m, &tmp);
@@ -636,7 +636,7 @@ extern "C" void cXformNode_SetTranslation(Xform_0036F530* x, V_0036F530* t)
 #undef cArray_cXformNodePtr_ConstIterator_opInc /* merge_units */
 #undef cMatrix_InvertRot /* merge_units */
 #undef cMatrix_IsZeroTranslation /* merge_units */
-#undef func_00133EC0 /* merge_units */
+#undef cMatrix_GetTranslation /* merge_units */
 #undef cVector_ctor_cVectorR /* merge_units */
 #undef cVector_NegateXYZ /* merge_units */
 #undef cVector_Rotate_cMatrixR /* merge_units */
@@ -836,9 +836,9 @@ int cMatrix_IsZeroTranslation(M_F920* m);
 
 
 #if 0 /* merge_units */
-V_F920* func_00133EC0(M_F920* m);
+V_F920* cMatrix_GetTranslation(M_F920* m);
 #endif /* merge_units */
-#define func_00133EC0(a0) ((V_F920 *)func_00133EC0((void *)(a0))) /* merge_units */
+#define cMatrix_GetTranslation(a0) ((V_F920 *)cMatrix_GetTranslation((void *)(a0))) /* merge_units */
 
 
 
@@ -927,7 +927,7 @@ extern "C" void cXformNode_SetMatrix(Xform_F920* x, M_F920* w)
         cMatrix_InvertRot(&inv);
         if (!cMatrix_IsZeroTranslation(&inv)) {
             V_F920 t;
-            cVector_ctor_cVectorR(&t, func_00133EC0(&inv));
+            cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(&inv));
             cVector_NegateXYZ(&t);
             cVector_Rotate_cMatrixR(&t, &inv);
             cMatrix_SetTranslation(&inv, &t);
@@ -955,7 +955,7 @@ extern "C" void cXformNode_SetMatrix(Xform_F920* x, M_F920* w)
 }
 #undef cMatrix_InvertRot /* merge_units */
 #undef cMatrix_IsZeroTranslation /* merge_units */
-#undef func_00133EC0 /* merge_units */
+#undef cMatrix_GetTranslation /* merge_units */
 #undef cVector_ctor_cVectorR /* merge_units */
 #undef cVector_NegateXYZ /* merge_units */
 #undef cVector_Rotate_cMatrixR /* merge_units */

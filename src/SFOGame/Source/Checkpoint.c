@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/Checkpoint: 5 files, 0022D890-0022D9D0
+ * SFOGame/Source/Checkpoint: 27 files, 0022D890-0022ED30
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -62,6 +62,7 @@ extern "C" void details_compressed_pair_imp_cAllocator_node_compressed_pair_numb
 #endif /* merge_units */
 extern "C" void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_5(char* self); /* merge_units */
 #define details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_5(a0) ((void)details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_5((char *)(a0))) /* merge_units */
+
 
 
 
@@ -197,7 +198,11 @@ extern int D_004F79C0; /* cRespawnMsg key */
 extern int D_004F79C8; /* cRespawnMsg type id */
 extern int D_004F79D0; /* cCheckpoint key */
 extern int D_004F79D8; /* cCheckpoint type id */
+#if 0 /* merge_units */
 extern int Global_SetPlayersCheckpoint(int player, int checkpoint);
+#endif /* merge_units */
+void Global_SetPlayersCheckpoint(); /* merge_units */
+
 extern int* cCheckpoint_SOBJ_getClassId(void);
 extern int* cRespawnMsg_SOBJ_getClassId(void);
 extern int* cNotifyCheckpointMsg_SOBJ_getClassId(void);
@@ -271,3 +276,965 @@ int Script_SetPlayersCheckpoint(CheckpointScriptArg* args) {
 static inline void merge_flush_func_0022DCF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022DCF0 */
+
+/* merge_units: begin func_0022DED0 */
+#pragma push /* merge_units */
+#include "memman_allocate.h"
+#pragma mpwc_relax on
+#if 0 /* merge_units */
+void Alloc_Lock(int);
+#endif /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
+
+#if 0 /* merge_units */
+void EnableIntc(int);
+#endif /* merge_units */
+#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+
+int cMessage_ctor_cMessageNameR(char **, char *);
+int QueueMessage_cMessageR_cSystemP_int(char **, int, int);
+#if 0 /* merge_units */
+int Libc_Strcpy(int, int);
+#endif /* merge_units */
+int Libc_Strcpy(...); /* merge_units */
+
+int cMessage_dtor(char **, int);
+int strlen(const char*);
+int cNetObj_GetPlayer(int);
+extern char D_004A6698[];
+extern char D_004DB8D0[];
+extern char D_004F7930;
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+
+void Global_SetPlayersCheckpoint(int arg1, int arg2) {
+    struct { char * f50[9]; int f74; int f78[2]; } sl;
+    int i;
+    int p;
+    int len;
+    int buf;
+
+    for (i = 0; i < 4; i++) {
+        p = cNetObj_GetPlayer(i);
+        if (p != 0) {
+            len = strlen((const char*)arg2) + 1;
+            if (g_ProfileLockEnabled != 0) {
+                Alloc_Lock(9);
+            }
+            g_ProfileLockDepth += 1;
+            buf = (int)cMemMan_Allocate(0, len, D_004A6698, 0x1E6);
+            if (g_ProfileLockEnabled != 0) {
+                EnableIntc(9);
+            }
+            g_ProfileLockDepth -= 1;
+            Libc_Strcpy(buf, arg2);
+            cMessage_ctor_cMessageNameR(sl.f50, &D_004F7930);
+            sl.f50[0] = D_004DB8D0;
+            sl.f74 = arg1;
+            sl.f78[0] = buf;
+            QueueMessage_cMessageR_cSystemP_int(sl.f50, p, 0);
+            sl.f50[0] = D_004DB8D0;
+            cMessage_dtor(sl.f50, 0);
+        }
+    }
+}
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+static inline void merge_flush_func_0022DED0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022DED0 */
+
+/* merge_units: begin func_0022E030 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * SetCheckpoint script native.
+ */
+
+
+#if 0 /* merge_units */
+extern int Global_SetCheckpoint(int checkpoint, int object, int value);
+#endif /* merge_units */
+void Global_SetCheckpoint(); /* merge_units */
+
+
+
+/* SetCheckpoint(checkpoint, object, value) */
+int Script_SetCheckpoint(CheckpointScriptArg* args) {
+    volatile int value = args[2].i; /* original stack temporary */
+    int checkpoint = cPlayer_SOBJ_convert(args[0].i);
+    int object = cGOBJ_SOBJ_convert(args[1].i);
+    Global_SetCheckpoint(checkpoint, object, value);
+    return 0;
+}
+static inline void merge_flush_func_0022E030(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E030 */
+
+/* merge_units: begin func_0022E080 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+
+
+void Global_SetCheckpoint(char * arg0, int arg1, int arg2) {
+    struct { char * f50[9]; int f74; int f78[2]; } sl;
+    int temp_s0;
+    int temp_s0_2;
+
+    temp_s0 = strlen((const char*)arg2) + 1;
+    if (g_ProfileLockEnabled != 0) {
+        Alloc_Lock(9);
+    }
+    g_ProfileLockDepth += 1;
+    temp_s0_2 = (int)cMemMan_Allocate(0, temp_s0, D_004A6698, 0x1D6);
+    if (g_ProfileLockEnabled != 0) {
+        EnableIntc(9);
+    }
+    g_ProfileLockDepth -= 1;
+    Libc_Strcpy(temp_s0_2, arg2);
+    cMessage_ctor_cMessageNameR(sl.f50, &D_004F7930);
+    sl.f74 = arg1;
+    sl.f78[0] = temp_s0_2;
+    sl.f50[0] = D_004DB8D0;
+    QueueMessage_cMessageR_cSystemP_int(sl.f50, F_(arg0, 0x30, int), 0);
+    sl.f50[0] = D_004DB8D0;
+    cMessage_dtor(sl.f50, 0);
+}
+static inline void merge_flush_func_0022E080(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E080 */
+
+/* merge_units: begin func_0022E1A0 */
+#pragma push /* merge_units */
+typedef struct { char pad[0x30]; void* target; } S;
+#if 0 /* merge_units */
+void Global_ReSpawn(S* s); /* gsynth: defined below */
+#endif /* merge_units */
+void Global_ReSpawn(); /* merge_units */
+
+
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * ReSpawn script native.
+ */
+
+
+#if 0 /* merge_units */
+extern int Global_ReSpawn(int checkpoint);
+#endif /* merge_units */
+void Global_ReSpawn(); /* merge_units */
+
+
+
+
+/* ReSpawn(checkpoint) */
+int Script_ReSpawn(CheckpointScriptArg* args) {
+    Global_ReSpawn(cPlayer_SOBJ_convert(args[0].i));
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0022E1A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E1A0 */
+
+/* merge_units: begin func_0022E1D0 */
+#pragma push /* merge_units */
+typedef struct { void* vtable; char pad[0x18]; int flags; char pad2[4]; int value; char pad3[8]; } Msg;
+
+extern char D_004F7940[];
+#if 0 /* merge_units */
+extern char D_004DB890[];
+#endif /* merge_units */
+#define D_004DB890 ((char*)&D_004DB890) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(Msg* m, void* target, int immediate);
+#endif /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) ((void)QueueMessage_cMessageR_cSystemP_int((char * *)(a0), (int)(a1), (a2))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cMessage_dtor(Msg* m, int flags);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((char * *)(a0), (a1))) /* merge_units */
+
+
+/* Sends a respawn message to the object's target. */
+void Global_ReSpawn(S* s)
+{
+    Msg msg;
+    cMessage_ctor_cMessageNameR(&msg, D_004F7940);
+    msg.value = 0;
+    msg.vtable = D_004DB890;
+    msg.flags = 0x40;
+    QueueMessage_cMessageR_cSystemP_int(&msg, s->target, 0);
+    msg.vtable = D_004DB890;
+    cMessage_dtor(&msg, 0);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004DB890 /* merge_units */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_0022E1D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E1D0 */
+
+/* merge_units: begin func_0022E240 */
+#pragma push /* merge_units */
+#include "net_register_type.h"
+
+typedef struct { int a; } Proto_0022E240;
+extern int D_004F7958;
+#pragma push
+#pragma cplusplus on
+struct Arg22E320;
+#if 0 /* merge_units */
+extern "C" int cRespawnMsg_RespawnMsgCallback(int, int, int, struct Arg22E320*);
+#endif /* merge_units */
+struct Arg22E320; /* merge_units */
+extern "C" int cRespawnMsg_RespawnMsgCallback(int a0, int a1, int a2, Arg22E320* arg); /* merge_units */
+#define cRespawnMsg_RespawnMsgCallback(a0, a1, a2, a3) (cRespawnMsg_RespawnMsgCallback((a0), (a1), (a2), (Arg22E320 *)(a3))) /* merge_units */
+
+#pragma pop
+
+NETREG_BEGIN(cRespawnMsg_InitNet, Proto_0022E240)
+NETREG_FIELD(a, 4, 1)
+NETREG_END(&D_004F7958, cRespawnMsg_RespawnMsgCallback)
+#undef cRespawnMsg_RespawnMsgCallback /* merge_units */
+static inline void merge_flush_func_0022E240(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E240 */
+
+/* merge_units: begin func_0022E2C0 */
+#pragma push /* merge_units */
+#include "message_pack.h"
+#pragma push
+#pragma cplusplus on
+#include "net_recv_guard.h"
+#pragma pop
+
+#define PACK_BODY(e, b) 
+
+DEFINE_MESSAGE_PACK(cRespawnMsg_Pack, 12, D_004F7958, PACK_BODY)
+static inline void merge_flush_func_0022E2C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E2C0 */
+
+/* merge_units: begin func_0022E320 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+typedef struct { char pad[0x10]; void* val; } Node22E320;
+typedef struct { void* vt; int pad[8]; int f24; int pad2[1]; } Evt22E320;
+typedef struct Arg22E320 { int pad; int id; int id2; } Arg22E320;
+extern "C" {
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Evt22E320* e, void* type);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int_int(Evt22E320* e, void* obj, int a, int b);
+#endif /* merge_units */
+void QueueMessage_cMessageR_cSystemP_int_int(void*, void*, int, int); /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMessage_dtor(Evt22E320* e, int f);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((char * *)(a0), (a1))) /* merge_units */
+
+extern char D_0055C7A0[];
+#if 0 /* merge_units */
+extern void std_tree_pair_int_value_compare_find_intR(Node22E320** out, void* map, int* key);
+#endif /* merge_units */
+void std_tree_pair_int_value_compare_find_intR(void*, void*, int*); /* merge_units */
+#define std_tree_pair_int_value_compare_find_intR(a0, a1, a2) (std_tree_pair_int_value_compare_find_intR((void *)(a0), (a1), (a2))) /* merge_units */
+
+extern void std_map_int_netSystemField_end(void* out, void* map);
+#if 0 /* merge_units */
+extern void cAssocArray_int_netSystemField_Iterator_ctor(Node22E320** out, void* in);
+#endif /* merge_units */
+void cAssocArray_int_netSystemField_Iterator_ctor(void*, void*); /* merge_units */
+#define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) (cAssocArray_int_netSystemField_Iterator_ctor((void *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern char D_004DB890[];
+#endif /* merge_units */
+#define D_004DB890 ((char*)&D_004DB890) /* merge_units */
+
+extern unsigned char D_005721D0;
+}
+static inline int Eq22E320(Node22E320* a, Node22E320* b) { return a == b; }
+#pragma push
+#pragma bool off
+#pragma opt_propagation off
+extern "C" int cRespawnMsg_RespawnMsgCallback(int a0, int a1, int a2, Arg22E320* arg) {
+    NetRecvGuard g;
+    if (D_005721D0) {
+        Evt22E320 e;
+        int k[1];
+Node22E320* end[1];
+Node22E320* it[1];
+int tmp[1];
+        Node22E320* n;
+        Arg22E320* a = arg;
+        cMessage_ctor_cMessageNameR(&e, D_004F7940);
+        e.vt = D_004DB890;
+        e.f24 = a->id2;
+        k[0] = a->id;
+        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        n = it[0];
+        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
+        if (Eq22E320(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
+        e.vt = D_004DB890;
+        cMessage_dtor(&e, 0);
+    }
+    return 0xC;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int_int /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef std_tree_pair_int_value_compare_find_intR /* merge_units */
+#undef cAssocArray_int_netSystemField_Iterator_ctor /* merge_units */
+#undef D_004DB890 /* merge_units */
+static inline void merge_flush_func_0022E320(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E320 */
+
+/* merge_units: begin func_0022E420 */
+#pragma push /* merge_units */
+extern int NetRegisterMessageStart(void* reg);
+extern int cMessage_RegisterFields(void* desc);
+extern int NetRegisterMessage(void* type, int version, void* factory);
+extern int D_004F7950;
+#pragma push
+#pragma cplusplus on
+struct Arg0022E4F0;
+#if 0 /* merge_units */
+extern "C" int cNotifyCheckpointMsg_NotifyCheckpointMsgCallback(int, int, int, struct Arg0022E4F0*);
+#endif /* merge_units */
+struct Arg0022E4F0; /* merge_units */
+extern "C" int cNotifyCheckpointMsg_NotifyCheckpointMsgCallback(int a0, int a1, int a2, Arg0022E4F0* arg); /* merge_units */
+#define cNotifyCheckpointMsg_NotifyCheckpointMsgCallback(a0, a1, a2, a3) (cNotifyCheckpointMsg_NotifyCheckpointMsgCallback((a0), (a1), (a2), (Arg0022E4F0 *)(a3))) /* merge_units */
+
+#pragma pop
+unsigned char cNotifyCheckpointMsg_InitNet(void* reg)
+{
+    long long file;
+    unsigned char ok = 0;
+    if (NetRegisterMessageStart(reg) == 0 && cMessage_RegisterFields(&file) != 0 &&
+        NetRegisterMessage(&D_004F7950, 2, cNotifyCheckpointMsg_NotifyCheckpointMsgCallback) == 0)
+        ok = 1;
+    return ok;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cNotifyCheckpointMsg_NotifyCheckpointMsgCallback /* merge_units */
+static inline void merge_flush_func_0022E420(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E420 */
+
+/* merge_units: begin func_0022E490 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+DEFINE_MESSAGE_PACK(cNotifyCheckpointMsg_Pack, 8, D_004F7950, PACK_BODY)
+static inline void merge_flush_func_0022E490(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E490 */
+
+/* merge_units: begin func_0022E4F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+typedef struct { char pad[0x10]; void* val; } Node0022E4F0;
+typedef struct { void* vt; char p4[0x28]; } Evt0022E4F0;
+typedef struct Arg0022E4F0 { char q0[0x4]; int a4; } Arg0022E4F0;
+extern "C" {
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Evt0022E4F0* e, void* type);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0022E4F0* e, void* obj, int a, int b);
+#endif /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMessage_dtor(Evt0022E4F0* e, int f);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((char * *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void std_tree_pair_int_value_compare_find_intR(Node0022E4F0** out, void* map, int* key);
+#endif /* merge_units */
+#define std_tree_pair_int_value_compare_find_intR(a0, a1, a2) (std_tree_pair_int_value_compare_find_intR((void *)(a0), (a1), (a2))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0022E4F0** out, void* in);
+#endif /* merge_units */
+#define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) (cAssocArray_int_netSystemField_Iterator_ctor((void *)(a0), (a1))) /* merge_units */
+
+extern char D_004DB8B0[];
+extern char g_NotifyCheckpointMsgClass[];
+}
+static inline int Eq0022E4F0(Node0022E4F0* a, Node0022E4F0* b) { return a == b; }
+#pragma push
+#pragma bool off
+#pragma opt_propagation off
+extern "C" int cNotifyCheckpointMsg_NotifyCheckpointMsgCallback(int a0, int a1, int a2, Arg0022E4F0* arg) {
+    Arg0022E4F0* a = arg;
+    NetRecvGuard g;
+    if (D_005721D0) {
+        Evt0022E4F0 e;
+        int k[1];
+        Node0022E4F0* end[1];
+        Node0022E4F0* it[1];
+        int tmp[1];
+        Node0022E4F0* n;
+        cMessage_ctor_cMessageNameR(&e, g_NotifyCheckpointMsgClass);
+        e.vt = D_004DB8B0;
+        k[0] = a->a4;
+        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        n = it[0];
+        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
+        if (Eq0022E4F0(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
+        e.vt = D_004DB8B0;
+        cMessage_dtor(&e, 0);
+    }
+    return 0x8;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int_int /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef std_tree_pair_int_value_compare_find_intR /* merge_units */
+#undef cAssocArray_int_netSystemField_Iterator_ctor /* merge_units */
+static inline void merge_flush_func_0022E4F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E4F0 */
+
+/* merge_units: begin func_0022E5E0 */
+#pragma push /* merge_units */
+typedef struct { int a; char name[0x40]; } Proto0022E5E0;
+#if 0 /* merge_units */
+extern int cMessage_RegisterFields(void* d);
+#endif /* merge_units */
+#define cMessage_RegisterFields(a0) (cMessage_RegisterFields((a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int NetMessageField(void* d, void* field, int size, int count);
+#endif /* merge_units */
+#define NetMessageField(a0, a1, a2, a3) (NetMessageField((a0), (a1), (a2), (a3))) /* merge_units */
+
+extern int D_004F7948;
+#pragma push
+#pragma cplusplus on
+struct Arg0022E710;
+#if 0 /* merge_units */
+extern "C" int cAddCheckpointMsg_AddCheckpointCallback(int, int, int, struct Arg0022E710*);
+#endif /* merge_units */
+struct Arg0022E710; /* merge_units */
+extern "C" int cAddCheckpointMsg_AddCheckpointCallback(int a0, int a1, int a2, Arg0022E710* arg); /* merge_units */
+#define cAddCheckpointMsg_AddCheckpointCallback(a0, a1, a2, a3) (cAddCheckpointMsg_AddCheckpointCallback((a0), (a1), (a2), (Arg0022E710 *)(a3))) /* merge_units */
+
+#pragma pop
+unsigned char cAddCheckpointMsg_InitNet(void* reg)
+{
+    struct { long long file; Proto0022E5E0 p; } L;
+    unsigned char ok = 0;
+    if (NetRegisterMessageStart(reg) == 0 && cMessage_RegisterFields(&L.file) != 0 &&
+        NetMessageField(&L.file, &L.p.a, 4, 1) == 0 &&
+        NetMessageField(&L.file, L.p.name, 0x40, 0x40) == 0 &&
+        NetRegisterMessage(&D_004F7948, 2, cAddCheckpointMsg_AddCheckpointCallback) == 0)
+        ok = 1;
+    return ok;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMessage_RegisterFields /* merge_units */
+#undef NetMessageField /* merge_units */
+#undef cAddCheckpointMsg_AddCheckpointCallback /* merge_units */
+static inline void merge_flush_func_0022E5E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E5E0 */
+
+/* merge_units: begin func_0022E680 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+
+char *strncpy(void *, const void *, int);
+
+#undef PACK_BODY /* merge_units */
+#define PACK_BODY(e, b) MP_I(b, 8) = MP_I(MP_P(e, 0x24), 0xC); strncpy(b + 0xC, MP_P(e, 0x28), 0x40);
+
+DEFINE_MESSAGE_PACK(cAddCheckpointMsg_Pack, 76, D_004F7948, PACK_BODY)
+static inline void merge_flush_func_0022E680(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E680 */
+
+/* merge_units: begin func_0022E710 */
+#pragma push /* merge_units */
+typedef struct { char pad[8]; int id; char name[1]; } CkSrc_f4;
+typedef struct { void* vt; char pad4[0x20]; void* node; char* label; } CkMsg_f4;
+CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src); /* gsynth: defined below */
+#pragma cplusplus on
+typedef struct { char pad[0x10]; void* val; } Node0022E710;
+typedef struct { void* vt; char p4[0x28]; } Evt0022E710;
+typedef struct Arg0022E710 { char q0[0x4]; int a4; } Arg0022E710;
+extern "C" {
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Evt0022E710* e, void* type);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0022E710* e, void* obj, int a, int b);
+#endif /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMessage_dtor(Evt0022E710* e, int f);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((char * *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void std_tree_pair_int_value_compare_find_intR(Node0022E710** out, void* map, int* key);
+#endif /* merge_units */
+#define std_tree_pair_int_value_compare_find_intR(a0, a1, a2) (std_tree_pair_int_value_compare_find_intR((void *)(a0), (a1), (a2))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0022E710** out, void* in);
+#endif /* merge_units */
+#define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) (cAssocArray_int_netSystemField_Iterator_ctor((void *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cAddCheckpointMsg_ctor(Evt0022E710* e, Arg0022E710* a);
+#endif /* merge_units */
+CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src); /* merge_units */
+#define cAddCheckpointMsg_ctor(a0, a1) ((void)cAddCheckpointMsg_ctor((CkMsg_f4 *)(a0), (CkSrc_f4 *)(a1))) /* merge_units */
+
+}
+static inline int Eq0022E710(Node0022E710* a, Node0022E710* b) { return a == b; }
+#pragma push
+#pragma bool off
+#pragma opt_propagation off
+extern "C" int cAddCheckpointMsg_AddCheckpointCallback(int a0, int a1, int a2, Arg0022E710* arg) {
+    NetRecvGuard g;
+    Arg0022E710* a; a = arg;
+    if (D_005721D0) {
+        Evt0022E710 e;
+        int k[1];
+        Node0022E710* end[1];
+        Node0022E710* it[1];
+        int tmp[1];
+        Node0022E710* n;
+        
+        cAddCheckpointMsg_ctor(&e, a);
+        k[0] = a->a4;
+        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        n = it[0];
+        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
+        if (Eq0022E710(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
+        e.vt = D_004DB8D0;
+        cMessage_dtor(&e, 0);
+    }
+    return 0x4C;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int_int /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef std_tree_pair_int_value_compare_find_intR /* merge_units */
+#undef cAssocArray_int_netSystemField_Iterator_ctor /* merge_units */
+#undef cAddCheckpointMsg_ctor /* merge_units */
+static inline void merge_flush_func_0022E710(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E710 */
+
+/* merge_units: begin func_0022E800 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern char D_004F7930[];
+#endif /* merge_units */
+#define D_004F7930 ((char*)&D_004F7930) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(void*, void*);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
+
+
+extern void* nGobjManager_LookupGOBJ_cObjectIdR(int*);
+#if 0 /* merge_units */
+extern void Alloc_Lock(int);
+#endif /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void EnableIntc(int);
+#endif /* merge_units */
+#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+static inline void* AllocL_f4(int size, char* file, int line)
+{
+    void* p;
+    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    g_ProfileLockDepth++;
+    p = cMemMan_Allocate(0, size, file, line);
+    if (g_ProfileLockEnabled) EnableIntc(9);
+    g_ProfileLockDepth--;
+    return p;
+}
+CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src)
+{
+    int id[1];
+    int n;
+    cMessage_ctor_cMessageNameR(self, D_004F7930);
+    self->vt = D_004DB8D0;
+    id[0] = src->id;
+    self->node = nGobjManager_LookupGOBJ_cObjectIdR(id);
+    n = strlen(src->name) + 1;
+    self->label = AllocL_f4(n, D_004A6698, 0x81);
+    strncpy(self->label, src->name, n);
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004F7930 /* merge_units */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+static inline void merge_flush_func_0022E800(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E800 */
+
+/* merge_units: begin func_0022E900 */
+#pragma push /* merge_units */
+typedef struct { char pad[0x6C]; float timer; int text; } B8_Ckpt;
+typedef struct { char pad[0x280]; int fonts[1]; } B8_Res;
+extern char D_004F7960;
+extern B8_Res* GetMachine(void);
+extern int cFont_GetStringWidth(int font, int text, int flags);
+extern int GetTextSystem(void);
+extern void cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(int ctx, int text, int font, float* col, int x, int y);
+void cCheckpoint_NextFrame(B8_Ckpt* p, float dt) {
+    float col[4];
+    int w;
+    int font;
+    char idx;
+    float a;
+    if (p->text == 0 || p->timer < 0.0f) return;
+    a = (p->timer < 1.0f) ? p->timer : 1.0f;
+    col[0] = 0.65f;
+    col[1] = 0.7f;
+    col[2] = 1.0f;
+    col[3] = a;
+    idx = D_004F7960;
+    font = *(int*)((unsigned char)idx * 4 + (int)GetMachine() + 0x280);
+    w = cFont_GetStringWidth(font, p->text, 0x200);
+    cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), p->text, font, col, -(w / 2), 0);
+    p->timer -= dt;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0022E900(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022E900 */
+
+/* merge_units: begin func_0022EA20 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_deallocate.h"
+#pragma mpwc_relax on
+
+
+extern "C" {
+int nGlobalization_GetString_charP(...);                            
+int Libc_Strcpy(...);
+}
+#pragma opt_common_subs off
+extern "C" void cCheckpoint_SetString(char * arg0, int arg1) {
+    int temp_s2;
+    int temp_s2_2;
+    int temp_s2_3;
+    int temp_v0;
+
+    temp_s2 = F_(arg0, 0x70, int);
+    if (temp_s2 != 0) {
+        {
+            AllocGuard g;
+        cMemMan_Deallocate(0, (void*)temp_s2, D_004A6698, 0x3F);
+        }
+    }
+    if (arg1 != 0) {
+        F_(arg0, 0x70, int) = arg1;
+    } else {
+        temp_v0 = nGlobalization_GetString_charP("Checkpoint");
+        temp_s2_2 = strlen((const char*)temp_v0) + 1;
+        {
+            AllocGuard g;
+        temp_s2_3 = (int)cMemMan_Allocate(0, temp_s2_2, D_004A6698, 0x47);
+        }
+        F_(arg0, 0x70, int) = temp_s2_3;
+        Libc_Strcpy(F_(arg0, 0x70, int), temp_v0);
+    }
+    F_(arg0, 0x6C, int) = 0x40A00000;
+}
+static inline void merge_flush_func_0022EA20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022EA20 */
+
+/* merge_units: begin func_0022EBA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma mpwc_relax on
+
+
+extern "C" {
+/*fc*/
+                         
+int cGOBJ_dtor(...);                            
+int operator_delete(...);
+extern "C" void cGOBJ_ReceiveDamage();
+extern "C" void cGOBJ_CriticalNextFrame();
+extern "C" void cGOBJ_UpdateMotion();
+extern "C" void cGOBJ_CriticalUpdateMotion();
+extern "C" void cGOBJ_Die();
+extern "C" void cGOBJ_Disable();
+extern "C" void cGOBJ_IsEnabled();
+extern "C" void cGOBJ_Enable();
+extern "C" void cGOBJ_Activate();
+extern "C" void cGOBJ_CreateXform();
+extern "C" void cGOBJ_ScriptGetRealObj();
+extern "C" void cCheckpoint_HandleMessage();
+#if 0 /* merge_units */
+extern "C" void cCheckpoint_getSOBJClassId();
+#endif /* merge_units */
+#define cCheckpoint_getSOBJClassId() ((void)cCheckpoint_getSOBJClassId()) /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void cCheckpoint_ScriptHandleMessage();
+#endif /* merge_units */
+
+extern "C" void cCheckpoint_Init();
+extern "C" void cCheckpoint_Load();
+#if 0 /* merge_units */
+extern "C" void cCheckpoint_NextFrame();
+#endif /* merge_units */
+
+extern "C" void cSystem_ScriptGetObjectId();
+extern "C" void cSystem_SendCreated();
+extern "C" void cSystem_NetEnable();
+extern "C" void cSystem_NetDisable();
+extern "C" void cSystem_IsDeliverable();
+extern "C" void cGOBJ_GetFloorPlane();
+extern "C" void cGOBJ_GetBBox();
+extern "C" void func_00140E90();
+extern "C" void cGOBJ_GetHealthState();
+extern "C" void cGOBJ_IsGeneratorCreated();
+extern "C" void cGOBJ_GetTargetPosition();
+extern "C" void cGOBJ_GetLosPosition();
+extern "C" void cGOBJ_HasHeadset();
+extern "C" void cGOBJ_SetStatus();
+extern "C" void cGOBJ_GetStatus();
+extern "C" void cGOBJ_GetChildList_void();
+extern "C" void cGOBJ_GetChildList_void_2();
+extern "C" void cGOBJ_ScaleBBox();
+extern "C" void cGOBJ_GetTargetPriority();
+extern "C" void cGOBJ_GetMovementState();
+extern "C" void cGOBJ_GetSubTargetAimAdjust();
+extern "C" void cGOBJ_GetNumSubTargets();
+extern "C" void cGOBJ_IsAimed();
+extern "C" void cGOBJ_InitNetwork();
+extern "C" void cGOBJ_IsNetworked();
+extern "C" void cGOBJ_CheckBullet();
+extern "C" void cGOBJ_GetTransform_ForFloorTravel();
+extern "C" void cGOBJ_GetCameraCollisionReferencePoint();
+extern "C" void cGOBJ_GetTransform_ForCameraTracking();
+extern "C" void cGOBJ_GetTransform_ForTeleporting();
+extern "C" void cGOBJ_GetCenterOfMass();
+extern "C" void cGOBJ_GetActivationPoint();
+extern "C" void cGOBJ_v35();
+extern "C" void cGOBJ_GetMatrix();
+extern "C" void cGOBJ_SetTranslation_ResetPhysics();
+extern "C" void cGOBJ_SetRotation_ResetPhysics();
+extern "C" void cGOBJ_SetTransform_ResetPhysics();
+extern "C" void cGOBJ_ApplyTranslation();
+extern "C" void cGOBJ_ApplyLocalRotation();
+extern "C" void cGOBJ_ApplyTransform();
+extern "C" void cGOBJ_SetTranslation();
+extern "C" void cGOBJ_SetRotation();
+extern "C" void cGOBJ_SetTransform();
+extern "C" void cGOBJ_Deactivate();
+extern "C" void cGOBJ_NetDeactivate();
+extern "C" void cGOBJ_NetActivate();
+extern "C" void cGOBJ_Render();
+extern "C" void cGOBJ_ProcessMessage();
+extern void * const D_004DB8F0[];
+}
+extern "C" char * cCheckpoint_dtor(char * arg0, long long arg1) {
+    int temp_s2;
+
+    if (arg0 != NULL) {
+        F_(arg0, 0x0, int) = (int)(&(*(char*)D_004DB8F0));
+        temp_s2 = F_(arg0, 0x70, int);
+        if (temp_s2 != 0) {
+            {
+                AllocGuard g;
+            cMemMan_Deallocate(0, (void*)temp_s2, D_004A6698, 0x38);
+            }
+        }
+        cGOBJ_dtor(arg0, 0);
+        if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
+            operator_delete(arg0);
+        }
+    }
+    return arg0;
+}
+void * const D_004DB8F0[68] = { (void*)0x0, (void*)0x0, (void*)cCheckpoint_dtor, (void*)cCheckpoint_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cCheckpoint_getSOBJClassId, (void*)cCheckpoint_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cCheckpoint_Init, (void*)cCheckpoint_Load, (void*)cCheckpoint_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)func_00140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
+#undef cCheckpoint_getSOBJClassId /* merge_units */
+static inline void merge_flush_func_0022EBA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022EBA0 */
+
+/* merge_units: begin func_0022ECA0 */
+#pragma push /* merge_units */
+typedef struct cCheckpoint {
+    void* vtable;
+    char pad[0x5C];
+    int unk60;
+    int unk64;
+    char pad2[8];
+    int unk70;
+} cCheckpoint;
+
+extern char D_004F7980[];
+#if 0 /* merge_units */
+extern void* const D_004DB8F0[68]; /* cCheckpoint vtable */
+#endif /* merge_units */
+#define D_004DB8F0 ((void * const*)&D_004DB8F0) /* merge_units */
+
+
+
+extern void cGOBJ_ctor(cCheckpoint* self, int* handle, int flags, const char* name);
+
+/* cCheckpoint constructor. */
+cCheckpoint* cCheckpoint_ctor(cCheckpoint* self) {
+    int handle = -1;
+    cGOBJ_ctor(self, &handle, 0, D_004F7980);
+    self->vtable = (void*)D_004DB8F0;
+    self->unk60 = 100;
+    self->unk64 = 100;
+    self->unk70 = 0;
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004DB8F0 /* merge_units */
+static inline void merge_flush_func_0022ECA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022ECA0 */
+
+/* merge_units: begin func_0022ED00 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * SetCheckpointFont script native and its setter.
+ */
+
+
+#if 0 /* merge_units */
+extern unsigned char D_004F7960; /* current checkpoint font index */
+#endif /* merge_units */
+#define D_004F7960 (*(unsigned char*)&D_004F7960) /* merge_units */
+
+extern void Checkpoint_SetFont(int font);
+
+/* SetCheckpointFont(font) */
+int Script_SetCheckpointFont(CheckpointScriptArg* args) {
+    Checkpoint_SetFont(args[0].u8);
+    return 0;
+}
+
+void Checkpoint_SetFont(int font) {
+    D_004F7960 = font;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004F7960 /* merge_units */
+static inline void merge_flush_func_0022ED00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022ED00 */
+
+/* merge_units: begin func_0022ED30 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+#pragma cplusplus on
+
+#if 0 /* merge_units */
+extern "C" char D_004DB8B0[];
+#endif /* merge_units */
+#define D_004DB8B0 ((char*)&D_004DB8B0) /* merge_units */
+
+
+struct Msg_0022ED30 : ClonedMessageBase {
+};
+
+#define CLONE_BODY(p, s) p->vtable = D_004DB8B0;
+
+extern "C" {
+char D_004A67D8[] = "Checkpoint.hh";
+}
+DEFINE_MESSAGE_CLONE(cNotifyCheckpointMsg_Clone, Msg_0022ED30, 36, D_004A67D8, 73, CLONE_BODY)
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004DB8B0 /* merge_units */
+static inline void merge_flush_func_0022ED30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022ED30 */
+
+/* merge_units: begin func_0022EE30 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#if 0 /* merge_units */
+extern "C" char D_004DB8D0[];
+#endif /* merge_units */
+#define D_004DB8D0 ((char*)&D_004DB8D0) /* merge_units */
+
+
+struct Msg_0022EE30 : ClonedMessageBase {
+    int a24;
+    int a28;
+};
+
+#undef CLONE_BODY /* merge_units */
+#define CLONE_BODY(p, s) p->vtable = D_004DB8D0; p->a24 = s->a24; p->a28 = s->a28;
+
+extern "C" {
+char D_004A67E8[] = "Checkpoint.hh";
+}
+DEFINE_MESSAGE_CLONE(cAddCheckpointMsg_Clone, Msg_0022EE30, 44, D_004A67E8, 35, CLONE_BODY)
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004DB8D0 /* merge_units */
+static inline void merge_flush_func_0022EE30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022EE30 */

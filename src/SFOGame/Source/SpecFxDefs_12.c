@@ -43,7 +43,7 @@ struct M;
 extern "C" {
 void cMatrix_InvertRot(M* m);
 int cMatrix_IsZeroTranslation(M* m);
-V* func_00133EC0(M* m);
+V* cMatrix_GetTranslation(M* m);
 void cVector_ctor_cVectorR(V* d, V* s);
 void cVector_NegateXYZ(V* v);
 void cVector_Rotate_cMatrixR(V* v, M* m);
@@ -59,7 +59,7 @@ struct M {
         cMatrix_InvertRot(this);
         if (!cMatrix_IsZeroTranslation(this)) {
             V tr;
-            cVector_ctor_cVectorR(&tr, func_00133EC0(this));
+            cVector_ctor_cVectorR(&tr, cMatrix_GetTranslation(this));
             cVector_NegateXYZ(&tr);
             cVector_Rotate_cMatrixR(&tr, this);
             cMatrix_SetTranslation(this, &tr);

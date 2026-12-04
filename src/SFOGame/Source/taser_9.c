@@ -40,7 +40,7 @@ extern void* cSKM_GOBJ_GetSkeleton_void(Tgt* t);
 extern void cSkeleton_GetBoneToWorldMatrix(M* out, void* skel, signed char code);
 extern void cMatrix_InvertRot(M* m);
 extern int cMatrix_IsZeroTranslation(M* m);
-extern V* func_00133EC0(M* m);
+extern V* cMatrix_GetTranslation(M* m);
 extern V* cVector_ctor_cVectorR(V* d, V* s);
 extern void cVector_NegateXYZ(V* v);
 extern void cVector_Rotate_cMatrixR(V* v, M* m);
@@ -64,7 +64,7 @@ static inline void InvertRigid(M* m)
     cMatrix_InvertRot(m);
     if (!cMatrix_IsZeroTranslation(m)) {
         V t;
-        cVector_ctor_cVectorR(&t, func_00133EC0(m));
+        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));
         cVector_NegateXYZ(&t);
         cVector_Rotate_cMatrixR(&t, m);
         cMatrix_SetTranslation(m, &t);

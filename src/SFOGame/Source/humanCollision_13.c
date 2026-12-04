@@ -339,7 +339,7 @@ void* RootCollection_FindByKey(void*, void*);
 
 V_001E9980* Physical_GetPositionPtr(cPointMass*);
 M cSkeleton_GetBoneToWorldMatrix(void*, int);
-V_001E9980* func_00133EC0(M*);
+V_001E9980* cMatrix_GetTranslation(M*);
 void ActorPhys_AuxiliaryProbe(void*, const cArray&, const V_001E9980*, void*, float);
 void cHumanCollisionRoutine_HandleWaterCollisionIfDetected(cHumanCollisionRoutine*, float);
 }
@@ -378,7 +378,7 @@ struct cHumanCollisionRoutine {
 
     /* one extra level: the bone matrix temp lands in retail's deepest slot */
     V_001E9980* BonePos1() { return BonePos2(); }
-    V_001E9980* BonePos2() { return func_00133EC0(&cSkeleton_GetBoneToWorldMatrix(skeleton, 0)); }
+    V_001E9980* BonePos2() { return cMatrix_GetTranslation(&cSkeleton_GetBoneToWorldMatrix(skeleton, 0)); }
     V_001E9980 GetSphereCenter()
     {
         if (hasGoneThroughFirstPassOfNextFrame)

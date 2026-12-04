@@ -39,6 +39,27 @@ typedef struct cAgentData {
     unsigned char* omega;             /* 0xAF0: flag byte read by Script_cAgentData_HasOmega */
 } cAgentData;
 
+/* Requirement row (28 bytes, built by 0x0032E260). */
+typedef struct AgentRequirementInfo {
+    int text;
+    int id;
+    char flag;
+    int a;
+    int b;
+    int c;
+    int val;
+} AgentRequirementInfo;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+AgentRequirementInfo* cAgentData_tRequirementInfo_ctor(
+    AgentRequirementInfo* self, int id, char flag, const char* key,
+    int a, int b, int c);
+#ifdef __cplusplus
+}
+#endif
+
 /* Objective registration row (24 bytes, built by 0x00330180). */
 typedef struct ObjectiveRow {
     int key;                          /* 0x00: string-pool intern id */

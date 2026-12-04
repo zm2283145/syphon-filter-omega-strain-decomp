@@ -292,7 +292,7 @@ void cMatrix_SetUnit(M_00264720* m);
 
 void cMatrix_InvertRot(M_00264720* m);
 int cMatrix_IsZeroTranslation(M_00264720* m);
-V_00264720* func_00133EC0(M_00264720* m);
+V_00264720* cMatrix_GetTranslation(M_00264720* m);
 void cVector_NegateXYZ(V_00264720* v);
 void cVector_Rotate_cMatrixR(V_00264720* v, M_00264720* m);
 void cMatrix_SetTranslation(M_00264720* m, V_00264720* v);
@@ -322,7 +322,7 @@ static inline void InvertRigid(M_00264720* m)
     cMatrix_InvertRot(m);
     if (!cMatrix_IsZeroTranslation(m)) {
         V_00264720 t;
-        cVector_ctor_cVectorR(&t, func_00133EC0(m));
+        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));
         cVector_NegateXYZ(&t);
         cVector_Rotate_cMatrixR(&t, m);
         cMatrix_SetTranslation(m, &t);

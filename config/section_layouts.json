@@ -751,14 +751,6 @@
       "@168"
     ]
   },
-  "SFOGame/Source/Checkpoint_3": {
-    "merge_data/d_004A66A8": [
-      "@43"
-    ],
-    "merge_data/d_004DB8F0": [
-      "D_004DB8F0"
-    ]
-  },
   "SFOGame/Source/gameGobjController_3": {
     "merge_data/d_004A67F8": [
       "@696",
@@ -2366,17 +2358,6 @@
       "@335"
     ]
   },
-  "SFOGame/Source/Checkpoint": {
-    "merge_data/d_004A6678": [
-      "@135"
-    ],
-    "merge_data/d_004A6688": [
-      "D_004A6688"
-    ],
-    "merge_data/d_004A67C8": [
-      "@177"
-    ]
-  },
   "SFOGame/Source/gameFrontEnd": {
     "merge_data/d_0048C1B0": [
       "dat_0048C1B0"
@@ -2490,6 +2471,36 @@
     ],
     "merge_data/d_004BB490": [
       "section:7:.rodata"
+    ]
+  },
+  "SFOGame/Source/GameGOBJ_12": {
+    "merge_data/d_004A4A28": [
+      "D_004A4A28",
+      "D_004A4A38"
+    ],
+    "merge_data/d_004A4A58": [
+      "D_004A4A58"
+    ]
+  },
+  "SFOGame/Source/Checkpoint": {
+    "merge_data/d_004A6678": [
+      "@135"
+    ],
+    "merge_data/d_004A6688": [
+      "D_004A6688"
+    ],
+    "merge_data/d_004A66A8": [
+      "@650"
+    ],
+    "merge_data/d_004A67C8": [
+      "@177"
+    ],
+    "merge_data/d_004A67D8": [
+      "D_004A67D8",
+      "D_004A67E8"
+    ],
+    "merge_data/d_004DB8F0": [
+      "D_004DB8F0"
     ]
   }
 }

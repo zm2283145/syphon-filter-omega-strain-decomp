@@ -70,7 +70,7 @@ void** cLList_cCAMERA_GOBJPtr_Front(void*); /* merge_units */
 void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(Mtx* m, V* a, V* b, V* c, V* t);
 void cMatrix_InvertRot(Mtx* m);
 int cMatrix_IsZeroTranslation(Mtx* m);
-V* func_00133EC0(Mtx* m);
+V* cMatrix_GetTranslation(Mtx* m);
 void cVector_ctor_cVectorR(V* d, V* s);
 void cVector_NegateXYZ(V* v);
 void cVector_Rotate_cMatrixR(V* v, Mtx* m);
@@ -100,7 +100,7 @@ extern "C" void HudRadar_ComputeMarkerMatrix(void)
             cMatrix_InvertRot(&m);
             if (!cMatrix_IsZeroTranslation(&m)) {
                 V t;
-                cVector_ctor_cVectorR(&t, func_00133EC0(&m));
+                cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(&m));
                 cVector_NegateXYZ(&t);
                 cVector_Rotate_cMatrixR(&t, &m);
                 cMatrix_SetTranslation(&m, &t);

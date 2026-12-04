@@ -657,7 +657,7 @@ extern BwMtx_f3* cMatrix_Transform(BwMtx_f3* a, BwMtx_f3* b);
 
 
 extern void cMatrix_opAssign(BwMtx_f3* d, BwMtx_f3* s);
-extern BwVec_f3* func_00133EC0(BwMtx_f3* m);
+extern BwVec_f3* cMatrix_GetTranslation(BwMtx_f3* m);
 extern void cVector_opSub(BwVec_f3* out, BwVec_f3* a, BwVec_f3* b);
 extern BwVec_f3* cVector_WSet0(BwVec_f3* v);
 extern void cVector_opAssign(BwVec_f3* d, BwVec_f3* s);
@@ -683,7 +683,7 @@ void cGOBJ_UpdateMotion(BwActor_f3* self, float dt)
     dst->changed = !cMatrix_opEq(sx, &dst->xform);
     cMatrix_Copy_InvertRotTrans(&inv, &dst->xform);
     cMatrix_opAssign(&dst->delta, cMatrix_Transform(&inv, sx));
-    cVector_opSub(&diff, func_00133EC0(sx), func_00133EC0(&dst->xform));
+    cVector_opSub(&diff, cMatrix_GetTranslation(sx), cMatrix_GetTranslation(&dst->xform));
     cVector_opAssign(&dst->vel, cVector_WSet0(&diff));
     cVector_opMul(&rate, &dst->vel, 1.0f / dt);
     cVector_opAssign(&dst->velRate, cVector_WSet0(&rate));

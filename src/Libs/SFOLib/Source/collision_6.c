@@ -357,7 +357,7 @@ void cMatrix_MakeLookAtMatrix_cVectorR(cMatrix*, const cVector*);
 void cMatrix_SetUnit(cMatrix*);
 void cMatrix_InvertRot(cMatrix*);
 unsigned char cMatrix_IsZeroTranslation(const cMatrix*);
-const cVector* func_00133EC0(const cMatrix*);
+const cVector* cMatrix_GetTranslation(const cMatrix*);
 void cVector_NegateXYZ(cVector*);
 void cVector_Rotate_cMatrixR(cVector*, const cMatrix*);
 void cMatrix_SetTranslation(cMatrix*, const cVector*);
@@ -392,7 +392,7 @@ static inline void Invert(cMatrix* m)
     cMatrix_InvertRot(m);
     if (!cMatrix_IsZeroTranslation(m)) {
         cVector t;
-        cVector_ctor_cVectorR(&t, func_00133EC0(m));
+        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));
         cVector_NegateXYZ(&t);
         cVector_Rotate_cMatrixR(&t, m);
         cMatrix_SetTranslation(m, &t);

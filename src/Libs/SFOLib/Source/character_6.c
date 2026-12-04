@@ -310,7 +310,7 @@ void cMemMan_Deallocate(int pool, void* p, const char* file, int line);
 cVector func_003E5EF0(const cPlane* plane);
 float func_003E5EE0(const cPlane* plane);
 void func_003E5E80(cPlane* plane, const cVector* point, const cVector* normal);
-cVector* func_00133EC0(cMatrix* m);
+cVector* cMatrix_GetTranslation(cMatrix* m);
 
 }
 static inline cMatrix Inverse(const cMatrix& m) { return cMatrix(m).InvertRotTrans(); }
@@ -336,7 +336,7 @@ static inline void TransformPlane(cPlane& plane, cMatrix& m) {
     cVector n = func_003E5EF0(&plane);
     n.Rotate(m);
     cVector pt = -func_003E5EE0(&plane) * n;
-    pt.Translate(*func_00133EC0(&m));
+    pt.Translate(*cMatrix_GetTranslation(&m));
     func_003E5E80(&plane, &pt, &n);
 }
 static inline int FloatToFixed(float k, float f) { int r = 0; float s = k * f; float t; asm { cvt.w.s t, s; mfc1 r, t } return r; }
@@ -346,7 +346,7 @@ static inline short ToShortR(float f) { return (short)FloatToFixed(8192.0f, f); 
 
 static inline bool FloatsDiffer(const float& l, const float& r) { float rv = r; return l != rv; }
 
-extern "C" int func_003E57B0(Msg* self, int InObjID, unsigned int* nOutMsgID, int nSendTime, int nUseTime, int nSizeOfBuffer, unsigned char* ucOutStream)
+extern "C" int cCharActionMsg_DestinationParams_Pack(Msg* self, int InObjID, unsigned int* nOutMsgID, int nSendTime, int nUseTime, int nSizeOfBuffer, unsigned char* ucOutStream)
 {
     int nSizeOfData = -1;
     if (!D_0055A228) {

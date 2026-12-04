@@ -73,7 +73,7 @@ V2B20* cVector_ctor_cVectorR(V2B20* d, V2B20* s);
 void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(M2B20* m, V2B20* a, V2B20* b, V2B20* c, V2B20* t);
 void cMatrix_InvertRot(M2B20* m);
 int cMatrix_IsZeroTranslation(M2B20* m);
-V2B20* func_00133EC0(M2B20* m);
+V2B20* cMatrix_GetTranslation(M2B20* m);
 void cVector_NegateXYZ(V2B20* v);
 void cVector_Rotate_cMatrixR(V2B20* v, M2B20* m);
 void cMatrix_SetTranslation(M2B20* m, V2B20* v);
@@ -118,7 +118,7 @@ extern "C" void BuildLookatMatrix(V2B20* pos, V2B20* dir, M2B20* m)
     cMatrix_InvertRot(m);
     if (!cMatrix_IsZeroTranslation(m)) {
         V2B20 t;
-        cVector_ctor_cVectorR(&t, func_00133EC0(m));
+        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));
         cVector_NegateXYZ(&t);
         cVector_Rotate_cMatrixR(&t, m);
         cMatrix_SetTranslation(m, &t);

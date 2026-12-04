@@ -172,7 +172,7 @@ void cHuman_SetDeaf(Actor_00259880*, int, float);
 void cHuman_SetBlinded(Actor_00259880*, int, float);
 void cMatrix_InvertRot(M*);
 int cMatrix_IsZeroTranslation(M*);
-V_00259880* func_00133EC0(M*);
+V_00259880* cMatrix_GetTranslation(M*);
 V_00259880* cVector_ctor_cVectorR(V_00259880*, const V_00259880*);
 void cVector_NegateXYZ(V_00259880*);
 void cVector_Rotate_cMatrixR(V_00259880*, M*);
@@ -226,7 +226,7 @@ static inline void Xform(V_00259880* v, M* m) {
 static inline void FixTrans(M* m) {
     if (!cMatrix_IsZeroTranslation(m)) {
         V_00259880 t;
-        cVector_ctor_cVectorR(&t, func_00133EC0(m));
+        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));
         cVector_NegateXYZ(&t);
         cVector_Rotate_cMatrixR(&t, m);
         cMatrix_SetTranslation(m, &t);

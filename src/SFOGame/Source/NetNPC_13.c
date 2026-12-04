@@ -183,7 +183,7 @@ extern float cVector_Z_void(V4*);
 extern void cMatrix_SetWithAxisAngle(M4*, float, float, float, float);
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
 extern int cMoveMsg_Template_1_HasDeltaPosition(Msg* m);
-extern void* func_00133EC0(void* obj);
+extern void* cMatrix_GetTranslation(void* obj);
 extern void cVector_Copy_WSet0(V4* out, void* v);
 extern void cVector_Copy_WSet1(V4* out, void* v);
 extern void cMatrix_ctor_cMatrixR_cVectorR(void* data, void* obj, V4* v);
@@ -242,10 +242,10 @@ extern "C" void cNetNPC_Activate(Self* self)
                 m->vtable = D_004D9360;
                 m->b24 = 2;
                 if (cMoveMsg_Template_1_HasDeltaPosition(m)) {
-                    cVector_Copy_WSet0(&a2, func_00133EC0(&mtx));
+                    cVector_Copy_WSet0(&a2, cMatrix_GetTranslation(&mtx));
                     v = &a2;
                 } else {
-                    cVector_Copy_WSet1(&b2, func_00133EC0(&mtx));
+                    cVector_Copy_WSet1(&b2, cMatrix_GetTranslation(&mtx));
                     v = &b2;
                 }
                 cMatrix_ctor_cMatrixR_cVectorR(m->data, &mtx, v);

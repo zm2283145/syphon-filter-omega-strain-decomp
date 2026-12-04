@@ -343,7 +343,7 @@ static inline cVector SubC(const cVector& a, const cVector& b) { return a - b; }
 class cJointLimits { public: float x, y, z, w; } __attribute__((aligned(16)));
 class cJointInfo { public: cJointLimits limits_InJointSpace; cQuaternion jointSpaceToBoneSpaceTransform; cQuaternion boneSpaceToJointSpaceTransform; };
 
-extern "C" const cJointLimits& func_001D2870(const cJointInfo* self);
+extern "C" const cJointLimits& cJointInfo_Limits_InJointSpace_001D2870(const cJointInfo* self);
 extern "C" const cQuaternion& cJointInfo_CenterPosition_InBoneSpace(const cJointInfo* self);
 
 struct cPose {
@@ -442,9 +442,9 @@ extern "C" void cHumanIkRoutine_PositionLeg(nHumanIk::cHumanIkRoutine* self, con
         pa1 = &sideHipIk->limbPose.LocalRot();
         nIk_TwoLimbIK(*pa1, *pa2, desiredToePos_SkelSpace,
             *pa4, *pa5,
-            func_001D2870(&sideHipIk->jointInfo), cJointInfo_CenterPosition_InBoneSpace(&sideHipIk->jointInfo),
+            cJointInfo_Limits_InJointSpace_001D2870(&sideHipIk->jointInfo), cJointInfo_CenterPosition_InBoneSpace(&sideHipIk->jointInfo),
             *pa8, newKneeRot_Local,
-            func_001D2870(&kneeIk->jointInfo), cJointInfo_CenterPosition_InBoneSpace(&kneeIk->jointInfo),
+            cJointInfo_Limits_InJointSpace_001D2870(&kneeIk->jointInfo), cJointInfo_CenterPosition_InBoneSpace(&kneeIk->jointInfo),
             *pa12, newToePos_SkelSpace);
         ankleIk->limbPose.LocalRot() = ankleIk->lookAt.LocalRot();
         cBoneIk_LimbPose_CalculateSkelSpaceInfo(sideHipIk);

@@ -15,7 +15,7 @@ extern void cCharActionMsg_Vector_Pack();
 extern void cCharActionMsg_Vector_dtor();
 extern void cGeneratorMessage_dtor();
 extern void cMessage_getSOBJClassId();
-extern void func_003E57B0();
+extern void cCharActionMsg_DestinationParams_Pack();
 
 void *D_004E00E0[8] = {
     0, 0, &cCharActionMsg_InteractParams_dtor, &cCharActionMsg_InteractParams_Clone,
@@ -24,7 +24,7 @@ void *D_004E00E0[8] = {
 
 void *D_004E0100[8] = {
     0, 0, &cGeneratorMessage_dtor, &cCharActionMsg_DestinationParams_Clone,
-    &func_003E57B0, &cMessage_getSOBJClassId, 0, 0,
+    &cCharActionMsg_DestinationParams_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
 void *D_004E0120[8] = {

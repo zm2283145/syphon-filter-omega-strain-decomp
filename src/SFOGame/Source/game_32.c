@@ -244,7 +244,7 @@ typedef __int128 Q128;
 int cSkeleton_GetBoneToWorldMatrix(...);         
 int Physical_GetPositionPtr(...);                
 int cVector_opAdd(...);                    
-int func_00133EC0(...);                             
+int cMatrix_GetTranslation(...);                             
 }
 extern "C" void cHuman_GetActivationPoint(Q128 * volatile sp2C, char * arg1) {
     char * temp_s0;
@@ -256,7 +256,7 @@ extern "C" void cHuman_GetActivationPoint(Q128 * volatile sp2C, char * arg1) {
             cVector_opAdd(sp2C, Physical_GetPositionPtr(temp_s0 + 0x2E0), temp_s0 + 0x380);
         } else {
             Q128 sp30[4]; cSkeleton_GetBoneToWorldMatrix(sp30, F_(temp_s0, 0x8, int), 0);
-            cVector_opAdd(sp2C, func_00133EC0(sp30), temp_s0 + 0x380);
+            cVector_opAdd(sp2C, cMatrix_GetTranslation(sp30), temp_s0 + 0x380);
         }
         return;
     }

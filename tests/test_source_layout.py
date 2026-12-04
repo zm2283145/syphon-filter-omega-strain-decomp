@@ -205,6 +205,34 @@ class ReadChunksTests(unittest.TestCase):
         self.assertEqual(t.count("merge_flush_func_00100000"), 1)
         self.assertIn(mu.TAG, t.split("merge_flush_func_00100000")[1].split("\n")[0])
 
+    def test_legacy_flush_after_macro_is_regenerated(self):
+        text = '#define DEFINE_CLONE(name) int name(void) { return 1; }\n'
+        for label, name, args in [("func_00100000", "a", ""), ("func_00100010", "b", "void")]:
+            text += (f"/* merge_units: begin {label} */\nDEFINE_CLONE({name})\n"
+                     f"static inline void merge_flush_{label}({args}) {{}}\n"
+                     f"/* merge_units: end {label} */\n")
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "x.c"
+            p.write_text(text)
+            chunks = mu.read_chunks(p, "mw")
+        self.assertTrue(all("merge_flush_" not in c.text for c in chunks))
+        merged = mu.synthesize(chunks, mu.ROOT / "include", True, "t")
+        self.assertIn("DEFINE_CLONE(a)", merged)
+        self.assertIn("DEFINE_CLONE(b)", merged)
+        self.assertNotIn("DEFINE_CLONE_00100010", merged)
+        for c in chunks:
+            self.assertEqual(merged.count("merge_flush_" + c.label), 1)
+            self.assertIn(f"merge_flush_{c.label}(void) {{}} {mu.TAG}", merged)
+
+    def test_nonempty_and_other_blocks_helpers_are_preserved(self):
+        body = ("static inline void merge_flush_func_00100000(void) { return; }\n"
+                "static inline void merge_flush_func_00100010(void) {}\n")
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "x.c"
+            p.write_text("/* merge_units: begin func_00100000 */\n" + body
+                         + "/* merge_units: end func_00100000 */\n")
+            self.assertEqual(mu.read_chunks(p, "mw")[0].text, body)
+
     def test_knr_declaration_before_a_differing_definition(self):
         a = mu.Chunk("func_00100000", "struct A; void f(struct A *p);\nvoid g(void) { f(0); }\n", "mw", False)
         b = mu.Chunk("func_00100010", "struct B { int x; };\nvoid f(struct B *p) { p->x = 0; }\n", "mw", False)

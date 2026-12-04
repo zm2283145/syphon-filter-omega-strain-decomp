@@ -188,7 +188,7 @@ extern char D_004DAE30[];
 LNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* p);
 Mtx* cMatrix_InvertRot(Mtx* d);
 unsigned char cMatrix_IsZeroTranslation(Mtx* m);
-V4* func_00133EC0(Mtx* m);
+V4* cMatrix_GetTranslation(Mtx* m);
 V4* cVector_ctor_cVectorR(V4* d, V4* s);
 V4* cVector_NegateXYZ(V4* v);
 V4* cVector_Rotate_cMatrixR(V4* v, Mtx* m);
@@ -203,7 +203,7 @@ static inline void InvRT(Mtx* m)
 {
     if (!cMatrix_IsZeroTranslation(m)) {
         V4 t;
-        cVector_ctor_cVectorR(&t, func_00133EC0(m));
+        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));
         cVector_NegateXYZ(&t);
         cVector_Rotate_cMatrixR(&t, m);
         cMatrix_SetTranslation(m, &t);

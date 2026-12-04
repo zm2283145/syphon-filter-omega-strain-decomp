@@ -20,7 +20,7 @@ extern void* cQuaternion_opAssign(Vec16* v, void* src);
 extern void* cJointInfo_BoneSpaceToJointSpaceTransform(void* inner);
 extern void cQuaternion_Rotate(void* dst, void* m);
 extern void nIk_NegateIfDotProductNegative(Vec16* a, Vec16* b);
-extern void* func_001D2870(void* inner);
+extern void* cJointInfo_Limits_InJointSpace_001D2870(void* inner);
 extern void nIk_ApplyJointLimits(void* out, Vec16* v, void* m);
 #if 0 /* merge_units */
 extern void* cJointInfo_JointSpaceToBoneSpaceTransform(void* inner);
@@ -48,7 +48,7 @@ void cHumanIkRoutine_OrientHand(Obj1D2* self, void* point, int idx)
     r = cQuaternion_opAssign(&b, pos);
     cQuaternion_Rotate(r, cJointInfo_BoneSpaceToJointSpaceTransform(slot->inner));
     nIk_NegateIfDotProductNegative(&a, &b);
-    nIk_ApplyJointLimits(out, &a, func_001D2870(slot->inner));
+    nIk_ApplyJointLimits(out, &a, cJointInfo_Limits_InJointSpace_001D2870(slot->inner));
     cQuaternion_Rotate(out, cJointInfo_JointSpaceToBoneSpaceTransform(slot->inner));
     cBoneIk_LimbPose_CalculateSkelSpaceInfo(slot);
 }

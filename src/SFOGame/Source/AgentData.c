@@ -13,6 +13,7 @@
  */
 
 #include "types.h"
+#include "AgentData_types.h"
 
 int gsmDecode(void) {
     return -1;
@@ -23,20 +24,14 @@ static inline void merge_flush_func_0032E140(void) {} /* merge_units */
 
 /* merge_units: begin func_0032E150 */
 #pragma push /* merge_units */
-typedef union ScriptArg {
-    int i;
-    float f;
-    void* p;
-} ScriptArg;
-
 #if 0 /* merge_units */
-extern void Objective_AddGlobal(int);
+extern int Objective_AddGlobal(int);
 #endif /* merge_units */
 int Objective_AddGlobal(); /* merge_units */
 
 
 /* Script native: adds an objective by id. */
-int Game_AddObjective(ScriptArg* args) {
+int Game_AddObjective(AgentScriptArg* args) {
     volatile int id = args[0].i;
     Objective_AddGlobal(id);
     return 0;
@@ -70,11 +65,10 @@ static inline void merge_flush_func_0032E180(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct { char data[0x1C]; } OmegaReq;
 extern char D_00532BB0[];
-extern void* cAgentData_tRequirementInfo_ctor(OmegaReq* r, int a, int zero, int e, int b, int c, int d);
-extern void cArray_tRequirementInfo_PushBackActual(void* registry, void* item);
+extern int cArray_tRequirementInfo_PushBackActual(Vec28* registry, Elem28* item);
 
 /* Script native: builds an Omega requirement from args[0..4] and registers it; returns 0. */
-int Script_cAgentData__RegisterOmegaReq_2(ScriptArg* args)
+int Script_cAgentData__RegisterOmegaReq_2(AgentScriptArg* args)
 {
     OmegaReq r;
     int p4[1];
@@ -87,7 +81,7 @@ int Script_cAgentData__RegisterOmegaReq_2(ScriptArg* args)
     p2[0] = args[2].i;
     p1[0] = args[1].i;
     p0[0] = args[0].i;
-    cArray_tRequirementInfo_PushBackActual(D_00532BB0, cAgentData_tRequirementInfo_ctor(&r, *(int*)p0, 0, *(int*)p4, *(int*)p1, *(int*)p2, *(int*)p3));
+    cArray_tRequirementInfo_PushBackActual((Vec28*)D_00532BB0, (Elem28*)cAgentData_tRequirementInfo_ctor((AgentRequirementInfo*)&r, *(int*)p0, 0, (const char*)*(int*)p4, *(int*)p1, *(int*)p2, *(int*)p3));
     return 0;
 }
 static inline void merge_flush_func_0032E1C0(void) {} /* merge_units */

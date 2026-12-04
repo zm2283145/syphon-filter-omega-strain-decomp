@@ -560,6 +560,9 @@ def read_chunks(path, kind):
         m = END.match(l)
         if m and cur is not None:
             body = [x for x in cur if not x.rstrip().endswith(TAG)]
+            flush = re.compile(r"\s*static inline void merge_flush_" + re.escape(label)
+                               + r"\((?:void)?\)\s*\{\s*\}\s*")
+            body = [x for x in body if not flush.fullmatch(x)]
             t = "\n".join(body).strip("\n") + "\n"
             chunks.append(Chunk(label, t, kind, is_cpp(t)))
             cur = None; continue

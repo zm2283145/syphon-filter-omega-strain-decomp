@@ -33,7 +33,7 @@ extern "C" {
 V* cVector_ctor_cVectorR(V* d, V* s);
 void cMatrix_InvertRot(M* m);
 int cMatrix_IsZeroTranslation(M* m);
-V* func_00133EC0(M* m);
+V* cMatrix_GetTranslation(M* m);
 void cVector_NegateXYZ(V* v);
 void cVector_Rotate_cMatrixR(V* v, M* m);
 void cMatrix_SetTranslation(M* m, V* v);
@@ -45,7 +45,7 @@ static inline void InvertRigid(M* m)
     cMatrix_InvertRot(m);
     if (!cMatrix_IsZeroTranslation(m)) {
         V t;
-        cVector_ctor_cVectorR(&t, func_00133EC0(m));
+        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));
         cVector_NegateXYZ(&t);
         cVector_Rotate_cMatrixR(&t, m);
         cMatrix_SetTranslation(m, &t);

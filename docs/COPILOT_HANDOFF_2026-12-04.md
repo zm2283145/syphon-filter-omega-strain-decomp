@@ -1,6 +1,65 @@
 # GitHub Copilot handoff · December 4, 2026
 
-## Current continuation: new merge strategies
+## Current continuation: shared APIs and legacy resynthesis
+
+The follow-up to `ca239678` retains **11 reductions: 4,585 -> 4,574 units**.
+Four accepted groups absorb fifteen units. Checkpoint decreases **7 -> 1**
+and is complete at `src/SFOGame/Source/Checkpoint.c`, the recovered
+`SFOGame/Source/Checkpoint.cc` location under this repository's `.c`
+convention. AgentData decreases **29 -> 26** and GameGOBJ **33 -> 31**.
+The original-path inventory now confirms **69 complete modules**, with no
+required moves; five other complete library modules remain explicitly inferred.
+
+Targeted source repairs preserve the actual allocator return/lock APIs,
+use typed C++ payload forwards for network callbacks, distinguish message
+identifier values from their addresses, and correct iterator pointer depth
+and globalization text arguments. AgentData also shares a requirement-row
+view and its constructor declaration; syntax progress on those earlier
+boundaries still ends in code differences, so those merges are deferred.
+The bit-array chunk-count caller now agrees with the existing no-argument
+definition and retains identical bytes.
+
+`read_chunks` now recognizes an older empty `merge_flush_<own-block>`
+helper even without the generated-line tag. Resynthesis regenerates it
+under its original block pragmas. Otherwise, a preceding function-generating
+macro can be misclassified as a conflicting static function and renamed to
+an undefined macro. Nonempty helpers and differently named helpers remain
+untouched. This also unlocks the GameGOBJ group; no placement or comparison
+checks are weakened.
+
+The complete final-path executable reproduces retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+All **14,348 functions and 3,660,472 code bytes** remain matched. Data stays
+**339,640 / 339,664 bytes**, with the same 24-byte padding gap.
+The canonical/native proof covers **5,069 exact inputs**, with
+`configure.py` checked separately, and explicitly rebuilds thirteen consumers
+of the changed header. The 61 focused source-layout, section-data and merger
+checks pass. Windows configuration is refreshed without compiling there.
+
+The separate naming agent recovers three methods:
+
+| Retail address | Flattened source name | Independent evidence |
+| --- | --- | --- |
+| `00133EC0` | `cMatrix_GetTranslation` | Both named prototype bodies match; the named activation-point callers corroborate the matrix argument and call target. |
+| `001D2870` | `cJointInfo_Limits_InJointSpace_001D2870` | Both named prototype bodies match; corresponding PositionLeg call sites identify this retained copy. |
+| `003E57B0` | `cCharActionMsg_DestinationParams_Pack` | The named class vtable selects Pack at offset `+0x10` in both prototypes and retail. |
+
+Keep the joint-info address suffix: the unsuffixed flattened name already
+belongs to the separate `001A7DE0` copy. The Pack prototype bodies differ,
+so its identity follows the class/vtable correspondence, not body equality.
+The old earlier-map suggestion that `00133EC0` is `cPlayer::IsPlayer` is
+incorrect; the named getter and caller provide independent contrary evidence.
+All renamed definition units individually match, and all declarations,
+macro aliases and live references are updated. The full-image proof includes
+these changes. Anonymous reported functions decrease **1,102 -> 1,099**.
+
+Evidence is preserved under
+`build/agents/copilot_source_merge_20261204_goal/apiclean1/`, including
+`scan-final.log` (the complete pass plus refreshed affected-module results),
+`accepted-plan.json`, individual controls, the name-recovery evidence,
+`native-final/receipt.json`, and the source-layout inventory.
+
+## Previous continuation: new merge strategies
 
 The user requested further merging after the previous automatic fixed point.
 The first new-strategy pass retains **12 reductions: 4,597 -> 4,585 units**,

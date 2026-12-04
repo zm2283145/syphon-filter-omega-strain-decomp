@@ -450,7 +450,7 @@ void* cJointInfo_CenterPosition_InBoneSpace(char* self) {
     return self + 16;
 }
 
-void* func_001D2870(void* self) {
+void* cJointInfo_Limits_InJointSpace_001D2870(void* self) {
     return self;
 }
 static inline void merge_flush_func_001D2860(void) {} /* merge_units */

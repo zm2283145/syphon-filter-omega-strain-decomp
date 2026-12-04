@@ -14,7 +14,7 @@
 
 #include "types.h"
 
-void* func_00133EC0(char* self) {
+void* cMatrix_GetTranslation(char* self) {
     return self + 48;
 }
 static inline void merge_flush_func_00133EC0(void) {} /* merge_units */

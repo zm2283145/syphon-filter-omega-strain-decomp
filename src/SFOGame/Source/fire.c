@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/fire: 11 files, 00261BD0-002624A0
+ * SFOGame/Source/fire: 12 files, 00261BD0-002625B0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -48,11 +48,13 @@ extern void cMessage_ctor_cMessageNameR(Msg_261C90* m, void* type);
 
 
 
+
 extern void cDisableMsg_SendDisabled(Msg_261C90* m, int id, int x);
 #if 0 /* merge_units */
 extern void cMessage_dtor(Msg_261C90* m, int flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((ToggleEventMsg *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -85,11 +87,11 @@ static inline void merge_flush_func_00261C90(void) {}
  */
 
 
-void cFireObj_NetEnable(cFireObj* self) {
+void cFireObj_NetEnable(FireLitState* self) {
     self->lit = 1;
 }
 
-void cFireObj_NetDisable(cFireObj* self) {
+void cFireObj_NetDisable(FireLitState* self) {
     self->lit = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -221,7 +223,7 @@ static inline float Abs_FO(float x) { float r = 0.0f; asm { abs.s r, x } return 
 static inline float Max_FO(float a, float b) { float r = 0.0f; asm { max.s r, a, b } return r; }
 static inline float Min_FO(float a, float b) { float r = 0.0f; asm { min.s r, a, b } return r; }
 
-struct cSubclassId { int id; bool operator==(const cSubclassId& o) const { int k = o.id; return id == k; } };
+struct FireSubclassIdView { int id; bool operator==(const FireSubclassIdView& o) const { int k = o.id; return id == k; } };
 
 struct cGobjController {
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
@@ -235,7 +237,7 @@ struct cGobjController {
 
 #define V8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
 
-struct cGOBJ {
+struct FireGobjView {
     V8(a) V8(b) V8(c) V8(d) V8(e) V8(f)
     virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3(); virtual void g4(); virtual void g5(); virtual void g6();
     virtual cVector GetPosition();
@@ -252,10 +254,10 @@ struct cGOBJ {
     unsigned char mActiveFlag;
     unsigned char mStreamingFlag;
     char pad2F[0x4C - 0x2F];
-    cSubclassId mSubclassId;
+    FireSubclassIdView mSubclassId;
     char pad50[8];
     cGobjController* mController;
-    cGOBJ* m_AllAboard;
+    FireGobjView* m_AllAboard;
     bool IsNotStreaming() const { return !(bool)mStreamingFlag; }
     bool IsActive() const {
         bool r = false;
@@ -266,30 +268,30 @@ struct cGOBJ {
     }
 };
 
-struct cHuman : cGOBJ {
+struct cHuman : FireGobjView {
     char pad60[0x33A5 - 0x60];
     unsigned char mFlag33A5;
 };
 
-struct cSafePtr {
-    cGOBJ* mPtr;
+struct FireOwnerPtrView {
+    FireGobjView* mPtr;
     int mSerial;
     bool SerialOK() const { return mPtr->mSerial == mSerial; }
     bool IsValid() const { return !(bool)mPtr || SerialOK(); }
-    cGOBJ* Get() const { return IsValid() ? mPtr : 0; }
+    FireGobjView* Get() const { return IsValid() ? mPtr : 0; }
 };
 
 struct cLListNode {
     cLListNode* prev;
     cLListNode* next;
-    cSafePtr data;
+    FireOwnerPtrView data;
 };
 
 struct cConstLListIterator {
     cLListNode* n;
     cConstLListIterator() {}
     cConstLListIterator(cLListNode* p) : n(p) {}
-    const cSafePtr& operator*() const { return n->data; }
+    const FireOwnerPtrView& operator*() const { return n->data; }
     bool operator!=(const cConstLListIterator& o) const { return n != o.n; }
     cConstLListIterator PostInc() { cConstLListIterator t = *this; n = n->next; return t; }
     cConstLListIterator operator++(int) { cConstLListIterator r = PostInc(); return r; }
@@ -304,21 +306,21 @@ struct cLList {
     cConstLListIterator end() { cConstLListIterator it(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(mImpl)); return it; }
 };
 
-struct cFireObj_00261DF0 : cGOBJ {
+struct cFireObj_00261DF0 : FireGobjView {
     int mDamagePerSecond;
     char pad64[0xC];
     cVector mCenter;
     cVector mRad;
-    cSafePtr mOwner;
+    FireOwnerPtrView mOwner;
 };
 
 extern "C" {
 extern float D_0048B0E8;
-extern cSubclassId g_HumanActorClassKey;
+extern FireSubclassIdView g_HumanActorClassKey;
 extern cLList D_004F78DC;
 }
 
-static inline const cSubclassId& HumanKey() { return g_HumanActorClassKey; }
+static inline const FireSubclassIdView& HumanKey() { return g_HumanActorClassKey; }
 extern "C" void cFireObj_NextFrame(cFireObj_00261DF0* self, float timeStep)
 {
     if (self->mEnabled) {
@@ -333,7 +335,7 @@ extern "C" void cFireObj_NextFrame(cFireObj_00261DF0* self, float timeStep)
         cVector halfRad = self->mRad * 0.5f;
         cVector dangerRad = self->mRad + cVector(D_0048B0E8, D_0048B0E8, D_0048B0E8, 0.0f);
         for (; targ != end; targ++) {
-            cGOBJ* gobj = (*targ).Get();
+            FireGobjView* gobj = (*targ).Get();
             if (!gobj) continue;
             if (!gobj->IsActive()) continue;
             if (gobj == self->mOwner.Get()) continue;
@@ -414,6 +416,7 @@ extern int D_0048B0E0;
 #endif /* merge_units */
 #define D_0048B0E0 (*(int*)&D_0048B0E0) /* merge_units */
 
+
 void nGobjManager_GetNextId(int* out, int kind);
 void cGOBJ_ctor(void* p, int* id, int a, int* b);
 void nGobjManager_AddGOBJ(Fire24* p);
@@ -443,3 +446,321 @@ extern "C" Fire24* cFireObj_ctor_cGOBJP_float_float(Fire24* s, Own24* o, float r
 static inline void merge_flush_func_002624A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002624A0 */
+
+/* merge_units: begin func_002625B0 */
+#pragma push /* merge_units */
+/*
+ * cFireObj::cFireObj(cPopulation&) - SFOGame/Source/fire.cc, 0x002625B0 (matched, byte-identical with retail).
+ *
+ * Rebuilt from the prototype (SCUS_973.97) debug info, whose body is identical to retail modulo relocations:
+ * locals tempx, tempy, tempz, levelID, itemID, min, max, actCount, oid, intensity, i (+ lid/iid/terrObj in the loop),
+ * line table: one statement each for `mCenter = (max + min) * 0.5f;` and `mRad = (max - min) * 0.5f;`.
+ *
+ * Pragmas: cplusplus on, RTTI off, inline_depth(8) (the same depth the cFireObj::NextFrame block of fire.c uses;
+ * without it the cVector operators are not expanded), enumsalwaysint off for the class enums.
+ *
+ * Code-shape devices (none changes behaviour):
+ * - cVector::operator* forwards to Scaled(), which owns `result` and calls VU0Scale: the extra inline level puts the
+ *   four `result` slots in retail order (add 128, scale 112, sub 96, scale 80).
+ * - VU0Scale declares source, dest, reg in that order; `u_long128 reg = 0` is retail's dead `paddub v0,zero,zero`
+ *   (same idiom as humanIk_8.c / GuiWeaponDisplay_3.c).
+ * - operator+ / operator- return through the tagged copy constructor cVector(const cVector&, short), whose asm uses
+ *   the source-pointer register as the lq/sq data register (retail `lq a0,0(a0)`). It is the helper already used
+ *   for the same retail pattern in GuiWeaponDisplay_3.c (V4(const V4&, short)).
+ * - the network owner lookup is split into the inline helpers IsHost, MyClientIndex and HostClientIndex; the peer
+ *   output local lives in HostClientIndex (retail slot sp+244, below the constructor-id temporary at sp+248).
+ * - the inline SetOwner(self, 0) wraps `mOwner = o` (cSafePtr assignment); written directly the scratch registers differ.
+ * - ReadA* / ReadB* are the two retail shapes of the cPopulation cursor read (one / two loads of mCurrent).
+ *
+ * Retail-uninitialised read: HostClientIndex returns `peerIndex` whether or not
+ * NetGetPeerToPeerHostClientIndex wrote it, exactly as retail does (lw v1,244(sp) straight after the call).
+ * All asm is EE/VU0 lq/sq/lqc2/vadd/vsub/vmulx that C cannot express.
+ */
+#pragma cplusplus on
+#pragma RTTI off
+#pragma inline_depth(8)
+typedef unsigned int u_long128 __attribute__((mode(TI)));
+
+struct cVector_002625B0 {
+    float x, y, z, w;
+    cVector_002625B0 operator+(const cVector_002625B0&) const;
+    cVector_002625B0 operator-(const cVector_002625B0&) const;
+    cVector_002625B0 operator*(float) const;
+    cVector_002625B0 Scaled(float) const;
+
+    static void VU0Add(cVector_002625B0&,const cVector_002625B0&,const cVector_002625B0&);
+    static void VU0Subtract(cVector_002625B0&,const cVector_002625B0&,const cVector_002625B0&);
+    static void VU0Scale(cVector_002625B0&,const cVector_002625B0&,float);
+    cVector_002625B0() {}
+    cVector_002625B0(const cVector_002625B0& source) {
+    cVector_002625B0& refThis=*this;
+    u_long128 reg;
+    const cVector_002625B0* sourcePtr=&source;
+    cVector_002625B0* destPtr=&refThis;
+    asm volatile { lq reg,0(sourcePtr); sq reg,0(destPtr) }
+    }
+    /* tagged return copy: the source pointer register doubles as the 128-bit lq/sq temporary */
+    cVector_002625B0(const cVector_002625B0& source, short) { const cVector_002625B0* sourcePtr=&source; asm volatile { lq sourcePtr,0(sourcePtr); sq sourcePtr,0(this) } }
+    cVector_002625B0& operator=(const cVector_002625B0& source) {
+    cVector_002625B0& refThis=*this;
+    u_long128 reg;
+    const cVector_002625B0* sourcePtr=&source;
+    cVector_002625B0* destPtr=&refThis;
+    asm volatile { lq reg,0(sourcePtr); sq reg,0(destPtr) }
+        return *this;
+    }
+} __attribute__((aligned(16)));
+
+inline void cVector_002625B0::VU0Add(cVector_002625B0& vecOut,const cVector_002625B0& vecIn0,const cVector_002625B0& vecIn1) { cVector_002625B0* pr=&vecOut; const cVector_002625B0* pa=&vecIn0; const cVector_002625B0* pb=&vecIn1; asm volatile { lqc2 vf1,0(pa); lqc2 vf2,0(pb); vadd.xyzw vf1,vf1,vf2; sqc2 vf1,0(pr) } }
+inline void cVector_002625B0::VU0Subtract(cVector_002625B0& vecOut,const cVector_002625B0& vecIn0,const cVector_002625B0& vecIn1) { cVector_002625B0* pr=&vecOut; const cVector_002625B0* pa=&vecIn0; const cVector_002625B0* pb=&vecIn1; asm volatile { lqc2 vf1,0(pa); lqc2 vf2,0(pb); vsub.xyzw vf1,vf1,vf2; sqc2 vf1,0(pr) } }
+inline cVector_002625B0 cVector_002625B0::operator+(const cVector_002625B0& vector) const
+{
+    cVector_002625B0 result;
+    VU0Add(result, *this, vector);
+    return cVector_002625B0(result, (short)0);
+}
+inline cVector_002625B0 cVector_002625B0::operator-(const cVector_002625B0& vector) const
+{
+    cVector_002625B0 result;
+    VU0Subtract(result, *this, vector);
+    return cVector_002625B0(result, (short)0);
+}
+inline void cVector_002625B0::VU0Scale(cVector_002625B0& vecOut,const cVector_002625B0& vecIn,float scale) {
+    const cVector_002625B0* source=&vecIn;
+    cVector_002625B0* dest=&vecOut;
+    u_long128 reg = 0;
+    asm volatile { .set noreorder; lqc2 vf1,0(source); mfc1 reg,scale;
+        qmtc2.ni reg,vf2; vmulx.xyzw vf1,vf1,vf2x; sqc2 vf1,0(dest); .set reorder }
+}
+inline cVector_002625B0 cVector_002625B0::Scaled(float scale) const { cVector_002625B0 result; VU0Scale(result, *this, scale); return result; }
+inline cVector_002625B0 cVector_002625B0::operator*(float scale) const { return Scaled(scale); }
+struct cObjectId { unsigned int mId; cObjectId() {} cObjectId(unsigned int v):mId(v) {} };
+struct cSubclassId { char* text; };
+
+struct cPopulation {
+    int mVersion;
+    int mBufferSize;
+    char* mBuffer;
+    char* mCurrent;
+    unsigned char mOwnBuffer;
+};
+
+/* Serialized four-byte reads from the population cursor; plain C so the typed accesses stay outside C++ alias rules. */
+#pragma cplusplus off
+static inline int ReadAInt(struct cPopulation* p) {
+    char* source=p->mCurrent; int value=*(const int*)source;
+    p->mCurrent=source+4; return value;
+}
+static inline float ReadAFloat(struct cPopulation* p) {
+    char* source=p->mCurrent; float value=*(const float*)source;
+    p->mCurrent=source+4; return value;
+}
+static inline int ReadBInt(struct cPopulation* p) {
+    int value=*(const int*)p->mCurrent; p->mCurrent+=4; return value;
+}
+static inline float ReadBFloat(struct cPopulation* p) {
+    float value=*(const float*)p->mCurrent; p->mCurrent+=4; return value;
+}
+#pragma cplusplus on
+
+struct cMessage; struct cMatrix; struct cArray; struct cBox; struct cPlane; struct cCollisionModel; struct tBulletCollisionInfo;
+#pragma push
+#pragma enumsalwaysint off
+namespace WDB { enum eHitLocation { HIT_NOTHING=0, HIT_BODY=1, HIT_HEAD=2, HIT_VEST=3, HIT_TANK=4 };
+enum eWpnDamageType { DMGTYPE_NORMAL=0, DMGTYPE_SHOTGUN=1, DMGTYPE_BLAST=2, DMGTYPE_FLASHBANG=3, DMGTYPE_IGNITE=4, DMGTYPE_LETHAL_GAS=5, DMGTYPE_TEAR_GAS=6, DMGTYPE_UNCONSCIOUS=7, DMGTYPE_NONE=8, DMGTYPE_KNIFE=9, DMGTYPE_SPECIAL=10, DMGTYPE_TASER=11, DMGTYPE_IMPACT_WITH_GROUND=12, DMGTYPE_KNOCKDOWN=13, DMGTYPE_COUNT=14 };
+}
+enum eTargetPriority { TARG_PRI_NONE=0, TARG_PRI_NON_THREAT=1, TARG_PRI_THREAT=2 };
+enum eMovementState { MOVEMENT_STATIONARY=0, MOVEMENT_FAST=1, MOVEMENT_ROLLING=2, MOVEMENT_CROUCHING=3, MOVEMENT_KNEELING=4 };
+enum eHealthState { HEALTH_NORMAL=0, HEALTH_WEAK=1, HEALTH_DYING=2, HEALTH_DEAD=3 };
+struct cSystem {
+virtual ~cSystem();
+virtual unsigned char HandleMessage(const cMessage&);
+virtual cObjectId* ScriptGetObjectId();
+virtual cSystem* ScriptGetRealObj();
+virtual unsigned char IsNetworked();
+virtual unsigned char SendCreated(int);
+virtual void NetActivate();
+virtual void NetDeactivate();
+virtual void NetEnable(int);
+virtual void NetDisable(int);
+virtual unsigned char IsDeliverable(cMessage&);
+virtual int getSOBJClassId() const;
+virtual unsigned char ScriptHandleMessage(const cMessage&);
+int mValidatorID; void* m_name; cObjectId mObjectId; unsigned int mNetworkID; unsigned char mbIsLocal; char pad15[3]; void* mScriptVars; void* mOwningList;
+};
+struct cSystemContainer : cSystem {
+virtual ~cSystemContainer();
+virtual unsigned char HandleMessage(const cMessage&);
+char systemList[0xC];
+};
+struct cGOBJ : cSystemContainer {
+enum eClassID { CLASS_UNIDENTIFIED=0, CLASS_VUM_GOBJ=1, CLASS_SKM_GOBJ=2, CLASS_SKG_GOBJ=3, CLASS_PARTICLE_GOBJ=4, CLASS_SKYBOX_GOBJ=5, CLASS_LIGHT_GOBJ=6, CLASS_SETTINGS_GOBJ=7, CLASS_BOX_GOBJ=8, CLASS_CAMERA_GOBJ=9, CLASS_NODE=10, CLASS_SOUND_GOBJ=11, CLASS_SPECFX_GOBJ=12, CLASS_INTERFACE_GOBJ=13, CLASS_VUMLESS_INTERACT=14, CLASS_GAME_GOBJ=15, CLASS_NI_EVENT=16, CLASS_NILIGHT_GOBJ=17, CLASS_FIRE_GOBJ=18, CLASS_COUNT=19 };
+enum eNetActivate { ACTIVATION_NO_NETWORK=0, ACTIVATION_NETWORK=1 };
+cGOBJ(const cObjectId&,eClassID,const cSubclassId&);
+virtual ~cGOBJ();
+virtual unsigned char HandleMessage(const cMessage&);
+virtual cSystem* ScriptGetRealObj();
+virtual unsigned char IsNetworked();
+virtual void NetActivate();
+virtual void NetDeactivate();
+virtual int getSOBJClassId() const;
+virtual unsigned char ScriptHandleMessage(const cMessage&);
+virtual void ProcessMessage(cMessage&);
+virtual void Init(void*);
+virtual void Load(void*);
+virtual void NextFrame(float);
+virtual void CriticalNextFrame(float);
+virtual void UpdateMotion(float);
+virtual void CriticalUpdateMotion(float);
+virtual void Render();
+virtual void Activate(cGOBJ::eNetActivate);
+virtual void Deactivate(cGOBJ::eNetActivate);
+virtual void Enable(int);
+virtual void Disable(int);
+virtual unsigned char IsEnabled();
+virtual unsigned char HasHeadset();
+virtual void SetStatus(unsigned char);
+virtual unsigned char GetStatus();
+virtual unsigned char IsGeneratorCreated();
+virtual cArray* GetChildList();
+virtual cArray* GetChildList() const;
+virtual cBox* GetBBox() const;
+virtual void ScaleBBox(float);
+virtual void CreateXform(const cMatrix&, bool);
+virtual void SetTransform(const cMatrix&);
+virtual void SetRotation(const cMatrix&);
+virtual void SetTranslation(const cVector_002625B0&);
+virtual void ApplyTransform(const cMatrix&);
+virtual void ApplyLocalRotation(const cMatrix&);
+virtual void ApplyTranslation(const cVector_002625B0&);
+virtual void SetTransform_ResetPhysics(const cMatrix&);
+virtual void SetRotation_ResetPhysics(const cMatrix&);
+virtual void SetTranslation_ResetPhysics(const cVector_002625B0&);
+virtual cCollisionModel* GetCollisionModel() const;
+virtual cVector_002625B0 GetLosPosition() const;
+virtual cVector_002625B0 GetTargetPosition(int) const;
+virtual eTargetPriority GetTargetPriority() const;
+virtual eMovementState GetMovementState();
+virtual float GetSubTargetAimAdjust(int) const;
+virtual int GetNumSubTargets();
+virtual unsigned char IsAimed();
+virtual cMatrix GetMatrix() const;
+virtual cVector_002625B0 GetTranslation() const;
+virtual cVector_002625B0 GetActivationPoint() const;
+virtual cVector_002625B0 GetCenterOfMass() const;
+virtual cMatrix GetTransform_ForTeleporting() const;
+virtual cMatrix GetTransform_ForCameraTracking(int&) const;
+virtual cVector_002625B0 GetCameraCollisionReferencePoint() const;
+virtual cMatrix GetTransform_ForFloorTravel() const;
+virtual unsigned char GetFloorPlane(cPlane&) const;
+virtual void InitNetwork(bool);
+virtual unsigned char ReceiveDamage(float, cGOBJ*, WDB::eHitLocation, WDB::eWpnDamageType, int*, bool, const cVector_002625B0*);
+virtual WDB::eHitLocation CheckBullet(tBulletCollisionInfo*);
+virtual eHealthState GetHealthState() const;
+virtual void Die(int, cGOBJ*, int, WDB::eWpnDamageType, const cVector_002625B0*);
+char data2C[0x60-0x2C];
+};
+template<class T> struct cSafePtr { T* ptr; cObjectId id; cSafePtr() { id.mId=(unsigned int)-2; ptr=0; } cSafePtr& operator=(T* o) { unsigned int tmp; ptr=o; id.mId=*(o ? &o->mObjectId.mId : (tmp=(unsigned int)-1,&tmp)); return *this; } };
+struct cFireObj : cGOBJ {
+cFireObj(cPopulation&);
+virtual ~cFireObj();
+virtual unsigned char HandleMessage(const cMessage&);
+virtual void NetEnable(int);
+virtual void NetDisable(int);
+virtual int getSOBJClassId() const;
+virtual unsigned char ScriptHandleMessage(const cMessage&);
+virtual void Init(void*);
+virtual void Load(void*);
+virtual void NextFrame(float);
+virtual void Render();
+virtual void Enable(int);
+virtual void Disable(int);
+int mDamagePerSecond; char pad64[0xC]; cVector_002625B0 mCenter; cVector_002625B0 mRad; cSafePtr<cGOBJ> mOwner;
+};
+#pragma pop
+extern "C" {
+#if 0 /* merge_units */
+extern int D_0048B0E0;
+#endif /* merge_units */
+#define D_0048B0E0 (*(int*)&D_0048B0E0) /* merge_units */
+
+extern char g_IdentityMatrix[];
+extern unsigned char g_IsMultiplayer;
+extern bool D_005721C0;
+extern int D_005721A8;
+extern int D_00494178;
+#if 0 /* merge_units */
+void cGOBJ_ctor(void* p, const cObjectId* id, int cls, int* sub);
+#endif /* merge_units */
+#define cGOBJ_ctor(a0, a1, a2, a3) (cGOBJ_ctor((a0), (int *)(a1), (a2), (a3))) /* merge_units */
+
+void* nGobjManager_LookupGOBJ_int_int(int, int);
+void cTerrain_AddActivation(void* t, void* o, int b, void* t2);
+int NetGetMyClientIndex(int* p, int a);
+int NetGetPeerToPeerHostClientIndex(int a, int* out);
+void cNetObj_AddSystem(int id, int owner, void* sys);
+}
+
+static inline bool IsHost() { bool r; if (g_IsMultiplayer) r = D_005721C0; else r = true; return r; }
+
+static inline int MyClientIndex(int connectionIndex) { int r = 0; if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, connectionIndex); return D_00494178; } return r; }
+/* peerIndex is read back whether or not the callee stored it, as in retail */
+static inline int HostClientIndex() { int peerIndex; NetGetPeerToPeerHostClientIndex(D_005721A8, &peerIndex); return peerIndex; }
+static inline void SetOwner(cFireObj* s, cGOBJ* o) { s->mOwner = o; }
+cFireObj::cFireObj(cPopulation& popData) : cGOBJ(cObjectId((unsigned int)-1), CLASS_FIRE_GOBJ, *(const cSubclassId*)D_004F8308)
+{
+    cFireObj* self=this;
+    float tempx;
+    float tempy;
+    float tempz;
+    int levelID;
+    int itemID;
+    cVector_002625B0 min;
+    cVector_002625B0 max;
+    int actCount;
+    cObjectId oid;
+    float intensity;
+    int i;
+
+    { int hi = ReadAInt(&popData); int lo = ReadAInt(&popData); oid.mId = (unsigned int)lo | ((unsigned int)hi << 16); }
+    self->mObjectId.mId = oid.mId;
+    tempx = ReadAFloat(&popData);
+    tempy = ReadAFloat(&popData);
+    tempz = ReadAFloat(&popData);
+    min.x = tempx; min.y = tempy; min.z = tempz;
+    tempx = ReadAFloat(&popData);
+    tempy = ReadAFloat(&popData);
+    tempz = ReadAFloat(&popData);
+    max.x = tempx; max.y = tempy; max.z = tempz;
+    SetOwner(self, 0);
+    self->mCenter = (max + min) * 0.5f;
+    self->mRad = (max - min) * 0.5f;
+    intensity = ReadBFloat(&popData);
+    self->mDamagePerSecond = (int)((float)D_0048B0E0 * intensity / 100.0f);
+    actCount = ReadBInt(&popData);
+    for (i = 0; i < actCount; i++) {
+        levelID = ReadAInt(&popData);
+        itemID = ReadAInt(&popData);
+        if (levelID != -1 && itemID != -1) {
+            void* terrObj = nGobjManager_LookupGOBJ_int_int(levelID, itemID);
+            if (terrObj) cTerrain_AddActivation(terrObj, self, 1, 0);
+        }
+    }
+    self->CreateXform(*(const cMatrix*)g_IdentityMatrix, false);
+    if (g_IsMultiplayer) {
+        self->mNetworkID = oid.mId;
+        if (!IsHost()) self->mbIsLocal = 0;
+        {
+            int id = self->mNetworkID;
+            int owner;
+            if (IsHost()) owner = MyClientIndex(D_005721A8);
+            else owner = HostClientIndex();
+            cNetObj_AddSystem(id, owner, self);
+        }
+    }
+}
+#undef D_0048B0E0 /* merge_units */
+#undef cGOBJ_ctor /* merge_units */
+static inline void merge_flush_func_002625B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002625B0 */

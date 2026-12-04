@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/manUtils: 8 files, 00404060-00404FD0
+ * Libs/SFOLib/Source/manUtils: 9 files, 00404060-00405660
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -59,17 +59,20 @@ int cHogFile_GetBlockSize(Npc_S* npc, int i);
 int cHogFile_GetBlockSize(void*, int); /* merge_units */
 #define cHogFile_GetBlockSize(a0, a1) (cHogFile_GetBlockSize((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 char* cHogFile_GetBlockName(Npc_S* npc, int i);
 #endif /* merge_units */
 char* cHogFile_GetBlockName(void*, int); /* merge_units */
 #define cHogFile_GetBlockName(a0, a1) (cHogFile_GetBlockName((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 __int128* cHogFile_GetBlock_int(Npc_S* npc, int i);
 #endif /* merge_units */
 void* cHogFile_GetBlock_int(void*, int); /* merge_units */
 #define cHogFile_GetBlock_int(a0, a1) ((__int128 *)cHogFile_GetBlock_int((void *)(a0), (a1))) /* merge_units */
+
 
 void strCpyPad(char* dst, int n, char* src);
 char* strrchr(char* s, int c);
@@ -79,6 +82,7 @@ void Parts_SetManData(Rec_S* r, void* pkt, int a, long long slot, long long k, l
 #endif /* merge_units */
 void Parts_SetManData(void*, void*, int, long long, long long, long long); /* merge_units */
 #define Parts_SetManData(a0, a1, a2, a3, a4, a5) (Parts_SetManData((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
+
 
 
 typedef union { __int128 q; char s[16]; } KU;
@@ -322,11 +326,13 @@ int cFileMan_Open(Hog_4750* h);
 int cFileMan_Open(void*); /* merge_units */
 #define cFileMan_Open(a0) (cFileMan_Open((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int cFileMan_GetSize(Hog_4750* h);
 #endif /* merge_units */
 int cFileMan_GetSize(void*); /* merge_units */
 #define cFileMan_GetSize(a0) (cFileMan_GetSize((void *)(a0))) /* merge_units */
+
 
 int GetFileStreamMan(void);
 void cFileStreamMan_StreamRequest(int q, Hog_4750* h, void* cb, Rec_4750* r, int a, int b, int c);
@@ -502,10 +508,12 @@ int cHogFile_GetBlockSize(Npc_404AA0* npc, int i);
 
 
 
+
 #if 0 /* merge_units */
 char* cHogFile_GetBlockName(Npc_404AA0* npc, int i);
 #endif /* merge_units */
 #define cHogFile_GetBlockName(a0, a1) (cHogFile_GetBlockName((void *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -516,10 +524,12 @@ void* cHogFile_GetBlock_int(Npc_404AA0* npc, int i);
 
 
 
+
 #if 0 /* merge_units */
 int strcmp(char* a, char* b);
 #endif /* merge_units */
 #define strcmp(a0, a1) (strcmp((const void *)(a0), (const void *)(a1))) /* merge_units */
+
 
 
 
@@ -530,10 +540,12 @@ unsigned int Monster_AddMonsterPart(Cache_404AA0* c, __int128 key, int k);
 
 
 
+
 #if 0 /* merge_units */
 void Parts_SetManData(Rec_404AA0* r, void* pkt, int a, long long slot, long long k, long long z);
 #endif /* merge_units */
 #define Parts_SetManData(a0, a1, a2, a3, a4, a5) (Parts_SetManData((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
+
 
 
 
@@ -661,11 +673,13 @@ void cFileMan_ctor_void(Res* r);
 void cFileMan_ctor_void(void*); /* merge_units */
 #define cFileMan_ctor_void(a0) (cFileMan_ctor_void((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void Libc_Strcpy(char* d, const char* s);
 #endif /* merge_units */
 char* Libc_Strcpy(void* dst, const void* src); /* merge_units */
 #define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((void *)(a0), (const void *)(a1))) /* merge_units */
+
 
 void Libc_Strcat(char* d, const char* s);
 #if 0 /* merge_units */
@@ -674,10 +688,12 @@ void cFileMan_EncodeFilename_charP_cFileIOP_bool(Res* r, char* name, int a, int 
 void cFileMan_EncodeFilename_charP_cFileIOP_bool(void*, void*, int, int); /* merge_units */
 #define cFileMan_EncodeFilename_charP_cFileIOP_bool(a0, a1, a2, a3) (cFileMan_EncodeFilename_charP_cFileIOP_bool((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void* GetFileStreamMan(void);
 #endif /* merge_units */
 #define GetFileStreamMan() ((void *)GetFileStreamMan()) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -686,11 +702,13 @@ void cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(void* l, Res* r, in
 void cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(void*, void*, int); /* merge_units */
 #define cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(a0, a1, a2) (cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode((a0), (void *)(a1), (a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cFileMan_dtor(Res* r, int flags);
 #endif /* merge_units */
 void cFileMan_dtor(void* f, int del); /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
+
 
 void Monster_FreePart(Cache* c, unsigned int i);
 }
@@ -784,6 +802,7 @@ int sprintf(void *, const void *, ...);
 #endif /* merge_units */
 
 
+
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -824,15 +843,18 @@ extern int D_00571300;
 #endif /* merge_units */
 #define D_00571300 (*(int*)&D_00571300) /* merge_units */
 
+
 #if 0 /* merge_units */
 void Libc_Strcat(char* d, char* s);
 #endif /* merge_units */
 #define Libc_Strcat(a0, a1) (Libc_Strcat((a0), (const char *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cFileMan_ctor_void(MC_File* f);
 #endif /* merge_units */
 #define cFileMan_ctor_void(a0) (cFileMan_ctor_void((void *)(a0))) /* merge_units */
+
 
 void cFileMan_dtor(void* f, int del);
 #if 0 /* merge_units */
@@ -840,15 +862,18 @@ void cFileMan_EncodeFilename_charP_cFileIOP_bool(MC_File* f, char* name, int a, 
 #endif /* merge_units */
 #define cFileMan_EncodeFilename_charP_cFileIOP_bool(a0, a1, a2, a3) (cFileMan_EncodeFilename_charP_cFileIOP_bool((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void* GetFileStreamMan(void);
 #endif /* merge_units */
 #define GetFileStreamMan() ((void *)GetFileStreamMan()) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(void* m, MC_File* f, int a);
 #endif /* merge_units */
 #define cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(a0, a1, a2) (cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode((a0), (void *)(a1), (a2))) /* merge_units */
+
 
 void cTexMan_RemoveTexture(int lib, int h, int keep);
 void operator_delete(void* p);
@@ -975,10 +1000,12 @@ void cFileMan_ctor_void(File* f);
 #define cFileMan_ctor_void(a0) (cFileMan_ctor_void((void *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cFileMan_EncodeFilename_charP_cFileIOP_bool(File* f, const char* path, int a, int b);
 #endif /* merge_units */
 #define cFileMan_EncodeFilename_charP_cFileIOP_bool(a0, a1, a2, a3) (cFileMan_EncodeFilename_charP_cFileIOP_bool((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -986,11 +1013,13 @@ int cFileMan_Open(File* f);
 #endif /* merge_units */
 #define cFileMan_Open(a0) (cFileMan_Open((void *)(a0))) /* merge_units */
 
+
 void cFileMan_Close(File* f);
 #if 0 /* merge_units */
 void cFileMan_dtor(File* f, int flags);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
+
 
 
 }
@@ -1010,6 +1039,7 @@ M* cMatrix_Transpose(M* m);
 int cFileMan_GetSize(File*);
 #endif /* merge_units */
 #define cFileMan_GetSize(a0) (cFileMan_GetSize((void *)(a0))) /* merge_units */
+
 
 char* cFileMan_Read_void(File*);
 void SKL_ConvertSKL(void*, char*, int);
@@ -1100,3 +1130,136 @@ static inline void merge_flush_func_004053B0(void) {}
 #undef cFileMan_GetSize /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004053B0 */
+
+/* merge_units: begin func_00405660 */
+#pragma push /* merge_units */
+/* Monster::Monster()  --  retail 0x00405660, 728 bytes, compiler mw38 (cwps2-3.0b38), C++ via pragmas.
+ * Prototype counterpart: __ct__7MonsterFv (SCUS_973.97 early proto 0x3F1220, same 728-byte body).
+ * CLEAN version: replaces the published unit (two 2-instruction asm { pcpyld; sq } statements).
+ *   TYPE_MASK: ordinary kpair(TYPE_MASK1, TYPE_MASK2) + C++ member store (no device was needed once
+ *              FULL_MASK is right).
+ *   FULL_MASK: kinto(SEX_MASK2, lowHalf): single-instruction pcpyld inline helper that builds the pair
+ *              in its own by-value 128-bit `hi` parameter and returns it; the store is a C++ assignment.
+ *              The 0xFF high half is the SEX_MASK2 local (the prototype has no locals for FULL_MASK and
+ *              keeps 0xFF in SEX_MASK2's register up to this statement).
+ * Build setting: #pragma inline_bottom_up on (the setting the other clean units use); the function also
+ * matches with no inline pragma and with the old always_inline on + inline_depth(8).
+ * No volatile, barriers, pins, frame-relative addressing or multi-instruction asm.
+ */
+#pragma cplusplus on
+#pragma inline_bottom_up on
+typedef unsigned long u64;
+typedef __int128 u128;
+struct cVector {
+    float x, y, z, w;
+    cVector() {}
+    cVector(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    cVector(const cVector& o) { __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q) : "r"(this), "r"(&o) : "memory"); }
+    cVector& operator=(const cVector& o) { void* xx = this; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q) : "r"(this), "r"(&o) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+struct cBox {
+    cVector min, max;
+    void Reset() { min = cVector(3.4028235e38f, 3.4028235e38f, 3.4028235e38f, 1.0f); max = cVector(-3.4028235e38f, -3.4028235e38f, -3.4028235e38f, 1.0f); }
+    void Extend(const cVector& p) {
+        cVector* lo = &min; cVector* hi = &max; const cVector* pp = &p;
+        asm {
+            lqc2 vf1, 0(lo)
+            lqc2 vf2, 0(hi)
+            lqc2 vf3, 0(pp)
+            vmini.xyz vf1, vf1, vf3
+            vmax.xyz vf2, vf2, vf3
+            sqc2 vf1, 0(lo)
+            sqc2 vf2, 0(hi)
+        }
+    }
+};
+struct S16 { char c[16]; } __attribute__((aligned(16)));
+struct Monster {
+    u128 blank, none, RACE_MASK, SEX_MASK, LEFT_MASK, NAME_MASK, SUB_MASK, TYPE_MASK, LOD_MASK, FULL_MASK, NAMEL_MASK, X_MASK;
+    unsigned int monsterPartCount, monsterHandFaceCount, monsterCoreCount, manTexCount, texCoreCount;
+    u128* savedPartNames;
+    u128* savedTexNames;
+    unsigned int savedPartCount, savedTexCount, swapRuleCount;
+    void* swapRules;
+    int sortRuleCount;
+};
+extern "C" {
+extern S16 D_00493AC0, D_00493AD0;
+#if 0 /* merge_units */
+extern int D_00571300;
+#endif /* merge_units */
+#define D_00571300 (*(int*)&D_00571300) /* merge_units */
+
+extern char D_00571304[];
+extern char D_004BE900[];
+extern cVector* D_00571484;
+extern cVector D_00571570[];
+extern cBox D_005716C0;
+void cFileMan_ctor_void(void*);
+#if 0 /* merge_units */
+void strCpyPad(void*, int, void*);
+#endif /* merge_units */
+#define strCpyPad(a0, a1, a2) (strCpyPad((char *)(a0), (a1), (char *)(a2))) /* merge_units */
+
+Monster* Monster_ctor(Monster* self);
+}
+static inline u128 kfrom(u64 v) { u128 r; asm { pcpyld r, zero, v } return r; }
+static inline u128 kpair(u64 hi, u128 lo) { u128 r; asm { pcpyld r, hi, lo } return r; }
+static inline u128 kinto(u128 hi, long lo) { asm { pcpyld hi, hi, lo } return hi; }
+Monster* Monster_ctor(Monster* self)
+{
+    S16 blankName;
+    S16 noneName;
+    u64 RACE_MASK1, SEX_MASK2, LEFT_MASK2, NAME_MASK2, SUB_MASK1, SUB_MASK2, TYPE_MASK1, TYPE_MASK2, LOD_MASK1, LOD_MASK2, NAMEL_MASK2, X_MASK2;
+    int j;
+    cFileMan_ctor_void((char*)self + 0x13410);
+    cFileMan_ctor_void((char*)self + 0x134AC);
+    self->monsterPartCount = 0;
+    self->monsterHandFaceCount = 0;
+    self->monsterCoreCount = 0;
+    self->manTexCount = 0;
+    self->texCoreCount = 0;
+    self->swapRuleCount = 0;
+    self->savedPartNames = 0;
+    self->savedTexNames = 0;
+    self->sortRuleCount = 0;
+    blankName = D_00493AC0;
+    self->blank = *(u128*)&blankName;
+    noneName = D_00493AD0;
+    self->none = *(u128*)&noneName;
+    RACE_MASK1 = 0xFF00;
+    self->RACE_MASK = kpair(RACE_MASK1, (u128)0);
+    SEX_MASK2 = 0xFF;
+    self->SEX_MASK = kfrom(SEX_MASK2);
+    LEFT_MASK2 = 0xFF0000000000;
+    self->LEFT_MASK = kfrom(LEFT_MASK2);
+    NAME_MASK2 = 0xFFFFFFFF00;
+    self->NAME_MASK = kfrom(NAME_MASK2);
+    SUB_MASK1 = 0xFF;
+    SUB_MASK2 = 0xFFFF000000000000;
+    self->SUB_MASK = kpair(SUB_MASK1, SUB_MASK2);
+    TYPE_MASK1 = 0xFFFFFFFF0000;
+    TYPE_MASK2 = 0;
+    self->TYPE_MASK = kpair(TYPE_MASK1, TYPE_MASK2);
+    LOD_MASK1 = 0xFF00FFFFFFFFFFFF;
+    LOD_MASK2 = 0xFFFFFFFFFFFFFFFF;
+    self->LOD_MASK = kpair(LOD_MASK1, LOD_MASK2);
+    self->FULL_MASK = kinto(SEX_MASK2, (long)0xFFFF00FFFFFFFF00);
+    NAMEL_MASK2 = 0xFFFFFFFFFF00;
+    self->NAMEL_MASK = kfrom(NAMEL_MASK2);
+    X_MASK2 = 0xFFFFFF00;
+    self->X_MASK = kfrom(X_MASK2);
+    D_00571300 = 1;
+    strCpyPad(D_00571304, 0xF, D_004BE900);
+    D_00571484 = D_00571570;
+    cVector boneScale(1.0f, 1.0f, 1.0f, 1.0f);
+    for (j = 0; j < 21; j++) D_00571570[j] = boneScale;
+    D_005716C0.Reset();
+    D_005716C0.Extend(cVector(0.0f, 0.0f, 0.0f, 0.0f));
+    return self;
+}
+#undef D_00571300 /* merge_units */
+#undef strCpyPad /* merge_units */
+static inline void merge_flush_func_00405660(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00405660 */

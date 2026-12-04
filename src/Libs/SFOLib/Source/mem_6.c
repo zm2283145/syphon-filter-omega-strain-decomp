@@ -1,4 +1,12 @@
 /*
+ * Libs/SFOLib/Source/mem: 2 files, 0036B630-0036BC10
+ * One translation unit merged from per-function files by tools/merge_units.py
+ * (docs/merge_units.md); each `merge_units: begin` block is one original file.
+ */
+
+/* merge_units: begin func_0036B630 */
+#pragma push /* merge_units */
+/*
  * cMemMan::Init()   retail 0x0036B630, 1492 bytes
  * Compiler mw38 (cwps2-3.0b38), C++ via pragma. One-function unit Libs/SFOLib/Source/mem/cMemMan_Init_void.
  * Original unit: Libs/SFOLib/Source/mem.cc (lines 1401/1402 and 1407/1408 are the allocation and
@@ -66,7 +74,13 @@ extern char D_0059C980[];
 extern char D_01FF0000[];
 extern char D_004BBE58[];
 int printf(const char*, ...);
+#if 0 /* merge_units */
 void cMemBin_Deallocate(cMemBin* bin, void* p, const char* file, int line);
+#endif /* merge_units */
+struct Heap; /* merge_units */
+void cMemBin_Deallocate(Heap* h, char* ptr, char* file, int line); /* merge_units */
+#define cMemBin_Deallocate(a0, a1, a2, a3) (cMemBin_Deallocate((Heap *)(a0), (char *)(a1), (char *)(a2), (a3))) /* merge_units */
+
 char* cMemBin_Allocate(cMemBin* bin, unsigned int size, const char* file, int line);
 void memset(void* p, int c, unsigned int n);
 }
@@ -154,3 +168,109 @@ void cMemMan_Init_void(void)
         }
     }
 }
+#undef cMemBin_Deallocate /* merge_units */
+static inline void merge_flush_func_0036B630(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0036B630 */
+
+/* merge_units: begin func_0036BC10 */
+#pragma push /* merge_units */
+typedef struct Blk {
+    unsigned int size : 28;
+    unsigned int flags : 4;
+    struct Blk* f4;
+    struct Blk* f8;
+    int fC;
+} Blk;
+typedef struct Heap {
+    Blk bins[128];
+    Blk* last;
+    char* base;
+    char* cur;
+} Heap;
+extern char D_004BBE70[];
+extern char D_004BBF50[];
+#if 0 /* merge_units */
+extern void printf(char* fmt, ...);
+#endif /* merge_units */
+
+extern void cMemChunk_SetPrev(Blk* b, Blk* v);
+extern void cMemChunk_SetNext(Blk* b, Blk* v);
+extern Blk* cMemChunk_GetNext(Blk* b);
+extern Blk* cMemBin_FindBin(Heap* h, unsigned int size);
+extern unsigned int cMemChunk_GetSize(Blk* b);
+
+void cMemBin_Deallocate(Heap* h, char* ptr, char* file, int line)
+{
+    Blk* b;
+    Blk* p;
+    Blk* tgt;
+    Blk* it;
+    unsigned int sz;
+    unsigned char merged;
+    unsigned int s;
+
+    b = (Blk*)(ptr - 0x10);
+    if ((char*)b < h->base || (char*)b > h->cur) {
+        printf(D_004BBE70, file, line);
+        return;
+    }
+    tgt = cMemBin_FindBin(h, cMemChunk_GetSize(b));
+    it = tgt;
+    sz = cMemChunk_GetSize(b);
+    while (cMemChunk_GetNext(it) != tgt && cMemChunk_GetSize(cMemChunk_GetNext(it)) < sz) {
+        if ((char*)cMemChunk_GetNext(it) < h->base || (char*)cMemChunk_GetNext(it) > h->cur) {
+            printf(D_004BBF50, it);
+            cMemChunk_SetNext(it, tgt);
+            break;
+        }
+        it = cMemChunk_GetNext(it);
+    }
+    cMemChunk_SetPrev(b, it);
+    cMemChunk_SetNext(b, cMemChunk_GetNext(it));
+    cMemChunk_SetPrev(cMemChunk_GetNext(it), b);
+    cMemChunk_SetNext(it, b);
+    if (h->last < tgt) h->last = tgt;
+    merged = 0;
+    *(unsigned int*)b = *(unsigned int*)b & 0x7FFFFFFF;
+    while (!((h->base < (char*)b) ^ 1) && (p = (Blk*)((char*)b - ((int*)b)[-1])) != 0 && !(*(unsigned int*)p & 0x80000000)) {
+        merged = 1;
+        b->f4->f8 = b->f8;
+        b->f8->f4 = b->f4;
+        s = p->size + b->size;
+        b = p;
+        *(unsigned int*)((char*)p + s - 4) = s;
+        *(unsigned int*)p = s;
+    }
+    while ((p = (Blk*)((char*)b + b->size), !((p != 0) ^ 1)) && (char*)p < h->cur && !(*(unsigned int*)p & 0x80000000)) {
+        merged = 1;
+        p->f4->f8 = p->f8;
+        p->f8->f4 = p->f4;
+        s = b->size + p->size;
+        *(unsigned int*)((char*)b + s - 4) = s;
+        *(unsigned int*)b = s;
+    }
+    if (merged) {
+        b->f4->f8 = b->f8;
+        b->f8->f4 = b->f4;
+        tgt = cMemBin_FindBin(h, cMemChunk_GetSize(b));
+        it = tgt;
+        sz = cMemChunk_GetSize(b);
+        while (cMemChunk_GetNext(it) != tgt && cMemChunk_GetSize(cMemChunk_GetNext(it)) < sz) {
+            if ((char*)cMemChunk_GetNext(it) < h->base || (char*)cMemChunk_GetNext(it) > h->cur) {
+                printf(D_004BBF50, it);
+                cMemChunk_SetNext(it, tgt);
+                break;
+            }
+            it = cMemChunk_GetNext(it);
+        }
+        cMemChunk_SetPrev(b, it);
+        cMemChunk_SetNext(b, cMemChunk_GetNext(it));
+        cMemChunk_SetPrev(cMemChunk_GetNext(it), b);
+        cMemChunk_SetNext(it, b);
+        if (h->last < tgt) h->last = tgt;
+    }
+}
+static inline void merge_flush_func_0036BC10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0036BC10 */

@@ -100,7 +100,7 @@ typedef struct { float a; float b; } FPair;
 typedef struct { FPair items[2]; float scale; } FPairTable;
 
 /* Sets entry idx to (*a, *b * scale). */
-void func_00364FB0(FPairTable* self, int idx, float* a, float* b)
+void cHermiteSplineWithScaledDuration_float_ResetPoint_00364FB0(FPairTable* self, int idx, float* a, float* b)
 {
     float scaled = *b * self->scale;
     self->items[idx].a = *a;
@@ -113,7 +113,7 @@ static inline void merge_flush_func_00364FB0(void) {} /* merge_units */
 /* merge_units: begin func_00364FE0 */
 #pragma push /* merge_units */
 typedef struct { int a[13]; float f; } S364;
-int func_00364FE0(S364* s) { return !(s->f == 0.0f); }
+int cSplinedMotion_float_IsTransitionInProgress_00364FE0(S364* s) { return !(s->f == 0.0f); }
 static inline void merge_flush_func_00364FE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00364FE0 */

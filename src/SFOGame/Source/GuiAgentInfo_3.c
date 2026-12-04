@@ -31,7 +31,7 @@ static inline Vec4 CopyAsPoint_(Vec4* src) {
     p->w = 1.0f;
     return *p;
 }
-Obj290860* func_00363CD0(Obj290860* o, Vec4* v, float f) {
+Obj290860* cBone_SkeletonBBoxContribution_ctor_00363CD0(Obj290860* o, Vec4* v, float f) {
     int k, fl; unsigned char r;
     o->on = 1;
     asm {
@@ -142,7 +142,7 @@ typedef struct {
     char pad0c[4];
     Vec4 v;
 } Obj2909C0;
-Obj2909C0* func_00363E80(Obj2909C0* o, int a, Vec4* v, float f) {
+Obj2909C0* cSkeletonBBoxContribution_ctor_00363E80(Obj2909C0* o, int a, Vec4* v, float f) {
     int k, fl; unsigned char r;
     o->a = a;
     asm {
@@ -748,7 +748,7 @@ struct Crv_4A20b { Key_4A20b k[2]; float dur; float inv; };
 /* two-key curve: keys (*v0, *s0 * dur) and (*v1, *s1 * dur), duration and inverse */
 #pragma push
 #pragma opt_unroll_loops off
-extern "C" Crv_4A20b* func_00364A20(Crv_4A20b* c, float* v0, float* s0, float* v1, float* s1, float dur)
+extern "C" Crv_4A20b* cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc_00364A20(Crv_4A20b* c, float* v0, float* s0, float* v1, float* s1, float dur)
 {
     float vs0; float vs1;
     vs1 = *s1 * dur; vs0 = *s0 * dur;
@@ -770,7 +770,7 @@ static inline void merge_flush_func_00364A20(void) {}
 /* merge_units: begin func_00364AB0 */
 #pragma push /* merge_units */
 /* Adds *delta to each float field of the range. */
-void func_00364AB0(ShiftRange* self, float* delta) {
+void cSplinedMotion_float_TeleportByDelta_00364AB0(ShiftRange* self, float* delta) {
     self->unk04 = self->unk04 + *delta;
     self->unk08 = self->unk08 + *delta;
     self->unk10 = self->unk10 + *delta;

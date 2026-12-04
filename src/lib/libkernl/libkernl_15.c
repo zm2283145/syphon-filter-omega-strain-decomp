@@ -9,12 +9,12 @@ typedef struct { int sem,out,size,arg;unsigned char name[1024]; } PathReq;
 extern int D_0048623C,D_004E5440;
 extern char D_004E4800[];
 extern char D_004E5F00[];
-extern void func_001112E0(void),_sceFsWaitS(int),_sceFsSigSema(void),WaitSema(int),DeleteSema(int);
+extern void sceFsInit(void),_sceFsWaitS(int),_sceFsSigSema(void),WaitSema(int),DeleteSema(int);
 extern int CreateSema(void *),sceSifCallRpc(void *,int,int,void *,int,void *,int,void *,void *);
 int sceGetstat(unsigned char *name,int arg){
  int sem[8],out,n,id,status;PathReq *req=(PathReq *)D_004E4800;
  _sceFsWaitS(12);
- if(!D_0048623C)func_001112E0();
+ if(!D_0048623C)sceFsInit();
  for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
  if(n==1024){req->name[1023]=0;n=1023;}
  req->arg=arg;
@@ -35,7 +35,7 @@ extern void sceSifWriteBackDCache(void *,int);
 int sceChstat(unsigned char *name,void *info,int arg){
  int sem[8],out,n,id,status;PathReq_001132D8 *req=(PathReq_001132D8 *)D_004E4800;
  _sceFsWaitS(13);
- if(!D_0048623C)func_001112E0();
+ if(!D_0048623C)sceFsInit();
  for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
  if(n==1024){req->name[1023]=0;n=1023;}
  __builtin_memcpy(req->info,info,64);
@@ -57,7 +57,7 @@ typedef struct { int sem,out,size;signed char name[1024],name2[1024]; } PathReq_
 int sceRename(unsigned char *name,unsigned char *name2){
  int sem[8],out,n,id,status;PathReq_00113518 *req=(PathReq_00113518 *)D_004E4800;
  _sceFsWaitS(17);
- if(!D_0048623C)func_001112E0();
+ if(!D_0048623C)sceFsInit();
  for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
  if(n==1024)req->name[1023]=0;
  for(n=0;n<1024&&(req->name2[n]=name2[n]);n++){}
@@ -98,7 +98,7 @@ typedef struct { int sem,out,size,pad,arg;signed char name[1024]; } PathReq_0011
 int sceSync(unsigned char *name,int arg){
  int sem[8],out,n,id,status;PathReq_00113728 *req=(PathReq_00113728 *)D_004E4800;
  _sceFsWaitS(19);
- if(!D_0048623C)func_001112E0();
+ if(!D_0048623C)sceFsInit();
  for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
  if(n==1024)req->name[1023]=0;
  req->arg=arg;
@@ -118,7 +118,7 @@ typedef struct { int sem,out,size;signed char name[1024],name2[1024];unsigned ch
 int sceMount(unsigned char *name,unsigned char *name2,int mode,unsigned char *payload,int len){
  int sem[8],out,n,id,status;PathReq_001138C0 *req=(PathReq_001138C0 *)D_004E4800;
  _sceFsWaitS(20);
- if(!D_0048623C)func_001112E0();
+ if(!D_0048623C)sceFsInit();
  for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
  if(n==1024)req->name[1023]=0;
  for(n=0;n<1024&&(req->name2[n]=name2[n]);n++){}

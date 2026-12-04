@@ -7,15 +7,13 @@
  * abort), clamp n and len with std::min by reference, compare the bytes,
  * then order by length. C++ only (#pragma cplusplus on before including).
  */
+#include "tstr_types.h"
+
 struct SCRLong { unsigned int word; unsigned int length; char* data; };
 struct SCRShort { unsigned char isLong : 1; unsigned char len : 7; char buf[11]; };
 struct SCRStr { union { SCRLong l; SCRShort s; } u; };
-struct SCRErr { int pad[3]; int stream; };
 
 extern "C" {
-extern SCRErr* D_00489738;
-void Libc_Fprintf(int stream, const char* msg);
-void Libc_Abort(void);
 int Libc_Memcmp(const char* a, const char* b, unsigned int n);
 }
 

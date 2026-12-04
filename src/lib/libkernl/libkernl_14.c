@@ -12,7 +12,7 @@ extern int D_0048623C;
 extern char D_004E5F00[];
 extern char D_004E5440[];
 extern int _sceFsWaitS(int);
-extern void func_001112E0(void);
+extern void sceFsInit(void);
 extern void _sceFsSigSema(void);
 extern int CreateSema(SemaParam2C70 *);
 extern void WaitSema(int);
@@ -25,7 +25,7 @@ int sceAddDrv(int a)
     int result;
     int s, r;
     _sceFsWaitS(0xF);
-    if (D_0048623C == 0) func_001112E0();
+    if (D_0048623C == 0) sceFsInit();
     p->xC = a;
     sp.initCount = 0;
     sp.maxCount = 1;

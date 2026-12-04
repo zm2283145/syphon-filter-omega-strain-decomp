@@ -10,12 +10,12 @@ extern int D_0048623C,D_004E5440;
 extern char D_004E4800[];
 extern char D_004E5F00[];
 extern void sceSifWriteBackDCache(void *,int);
-extern void func_001112E0(void),_sceFsWaitS(int),_sceFsSigSema(void),WaitSema(int),DeleteSema(int);
+extern void sceFsInit(void),_sceFsWaitS(int),_sceFsSigSema(void),WaitSema(int),DeleteSema(int);
 extern int CreateSema(void *),sceSifCallRpc(void *,int,int,void *,int,void *,int,void *,void *);
 int sceDevctl(unsigned char *name,int mode,unsigned char *payload,unsigned len,void *outbuf,unsigned outlen){
  int sem[8],out,n,id,status;PathReq *req;
  _sceFsWaitS(23);req=(PathReq *)D_004E4800;
- if(!D_0048623C)func_001112E0();
+ if(!D_0048623C)sceFsInit();
  for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
  if(n==1024)req->name[1023]=0;
 
@@ -39,7 +39,7 @@ typedef struct { int sem,out,size;signed char name[1024],name2[1024]; } PathReq_
 int sceSymlink(unsigned char *name,unsigned char *name2){
  int sem[8],out,n,id,status;PathReq_00113FC0 *req=(PathReq_00113FC0 *)D_004E4800;
  _sceFsWaitS(17);
- if(!D_0048623C)func_001112E0();
+ if(!D_0048623C)sceFsInit();
  for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
  if(n==1024)req->name[1023]=0;
  for(n=0;n<1024&&(req->name2[n]=name2[n]);n++){}
@@ -60,7 +60,7 @@ typedef struct { int sem,out,size,pad,arg;signed char name[1024]; } PathReq_0011
 int sceReadlink(unsigned char *name,void *arg,unsigned len){
  int sem[8],out,n,id,status;PathReq_001141A0 *req=(PathReq_001141A0 *)D_004E4800;
  _sceFsWaitS(17);
- if(!D_0048623C)func_001112E0();
+ if(!D_0048623C)sceFsInit();
  for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
  if(n==1024)req->name[1023]=0;
  len=len<1024?len:1023;

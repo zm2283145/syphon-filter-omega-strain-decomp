@@ -106,7 +106,7 @@ double Libc_Floor(double x)
 /* merge_units: begin func_00120F38 */
 #include "types.h"
 #define SET_HIGH_WORD(d,v) do { ieee_double_shape_type sh_u; sh_u.value = (d); sh_u.parts.msw = (v); (d) = sh_u.value; } while (0)
-int func_00120F38(double x)
+int isinf(double x)
 {
 	int hx,lx;
 	EXTRACT_WORDS(hx,lx,x);
@@ -139,7 +139,7 @@ extern const double D_00499BE0;
 #define huge D_00499BE0
 #define two54 1.80143985094819840000e+16
 #define twom54 5.55111512312578270212e-17
-extern double func_00120B78(double, double);
+extern double copysign(double, double);
 
 double scalbn(double x, int n)
 {
@@ -155,13 +155,13 @@ double scalbn(double x, int n)
 	    }
         if (k==0x7ff) return x+x;
         k = k+n;
-        if (k >  0x7fe) return func_00120B78(huge,x)*huge;
+        if (k >  0x7fe) return copysign(huge,x)*huge;
         if (k > 0)
 	    {SET_HIGH_WORD(x,(hx&0x800fffff)|(k<<20)); return x;}
         if (k <= -54) {
             if (n > 50000)
-		return func_00120B78(huge,x)*huge;
-	    else return func_00120B78(tiny,x)*tiny;
+		return copysign(huge,x)*huge;
+	    else return copysign(tiny,x)*tiny;
 	}
         k += 54;
 	SET_HIGH_WORD(x,(hx&0x800fffff)|(k<<20));
@@ -302,7 +302,7 @@ float Libc_Ceilf(float x)
 /* merge_units: end func_00121570 */
 
 /* merge_units: begin func_00121648 */
-float func_00121648(float x, float y)
+float copysignf(float x, float y)
 {
 	unsigned int ix,iy;
 	GET_FLOAT_WORD(ix,x);

@@ -37,7 +37,7 @@ extern char D_004868D4[];
 #define D_004868D4 ((char*)&D_004868D4) /* merge_units */
 
 
-int func_00116258(void) {
+int __sceKernlGetEhSemaId(void) {
     int tmp0;
 
     tmp0 = *(int*)D_004868D4;

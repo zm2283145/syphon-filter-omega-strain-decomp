@@ -1,0 +1,211 @@
+# GitHub Copilot handoff · December 4, 2026
+
+## Publication baseline
+
+The verified 4,915-unit snapshot below is the publication baseline for the next
+merge pass on the existing `main` branch. References to uncommitted/unpushed
+work in the checkpoint records describe their state when verified.
+Unrelated working changes in `docs/HANDOFF.md`, older progress-log entries,
+and research/tool files are not part of this source-consolidation publication.
+
+## Latest resumption: second verified merge and naming pass
+
+The second pass retains **eight more translation-unit reductions** and
+**six further original-name recoveries**. The combined native report is now
+**4,915 units**, down from 4,923 at the start of this pass and 4,938 before
+the first resumption. All **14,348 functions and 3,660,472 code bytes**
+remain matched. Data is still **339,640 / 339,664 bytes**, with the same
+24-byte padding gap. The complete rebuilt image again matches retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+
+| Original source module | Before second pass | Current units |
+| --- | ---: | ---: |
+| `SFOGame/Source/GuiAgentModify` | 12 | 9 |
+| `SFOGame/Source/GuiEquipmentModify` | 14 | 11 |
+| `SFOGame/Source/GuiEquipmentSetup` | 15 | 13 |
+
+These are partial consolidations, not completed single-file modules.
+AgentData remains at 32 units after the previous four reductions.
+The new GUI merges distinguish the resize/erase helper types, share the
+erase/copy element declaration where those helpers are combined, and reuse
+the existing `TStrErr` declaration in `string_compare_range.h` rather than
+redeclaring the same error-stream global with a different struct type.
+GuiAgentModify's patch callback now uses the same object view as its definition;
+cache-taking calls consistently pass the cache address across its local views.
+Each retained boundary passed linked retail code/data comparison before the
+combined whole-image rebuild.
+
+The merge tool recycled part numbers. New, currently untracked source files
+that must be preserved along with the tracked edits/deletions are
+`GuiAgentModify_4.c`, `GuiAgentModify_5.c`, `GuiEquipmentModify_7.c`, and
+`GuiEquipmentSetup_9.c` under `src/SFOGame/Source/`. Consult `splat.yaml`
+for current address ownership rather than old suffixes.
+
+The separate naming agent recovered six retained, unreferenced template copies:
+
+| Address | Recovered alias |
+| --- | --- |
+| `0x00363CD0` | `cBone_SkeletonBBoxContribution_ctor_00363CD0` |
+| `0x00363E80` | `cSkeletonBBoxContribution_ctor_00363E80` |
+| `0x00364A20` | `cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc_00364A20` |
+| `0x00364AB0` | `cSplinedMotion_float_TeleportByDelta_00364AB0` |
+| `0x00364FB0` | `cHermiteSplineWithScaledDuration_float_ResetPoint_00364FB0` |
+| `0x00364FE0` | `cSplinedMotion_float_IsTransitionInProgress_00364FE0` |
+
+Every complete body is byte-identical to a unique named function in both
+prototype ELFs and to its existing named retail copy. Address suffixes
+distinguish the additional retained copies. No source callers or retail
+direct/aligned function-pointer references were found for these copies;
+this is exact body/symbol evidence, not caller-based attribution.
+All six aliases score 100% in the combined report. Distinct anonymous function
+names decrease **1,108 -> 1,102** (1,115 before both resumptions).
+
+### Second-pass evidence and next pickup
+
+Receipts, exact input-set/hash audit, naming patch/provenance, trial plans,
+trial candidates, and logs are under
+`build/agents/copilot_source_merge_20261204_round2/`. The canonical source set
+and all **5,406 source/header/config/tool/test file hashes** equal the verified
+native snapshot in `/root/copilot-source-merge-dec4` on WSL `sfos3`.
+The verified executable, `.ok`, and native report are persisted in canonical
+`build/`, and `progress/report.json` is refreshed. Windows configuration is
+regenerated: 4,884 C units and 63 assembly objects. The existing suite ran
+238 tests, with six skips and no failures.
+
+Bounded diagnostics covered the next 30 split GUI modules, from
+GuiAgentModify through GuiPersonnelMenu. Scalar/array and callback declaration
+repairs in GuiCommandCenter, GuiEndGameAwards, and GuiMissionStatistics still
+failed compilation or changed bytes, so all those source repairs were removed.
+GuiEquipmentSetup's following erase/copy boundary is blocked by nonadjacent
+data ownership, not a reason to force a merge. The three `round2-gui-scan`
+logs record the other remaining split reasons. Continue with the remaining
+typed declaration conflicts, or the next GUI modules beginning at GuiQuickChat,
+rather than repeating the same compiler grid. Naming excluded a NuRand
+candidate whose original prototype spellings disagree; the earlier excluded
+player clone, multi-label SDK boundary, and owner-retained assembly remain
+untouched.
+
+Everything remains **uncommitted and unpushed** on the same local `main`
+at `84ca0298`; the index is still empty. Preserve all earlier user changes.
+
+## Previous resumption: verified source merges and names
+
+The canonical checkout remains `D:\Claude\syphon-filter-omega-strain-decomp`,
+on local `main` at `84ca0298`, with the changes below **uncommitted and
+unpushed**. No branch, index or remote was changed. The earlier handoff is
+preserved below as historical context; its pending integration steps are now
+complete, except for the deliberately excluded player-message attribution.
+
+The combined executable matches retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+The regenerated `progress/report.json` contains **4,923 native units**, down
+from 4,938: six previously verified reductions were integrated, followed by
+nine new reductions. All **14,348 functions and 3,660,472 code bytes** remain
+matched. Data remains **339,640 / 339,664 bytes**, with the same 24-byte gap.
+
+| Original source module | Before this resumption | Current units |
+| --- | ---: | ---: |
+| `SFOGame/Source/AgentData` | 36 | 32 |
+| `SFOGame/Source/GameGOBJ` | 35 | 34 |
+| `SFOGame/Source/GuiAccountLogin` | 6 | 5 |
+| `SFOGame/Source/GuiAchievementScreen` | 6 | 5 |
+| `SFOGame/Source/GuiAgentInfo` | 17 | 15 |
+| `Libs/SFOLib/Source/mem` | 6 | 3 |
+| `Libs/SFOLib/Source/xlib` | 12 | 11 |
+| `SFOGame/Source/gameCamera` | 15 | 13 |
+
+These are reductions in translation units, not claims that the remaining
+split modules are single files. `main/AgentData` remains three separate units.
+The new AgentData merges share the existing script-argument declaration and
+reconcile `Clear`/`Reset` and `SetBonusBits` as void calls. The merged reset
+view has a named struct tag. GameGOBJ's destructor now agrees with its actual
+eight-entry vtable. GuiAgentInfo shares one placement-new definition.
+The GUI string callers use the existing `ShortStr`/`ShortStrIterTag`
+declarations; the merged erase helper has a distinct element-type name.
+Every retained source merge passed linked retail code/data comparison, then
+the complete combined image passed the retail hash check.
+
+The separate naming agent reconciled the five pending candidates and supplied
+three additional exact library identities. Seven strict recoveries were
+integrated: `_sceFs_Rcv_Intr` (0x00110DA8), `sceFsInit` (0x001112E0),
+`__sceKernlGetEhSemaId` (0x00116258), `cStopSoundMsg_Clone` (0x0020E660),
+`copysign` (0x00120B78), `isinf` (0x00120F38), and `copysignf` (0x00121648).
+Each scores 100% in the combined report. Distinct anonymous function names
+decreased **1,115 -> 1,108**. The optional
+`cPlayerToggleRightStickMsg_Clone` attribution was not integrated because
+neither prototype retains its exact out-of-line method symbol.
+The multi-label `func_00115E40` range and the owner's three retained assembly
+routines remain untouched.
+
+### Evidence and next pickup
+
+Local receipts, trial runners, logs, the final report and the canonical-source
+hash audit are saved under `build/agents/copilot_source_merge_20261204/`.
+The isolated native WSL cache is `/root/copilot-source-merge-dec4` in `sfos3`;
+the shared `/root/sfos-decomp` cache was not modified. The final provenance
+check compared 5,414 source/header/config/tool/test files with the canonical
+checkout. Windows configuration was regenerated with the existing `.venv`;
+the default system Python lacks `splat`. The verified executable and report
+were copied back to canonical `build/`. The project Python environment ran
+238 tests with six skips and no failures; `tests-windows.log` preserves the
+result. The canonical input-file set and hashes equal the verified native
+snapshot, and the branch, HEAD and empty index were checked unchanged.
+
+The follow-on pass inspected `BeamMsg`, `Checkpoint`, `GameGOBJ`,
+`GameParticle`, `Generator`, `GuiAccountLogin`, `GuiAchievementScreen`,
+`GuiAgentCreate`, `GuiAgentInfo` and `GuiAgentLoad`. Remaining boundaries were
+deferred after a few targeted attempts, not forced through:
+
+- AgentData still has C/C++ linkage, typed constructor and vector helper
+  conflicts, nonadjacent data, and compiler-dependent byte differences.
+  The rating-boundary declaration repair compiled but changed bytes at
+  0x0032E484, so it was discarded. Its constructor's existing discarded-helper
+  aliases also prevent the merge tool's standalone wrapper from linking.
+- Checkpoint message-ID declarations were reconciled experimentally, but
+  callback signatures then exposed forward-tag synthesis conflicts. All
+  rejected Checkpoint edits were removed; its sources remain unchanged.
+- The other inspected boundaries are recorded in `following-agentdata.log`.
+  Continue from the remaining `GuiAgentCreate`/`GuiAgentLoad` conflicts or the
+  next split GUI modules rather than repeating an unrestricted compiler grid.
+
+## Original 00:53 handoff (historical)
+
+Work stopped at the owner's request around 00:53 Eastern. Both the source-consolidation and function-naming agents were interrupted. The active checkout is `D:\Claude\syphon-filter-omega-strain-decomp`. The desktop chat opened in the sibling `-work2` directory. The private branches, verification receipts and retail executable referenced below live on this workstation.
+
+## Where each change stands
+
+| Location | Revision or evidence | State at handoff |
+| --- | --- | --- |
+| GitHub `main` | `7a2bd4c56c40889a687dbdb2b1d8f5ade26bfd85` | Confirmed with `git ls-remote origin refs/heads/main`. Includes 36 fewer native compilation units, 59 recovered function names across the published batches, and the VU0 visibility work. The native report has 4,938 units and 1,115 distinct anonymous function rows. |
+| Local `main` | `84ca0298506a1a952791cb775da7d85fc8440805` | One commit ahead of GitHub. Adds verified VU0 character skinning and header dispatch. The retail semantic verifier passed. Windows ran 238 tests, with six skipped. |
+| Private consolidation branch | `87fc6e458ca9e7ae423f159f18305269500d7785` | Six additional file reductions verified against the whole retail executable. Based on `bfebb015`, this takes the report from 4,938 to 4,932 units. Private checkout and bundle are described below. |
+| Private naming checkout | Branch `codex/verified-sdk-message-names`, HEAD `bfebb015`, working changes present | A five-name trial has an exact-image receipt on its own base, with 1,115 → 1,110 anonymous rows. Review the working diff against the recorded patch before committing it. The six consolidations and these five names still need a combined native build and report. |
+
+The canonical checkout also has pre-existing tracked edits in `PROGRESS.md` and `docs/HANDOFF.md`. Preserve them when staging. This handoff is a separate local file.
+
+## Main executable and ByteMatch
+
+The US executable matches retail SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`. The native report credits all **14,348 functions** and all **3,660,472 tracked code bytes**. Its data measure credits **339,640 of 339,664 bytes**. The residual 24 bytes are padding. The owner chose to retain the final three handwritten routines as assembly. Anonymous names are a source-readability task.
+
+ByteMatch already served all code and data as matched for **139 mission/script objects** and **eight VU upload packages**. The last live lookup returned report commit `8eb87fec`. More recent report workflows were queued when checked. Compare the commit in the service response with the GitHub branch when reporting progress. The published byte totals come from reassembling full objects. Higher-level VU behavior is independently checked against decoded retail instructions. [Component regeneration](component_progress.md) · [GitHub report runs](https://github.com/zm2283145/syphon-filter-omega-strain-decomp/actions/workflows/report.yml)
+
+## Source consolidation and names
+
+The private consolidation checkout is `build/agents/astra_source_merge_round3/checkout`, branch `codex/further-source-consolidation`. The sibling `round3.bundle` contains the branch. The six reductions bring `mem` from 6 to 3 units, `xlib` from 12 to 11 and `gameCamera` from 15 to 13. The directory contains `result.json`, `final.sha256`, `final-report.json`, `manifest.json` and `final-tests.log`. The independent full build matched retail and 234 tests passed. The shared native WSL tree is `/root/sfos-decomp` in distro `sfos3`. Its sources were selectively synchronized through the published gameplay names, before these six reductions. The private verification receipts identify the exact tested trees.
+
+The private naming checkout is `D:\Claude\sfos-name-audit-third\checkout`. Evidence for the published MPEG/runtime and gameplay batches is in sibling directories `more` and `game`. The five-name trial is in `next`, including `names.patch`, `proof.json`, `hashes.txt` and `receipt.json`. The reported aggregate measures in that receipt still use the pre-consolidation count of 4,938 units. Generate a fresh report after combining the sources to carry both the names and unit counts forward.
+
+Keep the separate `boundary` investigation isolated. The existing 860-byte assembly row at `func_00115E40` spans three distinct SDK labels in the reference symbols, plus a local object and alignment. The candidate labels are `_kTLBException`, `_kExitTLBHandler` and `_kDebugException`. Assigning a single label to the whole row would misidentify code. The owner's assembly decision still applies.
+
+## Higher-level VU recovery
+
+The implementation and verifier are under `tools/vu_programs/`. Four VU1 particle draw entries (20, 21, 25, 26) passed comparisons of **6,771 packet qwords**. Character shadow entry 28 passed **4,670 cache and packet qword comparisons** covering rigid transforms, weighted spans, indexed output and guarded clipping. VU0 page 0 passed 480 batch visibility results and 768 box/triangle queries. Local commit `84ca0298` also checked 943 VU0 page-1 skinning outputs and all 24 page-2 header-load slots. The documented checks operate on finite inputs. Page 28's guarded packet check takes its incoming history from the two live registers at the projection boundary. [Models, coverage and remaining limits](vu_high_level.md)
+
+Run the following from the canonical checkout with the local retail ELF at `orig/SCUS_972.64`.
+
+```powershell
+python -m tools.vu_programs.verify
+python -m unittest discover -s tests -q
+```
+
+When work resumes, the first integration step is to fetch the consolidation branch from the private checkout and combine it with local `84ca0298`. Then reconcile the five-name working patch and run the native whole-image comparison and report generation on the combined tree. Check the resulting report for 4,932 units and each recovered name. Publish only after verifying the combined state. For further VU work, the page-2 character and page-4 thermal packet paths still have partial semantic coverage. The earlier research handoff locates the full local instruction listings. [Script and VU research handoff](AI_HANDOFF_2026-12-03_ASTRA_VU_SCRIPTS.md)

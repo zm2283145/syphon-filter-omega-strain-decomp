@@ -11,7 +11,7 @@ extern int D_00486238;
 extern char D_004E5480[];
 extern volatile int D_004861B8[32];
 
-void func_00110DA8(int *arg)
+void _sceFs_Rcv_Intr(int *arg)
 {
     int id;
     int cmd;

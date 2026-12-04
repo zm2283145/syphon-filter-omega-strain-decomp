@@ -1,6 +1,44 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-11-30)
+## Latest verified snapshot (2026-12-04)
+
+The second consolidation/naming pass preserves the complete retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+The native report now contains **4,915 units**, down eight from 4,923.
+GuiAgentModify decreases from 12 to 9, GuiEquipmentModify from 14 to 11,
+and GuiEquipmentSetup from 15 to 13. These modules remain split; AgentData
+remains at 32 units. The cumulative reduction across both resumptions is 23.
+All **14,348 functions and 3,660,472 code bytes** remain matched; data remains
+339,640 / 339,664 bytes with the same 24-byte padding gap.
+
+Six additional exact prototype-backed names reduce distinct anonymous names
+from **1,108 to 1,102**. Their complete bodies match unique named symbols in
+both prototype ELFs and existing named retail copies. All six score 100% in
+the combined report. The exact canonical/native input-set audit covers 5,406
+files; 238 existing tests run with six skips and no failures.
+See the [December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md)
+and local `build/agents/copilot_source_merge_20261204_round2/` receipts for
+names, accepted boundaries, and bounded deferrals. This verified snapshot is
+the publication baseline for the next merge pass on local `main`.
+
+## Previous verified snapshot (2026-12-04, first resumption)
+
+The combined source-consolidation and naming pass preserves the retail
+SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+The refreshed native report contains **4,923 units** instead of 4,938, with
+all **14,348 tracked functions and 3,660,472 code bytes matched**. Data remains
+339,640 / 339,664 bytes; the existing 24-byte padding gap is unchanged.
+
+Six pending verified reductions in mem, xlib and gameCamera were integrated.
+New bounded merging reduced AgentData from 36 to 32 units, GameGOBJ from 35
+to 34, GuiAccountLogin and GuiAchievementScreen from six to five each, and
+GuiAgentInfo from 17 to 15. Nonmatching boundaries were left split.
+Seven evidence-backed function names reduce distinct anonymous names from
+1,115 to 1,108. See the [December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md)
+for exact names, local receipts and deferred boundaries. Changes remain
+uncommitted and unpushed.
+
+## Historical verified snapshot (2026-11-30)
 
 The current report records **14,311/14,351 functions, 97.0299% matched code,
 and 40 functions remaining**. Documented original handwritten assembly counts

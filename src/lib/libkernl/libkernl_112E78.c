@@ -7,7 +7,7 @@ extern char D_004E5440[];
 extern int _sceFsWaitS(int);
 typedef struct { int x0; int x4; } E2E78;
 extern E2E78 *get_iob(int);
-extern void func_001112E0(void);
+extern void sceFsInit(void);
 extern void _sceFsSigSema(void);
 extern int CreateSema(SemaParam2C70 *);
 extern void WaitSema(int);

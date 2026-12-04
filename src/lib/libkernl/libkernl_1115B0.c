@@ -11,7 +11,7 @@ extern int D_0048623C;
 extern int D_00486248;
 extern int _sceFsWaitS(int);
 extern void _sceFsSigSema(void);
-extern void func_001112E0(void);
+extern void sceFsInit(void);
 extern int _fs_version(void);
 extern Fd *new_iob(void);
 extern int CreateSema(Sema *);
@@ -36,7 +36,7 @@ int sceOpen(const char *name, int flags, ...)
     va_start(ap, flags);
     _sceFsWaitS(0);
     if (D_0048623C == 0)
-        func_001112E0();
+        sceFsInit();
     if (_fs_version()) {
         _sceFsSigSema();
         return 0xFFFEFFFC;

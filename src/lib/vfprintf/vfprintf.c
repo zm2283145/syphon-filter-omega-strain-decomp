@@ -70,13 +70,12 @@ int _vfprintf_r(struct _reent *data, FILE *fp, const char *fmt0, va_list ap);
 
 struct lconv { char *decimal_point; };
 extern struct lconv *localeconv(void);                    /* localeconv */
-extern int func_00120F38(double);                            /* isinf */
+extern int isinf(double);                            /* isinf */
 extern int Double_IsNaN(double);                             /* isnan */
 extern double SoftFloat_DoubleSub(double, double);                 /* __subdf3 */
 extern int SoftFloat_UnpackAndCompare(double, double);       /* __cmpdf2 (dpcmp) */
 extern char *_dtoa_r(struct _reent *, double, int, int, int *, int *, char **); /* _dtoa_r */
 #define localeconv localeconv
-#define isinf func_00120F38
 #define isnan Double_IsNaN
 #define cvt Newlib_Cvt
 #define exponent Newlib_Exponent

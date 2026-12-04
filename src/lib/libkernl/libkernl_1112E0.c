@@ -12,7 +12,7 @@ extern void sceSifInitRpc(int);
 extern int DIntr(void);
 extern void EIntr(void);
 extern void sceSifAddCmdHandler(int,void *,void *);
-extern void func_00110DA8(void),_sceFs_Poff_Intr(void);
+extern void _sceFs_Rcv_Intr(void),_sceFs_Poff_Intr(void);
 extern int sceSifBindRpc(void *,int,int);
 extern int sceSifCallRpc(void *,int,int,void *,int,void *,int,void *,void *);
 extern void _sceFsIobSemaMK(void);extern int WaitSema(int),SignalSema(int);
@@ -21,14 +21,14 @@ typedef struct {int a;void *b;} CB;extern CB D_004E5F80;
 extern char D_004E5F40[],D_004E5D00[],D_004E5480[],D_004E5440[],D_004E5F28[];
 extern Client D_004E5F00;
 extern void *D_004E47C0[2];
-int func_001112E0(void){
+int sceFsInit(void){
  char *p,*end;
  int i,intr,ver;
  CB *cb=&D_004E5F80;
  sceSifInitRpc(0);
  cb->a=0;cb->b=0;
  intr=DIntr();
- sceSifAddCmdHandler(0x80000011,func_00110DA8,D_004E5F40);
+ sceSifAddCmdHandler(0x80000011,_sceFs_Rcv_Intr,D_004E5F40);
  sceSifAddCmdHandler(0x80000013,_sceFs_Poff_Intr,cb);
  if(intr)EIntr();
  for(;;){

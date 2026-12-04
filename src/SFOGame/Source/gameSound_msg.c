@@ -22,7 +22,7 @@ Outer* cSndFx_ctor_cSndFxR(Outer* d, const Outer* s); /* merge_units */
 extern char D_004DADF0[];
 }
 struct Msg0E660 { void* vtable; char pad[0x2C]; char payload[0x190]; unsigned char b1C0; };
-extern "C" Msg0E660* func_0020E660(Msg0E660* src)
+extern "C" Msg0E660* cStopSoundMsg_Clone(Msg0E660* src)
 {
     Msg0E660* p;
     {

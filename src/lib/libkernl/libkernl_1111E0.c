@@ -21,7 +21,7 @@ extern P11F0 D_004E5F80;
 extern volatile int D_004E5FC0;
 int D_0048623C = 0;
 extern void _sceFsWaitS(int);
-extern void func_001112E0(void);
+extern void sceFsInit(void);
 extern int DIntr(void);
 extern void EIntr(void);
 extern void _sceFsSigSema(void);
@@ -31,7 +31,7 @@ int scePowerOffHandler(int a, int b)
     P11F0 *p = &D_004E5F80;
     int s, old;
     _sceFsWaitS(0x1B);
-    if (D_0048623C == 0) func_001112E0();
+    if (D_0048623C == 0) sceFsInit();
     s = DIntr();
     old = D_004E5F80.x0;
     p->x4 = b;

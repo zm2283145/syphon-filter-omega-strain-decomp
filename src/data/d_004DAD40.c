@@ -24,7 +24,7 @@ extern void cStartLevelMsg_getSOBJClassId();
 extern void cStopSoundMsg_Pack();
 extern void cStopSoundMsg_dtor();
 extern void func_0018C940();
-extern void func_0020E660();
+extern void cStopSoundMsg_Clone();
 extern void func_0020EF50();
 extern void func_0020FCA0();
 
@@ -59,7 +59,7 @@ void *D_004DADD0[8] = {
 };
 
 void *D_004DADF0[8] = {
-    0, 0, &cStopSoundMsg_dtor, &func_0020E660,
+    0, 0, &cStopSoundMsg_dtor, &cStopSoundMsg_Clone,
     &cStopSoundMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 

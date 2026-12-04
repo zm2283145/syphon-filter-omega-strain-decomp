@@ -157,7 +157,7 @@ int sceWrite(int fd,void *buf,int nbyte){
 typedef struct {char b[1024];} SceIoctlArg;
 extern int D_0048623C,D_004E4800[],D_004E5440,D_0048624C,D_00486238;
 extern char D_004E5490[];
-extern void *D_004E47C8;extern void _sceFsSigSema(void),func_001112E0(void),WaitSema(int),SignalSema(int),DeleteSema(int);
+extern void *D_004E47C8;extern void _sceFsSigSema(void),sceFsInit(void),WaitSema(int),SignalSema(int),DeleteSema(int);
 int sceIoctl(int fd,int request,void *argp){
  int *g=D_004E4800;
  Entry *iob;
@@ -167,7 +167,7 @@ int sceIoctl(int fd,int request,void *argp){
  iob=get_iob(fd);
  _sceFsWaitS(5);
  D_004E47C8=argp;
- if(D_0048623C==0)func_001112E0();
+ if(D_0048623C==0)sceFsInit();
  if(iob==0||iob->used==0){_sceFsSigSema();return -9;}
  g[0x105]=0;g[0x106]=0;
  switch(request){

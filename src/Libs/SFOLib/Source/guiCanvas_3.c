@@ -15,6 +15,7 @@
 #include "types.h"
 #include "loose04_types.h"
 
+
 extern char D_0055A300[];
 extern char D_0055A700[];
 extern int GuiCanvas_ProcessInput_cUSBKeybdR(Unk415870*, void*);
@@ -400,7 +401,7 @@ void operator_delete(void* p);
 }
 extern "C" T415F00* GuiCanvas_dtor(T415F00* self, short flag) {
     if (self) {
-        self->vt = ((char*)D_004E08D0);
+        self->vt = ((char*)((char*)D_004E08D0));
         while (self->count) ((V415F00*)self)->s24(self->head->arg);
         if (self->sub) cLList_GuiWidgetPtr_dtor(self->sub, 0);
         GuiWidget_dtor(self, 0);
@@ -438,7 +439,7 @@ static inline void merge_flush_func_00416020(void) {} /* merge_units */
 /* merge_units: begin func_004160A0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern char D_004E08D0[];         /* GuiWidget4160A0 vtable */
+extern void* const D_004E08D0[];         /* GuiWidget4160A0 vtable */
 #endif /* merge_units */
 #define D_004E08D0 ((char*)&D_004E08D0) /* merge_units */
 
@@ -451,7 +452,7 @@ GuiWidget4160A0* GuiCanvas_ctor(GuiWidget4160A0* self) {
     unsigned int flags;
 
     GuiWidget_ctor(&self->base);
-    self->base.vtable = D_004E08D0;
+    self->base.vtable = ((char*)D_004E08D0);
     std_list_deleter_voidPtr_ctor_void(&self->unk54);
     self->unk50 = 0;
     self->unk48 = 0;
@@ -470,15 +471,15 @@ static inline void merge_flush_func_004160A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004160A0 */
 
-/* merge_units: begin func_00416110 */
+/* merge_units: begin GuiWidgetList_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_00416110, std_list_GuiWidgetPtr_dtor)
+DEFINE_BASE_DTOR_CHAIN(GuiWidgetList_dtor_2, std_list_GuiWidgetPtr_dtor)
 static inline void merge_flush_func_00416110(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00416110 */
+/* merge_units: end GuiWidgetList_dtor_2 */
 
 /* merge_units: begin func_00416170 */
 #pragma push /* merge_units */

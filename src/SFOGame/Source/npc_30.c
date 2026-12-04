@@ -236,7 +236,7 @@ extern "C" char *cNPC_dtor(PS0_00158550 *arg0, long long arg1) {
     int temp_s2;
 
     if (arg0 != NULL) {
-        arg0->f0 = &(*(char*)D_004D9380);
+        arg0->f0 = &(*(char*)((char*)D_004D9380));
         if (arg0->f159 == 0) {
             ((V158 *)arg0)->v17();
         } else {
@@ -307,7 +307,7 @@ extern "C" void cNPC_Init(void*, void*); /* merge_units */
 #define cNPC_Init(a0, a1) (cNPC_Init((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" char D_004D9380[];
+extern "C" void* const D_004D9380[];
 #endif /* merge_units */
 #define D_004D9380 ((char*)&D_004D9380) /* merge_units */
 
@@ -316,7 +316,7 @@ extern "C" C6AiComp_e8_1588D0* cNPC_ctor_cGOBJP(C6AiComp_e8_1588D0* self, void* 
     cAI_ctor(self, owner, 0);
     C6B2_e8_1588D0& b = *self;
     b.Clear();
-    self->vtable = D_004D9380;
+    self->vtable = ((char*)D_004D9380);
     self->kind = 0;
     C6Slot_e8_1588D0* s = self->slots;
     do { s->id = -2; s->handle = 0; s++; } while (s != self->slots + 3);
@@ -367,7 +367,7 @@ extern "C" void cNPC_Init(C6AiComp_158800*, void*);
 
 
 #if 0 /* merge_units */
-extern "C" char D_004D9380[];
+extern "C" void* const D_004D9380[];
 #endif /* merge_units */
 #define D_004D9380 ((char*)&D_004D9380) /* merge_units */
 
@@ -376,7 +376,7 @@ extern "C" C6AiComp_158800* cNPC_ctor_cGOBJR_cObjectIdR_int(C6AiComp_158800* sel
     cAI_ctor(self, owner, 0);
     C6B2_158800& b = *self;
     b.Clear();
-    self->vtable = D_004D9380;
+    self->vtable = ((char*)D_004D9380);
     self->kind = *kind;
     C6Slot_158800* s = self->slots;
     do { s->id = -2; s->handle = 0; s++; } while (s != self->slots + 3);
@@ -422,7 +422,7 @@ extern "C" void cNPC_Init(C6AiComp_e8_1588D0_001588D0*, void*);
 #define cNPC_Init(a0, a1) (cNPC_Init((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" char D_004D9380[];
+extern "C" void* const D_004D9380[];
 #endif /* merge_units */
 #define D_004D9380 ((char*)&D_004D9380) /* merge_units */
 
@@ -430,7 +430,7 @@ extern "C" C6AiComp_e8_1588D0_001588D0* cNPC_ctor_cGOBJR(C6AiComp_e8_1588D0_0015
     cAI_ctor(self, owner, 0);
     C6B2_e8_1588D0& b = *self;
     b.Clear();
-    self->vtable = D_004D9380;
+    self->vtable = ((char*)D_004D9380);
     self->kind = 0;
     C6Slot_e8_1588D0* s = self->slots;
     do { s->id = -2; s->handle = 0; s++; } while (s != self->slots + 3);

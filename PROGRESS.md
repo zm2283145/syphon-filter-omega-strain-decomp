@@ -1,6 +1,17 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-04, vtable pointer-array cleanup)
+## Latest verified snapshot (2026-12-04, string-pooling merger fix)
+
+A `dont_reuse_strings` merger fallback, about 57 more `void* const[]` vtable
+declarations and 53 library names retain **23 more reductions: 4,415 ->
+4,392 units** (546 fewer than the original 4,938): GuiStartMenu -5,
+character -4, GuiEndGameAwards -2 and 12 single reductions. The image keeps
+retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match, and data stays 339,640 /
+339,664. Layout: 79 complete modules (74 original-path + 5 inferred), no
+moves. See the [December 4 handoff](docs/COPILOT_HANDOFF_2026-12-04.md).
+## Previous verified snapshot (2026-12-04, vtable pointer-array cleanup)
 
 Consistent `void* const[]` vtable declarations (about 120 files, two new
 `_PV` macros), npc/path/Generator/guiTextArrayWidget API fixes and twelve new

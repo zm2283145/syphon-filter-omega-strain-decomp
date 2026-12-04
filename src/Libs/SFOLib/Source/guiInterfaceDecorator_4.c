@@ -40,7 +40,7 @@ char * GuiInterfaceDecorator_dtor(char * arg0, long long arg1) {
     char * temp_a0_3;
 
     if (arg0 != NULL) {
-        F_(arg0, 0x0, int) = (int)(&(*(char*)D_004E09F0));
+        F_(arg0, 0x0, int) = (int)(&(*(char*)((char*)D_004E09F0)));
         temp_a1 = F_(arg0, 0x20, int);
         if (temp_a1 != -1) {
             cInterfaceManager_RemoveInterface(&D_00571DC0, temp_a1);
@@ -84,7 +84,7 @@ typedef struct {
     int last;               /* 0x80 */
 } Widget;
 #if 0 /* merge_units */
-extern char D_004E09F0[];
+extern void* const D_004E09F0[];
 #endif /* merge_units */
 #define D_004E09F0 ((char*)&D_004E09F0) /* merge_units */
 
@@ -101,7 +101,7 @@ Widget* GuiInterfaceDecorator_ctor(Widget* w)
     SubState* sub;
     GuiDecorator_ctor(w);
     sub = &w->sub;
-    w->vtable = D_004E09F0;
+    w->vtable = ((char*)D_004E09F0);
     w->a = 0;
     w->b = 0;
     w->c = 0;

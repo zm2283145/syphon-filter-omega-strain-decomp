@@ -73,6 +73,7 @@ typedef struct {
     unsigned char b3590;
 } Act_L;
 
+
 extern "C" char D_004DFD80[]; extern "C" char D_004E0840[]; extern "C" char D_004E0160[];
 #define MSG_HDR \
     void* vtable; int f04; int f08; int f0C; int f10; int f14; int f18; int f1C; signed char f20; char pad21[3]
@@ -108,6 +109,7 @@ extern char D_004E0840[];
 #endif /* merge_units */
 #define D_004E0840 ((char*)&D_004E0840) /* merge_units */
 
+
 extern char D_004DA910[]; 
 #if 0 /* merge_units */
 extern char D_004E0160[];
@@ -115,8 +117,10 @@ extern char D_004E0160[];
 #define D_004E0160 ((char*)&D_004E0160) /* merge_units */
 
 
+
+
 extern char g_ActorActionMsgClass[]; extern char g_CasEventMsgClass[]; extern char D_004DA950[];
-extern char D_00542B60[]; extern char D_004DA930[];
+extern char D_00542B60[]; extern void* const D_004DA930[];
 extern char g_Game[];
 extern int D_0049D040; extern int D_0049D048;
 extern char D_0049DC30[]; extern char D_0049DC50[];
@@ -489,7 +493,7 @@ static inline void StartPlc_L(Plc_L* out, Act_L* a, Name_L* n)
 static inline void AEvInit_L(AEv_L* e)
 {
     cMessage_ctor_cMessageNameR(e, D_00542B60);
-    e->vtable = D_004DA930;
+    e->vtable = ((char*)D_004DA930);
     e->f24 = 0;
     e->f28 = 0;
     e->f2C = 0;
@@ -718,9 +722,9 @@ static inline void AEvRun_L(Act_L* actor, Rate_L* r, X_L* x, int* s2, Sys_L* sys
     { AEv_L* p1 = &e1; AEvInit_L(p1); }
     { AEv_L* p2 = &e2; AEvInit_L(p2); }
     cSkaRequestStream_AddRequest(&sys->anim, (void*)*s2, 0, r, YOf_L(s2), &e1, &e2, x, -1.0f, 0.0f);
-    e2.vtable = D_004DA930;
+    e2.vtable = ((char*)D_004DA930);
     cMessage_dtor(&e2, 0);
-    e1.vtable = D_004DA930;
+    e1.vtable = ((char*)D_004DA930);
     cMessage_dtor(&e1, 0);
 }
 static inline void B4_L(Act_L* actor)
@@ -958,7 +962,7 @@ static inline unsigned char SndReq_L(MA_L* a, char* sn)
     unsigned char ok;
     AEv_L* pe = &e;
     cMessage_ctor_cMessageNameR(pe, D_00542B60);
-    pe->vtable = D_004DA930;
+    pe->vtable = ((char*)D_004DA930);
     pe->f24 = 4;
     pe->f28 = 0;
     pe->f2C = (int)a;
@@ -966,7 +970,7 @@ static inline unsigned char SndReq_L(MA_L* a, char* sn)
     pe->f34 = 0.0f;
     MNameP_L(&n, sn);
     ok = Secondary_RequestOneShot(a->s3314, &n, 3, &e);
-    e.vtable = D_004DA930;
+    e.vtable = ((char*)D_004DA930);
     cMessage_dtor(&e, 0);
     return ok;
 }
@@ -1159,7 +1163,7 @@ extern "C" void cHuman_ThrowStar(SA_S7* a, int* id, Q_S7* pos)
         unsigned char ok;
         AEv_S7* pe = &e;
         cMessage_ctor_cMessageNameR(pe, D_00542B60);
-        pe->vtable = D_004DA930;
+        pe->vtable = ((char*)D_004DA930);
         pe->f24 = 2;
         pe->f28 = 0;
         pe->f2C = (int)a;
@@ -1167,7 +1171,7 @@ extern "C" void cHuman_ThrowStar(SA_S7* a, int* id, Q_S7* pos)
         pe->f34 = 0.0f;
         NAME_COPY_S7(n.c, D_0049DFE0)
         ok = Secondary_RequestOneShot(a->s3314, &n, 3, &e);
-        e.vtable = D_004DA930;
+        e.vtable = ((char*)D_004DA930);
         cMessage_dtor(&e, 0);
         if (ok) {
             a->f33CC = *id;

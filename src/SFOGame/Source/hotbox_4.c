@@ -42,7 +42,7 @@ typedef struct { char pad[0x64]; int n; T171** items; char pad2[0x24]; int type;
 extern "C" {
 extern unsigned char g_IsMultiplayer;
 extern char g_cDisableMsgClass[];
-extern char D_004E0860[];
+extern void* const D_004E0860[];
 extern char D_004EE698[];
 extern char D_004D9940[];
 extern char g_Game[];
@@ -84,20 +84,20 @@ extern void cGameSystem_RemoveCamera(char*, T171*);
                 int id = -1; \
                 if (ev) id = cNetObj_GetOwner((ev)->fc); \
                 cMessage_ctor_cMessageNameR(&mi, g_cDisableMsgClass); \
-                mi.vt = D_004E0860; \
+                mi.vt = ((char*)D_004E0860); \
                 mi.f24 = id; \
                 mi.f1c = 0x40; \
                 mi.b20 = 2; \
                 QueueMessage_cMessageR_cSystemP_int(&mi, (o)->items[i], 0); \
-                mi.vt = D_004E0860; \
+                mi.vt = ((char*)D_004E0860); \
                 cMessage_dtor(&mi, 0); \
             } else { \
                 cMessage_ctor_cMessageNameR(&me, g_cDisableMsgClass); \
-                me.vt = D_004E0860; \
+                me.vt = ((char*)D_004E0860); \
                 me.f24 = -1; \
                 me.f1c = 0x40; \
                 QueueMessage_cMessageR_cSystemP_int(&me, (o)->items[i], 0); \
-                me.vt = D_004E0860; \
+                me.vt = ((char*)D_004E0860); \
                 cMessage_dtor(&me, 0); \
             } \
         } \
@@ -224,7 +224,7 @@ void cGameSystem_PushCamera(void*,void*);
 void cGOBJTriggerEventMsg_ctor(void*,int,int,void*,int);
 void* cMatrix_ctor_cMatrixR_cVectorR(void*,void*,void*);
 int* std_vector_cGOBJPtr_opIndex(PtrVec*,int);
-extern char D_004D9360[]; extern char D_004D9940[]; extern char D_004DAF10[]; extern char D_004DB8D0[]; extern char D_004E0880[]; extern char D_004EE698[]; extern char D_004F7930[]; extern char g_Game[]; extern char g_TeleportMsgClass[]; extern char g_cEnableMsgClass[];
+extern char D_004D9360[]; extern char D_004D9940[]; extern char D_004DAF10[]; extern char D_004DB8D0[]; extern void* const D_004E0880[]; extern char D_004EE698[]; extern char D_004F7930[]; extern char g_Game[]; extern char g_TeleportMsgClass[]; extern char g_cEnableMsgClass[];
 #if 0 /* merge_units */
 extern int D_004FFBD4;
 #endif /* merge_units */
@@ -273,12 +273,12 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
         if (0 < arg0->unk60.count) {
             do {
                 cMessage_ctor_cMessageNameR(&sp2B0, &g_cEnableMsgClass);
-                sp2B0.vtable = D_004E0880;
+                sp2B0.vtable = ((char*)D_004E0880);
                 sp2B0.player = var_s5;
                 sp2B0.flags = 0x40;
                 sp2B0.kind = 1;
                 QueueMessage_cMessageR_cSystemP_int(&sp2B0, (void*)arg0->unk60.data[var_s4], 0);
-                sp2B0.vtable = D_004E0880;
+                sp2B0.vtable = ((char*)D_004E0880);
                 cMessage_dtor(&sp2B0, 0);
                 var_s4 += 1;
             } while (var_s4 < arg0->unk60.count);
@@ -573,7 +573,7 @@ extern "C" VtableMemberObject* cHotbox_dtor(VtableMemberObject* self,
                                     short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004D9AC0);
+        self->vtable = ((char*)((char*)D_004D9AC0));
         char* member = (char*)self + (0x60);
         if (member)
             std_vector_cGOBJPtr_dtor(member, -1);
@@ -618,7 +618,7 @@ struct Hotbox {
 extern "C" {
 extern char D_004EE6B8[];
 #if 0 /* merge_units */
-extern char D_004D9AC0[];
+extern void* const D_004D9AC0[];
 #endif /* merge_units */
 #define D_004D9AC0 ((char*)&D_004D9AC0) /* merge_units */
 
@@ -671,7 +671,7 @@ static inline void ReadV(Reader* r, V4* v, float w)
 }
 static inline void QR(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
 static inline void GC1L(void* d, const void* s) { const void* ss = s; void* dd = d; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q) : "r"(dd), "r"(ss) : "memory"); }
-static inline void Init(Msg_172AE0* pm) { cMessage_ctor_cMessageNameR(pm, g_cDisableMsgClass); pm->vt = D_004E0860; pm->f24 = -1; pm->f1c = 0x40; }
+static inline void Init(Msg_172AE0* pm) { cMessage_ctor_cMessageNameR(pm, g_cDisableMsgClass); pm->vt = ((char*)D_004E0860); pm->f24 = -1; pm->f1c = 0x40; }
 static inline bool IsIdent(float* m) {
     return m[0] == 1.0f && m[1] == 0.0f && m[2] == 0.0f && m[3] == 0.0f &&
            m[4] == 0.0f && m[5] == 1.0f && m[6] == 0.0f && m[7] == 0.0f &&
@@ -702,7 +702,7 @@ extern "C" Hotbox* cHotbox_ctor_cPopulationR_int(Hotbox* self, Reader* r, int ty
     int tmp;
     Msg_172AE0* pm;
     cGOBJ_ctor(self, &gid, 8, D_004EE6B8);
-    *(void**)self = D_004D9AC0;
+    *(void**)self = ((char*)D_004D9AC0);
     { Items_172AE0* it = &self->items; std_vector_cGOBJPtr_ctor_void(it); it->bC = 1; }
     self->bmin.x = 3.4028235e38f;
     self->bmin.y = 3.4028235e38f;
@@ -754,7 +754,7 @@ extern "C" Hotbox* cHotbox_ctor_cPopulationR_int(Hotbox* self, Reader* r, int ty
                 pm = &msg;
                 Init(pm);
                 QueueMessage_cMessageR_cSystemP_int(&msg, c, 0);
-                msg.vt = D_004E0860;
+                msg.vt = ((char*)D_004E0860);
                 cMessage_dtor(&msg, 0);
             }
         }

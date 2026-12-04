@@ -1,11 +1,12 @@
 /*
- * SFOGame/Source/gameCanvas: 12 files, 00465870-00465E80
+ * SFOGame/Source/gameCanvas: 15 files, 00465870-00465E90
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
 /* merge_units: begin func_00465870 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #include "types.h"
 typedef struct { int a[4]; } S465;
 typedef struct { char pad[0x14]; unsigned short flags; } W465;
@@ -62,6 +63,7 @@ static inline void merge_flush_func_00465870(void) {} /* merge_units */
 
 /* merge_units: begin func_00465A40 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
  * Not inside a known source-file range: after GuiGameScreen.cc (ends 0x0045F090),
@@ -80,6 +82,7 @@ static inline void merge_flush_func_00465A40(void) {} /* merge_units */
 
 /* merge_units: begin func_00465A50 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 extern char D_00586610[], D_005867B0[], D_005862D0[], D_00586470[], D_00586950[];
 #if 0 /* merge_units */
 extern int PlayGuiSound(void*, void*);
@@ -87,10 +90,12 @@ extern int PlayGuiSound(void*, void*);
 int PlayGuiSound(); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern int StopGuiSound(void*, void*);
 #endif /* merge_units */
 int StopGuiSound(); /* merge_units */
+
 
 
 
@@ -121,6 +126,7 @@ static inline void merge_flush_func_00465A50(void) {} /* merge_units */
 
 /* merge_units: begin GuiSound_465B50 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct { char b[0x9C]; } SoundPart;
 typedef struct {
     void* vtable;
@@ -140,18 +146,11 @@ void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 
-#if 0 /* merge_units */
+
 extern void* cFileMan_dtor(void* p, short flags);
-#endif /* merge_units */
-void* cFileMan_dtor(void* member, short flags); /* merge_units */
-#define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
 
-#if 0 /* merge_units */
 extern void* cMessage_dtor(void* ev, short flags);
-#endif /* merge_units */
-void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
 
@@ -169,14 +168,13 @@ int StopGuiSound(void* self, int id)
     return 1;
 }
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
-#undef cFileMan_dtor /* merge_units */
-#undef cMessage_dtor /* merge_units */
 static inline void merge_flush_GuiSound_465B50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiSound_465B50 */
 
 /* merge_units: begin func_00465BC0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "message_two_member_dtor.h"
 
@@ -188,6 +186,7 @@ static inline void merge_flush_func_00465BC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00465C50 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct {
     void* vtable;
     char pad04[0x1C];
@@ -204,11 +203,17 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg00239780* m, void* target, in
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 extern void* cFileMan_dtor(void* member, short flags);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -226,6 +231,7 @@ int PlayGuiSound(char* self, void* a, void* b)
     return 1;
 }
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef cFileMan_dtor /* merge_units */
 #undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_00465C50(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -233,6 +239,7 @@ static inline void merge_flush_func_00465C50(void) {} /* merge_units */
 
 /* merge_units: begin func_00465CC0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
@@ -243,6 +250,7 @@ static inline void merge_flush_func_00465CC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00465D50 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct { unsigned char flag : 1; unsigned char rest : 7; } Bits00465D50;
 typedef struct { Bits00465D50 slots[16]; } Row00465D50;
 #if 0 /* merge_units */
@@ -250,6 +258,7 @@ extern Row00465D50* D_004EE620;
 #endif /* merge_units */
 extern unsigned char* D_004EE620; /* merge_units */
 #define D_004EE620 (*(Row00465D50 **)&D_004EE620) /* merge_units */
+
 
 /* Clear the low flag bit of slot (row, col). */
 void func_00465D50(int row, int col)
@@ -263,6 +272,7 @@ static inline void merge_flush_func_00465D50(void) {} /* merge_units */
 
 /* merge_units: begin func_00465D80 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct FlagByte {
     unsigned char set : 1;
     unsigned char rest : 7;
@@ -278,6 +288,7 @@ extern FlagRow* D_004EE620;
 
 
 
+
 /* Sets bit 0 of entry [row][col] in the 16-column flag table. */
 void TeamTable_SetBit0_465D80(int row, int col) {
     D_004EE620[row][col].set = 1;
@@ -289,6 +300,7 @@ static inline void merge_flush_func_00465D80(void) {} /* merge_units */
 
 /* merge_units: begin func_00465DB0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #include "grid16_flag_test.h"
 
 DEFINE_GRID16_FLAG_TEST(func_00465DB0, D_004EE620)
@@ -298,11 +310,17 @@ static inline void merge_flush_func_00465DB0(void) {} /* merge_units */
 
 /* merge_units: begin func_00465E10 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "vtable2_base_dtor.h"
 
 extern "C" {
+#if 0 /* merge_units */
 extern "C" void GuiFrontendCanvas_IsClass();
+#endif /* merge_units */
+int GuiFrontendCanvas_IsClass(void* self, const char* name); /* merge_units */
+#define GuiFrontendCanvas_IsClass(a0, a1) ((void)GuiFrontendCanvas_IsClass((void *)(a0), (const char *)(a1))) /* merge_units */
+
 extern "C" void GuiCanvas_PopGui();
 extern "C" void GuiCanvas_Render();
 extern "C" void GuiWidget_FindPrevFocus();
@@ -332,6 +350,7 @@ extern "C" void GuiFrontendCanvas_GetClassName();
 char* GuiFrontendCanvas_GetClassName(void); /* merge_units */
 #define GuiFrontendCanvas_GetClassName() ((void)GuiFrontendCanvas_GetClassName()) /* merge_units */
 
+
 extern void * const D_004E19B0[];
 extern char D_004E1A20[];
 void* GuiCanvas_dtor(void* self, short deleteFlag);
@@ -350,6 +369,7 @@ extern "C" Vtable2Object* GuiFrontendCanvas_dtor(Vtable2Object* self, short dele
     return self;
 }
 void * const D_004E19B0[28] = { (void*)0x0, (void*)0x0, (void*)GuiFrontendCanvas_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiFrontendCanvas_HandleInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiFrontendCanvas_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiFrontendCanvas_GetClassName, (void*)GuiFrontendCanvas_IsClass, (void*)GuiCanvas_Render, (void*)GuiFrontendCanvas_NextFrame, (void*)GuiFrontendCanvas_PushGui, (void*)GuiCanvas_PopGui, (void*)GuiFrontendCanvas_ProcessInputEvent };
+#undef GuiFrontendCanvas_IsClass /* merge_units */
 #undef GuiFrontendCanvas_GetClassName /* merge_units */
 static inline void merge_flush_func_00465E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -357,9 +377,63 @@ static inline void merge_flush_func_00465E10(void) {} /* merge_units */
 
 /* merge_units: begin func_00465E80 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 char* GuiFrontendCanvas_GetClassName(void) {
     return "GuiFrontendCanvas";
 }
 static inline void merge_flush_func_00465E80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00465E80 */
+
+/* merge_units: begin func_00465E90 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+/* strcmp */
+extern int strcmp(const char* a, const char* b);
+/* "GuiFrontendCanvas" */
+
+/* GuiFrontendCanvas type check: true when name equals the class name "GuiFrontendCanvas". */
+int GuiFrontendCanvas_IsClass(void* self, const char* name) {
+    return strcmp("GuiFrontendCanvas", name) == 0;
+}
+static inline void merge_flush_func_00465E90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465E90 */
+
+/* merge_units: begin func_00465EC0 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "vtable_base_dtor.h"
+
+DEFINE_VTABLE_BASE_DTOR(GuiCommonCanvas_dtor, D_004E1A20, GuiCanvas_dtor)
+static inline void merge_flush_func_00465EC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465EC0 */
+
+/* merge_units: begin func_00465F20 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct { char tag; } Alloc;
+typedef struct { char* begin; char* end; char* cap; } String;
+
+extern int strlen(const char* s); /* strlen */
+extern void std_basic_string_char_char_traits_char_reserve(String* self, int n);
+extern void std_basic_string_char_char_traits_char_do_replace(String* self, char* at, int unused, const char* first, const char* last, Alloc alloc);
+
+/* Constructs a string from a C string; returns self. */
+String* String_CtorCStr_465F20(String* self, const char* s)
+{
+    int len;
+    Alloc alloc;
+    self->begin = 0;
+    self->end = 0;
+    self->cap = 0;
+    len = strlen(s);
+    std_basic_string_char_char_traits_char_reserve(self, len);
+    std_basic_string_char_char_traits_char_do_replace(self, 0, 0, s, s + len, alloc);
+    return self;
+}
+static inline void merge_flush_func_00465F20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465F20 */

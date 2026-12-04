@@ -84,7 +84,7 @@ typedef struct { void* vt; char pad[0x9C]; VDel* xA0; } S_84F0;
 extern "C" S_84F0* cEnvSettings_dtor(S_84F0* self, short flag)
 {
     if (self) {
-        self->vt = ((char*)D_004D9E00);
+        self->vt = ((char*)((char*)D_004D9E00));
         if (self->xA0)
             delete self->xA0;
         cGOBJ_dtor(self, 0);
@@ -135,7 +135,7 @@ extern "C" S_8580* cAmbientLight_dtor(S_8580* self, short flag)
 {
     S_8580* s = self;
     if (s) {
-        VT(s) = ((char*)D_004D9F10);
+        VT(s) = ((char*)((char*)D_004D9F10));
         if (s) {
             VT(s) = D_004D9240;
             s->id = -1;
@@ -177,12 +177,12 @@ struct EnvSettings_178630 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern char D_004D9E00[];
+extern void* const D_004D9E00[];
 #endif /* merge_units */
 #define D_004D9E00 ((char*)&D_004D9E00) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_004D9F10[];
+extern void* const D_004D9F10[];
 #endif /* merge_units */
 #define D_004D9F10 ((char*)&D_004D9F10) /* merge_units */
 
@@ -227,7 +227,7 @@ extern "C" EnvSettings_178630* cEnvSettings_ctor(EnvSettings_178630* obj, Reader
     out = 0;
     gid = 0;
     cGOBJ_ctor(obj, &gid, 7, &out);
-    obj->vt = D_004D9E00;
+    obj->vt = ((char*)D_004D9E00);
     hi = Read_178630(r);
     lo = Read_178630(r);
     obj->id = lo | (hi << 16);
@@ -244,7 +244,7 @@ extern "C" EnvSettings_178630* cEnvSettings_ctor(EnvSettings_178630* obj, Reader
     l = cLightMan_AddLight(g_LightMgr, 1, lo);
     if (l) {
         cLightSrc_ctor_eLightSrcTypes_tRGBAR(l, 1, tRGBA_ctor_tRGBR_float(&tmp, &obj->color, 0.0f));
-        *(void**)((char*)l + 4) = D_004D9F10;
+        *(void**)((char*)l + 4) = ((char*)D_004D9F10);
     }
     obj->light = l;
     if (obj->light) {

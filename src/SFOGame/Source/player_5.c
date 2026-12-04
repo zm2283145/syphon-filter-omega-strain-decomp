@@ -626,7 +626,7 @@ typedef struct { void* vt; } S_78F0;
 S_78F0* cPlayer_dtor(S_78F0* self, short flag)
 {
     if (self) {
-        self->vt = ((char*)D_004D9CF0);
+        self->vt = ((char*)((char*)D_004D9CF0));
         if ((char*)self + 0x50) {
             cLList_cSafePtr_cGOBJ_dtor((char*)self + 0x13C, -1);
             cModeSwitch_WithHistory_2_dtor((char*)self + 0x98, -1);
@@ -709,7 +709,7 @@ static inline void merge_flush_func_00177A90(void) {} /* merge_units */
 
 extern void cGameGobjController_ctor(void* self);
 #if 0 /* merge_units */
-extern char D_004D9CF0[];  /* player component class table */
+extern void* const D_004D9CF0[];  /* player component class table */
 #endif /* merge_units */
 #define D_004D9CF0 ((char*)&D_004D9CF0) /* merge_units */
 
@@ -717,7 +717,7 @@ extern void cPlayerControls_ctor(PlayerInputState* input);
 
 PlayerComponent* cPlayer_ctor(PlayerComponent* self) {
     cGameGobjController_ctor(self);
-    self->vtable = D_004D9CF0;
+    self->vtable = ((char*)D_004D9CF0);
     cPlayerControls_ctor(&self->input);
     self->unk1A0 = 0;
     self->unk1C0 = 0;

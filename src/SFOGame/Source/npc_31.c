@@ -642,14 +642,14 @@ struct Npc {
 struct MBase { void* vtable; };
 struct Msg : MBase { char pad[0x1C]; unsigned char kind; char pad2[3]; unsigned char b24; char pad3[0xB]; char data[0x40]; };
 extern "C" {
-extern char g_TeleportMsgClass[]; extern char D_004D9360[]; extern char D_004EE550[]; extern char D_004D9340[]; extern char D_004EE698[]; extern char D_004D9940[];
+extern char g_TeleportMsgClass[]; extern char D_004D9360[]; extern char D_004EE550[]; extern void* const D_004D9340[]; extern char D_004EE698[]; extern char D_004D9940[];
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void* cMessage_dtor(void* m, short flags);
 }
 struct MsgA : MBase {
     char pad[0x20]; unsigned char b24; char pad2[3]; int f28;
-    MsgA(unsigned char m) { MsgA* p = this; cMessage_ctor_cMessageNameR(p, D_004EE550); p->vtable = D_004D9340; p->b24 = m; p->f28 = -1; }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~MsgA() { vtable = D_004D9340; cMessage_dtor(this, 0); }
+    MsgA(unsigned char m) { MsgA* p = this; cMessage_ctor_cMessageNameR(p, D_004EE550); p->vtable = ((char*)D_004D9340); p->b24 = m; p->f28 = -1; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~MsgA() { vtable = ((char*)D_004D9340); cMessage_dtor(this, 0); }
 };
 struct MsgB : MBase {
     char pad[0x20]; int f24; int f28; int f2C; Obj* f30;

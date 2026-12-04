@@ -530,7 +530,7 @@ extern "C" char * cGOBJ_dtor(PS0_003CEF20 *arg0, long long arg1) {
     void **temp_s2_2;
 
     if (arg0 != NULL) {
-        arg0->f0 = (int)(&(*(char*)D_004DFF50));
+        arg0->f0 = (int)(&(*(char*)((char*)D_004DFF50)));
         temp_s2 = (void **)(arg0->f50);
         if (temp_s2 != NULL) {
             if (arg0->f48 != 0) {
@@ -581,7 +581,7 @@ static inline void merge_flush_func_003CEF20(void) {} /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_004DFF50[];   /* cGOBJ vtable */
+extern void* const D_004DFF50[];   /* cGOBJ vtable */
 #endif /* merge_units */
 #define D_004DFF50 ((char*)&D_004DFF50) /* merge_units */
 
@@ -590,7 +590,7 @@ extern void cSystemContainer_ctor_cObjectIdR(cGOBJ* self, int* desc);
 
 cGOBJ* cGOBJ_ctor(cGOBJ* self, int* desc, int a2, int* a3) {
     cSystemContainer_ctor_cObjectIdR(self, desc);
-    self->vtable = D_004DFF50;
+    self->vtable = ((char*)D_004DFF50);
     self->unk2C = 1;
     self->unk2D = 0;
     self->unk2E = 0;

@@ -407,7 +407,7 @@ extern "C" char * GuiTextWidget_dtor(char * arg0, long long arg1) {
     char * temp_a0_2;
 
     if (arg0 != NULL) {
-        F_(arg0, 0x0, int) = (int)(&(*(char*)D_004E0AC0));
+        F_(arg0, 0x0, int) = (int)(&(*(char*)((char*)D_004E0AC0)));
         temp_s2 = F_(arg0, 0x78, int);
         if (temp_s2 != 0) {
             {
@@ -451,7 +451,7 @@ typedef struct { char p[0x11]; unsigned char b11, b12; } S41C7D0;
 typedef struct { void* vt; char p4[0x44]; int f48; int f4C; int f50; int f54; char p58[8]; float f60, f64, f68; char p6C[4]; int f70; unsigned char b74, b75, b76; char p77; S41C7D0* f78; } W41C7D0;
 extern void GuiWidget_ctor(W41C7D0* w);
 #if 0 /* merge_units */
-extern char D_004E0AC0[];
+extern void* const D_004E0AC0[];
 #endif /* merge_units */
 #define D_004E0AC0 ((char*)&D_004E0AC0) /* merge_units */
 
@@ -460,7 +460,7 @@ extern char D_004E0AC0[];
 W41C7D0* GuiTextWidget_ctor(W41C7D0* w)
 {
     GuiWidget_ctor(w);
-    w->vt = D_004E0AC0;
+    w->vt = ((char*)D_004E0AC0);
     w->f48 = 0;
     w->f4C = 0;
     w->f50 = 0;

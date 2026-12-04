@@ -77,15 +77,15 @@ static inline void merge_flush_func_002A45A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A45A0 */
 
-/* merge_units: begin func_002A4780 */
+/* merge_units: begin cCAMERA_GOBJ_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Derived destructor: restore vtable, run cGOBJ base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(func_002A4780, D_004DA470, cGOBJ_dtor)
+DEFINE_VTABLE_BASE_DTOR(cCAMERA_GOBJ_dtor_3, D_004DA470, cGOBJ_dtor)
 static inline void merge_flush_func_002A4780(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A4780 */
+/* merge_units: end cCAMERA_GOBJ_dtor_3 */
 
 /* merge_units: begin func_002A47E0 */
 #pragma push /* merge_units */
@@ -728,7 +728,7 @@ static inline void merge_flush_func_002A55D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A55D0 */
 
-/* merge_units: begin func_002A5630 */
+/* merge_units: begin cCAMERA_GOBJ_Init_3 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -737,16 +737,16 @@ static inline void merge_flush_func_002A55D0(void) {} /* merge_units */
  */
 
 
-void func_002A5630(void) {
+void cCAMERA_GOBJ_Init_3(void) {
 }
 
-void func_002A5640(void) {
+void cCAMERA_GOBJ_Load_3(void) {
 }
 static inline void merge_flush_func_002A5630(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A5630 */
+/* merge_units: end cCAMERA_GOBJ_Init_3 */
 
-/* merge_units: begin func_002A5650 */
+/* merge_units: begin cCAMERA_GOBJ_NextFrame_3 */
 #pragma push /* merge_units */
 #include "v4_asm_copy.h"
 #pragma push
@@ -781,7 +781,7 @@ extern "C" {
 float Libc_Atan2f(float y, float x);
 void cGOBJ_NextFrame(A2A5650* a, float dt);
 }
-extern "C" void func_002A5650(A2A5650* a, float dt)
+extern "C" void cCAMERA_GOBJ_NextFrame_3(A2A5650* a, float dt)
 {
     T2A5650* t = a->t;
     Q2A5650 p;
@@ -795,7 +795,7 @@ extern "C" void func_002A5650(A2A5650* a, float dt)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002A5650(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A5650 */
+/* merge_units: end cCAMERA_GOBJ_NextFrame_3 */
 
 /* merge_units: begin func_002A56D0 */
 #pragma push /* merge_units */

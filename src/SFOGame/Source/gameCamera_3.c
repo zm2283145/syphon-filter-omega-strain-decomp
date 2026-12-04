@@ -19,7 +19,7 @@
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR1(func_0017EE30, D_004DA350)
+extern "C" void* const D_004DA350[]; DEFINE_VTABLE_CHAIN_DTOR1_DECLARED(func_0017EE30, D_004DA350)
 static inline void merge_flush_func_0017EE30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0017EE30 */
@@ -42,7 +42,7 @@ extern "C" VtableChainObject* cSplinedMotion_QuaternionLERP_1_dtor(VtableChainOb
     if (self) {
         self->vtable = D_004DAD70;
         if (self)
-            self->vtable = ((char*)D_004DA330);
+            self->vtable = ((char*)((char*)D_004DA330));
         if (deleteFlag > 0)
             operator_delete(self);
     }
@@ -67,7 +67,7 @@ static inline void merge_flush_func_0017EEE0(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern char D_004DAD90[];
 #if 0 /* merge_units */
-extern char D_004DA330[];
+extern void* const D_004DA330[];
 #endif /* merge_units */
 #define D_004DA330 ((char*)&D_004DA330) /* merge_units */
 
@@ -98,7 +98,7 @@ V_EF30* cGameCameraCollisionRoutine_dtor(V_EF30* self, short flag)
             }
         }
         if (self)
-            self->vt = D_004DA330;
+            self->vt = ((char*)D_004DA330);
         if (flag > 0)
             operator_delete(self);
     }
@@ -145,7 +145,7 @@ extern "C" void* const D_004DA330[];
 extern "C" VtableChainObject* cCollisionRoutine_cBox_dtor_void_2(VtableChainObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = (void*)D_004DA330;
+        self->vtable = (void*)((char*)D_004DA330);
         if (deleteFlag > 0)
             operator_delete(self);
     }

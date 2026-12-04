@@ -87,7 +87,7 @@ void cHuman_RequestEquipGoggles(O_1992B0* o, unsigned char on, int f)
             unsigned char r;
             AnimEvent* pe = &ev;
             cMessage_ctor_cMessageNameR(&pe->base, D_00542B60);
-            pe->base.vtable = ((char*)D_004DA930);
+            pe->base.vtable = ((char*)((char*)D_004DA930));
             pe->unk24 = 3;
             pe->unk28 = 0;
             pe->unk2C = (int)o;
@@ -95,7 +95,7 @@ void cHuman_RequestEquipGoggles(O_1992B0* o, unsigned char on, int f)
             pe->unk34 = 0.0f;
             CKC_COPY_S(key.c, D_0049E070)
             r = Secondary_RequestOneShot(o->target, &key, 1, &ev);
-            ev.base.vtable = ((char*)D_004DA930);
+            ev.base.vtable = ((char*)((char*)D_004DA930));
             cMessage_dtor(&ev, 0);
             if (r) {
                 o->b33E5 = 1;
@@ -450,7 +450,7 @@ typedef struct {
 
 extern "C" {
 #if 0 /* merge_units */
-extern char D_004DA930[];
+extern void* const D_004DA930[];
 #endif /* merge_units */
 #define D_004DA930 ((char*)&D_004DA930) /* merge_units */
 
@@ -527,7 +527,7 @@ static inline void Prio_L(char* p, signed char k, int v)
 static inline void AEvInit_L(AEv_L* e)
 {
     cMessage_ctor_cMessageNameR(e, D_00542B60);
-    e->vtable = D_004DA930;
+    e->vtable = ((char*)D_004DA930);
     e->f24 = 0;
     e->f28 = 0;
     e->f2C = 0;
@@ -628,9 +628,9 @@ extern "C" void cHuman_Choke_NextFrame(Stun_L* a, float dt)
                 p2 = &e2;
                 AEvInit_L(p2);
                 cSkaRequestStream_AddRequest(&sys->anim, (void*)*s2, 0, &r, YOf_L(s2), p1, p2, &x, -1.0f, 0.0f);
-                e2.vtable = D_004DA930;
+                e2.vtable = ((char*)D_004DA930);
                 cMessage_dtor(p2, 0);
-                e1.vtable = D_004DA930;
+                e1.vtable = ((char*)D_004DA930);
                 cMessage_dtor(p1, 0);
                 XDtor_L(&x);
             }

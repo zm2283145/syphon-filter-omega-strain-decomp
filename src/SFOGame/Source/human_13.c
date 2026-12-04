@@ -26,7 +26,7 @@ typedef struct { MSG_HDR_S7; int f24; unsigned char f28; char pad29[3]; int f2C;
 typedef struct { MSG_HDR_S7; int id; char pad28[8]; Q_S7 pos; float f40; } MsgT_S7;
 
 extern "C" {
-extern char D_00542B60[]; extern char D_004DA930[];
+extern char D_00542B60[]; extern void* const D_004DA930[];
 extern char D_004EEED0[]; extern char D_004DA8D0[]; extern char D_004DCF10[];
 extern char D_0049E000[]; extern char D_00504068[]; extern char D_004DCDC0[]; extern unsigned char g_IsMultiplayer;
 void cMessage_ctor_cMessageNameR(void* m, void* t);
@@ -69,7 +69,7 @@ extern "C" void cHuman_ThrowGrenade(SA_S7* a, int* id, Q_S7* pos, float f)
         unsigned char ok;
         AEv_S7* pe = &e;
         cMessage_ctor_cMessageNameR(pe, D_00542B60);
-        pe->vtable = D_004DA930;
+        pe->vtable = ((char*)D_004DA930);
         pe->f24 = 2;
         pe->f28 = 0;
         pe->f2C = (int)a;
@@ -77,7 +77,7 @@ extern "C" void cHuman_ThrowGrenade(SA_S7* a, int* id, Q_S7* pos, float f)
         pe->f34 = 0.0f;
         NAME_COPY_S7(n.c, D_0049E000)
         ok = Secondary_RequestOneShot(a->s3314, &n, 3, &e);
-        e.vtable = D_004DA930;
+        e.vtable = ((char*)D_004DA930);
         cMessage_dtor(&e, 0);
         if (ok) {
             a->f33CC = *id;

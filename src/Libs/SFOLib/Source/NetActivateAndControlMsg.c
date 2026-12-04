@@ -28,7 +28,7 @@ void* cMessage_dtor(void* self, short deleteFlag);
 extern "C" VtableObject* cNetActivateAndControlMsg_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004E0EA0);
+        self->vtable = ((char*)((char*)D_004E0EA0));
         cMessage_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -47,7 +47,7 @@ static inline void merge_flush_func_0042CA40(void) {} /* merge_units */
 struct V2CAA0 { union { struct { unsigned int a, b; char* c; } l; struct { unsigned char f : 1; unsigned char n : 7; char buf[11]; } s; } u; };
 extern "C" char D_004DFD80[];
 #if 0 /* merge_units */
-extern "C" char D_004E0EA0[];
+extern "C" void* const D_004E0EA0[];
 #endif /* merge_units */
 #define D_004E0EA0 ((char*)&D_004E0EA0) /* merge_units */
 
@@ -61,7 +61,7 @@ MSG_CLONE_BEGIN(cNetActivateAndControlMsg_Clone, 0x30, "NetActivateAndControlMsg
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004E0EA0;
+    p->vt = ((char*)D_004E0EA0);
     F(V2CAA0, 0x24) = S(V2CAA0, 0x24);
 MSG_CLONE_END
 #undef D_004E0EA0 /* merge_units */
@@ -122,14 +122,16 @@ extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
+
 extern char D_0055C7A0[];
 extern void std_tree_pair_int_value_compare_find_intR(Node0042CCC0** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0042CCC0** out, void* in);
 #if 0 /* merge_units */
-extern char D_004E0EA0[];
+extern void* const D_004E0EA0[];
 #endif /* merge_units */
 #define D_004E0EA0 ((char*)&D_004E0EA0) /* merge_units */
+
 
 extern char D_00582680[];
 extern unsigned char D_005721D0;
@@ -150,7 +152,7 @@ extern "C" int cNetActivateAndControlMsg_ActivateAndControlCallback(int a0, int 
         Node0042CCC0* n;
         Arg0042CCC0* a = arg;
         cMessage_ctor_cMessageNameR(&e, D_00582680);
-        e.vt = D_004E0EA0;
+        e.vt = ((char*)D_004E0EA0);
         e.f2C = a->a8;
         k[0] = a->a4;
         std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
@@ -163,15 +165,15 @@ extern "C" int cNetActivateAndControlMsg_ActivateAndControlCallback(int a0, int 
                 Ev2_0042CCC0 e2;
                 int v = o->fC;
                 cMessage_ctor_cMessageNameR((Evt0042CCC0*)&e2, D_00582680);
-                e2.vt = D_004E0EA0;
+                e2.vt = ((char*)D_004E0EA0);
                 e2.f1C = 0x40;
                 e2.f2C = v;
                 QueueMessage_cMessageR_cSystemP_int_int((Evt0042CCC0*)&e2, o, 0, 0);
-                e2.vt = D_004E0EA0;
+                e2.vt = ((char*)D_004E0EA0);
                 cMessage_dtor((Evt0042CCC0*)&e2, 0);
             }
         }
-        e.vt = D_004E0EA0;
+        e.vt = ((char*)D_004E0EA0);
         cMessage_dtor(&e, 0);
     }
     return 0xC;

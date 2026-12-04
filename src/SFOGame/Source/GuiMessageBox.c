@@ -125,7 +125,7 @@ void* GuiWidget_dtor(void* self, short deleteFlag);
 extern "C" VtableObject* GuiMessageBox_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DD9D0);
+        self->vtable = ((char*)((char*)D_004DD9D0));
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -630,7 +630,7 @@ static inline void merge_flush_func_002A86F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern char D_004AB5B0[];   /* "%s%d" */
 #if 0 /* merge_units */
-extern char D_004DD9D0[];   /* GuiMessageBox vtable */
+extern void* const D_004DD9D0[];   /* GuiMessageBox vtable */
 #endif /* merge_units */
 #define D_004DD9D0 ((char*)&D_004DD9D0) /* merge_units */
 
@@ -646,7 +646,7 @@ char* CreateWidgetName(char* prefix, int n, char* buf) {
 /* GuiMessageBox constructor. */
 GuiMessageBox* GuiMessageBox_ctor(GuiMessageBox* self) {
     GuiWidget_ctor(&self->base);
-    self->base.vtable = D_004DD9D0;
+    self->base.vtable = ((char*)D_004DD9D0);
     self->unk58 = 0;
     self->unk5C = 0;
     self->unk60 = 0;

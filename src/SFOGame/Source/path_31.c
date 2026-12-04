@@ -11,9 +11,9 @@
 #include "types.h"
 
 extern "C" {
-extern char D_004D9740[];
-extern char D_004D9730[];
-extern char D_004D9720[];
+extern void* const D_004D9740[];
+extern void* const D_004D9730[];
+extern void* const D_004D9720[];
 void operator_delete(void* allocation);
 }
 
@@ -28,16 +28,16 @@ struct Obj_3A3210 {
 static inline void MemberDtor_3A3210(Member_3A3210* m)
 {
     if (m) {
-        m->vtable = D_004D9730;
+        m->vtable = ((char*)D_004D9730);
         if (m)
-            m->vtable = D_004D9720;
+            m->vtable = ((char*)D_004D9720);
     }
 }
 
 extern "C" Obj_3A3210* cInsertList_cNodeIndex_dtor(Obj_3A3210* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = D_004D9740;
+        self->vtable = ((char*)D_004D9740);
         MemberDtor_3A3210(&self->b);
         MemberDtor_3A3210(&self->a);
         if (deleteFlag > 0)
@@ -56,7 +56,7 @@ static inline void merge_flush_func_001639D0(void) {}
 #include "vtable_chain_dtor.h"
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2(cInsertList_cNodeIndex_cStartNode_dtor, D_004D9730, D_004D9720)
+DEFINE_VTABLE_CHAIN_DTOR2_PV(cInsertList_cNodeIndex_cStartNode_dtor, D_004D9730, D_004D9720)
 #pragma pop /* merge_units */
 /* merge_units: end func_00163A70 */
 

@@ -26,6 +26,8 @@ static inline void merge_flush_func_0016F430(void) {} /* merge_units */
 #include "ai_types.h"
 
 
+
+
 extern char g_NpcRouteMgr[];
 extern char g_Game[];  /* global service registry */
 extern char g_IsMultiplayer[];  /* multiplayer flag byte */
@@ -124,7 +126,7 @@ void* cGameGobjController_dtor(void* self, short deleteFlag);
 extern "C" VtableObject* cAI_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004D9890);
+        self->vtable = ((char*)((char*)D_004D9890));
         cGameGobjController_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -148,7 +150,7 @@ struct AiData { void* vt; char p4[0x40]; AiTimer t; char p54[4]; float f58; unsi
 extern "C" void cGameGobjController_ctor(AiData*);
 extern "C" int cGOBJ_Team(AiSpawn*);
 #if 0 /* merge_units */
-extern "C" char D_004D9890[];
+extern "C" void* const D_004D9890[];
 #endif /* merge_units */
 #define D_004D9890 ((char*)&D_004D9890) /* merge_units */
 
@@ -162,7 +164,7 @@ extern "C" AiData* cAI_ctor(AiData* self, AiSpawn* s)
     int mode;
     cGameGobjController_ctor(self);
     AiTimer_Init(&self->t);
-    self->vt = D_004D9890;
+    self->vt = ((char*)D_004D9890);
     if (s && AiSpawn_Ready(s)) mode = cGOBJ_Team(s);
     else mode = 4;
     ((AiSelf*)self)->SetMode(mode);
@@ -182,7 +184,7 @@ static inline void merge_flush_func_0016F5B0(void) {}
 #pragma cplusplus on
 
 /* Three-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE3_BASE_DTOR(cAISoundSystemGOBJPositionMessage_dtor, D_004D9850, D_004D92C0, D_004D92A0, cMessage_dtor)
+DEFINE_VTABLE3_BASE_DTOR_PV(cAISoundSystemGOBJPositionMessage_dtor, D_004D9850, D_004D92C0, D_004D92A0, cMessage_dtor)
 static inline void merge_flush_func_0016F690(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016F690 */
@@ -192,7 +194,7 @@ static inline void merge_flush_func_0016F690(void) {} /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
 extern "C" {
-extern char D_004D9850[];
+extern void* const D_004D9850[];
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #if 0 /* merge_units */
 void cAISoundSystemGOBJMessage_ctor_cAISoundSystemGOBJMessageR(void* self, void* other);
@@ -225,7 +227,7 @@ extern "C" Msg_0016F710* cAISoundSystemGOBJPositionMessage_Clone(Msg_0016F710* s
     }
     if (p) {
         cAISoundSystemGOBJMessage_ctor_cAISoundSystemGOBJMessageR(p, self);
-        p->vtable = D_004D9850;
+        p->vtable = ((char*)D_004D9850);
         cObjectId_ctor_cObjectIdR(p->a, self->a);
         cVector_ctor_cVectorR(p->v, self->v);
     }
@@ -243,6 +245,10 @@ static inline void merge_flush_func_0016F710(void) {} /* merge_units */
  * Matched functions (byte-identical with the retail executable).
  * Iterator copy and the action-message copy constructor.
  */
+
+
+
+
 
 
 

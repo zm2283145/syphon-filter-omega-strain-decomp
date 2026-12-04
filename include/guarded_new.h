@@ -11,6 +11,8 @@
  *   DEFINE_GUARDED_NEW_VT_INT(name, size, fileSym, baseCtor, vtableSym,
  *                             offset, value)
  *       as above, plus one int member initialised to value
+ *   DEFINE_GUARDED_NEW_VT_PV / DEFINE_GUARDED_NEW_VT_INT_PV: same, for a
+ *       class vtable defined in the same module as `void* const vtableSym[]`
  * C++ only (#pragma cplusplus on before including).
  */
 #include "alloc_guard.h"
@@ -74,6 +76,53 @@ struct GuardedNewObject {
         if (p) {                                                              \
             baseCtor(p);                                                      \
             p->vtable = vtableSym;                                            \
+            *(int*)((char*)p + (offset)) = (value);                           \
+        }                                                                     \
+        return p;                                                             \
+    }
+
+#define DEFINE_GUARDED_NEW_VT_PV(name, size, fileSym, baseCtor, vtableSym)    \
+    extern "C" {                                                              \
+    extern void* const vtableSym[];                                           \
+    }                                                                         \
+    DEFINE_GUARDED_NEW_VT_DECLARED(name, size, fileSym, baseCtor, vtableSym)
+
+#define DEFINE_GUARDED_NEW_VT_DECLARED(name, size, fileSym, baseCtor, vtableSym) \
+    extern "C" {                                                              \
+    extern char fileSym[];                                                    \
+    void baseCtor(void* self);                                                \
+    }                                                                         \
+    extern "C" GuardedNewObject* name(void)                                   \
+    {                                                                         \
+        GuardedNewObject* p;                                                  \
+        {                                                                     \
+            AllocGuard guard;                                                 \
+            p = (GuardedNewObject*)cMemMan_Allocate(0, (size), fileSym, 0x2A);       \
+        }                                                                     \
+        if (p) {                                                              \
+            baseCtor(p);                                                      \
+            p->vtable = (void*)vtableSym;                                     \
+        }                                                                     \
+        return p;                                                             \
+    }
+
+#define DEFINE_GUARDED_NEW_VT_INT_PV(name, size, fileSym, baseCtor, vtableSym, \
+                                     offset, value)                           \
+    extern "C" {                                                              \
+    extern char fileSym[];                                                    \
+    extern void* const vtableSym[];                                           \
+    void baseCtor(void* self);                                                \
+    }                                                                         \
+    extern "C" GuardedNewObject* name(void)                                   \
+    {                                                                         \
+        GuardedNewObject* p;                                                  \
+        {                                                                     \
+            AllocGuard guard;                                                 \
+            p = (GuardedNewObject*)cMemMan_Allocate(0, (size), fileSym, 0x2A);       \
+        }                                                                     \
+        if (p) {                                                              \
+            baseCtor(p);                                                      \
+            p->vtable = (void*)vtableSym;                                     \
             *(int*)((char*)p + (offset)) = (value);                           \
         }                                                                     \
         return p;                                                             \

@@ -250,12 +250,12 @@ GuiWidget* GuiWidget_ctor(GuiWidget* self) {
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F690 */
 
-/* merge_units: begin func_0041F740 */
+/* merge_units: begin GuiWidgetList_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_0041F740, std_list_GuiWidgetPtr_dtor)
+DEFINE_BASE_DTOR_CHAIN(GuiWidgetList_dtor_3, std_list_GuiWidgetPtr_dtor)
 #pragma pop /* merge_units */
-/* merge_units: end func_0041F740 */
+/* merge_units: end GuiWidgetList_dtor_3 */

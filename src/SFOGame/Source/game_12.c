@@ -76,7 +76,7 @@ void operator_delete(void* p);
 extern "C" O_00135AD0* cLosManager_cCollisionModelList_Game_dtor(O_00135AD0* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004D90A0);
+        self->vt = ((char*)((char*)D_004D90A0));
         if (self->m3C) std_basic_string_char_char_traits_char_dtor(self->m3C, 0);
         if (self->m30) std_basic_string_char_char_traits_char_dtor(self->m30, 0);
         if (self->m20) { if (self->m20) { if (self->m20) func_0013A130(self->m20, 0); } }
@@ -183,7 +183,7 @@ typedef struct {
 } LosReceiver_f3;
 extern char g_LosCheckService[];
 #if 0 /* merge_units */
-extern char D_004D90A0[];
+extern void* const D_004D90A0[];
 #endif /* merge_units */
 #define D_004D90A0 ((char*)&D_004D90A0) /* merge_units */
 
@@ -216,7 +216,7 @@ LosReceiver_f3* LosReceiver_Construct(LosReceiver_f3* self, int arg)
     LosQuery_f3 q;
     LosSub_f3* sub;
     cSystem_ctor(self, g_LosCheckService);
-    self->vtable = D_004D90A0;
+    self->vtable = ((char*)D_004D90A0);
     cVector_ctor_cVectorR(&q.from, cVector_GetZero());
     cVector_ctor_cVectorR(&q.to, cVector_GetZero());
     q.active = 0;
@@ -523,7 +523,7 @@ static inline void merge_flush_func_00136300(void) {} /* merge_units */
 #pragma cplusplus on
 struct O_00136350 { void* vt; char m[4]; };
 extern "C" {
-extern char D_004D9140[];
+extern void* const D_004D9140[];
 void std_vector_cGOBJPtr_dtor(void* m, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
@@ -536,7 +536,7 @@ void operator_delete(void* p);
 extern "C" O_00136350* cCollisionModelList_dtor(O_00136350* self, short del)
 {
     if (self) {
-        self->vt = D_004D9140;
+        self->vt = ((char*)D_004D9140);
         if (self->m) std_vector_cGOBJPtr_dtor(self->m, -1);
         if (del > 0) operator_delete(self);
     }

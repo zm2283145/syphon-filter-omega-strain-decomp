@@ -1,11 +1,12 @@
 /*
- * SFOGame/Source/GuiAgentInfo: 9 files, 00364D20-003652C0
+ * SFOGame/Source/GuiAgentInfo: 14 files, 00364D20-003652D0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
 /* merge_units: begin func_00364D20 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #include "types.h"
 #pragma cplusplus on
 #pragma bool off
@@ -96,6 +97,7 @@ static inline void merge_flush_func_00364D20(void) {} /* merge_units */
 
 /* merge_units: begin func_00364FB0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct { float a; float b; } FPair;
 typedef struct { FPair items[2]; float scale; } FPairTable;
 
@@ -112,6 +114,7 @@ static inline void merge_flush_func_00364FB0(void) {} /* merge_units */
 
 /* merge_units: begin func_00364FE0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct { int a[13]; float f; } S364;
 int cSplinedMotion_float_IsTransitionInProgress_00364FE0(S364* s) { return !(s->f == 0.0f); }
 static inline void merge_flush_func_00364FE0(void) {} /* merge_units */
@@ -120,6 +123,7 @@ static inline void merge_flush_func_00364FE0(void) {} /* merge_units */
 
 /* merge_units: begin func_00365010 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Key_5010b { float v; float s; Key_5010b() {} };
@@ -151,6 +155,7 @@ static inline void merge_flush_func_00365010(void) {} /* merge_units */
 
 /* merge_units: begin func_003650B0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct { char pad[0x10]; float f10; } A5_003650B0_B;
 typedef struct { char pad[0x28]; float f28; char pad2[4]; A5_003650B0_B* b; float f34; } A5_003650B0;
 int AnimChannel_IsFreshSegment_3650B0(A5_003650B0* p) {
@@ -162,6 +167,7 @@ static inline void merge_flush_func_003650B0(void) {} /* merge_units */
 
 /* merge_units: begin func_00365100 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 typedef struct { char pad0[8]; float t; char pad1[0x38 - 0xC]; unsigned char wrap; } B4Obj3;
 extern float Libc_Fmodf(float, float);
 static inline float b4clamp(float x, float lo, float hi) { float r; asm { max.s r, x, lo; min.s r, r, hi } return r; }
@@ -182,6 +188,7 @@ static inline void merge_flush_func_00365100(void) {} /* merge_units */
 
 /* merge_units: begin func_00365180 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 static inline float fmax_(float a, float b) { float r; asm { max.s r, a, b } return r; }
 typedef struct {
     char pad0[4];
@@ -219,6 +226,7 @@ static inline void merge_flush_func_00365180(void) {} /* merge_units */
 
 /* merge_units: begin func_00365260 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
@@ -229,6 +237,7 @@ static inline void merge_flush_func_00365260(void) {} /* merge_units */
 
 /* merge_units: begin func_003652C0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
  * Original translation unit: GuiAgentInfo.cc. Functions are named by address
@@ -243,3 +252,89 @@ int GuiAgentDisplay_GetClassName(void) {
 static inline void merge_flush_func_003652C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003652C0 */
+
+/* merge_units: begin func_003652D0 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+extern int strcmp(const char*, const char*);
+
+/* Returns whether strcmp(((int*)"GuiAgentDisplay")) returned 0. */
+int GuiAgentDisplay_IsClass(void* self, const char* name) {
+    return strcmp("GuiAgentDisplay", name) == 0;
+}
+static inline void merge_flush_func_003652D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003652D0 */
+
+/* merge_units: begin func_00365300 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct { int words[3]; } SsoString;
+typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
+extern int strlen(const char* s); /* strlen */
+extern void std_basic_string_char_char_traits_char_reserve(SsoString* s, int capacity);
+extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* s, int pos, int count, const char* first, const char* last, Allocator alloc);
+
+/* String constructor from a C string. */
+SsoString* String_CtorCStr_365300(SsoString* self, const char* text)
+{
+    Allocator alloc;
+    int len;
+    self->words[0] = 0;
+    self->words[1] = 0;
+    self->words[2] = 0;
+    len = strlen(text);
+    std_basic_string_char_char_traits_char_reserve(self, len);
+    std_basic_string_char_char_traits_char_do_replace(self, 0, 0, text, text + len, alloc);
+    return self;
+}
+static inline void merge_flush_func_00365300(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00365300 */
+
+/* merge_units: begin func_00365380 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "string_replace_range.h"
+
+extern "C" { char D_004BBA30[] = "basic_string: out_of_range"; }
+extern "C" { char D_004BBA50[] = "basic_string: length_error"; }
+DEFINE_STRING_REPLACE_RANGE(func_00365380, D_004BBA30, D_004BBA50, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00492F50, D_00492F58, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+static inline void merge_flush_func_00365380(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00365380 */
+
+/* merge_units: begin func_00365870 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "short_string_assign.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "string_reserve.h"
+#pragma pop
+
+#pragma cplusplus on
+
+/* Assign one string to another. */
+DEFINE_SHORT_STRING_ASSIGN(func_00365870)
+static inline void merge_flush_func_00365870(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00365870 */
+
+/* merge_units: begin func_00365900 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+
+extern "C" {
+char D_004BBA70[] = "basic_string::reserve length_error";
+}
+DEFINE_STRING_RESERVE(String_Reserve_365900, D_004BBA70, D_0049ADE0, 0x5C, D_0049AE90, 0x64)
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00365900(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00365900 */

@@ -246,7 +246,7 @@ extern float g_DefaultMotionTransition;
 extern char D_0049D048[], D_0049DBC0[], D_0049E080[], D_0049E4A0[], D_0049E4D0[], D_0049E500[], D_0049E520[];
 extern char D_0049E540[], D_0049E558[], D_0049E570[], D_0049E590[], D_0049E5B0[], D_0049E5C8[], D_0049E5E0[];
 extern char D_0049E600[], D_0049E620[], D_0049E640[];
-extern char D_004D9180[]; extern char D_004D9360[]; extern char D_004DA930[]; extern char D_004DA950[]; extern char D_004DCC70[]; extern char D_004E00E0[]; extern char D_004E01A0[];
+extern char D_004D9180[]; extern char D_004D9360[]; extern void* const D_004DA930[]; extern char D_004DA950[]; extern char D_004DCC70[]; extern char D_004E00E0[]; extern char D_004E01A0[];
 extern char D_004E0840[], g_LosCheckService[], D_004FF2B0[], g_Game[], D_00542B60[], g_LosRequestMsgClass[], g_CasEventMsgClass[];
 extern char g_ActorActionMsgClass[], g_TeleportMsgClass[];
 extern signed char D_004EED58;
@@ -1053,8 +1053,8 @@ inline void CtlT::SelX2(const RTU& rtr, const ST& sr)
 #undef rtp
 #undef rsel
 struct OSE0 { char c[0x40];
-    OSE0(char* a) { char* ep = c; cMessage_ctor_cMessageNameR(ep, D_00542B60); PP(ep, 0) = D_004DA930; PI(ep, 0x24) = 0; PB(ep, 0x28) = 0; PP(ep, 0x2C) = a; PB(ep, 0x30) = 0; PI(ep, 0x34) = 0; }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~OSE0() { PP(this, 0) = D_004DA930; cMessage_dtor(this, 0); } } __attribute__((aligned(16)));
+    OSE0(char* a) { char* ep = c; cMessage_ctor_cMessageNameR(ep, D_00542B60); PP(ep, 0) = ((char*)D_004DA930); PI(ep, 0x24) = 0; PB(ep, 0x28) = 0; PP(ep, 0x2C) = a; PB(ep, 0x30) = 0; PI(ep, 0x34) = 0; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~OSE0() { PP(this, 0) = ((char*)D_004DA930); cMessage_dtor(this, 0); } } __attribute__((aligned(16)));
 struct MRT { char c[0xA0];
     MRT(Key30* k, const RT& r2, const RT& r1, const OSE0& ev) { char* mp = c; cString16N_3_ctor_cString16NR(mp, k); cPointer_cSkaNode_ctor_cSkaNodeP(mp + 0x30, 0); cSkaPlaybackGroupId_ctor_int(mp + 0x34, -1); cSkaCrossFadeDuration_ctor_cSkaCrossFadeDurationR(mp + 0x3C, (void*)&r2); cSkaCrossFadeDuration_ctor_cSkaCrossFadeDurationR(mp + 0x4C, (void*)&r1); cSkaAnimEndedMessage_ctor_cSkaAnimEndedMessageR(mp + 0x5C, (void*)&ev); }
     __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~MRT() { cSkaAnimEndedMessage_dtor(c + 0x5C, -1); cPointer_cSkaNode_dtor(c + 0x30, -1); }
@@ -1074,8 +1074,8 @@ struct FT { char c[0x30];
     char* q() { return c; } } __attribute__((aligned(16)));
 static inline void ESend(const FT& e, char* d, int f) { QueueMessage_cMessageR_cSystemP_int((char*)&e, d, f); }
 struct OSE { char c[0x40];
-    OSE(char* a) { char* ep = c; cMessage_ctor_cMessageNameR(ep, D_00542B60); PP(ep, 0) = D_004DA930; PI(ep, 0x24) = 1; PB(ep, 0x28) = 0; PP(ep, 0x2C) = a; PB(ep, 0x30) = 0; PI(ep, 0x34) = 0; }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~OSE() { PP(this, 0) = D_004DA930; cMessage_dtor(this, 0); }
+    OSE(char* a) { char* ep = c; cMessage_ctor_cMessageNameR(ep, D_00542B60); PP(ep, 0) = ((char*)D_004DA930); PI(ep, 0x24) = 1; PB(ep, 0x28) = 0; PP(ep, 0x2C) = a; PB(ep, 0x30) = 0; PI(ep, 0x34) = 0; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~OSE() { PP(this, 0) = ((char*)D_004DA930); cMessage_dtor(this, 0); }
     void* p() { return this; } } __attribute__((aligned(16)));
 static inline unsigned char ROS(char* s, Key30* k, int f, const OSE& e) { return Secondary_RequestOneShot(s, k, f, (void*)&e); }
 struct FireT { char c[0x30]; FireT(char* p) { cObjectId_ctor_cObjectIdR(this, p); PI(this, 4) = PI(p, 4); PB(this, 8) = PB(p, 8); cVector_ctor_cVectorR(c + 0x10, p + 0x10); PF(this, 0x20) = PF(p, 0x20); } } __attribute__((aligned(16)));

@@ -406,7 +406,7 @@ void* cGameGobjController_dtor(void* self, short deleteFlag);
 extern "C" VtableObject* cNetPlayer_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DE530);
+        self->vtable = ((char*)((char*)D_004DE530));
         cGameGobjController_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -426,7 +426,7 @@ static inline void merge_flush_func_002D8570(void) {} /* merge_units */
 typedef struct { char p0[0x3584]; char* sub; } Own2D85D0;
 typedef struct { void* vt; char p4[0x40]; char* p44; char* p48; Own2D85D0* owner; short h50; } C2D85D0;
 #if 0 /* merge_units */
-extern char D_004DE530[];
+extern void* const D_004DE530[];
 #endif /* merge_units */
 #define D_004DE530 ((char*)&D_004DE530) /* merge_units */
 
@@ -436,7 +436,7 @@ extern void cGameGobjController_ctor(C2D85D0* c);
 C2D85D0* cNetPlayer_ctor(C2D85D0* c, char* a, Own2D85D0* owner)
 {
     cGameGobjController_ctor(c);
-    c->vt = D_004DE530;
+    c->vt = ((char*)D_004DE530);
     c->p44 = a;
     c->p48 = 0;
     c->owner = owner;

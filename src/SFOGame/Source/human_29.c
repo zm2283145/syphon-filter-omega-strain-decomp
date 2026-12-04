@@ -300,6 +300,7 @@ typedef struct {
     unsigned char b3590;
 } Act_L;
 
+
 extern "C" char D_004DFD80[]; extern "C" char D_004E0840[]; extern "C" char D_004E0160[];
 #define MSG_HDR \
     void* vtable; int f04; int f08; int f0C; int f10; int f14; int f18; int f1C; signed char f20; char pad21[3]
@@ -339,8 +340,9 @@ extern char D_004E0160[];
 #endif /* merge_units */
 #define D_004E0160 ((char*)&D_004E0160) /* merge_units */
 
+
 extern char g_ActorActionMsgClass[]; extern char D_0055A1D8[]; extern char D_004DA950[];
-extern char D_00542B60[]; extern char D_004DA930[];
+extern char D_00542B60[]; extern void* const D_004DA930[];
 extern char g_Game[];
 extern int D_0049D040; extern int D_0049D048;
 extern char D_0049DC30[]; extern char D_0049DC50[];

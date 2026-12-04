@@ -448,7 +448,7 @@ extern "C" void cFlashlight_SetState(Pt1FsSelf* self, int on)
             Pt1FsV4 color;
             Pt1FsV4 pos;
             cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(l, 0x40, tRGBA_ctor_float_float_float_float(&color, 1.0f, 1.0f, 1.0f, 1.0f), cVector_ctor_float_float_float_float(&pos, 0.0f, 0.0f, 0.0f, 0.0f), 0x10);
-            *(void**)((char*)l + 4) = ((char*)D_004E15E0);
+            *(void**)((char*)l + 4) = ((char*)((char*)D_004E15E0));
             l->extra = 0;
         }
         self->glow = l;
@@ -485,7 +485,7 @@ static inline void merge_flush_func_0045B610(void) {} /* merge_units */
 #pragma cplusplus on
 extern "C" {
 #if 0 /* merge_units */
-extern char D_004E15E0[];
+extern void* const D_004E15E0[];
 #endif /* merge_units */
 #define D_004E15E0 ((char*)&D_004E15E0) /* merge_units */
 
@@ -504,7 +504,7 @@ extern "C" S_8580* cDazzleLight_dtor(S_8580* self, short flag)
 {
     S_8580* s = self;
     if (s) {
-        VT(s) = D_004E15E0;
+        VT(s) = ((char*)D_004E15E0);
         if (s) {
             VT(s) = D_004D9240;
             s->id = -1;

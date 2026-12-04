@@ -116,7 +116,7 @@ typedef struct { void* vt; char pad[0x5C]; VDel* x60; } S_00178EF0;
 extern "C" S_00178EF0* cGameSceneLight_dtor(S_00178EF0* self, short flag)
 {
     if (self) {
-        self->vt = ((char*)D_004D9F50);
+        self->vt = ((char*)((char*)D_004D9F50));
         if (self) {
             self->vt = D_004DA1D0;
             if (self->x60) {
@@ -555,6 +555,8 @@ extern char D_004DA1D0[];
 #define D_004DA1D0 ((char*)&D_004DA1D0) /* merge_units */
 
 
+
+
 extern char D_004DA0B0[];
 extern char D_004DA070[];
 extern char g_LightMgr[];
@@ -813,9 +815,11 @@ struct LRec_00179620 { int kind; V3 pos; V3 col; float inner; float outer; };
 struct GLight_00179620 { void* vt; char pad4[8]; Id id; char pad10[0x60 - 0x10]; PLt* light; unsigned char on; };
 extern "C" {
 #if 0 /* merge_units */
-extern char D_004D9F50[];
+extern void* const D_004D9F50[];
 #endif /* merge_units */
 #define D_004D9F50 ((char*)&D_004D9F50) /* merge_units */
+
+
 
 
 extern char D_004DF700[];
@@ -917,7 +921,7 @@ GLight_00179620* cGameSceneLight_ctor(GLight_00179620* obj, LReader* r)
     obj->vt = D_004DA1D0;
     obj->light = 0;
     obj->on = 1;
-    obj->vt = D_004D9F50;
+    obj->vt = ((char*)D_004D9F50);
     f8 = 0;
     f10 = 0;
     v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 0.0f;

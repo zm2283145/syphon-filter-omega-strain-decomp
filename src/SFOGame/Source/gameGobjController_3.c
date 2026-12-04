@@ -499,7 +499,7 @@ void* cGobjController_dtor(void* self, short deleteFlag);
 extern "C" VtableObject* cGameGobjController_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DBA20);
+        self->vtable = ((char*)((char*)D_004DBA20));
         cGobjController_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -521,7 +521,7 @@ static inline void merge_flush_func_002301E0(void) {} /* merge_units */
 #include "gameGobjController_types.h"
 
 #if 0 /* merge_units */
-extern char D_004DBA20[];   /* component vtable */
+extern void* const D_004DBA20[];   /* component vtable */
 #endif /* merge_units */
 #define D_004DBA20 ((char*)&D_004DBA20) /* merge_units */
 
@@ -531,7 +531,7 @@ extern int cGobjController_ctor(Component* self);
 
 Component* cGameGobjController_ctor(Component* self) {
     cGobjController_ctor(self);
-    self->vtable = D_004DBA20;
+    self->vtable = ((char*)D_004DBA20);
     self->unk38 = 1.0f;
     self->unk3C = -1;
     self->unk40 = 0;

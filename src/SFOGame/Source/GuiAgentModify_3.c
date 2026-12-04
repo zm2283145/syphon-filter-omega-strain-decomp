@@ -177,18 +177,18 @@ static inline void merge_flush_func_00345030(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00345030 */
 
-/* merge_units: begin func_00345070 */
+/* merge_units: begin cCAMERA_GOBJ_Init_5 */
 #pragma push /* merge_units */
-void func_00345070(void) {
+void cCAMERA_GOBJ_Init_5(void) {
 }
 
 void GuiNetMessages_ProcessNetworkMessages(void) {
 }
 static inline void merge_flush_func_00345070(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00345070 */
+/* merge_units: end cCAMERA_GOBJ_Init_5 */
 
-/* merge_units: begin func_00345090 */
+/* merge_units: begin cCAMERA_GOBJ_NextFrame_5 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "v4_asm_copy.h"
@@ -201,7 +201,7 @@ extern "C" {
 float Libc_Atan2f(float y, float x);
 void cGOBJ_NextFrame(A345090* a, float dt);
 }
-extern "C" void func_00345090(A345090* a, float dt)
+extern "C" void cCAMERA_GOBJ_NextFrame_5(A345090* a, float dt)
 {
     T345090* t = a->t;
     Q345090 p;
@@ -214,7 +214,7 @@ extern "C" void func_00345090(A345090* a, float dt)
 }
 static inline void merge_flush_func_00345090(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00345090 */
+/* merge_units: end cCAMERA_GOBJ_NextFrame_5 */
 
 /* merge_units: begin func_00345110 */
 #pragma push /* merge_units */

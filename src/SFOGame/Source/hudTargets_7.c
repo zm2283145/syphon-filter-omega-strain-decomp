@@ -9,7 +9,7 @@
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cNetRemoveHudObjectiveMsg_dtor, D_004DE650, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cNetRemoveHudObjectiveMsg_dtor, D_004DE650, cMessage_dtor)
 static inline void merge_flush_game_274C20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end game_274C20 */
@@ -28,7 +28,7 @@ typedef struct HudObjMsg_e1 {
 typedef struct { char pad[0xC]; int id; } GObjId_e1;
 extern unsigned char g_IsMultiplayer;
 extern char D_0052ACF8[];
-extern char D_004DE650[];
+extern void* const D_004DE650[];
 extern char* g_Hud;
 #if 0 /* merge_units */
 extern GObjId_e1* cGOBJ_SOBJ_convert(int);
@@ -66,11 +66,11 @@ int Game_RemoveHudObjective(int* args)
     if (g_IsMultiplayer) {
         int id = obj->id;
         cMessage_ctor_cMessageNameR(&msg, D_0052ACF8);
-        msg.vtable = D_004DE650;
+        msg.vtable = ((char*)D_004DE650);
         msg.kind = 4;
         msg.id = id;
         cNetObj_SendMessage_int_cMessageR_int_int(0, &msg, -1, -1);
-        msg.vtable = D_004DE650;
+        msg.vtable = ((char*)D_004DE650);
         cMessage_dtor(&msg, 0);
     }
     cHudTargetManager_Remove(g_Hud + 0x90, &obj->id, 1);
@@ -260,7 +260,7 @@ void* cMessage_dtor(void*, short);
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
                            
 #if 0 /* merge_units */
-extern char D_004DE650;
+extern char ((char*)D_004DE650);
 #endif /* merge_units */
 #define D_004DE650 (*(char*)&D_004DE650) /* merge_units */
 

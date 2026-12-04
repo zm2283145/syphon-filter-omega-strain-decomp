@@ -9,6 +9,7 @@
 #pragma cplusplus on
 
 #include "types.h"
+#define ANIM_CHANNEL_VTABLE_PV
 #include "anim_channel_dtor.h"
 
 /* Anim channel destructor, optionally delete. */
@@ -61,7 +62,7 @@ extern int cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(Curve
 static const float dat_0048A198[2] = { 0.0f, 0.0f };
 static const float dat_0048A1A0[2] = { 0.0f, 0.0f };
 extern char D_004DA380[];   /* CurveChannel base vtable */
-extern char D_004DA840[];   /* AnimChannel vtable */
+extern void* const D_004DA840[];   /* AnimChannel vtable */
 extern void std_tree_pair_cString_value_compare_find_cStringR_2(int*, int, int);
 
 /* AnimChannel constructor: zero scalars, constant segment, wrapping off. */
@@ -74,7 +75,7 @@ AnimChannel* cSplinedMotion_Scalar0To1_ctor(AnimChannel* self) {
     self->base.damping = 0.0f;
     cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(&self->base.segment, (int)&(*(float*)dat_0048A198), (int)&(*(float*)dat_0048A1A0), 0.0f);
     cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_ctor(self->base.binding, &self->base.segment);
-    self->base.vtable = D_004DA840;
+    self->base.vtable = ((char*)D_004DA840);
     self->wrap = 0;
     return self;
 }

@@ -855,11 +855,24 @@ def pin_object(it, o, pin, ci, cpp, in_c, types, done):
     return text + f"{mac} {TAG}\n"
 
 
-def synthesize(chunks, unit_dir, mw, title, cast=False):
+def shared_strings(text):
+    """True if a string literal occurs in more than one merged block."""
+    seen = {}
+    for n, block in enumerate(text.split("/* merge_units: begin ")[1:]):
+        body = re.sub(r"(?m)^[ \t]*#.*$", "", block)
+        for s in set(re.findall(r'"(?:[^"\\\n]|\\.)*"', body)):
+            if seen.setdefault(s, n) != n:
+                return True
+    return False
+
+
+def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     """Merged source for chunks (in order). Returns the text.
 
     cast: a function declared again with another prototype is called through
-    a cast to the block's prototype instead of being redeclared."""
+    a cast to the block's prototype instead of being redeclared.
+    noreuse: each Metrowerks block keeps its own copies of string literals
+    (#pragma dont_reuse_strings), as the separately compiled files did."""
     out = [f"/*\n * {title}\n * One translation unit merged from per-function files by tools/merge_units.py\n"
            f" * (docs/merge_units.md); each `merge_units: begin` block is one original file.\n */\n"]
     types = {}       # type name -> normalized defining text (in scope)
@@ -1084,6 +1097,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False):
         out.append(f"\n/* merge_units: begin {c.label} */\n")
         if mw:
             out.append(f"#pragma push {TAG}\n")
+            if noreuse:
+                out.append(f"#pragma dont_reuse_strings on {TAG}\n")
         out.append(body)
         for n in undefs:
             out.append(f"#undef {n} {TAG}\n")
@@ -1504,12 +1519,18 @@ def plan_run(chk, mod, idx, segs, overrides, dpieces, log, lookahead=1):
         why = None
         for k in dict.fromkeys([cur[0], *(u[2] for u in following)]):
             for cast in ([True] if cur[4] else [False, True]):
-                text = synthesize(cs, unit_dir, family(k) == "mw", mod, cast)
+                text = synthesize(cs, unit_dir, family(k) == "mw", mod, cast, cur[5])
                 if cast and not cur[4] and (not why.startswith("compile") or f"#if 0 {TAG}" not in text):
                     continue
                 why = chk.check(text, k, unit_dir, members, ps)
                 if why is None:
-                    return [k, members, cs, text, cast], None
+                    return [k, members, cs, text, cast, cur[5]], None
+                if not cur[5] and family(k) == "mw" and not why.startswith("compile") \
+                        and shared_strings(text):
+                    # string literals pooled across the merged blocks
+                    text = synthesize(cs, unit_dir, True, mod, cast, True)
+                    if chk.check(text, k, unit_dir, members, ps) is None:
+                        return [k, members, cs, text, cast, True], None
         return None, why
 
     cur = None  # [kind, members, chunks, text, cast]
@@ -1536,7 +1557,7 @@ def plan_run(chk, mod, idx, segs, overrides, dpieces, log, lookahead=1):
             log(f"  {name}: {why} -> new group")
         if cur is not None:
             groups.append(cur)
-        cur = [kind, [i], list(chunks), None, False]
+        cur = [kind, [i], list(chunks), None, False, False]
         position += 1
     if cur is not None:
         groups.append(cur)
@@ -1655,7 +1676,7 @@ def main():
         for g in groups:
             if id(g) not in names:
                 continue
-            kind, members, chunks, text, cast = g
+            kind, members, chunks, text, cast, noreuse = g
             new = names[id(g)]
             layout = chk.checked_layouts.get((tuple(members), kind))
             if layout is not None:
@@ -1684,7 +1705,8 @@ def main():
                     new_layouts[new] = layouts[old]
                 continue
             text = synthesize(chunks, files_dir(m), kind in MW_KINDS, f"{m}: {len(chunks)} files, "
-                              f"{segs[members[0]][0] + BASE:08X}-{segs[members[-1]][0] + BASE:08X}", cast)
+                              f"{segs[members[0]][0] + BASE:08X}-{segs[members[-1]][0] + BASE:08X}", cast,
+                              noreuse)
             new_files[new] = text
             for i in members:
                 old_files.append(segs[i][2])

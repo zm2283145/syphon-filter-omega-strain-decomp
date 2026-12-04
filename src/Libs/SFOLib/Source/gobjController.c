@@ -216,7 +216,7 @@ struct O3EA5B0 { void* vt; char pad[0x2C]; L3EA5B0* link; };
 extern "C" O3EA5B0* cGobjController_dtor(O3EA5B0* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004E06C0);
+        self->vt = ((char*)((char*)D_004E06C0));
         {
             L3EA5B0* l = self->link;
             if (l) {
@@ -244,9 +244,11 @@ struct R3EA630 { void* vt; char p4[0x1C]; int f20; int f24; int f28; H3EA630 h; 
 extern "C" {
 void cSystem_ctor(R3EA630*, void*);
 #if 0 /* merge_units */
-extern char D_004E06C0[];
+extern void* const D_004E06C0[];
 #endif /* merge_units */
 #define D_004E06C0 ((char*)&D_004E06C0) /* merge_units */
+
+
 
 
 extern char D_0055A840[];
@@ -256,7 +258,7 @@ static inline H3EA630* Id3EA630(H3EA630* p) { return p; }
 #pragma opt_propagation off
 extern "C" R3EA630* cGobjController_ctor(R3EA630* r) {
     cSystem_ctor(r, D_0055A840);
-    r->vt = D_004E06C0;
+    r->vt = ((char*)D_004E06C0);
     r->h.id = -2;
     r->f28 = 0;
     r->f30 = 0;

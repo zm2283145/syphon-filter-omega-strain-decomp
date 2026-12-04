@@ -29,7 +29,7 @@
 #pragma pop
 #include "short_string_compare.h"
 
-/* merge_units: begin func_0035E020 */
+/* merge_units: begin cCAMERA_GOBJ_NextFrame_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct V35E020 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); };
@@ -41,7 +41,7 @@ extern "C" {
 float Libc_Atan2f(float y, float x);
 void cGOBJ_NextFrame(A35E020* a, float dt);
 }
-extern "C" void func_0035E020(A35E020* a, float dt)
+extern "C" void cCAMERA_GOBJ_NextFrame_6(A35E020* a, float dt)
 {
     T35E020* t = a->t;
     Q35E020 p;
@@ -55,7 +55,7 @@ extern "C" void func_0035E020(A35E020* a, float dt)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0035E020(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_0035E020 */
+/* merge_units: end cCAMERA_GOBJ_NextFrame_6 */
 
 /* merge_units: begin func_0035E0A0 */
 #pragma push /* merge_units */

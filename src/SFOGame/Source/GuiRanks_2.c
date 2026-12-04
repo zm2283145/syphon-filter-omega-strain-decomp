@@ -89,6 +89,8 @@ static inline void merge_flush_GuiRanks_34E5A0(void) {} /* merge_units */
  */
 
 
+
+
 extern char g_RankRows[];
 
 int cAgentData_GetRanks(void) {
@@ -140,12 +142,13 @@ static inline void merge_flush_func_0034E770(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiRanks constructor (vtable D_004DED50); derives from GuiPersonnelScreen.
+ * GuiRanks constructor (vtable ((char*)D_004DED50)); derives from GuiPersonnelScreen.
  */
 
 #include "loose03_types.h"
 
-extern char D_004DED50[];       /* vtable */
+
+extern void* const D_004DED50[];       /* vtable */
 #if 0 /* merge_units */
 extern int GuiPersonnelScreen_ctor(GuiPersonnelScreen*);
 #endif /* merge_units */
@@ -156,7 +159,7 @@ void GuiPersonnelScreen_ctor(void* self); /* merge_units */
 /* GuiPersonnelScreen subclass constructor (unk64 = 6). */
 GuiPersonnelScreen* GuiRanks_ctor(GuiPersonnelScreen* self) {
     GuiPersonnelScreen_ctor(self);
-    self->base.vtable = D_004DED50;
+    self->base.vtable = ((char*)D_004DED50);
     self->unk64 = 6;
     return self;
 }
@@ -182,7 +185,7 @@ static inline void merge_flush_func_0034E830(void) {} /* merge_units */
 #include "guarded_new.h"
 
 extern "C" { char D_004BA970[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_VT_INT(ConcreteWidgetClassRep_GuiRanks_Create, 0x6C, D_004BA970, GuiPersonnelScreen_ctor, D_004DED50, 0x64, 6)
+DEFINE_GUARDED_NEW_VT_INT_PV(ConcreteWidgetClassRep_GuiRanks_Create, 0x6C, D_004BA970, GuiPersonnelScreen_ctor, D_004DED50, 0x64, 6)
 static inline void merge_flush_func_0034E890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034E890 */

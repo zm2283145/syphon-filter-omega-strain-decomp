@@ -12,7 +12,7 @@
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cNetInventoryMsg_dtor, D_004E1AC0, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cNetInventoryMsg_dtor, D_004E1AC0, D_004DCF10, cMessage_dtor)
 static inline void merge_flush_func_00470800(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00470800 */
@@ -39,7 +39,7 @@ typedef struct {
 } InvMsg_h5;
 extern unsigned char g_IsMultiplayer;
 extern char D_00587FC0[];
-extern char D_004E1AC0[];
+extern void* const D_004E1AC0[];
 extern char D_004DCF10[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(InvMsg_h5* msg, void* name);
@@ -76,7 +76,7 @@ void cInventory_Add_int_int_bool(Inventory_h5* inv, int item, int n, int silent)
     if (g_IsMultiplayer && !silent) {
         InvMsg_h5 msg;
         cMessage_ctor_cMessageNameR(&msg, D_00587FC0);
-        msg.vtable = D_004E1AC0;
+        msg.vtable = ((char*)D_004E1AC0);
         msg.b20 = 4;
         msg.kind = 0x40;
         msg.item = item;
@@ -188,7 +188,7 @@ static inline void Read_00470B20(M_00470B20* m) { m->a = R16_00470B20(); m->b = 
 void cNetInventoryMsg_NetReceive(T_00470B20* t) {
     M_00470B20 m;
     cMessage_ctor_cMessageNameR(&m, D_00587FC0);
-    m.vtable = D_004E1AC0;
+    m.vtable = ((char*)D_004E1AC0);
     Read_00470B20(&m);
     if (t) {
         if (m.c) cInventory_Add_int_int_bool(t->mgr, m.a, m.b, 1);
@@ -258,9 +258,10 @@ extern "C" char D_004DCF10[];
 #endif /* merge_units */
 #define D_004DCF10 ((char*)&D_004DCF10) /* merge_units */
 
+
 extern "C" char D_004DFD80[];
 #if 0 /* merge_units */
-extern "C" char D_004E1AC0[];
+extern "C" void* const D_004E1AC0[];
 #endif /* merge_units */
 #define D_004E1AC0 ((char*)&D_004E1AC0) /* merge_units */
 
@@ -275,7 +276,7 @@ MSG_CLONE_BEGIN(cNetInventoryMsg_Clone, 0x28, D_004C3348, 0x36)
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
     p->vt = D_004DCF10;
-    p->vt = D_004E1AC0;
+    p->vt = ((char*)D_004E1AC0);
     F(short, 0x24) = S(short, 0x24);
     F(char, 0x26) = S(char, 0x26);
     F(char, 0x27) = S(char, 0x27);

@@ -226,6 +226,11 @@ How each block is put together:
   so per-file pragmas (`opt_propagation`, `cplusplus`, `inline_depth`, ...)
   stay scoped to their function. Tests showed that `pop` also restores
   `cplusplus`.
+- **String literals.** Metrowerks pools identical string literals within one
+  translation unit, while the separately compiled files each had their own
+  copy. When a group fails and a string literal occurs in more than one
+  block, the tool retries with `#pragma dont_reuse_strings on` after each
+  block's `push`; a group that needs it keeps it for later units.
 
 ## Grouping and what forces a split
 

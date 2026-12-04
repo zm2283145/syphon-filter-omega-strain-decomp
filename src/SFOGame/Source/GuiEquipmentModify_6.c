@@ -1148,16 +1148,16 @@ static inline void merge_flush_func_002C0F00(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_002C0F00 */
 
-/* merge_units: begin func_002C10A0 */
+/* merge_units: begin cCAMERA_GOBJ_dtor_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run cGOBJ base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(func_002C10A0, D_004DA470, cGOBJ_dtor)
+DEFINE_VTABLE_BASE_DTOR(cCAMERA_GOBJ_dtor_4, D_004DA470, cGOBJ_dtor)
 static inline void merge_flush_func_002C10A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C10A0 */
+/* merge_units: end cCAMERA_GOBJ_dtor_4 */
 
 /* merge_units: begin func_002C1100 */
 #pragma push /* merge_units */

@@ -80,7 +80,7 @@ extern void operator_delete(void* p);
 TC8E0* cAnimTexMan_dtor(TC8E0* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004E00A8);
+        self->vt = ((char*)((char*)D_004E00A8));
         if (self)
             std_list_cAnimTexturePtr_dtor(self, 0);
         if (del > 0)
@@ -116,14 +116,14 @@ static inline void merge_flush_func_003D2850(void) {} /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_004E00A8[];         /* Unk3D28D0 vtable */
+extern void* const D_004E00A8[];         /* Unk3D28D0 vtable */
 #endif /* merge_units */
 #define D_004E00A8 ((char*)&D_004E00A8) /* merge_units */
 
 extern int std_list_deleter_voidPtr_ctor_void(L4ScalarCollection*);
 
 Unk3D28D0* cAnimTexMan_ctor(Unk3D28D0* self) {
-    self->vtable = D_004E00A8;
+    self->vtable = ((char*)D_004E00A8);
     std_list_deleter_voidPtr_ctor_void(&self->coll);
     self->unk0C = 0;
     return self;
@@ -141,13 +141,14 @@ extern "C" void operator_delete(void* allocation);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 
-extern "C" char D_004E0090[];
+
+extern "C" void* const D_004E0090[];
 extern "C" char D_004E0080[];
 struct VC_003D2910 { char pad[0x10]; void* vtable; };
 extern "C" VC_003D2910* cScrollAnimTexture_dtor(VC_003D2910* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = D_004E0090;
+        self->vtable = ((char*)D_004E0090);
         if (self)
             self->vtable = D_004E0080;
         if (deleteFlag > 0)

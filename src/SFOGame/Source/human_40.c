@@ -696,7 +696,7 @@ static inline void merge_flush_func_001B8C00(void) {} /* merge_units */
 #include "vtable_chain_dtor.h"
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2(cHumanCollision_DeltaPosModificationFunction_Floor_dtor, D_004DA800, D_004DA810)
+DEFINE_VTABLE_CHAIN_DTOR2_PV(cHumanCollision_DeltaPosModificationFunction_Floor_dtor, D_004DA800, D_004DA810)
 static inline void merge_flush_func_001B8C80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B8C80 */
@@ -706,7 +706,7 @@ static inline void merge_flush_func_001B8C80(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR1(cSkaAnimAnchor_cDeltaPosModificationFunction_dtor, D_004DA810)
+extern "C" void* const D_004DA810[]; DEFINE_VTABLE_CHAIN_DTOR1_DECLARED(cSkaAnimAnchor_cDeltaPosModificationFunction_dtor, D_004DA810)
 static inline void merge_flush_func_001B8CE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B8CE0 */
@@ -765,7 +765,7 @@ static inline void merge_flush_func_001B8D30(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2(cHumanCollision_DeltaPosModificationFunction_Ledge_dtor, D_004DA820, D_004DA810)
+DEFINE_VTABLE_CHAIN_DTOR2_PV(cHumanCollision_DeltaPosModificationFunction_Ledge_dtor, D_004DA820, D_004DA810)
 static inline void merge_flush_func_001B8D90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B8D90 */
@@ -775,7 +775,7 @@ static inline void merge_flush_func_001B8D90(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR1(cIkRoutine_dtor_void, D_004DA830)
+extern "C" void* const D_004DA830[]; DEFINE_VTABLE_CHAIN_DTOR1_DECLARED(cIkRoutine_dtor_void, D_004DA830)
 static inline void merge_flush_func_001B8DF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B8DF0 */

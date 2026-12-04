@@ -119,7 +119,7 @@ static inline void merge_flush_func_00257A40(void) {} /* merge_units */
 #include "vslot_pad.h"
 
 typedef struct Backpack{void*vt;char pad[0x2F8];void*actor;}Backpack;
-extern char D_004DC350[];
+extern void* const D_004DC350[];
 #if 0 /* merge_units */
 extern void*g_HotboxTracker;
 #endif /* merge_units */
@@ -143,7 +143,7 @@ void cSystem_ActualScheduleDelete(void*,float);
 
 void* cGOBJ_dtor(void*, short);void operator_delete(void*);
 Backpack*cBackpack_dtor(Backpack*self,int flags){
- if(self){self->vt=D_004DC350;if(self->actor){cHotboxMan_RemoveHotbox(g_HotboxTracker,self->actor);nGobjManager_RemoveGOBJ(self->actor);cSystem_ActualScheduleDelete(self->actor,0.1f);self->actor=0;}
+ if(self){self->vt=((char*)D_004DC350);if(self->actor){cHotboxMan_RemoveHotbox(g_HotboxTracker,self->actor);nGobjManager_RemoveGOBJ(self->actor);cSystem_ActualScheduleDelete(self->actor,0.1f);self->actor=0;}
  cGOBJ_dtor(self,0);if((short)flags>0)operator_delete(self);}
  return self;
 }
@@ -176,7 +176,7 @@ struct Backpack_00257F30 {
 struct Reader {int version;int a,b;char* cur;};
 struct Weapon {char p0[0x70];int unit;char p74[0x7C];unsigned char kind;};
 extern "C" {
-extern char D_004F7F68[]; extern char D_004DC350[]; extern char g_IdentityMatrix[];
+extern char D_004F7F68[]; extern void* const D_004DC350[]; extern char g_IdentityMatrix[];
 extern int g_WeaponDatabase;
 
 void cGOBJ_ctor(Backpack_00257F30*,int*,int,void*);
@@ -203,7 +203,7 @@ extern "C" Backpack_00257F30* cBackpack_ctor(Backpack_00257F30* obj0,Reader* r0)
  int id=-1;
  V4 pos;
  cGOBJ_ctor(obj,&id,0,D_004F7F68);
- *(void**)obj=D_004DC350;obj->x304=-2;obj->x300=0;
+ *(void**)obj=((char*)D_004DC350);obj->x304=-2;obj->x300=0;
  cBackpack_Clear(obj,0);obj->attach(g_IdentityMatrix,0);
  int hi=Read(r);int lo=Read(r);obj->id=lo|(hi<<16);
  ReadFloat(r,&pos.x);ReadFloat(r,&pos.y);ReadFloat(r,&pos.z);pos.w=1.0f;
@@ -506,6 +506,8 @@ typedef struct Msg {
 } Msg;
 
 
+
+
 extern char D_004F7EA0[];
 extern char D_004DC480[];        /* derived message vtable */
 #if 0 /* merge_units */
@@ -575,6 +577,8 @@ extern "C" char D_004DC460[];
 extern "C" char D_004DCF10[];
 #endif /* merge_units */
 #define D_004DCF10 ((char*)&D_004DCF10) /* merge_units */
+
+
 
 
 extern "C" char D_004DFD80[];

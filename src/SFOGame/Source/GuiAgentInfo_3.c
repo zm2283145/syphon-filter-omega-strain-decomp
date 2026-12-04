@@ -307,15 +307,15 @@ static inline void merge_flush_func_003641C0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_003641C0 */
 
-/* merge_units: begin func_00364340 */
+/* merge_units: begin cCAMERA_GOBJ_dtor_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Derived destructor: restore vtable, run cGOBJ base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(func_00364340, D_004DA470, cGOBJ_dtor)
+DEFINE_VTABLE_BASE_DTOR(cCAMERA_GOBJ_dtor_7, D_004DA470, cGOBJ_dtor)
 static inline void merge_flush_func_00364340(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00364340 */
+/* merge_units: end cCAMERA_GOBJ_dtor_7 */
 
 /* merge_units: begin func_003643A0 */
 #pragma push /* merge_units */
@@ -427,7 +427,7 @@ static inline void merge_flush_func_00364590(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_00364590 */
 
-/* merge_units: begin func_00364600 */
+/* merge_units: begin cCAMERA_GOBJ_Init_7 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -436,16 +436,16 @@ static inline void merge_flush_func_00364590(void) {}
  */
 
 
-void func_00364600(void) {
+void cCAMERA_GOBJ_Init_7(void) {
 }
 
-void func_00364610(void) {
+void cCAMERA_GOBJ_Load_6(void) {
 }
 static inline void merge_flush_func_00364600(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00364600 */
+/* merge_units: end cCAMERA_GOBJ_Init_7 */
 
-/* merge_units: begin func_00364620 */
+/* merge_units: begin cCAMERA_GOBJ_NextFrame_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "v4_asm_copy.h"
@@ -458,7 +458,7 @@ extern "C" {
 float Libc_Atan2f(float y, float x);
 void cGOBJ_NextFrame(A364620* a, float dt);
 }
-extern "C" void func_00364620(A364620* a, float dt)
+extern "C" void cCAMERA_GOBJ_NextFrame_7(A364620* a, float dt)
 {
     T364620* t = a->t;
     Q364620 p;
@@ -471,7 +471,7 @@ extern "C" void func_00364620(A364620* a, float dt)
 }
 static inline void merge_flush_func_00364620(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00364620 */
+/* merge_units: end cCAMERA_GOBJ_NextFrame_7 */
 
 /* merge_units: begin func_003646A0 */
 #pragma push /* merge_units */
@@ -479,33 +479,33 @@ void func_003646A0(char* self) {
     self[80] = 0;
 }
 
-void func_003646B0(void) {
+void cGOBJ_CriticalUpdateMotion_2(void) {
 }
 
-void func_003646C0(char* self) {
+void cGOBJ_Enable_2(char* self) {
     self[44] = 1;
 }
 
-void func_003646D0(char* self) {
+void cGOBJ_Disable_2(char* self) {
     self[44] = 0;
 }
 
-unsigned char func_003646E0(unsigned char* self) {
+unsigned char cGOBJ_IsEnabled_2(unsigned char* self) {
     return self[44];
 }
 
-int func_003646F0(void) {
+int cGOBJ_HasHeadset_2(void) {
     return 0;
 }
 
-void func_00364700(void) {
+void cGOBJ_SetStatus_2(void) {
 }
 
-int func_00364710(void) {
+int cGOBJ_GetStatus_2(void) {
     return 0;
 }
 
-int func_00364720(void) {
+int cGOBJ_IsGeneratorCreated_2(void) {
     return 0;
 }
 
@@ -517,21 +517,21 @@ int func_00364740(void) {
     return 0;
 }
 
-int func_00364750(void) {
+int cGOBJ_GetBBox_2(void) {
     return 0;
 }
 
-void func_00364760(void) {
+void cGOBJ_ScaleBBox_2(void) {
 }
 
-int func_00364770(void) {
+int cGOBJ_GetTargetPriority_2(void) {
     return 0;
 }
 static inline void merge_flush_func_003646A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003646A0 */
 
-/* merge_units: begin func_00364780 */
+/* merge_units: begin cGOBJ_GetLosPosition_2 */
 #pragma push /* merge_units */
 /* Three independent compiler-emitted virtual/zero-return wrappers.
  * No prototype .cc ownership is confirmed for this range. */
@@ -543,15 +543,15 @@ struct VO364 {
     virtual R364 GetE4(); /* +0xE4 */
 };
 struct A364 { VO364* o; };
-extern "C" R364 func_00364780(VO364* o);
-extern "C" R364 func_00364790(VO364* o);
-extern "C" int func_003647A0(void);
-R364 func_00364780(VO364* o) { return o->GetE4(); }
-R364 func_00364790(VO364* o) { return o->GetE4(); }
-int func_003647A0(void) { return 0; }
+extern "C" R364 cGOBJ_GetLosPosition_2(VO364* o);
+extern "C" R364 cGOBJ_GetTargetPosition_2(VO364* o);
+extern "C" int cGOBJ_GetMovementState_2(void);
+R364 cGOBJ_GetLosPosition_2(VO364* o) { return o->GetE4(); }
+R364 cGOBJ_GetTargetPosition_2(VO364* o) { return o->GetE4(); }
+int cGOBJ_GetMovementState_2(void) { return 0; }
 static inline void merge_flush_func_00364780(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00364780 */
+/* merge_units: end cGOBJ_GetLosPosition_2 */
 
 /* merge_units: begin func_003647B0 */
 #pragma push /* merge_units */
@@ -570,100 +570,100 @@ static inline void merge_flush_func_003647B0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_003647B0 */
 
-/* merge_units: begin func_003647C0 */
+/* merge_units: begin cGOBJ_GetSubTargetAimAdjust_2 */
 #pragma push /* merge_units */
 /* Returns 1.0f. */
-float func_003647C0(void)
+float cGOBJ_GetSubTargetAimAdjust_2(void)
 {
     return 1.0f;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003647C0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_003647C0 */
+/* merge_units: end cGOBJ_GetSubTargetAimAdjust_2 */
 
-/* merge_units: begin func_003647D0 */
+/* merge_units: begin cGOBJ_GetNumSubTargets_2 */
 #pragma push /* merge_units */
-int func_003647D0(void) {
+int cGOBJ_GetNumSubTargets_2(void) {
     return 0;
 }
 
-int func_003647E0(void) {
+int cGOBJ_IsAimed_2(void) {
     return 1;
 }
 
-int func_003647F0(void) {
+int cGOBJ_GetFloorPlane_2(void) {
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003647D0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_003647D0 */
+/* merge_units: end cGOBJ_GetNumSubTargets_2 */
 
-/* merge_units: begin func_00364800 */
+/* merge_units: begin cGOBJ_ScriptGetRealObj_2 */
 #pragma push /* merge_units */
 typedef struct { char pad[0x58]; void* other; } Obj58;
 /* Returns the linked object at +0x58, or the object itself. */
-void* func_00364800(Obj58* p) { if (p->other) return p->other; return p; }
+void* cGOBJ_ScriptGetRealObj_2(Obj58* p) { if (p->other) return p->other; return p; }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00364800(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00364800 */
+/* merge_units: end cGOBJ_ScriptGetRealObj_2 */
 
-/* merge_units: begin func_00364820 */
+/* merge_units: begin cGOBJ_InitNetwork_2 */
 #pragma push /* merge_units */
-void func_00364820(void) {
+void cGOBJ_InitNetwork_2(void) {
 }
 
-int func_00364830(void) {
+int cGOBJ_IsNetworked_2(void) {
     return 1;
 }
 
-int func_00364840(void) {
+int cGOBJ_CheckBullet_2(void) {
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00364820(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00364820 */
+/* merge_units: end cGOBJ_InitNetwork_2 */
 
-/* merge_units: begin func_00364850 */
+/* merge_units: begin cGOBJ_GetHealthState_2 */
 #pragma push /* merge_units */
 typedef struct { char pad[0x40]; float f40; } FObj;
 
 /* Returns 3 if the float at +0x40 truncates to 0, else 0. */
-int func_00364850(FObj* self)
+int cGOBJ_GetHealthState_2(FObj* self)
 {
     return (int)self->f40 ? 0 : 3;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00364850(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00364850 */
+/* merge_units: end cGOBJ_GetHealthState_2 */
 
-/* merge_units: begin func_00364870 */
+/* merge_units: begin cSystem_ScriptGetObjectId_2 */
 #pragma push /* merge_units */
-void* func_00364870(char* self) {
+void* cSystem_ScriptGetObjectId_2(char* self) {
     return self + 12;
 }
 
-int func_00364880(void) {
+int cSystem_SendCreated_2(void) {
     return 1;
 }
 
-void func_00364890(void) {
+void cSystem_NetEnable_2(void) {
 }
 
-void func_003648A0(void) {
+void cSystem_NetDisable_2(void) {
 }
 
-int func_003648B0(void) {
+int cSystem_IsDeliverable_2(void) {
     return 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00364870(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00364870 */
+/* merge_units: end cSystem_ScriptGetObjectId_2 */
 
 /* merge_units: begin func_003648C0 */
 #pragma push /* merge_units */

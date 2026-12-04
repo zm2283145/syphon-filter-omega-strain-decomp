@@ -196,15 +196,15 @@ int EM_ManRenderWrapper(void) {
     return GuiEquipmentModify_ManRender(D_0051EE10);
 }
 
-void func_002C2350(void) {
+void cCAMERA_GOBJ_Init_4(void) {
 }
 
-void func_002C2360(void) {
+void cCAMERA_GOBJ_Load_4(void) {
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_002C2340 */
 
-/* merge_units: begin func_002C2370 */
+/* merge_units: begin cCAMERA_GOBJ_NextFrame_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "v4_asm_copy.h"
@@ -217,7 +217,7 @@ extern "C" {
 float Libc_Atan2f(float y, float x);
 void cGOBJ_NextFrame(A2C2370* a, float dt);
 }
-extern "C" void func_002C2370(A2C2370* a, float dt)
+extern "C" void cCAMERA_GOBJ_NextFrame_4(A2C2370* a, float dt)
 {
     T2C2370* t = a->t;
     Q2C2370 p;
@@ -229,7 +229,7 @@ extern "C" void func_002C2370(A2C2370* a, float dt)
     cGOBJ_NextFrame(a, dt);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_002C2370 */
+/* merge_units: end cCAMERA_GOBJ_NextFrame_4 */
 
 /* merge_units: begin func_002C23F0 */
 #pragma push /* merge_units */

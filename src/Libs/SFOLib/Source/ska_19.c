@@ -22,7 +22,7 @@ struct Qt {
 } __attribute__((aligned(16)));
 static inline Qt Ident() { Qt a; __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(&a) : "memory"); return a; }
 extern "C" char D_004DFC50[];
-extern "C" char D_004DFC30[];
+extern "C" void* const D_004DFC30[];
 struct T {
     void* vt; signed char b4; char pad5[11]; Qt q;
     int f20, f24; unsigned char f28, f29; char pad2a[2];
@@ -35,7 +35,7 @@ T* cSkaAnim_ctor_cSkaAnimR_int_eAxisOfMotion(T* d, T* s, int a2, unsigned char a
     d->vt = D_004DFC50;
     d->b4 = s->b4;
     d->q = b * s->q;
-    d->vt = D_004DFC30;
+    d->vt = ((char*)D_004DFC30);
     d->f20 = s->f20; d->f24 = s->f24; d->f28 = s->f28; d->f29 = s->f29;
     d->f2c = s->f2c; d->f30 = s->f30; d->f34 = s->f34; d->f38 = s->f38; d->f3c = s->f3c;
     d->f40 = a2; d->f44 = a3; d->f45 = s->f45; d->f46 = s->f46;
@@ -82,7 +82,7 @@ struct SkaClip : ClipBase {
     signed char b44;
     unsigned char b45, b46;
     SkaClip() {}
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~SkaClip() { vt = (void*)D_004DFC30; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~SkaClip() { vt = (void*)((char*)D_004DFC30); }
 };
 static inline void Base(SkaClip* s, signed char b, V v) { s->vt = D_004DFC50; s->b4 = b; s->v10 = v; }
 struct Item { void* vt; unsigned char b4; };
@@ -94,7 +94,7 @@ extern "C" SkaClip* cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier_cEuler
 {
     SkaClip* c;
     Base(self, 0, Unit());
-    self->vt = (void*)D_004DFC30;
+    self->vt = (void*)((char*)D_004DFC30);
     self->clip = 0;
     self->r2c.a = 0.0f;
     self->r2c.b = 1.0f;
@@ -125,7 +125,7 @@ extern "C" SkaClip* cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(SkaCli
 {
     SkaClip* c;
     Base(self, 0, Unit());
-    self->vt = (void*)D_004DFC30;
+    self->vt = (void*)((char*)D_004DFC30);
     self->clip = 0;
     self->r2c.a = 0.0f;
     self->r2c.b = 1.0f;
@@ -156,7 +156,7 @@ extern "C" SkaClip* cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc(Sk
 {
     SkaClip* c;
     Base(self, 0, Unit());
-    self->vt = (void*)D_004DFC30;
+    self->vt = (void*)((char*)D_004DFC30);
     self->clip = 0;
     self->r2c.a = 0.0f;
     self->r2c.b = 1.0f;
@@ -187,7 +187,7 @@ extern "C" SkaClip* cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_2(
 {
     SkaClip* c;
     Base(self, 0, Unit());
-    self->vt = (void*)D_004DFC30;
+    self->vt = (void*)((char*)D_004DFC30);
     self->clip = 0;
     self->r2c.a = 0.0f;
     self->r2c.b = 1.0f;
@@ -218,7 +218,7 @@ extern "C" SkaClip* cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(
 {
     SkaClip* c;
     Base(self, 0, Unit());
-    self->vt = (void*)D_004DFC30;
+    self->vt = (void*)((char*)D_004DFC30);
     self->clip = 0;
     self->r2c.a = 0.0f;
     self->r2c.b = 1.0f;

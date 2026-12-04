@@ -191,7 +191,7 @@ void* cMessage_dtor(void* self, short deleteFlag);
 extern "C" VtableObject* cSkaAnimEndedMessage_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DA930);
+        self->vtable = ((char*)((char*)D_004DA930));
         cMessage_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -215,9 +215,12 @@ static inline void merge_flush_func_0018A260(void) {}
 #include "human_types.h"
 
 #if 0 /* merge_units */
-extern char D_004DA930[];   /* AnimEvent vtable */
+extern void* const D_004DA930[];   /* AnimEvent vtable */
 #endif /* merge_units */
 #define D_004DA930 ((char*)&D_004DA930) /* merge_units */
+
+
+
 
 
 
@@ -242,7 +245,7 @@ signed char cSkaRequestStream_AnimationPacket_GetInstruction(signed char* self) 
 
 AnimEvent* cSkaAnimEndedMessage_ctor_void(AnimEvent* self) {
     cMessage_ctor_cMessageNameR(&self->base, D_00542B60);
-    self->base.vtable = D_004DA930;
+    self->base.vtable = ((char*)D_004DA930);
     self->unk24 = 0;
     self->unk28 = 0;
     self->unk2C = 0;

@@ -29,7 +29,8 @@ static inline void merge_flush_func_002B0C50(void) {} /* merge_units */
 
 #include "loose02_types.h"
 
-extern char D_004DDDE0[];   /* GuiZeusShell vtable */
+
+extern void* const D_004DDDE0[];   /* GuiZeusShell vtable */
 extern int GuiWidget_onWake(GuiWidget* self);
 #if 0 /* merge_units */
 extern void GuiWidget_ctor(GuiWidget* self);
@@ -46,7 +47,7 @@ int GuiZeusShell_onWake(GuiWidget* self) {
 /* GuiZeusShell constructor. */
 GuiWidget* GuiZeusShell_ctor(GuiWidget* self) {
     GuiWidget_ctor(self);
-    self->vtable = D_004DDDE0;
+    self->vtable = ((char*)D_004DDDE0);
     return self;
 }
 #undef GuiWidget_ctor /* merge_units */
@@ -61,7 +62,7 @@ static inline void merge_flush_GuiZeusShell_2B0D10(void) {} /* merge_units */
 
 /* Factory: allocate, run the base constructor, set the vtable. */
 extern "C" { char D_004ABE88[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_VT(ConcreteWidgetClassRep_GuiZeusShell_Create, 0x48, D_004ABE88, GuiWidget_ctor, D_004DDDE0)
+DEFINE_GUARDED_NEW_VT_PV(ConcreteWidgetClassRep_GuiZeusShell_Create, 0x48, D_004ABE88, GuiWidget_ctor, D_004DDDE0)
 static inline void merge_flush_func_002B0D60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002B0D60 */

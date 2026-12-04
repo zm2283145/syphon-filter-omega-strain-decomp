@@ -276,16 +276,16 @@ static inline void merge_flush_func_0035D1F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035D1F0 */
 
-/* merge_units: begin func_0035D3D0 */
+/* merge_units: begin cCAMERA_GOBJ_dtor_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run cGOBJ base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(func_0035D3D0, D_004DA470, cGOBJ_dtor)
+DEFINE_VTABLE_BASE_DTOR(cCAMERA_GOBJ_dtor_6, D_004DA470, cGOBJ_dtor)
 static inline void merge_flush_func_0035D3D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035D3D0 */
+/* merge_units: end cCAMERA_GOBJ_dtor_6 */
 
 /* merge_units: begin func_0035D430 */
 #pragma push /* merge_units */
@@ -795,7 +795,7 @@ static inline void merge_flush_func_0035DFA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035DFA0 */
 
-/* merge_units: begin func_0035E000 */
+/* merge_units: begin cCAMERA_GOBJ_Init_6 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -804,11 +804,11 @@ static inline void merge_flush_func_0035DFA0(void) {} /* merge_units */
  */
 
 
-void func_0035E000(void) {
+void cCAMERA_GOBJ_Init_6(void) {
 }
 
-void func_0035E010(void) {
+void cCAMERA_GOBJ_Load_5(void) {
 }
 static inline void merge_flush_func_0035E000(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035E000 */
+/* merge_units: end cCAMERA_GOBJ_Init_6 */

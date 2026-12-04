@@ -1,24 +1,91 @@
 /*
- * SFOGame/Source/GuiEndGameAwards: 3 files, 0045F2D0-0045F300
+ * SFOGame/Source/GuiEndGameAwards: 5 files, 004610F0-00461270
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin GuiGameScreen_45F2D0 */
+/* merge_units: begin func_004610F0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
 #include "types.h"
-extern int strcmp(const char*, const char*);
-/* True when strcmp returns 0 for the global object "GuiAutoSaver". */
-int GuiAutoSaver_IsType(void* self, const char* name)
-{
-    return strcmp("GuiAutoSaver", name) == 0;
-}
-static inline void merge_flush_GuiGameScreen_45F2D0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end GuiGameScreen_45F2D0 */
 
-/* merge_units: begin GuiGameScreen_45F300 */
+typedef struct { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; } SoundMsg_4610F0;
+typedef struct { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; char pad1C0[0x10]; } SoundEventMsg_4610F0;
+
+typedef struct {
+    char voice[8];
+    int duration;
+} Line_4610F0;
+
+typedef struct {
+    char pad0[4];
+    int count;              /* 0x04 */
+    Line_4610F0* lines;     /* 0x08 */
+    char pad0C[4];
+    float duration;         /* 0x10 */
+    char pad14[0xC];
+    char action[0x44];      /* 0x20 */
+    unsigned char playing;  /* 0x64 */
+    char pad65[0x1B0 - 0x65];
+    int cur;                /* 0x1B0 */
+} Self_4610F0;
+
+extern "C" {
+extern char g_Game[];
+extern char D_004DADF0[];
+extern char D_004DAE10[];
+extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEventMsg_4610F0* msg, void* action, int flags);
+extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);
+extern void* cFileMan_dtor(void* part, short flags);
+extern void* cMessage_dtor(void* msg, short flags);
+extern void cSndFx_SetSndFx(void* action, int kind, char* voice, int a, int b);
+extern void SoundMsg_WrapAction(SoundMsg_4610F0* msg, void* action);
+}
+
+static inline void StopVoice_4610F0(Self_4610F0* self)
+{
+    SoundEventMsg_4610F0 stop;
+    self->playing = 0;
+    cStopSoundMsg_ctor_cSndFxR_bool(&stop, self->action, 0);
+    stop.flag = 1;
+    QueueMessage_cMessageR_cSystemP_int(&stop, g_Game, 1);
+    stop.vtbl = D_004DADF0;
+    cFileMan_dtor(stop.partB, -1);
+    cFileMan_dtor(stop.partA, -1);
+    cMessage_dtor(&stop, 0);
+}
+
+static inline void PlayVoice_4610F0(Self_4610F0* self, char* voice)
+{
+    SoundMsg_4610F0 play;
+    StopVoice_4610F0(self);
+    cSndFx_SetSndFx(self->action, 4, voice, 0, 0);
+    self->playing = 0;
+    SoundMsg_WrapAction(&play, self->action);
+    play.flag = 1;
+    QueueMessage_cMessageR_cSystemP_int(&play, g_Game, 1);
+    play.vtbl = D_004DAE10;
+    cFileMan_dtor(play.partB, -1);
+    cFileMan_dtor(play.partA, -1);
+    cMessage_dtor(&play, 0);
+}
+
+extern "C" void cQuipList_NextQuip(Self_4610F0* self)
+{
+    if (self->cur < self->count) {
+        Line_4610F0* line = &self->lines[self->cur++];
+        PlayVoice_4610F0(self, line->voice);
+        self->duration = line->duration;
+    }
+}
+static inline void merge_flush_func_004610F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004610F0 */
+
+/* merge_units: begin func_00461220 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
  * Address lies after GuiGameScreen.cc (ends 0x0045F090).
@@ -26,113 +93,63 @@ static inline void merge_flush_GuiGameScreen_45F2D0(void) {} /* merge_units */
 
 #include "loose05_types.h"
 
-char D_004C2460[] = "GuiAutoSaver"; /* resource name */
-extern int Gui_Manager(void);
-extern int Gui_Canvas(void);
-#if 0 /* merge_units */
-extern void GuiCanvas_Transition(int mgr, void* owner, int res);
-#endif /* merge_units */
-int GuiCanvas_Transition(int, int, int); /* merge_units */
-#define GuiCanvas_Transition(a0, a1, a2) ((void)GuiCanvas_Transition((a0), (int)(a1), (a2))) /* merge_units */
+extern char D_004F2CC0[];
 
-
-extern int GuiManager_Add(int a0, int res);
-extern int GuiWidget_onWake(void* self);
-extern int AbstractWidgetClassRep_Create(char* name);
-extern int GuiSaveAgentWidget_HandleEvent(void* self);
-
-void GuiAutoSaver_SaveDone(void* self) {
-    GuiCanvas_Transition(Gui_Canvas(), self, 0);
+/* Address of 12-byte element `i`. */
+char* cArray_tQuip_opIndex(Vec12* v, int i) {
+    return v->data + i * 12;
 }
 
-int GuiAutoSaver_Wake(GuiWidget45F340* self) {
-    GuiWidget_onWake(self);
-    self->unk4C = 2;
-    return GuiSaveAgentWidget_HandleEvent(self);
+int func_00461240(Vec12* v) {
+    return v->count;
 }
 
-/* Looks up the named resource and, if found, registers it for this owner. */
-void GuiEndGameAwards_Done(void* self) {
-    int res;
-
-    res = AbstractWidgetClassRep_Create(D_004C2460);
-    if (res != 0) {
-        GuiManager_Add(Gui_Manager(), res);
-        GuiCanvas_Transition(Gui_Canvas(), self, res);
-    }
+char* func_00461250(void) {
+    return D_004F2CC0;
 }
-#undef GuiCanvas_Transition /* merge_units */
-static inline void merge_flush_GuiGameScreen_45F300(void) {} /* merge_units */
+
+char* GuiEndGameAwards_GetClassName(void) {
+    return "GuiEndGameAwards";
+}
+static inline void merge_flush_func_00461220(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end GuiGameScreen_45F300 */
+/* merge_units: end func_00461220 */
 
-/* merge_units: begin func_0045F3F0 */
+/* merge_units: begin GuiGameScreen_461270 */
 #pragma push /* merge_units */
-#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
-#define NULL 0
-#pragma mpwc_relax on
-#if 0 /* merge_units */
-int Gui_Manager();
-#endif /* merge_units */
-#define Gui_Manager() (Gui_Manager()) /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+extern int strcmp(const char*, const char*);
 
-                                
-#if 0 /* merge_units */
-int Gui_Canvas();
-#endif /* merge_units */
-#define Gui_Canvas() (Gui_Canvas()) /* merge_units */
-
-                                
-int GuiCanvas_Transition(int, int, int);                     
-#if 0 /* merge_units */
-int GuiManager_Add(int, int);
-#endif /* merge_units */
-#define GuiManager_Add(a0, a1) (GuiManager_Add((a0), (a1))) /* merge_units */
-
-                          
-#if 0 /* merge_units */
-int AbstractWidgetClassRep_Create(char *);
-#endif /* merge_units */
-#define AbstractWidgetClassRep_Create(a0) (AbstractWidgetClassRep_Create((a0))) /* merge_units */
-
-                             
-int GuiEndGameAwards_ActivateNextAward(int);                             
-#if 0 /* merge_units */
-extern char D_004C2460;
-#endif /* merge_units */
-#define D_004C2460 (*(char*)&D_004C2460) /* merge_units */
-
-
-
-int GuiEndGameAwards_onInput(int arg0, char * arg1) {
-    int temp_v0;
-    int var_v0;
-
-    var_v0 = F_(arg1, 0x0, unsigned short) == 1;
-    if (var_v0 != 0) {
-        var_v0 = F_(arg1, 0x2, unsigned short) == 0;
-    }
-    var_v0 = var_v0 ? F_(arg1, 0x8, unsigned short) == 0x40 : var_v0;
-    if (var_v0 != 0) {
-        var_v0 = F_(arg1, 0x6, unsigned short) == 0;
-    }
-    if (var_v0 != 0) {
-        if (GuiEndGameAwards_ActivateNextAward(arg0) == 0) {
-            temp_v0 = AbstractWidgetClassRep_Create(&D_004C2460);
-            if (temp_v0 != 0) {
-                GuiManager_Add(Gui_Manager(), temp_v0);
-                GuiCanvas_Transition(Gui_Canvas(), arg0, temp_v0);
-            }
-        }
-        return 1;
-    }
-    return 0;
+/* Returns whether the lookup of "GuiEndGameAwards" yields null. */
+int GuiEndGameAwards_IsType(void* self, const char* name) {
+    return strcmp("GuiEndGameAwards", name) == 0;
 }
-#undef Gui_Manager /* merge_units */
-#undef Gui_Canvas /* merge_units */
-#undef GuiManager_Add /* merge_units */
-#undef AbstractWidgetClassRep_Create /* merge_units */
-#undef D_004C2460 /* merge_units */
-static inline void merge_flush_func_0045F3F0(void) {} /* merge_units */
+static inline void merge_flush_GuiGameScreen_461270(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0045F3F0 */
+/* merge_units: end GuiGameScreen_461270 */
+
+/* merge_units: begin func_004612A0 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "ptrvec_insert.h"
+
+extern "C" { char D_004C2500[] = "vector::insert length error\n"; }
+DEFINE_PTRVEC_INSERT(Vector_Insert_4612A0, 0x1800000, 0xC00000, D_004C2500, D_0049AE50, 0x5C, D_0049AF00, 0x64)
+static inline void merge_flush_func_004612A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004612A0 */
+
+/* merge_units: begin func_00461770 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "vector_insert_fill_cnt.h"
+#define VIFC_ASSIGN(d, s) ((d)->m0 = (s)->m0, (d)->m1 = (s)->m1)
+#define VIFC_COPY(d, s) ((d)->m0 = (s)->m0, (d)->m1 = (s)->m1)
+struct B8_00461770 { char a[8]; };
+struct E_00461770 { B8_00461770 m0; int m1; };
+DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_tQuip_insert, E_00461770, 0x800000, 0x400000, D_004C2500, D_004C2578, 0x5C, std_swap_vectordeleterR_vectordeleterR_52, extern char D_004C2568[]; void func_00461FA0(std_vector_imp_tQuip_insert_V* v);, func_00461FA0(&tmp); { E_00461770* fp_ = tmp.data; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_004C2568, 0x64); } }, VIFC_ASSIGN, VIFC_COPY)
+static inline void merge_flush_func_00461770(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00461770 */

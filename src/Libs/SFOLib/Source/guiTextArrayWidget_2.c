@@ -285,7 +285,7 @@ static inline void destroy_widget_base(guiTextArrayWidget* self)
 extern "C" guiTextArrayWidget* GuiTextArrayWidget_dtor(guiTextArrayWidget* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004E0DC0);
+        self->vtable = ((char*)((char*)D_004E0DC0));
         GuiTextArrayWidget_DestroyTextArray(self);
         TextArrayWidgetChild* child = self->unk90;
         if (child)
@@ -369,7 +369,7 @@ static inline void merge_flush_func_004268E0(void) {} /* merge_units */
 /* merge_units: begin func_00426CC0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern char D_004E0DC0[];   /* guiTextArrayWidget vtable */
+extern void* const D_004E0DC0[];   /* guiTextArrayWidget vtable */
 #endif /* merge_units */
 #define D_004E0DC0 ((char*)&D_004E0DC0) /* merge_units */
 
@@ -384,7 +384,7 @@ guiTextArrayWidget* GuiTextArrayWidget_ctor(guiTextArrayWidget* self) {
 
     GuiArrayWidget_ctor(self);
     store = &self->store;
-    self->vtable = D_004E0DC0;
+    self->vtable = ((char*)D_004E0DC0);
     std_vector_cArray_tTextElementPtr_ctor((Rel*)store);
     store->unk0C = 1;
     self->unk90 = 0;

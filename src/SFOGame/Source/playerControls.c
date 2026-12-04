@@ -24,7 +24,7 @@ void* cMessage_dtor(void* self, short deleteFlag);
 extern "C" VtableObject* cMenuChoiceMsg_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DC330);
+        self->vtable = ((char*)((char*)D_004DC330));
         cMessage_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -41,9 +41,10 @@ static inline void merge_flush_func_002470E0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "msg_clone.h"
 #if 0 /* merge_units */
-extern "C" char D_004DC330[];
+extern "C" void* const D_004DC330[];
 #endif /* merge_units */
 #define D_004DC330 ((char*)&D_004DC330) /* merge_units */
+
 
 extern "C" char D_004DFD80[];
 MSG_CLONE_BEGIN(cMenuChoiceMsg_Clone, 0x2C, "playerControls.hh", 0x23)
@@ -56,7 +57,7 @@ MSG_CLONE_BEGIN(cMenuChoiceMsg_Clone, 0x2C, "playerControls.hh", 0x23)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004DC330;
+    p->vt = ((char*)D_004DC330);
     F(int, 0x24) = S(int, 0x24);
     F(int, 0x28) = S(int, 0x28);
 MSG_CLONE_END

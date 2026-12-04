@@ -112,7 +112,7 @@ extern "C" void cNPC_WeaponFired(Pt1FnSelf* self, int unused, int quiet)
             Pt1FnMsg msg;
             cAIWeaponFiredMsg_ctor(&msg, unused, self->owner->weaponId, self->fire->shots);
             QueueMessage_cMessageR_cSystemP_int(&msg, self, 0);
-            msg.vtable = ((char*)D_004DCD70);
+            msg.vtable = ((char*)((char*)D_004DCD70));
             cMessage_dtor(&msg, 0);
             self->fire->shots = 0;
             self->fire->lastTime = g_VideoFrameCounter;
@@ -157,7 +157,7 @@ extern "C" void cAIWeaponFiredMsg_Clone();
 extern "C" void cAIWeaponFiredMsg_getSOBJClassId();
 extern void * const D_004DCBF0[];
 #if 0 /* merge_units */
-extern char D_004DCD70[];
+extern void* const D_004DCD70[];
 #endif /* merge_units */
 #define D_004DCD70 ((char*)&D_004DCD70) /* merge_units */
 
@@ -173,7 +173,7 @@ extern "C" Vtable2Object* cAIWeaponFiredMsg_dtor(Vtable2Object* self, short dele
     if (self) {
         self->vtable = ((char*)D_004DCBF0);
         if (self) {
-            self->vtable = D_004DCD70;
+            self->vtable = ((char*)D_004DCD70);
             cMessage_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -341,6 +341,7 @@ typedef struct Npc_14F680 {
     Perc_14F680* perc;
 } Npc_14F680;
 
+
 extern char g_Game[];
 extern char g_NpcRouteMgr[];
 extern char g_ScriptAIDeadMsgKey[];
@@ -482,19 +483,22 @@ extern void* cMessage_dtor(void* msg, short flags);
 
 
 
+
+
+
 extern char D_004EE550[];
-extern char D_004D9340[]; /* AI mode message vtable */
+extern void* const D_004D9340[]; /* AI mode message vtable */
 
 /* cNPC vtable slot 0x1C: switches the AI to mode 8 and notifies itself. */
 void cNPC_NoticeDamage(cNPC* self, int arg) {
     NpcMsg msg;
     cAITarget_AddAwareness(self->ai, arg, 8, 0.0f);
     cMessage_ctor_cMessageNameR(&msg, D_004EE550);
-    msg.vtable = D_004D9340;
+    msg.vtable = ((char*)D_004D9340);
     msg.mode = 8;
     msg.target = -1;
     QueueMessage_cMessageR_cSystemP_int(&msg, self, 0);
-    msg.vtable = D_004D9340;
+    msg.vtable = ((char*)D_004D9340);
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */

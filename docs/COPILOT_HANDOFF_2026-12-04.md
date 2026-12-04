@@ -1,5 +1,41 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## String-pooling merger fix, more vtable cleanup and library names (vtpv2)
+
+A full rescan (lookahead 3) retains **23 more reductions: 4,415 -> 4,392
+units** (546 fewer than the original 4,938), from 17 accepted groups (40
+units -> 17): GuiStartMenu -5; character -4; GuiEndGameAwards -2; and
+gameCanvas, GuiAgentInfo, GuiAgentModify, guiBitmapWidget, guiButtonWidget,
+GuiCharacterDisplay, GuiEquipmentSetup, GuiGameScreen, GuiMapScreen,
+GuiScoresEquip, interface and path -1 each. `guiButtonWidget`,
+`GuiCharacterDisplay` and `GuiMapScreen` are now single complete units; the
+inventory reports 79 complete modules (74 original-path, 5 inferred) and no
+required moves.
+
+Merger change (`tools/merge_units.py`, documented in `docs/merge_units.md`):
+MWCC pools identical string literals across the blocks of a merged unit,
+while the original separate files each had their own copy, which surfaced as
+"lacks a unique retail anchor" section failures. When an MW group fails
+verification and its blocks share a string literal, the merger now retries
+with `#pragma dont_reuse_strings on` inside each block and keeps that choice
+for the group.
+
+Shared type/API cleanup (each file was compiled and compared with its
+original object before acceptance): about 57 more files declare their
+vtables as `void* const D[N]`; new `_PV`/`_DECLARED` variants were added to
+`anim_channel_dtor.h`, `guarded_new.h`, `vtable_chain_dtor.h` and
+`vtable3_base_dtor.h` (with an `ANIM_CHANNEL_VTABLE_PV` switch).
+
+Names recovered (53 byte-identical library copies, token-only renames also in
+`config/symbol_addrs.txt`): `cCAMERA_GOBJ_{Init,Load,NextFrame,dtor}_N`,
+26 `cGOBJ_*_2` accessors (e.g. `cGOBJ_GetLosPosition_2`,
+`cGOBJ_CheckBullet_2`), five `cSystem_*_2` and `GuiWidgetList_dtor_2/_3`.
+
+The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/vtpv2/`.
 ## Vtable pointer-array cleanup, API fixes and AI names (vtpv)
 
 A full rescan (lookahead 3) retains **21 more reductions: 4,436 -> 4,415

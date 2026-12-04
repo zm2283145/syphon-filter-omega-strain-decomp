@@ -230,7 +230,7 @@ extern "C" ObjC480* cGameFrontEnd_dtor(ObjC480* self, short deleteFlag)
 {
     if (self) {
         void* m;
-        self->vtable = ((char*)D_004DE180);
+        self->vtable = ((char*)((char*)D_004DE180));
         if (self->active)
             cGameFrontEnd_DestroyGui(self);
         m = self->member;
@@ -322,7 +322,7 @@ typedef struct {
 } ObjC5A0;
 extern char D_0051EE98[];
 #if 0 /* merge_units */
-extern char D_004DE180[];
+extern void* const D_004DE180[];
 #endif /* merge_units */
 #define D_004DE180 ((char*)&D_004DE180) /* merge_units */
 
@@ -334,7 +334,7 @@ extern void cDME_ActivateLobby(int a);
 ObjC5A0* cGameFrontEnd_ctor(ObjC5A0* o)
 {
     cSystem_ctor(o, D_0051EE98);
-    o->vtable = D_004DE180;
+    o->vtable = ((char*)D_004DE180);
     o->i180 = 4;
     o->b184 = 0;
     o->b185 = 0;

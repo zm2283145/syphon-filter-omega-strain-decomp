@@ -12,7 +12,7 @@
 #include "vtable_base_dtor.h"
 
 /* Message destructor: restore vtable, run cMessage base, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(cSkaAnimEventMessage_dtor, D_004DFBD0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cSkaAnimEventMessage_dtor, D_004DFBD0, cMessage_dtor)
 static inline void merge_flush_func_003ABA60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003ABA60 */
@@ -115,7 +115,7 @@ static inline void merge_flush_func_003ABB10(void) {}
 #pragma push /* merge_units */
 typedef struct AcMsg { void* vt; char p4[0x20]; int token; char p28[8]; } AcMsg;
 extern char D_00542B68[];
-extern char D_004DFBD0[];
+extern void* const D_004DFBD0[];
 extern void cMessage_ctor_cMessageNameR(void*, void*);
 extern void QueueMessage_cMessageR_cSystemP_int(void*, int, int);
 #if 0 /* merge_units */
@@ -135,9 +135,9 @@ void cSkaAnimCheckpoints_TriggerCheckpointEvent(AcHost* h, int idx, unsigned cha
             int tok = p->token;
             cMessage_ctor_cMessageNameR(&msg, D_00542B68);
             msg.token = tok;
-            msg.vt = D_004DFBD0;
+            msg.vt = ((char*)D_004DFBD0);
             QueueMessage_cMessageR_cSystemP_int(&msg, p->target, 1);
-            msg.vt = D_004DFBD0;
+            msg.vt = ((char*)D_004DFBD0);
             cMessage_dtor(&msg, 0);
             if ((signed char)idx >= 5) h->active = 0;
             if (clear) { p->token = -1; p->target = 0; }
@@ -347,10 +347,10 @@ static inline void UtNotifySend(UtNotify* h, int idx, unsigned char clear)
             UtMsg msg;
             int tok = p->id;
             cMessage_ctor_cMessageNameR(&msg, D_00542B68);
-            msg.vtable = (void*)D_004DFBD0;
+            msg.vtable = (void*)((char*)D_004DFBD0);
             msg.value = tok;
             QueueMessage_cMessageR_cSystemP_int(&msg, p->target, 1);
-            msg.vtable = (void*)D_004DFBD0;
+            msg.vtable = (void*)((char*)D_004DFBD0);
             cMessage_dtor(&msg, 0);
             if ((signed char)idx >= 5) h->active = 0;
             if (clear) { p->id = -1; p->target = 0; }
@@ -391,10 +391,10 @@ void cSkaRequestStream_ReorderLists(UtCtl* c, float t)
                             UtMsg msg;
                             tok = p->id;
                             cMessage_ctor_cMessageNameR(&msg, D_00542B68);
-                            msg.vtable = (void*)D_004DFBD0;
+                            msg.vtable = (void*)((char*)D_004DFBD0);
                             msg.value = tok;
                             QueueMessage_cMessageR_cSystemP_int(&msg, p->target, 1);
-                            msg.vtable = (void*)D_004DFBD0;
+                            msg.vtable = (void*)((char*)D_004DFBD0);
                             cMessage_dtor(&msg, 0);
                             ns->notify.active = 0;
                         }

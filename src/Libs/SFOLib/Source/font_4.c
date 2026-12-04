@@ -146,7 +146,7 @@ struct O36AF40 { int handle; char pad[0x8A70]; void* vtable; };
 extern "C" O36AF40* cFont_dtor(O36AF40* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DF630);
+        self->vtable = ((char*)((char*)D_004DF630));
         cTexMan_RemoveTexture(g_TextureMgr, self->handle, 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -174,7 +174,7 @@ typedef struct Obj36A {
 } Obj36A;
 
 #if 0 /* merge_units */
-extern char D_004DF630[]; /* vtable */
+extern void* const D_004DF630[]; /* vtable */
 #endif /* merge_units */
 #define D_004DF630 ((char*)&D_004DF630) /* merge_units */
 
@@ -182,7 +182,7 @@ extern char D_004DF630[]; /* vtable */
 /* Constructor: sets the vtable, eight (0.5, 0.5, 0.5, 1) entries, enabled = 1. */
 Obj36A* cFont_ctor(Obj36A* self) {
     int i;
-    self->vtable = D_004DF630;
+    self->vtable = ((char*)D_004DF630);
     for (i = 0; i < 8; i++) {
         self->scales[i].x = 0.5f;
         self->scales[i].y = 0.5f;

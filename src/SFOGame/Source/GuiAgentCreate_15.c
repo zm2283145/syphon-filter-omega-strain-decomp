@@ -50,18 +50,18 @@ static inline void merge_flush_func_00290BD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00290BD0 */
 
-/* merge_units: begin func_00290C10 */
+/* merge_units: begin cCAMERA_GOBJ_Init_2 */
 #pragma push /* merge_units */
-void func_00290C10(void) {
+void cCAMERA_GOBJ_Init_2(void) {
 }
 
-void func_00290C20(void) {
+void cCAMERA_GOBJ_Load_2(void) {
 }
 static inline void merge_flush_func_00290C10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00290C10 */
+/* merge_units: end cCAMERA_GOBJ_Init_2 */
 
-/* merge_units: begin func_00290C30 */
+/* merge_units: begin cCAMERA_GOBJ_NextFrame_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "v4_asm_copy.h"
@@ -74,7 +74,7 @@ extern "C" {
 float Libc_Atan2f(float y, float x);
 void cGOBJ_NextFrame(A290C30* a, float dt);
 }
-extern "C" void func_00290C30(A290C30* a, float dt)
+extern "C" void cCAMERA_GOBJ_NextFrame_2(A290C30* a, float dt)
 {
     T290C30* t = a->t;
     Q290C30 p;
@@ -87,7 +87,7 @@ extern "C" void func_00290C30(A290C30* a, float dt)
 }
 static inline void merge_flush_func_00290C30(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00290C30 */
+/* merge_units: end cCAMERA_GOBJ_NextFrame_2 */
 
 /* merge_units: begin func_00290CB0 */
 #pragma push /* merge_units */

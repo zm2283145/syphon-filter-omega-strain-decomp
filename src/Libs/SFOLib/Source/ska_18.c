@@ -195,7 +195,7 @@ struct SkaClip_003B2730 : ClipBase {
     signed char b44;
     unsigned char b45, b46;
     SkaClip_003B2730() {}
-    ~SkaClip_003B2730() { vt = (void*)D_004DFC30; }
+    ~SkaClip_003B2730() { vt = (void*)((char*)D_004DFC30); }
 };
 static inline V QMulR(const V* a, const V* b) {
     V r;
@@ -260,7 +260,7 @@ extern "C" VtableChainObject* cSkaAnim_dtor(VtableChainObject* self,
                                    short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DFC30);
+        self->vtable = ((char*)((char*)D_004DFC30));
         if (self)
             self->vtable = D_004DFC50;
         if (deleteFlag > 0)
@@ -290,7 +290,7 @@ struct Qt {
 } __attribute__((aligned(16)));
 static inline Qt Ident() { Qt a; __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(&a) : "memory"); return a; }
 #if 0 /* merge_units */
-extern "C" char D_004DFC30[];
+extern "C" void* const D_004DFC30[];
 #endif /* merge_units */
 #define D_004DFC30 ((char*)&D_004DFC30) /* merge_units */
 
@@ -306,7 +306,7 @@ T* cSkaAnim_ctor_eType_cSkaAnimR_eAxisOfMotion_bool(T* d, unsigned char a1, T* s
     d->vt = D_004DFC50;
     d->b4 = a1;
     d->q = b * s->q;
-    d->vt = D_004DFC30;
+    d->vt = ((char*)D_004DFC30);
     d->f20 = s->f20; d->f24 = s->f24; d->f28 = s->f28; d->f29 = s->f29;
     d->f2c = s->f2c; d->f30 = s->f30; d->f34 = s->f34; d->f38 = s->f38; d->f3c = s->f3c;
     d->f40 = s->f40; d->f44 = a3; d->f45 = s->f45; d->f46 = t0;
@@ -352,7 +352,7 @@ struct SkaClip_003B2A60 : ClipBase_003B2A60 {
     signed char b44;
     unsigned char b45, b46;
     SkaClip_003B2A60() {}
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~SkaClip_003B2A60() { vt = (void*)D_004DFC30; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~SkaClip_003B2A60() { vt = (void*)((char*)D_004DFC30); }
 };
 extern "C" float Libc_Sinf(float);
 extern "C" float Libc_Cosf(float);
@@ -375,7 +375,7 @@ extern "C" SkaClip_003B2A60* cSkaAnim_ctor_cSkaAnimR_eModifier_cEulerAngleTR_eAx
     self->vt = D_004DFC50;
     self->b4 = src->b4;
     self->v10 = q * src->v10;
-    self->vt = (void*)D_004DFC30;
+    self->vt = (void*)((char*)D_004DFC30);
     self->f20 = src->f20;
     self->clip = src->clip;
     self->b28 = src->b28;
@@ -430,7 +430,7 @@ struct SkaClip_003B2C50 : ClipBase_003B2C50 {
     signed char b44;
     unsigned char b45, b46;
     SkaClip_003B2C50() {}
-    ~SkaClip_003B2C50() { vt = (void*)D_004DFC30; }
+    ~SkaClip_003B2C50() { vt = (void*)((char*)D_004DFC30); }
 };
 extern "C" float Libc_Fmodf(float x, float y);
 extern "C" SkaClip_003B2C50* cSkaAnim_ctor_cSkaAnimR_eModifier(SkaClip_003B2C50* self, const SkaClip_003B2C50* o, unsigned char mode)
@@ -439,7 +439,7 @@ extern "C" SkaClip_003B2C50* cSkaAnim_ctor_cSkaAnimR_eModifier(SkaClip_003B2C50*
     self->vt = D_004DFC50;
     self->b4 = o->b4;
     self->v10 = u * o->v10;
-    self->vt = (void*)D_004DFC30;
+    self->vt = (void*)((char*)D_004DFC30);
     self->f20 = o->f20;
     self->clip = o->clip;
     self->b28 = o->b28;
@@ -529,7 +529,7 @@ struct SkaClip_003B2E10 : ClipBase_003B2E10 {
     signed char b44;
     unsigned char b45, b46;
     SkaClip_003B2E10() {}
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~SkaClip_003B2E10() { vt = (void*)D_004DFC30; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~SkaClip_003B2E10() { vt = (void*)((char*)D_004DFC30); }
 };
 extern "C" SkaClip_003B2E10* cSkaAnim_ctor_cSkaAnimR_bool_bool_cSkaAnimPlaybackRangeR_etc(SkaClip_003B2E10* self, SkaClip_003B2E10* src, bool a, bool b, float g, const float* range, const float* ang, int id, signed char s, unsigned char mode)
 {
@@ -553,7 +553,7 @@ extern "C" SkaClip_003B2E10* cSkaAnim_ctor_cSkaAnimR_bool_bool_cSkaAnimPlaybackR
         V_003B2E10 t = q * src->v10;
         self->v10 = t;
     }
-    self->vt = (void*)D_004DFC30;
+    self->vt = (void*)((char*)D_004DFC30);
     self->f20 = src->f20;
     self->clip = src->clip;
     self->b28 = (src->b28 && !a) || (!src->b28 && a);
@@ -615,7 +615,7 @@ extern "C" SkaClip_003B2E10* cSkaAnim_ctor_cSkaAnimR_bool_bool_cSkaAnimPlaybackR
         V_003B2E10 t = q * src->v10;
         self->v10 = t;
     }
-    self->vt = (void*)D_004DFC30;
+    self->vt = (void*)((char*)D_004DFC30);
     self->f20 = src->f20;
     self->clip = src->clip;
     self->b28 = (src->b28 && !a) || (!src->b28 && a);
@@ -700,7 +700,7 @@ struct SkaClip_003B36C0 : ClipBase_003B36C0 {
     signed char b44;
     unsigned char b45, b46;
     SkaClip_003B36C0() {}
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~SkaClip_003B36C0() { vt = (void*)D_004DFC30; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~SkaClip_003B36C0() { vt = (void*)((char*)D_004DFC30); }
 };
 #if 0 /* merge_units */
 extern "C" float Libc_Fmodf(float, float);
@@ -729,7 +729,7 @@ extern "C" SkaClip_003B36C0* cSkaAnim_ctor_cSkaAnimR_bool_bool_float_etc(SkaClip
         V_003B36C0 t = q * src->v10;
         self->v10 = t;
     }
-    self->vt = (void*)D_004DFC30;
+    self->vt = (void*)((char*)D_004DFC30);
     self->f20 = src->f20;
     self->clip = src->clip;
     self->b28 = (src->b28 && !a) || (!src->b28 && a);

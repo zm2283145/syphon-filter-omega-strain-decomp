@@ -104,7 +104,7 @@ void* cGOBJ_dtor(void* self, short flag);
 #pragma opt_strength_reduction off
 extern "C" GObj25A* AreaEffect_dtor(GObj25A* self, short deleteFlag) {
     if (self) {
-        self->vt = ((char*)D_004DC5B0);
+        self->vt = ((char*)((char*)D_004DC5B0));
         {
             int i;
             int last = D_004F8044 - 1;
@@ -214,9 +214,11 @@ struct AE {
 
 extern "C" {
 #if 0 /* merge_units */
-extern char D_004DC5B0[];
+extern void* const D_004DC5B0[];
 #endif /* merge_units */
 #define D_004DC5B0 ((char*)&D_004DC5B0) /* merge_units */
+
+
 
 
 extern char D_004D9200[];
@@ -225,6 +227,8 @@ extern char g_IdentityMatrix[];
 extern char D_004F8040[];
 #endif /* merge_units */
 #define D_004F8040 ((char*)&D_004F8040) /* merge_units */
+
+
 
 
 extern char g_LightMgr[];
@@ -271,7 +275,7 @@ AE* cAreaEffect_ctor(AE* self, Owner* thrower, V* loc, Def* entry, unsigned char
     tag = 0;
     nGobjManager_GetNextId(&id, 245);
     cGOBJ_ctor(self, &id, 3, &tag);
-    *(char**)self = D_004DC5B0;
+    *(char**)self = ((char*)D_004DC5B0);
     self->ownerId = -2;
     self->owner = 0;
     { V* e = self->edge; V* end = self->edge + 4; do { e++; } while (e != end); }
@@ -488,6 +492,7 @@ static inline void merge_flush_func_0025AC00(void) {} /* merge_units */
 /* merge_units: begin func_0025AC20 */
 #pragma push /* merge_units */
 #include "grenade_types.h"
+
 
 extern char D_005716C0[];   /* default resource */
 

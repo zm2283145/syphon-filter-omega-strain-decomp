@@ -378,6 +378,9 @@ void cGOBJ_Deactivate(void*, int); /* merge_units */
 
 
 
+
+
+
 extern char D_004A4A88[];
 extern char D_004DB620[];
 extern char D_004DB660[];
@@ -472,6 +475,11 @@ int cMessage_ctor_cMessageNameR(Msg_220D70* msg, void* type);
 void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+
+
+
+
 
 
 
@@ -1147,6 +1155,8 @@ int operator_delete(char *);
 #define operator_delete(a0) (operator_delete((void *)(a0))) /* merge_units */
 
 
+
+
 extern char D_004A4A90;
 extern "C" void cGOBJ_ReceiveDamage();
 extern "C" void cGOBJ_UpdateMotion();
@@ -1275,7 +1285,7 @@ extern "C" char *cGenerator_dtor(char *arg0, long long arg1) {
     char *temp_a0;
 
     if (arg0 != NULL) {
-        F_(arg0, 0x0, char *) = &(*(char*)D_004DB680);
+        F_(arg0, 0x0, char *) = &(*(char*)((char*)D_004DB680));
         F_(arg0, 0x78, int) = 0;
         clr0(arg0);
         temp_s2 = F_(arg0, 0x64, int);
@@ -1371,7 +1381,7 @@ struct Gen_221D20 {
 extern "C" {
 extern char D_004F56B0[];
 #if 0 /* merge_units */
-extern char D_004DB680[];
+extern void* const D_004DB680[];
 #endif /* merge_units */
 #define D_004DB680 ((char*)&D_004DB680) /* merge_units */
 
@@ -1459,7 +1469,7 @@ extern "C" Gen_221D20* cGenerator_ctor(Gen_221D20* self, Reader_221D20* r)
     char* s;
     gid = -1;
     cGOBJ_ctor(self, &gid, 0, D_004F56B0);
-    *(void**)self = D_004DB680;
+    *(void**)self = ((char*)D_004DB680);
     self->f60 = 0;
     {
         RelFlag_221D20* rf = &self->r74;
@@ -1578,6 +1588,7 @@ extern "C" char D_004DB660[];
 #endif /* merge_units */
 #define D_004DB660 ((char*)&D_004DB660) /* merge_units */
 
+
 extern "C" char D_004DB600[];
 
 struct Msg_00222410 : ClonedMessageBase {
@@ -1621,6 +1632,7 @@ static inline void merge_flush_func_00222530(void) {} /* merge_units */
 /* merge_units: begin func_00222640 */
 #pragma push /* merge_units */
 #pragma cplusplus on
+
 
 extern "C" char D_004DB640[];
 

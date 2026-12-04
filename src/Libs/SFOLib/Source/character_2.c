@@ -1,11 +1,12 @@
 /*
- * Libs/SFOLib/Source/character: 3 files, 003E67C0-003E6C50
+ * Libs/SFOLib/Source/character: 7 files, 003E67C0-003E7130
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
 /* merge_units: begin func_003E67C0 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #include "types.h"
 typedef struct { void* vt; char pad04[0x18]; int x1C; char pad20[4]; int cat; signed char kind; char pad29[3]; int id; int x30; float val; unsigned char flag; char pad39[3]; } Msg_3E67C0;
 typedef struct { char pad0[0x30]; void* owner; } Pt2_Tgt;
@@ -23,17 +24,15 @@ extern void cMessage_ctor_cMessageNameR(Msg_3E67C0* m, void* type);
 void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_3E67C0* m, void* target, int x);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
-#if 0 /* merge_units */
+
 extern void* cMessage_dtor(void* m, short f);
-#endif /* merge_units */
-void* cMessage_dtor(void*, short); /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
 void nCAS_PerformAction_WithObject_cSystemP_eAction_cGOBJP_float_etc(Pt2_Tgt* t, char cat, Pt2_Hd* h, unsigned char flag, float val) {
@@ -60,13 +59,13 @@ void nCAS_PerformAction_WithObject_cSystemP_eAction_cGOBJP_float_etc(Pt2_Tgt* t,
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
-#undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_003E67C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E67C0 */
 
 /* merge_units: begin func_003E6910 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #include "canonical_key_copy.h"
 typedef struct { unsigned int w[3]; } Str_3E6910;
 typedef struct { char* p; } It_3E6910;
@@ -81,16 +80,12 @@ extern void cMessage_ctor_cMessageNameR(Msg_3E6910* m, void* type);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_3E6910* m, void* target, int x);
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
-
-#if 0 /* merge_units */
-extern void* cMessage_dtor(void* m, short f);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str_3E6910* s, const char* c);
@@ -200,13 +195,13 @@ void nCAS_PerformAction_WithObject_cSystemP_eAction_cGOBJP_charP_etc(Pt2_Tgt* t,
 #pragma pop
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
-#undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_003E6910(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E6910 */
 
 /* merge_units: begin character_3E6C50 */
 #pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "msg_clone.h"
 #include "vc_copy.h"
@@ -216,6 +211,7 @@ extern "C" char D_004DFD80[];
 extern "C" char D_004E0840[];
 #endif /* merge_units */
 #define D_004E0840 ((char*)&D_004E0840) /* merge_units */
+
 
 extern "C" char D_004E0120[];
 MSG_CLONE_BEGIN(cCharActionMsg_MotionParams_Clone, 0x50, "character.hh", 0x3C8)
@@ -245,3 +241,144 @@ MSG_CLONE_END
 static inline void merge_flush_character_3E6C50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end character_3E6C50 */
+
+/* merge_units: begin character_3E6D90 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "v4_asm_copy.h"
+static inline void CpSD_cter_3E6D90(const void* s, void* d) { V4Copy(d, s); }
+extern "C" char D_004E0140[];
+#if 0 /* merge_units */
+extern "C" char D_004E0840[];
+#endif /* merge_units */
+#define D_004E0840 ((char*)&D_004E0840) /* merge_units */
+
+MSG_CLONE_BEGIN(cCharActionMsg_Vector_Clone, 0x40, "character.hh", 0x239)
+    p->vt = D_004DFD80;
+    F(int, 0x4) = S(int, 0x4);
+    F(int, 0x8) = S(int, 0x8);
+    F(int, 0xC) = S(int, 0xC);
+    F(int, 0x10) = S(int, 0x10);
+    F(int, 0x14) = S(int, 0x14);
+    F(int, 0x18) = S(int, 0x18);
+    F(int, 0x1C) = S(int, 0x1C);
+    F(char, 0x20) = S(char, 0x20);
+    p->vt = D_004E0840;
+    F(int, 0x24) = S(int, 0x24);
+    F(char, 0x28) = S(char, 0x28);
+    p->vt = D_004E0140;
+    {
+        char* d = (char*)p + 0x30;
+        char* s = (char*)self + 0x30;
+        CpSD_cter_3E6D90(s, d);
+    }
+MSG_CLONE_END
+#undef D_004E0840 /* merge_units */
+static inline void merge_flush_character_3E6D90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end character_3E6D90 */
+
+/* merge_units: begin character_3E6EC0 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+
+#if 0 /* merge_units */
+extern "C" char D_004E0160[];
+#endif /* merge_units */
+#define D_004E0160 ((char*)&D_004E0160) /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" char D_004E0840[];
+#endif /* merge_units */
+#define D_004E0840 ((char*)&D_004E0840) /* merge_units */
+
+MSG_CLONE_BEGIN(cCharActionMsg_ObjectId_Int_Scalar_Bool_Clone, 0x3C, "character.hh", 0x2D8)
+    p->vt = D_004DFD80;
+    F(int, 0x4) = S(int, 0x4);
+    F(int, 0x8) = S(int, 0x8);
+    F(int, 0xC) = S(int, 0xC);
+    F(int, 0x10) = S(int, 0x10);
+    F(int, 0x14) = S(int, 0x14);
+    F(int, 0x18) = S(int, 0x18);
+    F(int, 0x1C) = S(int, 0x1C);
+    F(char, 0x20) = S(char, 0x20);
+    p->vt = D_004E0840;
+    F(int, 0x24) = S(int, 0x24);
+    F(char, 0x28) = S(char, 0x28);
+    p->vt = D_004E0160;
+    F(int, 0x2C) = S(int, 0x2C);
+    F(int, 0x30) = S(int, 0x30);
+    F(float, 0x34) = S(float, 0x34);
+    F(unsigned char, 0x38) = S(unsigned char, 0x38);
+MSG_CLONE_END
+#undef D_004E0160 /* merge_units */
+#undef D_004E0840 /* merge_units */
+static inline void merge_flush_character_3E6EC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end character_3E6EC0 */
+
+/* merge_units: begin character_3E7000 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+
+extern "C" char D_004E0180[];
+#if 0 /* merge_units */
+extern "C" char D_004E0840[];
+#endif /* merge_units */
+#define D_004E0840 ((char*)&D_004E0840) /* merge_units */
+
+MSG_CLONE_BEGIN(cCharActionMsg_ObjectId_Int_Clone, 0x34, "character.hh", 0x296)
+    p->vt = D_004DFD80;
+    F(int, 0x4) = S(int, 0x4);
+    F(int, 0x8) = S(int, 0x8);
+    F(int, 0xC) = S(int, 0xC);
+    F(int, 0x10) = S(int, 0x10);
+    F(int, 0x14) = S(int, 0x14);
+    F(int, 0x18) = S(int, 0x18);
+    F(int, 0x1C) = S(int, 0x1C);
+    F(char, 0x20) = S(char, 0x20);
+    p->vt = D_004E0840;
+    F(int, 0x24) = S(int, 0x24);
+    F(char, 0x28) = S(char, 0x28);
+    p->vt = D_004E0180;
+    F(int, 0x2C) = S(int, 0x2C);
+    F(int, 0x30) = S(int, 0x30);
+MSG_CLONE_END
+#undef D_004E0840 /* merge_units */
+static inline void merge_flush_character_3E7000(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end character_3E7000 */
+
+/* merge_units: begin character_3E7130 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+extern "C" char D_004E01A0[];
+#if 0 /* merge_units */
+extern "C" char D_004E0840[];
+#endif /* merge_units */
+#define D_004E0840 ((char*)&D_004E0840) /* merge_units */
+
+MSG_CLONE_BEGIN(cCharActionMsg_ObjectId_Clone, 0x30, "character.hh", 0x267)
+    p->vt = D_004DFD80;
+    F(int, 0x4) = S(int, 0x4);
+    F(int, 0x8) = S(int, 0x8);
+    F(int, 0xC) = S(int, 0xC);
+    F(int, 0x10) = S(int, 0x10);
+    F(int, 0x14) = S(int, 0x14);
+    F(int, 0x18) = S(int, 0x18);
+    F(int, 0x1C) = S(int, 0x1C);
+    F(char, 0x20) = S(char, 0x20);
+    p->vt = D_004E0840;
+    F(int, 0x24) = S(int, 0x24);
+    F(char, 0x28) = S(char, 0x28);
+    p->vt = D_004E01A0;
+    F(int, 0x2C) = S(int, 0x2C);
+MSG_CLONE_END
+#undef D_004E0840 /* merge_units */
+static inline void merge_flush_character_3E7130(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end character_3E7130 */

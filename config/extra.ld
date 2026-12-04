@@ -132,3 +132,6 @@ Translate__7cVectorFRC7cVector = 0x001BC490;
 __ct__7cMatrixFRC7cMatrix = 0x00133300;
 __ml__FfRC7cVector = 0x0017DC00;
 __vt__Q27nMSGLIB32cCharActionMsg_DestinationParams = 0x004E0100;
+/* Native C++ name referenced by XLib::DrawLensFlares (func_003781B0.c): the out-of-line tIRGBA(int,int,int,int)
+   constructor, the retail routine named tIRGBA_ctor in symbol_addrs.txt. */
+__ct__6tIRGBAFiiii = 0x00379760;

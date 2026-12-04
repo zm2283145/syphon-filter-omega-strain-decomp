@@ -2709,7 +2709,7 @@ segments:
       - [0x277920, c, Libs/SFOLib/Source/vu1model_4]
       - [0x277C70, c, Libs/SFOLib/Source/vu1man]
       - [0x2780D0, c, Libs/SFOLib/Source/xlib]
-      - [0x2781B0, asm]
+      - [0x2781B0, c, Libs/SFOLib/Source/xlib/func_003781B0]
       - [0x2796C0, c, Libs/SFOLib/Source/xlib_2]
       - [0x279B70, c, Libs/SFOLib/Source/xlib_3]
       - [0x279E20, c, Libs/SFOLib/Source/xlib_4]

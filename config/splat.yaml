@@ -3163,7 +3163,7 @@ segments:
       - [0x30F9F0, c, Libs/SFOLib/Source/MovieSubtitles]
       - [0x30FF20, c, Libs/SFOLib/Source/MovieSubtitles_2]
       - [0x310C10, c, Libs/SFOLib/Source/MovieSubtitles_3]
-      - [0x310E50, asm]
+      - [0x310E50, c, Libs/SFOLib/Source/MovieSubtitles_8]
       - [0x311500, c, Libs/SFOLib/Source/MovieSubtitles_4]
       - [0x311860, c, Libs/SFOLib/Source/MovieSubtitles_5]
       - [0x312050, c, Libs/SFOLib/Source/MovieSubtitles_6]

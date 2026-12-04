@@ -122,3 +122,13 @@ __ct__2VVFRC2VV = 0x00132020; /* cVector_ctor_cVectorR */
 "begin__Q23std26list<P17cInterfaceElement>Fv" = 0x003ED870;
 "end__Q23std26list<P17cInterfaceElement>Fv" = 0x003ED850;
 "__ct__36cLListIterator<P17cInterfaceElement>FRCQ33std26list<P17cInterfaceElement>19generic_iterator<0>" = 0x003ED860;
+/* Native C++ names referenced by nMSGLIB::cCharActionMsg_DestinationParams::Pack (func_003E57B0.c); each is the retail
+   routine or table already named in symbol_addrs.txt (cMatrix_InvertRotTrans, cCharActionMsg_Pack, cVector_Rotate_cMatrixR,
+   cVector_Translate, cMatrix_ctor_cMatrixR, opMul) or the class vtable at D_004E0100. */
+InvertRotTrans__7cMatrixFv = 0x00133200;
+Pack__Q27nMSGLIB14cCharActionMsgFiPUiiiiPUc = 0x003FF330;
+Rotate__7cVectorFRC7cMatrix = 0x0013ED60;
+Translate__7cVectorFRC7cVector = 0x001BC490;
+__ct__7cMatrixFRC7cMatrix = 0x00133300;
+__ml__FfRC7cVector = 0x0017DC00;
+__vt__Q27nMSGLIB32cCharActionMsg_DestinationParams = 0x004E0100;

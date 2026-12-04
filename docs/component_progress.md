@@ -22,8 +22,7 @@ Verification compares each entire object with its counterpart on the hash-checke
 disc, including script metadata, padding, VIF commands and constants. A missing
 source, compiler error or single differing byte aborts before any report is written.
 Function counts remain zero because the units measure whole objects and packages.
-VU byte matching measures instruction-level assembly. Higher-level reconstruction
-is documented separately.
+VU byte matching measures instruction-level assembly. [Higher-level VU routines and their retail-instruction checks](vu_high_level.md) cover the independently recovered rendering behavior.
 
 Separate component reports keep script bytecode distinct from native C/C++
 progress. They also prevent embedded VU programs from being added a second

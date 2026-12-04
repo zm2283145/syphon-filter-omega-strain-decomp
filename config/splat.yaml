@@ -2716,7 +2716,7 @@ segments:
       - [0x27A370, c, Libs/SFOLib/Source/xlib_5]
       - [0x27B2C0, c, Libs/SFOLib/Source/xlib_7]
       - [0x27B330, c, Libs/SFOLib/Source/xlib_10]
-      - [0x27B5C0, asm]
+      - [0x27B5C0, c, Libs/SFOLib/Source/xlib_12]
       - [0x27B770, c, Libs/SFOLib/Source/xlib_8]
       - [0x27B810, c, Libs/SFOLib/Source/xlib_9]
       - [0x27C870, c, Libs/SFOLib/Source/xlib_11]

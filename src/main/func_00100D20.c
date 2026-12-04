@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00100D20(int a0) {
+void __end__catch(int a0) {
     int a1, v0, v1;
     int cond;
 

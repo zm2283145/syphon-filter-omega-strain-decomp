@@ -63,7 +63,7 @@ int _mbAddressIncrement(void *ctx)
 extern int _slice0(void *, int);
 extern void _waitIpuIdle(void *);
 extern int _waitBdecOut(void *);
-extern void func_001054A8(void *, int);
+extern void _doMC(void *, int);
 extern void _Error(void *, const char *);
 
 int _pictureData0(void *ctx)
@@ -88,7 +88,7 @@ int _pictureData0(void *ctx)
     while ((*(volatile unsigned int *)0x1000D400 >> 8) & 1)
         ;
     if (r == 0)
-        func_001054A8(ctx, F(ctx, 0x828, int) == 0);
+        _doMC(ctx, F(ctx, 0x828, int) == 0);
     if (r == 1 || r == 2)
         _Error(ctx, "= Skip to the next picture =");
     return r == 0;

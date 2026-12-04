@@ -1,10 +1,10 @@
-extern int func_00106B08(int *,int,int *,int *,int *),_waitBdecOut(int *),_peepBit(int *,int),_mbAddressIncrement(int *);
+extern int _sliceA0(int *,int,int *,int *,int *),_waitBdecOut(int *),_peepBit(int *,int),_mbAddressIncrement(int *);
 extern int _decMB0(int *,int *,int *,int *,int *,int *,int *),_skipMB0(int *,int *,int *,int *,int *);
-extern int func_00104730(int *,int,int,int,int,int *,int *,int *);
-extern void func_001054A8(int *,int),_Error(int *,void *);
+extern int _motionComp0(int *,int,int,int,int,int *,int *,int *);
+extern void _doMC(int *,int),_Error(int *,void *);
 int _slice0(int *m,int limit){
  int state[8],vec0[4],vec1[4],n=0,skip=0,a,b,c;
- int result=func_00106B08(m,limit,&n,&skip,state);
+ int result=_sliceA0(m,limit,&n,&skip,state);
  if(result)return result;
  m[0x134/4]=0;
  for(;;){
@@ -22,8 +22,8 @@ int _slice0(int *m,int limit){
   }else{
    if(!_skipMB0(m,state,&b,vec0,&a)){m[0x134/4]=0;return 2;}
   }
-  if(!func_00104730(m,n,skip,a,b,state,vec0,vec1)){m[0x134/4]=0;return 2;}
-  if(n)func_001054A8(m,m[0x828/4]^1);
+  if(!_motionComp0(m,n,skip,a,b,state,vec0,vec1)){m[0x134/4]=0;return 2;}
+  if(n)_doMC(m,m[0x828/4]^1);
   n++;m[0x828/4]^=1;skip--;
  }
 

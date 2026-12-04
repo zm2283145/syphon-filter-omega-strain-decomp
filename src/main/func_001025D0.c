@@ -21,7 +21,7 @@ typedef struct Info {
     signed char *p;
 } Info;
 
-int func_001025D0(Ctx *ctx, Info *info)
+int __PopStackFrame(Ctx *ctx, Info *info)
 {
     unsigned long off;
     int flag;

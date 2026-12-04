@@ -21,7 +21,7 @@ typedef struct ActionInfo {
 extern unsigned char *__DecodeUnsignedNumber(unsigned char *p, unsigned int *out);
 extern unsigned char *__DecodeSignedNumber(unsigned char *p, int *out);
 extern void std_terminate(void);
-extern void *func_001025D0(ThrowCtx *ctx, ActionInfo *info);
+extern void *__PopStackFrame(ThrowCtx *ctx, ActionInfo *info);
 extern void FindExceptionRecord(void *x, ActionInfo *info);
 extern void __SetupFrameInfo(ThrowCtx *ctx, ActionInfo *info);
 
@@ -37,7 +37,7 @@ int NextAction(ActionInfo *info)
     for (;;) {
         p = info->p;
         if (IsNull(p) || (p[0] & 0x80)) {
-            FindExceptionRecord(func_001025D0(ctx, info), info);
+            FindExceptionRecord(__PopStackFrame(ctx, info), info);
             if (info->x4 == 0)
                 std_terminate();
             __SetupFrameInfo(ctx, info);

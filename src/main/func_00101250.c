@@ -65,7 +65,7 @@ static inline int IsInSpecification(char *extype, ex_specification *spec)
 extern "C" void __throw(char *throwtype, void *location, void *dtor); /* __throw */
 extern char D_00497FD0[];
 
-extern "C" void func_00101250(CatchInfo *catchinfo)
+extern "C" void __unexpected(CatchInfo *catchinfo)
 {
     char *unexp = (char *)catchinfo->stacktop;
     ex_specification spec;

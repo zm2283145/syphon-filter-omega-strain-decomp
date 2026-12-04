@@ -2,7 +2,7 @@
 extern void _nextStartCode(void *,int);
 extern int _peepBit(void *,int),_flushBuf(void *,int),_sliceB(void *),_mbAddressIncrement(void *);
 extern void _Error1(void *,char *,int),_Error(void *,char *);
-int func_00106B08(void *ctx,int arg,int *pos,int *count,int *state){
+int _sliceA0(void *ctx,int arg,int *pos,int *count,int *state){
  int code,ext,n;
  F(ctx,0x134,int)=0;
  _nextStartCode(ctx,arg);

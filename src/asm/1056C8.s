@@ -948,7 +948,7 @@ endlabel _ri0_111
 
 /* Handwritten function */
 
-glabel func_001063B8
+glabel _copyAddRefImage
     addiu      $t4, $zero, 0x18
     lui        $t2, %hi(D_00106460)
     addiu      $t2, $t2, %lo(D_00106460)
@@ -973,7 +973,7 @@ glabel func_001063B8
     sq        $t2, -0x10($a0)
     jr         $ra
     nop
-endlabel func_001063B8
+endlabel _copyAddRefImage
     nop
 
 

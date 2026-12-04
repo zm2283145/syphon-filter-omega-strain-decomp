@@ -33,15 +33,15 @@ extern char D_004983C0[];
 extern char D_004983E0[];
 
 #if 0 /* merge_units */
-extern void func_00105088(Ctx *ctx, unsigned char *src, int sfield, int dfield, int yoff, int h,
+extern void _getRef0(Ctx *ctx, unsigned char *src, int sfield, int dfield, int yoff, int h,
                           int bx, int by, int dx, int dy, int field, int avg);
 #endif /* merge_units */
-void func_00105088(); /* merge_units */
+void _getRef0(); /* merge_units */
 
 extern void _dualPrimeVector(Ctx *ctx, int DMV[][2], int *dmvector, int mvx, int mvy);
 extern int _Error1(void *, const char *, int);
 
-void func_00104980(Ctx *ctx, int bx, int by, int macroblock_type, int motion_type,
+void _getAllRefs(Ctx *ctx, int bx, int by, int macroblock_type, int motion_type,
                    int PMV[2][2][2], int motion_vertical_field_select[2][2], int *dmvector)
 {
     int currentfield;
@@ -56,22 +56,22 @@ void func_00104980(Ctx *ctx, int bx, int by, int macroblock_type, int motion_typ
     if ((macroblock_type & 8) || ctx->picture_coding_type == 2) {
         if (ctx->picture_structure == 3) {
             if (motion_type == 2 || !(macroblock_type & 8)) {
-                func_00105088(ctx, ctx->forward_reference_frame, 0, 0, 0, 16, bx, by,
+                _getRef0(ctx, ctx->forward_reference_frame, 0, 0, 0, 16, bx, by,
                               PMV[0][0][0], PMV[0][0][1], 0, 0);
             } else if (motion_type == 1) {
-                func_00105088(ctx, ctx->forward_reference_frame, motion_vertical_field_select[0][0], 0, 0, 8, bx, by,
+                _getRef0(ctx, ctx->forward_reference_frame, motion_vertical_field_select[0][0], 0, 0, 8, bx, by,
                               PMV[0][0][0], PMV[0][0][1] >> 1, 1, 0);
-                func_00105088(ctx, ctx->forward_reference_frame, motion_vertical_field_select[1][0], 1, 0, 8, bx, by,
+                _getRef0(ctx, ctx->forward_reference_frame, motion_vertical_field_select[1][0], 1, 0, 8, bx, by,
                               PMV[1][0][0], PMV[1][0][1] >> 1, 1, 0);
             } else if (motion_type == 3) {
                 _dualPrimeVector(ctx, DMV, dmvector, PMV[0][0][0], PMV[0][0][1] >> 1);
-                func_00105088(ctx, ctx->forward_reference_frame, 0, 0, 0, 8, bx, by,
+                _getRef0(ctx, ctx->forward_reference_frame, 0, 0, 0, 8, bx, by,
                               PMV[0][0][0], PMV[0][0][1] >> 1, 1, 0);
-                func_00105088(ctx, ctx->forward_reference_frame, 1, 0, 0, 8, bx, by,
+                _getRef0(ctx, ctx->forward_reference_frame, 1, 0, 0, 8, bx, by,
                               DMV[0][0], DMV[0][1], 1, 1);
-                func_00105088(ctx, ctx->forward_reference_frame, 1, 1, 0, 8, bx, by,
+                _getRef0(ctx, ctx->forward_reference_frame, 1, 1, 0, 8, bx, by,
                               PMV[0][0][0], PMV[0][0][1] >> 1, 1, 0);
-                func_00105088(ctx, ctx->forward_reference_frame, 0, 1, 0, 8, bx, by,
+                _getRef0(ctx, ctx->forward_reference_frame, 0, 1, 0, 8, bx, by,
                               DMV[1][0], DMV[1][1], 1, 1);
             } else {
                 _Error1(ctx, D_004983A0, motion_type);
@@ -90,24 +90,24 @@ void func_00104980(Ctx *ctx, int bx, int by, int macroblock_type, int motion_typ
                 sel = 0;
 
             if (motion_type == 1 || !(macroblock_type & 8)) {
-                func_00105088(ctx, predframe[sel][motion_vertical_field_select[0][0]], 0, 0, 0, 16, bx, by,
+                _getRef0(ctx, predframe[sel][motion_vertical_field_select[0][0]], 0, 0, 0, 16, bx, by,
                               PMV[0][0][0], PMV[0][0][1], 0, 0);
             } else if (motion_type == 2) {
-                func_00105088(ctx, predframe[sel][motion_vertical_field_select[0][0]], 0, 0, 0, 8, bx, by,
+                _getRef0(ctx, predframe[sel][motion_vertical_field_select[0][0]], 0, 0, 0, 8, bx, by,
                               PMV[0][0][0], PMV[0][0][1], 0, 0);
                 sel = 0;
                 if (ctx->picture_coding_type == 2 && ctx->Second_Field && currentfield != motion_vertical_field_select[1][0])
                     sel = 1;
-                func_00105088(ctx, predframe[sel][motion_vertical_field_select[1][0]], 0, 0, 8, 8, bx, by,
+                _getRef0(ctx, predframe[sel][motion_vertical_field_select[1][0]], 0, 0, 8, 8, bx, by,
                               PMV[1][0][0], PMV[1][0][1], 0, 0);
             } else if (motion_type == 3) {
                 sel = 1;
                 if (!ctx->Second_Field)
                     sel = 0;
                 _dualPrimeVector(ctx, DMV, dmvector, PMV[0][0][0], PMV[0][0][1]);
-                func_00105088(ctx, predframe[0][currentfield], 0, 0, 0, 16, bx, by,
+                _getRef0(ctx, predframe[0][currentfield], 0, 0, 0, 16, bx, by,
                               PMV[0][0][0], PMV[0][0][1], 0, 0);
-                func_00105088(ctx, predframe[sel][!currentfield], 0, 0, 0, 16, bx, by,
+                _getRef0(ctx, predframe[sel][!currentfield], 0, 0, 0, 16, bx, by,
                               DMV[0][0], DMV[0][1], 0, 1);
             } else {
                 _Error1(ctx, D_004983C0, motion_type);
@@ -120,22 +120,22 @@ void func_00104980(Ctx *ctx, int bx, int by, int macroblock_type, int motion_typ
         if (ctx->picture_structure == 3) {
             int one = 1;
             if (motion_type == 2) {
-                func_00105088(ctx, ctx->backward_reference_frame, 0, 0, 0, 16, bx, by,
+                _getRef0(ctx, ctx->backward_reference_frame, 0, 0, 0, 16, bx, by,
                               PMV[0][1][0], PMV[0][1][1], 0, avg);
             } else {
-                func_00105088(ctx, ctx->backward_reference_frame, motion_vertical_field_select[0][1], 0, 0, 8, bx, by,
+                _getRef0(ctx, ctx->backward_reference_frame, motion_vertical_field_select[0][1], 0, 0, 8, bx, by,
                               PMV[0][1][0], PMV[0][1][1] >> 1, one, avg);
-                func_00105088(ctx, ctx->backward_reference_frame, motion_vertical_field_select[1][1], 1, 0, 8, bx, by,
+                _getRef0(ctx, ctx->backward_reference_frame, motion_vertical_field_select[1][1], 1, 0, 8, bx, by,
                               PMV[1][1][0], PMV[1][1][1] >> 1, one, avg);
             }
         } else {
             if (motion_type == 1) {
-                func_00105088(ctx, motion_vertical_field_select[0][1] ? ctx->field[1][1] : ctx->field[0][1],
+                _getRef0(ctx, motion_vertical_field_select[0][1] ? ctx->field[1][1] : ctx->field[0][1],
                               0, 0, 0, 16, bx, by, PMV[0][1][0], PMV[0][1][1], 0, avg);
             } else if (motion_type == 2) {
-                func_00105088(ctx, motion_vertical_field_select[0][1] ? ctx->field[1][1] : ctx->field[0][1],
+                _getRef0(ctx, motion_vertical_field_select[0][1] ? ctx->field[1][1] : ctx->field[0][1],
                               0, 0, 0, 8, bx, by, PMV[0][1][0], PMV[0][1][1], 0, avg);
-                func_00105088(ctx, motion_vertical_field_select[1][1] ? ctx->field[1][1] : ctx->field[0][1],
+                _getRef0(ctx, motion_vertical_field_select[1][1] ? ctx->field[1][1] : ctx->field[0][1],
                               0, 0, 8, 8, bx, by, PMV[1][1][0], PMV[1][1][1], 0, avg);
             } else {
                 _Error1(ctx, D_004983E0, motion_type);
@@ -186,7 +186,7 @@ typedef struct {
 extern void (*D_00485F08[8])();
 extern void (*D_00485F28[8])();
 
-void func_00105088(Mpeg5088 *mp, int *img, int lineOff, int predIdx, int yoff, int h, int x, int y,
+void _getRef0(Mpeg5088 *mp, int *img, int lineOff, int predIdx, int yoff, int h, int x, int y,
                    int mvx, int mvy, int fld, int avg)
 {
     int dst = mp->refBlockp;
@@ -296,7 +296,7 @@ void func_00105088(Mpeg5088 *mp, int *img, int lineOff, int predIdx, int yoff, i
 /* merge_units: begin func_001054A8 */
 /* libmpeg _doMC (SDK 2.2 mpc.c) on the context-pointer libmpeg: runs the per-reference luma/chroma
    copy routines, then copies the intra block / prediction / prediction+residual to the destination
-   (func_00106418 = _copyRefImage, func_001063B8 = _copyAddRefImage, _Error = _Error). */
+   (func_00106418 = _copyRefImage, _copyAddRefImage = _copyAddRefImage, _Error = _Error). */
 
 
 typedef struct {
@@ -325,9 +325,9 @@ typedef struct {
 
 extern void _Error(Mpeg54A8 *mp, char *str);
 extern void func_00106418(int dst, int src);
-extern void func_001063B8(int dst, int src, int res);
+extern void _copyAddRefImage(int dst, int src, int res);
 
-void func_001054A8(Mpeg54A8 *mp, int idx)
+void _doMC(Mpeg54A8 *mp, int idx)
 {
     int i;
 
@@ -345,7 +345,7 @@ void func_001054A8(Mpeg54A8 *mp, int idx)
     } else if (mp->rec[idx].skip != 0) {
         func_00106418(mp->rec[idx].dst, mp->refBlockp);
     } else {
-        func_001063B8(mp->rec[idx].dst, mp->refBlockp, mp->rec[idx].ipuBuf);
+        _copyAddRefImage(mp->rec[idx].dst, mp->refBlockp, mp->rec[idx].ipuBuf);
     }
 }
 /* merge_units: end func_001054A8 */

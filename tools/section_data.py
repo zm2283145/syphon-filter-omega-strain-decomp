@@ -170,7 +170,7 @@ def write_changed(path, blob):
         path.write_bytes(blob)
 
 
-def prepare(ld, raw, base, link, pieces, text=None, *, objcopy=None, target=None):
+def prepare(ld, raw, base, link, pieces, text=None, *, objcopy=None, target=None, aliases=None):
     import data_obj
     import tail_obj
     blob = Path(raw).read_bytes()
@@ -182,6 +182,15 @@ def prepare(ld, raw, base, link, pieces, text=None, *, objcopy=None, target=None
                             for _, name, _, _, typ, shndx in symbols)}
     names = {i: f".merge_data.{i}" for _, members, _, _ in selected for i in members}
     lines = ["SECTIONS {", " .text 0 : { *(.text*) }"]
+    if aliases:
+        from io import BytesIO
+        from elftools.elf.elffile import ELFFile
+        import check_match
+        elf = ELFFile(BytesIO(blob))
+        forced = check_match.discarded_function_aliases(
+            elf.get_section_by_name(".symtab").iter_symbols(),
+            [section.name for section in elf.iter_sections()], aliases)
+        lines.extend(f' "{name}" = {address:#x};' for name, address in sorted(forced.items()))
     for piece, members, _, pad in selected:
         patterns = " ".join(names[i] for i in members)
         alignment = max(16, *(secs[i][6] for i in members))
@@ -266,9 +275,13 @@ def main():
         as_, objcopy, align, out, code, layout, *flags = args
         assemble_target(as_, objcopy, align, out, code, json.loads(Path(layout).read_text()), flags)
     elif mode == "object":
+        import check_match
         ld, objcopy, raw, base, link, layout, text, target = args
+        aliases = check_match.absolute_symbols(
+            (check_match.ROOT / "config" / "extra.ld").read_text())
         prepare(ld, raw, base, link, json.loads(Path(layout).read_text()),
-                None if text == "-" else int(text, 0), objcopy=objcopy, target=target)
+                None if text == "-" else int(text, 0), objcopy=objcopy, target=target,
+                aliases=aliases)
     elif mode == "fallback":
         import data_obj
         import tail_obj

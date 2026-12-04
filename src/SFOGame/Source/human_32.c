@@ -1,140 +1,252 @@
 /*
- * main/human: range (3 files, 0018C940-0018CAF0)
+ * SFOGame/Source/human: 7 files, 001AF2C0-001AF460
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* headers shared by the blocks below */
+/* merge_units: begin func_001AF2C0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
 #include "types.h"
-#pragma push
-#pragma cplusplus on
-#include "message_two_member_dtor.h"
-#pragma pop
-#include "canonical_key_copy.h"
-#pragma push
-#pragma cplusplus on
-#include "alloc_guard.h"
-#pragma pop
 
-/* merge_units: begin func_0018C940 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-
-/* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_0018C940, D_004DAE10)
-#pragma pop /* merge_units */
-/* merge_units: end func_0018C940 */
-
-/* merge_units: begin func_0018C9D0 */
-#pragma push /* merge_units */
-typedef struct { char c[0x30]; } __attribute__((aligned(16))) Name_18C9D0;
-typedef struct { int n; } It_18C9D0;
-typedef struct { char pad[0x24]; int tree; } Map_18C9D0;
-typedef struct { char pad[0x2EC0]; Map_18C9D0* map; char pad2[0x34E4 - 0x2EC4]; int slot[1]; } O_18C9D0;
-extern void cAssocArray_cString16N_3_int_Find(It_18C9D0* out, int* tree, Name_18C9D0* key);
-extern void cAssocArray_cString16N_3_int_End(It_18C9D0* out, int* tree);
-extern int cAssocArray_cString16N_3_int_ConstIterator_opNe(It_18C9D0* a, It_18C9D0* b);
-extern int* cAssocArray_cString16N_3_int_ConstIterator_opMul(It_18C9D0* a);
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_rotateloops off
-#pragma opt_strength_reduction off
-void cHuman_RequestDeathAnimation(O_18C9D0* o, char* name, unsigned char idx)
-{
-    It_18C9D0 it;
-    It_18C9D0 end;
-    Name_18C9D0 buf;
-    Map_18C9D0* m = o->map;
-    int v;
-    CANONICAL_KEY_INIT(buf.c, name)
-    cAssocArray_cString16N_3_int_Find(&it, &m->tree, (Name_18C9D0*)(int)&buf);
-    cAssocArray_cString16N_3_int_End(&end, &m->tree);
-    if (cAssocArray_cString16N_3_int_ConstIterator_opNe(&it, &end)) { asm { .set reorder } v = *cAssocArray_cString16N_3_int_ConstIterator_opMul(&it); } else v = 0;
-    o->slot[idx] = v;
+int cArray_cSkeletonCenterOfMassContributionPtr_ConstIterator_opNe(Iter* a, Iter* b) {
+    return !(a->p == b->p);
 }
-#pragma pop
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0018C9D0(void) {}
+
+Iter* cArray_cSkeletonCenterOfMassContributionPtr_ConstIterator_opInc(Iter* it) {
+    it->p++;
+    return it;
+}
+static inline void merge_flush_func_001AF2C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0018C9D0 */
+/* merge_units: end func_001AF2C0 */
 
-/* merge_units: begin func_0018CAF0 */
+/* merge_units: begin func_001AF300 */
 #pragma push /* merge_units */
-#pragma opt_strength_reduction off
+void cBone_SkeletonCenterOfMassContribution_Reset(int a0, float f12) {
+    int cond;
 
-#pragma cplusplus on
+    cond = a0 == 0;
+    if (cond) goto L001AF310;
+    *(float*)(char*)a0 = f12;
+L001AF310:;
+    goto ret;
+ret:;
+}
+static inline void merge_flush_func_001AF300(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001AF300 */
 
-extern "C" void cSkaParams_SetSliderValue_int_float(void* self, int i, float v);
+/* merge_units: begin func_001AF320 */
+#pragma push /* merge_units */
+float cSkeletonCenterOfMassContribution_Weight(char* self) {
+    return *(float*)(self + 4);
+}
 
-struct ChanInit {
-    signed char ch;
-    float v;
-    ChanInit() {}
-    void Set(signed char c, float f) { ch = c; v = f; }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~ChanInit() {}
-};
+/* Address of 464-byte skeleton node i. */
+char* cArray_cBone_opIndex_int_2(PtrVec* v, int i) {
+    char* data = (char*)v->data;
 
-struct Chan {
-    unsigned char ch;
-    float v;
-    Chan() : ch(0x17), v(0.0f) {}
-};
+    return data + i * 464;
+}
 
-struct ChanList {
-    unsigned int n;
-    Chan e[23];
-    ChanList() : n(0) {}
-    ChanList& Add(const ChanInit& x) {
-        if (n < 23) {
-            Chan& d = e[n];
-            d.ch = x.ch;
-            d.v = x.v;
-            n++;
+int cSkeletonCenterOfMassContribution_BoneIndex(char* self) {
+    return *(int*)(self + 0);
+}
+
+int cArray_cSkeletonCenterOfMassContributionPtr_ConstIterator_opMul(char* self) {
+    return *(int*)(self + 0);
+}
+
+void cArray_cSkeletonCenterOfMassContributionPtr_End(Iter* out, PtrVec* v) {
+    out->p = v->data + v->count;
+}
+
+void cArray_cSkeletonCenterOfMassContributionPtr_Begin(Iter* out, PtrVec* v) {
+    out->p = v->data;
+}
+
+int cArray_cBone_Iterator_opNe(Iter* a, Iter* b) {
+    return !(a->p == b->p);
+}
+
+/* Iterator ++ over 464-byte nodes. */
+Iter16* cArray_cBone_Iterator_opInc(Iter16* it) {
+    it->p = it->p + 464;
+    return it;
+}
+static inline void merge_flush_func_001AF320(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001AF320 */
+
+/* merge_units: begin func_001AF3E0 */
+#pragma push /* merge_units */
+void cBone_SkeletonCenterOfMassContribution_Clear(int a0) {
+    int cond;
+
+    cond = a0 == 0;
+    if (cond) goto L001AF3F0;
+    *(int*)(char*)a0 = 0;
+L001AF3F0:;
+    goto ret;
+ret:;
+}
+static inline void merge_flush_func_001AF3E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001AF3E0 */
+
+/* merge_units: begin func_001AF400 */
+#pragma push /* merge_units */
+void* cBone_GetSkeletonCenterOfMassContribution(char* self) {
+    return self + 368;
+}
+
+int cArray_cBone_Iterator_opArrow(char* self) {
+    return *(int*)(self + 0);
+}
+
+/* end() over 464-byte nodes. */
+void cArray_cBone_End(Iter16* out, PtrVec* v) {
+    int count = v->count;
+    char* data = (char*)v->data;
+
+    out->p = data + count * 464;
+}
+
+void cArray_cBone_Begin(Iter* out, PtrVec* v) {
+    out->p = v->data;
+}
+static inline void merge_flush_func_001AF400(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001AF400 */
+
+/* merge_units: begin func_001AF460 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+int cVector_ctor_cVectorR(char *, int);                          
+#if 0 /* merge_units */
+int cArray_cBone_opIndex_int_2(char * , int);
+#endif /* merge_units */
+#define cArray_cBone_opIndex_int_2(a0, a1) ((int)cArray_cBone_opIndex_int_2((PtrVec *)(a0), (a1))) /* merge_units */
+                     
+#if 0 /* merge_units */
+int cArray_cBone_Iterator_opNe(char *, char *);
+#endif /* merge_units */
+#define cArray_cBone_Iterator_opNe(a0, a1) (cArray_cBone_Iterator_opNe((Iter *)(a0), (Iter *)(a1))) /* merge_units */
+                        
+#if 0 /* merge_units */
+int cArray_cBone_Iterator_opInc(char *);
+#endif /* merge_units */
+#define cArray_cBone_Iterator_opInc(a0) ((int)cArray_cBone_Iterator_opInc((Iter16 *)(a0))) /* merge_units */
+                               
+#if 0 /* merge_units */
+int cArray_cBone_Iterator_opArrow(char *);
+#endif /* merge_units */
+#define cArray_cBone_Iterator_opArrow(a0) (cArray_cBone_Iterator_opArrow((a0))) /* merge_units */
+                             
+#if 0 /* merge_units */
+int cArray_cBone_End(char *, char * );
+#endif /* merge_units */
+#define cArray_cBone_End(a0, a1) (cArray_cBone_End((Iter16 *)(a0), (PtrVec *)(a1))) /* merge_units */
+                       
+#if 0 /* merge_units */
+int cArray_cBone_Begin(char *, char * );
+#endif /* merge_units */
+#define cArray_cBone_Begin(a0, a1) (cArray_cBone_Begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+                       
+#if 0 /* merge_units */
+int cArray_cSkeletonBBoxContributionPtr_ConstIterator_opNe(char *, char *);
+#endif /* merge_units */
+int cArray_cSkeletonBBoxContributionPtr_ConstIterator_opNe(); /* merge_units */
+
+                        
+#if 0 /* merge_units */
+int cArray_cSkeletonBBoxContributionPtr_ConstIterator_opInc(char *);
+#endif /* merge_units */
+Iter * cArray_cSkeletonBBoxContributionPtr_ConstIterator_opInc(); /* merge_units */
+
+                               
+int cBone_SkeletonBBoxContribution_Reset(int, int, float);                     
+int cSkeletonBBoxContribution_ContributionPointOffset(int);                             
+float cSkeletonBBoxContribution_ContributionPointRadius(int);                             
+int cSkeletonBBoxContribution_BoneIndex(int);                             
+int *cArray_cSkeletonBBoxContributionPtr_ConstIterator_opMul(char *);                            
+int cArray_cSkeletonBBoxContributionPtr_End(char *, int);                          
+int cArray_cSkeletonBBoxContributionPtr_Begin(char *, int);                          
+int cBone_SkeletonBBoxContribution_Clear(int);                               
+int cBone_GetSkeletonBBoxContribution(int);                             
+extern int D_004EE9D8;
+
+/* Warning: Gap in callee-saved word stack region.
+ * Saved: [0x0, 0x10, 0x14, 0x18, 0x1c, 0x20, 0x24, 0x28, 0x2c, 0x30, 0x34], gap at: 0x8. */
+void cHuman_SetupSkelBBoxInfo(char * arg0) {
+    int sp5C;
+    int temp_s0;
+    int sp58;
+    int sp54;
+    char * temp_s1;
+    int temp_s0_2;
+    int sp40[4];
+    int sp50;
+    float temp_f20;
+
+    temp_s0 = D_004EE9D8;
+    temp_s1 = arg0 + 0x2E50;
+    if (F_(arg0, 0x2E64, unsigned char) != 0) {
+        cArray_cBone_Begin(&sp5C, temp_s1 + 0x18);
+        cArray_cBone_End(&sp58, temp_s1 + 0x18);
+        if (cArray_cBone_Iterator_opNe(&sp5C, &sp58) != 0) {
+            do {
+                cBone_SkeletonBBoxContribution_Clear(cBone_GetSkeletonBBoxContribution(cArray_cBone_Iterator_opArrow(&sp5C)));
+                cArray_cBone_Iterator_opInc(&sp5C);
+            } while (cArray_cBone_Iterator_opNe(&sp5C, &sp58) != 0);
         }
-        return *this;
-    }
-};
-
-struct ActorAnim { char pad[0x10]; char chan[1]; };
-struct Actor_8CAF0 { char pad[0x2EC0]; ActorAnim anim; };
-
-extern "C" void cHuman_ResetAnimationSliderValuesToDefaults(Actor_8CAF0* a)
-{
-    ActorAnim* an = &a->anim;
-    ChanList l;
-    int i;
-    ChanInit c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22;
-    c22.Set(22, 0.5f);
-    c21.Set(21, 1.0f);
-    c20.Set(20, 0.0f);
-    c19.Set(19, 0.0f);
-    c18.Set(18, 0.0f);
-    c17.Set(17, 0.5f);
-    c16.Set(16, 0.5f);
-    c15.Set(15, 0.5f);
-    c14.Set(14, 0.5f);
-    c13.Set(13, 0.0f);
-    c12.Set(12, 0.0f);
-    c11.Set(11, 0.0f);
-    c10.Set(10, 0.0f);
-    c9.Set(9, 0.5f);
-    c8.Set(8, 0.0f);
-    c7.Set(7, 0.0f);
-    c6.Set(6, 0.5f);
-    c5.Set(5, 0.5f);
-    c4.Set(4, 0.0f);
-    c3.Set(3, 0.0f);
-    c2.Set(2, 0.0f);
-    c1.Set(1, 0.5f);
-    c0.Set(0, 0.5f);
-    l.Add(c0).Add(c1).Add(c2).Add(c3).Add(c4).Add(c5).Add(c6).Add(c7).Add(c8).Add(c9).Add(c10).Add(c11).Add(c12).Add(c13).Add(c14).Add(c15).Add(c16).Add(c17).Add(c18).Add(c19).Add(c20).Add(c21).Add(c22);
-    for (i = 0; i < 23; i++)
-    {
-        Chan& c = l.e[i];
-        cSkaParams_SetSliderValue_int_float(an->chan, c.ch, c.v);
+        cArray_cSkeletonBBoxContributionPtr_Begin(&sp54, temp_s0);
+        cArray_cSkeletonBBoxContributionPtr_End(&sp50, temp_s0);
+        if (cArray_cSkeletonBBoxContributionPtr_ConstIterator_opNe(&sp54, &sp50) != 0) {
+            do {
+                temp_s0_2 = cBone_GetSkeletonBBoxContribution(cArray_cBone_opIndex_int_2(temp_s1 + 0x18, cSkeletonBBoxContribution_BoneIndex(*cArray_cSkeletonBBoxContributionPtr_ConstIterator_opMul(&sp54))));
+                temp_f20 = cSkeletonBBoxContribution_ContributionPointRadius(*cArray_cSkeletonBBoxContributionPtr_ConstIterator_opMul(&sp54));
+                cBone_SkeletonBBoxContribution_Reset(temp_s0_2, cVector_ctor_cVectorR(sp40, cSkeletonBBoxContribution_ContributionPointOffset(*cArray_cSkeletonBBoxContributionPtr_ConstIterator_opMul(&sp54))), temp_f20);
+                cArray_cSkeletonBBoxContributionPtr_ConstIterator_opInc(&sp54);
+            } while (cArray_cSkeletonBBoxContributionPtr_ConstIterator_opNe(&sp54, &sp50) != 0);
+        }
     }
 }
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0018CAF0(void) {}
+#undef cArray_cBone_opIndex_int_2 /* merge_units */
+#undef cArray_cBone_Iterator_opNe /* merge_units */
+#undef cArray_cBone_Iterator_opInc /* merge_units */
+#undef cArray_cBone_Iterator_opArrow /* merge_units */
+#undef cArray_cBone_End /* merge_units */
+#undef cArray_cBone_Begin /* merge_units */
+static inline void merge_flush_func_001AF460(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0018CAF0 */
+/* merge_units: end func_001AF460 */
+
+/* merge_units: begin func_001AF5C0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+int cArray_cSkeletonBBoxContributionPtr_ConstIterator_opNe(Iter* a, Iter* b) {
+    return !(a->p == b->p);
+}
+
+Iter* cArray_cSkeletonBBoxContributionPtr_ConstIterator_opInc(Iter* it) {
+    it->p++;
+    return it;
+}
+static inline void merge_flush_func_001AF5C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001AF5C0 */

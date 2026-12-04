@@ -7,6 +7,16 @@ from tools import check_match, integrate_pending
 
 
 class SymbolAliasTests(unittest.TestCase):
+    def test_quoted_names_and_comments_in_literal_assignments(self):
+        self.assertEqual(check_match.absolute_symbols(
+            'plain = 0x00101250;\n'
+            '"ResizeActual__41cArray<Q210cAgentData17eRequirementState>" = 0x00336D80;\n'
+            '// ignored = 0x123;\n'
+            '/*\ncommented = 0x456;\n*/\n'
+            'expression = plain + 4;\n'),
+            {"plain": 0x101250,
+             "ResizeActual__41cArray<Q210cAgentData17eRequirementState>": 0x336D80})
+
     def test_linker_aliases_are_checked_and_cache_tracks_changes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -17,10 +27,12 @@ class SymbolAliasTests(unittest.TestCase):
             (root / "config/symbol_addrs.txt").write_text(
                 "runtime = 0x00101250;\n")
             aliases = root / "config/extra.ld"
-            aliases.write_text("__unexpected = 0x00101250; /* runtime */\n")
+            aliases.write_text('__unexpected = 0x00101250; /* runtime */\n'
+                               '"quoted<runtime>" = 0x00101250;\n')
             with patch.object(check_match, "ROOT", root):
                 names, starts = check_match.symbols()
                 self.assertEqual(names["__unexpected"], 0x101250)
+                self.assertEqual(names["quoted<runtime>"], 0x101250)
                 self.assertIn(0x101250, starts)
                 self.assertEqual(check_match.function_ends()[0x101250], 0x101254)
                 self.assertEqual(check_match.symbols(), (names, starts))
@@ -28,6 +40,7 @@ class SymbolAliasTests(unittest.TestCase):
                 self.assertEqual(check_match.symbols()[0]["__unexpected"], 0x100D20)
                 aliases.unlink()
                 self.assertNotIn("__unexpected", check_match.symbols()[0])
+                self.assertNotIn("quoted<runtime>", check_match.symbols()[0])
 
 
 class CompilerProfileTests(unittest.TestCase):

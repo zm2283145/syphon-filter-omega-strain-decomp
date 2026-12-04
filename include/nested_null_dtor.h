@@ -8,8 +8,7 @@
  */
 extern "C" void operator_delete(void* allocation);
 
-#define DEFINE_NESTED_NULL_DTOR2(name, baseDtor)                              \
-    extern "C" void baseDtor(void* self, short deleteFlag);                   \
+#define DEFINE_NESTED_NULL_DTOR2_DECLARED_BASE(name, baseDtor)                \
     extern "C" void* name(void* self, short deleteFlag)                       \
     {                                                                         \
         if (self) {                                                           \
@@ -21,8 +20,11 @@ extern "C" void operator_delete(void* allocation);
         return self;                                                          \
     }
 
-#define DEFINE_NESTED_NULL_DTOR3(name, baseDtor)                              \
+#define DEFINE_NESTED_NULL_DTOR2(name, baseDtor)                              \
     extern "C" void baseDtor(void* self, short deleteFlag);                   \
+    DEFINE_NESTED_NULL_DTOR2_DECLARED_BASE(name, baseDtor)
+
+#define DEFINE_NESTED_NULL_DTOR3_DECLARED_BASE(name, baseDtor)                \
     extern "C" void* name(void* self, short deleteFlag)                       \
     {                                                                         \
         if (self) {                                                           \
@@ -35,5 +37,9 @@ extern "C" void operator_delete(void* allocation);
         }                                                                     \
         return self;                                                          \
     }
+
+#define DEFINE_NESTED_NULL_DTOR3(name, baseDtor)                              \
+    extern "C" void baseDtor(void* self, short deleteFlag);                   \
+    DEFINE_NESTED_NULL_DTOR3_DECLARED_BASE(name, baseDtor)
 
 #endif /* NESTED_NULL_DTOR_H */

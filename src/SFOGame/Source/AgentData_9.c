@@ -7,18 +7,18 @@
 /* merge_units: begin func_0032EB90 */
 #pragma push /* merge_units */
 #include "types.h"
+#include "loose03_types.h"
+#include "AgentData_types.h"
 
-typedef union ScriptArg { int i; float f; void* p; } ScriptArg;
 typedef struct { char data[0x30]; } Rank;
 extern char g_RankRows[];
 extern int nGlobalization_GetStringIndex(const char* s);           /* string hash */
 extern int cAgentData_GetWpnIndex(int hash);
-extern int cArray_tRankInfo_Size(void* registry);
-extern void* cAgentData_tRankInfo_ctor(Rank* r, int a, int b, int req, int index, int d);
-extern void cArray_tRankInfo_PushBackActual(void* registry, void* item);
+extern int cArray_tRankInfo_Size(char* registry);
+extern int cArray_tRankInfo_PushBackActual(Vec36* registry, Elem36* item);
 
 /* Script native: registers a rank (args[0], args[1], requirement named args[2], args[3]); returns 0. */
-int Script_cAgentData__RegisterRank_3(ScriptArg* args)
+int Script_cAgentData__RegisterRank_3(AgentScriptArg* args)
 {
     Rank r;
     int p3[1];
@@ -39,7 +39,7 @@ int Script_cAgentData__RegisterRank_3(ScriptArg* args)
     p0[0] = args[0].i;
     a0 = *(int*)p0;
     req = cAgentData_GetWpnIndex(nGlobalization_GetStringIndex((const char*)a2));
-    cArray_tRankInfo_PushBackActual(g_RankRows, cAgentData_tRankInfo_ctor(&r, a0, a1, req, cArray_tRankInfo_Size(g_RankRows), a3));
+    cArray_tRankInfo_PushBackActual((Vec36*)g_RankRows, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&r, a0, a1, req, cArray_tRankInfo_Size(g_RankRows), (const char*)a3));
     return 0;
 }
 #pragma pop /* merge_units */
@@ -57,26 +57,6 @@ typedef struct RankArgs {
 typedef struct RankRec {
     char data[0x20];
 } RankRec;
-#if 0 /* merge_units */
-extern int nGlobalization_GetStringIndex(int handle);
-#endif /* merge_units */
-#define nGlobalization_GetStringIndex(a0) (nGlobalization_GetStringIndex((const char *)(a0))) /* merge_units */
-
-#if 0 /* merge_units */
-extern int cAgentData_GetWpnIndex(int id);
-#endif /* merge_units */
-#define cAgentData_GetWpnIndex(a0) (cAgentData_GetWpnIndex((a0))) /* merge_units */
-
-#if 0 /* merge_units */
-extern int cAgentData_tRankInfo_ctor(RankRec* rec, int a0, int a1, int id, int index, int flags);
-#endif /* merge_units */
-#define cAgentData_tRankInfo_ctor(a0, a1, a2, a3, a4, a5) ((int)cAgentData_tRankInfo_ctor((Rank *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
-
-#if 0 /* merge_units */
-extern void cArray_tRankInfo_PushBackActual(void* registry, int rec);
-#endif /* merge_units */
-#define cArray_tRankInfo_PushBackActual(a0, a1) (cArray_tRankInfo_PushBackActual((a0), (void *)(a1))) /* merge_units */
-
 
 /* Script native: cAgentData._RegisterRank(a0, a1, weapon). */
 int Script_cAgentData__RegisterRank_2(RankArgs* args) {
@@ -89,47 +69,19 @@ int Script_cAgentData__RegisterRank_2(RankArgs* args) {
     v1 = w1;
     w0 = args->a0;
     v0 = w0;
-    id = cAgentData_GetWpnIndex(nGlobalization_GetStringIndex(v2));
-    cArray_tRankInfo_PushBackActual(g_RankRows, cAgentData_tRankInfo_ctor(&rec, v0, v1, id, cArray_tRankInfo_Size(g_RankRows), 0));
+    id = cAgentData_GetWpnIndex(nGlobalization_GetStringIndex((const char*)v2));
+    cArray_tRankInfo_PushBackActual((Vec36*)g_RankRows, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&rec, v0, v1, id, cArray_tRankInfo_Size(g_RankRows), 0));
     return 0;
 }
-#undef nGlobalization_GetStringIndex /* merge_units */
-#undef cAgentData_GetWpnIndex /* merge_units */
-#undef cAgentData_tRankInfo_ctor /* merge_units */
-#undef cArray_tRankInfo_PushBackActual /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032EC50 */
 
 /* merge_units: begin func_0032ECF0 */
 #pragma push /* merge_units */
 typedef struct { char pad[0x28]; } Rank_0032ECF0;
-#if 0 /* merge_units */
-extern void* nGlobalization_GetStringIndex(int);
-#endif /* merge_units */
-#define nGlobalization_GetStringIndex(a0) ((void *)nGlobalization_GetStringIndex((const char *)(a0))) /* merge_units */
-
-#if 0 /* merge_units */
-extern int cAgentData_GetWpnIndex(void*);
-#endif /* merge_units */
-#define cAgentData_GetWpnIndex(a0) (cAgentData_GetWpnIndex((int)(a0))) /* merge_units */
-
-#if 0 /* merge_units */
-extern int cArray_tRankInfo_Size(void*);
-#endif /* merge_units */
-#define cArray_tRankInfo_Size(a0) (cArray_tRankInfo_Size((a0))) /* merge_units */
-
-#if 0 /* merge_units */
-extern Rank_0032ECF0* cAgentData_tRankInfo_ctor(Rank_0032ECF0* r, int name, int score, int a, int b, int c);
-#endif /* merge_units */
-#define cAgentData_tRankInfo_ctor(a0, a1, a2, a3, a4, a5) ((Rank_0032ECF0 *)cAgentData_tRankInfo_ctor((Rank *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
-
-#if 0 /* merge_units */
-extern void cArray_tRankInfo_PushBackActual(void* list, Rank_0032ECF0* r);
-#endif /* merge_units */
-#define cArray_tRankInfo_PushBackActual(a0, a1) (cArray_tRankInfo_PushBackActual((a0), (void *)(a1))) /* merge_units */
 
 /* Script native: registers rank args[0] with threshold args[1]; returns 0. */
-int Script_cAgentData__RegisterRank(ScriptArg* args)
+int Script_cAgentData__RegisterRank(AgentScriptArg* args)
 {
     int score[1];
     int name[1];
@@ -142,14 +94,9 @@ int Script_cAgentData__RegisterRank(ScriptArg* args)
     name[0] = args[0].i;
     n = *(volatile int*)name;
     agent = cAgentData_GetWpnIndex(nGlobalization_GetStringIndex(0));
-    cArray_tRankInfo_PushBackActual(g_RankRows, cAgentData_tRankInfo_ctor(&rank, n, s, agent, cArray_tRankInfo_Size(g_RankRows), 0));
+    cArray_tRankInfo_PushBackActual((Vec36*)g_RankRows, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&rank, n, s, agent, cArray_tRankInfo_Size(g_RankRows), 0));
     return 0;
 }
-#undef nGlobalization_GetStringIndex /* merge_units */
-#undef cAgentData_GetWpnIndex /* merge_units */
-#undef cArray_tRankInfo_Size /* merge_units */
-#undef cAgentData_tRankInfo_ctor /* merge_units */
-#undef cArray_tRankInfo_PushBackActual /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032ECF0 */
 
@@ -201,7 +148,7 @@ extern void* cAgentData_tParTimes_ctor(LevelKey*, int, int);
 extern void cArray_tParTimes_PushBackActual(void*, void*);
 
 /* Script: cAgentData::RegisterLevel(a, b, c, d) - registers a level and its key. */
-int Script_cAgentData__RegisterLevel_2(ScriptArg* args) {
+int Script_cAgentData__RegisterLevel_2(AgentScriptArg* args) {
     LevelReq req;
     LevelKey key;
     int d[1];

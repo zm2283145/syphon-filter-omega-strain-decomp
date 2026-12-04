@@ -22,8 +22,11 @@ struct Vtable2Object {
     extern "C" {                                                              \
     extern char vtableSym[];                                                  \
     extern char baseVtableSym[];                                              \
-    void* baseDtor(void* self, short deleteFlag);                             \
     }                                                                         \
+    DEFINE_VTABLE2_BASE_DTOR_DECLARED_VTABLES(name, vtableSym, baseVtableSym, baseDtor)
+
+#define DEFINE_VTABLE2_BASE_DTOR_DECLARED_VTABLES(name, vtableSym, baseVtableSym, baseDtor) \
+    extern "C" void* baseDtor(void* self, short deleteFlag);                  \
     extern "C" void* name(void* self, short deleteFlag)                       \
     {                                                                         \
         if (self) {                                                           \

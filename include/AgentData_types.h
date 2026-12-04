@@ -24,7 +24,8 @@ typedef union AgentScriptArg {
 
 #define AGENT_STAT_COUNT 31
 
-typedef struct cAgentData {
+/* Partial field view, distinct from the constructor's original C++ class. */
+typedef struct AgentDataLayout {
     char pad00[0x08];
     int stats[AGENT_STAT_COUNT];      /* 0x08: indexed by Script_cAgentData_GetStat */
     unsigned int objectiveBits[8];    /* 0x84: persistent objective completion bits */
@@ -37,7 +38,7 @@ typedef struct cAgentData {
     unsigned char unk8CC;             /* 0x8CC: cleared by cAgentData_Clear */
     char pad8CD[0xAF0 - 0x8CD];
     unsigned char* omega;             /* 0xAF0: flag byte read by Script_cAgentData_HasOmega */
-} cAgentData;
+} AgentDataLayout;
 
 /* Requirement row (28 bytes, built by 0x0032E260). */
 typedef struct AgentRequirementInfo {
@@ -56,6 +57,62 @@ extern "C" {
 AgentRequirementInfo* cAgentData_tRequirementInfo_ctor(
     AgentRequirementInfo* self, int id, char flag, const char* key,
     int a, int b, int c);
+#ifdef __cplusplus
+}
+#endif
+
+/* Rank row (36 bytes, built by 0x0032EB00). */
+typedef struct AgentRankInfo {
+    int a;
+    int index;
+    int b;
+    int c;
+    char name[16];
+    int key;
+} AgentRankInfo;
+
+/* Requirement ranges: 24-byte definitions and 20-byte per-agent records. */
+typedef struct AgentRangeDef {
+    int unk00;
+    int unk04;
+    int start;
+    int len;
+    int unk10;
+    int unk14;
+} AgentRangeDef;
+
+typedef struct AgentRangeTable {
+    int unk00;
+    int count;
+    AgentRangeDef* data;
+    int unk0C;
+} AgentRangeTable;
+
+typedef struct AgentRangeRec {
+    char pad00[0xC];
+    unsigned char* bytes;
+    int unk10;
+} AgentRangeRec;
+
+typedef struct AgentRangeRecVec {
+    int unk00;
+    int count;
+    AgentRangeRec* data;
+    int unk0C;
+} AgentRangeRecVec;
+
+typedef struct AgentRanges {
+    char pad00[0xAA8];
+    AgentRangeRecVec recs[5];
+} AgentRanges;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+AgentRankInfo* cAgentData_tRankInfo_ctor(
+    AgentRankInfo* self, int a, int b, int c, int index, const char* name);
+unsigned char* cAgentData_FindRequirement(
+    AgentRanges* self, unsigned char type, const char* key);
 #ifdef __cplusplus
 }
 #endif

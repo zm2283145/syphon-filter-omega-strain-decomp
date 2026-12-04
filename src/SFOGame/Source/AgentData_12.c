@@ -1,169 +1,796 @@
 /*
- * SFOGame/Source/AgentData: 11 files, 00335830-00335D50
+ * SFOGame/Source/AgentData: 20 files, 00333170-00333CF0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00335830 */
+/* merge_units: begin func_00333170 */
 #pragma push /* merge_units */
-#pragma opt_strength_reduction off
-#pragma cplusplus on
+/*
+ * cAgentData_FindRequirement: finds the range definition of table D_00532A70[type] that
+ * contains the localised key and returns the matching byte of the agent's
+ * per-type record (used by cAgentData_UnlockRequirement to set a flag byte).
+ */
+
 #include "types.h"
-struct E5830 { int name; int idx; int pad[4]; };
-struct V5830 { int a; int count; E5830 *data; };
-struct Lvl5830 { int name; int pad[5]; };
-struct Rec5830 { int t0; int t4; int pad8[2]; int i10; int i14; int pad18[2]; };
-struct Game5830 { char pad[0x140]; char levelName[0x40]; };
-struct Awd5830 { int a; int b; int c; unsigned char flag; char pad[3]; };
-struct A5830 {
-    char pad00[0x3C];
-    int count3C;
-    char pad40[0x6C - 0x40];
-    int i6C;
-    int i70;
-    char pad74[0xA4 - 0x74];
-    int bits[8];
-    int padC4;
-    int nLevels;
-    Rec5830 *recs;
-    char padD0[4];
-    float fD4;
-    char padD8[0x9A4 - 0xD8];
-    void *p9A4;
-    char pad9A8[0xB71 - 0x9A8];
-    unsigned char bB71;
-    char padB72[2];
-    unsigned char bB74;
-};
-extern "C" {
-extern char D_00532990[];
-extern char D_00532991[];
-extern char D_00532992[];
-extern char D_00499C70[];
-extern char D_00532998[];
-extern char D_004B92B8[];
-extern char D_004B92C0[];
-extern char D_004B92D0[];
-extern V5830 D_005329F0;
-extern Lvl5830 *D_00532AF8;
-extern Game5830 g_Game;
-extern void *g_Hud;
-extern unsigned char g_IsMultiplayer;
-extern int D_00532A40[];
-extern int D_00532A10[];
-int strlen(const char *s);
-int sprintf(char *buf, const char *fmt, ...);
-E5830 **std_vector_deleter_Record_data(V5830 *v);
-const char *nGlobalization_GetStringTag(int name);
-int cAgentData_WildcardCompare(A5830 *agent, const char *a, const char *name, int c);
-int String_CompareNoCase(const char *a, const char *b);
-float cHud_GetMissionTime(void *ui);
-void cAgentData_AddObjective(A5830 *agent, char *name, int notify);
-#if 0 /* merge_units */
-void cAgentData_SetBonusBits(A5830 *agent, int a, int b);
-#endif /* merge_units */
-struct AE50; /* merge_units */
-void cAgentData_SetBonusBits(AE50* self, int x, int reset); /* merge_units */
-#define cAgentData_SetBonusBits(a0, a1, a2) (cAgentData_SetBonusBits((AE50 *)(a0), (a1), (a2))) /* merge_units */
+#include "AgentData_types.h"
 
-void std_vector_charPtr_ctor_void_2(Awd5830 *a);
-#if 0 /* merge_units */
-void std_vector_charPtr_dtor_void_2(Awd5830 *a, int f);
-#endif /* merge_units */
-int std_vector_charPtr_dtor_void_2(char*, int); /* merge_units */
-#define std_vector_charPtr_dtor_void_2(a0, a1) ((void)std_vector_charPtr_dtor_void_2((char *)(a0), (a1))) /* merge_units */
+extern AgentRangeTable D_00532A70[5];
+extern int nGlobalization_GetStringIndex(const char* key);
 
-void cAgentData_GetLockedParts_cArrayP(A5830 *agent, Awd5830 *a);
-void SKL_UpgradePatches(void *p, Awd5830 *a);
-}
-static inline bool Neq5830(E5830 *a, E5830 *b) { return !(a == b); }
-static inline bool Bit5830(int *bits, int idx)
-{
-    int r;
-    if (idx > -1) r = ((bits[idx / 32] >> (idx & 31)) & 1) != 0;
-    else { r = 0; asm { .set reorder } } /* empty asm block: scheduling barrier that keeps retail's branch layout */
-    return r;
-}
-static inline void Code5830(const char *s)
-{
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
+unsigned char* cAgentData_FindRequirement(AgentRanges* self, unsigned char type, const char* key) {
+    int k = nGlobalization_GetStringIndex(key);
     int i;
-    int len;
-    char c;
+    int s;
+    int l;
+    AgentRangeTable* t;
+    AgentRangeDef* defs;
+    int* pc;
     i = 0;
-    len = strlen(s) - 1;
-    { const char *p = s; D_00532990[0] = p[0]; D_00532991[0] = p[1]; D_00532992[0] = p[2]; }
-    i += 3;
-    c = s[len];
-    if ((D_00499C70 + 1)[c] & 4) {
-        D_00532990[i++] = c;
+    if (i < D_00532A70[type].count) {
+        t = &D_00532A70[type];
+        defs = t->data;
+        pc = &t->count;
+        do {
+            AgentRangeDef* d = defs + i;
+            s = d->start;
+            l = d->len;
+            if (k >= s && k < s + l) {
+                AgentRangeRecVec* rv = &self->recs[type];
+                return (*(AgentRangeRec(*)[])rv->data)[i].bytes + (k - s);
+            }
+            i++;
+        } while (i < *pc);
     }
-    D_00532990[i] = 0;
+    return 0;
 }
-extern "C" void cAgentData_EndLevel(A5830 *self, unsigned char done)
+static inline void merge_flush_func_00333170(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333170 */
+
+/* merge_units: begin func_00333260 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/* cAgentData_GetRequirements: fills `out` with the award items of group `idx` of award type
+ * `type`: for type 4 the shared item table entries (with the group's states), otherwise one
+ * item per element built from its localisation key; type 4 also appends the closing item once
+ * the agent's award element completes. */
+struct Item { char* text; void* name; char state; int a; int b; int c; int agent; };
+struct IV { int a; int count; Item* data; };
+struct Grp { int a; int b; int count; char* states; int pad; };
+struct TEnt { int a; int b; char* names; int pad[3]; };
+struct TType { int a; int b; TEnt* ents; int pad; };
+struct AwardP { unsigned char done; };
+struct AgentAw { char pad[0xAB0]; struct { Grp* grps; int pad[3]; } type[4]; AwardP* elem; };
+extern "C" {
+#if 0 /* merge_units */
+extern TType D_00532A70[];
+#endif /* merge_units */
+#define D_00532A70 ((TType*)&D_00532A70) /* merge_units */
+
+
+extern Item* D_00532BB8;
+extern int D_00532BB4;
+extern void* D_00532AB8;
+void func_00299500(IV* v);
+void* nGlobalization_GetStringTag(void* name);
+char* nGlobalization_GetString_charP(void* name);
+#if 0 /* merge_units */
+int nGlobalization_GetStringIndex(int k);
+#endif /* merge_units */
+#define nGlobalization_GetStringIndex(a0) (nGlobalization_GetStringIndex((const char *)(a0))) /* merge_units */
+
+
+int cAgentData_GetWpnIndex(int k);
+void std_vector_imp_tRequirementInfo_insert(IV* v, Item* pos, int n, Item* val);
+void cAgentData_UpdateAchievement(void* self, AwardP* p, void* q, int force);
+void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int idx, IV* out);
+}
+#pragma opt_strength_reduction off
+static inline bool IsDone(AwardP* p) { bool r = false; if (p) r = p->done != 0; return r; }
+extern "C" void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int idx, IV* out)
 {
-    unsigned char ok;
-    char *pat;
-    const char *n2;
-    Rec5830 *rec;
-    E5830 *it;
-    const char *name;
+    Grp* g;
     int i;
-    E5830 *end;
-    char buf[32];
-    Awd5830 awd;
-    self->bB74 = done;
-    if (self->fD4 < 0.0f) self->fD4 = cHud_GetMissionTime(g_Hud);
-    for (i = 0; i < self->nLevels; i++) {
-        rec = &self->recs[i];
-        name = nGlobalization_GetStringTag(D_00532AF8[i].name);
-        if (String_CompareNoCase(name, g_Game.levelName) == 0 && done) {
-            ok = 1;
-            self->count3C++;
-            Code5830(name);
-            sprintf(D_00532998, D_004B92B8, D_00532990);
-            pat = D_00532998;
-            it = *std_vector_deleter_Record_data(&D_005329F0);
-            end = *std_vector_deleter_Record_data(&D_005329F0) + D_005329F0.count;
-            for (; Neq5830(it, end); it++) {
-                n2 = nGlobalization_GetStringTag(it->name);
-                if (cAgentData_WildcardCompare(self, pat, n2, '*') && !cAgentData_WildcardCompare(self, D_004B92C0, n2, '*')) {
-                    if (!Bit5830(self->bits, it->idx)) {
-                        if ((g_IsMultiplayer && Bit5830(D_00532A40, it->idx)) ||
-                            (!g_IsMultiplayer && Bit5830(D_00532A10, it->idx))) {
-                            ok = 0;
-                            break;
-                        }
-                    }
-                }
-            }
-            if (ok) {
-                int *t;
-                self->bB71 = 1;
-                t = &rec->t0;
-                if (g_IsMultiplayer) t = &rec->t4;
-                if (*t < 0 || self->fD4 < (float)*t) *t = (int)self->fD4;
-            }
-            if (rec->i14 < 0 || self->i70 < rec->i14) rec->i14 = self->i70;
-            if (rec->i10 < 0 || self->i6C < rec->i10) rec->i10 = self->i6C;
-            Code5830(g_Game.levelName);
-            sprintf(buf, D_004B92D0, D_00532990);
-            cAgentData_AddObjective(self, buf, 0);
+    g = &((AgentAw*)a)->type[type].grps[idx]; /* the cast gives retail's a+off add order */
+    func_00299500(out);
+    for (i = 0; i < g->count; i++) {
+        Item item;
+        Item* ip;
+        if (type == 4) {
+            ip = &D_00532BB8[i];
+            ip->state = g->states[i];
+        } else {
+            void* name;
+            int off = idx * sizeof(TEnt);
+            char st = g->states[i];
+            name = nGlobalization_GetStringTag(((TEnt*)((char*)D_00532A70[type].ents + off))->names + i);
+            item.text = nGlobalization_GetString_charP(name);
+            item.name = name;
+            item.state = st;
+            void* k = 0;
+            item.agent = k ? cAgentData_GetWpnIndex(nGlobalization_GetStringIndex(0)) : -1;
+            item.a = 0;
+            item.b = 0;
+            item.c = 0;
+            ip = &item;
+        }
+        std_vector_imp_tRequirementInfo_insert(out, &out->data[out->count], 1, ip);
+    }
+    if (type == 4) {
+        AwardP* p = a->elem;
+        cAgentData_UpdateAchievement(a, p, D_00532AB8, 0);
+        if (IsDone(p)) {
+            Item* it = &D_00532BB8[D_00532BB4 - 1];
+            it->state = 2;
+            std_vector_imp_tRequirementInfo_insert(out, &out->data[out->count], 1, it);
         }
     }
-    cAgentData_SetBonusBits(self, 0, 1);
-    std_vector_charPtr_ctor_void_2(&awd);
-    awd.flag = 1;
-    cAgentData_GetLockedParts_cArrayP(self, &awd);
-    SKL_UpgradePatches(self->p9A4, &awd);
-    std_vector_charPtr_dtor_void_2(&awd, -1);
 }
-#undef cAgentData_SetBonusBits /* merge_units */
-#undef std_vector_charPtr_dtor_void_2 /* merge_units */
-static inline void merge_flush_func_00335830(void) {} /* merge_units */
+#undef D_00532A70 /* merge_units */
+#undef nGlobalization_GetStringIndex /* merge_units */
+static inline void merge_flush_func_00333260(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00335830 */
+/* merge_units: end func_00333260 */
 
-/* merge_units: begin func_00335D40 */
+/* merge_units: begin func_003334C0 */
+#pragma push /* merge_units */
+#pragma opt_strength_reduction off
+
+typedef struct RangeDef4C0 {
+    int key;
+    int unk04;
+    int start;
+    int len;
+    int value;
+    int unk14;
+} RangeDef4C0;
+
+typedef struct RangeTable4C0 {
+    int unk00;
+    int count;
+    RangeDef4C0* data;
+    int unk0C;
+} RangeTable4C0;
+
+typedef struct RangeRec4C0 {
+    signed char flag;
+    char pad01[0x13];
+} RangeRec4C0;
+
+typedef struct RangeRecVec4C0 {
+    int unk00;
+    int count;
+    RangeRec4C0* data;
+    int unk0C;
+} RangeRecVec4C0;
+
+typedef struct Agent4C0 {
+    char pad00[0xAA8];
+    RangeRecVec4C0 recs[5];
+} Agent4C0;
+
+typedef struct Out4C0 {
+    int text;
+    int key;
+    signed char flag;
+    int value;
+    int unk10;
+} Out4C0;
+
+typedef struct OutVec4C0 {
+    int unk00;
+    int count;
+    Out4C0* data;
+} OutVec4C0;
+
+#if 0 /* merge_units */
+extern RangeTable4C0 D_00532A70[5];
+#endif /* merge_units */
+#define D_00532A70 ((RangeTable4C0*)&D_00532A70) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void std_vector_deleter_tAchievementInfo_clear(OutVec4C0* v);
+#endif /* merge_units */
+void std_vector_deleter_tAchievementInfo_clear(void*); /* merge_units */
+#define std_vector_deleter_tAchievementInfo_clear(a0) (std_vector_deleter_tAchievementInfo_clear((void *)(a0))) /* merge_units */
+
+extern int nGlobalization_GetString_int(int id);
+#if 0 /* merge_units */
+extern int std_vector_imp_tAchievementInfo_insert(OutVec4C0* v, Out4C0* pos, int n, Out4C0* value);
+#endif /* merge_units */
+int std_vector_imp_tAchievementInfo_insert(void*, void*, int, void*); /* merge_units */
+#define std_vector_imp_tAchievementInfo_insert(a0, a1, a2, a3) (std_vector_imp_tAchievementInfo_insert((void *)(a0), (void *)(a1), (a2), (void *)(a3))) /* merge_units */
+
+
+void cAgentData_GetAchievements(Agent4C0* self, unsigned char type, OutVec4C0* out)
+{
+    RangeRecVec4C0* recs = &self->recs[type];
+    int i;
+    std_vector_deleter_tAchievementInfo_clear(out);
+    for (i = 0; i < recs->count; i++) {
+        Out4C0 e;
+        RangeDef4C0* d = &D_00532A70[type].data[i];
+        signed char flag;
+        int value;
+        int key;
+        value = d->value;
+        key = d->key;
+        flag = recs->data[i].flag;
+        e.text = nGlobalization_GetString_int(key);
+        e.key = key;
+        e.flag = flag;
+        e.value = value;
+        e.unk10 = 0;
+        std_vector_imp_tAchievementInfo_insert(out, &out->data[out->count], 1, &e);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_00532A70 /* merge_units */
+#undef std_vector_deleter_tAchievementInfo_clear /* merge_units */
+#undef std_vector_imp_tAchievementInfo_insert /* merge_units */
+static inline void merge_flush_func_003334C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003334C0 */
+
+/* merge_units: begin func_00333600 */
+#pragma push /* merge_units */
+#pragma opt_strength_reduction off
+
+typedef struct Rating600 {
+    int key;
+    int unk04;
+    unsigned char stat;
+    char pad09[3];
+    int min;
+    int need;
+    int value;
+} Rating600;
+
+typedef struct RatingVec600 {
+    int unk00;
+    int count;
+    Rating600* data;
+} RatingVec600;
+
+typedef struct Agent600 {
+    char pad00[0x08];
+    int stats[1];
+} Agent600;
+
+typedef struct Out600 {
+    int text;
+    int key;
+    signed char flag;
+    int value;
+    int pct;
+} Out600;
+
+typedef struct OutVec600 {
+    int unk00;
+    int count;
+    Out600* data;
+} OutVec600;
+
+extern RatingVec600 D_00532AD0;
+#if 0 /* merge_units */
+extern void std_vector_deleter_tAchievementInfo_clear(OutVec600* v);
+#endif /* merge_units */
+#define std_vector_deleter_tAchievementInfo_clear(a0) (std_vector_deleter_tAchievementInfo_clear((void *)(a0))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern signed char* std_vector_eAchievementState_opIndex(void* bits, int i);
+#endif /* merge_units */
+char * std_vector_eAchievementState_opIndex(); /* merge_units */
+
+#if 0 /* merge_units */
+extern int std_vector_imp_tAchievementInfo_insert(OutVec600* v, Out600* pos, int n, Out600* value);
+#endif /* merge_units */
+#define std_vector_imp_tAchievementInfo_insert(a0, a1, a2, a3) (std_vector_imp_tAchievementInfo_insert((void *)(a0), (void *)(a1), (a2), (void *)(a3))) /* merge_units */
+
+
+
+
+void cAgentData_GetRatings(Agent600* self, OutVec600* out)
+{
+    int i;
+    std_vector_deleter_tAchievementInfo_clear(out);
+    for (i = 0; i < D_00532AD0.count; i++) {
+        Out600 e;
+        int pct;
+        signed char flag;
+        int value;
+        int key;
+        Rating600* r = &D_00532AD0.data[i];
+        int v = self->stats[r->stat];
+        int need = r->need;
+        pct = 0;
+        if (v >= need) {
+            pct = 100;
+        } else if (r->min < v) {
+            pct = (v - r->min) * 100 / (need - r->min);
+        }
+        value = r->value;
+        flag = *std_vector_eAchievementState_opIndex(&self->stats[700], i);
+        key = r->key;
+        e.text = nGlobalization_GetString_int(key);
+        e.key = key;
+        e.flag = flag;
+        e.value = value;
+        e.pct = pct;
+        std_vector_imp_tAchievementInfo_insert(out, &out->data[out->count], 1, &e);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_vector_deleter_tAchievementInfo_clear /* merge_units */
+#undef std_vector_imp_tAchievementInfo_insert /* merge_units */
+static inline void merge_flush_func_00333600(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333600 */
+
+/* merge_units: begin func_00333790 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Byte-vector element access.
+ */
+
+
+char* std_vector_eAchievementState_opIndex(ByteVec* v, int i) {
+    return v->data + i;
+}
+static inline void merge_flush_func_00333790(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333790 */
+
+/* merge_units: begin func_003337A0 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+int strlen(const char *);
+
+#pragma cplusplus on
+struct E337A0 { int id; int pad[4]; int val; };
+extern "C" {
+extern char g_UnlockRows[];
+extern int D_00532B14;
+#if 0 /* merge_units */
+E337A0** std_vector_deleter_Record_data(void* v);
+#endif /* merge_units */
+void* std_vector_deleter_Record_data(void*); /* merge_units */
+#define std_vector_deleter_Record_data(a0) ((E337A0 * *)std_vector_deleter_Record_data((a0))) /* merge_units */
+
+}
+static inline bool Neq337A0(E337A0* a, E337A0* b) { return !(a == b); }
+extern "C" int cAgentData_GetWpnIndex(int id)
+{
+    if (id > -1) {
+        E337A0* first = *std_vector_deleter_Record_data(g_UnlockRows);
+        E337A0* last = *std_vector_deleter_Record_data(g_UnlockRows) + D_00532B14;
+        for (; Neq337A0(first, last); first++) {
+            if (id == first->id)
+                return first->val;
+        }
+    }
+    return -1;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_vector_deleter_Record_data /* merge_units */
+static inline void merge_flush_func_003337A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003337A0 */
+
+/* merge_units: begin func_00333860 */
+#pragma push /* merge_units */
+void cAgentData_CompleteRequirement(AgentRanges* a0, unsigned char a1, const char* a2) {
+    unsigned char* v0;
+    int v1;
+    int cond;
+
+    v0 = cAgentData_FindRequirement(a0, a1, a2);
+    cond = v0 == 0;
+    v1 = 0 + 2;
+    if (cond) goto L00333880;
+    *(char*)v0 = v1;
+L00333880:;
+    goto ret;
+ret:;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00333860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333860 */
+
+/* merge_units: begin func_00333890 */
+#pragma push /* merge_units */
+extern int Libc_Tolower(int c);
+
+int cAgentData_WildcardCompare(void* self, const char* a, const char* b, char wild)
+{
+    int i = 0;
+    int j = 0;
+    while (a[i] != 0 && b[j] != 0 && a[i] != wild) {
+        if (Libc_Tolower(a[i++]) != Libc_Tolower(b[j++])) return 0;
+    }
+    i = strlen(a);
+    j = strlen(b);
+    while (i >= 0 && j >= 0 && a[i] != wild) {
+        if (Libc_Tolower(a[i--]) != Libc_Tolower(b[j--])) return 0;
+    }
+    return 1;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00333890(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333890 */
+
+/* merge_units: begin func_003339E0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct E3339E0 { int name; int idx; int pad[4]; };
+struct A3339E0 { char pad[0x84]; int bits[8]; };
+extern "C" {
+extern char D_005329F0[];
+extern int D_005329F4;
+#if 0 /* merge_units */
+E3339E0** std_vector_deleter_Record_data(void* v);
+#endif /* merge_units */
+#define std_vector_deleter_Record_data(a0) ((E3339E0 * *)std_vector_deleter_Record_data((a0))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+const char* nGlobalization_GetStringTag(int name);
+#endif /* merge_units */
+#define nGlobalization_GetStringTag(a0) ((const char *)nGlobalization_GetStringTag((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+int cAgentData_WildcardCompare(A3339E0* self, const char* a, const char* b, char wild);
+#endif /* merge_units */
+#define cAgentData_WildcardCompare(a0, a1, a2, a3) (cAgentData_WildcardCompare((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
+
+
+}
+static inline bool Neq3339E0(E3339E0* a, E3339E0* b) { return !(a == b); }
+static inline bool Done3339E0(A3339E0* self, int idx)
+{
+    int r;
+    if (idx > -1) r = ((self->bits[idx / 32] >> (idx & 31)) & 1) != 0;
+    else { r = 0; asm { .set reorder } }
+    return r;
+}
+extern "C" int cAgentData_AreObjectivesComplete(A3339E0* self, const char* pattern)
+{
+    E3339E0* first = *std_vector_deleter_Record_data(D_005329F0);
+    E3339E0* last = *std_vector_deleter_Record_data(D_005329F0) + D_005329F4;
+    for (; Neq3339E0(first, last); first++) {
+        if (cAgentData_WildcardCompare(self, pattern, nGlobalization_GetStringTag(first->name), '*')) {
+            if (!Done3339E0(self, first->idx)) return 0;
+        }
+    }
+    return 1;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_vector_deleter_Record_data /* merge_units */
+#undef nGlobalization_GetStringTag /* merge_units */
+#undef cAgentData_WildcardCompare /* merge_units */
+static inline void merge_flush_func_003339E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003339E0 */
+
+/* merge_units: begin func_00333B10 */
+#pragma push /* merge_units */
+typedef struct { char pad[0x84]; int bits[1]; } T333B10;
+extern __int128 nGlobalization_MakeTag(int id);
+extern int GetObjectiveBitIndex__10cAgentDataF1(__int128 key);
+int cAgentData_IsObjectiveComplete(T333B10* t, int id) {
+    int i = GetObjectiveBitIndex__10cAgentDataF1(nGlobalization_MakeTag(id));
+    int r;
+    if (i > -1) r = ((t->bits[i / 32] >> (i & 31)) & 1) != 0;
+    else { r = 0; asm { .set reorder } }
+    return r;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00333B10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333B10 */
+
+/* merge_units: begin func_00333B90 */
+#pragma push /* merge_units */
+/* cAgentData_AddObjective */
+typedef struct { void* vt; char pad04[0x18]; int x1C; signed char kind; char pad21[3]; int key; } Msg_333B90;
+typedef struct { char pad0[4]; int magic; } Pt2_Tag;
+typedef struct { char pad0[0x30]; Pt2_Tag* tgt; } Pt2_Hud;
+typedef struct { char pad0[0x84]; unsigned int done[8]; unsigned int seen[8]; } Pt2_Agent;
+extern unsigned char g_IsMultiplayer;
+extern Pt2_Hud* g_LocalPlayer;
+extern char D_005329C0[];
+extern void cMessage_getSOBJClassId();
+#if 0 /* merge_units */
+extern void cNetAddObjectiveMsg_dtor();
+#endif /* merge_units */
+void* cNetAddObjectiveMsg_dtor(void* self, short deleteFlag); /* merge_units */
+
+extern void cNetAddObjectiveMsg_Clone();
+extern void cNetAddObjectiveMsg_Pack();
+extern void cNetAddObjectiveMsg_GetMsgId();
+extern void cNetMsg_Pack();
+void * const D_004DE810[8] = { (void*)0x0, (void*)0x0, (void*)cNetAddObjectiveMsg_dtor, (void*)cNetAddObjectiveMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetAddObjectiveMsg_Pack, (void*)cNetAddObjectiveMsg_GetMsgId };
+extern char D_004DCF10[];
+#if 0 /* merge_units */
+extern __int128 nGlobalization_MakeTag(char*);
+#endif /* merge_units */
+#define nGlobalization_MakeTag(a0) (nGlobalization_MakeTag((int)(a0))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern int GetObjectiveBitIndex__10cAgentDataF1(__int128);
+#endif /* merge_units */
+#define GetObjectiveBitIndex__10cAgentDataF1(a0) (GetObjectiveBitIndex__10cAgentDataF1((a0))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern int nGlobalization_GetStringIndex(char*);
+#endif /* merge_units */
+#define nGlobalization_GetStringIndex(a0) (nGlobalization_GetStringIndex((const char *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Msg_333B90* m, void* type);
+#endif /* merge_units */
+void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
+extern void QueueMessage_cMessageR_cSystemP_int(Msg_333B90* m, void* target, int x);
+#if 0 /* merge_units */
+extern void cMessage_dtor(Msg_333B90* m, int f);
+#endif /* merge_units */
+void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
+#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
+static inline void Pt2_SetBit(unsigned int* bits, int i) { if (i > -1) bits[i / 32] |= 1 << (i & 0x1F); }
+
+#pragma opt_propagation off
+void cAgentData_AddObjective(Pt2_Agent* ag, char* name, int notify) {
+    int idx = GetObjectiveBitIndex__10cAgentDataF1(nGlobalization_MakeTag(name));
+    Pt2_SetBit(ag->done, idx);
+    Pt2_SetBit(ag->seen, idx);
+    if (notify && g_IsMultiplayer && g_LocalPlayer && g_LocalPlayer->tgt->magic == 0xBEBAAFDE) {
+        Msg_333B90 m;
+        Msg_333B90* mp = &m;
+        cMessage_ctor_cMessageNameR(mp, D_005329C0);
+        m.vt = ((char*)D_004DE810);
+        mp->key = nGlobalization_GetStringIndex(name);
+        mp->kind = 4;
+        mp->x1C = 0x40;
+        QueueMessage_cMessageR_cSystemP_int(mp, g_LocalPlayer->tgt, 0);
+        m.vt = D_004DCF10;
+        cMessage_dtor(mp, 0);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef nGlobalization_MakeTag /* merge_units */
+#undef GetObjectiveBitIndex__10cAgentDataF1 /* merge_units */
+#undef nGlobalization_GetStringIndex /* merge_units */
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_00333B90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333B90 */
+
+/* merge_units: begin func_00333CF0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable2_base_dtor.h"
+
+extern "C" {
+extern void* const D_004DE810[8];
+#if 0 /* merge_units */
+extern void* D_004DCF10[8];
+#endif /* merge_units */
+#define D_004DCF10 ((void **)&D_004DCF10) /* merge_units */
+
+}
+DEFINE_VTABLE2_BASE_DTOR_DECLARED_VTABLES(cNetAddObjectiveMsg_dtor, (void*)D_004DE810, D_004DCF10, cMessage_dtor)
+#undef D_004DCF10 /* merge_units */
+static inline void merge_flush_func_00333CF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333CF0 */
+
+/* merge_units: begin func_00333D60 */
+#pragma push /* merge_units */
+typedef struct Msg {
+    void* vtable;
+    char base[0x20];
+    int id;                 /* 0x24 */
+    char pad[8];
+} Msg;
+extern char g_Game[];
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name);
+#endif /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
+extern void cNetMsg_GetInt(int* out);
+extern void* cGameSystem_GetAgentData(void* list, int index);
+#if 0 /* merge_units */
+extern int nGlobalization_GetStringTag(int id);
+#endif /* merge_units */
+#define nGlobalization_GetStringTag(a0) ((int)nGlobalization_GetStringTag((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cAgentData_AddObjective(void* agent, int bit, int value);
+#endif /* merge_units */
+#define cAgentData_AddObjective(a0, a1, a2) (cAgentData_AddObjective((Pt2_Agent *)(a0), (char *)(a1), (a2))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMessage_dtor(Msg* msg, int flags);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
+
+/* Network handler: reads an objective id and clears that bit on the selected agent. */
+void func_00333D60(void)
+{
+    Msg msg;
+    void* agent;
+    cMessage_ctor_cMessageNameR(&msg, D_005329C0);
+    msg.vtable = (void*)D_004DE810;
+    cNetMsg_GetInt(&msg.id);
+    agent = cGameSystem_GetAgentData(g_Game, -1);
+    cAgentData_AddObjective(agent, nGlobalization_GetStringTag(msg.id), 0);
+    msg.vtable = D_004DCF10;
+    cMessage_dtor(&msg, 0);
+}
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef nGlobalization_GetStringTag /* merge_units */
+#undef cAgentData_AddObjective /* merge_units */
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_00333D60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333D60 */
+
+/* merge_units: begin func_00333DF0 */
+#pragma push /* merge_units */
+void cAgentData_ResetStats(AgentDataLayout* agent)
+{
+    { int i; for (i = 0; i < 13; i++) agent->stats[i] -= agent->stats[i + 18]; }
+    { int i; for (i = 18; i < 31; i++) agent->stats[i] = 0; }
+    { int i; for (i = 0; i < 8; i++) agent->missionBits[i] = 0; }
+}
+static inline void merge_flush_func_00333DF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333DF0 */
+
+/* merge_units: begin func_00333EE0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * cAgentData statistics.
+ */
+
+
+/* Returns statistic `stat`, or 0 when out of range. */
+int cAgentData_GetStat(AgentDataLayout* agent, unsigned char stat) {
+    if (stat < AGENT_STAT_COUNT) {
+        return agent->stats[stat];
+    }
+    return 0;
+}
+static inline void merge_flush_func_00333EE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333EE0 */
+
+/* merge_units: begin func_00333F10 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+#include "SFOLobby_helpers.h"
+void *memcpy();
+void *memset(void *, int, int);
+
+void cAgentData_AddScore(int* stats, unsigned char idx, int n)
+{
+    if (idx < 31 && n > 0) {
+        stats[idx + 2] += n;
+        if (idx < 13) {
+            stats[idx + 20] += n;
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00333F10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333F10 */
+
+/* merge_units: begin func_00333F60 */
+#pragma push /* merge_units */
+typedef struct { char p0[4]; unsigned char b4; } G333F60;
+typedef struct { char p0[4]; int f4; char p8[0xB70 - 8]; unsigned char bB70; } A333F60;
+extern G333F60 g_MemCard;
+extern void cAgentData_Reset(A333F60* a);
+extern void cAgentData_SetBonusBits(A333F60* a, int b, int c);
+extern int AgentData_Save(A333F60* a);
+static inline int Set333F60(G333F60* g) { return g->b4 != 0; }
+/* Resets the agent, re-applies awards and, unless told otherwise, starts the first mission. */
+int cAgentData_Create(A333F60* a, int x, int skip)
+{
+    G333F60* g = &g_MemCard;
+A333F60* aa = a;
+int xx = x;
+int ss = skip;
+    cAgentData_Reset(aa);
+    cAgentData_SetBonusBits(aa, 0, 1);
+    aa->f4 = xx;
+    aa->bB70 = 1;
+    if (!ss && (Set333F60(g) ^ 1)) return AgentData_Save(aa);
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00333F60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00333F60 */
+
+/* merge_units: begin func_00334000 */
+#pragma push /* merge_units */
+typedef struct { int d[0x110]; } __attribute__((aligned(16))) Big;
+typedef struct { char pad[0x9A4]; Big* buf; unsigned char arr[0x100]; } Obj;
+extern void* SKL_CompressSKL(Big* b, int* len);
+static inline void QMove(void* d, void* s) {
+    int n = 0x44; __int128 t;
+    asm {
+        .set noreorder
+    lp:
+        lq t, 0(s)
+        addiu d, d, 0x10
+        addi n, n, -1
+        addiu s, s, 0x10
+        bgtz n, lp
+        sq t, -0x10(d)
+        .set reorder
+    }
+}
+static inline int Mn(int a, int b) { int r; if (a < b) { r = a; asm { .set reorder } } else r = b; return r; }
+
+void cAgentData_SetSkl(Obj* o, Big* src)
+{
+    int len;
+    void* data;
+    QMove(o->buf, src);
+    len = 0;
+    data = SKL_CompressSKL(o->buf, &len);
+    len = Mn(len, 0x100);
+    memset(o->arr, 0, 0x100);
+    memcpy(o->arr, data, len);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00334000(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00334000 */
+
+/* merge_units: begin func_003340B0 */
+#pragma push /* merge_units */
+typedef struct { char p0[0x8AC]; char name[0xB73 - 0x8AC]; unsigned char flag; } T340B0;
+extern int D_0052FE80;
+void AgentData_SetName(T340B0* self, const char* s)
+{
+    Libc_Strcpy(self->name, s);
+    if (D_0052FE80) {
+        self->flag = 1;
+        D_0052FE80 = 0;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003340B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003340B0 */
+
+/* merge_units: begin func_00334100 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -171,424 +798,9 @@ static inline void merge_flush_func_00335830(void) {} /* merge_units */
  */
 
 
-int AgentData_CopyShownUnlocks(void) {
-    return 9;
+int cAgentData_GetNumSavedBytes(void) {
+    return 16000;
 }
-static inline void merge_flush_func_00335D40(void) {} /* merge_units */
+static inline void merge_flush_func_00334100(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00335D40 */
-
-/* merge_units: begin func_00335D50 */
-#pragma push /* merge_units */
-/* library prototypes shared by the blocks below (C linkage) */
-#if 0 /* merge_units */
-int sprintf(void *, const void *, ...);
-#endif /* merge_units */
-
-#if 0 /* merge_units */
-int strlen(const char *);
-#endif /* merge_units */
-#define strlen(a0) (strlen((a0))) /* merge_units */
-
-
-#pragma push
-#pragma cplusplus on
-struct RecE50 { int t0; int t4; int t8; int tC; int i10; int i14; int pad18[2]; };
-struct AE50 {
-    char pad00[0x40];
-    int n40;
-    int n44;
-    int n48;
-    int n4C;
-    char pad50[0xC8 - 0x50];
-    int nLevels;
-    RecE50 *recs;
-    char padD0[0xB08 - 0xD0];
-    int unkB08[9];
-    char padB2C[0xB5C - 0xB2C];
-    int iB5C;
-};
-typedef struct AE50 AE50;
-extern "C" void cAgentData_SetBonusBits(AE50* self, int x, int reset); /* gsynth: defined below */
-#pragma pop
-#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
-#define NULL 0
-#define VC_(p) ((int (*)())(p))
-#pragma mpwc_relax on
-#if 0 /* merge_units */
-void cAgentData_SetBonusBits(char * , int, int);
-#endif /* merge_units */
-#define cAgentData_SetBonusBits(a0, a1, a2) (cAgentData_SetBonusBits((AE50 *)(a0), (a1), (a2))) /* merge_units */
-
-
-
-#if 0 /* merge_units */
-int AgentData_CopyShownUnlocks();
-#endif /* merge_units */
-#define AgentData_CopyShownUnlocks() (AgentData_CopyShownUnlocks()) /* merge_units */
-
-
-void cAgentData_StartLevel(char * arg0, int arg1) {
-    int var_a0;
-    int var_s2;
-    char * var_s1;
-    char * var_v1;
-
-    var_a0 = 0x12;
-    var_v1 = arg0 + 0x48;
-    do {
-        F_(var_v1, 0x8, int) = 0;
-        F_(var_v1, 0xC, int) = 0;
-        var_a0 += 6;
-        F_(var_v1, 0x10, int) = 0;
-        F_(var_v1, 0x14, int) = 0;
-        F_(var_v1, 0x18, int) = 0;
-        F_(var_v1, 0x1C, int) = 0;
-        var_v1 += 0x18;
-    } while (var_a0 < 0x19);
-    F_(((char *)(var_a0 * 4) + (int)(arg0)), 0x8, int) = 0;
-    cAgentData_SetBonusBits(arg0, 1, arg1);
-    F_(arg0, 0xA4, int) = 0;
-    var_s2 = 0;
-    F_(arg0, 0xA8, int) = 0;
-    F_(arg0, 0xAC, int) = 0;
-    F_(arg0, 0xB0, int) = 0;
-    F_(arg0, 0xB4, int) = 0;
-    F_(arg0, 0xB8, int) = 0;
-    F_(arg0, 0xBC, int) = 0;
-    F_(arg0, 0xC0, int) = 0;
-    for (var_s2 = 0; var_s2 < AgentData_CopyShownUnlocks(); var_s2++) F_(arg0 + var_s2 * 4, 0xB2C, int) = F_(arg0 + var_s2 * 4, 0xB08, int);
-    F_(arg0, 0xB70, signed char) = 1;
-    F_(arg0, 0xB71, signed char) = 0;
-    F_(arg0, 0xB54, int) = F_(arg0, 0xB50, int);
-    F_(arg0, 0xD4, int) = 0xBF800000;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00335D50(void) {}
-#undef strlen /* merge_units */
-#undef cAgentData_SetBonusBits /* merge_units */
-#undef AgentData_CopyShownUnlocks /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00335D50 */
-
-/* merge_units: begin func_00335E50 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-struct LvlE50 { int name; int pad[5]; };
-struct PairE50 { int a; int b; };
-
-
-extern "C" {
-extern char D_00555070[];
-extern char D_004B92E0[];
-#if 0 /* merge_units */
-extern LvlE50 *D_00532AF8;
-#endif /* merge_units */
-#define D_00532AF8 (*(LvlE50 **)&D_00532AF8) /* merge_units */
-
-extern PairE50 *D_00532B98;
-#if 0 /* merge_units */
-char *nGlobalization_GetStringTag(int name);
-#endif /* merge_units */
-#define nGlobalization_GetStringTag(a0) ((char *)nGlobalization_GetStringTag((a0))) /* merge_units */
-
-void cAgentData_UpdateLevelObjectives(AE50 *agent, char *s, RecE50 *st);
-void cAgentData_UpdateAchievements(AE50 *agent, int x);
-int cScriptInterpreter_CallFunction(void *mgr, char *name, int n, ...);
-}
-extern "C" void cAgentData_SetBonusBits(AE50 *self, int x, int reset)
-{
-    int i;
-    RecE50 *rec;
-    if (reset) {
-        self->n44 = 0;
-        self->n40 = 0;
-        self->n4C = 0;
-        self->n48 = 0;
-    }
-    for (i = 0; i < self->nLevels - 1; i++) {
-        char *name = nGlobalization_GetStringTag(D_00532AF8[(unsigned)i].name);
-        rec = &self->recs[(unsigned)i];
-        cAgentData_UpdateLevelObjectives(self, name, rec);
-        rec->tC = D_00532B98[(unsigned)i].b;
-        rec->t8 = D_00532B98[(unsigned)i].a;
-        if (rec->tC <= 0) rec->t4 = -1;
-        if (reset) {
-            if (rec->t0 > 0 && rec->t0 <= rec->t8) self->n40++;
-            if (rec->t4 > 0 && rec->t4 <= rec->tC) self->n44++;
-            if (rec->i14 == 0) self->n48++;
-            if (rec->i10 == 0) self->n4C++;
-        }
-    }
-    { int j; for (j = 0; j < 9; j++) self->unkB08[j] = 0; }
-    self->iB5C = 0;
-    cScriptInterpreter_CallFunction(D_00555070, D_004B92E0, 1, self);
-    cAgentData_UpdateAchievements(self, x);
-    cScriptInterpreter_CallFunction(D_00555070, D_004B92E0, 1, self);
-    cAgentData_UpdateAchievements(self, x);
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00335E50(void) {}
-#undef D_00532AF8 /* merge_units */
-#undef nGlobalization_GetStringTag /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00335E50 */
-
-/* merge_units: begin func_00336060 */
-#pragma push /* merge_units */
-extern char D_00499C71[];
-char *cAgentData_GetLevelPrefix(int unused, char *s)
-{
-    int i = 0;
-    int len = strlen(s) - 1;
-    char c;
-    D_00532990[0] = s[0];
-    D_00532991[0] = s[1];
-    D_00532992[0] = s[2];
-    i += 3;
-    c = s[len];
-    if (D_00499C71[c] & 4) {
-        D_00532990[i++] = c;
-    }
-    D_00532990[i] = 0;
-    return D_00532990;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00336060(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_00336060 */
-
-/* merge_units: begin func_00336110 */
-#pragma push /* merge_units */
-typedef struct { char pad[0xB50]; int* p; } T36110;
-extern void* D_004FFC04;
-extern char* App_GetAgentRankGate(void* p);
-extern char* nGlobalization_GetString_charP(char* key);
-char* AgentData_GetRankText(T36110* self)
-{
-    char buf[16];
-    char* r = App_GetAgentRankGate(D_004FFC04);
-    if (r)
-        return r;
-    sprintf(buf, "S_%s", *self->p);
-    return nGlobalization_GetString_charP(buf);
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00336110(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_00336110 */
-
-/* merge_units: begin func_00336170 */
-#pragma push /* merge_units */
-#include "AgentData_types.h"
-
-extern void* cGameFrontEnd_GetPlayerLevelName(void*);
-/* Returns the global lookup result if set, else the object's embedded member at +0x8AC. */
-void* cAgentData_GetUserName(char* p) { void* r = cGameFrontEnd_GetPlayerLevelName(D_004FFC04); if (r) return r; return p + 0x8AC; }
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00336170(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_00336170 */
-
-/* merge_units: begin func_003361B0 */
-#pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * cAgentData reset.
- */
-
-
-struct Agent_61E0;
-#if 0 /* merge_units */
-extern void cAgentData_Reset(struct Agent_61E0* agent);
-#endif /* merge_units */
-void cAgentData_Reset(); /* merge_units */
-
-
-
-
-/* Full reset plus three additional flag bytes. */
-void cAgentData_Clear(cAgentData* agent) {
-    cAgentData_Reset((struct Agent_61E0*)agent);
-    agent->unk8AC = 0;
-    agent->unk8BC = 0;
-    agent->unk8CC = 0;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003361B0(void) {}
-#pragma pop /* merge_units */
-/* merge_units: end func_003361B0 */
-
-/* merge_units: begin func_003361E0 */
-#pragma push /* merge_units */
-typedef struct { int unk0; int count; char* data; } BV_61E0;
-typedef struct { unsigned char flag; char pad[3]; BV_61E0 v; int pad10; } E20_61E0;
-typedef struct { int unk0; int count; E20_61E0* data; int pad; } V16_61E0;
-typedef struct { int w[8]; } Lvl_61E0;
-typedef struct { int capacity; unsigned int count; Lvl_61E0* data; } LvlVec_61E0;
-
-typedef struct Agent_61E0 {
-    char pad00[0x08];
-    int stats[31];
-    unsigned int objectiveBits[8];
-    unsigned int missionBits[8];
-    LvlVec_61E0 levels;
-    char padD0[0xD8 - 0xD0];
-    int unkD8;
-    char padDC[0xAA8 - 0xDC];
-    V16_61E0 lists[5];
-    BV_61E0 bytes;
-    int padB04;
-    int unkB08[9];
-    int unkB2C[9];
-    int unkB50;
-    char padB54[0xB68 - 0xB54];
-    unsigned char unkB68;
-    char padB69[3];
-    int unkB6C;
-    unsigned char unkB70;
-    unsigned char unkB71;
-    unsigned char unkB72;
-    unsigned char padB73;
-    unsigned char unkB74;
-} Agent_61E0;
-
-extern int g_LevelRowCount;
-#if 0 /* merge_units */
-int cArray_eRequirementState_Size(BV_61E0* v);
-#endif /* merge_units */
-int cArray_eRequirementState_Size(); /* merge_units */
-
-
-
-
-#if 0 /* merge_units */
-char* cArray_eRequirementState_opIndex(BV_61E0* v, int i);
-#endif /* merge_units */
-char * cArray_eRequirementState_opIndex(); /* merge_units */
-
-
-
-
-void std_vector_imp_tMissionStats_resize(LvlVec_61E0* v, unsigned int n, const Lvl_61E0* value);
-
-void cAgentData_Reset(Agent_61E0* a)
-{
-    int i;
-    int k;
-    int n;
-    Lvl_61E0 e1;
-    Lvl_61E0 e0;
-    for (i = 0; i < 31; i++) a->stats[i] = 0;
-    for (k = 0; k < 5; k++) {
-        int j;
-        for (j = 0; j < a->lists[k].count; j++) {
-            E20_61E0* e = &a->lists[k].data[(unsigned)j];
-            int m;
-            e->flag = 0;
-            for (m = 0; m < cArray_eRequirementState_Size(&e->v); m++) *cArray_eRequirementState_opIndex(&e->v, m) = 0;
-        }
-    }
-    for (i = 0; i < a->bytes.count; i++) a->bytes.data[i] = 0;
-    for (i = 0; i < 8; i++) a->objectiveBits[i] = 0;
-    for (i = 0; i < 8; i++) a->missionBits[i] = 0;
-    { int j; for (j = 0; j < 9; j++) a->unkB08[j] = 0; }
-    { int j; for (j = 0; j < 9; j++) a->unkB2C[j] = 0; }
-    a->unkD8 = 0;
-    a->unkB50 = 0;
-    a->unkB71 = 0;
-    a->unkB70 = 0;
-    n = g_LevelRowCount;
-    e1.w[1] = -1;
-    e1.w[0] = -1;
-    e1.w[3] = 0;
-    e1.w[2] = 0;
-    e1.w[4] = -1;
-    e1.w[5] = -1;
-    e0.w[1] = -1;
-    e0.w[0] = -1;
-    e0.w[3] = 0;
-    e0.w[2] = 0;
-    e0.w[4] = -1;
-    e0.w[5] = -1;
-    std_vector_imp_tMissionStats_resize(&a->levels, 0, &e0);
-    std_vector_imp_tMissionStats_resize(&a->levels, n, &e1);
-    a->unkB72 = 0;
-    a->unkB74 = 0;
-    a->unkB6C = -1;
-    a->unkB68 = 0;
-}
-static inline void merge_flush_func_003361E0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_003361E0 */
-
-/* merge_units: begin func_00336440 */
-#pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Byte-vector accessors.
- */
-
-
-int cArray_eRequirementState_Size(ByteVec* v) {
-    return v->count;
-}
-
-char* cArray_eRequirementState_opIndex(ByteVec* v, int i) {
-    return v->data + i;
-}
-static inline void merge_flush_func_00336440(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00336440 */
-
-/* merge_units: begin func_00336460 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-#include "alloc_guard.h"
-#pragma mpwc_relax on
-
-
-extern "C" {
-int cMemMan_Deallocate(int, int, char *, int);
-int __destroy_array(char * , char *, int, int);
-int std_vector_charPtr_dtor_void_2(char * , int);
-int std_vector_eAchievementState_dtor(char * , int);
-int std_vector_deleter_tMissionStats_dtor(char * , int);
-int operator_delete(char * );
-extern unsigned char g_ProfileLockEnabled;
-extern char cArray_tAchievement_dtor;
-}
-extern "C" char * cAgentData_dtor(char * arg0, long long arg1) {
-    int temp_s2;
-    char * temp_a0;
-    char * temp_a0_2;
-    char * temp_a0_3;
-
-    if (arg0 != NULL) {
-        temp_s2 = F_(arg0, 0x9A4, int);
-        {
-            AllocGuard g;
-        cMemMan_Deallocate(0, temp_s2, "AgentData.cc", 0xE0);
-        }
-        temp_a0 = arg0 + 0xB58;
-        if (temp_a0 != NULL) {
-            std_vector_charPtr_dtor_void_2(temp_a0, -1);
-        }
-        temp_a0_2 = arg0 + 0xAF8;
-        if (temp_a0_2 != NULL) {
-            std_vector_eAchievementState_dtor(temp_a0_2, -1);
-        }
-        __destroy_array(arg0 + 0xAA8, &cArray_tAchievement_dtor, 0x10, 5);
-        temp_a0_3 = arg0 + 0xC4;
-        if ((temp_a0_3 != NULL) && (temp_a0_3 != NULL) && (temp_a0_3 != NULL)) {
-            std_vector_deleter_tMissionStats_dtor(temp_a0_3, 0);
-        }
-        if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
-            operator_delete(arg0);
-        }
-    }
-    return arg0;
-}
-static inline void merge_flush_func_00336460(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00336460 */
+/* merge_units: end func_00334100 */

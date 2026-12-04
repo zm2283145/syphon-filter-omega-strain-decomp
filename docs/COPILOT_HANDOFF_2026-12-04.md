@@ -1,6 +1,66 @@
 # GitHub Copilot handoff · December 4, 2026
 
-## Current continuation: shared APIs and legacy resynthesis
+## Current continuation: void results and native template aliases
+
+The continuation from `9a8e35d1` retains **48 reductions: 4,574 -> 4,526
+units**, or 412 fewer than the original 4,938. There are 41 accepted groups
+across 33 modules. AgentData decreases **26 -> 21**; other gains include human
+(five), scriptManager (four), humanIk, humanAnimData and gameobj (two each).
+These remain partial consolidations. The inventory still confirms **69
+complete original-path modules**, plus five explicitly inferred completions,
+and requires no layout moves.
+
+A compatibility call macro no longer tries to cast a canonical `void` result
+to an old integer or pointer declaration. Ignored calls can compile; a caller
+that needs a value still fails. Valid nonvoid conversions are unchanged.
+This enables broader merges without inventing return values or changing any
+byte, section-ownership or placement check.
+
+AgentData shares the actual rank/range row layouts and constructor/lookup
+APIs, types the requirement callers, and uses the existing void deallocation
+API. Declared-base and declared-vtable destructor helpers retain real pointer
+results and pointer-table declarations instead of conflicting provisional
+views. The partial progression view is now `AgentDataLayout`, distinct from
+the original `cAgentData` C++ class; the constructor keeps its native names.
+
+The matcher parses quoted literal C++ linker aliases and honors explicit
+`config/extra.ld` assignments for weak functions deliberately emitted in
+`.dtors_drop`. Section-aware partial linking uses the same rule before
+discarding those helpers. Retained functions, strong definitions, data and
+unconfigured helpers are not redirected. This fixes a false constructor link
+boundary and permits the destructor/constructor group at `00335830-00336700`.
+The next wider group still lacks a unique retail data anchor; do not guess it.
+Early rank/requirement boundaries still differ in code, and later resize/swap
+APIs still conflict. Continue bounded repairs only while diagnostics improve.
+
+The complete final-path image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+All **14,348 functions and 3,660,472 code bytes** remain matched. Data remains
+**339,640 / 339,664 bytes**, including the unchanged 24-byte padding gap.
+The canonical/native audit covers **5,021 exact inputs**, with `configure.py`
+checked separately, and explicitly rebuilds **87 changed-header consumers**.
+Fifteen repaired/renamed definition units individually match, and **73 focused
+regressions** pass, including rejection of value-using void calls and
+partial/final-link relocation checks. Compilers run only in isolated WSL.
+Windows rules are refreshed without compiler execution.
+
+The separate naming agent recovers `cCharActionMsg_ObjectId_Int_dtor_2` at
+`00186670`, originally `__dt__Q27nMSGLIB27cCharActionMsg_ObjectId_IntFv`.
+Named ObjectId_Int vtable slot 2 corresponds in both prototypes; all 112 body
+bytes agree after resolving vtable/call addresses. The named retail Clone
+independently installs `D_004E0180`. Its vtable is embedded in human source.
+The unsuffixed copy at `0024FB50` remains distinct. Anonymous reported
+functions decrease **1,099 -> 1,098**.
+
+Evidence is preserved under
+`build/agents/copilot_source_merge_20261204_goal/apiclean2/`: accepted plan,
+broad and refreshed AgentData scans, controls, naming evidence, regression
+logs, final-path receipt and layout inventory. The broader scan checks 300
+eligible runs; its accepted groups plus the refreshed constructor result
+produce the verified batch. A concluding pass will check the remaining runs
+with the new alias strategy after publication.
+
+## Previous continuation: shared APIs and legacy resynthesis
 
 The follow-up to `ca239678` retains **11 reductions: 4,585 -> 4,574 units**.
 Four accepted groups absorb fifteen units. Checkpoint decreases **7 -> 1**

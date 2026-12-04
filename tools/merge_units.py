@@ -502,7 +502,8 @@ def object_macro(name, vals):
 def call_macro(name, mine, theirs):
     """A function-like macro that calls name with the prototype already in scope
     (theirs), converting the arguments to it and the result to the block's
-    own return type (mine): `#define f(a0) ((T)f((U)(a0)))`. None if the
+    own return type (mine), unless the callee returns void:
+    `#define f(a0) ((T)f((U)(a0)))`. None if the
     prototypes do not have the same number of parameters."""
     a, b = split_proto(name, mine), split_proto(name, theirs)
     if not a or not b or len(a[1]) != len(b[1]) or a[2] or b[2]:
@@ -513,7 +514,7 @@ def call_macro(name, mine, theirs):
     call = ", ".join(f"({' '.join(tb)})({x})" if ta != tb else f"({x})"
                      for x, ta, tb in zip(args, a[1], b[1]))
     body = f"{name}({call})"
-    if a[0] != b[0]:
+    if a[0] != b[0] and b[0] != ["void"]:
         body = f"({' '.join(a[0])})" + body
     return f"#define {name}({', '.join(args)}) ({body})"
 
@@ -1194,13 +1195,14 @@ class Checker:
         self.cm = cm
         self.rom = (ROOT / "build" / "orig" / "SCUS_972.64.rom").read_bytes()
         self.names, _ = cm.symbols()
+        self.explicit_aliases = cm.absolute_symbols((ROOT / "config" / "extra.ld").read_text())
         # symbols the build's link gets from these scripts (addresses outside the
         # executable, data inside C-owned blocks)
         for f in (ROOT / "config" / "extra.ld", ROOT / "build" / "undefined_syms_auto.txt",
                   ROOT / "build" / "undefined_funcs_auto.txt"):
             if f.exists():
-                for m in re.finditer(r"^\s*([A-Za-z_.$][\w.$]*)\s*=\s*(0x[0-9A-Fa-f]+)\s*;", f.read_text(), re.M):
-                    self.names.setdefault(m.group(1), int(m.group(2), 16))
+                for name, address in cm.absolute_symbols(f.read_text()).items():
+                    self.names.setdefault(name, address)
         self.segs, self.end_off = segs, end_off
         self.section_aware = section_aware
         path = ROOT / "config" / "section_layouts.json"
@@ -1262,6 +1264,8 @@ class Checker:
             with open(obj, "rb") as fh:
                 e = ELFFile(fh)
                 syms = list(e.get_section_by_name(".symtab").iter_symbols())
+                forced_aliases = self.cm.discarded_function_aliases(
+                    syms, [section.name for section in e.iter_sections()], self.explicit_aliases)
                 undef = sorted({s.name for s in syms if s["st_shndx"] == "SHN_UNDEF" and s.name})
                 common = [s.name for s in syms if s["st_shndx"] == "SHN_COMMON"]
                 # like the build's link script: .text* .data* .rodata* .sdata* are linked, the rest
@@ -1300,6 +1304,8 @@ class Checker:
                 a = self.addr_of(n)
                 if a is not None:  # else only used by discarded sections, or the link fails
                     lines.append(f"    \"{n}\" = {a:#x};")  # quoted: C++ names may hold any character
+            for name, address in sorted(forced_aliases.items()):
+                lines.append(f'    "{name}" = {address:#x};')
             lines.append(f"    .text {start:#x} : {{ *(.text*) }}")
             pstart = pend = None
             if layout is not None:

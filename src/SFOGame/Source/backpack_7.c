@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/backpack: 7 files, 00256D50-00257230
+ * SFOGame/Source/backpack: 9 files, 00256D50-00257290
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -69,6 +69,7 @@ extern char D_004F7F48[];
 Crate** std_vector_cBackpackPtr_opIndex(CrateVec* v, int i);
 #endif /* merge_units */
 #define std_vector_cBackpackPtr_opIndex(a0, a1) ((Crate * *)std_vector_cBackpackPtr_opIndex((PtrVec *)(a0), (a1))) /* merge_units */
+
 
 
 void cBackpack_ResetCrates(void);
@@ -192,7 +193,7 @@ void cBackpack_InitCrate(G3S_00256FD0* s) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00256FD0(void) {}
+static inline void merge_flush_func_00256FD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00256FD0 */
 
@@ -206,6 +207,7 @@ extern unsigned char g_IsMultiplayer;
 extern G3L_00257040* g_BackpackList;
 #endif /* merge_units */
 #define g_BackpackList (*(G3L_00257040 **)&g_BackpackList) /* merge_units */
+
 
 
 void func_00257040(int x) {
@@ -222,8 +224,8 @@ void func_00257040(int x) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00257040(void) {}
 #undef g_BackpackList /* merge_units */
+static inline void merge_flush_func_00257040(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00257040 */
 
@@ -240,12 +242,13 @@ extern BackpackRegistry*g_BackpackList;
 
 
 
+
 void cBackpack_Remove(BackpackEntry*);void ResetInteractBoxes(void);
 static inline int Identity(int n){return n;}
 void cBackpack_RemoveAll(void){BackpackRegistry*list=g_BackpackList;int i;for(i=0;i<list->count;i++){int offset=i<<2;int base=(int)list->items;BackpackEntry*p=*(BackpackEntry**)(base+offset);if(!p->active){i--;cBackpack_Remove(p);}}cBackpack_ResetCrates();ResetInteractBoxes();}
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002570C0(void) {}
 #undef g_BackpackList /* merge_units */
+static inline void merge_flush_func_002570C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002570C0 */
 
@@ -259,6 +262,7 @@ extern BackpackRegistry_00257150*g_BackpackList;
 #endif /* merge_units */
 #define g_BackpackList (*(BackpackRegistry_00257150 **)&g_BackpackList) /* merge_units */
 
+
 extern int D_004F7F70;extern char D_004A7B50[];
 void nGobjManager_RemoveGOBJ(void*);void cSystem_ActualScheduleDelete(void*,float);
 #if 0 /* merge_units */
@@ -266,6 +270,7 @@ void cArray_cBackpackPtr_dtor(BackpackRegistry_00257150*,int);
 #endif /* merge_units */
 void* cArray_cBackpackPtr_dtor(void* self, short deleteFlag); /* merge_units */
 #define cArray_cBackpackPtr_dtor(a0, a1) ((void)cArray_cBackpackPtr_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 
 void cTimerDisable_ctor(int*);void cTimerDisable_dtor(int*,int);void cMemMan_Deallocate(int,void*,char*,int);
 void cBackpack_Reset(void){
@@ -288,3 +293,81 @@ DEFINE_BASE_DTOR_CHAIN(cArray_cBackpackPtr_dtor, std_vector_imp_cBackpackPtr_1_d
 static inline void merge_flush_func_00257230(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00257230 */
+
+/* merge_units: begin func_00257290 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "buf_holder_dtor.h"
+#pragma pop
+
+#pragma cplusplus on
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_cBackpackPtr_1_dtor)
+static inline void merge_flush_func_00257290(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00257290 */
+
+/* merge_units: begin func_00257380 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#if 0 /* merge_units */
+int Alloc_Lock(int);
+#endif /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
+
+                                    
+#if 0 /* merge_units */
+int EnableIntc(int);
+#endif /* merge_units */
+#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+
+                                  
+int cMemMan_Allocate(int, int, int *, int);                      
+int cArrayCapacity_Int(int *);                           
+int std_vector_cBackpackPtr_reserve(int , int);                       
+int std_vector_cBackpackPtr_ctor(int );                            
+#if 0 /* merge_units */
+extern int D_004A7B50;
+#endif /* merge_units */
+#define D_004A7B50 (*(int*)&D_004A7B50) /* merge_units */
+
+#if 0 /* merge_units */
+extern int g_BackpackList;
+#endif /* merge_units */
+#define g_BackpackList (*(int*)&g_BackpackList) /* merge_units */
+
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+
+void cBackpack_InitLevel(void) {
+    int sp2C;
+    int temp_s0;
+
+    if (g_ProfileLockEnabled != 0) {
+        Alloc_Lock(9);
+    }
+    g_ProfileLockDepth += 1;
+    temp_s0 = cMemMan_Allocate(0, 0x10, &D_004A7B50, 0x17D);
+    if (g_ProfileLockEnabled != 0) {
+        EnableIntc(9);
+    }
+    g_ProfileLockDepth -= 1;
+    if (temp_s0 != NULL) {
+        sp2C = 0x14;
+        std_vector_cBackpackPtr_ctor(temp_s0);
+        std_vector_cBackpackPtr_reserve(temp_s0, cArrayCapacity_Int(&sp2C));
+        F_(temp_s0, 0xC, signed char) = 1;
+    }
+    g_BackpackList = temp_s0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+#undef D_004A7B50 /* merge_units */
+#undef g_BackpackList /* merge_units */
+static inline void merge_flush_func_00257380(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00257380 */

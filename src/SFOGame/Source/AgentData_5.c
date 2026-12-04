@@ -318,7 +318,7 @@ static inline void merge_flush_func_0032F2E0(void) {}
  */
 
 
-extern int cAgentData_UnlockPart(cAgentData* agent, int part);
+extern int cAgentData_UnlockPart(AgentDataLayout* agent, int part);
 
 int Script_cAgentData_UnlockPart(AgentScriptArg* args) {
     int part[1];
@@ -443,14 +443,14 @@ static inline void merge_flush_func_0032F510(void) {}
  */
 
 
-extern unsigned char cAgentData_IsObjectiveComplete(cAgentData* agent, int key);
+extern unsigned char cAgentData_IsObjectiveComplete(AgentDataLayout* agent, int key);
 extern int g_HumanActorClassKey;
 extern AgentGObj* cGOBJ_SOBJ_convert(int handle);
 extern unsigned char Global_IsObjectiveComplete(AgentGObj* gobj, int key);
-extern unsigned char cAgentData_HasBonusLevel(cAgentData* agent, int level);
-extern void cAgentData_UnlockLevel(cAgentData* agent, int level);
-extern void cAgentData_UnlockWeapon(cAgentData* agent, int weapon);
-extern cAgentData* cHuman_GetAgentData(AgentGObj* gobj);
+extern unsigned char cAgentData_HasBonusLevel(AgentDataLayout* agent, int level);
+extern void cAgentData_UnlockLevel(AgentDataLayout* agent, int level);
+extern void cAgentData_UnlockWeapon(AgentDataLayout* agent, int weapon);
+extern AgentDataLayout* cHuman_GetAgentData(AgentGObj* gobj);
 
 int Script_cAgentData_UnlockWeapon(AgentScriptArg* args) {
     int weapon[1];

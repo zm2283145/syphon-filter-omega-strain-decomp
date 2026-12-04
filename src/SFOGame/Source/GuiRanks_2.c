@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiRanks: 5 files, 0034E5A0-0034E760
+ * SFOGame/Source/GuiRanks: 6 files, 0034E5A0-0034E890
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -24,6 +24,7 @@ extern A34E5* cGameSystem_GetAgentData(char*, int);
 void* cGameSystem_GetAgentData(void* list, int index); /* merge_units */
 #define cGameSystem_GetAgentData(a0, a1) ((A34E5 *)cGameSystem_GetAgentData((void *)(a0), (a1))) /* merge_units */
 
+
 extern int Gui_Canvas(void);
 extern void GuiWidget_SendMessage(O34E5*, int, int, int, int);
 extern int Gui_Manager(void);
@@ -39,6 +40,7 @@ extern T34E5* cAgentData_GetRanks(void);
 #endif /* merge_units */
 int cAgentData_GetRanks(void); /* merge_units */
 #define cAgentData_GetRanks() ((T34E5 *)cAgentData_GetRanks()) /* merge_units */
+
 
 extern G34E5* D_004FFC04;
 extern void GuiSlideShow_AddSlide(void*, int, char*, int, char*);
@@ -106,11 +108,13 @@ extern int GuiTextListWidget_GetItemId(void* key);
 #endif /* merge_units */
 #define GuiTextListWidget_GetItemId(a0) (GuiTextListWidget_GetItemId((a0))) /* merge_units */
 
+
 extern void* cGameSystem_GetAgentData(void* list, int index);
 #if 0 /* merge_units */
 extern EntryTable* cAgentData_GetRanks(void);
 #endif /* merge_units */
 #define cAgentData_GetRanks() ((EntryTable *)cAgentData_GetRanks()) /* merge_units */
+
 
 
 
@@ -142,7 +146,12 @@ static inline void merge_flush_func_0034E770(void) {} /* merge_units */
 #include "loose03_types.h"
 
 extern char D_004DED50[];       /* vtable */
+#if 0 /* merge_units */
 extern int GuiPersonnelScreen_ctor(GuiPersonnelScreen*);
+#endif /* merge_units */
+void GuiPersonnelScreen_ctor(void* self); /* merge_units */
+#define GuiPersonnelScreen_ctor(a0) (GuiPersonnelScreen_ctor((void *)(a0))) /* merge_units */
+
 
 /* GuiPersonnelScreen subclass constructor (unk64 = 6). */
 GuiPersonnelScreen* GuiRanks_ctor(GuiPersonnelScreen* self) {
@@ -151,6 +160,7 @@ GuiPersonnelScreen* GuiRanks_ctor(GuiPersonnelScreen* self) {
     self->unk64 = 6;
     return self;
 }
+#undef GuiPersonnelScreen_ctor /* merge_units */
 static inline void merge_flush_func_0034E7F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034E7F0 */
@@ -165,3 +175,14 @@ DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_34E830, D_004DF0B0, GuiWidget_dt
 static inline void merge_flush_func_0034E830(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034E830 */
+
+/* merge_units: begin func_0034E890 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_new.h"
+
+extern "C" { char D_004BA970[] = "guiWidget.hh"; }
+DEFINE_GUARDED_NEW_VT_INT(ConcreteWidgetClassRep_GuiRanks_Create, 0x6C, D_004BA970, GuiPersonnelScreen_ctor, D_004DED50, 0x64, 6)
+static inline void merge_flush_func_0034E890(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0034E890 */

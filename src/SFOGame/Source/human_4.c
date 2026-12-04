@@ -12,7 +12,7 @@
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(func_00186670, D_004E0180, D_004E0840, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_ObjectId_Int_dtor_2, D_004E0180, D_004E0840, cMessage_dtor)
 static inline void merge_flush_func_00186670(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00186670 */

@@ -13476,3 +13476,4 @@ D_00542940 = 0x00542940;
 cLightSrc_Update = 0x001479A0; // type:func
 cSpecFx_SfxUpdate = 0x00147A00; // type:func
 cSpecFx_SfxRender = 0x00147A10; // type:func
+cCharActionMsg_ObjectId_Int_dtor_2 = 0x00186670; // type:func

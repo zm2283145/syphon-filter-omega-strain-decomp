@@ -64,6 +64,25 @@ different prototypes, C and C++ blocks declaring the same function). Make the
 prototypes agree (a shared header) and rerun; `-v` prints the compiler's first
 error for every split.
 
+When the canonical callee returns `void`, a compatibility call macro keeps
+that void expression instead of casting it to a provisional integer or pointer
+result. Ignored calls can then compile; a caller that actually needs a value
+still fails, and every candidate remains subject to the full byte check.
+Nested null-destructor helpers offer `*_DECLARED_BASE` forms when the base's
+real declaration is already in scope; the existing defaults are unchanged.
+The two-level base-destructor helper likewise offers a `*_DECLARED_VTABLES`
+form for real pointer-table declarations instead of provisional byte arrays.
+
+Literal linker aliases include quoted native C++ names. The checker also
+honors `config/extra.ld` assignments for weak functions deliberately emitted
+in `.dtors_drop`, matching the complete build's linker semantics. Section-aware
+partial linking uses the same rule before discarding those helper sections.
+It does not
+redirect retained functions, strong definitions, data or unconfigured helpers.
+All emitted code and owned data still have to match. Keep partial field views
+under distinct names, such as `AgentDataLayout`, so they do not rename or
+redefine the constructor's actual C++ class and break those native aliases.
+
 Resynthesis also replaces older untagged empty `merge_flush_<block>` helpers
 with tagged helpers under the same block pragmas. This prevents a preceding
 function-generating macro from being mistaken for a conflicting static

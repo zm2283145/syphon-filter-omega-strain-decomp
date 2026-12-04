@@ -1,13 +1,42 @@
 /*
- * lib/libmpeg: 6 files, 0010A008-0010A1B0
+ * lib/libmpeg: 7 files, 00109F70-0010A008
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_00109F70 */
+typedef struct {
+    unsigned long buf;
+    int pad8;
+    unsigned char *ptr;
+    unsigned int bits;
+    int pad14;
+    unsigned long pos;
+    unsigned char *start;
+    unsigned char *end;
+} BitStream9f70;
+
+void _sysbitFlush(BitStream9f70 *s, int n)
+{
+    s->buf <<= n;
+    s->bits -= n;
+    while (s->bits <= 56) {
+        s->buf |= (unsigned long)*s->ptr++ << (56 - s->bits);
+        if (s->ptr >= s->end) s->ptr = s->start;
+        s->bits += 8;
+    }
+    s->pos += n;
+}
+/* merge_units: end func_00109F70 */
+
 /* merge_units: begin func_0010A008 */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 int _sysbitNext();                                
-int _sysbitFlush(int, int);                            
+#if 0 /* merge_units */
+int _sysbitFlush(int, int);
+#endif /* merge_units */
+#define _sysbitFlush(a0, a1) (_sysbitFlush((BitStream9f70 *)(a0), (a1))) /* merge_units */
+                            
 
 int _sysbitGet(int arg0, int arg1) {
     int temp_s2;
@@ -16,6 +45,7 @@ int _sysbitGet(int arg0, int arg1) {
     _sysbitFlush(arg0, arg1);
     return temp_s2;
 }
+#undef _sysbitFlush /* merge_units */
 /* merge_units: end func_0010A008 */
 
 /* merge_units: begin func_0010A058 */
@@ -24,6 +54,7 @@ int _sysbitGet(int arg0, int arg1) {
 #if 0 /* merge_units */
 int _sysbitNext(int, int);
 #endif /* merge_units */
+
                             
 
 int _sysbitMarker(int arg0) {
@@ -51,7 +82,8 @@ typedef struct {
 #if 0 /* merge_units */
 extern void _sysbitFlush(BitStreamA0A0 *s, int n);
 #endif /* merge_units */
-#define _sysbitFlush(a0, a1) ((void)_sysbitFlush((int)(a0), (a1))) /* merge_units */
+#define _sysbitFlush(a0, a1) (_sysbitFlush((BitStream9f70 *)(a0), (a1))) /* merge_units */
+
 
 
 void _sysbitJump(BitStreamA0A0 *s, int n)

@@ -13,6 +13,7 @@
  */
 
 #include "loose03_types.h"
+#include "AgentData_types.h"
 
 /* Inserts count copies of *value at pos (vector insert). */
 extern int std_vector_imp_tRankInfo_insert(Vec36* v, Elem36* pos, int count, Elem36* value);
@@ -26,11 +27,10 @@ int cArray_tRankInfo_PushBackActual(Vec36* v, Elem36* value) {
 
 /* merge_units: begin func_0032EB00 */
 #pragma push /* merge_units */
-typedef struct { int a; int index; int b; int c; char name[16]; int key; } R2EB00;
 extern char* strncpy(char* d, const char* s, unsigned int n);
 extern int sprintf(char* buf, const char* fmt, ...);
-extern int nGlobalization_GetStringIndex(char* key);
-R2EB00* cAgentData_tRankInfo_ctor(R2EB00* r, int a, int b, int c, int index, const char* name)
+extern int nGlobalization_GetStringIndex(const char* key);
+AgentRankInfo* cAgentData_tRankInfo_ctor(AgentRankInfo* r, int a, int b, int c, int index, const char* name)
 {
     char buf[16];
     r->a = a;

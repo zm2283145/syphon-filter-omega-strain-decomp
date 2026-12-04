@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GameGOBJ: 3 files, 00210780-00210890
+ * SFOGame/Source/GameGOBJ: 4 files, 00210780-00210940
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -42,7 +42,11 @@ extern void NetRegisterRemoteObjectCallback(int h, void* a, void* b, void* c);
 extern int D_0048AAE8;
 extern void func_002106F0();
 extern void func_00210620();
+#if 0 /* merge_units */
 extern void func_00210780();
+#endif /* merge_units */
+#define func_00210780() (func_00210780()) /* merge_units */
+
 void tGimmeTheElevatorMenu_NetRegister(void)
 {
     int out[1];
@@ -55,6 +59,7 @@ void tGimmeTheElevatorMenu_NetRegister(void)
         NetRegisterStructure(&D_0048AAE8, "tGimmeTheElevatorMenu", 8) == 0)
         NetRegisterRemoteObjectCallback(D_0048AAE8, func_002106F0, func_00210620, func_00210780);
 }
+#undef func_00210780 /* merge_units */
 static inline void merge_flush_func_002107F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002107F0 */
@@ -88,3 +93,66 @@ int Script_cSoundGOBJ_KillSnd(void** arg0) {
 static inline void merge_flush_func_00210890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00210890 */
+
+/* merge_units: begin func_00210940 */
+#pragma push /* merge_units */
+#define NULL 0
+#pragma mpwc_relax on
+#if 0 /* merge_units */
+int QueueMessage_cMessageR_cSystemP_int(char **, char *, int);
+#endif /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (a2))) /* merge_units */
+                         
+#if 0 /* merge_units */
+int cPlaySoundMsg_ctor_cSndFxR(char **, char * , char * );
+#endif /* merge_units */
+#define cPlaySoundMsg_ctor_cSndFxR(a0, a1, a2) (cPlaySoundMsg_ctor_cSndFxR((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
+  
+#if 0 /* merge_units */
+int cMessage_dtor(char **, int);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
+                           
+#if 0 /* merge_units */
+int cFileMan_dtor(char *, int);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) ((int)cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
+                            
+extern char D_004DAE30;
+#if 0 /* merge_units */
+extern char g_Game;
+#endif /* merge_units */
+#define g_Game (*(char*)&g_Game) /* merge_units */
+
+extern char func_001C6700;
+
+#pragma opt_common_subs off
+int Script_cSoundGOBJ_Trigger(void **arg0) {
+    struct { char * f10[8]; signed char f30[88]; int f88[39]; int f124[43]; } sl;
+    char * temp_v1;
+    char * var_a2;
+
+    temp_v1 = *arg0;
+    var_a2 = (F_(temp_v1, 0x1F2, unsigned char) != 0) ? temp_v1 : NULL;
+    if (F_(temp_v1, 0x1F0, unsigned char) == 0) {
+        F_(temp_v1, 0x1F0, unsigned char) = 1U;
+        cPlaySoundMsg_ctor_cSndFxR(sl.f10, temp_v1 + 0x60, var_a2);
+        if (&func_001C6700 == NULL) {
+            sl.f30[0] = 1;
+        }
+        QueueMessage_cMessageR_cSystemP_int(sl.f10, &g_Game, 1);
+        sl.f10[0] = &D_004DAE30;
+        cFileMan_dtor(sl.f124, -1);
+        cFileMan_dtor(sl.f88, -1);
+        cMessage_dtor(sl.f10, 0);
+    }
+    return 0;
+}
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef cPlaySoundMsg_ctor_cSndFxR /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef cFileMan_dtor /* merge_units */
+#undef g_Game /* merge_units */
+static inline void merge_flush_func_00210940(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00210940 */

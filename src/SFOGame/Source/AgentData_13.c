@@ -551,10 +551,10 @@ static inline void merge_flush_func_003330C0(void) {} /* merge_units */
  */
 
 
-extern unsigned char* cAgentData_FindRequirement(int a0, int a1, int a2);
+#include "AgentData_types.h"
 
 /* Looks up a flag byte and sets it if it is still clear. */
-void cAgentData_UnlockRequirement(int a0, int a1, int a2) {
+void cAgentData_UnlockRequirement(AgentRanges* a0, unsigned char a1, const char* a2) {
     unsigned char* flag = cAgentData_FindRequirement(a0, a1, a2);
     if (flag != 0 && *flag == 0) {
         *flag = 1;

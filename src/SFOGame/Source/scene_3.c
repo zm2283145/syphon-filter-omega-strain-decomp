@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/scene: 5 files, 0013D8A0-0013D940
+ * SFOGame/Source/scene: 7 files, 0013D8A0-0013DAD0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -17,11 +17,13 @@ void std_list_deleter_voidPtr_begin_void(It_D8A0*, int);
 void std_list_deleter_voidPtr_begin_void(void*, int); /* merge_units */
 #define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_list_deleter_voidPtr_end_void(It_D8A0*, int);
 #endif /* merge_units */
 void std_list_deleter_voidPtr_end_void(void*, int); /* merge_units */
 #define std_list_deleter_voidPtr_end_void(a0, a1) (std_list_deleter_voidPtr_end_void((void *)(a0), (a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void std_list_cScenePtr_generic_iterator_ctor(It_D8A0*, It_D8A0*);
@@ -29,7 +31,14 @@ void std_list_cScenePtr_generic_iterator_ctor(It_D8A0*, It_D8A0*);
 Word* std_list_cScenePtr_generic_iterator_ctor(Word* dst, Word* src); /* merge_units */
 #define std_list_cScenePtr_generic_iterator_ctor(a0, a1) ((void)std_list_cScenePtr_generic_iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
+
+#if 0 /* merge_units */
 int cScene_UpdateActivation(int);
+#endif /* merge_units */
+struct cScene; /* merge_units */
+void cScene_UpdateActivation(cScene* self); /* merge_units */
+#define cScene_UpdateActivation(a0) (cScene_UpdateActivation((cScene *)(a0))) /* merge_units */
+
 }
 /* run cScene_UpdateActivation over every entry of the list (begin/end iterators) */
 #pragma push
@@ -63,6 +72,7 @@ extern "C" void cSceneManager_UpdateActivation(int l)
 #undef std_list_deleter_voidPtr_begin_void /* merge_units */
 #undef std_list_deleter_voidPtr_end_void /* merge_units */
 #undef std_list_cScenePtr_generic_iterator_ctor /* merge_units */
+#undef cScene_UpdateActivation /* merge_units */
 static inline void merge_flush_game_13D8A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end game_13D8A0 */
@@ -95,15 +105,18 @@ void std_list_deleter_voidPtr_begin_void(It_D950*, int);
 #endif /* merge_units */
 #define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_list_deleter_voidPtr_end_void(It_D950*, int);
 #endif /* merge_units */
 #define std_list_deleter_voidPtr_end_void(a0, a1) (std_list_deleter_voidPtr_end_void((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_list_cScenePtr_generic_iterator_ctor(It_D950*, It_D950*);
 #endif /* merge_units */
 #define std_list_cScenePtr_generic_iterator_ctor(a0, a1) ((void)std_list_cScenePtr_generic_iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
+
 
 
 int cScene_Render(int);
@@ -151,7 +164,11 @@ extern signed char D_004EA100;
 extern int D_004EA108;
 extern ScalarCollection D_004EA118;
 extern void std_list_deleter_voidPtr_ctor_void(ScalarCollection* c);
+#if 0 /* merge_units */
 extern void cSceneManager_dtor(void);
+#endif /* merge_units */
+void* cSceneManager_dtor(void* self, short deleteFlag); /* merge_units */
+
 extern void __register_global_object(void* obj, void* dtor, void* link);
 
 /* Returns the lazily constructed static collection at D_004EA118. */
@@ -179,3 +196,155 @@ DEFINE_OBJ_LIST_DTOR(std_list_cScenePtr_dtor)
 static inline void merge_flush_func_0013DA50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0013DA50 */
+
+/* merge_units: begin func_0013DAD0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "base_dtor_chain.h"
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(cSceneManager_dtor, std_list_cScenePtr_dtor)
+static inline void merge_flush_func_0013DAD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013DAD0 */
+
+/* merge_units: begin func_0013DB30 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vslot_pad.h"
+/* cScene::UpdateActivation: when the key object leaves its terrain sector (or a full refresh is
+   forced), switch to the best sector and deactivate the objects of the old activation set that
+   are not in the new one, then activate the new set's objects that were not already active. */
+struct cVector { float x, y, z, w; cVector() {} cVector(const cVector& o); } __attribute__((aligned(16)));
+struct cBox { cVector lo; cVector hi; };
+struct GObj { char pad00[0x2D]; unsigned char active; };
+struct GVec { int count; int cap; GObj** data; };
+union GIter {
+    GObj** p;
+    bool operator==(const GIter& o) const { GObj** b = o.p; GObj** a = p; return a == b; }
+    bool operator!=(const GIter& o) const { return !(*this == o); }
+    GObj*& operator*() const { return *p; }
+    GIter& operator++() { p++; return *this; }
+};
+struct cTerrain { VPAD32(a) virtual cBox* GetBBox(); char pad4[0x1F4 - 4]; GVec activation; };
+struct cKeyObj { VPAD32(a) VPAD16(b) VPAD4(c) VPAD2(d) virtual cVector GetPosition(); char pad4[0x4C]; void* xform; };
+struct cScene { cKeyObj* key; unsigned char forceUpdate; char pad5[3]; cTerrain* keyTerrain; };
+extern "C" {
+void* nGobjManager_GetGOBJList(void);
+cTerrain* nActivation_FindBestSectorInActivation(const cVector& pos, cTerrain* cur);
+cTerrain* nActivation_GetClosestTerrainPiece(const cVector& pos);
+GVec* cTerrain_GetActivationSortedByDist(cTerrain* t, void* xform);
+GIter std_vector_cGOBJPtr_begin(GVec* v);
+GIter std_vector_cGOBJPtr_end(GVec* v);
+GIter cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR(const GIter& s);
+void* GetGOBJActivationMan(void);
+void cGOBJActivationMan_Deactivate(void* m, GObj* g, int mode);
+void cGOBJActivationMan_Activate(void* m, GObj* g, int mode);
+void cScene_UpdateActivation(cScene* self);
+}
+/* VU0 box containment test with branch-likely exits: no C equivalent */
+static inline int InBox(const cVector* p, cBox* b) {
+    cVector* lo = &b->lo;
+    cVector* hi = &b->hi;
+    int r;
+    asm volatile {
+        .set noreorder
+        lqc2 vf2, 0(p)
+        lqc2 vf1, 0(lo)
+        vsub.xyz vf3, vf2, vf1
+        vnop
+        vnop
+        vnop
+        vnop
+        vnop
+        cfc2.ni r, vi17
+        andi r, r, 0xE0
+        bnel r, zero, done
+        addi r, zero, 0
+        lqc2 vf1, 0(hi)
+        vsub.xyz vf3, vf1, vf2
+        vnop
+        vnop
+        vnop
+        vnop
+        vnop
+        cfc2.ni r, vi17
+        andi r, r, 0xE0
+        bnel r, zero, done
+        addi r, zero, 0
+        addi r, zero, 1
+    done:
+        .set reorder
+    }
+    return r;
+}
+static inline GIter Begin(GVec* v) { return cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR(std_vector_cGOBJPtr_begin(v)); }
+static inline GIter End(GVec* v) { return cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR(std_vector_cGOBJPtr_end(v)); }
+
+void cScene_UpdateActivation(cScene* self)
+{
+    const cVector& keyPos = self->key->GetPosition();
+    if (!self->forceUpdate) {
+        if ((unsigned char)InBox(&keyPos, self->keyTerrain->GetBBox()))
+            return;
+    }
+    nGobjManager_GetGOBJList();
+    {
+        cTerrain* newKeyTerrainPiece = nActivation_FindBestSectorInActivation(keyPos, self->keyTerrain);
+        if (!newKeyTerrainPiece) {
+            newKeyTerrainPiece = nActivation_GetClosestTerrainPiece(keyPos);
+            if (!newKeyTerrainPiece) {
+                self->forceUpdate = 1;
+                return;
+            }
+        }
+        if (self->forceUpdate || self->keyTerrain != newKeyTerrainPiece) {
+            cTerrain* old = self->keyTerrain;
+            self->keyTerrain = newKeyTerrainPiece;
+            {
+                GVec& oldActivation = old->activation;
+                GVec& newActivation = *cTerrain_GetActivationSortedByDist(self->keyTerrain, self->key->xform);
+                GIter deactivate;
+                GIter activate;
+                for (deactivate = Begin(&oldActivation); deactivate != End(&oldActivation); ++deactivate) {
+                    unsigned char deactivateFlag = 1;
+                    if (!self->forceUpdate) {
+                        for (activate = Begin(&newActivation); activate != End(&newActivation); ++activate) {
+                            if (*activate == *deactivate) {
+                                deactivateFlag = 0;
+                                break;
+                            }
+                        }
+                    }
+                    if (deactivateFlag && *deactivate && (*deactivate)->active) {
+                        if (self->forceUpdate)
+                            cGOBJActivationMan_Deactivate(GetGOBJActivationMan(), *deactivate, 1);
+                        else
+                            cGOBJActivationMan_Deactivate(GetGOBJActivationMan(), *deactivate, 0);
+                    }
+                }
+                for (activate = Begin(&newActivation); activate != End(&newActivation); ++activate) {
+                    unsigned char activateFlag = 1;
+                    if (!self->forceUpdate) {
+                        for (deactivate = Begin(&oldActivation); deactivate != End(&oldActivation); ++deactivate) {
+                            if (*deactivate == *activate) {
+                                activateFlag = 0;
+                                break;
+                            }
+                        }
+                    }
+                    if (activateFlag && *activate && !(*activate)->active) {
+                        if (self->forceUpdate)
+                            cGOBJActivationMan_Activate(GetGOBJActivationMan(), *activate, 1);
+                        else
+                            cGOBJActivationMan_Activate(GetGOBJActivationMan(), *activate, 0);
+                    }
+                }
+            }
+        }
+    }
+    self->forceUpdate = 0;
+}
+static inline void merge_flush_func_0013DB30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013DB30 */

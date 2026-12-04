@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/humanIk: 8 files, 001DD6A0-001DE2D0
+ * SFOGame/Source/humanIk: 9 files, 001DD6A0-001DF1F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -455,8 +455,18 @@ static inline void merge_flush_func_001DE2D0(void) {} /* merge_units */
 #include "alloc_guard.h"
 /* ReorderList_uint_cQuaternionP_uintP: reorder 16-byte elements in place by an order table (same family as ReorderList_uint_cJointLimitsP_uintP) */
 extern "C" {
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int, int, char*, int);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+
+#if 0 /* merge_units */
 int cMemMan_Deallocate(int, void*, char*, int);
+#endif /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
+
 extern char D_004A0170[];
 }
 template <class T> static inline void Swap1DE3B0(T& a, T& b)
@@ -496,6 +506,8 @@ extern "C" void ReorderList_uint_cQuaternionP_uintP(unsigned int n, Q1DE3B0* dat
         cMemMan_Deallocate(0, tmp, D_004A0170, 0x7C3);
     }
 }
+#undef cMemMan_Allocate /* merge_units */
+#undef cMemMan_Deallocate /* merge_units */
 static inline void merge_flush_func_001DE3B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001DE3B0 */
@@ -507,7 +519,10 @@ static inline void merge_flush_func_001DE3B0(void) {} /* merge_units */
 #pragma pop
 
 /* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
 int cMemMan_Deallocate();
+#endif /* merge_units */
+
 
 #pragma cplusplus on
 
@@ -546,7 +561,7 @@ extern "C" void ReorderList_uint_cJointLimitsP_uintP(unsigned int n, V3* data, u
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001DE5C0(void) {}
+static inline void merge_flush_func_001DE5C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001DE5C0 */
 
@@ -588,7 +603,7 @@ extern "C" void ReorderList_uint_floatP_uintP(unsigned int n, float* data, unsig
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001DE870(void) {}
+static inline void merge_flush_func_001DE870(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001DE870 */
 
@@ -623,7 +638,7 @@ extern "C" void ReorderList_uint_boolP_uintP(unsigned int n, unsigned char* data
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001DEAD0(void) {}
+static inline void merge_flush_func_001DEAD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001DEAD0 */
 
@@ -661,7 +676,7 @@ extern "C" void ReorderList_uint_eAnimSourceP_uintP(unsigned int n, E1DED30* dat
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001DED30(void) {}
+static inline void merge_flush_func_001DED30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001DED30 */
 
@@ -699,6 +714,17 @@ extern "C" void ReorderList_uint_eAnimSourceP_uintP_2(unsigned int n, E1DEF90* d
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001DEF90(void) {}
+static inline void merge_flush_func_001DEF90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001DEF90 */
+
+/* merge_units: begin func_001DF1F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tree_erase3.h"
+
+extern "C" { char D_004A02F8[] = "allocator.hh"; }
+DEFINE_TREE_ERASE3(std_tree_pair_cWeaponSlotPair_value_compare_destroy, 0x10, std_tree_pair_cWeaponSlotPair_value_compare_alloc, std_tree_pair_cWeaponSlotPair_value_compare_node_alloc, cAllocator_pair_cWeaponSlotPair_destroy, cAllocator_node_deallocate_nodeP_uint_2, opDelete_nodeP_int_bool_charP_etc_2, D_004A02F8, 0x64)
+static inline void merge_flush_func_001DF1F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001DF1F0 */

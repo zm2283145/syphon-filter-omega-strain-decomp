@@ -1,11 +1,128 @@
 /*
- * main/NPCInfoObject: range (3 files, 00434E20-004352C0)
+ * Libs/SFOLib/Source/NPCInfoObject: 5 files, 00434BE0-00434E20
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* headers shared by the blocks below */
+/* merge_units: begin func_00434BE0 */
+#pragma push /* merge_units */
 #include "types.h"
+
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+#if 0 /* merge_units */
+int Alloc_Lock(int);
+#endif /* merge_units */
+void Alloc_Lock(int id); /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
+                                    
+#if 0 /* merge_units */
+int EnableIntc(int);
+#endif /* merge_units */
+void EnableIntc(int id); /* merge_units */
+#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+                                  
+#if 0 /* merge_units */
+char * cMemMan_Allocate(int, int, char *, int);
+#endif /* merge_units */
+char* cMemMan_Allocate(...); /* merge_units */
+                      
+int std_tree_pair_tNPCInfoPtr_value_compare_insert_one(char *, char *, void **);                 
+extern char D_004BFCA0;
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+extern char D_00582B50;
+
+#pragma push
+#pragma opt_common_subs off
+void func_00434BE0(int d0, char * arg1, signed char arg2) {
+    struct { char pad40[8]; char * f48; signed char f4C[4]; int f50[4]; } sl;
+    char * temp_s0;
+
+    if (g_ProfileLockEnabled != 0) {
+        Alloc_Lock(9);
+    }
+    g_ProfileLockDepth += 1;
+    temp_s0 = cMemMan_Allocate(0, 0x14, &D_004BFCA0, 0x300);
+    if (g_ProfileLockEnabled != 0) {
+        EnableIntc(9);
+    }
+    g_ProfileLockDepth -= 1;
+    if (temp_s0 != NULL) {
+        F_(temp_s0, 0x4, unsigned char) = F_(arg1, 0x4, unsigned char);
+        F_(temp_s0, 0x0, int) = F_(arg1, 0x0, int);
+        F_(temp_s0, 0x5, unsigned char) = F_(arg1, 0x5, unsigned char);
+        F_(temp_s0, 0x6, unsigned char) = F_(arg1, 0x6, unsigned char);
+        F_(temp_s0, 0xA, unsigned char) = F_(arg1, 0xA, unsigned char);
+        F_(temp_s0, 0x7, unsigned char) = F_(arg1, 0x7, unsigned char);
+        F_(temp_s0, 0xB, unsigned char) = F_(arg1, 0xB, unsigned char);
+        F_(temp_s0, 0x8, unsigned char) = F_(arg1, 0x8, unsigned char);
+        F_(temp_s0, 0xC, unsigned char) = F_(arg1, 0xC, unsigned char);
+        F_(temp_s0, 0x9, unsigned char) = F_(arg1, 0x9, unsigned char);
+        F_(temp_s0, 0xD, unsigned char) = F_(arg1, 0xD, unsigned char);
+        F_(temp_s0, 0x10, int) = F_(arg1, 0x10, int);
+    }
+    sl.f48 = temp_s0;
+    sl.f4C[0] = arg2;
+    std_tree_pair_tNPCInfoPtr_value_compare_insert_one(sl.f50, &D_00582B50, &sl.f48);
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+static inline void merge_flush_func_00434BE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00434BE0 */
+
+/* merge_units: begin func_00434D10 */
+#pragma push /* merge_units */
+#pragma mpwc_relax on
+                      
+#if 0 /* merge_units */
+int std_list_tNPCInfoPtr_push_back(char *, void **);
+#endif /* merge_units */
+int std_list_tNPCInfoPtr_push_back(...); /* merge_units */
+
+extern char D_00582B10;
+
+void func_00434D10(int d0, char * arg1) {
+    char * sp3C;
+    char * temp_s0;
+
+    if (g_ProfileLockEnabled != 0) {
+        Alloc_Lock(9);
+    }
+    g_ProfileLockDepth += 1;
+    temp_s0 = cMemMan_Allocate(0, 0x14, &D_004BFCA0, 0x2F4);
+    if (g_ProfileLockEnabled != 0) {
+        EnableIntc(9);
+    }
+    g_ProfileLockDepth -= 1;
+    if (temp_s0 != NULL) {
+        F_(temp_s0, 0x4, unsigned char) = F_(arg1, 0x4, unsigned char);
+        F_(temp_s0, 0x0, int) = F_(arg1, 0x0, int);
+        F_(temp_s0, 0x5, unsigned char) = F_(arg1, 0x5, unsigned char);
+        F_(temp_s0, 0x6, unsigned char) = F_(arg1, 0x6, unsigned char);
+        F_(temp_s0, 0xA, unsigned char) = F_(arg1, 0xA, unsigned char);
+        F_(temp_s0, 0x7, unsigned char) = F_(arg1, 0x7, unsigned char);
+        F_(temp_s0, 0xB, unsigned char) = F_(arg1, 0xB, unsigned char);
+        F_(temp_s0, 0x8, unsigned char) = F_(arg1, 0x8, unsigned char);
+        F_(temp_s0, 0xC, unsigned char) = F_(arg1, 0xC, unsigned char);
+        F_(temp_s0, 0x9, unsigned char) = F_(arg1, 0x9, unsigned char);
+        F_(temp_s0, 0xD, unsigned char) = F_(arg1, 0xD, unsigned char);
+        F_(temp_s0, 0x10, int) = F_(arg1, 0x10, int);
+    }
+    sp3C = temp_s0;
+    std_list_tNPCInfoPtr_push_back(&D_00582B10, &sp3C);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00434D10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00434D10 */
+
+/* merge_units: begin func_00434E20 */
+#pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
 #include "alloc_guard.h"
@@ -14,11 +131,7 @@
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
 
-/* merge_units: begin func_00434E20 */
-#pragma push /* merge_units */
 #pragma cplusplus on
-#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
-#define NULL 0
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
 
@@ -31,9 +144,7 @@ int std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(...);
                         
                           
                       
-int std_list_tNPCInfoPtr_push_back(...);                      
-extern char D_004BFCA0;
-extern unsigned char g_ProfileLockEnabled;
+int std_list_tNPCInfoPtr_push_back(...);
 extern char D_00582AB0;
 extern char D_00582AD0;
 }
@@ -100,7 +211,7 @@ extern "C" void cNPCInfoObject_AddPendingDeactivate(int d0, char * arg1) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00434E20(void) {}
+static inline void merge_flush_func_00434E20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00434E20 */
 
@@ -170,7 +281,7 @@ extern "C" void cNPCInfoObject_AddPendingActivate(int d0, char * arg1) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00435070(void) {}
+static inline void merge_flush_func_00435070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00435070 */
 
@@ -269,6 +380,6 @@ void cNPCInfoObject_CheckForPendingRelease(void) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_004352C0(void) {}
+static inline void merge_flush_func_004352C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004352C0 */

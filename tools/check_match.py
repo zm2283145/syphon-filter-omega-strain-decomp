@@ -73,12 +73,29 @@ MWFLAGS = ["-c", "-O4,p", "-nostdinc", "-sdatathreshold", "0", "-char", "signed"
 GCCFLAGS = ["-c", "-O2", "-G0", "-w"]
 
 
+def absolute_symbols(text):
+    """Literal linker assignments, including quoted native C++ names."""
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
+    return {(m[1] or m[2]): int(m[3], 16) for m in re.finditer(
+        r'^\s*(?:"([^"\n]+)"|([A-Za-z_.$][\w.$]*))\s*=\s*0x([0-9A-Fa-f]+)\s*;',
+        text, re.M)}
+
+
+def discarded_function_aliases(symbols, sections, aliases):
+    """Honor explicit build aliases for weak, deliberately dropped helpers."""
+    return {s.name: aliases[s.name] for s in symbols
+            if s.name in aliases and s["st_info"]["type"] == "STT_FUNC"
+            and s["st_info"]["bind"] == "STB_WEAK"
+            and isinstance(s["st_shndx"], int)
+            and sections[s["st_shndx"]] == ".dtors_drop"}
+
+
 def symbols():
     """address <-> name maps and the set of function starts, cached per split."""
     cache = ROOT / "build" / "check_symbols.json"
     stamp = ROOT / "build" / "splat.stamp"
     symbol_files = [ROOT / "config/symbol_addrs.txt", ROOT / "config/extra.ld"]
-    key = "function-ends-v1:" + (stamp.read_text() if stamp.exists() else "") + repr([
+    key = "function-ends-v2:" + (stamp.read_text() if stamp.exists() else "") + repr([
         (str(p), p.stat().st_mtime_ns if p.exists() else None) for p in symbol_files
     ])
     if cache.exists():
@@ -112,10 +129,7 @@ def symbols():
     for path in symbol_files:
         if not path.exists():
             continue
-        for l in path.read_text().splitlines():
-            m = re.match(r"\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", l)
-            if m:
-                names[m.group(1)] = int(m.group(2), 16)
+        names.update(absolute_symbols(path.read_text()))
     cache.write_text(json.dumps({"key": key, "names": names, "starts": sorted(starts), "ends": ends}))
     return names, starts
 

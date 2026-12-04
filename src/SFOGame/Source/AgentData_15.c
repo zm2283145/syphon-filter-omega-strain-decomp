@@ -80,10 +80,10 @@ static inline void merge_flush_func_0032F860(void) {} /* merge_units */
 
 
 extern int D_00532AB8;
-extern unsigned char cAgentData_HasCommendation(cAgentData* agent, int id);
-extern unsigned char cAgentData_HasRating(cAgentData* agent, int id);
-extern unsigned char cAgentData_HasSpecialRating(cAgentData* agent, int id);
-extern int cAgentData_UpdateAchievement(cAgentData* agent, unsigned char* flag, int key, int unk);
+extern unsigned char cAgentData_HasCommendation(AgentDataLayout* agent, int id);
+extern unsigned char cAgentData_HasRating(AgentDataLayout* agent, int id);
+extern unsigned char cAgentData_HasSpecialRating(AgentDataLayout* agent, int id);
+extern int cAgentData_UpdateAchievement(AgentDataLayout* agent, unsigned char* flag, int key, int unk);
 
 int Script_cAgentData_HasSpecialRating(AgentScriptArg* args) {
     int id[1];
@@ -105,7 +105,7 @@ int Script_cAgentData_HasRating(AgentScriptArg* args) {
 
 /* Updates the omega flag through cAgentData_UpdateAchievement, then reports whether it is set. */
 int Script_cAgentData_HasOmega(AgentScriptArg* args) {
-    cAgentData* agent = args[0].p;
+    AgentDataLayout* agent = args[0].p;
     unsigned char* omega = agent->omega;
     int has;
     cAgentData_UpdateAchievement(agent, omega, D_00532AB8, 0);
@@ -161,7 +161,7 @@ static inline void merge_flush_func_0032F9C0(void) {} /* merge_units */
  */
 
 
-extern unsigned char cAgentData_HasMedal(cAgentData* agent, int medal);
+extern unsigned char cAgentData_HasMedal(AgentDataLayout* agent, int medal);
 
 int Script_cAgentData_HasMedal(AgentScriptArg* args) {
     int medal[1];
@@ -195,10 +195,10 @@ typedef struct RankVec {
 } RankVec;
 
 extern RankVec g_RankRows;
-extern int cAgentData_GetClearancePoints(cAgentData* agent);
+extern int cAgentData_GetClearancePoints(AgentDataLayout* agent);
 extern int strcmp(const char*, const char*);
 
-static inline unsigned char HasRank(cAgentData* agent, char* name) {
+static inline unsigned char HasRank(AgentDataLayout* agent, char* name) {
     int pts;
     int best;
     int bestPts;
@@ -219,7 +219,7 @@ static inline unsigned char HasRank(cAgentData* agent, char* name) {
 
 #pragma opt_strength_reduction off
 int Script_cAgentData_HasRank(AgentScriptArg* args) {
-    cAgentData* agent = args[0].p;
+    AgentDataLayout* agent = args[0].p;
     int name[1];
     name[0] = args[1].i;
     return HasRank(agent, (char*)STACK_COPY(name));
@@ -236,9 +236,9 @@ static inline void merge_flush_func_0032FAE0(void) {} /* merge_units */
  */
 
 
-extern unsigned char cAgentData_IsObjectiveComplete(cAgentData* agent, int key);
-extern int cAgentData_AddObjective(cAgentData* agent, int key, int global);
-extern unsigned char cAgentData_AreObjectivesComplete(cAgentData* agent, int keys);
+extern unsigned char cAgentData_IsObjectiveComplete(AgentDataLayout* agent, int key);
+extern int cAgentData_AddObjective(AgentDataLayout* agent, int key, int global);
+extern unsigned char cAgentData_AreObjectivesComplete(AgentDataLayout* agent, int keys);
 
 int Script_cAgentData_AreObjectivesComplete(AgentScriptArg* args) {
     int keys[1];
@@ -263,7 +263,7 @@ int AgentData_AddObjective(AgentScriptArg* args) {
 /* Returns statistic args[1] (0 when out of range); volatile mirrors the stack temporary. */
 int Script_cAgentData_GetStat(AgentScriptArg* args) {
     unsigned char stat = args[1].u8;
-    cAgentData* agent = args[0].p;
+    AgentDataLayout* agent = args[0].p;
     volatile int value = stat < AGENT_STAT_COUNT ? agent->stats[stat] : 0;
     return value;
 }

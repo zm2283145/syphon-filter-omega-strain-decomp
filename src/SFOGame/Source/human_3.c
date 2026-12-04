@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/human: 15 files, 00185210-00185A30
+ * SFOGame/Source/human: 17 files, 00185210-001861F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -41,6 +41,7 @@ extern "C" void* cGOBJ_SOBJ_convert(int); /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((B7_GObj *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
 
 
+
 extern "C" int g_HumanActorClassKey;
 extern "C" void cHuman_Shock(B7_Human* o, float a, float b, int c, int d);
 extern "C" int Script_ShockToDeath(int* args)
@@ -57,8 +58,8 @@ extern "C" int Script_ShockToDeath(int* args)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00185280(void) {}
 #undef cGOBJ_SOBJ_convert /* merge_units */
+static inline void merge_flush_func_00185280(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185280 */
 
@@ -93,7 +94,7 @@ int Script_SetPlayerWeapons(int* args)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00185330(void) {}
+static inline void merge_flush_func_00185330(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185330 */
 
@@ -104,20 +105,23 @@ typedef struct { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; int ho
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(Msg_5410*, void*);
 #endif /* merge_units */
-int cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
+void cMessage_ctor_cMessageNameR(void* m, void* type); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 int QueueMessage_cMessageR_cSystemP_int(Msg_5410*, void*, int);
 #endif /* merge_units */
-int QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
+void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 #if 0 /* merge_units */
 Hum_5410* cGOBJ_SOBJ_convert(int);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((Hum_5410 *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 
 int cWeapon_ForceHolster(int);
@@ -127,10 +131,12 @@ int cMessage_dtor(Msg_5410*, int);
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern int g_HumanActorClassKey;
 #endif /* merge_units */
 #define g_HumanActorClassKey (*(int*)&g_HumanActorClassKey) /* merge_units */
+
 
 
 extern char D_004DA9B0[];
@@ -198,10 +204,12 @@ extern int g_HumanActorClassKey;
 #define g_HumanActorClassKey (*(int*)&g_HumanActorClassKey) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern G_185550* cGOBJ_SOBJ_convert(int handle);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((G_185550 *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 
 extern void cWeapon_SetHardpointVisibility(void* w, unsigned char hp, unsigned char vis);
@@ -214,9 +222,9 @@ int Script_SetHardpointVis(A_185550* args)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00185550(void) {}
 #undef g_HumanActorClassKey /* merge_units */
 #undef cGOBJ_SOBJ_convert /* merge_units */
+static inline void merge_flush_func_00185550(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185550 */
 
@@ -229,6 +237,7 @@ typedef struct { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; W_1855
 extern G_1855C0* cGOBJ_SOBJ_convert(int handle);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((G_1855C0 *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 
 
@@ -245,8 +254,8 @@ int Script_GetActiveWeapon(int* args)
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001855C0(void) {}
 #undef cGOBJ_SOBJ_convert /* merge_units */
+static inline void merge_flush_func_001855C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001855C0 */
 
@@ -270,11 +279,13 @@ extern int g_HumanActorClassKey;
 #define g_HumanActorClassKey (*(int*)&g_HumanActorClassKey) /* merge_units */
 
 
+
 extern signed char* D_005061D0;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_185630* msg, void* name);
 #endif /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -283,10 +294,12 @@ extern void cMessage_dtor(Msg_185630* msg, int flags);
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cWeapon_ForceHolster(void* w);
 #endif /* merge_units */
 #define cWeapon_ForceHolster(a0) ((void)cWeapon_ForceHolster((int)(a0))) /* merge_units */
+
 
 
 void cNetForceHolsterMsg_NetReceive(G_185630* g)
@@ -301,11 +314,11 @@ void cNetForceHolsterMsg_NetReceive(G_185630* g)
     cMessage_dtor(&msg, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00185630(void) {}
 #undef g_HumanActorClassKey /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cMessage_dtor /* merge_units */
 #undef cWeapon_ForceHolster /* merge_units */
+static inline void merge_flush_func_00185630(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185630 */
 
@@ -344,7 +357,7 @@ extern "C" void cHuman_InitNetwork(Obj_56D0* o)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001856D0(void) {}
+static inline void merge_flush_func_001856D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001856D0 */
 
@@ -372,7 +385,7 @@ extern "C" void cHuman_LoadNetworkData(void)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00185840(void) {}
+static inline void merge_flush_func_00185840(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185840 */
 
@@ -395,7 +408,7 @@ L00185960:;
 ret:;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00185940(void) {}
+static inline void merge_flush_func_00185940(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185940 */
 
@@ -419,7 +432,7 @@ extern "C" void cHuman_SetupNetworkFields(O_185970* o, R_185970* r)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00185970(void) {}
+static inline void merge_flush_func_00185970(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185970 */
 
@@ -495,7 +508,7 @@ extern "C" int cHuman_SendCreated(O_5A* o, int a)
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00185A30(void) {}
+static inline void merge_flush_func_00185A30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185A30 */
 
@@ -527,7 +540,7 @@ extern "C" void* cHuman_GetAgentData(O_185C70* o)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00185C70(void) {}
+static inline void merge_flush_func_00185C70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185C70 */
 
@@ -579,18 +592,30 @@ Obj_5D40* cFireObj_ctor_cGOBJP_float_float(void* p, Actor_5D40* self, float r, f
 void nGobjManager_AddGOBJ(Obj_5D40* o);
 void nGobjManager_RemoveGOBJ(Obj_5D40* o);
 void cSystem_ActualScheduleDelete(Obj_5D40* o, float t);
+#if 0 /* merge_units */
 void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest_5D40* req, int kind, char* name, void* a, int b);
+#endif /* merge_units */
+void cSndFx_ctor_int_charP_cGOBJP_int(void*, int, char*, void*, int); /* merge_units */
+#define cSndFx_ctor_int_charP_cGOBJP_int(a0, a1, a2, a3, a4) (cSndFx_ctor_int_charP_cGOBJP_int((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
+
+#if 0 /* merge_units */
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(EffectMsg_5D40* msg, SoundRequest_5D40* req, Actor_5D40* self);
+#endif /* merge_units */
+void cStopSoundMsg_ctor_cSndFxR_cGOBJP(void*, void*, void*); /* merge_units */
+#define cStopSoundMsg_ctor_cSndFxR_cGOBJP(a0, a1, a2) (cStopSoundMsg_ctor_cSndFxR_cGOBJP((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
+
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(EffectMsg_5D40* msg, void* target, int flags);
 #endif /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) ((void)QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 void cFileMan_dtor(void* part, int flags);
 #if 0 /* merge_units */
 void cMessage_dtor(EffectMsg_5D40* msg, int flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 
 }
 static inline bool V_5D40(H_5D40* h) { return !h->obj || h->obj->serial == h->serial; }
@@ -646,8 +671,204 @@ extern "C" void cHuman_SetParticleEffect(Actor_5D40* self, int idx, int on, floa
         }
     }
 }
+#undef cSndFx_ctor_int_charP_cGOBJP_int /* merge_units */
+#undef cStopSoundMsg_ctor_cSndFxR_cGOBJP /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_00185D40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185D40 */
+
+/* merge_units: begin func_001861F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Ctl_61F0 { VPAD16(a) VPAD2(b) VPAD1(c) virtual unsigned char IsPlayer(); };
+struct Hum_61F0 { char pad[0xC]; unsigned int flags; char pad10[0x48]; Ctl_61F0* ctl; };
+extern "C" {
+#if 0 /* merge_units */
+void* cGameSystem_GetAgentData(void*, int);
+#endif /* merge_units */
+#define cGameSystem_GetAgentData(a0, a1) (cGameSystem_GetAgentData((a0), (a1))) /* merge_units */
+
+int cAgentData_HasSpecialBonus(void*, int);
+extern float D_0048A2D0;
+}
+static inline unsigned char IsPlayer_61F0(Hum_61F0* h) { unsigned char r = 0; if (h->ctl && h->ctl->IsPlayer()) r = 1; return r; }
+static inline int IsPlayerB_61F0(Hum_61F0* h) { int b = h->ctl != 0; if (b) b = h->ctl->IsPlayer(); return b; }
+static inline int LocalId_61F0(Hum_61F0* h) { int id; if (g_IsMultiplayer) { if (IsPlayer_61F0(h)) id = ((h->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
+static inline void* Agent_61F0(Hum_61F0* h) { return IsPlayerB_61F0(h) ? cGameSystem_GetAgentData(g_Game, LocalId_61F0(h)) : 0; }
+/* clips granted to an actor: the player's count is scaled when the agent has perk 5 */
+#pragma push
+#pragma opt_propagation off
+extern "C" int cHuman_AdjustMaxClips(Hum_61F0* h, int n)
+{
+    int r = n;
+    if (IsPlayer_61F0(h)) {
+        int id = LocalId_61F0(h); void* ag = IsPlayerB_61F0(h) ? cGameSystem_GetAgentData(g_Game, id) : 0;
+        if (cAgentData_HasSpecialBonus(ag, 5)) {
+            r = (int)(n * D_0048A2D0);
+            if (r == n) r++;
+        }
+    }
+    return r;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+#undef cGameSystem_GetAgentData /* merge_units */
+static inline void merge_flush_func_001861F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001861F0 */
+
+/* merge_units: begin func_00186360 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+typedef struct { char d[0x9C]; } Str_00186360;
+struct Req_00186360 { char pad0[0x48]; Str_00186360 s48; Str_00186360 sE4; char pad180[0x10]; };
+struct Snd_00186360 {
+    void* vt;
+    char pad4[0x1C];
+    unsigned char flag;
+    char pad21[0x57];
+    Str_00186360 s78;
+    Str_00186360 s114;
+    char pad1B0[0x10];
+} __attribute__((aligned(16)));
+struct Snd2_00186360 {
+    void* vt;
+    char pad4[0x1C];
+    unsigned char flag;
+    char pad21[0x57];
+    Str_00186360 s78;
+    Str_00186360 s114;
+    char pad1B0[0x20];
+} __attribute__((aligned(16)));
+struct Msg_00186360 { void* vt; char pad4[0x18]; int f1C; unsigned char b20; char pad21[3]; int kind; unsigned char b28; char pad29[3]; int id; int on; };
+struct Obj_00186360 { char pad[0xC]; int id; };
+struct Npc_00186360 {
+    char pad0[0x31F4]; float f31F4; char pad31F8[0x326A - 0x31F8]; unsigned char b326A;
+    char pad326B[0x33A4 - 0x326B]; unsigned char b33A4; char pad33A5[0x33B8 - 0x33A5]; unsigned char b33B8;
+    char pad33B9[0x3480 - 0x33B9]; Obj_00186360* p3480; int id3484; unsigned char b3488;
+};
+extern "C" {
+extern char D_004DAE30[];
+extern char g_ActorActionMsgClass[];
+extern "C" void cMessage_getSOBJClassId();
+extern "C" void cCharActionMsg_ObjectId_Int_dtor_2();
+extern "C" void cCharActionMsg_ObjectId_Int_Pack();
+extern "C" void cCharActionMsg_ObjectId_Int_Clone();
+void * const D_004E0180[8] = { (void*)0x0, (void*)0x0, (void*)cCharActionMsg_ObjectId_Int_dtor_2, (void*)cCharActionMsg_ObjectId_Int_Clone, (void*)cCharActionMsg_ObjectId_Int_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+extern char D_004E0840[];
+#if 0 /* merge_units */
+void cHuman_SetParticleEffect(Npc_00186360* self, int a, int b, float f);
+#endif /* merge_units */
+#define cHuman_SetParticleEffect(a0, a1, a2, a3) (cHuman_SetParticleEffect((Actor_5D40 *)(a0), (a1), (a2), (a3))) /* merge_units */
+
+#if 0 /* merge_units */
+void cSndFx_ctor_int_charP_cGOBJP_int(Req_00186360* r, int a, char* name, int b, int c);
+#endif /* merge_units */
+#define cSndFx_ctor_int_charP_cGOBJP_int(a0, a1, a2, a3, a4) (cSndFx_ctor_int_charP_cGOBJP_int((void *)(a0), (a1), (a2), (void *)(a3), (a4))) /* merge_units */
+
+void cPlaySoundMsg_ctor_cSndFxR(Snd_00186360* e, Req_00186360* r, void* owner);
+#if 0 /* merge_units */
+void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2_00186360* e, Req_00186360* r, void* owner);
+#endif /* merge_units */
+#define cStopSoundMsg_ctor_cSndFxR_cGOBJP(a0, a1, a2) (cStopSoundMsg_ctor_cSndFxR_cGOBJP((void *)(a0), (void *)(a1), (a2))) /* merge_units */
+
+void cMessage_ctor_cMessageNameR(void* m, void* type);
+void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
+#if 0 /* merge_units */
+void cMessage_dtor(void* m, int flags);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+void cFileMan_dtor(Str_00186360* s, int flag);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
+
+}
+static inline int GetId_00186360(Obj_00186360* o, int& t)
+{
+    int* p;
+    if (o) {
+        p = &o->id;
+    } else {
+        t = -1;
+        p = &t;
+    }
+    return *p;
+}
+extern "C" void Actor_Ignite(Npc_00186360* self, unsigned char on, Obj_00186360* obj, unsigned char a3, int quiet, float f)
+{
+    int t2;
+    int t1;
+    unsigned char old = self->b326A;
+    if (self->b33B8 || self->b33A4)
+        self->b326A = 0;
+    else
+        self->b326A = on;
+    if (!old && self->b326A) {
+        cHuman_SetParticleEffect(self, 0, 1, 0.4f);
+        cHuman_SetParticleEffect(self, 1, 1, 0.4f);
+        self->f31F4 = f;
+        self->p3480 = obj;
+        self->id3484 = GetId_00186360(obj, t1);
+        self->b3488 = a3;
+        {
+            Req_00186360 req;
+            Snd_00186360 ev;
+            cSndFx_ctor_int_charP_cGOBJP_int(&req, 1, D_0049D8E0, 0, 0);
+            cPlaySoundMsg_ctor_cSndFxR(&ev, &req, self);
+            ev.flag = 1;
+            QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+            ev.vt = D_004DAE30;
+            cFileMan_dtor(&ev.s114, -1);
+            cFileMan_dtor(&ev.s78, -1);
+            cMessage_dtor(&ev, 0);
+            cFileMan_dtor(&req.sE4, -1);
+            cFileMan_dtor(&req.s48, -1);
+        }
+    } else if (!self->b326A) {
+        cHuman_SetParticleEffect(self, 0, 0, 1.0f);
+        cHuman_SetParticleEffect(self, 1, 0, 1.0f);
+        {
+            Req_00186360 req;
+            Snd2_00186360 ev;
+            cSndFx_ctor_int_charP_cGOBJP_int(&req, 1, D_0049D8E0, 0, 0);
+            cStopSoundMsg_ctor_cSndFxR_cGOBJP(&ev, &req, self);
+            ev.flag = 1;
+            QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+            ev.vt = D_004DADF0;
+            cFileMan_dtor(&ev.s114, -1);
+            cFileMan_dtor(&ev.s78, -1);
+            cMessage_dtor(&ev, 0);
+            cFileMan_dtor(&req.sE4, -1);
+            cFileMan_dtor(&req.s48, -1);
+        }
+    }
+    if (g_IsMultiplayer && !quiet) {
+        int id = GetId_00186360(obj, t2);
+        int st = self->b326A;
+        Msg_00186360 m;
+        cMessage_ctor_cMessageNameR(&m, g_ActorActionMsgClass);
+        m.kind = 0x44;
+        m.b28 = 6;
+        m.id = id;
+        m.on = st;
+        m.vt = ((char*)D_004E0180);
+        m.b20 = 4;
+        m.f1C = 0x40;
+        QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
+        m.vt = D_004E0840;
+        cMessage_dtor(&m, 0);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cHuman_SetParticleEffect /* merge_units */
+#undef cSndFx_ctor_int_charP_cGOBJP_int /* merge_units */
+#undef cStopSoundMsg_ctor_cSndFxR_cGOBJP /* merge_units */
+#undef cMessage_dtor /* merge_units */
+#undef cFileMan_dtor /* merge_units */
+static inline void merge_flush_func_00186360(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00186360 */

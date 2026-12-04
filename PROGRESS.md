@@ -2,6 +2,42 @@
 
 ## Latest verified snapshot (2026-12-04)
 
+The new void-result and native-template alias strategies retain **48 more
+translation-unit reductions: 4,574 -> 4,526 units**, or **412 fewer** than the
+original 4,938. Forty-one accepted groups span 33 modules. AgentData decreases
+**26 -> 21**, including its preserved-name C++ constructor. Other gains include
+human, scriptManager, humanIk, humanAnimData and gameobj. All remain partial;
+the inventory confirms 69 complete original-path modules plus five explicitly
+inferred completions, with no required layout moves.
+
+Ignored calls keep a canonical void expression rather than an illegal
+integer/pointer cast; value-using callers still fail. Rank/range APIs,
+deallocation, destructor results and message vtable views are reconciled.
+`AgentDataLayout` no longer conflicts with the original C++ class. Explicit
+quoted linker aliases for weak `.dtors_drop` helpers are honored consistently
+by the matcher and section-aware partial linker. No comparison or ownership
+check is relaxed.
+
+The separate naming agent recovers `cCharActionMsg_ObjectId_Int_dtor_2`
+at `00186670` from both named prototype vtables and matching normalized bodies;
+the existing unsuffixed copy at `0024FB50` is preserved. Anonymous reported
+functions decrease **1,099 -> 1,098**.
+
+The complete final-path image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+All **14,348 functions and 3,660,472 code bytes** remain matched. Data stays
+**339,640 / 339,664 bytes**, including the unchanged 24-byte padding gap.
+The canonical/native audit covers **5,021 exact inputs**; **87 changed-header
+consumers** are explicitly rebuilt, fifteen definition controls match, and
+73 focused regressions pass. Compiler execution remains in WSL only.
+
+Evidence is preserved under
+`build/agents/copilot_source_merge_20261204_goal/apiclean2/`; see the
+[December 4 continuation](docs/COPILOT_HANDOFF_2026-12-04.md).
+A concluding all-module scan will check remaining runs after publication.
+
+## Previous verified snapshot (2026-12-04, shared APIs)
+
 Shared API repairs and safer resynthesis retain **11 more translation-unit
 reductions: 4,585 -> 4,574 units**, or 364 fewer than the original 4,938.
 **Checkpoint is fully merged** from seven units into

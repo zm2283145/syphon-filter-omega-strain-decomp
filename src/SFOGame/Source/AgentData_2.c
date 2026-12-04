@@ -60,7 +60,7 @@ static inline void merge_flush_func_0032FCD0(void) {} /* merge_units */
 
 
 #if 0 /* merge_units */
-extern int cAgentData_GetClearancePoints(cAgentData* agent);
+extern int cAgentData_GetClearancePoints(AgentDataLayout* agent);
 #endif /* merge_units */
 int cAgentData_GetClearancePoints(); /* merge_units */
 

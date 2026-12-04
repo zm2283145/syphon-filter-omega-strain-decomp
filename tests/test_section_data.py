@@ -96,13 +96,44 @@ class SectionObjectTests(unittest.TestCase):
                                "-no-pad-sections", "-o", str(obj), str(source)])
         return obj
 
-    def linked_image(self, link):
+    def test_explicit_weak_helper_alias_survives_partial_link(self):
+        from io import BytesIO
+        from elftools.elf.elffile import ELFFile
+        source = self.SRC.replace("jr $ra", "jal helper").replace(
+            ".word func_00100000 + 8", ".word helper")
+        source += """
+        .section .dtors_drop, "ax"
+        .weak helper
+        .type helper, @function
+    helper:
+        jr $ra
+        nop
+        """
+        raw = self.assemble(source, "weak-helper")
+        blob = raw.read_bytes()
+        names = {s[0]: ".data" for s in data_obj.sections(blob)
+                 if s[2] in (".data.a", ".data.b")}
+        raw.write_bytes(section_data.rename_sections(blob, names))
+        base, link = self.root / "helper-base.o", self.root / "helper-link.o"
+        section_data.prepare(tool("ld"), raw, base, link, self.pieces,
+                             aliases={"helper": 0x100020})
+        elf = ELFFile(BytesIO(base.read_bytes()))
+        helper = elf.get_section_by_name(".symtab").get_symbol_by_name("helper")[0]
+        self.assertEqual((helper["st_shndx"], helper["st_value"]), ("SHN_ABS", 0x100020))
+        final = self.linked_image(link, "helper = 0x100020;")
+        self.assertEqual(struct.unpack_from("<I", final, 16)[0], 0x0C040008)
+        self.assertEqual(struct.unpack_from("<I", final, 0x80)[0], 0x100020)
+        with self.assertRaises(subprocess.CalledProcessError):
+            section_data.prepare(tool("ld"), raw, base, link, self.pieces,
+                                 aliases={})
+
+    def linked_image(self, link, aliases=""):
         filler, filler_obj = self.root / "filler.s", self.root / "filler.o"
         filler.write_text('.section .tail.00100044, "a"\n.space 60, 0x5A\n')
         subprocess.check_call([tool("as"), "-EL", "-march=r5900", "-mabi=eabi", "-G0",
                                "-no-pad-sections", "-o", str(filler_obj), str(filler)])
         script, elf, binary = self.root / "final.ld", self.root / "final.elf", self.root / "final.bin"
-        script.write_text("SECTIONS { .main 0x100000 : { *(.text*) . = 0x40; "
+        script.write_text("SECTIONS { " + aliases + " .main 0x100000 : { *(.text*) . = 0x40; "
                           "*(SORT_BY_NAME(.tail.*)) } /DISCARD/ : { *(*) } }")
         subprocess.check_call([tool("ld"), "-EL", "-T", str(script), "-o", str(elf),
                                str(link), str(filler_obj)])

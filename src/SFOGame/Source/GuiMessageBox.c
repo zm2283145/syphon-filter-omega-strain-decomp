@@ -67,7 +67,7 @@ char* GuiMessageBox_GetClassName(void); /* merge_units */
 #if 0 /* merge_units */
 extern "C" void GuiMessageBox_IsClass();
 #endif /* merge_units */
-int GuiMessageBox_IsClass(void); /* merge_units */
+int GuiMessageBox_IsClass(void* self, const char* name); /* merge_units */
 #define GuiMessageBox_IsClass() ((void)GuiMessageBox_IsClass()) /* merge_units */
 
 
@@ -164,11 +164,11 @@ static inline void merge_flush_func_002A7AC0(void) {} /* merge_units */
 
 /* merge_units: begin func_002A7AD0 */
 #pragma push /* merge_units */
-extern void* strcmp(void* key);
+extern int strcmp(const char*, const char*);
 
 /* Returns whether the lookup of "GuiMessageBox" yields null. */
-int GuiMessageBox_IsClass(void) {
-    return strcmp("GuiMessageBox") == 0;
+int GuiMessageBox_IsClass(void* self, const char* name) {
+    return strcmp("GuiMessageBox", name) == 0;
 }
 static inline void merge_flush_func_002A7AD0(void) {} /* merge_units */
 #pragma pop /* merge_units */

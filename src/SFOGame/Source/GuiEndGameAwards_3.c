@@ -8,11 +8,11 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-extern void* strcmp(void* key);
+extern int strcmp(const char*, const char*);
 
 /* Returns whether the lookup of "GuiEndGameAwards" yields null. */
-int GuiEndGameAwards_IsType(void) {
-    return strcmp("GuiEndGameAwards") == 0;
+int GuiEndGameAwards_IsType(void* self, const char* name) {
+    return strcmp("GuiEndGameAwards", name) == 0;
 }
 static inline void merge_flush_GuiGameScreen_461270(void) {} /* merge_units */
 #pragma pop /* merge_units */

@@ -7,11 +7,11 @@
 /* merge_units: begin GuiGameScreen_45F2D0 */
 #pragma push /* merge_units */
 #include "types.h"
-extern int strcmp(void* obj);
+extern int strcmp(const char*, const char*);
 /* True when strcmp returns 0 for the global object "GuiAutoSaver". */
-int GuiAutoSaver_IsType(void)
+int GuiAutoSaver_IsType(void* self, const char* name)
 {
-    return strcmp("GuiAutoSaver") == 0;
+    return strcmp("GuiAutoSaver", name) == 0;
 }
 static inline void merge_flush_GuiGameScreen_45F2D0(void) {} /* merge_units */
 #pragma pop /* merge_units */

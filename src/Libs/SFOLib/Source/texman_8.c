@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/texman: 5 files, 00382EA0-00383020
+ * Libs/SFOLib/Source/texman: 7 files, 00382EA0-00383420
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -85,7 +85,12 @@ static inline void merge_flush_func_00382ED0(void) {} /* merge_units */
 #pragma pop
 
 /* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
 int cMemMan_Deallocate();
+#endif /* merge_units */
+void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+
 
 #pragma push
 #pragma cplusplus on
@@ -109,7 +114,9 @@ int cTexMan_FlushTextures(char * );
 #if 0 /* merge_units */
 int std_list_int_dtor(char * , int);
 #endif /* merge_units */
+List_383150* std_list_int_dtor(List_383150* self, short deleteFlag); /* merge_units */
 #define std_list_int_dtor(a0, a1) ((int)std_list_int_dtor((List_383150 *)(a0), (short)(a1))) /* merge_units */
+
 
                          
 int operator_delete(char * );                          
@@ -150,8 +157,9 @@ extern "C" char * cTexMan_dtor(char * arg0, long long arg1) {
     return arg0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00383020(void) {}
+#undef cMemMan_Deallocate /* merge_units */
 #undef std_list_int_dtor /* merge_units */
+static inline void merge_flush_func_00383020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00383020 */
 
@@ -164,12 +172,20 @@ static inline void merge_flush_func_00383020(void) {}
 
 
 extern "C" {
+#if 0 /* merge_units */
 void std_list_deleter_int_erase_listdeleter_listdeleter(ListNode_383150** result, List_383150* list,
                    ListNode_383150** first, ListNode_383150** last);
+#endif /* merge_units */
+struct EraseFileNode; /* merge_units */
+struct EraseFileList; /* merge_units */
+void std_list_deleter_int_erase_listdeleter_listdeleter(EraseFileNode** result, EraseFileList* list, EraseFileNode** first, EraseFileNode** last); /* merge_units */
+#define std_list_deleter_int_erase_listdeleter_listdeleter(a0, a1, a2, a3) (std_list_deleter_int_erase_listdeleter_listdeleter((EraseFileNode * *)(a0), (EraseFileList *)(a1), (EraseFileNode * *)(a2), (EraseFileNode * *)(a3))) /* merge_units */
+
 #if 0 /* merge_units */
 int operator_delete(void* allocation);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((char *)(a0))) /* merge_units */
+
 
 
 }
@@ -193,8 +209,9 @@ extern "C" List_383150* std_list_int_dtor(List_383150* self, short deleteFlag)
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00383150(void) {}
+#undef std_list_deleter_int_erase_listdeleter_listdeleter /* merge_units */
 #undef operator_delete /* merge_units */
+static inline void merge_flush_func_00383150(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00383150 */
 
@@ -207,6 +224,7 @@ extern "C" {
 extern char D_004BC2B8[];
 #endif /* merge_units */
 #define D_004BC2B8 ((char*)&D_004BC2B8) /* merge_units */
+
 
 
 extern int D_00539328;
@@ -337,7 +355,30 @@ extern "C" TexCache* cTexMan_ctor(TexCache* self, unsigned int base, int cap)
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003831D0(void) {}
 #undef D_004BC2B8 /* merge_units */
+static inline void merge_flush_func_003831D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003831D0 */
+
+/* merge_units: begin func_00383420 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "object_list_erase_file.h"
+#pragma pop
+
+#pragma cplusplus on
+
+DEFINE_OBJECT_LIST_ERASE_RANGE_FILE(std_list_deleter_int_erase_listdeleter_listdeleter, D_0049C220)
+static inline void merge_flush_func_00383420(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00383420 */
+
+/* merge_units: begin func_00383560 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+DEFINE_OBJECT_LIST_ERASE_ONE_FILE(std_list_deleter_int_erase_listdeleter, D_0049C220)
+static inline void merge_flush_func_00383560(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00383560 */

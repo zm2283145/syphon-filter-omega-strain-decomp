@@ -36,7 +36,7 @@ void std_list_tCalloutPtr_push_back(char* l, Ent_242FA0** v);
 void func_00243460(float f, int h);
 void func_00243480(int h, int v);
 void func_00243490(int h, int v);
-int func_002434A0(int c);
+int cInterfaceElement_GetTextArea(int c);
 int cPROJECTED_GOBJ_ctor(void* self, int c, int* key);
 int cIE_GOBJ_ctor(void* self, int c, int* key);
 void nHud_ComputeColor(Buf_242FA0* out, float t);
@@ -89,7 +89,7 @@ int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, 
                 m = opNew_uint_int_charP_int(0x90, 0, D_004A7518, 0x8E);
                 if (m) m = (void*)cPROJECTED_GOBJ_ctor(m, e->c, key);
                 e->d = (int)m;
-                h = func_002434A0(e->c);
+                h = cInterfaceElement_GetTextArea(e->c);
                 if (h) {
                     func_00243490(h, 1);
                     func_00243480(h, 2);
@@ -109,7 +109,7 @@ int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, 
                     if (m) m = (void*)cIE_GOBJ_ctor(m, e->c, key);
                     e->d = (int)m;
                 }
-                h = func_002434A0(e->c);
+                h = cInterfaceElement_GetTextArea(e->c);
                 if (h) func_00243460(1.0f, h);
             }
             e->id = id;
@@ -118,7 +118,7 @@ int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, 
                 int n;
                 cInterfaceElement_SetText(e->c, a2);
                 t = 10.0f;
-                n = TextObj_GetLineCount(func_002434A0(e->c));
+                n = TextObj_GetLineCount(cInterfaceElement_GetTextArea(e->c));
                 if (n > 1) t += (float)(n - 1);
                 cAnimator_AnimateTo(t, e->c);
                 cIE_GOBJ_SetHost(e->d, e, e->id);

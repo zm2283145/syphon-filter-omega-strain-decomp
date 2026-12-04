@@ -26,9 +26,9 @@ static inline void merge_flush_func_00349E90(void) {} /* merge_units */
 /* merge_units: begin func_00349EA0 */
 #pragma push /* merge_units */
 #include "types.h"
-extern int strcmp(void* p);
+extern int strcmp(const char*, const char*);
 /* Returns whether the test on the global object fails. */
-int GuiDossiers_IsClass(void) { return strcmp("GuiDossiers") == 0; }
+int GuiDossiers_IsClass(void* self, const char* name) { return strcmp("GuiDossiers", name) == 0; }
 static inline void merge_flush_func_00349EA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00349EA0 */

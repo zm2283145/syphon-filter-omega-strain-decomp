@@ -1,15 +1,30 @@
 /*
- * SFOGame/Source/GuiEquipmentSetup: 5 files, 002A1D20-002A2F00
+ * SFOGame/Source/GuiEquipmentSetup: 6 files, 002A1CF0-002A1D20
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002A1D20 */
+/* merge_units: begin func_002A1CF0 */
 #pragma push /* merge_units */
 #include "types.h"
+extern int strcmp(const char*, const char*);
+/* True when strcmp returns 0 for the global object "GuiEquipmentSetup". */
+int GuiEquipmentSetup_IsClass(void* self, const char* name)
+{
+    return strcmp("GuiEquipmentSetup", name) == 0;
+}
+static inline void merge_flush_func_002A1CF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A1CF0 */
 
+/* merge_units: begin func_002A1D20 */
+#pragma push /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
 int strcmp(const void *, const void *);
+#endif /* merge_units */
+#define strcmp(a0, a1) (strcmp((const char *)(a0), (const char *)(a1))) /* merge_units */
+
 
 #pragma cplusplus on
 struct Ev_002A1D20 { unsigned short type; unsigned short f2; unsigned short f4; unsigned short f6; unsigned short btn; };
@@ -115,12 +130,14 @@ extern "C" int GuiEquipmentSetup_onInput(S_002A1D20* self, Ev_002A1D20* ev)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002A1D20(void) {}
+#undef strcmp /* merge_units */
+static inline void merge_flush_func_002A1D20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A1D20 */
 
 /* merge_units: begin func_002A2170 */
 #pragma push /* merge_units */
+#define strcmp(a0, a1) (strcmp((const char *)(a0), (const char *)(a1))) /* merge_units */
 #pragma cplusplus on
 struct W_002A2170 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -161,6 +178,7 @@ void cDME_SendPlayGame(void);
 void* Gui_Canvas(void);
 #endif /* merge_units */
 #define Gui_Canvas() ((void *)Gui_Canvas()) /* merge_units */
+
 
 
 
@@ -247,8 +265,9 @@ extern "C" int GuiEquipmentSetup_onMessage(S_002A2170* self, W_002A2170* w, int 
     return GuiWidget_onMessage(self, w, msg, sub, text);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002A2170(void) {}
+#undef strcmp /* merge_units */
 #undef Gui_Canvas /* merge_units */
+static inline void merge_flush_func_002A2170(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A2170 */
 
@@ -345,6 +364,7 @@ void cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(Root* r, Place* p);
 Scr* Gui_Canvas(void);
 #endif /* merge_units */
 #define Gui_Canvas() ((Scr *)Gui_Canvas()) /* merge_units */
+
 
 
 void cMan_ManNextFrame(void* p, float t);
@@ -734,6 +754,7 @@ void func_002A3A10(S_2A2F00* self);
 #endif /* merge_units */
 #define func_002A3A10(a0) (func_002A3A10((S_002A2170 *)(a0))) /* merge_units */
 
+
 void GuiTextWidget_SetDisableWrap(void* w, int a);
 void func_0041C0D0(void* w, int a);
 Pl_2A2F00* cNetObj_GetPlayer(int i);
@@ -754,6 +775,7 @@ void GuiWidget_SendMessage(void* self, void* w, int a, int b, int c);
 #endif /* merge_units */
 #define GuiWidget_SendMessage(a0, a1, a2, a3, a4) (GuiWidget_SendMessage((a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
+
 void cHuman_CheckForDisconnectedNetworkedPlayer(Pl_2A2F00* p);
 void cHuman_CheckForChangedWeapons(Pl_2A2F00* p);
 int sprintf(void*, const void*, ...);
@@ -761,6 +783,7 @@ int sprintf(void*, const void*, ...);
 Stack_2A2F00* Gui_Canvas(void);
 #endif /* merge_units */
 #define Gui_Canvas() ((Stack_2A2F00 *)Gui_Canvas()) /* merge_units */
+
 
 void GuiWidget_onAdvanceTime(S_2A2F00* self, float dt);
 }

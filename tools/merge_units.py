@@ -511,6 +511,10 @@ def word_type(t):
         and t.count("long") < 2
 
 
+BUILTIN_TYPE_WORDS = {"void", "char", "short", "int", "long", "unsigned", "signed",
+                      "float", "double", "const", "volatile", "*"}
+
+
 def call_macro(name, mine, theirs, c_mode=False):
     """A function-like macro that calls name with the prototype already in scope
     (theirs), converting the arguments to it and the result to the block's
@@ -533,7 +537,10 @@ def call_macro(name, mine, theirs, c_mode=False):
     args = [f"a{i}" for i in range(len(a[1]))]
 
     def conv(tb):
-        if c_mode and "*" in tb and "&" not in tb:
+        # A pointer to a builtin type is spelled the same in C and C++ (the
+        # calls may follow a `#pragma cplusplus on`, where void * does not
+        # convert implicitly); only a struct pointer goes through void *.
+        if c_mode and "*" in tb and "&" not in tb and not set(tb) <= BUILTIN_TYPE_WORDS:
             return "void *"
         return " ".join(tb)
     call = ", ".join(f"({conv(tb)})({x})" if ta != tb else f"({x})"

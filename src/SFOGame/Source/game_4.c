@@ -34,7 +34,7 @@ extern char* cNetObj_GetPlayer(int);
 extern int cGOBJ_GetGobjClientIndex(char*);
 extern char* pString_ctor(char*);
 extern void Hud_AppendCalloutName(char*, char*, int, int);
-extern int func_0012F2C0(void*);
+extern int cGameSystem_GetHud(void*);
 extern char* cSystem_GetObjectID_void(char*);
 extern char* pString_CStr(char*);
 extern void cHud_SetCallout(int, char*, char*, int, int, int, float, float);
@@ -61,7 +61,7 @@ void cNetAgentUpdateMsg_NetReceive(void)
             if (p && m.id == cGOBJ_GetGobjClientIndex(p)) {
                 pString_ctor(buf);
                 Hud_AppendCalloutName(buf, p, m.id, 1);
-                cHud_SetCallout(func_0012F2C0(g_Game), cSystem_GetObjectID_void(p), pString_CStr(buf), 0, 0, 0, -1.0f, 0.0f);
+                cHud_SetCallout(cGameSystem_GetHud(g_Game), cSystem_GetObjectID_void(p), pString_CStr(buf), 0, 0, 0, -1.0f, 0.0f);
                 break;
             }
         }

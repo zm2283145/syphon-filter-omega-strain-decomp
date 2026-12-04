@@ -26,11 +26,11 @@ static inline void merge_flush_func_002B0E80(void) {} /* merge_units */
 
 /* merge_units: begin func_002B0E90 */
 #pragma push /* merge_units */
-extern void* strcmp(void* key);
+extern int strcmp(const char*, const char*);
 
 /* Returns whether the lookup of "GuiQuickChat" yields null. */
-int GuiQuickChat_IsClass(void) {
-    return strcmp("GuiQuickChat") == 0;
+int GuiQuickChat_IsClass(void* self, const char* name) {
+    return strcmp("GuiQuickChat", name) == 0;
 }
 static inline void merge_flush_func_002B0E90(void) {} /* merge_units */
 #pragma pop /* merge_units */

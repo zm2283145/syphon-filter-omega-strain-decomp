@@ -32,7 +32,7 @@ void std_swap_vectordeleterR_vectordeleterR_54(PtrVec* a, PtrVec* b) {
 }
 
 /* clear(): count = 0 */
-void func_004719A0(PtrVec* v) {
+void std_vector_deleter_tRecord_clear(PtrVec* v) {
     v->count = 0;
 }
 #pragma pop /* merge_units */

@@ -3,7 +3,7 @@ typedef struct { char pad[0xC]; unsigned char ready; } Obj_4D8B40;
 extern char* D_00587FC0;
 extern int D_00587FD0, D_00588000;
 extern char D_00587FC8[], D_00587FF0[], D_00587FD8[], D_00493880[], D_00493898[], D_004938A0[];
-extern char func_00470B20[], cArray_tRecord_dtor[], Script_cInventory__RegisterItem[];
+extern char cNetInventoryMsg_NetReceive[], cArray_tRecord_dtor[], Script_cInventory__RegisterItem[];
 extern int cNetMsg_RegisterMsg(void* fn, void* a, void* b);
 extern void func_00471C00(void* p);
 extern void func_00471BF0(void* p, int n);
@@ -13,7 +13,7 @@ extern int cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(void* fn, voi
 void StaticInit_inventory(void)
 {
     D_00587FC0 = "cNetInventoryMsg";
-    D_00587FD0 = cNetMsg_RegisterMsg(func_00470B20, D_00587FC8, "cNetInventoryMsg");
+    D_00587FD0 = cNetMsg_RegisterMsg(cNetInventoryMsg_NetReceive, D_00587FC8, "cNetInventoryMsg");
     {
         int n[1];
         Obj_4D8B40* o = (Obj_4D8B40*)D_00587FF0;

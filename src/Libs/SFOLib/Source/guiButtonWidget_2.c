@@ -8,11 +8,11 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-extern int strcmp(void*);
+extern int strcmp(const char*, const char*);
 
 /* Returns whether strcmp(((int*)"GuiButtonWidget")) returned 0. */
-int GuiButtonWidget_IsClass(void) {
-    return strcmp(((int*)"GuiButtonWidget")) == 0;
+int GuiButtonWidget_IsClass(void* self, const char* name) {
+    return strcmp("GuiButtonWidget", name) == 0;
 }
 static inline void merge_flush_func_00420BB0(void) {} /* merge_units */
 #pragma pop /* merge_units */

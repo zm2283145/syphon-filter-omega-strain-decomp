@@ -22,7 +22,7 @@ char* GuiAgentSave_GetClassName(void); /* merge_units */
 #if 0 /* merge_units */
 extern "C" void GuiAgentSave_IsClass();
 #endif /* merge_units */
-int GuiAgentSave_IsClass(void); /* merge_units */
+int GuiAgentSave_IsClass(void* self, const char* name); /* merge_units */
 #define GuiAgentSave_IsClass() ((void)GuiAgentSave_IsClass()) /* merge_units */
 
 extern "C" void GuiAgentSave_onInput();
@@ -93,11 +93,11 @@ static inline void merge_flush_func_002927E0(void) {} /* merge_units */
 
 /* merge_units: begin func_002927F0 */
 #pragma push /* merge_units */
-extern int strcmp(void* obj);
+extern int strcmp(const char*, const char*);
 /* True when strcmp returns 0 for the global object "GuiAgentSave". */
-int GuiAgentSave_IsClass(void)
+int GuiAgentSave_IsClass(void* self, const char* name)
 {
-    return strcmp("GuiAgentSave") == 0;
+    return strcmp("GuiAgentSave", name) == 0;
 }
 static inline void merge_flush_func_002927F0(void) {} /* merge_units */
 #pragma pop /* merge_units */

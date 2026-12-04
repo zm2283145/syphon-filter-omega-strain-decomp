@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiAgentModify: 10 files, 0033F9D0-0033FA00
+ * SFOGame/Source/GuiAgentModify: 13 files, 0033F9D0-00340C80
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -7,11 +7,11 @@
 /* merge_units: begin func_0033F9D0 */
 #pragma push /* merge_units */
 #include "types.h"
-extern int strcmp(void* obj);
+extern int strcmp(const char*, const char*);
 /* True when strcmp returns 0 for the global object "GuiAgentModify". */
-int GuiAgentModify_IsClass(void)
+int GuiAgentModify_IsClass(void* self, const char* name)
 {
-    return strcmp("GuiAgentModify") == 0;
+    return strcmp("GuiAgentModify", name) == 0;
 }
 static inline void merge_flush_func_0033F9D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -73,6 +73,7 @@ extern char g_AgentPartCache[];
 
 
 
+
 extern char g_Game[];
 extern void* D_004FFC04;
 extern char D_00585E90[];
@@ -87,6 +88,7 @@ void SKL_RemoveBlanks(Blk_0033FA80* b);
 void Monster_RestoreLockedPartsTex(char* c);
 #endif /* merge_units */
 #define Monster_RestoreLockedPartsTex(a0) (Monster_RestoreLockedPartsTex((void *)(a0))) /* merge_units */
+
 
 
 
@@ -107,6 +109,7 @@ void* GuiManager_OpenGui(void* a, char* b, char* c);
 
 
 
+
 void* Gui_Canvas(void);
 #if 0 /* merge_units */
 void GuiCanvas_Transition(void* a, void* b, void* c);
@@ -115,16 +118,30 @@ void GuiCanvas_Transition(void* a, void* b, void* c);
 
 
 
+
 void GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);
 void GuiCanvas_SetFocus(void* ui, void* w);
+#if 0 /* merge_units */
 void GuiAgentModify_MakeChildrenFocusable(Self_0033FA80* self, void* g);
+#endif /* merge_units */
+class ChildWidget; /* merge_units */
+void GuiAgentModify_MakeChildrenFocusable(void* self, ChildWidget* o); /* merge_units */
+#define GuiAgentModify_MakeChildrenFocusable(a0, a1) (GuiAgentModify_MakeChildrenFocusable((void *)(a0), (ChildWidget *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 void GuiAgentModify_MakeChildrenNotFocusable(Self_0033FA80* self, void* g);
+#endif /* merge_units */
+class ChildWidget; /* merge_units */
+void GuiAgentModify_MakeChildrenNotFocusable(void* self, ChildWidget* o); /* merge_units */
+#define GuiAgentModify_MakeChildrenNotFocusable(a0, a1) (GuiAgentModify_MakeChildrenNotFocusable((void *)(a0), (ChildWidget *)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 void GuiAgentModify_TattooPatchesLockout(Self_0033FA80* self);
 #endif /* merge_units */
 struct Self; /* merge_units */
 void GuiAgentModify_TattooPatchesLockout(Self* self); /* merge_units */
 #define GuiAgentModify_TattooPatchesLockout(a0) (GuiAgentModify_TattooPatchesLockout((Self *)(a0))) /* merge_units */
+
 
 
 void GuiAgentModify_UserInterface(Self_0033FA80* self, int a, int b);
@@ -134,6 +151,7 @@ void GuiAgentModify_SetBigPatch(Self_0033FA80* self);
 struct Self_0320; /* merge_units */
 void GuiAgentModify_SetBigPatch(Self_0320* self); /* merge_units */
 #define GuiAgentModify_SetBigPatch(a0) (GuiAgentModify_SetBigPatch((Self_0320 *)(a0))) /* merge_units */
+
 
 
 int GuiAgentModify_onInput(Self_0033FA80* self, Ev_0033FA80* ev);
@@ -267,6 +285,8 @@ extern "C" int GuiAgentModify_onInput(Self_0033FA80* self, Ev_0033FA80* ev)
 #undef Monster_RestoreLockedPartsTex /* merge_units */
 #undef GuiManager_OpenGui /* merge_units */
 #undef GuiCanvas_Transition /* merge_units */
+#undef GuiAgentModify_MakeChildrenFocusable /* merge_units */
+#undef GuiAgentModify_MakeChildrenNotFocusable /* merge_units */
 #undef GuiAgentModify_TattooPatchesLockout /* merge_units */
 #undef GuiAgentModify_SetBigPatch /* merge_units */
 static inline void merge_flush_func_0033FA80(void) {} /* merge_units */
@@ -304,6 +324,7 @@ extern Opts_0320* D_004FFC04;
 #define D_004FFC04 (*(Opts_0320 **)&D_004FFC04) /* merge_units */
 
 
+
 void GuiBitmapWidget_ClearBitmap(W_0320* w);
 void GuiBitmapWidget_SetBitmap(W_0320* w, char* name, int x);
 void GuiTextWidget_SetText(W_0320* w, char* s, int x);
@@ -313,11 +334,7 @@ char* Libc_Strcat(char* d, const char* s);
 void cAgentData_GetAchievements(void* ag, unsigned char k, Rel_0320* r);
 void cAgentData_GetRatings(void* ag, Rel_0320* r);
 void func_00296FA0(Rel_0320* r);
-#if 0 /* merge_units */
 void* func_00299360(void* r, short f);
-#endif /* merge_units */
-void* func_00299360(void* self, short deleteFlag); /* merge_units */
-#define func_00299360(a0, a1) ((void)func_00299360((void *)(a0), (short)(a1))) /* merge_units */
 
 
 int nGlobalization_GetStringIndex(char* k);
@@ -416,7 +433,6 @@ extern "C" void GuiAgentModify_SetBigPatch(Self_0320* self)
     }
 }
 #undef D_004FFC04 /* merge_units */
-#undef func_00299360 /* merge_units */
 static inline void merge_flush_func_00340320(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00340320 */
@@ -507,6 +523,7 @@ extern __int128 g_AgentPartCache;
 #define g_AgentPartCache (*(__int128*)&g_AgentPartCache) /* merge_units */
 
 
+
 extern __int128 D_0055DE00;
 void GuiAgentModify_TattooPatchesLockout(Self* self);
 }
@@ -554,10 +571,12 @@ extern char g_AgentPartCache[];
 #define g_AgentPartCache ((char*)&g_AgentPartCache) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void Monster_RestoreLockedPartsTex(void* a);
 #endif /* merge_units */
 #define Monster_RestoreLockedPartsTex(a0) (Monster_RestoreLockedPartsTex((a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -566,10 +585,12 @@ extern int GuiManager_OpenGui(void* a, const char* b, const char* c);
 #define GuiManager_OpenGui(a0, a1, a2) ((int)GuiManager_OpenGui((a0), (void *)(a1), (void *)(a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void GuiCanvas_Transition(void* a, int b, int c);
 #endif /* merge_units */
 #define GuiCanvas_Transition(a0, a1, a2) (GuiCanvas_Transition((a0), (a1), (void *)(a2))) /* merge_units */
+
 
 
 /* Look up an entry and register it with `arg`. */
@@ -588,3 +609,194 @@ void GuiAgentModify_NextScreen(int arg)
 static inline void merge_flush_func_00340C00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00340C00 */
+
+/* merge_units: begin func_00340C80 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "child_list_iter.h"
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
+int strcmp(const void *, const void *);
+#endif /* merge_units */
+#define strcmp(a0, a1) (strcmp((const char *)(a0), (const char *)(a1))) /* merge_units */
+
+
+typedef struct { char pad[0x14]; unsigned short flags; } W_340C80;
+typedef struct { char pad[4]; char s4[4]; } Snd_340C80;
+typedef struct {
+    char pad[0x88]; W_340C80* f88; char pad8C[0xEC - 0x8C]; int fEC; int fF0; char padF4[4]; int fF8;
+    char padFC[0x144 - 0xFC]; int f144; int f148; int f14C; int f150;
+} O_340C80;
+char D_004B9F50[] = "head"; extern char D_004B9F58[]; extern char D_004B9F60[]; extern char D_004B9F68[];
+#if 0 /* merge_units */
+extern char g_AgentPartCache[];
+#endif /* merge_units */
+#define g_AgentPartCache ((char*)&g_AgentPartCache) /* merge_units */
+
+char* std_basic_string_char_char_traits_char_c_str(void* s);
+void GuiAgentModify_UserInterfaceNextButton(O_340C80* o, char* s);
+void GuiAgentModify_MakeChildrenInvisible(O_340C80* o, int v);
+void GuiAgentModify_MakeChildrenVisible(O_340C80* o, Snd_340C80* s);
+#if 0 /* merge_units */
+void GuiAgentModify_SetBigPatch(O_340C80* o);
+#endif /* merge_units */
+#define GuiAgentModify_SetBigPatch(a0) (GuiAgentModify_SetBigPatch((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+void GuiAgentModify_TattooPatchesLockout(O_340C80* o);
+#endif /* merge_units */
+#define GuiAgentModify_TattooPatchesLockout(a0) (GuiAgentModify_TattooPatchesLockout((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+void Monster_RestoreLockedPartsTex(void* p);
+#endif /* merge_units */
+#define Monster_RestoreLockedPartsTex(a0) (Monster_RestoreLockedPartsTex((a0))) /* merge_units */
+
+#if 0 /* merge_units */
+void* GuiManager_OpenGui(void* mgr, char* a, char* b);
+#endif /* merge_units */
+#define GuiManager_OpenGui(a0, a1, a2) (GuiManager_OpenGui((a0), (void *)(a1), (void *)(a2))) /* merge_units */
+
+#if 0 /* merge_units */
+void GuiCanvas_Transition(void* mgr, void* o, void* w);
+#endif /* merge_units */
+#define GuiCanvas_Transition(a0, a1, a2) (GuiCanvas_Transition((a0), (int)(a1), (a2))) /* merge_units */
+
+int GuiSaveAgentWidget_OnEvent(O_340C80* o, Snd_340C80* s, unsigned short msg, int param, int extra);
+
+int GuiAgentModify_HandleEvent(O_340C80* o, Snd_340C80* snd, unsigned short msg, int param, int extra)
+{
+    if (msg == 0x10 && param == 1) return 1;
+    if (msg == 0) {
+        char* s;
+        o->fF0 = 0;
+        s = std_basic_string_char_char_traits_char_c_str(snd->s4);
+        GuiAgentModify_UserInterfaceNextButton(o, s);
+        if (!strcmp(s, D_004B9F50)) {
+            GuiAgentModify_MakeChildrenInvisible(o, o->f144);
+            GuiAgentModify_MakeChildrenInvisible(o, o->f14C);
+            GuiAgentModify_MakeChildrenInvisible(o, o->f150);
+            GuiAgentModify_MakeChildrenVisible(o, snd);
+            if (o->fF8 == 0 && o->f88) o->f88->flags &= ~2;
+            o->fEC = 3;
+            o->fF0 = 1;
+        }
+        if (!strcmp(s, D_004B9F58)) {
+            GuiAgentModify_MakeChildrenInvisible(o, o->f148);
+            GuiAgentModify_MakeChildrenInvisible(o, o->f14C);
+            GuiAgentModify_MakeChildrenInvisible(o, o->f150);
+            GuiAgentModify_MakeChildrenVisible(o, snd);
+            o->fEC = 2;
+            o->fF0 = 1;
+        }
+        if (!strcmp(s, D_004B9F60)) {
+            GuiAgentModify_MakeChildrenInvisible(o, o->f148);
+            GuiAgentModify_MakeChildrenInvisible(o, o->f144);
+            GuiAgentModify_MakeChildrenInvisible(o, o->f150);
+            GuiAgentModify_MakeChildrenVisible(o, snd);
+            o->fEC = 0;
+            o->fF0 = 1;
+        }
+        if (!strcmp(s, D_004B9F68)) {
+            GuiAgentModify_MakeChildrenInvisible(o, o->f148);
+            GuiAgentModify_MakeChildrenInvisible(o, o->f144);
+            GuiAgentModify_MakeChildrenInvisible(o, o->f14C);
+            GuiAgentModify_MakeChildrenVisible(o, snd);
+            o->fEC = 1;
+            o->fF0 = 1;
+        }
+        if (o->fF0 == 0 && o->fEC == 1) GuiAgentModify_SetBigPatch(o);
+        GuiAgentModify_TattooPatchesLockout(o);
+    }
+    if (msg == 0x1A && param == 0xC) {
+        void* w;
+        Monster_RestoreLockedPartsTex(g_AgentPartCache);
+        cMotionManager_FlushUpdateList();
+        w = GuiManager_OpenGui(Gui_Manager(), D_004B9ED0, D_004B9EE8);
+        GuiCanvas_Transition(Gui_Canvas(), o, w);
+        return 1;
+    }
+    return GuiSaveAgentWidget_OnEvent(o, snd, msg, param, extra);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef strcmp /* merge_units */
+#undef g_AgentPartCache /* merge_units */
+#undef GuiAgentModify_SetBigPatch /* merge_units */
+#undef GuiAgentModify_TattooPatchesLockout /* merge_units */
+#undef Monster_RestoreLockedPartsTex /* merge_units */
+#undef GuiManager_OpenGui /* merge_units */
+#undef GuiCanvas_Transition /* merge_units */
+static inline void merge_flush_func_00340C80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00340C80 */
+
+/* merge_units: begin func_00340F60 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Clear flag 0x80 on every other child of the given type. */
+extern "C" {
+extern char D_004A9870[];
+void GuiAgentModify_MakeChildrenNotFocusable(void* self, ChildWidget* o);
+}
+static inline ChildWidget* cast340F60(ChildWidget* w)
+{
+    return (w && w->IsA(D_004A9870)) ? w : 0;
+}
+void GuiAgentModify_MakeChildrenNotFocusable(void* self, ChildWidget* o)
+{
+    ChildIter e;
+    void* l;
+    ChildNode* n;
+    if (o == 0) return;
+    n = ChildList_Begin(CHILD_LIST(o));
+    l = CHILD_LIST(o);
+    for (; ChildList_End(&e, l), n != e.p; n = n->next) {
+        ChildWidget* c = n->obj;
+        if (c != o) {
+            if (cast340F60(c)) n->obj->flags &= ~0x80;
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00340F60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00340F60 */
+
+/* merge_units: begin func_00341060 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Set flags 4 and 0x80 on every other child of the given type. */
+extern "C" {
+void GuiAgentModify_MakeChildrenFocusable(void* self, ChildWidget* o);
+}
+static inline ChildWidget* cast341060(ChildWidget* w)
+{
+    return (w && w->IsA(D_004A9870)) ? w : 0;
+}
+void GuiAgentModify_MakeChildrenFocusable(void* self, ChildWidget* o)
+{
+    ChildIter e;
+    void* l;
+    ChildNode* n;
+    if (o == 0) return;
+    n = ChildList_Begin(CHILD_LIST(o));
+    l = CHILD_LIST(o);
+    for (; ChildList_End(&e, l), n != e.p; n = n->next) {
+        ChildWidget* c = n->obj;
+        if (c != o) {
+            if (cast341060(c)) {
+                n->obj->flags |= 4;
+                n->obj->flags |= 0x80;
+            }
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00341060(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00341060 */

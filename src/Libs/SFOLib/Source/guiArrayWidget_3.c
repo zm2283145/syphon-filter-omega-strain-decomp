@@ -8,11 +8,11 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-extern void* strcmp(void* key);
+extern int strcmp(const char*, const char*);
 
 /* Returns whether the lookup of "GuiArrayWidget" yields null. */
-int GuiArrayWidget_IsClass(void) {
-    return strcmp("GuiArrayWidget") == 0;
+int GuiArrayWidget_IsClass(void* self, const char* name) {
+    return strcmp("GuiArrayWidget", name) == 0;
 }
 static inline void merge_flush_func_004234D0(void) {} /* merge_units */
 #pragma pop /* merge_units */

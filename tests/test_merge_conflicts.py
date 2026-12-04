@@ -230,6 +230,12 @@ class LooseCallMacroTests(unittest.TestCase):
         self.assertEqual(mu.call_macro("f", mine, theirs, c_mode=True),
                          "#define f(a0, a1) ((void)f((void *)(a0), (short)(a1)))")
 
+    def test_c_calls_keep_builtin_pointer_types(self):
+        # the calls may follow `#pragma cplusplus on`, where void * does not convert to char *
+        theirs = "void f ( int , void * , const char * , int )".split()
+        self.assertEqual(mu.call_macro("f", "int f ( )".split(), theirs, c_mode=True),
+                         "#define f(a0, a1, a2, a3) (f((int)(a0), (void *)(a1), (const char *)(a2), (int)(a3)))")
+
 
 if __name__ == "__main__":
     unittest.main()

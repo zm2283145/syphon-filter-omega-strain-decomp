@@ -37,11 +37,11 @@ static inline void merge_flush_func_00350560(void) {} /* merge_units */
 
 /* merge_units: begin func_00350570 */
 #pragma push /* merge_units */
-extern int strcmp(void* obj);
+extern int strcmp(const char*, const char*);
 /* True when strcmp returns 0 for the global object "GuiMissionStatList". */
-int GuiMissionStatList_IsClass(void)
+int GuiMissionStatList_IsClass(void* self, const char* name)
 {
-    return strcmp("GuiMissionStatList") == 0;
+    return strcmp("GuiMissionStatList", name) == 0;
 }
 static inline void merge_flush_func_00350570(void) {} /* merge_units */
 #pragma pop /* merge_units */

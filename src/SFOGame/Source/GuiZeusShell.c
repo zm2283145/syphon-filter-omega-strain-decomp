@@ -14,7 +14,7 @@
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
 extern "C" {
 extern "C" char* GuiZeusShell_GetClassName(void);
-extern "C" int GuiZeusShell_IsClass(void);
+extern "C" int GuiZeusShell_IsClass(void* self, const char* name);
 extern "C" void GuiZeusShell_onInput();
 extern "C" void GuiZeusShell_onWake();
 extern "C" void GuiWidget_FindPrevFocus();
@@ -72,11 +72,11 @@ static inline void merge_flush_func_002B0C10(void) {} /* merge_units */
 
 /* merge_units: begin func_002B0C20 */
 #pragma push /* merge_units */
-extern int strcmp(void* obj);
+extern int strcmp(const char*, const char*);
 /* True when strcmp returns 0 for the global object "GuiZeusShell". */
-int GuiZeusShell_IsClass(void)
+int GuiZeusShell_IsClass(void* self, const char* name)
 {
-    return strcmp("GuiZeusShell") == 0;
+    return strcmp("GuiZeusShell", name) == 0;
 }
 static inline void merge_flush_func_002B0C20(void) {} /* merge_units */
 #pragma pop /* merge_units */

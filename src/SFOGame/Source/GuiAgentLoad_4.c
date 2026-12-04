@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiAgentLoad: 8 files, 002936E0-00293850
+ * SFOGame/Source/GuiAgentLoad: 11 files, 002936E0-00293920
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -69,11 +69,13 @@ extern "C" void GuiAgentLoad_GetClassName();
 char* GuiAgentLoad_GetClassName(void); /* merge_units */
 #define GuiAgentLoad_GetClassName() ((void)GuiAgentLoad_GetClassName()) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiAgentLoad_IsClass();
 #endif /* merge_units */
-int GuiAgentLoad_IsClass(void); /* merge_units */
-#define GuiAgentLoad_IsClass() ((void)GuiAgentLoad_IsClass()) /* merge_units */
+int GuiAgentLoad_IsClass(void* self, const char* name); /* merge_units */
+#define GuiAgentLoad_IsClass(a0, a1) ((void)GuiAgentLoad_IsClass((void *)(a0), (const char *)(a1))) /* merge_units */
+
 
 extern "C" void GuiSaveAgentWidget_SaveDone();
 extern "C" void GuiWidget_FindPrevFocus();
@@ -130,11 +132,11 @@ static inline void merge_flush_func_00293850(void) {} /* merge_units */
 
 /* merge_units: begin func_00293860 */
 #pragma push /* merge_units */
-extern void* strcmp(void* key);
+extern int strcmp(const char*, const char*);
 
 /* Returns whether the lookup of "GuiAgentLoad" yields null. */
-int GuiAgentLoad_IsClass(void) {
-    return strcmp("GuiAgentLoad") == 0;
+int GuiAgentLoad_IsClass(void* self, const char* name) {
+    return strcmp("GuiAgentLoad", name) == 0;
 }
 static inline void merge_flush_func_00293860(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -170,3 +172,53 @@ char* GuiSaveAgentWidget_GetClassName(void) {
 static inline void merge_flush_func_00293910(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00293910 */
+
+/* merge_units: begin func_00293920 */
+#pragma push /* merge_units */
+/* "GuiSaveAgentWidget" */
+/* strcmp */
+#if 0 /* merge_units */
+extern int strcmp(const char* a, const char* b);
+#endif /* merge_units */
+#define strcmp(a0, a1) (strcmp((a0), (a1))) /* merge_units */
+
+
+/* GuiSaveAgentWidget::IsA: returns 1 if the given class name is "GuiSaveAgentWidget". */
+int GuiSaveAgentWidget_IsClass(void* self, const char* name)
+{
+    return strcmp("GuiSaveAgentWidget", name) == 0;
+}
+#undef strcmp /* merge_units */
+static inline void merge_flush_func_00293920(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00293920 */
+
+/* merge_units: begin func_00293950 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+int GuiWidget_onInput(void) {
+    return 0;
+}
+static inline void merge_flush_func_00293950(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00293950 */
+
+/* merge_units: begin func_00293960 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_resize.h"
+
+/* Resize a vector of 4-byte elements. */
+DEFINE_RESIZE_ELEMENT(Elem4, 4)
+#pragma opt_common_subs off
+DEFINE_VECTOR_RESIZE(func_00293960, Elem4, std_vector_pod_int_insert, std_vector_pod_int_erase)
+#pragma opt_common_subs reset
+static inline void merge_flush_func_00293960(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00293960 */

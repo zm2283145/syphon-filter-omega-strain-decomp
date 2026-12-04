@@ -185,7 +185,7 @@ extern void cInventory_Remove_int_int_bool(void* mgr, int a, int b, int c);
 
 
 static inline void Read_00470B20(M_00470B20* m) { m->a = R16_00470B20(); m->b = R8_00470B20(); m->c = R8_00470B20(); }
-void func_00470B20(T_00470B20* t) {
+void cNetInventoryMsg_NetReceive(T_00470B20* t) {
     M_00470B20 m;
     cMessage_ctor_cMessageNameR(&m, D_00587FC0);
     m.vtable = D_004E1AC0;

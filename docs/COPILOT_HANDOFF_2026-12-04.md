@@ -1,5 +1,34 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Builtin-pointer merger fix, strcmp/IsClass API cleanup and AI names
+
+A full rescan (lookahead 3) retains **17 more reductions: 4,453 -> 4,436
+units** (502 fewer than the original 4,938), from 14 accepted groups: game,
+npc and message -2 each; Generator, GuiAgentCreate, GuiAgentLoad,
+GuiEquipmentSetup (two groups), GuiNetAgencyCell, GuiAgentModify, texman,
+guiManager and GuiStartMenu -1 each. The inventory reports 75 complete
+modules (70 original-path, 5 inferred) and no required moves.
+
+Merger and shared API cleanup (codegen neutral):
+
+- `tools/merge_units.py`: in C mode, `call_macro` keeps builtin pointer
+  types (`char*`, `int*`, ...) instead of rewriting them, so carried call
+  macros no longer clash with C prototypes
+  (`tests/test_merge_conflicts.py::test_c_calls_keep_builtin_pointer_types`);
+- `strcmp`/`IsClass` callers in 29 files share one prototype; the MetroWerks
+  temporary-symbol anchors (`@N`) that the change renumbered were remapped
+  positionally in `config/section_layouts.json` (26 pieces).
+
+Names recovered (token-only renames, also in `config/symbol_addrs.txt`):
+`cNetInventoryMsg_NetReceive`, `cGameSystem_GetHud`,
+`std_vector_deleter_tRecord_clear`, `cInterfaceElement_GetTextArea` and
+`cVector_Set`.
+
+The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/builtinptr/`.
 ## Rescan after dtor cleanup, npc API fixes and GUI names
 
 A full rescan (lookahead 3) after the destructor API cleanup retains **47 more

@@ -23,7 +23,7 @@ extern "C" void GuiPersonnelScreen_PopulateList();
 #if 0 /* merge_units */
 extern "C" void GuiMissionStatistics_IsClass();
 #endif /* merge_units */
-int GuiMissionStatistics_IsClass(void); /* merge_units */
+int GuiMissionStatistics_IsClass(void* self, const char* name); /* merge_units */
 #define GuiMissionStatistics_IsClass() ((void)GuiMissionStatistics_IsClass()) /* merge_units */
 
 extern "C" void GuiMissionStatistics_ItemAction();
@@ -99,11 +99,11 @@ static inline void merge_flush_GuiMissionStatistics_34F370(void) {} /* merge_uni
 
 /* merge_units: begin func_0034F380 */
 #pragma push /* merge_units */
-extern int strcmp(void*);
+extern int strcmp(const char*, const char*);
 
 /* Returns whether strcmp(((int*)"GuiMissionStatistics")) returned 0. */
-int GuiMissionStatistics_IsClass(void) {
-    return strcmp(((int*)"GuiMissionStatistics")) == 0;
+int GuiMissionStatistics_IsClass(void* self, const char* name) {
+    return strcmp("GuiMissionStatistics", name) == 0;
 }
 static inline void merge_flush_func_0034F380(void) {} /* merge_units */
 #pragma pop /* merge_units */

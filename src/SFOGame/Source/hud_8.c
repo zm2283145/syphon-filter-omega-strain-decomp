@@ -577,7 +577,7 @@ int nGlobalization_GetString_charP(char *);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) (nGlobalization_GetString_charP((a0))) /* merge_units */
 
-int func_0012F2C0(char *);
+int cGameSystem_GetHud(char *);
 void HudTimer_Start_Thunk(int, int, float);
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
@@ -615,7 +615,7 @@ void cNetTimerMsg_NetReceive(void) {
     cNetMsg_GetFloat_floatR(&sl.f);
     cNetMsg_GetString(sl.s, 16);
     text = sl.s[0] ? nGlobalization_GetString_charP(sl.s) : 0;
-    HudTimer_Start_Thunk(func_0012F2C0(&g_Game), text, sl.f);
+    HudTimer_Start_Thunk(cGameSystem_GetHud(&g_Game), text, sl.f);
     sl.f40[0] = &D_004DCF10;
     cMessage_dtor(sl.f40, 0);
 }

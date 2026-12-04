@@ -34,7 +34,7 @@ char* GuiWeaponDisplay_GetClassName(void); /* merge_units */
 #if 0 /* merge_units */
 extern "C" void GuiWeaponDisplay_IsClass();
 #endif /* merge_units */
-int GuiWeaponDisplay_IsClass(void); /* merge_units */
+int GuiWeaponDisplay_IsClass(void* self, const char* name); /* merge_units */
 #define GuiWeaponDisplay_IsClass() ((void)GuiWeaponDisplay_IsClass()) /* merge_units */
 
 #if 0 /* merge_units */
@@ -91,11 +91,11 @@ static inline void merge_flush_guiMLTextWidget_440540(void) {} /* merge_units */
 /* merge_units: begin func_00440550 */
 #pragma push /* merge_units */
 int D_004C0420 = 0x57697547;
-extern int strcmp(void*);
+extern int strcmp(const char*, const char*);
 
 /* Returns whether strcmp(&D_004C0420) returned 0. */
-int GuiWeaponDisplay_IsClass(void) {
-    return strcmp(&D_004C0420) == 0;
+int GuiWeaponDisplay_IsClass(void* self, const char* name) {
+    return strcmp((const char*)&D_004C0420, name) == 0;
 }
 static inline void merge_flush_func_00440550(void) {} /* merge_units */
 #pragma pop /* merge_units */

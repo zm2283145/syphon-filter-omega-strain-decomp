@@ -326,7 +326,7 @@ static inline void merge_flush_func_002500C0(void) {}
 
 /* merge_units: begin func_00250190 */
 #pragma push /* merge_units */
-Vec3f* func_00250190(Vec3f* self, float x, float y, float z) {
+Vec3f* cVector_Set(Vec3f* self, float x, float y, float z) {
     self->x = x;
     self->y = y;
     self->z = z;

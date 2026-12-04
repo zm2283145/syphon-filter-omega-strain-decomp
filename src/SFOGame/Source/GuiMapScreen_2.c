@@ -7,9 +7,9 @@
 /* merge_units: begin func_00464890 */
 #pragma push /* merge_units */
 #include "types.h"
-extern int strcmp(void* p);
+extern int strcmp(const char*, const char*);
 /* Returns whether the test on the global object fails. */
-int GuiMapScreen_IsClass(void) { return strcmp("GuiMapScreen") == 0; }
+int GuiMapScreen_IsClass(void* self, const char* name) { return strcmp("GuiMapScreen", name) == 0; }
 static inline void merge_flush_func_00464890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00464890 */

@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/guiManager: 4 files, 00419270-00419530
+ * Libs/SFOLib/Source/guiManager: 5 files, 00419270-00419660
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -14,7 +14,12 @@
 #include "guiManager.h"
 
 /* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
 int cMemMan_Deallocate();
+#endif /* merge_units */
+void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+
 
 #pragma push
 #pragma cplusplus on
@@ -35,7 +40,9 @@ void cLListIterator_GuiWidgetPtr_ctor_listR(GuiPtrNode**, const NodeIter&);   /*
 #if 0 /* merge_units */
 void GuiManager_Remove(GuiScreenList*, VC_9270*);
 #endif /* merge_units */
-#define GuiManager_Remove(a0, a1) ((void)GuiManager_Remove((a0), (PS0_004193D0 *)(a1))) /* merge_units */
+void GuiManager_Remove(GuiScreenList* self, PS0_004193D0* widget); /* merge_units */
+#define GuiManager_Remove(a0, a1) (GuiManager_Remove((a0), (PS0_004193D0 *)(a1))) /* merge_units */
+
 
 
 extern char D_004BF138; /* "guiManager.cc" */
@@ -73,8 +80,9 @@ extern "C" void GuiManager_DestroyPending(GuiScreenList* self) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00419270(void) {}
+#undef cMemMan_Deallocate /* merge_units */
 #undef GuiManager_Remove /* merge_units */
+static inline void merge_flush_func_00419270(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00419270 */
 
@@ -150,7 +158,7 @@ loop_3:
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_004193D0(void) {}
+static inline void merge_flush_func_004193D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004193D0 */
 
@@ -186,7 +194,12 @@ typedef struct { char p[0x14]; List419590 a; List419590 b; char s[0x10]; } Obj41
 extern void GuiManager_DestroyWidget(Obj419590* o, void* item, int f);
 extern void* String_Dtor(void* p, short f);
 extern void* cLList_GuiWidgetPtr_dtor(void* p, short f);
+#if 0 /* merge_units */
 extern void std_map_cString_cFontPtr_dtor(Obj419590* p, int f);
+#endif /* merge_units */
+void* std_map_cString_cFontPtr_dtor(void* self, short deleteFlag); /* merge_units */
+#define std_map_cString_cFontPtr_dtor(a0, a1) ((void)std_map_cString_cFontPtr_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 extern void operator_delete(void* p);
 Obj419590* GuiManager_dtor(Obj419590* self, short del)
 {
@@ -200,6 +213,16 @@ Obj419590* GuiManager_dtor(Obj419590* self, short del)
     }
     return self;
 }
+#undef std_map_cString_cFontPtr_dtor /* merge_units */
 static inline void merge_flush_func_00419590(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00419590 */
+
+/* merge_units: begin guiManager_419660 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tree_node_free.h"
+DEFINE_TREE_ROOT_DTOR(std_map_cString_cFontPtr_dtor, std_tree_pair_cString_value_compare_destroy_nodeP_5)
+static inline void merge_flush_guiManager_419660(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end guiManager_419660 */

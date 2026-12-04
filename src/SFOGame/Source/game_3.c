@@ -30,7 +30,7 @@ void* cSystem_GetObjectID_void(char* self) {
     return self + 12;
 }
 
-int func_0012F2C0(char* self) {
+int cGameSystem_GetHud(char* self) {
     return *(int*)(self + 220);
 }
 

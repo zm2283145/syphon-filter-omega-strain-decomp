@@ -8,11 +8,11 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-extern void* strcmp(void* key);
+extern int strcmp(const char*, const char*);
 
 /* Returns whether the lookup of "GuiNetMessages" yields null. */
-int GuiNetMessages_IsClass(void) {
-    return strcmp("GuiNetMessages") == 0;
+int GuiNetMessages_IsClass(void* self, const char* name) {
+    return strcmp("GuiNetMessages", name) == 0;
 }
 static inline void merge_flush_func_00346D30(void) {} /* merge_units */
 #pragma pop /* merge_units */

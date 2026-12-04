@@ -23,7 +23,7 @@ extern int D_00587FF4;
 extern Pt2_ItemDef* D_00587FF8;
 extern char D_00587FF0[];
 void ActorModel_Release(void*);
-void func_004719A0(void*);
+void std_vector_deleter_tRecord_clear(void*);
 }
 
 
@@ -38,7 +38,7 @@ extern "C" void cInventory_UnloadShapes(void) {
         ActorModel_Release(D_00587FF8[i].model);
         Pt2_Free(D_00587FF8[i].model);
     }
-    func_004719A0(D_00587FF0);
+    std_vector_deleter_tRecord_clear(D_00587FF0);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_004702A0(void) {}

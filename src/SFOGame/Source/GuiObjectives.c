@@ -7,11 +7,11 @@
 /* merge_units: begin func_00367AF0 */
 #pragma push /* merge_units */
 #include "types.h"
-extern int strcmp(void* obj);
+extern int strcmp(const char*, const char*);
 /* True when strcmp returns 0 for the global object "GuiObjectives". */
-int GuiObjectives_IsClass(void)
+int GuiObjectives_IsClass(void* self, const char* name)
 {
-    return strcmp("GuiObjectives") == 0;
+    return strcmp("GuiObjectives", name) == 0;
 }
 static inline void merge_flush_func_00367AF0(void) {} /* merge_units */
 #pragma pop /* merge_units */

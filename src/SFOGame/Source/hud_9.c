@@ -105,7 +105,7 @@ void func_00243490(HudElement* self, char value) {
     self->unk5B = value;
 }
 
-int func_002434A0(HudElement* self) {
+int cInterfaceElement_GetTextArea(HudElement* self) {
     return self->unk74;
 }
 

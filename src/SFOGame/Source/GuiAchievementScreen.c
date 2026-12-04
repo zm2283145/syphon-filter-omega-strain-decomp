@@ -21,7 +21,7 @@ const char* GuiAchievementScreen_GetClassName(void); /* merge_units */
 #if 0 /* merge_units */
 extern "C" void GuiAchievementScreen_IsClass();
 #endif /* merge_units */
-int GuiAchievementScreen_IsClass(void); /* merge_units */
+int GuiAchievementScreen_IsClass(void* self, const char* name); /* merge_units */
 #define GuiAchievementScreen_IsClass() ((void)GuiAchievementScreen_IsClass()) /* merge_units */
 
 extern "C" void GuiAchievementScreen_ItemAction();
@@ -105,11 +105,11 @@ static inline void merge_flush_func_00353460(void) {} /* merge_units */
 
 /* merge_units: begin func_00353470 */
 #pragma push /* merge_units */
-extern void* strcmp(void* key);
+extern int strcmp(const char*, const char*);
 
 /* Returns whether the lookup of "GuiAchievementScreen" yields null. */
-int GuiAchievementScreen_IsClass(void) {
-    return strcmp("GuiAchievementScreen") == 0;
+int GuiAchievementScreen_IsClass(void* self, const char* name) {
+    return strcmp("GuiAchievementScreen", name) == 0;
 }
 static inline void merge_flush_func_00353470(void) {} /* merge_units */
 #pragma pop /* merge_units */

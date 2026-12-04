@@ -248,7 +248,7 @@ int func_0024FD80(int, int);
 int func_0024FD90(char*);
 V4 nSFOMath_ExpressAngleAsValueBetweenNegAndPos180_cEulerAngleTR(V4*);
 void cMatrix_Set_float_float_float_float_etc(void*, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
-void* func_00250190(void*, float, float, float);
+void* cVector_Set(void*, float, float, float);
 int cSafePtr_cHuman_opCast_cHumanPtr(char*);
 V4* func_00250310();
 float cGameCamera_GetFollowDistance(char*);
@@ -1108,7 +1108,7 @@ skip:
                         PI(q, 0) = none;
                         *(__int128*)(q + 0x10) = Dup(none);
                         cSafePtr_cGOBJ_opAssign_cGOBJP(q + 0x20, 0);
-                        func_00250190(q + 0x30, 0.0f, 0.0f, 0.0f);
+                        cVector_Set(q + 0x30, 0.0f, 0.0f, 0.0f);
                         *(short*)(q + 0x184) = -1;
                         PI(q, 0x180) = 0;
                         *(unsigned char*)(q + 0x186) = 0;

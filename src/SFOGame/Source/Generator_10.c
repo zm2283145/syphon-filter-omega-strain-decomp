@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/Generator: 17 files, 00220350-00221BC0
+ * SFOGame/Source/Generator: 23 files, 00220350-00222410
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -167,6 +167,7 @@ void* std_list_deleter_cSafePtr_cGOBJ_tail(void*); /* merge_units */
 #define std_list_deleter_cSafePtr_cGOBJ_tail(a0) ((LNode *)std_list_deleter_cSafePtr_cGOBJ_tail((a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 LNode** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(It* it, LNode* n);
 #endif /* merge_units */
@@ -174,11 +175,13 @@ void* std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(void*, voi
 #define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(a0, a1) ((LNode * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 LNode** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(It* it, LNode* n);
 #endif /* merge_units */
 void* std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(void*, void*); /* merge_units */
 #define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(a0, a1) ((LNode * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 void cNode_GetLoc(V* out, void* node);
@@ -192,12 +195,10 @@ void* cGOBJ_GetClosestPlayer(void*, int); /* merge_units */
 #define cGOBJ_GetClosestPlayer(a0, a1) ((Obj *)cGOBJ_GetClosestPlayer((a0), (a1))) /* merge_units */
 
 
+
 Svc* cSystemContainer_GetSystem(void* a, void* b);
 int cMessage_ctor_cMessageNameR(void* m, void* type);
-#if 0 /* merge_units */
 void* cMessage_dtor(void* m, short flags);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((int)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
 
 }
@@ -307,7 +308,6 @@ done:
 #undef std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP /* merge_units */
 #undef std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP /* merge_units */
 #undef cGOBJ_GetClosestPlayer /* merge_units */
-#undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_002204C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002204C0 */
@@ -337,10 +337,12 @@ LNode_00220BB0* std_list_deleter_cSafePtr_cGOBJ_tail(void* l);
 
 
 
+
 #if 0 /* merge_units */
 LNode_00220BB0** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(LNode_00220BB0** it, LNode_00220BB0* n);
 #endif /* merge_units */
 #define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(a0, a1) ((LNode_00220BB0 * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 
@@ -353,6 +355,7 @@ LNode_00220BB0** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(LNo
 
 
 
+
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(void*, char*);
 #endif /* merge_units */
@@ -361,11 +364,13 @@ int cMessage_ctor_cMessageNameR(void*, char*);
 
 
 
+
 int QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((int)cMessage_dtor((a0), (short)(a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -375,6 +380,7 @@ void cGOBJ_Deactivate(Gen_00220BB0*, int);
 #endif /* merge_units */
 void cGOBJ_Deactivate(void*, int); /* merge_units */
 #define cGOBJ_Deactivate(a0, a1) (cGOBJ_Deactivate((void *)(a0), (a1))) /* merge_units */
+
 
 
 extern char D_004A4A88[];
@@ -466,10 +472,12 @@ int cMessage_ctor_cMessageNameR(Msg_220D70* msg, void* type);
 
 
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -485,10 +493,12 @@ void cGenInfoObject_ctor(void* t);
 
 
 
+
 #if 0 /* merge_units */
 void cGenInfoObject_Deactivate(void* t, void* p);
 #endif /* merge_units */
 #define cGenInfoObject_Deactivate(a0, a1) (cGenInfoObject_Deactivate((a0), (a1))) /* merge_units */
+
 
 
 
@@ -541,6 +551,7 @@ void cGenInfoObject_ctor(void* ctx);
 
 
 
+
 int cGenInfoObject_HasOwner(void* ctx, void* key);
 void cGenInfoObject_SetOwner(void* ctx, void* key, int id);
 void cGenInfoObject_Activate(void* ctx, void* key);
@@ -586,10 +597,12 @@ void cGenInfoObject_ctor(void* ctx);
 
 
 
+
 #if 0 /* merge_units */
 Own_0FD0* cGOBJ_GetClosestPlayer(Gen_0FD0* g, int i);
 #endif /* merge_units */
 #define cGOBJ_GetClosestPlayer(a0, a1) ((Own_0FD0 *)cGOBJ_GetClosestPlayer((void *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -602,11 +615,8 @@ int cMessage_ctor_cMessageNameR(Msg_0FD0* m, void* type);
 
 
 
+
 void cEnableMsg_SendEnabled(Msg_0FD0* m, int id);
-#if 0 /* merge_units */
-void* cMessage_dtor(void* m, short flags);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((int)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 
 
@@ -659,7 +669,6 @@ extern "C" void cGenerator_Enable(Gen_0FD0* g, int who)
 #undef cGenInfoObject_ctor /* merge_units */
 #undef cGOBJ_GetClosestPlayer /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
-#undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_00220FD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00220FD0 */
@@ -673,6 +682,7 @@ extern "C" {
 void cGenInfoObject_ctor(void* ctx);
 #endif /* merge_units */
 #define cGenInfoObject_ctor(a0) (cGenInfoObject_ctor((a0))) /* merge_units */
+
 
 
 
@@ -709,10 +719,12 @@ extern void cGenInfoObject_ctor(int*);
 
 
 
+
 #if 0 /* merge_units */
 extern void cGenInfoObject_Deactivate(int*, void*);
 #endif /* merge_units */
 #define cGenInfoObject_Deactivate(a0, a1) (cGenInfoObject_Deactivate((void *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -733,11 +745,14 @@ static inline void merge_flush_func_00221420(void) {} /* merge_units */
 
 /* merge_units: begin func_00221460 */
 #pragma push /* merge_units */
+#define cGenInfoObject_ctor(a0) (cGenInfoObject_ctor((void *)(a0))) /* merge_units */
+#define cGenInfoObject_Deactivate(a0, a1) (cGenInfoObject_Deactivate((void *)(a0), (a1))) /* merge_units */
 typedef struct { char pad[0xC]; char f0C[4]; } Gen00221460;
 #if 0 /* merge_units */
 extern void cGOBJ_Deactivate(Gen00221460* self, int a);
 #endif /* merge_units */
 #define cGOBJ_Deactivate(a0, a1) (cGOBJ_Deactivate((void *)(a0), (a1))) /* merge_units */
+
 
 
 void cGenerator_Deactivate(Gen00221460* self)
@@ -750,6 +765,8 @@ void cGenerator_Deactivate(Gen00221460* self)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cGenInfoObject_ctor /* merge_units */
+#undef cGenInfoObject_Deactivate /* merge_units */
 #undef cGOBJ_Deactivate /* merge_units */
 static inline void merge_flush_func_00221460(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -765,6 +782,7 @@ void cGOBJ_Activate(void* o, int on);
 void cGenInfoObject_ctor(void* ctx);
 #endif /* merge_units */
 #define cGenInfoObject_ctor(a0) (cGenInfoObject_ctor((a0))) /* merge_units */
+
 
 
 }
@@ -847,10 +865,12 @@ extern int g_cEnableMsgClass;
 #define g_cEnableMsgClass (*(int*)&g_cEnableMsgClass) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern int g_cDisableMsgClass;
 #endif /* merge_units */
 #define g_cDisableMsgClass (*(int*)&g_cDisableMsgClass) /* merge_units */
+
 
 
 extern int g_VideoFrameCounter;
@@ -866,6 +886,7 @@ void cGenInfoObject_ctor(void* ctx);
 
 
 
+
 void cGenerator_NetSpawn(Gen_221610* self, void* m);
 Tgt_221610* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 #if 0 /* merge_units */
@@ -874,10 +895,12 @@ void* cLListIterator_cSafePtr_cGOBJ_ctor_void(It_221610* it);
 #define cLListIterator_cSafePtr_cGOBJ_ctor_void(a0) (cLListIterator_cSafePtr_cGOBJ_ctor_void((void *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cLList_cSafePtr_cGOBJ_Begin(It_221610* out, List_221610* l);
 #endif /* merge_units */
 #define cLList_cSafePtr_cGOBJ_Begin(a0, a1) (cLList_cSafePtr_cGOBJ_Begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -886,10 +909,12 @@ It_221610* cLListIterator_cSafePtr_cGOBJ_opAssign(It_221610* dst, It_221610* src
 #define cLListIterator_cSafePtr_cGOBJ_opAssign(a0, a1) ((It_221610 *)cLListIterator_cSafePtr_cGOBJ_opAssign((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cLList_cSafePtr_cGOBJ_End(It_221610* out, List_221610* l);
 #endif /* merge_units */
 #define cLList_cSafePtr_cGOBJ_End(a0, a1) (cLList_cSafePtr_cGOBJ_End((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -898,10 +923,12 @@ int opNe_cLListIteratorR_cLListIteratorR_3(It_221610* a, It_221610* b);
 #define opNe_cLListIteratorR_cLListIteratorR_3(a0, a1) (opNe_cLListIteratorR_cLListIteratorR_3((GenListPos *)(a0), (GenListPos *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 Hnd_221610* cLListIterator_cSafePtr_cGOBJ_opMul(It_221610* it);
 #endif /* merge_units */
 #define cLListIterator_cSafePtr_cGOBJ_opMul(a0) ((Hnd_221610 *)cLListIterator_cSafePtr_cGOBJ_opMul((GenListPos *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -910,10 +937,12 @@ int cSafePtr_cGOBJ_opEq(Hnd_221610* a, Hnd_221610* b);
 #define cSafePtr_cGOBJ_opEq(a0, a1) ((int)cSafePtr_cGOBJ_opEq((H00220410 *)(a0), (H00220410 *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 It_221610* cLListIterator_cSafePtr_cGOBJ_opInc(It_221610* it);
 #endif /* merge_units */
 #define cLListIterator_cSafePtr_cGOBJ_opInc(a0) ((It_221610 *)cLListIterator_cSafePtr_cGOBJ_opInc((GenListPos *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -922,10 +951,12 @@ It_221610* cLListIterator_cSafePtr_cGOBJ_ctor_cLListIteratorR(It_221610* dst, It
 #define cLListIterator_cSafePtr_cGOBJ_ctor_cLListIteratorR(a0, a1) ((It_221610 *)cLListIterator_cSafePtr_cGOBJ_ctor_cLListIteratorR((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void* std_list_deleter_cSafePtr_cGOBJ_tail(List_221610* l);
 #endif /* merge_units */
 #define std_list_deleter_cSafePtr_cGOBJ_tail(a0) (std_list_deleter_cSafePtr_cGOBJ_tail((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -934,7 +965,15 @@ It_221610* std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(It_22
 #define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(a0, a1) ((It_221610 *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP((void *)(a0), (a1))) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 void std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter(It_221610* ret, List_221610* l, It_221610* pos);
+#endif /* merge_units */
+struct EraseListNode; /* merge_units */
+struct EraseList; /* merge_units */
+void std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter(EraseListNode** result, EraseList* list, EraseListNode** pos); /* merge_units */
+#define std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter(a0, a1, a2) (std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter((EraseListNode * *)(a0), (EraseList *)(a1), (EraseListNode * *)(a2))) /* merge_units */
+
 void cBaseObjList_Remove(int a, Tgt_221610* o);
 void cScriptInterpreter_RemoveFromAllGroups(void* a, Tgt_221610* o);
 void cSystem_ActualScheduleDelete(Tgt_221610* o, float f);
@@ -1077,6 +1116,7 @@ extern "C" bool cGenerator_HandleMessage(Gen_221610* self, void* msg)
 #undef cLListIterator_cSafePtr_cGOBJ_ctor_cLListIteratorR /* merge_units */
 #undef std_list_deleter_cSafePtr_cGOBJ_tail /* merge_units */
 #undef std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP /* merge_units */
+#undef std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter /* merge_units */
 static inline void merge_flush_func_00221610(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00221610 */
@@ -1090,7 +1130,12 @@ static inline void merge_flush_func_00221610(void) {} /* merge_units */
 
 /* library prototypes shared by the blocks below (C linkage) */
 #include "SFOLobby_helpers.h"
+#if 0 /* merge_units */
 int cMemMan_Deallocate();
+#endif /* merge_units */
+void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+
 int strlen(const char *);
 
 #pragma cplusplus on
@@ -1106,6 +1151,7 @@ int operator_delete(char *);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((void *)(a0))) /* merge_units */
 
+
 extern char D_004A4A90;
 extern "C" void cGOBJ_ReceiveDamage();
 extern "C" void cGOBJ_UpdateMotion();
@@ -1117,24 +1163,39 @@ extern "C" void cGOBJ_ScriptGetRealObj();
 #if 0 /* merge_units */
 extern "C" void cGenerator_HandleMessage();
 #endif /* merge_units */
+#define cGenerator_HandleMessage(a0, a1) ((void)cGenerator_HandleMessage((Gen_221610 *)(a0), (void *)(a1))) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern "C" void cGenerator_IsNetworked();
+#endif /* merge_units */
+int cGenerator_IsNetworked(void); /* merge_units */
+#define cGenerator_IsNetworked() ((void)cGenerator_IsNetworked()) /* merge_units */
+
 extern "C" void cGenerator_SendCreated();
 #if 0 /* merge_units */
 extern "C" void cGenerator_v06();
 #endif /* merge_units */
+#define cGenerator_v06(a0) (cGenerator_v06((Gen_12D0 *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void cGenerator_NetDeactivate();
 #endif /* merge_units */
+#define cGenerator_NetDeactivate(a0) (cGenerator_NetDeactivate((char *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void cGenerator_v08();
 #endif /* merge_units */
+#define cGenerator_v08(a0, a1) (cGenerator_v08((Gen_12D0 *)(a0), (int)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void cGenerator_NetDisable();
 #endif /* merge_units */
+#define cGenerator_NetDisable(a0, a1) (cGenerator_NetDisable((cGen00220D00 *)(a0), (int)(a1))) /* merge_units */
+
 
 extern "C" void cGenerator_getSOBJClassId();
 extern "C" void cGenerator_ScriptHandleMessage();
@@ -1145,18 +1206,26 @@ extern "C" void cGenerator_v11();
 #if 0 /* merge_units */
 extern "C" void cGenerator_v15();
 #endif /* merge_units */
+#define cGenerator_v15(a0) (cGenerator_v15((Gen_12D0 *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void cGenerator_Deactivate();
 #endif /* merge_units */
+#define cGenerator_Deactivate(a0) (cGenerator_Deactivate((Gen00221460 *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void cGenerator_Enable();
 #endif /* merge_units */
+#define cGenerator_Enable(a0, a1) (cGenerator_Enable((Gen_0FD0 *)(a0), (int)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void cGenerator_v18();
 #endif /* merge_units */
+#define cGenerator_v18(a0, a1) (cGenerator_v18((G_220D70 *)(a0), (int)(a1))) /* merge_units */
+
 
 extern "C" void cGenerator_InitNetwork();
 extern "C" void cSystem_ScriptGetObjectId();
@@ -1233,7 +1302,18 @@ extern "C" char *cGenerator_dtor(char *arg0, long long arg1) {
 #pragma pop
 void * const D_004DB680[68] = { (void*)0x0, (void*)0x0, (void*)cGenerator_dtor, (void*)cGenerator_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGenerator_IsNetworked, (void*)cGenerator_SendCreated, (void*)cGenerator_v06, (void*)cGenerator_NetDeactivate, (void*)cGenerator_v08, (void*)cGenerator_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGenerator_getSOBJClassId, (void*)cGenerator_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGenerator_Init, (void*)cGenerator_Load, (void*)cGenerator_NextFrame, (void*)cGenerator_v11, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGOBJ_Render, (void*)cGenerator_v15, (void*)cGenerator_Deactivate, (void*)cGenerator_Enable, (void*)cGenerator_v18, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)func_00140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGenerator_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
 /* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Deallocate /* merge_units */
 #undef operator_delete /* merge_units */
+#undef cGenerator_HandleMessage /* merge_units */
+#undef cGenerator_IsNetworked /* merge_units */
+#undef cGenerator_v06 /* merge_units */
+#undef cGenerator_NetDeactivate /* merge_units */
+#undef cGenerator_v08 /* merge_units */
+#undef cGenerator_NetDisable /* merge_units */
+#undef cGenerator_v15 /* merge_units */
+#undef cGenerator_Deactivate /* merge_units */
+#undef cGenerator_Enable /* merge_units */
+#undef cGenerator_v18 /* merge_units */
 static inline void merge_flush_func_00221BC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00221BC0 */
@@ -1301,10 +1381,12 @@ extern char D_004DB680[];
 #define D_004DB680 ((char*)&D_004DB680) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern char D_004A4A90[];
 #endif /* merge_units */
 #define D_004A4A90 ((char*)&D_004A4A90) /* merge_units */
+
 
 
 extern int D_004F56B8;
@@ -1312,7 +1394,12 @@ extern int D_005721A8;
 void cGOBJ_ctor(Gen_221D20* o, int* id, int kind, void* info);
 Rel_221D20* std_vector_cNodePtr_ctor(Rel_221D20* r);
 void std_list_deleter_cSafePtr_cGOBJ_ctor(List_221D20* l);
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int heap, int size, char* file, int line);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+
 void std_vector_pod_int_resize(Rel_221D20* v, int n, int* fill);
 int nGobjManager_LookupGOBJ_int_int(int region, int id);
 void cTerrain_AddActivation(int found, Gen_221D20* o, int a, int b);
@@ -1322,11 +1409,13 @@ void NetGetPeerToPeerHostClientIndex(int s, int* out);
 #endif /* merge_units */
 #define NetGetPeerToPeerHostClientIndex(a0, a1) ((void)NetGetPeerToPeerHostClientIndex((a0), (a1))) /* merge_units */
 
+
 void cNetObj_AddSystem(int id, int owner, Gen_221D20* o);
 #if 0 /* merge_units */
 void cGenInfoObject_ctor(void* ctx);
 #endif /* merge_units */
 #define cGenInfoObject_ctor(a0) (cGenInfoObject_ctor((a0))) /* merge_units */
+
 
 void cGenInfoObject_Add(void* ctx, int* id, int n);
 int cDME_GetTime(int a);
@@ -1477,8 +1566,129 @@ extern "C" Gen_221D20* cGenerator_ctor(Gen_221D20* self, Reader_221D20* r)
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004DB680 /* merge_units */
 #undef D_004A4A90 /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
 #undef NetGetPeerToPeerHostClientIndex /* merge_units */
 #undef cGenInfoObject_ctor /* merge_units */
 static inline void merge_flush_func_00221D20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00221D20 */
+
+/* merge_units: begin func_00222410 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "message_clone.h"
+
+#if 0 /* merge_units */
+extern "C" char D_004DB660[];
+#endif /* merge_units */
+#define D_004DB660 ((char*)&D_004DB660) /* merge_units */
+
+extern "C" char D_004DB600[];
+
+struct Msg_00222410 : ClonedMessageBase {
+    int a24;
+    char b28;
+};
+
+#define CLONE_BODY(p, s) p->vtable = D_004DB660; p->a24 = s->a24; p->vtable = D_004DB600; p->b28 = s->b28;
+
+extern "C" { char D_004A4C88[] = "generator.hh"; }
+DEFINE_MESSAGE_CLONE(cGeneratorMessage_Clone, Msg_00222410, 44, D_004A4C88, 227, CLONE_BODY)
+#undef D_004DB660 /* merge_units */
+static inline void merge_flush_func_00222410(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00222410 */
+
+/* merge_units: begin func_00222530 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#if 0 /* merge_units */
+extern "C" char D_004DB620[];
+#endif /* merge_units */
+#define D_004DB620 ((char*)&D_004DB620) /* merge_units */
+
+
+struct Msg_00222530 : ClonedMessageBase {
+    int a24;
+};
+
+#undef CLONE_BODY /* merge_units */
+#define CLONE_BODY(p, s) p->vtable = D_004DB660; p->a24 = s->a24; p->vtable = D_004DB620;
+
+extern "C" { char D_004A4C98[] = "generator.hh"; }
+DEFINE_MESSAGE_CLONE(cDespawnedNPCMsg_Clone, Msg_00222530, 40, D_004A4C98, 207, CLONE_BODY)
+#undef D_004DB620 /* merge_units */
+static inline void merge_flush_func_00222530(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00222530 */
+
+/* merge_units: begin func_00222640 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" char D_004DB640[];
+
+struct Msg_00222640 : ClonedMessageBase {
+    int a24;
+};
+
+#undef CLONE_BODY /* merge_units */
+#define CLONE_BODY(p, s) p->vtable = D_004DB660; p->a24 = s->a24; p->vtable = D_004DB640;
+
+extern "C" { char D_004A4CA8[] = "generator.hh"; }
+DEFINE_MESSAGE_CLONE(cSpawnedNPCMsg_Clone, Msg_00222640, 40, D_004A4CA8, 191, CLONE_BODY)
+static inline void merge_flush_func_00222640(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00222640 */
+
+/* merge_units: begin func_00222750 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+
+struct Msg_00222750 : ClonedMessageBase {
+    int a24;
+};
+
+#undef CLONE_BODY /* merge_units */
+#define CLONE_BODY(p, s) p->vtable = D_004DB660; p->a24 = s->a24;
+
+extern "C" { char D_004A4CB8[] = "generator.hh"; }
+DEFINE_MESSAGE_CLONE(cGeneratorMessageBase_Clone, Msg_00222750, 40, D_004A4CB8, 163, CLONE_BODY)
+static inline void merge_flush_func_00222750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00222750 */
+
+/* merge_units: begin func_00222850 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+void cGenerator_Init(void) {
+}
+
+void cGenerator_Load(void) {
+}
+
+int cGenerator_IsNetworked(void) {
+    return 1;
+}
+static inline void merge_flush_func_00222850(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00222850 */
+
+/* merge_units: begin func_00222880 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#define D_0049AE80 D_0049CD60
+#include "object_list_erase_one.h"
+
+DEFINE_OBJECT_LIST_ERASE_ONE(std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter)
+static inline void merge_flush_func_00222880(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00222880 */

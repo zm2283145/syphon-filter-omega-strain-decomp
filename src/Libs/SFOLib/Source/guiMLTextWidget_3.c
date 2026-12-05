@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0043DB80 */
 #pragma push /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
@@ -37,7 +38,7 @@ extern "C" void GuiMLTextWidget_Clear(MLTextWidget* self) {
                 void* text = n->text;
                 {
                     AllocGuard g;
-                    cMemMan_Deallocate(0, text, "guiMLTextWidget.cc", 0xCB);
+                    cMemMan_Deallocate(0, text, "guiMLTextWidget.cc", REGION_KSEL(0xCB, 0xdf));
                 }
                 n = n->next;
             }
@@ -214,7 +215,7 @@ extern "C" void GuiMLTextWidget_onRemove(MLTextWidget* o)
             if (text)
                 String_Dtor(text, 0);
         }
-        cMemMan_Deallocate(0, box, D_004C0110, 0x67);
+        cMemMan_Deallocate(0, box, D_004C0110, REGION_KSEL(0x67, 0x68));
     }
     o->textBox = 0;
 
@@ -355,7 +356,7 @@ void GuiMLTextWidget_onAdd(MLTextWidget* o)
     GuiTextBox* box;
     GuiWidget_onAdd(o);
     o->font = GuiManager_GetFont(Gui_Manager(), 0);
-    box = (GuiTextBox*)Alloc_43E330(sizeof(GuiTextBox), 0x33);
+    box = (GuiTextBox*)Alloc_43E330(sizeof(GuiTextBox), REGION_KSEL(0x33, 0x34));
     if (box) box = cTextArea_ctor(box, 0, 0, (int)o->width, (int)o->height, o->font, D_004C0100);
     o->textBox = box;
     o->textBox->unk10 = 0;

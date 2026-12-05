@@ -113,7 +113,7 @@ extern "C" void cGameFrontEnd_CloseCharacter(S2C9C80* s, int flag)
     V2C9C80* p = s->p260;
     if (p) {
         if (flag) {
-            Del2C9C80(p, REGION_SEL(0x653, 0x6ff));
+            Del2C9C80(p, REGION_KSEL(REGION_SEL(0x653, 0x6ff), 0x727));
             s->p260 = 0;
         } else {
             cMotionManager_FlushUpdateList();
@@ -140,7 +140,7 @@ extern "C" void FrontEnd_GetCharacterData(Obj9D50* o)
         void* p;
         {
             AllocGuard guard;
-            p = cMemMan_Allocate(0, 0x3C, D_004ACF10, REGION_SEL(0x645, 0x6f1));
+            p = cMemMan_Allocate(0, 0x3C, D_004ACF10, REGION_KSEL(REGION_SEL(0x645, 0x6f1), 0x719));
         }
         if (p)
             p = cFrontendSystem_ctor(p);
@@ -169,7 +169,7 @@ extern "C" void cGameFrontEnd_CloseZeusHog(S2C9E20* s)
             void* p = s->p25C;
             AllocGuard g;
             cHogFile_dtor(p, -1);
-            cMemMan_Deallocate(0, p, D_004ACF10, REGION_SEL(0x639, 0x6e5));
+            cMemMan_Deallocate(0, p, D_004ACF10, REGION_KSEL(REGION_SEL(0x639, 0x6e5), 0x70d));
         }
         s->p25C = 0;
     }
@@ -203,7 +203,7 @@ extern "C" bool cGameFrontEnd_OpenZeusHog(Obj9EE0* o)
         sprintf(path, "%s\\FRONTEND\\LANG\\%s\\ZEUS.HOG", D_0048B2F8, Loc_GetCurrentLanguageName_Thunk());
         {
             AllocGuard guard;
-            p = cMemMan_Allocate(0, 0x16C, D_004ACF10, REGION_SEL(0x628, 0x6d4));
+            p = cMemMan_Allocate(0, 0x16C, D_004ACF10, REGION_KSEL(REGION_SEL(0x628, 0x6d4), 0x6fc));
         }
         if (p)
             p = cHogFile_ctor(p);
@@ -213,7 +213,7 @@ extern "C" bool cGameFrontEnd_OpenZeusHog(Obj9EE0* o)
             {
                 AllocGuard guard;
                 cHogFile_dtor(q, -1);
-                cMemMan_Deallocate(0, q, D_004ACF10, REGION_SEL(0x62C, 0x6d8));
+                cMemMan_Deallocate(0, q, D_004ACF10, REGION_KSEL(REGION_SEL(0x62C, 0x6d8), 0x700));
             }
             o->hog = 0;
         }
@@ -317,9 +317,9 @@ extern "C" int cGameFrontEnd_LobbyStopAccountScreen(S2CA160* s)
         return 0;
     if (cDME_GetLobby())
         SFOLobby_AccountScreenExit(cDME_GetLobby());
-    Del2CA160(s->p2F0, REGION_SEL(0x5F5, 0x6a1));
-    Del2CA160(s->p2F4, REGION_SEL(0x5F6, 0x6a2));
-    Del2CA160(s->p2F8, REGION_SEL(0x5F7, 0x6a3));
+    Del2CA160(s->p2F0, REGION_KSEL(REGION_SEL(0x5F5, 0x6a1), 0x6ca));
+    Del2CA160(s->p2F4, REGION_KSEL(REGION_SEL(0x5F6, 0x6a2), 0x6cb));
+    Del2CA160(s->p2F8, REGION_KSEL(REGION_SEL(0x5F7, 0x6a3), 0x6cc));
     s->p2F0 = 0;
     s->p2F4 = 0;
     s->p2F8 = 0;
@@ -365,21 +365,21 @@ extern "C" int cGameFrontEnd_LobbyStartAccountScreen(ObjCA350* self)
         return 0;
     {
         AllocGuard guard;
-        p = cMemMan_Allocate(0, 0x1C, D_004ACF10, REGION_SEL(0x5E1, 0x68d));
+        p = cMemMan_Allocate(0, 0x1C, D_004ACF10, REGION_KSEL(REGION_SEL(0x5E1, 0x68d), 0x6b6));
     }
     if (p)
         p = SFOLobbyList_ctor(p);
     self->a = p;
     {
         AllocGuard guard;
-        p = cMemMan_Allocate(0, 0x1C, D_004ACF10, REGION_SEL(0x5E2, 0x68e));
+        p = cMemMan_Allocate(0, 0x1C, D_004ACF10, REGION_KSEL(REGION_SEL(0x5E2, 0x68e), 0x6b7));
     }
     if (p)
         p = SFOLobbyList_ctor(p);
     self->b = p;
     {
         AllocGuard guard;
-        p = cMemMan_Allocate(0, 0x1C, D_004ACF10, REGION_SEL(0x5E3, 0x68f));
+        p = cMemMan_Allocate(0, 0x1C, D_004ACF10, REGION_KSEL(REGION_SEL(0x5E3, 0x68f), 0x6b8));
     }
     if (p)
         p = SFOLobbyList_ctor(p);

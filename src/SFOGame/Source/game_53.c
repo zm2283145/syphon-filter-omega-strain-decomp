@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001387C0 */
 #pragma push /* merge_units */
 /*
@@ -75,7 +76,7 @@ static inline void merge_flush_func_001388D0(void) {} /* merge_units */
 
 #define NMC_UB(off) (*(unsigned char*)((char*)p + (off)) = *(unsigned char*)((char*)self + (off)))
 /* Clone a network message. */
-DEFINE_NET_MSG_CLONE(cNetAgentUpdateMsg_Clone, 0x30, D_0049A890, 0xC68, D_004D91A0,
+DEFINE_NET_MSG_CLONE(cNetAgentUpdateMsg_Clone, 0x30, D_0049A890, REGION_KSEL(0xC68, 0xca2), D_004D91A0,
                      NMC_B(0x24); NMC_W(0x28); NMC_UB(0x2C); NMC_UB(0x2D))
 static inline void merge_flush_func_001388E0(void) {} /* merge_units */
 #pragma pop /* merge_units */

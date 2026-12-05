@@ -679,13 +679,13 @@ temp_s0 = F_(temp_s1, 0xC, int);
                         temp_s0_2 = F_(temp_s1, 0x8, int);
                         {
                             AllocGuard g;
-                        cMemMan_Deallocate(0, temp_s0_2, "xlib.cc", REGION_SEL(0x812, 0x81b));
+                        cMemMan_Deallocate(0, temp_s0_2, "xlib.cc", REGION_KSEL(REGION_SEL(0x812, 0x81b), 0x81f));
                         }
                     } else {
                         temp_s3 = F_(temp_s1, 0x8, int);
                         {
                             AllocGuard g;
-                        cMemMan_Deallocate(temp_s0, temp_s3, "xlib.cc", REGION_SEL(0x814, 0x81d));
+                        cMemMan_Deallocate(temp_s0, temp_s3, "xlib.cc", REGION_KSEL(REGION_SEL(0x814, 0x81d), 0x821));
                         }
                     }
                     er0(arg0 + 0x1108, temp_s1);

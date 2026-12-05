@@ -4,13 +4,14 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0040E5D0 */
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct E40E5D0 { int h; char p0[0x10]; int size; char p1[4]; char name[0x1C]; } E40E5D0;
 typedef struct S40E5D0 {
     E40E5D0 ent[1]; char p0[0x3F4 - 0x38]; char path[0x14C];
-    int busy; int state; int sub; int saveState; int saveSub; int p554; int arg; int p55C; int p560;
+    int busy; int state; int sub; int saveState; int saveSub; int p554; int arg; int p55C[REGION_KSEL(1, 2)]; int p560;
     int idx; int retries; int cnt; int x570; int res; int r; char p57C[0x20]; unsigned char flag;
 } S40E5D0;
 extern char* D_00494010;
@@ -392,7 +393,7 @@ static inline void merge_flush_func_0040EED0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct S40E5D0_0040EFA0 {
     E40E5D0 ent[1]; char p0[0x3F4 - 0x38]; int t0; int t1; int t2; char path[0x140];
-    int busy; int state; int sub; int saveState; int saveSub; int p554; int arg; int p55C; int p560;
+    int busy; int state; int sub; int saveState; int saveSub; int p554; int arg; int p55C[REGION_KSEL(1, 2)]; int p560;
     int idx; int retries; int cnt; int x570; int res; int r; char p57C[0x20]; unsigned char flag;
     unsigned char f59D; unsigned char f59E; unsigned char f59F; unsigned char f5A0; char p5A1[3];
     int x5A4; int x5A8;
@@ -477,7 +478,7 @@ typedef struct MemCard {
     int unk540, unk544, unk548, unk54C, unk550;
     int pad554;
     int unk558;
-    int pad55C;
+    int pad55C[REGION_KSEL(1, 2)];
     int unk560, unk564, unk568, unk56C;
     char pad4[0x2C];
     unsigned char flag59C, flag59D, flag59E, flag59F, flag5A0;

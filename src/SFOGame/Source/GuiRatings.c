@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0034D1D0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -241,7 +242,7 @@ int GuiRatings_onInput(O_34D2D0* o, Ev_34D2D0* ev)
         case 0x4000: GuiRatings_MoveFocus(o, 3); return 1;
         }
     }
-    if (Plain2_34D2D0(ev, 0x40) && Gui_Canvas()->f20->f10 != -1) {
+    if (Plain2_34D2D0(ev, REGION_KSEL(0x40, 0x20)) && Gui_Canvas()->f20->f10 != -1) {
         int idx = Gui_Canvas()->f20->f10;
         void* w;
         E_34D2D0** ep = &o->ents;

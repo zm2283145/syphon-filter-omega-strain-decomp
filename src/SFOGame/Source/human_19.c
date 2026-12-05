@@ -190,7 +190,7 @@ extern "C" void cHuman_GrabLedge(cHuman* self)
     callbackWaitDuration = RandRange(20, 40);
     {
         AllocGuard guard;
-        callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_SEL(0x2349, 0x235f));
+        callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_KSEL(REGION_SEL(0x2349, 0x235f), 0x2375));
     }
     if (callback) {
         callback->vt = D_004D9DE0;

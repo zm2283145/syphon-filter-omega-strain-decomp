@@ -274,7 +274,7 @@ extern "C" void FrontEnd_StopSplashThread(Obj81D0* o)
         {
             void* p = g_SplashThreadStack;
             AllocGuard guard;
-            cMemMan_Deallocate(0, p, "gameFrontEnd.cc", REGION_SEL(0x89C, 0x94c));
+            cMemMan_Deallocate(0, p, "gameFrontEnd.cc", REGION_KSEL(REGION_SEL(0x89C, 0x94c), 0x974));
         }
         g_SplashThreadStack = 0;
         o->active = 0;
@@ -328,7 +328,7 @@ extern "C" void FrontEnd_StartSplashThread(Obj82F0* o)
         int size = (*(int*)dat_0048C340) + 0x10;
         {
             AllocGuard guard;
-            p = cMemMan_Allocate(0, size, D_004ACF10, REGION_SEL(0x862, 0x912));
+            p = cMemMan_Allocate(0, size, D_004ACF10, REGION_KSEL(REGION_SEL(0x862, 0x912), 0x93a));
         }
         tp.status = 0x10;
         g_SplashThreadStack = p;

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0039EEF0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -494,7 +495,7 @@ extern "C" char * cParticleShatter_dtor(char * arg0, long long arg1) {
         if (temp_s2 != 0) {
             {
                 AllocGuard g;
-            cMemMan_Deallocate(0, temp_s2, &D_004BC5D0, 0x99B);
+            cMemMan_Deallocate(0, temp_s2, &D_004BC5D0, REGION_KSEL(0x99B, 0x9a3));
             }
             F_(arg0, 0x124, int) = 0;
         }

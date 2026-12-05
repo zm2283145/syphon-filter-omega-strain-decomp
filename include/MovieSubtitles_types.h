@@ -47,7 +47,7 @@ typedef struct SubtitleOwner {
 } SubtitleOwner;
 
 typedef struct SubtitleTransformEntry {
-    char pad00[0x134 + REGION_SEL(0, 0x64)]; /* PAL entries hold one more 100-byte text row */
+    char pad00[0x134 + REGION_KSEL(REGION_SEL(0, 0x64), 0x64)]; /* PAL entries hold one more 100-byte text row */
     float unk134;
     char pad138[8];
 } SubtitleTransformEntry;

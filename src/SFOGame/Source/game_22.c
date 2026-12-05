@@ -363,7 +363,7 @@ extern char g_TargetVisMgr[];
 }
 
 struct World132A40 {
-    char pad[REGION_SEL(0xC0, 0xc8)];
+    char pad[REGION_KSEL(REGION_SEL(0xC0, 0xc8), 0xc8)];
     void* c0;
     int list;
     char padc8[8];
@@ -391,7 +391,7 @@ extern "C" void cGameSystem_DestroyPlayerCameraAndScene(World132A40* w)
     if (p) {
         {
             AllocGuard g;
-            cMemMan_Deallocate(0, p, D_0049A890, REGION_SEL(0x563, 0x56d));
+            cMemMan_Deallocate(0, p, D_0049A890, REGION_KSEL(REGION_SEL(0x563, 0x56d), 0x584));
         }
         cLList_cScenePtr_Clear(GetSceneManager());
     }

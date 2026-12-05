@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00457AA0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -311,7 +312,7 @@ extern "C" void GuiSubTitleDisplay_onSleep(O348AD0* o)
             if (s)
                 String_Dtor(s, 0);
         }
-        cMemMan_Deallocate(0, p, "GuiSubTitleDisplay.cc", 0x15E);
+        cMemMan_Deallocate(0, p, "GuiSubTitleDisplay.cc", REGION_KSEL(0x15E, 0x17b));
     }
     o->aA0 = 0;
 
@@ -348,7 +349,7 @@ extern "C" void GuiSubTitleDisplay_onWake(W458* w) {
     w->f4c = GuiManager_GetFont(Gui_Manager(), "callout");
     {
         AllocGuard g;
-        obj = (C458*)cMemMan_Allocate(0, 0x60, D_004C1EB0, 0x154);
+        obj = (C458*)cMemMan_Allocate(0, 0x60, D_004C1EB0, REGION_KSEL(0x154, 0x171));
     }
     if (obj) obj = cTextArea_ctor(obj, 0, 0, (int)w->f3c, (int)w->f40, w->f4c, D_00587D70);
     w->f48 = obj;
@@ -461,7 +462,7 @@ extern "C" char * GuiSubTitleDisplay_dtor(char * arg0, long long arg1) {
         if (temp_s2 != 0) {
             {
                 AllocGuard g;
-            cMemMan_Deallocate(0, temp_s2, &D_004C1EB0, 0x14A);
+            cMemMan_Deallocate(0, temp_s2, &D_004C1EB0, REGION_KSEL(0x14A, 0x167));
             }
         }
         GuiSubTitleDisplay_DestroyTextLines(arg0);

@@ -244,7 +244,7 @@ int cHud_ClearCallout(char* o, int* key, int id, signed char flag, int send)
                     if (e->d)
                         cIE_GOBJ_AnimateOff(e->d);
                 }
-                cMemMan_Deallocate(0, e, D_004A7210, REGION_SEL(0x55F, 0x562));
+                cMemMan_Deallocate(0, e, D_004A7210, REGION_KSEL(REGION_SEL(0x55F, 0x562), 0x562));
                 if (g_ProfileLockEnabled) EnableIntc(9);
                 g_ProfileLockDepth--;
             }

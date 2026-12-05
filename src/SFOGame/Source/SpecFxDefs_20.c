@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00234110 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -130,7 +131,7 @@ extern "C" S_345D0* cSnowEffect_dtor(S_345D0* self, short flag)
                 if (e) {
                     Kill2(e);
                 }
-                cMemMan_Deallocate(0, e, D_004A6E38, 0x382);
+                cMemMan_Deallocate(0, e, D_004A6E38, REGION_KSEL(0x382, 0x385));
             }
         }
         {

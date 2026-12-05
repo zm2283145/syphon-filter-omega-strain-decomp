@@ -63,7 +63,7 @@ extern "C" void cHuman_NetDeactivate(Act* a)
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
-        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_SEL(0x456, 0x45b));
+        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x456, 0x45b), 0x462));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3310 = 0;
@@ -73,7 +73,7 @@ extern "C" void cHuman_NetDeactivate(Act* a)
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
-        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_SEL(0x45B, 0x460));
+        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x45B, 0x460), 0x467));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3314 = 0;
@@ -339,7 +339,7 @@ extern "C" void cHuman_NetActivate(Act_001B4F40* a)
                 void* m;
                 if (g_ProfileLockEnabled) Alloc_Lock(9);
                 g_ProfileLockDepth++;
-                m = cMemMan_Allocate(0, 0x220, D_0049D8D0, REGION_SEL(0x4BA, 0x4bf));
+                m = cMemMan_Allocate(0, 0x220, D_0049D8D0, REGION_KSEL(REGION_SEL(0x4BA, 0x4bf), 0x4c6));
                 if (g_ProfileLockEnabled) EnableIntc(9);
                 g_ProfileLockDepth--;
                 if (m) m = cNetNPC_ctor(m, a->p3584 ? a->p3584 : 0, a);

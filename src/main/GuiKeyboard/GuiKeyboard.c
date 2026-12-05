@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_19 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -269,7 +270,7 @@ static inline void merge_flush_func_0032AC20(void) {} /* merge_units */
 
 /* merge_units: begin GuiKeyboard_32ACD0 */
 #pragma push /* merge_units */
-typedef struct O32ACD0 { void* vt; char pad[0x5C]; char m60[0x10]; char m70[0x10]; char m80[0x20]; char mA0[0x10]; char mB0[0x10]; char mC0[0x10]; char mD0[4]; } O32ACD0;
+typedef struct O32ACD0 { void* vt; char pad[REGION_KSEL(0x5C, 0x64)]; char m60[0x10]; char m70[0x10]; char m80[0x20]; char mA0[0x10]; char mB0[0x10]; char mC0[0x10]; char mD0[4]; } O32ACD0;
 extern void GuiKeyboard_GetClassName();
 extern void GuiKeyboard_IsClass();
 extern void GuiKeyboard_HandleInput();

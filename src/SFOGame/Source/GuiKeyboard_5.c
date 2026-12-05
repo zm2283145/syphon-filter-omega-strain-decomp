@@ -26,7 +26,7 @@ static inline void merge_flush_func_0032C110(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct E32C120 { unsigned short from; unsigned short to; } E32C120;
 typedef struct M32C120 { char p0[4]; E32C120* data; int count; } M32C120;
-typedef struct O32C120 { char p0[REGION_SEL(0x98, 0xa0)]; M32C120* map; } O32C120;
+typedef struct O32C120 { char p0[REGION_KSEL(REGION_SEL(0x98, 0xa0), 0xa0)]; M32C120* map; } O32C120;
 typedef struct I32C120 { char p0[2]; unsigned short keys[4]; unsigned char flags; } I32C120;
 #if 0 /* merge_units */
 extern int GuiKeyboard_GetModifierIndex(O32C120* o, I32C120* it);
@@ -57,7 +57,7 @@ static inline void merge_flush_func_0032C120(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct E32C1E0 { unsigned short key; char p2[10]; } E32C1E0;
 typedef struct T32C1E0 { char p0[8]; E32C1E0* data; int count; } T32C1E0;
-typedef struct O32C1E0 { char p0[REGION_SEL(0x90, 0x98)]; T32C1E0* tab; } O32C1E0;
+typedef struct O32C1E0 { char p0[REGION_KSEL(REGION_SEL(0x90, 0x98), 0x98)]; T32C1E0* tab; } O32C1E0;
 typedef struct I32C1E0 { char p0[2]; unsigned short keys[4]; unsigned char flags; } I32C1E0;
 #if 0 /* merge_units */
 extern int GuiKeyboard_GetModifierIndex(O32C1E0* o, I32C1E0* it);
@@ -104,7 +104,7 @@ static inline void merge_flush_func_0032C290(void) {} /* merge_units */
 
 /* merge_units: begin func_0032C2D0 */
 #pragma push /* merge_units */
-typedef struct O32C2D0 { char p0[REGION_SEL(0xE4, 0xec)]; unsigned int flags; } O32C2D0;
+typedef struct O32C2D0 { char p0[REGION_KSEL(REGION_SEL(0xE4, 0xec), 0xec)]; unsigned int flags; } O32C2D0;
 typedef struct I32C2D0 { char p0[0xA]; unsigned char flags; } I32C2D0;
 /* Picks which of the item's key slots (0-3) applies for the object's current mode bits. */
 int GuiKeyboard_GetModifierIndex(O32C2D0* o, I32C2D0* it)
@@ -314,7 +314,7 @@ static inline void merge_flush_func_0032C390(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Kb_32C860 { char pad[0x94]; int mods; } Kb_32C860;
 typedef struct Self_32C860 {
-    char p0[REGION_SEL(0x9C, 0xa4)];
+    char p0[REGION_KSEL(REGION_SEL(0x9C, 0xa4), 0xa4)];
     unsigned char b9C;
     char p9D[0x44];
     unsigned char bE1;
@@ -382,7 +382,7 @@ extern void GuiWidget_SendMessage(void* self, Mgr* mgr, int a, int b, int c);
 void GuiKeyboard_Sleep(void* self)
 {
     GuiWidget_onSleep(self);
-    Gui_Canvas()->flags &= ~0x40;
+    Gui_Canvas()->flags &= ~REGION_KSEL(0x40, 0x20);
     GuiWidget_SendMessage(self, Gui_Canvas(), 0x10, 3, 0);
 }
 static inline void merge_flush_func_0032C9A0(void) {} /* merge_units */
@@ -403,8 +403,11 @@ struct Self_32CA00 {
     W_32CA00* focus;
     char p24[0x28];
     Menu_32CA00* menu;
-    char p50[0xC];
+    char p50[REGION_KSEL(0xC, 0x10)];
     int sel;
+#if REGION_KOR
+    int kor64;
+#endif
     Vec_32CA00 vec;
     char p6C[0x75];
     unsigned char bE1;
@@ -459,7 +462,7 @@ extern "C" void GuiKeyboard_Wake(Self_32CA00* self)
     Gui_Canvas();
     Focus(self, At(&self->vec, self->sel));
     self->focus = self->vec.data[self->sel];
-    Gui_Canvas()->flags |= 0x40;
+    Gui_Canvas()->flags |= REGION_KSEL(0x40, 0x20);
     {
         char* s = self->menu->slider;
         if (s) *(float*)(s + 0x54) = clamp01(0.2f);

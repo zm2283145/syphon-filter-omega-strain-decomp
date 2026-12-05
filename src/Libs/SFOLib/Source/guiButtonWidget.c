@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin guiWidget_420BA0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -94,7 +95,7 @@ extern "C" void GuiWidget_SendMessage(void* w, void* src, int kind, int a, int b
 /* Input handler: forwards the event to the widget's message target. */
 extern "C" int GuiButtonWidget_onInput(void* w, Ev420C90* e)
 {
-    bool ok = e->type == 1 && e->f2 == 0 && e->f8 == 0x40 && e->f6 == 0;
+    bool ok = e->type == 1 && e->f2 == 0 && e->f8 == REGION_KSEL(0x40, 0x20) && e->f6 == 0;
     if (ok) {
         if (e->f6 == 0) GuiWidget_SendMessage(w, w, 0x16, 0, 0);
         else GuiWidget_SendMessage(w, w, 0x17, 0, 0);

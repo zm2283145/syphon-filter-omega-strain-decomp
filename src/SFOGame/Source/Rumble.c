@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0026BC20 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -61,14 +62,14 @@ int nRumbleManager_StopAll(void) {
     a0 = 0;
     v1 = (int)D_004FEED0;
 L0026BD78:;
-    *(char*)((char*)v1 + 24) = 0;
-    *(char*)((char*)v1 + 52) = 0;
+    *(char*)((char*)v1 + REGION_KSEL(24, 0xa4)) = 0;
+    *(char*)((char*)v1 + REGION_KSEL(52, 0x88)) = 0;
     a0 = a0 + 1;
-    *(char*)((char*)v1 + 80) = 0;
+    *(char*)((char*)v1 + REGION_KSEL(80, 0x6c)) = 0;
     v0 = a0 < 2;
-    *(char*)((char*)v1 + 108) = 0;
-    *(char*)((char*)v1 + 136) = 0;
-    *(char*)((char*)v1 + 164) = 0;
+    *(char*)((char*)v1 + REGION_KSEL(108, 0x50)) = 0;
+    *(char*)((char*)v1 + REGION_KSEL(136, 0x34)) = 0;
+    *(char*)((char*)v1 + REGION_KSEL(164, 0x18)) = 0;
     cond = v0 != 0;
     v1 = v1 + 168;
     if (cond) goto L0026BD78;

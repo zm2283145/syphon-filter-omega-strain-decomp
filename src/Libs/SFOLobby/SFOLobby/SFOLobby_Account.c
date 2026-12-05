@@ -50,17 +50,17 @@ int SFOLobby_AccountLogoutRequest(char* s)
     *(int*)(s + 0x2410) = SFOLobby_GetMillisecs();
     *(int*)(s + 0x24C) = MediusAccountLogout(&m, SFOLobby_Callback_AccountLogout);
     if (*(int*)(s + 0x24C)) {
-        SFOLobby_SetError(s, 9, D_004C0B60, REGION_SEL(0x2F9, 0x2f1));
+        SFOLobby_SetError(s, 9, D_004C0B60, REGION_KSEL(REGION_SEL(0x2F9, 0x2f1), 0x2f1));
         return 0;
     }
     while (*(int*)(s + 0x190) == 0) {
         SFOLobby_GuiCallback(s, 0, 0);
         if (*(int*)(s + 0x24C)) {
-            SFOLobby_SetError(s, 9, D_004C0B60, REGION_SEL(0x303, 0x2fb));
+            SFOLobby_SetError(s, 9, D_004C0B60, REGION_KSEL(REGION_SEL(0x303, 0x2fb), 0x2fb));
             return 0;
         }
         if (!SFOLobby_Poll(s, *(int*)(s + 0x2410), D_00497890, 0)) {
-            SFOLobby_SetError(s, 2, D_004C0B60, REGION_SEL(0x30A, 0x302));
+            SFOLobby_SetError(s, 2, D_004C0B60, REGION_KSEL(REGION_SEL(0x30A, 0x302), 0x302));
             return 0;
         }
     }
@@ -94,17 +94,17 @@ int SFOLobby_AccountLoginRequest(char* s)
     *(int*)(s + 0x2410) = SFOLobby_GetMillisecs();
     *(int*)(s + 0x24C) = MediusAccountLogin(&m, SFOLobby_Callback_AccountLogin);
     if (*(int*)(s + 0x24C)) {
-        SFOLobby_SetError(s, 10, D_004C0B60, REGION_SEL(0x2B0, 0x2a8));
+        SFOLobby_SetError(s, 10, D_004C0B60, REGION_KSEL(REGION_SEL(0x2B0, 0x2a8), 0x2a8));
         return 0;
     }
     while (*(int*)(s + 0x18C) == 0) {
         SFOLobby_GuiCallback(s, 0, 0);
         if (*(int*)(s + 0x24C)) {
-            SFOLobby_SetError(s, 10, D_004C0B60, REGION_SEL(0x2BA, 0x2b2));
+            SFOLobby_SetError(s, 10, D_004C0B60, REGION_KSEL(REGION_SEL(0x2BA, 0x2b2), 0x2b2));
             return 0;
         }
         if (!SFOLobby_Poll(s, *(int*)(s + 0x2410), D_00497890, 0)) {
-            SFOLobby_SetError(s, 2, D_004C0B60, REGION_SEL(0x2C1, 0x2b9));
+            SFOLobby_SetError(s, 2, D_004C0B60, REGION_KSEL(REGION_SEL(0x2C1, 0x2b9), 0x2b9));
             return 0;
         }
     }
@@ -128,7 +128,7 @@ typedef struct Msg_445570 {
 int SFOLobby_GetAnnouncements(char* s)
 {
     Msg_445570 m;
-    SFOLobby_GuiCallback(s, 2, REGION_SEL(6, 0x9));
+    SFOLobby_GuiCallback(s, 2, REGION_KSEL(REGION_SEL(6, 0x9), 0x9));
     memset(&m, 0, sizeof(m));
     memset(s + 0x5A4, 0, 0x40C);
     Libc_Strcpy(m.a, D_004C0B50);
@@ -140,15 +140,15 @@ int SFOLobby_GetAnnouncements(char* s)
     while (*(signed char*)(s + 0x9AC) != 1) {
         SFOLobby_GuiCallback(s, 0, 0);
         if (*(int*)(s + 0x24C) != 0) {
-            SFOLobby_SetError(s, 0x29, D_004C0B60, REGION_SEL(0x273, 0x26b));
+            SFOLobby_SetError(s, 0x29, D_004C0B60, REGION_KSEL(REGION_SEL(0x273, 0x26b), 0x26b));
             return 0;
         }
         if (!SFOLobby_Poll(s, *(int*)(s + 0x2410), D_00497890, 0)) {
-            SFOLobby_SetError(s, 2, D_004C0B60, REGION_SEL(0x27A, 0x272));
+            SFOLobby_SetError(s, 2, D_004C0B60, REGION_KSEL(REGION_SEL(0x27A, 0x272), 0x272));
             return 0;
         }
     }
-    SFOLobby_SetError(s, 0, D_004C0B60, REGION_SEL(0x27E, 0x276));
+    SFOLobby_SetError(s, 0, D_004C0B60, REGION_KSEL(REGION_SEL(0x27E, 0x276), 0x276));
     return 1;
 }
 static inline void merge_flush_func_00445570(void) {} /* merge_units */
@@ -194,7 +194,7 @@ extern char D_004C0B60[];
 int SFOLobby_GetPolicy(O445* o, int mode) {
     R445 rec;
     char* s;
-    SFOLobby_GuiCallback(o, 2, REGION_SEL(5, 0x8));
+    SFOLobby_GuiCallback(o, 2, REGION_KSEL(REGION_SEL(5, 0x8), 0x8));
     memset(&rec, 0, 0x2C);
     memset(o->f484, 0, 0x120);
     if (mode == 0) s = "USAGE";
@@ -208,15 +208,15 @@ int SFOLobby_GetPolicy(O445* o, int mode) {
     while (o->c5a0 != 1) {
         SFOLobby_GuiCallback(o, 0, 0);
         if (o->f24c != 0) {
-            SFOLobby_SetError(o, 0x15, D_004C0B60, REGION_SEL(0x22C, 0x224));
+            SFOLobby_SetError(o, 0x15, D_004C0B60, REGION_KSEL(REGION_SEL(0x22C, 0x224), 0x224));
             return 0;
         }
         if (!SFOLobby_Poll(o, o->f2410, D_00497890, 0)) {
-            SFOLobby_SetError(o, 2, D_004C0B60, REGION_SEL(0x233, 0x22b));
+            SFOLobby_SetError(o, 2, D_004C0B60, REGION_KSEL(REGION_SEL(0x233, 0x22b), 0x22b));
             return 0;
         }
     }
-    SFOLobby_SetError(o, 0, D_004C0B60, REGION_SEL(0x237, 0x22f));
+    SFOLobby_SetError(o, 0, D_004C0B60, REGION_KSEL(REGION_SEL(0x237, 0x22f), 0x22f));
     return 1;
 }
 static inline void merge_flush_func_004456E0(void) {} /* merge_units */
@@ -245,24 +245,24 @@ int SFOLobby_AccountLogOut(char* s)
         *(int*)(s + 0x2410) = SFOLobby_GetMillisecs();
         *(int*)(s + 0x24C) = MediusSessionEnd(&m, SFOLobby_Callback_SessionEnd);
         if (*(int*)(s + 0x24C) != 0) {
-            SFOLobby_SetError(s, 9, D_004C0B60, REGION_SEL(0x1E8, 0x1e0));
+            SFOLobby_SetError(s, 9, D_004C0B60, REGION_KSEL(REGION_SEL(0x1E8, 0x1e0), 0x1e0));
             return 0;
         }
         while (*(int*)(s + 0x1A8) == 0) {
             SFOLobby_GuiCallback(s, 0, 0);
             if (!SFOLobby_Poll(s, *(int*)(s + 0x2410), D_00497890, 0)) {
-                SFOLobby_SetError(s, 2, D_004C0B60, REGION_SEL(0x1F2, 0x1ea));
+                SFOLobby_SetError(s, 2, D_004C0B60, REGION_KSEL(REGION_SEL(0x1F2, 0x1ea), 0x1ea));
                 return 0;
             }
         }
         if (*(int*)(s + 0x398) != 0) {
-            SFOLobby_SetError(s, 9, D_004C0B60, REGION_SEL(0x1FE, 0x1f6));
+            SFOLobby_SetError(s, 9, D_004C0B60, REGION_KSEL(REGION_SEL(0x1FE, 0x1f6), 0x1f6));
             return 0;
         }
     }
     if (!SFOLobby_MediusDisconnectMLS(s)) return 0;
     SFOLobby_ResetConnectionFlags(s);
-    SFOLobby_SetError(s, 0, D_004C0B60, REGION_SEL(0x208, 0x200));
+    SFOLobby_SetError(s, 0, D_004C0B60, REGION_KSEL(REGION_SEL(0x208, 0x200), 0x200));
     return 1;
 }
 static inline void merge_flush_func_00445850(void) {} /* merge_units */
@@ -333,13 +333,13 @@ int SFOLobby_AccountLogIn(char* s, const char* a, const char* b)
     if (!SFOLobby_AccountLoginRequest(s)) {
         if (*(int*)(s + 0x268) == -0x3DF) {
             SFOLobby_AccountLogoutRequest(s);
-            SFOLobby_SetError(s, 1, D_004C0B60, REGION_SEL(0x187, 0x17f));
+            SFOLobby_SetError(s, 1, D_004C0B60, REGION_KSEL(REGION_SEL(0x187, 0x17f), 0x17f));
             return 0;
         } else if (*(int*)(s + 0x268) == -0x3E5) {
             if (SFOLobby_AccountLogoutRequest(s)) {
                 if (!SFOLobby_AccountLoginRequest(s)) return 0;
             } else {
-                SFOLobby_SetError(s, 1, D_004C0B60, REGION_SEL(0x194, 0x18c));
+                SFOLobby_SetError(s, 1, D_004C0B60, REGION_KSEL(REGION_SEL(0x194, 0x18c), 0x18c));
                 return 0;
             }
         } else {
@@ -348,7 +348,7 @@ int SFOLobby_AccountLogIn(char* s, const char* a, const char* b)
     }
     if (!SFOLobby_MediusDisconnectMAS(s)) return 0;
     if (!SFOLobby_MediusConnectMLS(s)) return 0;
-    SFOLobby_SetError(s, 0, D_004C0B60, REGION_SEL(0x1AB, 0x1a3));
+    SFOLobby_SetError(s, 0, D_004C0B60, REGION_KSEL(REGION_SEL(0x1AB, 0x1a3), 0x1a3));
     return 1;
 }
 #undef SFOLobby_AccountLoginRequest /* merge_units */

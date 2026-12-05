@@ -466,7 +466,7 @@ extern "C" void cGameSound_PauseMusic(Self_7E00* self, int on)
             snd_AutoVol(found->handle, 0, 0x1F4, 2);
             {
                 AllocGuard g;
-                e = (SndEv_7E00*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_SEL(0x591, 0x597));
+                e = (SndEv_7E00*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_KSEL(REGION_SEL(0x591, 0x597), 0x597));
             }
             if (e) {
                 e->vt = D_004D9DE0;
@@ -488,7 +488,7 @@ extern "C" void cGameSound_PauseMusic(Self_7E00* self, int on)
             snd_AutoVol(found->handle, 0x400, 0x1F4, 2);
             {
                 AllocGuard g;
-                e = (SndEv_7E00*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_SEL(0x5A2, 0x5a8));
+                e = (SndEv_7E00*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_KSEL(REGION_SEL(0x5A2, 0x5a8), 0x5a8));
             }
             if (e) {
                 e->vt = D_004D9DE0;
@@ -697,7 +697,7 @@ extern "C" void cGameSound_StopVAG(Ent_83A0* self, signed char type, Slot_83A0* 
                 rec->to = 0;
                 {
                     AllocGuard g;
-                    e = (SndEv_83A0*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_SEL(0x4C4, 0x4ca));
+                    e = (SndEv_83A0*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_KSEL(REGION_SEL(0x4C4, 0x4ca), 0x4ca));
                 }
                 if (e) {
                     e->vt = D_004D9DE0;
@@ -720,7 +720,7 @@ extern "C" void cGameSound_StopVAG(Ent_83A0* self, signed char type, Slot_83A0* 
                 rec->to = pending;
                 {
                     AllocGuard g;
-                    e = (SndEv_83A0*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_SEL(0x4DA, 0x4e0));
+                    e = (SndEv_83A0*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_KSEL(REGION_SEL(0x4DA, 0x4e0), 0x4e0));
                 }
                 if (e) {
                     e->vt = D_004D9DE0;

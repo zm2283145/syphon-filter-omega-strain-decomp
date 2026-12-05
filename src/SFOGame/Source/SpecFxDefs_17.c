@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00232C00 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -27,11 +28,11 @@ extern "C" void SfxAtmosphericParticleEffect_eEffectName_float_float_float_etc(s
     void* w = g_LocalPlayer;
     cPlayer_AtmosphericParticleEffect(w, 0);
     if (type == 0x16 || type == 0x17 || type == 0x18) {
-        void* p = GAlloc(0xD0, 0x4CD);
+        void* p = GAlloc(0xD0, REGION_KSEL(0x4CD, 0x4ec));
         if (p) p = cSnowEffect_ctor(p, type, b, src, c, d);
         cPlayer_AtmosphericParticleEffect(w, p);
     } else {
-        void* p = GAlloc(0xC0, 0x4D2);
+        void* p = GAlloc(0xC0, REGION_KSEL(0x4D2, 0x4f1));
         if (p) p = cCameraAtmosphericEffect_ctor(p, type, a, b, c, d);
         cPlayer_AtmosphericParticleEffect(w, p);
     }
@@ -516,10 +517,10 @@ extern "C" void SnowField_Update(Self10* self, float dt)
                     asm { .set noat }
                 }
                 if (!found && Overlap(o->GetBox(), &big)) {
-                    ne = NewEntryM(0x432);
+                    ne = NewEntryM(REGION_KSEL(0x432, 0x435));
                     if (ne) {
                         m.r3 = camPos;
-                        ne->t = MakeTracerM(self, &m, 0x436);
+                        ne->t = MakeTracerM(self, &m, REGION_KSEL(0x436, 0x439));
                         ne->obj = o;
                         ne->active = 1;
                         std_list_cElementPtr_push_back_cElementPR(self->list, &ne);
@@ -539,7 +540,7 @@ extern "C" void SnowField_Update(Self10* self, float dt)
             if (e3->active) {
                 float d = Dist(&camPos, e3->obj->GetBox());
                 if (!(d <= self->size + 0.5f * self->size)) {
-                    FreeEntryM(e3, 0x451);
+                    FreeEntryM(e3, REGION_KSEL(0x451, 0x454));
                     Erase10(self->list, &cur.n->value);
                 } else {
                     Box tmp;
@@ -563,7 +564,7 @@ extern "C" void SnowField_Update(Self10* self, float dt)
         if (*(int*)l > 4) {
             if (NotEnd(&bestIt, l)) {
                 Entry10* e3 = *bestIt;
-                FreeEntryM(e3, 0x485);
+                FreeEntryM(e3, REGION_KSEL(0x485, 0x488));
                 Erase10(self->list, &bestIt.n->value);
             }
         }

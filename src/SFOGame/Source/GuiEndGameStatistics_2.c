@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00463130 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -87,7 +88,7 @@ extern "C" int GuiEndGameStatistics_HandleInput(S_463160* self, Ev_463160* ev)
             return 1;
     }
     {
-        bool b = ev->type == 1 && ev->f2 == 0 && ev->btn == 0x40 && ev->f6 == 0;
+        bool b = ev->type == 1 && ev->f2 == 0 && ev->btn == REGION_KSEL(0x40, 0x20) && ev->f6 == 0;
         if (b) {
             void* pg;
             Gui_Canvas()->Hide(self->f250);

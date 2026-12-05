@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003A26A0 */
 #pragma push /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
@@ -907,7 +908,7 @@ void cParticleSystem_Clear(PLib* lib)
         if (p) {
             {
                 AllocGuard g2;
-                cMemMan_Deallocate(0, p, D_004BC5D0, 0xD65);
+                cMemMan_Deallocate(0, p, D_004BC5D0, REGION_KSEL(0xD65, 0xd6d));
             }
             s->n = 0;
             s->p = 0;

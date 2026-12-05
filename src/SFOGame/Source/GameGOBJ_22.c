@@ -378,7 +378,7 @@ extern "C" S_00219470* cPathedGOBJ_dtor(S_00219470* self, short flag)
             d = self->pD0;
             if (d) {
                 if (d->c) NetFreeObject(func_00211DA0());
-                else Free_00219470(d, REGION_SEL(0xB83, 0xb87));
+                else Free_00219470(d, REGION_KSEL(REGION_SEL(0xB83, 0xb87), 0xb87));
                 self->pD0 = 0;
             }
         } else {

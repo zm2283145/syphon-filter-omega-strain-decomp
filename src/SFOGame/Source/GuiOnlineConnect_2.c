@@ -631,8 +631,8 @@ static inline void merge_flush_func_0029DE70(void) {} /* merge_units */
 struct Sub_0029DFC0 { char pad[0x70]; int f70; };
 struct Ui_0029DFC0 { char pad[0x265]; unsigned char f265; };
 struct S_0029DFC0 {
-    char pad0[0x88]; int f88; char pad8C[0xF4 - 0x8C + REGION_SEL(0, 0x10)]; Sub_0029DFC0* pF4; char padF8[0x100 - 0xF8];
-    Sub_0029DFC0* p100; char pad104[0x118 - 0x104 + REGION_SEL(0, 8)]; int f118;
+    char pad0[0x88]; int f88; char pad8C[0xF4 - 0x8C + REGION_KSEL(REGION_SEL(0, 0x10), 0x10)]; Sub_0029DFC0* pF4; char padF8[0x100 - 0xF8];
+    Sub_0029DFC0* p100; char pad104[0x118 - 0x104 + REGION_KSEL(REGION_SEL(0, 8), 8)]; int f118;
 };
 extern "C" {
 #if 0 /* merge_units */

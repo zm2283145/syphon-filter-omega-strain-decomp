@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00265790 */
 #pragma push /* merge_units */
 /* 00265790 cAirTaser::SmoothLine(float amt, bool decay) (taser.cc) */
@@ -394,7 +395,7 @@ extern "C" void cAirTaser_Shoot_cGOBJP_bool_int_cVector(cAirTaser_00265B90* self
         void* p;
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
-        p = cMemMan_Allocate(0, 0x70, D_004A81E8, 0xC6);
+        p = cMemMan_Allocate(0, 0x70, D_004A81E8, REGION_KSEL(0xC6, 0xc8));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         if (p != 0) p = cParticle_ctor(D_0048B1A0, p, cParticleSystem_GetEffectID(D_0053B540, D_004A8200), &self->mAimMat);

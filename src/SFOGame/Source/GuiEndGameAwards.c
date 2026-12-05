@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin GuiGameScreen_45F250 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -236,7 +237,7 @@ int GuiEndGameAwards_onInput(int arg0, char * arg1) {
     if (var_v0 != 0) {
         var_v0 = F_(arg1, 0x2, unsigned short) == 0;
     }
-    var_v0 = var_v0 ? F_(arg1, 0x8, unsigned short) == 0x40 : var_v0;
+    var_v0 = var_v0 ? F_(arg1, 0x8, unsigned short) == REGION_KSEL(0x40, 0x20) : var_v0;
     if (var_v0 != 0) {
         var_v0 = F_(arg1, 0x6, unsigned short) == 0;
     }

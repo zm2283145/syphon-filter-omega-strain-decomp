@@ -383,7 +383,7 @@ extern "C" void cHuman_LoadNetworkData(void)
         {
             void* q = p;
             AllocGuard guard;
-            cMemMan_Deallocate(0, q, "human.cc", REGION_SEL(0x447D, 0x44bd));
+            cMemMan_Deallocate(0, q, "human.cc", REGION_KSEL(REGION_SEL(0x447D, 0x44bd), 0x4505));
         }
     }
 }
@@ -637,11 +637,11 @@ extern "C" void cHuman_SetParticleEffect(Actor_5D40* self, int idx, int on, floa
 {
     if (on) {
         if (!self->h[(unsigned char)idx].G()) {
-            Obj_5D40* p = (Obj_5D40*)Alloc_5D40(0x88, REGION_SEL(0x43CD, 0x440d));
+            Obj_5D40* p = (Obj_5D40*)Alloc_5D40(0x88, REGION_KSEL(REGION_SEL(0x43CD, 0x440d), 0x4455));
             if (p) p = cHumanParticleGroup_ctor(p, self, D_0048A2D8[(unsigned char)idx], D_0048A2E8[(unsigned char)idx], f);
             SetH_5D40(&self->h[(unsigned char)idx], p);
             if ((unsigned char)idx == 0) {
-                Obj_5D40* q = (Obj_5D40*)Alloc_5D40(0xA0, REGION_SEL(0x43D1, 0x4411));
+                Obj_5D40* q = (Obj_5D40*)Alloc_5D40(0xA0, REGION_KSEL(REGION_SEL(0x43D1, 0x4411), 0x4459));
                 if (q) q = cFireObj_ctor_cGOBJP_float_float(q, self, D_0048A1E0, D_0048A1D8);
                 self->fire = q;
             }

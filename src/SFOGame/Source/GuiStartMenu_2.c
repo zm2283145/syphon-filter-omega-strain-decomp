@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_004571E0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -453,7 +454,7 @@ extern "C" char * GuiStartMenu_Create(void) {
 
     {
         AllocGuard g;
-    temp_s0 = (char *)(cMemMan_Allocate(0, 0xB4, &D_004C1CA0, 0x2A));
+    temp_s0 = (char *)(cMemMan_Allocate(0, REGION_KSEL(0xB4, 0xB8), &D_004C1CA0, 0x2A));
     }
     if (temp_s0 != NULL) {
         GuiObjectives_ctor(temp_s0, 1, 1);
@@ -465,6 +466,9 @@ extern "C" char * GuiStartMenu_Create(void) {
         F_(temp_s0, 0xA0, int) = 0;
         F_(temp_s0, 0xA4, int) = 0;
         F_(temp_s0, 0xA8, int) = 0;
+#if REGION_KOR
+        F_(temp_s0, 0xAC, int) = 0;
+#endif
         F_(temp_s0, 0x14, unsigned short) = (unsigned short) (F_(temp_s0, 0x14, unsigned short) & 0xFFDF);
     }
     return temp_s0;

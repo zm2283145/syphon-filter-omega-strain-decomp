@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00236A20 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -220,7 +221,7 @@ extern "C" void cParticleFx_SfxStop(E4Own* o)
         {
             AllocGuard g;
             cParticle_dtor(p, -1);
-            cMemMan_Deallocate(0, p, D_004A6E38, 0x12C);
+            cMemMan_Deallocate(0, p, D_004A6E38, REGION_KSEL(0x12C, 0x12f));
         }
         o->buf = 0;
     }
@@ -255,7 +256,7 @@ extern "C" void cParticleFx_SfxStart(char * arg0) {
 
     {
         AllocGuard g;
-    var_s1 = cMemMan_Allocate(0, 0x70, &D_004A6E38, 0x125);
+    var_s1 = cMemMan_Allocate(0, 0x70, &D_004A6E38, REGION_KSEL(0x125, 0x128));
     }
     if (var_s1 != 0) {
         var_s1 = cParticle_ctor(var_s1, F_(arg0, 0x8, int), arg0 + 0x10, 1.0f);

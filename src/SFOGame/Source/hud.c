@@ -62,7 +62,7 @@ int LoadInterface_charP_cHogFileR(int arg0, int arg1) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    var_s0 = cMemMan_Allocate(0, 8, "hud.cc", REGION_SEL(0x704, 0x707));
+    var_s0 = cMemMan_Allocate(0, 8, "hud.cc", REGION_KSEL(REGION_SEL(0x704, 0x707), 0x70B));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }

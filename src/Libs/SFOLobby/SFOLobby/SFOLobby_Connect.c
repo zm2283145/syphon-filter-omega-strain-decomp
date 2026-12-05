@@ -42,12 +42,12 @@ int SFOLobby_GetMyIP(SFOLobby* s)
     while (s->gotMyIp == 0) {
         SFOLobby_GuiCallback(s, 0, 0);
         if (SFOLobby_Poll(s, s->waitStart, D_00497890, 0) == 0) {
-            SFOLobby_SetError(s, 2, D_004C0E80, 0x38A);
+            SFOLobby_SetError(s, 2, D_004C0E80, REGION_KSEL(0x38A, 0x38d));
             break;
         }
     }
     if (strlen(s->myIp) == 0) {
-        SFOLobby_SetError(s, 1, D_004C0E80, 0x392);
+        SFOLobby_SetError(s, 1, D_004C0E80, REGION_KSEL(0x392, 0x395));
         return 0;
     }
     return 1;
@@ -90,7 +90,7 @@ int SFOLobby_MediusConnectMUIS(SFOLobby* self)
     LobbyConnectParams cfg;
     int out[2];
     int tries;
-    SFOLobby_GuiCallback(self, 2, REGION_SEL(3, 0x6));
+    SFOLobby_GuiCallback(self, 2, REGION_KSEL(REGION_SEL(3, 0x6), 0x6));
     tries = 0;
     memset(&cfg, 0, 0x100);
     memset(out, 0, 8);
@@ -110,14 +110,14 @@ int SFOLobby_MediusConnectMUIS(SFOLobby* self)
             while (self->gotConnect == 0) {
                 SFOLobby_GuiCallback(self, 0, 0);
                 if (!SFOLobby_Poll(self, self->waitStart, D_00497890, 1)) {
-                    SFOLobby_SetError(self, 2, D_004C0E80, 0x34D);
+                    SFOLobby_SetError(self, 2, D_004C0E80, REGION_KSEL(0x34D, 0x350));
                     break;
                 }
             }
         }
     }
     if (self->connHandle == -1) {
-        SFOLobby_SetError(self, 0xC, D_004C0E80, 0x358);
+        SFOLobby_SetError(self, 0xC, D_004C0E80, REGION_KSEL(0x358, 0x35b));
         return 0;
     }
     return 1;
@@ -148,7 +148,7 @@ int SFOLobby_UpdateClientState(SFOLobby * self, int flag) {
     sl.flag[0] = flag;
     self->requestResult = MediusUpdateClientState(sl.sessionKey);
     if (self->requestResult != 0) {
-        SFOLobby_SetError(self, 0xD, &D_004C0E80, 0x2D1);
+        SFOLobby_SetError(self, 0xD, &D_004C0E80, REGION_KSEL(0x2D1, 0x2d4));
         return 0;
     }
     return 1;
@@ -166,7 +166,7 @@ int MediusDisconnect();
 int SFOLobby_MediusDisconnectMLS(SFOLobby *self) {
     self->requestResult = MediusDisconnect();
     if (self->requestResult != 0) {
-        SFOLobby_SetError(self, 0x2B, &D_004C0E80, 0x2A0);
+        SFOLobby_SetError(self, 0x2B, &D_004C0E80, REGION_KSEL(0x2A0, 0x2a3));
         return 0;
     }
     self->connHandle = -1;
@@ -184,7 +184,7 @@ int SFOLobby_MediusDisconnectMLS(SFOLobby *self) {
 int SFOLobby_MediusDisconnectMAS(SFOLobby *self) {
     self->requestResult = MediusDisconnect();
     if (self->requestResult != 0) {
-        SFOLobby_SetError(self, 0x2C, &D_004C0E80, 0x288);
+        SFOLobby_SetError(self, 0x2C, &D_004C0E80, REGION_KSEL(0x288, 0x28b));
         return 0;
     }
     self->connHandle = -1;
@@ -211,7 +211,7 @@ int SFOLobby_SessionEndRequest(SFOLobby* s)
     Libc_Strcpy(req.sessionKey, s->sessionKey);
     s->requestResult = MediusSessionEnd(&req, SFOLobby_Callback_SessionEnd);
     if (s->requestResult != 0) {
-        SFOLobby_SetError(s, 0x12, D_004C0E80, 0x25F);
+        SFOLobby_SetError(s, 0x12, D_004C0E80, REGION_KSEL(0x25F, 0x262));
         return 0;
     }
     s->gotReply1A8 = 0;
@@ -220,12 +220,12 @@ int SFOLobby_SessionEndRequest(SFOLobby* s)
     while (s->gotReply1A8 == 0) {
         SFOLobby_GuiCallback(s, 0, 0);
         if (SFOLobby_Poll(s, s->waitStart, D_00497890, 0) == 0) {
-            SFOLobby_SetError(s, 2, D_004C0E80, 0x26C);
+            SFOLobby_SetError(s, 2, D_004C0E80, REGION_KSEL(0x26C, 0x26f));
             return 0;
         }
     }
     if (s->reply380.statusCode < 0) {
-        SFOLobby_SetError(s, 0x12, D_004C0E80, 0x274);
+        SFOLobby_SetError(s, 0x12, D_004C0E80, REGION_KSEL(0x274, 0x277));
         return 0;
     }
     return 1;
@@ -250,7 +250,7 @@ int SFOLobby_SessionBeginRequest(SFOLobby* s)
     req.flag = 1;
     s->requestResult = MediusSessionBegin(&req, SFOLobby_Callback_SessionBegin);
     if (s->requestResult != 0) {
-        SFOLobby_SetError(s, 0x11, D_004C0E80, 0x222);
+        SFOLobby_SetError(s, 0x11, D_004C0E80, REGION_KSEL(0x222, 0x225));
         return 0;
     }
     s->gotReply1A4 = 0;
@@ -258,12 +258,12 @@ int SFOLobby_SessionBeginRequest(SFOLobby* s)
     while (s->gotReply1A4 == 0) {
         SFOLobby_GuiCallback(s, 0, 0);
         if (SFOLobby_Poll(s, s->waitStart, D_00497890, 0) == 0) {
-            SFOLobby_SetError(s, 2, D_004C0E80, 0x22E);
+            SFOLobby_SetError(s, 2, D_004C0E80, REGION_KSEL(0x22E, 0x231));
             return 0;
         }
     }
     if (s->reply350.statusCode != 0) {
-        SFOLobby_SetError(s, 0x11, D_004C0E80, 0x236);
+        SFOLobby_SetError(s, 0x11, D_004C0E80, REGION_KSEL(0x236, 0x239));
         return 0;
     }
     return 1;
@@ -299,7 +299,7 @@ int SFOLobby_UniverseInformationRequest(SFOLobby* s)
     do {
         SFOLobby_GuiCallback(s, 0, 0);
         if (SFOLobby_Poll(s, s->waitStart, D_00497890, 1) == 0) {
-            SFOLobby_SetError(s, 2, D_004C0E80, 0x1E6);
+            SFOLobby_SetError(s, 2, D_004C0E80, REGION_KSEL(0x1E6, 0x1e9));
             return 0;
         }
     } while (!s->gotReply19C || !s->gotReply1A0 || s->reply17CCEnd != 1 || s->reply18ECEnd != 1);
@@ -341,7 +341,7 @@ static inline unsigned char Login_CE60(SFOLobby* s)
     req.flag = 1;
     s->requestResult = MediusUpdateClientState(&req);
     if (s->requestResult != 0) {
-        SFOLobby_SetError(s, 0xD, D_004C0E80, 0x2D1);
+        SFOLobby_SetError(s, 0xD, D_004C0E80, REGION_KSEL(0x2D1, 0x2D4));
         return 0;
     }
     return 1;
@@ -355,7 +355,7 @@ int SFOLobby_MediusConnectMLS(SFOLobby* s)
     char buf[8];
     int n;
     LobbyPlayerInfo* info;
-    SFOLobby_GuiCallback(s, 2, REGION_SEL(3, 6));
+    SFOLobby_GuiCallback(s, 2, REGION_KSEL(REGION_SEL(3, 6), 6));
     n = 0;
     memset(&req, 0, sizeof(req));
     memset(buf, 0, sizeof(buf));
@@ -439,7 +439,7 @@ int SFOLobby_MediusConnectMAS(SFOLobby* self)
     LobbyConnectParams cfg;
     int out[2];
     int tries;
-    SFOLobby_GuiCallback(self, 2, REGION_SEL(3, 0x6));
+    SFOLobby_GuiCallback(self, 2, REGION_KSEL(REGION_SEL(3, 0x6), 0x6));
     tries = 0;
     memset(&cfg, 0, 0x100);
     memset(out, 0, 8);

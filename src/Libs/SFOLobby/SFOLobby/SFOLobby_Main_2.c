@@ -88,11 +88,11 @@ int SFOLobby_JoinMissionChannel(S452B40* s, char* name)
     SFOLobby_InitHeadsetAudioParams(info);
     if (!SFOLobby_FindChannel(s, name)) {
         if (!SFOLobby_CreateChannel(s, name, pass)) {
-            SetErr_452B40(s, 0x17, D_004C0FB0, REGION_SEL(0x457, 0x467));
+            SetErr_452B40(s, 0x17, D_004C0FB0, REGION_KSEL(REGION_SEL(0x457, 0x467), 0x46f));
             return 0;
         }
         if (!SFOLobby_JoinChannel(s, s->f1B38, info)) {
-            SetErr_452B40(s, 0x16, D_004C0FB0, REGION_SEL(0x45C, 0x46c));
+            SetErr_452B40(s, 0x16, D_004C0FB0, REGION_KSEL(REGION_SEL(0x45C, 0x46c), 0x474));
             return 0;
         }
         s->f1EB4 = s->f1B38;
@@ -253,7 +253,7 @@ int SFOLobby_InitializeMediusBare(Net* s)
         if (s->b2564 != 5) {
             s->b2564 = 0x10;
             s->p2568 = D_004C0FB0;
-            s->f256C = REGION_SEL(0x3AF, 0x3bf);
+            s->f256C = REGION_KSEL(REGION_SEL(0x3AF, 0x3bf), 0x3c7);
         }
         return 0;
     }
@@ -511,7 +511,7 @@ extern "C" int SFOLobby_Poll(Conn4534A0* self, int start, int timeout, int flag)
             if (self->state != 5) {
                 self->state = 5;
                 self->stateName = D_004C0FB0;
-                self->stateLine = REGION_SEL(0x26C, 0x27b);
+                self->stateLine = REGION_KSEL(REGION_SEL(0x26C, 0x27b), 0x283);
             }
             D_00585FC0 = 0;
             return 0;
@@ -593,7 +593,7 @@ extern int memset(void* dst, int value, int size); /* memset */
 int SFOLobby_ResetConnectionFlags(SFOLobby* self) {
     int ret;
 
-    ret = memset(self->sessionBlock, 0, REGION_SEL(0x950, 0x990));
+    ret = memset(self->sessionBlock, 0, REGION_KSEL(REGION_SEL(0x950, 0x990), 0x990));
     self->state = 0;
     self->connHandle = -1;
     self->gotConnect = 0;
@@ -886,7 +886,7 @@ typedef struct Game {
     unsigned char active;
     char pad23D6[0x2414 - 0x23D6];
     int unk2414;
-    char pad2418[REGION_SEL(0x26AC, 0x27AC) - 0x2418];
+    char pad2418[REGION_KSEL(REGION_SEL(0x26AC, 0x27AC), 0x27AC) - 0x2418];
 } Game;
 #if 0 /* merge_units */
 extern Game* D_00585E60;

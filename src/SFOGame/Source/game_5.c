@@ -68,22 +68,22 @@ extern "C" void cGameSystem_Restart(char* self, signed char arg1)
     Msg_12FA60 m;
     Msg_12FA60* p;
     if (mode == 2 || mode == 3) {
-        self[REGION_SEL(0x1C4, 0x1cc)] = 1;
-        self[REGION_SEL(0x1C5, 0x1cd)] = mode == 3;
-        self[REGION_SEL(0x1C6, 0x1ce)] = 1;
-        self[REGION_SEL(0x1C7, 0x1cf)] = 0;
+        self[REGION_KSEL(REGION_SEL(0x1C4, 0x1cc), 0x1cc)] = 1;
+        self[REGION_KSEL(REGION_SEL(0x1C5, 0x1cd), 0x1cd)] = mode == 3;
+        self[REGION_KSEL(REGION_SEL(0x1C6, 0x1ce), 0x1ce)] = 1;
+        self[REGION_KSEL(REGION_SEL(0x1C7, 0x1cf), 0x1cf)] = 0;
     } else if (mode == 0) {
-        self[REGION_SEL(0x1C4, 0x1cc)] = 0;
-        self[REGION_SEL(0x1C5, 0x1cd)] = 0;
-        if (g_IsMultiplayer) self[REGION_SEL(0x1C6, 0x1ce)] = 1;
-        else self[REGION_SEL(0x1C6, 0x1ce)] = 0;
-        self[REGION_SEL(0x1C7, 0x1cf)] = 0;
+        self[REGION_KSEL(REGION_SEL(0x1C4, 0x1cc), 0x1cc)] = 0;
+        self[REGION_KSEL(REGION_SEL(0x1C5, 0x1cd), 0x1cd)] = 0;
+        if (g_IsMultiplayer) self[REGION_KSEL(REGION_SEL(0x1C6, 0x1ce), 0x1ce)] = 1;
+        else self[REGION_KSEL(REGION_SEL(0x1C6, 0x1ce), 0x1ce)] = 0;
+        self[REGION_KSEL(REGION_SEL(0x1C7, 0x1cf), 0x1cf)] = 0;
         end = true;
     } else if (mode == 1) {
-        self[REGION_SEL(0x1C4, 0x1cc)] = 0;
-        self[REGION_SEL(0x1C5, 0x1cd)] = 1;
-        self[REGION_SEL(0x1C6, 0x1ce)] = 1;
-        self[REGION_SEL(0x1C7, 0x1cf)] = 1;
+        self[REGION_KSEL(REGION_SEL(0x1C4, 0x1cc), 0x1cc)] = 0;
+        self[REGION_KSEL(REGION_SEL(0x1C5, 0x1cd), 0x1cd)] = 1;
+        self[REGION_KSEL(REGION_SEL(0x1C6, 0x1ce), 0x1ce)] = 1;
+        self[REGION_KSEL(REGION_SEL(0x1C7, 0x1cf), 0x1cf)] = 1;
     }
     cAgentData_EndLevel(cGameSystem_GetAgentData(self, -1), end);
     p = &m;
@@ -118,7 +118,7 @@ static inline void merge_flush_func_0012FBD0(void) {} /* merge_units */
 /* merge_units: begin func_0012FC30 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct Obj_0012FC30 { char pad0[REGION_SEL(0x3C, 0x40)]; char x3C[0x26]; unsigned char b62; char pad1[0xB4-0x63 + REGION_SEL(0, 4)]; void* pB4; } Obj_0012FC30;
+typedef struct Obj_0012FC30 { char pad0[REGION_KSEL(REGION_SEL(0x3C, 0x40), 0x40)]; char x3C[0x26]; unsigned char b62; char pad1[0xB4-0x63 + REGION_KSEL(REGION_SEL(0, 4), 4)]; void* pB4; } Obj_0012FC30;
 extern "C" {
 void EventQueue_ClearAll(void);
 void cGameFrontEnd_DestroyGui(void* p);
@@ -140,7 +140,7 @@ static inline void merge_flush_func_0012FC30(void) {}
 /* merge_units: begin func_0012FC80 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct Obj_0012FC80 { char pad0[REGION_SEL(0x62, 0x66)]; unsigned char b62; char p63; unsigned char b64; char pad1[0xB4-0x65 + REGION_SEL(0, 4)]; void* pB4; } Obj_0012FC80;
+typedef struct Obj_0012FC80 { char pad0[REGION_KSEL(REGION_SEL(0x62, 0x66), 0x66)]; unsigned char b62; char p63; unsigned char b64; char pad1[0xB4-0x65 + REGION_KSEL(REGION_SEL(0, 4), 4)]; void* pB4; } Obj_0012FC80;
 extern "C" {
 void cGameFrontEnd_NextFrame(void* p);
 void cGameFrontEnd_Render(void* p);
@@ -161,7 +161,7 @@ static inline void merge_flush_func_0012FC80(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 typedef struct Sub_0012FCD0 { char pad[0x2B]; unsigned char b2B; } Sub_0012FCD0;
-typedef struct Obj_0012FCD0 { char pad0[REGION_SEL(0x62, 0x66)]; unsigned char b62; char p63; unsigned char b64; char pad1[0xB4-0x65 + REGION_SEL(0, 4)]; Sub_0012FCD0* pB4; } Obj_0012FCD0;
+typedef struct Obj_0012FCD0 { char pad0[REGION_KSEL(REGION_SEL(0x62, 0x66), 0x66)]; unsigned char b62; char p63; unsigned char b64; char pad1[0xB4-0x65 + REGION_KSEL(REGION_SEL(0, 4), 4)]; Sub_0012FCD0* pB4; } Obj_0012FCD0;
 extern "C" {
 void cGameSystem_InitAgentData(void);
 void cGameFrontEnd_Init(void* p);
@@ -192,7 +192,7 @@ static inline void merge_flush_func_0012FCD0(void) {}
 
 /* Returns true if byte +0x64 or byte +0x62 of the object is set. */
 int cGameSystem_FrontEndRunning(unsigned char* self) {
-    return self[REGION_SEL(100, 0x68)] != 0 || self[REGION_SEL(98, 0x66)] != 0;
+    return self[REGION_KSEL(REGION_SEL(100, 0x68), 0x68)] != 0 || self[REGION_KSEL(REGION_SEL(98, 0x66), 0x66)] != 0;
 }
 static inline void merge_flush_func_0012FD40(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -239,7 +239,7 @@ public:
     }
 };
 typedef struct S_12FD60 {
-    char pad[REGION_SEL(0xAC, 0xb4)];
+    char pad[REGION_KSEL(REGION_SEL(0xAC, 0xb4), 0xb4)];
     Q_12FD60* q;
     void* b0;
 } S_12FD60;
@@ -254,7 +254,7 @@ extern "C" void cGameSystem_UpdateMovie(S_12FD60* self)
             {
                 AllocGuard g;
                 cMoviePlayer_dtor(p, -1);
-                cMemMan_Deallocate(0, p, &D_0049A890, 0xAE2);
+                cMemMan_Deallocate(0, p, &D_0049A890, REGION_KSEL(0xAE2, 0xb16));
             }
             self->b0 = 0;
             cMemMan_ReleaseBin(1);
@@ -269,7 +269,7 @@ extern "C" void cGameSystem_UpdateMovie(S_12FD60* self)
             } else {
                 {
                     AllocGuard g;
-                    cMemMan_Deallocate(0, q, &D_0049A890, 0xAF7);
+                    cMemMan_Deallocate(0, q, &D_0049A890, REGION_KSEL(0xAF7, 0xb2b));
                 }
                 self->q = 0;
             }
@@ -287,14 +287,14 @@ void cGameSystem_EndMovie(int a0) {
     int v1;
     int cond;
 
-    a0 = *(int*)((char*)a0 + REGION_SEL(176, 0xb8));
+    a0 = *(int*)((char*)a0 + REGION_KSEL(REGION_SEL(176, 0xb8), 0xb8));
     cond = a0 == 0;
     if (cond) goto L0012FF70;
-    v1 = *(unsigned char*)((char*)a0 + 561);
+    v1 = *(unsigned char*)((char*)a0 + REGION_KSEL(561, 0x2cd));
     cond = v1 != 0;
     v1 = 0 + 1;
     if (cond) goto L0012FF70;
-    *(char*)((char*)a0 + 565) = v1;
+    *(char*)((char*)a0 + REGION_KSEL(565, 0x2d1)) = v1;
 L0012FF70:;
     goto ret;
 ret:;
@@ -332,12 +332,12 @@ typedef struct Info12FF80 {
 } Info12FF80;
 
 typedef struct Obj12FF80 {
-    char pad0[REGION_SEL(0x50, 0x54)];
+    char pad0[REGION_KSEL(REGION_SEL(0x50, 0x54), 0x54)];
     unsigned char state;
     signed char prev;
     char pad52[0xF];
     unsigned char x61;
-    char pad62[0x52 + REGION_SEL(0, 4)];
+    char pad62[0x52 + REGION_KSEL(REGION_SEL(0, 4), 4)];
     Info12FF80 * volatile info;
     char padB8[0x88];
     char name[0x20];
@@ -521,7 +521,7 @@ int Game_CountAttractMovies(int arg0) {
         return D_00489BE0;
     }
     sprintf(sp50, "ZMEDIA\\ZMOVIES.HOG");
-    temp_v0 = (char *)(cHogList_Open(arg0 + REGION_SEL(0x3C, 0x40), sp50, 1, 0));
+    temp_v0 = (char *)(cHogList_Open(arg0 + REGION_KSEL(REGION_SEL(0x3C, 0x40), 0x40), sp50, 1, 0));
     if (F_(temp_v0, 0x14C, unsigned char) != 0) {
         D_00489BE0 = 0;
 loop_5:
@@ -531,7 +531,7 @@ loop_5:
             goto loop_5;
         }
     }
-    cHogList_Close(arg0 + REGION_SEL(0x3C, 0x40), temp_v0);
+    cHogList_Close(arg0 + REGION_KSEL(REGION_SEL(0x3C, 0x40), 0x40), temp_v0);
     D_00489BE0 += 1;
     return D_00489BE0;
 }

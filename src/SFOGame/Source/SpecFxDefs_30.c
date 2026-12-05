@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00230DE0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -215,7 +216,7 @@ extern "C" void Global_Shatter(cGOBJ* object, const cGOBJ* destroyer, bool bNet)
         M mat;
         SetUnit(&mat);
         tPARInit init(object->GetPos(), mat);
-        cGameParticle* particleGobj = (cGameParticle*)GAlloc(0x74, 0x5F9);
+        cGameParticle* particleGobj = (cGameParticle*)GAlloc(0x74, REGION_KSEL(0x5F9, 0x61c));
         if (particleGobj) { int fx = 9; particleGobj = (cGameParticle*)cGameParticle_ctor_cObjectIdR_int(particleGobj, nGobjManager_GetNextId(0xE7), GetDef(fx)->a); }
         if (particleGobj) {
             particleGobj->Init(&init);

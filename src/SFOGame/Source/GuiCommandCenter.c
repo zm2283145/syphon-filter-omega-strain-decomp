@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00293FC0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -29,7 +30,7 @@ static inline void merge_flush_func_00293FC0(void) {} /* merge_units */
 extern "C" char D_004DD400[];
 
 /* Factory: allocate and construct a three-level widget. */
-DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiAgentLoad_Create, 0x80, D_004A9E10, GuiWidget_ctor, D_004E1220,
+DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiAgentLoad_Create, REGION_KSEL(0x80, 0x84), D_004A9E10, GuiWidget_ctor, D_004E1220,
                            GN_W(0x48, -2); GN_VT(D_004DD460); GN_F(0x78, 10.0f);
                            GN_B(0x7C, 0); GN_VT(D_004DD400))
 static inline void merge_flush_func_002940B0(void) {} /* merge_units */

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0028E640 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -71,7 +72,7 @@ extern int g_Pad0HeldMask;
 extern unsigned char D_004FFBB8;
 
 typedef struct Game59D {
-    char pad0[0x59D];
+    char pad0[REGION_KSEL(0x59D, 0x5A1)];
     unsigned char flag;
 } Game59D;
 extern Game59D *g_MemCard;

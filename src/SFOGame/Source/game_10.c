@@ -110,7 +110,7 @@ void cGameSystem_AddVUMGOBJ(int arg0, int arg1, int arg2, int arg3) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    temp_s3_2 = (char *)(cMemMan_Allocate(0, temp_s3, &D_0049A890, REGION_SEL(0x92C, 0x936)));
+    temp_s3_2 = (char *)(cMemMan_Allocate(0, temp_s3, &D_0049A890, REGION_KSEL(REGION_SEL(0x92C, 0x936), 0x94d)));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }
@@ -123,7 +123,7 @@ void cGameSystem_AddVUMGOBJ(int arg0, int arg1, int arg2, int arg3) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
-        var_s4 = (char *)(cMemMan_Allocate(0, temp_s4, &D_0049A890, REGION_SEL(0x933, 0x93d)));
+        var_s4 = (char *)(cMemMan_Allocate(0, temp_s4, &D_0049A890, REGION_KSEL(REGION_SEL(0x933, 0x93d), 0x954)));
         if (g_ProfileLockEnabled != 0) {
             EnableIntc(9);
         }
@@ -134,7 +134,7 @@ void cGameSystem_AddVUMGOBJ(int arg0, int arg1, int arg2, int arg3) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    temp_s2 = (char *)(cMemMan_Allocate(0, 0xC, &D_0049A890, REGION_SEL(0x937, 0x941)));
+    temp_s2 = (char *)(cMemMan_Allocate(0, 0xC, &D_0049A890, REGION_KSEL(REGION_SEL(0x937, 0x941), 0x958)));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }
@@ -245,7 +245,7 @@ public:
     bool IsActive() { return b2D && b2C && !b2E; }
 };
 typedef struct AlNode_r { struct AlNode_r* next; struct AlNode_r* prev; AlObj_r* obj; } AlNode_r;
-typedef struct AlList_r { char pad[REGION_SEL(0xC4, 0xcc)]; int list; int padC8; AlNode_r* head; } AlList_r;
+typedef struct AlList_r { char pad[REGION_KSEL(REGION_SEL(0xC4, 0xcc), 0xcc)]; int list; int padC8; AlNode_r* head; } AlList_r;
 struct AlEq_r { char c; };
 struct AlPred_r { AlEq_r op; AlObj_r** ref; AlPred_r(const AlEq_r& e, AlObj_r** r) : op(e), ref(r) {} };
 extern "C" {
@@ -305,7 +305,7 @@ public:
     int id;
 };
 typedef struct AlNode_f3 { struct AlNode_f3* next; struct AlNode_f3* prev; AlObj_f3* obj; } AlNode_f3;
-typedef struct AlList_f3 { char pad[REGION_SEL(0xC4, 0xcc)]; int list; int padC8; AlNode_f3* head; } AlList_f3;
+typedef struct AlList_f3 { char pad[REGION_KSEL(REGION_SEL(0xC4, 0xcc), 0xcc)]; int list; int padC8; AlNode_f3* head; } AlList_f3;
 extern "C" {
 #if 0 /* merge_units */
 extern AlObj_f3* D_00583878;
@@ -372,7 +372,7 @@ public:
     int id;
 };
 struct C_1320 { int pad0; int pad4; Obj_1320* cur; };
-struct S_1320 { char pad[REGION_SEL(0xC4, 0xcc)]; int list; int pad8; C_1320* ctl; };
+struct S_1320 { char pad[REGION_KSEL(REGION_SEL(0xC4, 0xcc), 0xcc)]; int list; int pad8; C_1320* ctl; };
 extern "C" {
 #if 0 /* merge_units */
 extern Obj_1320* D_00583878;

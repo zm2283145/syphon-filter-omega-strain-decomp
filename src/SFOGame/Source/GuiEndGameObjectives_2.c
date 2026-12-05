@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin GuiEndGameObjectives_462350 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -66,7 +67,7 @@ static inline bool Press_462380(Ev_462380* e, unsigned int b)
 }
 extern "C" int GuiEndGameObjectives_HandleInput(void* self, Ev_462380* ev)
 {
-    if (Press_462380(ev, 0x40)) {
+    if (Press_462380(ev, REGION_KSEL(0x40, 0x20))) {
         char* name;
         void* pg;
         Gui_Canvas()->Pop(self);

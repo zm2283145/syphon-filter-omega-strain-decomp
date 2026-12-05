@@ -29,7 +29,7 @@ struct Msg_0020FEC0 : ClonedMessageBase {
 extern "C" {
 char D_0049EDA8[] = "human.cc";
 }
-DEFINE_MESSAGE_CLONE(cEquipGogglesMsg_Clone, Msg_0020FEC0, 0x28, D_0049EDA8, REGION_SEL(0x2F89, 0x2f9f), CLONE_BODY)
+DEFINE_MESSAGE_CLONE(cEquipGogglesMsg_Clone, Msg_0020FEC0, 0x28, D_0049EDA8, REGION_KSEL(REGION_SEL(0x2F89, 0x2f9f), 0x2fb5), CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001B97F0(void) {}
 #pragma pop /* merge_units */
@@ -104,7 +104,7 @@ static inline void merge_flush_func_001B9AA0(void) {}
 extern "C" char D_0049D8D0[];
 extern "C" char D_004DFD80[];
 extern "C" char D_004DA8D0[];
-MSG_CLONE_BEGIN(cNetThrowStarMsg_Clone, 0x40, D_0049D8D0, REGION_SEL(0x331C, 0x3332))
+MSG_CLONE_BEGIN(cNetThrowStarMsg_Clone, 0x40, D_0049D8D0, REGION_KSEL(REGION_SEL(0x331C, 0x3332), 0x3348))
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
     F(int, 0x8) = S(int, 0x8);
@@ -160,7 +160,7 @@ static inline void merge_flush_func_001B9BD0(void) {} /* merge_units */
 #include "net_msg_clone.h"
 #define NMC_UB(off) (*(unsigned char*)((char*)p + (off)) = *(unsigned char*)((char*)self + (off)))
 #define NMC_F(off) (*(float*)((char*)p + (off)) = *(float*)((char*)self + (off)))
-DEFINE_NET_MSG_CLONE(cNetMeleeAttackMsg_Clone, 0x2C, D_0049D8D0, REGION_SEL(0x3343, 0x3359), D_004DA8F0, NMC_W(0x24); NMC_B(0x28))
+DEFINE_NET_MSG_CLONE(cNetMeleeAttackMsg_Clone, 0x2C, D_0049D8D0, REGION_KSEL(REGION_SEL(0x3343, 0x3359), 0x336f), D_004DA8F0, NMC_W(0x24); NMC_B(0x28))
 static inline void merge_flush_func_001B9C30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B9C30 */

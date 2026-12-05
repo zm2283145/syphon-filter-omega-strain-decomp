@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00263890 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -255,7 +256,7 @@ extern "C" void cAirTaser_UpdateShock(HeldItem* s, float dt)
             e->t += dt * D_0048B190;
             int lc = s->count - 1;
             if (e->t >= (float)lc) {
-                Del(e->tr, 0x229);
+                Del(e->tr, REGION_KSEL(0x229, 0x22b));
                 it = Erase(&s->list, it);
             } else {
                 M m2;
@@ -272,7 +273,7 @@ extern "C" void cAirTaser_UpdateShock(HeldItem* s, float dt)
         if (!(s->xB8 <= D_0048B198)) {
             void* p;
             s->xB8 = 0.0f;
-            p = NewMem(0x70, 0x23B);
+            p = NewMem(0x70, REGION_KSEL(0x23B, 0x23d));
             if (p) p = cParticle_ctor(p, cParticleSystem_GetEffectID(D_0053B540, D_004A8200), &mtx, D_0048B1A0);
             PushBack2(&s->list, &s->head, SegT(p, mtx));
 

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0022D890 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -815,7 +816,7 @@ typedef struct CkMsg_f4 { void* vt; char pad4[0x20]; void* node; char* label; } 
 CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src);
 #pragma cplusplus on
 typedef struct Node0022E710 { char pad[0x10]; void* val; } Node0022E710;
-typedef struct Evt0022E710 { void* vt; char p4[0x28]; } Evt0022E710;
+typedef struct Evt0022E710 { void* vt; char p4[REGION_KSEL(0x28, 0x68)]; } Evt0022E710;
 typedef struct Arg0022E710 { char q0[0x4]; int a4; } Arg0022E710;
 extern "C" {
 #if 0 /* merge_units */

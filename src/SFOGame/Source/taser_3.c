@@ -373,13 +373,13 @@ extern "C" void cAirTaser_Release(HeldItem_263080* s)
             HNode_263080* it = details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6(&s->head)->next;
             while (it != End2263(&s->list)) {
                 void* p = it->data;
-                Del_263080(p, REGION_SEL(0x295, 0x298));
+                Del_263080(p, REGION_KSEL(REGION_SEL(0x295, 0x298), 0x29a));
                 it = Erase1263(&s->list, it);
             }
         }
         if (s->pC0) {
             void* p = s->pC0;
-            Del_263080(p, REGION_SEL(0x29B, 0x29E));
+            Del_263080(p, REGION_KSEL(REGION_SEL(0x29B, 0x29E), 0x2a0));
 
             s->pC0 = 0;
         }

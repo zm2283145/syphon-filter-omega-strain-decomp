@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_4 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -34,6 +35,6 @@ void std_basic_string_char_char_traits_char_assign_charP_charP_intP_4(StrHdr* st
 
 /* Factory: allocate and construct. */
 extern "C" { char D_004AAD88[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiOnlineConnect_Create, 0x124, D_004AAD88, GuiOnlineConnect_ctor)
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiOnlineConnect_Create, REGION_KSEL(0x124, 0x144), D_004AAD88, GuiOnlineConnect_ctor)
 #pragma pop /* merge_units */
 /* merge_units: end func_002A0070 */

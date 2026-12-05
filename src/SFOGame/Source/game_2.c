@@ -22,7 +22,7 @@ int strncpy(...);
 extern char D_0049A890;
 extern unsigned char g_ProfileLockEnabled;
 }
-typedef struct PS0_001303F0 { char p0[REGION_SEL(172, 0xb4)]; int fAC; } PS0_001303F0;
+typedef struct PS0_001303F0 { char p0[REGION_KSEL(REGION_SEL(172, 0xb4), 0xb4)]; int fAC; } PS0_001303F0;
 #pragma push
 #pragma opt_common_subs off
 extern "C" void cGameSystem_QueueMovie(PS0_001303F0 *arg0, int arg1) {
@@ -35,7 +35,7 @@ extern "C" void cGameSystem_QueueMovie(PS0_001303F0 *arg0, int arg1) {
     if (arg0->fAC == NULL) {
         {
             AllocGuard g;
-        temp_s0 = (char *)(cMemMan_Allocate(0, 0x808, &D_0049A890, REGION_SEL(0x9FD, 0xa07)));
+        temp_s0 = (char *)(cMemMan_Allocate(0, 0x808, &D_0049A890, REGION_KSEL(REGION_SEL(0x9FD, 0xa07), 0xa3b)));
         }
         if (temp_s0 != NULL) {
             var_a1 = 0;
@@ -215,22 +215,22 @@ extern "C" int cGameSystem_LoadHud(char * arg0) {
     int temp_s1;
     int var_s1;
 
-    temp_s1 = F_(arg0, REGION_SEL(0xDC, 0xe4), int);
+    temp_s1 = F_(arg0, REGION_KSEL(REGION_SEL(0xDC, 0xe4), 0xe4), int);
     if (temp_s1 != 0) {
         {
             AllocGuard g;
         cHud_dtor(temp_s1, -1);
-        cMemMan_Deallocate(0, temp_s1, &D_0049A890, REGION_SEL(0x97D, 0x987));
+        cMemMan_Deallocate(0, temp_s1, &D_0049A890, REGION_KSEL(REGION_SEL(0x97D, 0x987), 0x99e));
         }
     }
     {
         AllocGuard g;
-    var_s1 = cMemMan_Allocate(0, 0x700, &D_0049A890, REGION_SEL(0x97F, 0x989));
+    var_s1 = cMemMan_Allocate(0, 0x700, &D_0049A890, REGION_KSEL(REGION_SEL(0x97F, 0x989), 0x9a0));
     }
     if (var_s1 != 0) {
-        var_s1 = cHud_ctor(var_s1, arg0 + REGION_SEL(0x3C, 0x40), "IARCADEN", "IAMAP");
+        var_s1 = cHud_ctor(var_s1, arg0 + REGION_KSEL(REGION_SEL(0x3C, 0x40), 0x40), "IARCADEN", "IAMAP");
     }
-    F_(arg0, REGION_SEL(0xDC, 0xe4), int) = var_s1;
+    F_(arg0, REGION_KSEL(REGION_SEL(0xDC, 0xe4), 0xe4), int) = var_s1;
     return 1;
 }
 #undef cMemMan_Allocate /* merge_units */
@@ -254,7 +254,7 @@ void cGameSystem_DestroySkeletons(char* self) {
     char buf[128];
     cSkeletonDataBank_Clear(D_0053BB70);
     sprintf(buf, D_0049AA00, "GAMEDATA");
-    cHogList_Close(self + REGION_SEL(0x3C, 0x40), buf);
+    cHogList_Close(self + REGION_KSEL(REGION_SEL(0x3C, 0x40), 0x40), buf);
 }
 static inline void merge_flush_func_00130950(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -266,7 +266,7 @@ static inline void merge_flush_func_00130950(void) {} /* merge_units */
 struct N_09A0 { char pad[0x18]; void* val; };
 struct It_09A0 { N_09A0* n; It_09A0() {} };
 struct E_09A0 { int a; E_09A0() {} };
-struct S_09A0 { char pad[REGION_SEL(0x70, 0x78)]; char map[4]; };
+struct S_09A0 { char pad[REGION_KSEL(REGION_SEL(0x70, 0x78), 0x78)]; char map[4]; };
 extern "C" {
 #if 0 /* merge_units */
 extern char D_0049A890[];
@@ -300,7 +300,7 @@ extern "C" void cGameSystem_DestroyAnimationSets(S_09A0* self)
         {
             AllocGuard g;
             cSkaAnimationSet_dtor(v, -1);
-            cMemMan_Deallocate(0, v, D_0049A890, REGION_SEL(0x962, 0x96c));
+            cMemMan_Deallocate(0, v, D_0049A890, REGION_KSEL(REGION_SEL(0x962, 0x96c), 0x983));
         }
         std_red_black_tree_1_increment(&it);
     }

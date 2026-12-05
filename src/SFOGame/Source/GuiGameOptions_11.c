@@ -118,7 +118,7 @@ typedef struct Obj29B920 {
     char pad0[0x78];
     int state;
     int t;
-    char pad80[0xA8 - 0x80 + REGION_SEL(0, 4)];
+    char pad80[0xA8 - 0x80 + REGION_KSEL(REGION_SEL(0, 4), 4)];
     Sub29B920* sub;
     char padAC[0xB4 - 0xAC];
     int mode;
@@ -162,9 +162,9 @@ typedef struct G_BA10 {
     int x48;
     char pad4c[0x78 - 0x4C];
     int x78;
-    char pad7c[0xB4 - 0x7C + REGION_SEL(0, 4)];
+    char pad7c[0xB4 - 0x7C + REGION_KSEL(REGION_SEL(0, 4), 4)];
     int xB4;
-    char cfg[REGION_SEL(0x28, 0x24)];
+    char cfg[REGION_KSEL(REGION_SEL(0x28, 0x24), 0x24)];
     SoundRequest r1;
     SoundRequest r2;
 } G_BA10;

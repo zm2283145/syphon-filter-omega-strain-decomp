@@ -113,13 +113,13 @@ extern "C" void cHuman_InitializationToDoUponActivation(Act* a)
     Sec* s;
     {
         AllocGuard g;
-        p = (Phys*)cMemMan_Allocate(0, 0xA30, D_0049D8D0, REGION_SEL(0x424, 0x429));
+        p = (Phys*)cMemMan_Allocate(0, 0xA30, D_0049D8D0, REGION_KSEL(REGION_SEL(0x424, 0x429), 0x430));
     }
     if (p) p = cHumanCollisionRoutine_ctor(p);
     a->p3310 = p;
     {
         AllocGuard g;
-        s = (Sec*)cMemMan_Allocate(0, 0x840, D_0049D8D0, REGION_SEL(0x425, 0x42a));
+        s = (Sec*)cMemMan_Allocate(0, 0x840, D_0049D8D0, REGION_KSEL(REGION_SEL(0x425, 0x42a), 0x431));
     }
     if (s) s = cHumanIkRoutine_ctor(s);
     a->p3314 = s;
@@ -338,7 +338,7 @@ extern "C" Npc* cHuman_dtor(Npc* a, short flag)
             void* p = a->p3524;
             AllocGuard g;
             cWeapon_dtor(p, -1);
-            cMemMan_Deallocate(0, p, D_0049D8D0, REGION_SEL(0x3E9, 0x3ee));
+            cMemMan_Deallocate(0, p, D_0049D8D0, REGION_KSEL(REGION_SEL(0x3E9, 0x3ee), 0x3f5));
         }
         if (a->b31FC) {
             cGOBJ_DeleteController(a);
@@ -362,7 +362,7 @@ extern "C" Npc* cHuman_dtor(Npc* a, short flag)
             if (p) {
                 AllocGuard g;
                 cFlashlight_dtor(p, -1);
-                cMemMan_Deallocate(0, p, D_0049D8D0, REGION_SEL(0x402, 0x407));
+                cMemMan_Deallocate(0, p, D_0049D8D0, REGION_KSEL(REGION_SEL(0x402, 0x407), 0x40e));
             }
         }
         int v = a->b2D != 0;
@@ -374,7 +374,7 @@ extern "C" Npc* cHuman_dtor(Npc* a, short flag)
                 {
                     AllocGuard g;
                     o->~VObj();
-                    cMemMan_Deallocate(0, o, D_0049D8D0, REGION_SEL(0x408, 0x40d));
+                    cMemMan_Deallocate(0, o, D_0049D8D0, REGION_KSEL(REGION_SEL(0x408, 0x40d), 0x414));
                 }
                 a->w3310 = 0;
             }
@@ -383,7 +383,7 @@ extern "C" Npc* cHuman_dtor(Npc* a, short flag)
                 {
                     AllocGuard g;
                     o->~VObj();
-                    cMemMan_Deallocate(0, o, D_0049D8D0, REGION_SEL(0x40D, 0x412));
+                    cMemMan_Deallocate(0, o, D_0049D8D0, REGION_KSEL(REGION_SEL(0x40D, 0x412), 0x419));
                 }
                 a->w3314 = 0;
             }
@@ -392,7 +392,7 @@ extern "C" Npc* cHuman_dtor(Npc* a, short flag)
             void* p = a->p3528;
             AllocGuard g;
             if (p) if (p) if (p) if (p) std_vector_deleter_tItem_dtor(p, 0);
-            cMemMan_Deallocate(0, p, D_0049D8D0, REGION_SEL(0x412, 0x417));
+            cMemMan_Deallocate(0, p, D_0049D8D0, REGION_KSEL(REGION_SEL(0x412, 0x417), 0x41e));
         }
         if (!(a->f33BC < 0.0f)) SendDeath(a);
         Actor_UnlinkAll(a);
@@ -1438,7 +1438,7 @@ extern "C" Act_001B6AB0* cHuman_ctor_cPopulationR_eCharacterType_SKLP_cGenerator
     a->x3594 = 0;
     a->b3598 = flag ? true : false;
     {
-        void* w = Alloc(0xF8, REGION_SEL(0x267, 0x268));
+        void* w = Alloc(0xF8, REGION_KSEL(REGION_SEL(0x267, 0x268), 0x268));
         if (w) { int h = type == 1; if (!h) h = type == 3; w = cWeapon_ctor(w, a, h); }
         a->x3524 = w;
     }

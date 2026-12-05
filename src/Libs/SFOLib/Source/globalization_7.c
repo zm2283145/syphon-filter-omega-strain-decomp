@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* headers shared by the blocks below */
 #include "types.h"
 #pragma push
@@ -123,7 +124,7 @@ extern "C" bool LoadStrings(Loc* self, char* name) {
    D_0055D460 += strlen(tmp) + 1;
    {
     AllocGuard g;
-    cMemMan_Deallocate(0, tmp, D_004BE440, 0x83);
+    cMemMan_Deallocate(0, tmp, D_004BE440, REGION_KSEL(0x83, 0x87));
    }
    insert__Q23std33__vector_impTFP1UiRC1(self, &self->entries[self->count], 1, key);
    func_003FE640(D_0055CA70);

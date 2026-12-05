@@ -399,7 +399,7 @@ void* cHuman_ctor_cMatrix_int_charP_int_etc(void* self, void* mtx, int x, char* 
     int id;
     nGobjManager_GetNextId(&id, 69);
     cSKM_GOBJ_ctor_cObjectIdR_cSubclassIdR(self, &id, g_HumanActorClassKey);
-    Body_1B7B00(self, x, type, flag, tag, REGION_SEL(540, 0x21d));
+    Body_1B7B00(self, x, type, flag, tag, REGION_KSEL(REGION_SEL(540, 0x21d), 0x21d));
     if (flag) {
         int s = D_005721A8;
         int id = 0;
@@ -425,7 +425,7 @@ void* cHuman_ctor_cMatrix_int_charP_int_etc(void* self, void* mtx, int x, char* 
 void* cHuman_ctor_cMatrix_int_charP_int_etc_2(void* self, void* mtx, int x, char* name, int health, int* weap, unsigned char type, char* label, int* idp, int flag, int tag, Blk_1B7B00* src)
 {
     cSKM_GOBJ_ctor_cObjectIdR_cSubclassIdR(self, idp, g_HumanActorClassKey);
-    Body_1B7B00(self, x, type, flag, tag, REGION_SEL(448, 0x1c1));
+    Body_1B7B00(self, x, type, flag, tag, REGION_KSEL(REGION_SEL(448, 0x1c1), 0x1c1));
     if (src) {
         { Sub60_1B7B00* sb = (Sub60_1B7B00*)((char*)self + 96); QCopyN_1B7B00(&sb->blk, src, 68); }
         name = 0;
@@ -1180,7 +1180,7 @@ struct Msg_0020E560 : ClonedMessageBase {
 
 #define CLONE_BODY(p, s) p->vtable = D_004DA890;
 
-DEFINE_MESSAGE_CLONE(cTurnOnWeaponPickupMsg_Clone, Msg_0020E560, 0x24, D_0049D8D0, REGION_SEL(0xEF, 0xf0), CLONE_BODY)
+DEFINE_MESSAGE_CLONE(cTurnOnWeaponPickupMsg_Clone, Msg_0020E560, 0x24, D_0049D8D0, REGION_KSEL(REGION_SEL(0xEF, 0xf0), 0xf0), CLONE_BODY)
 static inline void merge_flush_func_001B96B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B96B0 */

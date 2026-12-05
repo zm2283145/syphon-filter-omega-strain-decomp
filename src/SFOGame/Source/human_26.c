@@ -103,7 +103,7 @@ extern "C" void cHuman_CreateGobjController(Act* a, unsigned char kind, int* ai,
         break;
     case 1:
         {
-            void* m = Alloc(0x1D0, REGION_SEL(0xBCE, 0xbe4));
+            void* m = Alloc(0x1D0, REGION_KSEL(REGION_SEL(0xBCE, 0xbe4), 0xbfc));
             if (m) m = cPlayer_ctor(m);
             cGOBJ_AttachController(a, m);
             a->b31FC = 1;
@@ -118,11 +118,11 @@ extern "C" void cHuman_CreateGobjController(Act* a, unsigned char kind, int* ai,
         break;
     case 2:
         if (ai) {
-            void* m = Alloc(0x1E0, REGION_SEL(0xBD8, 0xbee));
+            void* m = Alloc(0x1E0, REGION_KSEL(REGION_SEL(0xBD8, 0xbee), 0xc06));
             if (m) m = cNPC_ctor_cGOBJR_cObjectIdR_int(m, a, ai[0], ai[1]);
             cGOBJ_AttachController(a, m);
         } else {
-            void* m = Alloc(0x1E0, REGION_SEL(0xBDE, 0xbf4));
+            void* m = Alloc(0x1E0, REGION_KSEL(REGION_SEL(0xBDE, 0xbf4), 0xc0c));
             if (m) m = cNPC_ctor_cGOBJR(m, a);
             cGOBJ_AttachController(a, m);
         }

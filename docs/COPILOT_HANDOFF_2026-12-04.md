@@ -1,5 +1,40 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Korean-specific matching (kor1)
+
+**269** functions whose Korean (SCKA-20032, NTSC-J/A) code differs from US now
+match the Korean build byte-for-byte from the shared sources. The US and PAL
+builds are unchanged. `include/region.h` gains an additive Korean block:
+`-DSFO_KOR` sets `REGION_KOR`, and `REGION_KSEL(other, kor)` selects the
+Korean value. Where PAL also differs, the selectors nest:
+`REGION_KSEL(REGION_SEL(us, pal), kor)`.
+
+The 484 Korean edits are recorded in `config/SCKA_200.32/region_hunks.json`.
+They touch 131 files and are applied after the PAL manifest. Tool changes:
+
+- `tools/region_hunks.py`: `--serial` on `export`/`apply`. `apply --serial
+  SCKA_200.32` applies PAL, then Korean. A pending change is no longer
+  reported as "already" applied just because its text exists in another file.
+- `tools/region_match.py`: adds `SCKA_200.32` → `-DSFO_KOR`, and uses
+  `region_progress.Matcher` when available.
+
+See `docs/region_kor_matching.md`. Matched list:
+`progress/SCKA_200.32/region_matches.json`.
+
+Verification:
+- `region_hunks.py apply --serial SCKA_200.32` gives 478 applied; a second run
+  gives 843 (PAL + Korean) already. The PAL-only apply still gives 359 already.
+- Clean US build: SHA-256
+  `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+  14,348 functions and 3,660,472 code bytes match.
+- PAL check is unchanged at 205 newly matched (204 credited in the published
+  PAL list). Three more carried-over PAL functions are now compiled for PAL and
+  report `unverified`: `SFOLobby_MessageAck`, `GuiAgentCreate_onAdd`,
+  `GuiStartMenu_SetCurrentOption`. Their PAL code bytes are identical to US;
+  only their unit's data could not be placed, as for the 23 already listed.
+
+Evidence: `build/agents/copilot_source_merge_20261204_goal/kor1/`.
+
 ## PAL-specific matching (pal1)
 
 **204** functions whose PAL (SCES-52033) code differs from US now match PAL

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0026DBC0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -170,7 +171,7 @@ extern "C" Holder* cMap_dtor(Holder* self, short deleteFlag) {
             void* p = self->p;
             AllocGuard guard;
             cInterface_dtor(p, -1);
-            cMemMan_Deallocate(0, p, D_004A8808, 0x133);
+            cMemMan_Deallocate(0, p, D_004A8808, REGION_KSEL(0x133, 0x139));
         }
         {
             int i;
@@ -178,7 +179,7 @@ extern "C" Holder* cMap_dtor(Holder* self, short deleteFlag) {
                 Elem* e = *(Elem**)std_vector_cVUM_GOBJPtr_opIndex_uint(&self->list, i);
                 AllocGuard guard;
                 e->Destroy(-1);
-                cMemMan_Deallocate(0, e, D_004A8808, 0x137);
+                cMemMan_Deallocate(0, e, D_004A8808, REGION_KSEL(0x137, 0x13d));
             }
         }
         self->list.count = 0;

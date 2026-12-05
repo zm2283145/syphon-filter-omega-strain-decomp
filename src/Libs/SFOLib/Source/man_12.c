@@ -92,7 +92,7 @@ extern "C" void cMan_AddDisguise(Self391020* self)
     {
         App391020* p = self->x2C14;
         AllocGuard g;
-        cMemMan_Deallocate(0, p, D_004BC310, REGION_SEL(0x2DA, 0x2dc));
+        cMemMan_Deallocate(0, p, D_004BC310, REGION_KSEL(REGION_SEL(0x2DA, 0x2dc), 0x2dc));
     }
     self->x2C14 = 0;
     cMan_SortParts(self);
@@ -159,7 +159,7 @@ extern "C" void cMan_RemoveCostume(Self391210* self)
         {
             App391210* p = self->x2C14;
             AllocGuard g;
-            cMemMan_Deallocate(0, p, D_004BC310, REGION_SEL(0x2A8, 0x2aa));
+            cMemMan_Deallocate(0, p, D_004BC310, REGION_KSEL(REGION_SEL(0x2A8, 0x2aa), 0x2aa));
         }
         self->x2C14 = 0;
         cMan_GetTextureIDs(self);
@@ -725,7 +725,7 @@ extern "C" Self92260* cMan_dtor(Self92260* self, short flag)
             {
                 App92260* p = self->saved;
                 AllocGuard g;
-                cMemMan_Deallocate(0, p, D_004BC310, REGION_SEL(0x11F, 0x121));
+                cMemMan_Deallocate(0, p, D_004BC310, REGION_KSEL(REGION_SEL(0x11F, 0x121), 0x121));
             }
             self->saved = 0;
             cMan_GetTextureIDs(self);

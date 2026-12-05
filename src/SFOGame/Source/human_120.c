@@ -72,7 +72,7 @@ extern "C" void cHuman_Deactivate(Act* a, int arg)
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
-        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_SEL(0x456, 0x45b));
+        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x456, 0x45b), 0x462));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3310 = 0;
@@ -82,7 +82,7 @@ extern "C" void cHuman_Deactivate(Act* a, int arg)
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
-        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_SEL(0x45B, 0x460));
+        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x45B, 0x460), 0x467));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3314 = 0;

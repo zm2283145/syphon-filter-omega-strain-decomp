@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* library prototypes shared by the blocks below (C linkage) */
 #include "SFOLobby_helpers.h"
 void *memcpy();
@@ -483,7 +484,7 @@ extern "C" int SFOLobby_UpdateStats(SFOLobby* self, LobbyPlayerInfo* info)
     memcpy(&req.info, info, 0xFC);
     self->requestResult = MediusAccountUpdateStats(&req, (void*)SFOLobby_Callback_UpdateStats);
     if (self->requestResult != 0) {
-        SFOLobby_SetError(self, 1, D_004C0F70, 0x428);
+        SFOLobby_SetError(self, 1, D_004C0F70, REGION_KSEL(0x428, 0x42f));
         return 0;
     }
     t = SFOLobby_GetMillisecs();
@@ -491,7 +492,7 @@ extern "C" int SFOLobby_UpdateStats(SFOLobby* self, LobbyPlayerInfo* info)
     while (self->gotReply208 == 0) {
         SFOLobby_GuiCallback(self, 0, 0);
         if (!SFOLobby_Poll(self, t, D_00497890, 0)) {
-            SFOLobby_SetError(self, 2, D_004C0F70, 0x436);
+            SFOLobby_SetError(self, 2, D_004C0F70, REGION_KSEL(0x436, 0x43d));
             return 0;
         }
     }

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0037FCA0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -210,7 +211,7 @@ extern "C" int cTexMan_AddTextureTDX(Obj_37FEA0* o, int* file, int arg2)
     }
     {
         AllocGuard guard;
-        t = cMemMan_Allocate(0, 0x70, D_004BC2B8, 0x4D8);
+        t = cMemMan_Allocate(0, 0x70, D_004BC2B8, REGION_KSEL(0x4D8, 0x4e0));
     }
     if (t) {
         t = cTexture_ctor(t);

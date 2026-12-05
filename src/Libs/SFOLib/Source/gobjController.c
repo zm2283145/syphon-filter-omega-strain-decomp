@@ -22,7 +22,7 @@ extern "C" P3EA340* cMemCard_dtor(P3EA340* self, short deleteFlag)
         void* p = self->allocation;
         if (p) {
             AllocGuard guard;
-            cMemMan_Deallocate(0, p, "MemCard.hh", REGION_SEL(0x9B, 0x9c));
+            cMemMan_Deallocate(0, p, "MemCard.hh", REGION_KSEL(REGION_SEL(0x9B, 0x9c), 0x9F));
         }
         if (deleteFlag > 0)
             operator_delete(self);

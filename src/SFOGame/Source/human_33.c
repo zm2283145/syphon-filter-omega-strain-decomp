@@ -193,7 +193,7 @@ void cHuman_UnInitStatics(void)
     if (p) {
         cTimerDisable_ctor(&g1);
         cArray_cSkeletonCenterOfMassContributionPtr_dtor(p, -1);
-        cMemMan_Deallocate(0, p, D_0049D8D0, REGION_SEL(0xB2A, 0xb40));
+        cMemMan_Deallocate(0, p, D_0049D8D0, REGION_KSEL(REGION_SEL(0xB2A, 0xb40), 0xb58));
         cTimerDisable_dtor(&g1, -1);
         D_004EE9D0 = 0;
     }
@@ -201,7 +201,7 @@ void cHuman_UnInitStatics(void)
     if (p) {
         cTimerDisable_ctor(&g2);
         cArray_cSkeletonBBoxContributionPtr_dtor(p, -1);
-        cMemMan_Deallocate(0, p, D_0049D8D0, REGION_SEL(0xB30, 0xb46));
+        cMemMan_Deallocate(0, p, D_0049D8D0, REGION_KSEL(REGION_SEL(0xB30, 0xb46), 0xb5e));
         cTimerDisable_dtor(&g2, -1);
         D_004EE9D8 = 0;
     }
@@ -356,7 +356,7 @@ void cHuman_InitStatics(void) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
-        temp_s0 = cMemMan_Allocate(0, 0x10, &D_0049D8D0, REGION_SEL(0xB1A, 0xb30));
+        temp_s0 = cMemMan_Allocate(0, 0x10, &D_0049D8D0, REGION_KSEL(REGION_SEL(0xB1A, 0xb30), 0xb48));
         if (g_ProfileLockEnabled != 0) {
             EnableIntc(9);
         }
@@ -374,7 +374,7 @@ void cHuman_InitStatics(void) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
-        temp_s0_2 = cMemMan_Allocate(0, 0x10, &D_0049D8D0, REGION_SEL(0xB20, 0xb36));
+        temp_s0_2 = cMemMan_Allocate(0, 0x10, &D_0049D8D0, REGION_KSEL(REGION_SEL(0xB20, 0xb36), 0xb4e));
         if (g_ProfileLockEnabled != 0) {
             EnableIntc(9);
         }

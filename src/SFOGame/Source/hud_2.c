@@ -41,7 +41,7 @@ int LoadInterface_charP_cHogListR(char *arg0, int arg1) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    var_s0 = cMemMan_Allocate(0, 8, &D_004A7210, REGION_SEL(0x6F1, 0x6f4));
+    var_s0 = cMemMan_Allocate(0, 8, &D_004A7210, REGION_KSEL(REGION_SEL(0x6F1, 0x6f4), 0x6f8));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }
@@ -527,7 +527,7 @@ void cHud_DeactivateMap(struct Obj2426_002427F0* s); /* merge_units */
 
 extern void cHud_ActivateMap(Obj2426* s);
 void cHud_ToggleMap(Obj2426* s) {
-    D_0055A6C0 = -0x41;
+    D_0055A6C0 = REGION_KSEL(-0x41, -0x21);
     if (s->b6A9) cHud_DeactivateMap(s);
     else cHud_ActivateMap(s);
 }

@@ -10,7 +10,7 @@
 #include "types.h"
 
 typedef struct Cfg_1470 { char pad[5]; unsigned char v; } Cfg_1470;
-typedef struct S_1470 { char pad[REGION_SEL(0x67, 0x6b)]; unsigned char on; char pad68[0x1DC - 0x68 + REGION_SEL(0, 4)]; Cfg_1470* cfg; } S_1470;
+typedef struct S_1470 { char pad[REGION_KSEL(REGION_SEL(0x67, 0x6b), 0x6b)]; unsigned char on; char pad68[0x1DC - 0x68 + REGION_KSEL(REGION_SEL(0, 4), 4)]; Cfg_1470* cfg; } S_1470;
 typedef struct G_1470 { char pad[0xC]; unsigned char flag; } G_1470;
 extern unsigned char g_IsMultiplayer;
 extern G_1470* g_Fader;
@@ -43,11 +43,11 @@ int cGameSystem_GetAgentData(int a0, int a1) {
     v0 = 0 + -1;
     cond = a1 != v0;
     if (cond) goto L00131500;
-    a1 = *(int*)((char*)a0 + REGION_SEL(472, 0x1e0));
+    a1 = *(int*)((char*)a0 + REGION_KSEL(REGION_SEL(472, 0x1e0), 0x1e0));
 L00131500:;
     v0 = a1 << 2;
     v0 = v0 + a0;
-    v0 = *(int*)((char*)v0 + REGION_SEL(456, 0x1d0));
+    v0 = *(int*)((char*)v0 + REGION_KSEL(REGION_SEL(456, 0x1d0), 0x1d0));
     goto ret;
 ret:
     return v0;
@@ -60,7 +60,7 @@ static inline void merge_flush_func_001314F0(void) {}
 /* merge_units: begin func_00131510 */
 #pragma push /* merge_units */
 typedef struct Pending {
-    char pad[REGION_SEL(0xD4, 0xdc)];
+    char pad[REGION_KSEL(REGION_SEL(0xD4, 0xdc), 0xdc)];
     int arg;
     unsigned char pending;
 } Pending;
@@ -137,7 +137,7 @@ struct H {
 };
 struct XNode { VPAD1(a) virtual void SetMatrix(M* m); };
 struct Cam { char pad0[0x50]; XNode* node; };
-struct G { char pad[REGION_SEL(0xD4, 0xdc)]; Cam* weaponCam; unsigned char pushed; };
+struct G { char pad[REGION_KSEL(REGION_SEL(0xD4, 0xdc), 0xdc)]; Cam* weaponCam; unsigned char pushed; };
 
 extern "C" {
 extern signed char g_HeadNodeCode;

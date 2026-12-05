@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00459BA0 */
 #pragma push /* merge_units */
 /*
@@ -66,7 +67,7 @@ struct Msg {
     int g;
     Msg() {}
 };
-struct Obj { char pad[0x59D]; unsigned char ready; };
+struct Obj { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char ready; };
 struct Net { Obj* obj; unsigned char busy; };
 extern "C" {
 extern Net g_MemCard;

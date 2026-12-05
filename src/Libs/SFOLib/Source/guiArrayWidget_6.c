@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00423670 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -141,7 +142,7 @@ static inline void notify_change(GuiGridWidget* self, unsigned int column, unsig
 extern "C" int GuiArrayWidget_onInput(GuiGridWidget* self, const GuiGridInput* input)
 {
     if (is_button_event(input)) {
-        if (pressed(input, 0x40)) {
+        if (pressed(input, REGION_KSEL(0x40, 0x20))) {
             GuiWidget_SendParentsMessage(self, 16, 1, 0);
             GuiWidget_SendParentsMessage(self, 19, self->selectedColumn, self->selectedRow);
             return 1;

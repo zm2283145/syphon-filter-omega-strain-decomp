@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002A89B0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -12,7 +13,7 @@
 
 /* Factory: allocate and construct. */
 extern "C" { char D_004AB5C8[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiMessageBox_Create, 0x94, D_004AB5C8, GuiMessageBox_ctor)
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiMessageBox_Create, REGION_KSEL(0x94, 0x98), D_004AB5C8, GuiMessageBox_ctor)
 static inline void merge_flush_func_002A89B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A89B0 */

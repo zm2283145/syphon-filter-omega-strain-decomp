@@ -508,7 +508,7 @@ int GuiGameScreen_onInput(O_45D420* o, Ev_45D420* ev)
         return 1;
     }
     if (o->fD4 == 1) {
-    if (Shift_45D420(ev, REGION_SEL(0x100, 0x8000))) {
+    if (Shift_45D420(ev, REGION_KSEL(REGION_SEL(0x100, 0x8000), 0x8000))) {
         if (!o->b9C && o->f94 == o->f90 && cTimer_GetMillisecondTime() - o->f98 < 100) GuiGameScreen_CycleWeaponSelect(o, 1);
         GuiGameScreen_SelectCurrentWeapon(o);
         GuiGameScreen_ActivateWeaponSelect(o, 0);

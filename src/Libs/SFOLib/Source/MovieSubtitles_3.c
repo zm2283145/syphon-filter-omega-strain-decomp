@@ -412,7 +412,7 @@ static inline void merge_flush_func_004120C0(void) {} /* merge_units */
 
 /* merge_units: begin func_004120F0 */
 #pragma push /* merge_units */
-typedef struct Entry140 { char pad[0x13C + REGION_SEL(0, 0x64)]; int value; } Entry140; /* size 0x140 */
+typedef struct Entry140 { char pad[0x13C + REGION_KSEL(REGION_SEL(0, 0x64), 0x64)]; int value; } Entry140; /* size 0x140 */
 typedef struct Table { char pad[0x60]; Entry140* entries; char pad64[4]; int current; } Table;
 
 /* Returns the value of the current 0x140-byte entry. */
@@ -440,7 +440,7 @@ static inline void merge_flush_func_00412110(void) {} /* merge_units */
 /* merge_units: begin func_00412130 */
 #pragma push /* merge_units */
 typedef struct Entry140_00412130 {
-    char pad[0x130 + REGION_SEL(0, 0x64)];
+    char pad[0x130 + REGION_KSEL(REGION_SEL(0, 0x64), 0x64)];
     float value;
     char pad2[0xC];
 } Entry140_00412130;
@@ -480,7 +480,7 @@ char* cSubtitleFeed_GetColor(SubtitleBlock* b) {
 int cSubtitleFeed_GetText(SubtitleBlock* b, int col) {
     int row = b->unk68;
     int base = b->base;
-    return (base + (row * REGION_SEL(320, 420))) + (col * 100);
+    return (base + (row * REGION_KSEL(REGION_SEL(320, 420), 420))) + (col * 100);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00412150(void) {} /* merge_units */
@@ -489,7 +489,7 @@ static inline void merge_flush_func_00412150(void) {} /* merge_units */
 
 /* merge_units: begin func_004121D0 */
 #pragma push /* merge_units */
-typedef struct Entry004121D0 { char pad[0x12C + REGION_SEL(0, 0x64)]; int unk12C; char pad130[0x10]; } Entry004121D0; /* 0x140 */
+typedef struct Entry004121D0 { char pad[0x12C + REGION_KSEL(REGION_SEL(0, 0x64), 0x64)]; int unk12C; char pad130[0x10]; } Entry004121D0; /* 0x140 */
 typedef struct Obj004121D0 { char pad[0x60]; Entry004121D0* entries; int unk64; int current; } Obj004121D0;
 /* Return field 0x12C of the current entry. */
 int cSubtitleFeed_GetNumLines(Obj004121D0* obj)
@@ -676,7 +676,7 @@ static inline void merge_flush_func_00412220(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(10)
 
-struct VBig_412320 { char pad[REGION_SEL(0x8A74, 0xa2f4)]; virtual void dtor(int f); };
+struct VBig_412320 { char pad[REGION_KSEL(REGION_SEL(0x8A74, 0xa2f4), 0xa2f4)]; virtual void dtor(int f); };
 typedef struct Buf_412320 { void* buf; int n; int cap; } Buf_412320;
 typedef struct Sub_412320 { char pad[0x60]; void* p60; } Sub_412320;
 typedef struct Slot_412320 { char pad[0x110]; } Slot_412320;
@@ -1014,7 +1014,7 @@ loop_1:
     } else {
         var_s3 += 1;
         var_s1 += 8;
-        if (var_s3 < 8) {
+        if (var_s3 < REGION_KSEL(8, 9)) {
             goto loop_1;
         }
     }

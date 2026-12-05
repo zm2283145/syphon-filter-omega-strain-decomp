@@ -160,7 +160,7 @@ typedef struct GuiOnlineConnect {
     int unk8C;                      /* 0x8C */
     int unk90;                      /* 0x90 */
     unsigned char unk94;            /* 0x94 */
-    char pad95[3 + REGION_SEL(0, 0x10)]; /* PAL: 0x10 more bytes, later fields +0x10 */
+    char pad95[3 + REGION_KSEL(REGION_SEL(0, 0x10), 0x10)]; /* PAL: 0x10 more bytes, later fields +0x10 */
     GuiSlot slots[3];               /* 0x98 */
     int unkEC;                      /* 0xEC */
     char padF0[4];
@@ -245,6 +245,9 @@ typedef struct GuiMessageBox {
     int unk48;                      /* 0x48 */
     int unk4C;                      /* 0x4C */
     int unk50;                      /* 0x50 */
+#if REGION_KOR
+    int kor54;                      /* Korean only */
+#endif
     int unk54;                      /* 0x54 */
     int unk58;                      /* 0x58 */
     int unk5C;                      /* 0x5C */
@@ -474,7 +477,7 @@ typedef struct ParamOwner {
 
 /* Object holding a screen pointer at +0x88 (GuiMessageBox_SetEditBufferSize). */
 typedef struct ScreenRefHolder {
-    char pad00[0x88];
+    char pad00[REGION_KSEL(0x88, 0x8C)];
     GuiScreen* screen;              /* 0x88 */
 } ScreenRefHolder;
 

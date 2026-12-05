@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003F6FA0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -598,7 +599,7 @@ extern int D_0055C750;
 /* Set a global setting if it is in range 1..6. */
 void Subtitles_SelectTrack(int value)
 {
-    if (value > 0 && value < 7) {
+    if (value > 0 && value < REGION_KSEL(7, 0x8)) {
         D_0055C750 = value;
     }
 }
@@ -633,7 +634,7 @@ typedef struct Ply3F8000 {
     char pad[0x188];
     int f188;
     int f18C;
-    char p190[0xA0];
+    char p190[REGION_KSEL(0xA0, 0x13C)];
     unsigned char f230;
     unsigned char f231;
     unsigned char f232;
@@ -759,7 +760,7 @@ typedef struct Sys3F82 {
     char pad00[0x30];
     int f30;
     char pad34[0x24];
-    char part58[0x1D9];
+    char part58[REGION_KSEL(0x1D9, 0x275)];
     bool f231;
     char pad232[2];
     bool f234;

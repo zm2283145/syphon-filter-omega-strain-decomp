@@ -899,21 +899,21 @@ extern "C" void Renderer_Teardown(S_0037E320* self)
     }
     { int j; for (j = 0; j < 2; j++) {
         E2_0037E320* e = &self->e2[j];
-        Free_0037E320(e->a, REGION_SEL(0x23E, 0x247));
-        Free_0037E320(e->c, REGION_SEL(0x242, 0x24b));
-        Free_0037E320(e->d, REGION_SEL(0x243, 0x24c));
-        Free_0037E320(e->e, REGION_SEL(0x244, 0x24d));
+        Free_0037E320(e->a, REGION_KSEL(REGION_SEL(0x23E, 0x247), 0x24b));
+        Free_0037E320(e->c, REGION_KSEL(REGION_SEL(0x242, 0x24b), 0x24f));
+        Free_0037E320(e->d, REGION_KSEL(REGION_SEL(0x243, 0x24c), 0x250));
+        Free_0037E320(e->e, REGION_KSEL(REGION_SEL(0x244, 0x24d), 0x251));
         e->a = 0;
         e->b = 0;
         e->c = 0;
         e->d = 0;
         e->e = 0;
     }}
-    Free_0037E320(self->p103C, REGION_SEL(0x24C, 0x255));
+    Free_0037E320(self->p103C, REGION_KSEL(REGION_SEL(0x24C, 0x255), 0x259));
     self->p103C = 0;
-    DelA_0037E320(self->p1058, REGION_SEL(0x24F, 0x258));
+    DelA_0037E320(self->p1058, REGION_KSEL(REGION_SEL(0x24F, 0x258), 0x25c));
     self->p1058 = 0;
-    DelV_0037E320(self->p105C, REGION_SEL(0x251, 0x25a));
+    DelV_0037E320(self->p105C, REGION_KSEL(REGION_SEL(0x251, 0x25a), 0x25e));
     self->p105C = 0;
     XLib_DeferDeleteDmaData(self, 1);
     self->flags = -1;

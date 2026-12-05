@@ -55,7 +55,7 @@ static inline void ReleaseD0_00211980(Self_00211980* self)
             NetFreeObject(func_00211DA0());
         } else {
             AllocGuard g;
-            cMemMan_Deallocate(0, p, "GameGOBJ.cc", REGION_SEL(0xB83, 0xB87));
+            cMemMan_Deallocate(0, p, "GameGOBJ.cc", REGION_KSEL(REGION_SEL(0xB83, 0xB87), 0xB87));
         }
         self->pD0 = 0;
     }
@@ -67,7 +67,7 @@ extern "C" void cElevatorGOBJ_CreateElevatorInfo(Self_00211980* self)
     if (!IsHost_00211980() && self->p128)
         return;
     if (!self->p128 && (!IsHost_00211980() || !D_005721D0)) {
-        Shm_00211980* p = (Shm_00211980*)New_00211980(0x30, REGION_SEL(0xC64, 0xc68));
+        Shm_00211980* p = (Shm_00211980*)New_00211980(0x30, REGION_KSEL(REGION_SEL(0xC64, 0xc68), 0xc68));
         if (p) {
             p->f0 = 0;
             p->f4 = 0;
@@ -89,7 +89,7 @@ extern "C" void cElevatorGOBJ_CreateElevatorInfo(Self_00211980* self)
                 NetFreeObject(p->f1C);
             } else {
                 AllocGuard g;
-                cMemMan_Deallocate(0, p, "GameGOBJ.cc", REGION_SEL(0xCAD, 0xcb1));
+                cMemMan_Deallocate(0, p, "GameGOBJ.cc", REGION_KSEL(REGION_SEL(0xCAD, 0xcb1), 0xcb1));
             }
             self->p128 = 0;
         }
@@ -216,7 +216,7 @@ static inline void ReleaseD0_00211DE0(Self_00211DE0* self)
             NetFreeObject(func_00211DA0());
         } else {
             AllocGuard g;
-            cMemMan_Deallocate(0, p, D_004A4550, REGION_SEL(0xB83, 0xB87));
+            cMemMan_Deallocate(0, p, D_004A4550, REGION_KSEL(REGION_SEL(0xB83, 0xB87), 0xB87));
         }
         self->pD0 = 0;
     }

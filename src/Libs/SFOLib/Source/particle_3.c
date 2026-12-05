@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00397A80 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -213,7 +214,7 @@ extern "C" void* cEffectRequest_dtor(void* self, short flag)
         void* b = *(void**)self;
         {
             AllocGuard g;
-            cMemMan_Deallocate(0, b, "particle.cc", 0x11A0);
+            cMemMan_Deallocate(0, b, "particle.cc", REGION_KSEL(0x11A0, 0x11a8));
         }
         {
             void* m = (char*)self + 4;
@@ -296,7 +297,7 @@ static inline void* New398(int size, int line)
 static inline void EntInit(Ent* e, char* name, int value)
 {
     cArray_intPtr_ctor(&e->v);
-    e->name = (char*)opNewArray(strlen(name) + 1, 0, D_004BC650, 0x119C);
+    e->name = (char*)opNewArray(strlen(name) + 1, 0, D_004BC650, REGION_KSEL(0x119C, 0x11A4));
     Libc_Strcpy(e->name, name);
     cArray_intPtr_PushBackActual(&e->v, &value);
 }
@@ -311,7 +312,7 @@ extern "C" void cParticleSystem_RequestEffectLoad(void* self, const char* name, 
     if (!strstr(buf, D_004BC640))
         Libc_Strcat(buf, D_004BC640);
     if (!D_0053BB58) {
-        Tbl* t = (Tbl*)New398(0x10, 0x11AE);
+        Tbl* t = (Tbl*)New398(0x10, REGION_KSEL(0x11AE, 0x11B6));
         if (t) {
             std_vector_cEffectRequestPtr_ctor((Rel*)&t->v);
             t->flag = 1;
@@ -324,7 +325,7 @@ extern "C" void cParticleSystem_RequestEffectLoad(void* self, const char* name, 
             return;
         }
     }
-    e = (Ent*)New398(0x14, 0x11B7);
+    e = (Ent*)New398(0x14, REGION_KSEL(0x11B7, 0x11BF));
     if (e)
         EntInit(e, buf, value);
     t = e; std_vector_cEffectRequestPtr_push_back(D_0053BB58, t);

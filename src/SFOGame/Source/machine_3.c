@@ -71,7 +71,7 @@ void cMachine_UnloadLoadingScreen(PS0_00166190 *arg0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
-        cMemMan_Deallocate(0, h, &D_0049C390, REGION_SEL(0x7F3, 0x82d));
+        cMemMan_Deallocate(0, h, &D_0049C390, REGION_KSEL(REGION_SEL(0x7F3, 0x82d), 0x848));
         if (g_ProfileLockEnabled != 0) {
             EnableIntc(9);
         }
@@ -86,7 +86,7 @@ void cMachine_UnloadLoadingScreen(PS0_00166190 *arg0) {
             }
             g_ProfileLockDepth += 1;
             cHudLoading_dtor(h, -1);
-            cMemMan_Deallocate(0, h, &D_0049C390, REGION_SEL(0x7FD, 0x837));
+            cMemMan_Deallocate(0, h, &D_0049C390, REGION_KSEL(REGION_SEL(0x7FD, 0x837), 0x852));
             if (g_ProfileLockEnabled != 0) {
                 EnableIntc(9);
             }
@@ -157,7 +157,7 @@ void cMachine_SetLoadingScreen(PS0_00166430 *arg0, int d1, int arg2) {
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
-            var_s2 = cMemMan_Allocate(0, 0x3C, &D_0049C390, REGION_SEL(0x7A9, 0x7e3));
+            var_s2 = cMemMan_Allocate(0, 0x3C, &D_0049C390, REGION_KSEL(REGION_SEL(0x7A9, 0x7e3), 0x7FE));
             if (g_ProfileLockEnabled != 0) {
                 EnableIntc(9);
             }
@@ -256,7 +256,7 @@ void RegisterVBLANKThread(void *fn) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    mem = cMemMan_Allocate(0, size, &D_0049C390, REGION_SEL(0x770, 0x7aa));
+    mem = cMemMan_Allocate(0, size, &D_0049C390, REGION_KSEL(REGION_SEL(0x770, 0x7aa), 0x7c5));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }

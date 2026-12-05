@@ -27,4 +27,25 @@
 #define REGION_SEL(us, pal) (us)
 #endif
 
+/*
+ * Korean/Asian release (SCKA_200.32, docs/region_kor_matching.md): -DSFO_KOR.
+ * SFO_PAL is not defined then, so REGION_SEL gives the US value; a Korean value
+ * wraps the expression it replaces, also where PAL differs:
+ *
+ *   REGION_KSEL(other, kor)  `kor` in the Korean build, `other` otherwise,
+ *                            e.g. REGION_KSEL(REGION_SEL(us, pal), kor)
+ *   REGION_KOR               1 in the Korean build, 0 otherwise (for #if blocks)
+ */
+#define REGION_KOR_ID 2
+
+#ifdef SFO_KOR
+#undef REGION
+#define REGION REGION_KOR_ID
+#define REGION_KOR 1
+#define REGION_KSEL(other, kor) (kor)
+#else
+#define REGION_KOR 0
+#define REGION_KSEL(other, kor) (other)
+#endif
+
 #endif /* REGION_H */

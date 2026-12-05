@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0038A620 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -1146,7 +1147,7 @@ extern "C" unsigned int cMan_BloodHit(cMan_0038C050* self, bloodHitInfo* hitInfo
                             void* p;
                             {
                                 AllocGuard guard;
-                                p = cMemMan_Allocate(0, bloodQWC * 16, D_004BC310, 0xB24);
+                                p = cMemMan_Allocate(0, bloodQWC * 16, D_004BC310, REGION_KSEL(0xB24, 0xb2b));
                             }
                             self->parts.bloodData[j] = (u_long128*)p;
                         }

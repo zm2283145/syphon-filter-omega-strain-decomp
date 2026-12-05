@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin message_454A80 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -96,7 +97,7 @@ int GuiEquipmentPane_onInput(O_454B10* o, Ev_454B10* ev)
         GuiMLTextWidget_ScrollDown(o->f4C, 0);
         return 1;
     }
-    if (Plain2_454B10(ev, 0x40)) {
+    if (Plain2_454B10(ev, REGION_KSEL(0x40, 0x20))) {
         int wid = o->f48 ? o->f48->f48 : -1;
         if (wid != -1) {
             unsigned char sent;

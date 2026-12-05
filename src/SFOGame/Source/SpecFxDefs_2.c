@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00235A00 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -170,7 +171,7 @@ extern "C" S_35AE0* cCameraAtmosphericEffect_dtor(S_35AE0* self, short flag)
                 if (e) {
                     Kill2(e);
                 }
-                cMemMan_Deallocate(0, e, D_004A6E38, 702);
+                cMemMan_Deallocate(0, e, D_004A6E38, REGION_KSEL(702, 0x2c1));
             }
         }
         {
@@ -362,7 +363,7 @@ extern "C" void cHumanParticleGroup_NextFrame(Self5F60* self, float dt)
             Obj5F60* p;
             {
                 AllocGuard g;
-                p = (Obj5F60*)cMemMan_Allocate(0, 0x70, D_004A6E38, 0x1E6);
+                p = (Obj5F60*)cMemMan_Allocate(0, 0x70, D_004A6E38, REGION_KSEL(0x1E6, 0x1e9));
             }
             if (p) p = cParticle_ctor(p, cParticleSystem_GetEffectID(D_0053B540, def->id), &m, def->rate);
             e->obj = p;
@@ -380,7 +381,7 @@ extern "C" void cHumanParticleGroup_NextFrame(Self5F60* self, float dt)
                 {
                     AllocGuard g;
                     cParticle_dtor(o, -1);
-                    cMemMan_Deallocate(0, o, D_004A6E38, 0x1F9);
+                    cMemMan_Deallocate(0, o, D_004A6E38, REGION_KSEL(0x1F9, 0x1fc));
                 }
                 e->obj = 0;
             } else if (e->life < 0.2f) {
@@ -555,9 +556,9 @@ extern "C" S_00236580* cHumanParticleGroup_dtor(S_00236580* self, short flag)
             if (e) {
                 if (e->a) { void* q = e->a; AllocGuard g2; cParticle_dtor(q, -1); cMemMan_Deallocate(0, q, "specFxDefs.hh", 0x10A); }
             }
-            cMemMan_Deallocate(0, e, D_004A6E38, 0x1A8);
+            cMemMan_Deallocate(0, e, D_004A6E38, REGION_KSEL(0x1A8, 0x1ab));
         }
-        Free_00236580(self->arr, 0x1AA);
+        Free_00236580(self->arr, REGION_KSEL(0x1AA, 0x1ad));
         if (self) {
             bool ok;
             *(char**)self = D_004DF860;
@@ -656,7 +657,7 @@ char * cHumanParticleGroup_ctor(PS0_00236810 *arg0, int arg1, int arg2, int arg3
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    temp_s5 = cMemMan_Allocate(0, arg3 * 4, &D_004A6E38, 0x194);
+    temp_s5 = cMemMan_Allocate(0, arg3 * 4, &D_004A6E38, REGION_KSEL(0x194, 0x197));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }
@@ -668,7 +669,7 @@ char * cHumanParticleGroup_ctor(PS0_00236810 *arg0, int arg1, int arg2, int arg3
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
-            temp_s6 = cMemMan_Allocate(0, 0x20, &D_004A6E38, 0x197);
+            temp_s6 = cMemMan_Allocate(0, 0x20, &D_004A6E38, REGION_KSEL(0x197, 0x19a));
             if (g_ProfileLockEnabled != 0) {
                 EnableIntc(9);
             }

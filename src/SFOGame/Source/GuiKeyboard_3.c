@@ -9,7 +9,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 #pragma opt_strength_reduction off
-typedef struct T32B260 { char p0[REGION_SEL(0x68, 0x70)]; int* vals; char p6C[0x74 - 0x6C]; int count; int* keys; } T32B260;
+typedef struct T32B260 { char p0[REGION_KSEL(REGION_SEL(0x68, 0x70), 0x70)]; int* vals; char p6C[0x74 - 0x6C]; int count; int* keys; } T32B260;
 int GuiKeyboard_FindKey(T32B260* t, int key)
 {
     int i; int* keys;
@@ -32,7 +32,7 @@ static inline void merge_flush_GuiKeyboard_32B260(void) {} /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
 extern "C" {
-typedef struct KB_2B2D0 { char pad[0x4C]; char* x4C; char pad50[4 + REGION_SEL(0, 4)]; void* x54; int x58; } KB_2B2D0;
+typedef struct KB_2B2D0 { char pad[0x4C]; char* x4C; char pad50[4 + REGION_KSEL(REGION_SEL(0, 4), 4)]; void* x54; int x58; } KB_2B2D0;
 extern char D_004B8CF0[];
 extern char D_004B8CF8[];
 extern void* ValidateWidget_GuiWidgetP_2(void*);
@@ -64,7 +64,7 @@ void GuiKeyboard_Close(KB_2B2D0* k, int accept)
         if (k->x4C) { char* t = std_basic_string_char_char_traits_char_c_str(k->x4C + 0x48); src = t; }
         else src = D_004B8CF0;
         n = strlen(src) + 1;
-        { AllocGuard g; buf = cMemMan_Allocate(0, n, D_004B8CF8, REGION_SEL(0x453, 0x49b)); }
+        { AllocGuard g; buf = cMemMan_Allocate(0, n, D_004B8CF8, REGION_KSEL(REGION_SEL(0x453, 0x49b), 0x612)); }
         Libc_Strcpy(buf, src);
         p = buf;
         while (*p && (unsigned char)*p <= 0x20) p++;
@@ -74,7 +74,7 @@ void GuiKeyboard_Close(KB_2B2D0* k, int accept)
             i--;
         }
         GuiWidget_SendMessage(k, k->x54, 0x1A, k->x58, p);
-        { AllocGuard g; cMemMan_Deallocate(0, buf, D_004B8CF8, REGION_SEL(0x45A, 0x4a2)); }
+        { AllocGuard g; cMemMan_Deallocate(0, buf, D_004B8CF8, REGION_KSEL(REGION_SEL(0x45A, 0x4a2), 0x619)); }
     } else {
         GuiWidget_SendMessage(k, k->x54, 0x1B, k->x58, 0);
     }
@@ -129,7 +129,7 @@ typedef struct Table { Item* items; } Table;
 typedef struct Wid Wid;
 struct Col { float r, g, b, a; Col(float a0, float a1, float a2, float a3) { r = a0; g = a1; b = a2; a = a3; } };
 typedef struct Self {
-    char p0[REGION_SEL(0x64, 0x6c)];
+    char p0[REGION_KSEL(REGION_SEL(0x64, 0x6c), 0x6c)];
     int nKeys;              /* +0x64 */
     Wid** keys;             /* +0x68 */
     char p6C[0x78 - 0x6C];

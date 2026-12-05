@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00456BF0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -12,7 +13,7 @@
 
 struct LNode { LNode* prev; LNode* next; int* obj; };
 struct O456 {
-    char pad[0x8C]; void* f8C; void* arr[7]; char* acc; int fB0;
+    char pad[0x8C]; void* f8C; void* arr[REGION_KSEL(7, 8)]; char* acc; int fB0;
 };
 
 extern "C" {
@@ -49,7 +50,7 @@ void GuiStartMenu_onAdd(O456* o)
         std_list_deleter_voidPtr_begin_void(&a, o->acc + 0x28);
         std_list_GuiWidgetPtr_generic_iterator_ctor(&it, &a);
         n = it;
-        while ((std_list_GuiWidgetPtr_end(&t, o->acc + 0x28), cLListIterator_GuiWidgetPtr_ctor_listR(&end, &t), n != end) && i < 7) {
+        while ((std_list_GuiWidgetPtr_end(&t, o->acc + 0x28), cLListIterator_GuiWidgetPtr_ctor_listR(&end, &t), n != end) && i < REGION_KSEL(7, 8)) {
             n->obj[4] = i;
             o->arr[i] = n->obj;
             i++;
@@ -120,6 +121,9 @@ GuiWidget456D90* GuiStartMenu_ctor(GuiWidget456D90* self) {
     self->unkA0 = 0;
     self->unkA4 = 0;
     self->unkA8 = 0;
+#if REGION_KOR
+    *(int*)((char*)self + 0xAC) = 0;
+#endif
     self->flags &= ~0x20;
     return self;
 }

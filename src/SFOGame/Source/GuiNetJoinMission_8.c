@@ -28,7 +28,7 @@ int GuiMissionLobbyScreen_onMessage(S_002A8D60* self, void* w, int msg, int sub,
 extern "C" int GuiNetJoinMission_onMessage(S_002A8D60* self, void* w, int msg, int sub, char* text)
 {
     unsigned short m = msg;
-    if (m == 0x1A && sub == REGION_SEL(0xB, 0xc)) {
+    if (m == 0x1A && sub == REGION_KSEL(REGION_SEL(0xB, 0xc), 0xc)) {
         GuiLobbyScreen_PushLobbyScreen(self, 1);
         return 1;
     }

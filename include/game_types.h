@@ -43,7 +43,7 @@ typedef struct GameTimerService {
 
 /* Record with four 16-byte name slots at +0xF0 (PAL +0xF8) and an int array at +0x130 (PAL +0x138). */
 typedef struct NameSlotTable {
-    char pad0[REGION_SEL(0xF0, 0xF8)];
+    char pad0[REGION_KSEL(REGION_SEL(0xF0, 0xF8), 0xF8)];
     char names[4][16];
     int values[1];   /* +0x130, length unknown */
 } NameSlotTable;

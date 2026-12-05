@@ -16,7 +16,7 @@
 #include "types.h"
 
 int cGameSystem_GetPlayer(char* self) {
-    return *(int*)(self + REGION_SEL(188, 0xc4));
+    return *(int*)(self + REGION_KSEL(REGION_SEL(188, 0xc4), 0xc4));
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_0029BDA0 */
@@ -105,7 +105,7 @@ static inline void merge_flush_func_0029BF70(void) {}
 
 /* Clone a network message. */
 extern "C" { char D_004AA980[] = "GuiGameOptions.cc"; }
-DEFINE_NET_MSG_CLONE(cNetKickMsg_Clone, 0x2C, D_004AA980, 0x8E, D_004DD5E0,
+DEFINE_NET_MSG_CLONE(cNetKickMsg_Clone, 0x2C, D_004AA980, REGION_KSEL(0x8E, 0x8f), D_004DD5E0,
                      NMC_W(0x24); NMC_W(0x28))
 #pragma pop /* merge_units */
 /* merge_units: end func_0029BF80 */

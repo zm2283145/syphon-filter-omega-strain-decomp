@@ -260,7 +260,7 @@ void GuiNetMessages_onWake(Screen* s)
     s->a->flags &= ~2;
     s->b->flags &= ~2;
     s->c->flags &= ~2;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     s->d->flags &= ~2;
 #else
     s->d->flags |= 2;

@@ -821,7 +821,7 @@ int GuiAgentModify_HandleEvent(O_340C80* o, Snd_340C80* snd, unsigned short msg,
         if (o->fF0 == 0 && o->fEC == 1) GuiAgentModify_SetBigPatch(o);
         GuiAgentModify_TattooPatchesLockout(o);
     }
-    if (msg == 0x1A && param == REGION_SEL(0xC, 0xd)) {
+    if (msg == 0x1A && param == REGION_KSEL(REGION_SEL(0xC, 0xd), 0xd)) {
         void* w;
         Monster_RestoreLockedPartsTex(g_AgentPartCache);
         cMotionManager_FlushUpdateList();

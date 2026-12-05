@@ -877,7 +877,7 @@ static inline void merge_flush_func_001CA340(void) {} /* merge_units */
 extern "C" {
 char D_0049F708[] = "gameSound.cc";
 }
-DEFINE_NET_MSG_CLONE_PV(cPlayQuipMsg_Clone, 0x24, D_0049F708, REGION_SEL(0x6D0, 0x6d6), D_004DAC50, (void)0)
+DEFINE_NET_MSG_CLONE_PV(cPlayQuipMsg_Clone, 0x24, D_0049F708, REGION_KSEL(REGION_SEL(0x6D0, 0x6d6), 0x6d6), D_004DAC50, (void)0)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001CA360(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -924,7 +924,7 @@ static inline void merge_flush_func_001CA5C0(void) {} /* merge_units */
 extern "C" {
 char D_0049F6F8[] = "gameSound.cc";
 }
-DEFINE_NET_MSG_CLONE(cStopAllQuipsMsg_Clone, 0x2C, D_0049F6F8, REGION_SEL(0x6F0, 0x6f6), D_004DAC70, NMC_W(0x24); NMC_W(0x28))
+DEFINE_NET_MSG_CLONE(cStopAllQuipsMsg_Clone, 0x2C, D_0049F6F8, REGION_KSEL(REGION_SEL(0x6F0, 0x6f6), 0x6f6), D_004DAC70, NMC_W(0x24); NMC_W(0x28))
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001CA5D0(void) {} /* merge_units */
 #pragma pop /* merge_units */

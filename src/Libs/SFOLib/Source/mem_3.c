@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0036B3B0 */
 #pragma push /* merge_units */
 /*
@@ -125,7 +126,7 @@ void cMemMan_Init_int_uint_uint(int binIndex, unsigned int heapSize, unsigned in
 {
     if (!D_00533C98) cMemMan_Init_void();
     int nHeapSize = heapSize == 0 ? 0xA00000 : heapSize;
-    D_00533CB0[binIndex].Init(binIndex, MemMan_LockedAllocate(nHeapSize, D_004BBE50, 0x598), heapSize, blockSize);
+    D_00533CB0[binIndex].Init(binIndex, MemMan_LockedAllocate(nHeapSize, D_004BBE50, REGION_KSEL(0x598, 0x5ad)), heapSize, blockSize);
 }
 #undef cMemBin_Allocate /* merge_units */
 static inline void merge_flush_func_0036B3B0(void) {} /* merge_units */
@@ -204,22 +205,22 @@ void cMemMan_Init_void(void)
         void* memFull;
         {
             AllocGuard g;
-            memFull = MemMan_Allocate(0, (unsigned long)D_01FF0000 - (unsigned long)D_0059C980, D_004BBE50, 0x579);
+            memFull = MemMan_Allocate(0, (unsigned long)D_01FF0000 - (unsigned long)D_0059C980, D_004BBE50, REGION_KSEL(0x579, 0x58E));
         }
         {
             AllocGuard g;
-            MemMan_Deallocate(0, memFull, D_004BBE50, 0x57A);
+            MemMan_Deallocate(0, memFull, D_004BBE50, REGION_KSEL(0x57A, 0x58F));
         }
     } else {
         D_00533CB0[0].Init(0, D_0059A980, (unsigned long)0x2000000 - (unsigned long)D_0059A980, 0);
         void* memFull;
         {
             AllocGuard g;
-            memFull = MemMan_Allocate(0, (unsigned long)0x2000000 - (unsigned long)D_0059C980, D_004BBE50, 0x57F);
+            memFull = MemMan_Allocate(0, (unsigned long)0x2000000 - (unsigned long)D_0059C980, D_004BBE50, REGION_KSEL(0x57F, 0x594));
         }
         {
             AllocGuard g;
-            MemMan_Deallocate(0, memFull, D_004BBE50, 0x580);
+            MemMan_Deallocate(0, memFull, D_004BBE50, REGION_KSEL(0x580, 0x595));
         }
     }
 }

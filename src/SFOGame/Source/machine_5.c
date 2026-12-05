@@ -19,7 +19,7 @@ extern "C" void cMachine_DestroyNetworkLobbyScreen(O_166F20* self)
         {
             AllocGuard g;
             cHudNetLobby_dtor(m, -1);
-            cMemMan_Deallocate(0, m, D_0049C390, REGION_SEL(0x607, 0x641));
+            cMemMan_Deallocate(0, m, D_0049C390, REGION_KSEL(REGION_SEL(0x607, 0x641), 0x65c));
         }
         self->m = 0;
     }
@@ -231,7 +231,7 @@ void cMachine_CreateNetworkLobbyScreen(char * arg0) {
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
-            var_s2 = (char *)(cMemMan_Allocate(0, 0x58, &D_0049C390, REGION_SEL(0x5B7, 0x5f1)));
+            var_s2 = (char *)(cMemMan_Allocate(0, 0x58, &D_0049C390, REGION_KSEL(REGION_SEL(0x5B7, 0x5f1), 0x60C)));
             if (g_ProfileLockEnabled != 0) {
                 EnableIntc(9);
             }
@@ -407,7 +407,7 @@ extern "C" void cMachine_ChooseNetworkServer(void* arg)
             void* p;
             if (g_ProfileLockEnabled) Alloc_Lock(9);
             g_ProfileLockDepth++;
-            p = cMemMan_Allocate(0, 0x58, D_0049C390, REGION_SEL(0x567, 0x5a1));
+            p = cMemMan_Allocate(0, 0x58, D_0049C390, REGION_KSEL(REGION_SEL(0x567, 0x5a1), 0x5bc));
             if (g_ProfileLockEnabled) EnableIntc(9);
             g_ProfileLockDepth--;
             if (p) p = cHudNetLobby_ctor(p, h, D_0049C448);
@@ -481,7 +481,7 @@ extern "C" void cMachine_ChooseNetworkServer(void* arg)
             if (g_ProfileLockEnabled) Alloc_Lock(9);
             g_ProfileLockDepth++;
             cHudNetLobby_dtor(o, -1);
-            cMemMan_Deallocate(0, o, D_0049C390, REGION_SEL(0x5A2, 0x5dc));
+            cMemMan_Deallocate(0, o, D_0049C390, REGION_KSEL(REGION_SEL(0x5A2, 0x5dc), 0x5f7));
             if (g_ProfileLockEnabled) EnableIntc(9);
             D_004EE498 = 0;
             g_ProfileLockDepth--;

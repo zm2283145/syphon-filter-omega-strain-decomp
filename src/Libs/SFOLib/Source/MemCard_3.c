@@ -9,7 +9,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct ED600 { char pad[0x1C]; char item[0x1C]; } ED600;
-typedef struct PD600 { ED600 e[(0x560) / 0x38]; char pad[0x560 - (0x560 / 0x38) * 0x38]; int count; } PD600;
+typedef struct PD600 { ED600 e[(0x560) / 0x38]; char pad[REGION_KSEL(0x560, 0x564) - (0x560 / 0x38) * 0x38]; int count; } PD600;
 typedef struct OD600 { PD600* p; } OD600;
 typedef struct VD600 { int m0; int size; } VD600;
 extern void std_vector_charPtr_push_back_charPR_2(VD600* v, void** item);
@@ -29,7 +29,7 @@ static inline void merge_flush_func_0040D600(void) {} /* merge_units */
 /* merge_units: begin func_0040D690 */
 #pragma push /* merge_units */
 typedef struct ED690 { char pad[0x1C]; char item[0x1C]; } ED690;
-typedef struct PD690 { ED690 e[(0x560) / 0x38]; char pad[0x560 - (0x560 / 0x38) * 0x38]; int count; } PD690;
+typedef struct PD690 { ED690 e[(0x560) / 0x38]; char pad[REGION_KSEL(0x560, 0x564) - (0x560 / 0x38) * 0x38]; int count; } PD690;
 typedef struct OD690 { PD690* p; } OD690;
 #if 0 /* merge_units */
 extern int WildcardCompare(void* key, void* item);
@@ -59,7 +59,7 @@ static inline void merge_flush_func_0040D690(void) {} /* merge_units */
 typedef struct MCP {
     char pad0[0x540];
     int mode;               /* 0x540 */
-    char pad544[0x59C - 0x544];
+    char pad544[REGION_KSEL(0x59C, 0x5A0) - 0x544];
     unsigned char failed;   /* 0x59C */
     unsigned char pad59D[3];
     unsigned char done;     /* 0x5A0 */
@@ -227,7 +227,7 @@ static inline void merge_flush_func_0040D740(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 #include "SFOLobby_helpers.h"
 
-typedef struct PDB10 { char pad0[0x540]; int mode; char pad1[0x59E - 0x544]; unsigned char ok; unsigned char pad2; unsigned char done; } PDB10;
+typedef struct PDB10 { char pad0[0x540]; int mode; char pad1[REGION_KSEL(0x59E, 0x5A2) - 0x544]; unsigned char ok; unsigned char pad2; unsigned char done; } PDB10;
 typedef struct CDB10 { PDB10* p; unsigned char busy; char pad[3]; void (*cb)(void); unsigned char state; } CDB10;
 #if 0 /* merge_units */
 extern int MemCard_MemCardMain(PDB10* p);
@@ -259,7 +259,7 @@ static inline void merge_flush_func_0040DB10(void) {} /* merge_units */
 /* merge_units: begin func_0040DBB0 */
 #pragma push /* merge_units */
 typedef struct EDBB0 { char pad0[0x14]; int value; char pad1[0x4]; char item[0x1C]; } EDBB0;
-typedef struct PDBB0 { EDBB0 e[(0x560) / 0x38]; char pad[0x560 - (0x560 / 0x38) * 0x38]; int count; } PDBB0;
+typedef struct PDBB0 { EDBB0 e[(0x560) / 0x38]; char pad[REGION_KSEL(0x560, 0x564) - (0x560 / 0x38) * 0x38]; int count; } PDBB0;
 typedef struct ODBB0 { PDBB0* p; } ODBB0;
 #if 0 /* merge_units */
 extern int WildcardCompare(void* key, void* item);
@@ -292,7 +292,7 @@ static inline void merge_flush_func_0040DBB0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define WildcardCompare(a0, a1) (WildcardCompare((char *)(a0), (char *)(a1))) /* merge_units */
 typedef struct EDC80 { char pad0[0x1C]; char item[0x1C]; } EDC80;
-typedef struct PDC80 { EDC80 e[0x540 / 0x38]; int mode; char pad1[0x560 - 0x544]; int count; int sel; char pad2[0x59C - 0x568]; unsigned char failed; unsigned char pad3; unsigned char ok; unsigned char pad4; unsigned char done; } PDC80;
+typedef struct PDC80 { EDC80 e[0x540 / 0x38]; int mode; char pad1[REGION_KSEL(0x560, 0x564) - 0x544]; int count; int sel; char pad2[0x59C - 0x568]; unsigned char failed; unsigned char pad3; unsigned char ok; unsigned char pad4; unsigned char done; } PDC80;
 typedef struct CDC80 { PDC80* p; unsigned char busy; char pad[3]; void (*cb)(void); unsigned char state; } CDC80;
 #if 0 /* merge_units */
 extern int MemCard_MemCardMain(PDC80* p);
@@ -341,7 +341,7 @@ static inline void merge_flush_func_0040DC80(void) {} /* merge_units */
 #define WildcardCompare(a0, a1) (WildcardCompare((char *)(a0), (char *)(a1))) /* merge_units */
 #define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((void *)(a0), (const void *)(a1))) /* merge_units */
 typedef struct EDDC0 { char pad0[0x1C]; char item[0x1C]; } EDDC0;
-typedef struct PDDC0 { EDDC0 e[0x540 / 0x38]; int mode; char pad1[0x560 - 0x544]; int count; int sel; char pad2[0x57C - 0x568]; char name[0x59C - 0x57C]; unsigned char failed; unsigned char pad3; unsigned char ok; unsigned char pad4; unsigned char done; } PDDC0;
+typedef struct PDDC0 { EDDC0 e[0x540 / 0x38]; int mode; char pad1[REGION_KSEL(0x560, 0x564) - 0x544]; int count; int sel; char pad2[0x57C - 0x568]; char name[0x59C - 0x57C]; unsigned char failed; unsigned char pad3; unsigned char ok; unsigned char pad4; unsigned char done; } PDDC0;
 typedef struct CDDC0 { PDDC0* p; unsigned char busy; char pad[3]; void (*cb)(void); unsigned char state; } CDDC0;
 #if 0 /* merge_units */
 extern int MemCard_MemCardMain(PDDC0* p);
@@ -389,7 +389,7 @@ static inline void merge_flush_func_0040DDC0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define WildcardCompare(a0, a1) (WildcardCompare((char *)(a0), (char *)(a1))) /* merge_units */
 typedef struct EDF00 { char pad0[0x14]; int size; char pad18[4]; char item[0x1C]; } EDF00;
-typedef struct PDF00 { EDF00 e[0x540 / 0x38]; int mode; char pad1[0x558 - 0x544]; void* buf; char pad55C[4]; int count; int sel; char pad2[0x59C - 0x568]; unsigned char failed; unsigned char pad3; unsigned char ok; unsigned char pad4; unsigned char done; } PDF00;
+typedef struct PDF00 { EDF00 e[0x540 / 0x38]; int mode; char pad1[0x558 - 0x544]; void* buf; char pad55C[REGION_KSEL(4, 8)]; int count; int sel; char pad2[0x59C - 0x568]; unsigned char failed; unsigned char pad3; unsigned char ok; unsigned char pad4; unsigned char done; } PDF00;
 typedef struct CDF00 { PDF00* p; unsigned char busy; char pad[3]; void (*cb)(void); unsigned char state; } CDF00;
 #if 0 /* merge_units */
 extern int MemCard_MemCardMain(PDF00* p);
@@ -442,7 +442,7 @@ static inline void merge_flush_func_0040DF00(void) {} /* merge_units */
 #define WildcardCompare(a0, a1) (WildcardCompare((char *)(a0), (char *)(a1))) /* merge_units */
 #define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((void *)(a0), (const void *)(a1))) /* merge_units */
 typedef struct E090 { char pad0[0x14]; int size; short type; char pad1A[2]; char item[0x1C]; } E090;
-typedef struct P090 { E090 e[0x540 / 0x38]; int mode; char pad1[0x558 - 0x544]; void* buf; char pad55C[4]; int count; int sel; char pad2[0x59C - 0x568]; unsigned char failed; unsigned char pad3; unsigned char ready; unsigned char present; unsigned char done; } P090;
+typedef struct P090 { E090 e[0x540 / 0x38]; int mode; char pad1[0x558 - 0x544]; void* buf; char pad55C[REGION_KSEL(4, 8)]; int count; int sel; char pad2[0x59C - 0x568]; unsigned char failed; unsigned char pad3; unsigned char ready; unsigned char present; unsigned char done; } P090;
 typedef struct C090 { P090* p; unsigned char busy; char pad[3]; void (*cb)(void); unsigned char state; } C090;
 #if 0 /* merge_units */
 extern int MemCard_MemCardMain(P090* p);
@@ -585,7 +585,7 @@ static inline void merge_flush_func_0040E370(void) {} /* merge_units */
 /* merge_units: begin func_0040E4C0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-struct Card40E4C0 { char pad[0x5A0]; unsigned char done; };
+struct Card40E4C0 { char pad[REGION_KSEL(0x5A0, 0x5A4)]; unsigned char done; };
 struct Ctx40E4C0 { Card40E4C0* card; bool busy; char pad[3]; void (*cb)(void); unsigned char cancel; };
 extern "C" {
 extern char D_004BED38[];

@@ -189,7 +189,7 @@ static inline int FileHal_ReadInline(FileHalFile* o, void* dst, int size, int po
         {
             int n = o->bufSize;
             AllocGuard g;
-            p = cMemMan_Allocate(0, n, D_004BBDD0, REGION_SEL(0xAA, 0xAE));
+            p = cMemMan_Allocate(0, n, D_004BBDD0, REGION_KSEL(REGION_SEL(0xAA, 0xAE), 0xAE));
         }
         o->buf = p;
         ret = cFileIO_ReadFile(o, pos);
@@ -200,7 +200,7 @@ static inline int FileHal_ReadInline(FileHalFile* o, void* dst, int size, int po
         {
             void* q = o->buf;
             AllocGuard g;
-            cMemMan_Deallocate(0, q, D_004BBDD0, REGION_SEL(0xB3, 0xB7));
+            cMemMan_Deallocate(0, q, D_004BBDD0, REGION_KSEL(REGION_SEL(0xB3, 0xB7), 0xB7));
         }
         o->bufSize = 0;
     } else {
@@ -236,7 +236,7 @@ int cFileIO_Read_void(FileHalFile* o)
         cap = o->bufSize;
         {
             AllocGuard guard;
-            p = cMemMan_Allocate(0, cap, D_004BBDD0, REGION_SEL(0x87, 0x8b));
+            p = cMemMan_Allocate(0, cap, D_004BBDD0, REGION_KSEL(REGION_SEL(0x87, 0x8b), 0x8b));
         }
         o->buf = p;
         o->ownsBuf = 1;
@@ -265,7 +265,7 @@ static inline void FileHal_CloseInline(FileHalFile* s)
             if (p) {
                 {
                     AllocGuard g;
-                    cMemMan_Deallocate(0, p, D_004BBDD0, REGION_SEL(0x1DD, 0x1EE));
+                    cMemMan_Deallocate(0, p, D_004BBDD0, REGION_KSEL(REGION_SEL(0x1DD, 0x1EE), 0x1EE));
                 }
                 s->bufSize = 0;
             }

@@ -36,7 +36,7 @@ void StaticInit_playerControls(void)
     D_004F7DF8 = cScriptBase_registerGlobalVar(D_004A7890, (int)&D_0048AE70, D_00493890);
     D_004F7E00 = cScriptBase_registerGlobalVar(D_004A78B0, (int)&D_0048AE78, D_00493890);
     D_004F7E08 = cScriptBase_registerGlobalVar(D_004A78D0, (int)&D_0048AE80, D_00493890);
-    D_004A7560 = REGION_SEL(0x3F5F66F3, 0x3F567750);
+    D_004A7560 = REGION_KSEL(REGION_SEL(0x3F5F66F3, 0x3F567750), 0x3F567750);
     D_004A7568 = 0x401C61AA;
     D_004A7570 = 0xBD84410B;
     D_004A7578 = 0x3F9C61AA;

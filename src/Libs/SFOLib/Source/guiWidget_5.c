@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin guiWidget_41F210 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -133,14 +134,14 @@ extern "C" TraversalWidget* GuiWidget_dtor(TraversalWidget* self, short deleteFl
             child = (GuiOwnedObject*)node->widget;
             {
                 AllocGuard guard;
-                destroy_owned(child, 0x58);
+                destroy_owned(child, REGION_KSEL(0x58, 0x7D));
             }
             node = node->next;
         }
         GuiOwnedObject* handler = (GuiOwnedObject*)self->handler;
         if (handler != (GuiOwnedObject*)self) {
             AllocGuard guard;
-            destroy_owned(handler, 0x5C);
+            destroy_owned(handler, REGION_KSEL(0x5C, 0x81));
         }
         destroy_children(&self->children);
         destroy_name(self->name);

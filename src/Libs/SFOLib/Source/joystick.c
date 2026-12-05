@@ -10,7 +10,7 @@
 #include "types.h"
 
 typedef struct Vec2 { float x, y; } Vec2;
-typedef struct Pad { char pad[REGION_SEL(0x12C, 0x130)]; char left[8]; char right[8]; } Pad;
+typedef struct Pad { char pad[REGION_KSEL(REGION_SEL(0x12C, 0x130), 0x130)]; char left[8]; char right[8]; } Pad;
 extern void cJoyPad_ApplyDeadZone(Vec2* out, Pad* pad, void* stick, int deadzone);
 
 /* Reads both analog sticks of the pad into *left and *right. */

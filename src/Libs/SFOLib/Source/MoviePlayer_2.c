@@ -255,16 +255,16 @@ static inline void MovieFree(void* p, int line) { AllocGuard g; cMemMan_Dealloca
 /* Releases the ten work buffers allocated by MoviePlayer_AllocBuffers. */
 extern "C" void cMoviePlayer_PurgeBuffers(MovieBuffers* self)
 {
-    MovieFree(self->buf[0].raw, REGION_SEL(0x7E, 0x7f));
-    MovieFree(self->buf[1].raw, REGION_SEL(0x7F, 0x80));
-    MovieFree(self->buf[2].raw, REGION_SEL(0x80, 0x81));
-    MovieFree(self->buf[3].raw, REGION_SEL(0x82, 0x83));
-    MovieFree(self->buf[4].raw, REGION_SEL(0x83, 0x84));
-    MovieFree(self->buf[5].raw, REGION_SEL(0x85, 0x86));
-    MovieFree(self->buf[6].raw, REGION_SEL(0x86, 0x87));
-    MovieFree(self->buf[7].raw, REGION_SEL(0x87, 0x88));
-    MovieFree(self->buf[8].raw, REGION_SEL(0x88, 0x89));
-    MovieFree(self->buf[9].raw, REGION_SEL(0x89, 0x8a));
+    MovieFree(self->buf[0].raw, REGION_KSEL(REGION_SEL(0x7E, 0x7f), 0x81));
+    MovieFree(self->buf[1].raw, REGION_KSEL(REGION_SEL(0x7F, 0x80), 0x82));
+    MovieFree(self->buf[2].raw, REGION_KSEL(REGION_SEL(0x80, 0x81), 0x83));
+    MovieFree(self->buf[3].raw, REGION_KSEL(REGION_SEL(0x82, 0x83), 0x85));
+    MovieFree(self->buf[4].raw, REGION_KSEL(REGION_SEL(0x83, 0x84), 0x86));
+    MovieFree(self->buf[5].raw, REGION_KSEL(REGION_SEL(0x85, 0x86), 0x88));
+    MovieFree(self->buf[6].raw, REGION_KSEL(REGION_SEL(0x86, 0x87), 0x89));
+    MovieFree(self->buf[7].raw, REGION_KSEL(REGION_SEL(0x87, 0x88), 0x8a));
+    MovieFree(self->buf[8].raw, REGION_KSEL(REGION_SEL(0x88, 0x89), 0x8b));
+    MovieFree(self->buf[9].raw, REGION_KSEL(REGION_SEL(0x89, 0x8a), 0x8c));
 }
 static inline void merge_flush_func_003F8840(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -282,25 +282,25 @@ static inline char* MovieAlloc(int size, int line) { AllocGuard g; return (char*
 /* Allocates the ten work buffers (64-byte aligned except the last). */
 extern "C" void MoviePlayer_AllocBuffers(MovieBuffers* self)
 {
-    self->buf[0].raw = MovieAlloc(MOVIE_BUF_SIZE_0, REGION_SEL(0x51, 0x52));
+    self->buf[0].raw = MovieAlloc(MOVIE_BUF_SIZE_0, REGION_KSEL(REGION_SEL(0x51, 0x52), 0x54));
     self->buf[0].aligned = MOVIE_ALIGN64(self->buf[0].raw);
-    self->buf[1].raw = MovieAlloc(MOVIE_BUF_SIZE_1, REGION_SEL(0x55, 0x56));
+    self->buf[1].raw = MovieAlloc(MOVIE_BUF_SIZE_1, REGION_KSEL(REGION_SEL(0x55, 0x56), 0x58));
     self->buf[1].aligned = MOVIE_ALIGN64(self->buf[1].raw);
-    self->buf[2].raw = MovieAlloc(MOVIE_BUF_SIZE_2, REGION_SEL(0x59, 0x5a));
+    self->buf[2].raw = MovieAlloc(MOVIE_BUF_SIZE_2, REGION_KSEL(REGION_SEL(0x59, 0x5a), 0x5c));
     self->buf[2].aligned = MOVIE_ALIGN64(self->buf[2].raw);
-    self->buf[3].raw = MovieAlloc(MOVIE_BUF_SIZE_3, REGION_SEL(0x5E, 0x5f));
+    self->buf[3].raw = MovieAlloc(MOVIE_BUF_SIZE_3, REGION_KSEL(REGION_SEL(0x5E, 0x5f), 0x61));
     self->buf[3].aligned = MOVIE_ALIGN64(self->buf[3].raw);
-    self->buf[4].raw = MovieAlloc(MOVIE_BUF_SIZE_4, REGION_SEL(0x62, 0x63));
+    self->buf[4].raw = MovieAlloc(MOVIE_BUF_SIZE_4, REGION_KSEL(REGION_SEL(0x62, 0x63), 0x65));
     self->buf[4].aligned = MOVIE_ALIGN64(self->buf[4].raw);
-    self->buf[5].raw = MovieAlloc(MOVIE_BUF_SIZE_5, REGION_SEL(0x67, 0x68));
+    self->buf[5].raw = MovieAlloc(MOVIE_BUF_SIZE_5, REGION_KSEL(REGION_SEL(0x67, 0x68), 0x6a));
     self->buf[5].aligned = MOVIE_ALIGN64(self->buf[5].raw);
-    self->buf[6].raw = MovieAlloc(MOVIE_BUF_SIZE_6, REGION_SEL(0x6B, 0x6c));
+    self->buf[6].raw = MovieAlloc(MOVIE_BUF_SIZE_6, REGION_KSEL(REGION_SEL(0x6B, 0x6c), 0x6e));
     self->buf[6].aligned = MOVIE_ALIGN64(self->buf[6].raw);
-    self->buf[7].raw = MovieAlloc(MOVIE_BUF_SIZE_7, REGION_SEL(0x6F, 0x70));
+    self->buf[7].raw = MovieAlloc(MOVIE_BUF_SIZE_7, REGION_KSEL(REGION_SEL(0x6F, 0x70), 0x72));
     self->buf[7].aligned = MOVIE_ALIGN64(self->buf[7].raw);
-    self->buf[8].raw = MovieAlloc(MOVIE_BUF_SIZE_8, REGION_SEL(0x73, 0x74));
+    self->buf[8].raw = MovieAlloc(MOVIE_BUF_SIZE_8, REGION_KSEL(REGION_SEL(0x73, 0x74), 0x76));
     self->buf[8].aligned = MOVIE_ALIGN64(self->buf[8].raw);
-    self->buf[9].raw = MovieAlloc(MOVIE_BUF_SIZE_9, REGION_SEL(0x77, 0x78));
+    self->buf[9].raw = MovieAlloc(MOVIE_BUF_SIZE_9, REGION_KSEL(REGION_SEL(0x77, 0x78), 0x7a));
     self->buf[9].aligned = self->buf[9].raw;
 }
 static inline void merge_flush_func_003F8D20(void) {} /* merge_units */

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00456600 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -28,7 +29,7 @@ extern "C" void GuiStartMenu_SetCurrentOption(int arg0, int arg1) {
     int temp_v0;
     void **var_s0;
 
-    F_(arg0, 0xB0, int) = arg1;
+    F_(arg0, REGION_KSEL(0xB0, 0xB4), int) = arg1;
     var_s0 = GuiWidget_FindChild_charP(arg0, ((int*)"label_to_map"));
     var_s0 = ((var_s0 != NULL) && (((VC00456600 *)(var_s0))->v20(&D_004A7520) != 0)) ? var_s0 : NULL;
     if (var_s0 != NULL) {
@@ -50,7 +51,7 @@ extern "C" void GuiStartMenu_SetCurrentOption(int arg0, int arg1) {
 typedef struct Ev_4566D0 { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_4566D0;
 typedef struct Sel_4566D0 { char pad[0x1C]; void* f1C; } Sel_4566D0;
 typedef struct Mgr_4566D0 { char pad[0x20]; Sel_4566D0* sel; } Mgr_4566D0;
-typedef struct O_4566D0 { char pad[0xAC]; void* fAC; } O_4566D0;
+typedef struct O_4566D0 { char pad[REGION_KSEL(0xAC, 0xB0)]; void* fAC; } O_4566D0;
 extern "C" {
 extern void* g_Hud;
 extern unsigned char D_004FFBB7;

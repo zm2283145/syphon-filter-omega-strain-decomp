@@ -30,7 +30,7 @@ extern char g_TargetVisMgr[];
 }
 
 struct World132BC0 {
-    char pad[REGION_SEL(0xBC, 0xc4)];
+    char pad[REGION_KSEL(REGION_SEL(0xBC, 0xc4), 0xc4)];
     Obj132BC0* bc;
     void* c0;
     char padc4[0xC];
@@ -45,7 +45,7 @@ extern "C" void cGameSystem_CreatePlayerCameraAndScene(World132BC0* w)
     int k2;
     {
         AllocGuard g;
-        o = cMemMan_Allocate(0, 0xDE0, D_0049A890, REGION_SEL(0x53C, 0x546));
+        o = cMemMan_Allocate(0, 0xDE0, D_0049A890, REGION_KSEL(REGION_SEL(0x53C, 0x546), 0x55d));
     }
     if (o) {
         k1 = 0x620000;
@@ -57,7 +57,7 @@ extern "C" void cGameSystem_CreatePlayerCameraAndScene(World132BC0* w)
     cGameSystem_PushCamera(w, w->c0);
     {
         AllocGuard g;
-        o = cMemMan_Allocate(0, 0xCF0, D_0049A890, REGION_SEL(0x542, 0x54c));
+        o = cMemMan_Allocate(0, 0xCF0, D_0049A890, REGION_KSEL(REGION_SEL(0x542, 0x54c), 0x563));
     }
     if (o) {
         k2 = 0x620062;
@@ -69,7 +69,7 @@ extern "C" void cGameSystem_CreatePlayerCameraAndScene(World132BC0* w)
     w->bc->v58 = w->bc->v30;
     {
         AllocGuard g;
-        o = cMemMan_Allocate(0, 0xC, D_0049A890, REGION_SEL(0x549, 0x553));
+        o = cMemMan_Allocate(0, 0xC, D_0049A890, REGION_KSEL(REGION_SEL(0x549, 0x553), 0x56a));
     }
     if (o)
         o = cScene_ctor(o, w->bc->v30);

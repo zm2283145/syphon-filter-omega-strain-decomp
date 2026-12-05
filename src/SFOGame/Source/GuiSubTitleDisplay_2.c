@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00459320 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -75,7 +76,7 @@ void GuiSubTitleDisplay_DestroyTextLines(S_4593A0* s)
         int guard;
         cTimerDisable_ctor(&guard);
         cLList_TextAtom_dtor(e, -1);
-        cMemMan_Deallocate(0, e, D_004C1EB0, 0x48);
+        cMemMan_Deallocate(0, e, D_004C1EB0, REGION_KSEL(0x48, 0x4a));
         cTimerDisable_dtor(&guard, -1);
     }
     s->v.count = 0;
@@ -109,7 +110,7 @@ extern "C" void GuiSubTitleDisplay_Clear(S_459450* s)
     if (p != 0) {
         {
             AllocGuard g;
-            cMemMan_Deallocate(0, p, &D_004C1EB0, 0x3F);
+            cMemMan_Deallocate(0, p, &D_004C1EB0, REGION_KSEL(0x3F, 0x41));
         }
         s->buf = 0;
     }
@@ -144,7 +145,7 @@ static inline void Clear_459500(S_459500* s)
     if (p != 0) {
         {
             AllocGuard g;
-            cMemMan_Deallocate(0, p, &D_004C1EB0, 0x3F);
+            cMemMan_Deallocate(0, p, &D_004C1EB0, REGION_KSEL(0x3F, 0x41));
         }
         s->buf = 0;
     }
@@ -161,7 +162,7 @@ extern "C" int GuiSubTitleDisplay_AddMessage(S_459500* s, char* text)
     len = strlen(text) + 1;
     {
         AllocGuard g;
-        p = (int)cMemMan_Allocate(0, len, &D_004C1EB0, 0x2E);
+        p = (int)cMemMan_Allocate(0, len, &D_004C1EB0, REGION_KSEL(0x2E, 0x30));
     }
     s->buf = p;
     Libc_Strcpy((char*)s->buf, text);

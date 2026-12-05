@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002756E0 */
 #pragma push /* merge_units */
 #include "bullet_types.h"
@@ -729,7 +730,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
                     if (HasCtl(HGet(&s->h68)) && HGet(&s->h68)->b14 && s->type->cls == 9 && !HasCtl(q.hit) && SameTeam(q.hit))
                         cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 0xA, 1);
                 }
-                AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x1F5); if (ae) cAreaEffect_ctor(ae, HGet(&s->h68), s->m3, s->type, 1);
+                AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, REGION_KSEL(0x1F5, 0x1f8)); if (ae) cAreaEffect_ctor(ae, HGet(&s->h68), s->m3, s->type, 1);
                 V b; b = s->m3;
                 Blast_Prepare(HGet(&s->h68), 1, 1, &b, 1, 1, 0.0f, 10.0f, 10.0f);
                 if (s->type->cls == 9) {
@@ -761,7 +762,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
                 {
                     AllocGuard g;
                     cParticle_dtor(e, -1);
-                    cMemMan_Deallocate(0, e, D_004A91A0, 0x216);
+                    cMemMan_Deallocate(0, e, D_004A91A0, REGION_KSEL(0x216, 0x219));
                 }
                 s->emitter = 0;
             }
@@ -900,7 +901,7 @@ void cBullet_InitBullet(Bullet_00277AA0* b, Req* r)
     b->b119 = 1;
     b->count = 0;
     if (b->type->tracer > -1) {
-        void* p = NewTracer(0xE0);
+        void* p = NewTracer(REGION_KSEL(0xE0, 0xE1));
         if (p) p = cParticle_ctor(p, b->type->tracer, &b->m, r->fE4);
         b->emitter = p;
     } else {

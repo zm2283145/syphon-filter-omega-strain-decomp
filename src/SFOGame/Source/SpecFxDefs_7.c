@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00234860 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -367,7 +368,7 @@ static inline void FreeEntry(Entry4C* e)
     if (e) {
         FreeTracer(e->t);
     }
-    cMemMan_Deallocate(0, e, D_004A6E38, 0x2F7);
+    cMemMan_Deallocate(0, e, D_004A6E38, REGION_KSEL(0x2F7, 0x2FA));
 }
 static inline Tracer4C* MakeTracer(Self4C* self, M4* m, int line)
 {
@@ -465,7 +466,7 @@ extern "C" void cCameraAtmosphericEffect_NextFrame(Self4C* self, float dt)
     if (*(int*)self->list == 0) {
         n = (int)(5.0f * self->radius / self->minDist);
         for (i = 0; i < n; i++) {
-            ne = NewEntryM(0x30C);
+            ne = NewEntryM(REGION_KSEL(0x30C, 0x30F));
             if (ne) {
                 float r1 = Frand();
                 float ang = 6.2831855f * Frand();
@@ -477,7 +478,7 @@ extern "C" void cCameraAtmosphericEffect_NextFrame(Self4C* self, float dt)
                 off.w = 0.0f;
                 r1 = self->radius * Sqrt(r1);
                 m.Pos() = cam->GetMtx().Pos() + off * r1;
-                t = MakeTracerM(self, &m, 0x318);
+                t = MakeTracerM(self, &m, REGION_KSEL(0x318, 0x31B));
                 ne->t = t;
                 ne->pos = m.r3;
                 ne->t->alpha = Fade(self, Length(camPos - ne->pos));
@@ -512,11 +513,11 @@ extern "C" void cCameraAtmosphericEffect_NextFrame(Self4C* self, float dt)
             }
         }
         if (!found) {
-            ne2 = NewEntryM(0x342);
+            ne2 = NewEntryM(REGION_KSEL(0x342, 0x345));
             if (ne2) {
                 Tracer4C* t;
                 m.Pos() = spot;
-                t = MakeTracerM(self, &m, 0x346);
+                t = MakeTracerM(self, &m, REGION_KSEL(0x346, 0x349));
                 ne2->t = t;
                 ne2->t->alpha = 0.0f;
                 ne2->pos = m.r3;

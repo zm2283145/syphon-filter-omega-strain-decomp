@@ -579,7 +579,7 @@ extern "C" char * cAgentData_dtor(char * arg0, long long arg1) {
         temp_s2 = F_(arg0, 0x9A4, int);
         {
             AllocGuard g;
-        cMemMan_Deallocate(0, (void*)temp_s2, "AgentData.cc", 0xE0);
+        cMemMan_Deallocate(0, (void*)temp_s2, "AgentData.cc", REGION_KSEL(0xE0, 0xf9));
         }
         temp_a0 = arg0 + 0xB58;
         if (temp_a0 != NULL) {
@@ -952,7 +952,7 @@ cAgentData::cAgentData():mUnlockedParts(cArrayCapacity(128),false)
  }
  for(int j=0;j<sRatingRecords.Size();j++)mRatings.push_back(D_004926D8);
  cAgentData_Reset(this);mName[0]=0;mCellName[0]=0;mPassword[0]=0;mVersion=-1;mSlot=0;
- mSkl=(SKL*)::operator new(0x440,0,D_004B9308,0xD5);
+ mSkl=(SKL*)::operator new(0x440,0,D_004B9308,REGION_KSEL(0xD5, 0xEE));
  memset(mCompressedSkl,0,0x100);
 }
 #undef Alloc_Lock /* merge_units */

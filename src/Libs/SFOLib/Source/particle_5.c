@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0039B110 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -74,7 +75,7 @@ m = n;
     do {
         {
             AllocGuard g;
-            p = cMemMan_Allocate(0, sz, &D_004BC5D0, 0xD70);
+            p = cMemMan_Allocate(0, sz, &D_004BC5D0, REGION_KSEL(0xD70, 0xd78));
         }
         
         e->p = p;
@@ -1019,10 +1020,10 @@ void cParticleShatter_NextFrame(Obj9C* o, float dt, Ctx9C* ctx, Ctx9C* a2, void*
             }
             o->nV = (nx + 1) * (o->ny + 1);
             o->nT = nx * o->ny * 2;
-            o->tris = (Tri9C*)Alloc(o->nT * sizeof(Tri9C), 0xA64);
-            v = (Vtx9C**)Alloc(o->nV * 4, 0xA6B);
+            o->tris = (Tri9C*)Alloc(o->nT * sizeof(Tri9C), REGION_KSEL(0xA64, 0xa6c));
+            v = (Vtx9C**)Alloc(o->nV * 4, REGION_KSEL(0xA6B, 0xa73));
             for (i = 0; i < o->nV; i++) {
-                v[i] = (Vtx9C*)Alloc(0x20, 0xA6E);
+                v[i] = (Vtx9C*)Alloc(0x20, REGION_KSEL(0xA6E, 0xa76));
             }
             k27 = (center.z - o->min.z) / size.z;
             for (i = 0; i <= hx; i++) {
@@ -1123,10 +1124,10 @@ void cParticleShatter_NextFrame(Obj9C* o, float dt, Ctx9C* ctx, Ctx9C* a2, void*
             {
                 int k;
                 for (k = 0; k < o->nV; k++) {
-                    Free(v[k], 0xB7E);
+                    Free(v[k], REGION_KSEL(0xB7E, 0xb86));
                 }
             }
-            Free(v, 0xB80);
+            Free(v, REGION_KSEL(0xB80, 0xb88));
             {
                 float k = 0.5f * (1.0f / MulW2(size, 0.5f).Len());
                 for (i = 0; i < o->nT; i++) {

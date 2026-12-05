@@ -51,7 +51,7 @@ extern "C" void cPlayerControls_KillPickup(E4Own* o)
         {
             AllocGuard g;
             cPickupMenu_dtor(p, -1);
-            cMemMan_Deallocate(0, p, "playerControls.cc", REGION_SEL(0xF29, 0xf72));
+            cMemMan_Deallocate(0, p, "playerControls.cc", REGION_KSEL(REGION_SEL(0xF29, 0xf72), 0xf84));
         }
         o->buf = 0;
     }

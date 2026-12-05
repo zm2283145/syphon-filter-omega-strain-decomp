@@ -458,7 +458,7 @@ extern "C" void cHuman_Land(cHuman* self, unsigned char playLandAnimation)
     callbackWaitDuration = RandRange(70, 100);
     {
         AllocGuard guard;
-        callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_SEL(0x2433, 0x2449));
+        callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_KSEL(REGION_SEL(0x2433, 0x2449), 0x245f));
     }
     if (callback) {
         callback->vt = D_004D9DE0;

@@ -126,7 +126,7 @@ int GuiMissionSetup_onMessage(Obj_2A1140* self, Ctl_2A1140* ctl, unsigned int ms
 {
     unsigned short m = msg;
 
-    if ((m == 27 || m == 26) && code == REGION_SEL(11, 0xc)) {
+    if ((m == 27 || m == 26) && code == REGION_KSEL(REGION_SEL(11, 0xc), 0xc)) {
         GuiLobbyScreen_PushLobbyScreen(self, 1);
         return 1;
     }

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00354980 */
 #pragma push /* merge_units */
 /*
@@ -86,7 +87,7 @@ bool GuiPersonnelMenu_onInput(S354A70* self, E354A70* e);
 }
 bool GuiPersonnelMenu_onInput(S354A70* self, E354A70* e)
 {
-    bool b = e->a0 == 1 && e->a2 == 0 && e->a8 == 0x40 && e->a6 == 0;
+    bool b = e->a0 == 1 && e->a2 == 0 && e->a8 == REGION_KSEL(0x40, 0x20) && e->a6 == 0;
     if (b) {
         if (self->a94) {
             GuiWidget_SendMessage(self, Gui_Canvas(), 0x10, 2, 0);

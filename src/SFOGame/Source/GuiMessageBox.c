@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin String_Dtor_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -493,7 +494,7 @@ static inline void merge_flush_GuiMessageBox_2A7E90(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct E2A8390 { char pad[0x14]; unsigned short flags; } E2A8390;
 typedef struct Ent2A8390 { E2A8390* e; char pad[0x10]; } Ent2A8390;
-typedef struct S2A8390 { char pad[0x54]; int sel; Ent2A8390 ent[3]; } S2A8390;
+typedef struct S2A8390 { char pad[REGION_KSEL(0x54, 0x58)]; int sel; Ent2A8390 ent[3]; } S2A8390;
 void GuiMessageBox_SetActiveMessageBox(S2A8390* s, int sel)
 {
     int i;
@@ -529,7 +530,7 @@ struct W_002A8410 {
     virtual int IsA(char* type);
 };
 struct Row_002A8410 { void* text; W_002A8410* a; W_002A8410* b; W_002A8410* c; W_002A8410* d; };
-struct Self_002A8410 { char pad0[0x58]; Row_002A8410 rows[3]; };
+struct Self_002A8410 { char pad0[REGION_KSEL(0x58, 0x5C)]; Row_002A8410 rows[3]; };
 extern "C" {
 extern char* D_0048BB58;
 extern char* D_0048BB60;
@@ -607,7 +608,7 @@ typedef struct Selector {
     int current;
     char pad2[0x48 - 0x24];
     int state;
-    char pad3[0x54 - 0x4C];
+    char pad3[REGION_KSEL(0x54, 0x58) - 0x4C];
     int index;
     char pad4[0x68 - 0x58];
     Entry20 entries[1];
@@ -664,6 +665,9 @@ GuiMessageBox* GuiMessageBox_ctor(GuiMessageBox* self) {
     self->unk90 = 0;
     self->unk48 = 0;
     self->unk4C = 0;
+#if REGION_KOR
+    self->kor54 = 0;
+#endif
     self->unk50 = 0;
     self->unk54 = 0;
     return self;

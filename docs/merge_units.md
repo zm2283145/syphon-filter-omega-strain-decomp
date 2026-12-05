@@ -222,6 +222,16 @@ How each block is put together:
   through `#define f ((ret (*)(params))f)`, a cast to the block's own
   prototype (undefined at the end of the block), so they keep their
   argument count and codegen.
+- **Header redeclaring a function** (an earlier block declared it with
+  another prototype; C++ rejects the pair as "illegal function
+  overloading"): when the header only declares the function (no definition,
+  and no use outside its macros), its declaration is renamed away
+  (`#define f f__mu_<block>` around the `#include`), and the block's calls,
+  including those in the header's macros, use a call macro to the prototype
+  in scope. A struct passed by value is reinterpreted in place
+  (`*(U *)&(a0)`). Later blocks that call the function and drop the
+  duplicate `#include` get the same macro. In C++ a cast function designator
+  becomes an indirect call, so there the pointer-cast form is not used.
 - **Deleting destructors.** The destructor macros in `include/` all use
   `extern "C" void* name(void* self, short deleteFlag)` (the typed object is
   reached as `((T*)self)`), the same prototype the chain macros declare for

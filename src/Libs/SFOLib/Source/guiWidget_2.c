@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/guiWidget: 10 files, 0041F7A0-0041FFE0
+ * Libs/SFOLib/Source/guiWidget: 17 files, 0041F7A0-004201A0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -25,7 +25,7 @@ static inline void merge_flush_func_0041F7A0(void) {} /* merge_units */
 
 /* Destroy an object list, optionally delete. */
 DEFINE_OBJ_LIST_DTOR_SHALLOW(std_vector_deleter_cArray_int_dtor_4)
-static inline void merge_flush_func_0041F820(void) {} /* merge_units */
+static inline void merge_flush_std_vector_deleter_cArray_int_dtor_4(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_deleter_cArray_int_dtor_4 */
 
@@ -100,6 +100,7 @@ extern L4FreeNode* D_00572118;    /* free-list head */
 
 
 
+
 /* Pushes node onto the free list. */
 void AbstractWidgetClassRep_AddClassRep(L4FreeNode* node) {
     node->next = D_00572118;
@@ -171,7 +172,7 @@ static inline void merge_flush_func_0041FA80(void) {} /* merge_units */
 extern "C" { char D_004BF3E0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BF400[] = "basic_string: length_error"; }
 DEFINE_STRING_REPLACE_RANGE(String_Replace_41FAF0, D_004BF3E0, D_004BF400, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494120, D_00494128, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
-static inline void merge_flush_func_0041FAF0(void) {} /* merge_units */
+static inline void merge_flush_String_Replace_41FAF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end String_Replace_41FAF0 */
 
@@ -194,6 +195,99 @@ static inline void merge_flush_func_0041FFE0(void) {} /* merge_units */
 
 /* Assign one string to another. */
 DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_6)
-static inline void merge_flush_func_00420110(void) {} /* merge_units */
+static inline void merge_flush_std_basic_string_char_char_traits_char_assign_basicstringR_6(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_6 */
+
+/* merge_units: begin func_004201A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "string_reserve.h"
+
+extern "C" { char D_004BF440[] = "basic_string::reserve length_error"; }
+DEFINE_STRING_RESERVE(String_Reserve_4201A0, D_004BF440, D_0049ADE0, 0x5C, D_0049AE90, 0x64)
+static inline void merge_flush_func_004201A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004201A0 */
+
+/* merge_units: begin func_004204E0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "stream_string_dtor.h"
+
+/* Destroy a string holder: free heap storage, optionally delete. */
+DEFINE_STREAM_STRING_DTOR(String_Dtor_4204E0)
+static inline void merge_flush_func_004204E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004204E0 */
+
+/* merge_units: begin func_004205D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "object_list_erase_range.h"
+
+/* Erase a range of nodes from a linked list. */
+DEFINE_OBJECT_LIST_ERASE_RANGE(ObjectList_EraseRange_4205D0)
+static inline void merge_flush_func_004205D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004205D0 */
+
+/* merge_units: begin func_00420710 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "list_insert_before.h"
+
+/* Insert an int value before a list position. */
+DEFINE_LIST_INSERT_BEFORE(List_InsertBefore_420710)
+static inline void merge_flush_func_00420710(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00420710 */
+
+/* merge_units: begin alloc_ptr_node_cAllocator_node_dtor_void_5 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "ptr4_holder_dtor.h"
+
+/* Free the owned allocation, optionally delete. */
+DEFINE_PTR4_HOLDER_DTOR(alloc_ptr_node_cAllocator_node_dtor_void_5, D_0049AE80)
+static inline void merge_flush_alloc_ptr_node_cAllocator_node_dtor_void_5(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end alloc_ptr_node_cAllocator_node_dtor_void_5 */
+
+/* merge_units: begin details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_14 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_14(char* self) {
+    return self + 4;
+}
+
+List* func_004209C0(List* l) {
+    l->count = 0;
+    l->first = l->last = &l->first;
+    return l;
+}
+static inline void merge_flush_details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_14(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_14 */
+
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#define std_basic_string_char_char_traits_char_do_replace std_basic_string_char_char_traits_char_do_replace__mu_std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7 /* merge_units */
+#include "short_string_replace.h"
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
+#define std_basic_string_char_char_traits_char_do_replace(a0, a1, a2, a3, a4, a5) ((ShortStr *)std_basic_string_char_char_traits_char_do_replace((SsoString *)(a0), (int)(a1), (int)(a2), (a3), (a4), (*(Allocator *)&(a5)))) /* merge_units */
+
+/* Replace a range of a string with another string. */
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7)
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
+static inline void merge_flush_std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7 */

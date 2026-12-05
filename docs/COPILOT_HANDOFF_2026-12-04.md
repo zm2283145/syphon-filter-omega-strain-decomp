@@ -1,5 +1,32 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Header redeclaration handling and 14 more merges (ovl1)
+
+A full rescan (lookahead 3) with a merger fix retains **14 more reductions:
+4,225 -> 4,211 units** (727 fewer than the original 4,938), all in game
+modules: guiTextEditWidget -2, and -1 each in SpecFxDefs, GuiAccountLogin,
+GuiMissionList, main/GuiKeyboard, GuiAgentInfo, character, interface,
+fstream, guiWidget, ActivateMsg, NPCInfoObject and guiMLTextWidget.
+`Libs/SFOLib/Source/ActivateMsg` (original `ActivateMsg.cc`) is now a single
+unit at its original path: **89 complete modules**, no required moves.
+
+Merger change (`tools/merge_units.py`, see `docs/merge_units.md`): about 117
+merge boundaries failed with C++ "illegal function overloading" because a
+later block's header (for example `short_string_replace.h`) declares a
+function that an earlier block declared with local types. When the header
+only declares it, the merger now renames that declaration away around the
+`#include` and calls the function through a call macro to the prototype in
+scope (struct arguments reinterpreted in place). A pointer cast was tried
+first but makes MWCC emit an indirect call in C++ (+8 bytes per call), so it
+is only used in C. Later blocks that drop the duplicate include inherit the
+macro. A unit test covers it (`tests/test_merge_conflicts.py`).
+
+Verification: clean build. The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/ovl1/`.
+
 ## Declaration splitting, pointer-cast fallback and 128 names (split1)
 
 A full rescan (lookahead 3) retains **29 more reductions: 4,254 -> 4,225

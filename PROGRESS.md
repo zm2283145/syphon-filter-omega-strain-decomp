@@ -1,6 +1,16 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-04, declaration splitting and names)
+## Latest verified snapshot (2026-12-04, header redeclaration merges)
+
+A merger fix for headers that redeclare a function with another prototype
+retains **14 more reductions: 4,225 -> 4,211 units** (727 fewer than the
+original 4,938) in SFOGame/SFOLib modules; ActivateMsg is now complete. The
+image keeps retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match, and data stays 339,640 /
+339,664. Layout: 89 complete modules, no moves. See the
+[December 4 handoff](docs/COPILOT_HANDOFF_2026-12-04.md).
+## Previous verified snapshot (2026-12-04, declaration splitting and names)
 
 273 split multi-declarator declarations, a pointer-cast fallback in the
 merger and 128 recovered function names retain **29 more reductions:

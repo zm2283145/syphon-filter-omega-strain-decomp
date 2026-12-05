@@ -616,17 +616,6 @@
       "@7"
     ]
   },
-  "SFOGame/Source/GuiAccountLogin_2": {
-    "merge_data/d_004A9770": [
-      "@327",
-      "@328"
-    ],
-    "merge_data/d_004A97C0": [
-      "D_004A97C0",
-      "D_004A97E0",
-      "D_004A9800"
-    ]
-  },
   "SFOGame/Source/GuiAgentLoad": {
     "merge_data/d_004A9E30": [
       "D_004A9E30",
@@ -1292,14 +1281,6 @@
       "D_004BDBE8"
     ]
   },
-  "Libs/SFOLib/Source/character": {
-    "merge_data/d_004BDA80": [
-      "D_004BDA80"
-    ],
-    "merge_data/d_004BDBC8": [
-      "D_004BDBC8"
-    ]
-  },
   "Libs/SFOLib/Source/interface_4": {
     "merge_data/d_00493948": [
       "D_00493948"
@@ -1401,15 +1382,6 @@
     "merge_data/d_004BF398": [
       "@59",
       "D_004BF3A8"
-    ]
-  },
-  "Libs/SFOLib/Source/guiWidget_6": {
-    "merge_data/d_004BF3E0": [
-      "D_004BF3E0",
-      "D_004BF400"
-    ],
-    "merge_data/d_004BF420": [
-      "D_004BF420"
     ]
   },
   "Libs/SFOLib/Source/guiWidget_7": {
@@ -2249,21 +2221,6 @@
       "@15"
     ]
   },
-  "SFOGame/Source/GuiAgentInfo_2": {
-    "merge_data/d_004BBA30": [
-      "D_004BBA30",
-      "D_004BBA50"
-    ],
-    "merge_data/d_004BBA70": [
-      "D_004BBA70"
-    ],
-    "merge_data/d_004BBB90": [
-      "@339"
-    ],
-    "merge_data/d_004BBBA0": [
-      "@349"
-    ]
-  },
   "Libs/SFOLib/Source/character_2": {
     "merge_data/d_00493938": [
       "D_00493938",
@@ -2784,17 +2741,6 @@
       "@537"
     ]
   },
-  "main/GuiKeyboard/GuiKeyboard": {
-    "merge_data/d_004B8850": [
-      "D_004B8850"
-    ],
-    "merge_data/d_004B8880": [
-      "D_004B8880"
-    ],
-    "merge_data/d_004DE790": [
-      "D_004DE790"
-    ]
-  },
   "SFOGame/Source/GuiMissionLobbyScreen_2": {
     "merge_data/d_004B9C68": [
       "@107"
@@ -2951,17 +2897,6 @@
       "D_004BF590"
     ]
   },
-  "Libs/SFOLib/Source/ActivateMsg_2": {
-    "merge_data/d_004BF868": [
-      "D_004BF868"
-    ],
-    "merge_data/d_004BF940": [
-      "@158"
-    ],
-    "merge_data/d_004BF970": [
-      "D_004BF970"
-    ]
-  },
   "Libs/SFOLib/Source/guiScrollBarWidget": {
     "merge_data/d_004976A0": [
       "D_004976A0"
@@ -3091,6 +3026,104 @@
     ],
     "merge_data/d_004C2C28": [
       "months_init"
+    ]
+  },
+  "SFOGame/Source/GuiAccountLogin_2": {
+    "merge_data/d_004A9770": [
+      "@327",
+      "@328"
+    ],
+    "merge_data/d_004A97C0": [
+      "D_004A97C0",
+      "D_004A97E0",
+      "D_004A9800"
+    ],
+    "merge_data/d_004A9840": [
+      "D_004A9840"
+    ]
+  },
+  "main/GuiKeyboard/GuiKeyboard": {
+    "merge_data/d_004B8830": [
+      "@93"
+    ],
+    "merge_data/d_004B8850": [
+      "D_004B8850"
+    ],
+    "merge_data/d_004B8880": [
+      "D_004B8880"
+    ],
+    "merge_data/d_004DE790": [
+      "D_004DE790"
+    ]
+  },
+  "SFOGame/Source/GuiAgentInfo_2": {
+    "merge_data/d_004BBA30": [
+      "D_004BBA30",
+      "D_004BBA50"
+    ],
+    "merge_data/d_004BBA70": [
+      "D_004BBA70"
+    ],
+    "merge_data/d_004BBAA0": [
+      "D_004BBAA0",
+      "D_004BBAC0"
+    ],
+    "merge_data/d_004BBB90": [
+      "@339"
+    ],
+    "merge_data/d_004BBBA0": [
+      "@349"
+    ]
+  },
+  "Libs/SFOLib/Source/character": {
+    "merge_data/d_004BDA80": [
+      "D_004BDA80"
+    ],
+    "merge_data/d_004BDBC8": [
+      "D_004BDBC8"
+    ],
+    "merge_data/d_004BDDD8": [
+      "D_004BDDD8"
+    ]
+  },
+  "Libs/SFOLib/Source/interface": {
+    "merge_data/d_004BDE08": [
+      "D_004BDE08"
+    ],
+    "merge_data/d_004BDE58": [
+      "@30",
+      "@51"
+    ]
+  },
+  "Libs/SFOLib/Source/guiWidget_2": {
+    "merge_data/d_004BF3E0": [
+      "D_004BF3E0",
+      "D_004BF400"
+    ],
+    "merge_data/d_004BF420": [
+      "D_004BF420"
+    ],
+    "merge_data/d_004BF440": [
+      "D_004BF440"
+    ]
+  },
+  "Libs/SFOLib/Source/ActivateMsg": {
+    "merge_data/d_004BF868": [
+      "D_004BF868"
+    ],
+    "merge_data/d_004BF940": [
+      "@378"
+    ],
+    "merge_data/d_004BF970": [
+      "D_004BF970"
+    ]
+  },
+  "Libs/SFOLib/Source/guiMLTextWidget_3": {
+    "merge_data/d_004C0110": [
+      "@49"
+    ],
+    "merge_data/d_004E1040": [
+      "D_004E1040"
     ]
   }
 }

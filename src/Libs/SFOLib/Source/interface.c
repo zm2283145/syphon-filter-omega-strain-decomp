@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/interface: 2 files, 003E7250-003E7370
+ * Libs/SFOLib/Source/interface: 3 files, 003E7250-003E7490
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -56,3 +56,21 @@ MSG_CLONE_END
 static inline void merge_flush_character_3E7370(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end character_3E7370 */
+
+/* merge_units: begin character_3E7490 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#define cMessage_ctor_cMessageR cCharActionMsg_ctor_cCharActionMsgR
+#pragma cplusplus on
+#include "types.h"
+#define cMemMan_Allocate cMemMan_Allocate__mu_character_3E7490 /* merge_units */
+#include "payload_message_clone.h"
+#undef cMemMan_Allocate /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+
+extern "C" { char D_004BDE08[] = "character.hh"; }
+DEFINE_PAYLOAD_MESSAGE_CLONE(cCharActionMsg_TargetInfo_Clone, 0x60, D_004BDE08, 0x392, D_004E0200, cTargetInfo_ctor_cTargetInfoR)
+#undef cMemMan_Allocate /* merge_units */
+static inline void merge_flush_character_3E7490(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end character_3E7490 */

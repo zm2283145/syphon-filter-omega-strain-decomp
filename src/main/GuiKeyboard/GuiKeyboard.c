@@ -1,14 +1,91 @@
 /*
- * main/GuiKeyboard: 5 files, 0032A730-0032AB90
+ * main/GuiKeyboard: 7 files, 0032A550-0032A730
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_19 */
+#pragma push /* merge_units */
+#include "types.h"
+
+typedef struct SsoString {
+    union {
+        unsigned int word;          /* 0x00, bit 0 = long mode */
+        struct {
+            unsigned char isLong : 1;
+            unsigned char shortLen : 7;
+        } bits;
+    } mode;
+    int longLen;                /* 0x04 */
+    char* longData;             /* 0x08 */
+} SsoString;
+
+extern void std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, signed char tag);
+
+/* Assigns the range [first, last) to the string, replacing its whole contents. */
+void std_basic_string_char_char_traits_char_assign_charP_charP_intP_19(SsoString* str, const char* first, const char* last) {
+    volatile signed char tag[4]; /* empty tag argument, never initialized */
+    int len;
+    if (str->mode.word & 1) {
+        len = str->longLen;
+    } else {
+        len = (unsigned char)str->mode.bits.shortLen;
+    }
+    std_basic_string_char_char_traits_char_do_replace(str, 0, len, first, last, tag[0]);
+}
+static inline void merge_flush_std_basic_string_char_char_traits_char_assign_charP_charP_intP_19(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_19 */
+
+/* merge_units: begin func_0032A5A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tstr_types.h"
+
+struct VRElem20 { int w[11]; };
+struct V32A5A0 { unsigned int cap; unsigned int count; VRElem20* data; };
+extern "C" {
+extern char D_004B88C0[];
+void* opNew_uint_voidP(int size, void* p);
+#if 0 /* merge_units */
+void GuiSlideShow_Slide_ctor(void* dst, const VRElem20* src);
+#endif /* merge_units */
+struct E_32A730; /* merge_units */
+E_32A730* GuiSlideShow_Slide_ctor(E_32A730* self, const E_32A730* src); /* merge_units */
+#define GuiSlideShow_Slide_ctor(a0, a1) ((void)GuiSlideShow_Slide_ctor((E_32A730 *)(a0), (const E_32A730 *)(a1))) /* merge_units */
+
+}
+extern "C" void std_vector_imp_Slide_init(V32A5A0* v, const VRElem20* first, const VRElem20* last)
+{
+    unsigned int n = last - first;
+    if (v->count > 0x22E8BA) {
+        Libc_Fprintf(D_00489738->stream, "vector length error\n");
+        Libc_Abort();
+    }
+    if (n) {
+        VRElem20** pdata = &v->data;
+        *pdata = (VRElem20*)TStr_Alloc(n * sizeof(VRElem20), D_004B88C0, 0x5C);
+        v->cap = n;
+        VRElem20* p = v->data;
+        for (; first != last; first++, p++) {
+            void* o = opNew_uint_voidP(sizeof(VRElem20), p);
+            if (o) GuiSlideShow_Slide_ctor(o, first);
+            v->count++;
+        }
+    }
+}
+#undef GuiSlideShow_Slide_ctor /* merge_units */
+static inline void merge_flush_func_0032A5A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0032A5A0 */
+
 /* merge_units: begin func_0032A730 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "types.h"
+#define std_basic_string_char_char_traits_char_do_replace std_basic_string_char_char_traits_char_do_replace__mu_func_0032A730 /* merge_units */
 #include "short_string_replace.h"
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
+#define std_basic_string_char_char_traits_char_do_replace(a0, a1, a2, a3, a4, a5) (std_basic_string_char_char_traits_char_do_replace((SsoString *)(a0), (int)(a1), (int)(a2), (a3), (a4), (*(signed char *)&(a5)))) /* merge_units */
 extern "C" void std_basic_string_char_char_traits_char_reserve(ShortStr* self, unsigned int n);
 struct E_32A730 { ShortStr name; int val; ShortStr desc; unsigned char flag; int a, b, c; };
 static inline void StrCopy_32A730(ShortStr* self, const ShortStr* src)
@@ -49,6 +126,7 @@ extern "C" E_32A730* GuiSlideShow_Slide_ctor(E_32A730* self, const E_32A730* src
     self->c = src->c;
     return self;
 }
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
 static inline void merge_flush_func_0032A730(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032A730 */
@@ -56,13 +134,11 @@ static inline void merge_flush_func_0032A730(void) {} /* merge_units */
 /* merge_units: begin func_0032A870 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "tstr_types.h"
 
 struct E2A870 { TStr a; int b; TStr c; unsigned char d; int e; int f; int g; };
 struct V2A870 { unsigned int cap; unsigned int count; E2A870* data; };
 extern "C" {
 extern char D_004B88A0[];
-extern char D_004B88C0[];
 char D_004B8850[] = "vector::assign length error\n";
 void cString_opAssign(TStr* d, const TStr* s);
 #if 0 /* merge_units */
@@ -71,11 +147,11 @@ void GuiSlideShow_Slide_dtor(E2A870* p, int f);
 void GuiSlideShow_Slide_dtor(void*, int); /* merge_units */
 #define GuiSlideShow_Slide_dtor(a0, a1) (GuiSlideShow_Slide_dtor((void *)(a0), (a1))) /* merge_units */
 
-void* opNew_uint_voidP(int size, void* p);
 #if 0 /* merge_units */
 void GuiSlideShow_Slide_ctor(void* d, const E2A870* s);
 #endif /* merge_units */
 #define GuiSlideShow_Slide_ctor(a0, a1) ((void)GuiSlideShow_Slide_ctor((E_32A730 *)(a0), (const E_32A730 *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -84,6 +160,7 @@ void std_vector_deleter_Slide_clear(V2A870* v);
 struct V2AB90; /* merge_units */
 void std_vector_deleter_Slide_clear(V2AB90* v); /* merge_units */
 #define std_vector_deleter_Slide_clear(a0) (std_vector_deleter_Slide_clear((V2AB90 *)(a0))) /* merge_units */
+
 
 void opDelete_SlideP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line);
 }
@@ -162,6 +239,7 @@ typedef struct V2AB90 { int first; int count; E2AB90* buf; } V2AB90;
 extern void GuiSlideShow_Slide_dtor(E2AB90* e, int flag);
 #endif /* merge_units */
 #define GuiSlideShow_Slide_dtor(a0, a1) (GuiSlideShow_Slide_dtor((void *)(a0), (a1))) /* merge_units */
+
 
 void std_vector_deleter_Slide_clear(V2AB90* v)
 {

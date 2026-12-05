@@ -515,7 +515,7 @@ BUILTIN_TYPE_WORDS = {"void", "char", "short", "int", "long", "unsigned", "signe
                       "float", "double", "const", "volatile", "*"}
 
 
-def call_macro(name, mine, theirs, c_mode=False):
+def call_macro(name, mine, theirs, c_mode=False, structs=False):
     """A function-like macro that calls name with the prototype already in scope
     (theirs), converting the arguments to it and the result to the block's
     own return type (mine), unless the callee returns void:
@@ -523,7 +523,9 @@ def call_macro(name, mine, theirs, c_mode=False):
     prototypes do not have the same number of parameters.
 
     c_mode: the calls are compiled as C, where a C++ struct tag of theirs is not
-    a type name: pointer arguments are converted through void * instead."""
+    a type name: pointer arguments are converted through void * instead.
+    structs: a struct passed by value is reinterpreted in place (`*(U *)&(a0)`),
+    for arguments that are lvalues of a same-layout struct."""
     a, b = split_proto(name, mine), split_proto(name, theirs)
     loose = bool(a and b and not a[1] and not b[2] and b[1] and all(word_type(t) for t in b[1]))
     if loose:
@@ -543,8 +545,18 @@ def call_macro(name, mine, theirs, c_mode=False):
         if c_mode and "*" in tb and "&" not in tb and not set(tb) <= BUILTIN_TYPE_WORDS:
             return "void *"
         return " ".join(tb)
-    call = ", ".join(f"({conv(tb)})({x})" if ta != tb else f"({x})"
-                     for x, ta, tb in zip(args, a[1], b[1]))
+
+    def by_value(t):
+        return t is not None and "*" not in t and "&" not in t and "[" not in t \
+            and not set(t) <= BUILTIN_TYPE_WORDS
+
+    def one(x, ta, tb):
+        if ta == tb:
+            return f"({x})"
+        if structs and (by_value(ta) or by_value(tb)):
+            return f"(*({conv(tb)} *)&({x}))"
+        return f"({conv(tb)})({x})"
+    call = ", ".join(one(x, ta, tb) for x, ta, tb in zip(args, a[1], b[1]))
     body = f"{name}({call})"
     if a[0] != b[0] and b[0] != ["void"]:
         body = f"({' '.join(a[0])})" + body
@@ -658,6 +670,53 @@ def proto_sig(name, vals):
     """(return type, parameter types) of a prototype without parameter names, or None."""
     sp = split_proto(name, vals) if name in vals else None
     return None if sp is None else (tuple(sp[0]), tuple(tuple(t) for t in sp[1]), sp[2])
+
+
+def header_text(path, seen=None):
+    """The text of a header and the headers it includes (recursively)."""
+    seen = seen if seen is not None else set()
+    if path in seen:
+        return ""
+    seen.add(path)
+    try:
+        text = path.read_text(errors="replace")
+    except OSError:
+        return ""
+    out = [text]
+    for m in re.finditer(r'^\s*#\s*include\s*"([^"]+)"', text, re.M):
+        p = HEADERS.resolve(m.group(1), path.parent)
+        if p:
+            out.append(header_text(p, seen))
+    return "\n".join(out)
+
+
+def header_conflicts(path, pr, protos, macros, here, cxx, text):
+    """[(name, macro)] for functions a header declares with another prototype than
+    the one already in scope, where the header only declares them (no definition or
+    use outside its macros), so its declaration can be renamed away. The macro
+    calls the function through the prototype in scope (call_macro), or in C,
+    where a cast function designator still compiles to a direct call, through a
+    cast to the header's prototype."""
+    out, body = [], None
+    for n, d in pr.items():
+        if n not in protos or n in macros or n in here or "=" in d or "..." in d \
+                or (not cxx and "&" in d) or n not in d:
+            continue
+        a, b = proto_sig(n, protos[n]), proto_sig(n, d)
+        if a is None or b is None or a == b or re.search(r"#\s*define\s+" + re.escape(n) + r"\b", text):
+            continue
+        if body is None:
+            body = "\n".join(it.text for it in split_items(header_text(path))
+                             if not (it.pp and it.kind == "define"))
+        if len(re.findall(r"\b" + re.escape(n) + r"\b", body)) != 1:
+            continue
+        mac = call_macro(n, d, protos[n], not cxx, structs=True)
+        if mac is None and not cxx:
+            k = d.index(n)
+            mac = f"#define {n} (({c_text(d[:k] + ['(', '*', ')'] + d[k + 1:])}){n})"
+        if mac is not None:
+            out.append((n, mac))
+    return out
 
 
 def hidden_protos(text, chunks, unit_dir):
@@ -893,6 +952,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         pinned, tags = hidden_protos(base, chunks, unit_dir)
     pin_done = set()
     carried = {}  # function -> call macro of the latest block that declared it with one
+    hdr_cast = {}  # function -> (pointer type, signature) of a header declaration renamed away
     for ci, c in enumerate(chunks):
         text = c.text
         # rename conflicting type names and statics (to a fixpoint)
@@ -934,11 +994,15 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         # function without declaring it (its duplicate declaration was dropped when the
         # blocks were first merged, so it relied on the earlier block's declaration)
         own = {p[0] for it in items if it.kind == "decl" and (p := proto(it))} | here
+        explicit = set(own)
+        hdr_sigs = {}
         for it in items:
             m = re.match(r'\s*#\s*include\s*"([^"]+)"', it.text) if it.pp else None
             if m and (hp := HEADERS.resolve(m.group(1), unit_dir)):
                 own.update(HEADERS.defs(hp)[2])
-        block_mac, block_plain = {}, set()
+                for n, d in HEADERS.defs(hp)[2].items():
+                    hdr_sigs.setdefault(n, proto_sig(n, d))
+        block_mac, block_plain, block_hdr = {}, set(), {}
         modes, mode, stack = [], False, []
         for it in items:
             pm = re.match(r"\s*#\s*pragma\s+(push|pop|cplusplus\s+(on|off|reset))\b", it.text) if it.pp else None
@@ -955,6 +1019,16 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             use = next((md for it, md in zip(items, modes)
                         if not it.pp and re.search(r"\b" + re.escape(n) + r"\s*\(", it.text)), None)
             if use is not None and (mac := call_macro(n, mine, theirs, not use)):
+                block.append(f"{mac} {TAG}\n")
+                undefs.append(n)
+        for n, (mac, sig) in hdr_cast.items():
+            # a later block calling a function whose header declaration was renamed away
+            # (its own copy of the include was dropped as a duplicate) calls it through
+            # the same cast
+            if n in explicit or n in undefs or (n in hdr_sigs and hdr_sigs[n] != sig) \
+                    or re.search(r"#\s*define\s+" + re.escape(n) + r"\b", text):
+                continue
+            if any(not it.pp and re.search(r"\b" + re.escape(n) + r"\s*\(", it.text) for it in items):
                 block.append(f"{mac} {TAG}\n")
                 undefs.append(n)
         for it in items:
@@ -980,6 +1054,25 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                             p = HEADERS.resolve(m.group(1)[1:-1], unit_dir)
                             if p:
                                 t, mc, pr = HEADERS.defs(p)
+                                if cast:
+                                    hidden = header_conflicts(p, pr, protos, macros, here, cxx,
+                                                              "".join(block) + text)
+                                    if hidden:
+                                        # the header declares a function an earlier block declared
+                                        # with another prototype: its declaration names a dummy, and
+                                        # the block calls the function through a cast to the header's
+                                        block.append(lead); lead = ""
+                                        for n, _ in hidden:
+                                            block.append(f"#define {n} {n}__mu_{c.label} {TAG}\n")
+                                        block.append(it.text)
+                                        for n, mac in hidden:
+                                            block.append(f"#undef {n} {TAG}\n{mac} {TAG}\n")
+                                            undefs.append(n)
+                                            block_hdr[n] = (mac, proto_sig(n, pr[n]))
+                                            block_plain.add(n)
+                                        keep = False
+                                        for n, _ in hidden:
+                                            pr = {k: v for k, v in pr.items() if k != n}
                                 for n, d in t.items():
                                     types.setdefault(n, d)
                                 for n, d in mc.items():
@@ -1101,7 +1194,9 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         body = "".join(block).strip("\n") + "\n"
         for n in block_plain:
             carried.pop(n, None)
+            hdr_cast.pop(n, None)
         carried.update(block_mac)
+        hdr_cast.update(block_hdr)
         out.append(f"\n/* merge_units: begin {c.label} */\n")
         if mw:
             out.append(f"#pragma push {TAG}\n")
@@ -1528,7 +1623,8 @@ def plan_run(chk, mod, idx, segs, overrides, dpieces, log, lookahead=1):
         for k in dict.fromkeys([cur[0], *(u[2] for u in following)]):
             for cast in ([True] if cur[4] else [False, True]):
                 text = synthesize(cs, unit_dir, family(k) == "mw", mod, cast, cur[5])
-                if cast and not cur[4] and (not why.startswith("compile") or f"#if 0 {TAG}" not in text):
+                if cast and not cur[4] and (not why.startswith("compile") or (
+                        f"#if 0 {TAG}" not in text and f"__mu_" not in text)):
                     continue
                 why = chk.check(text, k, unit_dir, members, ps)
                 if why is None:

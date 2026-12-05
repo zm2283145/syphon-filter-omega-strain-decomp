@@ -1,14 +1,14 @@
 /*
- * main/guiMLTextWidget: guiMLTextWidget.cc (9 files, 0043DB80-0043E0E0)
+ * Libs/SFOLib/Source/guiMLTextWidget: 11 files, 0043DB80-0043E4C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_0043DB80 */
+#pragma push /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 char *strncpy(void *, const void *, int);
 
-/* merge_units: begin func_0043DB80 */
-#pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
 #include "alloc_guard.h"
@@ -54,6 +54,7 @@ extern "C" void GuiMLTextWidget_Clear(MLTextWidget* self) {
     self->scrollPos = 0;
     if (self->scrollBar) GuiScrollBarWidget_SetValues(self->scrollBar, 0, self->scrollPos, 0, self->lines.count - self->visibleLines);
 }
+static inline void merge_flush_func_0043DB80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043DB80 */
 
@@ -67,6 +68,7 @@ void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 #endif /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
+
 
 int cFont_GetStringWidth(void* font, const char* s, int n);     /* text width in pixels */
 void std_list_charPtr_push_back(MLTextLineList* list, char* const& text);
@@ -156,6 +158,7 @@ extern "C" void GuiMLTextWidget_AddText(MLTextWidget* self, char* text)
     if (self->scrollBar) GuiScrollBarWidget_SetValues(self->scrollBar, 0, self->scrollPos, 0, self->lines.count - self->visibleLines);
 }
 #undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_0043DCE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043DCE0 */
 
@@ -180,6 +183,7 @@ extern "C" void std_list_charPtr_push_back(MLTextLineList* list, char* const& te
     end.p = (int*)&list->last;
     std_list_deleter_voidPtr_insert(&result, list, &end, (int)&text);
 }
+static inline void merge_flush_func_0043E0B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043E0B0 */
 
@@ -192,6 +196,7 @@ extern "C" {
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 #endif /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
+
 
 void* String_Dtor(void* self, short flags);   /* String dtor */
 void GuiWidget_onRemove(void* self);                 /* GuiWidget vtable slot 4 */
@@ -215,6 +220,7 @@ extern "C" void GuiMLTextWidget_onRemove(MLTextWidget* o)
 
 }
 #undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_0043E0E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043E0E0 */
 
@@ -230,6 +236,7 @@ extern "C" void GuiMLTextWidget_SetTextColor(MLTextWidget* w, Q0043E1A0* in)
     Set0043E1A0(&w->color, *(GuiColor*)&t);
     if (w->textBox) cTextArea_SetColor(w->textBox, &w->color);
 }
+static inline void merge_flush_func_0043E1A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043E1A0 */
 
@@ -250,6 +257,7 @@ void MLTextWidget_SetFont(MLTextWidget* w, const char* fontName)
     w->visibleLines = w->maxLines;
 }
 #pragma pop
+static inline void merge_flush_func_0043E200(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043E200 */
 
@@ -265,6 +273,7 @@ extern void GuiScrollBarWidget_SetValues(GuiWidget43BEF0* self, unsigned char mo
 #define GuiScrollBarWidget_SetValues(a0, a1, a2, a3, a4) (GuiScrollBarWidget_SetValues((void *)(a0), (int)(a1), (a2), (a3), (a4))) /* merge_units */
 
 
+
 /* Synchronize the optional scroll bar with the scroll position and line count. */
 void GuiMLTextWidget_UpdateScrollBars(MLTextWidget* self) {
     if (self->scrollBar != 0) {
@@ -273,6 +282,7 @@ void GuiMLTextWidget_UpdateScrollBars(MLTextWidget* self) {
     }
 }
 #undef GuiScrollBarWidget_SetValues /* merge_units */
+static inline void merge_flush_func_0043E290(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043E290 */
 
@@ -285,6 +295,7 @@ extern void GuiScrollBarWidget_SetValues(void* t, int a, int pos, int b, int len
 #define GuiScrollBarWidget_SetValues(a0, a1, a2, a3, a4) (GuiScrollBarWidget_SetValues((a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
 
+
 /* vtable slot 7: base behaviour (sets flag 0x8 and forwards to children), then refresh the scroll bar. */
 void GuiMLTextWidget_onWake(MLTextWidget* s, float x) {
     GuiWidget_onWake(s, x);
@@ -292,6 +303,7 @@ void GuiMLTextWidget_onWake(MLTextWidget* s, float x) {
         GuiScrollBarWidget_SetValues(s->scrollBar, 0, s->scrollPos, 0, s->lines.count - s->visibleLines);
 }
 #undef GuiScrollBarWidget_SetValues /* merge_units */
+static inline void merge_flush_func_0043E2E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043E2E0 */
 
@@ -315,10 +327,12 @@ void* Gui_Manager(void);
 #define Gui_Manager() ((void *)Gui_Manager()) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void* GuiManager_GetFont(void* mgr, int name);
 #endif /* merge_units */
 #define GuiManager_GetFont(a0, a1) ((void *)GuiManager_GetFont((int)(a0), (a1))) /* merge_units */
+
 
 
 GuiTextBox* cTextArea_ctor(void* p, int x, int y, int w, int h, void* font, char* color); /* text box ctor */
@@ -327,6 +341,7 @@ W_43E330* GuiWidget_FindChildPartial(void* o, int id); /* find child by id */
 int cFont_GetCharH(void* p);
 #endif /* merge_units */
 #define cFont_GetCharH(a0) (cFont_GetCharH((int)(a0))) /* merge_units */
+
 
 
 void GuiMLTextWidget_onAdd(MLTextWidget* o);
@@ -352,5 +367,100 @@ void GuiMLTextWidget_onAdd(MLTextWidget* o)
 #undef Gui_Manager /* merge_units */
 #undef GuiManager_GetFont /* merge_units */
 #undef cFont_GetCharH /* merge_units */
+static inline void merge_flush_func_0043E330(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043E330 */
+
+/* merge_units: begin guiMLTextWidget_43E4C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+extern "C" void GuiWidget_onInput();
+extern "C" void GuiWidget_FindPrevFocus();
+extern "C" void GuiWidget_FindNextFocus();
+extern "C" void GuiWidget_FindLastFocus();
+extern "C" void GuiWidget_FindFirstFocus();
+extern "C" void GuiWidget_onAction();
+extern "C" void GuiWidget_onLoseFocus();
+extern "C" void GuiWidget_onGainFocus();
+extern "C" void GuiWidget_onAdvanceTime();
+extern "C" void GuiWidget_onSleep();
+extern "C" void GuiWidget_onMessage();
+extern "C" void GuiWidget_onDeactivate();
+extern "C" void GuiWidget_onActivate();
+extern "C" void GuiWidget_Load();
+extern "C" void GuiMLTextWidget_GetClassName();
+extern "C" void GuiMLTextWidget_IsClass();
+extern "C" void GuiMLTextWidget_onRender();
+#if 0 /* merge_units */
+extern "C" void GuiMLTextWidget_onRemove();
+#endif /* merge_units */
+#define GuiMLTextWidget_onRemove(a0) (GuiMLTextWidget_onRemove((MLTextWidget *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void GuiMLTextWidget_onWake();
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void GuiMLTextWidget_onAdd();
+#endif /* merge_units */
+#define GuiMLTextWidget_onAdd(a0) (GuiMLTextWidget_onAdd((MLTextWidget *)(a0))) /* merge_units */
+
+extern void * const D_004E1040[];
+#if 0 /* merge_units */
+void GuiMLTextWidget_Clear(void* self);
+#endif /* merge_units */
+#define GuiMLTextWidget_Clear(a0) (GuiMLTextWidget_Clear((MLTextWidget *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+void std_list_charPtr_dtor(void* p, int flag);
+#endif /* merge_units */
+void* std_list_charPtr_dtor(void* self, short deleteFlag); /* merge_units */
+#define std_list_charPtr_dtor(a0, a1) ((void)std_list_charPtr_dtor((a0), (short)(a1))) /* merge_units */
+
+
+void* GuiWidget_dtor(void* self, short flag);
+void operator_delete(void* p);
+}
+typedef struct S_E4C0 { void* vt; char pad[0x6C]; char m70[0xC]; int x7C; } S_E4C0;
+extern "C" S_E4C0* GuiMLTextWidget_dtor(S_E4C0* self, short flag)
+{
+    if (self) {
+        self->vt = ((char*)D_004E1040);
+        self->x7C = 0;
+        GuiMLTextWidget_Clear(self);
+        {
+            void* m = self->m70;
+            if (m)
+                std_list_charPtr_dtor(m, 0);
+        }
+        GuiWidget_dtor(self, 0);
+        if (flag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004E1040[24] = { (void*)0x0, (void*)0x0, (void*)GuiMLTextWidget_dtor, (void*)GuiMLTextWidget_onAdd, (void*)GuiMLTextWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMLTextWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiMLTextWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMLTextWidget_GetClassName, (void*)GuiMLTextWidget_IsClass, (void*)0x0 };
+#undef GuiMLTextWidget_onRemove /* merge_units */
+#undef GuiMLTextWidget_onAdd /* merge_units */
+#undef GuiMLTextWidget_Clear /* merge_units */
+#undef std_list_charPtr_dtor /* merge_units */
+static inline void merge_flush_guiMLTextWidget_43E4C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end guiMLTextWidget_43E4C0 */
+
+/* merge_units: begin guiMLTextWidget_43E550 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#define std_list_deleter_voidPtr_erase_listdeleter_listdeleter std_list_deleter_voidPtr_erase_listdeleter_listdeleter__mu_guiMLTextWidget_43E550 /* merge_units */
+#include "obj_list_dtor.h"
+#undef std_list_deleter_voidPtr_erase_listdeleter_listdeleter /* merge_units */
+#define std_list_deleter_voidPtr_erase_listdeleter_listdeleter(a0, a1, a2, a3) (std_list_deleter_voidPtr_erase_listdeleter_listdeleter((int *)(a0), (MLTextLineList *)(a1), (MLTextLine * *)(a2), (MLTextLine * *)(a3))) /* merge_units */
+
+/* Destroy an object list: erase all nodes, optionally delete. */
+DEFINE_OBJ_LIST_DTOR(std_list_charPtr_dtor)
+#undef std_list_deleter_voidPtr_erase_listdeleter_listdeleter /* merge_units */
+static inline void merge_flush_guiMLTextWidget_43E550(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end guiMLTextWidget_43E550 */

@@ -209,6 +209,27 @@ class PinnedPrototypeTests(unittest.TestCase):
         self.assertIn(mac, blocks[3])
         self.assertNotIn(mac, blocks[4])
 
+    def test_header_redeclaring_a_function_is_renamed_away(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "hc.h").write_text(
+                "typedef struct Tag { int a; } Tag;\nextern \"C\" int f(int* p, Tag t);\n"
+                "#define CALLF(x, t) f(x, t)\n")
+            a = chunk("func_00100000", "typedef struct Al { int a; } Al;\n"
+                      "extern void* f(char* p, Al t);\nvoid g(char* p, Al t) { f(p, t); }\n")
+            b = chunk("func_00100010", "#pragma cplusplus on\n#include \"hc.h\"\n"
+                      "extern \"C\" void k(int* p, Tag t) { CALLF(p, t); }\n", True)
+            c = chunk("func_00100020", "#pragma cplusplus on\n#include \"hc.h\"\n"
+                      "extern \"C\" void m(int* p, Tag t) { f(p, t); }\n", True)
+            text = mu.synthesize([a, b, c], Path(d), True, "t", cast=True)
+        mac = "#define f(a0, a1) ((int)f((char *)(a0), (*(Al *)&(a1)))) /* merge_units */\n"
+        blocks = text.split("/* merge_units: begin ")
+        self.assertIn("#define f f__mu_func_00100010 /* merge_units */\n#include \"hc.h\"\n"
+                      "#undef f /* merge_units */\n" + mac, blocks[2])
+        self.assertIn(mac, blocks[3])
+        self.assertNotIn("#include", blocks[3])
+
 
 class LooseCallMacroTests(unittest.TestCase):
     def test_unprototyped_and_variadic_calls_cast_word_arguments(self):

@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiAgentInfo: 14 files, 00364D20-003652D0
+ * SFOGame/Source/GuiAgentInfo: 23 files, 00364D20-00365C40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -91,7 +91,7 @@ extern "C" void cSplinedMotion_Scalar0To1_UpdateSplinePoints_2(Ch364D20* o)
         }
     }
 }
-static inline void merge_flush_func_00364D20(void) {} /* merge_units */
+static inline void merge_flush_cSplinedMotion_Scalar0To1_UpdateSplinePoints_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cSplinedMotion_Scalar0To1_UpdateSplinePoints_2 */
 
@@ -301,7 +301,7 @@ static inline void merge_flush_func_00365300(void) {} /* merge_units */
 extern "C" { char D_004BBA30[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BBA50[] = "basic_string: length_error"; }
 DEFINE_STRING_REPLACE_RANGE(String_Replace_365380, D_004BBA30, D_004BBA50, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00492F50, D_00492F58, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
-static inline void merge_flush_func_00365380(void) {} /* merge_units */
+static inline void merge_flush_String_Replace_365380(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end String_Replace_365380 */
 
@@ -321,7 +321,7 @@ static inline void merge_flush_func_00365380(void) {} /* merge_units */
 
 /* Assign one string to another. */
 DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_9)
-static inline void merge_flush_func_00365870(void) {} /* merge_units */
+static inline void merge_flush_std_basic_string_char_char_traits_char_assign_basicstringR_9(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_9 */
 
@@ -338,3 +338,132 @@ DEFINE_STRING_RESERVE(String_Reserve_365900, D_004BBA70, D_0049ADE0, 0x5C, D_004
 static inline void merge_flush_func_00365900(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00365900 */
+
+/* merge_units: begin func_00365C40 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+
+#include "stream_string_dtor.h"
+
+/* Destroy a string holder: free heap storage, optionally delete. */
+DEFINE_STREAM_STRING_DTOR(String_Dtor_365C40)
+static inline void merge_flush_func_00365C40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00365C40 */
+
+/* merge_units: begin func_00365D30 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "ptrvec_insert.h"
+
+extern "C" { char D_004BBAA0[] = "vector::insert length error\n"; }
+DEFINE_PTRVEC_INSERT(Vector_Insert_365D30, 0x1800000, 0xC00000, D_004BBAA0, D_0049AE50, 0x5C, D_0049AF00, 0x64)
+static inline void merge_flush_func_00365D30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00365D30 */
+
+/* merge_units: begin func_00366200 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "ptrvec_reserve.h"
+
+extern "C" { char D_004BBAC0[] = "vector::reserve length error\n"; }
+DEFINE_PTRVEC_RESERVE(Vector_Reserve_366200, 0x1800000, D_004BBAC0, D_0049AE50, 0x5C, D_0049AF00, 0x64)
+static inline void merge_flush_func_00366200(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00366200 */
+
+/* merge_units: begin func_00366450 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "vector_resize.h"
+
+/* Resize a vector of 60-byte elements. */
+DEFINE_RESIZE_ELEMENT(Elem60, 60)
+#pragma opt_common_subs off
+DEFINE_VECTOR_RESIZE(ChannelVector_Resize_366450, Elem60, std_vector_imp_cSkaSliderValue_insert, std_vector_imp_cSkaSliderValue_erase)
+#pragma opt_common_subs reset
+static inline void merge_flush_func_00366450(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00366450 */
+
+/* merge_units: begin std_vector_imp_cSkaSwitchValue_resize_3 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+
+/* Resize a vector of 8-byte elements. */
+DEFINE_RESIZE_ELEMENT(Elem8, 8)
+#pragma opt_common_subs off
+DEFINE_VECTOR_RESIZE(std_vector_imp_cSkaSwitchValue_resize_3, Elem8, std_vector_imp_cSkaSwitchValue_insert, std_vector_imp_cSkaSwitchValue_erase)
+#pragma opt_common_subs reset
+static inline void merge_flush_std_vector_imp_cSkaSwitchValue_resize_3(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_imp_cSkaSwitchValue_resize_3 */
+
+/* merge_units: begin std_vector_deleter_tQuip_dtor_4 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "vector_destroy_dtor.h"
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_tQuip_dtor_4, std_vector_deleter_tAchievementInfo_clear, D_004AA5B8)
+static inline void merge_flush_std_vector_deleter_tQuip_dtor_4(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_deleter_tQuip_dtor_4 */
+
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_10 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#define std_basic_string_char_char_traits_char_do_replace std_basic_string_char_char_traits_char_do_replace__mu_std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_10 /* merge_units */
+#include "short_string_replace.h"
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
+#define std_basic_string_char_char_traits_char_do_replace(a0, a1, a2, a3, a4, a5) ((ShortStr *)std_basic_string_char_char_traits_char_do_replace((SsoString *)(a0), (int)(a1), (int)(a2), (a3), (a4), (*(Allocator *)&(a5)))) /* merge_units */
+
+/* Replace a range of a string with another string. */
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_10)
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
+static inline void merge_flush_std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_10 */
+
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_9 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#define std_basic_string_char_char_traits_char_do_replace(a0, a1, a2, a3, a4, a5) ((ShortStr *)std_basic_string_char_char_traits_char_do_replace((SsoString *)(a0), (int)(a1), (int)(a2), (a3), (a4), (*(Allocator *)&(a5)))) /* merge_units */
+#pragma cplusplus on
+
+/* Calls std_basic_string_char_char_traits_char_do_replace(str, 0, size(str), a, b, tag). */
+extern "C" void std_basic_string_char_char_traits_char_assign_charP_charP_intP_9(ShortStr* str, int a, int b) {
+    ShortStrIterTag tag;
+    int size;
+    if (str->u.l.word & 1) {
+        size = str->u.l.length;
+    } else {
+        size = (unsigned char)str->u.s.len;
+    }
+    std_basic_string_char_char_traits_char_do_replace(str, 0, size, (const char*)a, (const char*)b, tag);
+}
+#undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
+static inline void merge_flush_std_basic_string_char_char_traits_char_assign_charP_charP_intP_9(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_9 */
+
+/* merge_units: begin std_vector_imp_cSkaSliderValue_erase_3 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "vector_erase_destroy.h"
+
+/* Erase a range from a vector of 60-byte elements. */
+DEFINE_ERASE_ELEMENT(Elem60Erase, 60)
+DEFINE_VECTOR_ERASE_DESTROY(std_vector_imp_cSkaSliderValue_erase_3, Elem60Erase, std_msl_copy_cSkaSliderValue_copy, cSkaSliderValue_dtor)
+static inline void merge_flush_std_vector_imp_cSkaSliderValue_erase_3(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_imp_cSkaSliderValue_erase_3 */

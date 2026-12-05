@@ -1,25 +1,51 @@
 /*
- * main/GuiMissionList: range (2 files, 002ACA00-002ACB70)
+ * SFOGame/Source/GuiMissionList: 4 files, 002AC900-002ACA00
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* headers shared by the blocks below */
+/* merge_units: begin func_002AC900 */
+#pragma push /* merge_units */
 #include "types.h"
+#include "name_id_compare.h"
 
-/* library prototypes shared by the blocks below (C linkage) */
-#include "SFOLobby_helpers.h"
-int strcmp(const void *, const void *);
+/* Compare two entries by their table names. */
+DEFINE_NAME_ID_COMPARE(GuiMissionList_Sort_AgentNames)
+static inline void merge_flush_func_002AC900(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AC900 */
+
+/* merge_units: begin func_002AC980 */
+#pragma push /* merge_units */
+/* Compare two entries by their table names. */
+DEFINE_NAME_ID_COMPARE(GuiMissionList_Sort_Agents)
+static inline void merge_flush_func_002AC980(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002AC980 */
 
 /* merge_units: begin func_002ACA00 */
 #pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+#define SFOLobbyList_GetSlot SFOLobbyList_GetSlot__mu_func_002ACA00 /* merge_units */
+#include "SFOLobby_helpers.h"
+#undef SFOLobbyList_GetSlot /* merge_units */
+#define SFOLobbyList_GetSlot(a0, a1) ((void *)SFOLobbyList_GetSlot((void *)(a0), (int)(a1))) /* merge_units */
+#if 0 /* merge_units */
+int strcmp(const void *, const void *);
+#endif /* merge_units */
+#define strcmp(a0, a1) (strcmp((const char *)(a0), (const char *)(a1))) /* merge_units */
+
+
 typedef struct It_002ACA00 { int id; int idx; int fl; } It_002ACA00;
 typedef struct S_002ACA00 { char pad0[0x11C]; void* p11C; } S_002ACA00;
 typedef struct E_002ACA00 {
     int f0; char name[0x20]; int f24; char pad28[0x34 - 0x28]; int f34; int f38; char pad3C[0x44 - 0x3C]; int f44;
 } E_002ACA00;
+#if 0 /* merge_units */
 extern S_002ACA00* D_005065C0;
-#define SFOLobbyList_GetSlot(a0, a1) ((E_002ACA00 *)SFOLobbyList_GetSlot((a0), (a1))) /* merge_units */
+#endif /* merge_units */
+#define D_005065C0 (*(S_002ACA00 **)&D_005065C0) /* merge_units */
+
 int GuiMissionList_Sort_DisplayGames(const void* a, const void* b)
 {
     E_002ACA00* e1 = SFOLobbyList_GetSlot(D_005065C0->p11C, ((It_002ACA00*)a)->idx);
@@ -59,9 +85,11 @@ int GuiMissionList_Sort_DisplayGames(const void* a, const void* b)
         return r1 - r2;
     return strcmp(e1->name, e2->name);
 }
-#undef SFOLobbyList_GetSlot /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002ACA00(void) {}
+#undef SFOLobbyList_GetSlot /* merge_units */
+#undef strcmp /* merge_units */
+#undef D_005065C0 /* merge_units */
+static inline void merge_flush_func_002ACA00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002ACA00 */
 
@@ -121,6 +149,6 @@ extern "C" void GuiMissionList_UpdateLobbyList(S_002ACB70* self)
 
 #pragma opt_dead_assignments reset
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002ACB70(void) {}
+static inline void merge_flush_func_002ACB70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002ACB70 */

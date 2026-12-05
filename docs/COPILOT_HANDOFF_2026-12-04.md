@@ -1,5 +1,16 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## PAL and Korean region tracking
+
+ByteMatch now also tracks the PAL (`SCES_520.33`) and Korean (`SCKA_200.32`)
+retail executables, counting only existing US matches that carry over
+byte-for-byte (relocations must resolve consistently; no region-specific
+source was written). PAL: **13,769 / 14,348 functions (90.94% code)**;
+Korea: **13,471 / 14,348 (85.30% code)**. Method, hashes and caveats:
+[`docs/region_progress.md`](region_progress.md). Re-run
+`tools/region_progress.py` after each verified US build so the region
+reports follow unit merges.
+
 ## Void-to-value return merges (vu1)
 
 The merger now reconciles a function that one block declares `void` while

@@ -24,6 +24,9 @@ SCUS_*
 *.[eE][xX][eE]
 *.[dD][lL][lL]
 *.[zZ][iI][pP]
+*.7[zZ]
+/SCES_520.33
+/SCKA_200.32
 *.tar
 *.tar.gz
 *.tar.xz

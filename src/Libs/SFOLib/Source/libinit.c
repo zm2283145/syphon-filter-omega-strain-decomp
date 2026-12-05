@@ -51,6 +51,7 @@ extern "C" void* std_list_cParticleDefinitionPtr_dtor(void* self, short deleteFl
 
 typedef struct Obj_3A6240 { int pad0; int member; } Obj_3A6240;
 
+/* Deleting destructor for cParticleSystem: destroys its definition list, optionally frees. */
 extern "C" Obj_3A6240* cParticleSystem_dtor(Obj_3A6240* self, short deleteFlag)
 {
     if (self) {
@@ -88,6 +89,7 @@ extern "C" void cSkeletonDataBank_Clear(void* self);
 extern "C" void* std_list_cSkeletonDataBankEntryPtr_dtor(void* self, short deleteFlag);
 
 
+/* Deleting destructor for cSkeletonDataBank: clears it and destroys its entry list, optionally frees. */
 extern "C" void* cSkeletonDataBank_dtor(void* self, short deleteFlag)
 {
     if (self) {
@@ -121,6 +123,7 @@ extern char D_0053BBC0;
 extern void SFOPowerOffHandler(void);
 extern void SFOPowerOffThread(void);
 
+/* Sets up the power-off thread and CD power-off callback. */
 void SFOPreparePowerOff(void) {
     struct { int f10; int f14; int f18[3]; int f24[3]; int f30; char * f34; char * f38; int f3C; int f40; int f44[7]; } sl;
 
@@ -146,15 +149,9 @@ static inline void merge_flush_func_003A6390(void) {} /* merge_units */
 
 /* merge_units: begin SFOPowerOffHandler */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
 extern void iSignalSema(void);
 
+/* CD power-off callback: wakes the power-off thread. */
 void SFOPowerOffHandler(void) {
     iSignalSema();
 }
@@ -171,6 +168,7 @@ extern void SuspendThread_2(int a);
 extern int sceDevctl(const char* path, int mode, int a2, int a3, int t0, int t1);
 extern int sceCdPowerOff(int* status);
 
+/* Power-off thread: waits for the signal, shuts down the network device and powers off the console. */
 void SFOPowerOffThread(void)
 {
     int status;
@@ -244,7 +242,6 @@ static inline void merge_flush_func_003A6560(void) {} /* merge_units */
 /* merge_units: begin func_003A65F0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Startup helpers: memory init (mem.cc), library modules, DMA manager setup
  * (dmaman.cc) and overlay loading.
  */
@@ -263,6 +260,7 @@ extern int SFO_RequestOverlay(int);
 extern int cMemMan_Init_void(void);
 extern int cDmaMan_Init(void* mgr, int a1, int a2, int a3);
 
+/* Initialises the memory manager, IOP modules and DMA manager, then requests overlay 1. */
 int SFOLibInit(int a0) {
     cMemMan_Init_void();
     LibInitModules(a0);
@@ -279,6 +277,7 @@ int SFOLibInit_RequestCancel(int value) {
     return old;
 }
 
+/* Requests the given overlay. */
 int SFOLibInit_RequestOverlay(int overlay) {
     return SFO_RequestOverlay(overlay);
 }
@@ -295,6 +294,7 @@ extern void ezNetCtlInit(void);
 extern void ezNetCnfExit(void);
 extern void ezNetCtlExit(void);
 
+/* Loads or unloads the network configuration modules. */
 int SFOLibInit_RequestEzNetConfig(int load)
 {
     if (load) {
@@ -314,13 +314,7 @@ static inline void merge_flush_func_003A6680(void) {} /* merge_units */
 
 /* merge_units: begin func_003A6700 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Network IRX request; always succeeds. */
 int SFOLibInit_RequestNetworkIRX(void) {
     return 1;
 }
@@ -348,6 +342,7 @@ extern char D_004BC670;
 extern int D_0053BBA0;
 extern int D_0053BBA8;
 
+/* Loads the network IRX modules (once), then the network device, SMAP and lobby modules. */
 int Iop_LoadNetModules(int arg0) {
     if (D_004934A8 != 0) {
         if (D_004934B0 != 0) {
@@ -405,6 +400,7 @@ extern int sceCdMmode(int mode);
 extern int sceFsReset(void);
 extern char D_00493480[];
 
+/* Initialises the IOP (optionally rebooting it with a new image), sets the CD mode for the disc type and loads the controller IRX modules. */
 void LibInitModules(int flash)
 {
     sceSifInitRpc(0);

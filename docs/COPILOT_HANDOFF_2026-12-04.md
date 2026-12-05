@@ -1,5 +1,22 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Comment cleanup of the complete modules (cmt1)
+
+The 92 complete modules (one translation unit per original source file) get
+tidier comments: **1,095 one-line function descriptions** added above
+definitions, 97 stale comments (split/carry notes that no longer apply)
+removed and 57 reworded. The merge markers (`merge_units: begin` blocks,
+`#pragma push/pop` and flush stubs) stay, since the merger and audits still
+rely on them.
+Code is unchanged (90 files edited); still **4,187 units, 92 complete
+modules**.
+
+Verification: clean build. The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/cmt1/`.
+
 ## 23 more function names (nm8)
 
 Naming round 8 renames **23 `func_XXXXXXXX` functions** (6 high and 17

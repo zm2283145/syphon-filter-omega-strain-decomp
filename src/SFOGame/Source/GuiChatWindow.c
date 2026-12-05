@@ -12,6 +12,7 @@
 
 /* Factory: allocate, run the base constructor, set the vtable and members. */
 extern "C" { char D_004ABBA8[] = "guiWidget.hh"; }
+/* Widget factory for GuiNetContacts. */
 DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiNetContacts_Create, 0x168, D_004ABBA8, GuiMissionLobbyScreen_ctor, D_004DDC20,
                            GN_W(0x84, 4); GN_W(0x160, 0); GN_W(0x164, 0))
 static inline void merge_flush_func_002AEB90(void) {} /* merge_units */
@@ -52,6 +53,7 @@ extern void GuiMLTextWidget_UpdateScrollBars(O2AE*);
 #endif /* merge_units */
 #define GuiMLTextWidget_UpdateScrollBars(a0) (GuiMLTextWidget_UpdateScrollBars((void *)(a0))) /* merge_units */
 
+/* Appends a formatted "name: message" line (team chat in parentheses) to the chat text widget. */
 void GuiChatWindow_AddChatLine(O2AE* o, char* name, char* msg, int team) {
     char buf[0x80];
     unsigned char atEnd;
@@ -81,6 +83,7 @@ static inline void merge_flush_func_002AEC90(void) {} /* merge_units */
 
 /* Factory: allocate, run the base constructor, set the vtable. */
 extern "C" { char D_004ABC50[] = "guiWidget.hh"; }
+/* Widget factory for GuiChatWindow. */
 DEFINE_GUARDED_NEW_VT(ConcreteWidgetClassRep_GuiChatWindow_Create, 0x80, D_004ABC50, GuiMLTextWidget_ctor, D_004DDCE0)
 static inline void merge_flush_func_002AEDE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -99,13 +102,6 @@ static inline void merge_flush_func_002AEEA0(void) {} /* merge_units */
 
 /* merge_units: begin func_002AEF00 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
 char D_004ABC60[] = "GuiChatWindow";   /* "GuiChatWindow" */
 
 /* Class name getter: "GuiChatWindow". */

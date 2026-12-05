@@ -18,6 +18,7 @@ void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 void GuiLobbyScreen_ctor(void* self);
 }
 struct O349CA0 { void* vtable; char pad[0x80]; int a84; int a88; char pad8C[0x10]; int a9C; };
+/* Widget factory for GuiNetMessages. */
 extern "C" O349CA0* GuiNetMessages_Create(void)
 {
     O349CA0* p;
@@ -43,6 +44,7 @@ static inline void merge_flush_func_00349CA0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "guarded_new.h"
 
+/* Widget factory for GuiNetMessageArray. */
 DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiNetMessageArray_Create_void_2, 0xB4, D_004BA4A8, GuiNetMessageArray_ctor)
 static inline void merge_flush_func_00349D70(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -104,6 +106,7 @@ extern void * const D_004DEC30[];
 extern char D_004DF0B0[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for GuiDossiers: restores the vtables, runs the widget destructor, optionally frees. */
 extern "C" Vtable2Object* GuiDossiers_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
@@ -129,7 +132,6 @@ static inline void merge_flush_func_00349E20(void) {} /* merge_units */
 /* merge_units: begin func_00349E90 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * GuiDossiers class-name getter (vtable D_004DEC30 slot 19).
  */
 
@@ -156,13 +158,7 @@ static inline void merge_flush_func_00349EA0(void) {} /* merge_units */
 
 /* merge_units: begin func_00349ED0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Personnel screen item focus handler; nothing to do. */
 void GuiPersonnelScreen_ItemGainFocus(void) {
 }
 static inline void merge_flush_func_00349ED0(void) {} /* merge_units */
@@ -184,6 +180,7 @@ int cAgentData_GetUserName(void* ag);
 void GuiTextListWidget_AddItem(void* w, int text, int i, enum OnOff dis);
 int nGlobalization_GetString_charP(int id);
 int cAgentData_IsDossierUnlocked(void* self, int i);
+/* Fills the list with the local agent followed by every dossier, marking each as locked or unlocked. */
 void GuiDossiers_PopulateList(Self* self)
 {
     void* ag = cGameSystem_GetAgentData(g_Game, -1);
@@ -252,6 +249,7 @@ extern int sprintf(char*, const char*, ...);
 extern void GuiSlideShow_AddSlide(void*, int, char*, int, char*);
 void GuiDossiers_ItemAction(O_49FD0* o, int idx);
 }
+/* Opens the selected unlocked dossier: the local agent's info screen for entry 0, otherwise the dossier screen. */
 void GuiDossiers_ItemAction(O_49FD0* o, int idx)
 {
     int id = GuiTextListWidget_GetItemId(o->f48);
@@ -309,6 +307,7 @@ static inline void merge_flush_func_00349FD0(void) {} /* merge_units */
 #pragma cplusplus on
 
 extern "C" { char D_004BA640[] = "guiWidget.hh"; }
+/* Widget factory for GuiDossiers. */
 DEFINE_GUARDED_NEW_VT_PV(ConcreteWidgetClassRep_GuiDossiers_Create, 0x6C, D_004BA640, GuiPersonnelScreen_ctor, D_004DEC30)
 static inline void merge_flush_func_0034A240(void) {} /* merge_units */
 #pragma pop /* merge_units */

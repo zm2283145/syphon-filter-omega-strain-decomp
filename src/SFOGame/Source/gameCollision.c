@@ -31,6 +31,7 @@ typedef __int128 Q128;
 int nActivation_GetActivationFor(...);                
 }
 #pragma opt_common_subs off
+/* Refreshes the cached collision position from the owner (or the list itself) and looks up its activation. */
 extern "C" void cCollisionModelList_Game_Prepare(char * arg0) {
     Q128 *var_v0;
     char * temp_s0;
@@ -70,6 +71,7 @@ extern void * const D_004DA310[];
 extern char D_004DCF10[];
 void* cMessage_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for cHumanSeenMsg: restores the vtables, runs the cMessage destructor, optionally frees. */
 extern "C" Vtable2Object* cHumanSeenMsg_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {

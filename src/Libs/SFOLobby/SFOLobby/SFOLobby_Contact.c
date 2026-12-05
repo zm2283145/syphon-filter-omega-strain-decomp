@@ -18,6 +18,7 @@ int SFOLobby_RequestBuddyList(); /* merge_units */
 
 int SFOLobby_FindAgent(char * , int, int);
 
+/* Returns whether the agent is in the contact or buddy list, optionally refreshing the buddy list first. */
 int SFOLobby_ContactListContainsAgent(char * arg0, int arg1, int arg2) {
     if (arg2 != 0) {
         SFOLobby_GetMillisecs();
@@ -40,6 +41,7 @@ static inline void merge_flush_func_0044D670(void) {} /* merge_units */
 extern int D_004977B8;
 
 typedef struct PS0_0044D700 { char p0[9596]; int f257C; } PS0_0044D700;
+/* Refreshes the buddy list when forced or when the refresh interval has elapsed. */
 void SFOLobby_ContactUpdateMemberList(PS0_0044D700 *arg0, int arg1) {
     int temp_a0;
     int temp_s0;
@@ -72,6 +74,7 @@ extern int D_00497890;
 extern char SFOLobby_Callback_GetBuddyInvitations;
 
 typedef struct PS0_0044D780 { char p0[552]; int f228; int f22C; char p230[28]; int f24C; } PS0_0044D780;
+/* Requests the pending buddy invitations and waits for the reply. */
 void SFOLobby_ContactGetInvites(PS0_0044D780 *arg0) {
     int sp30[8];
     int temp_v0;
@@ -282,6 +285,7 @@ struct Req_44DB60 {
     int addType;
 };
 
+/* Returns whether the agent is already in the contact or buddy list. */
 static inline bool Has_44DB60(SFOLobby* self, int id)
 {
     if (SFOLobby_FindAgent(&self->pool150, id, 0)) return true;

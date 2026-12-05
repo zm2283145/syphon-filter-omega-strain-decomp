@@ -23,6 +23,7 @@ static inline void merge_flush_func_0020C8E0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "o1_tree_dtor.h"
 #pragma optimization_level 1
+/* Deleting destructor for the cSkaSwitchItem vector. */
 DEFINE_O1_TREE_DTOR(std_vector_deleter_cSkaSwitchItem_dtor, std_vector_deleter_cSkaSwitchItem_clear, std_vector_deleter_cSkaSwitchItem_data, std_vector_deleter_cSkaSwitchItem_alloc_void, std_vector_deleter_cSkaSwitchItem_cap_void, cAllocator_cSkaSwitchItem_deallocate)
 #pragma optimization_level reset
 static inline void merge_flush_func_0020C910(void) {} /* merge_units */
@@ -61,6 +62,7 @@ extern void* cSkaSwitchItem_dtor(void* p, short flags);
 
 extern void cMemMan_Deallocate(void* a, void* b, void* c, int d);
 #pragma optimization_level 1
+/* Destroys and frees a cSkaSwitchItem with timers disabled. */
 void opDelete_cSkaSwitchItemP_int_bool_charP_etc(void* p, void* pool, int destroy, void* file, int line)
 {
     int g[1];
@@ -131,6 +133,7 @@ void cAllocator_cSkaTransBLEND_construct(void*, void*, void*); /* merge_units */
 #define cAllocator_cSkaTransBLEND_construct(a0, a1, a2) (cAllocator_cSkaTransBLEND_construct((a0), (void *)(a1), (void *)(a2))) /* merge_units */
 
 #pragma optimization_level 1
+/* Allocates the vector and copy-constructs the range first to last into it. */
 void std_vector_imp_cSkaTransBLEND_init(VCAE0* v, ECAE0* first, ECAE0* last)
 {
     int x; int* px = &x; /* unused address-taken local: reproduces the retail 16-byte frame slot */
@@ -250,6 +253,7 @@ extern E_0020CC80* cAllocator_cSkaTransBLEND_allocate(void* alloc, unsigned int 
 
 #pragma push
 #pragma optimization_level 1
+/* Assigns the range first to last to the vector, reusing or reallocating storage. */
 void std_vector_imp_cSkaTransBLEND_do_assign(V* v, E_0020CC80* first, E_0020CC80* last)
 {
     unsigned int n;
@@ -338,6 +342,7 @@ int ColQuery_ExecuteSweepThunk(Res* r, int a, int b);
 float Libc_Atanf(float);
 void Camera_ZoomSweep(Cam* self, int unused, void* filter);
 }
+/* Converts a quaternion to a rotation matrix with VU0. */
 static inline void QToM(Mtx* m, V4* q) {
     Mtx* mm = m; V4* qp = q;
     __asm__ volatile(
@@ -349,6 +354,7 @@ static inline void QToM(Mtx* m, V4* q) {
         "sqc2 $vf0, 0x30(%0); sqc2 $vf8, 0x0(%0); sqc2 $vf9, 0x10(%0); sqc2 $vf10, 0x20(%0)"
         : : "r"(mm), "r"(qp) : "memory");
 }
+/* Returns the length of a vector. */
 static inline float Length(const V4& v)
 {
     float r = 0.0f;
@@ -368,9 +374,11 @@ static inline float Length(const V4& v)
     }
     return r;
 }
+/* Returns the field of view for a given zoom distance. */
 static inline float FovFor(float x) { return 2.0f * Libc_Atanf(1.0f / (x * D_004A3FD8)); }
 
 #pragma opt_common_subs off
+/* Sweeps a sphere from the camera toward its target and, on a hit, adjusts the zoom to the hit distance. */
 void Camera_ZoomSweep(Cam* self, int unused, void* filter)
 {
     Res res;
@@ -423,6 +431,7 @@ struct V_0020D130 {
  sqc2 vf1, 0x0(d)
  } }
 } __attribute__((aligned(16)));
+/* Returns the sum of two vectors. */
 static inline V_0020D130 Sum(const V_0020D130& a, const V_0020D130& b) { V_0020D130 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&a), "r"(&b) : "memory"); return c; }
 struct Box { V_0020D130 lo, hi;
     Box() {}
@@ -444,6 +453,7 @@ struct Sph {
 extern "C" {
 void Camera_ZoomBounds(Sph* s, Box* out);
 }
+/* Builds a bounding box around the sphere and its offset position, padded slightly. */
 void Camera_ZoomBounds(Sph* s, Box* out)
 {
     out->Reset();
@@ -478,6 +488,7 @@ struct V_0020D3E0 {
     V_0020D3E0(const Mtx_0020D3E0* m);
 } __attribute__((aligned(16)));
 struct Mtx_0020D3E0 { V_0020D3E0 r0, r1, r2, r3; };
+/* Converts a rotation matrix to a quaternion with VU0. */
 inline V_0020D3E0::V_0020D3E0(const Mtx_0020D3E0* m) {
     V_0020D3E0* o = this; const Mtx_0020D3E0* mm = m;
     int f;
@@ -616,6 +627,7 @@ inline float GetFB4() { return D_004A3FB4; }
 
 void Camera_UpdateZoom(Cam_0020D3E0* c, Mtx_0020D3E0* m, float fov);
 }
+/* Updates the camera zoom parameters from its matrix and field of view. */
 void Camera_UpdateZoom(Cam_0020D3E0* c, Mtx_0020D3E0* m, float fov)
 {
     c->b4 = 0;
@@ -649,7 +661,9 @@ static inline void merge_flush_func_0020D3E0(void) {} /* merge_units */
    (a 1-entry fixed list) first along the collision routine's base path, then towards the requested
    position, and returns the furthest collision-free position. */
 struct cVector;
+/* Copies a vector. */
 static inline void CopyA(cVector* d, const cVector* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(s), "r"(d) : "memory"); }
+/* Copies a vector. */
 static inline void CopyB(cVector* d, const cVector* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory"); }
 static inline cVector Sum_0020D680(const cVector& a, const cVector& b);
 static inline cVector Diff(const cVector& a, const cVector& b);
@@ -664,23 +678,39 @@ struct cVector {
     cVector operator*(float s) const { cVector r(*this, s); return r; }
     cVector operator-() const;
 } __attribute__((aligned(16)));
+/* Adds two vectors with VU0. */
 static inline void SumA(cVector* c, const cVector* a, const cVector* b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(c), "r"(a), "r"(b) : "memory"); }
+/* Returns the sum of two vectors. */
 static inline cVector Sum_0020D680(const cVector& a, const cVector& b) { cVector c; SumA(&c, &a, &b); return c; }
+/* Returns the sum of two vectors. */
 static inline cVector SumP(const cVector& a, const cVector& b) { const cVector* pa = &a; cVector c; SumA(&c, pa, &b); return c; }
+/* Subtracts two vectors with VU0. */
 static inline void DiffA(cVector* c, const cVector* a, const cVector* b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(c), "r"(a), "r"(b) : "memory"); }
+/* Returns the difference of two vectors. */
 static inline cVector Diff(const cVector& a, const cVector& b) { cVector c; DiffA(&c, &a, &b); return c; }
+/* Returns the difference of two vectors. */
 static inline cVector DiffP(const cVector& a, const cVector& b) { const cVector* pa = &a; cVector c; DiffA(&c, pa, &b); return c; }
+/* Returns the sum of two vectors. */
 static inline cVector operator+(const cVector& a, const cVector& b) { return Sum_0020D680(a, b); }
+/* Returns the difference of two vectors. */
 static inline cVector operator-(const cVector& a, const cVector& b) { return Diff(a, b); }
+/* Returns the sum of two vectors. */
 static inline cVector AddP(const cVector& a, const cVector& b) { return SumP(a, b); }
+/* Returns the difference of two vectors. */
 static inline cVector SubP(const cVector& a, const cVector& b) { return DiffP(a, b); }
+/* Negates a vector with VU0. */
 static inline void NegA(cVector* t, const cVector* v) { __asm__ volatile("lqc2 $vf1, 0x0(%1); vmulax.xyzw $ACC, $vf0, $vf0x; vmsubw.xyzw $vf1, $vf1, $vf0w; sqc2 $vf1, 0x0(%0)" : : "r"(t), "r"(v) : "memory"); }
+/* Returns the negated vector. */
 static inline cVector Neg(const cVector& v) { cVector t; NegA(&t, &v); return t; }
+/* Returns the negated vector. */
 inline cVector cVector::operator-() const { return Neg(*this); }
+/* Returns the sum of two vectors. */
 static inline cVector AddW(const cVector& x, const cVector& y) { return x + y; }
 extern "C" signed char D_004E1D88;
+/* Returns a vector scaled by s. */
 static inline cVector Scale(const cVector& v, float s) { return v * s; } /* guard of cVector::Zero()'s static */
 extern "C" cVector D_004E1D90;
+/* Returns a lazily initialised zero vector. */
 static inline const cVector& ZeroR()
 {
     if (!D_004E1D88) {
@@ -692,7 +722,9 @@ static inline const cVector& ZeroR()
     }
     return D_004E1D90;
 }
+/* Returns the zero vector. */
 static inline cVector Zero() { return ZeroR(); }
+/* Returns the zero vector. */
 static inline cVector ZeroW() { return Zero(); }
 struct cQuaternion { float x,y,z,w; } __attribute__((aligned(16)));
 struct cMatrix {
@@ -775,6 +807,7 @@ void cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc(Probe* s
 int ColQuery_ExecuteThunk(Probe* p, int a, int b);
 const cVector& CameraCol_Sweep(CameraCol* self, const cVector& target);
 }
+/* Sweeps the camera's collision spheres toward the target in two passes and returns the collision-free position. */
 const cVector& CameraCol_Sweep(CameraCol* self, const cVector& target)
 {
     self->hit = 0;
@@ -848,6 +881,7 @@ typedef struct CameraCol_0020DEE0 {
     V4 curB0;                /* +0xB0 */
 } CameraCol_0020DEE0;
 
+/* Linearly interpolates between two vectors. */
 static inline V4 CameraCol_Lerp(V4* b, V4* c, float s)
 {
     V4 l0;
@@ -866,6 +900,7 @@ static inline V4 CameraCol_Lerp(V4* b, V4* c, float s)
     return l0;
 }
 
+/* Sets the collision collection and blends the current value toward its target. */
 void CameraCol_SetCollection(CameraCol_0020DEE0* c, int unused, int collection, float t)
 {
     float a = 1.5001501f;
@@ -909,6 +944,7 @@ struct V_0020DF80 {
     V_0020DF80 operator-() const { V_0020DF80 t; __asm__ volatile("lqc2 $vf1, 0x0(%1); vmulax.xyzw $ACC, $vf0, $vf0x; vmsubw.xyzw $vf1, $vf1, $vf0w; sqc2 $vf1, 0x0(%0)" : : "r"(&t), "r"(this) : "memory"); return t; }
     void operator+=(const V_0020DF80& b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%0); vadd.xyz $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(&b), "r"(this) : "memory"); }
 } __attribute__((aligned(16)));
+/* Returns the sum of two vectors. */
 static inline V_0020DF80 Sum_0020DF80(const V_0020DF80& a, const V_0020DF80& b) { V_0020DF80 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&a), "r"(&b) : "memory"); return c; }
 struct Box_0020DF80 { V_0020DF80 lo, hi;
     void Extend(const V_0020DF80& p) { V_0020DF80* l = &lo; V_0020DF80* h = &hi; __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); lqc2 $vf3, 0x0(%2); vmini.xyz $vf1, $vf1, $vf3; vmax.xyz $vf2, $vf2, $vf3; sqc2 $vf1, 0x0(%0); sqc2 $vf2, 0x0(%1)" : : "r"(l), "r"(h), "r"(&p) : "memory"); }
@@ -938,10 +974,12 @@ struct CameraCol_0020DF80 {
     V_0020DF80 a;
     V_0020DF80 b;
 };
+/* Pads a bounding box by pad on every side. */
 static inline void Grow(Box_0020DF80* out, const V_0020DF80& pad) { out->lo += -pad; out->hi += pad; }
 extern "C" {
 void cGameCameraCollisionRoutine_ConstructTestObjectForFirstPassCull(CameraCol_0020DF80* c, Box_0020DF80* out);
 }
+/* Builds the bounding box of the camera's test points for the first culling pass. */
 void cGameCameraCollisionRoutine_ConstructTestObjectForFirstPassCull(CameraCol_0020DF80* c, Box_0020DF80* out)
 {
     V_0020DF80 off; off = V_0020DF80(c->ext, D_004A3F60);
@@ -962,13 +1000,7 @@ static inline void merge_flush_func_0020DF80(void) {} /* merge_units */
 
 /* merge_units: begin func_0020E210 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Returns the vector's data member. */
 void* std_vector_deleter_cVector_data(char* self) {
     return self + 8;
 }

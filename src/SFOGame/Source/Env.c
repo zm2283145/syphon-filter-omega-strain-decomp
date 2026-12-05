@@ -13,6 +13,7 @@
 #define VIFC_COPY(d, s) (*(d) = *(s))
 static char D_0049CA80[] = "vector::insert length error\n";
 struct E_00174B60 { int f0; };
+/* vector<cObjectId>::insert(pos, n, value). */
 DEFINE_VECTOR_INSERT_FILL_CSE(std_vector_imp_cObjectId_insert, E_00174B60, 0x1800000, 0xC00000, D_0049CA80, D_0049CAD8, 0x5C, std_swap_vectordeleterR_vectordeleterR_5, extern char D_0049CAC8[];, *tcount = 0; { E_00174B60* fp_ = tmp.data; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_0049CAC8, 0x64); } }, VIFC_ASSIGN, VIFC_COPY)
 static inline void merge_flush_func_00174B60(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -20,14 +21,8 @@ static inline void merge_flush_func_00174B60(void) {} /* merge_units */
 
 /* merge_units: begin func_00174FF0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
 struct std_vector_imp_cObjectId_insert_V;
+/* Swaps the contents of two vectors. */
 void std_swap_vectordeleterR_vectordeleterR_5(struct std_vector_imp_cObjectId_insert_V* va, struct std_vector_imp_cObjectId_insert_V* vb) {
     PtrVec* a = (PtrVec*)va;
     PtrVec* b = (PtrVec*)vb;
@@ -67,6 +62,7 @@ void std_swap_vectordeleterR_vectordeleterR_5(KV* a, KV* b);
 
 }
 
+/* vector<cObjectId>::reserve: grows the storage to n elements, aborting when n is too large. */
 extern "C" void std_vector_imp_cObjectId_reserve(KV* v, unsigned int n)
 {
     if (v->cap < n) {
@@ -130,6 +126,7 @@ static inline void merge_flush_player_175240(void) {} /* merge_units */
 
 /* merge_units: begin func_00175330 */
 #pragma push /* merge_units */
+/* Always reports that this is the player. */
 int Player_IsPlayer(void) {
     return 1;
 }

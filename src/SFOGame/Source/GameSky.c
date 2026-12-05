@@ -47,7 +47,9 @@ Sky* cSKYBOX_GOBJ_ctor(Sky* self);
 int cPopulation_Rewind(Reader* r, int tag);
 }
 
+/* Sets the four components of a vector. */
 static inline void SetV(V4* v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
+/* Advances the reader to the next 4-byte boundary. */
 static inline void Align(Reader* r)
 {
     int mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
@@ -55,6 +57,7 @@ static inline void Align(Reader* r)
         r->cur += 4 - mis;
 }
 
+/* Constructs the game sky object, reading its level id and named sky entries (position, rotation, flags) from the stream. */
 extern "C" Sky* cGameSky_ctor(Sky* self, int p0, int p1, Reader* r, int n)
 {
     int levelID;
@@ -127,6 +130,7 @@ static inline void merge_flush_func_001C5E50(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
+/* Destructor for cGameSky: restores the vtable and runs the skybox base destructor. */
 DEFINE_VTABLE_BASE_DTOR(cGameSky_dtor, D_004DAB20, cSKYBOX_GOBJ_dtor)
 static inline void merge_flush_func_001C6140(void) {} /* merge_units */
 #pragma pop /* merge_units */

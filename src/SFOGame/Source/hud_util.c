@@ -12,6 +12,7 @@ typedef union ScriptArg { int i; float f; void* p; } ScriptArg;
 typedef struct E_0ED0 { float v; float pad[3]; } E_0ED0;
 extern E_0ED0 D_004F8190[]; extern E_0ED0 D_004F8194[]; extern E_0ED0 D_004F8198[]; extern E_0ED0 D_004F819C[];
 extern unsigned char D_004F8230;
+/* Stores the night-vision lock colour (and optional alpha) for slot idx. */
 static inline void SetNVLockColor_0ED0(int idx, float f, int b, int g, int r)
 {
     D_004F8230 = 1;
@@ -22,6 +23,7 @@ static inline void SetNVLockColor_0ED0(int idx, float f, int b, int g, int r)
         D_004F819C[idx].v = b;
     }
 }
+/* Script native: sets a night-vision lock colour slot. */
 int Script_SetNVLockColor(ScriptArg* args)
 {
     int b[1];
@@ -48,6 +50,7 @@ extern B5fEnt D_004F80F4[];
 extern B5fEnt D_004F80F8[];
 extern B5fEnt D_004F80FC[];
 #define B5F_ARG(var, i) (*(int*)&(var) = args[i])
+/* Script native: sets a lock colour slot (alpha, red, green, blue). */
 int Script_SetLockColor(int* args) {
     int b;
     int g;
@@ -81,13 +84,7 @@ int Script_SetLockColor(int* args) {
 
 /* merge_units: begin func_00261080 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Constructor for a lock setting; nothing to initialize. */
 void* LockSetting_ctor(void* self) {
     return self;
 }
@@ -169,6 +166,7 @@ extern "C" void cIE_GOBJ_NextFrame();
 extern void * const D_004DC810[];
 void* cIE_GOBJ_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for cRADAR_GOBJ: restores the vtable, runs the cIE_GOBJ destructor, optionally frees. */
 extern "C" VtableObject* cRADAR_GOBJ_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {

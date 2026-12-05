@@ -27,7 +27,9 @@ struct V {
     }
 } __attribute__((aligned(16)));
 
+/* Copies a 16-byte vector with a quadword load/store. */
 static inline void CP(V* d, const V* s) { __asm__ volatile("lq %0, 0x0(%0); sq %0, 0x0(%1)" : "+r"(s) : "r"(d) : "memory"); }
+/* Returns whether a vector is zero. */
 static inline int IsZero(const V* v)
 {
     int k, fl;
@@ -51,12 +53,15 @@ static inline int IsZero(const V* v)
     }
     return r;
 }
+/* Normalizes a vector in place on VU0 and writes its original length. */
 static inline void NL_(V* pv, float* l) {
     __int128 t = 0;
     __asm__ volatile("lqc2 $vf1, 0x0(%1); vmul.xyz $vf2, $vf1, $vf1; vmulax.w $ACC, $vf0, $vf2x; vmadday.w $ACC, $vf0, $vf2y; vmaddz.w $vf3, $vf0, $vf2z; vsqrt $Q, $vf3w; vwaitq; vaddq.x $vf4, $vf0, $Q; vdiv $Q, $vf0w, $vf4x; vwaitq; vmulq.xyz $vf1, $vf1, $Q; sqc2 $vf1, 0x0(%1); qmfc2.ni %0, $vf4" : "+r"(t) : "r"(pv), "r"(l) : "memory");
     __asm__ volatile("sw %0, 0x0(%1)" : : "r"(t), "r"(l) : "memory");
 }
+/* Wrapper around NL_. */
 static inline void NLW(V* pv, float* l) { NL_(pv, l); }
+/* Returns the normalized copy of a vector and stores its length. */
 static inline V NormalizeLen(const V& in, float* len)
 {
     float* l = len;
@@ -65,17 +70,24 @@ static inline V NormalizeLen(const V& in, float* len)
     NLW(pv, l);
     return *pv;
 }
+/* Adds b to a. */
 static inline void AddTo(float& a, float b) { a += b; }
+/* Returns x squared. */
 static inline float Sq(float x) { return x * x; }
+/* Sets a float to zero. */
 static inline void ZeroF(float* p) { *p = 0.0f; }
+/* Returns the square root of x. */
 static inline float Sqrt(float x) { float r = 0.0f; __asm__ volatile("sqrt.s %0, %1" : "=f"(r) : "f"(x)); return r; }
+/* Returns the larger of two floats. */
 static inline float MaxF(float a, float b) { float r = 0.0f; __asm__ volatile("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
+/* Clamps x to the range [lo, hi]. */
 static inline float Clamp(float x, float lo, float hi) { float r = 0.0f; __asm__ volatile("max.s %0, %1, %2; min.s %0, %0, %3" : "+f"(r) : "f"(x), "f"(lo), "f"(hi)); return r; }
 
 extern "C" float Libc_Atan2f(float y, float x);
 extern "C" float Libc_Tanf(float x);
 extern "C" void nPhysics_CalculateInitialVelocityForTrajectory(V* out, const V* from, const V* to, V* extra, float g, float k, float minAng);
 
+/* Computes the launch velocity needed to reach a target point on a ballistic trajectory. */
 void nPhysics_CalculateInitialVelocityForTrajectory(V* out, const V* from, const V* to, V* extra, float g, float k, float minAng)
 {
     V e = *to - *from;

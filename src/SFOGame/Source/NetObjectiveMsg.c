@@ -18,6 +18,7 @@ extern void cNetObjectiveMsg_ObjectiveMsgCallback(void);
 #endif /* merge_units */
 int cNetObjectiveMsg_ObjectiveMsgCallback(); /* merge_units */
 
+/* Registers the objective net message fields and its receive callback. */
 unsigned char cNetObjectiveMsg_InitNet(void)
 {
     F6ObjNet s;
@@ -50,6 +51,7 @@ extern int D_0051F0B8;
 
 extern int Event_PackHeader(ObjEvt_e1*, int, int*, int, int, unsigned int, char*);
 extern char* strncpy(char*, const char*, unsigned int);
+/* Serializes an objective message, including its text, into the network buffer. */
 int cNetObjectiveMsg_Pack(ObjEvt_e1* self, int recv, int* outSize, int a3, int a4, unsigned int cap, char* buf)
 {
     int ret = -1;
@@ -87,6 +89,7 @@ extern void cMessage_ctor_cMessageNameR(void* msg, void* name);
 extern F1Ent2D7* cNetObj_GetNetSystem(int id);
 extern void QueueMessage_cMessageR_cSystemP_int_int(void* msg, void* queue, int a, int b);
 extern void* cMessage_dtor(void* msg, short flags);
+/* Network receive handler: rebuilds an objective message from the packet and queues it to the target object's system. */
 int cNetObjectiveMsg_ObjectiveMsgCallback(int a0, int a1, int a2, void* data)
 {
     if (!D_005723C8) D_005723C8 = 1;

@@ -107,6 +107,7 @@ int ezNetCtlSetCombination(char *fname, char *usrName)
     return r;
 }
 
+/* Asks the IOP ezNetCtl service to preload the named modem configuration; logs and fails if the RPC service is not running. */
 int ezNetCtlPreloadModemCnf(char *name)
 {
     char *res = ezNetCtl_rpcBuf;

@@ -161,6 +161,7 @@ static inline void FileHal_Copy(void* d0, void* s0, int n0)
     }
 }
 
+/* Rounds a byte count up to a whole CD sector. */
 static inline int RoundUpToSector(int n)
 {
     if (n % CD_SECTOR_SIZE == 0)

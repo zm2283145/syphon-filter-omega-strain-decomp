@@ -18,6 +18,7 @@ extern int D_00542D10;
 extern int D_004937C0[];
 extern int D_004937D0[];
 extern void XLib_UpdateCompMat(void* p);
+/* Uploads the single visibility test setup to VU memory. */
 void cBBoxMan_InitSingleVisibilityTest(void)
 {
     I4* vu = (I4*)0x11004000;
@@ -83,7 +84,6 @@ static inline void merge_flush_func_003C8BF0(void) {} /* merge_units */
 /* merge_units: begin func_003C8C40 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Script type key accessors for Message (just before message.cc).
  */
 
@@ -94,10 +94,12 @@ extern int D_00543610;          /* Message script type key */
 void cMessage_SOBJ_init(void) {
 }
 
+/* Returns a pointer to the cMessage script class id. */
 int* cMessage_SOBJ_getClassId(void) {
     return &D_00543610;
 }
 
+/* Returns the cMessage script class id. */
 int cMessage_getSOBJClassId(void) {
     return D_00543610;
 }
@@ -137,6 +139,7 @@ void std_list_deleter_tQueuedMessage_erase(EraseFileNode** result, EraseFileList
 
 
 }
+/* Destroys every pending queued message and clears the pending list. */
 extern "C" void ClearMessages(void)
 {
     C8Obj* obj;
@@ -177,10 +180,10 @@ static inline void merge_flush_func_003C8C70(void) {} /* merge_units */
 /* merge_units: begin func_003C8DE0 */
 #pragma push /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
-char* std_list_deleter_tQueuedMessage_generic_iterator_opMul(char** self); /* gsynth: defined below */
+char* std_list_deleter_tQueuedMessage_generic_iterator_opMul(char** self);
 typedef struct G6N3C { struct G6N3C* prev; struct G6N3C* next; } G6N3C;
-void std_advance_listdeleterR_int(G6N3C** pp, int n); /* gsynth: defined below */
-void std_list_deleter_tQueuedMessage_begin(Iter* out, PtrVec* v); /* gsynth: defined below */
+void std_advance_listdeleterR_int(G6N3C** pp, int n);
+void std_list_deleter_tQueuedMessage_begin(Iter* out, PtrVec* v);
 #pragma cplusplus on
 #define CMSG_NO_PROTOS
 #include "cmessage.h"
@@ -265,7 +268,9 @@ struct EraseFileList; /* merge_units */
 
 
 }
+/* Returns the pending queue entry at index i. */
 static inline QEntry* PendAt2(int i) { QNode* it; std_list_deleter_tQueuedMessage_begin(&it, &D_005435C0); std_advance_listdeleterR_int(&it, i); return std_list_deleter_tQueuedMessage_generic_iterator_opMul(&it); }
+/* Returns the pending queue entry at index i. */
 static inline QEntry* PendAt(int i) { return PendAt2(i); }
 /* pos is assigned twice: the first assignment orders the hoisted &D_005435E4
    ahead of &e->target in the loop preheader, the second keeps its stack store
@@ -277,9 +282,12 @@ static inline void PushActive(QEntry* e, TargetV* dst) {
  pos = (int)&D_005435E4;
  std_list_deleter_tQueuedMessage_insert(&result, &D_005435E0, &pos, e);
 }
+/* Clears the pending message list. */
 static inline void ClearPend() { int r; int first; int last; last = (int)&D_005435C4; first = (int)D_005435C8; std_list_deleter_tQueuedMessage_erase(&r, &D_005435C0, &first, &last); }
+/* Clears the active message list. */
 static inline void ClearActive() { int r; int first; int last; last = (int)&D_005435E4; first = (int)D_005435E8; std_list_deleter_tQueuedMessage_erase(&r, &D_005435E0, &first, &last); }
 
+/* Moves pending messages to the active list, then delivers each active message to its target and frees it. */
 extern "C" int DequeueMessages(void) {
  int i;
  int n = D_005435C0;
@@ -338,13 +346,6 @@ static inline void merge_flush_func_003C8DE0(void) {} /* merge_units */
 
 /* merge_units: begin func_003C92D0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
 /* Returns the address 8 bytes into the object pointed to by *self. */
 char* std_list_deleter_tQueuedMessage_generic_iterator_opMul(char** self) {
     return *self + 8;
@@ -356,6 +357,7 @@ static inline void merge_flush_func_003C92D0(void) {} /* merge_units */
 
 /* merge_units: begin func_003C92E0 */
 #pragma push /* merge_units */
+/* Advances a list iterator n steps forwards or backwards. */
 void std_advance_listdeleterR_int(G6N3C** pp, int n)
 {
     if (n >= 0) {
@@ -419,6 +421,7 @@ struct I8_003CA0E0Val; /* merge_units */
 
 
 
+/* Queues a clone of the message for the target, or handles it immediately in mode 1. */
 extern "C" int QueueMessage_cMessageR_cSystemP_int_int(MsgQC* m, ObjQC* target, int mode)
 {
     if (target) {
@@ -489,16 +492,20 @@ extern int D_005721A8;
 extern unsigned char D_005721D0;
 extern char D_004BD150[];
 }
+/* Returns this machine's client index in multiplayer, else 0. */
 static inline int CurrentPlayer(int id) {
  if(g_IsMultiplayer) {if(D_00494178==-1)NetGetMyClientIndex(&D_00494178,id); return D_00494178;}return 0;
 }
+/* Returns whether this machine is the network host (always true offline). */
 static inline int LocalAuth(){return g_IsMultiplayer?D_005721C0:1;}
+/* Appends a message and target to the pending queue. */
 static inline void Enqueue(int mode,CMsg* msg,TargetV* obj) {
  int result; QNode* pos; QEntry e;
  e.mode=mode;e.msg=msg;e.target=obj;
  pos=&D_005435C4;
  std_list_deleter_tQueuedMessage_insert(&result,&D_005435C0,&pos,&e);
 }
+/* Queues a message for a target, sending it over the network as its flags require and keeping a local copy when this machine should handle it. */
 extern "C" int QueueMessage_cMessageR_cSystemP_int(CMsg *arg0, TargetV *arg1, int arg2) {
     int temp_s0;
     int temp_s0_3;
@@ -717,9 +724,12 @@ typedef struct Pr3C { int first; void **second; } Pr3C;
 #pragma opt_common_subs off
 
 typedef struct SL3C { int r; char *n; int ret[2]; } SL3C;
+/* Returns the end iterator of the pending queue. */
 static inline int ite0(SL3C *s) { std_list_deleter_QueuedMessage_generic_iterator_ctor(&s->r, std_list_deleter_QueuedMessage_tail(&D_005435C0)); return s->r; }
 static inline void er1(char *n);
+/* Erases a node from the pending queue. */
 static inline void er0(SL3C *s, char *n) { s->n = n; List_Erase_3C9FE0(s->ret, &D_005435C0, &s->n); }
+/* Removes and frees the first pending message with the given name. */
 extern "C" int MsgQueue_EraseFirstPending(int *arg0) {
     char *var_s0;
     char *temp_a0;
@@ -762,23 +772,20 @@ static inline void merge_flush_func_003C99B0(void) {} /* merge_units */
 
 /* merge_units: begin message_3C9B20 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose04_types.h"
 
+/* Constructs a list iterator. */
 Word* std_list_deleter_QueuedMessage_generic_iterator_ctor(Word* self, int value) {
     self->value = value;
     return self;
 }
 
+/* Returns the end node of the list. */
 void* std_list_deleter_QueuedMessage_tail(char* self) {
     return self + 4;
 }
 
+/* Returns the first member of the compressed pair. */
 void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14(void* self) {
     return self;
 }
@@ -824,6 +831,7 @@ extern char D_005435C4;
 
 
 
+/* Counts the pending messages with the given name. */
 int MsgQueue_CountPending(int *arg0) {
     int sp4C;
     int var_s1;
@@ -856,10 +864,12 @@ static inline void merge_flush_func_003C9B50(void) {} /* merge_units */
 
 /* merge_units: begin MsgQueue_GetPendingSize */
 #pragma push /* merge_units */
+/* Returns the number of pending messages. */
 int MsgQueue_GetPendingSize(void) {
     return D_005435C0;
 }
 
+/* Returns the message's name. */
 int cMessage_Name(Word* self) {
     return self[1].value;
 }
@@ -870,6 +880,7 @@ static inline void merge_flush_MsgQueue_GetPendingSize(void) {} /* merge_units *
 /* merge_units: begin func_003C9C30 */
 #pragma push /* merge_units */
 extern int NetMessageField(void* hdr, void* dst, int size, int count);
+/* Registers the cMessage base net message fields. */
 unsigned char cMessage_RegisterFields(char* s) {
     unsigned char ok = 0;
     if (NetMessageField(s, s, 4, 1) != 0) goto out;
@@ -889,6 +900,7 @@ typedef union HdrEP { HdrBitsEP b; unsigned int raw; } HdrEP;
 typedef struct PacketEP { unsigned int hdr; int data; } PacketEP;
 typedef struct EventEP { char pad[0x18]; int type; } EventEP;
 extern unsigned int cDME_GetTime(int a);
+/* Writes an event packet header with its type and timestamp. */
 int Event_PackHeader(EventEP* e, int data, int a2, int a3, int a4, unsigned int size, void* buf)
 {
     HdrEP h;
@@ -919,6 +931,7 @@ extern void operator_delete(void*);
 
 extern int D_004DFD80;
 typedef struct cMessageD4 { void* vt; } cMessageD4;
+/* Deleting destructor for cMessage: resets the vtable, optionally frees. */
 cMessageD4* cMessage_dtor(cMessageD4* p, short flag)
 {
     if (p) {
@@ -1009,6 +1022,7 @@ extern int cDME_GetTime(int);
 
 
 
+/* Constructs a message with the given name, timestamping it when networked. */
 int cMessage_ctor_cMessageNameR(int a0, int a1) {
     int s0, v0, v1;
     int cond;
@@ -1050,6 +1064,7 @@ static inline void merge_flush_func_003C9E30(void) {} /* merge_units */
 #include "object_list_erase_file.h"
 
 extern "C" { char D_004BD198[] = "allocator.hh"; }
+/* Erases a range from the queued message list. */
 DEFINE_OBJECT_LIST_ERASE_RANGE_FILE(std_list_deleter_tQueuedMessage_erase, D_004BD198)
 static inline void merge_flush_func_003C9EA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1059,6 +1074,7 @@ static inline void merge_flush_func_003C9EA0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
+/* Erases one node from the queued message list. */
 DEFINE_OBJECT_LIST_ERASE_ONE_FILE(List_Erase_3C9FE0, D_004BD198)
 static inline void merge_flush_func_003C9FE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1166,17 +1182,12 @@ static inline void merge_flush_message_3CA0E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003CA2B0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Returns the second member of the compressed pair. */
 void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_9(char* self) {
     return self + 4;
 }
 
+/* Constructs an empty int-keyed tree with the given comparator. */
 Map* std_tree_pair_int_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR(Map* m, unsigned char* cmp) {
     m->count = 0;
     m->head = 0;
@@ -1185,6 +1196,7 @@ Map* std_tree_pair_int_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocat
     return m;
 }
 
+/* Constructs an empty queued message list. */
 List* std_list_deleter_tQueuedMessage_ctor(List* l) {
     l->count = 0;
     l->first = l->last = &l->first;
@@ -1212,6 +1224,7 @@ extern void operator_delete(void* p);
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 
 
+/* Deleting destructor for the queued message list. */
 void* std_list_tQueuedMessage_dtor(void* self, short del)
 {
     if (self) {
@@ -1248,6 +1261,7 @@ extern void std_list_deleter_tQueuedMessage_erase(int* out, void* self, int* fir
 #define std_list_deleter_tQueuedMessage_erase(a0, a1, a2, a3) (std_list_deleter_tQueuedMessage_erase((void *)(a0), (void *)(a1), (void *)(a2), (void *)(a3))) /* merge_units */
 
 
+/* Deleting destructor for the queued message list: erases all nodes, optionally frees. */
 void* std_list_imp_tQueuedMessage_dtor(void* self, short del)
 {
     if (self) {
@@ -1273,6 +1287,7 @@ static inline void merge_flush_func_003CA360(void) {} /* merge_units */
 
 /* merge_units: begin func_003CA3E0 */
 #pragma push /* merge_units */
+/* Returns the end iterator of the queued message list. */
 void std_list_deleter_tQueuedMessage_end(Iter* out, Tree* t) {
     out->p = &t->header;
 }
@@ -1293,6 +1308,7 @@ extern void operator_delete(void* p);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 
+/* Deleting destructor for the queued message list: erases all nodes, optionally frees. */
 TA3F0* std_list_deleter_tQueuedMessage_dtor(TA3F0* self, short del)
 {
     if (self) {
@@ -1318,6 +1334,7 @@ static inline void merge_flush_func_003CA3F0(void) {} /* merge_units */
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 typedef struct TB5C0 { int m0; void* m4; } TB5C0;
 extern void std_tree_pair_int_value_compare_cAllocator_pair_destroy_nodeP(TB5C0* t, void* n);
+/* Deleting destructor for the queued message assoc array: destroys its nodes, optionally frees. */
 TB5C0* cAssocArray_int_cLList_tQueuedMessage_dtor(TB5C0* t, short del)
 {
     if (t) {

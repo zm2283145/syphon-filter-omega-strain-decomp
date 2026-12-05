@@ -9,6 +9,7 @@
 #include "types.h"
 #pragma cplusplus on
 #pragma inline_depth(8)
+/* Placement new. */
 inline void* operator new(unsigned int, void* p) { return p; }
 #include "tstr_types.h"
 struct Q_266BA0 {
@@ -37,6 +38,7 @@ struct E_00266BA0 {
 };
 
 struct V_00266BA0 { unsigned int cap; unsigned int count; E_00266BA0* data; };
+/* Copy-constructs an element in place. */
 static inline void Construct_266BA0(E_00266BA0* p, const E_00266BA0* src)
 {
     new (p) E_00266BA0(*src);
@@ -53,6 +55,7 @@ void std_swap_vectordeleterR_vectordeleterR_24(PtrVec* a, PtrVec* b); /* merge_u
 #define std_swap_vectordeleterR_vectordeleterR_24(a0, a1) (std_swap_vectordeleterR_vectordeleterR_24((PtrVec *)(a0), (PtrVec *)(a1))) /* merge_units */
 
 }
+/* Inserts n copies of value at pos, growing the vector if needed. */
 extern "C" void std_vector_imp_TaserPoint_insert(V_00266BA0* v, E_00266BA0* pos, unsigned int n, const E_00266BA0* value)
 {
     unsigned int maxN;
@@ -165,13 +168,7 @@ static inline void merge_flush_func_00266BA0(void) {} /* merge_units */
 
 /* merge_units: begin func_00267230 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Swaps two vectors. */
 void std_swap_vectordeleterR_vectordeleterR_24(PtrVec* a, PtrVec* b) {
     if (a != b) {
         int t;
@@ -201,6 +198,7 @@ extern "C" char D_004A8250[];
 #endif /* merge_units */
 #define D_004A8250 ((char*)&D_004A8250) /* merge_units */
 
+/* Deleting destructor for the vector: frees its buffer, optionally frees itself. */
 extern "C" GuardedBuffer* std_vector_deleter_TaserPoint_dtor(GuardedBuffer* self, short deleteFlag)
 {
     if (self) {
@@ -221,6 +219,7 @@ static inline void merge_flush_func_00267270(void) {} /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
+/* Base destructor chain for cArray of cAirTaser pointers. */
 DEFINE_BASE_DTOR_CHAIN(cArray_cAirTaserPtr_dtor, std_vector_imp_cAirTaserPtr_1_dtor)
 static inline void merge_flush_func_00267360(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -242,10 +241,12 @@ static inline void merge_flush_func_002673C0(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern int std_vector_pod_int_reserve(int, int);
 
+/* Reserves capacity in the pointer vector. */
 int std_vector_cAirTaserPtr_reserve(int a0, int a1) {
     return std_vector_pod_int_reserve(a0, a1);
 }
 
+/* Constructs an empty pointer vector. */
 Rel* std_vector_cAirTaserPtr_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
@@ -334,6 +335,7 @@ extern "C" void cGOBJ_HandleMessage();
 extern void * const D_004DCA80[];
 void* cGOBJ_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for cNodeList: runs the cGOBJ destructor, optionally frees. */
 extern "C" VtableObject* cNodeList_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
@@ -360,6 +362,7 @@ typedef union ScriptArg {
     signed char c;
 } ScriptArg;
 extern int Global_AddMaterialProperties(int, unsigned char, int, signed char, int, int, unsigned char, float);
+/* Script command: adds material properties. */
 unsigned char Script_AddMaterialProperties_3(ScriptArg* args) {
     int id[1];
     int a[1];

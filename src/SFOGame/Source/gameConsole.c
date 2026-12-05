@@ -22,6 +22,7 @@ char** std_vector_charPtr_opIndex_uint_2(Vec_288510* v, int i);
 char* strchr(const char* s, int c);
 int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max);
 }
+/* Returns whether the memory card holds at least one valid saved agent file. */
 extern "C" unsigned char GuiTitleScreen_SavedAgentExists(void)
 {
     Wrap_288510* w = &g_MemCard;

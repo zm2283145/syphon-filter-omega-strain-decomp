@@ -6,14 +6,9 @@
 
 /* merge_units: begin func_004316E0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
+/* Returns the tree's root node pointer. */
 void* std_tree_pair_short_value_compare_root(char* self) {
     return self + 4;
 }
@@ -33,6 +28,7 @@ typedef struct R1Tree_004316F0 { int m0; void* m4; } R1Tree_004316F0;
 typedef struct R1Own_004316F0 { R1Tree_004316F0 tree; } R1Own_004316F0;
 extern void std_tree_pair_int_value_compare_dtor_void_5(R1Tree_004316F0* t, short del);
 extern void operator_delete(void* p);
+/* Deleting destructor for the int-to-net-object map: destroys the tree, optionally frees. */
 R1Own_004316F0* cAssocArray_int_tNetObjectPtr_dtor(R1Own_004316F0* o, short del)
 {
     if (o) {
@@ -63,6 +59,7 @@ struct Msg_0020E560 : ClonedMessageBase {
 extern "C" {
 char D_004BFBE0[] = "NetPlayGameMsg.hh";
 }
+/* Clones a play-game message. */
 DEFINE_MESSAGE_CLONE(cNetPlayGameMsg_Clone, Msg_0020E560, 0x24, D_004BFBE0, 0x10, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00431750(void) {}
@@ -108,6 +105,7 @@ extern int cNetPlayGameMsg_NetPlayGameMsgCallback();
 #define cNetPlayGameMsg_NetPlayGameMsgCallback() (cNetPlayGameMsg_NetPlayGameMsgCallback()) /* merge_units */
 
 
+/* Registers the play-game net message and its receive callback. */
 unsigned char cNetPlayGameMsg_InitNet(void) {
     int buf[4];
     unsigned char r = 0;
@@ -128,6 +126,7 @@ static inline void merge_flush_func_00431890(void) {}
 #define PACK_PRE(e) MP_I(e, 0x1C) = 0x40;
 #define PACK_BODY(e, b)
 
+/* Serializes a play-game message into the network buffer. */
 DEFINE_MESSAGE_PACK_PRE(cNetPlayGameMsg_Pack, 8, D_00582738, PACK_PRE, PACK_BODY)
 static inline void merge_flush_func_00431900(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -147,6 +146,7 @@ static inline void merge_flush_func_00431900(void) {} /* merge_units */
 #pragma cplusplus on
 extern "C" char D_004E0EE0[];
 extern "C" char D_004DFD80[];
+/* Clones a set-gobj message. */
 MSG_CLONE_BEGIN(cNetSetGobjMsg_Clone, 0x30, "NetSetGobjMsg.hh", 0x1A)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -176,6 +176,7 @@ void cGOBJ_SetHitpoints(void*, int, int);
 typedef struct T431A70 { char pad[8]; char done; char p1[3]; int id; int arg; } T431A70;
 #pragma push
 #pragma opt_propagation off
+/* Network receive handler: sets the hitpoints of the looked-up object. */
 extern "C" int cNetSetGobjMsg_NetSetGobjMsgCallback(int a0, int a1, int a2, T431A70* m) {
     NetRecvGuard g;
     if (D_005721D0) {

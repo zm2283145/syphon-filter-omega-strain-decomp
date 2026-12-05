@@ -21,6 +21,7 @@ extern int NetMessageField(void* f, void* buf, int size, int count);
 extern int NetRegisterMessage(void* t, int id, void* fn);
 extern int D_0051EE40;
 extern void cNetCalloutMsg_NetCalloutMsgCallback(void);
+/* Registers the cNetCalloutMsg net message fields. */
 unsigned char cNetCalloutMsg_InitNet(void)
 {
     struct { long long file; Cfg5270 cfg; } L;
@@ -48,6 +49,7 @@ static inline void merge_flush_GuiEquipmentModify_2C5270(void) {} /* merge_units
 #define MP_F(p, off) (*(float*)((char*)(p) + (off)))
 extern int nGlobalization_GetStringIndex(void* key);
 #define PACK_BODY(e, b) MP_U(b, 0x8) = MP_U(e, 0x24); MP_I(b, 0x10) = MP_I(e, 0x28); MP_F(b, 0x14) = MP_F(e, 0x2C); MP_F(b, 0x18) = MP_F(e, 0x30); MP_I(b, 0x1C) = MP_I(e, 0x44); MP_U(b, 0x9) = MP_U(e, 0x48); MP_U(b, 0xA) = MP_U(e, 0x49); MP_I(b, 0xC) = nGlobalization_GetStringIndex((char*)(e) + 0x34);
+/* Serializes a cNetCalloutMsg message into the network buffer. */
 DEFINE_MESSAGE_PACK(cNetCalloutMsg_Pack, 0x20, D_0051EE40, PACK_BODY)
 static inline void merge_flush_func_002C53A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -58,6 +60,7 @@ static inline void merge_flush_func_002C53A0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
+/* Base destructor for cNetCopyMsg. */
 DEFINE_VTABLE_BASE_DTOR(cNetCopyMsg_dtor, D_004DE110, cMessage_dtor)
 static inline void merge_flush_func_002C5460(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -74,6 +77,7 @@ void* cNetworkTransferNpc_ctor_cNetworkTransferNpcR(void* dst, void* src);
 extern char D_004DE110[];
 }
 struct Msg54C0 { void* vtable; char pad[0x20]; int value; char pad2[8]; char payload[0x10]; };
+/* Clones a cNetCopyMsg message. */
 extern "C" Msg54C0* cNetCopyMsg_Clone(Msg54C0* src)
 {
     Msg54C0* p;
@@ -269,6 +273,7 @@ typedef struct Payload2C5590 {
     unsigned char b2DC;
     char pad2DD[0x3];
 } Payload2C5590;
+/* Copy constructor for cNetworkTransferNpc. */
 void* cNetworkTransferNpc_ctor_cNetworkTransferNpcR(void* dst, void* src) {
     Payload2C5590* d = (Payload2C5590*)dst;
     Payload2C5590* s = (Payload2C5590*)src;

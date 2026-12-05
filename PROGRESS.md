@@ -1,6 +1,15 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-04, names round 8)
+## Latest verified snapshot (2026-12-04, complete-module comment cleanup)
+
+The 92 complete modules get **1,095 one-line function descriptions**, with
+97 stale comments removed and 57 reworded; merge markers stay and code is
+unchanged. Units stay at 4,187 (92 complete modules). The image keeps retail
+SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`,
+all 14,348 functions / 3,660,472 code bytes match, and data stays 339,640 /
+339,664. See the [December 4 handoff](docs/COPILOT_HANDOFF_2026-12-04.md).
+
+## Previous verified snapshot (2026-12-04, names round 8)
 
 Naming round 8 gives **23 more `func_XXXXXXXX` functions** evidence-backed
 names (for example `cPlaySoundMsg_Clone`, `cMatrix_GetAxes`), updating

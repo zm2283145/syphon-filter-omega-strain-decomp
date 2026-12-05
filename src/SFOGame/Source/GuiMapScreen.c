@@ -76,6 +76,7 @@ void GuiMapScreen_onAdd(GuiWidget464B30* self); /* merge_units */
 extern void * const D_004E18C0[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for GuiMapScreen: runs the widget destructor, optionally frees. */
 extern "C" VtableObject* GuiMapScreen_dtor_void_2(VtableObject* self, short deleteFlag)
 {
     if (self) {
@@ -102,7 +103,6 @@ static inline void merge_flush_func_00464820(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Not inside a known source-file range: after GuiGameScreen.cc (ends 0x0045F090),
  * before inventory.cc (starts 0x004702A0).
  */
@@ -110,6 +110,7 @@ static inline void merge_flush_func_00464820(void) {} /* merge_units */
 #include "types.h"
 
 
+/* Returns the class name "GuiMapScreen". */
 char* GuiMapScreen_GetClassName(void) {
     return "GuiMapScreen";
 }
@@ -144,6 +145,7 @@ void cMap_StartSeekCountdown(int a);
 int Gui_Canvas(void);
 void GuiWidget_SendMessage(W48C0* self, int a, int b, int c, int d);
 }
+/* Input handler: toggles the map, resets the camera or seeks to the next or previous objective depending on the button. */
 extern "C" int GuiMapScreen_onInput(W48C0* self, Ev48C0* e)
 {
     bool press = false;
@@ -258,7 +260,6 @@ static inline void merge_flush_func_00464B00(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Address lies after GuiGameScreen.cc (ends 0x0045F090); gui widget code.
  */
 
@@ -276,6 +277,7 @@ extern int GuiWidget_FindChild_charP(void* self, char* name);
 extern int GuiWidget_onWake(void* self);
 extern int GuiWidget_onAdd(void* self);
 
+/* Wakes the widget and activates the HUD's map. */
 int GuiMapScreen_onWake(GuiWidget464B30* self) {
     GuiWidget_onWake(self);
     self->unk4C = g_Hud->unk6A0;
@@ -300,6 +302,7 @@ static inline void merge_flush_GuiGameScreen_464B30(void) {} /* merge_units */
 
 /* Factory: allocate, run the base constructor, set the vtable. */
 extern "C" { char D_004C28C8[] = "guiWidget.hh"; }
+/* Widget factory for GuiMapScreen. */
 DEFINE_GUARDED_NEW_VT_PV(ConcreteWidgetClassRep_GuiMapScreen_Create, 0x50, D_004C28C8, GuiWidget_ctor, D_004E18C0)
 static inline void merge_flush_GuiGameScreen_464BB0(void) {} /* merge_units */
 #pragma pop /* merge_units */

@@ -7,13 +7,13 @@
 /* merge_units: begin func_00443E60 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Not inside a known source-file range: after SFOLobby_Support.cc (ends 0x00443100),
  * before SFOLobby_Wrap.cc (starts 0x00443EA0).
  */
 
 #include "types.h"
 
+/* Debug memory dump; compiled out in retail. */
 void SFOLobby_DumpMemInfo(void) {
 }
 static inline void merge_flush_func_00443E60(void) {} /* merge_units */

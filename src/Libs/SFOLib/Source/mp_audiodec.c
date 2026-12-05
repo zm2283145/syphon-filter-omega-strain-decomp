@@ -12,6 +12,7 @@ extern "C" {
 void FlushCache(int);
 int sceSifSetDma(Dma3F6630*, int);
 }
+/* Flushes the cache and DMAs a block to the IOP. */
 static inline void Send3F6630(void* src, void* dest, int size)
 {
     Dma3F6630 t;
@@ -23,6 +24,7 @@ static inline void Send3F6630(void* src, void* dest, int size)
     while (sceSifSetDma(&t, 1) == 0) {
     }
 }
+/* Sends up to two source blocks to the IOP sound buffer areas. */
 extern "C" int sendToIOP2area(void* self, char* dst, int len, char* dst2, int len2, char* src, int n1, char* src2, int n2)
 {
     if (len + len2 < n1 + n2) {
@@ -62,6 +64,7 @@ extern "C" int sendToIOP2area(void* self, char* dst, int len, char* dst2, int le
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct T6940 { char pad[0x48]; int base; int size; char pad2[8]; int off; } T6940;
+/* Computes the one or two ring-buffer areas (handling wraparound) available for sending. */
 void iopGetArea(int* p1, int* n1, int* p2, int* n2, T6940* t, int x)
 {
     int r;
@@ -98,6 +101,7 @@ void iopGetArea(int* p1, int* n1, int* p2, int* n2, T6940* t, int x)
 extern int audioDecFeedSpu(int, int);
 extern int sendToIOP(int);
 
+/* Sends pending audio to the IOP or feeds the SPU, depending on the stream kind. */
 void audioDecSendToIOP(int a0) {
     int a1, v0, v1;
     int cond;
@@ -131,6 +135,7 @@ ret:;
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
+/* Returns whether enough audio has been buffered to start playback. */
 int audioDecIsPreset(char * arg0) {
     unsigned char temp_v1;
 
@@ -151,6 +156,7 @@ int audioDecIsPreset(char * arg0) {
 /* merge_units: begin func_003F6B00 */
 #pragma push /* merge_units */
 typedef struct T6B00 { int state; unsigned char kind; char pad[0x2B]; unsigned int m30; int m34; int m38; int m3C; int m40; int m44; } T6B00;
+/* Commits n bytes written to the audio ring buffer, updating the preload state. */
 void audioDecEndPut(T6B00* t, int n)
 {
     if (t->state == 0) {
@@ -178,6 +184,7 @@ void audioDecEndPut(T6B00* t, int n)
 /* merge_units: begin func_003F6BE0 */
 #pragma push /* merge_units */
 typedef struct T6BE0 { int state; unsigned char kind; char pad[3]; char buf[0x28]; int m30; int m34; int m38; int m3C; int m40; } T6BE0;
+/* Returns the one or two writable areas of the audio ring buffer. */
 void audioDecBeginPut(T6BE0* t, int* p1, int* n1, int* p2, int* n2)
 {
     if (t->state == 0) {
@@ -216,16 +223,11 @@ void audioDecBeginPut(T6BE0* t, int* p1, int* n1, int* p2, int* n2)
 
 /* merge_units: begin func_003F6CD0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose04_types.h"
 
 extern int snd_ResetMovieSound(void);
 
+/* Resets the movie sound stream and the decoder's buffer state. */
 void audioDecReset(Unk3F6CD0* self) {
     snd_ResetMovieSound();
     self->unk00 = 0;
@@ -247,6 +249,7 @@ extern void snd_StartMovieSoundEx(char* buf, int pos, char* end, unsigned int a,
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+/* Starts movie sound playback. */
 void audioDecStart(S3F6D20* s)
 {
     if (s->mode != 3) {
@@ -267,6 +270,7 @@ typedef struct S3F6DC0 { int state; unsigned char mode; char p5[0xF]; int f14; i
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+/* Resumes movie sound playback. */
 void audioDecResume(S3F6DC0* s)
 {
     if (s->mode != 3) {
@@ -302,6 +306,7 @@ void audioDecPause(Timer3F6* self)
 #pragma push /* merge_units */
 extern int snd_CloseMovieSound(void);
 
+/* Closes the movie sound stream. */
 int audioDecDelete(void) {
     snd_CloseMovieSound();
     return 1;
@@ -313,6 +318,7 @@ int audioDecDelete(void) {
 #pragma push /* merge_units */
 typedef struct T6ED0 { int state; unsigned char kind; char pad[0x2B]; unsigned int m30; int m34; int m38; int m3C; int m40; int m44; int m48; int m4C; int m50; int m54; int m58; int m5C; } T6ED0;
 extern int snd_InitMovieSoundEx(int size, int a, int b, int c, int d, int kind);
+/* Initialises the audio decoder for the stream kind and opens the movie sound stream; returns success. */
 int audioDecCreate(T6ED0* t, int a, int b, unsigned char kind)
 {
     t->state = 0;
@@ -344,6 +350,7 @@ int audioDecCreate(T6ED0* t, int a, int b, unsigned char kind)
 #pragma push /* merge_units */
 extern int D_0055C210;
 
+/* Clears the display flag. */
 void endDisplay(void) {
     D_0055C210 = 0;
 }

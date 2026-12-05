@@ -192,6 +192,7 @@ extern void * const D_004E0960[];
 extern void * const D_004E09B0[];
 extern int D_00572130;
 
+/* Deleting destructor for GuiDecorator. */
 char * GuiDecorator_dtor(char * arg0, long long arg1) {
     char * temp_v0;
 
@@ -232,12 +233,6 @@ static inline void merge_flush_func_00416A00(void) {} /* merge_units */
 
 /* merge_units: begin func_00416A90 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose04_types.h"
 
 

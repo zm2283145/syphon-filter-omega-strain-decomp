@@ -113,6 +113,7 @@ extern "C" void cGOBJ_HandleMessage();
 extern void * const D_004D9F50[];
 extern "C" char D_004DA1D0[];
 typedef struct S_00178EF0 { void* vt; char pad[0x5C]; VDel* x60; } S_00178EF0;
+/* Deleting destructor for cGameSceneLight: runs the cGOBJ destructor, optionally frees. */
 extern "C" S_00178EF0* cGameSceneLight_dtor(S_00178EF0* self, short flag)
 {
     if (self) {
@@ -209,7 +210,6 @@ static inline void merge_flush_func_00178FD0(void) {}
 /* merge_units: begin func_00179000 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * cGameDirectionalLight script type registration and class helpers.
  */
 
@@ -226,10 +226,12 @@ void cGameDirectionalLight_SOBJ_init(void) {
     cScriptBase_declareParent(D_004EE8E0, D_004EE898);
 }
 
+/* Returns the cGameDirectionalLight script class id. */
 int cGameDirectionalLight_getSOBJClassId(void) {
     return D_004EE8D8;
 }
 
+/* Forwards a script message to the script interpreter as an event. */
 int cGameDirectionalLight_ScriptHandleMessage(int a0, int a1) {
     return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
 }
@@ -310,7 +312,6 @@ static inline void merge_flush_func_00179080(void) {}
 /* merge_units: begin func_001790B0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * cGameSceneLight script type registration and class helpers.
  */
 
@@ -323,10 +324,12 @@ void cGameSceneLight_SOBJ_init(void) {
     cScriptBase_declareParent(D_004EE8C0, D_004EE898);
 }
 
+/* Returns the cGameSceneLight script class id. */
 int cGameSceneLight_getSOBJClassId(void) {
     return D_004EE8B8;
 }
 
+/* Forwards a script message to the script interpreter as an event. */
 int cGameSceneLight_ScriptHandleMessage(int a0, int a1) {
     return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
 }
@@ -407,7 +410,6 @@ static inline void merge_flush_func_00179130(void) {}
 /* merge_units: begin func_00179160 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * cGameLight script type registration and class helpers.
  */
 
@@ -422,10 +424,12 @@ void cGameLight_SOBJ_init(void) {
     cScriptBase_declareParent(D_004EE8A0, *parent);
 }
 
+/* Returns the cGameLight script class id. */
 int cGameLight_getSOBJClassId(void) {
     return D_004EE898;
 }
 
+/* Forwards a script message to the script interpreter as an event. */
 int cGameLight_ScriptHandleMessage(int a0, int a1) {
     return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
 }
@@ -449,6 +453,7 @@ extern "C" void cGOBJ_Deactivate(C5Light* p);
 extern "C" void cGOBJ_Deactivate(void*); /* merge_units */
 #define cGOBJ_Deactivate(a0) (cGOBJ_Deactivate((void *)(a0))) /* merge_units */
 
+/* Deactivates the directional light object and its light source. */
 extern "C" void cGameDirectionalLight_Deactivate(C5Light* p) {
     cGOBJ_Deactivate(p);
     p->sub->Method30();
@@ -580,8 +585,11 @@ void cLightSrc_ctor_eLightSrcTypes_tRGBAR(GLt* l, int a, V4* c);
 void cVector_ctor_cVectorR(void* d, V4* s);
 GLight* cGameDirectionalLight_ctor(GLight* obj, LReader* r);
 }
+/* Reads a 32-bit value from the level data stream. */
 static inline int Read(LReader* r) { int v = *(int*)r->cur; r->cur += 4; return v; }
+/* Reads a float from the level data stream. */
 static inline void ReadFloat(LReader* r, float* out) { *out = *(float*)r->cur; r->cur += 4; }
+/* Aligns the level data stream to 4 bytes. */
 static inline void Align(LReader* r)
 {
     int rem;
@@ -589,6 +597,7 @@ static inline void Align(LReader* r)
     rem = (int)((unsigned long long)(unsigned int)ptr & 3);
     if (rem) r->cur = ptr + (4 - rem);
 }
+/* Constructs the directional light source from its colour and direction. */
 static inline GLt* MakeDir(GLt* p0, LRec& rec, V3& col, V4& dir, V4& tmp)
 {
     GLt* p = p0; /* separate copy (propagation off): retail moves the light into s3 inside the arm and back to v0 at the join */
@@ -603,6 +612,7 @@ static inline GLt* MakeDir(GLt* p0, LRec& rec, V3& col, V4& dir, V4& tmp)
 }
 #pragma push
 #pragma opt_propagation off
+/* Loads a cGameDirectionalLight from level data and registers its light source. */
 GLight* cGameDirectionalLight_ctor(GLight* obj, LReader* r)
 {
     volatile int id; /* volatile: retail stores the packed id to its stack slot and reloads it */
@@ -651,12 +661,12 @@ static inline void merge_flush_func_00179240(void) {} /* merge_units */
 /* merge_units: begin func_00179490 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Light parameter setter.
  */
 
 #include "gameLight_types.h"
 
+/* Sets the light source id. */
 void cLightSrc_SetId(GameLightParams* self, int value) {
     self->unk08 = value;
 }
@@ -669,6 +679,7 @@ static inline void merge_flush_func_00179490(void) {} /* merge_units */
 typedef struct E794 { int a; int b; } E794;
 typedef struct S794 { char pad0[0x1C]; unsigned char flag; char pad1[0x60-0x1D]; E794 e[16]; } S794;
 extern unsigned char g_LevelLightsDirty;
+/* Resets the scene light's 16 entries and marks level lights dirty the first time. */
 void cSceneLight_Init(S794* p) {
     unsigned int i;
     for (i = 0; i < 16; i++) {
@@ -687,7 +698,6 @@ static inline void merge_flush_func_001794A0(void) {} /* merge_units */
 /* merge_units: begin func_00179520 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Light parameter setters.
  */
 
@@ -696,6 +706,7 @@ void LightEffect_SetOuter(GameLightParams* self, float value) {
     self->unk14 = value;
 }
 
+/* Sets the light's inner value. */
 void LightEffect_SetInner(GameLightParams* self, float value) {
     self->unk10 = value;
 }
@@ -733,6 +744,7 @@ extern char D_004D9240[];
 extern char D_004D9280[];
 extern signed char D_0048A150;
 }
+/* Constructs a light source with a colour and position and caches the inverse squared colour length. */
 extern "C" DirLight* cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(DirLight* l, unsigned char a, V4c* c, V4c* pos, unsigned char b)
 {
     V4c v;
@@ -876,11 +888,17 @@ void cLightSrc_SetId(PLt* l, int id);
 float Libc_Cosf(float a);
 GLight_00179620* cGameSceneLight_ctor(GLight_00179620* obj, LReader* r);
 }
+/* Copies a 16-byte quadword. */
 static inline void Q16_00179620(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
+/* Converts degrees to radians. */
 static inline float Deg2Rad(float d) { return 0.017453292f * d; }
+/* Sets the point light's first range value. */
 static inline void SetA(PLt* l, float v) { l->f10 = v; }
+/* Sets the point light's second range value. */
 static inline void SetB(PLt* l, float v) { l->f14 = v; }
+/* Reads a byte from the level data stream. */
 static inline unsigned char ReadByte(LReader* r) { unsigned char v = *(unsigned char*)r->cur; r->cur++; return v; }
+/* Constructs the scene point light source from its colour, position and cone values. */
 static inline PLt* MakePoint(PLt* p0, LRec_00179620& rec, V3& col, V4& pos, V4& tmp, volatile int& id)
 {
     int i = id;
@@ -904,6 +922,7 @@ static inline PLt* MakePoint(PLt* p0, LRec_00179620& rec, V3& col, V4& pos, V4& 
 }
 #pragma push
 #pragma opt_propagation off
+/* Loads a cGameSceneLight from level data and registers its light source. */
 GLight_00179620* cGameSceneLight_ctor(GLight_00179620* obj, LReader* r)
 {
     volatile int id;
@@ -1032,6 +1051,7 @@ typedef struct SceneLight_00179B00 {
     unsigned char triggered; /* +0x64 */
 } SceneLight_00179B00;
 
+/* Returns whether the light object is active, enabled and not paused. */
 static inline bool IsLive(SceneLight_00179B00* o)
 {
     return o->active && o->enabled && !o->paused;
@@ -1066,6 +1086,7 @@ extern "C" void cGOBJ_Deactivate(C6Own_179B70*);
 #endif /* merge_units */
 #define cGOBJ_Deactivate(a0) (cGOBJ_Deactivate((void *)(a0))) /* merge_units */
 
+/* Deactivates the light object and its light source. */
 extern "C" void cGameLight_Deactivate(C6Own_179B70* self) {
     cGOBJ_Deactivate(self);
     self->obj->v10();
@@ -1104,7 +1125,6 @@ static inline void merge_flush_func_00179BB0(void) {}
 /* merge_units: begin func_00179BF0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Empty / constant virtual methods.
  */
 
@@ -1112,9 +1132,11 @@ static inline void merge_flush_func_00179BB0(void) {}
 void cGameLight_NextFrame(void) {
 }
 
+/* Load hook; nothing to do. */
 void cGameLight_Load(void) {
 }
 
+/* Init hook; nothing to do. */
 void cGameLight_Init(void) {
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -1142,6 +1164,7 @@ extern "C" void* cGOBJ_dtor(void* p, short flag);
 #endif /* merge_units */
 #define cGOBJ_dtor(a0, a1) (cGOBJ_dtor((a0), (a1))) /* merge_units */
 
+/* Deleting destructor for cGameLight: runs the cGOBJ destructor, optionally frees. */
 extern "C" E4Light* cGameLight_dtor(E4Light* p, short flag)
 {
     if (p != 0) {
@@ -1192,6 +1215,7 @@ extern char g_LevelLightsDirty;
 #define g_LevelLightsDirty (*(char*)&g_LevelLightsDirty) /* merge_units */
 
 extern "C" void cLightMan_RemoveLight(void*, Light_e1*);
+/* Destructor for a parallel light: disables it, marks lights dirty and optionally removes it from the light manager. */
 extern "C" Light_e1* cParallelLight_dtor(Light_e1* self, short reg)
 {
     if (self != 0) {
@@ -1231,6 +1255,7 @@ extern "C" char D_004DA0B0[];
 
 
 typedef struct S_00179D70 { void* vt; char pad[0x5C]; VDel* x60; } S_00179D70;
+/* Deleting destructor for cGameDirectionalLight: runs the cGOBJ destructor, optionally frees. */
 extern "C" S_00179D70* cGameDirectionalLight_dtor(S_00179D70* self, short flag)
 {
     if (self) {

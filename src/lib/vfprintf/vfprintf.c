@@ -153,6 +153,7 @@ __sbprintf(register FILE *fp, const char *fmt, va_list ap)
 	return (ret);
 }
 
+/* Formats output to a stream using the current reentrancy data. */
 int
 vfprintf(FILE *fp, const char *fmt0, va_list ap)
 {
@@ -160,6 +161,7 @@ vfprintf(FILE *fp, const char *fmt0, va_list ap)
 	return _vfprintf_r (fp->_data, fp, fmt0, ap);
 }
 
+/* Formatted output to a stream, including floating point. */
 int
 _vfprintf_r(struct _reent *data, FILE * fp, const char *fmt0, va_list ap)
 {
@@ -604,6 +606,7 @@ union double_union {
 #define word0(x) (x.i[1])
 #define Sign_bit 0x80000000
 
+/* Converts a double to a digit string for the e, f and g conversions. */
 char *
 cvt(struct _reent *data, double value, int ndigits, int flags, char *sign, int *decpt, int ch, int *length)
 {
@@ -647,6 +650,7 @@ cvt(struct _reent *data, double value, int ndigits, int flags, char *sign, int *
 	return (digits);
 }
 
+/* Writes an exponent suffix (e.g. e+05) and returns its length. */
 int
 exponent(char *p0, int exp, int fmtch)
 {

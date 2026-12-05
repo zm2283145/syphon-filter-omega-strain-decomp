@@ -36,6 +36,7 @@
         return p;                                                             \
     }
 extern "C" { char D_004B3560[] = "NetScoreMsg.hh"; }
+/* Clones a score message. */
 DEFINE_NET_MSG_CLONE1(cNetScoreMsg_Clone, 0x30, D_004B3560, 0x17, D_004DE5D0, NMC_W(0x24); NMC_W(0x28); NMC_W(0x2C))
 static inline void merge_flush_func_00316370(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -53,6 +54,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Msg316480*, void*, int, int)
 extern void* cMessage_dtor(void*, short);
 #pragma push
 #pragma opt_propagation off
+/* Network receive handler: rebuilds a score message from the packet and queues it to the target object's system. */
 int cNetScoreMsg_ScoreMsgCallback(int a0, int a1, int a2, void* packet) {
     Pk316480* arg = (Pk316480*)packet;
     if (!D_005723C8) D_005723C8 = 1;
@@ -86,6 +88,7 @@ typedef struct Proto_00316550 { int a; int b; int c; } Proto_00316550;
 extern int D_0052ACA8;
 extern int cNetScoreMsg_ScoreMsgCallback(int a0, int a1, int a2, void* packet);
 
+/* Registers the score net message fields and its receive callback. */
 NETREG_BEGIN(cNetScoreMsg_InitNet, Proto_00316550)
 NETREG_FIELD(a, 4, 1)
 NETREG_FIELD(b, 4, 1)
@@ -100,6 +103,7 @@ static inline void merge_flush_func_00316550(void) {} /* merge_units */
 #include "message_pack.h"
 #define PACK_BODY(e, b) MP_I(b, 0x8) = MP_I(e, 0x2C); MP_I(b, 0x10) = MP_I(e, 0x28); MP_I(b, 0xC) = MP_I(e, 0x24);
 
+/* Serializes a score message into the network buffer. */
 DEFINE_MESSAGE_PACK(cNetScoreMsg_Pack, 20, D_0052ACA8, PACK_BODY)
 static inline void merge_flush_func_00316600(void) {} /* merge_units */
 #pragma pop /* merge_units */

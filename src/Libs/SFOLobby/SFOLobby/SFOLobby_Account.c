@@ -7,7 +7,6 @@
 /* merge_units: begin SFOLobby_Account_4452D0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Address lies just before SFOLobby_Account.cc (starts 0x004452F0).
  */
 
@@ -15,10 +14,12 @@
 
 extern int D_004976D8;
 
+/* Returns the Medius world id. */
 int SFOMGCL_Get_MediusWorldID(void) {
     return D_004976D8;
 }
 
+/* Sets the Medius world id. */
 void SFOMGCL_Set_MediusWorldID(int value) {
     D_004976D8 = value;
 }
@@ -36,6 +37,7 @@ typedef struct Msg_4452F0 {
     char a[0x15];
     char b[0x11];
 } Msg_4452F0;
+/* Sends a Medius account logout request and waits for the reply. */
 int SFOLobby_AccountLogoutRequest(char* s)
 {
     Msg_4452F0 m;
@@ -77,6 +79,7 @@ typedef struct Msg_445420 {
     char c[0x20];
     char d[0x20];
 } Msg_445420;
+/* Sends a Medius account login request and waits for the reply. */
 int SFOLobby_AccountLoginRequest(char* s)
 {
     Msg_445420 m;
@@ -120,6 +123,7 @@ typedef struct Msg_445570 {
     char b[0x11];
     int t;
 } Msg_445570;
+/* Requests the server announcements and waits for the reply. */
 int SFOLobby_GetAnnouncements(char* s)
 {
     Msg_445570 m;
@@ -153,12 +157,7 @@ static inline void merge_flush_func_00445570(void) {} /* merge_units */
 /* merge_units: begin func_004456C0 */
 #pragma push /* merge_units */
 typedef struct O445 { char pad[0x1B8]; int f1b8; char pad2[0x90]; int f24c; char pad3[0x234]; char f484[0x11C]; signed char c5a0; char pad4[0x1E6F]; int f2410; char p2414[4]; char f2418[0x20]; } O445;
-int SFOLobby_GetPolicy(O445* o, int mode); /* gsynth: defined below */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
+int SFOLobby_GetPolicy(O445* o, int mode);
 
 
 #if 0 /* merge_units */
@@ -190,6 +189,7 @@ typedef struct R445 { char name[0x15]; char id[0x13]; int mode; } R445;
 extern int MediusGetPolicy(R445*, void*);
 extern void SFOLobby_Callback_GetPolicy();
 extern char D_004C0B60[];
+/* Requests the usage or privacy policy text and waits for the reply. */
 int SFOLobby_GetPolicy(O445* o, int mode) {
     R445 rec;
     char* s;
@@ -232,6 +232,7 @@ typedef struct Msg_445850 {
     char a[0x15];
     char b[0x11];
 } Msg_445850;
+/* Ends the Medius session if one is open, disconnects from the lobby server and resets the connection flags. */
 int SFOLobby_AccountLogOut(char* s)
 {
     Msg_445850 m;
@@ -323,6 +324,7 @@ extern int SFOLobby_AccountLogoutRequest(char*);
 
 extern int SFOLobby_MediusDisconnectMAS(void*);
 extern int SFOLobby_MediusConnectMLS(void*);
+/* Logs in with the given name and password, retrying after a forced logout if needed, then moves to the lobby server. */
 int SFOLobby_AccountLogIn(char* s, const char* a, const char* b)
 {
     strncpy(s + 0x243D, a, 0x20);
@@ -361,6 +363,7 @@ extern int SFOLobby_ServerTextFilter(S445B90*, char*, int);
 extern int MediusAccountRegistration(void*, void*);
 extern char D_004C0B50[];
 extern char SFOLobby_Callback_AccountRegistration[];
+/* Filters the name and registers a new Medius account, waiting for the reply. */
 int SFOLobby_AccountCreate(S445B90* s, char* arg1, char* arg2)
 {
     struct { char f40[0x15]; char f55[0x13]; int f68; char f6C[0x20]; char f8C[0x20]; } req;
@@ -416,6 +419,7 @@ void SFOLobbyList_ClearAndCompactList(int);
 int SFOLobby_SetCallback(char*, int);
 
 #pragma opt_common_subs off
+/* Leaves the account screen: frees its list and clears the callback. */
 void SFOLobby_AccountScreenExit(char* arg0) {
     int s = F_(arg0, 0x255C, int);
     int p;
@@ -441,6 +445,7 @@ static inline void merge_flush_func_00445DC0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Reads byte +0x2409 when state +0x255C is 3 (result unused). */
 typedef struct Obj_00445E60 { char pad00[0x2409]; volatile unsigned char flag; char pad[0x255C - 0x240A]; int state; } Obj_00445E60;
+/* Account screen intel hook; does nothing. */
 void SFOLobby_AccountScreenIntel(Obj_00445E60 *obj) {
     if (obj->state == 3) obj->flag;
 }
@@ -457,6 +462,7 @@ int SFOLobbyList_AllocList(int, int, int, int);
 int SFOLobby_SetCallback();                                  
 
 typedef struct PS0_00445E80 { char p0[9208]; int f23F8; int f23FC; int f2400; char p2404[344]; int f255C; } PS0_00445E80;
+/* Enters the account screen and allocates its list. */
 int SFOLobby_AccountScreenStart(PS0_00445E80 *arg0, int arg1, int arg2, int arg3, char * arg4) {
     if (arg0->f255C != 9) {
         return 0;

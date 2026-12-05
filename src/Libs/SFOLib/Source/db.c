@@ -14,6 +14,7 @@ void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void operator_delete(void* p);
 }
 typedef struct S_CC0F0 { unsigned char owns; char pad[3]; int len; void* buf; } S_CC0F0;
+/* Destructor for cDB: frees the owned buffer, optionally deletes the object. */
 extern "C" S_CC0F0* cDB_dtor(S_CC0F0* self, short flag)
 {
     if (self) {
@@ -37,14 +38,9 @@ static inline void merge_flush_func_003CC0F0(void) {} /* merge_units */
 
 /* merge_units: begin func_003CC1D0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose04_types.h"
 
+/* Constructor for cDB: clears its three fields. */
 Unk3CC1D0* cDB_ctor(Unk3CC1D0* self) {
     self->unk08 = 0;
     self->unk04 = 0;
@@ -126,6 +122,7 @@ extern void cGOBJ_HandleMessage();
 extern void * const D_004DFE40[];
 extern void* cGOBJ_dtor(void* self, short del);
 extern void operator_delete(void* p);
+/* Deleting destructor for SubScript: restores the vtable, runs the cGOBJ destructor, optionally frees. */
 TC1F0* SubScript_dtor(TC1F0* self, short del)
 {
     if (self) {

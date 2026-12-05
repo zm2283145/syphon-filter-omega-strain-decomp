@@ -7,15 +7,10 @@
 /* merge_units: begin guiWidget_420BA0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
 
+/* Returns the class name "GuiButtonWidget". */
 int GuiButtonWidget_GetClassName(void) {
     return (int)"GuiButtonWidget";
 }
@@ -44,6 +39,7 @@ static inline void merge_flush_func_00420BB0(void) {} /* merge_units */
 #pragma mpwc_relax on
 int GuiTextWidget_onWake();                                  
 
+/* Wakes the text widget and marks the attached object active. */
 void GuiButtonWidget_onWake(int arg0) {
     int temp_a0;
 
@@ -95,6 +91,7 @@ static inline void merge_flush_func_00420C20(void) {} /* merge_units */
 #pragma cplusplus on
 typedef struct Ev420C90 { unsigned short type; unsigned short f2; short p4; unsigned short f6; unsigned short f8; } Ev420C90;
 extern "C" void GuiWidget_SendMessage(void* w, void* src, int kind, int a, int b);
+/* Input handler: forwards the event to the widget's message target. */
 extern "C" int GuiButtonWidget_onInput(void* w, Ev420C90* e)
 {
     bool ok = e->type == 1 && e->f2 == 0 && e->f8 == 0x40 && e->f6 == 0;
@@ -120,6 +117,7 @@ extern char D_004E0C00[];
 void GuiTextWidget_ctor(void* self);
 }
 struct GN457510 { void* vtable; char pad[0x10]; unsigned short flags; };
+/* Widget factory for GuiButtonWidget. */
 extern "C" GN457510* ConcreteWidgetClassRep_GuiButtonWidget_Create(void)
 {
     GN457510* p;
@@ -142,7 +140,6 @@ static inline void merge_flush_func_00420D50(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Original translation unit: guiTextListWidget.cc. Functions are named by address
  * until real names are known.
  */

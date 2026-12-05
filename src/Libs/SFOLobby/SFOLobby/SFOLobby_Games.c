@@ -22,6 +22,7 @@ extern int D_00497890;    /* request timeout */
 extern char D_004C0EF0[]; /* "1" (message id) */
 extern char D_004C0F00[]; /* "SFOLobby_Games.cc" */
 extern char SFOLobby_Callback_GetGameInfo[];
+/* Returns whether v is non-zero. */
 static inline int NonZero44E060(int v) { return v != 0; }
 #pragma push
 #pragma opt_common_subs off
@@ -147,16 +148,11 @@ static inline void merge_flush_func_0044E280(void) {} /* merge_units */
 
 /* merge_units: begin func_0044E330 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
 extern int SFOMGCL_Update(int);
 
+/* Updates the game client. */
 int SFOLobby_GameIntel(void) {
     return SFOMGCL_Update(1);
 }
@@ -444,6 +440,7 @@ extern char D_00585F89;
 
 
 #pragma opt_common_subs off
+/* Starts the game client, creates a game hosted on this machine and becomes its host. */
 int SFOLobby_CreateGame(char* self, int a1, int a2, int a3)
 {
     char buf[0x48];
@@ -554,6 +551,7 @@ typedef struct Msg44EBD0 {
     int id;
 } Msg44EBD0;
 
+/* Returns the game data entry with the given id, or null. */
 inline Ent44 *Find44(Lobby44 *l, int id) {
     int n = l->list.count;
     int j;
@@ -567,6 +565,7 @@ inline Ent44 *Find44(Lobby44 *l, int id) {
     return NULL;
 }
 
+/* Periodically requests game info for agents whose cached game data is missing or stale. */
 void SFOLobby_CollectGameInfo(Lobby44 *arg0, List44 *arg1) {
     Msg44EBD0 msg;
     int now;
@@ -658,6 +657,7 @@ extern void SFOLobbyList_Append(L44EDC0*, E44EDC0*);
 extern void* memcpy(void*, const void*, unsigned int);
 extern void* memset(void*, int, unsigned int);
 
+/* Returns the game data entry with the given id, or null. */
 static inline E44EDC0* Find44EDC0(L44EDC0* list, int id)
 {
     int n;
@@ -674,6 +674,7 @@ static inline E44EDC0* Find44EDC0(L44EDC0* list, int id)
     return 0;
 }
 
+/* Updates or adds the cached game data for id and, if it changed, refreshes every lobby list. */
 void SFOLobby_RefreshGameData(S44EDC0* s, int id, int a2, int a3, int a4, void* name)
 {
     E44EDC0* e;
@@ -734,6 +735,7 @@ char * SFOLobbyList_GetSlot(char * , int);
                    
 
 typedef struct PS0_0044EFF0 { int f0; int f4; int f8; char pC[4]; int f10; char p14[4]; int f18; int f1C; char p20[4]; int f24; } PS0_0044EFF0;
+/* Copies the game data into each matching entry of a lobby list and flags it for update. */
 void SFOLobby_RefreshGameInfo(int d0, char * arg1, PS0_0044EFF0 *arg2) {
     int temp_s1;
     int var_s0;
@@ -771,6 +773,7 @@ int *SFOLobbyList_GetSlot(char * , int);
 
                     
 
+/* Returns the cached game data with the given id, or null. */
 int *SFOLobby_FindGameData(char * arg0, int arg1) {
     int *temp_v0;
     int temp_s1;

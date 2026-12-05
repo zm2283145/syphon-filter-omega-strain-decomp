@@ -18,6 +18,7 @@ extern int D_0052ACD0;
 struct Pk316D10;
 extern int cNetWeaponMsg_WeaponMsgCallback(int a0, int a1, int a2, struct Pk316D10* arg);
 
+/* Registers the weapon net message fields and its receive callback. */
 unsigned char cNetWeaponMsg_InitNet(void) {
     struct { int f20[2]; int f28; int f2C; int f30; int f34[3]; } sl;
     unsigned char var_s0;
@@ -38,6 +39,7 @@ static inline void merge_flush_func_00316BB0(void) {} /* merge_units */
 
 #define PACK_BODY(e, b) MP_S(b, 8) = MP_S(e, 0x2C); MP_I(b, 0xC) = MP_I(e, 0x30); MP_U(b, 0x10) = MP_U(e, 0x34); MP_I(b, 0x14) = MP_I(e, 0x38);
 
+/* Serializes a weapon message: header plus four payload words. */
 DEFINE_MESSAGE_PACK(cNetWeaponMsg_Pack, 0x18, D_0052ACD0, PACK_BODY)
 static inline void merge_flush_func_00316C80(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -55,6 +57,7 @@ extern void QueueMessage_cMessageR_cSystemP_int_int(Msg316D10*, void*, int, int)
 extern void* cMessage_dtor(void*, short);
 #pragma push
 #pragma opt_propagation off
+/* Network receive handler: rebuilds a weapon message from the packet and queues it to the target object's system. */
 int cNetWeaponMsg_WeaponMsgCallback(int a0, int a1, int a2, Pk316D10* arg) {
     if (!D_005723C8) D_005723C8 = 1;
     if (D_005721D0) {

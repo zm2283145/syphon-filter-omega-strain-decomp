@@ -6,12 +6,6 @@
 
 /* merge_units: begin func_00178B80 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 #include "loose00_types.h"
 
@@ -123,6 +117,7 @@ extern void cFileMan_Close(H178*);
 extern void* cFileMan_Read_void(H178*);
 extern void* cFileMan_dtor(void*, short);
 }
+/* Constructs a population: reads the level's .pop file into a newly allocated buffer. */
 extern "C" Population* cPopulation_ctor(Population* p, char* name, void* arg) {
     char buf[0x90];
     H178 h;

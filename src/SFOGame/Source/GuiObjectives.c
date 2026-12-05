@@ -62,10 +62,14 @@ extern void* Gui_Canvas(void);
 extern void GuiCanvas_SetFocus(void* s, W* w);
 }
 
+/* Sets or clears widget flag 4. */
 static inline void SetF4(W* w, bool on) { if (on) w->flags |= 4; else w->flags &= ~4; }
+/* Sets or clears widget flag 2. */
 static inline void SetF2(W* w, bool on) { if (on) w->flags |= 2; else w->flags &= ~2; }
+/* Sets or clears widget flag 2. */
 static inline void SetF2b(W* w, bool on) { if (on) w->flags |= 2; else w->flags &= ~2; }
 
+/* Switches to tab idx: highlights its tab and label, and moves focus to its list unless quiet. */
 extern "C" void GuiObjectives_SetActiveTab(P* p, int idx, int quiet)
 {
     int i;
@@ -156,6 +160,7 @@ void GuiArrayWidget_SetVisibleSize(L367D60* w, int a, int b);
 int sprintf(char* buf, const char* fmt, ...);
 }
 
+/* Sets the widget size. */
 static inline void SetSize(L367D60* w, float ww, float hh)
 {
     w->w = ww;
@@ -346,13 +351,20 @@ void GuiStartMenu_ReturnToMenu(S_368300* o);
 void GuiStartMenu_PopStartMenu(S_368300* o);
 int GuiObjectives_onInput(S_368300* o, Ev_368300* ev);
 }
+/* Returns whether the event is a button press. */
 static inline unsigned char Down_368300(Ev_368300* e) { unsigned char r = 0; if (e->type == 1 && e->b2 == 0) r = 1; return r; }
+/* Returns whether the event is a press of button b. */
 static inline unsigned char Btn_368300(Ev_368300* e, int b) { unsigned char r = 0; if (Down_368300(e) && e->btn == b) r = 1; return r; }
+/* Returns whether the event is a press of button b without modifiers. */
 static inline unsigned char Plain_368300(Ev_368300* e, int b) { unsigned char r = 0; if (Btn_368300(e, b) && e->b6 == 0) r = 1; return r; }
+/* Returns whether the event is a button press. */
 static inline bool Down2_368300(Ev_368300* e) { return e->type == 1 && e->b2 == 0; }
+/* Returns whether the event is a press of button b. */
 static inline bool Btn2_368300(Ev_368300* e, int b) { return Down2_368300(e) && e->btn == b; }
+/* Returns whether the event is a press of button b without modifiers. */
 static inline bool Plain2_368300(Ev_368300* e, int b) { return Btn2_368300(e, b) && e->b6 == 0; }
 
+/* Input handler: switches tabs, returns to or pops the start menu. */
 int GuiObjectives_onInput(S_368300* o, Ev_368300* ev)
 {
     if (Plain_368300(ev, 0x2000)) {
@@ -422,6 +434,7 @@ extern int g_Hud;
 extern char D_00587D00[];
 extern char D_00587D10[];
 
+/* Updates the objectives and the mission or par time display. */
 void GuiObjectives_onAdvanceTime(S368620* self, float dt) {
     char buf[32];
     float f;
@@ -486,6 +499,7 @@ extern int g_Hud;
 
 
 
+/* Wakes the widget, shows the mission or par time, updates the objectives and selects the first tab. */
 void GuiObjectives_onWake(S368620_00368760* self) {
     char buf[32];
     float f;
@@ -584,9 +598,12 @@ char* nGlobalization_GetString_charP(char* k);
 void GuiTextWidget_SetDisableWrap(W_3688C0* w, int v);
 void GuiObjectives_onAdd(O_3688C0* o);
 }
+/* Returns the widget if it is of the given type, else null. */
 static inline W_3688C0* Cast_3688C0(W_3688C0* w, void* t) { return w && w->IsA(t) ? w : 0; }
+/* Sets the widget colour. */
 static inline void SetC_3688C0(W_3688C0* w, V4_3688C0 c) { w->cB0.x = c.x; w->cB0.y = c.y; w->cB0.z = c.z; w->cB0.w = c.w; }
 
+/* Finds the child widgets and sets up their fonts, colours, row heights, par time and labels. */
 void GuiObjectives_onAdd(O_3688C0* o)
 {
     int i;
@@ -660,7 +677,6 @@ static inline void merge_flush_func_003688C0(void) {} /* merge_units */
 /* merge_units: begin func_00368E10 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * GuiObjectives constructor (vtable D_004DF5C0).
  */
 
@@ -707,6 +723,7 @@ struct O368E80 {
     void* vtable; char pad4[0x54]; int a58; int a5C; char pad60[0x18];
     int a78; int a7C; int pad80; int a84; unsigned char a88; unsigned char a89;
 };
+/* Widget factory for GuiObjectives. */
 extern "C" O368E80* ConcreteWidgetClassRep_GuiObjectives_Create(void)
 {
     O368E80* p;

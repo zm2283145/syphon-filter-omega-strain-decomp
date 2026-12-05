@@ -166,12 +166,6 @@ static inline void merge_flush_func_00229D30(void) {} /* merge_units */
 
 /* merge_units: begin func_00229E60 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose01_types.h"
 
 #if 0 /* merge_units */
@@ -187,6 +181,7 @@ extern int cMotionManager_InitStatics(void);
 #endif /* merge_units */
 
 
+/* Constructs the frontend system: system container base, hog file list and motion manager statics. */
 Unk229E60* cFrontendSystem_ctor(Unk229E60* self) {
     cSystemContainer_ctor_void(self);
     self->vtable = &D_004DB810;

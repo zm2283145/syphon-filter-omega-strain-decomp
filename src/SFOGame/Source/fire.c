@@ -7,18 +7,20 @@
 /* merge_units: begin func_00261BD0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Empty / constant virtual methods.
  */
 
 #include "types.h"
 
+/* Init hook; nothing to do. */
 void cFireObj_Init(void) {
 }
 
+/* Load hook; nothing to do. */
 void cFireObj_Load(void) {
 }
 
+/* Render hook; nothing to do. */
 void cFireObj_Render(void) {
 }
 static inline void merge_flush_func_00261BD0(void) {} /* merge_units */
@@ -58,6 +60,7 @@ extern void* cMessage_dtor(void* m, short flags);
 
 
 
+/* Sends a disable message for the fire and marks it unlit. */
 void cFireObj_Disable(S_261C90* s)
 {
     Msg_261C90 msg;
@@ -82,7 +85,6 @@ static inline void merge_flush_func_00261C90(void) {}
 #include "fireObj_types.h"
 
 /*
- * Matched functions (byte-identical with the retail executable).
  * cFireObj on/off virtuals.
  */
 
@@ -91,6 +93,7 @@ void cFireObj_NetEnable(FireLitState* self) {
     self->lit = 1;
 }
 
+/* Network disable: marks the fire unlit. */
 void cFireObj_NetDisable(FireLitState* self) {
     self->lit = 0;
 }
@@ -157,7 +160,6 @@ static inline void merge_flush_func_00261D60(void) {}
 /* merge_units: begin func_00261D90 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * cFireObj script type registration and class helpers.
  */
 
@@ -176,10 +178,12 @@ void cFireObj_SOBJ_init(void) {
     cScriptBase_declareParent(D_004F8318, *parent);
 }
 
+/* Returns the cFireObj script class id. */
 int cFireObj_getSOBJClassId(void) {
     return D_004F8310;
 }
 
+/* Forwards a script message to the script interpreter as an event. */
 int cFireObj_ScriptHandleMessage(int a0, int a1) {
     return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
 }
@@ -201,10 +205,12 @@ struct cVector {
     cVector& operator=(const cVector& o) { __int128 t; const cVector* ps = &o; asm volatile { lq t, 0(ps); sq t, 0(this) } return *this; }
 } __attribute__((aligned(16)));
 
+/* Subtracts two vectors with VU0. */
 static inline void SubV(cVector* r, const cVector* a, const cVector* b) {
     cVector* pr = r; const cVector* pa = a; const cVector* pb = b;
     asm volatile { lqc2 vf1, 0x0(pa); lqc2 vf2, 0x0(pb); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(pr) }
 }
+/* Adds two vectors with VU0. */
 static inline void AddV(cVector* r, const cVector* a, const cVector* b) {
     cVector* pr = r; const cVector* pa = a; const cVector* pb = b;
     asm volatile { lqc2 vf1, 0x0(pa); lqc2 vf2, 0x0(pb); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(pr) }
@@ -214,13 +220,19 @@ static inline void ScaleV(cVector* r, const cVector* a, float s) {
     int t; const cVector* pa = a; cVector* pr = r;
     asm volatile { .set noreorder; lqc2 vf1, 0x0(pa); mfc1 t, s; qmtc2.ni t, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(pr); .set reorder }
 }
+/* Returns a vector scaled by s. */
 static inline cVector ScaleR(const cVector& a, float s) { cVector r; cVector* p = &r; const cVector* q = &a; ScaleV(p, q, s); return r; }
+/* Returns a vector scaled by s. */
 static inline cVector operator*(const cVector& a, float s) { return ScaleR(a, s); }
+/* Returns the sum of two vectors. */
 static inline cVector operator+(const cVector& a, const cVector& b) { cVector r; AddV(&r, &a, &b); return r; }
 static inline cVector& operator-=(cVector& a, const cVector& b) { SubV(&a, &a, &b); return a; }
 
+/* Returns the absolute value of x. */
 static inline float Abs_FO(float x) { float r = 0.0f; asm { abs.s r, x } return r; }
+/* Returns the larger of two floats. */
 static inline float Max_FO(float a, float b) { float r = 0.0f; asm { max.s r, a, b } return r; }
+/* Returns the smaller of two floats. */
 static inline float Min_FO(float a, float b) { float r = 0.0f; asm { min.s r, a, b } return r; }
 
 struct FireSubclassIdView { int id; bool operator==(const FireSubclassIdView& o) const { int k = o.id; return id == k; } };
@@ -320,7 +332,9 @@ extern FireSubclassIdView g_HumanActorClassKey;
 extern cLList D_004F78DC;
 }
 
+/* Returns the human actor subclass key. */
 static inline const FireSubclassIdView& HumanKey() { return g_HumanActorClassKey; }
+/* Follows the owner, damages targets inside the fire's box and warns danger-aware targets near it. */
 extern "C" void cFireObj_NextFrame(cFireObj_00261DF0* self, float timeStep)
 {
     if (self->mEnabled) {
@@ -376,7 +390,6 @@ static inline void merge_flush_func_00261DF0(void) {} /* merge_units */
 /* merge_units: begin func_00262460 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Empty / constant virtual methods.
  */
 
@@ -392,6 +405,7 @@ static inline void merge_flush_func_00262460(void) {} /* merge_units */
 #pragma push /* merge_units */
 const float D_0048B0E0[2] = { 1.4013e-42f, 0.0f };
 typedef struct T262470 { char pad[0x60]; int v; } T262470;
+/* Sets the damage per second as a percentage of the base value. */
 void cFireObj_SetIntensity(T262470* p, float f) {
     p->v = (int)((float)(*(int*)D_0048B0E0) * f / 100.0f);
 }
@@ -421,6 +435,7 @@ void nGobjManager_GetNextId(int* out, int kind);
 void cGOBJ_ctor(void* p, int* id, int a, int* b);
 void nGobjManager_AddGOBJ(Fire24* p);
 }
+/* Constructor for an owned cFireObj: registers it with the object manager and sets its radius and intensity. */
 extern "C" Fire24* cFireObj_ctor_cGOBJP_float_float(Fire24* s, Own24* o, float r, float t)
 {
     int id;
@@ -511,20 +526,25 @@ struct cVector_002625B0 {
     }
 } __attribute__((aligned(16)));
 
+/* Adds two vectors with VU0. */
 inline void cVector_002625B0::VU0Add(cVector_002625B0& vecOut,const cVector_002625B0& vecIn0,const cVector_002625B0& vecIn1) { cVector_002625B0* pr=&vecOut; const cVector_002625B0* pa=&vecIn0; const cVector_002625B0* pb=&vecIn1; asm volatile { lqc2 vf1,0(pa); lqc2 vf2,0(pb); vadd.xyzw vf1,vf1,vf2; sqc2 vf1,0(pr) } }
+/* Subtracts two vectors with VU0. */
 inline void cVector_002625B0::VU0Subtract(cVector_002625B0& vecOut,const cVector_002625B0& vecIn0,const cVector_002625B0& vecIn1) { cVector_002625B0* pr=&vecOut; const cVector_002625B0* pa=&vecIn0; const cVector_002625B0* pb=&vecIn1; asm volatile { lqc2 vf1,0(pa); lqc2 vf2,0(pb); vsub.xyzw vf1,vf1,vf2; sqc2 vf1,0(pr) } }
+/* Returns the sum of two vectors. */
 inline cVector_002625B0 cVector_002625B0::operator+(const cVector_002625B0& vector) const
 {
     cVector_002625B0 result;
     VU0Add(result, *this, vector);
     return cVector_002625B0(result, (short)0);
 }
+/* Returns the difference of two vectors. */
 inline cVector_002625B0 cVector_002625B0::operator-(const cVector_002625B0& vector) const
 {
     cVector_002625B0 result;
     VU0Subtract(result, *this, vector);
     return cVector_002625B0(result, (short)0);
 }
+/* Scales a vector with VU0. */
 inline void cVector_002625B0::VU0Scale(cVector_002625B0& vecOut,const cVector_002625B0& vecIn,float scale) {
     const cVector_002625B0* source=&vecIn;
     cVector_002625B0* dest=&vecOut;
@@ -532,7 +552,9 @@ inline void cVector_002625B0::VU0Scale(cVector_002625B0& vecOut,const cVector_00
     asm volatile { .set noreorder; lqc2 vf1,0(source); mfc1 reg,scale;
         qmtc2.ni reg,vf2; vmulx.xyzw vf1,vf1,vf2x; sqc2 vf1,0(dest); .set reorder }
 }
+/* Returns a vector scaled by scale. */
 inline cVector_002625B0 cVector_002625B0::Scaled(float scale) const { cVector_002625B0 result; VU0Scale(result, *this, scale); return result; }
+/* Returns a vector scaled by scale. */
 inline cVector_002625B0 cVector_002625B0::operator*(float scale) const { return Scaled(scale); }
 struct cObjectId { unsigned int mId; cObjectId() {} cObjectId(unsigned int v):mId(v) {} };
 struct cSubclassId { char* text; };
@@ -547,17 +569,21 @@ struct cPopulation {
 
 /* Serialized four-byte reads from the population cursor; plain C so the typed accesses stay outside C++ alias rules. */
 #pragma cplusplus off
+/* Reads an int from the population data. */
 static inline int ReadAInt(struct cPopulation* p) {
     char* source=p->mCurrent; int value=*(const int*)source;
     p->mCurrent=source+4; return value;
 }
+/* Reads a float from the population data. */
 static inline float ReadAFloat(struct cPopulation* p) {
     char* source=p->mCurrent; float value=*(const float*)source;
     p->mCurrent=source+4; return value;
 }
+/* Reads an int from the population data. */
 static inline int ReadBInt(struct cPopulation* p) {
     int value=*(const int*)p->mCurrent; p->mCurrent+=4; return value;
 }
+/* Reads a float from the population data. */
 static inline float ReadBFloat(struct cPopulation* p) {
     float value=*(const float*)p->mCurrent; p->mCurrent+=4; return value;
 }
@@ -701,12 +727,16 @@ int NetGetPeerToPeerHostClientIndex(int a, int* out);
 void cNetObj_AddSystem(int id, int owner, void* sys);
 }
 
+/* Returns whether this machine is the host (always true offline). */
 static inline bool IsHost() { bool r; if (g_IsMultiplayer) r = D_005721C0; else r = true; return r; }
 
+/* Returns this machine's client index, looking it up once. */
 static inline int MyClientIndex(int connectionIndex) { int r = 0; if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, connectionIndex); return D_00494178; } return r; }
 /* peerIndex is read back whether or not the callee stored it, as in retail */
 static inline int HostClientIndex() { int peerIndex; NetGetPeerToPeerHostClientIndex(D_005721A8, &peerIndex); return peerIndex; }
+/* Sets the fire's owner. */
 static inline void SetOwner(cFireObj* s, cGOBJ* o) { s->mOwner = o; }
+/* Constructor from population data: reads the fire settings, registers its terrain activations and sets up networking. */
 cFireObj::cFireObj(cPopulation& popData) : cGOBJ(cObjectId((unsigned int)-1), CLASS_FIRE_GOBJ, *(const cSubclassId*)D_004F8308)
 {
     cFireObj* self=this;

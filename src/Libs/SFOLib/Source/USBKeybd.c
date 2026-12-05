@@ -11,6 +11,7 @@ extern char D_004BD328[];
 extern void cTimerDisable_ctor(int* g);
 extern void cTimerDisable_dtor(int* g, int del);
 extern void cMemMan_Deallocate(int heap, void* p, char* file, int line);
+/* Frees a list node through the memory manager. */
 void cAllocator_node_deallocate_nodeP_uint_6(void* self, void* p)
 {
     if (p) {
@@ -26,21 +27,17 @@ static inline void merge_flush_func_003D1400(void) {} /* merge_units */
 
 /* merge_units: begin func_003D1460 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Returns the allocator capacity (1). */
 int alloc_ptr_node_cAllocator_node_capacity_void_2(void) {
     return 1;
 }
 
+/* Returns the stored allocator. */
 int alloc_ptr_node_cAllocator_node_allocator_void_2(Word* self) {
     return self[0].value;
 }
 
+/* Returns the stored pointer. */
 int alloc_ptr_node_cAllocator_node_get_void_2(Word* self) {
     return self[1].value;
 }
@@ -53,6 +50,7 @@ static inline void merge_flush_func_003D1460(void) {} /* merge_units */
 #pragma cplusplus on
 #include "string_int_pair_copy_ctor.h"
 struct SF6_3D1490 { ShortStr first; int second; float a, b, c, d, e, f; };
+/* Copy constructor for cText: copies the string and the text attributes. */
 extern "C" SF6_3D1490* cText_ctor(SF6_3D1490* self, const SF6_3D1490* src)
 {
     if (!ShortStr_IsLong(&src->first)) {
@@ -81,6 +79,7 @@ static inline void merge_flush_func_003D1490(void) {} /* merge_units */
 
 /* merge_units: begin func_003D1560 */
 #pragma push /* merge_units */
+/* Constructs an empty list of cText. */
 List* std_list_deleter_cText_ctor(List* l) {
     l->count = 0;
     l->first = l->last = &l->first;
@@ -94,6 +93,7 @@ static inline void merge_flush_func_003D1560(void) {} /* merge_units */
 #pragma push /* merge_units */
 static unsigned char D_00493800[] = "abcdefghijklmnopqrstuvwxyz1234567890\nE\b\t -=[]?\\;'?,./";
 static unsigned char D_00493840[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()\nE\b\t _+{}?|:\"?<>?";
+/* Converts a USB key code to ASCII, using the shifted table when shift is held. */
 unsigned char cUSBKeybd_KeyToAscii(unsigned char c, int flags)
 {
     int v = c;
@@ -108,6 +108,7 @@ static inline void merge_flush_func_003D1580(void) {} /* merge_units */
 /* merge_units: begin func_003D1610 */
 #pragma push /* merge_units */
 typedef struct T1610 { char pad[0x98]; int m98; unsigned short m9C; } T1610;
+/* Returns the ASCII code of the last key read, or 0 when none is available. */
 unsigned char cUSBKeybd_GetAsciiKey(T1610* p)
 {
     unsigned char r = 0;
@@ -137,6 +138,7 @@ extern void cUSBKeybd_Init(T1660* kb);
 #endif /* merge_units */
 void cUSBKeybd_Init(); /* merge_units */
 
+/* Reads pending keyboard data; on failure (or when not connected) re-initializes the keyboard if flag is set. */
 int cUSBKeybd_Read(T1660* kb, int flag)
 {
     int v;
@@ -164,6 +166,7 @@ static inline void merge_flush_func_003D1660(void) {} /* merge_units */
 
 extern int sceUsbKbSetCodeType(int, unsigned int);
 
+/* Switches the keyboard to ASCII code mode. */
 int cUSBKeybd_SetAsciiMode(Unk3D1700* self) {
     int ret = sceUsbKbSetCodeType(0, 1);
 
@@ -171,6 +174,7 @@ int cUSBKeybd_SetAsciiMode(Unk3D1700* self) {
     return ret;
 }
 
+/* Switches the keyboard to raw key code mode. */
 int cUSBKeybd_SetKeyMode(Unk3D1700* self) {
     int ret = sceUsbKbSetCodeType(0, 0);
 
@@ -197,6 +201,7 @@ extern int sceUsbKbSetCodeType(int i, unsigned int v);
 
 extern int sceUsbKbSetArrangement(int a, int b);
 extern int sceUsbKbSetReadMode(int a, int b);
+/* Initializes the USB keyboard library and configures LEDs, repeat, code type and layout. */
 void cUSBKeybd_Init(T1770* kb)
 {
     int r;
@@ -237,6 +242,7 @@ static inline void merge_flush_func_003D1770(void) {} /* merge_units */
 
 /* merge_units: begin func_003D18D0 */
 #pragma push /* merge_units */
+/* Constructor for cUSBKeybd: clears its state bytes. */
 L4Bytes3* cUSBKeybd_ctor(L4Bytes3* self) {
     self->unk00 = 0;
     self->unk01 = 0;
@@ -256,6 +262,7 @@ extern "C" void cCellAnimTexture_Update();
 extern void * const D_004E0060[];
 extern const unsigned int D_004E0080[];
 struct VC_003D18F0 { char pad[0x10]; void* vtable; };
+/* Deleting destructor for cCellAnimTexture. */
 extern "C" VC_003D18F0* cCellAnimTexture_dtor(VC_003D18F0* self, short deleteFlag)
 {
     if (self) {

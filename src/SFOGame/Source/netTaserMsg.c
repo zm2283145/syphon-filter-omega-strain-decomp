@@ -58,8 +58,11 @@ extern "C" void cAirTaser_Release(int h);
 extern "C" void cAirTaser_BeginShocking_cHumanP_int_cVector(int h, int target, int a, Vec4_27BB70 v);
 extern "C" void cAirTaser_Shoot_cGOBJP_bool_int_cVector(int h, int target, unsigned char b, int c, Vec4_27BB70 v);
 
+/* Returns the human actor class key. */
 static inline int Key0() { int* p = g_HumanActorClassKey; return *p; }
+/* Returns the held value of the taser. */
 static inline int Held(T_0027BB70* t) { int* h = t->held; return *h; }
+/* Reads a signed byte from the network stream. */
 static inline signed char ReadS8(void)
 {
     /* Packet fields are signed bytes even though the shared cursor is unsigned. */
@@ -68,6 +71,7 @@ static inline signed char ReadS8(void)
     return v;
 }
 
+/* Network receive handler: unpacks a taser message and releases, shocks or shoots with the air taser. */
 extern "C" void cNetTaserMsg_UnpackAndProcess(void* message, void* target)
 {
     cNetTaserMsg* self = (cNetTaserMsg*)message;
@@ -141,6 +145,7 @@ typedef struct cNetTaserMsg_0027BDE0 {
 extern void cNetMsg_PutGOBJ(void* target);
 extern void cNetMsg_PutFloat(float f);
 
+/* Writes a byte to the network stream. */
 static inline void WriteU8(unsigned char v)
 {
     *D_005061D0 = v;
@@ -167,15 +172,9 @@ static inline void merge_flush_func_0027BDE0(void) {} /* merge_units */
 
 /* merge_units: begin func_0027BEC0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
 extern int D_00504070;
 
+/* Returns the cNetGrenadeMsg message id. */
 int cNetGrenadeMsg_GetMsgId(void) {
     return D_00504070;
 }

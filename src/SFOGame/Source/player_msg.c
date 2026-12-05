@@ -6,16 +6,11 @@
 
 /* merge_units: begin func_0020FEB0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
 extern int D_004F5418;
 
+/* Returns the cAtmosphericEffectMsg message id. */
 int cAtmosphericEffectMsg_GetMsgId(void) {
     return D_004F5418;
 }
@@ -38,6 +33,7 @@ struct Msg_0020FEC0 : ClonedMessageBase {
 #define CLONE_BODY(p, s) p->vtable = D_004DCF10; p->vtable = D_004DAE50; p->b24 = s->b24;
 
 extern "C" { char D_004A41A8[] = "player_msg.hh"; }
+/* Clones an atmospheric effect message. */
 DEFINE_MESSAGE_CLONE(cAtmosphericEffectMsg_Clone, Msg_0020FEC0, 40, D_004A41A8, 86, CLONE_BODY)
 static inline void merge_flush_func_0020FEC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -46,7 +42,9 @@ static inline void merge_flush_func_0020FEC0(void) {} /* merge_units */
 /* merge_units: begin func_0020FFD0 */
 #pragma push /* merge_units */
 extern unsigned char* D_005061D0;
+/* Reads a little-endian 16-bit value from the network stream. */
 static inline short R16_20FFD0(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+/* Reads a little-endian 32-bit value from the network stream. */
 static inline int R32_20FFD0(void) { unsigned short lo = R16_20FFD0(); return lo + ((unsigned short)R16_20FFD0() << 16); }
 typedef struct M_20FFD0 { void* vtable; char pad[0x20]; signed char b; } M_20FFD0;
 extern char D_004F5410[];
@@ -77,6 +75,7 @@ void* cMessage_dtor(void*, short); /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
+/* Network receive handler: reads the effect id and starts that atmospheric particle effect. */
 void cAtmosphericEffectMsg_NetReceive(void) {
     M_20FFD0 m;
     cMessage_ctor_cMessageNameR(&m, D_004F5410);
@@ -100,6 +99,7 @@ static inline void merge_flush_func_0020FFD0(void) {} /* merge_units */
 
 typedef struct Atm002100C0 { char pad[0x24]; unsigned char value; } Atm002100C0;
 
+/* Writes the atmospheric effect id to the network stream. */
 void cAtmosphericEffectMsg_Pack(Atm002100C0* self)
 {
     NetW1_write32(self->value);
@@ -148,9 +148,13 @@ static inline void merge_flush_func_00210170(void) {} /* merge_units */
 
 /* merge_units: begin func_002101D0 */
 #pragma push /* merge_units */
+/* Reads a little-endian 16-bit value from the network stream. */
 static inline short R16_002101D0(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+/* Reads a little-endian 32-bit value from the network stream. */
 static inline int R32_002101D0(void) { unsigned short lo = R16_002101D0(); return lo + ((unsigned short)R16_002101D0() << 16); }
+/* Reads a float from the network stream. */
 static inline float RF_002101D0(void) { int i = R32_002101D0(); return *(float*)&i; }
+/* Reads a byte from the network stream. */
 static inline char R8_002101D0(void) { return *D_005061D0++; }
 typedef struct M_002101D0 { void* vtable; char pad[0x1C]; unsigned char one; char p21[3]; int f; } M_002101D0;
 extern char D_004F53F8[];
@@ -176,6 +180,7 @@ extern void* cMessage_dtor(void* m, short flags);
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
 
+/* Network receive handler: reads the maximum active NPC count and queues the message to the target. */
 void cMaxActiveNpcCountMsg_NetReceive(void* target) {
     M_002101D0 m;
     cMessage_ctor_cMessageNameR(&m, D_004F53F8);
@@ -205,6 +210,7 @@ static inline void merge_flush_func_002102E0(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern int D_004F5400;
 
+/* Returns the cMaxActiveNpcCountMsg message id. */
 int cMaxActiveNpcCountMsg_GetMsgId(void) {
     return D_004F5400;
 }
@@ -230,6 +236,7 @@ struct Msg_002103A0 : ClonedMessageBase {
 #define CLONE_BODY(p, s) p->vtable = D_004DCF10; p->vtable = D_004DAE70; p->a24 = s->a24;
 
 extern "C" { char D_004A41B8[] = "player_msg.hh"; }
+/* Clones a max-active-NPC-count message. */
 DEFINE_MESSAGE_CLONE(cMaxActiveNpcCountMsg_Clone, Msg_002103A0, 40, D_004A41B8, 59, CLONE_BODY)
 #undef D_004DAE70 /* merge_units */
 static inline void merge_flush_GameGOBJ_2103A0(void) {} /* merge_units */

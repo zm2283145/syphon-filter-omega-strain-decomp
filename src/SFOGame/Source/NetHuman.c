@@ -29,6 +29,7 @@ extern int D_0051F078;
 unsigned char cNetHuman_InitNet(void);
 }
 #define OFS(f) ((char*)&o.f - base)
+/* Registers the cNetHuman net object fields and its remote object callbacks. */
 extern "C" unsigned char cNetHuman_InitNet(void)
 {
     int db;
@@ -102,6 +103,7 @@ static inline void merge_flush_func_002D1940(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern unsigned char D_005723C8;
 
+/* Network delete callback: briefly sets and then clears the callback-in-progress flag. */
 void cNetHuman_NetHumanDeleteCallback(void) {
     int v1;
     int cond;
@@ -124,6 +126,7 @@ static inline void merge_flush_func_002D1D50(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Obj1D80 { char pad[0x24]; void* h; unsigned char done; } Obj1D80;
 extern int NetRequestObjectPrivateOwnership(void* h);
+/* Requests private ownership of the net object and marks it done once granted. */
 void cNetHuman_Activate(Obj1D80* o)
 {
     if (!o->done && NetRequestObjectPrivateOwnership(o->h) == 0)
@@ -151,6 +154,7 @@ extern void cAimWeapon_Creation(void* ref, Obj1DC0* o);
 extern void cTargetInfo_Creation(Sess1DC0* s, Obj1DC0* o);
 #pragma push
 #pragma opt_common_subs off
+/* Network update callback: on an ownership change to the local player, attaches the aim weapon and target info to the object. */
 void cNetHuman_NetHumanUpdateCallback(void* recv, int id, int kind)
 {
     struct { int pad; int oid; Hdl1DC0* h; } sl;
@@ -211,6 +215,7 @@ extern Ent1F00* cNetObj_AddSystem(int, void*, int);
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+/* Network creation callback: attaches the aim weapon and target info to the object and adds the net system to it. */
 void cNetHuman_NetHumanCreationCallback(void* recv, int id)
 {
     struct { int pad; int oid; Hdl1F00* h; } sl;
@@ -285,6 +290,7 @@ extern void cTargetInfo_dtor(NetHuman1FF0*, int);
 #endif /* merge_units */
 #define cTargetInfo_dtor(a0, a1) (cTargetInfo_dtor((NetHumanRecord *)(a0), (a1))) /* merge_units */
 
+/* Creates the cNetHuman net object and requests private ownership of it. */
 void cNetHuman_CreateNetHuman(void* recv, int id)
 {
     if (D_005721D0) {
@@ -332,6 +338,7 @@ static inline void merge_flush_func_002D1FF0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Obj2110 { char pad[0x24]; int id; unsigned char active; } Obj2110;
 extern int NetReleaseObjectPrivateOwnership(int id);
+/* Releases private ownership of the net object if it is ours and marks it inactive. */
 void cNetHuman_Deactivate(Obj2110* o)
 {
     if (NetOwner_IsMine(o->id) && NetReleaseObjectPrivateOwnership(o->id) == 0)
@@ -344,6 +351,7 @@ static inline void merge_flush_func_002D2110(void) {} /* merge_units */
 /* merge_units: begin func_002D2210 */
 #pragma push /* merge_units */
 typedef struct Obj2210 { char pad[0x24]; int id; } Obj2210;
+/* Returns whether the local player owns the net object. */
 unsigned char func_002D2210(Obj2210* o)
 {
     return NetOwner_IsMine(o->id);
@@ -354,6 +362,7 @@ static inline void merge_flush_func_002D2210(void) {} /* merge_units */
 
 /* merge_units: begin func_002D22E0 */
 #pragma push /* merge_units */
+/* Registers the aim weapon net fields. */
 unsigned char cAimWeapon_InitNet(void* self, NetHumanRecord* r, NetHumanFieldParams* prm)
 {
     int db;
@@ -374,6 +383,7 @@ static inline void merge_flush_func_002D22E0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D23D0 */
 #pragma push /* merge_units */
+/* Registers the target info net fields. */
 unsigned char cTargetInfo_InitNet(void* self, NetHumanRecord* r, NetHumanFieldParams* prm)
 {
     int db;

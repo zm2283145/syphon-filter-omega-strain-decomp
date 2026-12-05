@@ -6,25 +6,23 @@
 
 /* merge_units: begin func_003FCC50 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
+/* Returns the tree's node allocator. */
 void* std_tree_pair_int_value_compare_node_alloc_void(char* self) {
     return self + 4;
 }
 
+/* Allocator destroy; nothing to do. */
 void cAllocator_pair_int_destroy_pairP_3(void) {
 }
 
+/* Returns the tree's allocator. */
 void* std_tree_pair_int_value_compare_alloc_void(void* self) {
     return self;
 }
 
+/* Constructs an empty tree with the given comparator. */
 Map* std_tree_pair_int_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR_3(Map* m, unsigned char* cmp) {
     m->count = 0;
     m->head = 0;
@@ -33,6 +31,7 @@ Map* std_tree_pair_int_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocat
     return m;
 }
 
+/* Constructs an empty tree with the given comparator. */
 Map* std_tree_pair_int_value_compare_ctor_valuecompareR_cAllocatorR_2(Map* m, unsigned char* cmp) {
     m->count = 0;
     m->head = 0;
@@ -49,6 +48,7 @@ static inline void merge_flush_func_003FCC50(void) {} /* merge_units */
 typedef struct TCCC0 { int m0; void* m4; } TCCC0;
 extern void std_tree_pair_int_value_compare_destroy_nodeP_2(TCCC0* t, void* n);
 extern void operator_delete(void* p);
+/* Deleting destructor for the tree: destroys its nodes, optionally frees. */
 TCCC0* std_tree_pair_int_value_compare_dtor_void(TCCC0* t, short del)
 {
     if (t) {
@@ -67,6 +67,7 @@ static inline void merge_flush_func_003FCCC0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct TCD20 { int m0; void* m4; } TCD20;
 extern void std_tree_pair_int_value_compare_cAllocator_pair_destroy_nodeP_3(TCD20* t, void* n);
+/* Deleting destructor for the tree: destroys its nodes, optionally frees. */
 TCD20* std_tree_pair_int_value_compare_cAllocator_pair_dtor(TCD20* t, short del)
 {
     if (t) {
@@ -83,6 +84,7 @@ static inline void merge_flush_func_003FCD20(void) {} /* merge_units */
 
 /* merge_units: begin func_003FCD80 */
 #pragma push /* merge_units */
+/* Constructor for the ping info: clears its fields and history slots. */
 int cNetObj_tPingInfo_ctor(int a0) {
     int a1, v0, v1;
     int cond;
@@ -121,6 +123,7 @@ extern void std_tree_pair_int_value_compare_dtor_void(void* self, short del);
 #define std_tree_pair_int_value_compare_dtor_void(a0, a1) ((void)std_tree_pair_int_value_compare_dtor_void((TCCC0 *)(a0), (a1))) /* merge_units */
 
 
+/* Deleting destructor for the int to netSystemField map. */
 void* cAssocArray_int_netSystemField_dtor(void* self, short del)
 {
     if (self) {
@@ -144,6 +147,7 @@ extern void std_tree_pair_int_value_compare_cAllocator_pair_dtor(void* self, sho
 #define std_tree_pair_int_value_compare_cAllocator_pair_dtor(a0, a1) ((void)std_tree_pair_int_value_compare_cAllocator_pair_dtor((TCD20 *)(a0), (a1))) /* merge_units */
 
 
+/* Deleting destructor for the int to cSafePtr cGOBJ map. */
 void* cAssocArray_int_cSafePtr_cGOBJ_dtor(void* self, short del)
 {
     if (self) {
@@ -182,9 +186,12 @@ void cAnimator_SetFrame(void* item, float t);
 }
 
 #pragma bool off
+/* Returns whether two ints differ. */
 static inline int Ne(int a, int b) { return !(a == b); }
 #pragma bool reset
+/* Gets the end iterator of the animator vector. */
 static inline void GetEnd(Word* out, PtrVec* v) { Word e; std_vector_cAnimatorPtr_end_void(&e, v); cArray_cAnimatorPtr_Iterator_ctor(out, &e); }
+/* Gets the begin iterator of the animator vector. */
 static inline void GetBegin(Word* out, PtrVec* v) { Word b; b.value = std_vector_imp_cAnimatorPtr_1_begin_void(v); std_vector_cAnimatorPtr_pointer2iterator_cAnimatorPPR(out, v, &b); }
 struct Holder {
     char* vtable;
@@ -192,6 +199,7 @@ struct Holder {
     PtrVec items;
 };
 
+/* Sets every animator in the container to frame t. */
 extern "C" void cKfAnimationContainer_Update(Holder* self, float t)
 {
     Word end;
@@ -210,19 +218,23 @@ static inline void merge_flush_func_003FCE90(void) {} /* merge_units */
 
 /* merge_units: begin keyframe_3FCF60 */
 #pragma push /* merge_units */
+/* Copies an iterator. */
 Word* cArray_cAnimatorPtr_Iterator_ctor(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
 
+/* Returns the vector's end pointer. */
 void std_vector_cAnimatorPtr_end_void(Iter* out, PtrVec* v) {
     out->p = v->data + v->count;
 }
 
+/* Copies an iterator. */
 void std_vector_cAnimatorPtr_pointer2iterator_cAnimatorPPR(Iter* out, void* self, Iter* src) {
     out->p = src->p;
 }
 
+/* Returns the vector's data pointer. */
 int std_vector_imp_cAnimatorPtr_1_begin_void(PtrVec* v) {
     return (int)v->data;
 }
@@ -265,8 +277,11 @@ extern "C" Word* cArray_cAnimatorPtr_ConstIterator_ctor(Word* dst, Word* src); /
 #define cArray_cAnimatorPtr_ConstIterator_ctor(a0, a1) ((void)cArray_cAnimatorPtr_ConstIterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 
+/* Returns whether two iterators are equal. */
 inline bool A5_FCFB0_eq(A5_FCFB0_Item** a, A5_FCFB0_Item** b) { return a == b; }
+/* Returns whether two iterators differ. */
 inline bool A5_FCFB0_ne(A5_FCFB0_Item** a, A5_FCFB0_Item** b) { return !A5_FCFB0_eq(a, b); }
+/* Gets the end iterator of the animator vector. */
 inline A5_FCFB0_Item** A5_FCFB0_end(A5_FCFB0_It* r, void* c) {
     A5_FCFB0_It e;
     std_vector_cAnimatorPtr_end_void_2(&e, c);
@@ -274,6 +289,7 @@ inline A5_FCFB0_Item** A5_FCFB0_end(A5_FCFB0_It* r, void* c) {
     return r->p;
 }
 
+/* Returns the largest frame count among the container's animators. */
 extern "C" float cKfAnimationContainer_NumFrames(A5_FCFB0_Self* self) {
     A5_FCFB0_It r;
     A5_FCFB0_It it;
@@ -298,19 +314,23 @@ static inline void merge_flush_func_003FCFB0(void) {} /* merge_units */
 
 /* merge_units: begin func_003FD0A0 */
 #pragma push /* merge_units */
+/* Copies a const iterator. */
 Word* cArray_cAnimatorPtr_ConstIterator_ctor(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
 
+/* Returns the vector's end pointer. */
 void std_vector_cAnimatorPtr_end_void_2(Iter* out, PtrVec* v) {
     out->p = v->data + v->count;
 }
 
+/* Copies an iterator. */
 void std_vector_cAnimatorPtr_pointer2iterator_cAnimatorPPR_2(Iter* out, void* self, Iter* src) {
     out->p = src->p;
 }
 
+/* Returns the vector's data pointer. */
 int std_vector_imp_cAnimatorPtr_1_begin_void_2(PtrVec* v) {
     return (int)v->data;
 }
@@ -352,6 +372,7 @@ struct Obj { virtual ~Obj(); };
 #pragma bool reset
 
 
+/* Deleting destructor for cKfAnimationContainer: frees each animator and the vector, optionally frees. */
 extern "C" Holder* cKfAnimationContainer_dtor(Holder* self, short deleteFlag)
 {
     if (self) {

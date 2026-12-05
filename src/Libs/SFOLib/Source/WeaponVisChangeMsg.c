@@ -15,6 +15,7 @@ extern char D_004DFD80[];
 extern char D_004E1140[];
 }
 struct M1EEDC0 { void* vtable; int w4, w8, wC, w10, w14, w18, w1C; char b20; int w24; };
+/* Clones a weapon visibility change message. */
 extern "C" M1EEDC0* cWeaponVisChangeMsg_Clone(M1EEDC0* self)
 {
     M1EEDC0* p;
@@ -43,7 +44,6 @@ extern "C" M1EEDC0* cWeaponVisChangeMsg_Clone(M1EEDC0* self)
 /* merge_units: begin func_0043FB40 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Script type registration and accessor for cWeaponVisChangeMsg.
  * Address lies after guiMLTextWidget.cc (ends 0x0043E330).
  */
@@ -68,10 +68,12 @@ void cWeaponVisChangeMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_00583978, *parent);
 }
 
+/* Returns the address of the cWeaponVisChangeMsg script type key. */
 int* cWeaponVisChangeMsg_GetScriptTypeKeyPtr(void) {
     return &D_00583970;
 }
 
+/* Returns the cWeaponVisChangeMsg script type id. */
 int cWeaponVisChangeMsg_v03(void) {
     return D_00583970;
 }
@@ -97,6 +99,7 @@ unsigned int cFileIO_Read_void(File_FBB0* f);
 void cFileIO_dtor(File_FBB0* f, int a);
 int CharMap_Parse(Map_FBB0* m, char* text);
 
+/* Loads a character map file and builds its per-page character lookup tables; returns 0 on failure. */
 int CharMap_Load(Map_FBB0* m, const char* path)
 {
     File_FBB0 f;

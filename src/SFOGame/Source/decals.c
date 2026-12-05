@@ -80,19 +80,14 @@ static inline void merge_flush_func_002783A0(void) {} /* merge_units */
 
 /* merge_units: begin func_00278430 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
 extern int std_vector_pod_int_reserve(int, int);
 
+/* Reserves capacity in the pointer vector. */
 int PtrVec_Reserve_Thunk_278430(int a0, int a1) {
     return std_vector_pod_int_reserve(a0, a1);
 }
 
+/* Constructs an empty pointer vector. */
 Rel* std_vector_cBulletPtr_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
@@ -126,6 +121,7 @@ float SoftFloat_DoubleToFloat(long long a);
 void CreateSphereNormals(cVector* outNorms, int num);
 }
 
+/* Returns the square root of x. */
 static inline float Sqrt(float x) { asm { sqrt.s x, x } return x; }
 // VU0 macro-mode vector op (COP2), not expressible in C
 static inline void Normalize(cVector* a) { cVector* r = a;
@@ -148,6 +144,7 @@ static inline void Normalize(cVector* a) { cVector* r = a;
 #define F(a) SoftFloat_DoubleToFloat(a)
 #define MUL(a, b) SoftFloat_DoubleMultiply(a, b)
 
+/* Fills outNorms with num unit vectors spread evenly over a sphere. */
 void CreateSphereNormals(cVector* outNorms, int num)
 {
 float naxis;
@@ -256,14 +253,22 @@ V* cVector_ctor_float_float_float_float(V* o, float x, float y, float z, float w
 
 #define RS ((Rs*)g_Video)
 
+/* Copies a 4x4 matrix. */
 static inline void QR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
+/* Multiplies two matrices with VU0. */
 static inline void MulM(void* d, const void* m) { __asm__ volatile("lqc2 vf4, 0x0(%0); lqc2 vf5, 0x10(%0); lqc2 vf6, 0x20(%0); lqc2 vf7, 0x30(%0); lqc2 vf8, 0x0(%1); lqc2 vf9, 0x10(%1); lqc2 vf10, 0x20(%1); lqc2 vf11, 0x30(%1); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; vmulax.xyzw ACC, vf4, vf9x; vmadday.xyzw ACC, vf5, vf9y; vmaddaz.xyzw ACC, vf6, vf9z; vmaddw.xyzw vf13, vf7, vf9w; vmulax.xyzw ACC, vf4, vf10x; vmadday.xyzw ACC, vf5, vf10y; vmaddaz.xyzw ACC, vf6, vf10z; vmaddw.xyzw vf14, vf7, vf10w; vmulax.xyzw ACC, vf4, vf11x; vmadday.xyzw ACC, vf5, vf11y; vmaddaz.xyzw ACC, vf6, vf11z; vmaddw.xyzw vf15, vf7, vf11w; sqc2 vf12, 0x0(%0); sqc2 vf13, 0x10(%0); sqc2 vf14, 0x20(%0); sqc2 vf15, 0x30(%0)" : : "r"(d), "r"(m) : "memory"); }
+/* Transforms a vector by a matrix with VU0. */
 static inline void Xform(V* d, const Mtx* m) { __asm__ volatile("lqc2 vf8, 0x0(%0); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); lqc2 vf7, 0x30(%1); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; sqc2 vf12, 0x0(%0)" : : "r"(d), "r"(m) : "memory"); }
+/* Returns a vector transformed by a matrix. */
 static inline V operator*(const Mtx& m, const V& v) { V t = v; const V* pt = &t; Xform((V*)pt, &m); return V(pt, 0); }
+/* Transforms v by m into d. */
 static inline void MulV(V* d, const Mtx& m, const V& v) { V t = v; const V* pt = &t; Xform((V*)pt, &m); { V* dd = d; const V* ss = pt; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q), "+r"(dd) : "r"(ss) : "memory"); } }
 
+/* Returns the primitive type for the current draw mode. */
 static inline unsigned char Prim(void) { if (g_DrawMode & 1) return 3; return 2; }
+/* Returns the strip mode for the current draw mode. */
 static inline int Mode(void) { if (g_DrawMode & 1) return 0x41; return 0x62; }
+/* Starts a new decal triangle strip. */
 static inline void Begin(void)
 {
     Ent* e;
@@ -279,6 +284,7 @@ static inline void Begin(void)
     XLib_NewStrip(g_Video);
     D_00539224 = 0;
 }
+/* Emits one decal vertex with position, colour and texture coordinates. */
 static inline void Emit(const V& pos, const V& col, const V& uv)
 {
     V tmp;
@@ -292,6 +298,7 @@ static inline void Emit(const V& pos, const V& col, const V& uv)
     cVector_opAssign(&e->c34[D_00539224 - 1], cVector_ctor_float_float_float_float(&tmp, u, uv.y + tVifFloatToInt_short_4_Bias(), uv.z, uv.w));
     D_005381F8 = 6LL << 32;
 }
+/* Closes the current triangle strip. */
 static inline bool EndStrip(void)
 {
     if (D_00539220 > 0 && D_00539230 > 0) {
@@ -312,6 +319,7 @@ static inline bool EndStrip(void)
     return true;
 }
 
+/* Renders all live decals as textured triangle strips. */
 extern "C" void cDecalMan_Render(Arg* a)
 {
     int saved;
@@ -423,6 +431,7 @@ static inline void merge_flush_func_00278650(void) {} /* merge_units */
 #include "vslot_pad.h"
 typedef __int128 u128;
 
+/* Copies a quadword. */
 static inline void V4_Copy(const void* s, void* d) { u128 t; asm volatile { lq t, 0(s)
  sq t, 0(d) } }
 struct V4_92F0 { float x, y, z, w; V4_92F0() {} V4_92F0(const V4_92F0& o) { u128 t; const V4_92F0* s = &o; asm volatile { lq t, 0(s)
@@ -430,6 +439,7 @@ struct V4_92F0 { float x, y, z, w; V4_92F0() {} V4_92F0(const V4_92F0& o) { u128
  sq t, 0(this) } return *this; } } __attribute__((aligned(16)));
 struct M4_92F0 { V4_92F0 r[4]; };
 
+/* Transforms a vector by a matrix. */
 static inline void MulV_92F0(V4_92F0* vp, const M4_92F0* mp)
 {
     asm {
@@ -445,6 +455,7 @@ static inline void MulV_92F0(V4_92F0* vp, const M4_92F0* mp)
         sqc2 vf12, 0(vp)
     }
 }
+/* Returns a vector transformed by a matrix. */
 static inline V4_92F0 Xform_92F0(const V4_92F0& in, const M4_92F0* m)
 {
     V4_92F0 v = in;
@@ -488,6 +499,7 @@ void cShadowMan_ClearProjTexs(void* list);
 void cShadowMan_AddProjTex(void* list, Caster_92F0* c, V4_92F0* pos, V4_92F0* dir, float a, float b, int c2);
 }
 
+/* Rebuilds the shadow manager's projected textures from the visible projected decals. */
 extern "C" void cDecalMan_PreRender(Self_92F0* self)
 {
     int i;
@@ -539,6 +551,7 @@ static inline void merge_flush_func_002792F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct E279 { char p[0x5C]; int f5C; } E279;
 typedef struct L279 { E279 **a; E279 **b; int p8[2]; int na; int nb; } L279;
+/* Kills every decal in both lists. */
 void DecalMgr_KillAll(L279 *l) {
     int i;
     int j;
@@ -556,6 +569,7 @@ struct Ctl_279630 { char pad[0x2C]; unsigned char b2C; unsigned char b2D; unsign
     bool Active() { return b2D && b2C && !b2E; } };
 struct Item_279630 { char pad[0x58]; Ctl_279630* ctl; float t; };
 struct Mgr_279630 { Item_279630** a; Item_279630** b; char pad8[8]; int na; int nb; };
+/* Ages a decal, expiring it after two seconds or when its controller goes inactive. */
 static inline void Tick_279630(Item_279630* it, float dt) {
     if (*(volatile float*)&it->t >= 0.0f) {
         it->t += dt;
@@ -563,6 +577,7 @@ static inline void Tick_279630(Item_279630* it, float dt) {
     }
     { Ctl_279630* c = it->ctl; if (c && !c->Active()) it->t = -2.0f; }
 }
+/* Ages every decal in both lists. */
 extern "C" void cDecalMan_NextFrame(Mgr_279630* m, float dt) {
     { int i; for (i = 0; i < m->na; i++) Tick_279630(m->a[i], dt); }
     { int i; for (i = 0; i < m->nb; i++) Tick_279630(m->b[i], dt); }
@@ -583,8 +598,11 @@ static inline void Q16(void* d, const void* s) { __int128 q; __asm__ volatile("l
 struct V_002797C0 { float x, y, z, w; V_002797C0() {} V_002797C0(const V_002797C0& o) { V_002797C0* d = this; Q16(d, &o); } V_002797C0& operator=(const V_002797C0& o) { V_002797C0* d = this; Q16(d, &o); return *this; } } __attribute__((aligned(16)));
 /* VU0 macro-mode vector ops (COP2), not expressible in C */
 static inline void ScaleV(V_002797C0* r, const V_002797C0* v, float k) { int t; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "=&r"(t) : "r"(r), "r"(v), "f"(k) : "memory"); }
+/* Returns a vector scaled by k. */
 static inline V_002797C0 Scale(const V_002797C0& v, float k) { V_002797C0 r; ScaleV(&r, &v, k); return r; }
+/* Adds two vectors with VU0. */
 static inline void AddV(V_002797C0* d, V_002797C0* a, V_002797C0* b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory"); }
+/* Normalises a vector with VU0. */
 static inline void Normalize_002797C0(V_002797C0* v) { __asm__ volatile("lqc2 $vf1, 0x0(%0); vmul.xyz $vf2, $vf1, $vf1; vmulax.w $ACC, $vf0, $vf2x; vmadday.w $ACC, $vf0, $vf2y; vmaddz.w $vf3, $vf0, $vf2z; vrsqrt $Q, $vf0w, $vf3w; vwaitq; vmulq.xyz $vf1, $vf1, $Q; sqc2 $vf1, 0x0(%0)" : : "r"(v) : "memory"); }
 
 struct VP { float x, y, z, w; } __attribute__((aligned(16)));
@@ -656,8 +674,10 @@ struct MsgRay : MsgB {
     __declspec(weak) __declspec(MSG_DTOR) ~MsgRay() { vtable = D_004D9180; }
 } __attribute__((aligned(16)));
 
+/* Returns whether the owner has model info. */
 static inline int HasInfo(Owner_7C0* p) { return p->info->first ? 1 : 0; }
 
+/* Probes around pos for nearby objects and adds a blood decal on each one hit. */
 void cDecalMan_AddProjectedDecal(DecalMgr_7C0* self, V_002797C0* pos, int seed, V_002797C0* normal, float size)
 {
     Obj_7C0* list[32];
@@ -766,6 +786,7 @@ struct Obj_7A570_0027A570; /* merge_units */
 struct Rec_7A570* cDecal_ctor(struct Rec_7A570* r, int flags, struct M_0027A570* m, struct Obj_7A570_0027A570* parent, float f, float g); /* merge_units */
 #define cDecal_ctor(a0, a1, a2, a3, a4, a5) ((void)cDecal_ctor((void *)(a0), (a1), (void *)(a2), (void *)(a3), (a4), (a5))) /* merge_units */
 
+/* Adds a decal to the ring buffer, fading out the oldest when full. */
 void cDecalMan_AddDecal(R279CA0* r, int a1, int a2, unsigned char a3, int t0, float f)
 {
     unsigned int idx;
@@ -805,7 +826,9 @@ void cMemMan_Deallocate(int heap, void* p, char* file, int line);
 void operator_delete(void* p);
 }
 struct S_00279D80 { void** a; void** b; int na; int nb; };
+/* Frees decal manager memory. */
 static inline void Free_00279D80(void* p, int line) { AllocGuard g; cMemMan_Deallocate(0, p, "decals.cc", line); }
+/* Deleting destructor for cDecalMan: frees its decal lists, optionally frees. */
 extern "C" S_00279D80* cDecalMan_dtor(S_00279D80* self, short flag)
 {
     if (self) {
@@ -842,6 +865,7 @@ void CreateSphereNormals(void* p, int n);
 extern char D_004A9238[];
 extern int D_00543798;
 }
+/* Constructor for cDecalMan: allocates both decal lists and the probe directions. */
 extern "C" Mgr_27A020* cDecalMan_ctor(Mgr_27A020* self, int na, int nb) {
     self->a = 0;
     self->b = 0;
@@ -890,8 +914,11 @@ static inline void merge_flush_func_0027A020(void) {} /* merge_units */
 struct M;
 struct V_0027A370;
 static inline void AddV_0027A370(V_0027A370* d, V_0027A370* a, V_0027A370* b);
+/* Adds two vectors. */
 static inline void AddV2(V_0027A370* d, V_0027A370* a, V_0027A370* b) { AddV_0027A370(d, a, b); }
+/* Adds two vectors with VU0. */
 static inline void AddV_0027A370(V_0027A370* d, V_0027A370* a, V_0027A370* b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory"); }
+/* Scales a vector with VU0. */
 static inline void ScaleV_0027A370(V_0027A370* rp, const V_0027A370* tp, float k) { __int128 t = 0; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(rp), "r"(tp), "f"(k) : "memory"); }
 struct V_0027A370 {
     float x, y, z, w;
@@ -932,6 +959,7 @@ struct M {
 static inline void Apply(V_0027A370* o, M* m, V_0027A370* v) { __asm__ volatile("lqc2 $vf8, 0x0(%2); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; sqc2 $vf12, 0x0(%0)" : : "r"(o), "r"(m), "r"(v) : "memory"); }
 // VU0 macro-mode vector op (COP2), not expressible in C
 inline V_0027A370& V_0027A370::Xform(M* m) { Apply(this, m, this); return *this; }
+/* Sets a matrix to identity with VU0. */
 static inline void UM(void* p) { void* q = p; int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(q) : "memory"); }
 struct Node_7A570 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -959,19 +987,26 @@ void* cMatrix_InvertRotTrans(void*); /* merge_units */
 
 Rec_7A370* DecalMgr_AddBloodRecord(Rec_7A370* r, int flags, V_0027A370* pos, F4_7A370* dir, float f, float g, Obj_7A570* parent);
 }
+/* Returns the node's transform, refreshing it if dirty. */
 static inline M* GetXform(Node_7A570* s) {
     if (s->dirty) s->Refresh();
     return &s->xform;
 }
+/* Returns the inverse of the node's transform. */
 static inline M* InvOf(M* out, Node_7A570* n) { M t; return cMatrix_ctor_cMatrixR(out, cMatrix_InvertRotTrans(cMatrix_ctor_cMatrixR(&t, GetXform(n)))); }
+/* Transforms a vector by a matrix with VU0. */
 static inline void Apply1(V_0027A370* v, M* m) { __asm__ volatile("lqc2 $vf8, 0x0(%0); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; sqc2 $vf12, 0x0(%0)" : : "r"(v), "r"(m) : "memory"); }
+/* Returns a vector transformed by a matrix. */
 static inline V_0027A370 XF(const V_0027A370& v, M* m) { V_0027A370 t = v; V_0027A370* p = &t; Apply1(p, m); return *p; }
 /* XF2: pass-through layer for the second transform (register order of that call site) */
 static inline V_0027A370 XF3(const V_0027A370& v, M* m) { V_0027A370 t = v; V_0027A370* p = &t; Apply1(p, m); return *p; }
+/* Returns a vector transformed by a matrix. */
 static inline V_0027A370 XF2(const V_0027A370& v, M* m) { return XF3(v, m); }
 /* pass-through layers: deeper inlines get lower stack slots */
 static inline M* InvOf2(M* out, Node_7A570* n) { return InvOf(out, n); }
+/* Returns the inverse of the node's transform. */
 static inline M* InvOf3(M* out, Node_7A570* n) { return InvOf2(out, n); }
+/* Initialises a blood decal record relative to its parent object. */
 Rec_7A370* DecalMgr_AddBloodRecord(Rec_7A370* r, int flags, V_0027A370* pos, F4_7A370* dir, float f, float g, Obj_7A570* parent)
 {
     r->flags = flags;
@@ -1047,14 +1082,18 @@ M_0027A570* cMatrix_InvertRotTrans(M_0027A570* m);
 
 Rec_7A570* cDecal_ctor(Rec_7A570* r, int flags, M_0027A570* m, Obj_7A570_0027A570* parent, float f, float g);
 }
+/* Returns the node's transform, refreshing it if dirty. */
 static inline M_0027A570* GetXform_0027A570(Node_7A570_0027A570* s) {
     if (s->dirty) s->Refresh();
     return &s->xform;
 }
+/* Returns the inverse of the node's transform. */
 static inline M_0027A570* InvOf_0027A570(M_0027A570* out, Node_7A570_0027A570* n) { M_0027A570 t; return cMatrix_ctor_cMatrixR(out, cMatrix_InvertRotTrans(cMatrix_ctor_cMatrixR(&t, GetXform_0027A570(n)))); }
 /* pass-through layers: deeper inlines get lower stack slots (t below the product) */
 static inline M_0027A570* InvOf2_0027A570(M_0027A570* out, Node_7A570_0027A570* n) { return InvOf_0027A570(out, n); }
+/* Returns the inverse of the node's transform. */
 static inline M_0027A570* InvOf3_0027A570(M_0027A570* out, Node_7A570_0027A570* n) { return InvOf2_0027A570(out, n); }
+/* Initialises a decal record relative to its parent object. */
 Rec_7A570* cDecal_ctor(Rec_7A570* r, int flags, M_0027A570* m, Obj_7A570_0027A570* parent, float f, float g)
 {
     r->flags = flags;

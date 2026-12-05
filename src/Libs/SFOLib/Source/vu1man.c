@@ -38,8 +38,11 @@ extern void cXViewport_Validate(Cam* c);
 extern void* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int n, int c, int d);
 }
 typedef struct Obj7C70 { char pad[0x150]; __int128 q150; } Obj7C70;
+/* Returns the current viewport camera. */
 static inline Cam* CurCam() { return (Cam*)(g_Video + D_00538C60 * 0x110 + 0x1F0); }
+/* Validates the camera and returns its active quadword block. */
 static inline __int128* CamQ(Cam* c) { cXViewport_Validate(c); if (c->useA) return &c->qB0; return &c->qD0; }
+/* Validates the camera and returns its active matrix. */
 static inline float* CamMtx(Cam* c) { cXViewport_Validate(c); if (c->useA) return c->mA; return c->mB; }
 
 /* Refreshes camera matrices and uploads view/projection matrices, camera vectors, the object's
@@ -81,6 +84,7 @@ typedef struct G377F20 { int count; R377F20 r[20]; } G377F20;
 extern G377F20 D_00492F80[5];
 extern unsigned int D_00493300[5];
 
+/* Fills the VU1 address table with the offset of each microprogram entry (-1 for unused ids). */
 void cVU1Man_BuildAddressTable(int* out)
 {
     int k;

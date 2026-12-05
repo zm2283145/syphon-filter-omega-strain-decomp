@@ -16,6 +16,7 @@ extern char D_004DE260[];
 }
 union V4_E100 { struct { float x, y, z, w; } f; struct { char c[16]; } s; };
 struct Msg2530 { void* vtable; int a, b, c, d, e, f, g; char h; char p1[3]; V4_E100 v; };
+/* Clones a generator delete message. */
 extern "C" Msg2530* cNetGeneratorDeleteMsg_Clone(Msg2530* src)
 {
     Msg2530* p;
@@ -50,6 +51,7 @@ extern int NetMessageField(void* f, void* buf, int size, int count);
 extern int NetRegisterMessage(void* t, int id, void* fn);
 extern int D_0051F070;
 extern int cNetGeneratorDeleteMsg_GeneratorDeleteCallback(int a0, int a1, int a2, void* packet);
+/* Registers the generator delete net message fields and its receive callback. */
 unsigned char cNetGeneratorDeleteMsg_InitNet(void)
 {
     struct { long long file; int a; int b; } L;
@@ -74,6 +76,7 @@ typedef struct Ev1790 { char pad[0x2C]; int a; int b; } Ev1790;
 typedef struct Buf1790 { char pad[8]; int a; int b; } Buf1790;
 
 extern void Event_PackHeader(Ev1790* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf);
+/* Serializes a generator delete message into the network buffer. */
 int cNetGeneratorDeleteMsg_Pack(Ev1790* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf)
 {
     int r = -1;
@@ -113,10 +116,12 @@ extern Ent2D1810* std_tree_pair_int_value_compare_find_or_insert(void* map, int*
 extern char D_0051F068[];
 extern unsigned char D_005721D0;
 }
+/* Returns whether two tree nodes are the same. */
 static inline int Eq2D1810(Node2D1810* a, Node2D1810* b) { return a == b; }
 #pragma push
 #pragma bool off
 #pragma opt_propagation off
+/* Network receive handler: rebuilds a generator delete message and queues it to the registered net system. */
 extern "C" int cNetGeneratorDeleteMsg_GeneratorDeleteCallback(int a0, int a1, int a2, void* packet) {
     Arg2D1810* arg = (Arg2D1810*)packet;
     NetRecvGuard g;

@@ -26,6 +26,7 @@ static inline void Copy8(void* d, const void* s) { long long t; asm volatile { l
 
 /* keeps the switch on the overwritten argument unfolded (retail: li a0,1 and a 3/2/1 compare chain) */
 #pragma opt_propagation off
+/* Appends an encoded voice block to the decode queue (always queue 1), returning its size or 0 if full. */
 int cNellyMoser_nmsAddBlockToBuffer(int queue, Item* it)
 {
     queue = 1;
@@ -157,6 +158,7 @@ static inline void Move_BB50(void* d0, void* s0, int n0)
     }
 }
 
+/* Pops the next block from a decode queue into the codec input once enough are buffered. */
 static inline void Pop_BB50(unsigned char* cnt, int* act, long** out, long** q)
 {
     if (*cnt >= 8 || *act == 1) {
@@ -179,6 +181,7 @@ static inline void Pop_BB50(unsigned char* cnt, int* act, long** out, long** q)
         **out = 0;
     }
 }
+/* Decodes the queued voice blocks into PCM in buf, returning the number of bytes written. */
 int cNellyMoser_nmsMultiDecode(char* buf)
 {
     int total = 0;
@@ -219,7 +222,6 @@ static inline void merge_flush_func_0042BB50(void) {} /* merge_units */
 /* merge_units: begin nellymoser_ResetState */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Address lies between DME.cc and nellymoser_wrapper.c (starts 0x0042C1E0).
  */
 
@@ -272,6 +274,7 @@ extern int D_00582570;
 void nciGetVADVoiceActivity(int h, unsigned short* out);
 void nciEncodeSase3200(int h, char** io);
 
+/* Copies n0 bytes. */
 static inline void Copy_BFD0(void* d0, void* s0, int n0)
 {
     int n = n0;
@@ -310,6 +313,7 @@ static inline void Copy_BFD0(void* d0, void* s0, int n0)
     }
 }
 
+/* Zeroes n0 bytes. */
 static inline void Clear_BFD0(void* d0, int n0)
 {
     int n = n0;
@@ -346,6 +350,7 @@ static inline void Clear_BFD0(void* d0, int n0)
     }
 }
 
+/* Encodes one frame of PCM voice, writing the data (or silence) and setting the voice-activity flag. */
 int cNellyMoser_nmsEncode(char* in, char* out, char* flag)
 {
     int n;
@@ -376,7 +381,6 @@ static inline void merge_flush_func_0042BFD0(void) {} /* merge_units */
 /* merge_units: begin func_0042C1D0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Not inside a known source-file range: after DME.cc (ends 0x0042ACD0),
  * before nellymoser_wrapper.c (starts 0x0042C1E0).
  */
@@ -490,6 +494,7 @@ void nciSetVADSilenceDuration(int h, int n);
 void nciSetVADEnergyTrigLevel(int h, int n);
 void nciDisableVoiceFontsSase3200(int h);
 
+/* Allocates codec memory with the profile lock held. */
 static inline void* nm_alloc(unsigned int size, int line)
 {
     void* p;
@@ -600,6 +605,7 @@ extern "C" void* cMemMan_Allocate(int, int, char*, int);
 #endif /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
 
+/* Allocates zeroed codec memory from pool 2. */
 extern "C" void* sfo_calloc(int n, int m) {
     AllocGuard g;
     char msg[] = "sfo_malloc: should only be used in rtime lib";

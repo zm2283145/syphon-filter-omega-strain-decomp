@@ -82,6 +82,7 @@ extern void sceCdInit(int);
 extern void sceSifExitCmd(void);
 extern int cMachine_IsIdleOrDone(void);
 extern void LoadExecPS2_2(char*, int, char**);
+/* Launches the network configuration GUI executable from disc or host with an optional argument. */
 void SFOLobby_ConfigLaunchNetGui(char* name, char* arg) {
     char buf[0x100];
     char* argv[2];
@@ -112,7 +113,7 @@ static inline void merge_flush_func_0044B970(void) {}
 /* merge_units: begin func_0044BAB0 */
 #pragma push /* merge_units */
 int SFOLobby_NetUp(); /* defined below with (SFOLobby *, int); this block passes a NetCfg_44BAB0 * */
-int SFOLobby_DownCtl(SFOLobby* a); /* gsynth: defined below */
+int SFOLobby_DownCtl(SFOLobby* a);
 typedef struct { int w[0x1340 / 4]; } __attribute__((aligned(16))) NetCfg_44BAB0;
 /* netConfigList entry (0x13C0 bytes, see SFOLobby_ConfigGetList) */
 typedef struct NetProfile_44BAB0 {
@@ -406,6 +407,7 @@ void SFOLobbyList_Append(void*, NetCfgInfo*);
 #define SFOLobbyList_Append(a0, a1) (SFOLobbyList_Append((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+/* Fetches the network configuration combinations and their properties into the lobby list. */
 int SFOLobby_ConfigGetList(NetCfg* self, int which)
 {
     int dev;
@@ -492,6 +494,7 @@ static inline void merge_flush_func_0044C3C0(void) {}
 #pragma push /* merge_units */
 /* Reads byte +0x2409 when state +0x255C is 3 (result unused). */
 typedef struct Obj_00445E60 { char pad00[0x2409]; volatile unsigned char flag; char pad[0x255C - 0x240A]; int state; } Obj_00445E60;
+/* Config screen intel hook; does nothing. */
 void SFOLobby_ConfigScreenIntel(Obj_00445E60 *obj) {
     if (obj->state == 1) obj->flag;
 }

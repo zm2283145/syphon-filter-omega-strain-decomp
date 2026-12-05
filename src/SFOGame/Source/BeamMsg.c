@@ -18,16 +18,11 @@ static inline void merge_flush_func_00282620(void) {} /* merge_units */
 
 /* merge_units: begin func_00282710 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
 extern int D_00506218;
 
+/* Constructs an empty vector. */
 Rel* std_vector_void_cSystem_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
@@ -35,6 +30,7 @@ Rel* std_vector_void_cSystem_ctor(Rel* r) {
     return r;
 }
 
+/* Returns the cBeamMsg message id. */
 int cBeamMsg_GetMsgId(void) {
     return D_00506218;
 }
@@ -49,6 +45,7 @@ static inline void merge_flush_func_00282710(void) {} /* merge_units */
 
 /* Clone a network message. */
 extern "C" { char D_004A93C0[] = "BeamMsg.hh"; }
+/* Clones a beam message. */
 DEFINE_NET_MSG_CLONE(cBeamMsg_Clone, 0x28, D_004A93C0, 0x19, D_004DCF30,
                      NMC_W(0x24))
 static inline void merge_flush_func_00282740(void) {} /* merge_units */
@@ -62,13 +59,16 @@ static inline void merge_flush_func_00282740(void) {} /* merge_units */
 extern int D_00506228;
 extern int cGOBJ_SOBJ_toInt(void*);
 
+/* Script accessor: returns the message's "who" object as a script value. */
 int Script_cBeamMsg_Who(ScriptArg* args) {
     return cGOBJ_SOBJ_toInt(((PtrMsg*)args[0].p)->who);
 }
 
+/* Script object init; nothing to do. */
 void cBeamMsg_SOBJ_init(void) {
 }
 
+/* Returns the cBeamMsg script class id. */
 int cBeamMsg_getSOBJClassId(void) {
     return D_00506228;
 }
@@ -91,6 +91,7 @@ void* cMessage_dtor(void* e, short f);
 void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
+/* Network receive handler: rebuilds a beam message from the stream and queues it to the target's system. */
 void cBeamMsg_NetReceive(void* target)
 {
     Ev_A080 e;
@@ -112,6 +113,7 @@ static inline void merge_flush_func_00282880(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern void cNetMsg_PutGOBJ(void*);
 
+/* Writes the beam message's "who" object to the network stream. */
 void cBeamMsg_Pack(PtrMsg* self) {
     cNetMsg_PutGOBJ(self->who);
 }
@@ -140,6 +142,7 @@ extern "C" void cNetMsg_Pack();
 extern void * const D_004DCF50[];
 void* cMessage_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for cNetUpdateTankMsg: restores the vtables, runs the cMessage destructor, optionally frees. */
 extern "C" Vtable2Object* cNetUpdateTankMsg_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
@@ -162,7 +165,6 @@ static inline void merge_flush_func_00282910(void) {} /* merge_units */
 /* merge_units: begin func_00282980 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * cTank script class: script natives, type registration and turret helpers.
  */
 

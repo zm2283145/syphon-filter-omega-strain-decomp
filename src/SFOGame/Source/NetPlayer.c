@@ -30,6 +30,7 @@ extern char g_ActorActionMsgClass[], D_004E0840[], D_004E0200[];
 extern signed char D_004E1D88;
 extern V4 D_004E1D90;
 }
+/* Returns a lazily initialised zero vector. */
 static inline const V4& Zero()
 {
     if (!D_004E1D88) {
@@ -43,6 +44,7 @@ static inline const V4& Zero()
 }
 /* GCC-style volatile lq/sq quad copy (c57da idiom): keeps the unfolded addiu address regs */
 static inline void V4_Copy(V4* d, const V4* s) { __int128 q; __asm__ volatile("lq %0, 0(%2); sq %0, 0(%1)" : "=&r"(q) : "r"(d), "r"(s) : "memory"); }
+/* Sends the owner an actor action message reporting the shot. */
 extern "C" void cNetPlayer_WeaponShoot(Obj* o)
 {
     Info* in = o->info;
@@ -75,13 +77,7 @@ static inline void merge_flush_func_002D7D10(void) {} /* merge_units */
 
 /* merge_units: begin func_002D7E40 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Death notification; nothing to do. */
 void cNetPlayer_NoticeDeath(void) {
 }
 static inline void merge_flush_func_002D7E40(void) {} /* merge_units */
@@ -95,6 +91,7 @@ typedef struct M_7E50 { __int128 q[4]; } M_7E50;
 typedef struct N_7E50 { char pad[0x4C]; char* p30; } N_7E50;
 extern "C" void cMan_GetGunBarrelMatrix(M_7E50* out, void* p, unsigned char f);
 
+/* Gets the gun barrel matrix as the bullet direction. */
 extern "C" int cNetPlayer_GetBulletDir(N_7E50* self, M_7E50* out, int flag)
 {
     M_7E50 tmp; int r;
@@ -147,6 +144,7 @@ void cNetPlayer_WeaponShoot(Obj_002D7ED0* o);
 
 void cNetPlayer_AimWeapon(Obj_002D7ED0* o, Act* a);
 }
+/* Returns a lazily initialised zero vector. */
 static inline const NetPlayerAimVec4& Zero_002D7ED0()
 {
     if (!D_004E1D88) {
@@ -172,6 +170,7 @@ struct MsgI : MsgB {
     MsgI(int i, unsigned char s) : MsgB(g_ActorActionMsgClass) { vtable = D_004E0840; id = i; sub = s; }
     __declspec(weak) __declspec(MSG_DTOR) ~MsgI() { vtable = D_004E0840; }
 };
+/* Returns the actor's serial. */
 static inline const int& Serial(Act* a) { return a->serial; }
 struct MsgSerial : MsgI { int serial; MsgSerial(const int& s) : MsgI(62, 5) { vtable = D_004E01A0; serial = s; } __declspec(weak) __declspec(MSG_DTOR) ~MsgSerial() {} };
 struct MsgTrack : MsgI { int pad2C; int val; int id; unsigned char m38; char p39[7]; NetPlayerAimVec4 v; float f50; char p54[0xC];
@@ -180,6 +179,7 @@ struct MsgPos : MsgI { int pad2C; NetPlayerAimVec4 v; MsgPos(const NetPlayerAimV
 /* the message ctors take references: MW binds them lazily, so the loads land after cMessage_ctor_cMessageNameR as in retail */
 struct MsgHide : MsgI { unsigned char b; char p2D[3]; MsgHide(const unsigned char& x) : MsgI(57, 1) { vtable = D_004D9320; b = x; } __declspec(weak) __declspec(MSG_DTOR) ~MsgHide() {} };
 
+/* Returns whether the actor is alive. */
 static inline unsigned char Alive(Act* a)
 {
     unsigned char r = 0;
@@ -191,6 +191,7 @@ static inline unsigned char Alive(Act* a)
     return r;
 }
 
+/* Sends aim, track or hide messages for the current target, and fires if the aim weapon says so. */
 void cNetPlayer_AimWeapon(Obj_002D7ED0* o, Act* a)
 {
     if (o->info && ((a && Alive(a)) || o->info->dead) && o->flags) {
@@ -248,13 +249,7 @@ static inline void merge_flush_func_002D7ED0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D83B0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Message handler; ignores all messages. */
 int cNetPlayer_HandleMessage(void) {
     return 0;
 }
@@ -304,6 +299,7 @@ void cNetPlayer_AimWeapon(HuSelf* s, HuTarget* t);
 
 
 }
+/* Keeps the selected weapon in sync, looks up the live target and aims at it. */
 extern "C" void cNetPlayer_NextFrame(HuSelf* s)
 {
     HuTarget* t = 0;
@@ -403,6 +399,7 @@ extern "C" void cGobjController_ScriptGetObjectId();
 extern void * const D_004DE530[];
 void* cGameGobjController_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for cNetPlayer: runs the controller destructor, optionally frees. */
 extern "C" VtableObject* cNetPlayer_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {

@@ -10,6 +10,7 @@
 #include "types.h"
 #include "alloc_guard.h"
 extern "C" { extern char D_004BFD10[]; void cMemMan_Deallocate(int pool, void* p, char* file, int line); }
+/* Frees a tree node. */
 extern "C" void cAllocator_node_deallocate_nodeP_uint_17(void* tree, void* node)
 {
     if (node) {
@@ -24,7 +25,6 @@ static inline void merge_flush_func_004373A0(void) {} /* merge_units */
 /* merge_units: begin func_00437440 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Translation unit: NPCInfoObject.cc.
  */
 
@@ -33,13 +33,16 @@ void* std_tree_pair_tNPCInfoPtr_value_compare_node_alloc(char* self) {
     return self + 4;
 }
 
+/* Allocator destroy; nothing to do. */
 void cAllocator_pair_tNPCInfoPtr_destroy(void) {
 }
 
+/* Returns the tree's allocator. */
 void* std_tree_pair_tNPCInfoPtr_value_compare_alloc(void* self) {
     return self;
 }
 
+/* Constructs an empty tree with the given comparator. */
 Map* std_tree_pair_tNPCInfoPtr_value_compare_ctor(Map* m, unsigned char* cmp) {
     m->count = 0;
     m->head = 0;
@@ -56,6 +59,7 @@ static inline void merge_flush_func_00437440(void) {} /* merge_units */
 typedef struct R1Tree_00437490 { int m0; void* m4; } R1Tree_00437490;
 extern void std_tree_pair_tNPCInfoPtr_value_compare_destroy(R1Tree_00437490* t, void* n);
 extern void operator_delete(void* p);
+/* Deleting destructor for the tree: destroys its nodes, optionally frees. */
 R1Tree_00437490* std_tree_pair_tNPCInfoPtr_value_compare_dtor(R1Tree_00437490* t, short del)
 {
     if (t) {
@@ -81,6 +85,7 @@ extern void std_tree_pair_tNPCInfoPtr_value_compare_dtor(R1Tree_004374F0* t, sho
 
 
 
+/* Deleting destructor for the tNPCInfo to bool map. */
 R1Own_004374F0* cAssocArray_tNPCInfoPtr_bool_dtor(R1Own_004374F0* o, short del)
 {
     if (o) {
@@ -111,7 +116,6 @@ static inline void merge_flush_func_00437550(void) {} /* merge_units */
 /* merge_units: begin func_004375B0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Address lies between NPCInfoObject.cc (ends 0x00437490) and GenInfoObject.cc.
  */
 
@@ -206,6 +210,7 @@ int lgAudStartRecording(void* p);
 int lgAudStopRecording(void* p);
 int cDME_GetTime(int v);
 
+/* Returns the owner of the headset semaphore object, or -1. */
 static inline int Owner_437640(void)
 {
     P_437640* p;
@@ -213,6 +218,7 @@ static inline int Owner_437640(void)
     return p ? p->f4 : -1;
 }
 
+/* Releases the headset semaphore if we own it and stops recording. */
 static inline void Release_437640(void)
 {
     int o = Owner_437640();
@@ -227,6 +233,7 @@ static inline void Release_437640(void)
     D_00583860 = 0;
 }
 
+/* Network update callback: when we gain the headset semaphore, starts recording if requested, else releases it. */
 void HeadsetSemaphore_NetHeadsetSemaphoreUpdateCallback(int id, void* sess, int kind)
 {
     P_437640* x;
@@ -324,6 +331,7 @@ extern void HeadsetSemaphore_NetHumanDeleteCallback();
 
 
 
+/* Registers the HeadsetSemaphore net object fields and its remote callback. */
 unsigned char HeadsetSemaphore_InitNet(void)
 {
     int db;
@@ -363,6 +371,7 @@ void NetGetObject(P_437950** out, void* s);
 
 int NetRequestObjectPrivateOwnership(void* s);
 
+/* Returns the owner of the headset semaphore object, or -1. */
 static inline int Owner_437950(void)
 {
     P_437950* p;
@@ -370,7 +379,9 @@ static inline int Owner_437950(void)
     return p ? p->f4 : -1;
 }
 
+/* Returns the owner of the headset semaphore object, or -1. */
 static inline int OwnerW_437950(void) { return Owner_437950(); }
+/* Releases the headset semaphore if we own it and stops recording. */
 static inline void Release_437950(void)
 {
     int o = Owner_437950();
@@ -385,6 +396,7 @@ static inline void Release_437950(void)
     D_00583860 = 0;
 }
 
+/* Starts or stops push-to-talk: requests the headset semaphore to record, or releases it. */
 void cHeadSet_Record(int on)
 {
     if (D_00582B88) {
@@ -462,6 +474,7 @@ extern int D_00583870;
 #define D_00583870 (*(int*)&D_00583870) /* merge_units */
 
 
+/* Stops recording and playback, closes the headset, leaves the voice channel and frees the codec. */
 void cHeadSet_ShutdownAudio(void) {
     int sp2C;
     int var_s0;
@@ -522,6 +535,7 @@ static inline void merge_flush_func_00437BF0(void) {} /* merge_units */
 extern char D_00583060[];
 extern int lgAudWrite(int h, int mode, void* buf, int* len);
 
+/* Copies n0 bytes. */
 static inline void Copy_7DB0(void* d0, void* s0, int n0)
 {
     int n = n0;
@@ -561,8 +575,10 @@ static inline void Copy_7DB0(void* d0, void* s0, int n0)
     }
 }
 
+/* Returns the number of samples in l bytes. */
 static inline int Samples_7DB0(int l, int b) { return l / b; }
 #pragma opt_propagation off
+/* Writes mono samples to the headset as duplicated stereo, returning how many were written. */
 int cHeadSet_AudioOutput(char* src, int count)
 {
     int total = 0;
@@ -626,6 +642,7 @@ void NetGetObject(P_437F90** out, void* s);
 int lgAudRead(int h, int mode, void* buf, int* len);
 int cNellyMoser_nmsEncode(char* in, char* out, char* flag);
 
+/* Returns this machine's client index. */
 static inline int LocalIdX_7F90(void)
 {
     int r = 0;
@@ -636,6 +653,7 @@ static inline int LocalIdX_7F90(void)
     } else { asm { .set reorder } } /* scheduling barrier: keeps the empty else block (b + nop) */
     return r;
 }
+/* Copies n0 bytes. */
 static inline void Copy_7F90(void* d0, void* s0, int n0)
 {
     int n = n0;
@@ -674,6 +692,7 @@ static inline void Copy_7F90(void* d0, void* s0, int n0)
     }
 }
 
+/* Returns the owner of the headset semaphore object, or -1. */
 static inline int Owner_437F90(void)
 {
     P_437F90* p;
@@ -682,6 +701,7 @@ static inline int Owner_437F90(void)
 }
 
 
+/* Record callback: while we hold the headset semaphore, reads and encodes microphone audio into the packet. */
 void cHeadSet_AudioRecordCallback(Pkt_437F90* pkt)
 {
     char flag;
@@ -755,6 +775,7 @@ extern int D_00497550;
 #define D_00497550 (*(int*)&D_00497550) /* merge_units */
 
 extern int D_00582D30;
+/* Play callback: queues the received voice blocks for decoding. */
 void cHeadSet_AudioPlayCallback(Buf_8240* b)
 {
     int t0 = cDME_GetTime(1);
@@ -818,8 +839,10 @@ int lgAudInit(void* a, void* b);
 int lgAudEnumHint(int* hint);
 unsigned char cHeadSet_DetectAndSetupUSB(void);
 
+/* Returns whether the network allows creating objects (always true offline). */
 static inline int NetOk_438340(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
 
+/* Creates the headset semaphore object and initialises the USB audio library on first use, then (re)detects the headset when needed. */
 unsigned char cHeadSet_InitAudio(void)
 {
     int hint;
@@ -931,12 +954,14 @@ void cNellyMoser_nmsDestroy(void);
 #define cNellyMoser_nmsDestroy() ((void)cNellyMoser_nmsDestroy()) /* merge_units */
 
 
+/* Returns the owner of the headset semaphore object, or -1. */
 static inline int Owner_4384C0(void)
 {
     P_4384C0* p;
     NetGetObject(&p, D_00583870);
     return p ? p->f4 : -1;
 }
+/* Stops recording if active and delays the next record request. */
 static inline void Stop_4384C0(void)
 {
     if (D_00582B88) {
@@ -944,7 +969,9 @@ static inline void Stop_4384C0(void)
         D_00582D08 = cDME_GetTime(1) + 2000;
     }
 }
+/* Leaves a voice stream channel. */
 static inline void Free_4384C0(int a, int b) { NetStreamMediaQuitChannel(a, b); }
+/* Releases the headset semaphore if we own it and stops recording. */
 static inline void Release_4384C0(void)
 {
     int o = Owner_4384C0();
@@ -956,6 +983,7 @@ static inline void Release_4384C0(void)
     D_00583860 = 0;
 }
 
+/* Finds and opens a USB headset, sets its volumes and creates the codec, or shuts headset audio down if it was removed. */
 unsigned char cHeadSet_DetectAndSetupUSB(void)
 {
     unsigned char ok = 0;
@@ -1041,6 +1069,7 @@ extern char D_00494230[];
 extern char D_00495710[];
 extern char* D_00497560;
 
+/* Joins the voice channel and, every 20 ms, decodes queued voice and plays it on the headset. */
 void cHeadSet_NextFrame(int force)
 {
     char buf[0x140];
@@ -1113,6 +1142,7 @@ static inline void merge_flush_func_00438770(void) {} /* merge_units */
 
 #pragma push
 #pragma opt_propagation off
+/* Leaves the voice channel. */
 unsigned char cHeadSet_LeaveChannel(void) {
     unsigned char var_s0;
     int b; int a;

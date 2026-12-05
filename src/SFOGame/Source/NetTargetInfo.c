@@ -11,6 +11,7 @@
 struct V316980 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(); virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29(); virtual int v30(); virtual int v31(); virtual unsigned char v32(); };
 struct T316980 { V316980 v; char pad[0x40]; int x48; char pad4C[0x1E0 - 0x48]; int x1E0; };
 struct S316980 { char pad[0x58]; T316980* p58; };
+/* Stores val into the creation field of the target's owner, chosen by its type (2 or 4). */
 extern "C" void cTargetInfo_Creation(int val, S316980* s)
 {
     if (s->p58) {
@@ -31,12 +32,6 @@ static inline void merge_flush_func_00316980(void) {} /* merge_units */
 
 /* merge_units: begin func_00316A00 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose02_types.h"
 
 /* Resets the record to its empty state. */
@@ -79,6 +74,7 @@ extern char D_004DE610[];
 union V4_E100 { struct { float x, y, z, w; } f; struct { char c[16]; } s; };
 union V2_6250 { struct { float x, y; } f; struct { char c[8]; } s; };
 struct Msg2530 { void* vtable; int a, b, c, d, e, f, g; char h; char p1[3]; V4_E100 v; V2_6250 w; };
+/* Clones a weapon message. */
 extern "C" Msg2530* cNetWeaponMsg_Clone(Msg2530* src)
 {
     Msg2530* p;

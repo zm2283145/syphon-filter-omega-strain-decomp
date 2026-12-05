@@ -14,6 +14,7 @@ typedef __int128 Q128;
 #pragma mpwc_relax on
 int NetGetNetUpdateErrors(int *);                             
 
+/* Returns whether net update error slot arg0 (0-3) is in state 2. */
 int func_00453F30(int arg0) {
     struct { int size; int st[4]; int pad[3]; } s;
     if ((arg0 < 0) || (arg0 >= 4)) {
@@ -29,7 +30,6 @@ int func_00453F30(int arg0) {
 /* merge_units: begin func_00453F90 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Not inside a known source-file range: after SFOLobby_Main.cc (ends 0x004534A0),
  * before GuiSubTitleDisplay.cc (starts 0x00457AA0).
  */
@@ -38,6 +38,7 @@ int func_00453F30(int arg0) {
 void SFOLobby_PingRequest(void) {
 }
 
+/* Intel ping; compiled out in retail. */
 void SFOLobby_PingIntel(void) {
 }
 #pragma pop /* merge_units */
@@ -69,7 +70,6 @@ void SFOLobby_AudioOnFrame(SFOLobby* lobby)
 /* merge_units: begin SFOLobby_InitHeadsetAudioParams */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Address lies after SFOLobby_Main.cc (ends 0x004534A0); probably part of it.
  */
 
@@ -84,6 +84,7 @@ void SFOLobby_InitHeadsetAudioParams(void* rec) {
     cDME_InitHeadsetAudioParams(rec);
 }
 
+/* Joins headset voice channel 0 for the lobby connection unless flag +0x23D5 is set. */
 void SFOLobby_AudioStartup(SFOLobby* self) {
     if (self->unk23D5 == 0) {
         cHeadSet_JoinChannel(self->connHandle, 0);
@@ -122,6 +123,7 @@ extern "C" void GuiRadioLog_onSleep();
 extern void * const D_004E1290[];
 }
 struct TM454080 { void* vtable; char base[0x4C]; char payload[0x48]; char memberA[0x9C]; char memberB[4]; };
+/* Deleting destructor for GuiRadioLog: tears down its file manager and widget base, optionally frees. */
 extern "C" TM454080* GuiRadioLog_dtor(TM454080* self, short deleteFlag)
 {
     if (self) {

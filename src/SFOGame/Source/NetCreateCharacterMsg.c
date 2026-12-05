@@ -12,8 +12,10 @@
 #include "types.h"
 #include "alloc_guard.h"
 #include "v4_asm_copy.h"
+/* Stores a quadword. */
 static inline void StRR(void* d, __int128 t) { asm { .set reorder
  sq t, 0(d) } }
+/* Stores a quadword. */
 static inline void StR(void* d, __int128 t) { asm { sq t, 0(d) } }
 #pragma opt_rotateloops off
 #pragma opt_strength_reduction off
@@ -122,18 +124,21 @@ void cHuman_SetupNetworkFields(void*, int); /* merge_units */
 
 }
 
+/* Allocates memory with the allocation guard held. */
 static inline void* NewMem(int size, int line)
 {
     AllocGuard g;
     return cMemMan_Allocate(0, size, D_004AC940, line);
 }
 
+/* Copies a vector into a matrix row. */
 static inline void SetRow(__int128* d0, const Fv& v)
 {
     __int128 tp;
     __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(tp) : "r"(d0), "r"(&v) : "memory");
 }
 
+/* Builds a matrix from Euler angles and a position. */
 static inline void SetEulerPos(M4u* m, const Fv& p, const Ang& r)
 {
     float y = r.y;
@@ -156,6 +161,7 @@ static inline void SetEulerPos(M4u* m, const Fv& p, const Ang& r)
 
 }
 
+/* Initialises an actor action message. */
 static inline void EvInit(Ev30* e, int id, unsigned char b)
 {
     cMessage_ctor_cMessageNameR(e, g_ActorActionMsgClass);
@@ -164,6 +170,7 @@ static inline void EvInit(Ev30* e, int id, unsigned char b)
     e->f28 = b;
 }
 
+/* Initialises an actor action message carrying a vector and two values. */
 static inline void Ev50Init(Ev50* e, const __int128& v, float a, float b, unsigned char k)
 {
     cMessage_ctor_cMessageNameR(e, g_ActorActionMsgClass);
@@ -180,12 +187,14 @@ static inline void Ev50Init(Ev50* e, const __int128& v, float a, float b, unsign
     e->vt = D_004E0120;
 }
 
+/* Copies a 4x4 matrix. */
 static inline void MCopy(M4u* d0, const M4u* s0)
 {
     void* d = d0; __int128 qa; __int128 qb; const void* s = s0;
     __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory");
 }
 
+/* Creates the networked NPC described by the message, or updates it if it already exists. */
 extern "C" void netCreateNPC_HandleNetNPCCreate(Msg* msg, int arg1)
 {
     NetId id;
@@ -370,6 +379,7 @@ void Hud_AppendCalloutName(char*, Actor_002C6B70*, int, int);
 void cHud_SetCallout(int, char*, char*, int, int, int, float, float);
 }
 
+/* Looks up an object by id. */
 static inline GObj* Lookup(int id)
 {
     RNode* reg = g_ActorList;
@@ -384,6 +394,7 @@ static inline GObj* Lookup(int id)
     return 0;
 }
 
+/* Builds a matrix from Euler angles and a position. */
 static inline void SetEulerPos_002C6B70(M4u* m, const Fv& p, const Ang_002C6B70& r)
 {
     float y = r.y;
@@ -405,6 +416,7 @@ static inline void SetEulerPos_002C6B70(M4u* m, const Fv& p, const Ang_002C6B70&
                       -cx * sy, sx, cx * cy);
 
 }
+/* Creates the networked player described by the message, replacing any existing one, and gives it its weapons. */
 extern "C" void netCreatePlayer_HandleNetPlayerCreate(Msg_002C6B70* msg, int arg1)
 {
     NetId id;
@@ -513,8 +525,10 @@ unsigned int strlen(const char* s);
 char* strncpy(char* d, const char* s, unsigned int n);
 }
 
+/* Copies a quadword. */
 static inline void Q1(void* d, const void* s) { __int128 q; asm volatile { lq q, 0(s)
  sq q, 0(d) } }
+/* Returns whether the client at idx is connected. */
 static inline bool IsConnected(int idx)
 {
     bool ok = true;
@@ -526,6 +540,7 @@ static inline bool IsConnected(int idx)
 #pragma opt_unroll_loops off
 #pragma opt_rotateloops off
 
+/* Sends an NPC created message to the client at idx. */
 bool netCreateNPC_SendCreated(int idx, int a1, int a2, M4* m, const char* str, short* sh, unsigned char b1, unsigned char b2, int sv)
 {
     Msg7110 msg;
@@ -576,6 +591,7 @@ extern void* SKL_CompressSKL(void* data, int* len);
 bool netCreatePlayer_SendCreated(int idx, int a1, int a2, M4* m, void* data, short* sh, int s1);
 }
 
+/* Copies n0 bytes. */
 static inline void QCopy(void* dst0, void* src, int n0)
 {
     int n = n0;
@@ -617,6 +633,7 @@ static inline void QCopy(void* dst0, void* src, int n0)
 #pragma opt_unroll_loops off
 #pragma opt_rotateloops off
 
+/* Sends a player created message, with its compressed skeleton, to the client at idx. */
 bool netCreatePlayer_SendCreated(int idx, int a1, int a2, M4* m, void* data, short* sh, int s1)
 {
     int len;
@@ -728,6 +745,7 @@ extern int NetRegisterApplicationMessage(void* out, void* fn);
 #define NetRegisterApplicationMessage(a0, a1) (NetRegisterApplicationMessage((a0), (a1))) /* merge_units */
 
 extern void netCreatePlayer_netCreatePlayerCallback(void);
+/* Registers the create character net message fields. */
 void netCreatePlayer_InitNet(void)
 {
     int handle;
@@ -791,6 +809,7 @@ struct Msg7630 : MsgMid {
     }
 };
 
+/* Network receive handler: creates the NPC described by the message. */
 extern "C" int netCreateNPC_netCreateNPCCallback(int unused1, int unused2, int target, void* src)
 {
     if (!D_005723C8) {

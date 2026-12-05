@@ -19,6 +19,7 @@ char *strncpy(void *, const void *, int);
 #pragma mpwc_relax on
 extern char * D_00585E60;
 
+/* Lobby callback: records the result of revoking a clan invitation. */
 void SFOLobby_Callback_CellRevokeClanInvitation(int d0, int d1, int d2, char * arg3) {
     int temp_a0;
 
@@ -48,6 +49,7 @@ extern char D_004C0D10;
 
 #pragma push
 #pragma opt_common_subs off
+/* Lobby callback: records the result of disbanding the clan. */
 void SFOLobby_Callback_DisbandClan(int d0, int d1, int d2, signed char *arg3) {
     signed char *temp_a3;
     int temp_a0;
@@ -91,6 +93,7 @@ typedef struct S21 { char c[21]; } S21;
 typedef struct S32 { char c[32]; } S32;
 typedef struct S256 { char c[256]; } S256;
 typedef struct R47 { S21 name; int a; int b; int c; S32 d; S256 e; int f; } R47;
+/* Lobby callback: stores the clan found by name, or records the error. */
 void SFOLobby_Callback_GetClanByName(int d0, int d1, int d2, R47 *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R47 *d;
@@ -122,6 +125,7 @@ void SFOLobby_Callback_GetClanByName(int d0, int d1, int d2, R47 *src) {
 /* merge_units: begin SFOLobby_Callback_GetClanByID */
 #pragma push /* merge_units */
 typedef struct R48A { S21 name; int a; int b; S32 c; int d; S32 e; S256 f; int g; } R48A;
+/* Lobby callback: stores the clan found by id, or records the error. */
 void SFOLobby_Callback_GetClanByID(int d0, int d1, int d2, R48A *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R48A *d;
@@ -158,6 +162,7 @@ void SFOLobby_Callback_GetClanByID(int d0, int d1, int d2, R48A *src) {
 #pragma mpwc_relax on
 
 
+/* Lobby callback: records the result of responding to a clan invitation. */
 void SFOLobby_Callback_CellRespondToInvitation(int d0, int d1, int d2, char * arg3) {
     int temp_a0;
 
@@ -214,6 +219,7 @@ int SFOLobbyList_Append();
 typedef struct E48 { int st; int f4; int id; } E48;
 typedef struct L48 { int f40; int f44; int f48; char s4C[0x20]; char s6C[0x20]; char rest[0x60]; } L48;
 typedef struct R482 { char p[0x18]; int a; int b; char q[8]; char s28[0xC8]; int id; char sF4[0x20]; } R482;
+/* Lobby callback: appends each received clan invitation to the invite list. */
 void SFOLobby_Callback_GetCellInvites(int d0, int d1, int d2, R482 *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         int i;
@@ -277,6 +283,7 @@ typedef struct R48 { S21 name; int a; int b; S200 data; int e8; char ec; } R48;
 int Libc_Sscanf();
 /* the "%x" literal (0x004C0D28); retail places it 8-aligned, after 4 bytes of padding */
 static char merge_str_004C0D28[] __attribute__((aligned(8))) = "%x";
+/* Lobby callback: appends each received clan message to the list. */
 void SFOLobby_Callback_CellGetAllMessage(int d0, int d1, int d2, R48 *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R48 *d;
@@ -310,6 +317,7 @@ void SFOLobby_Callback_CellGetAllMessage(int d0, int d1, int d2, R48 *src) {
 #pragma push /* merge_units */
 typedef struct R45 { S21 name; int a; int b; S200 data; char e8; } R45;
 const unsigned int D_004C0D30[2] = { 0x0, 0x0 };
+/* Lobby callback: stores the current clan message, or records the error. */
 void SFOLobby_Callback_CellGetMessage(int d0, int d1, int d2, R45 *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R45 *d;
@@ -343,6 +351,7 @@ void SFOLobby_Callback_CellGetMessage(int d0, int d1, int d2, R45 *src) {
 #pragma mpwc_relax on
 
 
+/* Lobby callback: records the result of setting the clan message. */
 void SFOLobby_Callback_CellSetMessage(int d0, int d1, int d2, char * arg3) {
     int temp_a0;
 
@@ -438,6 +447,7 @@ extern char D_004C0D10[];
 
 }
 
+/* Lobby callback: builds the cell member list from the received member info. */
 extern "C" void SFOLobby_Callback_CellGetMemberList(int a0, int a1, int a2, CellInfo* info) {
     if (SFOLobby_IgnoreCallbacks()) return;
     if (info->id >= 0 && info->status == 0) {
@@ -520,6 +530,7 @@ extern "C" void SFOLobby_Callback_CellGetMemberList(int a0, int a1, int a2, Cell
 /* merge_units: begin func_00448B70 */
 #pragma push /* merge_units */
 typedef struct R4B { S21 name; int a; int b; int c; S32 d; int e; S32 f; S256 g; int h; signed char flag; } R4B;
+/* Lobby callback: stores the info for the player's own clan. */
 void SFOLobby_Callback_CellMemberGetMyCell(int d0, int d1, int d2, R4B *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         switch (src->a) {
@@ -557,6 +568,7 @@ void SFOLobby_Callback_CellMemberGetMyCell(int d0, int d1, int d2, R4B *src) {
 /* merge_units: begin func_00448D10 */
 #pragma push /* merge_units */
 typedef struct R4D { S21 name; int a; } R4D;
+/* Lobby callback: records the result of inviting a player to the clan. */
 void SFOLobby_Callback_CellMemberInvite(int d0, int d1, int d2, R4D *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R4D *d;
@@ -590,6 +602,7 @@ void SFOLobby_Callback_CellMemberInvite(int d0, int d1, int d2, R4D *src) {
 
 
 typedef struct SCc21 { char c[21]; } SCc21;
+/* Lobby callback: records the result of removing a clan member. */
 void SFOLobby_Callback_CellMemberRemove(int d0, int d1, int d2, signed char *arg3) {
     signed char *temp_a3;
     signed char *var_a1;
@@ -612,6 +625,7 @@ void SFOLobby_Callback_CellMemberRemove(int d0, int d1, int d2, signed char *arg
 /* merge_units: begin func_00448EB0 */
 #pragma push /* merge_units */
 typedef struct R4E { S21 name; int a; int b; } R4E;
+/* Lobby callback: records the result of creating a clan. */
 void SFOLobby_Callback_CellCreate(int d0, int d1, int d2, R4E *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R4E *d;
@@ -644,12 +658,13 @@ void SFOLobby_Callback_CellCreate(int d0, int d1, int d2, R4E *src) {
 /* merge_units: begin SFOLobby_GetClanNameByID */
 #pragma push /* merge_units */
 typedef struct S449070 { char p0[0x1EC]; int done; char p1F0[0x103C]; char res[0x18]; int f1244; char p1248[0x11C0]; signed char busy; char p2409[0xF]; char name[0x68]; int f2480; } S449070;
-char* SFOLobby_CellGetClanByID(S449070* s, int arg); /* gsynth: defined below */
+char* SFOLobby_CellGetClanByID(S449070* s, int arg);
 #if 0 /* merge_units */
 extern char* SFOLobby_CellGetClanByID(void*, int);
 #endif /* merge_units */
 #define SFOLobby_CellGetClanByID(a0, a1) (SFOLobby_CellGetClanByID((void *)(a0), (a1))) /* merge_units */
 
+/* Looks up a clan by id and returns its name. */
 char* SFOLobby_GetClanNameByID(char* p, int id) {
     char* r;
     SFOLobby_ClearError(p);
@@ -679,6 +694,7 @@ void SFOLobby_Callback_GetClanByID(); /* gsynth: address taken */
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
+/* Requests a clan by id and waits for the reply. */
 char* SFOLobby_CellGetClanByID(S449070* s, int arg)
 {
     struct { char a[0x15]; char b[0x13]; int f58; int arg; } req;
@@ -738,7 +754,7 @@ typedef struct S449A00 {
     char p2488[0x100]; int f2588;
     char p258C[0xD0]; char b265C; char b265D;
 } S449A00;
-extern "C" int SFOLobby_CellGetInfo(S449A00* s); /* gsynth: defined below */
+extern "C" int SFOLobby_CellGetInfo(S449A00* s);
 #pragma pop
 typedef struct S449180 { char p0[0x1F0]; int done; char p1F4[0x58]; int f24C; char p250[0xC34]; int fE84; char pE88[0xE7C]; int f1D04; char p1D08[0x700]; signed char busy; char p2409[0xF]; char name[0x170]; int f2588; int f258C; char p2590[0xCC]; unsigned char f265C; unsigned char f265D; } S449180;
 #if 0 /* merge_units */
@@ -755,6 +771,7 @@ extern char D_004C0D10[];
 
 void SFOLobby_Callback_DisbandClan(); /* gsynth: address taken */
 #define SFOLobby_Callback_DisbandClan ((char *)SFOLobby_Callback_DisbandClan) /* merge_units */
+/* Disbands the player's clan and waits for the reply. */
 int SFOLobby_CellDisband(S449180* s)
 {
     struct { char a[0x15]; char b[0x13]; int x; } req;
@@ -818,7 +835,7 @@ typedef struct S44A810 {
     int f2480; char p2484[0x255C - 0x2484]; int state; char p2560[0x2588 - 0x2560];
     int f2588; int f258C; char p2590[0x265C - 0x2590]; unsigned char f265C;
 } S44A810;
-int SFOLobby_CellRemoveAgent(S44A810* s, int id); /* gsynth: defined below */
+int SFOLobby_CellRemoveAgent(S44A810* s, int id);
 typedef struct S449360 { char p0[0x1DC]; int done; char p1E0[0x6C]; int f24C; char p250[0x21B8]; signed char busy; char p2409[0xF]; char name[0x68]; int f2480; char p2484[0x104]; int f2588; int last; } S449360;
 #if 0 /* merge_units */
 extern int SFOLobby_CellRemoveAgent(S449360*, int);
@@ -836,6 +853,7 @@ void SFOLobby_Callback_CellRespondToInvitation(); /* gsynth: address taken */
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
+/* Accepts or declines a clan invitation and waits for the reply. */
 int SFOLobby_CellRespondToInvitation(S449360* s, int a, int b, char* msg)
 {
     struct { char a[0x15]; char b[0x13]; int x; int y; char msg[0xC8]; } req;
@@ -892,11 +910,13 @@ extern char D_004C0D10[];
 
 void SFOLobby_Callback_CellGetSentInvitations(); /* gsynth: address taken */
 #define SFOLobby_Callback_CellGetSentInvitations ((char *)SFOLobby_Callback_CellGetSentInvitations) /* merge_units */
+/* Returns whether v is non-zero. */
 static inline int NonZero449510(int v) { return v != 0; }
 #pragma push
 #pragma opt_common_subs off
 #pragma bool off
 #pragma opt_rotateloops off
+/* Requests the clan invitations sent by the player and waits for the reply. */
 int SFOLobby_CellGetSentInvites(S449510* s)
 {
     struct { char a[0x15]; char b[0x13]; int x; int y; } req;
@@ -945,10 +965,12 @@ extern char D_004C0D10[];
 
 void SFOLobby_Callback_CellRevokeClanInvitation(); /* gsynth: address taken */
 #define SFOLobby_Callback_CellRevokeClanInvitation ((char *)SFOLobby_Callback_CellRevokeClanInvitation) /* merge_units */
+/* Returns whether v is non-zero. */
 static inline int NonZero449660(int v) { return v != 0; }
 #pragma push
 #pragma opt_common_subs off
 #pragma bool off
+/* Revokes a sent clan invitation and waits for the reply. */
 void SFOLobby_CellRevokeInvite(S449660* s, int arg)
 {
     struct { char a[0x15]; char b[0x13]; int arg; } req;
@@ -993,6 +1015,7 @@ extern void SFOLobby_CellRevokeInvite(S449770*, int);
 #define SFOLobby_CellRevokeInvite(a0, a1) (SFOLobby_CellRevokeInvite((void *)(a0), (a1))) /* merge_units */
 
 extern unsigned char SFOLobby_GetErrorDetails(S449770*, int);
+/* Revokes every clan invitation the player has sent. */
 int SFOLobby_CellRevokeAllInvites(S449770* s)
 {
     int i;
@@ -1029,9 +1052,9 @@ typedef struct S449D20 {
     char p258C[0xD1];
     unsigned char f265D;
 } S449D20;
-int SFOLobby_CellGetMemberList(S449D20* s, int wait); /* gsynth: defined below */
+int SFOLobby_CellGetMemberList(S449D20* s, int wait);
 typedef struct S44A290 { char p0[0x24C]; int f24C; char p250[0xE84 - 0x250]; int fE84; char pE88[0x15F0 - 0xE88]; char f15F0[0x20]; char f1610[0xC8]; signed char f16D8; char p16D9[0x2408 - 0x16D9]; signed char busy; char p2409[7]; int f2410; char p2414[4]; char name[0x17C]; char out[0xC8]; } S44A290;
-char* SFOLobby_CellGetMessage_Raw(S44A290* s); /* gsynth: defined below */
+char* SFOLobby_CellGetMessage_Raw(S44A290* s);
 typedef struct S449800 { char p0[0x255C]; int state; char p2560[0x2C]; int last; } S449800;
 #if 0 /* merge_units */
 extern int SFOLobby_CellGetMemberList(S449800*, int);
@@ -1046,6 +1069,7 @@ extern void SFOLobby_CellGetMessage_Raw(S449800*);
 extern int D_00497818;
 #pragma push
 #pragma opt_common_subs off
+/* Refreshes the cell member list (and message) when its update interval has passed. */
 void SFOLobby_CellUpdateMemberList(S449800* s, int arg1)
 {
     int last = s->last;
@@ -1082,6 +1106,7 @@ void SFOLobby_Callback_GetCellInvites(); /* gsynth: address taken */
 
 #pragma push
 #pragma opt_common_subs off
+/* Requests the player's pending clan invitations. */
 void SFOLobby_CellUpdateClanInvitations(char * arg0) {
     struct { char name[0x15]; char ip[0x13]; int f58; int f5C; } sl;
     int temp_a0;
@@ -1110,12 +1135,6 @@ void SFOLobby_CellUpdateClanInvitations(char * arg0) {
 
 /* merge_units: begin SFOLobby_CellRefreshInfo */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "SFOLobby_Cell_types.h"
 
 #if 0 /* merge_units */
@@ -1151,6 +1170,7 @@ extern char D_004C0D10[];
 #define SFOLobby_Callback_CellMemberGetMyCell ((char *)SFOLobby_Callback_CellMemberGetMyCell) /* merge_units */
 }
 
+/* Requests the player's clan info and waits for the reply. */
 extern "C" int SFOLobby_CellGetInfo(S449A00* s)
 {
     struct { char a[0x15]; char b[0x13]; int x; int y; } req;
@@ -1237,6 +1257,7 @@ extern char D_004C0D10[];
 
 void SFOLobby_Callback_CellGetMemberList(); /* gsynth: address taken */
 #define SFOLobby_Callback_CellGetMemberList ((char *)SFOLobby_Callback_CellGetMemberList) /* merge_units */
+/* Requests the clan member list and optionally waits for the reply. */
 int SFOLobby_CellGetMemberList(S449D20* s, int wait)
 {
     struct { char a[0x18]; int x; int y; int z; } req;
@@ -1306,6 +1327,7 @@ void SFOLobby_Callback_GetClanByName(); /* gsynth: address taken */
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
+/* Requests a clan by name and waits for the reply. */
 char* SFOLobby_CellGetCellByName(S449F40* s, char* arg1)
 {
     struct { char f30[0x15]; char f45[0x13]; int f58; char f5C[0x20]; } req;
@@ -1339,6 +1361,7 @@ char* SFOLobby_CellGetCellByName(S449F40* s, char* arg1)
 
 /* merge_units: begin func_0044A060 */
 #pragma push /* merge_units */
+/* Returns the cell message. */
 char* SFOLobby_CellGetMessage(LobbyCell* cell) {
     return cell->unk2594;
 }
@@ -1389,6 +1412,7 @@ extern int SFOLobby_FindAgent(void*, int, int);
 #endif /* merge_units */
 #define SFOLobby_FindAgent(a0, a1, a2) (SFOLobby_FindAgent((void *)(a0), (a1), (a2))) /* merge_units */
 
+/* Refreshes the cell member list (and message) when its update interval has passed. */
 static inline void Tick44A0D0(S44A0D0* s, int arg1)
 {
     int last = s->last;
@@ -1405,6 +1429,7 @@ static inline void Tick44A0D0(S44A0D0* s, int arg1)
     }
 }
 #pragma push
+/* Returns whether the agent is a member of or invited to the cell, optionally refreshing first. */
 int SFOLobby_CellContainsAgent(S44A0D0* s, int key, int update)
 {
     if (update) {
@@ -1463,6 +1488,7 @@ extern char D_004C0D10[];
 
 void SFOLobby_Callback_CellGetMessage(); /* gsynth: address taken */
 #define SFOLobby_Callback_CellGetMessage ((char *)SFOLobby_Callback_CellGetMessage) /* merge_units */
+/* Requests the current clan message and waits for the reply. */
 char* SFOLobby_CellGetMessage_Raw(S44A290* s)
 {
     struct { char f0[0x15]; char f15[0x13]; int f28; int f2C; int f30; } req;
@@ -1538,6 +1564,7 @@ void SFOLobby_Callback_CellSetMessage(); /* gsynth: address taken */
 #define SFOLobby_Callback_CellSetMessage ((char *)SFOLobby_Callback_CellSetMessage) /* merge_units */
 #pragma push
 #pragma opt_common_subs off
+/* Deletes the existing clan messages and posts a new one after filtering its text. */
 int SFOLobby_CellSetMessage(S44A420* s, char* msg)
 {
     List44A420 list;
@@ -1635,6 +1662,7 @@ extern int SFOLobby_CellRemoveAgent(LobbyCell* cell, int value);
 #define SFOLobby_CellRemoveAgent(a0, a1) (SFOLobby_CellRemoveAgent((void *)(a0), (a1))) /* merge_units */
 
 
+/* Removes the local player from the cell. */
 int SFOLobby_CellResign(LobbyCell* cell) {
     return SFOLobby_CellRemoveAgent(cell, cell->unk2480);
 }
@@ -1680,6 +1708,7 @@ extern char D_004C0D10[];
 void SFOLobby_Callback_CellMemberRemove(); /* gsynth: address taken */
 #define SFOLobby_Callback_CellMemberRemove ((char *)SFOLobby_Callback_CellMemberRemove) /* merge_units */
 
+/* Refreshes the cell member list (and message) when its update interval has passed. */
 static inline void Tick44A810(S44A810* s, int arg1)
 {
     int last = s->f258C;
@@ -1695,6 +1724,7 @@ static inline void Tick44A810(S44A810* s, int arg1)
         s->f258C = SFOLobby_GetMillisecs();
     }
 }
+/* Returns whether the agent is a member of or invited to the cell, optionally refreshing first. */
 static inline unsigned char Known44A810(S44A810* s, int key, int update)
 {
     if (update) {
@@ -1704,6 +1734,7 @@ static inline unsigned char Known44A810(S44A810* s, int key, int update)
     if (SFOLobby_FindAgent(s->f134, key, 0)) return 1;
     return SFOLobby_FindAgent(s->fC4, key, 0) != 0;
 }
+/* Refreshes the cell info if stale and returns whether the player is in a cell. */
 static inline int Online44A810(S44A810* s)
 {
     int last = s->f2588;
@@ -1713,6 +1744,7 @@ static inline int Online44A810(S44A810* s)
     }
     return s->f265C;
 }
+/* Removes a player from the clan, disbanding it if needed. */
 int SFOLobby_CellRemoveAgent(S44A810* s, int id)
 {
     struct { char f0[0x15]; char f15[0x13]; int f28; int f2C; } req;
@@ -1832,6 +1864,7 @@ extern char D_004C0D10[];
 void SFOLobby_Callback_CellMemberInvite(); /* gsynth: address taken */
 #define SFOLobby_Callback_CellMemberInvite ((char *)SFOLobby_Callback_CellMemberInvite) /* merge_units */
 
+/* Refreshes the cell member list (and message) when its update interval has passed. */
 static inline void Tick44AC10(S44AC10* s, int arg1)
 {
     int last = s->f258C;
@@ -1847,6 +1880,7 @@ static inline void Tick44AC10(S44AC10* s, int arg1)
         s->f258C = SFOLobby_GetMillisecs();
     }
 }
+/* Returns whether the agent is a member of or invited to the cell, optionally refreshing first. */
 static inline unsigned char Known44AC10(S44AC10* s, int key, int update)
 {
     if (update) {
@@ -1856,6 +1890,7 @@ static inline unsigned char Known44AC10(S44AC10* s, int key, int update)
     if (SFOLobby_FindAgent(s->f134, key, 0)) return 1;
     return SFOLobby_FindAgent(s->fC4, key, 0) != 0;
 }
+/* Refreshes the cell info if stale and returns whether the player is in a cell. */
 static inline int Online44AC10(S44AC10* s)
 {
     int last = s->f2588;
@@ -1865,6 +1900,7 @@ static inline int Online44AC10(S44AC10* s)
     }
     return s->f265C;
 }
+/* Invites a player to the clan and refreshes the sent invitations. */
 int SFOLobby_CellInviteAgent(S44AC10* s, int id)
 {
     struct { char f0[0x15]; char f15[0x13]; int f28; char f2C[0xC8]; } req;
@@ -1971,6 +2007,7 @@ void SFOLobby_Callback_CellCreate(); /* gsynth: address taken */
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
+/* Creates a clan with the given name after checking and filtering it, then sets its message. */
 int SFOLobby_CellCreate(S44AF60* s, char* arg1)
 {
     struct { char f30[0x15]; char f45[0x13]; int f58; char f5C[0x20]; } req;
@@ -2061,6 +2098,7 @@ extern char D_004C0D38;
 #define SFOLobby_Callback_GetCellInvites (*(char *)SFOLobby_Callback_GetCellInvites) /* merge_units */
 
 typedef struct Cell { char p0[0xC4]; char c4[0x188]; int f24C; char p250[0x2409-0x250]; unsigned char f2409; char p240A[0x2418-0x240A]; char ip[0x255C-0x2418]; int st; char p2560[0x2584-0x2560]; int t84; int t88; int t8C; } Cell;
+/* Cell screen intel hook: periodically refreshes the cell info, members, message and invitations. */
 void SFOLobby_CellScreenIntel(Cell * c) { char* arg0 = (char*)c;
     struct { char name[0x15]; char ip[0x13]; int f58; int f5C; } sl;
     int temp_a0;
@@ -2161,6 +2199,7 @@ extern char D_004C0D10[];
 #define D_004C0D10 ((char*)&D_004C0D10) /* merge_units */
 
 extern char D_004C0D40[];
+/* Clears and frees the cell screen's two lists. */
 static inline void ClearLists(SLB* s)
 {
     if (s->f23E4) SFOLobbyList_ClearAndCompactList(s->f23E4);
@@ -2216,6 +2255,7 @@ extern void SFOLobbyList_AllocList(void*, int, int, int);
 extern char D_004C0D10[];
 #endif /* merge_units */
 #define D_004C0D10 ((char*)&D_004C0D10) /* merge_units */
+/* Refreshes the cell info if stale and returns the player's cell flag. */
 static inline int Online2(SLB* s)
 {
     int last = s->f2588;
@@ -2225,6 +2265,7 @@ static inline int Online2(SLB* s)
     }
     return s->f265D;
 }
+/* Starts the cell screen: allocates its lists, fetches the cell data and sets up the voice channel. */
 int SFOLobby_CellScreenStart(SLB* s, int mode, void* a, void* b)
 {
     char key[0x60];

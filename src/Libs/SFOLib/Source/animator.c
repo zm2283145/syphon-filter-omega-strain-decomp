@@ -19,12 +19,18 @@ typedef struct Curve {
     Key* keys;
 } Curve;
 
+/* Returns key i of a key array. */
 static inline Key* KeyAt(Key* k, int i) { return &k[i]; }
+/* Scales a vector by s. */
 static inline void Scale(cXyz* r, const cXyz* a, float s) { r->z = a->z * s; r->y = a->y * s; r->x = a->x * s; }
+/* Scales a vector by s, computing all components before storing. */
 static inline void ScaleF(cXyz* r, const cXyz* a, float s) { float x = a->x * s, y = a->y * s, z = a->z * s; r->x = x; r->y = y; r->z = z; }
+/* Adds two vectors. */
 static inline void Add(cXyz* r, const cXyz* a, const cXyz* b) { r->x = a->x + b->x; r->y = a->y + b->y; r->z = a->z + b->z; }
+/* Returns the last key of a curve. */
 static inline Key* Last(Curve* c) { return c->keys + c->count - 1; }
 
+/* Linearly interpolates between two keys at parameter t. */
 static inline void Interp(cXyz* o, const Key* k0, const Key* k1, float t)
 {
     float d1, d0;
@@ -38,6 +44,7 @@ static inline void Interp(cXyz* o, const Key* k0, const Key* k1, float t)
 }
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+/* Evaluates a cXyz keyframe curve at time t. */
 void cKeyframeAnimation_cXyz_Update(Curve* c, float t)
 {
     Curve* cc = c;
@@ -97,12 +104,16 @@ typedef struct Curve_003F41C0 {
     Key_003F41C0* keys;
 } Curve_003F41C0;
 
+/* Returns key i of a key array. */
 static inline Key_003F41C0* KeyAt_003F41C0(Key_003F41C0* k, int i) { return &k[i]; }
+/* Copies a key's three colour components. */
 static inline void Copy3(float* o, Key_003F41C0* k) { o[0] = k->v[0]; o[1] = k->v[1]; o[2] = k->v[2]; }
+/* Returns the last key of a curve. */
 static inline Key_003F41C0* Last_003F41C0(Curve_003F41C0* c) { return c->keys + c->count - 1; }
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+/* Evaluates an RGB keyframe curve at time t. */
 void cKeyframeAnimation_tRGB_Update(Curve_003F41C0* c, float t)
 {
     /* Local declaration order matters for register allocation.
@@ -168,21 +179,17 @@ static inline void merge_flush_func_003F4360(void) {} /* merge_units */
 
 /* merge_units: begin std_vector_deleter_cKeyframe_float_clear */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Clears a vector of float keyframes. */
 void std_vector_deleter_cKeyframe_float_clear(char* self) {
     *(int*)(self + 4) = 0;
 }
 
+/* Clears a vector of cXyz keyframes. */
 void std_vector_deleter_cKeyframe_cXyz_clear(char* self) {
     *(int*)(self + 4) = 0;
 }
 
+/* Clears a vector of RGB keyframes. */
 void std_vector_deleter_cKeyframe_tRGB_clear(char* self) {
     *(int*)(self + 4) = 0;
 }
@@ -192,6 +199,7 @@ static inline void merge_flush_func_003F4390(void) {} /* merge_units */
 
 /* merge_units: begin func_003F43C0 */
 #pragma push /* merge_units */
+/* Base animator update; nothing to do. */
 void cAnimator_Update(void) {
 }
 static inline void merge_flush_func_003F43C0(void) {} /* merge_units */
@@ -210,6 +218,7 @@ struct B7_Ramp {
     float vel;
     unsigned char pingpong;
 };
+/* Advances the ramp by dt, wrapping, bouncing (ping-pong) or stopping at its limits, then applies the value. */
 extern "C" void cAnimator_NextFrame(B7_Ramp* r, float dt)
 {
     if (r->vel != 0.0f) {
@@ -249,6 +258,7 @@ static inline void merge_flush_func_003F43D0(void) {} /* merge_units */
 /* merge_units: begin func_003F44E0 */
 #pragma push /* merge_units */
 typedef struct S3F44E0 { int f0; float f4; float f8; float fC; float f10; char b14; } S3F44E0;
+/* Starts moving toward x, choosing the direction from the current value. */
 void cAnimator_AnimateTo(S3F44E0* s, float x) {
     s->f8 = x;
     s->fC = x;
@@ -266,6 +276,7 @@ static inline void merge_flush_func_003F44E0(void) {} /* merge_units */
 /* merge_units: begin func_003F4510 */
 #pragma push /* merge_units */
 typedef struct S3F4510 { int pad0; float cur; float lo_; float hi_; float vdir; unsigned char fl; } S3F4510;
+/* Starts animating between lo and hi (swapped if reversed), picking a direction toward the range. */
 void cAnimator_StartAnimation(S3F4510* s, float lo_, float hi_, unsigned char fl)
 {
     if (hi_ < lo_) {
@@ -304,6 +315,7 @@ struct cAnimator_R202 {
     unsigned char mPingPong;
 };
 
+/* Jumps to the given frame, stops the animation and applies the frame. */
 extern "C" void cAnimator_SetFrame(cAnimator_R202* self, float frame)
 {
     self->mCurrentFrame = frame;

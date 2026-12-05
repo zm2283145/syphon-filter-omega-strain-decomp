@@ -23,13 +23,19 @@ struct M {
     M() {}
     M(const M& o) { void* xx = this; __int128 qa; __int128 qb; M* d = this; const M* s = &o;  __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 };
+/* Multiplies two 4x4 matrices with VU0. */
 static inline void MM(M* d, const M* a, const M* b) { __asm__ volatile("lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); lqc2 vf7, 0x30(%1); lqc2 vf8, 0x0(%2); lqc2 vf9, 0x10(%2); lqc2 vf10, 0x20(%2); lqc2 vf11, 0x30(%2); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; vmulax.xyzw ACC, vf4, vf9x; vmadday.xyzw ACC, vf5, vf9y; vmaddaz.xyzw ACC, vf6, vf9z; vmaddw.xyzw vf13, vf7, vf9w; vmulax.xyzw ACC, vf4, vf10x; vmadday.xyzw ACC, vf5, vf10y; vmaddaz.xyzw ACC, vf6, vf10z; vmaddw.xyzw vf14, vf7, vf10w; vmulax.xyzw ACC, vf4, vf11x; vmadday.xyzw ACC, vf5, vf11y; vmaddaz.xyzw ACC, vf6, vf11z; vmaddw.xyzw vf15, vf7, vf11w; sqc2 vf12, 0x0(%0); sqc2 vf13, 0x10(%0); sqc2 vf14, 0x20(%0); sqc2 vf15, 0x30(%0)" : : "r"(d), "r"(a), "r"(b) : "memory"); }
+/* Returns the product of two matrices. */
 static inline M operator*(const M& a, const M& b) { M r; const M* pb = &b; M* d = &r; const M* pa = &a; MM(d, pa, pb); return r; }
+/* Transforms a vector by a matrix with VU0. */
 static inline void MulM(V* v, const M* m) { __asm__ volatile("lqc2 vf8, 0x0(%0); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); lqc2 vf7, 0x30(%1); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; sqc2 vf12, 0x0(%0)" : : "r"(v), "r"(m) : "memory"); }
+/* Returns a point transformed by a matrix. */
 static inline V XformPt(const V& v, const M& m) { V p = v; V* pp = &p; MulM(pp, &m); return *pp; }
+/* Projects a point through a matrix. */
 static inline V Project(const V& v, const M& m) { return XformPt(v, m); }
 struct Cam { float x, y, w, h; char pad10[0x40]; M m; char pad90[0x64]; float nearz; float pad; float farz; };
 extern "C" M D_00539070;
+/* Projects a world point to screen space using the camera. */
 extern "C" V cXViewport_GetScreenVert(Cam* c, const V* p)
 {
     V sc;
@@ -119,6 +125,7 @@ extern float XLib_GetDisplaySclX(char*);
 extern float XLib_GetFrameBuffSclX(char*);
 extern int nSFO_Macros_FTOI(float);
 
+/* Rebuilds the projection and screen mapping from the current display and frame buffer settings. */
 void cXViewport_Validate(Vp374* self) {
     float sx, sy, ox, oy, w, h;
     float a, b, c, half, hw, hh;
@@ -170,30 +177,29 @@ static inline void merge_flush_func_00374DF0(void) {} /* merge_units */
 
 /* merge_units: begin func_003751A0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose03_types.h"
 
+/* Returns the minimum Z buffer value. */
 float XLib_GetZBuffMin(Obj3751A0* self) {
     return self->unk34;
 }
 
+/* Returns the maximum Z buffer value. */
 float XLib_GetZBuffMax(Obj3751A0* self) {
     return self->unk38;
 }
 
+/* Returns the guard band Y scale for the current mode. */
 float XLib_GetGuardBandScaleY(Obj3751A0* self) {
     return self->unk78[self->unk88];
 }
 
+/* Returns the guard band X scale for the current mode. */
 float XLib_GetGuardBandScaleX(Obj3751A0* self) {
     return self->unk68[self->unk88];
 }
 
+/* Returns the fullscreen window rectangle. */
 float* XLib_GetFullscreenWindow(char* self) {
     return (float*)(self + 3968);
 }
@@ -205,6 +211,7 @@ static inline void merge_flush_func_003751A0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "idle_float_getter.h"
 
+/* Returns the display Y offset. */
 DEFINE_IDLE_FLOAT_GETTER(XLib_GetDisplayOffY, 0x40, 0.0f)
 static inline void merge_flush_func_00375210(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -212,6 +219,7 @@ static inline void merge_flush_func_00375210(void) {} /* merge_units */
 
 /* merge_units: begin func_00375240 */
 #pragma push /* merge_units */
+/* Returns the frame buffer Y offset. */
 DEFINE_IDLE_FLOAT_GETTER(XLib_GetFrameBuffOffY, 0x58, 0.0f)
 static inline void merge_flush_func_00375240(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -219,6 +227,7 @@ static inline void merge_flush_func_00375240(void) {} /* merge_units */
 
 /* merge_units: begin func_00375270 */
 #pragma push /* merge_units */
+/* Returns the display X offset. */
 DEFINE_IDLE_FLOAT_GETTER(XLib_GetDisplayOffX, 0x3C, 0.0f)
 static inline void merge_flush_func_00375270(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -226,6 +235,7 @@ static inline void merge_flush_func_00375270(void) {} /* merge_units */
 
 /* merge_units: begin func_003752A0 */
 #pragma push /* merge_units */
+/* Returns the frame buffer X offset. */
 DEFINE_IDLE_FLOAT_GETTER(XLib_GetFrameBuffOffX, 0x54, 0.0f)
 static inline void merge_flush_func_003752A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -233,6 +243,7 @@ static inline void merge_flush_func_003752A0(void) {} /* merge_units */
 
 /* merge_units: begin func_003752D0 */
 #pragma push /* merge_units */
+/* Returns the display Y scale. */
 DEFINE_IDLE_FLOAT_GETTER(XLib_GetDisplaySclY, 0x48, 1.0f)
 static inline void merge_flush_func_003752D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -240,6 +251,7 @@ static inline void merge_flush_func_003752D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00375300 */
 #pragma push /* merge_units */
+/* Returns the frame buffer Y scale. */
 DEFINE_IDLE_FLOAT_GETTER(XLib_GetFrameBuffSclY, 0x50, 1.0f)
 static inline void merge_flush_func_00375300(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -247,6 +259,7 @@ static inline void merge_flush_func_00375300(void) {} /* merge_units */
 
 /* merge_units: begin func_00375330 */
 #pragma push /* merge_units */
+/* Returns the display X scale. */
 DEFINE_IDLE_FLOAT_GETTER(XLib_GetDisplaySclX, 0x44, 1.0f)
 static inline void merge_flush_func_00375330(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -254,6 +267,7 @@ static inline void merge_flush_func_00375330(void) {} /* merge_units */
 
 /* merge_units: begin func_00375360 */
 #pragma push /* merge_units */
+/* Returns the frame buffer X scale. */
 DEFINE_IDLE_FLOAT_GETTER(XLib_GetFrameBuffSclX, 0x4C, 1.0f)
 static inline void merge_flush_func_00375360(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -276,6 +290,7 @@ typedef struct Cam375 {
 extern int D_00539254;
 extern float D_0053824C;
 extern float D_00538250;
+/* Builds an orthographic projection matrix for the camera. */
 void cXViewport_BuildOrtho(Cam375* c) {
     float sx = 2.0f * ((D_00539254 != -1) ? 1.0f : D_0053824C);
     float sy = 2.0f * ((D_00539254 != -1) ? 1.0f : D_00538250);
@@ -323,6 +338,7 @@ typedef struct PjCam {
 } PjCam;
 extern float D_00539184;
 extern float Libc_Tanf(float x);
+/* Builds a perspective projection matrix for the camera. */
 void cXViewport_BuildPersp(PjCam* c)
 {
     float k = 1.0f / D_00539184;
@@ -359,6 +375,7 @@ static inline void merge_flush_func_003754A0(void) {} /* merge_units */
 
 /* merge_units: begin func_003755C0 */
 #pragma push /* merge_units */
+/* Sets a matrix to identity with VU0. */
 static inline void UnitMtx_55C0(void* m) { int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
 typedef struct M44 { __int128 r[4]; } M44;
 typedef struct CameraRecord {
@@ -371,6 +388,7 @@ typedef struct CameraRecord {
     char pad107[0x110 - 0x107];
 } CameraRecord;
 extern void* memset(void*, int, unsigned int);
+/* Constructs a viewport: zeroes it and sets its matrix to identity. */
 CameraRecord* cXViewport_ctor(CameraRecord* r)
 {
     memset(r, 0, sizeof(CameraRecord));

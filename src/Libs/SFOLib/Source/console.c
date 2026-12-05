@@ -6,12 +6,6 @@
 
 /* merge_units: begin func_003E7C80 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 #include "loose04_types.h"
 
@@ -36,6 +30,7 @@ void Global_SetCursorChar(char* str) {
     *(*(char**)dat_00493970) = c;
 }
 
+/* Deactivates the console. */
 void cConsole_Deactivate(Unk3E7CD0* self) {
     self->unk01 = 0;
     self->unk02 = 1;
@@ -131,6 +126,7 @@ extern void* String_Dtor(void* s, short f);
 
 
 
+/* Constructs a console: allocates its line strings and fills in the title lines with the given name. */
 Con_E7D60* cConsole_ctor(Con_E7D60* self, char* name, int x)
 {
     int i;

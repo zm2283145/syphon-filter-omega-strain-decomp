@@ -11,6 +11,7 @@
 struct V2CAA0 { union { struct { unsigned int a, b; char* c; } l; struct { unsigned char f : 1; unsigned char n : 7; char buf[11]; } s; } u; };
 extern "C" char D_004DFD80[];
 extern "C" char D_004DC7D0[];
+/* Clones a restore-body message. */
 MSG_CLONE_BEGIN(cRestoreBodyMsg_Clone, 0x30, "RestoreBodyMsg.hh", 0x19)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -52,10 +53,12 @@ extern char D_004DC7D0[];
 extern char D_004F80A8[];
 extern unsigned char D_005721D0;
 }
+/* Returns whether two tree nodes are the same. */
 static inline int Eq0025DEF0(Node0025DEF0* a, Node0025DEF0* b) { return a == b; }
 #pragma push
 #pragma bool off
 #pragma opt_propagation off
+/* Network receive handler: rebuilds a restore-body message and queues it to the registered net system. */
 extern "C" int cRestoreBodyMsg_RestoreBodyCallback(int a0, int a1, int a2, Arg0025DEF0* arg) {
     NetRecvGuard g;
     if (D_005721D0) {
@@ -97,6 +100,7 @@ extern int D_004F80A0;
 extern int cRestoreBodyMsg_RestoreBodyCallback();
 #endif /* merge_units */
 
+/* Registers the restore-body net message fields and its receive callback. */
 unsigned char cRestoreBodyMsg_InitNet(void) {
     int a[2];
     int buf[2];
@@ -119,6 +123,7 @@ static inline void merge_flush_func_0025DFF0(void) {} /* merge_units */
 #define PACK_PRE(e)
 #define PACK_BODY(e, b) MP_I(b, 8) = MP_I(e, 0x2C);
 
+/* Serializes a restore-body message into the network buffer. */
 DEFINE_MESSAGE_PACK_PRE(cRestoreBodyMsg_Pack, 12, D_004F80A0, PACK_PRE, PACK_BODY)
 static inline void merge_flush_func_0025E080(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -143,6 +148,7 @@ extern char D_004DC7F0[];
 }
 union V4_E100 { struct { float x, y, z, w; } f; struct { char c[16]; } s; };
 struct Msg2530 { void* vtable; int a, b, c, d, e, f, g; char h; char p1[3]; V4_E100 v; };
+/* Clones a switch-bodies message. */
 extern "C" Msg2530* cSwitchBodiesMsg_Clone(Msg2530* src)
 {
     Msg2530* p;

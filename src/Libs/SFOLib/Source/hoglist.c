@@ -6,14 +6,9 @@
 
 /* merge_units: begin func_003F9520 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
+/* Returns the list's head node. */
 void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_11(void* self) {
     return self;
 }
@@ -47,6 +42,7 @@ void * std_list_deleter_cHogFile_tail(); /* merge_units */
 
 
 
+/* Closes every hog file in the list with the given name. */
 void cHogList_Close(int arg0, int arg1) {
     int sp4C;
     int var_s0;
@@ -72,11 +68,13 @@ static inline void merge_flush_func_003F9530(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "loose04_types.h"
 
+/* Constructs a list iterator. */
 Word* std_list_deleter_cHogFile_generic_iterator_ctor(Word* self, int value) {
     self->value = value;
     return self;
 }
 
+/* Returns the list's sentinel node. */
 void* std_list_deleter_cHogFile_tail(char* self) {
     return self + 4;
 }
@@ -113,6 +111,7 @@ extern int String_CompareNoCase(const char* a, const char* b);
 #define String_CompareNoCase(a0, a1) (String_CompareNoCase((int)(a0), (int)(a1))) /* merge_units */
 
 
+/* Returns the hog file with the given name, or null. */
 char* cHogList_Get(char* self, const char* name)
 {
     N9600* e;
@@ -310,8 +309,11 @@ int cFileMan_Read_charPP_int(void*, char**, int);
 void cHogFile_Open(void*, char*, char*, int);
 void* cFileMan_dtor(void*, short);
 }
+/* Returns the list's end iterator. */
 static inline Node3F98* EndN(List3F98* l) { Node3F98* r; std_list_deleter_cHogFile_generic_iterator_ctor(&r, std_list_deleter_cHogFile_tail(l)); return r; }
+/* Appends a hog file to the list. */
 static inline void Ins(List3F98* l, Elem3F98* v) { Node3F98* ins; Node3F98* pos; pos = &l->sentinel; std_list_deleter_cHogFile_insert(&ins, l, &pos, v); }
+/* Returns the named hog file if already loaded, otherwise appends a new entry, reads the file into memory and opens it. */
 extern "C" Elem3F98* cHogList_OpenFromHog(List3F98* self, char* name, Pool3F98* pool)
 {
     char* buf;
@@ -376,6 +378,7 @@ void* cHogFile_dtor(void* self, short deleteFlag);
 extern char D_0049AE60;
 extern unsigned char g_ProfileLockEnabled;
 }
+/* Unlinks and frees a hog file node from the list. */
 extern "C" void std_list_deleter_cHogFile_erase_listdeleter(void ***arg0, int *arg1, void ***arg2) {
     void **temp_s0;
 
@@ -421,6 +424,7 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 
 
 }
+/* Placement new. */
 inline void* operator new(unsigned int, void* p) { return p; }
 struct V4_3F9B30 { float x, y, z, w; V4_3F9B30(const V4_3F9B30& o) { float a = o.x, b = o.y, c = o.z, d = o.w; x = a; y = b; z = c; w = d; } };
 struct V3_3F9B30 { float x, y, z; V3_3F9B30(const V3_3F9B30& o) { float a = o.x, b = o.y, c = o.z; x = a; y = b; z = c; } };
@@ -456,6 +460,7 @@ struct Holder_3F9B30 {
 
 #pragma push
 #pragma opt_propagation off
+/* Allocates a list node holding a copy of value and links it in before pos. */
 extern "C" int std_list_deleter_cHogFile_insert(Node_3F9B30** result, List_3F9B30* list, Node_3F9B30** pos, const Val_3F9B30* value)
 {
     Node_3F9B30* n;

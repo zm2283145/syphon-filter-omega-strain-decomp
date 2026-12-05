@@ -32,6 +32,7 @@ extern char D_004AEFD0[]; /* "/usr/local/rel-1.50/rt_crypt/src/RSA.c" */
 extern char D_004AEFF8[]; /* "0" */
 
 /* merge_units: begin func_002F4258 */
+/* Generates an RSA key pair with public exponent 17, retrying until the private exponent exists. */
 void RSAGenerateKeyPair(RSAKey *pub, RSAKey *priv)
 {
     LargeInt p, q, d, e, r, phi;

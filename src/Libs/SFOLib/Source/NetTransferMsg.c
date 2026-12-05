@@ -17,6 +17,7 @@
 #pragma cplusplus on
 extern "C" char D_004E0F20[];
 extern "C" char D_004DFD80[];
+/* Clones a transfer message. */
 MSG_CLONE_BEGIN(cNetTransferMsg_Clone, 0x2C, "NetTransferMsg.hh", 0x19)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -36,12 +37,14 @@ MSG_CLONE_END
 
 /* merge_units: begin func_00432040 */
 #pragma push /* merge_units */
-int cNetTransferMsg_TransferMsgCallback(int unused0, int unused1, int unused2, const NetObjectUpdate* update); /* gsynth: defined below */extern int NetRegisterMessageStart(void);
+int cNetTransferMsg_TransferMsgCallback(int unused0, int unused1, int unused2, const NetObjectUpdate* update);
+extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* p);
 extern int NetMessageField(void* a, void* b, int c, int d);
 extern int NetRegisterMessage(void* t, int id, void* fn);
 extern int D_00582768;
 extern int cNetTransferMsg_TransferMsgCallback();
+/* Registers the transfer net message fields and its receive callback. */
 unsigned char cNetTransferMsg_InitNet(void) {
     int buf[2];
     int b[1];
@@ -89,6 +92,7 @@ static inline void merge_flush_func_004320F0(void) {}
 typedef struct Ev1790 { char pad[0x24]; int a; short b; } Ev1790;
 typedef struct Buf1790 { char pad[8]; int a; short b; } Buf1790;
 extern void Event_PackHeader(Ev1790* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf);
+/* Serializes a transfer message into the network buffer. */
 int cNetTransferMsg_Pack(Ev1790* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf)
 {
     int r = -1;

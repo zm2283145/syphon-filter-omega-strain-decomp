@@ -20,6 +20,7 @@ struct Msg_0020E220 : ClonedMessageBase {
 #define CLONE_BODY(p, s) p->vtable = D_004DADB0; p->b24 = s->b24; p->a28 = s->a28;
 
 extern "C" { char D_004A4068[] = "game_msg.hh"; }
+/* Clones an end-level message. */
 DEFINE_MESSAGE_CLONE(cEndLevelMsg_Clone, Msg_0020E220, 44, D_004A4068, 81, CLONE_BODY)
 static inline void merge_flush_func_0020E220(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -27,18 +28,13 @@ static inline void merge_flush_func_0020E220(void) {} /* merge_units */
 
 /* merge_units: begin func_0020E330 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
 extern int D_004F53A8;
 
+/* Script object init; nothing to do. */
 void cEndLevelMsg_SOBJ_init(void) {
 }
 
+/* Returns the cEndLevelMsg script class id. */
 int cEndLevelMsg_getSOBJClassId(void) {
     return D_004F53A8;
 }
@@ -64,6 +60,7 @@ void cGameSystem_Restart(void*, int);
 }
 #pragma push
 #pragma opt_propagation off
+/* Network receive handler: restarts the game for the next level, flagging a host-left disconnect when requested. */
 extern "C" int cEndLevelMsg_NetEndLevelCallback(int a0, int a1, int a2, Pk20E350* arg) {
     NetRecvGuard g;
     if (D_005721D0) {
@@ -102,6 +99,7 @@ extern void cEndLevelMsg_NetEndLevelCallback(void);
 
 
 
+/* Registers the end-level net message fields and its receive callback. */
 NETREG_BEGIN(cEndLevelMsg_InitNet, Proto_0020E420)
 NETREG_FIELD(a, 1, 1)
 NETREG_FIELD(b, 4, 1)
@@ -117,6 +115,7 @@ static inline void merge_flush_func_0020E420(void) {} /* merge_units */
 
 #define PACK_BODY(e, b) MP_S(b, 8) = MP_S(e, 0x24); MP_I(b, 0xC) = MP_I(e, 0x28);
 
+/* Serializes an end-level message into the network buffer. */
 DEFINE_MESSAGE_PACK(cEndLevelMsg_Pack, 16, D_004F53A0, PACK_BODY)
 static inline void merge_flush_func_0020E4C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -124,18 +123,13 @@ static inline void merge_flush_func_0020E4C0(void) {} /* merge_units */
 
 /* merge_units: begin func_0020E540 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
 extern int D_004F5388;
 
+/* Script object init; nothing to do. */
 void cStartLevelMsg_SOBJ_init(void) {
 }
 
+/* Returns the cStartLevelMsg script class id. */
 int cStartLevelMsg_getSOBJClassId(void) {
     return D_004F5388;
 }
@@ -156,6 +150,7 @@ struct Msg_0020E560 : ClonedMessageBase {
 #define CLONE_BODY(p, s) p->vtable = D_004DADD0;
 
 extern "C" { char D_004A4078[] = "game_msg.hh"; }
+/* Clones a start-level message. */
 DEFINE_MESSAGE_CLONE(cStartLevelMsg_Clone, Msg_0020E560, 36, D_004A4078, 59, CLONE_BODY)
 static inline void merge_flush_func_0020E560(void) {} /* merge_units */
 #pragma pop /* merge_units */

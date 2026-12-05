@@ -11,6 +11,7 @@
 #include "types.h"
 #include "alloc_guard.h"
 extern "C" { extern char D_004BFDB0[]; void cMemMan_Deallocate(int pool, void* p, char* file, int line); }
+/* Frees a tree node. */
 extern "C" void cAllocator_node_deallocate_nodeP_uint_18(void* tree, void* node)
 {
     if (node) {
@@ -25,24 +26,21 @@ static inline void merge_flush_func_0043B910(void) {} /* merge_units */
 /* merge_units: begin func_0043B9B0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Returns the tree's node allocator. */
 void* std_tree_pair_tGenInfoPtr_value_compare_node_alloc(char* self) {
     return self + 4;
 }
 
+/* Allocator destroy; nothing to do. */
 void cAllocator_pair_tGenInfoPtr_destroy(void) {
 }
 
+/* Returns the tree's allocator. */
 void* std_tree_pair_tGenInfoPtr_value_compare_alloc(void* self) {
     return self;
 }
 
+/* Constructs an empty tree with the given comparator. */
 Map* std_tree_pair_tGenInfoPtr_value_compare_ctor(Map* m, unsigned char* cmp) {
     m->count = 0;
     m->head = 0;
@@ -60,6 +58,7 @@ static inline void merge_flush_func_0043B9B0(void) {} /* merge_units */
 typedef struct R1Tree_0043BA00 { int m0; void* m4; } R1Tree_0043BA00;
 extern void std_tree_pair_tGenInfoPtr_value_compare_destroy(R1Tree_0043BA00* t, void* n);
 extern void operator_delete(void* p);
+/* Deleting destructor for the tree: destroys its nodes, optionally frees. */
 R1Tree_0043BA00* std_tree_pair_tGenInfoPtr_value_compare_dtor(R1Tree_0043BA00* t, short del)
 {
     if (t) {
@@ -86,6 +85,7 @@ extern void std_tree_pair_tGenInfoPtr_value_compare_dtor(R1Tree_0043BA60* t, sho
 
 
 
+/* Deleting destructor for the tGenInfo to bool map. */
 R1Own_0043BA60* cAssocArray_tGenInfoPtr_bool_dtor(R1Own_0043BA60* o, short del)
 {
     if (o) {
@@ -166,6 +166,7 @@ void GuiScrollBarWidget_onAdd(W43BE70* w); /* merge_units */
 extern void * const D_004E0F40[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for GuiScrollBarWidget: runs the widget destructor, optionally frees. */
 extern "C" VtableObject* GuiScrollBarWidget_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
@@ -189,7 +190,6 @@ static inline void merge_flush_func_0043BB20(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Not inside a known source-file range: after GenInfoObject.cc (ends 0x0043BA00),
  * before guiMLTextWidget.cc (starts 0x0043DB80).
  */
@@ -225,8 +225,11 @@ int GuiWidget_SendChildrenMessage(char*, int, int, int); /* merge_units */
 
 
 #pragma push
+/* Multiplies two floats. */
 static inline float Mul43BBC0(float a, float b) { return a * b; }
+/* Linearly interpolates between two ints. */
 static inline int Lerp43BBC0(int a, int b, float t) { return a + (int)Mul43BBC0(t, (float)(b - a)); }
+/* Clamps and sets the value, then moves the thumb to match. */
 void GuiScrollBarWidget_SetValue(W43BBC0* w, int v)
 {
     w->v = v < w->lo ? w->lo : (w->hi < v ? w->hi : v);
@@ -254,8 +257,11 @@ extern void GuiWidget_SendChildrenMessage(W43BC70* w, int kind, int pos, int z);
 
 
 #pragma push
+/* Multiplies two floats. */
 static inline float Mul43BC70(float a, float b) { return a * b; }
+/* Linearly interpolates between two ints. */
 static inline int Lerp43BC70(int a, int b, float t) { return a + (int)Mul43BC70(t, (float)(b - a)); }
+/* Sets the visibility, value and range, then moves the thumb to match. */
 void GuiScrollBarWidget_SetValues(W43BC70* w, unsigned char b, int v, int lo, int hi)
 {
     w->b54 = b;
@@ -286,8 +292,11 @@ extern void GuiWidget_SendChildrenMessage(W43BD50* w, int kind, int pos, int z);
 
 
 #pragma push
+/* Multiplies two floats. */
 static inline float Mul43BD50(float a, float b) { return a * b; }
+/* Linearly interpolates between two ints. */
 static inline int Lerp43BD50(int a, int b, float t) { return a + (int)Mul43BD50(t, (float)(b - a)); }
+/* Moves the thumb to match the current value, horizontally or vertically. */
 void GuiScrollBarWidget_UpdateScrollBar(W43BD50* w, int horiz)
 {
     if (w->vis) {
@@ -312,6 +321,7 @@ static inline void merge_flush_func_0043BD50(void) {} /* merge_units */
 int GuiWidget_SendChildrenMessage(char * , int, int, int);                 
 int GuiWidget_onWake();                                  
 
+/* Wakes the widget and positions its thumb. */
 void GuiScrollBarWidget_onWake(char * arg0) {
     float r;
     int temp_t1;
@@ -338,6 +348,7 @@ extern void GuiWidget_onAdd(W43BE70* w);
 extern int GuiWidget_SendMessage(W43BE70* w, W43BE70* src, int kind, int a, int out);
 extern char D_004BFFA8[];
 static int D_004976A0 = (int)D_004BFFA8;
+/* Adds the widget and sends it its initial message. */
 void GuiScrollBarWidget_onAdd(W43BE70* w)
 {
     D43BE70* d[1];
@@ -357,7 +368,6 @@ static inline void merge_flush_func_0043BE70(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Address lies after GenInfoObject.cc (ends 0x0043BA00); gui widget code.
  */
 
@@ -395,6 +405,7 @@ struct G0043BF50 { void* vtable; };
 #define GW(off) (*(int*)((char*)p + (off)))
 #define GB(off) (*(char*)((char*)p + (off)))
 #define GH(off) (*(unsigned short*)((char*)p + (off)))
+/* Widget factory for GuiScrollBarWidget. */
 extern "C" G0043BF50* ConcreteWidgetClassRep_GuiScrollBarWidget_Create(void)
 {
     G0043BF50* p;
@@ -438,6 +449,7 @@ void* GuiWidget_dtor(void* p, short f);
 
 void operator_delete(void* p);
 }
+/* Deleting destructor for GuiBitmapWidget: frees its name, runs the widget destructor, optionally frees. */
 extern "C" O_001379A0* GuiBitmapWidget_dtor(O_001379A0* self, short del)
 {
     if (self) {

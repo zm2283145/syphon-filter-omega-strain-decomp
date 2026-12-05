@@ -59,6 +59,7 @@ extern "C" void GuiWidget_Load();
 extern void * const D_004DE670[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for GuiCharacterDisplay: runs the widget destructor, optionally frees. */
 extern "C" VtableObject* GuiCharacterDisplay_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
@@ -80,12 +81,6 @@ static inline void merge_flush_GuiCharacterDisplay_326770(void) {} /* merge_unit
 
 /* merge_units: begin func_003267D0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
 char D_004B8660[] = "GuiCharacterDisplay";   /* "GuiCharacterDisplay" */
@@ -152,6 +147,7 @@ static inline void merge_flush_func_00326810(void) {} /* merge_units */
 #include "guarded_new.h"
 
 extern "C" { char D_004B8648[] = "guiWidget.hh"; }
+/* Widget factory for GuiCharacterDisplay. */
 DEFINE_GUARDED_NEW_VT_INT_PV(ConcreteWidgetClassRep_GuiCharacterDisplay_Create, 0x4C, D_004B8648, GuiWidget_ctor, D_004DE670, 0x48, 0)
 static inline void merge_flush_func_003268A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -172,6 +168,7 @@ extern void * const D_004DE6F0[];
 extern char D_004DCF10[];
 void* cMessage_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for cEnableSuperJumpMsg: restores the vtables, runs the cMessage destructor, optionally frees. */
 extern "C" Vtable2Object* cEnableSuperJumpMsg_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {

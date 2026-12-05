@@ -113,6 +113,7 @@ __sbprintf(register FILE *fp, const char *fmt, va_list ap)
 	return (ret);
 }
 
+/* Formats output to a stream using the current reentrancy data. */
 int
 vfiprintf(FILE *fp, const char *fmt0, va_list ap)
 {
@@ -141,6 +142,7 @@ vfiprintf(FILE *fp, const char *fmt0, va_list ap)
 #define	ZEROPAD		0x080
 #define FPT		0x100
 
+/* Integer-only formatted output to a stream. */
 int
 _vfiprintf_r(struct _reent *data, FILE * fp, const char *fmt0, va_list ap)
 {

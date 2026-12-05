@@ -102,6 +102,7 @@ void std_swap_vectordeleterR_vectordeleterR_51(PtrVec* a, PtrVec* b); /* merge_u
 void std_vector_deleter_tTextElement_dtor(CellVec* v, int flag);
 }
 
+/* Copy-constructs a text array cell in place. */
 static inline void construct(TextArrayCell* p, const TextArrayCell* v)
 {
     if (p) {
@@ -203,13 +204,7 @@ static inline void merge_flush_func_00428450(void) {} /* merge_units */
 
 /* merge_units: begin func_004289C0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Swaps two vectors. */
 void std_swap_vectordeleterR_vectordeleterR_51(PtrVec* a, PtrVec* b) {
     if (a != b) {
         int t;
@@ -295,6 +290,7 @@ static inline void merge_flush_std_basic_string_char_char_traits_char_ctor_basic
 
 /* Factory: allocate and construct. */
 extern "C" { char D_004BF868[] = "guiWidget.hh"; }
+/* Widget factory for GuiTextArrayWidget. */
 DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiTextArrayWidget_Create, 0xC0, D_004BF868, GuiTextArrayWidget_ctor)
 static inline void merge_flush_func_00428C20(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -346,6 +342,7 @@ int cActivateMsg_ActivateCallback(int a0, int a1, int a2, Pk428EF0* arg); /* mer
 
 }
 
+/* Copies the base header of a network value event. */
 static inline void copy_event_base(NetworkValueEvent* destination, const NetworkValueEvent* source)
 {
     destination->vtable = D_004DFD80;
@@ -428,6 +425,7 @@ void cNetObj_SetOwner(void*, int);
 }
 #pragma push
 #pragma opt_propagation off
+/* Network receive handler: resets the target object and, if an owner is given, assigns it. */
 extern "C" int cActivateMsg_ActivateCallback(int a0, int a1, int a2, Pk428EF0* arg) {
     NetRecvGuard g;
     if (D_005721D0) {
@@ -448,12 +446,6 @@ static inline void merge_flush_func_00428EF0(void) {} /* merge_units */
 
 /* merge_units: begin func_00428FD0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose04_types.h"
 
 extern int cNetObj_SendMessage_int_cMessageR_int_int(int, int, int, int);
@@ -479,6 +471,7 @@ struct Msg_0022ED30 : ClonedMessageBase {
 #define CLONE_BODY(p, s) p->vtable = D_004E0E80;
 
 extern "C" { char D_004BF970[] = "DeactivateMsg.hh"; }
+/* Clones a cDeactivateMsg message. */
 DEFINE_MESSAGE_CLONE(cDeactivateMsg_Clone, Msg_0022ED30, 0x24, D_004BF970, 0x13, CLONE_BODY)
 static inline void merge_flush_func_00428FF0(void) {} /* merge_units */
 #pragma pop /* merge_units */

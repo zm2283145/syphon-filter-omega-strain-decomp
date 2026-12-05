@@ -25,6 +25,7 @@ int cNetActivateAndControlMsg_Pack(void* e, int a1, int* type, int a3, int a4, u
 extern void * const D_004E0EA0[];
 void* cMessage_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for cNetActivateAndControlMsg: runs the cMessage destructor, optionally frees. */
 extern "C" VtableObject* cNetActivateAndControlMsg_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
@@ -51,6 +52,7 @@ extern "C" void* const D_004E0EA0[];
 #endif /* merge_units */
 #define D_004E0EA0 ((char*)&D_004E0EA0) /* merge_units */
 
+/* Clones an activate-and-control message. */
 MSG_CLONE_BEGIN(cNetActivateAndControlMsg_Clone, 0x30, "NetActivateAndControlMsg.hh", 0x1C)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -78,6 +80,7 @@ extern int NetMessageField(void* a, void* b, int c, int d);
 extern int NetRegisterMessage(void* t, int id, void* fn);
 extern int D_00582688;
 extern int cNetActivateAndControlMsg_ActivateAndControlCallback(int, int, int, void*);
+/* Registers the activate-and-control net message fields and its receive callback. */
 unsigned char cNetActivateAndControlMsg_InitNet(void) {
     int a[2];
     int buf[2];
@@ -100,6 +103,7 @@ static inline void merge_flush_func_0042CBB0(void) {} /* merge_units */
 #define PACK_PRE(e)
 #define PACK_BODY(e, b) MP_I(b, 8) = MP_I(e, 0x2C);
 
+/* Serializes an activate-and-control message into the network buffer. */
 DEFINE_MESSAGE_PACK_PRE(cNetActivateAndControlMsg_Pack, 12, D_00582688, PACK_PRE, PACK_BODY)
 static inline void merge_flush_func_0042CC40(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -136,10 +140,12 @@ extern void* const D_004E0EA0[];
 extern char D_00582680[];
 extern unsigned char D_005721D0;
 }
+/* Returns whether two tree nodes are the same. */
 static inline int Eq0042CCC0(Node0042CCC0* a, Node0042CCC0* b) { return a == b; }
 #pragma push
 #pragma bool off
 #pragma opt_propagation off
+/* Network receive handler: rebuilds an activate-and-control message and queues it to the registered net system. */
 extern "C" int cNetActivateAndControlMsg_ActivateAndControlCallback(int a0, int a1, int a2, void* packet) {
     Arg0042CCC0* arg = (Arg0042CCC0*)packet;
     NetRecvGuard g;

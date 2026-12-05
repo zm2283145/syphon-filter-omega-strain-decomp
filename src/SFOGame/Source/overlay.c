@@ -19,6 +19,7 @@ extern void* memset(void*, int, unsigned int);
 extern int sprintf(char*, const char*, ...);
 extern int mwLoadOverlay(const char*, char*);
 
+/* Loads code overlay id into its fixed memory window unless it is already the current one; returns 0 on failure. */
 int SFO_RequestOverlay(int id)
 {
     char path[256];

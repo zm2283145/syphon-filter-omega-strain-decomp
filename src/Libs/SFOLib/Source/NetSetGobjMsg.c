@@ -13,6 +13,7 @@ typedef struct Proto_00211820 { char a; int b; int c; } Proto_00211820;
 extern int D_00582748;
 extern void cNetSetGobjMsg_NetSetGobjMsgCallback(void);
 
+/* Registers the set-gobj net message fields and its receive callback. */
 NETREG_BEGIN(cNetSetGobjMsg_InitNet, Proto_00211820)
 NETREG_FIELD(a, 1, 1)
 NETREG_FIELD(b, 4, 1)
@@ -27,6 +28,7 @@ static inline void merge_flush_func_00431B10(void) {} /* merge_units */
 #include "message_pack.h"
 #define PACK_BODY(e, b) MP_U(b, 0x8) = MP_S(e, 0x24); MP_I(b, 0xC) = MP_I(e, 0x28); MP_I(b, 0x10) = MP_I(e, 0x2C);
 
+/* Serializes a set-gobj message into the network buffer. */
 DEFINE_MESSAGE_PACK(cNetSetGobjMsg_Pack, 20, D_00582748, PACK_BODY)
 static inline void merge_flush_func_00431BC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -57,6 +59,7 @@ struct Msg_0021C830 : ClonedMessageBase {
 extern "C" {
 char D_004BFC50[] = "NetTerrainActivation.hh";
 }
+/* Clones a terrain-activation message. */
 DEFINE_MESSAGE_CLONE(cNetTerrainActivation_Clone, Msg_0021C830, 0x2C, D_004BFC50, 0x17, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00431C50(void) {}
@@ -75,6 +78,7 @@ void cNetObjectMgr_RemoveFromTerrainActivation(void*);
 }
 #pragma push
 #pragma opt_propagation off
+/* Network receive handler: adds or removes the looked-up object from terrain activation. */
 extern "C" int cNetTerrainActivation_NetTerrainActivationCallback(int a0, int a1, int a2, Pk431D60* arg) {
     NetRecvGuard g;
     if (D_005721D0) {

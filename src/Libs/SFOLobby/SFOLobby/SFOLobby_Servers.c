@@ -278,6 +278,7 @@ void SFOLobbyList_ClearAndCompactList(int);
 int SFOLobby_SetCallback(char*, int);
 
 #pragma opt_common_subs off
+/* Leaves the server screen: frees its lists and clears the callback. */
 void SFOLobby_ServerScreenExit(char* arg0) {
     int s = F_(arg0, 0x255C, int);
     int p;
@@ -301,6 +302,7 @@ static inline void merge_flush_func_00442E90(void) {} /* merge_units */
 
 /* merge_units: begin func_00442F30 */
 #pragma push /* merge_units */
+/* Server screen intel hook; does nothing. */
 void SFOLobby_ServerScreenIntel(char *arg0) {
     unsigned char c = *(volatile unsigned char *)(arg0 + 0x2409); if (c) return;
 }
@@ -317,6 +319,7 @@ int SFOLobby_SetCallback();
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+/* Enters the server screen from state 9 and allocates its server list. */
 int SFOLobby_ServerScreenStart(char * arg0, int d1, int arg2) {
     if (F_(arg0, 0x255C, int) != 9) {
         return 0;

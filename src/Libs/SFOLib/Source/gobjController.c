@@ -14,6 +14,7 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 void operator_delete(void* allocation);
 }
 struct P3EA340 { void* allocation; };
+/* Deleting destructor for cMemCard: frees its buffer, optionally deletes the object. */
 extern "C" P3EA340* cMemCard_dtor(P3EA340* self, short deleteFlag)
 {
     if (self) {
@@ -33,13 +34,7 @@ static inline void merge_flush_func_003EA340(void) {} /* merge_units */
 
 /* merge_units: begin func_003EA420 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Default enemy query: no enemy. */
 int cGobjController_Enemy_cGOBJP(void) {
     return 0;
 }
@@ -58,6 +53,7 @@ public:
     V8A430(a) V8A430(b) V8A430(c) V8A430(d) V8A430(e) V8A430(f) V8A430(g) V8A430(h)
     virtual unsigned char getState();
 };
+/* Returns whether state s is a busy state (2 or 3). */
 static inline unsigned char busyA430(unsigned char s)
 {
     unsigned char r = 1;
@@ -66,6 +62,7 @@ static inline unsigned char busyA430(unsigned char s)
     return r;
 }
 struct TA430 { char pad[0x30]; OA430* obj; };
+/* Returns whether the controller wants to be active: no object, or its object is not busy. */
 extern "C" unsigned char cGobjController_WantsToBeActive(TA430* self)
 {
     OA430* o = self->obj;
@@ -94,6 +91,7 @@ public:
 };
 extern "C" int Libc_Rand(void);
 extern "C" { float D_00493988 = 0.9f; }
+/* Randomly decides whether a shot hits, based on the accuracy and hit-chance factors. */
 extern "C" bool cGobjController_ShouldHitTarget(B4Obj4* p) {
     float chance;
     if (!p->IsForced() && p->f20 < D_00493988) return 0;
@@ -213,6 +211,7 @@ void operator_delete(void* p);
 }
 struct L3EA5B0 { char pad[0x58]; int x58; };
 struct O3EA5B0 { void* vt; char pad[0x2C]; L3EA5B0* link; };
+/* Deleting destructor for cGobjController: runs the cSystem destructor, optionally frees. */
 extern "C" O3EA5B0* cGobjController_dtor(O3EA5B0* self, short del)
 {
     if (self) {
@@ -253,9 +252,11 @@ extern void* const D_004E06C0[];
 
 extern char D_0055A840[];
 }
+/* Identity helper used by the constructor. */
 static inline H3EA630* Id3EA630(H3EA630* p) { return p; }
 #pragma push
 #pragma opt_propagation off
+/* Constructor for cGobjController: cSystem base plus an empty object handle. */
 extern "C" R3EA630* cGobjController_ctor(R3EA630* r) {
     cSystem_ctor(r, D_0055A840);
     r->vt = ((char*)D_004E06C0);

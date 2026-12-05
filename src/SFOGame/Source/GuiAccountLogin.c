@@ -26,6 +26,7 @@ static inline void merge_flush_GuiAccountLogin_288DB0(void) {} /* merge_units */
 typedef struct SelfDE0 { char pad[0x98]; void* w98; char pad9C[4]; void* wA0; char padA4[9]; char flagAD; } SelfDE0;
 extern "C" char* nGlobalization_GetString_charP(const char*);
 extern "C" void GuiTextWidget_SetText(void*, char*, int);
+/* Switches the screen between login and create account modes, updating its title and button text. */
 extern "C" void GuiAccountLogin_SetMode(SelfDE0* self, char flag)
 {
     if (self->wA0)
@@ -78,6 +79,7 @@ unsigned char SFOLobby_GetErrorDetails(void* g, int a);
 int SFOLobby_AccountLoginValid(void* g, char* a, char* b);
 void cGameFrontEnd_PopMessageBox(void* ui, int id);
 }
+/* Creates a lobby account from the entered name and password, showing a result or error message box. */
 extern "C" void GuiAccountLogin_RegisterAccount(S_00288E90* self)
 {
     void* g = cDME_GetLobby();
@@ -236,6 +238,7 @@ void* Gui_Canvas(void); /* merge_units */
 
 void GuiWidget_SendMessage(void* a, void* b, int c, int d, int e);
 }
+/* After the agent is saved, returns to the lobby or opens the command center, or resets the screen text. */
 extern "C" void GuiAccountLogin_SaveDone(S_002891D0* self)
 {
     void* g;
@@ -382,7 +385,9 @@ int SFOLobby_GetErrorDetails(void* g, int a);
 
 int FrontEnd_IsRegisterEnabled(void* ui);
 }
+/* Compares two strings. */
 static inline int StrNe_00289440(const char* a, const char* b) { return strcmp(a, b); }
+/* Assigns a lobby string to a string object. */
 static inline void Assign_00289440(S_00289440* self, Str_00289440* d, int id)
 {
     Str_00289440 t;
@@ -390,6 +395,7 @@ static inline void Assign_00289440(S_00289440* self, Str_00289440* d, int id)
     std_basic_string_char_char_traits_char_assign_basicstringR(d, &t);
     String_Dtor(&t, 0);
 }
+/* Logs in to the lobby account, renaming the local agent to match on success, or shows an error message box. */
 extern "C" void GuiAccountLogin_LoginAccount(S_00289440* self)
 {
     void* g = cDME_GetLobby();
@@ -569,6 +575,7 @@ char* strncpy(char* d, const char* s, unsigned int n);
 void GuiLobbyScreen_PushLobbyScreen(S_00289990* self, int a);
 int GuiLobbyScreen_onInput(S_00289990* self, Ev_00289990* ev);
 }
+/* Returns whether the input event is a button down. */
 static inline unsigned char Down_00289990(Ev_00289990* e)
 {
     unsigned char r = 0;
@@ -576,6 +583,7 @@ static inline unsigned char Down_00289990(Ev_00289990* e)
         r = 1;
     return r;
 }
+/* Returns whether the input event is a down press of the given button. */
 static inline unsigned char Btn_00289990(Ev_00289990* e, unsigned int b)
 {
     unsigned char r = 0;
@@ -583,6 +591,7 @@ static inline unsigned char Btn_00289990(Ev_00289990* e, unsigned int b)
         r = 1;
     return r;
 }
+/* Returns whether the input event is a fresh press of the given button. */
 static inline unsigned char Press_00289990(Ev_00289990* e, unsigned int b)
 {
     unsigned char r = 0;
@@ -590,6 +599,7 @@ static inline unsigned char Press_00289990(Ev_00289990* e, unsigned int b)
         r = 1;
     return r;
 }
+/* Input handler: login, register, edit name or password, or go back. */
 extern "C" int GuiAccountLogin_onInput(S_00289990* self, Ev_00289990* ev)
 {
     if (Press_00289990(ev, 0x10)) {
@@ -745,7 +755,9 @@ void cGameFrontEnd_LobbyDestroy(void* ui, int a);
 void* GuiManager_OpenGui(void* a, char* b, char* c);
 void GuiCanvas_Transition(void* ui, S_00289C80* self, void* pg);
 }
+/* Compares two strings. */
 static inline int StrNe_00289C80(const char* a, const char* b) { return strcmp(a, b); }
+/* Message handler: handles keyboard text entry and message box results for the login screen. */
 extern "C" int GuiAccountLogin_onMessage(S_00289C80* self, void* w, int msg, int sub, char* text)
 {
     unsigned short m;
@@ -905,6 +917,7 @@ void GuiKeyboard_Display(void*, char*, char*, void*, int, int, int); /* merge_un
 
 
 }
+/* Opens the on-screen keyboard to edit the password. */
 extern "C" void GuiAccountLogin_EditPassword(S_0028A180* self)
 {
     void* kb = GuiManager_OpenGui(Gui_Manager(), D_004A9798, D_004A97A8);
@@ -968,6 +981,7 @@ int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0028A230* 
 
 
 }
+/* Opens the on-screen keyboard to edit the user name. */
 extern "C" void GuiAccountLogin_EditUserName(S_0028A230* self)
 {
     if (self->bA4) {
@@ -1000,6 +1014,7 @@ static inline void merge_flush_func_0028A230(void) {} /* merge_units */
 
 /* merge_units: begin func_0028A380 */
 #pragma push /* merge_units */
+/* Enables or disables the screen's two buttons. */
 void GuiAccountLogin_ActivateButtons(int a0, int a1) {
     int a2, v1;
     int cond;
@@ -1055,12 +1070,6 @@ static inline void merge_flush_func_0028A380(void) {} /* merge_units */
 
 /* merge_units: begin func_0028A430 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose01_types.h"
 
 #if 0 /* merge_units */
@@ -1099,6 +1108,7 @@ extern int D_004FFC04;
 
 
 #pragma opt_common_subs off
+/* Starts the lobby account screen on first activation. */
 void GuiAccountLogin_Activate(int arg0) {
     if (F_(arg0, 0x80, unsigned char) == 0) {
         cGameFrontEnd_LobbyStartAccountScreen(D_004FFC04);
@@ -1123,6 +1133,7 @@ void GuiTextWidget_SetText(W* w, char* s, int a);
 
 
 
+/* Wakes the screen, filling the name and password fields from the saved values or the agent data. */
 void GuiAccountLogin_Wake(S* self)
 {
     if (self->state == 1) {
@@ -1198,6 +1209,7 @@ int cGameSystem_GetAgentData(void* a, int b);
 W28A5C0* GuiWidget_FindChild_charP(S_28A5C0* a, int b);
 
 }
+/* Finds the screen's child widgets and sets their initial text when added. */
 extern "C" void GuiAccountLogin_onAdd(S_28A5C0* self)
 {
     W28A5C0* p;
@@ -1269,6 +1281,7 @@ static inline void merge_flush_func_0028A7E0(void) {} /* merge_units */
 
 extern "C" { char D_004A97C0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004A97E0[] = "basic_string: length_error"; }
+/* Replaces a range of a string. */
 DEFINE_STRING_REPLACE_RANGE(String_Replace_28A860, D_004A97C0, D_004A97E0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_0048B430, D_0048B438, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 static inline void merge_flush_String_Replace_28A860(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1291,6 +1304,7 @@ static inline void merge_flush_std_basic_string_char_char_traits_char_assign_bas
 #include "string_reserve.h"
 
 extern "C" { char D_004A9800[] = "basic_string::reserve length_error"; }
+/* Reserves capacity in a string. */
 DEFINE_STRING_RESERVE(String_Reserve_28ADE0, D_004A9800, D_0049ADE0, 0x5C, D_0049AE90, 0x64)
 static inline void merge_flush_func_0028ADE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1351,6 +1365,7 @@ static inline void merge_flush_std_basic_string_char_char_traits_char_assign_cha
 
 /* Factory: allocate, run the base constructor, set the vtable and mode. */
 extern "C" { char D_004A9840[] = "guiWidget.hh"; }
+/* Widget factory for GuiAccountLogin. */
 DEFINE_GUARDED_NEW_VT_INT(ConcreteWidgetClassRep_GuiAccountLogin_Create, 0xB0, D_004A9840, GuiLobbyScreen_ctor, D_004DD120, 0x84, 7)
 static inline void merge_flush_func_0028B2C0(void) {} /* merge_units */
 #pragma pop /* merge_units */

@@ -44,6 +44,7 @@ struct Msg7810 : MsgMid {
     }
 };
 
+/* Network receive handler: copies a create-player message and queues the human for creation. */
 extern "C" int netCreatePlayer_netCreatePlayerCallback(void* self, int unused, int target, Msg7810* src)
 {
     if (!D_005723C8) {
@@ -65,18 +66,14 @@ static inline void merge_flush_func_002C7810(void) {} /* merge_units */
 
 /* merge_units: begin func_002C79E0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
+/* Returns the create-player message type (0). */
 int netCreatePlayer_GetMsgType(void) {
     return 0;
 }
 
+/* Returns the create-NPC message type (1). */
 int netCreateNPC_GetMsgType(void) {
     return 1;
 }
@@ -107,6 +104,7 @@ int tNetGenerator_NetGeneratorCreationCallback(); /* merge_units */
 
 extern void tNetGenerator_NetGeneratorUpdateCallback(void);
 extern void tNetGenerator_NetGeneratorDeleteCallback(void);
+/* Registers the NetGenerator network object structure and its remote callbacks. */
 unsigned char tNetGenerator_InitNet(void)
 {
     int db;
@@ -141,6 +139,7 @@ static inline void merge_flush_func_002C7A00(void) {} /* merge_units */
 
 /* merge_units: begin func_002C7B20 */
 #pragma push /* merge_units */
+/* Remote generator delete callback; nothing to do. */
 void tNetGenerator_NetGeneratorDeleteCallback(void) {
 }
 static inline void merge_flush_func_002C7B20(void) {} /* merge_units */
@@ -158,6 +157,7 @@ extern char D_005723C8[];
 
 extern int NetGetObject(int, int);
 
+/* Remote generator update callback: records the generator id from the net object. */
 void tNetGenerator_NetGeneratorUpdateCallback(void) {
     int loc[2];
     int a0, a1, v0, v1;
@@ -197,6 +197,7 @@ extern char D_005723C8[];
 #define D_005723C8 ((char*)&D_005723C8) /* merge_units */
 
 
+/* Remote generator creation callback: records the generator id from the net object. */
 int tNetGenerator_NetGeneratorCreationCallback(void) {
     int loc[2];
     int a0, a1, v0, v1;

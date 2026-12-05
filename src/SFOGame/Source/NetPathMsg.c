@@ -16,7 +16,9 @@ extern int NetMessageField(void* f, void* buf, int size, int count);
 extern int NetRegisterMessage(void* t, int id, void* fn);
 extern int D_0051F0C8;
 extern int cNetPathMsg_PathCallback(int a0, int a1, int a2, void* packet);
+/* Resets a pair of ids to -1. */
 static inline void IInit2D78C0(Ids2D78C0* i) { i->a = -1; i->b = -1; }
+/* Registers the path net message fields and its receive callback. */
 unsigned char cNetPathMsg_InitNet(void)
 {
     struct { long long file; Ids2D78C0 ids; int pad; Vec2D78C0 v; } L;
@@ -41,12 +43,6 @@ static inline void merge_flush_func_002D78C0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D79A0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose02_types.h"
 
 /* Writes the object's position as a homogeneous vector (w = 1). */
@@ -72,6 +68,7 @@ static inline void merge_flush_func_002D79A0(void) {} /* merge_units */
 #include "message_pack.h"
 #define MP_F(p, off) (*(float*)((char*)(p) + (off)))
 #define PACK_BODY(e, b) MP_I(b, 0x8) = MP_I(e, 0x2C); MP_I(b, 0xC) = MP_I(e, 0x30); MP_U(b, 0x10) = MP_U(e, 0x34); MP_F(b, 0x14) = MP_F(e, 0x38); MP_F(b, 0x18) = MP_F(e, 0x3C); MP_F(b, 0x1C) = MP_F(e, 0x40); MP_I(e, 0x1C) = 0x40;
+/* Serializes a path message into the network buffer. */
 DEFINE_MESSAGE_PACK(cNetPathMsg_Pack, 0x20, D_0051F0C8, PACK_BODY)
 static inline void merge_flush_func_002D79D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -97,10 +94,12 @@ extern char D_004DE510[];
 extern char D_0051F0C0[];
 extern unsigned char D_005721D0;
 }
+/* Returns whether two tree nodes are the same. */
 static inline int Eq2D7A80(Node2D7A80* a, Node2D7A80* b) { return a == b; }
 #pragma push
 #pragma bool off
 #pragma opt_propagation off
+/* Network receive handler: rebuilds a path message and queues it to the registered net system. */
 extern "C" int cNetPathMsg_PathCallback(int a0, int a1, int a2, void* packet) {
     Arg2D7A80* arg = (Arg2D7A80*)packet;
     NetRecvGuard g;
@@ -148,6 +147,7 @@ static inline void merge_flush_func_002D7A80(void) {} /* merge_units */
 typedef struct S7BE0b { float x, y, z; int pad; int st; int p14[3]; int *list; int p24; int n; } S7BE0b;
 typedef struct S7BE0a { char p0[0x2C]; int last; int first; char bool34; char p35[3]; float x, y, z; } S7BE0a;
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int, S7BE0a *, int, int);
+/* Builds a path message for the given target and sends it over the network. */
 void cNetPathMsg_SendPath(S7BE0a *m, int t, S7BE0b *s)
 {
     if (s->n) {
@@ -169,17 +169,12 @@ static inline void merge_flush_func_002D7BE0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D7C60 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Returns the controller type for a net player (4). */
 int cNetPlayer_GetControllerType(void) {
     return 4;
 }
 
+/* Always reports that this is a player. */
 int cNetPlayer_IsPlayer(void) {
     return 1;
 }

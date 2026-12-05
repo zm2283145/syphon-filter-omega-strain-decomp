@@ -6,21 +6,18 @@
 
 /* merge_units: begin func_003CBA60 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
+/* Returns the tree's node allocator. */
 void* std_tree_pair_cSystemPtr_value_compare_node_alloc(char* self) {
     return self + 4;
 }
 
+/* Allocator destroy; nothing to do. */
 void cAllocator_pair_cSystemPtr_destroy(void) {
 }
 
+/* Returns the tree's allocator. */
 void* std_tree_pair_cSystemPtr_value_compare_alloc(void* self) {
     return self;
 }
@@ -57,6 +54,7 @@ int std_basic_string_char_char_traits_char_compare_charP(String* s, const char* 
 char* std_basic_string_char_char_traits_char_c_str(String* s);
 char* cSFOini_GetKeyValue(char* key);
 }
+/* Zero-initialises a string. */
 static inline void Init(String* s)
 {
     unsigned int* p = (unsigned int*)s;
@@ -64,32 +62,39 @@ static inline void Init(String* s)
     p[1] = 0;
     p[2] = 0;
 }
+/* Returns whether the string uses long (heap) storage. */
 static inline bool IsLong(String* s)
 {
     return s->l.cap & 1;
 }
+/* Returns the string's length. */
 static inline int Size(String* s)
 {
     return IsLong(s) ? s->l.size : (unsigned char)s->s.size;
 }
+/* Returns the character data of the loaded ini text. */
 static inline char* VData()
 {
     bool l = D_005436A0.l.cap & 1;
     return !l ? D_005436A1 : D_005436A8;
 }
+/* Returns character i of the loaded ini text. */
 static inline char& VAt(int i)
 {
     return VData()[i];
 }
+/* Empties a string. */
 static inline void Clear(String* s)
 {
     Tag tag;
     std_basic_string_char_char_traits_char_do_replace(s, 0, -1, 0, 0, tag);
 }
+/* Returns the larger of two ints. */
 static inline int Max(int a, int b)
 {
     return a < b ? b : a;
 }
+/* Looks up a key in the loaded ini text and returns its value string. */
 char* cSFOini_GetKeyValue(char* key)
 {
     int lopIndex;
@@ -211,6 +216,7 @@ extern char D_005436A0;
 #define D_005436A0 (*(char*)&D_005436A0) /* merge_units */
 
 
+/* Loads the ini file into memory. */
 int cSFOini_Load(int arg0) {
     int sp10[40];
 
@@ -243,7 +249,9 @@ static inline void merge_flush_func_003CBE90(void) {} /* merge_units */
 /* merge_units: begin func_003CBF70 */
 #pragma push /* merge_units */
 extern int std_basic_string_char_char_traits_char_find_charP_uint_uint(const String* self, const char* s, unsigned int pos, unsigned int n);
+/* Returns the short-string length. */
 static inline unsigned char SBF70_ShortLen(const String* s) { return s->s.size; }
+/* Finds a string inside another, starting at pos. */
 int std_basic_string_char_char_traits_char_find_basicstringR_uint(const String* self, const String* str, unsigned int pos)
 {
     const char* d;
@@ -263,6 +271,7 @@ static inline void merge_flush_func_003CBF70(void) {} /* merge_units */
 
 /* merge_units: begin func_003CBFB0 */
 #pragma push /* merge_units */
+/* Finds the first n characters of s inside the string, starting at pos. */
 int std_basic_string_char_char_traits_char_find_charP_uint_uint(const String* self, const char* s, unsigned int pos, unsigned int n)
 {
     const char* d;
@@ -322,6 +331,7 @@ extern void cFileMan_Close(void* src);
 
 
 
+/* Loads a database file into the given buffer. */
 unsigned char cDB_LoadDB(TC060* self, void* src)
 {
     if (!(unsigned char)cFileMan_Open(src)) {

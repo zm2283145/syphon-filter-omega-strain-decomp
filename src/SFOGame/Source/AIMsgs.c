@@ -36,6 +36,7 @@ char D_004A8CE0[12] = "aiMsgs.hh";
 extern "C" char D_004DCBD0[];
 extern "C" char D_004DCD70[];
 extern "C" char D_004DFD80[];
+/* Clones a cAIPickupableAwarenessMsg message. */
 MSG_CLONE_BEGIN(cAIPickupableAwarenessMsg_Clone, 0x28, D_004A8C60, 0x10A)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -56,7 +57,6 @@ MSG_CLONE_END
 /* merge_units: begin func_0026ECF0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * AI script messages: accessor natives, script type registration and the
  * type-descriptor virtual slots (v03 returns the type id, the unnamed getter
  * before it returns the descriptor address).
@@ -91,31 +91,38 @@ extern int cNode_SOBJ_toInt(int node);
 extern int* cMessage_SOBJ_getClassId(void);
 extern void cScriptBase_declareParent(int type, int baseType);
 
+/* Script accessor: returns the message's GOBJ. */
 int Script_cAIUnconsciousMsg_Who(cAIGOBJMsg** msg) {
     return cGOBJ_SOBJ_toInt((*msg)->who);
 }
 
+/* Declares cAIUnconsciousMsg's script parent class. */
 void cAIUnconsciousMsg_SOBJ_init(void) {
     int* base = cMessage_SOBJ_getClassId();
     cScriptBase_declareParent(D_004FF258, *base);
 }
 
+/* Returns a pointer to the cAIUnconsciousMsg script class id. */
 int cAIUnconsciousMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF250;
 }
 
+/* Returns the cAIUnconsciousMsg script class id. */
 int cAIUnconsciousMsg_v03(void) {
     return D_004FF250;
 }
 
+/* Declares cAIDisguiseTakenMsg's script parent class. */
 void cAIDisguiseTakenMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004FF248, D_004FF178);
 }
 
+/* Returns a pointer to the cAIDisguiseTakenMsg script class id. */
 int cAIDisguiseTakenMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF240;
 }
 
+/* Returns the cAIDisguiseTakenMsg script class id. */
 int cAIDisguiseTakenMsg_v03(void) {
     return D_004FF240;
 }
@@ -126,176 +133,220 @@ int Script_cAIBodyMovedMsg_PickedUp(cAIBodyMovedMsg** msg) {
     return pickedUp;
 }
 
+/* Script accessor: returns the message's GOBJ. */
 int Script_cAIBodyMovedMsg_Who(cAIGOBJMsg** msg) {
     return cGOBJ_SOBJ_toInt((*msg)->who);
 }
 
+/* Declares cAIBodyMovedMsg's script parent class. */
 void cAIBodyMovedMsg_SOBJ_init(void) {
     int* base = cMessage_SOBJ_getClassId();
     cScriptBase_declareParent(D_004FF228, *base);
 }
 
+/* Returns a pointer to the cAIBodyMovedMsg script class id. */
 int cAIBodyMovedMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF220;
 }
 
+/* Returns the cAIBodyMovedMsg script class id. */
 int cAIBodyMovedMsg_getSOBJClassId(void) {
     return D_004FF220;
 }
 
+/* Declares cAIPickupableAwarenessMsg's script parent class. */
 void cAIPickupableAwarenessMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004FF218, D_004FF178);
 }
 
+/* Returns a pointer to the cAIPickupableAwarenessMsg script class id. */
 int cAIPickupableAwarenessMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF210;
 }
 
+/* Returns the cAIPickupableAwarenessMsg script class id. */
 int cAIPickupableAwarenessMsg_getSOBJClassId(void) {
     return D_004FF210;
 }
 
+/* Script accessor: returns whether the fired weapon is thrown. */
 int Script_cAIWeaponFiredMsg_IsThrownWeapon(cAIWeaponFiredMsg** msg) {
     return (*msg)->isThrown;
 }
 
+/* Script accessor: returns the fired shot count. */
 int Script_cAIWeaponFiredMsg_Count(cAIWeaponFiredMsg** msg) {
     volatile int count = (*msg)->count;
     return count;
 }
 
+/* Script accessor: returns the fired weapon id. */
 int Script_cAIWeaponFiredMsg_WeaponId(cAIWeaponFiredMsg** msg) {
     volatile int weaponId = (*msg)->weaponId;
     return weaponId;
 }
 
+/* Declares cAIWeaponFiredMsg's script parent class. */
 void cAIWeaponFiredMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004FF1F0, D_004FF178);
 }
 
+/* Returns a pointer to the cAIWeaponFiredMsg script class id. */
 int cAIWeaponFiredMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF1E8;
 }
 
+/* Returns the cAIWeaponFiredMsg script class id. */
 int cAIWeaponFiredMsg_getSOBJClassId(void) {
     return D_004FF1E8;
 }
 
+/* Script accessor: returns the awareness cause. */
 int Script_cAINewAwarenessMsg_Cause(cAINewAwarenessMsg** msg) {
     return (*msg)->cause;
 }
 
+/* Declares cAINewAwarenessMsg's script parent class. */
 void cAINewAwarenessMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004FF1D8, D_004FF178);
 }
 
+/* Returns a pointer to the cAINewAwarenessMsg script class id. */
 int cAINewAwarenessMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF1D0;
 }
 
+/* Returns the cAINewAwarenessMsg script class id. */
 int cAINewAwarenessMsg_getSOBJClassId(void) {
     return D_004FF1D0;
 }
 
+/* Declares cAIDestinationReachedMsg's script parent class. */
 void cAIDestinationReachedMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004FF1C8, D_004FF198);
 }
 
+/* Returns a pointer to the cAIDestinationReachedMsg script class id. */
 int cAIDestinationReachedMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF1C0;
 }
 
+/* Returns the cAIDestinationReachedMsg script class id. */
 int cAIDestinationReachedMsg_getSOBJClassId(void) {
     return D_004FF1C0;
 }
 
+/* Declares cAIWaypointReachedMsg's script parent class. */
 void cAIWaypointReachedMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004FF1B8, D_004FF198);
 }
 
+/* Returns a pointer to the cAIWaypointReachedMsg script class id. */
 int cAIWaypointReachedMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF1B0;
 }
 
+/* Returns the cAIWaypointReachedMsg script class id. */
 int cAIWaypointReachedMsg_getSOBJClassId(void) {
     return D_004FF1B0;
 }
 
+/* Script accessor: returns the message's node. */
 int Script_cAINodeMsg_GetNode(cAINodeMsg** msg) {
     return cNode_SOBJ_toInt((*msg)->node);
 }
 
+/* Script init; nothing to do. */
 void cAINodeMsg_SOBJ_init(void) {
 }
 
+/* Returns the cAINodeMsg script class id. */
 int cAINodeMsg_getSOBJClassId(void) {
     return D_004FF198;
 }
 
+/* Script accessor: returns the message's GOBJ. */
 int Script_cAIGOBJMsg_Who(cAIGOBJMsg** msg) {
     return cGOBJ_SOBJ_toInt((*msg)->who);
 }
 
+/* Script accessor: returns the message's GOBJ. */
 int Script_cAIGOBJMsg_GetGOBJ(cAIGOBJMsg** msg) {
     return cGOBJ_SOBJ_toInt((*msg)->who);
 }
 
+/* Script init; nothing to do. */
 void cAIGOBJMsg_SOBJ_init(void) {
 }
 
+/* Returns the cAIGOBJMsg script class id. */
 int cAIGOBJMsg_getSOBJClassId(void) {
     return D_004FF178;
 }
 
+/* Script init; nothing to do. */
 void cAITimeElapsedMsg_SOBJ_init(void) {
 }
 
+/* Returns a pointer to the cAITimeElapsedMsg script class id. */
 int cAITimeElapsedMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF168;
 }
 
+/* Returns the cAITimeElapsedMsg script class id. */
 int cAITimeElapsedMsg_getSOBJClassId(void) {
     return D_004FF168;
 }
 
+/* Script accessor: returns the damage type. */
 int Script_cAIDeadMsg_DamageType(cAIDeadMsg** msg) {
     return (*msg)->damageType;
 }
 
+/* Script accessor: returns the attacker. */
 int Script_cAIDeadMsg_Attacker(cAIDeadMsg** msg) {
     return cGOBJ_SOBJ_toInt((*msg)->gobj.who);
 }
 
+/* Script init; nothing to do. */
 void cAIDeadMsg_SOBJ_init(void) {
 }
 
+/* Returns a pointer to the cAIDeadMsg script class id. */
 int cAIDeadMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF148;
 }
 
+/* Returns the cAIDeadMsg script class id. */
 int cAIDeadMsg_getSOBJClassId(void) {
     return D_004FF148;
 }
 
+/* Script init; nothing to do. */
 void cAIDeactivatedMsg_SOBJ_init(void) {
 }
 
+/* Returns a pointer to the cAIDeactivatedMsg script class id. */
 int cAIDeactivatedMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF138;
 }
 
+/* Returns the cAIDeactivatedMsg script class id. */
 int cAIDeactivatedMsg_getSOBJClassId(void) {
     return D_004FF138;
 }
 
+/* Declares cAIActivatedMsg's script parent class. */
 void cAIActivatedMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004FF130, D_004FF178);
 }
 
+/* Returns a pointer to the cAIActivatedMsg script class id. */
 int cAIActivatedMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF128;
 }
 
+/* Returns the cAIActivatedMsg script class id. */
 int cAIActivatedMsg_getSOBJClassId(void) {
     return D_004FF128;
 }
@@ -320,6 +371,7 @@ extern int D_004DCD70;
 
 extern int g_ScriptAIWeaponFiredMsgKey;
 
+/* Constructs a weapon fired message, recording whether the weapon is thrown and its current id. */
 int cAIWeaponFiredMsg_ctor(int arg0, int arg1, int arg2, int arg3) {
     cMessage_ctor_cMessageNameR((void*)arg0, &g_ScriptAIWeaponFiredMsgKey);
     F_(arg0, 0x0, int) = (int)(&D_004DCD70);
@@ -417,6 +469,7 @@ static inline void merge_flush_func_0026F2B0(void) {}
 
 /* merge_units: begin func_0026F360 */
 #pragma push /* merge_units */
+/* Serializes a cAIUnconsciousMsg message into the network buffer. */
 AIMSG_PACK_BEGIN(cAIUnconsciousMsg_Pack, 0xC)
     AIMsg_PackBase(self, a1, type, a3, t0, len, buf);
 AIMSG_PACK_END(0xC, D_004FF120)
@@ -498,6 +551,7 @@ static inline void merge_flush_func_0026F4E0(void) {}
 
 /* merge_units: begin func_0026F570 */
 #pragma push /* merge_units */
+/* Serializes a cAIDisguiseTakenMsg message into the network buffer. */
 AIMSG_PACK_BEGIN(cAIDisguiseTakenMsg_v02, 0xC)
     AIMsg_PackBase(self, a1, type, a3, t0, len, buf);
 AIMSG_PACK_END(0xC, D_004FF118)
@@ -587,6 +641,7 @@ static inline void merge_flush_func_0026F6F0(void) {}
 
 /* merge_units: begin func_0026F7A0 */
 #pragma push /* merge_units */
+/* Serializes a cAIBodyMovedMsg message into the network buffer. */
 AIMSG_PACK_BEGIN(cAIBodyMovedMsg_Pack, 0x10)
     AIMsg_PackBase(self, a1, type, a3, t0, len, buf);
     ((unsigned char*)buf)[0xC] = *(unsigned char*)&self->p28;
@@ -677,6 +732,7 @@ static inline void merge_flush_func_0026F930(void) {}
 
 /* merge_units: begin func_0026F9E0 */
 #pragma push /* merge_units */
+/* Serializes a cAINewAwarenessMsg message into the network buffer. */
 AIMSG_PACK_BEGIN(cAINewAwarenessMsg_Pack, 0x10)
     AIMsg_PackBase(self, a1, type, a3, t0, len, buf);
     ((char*)buf)[0xC] = *(char*)&self->p28;
@@ -782,6 +838,7 @@ static inline void merge_flush_func_0026FBF0(void) {}
 #pragma push /* merge_units */
 typedef struct GFC80 { char pad[0x78]; int netId; } GFC80;
 typedef struct EFC80 { char pad[0x1C]; int size; char pad2[4]; GFC80* a; GFC80* b; } EFC80;
+/* Writes the header and the two object net ids of a node message. */
 static inline void pack_FC80(EFC80* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf)
 {
     if (sz >= 0x10 && buf) {
@@ -792,6 +849,7 @@ static inline void pack_FC80(EFC80* e, int a1, int* type, int a3, int a4, unsign
         e->size = 0x40;
     }
 }
+/* Serializes a cAIDestinationReachedMsg message into the network buffer. */
 int cAIDestinationReachedMsg_Pack(EFC80* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf)
 {
     int r = -1;
@@ -904,6 +962,7 @@ static inline void merge_flush_func_0026FED0(void) {}
 #pragma push /* merge_units */
 typedef struct GFF60 { char pad[0x78]; int netId; } GFF60;
 typedef struct EFF60 { char pad[0x1C]; int size; char pad2[4]; GFF60* a; GFF60* b; } EFF60;
+/* Writes the header and the two object net ids of a node message. */
 static inline void pack_FF60(EFF60* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf)
 {
     if (sz >= 0x10 && buf) {
@@ -914,6 +973,7 @@ static inline void pack_FF60(EFF60* e, int a1, int* type, int a3, int a4, unsign
         e->size = 0x40;
     }
 }
+/* Serializes a cAIWaypointReachedMsg message into the network buffer. */
 int cAIWaypointReachedMsg_Pack(EFF60* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf)
 {
     int r = -1;
@@ -1014,6 +1074,7 @@ extern void Event_PackHeader(AIDeadMsg* self, int a1, int* type, int a3, int t0,
 #define Event_PackHeader(a0, a1, a2, a3, a4, a5, a6) (Event_PackHeader((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */
 
 
+/* Serializes a cAIDeadMsg message into the network buffer. */
 int cAIDeadMsg_Pack(AIDeadMsg* self, int a1, int* type, int a3, int t0, unsigned int len, int* buf) {
     int r = -1;
     if (len >= 0x10 && buf != 0) {
@@ -1105,6 +1166,7 @@ static inline void merge_flush_func_002702C0(void) {}
 
 /* merge_units: begin func_00270330 */
 #pragma push /* merge_units */
+/* Serializes a cAIDeactivatedMsg message into the network buffer. */
 AIMSG_PACK_BEGIN(cAIDeactivatedMsg_Pack, 0x8)
     Event_PackHeader(self, a1, type, a3, t0, len, buf);
 AIMSG_PACK_END(0x8, D_004FF0E8)
@@ -1196,6 +1258,7 @@ static inline void merge_flush_func_00270470(void) {}
 
 /* merge_units: begin func_00270500 */
 #pragma push /* merge_units */
+/* Serializes a cAIActivatedMsg message into the network buffer. */
 AIMSG_PACK_BEGIN(cAIActivatedMsg_Pack, 0xC)
     AIMsg_PackBase(self, a1, type, a3, t0, len, buf);
 AIMSG_PACK_END(0xC, D_004FF0E0)
@@ -1206,6 +1269,7 @@ AIMSG_PACK_END(0xC, D_004FF0E0)
 #pragma push /* merge_units */
 typedef struct G05A0 { char pad[0x78]; int netId; } G05A0;
 typedef struct E05A0 { char pad[0x1C]; int size; char pad2[4]; G05A0* a; G05A0* b; } E05A0;
+/* Serializes a cAINodeMsg message into the network buffer. */
 int cAINodeMsg_Pack(E05A0* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf)
 {
     if (sz >= 0x10 && buf) {
@@ -1224,6 +1288,7 @@ static inline void merge_flush_func_002705A0(void) {}
 
 /* merge_units: begin func_00270630 */
 #pragma push /* merge_units */
+/* Serializes a cAIGOBJMsg message into the network buffer. */
 int cAIGOBJMsg_Pack(AIMsgPackObj* self, int a1, int* type, int a3, int t0, unsigned int len, int* buf) {
     AIMsg_PackBase(self, a1, type, a3, t0, len, buf);
     return -1;
@@ -1241,6 +1306,7 @@ extern "C" char D_004DCBF0[];
 #endif /* merge_units */
 #define D_004DCBF0 ((char*)&D_004DCBF0) /* merge_units */
 
+/* Clones a cAIWeaponFiredMsg message. */
 MSG_CLONE_BEGIN(cAIWeaponFiredMsg_Clone, 0x34, D_004A8C70, 0xFC)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -1266,6 +1332,7 @@ MSG_CLONE_END
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" char D_004DCC10[];
+/* Clones a cAITimeElapsedMsg message. */
 MSG_CLONE_BEGIN(cAITimeElapsedMsg_Clone, 0x24, D_004A8CB0, 0x9D)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -1289,6 +1356,7 @@ extern "C" char D_004DCC30[];
 #endif /* merge_units */
 #define D_004DCC30 ((char*)&D_004DCC30) /* merge_units */
 
+/* Clones a cAIUnconsciousMsg message. */
 MSG_CLONE_BEGIN(cAIUnconsciousMsg_Clone, 0x28, D_004A8C30, 0x158)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -1315,6 +1383,7 @@ extern "C" char D_004DCC50[];
 #endif /* merge_units */
 #define D_004DCC50 ((char*)&D_004DCC50) /* merge_units */
 
+/* Clones a cAIDisguiseTakenMsg message. */
 MSG_CLONE_BEGIN(cAIDisguiseTakenMsg_v01, 0x28, D_004A8C40, 0x13C)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -1341,6 +1410,7 @@ extern "C" char D_004DCC70[];
 #endif /* merge_units */
 #define D_004DCC70 ((char*)&D_004DCC70) /* merge_units */
 
+/* Clones a cAIBodyMovedMsg message. */
 MSG_CLONE_BEGIN(cAIBodyMovedMsg_v01, 0x2C, D_004A8C50, 0x11E)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -1368,6 +1438,7 @@ extern "C" char D_004DCC90[];
 #endif /* merge_units */
 #define D_004DCC90 ((char*)&D_004DCC90) /* merge_units */
 
+/* Clones a cAINewAwarenessMsg message. */
 MSG_CLONE_BEGIN(cAINewAwarenessMsg_v01, 0x2C, D_004A8C80, 0xE4)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -1400,6 +1471,7 @@ extern "C" char D_004DCD50[];
 #endif /* merge_units */
 #define D_004DCD50 ((char*)&D_004DCD50) /* merge_units */
 
+/* Clones a cAIDestinationReachedMsg message. */
 MSG_CLONE_BEGIN(cAIDestinationReachedMsg_v01, 0x2C, D_004A8C90, 0xC7)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -1433,6 +1505,7 @@ extern "C" char D_004DCD50[];
 #endif /* merge_units */
 #define D_004DCD50 ((char*)&D_004DCD50) /* merge_units */
 
+/* Clones a cAIWaypointReachedMsg message. */
 MSG_CLONE_BEGIN(cAIWaypointReachedMsg_v01, 0x2C, D_004A8CA0, 0xAD)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -1461,6 +1534,7 @@ extern "C" char D_004DCCF0[];
 #endif /* merge_units */
 #define D_004DCCF0 ((char*)&D_004DCCF0) /* merge_units */
 
+/* Clones a cAIDeadMsg message. */
 MSG_CLONE_BEGIN(cAIDeadMsg_v01, 0x2C, D_004A8CC0, 0x86)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -1487,6 +1561,7 @@ extern "C" char D_004DCD10[];
 #endif /* merge_units */
 #define D_004DCD10 ((char*)&D_004DCD10) /* merge_units */
 
+/* Clones a cAIDeactivatedMsg message. */
 MSG_CLONE_BEGIN(cAIDeactivatedMsg_v01, 0x24, D_004A8CD0, 0x65)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -1511,6 +1586,7 @@ extern "C" char D_004DCD30[];
 #endif /* merge_units */
 #define D_004DCD30 ((char*)&D_004DCD30) /* merge_units */
 
+/* Clones a cAIActivatedMsg message. */
 MSG_CLONE_BEGIN(cAIActivatedMsg_Clone, 0x28, D_004A8CE0, 0x4A)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);

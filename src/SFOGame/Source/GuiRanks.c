@@ -52,6 +52,7 @@ extern void * const D_004DED50[];
 extern char D_004DF0B0[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
+/* Deleting destructor for GuiRanks: restores the vtables, runs the widget destructor, optionally frees. */
 extern "C" Vtable2Object* GuiRanks_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
@@ -75,7 +76,6 @@ static inline void merge_flush_func_0034E420(void) {} /* merge_units */
 /* merge_units: begin func_0034E490 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * GuiRanks class-name getter (vtable D_004DED50 slot 19).
  */
 
@@ -122,6 +122,7 @@ void* cGameSystem_GetAgentData(void* list, int index); /* merge_units */
 extern char* nGlobalization_GetString_charP(char* key);
 extern void GuiTextListWidget_AddItem(int list, char* name, int idx, int state);
 #pragma opt_strength_reduction off
+/* Fills the list with the rank names. */
 void GuiRanks_PopulateList(void* self)
 {
     S34E4D0* o = (S34E4D0*)self;
@@ -184,6 +185,7 @@ extern G34E5* D_004FFC04;
 extern void GuiSlideShow_AddSlide(void*, int, char*, int, char*);
 extern void GuiCanvas_Transition(int, O34E5*, void*);
 }
+/* Shows the selected rank in the slide show screen. */
 extern "C" void GuiRanks_ItemAction(O34E5* o, int idx) {
     char buf[0x20];
     int sel = GuiTextListWidget_GetItemId(o->f48);
@@ -220,21 +222,13 @@ static inline void merge_flush_GuiRanks_34E5A0(void) {} /* merge_units */
 
 /* merge_units: begin func_0034E760 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
-
-
 #if 0 /* merge_units */
 extern char g_RankRows[];
 #endif /* merge_units */
 #define g_RankRows ((char*)&g_RankRows) /* merge_units */
 
 
+/* Returns the rank table. */
 int cAgentData_GetRanks(void) {
     return (int)g_RankRows;
 }
@@ -286,7 +280,6 @@ static inline void merge_flush_func_0034E770(void) {} /* merge_units */
 /* merge_units: begin func_0034E7F0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * GuiRanks constructor (vtable ((char*)D_004DED50)); derives from GuiPersonnelScreen.
  */
 
@@ -328,6 +321,7 @@ static inline void merge_flush_func_0034E830(void) {} /* merge_units */
 #include "guarded_new.h"
 
 extern "C" { char D_004BA970[] = "guiWidget.hh"; }
+/* Widget factory for GuiRanks. */
 DEFINE_GUARDED_NEW_VT_INT_PV(ConcreteWidgetClassRep_GuiRanks_Create, 0x6C, D_004BA970, GuiPersonnelScreen_ctor, D_004DED50, 0x64, 6)
 static inline void merge_flush_func_0034E890(void) {} /* merge_units */
 #pragma pop /* merge_units */

@@ -7,17 +7,18 @@
 /* merge_units: begin func_00459BA0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Original translation unit: GuiSubTitleDisplay.cc. Functions are named by address
  * until real names are known.
  */
 
 #include "types.h"
 
+/* Returns the second member of the compressed pair. */
 void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_11(char* self) {
     return self + 4;
 }
 
+/* Constructs an empty list. */
 List* std_list_deleter_TextAtom_ctor(List* l) {
     l->count = 0;
     l->first = l->last = &l->first;
@@ -33,6 +34,7 @@ static inline void merge_flush_func_00459BA0(void) {} /* merge_units */
 #include "ptrvec_insert.h"
 
 extern "C" { char D_004C1EF0[] = "vector::insert length error\n"; }
+/* Pointer-vector insert helper. */
 DEFINE_PTRVEC_INSERT(Vector_Insert_459BD0, 0x1800000, 0xC00000, D_004C1EF0, D_0049AE50, 0x5C, D_0049AF00, 0x64)
 static inline void merge_flush_GuiSubTitleDisplay_459BD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -45,6 +47,7 @@ static inline void merge_flush_GuiSubTitleDisplay_459BD0(void) {} /* merge_units
 
 /* Factory: allocate and construct. */
 extern "C" { char D_004C1F28[] = "guiWidget.hh"; }
+/* Widget factory for GuiSubTitleDisplay. */
 DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiSubTitleDisplay_Create, 0x7C, D_004C1F28, GuiSubTitleDisplay_ctor)
 static inline void merge_flush_func_0045A0A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -96,6 +99,7 @@ void cGameOptions_Apply(LightCfg_h5* cfg, unsigned int mask); /* merge_units */
 int cGameOptions_Load(Msg* s);
 }
 
+/* Loads game options from the memory card, then stores and applies them, applying only the groups that changed. */
 int cGameOptions_Load(Msg* s)
 {
     Net* n = &g_MemCard;
@@ -133,6 +137,7 @@ extern "C" {
 extern int cMemCard_SaveFile(Net*, int, void*, int, int);
 int cGameOptions_Save(Msg* src);
 }
+/* Saves game options to the memory card. */
 int cGameOptions_Save(Msg* src)
 {
     Net* n = &g_MemCard;
@@ -185,6 +190,7 @@ extern char* cSFOini_GetKeyValue(char* key);
 extern int String_CompareNoCase(const char* a, const char* b);
 extern void* GetMachine(void);
 extern void cMachine_SetVideoMode(void* a, int mode);
+/* Applies the selected option groups: rumble, sound volume and mode, and video mode. */
 void cGameOptions_Apply(LightCfg_h5* cfg, unsigned int mask)
 {
     void* svc;
@@ -249,6 +255,7 @@ static inline void merge_flush_func_0045A3A0(void) {} /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
+/* Returns a bitmask of the option groups that differ between two option sets. */
 int cGameOptions_GetDifferenceMask(char * arg0, char * arg1) {
     int var_v0;
 

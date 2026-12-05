@@ -27,11 +27,10 @@ int strlen(const char *);
 
 /* merge_units: begin func_00224F30 */
 #pragma push /* merge_units */
-void* cObjective_SOBJ_convert(void* self); /* gsynth: defined below */
+void* cObjective_SOBJ_convert(void* self);
 typedef struct ObjAct_e8 { char pad[0x10]; int id; char pad14[0x11]; unsigned char active; } ObjAct_e8;
-void cObjective_Activate(ObjAct_e8* self); /* gsynth: defined below */
+void cObjective_Activate(ObjAct_e8* self);
 /*
- * Matched functions (byte-identical with the retail executable).
  * Script-native bindings for the cObjective script type. Each callback receives
  * the script argument block; args[0] is the objective receiver.
  */
@@ -75,6 +74,7 @@ int Script_cObjective_ClearMapObject_2(ScriptArg* args) {
     return 0;
 }
 
+/* Script command: clears the objective's map object. */
 int Script_cObjective_ClearMapObject(ScriptArg* args) {
     cObjective_ClearMapObject(cObjective_SOBJ_convert(args[0].p), 0);
     return 0;
@@ -89,86 +89,102 @@ int Script_cObjective_SetMapObject_2(ScriptArg* args) {
     return 0;
 }
 
+/* Script command: sets the objective's map object. */
 int Script_cObjective_SetMapObject(ScriptArg* args) {
     cObjective* obj = cObjective_SOBJ_convert(args[0].p);
     cObjective_SetMapObject(obj, cGOBJ_SOBJ_convert(args[1].i), 0, 0);
     return 0;
 }
 
+/* Script command: deactivates the objective. */
 int Objective_ScriptDeactivate(ScriptArg* args) {
     cObjective_Deactivate(cObjective_SOBJ_convert(args[0].p));
     return 0;
 }
 
+/* Script command: activates the objective. */
 int Objective_ScriptActivate(ScriptArg* args) {
     cObjective_Activate(cObjective_SOBJ_convert(args[0].p));
     return 0;
 }
 
+/* Script command: returns whether the objective is active. */
 int Script_cObjective_IsActive(ScriptArg* args) {
     return cObjective_SOBJ_convert(args[0].p)->active;
 }
 
+/* Script command: returns whether the objective has failed. */
 int Script_Objective_WasFailed(ScriptArg* args) {
     return cObjective_SOBJ_convert(args[0].p)->state == OBJECTIVE_FAILED;
 }
 
+/* Script command: returns whether the objective is complete. */
 int Script_Objective_IsComplete(ScriptArg* args) {
     return cObjective_SOBJ_convert(args[0].p)->state == OBJECTIVE_COMPLETE;
 }
 
+/* Script command: sets the objective's state. */
 int Script_cObjective_SetState(ScriptArg* args) {
     unsigned char state = args[1].u8;
     cObjective_SOBJ_convert(args[0].p)->state = state;
     return 0;
 }
 
+/* Script command: returns the objective's state. */
 int Script_cObjective_GetState(ScriptArg* args) {
     return (unsigned char)cObjective_SOBJ_convert(args[0].p)->state;
 }
 
+/* Script command: sets the objective's plural label. */
 int Script_cObjective_SetPluralLabel(ScriptArg* args) {
     volatile int label = args[1].i;
     cObjective_SetPluralLabel(cObjective_SOBJ_convert(args[0].p), label, 0);
     return 0;
 }
 
+/* Script command: sets the objective's single label. */
 int Script_cObjective_SetSingleLabel(ScriptArg* args) {
     volatile int label = args[1].i;
     cObjective_SetSingleLabel(cObjective_SOBJ_convert(args[0].p), label, 0);
     return 0;
 }
 
+/* Script command: sets the objective's fail label. */
 int Script_cObjective_SetFailLabel(ScriptArg* args) {
     volatile int label = args[1].i;
     cObjective_SetFailLabel(cObjective_SOBJ_convert(args[0].p), label, 0);
     return 0;
 }
 
+/* Script command: sets the objective's complete label. */
 int Script_cObjective_SetCompleteLabel(ScriptArg* args) {
     volatile int label = args[1].i;
     cObjective_SetCompleteLabel(cObjective_SOBJ_convert(args[0].p), label, 0);
     return 0;
 }
 
+/* Script command: sets the objective's add label. */
 int Script_cObjective_SetAddLabel(ScriptArg* args) {
     volatile int label = args[1].i;
     cObjective_SetAddLabel(cObjective_SOBJ_convert(args[0].p), label, 0);
     return 0;
 }
 
+/* Script command: sets the objective's map label. */
 int Script_cObjective_SetMapLabel(ScriptArg* args) {
     volatile int label = args[1].i;
     cObjective_SetMapLabel(cObjective_SOBJ_convert(args[0].p), label, 0);
     return 0;
 }
 
+/* Script command: sets the objective's menu label. */
 int Script_cObjective_SetMenuLabel(ScriptArg* args) {
     volatile int label = args[1].i;
     cObjective_SetMenuLabel(cObjective_SOBJ_convert(args[0].p), label, 0);
     return 0;
 }
 
+/* Script command: sets the objective's name label. */
 int Script_cObjective_SetNameLabel(ScriptArg* args) {
     volatile int label = args[1].i;
     cObjective_SetNameLabel(cObjective_SOBJ_convert(args[0].p), label, 0);
@@ -610,7 +626,7 @@ static inline void merge_flush_func_002256E0(void) {}
 /* merge_units: begin func_00225710 */
 #pragma push /* merge_units */
 typedef struct cObjective_00225710 { char pad[0x70]; int id; } cObjective_00225710;
-void cObjective_Add(); /* gsynth: defined below */
+void cObjective_Add();
 #if 0 /* merge_units */
 extern void* cObjective_SOBJ_convert(int handle);
 #endif /* merge_units */
@@ -636,9 +652,9 @@ static inline void merge_flush_func_00225710(void) {}
 
 /* merge_units: begin func_00225740 */
 #pragma push /* merge_units */
-void* cObjectiveMan_SOBJ_convert(void* self); /* gsynth: defined below */
+void* cObjectiveMan_SOBJ_convert(void* self);
 typedef struct Obj_227A90 { char pad0[0xC]; int owner; } Obj_227A90;
-void cObjectiveMan_SetDisplayLabel(void* mgr, char* key, Obj_227A90* obj, int quiet); /* gsynth: defined below */
+void cObjectiveMan_SetDisplayLabel(void* mgr, char* key, Obj_227A90* obj, int quiet);
 #pragma push
 #pragma cplusplus on
 struct ObjBase_227C60 {
@@ -651,10 +667,9 @@ typedef struct ObjMan_227C60 {
     int counts[32];
     int extraCount;
 } ObjMan_227C60;
-extern "C" void cObjectiveMan_DestroyObjectives(ObjMan_227C60* m); /* gsynth: defined below */
+extern "C" void cObjectiveMan_DestroyObjectives(ObjMan_227C60* m);
 #pragma pop
 /*
- * Matched functions (byte-identical with the retail executable).
  * cObjective script-type registration helpers and cObjectiveMan script-native
  * bindings (args[0] is the manager receiver).
  */
@@ -695,6 +710,7 @@ int cObjective_SOBJ_toInt(int value) {
     return tmp;
 }
 
+/* Converts a script object to a cObjective. */
 void* cObjective_SOBJ_convert(void* self) {
     return self;
 }
@@ -704,14 +720,17 @@ int* cObjective_SOBJ_getClassId(void) {
     return (int*)D_004F7668;
 }
 
+/* Returns the cObjective script class id. */
 int cObjective_getSOBJClassId(void) {
     return *cObjective_SOBJ_getClassId();
 }
 
+/* Forwards a script message to the script interpreter as an event. */
 int cObjective_ScriptHandleMessage(int a0, int a1) {
     return cScriptInterpreter_CallEvent((int)D_00555070, a0, a1);
 }
 
+/* Script command: destroys all objectives. */
 int Script_cObjectiveMan_DestroyObjectives(ScriptArg* args) {
     cObjectiveMan_DestroyObjectives(cObjectiveMan_SOBJ_convert(args[0].p));
     return 0;
@@ -741,7 +760,7 @@ static inline void merge_flush_func_00225740(void) {}
 
 /* merge_units: begin func_002258C0 */
 #pragma push /* merge_units */
-void cObjectiveMan_SetDisplayString(cObjectiveMan* mgr, char* text); /* gsynth: defined below */
+void cObjectiveMan_SetDisplayString(cObjectiveMan* mgr, char* text);
 #if 0 /* merge_units */
 extern void* cObjectiveMan_SOBJ_convert(void* obj);
 #endif /* merge_units */
@@ -769,12 +788,12 @@ static inline void merge_flush_func_002258C0(void) {}
 
 /* merge_units: begin func_00225900 */
 #pragma push /* merge_units */
-void cObjectiveMan_SetPartialSuccess(int d0, int arg1, int arg2); /* gsynth: defined below */
-void cObjectiveMan_SucceedPart(void* self, void* obj); /* gsynth: defined below */
+void cObjectiveMan_SetPartialSuccess(int d0, int arg1, int arg2);
+void cObjectiveMan_SucceedPart(void* self, void* obj);
 typedef struct Act225FA0 { char p[0x4C]; int kind; } Act225FA0;
-void cObjectiveMan_Succeed(void* self, void* obj, Act225FA0* actor); /* gsynth: defined below */
+void cObjectiveMan_Succeed(void* self, void* obj, Act225FA0* actor);
 typedef struct E7FActor { char pad[0x4C]; int type; } E7FActor;
-void cObjectiveMan_Fail(void* self, void* obj, E7FActor* actor); /* gsynth: defined below */
+void cObjectiveMan_Fail(void* self, void* obj, E7FActor* actor);
 typedef struct C1Man_2273 {
     char p0[0xA4];
     int cur;
@@ -783,7 +802,7 @@ typedef struct C1Man_2273 {
     void* extra[32];
     int counts[32];
 } C1Man_2273;
-void cObjectiveMan_StartStage(C1Man_2273* m, int stage, int quiet); /* gsynth: defined below */
+void cObjectiveMan_StartStage(C1Man_2273* m, int stage, int quiet);
 typedef struct C1Obj_2275 { char p[0x20]; int id; } C1Obj_2275;
 typedef struct C1Man_2275 {
     char p0[0xB0];
@@ -792,9 +811,8 @@ typedef struct C1Man_2275 {
     int counts[32];
     int nExtra;
 } C1Man_2275;
-C1Obj_2275* cObjectiveMan_GetObjective(C1Man_2275* m, int id); /* gsynth: defined below */
+C1Obj_2275* cObjectiveMan_GetObjective(C1Man_2275* m, int id);
 /*
- * Matched functions (byte-identical with the retail executable).
  * cObjectiveMan script-native bindings: stage control, success/failure and
  * objective lookup. args[0] is the manager receiver.
  */
@@ -846,11 +864,13 @@ extern cObjectiveMan* cObjectiveMan_SOBJ_convert(void*);
 #define cObjectiveMan_SOBJ_convert(a0) ((cObjectiveMan *)cObjectiveMan_SOBJ_convert((a0))) /* merge_units */
 
 
+/* Script command: returns the current objective stage. */
 int Script_cObjectiveMan_GetStage(ScriptArg* args) {
     volatile int stage = cObjectiveMan_SOBJ_convert(args[0].p)->stage;
     return stage;
 }
 
+/* Script command: starts an objective stage. */
 int ObjMan_ScriptStartStage(ScriptArg* args) {
     volatile int stage = args[1].i;
     cObjectiveMan_StartStage(cObjectiveMan_SOBJ_convert(args[0].p), stage, 0);
@@ -871,6 +891,7 @@ int Script_Objective_Fail(ScriptArg* args) {
     return 0;
 }
 
+/* Script command: sets an objective's partial success count. */
 int Script_cObjectiveMan_SetPartialSuccess(ScriptArg* args) {
     volatile int value = args[2].i;
     cObjectiveMan* mgr = cObjectiveMan_SOBJ_convert(args[0].p);
@@ -879,6 +900,7 @@ int Script_cObjectiveMan_SetPartialSuccess(ScriptArg* args) {
     return 0;
 }
 
+/* Script command: succeeds one part of an objective. */
 int Script_cObjectiveMan_SucceedPart(ScriptArg* args) {
     cObjectiveMan* mgr = cObjectiveMan_SOBJ_convert(args[0].p);
     cObjectiveMan_SucceedPart(mgr, cObjective_SOBJ_convert(args[1].p));
@@ -922,7 +944,7 @@ static inline void merge_flush_func_00225900(void) {}
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
-extern "C" int cObjectiveMan_AddObjective(cObjectiveMan* m, int stage); /* gsynth: defined below */
+extern "C" int cObjectiveMan_AddObjective(cObjectiveMan* m, int stage);
 #pragma pop
 
 typedef union ScriptArg_00225BB0 { int i; float f; void* p; } ScriptArg_00225BB0;
@@ -956,7 +978,6 @@ static inline void merge_flush_func_00225BB0(void) {}
 /* merge_units: begin func_00225BF0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * cObjectiveMan script-type registration and the manager service lookup.
  */
 
@@ -992,14 +1013,17 @@ int* cObjectiveMan_SOBJ_getClassId(void) {
     return (int*)D_004F75E8;
 }
 
+/* Returns the cObjectiveMan script class id. */
 int cObjectiveMan_getSOBJClassId(void) {
     return *cObjectiveMan_SOBJ_getClassId();
 }
 
+/* Forwards a script message to the script interpreter as an event. */
 int cObjectiveMan_ScriptHandleMessage(int a0, int a1) {
     return cScriptInterpreter_CallEvent((int)D_00555070, a0, a1);
 }
 
+/* Script command: returns the objective manager. */
 cObjectiveMan* Script_GetObjectiveManager(void) {
     return cObjectiveMan_SOBJ_toInt(ObjMan_GetService());
 }
@@ -1028,19 +1052,20 @@ typedef struct ObjMan_227450 {
     int counts[32];
     int extraCount;
 } ObjMan_227450;
-extern "C" void cObjectiveMan_RemoveObjective(ObjMan_227450* m, ObjBase_227450* o, int f); /* gsynth: defined below */
+extern "C" void cObjectiveMan_RemoveObjective(ObjMan_227450* m, ObjBase_227450* o, int f);
 #pragma pop
 typedef struct Man225CF0 { char p[0xAC]; unsigned char bAC; } Man225CF0;
 typedef struct Ev225CF0 { char p[0x2C]; unsigned char kind; char p2D[3]; int stage; int id; } Ev225CF0;
 extern int D_005436B0;
 int* cMessage_Name(void* ev);
-void cObjectiveMan_DisplayObjectiveScreen(); /* gsynth: defined below */
+void cObjectiveMan_DisplayObjectiveScreen();
 #if 0 /* merge_units */
 void cObjectiveMan_StartStage(Man225CF0* m, int stage, int f);
 #endif /* merge_units */
 #define cObjectiveMan_StartStage(a0, a1, a2) (cObjectiveMan_StartStage((void *)(a0), (a1), (a2))) /* merge_units */
 
 void** cNetObj_GetNetSystem(int id);
+/* Message handler: shows the objective screen, or applies networked stage starts and objective removals. */
 unsigned char cObjectiveMan_HandleMessage(Man225CF0* self, Ev225CF0* ev)
 {
     unsigned char r = 0;
@@ -1076,9 +1101,9 @@ static inline void merge_flush_func_00225CF0(void) {}
 /* merge_units: begin func_00225DF0 */
 #pragma push /* merge_units */
 typedef struct ObjEv225EA0 { void* vt; } ObjEv225EA0;
-ObjEv225EA0* cNetObjectiveMsg_dtor(ObjEv225EA0* self, short flag); /* gsynth: defined below */
+ObjEv225EA0* cNetObjectiveMsg_dtor(ObjEv225EA0* self, short flag);
 typedef struct Obj00228BE0 { char pad[0x28]; char total; char count; } Obj00228BE0;
-void cObjective_SetPartialSuccess(Obj00228BE0* self, int n); /* gsynth: defined below */
+void cObjective_SetPartialSuccess(Obj00228BE0* self, int n);
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
@@ -1109,6 +1134,7 @@ extern char D_0051F0B0;
 
 extern unsigned char g_IsMultiplayer;
 
+/* Sets an objective's partial success count, sending it to other players. */
 void cObjectiveMan_SetPartialSuccess(int d0, int arg1, int arg2) {
     struct { char * f30[7]; int f4C; signed char f50[12]; signed char f5C[4]; int f60[8]; } sl;
 
@@ -1148,6 +1174,7 @@ extern void operator_delete(void*);
 #endif /* merge_units */
 #define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */
 
+/* Deleting destructor for cNetObjectiveMsg: runs the cMessage destructor, optionally frees. */
 ObjEv225EA0* cNetObjectiveMsg_dtor(ObjEv225EA0* self, short flag) {
     if (self) {
         self->vt = D_004DE4F0;
@@ -1173,7 +1200,7 @@ struct Obj8C30 {
     void Format();
     int Remaining() { return max - cur; }
 };
-extern "C" void cObjective_SucceedPart(Obj8C30* self); /* gsynth: defined below */
+extern "C" void cObjective_SucceedPart(Obj8C30* self);
 #pragma pop
 typedef struct Msg225F00 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[0xB]; unsigned char b2C; char p2D[3]; int f30; char p34[0x1C]; } Msg225F00;
 #if 0 /* merge_units */
@@ -1201,10 +1228,12 @@ void cObjective_SucceedPart(void* o);
 #endif /* merge_units */
 #define cObjective_SucceedPart(a0) (cObjective_SucceedPart((void *)(a0))) /* merge_units */
 
+/* Stores an int. */
 static inline void SetF225F00(int* p, int v) { *p = v; }
 #pragma push
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
+/* Succeeds one part of an objective, sending it to other players. */
 void cObjectiveMan_SucceedPart(void* self, void* obj)
 {
     if (g_IsMultiplayer) {
@@ -1235,9 +1264,9 @@ static inline void merge_flush_func_00225F00(void) {}
 
 /* merge_units: begin func_00225FA0 */
 #pragma push /* merge_units */
-int cObjectiveMan_GetSucceededObjectives(void* a, void* b, void* c, unsigned char flag); /* gsynth: defined below */
+int cObjectiveMan_GetSucceededObjectives(void* a, void* b, void* c, unsigned char flag);
 typedef struct ObjManD4 { char pad0[0xA4]; int cur; char pad1[0x1130-0xA8]; int counts[32]; int total; } ObjManD4;
-int cObjectiveMan_GetObjectiveCount(ObjManD4* m); /* gsynth: defined below */
+int cObjectiveMan_GetObjectiveCount(ObjManD4* m);
 typedef struct Msg225FA0 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[0xB]; unsigned char b2C; char p2D[3]; int f30; char p34[0x1C]; } Msg225FA0;
 #if 0 /* merge_units */
 extern char D_0051F0B0[];
@@ -1259,7 +1288,7 @@ void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
-void cObjective_Succeed(); /* gsynth: defined below */
+void cObjective_Succeed();
 #if 0 /* merge_units */
 void* ObjMan_GetService();
 #endif /* merge_units */
@@ -1279,10 +1308,12 @@ void PlayCommanderQuip(int id, int f);
 void cHuman_PlayQuip(void* a, int v);
 extern int g_HumanActorClassKey;
 
+/* Stores an int. */
 static inline void SetF225FA0(int* p, int v) { *p = v; }
 #pragma push
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
+/* Succeeds an objective, sending it to other players and playing a quip. */
 void cObjectiveMan_Succeed(void* self, void* obj, Act225FA0* actor)
 {
     int total;
@@ -1326,7 +1357,7 @@ static inline void merge_flush_func_00225FA0(void) {}
 /* merge_units: begin func_002260F0 */
 #pragma push /* merge_units */
 typedef struct Objective_228DC0 { char pad[0x24]; unsigned char state; char pad2[0x5B]; int notify; } Objective_228DC0;
-void cObjective_Fail(Objective_228DC0* o); /* gsynth: defined below */
+void cObjective_Fail(Objective_228DC0* o);
 typedef struct E7FMsg {
     void* vtable;
     char base[0x18];
@@ -1368,6 +1399,7 @@ extern void cHuman_PlayQuip(E7FActor* a, int n);
 #endif /* merge_units */
 #define cHuman_PlayQuip(a0, a1) (cHuman_PlayQuip((void *)(a0), (a1))) /* merge_units */
 
+/* Fails an objective, sending it to other players and playing a quip. */
 void cObjectiveMan_Fail(void* self, void* obj, E7FActor* actor)
 {
     if (g_IsMultiplayer) {
@@ -1401,7 +1433,6 @@ static inline void merge_flush_func_002260F0(void) {}
 /* merge_units: begin func_002261C0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Objective manager teardown helper: if flag +0xAC is set, notifies the global
  * UI receiver and clears the flag.
  */
@@ -1410,6 +1441,7 @@ static inline void merge_flush_func_002260F0(void) {}
 extern char g_Hud[]; /* global UI receiver */
 extern void cHud_DeactivateObjectiveMenu(int);
 
+/* Closes the HUD objective menu if it is open. */
 void cObjectiveMan_DeactivateObjectiveScreen(cObjectiveMan* mgr) {
     if (mgr->unkAC != 0) {
         cHud_DeactivateObjectiveMenu(*(int*)g_Hud);
@@ -1462,6 +1494,7 @@ extern int cFont_GetCharH(int font);
 extern void* GetTextSystem(void);
 extern void cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(void* ctx, char* text, int font, char* color, int x, int y);
 
+/* Returns the font at the given index. */
 static inline int GetFont(signed char i)
 {
     return *(int*)((char*)GetMachine()->fonts + ((unsigned char)i << 2));
@@ -1471,6 +1504,7 @@ extern void cObjectiveMan_DisplaySucceededObjectives();
 extern void cObjectiveMan_DisplayFailedObjectives();
 extern void cObjectiveMan_DisplayParameters(ObjMgr* self, int* x, int* y, int* count, char* color);
 
+/* Draws the objective screen: current, succeeded and failed objectives and parameters. */
 void cObjectiveMan_DisplayObjectiveScreen(ObjMgr* self, char* color)
 {
     int y = 0x8C;
@@ -1520,6 +1554,7 @@ typedef struct ObjMgr_002262F0 {
 extern char D_004A5D10[];
 extern char D_004F75B0[];
 
+/* Draws the list of failed objectives. */
 void cObjectiveMan_DisplayFailedObjectives(ObjMgr_002262F0* self, int* x, int* y, int* count, char* color)
 {
     int titleFont;
@@ -1629,8 +1664,10 @@ extern char D_004A5D50[];
 extern char D_004F7590[];
 }
 
+/* Returns whether the objective has succeeded or failed. */
 static inline bool Finished(ObjEnt* e) { return e->state == 1 || e->state == 2; }
 
+/* Counts the active, unfinished parameter (kind 5) objectives. */
 static inline int CountKind5(ObjMgr* self)
 {
     int n = 0;
@@ -1644,6 +1681,7 @@ static inline int CountKind5(ObjMgr* self)
     }
     return n;
 }
+/* Draws the list of mission parameters. */
 extern "C" void cObjectiveMan_DisplayParameters(ObjMgr* self, int* x, int* y, int* count, char* color)
 {
     int titleFont;
@@ -1702,6 +1740,7 @@ extern "C" {
 extern char D_004A5D70[];
 }
 
+/* Draws the list of current objectives. */
 extern "C" void cObjectiveMan_DisplayCurrentObjectives(ObjMgr* self, int* x, int* y, int* count, char* color)
 {
     int titleFont;
@@ -1768,10 +1807,9 @@ typedef struct Man_227170 {
     int counts[32];
     int total;
 } Man_227170;
-extern "C" int cObjectiveMan_GrabObjectives(Man_227170* m, Obj_227170** out, int max, int f25, int fActive, int fKind5, int fState1, int fState2); /* gsynth: defined below */
+extern "C" int cObjectiveMan_GrabObjectives(Man_227170* m, Obj_227170** out, int max, int f25, int fActive, int fKind5, int fState1, int fState2);
 #pragma pop
 /*
- * Matched functions (byte-identical with the retail executable).
  * Wrappers around the objective enumeration cObjectiveMan_GrabObjectives(mgr, out, max, ...),
  * which collects up to max matching objectives (globals first, then the
  * current stage). The trailing five arguments are filters; -1 disables one.
@@ -1784,6 +1822,7 @@ extern int cObjectiveMan_GrabObjectives(cObjectiveMan*, cObjective**, int, int, 
 #define cObjectiveMan_GrabObjectives(a0, a1, a2, a3, a4, a5, a6, a7) (cObjectiveMan_GrabObjectives((void *)(a0), (void *)(a1), (a2), (a3), (a4), (a5), (a6), (a7))) /* merge_units */
 
 
+/* Collects the failed objectives. */
 int cObjectiveMan_GetFailedObjectives(cObjectiveMan* mgr, cObjective** out, int max) {
     return cObjectiveMan_GrabObjectives(mgr, out, max, 1, -1, -1, -1, 1);
 }
@@ -1819,10 +1858,12 @@ extern int cObjectiveMan_GrabObjectives(cObjectiveMan*, cObjective**, int, int, 
 #define cObjectiveMan_GrabObjectives(a0, a1, a2, a3, a4, a5, a6, a7) (cObjectiveMan_GrabObjectives((void *)(a0), (void *)(a1), (a2), (a3), (a4), (a5), (a6), (a7))) /* merge_units */
 
 
+/* Collects the mission parameter objectives. */
 int cObjectiveMan_GetParameters(cObjectiveMan* mgr, cObjective** out, int max) {
     return cObjectiveMan_GrabObjectives(mgr, out, max, 1, 0, 1, -1, -1);
 }
 
+/* Collects the current objectives. */
 int cObjectiveMan_GetCurrentObjectives(cObjectiveMan* mgr, cObjective** out, int max) {
     return cObjectiveMan_GrabObjectives(mgr, out, max, 1, 0, 0, -1, -1);
 }
@@ -1834,6 +1875,7 @@ static inline void merge_flush_func_002270E0(void) {}
 
 /* merge_units: begin func_00227120 */
 #pragma push /* merge_units */
+/* Returns the number of global objectives plus those in the current stage. */
 int cObjectiveMan_GetObjectiveCount(ObjManD4* m)
 {
     int sum = 0;
@@ -1857,7 +1899,9 @@ static inline void merge_flush_func_00227120(void) {}
 
 
 
+/* Returns whether the objective has succeeded or failed. */
 static inline bool IsActive_227170(Obj_227170* o) { return o->state == 1 || o->state == 2; }
+/* Collects the global and current stage objectives that match the given filters. */
 extern "C" int cObjectiveMan_GrabObjectives(Man_227170* m, Obj_227170** out, int max, int f25, int fActive, int fKind5, int fState1, int fState2)
 {
     int n;
@@ -1922,7 +1966,8 @@ extern void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
-void cObjective_Deactivate(); /* gsynth: defined below */
+void cObjective_Deactivate();
+/* Starts an objective stage, deactivating the previous stage's objectives and notifying other players unless quiet. */
 void cObjectiveMan_StartStage(C1Man_2273* m, int stage, int quiet)
 {
     int i;
@@ -1965,6 +2010,7 @@ extern char D_004A5D88[];
 
 
 
+/* Destroys and frees an objective. */
 static inline void DelObj(ObjBase_227450* o, int line)
 {
     AllocGuard g;
@@ -1972,6 +2018,7 @@ static inline void DelObj(ObjBase_227450* o, int line)
     cMemMan_Deallocate(0, o, D_004A5D88, line);
 }
 
+/* Removes an objective from the manager and frees it. */
 extern "C" void cObjectiveMan_RemoveObjective(ObjMan_227450* m, ObjBase_227450* o, int f)
 {
     int k = o->kind;
@@ -1996,6 +2043,7 @@ static inline void merge_flush_func_00227450(void) {}
 
 /* merge_units: begin func_002275A0 */
 #pragma push /* merge_units */
+/* Finds an objective by id among the global and staged objectives. */
 C1Obj_2275* cObjectiveMan_GetObjective(C1Man_2275* m, int id)
 {
     int i;
@@ -2047,7 +2095,7 @@ struct Obj_229900 {
     char pad5d[3];
     int x60, x64, x68, x6C, x70, x74, x78, x7C, x80, x84, x88;
 };
-extern "C" Obj_229900* cObjective_ctor(Obj_229900* self, int arg); /* gsynth: defined below */
+extern "C" Obj_229900* cObjective_ctor(Obj_229900* self, int arg);
 #pragma pop
 #pragma cplusplus on
 
@@ -2060,6 +2108,7 @@ cObjective* cObjective_ctor(void* self, int stage);
 
 }
 
+/* Creates a new objective, global or in the given stage, and returns its id. */
 extern "C" int cObjectiveMan_AddObjective(cObjectiveMan* m, int stage)
 {
     if (stage == -1) {
@@ -2103,7 +2152,7 @@ static inline void merge_flush_func_00227670(void) {}
 
 /* merge_units: begin func_00227880 */
 #pragma push /* merge_units */
-void Global_SetObjectiveFailColor(int r, int g, int b, float a); /* gsynth: defined below */
+void Global_SetObjectiveFailColor(int r, int g, int b, float a);
 typedef union ScriptArg_00227880 {
     int i;
     float f;
@@ -2138,9 +2187,8 @@ static inline void merge_flush_func_00227880(void) {}
 /* merge_units: begin func_002278D0 */
 #pragma push /* merge_units */
 typedef struct ColorF { float r, g, b, a; } ColorF;
-void ObjectiveColor_SetRgba(ColorF* out, int r, int g, int b, float a); /* gsynth: defined below */
+void ObjectiveColor_SetRgba(ColorF* out, int r, int g, int b, float a);
 /*
- * Matched functions (byte-identical with the retail executable).
  * Script global: sets the failed objective text colour (16-byte colour record
  * at D_004F75B0) through the shared colour setter ObjectiveColor_SetRgba.
  */
@@ -2152,6 +2200,7 @@ extern float ObjectiveColor_SetRgba(int, int, int, int, float);
 #define ObjectiveColor_SetRgba(a0, a1, a2, a3, a4) (ObjectiveColor_SetRgba((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
 
+/* Script command: sets the failed objective colour. */
 void Global_SetObjectiveFailColor(int r, int g, int b, float a) {
     ObjectiveColor_SetRgba((int)D_004F75B0, r, g, b, a);
 }
@@ -2163,7 +2212,7 @@ static inline void merge_flush_func_002278D0(void) {}
 
 /* merge_units: begin func_002278F0 */
 #pragma push /* merge_units */
-void Global_SetObjectiveSuccColor(int r, int g, int b, float a); /* gsynth: defined below */
+void Global_SetObjectiveSuccColor(int r, int g, int b, float a);
 #if 0 /* merge_units */
 extern void Global_SetObjectiveSuccColor(int objective, int a, int b, float c);
 #endif /* merge_units */
@@ -2192,7 +2241,6 @@ static inline void merge_flush_func_002278F0(void) {}
 /* merge_units: begin func_00227940 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Script global: sets the completed objective text colour (16-byte colour record
  * at D_004F75A0) through the shared colour setter ObjectiveColor_SetRgba.
  */
@@ -2204,6 +2252,7 @@ extern float ObjectiveColor_SetRgba(int, int, int, int, float);
 #define ObjectiveColor_SetRgba(a0, a1, a2, a3, a4) (ObjectiveColor_SetRgba((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
 
+/* Script command: sets the succeeded objective colour. */
 void Global_SetObjectiveSuccColor(int r, int g, int b, float a) {
     ObjectiveColor_SetRgba((int)D_004F75A0, r, g, b, a);
 }
@@ -2215,7 +2264,7 @@ static inline void merge_flush_func_00227940(void) {}
 
 /* merge_units: begin func_00227960 */
 #pragma push /* merge_units */
-void Global_SetObjectiveCurrColor(int r, int g, int b, float a); /* gsynth: defined below */
+void Global_SetObjectiveCurrColor(int r, int g, int b, float a);
 #if 0 /* merge_units */
 extern void Global_SetObjectiveCurrColor(int obj, int a, int b, float c);
 #endif /* merge_units */
@@ -2253,7 +2302,6 @@ static inline void merge_flush_func_00227960(void) {}
 /* merge_units: begin func_002279B0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Script global: sets the current objective text colour (16-byte colour record
  * at D_004F7590) through the shared colour setter ObjectiveColor_SetRgba.
  */
@@ -2265,6 +2313,7 @@ extern float ObjectiveColor_SetRgba(int, int, int, int, float);
 #define ObjectiveColor_SetRgba(a0, a1, a2, a3, a4) (ObjectiveColor_SetRgba((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
 
+/* Script command: sets the current objective colour. */
 void Global_SetObjectiveCurrColor(int r, int g, int b, float a) {
     ObjectiveColor_SetRgba((int)D_004F7590, r, g, b, a);
 }
@@ -2276,7 +2325,7 @@ static inline void merge_flush_func_002279B0(void) {}
 
 /* merge_units: begin func_002279D0 */
 #pragma push /* merge_units */
-void Global_SetObjectiveColor(int r, int g, int b, float a); /* gsynth: defined below */
+void Global_SetObjectiveColor(int r, int g, int b, float a);
 typedef union ScriptArg_002279D0 { int i; float f; } ScriptArg_002279D0;
 
 #if 0 /* merge_units */
@@ -2308,7 +2357,6 @@ static inline void merge_flush_func_002279D0(void) {}
 /* merge_units: begin func_00227A20 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Script global: sets the default objective text colour (16-byte colour record
  * at D_004F7580) through the shared colour setter ObjectiveColor_SetRgba.
  */
@@ -2320,6 +2368,7 @@ extern float ObjectiveColor_SetRgba(int, int, int, int, float);
 #define ObjectiveColor_SetRgba(a0, a1, a2, a3, a4) (ObjectiveColor_SetRgba((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
 
+/* Script command: sets the objective colour. */
 void Global_SetObjectiveColor(int r, int g, int b, float a) {
     ObjectiveColor_SetRgba((int)D_004F7580, r, g, b, a);
 }
@@ -2381,10 +2430,15 @@ extern void NetGetMyClientIndex(int*, int);
 #define NetGetMyClientIndex(a0, a1) ((void)NetGetMyClientIndex((a0), (a1))) /* merge_units */
 
 #define LOCALID_(X) { int ld_a = D_005721A8; if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, ld_a); X = D_00494178; } else X = 0; }
+/* Returns the localized string index for a key, or -1. */
 static inline int KeyOf_227A90(char* s) { return s ? nGlobalization_GetStringIndex(s) : -1; }
+/* Returns this machine's network id. */
 static inline int LocalId_227A90() { int r; LOCALID_(r); return r; }
+/* Returns whether this machine owns the objective. */
 static inline int IsMine_227A90(Obj_227A90* o) { int owner = o->owner; return cNetObj_GetOwner(owner) == LocalId_227A90(); }
+/* Returns whether this machine owns the objective. */
 static inline int IsMine2_227A90(Obj_227A90* o) { int owner = o->owner; int me = LocalId_227A90(); return cNetObj_GetOwner(owner) == me; }
+/* Shows a localized HUD message for the objective, sending it to other players unless quiet. */
 void cObjectiveMan_SetDisplayLabel(void* mgr, char* key, Obj_227A90* obj, int quiet)
 {
     void* text = nGlobalization_GetString_charP(key);
@@ -2434,7 +2488,6 @@ static inline void merge_flush_func_00227A90(void) {}
 /* merge_units: begin func_00227C50 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Objective notification: forwards a text to the HUD notification queue of the
  * global UI receiver (null text is ignored by the callee).
  */
@@ -2446,6 +2499,7 @@ extern void cHud_Message(int, char*);
 #define cHud_Message(a0, a1) (cHud_Message((void *)(a0), (void *)(a1))) /* merge_units */
 
 
+/* Shows a HUD message. */
 void cObjectiveMan_SetDisplayString(cObjectiveMan* mgr, char* text) {
     cHud_Message(*(int*)g_Hud, text);
 }
@@ -2466,6 +2520,7 @@ extern "C" {
 
 
 
+/* Destroys and frees an objective. */
 static inline void DelObj_00227C60(ObjBase_227C60* o, int line)
 {
     AllocGuard g;
@@ -2473,6 +2528,7 @@ static inline void DelObj_00227C60(ObjBase_227C60* o, int line)
     cMemMan_Deallocate(0, o, D_004A5D88, line);
 }
 
+/* Destroys and frees every objective. */
 extern "C" void cObjectiveMan_DestroyObjectives(ObjMan_227C60* m)
 {
     ObjBase_227C60* p;
@@ -2533,6 +2589,7 @@ extern void operator_delete(void* p);
 #endif /* merge_units */
 #define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */
 
+/* Deleting destructor for cObjectiveMan: destroys its objectives, runs the cSystem destructor, optionally frees. */
 ObjMan00227E60* cObjectiveMan_dtor(ObjMan00227E60* self, short deleteFlag)
 {
     if (self) {
@@ -2568,6 +2625,7 @@ extern char D_004DB790[];
 void cSystem_ctor(ObjMan_7ED0* o, void* type);
 void nGobjManager_GetNextId(int* out, int kind);
 int cNetObj_AddSystem(int id, int owner, ObjMan_7ED0* o);
+/* Constructs the objective manager and registers it as a net system. */
 ObjMan_7ED0* cObjectiveMan_ctor(ObjMan_7ED0* o)
 {
     int i;
@@ -2645,6 +2703,7 @@ struct Ev228 {
 
 typedef struct Obj228 { char pad[0x34]; WeakRef ref; } Obj228;
 
+/* Returns the tracked object if the weak reference is still valid, else null. */
 static inline Tracked* Get1(WeakRef* r)
 {
     unsigned char valid = 1;
@@ -2654,14 +2713,17 @@ static inline Tracked* Get1(WeakRef* r)
         valid = 0;
     return valid ? obj : 0;
 }
+/* Returns the tracked object if the weak reference is still valid, else null. */
 static inline Tracked* Get2(WeakRef* r)
 {
     Tracked* obj = r->obj;
     bool n = !obj;
     return (n || obj->serial == r->serial) ? obj : 0;
 }
+/* Returns the tracked object's serial, or -1. */
 static inline const int& IdOf(Tracked* p) { if (p) return p->serial; int m = -1; return m; }
 
+/* Clears the objective's map object, sending the change to other players unless quiet. */
 extern "C" void cObjective_ClearMapObject(Obj228* self, int quiet)
 {
     if (Get1(&self->ref)) {
@@ -2737,6 +2799,7 @@ struct Ev228_00228190 {
     char* vt; char p4[0x18]; int f1C; signed char f20; char p21[0xB]; signed char f2C; char p2D[7]; int f34; char name[0x10];
 };
 
+/* Returns the tracked object if the weak reference is still valid, else null. */
 static inline Tracked* Get(WeakRef* r)
 {
     Tracked* obj = r->obj;
@@ -2745,6 +2808,7 @@ static inline Tracked* Get(WeakRef* r)
         valid = 0;
     return valid ? obj : 0;
 }
+/* Returns the tracked object if the weak reference is still valid, else null. */
 static inline Tracked* Get2_00228190(WeakRef* r)
 {
     Tracked* obj = r->obj;
@@ -2753,6 +2817,7 @@ static inline Tracked* Get2_00228190(WeakRef* r)
 
 
 
+/* Sets the objective's map object, sending the change to other players unless quiet. */
 extern "C" void cObjective_SetMapObject(Obj228* self, Tracked* obj, char* name, int quiet)
 {
     if (Get1(&self->ref) || !obj)
@@ -2792,48 +2857,56 @@ static inline void merge_flush_func_00228190(void) {}
 
 /* merge_units: begin func_002283A0 */
 #pragma push /* merge_units */
+/* Sets the objective's plural label. */
 DEFINE_OBJECTIVE_SET_LABEL(cObjective_SetPluralLabel, 0x64, 0xF)
 #pragma pop /* merge_units */
 /* merge_units: end func_002283A0 */
 
 /* merge_units: begin func_00228490 */
 #pragma push /* merge_units */
+/* Sets the objective's single label. */
 DEFINE_OBJECTIVE_SET_LABEL(cObjective_SetSingleLabel, 0x68, 0xE)
 #pragma pop /* merge_units */
 /* merge_units: end func_00228490 */
 
 /* merge_units: begin func_00228580 */
 #pragma push /* merge_units */
+/* Sets the objective's fail label. */
 DEFINE_OBJECTIVE_SET_LABEL(cObjective_SetFailLabel, 0x80, 0xD)
 #pragma pop /* merge_units */
 /* merge_units: end func_00228580 */
 
 /* merge_units: begin func_00228670 */
 #pragma push /* merge_units */
+/* Sets the objective's complete label. */
 DEFINE_OBJECTIVE_SET_LABEL(cObjective_SetCompleteLabel, 0x78, 0xC)
 #pragma pop /* merge_units */
 /* merge_units: end func_00228670 */
 
 /* merge_units: begin func_00228760 */
 #pragma push /* merge_units */
+/* Sets the objective's add label. */
 DEFINE_OBJECTIVE_SET_LABEL(cObjective_SetAddLabel, 0x70, 0xB)
 #pragma pop /* merge_units */
 /* merge_units: end func_00228760 */
 
 /* merge_units: begin func_00228850 */
 #pragma push /* merge_units */
+/* Sets the objective's map label. */
 DEFINE_OBJECTIVE_SET_LABEL(cObjective_SetMapLabel, 0x6C, 0xA)
 #pragma pop /* merge_units */
 /* merge_units: end func_00228850 */
 
 /* merge_units: begin func_00228940 */
 #pragma push /* merge_units */
+/* Sets the objective's menu label. */
 DEFINE_OBJECTIVE_SET_LABEL(cObjective_SetMenuLabel, 0x60, 0x9)
 #pragma pop /* merge_units */
 /* merge_units: end func_00228940 */
 
 /* merge_units: begin func_00228A30 */
 #pragma push /* merge_units */
+/* Sets the objective's name label. */
 DEFINE_OBJECTIVE_SET_LABEL(cObjective_SetNameLabel, 0x4C, 0x8)
 #pragma pop /* merge_units */
 /* merge_units: end func_00228A30 */
@@ -2858,6 +2931,7 @@ extern char D_004A5D88;
 
 extern unsigned char g_ProfileLockEnabled;
 }
+/* Returns a newly allocated copy of a string. */
 extern "C" int cObjective_CopyStr(ObjLabelObjective* d0, void* arg1) {
     int temp_s0;
     int temp_s0_2;
@@ -2889,6 +2963,7 @@ extern void cObjectiveMan_Succeed(void* man, Obj00228BE0* obj, int flag);
 #endif /* merge_units */
 #define cObjectiveMan_Succeed(a0, a1, a2) (cObjectiveMan_Succeed((a0), (void *)(a1), (void *)(a2))) /* merge_units */
 
+/* Sets the objective's partial success count, succeeding it once the total is reached. */
 void cObjective_SetPartialSuccess(Obj00228BE0* self, int n)
 {
     self->count = n;
@@ -2925,6 +3000,7 @@ extern char D_004A5DE0[];
 extern char D_004A5E00[];
 }
 
+/* Counts one more completed part and shows the progress message. */
 extern "C" void cObjective_SucceedPart(Obj8C30* self)
 {
     int c, mx;
@@ -3014,6 +3090,7 @@ extern void cObjectiveMan_SetDisplayString(void* man, int id);
 #define cObjectiveMan_SetDisplayString(a0, a1) (cObjectiveMan_SetDisplayString((void *)(a0), (void *)(a1))) /* merge_units */
 
 #pragma opt_common_subs off
+/* Marks the objective failed and shows its notification. */
 void cObjective_Fail(Objective_228DC0* o) {
     o->state = 2;
     if (o->notify != 0) {
@@ -3102,6 +3179,7 @@ extern int cObjective_SetPluralLabel(void*, char*, int);
 #endif /* merge_units */
 #define cObjective_SetPluralLabel(a0, a1, a2) (cObjective_SetPluralLabel((void *)(a0), (char *)(a1), (a2))) /* merge_units */
 
+/* Message handler: applies networked objective state, map object and label changes. */
 unsigned char cObjective_HandleMessage(void* o, Ev228E10* e) {
     unsigned char r = 0;
     int* t = cMessage_Name(e);
@@ -3153,7 +3231,6 @@ static inline void merge_flush_func_00228E10(void) {}
 /* merge_units: begin func_00228FE0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * cObjective virtuals that clear/set the active byte (+0x25).
  */
 
@@ -3162,6 +3239,7 @@ void cObjective_NetDeactivate(cObjective* self) {
     self->active = 0;
 }
 
+/* Marks the objective active. */
 void cObjective_NetActivate(cObjective* self) {
     self->active = 1;
 }
@@ -3196,6 +3274,7 @@ extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((void *)(a0), (a1))) /* merge_units */
 
+/* Marks the objective active, notifying other players when hosting a network game. */
 void cObjective_Activate(ObjAct_e8* self)
 {
     self->active = 1;
@@ -3222,6 +3301,7 @@ static inline void merge_flush_func_00229000(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 
+/* Deleting destructor for cActivateMsg: runs the cMessage destructor, optionally frees. */
 extern "C" VtableObject* cActivateMsg_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
@@ -3275,7 +3355,7 @@ static inline void merge_flush_func_00229100(void) {}
 
 /* merge_units: begin func_00229180 */
 #pragma push /* merge_units */
-int cObjective_IsNetworked(void); /* gsynth: defined below */
+int cObjective_IsNetworked(void);
 #pragma cplusplus on
 extern "C" {
 #if 0 /* merge_units */
@@ -3300,8 +3380,10 @@ void operator_delete(void* p);
 #define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */
 
 }
+/* Frees a pointer if set. */
 static inline void Del_00229180(void* p, int line) { if (p) { AllocGuard g; cMemMan_Deallocate(0, p, D_004A5D88, line); } }
 struct S_00229180 { void* vt; char pad4[0x48]; void* p4C; void* p50; char pad54[4]; void* p58; char pad5c[4]; void* p60; void* p64; void* p68; void* p6C; void* p70; void* p74; void* p78; void* p7C; void* p80; void* p84; void* p88; };
+/* Deleting destructor for cObjective: frees its strings, runs the cSystem destructor, optionally frees. */
 extern "C" S_00229180* cObjective_dtor(S_00229180* self, short flag)
 {
     if (self) {
@@ -3370,6 +3452,7 @@ int cNetObj_AddSystem(int a, int b, void* c);
 #define cNetObj_AddSystem(a0, a1, a2) (cNetObj_AddSystem((a0), (a1), (ObjMan_7ED0 *)(a2))) /* merge_units */
 
 }
+/* Returns the local or host client id used for new objective ids. */
 static inline int ObjId_229900(int& tmp)
 {
     int id;
@@ -3383,6 +3466,7 @@ static inline int ObjId_229900(int& tmp)
     return id;
 }
 struct IdObj { char pad[0xC]; int id; };
+/* Returns the object's id, or -1. */
 static inline int GetId_229900(IdObj* o, int& t)
 {
     int* p;
@@ -3395,6 +3479,7 @@ static inline int GetId_229900(IdObj* o, int& t)
     return *p;
 }
 
+/* Constructs an objective and registers it as a net system. */
 extern "C" Obj_229900* cObjective_ctor(Obj_229900* self, int arg)
 {
     int id;
@@ -3458,7 +3543,6 @@ static inline void merge_flush_func_00229900(void) {}
 /* merge_units: begin func_00229AD0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Script globals selecting the objective-screen fonts.
  */
 
@@ -3476,6 +3560,7 @@ extern char D_004F7560[]; /* objectives header font id */
 extern void Objectives_SetHeaderFont(int);
 extern void Objectives_SetFont(int);
 
+/* Script command: sets the objectives header font. */
 int Script_SetObjectivesHeaderFont(ScriptArg* args) {
     Objectives_SetHeaderFont(args[0].u8);
     return 0;
@@ -3486,6 +3571,7 @@ void Objectives_SetHeaderFont(int font) {
     *(char*)D_004F7560 = font;
 }
 
+/* Script command: sets the objectives font. */
 int Script_SetObjectivesFont(ScriptArg* args) {
     Objectives_SetFont(args[0].u8);
     return 0;
@@ -3496,6 +3582,7 @@ void Objectives_SetFont(int font) {
     *(char*)D_0048AB20 = font;
 }
 
+/* Returns that objectives are networked. */
 int cObjective_IsNetworked(void) {
     return 1;
 }

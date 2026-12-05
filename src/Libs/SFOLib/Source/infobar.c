@@ -6,14 +6,9 @@
 
 /* merge_units: begin func_003F9E20 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "types.h"
 
+/* Returns the second member of the compressed pair. */
 void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_10(char* self) {
     return self + 4;
 }
@@ -25,6 +20,7 @@ static inline void merge_flush_func_003F9E20(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern void cInterfaceElement_Activate(int, int);
 
+/* Activates the info bar's interface element, if any. */
 void cInfoBar_SetVisible(int a0) {
     int a1;
     int cond;
@@ -84,6 +80,7 @@ void cTextArea_SetColor(void* t, void* c);
 void cTextArea_FadeTo(void* t, float a, float b);
 }
 
+/* Picks the highest-priority, oldest pending message and fades it in, then times out or fades out the current one. */
 extern "C" void cInfoBar_NextFrame(Ticker_9E60* self, float dt)
 {
     Item_9E60* best;
@@ -177,6 +174,7 @@ static inline void merge_flush_func_003FA190(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct H3FA1B0 { char p[0x10]; unsigned char b10; } H3FA1B0;
 typedef struct M3FA1B0 { char p[0x50C]; H3FA1B0* h; } M3FA1B0;
+/* Sets the text area's scrolling mode. */
 void cInfoBar_SetScrolling(M3FA1B0* m, int on)
 {
     if (m->h) m->h->b10 = on ? 3 : 2;
@@ -199,6 +197,7 @@ extern void cTextArea_FadeTo(void* h, float a, float b);
 #endif /* merge_units */
 #define cTextArea_FadeTo(a0, a1, a2) (cTextArea_FadeTo((a0), (a1), (a2))) /* merge_units */
 
+/* Clears all messages and resets the text area. */
 void HudTicker_Reset(M3FA1E0* m)
 {
     Sl3FA1E0* s = m->s;
@@ -225,6 +224,7 @@ static inline void merge_flush_func_003FA1E0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Sl3FA280 { char p[0x90]; unsigned char b90; unsigned char b91; char p92[0xE]; } Sl3FA280;
 typedef struct M3FA280 { Sl3FA280 s[8]; Sl3FA280* cur; char p504[8]; void* h; unsigned char b510, b511, b512; char p513[9]; float f51C; } M3FA280;
+/* Removes messages of the given type, clearing the current one at once or fading it out. */
 void cInfoBar_ClearPriorityMessages(M3FA280* m, unsigned char type, int flag)
 {
     Sl3FA280* s = m->s;
@@ -258,6 +258,7 @@ static inline void merge_flush_func_003FA280(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct L3FA380 { char p[0x90]; unsigned char lvl; } L3FA380;
 typedef struct S3FA380 { char p[0x500]; L3FA380* l; unsigned char b504; char p505[7]; void* h; unsigned char b510, b511, b512; char p513[0x9]; float f51C; } S3FA380;
+/* Sets the minimum priority, fading out the current message if it is now below it. */
 void cInfoBar_SetMinPriority(S3FA380* s, unsigned char v)
 {
     if (s->l && s->l->lvl < v) {
@@ -283,6 +284,7 @@ extern void cInfoBar_ClearPriorityMessages(C4Note3FA* n, unsigned char kind, int
 
 
 extern void Libc_Strcpy(char* d, const char* s);
+/* Optionally clears messages of the same type, then queues a new message in a free slot. */
 void cInfoBar_AddMessage(C4Note3FA* n, const char* name, float* v, unsigned char kind, int flush) {
     int i;
     if (flush) cInfoBar_ClearPriorityMessages(n, kind, 0);
@@ -366,6 +368,7 @@ extern void cTextArea_SetText(void* s, const char* p);
 
 
 
+/* Constructor for cInfoBar: sets up its text area, timings and empty message slots. */
 Obj* cInfoBar_ctor(Obj* o, Sub* s, int v)
 {
     int i;
@@ -410,8 +413,11 @@ extern char D_004BE240[];
 extern unsigned char D_0055C780[];
 extern unsigned char D_005724B0;
 }
+/* Returns whether the object's net component is ready. */
 static inline bool Ok_A5D0(O_A5D0* o) { bool r = false; C_A5D0* c = o->c58; if (c) { if (c->F54()) r = true; } return r; }
+/* Returns whether two iterators differ. */
 static inline int Ne_A5D0(It_A5D0* a, It_A5D0* b) { return (a->p == b->p) ^ 1; }
+/* For each pending player slot, asks the first ready networked object to load its data. */
 extern "C" void cNetObj_LoadNetworkData(void)
 {
     int i;
@@ -458,10 +464,13 @@ extern void std_map_int_netSystemField_end(void* out, void* map);
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node3FA780** out, void* in);
 extern void std_red_black_tree_1_increment(Node3FA780** it);
 }
+/* Returns whether two tree nodes are the same. */
 static inline int Eq3FA780(Node3FA780* a, Node3FA780* b) { return a == b; }
+/* Returns whether the node has a pending message. */
 static inline int Has3FA780(Node3FA780* n) { return n->b != 0; }
 #pragma push
 #pragma opt_propagation off
+/* Finds the first net system field with a pending delayed message, returns and clears it. */
 extern "C" bool cNetObj_GetDelayedMsgs(int* outA, unsigned char* outFlag, int* outB)
 {
     bool found = false;

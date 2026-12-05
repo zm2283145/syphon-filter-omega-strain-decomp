@@ -9,6 +9,7 @@
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
+/* Base destructor for cNetNPCMsgs. */
 DEFINE_VTABLE_BASE_DTOR(cNetNPCMsgs_dtor, D_004DE4D0, cMessage_dtor)
 static inline void merge_flush_func_002D6380(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -194,6 +195,7 @@ void* cMessage_dtor(void* msg, short flags);
 #define F_(x) (*(float*)&(x))
 #define U8_(x) (*(unsigned char*)&(x))
 #define S8_(x) (*(signed char*)&(x))
+/* Builds an actor action message carrying a handle. */
 MsgA_2D63E0::MsgA_2D63E0(const H_2D63E0& h) { MsgA_2D63E0* m = (MsgA_2D63E0*)(void*)this;
     cMessage_ctor_cMessageNameR(m, g_ActorActionMsgClass);
     m->vtbl = D_004E0840;
@@ -202,6 +204,7 @@ MsgA_2D63E0::MsgA_2D63E0(const H_2D63E0& h) { MsgA_2D63E0* m = (MsgA_2D63E0*)(vo
     m->vtbl = D_004E01A0;
     m->a2C = h.v;
 }
+/* Builds an actor action message carrying a vector. */
 MsgB_2D63E0::MsgB_2D63E0(const V4_2D63E0& v) { MsgB_2D63E0* m = (MsgB_2D63E0*)(void*)this;
     cMessage_ctor_cMessageNameR(m, g_ActorActionMsgClass);
     m->vtbl = D_004E0840;
@@ -210,6 +213,7 @@ MsgB_2D63E0::MsgB_2D63E0(const V4_2D63E0& v) { MsgB_2D63E0* m = (MsgB_2D63E0*)(v
     m->vtbl = D_004E0140; m->v = v;
 
 }
+/* Builds an actor action message with the default value. */
 MsgC_2D63E0::MsgC_2D63E0() { MsgC_2D63E0* m = (MsgC_2D63E0*)(void*)this;
     cMessage_ctor_cMessageNameR(m, g_ActorActionMsgClass);
     m->vtbl = D_004E0840;
@@ -221,11 +225,15 @@ MsgC_2D63E0::MsgC_2D63E0() { MsgC_2D63E0* m = (MsgC_2D63E0*)(void*)this;
 
 
 
+/* Queues a handle actor action message to the object. */
 static inline void SendA_2D63E0(Obj_2D63E0* o, const H_2D63E0& h) { MsgA_2D63E0 m(h); QueueMessage_cMessageR_cSystemP_int(&m, o, 0); }
+/* Queues a vector actor action message to the object. */
 static inline void SendB_2D63E0(Obj_2D63E0* o, const V4_2D63E0& v) { MsgB_2D63E0 m(v); QueueMessage_cMessageR_cSystemP_int(&m, o, 0); }
+/* Queues a default actor action message to the object. */
 static inline void SendC_2D63E0(Obj_2D63E0* o) { MsgC_2D63E0 m; QueueMessage_cMessageR_cSystemP_int(&m, o, 0); }
 #pragma push
 #pragma opt_lifetimes off
+/* Runs a networked NPC command on the object's active NPC, dispatching on cmd. */
 extern "C" void cNetNPCMsgs_DoNPCMethod(Obj_2D63E0* obj, int cmd, int a, int b, int c)
 {
     if (obj && obj->f58) {
@@ -489,6 +497,7 @@ struct Pk2D7190; /* merge_units */
 int cNetNPCMsgs_NetNPCMsgsCallback(int a0, int a1, int a2, struct Pk2D7190* arg); /* merge_units */
 #define cNetNPCMsgs_NetNPCMsgsCallback(a0, a1, a2, a3) ((void)cNetNPCMsgs_NetNPCMsgsCallback((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
 
+/* Registers the cNetNPCMsgs net message fields. */
 unsigned char cNetNPCMsgs_InitNet(void)
 {
     F6ObjNet s;
@@ -514,6 +523,7 @@ static inline void merge_flush_func_002D7020(void) {} /* merge_units */
 
 #define PACK_BODY(e, b) MP_S(b, 8) = MP_S(e, 0x2C); MP_I(b, 0xC) = MP_I(e, 0x30); MP_I(b, 0x10) = MP_I(e, 0x34); MP_I(b, 0x14) = MP_I(e, 0x38);
 
+/* Serializes a cNetNPCMsgs message into the network buffer. */
 DEFINE_MESSAGE_PACK(cNetNPCMsgs_Pack, 0x18, D_0051F0A0, PACK_BODY)
 static inline void merge_flush_func_002D7100(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -548,6 +558,7 @@ extern void* cMessage_dtor(void*, short);
 }
 #pragma push
 #pragma opt_propagation off
+/* Network receive handler: runs the NPC command on the target net object. */
 extern "C" int cNetNPCMsgs_NetNPCMsgsCallback(int a0, int a1, int a2, Pk2D7190* arg) {
     NetRecvGuard g;
     if (D_005721D0 && g_GameState != 0x14) {
@@ -641,11 +652,13 @@ extern char D_004DFD80[];
 extern char D_004DE4F0[];
 void* cMemMan_Allocate(int, int, char*, int);
 }
+/* Allocates memory with the allocation guard held. */
 static inline void* AllocL_G5(int size, char* file, int line)
 {
     AllocGuard g;
     return cMemMan_Allocate(0, size, file, line);
 }
+/* Clones a cNetObjectiveMsg message. */
 extern "C" ObjEvG5* cNetObjectiveMsg_Clone(ObjEvG5* self)
 {
     ObjEvG5* p = (ObjEvG5*)AllocL_G5(0x48, "NetObjectiveMsg.hh", 0x28);

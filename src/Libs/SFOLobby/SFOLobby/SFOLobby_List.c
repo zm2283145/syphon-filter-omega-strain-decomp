@@ -7,16 +7,17 @@
 /* merge_units: begin func_0044F160 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Address lies between SFOLobby_Games.cc and SFOLobby_Lobby.cc; LobbyRecord1C accessors.
  */
 
 #include "loose05_types.h"
 
+/* Sets the list's refreshing flag. */
 void SFOLobbyList_SetBusy(LobbyRecord1C* self, char value) {
     self->refreshing = value;
 }
 
+/* Returns the list's refreshing flag. */
 unsigned char SFOLobbyList_IsBusy(LobbyRecord1C* self) {
     return self->refreshing;
 }
@@ -40,12 +41,14 @@ typedef struct Arr {
     unsigned char unique;
 } Arr;
 void SFOLobbyList_Append(Arr *a, int elem);
+/* Returns a pointer to element i, or null if out of range. */
 static inline int Arr_At(Arr *a, int i) {
     int d = a->data;
     if (d == 0) return 0;
     if (i < 0 || i >= a->count) return 0;
     return d + i * a->size;
 }
+/* Appends every element of src to dst. */
 void SFOLobbyList_CopyListFrom(Arr *dst, Arr *src) {
     int i;
     if (dst == 0 || src == 0) return;
@@ -65,7 +68,6 @@ static inline void merge_flush_func_0044F180(void) {} /* merge_units */
 /* merge_units: begin func_0044F280 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Not inside a known source-file range: after SFOLobby_Games.cc (ends 0x0044E960),
  * before SFOLobby_Lobby.cc (starts 0x0044FA70).
  */
@@ -81,6 +83,7 @@ static inline void merge_flush_func_0044F280(void) {} /* merge_units */
 /* merge_units: begin func_0044F290 */
 #pragma push /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+/* Returns a pointer to element i, or null if out of range. */
 int SFOLobbyList_GetSlot(int arg0, int arg1) {
     int temp_v1;
 
@@ -102,12 +105,14 @@ static inline void merge_flush_func_0044F290(void) {} /* merge_units */
 int memcpy(int, int, int);
 int Libc_Memcmp(int, int, int);
 
+/* Returns a pointer to element i, or null if out of range. */
 static inline int Arr_At_0044F2E0(Arr *a, int i) {
     if (a->data == 0) return 0;
     if (i < 0 || i >= a->count) return 0;
     return a->data + i * a->size;
 }
 
+/* Copies an element into slot i, marking the list dirty if it changed. */
 static inline void Arr_Set(Arr *a, int i, int elem) {
     int p;
     if (elem != 0) {
@@ -121,6 +126,7 @@ static inline void Arr_Set(Arr *a, int i, int elem) {
     }
 }
 
+/* Deletes element idx, shifting the later elements down. */
 void SFOLobbyList_DeleteSlot(Arr *a, int idx) {
     int i;
     if (Arr_At_0044F2E0(a, idx) != 0) {
@@ -146,12 +152,14 @@ void SFOLobbyList_DeleteSlot(void *, int);
 
 extern int D_00585E58;
 
+/* Returns a pointer to element i, or null if out of range. */
 static inline int Arr_At_0044F470(Arr *a, int i) {
     if (a->data == 0) return 0;
     if (i < 0 || i >= a->count) return 0;
     return a->data + i * a->size;
 }
 
+/* Copies an element into slot i, marking the list dirty if it changed. */
 static inline void Arr_Set_0044F470(Arr *a, int i, int elem) {
     int p;
     if (elem != 0) {
@@ -165,6 +173,7 @@ static inline void Arr_Set_0044F470(Arr *a, int i, int elem) {
     }
 }
 
+/* Appends an element, skipping duplicates in unique lists and growing (or dropping the oldest) when full. */
 void SFOLobbyList_Append(Arr *a, int elem) {
     int i;
     int newcap;
@@ -211,6 +220,7 @@ void SFOLobbyList_CompactList(); /* merge_units */
                                   
 
 #pragma opt_common_subs off
+/* Empties the list and compacts its storage. */
 void SFOLobbyList_ClearAndCompactList(int arg0) {
     int temp_v1;
 
@@ -236,6 +246,7 @@ static inline void merge_flush_func_0044F6B0(void) {} /* merge_units */
 
 
 typedef struct PS0_0044F700 { int f0; int f4; int f8; char pC[4]; int f10; int f14; } PS0_0044F700;
+/* Shrinks the list's storage to fit its contents. */
 void SFOLobbyList_CompactList(PS0_0044F700 *arg0) {
     int temp_v0;
     int var_s1;
@@ -268,6 +279,7 @@ static inline void merge_flush_func_0044F700(void) {} /* merge_units */
 /* merge_units: begin func_0044F7E0 */
 #pragma push /* merge_units */
 #pragma opt_common_subs off
+/* Empties the list. */
 void SFOLobbyList_ClearList(int arg0) {
     if (F_(arg0, 0x14, int) != 0) {
         if (F_(arg0, 0x4, int) != 0) {
@@ -283,6 +295,7 @@ static inline void merge_flush_func_0044F7E0(void) {} /* merge_units */
 /* merge_units: begin func_0044F810 */
 #pragma push /* merge_units */
 #pragma opt_common_subs off
+/* Frees the list's storage and resets it. */
 void SFOLobbyList_FreeList(int arg0) {
     int temp_a0;
 
@@ -303,6 +316,7 @@ static inline void merge_flush_func_0044F810(void) {} /* merge_units */
 /* merge_units: begin func_0044F880 */
 #pragma push /* merge_units */
 #pragma opt_common_subs off
+/* Frees any old storage and allocates a list with the given capacity, growth step and element size. */
 void SFOLobbyList_AllocList(int arg0, int arg1, int arg2, int arg3) {
     int temp_a0;
 
@@ -338,6 +352,7 @@ static inline void merge_flush_func_0044F880(void) {} /* merge_units */
 int operator_delete(char * );
 
 typedef struct PS0_0044F970 { int f0; int f4; char p8[8]; int f10; int f14; signed char f18; } PS0_0044F970;
+/* Deleting destructor for the list: frees its storage, optionally frees itself. */
 char * SFOLobbyList_dtor(PS0_0044F970 *arg0, long long arg1) {
     int temp_a0;
 
@@ -364,7 +379,6 @@ static inline void merge_flush_func_0044F970(void) {} /* merge_units */
 /* merge_units: begin func_0044FA00 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Address lies between SFOLobby_Games.cc and SFOLobby_Lobby.cc (starts 0x0044FA70).
  */
 

@@ -28,7 +28,9 @@ typedef struct E5EA0 { char data[0x4CE40]; } E5EA0;
 typedef struct T5EA0 { int m0; E5EA0* base; int head; int count; int size; } T5EA0;
 #pragma bool off
 #pragma opt_propagation off
+/* Returns whether the tag queue is empty. */
 static inline int empty5EA0(T5EA0* q) { return q->count == 0; }
+/* Returns the oldest queued tag, or null if the queue is empty. */
 E5EA0* voBufGetTag(T5EA0* q)
 {
     int e = empty5EA0(q);
@@ -48,7 +50,9 @@ typedef struct E5F20 { char data[0x195000]; } E5F20;
 typedef struct T5F20 { E5F20* base; int m4; int head; int count; int size; } T5F20;
 #pragma bool off
 #pragma opt_propagation off
+/* Returns whether the data queue is full. */
 static inline int full5F20(T5F20* q) { return q->count == q->size; }
+/* Returns the next free data slot, or null if the queue is full. */
 E5F20* voBufGetData(T5F20* q)
 {
     int f = full5F20(q);
@@ -95,23 +99,20 @@ static inline void merge_flush_func_003F5F70(void) {} /* merge_units */
 
 /* merge_units: begin func_003F6000 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose04_types.h"
 
+/* Returns whether the buffer is full. */
 int voBufIsFull(Unk3F6000* self) {
     return self->unk0C == self->unk10;
 }
 
+/* Resets the buffer's read and write counters. */
 void voBufReset(Unk3F6000* self) {
     self->unk0C = 0;
     self->unk08 = 0;
 }
 
+/* Releases the buffer; nothing to do. */
 void voBufDelete(void) {
 }
 static inline void merge_flush_func_003F6000(void) {} /* merge_units */
@@ -122,6 +123,7 @@ static inline void merge_flush_func_003F6000(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct E6040 { int first; char data[0x4CE3C]; } E6040;
 typedef struct T6040 { int m0; E6040* base; int head; int count; int size; } T6040;
+/* Initializes a queue over the caller-supplied entry array. */
 void voBufCreate(T6040* q, int m0, E6040* base, int size)
 {
     int i;

@@ -18,6 +18,7 @@ extern int SFOLobby_FindAndJoinChannel(L442*, char*);
 extern int SFOLobby_JoinMissionChannel(L442*, char*);
 extern void SFOLobby_FilterGameListByMyMission(L442*, int);
 extern void SFOLobby_SetError(L442*, int, char*, int);
+/* Joins the mission lobby channel for list slot idx and filters the game list by the current mission. */
 int SFOLobby_CheckMissionLobby(L442* l, int idx) {
     char buf[0x100];
     if (idx < 0 || !(idx < l->n58)) return 0;
@@ -65,6 +66,7 @@ static inline void merge_flush_func_00442670(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct S4426B0 { char p[0x255C]; int state; } S4426B0;
 extern void SFOLobby_SetCallback(S4426B0* s, int f);
+/* Leaves the mission screen: moves to state 9 and clears the callback when idle or in state 4. */
 void SFOLobby_MissionScreenExit(S4426B0* s)
 {
     int st = s->state;
@@ -80,7 +82,6 @@ static inline void merge_flush_func_004426B0(void) {} /* merge_units */
 /* merge_units: begin func_00442700 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Address lies between SFOLobby_Mission.cc and SFOLobby_Servers.cc.
  */
 

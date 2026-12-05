@@ -45,11 +45,13 @@ void Tree_End(Iter* out, Tree* t); /* merge_units */
 void std_red_black_tree_1_increment(WIt* it);
 void World_ClearPending(void* tree);
 }
+/* Returns the handle's object if it is still alive (serial matches), else null. */
 static inline WObj* WHandle_Get(WHandle* h)
 {
     bool isnull = !(bool)h->obj;
     return (isnull || h->obj->serial == h->serial) ? h->obj : 0;
 }
+/* Advances the motion behind a weak handle by dt. */
 static inline void WStep(WHandle* h, float dt)
 {
     WObj* o = WHandle_Get(h);
@@ -60,6 +62,7 @@ static inline void WStep(WHandle* h, float dt)
             o->v50(dt);
     }
 }
+/* Advances every registered motion by dt, then clears the pending list. */
 extern "C" void cMotionManager_NextFrame(float dt)
 {
     WIt it;
@@ -86,12 +89,6 @@ static inline void merge_flush_func_0040F3E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0040F520 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose04_types.h"
 
 #if 0 /* merge_units */
@@ -107,10 +104,12 @@ extern void World_ClearPending(Tree*);
 
 
 
+/* Returns the tree's end iterator. */
 void Tree_End(Iter* out, Tree* t) {
     out->p = &t->header;
 }
 
+/* Returns the tree's begin iterator. */
 void Tree_Begin(Iter* out, Tree* t) {
     out->p = t->leftmost;
 }
@@ -269,6 +268,7 @@ static inline void merge_flush_func_0040F650(void) {} /* merge_units */
 #include "tree_erase3.h"
 
 extern "C" { char D_004BEDE8[] = "allocator.hh"; }
+/* Erases a subtree of the pending-world tree, freeing its nodes. */
 DEFINE_TREE_ERASE3(World_FreePendingTree, 0xC, std_tree_pair_int_value_compare_cAllocator_pair_alloc_void_2, std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_2, cAllocator_pair_int_destroy_pairP_2, cAllocator_node_deallocate_nodeP_uint_12, opDelete_nodeP_int_bool_charP_etc_11, D_004BEDE8, 0x64)
 static inline void merge_flush_motionManager_40F710(void) {} /* merge_units */
 #pragma pop /* merge_units */

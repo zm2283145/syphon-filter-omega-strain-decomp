@@ -67,6 +67,7 @@ static inline void merge_flush_func_00407EC0(void) {} /* merge_units */
 #include "msg_clone.h"
 extern "C" char D_004DFD80[];
 extern "C" char D_004E08A0[];
+/* Clones a damage message. */
 MSG_CLONE_BEGIN(cDamageMsg_Clone, 0x30, "DamageMsg.hh", 0x20)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -91,7 +92,6 @@ static inline void merge_flush_func_00407F40(void) {} /* merge_units */
 /* merge_units: begin func_00408060 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * cDamageMsg script accessor natives, script type registration and the
  * type-descriptor virtual slots.
  */
@@ -104,14 +104,17 @@ extern int cGOBJ_SOBJ_toInt(int who);
 extern int* cMessage_SOBJ_getClassId(void);
 extern void cScriptBase_declareParent(int type, int baseType);
 
+/* Script accessor: returns the damage type. */
 int Script_cDamageMsg_Type(cDamageMsg** msg) {
     return (*msg)->type;
 }
 
+/* Script accessor: returns where the damage hit. */
 int Script_cDamageMsg_Where(cDamageMsg** msg) {
     return (*msg)->where;
 }
 
+/* Script accessor: returns the attacker object as a script value. */
 int Script_cDamageMsg_Attacker(cDamageMsg** msg) {
     return cGOBJ_SOBJ_toInt((*msg)->attacker);
 }
@@ -124,15 +127,18 @@ int Script_cDamageMsg_Damage(cDamageMsg** msg) {
     return *(int*)loc;
 }
 
+/* Script class init: declares cMessage as the parent class. */
 void cDamageMsg_SOBJ_init(void) {
     int* base = cMessage_SOBJ_getClassId();
     cScriptBase_declareParent(D_00571708, *base);
 }
 
+/* Returns the address of the cDamageMsg script class id. */
 int cDamageMsg_SOBJ_getClassId(void) {
     return (int)&D_00571700;
 }
 
+/* Returns the cDamageMsg script class id. */
 int cDamageMsg_getSOBJClassId(void) {
     return D_00571700;
 }
@@ -149,6 +155,7 @@ extern int NetMessageField(void* desc, void* field, int size, int count);
 extern int NetRegisterMessage(void* t, int id, void* fn);
 extern int D_005716F8;
 extern int cDamageMsg_DamageCallback(int, int, int, void*);
+/* Registers the damage net message fields and its receive callback. */
 unsigned char cDamageMsg_InitNet(void* reg)
 {
     struct { long long file; char f8; char padC[3]; int fC; short f10; short f12; short f14; } L;
@@ -188,6 +195,7 @@ void* cMessage_dtor(void*, short);
 }
 #pragma push
 #pragma opt_propagation off
+/* Network receive handler: rebuilds a damage message and queues it to the target object's system. */
 extern "C" int cDamageMsg_DamageCallback(int a0, int a1, int a2, void* packet) {
     Pk4081E0* arg = (Pk4081E0*)packet;
     NetRecvGuard g;
@@ -235,6 +243,7 @@ static inline void merge_flush_func_004081E0(void) {} /* merge_units */
 
 #define PACK_BODY(e, b) MP_U(b, 8) = MP_U(e, 0x2E); MP_I(b, 0xC) = MP_I(MP_P(e, 0x28), 0xC); MP_H(b, 0x10) = MP_U(e, 0x2D); MP_H(b, 0x14) = MP_I(e, 0x24); MP_H(b, 0x12) = MP_U(e, 0x2C);
 
+/* Serializes a damage message into the network buffer. */
 DEFINE_MESSAGE_PACK(cDamageMsg_Pack, 0x18, D_005716F8, PACK_BODY)
 static inline void merge_flush_func_004083D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -244,6 +253,7 @@ static inline void merge_flush_func_004083D0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct O470 { int a; int b; unsigned char ready; } O470;
 extern int cMaterialPropertiesTable_Lookup_charP_ucharR(O470* o, const char* name, unsigned char* out);
+/* Looks up a material property by name; returns 0 when the table is not ready or the name is empty. */
 unsigned char cMaterialPropertiesTable_Lookup_charP(O470* o, const char* name) {
     unsigned char r = 0;
     if (!o->ready || !name || !*name)

@@ -55,11 +55,13 @@ int cFileIO_Read_charP_int_int(FileHalFile* f, void* buf, int size, int off); /*
 #define cFileIO_Read_charP_int_int(a0, a1, a2, a3) (cFileIO_Read_charP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
 }
+/* Returns the size of entry i. */
 static inline int Hog_EntrySize(Hog* s, int i)
 {
     if (!s->mode) return 0;
     return s->offsets[i + 1] - s->offsets[i];
 }
+/* Allocates memory for the hog file. */
 static inline void* Hog_Alloc(int pool, int size)
 {
     AllocGuard g;
@@ -108,6 +110,7 @@ static inline void merge_flush_func_0036CB90(void) {} /* merge_units */
 extern "C" {
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 }
+/* Frees hog file memory. */
 static inline void Hog_Free(void* p, int pool, int line)
 {
     AllocGuard g;
@@ -160,6 +163,7 @@ int cFileIO_Read_charP_int_int(FileHalFile* f, void* buf, int size, int pos); /*
 
 
 }
+/* Allocates memory for the hog file. */
 static inline void* Hog_Alloc_0036CEF0(int pool, unsigned int n, int line) { AllocGuard g; return cMemMan_Allocate(pool, n, D_004BBF88, line); }
 
 /*
@@ -214,6 +218,7 @@ static inline void merge_flush_func_0036CEF0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct SL36D2 { char pad[0x14C]; unsigned char on; char p1[3]; unsigned int idx; char* cur; char p2[4]; char* base; } SL36D2;
 #pragma opt_rotateloops off
+/* Returns the name of block n, walking the packed name table from a cached position. */
 char* cHogFile_GetBlockName(SL36D2* p, int n) {
     int i;
     char* s;
@@ -239,6 +244,7 @@ static inline void merge_flush_func_0036D200(void) {} /* merge_units */
 typedef struct H36D2A0 { int pad0; int count; } H36D2A0;
 typedef struct S36D2A0 { char pad[0x148]; H36D2A0* hdr; unsigned char loaded; char pad14D[0xF]; char* names; } S36D2A0;
 extern int String_CompareNoCase(const char* a, const char* b);
+/* Returns the index of the block with the given name. */
 int cHogFile_GetBlockIndex(S36D2A0* o, char* name)
 {
     int i;
@@ -260,6 +266,7 @@ static inline void merge_flush_func_0036D2A0(void) {} /* merge_units */
 /* merge_units: begin func_0036D380 */
 #pragma push /* merge_units */
 typedef struct S36D380 { char pad[0x14C]; unsigned char a14C; char pad2[0x13]; int* a160; } S36D380;
+/* Returns the size of block k. */
 int cHogFile_GetBlockSize(S36D380* o, int k)
 {
     if (!o->a14C) return 0;
@@ -276,6 +283,7 @@ typedef struct S36D3C0 {
     char pad[0x148]; H36D3C0* hdr; unsigned char loaded; char pad14D[0xB];
     char* base; char* names; int* offsets;
 } S36D3C0;
+/* Returns a pointer to the block with the given name. */
 char* cHogFile_GetBlock_charP_bool(S36D3C0* o, char* name)
 {
     int i;
@@ -310,14 +318,9 @@ static inline void merge_flush_func_0036D4E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0036D520 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose03_types.h"
 
+/* Returns the offset of block index. */
 int cHogFile_GetBlockOffset(Obj36D630* self, int index) {
     return self->unk160[index];
 }
@@ -377,6 +380,7 @@ static inline void merge_flush_func_0036D540(void) {} /* merge_units */
 typedef struct O36D5D0 { char pad[0x80]; char m80[4]; } O36D5D0;
 extern void cFileIO_dtor(void* p, int f);
 extern void operator_delete(void* p);
+/* Deleting destructor for cHogFile: destroys its file, optionally frees. */
 O36D5D0* cHogFile_dtor(O36D5D0* self, short del)
 {
     if (self) {

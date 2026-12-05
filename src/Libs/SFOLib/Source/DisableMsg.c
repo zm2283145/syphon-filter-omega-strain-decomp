@@ -11,6 +11,7 @@
 
 #define PACK_BODY(e, b) MP_U(b, 8) = MP_I(e, 0x24); MP_U(b, 9) = MP_U(e, 0x28);
 
+/* Serializes a character action message into the network buffer. */
 DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_Pack, 12, D_0055D490, PACK_BODY)
 static inline void merge_flush_func_003FF330(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -26,6 +27,7 @@ extern char D_004DFD80[];
 extern char D_004E0860[];
 }
 struct M1EEDC0 { void* vtable; int w4, w8, wC, w10, w14, w18, w1C; char b20; int w24; };
+/* Clones a disable message. */
 extern "C" M1EEDC0* cDisableMsg_Clone(M1EEDC0* self)
 {
     M1EEDC0* p;
@@ -55,7 +57,6 @@ static inline void merge_flush_func_003FF3B0(void) {} /* merge_units */
 /* merge_units: begin func_003FF4B0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * cDisableMsg script type registration and type-id slot.
  */
 
@@ -65,11 +66,13 @@ extern int D_0055D4B0;
 extern int* cMessage_SOBJ_getClassId(void);
 extern void cScriptBase_declareParent(int type, int baseType);
 
+/* Script class init: declares cMessage as the parent class. */
 void cDisableMsg_SOBJ_init(void) {
     int* base = cMessage_SOBJ_getClassId();
     cScriptBase_declareParent(D_0055D4B0, *base);
 }
 
+/* Returns the cDisableMsg script class id. */
 int cDisableMsg_getSOBJClassId(void) {
     return D_0055D4A8;
 }
@@ -94,6 +97,7 @@ struct Pk003FF5D0; /* merge_units */
 int cDisableMsg_DisableCallback(int a0, int a1, int a2, struct Pk003FF5D0* arg); /* merge_units */
 #define cDisableMsg_DisableCallback(a0, a1, a2, a3) (cDisableMsg_DisableCallback((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
 
+/* Registers the disable net message fields and its receive callback. */
 unsigned char cDisableMsg_InitNet(void) {
     int ok[2];
     int buf[2];
@@ -111,12 +115,6 @@ static inline void merge_flush_func_003FF4F0(void) {} /* merge_units */
 
 /* merge_units: begin func_003FF570 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
 #include "loose04_types.h"
 
 #if 0 /* merge_units */
@@ -150,6 +148,7 @@ Obj003FF5D0** cNetObj_GetNetSystem(int);
 }
 #pragma push
 #pragma opt_propagation off
+/* Network receive handler: applies the disabled value to the target object's system. */
 extern "C" int cDisableMsg_DisableCallback(int a0, int a1, int a2, Pk003FF5D0* arg) {
     NetRecvGuard g;
     if (D_005721D0) {
@@ -168,6 +167,7 @@ static inline void merge_flush_func_003FF5D0(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern unsigned char g_IsMultiplayer;
 extern void cNetObj_SendMessage_int_cMessageR_int_int(void* a, void* b, int c, void* d);
+/* Sends a disable message to the target in multiplayer games. */
 void cDisableMsg_SendDisabled(void* a0, void* a1, void* a2)
 {
     if (g_IsMultiplayer)
@@ -183,6 +183,7 @@ static inline void merge_flush_func_003FF650(void) {} /* merge_units */
 extern "C" {
 extern char D_004E0880[];
 }
+/* Clones an enable message. */
 extern "C" M1EEDC0* cEnableMsg_Clone(M1EEDC0* self)
 {
     M1EEDC0* p;
@@ -212,7 +213,6 @@ static inline void merge_flush_func_003FF690(void) {} /* merge_units */
 /* merge_units: begin func_003FF790 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * cEnableMsg script type registration and type-id slot.
  */
 
@@ -220,11 +220,13 @@ static inline void merge_flush_func_003FF690(void) {} /* merge_units */
 extern int D_0055D4C8;
 extern int D_0055D4D0;
 
+/* Script class init: declares cMessage as the parent class. */
 void cEnableMsg_SOBJ_init(void) {
     int* base = cMessage_SOBJ_getClassId();
     cScriptBase_declareParent(D_0055D4D0, *base);
 }
 
+/* Returns the cEnableMsg script class id. */
 int cEnableMsg_getSOBJClassId(void) {
     return D_0055D4C8;
 }
@@ -236,6 +238,7 @@ static inline void merge_flush_func_003FF790(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern int D_0055D4C0;
 extern int cEnableMsg_EnableCallback();
+/* Registers the enable net message fields and its receive callback. */
 unsigned char cEnableMsg_InitNet(void) {
     int ok[2];
     int buf[2];

@@ -13,6 +13,7 @@
 #include "object_list_erase_range.h"
 extern "C" { char D_004A6688[] = "allocator.hh"; }
 
+/* Erases a range from the object list. */
 DEFINE_OBJECT_LIST_ERASE_RANGE(std_list_deleter_LosReqElem_erase)
 static inline void merge_flush_func_0022D890(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -121,17 +122,12 @@ static inline void merge_flush_func_0022D9D0(void) {} /* merge_units */
 
 /* merge_units: begin func_0022DBB0 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
+/* Returns the second member of the compressed pair. */
 void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_5(char* self) {
     return self + 4;
 }
 
+/* Constructs an empty list. */
 List* std_list_deleter_LosReqElem_ctor(List* l) {
     l->count = 0;
     l->first = l->last = &l->first;
@@ -152,6 +148,7 @@ struct Msg_0022DBE0 : ClonedMessageBase {
     int a24;
 };
 
+/* Clones a cRespawnMsg message. */
 extern "C" Msg_0022DBE0* cRespawnMsg_Clone(Msg_0022DBE0* self)
 {
     Msg_0022DBE0* p;
@@ -182,7 +179,6 @@ static inline void merge_flush_func_0022DBE0(void) {} /* merge_units */
 /* merge_units: begin func_0022DCF0 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * Script type registration for cCheckpoint and the checkpoint messages,
  * plus the SetPlayersCheckpoint script native.
  */
@@ -214,14 +210,17 @@ void cCheckpoint_SOBJ_init(void) {
     cScriptBase_declareParent(D_004F79D8, *parent);
 }
 
+/* Returns a pointer to the cCheckpoint script class id. */
 int* cCheckpoint_SOBJ_getClassId(void) {
     return &D_004F79D0;
 }
 
+/* Returns the cCheckpoint script class id. */
 int cCheckpoint_getSOBJClassId(void) {
     return *cCheckpoint_SOBJ_getClassId();
 }
 
+/* Forwards a script message to the script interpreter as an event. */
 int cCheckpoint_ScriptHandleMessage(int a0, int a1) {
     return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
 }
@@ -232,36 +231,44 @@ void cRespawnMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004F79C8, *parent);
 }
 
+/* Returns a pointer to the cRespawnMsg script class id. */
 int* cRespawnMsg_SOBJ_getClassId(void) {
     return &D_004F79C0;
 }
 
+/* Returns the cRespawnMsg script class id. */
 int cRespawnMsg_getSOBJClassId(void) {
     return *cRespawnMsg_SOBJ_getClassId();
 }
 
+/* Declares cNotifyCheckpointMsg's script parent class. */
 void cNotifyCheckpointMsg_SOBJ_init(void) {
     int* parent = cMessage_SOBJ_getClassId();
     cScriptBase_declareParent(D_004F79B8, *parent);
 }
 
+/* Returns a pointer to the cNotifyCheckpointMsg script class id. */
 int* cNotifyCheckpointMsg_SOBJ_getClassId(void) {
     return &D_004F79B0;
 }
 
+/* Returns the cNotifyCheckpointMsg script class id. */
 int cNotifyCheckpointMsg_getSOBJClassId(void) {
     return *cNotifyCheckpointMsg_SOBJ_getClassId();
 }
 
+/* Declares cAddCheckpointMsg's script parent class. */
 void cAddCheckpointMsg_SOBJ_init(void) {
     int* parent = cMessage_SOBJ_getClassId();
     cScriptBase_declareParent(D_004F79A8, *parent);
 }
 
+/* Returns a pointer to the cAddCheckpointMsg script class id. */
 int* cAddCheckpointMsg_SOBJ_getClassId(void) {
     return &D_004F79A0;
 }
 
+/* Returns the cAddCheckpointMsg script class id. */
 int cAddCheckpointMsg_getSOBJClassId(void) {
     return *cAddCheckpointMsg_SOBJ_getClassId();
 }
@@ -307,6 +314,7 @@ extern char D_004F7930;
 extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 
+/* Script command: sends an add checkpoint message with a copy of the name to every player. */
 void Global_SetPlayersCheckpoint(int arg1, int arg2) {
     struct { char * f50[9]; int f74; int f78[2]; } sl;
     int i;
@@ -347,7 +355,6 @@ static inline void merge_flush_func_0022DED0(void) {} /* merge_units */
 /* merge_units: begin func_0022E030 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * SetCheckpoint script native.
  */
 
@@ -378,6 +385,7 @@ static inline void merge_flush_func_0022E030(void) {} /* merge_units */
 #pragma mpwc_relax on
 
 
+/* Script command: sends an add checkpoint message with a copy of the name to the object. */
 void Global_SetCheckpoint(char * arg0, int arg1, int arg2) {
     struct { char * f50[9]; int f74; int f78[2]; } sl;
     int temp_s0;
@@ -416,7 +424,6 @@ void Global_ReSpawn(); /* merge_units */
 
 
 /*
- * Matched functions (byte-identical with the retail executable).
  * ReSpawn script native.
  */
 
@@ -506,6 +513,7 @@ extern "C" int cRespawnMsg_RespawnMsgCallback(int a0, int a1, int a2, Arg22E320*
 
 #pragma pop
 
+/* Registers the cRespawnMsg net message fields and its receive callback. */
 NETREG_BEGIN(cRespawnMsg_InitNet, Proto_0022E240)
 NETREG_FIELD(a, 4, 1)
 NETREG_END(&D_004F7958, cRespawnMsg_RespawnMsgCallback)
@@ -524,6 +532,7 @@ static inline void merge_flush_func_0022E240(void) {} /* merge_units */
 
 #define PACK_BODY(e, b) 
 
+/* Serializes a cRespawnMsg message into the network buffer. */
 DEFINE_MESSAGE_PACK(cRespawnMsg_Pack, 12, D_004F7958, PACK_BODY)
 static inline void merge_flush_func_0022E2C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -573,10 +582,12 @@ extern char D_004DB890[];
 
 extern unsigned char D_005721D0;
 }
+/* Returns whether two tree nodes are the same. */
 static inline int Eq22E320(Node22E320* a, Node22E320* b) { return a == b; }
 #pragma push
 #pragma bool off
 #pragma opt_propagation off
+/* Network receive handler: rebuilds the respawn message and queues it to the target net object. */
 extern "C" int cRespawnMsg_RespawnMsgCallback(int a0, int a1, int a2, Arg22E320* arg) {
     NetRecvGuard g;
     if (D_005721D0) {
@@ -630,6 +641,7 @@ extern "C" int cNotifyCheckpointMsg_NotifyCheckpointMsgCallback(int a0, int a1, 
 #define cNotifyCheckpointMsg_NotifyCheckpointMsgCallback(a0, a1, a2, a3) (cNotifyCheckpointMsg_NotifyCheckpointMsgCallback((a0), (a1), (a2), (Arg0022E4F0 *)(a3))) /* merge_units */
 
 #pragma pop
+/* Registers the cNotifyCheckpointMsg net message and its receive callback. */
 unsigned char cNotifyCheckpointMsg_InitNet(void* reg)
 {
     long long file;
@@ -651,6 +663,7 @@ static inline void merge_flush_func_0022E420(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma pop
 
+/* Serializes a cNotifyCheckpointMsg message into the network buffer. */
 DEFINE_MESSAGE_PACK(cNotifyCheckpointMsg_Pack, 8, D_004F7950, PACK_BODY)
 static inline void merge_flush_func_0022E490(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -691,10 +704,12 @@ extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0022E4F0** out, voi
 extern char D_004DB8B0[];
 extern char g_NotifyCheckpointMsgClass[];
 }
+/* Returns whether two tree nodes are the same. */
 static inline int Eq0022E4F0(Node0022E4F0* a, Node0022E4F0* b) { return a == b; }
 #pragma push
 #pragma bool off
 #pragma opt_propagation off
+/* Network receive handler: rebuilds the notify checkpoint message and queues it to the target net object. */
 extern "C" int cNotifyCheckpointMsg_NotifyCheckpointMsgCallback(int a0, int a1, int a2, Arg0022E4F0* arg) {
     Arg0022E4F0* a = arg;
     NetRecvGuard g;
@@ -754,6 +769,7 @@ extern "C" int cAddCheckpointMsg_AddCheckpointCallback(int a0, int a1, int a2, A
 #define cAddCheckpointMsg_AddCheckpointCallback(a0, a1, a2, a3) (cAddCheckpointMsg_AddCheckpointCallback((a0), (a1), (a2), (Arg0022E710 *)(a3))) /* merge_units */
 
 #pragma pop
+/* Registers the cAddCheckpointMsg net message fields and its receive callback. */
 unsigned char cAddCheckpointMsg_InitNet(void* reg)
 {
     struct { long long file; Proto0022E5E0 p; } L;
@@ -786,6 +802,7 @@ char *strncpy(void *, const void *, int);
 #undef PACK_BODY /* merge_units */
 #define PACK_BODY(e, b) MP_I(b, 8) = MP_I(MP_P(e, 0x24), 0xC); strncpy(b + 0xC, MP_P(e, 0x28), 0x40);
 
+/* Serializes a cAddCheckpointMsg message into the network buffer. */
 DEFINE_MESSAGE_PACK(cAddCheckpointMsg_Pack, 76, D_004F7948, PACK_BODY)
 static inline void merge_flush_func_0022E680(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -795,7 +812,7 @@ static inline void merge_flush_func_0022E680(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct CkSrc_f4 { char pad[8]; int id; char name[1]; } CkSrc_f4;
 typedef struct CkMsg_f4 { void* vt; char pad4[0x20]; void* node; char* label; } CkMsg_f4;
-CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src); /* gsynth: defined below */
+CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src);
 #pragma cplusplus on
 typedef struct Node0022E710 { char pad[0x10]; void* val; } Node0022E710;
 typedef struct Evt0022E710 { void* vt; char p4[0x28]; } Evt0022E710;
@@ -833,10 +850,12 @@ CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src); /* merge_units 
 #define cAddCheckpointMsg_ctor(a0, a1) ((void)cAddCheckpointMsg_ctor((CkMsg_f4 *)(a0), (CkSrc_f4 *)(a1))) /* merge_units */
 
 }
+/* Returns whether two tree nodes are the same. */
 static inline int Eq0022E710(Node0022E710* a, Node0022E710* b) { return a == b; }
 #pragma push
 #pragma bool off
 #pragma opt_propagation off
+/* Network receive handler: rebuilds the add checkpoint message and queues it to the target net object. */
 extern "C" int cAddCheckpointMsg_AddCheckpointCallback(int a0, int a1, int a2, Arg0022E710* arg) {
     NetRecvGuard g;
     Arg0022E710* a; a = arg;
@@ -895,6 +914,7 @@ extern void Alloc_Lock(int);
 extern void EnableIntc(int);
 #endif /* merge_units */
 #define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+/* Allocates memory with the profile lock held. */
 static inline void* AllocL_f4(int size, char* file, int line)
 {
     void* p;
@@ -905,6 +925,7 @@ static inline void* AllocL_f4(int size, char* file, int line)
     g_ProfileLockDepth--;
     return p;
 }
+/* Builds an add checkpoint message from received data, copying its name. */
 CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src)
 {
     int id[1];
@@ -936,6 +957,7 @@ extern B8_Res* GetMachine(void);
 extern int cFont_GetStringWidth(int font, int text, int flags);
 extern int GetTextSystem(void);
 extern void cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(int ctx, int text, int font, float* col, int x, int y);
+/* Draws the checkpoint text centred on screen, fading it out as its timer runs down. */
 void cCheckpoint_NextFrame(B8_Ckpt* p, float dt) {
     float col[4];
     int w;
@@ -971,6 +993,7 @@ int nGlobalization_GetString_charP(...);
 int Libc_Strcpy(...);
 }
 #pragma opt_common_subs off
+/* Sets the checkpoint text (or the localized default "Checkpoint") and restarts its display timer. */
 extern "C" void cCheckpoint_SetString(char * arg0, int arg1) {
     int temp_s2;
     int temp_s2_2;
@@ -1090,6 +1113,7 @@ extern "C" void cGOBJ_Render();
 extern "C" void cGOBJ_ProcessMessage();
 extern void * const D_004DB8F0[];
 }
+/* Deleting destructor for cCheckpoint: frees its text, runs the cGOBJ destructor, optionally frees. */
 extern "C" char * cCheckpoint_dtor(char * arg0, long long arg1) {
     int temp_s2;
 
@@ -1155,7 +1179,6 @@ static inline void merge_flush_func_0022ECA0(void) {} /* merge_units */
 /* merge_units: begin func_0022ED00 */
 #pragma push /* merge_units */
 /*
- * Matched functions (byte-identical with the retail executable).
  * SetCheckpointFont script native and its setter.
  */
 
@@ -1173,6 +1196,7 @@ int Script_SetCheckpointFont(CheckpointScriptArg* args) {
     return 0;
 }
 
+/* Sets the checkpoint font. */
 void Checkpoint_SetFont(int font) {
     D_004F7960 = font;
 }
@@ -1204,6 +1228,7 @@ struct Msg_0022ED30 : ClonedMessageBase {
 extern "C" {
 char D_004A67D8[] = "Checkpoint.hh";
 }
+/* Clones a cNotifyCheckpointMsg message. */
 DEFINE_MESSAGE_CLONE(cNotifyCheckpointMsg_Clone, Msg_0022ED30, 36, D_004A67D8, 73, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004DB8B0 /* merge_units */
@@ -1232,6 +1257,7 @@ struct Msg_0022EE30 : ClonedMessageBase {
 extern "C" {
 char D_004A67E8[] = "Checkpoint.hh";
 }
+/* Clones a cAddCheckpointMsg message. */
 DEFINE_MESSAGE_CLONE(cAddCheckpointMsg_Clone, Msg_0022EE30, 44, D_004A67E8, 35, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004DB8D0 /* merge_units */

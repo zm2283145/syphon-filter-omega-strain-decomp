@@ -508,7 +508,7 @@ static inline void merge_flush_func_00426DA0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Derived destructor: member, then base, optionally delete. */
-DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiArrayWidget_dtor_426E90, D_004E0D20, 0x60, func_0013A040, GuiWidget_dtor)
+DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiArrayWidget_dtor_426E90, D_004E0D20, 0x60, std_vector_imp_dtor_13A040, GuiWidget_dtor)
 static inline void merge_flush_func_00426E90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00426E90 */

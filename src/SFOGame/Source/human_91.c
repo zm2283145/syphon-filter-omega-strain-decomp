@@ -356,7 +356,7 @@ void cString16N_3_ctor_void(void* p);
 void cArray_cTimedEvent_ctor_void(void* p);
 void cArray_FixedSize_cSkaAnimEvent_7_ctor_void(void* p);
 void nSka_GetPlaybackGroupId(void* y, int m);
-void* func_0018C6A0(void* s);
+void* cSkaSystem_GetRequestStream(void* s);
 void* cSkaAnimCheckpoints_ScheduleEvent(void* x, void* r, int a, char* b);
 void* cSkaTimeSpan_Normalized_ctor_float_float_bool(void* r, float a, float b, int k);
 char* cSkaSystem_GetAnchor(char* r, char* n);
@@ -387,7 +387,7 @@ void* cSkaSystem_RequestTransition_EndOfTransitionCallback(void* p);
 void cSkaSystem_RequestTransition_GetPlaybackGroupId(void* d, void* s);
 void* cSkaSystem_RequestTransition_CrossFadeInDuration(void* p);
 int cPointer_cSkaNode_opMul(int v);
-int func_001ADD60(void* p);
+int cSkaSystem_RequestTransition_GetAnimationPointer(void* p);
 void* func_001ADD70(void* p);
 int cSkaSystem_RequestTransition_HasAnim(void* p);
 void cPointer_cSkaNode_ctor_cSkaNodeP(void* p, int v);
@@ -475,7 +475,7 @@ static inline void PlaySlotI(char* a, XS* xp, V4* rp, int mode)
     a = a + 0x2EC0;
     cSkaAnimEndedMessage_ctor_void(&e1);
     cSkaAnimEndedMessage_ctor_void(&e2);
-    c = (char*)func_0018C6A0(a);
+    c = (char*)cSkaSystem_GetRequestStream(a);
     id = func_001AE270(s);
     cSkaRequestStream_AddRequest(c, id, mode, rp, func_001AE260(s), &e1, &e2, xp, -1.0f, 0.0f);
     cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -492,7 +492,7 @@ static inline void PlayNamed(char* a, void* x, void* name, V4* r, int mode)
         Y2 y;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        c = (char*)func_0018C6A0(c);
+        c = (char*)cSkaSystem_GetRequestStream(c);
         nSka_GetPlaybackGroupId(&y, id);
         cSkaRequestStream_AddRequest(c, id, mode, r, &y, &e1, &e2, x, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -509,7 +509,7 @@ static inline void PlayNamedL(char* a, void* x, void* name, V4* r, int mode)
         Y2 y;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        a = (char*)func_0018C6A0(c);
+        a = (char*)cSkaSystem_GetRequestStream(c);
         nSka_GetPlaybackGroupId(&y, id);
         cSkaRequestStream_AddRequest(a, id, mode, r, &y, &e1, &e2, x, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -573,7 +573,7 @@ static inline void PlaySlotBI(char* a, XS* xp, V4* rp, int mode)
     a = a + 0x2EC0;
     cSkaAnimEndedMessage_ctor_void(&e1);
     cSkaAnimEndedMessage_ctor_void(&e2);
-    c = (char*)func_0018C6A0(a);
+    c = (char*)cSkaSystem_GetRequestStream(a);
     id = func_001AE270(s);
     cSkaRequestStream_AddRequest(c, id, mode, rp, func_001AE260(s), &e1, &e2, xp, -1.0f, 0.0f);
     cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -743,7 +743,7 @@ static inline void PlayMR(char* a, const MRT& mr)
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimCheckpoints_ctor_void(&e2);
         c = func_001ADD70(s5 + 0x10);
-        id = cPointer_cSkaNode_opMul(func_001ADD60(&mc));
+        id = cPointer_cSkaNode_opMul(cSkaSystem_RequestTransition_GetAnimationPointer(&mc));
         rg = cSkaSystem_RequestTransition_CrossFadeInDuration(&mc);
         cSkaSystem_RequestTransition_GetPlaybackGroupId(&y, &mc);
         cSkaRequestStream_AddRequest(c, id, 1, rg, &y, cSkaSystem_RequestTransition_EndOfTransitionCallback(&mc), &e1, &e2, -1.0f, 0.0f);
@@ -823,7 +823,7 @@ static inline void PNT(char* a, const KT& name, const RT& r, void* x, int mode)
         Y2 y;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        c = (char*)func_0018C6A0(c);
+        c = (char*)cSkaSystem_GetRequestStream(c);
         nSka_GetPlaybackGroupId(&y, id);
         cSkaRequestStream_AddRequest(c, id, mode, (V4*)&r, &y, &e1, &e2, x, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -840,7 +840,7 @@ static inline void PNLT(char* a, const KT& name, const RT& r, void* x, int mode)
         Y2 y;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        a = (char*)func_0018C6A0(c);
+        a = (char*)cSkaSystem_GetRequestStream(c);
         nSka_GetPlaybackGroupId(&y, id);
         cSkaRequestStream_AddRequest(a, id, mode, (V4*)&r, &y, &e1, &e2, x, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -857,7 +857,7 @@ static inline void PNLTr(char* a, char*& c, const KT& name, const RT& r, void* x
         Y2 y;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        a = (char*)func_0018C6A0(c);
+        a = (char*)cSkaSystem_GetRequestStream(c);
         nSka_GetPlaybackGroupId(&y, id);
         cSkaRequestStream_AddRequest(a, id, mode, (V4*)&r, &y, &e1, &e2, x, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -874,7 +874,7 @@ static inline void PNLT2(char* a, const KT& name, const RT2& r, void* x, int mod
         Y2 y;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        a = (char*)func_0018C6A0(c);
+        a = (char*)cSkaSystem_GetRequestStream(c);
         nSka_GetPlaybackGroupId(&y, id);
         cSkaRequestStream_AddRequest(a, id, mode, (V4*)&r, &y, &e1, &e2, x, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -891,7 +891,7 @@ static inline void PNLT3(char* a, const KT& name, const RT& r, const XT& x, int 
         Y2 y;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        a = (char*)func_0018C6A0(c);
+        a = (char*)cSkaSystem_GetRequestStream(c);
         nSka_GetPlaybackGroupId(&y, id);
         cSkaRequestStream_AddRequest(a, id, mode, (V4*)&r, &y, &e1, &e2, (void*)&x, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -908,7 +908,7 @@ static inline void PNLT4(char* a, const KT& name, const RT2& r, const XT& x, int
         Y2 y;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        a = (char*)func_0018C6A0(c);
+        a = (char*)cSkaSystem_GetRequestStream(c);
         nSka_GetPlaybackGroupId(&y, id);
         cSkaRequestStream_AddRequest(a, id, mode, (V4*)&r, &y, &e1, &e2, (void*)&x, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -925,7 +925,7 @@ static inline void PST(char* a, const RT& r, const XT& x, int mode)
     a = a + 0x2EC0;
     cSkaAnimEndedMessage_ctor_void(&e1);
     cSkaAnimEndedMessage_ctor_void(&e2);
-    c = (char*)func_0018C6A0(a);
+    c = (char*)cSkaSystem_GetRequestStream(a);
     id = func_001AE270(s);
     cSkaRequestStream_AddRequest(c, id, mode, (V4*)&r, func_001AE260(s), &e1, &e2, (void*)&x, -1.0f, 0.0f);
     cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -941,7 +941,7 @@ static inline void PSBT(char* a, const RT2& r, const XT& x, int mode)
     a = a + 0x2EC0;
     cSkaAnimEndedMessage_ctor_void(&e1);
     cSkaAnimEndedMessage_ctor_void(&e2);
-    c = (char*)func_0018C6A0(a);
+    c = (char*)cSkaSystem_GetRequestStream(a);
     id = func_001AE270(s);
     cSkaRequestStream_AddRequest(c, id, mode, (V4*)&r, func_001AE260(s), &e1, &e2, (void*)&x, -1.0f, 0.0f);
     cSkaAnimEndedMessage_dtor(&e2, -1);

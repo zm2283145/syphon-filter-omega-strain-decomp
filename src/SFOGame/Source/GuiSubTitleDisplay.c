@@ -381,9 +381,9 @@ int cMemMan_Deallocate(...);
 int std_vector_float_dtor(...);                         
 void* GuiWidget_dtor(void* self, short deleteFlag);                         
 #if 0 /* merge_units */
-int func_004583B0(...);
+int std_vector_imp_dtor_4583B0(...);
 #endif /* merge_units */
-void* func_004583B0(void* self, short deleteFlag); /* merge_units */
+void* std_vector_imp_dtor_4583B0(void* self, short deleteFlag); /* merge_units */
                          
 int GuiSubTitleDisplay_DestroyTextLines(...);                            
 #if 0 /* merge_units */
@@ -471,7 +471,7 @@ extern "C" char * GuiSubTitleDisplay_dtor(char * arg0, long long arg1) {
         }
         temp_a0_2 = arg0 + 0x58;
         if (temp_a0_2 != NULL) {
-            func_004583B0(temp_a0_2, -1);
+            std_vector_imp_dtor_4583B0(temp_a0_2, -1);
         }
         GuiWidget_dtor(arg0, 0);
         if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
@@ -493,7 +493,7 @@ static inline void merge_flush_func_00458280(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00458280 */
 
-/* merge_units: begin func_004583B0 */
+/* merge_units: begin std_vector_imp_dtor_4583B0 */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -503,10 +503,10 @@ static inline void merge_flush_func_00458280(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_004583B0)
+DEFINE_BUF_HOLDER_DTOR(std_vector_imp_dtor_4583B0)
 static inline void merge_flush_func_004583B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_004583B0 */
+/* merge_units: end std_vector_imp_dtor_4583B0 */
 
 /* merge_units: begin func_004584A0 */
 #pragma push /* merge_units */

@@ -291,7 +291,7 @@ extern void GuiWidget_onActivate();
 extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
 extern void * const D_004DE790[];
-extern void* func_0013A040(void* p, short f);
+extern void* std_vector_imp_dtor_13A040(void* p, short f);
 extern void std_vector_GuiWidgetPtr_dtor(void* p, int f);
 extern void* GuiWidget_dtor(void* p, short f);
 extern void operator_delete(void* p);
@@ -300,17 +300,17 @@ O32ACD0* GuiKeyboard_dtor_2(O32ACD0* self, short del)
     if (self) {
         self->vt = ((char*)D_004DE790);
         if (self->mD0)
-            func_0013A040(self->mD0, -1);
+            std_vector_imp_dtor_13A040(self->mD0, -1);
         if (self->mC0)
-            func_0013A040(self->mC0, -1);
+            std_vector_imp_dtor_13A040(self->mC0, -1);
         if (self->mB0)
-            func_0013A040(self->mB0, -1);
+            std_vector_imp_dtor_13A040(self->mB0, -1);
         if (self->mA0)
-            func_0013A040(self->mA0, -1);
+            std_vector_imp_dtor_13A040(self->mA0, -1);
         if (self->m80)
-            func_0013A040(self->m80, -1);
+            std_vector_imp_dtor_13A040(self->m80, -1);
         if (self->m70)
-            func_0013A040(self->m70, -1);
+            std_vector_imp_dtor_13A040(self->m70, -1);
         if (self->m60)
             std_vector_GuiWidgetPtr_dtor(self->m60, -1);
         GuiWidget_dtor(self, 0);

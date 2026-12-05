@@ -65,7 +65,7 @@ extern void cVUM_GOBJ_NextFrame();
 extern void cVUM_GOBJ_Render();
 extern void cVUM_GOBJ_ScriptHandleMessage();
 extern void cVUM_GOBJ_getSOBJClassId();
-extern void func_00140E90();
+extern void cGOBJ_GetMovementState_140E90();
 
 void *D_004D9BE0[68] = {
     0, 0, &cTerrain_dtor, &cGOBJ_HandleMessage,
@@ -80,7 +80,7 @@ void *D_004D9BE0[68] = {
     &cVUM_GOBJ_CreateXform, &cGOBJ_SetTransform, &cGOBJ_SetRotation, &cGOBJ_SetTranslation,
     &cGOBJ_ApplyTransform, &cGOBJ_ApplyLocalRotation, &cGOBJ_ApplyTranslation, &cGOBJ_SetTransform_ResetPhysics,
     &cGOBJ_SetRotation_ResetPhysics, &cGOBJ_SetTranslation_ResetPhysics, &cVUM_GOBJ_GetCollisionModel, &cGOBJ_GetLosPosition,
-    &cGOBJ_GetTargetPosition, &cGOBJ_GetMovementState, &func_00140E90, &cGOBJ_GetSubTargetAimAdjust,
+    &cGOBJ_GetTargetPosition, &cGOBJ_GetMovementState, &cGOBJ_GetMovementState_140E90, &cGOBJ_GetSubTargetAimAdjust,
     &cGOBJ_GetNumSubTargets, &cGOBJ_IsAimed, &cGOBJ_GetMatrix, &cGOBJ_v35,
     &cGOBJ_GetActivationPoint, &cGOBJ_GetCenterOfMass, &cGOBJ_GetTransform_ForTeleporting, &cGOBJ_GetTransform_ForCameraTracking,
     &cGOBJ_GetCameraCollisionReferencePoint, &cGOBJ_GetTransform_ForFloorTravel, &cGOBJ_GetFloorPlane, &cGOBJ_InitNetwork,

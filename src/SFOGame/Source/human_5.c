@@ -641,7 +641,7 @@ void cQuatVec_GetUnit(void*); /* merge_units */
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(Root_L* r);
 Q_L* cQuatVec_Rotation(void* p);
 void* cMatrix_GetXAxis(Mtx_L* m);
-void* func_0019D190(Mtx_L* m);
+void* cMatrix_GetYAxis_19D190(Mtx_L* m);
 void cVector_ctor_cVectorR(Q_L* d, void* s);
 float cVector_Z_void(Q_L* v);
 float nSFOMath_GetZRotationFromXAxis(Q_L* v);
@@ -901,7 +901,7 @@ static inline float Yaw_L(const Q_L* rp)
         Q_L va;
         Q_L vb;
         cVector_ctor_cVectorR(&va, cMatrix_GetXAxis(mp));
-        cVector_ctor_cVectorR(&vb, func_0019D190(mp));
+        cVector_ctor_cVectorR(&vb, cMatrix_GetYAxis_19D190(mp));
         if (cVector_Z_void(&va) < cVector_Z_void(&vb)) return nSFOMath_GetZRotationFromXAxis(&va);
         return nSFOMath_GetZRotationFromYAxis(&vb);
     }
@@ -964,7 +964,7 @@ struct MtxQ_L {
         Q_L va;
         Q_L vb;
         cVector_ctor_cVectorR(&va, cMatrix_GetXAxis((Mtx_L*)this));
-        cVector_ctor_cVectorR(&vb, func_0019D190((Mtx_L*)this));
+        cVector_ctor_cVectorR(&vb, cMatrix_GetYAxis_19D190((Mtx_L*)this));
         if (cVector_Z_void(&va) < cVector_Z_void(&vb)) return nSFOMath_GetZRotationFromXAxis(&va);
         return nSFOMath_GetZRotationFromYAxis(&vb);
     }

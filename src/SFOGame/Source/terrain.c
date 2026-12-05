@@ -105,7 +105,7 @@ void std_vector_pod_int_reserve(void*, int);
 #endif /* merge_units */
 #define std_vector_pod_int_reserve(a0, a1) ((void)std_vector_pod_int_reserve((int)(a0), (a1))) /* merge_units */
 
-void* func_0013A040(void*, short);
+void* std_vector_imp_dtor_13A040(void*, short);
 int** std_vector_pod_int_data(void*);
 void std_vector_cGOBJPtr_push_back(void*, int*);
 }
@@ -115,7 +115,7 @@ extern int D_004EE780;
 struct IntArr {
     int pad; int size; int* data; unsigned char canExpand;
     IntArr(int n, int v) { IntArr* p = this; std_vector_int_ctor_int_int(p, n, v); p->canExpand = 1; }
-    __declspec(weak) __declspec(DROPDTOR) ~IntArr() { func_0013A040(this, -1); }
+    __declspec(weak) __declspec(DROPDTOR) ~IntArr() { std_vector_imp_dtor_13A040(this, -1); }
     int& operator[](int i) { return data[i]; }
 };
 struct PtrArr { int pad; int size; void** data; unsigned char canExpand; };

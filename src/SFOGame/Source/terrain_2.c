@@ -355,7 +355,7 @@ extern int* std_vector_int_opIndex_uint_2(Vec_74310* v, int i);
 int * std_vector_int_opIndex_uint_2(); /* merge_units */
 
 
-extern void* func_0013A040(void* v, short flag);
+extern void* std_vector_imp_dtor_13A040(void* v, short flag);
 #if 0 /* merge_units */
 extern void std_vector_imp_cObjectId_reserve(Vec_74310* v, int n);
 #endif /* merge_units */
@@ -394,7 +394,7 @@ void cTerrain_InitializeActivation_cPopulationR(Ter_74310* self, Strm_74310* s)
             k = lo | (*std_vector_int_opIndex_uint_2(&t.v, i) << 16);
             std_vector_imp_cObjectId_insert(&self->keys, self->keys.data + self->keys.size, 1, &k);
         }
-        func_0013A040(&t, -1);
+        std_vector_imp_dtor_13A040(&t, -1);
     }
 }
 #undef std_vector_int_ctor_int_int /* merge_units */

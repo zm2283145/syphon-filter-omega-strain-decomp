@@ -238,16 +238,16 @@ static inline void merge_flush_func_0020FAA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0020FAA0 */
 
-/* merge_units: begin func_0020FCA0 */
+/* merge_units: begin cPlaySoundMsg_Clone */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "payload_message_clone.h"
 
 extern "C" { char D_004A4100[] = "gameSound_msg.hh"; }
-DEFINE_PAYLOAD_MESSAGE_CLONE(func_0020FCA0, 0x1C0, D_004A4100, 0x57, D_004DAE10, cSndFx_ctor_cSndFxR)
+DEFINE_PAYLOAD_MESSAGE_CLONE(cPlaySoundMsg_Clone, 0x1C0, D_004A4100, 0x57, D_004DAE10, cSndFx_ctor_cSndFxR)
 static inline void merge_flush_func_0020FCA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0020FCA0 */
+/* merge_units: end cPlaySoundMsg_Clone */
 
 /* merge_units: begin GameGOBJ_20FD70 */
 #pragma push /* merge_units */

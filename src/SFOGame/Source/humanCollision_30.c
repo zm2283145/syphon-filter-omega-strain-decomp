@@ -90,9 +90,9 @@ static inline void merge_flush_func_001EC2A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001EC2A0 */
 
-/* merge_units: begin func_001EC310 */
+/* merge_units: begin cBitArray_ctor_bool_1EC310 */
 #pragma push /* merge_units */
-int func_001EC310(int a0, int a1) {
+int cBitArray_ctor_bool_1EC310(int a0, int a1) {
     int v0, v1;
     int cond;
 
@@ -113,7 +113,7 @@ ret:
 }
 static inline void merge_flush_func_001EC310(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001EC310 */
+/* merge_units: end cBitArray_ctor_bool_1EC310 */
 
 /* merge_units: begin func_001EC340 */
 #pragma push /* merge_units */

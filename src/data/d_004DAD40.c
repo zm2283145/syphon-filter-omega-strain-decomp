@@ -23,10 +23,10 @@ extern void cStartLevelMsg_dtor();
 extern void cStartLevelMsg_getSOBJClassId();
 extern void cStopSoundMsg_Pack();
 extern void cStopSoundMsg_dtor();
-extern void func_0018C940();
+extern void cPlaySoundMsg_dtor_18C940();
 extern void cStopSoundMsg_Clone();
-extern void func_0020EF50();
-extern void func_0020FCA0();
+extern void cPlaySoundMsg_Pack();
+extern void cPlaySoundMsg_Clone();
 
 void *D_004DAD40[6] = {
     0, 0, &cFoundLedgeMsg_dtor, &cFoundLedgeMsg_Clone,
@@ -64,8 +64,8 @@ void *D_004DADF0[8] = {
 };
 
 void *D_004DAE10[8] = {
-    0, 0, &func_0018C940, &func_0020FCA0,
-    &func_0020EF50, &cMessage_getSOBJClassId, 0, 0,
+    0, 0, &cPlaySoundMsg_dtor_18C940, &cPlaySoundMsg_Clone,
+    &cPlaySoundMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
 void *D_004DAE30[8] = {

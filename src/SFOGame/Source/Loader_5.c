@@ -374,7 +374,7 @@ extern void std_vector_int_ctor_void(Inner_1C0EE0* t);
 Rel * std_vector_int_ctor_void(); /* merge_units */
 
 extern void std_vector_imp_cArray_int_resize(VV_1C0EE0* v, int n, Inner_1C0EE0* fill);
-extern void* func_0013A040(void* t, short flags);
+extern void* std_vector_imp_dtor_13A040(void* t, short flags);
 extern void std_vector_pod_int_reserve(void* v, int n);
 #if 0 /* merge_units */
 extern void std_vector_int_push_back(void* v, int* x);
@@ -405,7 +405,7 @@ void cLoader_LoadNodeGroups(void* a0, PopReader_1C0EE0* r)
                 std_vector_int_ctor_void(&tmp);
                 tmp.f = 1;
                 std_vector_imp_cArray_int_resize(vv, n, &tmp);
-                func_0013A040(&tmp, -1);
+                std_vector_imp_dtor_13A040(&tmp, -1);
                 for (i = 0; i < n; i++) {
                     int j;
                     int off = i * 16;

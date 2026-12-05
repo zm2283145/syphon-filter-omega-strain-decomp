@@ -429,7 +429,7 @@ int cPointer_cSkaNode_opMul(char* self) {
     return *(int*)(self + 0);
 }
 
-void* func_001ADD60(char* self) {
+void* cSkaSystem_RequestTransition_GetAnimationPointer(char* self) {
     return self + 48;
 }
 

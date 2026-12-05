@@ -100,7 +100,7 @@ int COS(float f12) {
     return Libc_Cosf(f12);
 }
 
-int func_00140E90(void) {
+int cGOBJ_GetMovementState_140E90(void) {
     return 0;
 }
 static inline void merge_flush_func_00140E10(void) {} /* merge_units */

@@ -180,10 +180,10 @@ char* cArray_FixedSize_cQuatVec_3_opIndex(char* base, int i); /* merge_units */
 #define cArray_FixedSize_cQuatVec_3_opIndex(a0, a1) ((void *)cArray_FixedSize_cQuatVec_3_opIndex((char *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-unsigned char* func_00195DB0(void* p, int i);
+unsigned char* cArray_FixedSize_bool_3_opIndex(void* p, int i);
 #endif /* merge_units */
-char* func_00195DB0(char* base, int i); /* merge_units */
-#define func_00195DB0(a0, a1) ((unsigned char *)func_00195DB0((char *)(a0), (a1))) /* merge_units */
+char* cArray_FixedSize_bool_3_opIndex(char* base, int i); /* merge_units */
+#define cArray_FixedSize_bool_3_opIndex(a0, a1) ((unsigned char *)cArray_FixedSize_bool_3_opIndex((char *)(a0), (a1))) /* merge_units */
 
 void cQuatVec_opAssign(void* t, Plc_L* p);
 void cArray_FixedSize_cSkaAnimEvent_7_ctor_void(void* p);
@@ -213,7 +213,7 @@ void cSkaAnimCheckpoints_cTimedEvent_ctor(Rec_L* d, Range_L* r, P2_L* p);
 void cArray_cTimedEvent_PushBackActual(void* v, Rec_L* r);
 void cSkaAnimCheckpoints_cTimedEvent_dtor(Rec_L* r, int f);
 int cSkaAnimationSet_GetNode_cString16NR(void* lib, Name_L* n);
-void* func_0018C6A0(Sys_L* s);
+void* cSkaSystem_GetRequestStream(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, int m);
 unsigned char AnimPriority_Helper3(void* bits, int index);
 void AnimPriority_Helper2(void* p, int index, int v);
@@ -405,7 +405,7 @@ static inline void Play_L(Sys_L* sys, int m, int mode, Rate_L* r, X_L* px)
         void* ctl;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        ctl = func_0018C6A0(sys);
+        ctl = cSkaSystem_GetRequestStream(sys);
         nSka_GetPlaybackGroupId(&y, m);
         cSkaRequestStream_AddRequest(ctl, m, mode, r, &y, &e1, &e2, px, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -464,7 +464,7 @@ static inline void Bind_L(Act_L* a, void* o, Msg_L* msg, int idx)
         p = o ? cGOBJ_GetXform_void(o) : 0;
         if (p) m = cXform_GetMatrix(p); else m = cMatrix_GetUnit();
         cQuatVec_opAssign(cArray_FixedSize_cQuatVec_3_opIndex(s + 0x260, idx), cQuatVec_ctor_cMatrixR(&t, m));
-        *func_00195DB0(s + 0x2C0, idx) = 1;
+        *cArray_FixedSize_bool_3_opIndex(s + 0x2C0, idx) = 1;
     }
 }
 static inline void AddI_L(X_L* x, Range_L* r, int k, void* a)
@@ -741,7 +741,7 @@ extern "C" void Actor_HandleLedgeAction(Act_L* actor, Msg_L* msg)
 #undef cQuatVec_ctor_cQuatVecR /* merge_units */
 #undef cArray_FixedSize_cGOBJPtr_3_opIndex /* merge_units */
 #undef cArray_FixedSize_cQuatVec_3_opIndex /* merge_units */
-#undef func_00195DB0 /* merge_units */
+#undef cArray_FixedSize_bool_3_opIndex /* merge_units */
 #undef cModeSwitch_WithHistory_12_ActivateMode_uint_2 /* merge_units */
 #undef cCharActionMsg_ctor_int_eParamType /* merge_units */
 #undef cInteractParams_ctor_int_cQuatVecR_cGOBJP /* merge_units */
@@ -1020,9 +1020,9 @@ static inline void merge_flush_func_00195CE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00195CE0 */
 
-/* merge_units: begin func_00195DB0 */
+/* merge_units: begin cArray_FixedSize_bool_3_opIndex */
 #pragma push /* merge_units */
-char* func_00195DB0(char* base, int i) {
+char* cArray_FixedSize_bool_3_opIndex(char* base, int i) {
     return base + i;
 }
 
@@ -1035,7 +1035,7 @@ int* cArray_FixedSize_cGOBJPtr_3_opIndex(int* base, int i) {
 }
 static inline void merge_flush_func_00195DB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00195DB0 */
+/* merge_units: end cArray_FixedSize_bool_3_opIndex */
 
 /* merge_units: begin func_00195DE0 */
 #pragma push /* merge_units */

@@ -176,7 +176,7 @@ extern void std_vector_int_push_back(IntVec_463390* v, int* value);
 extern int cArray_int_Size(IntVec_463390* v);
 extern int* cArray_int_opIndex(IntVec_463390* v, int i);
 extern void cQuipList_QueueUp(void* vec, char* name, float seconds);
-extern void* func_0013A040(void* v, short flags);
+extern void* std_vector_imp_dtor_13A040(void* v, short flags);
 
 static inline int Pct_463390(Agent_463390* ag, int total, int part)
 {
@@ -262,7 +262,7 @@ void GuiEndGameStatistics_PlayQuips(Self_463390* self)
             cQuipList_QueueUp(self->lines, name, 1.0f);
         }
     }
-    func_0013A040(&list, -1);
+    std_vector_imp_dtor_13A040(&list, -1);
 }
 static inline void merge_flush_func_00463390(void) {} /* merge_units */
 #pragma pop /* merge_units */

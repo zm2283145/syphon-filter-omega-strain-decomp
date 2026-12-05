@@ -71,7 +71,7 @@ void GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);
 void GuiLobbyScreen_PushLobbyScreen(O_33DA00* o, int v);
 void GuiMLTextWidget_ScrollUp(void* p, int v);
 void GuiMLTextWidget_ScrollDown(void* p, int v);
-void func_002AEC60(void* p);
+void GuiChatWindow_UpdateScrollRange(void* p);
 int GuiMissionLobbyScreen_ButtonAction(O_33DA00* o, void* w, int v);
 int GuiLobbyScreen_onInput(O_33DA00* o, Ev_33DA00* ev);
 static inline unsigned char Down_33DA00(Ev_33DA00* e) { unsigned char r = 0; if (e->type == 1 && e->b2 == 0) r = 1; return r; }
@@ -111,7 +111,7 @@ int GuiMissionLobbyScreen_onInput(O_33DA00* o, Ev_33DA00* ev)
         return 1;
     }
     if (Plain2_33DA00(ev, 0x100)) {
-        func_002AEC60(o->f8C);
+        GuiChatWindow_UpdateScrollRange(o->f8C);
         return 1;
     }
     if (Plain2_33DA00(ev, 0x2000) && GuiMissionLobbyScreen_ButtonAction(o, Gui_Canvas()->f20, 0)) {

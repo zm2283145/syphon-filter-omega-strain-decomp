@@ -185,7 +185,7 @@ extern char D_004BD4C0[];
 #define D_004BD4C0 ((char*)&D_004BD4C0) /* merge_units */
 
 
-void* func_0013A040(void* p, short f);
+void* std_vector_imp_dtor_13A040(void* p, short f);
 void std_vector_charPtr_dtor_void(void* p, int f);
 void** std_vector_charPtr_opIndex_uint(void* v, int i);
 void* std_vector_intPtr_dtor(void* p, short f);
@@ -246,8 +246,8 @@ extern "C" Self_3DC8A0* cScriptInterpreter_SymbolTable_dtor(Self_3DC8A0* self, s
         if (&self->v70) std_vector_charPtr_dtor_void(&self->v70, -1);
         if (&self->v60) std_vector_charPtr_dtor_void(&self->v60, -1);
         if (&self->v50) std_vector_SubScriptPtr_dtor(&self->v50, -1);
-        if (&self->v40) func_0013A040(&self->v40, -1);
-        if (&self->v30) func_0013A040(&self->v30, -1);
+        if (&self->v40) std_vector_imp_dtor_13A040(&self->v40, -1);
+        if (&self->v30) std_vector_imp_dtor_13A040(&self->v30, -1);
         if (&self->v20) std_vector_intPtr_dtor(&self->v20, -1);
         if (&self->v10) std_vector_FuncDefPtr_dtor(&self->v10, -1);
         if (self) std_vector_VarDefPtr_dtor(self, -1);

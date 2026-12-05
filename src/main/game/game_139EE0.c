@@ -23,6 +23,6 @@ DEFINE_VECTOR_RELEASE_DTOR(std_vector_deleter_cArray_int_dtor_5, std_vector_dele
 #include "guarded_destroy_release.h"
 
 /* Destroy and free an allocation under the allocator guard. */
-DEFINE_GUARDED_DESTROY_RELEASE(opDelete_cArrayP_int_bool_charP_etc, func_0013A040)
+DEFINE_GUARDED_DESTROY_RELEASE(opDelete_cArrayP_int_bool_charP_etc, std_vector_imp_dtor_13A040)
 #pragma pop /* merge_units */
 /* merge_units: end func_00139F60 */

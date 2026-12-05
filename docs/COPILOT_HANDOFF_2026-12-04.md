@@ -1,5 +1,21 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## 23 more function names (nm8)
+
+Naming round 8 renames **23 `func_XXXXXXXX` functions** (6 high and 17
+medium confidence, each backed by callers, vtable slots or debug strings),
+for example `func_0020FCA0` -> `cPlaySoundMsg_Clone`, `func_001D3A90` ->
+`cMatrix_GetAxes`, `func_001EEBB0` -> `__arraydtor_cCollisionProbe_Ray` and
+`func_0018C6A0` -> `cSkaSystem_GetRequestStream`. Definitions, callers,
+headers and `config/symbol_addrs.txt` are updated together (101 files). No
+units move: still **4,187 units, 92 complete modules**.
+
+Verification: clean build. The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/nm8/`.
+
 ## Loose-prototype and object-macro carry merges (va1)
 
 A full rescan (lookahead 3) with two merger fixes retains **24 more

@@ -195,7 +195,7 @@ extern char g_Game[];
 extern unsigned char g_IsMultiplayer;
 Agent0450 *cGameSystem_GetAgentData(void *a, int i);
 void std_vector_int_push_back(VecI0450 *v, int *p);
-void* func_0013A040(void* v, short f);
+void* std_vector_imp_dtor_13A040(void* v, short f);
 void std_vector_int_ctor_void(VecI0450 *v);
 void std_vector_tAchievementInfo_ctor_void(List0450 *l);
 void* std_vector_deleter_tAchievementInfo_dtor(void* l, short f);
@@ -312,10 +312,10 @@ void GuiEndGameAwards_PlayQuips(Obj0450 *o)
     Report(o, &v7, 7);
     Report(o, &v8, 8);
     Report(o, &v9, 9);
-    func_0013A040(&v7, -1);
-    func_0013A040(&v8, -1);
-    func_0013A040(&v9, -1);
-    func_0013A040(&v6, -1);
+    std_vector_imp_dtor_13A040(&v7, -1);
+    std_vector_imp_dtor_13A040(&v8, -1);
+    std_vector_imp_dtor_13A040(&v9, -1);
+    std_vector_imp_dtor_13A040(&v6, -1);
 }
 #undef cQuipList_QueueUp /* merge_units */
 #undef cArray_int_opIndex /* merge_units */

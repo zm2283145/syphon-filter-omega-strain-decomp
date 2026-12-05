@@ -26,7 +26,7 @@ static inline void merge_flush_func_001D3A60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cQuaternion_opSub_2 */
 
-/* merge_units: begin func_001D3A90 */
+/* merge_units: begin cMatrix_GetAxes */
 #pragma push /* merge_units */
 /* Retail computes each quadword address separately (peephole pass off). */
 #pragma peephole off
@@ -34,7 +34,7 @@ static inline void merge_flush_func_001D3A60(void) {} /* merge_units */
 typedef struct Vec4x3 { Vec4 a; Vec4 b; Vec4 c; } Vec4x3;
 
 /* Copies three consecutive vectors out to three destinations. */
-void func_001D3A90(Vec4x3* src, Vec4* a, Vec4* b, Vec4* c)
+void cMatrix_GetAxes(Vec4x3* src, Vec4* a, Vec4* b, Vec4* c)
 {
     *a = src->a;
     *b = src->b;
@@ -42,7 +42,7 @@ void func_001D3A90(Vec4x3* src, Vec4* a, Vec4* b, Vec4* c)
 }
 static inline void merge_flush_func_001D3A90(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001D3A90 */
+/* merge_units: end cMatrix_GetAxes */
 
 /* merge_units: begin cMatrix_GetZAxis_1D3AC0 */
 #pragma push /* merge_units */

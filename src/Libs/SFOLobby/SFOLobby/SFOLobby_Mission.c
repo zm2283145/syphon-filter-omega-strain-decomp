@@ -42,7 +42,7 @@ static inline void merge_flush_func_00442510(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00442510 */
 
-/* merge_units: begin func_00442670 */
+/* merge_units: begin SFOLobby_AddMission */
 #pragma push /* merge_units */
 typedef struct Tmp16 {
     int a, b, c, d;
@@ -52,14 +52,14 @@ extern void Libc_Strcpy(Tmp16*);
 extern void SFOLobbyList_Append(void*, Tmp16*);
 
 /* Builds a temporary with Libc_Strcpy and passes it to SFOLobbyList_Append(self + 0x54). */
-void func_00442670(char* self) {
+void SFOLobby_AddMission(char* self) {
     Tmp16 tmp;
     Libc_Strcpy(&tmp);
     SFOLobbyList_Append(self + 0x54, &tmp);
 }
 static inline void merge_flush_func_00442670(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00442670 */
+/* merge_units: end SFOLobby_AddMission */
 
 /* merge_units: begin func_004426B0 */
 #pragma push /* merge_units */

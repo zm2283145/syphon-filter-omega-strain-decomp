@@ -117,7 +117,7 @@ extern void cSystem_NetDisable();
 extern void cSystem_NetEnable();
 extern void cSystem_ScriptGetObjectId();
 extern void cSystem_SendCreated();
-extern void func_00140E90();
+extern void cGOBJ_GetMovementState_140E90();
 extern void cSplinedMotion_float_dtor();
 
 void *D_004DF090[8] = {
@@ -167,7 +167,7 @@ void *D_004DF140[124] = {
     &cGOBJ_CreateXform, &cGOBJ_SetTransform, &cGOBJ_SetRotation, &cGOBJ_SetTranslation,
     &cGOBJ_ApplyTransform, &cGOBJ_ApplyLocalRotation, &cGOBJ_ApplyTranslation, &cGOBJ_SetTransform_ResetPhysics,
     &cGOBJ_SetRotation_ResetPhysics, &cGOBJ_SetTranslation_ResetPhysics, &cGOBJ_GetTargetPriority, &cGOBJ_GetLosPosition,
-    &cGOBJ_GetTargetPosition, &cGOBJ_GetMovementState, &func_00140E90, &cGOBJ_GetSubTargetAimAdjust,
+    &cGOBJ_GetTargetPosition, &cGOBJ_GetMovementState, &cGOBJ_GetMovementState_140E90, &cGOBJ_GetSubTargetAimAdjust,
     &cGOBJ_GetNumSubTargets, &cGOBJ_IsAimed, &cGOBJ_GetMatrix, &cGOBJ_v35,
     &cGOBJ_GetActivationPoint, &cGOBJ_GetCenterOfMass, &cGOBJ_GetTransform_ForTeleporting, &cGOBJ_GetTransform_ForCameraTracking,
     &cGOBJ_GetCameraCollisionReferencePoint, &cGOBJ_GetTransform_ForFloorTravel, &cGOBJ_GetFloorPlane, &cGOBJ_InitNetwork,

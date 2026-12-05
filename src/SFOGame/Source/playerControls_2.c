@@ -227,7 +227,7 @@ int cSplinedMotion_cQuaternion_IsTransitionInProgress(char*);
 float Math_Clampf(float, float, float);
 float nSFOMath_GetZRotationFromYAxis(V4*);
 float nSFOMath_GetZRotationFromXAxis(V4*);
-V4* func_0019D190(char*);
+V4* cMatrix_GetYAxis_19D190(char*);
 V4* cMatrix_GetXAxis(char*);
 void cSafePtr_cGOBJ_ctor_void(void*);
 void cObjectiveMan_DeactivateObjectiveScreen(int);
@@ -532,7 +532,7 @@ static inline float Bounds(char* t)
     V4 lo, hi;
     float z;
     cVector_ctor_cVectorR(&lo, cMatrix_GetXAxis(t));
-    cVector_ctor_cVectorR(&hi, func_0019D190(t));
+    cVector_ctor_cVectorR(&hi, cMatrix_GetYAxis_19D190(t));
     z = cVector_Z_void(&lo);
     return z < cVector_Z_void(&hi) ? nSFOMath_GetZRotationFromXAxis(&lo) : nSFOMath_GetZRotationFromYAxis(&hi);
 }
@@ -798,7 +798,7 @@ static inline float BoundsR(const Box80& m)
     V4 lo, hi;
     float z;
     cVector_ctor_cVectorR(&lo, cMatrix_GetXAxis((char*)&m));
-    cVector_ctor_cVectorR(&hi, func_0019D190((char*)&m));
+    cVector_ctor_cVectorR(&hi, cMatrix_GetYAxis_19D190((char*)&m));
     z = cVector_Z_void(&lo);
     float r; if (z < cVector_Z_void(&hi)) { r = nSFOMath_GetZRotationFromXAxis(&lo); NV(); } else r = nSFOMath_GetZRotationFromYAxis(&hi); return r;
 }

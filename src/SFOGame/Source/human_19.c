@@ -63,7 +63,7 @@ void AnimPriority_Helper0(void* p, int index, unsigned char on);
 int cSkaAnimationSet_GetNode_cString16NR(char* lib, cString48* n);
 void cSkaAnimEndedMessage_ctor_void(void* e);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void* func_0018C6A0(cSkaSys* s);
+void* cSkaSystem_GetRequestStream(cSkaSys* s);
 cPlaybackGroupId nSka_GetPlaybackGroupId(int m);
 void cSkaRequestStream_AddRequest(void* s, int node, int mode, cCrossFade* cf, const cPlaybackGroupId& pg, const cAnimEndedMsg& m1, const cAnimEndedMsg& m2, cAnimCheckpoints* x, float f0, float f1);
 void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
@@ -92,7 +92,7 @@ static inline void Prio(char* p0, int k, int v)
 static inline void Play(cSkaSys* sys, int node, int mode, cCrossFade* cf, cAnimCheckpoints* cp)
 {
     if (node) {
-        cSkaRequestStream_AddRequest(func_0018C6A0(sys), node, mode, cf, nSka_GetPlaybackGroupId(node), cAnimEndedMsgT(), cAnimEndedMsgT(), cp, -1.0f, 0.0f);
+        cSkaRequestStream_AddRequest(cSkaSystem_GetRequestStream(sys), node, mode, cf, nSka_GetPlaybackGroupId(node), cAnimEndedMsgT(), cAnimEndedMsgT(), cp, -1.0f, 0.0f);
     }
 }
 static inline unsigned char IsSet(int* b, int n) { return ((b[n / 32] >> (n & 31)) & 1) != 0; }

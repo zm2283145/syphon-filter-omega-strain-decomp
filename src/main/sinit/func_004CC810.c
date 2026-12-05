@@ -7,7 +7,7 @@ extern float D_004A3F80; extern float D_004A3F88; extern float D_004A3F90; exter
 extern V4_CC810 D_004A3FB0;
 extern float D_004A3FC0; extern float D_004A3FC8; extern float D_004A3FD0; extern float D_004A3FD8;
 extern float Libc_Tanf(float x);
-void func_004CC810(void)
+void StaticInit_gameCameraCollision(void)
 {
     float t, h, s;
     D_004A3F50 = 1.74f;

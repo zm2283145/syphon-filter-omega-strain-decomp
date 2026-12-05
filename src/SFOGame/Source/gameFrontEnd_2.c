@@ -547,7 +547,7 @@ extern unsigned int strlen(const char* s);
 extern char* cGameSystem_GetAgentData(void* a, int idx);
 extern void Libc_Strcpy(char* d, const char* s);
 extern void SFOLobby_Init(char* o, int a, void* info, char* text, int len, int flag);
-extern void func_00442670(char* o, int v);
+extern void SFOLobby_AddMission(char* o, int v);
 extern unsigned char Loc_GetLanguage(void);
 extern void SFOLobby_SetStatsCallback(char* o, void* cb);
 extern void cGameFrontEnd_FlushLobbyMessages(void* self);
@@ -638,7 +638,7 @@ int cGameFrontEnd_LobbyCreate(void* self)
     {
         int* q = g_OnlineMissionTable;
         for (j = 0; j < 9; j++, q++) {
-            func_00442670(o, D_0048C160[*q]);
+            SFOLobby_AddMission(o, D_0048C160[*q]);
         }
     }
     {

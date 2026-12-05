@@ -492,7 +492,7 @@ void cSkaAnimEndedMessage_dtor(void* p, int f);
 void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
 void* cSkaAnimEvent_dtor(void* p, short f);
-void* func_0018C6A0(Sys_L* s);
+void* cSkaSystem_GetRequestStream(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, Anm_L* m);
 unsigned char AnimPriority_Helper3(void* bits, int index);
 void AnimPriority_Helper2(void* p, int index, int v);
@@ -557,7 +557,7 @@ static inline void Mot_L(Sys_L* sys, Anm_L* m, int mode, Rate_L* r, X_L* px)
     void* ctl;
     cSkaAnimEndedMessage_ctor_void(&e1);
     cSkaAnimEndedMessage_ctor_void(&e2);
-    ctl = func_0018C6A0(sys);
+    ctl = cSkaSystem_GetRequestStream(sys);
     nSka_GetPlaybackGroupId(&y, m);
     cSkaRequestStream_AddRequest(ctl, m, mode, r, &y, &e1, &e2, px, -1.0f, 0.0f);
     cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -799,7 +799,7 @@ void cHuman_Hang_NextFrame(Actor_00199F30* a, float dt);
 void cHuman_LadderMotion_NextFrame(Actor_00199F30* a, float dt);
 void cHuman_CarryBody_NextFrame(Actor_00199F30* a, float dt);
 void cHuman_ClearMotionSettings(Actor_00199F30* a, int b, int c, int d, int e);
-void func_0019D6E0(void* p, int a, int b);
+void BitArray_Assign_19D6E0(void* p, int a, int b);
 void cSkaParams_SetSwitchNextGoalState(void* p, int a, int b);
 float cHumanCollisionRoutine_GetWaterDepth(Ctl* c);
 void cMatrix_Set_ColumnMajorForm(M4* m, float, float, float, float, float, float, float, float, float);
@@ -875,10 +875,10 @@ void* cMatrix_GetXAxis(void* self); /* merge_units */
 #define cMatrix_GetXAxis(a0) ((V4 *)cMatrix_GetXAxis((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-V4* func_0019D190(M4* m);
+V4* cMatrix_GetYAxis_19D190(M4* m);
 #endif /* merge_units */
-void* func_0019D190(char* self); /* merge_units */
-#define func_0019D190(a0) ((V4 *)func_0019D190((char *)(a0))) /* merge_units */
+void* cMatrix_GetYAxis_19D190(char* self); /* merge_units */
+#define cMatrix_GetYAxis_19D190(a0) ((V4 *)cMatrix_GetYAxis_19D190((char *)(a0))) /* merge_units */
 
 float cVector_Z_void(V4* v);
 #if 0 /* merge_units */
@@ -1161,10 +1161,10 @@ static inline void EdgeHeading(Actor_00199F30* a)
 struct M4Q { V4 r[4]; M4Q(V4* q) { cMatrix_ctor_cQuaternionR((M4*)this, q); } };
 static inline void CopyM(M4* d, const M4Q& s) { Mtx34_Copy(d, (M4*)&s); }
 static inline VV V1A0(M4* m) { return *(VV*)cMatrix_GetXAxis(m); }
-static inline VV V190(M4* m) { return *(VV*)func_0019D190(m); }
+static inline VV V190(M4* m) { return *(VV*)cMatrix_GetYAxis_19D190(m); }
 static inline float PickH(const VV& a, const VV& b) { if (cVector_Z_void((V4*)&a) < cVector_Z_void((V4*)&b)) return nSFOMath_GetZRotationFromXAxis((V4*)&a); return nSFOMath_GetZRotationFromYAxis((V4*)&b); }
 static inline void WorldM(M4* m, char* w) { M4 rot; cMatrix_ctor_cQuaternionR(&rot, cQuatVec_Rotation(w)); Mtx34_Copy(m, &rot); }
-static inline float PickH2(M4* m) { V4 va; V4 vb; cVector_ctor_cVectorR(&va, cMatrix_GetXAxis(m)); cVector_ctor_cVectorR(&vb, func_0019D190(m)); if (cVector_Z_void(&va) < cVector_Z_void(&vb)) return nSFOMath_GetZRotationFromXAxis(&va); return nSFOMath_GetZRotationFromYAxis(&vb); }
+static inline float PickH2(M4* m) { V4 va; V4 vb; cVector_ctor_cVectorR(&va, cMatrix_GetXAxis(m)); cVector_ctor_cVectorR(&vb, cMatrix_GetYAxis_19D190(m)); if (cVector_Z_void(&va) < cVector_Z_void(&vb)) return nSFOMath_GetZRotationFromXAxis(&va); return nSFOMath_GetZRotationFromYAxis(&vb); }
 static inline void WorldMW(M4* m, char* w) { WorldM(m, w); }
 static inline float PickHW(M4* m) { return PickH2(m); }
 static inline float HeadingFromWorld(Actor_00199F30* a, float dt)
@@ -1325,7 +1325,7 @@ extern "C" void Actor_UpdateAnimationState(Actor_00199F30* a, float dt)
                 Actor_SetPendingFlag(&a->i3200, 0, 1);
             }
             if (a->ctl && ((a->i3204 >> 3) & 1)) {
-                func_0019D6E0(a->ctl->s30, 0, 1);
+                BitArray_Assign_19D6E0(a->ctl->s30, 0, 1);
             }
             cSkaParams_SetSwitchNextGoalState(blk->anim, 3, 0);
             g = cSkaParams_GetSliderValue(blk->anim, 4);
@@ -1604,7 +1604,7 @@ extern "C" void Actor_UpdateAnimationState(Actor_00199F30* a, float dt)
 #undef cQuatVec_Rotation /* merge_units */
 #undef Mtx34_Copy /* merge_units */
 #undef cMatrix_GetXAxis /* merge_units */
-#undef func_0019D190 /* merge_units */
+#undef cMatrix_GetYAxis_19D190 /* merge_units */
 #undef nSFOMath_GetZRotationFromXAxis /* merge_units */
 #undef nSFOMath_GetZRotationFromYAxis /* merge_units */
 static inline void merge_flush_func_00199F30(void) {} /* merge_units */
@@ -1633,9 +1633,9 @@ static inline void merge_flush_func_0019D180(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0019D180 */
 
-/* merge_units: begin func_0019D190 */
+/* merge_units: begin cMatrix_GetYAxis_19D190 */
 #pragma push /* merge_units */
-void* func_0019D190(char* self) {
+void* cMatrix_GetYAxis_19D190(char* self) {
     return self + 16;
 }
 
@@ -1673,7 +1673,7 @@ void* cHuman_GetLedgeAnchor_void(Actor* actor) {
 }
 static inline void merge_flush_func_0019D190(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0019D190 */
+/* merge_units: end cMatrix_GetYAxis_19D190 */
 
 /* merge_units: begin func_0019D250 */
 #pragma push /* merge_units */

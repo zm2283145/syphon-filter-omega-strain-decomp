@@ -12,9 +12,9 @@
 typedef struct Ring00198EF0 { unsigned int capacity; int unk4; unsigned int start; int* data; } Ring00198EF0;
 int* RingBuffer_At(Ring00198EF0* ring, unsigned int index); /* gsynth: defined below */
 #if 0 /* merge_units */
-void* func_00198F20(void* self); /* gsynth: defined below */
+void* Deque_GetMap(void* self); /* gsynth: defined below */
 #endif /* merge_units */
-void * func_00198F20(); /* merge_units */
+void * Deque_GetMap(); /* merge_units */
 
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -31,9 +31,9 @@ extern int** RingBuffer_At(void* map, unsigned int block);
 
 
 #if 0 /* merge_units */
-extern void* func_00198F20(void*);
+extern void* Deque_GetMap(void*);
 #endif /* merge_units */
-void * func_00198F20(); /* merge_units */
+void * Deque_GetMap(); /* merge_units */
 
 
 
@@ -57,7 +57,7 @@ char* Deque_Back(char* deque) {
     int** slot;
 
     last = *(int*)(deque + 16) + *(int*)(deque + 20) - 1;
-    slot = RingBuffer_At(func_00198F20(deque), (unsigned int)last >> 3);
+    slot = RingBuffer_At(Deque_GetMap(deque), (unsigned int)last >> 3);
     return (char*)*slot + (last & 7) * 248;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -78,7 +78,7 @@ static inline void merge_flush_func_00198EF0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_00198EF0 */
 
-/* merge_units: begin func_00198F20 */
+/* merge_units: begin Deque_GetMap */
 #pragma push /* merge_units */
 extern int cSkaPlaybackList_FindPlaybackGroup(char*, int);
 #if 0 /* merge_units */
@@ -89,7 +89,7 @@ extern char* Deque_Back(char*);
 
 extern char* cSkaParams_IsPlaybackActive(char*);
 
-void* func_00198F20(void* self) {
+void* Deque_GetMap(void* self) {
     return self;
 }
 
@@ -113,7 +113,7 @@ char* cSkaParams_IsPlaybackActive(char* self) {
 static inline void merge_flush_func_00198F20(void) {}
 #undef Deque_Back /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00198F20 */
+/* merge_units: end Deque_GetMap */
 
 /* merge_units: begin func_00198F90 */
 #pragma push /* merge_units */

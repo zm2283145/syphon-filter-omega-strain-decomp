@@ -84,19 +84,19 @@ static inline void merge_flush_func_0019D6C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0019D6C0 */
 
-/* merge_units: begin func_0019D6E0 */
+/* merge_units: begin BitArray_Assign_19D6E0 */
 #pragma push /* merge_units */
 typedef struct Bits_19D6E0 { int pad0; int pad4; int bits[1]; } Bits_19D6E0;
 static inline void Set_19D6E0(int* a, int bit) { a[bit/32] |= 1 << (bit&31); }
 static inline void Clr_19D6E0(int* a, int bit) { a[bit/32] &= ~(1 << (bit&31)); }
-void func_0019D6E0(Bits_19D6E0* b, int bit, int on)
+void BitArray_Assign_19D6E0(Bits_19D6E0* b, int bit, int on)
 {
     if (on) Set_19D6E0(b->bits, bit);
     else Clr_19D6E0(b->bits, bit);
 }
 static inline void merge_flush_func_0019D6E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0019D6E0 */
+/* merge_units: end BitArray_Assign_19D6E0 */
 
 /* merge_units: begin func_0019D760 */
 #pragma push /* merge_units */

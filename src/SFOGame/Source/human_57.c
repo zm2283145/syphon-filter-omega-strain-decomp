@@ -82,7 +82,7 @@ static inline void merge_flush_func_00198B90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00198B90 */
 
-/* merge_units: begin func_00198BC0 */
+/* merge_units: begin cSkaSystem_Request_GetPlaybackGroupId */
 #pragma push /* merge_units */
 #include "human_types.h"
 
@@ -100,11 +100,11 @@ typedef struct Iter24 {
 
 extern int std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(Iter24*, char*, int);
 
-void* func_00198BC0(char* self) {
+void* cSkaSystem_Request_GetPlaybackGroupId(char* self) {
     return self + 232;
 }
 
-int func_00198BD0(char* self) {
+int std_deque_cSkaSystem_Request_reverse_iterator_opMul(char* self) {
     return *(int*)(self + 16);
 }
 
@@ -137,7 +137,7 @@ void std_deque_cSkaSystem_Request_rend_2(Iter24* out) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00198BC0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00198BC0 */
+/* merge_units: end cSkaSystem_Request_GetPlaybackGroupId */
 
 /* merge_units: begin func_00198CA0 */
 #pragma push /* merge_units */

@@ -408,7 +408,7 @@ T* cCollisionProbe_Ray_defctor(T* o_); /* merge_units */
 #define cCollisionProbe_Ray_defctor(a0) ((void *)cCollisionProbe_Ray_defctor((T *)(a0))) /* merge_units */
 
 void* cCollisionProbe_Ray_dtor(void* p, short f);
-void func_001EEBB0(void);
+void __arraydtor_cCollisionProbe_Ray(void);
 int cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_bool(cCollisionProbe_Ray* p, const cCollisionFace* f, int b);
 cBitArray* cLedgeValidator_cSingleResult_Validate(cSingleResult* self, const cVector& ledgeInteractionPoint, const cVector& unitLedgeXYNormal, const cVector& unitLedgeVector, const cArray<cCollisionFace>& faceList);
 }
@@ -429,7 +429,7 @@ cBitArray* cLedgeValidator_cSingleResult_Validate(cSingleResult* self, const cVe
 
         if (!D_004F4FF8) {
             __construct_array(probe, (void*)cCollisionProbe_Ray_defctor, (void*)cCollisionProbe_Ray_dtor, 0x70, 7);
-            __register_global_object(0, (void*)func_001EEBB0, D_004F4FE8);
+            __register_global_object(0, (void*)__arraydtor_cCollisionProbe_Ray, D_004F4FE8);
             D_004F4FF8 = 1;
         }
         probe[0].Set(ledgeInteractionPoint + forward * -0.25f + up * 2.0f + right * -1.0f, up * -4.0f);
@@ -510,7 +510,7 @@ void* std_vector_deleter_cCollisionFace_data_void(char* self) {
     return self + 8;
 }
 
-void func_001EEBB0(void) {
+void __arraydtor_cCollisionProbe_Ray(void) {
     __destroy_array((int)D_004F5000, (int)cCollisionProbe_Ray_dtor, 112, 7);
 }
 #undef D_004F5000 /* merge_units */

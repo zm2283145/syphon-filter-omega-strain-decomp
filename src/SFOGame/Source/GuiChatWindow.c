@@ -18,7 +18,7 @@ static inline void merge_flush_func_002AEB90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002AEB90 */
 
-/* merge_units: begin func_002AEC60 */
+/* merge_units: begin GuiChatWindow_UpdateScrollRange */
 #pragma push /* merge_units */
 typedef struct Range { char pad[0x64]; int start; int remain; int pad6C; int end; } Range;
 #if 0 /* merge_units */
@@ -29,7 +29,7 @@ void GuiMLTextWidget_UpdateScrollBars(void*); /* merge_units */
 
 
 /* Recomputes the remaining span (end - start, clamped at 0) and continues in GuiMLTextWidget_UpdateScrollBars. */
-void func_002AEC60(Range* r)
+void GuiChatWindow_UpdateScrollRange(Range* r)
 {
     r->remain = r->end - r->start;
     if (r->remain < 0)
@@ -39,7 +39,7 @@ void func_002AEC60(Range* r)
 #undef GuiMLTextWidget_UpdateScrollBars /* merge_units */
 static inline void merge_flush_func_002AEC60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002AEC60 */
+/* merge_units: end GuiChatWindow_UpdateScrollRange */
 
 /* merge_units: begin func_002AEC90 */
 #pragma push /* merge_units */

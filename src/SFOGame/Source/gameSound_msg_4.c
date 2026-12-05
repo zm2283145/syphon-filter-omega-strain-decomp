@@ -33,7 +33,7 @@ static inline void merge_flush_func_0020EE70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0020EE70 */
 
-/* merge_units: begin func_0020EF50 */
+/* merge_units: begin cPlaySoundMsg_Pack */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct Voice_EF50 { char pad[0xC]; int id; };
@@ -56,7 +56,7 @@ extern int D_004F53D0;
 
 void Event_PackHeader(Ev_EF50* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf);
 }
-extern "C" int func_0020EF50(Ev_EF50* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf) {
+extern "C" int cPlaySoundMsg_Pack(Ev_EF50* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf) {
     int r = -1;
     if (size >= 0x30 && buf) {
         Out_EF50* o = (Out_EF50*)buf;
@@ -76,7 +76,7 @@ extern "C" int func_0020EF50(Ev_EF50* e, int a1, int* type, int a3, int a4, unsi
 #undef D_004F53D0 /* merge_units */
 static inline void merge_flush_func_0020EF50(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0020EF50 */
+/* merge_units: end cPlaySoundMsg_Pack */
 
 /* merge_units: begin cPlaySoundMsg_ctor_cSndFxR_cVectorR_2 */
 #pragma push /* merge_units */

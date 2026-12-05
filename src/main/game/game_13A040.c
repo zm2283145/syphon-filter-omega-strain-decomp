@@ -4,16 +4,16 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0013A040 */
+/* merge_units: begin std_vector_imp_dtor_13A040 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "buf_holder_dtor.h"
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_0013A040)
+DEFINE_BUF_HOLDER_DTOR(std_vector_imp_dtor_13A040)
 #pragma pop /* merge_units */
-/* merge_units: end func_0013A040 */
+/* merge_units: end std_vector_imp_dtor_13A040 */
 
 /* merge_units: begin std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor_2 */
 #pragma push /* merge_units */

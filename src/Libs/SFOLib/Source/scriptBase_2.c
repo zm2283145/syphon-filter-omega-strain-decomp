@@ -125,7 +125,7 @@ extern int g_ProfileLockDepth;
 void Alloc_Lock(int id);
 void EnableIntc(int id);
 void operator_delete(void* p);
-void* func_0013A040(void* self, short f);
+void* std_vector_imp_dtor_13A040(void* self, short f);
 void* std_vector_MemberFuncPtr_dtor(void* self, short f);
 void* std_vector_FieldDefPtr_dtor(void* self, short f);
 }
@@ -177,7 +177,7 @@ extern "C" Owner* ClassDef_dtor(Owner* self, short flag)
         void* m;
         m = self->m24;
         if (m)
-            func_0013A040(m, -1);
+            std_vector_imp_dtor_13A040(m, -1);
         m = self->m14;
         if (m)
             std_vector_MemberFuncPtr_dtor(m, -1);

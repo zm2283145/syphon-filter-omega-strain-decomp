@@ -673,13 +673,13 @@ typedef struct C5DqIt { void* cur; void* first; void* last; void** node; int pad
 extern void std_deque_cSkaSystem_Request_rend_2(C5DqIt* out, C5Dq* d);
 extern void std_deque_cSkaSystem_Request_rbegin_2(C5DqIt* out, C5Dq* d);
 #if 0 /* merge_units */
-extern int func_00198880(C5DqIt* a, C5DqIt* b);
+extern int std_deque_cSkaSystem_Request_reverse_iterator_opNe(C5DqIt* a, C5DqIt* b);
 #endif /* merge_units */
-int func_00198880(); /* merge_units */
+int std_deque_cSkaSystem_Request_reverse_iterator_opNe(); /* merge_units */
 
 
-extern void* func_00198BD0(C5DqIt* it);
-extern void* func_00198BC0(void* p);
+extern void* std_deque_cSkaSystem_Request_reverse_iterator_opMul(C5DqIt* it);
+extern void* cSkaSystem_Request_GetPlaybackGroupId(void* p);
 extern float cSkaPlaybackList_FreezePlayback_cSkaPlaybackGroupIdR_bool(void* p, void* arg);
 extern void DequeIter_Next(C5DqIt* it);
 float MotionCtrl_GetSelectorMetric(C5Motion* m, void* arg) {
@@ -688,8 +688,8 @@ float MotionCtrl_GetSelectorMetric(C5Motion* m, void* arg) {
     C5DqIt end;
     std_deque_cSkaSystem_Request_rend_2(&it, &m->sel);
     std_deque_cSkaSystem_Request_rbegin_2(&end, &m->sel);
-    while (func_00198880(&it, &end)) {
-        sum += cSkaPlaybackList_FreezePlayback_cSkaPlaybackGroupIdR_bool(func_00198BC0(func_00198BD0(&it)), arg);
+    while (std_deque_cSkaSystem_Request_reverse_iterator_opNe(&it, &end)) {
+        sum += cSkaPlaybackList_FreezePlayback_cSkaPlaybackGroupIdR_bool(cSkaSystem_Request_GetPlaybackGroupId(std_deque_cSkaSystem_Request_reverse_iterator_opMul(&it)), arg);
         DequeIter_Next(&it);
     }
     return sum;
@@ -699,7 +699,7 @@ static inline void merge_flush_func_001987D0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_001987D0 */
 
-/* merge_units: begin func_00198880 */
+/* merge_units: begin std_deque_cSkaSystem_Request_reverse_iterator_opNe */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -708,9 +708,9 @@ static inline void merge_flush_func_001987D0(void) {}
  */
 
 
-int func_00198880(char* a, char* b) {
+int std_deque_cSkaSystem_Request_reverse_iterator_opNe(char* a, char* b) {
     return !(*(int*)(a + 16) == *(int*)(b + 16));
 }
 static inline void merge_flush_func_00198880(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00198880 */
+/* merge_units: end std_deque_cSkaSystem_Request_reverse_iterator_opNe */

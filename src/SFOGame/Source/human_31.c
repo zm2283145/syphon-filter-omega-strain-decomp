@@ -37,7 +37,7 @@ static inline void merge_flush_func_0018C620(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0018C620 */
 
-/* merge_units: begin func_0018C6A0 */
+/* merge_units: begin cSkaSystem_GetRequestStream */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -46,7 +46,7 @@ static inline void merge_flush_func_0018C620(void) {} /* merge_units */
  */
 
 
-void* func_0018C6A0(char* self) {
+void* cSkaSystem_GetRequestStream(char* self) {
     return self + 52;
 }
 
@@ -55,7 +55,7 @@ int cSkaAnimationSet_GetNode_int(char* self, int i) {
 }
 static inline void merge_flush_func_0018C6A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0018C6A0 */
+/* merge_units: end cSkaSystem_GetRequestStream */
 
 /* merge_units: begin func_0018C6D0 */
 #pragma push /* merge_units */

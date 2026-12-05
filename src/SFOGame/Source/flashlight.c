@@ -655,7 +655,7 @@ static inline void merge_flush_func_0045BBE0(void) {} /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #pragma mpwc_relax on
 void* String_Dtor(void*, short);                         
-void* func_0013A040(void*, short);                         
+void* std_vector_imp_dtor_13A040(void*, short);                         
 void* GuiWidget_dtor(void*, short);                           
 #if 0 /* merge_units */
 int operator_delete(char **);
@@ -692,11 +692,11 @@ char **GuiGameScreen_dtor(char **arg0, long long arg1) {
         temp_a0 = (char *)arg0 + 0x80;
         *arg0 = &(*(char*)D_004E1620);
         if (temp_a0 != NULL) {
-            func_0013A040(temp_a0, -1);
+            std_vector_imp_dtor_13A040(temp_a0, -1);
         }
         temp_a0_2 = (char *)arg0 + 0x70;
         if (temp_a0_2 != NULL) {
-            func_0013A040(temp_a0_2, -1);
+            std_vector_imp_dtor_13A040(temp_a0_2, -1);
         }
         temp_a0_3 = (char *)arg0 + 0x58;
         if (temp_a0_3 != NULL) {

@@ -373,7 +373,7 @@ void* cMessage_dtor(void* m, short f);
 void cHuman_HandleBodyImpactWithGroundAndReturnAnimationToPlayAndTransitionDuration(Act_L* a, Name_L* n, float* out, int x, int y);
 int cSkaAnimationSet_GetNode_cString16NR(void* lib, Name_L* n);
 void cSkaAnimEndedMessage_ctor_void(Ev_L* e);
-void* func_0018C6A0(Sys_L* s);
+void* cSkaSystem_GetRequestStream(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, int m);
 void cSkaRequestStream_AddRequest(void* ctl, int id, int mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
@@ -422,7 +422,7 @@ static inline void Play_L(Sys_L* sys, Name_L* n, const Rate_L& r, const X_L& x)
         void* ctl;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        ctl = func_0018C6A0(sys);
+        ctl = cSkaSystem_GetRequestStream(sys);
         nSka_GetPlaybackGroupId(&y, mo);
         cSkaRequestStream_AddRequest(ctl, mo, 1, (void*)&r, &y, &e1, &e2, (void*)&x, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);

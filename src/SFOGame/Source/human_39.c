@@ -324,7 +324,7 @@ void cArray_cTimedEvent_ctor_void(void* p);
 X_L* cSkaAnimCheckpoints_ScheduleEvent(X_L* x, Range_L* r, int a, void* b);
 Range_L* cSkaTimeSpan_Normalized_ctor_float_float_bool(Range_L* r, float lo, float hi, unsigned char f);
 int cSkaAnimationSet_GetNode_cString16NR(char* lib, char* n);
-void* func_0018C6A0(Sys_L* s);
+void* cSkaSystem_GetRequestStream(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, int m);
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, void* range, void* pair, const cSkaAnimEndedMessage& m1, const cSkaAnimEndedMessage& m2, void* x, float f0, float f1);
 void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
@@ -360,7 +360,7 @@ static inline void Play_L(Sys_L* sys, int m, int mode, Rate_L* r, X_L* px)
         void* ctl;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        ctl = func_0018C6A0(sys);
+        ctl = cSkaSystem_GetRequestStream(sys);
         nSka_GetPlaybackGroupId(&y, m);
         cSkaRequestStream_AddRequestE(ctl, m, mode, r, &y, &e1, &e2, px, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);

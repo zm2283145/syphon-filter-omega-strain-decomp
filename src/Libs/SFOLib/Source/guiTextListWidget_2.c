@@ -687,7 +687,7 @@ static inline void merge_flush_func_00421BF0(void) {} /* merge_units */
 
 extern "C" {
 
-void* func_0013A040(void* state, short flags);
+void* std_vector_imp_dtor_13A040(void* state, short flags);
 #if 0 /* merge_units */
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 #endif /* merge_units */
@@ -734,7 +734,7 @@ extern "C" TextListEntryVec* std_vector_Item_dtor(TextListEntryVec* self, short 
 static inline void destroy_state(void* state)
 {
     if (state)
-        func_0013A040(state, -1);
+        std_vector_imp_dtor_13A040(state, -1);
 }
 
 /* Restore the base vtable and destroy layout state before the widget base. */

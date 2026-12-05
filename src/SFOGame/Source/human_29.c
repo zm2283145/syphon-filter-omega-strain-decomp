@@ -417,7 +417,7 @@ void* cSkaAnimEvent_dtor(void* p, short f);
 #define cSkaAnimEvent_dtor(a0, a1) ((void)cSkaAnimEvent_dtor((int)(a0), (a1))) /* merge_units */
 
 X_L* cSkaAnimCheckpoints_ScheduleEvent(X_L* x, Range_L* r, int a, void* b);
-void* func_0018C6A0(Sys_L* s);
+void* cSkaSystem_GetRequestStream(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, Anm_L* m);
 unsigned char AnimPriority_Helper3(void* bits, int index);
 void AnimPriority_Helper2(void* p, int index, int v);
@@ -884,7 +884,7 @@ static inline void Mot_L(Sys_L* sys, Anm_L* m, int mode, Rate_L* r, X_L* px)
     void* ctl;
     cSkaAnimEndedMessage_ctor_void(&e1);
     cSkaAnimEndedMessage_ctor_void(&e2);
-    ctl = func_0018C6A0(sys);
+    ctl = cSkaSystem_GetRequestStream(sys);
     nSka_GetPlaybackGroupId(&y, m);
     cSkaRequestStream_AddRequest(ctl, m, static_cast<SkaInstruction_L>(mode), r, &y, &e1, &e2, px, -1.0f, 0.0f);
     cSkaAnimEndedMessage_dtor(&e2, -1);

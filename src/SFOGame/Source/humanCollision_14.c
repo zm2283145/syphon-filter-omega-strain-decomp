@@ -162,7 +162,7 @@ extern float D_004A03E0;
 extern V D_004A03F0;
 extern unsigned char D_0048A990;
 void cModeSwitch_12_ctor_uint(void* p, int v);
-int func_001EC310(void* p, int v);
+int cBitArray_ctor_bool_1EC310(void* p, int v);
 void cSplinedMotion_float_ctor_floatR_floatR(void* p, float* a, float* b);
 void cQuaternion_GetIdentity(V* q);
 void cVector_Get0001(V* v);
@@ -301,7 +301,7 @@ extern "C" R* cHumanCollisionRoutine_ctor(R* r)
     r->b13 = 1;
     r->b14 = 1;
     { char* m = r->modes[0]; cModeSwitch_12_ctor_uint(m, 0); cModeSwitch_12_ctor_uint(m + 8, 0); cModeSwitch_12_ctor_uint(m + 16, 0); }
-    { int* m = r->m30; func_001EC310(m, 0); func_001EC310(m + 1, 0); func_001EC310(m + 2, 0); }
+    { int* m = r->m30; cBitArray_ctor_bool_1EC310(m, 0); cBitArray_ctor_bool_1EC310(m + 1, 0); cBitArray_ctor_bool_1EC310(m + 2, 0); }
     r->q40[0] = 0.0f; r->q40[1] = 0.0f; r->q40[2] = 0.0f; r->q40[3] = 1.0f;
     r->v50[0] = 0.0f; r->v50[1] = 0.0f; r->v50[2] = 0.0f; r->v50[3] = 0.0f; r->f60 = 0.0f;
     r->q70[0] = 0.0f; r->q70[1] = 0.0f; r->q70[2] = 0.0f; r->q70[3] = 1.0f;

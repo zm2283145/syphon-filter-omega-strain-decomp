@@ -59,7 +59,7 @@ void* cFileMan_dtor(void* entry, short flags); /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((a0), (a1))) /* merge_units */
 
 void std_vector_cHotboxPtr_dtor(void* p, int flag);
-void* func_0013A040(void* p, short flag);
+void* std_vector_imp_dtor_13A040(void* p, short flag);
 void std_vector_charPtr_dtor_void(void* p, int flag);
 #if 0 /* merge_units */
 void std_vector_cGameGOBJPtr_dtor(void* p, int flag);
@@ -123,7 +123,7 @@ extern "C" cElevatorGOBJ_00215F50* cElevatorGOBJ_dtor(cElevatorGOBJ_00215F50* se
         SndDtor(&self->snd[1]);
         SndDtor(&self->snd[0]);
         if (self->m118) std_vector_cHotboxPtr_dtor(self->m118, -1);
-        if (self->m108) func_0013A040(self->m108, -1);
+        if (self->m108) std_vector_imp_dtor_13A040(self->m108, -1);
         if (self->mF8) std_vector_charPtr_dtor_void(self->mF8, -1);
         if (self->mE8) std_vector_cGameGOBJPtr_dtor(self->mE8, -1);
         cPathedGOBJ_dtor(self, 0);

@@ -56,7 +56,7 @@ static inline void merge_flush_func_004232A0(void) {} /* merge_units */
 #include "vtable_member_base_dtor.h"
 
 /* Derived destructor: member, then base, optionally delete. */
-DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiArrayWidget_dtor_423350, D_004E0D20, 0x60, func_0013A040, GuiWidget_dtor)
+DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiArrayWidget_dtor_423350, D_004E0D20, 0x60, std_vector_imp_dtor_13A040, GuiWidget_dtor)
 static inline void merge_flush_func_00423350(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00423350 */

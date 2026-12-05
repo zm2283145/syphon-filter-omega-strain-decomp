@@ -294,7 +294,7 @@ void cQuatVec_ctor_cQuatVecR(Plc_L* d, Plc_L* s);
 void cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(Root_L* r, Plc_L* p);
 void** cArray_FixedSize_cGOBJPtr_3_opIndex(void* p, int i);
 void* cArray_FixedSize_cQuatVec_3_opIndex(void* p, int i);
-unsigned char* func_00195DB0(void* p, int i);
+unsigned char* cArray_FixedSize_bool_3_opIndex(void* p, int i);
 void cQuatVec_opAssign(void* t, Plc_L* p);
 void cArray_FixedSize_cSkaAnimEvent_7_ctor_void(void* p);
 void cArray_cTimedEvent_ctor_void(void* p);
@@ -446,7 +446,7 @@ static inline void Bind_L(Act_L* a, void* o, Msg_L* msg, int idx)
         p = o ? cGOBJ_GetXform_void(o) : 0;
         if (p) m = cXform_GetMatrix(p); else m = cMatrix_GetUnit();
         cQuatVec_opAssign(cArray_FixedSize_cQuatVec_3_opIndex(s + 0x260, idx), cQuatVec_ctor_cMatrixR(&t, m));
-        *func_00195DB0(s + 0x2C0, idx) = 1;
+        *cArray_FixedSize_bool_3_opIndex(s + 0x2C0, idx) = 1;
     }
 }
 static inline void BindW_L(Act_L* a, void* o, Msg_L* msg, int idx) { Bind_L(a, o, msg, idx); }
@@ -757,7 +757,7 @@ static inline void Bind_L_gThrottle_474050(Act_L_gThrottle_474050* a, void* o, M
         p = o ? cGOBJ_GetXform_void(o) : 0;
         if (p) m = cXform_GetMatrix(p); else m = cMatrix_GetUnit();
         cQuatVec_opAssign(cArray_FixedSize_cQuatVec_3_opIndex(s + 0x260, idx), cQuatVec_ctor_cMatrixR(&t, m));
-        *func_00195DB0(s + 0x2C0, idx) = 1;
+        *cArray_FixedSize_bool_3_opIndex(s + 0x2C0, idx) = 1;
     }
 }
 static inline void BindW_L_gThrottle_474050(Act_L_gThrottle_474050* a, void* o, Msg_L* msg, int idx) { Bind_L_gThrottle_474050(a, o, msg, idx); }

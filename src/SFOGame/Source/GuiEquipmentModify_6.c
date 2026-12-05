@@ -41,7 +41,7 @@ extern WpnDb_F090* g_WeaponDatabase;
 extern unsigned char D_0051EE38;
 void* cGameSystem_GetAgentData(void* mgr, int idx);
 void std_vector_int_ctor_void(IntVec_F090* v);
-void* func_0013A040(void* v, short flags);
+void* std_vector_imp_dtor_13A040(void* v, short flags);
 void cAgentData_GetWeaponIndices(void* agent, IntVec_F090* v);
 Wpn_F090* cWeaponDB_GetEntry(WpnDb_F090* db, int id);
 void GuiEquipmentModify_PrefetchQue(Self_F090* self, int f);
@@ -91,7 +91,7 @@ void GuiEquipmentModify_UpdateSelectionList(Self_F090* self)
                 }
             }
         }
-        func_0013A040(&list, -1);
+        std_vector_imp_dtor_13A040(&list, -1);
     } else {
         int n = g_WeaponDatabase->list->n;
         for (i = 0; i < n; i++) {

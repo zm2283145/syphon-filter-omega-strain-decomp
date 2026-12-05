@@ -553,7 +553,7 @@ static inline void merge_flush_func_00364780(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cGOBJ_GetLosPosition_2 */
 
-/* merge_units: begin func_003647B0 */
+/* merge_units: begin cGOBJ_GetMovementState_3647B0 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -562,13 +562,13 @@ static inline void merge_flush_func_00364780(void) {} /* merge_units */
  */
 
 
-int func_003647B0(void) {
+int cGOBJ_GetMovementState_3647B0(void) {
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003647B0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_003647B0 */
+/* merge_units: end cGOBJ_GetMovementState_3647B0 */
 
 /* merge_units: begin cGOBJ_GetSubTargetAimAdjust_2 */
 #pragma push /* merge_units */

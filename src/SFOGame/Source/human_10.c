@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0018C940 */
+/* merge_units: begin cPlaySoundMsg_dtor_18C940 */
 #pragma push /* merge_units */
 #include "types.h"
 #pragma push
@@ -20,10 +20,10 @@
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_0018C940, D_004DAE10)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_18C940, D_004DAE10)
 static inline void merge_flush_func_0018C940(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0018C940 */
+/* merge_units: end cPlaySoundMsg_dtor_18C940 */
 
 /* merge_units: begin func_0018C9D0 */
 #pragma push /* merge_units */
@@ -473,7 +473,7 @@ void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
 void* cSkaAnimEvent_dtor(void* p, short f);
 X_L* cSkaAnimCheckpoints_ScheduleEvent(X_L* x, Range_L* r, int a, void* b);
-void* func_0018C6A0(Sys_L* s);
+void* cSkaSystem_GetRequestStream(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, Anm_L* m);
 unsigned char AnimPriority_Helper3(void* bits, int index);
 void AnimPriority_Helper2(void* p, int index, int v);
@@ -617,7 +617,7 @@ static inline void DirectP_L(Act_L* a, Name_L* n, int mode, int i0, int i1, int 
         void* ctl;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        ctl = func_0018C6A0(sys);
+        ctl = cSkaSystem_GetRequestStream(sys);
         nSka_GetPlaybackGroupId(&y, m);
         cSkaRequestStream_AddRequest(ctl, m, mode, &r, &y, &e1, &e2, px, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -941,7 +941,7 @@ static inline void Mot_L(Sys_L* sys, Anm_L* m, int mode, Rate_L* r, X_L* px)
     void* ctl;
     cSkaAnimEndedMessage_ctor_void(&e1);
     cSkaAnimEndedMessage_ctor_void(&e2);
-    ctl = func_0018C6A0(sys);
+    ctl = cSkaSystem_GetRequestStream(sys);
     nSka_GetPlaybackGroupId(&y, m);
     cSkaRequestStream_AddRequest(ctl, m, mode, r, &y, &e1, &e2, px, -1.0f, 0.0f);
     cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -1065,7 +1065,7 @@ static inline void DP31b_L(Act_L* a, Name_L* n, int id)
         void* ctl;
         cSkaAnimEndedMessage_ctor_void(&e1);
         cSkaAnimEndedMessage_ctor_void(&e2);
-        ctl = func_0018C6A0(sys);
+        ctl = cSkaSystem_GetRequestStream(sys);
         nSka_GetPlaybackGroupId(&y, m);
         cSkaRequestStream_AddRequest(ctl, m, 1, &r, &y, &e1, &e2, px, -1.0f, 0.0f);
         cSkaAnimEndedMessage_dtor(&e2, -1);
@@ -1081,7 +1081,7 @@ static inline void Mot1_L(Sys_L* sys, Anm_L* m, Rate_L* r, X_L* px)
     void* ctl;
     cSkaAnimEndedMessage_ctor_void(&e1);
     cSkaAnimEndedMessage_ctor_void(&e2);
-    ctl = func_0018C6A0(sys);
+    ctl = cSkaSystem_GetRequestStream(sys);
     nSka_GetPlaybackGroupId(&y, m);
     cSkaRequestStream_AddRequest(ctl, m, 1, r, &y, &e1, &e2, px, -1.0f, 0.0f);
     cSkaAnimEndedMessage_dtor(&e2, -1);

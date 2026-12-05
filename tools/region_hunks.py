@@ -273,7 +273,7 @@ def cmd_apply(args):
             groups.append(files)
         res = None
         # Still pending in its own file: an "applied" copy elsewhere is duplicated code.
-        pending = bool(preferred) and c["old"] and locate(
+        pending = bool(preferred) and locate(
             texts, preferred, c["before"], c["old"], c["after"], (root / c["file"], c.get("line", 0)))[0]
         # Applied before (with all its context): checked first, since the old lines of an
         # insertion (none) or of a repeated line would otherwise be found again.

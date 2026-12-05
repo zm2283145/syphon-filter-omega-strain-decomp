@@ -56,6 +56,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import region_progress as rp  # noqa: E402
 
 REGION_DEFINES = {"SCES_520.33": "-DSFO_PAL", "SCKA_200.32": "-DSFO_KOR"}
+# Compiler builds a region release used in place of the US one (path component -> replacement).
+# Korean was built with CodeWarrior 3.0 b38 also for the units US compiles with b50.
+REGION_COMPILERS = {"SCKA_200.32": {"mwcps2-3.0b50-030527": "mwcps2-3.0b38-030307"}}
 SHN_UNDEF, SHN_ABS, SHN_COMMON = 0, 0xFFF1, 0xFFF2
 STT_FUNC, STT_SECTION = 2, 3
 R26, R32, HI16, LO16, GPREL16, PC16 = rp.R_MIPS_26, rp.R_MIPS_32, rp.R_MIPS_HI16, rp.R_MIPS_LO16, \
@@ -393,6 +396,8 @@ def compile_unit(us, unit, serial, outdir):
         return None, "no compiler in command"
     if argv[cc].lower().endswith("ee-gcc.exe"):
         return None, "EE-GCC unit (not supported)"
+    for old, new in REGION_COMPILERS.get(serial, {}).items():
+        argv[cc] = argv[cc].replace(old, new)
     argv.insert(cc + 1, REGION_DEFINES[serial])
     r = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True)
     if r.returncode:

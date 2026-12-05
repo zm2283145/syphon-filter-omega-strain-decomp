@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0012F0D0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -141,7 +142,7 @@ void* cSystem_GetObjectID_void(char* self) {
 }
 
 int cGameSystem_GetHud(char* self) {
-    return *(int*)(self + 220);
+    return *(int*)(self + REGION_SEL(220, 0xe4));
 }
 
 /* Empties a string buffer. */
@@ -252,13 +253,13 @@ extern "C" void cGameSystem_SetPlayerFilename(char * arg0, int arg1) {
     int temp_s2_2;
     int temp_s2_3;
 
-    temp_s2 = F_(arg0, 0x1C0, int);
+    temp_s2 = F_(arg0, REGION_SEL(0x1C0, 0x1c8), int);
     if (temp_s2 != 0) {
         {
             AllocGuard g;
         cMemMan_Deallocate(0, temp_s2, "game.cc", 0xC1A);
         }
-        F_(arg0, 0x1C0, int) = 0;
+        F_(arg0, REGION_SEL(0x1C0, 0x1c8), int) = 0;
     }
     if (arg1 != 0) {
         temp_s2_2 = strlen(arg1) + 1;
@@ -266,8 +267,8 @@ extern "C" void cGameSystem_SetPlayerFilename(char * arg0, int arg1) {
             AllocGuard g;
         temp_s2_3 = cMemMan_Allocate(0, temp_s2_2, "game.cc", 0xC20);
         }
-        F_(arg0, 0x1C0, int) = temp_s2_3;
-        Libc_Strcpy(F_(arg0, 0x1C0, int), arg1);
+        F_(arg0, REGION_SEL(0x1C0, 0x1c8), int) = temp_s2_3;
+        Libc_Strcpy(F_(arg0, REGION_SEL(0x1C0, 0x1c8), int), arg1);
     }
 }
 static inline void merge_flush_func_0012F3D0(void) {} /* merge_units */
@@ -327,7 +328,7 @@ static inline void merge_flush_func_0012F5B0(void) {} /* merge_units */
 /* merge_units: begin func_0012F630 */
 #pragma push /* merge_units */
 typedef struct Cfg_F630 { char pad[0x24C]; int level; } Cfg_F630;
-typedef struct O_F630 { char pad[0xB4]; Cfg_F630* cfg; } O_F630;
+typedef struct O_F630 { char pad[REGION_SEL(0xB4, 0xbc)]; Cfg_F630* cfg; } O_F630;
 void cSFOini_GetKeyValue(char* buf);
 int sprintf(char*, const char*, ...);
 void printf(char*, int);

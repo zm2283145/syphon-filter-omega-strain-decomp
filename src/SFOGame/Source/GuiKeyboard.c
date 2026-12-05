@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0032ADE0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -105,7 +106,7 @@ static inline void merge_flush_func_0032AF70(void) {} /* merge_units */
 
 /* merge_units: begin GuiKeyboard_32AFE0 */
 #pragma push /* merge_units */
-typedef struct S_32AFE0 { char pad[0xE4]; int fE4; } S_32AFE0;
+typedef struct S_32AFE0 { char pad[REGION_SEL(0xE4, 0xec)]; int fE4; } S_32AFE0;
 typedef struct M_32AFE0 { char pad[0x20]; void* f20; } M_32AFE0;
 char D_004B8CB8[] = "onGainFocus"; 
 #if 0 /* merge_units */

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00169210 */
 #pragma push /* merge_units */
 #pragma push
@@ -394,7 +395,7 @@ extern "C" char * cMachine_ctor(char * arg0) {
     do {
         {
             AllocGuard g;
-        var_s1 = cMemMan_Allocate(0, 0x8A80, &D_0049C390, 0x97);
+        var_s1 = cMemMan_Allocate(0, REGION_SEL(0x8A80, 0xa300), &D_0049C390, REGION_SEL(0x97, 0x9b));
         }
         if (var_s1 != 0) {
             var_s1 = cFont_ctor(var_s1);

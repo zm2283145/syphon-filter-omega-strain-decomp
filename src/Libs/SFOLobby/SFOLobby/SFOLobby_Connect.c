@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* library prototypes shared by the blocks below (C linkage) */
 void *memcpy(void*, const void*, unsigned int);
 void *memset(void*, int, unsigned int);
@@ -89,7 +90,7 @@ int SFOLobby_MediusConnectMUIS(SFOLobby* self)
     LobbyConnectParams cfg;
     int out[2];
     int tries;
-    SFOLobby_GuiCallback(self, 2, 3);
+    SFOLobby_GuiCallback(self, 2, REGION_SEL(3, 0x6));
     tries = 0;
     memset(&cfg, 0, 0x100);
     memset(out, 0, 8);
@@ -354,7 +355,7 @@ int SFOLobby_MediusConnectMLS(SFOLobby* s)
     char buf[8];
     int n;
     LobbyPlayerInfo* info;
-    SFOLobby_GuiCallback(s, 2, 3);
+    SFOLobby_GuiCallback(s, 2, REGION_SEL(3, 6));
     n = 0;
     memset(&req, 0, sizeof(req));
     memset(buf, 0, sizeof(buf));
@@ -438,7 +439,7 @@ int SFOLobby_MediusConnectMAS(SFOLobby* self)
     LobbyConnectParams cfg;
     int out[2];
     int tries;
-    SFOLobby_GuiCallback(self, 2, 3);
+    SFOLobby_GuiCallback(self, 2, REGION_SEL(3, 0x6));
     tries = 0;
     memset(&cfg, 0, 0x100);
     memset(out, 0, 8);

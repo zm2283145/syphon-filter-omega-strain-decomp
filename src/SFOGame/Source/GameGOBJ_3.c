@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00212220 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -57,7 +58,7 @@ extern "C" void cPathedGOBJ_CreatePathedGobjInfo(Self_00212220* self)
         ok = 1;
     if (!ok || !D_005721D0) {
         if (!self->pD0) {
-            Shm_00212220* p = (Shm_00212220*)New_00212220(0x20, 0xB37);
+            Shm_00212220* p = (Shm_00212220*)New_00212220(0x20, REGION_SEL(0xB37, 0xb3b));
             if (p) {
                 p->f0 = 0;
                 p->f4 = 0;
@@ -77,7 +78,7 @@ extern "C" void cPathedGOBJ_CreatePathedGobjInfo(Self_00212220* self)
                 NetFreeObject(func_00211DA0());
             } else {
                 AllocGuard g;
-                cMemMan_Deallocate(0, p, D_004A4550, 0xB83);
+                cMemMan_Deallocate(0, p, D_004A4550, REGION_SEL(0xB83, 0xb87));
             }
             self->pD0 = 0;
         }
@@ -257,7 +258,7 @@ void cPathedGOBJ_PathedGobjCreationCallback(int d0, int arg1) {
                             Alloc_Lock(9);
                         }
                         g_ProfileLockDepth += 1;
-                        cMemMan_Deallocate(0, temp_s3, &D_004A4550, 0xB83);
+                        cMemMan_Deallocate(0, temp_s3, &D_004A4550, REGION_SEL(0xB83, 0xb87));
                         if (g_ProfileLockEnabled != 0) {
                             EnableIntc(9);
                         }

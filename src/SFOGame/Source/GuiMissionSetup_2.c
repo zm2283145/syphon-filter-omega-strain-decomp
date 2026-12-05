@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin GuiOnlineOfflineSelect_2A0F60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -125,7 +126,7 @@ int GuiMissionSetup_onMessage(Obj_2A1140* self, Ctl_2A1140* ctl, unsigned int ms
 {
     unsigned short m = msg;
 
-    if ((m == 27 || m == 26) && code == 11) {
+    if ((m == 27 || m == 26) && code == REGION_SEL(11, 0xc)) {
         GuiLobbyScreen_PushLobbyScreen(self, 1);
         return 1;
     }

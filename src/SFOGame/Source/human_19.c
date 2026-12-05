@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001A1C80 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -189,7 +190,7 @@ extern "C" void cHuman_GrabLedge(cHuman* self)
     callbackWaitDuration = RandRange(20, 40);
     {
         AllocGuard guard;
-        callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, 0x2349);
+        callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_SEL(0x2349, 0x235f));
     }
     if (callback) {
         callback->vt = D_004D9DE0;

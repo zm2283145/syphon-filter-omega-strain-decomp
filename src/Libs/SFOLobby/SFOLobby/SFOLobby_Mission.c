@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00442510 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -36,7 +37,7 @@ int SFOLobby_CheckMissionLobby(L442* l, int idx) {
         D_004976D0 = l->f1f38;
         l->f26a8 = 2;
     }
-    SFOLobby_SetError(l, 0, "SFOLobby_Mission.cc", 0x105);
+    SFOLobby_SetError(l, 0, "SFOLobby_Mission.cc", REGION_SEL(0x105, 0x109));
     return 1;
 }
 static inline void merge_flush_func_00442510(void) {} /* merge_units */

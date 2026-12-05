@@ -1,5 +1,6 @@
 #ifndef LOOSE05_TYPES_H
 #define LOOSE05_TYPES_H
+#include "region.h"
 
 /*
  * Types for loose functions in src/main/ between 0x0042B1F0 and 0x00476970
@@ -193,8 +194,8 @@ typedef struct Word4 {
 /* Lookup object with 256 byte-page pointers and separate inline storage. */
 typedef struct Lookup43FDD0 {
     int count;                     /* 0x000 */
-    char pad004[0x5C0 - 4];
-    unsigned char* pages[256];      /* 0x5C0 */
+    char pad004[REGION_SEL(0x5C0, 0x6C0) - 4];
+    unsigned char* pages[256];      /* 0x5C0 (PAL 0x6C0) */
 } Lookup43FDD0;
 
 #endif

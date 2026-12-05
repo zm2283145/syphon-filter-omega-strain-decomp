@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001AE430 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -102,7 +103,7 @@ extern "C" void cHuman_CreateGobjController(Act* a, unsigned char kind, int* ai,
         break;
     case 1:
         {
-            void* m = Alloc(0x1D0, 0xBCE);
+            void* m = Alloc(0x1D0, REGION_SEL(0xBCE, 0xbe4));
             if (m) m = cPlayer_ctor(m);
             cGOBJ_AttachController(a, m);
             a->b31FC = 1;
@@ -117,11 +118,11 @@ extern "C" void cHuman_CreateGobjController(Act* a, unsigned char kind, int* ai,
         break;
     case 2:
         if (ai) {
-            void* m = Alloc(0x1E0, 0xBD8);
+            void* m = Alloc(0x1E0, REGION_SEL(0xBD8, 0xbee));
             if (m) m = cNPC_ctor_cGOBJR_cObjectIdR_int(m, a, ai[0], ai[1]);
             cGOBJ_AttachController(a, m);
         } else {
-            void* m = Alloc(0x1E0, 0xBDE);
+            void* m = Alloc(0x1E0, REGION_SEL(0xBDE, 0xbf4));
             if (m) m = cNPC_ctor_cGOBJR(m, a);
             cGOBJ_AttachController(a, m);
         }

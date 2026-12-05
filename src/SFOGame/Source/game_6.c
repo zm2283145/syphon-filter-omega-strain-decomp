@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001363C0 */
 #pragma push /* merge_units */
 #pragma push
@@ -192,7 +193,7 @@ extern "C" void cGameSystem_InitAgentData(char * arg0) {
 
     if (D_004E9FF0 == 0) {
         D_004E9FF0 = 1;
-        cWeaponDB_LoadOnce(F_(arg0, 0x1E0, int));
+        cWeaponDB_LoadOnce(F_(arg0, REGION_SEL(0x1E0, 0x1e8), int));
         cMemCard_Init(&g_MemCard);
         cScriptInterpreter_CallFunction(&D_00555070, "awards::init", 0);
         var_s1 = 0;
@@ -200,18 +201,18 @@ extern "C" void cGameSystem_InitAgentData(char * arg0) {
         do {
             {
                 AllocGuard g;
-            var_s3 = cMemMan_Allocate(0, 0xB78, &D_0049A890, 0x186);
+            var_s3 = cMemMan_Allocate(0, 0xB78, &D_0049A890, REGION_SEL(0x186, 0x18c));
             }
             if (var_s3 != 0) {
                 var_s3 = cAgentData_ctor(var_s3);
             }
             var_s1 += 1;
-            F_(var_s0, 0x1C8, int) = var_s3;
+            F_(var_s0, REGION_SEL(0x1C8, 0x1d0), int) = var_s3;
             var_s0 += 4;
         } while (var_s1 < 4);
     }
     var_a2 = g_IsMultiplayer ? NetLocalId() : 0;
-    { int cur = F_(arg0, 0x1D8, int); if (var_a2 != cur) { int* pa = (int*)(arg0 + 0x1C8) + cur; int* pb = (int*)(arg0 + 0x1C8) + var_a2; int t = *pa; *pa = *pb; *pb = t; *(int*)(arg0 + 0x1D8) = var_a2; } }
+    { int cur = F_(arg0, REGION_SEL(0x1D8, 0x1e0), int); if (var_a2 != cur) { int* pa = (int*)(arg0 + REGION_SEL(0x1C8, 0x1d0)) + cur; int* pb = (int*)(arg0 + REGION_SEL(0x1C8, 0x1d0)) + var_a2; int t = *pa; *pa = *pb; *pb = t; *(int*)(arg0 + REGION_SEL(0x1D8, 0x1e0)) = var_a2; } }
 }
 static inline void merge_flush_func_00136710(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -313,7 +314,7 @@ extern int cWeaponDB_LoadLevelSpecific(int, int, int);
 
 /* Forwards (a1, a2) to cWeaponDB_LoadLevelSpecific on the object at +0x1E0; always returns 1. */
 int cGameSystem_LoadWeaponDB(char* self, int a1, int a2) {
-    cWeaponDB_LoadLevelSpecific(*(int*)(self + 0x1E0), a1, a2);
+    cWeaponDB_LoadLevelSpecific(*(int*)(self + REGION_SEL(0x1E0, 0x1e8)), a1, a2);
     return 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -325,7 +326,7 @@ static inline void merge_flush_func_00136A70(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct G1Ev G1Ev;
 typedef struct G1Ob {
-    char pad[0x50]; char state; char prevState; char pad2[0xE8 - 0x52]; void* anim;
+    char pad[REGION_SEL(0x50, 0x54)]; char state; char prevState; char pad2[0xE8 - 0x52 + REGION_SEL(0, 4)]; void* anim;
     char pad3[0x1C4 - 0xEC]; unsigned char f1C4; unsigned char f1C5; unsigned char f1C6;
 } G1Ob;
 extern int* cMessage_Name(G1Ev*);
@@ -371,7 +372,7 @@ static inline void merge_flush_func_00136A90(void) {} /* merge_units */
 #pragma opt_strength_reduction off
 struct E_00136BD0 { int f0; int f4; int f8; int fC; };
 struct L_00136BD0 { int f0; int n; E_00136BD0* arr; };
-struct O_00136BD0 { char pad[0x98]; L_00136BD0* l; };
+struct O_00136BD0 { char pad[REGION_SEL(0x98, 0xa0)]; L_00136BD0* l; };
 extern "C" { 
 #if 0 /* merge_units */
 extern char D_0049A890[];
@@ -394,7 +395,7 @@ extern "C" void cGameSystem_ClearNodeGroups(O_00136BD0* o)
         {
             AllocGuard g;
             if (l) { if (l) { if (l) std_vector_deleter_cArray_int_dtor_5(l, 0); } }
-            cMemMan_Deallocate(0, l, D_0049A890, 0x107);
+            cMemMan_Deallocate(0, l, D_0049A890, REGION_SEL(0x107, 0x10d));
         }
         o->l = 0;
     }
@@ -410,7 +411,7 @@ static inline void merge_flush_func_00136BD0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define D_0049A890 ((char*)&D_0049A890) /* merge_units */
 typedef struct Guard { int unk0; } Guard;
-typedef struct Holder90 { char pad[0x90]; void* resource; } Holder90;
+typedef struct Holder90 { char pad[REGION_SEL(0x90, 0x98)]; void* resource; } Holder90;
 #if 0 /* merge_units */
 extern void cTimerDisable_ctor(Guard* g);
 #endif /* merge_units */
@@ -451,7 +452,7 @@ void cGameSystem_ClearNodeList(Holder90* self)
         Guard g;
         cTimerDisable_ctor(&g);
         cArray_cNodePtr_dtor(res, -1);
-        cMemMan_Deallocate(0, res, D_0049A890, 0xFA);
+        cMemMan_Deallocate(0, res, D_0049A890, REGION_SEL(0xFA, 0x100));
         cTimerDisable_dtor(&g, -1);
         self->resource = 0;
     }

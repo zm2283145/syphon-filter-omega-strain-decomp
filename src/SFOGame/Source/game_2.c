@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001303F0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -21,7 +22,7 @@ int strncpy(...);
 extern char D_0049A890;
 extern unsigned char g_ProfileLockEnabled;
 }
-typedef struct PS0_001303F0 { char p0[172]; int fAC; } PS0_001303F0;
+typedef struct PS0_001303F0 { char p0[REGION_SEL(172, 0xb4)]; int fAC; } PS0_001303F0;
 #pragma push
 #pragma opt_common_subs off
 extern "C" void cGameSystem_QueueMovie(PS0_001303F0 *arg0, int arg1) {
@@ -34,7 +35,7 @@ extern "C" void cGameSystem_QueueMovie(PS0_001303F0 *arg0, int arg1) {
     if (arg0->fAC == NULL) {
         {
             AllocGuard g;
-        temp_s0 = (char *)(cMemMan_Allocate(0, 0x808, &D_0049A890, 0x9FD));
+        temp_s0 = (char *)(cMemMan_Allocate(0, 0x808, &D_0049A890, REGION_SEL(0x9FD, 0xa07)));
         }
         if (temp_s0 != NULL) {
             var_a1 = 0;
@@ -71,7 +72,7 @@ static inline void merge_flush_func_001303F0(void) {} /* merge_units */
 /* merge_units: begin func_00130520 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct O130 { char pad[0x3C]; char f3c[0x24]; char pad2; unsigned char b61; char pad3[0x4E]; void* fb0; } O130;
+typedef struct O130 { char pad[REGION_SEL(0x3C, 0x40)]; char f3c[0x24]; char pad2; unsigned char b61; char pad3[0x4E + REGION_SEL(0, 4)]; void* fb0; } O130;
 typedef struct H130 { int a[0x24]; } H130;
 extern "C" {
 extern int cSystemContainer_GetSystem(O130*, char*);
@@ -150,7 +151,7 @@ extern "C" void GameFlow_StartMovie(O130* o, void* name, unsigned char flag) {
         }
         {
             AllocGuard g;
-            p = cMemMan_Allocate(0, 0x238, D_0049A890, 0x9F3);
+            p = cMemMan_Allocate(0, 0x238, D_0049A890, REGION_SEL(0x9F3, 0x9fd));
         }
         if (p) p = cMoviePlayer_ctor(p, &hog, sel);
         o->fb0 = p;
@@ -214,22 +215,22 @@ extern "C" int cGameSystem_LoadHud(char * arg0) {
     int temp_s1;
     int var_s1;
 
-    temp_s1 = F_(arg0, 0xDC, int);
+    temp_s1 = F_(arg0, REGION_SEL(0xDC, 0xe4), int);
     if (temp_s1 != 0) {
         {
             AllocGuard g;
         cHud_dtor(temp_s1, -1);
-        cMemMan_Deallocate(0, temp_s1, &D_0049A890, 0x97D);
+        cMemMan_Deallocate(0, temp_s1, &D_0049A890, REGION_SEL(0x97D, 0x987));
         }
     }
     {
         AllocGuard g;
-    var_s1 = cMemMan_Allocate(0, 0x700, &D_0049A890, 0x97F);
+    var_s1 = cMemMan_Allocate(0, 0x700, &D_0049A890, REGION_SEL(0x97F, 0x989));
     }
     if (var_s1 != 0) {
-        var_s1 = cHud_ctor(var_s1, arg0 + 0x3C, "IARCADEN", "IAMAP");
+        var_s1 = cHud_ctor(var_s1, arg0 + REGION_SEL(0x3C, 0x40), "IARCADEN", "IAMAP");
     }
-    F_(arg0, 0xDC, int) = var_s1;
+    F_(arg0, REGION_SEL(0xDC, 0xe4), int) = var_s1;
     return 1;
 }
 #undef cMemMan_Allocate /* merge_units */
@@ -253,7 +254,7 @@ void cGameSystem_DestroySkeletons(char* self) {
     char buf[128];
     cSkeletonDataBank_Clear(D_0053BB70);
     sprintf(buf, D_0049AA00, "GAMEDATA");
-    cHogList_Close(self + 0x3C, buf);
+    cHogList_Close(self + REGION_SEL(0x3C, 0x40), buf);
 }
 static inline void merge_flush_func_00130950(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -265,7 +266,7 @@ static inline void merge_flush_func_00130950(void) {} /* merge_units */
 struct N_09A0 { char pad[0x18]; void* val; };
 struct It_09A0 { N_09A0* n; It_09A0() {} };
 struct E_09A0 { int a; E_09A0() {} };
-struct S_09A0 { char pad[0x70]; char map[4]; };
+struct S_09A0 { char pad[REGION_SEL(0x70, 0x78)]; char map[4]; };
 extern "C" {
 #if 0 /* merge_units */
 extern char D_0049A890[];
@@ -299,7 +300,7 @@ extern "C" void cGameSystem_DestroyAnimationSets(S_09A0* self)
         {
             AllocGuard g;
             cSkaAnimationSet_dtor(v, -1);
-            cMemMan_Deallocate(0, v, D_0049A890, 0x962);
+            cMemMan_Deallocate(0, v, D_0049A890, REGION_SEL(0x962, 0x96c));
         }
         std_red_black_tree_1_increment(&it);
     }

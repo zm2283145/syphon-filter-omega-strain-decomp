@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0040FF20 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -378,7 +379,7 @@ struct cSubtitleFont {
     unsigned char scale;
     char pad09A[2];
     int kernStride;
-    tGlyph glyphs[180];
+    tGlyph glyphs[REGION_SEL(180, 196)];
     unsigned char hasKern;
     signed char kern[1];
 };

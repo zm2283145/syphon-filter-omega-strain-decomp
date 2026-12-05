@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002C84B0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -763,7 +764,7 @@ void cGameFrontEnd_Restore(Self_002C9510* self)
         }
         cGameFrontEnd_OpenZeusHog(self);
         cWeaponDB_OpenWeaponsHog(g_WeaponDatabase);
-        cGameFrontEnd_LobbySendShutdownMessage(0x2003, 0, 0);
+        cGameFrontEnd_LobbySendShutdownMessage(REGION_SEL(0x2003, 0x2006), 0, 0);
         self->b37 = 0;
         self->b28 = 1;
         XLib_NextFrame(g_Video);

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00391020 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -91,7 +92,7 @@ extern "C" void cMan_AddDisguise(Self391020* self)
     {
         App391020* p = self->x2C14;
         AllocGuard g;
-        cMemMan_Deallocate(0, p, D_004BC310, 0x2DA);
+        cMemMan_Deallocate(0, p, D_004BC310, REGION_SEL(0x2DA, 0x2dc));
     }
     self->x2C14 = 0;
     cMan_SortParts(self);
@@ -158,7 +159,7 @@ extern "C" void cMan_RemoveCostume(Self391210* self)
         {
             App391210* p = self->x2C14;
             AllocGuard g;
-            cMemMan_Deallocate(0, p, D_004BC310, 0x2A8);
+            cMemMan_Deallocate(0, p, D_004BC310, REGION_SEL(0x2A8, 0x2aa));
         }
         self->x2C14 = 0;
         cMan_GetTextureIDs(self);
@@ -724,7 +725,7 @@ extern "C" Self92260* cMan_dtor(Self92260* self, short flag)
             {
                 App92260* p = self->saved;
                 AllocGuard g;
-                cMemMan_Deallocate(0, p, D_004BC310, 0x11F);
+                cMemMan_Deallocate(0, p, D_004BC310, REGION_SEL(0x11F, 0x121));
             }
             self->saved = 0;
             cMan_GetTextureIDs(self);

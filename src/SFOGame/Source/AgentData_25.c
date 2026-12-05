@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00337030 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -22,7 +23,7 @@
 extern "C" {
 char D_004B9988[] = "AgentData.cc";
 }
-DEFINE_NET_MSG_CLONE_PV(cNetAddObjectiveMsg_Clone, 0x28, D_004B9988, 0x3C4, D_004DE810, NMC_W(0x24))
+DEFINE_NET_MSG_CLONE_PV(cNetAddObjectiveMsg_Clone, 0x28, D_004B9988, REGION_SEL(0x3C4, 0x3c8), D_004DE810, NMC_W(0x24))
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00337030(void) {}
 #pragma pop /* merge_units */

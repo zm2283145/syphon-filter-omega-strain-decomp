@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001B4960 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -62,7 +63,7 @@ extern "C" void cHuman_NetDeactivate(Act* a)
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
-        cMemMan_Deallocate(0, o, &D_0049D8D0, 0x456);
+        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_SEL(0x456, 0x45b));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3310 = 0;
@@ -72,7 +73,7 @@ extern "C" void cHuman_NetDeactivate(Act* a)
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
-        cMemMan_Deallocate(0, o, &D_0049D8D0, 0x45B);
+        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_SEL(0x45B, 0x460));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3314 = 0;
@@ -338,7 +339,7 @@ extern "C" void cHuman_NetActivate(Act_001B4F40* a)
                 void* m;
                 if (g_ProfileLockEnabled) Alloc_Lock(9);
                 g_ProfileLockDepth++;
-                m = cMemMan_Allocate(0, 0x220, D_0049D8D0, 0x4BA);
+                m = cMemMan_Allocate(0, 0x220, D_0049D8D0, REGION_SEL(0x4BA, 0x4bf));
                 if (g_ProfileLockEnabled) EnableIntc(9);
                 g_ProfileLockDepth--;
                 if (m) m = cNetNPC_ctor(m, a->p3584 ? a->p3584 : 0, a);

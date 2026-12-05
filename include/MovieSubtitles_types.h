@@ -1,5 +1,6 @@
 #ifndef MOVIESUBTITLES_TYPES_H
 #define MOVIESUBTITLES_TYPES_H
+#include "region.h"
 
 /* Four-float colour/vector. */
 typedef struct SubVec4 {
@@ -46,7 +47,7 @@ typedef struct SubtitleOwner {
 } SubtitleOwner;
 
 typedef struct SubtitleTransformEntry {
-    char pad00[0x134];
+    char pad00[0x134 + REGION_SEL(0, 0x64)]; /* PAL entries hold one more 100-byte text row */
     float unk134;
     char pad138[8];
 } SubtitleTransformEntry;

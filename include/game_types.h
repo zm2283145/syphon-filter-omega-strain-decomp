@@ -1,5 +1,6 @@
 #ifndef GAME_TYPES_H
 #define GAME_TYPES_H
+#include "region.h"
 
 /*
  * Provisional types for src/main/game. Field names are placeholders (unkXX)
@@ -40,9 +41,9 @@ typedef struct GameTimerService {
     int unk6E0;   /* set to -1.0f (bit pattern) on level/stats reset */
 } GameTimerService;
 
-/* Record with four 16-byte name slots at +0xF0 and an int array at +0x130. */
+/* Record with four 16-byte name slots at +0xF0 (PAL +0xF8) and an int array at +0x130 (PAL +0x138). */
 typedef struct NameSlotTable {
-    char pad0[0xF0];
+    char pad0[REGION_SEL(0xF0, 0xF8)];
     char names[4][16];
     int values[1];   /* +0x130, length unknown */
 } NameSlotTable;

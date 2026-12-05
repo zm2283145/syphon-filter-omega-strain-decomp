@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0043FA40 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -85,7 +86,7 @@ int cWeaponVisChangeMsg_v03(void) {
 typedef struct Map_FBB0 {
     int count;
     unsigned short chars[0xDE];
-    unsigned char buf[4][0x100];
+    unsigned char buf[REGION_SEL(4, 5)][0x100];
     unsigned char* pages[256];
 } Map_FBB0;
 
@@ -125,7 +126,7 @@ int CharMap_Load(Map_FBB0* m, const char* path)
     for (j = 0; j < m->count; j++) {
         unsigned short c = m->chars[j];
         if (!m->pages[c >> 8]) {
-            if (n == 4) {
+            if (n == REGION_SEL(4, 5)) {
                 cFileIO_dtor(&f, -1);
                 return 0;
             }

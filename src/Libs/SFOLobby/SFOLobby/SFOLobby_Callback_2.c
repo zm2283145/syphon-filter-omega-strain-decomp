@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00446340 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -859,16 +860,16 @@ void SFOLobby_Callback_AccountLogin(int d0, int d1, int d2, LobbyLoginReply *src
         case MediusSuccess:
             break;
         case MediusInvalidPassword:
-            SFOLobby_SetError(D_00585E60, 0x3A, &D_004C0CB0, 0x2D0);
+            SFOLobby_SetError(D_00585E60, REGION_SEL(0x3A, 0x3b), &D_004C0CB0, 0x2D0);
             break;
         case MediusAccountNotFound:
-            SFOLobby_SetError(D_00585E60, 0x3B, &D_004C0CB0, 0x2E0);
+            SFOLobby_SetError(D_00585E60, REGION_SEL(0x3B, 0x3c), &D_004C0CB0, 0x2E0);
             break;
         case MediusPlayerNotPrivileged:
             SFOLobby_SetError(D_00585E60, 1, &D_004C0CB0, 0x2EB);
             break;
         case MediusAccountLoggedIn:
-            SFOLobby_SetError(D_00585E60, 0x3C, &D_004C0CB0, 0x2F6);
+            SFOLobby_SetError(D_00585E60, REGION_SEL(0x3C, 0x3d), &D_004C0CB0, 0x2F6);
             break;
         case MediusDMEError:
             SFOLobby_SetError(D_00585E60, 1, &D_004C0CB0, 0x301);

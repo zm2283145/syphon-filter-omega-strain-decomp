@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003EA340 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -21,7 +22,7 @@ extern "C" P3EA340* cMemCard_dtor(P3EA340* self, short deleteFlag)
         void* p = self->allocation;
         if (p) {
             AllocGuard guard;
-            cMemMan_Deallocate(0, p, "MemCard.hh", 0x9B);
+            cMemMan_Deallocate(0, p, "MemCard.hh", REGION_SEL(0x9B, 0x9c));
         }
         if (deleteFlag > 0)
             operator_delete(self);

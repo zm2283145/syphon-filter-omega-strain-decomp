@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002C7D90 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -273,7 +274,7 @@ extern "C" void FrontEnd_StopSplashThread(Obj81D0* o)
         {
             void* p = g_SplashThreadStack;
             AllocGuard guard;
-            cMemMan_Deallocate(0, p, "gameFrontEnd.cc", 0x89C);
+            cMemMan_Deallocate(0, p, "gameFrontEnd.cc", REGION_SEL(0x89C, 0x94c));
         }
         g_SplashThreadStack = 0;
         o->active = 0;
@@ -327,7 +328,7 @@ extern "C" void FrontEnd_StartSplashThread(Obj82F0* o)
         int size = (*(int*)dat_0048C340) + 0x10;
         {
             AllocGuard guard;
-            p = cMemMan_Allocate(0, size, D_004ACF10, 0x862);
+            p = cMemMan_Allocate(0, size, D_004ACF10, REGION_SEL(0x862, 0x912));
         }
         tp.status = 0x10;
         g_SplashThreadStack = p;

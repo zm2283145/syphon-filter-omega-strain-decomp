@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00166190 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -70,7 +71,7 @@ void cMachine_UnloadLoadingScreen(PS0_00166190 *arg0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
-        cMemMan_Deallocate(0, h, &D_0049C390, 0x7F3);
+        cMemMan_Deallocate(0, h, &D_0049C390, REGION_SEL(0x7F3, 0x82d));
         if (g_ProfileLockEnabled != 0) {
             EnableIntc(9);
         }
@@ -85,7 +86,7 @@ void cMachine_UnloadLoadingScreen(PS0_00166190 *arg0) {
             }
             g_ProfileLockDepth += 1;
             cHudLoading_dtor(h, -1);
-            cMemMan_Deallocate(0, h, &D_0049C390, 0x7FD);
+            cMemMan_Deallocate(0, h, &D_0049C390, REGION_SEL(0x7FD, 0x837));
             if (g_ProfileLockEnabled != 0) {
                 EnableIntc(9);
             }
@@ -156,7 +157,7 @@ void cMachine_SetLoadingScreen(PS0_00166430 *arg0, int d1, int arg2) {
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
-            var_s2 = cMemMan_Allocate(0, 0x3C, &D_0049C390, 0x7A9);
+            var_s2 = cMemMan_Allocate(0, 0x3C, &D_0049C390, REGION_SEL(0x7A9, 0x7e3));
             if (g_ProfileLockEnabled != 0) {
                 EnableIntc(9);
             }
@@ -255,7 +256,7 @@ void RegisterVBLANKThread(void *fn) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    mem = cMemMan_Allocate(0, size, &D_0049C390, 0x770);
+    mem = cMemMan_Allocate(0, size, &D_0049C390, REGION_SEL(0x770, 0x7aa));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }

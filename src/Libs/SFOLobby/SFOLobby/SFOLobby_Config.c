@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* library prototypes shared by the blocks below (C linkage) */
 #include "SFOLobby_helpers.h"
 void *memcpy();
@@ -562,7 +563,7 @@ int SFOLobby_ConfigScreenStart(SFOLobby *self, int arg1, LobbyArray *netConfigs,
         self->universeList = 0;
     }
     if (SFOLibInit_RequestEzNetConfig(1) == 0) {
-        SFOLobby_SetError(self, 0x2E, &D_004C0D70, 0x44);
+        SFOLobby_SetError(self, 0x2E, &D_004C0D70, REGION_SEL(0x44, 0xd9));
         return 0;
     }
     self->outList2404 = list2404;
@@ -570,7 +571,7 @@ int SFOLobby_ConfigScreenStart(SFOLobby *self, int arg1, LobbyArray *netConfigs,
     self->universeList = (LobbyArray *) universes;
     SFOLobbyList_AllocList(self->universeList, 0x10, 0x10, sizeof(LobbyUniverseEntry));
     self->netConfigList = netConfigs;
-    SFOLobbyList_AllocList(self->netConfigList, 0x10, 0x10, 0x13C0);
+    SFOLobbyList_AllocList(self->netConfigList, 0x10, 0x10, REGION_SEL(0x13C0, 0x1440));
     if (SFOLobby_ConfigGetList(self, 0) == 0) {
         a = self->outList2404;
         if (a != 0) {

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00132E50 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -20,7 +21,7 @@ struct Env { char pad0[0xC]; Fog* fog; unsigned char b10; char pad11[0xB]; float
 struct Cam { char pad0[0x60]; float x60; };
 struct CamHolder { char pad0[8]; Cam* cam; };
 struct World {
-    char pad0[0x84];
+    char pad0[REGION_SEL(0x84, 0x8c)];
     Env* env;
     char pad88[0xCC - 0x88];
     CamHolder* ch;

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00130AE0 */
 #pragma push /* merge_units */
 /*
@@ -49,12 +50,12 @@ extern "C" void cGameSystem_RemoveVUMGOBJNames(S_00130B10* self)
     int i;
     for (i = 0; i < self->n; i++) {
         E_00130B10* e = self->arr[i];
-        Free_00130B10(e->a, 0x948);
-        Del_00130B10(e->b, 0x94B);
+        Free_00130B10(e->a, REGION_SEL(0x948, 0x952));
+        Del_00130B10(e->b, REGION_SEL(0x94B, 0x955));
         e->a = 0;
         e->b = 0;
         e->x0 = 0;
-        Free_00130B10(e, 0x950);
+        Free_00130B10(e, REGION_SEL(0x950, 0x95a));
     }
     self->n = 0;
     std_vector_pod_int_reserve(self->m2C, 0x100);
@@ -109,7 +110,7 @@ void cGameSystem_AddVUMGOBJ(int arg0, int arg1, int arg2, int arg3) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    temp_s3_2 = (char *)(cMemMan_Allocate(0, temp_s3, &D_0049A890, 0x92C));
+    temp_s3_2 = (char *)(cMemMan_Allocate(0, temp_s3, &D_0049A890, REGION_SEL(0x92C, 0x936)));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }
@@ -122,7 +123,7 @@ void cGameSystem_AddVUMGOBJ(int arg0, int arg1, int arg2, int arg3) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
-        var_s4 = (char *)(cMemMan_Allocate(0, temp_s4, &D_0049A890, 0x933));
+        var_s4 = (char *)(cMemMan_Allocate(0, temp_s4, &D_0049A890, REGION_SEL(0x933, 0x93d)));
         if (g_ProfileLockEnabled != 0) {
             EnableIntc(9);
         }
@@ -133,7 +134,7 @@ void cGameSystem_AddVUMGOBJ(int arg0, int arg1, int arg2, int arg3) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    temp_s2 = (char *)(cMemMan_Allocate(0, 0xC, &D_0049A890, 0x937));
+    temp_s2 = (char *)(cMemMan_Allocate(0, 0xC, &D_0049A890, REGION_SEL(0x937, 0x941)));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }
@@ -244,7 +245,7 @@ public:
     bool IsActive() { return b2D && b2C && !b2E; }
 };
 typedef struct AlNode_r { struct AlNode_r* next; struct AlNode_r* prev; AlObj_r* obj; } AlNode_r;
-typedef struct AlList_r { char pad[0xC4]; int list; int padC8; AlNode_r* head; } AlList_r;
+typedef struct AlList_r { char pad[REGION_SEL(0xC4, 0xcc)]; int list; int padC8; AlNode_r* head; } AlList_r;
 struct AlEq_r { char c; };
 struct AlPred_r { AlEq_r op; AlObj_r** ref; AlPred_r(const AlEq_r& e, AlObj_r** r) : op(e), ref(r) {} };
 extern "C" {
@@ -304,7 +305,7 @@ public:
     int id;
 };
 typedef struct AlNode_f3 { struct AlNode_f3* next; struct AlNode_f3* prev; AlObj_f3* obj; } AlNode_f3;
-typedef struct AlList_f3 { char pad[0xC4]; int list; int padC8; AlNode_f3* head; } AlList_f3;
+typedef struct AlList_f3 { char pad[REGION_SEL(0xC4, 0xcc)]; int list; int padC8; AlNode_f3* head; } AlList_f3;
 extern "C" {
 #if 0 /* merge_units */
 extern AlObj_f3* D_00583878;
@@ -371,7 +372,7 @@ public:
     int id;
 };
 struct C_1320 { int pad0; int pad4; Obj_1320* cur; };
-struct S_1320 { char pad[0xC4]; int list; int pad8; C_1320* ctl; };
+struct S_1320 { char pad[REGION_SEL(0xC4, 0xcc)]; int list; int pad8; C_1320* ctl; };
 extern "C" {
 #if 0 /* merge_units */
 extern Obj_1320* D_00583878;

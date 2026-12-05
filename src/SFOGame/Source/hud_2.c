@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00241C70 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -40,7 +41,7 @@ int LoadInterface_charP_cHogListR(char *arg0, int arg1) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    var_s0 = cMemMan_Allocate(0, 8, &D_004A7210, 0x6F1);
+    var_s0 = cMemMan_Allocate(0, 8, &D_004A7210, REGION_SEL(0x6F1, 0x6f4));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }

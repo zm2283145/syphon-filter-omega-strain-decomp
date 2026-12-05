@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002A45A0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -56,12 +57,12 @@ extern "C" O002A45A0* GuiEquipmentSetup_dtor(O002A45A0* self, short del)
     if (self) {
         int i;
         self->vt = D_004DD7C0;
-        Del002A45A0(self->p58, 0x108);
+        Del002A45A0(self->p58, REGION_SEL(0x108, 0x113));
         for (i = 0; i < 4; i++) {
             self->items[i]->h2420 = 0;
             self->items[i]->x2C74 = 0;
             self->items[i]->v22(1);
-            Del002A45A0(self->items[i], 0x10E);
+            Del002A45A0(self->items[i], REGION_SEL(0x10E, 0x119));
         }
         D_00506500 = 0;
         GuiWidget_dtor(self, 0);
@@ -444,7 +445,7 @@ extern "C" SelfT* GuiEquipmentSetup_ctor(SelfT* p0)
     if (D_00493A60 == -1) D_00493A60 = 1;
     {
         void* p;
-        p = Alloc(0x68, 0x8A);
+        p = Alloc(0x68, REGION_SEL(0x8A, 0x95));
         if (p) {
             G(p, 0, 9, 0);
             *(char**)p = D_004DA470;
@@ -483,7 +484,7 @@ extern "C" SelfT* GuiEquipmentSetup_ctor(SelfT* p0)
         { V4CT v(4.2f, 5.0f, -2.0f, 1.0f); QAsgB(&self->manPos[3], &v); }
         for (i = 0; i < 4; i++) {
             {
-                p = (ModelT*)Alloc(0x3030, 0x97);
+                p = (ModelT*)Alloc(0x3030, REGION_SEL(0x97, 0xa2));
                 if (p) {
                     x = i;
                     p = cSKM_GOBJ_ctor_cObjectIdR(p, &x);

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00262E00 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -372,13 +373,13 @@ extern "C" void cAirTaser_Release(HeldItem_263080* s)
             HNode_263080* it = details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_6(&s->head)->next;
             while (it != End2263(&s->list)) {
                 void* p = it->data;
-                Del_263080(p, 0x295);
+                Del_263080(p, REGION_SEL(0x295, 0x298));
                 it = Erase1263(&s->list, it);
             }
         }
         if (s->pC0) {
             void* p = s->pC0;
-            Del_263080(p, 0x29B);
+            Del_263080(p, REGION_SEL(0x29B, 0x29E));
 
             s->pC0 = 0;
         }
@@ -391,7 +392,7 @@ extern "C" void cAirTaser_Release(HeldItem_263080* s)
             cGameSystem_PopWeaponCam(g_Game);
             if (Handle_Get(s)) {
                 if (s->bBC) {
-                    Handle_Ptr(s)->f100(s->actor, 1, 4, 0, 0, 0, 10000.0f);
+                    Handle_Ptr(s)->f100(s->actor, 1, REGION_SEL(4, 0), 0, 0, 0, 10000.0f);
                 } else if (s->bBD) {
                     HTarget_263080* t;
                     if (s->actor->f14) {

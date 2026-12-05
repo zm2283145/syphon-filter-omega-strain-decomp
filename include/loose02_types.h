@@ -1,5 +1,6 @@
 #ifndef LOOSE02_TYPES_H
 #define LOOSE02_TYPES_H
+#include "region.h"
 
 /*
  * Provisional types for loose functions directly under src/main/ (batch loose_02).
@@ -159,7 +160,7 @@ typedef struct GuiOnlineConnect {
     int unk8C;                      /* 0x8C */
     int unk90;                      /* 0x90 */
     unsigned char unk94;            /* 0x94 */
-    char pad95[3];
+    char pad95[3 + REGION_SEL(0, 0x10)]; /* PAL: 0x10 more bytes, later fields +0x10 */
     GuiSlot slots[3];               /* 0x98 */
     int unkEC;                      /* 0xEC */
     char padF0[4];

@@ -1,0 +1,30 @@
+#ifndef REGION_H
+#define REGION_H
+
+/*
+ * Region selection (docs/region_pal_matching.md).
+ *
+ * The default build is the US release (SCUS_972.64). Compiling with -DSFO_PAL
+ * selects the PAL release (SCES_520.33); tools/region_match.py does that per unit
+ * and compares the functions with the PAL executable.
+ *
+ * Only macros live here, so including this header never changes US code.
+ *
+ *   REGION_SEL(us, pal)  the US or the PAL value of an expression (offset, line, size, ...)
+ *   REGION_PAL           1 in the PAL build, 0 otherwise (for #if blocks)
+ */
+
+#define REGION_US_ID  0
+#define REGION_PAL_ID 1
+
+#ifdef SFO_PAL
+#define REGION REGION_PAL_ID
+#define REGION_PAL 1
+#define REGION_SEL(us, pal) (pal)
+#else
+#define REGION REGION_US_ID
+#define REGION_PAL 0
+#define REGION_SEL(us, pal) (us)
+#endif
+
+#endif /* REGION_H */

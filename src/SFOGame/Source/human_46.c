@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001B9D50 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -304,7 +305,7 @@ static inline void merge_flush_func_001BA510(void) {} /* merge_units */
 /* merge_units: begin func_001BA590 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-DEFINE_NET_MSG_CLONE_PV(cNetUpdateStatsMsg_Clone_void, 0x2C, D_0049D8D0, 0x4222, D_004DA990, NMC_W(0x24); NMC_B(0x28); NMC_B(0x29))
+DEFINE_NET_MSG_CLONE_PV(cNetUpdateStatsMsg_Clone_void, 0x2C, D_0049D8D0, REGION_SEL(0x4222, 0x4262), D_004DA990, NMC_W(0x24); NMC_B(0x28); NMC_B(0x29))
 static inline void merge_flush_func_001BA590(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BA590 */
@@ -330,7 +331,7 @@ static inline void merge_flush_func_001BA6B0(void) {} /* merge_units */
 /* merge_units: begin func_001BA6F0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-DEFINE_NET_MSG_CLONE(cNetForceHolsterMsg_Clone, 0x28, D_0049D8D0, 0x4532, D_004DA9B0, NMC_UB(0x24))
+DEFINE_NET_MSG_CLONE(cNetForceHolsterMsg_Clone, 0x28, D_0049D8D0, REGION_SEL(0x4532, 0x4572), D_004DA9B0, NMC_UB(0x24))
 static inline void merge_flush_func_001BA6F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BA6F0 */
@@ -359,7 +360,7 @@ static inline void merge_flush_func_001BA800(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" { char D_0049ED98[] = "human.cc"; }
-DEFINE_NET_MSG_CLONE(cNetUpdateStatsMsg_Clone_void_2, 0x28, D_0049ED98, 0x2FCE, D_004DA9D0, NMC_B(0x24); NMC_B(0x25))
+DEFINE_NET_MSG_CLONE(cNetUpdateStatsMsg_Clone_void_2, 0x28, D_0049ED98, REGION_SEL(0x2FCE, 0x2fe4), D_004DA9D0, NMC_B(0x24); NMC_B(0x25))
 static inline void merge_flush_func_001BA860(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BA860 */

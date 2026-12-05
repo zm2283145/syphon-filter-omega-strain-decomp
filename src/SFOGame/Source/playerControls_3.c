@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002472E0 */
 #pragma push /* merge_units */
 /*
@@ -50,7 +51,7 @@ extern "C" void cPlayerControls_KillPickup(E4Own* o)
         {
             AllocGuard g;
             cPickupMenu_dtor(p, -1);
-            cMemMan_Deallocate(0, p, "playerControls.cc", 0xF29);
+            cMemMan_Deallocate(0, p, "playerControls.cc", REGION_SEL(0xF29, 0xf72));
         }
         o->buf = 0;
     }

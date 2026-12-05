@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0037C870 */
 #pragma push /* merge_units */
 /* XLib_ApplyContext (0x0037C870, 4388 B): lanes W2 + X1, 2026-11-02. MATCH with mw38.
@@ -898,21 +899,21 @@ extern "C" void Renderer_Teardown(S_0037E320* self)
     }
     { int j; for (j = 0; j < 2; j++) {
         E2_0037E320* e = &self->e2[j];
-        Free_0037E320(e->a, 0x23E);
-        Free_0037E320(e->c, 0x242);
-        Free_0037E320(e->d, 0x243);
-        Free_0037E320(e->e, 0x244);
+        Free_0037E320(e->a, REGION_SEL(0x23E, 0x247));
+        Free_0037E320(e->c, REGION_SEL(0x242, 0x24b));
+        Free_0037E320(e->d, REGION_SEL(0x243, 0x24c));
+        Free_0037E320(e->e, REGION_SEL(0x244, 0x24d));
         e->a = 0;
         e->b = 0;
         e->c = 0;
         e->d = 0;
         e->e = 0;
     }}
-    Free_0037E320(self->p103C, 0x24C);
+    Free_0037E320(self->p103C, REGION_SEL(0x24C, 0x255));
     self->p103C = 0;
-    DelA_0037E320(self->p1058, 0x24F);
+    DelA_0037E320(self->p1058, REGION_SEL(0x24F, 0x258));
     self->p1058 = 0;
-    DelV_0037E320(self->p105C, 0x251);
+    DelV_0037E320(self->p105C, REGION_SEL(0x251, 0x25a));
     self->p105C = 0;
     XLib_DeferDeleteDmaData(self, 1);
     self->flags = -1;

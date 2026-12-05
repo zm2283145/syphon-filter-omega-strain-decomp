@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00133330 */
 #pragma push /* merge_units */
 /*
@@ -23,7 +24,7 @@ static inline void merge_flush_func_00133330(void) {} /* merge_units */
 
 /* merge_units: begin func_00133340 */
 #pragma push /* merge_units */
-typedef struct World_133340 { char pad[0x1E8]; unsigned long long last; } World_133340;
+typedef struct World_133340 { char pad[REGION_SEL(0x1E8, 0x1f0)]; unsigned long long last; } World_133340;
 extern int g_TimerAccum;
 extern unsigned long long g_TickCounter64;
 extern float _f_ulltof(unsigned long long x);

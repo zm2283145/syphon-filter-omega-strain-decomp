@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00368F60 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -188,7 +189,7 @@ static inline int FileHal_ReadInline(FileHalFile* o, void* dst, int size, int po
         {
             int n = o->bufSize;
             AllocGuard g;
-            p = cMemMan_Allocate(0, n, D_004BBDD0, 0xAA);
+            p = cMemMan_Allocate(0, n, D_004BBDD0, REGION_SEL(0xAA, 0xAE));
         }
         o->buf = p;
         ret = cFileIO_ReadFile(o, pos);
@@ -199,7 +200,7 @@ static inline int FileHal_ReadInline(FileHalFile* o, void* dst, int size, int po
         {
             void* q = o->buf;
             AllocGuard g;
-            cMemMan_Deallocate(0, q, D_004BBDD0, 0xB3);
+            cMemMan_Deallocate(0, q, D_004BBDD0, REGION_SEL(0xB3, 0xB7));
         }
         o->bufSize = 0;
     } else {
@@ -235,7 +236,7 @@ int cFileIO_Read_void(FileHalFile* o)
         cap = o->bufSize;
         {
             AllocGuard guard;
-            p = cMemMan_Allocate(0, cap, D_004BBDD0, 0x87);
+            p = cMemMan_Allocate(0, cap, D_004BBDD0, REGION_SEL(0x87, 0x8b));
         }
         o->buf = p;
         o->ownsBuf = 1;
@@ -264,7 +265,7 @@ static inline void FileHal_CloseInline(FileHalFile* s)
             if (p) {
                 {
                     AllocGuard g;
-                    cMemMan_Deallocate(0, p, D_004BBDD0, 0x1DD);
+                    cMemMan_Deallocate(0, p, D_004BBDD0, REGION_SEL(0x1DD, 0x1EE));
                 }
                 s->bufSize = 0;
             }

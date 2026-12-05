@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0044E060 */
 #pragma push /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
@@ -283,20 +284,20 @@ int SFOLobby_JoinGame(SFOLobby* s, int id) {
     LobbyGame* g;
 
     if (id == 0) {
-        SFOLobby_SetError(s, 0x33, D_004C0F00, 0x198);
+        SFOLobby_SetError(s, REGION_SEL(0x33, 0x34), D_004C0F00, 0x198);
         return 0;
     }
     SFOLobby_GetGameInfo(s, id);
     g = FindGame(s, id);
     if (g == NULL) {
-        SFOLobby_SetError(s, 0x33, D_004C0F00, 0x1A1);
+        SFOLobby_SetError(s, REGION_SEL(0x33, 0x34), D_004C0F00, 0x1A1);
         return 0;
     }
     if (g->status != 1) {
         if (g->status == 3) {
-            SFOLobby_SetError(s, 0x39, D_004C0F00, 0x1A9);
+            SFOLobby_SetError(s, REGION_SEL(0x39, 0x3a), D_004C0F00, 0x1A9);
         } else {
-            SFOLobby_SetError(s, 0x38, D_004C0F00, 0x1AB);
+            SFOLobby_SetError(s, REGION_SEL(0x38, 0x39), D_004C0F00, 0x1AB);
         }
         return 0;
     }
@@ -314,24 +315,24 @@ int SFOLobby_JoinGame(SFOLobby* s, int id) {
             }
         }
         if (acc->f34 == 3 || acc->f34 == 4) {
-            SFOLobby_SetError(s, 0x35, D_004C0F00, 0x1C5);
+            SFOLobby_SetError(s, REGION_SEL(0x35, 0x36), D_004C0F00, 0x1C5);
             return 0;
         }
         if (type == 3 && (unsigned)acc->f34 < 2) {
-            SFOLobby_SetError(s, 0x35, D_004C0F00, 0x1CA);
+            SFOLobby_SetError(s, REGION_SEL(0x35, 0x36), D_004C0F00, 0x1CA);
             return 0;
         }
         if (type == 4 && acc->f34 == 0) {
-            SFOLobby_SetError(s, 0x35, D_004C0F00, 0x1CF);
+            SFOLobby_SetError(s, REGION_SEL(0x35, 0x36), D_004C0F00, 0x1CF);
             return 0;
         }
     }
     if (type == 2 && SFOLobby_CellContainsAgent(s, g->worldId, 1) == 0) {
-        SFOLobby_SetError(s, 0x36, D_004C0F00, 0x1E3);
+        SFOLobby_SetError(s, REGION_SEL(0x36, 0x37), D_004C0F00, 0x1E3);
         return 0;
     }
     if (type == 1 && SFOLobby_ContactListContainsAgent(s, g->worldId, 1) == 0) {
-        SFOLobby_SetError(s, 0x37, D_004C0F00, 0x1EB);
+        SFOLobby_SetError(s, REGION_SEL(0x37, 0x38), D_004C0F00, 0x1EB);
         return 0;
     }
     SFOLobby_StatsCallback(s, 2, &D_00585E90);
@@ -368,7 +369,7 @@ int SFOLobby_JoinGame(SFOLobby* s, int id) {
     }
     s->busy = 0;
     if (((LobbyReply*)s->reply1C30)->statusCode != 0) {
-        SFOLobby_SetError(s, 0x38, D_004C0F00, 0x234);
+        SFOLobby_SetError(s, REGION_SEL(0x38, 0x39), D_004C0F00, 0x234);
         return 0;
     }
     Net_StartSessionSingleTry(s->reply1C30 + 0x20);
@@ -447,7 +448,7 @@ int SFOLobby_CreateGame(char* self, int a1, int a2, int a3)
     char id[8];
     sprintf(id, D_004C0F18, (unsigned int)F_(self, 0x207C, int));
     if (SFOMGCL_Startup(self + 0x1FFC, id, F_(self, 0x1EAC, int), KM_GetSoftwareID())) {
-        SFOLobby_SetError(self, 0x31, D_004C0F00, 0xF2);
+        SFOLobby_SetError(self, REGION_SEL(0x31, 0x32), D_004C0F00, 0xF2);
         return 0;
     }
     F_(self, 0x26A0, char) = 0;
@@ -456,7 +457,7 @@ int SFOLobby_CreateGame(char* self, int a1, int a2, int a3)
     D_00584520 = D_005721A8;
     sprintf(buf, D_004C0F20, self + 0x243D, a2, a1, a3, F_(self, 0x2480, int));
     if (!SFOMGCL_CreateGameOnSelf(buf, (char*)&D_00585E70, D_004C0F30, F_(self, 0x1EA8, int), a2, 1, a1, 0, 0, 0, 0, 0, 2)) {
-        SFOLobby_SetError(self, 0x32, D_004C0F00, 0x152);
+        SFOLobby_SetError(self, REGION_SEL(0x32, 0x33), D_004C0F00, 0x152);
         return 0;
     }
     SFOLobby_StatsCallback(self, 1, D_00585E90);

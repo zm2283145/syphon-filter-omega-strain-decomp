@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002994B0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -238,12 +239,12 @@ extern int D_005383C0;
 
 void GuiGameOptions_RevertProscan(int arg0, int arg1) {
     F_(arg0, 0x78, int) = 0;
-    F_(arg0, 0xD8, int) = 0;
+    F_(arg0, REGION_SEL(0xD8, 0xdc), int) = 0;
     GuiGameOptions_SetValues(arg0, 0x800);
     cGameFrontEnd_Suspend(D_004FFC04, 1);
-    cGameOptions_Apply(arg0 + 0xB8, 0x800);
+    cGameOptions_Apply(arg0 + REGION_SEL(0xB8, 0xbc), 0x800);
     cGameFrontEnd_Restore(D_004FFC04);
-    D_005383C0 = (int) (F_(arg0, 0xD4, float) * D_004C1FC8) & 0xFF;
+    D_005383C0 = (int) (F_(arg0, REGION_SEL(0xD4, 0xd8), float) * D_004C1FC8) & 0xFF;
     if (arg1 != 0) {
         cGameFrontEnd_PopMessageBox(D_004FFC04, F_(arg0, 0x48, int));
     }
@@ -291,7 +292,7 @@ static inline void merge_flush_func_00299780(void) {} /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 typedef struct Widget { char pad[0x14]; unsigned short flags; } Widget;
 typedef struct Menu299 {
-    char pad[0x8C];
+    char pad[REGION_SEL(0x8C, 0x90)];
     Widget* widgets[4];
     void* items[4];
     Widget* cursor;
@@ -411,7 +412,7 @@ void GuiGameOptions_UpdateHints(int arg0) {
     if (F_(arg0, 0x400, unsigned char) != 0) {
         temp_a1 = F_(arg0, 0x80, int);
         if (temp_a1 != NULL) {
-            if (F_(arg0, 0xB4, int) != 3) {
+            if (F_(arg0, REGION_SEL(0xB4, 0xb8), int) != 3) {
                 F_(temp_a1, 0x14, unsigned short) = (unsigned short) (F_(temp_a1, 0x14, unsigned short) | 2);
             } else {
                 F_(temp_a1, 0x14, unsigned short) = (unsigned short) (F_(temp_a1, 0x14, unsigned short) & 0xFFFD);
@@ -419,14 +420,14 @@ void GuiGameOptions_UpdateHints(int arg0) {
         }
         temp_a1_2 = F_(arg0, 0x84, int);
         if (temp_a1_2 != NULL) {
-            if (F_(arg0, 0xB4, int) == 3) {
+            if (F_(arg0, REGION_SEL(0xB4, 0xb8), int) == 3) {
                 F_(temp_a1_2, 0x14, unsigned short) = (unsigned short) (F_(temp_a1_2, 0x14, unsigned short) | 2);
             } else {
                 F_(temp_a1_2, 0x14, unsigned short) = (unsigned short) (F_(temp_a1_2, 0x14, unsigned short) & 0xFFFD);
             }
         }
         if (F_(arg0, 0x88, int) != 0) {
-            if (F_(arg0, 0xB4, int) == 3) {
+            if (F_(arg0, REGION_SEL(0xB4, 0xb8), int) == 3) {
                 var_a0 = ((int*)"ToKick");
             } else {
                 var_a0 = ((int*)"ToSave");
@@ -446,13 +447,13 @@ static inline void merge_flush_func_002999B0(void) {} /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 typedef struct W_299AA0 { char pad0[0x14]; unsigned short flags; } W_299AA0;
 typedef struct S_299AA0 {
-    char pad0[0x8C];
+    char pad0[REGION_SEL(0x8C, 0x90)];
     W_299AA0* tabs[4];
     char* labels[4];
     char padAC[4];
     void* xB0;
     int xB4;
-    char padB8[0x430 - 0xB8];
+    char padB8[0x430 - 0xB8 - REGION_SEL(0, 4)];
     void* x430;
     char pad434[0x448 - 0x434];
     char* names[4];
@@ -513,7 +514,7 @@ struct W_00299B90 { char pad0[0x10]; int f10; unsigned short flags; char pad16[0
 struct Ui_00299B90 { char pad[0x20]; W_00299B90* f20; };
 struct S_00299B90 {
     char pad0[0x1C]; Ui_00299B90* x1C; char pad20[0x84 - 0x20]; W_00299B90* p84;
-    char pad88[0xB8 - 0x88]; char xB8[0xC]; float fC4; char padC8[0x270 - 0xC8];
+    char pad88[0xB8 - 0x88 + REGION_SEL(0, 4)]; char xB8[0xC]; float fC4; char padC8[0x270 - 0xC8 - REGION_SEL(0, 4)];
     char action[0x400 - 0x270]; unsigned char b400; char pad401[0x41C - 0x401]; W_00299B90* p41C;
 };
 extern "C" {
@@ -1104,14 +1105,14 @@ static inline void Wdg_SetText(Wdg_AA50* w, char* t) { GuiTextWidget_SetText(w, 
 static inline void Wdg_SetValue(Wdg_AA50* w, float v, float t) { GuiSliderWidget_SetValues(w, 0, (int)(100.0f * v), 0, 100, (int)t); }
 
 struct Hud_AA50 {
-    char pad0[0xBC];
+    char pad0[REGION_SEL(0xBC, 0xc0)];
     unsigned char bBC, bBD, bBE, bBF;
     float fC0, fC4, fC8;
     int iCC;
     char padD0[4];
     float fD4;
     int iD8;
-    char padDC[0x408 - 0xDC];
+    char padDC[0x408 - 0xDC - REGION_SEL(0, 4)];
     Wdg_AA50* w408;
     Wdg_AA50* w40C;
     Wdg_AA50* w410;
@@ -1255,7 +1256,7 @@ struct Plr_29AE60 { char pad[0xC]; unsigned int flags; char pad10[4]; unsigned c
 struct Menu_29AE60 { char pad[0x54]; int sel; char pad58[0x3C]; int count; };
 struct Wid_29AE60 { char pad[0x14]; unsigned short flags; };
 struct Mgr_29AE60 { char pad[0x20]; Menu_29AE60* active; };
-struct Self_29AE60 { char pad[0xA4]; int fA4; Wid_29AE60* fA8; char padAC[0x430 - 0xAC]; Menu_29AE60* menu; Wid_29AE60* w434; };
+struct Self_29AE60 { char pad[REGION_SEL(0xA4, 0xa8)]; int fA4; Wid_29AE60* fA8; char padAC[0x430 - 0xAC - REGION_SEL(0, 4)]; Menu_29AE60* menu; Wid_29AE60* w434; };
 extern "C" {
 Plr_29AE60* cNetObj_GetPlayer(int i);
 #if 0 /* merge_units */

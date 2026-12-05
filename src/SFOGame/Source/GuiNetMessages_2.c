@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00346FB0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -259,7 +260,11 @@ void GuiNetMessages_onWake(Screen* s)
     s->a->flags &= ~2;
     s->b->flags &= ~2;
     s->c->flags &= ~2;
+#if REGION_PAL
+    s->d->flags &= ~2;
+#else
     s->d->flags |= 2;
+#endif
     GuiScreen_Wake(s);
 }
 #pragma opt_common_subs reset

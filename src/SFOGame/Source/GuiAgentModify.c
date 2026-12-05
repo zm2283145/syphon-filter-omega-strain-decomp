@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0033F9C0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -820,7 +821,7 @@ int GuiAgentModify_HandleEvent(O_340C80* o, Snd_340C80* snd, unsigned short msg,
         if (o->fF0 == 0 && o->fEC == 1) GuiAgentModify_SetBigPatch(o);
         GuiAgentModify_TattooPatchesLockout(o);
     }
-    if (msg == 0x1A && param == 0xC) {
+    if (msg == 0x1A && param == REGION_SEL(0xC, 0xd)) {
         void* w;
         Monster_RestoreLockedPartsTex(g_AgentPartCache);
         cMotionManager_FlushUpdateList();

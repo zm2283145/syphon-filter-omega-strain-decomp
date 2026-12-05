@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00335830 */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
@@ -13,7 +14,7 @@ struct E5830 { int name; int idx; int pad[4]; };
 struct V5830 { int a; int count; E5830 *data; };
 struct Lvl5830 { int name; int pad[5]; };
 struct Rec5830 { int t0; int t4; int pad8[2]; int i10; int i14; int pad18[2]; };
-struct Game5830 { char pad[0x140]; char levelName[0x40]; };
+struct Game5830 { char pad[REGION_SEL(0x140, 0x148)]; char levelName[0x40]; };
 struct Awd5830 { int a; int b; int c; unsigned char flag; char pad[3]; };
 struct A5830 {
     char pad00[0x3C];

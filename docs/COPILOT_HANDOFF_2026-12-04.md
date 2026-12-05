@@ -1,5 +1,38 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## PAL-specific matching (pal1)
+
+**204** functions whose PAL (SCES-52033) code differs from US now match PAL
+byte-for-byte from the shared sources, without changing the US build.
+`include/region.h` provides
+`REGION_SEL(us, pal)` and `REGION_PAL`. `configure.py` never defines
+`SFO_PAL`, so the US build always takes the US branch.
+
+| Tool | Purpose |
+|---|---|
+| `tools/region_match.py` | Compiles each unit with `-DSFO_PAL` and compares it with `orig/SCES_520.33`. |
+| `tools/region_autosel.py` | Wraps literals that differ only in value. |
+| `tools/region_hunks.py` | Re-applies the 359 recorded edits (`config/SCES_520.33/region_hunks.json`) onto merged or moved sources; idempotent. |
+
+The edits touch 92 files. They cover:
+
+- struct sizes (`cGameSystem`, GUI, lobby game, subtitle rows);
+- memory-manager line numbers;
+- the 196-glyph fonts and the larger CharMap;
+- a few constant and argument changes.
+
+See `docs/region_pal_matching.md` for the design, patterns, blockers and the
+full list of matched functions. The agent continues to work on the remaining
+PAL differences in a separate clone; its new edits arrive through the same
+hunk file.
+
+Verification: `region_hunks.py apply` gives 359 applied, 92 files; a second
+run gives 359 already. Clean US build: SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/pal1/`.
+
 ## Block-only object pins and 9 more names (op1)
 
 When the blocks of a merge disagree about an object's type and no header or

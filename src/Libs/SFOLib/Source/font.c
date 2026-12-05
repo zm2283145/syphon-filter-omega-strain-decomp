@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0036A2F0 */
 #pragma push /* merge_units */
 /*
@@ -74,7 +75,7 @@ struct Font {
     unsigned char height;
     char pad9A[2];
     int count;
-    Glyph glyphs[(0xBE0 - 0xA0) / 16];
+    Glyph glyphs[(REGION_SEL(0xBE0, 0xCE0) - 0xA0) / 16];
     unsigned char kerning;
     signed char kern[1];
 };

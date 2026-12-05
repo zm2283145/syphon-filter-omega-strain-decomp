@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003A6120 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -292,7 +293,12 @@ extern int LibInit_LoadIrxModule(const char* path, int argc, const char* argv, i
 extern void ezNetCnfInit(void);
 extern void ezNetCtlInit(void);
 extern void ezNetCnfExit(void);
+#if REGION_PAL
+extern void ezNetCtlExit(int);
+#define ezNetCtlExit() ezNetCtlExit(0)
+#else
 extern void ezNetCtlExit(void);
+#endif
 
 /* Loads or unloads the network configuration modules. */
 int SFOLibInit_RequestEzNetConfig(int load)

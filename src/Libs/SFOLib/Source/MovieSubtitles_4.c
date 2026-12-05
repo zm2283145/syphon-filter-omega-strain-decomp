@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00411500 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -86,7 +87,7 @@ typedef struct Font411600 {
     unsigned char h99;           /* 0x099 */
     char pad09A[2];
     int stride;                  /* 0x09C */
-    Glyph411600 glyphs[180];     /* 0x0A0 */
+    Glyph411600 glyphs[REGION_SEL(180, 196)];     /* 0x0A0 */
     unsigned char hasKern;       /* 0xBE0 */
     signed char kern[1];         /* 0xBE1 */
 } Font411600;
@@ -141,7 +142,7 @@ extern void * const D_004E08B8[];
 void cFont_dtor(void* self, int flags);
 void operator_delete(void* p);
 }
-struct V411730 { char pad[0x8A74]; void* vtable; };
+struct V411730 { char pad[REGION_SEL(0x8A74, 0xa2f4)]; void* vtable; };
 extern "C" V411730* cSubtitleFont_dtor(V411730* self, short deleteFlag)
 {
     if (self) {

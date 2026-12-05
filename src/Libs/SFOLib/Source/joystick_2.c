@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00369A10 */
 #pragma push /* merge_units */
 /* cJoyPad_ApplyDeadZone (proto cJoyPad::ApplyDeadZone(const cJoyXYVector&, eDeadZoneType) const):
@@ -21,7 +22,7 @@ typedef struct cVector {
     float x, y, z, w;
 } __attribute__((aligned(16))) cVector;
 typedef struct cJoyPad {
-    char pad0[0x11C];
+    char pad0[REGION_SEL(0x11C, 0x120)];
     float deadZone[2];
     float deadZoneMultiplier[2];
 } cJoyPad;
@@ -247,10 +248,10 @@ typedef struct PadEntry {
     char pad0[0x40];
     char state[0x14C - 0x40];
     int busy;
-    char pad150[0x16C - 0x150];
+    char pad150[0x16C - 0x150 + REGION_SEL(0, 4)];
     char stickL[8];
     char stickR[8];
-    char pad17C[0x1C0 - 0x17C];
+    char pad17C[0x1C0 - 0x17C - REGION_SEL(0, 4)];
 } PadEntry;
 typedef struct PadSet { int a0; int count; } PadSet;
 #if 0 /* merge_units */

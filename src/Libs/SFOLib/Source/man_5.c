@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0038D720 */
 #pragma push /* merge_units */
 /* 0038D720 gunList::GunCalcBBox() - SFOLib man.cc */
@@ -1437,7 +1438,7 @@ extern "C" void cMan_MergeSKLs(Self390940* self, App390940* src)
         App390940* a;
         {
             AllocGuard g;
-            a = (App390940*)cMemMan_Allocate(0, 0x440, D_004BC310, 0x313);
+            a = (App390940*)cMemMan_Allocate(0, 0x440, D_004BC310, REGION_SEL(0x313, 0x315));
         }
         self->x2C14 = a;
         QMove2_390940(self->x2C14, &self->app, 0x44);

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00451BE0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -147,11 +148,11 @@ int SFOLobby_ChannelInfoRequest(Lobby_451D70* self, int id)
             self->cb(0, 0);
         self->f2409 = 0;
         if (self->f24C) {
-            SetErr_451D70(self, 0x18, D_004C0FB0, 0x629);
+            SetErr_451D70(self, 0x18, D_004C0FB0, REGION_SEL(0x629, 0x639));
             return 0;
         }
         if (!SFOLobby_Poll(self, self->f2410, D_00497890, 0)) {
-            SetErr_451D70(self, 2, D_004C0FB0, 0x62F);
+            SetErr_451D70(self, 2, D_004C0FB0, REGION_SEL(0x62F, 0x63f));
             return 0;
         }
     }
@@ -228,11 +229,11 @@ int SFOLobby_FindChannel(Lobby_451ED0* self, char* room)
             self->cb(0, 0);
         self->f2409 = 0;
         if (self->f24C) {
-            SetErr_451ED0(self, 0x18, D_004C0FB0, 0x5FD);
+            SetErr_451ED0(self, 0x18, D_004C0FB0, REGION_SEL(0x5FD, 0x60d));
             return 0;
         }
         if (!SFOLobby_Poll(self, self->f2410, D_00497890, 0)) {
-            SetErr_451ED0(self, 2, D_004C0FB0, 0x603);
+            SetErr_451ED0(self, 2, D_004C0FB0, REGION_SEL(0x603, 0x613));
             return 0;
         }
     }
@@ -342,7 +343,7 @@ int SFOLobby_JoinChannel(Lobby_452050* self, int id, int unused)
         while (self->f1C0 == 0) {
             Pump_452050(self);
             if (self->f24C) {
-                SetErr_452050(self, 0x16, D_004C0FB0, 0x57E);
+                SetErr_452050(self, 0x16, D_004C0FB0, REGION_SEL(0x57E, 0x58e));
                 return 0;
             }
             if (!SFOLobby_Poll(self, self->f2410, D_00497890, 0))
@@ -350,11 +351,11 @@ int SFOLobby_JoinChannel(Lobby_452050* self, int id, int unused)
         }
     }
     if (self->f1C0 == 0) {
-        SetErr_452050(self, 2, D_004C0FB0, 0x58D);
+        SetErr_452050(self, 2, D_004C0FB0, REGION_SEL(0x58D, 0x59d));
         return 0;
     }
     if (self->f9C8) {
-        SetErr_452050(self, 0x16, D_004C0FB0, 0x594);
+        SetErr_452050(self, 0x16, D_004C0FB0, REGION_SEL(0x594, 0x5a4));
         return 0;
     }
     if (!SFOLobby_MediusDisconnectMAS(self))
@@ -370,7 +371,7 @@ int SFOLobby_JoinChannel(Lobby_452050* self, int id, int unused)
         i++;
         self->f24C = MediusConnect(&buf, tail);
         if (self->f24C) {
-            SetErr_452050(self, 0xC, D_004C0FB0, 0x5B6);
+            SetErr_452050(self, 0xC, D_004C0FB0, REGION_SEL(0x5B6, 0x5c6));
             continue;
         }
         self->f184 = 0;
@@ -378,13 +379,13 @@ int SFOLobby_JoinChannel(Lobby_452050* self, int id, int unused)
         while (self->f184 == 0) {
             Pump_452050(self);
             if (!SFOLobby_Poll(self, self->f2410, D_00497890, 0)) {
-                SetErr_452050(self, 2, D_004C0FB0, 0x5C2);
+                SetErr_452050(self, 2, D_004C0FB0, REGION_SEL(0x5C2, 0x5d2));
                 return 0;
             }
         }
     }
     if (self->f180 == -1) {
-        SetErr_452050(self, 0xC, D_004C0FB0, 0x5CC);
+        SetErr_452050(self, 0xC, D_004C0FB0, REGION_SEL(0x5CC, 0x5dc));
         return 0;
     }
     self->f1EAC = id;
@@ -472,16 +473,16 @@ int SFOLobby_CreateChannel(Lobby_4524C0* self, char* user, char* pass)
             self->cb(0, 0);
         self->f2409 = 0;
         if (self->f24C) {
-            SetErr_4524C0(self, 0x17, D_004C0FB0, 0x53F);
+            SetErr_4524C0(self, 0x17, D_004C0FB0, REGION_SEL(0x53F, 0x54f));
             return 0;
         }
         if (!SFOLobby_Poll(self, self->f2410, D_00497890, 0)) {
-            SetErr_4524C0(self, 2, D_004C0FB0, 0x545);
+            SetErr_4524C0(self, 2, D_004C0FB0, REGION_SEL(0x545, 0x555));
             return 0;
         }
     }
     if (self->f1B34) {
-        SetErr_4524C0(self, 0x17, D_004C0FB0, 0x54D);
+        SetErr_4524C0(self, 0x17, D_004C0FB0, REGION_SEL(0x54D, 0x55d));
         return 0;
     }
     return 1;

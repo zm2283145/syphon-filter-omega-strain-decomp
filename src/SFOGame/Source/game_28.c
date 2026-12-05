@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00132BC0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -29,7 +30,7 @@ extern char g_TargetVisMgr[];
 }
 
 struct World132BC0 {
-    char pad[0xBC];
+    char pad[REGION_SEL(0xBC, 0xc4)];
     Obj132BC0* bc;
     void* c0;
     char padc4[0xC];
@@ -44,7 +45,7 @@ extern "C" void cGameSystem_CreatePlayerCameraAndScene(World132BC0* w)
     int k2;
     {
         AllocGuard g;
-        o = cMemMan_Allocate(0, 0xDE0, D_0049A890, 0x53C);
+        o = cMemMan_Allocate(0, 0xDE0, D_0049A890, REGION_SEL(0x53C, 0x546));
     }
     if (o) {
         k1 = 0x620000;
@@ -56,7 +57,7 @@ extern "C" void cGameSystem_CreatePlayerCameraAndScene(World132BC0* w)
     cGameSystem_PushCamera(w, w->c0);
     {
         AllocGuard g;
-        o = cMemMan_Allocate(0, 0xCF0, D_0049A890, 0x542);
+        o = cMemMan_Allocate(0, 0xCF0, D_0049A890, REGION_SEL(0x542, 0x54c));
     }
     if (o) {
         k2 = 0x620062;
@@ -68,7 +69,7 @@ extern "C" void cGameSystem_CreatePlayerCameraAndScene(World132BC0* w)
     w->bc->v58 = w->bc->v30;
     {
         AllocGuard g;
-        o = cMemMan_Allocate(0, 0xC, D_0049A890, 0x549);
+        o = cMemMan_Allocate(0, 0xC, D_0049A890, REGION_SEL(0x549, 0x553));
     }
     if (o)
         o = cScene_ctor(o, w->bc->v30);

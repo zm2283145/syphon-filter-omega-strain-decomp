@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001313D0 */
 #pragma push /* merge_units */
 /*
@@ -30,7 +31,7 @@ ListIter* std_list_cCAMERA_GOBJPtr_push_front(LinkList* list, int* value) {
 
 /* Stores the actor in world +0xBC and registers actor->+0x30 (+0xC) with cHud_SetOwner. */
 int cGameSystem_SetPlayer(char* world, char* actor) {
-    *(char**)(world + 0xBC) = actor;
+    *(char**)(world + REGION_SEL(0xBC, 0xc4)) = actor;
     return cHud_SetOwner(*(int*)(actor + 0x30) + 12);
 }
 
@@ -39,7 +40,7 @@ void cGameSystem_AddTeleport(char* world, int node) {
     int tmp;
 
     tmp = node;
-    std_list_cGOBJPtr_push_back((LinkList*)(world + 0x9C), &tmp);
+    std_list_cGOBJPtr_push_back((LinkList*)(world + REGION_SEL(0x9C, 0xa4)), &tmp);
 }
 
 /* Inserts *value at the back of the list (before the header node). */

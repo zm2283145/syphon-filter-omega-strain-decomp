@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0036AA50 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -16,7 +17,7 @@ typedef struct Font {
     float spaceWidth;
     char pad98[0x9C - 0x98];
     int glyphCount;
-    Glyph glyphs[(0xBE0 - 0xA0) / 0x10];
+    Glyph glyphs[(REGION_SEL(0xBE0, 0xCE0) - 0xA0) / 0x10];
     unsigned char hasKerning;
     signed char kerning[1];
 } Font;
@@ -80,7 +81,7 @@ typedef struct ObjAB80 {
     signed char f99;
     char pad9A[2];
     int f9C;
-    char fA0[0xB40];
+    char fA0[REGION_SEL(0xB40, 0xC40)];
     unsigned char fBE0;
     char fBE1[1];
 } ObjAB80;
@@ -163,7 +164,7 @@ void cFont_Load(ObjAB80* obj, int arg1, char* name)
     } else {
         obj->f9C = 0x8E;
     }
-    if (obj->f9C > 0xB4) {
+    if (obj->f9C > REGION_SEL(0xB4, 0xC4)) {
         cFileMan_dtor(&fm, -1);
         return;
     }
@@ -204,7 +205,7 @@ extern void * const D_004DF630[];
 void operator_delete(void* allocation);
 void cTexMan_RemoveTexture(int mgr, int handle, int flags);
 }
-struct O36AF40 { int handle; char pad[0x8A70]; void* vtable; };
+struct O36AF40 { int handle; char pad[REGION_SEL(0x8A70, 0xA2F0)]; void* vtable; };
 extern "C" O36AF40* cFont_dtor(O36AF40* self, short deleteFlag)
 {
     if (self) {
@@ -233,7 +234,7 @@ typedef struct Obj36A {
     unsigned char enabled;
     char pad2[0xB];
     int unk9C;
-    char pad3[0x8A74 - 0xA0];
+    char pad3[REGION_SEL(0x8A74, 0xA2F4) - 0xA0];
     void* vtable;
 } Obj36A;
 

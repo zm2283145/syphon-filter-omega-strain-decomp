@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00242900 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -243,7 +244,7 @@ int cHud_ClearCallout(char* o, int* key, int id, signed char flag, int send)
                     if (e->d)
                         cIE_GOBJ_AnimateOff(e->d);
                 }
-                cMemMan_Deallocate(0, e, D_004A7210, 0x55F);
+                cMemMan_Deallocate(0, e, D_004A7210, REGION_SEL(0x55F, 0x562));
                 if (g_ProfileLockEnabled) EnableIntc(9);
                 g_ProfileLockDepth--;
             }

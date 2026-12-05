@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00132530 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -362,7 +363,7 @@ extern char g_TargetVisMgr[];
 }
 
 struct World132A40 {
-    char pad[0xC0];
+    char pad[REGION_SEL(0xC0, 0xc8)];
     void* c0;
     int list;
     char padc8[8];
@@ -390,7 +391,7 @@ extern "C" void cGameSystem_DestroyPlayerCameraAndScene(World132A40* w)
     if (p) {
         {
             AllocGuard g;
-            cMemMan_Deallocate(0, p, D_0049A890, 0x563);
+            cMemMan_Deallocate(0, p, D_0049A890, REGION_SEL(0x563, 0x56d));
         }
         cLList_cScenePtr_Clear(GetSceneManager());
     }

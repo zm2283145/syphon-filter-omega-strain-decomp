@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00411860 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -411,7 +412,7 @@ static inline void merge_flush_func_004120C0(void) {} /* merge_units */
 
 /* merge_units: begin func_004120F0 */
 #pragma push /* merge_units */
-typedef struct Entry140 { char pad[0x13C]; int value; } Entry140; /* size 0x140 */
+typedef struct Entry140 { char pad[0x13C + REGION_SEL(0, 0x64)]; int value; } Entry140; /* size 0x140 */
 typedef struct Table { char pad[0x60]; Entry140* entries; char pad64[4]; int current; } Table;
 
 /* Returns the value of the current 0x140-byte entry. */
@@ -439,7 +440,7 @@ static inline void merge_flush_func_00412110(void) {} /* merge_units */
 /* merge_units: begin func_00412130 */
 #pragma push /* merge_units */
 typedef struct Entry140_00412130 {
-    char pad[0x130];
+    char pad[0x130 + REGION_SEL(0, 0x64)];
     float value;
     char pad2[0xC];
 } Entry140_00412130;
@@ -479,7 +480,7 @@ char* cSubtitleFeed_GetColor(SubtitleBlock* b) {
 int cSubtitleFeed_GetText(SubtitleBlock* b, int col) {
     int row = b->unk68;
     int base = b->base;
-    return (base + (row * 320)) + (col * 100);
+    return (base + (row * REGION_SEL(320, 420))) + (col * 100);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00412150(void) {} /* merge_units */
@@ -488,7 +489,7 @@ static inline void merge_flush_func_00412150(void) {} /* merge_units */
 
 /* merge_units: begin func_004121D0 */
 #pragma push /* merge_units */
-typedef struct Entry004121D0 { char pad[0x12C]; int unk12C; char pad130[0x10]; } Entry004121D0; /* 0x140 */
+typedef struct Entry004121D0 { char pad[0x12C + REGION_SEL(0, 0x64)]; int unk12C; char pad130[0x10]; } Entry004121D0; /* 0x140 */
 typedef struct Obj004121D0 { char pad[0x60]; Entry004121D0* entries; int unk64; int current; } Obj004121D0;
 /* Return field 0x12C of the current entry. */
 int cSubtitleFeed_GetNumLines(Obj004121D0* obj)
@@ -675,7 +676,7 @@ static inline void merge_flush_func_00412220(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(10)
 
-struct VBig_412320 { char pad[0x8A74]; virtual void dtor(int f); };
+struct VBig_412320 { char pad[REGION_SEL(0x8A74, 0xa2f4)]; virtual void dtor(int f); };
 typedef struct Buf_412320 { void* buf; int n; int cap; } Buf_412320;
 typedef struct Sub_412320 { char pad[0x60]; void* p60; } Sub_412320;
 typedef struct Slot_412320 { char pad[0x110]; } Slot_412320;
@@ -693,7 +694,7 @@ extern char D_00538C68;
 void sceGsSyncPath(int a, int b, int c, int d);
 }
 static inline void Free_412320(void* p, int line) { AllocGuard g; cMemMan_Deallocate(0, p, D_004BEE90, line); }
-static inline void SubDtor_412320(Sub_412320* s) { if (s) { if (s->p60) Free_412320(s->p60, 0x29A); } }
+static inline void SubDtor_412320(Sub_412320* s) { if (s) { if (s->p60) Free_412320(s->p60, REGION_SEL(0x29A, 0x29F)); } }
 
 extern "C" void cMovieSubtitles_Purge(Self_412320* self)
 {
@@ -707,7 +708,7 @@ extern "C" void cMovieSubtitles_Purge(Self_412320* self)
         sceGsSyncPath(0, 0, idx, 1);
     }
     for (i = 0; i < 2; i++) {
-        Free_412320(self->bufs[i].buf, 0x94);
+        Free_412320(self->bufs[i].buf, REGION_SEL(0x94, 0x95));
         self->bufs[i].buf = 0;
         self->bufs[i].n = 0;
         self->bufs[i].cap = 0;
@@ -715,14 +716,14 @@ extern "C" void cMovieSubtitles_Purge(Self_412320* self)
     {
         Sub_412320* p = self->p50;
         if (p) {
-            { AllocGuard g; SubDtor_412320(p); cMemMan_Deallocate(0, p, D_004BEE90, 0x9C); }
+            { AllocGuard g; SubDtor_412320(p); cMemMan_Deallocate(0, p, D_004BEE90, REGION_SEL(0x9C, 0x9d)); }
             self->p50 = 0;
         }
     }
     {
         VBig_412320* q = self->p54;
         if (q) {
-            { AllocGuard g; q->dtor(-1); cMemMan_Deallocate(0, q, D_004BEE90, 0xA2); }
+            { AllocGuard g; q->dtor(-1); cMemMan_Deallocate(0, q, D_004BEE90, REGION_SEL(0xA2, 0xa3)); }
             self->p54 = 0;
         }
     }

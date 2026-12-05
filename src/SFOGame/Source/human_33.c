@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001AF600 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -192,7 +193,7 @@ void cHuman_UnInitStatics(void)
     if (p) {
         cTimerDisable_ctor(&g1);
         cArray_cSkeletonCenterOfMassContributionPtr_dtor(p, -1);
-        cMemMan_Deallocate(0, p, D_0049D8D0, 0xB2A);
+        cMemMan_Deallocate(0, p, D_0049D8D0, REGION_SEL(0xB2A, 0xb40));
         cTimerDisable_dtor(&g1, -1);
         D_004EE9D0 = 0;
     }
@@ -200,7 +201,7 @@ void cHuman_UnInitStatics(void)
     if (p) {
         cTimerDisable_ctor(&g2);
         cArray_cSkeletonBBoxContributionPtr_dtor(p, -1);
-        cMemMan_Deallocate(0, p, D_0049D8D0, 0xB30);
+        cMemMan_Deallocate(0, p, D_0049D8D0, REGION_SEL(0xB30, 0xb46));
         cTimerDisable_dtor(&g2, -1);
         D_004EE9D8 = 0;
     }
@@ -355,7 +356,7 @@ void cHuman_InitStatics(void) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
-        temp_s0 = cMemMan_Allocate(0, 0x10, &D_0049D8D0, 0xB1A);
+        temp_s0 = cMemMan_Allocate(0, 0x10, &D_0049D8D0, REGION_SEL(0xB1A, 0xb30));
         if (g_ProfileLockEnabled != 0) {
             EnableIntc(9);
         }
@@ -373,7 +374,7 @@ void cHuman_InitStatics(void) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
-        temp_s0_2 = cMemMan_Allocate(0, 0x10, &D_0049D8D0, 0xB20);
+        temp_s0_2 = cMemMan_Allocate(0, 0x10, &D_0049D8D0, REGION_SEL(0xB20, 0xb36));
         if (g_ProfileLockEnabled != 0) {
             EnableIntc(9);
         }

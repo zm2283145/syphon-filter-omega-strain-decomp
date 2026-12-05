@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001A0890 */
 #pragma push /* merge_units */
 /*
@@ -457,7 +458,7 @@ extern "C" void cHuman_Land(cHuman* self, unsigned char playLandAnimation)
     callbackWaitDuration = RandRange(70, 100);
     {
         AllocGuard guard;
-        callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, 0x2433);
+        callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_SEL(0x2433, 0x2449));
     }
     if (callback) {
         callback->vt = D_004D9DE0;

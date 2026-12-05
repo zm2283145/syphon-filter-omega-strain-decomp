@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00429510 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -28,7 +29,7 @@ extern "C" void cDME_CreateLobby(void) {
     if (g_DmeLobby == 0) {
         {
             AllocGuard g;
-        lobby = cMemMan_Allocate(0, 0x26B0, "DME.cc", 0x75D);
+        lobby = cMemMan_Allocate(0, REGION_SEL(0x26B0, 0x27b0), "DME.cc", REGION_SEL(0x75D, 0x780));
         }
         if (lobby != 0) {
             lobby = SFOLobby_ctor(lobby);
@@ -116,7 +117,7 @@ void cDME_SvrResponseCallback(int name, int value) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    entry = cMemMan_Allocate(0, 0x14, &D_004BF9B0, 0x72F);
+    entry = cMemMan_Allocate(0, 0x14, &D_004BF9B0, REGION_SEL(0x72F, 0x752));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }

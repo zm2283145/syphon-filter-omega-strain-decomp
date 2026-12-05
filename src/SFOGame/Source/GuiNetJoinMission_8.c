@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002A8D60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -27,7 +28,7 @@ int GuiMissionLobbyScreen_onMessage(S_002A8D60* self, void* w, int msg, int sub,
 extern "C" int GuiNetJoinMission_onMessage(S_002A8D60* self, void* w, int msg, int sub, char* text)
 {
     unsigned short m = msg;
-    if (m == 0x1A && sub == 0xB) {
+    if (m == 0x1A && sub == REGION_SEL(0xB, 0xc)) {
         GuiLobbyScreen_PushLobbyScreen(self, 1);
         return 1;
     }

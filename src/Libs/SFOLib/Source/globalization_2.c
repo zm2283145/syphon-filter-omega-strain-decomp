@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin anon_globalization_GetString_charP */
 #pragma push /* merge_units */
 /*
@@ -230,7 +231,7 @@ typedef union String {
 } String;
 
 typedef struct CharMap {
-    char pad[0x5C0];
+    char pad[REGION_SEL(0x5C0, 0x6C0)];
     unsigned char* page[256];
 } CharMap;
 #if 0 /* merge_units */
@@ -587,7 +588,7 @@ void nGlobalization_LoadLevelStrings(int arg0, char *arg1) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
-        temp_s0_2 = cMemMan_Allocate(0, 0x10, &D_004BE440, 0x12C);
+        temp_s0_2 = cMemMan_Allocate(0, 0x10, &D_004BE440, REGION_SEL(0x12C, 0x128));
         if (g_ProfileLockEnabled != 0) {
             EnableIntc(9);
         }
@@ -709,7 +710,7 @@ void nGlobalization_LoadCommonStrings(int arg0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
-    temp_s1 = cMemMan_Allocate(0, 0x1E000, &D_004BE440, 0x110);
+    temp_s1 = cMemMan_Allocate(0, 0x1E000, &D_004BE440, REGION_SEL(0x110, 0x10c));
     if (g_ProfileLockEnabled != 0) {
         EnableIntc(9);
     }

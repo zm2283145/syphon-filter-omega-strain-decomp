@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0029BDA0 */
 #pragma push /* merge_units */
 /*
@@ -15,7 +16,7 @@
 #include "types.h"
 
 int cGameSystem_GetPlayer(char* self) {
-    return *(int*)(self + 188);
+    return *(int*)(self + REGION_SEL(188, 0xc4));
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_0029BDA0 */

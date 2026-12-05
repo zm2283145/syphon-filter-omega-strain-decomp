@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin Game_IsMultiplayer_214BC0 */
 #pragma push /* merge_units */
 /*
@@ -224,13 +225,13 @@ extern "C" void cElevatorGOBJ_SetFloorName(cElevatorGOBJ_00215010* self, int i, 
         if ((*pd)[i]) {
             p = *std_vector_charPtr_opIndex_uint(&self->names, i);
             AllocGuard g;
-            cMemMan_Deallocate(0, p, D_004A4550, 0x697);
+            cMemMan_Deallocate(0, p, D_004A4550, REGION_SEL(0x697, 0x69b));
         }
         slot = &(*pd)[i];
         n = strlen(name) + 1;
         {
             AllocGuard g;
-            q = (char*)cMemMan_Allocate(0, n, D_004A4550, 0x699);
+            q = (char*)cMemMan_Allocate(0, n, D_004A4550, REGION_SEL(0x699, 0x69d));
         }
         *slot = q;
         Libc_Strcpy((*pd)[i], name);

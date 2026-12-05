@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* headers shared by the blocks below */
 #include "types.h"
 #include "vslot_pad.h"
@@ -71,7 +72,7 @@ extern "C" void cHuman_Deactivate(Act* a, int arg)
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
-        cMemMan_Deallocate(0, o, &D_0049D8D0, 0x456);
+        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_SEL(0x456, 0x45b));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3310 = 0;
@@ -81,7 +82,7 @@ extern "C" void cHuman_Deactivate(Act* a, int arg)
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
-        cMemMan_Deallocate(0, o, &D_0049D8D0, 0x45B);
+        cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_SEL(0x45B, 0x460));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3314 = 0;

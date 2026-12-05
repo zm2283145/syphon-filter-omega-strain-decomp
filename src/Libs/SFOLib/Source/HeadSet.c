@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_004373A0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -999,8 +1000,8 @@ unsigned char cHeadSet_DetectAndSetupUSB(void)
         c.f = 200;
         c.e = 8000;
         if (lgAudOpen(0, &c, &D_00497548) == 0) {
-            lgAudSetPlaybackVolume(D_00497548, 0, 0x58);
-            lgAudSetRecordingVolume(D_00497548, 0, 0x15);
+            lgAudSetPlaybackVolume(D_00497548, 0, REGION_SEL(0x58, 0x60));
+            lgAudSetRecordingVolume(D_00497548, 0, REGION_SEL(0x15, 0x1e));
             cNellyMoser_nmsCreate();
             if (D_00582B88) lgAudStartPlayback(D_00497548);
             D_00582B88 = 1;

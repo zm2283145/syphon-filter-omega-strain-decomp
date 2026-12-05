@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0040D600 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -604,7 +605,7 @@ void cMemCard_Init(Ctx40E4C0* c);
 }
 static inline void* new40E4C0(void) {
     AllocGuard guard;
-    return cMemMan_Allocate(0, 0x5C0, D_004BED38, 0x2F9);
+    return cMemMan_Allocate(0, 0x5C0, D_004BED38, REGION_SEL(0x2F9, 0x2FB));
 }
 void cMemCard_Init(Ctx40E4C0* c)
 {

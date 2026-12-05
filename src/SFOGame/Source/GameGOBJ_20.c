@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00215E40 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -103,7 +104,7 @@ extern "C" cElevatorGOBJ_00215F50* cElevatorGOBJ_dtor(cElevatorGOBJ_00215F50* se
             ElevHandle* d = self->p128;
             if (d) {
                 if (d->c) NetFreeObject(d->h);
-                else Free_215F50(d, 0xCAD);
+                else Free_215F50(d, REGION_SEL(0xCAD, 0xcb1));
                 self->p128 = 0;
             }
         } else {

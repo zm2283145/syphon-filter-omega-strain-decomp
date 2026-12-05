@@ -221,6 +221,38 @@ class PinnedPrototypeTests(unittest.TestCase):
         self.assertIn(mac, blocks[3])
         self.assertNotIn(mac, blocks[4])
 
+    def test_void_prototype_takes_the_return_type_a_later_block_uses(self):
+        a = chunk("func_00100000", "void h(void* p, int n);\nvoid g(void* p) { h(p, 1); }\n")
+        b = chunk("func_00100010", "typedef struct S S;\nextern S* h(S* p, int n);\n"
+                  "S* k(S* p) { return h(p, 2); }\n")
+        text = self.synth([a, b])
+        blocks = text.split("/* merge_units: begin ")
+        self.assertIn("void* h(void* p, int n); /* merge_units */\n", blocks[1])
+        self.assertIn("#define h(a0, a1) ((S *)h((void *)(a0), (a1))) /* merge_units */\n", blocks[2])
+
+    def test_void_c_linkage_prototype_in_a_cplusplus_block_is_upgraded(self):
+        a = chunk("func_00100000", "#pragma cplusplus on\nextern \"C\" {\nvoid h(int n);\n}\n"
+                  "extern \"C\" void g(void) { h(1); }\n", True)
+        b = chunk("func_00100010", "extern int h(int n);\nint k(void) { return h(2); }\n")
+        blocks = self.synth([a, b]).split("/* merge_units: begin ")
+        self.assertIn("int h(int n); /* merge_units */\n", blocks[1])
+
+    def test_void_definition_without_return_takes_the_return_type_a_later_block_uses(self):
+        a = chunk("func_00100000", "extern void w(int n);\nvoid h(int n) { w(n); }\n")
+        b = chunk("func_00100010", "extern int h(int n);\nint k(void) { return h(2); }\n")
+        blocks = self.synth([a, b]).split("/* merge_units: begin ")
+        self.assertIn("int h(int n) { w(n); }\n", blocks[1])
+        c = chunk("func_00100020", "void h2(int n) { if (n) return; }\n")
+        d = chunk("func_00100030", "extern int h2(int n);\nint k2(void) { return h2(2); }\n")
+        self.assertIn("void h2(int n)", self.synth([c, d]))
+
+    def test_void_upgrade_skips_operator_prototypes(self):
+        a = chunk("func_00100000", "#pragma cplusplus on\n"
+                  "inline void* operator new(unsigned int, void* p) { return p; }\n"
+                  "void operator delete(void* p);\n", True)
+        b = chunk("func_00100010", "extern int h(int n);\nint k(void) { return h(2); }\n")
+        self.assertEqual(mu.void_upgrades([a, b]), {})
+
     def test_header_redeclaring_a_function_is_renamed_away(self):
         import tempfile
         from pathlib import Path

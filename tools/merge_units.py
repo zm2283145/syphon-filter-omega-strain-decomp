@@ -435,6 +435,8 @@ def proto(it):
 
 def split_proto(name, vals):
     """(return type tokens, [parameter type tokens], variadic) of a prototype, or None."""
+    if name not in vals:
+        return None
     k = vals.index(name)
     ret, rest = vals[:k], vals[k + 1:]
     if not rest or rest[0] != "(" or rest[-1] != ")" or "(" in rest[1:-1] or "[" in rest:
@@ -674,6 +676,51 @@ def knr_declarations(chunks):
             continue
         out[(ci, n)] = " ".join(b[0])
     return out
+
+
+def void_upgrades(chunks):
+    """{function: return type tokens}: functions that a C block declares void while
+    other C blocks declare them with one other return type (and no block defines
+    them, or only a void definition without a return statement). synthesize
+    gives the void declarations and definition that return type: a call that
+    discards the result compiles the same, and the other blocks can use it. A
+    pointer to a block type is returned as void *, which C converts implicitly."""
+    voids, rets, defined = set(), {}, set()
+    for c in chunks:
+        mode, stack, in_c = False, [], 0
+        for it in split_items(c.text):
+            if it.kind == "linkage":
+                in_c += 1 if it.text.rstrip().endswith("{") else -1
+            # a block may enable C++ only around an include: track the mode per item
+            pm = re.match(r"\s*#\s*pragma\s+(push|pop|cplusplus\s+(on|off|reset))\b", it.text) if it.pp else None
+            if pm and pm.group(1) == "push":
+                stack.append(mode)
+            elif pm and pm.group(1) == "pop":
+                mode = stack.pop() if stack else False
+            elif pm:
+                mode = pm.group(2) == "on"
+            p = None if it.pp else proto(it)
+            if not p:
+                continue
+            c_link = not mode or in_c or '"C"' in [v for _, v in it.s]
+            sp = split_proto(p[0], p[1])
+            if it.kind == "func":
+                # a void definition without a return statement compiles the same
+                # with a result type (the result register is left as it is)
+                if not (c_link and sp and sp[0] == ["void"] and not it.static
+                        and not re.search(r"\breturn\b", it.text)):
+                    defined.add(p[0])
+                    continue
+            if not c_link or not sp:
+                continue
+            if sp[0] == ["void"]:
+                voids.add(p[0])
+            if sp[0] != ["void"]:
+                ret = sp[0] if set(sp[0]) <= BUILTIN_TYPE_WORDS | {"*"} else \
+                    ["void", "*"] if sp[0][-1] == "*" and sp[0].count("*") == 1 else None
+                rets.setdefault(p[0], set()).add(tuple(ret) if ret else None)
+    return {n: list(next(iter(r))) for n, r in rets.items()
+            if n in voids and len(r) == 1 and None not in r and n not in defined}
 
 
 def c_text(vals):
@@ -966,10 +1013,16 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     objdecls = {}    # object -> normalized first declaration
     comments = set()
     kr = knr_declarations(chunks) if cast else {}
+    upgrades = void_upgrades(chunks) if cast else {}
     pinned, tags = {}, set()
     if cast:
         base = synthesize(chunks, unit_dir, mw, title)
         pinned, tags = hidden_protos(base, chunks, unit_dir)
+        for n, ret in upgrades.items():
+            # a pinned void prototype (e.g. of the definition) takes the upgraded result too
+            pv = pinned.get(n)
+            if pv and len(pv) == 2 and n in pv[0] and (sp := split_proto(n, pv[0])) and sp[0] == ["void"]:
+                pinned[n] = (ret + pv[0][pv[0].index(n):], pv[1])
     pin_done = set()
     carried = {}  # function -> call macro of the latest block that declared it with one
     obj_carried = {}  # object -> object macro of the latest block that declared it with one
@@ -1146,6 +1199,21 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{ret} {p[0]}(); {TAG}\n")
                     declared.add(p[0])
                     continue
+                elif p and (not cxx or in_c or '"C"' in [v for _, v in it.s]) and p[0] in upgrades \
+                        and p[0] not in protos and p[0] not in macros \
+                        and p[0] not in hdr_sigs and pinned.get(p[0], (None, ci))[1] == ci \
+                        and (sp := split_proto(p[0], p[1])) and sp[0] == ["void"]:
+                    # a later block uses the result: declare the function with its return
+                    # type (a call that discards the result compiles the same)
+                    vals = upgrades[p[0]] + p[1][p[1].index(p[0]):]
+                    block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{c_text(vals)}; {TAG}\n")
+                    protos[p[0]] = vals
+                    if p[0] in pinned:
+                        pinned[p[0]] = (vals, ci)
+                        pin_done.add(p[0])
+                    declared.add(p[0])
+                    block_plain.add(p[0])
+                    continue
                 elif p and p[0] in here:
                     pass
                 elif cast and p and len(pinned.get(p[0], ())) == 2 and p[0] not in macros and (ci, p[0]) not in kr \
@@ -1207,6 +1275,14 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     block_plain.add(p[0])
                 declared.update(it.names)
             elif it.kind in ("func", "var"):
+                p = proto(it)
+                if it.kind == "func" and p and p[0] in upgrades and not it.static \
+                        and (not cxx or in_c or '"C"' in [v for _, v in it.s]) \
+                        and (m := re.match(r'(\s*(?:extern\s+"C"\s+)?)void(\s+)' + re.escape(p[0]) + r"\s*\(", it.text)):
+                    # a void definition whose result a later block uses (see void_upgrades)
+                    it.text = m.group(1) + c_text(upgrades[p[0]]) + m.group(2) + it.text[len(m.group(1)) + 4 + len(m.group(2)):]
+                    p = (p[0], upgrades[p[0]] + p[1][p[1].index(p[0]):])
+                    protos[p[0]] = p[1]
                 nt = norm(it.text)
                 if it.static and it.kind == "func" and any(statics.get(n) == nt for n in it.names):
                     keep = False
@@ -1214,7 +1290,6 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     if it.static:
                         statics[n] = nt
                     declared.add(n)
-                p = proto(it)
                 if p:
                     protos.setdefault(p[0], p[1])
             if keep:

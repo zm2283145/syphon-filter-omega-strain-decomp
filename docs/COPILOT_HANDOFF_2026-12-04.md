@@ -1,5 +1,26 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Void-to-value return merges (vu1)
+
+The merger now reconciles a function that one block declares `void` while
+other blocks use its result (`docs/merge_units.md`, "A `void` function whose
+result another block uses"). C-linkage declarations in C++ blocks
+(`extern "C"`) count too, and a `void` definition without a `return`
+statement is given the used return type (MWCC 3.0.3 emits identical code for
+it). Placement-`operator new` and similar C++ prototypes are skipped safely.
+Four tests cover these cases.
+
+A full scan then merged **37 units into 14 (-23)**: NetNPC -8, GuiOnlineConnect
+-3, Loader -2, guiCanvas -2, guiManager -2, and -1 each in weapon, humanIk,
+SpecFxDefs, GuiMissionList, scriptManager and NetMsgThrottle. Now **4,164
+units, 92 complete modules**.
+
+Verification: clean build. The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/vu1/`.
+
 ## Comment cleanup of the complete modules (cmt1)
 
 The 92 complete modules (one translation unit per original source file) get

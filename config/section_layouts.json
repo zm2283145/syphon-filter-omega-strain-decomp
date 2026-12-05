@@ -247,17 +247,6 @@
       "@822"
     ]
   },
-  "SFOGame/Source/Loader_11": {
-    "merge_data/d_0049F150": [
-      "@47",
-      "@86",
-      "@122"
-    ],
-    "merge_data/d_0049F1C0": [
-      "@241",
-      "@242"
-    ]
-  },
   "SFOGame/Source/Loader_12": {
     "merge_data/d_0049F290": [
       "@269",
@@ -649,17 +638,6 @@
     ],
     "merge_data/d_004DD620": [
       "GuiOnlineConnect_vtable"
-    ]
-  },
-  "SFOGame/Source/GuiOnlineConnect_2": {
-    "merge_data/d_004AAC90": [
-      "@177",
-      "@178",
-      "@179"
-    ],
-    "merge_data/d_004AAD00": [
-      "D_004AAD00",
-      "D_004AAD20"
     ]
   },
   "SFOGame/Source/GuiOnlineOfflineSelect": {
@@ -3172,6 +3150,51 @@
     ],
     "merge_data/d_004BFD20": [
       "@276"
+    ]
+  },
+  "SFOGame/Source/weapon_2": {
+    "merge_data/d_00489CE0": [
+      "dat_00489CE0"
+    ],
+    "merge_data/d_0049B420": [
+      "@168"
+    ]
+  },
+  "SFOGame/Source/Loader_7": {
+    "merge_data/d_0049F150": [
+      "@100",
+      "@136",
+      "@172"
+    ],
+    "merge_data/d_0049F1C0": [
+      "@291",
+      "@292"
+    ]
+  },
+  "SFOGame/Source/GuiOnlineConnect_2": {
+    "merge_data/d_0048B988": [
+      "dat_0048B988"
+    ],
+    "merge_data/d_004AAC40": [
+      "@304",
+      "@305"
+    ],
+    "merge_data/d_004AAC90": [
+      "@817",
+      "@818",
+      "@819"
+    ],
+    "merge_data/d_004AAD00": [
+      "D_004AAD00",
+      "D_004AAD20"
+    ]
+  },
+  "Libs/SFOLib/Source/guiCanvas": {
+    "merge_data/d_004940B0": [
+      "D_004940B0"
+    ],
+    "merge_data/d_004E08D0": [
+      "D_004E08D0"
     ]
   }
 }

@@ -1,121 +1,355 @@
 /*
- * SFOGame/Source/Loader: 1 file, 001C01D0
+ * SFOGame/Source/Loader: 7 files, 001C2F20-001C30A0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001C01D0 */
+/* merge_units: begin func_001C2F20 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Loader.cc
+ */
+
+#include "types.h"
+
+extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
+
+/* v.push_back(value): insert one copy at end(). */
+int std_vector_cTerrainPtr_push_back(PtrVec* v, int value) {
+    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
+}
+
+/* Zero-initialise a three-word vector. */
+Rel* std_vector_cTerrainPtr_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+static inline void merge_flush_func_001C2F20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C2F20 */
+
+/* merge_units: begin func_001C2F60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "types.h"
-#include "alloc_guard.h"
-struct Str_1C01D0 { unsigned int word; unsigned int length; char* data; };
-struct It_1C01D0 { char* p; };
-struct Pair_1C01D0 { Str_1C01D0 key; void* val; };
-struct Ins_1C01D0 { void* node; unsigned char inserted; };
-struct Tbl_1C01D0 { int f0; int count; };
-struct Arc_1C01D0 { char pad0[0x148]; Tbl_1C01D0* f148; };
-struct Ska_1C01D0 {
-    int f0;
-    char v4[0x10];
-    char v14[0x10];
-    char v24[0x10];
-    char v34[0x10];
-    char v44[0x10];
-    int f54;
-    int f58;
-};
-extern "C" {
-extern char D_0048B2F8[];
-extern char D_004FFBC0[];
-int sprintf(char* buf, const char* fmt, ...);
-Arc_1C01D0* cHogList_Open(void* a, char* name, int b, int c);
-void* cMemMan_Allocate(int pool, int size, char* file, int line);
-void cArray_cString4_ctor(void*);
-void cArray_charPtr_ctor(void*);
-void cAssocArray_cString16N_3_int_ctor(void*);
-void cArray_cSkaNodePtr_ctor(void*);
-void cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(void*);
-int cHogFile_GetBlock_int(Arc_1C01D0* a, int i);
-int cHogFile_GetBlockSize(Arc_1C01D0* a, int i);
-char* cHogFile_GetBlockName(Arc_1C01D0* a, int i);
-void cSkaAnimationSet_InitWithSkasFile_And_AddAllAnimationsFromSkaHog(Ska_1C01D0* p, int a, int b, Arc_1C01D0* c);
-void std_basic_string_char_char_traits_char_ctor_charP(Str_1C01D0* s, char* c);
-void std_basic_string_char_char_traits_char_begin(It_1C01D0* out, Str_1C01D0* s);
-void std_basic_string_char_char_traits_char_end(It_1C01D0* out, Str_1C01D0* s);
-int std_opNe_wrapiteratorR_wrapiteratorR(It_1C01D0* a, It_1C01D0* b);
-char* std_wrap_iterator_basic_string_char_charPtr_opMul(It_1C01D0* a);
-void std_wrap_iterator_basic_string_char_charPtr_opInc(It_1C01D0* a);
-int std_basic_string_char_char_traits_char_compare_charP(Str_1C01D0* a, char* b);
-void nHumanAnimData_BuildAnimations(Ska_1C01D0* p);
-void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_1C01D0* d, Str_1C01D0* s);
-void std_make_pair_cString_cSkaAnimationSetP(Pair_1C01D0* out, Str_1C01D0* k, Ska_1C01D0* v);
-void std_tree_pair_cString_value_compare_insert_one_pairR_2(Ins_1C01D0* out, void* t, Pair_1C01D0* k);
-void* String_Dtor(void* s, short f);
+
+#include "buf_holder_dtor.h"
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_cTerrainPtr_1_dtor)
+static inline void merge_flush_func_001C2F60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C2F60 */
+
+/* merge_units: begin func_001C3050 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern int cLoader_LoadNILights(int a0, int a1);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct PopReader_1C30A0; /* merge_units */
+#pragma pop /* merge_units */
+int cLoader_LoadNILights(void* a0, struct PopReader_1C30A0* r); /* merge_units */
+#define cLoader_LoadNILights(a0, a1) (cLoader_LoadNILights((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int cLoader_LoadNIObjs(int a0, int a1, int a2);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct PopReader_1C3210; /* merge_units */
+#pragma pop /* merge_units */
+int cLoader_LoadNIObjs(void* a0, struct PopReader_1C3210* r, void* x); /* merge_units */
+#define cLoader_LoadNIObjs(a0, a1, a2) (cLoader_LoadNIObjs((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
+
+
+/* Initialise NI event lights, then NI event objects. */
+int cLoader_LoadNIEvents(int a0, int a1, int a2) {
+    cLoader_LoadNILights(a0, a1);
+    return cLoader_LoadNIObjs(a0, a1, a2);
 }
-extern "C" void cLoader_LoadCoreAnimations(void* self, void* fs)
+#undef cLoader_LoadNILights /* merge_units */
+#undef cLoader_LoadNIObjs /* merge_units */
+static inline void merge_flush_func_001C3050(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3050 */
+
+/* merge_units: begin func_001C30A0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "alloc_guard.h"
+#pragma pop
+
+#pragma cplusplus on
+struct PopReader_1C30A0 { int unk0; int size; unsigned int base; char* cur; };
+extern "C" {
+extern char D_0049EE88[];
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+void nGobjManager_AddGOBJ(void* o);
+#if 0 /* merge_units */
+int cPopulation_SeekBlock(PopReader_1C30A0* r, int tag);
+#endif /* merge_units */
+int cPopulation_SeekBlock(void*, int); /* merge_units */
+#define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
+
+
+void* cNIEventLight_ctor(void* p, PopReader_1C30A0* r);
+void cMachine_ShowLoadingScreen(void* a, char* name, int x);
+void* GetMachine(void);
+}
+extern "C" int cLoader_LoadNILights(void* a0, PopReader_1C30A0* r)
 {
-    char buf[0x80];
-    Arc_1C01D0* tex;
-    Arc_1C01D0* a;
-    int n;
-    int i;
-    sprintf(buf, "%s\\COMMON\\SKA.HOG", D_0048B2F8);
-    tex = cHogList_Open(fs, buf, 0, 0);
-    sprintf(buf, "%s\\COMMON\\SKAS.HOG", D_0048B2F8);
-    a = cHogList_Open(fs, buf, 0, 0);
-    n = a->f148->count;
-    for (i = 0; i < n; i++) {
-        Ska_1C01D0* p;
-        {
-            AllocGuard g;
-            p = (Ska_1C01D0*)cMemMan_Allocate(0, 0x5C, "Loader.cc", 0x637);
-        }
-        if (p) {
-            p->f0 = 0;
-            cArray_cString4_ctor(p->v4);
-            cArray_charPtr_ctor(p->v14);
-            cAssocArray_cString16N_3_int_ctor(p->v24);
-            cArray_cSkaNodePtr_ctor(p->v34);
-            cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(p->v44);
-            p->f54 = 0;
-            p->f58 = 0;
-        }
-        {
-            int x = cHogFile_GetBlock_int(a, i);
-            cSkaAnimationSet_InitWithSkasFile_And_AddAllAnimationsFromSkaHog(p, x, cHogFile_GetBlockSize(a, i), tex);
-        }
-        {
-            Str_1C01D0 s;
-            It_1C01D0 it;
-            It_1C01D0 end;
-            std_basic_string_char_char_traits_char_ctor_charP(&s, cHogFile_GetBlockName(a, i));
-            std_basic_string_char_char_traits_char_begin(&it, &s);
-            std_basic_string_char_char_traits_char_end(&end, &s);
-            while (std_opNe_wrapiteratorR_wrapiteratorR(&it, &end)) {
-                if (*std_wrap_iterator_basic_string_char_charPtr_opMul(&it) >= 'a' && *std_wrap_iterator_basic_string_char_charPtr_opMul(&it) <= 'z') *std_wrap_iterator_basic_string_char_charPtr_opMul(&it) -= 0x20;
-                std_wrap_iterator_basic_string_char_charPtr_opInc(&it);
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A4C494E)) {
+        int n;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        if (n) {
+            int i;
+            int mis;
+            cMachine_ShowLoadingScreen(GetMachine(), "Initializing NI Event Lights...", 0);
+            for (i = 0; i < n; i++) {
+                void* p;
+                {
+                    AllocGuard g;
+                    p = cMemMan_Allocate(0, 0x1B0, D_0049EE88, 0x1FE);
+                }
+                if (p)
+                    p = cNIEventLight_ctor(p, r);
+                nGobjManager_AddGOBJ(p);
             }
-            if (!std_basic_string_char_char_traits_char_compare_charP(&s, "FEMALE.SKAS") || !std_basic_string_char_char_traits_char_compare_charP(&s, "MALE.SKAS"))
-                nHumanAnimData_BuildAnimations(p);
-            {
-                Ins_1C01D0 r;
-                Str_1C01D0 t;
-                Pair_1C01D0 pa;
-                Pair_1C01D0 pb;
-                std_basic_string_char_char_traits_char_ctor_basicstringR(&t, &s);
-                std_make_pair_cString_cSkaAnimationSetP(&pa, &t, p);
-                std_basic_string_char_char_traits_char_ctor_basicstringR(&pb.key, &pa.key);
-                pb.val = pa.val;
-                std_tree_pair_cString_value_compare_insert_one_pairR_2(&r, D_004FFBC0, &pb);
-                String_Dtor(&pb, 0);
-                String_Dtor(&pa, 0);
-                String_Dtor(&t, 0);
-            }
-            String_Dtor(&s, 0);
+            mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+            if (mis)
+                r->cur += 4 - mis;
         }
     }
 }
-static inline void merge_flush_func_001C01D0(void) {} /* merge_units */
+/* merge_units: generate this block's code under its own pragmas */
+#undef cPopulation_SeekBlock /* merge_units */
+static inline void merge_flush_func_001C30A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001C01D0 */
+/* merge_units: end func_001C30A0 */
+
+/* merge_units: begin func_001C3210 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct PopReader_1C3210 { int unk0; int size; unsigned int base; char* cur; };
+extern "C" {
+#if 0 /* merge_units */
+int cPopulation_SeekBlock(PopReader_1C3210* r, int tag);
+#endif /* merge_units */
+#define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
+
+
+
+void* cNIEventOBJ_ctor(void* p, void* x, PopReader_1C3210* r);
+void cNIEventFXTrack_LoadStringTable(PopReader_1C3210* r);
+}
+extern "C" int cLoader_LoadNIObjs(void* a0, PopReader_1C3210* r, void* x)
+{
+    cNIEventFXTrack_LoadStringTable(r);
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A45494E)) {
+        int n;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        if (n) {
+            int i;
+            int mis;
+            cMachine_ShowLoadingScreen(GetMachine(), "Initializing NI Event Objects...", 0);
+            for (i = 0; i < n; i++) {
+                void* p;
+                {
+                    AllocGuard g;
+                    p = cMemMan_Allocate(0, 0x1C0, D_0049EE88, 0x1DE);
+                }
+                if (p)
+                    p = cNIEventOBJ_ctor(p, x, r);
+                nGobjManager_AddGOBJ(p);
+            }
+            mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+            if (mis)
+                r->cur += 4 - mis;
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cPopulation_SeekBlock /* merge_units */
+static inline void merge_flush_func_001C3210(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3210 */
+
+/* merge_units: begin func_001C3390 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct PopReader_1C3390 { int unk0; int size; unsigned int base; char* cur; };
+extern "C" {
+#if 0 /* merge_units */
+int cPopulation_SeekBlock(PopReader_1C3390* r, int tag);
+#endif /* merge_units */
+#define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
+
+
+
+void* cSoundGOBJ_ctor(void* p, PopReader_1C3390* r, int flag);
+}
+extern "C" void cLoader_LoadSoundGOBJs(void* a0, PopReader_1C3390* r)
+{
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A444E53)) {
+        int n;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        if (n) {
+            int i;
+            int mis;
+            cMachine_ShowLoadingScreen(GetMachine(), "Initializing SoundGOBJs...", 0);
+            for (i = 0; i < n; i++) {
+                int kind;
+                void* p;
+                kind = *(int*)r->cur;
+                r->cur += 4;
+                {
+                    AllocGuard g;
+                    p = cMemMan_Allocate(0, 0x200, D_0049EE88, 0x1BB);
+                }
+                if (p)
+                    p = cSoundGOBJ_ctor(p, r, kind != 1);
+                nGobjManager_AddGOBJ(p);
+            }
+            mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+            if (mis)
+                r->cur += 4 - mis;
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cPopulation_SeekBlock /* merge_units */
+static inline void merge_flush_func_001C3390(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3390 */
+
+/* merge_units: begin func_001C3510 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/* cLoader_LoadGOBJs: reads the "GOB:" block of a pop file and creates one game
+ * object per record (kind 1/4 generic, 2 path, 3 lift, 5 interact, 6 kind-6
+ * GOBJ), registering each; same reader/allocator shape as cLoader_LoadHotboxes. */
+struct PopReader_3510 { int version; int size; unsigned int base; char* cur; };
+extern "C" {
+#if 0 /* merge_units */
+void* cMemMan_Allocate(int heap, int size, char* file, int line);
+#endif /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
+
+
+#if 0 /* merge_units */
+void cMachine_ShowLoadingScreen(void* app, char* text, int n);
+#endif /* merge_units */
+#define cMachine_ShowLoadingScreen(a0, a1, a2) (cMachine_ShowLoadingScreen((a0), (a1), (a2))) /* merge_units */
+
+
+#if 0 /* merge_units */
+int cPopulation_SeekBlock(PopReader_3510* r, int tag);
+#endif /* merge_units */
+#define cPopulation_SeekBlock(a0, a1) (cPopulation_SeekBlock((void *)(a0), (a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+void nGobjManager_AddGOBJ(void* p);
+#endif /* merge_units */
+#define nGobjManager_AddGOBJ(a0) (nGobjManager_AddGOBJ((a0))) /* merge_units */
+
+
+void* cGameGOBJ_ctor(void* p, int h, PopReader_3510* r, int kind);
+void* cPathedGOBJ_ctor(void* p, int h, PopReader_3510* r);
+void* cElevatorGOBJ_ctor(void* p, int h, PopReader_3510* r);
+void* cFacingGOBJ_ctor(void* p, int h, PopReader_3510* r);
+void* cInteractGOBJ_ctor(void* p, int h, PopReader_3510* r);
+}
+
+static inline void* GAlloc(int size, int line)
+{
+    void* p;
+    {
+        AllocGuard g;
+        p = cMemMan_Allocate(0, size, D_0049EE88, line);
+    }
+    return p;
+}
+
+extern "C" void cLoader_LoadGOBJs(void* l, PopReader_3510* r, int h)
+{
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A424F47)) {
+        int n;
+        int i;
+        int mis;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        if (n) {
+            cMachine_ShowLoadingScreen(GetMachine(), "Initializing GOBJs...", 0);
+            for (i = 0; i < n; i++) {
+                int type = *(int*)r->cur;
+                void* p;
+                r->cur += 4;
+                switch (type) {
+                case 1:
+                case 4:
+                    {
+                        void* t = GAlloc(0x94, 0x17F);
+                        if (t)
+                            t = cGameGOBJ_ctor(t, h, r, type);
+                        p = t;
+                    }
+                    break;
+                case 2:
+                    {
+                        void* t = GAlloc(0xE8, 0x183);
+                        if (t)
+                            t = cPathedGOBJ_ctor(t, h, r);
+                        p = t;
+                    }
+                    break;
+                case 3:
+                    {
+                        void* t = GAlloc(0x7A0, 0x187);
+                        if (t)
+                            t = cElevatorGOBJ_ctor(t, h, r);
+                        p = t;
+                    }
+                    break;
+                case 6:
+                    {
+                        void* t = GAlloc(0x94, 0x18B);
+                        if (t)
+                            t = cFacingGOBJ_ctor(t, h, r);
+                        p = t;
+                    }
+                    break;
+                case 5:
+                    {
+                        void* t = GAlloc(0xC0, 0x18F);
+                        if (t)
+                            t = cInteractGOBJ_ctor(t, h, r);
+                        p = t;
+                    }
+                    break;
+                default:
+                    return;
+                }
+                nGobjManager_AddGOBJ(p);
+            }
+            mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+            if (mis)
+                r->cur += 4 - mis;
+        }
+    }
+}
+#undef cMemMan_Allocate /* merge_units */
+#undef cMachine_ShowLoadingScreen /* merge_units */
+#undef cPopulation_SeekBlock /* merge_units */
+#undef nGobjManager_AddGOBJ /* merge_units */
+static inline void merge_flush_func_001C3510(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3510 */

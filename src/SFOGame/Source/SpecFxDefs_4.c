@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/SpecFxDefs: 8 files, 00230660-002307B0
+ * SFOGame/Source/SpecFxDefs: 9 files, 00230660-00230CE0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -24,11 +24,13 @@ extern void cMessage_ctor_cMessageNameR(Msg* v, void* arg);
 void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg* v, Obj* target, int a2);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (a2))) /* merge_units */
+
 
 extern void* cMessage_dtor(void* v, short flags);
 extern void SfxLightEffect(M44* m, float a, float b);
@@ -70,8 +72,9 @@ extern int cGOBJ_SOBJ_convert(void* obj);
 #if 0 /* merge_units */
 extern int Global_SpawnParticle(int particle, int target, int c);
 #endif /* merge_units */
-void Global_SpawnParticle(int id, struct Obj* o, int notify); /* merge_units */
+int Global_SpawnParticle(int id, struct Obj* o, int notify); /* merge_units */
 #define Global_SpawnParticle(a0, a1, a2) (Global_SpawnParticle((a0), (void *)(a1), (a2))) /* merge_units */
+
 
 
 /* Script native: SpawnParticle(type, obj). */
@@ -100,10 +103,12 @@ extern void cMessage_ctor_cMessageNameR(Msg_002307B0* v, void* arg);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_002307B0* v, Obj* target, int a2);
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (void *)(a1), (a2))) /* merge_units */
+
 
 
 extern void SfxParticleEffect_eEffectName_cMatrixR(int id, M44* m);
@@ -116,7 +121,7 @@ struct Msg_002307B0 { void* vtable; char pad4[0x1C]; unsigned char b20; char pad
 extern "C" {
 }
 
-extern "C" void Global_SpawnParticle(int id, Obj* o, int notify)
+extern "C" int Global_SpawnParticle(int id, Obj* o, int notify)
 {
     M44 m;
     UnitMtx(&m);
@@ -154,6 +159,7 @@ extern void cMessage_ctor_cMessageNameR(EventMsg* msg, void* type);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cNetSpawnLightMsg_UnpackAndProcess(EventMsg* msg, void* target);
 #endif /* merge_units */
@@ -161,10 +167,12 @@ void cNetSpawnLightMsg_UnpackAndProcess(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -191,11 +199,17 @@ static inline int R32_00230980(void) { unsigned short lo = R16_00230980(); retur
 static inline float RF_00230980(void) { int i = R32_00230980(); return *(float*)&i; }
 static inline char R8_00230980(void) { return *D_005061D0++; }
 typedef struct M_00230980 { char pad[0x24]; void* obj; float a; float b; } M_00230980;
+#if 0 /* merge_units */
 extern void cNetMsg_GetGOBJ(void* out);
+#endif /* merge_units */
+int cNetMsg_GetGOBJ(int* handle); /* merge_units */
+#define cNetMsg_GetGOBJ(a0) ((void)cNetMsg_GetGOBJ((int *)(a0))) /* merge_units */
+
 #if 0 /* merge_units */
 extern void Global_SpawnLight(void* obj, int z, float a, float b);
 #endif /* merge_units */
 #define Global_SpawnLight(a0, a1, a2, a3) (Global_SpawnLight((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 void cNetSpawnLightMsg_UnpackAndProcess(M_00230980* m) {
     cNetMsg_GetGOBJ(&m->obj);
@@ -204,6 +218,7 @@ void cNetSpawnLightMsg_UnpackAndProcess(M_00230980* m) {
     Global_SpawnLight(m->obj, 0, m->a, m->b);
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cNetMsg_GetGOBJ /* merge_units */
 #undef Global_SpawnLight /* merge_units */
 static inline void merge_flush_func_00230980(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -228,6 +243,7 @@ static inline void merge_flush_func_00230B00(void) {} /* merge_units */
 
 /* merge_units: begin func_00230C80 */
 #pragma push /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 typedef struct Visitor { void* vtable; char data[0x2C]; } Visitor;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Visitor* v, void* arg);
@@ -236,7 +252,12 @@ extern void cMessage_ctor_cMessageNameR(Visitor* v, void* arg);
 
 
 
+
+#if 0 /* merge_units */
 extern void cNetSpawnParticleMsg_UnpackAndProcess(Visitor* v, void* target);
+#endif /* merge_units */
+int cNetSpawnParticleMsg_UnpackAndProcess(); /* merge_units */
+
 
 
 
@@ -250,7 +271,74 @@ void cNetSpawnParticleMsg_NetReceive(void* self)
     v.vtable = D_004DCF10;
     cMessage_dtor(&v, 0);
 }
+#undef cMessage_dtor /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 static inline void merge_flush_func_00230C80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00230C80 */
+
+/* merge_units: begin func_00230CE0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * cNetSpawnParticleMsg serialization and the Shatter script native.
+ */
+
+
+#if 0 /* merge_units */
+extern signed char* D_005061D0;   /* network message byte cursor */
+#endif /* merge_units */
+#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cGOBJ_SOBJ_convert(void* obj);
+#endif /* merge_units */
+#define cGOBJ_SOBJ_convert(a0) ((void *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
+extern int Global_Shatter(void* a, void* b, int c);
+#if 0 /* merge_units */
+extern int Global_SpawnParticle(int particle, int target, int c);
+#endif /* merge_units */
+#define Global_SpawnParticle(a0, a1, a2) (Global_SpawnParticle((a0), (void *)(a1), (a2))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cNetMsg_PutGOBJ(int handle);    /* writes an object handle to the stream */
+#endif /* merge_units */
+#define cNetMsg_PutGOBJ(a0) (cNetMsg_PutGOBJ((void *)(a0))) /* merge_units */
+
+extern int cNetMsg_GetGOBJ(int* handle);    /* reads an object handle from the stream */
+
+/* Reads the message from the network stream and spawns the particle. */
+int cNetSpawnParticleMsg_UnpackAndProcess(cNetSpawnParticleMsg* msg) {
+    signed char* cursor;
+    signed char particle;
+
+    cNetMsg_GetGOBJ(&msg->target);
+    cursor = D_005061D0;
+    particle = *cursor;
+    D_005061D0 = cursor + 1;
+    msg->particle = particle;
+    return Global_SpawnParticle(msg->particle, msg->target, 0);
+}
+
+/* Writes the message to the network stream. */
+void cNetSpawnParticleMsg_Pack(cNetSpawnParticleMsg* msg) {
+    cNetMsg_PutGOBJ(msg->target);
+    *D_005061D0 = msg->particle;
+    D_005061D0++;
+}
+
+/* Script native: Shatter(obj0, obj1). */
+int Script_Shatter(ScriptArg* args) {
+    void* a = cGOBJ_SOBJ_convert(args[0].p);
+
+    Global_Shatter(a, cGOBJ_SOBJ_convert(args[1].p), 0);
+    return 0;
+}
+#undef D_005061D0 /* merge_units */
+#undef cGOBJ_SOBJ_convert /* merge_units */
+#undef Global_SpawnParticle /* merge_units */
+#undef cNetMsg_PutGOBJ /* merge_units */
+static inline void merge_flush_func_00230CE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00230CE0 */

@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiMissionList: 4 files, 002AC900-002ACA00
+ * SFOGame/Source/GuiMissionList: 6 files, 002AC900-002ACC80
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -36,6 +36,7 @@ int strcmp(const void *, const void *);
 #define strcmp(a0, a1) (strcmp((const char *)(a0), (const char *)(a1))) /* merge_units */
 
 
+
 typedef struct It_002ACA00 { int id; int idx; int fl; } It_002ACA00;
 typedef struct S_002ACA00 { char pad0[0x11C]; void* p11C; } S_002ACA00;
 typedef struct E_002ACA00 {
@@ -45,6 +46,7 @@ typedef struct E_002ACA00 {
 extern S_002ACA00* D_005065C0;
 #endif /* merge_units */
 #define D_005065C0 (*(S_002ACA00 **)&D_005065C0) /* merge_units */
+
 
 int GuiMissionList_Sort_DisplayGames(const void* a, const void* b)
 {
@@ -117,7 +119,7 @@ void SFOLobbyList_SetUpdateFlag(void* p, int a);
 }
 static inline void Upd_(S_002ACB70* s, int n) { s->SetCount(s->f48, n); }
 #pragma opt_dead_assignments off
-extern "C" void GuiMissionList_UpdateLobbyList(S_002ACB70* self)
+extern "C" int GuiMissionList_UpdateLobbyList(S_002ACB70* self)
 {
     unsigned int old = 0;
     if (self->f54 > self->f7C)
@@ -152,3 +154,66 @@ extern "C" void GuiMissionList_UpdateLobbyList(S_002ACB70* self)
 static inline void merge_flush_func_002ACB70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002ACB70 */
+
+/* merge_units: begin func_002ACC80 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit: GuiMissionList.cc. Functions are named by address
+ * until real names are known.
+ */
+
+#include "GuiMissionList_types.h"
+
+#if 0 /* merge_units */
+extern int GuiMissionList_UpdateLobbyList(GuiMissionList* self);
+#endif /* merge_units */
+#define GuiMissionList_UpdateLobbyList(a0) (GuiMissionList_UpdateLobbyList((void *)(a0))) /* merge_units */
+
+
+/* Stores a1 at +0x11C, resets three selection indices to -1 and refreshes. */
+int GuiMissionList_SetLobbyList(GuiMissionList* self, int a1) {
+    self->unk11C = a1;
+    self->unkCC = -1;
+    self->unkC4 = -1;
+    self->unkC0 = -1;
+    return GuiMissionList_UpdateLobbyList(self);
+}
+#undef GuiMissionList_UpdateLobbyList /* merge_units */
+static inline void merge_flush_func_002ACC80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002ACC80 */
+
+/* merge_units: begin func_002ACCA0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern int GuiMissionList_UpdateLobbyList(int);
+#endif /* merge_units */
+#define GuiMissionList_UpdateLobbyList(a0) (GuiMissionList_UpdateLobbyList((void *)(a0))) /* merge_units */
+
+
+extern int GuiWidget_onAdvanceTime(int, float);
+
+void GuiMissionList_onAdvanceTime(int a0) {
+    int s0, v0, v1;
+    float f12;
+    int cond;
+
+    s0 = a0;
+    v0 = GuiWidget_onAdvanceTime(a0, f12);
+    v1 = *(int*)((char*)s0 + 284);
+    cond = v1 == 0;
+    if (cond) goto L002ACCD8;
+    v1 = *(unsigned char*)((char*)v1 + 24);
+    cond = v1 == 0;
+    a0 = s0;
+    if (cond) goto L002ACCD8;
+    v0 = GuiMissionList_UpdateLobbyList(a0);
+L002ACCD8:;
+    goto ret;
+ret:;
+}
+#undef GuiMissionList_UpdateLobbyList /* merge_units */
+static inline void merge_flush_func_002ACCA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002ACCA0 */

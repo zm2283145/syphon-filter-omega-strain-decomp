@@ -230,6 +230,15 @@ How each block is put together:
   are. When the prototype in scope is `f(...)` and the block's has word-sized
   parameters (int, long, pointers), the block's arguments are cast to its own
   parameter types and passed through the variadic one.
+- **A `void` function whose result another block uses** (`void f(...)` in one
+  block, `int f(...)` in another): when every non-void C-linkage declaration
+  (a C block, or `extern "C"` in a C++ block) has one return type and no block
+  defines `f` (or only a void definition without a `return` statement), the
+  void declarations, the definition and a pinned prototype get that return
+  type (a pointer to a block type becomes `void *`). Calls that discard the
+  result compile the same, as does a definition that never sets it, and the
+  other blocks then use the result (through a call macro if their parameters
+  differ).
 - **Header redeclaring a function** (an earlier block declared it with
   another prototype; C++ rejects the pair as "illegal function
   overloading"): when the header only declares the function (no definition,

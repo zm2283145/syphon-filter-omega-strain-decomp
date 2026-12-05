@@ -55,7 +55,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import region_progress as rp  # noqa: E402
 
-REGION_DEFINES = {"SCES_520.33": "-DSFO_PAL"}
+REGION_DEFINES = {"SCES_520.33": "-DSFO_PAL", "SCKA_200.32": "-DSFO_KOR"}
 SHN_UNDEF, SHN_ABS, SHN_COMMON = 0, 0xFFF1, 0xFFF2
 STT_FUNC, STT_SECTION = 2, 3
 R26, R32, HI16, LO16, GPREL16, PC16 = rp.R_MIPS_26, rp.R_MIPS_32, rp.R_MIPS_HI16, rp.R_MIPS_LO16, \
@@ -189,8 +189,13 @@ class Carry:
         self.us = rp.USBuild(ROOT)
         self.cfg, self.img = rp.load_region(ROOT, serial)
         self.blocks, _ = rp.build_blocks(self.us)
-        rp.locate(self.us, self.img, self.blocks)
-        self.resolved = rp.check(self.us, self.img, self.blocks)
+        if hasattr(rp, "Matcher"):
+            m = rp.Matcher(self.us, self.img, self.blocks)
+            m.run()
+            self.resolved = m.res
+        else:  # region_progress.py before the iterative matcher
+            rp.locate(self.us, self.img, self.blocks)
+            self.resolved = rp.check(self.us, self.img, self.blocks)
         self.code = sorted((b for b in self.blocks if b.kind == "code"), key=lambda b: b.us)
         self.code_starts = [b.us for b in self.code]
         self.data = sorted((b for b in self.blocks if b.kind == "data"), key=lambda b: b.us)

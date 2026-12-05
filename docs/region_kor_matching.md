@@ -1,0 +1,388 @@
+# Korean (SCKA_200.32) region matching
+
+This is the Korean/Asian counterpart of [region_pal_matching.md](region_pal_matching.md).
+Functions whose code in the Korean release (SCKA_200.32, NTSC-J/A) differs from US are
+built byte-for-byte from the shared sources. A preprocessor define selects the Korean
+values; the US build (`configure.py` defines no region macro) is unchanged and stays at
+SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+
+## Design
+
+* `include/region.h` adds a Korean block after the PAL block. It is additive and leaves
+  `REGION_SEL`/`REGION_PAL` unchanged:
+  * `-DSFO_KOR` → `REGION_KOR` = 1 (otherwise 0), `REGION = REGION_KOR_ID` (2);
+  * `REGION_KSEL(other, kor)` gives `kor` in the Korean build and `other` everywhere else.
+* `SFO_PAL` is never defined together with `SFO_KOR`, so `REGION_SEL(us, pal)` gives the
+  US value in the Korean build. Where PAL already differs, nest the selectors:
+  `REGION_KSEL(REGION_SEL(us, pal), kor)`. Korean is often PAL-lineage, so `kor` is
+  frequently the PAL value.
+* Korean-only fields and statements go in `#if REGION_KOR ... #endif` blocks.
+* Source edits are recorded in `config/SCKA_200.32/region_hunks.json`. This manifest is
+  applied after the PAL manifest `config/SCES_520.33/region_hunks.json`, and its
+  contexts are the text after the PAL hunks. Re-applying is idempotent.
+
+## Usage
+
+```sh
+# Korean check (writes progress/SCKA_200.32/region_matches.json)
+python tools/region_match.py --serial SCKA_200.32 check
+python tools/region_match.py --serial SCKA_200.32 check --no-write SFOGame/Source/game_2
+python tools/region_match.py --serial SCKA_200.32 diff --compiled cGameSystem_QueueMovie
+# Region hunks
+python tools/region_hunks.py export 6931875b --serial SCKA_200.32   # record Korean edits
+python tools/region_hunks.py apply --serial SCKA_200.32             # apply PAL, then Korean
+python tools/region_hunks.py apply                                  # PAL only (default)
+```
+
+In the `diff` output the right-hand side is labelled "PAL", but with `--serial SCKA_200.32`
+it shows the Korean binary.
+
+Statuses: `match` (credited); `unverified` (code bytes match, but the unit's
+.data/.rodata, which hold Korean strings, could not be placed); `relocation` (code
+matches, but a data relocation target differs); `mismatch`.
+
+## Tool changes (shared files)
+
+* `include/region.h`: Korean block (`REGION_KOR_ID`, `REGION_KOR`, `REGION_KSEL`).
+* `tools/region_match.py`:
+  * `REGION_DEFINES` gains `"SCKA_200.32": "-DSFO_KOR"`.
+  * `Carry` uses `region_progress.Matcher` when it exists and falls back to
+    `locate`/`check` otherwise.
+* `tools/region_hunks.py`:
+  * `--serial` on `export`/`apply` (default `SCES_520.33`, the old behaviour).
+  * `apply --serial X` applies every manifest up to and including X in order: PAL, then
+    Korean.
+  * `export --serial X` records only the changes beyond the earlier manifests.
+  * A change that is still pending in its own file is no longer counted as "already"
+    applied because its text appears in another file.
+* `docs/region_kor_matching.md`: this file.
+
+## Patterns found
+
+* **PAL-lineage layouts.** Many struct offsets match PAL rather than US, e.g.
+  `cGameSystem` (game_2/22/28) and sound/lobby `__LINE__` sites, so many fixes reuse the
+  PAL value (`REGION_KSEL(REGION_SEL(us, pal), pal)`). Not every PAL difference carries
+  over: wrapping every PAL site lost a match and gained none, so only verified sites are
+  nested.
+* **Memory-manager `__LINE__` constants** shift per file:
+  * +3 in SpecFxDefs_7/17;
+  * +0x15 in mem_3;
+  * roughly +0x21 in game_*;
+  * other values in particle_3, guiWidget_5, bullet_2, map, SFOLobby_Connect, etc.
+* **Confirm-button masks** go from 0x40 to 0x20, the Asian circle/cross convention:
+  * GuiRatings, GuiStartMenu_9, guiArrayWidget_6, GuiKeyboard (canvas flag);
+  * GuiCommandCenter is still open.
+* **Struct layout changes:**
+  * MemCard: +4 at ≥0x560;
+  * GuiMessageBox: new field at 0x54, and the ScreenRefHolder pad grows to 0x8C;
+  * GuiStartMenu: 8 items instead of 7, +4 at ≥0xAC, and a new 0xAC field cleared in
+    ctor/Create;
+  * GuiKeyboard: +4 before and after `sel`;
+  * cJoyPad: a fifth button mask at 0x11C and +4 at ≥0x12C;
+  * GuiGameOptions: +4 at 0x8C, and the SetValues text order is swapped;
+  * Checkpoint event: +0x40;
+  * MoviePlayer: +0x9C at ≥0x190;
+  * subtitle languages: 9 instead of 8, and GuiSubTitleDisplay row limits go
+    0x3F→0x41 and 0x2E→0x30.
+* **Literal-only differences** are wrapped automatically in kor2, with the PAL-style
+  autoselect run against Korean.
+
+## Blockers / skipped
+
+* `cGameSystem_Render`, `cMap_Activate`/`cMap_Deactivate`, `GuiTitleScreen_onWake`,
+  `GuiAgentLoad_onWake`/`GuiAgentSave_onWake`: Korean adds calls or stores to
+  Korean-only functions or globals (e.g. a byte at 0x004A0568).
+* `cMachine_ctor`: the allocation size changes in a way that isn't understood
+  (0x8A80 → `addiu 0xCF0`).
+* `GuiAccountLogin_EditPassword`: an extra argument. `SFOMGCL_Initialize_Module`: a
+  changed store width and an extra global.
+* `cSkaPlaybackGroup_Rewind`: register allocation swaps `$f0`/`$f1`.
+* `cMovieSubtitles_FirstFrame`/`ResetText`: many subtitle-struct offsets shift.
+* `GuiOnlineOptions_SaveDone`, `GuiCommandCenter_onInput`: the call targets and
+  arguments differ.
+* Code-correct but not credited:
+  * 15 `unverified`, e.g. MemCard_5, SFOLobby_Account GetPolicy, machine_3/5, hud;
+  * 6 `relocation`, e.g. GuiStartMenu_onAdd (D_00497978), cMemMan_Init_void,
+    gameSound_2, globalization_2, GuiMissionSetup_onMessage.
+
+## Results
+
+269 Korean-different functions match (268 of the 758 that are absent from the
+carry-over, plus 1 unplaced). Another 21 are code-correct but uncredited
+(`unverified`/`relocation`). The 29 carried-over functions that the region check
+reports as not matching are the same before and after these edits. The PAL check still
+reports 205 matches, and the US build is byte-identical after a clean rebuild.
+
+### Matched functions
+
+| Function | Unit | KOR address | US address | Size |
+|---|---|---|---|---|
+| `cGameSystem_GetHud` | SFOGame/Source/game_3 | 0x0012F530 | 0x0012F2C0 | 0x8 |
+| `cGameSystem_SetPlayerFilename` | SFOGame/Source/game_3 | 0x0012F640 | 0x0012F3D0 | 0x158 |
+| `cGameSystem_GetClientPlayerLocation` | SFOGame/Source/game_3 | 0x0012F820 | 0x0012F5B0 | 0x10 |
+| `cGameSystem_SetClientPlayerLocation` | SFOGame/Source/game_3 | 0x0012F830 | 0x0012F5C0 | 0x10 |
+| `cGameSystem_GetClientPlayerName` | SFOGame/Source/game_3 | 0x0012F840 | 0x0012F5D0 | 0x10 |
+| `cGameSystem_SetClientPlayerName` | SFOGame/Source/game_3 | 0x0012F850 | 0x0012F5E0 | 0x48 |
+| `cGameSystem_InitMEM` | SFOGame/Source/game_3 | 0x0012F8A0 | 0x0012F630 | 0xAC |
+| `cGameSystem_Restart` | SFOGame/Source/game_5 | 0x0012FCD0 | 0x0012FA60 | 0x16C |
+| `cGameSystem_ShutdownFrontEnd` | SFOGame/Source/game_5 | 0x0012FEA0 | 0x0012FC30 | 0x48 |
+| `cGameSystem_UpdateFrontEnd` | SFOGame/Source/game_5 | 0x0012FEF0 | 0x0012FC80 | 0x48 |
+| `cGameSystem_InitFrontEnd` | SFOGame/Source/game_5 | 0x0012FF40 | 0x0012FCD0 | 0x68 |
+| `cGameSystem_FrontEndRunning` | SFOGame/Source/game_5 | 0x0012FFB0 | 0x0012FD40 | 0x20 |
+| `cGameSystem_UpdateMovie` | SFOGame/Source/game_5 | 0x0012FFD0 | 0x0012FD60 | 0x1EC |
+| `cGameSystem_EndMovie` | SFOGame/Source/game_5 | 0x001301C0 | 0x0012FF50 | 0x28 |
+| `cGameSystem_PlayMovie_void` | SFOGame/Source/game_5 | 0x001301F0 | 0x0012FF80 | 0x24C |
+| `Game_CountAttractMovies` | SFOGame/Source/game_5 | 0x00130560 | 0x001302F0 | 0xF4 |
+| `cGameSystem_QueueMovie` | SFOGame/Source/game_2 | 0x00130660 | 0x001303F0 | 0x130 |
+| `cGameSystem_LoadHud` | SFOGame/Source/game_2 | 0x00130B30 | 0x001307F0 | 0x154 |
+| `cGameSystem_DestroyAnimationSets` | SFOGame/Source/game_2 | 0x00130CE0 | 0x001309A0 | 0x134 |
+| `cGameSystem_AddVUMGOBJ` | SFOGame/Source/game_10 | 0x00131060 | 0x00130D10 | 0x208 |
+| `cGameSystem_RemoveCamera` | SFOGame/Source/game_10 | 0x00131450 | 0x001310F0 | 0x148 |
+| `cGameSystem_PopCamera` | SFOGame/Source/game_10 | 0x001315A0 | 0x00131240 | 0xD8 |
+| `cGameSystem_PushCamera` | SFOGame/Source/game_10 | 0x00131680 | 0x00131320 | 0xA8 |
+| `cGameSystem_SetPlayer` | SFOGame/Source/game_19 | 0x00131760 | 0x00131400 | 0x10 |
+| `cGameSystem_AddTeleport` | SFOGame/Source/game_19 | 0x00131770 | 0x00131410 | 0x24 |
+| `cGameSystem_PauseGame` | SFOGame/Source/game_20 | 0x001317D0 | 0x00131470 | 0x74 |
+| `cGameSystem_GetAgentData` | SFOGame/Source/game_20 | 0x00131850 | 0x001314F0 | 0x20 |
+| `cGameSystem_PopWeaponCam` | SFOGame/Source/game_20 | 0x00131870 | 0x00131510 | 0x2C |
+| `cGameSystem_PushWeaponCam` | SFOGame/Source/game_20 | 0x001318A0 | 0x00131540 | 0x5C8 |
+| `cGameSystem_DestroyPlayerCameraAndScene` | SFOGame/Source/game_22 | 0x00132DA0 | 0x00132A40 | 0x138 |
+| `cGameSystem_CreatePlayerCameraAndScene` | SFOGame/Source/game_28 | 0x00132F20 | 0x00132BC0 | 0x260 |
+| `cGameSystem_UpdateTimeStep` | SFOGame/Source/game_4 | 0x001336C0 | 0x00133340 | 0xD4 |
+| `cGameSystem_InitAgentData` | SFOGame/Source/game_6 | 0x00136AC0 | 0x00136710 | 0x1B4 |
+| `cGameSystem_LoadWeaponDB` | SFOGame/Source/game_6 | 0x00136E20 | 0x00136A70 | 0x20 |
+| `cGameSystem_ClearNodeGroups` | SFOGame/Source/game_6 | 0x00136F90 | 0x00136BD0 | 0xFC |
+| `cGameSystem_ClearNodeList` | SFOGame/Source/game_6 | 0x00137090 | 0x00136CD0 | 0x6C |
+| `cNetAgentUpdateMsg_Clone` | SFOGame/Source/game_53 | 0x00138DA0 | 0x001388E0 | 0x128 |
+| `cMachine_UnloadLoadingScreen` | SFOGame/Source/machine_3 | 0x00176A30 | 0x00166190 | 0x29C |
+| `RegisterVBLANKThread` | SFOGame/Source/machine_3 | 0x00176F30 | 0x00166690 | 0x12C |
+| `cMachine_DestroyNetworkLobbyScreen` | SFOGame/Source/machine_5 | 0x001777C0 | 0x00166F20 | 0xB4 |
+| `cMachine_ChooseNetworkServer` | SFOGame/Source/machine_5 | 0x00177ED0 | 0x00167630 | 0x60C |
+| `cHuman_LoadNetworkData` | SFOGame/Source/human_3 | 0x00185E40 | 0x00185840 | 0xF8 |
+| `cHuman_SetParticleEffect` | SFOGame/Source/human_3 | 0x00186340 | 0x00185D40 | 0x4B0 |
+| `cHuman_Land` | SFOGame/Source/human_62 | 0x001A1270 | 0x001A0B30 | 0x8B8 |
+| `cHuman_GrabLedge` | SFOGame/Source/human_19 | 0x001A23C0 | 0x001A1C80 | 0x7F0 |
+| `cHuman_CreateGobjController` | SFOGame/Source/human_26 | 0x001AEB90 | 0x001AE450 | 0x37C |
+| `cHuman_UnInitStatics` | SFOGame/Source/human_33 | 0x001AFEE0 | 0x001AF7A0 | 0xE0 |
+| `cHuman_InitStatics` | SFOGame/Source/human_33 | 0x001B0260 | 0x001AFB20 | 0x1D0 |
+| `cHuman_NetDeactivate` | SFOGame/Source/human_37 | 0x001B5100 | 0x001B4970 | 0x1A0 |
+| `cHuman_NetActivate` | SFOGame/Source/human_37 | 0x001B56D0 | 0x001B4F40 | 0x244 |
+| `cHuman_Deactivate` | SFOGame/Source/human_120 | 0x001B5920 | 0x001B5190 | 0x238 |
+| `cHuman_InitializationToDoUponActivation` | SFOGame/Source/human_24 | 0x001B5CF0 | 0x001B5560 | 0x258 |
+| `cHuman_dtor` | SFOGame/Source/human_24 | 0x001B5F50 | 0x001B57C0 | 0x654 |
+| `cHuman_ctor_cPopulationR_eCharacterType_SKLP_cGeneratorParamsP` | SFOGame/Source/human_24 | 0x001B7260 | 0x001B6AB0 | 0xAC8 |
+| `cHuman_ctor_cMatrix_int_charP_int_etc` | SFOGame/Source/human_27 | 0x001B82B0 | 0x001B7B00 | 0x62C |
+| `cHuman_ctor_cMatrix_int_charP_int_etc_2` | SFOGame/Source/human_27 | 0x001B88E0 | 0x001B8130 | 0x60C |
+| `cTurnOnWeaponPickupMsg_Clone` | SFOGame/Source/human_27 | 0x001B9E60 | 0x001B96B0 | 0xF8 |
+| `cEquipGogglesMsg_Clone` | SFOGame/Source/human_130 | 0x001B9FA0 | 0x001B97F0 | 0x110 |
+| `cNetThrowStarMsg_Clone` | SFOGame/Source/human_130 | 0x001BA260 | 0x001B9AB0 | 0x120 |
+| `cNetMeleeAttackMsg_Clone` | SFOGame/Source/human_130 | 0x001BA3E0 | 0x001B9C30 | 0x118 |
+| `cNetUpdateStatsMsg_Clone_void` | SFOGame/Source/human_46 | 0x001BAD50 | 0x001BA590 | 0x120 |
+| `cNetForceHolsterMsg_Clone` | SFOGame/Source/human_46 | 0x001BAEB0 | 0x001BA6F0 | 0x110 |
+| `cNetUpdateStatsMsg_Clone_void_2` | SFOGame/Source/human_46 | 0x001BB020 | 0x001BA860 | 0x118 |
+| `cNetShockMsg_Clone` | SFOGame/Source/human_137 | 0x001BB2E0 | 0x001BAB20 | 0x120 |
+| `cGameSound_PauseMusic` | SFOGame/Source/gameSound_2 | 0x001C85A0 | 0x001C7E00 | 0x2AC |
+| `cPlayQuipMsg_Clone` | SFOGame/Source/gameSound_3 | 0x001CAB40 | 0x001CA360 | 0x108 |
+| `cStopAllQuipsMsg_Clone` | SFOGame/Source/gameSound_3 | 0x001CADB0 | 0x001CA5D0 | 0x118 |
+| `cElevatorGOBJ_CreateElevatorInfo` | SFOGame/Source/GameGOBJ_2 | 0x002121D0 | 0x00211980 | 0x418 |
+| `cPathedGOBJ_PathedGobjCreationCallback` | SFOGame/Source/GameGOBJ_3 | 0x00212F50 | 0x00212700 | 0x19C |
+| `cElevatorGOBJ_SetFloorName` | SFOGame/Source/GameGOBJ_11 | 0x002158A0 | 0x00215010 | 0x198 |
+| `cPathedGOBJ_dtor` | SFOGame/Source/GameGOBJ_22 | 0x00219D60 | 0x00219470 | 0x2B4 |
+| `cAddCheckpointMsg_AddCheckpointCallback` | SFOGame/Source/Checkpoint | 0x0022EEC0 | 0x0022E710 | 0xE4 |
+| `cNetSpawnLightMsg_Clone` | SFOGame/Source/SpecFxDefs | 0x00230C40 | 0x002304F0 | 0x120 |
+| `Global_Shatter` | SFOGame/Source/SpecFxDefs_30 | 0x00231530 | 0x00230DE0 | 0x1074 |
+| `SfxAtmosphericParticleEffect_eEffectName_float_float_float_etc` | SFOGame/Source/SpecFxDefs_17 | 0x00233240 | 0x00232C00 | 0x1FC |
+| `SnowField_Update` | SFOGame/Source/SpecFxDefs_17 | 0x002335F0 | 0x00232F10 | 0x1154 |
+| `cSnowEffect_dtor` | SFOGame/Source/SpecFxDefs_20 | 0x00234CB0 | 0x002345D0 | 0x290 |
+| `cCameraAtmosphericEffect_NextFrame` | SFOGame/Source/SpecFxDefs_7 | 0x00235320 | 0x00234C40 | 0xD58 |
+| `cCameraAtmosphericEffect_dtor` | SFOGame/Source/SpecFxDefs_2 | 0x002361C0 | 0x00235AE0 | 0x290 |
+| `cHumanParticleGroup_NextFrame` | SFOGame/Source/SpecFxDefs_2 | 0x00236640 | 0x00235F60 | 0x418 |
+| `cHumanParticleGroup_dtor` | SFOGame/Source/SpecFxDefs_2 | 0x00236C60 | 0x00236580 | 0x288 |
+| `cHumanParticleGroup_ctor` | SFOGame/Source/SpecFxDefs_2 | 0x00236EF0 | 0x00236810 | 0x208 |
+| `cParticleFx_SfxStop` | SFOGame/Source/SpecFxDefs_16 | 0x00237400 | 0x00236D20 | 0xB4 |
+| `cParticleFx_SfxStart` | SFOGame/Source/SpecFxDefs_16 | 0x002374C0 | 0x00236DE0 | 0xC0 |
+| `cNetSpawnParticleMsg_Clone` | SFOGame/Source/SpecFxDefs_29 | 0x00237940 | 0x00237260 | 0x118 |
+| `LoadInterface_charP_cHogListR` | SFOGame/Source/hud_2 | 0x00237C30 | 0x00241C70 | 0x124 |
+| `cHud_ToggleMap` | SFOGame/Source/hud_2 | 0x00238770 | 0x002427A0 | 0x44 |
+| `cHud_ClearCallout` | SFOGame/Source/hud_4 | 0x00238B10 | 0x00242B40 | 0x284 |
+| `cPlayerControls_KillPickup` | SFOGame/Source/playerControls_3 | 0x0023D300 | 0x00247320 | 0xB4 |
+| `cAirTaser_Release` | SFOGame/Source/taser_3 | 0x00263870 | 0x00263080 | 0x7A0 |
+| `cAirTaser_UpdateShock` | SFOGame/Source/taser_15 | 0x00264080 | 0x00263890 | 0xAD0 |
+| `cAirTaser_Shoot_cGOBJP_bool_int_cVector` | SFOGame/Source/taser_5 | 0x002663A0 | 0x00265B90 | 0x66C |
+| `nRumbleManager_StopAll` | SFOGame/Source/Rumble | 0x0026C570 | 0x0026BD60 | 0x74 |
+| `cMap_dtor` | SFOGame/Source/map_8 | 0x0026E5F0 | 0x0026DDC0 | 0x1C0 |
+| `cBullet_Move` | SFOGame/Source/bullet_2 | 0x00276420 | 0x00276460 | 0x1638 |
+| `cBullet_InitBullet` | SFOGame/Source/bullet_2 | 0x00277A60 | 0x00277AA0 | 0x380 |
+| `GuiAgentCreate_onAdvanceTime` | SFOGame/Source/GuiAgentCreate_11 | 0x0028F6A0 | 0x0028EA40 | 0xFC |
+| `ConcreteWidgetClassRep_GuiAgentLoad_Create` | SFOGame/Source/GuiCommandCenter | 0x00296180 | 0x002940B0 | 0xDC |
+| `GuiGameOptions_RevertProscan` | SFOGame/Source/GuiGameOptions | 0x0029B950 | 0x002996D0 | 0xA4 |
+| `GuiGameOptions_DeactivateGroup` | SFOGame/Source/GuiGameOptions | 0x0029BA80 | 0x00299800 | 0xA8 |
+| `GuiGameOptions_ActivateGroup` | SFOGame/Source/GuiGameOptions | 0x0029BB30 | 0x002998B0 | 0xFC |
+| `GuiGameOptions_UpdateHints` | SFOGame/Source/GuiGameOptions | 0x0029BC30 | 0x002999B0 | 0xF0 |
+| `GuiGameOptions_SelectGroup` | SFOGame/Source/GuiGameOptions | 0x0029BD20 | 0x00299AA0 | 0xF0 |
+| `GuiGameOptions_onInput` | SFOGame/Source/GuiGameOptions | 0x0029BE10 | 0x00299B90 | 0x4E0 |
+| `GuiGameOptions_SetValues` | SFOGame/Source/GuiGameOptions | 0x0029CD20 | 0x0029AA50 | 0x2AC |
+| `GuiGameOptions_UpdateKickList` | SFOGame/Source/GuiGameOptions | 0x0029D0F0 | 0x0029AE60 | 0x20C |
+| `GuiGameOptions_onAdvanceTime` | SFOGame/Source/GuiGameOptions_11 | 0x0029DC70 | 0x0029B920 | 0xE4 |
+| `GuiGameOptions_ctor` | SFOGame/Source/GuiGameOptions_11 | 0x0029DD60 | 0x0029BA10 | 0x124 |
+| `cGameSystem_GetPlayer` | SFOGame/Source/GuiGameOptions_12 | 0x0029E110 | 0x0029BDA0 | 0x8 |
+| `cNetKickMsg_Clone` | SFOGame/Source/GuiGameOptions_12 | 0x0029E2F0 | 0x0029BF80 | 0x118 |
+| `GuiOnlineConnect_Advance` | SFOGame/Source/GuiOnlineConnect_2 | 0x002A14D0 | 0x0029DFC0 | 0x1D8 |
+| `GuiOnlineConnect_onSleep` | SFOGame/Source/GuiOnlineConnect_2 | 0x002A25C0 | 0x0029ECD0 | 0x70 |
+| `GuiOnlineConnect_onRemove` | SFOGame/Source/GuiOnlineConnect_2 | 0x002A28D0 | 0x0029EF30 | 0x54 |
+| `ConcreteWidgetClassRep_GuiOnlineConnect_Create` | SFOGame/Source/GuiOnlineConnect_12 | 0x002A4580 | 0x002A0070 | 0xAC |
+| `FrontEnd_StopSplashThread` | main/gameFrontEnd/gameFrontEnd_2 | 0x002A62C0 | 0x002C81D0 | 0x11C |
+| `FrontEnd_StartSplashThread` | main/gameFrontEnd/gameFrontEnd_2 | 0x002A63E0 | 0x002C82F0 | 0x16C |
+| `cGameFrontEnd_Restore` | SFOGame/Source/gameFrontEnd | 0x002A7640 | 0x002C9510 | 0x290 |
+| `cGameFrontEnd_CloseCharacter` | SFOGame/Source/gameFrontEnd_2 | 0x002A7DB0 | 0x002C9C80 | 0xCC |
+| `FrontEnd_GetCharacterData` | SFOGame/Source/gameFrontEnd_2 | 0x002A7E80 | 0x002C9D50 | 0xCC |
+| `cGameFrontEnd_CloseZeusHog` | SFOGame/Source/gameFrontEnd_2 | 0x002A7F50 | 0x002C9E20 | 0xBC |
+| `cGameFrontEnd_OpenZeusHog` | SFOGame/Source/gameFrontEnd_2 | 0x002A8010 | 0x002C9EE0 | 0x184 |
+| `cGameFrontEnd_LobbyStopAccountScreen` | SFOGame/Source/gameFrontEnd_2 | 0x002A8290 | 0x002CA160 | 0x1EC |
+| `cGameFrontEnd_LobbyStartAccountScreen` | SFOGame/Source/gameFrontEnd_2 | 0x002A8480 | 0x002CA350 | 0x224 |
+| `GuiEquipmentSetup_dtor` | SFOGame/Source/GuiEquipmentSetup_3 | 0x002B0880 | 0x002A45A0 | 0x1D4 |
+| `GuiEquipmentSetup_ctor` | SFOGame/Source/GuiEquipmentSetup_3 | 0x002B0AC0 | 0x002A47E0 | 0xBBC |
+| `GuiMessageBox_SetEditBufferSize` | SFOGame/Source/GuiMessageBox | 0x002B40E0 | 0x002A7DD0 | 0x18 |
+| `GuiMessageBox_SetActiveMessageBox` | SFOGame/Source/GuiMessageBox | 0x002B47D0 | 0x002A8390 | 0x80 |
+| `GuiMessageBox_onAdd` | SFOGame/Source/GuiMessageBox | 0x002B4850 | 0x002A8410 | 0x284 |
+| `GuiMessageBox_onWake` | SFOGame/Source/GuiMessageBox | 0x002B4B30 | 0x002A86F0 | 0x50 |
+| `GuiMessageBox_ctor` | SFOGame/Source/GuiMessageBox | 0x002B4BC0 | 0x002A8780 | 0x84 |
+| `ConcreteWidgetClassRep_GuiMessageBox_Create` | SFOGame/Source/GuiNetJoinMission | 0x002B4DD0 | 0x002A89B0 | 0xAC |
+| `GuiNetJoinMission_onMessage` | SFOGame/Source/GuiNetJoinMission_8 | 0x002B5180 | 0x002A8D60 | 0x268 |
+| `GuiKeyboard_dtor_2` | main/GuiKeyboard/GuiKeyboard | 0x00331A10 | 0x0032ACD0 | 0x108 |
+| `GuiKeyboard_UpdateStateKeys` | SFOGame/Source/GuiKeyboard | 0x00331D20 | 0x0032AFE0 | 0x280 |
+| `GuiKeyboard_FindKey` | SFOGame/Source/GuiKeyboard_3 | 0x00331FA0 | 0x0032B260 | 0x68 |
+| `GuiKeyboard_Close` | SFOGame/Source/GuiKeyboard_3 | 0x00332010 | 0x0032B2D0 | 0x218 |
+| `GuiKeyboard_GetKeyChar` | SFOGame/Source/GuiKeyboard_5 | 0x00333310 | 0x0032C120 | 0xB8 |
+| `GuiKeyboard_FindSpecialKey` | SFOGame/Source/GuiKeyboard_5 | 0x003333D0 | 0x0032C1E0 | 0xAC |
+| `GuiKeyboard_GetModifierIndex` | SFOGame/Source/GuiKeyboard_5 | 0x003334C0 | 0x0032C2D0 | 0xC0 |
+| `GuiKeyboard_Sleep` | SFOGame/Source/GuiKeyboard_5 | 0x00333C80 | 0x0032C9A0 | 0x58 |
+| `GuiKeyboard_Wake` | SFOGame/Source/GuiKeyboard_5 | 0x00333CE0 | 0x0032CA00 | 0x138 |
+| `cAgentData_dtor` | SFOGame/Source/AgentData_16 | 0x0033E680 | 0x00336460 | 0x134 |
+| `cNetAddObjectiveMsg_Clone` | SFOGame/Source/AgentData_25 | 0x0033F250 | 0x00337030 | 0x110 |
+| `GuiAgentModify_HandleEvent` | SFOGame/Source/GuiAgentModify | 0x00348C00 | 0x00340C80 | 0x2D8 |
+| `GuiNetMessages_onWake` | SFOGame/Source/GuiNetMessages_2 | 0x0034F780 | 0x003477D0 | 0x44 |
+| `GuiRatings_onInput` | SFOGame/Source/GuiRatings | 0x00352440 | 0x0034D2D0 | 0x32C |
+| `GuiPersonnelMenu_onInput` | SFOGame/Source/GuiPersonnelMenu | 0x00366AD0 | 0x00354A70 | 0xD8 |
+| `GuiEquipmentPane_onInput` | SFOGame/Source/GuiStartMenu_9 | 0x00375490 | 0x00454B10 | 0x464 |
+| `GuiStartMenu_onInput` | SFOGame/Source/GuiStartMenu_16 | 0x003770F0 | 0x004566D0 | 0x154 |
+| `GuiStartMenu_ctor` | SFOGame/Source/GuiStartMenu_10 | 0x00377840 | 0x00456D90 | 0x68 |
+| `GuiStartMenu_Create` | SFOGame/Source/GuiStartMenu_2 | 0x00378080 | 0x004575D0 | 0xE4 |
+| `GuiSubTitleDisplay_onSleep` | SFOGame/Source/GuiSubTitleDisplay | 0x00378E80 | 0x00458080 | 0xBC |
+| `GuiSubTitleDisplay_onWake` | SFOGame/Source/GuiSubTitleDisplay | 0x00378F40 | 0x00458140 | 0x13C |
+| `GuiSubTitleDisplay_dtor` | SFOGame/Source/GuiSubTitleDisplay | 0x00379080 | 0x00458280 | 0x12C |
+| `GuiSubTitleDisplay_DestroyTextLines` | SFOGame/Source/GuiSubTitleDisplay_2 | 0x0037A480 | 0x004593A0 | 0xB0 |
+| `GuiSubTitleDisplay_Clear` | SFOGame/Source/GuiSubTitleDisplay_2 | 0x0037A530 | 0x00459450 | 0xB0 |
+| `GuiSubTitleDisplay_AddMessage` | SFOGame/Source/GuiSubTitleDisplay_2 | 0x0037A5E0 | 0x00459500 | 0x188 |
+| `SFOLobby_CheckMissionLobby` | Libs/SFOLobby/SFOLobby/SFOLobby_Mission | 0x0037BA50 | 0x00442510 | 0x154 |
+| `SFOLobby_AccountLogoutRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037E8B0 | 0x004452F0 | 0x130 |
+| `SFOLobby_AccountLoginRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037E9E0 | 0x00445420 | 0x148 |
+| `SFOLobby_GetAnnouncements` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037EB30 | 0x00445570 | 0x150 |
+| `SFOLobby_AccountLogOut` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037EE10 | 0x00445850 | 0x178 |
+| `SFOLobby_AccountLogIn` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037F000 | 0x00445A40 | 0x144 |
+| `SFOLobby_Callback_AccountLogin` | Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2 | 0x00380B70 | 0x004475E0 | 0x1B0 |
+| `SFOLobby_Callback_DisbandClan` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x003813C0 | 0x00447E30 | 0xD0 |
+| `SFOLobby_Callback_GetClanByName` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00381490 | 0x00447F00 | 0x148 |
+| `SFOLobby_Callback_GetClanByID` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x003815E0 | 0x00448050 | 0x188 |
+| `SFOLobby_Callback_CellRespondToInvitation` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00381770 | 0x004481E0 | 0x90 |
+| `SFOLobby_Callback_GetCellInvites` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00381870 | 0x004482E0 | 0x190 |
+| `SFOLobby_Callback_CellGetMessage` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00381B50 | 0x004485C0 | 0x138 |
+| `SFOLobby_Callback_CellSetMessage` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00381C90 | 0x00448700 | 0x98 |
+| `SFOLobby_Callback_CellGetMemberList` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00381D30 | 0x004487A0 | 0x3D0 |
+| `SFOLobby_Callback_CellMemberInvite` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x003822A0 | 0x00448D10 | 0x118 |
+| `SFOLobby_Callback_CellCreate` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00382440 | 0x00448EB0 | 0x138 |
+| `SFOLobby_CellGetClanByID` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00382600 | 0x00449070 | 0x104 |
+| `SFOLobby_CellDisband` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00382710 | 0x00449180 | 0x1DC |
+| `SFOLobby_CellRespondToInvitation` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x003828F0 | 0x00449360 | 0x1AC |
+| `SFOLobby_CellGetSentInvites` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00382AA0 | 0x00449510 | 0x148 |
+| `SFOLobby_CellRevokeInvite` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00382BF0 | 0x00449660 | 0x10C |
+| `SFOLobby_CellUpdateClanInvitations` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00382E50 | 0x004498C0 | 0xD4 |
+| `SFOLobby_CellGetInfo` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00382F90 | 0x00449A00 | 0x320 |
+| `SFOLobby_CellGetMemberList` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x003832B0 | 0x00449D20 | 0x218 |
+| `SFOLobby_CellGetCellByName` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x003834D0 | 0x00449F40 | 0x114 |
+| `SFOLobby_CellGetMessage_Raw` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00383820 | 0x0044A290 | 0x188 |
+| `SFOLobby_CellRemoveAgent` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00383D80 | 0x0044A810 | 0x3F8 |
+| `SFOLobby_CellScreenIntel` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00384710 | 0x0044B180 | 0x1E4 |
+| `SFOLobby_GetMyIP` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x00385CB0 | 0x0044C620 | 0x138 |
+| `SFOLobby_MediusConnectMUIS` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x00385DF0 | 0x0044C760 | 0x1D4 |
+| `SFOLobby_UpdateClientState` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x00385FD0 | 0x0044C940 | 0x8C |
+| `SFOLobby_MediusDisconnectMLS` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x00386060 | 0x0044C9D0 | 0x60 |
+| `SFOLobby_MediusDisconnectMAS` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x003860C0 | 0x0044CA30 | 0x60 |
+| `SFOLobby_SessionEndRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x00386120 | 0x0044CA90 | 0x148 |
+| `SFOLobby_SessionBeginRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x00386270 | 0x0044CBE0 | 0x140 |
+| `SFOLobby_UniverseInformationRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x003863B0 | 0x0044CD20 | 0x140 |
+| `SFOLobby_MediusConnectMLS` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x003864F0 | 0x0044CE60 | 0x394 |
+| `SFOLobby_MediusConnectMAS` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x00386890 | 0x0044D200 | 0x1CC |
+| `SFOLobby_JoinGame` | Libs/SFOLobby/SFOLobby/SFOLobby_Games | 0x00387AE0 | 0x0044E430 | 0x530 |
+| `SFOLobby_CreateGame` | Libs/SFOLobby/SFOLobby/SFOLobby_Games | 0x00388010 | 0x0044E960 | 0x264 |
+| `SFOLobby_UpdateStats` | Libs/SFOLobby/SFOLobby/SFOLobby_Lobby | 0x00389C90 | 0x004505E0 | 0x298 |
+| `SFOLobby_ChannelInfoRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Main | 0x0038B420 | 0x00451D70 | 0x154 |
+| `SFOLobby_FindChannel` | Libs/SFOLobby/SFOLobby/SFOLobby_Main | 0x0038B580 | 0x00451ED0 | 0x17C |
+| `SFOLobby_JoinChannel` | Libs/SFOLobby/SFOLobby/SFOLobby_Main | 0x0038B700 | 0x00452050 | 0x464 |
+| `SFOLobby_CreateChannel` | Libs/SFOLobby/SFOLobby/SFOLobby_Main | 0x0038BB70 | 0x004524C0 | 0x208 |
+| `SFOLobby_FindAndJoinChannel` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_3 | 0x0038BD80 | 0x004526D0 | 0x388 |
+| `SFOLobby_JoinMissionChannel` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_2 | 0x0038C1F0 | 0x00452B40 | 0x12C |
+| `SFOLobby_InitializeMediusBare` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_2 | 0x0038C380 | 0x00452CD0 | 0x254 |
+| `SFOLobby_Poll` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_2 | 0x0038CB60 | 0x004534A0 | 0x20C |
+| `SFOLobby_ResetConnectionFlags` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_2 | 0x0038CE90 | 0x004537D0 | 0xF8 |
+| `cFileIO_Read_charP_int_int` | Libs/SFOLib/Source/FileHalPS2 | 0x0038DA70 | 0x00369270 | 0x258 |
+| `cFileIO_Read_void` | Libs/SFOLib/Source/FileHalPS2 | 0x0038DCD0 | 0x003694D0 | 0xEC |
+| `cFileIO_Close` | Libs/SFOLib/Source/FileHalPS2 | 0x0038DDC0 | 0x003695C0 | 0xE4 |
+| `cFileIO_dtor` | Libs/SFOLib/Source/FileHalPS2 | 0x0038DF00 | 0x00369700 | 0x114 |
+| `cJoyPad_GetStickPosition` | Libs/SFOLib/Source/joystick | 0x0038E180 | 0x00369980 | 0x88 |
+| `cJoyPad_ApplyDeadZone` | Libs/SFOLib/Source/joystick_2 | 0x0038E210 | 0x00369A10 | 0x240 |
+| `cJoyPad_Clear` | Libs/SFOLib/Source/joystick_2 | 0x0038E6E0 | 0x00369EE0 | 0xB8 |
+| `cJoystick_IsDormant` | Libs/SFOLib/Source/joystick_2 | 0x0038E7A0 | 0x00369F90 | 0x158 |
+| `cJoystick_AddPad` | Libs/SFOLib/Source/joystick_2 | 0x0038E970 | 0x0036A160 | 0xD8 |
+| `cMemMan_Init_int_uint_uint` | Libs/SFOLib/Source/mem_3 | 0x00390670 | 0x0036B3B0 | 0x274 |
+| `XLib_DeferDeleteDmaData` | Libs/SFOLib/Source/xlib_4 | 0x003A0300 | 0x0037B0C0 | 0x1F4 |
+| `Renderer_Teardown` | Libs/SFOLib/Source/xlib_6 | 0x003A3440 | 0x0037E320 | 0x460 |
+| `cTexMan_AddTextureTDX` | Libs/SFOLib/Source/texman | 0x003A4FC0 | 0x0037FEA0 | 0x2D0 |
+| `cTexMan_AddTexture` | Libs/SFOLib/Source/texman_2 | 0x003A5ED0 | 0x00380DB0 | 0x1F8 |
+| `cMan_BloodHit` | Libs/SFOLib/Source/man_8 | 0x003B1200 | 0x0038C050 | 0x584 |
+| `cMan_MergeSKLs` | Libs/SFOLib/Source/man_5 | 0x003B5B10 | 0x00390940 | 0x67C |
+| `cMan_AddDisguise` | Libs/SFOLib/Source/man_12 | 0x003B61F0 | 0x00391020 | 0x1F0 |
+| `cMan_RemoveCostume` | Libs/SFOLib/Source/man_12 | 0x003B63E0 | 0x00391210 | 0xE4 |
+| `cMan_dtor` | Libs/SFOLib/Source/man_12 | 0x003B7410 | 0x00392260 | 0x114 |
+| `cEffectRequest_dtor` | Libs/SFOLib/Source/particle_3 | 0x003BD050 | 0x00397EA0 | 0xDC |
+| `cParticleSystem_RequestEffectLoad` | Libs/SFOLib/Source/particle_3 | 0x003BD220 | 0x00398070 | 0x264 |
+| `RainSnowPool_Create` | Libs/SFOLib/Source/particle_5 | 0x003C03C0 | 0x0039B210 | 0xDC |
+| `cParticleShatter_NextFrame` | Libs/SFOLib/Source/particle_5 | 0x003C1D20 | 0x0039CB70 | 0x2380 |
+| `cParticleShatter_dtor` | Libs/SFOLib/Source/particle_6 | 0x003C48F0 | 0x0039F740 | 0x11C |
+| `cParticleSystem_Clear` | Libs/SFOLib/Source/particle_4 | 0x003C8830 | 0x003A3670 | 0x220 |
+| `Subtitles_SelectTrack` | Libs/SFOLib/Source/MoviePlayer | 0x0041D640 | 0x003F7FB0 | 0x20 |
+| `cMoviePlayer_ReadMpeg` | Libs/SFOLib/Source/MoviePlayer | 0x0041D690 | 0x003F8000 | 0x214 |
+| `cMoviePlayer_NextFrame` | Libs/SFOLib/Source/MoviePlayer | 0x0041D8B0 | 0x003F8220 | 0x16C |
+| `cMoviePlayer_PurgeBuffers` | Libs/SFOLib/Source/MoviePlayer_2 | 0x0041DEA0 | 0x003F8840 | 0x4D8 |
+| `MoviePlayer_AllocBuffers` | Libs/SFOLib/Source/MoviePlayer_2 | 0x0041E380 | 0x003F8D20 | 0x5DC |
+| `nGlobalization_UnloadLevelStrings` | Libs/SFOLib/Source/globalization_2 | 0x004235C0 | 0x003FDBB0 | 0xEC |
+| `nGlobalization_LoadLevelStrings` | Libs/SFOLib/Source/globalization_2 | 0x004236B0 | 0x003FDCA0 | 0x210 |
+| `LoadStrings` | Libs/SFOLib/Source/globalization_7 | 0x00423C00 | 0x003FE1F0 | 0x44C |
+| `cMemCard_GetFilenames` | Libs/SFOLib/Source/MemCard_3 | 0x00433160 | 0x0040D600 | 0x8C |
+| `cMemCard_Format` | Libs/SFOLib/Source/MemCard_3 | 0x00433720 | 0x0040DB10 | 0x9C |
+| `cMemCard_GetFileSize` | Libs/SFOLib/Source/MemCard_3 | 0x004337C0 | 0x0040DBB0 | 0xD0 |
+| `cMemCard_DeleteFile` | Libs/SFOLib/Source/MemCard_3 | 0x00433890 | 0x0040DC80 | 0x138 |
+| `cMemCard_RenameFile` | Libs/SFOLib/Source/MemCard_3 | 0x004339D0 | 0x0040DDC0 | 0x13C |
+| `cMemCard_SaveFile` | Libs/SFOLib/Source/MemCard_3 | 0x00433CB0 | 0x0040E090 | 0x290 |
+| `MemCard_ctor` | Libs/SFOLib/Source/MemCard_5 | 0x00434DF0 | 0x0040F190 | 0xF8 |
+| `cSubtitleFeed_GetLanguage` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x004391A0 | 0x004120F0 | 0x28 |
+| `cSubtitleFeed_GetEndTime` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x004391D0 | 0x00412110 | 0x28 |
+| `cSubtitleFeed_GetStartTime` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x00439200 | 0x00412130 | 0x28 |
+| `cSubtitleFeed_GetText` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x00439270 | 0x00412190 | 0x3C |
+| `cSubtitleFeed_GetNumLines` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x004392B0 | 0x004121D0 | 0x28 |
+| `nSubtitles_GetLanguageId` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x00439D30 | 0x00412C40 | 0xA4 |
+| `GuiWidget_dtor` | Libs/SFOLib/Source/guiWidget_5 | 0x004460D0 | 0x0041F370 | 0x240 |
+| `GuiButtonWidget_onInput` | Libs/SFOLib/Source/guiButtonWidget | 0x00447A80 | 0x00420C90 | 0xB4 |
+| `GuiArrayWidget_onInput` | Libs/SFOLib/Source/guiArrayWidget_6 | 0x0044AAD0 | 0x00423CC0 | 0x748 |
+| `cDME_CreateLobby` | Libs/SFOLib/Source/DME_3 | 0x004502E0 | 0x00429510 | 0xC4 |
+| `cDME_SvrResponseCallback` | Libs/SFOLib/Source/DME_3 | 0x00450430 | 0x00429660 | 0x104 |
+| `cHeadSet_DetectAndSetupUSB` | Libs/SFOLib/Source/HeadSet | 0x0045F3C0 | 0x004384C0 | 0x2B0 |
+| `GuiMLTextWidget_Clear` | Libs/SFOLib/Source/guiMLTextWidget_3 | 0x00464A80 | 0x0043DB80 | 0x160 |
+| `GuiMLTextWidget_onRemove` | Libs/SFOLib/Source/guiMLTextWidget_3 | 0x00465130 | 0x0043E0E0 | 0xBC |
+| `GuiMLTextWidget_onAdd` | Libs/SFOLib/Source/guiMLTextWidget_3 | 0x00465380 | 0x0043E330 | 0x184 |
+| `GuiGameScreen_onInput` | SFOGame/Source/GuiGameScreen_6 | 0x0046A280 | 0x0045D420 | 0x2E4 |
+| `GuiEndGameAwards_onInput` | SFOGame/Source/GuiEndGameAwards | 0x0046D790 | 0x0045F3F0 | 0xD4 |
+| `GuiEndGameObjectives_HandleInput` | SFOGame/Source/GuiEndGameObjectives_2 | 0x00470700 | 0x00462380 | 0x160 |
+| `GuiEndGameStatistics_HandleInput` | SFOGame/Source/GuiEndGameStatistics_2 | 0x004714E0 | 0x00463160 | 0x1A4 |
+| `StaticInit_playerControls` | main/sinit/func_004CF9B0 | 0x004DCFA0 | 0x004CF9B0 | 0x304 |
+| `StaticInit_devices` | main/sinit/func_004D68C0 | 0x004E4440 | 0x004D68C0 | 0x94 |

@@ -7,8 +7,14 @@ not apply. This tool exports each change as old/new lines plus surrounding
 context and applies it by finding the old lines anywhere in src/ and include/,
 using as much context as needed to make the location unique.
 
-  python tools/region_hunks.py export BASE [-o region_hunks.json]
-  python tools/region_hunks.py apply region_hunks.json [--dry-run]
+  python tools/region_hunks.py export BASE [-o region_hunks.json | --serial SERIAL]
+  python tools/region_hunks.py apply [MANIFEST...] [--serial SERIAL] [--dry-run]
+
+Manifests default to config/<serial>/region_hunks.json. `apply` without
+manifests applies the PAL one (SCES_520.33); with `--serial SCKA_200.32` it
+applies the PAL one and then the Korean one, whose edits are relative to the
+PAL-edited text. A change that a later manifest rewrote (a PAL REGION_SEL the
+Korean edits wrap) counts as already applied when that later change is.
 
 Lines that only add `#include "region.h"` are not exported; apply adds the
 include to every file it changes that lacks it. Already applied changes are
@@ -22,6 +28,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_SERIAL = "SCES_520.33"
 CONTEXT = 6
 INCLUDE = '#include "region.h"\n'
 SKIP_FILES = {"include/region.h"}
@@ -159,9 +166,66 @@ def add_include(lines):
     return lines[:k] + [INCLUDE.rstrip("\n")] + lines[k:]
 
 
+def manifest_path(serial):
+    return f"config/{serial}/region_hunks.json"
+
+
+def manifests(args):
+    """Manifests to apply, in order: the given files, else PAL then the --serial region's."""
+    if args.manifest:
+        return args.manifest
+    out = [manifest_path(DEFAULT_SERIAL)]
+    if args.serial != DEFAULT_SERIAL:
+        out.append(manifest_path(args.serial))
+    return out
+
+
+def without_kor(line):
+    """The line with Korean selections removed: REGION_KSEL(a, b) -> a, `|| REGION_KOR` dropped."""
+    line = line.replace(" || REGION_KOR", "")
+    while "REGION_KSEL(" in line:
+        i = line.index("REGION_KSEL(")
+        depth, j, comma = 0, i + len("REGION_KSEL"), None
+        while j < len(line):
+            ch = line[j]
+            depth += ch == "("
+            depth -= ch == ")"
+            if ch == "," and depth == 1 and comma is None:
+                comma = j
+            if depth == 0:
+                break
+            j += 1
+        if comma is None or j >= len(line):
+            break
+        line = line[:i] + line[i + len("REGION_KSEL("):comma] + line[j + 1:]
+    return line
+
+
+def is_applied(texts, files, c):
+    full_new = c["before"] + c["new"] + c.get("after_new", c["after"])
+    full_old = c["before"] + c["new"] + c["after"]
+    found = [(p, i + len(c["before"])) for p in files for full in (full_new, full_old)
+             for i in occurrences(texts[p], full)]
+    if found or any("REGION_K" in l for l in full_new + full_old):
+        return found
+    # A non-Korean change in text that Korean edits have since wrapped.
+    return [(p, i + len(c["before"])) for p in files for view in [[without_kor(l) for l in texts[p]]]
+            for full in (full_new, full_old) for i in occurrences(view, full)]
+
+
+def contains(lines, block):
+    return bool(block) and bool(occurrences(lines, block))
+
+
 def cmd_apply(args):
     root = Path(args.root).resolve()
-    changes = json.loads(Path(args.manifest).read_text())
+    changes = []
+    paths = [Path(m) if Path(m).exists() else root / m for m in manifests(args)]
+    for p in paths:
+        changes.extend(json.loads(p.read_text()))
+    # Other regions' manifests are not applied, only consulted for rewritten changes.
+    others = [c for p in sorted((root / "config").glob("*/region_hunks.json"))
+              if p.resolve() not in {q.resolve() for q in paths} for c in json.loads(p.read_text())]
     texts, raw, crlf, cache, touched = {}, {}, set(), {}, set()
     status = {}
 
@@ -178,9 +242,24 @@ def cmd_apply(args):
             texts[p] = t.replace("\r\n", "\n").split("\n")
         return texts[p]
 
-    for c in changes:
+    def superseded(k, c):
+        """A change rewritten by a later (or another region's) change that is already applied,
+        e.g. a PAL REGION_SEL that the Korean edits wrap in REGION_KSEL."""
+        for later in changes[k + 1:] + others:
+            if contains(later["old"], c["new"]):
+                _, every = candidate_files(root, later, cache)
+                needle = later["new"][0] if later["new"] else None
+                fs = [p for p in every if needle and needle in raw_of(p)]
+                for p in fs:
+                    text_of(p)
+                done = is_applied(texts, fs, later)
+                if done:
+                    return ("already", done[0])
+        return None
+
+    for k, c in enumerate(changes):
         preferred, everything = candidate_files(root, c, cache)
-        res = None
+        groups = []
         for files in (preferred, everything):
             if not files:
                 continue
@@ -191,16 +270,23 @@ def cmd_apply(args):
                          if (needle and needle in raw_of(p)) or (newneedle and newneedle in raw_of(p))]
             for p in files:
                 text_of(p)
-            near = (root / c["file"], c.get("line", 0))
-            # Applied before (with all its context): checked first, since the old lines of an
-            # insertion (none) or of a repeated line would otherwise be found again.
-            full_new = c["before"] + c["new"] + c.get("after_new", c["after"])
-            full_old = c["before"] + c["new"] + c["after"]
-            done = [(p, i + len(c["before"])) for p in files for full in (full_new, full_old)
-                    for i in occurrences(texts[p], full)]
+            groups.append(files)
+        res = None
+        # Still pending in its own file: an "applied" copy elsewhere is duplicated code.
+        pending = bool(preferred) and c["old"] and locate(
+            texts, preferred, c["before"], c["old"], c["after"], (root / c["file"], c.get("line", 0)))[0]
+        # Applied before (with all its context): checked first, since the old lines of an
+        # insertion (none) or of a repeated line would otherwise be found again.
+        for files in groups:
+            done = [h for h in is_applied(texts, files, c) if not pending or h[0] in preferred]
             if done:
                 res = ("already", done[0])
                 break
+        sup = superseded(k, c) if res is None else None
+        if sup and (not pending or sup[1][0] in preferred):
+            res = sup
+        for files in groups if res is None else []:
+            near = (root / c["file"], c.get("line", 0))
             hit, why = locate(texts, files, c["before"], c["old"], c["after"], near)
             if hit:
                 res = ("apply", hit)
@@ -240,13 +326,18 @@ def main():
     e = sub.add_parser("export")
     e.add_argument("base")
     e.add_argument("head", nargs="?", default="HEAD")
-    e.add_argument("-o", "--output", default="config/SCES_520.33/region_hunks.json")
+    e.add_argument("-o", "--output", help="default config/<serial>/region_hunks.json")
+    e.add_argument("--serial", default=DEFAULT_SERIAL)
     a = sub.add_parser("apply")
-    a.add_argument("manifest", nargs="?", default="config/SCES_520.33/region_hunks.json")
+    a.add_argument("manifest", nargs="*", help="manifests, applied in order (default: the PAL one, "
+                                               "then the --serial region's)")
+    a.add_argument("--serial", default=DEFAULT_SERIAL)
     a.add_argument("--root", default=str(ROOT))
     a.add_argument("--dry-run", action="store_true")
     a.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
+    if args.cmd == "export" and not args.output:
+        args.output = manifest_path(args.serial)
     return {"export": cmd_export, "apply": cmd_apply}[args.cmd](args) or 0
 
 

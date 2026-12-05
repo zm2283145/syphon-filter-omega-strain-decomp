@@ -293,7 +293,7 @@ extern int LibInit_LoadIrxModule(const char* path, int argc, const char* argv, i
 extern void ezNetCnfInit(void);
 extern void ezNetCtlInit(void);
 extern void ezNetCnfExit(void);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern void ezNetCtlExit(int);
 #define ezNetCtlExit() ezNetCtlExit(0)
 #else

@@ -80,6 +80,9 @@ void cInfoBar_SetMinPriority(char* p, int n);
 void cMap_ObjectiveSelected(Self26DBC0* self);
 }
 
+#if REGION_KOR
+extern "C" unsigned char KOR_004A0568;
+#endif
 extern "C" void cMap_Activate(Self26DBC0* self)
 {
     int h;
@@ -96,7 +99,7 @@ extern "C" void cMap_Activate(Self26DBC0* self)
         Obj26DBC0* o;
         {
             AllocGuard g;
-            o = (Obj26DBC0*)cMemMan_Allocate(0, 0x90, D_004A8808, 0x14A);
+            o = (Obj26DBC0*)cMemMan_Allocate(0, 0x90, D_004A8808, REGION_KSEL(0x14A, 0x150));
         }
         if (o) {
             cIE_GOBJ_ctor(o, h, hd->x30 + 0xC);
@@ -127,6 +130,9 @@ extern "C" void cMap_Activate(Self26DBC0* self)
     self->x60 = self->x64;
     self->x94 = 0;
     self->x90 = 0;
+#if REGION_KOR
+    KOR_004A0568 = 0;
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cMemMan_Deallocate /* merge_units */
@@ -378,7 +384,7 @@ void* cFileMan_dtor(void* f, short flags);
 }
 
 /* min.s / max.s have no C form in MW */
-static inline void SfoDelete(cVUM_GOBJ* p) { AllocGuard g; p->Destroy(-1); cMemMan_Deallocate(0, p, D_004A8808, 0xFB); }
+static inline void SfoDelete(cVUM_GOBJ* p) { AllocGuard g; p->Destroy(-1); cMemMan_Deallocate(0, p, D_004A8808, REGION_KSEL(0xFB, 0x100)); }
 static inline float AbsF(float x) { float r = 0.0f; asm { abs.s r, x } return r; }
 static inline void* SfoNew(int sz, char* f, int l) { AllocGuard g; return cMemMan_Allocate(0, sz, f, l); }
 static inline float MinF(float a, float b) { float r = 0.0f; r = a; asm { min.s r, r, b } return r; }
@@ -440,7 +446,7 @@ extern "C" cMap* cMap_ctor(cMap* self, cHogList& hogList, const char* mapFname)
             cFileMan_Open(&texFile);
             if (!(unsigned char)cFileMan_Open(&vumFile)) {
                 cVUM_GOBJ* part;
-                cVUM_GOBJ* m = (cVUM_GOBJ*)SfoNew(0x1F4, D_004A8808, 0xE1);
+                cVUM_GOBJ* m = (cVUM_GOBJ*)SfoNew(0x1F4, D_004A8808, REGION_KSEL(0xE1, 0xE6));
                 if (m) m = cVUM_GOBJ_ctor_cObjectIdR(m, cObjectId(0));
                 part = m;
                 tVUMLoad vumLoad(vumFile, texFile);
@@ -494,6 +500,9 @@ extern "C" cMap* cMap_ctor(cMap* self, cHogList& hogList, const char* mapFname)
     D_0048B298 = AbsF(D_004FF084) - (1.0f + D_0048B288);
     if (D_0048B298 < 2.0f) D_0048B298 = 2.0f;
     cMap_ResetCamera(self);
+#if REGION_KOR
+    KOR_004A0568 = 1;
+#endif
     cFileMan_dtor(&texFile, -1);
     cFileMan_dtor(&vumFile, -1);
     return self;

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0026D030 */
 #pragma push /* merge_units */
 /*
@@ -344,6 +345,9 @@ void GuiWidget_SendMessage(void* a, void* b, int c, int d, int e);
 
 inline void SetA_26D720(Cam26D720* c, float a, float b) { c->x620 = a; c->x624 = b; }
 inline void SetB_26D720(Cam26D720* c, float x, float y, float z) { c->x614 = x; c->x618 = y; c->x61C = z; }
+#if REGION_KOR
+extern "C" unsigned char KOR_004A0568;
+#endif
 extern "C" void cMap_Deactivate(Self26D720* self) {
     Cam26D720* cam;
     if (self->xC) {
@@ -362,6 +366,9 @@ extern "C" void cMap_Deactivate(Self26D720* self) {
         GuiWidget_SendMessage(a, Gui_Canvas(), 0x11, 9, 0);
         D_004FF060 = 0;
     }
+#if REGION_KOR
+    KOR_004A0568 = 1;
+#endif
 }
 static inline void merge_flush_func_0026D720(void) {} /* merge_units */
 #pragma pop /* merge_units */

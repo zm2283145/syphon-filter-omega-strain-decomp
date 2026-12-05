@@ -1,5 +1,25 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Korean-specific matching, round 4 (kor4)
+
+**359** Korean-different functions now match the Korean build, up from 344
+(+15); PAL region-source matches rise from 204 to **213** through checker fixes
+alone.
+
+- `cMap_Activate`/`Deactivate`/`ctor` (Korean-only flag, `__LINE__` shifts),
+  `GuiTitleScreen_onWake` (extra message box), `cMachine_ctor` (allocation
+  size), `SFOLibInit_RequestEzNetConfig`, and 9 functions unlocked by tool fixes.
+- `tools/region_match.py`: entries in `config/<serial>/region_symbols.txt` now
+  take precedence over a US symbol of the same name (Korea links newer
+  `libezctl`/`libezcnf`), and units with several same-named sections are keyed
+  by section index instead of collapsing into one inferred base.
+
+Verification: Korean hunks give 1059 already / 13 applied, then 1072 already;
+clean US build SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; Korean
+failures drop from 29 to 6 and PAL from 26 to 2, none new. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/kor4/`.
+
 ## Korean-specific matching, round 3 (kor3)
 
 **344** Korean-different functions now match the Korean build, up from 323

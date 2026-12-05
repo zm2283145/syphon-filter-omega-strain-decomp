@@ -1,2 +1,10 @@
-/* Korean-only code (absent from the US link), resolved by tools/region_match.py. */
+/* Korean-only code (absent from the US link) or code whose Korean variant differs from US
+   (overrides the US-carried address), resolved by tools/region_match.py. */
 KOR_00423440 = 0x00423440; /* globalization_2: return 1 */
+ezNetCtlExit = 0x00363EF0; /* libezctl: Korean ezNetCtlExit(int), as in PAL */
+ezNetCnfInit = 0x00364D58; /* libezcnf: Korean library version differs from US */
+ezNetCnfExit = 0x00364E78; /* libezcnf: Korean library version differs from US */
+KOR_004A0568 = 0x004A0568; /* map: Korean-only byte flag set by cMap_Deactivate */
+KOR_004979F8 = 0x004979F8; /* Korean-only autosave-alert flag (byte, initially 1) */
+KOR_004979F0 = 0x004979F0; /* Korean-only int (initially -4) reset by GuiTitleScreen_onWake */
+KOR_005134E0 = 0x005134E0; /* Korean-only byte reset by GuiTitleScreen_onWake */

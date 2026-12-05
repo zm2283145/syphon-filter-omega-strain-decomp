@@ -409,11 +409,37 @@ extern int cGameFrontEnd_PlayMusic(int, int);
 extern int cAgentData_Clear(int);
 extern int GuiWidget_onWake(Unk288A80*);
 
+#if REGION_KOR
+typedef struct KorStr288A80 { int w[4]; } KorStr288A80;
+extern unsigned char KOR_004979F8;
+extern int KOR_004979F0;
+extern unsigned char KOR_005134E0;
+extern unsigned char D_004FFBB0;
+void std_basic_string_char_char_traits_char_ctor_charP(KorStr288A80* s, char* text);
+char* std_basic_string_char_char_traits_char_c_str(KorStr288A80* s);
+void* String_Dtor(void* s, short flags);
+#endif
 int GuiTitleScreen_onWake(Unk288A80* self) {
     GuiWidget_onWake(self);
     cAgentData_Clear(cGameSystem_GetAgentData(&g_Game, -1));
     cGameFrontEnd_PlayMusic(D_004FFC04, 0);
+#if REGION_KOR
+    GuiTitleScreen_VerifyMemCard(self, 0);
+    if (KOR_004979F8 && !D_004FFBB0) {
+        KorStr288A80 t;
+        KorStr288A80 s;
+        std_basic_string_char_char_traits_char_ctor_charP(&t, (char*)nGlobalization_GetString_charP("MC_ALERT"));
+        std_basic_string_char_char_traits_char_ctor_charP(&s, (char*)nGlobalization_GetString_charP("MC_ISAUTOSAVE"));
+        { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox((Ui287E00*)D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&t), (int)txt, 0, 0 REGION_KARG(0)); }
+        String_Dtor(&s, 0);
+        String_Dtor(&t, 0);
+    }
+    KOR_004979F8 = 0;
+    KOR_005134E0 = 0;
+    KOR_004979F0 = -4;
+#else
     return GuiTitleScreen_VerifyMemCard(self, 0);
+#endif
 }
 #undef D_004FFC04 /* merge_units */
 #undef GuiTitleScreen_VerifyMemCard /* merge_units */

@@ -395,7 +395,7 @@ extern "C" char * cMachine_ctor(char * arg0) {
     do {
         {
             AllocGuard g;
-        var_s1 = cMemMan_Allocate(0, REGION_SEL(0x8A80, 0xa300), &D_0049C390, REGION_SEL(0x97, 0x9b));
+        var_s1 = cMemMan_Allocate(0, REGION_KSEL(REGION_SEL(0x8A80, 0xa300), 0xCF0), &D_0049C390, REGION_KSEL(REGION_SEL(0x97, 0x9b), 0x9b));
         }
         if (var_s1 != 0) {
             var_s1 = cFont_ctor(var_s1);

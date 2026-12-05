@@ -1,5 +1,24 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Korean-specific matching, round 5 (kor5)
+
+**375** Korean-different functions now match the Korean build, up from 359
+(+16), with no earlier Korean or PAL match lost.
+
+- **Korean data addresses (+12):** 15 US data symbols sit elsewhere in the
+  Korean executable; their Korean addresses are now in
+  `config/SCKA_200.32/region_symbols.txt` (includes `cGameSound_StopVAG`).
+- **Korean CharMap (+4):** `CharMap_ctor`, `CharMap_Load`, `CharMap_Lookup`,
+  `nGlobalization_LoadCommonStrings`.
+- `cMemMan_Init_void` has the Korean store order but is not credited until its
+  data section is placed.
+
+Verification: Korean hunks give 1072 already / 17 applied, then 1089 already;
+clean US build SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; PAL 213
+and Korean 375, with the same 2 and 6 failures as before. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/kor5/`.
+
 ## Korean-specific matching, round 4 (kor4)
 
 **359** Korean-different functions now match the Korean build, up from 344

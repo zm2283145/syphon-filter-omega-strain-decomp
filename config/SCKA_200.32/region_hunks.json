@@ -1712,6 +1712,292 @@
   ]
  },
  {
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
+  "line": 86,
+  "before": [
+   "}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0043FB40 */",
+   "",
+   "/* merge_units: begin func_0043FBB0 */",
+   "#pragma push /* merge_units */"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean CharMap: 16-bit glyph indices, a pointer to the character list and 0x30 pages. */",
+   "typedef struct Map_FBB0 {",
+   "    unsigned char owned;",
+   "    int size;",
+   "    int count;",
+   "    unsigned short* chars;",
+   "    unsigned short buf[0x30][0x100];",
+   "    unsigned short* pages[256];",
+   "} Map_FBB0;",
+   "#else"
+  ],
+  "after": [
+   "typedef struct Map_FBB0 {",
+   "    int count;",
+   "    unsigned short chars[0xDE];",
+   "    unsigned char buf[REGION_SEL(4, 5)][0x100];",
+   "    unsigned char* pages[256];",
+   "} Map_FBB0;"
+  ],
+  "after_new": [
+   "typedef struct Map_FBB0 {",
+   "    int count;",
+   "    unsigned short chars[0xDE];",
+   "    unsigned char buf[REGION_SEL(4, 5)][0x100];",
+   "    unsigned char* pages[256];",
+   "} Map_FBB0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
+  "line": 103,
+  "before": [
+   "typedef struct Map_FBB0 {",
+   "    int count;",
+   "    unsigned short chars[0xDE];",
+   "    unsigned char buf[REGION_SEL(4, 5)][0x100];",
+   "    unsigned char* pages[256];",
+   "} Map_FBB0;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "typedef struct File_FBB0 { char pad[0xC4]; char* text; char padC8[8]; } File_FBB0;",
+   "",
+   "extern char D_004C02A0[];",
+   "extern unsigned int strlen(const char*);",
+   "void cFileIO_ctor_void(File_FBB0* f);"
+  ],
+  "after_new": [
+   "",
+   "typedef struct File_FBB0 { char pad[0xC4]; char* text; char padC8[8]; } File_FBB0;",
+   "",
+   "extern char D_004C02A0[];",
+   "extern unsigned int strlen(const char*);",
+   "void cFileIO_ctor_void(File_FBB0* f);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
+  "line": 123,
+  "before": [
+   "{",
+   "    File_FBB0 f;",
+   "    unsigned int size;",
+   "    int i;",
+   "    int n;",
+   "    int j;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    int k;",
+   "#endif"
+  ],
+  "after": [
+   "    cFileIO_ctor_void(&f);",
+   "    cFileIO_Open(&f, path, 1);",
+   "    size = cFileIO_Read_void(&f);",
+   "    if (size <= strlen(D_004C02A0) + 2) {",
+   "        cFileIO_dtor(&f, -1);",
+   "        return 0;"
+  ],
+  "after_new": [
+   "    cFileIO_ctor_void(&f);",
+   "    cFileIO_Open(&f, path, 1);",
+   "    size = cFileIO_Read_void(&f);",
+   "    if (size <= strlen(D_004C02A0) + 2) {",
+   "        cFileIO_dtor(&f, -1);",
+   "        return 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
+  "line": 140,
+  "before": [
+   "        cFileIO_dtor(&f, -1);",
+   "        return 0;",
+   "    }",
+   "    for (i = 0; i < 256; i++) m->pages[i] = 0;",
+   "    m->pages[0] = m->buf[0];",
+   "    n = 1;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    for (k = 0; k < 32; k++) m->pages[0][k] = k;",
+   "#else"
+  ],
+  "after": [
+   "    for (i = 0; i < 32; i++) m->pages[0][i] = i;",
+   "    for (j = 0; j < m->count; j++) {",
+   "        unsigned short c = m->chars[j];",
+   "        if (!m->pages[c >> 8]) {",
+   "            if (n == REGION_SEL(4, 5)) {",
+   "                cFileIO_dtor(&f, -1);"
+  ],
+  "after_new": [
+   "    for (i = 0; i < 32; i++) m->pages[0][i] = i;",
+   "#endif",
+   "    for (j = 0; j < m->count; j++) {",
+   "        unsigned short c = m->chars[j];",
+   "        if (!m->pages[c >> 8]) {",
+   "            if (n == REGION_KSEL(REGION_SEL(4, 5), 0x30)) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
+  "line": 144,
+  "before": [
+   "    m->pages[0] = m->buf[0];",
+   "    n = 1;",
+   "#if REGION_KOR",
+   "    for (k = 0; k < 32; k++) m->pages[0][k] = k;",
+   "#else",
+   "    for (i = 0; i < 32; i++) m->pages[0][i] = i;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    for (j = 0; j < m->count; j++) {",
+   "        unsigned short c = m->chars[j];",
+   "        if (!m->pages[c >> 8]) {",
+   "            if (n == REGION_SEL(4, 5)) {",
+   "                cFileIO_dtor(&f, -1);",
+   "                return 0;"
+  ],
+  "after_new": [
+   "    for (j = 0; j < m->count; j++) {",
+   "        unsigned short c = m->chars[j];",
+   "        if (!m->pages[c >> 8]) {",
+   "            if (n == REGION_KSEL(REGION_SEL(4, 5), 0x30)) {",
+   "                cFileIO_dtor(&f, -1);",
+   "                return 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
+  "line": 148,
+  "before": [
+   "#else",
+   "    for (i = 0; i < 32; i++) m->pages[0][i] = i;",
+   "#endif",
+   "    for (j = 0; j < m->count; j++) {",
+   "        unsigned short c = m->chars[j];",
+   "        if (!m->pages[c >> 8]) {"
+  ],
+  "old": [
+   "            if (n == REGION_SEL(4, 5)) {"
+  ],
+  "new": [
+   "            if (n == REGION_KSEL(REGION_SEL(4, 5), 0x30)) {"
+  ],
+  "after": [
+   "                cFileIO_dtor(&f, -1);",
+   "                return 0;",
+   "            }",
+   "            m->pages[c >> 8] = m->buf[n];",
+   "            n++;",
+   "        }"
+  ],
+  "after_new": [
+   "                cFileIO_dtor(&f, -1);",
+   "                return 0;",
+   "            }",
+   "            m->pages[c >> 8] = m->buf[n];",
+   "            n++;",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
+  "line": 165,
+  "before": [
+   "}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0043FBB0 */",
+   "",
+   "/* merge_units: begin CharMap_ctor */",
+   "#pragma push /* merge_units */"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean CharMap: a larger layout with an owning flag and source/size fields. */",
+   "typedef struct KorCharMap {",
+   "    unsigned char owned;",
+   "    int size;",
+   "    int count;",
+   "    void* src;",
+   "    char pad[0x6000];",
+   "    unsigned char* pages[256];",
+   "} KorCharMap;",
+   "",
+   "KorCharMap* CharMap_ctor(KorCharMap* self, void* src, int size) {",
+   "    int index;",
+   "    self->count = 0;",
+   "    self->size = size;",
+   "    self->owned = src == 0;",
+   "    self->src = src;",
+   "    for (index = 0; index < 256; index++) {",
+   "        self->pages[index] = 0;",
+   "    }",
+   "    return self;",
+   "}",
+   "#else"
+  ],
+  "after": [
+   "/* Initialize an empty lookup table without touching its inline storage. */",
+   "Lookup43FDD0* CharMap_ctor(Lookup43FDD0* self) {",
+   "    int index;",
+   "    self->count = 0;",
+   "    for (index = 0; index < 256; index++) {",
+   "        self->pages[index] = 0;"
+  ],
+  "after_new": [
+   "/* Initialize an empty lookup table without touching its inline storage. */",
+   "Lookup43FDD0* CharMap_ctor(Lookup43FDD0* self) {",
+   "    int index;",
+   "    self->count = 0;",
+   "    for (index = 0; index < 256; index++) {",
+   "        self->pages[index] = 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/WeaponVisChangeMsg.c",
+  "line": 197,
+  "before": [
+   "    self->count = 0;",
+   "    for (index = 0; index < 256; index++) {",
+   "        self->pages[index] = 0;",
+   "    }",
+   "    return self;",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end CharMap_ctor */"
+  ],
+  "after_new": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end CharMap_ctor */"
+  ]
+ },
+ {
   "file": "src/Libs/SFOLib/Source/gameobj_5.c",
   "line": 405,
   "before": [
@@ -1779,7 +2065,258 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 493,
+  "line": 91,
+  "before": [
+   "",
+   "/* merge_units: begin func_003FD380 */",
+   "#pragma push /* merge_units */",
+   "typedef unsigned char u8;",
+   "extern unsigned int D_0055CA90;",
+   "extern int strlen(const char*);"
+  ],
+  "old": [],
+  "new": [
+   "/* Korean: the glyph count is the third word of the CharMap object */",
+   "#if REGION_KOR",
+   "extern unsigned int KOR_00574728;",
+   "#endif",
+   "#define CHARMAP_UCOUNT REGION_KSEL(D_0055CA90, KOR_00574728)"
+  ],
+  "after": [
+   "",
+   "int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max)",
+   "{",
+   "    int len, n, i, d;",
+   "    if (!D_0055D450 || !D_0055CA90)",
+   "        return 0;"
+  ],
+  "after_new": [
+   "",
+   "int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max)",
+   "{",
+   "    int len, n, i, d;",
+   "    if (!D_0055D450 || !CHARMAP_UCOUNT)",
+   "        return 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization_2.c",
+  "line": 100,
+  "before": [
+   "#endif",
+   "#define CHARMAP_UCOUNT REGION_KSEL(D_0055CA90, KOR_00574728)",
+   "",
+   "int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max)",
+   "{",
+   "    int len, n, i, d;"
+  ],
+  "old": [
+   "    if (!D_0055D450 || !D_0055CA90)"
+  ],
+  "new": [
+   "    if (!D_0055D450 || !CHARMAP_UCOUNT)"
+  ],
+  "after": [
+   "        return 0;",
+   "    if (!in || !out || !digit)",
+   "        return 0;",
+   "    len = strlen((const char*)in);",
+   "    if (len > 1) {",
+   "        n = (len - 1) / 2;"
+  ],
+  "after_new": [
+   "        return 0;",
+   "    if (!in || !out || !digit)",
+   "        return 0;",
+   "    len = strlen((const char*)in);",
+   "    if (len > 1) {",
+   "        n = (len - 1) / 2;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization_2.c",
+  "line": 127,
+  "before": [
+   "            return 0;",
+   "        lo = c1 - 0x40;",
+   "        if (lo >= 0x3E)",
+   "            return 0;",
+   "        hi = c0 - 0x30;",
+   "        idx = lo + hi * 0x3E;"
+  ],
+  "old": [
+   "        if (idx >= D_0055CA90)"
+  ],
+  "new": [
+   "        if (idx >= CHARMAP_UCOUNT)"
+  ],
+  "after": [
+   "            return 0;",
+   "        *out++ = idx + 0x20;",
+   "    }",
+   "    *out = 0;",
+   "    d = *in - 0x30;",
+   "    if (d < 0 || d > 9)"
+  ],
+  "after_new": [
+   "            return 0;",
+   "        *out++ = idx + 0x20;",
+   "    }",
+   "    *out = 0;",
+   "    d = *in - 0x30;",
+   "    if (d < 0 || d > 9)"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization_2.c",
+  "line": 165,
+  "before": [
+   "",
+   "",
+   "",
+   "",
+   "int AgentFile_EncodeName(const char* in, char* out, int digit, unsigned int max)",
+   "{"
+  ],
+  "old": [
+   "    if (!D_0055D450 || !D_0055CA90)"
+  ],
+  "new": [
+   "    if (!D_0055D450 || !REGION_KSEL(D_0055CA90, *(int*)&KOR_00574728))"
+  ],
+  "after": [
+   "        return 0;",
+   "    if (!in || !out || strlen(in) * 2 + 1 >= max)",
+   "        return 0;",
+   "    if (digit < 0 || digit > 9)",
+   "        return 0;",
+   "    while (*in) {"
+  ],
+  "after_new": [
+   "        return 0;",
+   "    if (!in || !out || strlen(in) * 2 + 1 >= max)",
+   "        return 0;",
+   "    if (digit < 0 || digit > 9)",
+   "        return 0;",
+   "    while (*in) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization_2.c",
+  "line": 178,
+  "before": [
+   "        unsigned char c = *in;",
+   "        int idx;",
+   "        int hi;",
+   "        if (c < 0x20)",
+   "            return 0;",
+   "        idx = c - 0x20;"
+  ],
+  "old": [
+   "        if (idx >= D_0055CA90)"
+  ],
+  "new": [
+   "        if (idx >= REGION_KSEL(D_0055CA90, *(int*)&KOR_00574728))"
+  ],
+  "after": [
+   "            return 0;",
+   "        hi = 0;",
+   "        while (idx >= 0x3E) {",
+   "            idx -= 0x3E;",
+   "            hi++;",
+   "        }"
+  ],
+  "after_new": [
+   "            return 0;",
+   "        hi = 0;",
+   "        while (idx >= 0x3E) {",
+   "            idx -= 0x3E;",
+   "            hi++;",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization_2.c",
+  "line": 204,
+  "before": [
+   "/* merge_units: end func_003FD550 */",
+   "",
+   "/* merge_units: begin func_003FD6B0 */",
+   "#pragma push /* merge_units */",
+   "extern unsigned char* D_0055D050[];",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean pages hold 16-bit glyph indices; indices above 0xFF are not mapped. */",
+   "unsigned char CharMap_Lookup(unsigned short c)",
+   "{",
+   "    unsigned short* t;",
+   "    unsigned short r;",
+   "    if (!D_0055D450)",
+   "        return 0xFF;",
+   "    t = ((unsigned short**)D_0055D050)[(c >> 8) & 0xFF];",
+   "    r = t ? t[c & 0xFF] : 0xFFFF;",
+   "    if (r != 0xFFFF && !(r & 0xFF00)) {",
+   "        return c < 0x20 ? (unsigned char)r : (unsigned char)(r + 0x20);",
+   "    }",
+   "    return 0xFF;",
+   "}",
+   "#else"
+  ],
+  "after": [
+   "unsigned char CharMap_Lookup(unsigned short c)",
+   "{",
+   "    unsigned char* t;",
+   "    unsigned char r;",
+   "    if (!D_0055D450)",
+   "        return 0xFF;"
+  ],
+  "after_new": [
+   "unsigned char CharMap_Lookup(unsigned short c)",
+   "{",
+   "    unsigned char* t;",
+   "    unsigned char r;",
+   "    if (!D_0055D450)",
+   "        return 0xFF;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization_2.c",
+  "line": 233,
+  "before": [
+   "    r = t ? t[c & 0xFF] : 0xFF;",
+   "    if (r != 0xFF) {",
+   "        return c < 0x20 ? r : (unsigned char)(r + 0x20);",
+   "    }",
+   "    return 0xFF;",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "static inline void merge_flush_func_003FD6B0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_003FD6B0 */",
+   "",
+   "/* merge_units: begin globalization_Utf8ToLocal_String */",
+   "#pragma push /* merge_units */"
+  ],
+  "after_new": [
+   "static inline void merge_flush_func_003FD6B0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_003FD6B0 */",
+   "",
+   "/* merge_units: begin globalization_Utf8ToLocal_String */",
+   "#pragma push /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/globalization_2.c",
+  "line": 515,
   "before": [
    "            Alloc_Lock(9);",
    "        }",
@@ -1813,7 +2350,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 577,
+  "line": 599,
   "before": [
    "            Alloc_Lock(9);",
    "        }",
@@ -1847,7 +2384,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 591,
+  "line": 613,
   "before": [
    "    std_vector_pod_int_resize(&D_0055CA70, D_0055CA80, &sp138);",
    "    if (D_0055CA50 == NULL) {",
@@ -1881,7 +2418,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/globalization_2.c",
-  "line": 713,
+  "line": 735,
   "before": [
    "",
    "    sprintf(sp130, \"%s\\\\COMMON\\\\STRINGS%s.DAT\", arg0, F_(&D_00493A40, (D_0055D470 * 4), int));",
@@ -2897,7 +3434,76 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 208,
+  "line": 195,
+  "before": [
+   "    }",
+   "}",
+   "",
+   "void cMemMan_Init_void(void)",
+   "{",
+   "    if (D_00533C98) return;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    D_00533CB0[3].mBinReadyFlag = -1;",
+   "    D_00533CB0[2].mBinReadyFlag = -1;",
+   "    D_00533CB0[1].mBinReadyFlag = -1;",
+   "    D_00533CB0[0].mBinReadyFlag = -1;",
+   "#else"
+  ],
+  "after": [
+   "    D_00533CB0[0].mBinReadyFlag = -1;",
+   "    D_00533CB0[1].mBinReadyFlag = -1;",
+   "    D_00533CB0[2].mBinReadyFlag = -1;",
+   "    D_00533CB0[3].mBinReadyFlag = -1;",
+   "    int stack = (int)D_01FF0000; /* (int)&_stack */",
+   "    printf(D_004BBE58, stack);"
+  ],
+  "after_new": [
+   "    D_00533CB0[0].mBinReadyFlag = -1;",
+   "    D_00533CB0[1].mBinReadyFlag = -1;",
+   "    D_00533CB0[2].mBinReadyFlag = -1;",
+   "    D_00533CB0[3].mBinReadyFlag = -1;",
+   "#endif",
+   "    int stack = (int)D_01FF0000; /* (int)&_stack */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/mem_3.c",
+  "line": 205,
+  "before": [
+   "    D_00533CB0[0].mBinReadyFlag = -1;",
+   "#else",
+   "    D_00533CB0[0].mBinReadyFlag = -1;",
+   "    D_00533CB0[1].mBinReadyFlag = -1;",
+   "    D_00533CB0[2].mBinReadyFlag = -1;",
+   "    D_00533CB0[3].mBinReadyFlag = -1;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    int stack = (int)D_01FF0000; /* (int)&_stack */",
+   "    printf(D_004BBE58, stack);",
+   "    D_00533CA0 = 0;",
+   "    D_00533C98 = 1;",
+   "    if (stack != -1) {",
+   "        D_00533CB0[0].Init(0, D_0059A980, (unsigned long)D_01FF0000 - (unsigned long)D_0059A980, 0);"
+  ],
+  "after_new": [
+   "    int stack = (int)D_01FF0000; /* (int)&_stack */",
+   "    printf(D_004BBE58, stack);",
+   "    D_00533CA0 = 0;",
+   "    D_00533C98 = 1;",
+   "    if (stack != -1) {",
+   "        D_00533CB0[0].Init(0, D_0059A980, (unsigned long)D_01FF0000 - (unsigned long)D_0059A980, 0);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/mem_3.c",
+  "line": 215,
   "before": [
    "    D_00533C98 = 1;",
    "    if (stack != -1) {",
@@ -2931,7 +3537,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 212,
+  "line": 219,
   "before": [
    "        {",
    "            AllocGuard g;",
@@ -2965,7 +3571,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 219,
+  "line": 226,
   "before": [
    "        }",
    "    } else {",
@@ -2999,7 +3605,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/mem_3.c",
-  "line": 223,
+  "line": 230,
   "before": [
    "        {",
    "            AllocGuard g;",
@@ -23588,7 +24194,7 @@
  },
  {
   "file": "src/SFOGame/Source/map_6.c",
-  "line": 347,
+  "line": 348,
   "before": [
    "void* Gui_Canvas(void);",
    "void GuiWidget_SendMessage(void* a, void* b, int c, int d, int e);",

@@ -192,10 +192,17 @@ static inline void MemMan_Deallocate(int binIndex, void* block, const char* file
 void cMemMan_Init_void(void)
 {
     if (D_00533C98) return;
+#if REGION_KOR
+    D_00533CB0[3].mBinReadyFlag = -1;
+    D_00533CB0[2].mBinReadyFlag = -1;
+    D_00533CB0[1].mBinReadyFlag = -1;
+    D_00533CB0[0].mBinReadyFlag = -1;
+#else
     D_00533CB0[0].mBinReadyFlag = -1;
     D_00533CB0[1].mBinReadyFlag = -1;
     D_00533CB0[2].mBinReadyFlag = -1;
     D_00533CB0[3].mBinReadyFlag = -1;
+#endif
     int stack = (int)D_01FF0000; /* (int)&_stack */
     printf(D_004BBE58, stack);
     D_00533CA0 = 0;

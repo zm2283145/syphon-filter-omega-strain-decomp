@@ -1,6 +1,15 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-05, Korean-specific matching round 4)
+## Latest verified snapshot (2026-12-05, Korean-specific matching round 5)
+
+**375** Korean-different functions now match the Korean build (SCKA-20032),
+up from 359, from Korean data addresses and Korean `CharMap` support. PAL
+stays at 213. The US build is unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match, 4,133 units. See
+`docs/region_kor_matching.md`.
+
+## Previous verified snapshot (2026-12-05, Korean-specific matching round 4)
 
 **359** Korean-different functions now match the Korean build (SCKA-20032),
 up from 344, and PAL region-source matches rise from 204 to 213 through

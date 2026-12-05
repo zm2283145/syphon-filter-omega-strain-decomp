@@ -88,11 +88,16 @@ static inline void merge_flush_func_003FD2D0(void) {} /* merge_units */
 typedef unsigned char u8;
 extern unsigned int D_0055CA90;
 extern int strlen(const char*);
+/* Korean: the glyph count is the third word of the CharMap object */
+#if REGION_KOR
+extern unsigned int KOR_00574728;
+#endif
+#define CHARMAP_UCOUNT REGION_KSEL(D_0055CA90, KOR_00574728)
 
 int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max)
 {
     int len, n, i, d;
-    if (!D_0055D450 || !D_0055CA90)
+    if (!D_0055D450 || !CHARMAP_UCOUNT)
         return 0;
     if (!in || !out || !digit)
         return 0;
@@ -119,7 +124,7 @@ ok:
             return 0;
         hi = c0 - 0x30;
         idx = lo + hi * 0x3E;
-        if (idx >= D_0055CA90)
+        if (idx >= CHARMAP_UCOUNT)
             return 0;
         *out++ = idx + 0x20;
     }
@@ -157,7 +162,7 @@ extern unsigned int strlen(const char*);
 
 int AgentFile_EncodeName(const char* in, char* out, int digit, unsigned int max)
 {
-    if (!D_0055D450 || !D_0055CA90)
+    if (!D_0055D450 || !REGION_KSEL(D_0055CA90, *(int*)&KOR_00574728))
         return 0;
     if (!in || !out || strlen(in) * 2 + 1 >= max)
         return 0;
@@ -170,7 +175,7 @@ int AgentFile_EncodeName(const char* in, char* out, int digit, unsigned int max)
         if (c < 0x20)
             return 0;
         idx = c - 0x20;
-        if (idx >= D_0055CA90)
+        if (idx >= REGION_KSEL(D_0055CA90, *(int*)&KOR_00574728))
             return 0;
         hi = 0;
         while (idx >= 0x3E) {
@@ -196,6 +201,22 @@ static inline void merge_flush_func_003FD550(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern unsigned char* D_0055D050[];
 
+#if REGION_KOR
+/* Korean pages hold 16-bit glyph indices; indices above 0xFF are not mapped. */
+unsigned char CharMap_Lookup(unsigned short c)
+{
+    unsigned short* t;
+    unsigned short r;
+    if (!D_0055D450)
+        return 0xFF;
+    t = ((unsigned short**)D_0055D050)[(c >> 8) & 0xFF];
+    r = t ? t[c & 0xFF] : 0xFFFF;
+    if (r != 0xFFFF && !(r & 0xFF00)) {
+        return c < 0x20 ? (unsigned char)r : (unsigned char)(r + 0x20);
+    }
+    return 0xFF;
+}
+#else
 unsigned char CharMap_Lookup(unsigned short c)
 {
     unsigned char* t;
@@ -209,6 +230,7 @@ unsigned char CharMap_Lookup(unsigned short c)
     }
     return 0xFF;
 }
+#endif
 static inline void merge_flush_func_003FD6B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FD6B0 */

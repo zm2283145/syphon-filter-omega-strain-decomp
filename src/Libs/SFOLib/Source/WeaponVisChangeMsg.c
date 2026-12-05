@@ -83,12 +83,24 @@ int cWeaponVisChangeMsg_v03(void) {
 
 /* merge_units: begin func_0043FBB0 */
 #pragma push /* merge_units */
+#if REGION_KOR
+/* Korean CharMap: 16-bit glyph indices, a pointer to the character list and 0x30 pages. */
+typedef struct Map_FBB0 {
+    unsigned char owned;
+    int size;
+    int count;
+    unsigned short* chars;
+    unsigned short buf[0x30][0x100];
+    unsigned short* pages[256];
+} Map_FBB0;
+#else
 typedef struct Map_FBB0 {
     int count;
     unsigned short chars[0xDE];
     unsigned char buf[REGION_SEL(4, 5)][0x100];
     unsigned char* pages[256];
 } Map_FBB0;
+#endif
 
 typedef struct File_FBB0 { char pad[0xC4]; char* text; char padC8[8]; } File_FBB0;
 
@@ -108,6 +120,9 @@ int CharMap_Load(Map_FBB0* m, const char* path)
     int i;
     int n;
     int j;
+#if REGION_KOR
+    int k;
+#endif
     cFileIO_ctor_void(&f);
     cFileIO_Open(&f, path, 1);
     size = cFileIO_Read_void(&f);
@@ -122,11 +137,15 @@ int CharMap_Load(Map_FBB0* m, const char* path)
     for (i = 0; i < 256; i++) m->pages[i] = 0;
     m->pages[0] = m->buf[0];
     n = 1;
+#if REGION_KOR
+    for (k = 0; k < 32; k++) m->pages[0][k] = k;
+#else
     for (i = 0; i < 32; i++) m->pages[0][i] = i;
+#endif
     for (j = 0; j < m->count; j++) {
         unsigned short c = m->chars[j];
         if (!m->pages[c >> 8]) {
-            if (n == REGION_SEL(4, 5)) {
+            if (n == REGION_KSEL(REGION_SEL(4, 5), 0x30)) {
                 cFileIO_dtor(&f, -1);
                 return 0;
             }
@@ -143,6 +162,29 @@ int CharMap_Load(Map_FBB0* m, const char* path)
 
 /* merge_units: begin CharMap_ctor */
 #pragma push /* merge_units */
+#if REGION_KOR
+/* Korean CharMap: a larger layout with an owning flag and source/size fields. */
+typedef struct KorCharMap {
+    unsigned char owned;
+    int size;
+    int count;
+    void* src;
+    char pad[0x6000];
+    unsigned char* pages[256];
+} KorCharMap;
+
+KorCharMap* CharMap_ctor(KorCharMap* self, void* src, int size) {
+    int index;
+    self->count = 0;
+    self->size = size;
+    self->owned = src == 0;
+    self->src = src;
+    for (index = 0; index < 256; index++) {
+        self->pages[index] = 0;
+    }
+    return self;
+}
+#else
 /* Initialize an empty lookup table without touching its inline storage. */
 Lookup43FDD0* CharMap_ctor(Lookup43FDD0* self) {
     int index;
@@ -152,5 +194,6 @@ Lookup43FDD0* CharMap_ctor(Lookup43FDD0* self) {
     }
     return self;
 }
+#endif
 #pragma pop /* merge_units */
 /* merge_units: end CharMap_ctor */

@@ -82,8 +82,8 @@ static inline void merge_flush_func_001747F0(void) {} /* merge_units */
 
 /* merge_units: begin func_001748B0 */
 #pragma push /* merge_units */
-typedef struct { int pad; unsigned char alive; } T_48B0;
-typedef struct { char pad[0x6C]; int x6C; T_48B0* t; } S_48B0;
+typedef struct T_48B0 { int pad; unsigned char alive; } T_48B0;
+typedef struct S_48B0 { char pad[0x6C]; int x6C; T_48B0* t; } S_48B0;
 #pragma opt_propagation off
 int* cVUM_GOBJ_GetCollisionModel(S_48B0* self)
 {

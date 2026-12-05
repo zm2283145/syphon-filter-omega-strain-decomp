@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 #pragma opt_strength_reduction off
-typedef struct { char p0[0x68]; int* vals; char p6C[0x74 - 0x6C]; int count; int* keys; } T32B260;
+typedef struct T32B260 { char p0[0x68]; int* vals; char p6C[0x74 - 0x6C]; int count; int* keys; } T32B260;
 int GuiKeyboard_FindKey(T32B260* t, int key)
 {
     int i; int* keys;
@@ -31,7 +31,7 @@ static inline void merge_flush_GuiKeyboard_32B260(void) {} /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
 extern "C" {
-typedef struct { char pad[0x4C]; char* x4C; char pad50[4]; void* x54; int x58; } KB_2B2D0;
+typedef struct KB_2B2D0 { char pad[0x4C]; char* x4C; char pad50[4]; void* x54; int x58; } KB_2B2D0;
 extern char D_004B8CF0[];
 extern char D_004B8CF8[];
 extern void* ValidateWidget_GuiWidgetP_2(void*);
@@ -121,13 +121,13 @@ static inline void merge_flush_func_0032B4F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-typedef struct { unsigned short from; unsigned short to; } Remap;
-typedef struct { unsigned short key; char p2[2]; Remap* data; int count; } Entry;
-typedef struct { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item;
-typedef struct { Item* items; } Table;
+typedef struct Remap { unsigned short from; unsigned short to; } Remap;
+typedef struct Entry { unsigned short key; char p2[2]; Remap* data; int count; } Entry;
+typedef struct Item { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item;
+typedef struct Table { Item* items; } Table;
 typedef struct Wid Wid;
 struct Col { float r, g, b, a; Col(float a0, float a1, float a2, float a3) { r = a0; g = a1; b = a2; a = a3; } };
-typedef struct {
+typedef struct Self {
     char p0[0x64];
     int nKeys;              /* +0x64 */
     Wid** keys;             /* +0x68 */
@@ -241,16 +241,16 @@ static inline void merge_flush_func_0032B5F0(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma bool off
 
-typedef struct { unsigned char lng : 1; unsigned char len : 7; } SS_BA10;
-typedef struct { union { SS_BA10 s; unsigned int w; } h; int size; } Str_BA10;
-typedef struct { char p0[0x48]; Str_BA10 name; char p50[0x3C]; int sel; } Menu_BA10;
-typedef struct { unsigned short from; unsigned short to; } Remap_BA10;
-typedef struct { unsigned short key; char p2[2]; Remap_BA10* data; int count; } Entry_BA10;
-typedef struct { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item_BA10;
-typedef struct { Item_BA10* items; int p4; Entry_BA10* data; int count; } Table_BA10;
+typedef struct SS_BA10 { unsigned char lng : 1; unsigned char len : 7; } SS_BA10;
+typedef struct Str_BA10 { union { SS_BA10 s; unsigned int w; } h; int size; } Str_BA10;
+typedef struct Menu_BA10 { char p0[0x48]; Str_BA10 name; char p50[0x3C]; int sel; } Menu_BA10;
+typedef struct Remap_BA10 { unsigned short from; unsigned short to; } Remap_BA10;
+typedef struct Entry_BA10 { unsigned short key; char p2[2]; Remap_BA10* data; int count; } Entry_BA10;
+typedef struct Item_BA10 { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item_BA10;
+typedef struct Table_BA10 { Item_BA10* items; int p4; Entry_BA10* data; int count; } Table_BA10;
 typedef struct Wid_BA10 Wid_BA10;
-typedef struct { char p0[0x20]; Wid_BA10* hover; char p24[0x44]; unsigned int flags; } Scr_BA10;
-typedef struct {
+typedef struct Scr_BA10 { char p0[0x20]; Wid_BA10* hover; char p24[0x44]; unsigned int flags; } Scr_BA10;
+typedef struct Self_BA10 {
     char p0[0x20];
     Wid_BA10* hover;        /* +0x20 */
     char p24[0x4C - 0x24];
@@ -280,7 +280,7 @@ typedef struct {
     char pDC[0xE4 - 0xDC];
     unsigned int flags;     /* +0xE4 */
 } Self_BA10;
-typedef struct { unsigned short type; unsigned short b2; unsigned short b4; unsigned short b6; unsigned short btn; } Ev_BA10;
+typedef struct Ev_BA10 { unsigned short type; unsigned short b2; unsigned short b4; unsigned short b6; unsigned short btn; } Ev_BA10;
 struct VO_BA10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void Enter(); virtual void Leave(); };
 
 extern "C" {

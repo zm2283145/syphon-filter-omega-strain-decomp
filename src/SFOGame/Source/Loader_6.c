@@ -792,7 +792,7 @@ static inline void merge_flush_func_001C29F0(void) {} /* merge_units */
 #pragma pop
 
 
-typedef struct { int unk0; int size; unsigned int base; char* cur; } PopReader_1C2A10;
+typedef struct PopReader_1C2A10 { int unk0; int size; unsigned int base; char* cur; } PopReader_1C2A10;
 #if 0 /* merge_units */
 extern int cPopulation_SeekBlock(PopReader_1C2A10* r, int tag);
 #endif /* merge_units */

@@ -50,7 +50,7 @@ int NumClientConnections(void) {
 
 /* merge_units: begin func_0029BE20 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; int player; int reason; } cNetKickMsg;
+typedef struct cNetKickMsg { char pad[0x24]; int player; int reason; } cNetKickMsg;
 
 extern unsigned char* D_005061D0; /* network write cursor */
 

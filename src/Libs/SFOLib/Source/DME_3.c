@@ -220,7 +220,7 @@ static inline void merge_flush_func_00429790(void) {} /* merge_units */
 /* merge_units: begin func_00429920 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { int kind; int id; } Pk429920; /* id = client id */
+typedef struct Pk429920 { int kind; int id; } Pk429920; /* id = client id */
 extern "C" {
 extern int D_005723F0;            /* connected client count */
 extern unsigned char D_00572410;
@@ -308,7 +308,7 @@ static inline void merge_flush_func_00429A60(void) {} /* merge_units */
 
 /* merge_units: begin func_00429A90 */
 #pragma push /* merge_units */
-typedef struct { int kind; int id; } Pk429A90; /* id = client id */
+typedef struct Pk429A90 { int kind; int id; } Pk429A90; /* id = client id */
 #pragma push
 
 /* Client-joined callback; the host then sends that client a NetLevelInfoMsg (DME_Update). */

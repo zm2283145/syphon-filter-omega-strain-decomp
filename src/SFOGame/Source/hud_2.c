@@ -60,8 +60,8 @@ static inline void merge_flush_func_00241C70(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 #include "SFOLobby_helpers.h"
 
-typedef struct { char flag; char name[16]; char value[16]; } Entry21; /* size 0x21 */
-typedef struct { int unk0; int count; Entry21* data; } EntryVec;
+typedef struct Entry21 { char flag; char name[16]; char value[16]; } Entry21; /* size 0x21 */
+typedef struct EntryVec { int unk0; int count; Entry21* data; } EntryVec;
 extern void* Gui_Canvas(void);
 extern void GuiWidget_SendMessage(void* a, void* b, int a2, int a3, int a4);
 extern void std_vector_imp_PDAQuip_insert(EntryVec* v, Entry21* pos, int n, Entry21* value);
@@ -238,12 +238,12 @@ static inline void merge_flush_func_00242180(void) {} /* merge_units */
 
 /* merge_units: begin func_00242190 */
 #pragma push /* merge_units */
-typedef struct { int a, b, id, c; } S242;
-typedef struct { S242 s[8]; char pad[4]; unsigned char b84; } I242;
-typedef struct { char pad[0x3524]; I242* f3524; } P242;
-typedef struct { char pad[0xD4]; int fd4; int fd8; } T242;
-typedef struct { char pad[0x694]; int f694; unsigned char b698; char p699[3]; void* f69c; char pad2[4]; T242* f6a4; unsigned char b6a8; } H242;
-typedef struct { char pad[0xF0]; unsigned char bf0; char pad2[0x2B]; int f11c; char pad3[0x1C]; int f13c; } W242;
+typedef struct S242 { int a, b, id, c; } S242;
+typedef struct I242 { S242 s[8]; char pad[4]; unsigned char b84; } I242;
+typedef struct P242 { char pad[0x3524]; I242* f3524; } P242;
+typedef struct T242 { char pad[0xD4]; int fd4; int fd8; } T242;
+typedef struct H242 { char pad[0x694]; int f694; unsigned char b698; char p699[3]; void* f69c; char pad2[4]; T242* f6a4; unsigned char b6a8; } H242;
+typedef struct W242 { char pad[0xF0]; unsigned char bf0; char pad2[0x2B]; int f11c; char pad3[0x1C]; int f13c; } W242;
 extern void cInterfaceElement_SetText(void*, char*);
 extern char D_004A7218[];
 extern int cWeapon_GetEquipmentType(I242*);
@@ -484,7 +484,7 @@ static inline void merge_flush_func_002426A0(void) {} /* merge_units */
 
 /* merge_units: begin func_002426E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x6A4]; void* snd; unsigned char b6A8; unsigned char b6A9; unsigned char b6AA; } Obj2426;
+typedef struct Obj2426 { char pad[0x6A4]; void* snd; unsigned char b6A8; unsigned char b6A9; unsigned char b6AA; } Obj2426;
 extern void GuiGameScreen_ActivateQuickChat(void* p, int on);
 extern void cJoystick_Debounce(void* p);
 extern char D_0055A300[];void cHud_DeactivateQuickChat(Obj2426* s) {

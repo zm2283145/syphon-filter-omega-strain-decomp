@@ -78,7 +78,7 @@ static inline void merge_flush_func_00282850(void) {} /* merge_units */
 
 /* merge_units: begin func_00282880 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0x1C]; unsigned char flag; char pad21[3]; char m24[0xC]; } Ev_A080;
+typedef struct Ev_A080 { void* vt; char pad[0x1C]; unsigned char flag; char pad21[3]; char m24[0xC]; } Ev_A080;
 extern char D_00506210[];
 extern char D_004DCF30[];
 extern char D_004DCF10[];

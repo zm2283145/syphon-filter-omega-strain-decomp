@@ -34,7 +34,7 @@ int MediusInitializeBare(int *cfg, int *out)
 /* merge_units: end func_00468630 */
 
 /* merge_units: begin func_00468708 */
-typedef struct { char c[0x26]; } M00468708;
+typedef struct M00468708 { char c[0x26]; } M00468708;
 static const M00468708 months_init = { "JanFebMarAprMayJunJulAugSepOctNovDec" };
 extern int sprintf(char *, const char *, ...);
 extern char *strstr(const char *, const char *);

@@ -21,7 +21,7 @@ static inline void merge_flush_func_004234D0(void) {} /* merge_units */
 /* merge_units: begin func_00423500 */
 #pragma push /* merge_units */
 #pragma opt_propagation off
-typedef struct {
+typedef struct S {
     char pad0[0x4C];
     int x4C;
     char pad50[0x54 - 0x50];
@@ -98,7 +98,7 @@ static inline void merge_flush_func_00423540(void) {} /* merge_units */
 
 /* merge_units: begin func_00423610 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; char pad2[0x3E]; int id; } Ent;
+typedef struct Ent { char pad[0x14]; unsigned short flags; char pad2[0x3E]; int id; } Ent;
 unsigned int D_004BF6D0[1] = { 0x0 };
 extern void RenderOutline(void* t, char* name, int z);
 /* Notifies the target if the entity is flagged and has the given id. */

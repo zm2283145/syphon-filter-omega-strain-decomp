@@ -51,10 +51,10 @@ extern "C" void _cdeque_deleter_common_int_begin_2(IntSpan* out, IntArray* arr);
 #define _cdeque_deleter_common_int_begin_2(a0, a1) (_cdeque_deleter_common_int_begin_2((IntSpan *)(a0), (IntArray *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" RingE960* func_001BEAA0(RingE960* d, RingE960* s);
+extern "C" RingE960* _cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2(RingE960* d, RingE960* s);
 #endif /* merge_units */
-extern "C" Quad* func_001BEAA0(Quad* d, Quad* s); /* merge_units */
-#define func_001BEAA0(a0, a1) ((RingE960 *)func_001BEAA0((Quad *)(a0), (Quad *)(a1))) /* merge_units */
+extern "C" Quad* _cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2(Quad* d, Quad* s); /* merge_units */
+#define _cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2(a0, a1) ((RingE960 *)_cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2((Quad *)(a0), (Quad *)(a1))) /* merge_units */
 
 extern "C" void std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(DqItE960* out, DqE960* dq, int n) {
     unsigned int idx = n + dq->start;
@@ -63,7 +63,7 @@ extern "C" void std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(DqIt
     RingE960 s;
     char* blk;
     _cdeque_deleter_common_int_begin_2(&s, dq);
-    func_001BEAA0(&q, &s);
+    _cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2(&q, &s);
     it = q;
     RingE960* rp = &it;
     {
@@ -81,7 +81,7 @@ extern "C" void std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(DqIt
     out->bend = blk + 0x7C0;
 }
 #undef _cdeque_deleter_common_int_begin_2 /* merge_units */
-#undef func_001BEAA0 /* merge_units */
+#undef _cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2 /* merge_units */
 static inline void merge_flush_func_001BE960(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_deque_deleter_common_cSkaSystem_Request_make_iterator_2 */
@@ -97,7 +97,7 @@ static inline void merge_flush_func_001BE960(void) {} /* merge_units */
 #include "loose00_types.h"
 
 /* 16-byte copy. */
-Quad* func_001BEAA0(Quad* d, Quad* s) {
+Quad* _cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2(Quad* d, Quad* s) {
     d->a = s->a;
     d->b = s->b;
     d->c = s->c;

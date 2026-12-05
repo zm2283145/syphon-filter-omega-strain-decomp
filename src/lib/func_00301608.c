@@ -1,4 +1,4 @@
-typedef struct { int x0; int p4; char x8[0x10]; unsigned short x18; short p1A; int x1C; } Sock;
+typedef struct Sock { int x0; int p4; char x8[0x10]; unsigned short x18; short p1A; int x1C; } Sock;
 extern int rt_msg_client_is_valid_channel(void);
 extern int rt_comm_send(int a, int b, unsigned short c, unsigned short *out);
 extern int rt_comm_send_to(int a, int b, unsigned short c, int d, unsigned short e, unsigned short *out);

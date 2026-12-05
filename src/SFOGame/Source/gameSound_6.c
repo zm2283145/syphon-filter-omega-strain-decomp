@@ -14,8 +14,8 @@
 
 /* merge_units: begin func_001C67C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x48]; char a[0x9C]; char b[0xA2]; unsigned char play; char pad2[9]; } E2SoundReq;
-typedef struct { void* vtbl; char pad[0x74]; char a[0x9C]; char b[0xAC]; } E2SoundMsg;
+typedef struct E2SoundReq { char pad[0x48]; char a[0x9C]; char b[0xA2]; unsigned char play; char pad2[9]; } E2SoundReq;
+typedef struct E2SoundMsg { void* vtbl; char pad[0x74]; char a[0x9C]; char b[0xAC]; } E2SoundMsg;
 #if 0 /* merge_units */
 extern void cSndFx_ctor_int_charP_cGOBJP_int(E2SoundReq*, int, char*, int, int);
 #endif /* merge_units */

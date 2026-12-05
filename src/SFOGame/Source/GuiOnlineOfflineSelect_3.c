@@ -20,8 +20,8 @@ DEFINE_EVENT_SOUND_CHECK(GuiOnlineOfflineSelect_onInput, D_004AAED8, D_004AAEE8)
 
 /* merge_units: begin func_002A0440 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x32]; unsigned char flag; } Game;
-typedef struct { char pad[0x10]; int enabled; } Item;
+typedef struct Game { char pad[0x32]; unsigned char flag; } Game;
+typedef struct Item { char pad[0x10]; int enabled; } Item;
 extern Game* D_004FFC04;
 extern char D_004AAEB0[];
 extern char D_004AAEC8[];
@@ -55,7 +55,7 @@ void GuiOnlineOfflineSelect_LaunchOffline(void* arg)
 
 /* merge_units: begin func_002A04C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x32]; unsigned char flag; } Hud32;
+typedef struct Hud32 { char pad[0x32]; unsigned char flag; } Hud32;
 extern unsigned char D_00532FE8;
 #if 0 /* merge_units */
 extern Hud32* D_004FFC04;
@@ -100,7 +100,7 @@ void GuiOnlineOfflineSelect_LaunchOnline(void* self)
 
 /* merge_units: begin func_002A0540 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; int flag; } Widget;
+typedef struct Widget { char pad[0x10]; int flag; } Widget;
 #if 0 /* merge_units */
 extern Widget* GuiManager_OpenGui(void* factory, const char* a, const char* b);
 #endif /* merge_units */
@@ -435,8 +435,8 @@ GuiOnlineOfflineSelect* GuiOnlineOfflineSelect_ctor(GuiOnlineOfflineSelect* self
 
 /* merge_units: begin std_basic_string_char_char_traits_char_compare_charP_3 */
 #pragma push /* merge_units */
-typedef struct { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
-typedef struct { union { unsigned int word; ShortHdr s; } hdr; int longLen; char* longData; } SsoString;
+typedef struct ShortHdr { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
+typedef struct SsoString { union { unsigned int word; ShortHdr s; } hdr; int longLen; char* longData; } SsoString;
 
 extern int strlen(const char* s); /* strlen */
 extern void std_basic_string_char_char_traits_char_compare_uint_uint_charP_uint(SsoString* self, int pos, int n, const char* s, int len);

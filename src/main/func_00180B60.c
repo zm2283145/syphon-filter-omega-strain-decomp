@@ -1,7 +1,7 @@
 #include "types.h"
 #include "vu0_addeq.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { char p0[0x10]; V4 a; V4 b; char p1[0x10]; V4 c; char p2[0x10]; V4 d; char p3[0x10]; V4 e; } O_0B60;
+typedef struct O_0B60 { char p0[0x10]; V4 a; V4 b; char p1[0x10]; V4 c; char p2[0x10]; V4 d; char p3[0x10]; V4 e; } O_0B60;
 #pragma push
 #pragma peephole off
 #pragma opt_propagation off

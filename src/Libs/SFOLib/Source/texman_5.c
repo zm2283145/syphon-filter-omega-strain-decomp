@@ -93,8 +93,8 @@ static inline void merge_flush_func_00380370(void) {}
 
 /* merge_units: begin func_003803F0 */
 #pragma push /* merge_units */
-typedef struct { int a[5]; int b[1]; int o0; int o1; } T_00380570;
-void tTDXImageFrame_Patchup(T_00380570* t, char* base, int n1, int n2, int x, int y); /* gsynth: defined below */typedef struct { char pad[0x38]; int stride; int pad2; } TdxHdr_e1;
+typedef struct T_00380570 { int a[5]; int b[1]; int o0; int o1; } T_00380570;
+void tTDXImageFrame_Patchup(T_00380570* t, char* base, int n1, int n2, int x, int y); /* gsynth: defined below */typedef struct TdxHdr_e1 { char pad[0x38]; int stride; int pad2; } TdxHdr_e1;
 char* tTDXHeader_GetFrameData(TdxHdr_e1* t, unsigned int n); /* gsynth: defined below */
 typedef struct TdxH {
     unsigned short magic;
@@ -157,7 +157,7 @@ static inline void merge_flush_func_003803F0(void) {}
 /* merge_units: begin func_00380570 */
 #pragma push /* merge_units */
 extern void SyncDCache(char* a, char* b);
-typedef struct { char pad[0x54]; int v; } F_00380570;
+typedef struct F_00380570 { char pad[0x54]; int v; } F_00380570;
 
 void tTDXImageFrame_Patchup(T_00380570* t, char* base, int n1, int n2, int x, int y) {
     int i, j;

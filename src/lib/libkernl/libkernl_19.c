@@ -16,7 +16,7 @@ int GetSystemCallEntry(int i)
 /* merge_units: end libkernl_116300 */
 
 /* merge_units: begin libkernl_116338 */
-typedef struct { int a; int b; } Pair6338;
+typedef struct Pair6338 { int a; int b; } Pair6338;
 extern void * const D_004868C0[];
 #if 0 /* merge_units */
 extern unsigned int D_004868B8;

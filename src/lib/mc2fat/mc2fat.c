@@ -26,7 +26,7 @@ int _reset_problem_patch();
 int _sceMcFatGetInfo();
 int _sceMcFatFormat(int idx);
 int _sceMcFatUnFormat(int idx);
-int func_002B8188(int idx, char *path, char *out);
+int _sceMcFatCheckPath(int idx, char *path, char *out);
 int _SearchEntry();
 int _sceMcFatSearchFile();
 int _SetEntryByPos();
@@ -183,7 +183,7 @@ int _get_dir_nest(char *s)
 /* merge_units: begin func_002B6808 */
 extern char *strcpy(char *, const char *);
 extern char *Libc_Strcat(char*, const char*);
-typedef struct { char cwd[0x898]; } MC2Port_6808;
+typedef struct MC2Port_6808 { char cwd[0x898]; } MC2Port_6808;
 extern MC2Port_6808 D_00513490_6808[] __asm__("D_00513490");
 int _make_path(int idx, char *path, char *out)
 {
@@ -217,7 +217,7 @@ int _make_path(int idx, char *path, char *out)
 }
 /* merge_units: end func_002B6808 */
 /* merge_units: begin func_002B69A0 */
-typedef struct { int buf[0x200]; int f800; int f804; char cwd[0x80]; int f888; int f88C; int f890; int f894; } MC2Cache69A0_69A0;
+typedef struct MC2Cache69A0_69A0 { int buf[0x200]; int f800; int f804; char cwd[0x80]; int f888; int f88C; int f890; int f894; } MC2Cache69A0_69A0;
 extern MC2Cache69A0_69A0 D_00512C88_69A0[] __asm__("D_00512C88");
 extern void* memcpy(void*, const void*, unsigned int);
 int _sceMcFatInit(void)
@@ -237,8 +237,8 @@ int _sceMcFatInit(void)
 }
 /* merge_units: end func_002B69A0 */
 /* merge_units: begin _sceMcFatGetFatClustNum */
-typedef struct { int buf[0x200]; int f800; int f804; char cwd[0x8C]; int f894; } MC2Cache_6A00;
-typedef struct { char pad[0x50]; int ifc[0x4D]; } MC2Super_6A00;
+typedef struct MC2Cache_6A00 { int buf[0x200]; int f800; int f804; char cwd[0x8C]; int f894; } MC2Cache_6A00;
+typedef struct MC2Super_6A00 { char pad[0x50]; int ifc[0x4D]; } MC2Super_6A00;
 extern MC2Cache_6A00 D_00512C88_6A00[] __asm__("D_00512C88");
 extern MC2Super_6A00 D_0048BD90_6A00[] __asm__("D_0048BD90");
 extern int _sceMcpReadClust(int, void *, int, int);
@@ -265,7 +265,7 @@ int _sceMcFatGetFatClustNum(int idx, int n, int *err)
 }
 /* merge_units: end _sceMcFatGetFatClustNum */
 /* merge_units: begin func_002B6B28 */
-typedef struct { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x8C]; int f894; } MC2Cache_6B28;
+typedef struct MC2Cache_6B28 { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x8C]; int f894; } MC2Cache_6B28;
 extern MC2Cache_6B28 D_00512C88_6B28[] __asm__("D_00512C88");
 extern int _sceMcpWriteClust(int, void *, int, int);
 int _sceMcFatFlushFatCache(int idx)
@@ -278,7 +278,7 @@ int _sceMcFatFlushFatCache(int idx)
 }
 /* merge_units: end func_002B6B28 */
 /* merge_units: begin func_002B6BB0 */
-typedef struct { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x8C]; int f894; } MC2Cache_6BB0;
+typedef struct MC2Cache_6BB0 { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x8C]; int f894; } MC2Cache_6BB0;
 extern MC2Cache_6BB0 D_00512C88_6BB0[] __asm__("D_00512C88");
 int _sceMcFatReadFatData(int idx, int n, int *err)
 {
@@ -317,7 +317,7 @@ int _sceMcFatGetNextClust(int idx, int n, int *err)
 }
 /* merge_units: end func_002B6D20 */
 /* merge_units: begin func_002B6D60 */
-typedef struct { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x8C]; int f894; } MC2Cache_6D60;
+typedef struct MC2Cache_6D60 { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x8C]; int f894; } MC2Cache_6D60;
 extern MC2Cache_6D60 D_00512C88_6D60[] __asm__("D_00512C88");
 int _sceMcFatWriteFatData(int idx, int n, int val, int *err)
 {
@@ -336,8 +336,8 @@ int _sceMcFatWriteFatData(int idx, int n, int val, int *err)
 }
 /* merge_units: end func_002B6D60 */
 /* merge_units: begin func_002B6EA8 */
-typedef struct { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x88]; int f890; int f894; } MC2Cache_6EA8;
-typedef struct { char pad[0x170]; int f170; char pad2[0x10]; } MC2Super_6EA8;
+typedef struct MC2Cache_6EA8 { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x88]; int f890; int f894; } MC2Cache_6EA8;
+typedef struct MC2Super_6EA8 { char pad[0x170]; int f170; char pad2[0x10]; } MC2Super_6EA8;
 extern MC2Cache_6EA8 D_00512C88_6EA8[] __asm__("D_00512C88");
 extern MC2Super_6EA8 D_0048BD90_6EA8[] __asm__("D_0048BD90");
 int _sceMcFatGetFreeClust(int idx, int *err)
@@ -363,8 +363,8 @@ int _sceMcFatGetFreeClust(int idx, int *err)
 }
 /* merge_units: end func_002B6EA8 */
 /* merge_units: begin func_002B6FF0 */
-typedef struct { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x88]; int f890; int f894; } MC2Cache_6FF0;
-typedef struct { char pad[0x170]; int f170; char pad2[0x10]; } MC2Super_6FF0;
+typedef struct MC2Cache_6FF0 { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x88]; int f890; int f894; } MC2Cache_6FF0;
+typedef struct MC2Super_6FF0 { char pad[0x170]; int f170; char pad2[0x10]; } MC2Super_6FF0;
 extern MC2Cache_6FF0 D_00512C88_6FF0[] __asm__("D_00512C88");
 extern MC2Super_6FF0 D_0048BD90_6FF0[] __asm__("D_0048BD90");
 int _sceMcFatGetFreeClustSize(int idx, int *err)
@@ -382,7 +382,7 @@ int _sceMcFatGetFreeClustSize(int idx, int *err)
 }
 /* merge_units: end func_002B6FF0 */
 /* merge_units: begin func_002B70C8 */
-typedef struct { char d[0x200]; } MC2Ent_70C8;
+typedef struct MC2Ent_70C8 { char d[0x200]; } MC2Ent_70C8;
 extern MC2Ent_70C8 D_00513DC0_70C8[] __asm__("D_00513DC0");
 extern int _sceMcpReadUserClust(int, void *, int, int);
 int _GetEntryByPos(int idx, MC2Ent_70C8 *out, int cl, int n)
@@ -422,8 +422,8 @@ int _fat_chain_trace(int ctx, int id)
 }
 /* merge_units: end func_002B7260 */
 /* merge_units: begin func_002B7308 */
-typedef struct { char pad[0x28]; unsigned short f28; short p; unsigned short f2C; short p2; int f30; } A_7308;
-typedef struct { int a, b, c, d; } M_7308;
+typedef struct A_7308 { char pad[0x28]; unsigned short f28; short p; unsigned short f2C; short p2; int f30; } A_7308;
+typedef struct M_7308 { int a, b, c, d; } M_7308;
 extern int _sceMcCoreSetCardSpec(int, M_7308 *);
 int _reset_problem_patch(int x, A_7308 *a)
 {
@@ -436,10 +436,10 @@ int _reset_problem_patch(int x, A_7308 *a)
 }
 /* merge_units: end func_002B7308 */
 /* merge_units: begin func_002B7360 */
-typedef struct { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x80]; int f888; int f88C; int f890; int f894; } MC2Cache_7360;
-typedef struct { char magic[0x1C]; char ver[0x14]; int f30; int f34; int f38; int f3C; char pad[0x130]; int f170; char pad2[0x10]; } MC2Super_7360;
-typedef struct { unsigned short mode; char pad[0x3E]; char name[0x20]; char rest[0x1A0]; } MC2Dirent_7360;
-typedef struct { int type; int f4; int free; } MC2Info_7360;
+typedef struct MC2Cache_7360 { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x80]; int f888; int f88C; int f890; int f894; } MC2Cache_7360;
+typedef struct MC2Super_7360 { char magic[0x1C]; char ver[0x14]; int f30; int f34; int f38; int f3C; char pad[0x130]; int f170; char pad2[0x10]; } MC2Super_7360;
+typedef struct MC2Dirent_7360 { unsigned short mode; char pad[0x3E]; char name[0x20]; char rest[0x1A0]; } MC2Dirent_7360;
+typedef struct MC2Info_7360 { int type; int f4; int free; } MC2Info_7360;
 extern MC2Cache_7360 D_00512C88_7360[] __asm__("D_00512C88");
 extern MC2Super_7360 D_0048BD90_7360[] __asm__("D_0048BD90");
 extern int _sceMcpGetCardSpec(int);
@@ -516,8 +516,8 @@ int _sceMcFatGetInfo(int idx, MC2Info_7360 *info)
 }
 /* merge_units: end func_002B7360 */
 /* merge_units: begin func_002B7718 */
-typedef struct { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x80]; int f888; int f88C; int f890; int f894; } MC2Cache_7718;
-typedef struct {
+typedef struct MC2Cache_7718 { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x80]; int f888; int f88C; int f890; int f894; } MC2Cache_7718;
+typedef struct MC2Super_7718 {
     char magic[0x1C];
     char ver[0xC];
     unsigned short pagesize;
@@ -550,9 +550,9 @@ typedef struct {
     int f17C;
     int f180;
 } MC2Super_7718;
-typedef struct { unsigned char zero, sec, min, hour, day, month; unsigned short year; } MCDate_7718;
-typedef struct { unsigned short mode, pad; int size; MCDate_7718 created; int cl, index; MCDate_7718 modified; int f20; char pad24[0x1C]; short name[0x10]; char rest[0x1A0]; } MCEnt_7718;
-typedef struct { int w[7]; } Magic_7718;
+typedef struct MCDate_7718 { unsigned char zero, sec, min, hour, day, month; unsigned short year; } MCDate_7718;
+typedef struct MCEnt_7718 { unsigned short mode, pad; int size; MCDate_7718 created; int cl, index; MCDate_7718 modified; int f20; char pad24[0x1C]; short name[0x10]; char rest[0x1A0]; } MCEnt_7718;
+typedef struct Magic_7718 { int w[7]; } Magic_7718;
 extern MC2Cache_7718 D_00512C88_7718[] __asm__("D_00512C88");
 extern MC2Super_7718 D_0048BD90_7718[] __asm__("D_0048BD90");
 extern MCEnt_7718 D_00513DC0_7718[] __asm__("D_00513DC0");
@@ -718,8 +718,8 @@ fail:
 }
 /* merge_units: end func_002B7718 */
 /* merge_units: begin func_002B8070 */
-typedef struct { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x84]; int f88C; int f890; int f894; } MC2Cache_8070;
-typedef struct { char c[2]; } MC2Str2_8070;
+typedef struct MC2Cache_8070 { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x84]; int f88C; int f890; int f894; } MC2Cache_8070;
+typedef struct MC2Str2_8070 { char c[2]; } MC2Str2_8070;
 extern MC2Cache_8070 D_00512C88_8070[] __asm__("D_00512C88");
 extern int _sceMcCoreBlockErase(int, int);
 int _sceMcFatUnFormat(int idx)
@@ -741,11 +741,11 @@ int _sceMcFatUnFormat(int idx)
     return 0;
 }
 /* merge_units: end func_002B8070 */
-/* merge_units: begin func_002B8188 */
-typedef struct { int x; char pad[0x894]; } E2B8188_8188;
+/* merge_units: begin _sceMcFatCheckPath */
+typedef struct E2B8188_8188 { int x; char pad[0x894]; } E2B8188_8188;
 extern E2B8188_8188 D_00513514_8188[] __asm__("D_00513514");
 extern int _sceMcpCheckNewCard(int);
-int func_002B8188(int idx, char *path, char *out)
+int _sceMcFatCheckPath(int idx, char *path, char *out)
 {
     if (!_sceMcCoreGetConnection()) return 0x81010013;
     if (D_00513514_8188[idx].x == 0) return 0x8101006F;
@@ -754,9 +754,9 @@ int func_002B8188(int idx, char *path, char *out)
     if (!isCorrNameSize(out)) return 0x8101005B;
     return _sceMcpCheckNewCard(idx) ? 0 : 0x8101006F;
 }
-/* merge_units: end func_002B8188 */
+/* merge_units: end _sceMcFatCheckPath */
 /* merge_units: begin func_002B8260 */
-typedef struct { unsigned short mode; char pad[0x3E]; char name[0x20]; char rest[0x1A0]; } MC2Dirent_8260;
+typedef struct MC2Dirent_8260 { unsigned short mode; char pad[0x3E]; char name[0x20]; char rest[0x1A0]; } MC2Dirent_8260;
 int _SearchEntry(int idx, MC2Dirent_8260 *out, int *pos, char *name, int cl, int n)
 {
     MC2Dirent_8260 buf[2];
@@ -802,8 +802,8 @@ nf:
 }
 /* merge_units: end func_002B8260 */
 /* merge_units: begin func_002B84E0 */
-typedef struct { unsigned short mode; unsigned short pad; int f4; int f8; int fC; int f10; char pad2[0x2C]; char name[0x20]; char rest[0x1A0]; } MC2Dirent_84E0;
-typedef struct { char pad[0x3C]; int f3C; char pad2[0x144]; } MC2Super_84E0;
+typedef struct MC2Dirent_84E0 { unsigned short mode; unsigned short pad; int f4; int f8; int fC; int f10; char pad2[0x2C]; char name[0x20]; char rest[0x1A0]; } MC2Dirent_84E0;
+typedef struct MC2Super_84E0 { char pad[0x3C]; int f3C; char pad2[0x144]; } MC2Super_84E0;
 extern MC2Super_84E0 D_0048BD90_84E0[] __asm__("D_0048BD90");
 int _sceMcFatSearchFile(int idx, char *path, MC2Dirent_84E0 *st, int *x, int *y)
 {
@@ -818,7 +818,7 @@ int _sceMcFatSearchFile(int idx, char *path, MC2Dirent_84E0 *st, int *x, int *y)
     int last;
     int r;
 
-    r = func_002B8188(idx, path, f);
+    r = _sceMcFatCheckPath(idx, path, f);
     if (r) return r;
     /* do/while(0) pins loop.c's return blocks; its LOOP_BEG note must follow the first call */
     do {
@@ -858,7 +858,7 @@ done:
 }
 /* merge_units: end func_002B84E0 */
 /* merge_units: begin func_002B8928 */
-typedef struct { char d[0x200]; } MC2Ent_8928;
+typedef struct MC2Ent_8928 { char d[0x200]; } MC2Ent_8928;
 extern MC2Ent_8928 D_00513DC0_8928[] __asm__("D_00513DC0");
 int _SetEntryByPos(int idx, MC2Ent_8928 *ent, int cl, int n)
 {
@@ -904,9 +904,9 @@ int _GetFreeEntrySize(int dev, unsigned int cl, int n, int *err)
 /* merge_units: end func_002B8AE8 */
 /* merge_units: begin func_002B8C10 */
 /* Layout follows the matched libmc2 neighbours at 002B84E0 and 002B96D0. */
-typedef struct { unsigned char b[8]; } MCDate_8C10;
-typedef struct { char b[32]; } MCName_8C10;
-typedef struct {
+typedef struct MCDate_8C10 { unsigned char b[8]; } MCDate_8C10;
+typedef struct MCName_8C10 { char b[32]; } MCName_8C10;
+typedef struct MCEnt_8C10 {
     unsigned short mode, pad;
     int size;
     MCDate_8C10 created;
@@ -981,9 +981,9 @@ int _CreateEntry(int dev, MCEnt_8C10 *entry, int cl, int skip, int *err)
 /* merge_units: end func_002B8C10 */
 /* merge_units: begin func_002B9108 */
 /* libmc2 directory layout, shared with the matching neighbouring units. */
-typedef struct { unsigned char zero,sec,min,hour,day,month; unsigned short year; } MCDate_9108;
-typedef struct { char b[32]; } MCName_9108;
-typedef struct { unsigned short mode,pad; int size; MCDate_9108 created; int cl,index; MCDate_9108 modified; int f20; char pad24[0x1c]; MCName_9108 name; char rest[0x1a0]; } MCEnt_9108;
+typedef struct MCDate_9108 { unsigned char zero,sec,min,hour,day,month; unsigned short year; } MCDate_9108;
+typedef struct MCName_9108 { char b[32]; } MCName_9108;
+typedef struct MCEnt_9108 { unsigned short mode,pad; int size; MCDate_9108 created; int cl,index; MCDate_9108 modified; int f20; char pad24[0x1c]; MCName_9108 name; char rest[0x1a0]; } MCEnt_9108;
 struct Tail3_9108 { short a; signed char b; } __attribute__((packed));
 extern MCEnt_9108 D_00513DC0_9108[] __asm__("D_00513DC0");
 static __inline__ int BCD_9108(unsigned int v) { int d=(v>>4)*10; return d+(v&15); }
@@ -1001,7 +1001,7 @@ int _sceMcFatCreateFile(int dev,char *path,int mode)
     int dir;
     int index;
     MCEnt_9108 *p;
-    err=func_002B8188(dev,path,full);
+    err=_sceMcFatCheckPath(dev,path,full);
     if (err) return err;
     mode=mode?mode:0x8417;
     dir=mode&0x20;
@@ -1082,7 +1082,7 @@ int _sceMcFatCreateFile(int dev,char *path,int mode)
 /* merge_units: end func_002B9108 */
 /* merge_units: begin func_002B96D0 */
 /* _sceMcFatReadFile: libmc2 file read (read len bytes at off from path into buf). */
-typedef struct { unsigned short mode; unsigned short pad; int size; int f8; int fC; int cl; char pad2[0x1EC]; } MC2Dirent_96D0;
+typedef struct MC2Dirent_96D0 { unsigned short mode; unsigned short pad; int size; int f8; int fC; int cl; char pad2[0x1EC]; } MC2Dirent_96D0;
 extern char D_00513DC0_96D0[] __asm__("D_00513DC0");
 int _sceMcFatReadFile(int idx, char *path, char *buf, int off, int len)
 {
@@ -1095,7 +1095,7 @@ int _sceMcFatReadFile(int idx, char *path, char *buf, int off, int len)
     int n;
     char *p;
 
-    r = func_002B8188(idx, path, full);
+    r = _sceMcFatCheckPath(idx, path, full);
     if (r) return r;
     if (_sceMcFatSearchFile(idx, full, &st, 0, 0) != 0x81010011) return err;
     if (!(unsigned short)(st.mode & 1)) return 0x8101000D;
@@ -1132,8 +1132,8 @@ int _sceMcFatReadFile(int idx, char *path, char *buf, int off, int len)
 }
 /* merge_units: end func_002B96D0 */
 /* merge_units: begin func_002B98D0 */
-typedef struct { unsigned char zero,sec,min,hour,day,month; unsigned short year; } MCDate_98D0;
-typedef struct { unsigned short mode,pad; int size; MCDate_98D0 created; int cl,index; MCDate_98D0 modified; int f20; char pad24[0x3c]; unsigned char extra; char rest[0x19f]; } MCEnt_98D0;
+typedef struct MCDate_98D0 { unsigned char zero,sec,min,hour,day,month; unsigned short year; } MCDate_98D0;
+typedef struct MCEnt_98D0 { unsigned short mode,pad; int size; MCDate_98D0 created; int cl,index; MCDate_98D0 modified; int f20; char pad24[0x3c]; unsigned char extra; char rest[0x19f]; } MCEnt_98D0;
 extern char D_00513DC0_98D0[] __asm__("D_00513DC0");
 static __inline__ int BCD_98D0(unsigned int v) { int d=(v>>4)*10; return d+(v&15); }
 /* _sceMcFatWriteFile: libmc2 file write (name from the SDK libmc2 fat.o; basic_thread dispatcher). */
@@ -1157,7 +1157,7 @@ int _sceMcFatWriteFile(int dev,char *path,char *data,int off,int len)
     int sum;
     char *p;
     char *cache;
-    err=func_002B8188(dev,path,full);
+    err=_sceMcFatCheckPath(dev,path,full);
     if(err)return err;
     err=_sceMcFatSearchFile(dev,full,&st,&parent,&index);
     if(err!=0x81010011)return err;
@@ -1267,9 +1267,9 @@ last:
 }
 /* merge_units: end func_002B98D0 */
 /* merge_units: begin func_002B9F10 */
-typedef struct { unsigned char zero,sec,min,hour,day,month; unsigned short year; } MCDate_9F10;
-typedef struct { unsigned short mode,pad; int size; MCDate_9F10 created; int cl,index; MCDate_9F10 modified; int f20; char pad24[0x3c]; unsigned char extra; char rest[0x19f]; } MCEnt_9F10;
-typedef struct { int busy; char pad[0x894]; } MCPortTail_9F10;
+typedef struct MCDate_9F10 { unsigned char zero,sec,min,hour,day,month; unsigned short year; } MCDate_9F10;
+typedef struct MCEnt_9F10 { unsigned short mode,pad; int size; MCDate_9F10 created; int cl,index; MCDate_9F10 modified; int f20; char pad24[0x3c]; unsigned char extra; char rest[0x19f]; } MCEnt_9F10;
+typedef struct MCPortTail_9F10 { int busy; char pad[0x894]; } MCPortTail_9F10;
 extern MCPortTail_9F10 D_00513518_9F10[] __asm__("D_00513518");
 int _sceMcFatDeleteFile(int dev, char *path)
 {
@@ -1280,7 +1280,7 @@ int _sceMcFatDeleteFile(int dev, char *path)
     int cnt;
     int err;
     int cur, cl;
-    err = func_002B8188(dev, path, full);
+    err = _sceMcFatCheckPath(dev, path, full);
     if (err) return err;
     err = _sceMcFatSearchFile(dev, full, &st, &parent, &index);
     if (err != 0x81010011) return err;
@@ -1320,14 +1320,14 @@ fail:
 }
 /* merge_units: end func_002B9F10 */
 /* merge_units: begin func_002BA110 */
-typedef struct { char cwd[0x898]; } MC2Port_A110;
+typedef struct MC2Port_A110 { char cwd[0x898]; } MC2Port_A110;
 extern MC2Port_A110 D_00513490_A110[] __asm__("D_00513490");
 int _sceMcFatChDir(int idx, char *path, char *out)
 {
     unsigned short st[0x100];
     char name[0x80];
     int r;
-    r = func_002B8188(idx, path, name);
+    r = _sceMcFatCheckPath(idx, path, name);
     if (r) return r;
     if (strcmp(name, "/") == 0) {
         Libc_Strcpy(D_00513490_A110[idx].cwd, name);
@@ -1344,14 +1344,14 @@ int _sceMcFatChDir(int idx, char *path, char *out)
 }
 /* merge_units: end func_002BA110 */
 /* merge_units: begin func_002BA220 */
-typedef struct { unsigned char zero, sec, min, hour, day, month; unsigned short year; } MCDate_A220;
-typedef struct {
+typedef struct MCDate_A220 { unsigned char zero, sec, min, hour, day, month; unsigned short year; } MCDate_A220;
+typedef struct MCEnt_A220 {
     unsigned short mode, pad; int size; MCDate_A220 created; int cl; int index; MCDate_A220 modified;
     int f20; char pad24[0x1C]; char name[0x20]; char rest[0x1A0];
 } MCEnt_A220;
-typedef struct { unsigned short mode; unsigned short pad; int f4; int f8; int fC; int f10; char pad2[0x1EC]; } MCDirInfo_A220;
-typedef struct { MCDate_A220 created; MCDate_A220 modified; int size; unsigned short mode; short pad; char name[0x20]; } MCDirOut_A220;
-typedef struct { int x; char pad[0x894]; } E2BA220_A220;
+typedef struct MCDirInfo_A220 { unsigned short mode; unsigned short pad; int f4; int f8; int fC; int f10; char pad2[0x1EC]; } MCDirInfo_A220;
+typedef struct MCDirOut_A220 { MCDate_A220 created; MCDate_A220 modified; int size; unsigned short mode; short pad; char name[0x20]; } MCDirOut_A220;
+typedef struct E2BA220_A220 { int x; char pad[0x894]; } E2BA220_A220;
 extern E2BA220_A220 D_00513514_A220[] __asm__("D_00513514");
 extern MCEnt_A220 D_00513DC0_A220[] __asm__("D_00513DC0");
 /* getdir: list the entries of a memory card directory matching a name pattern */
@@ -1445,7 +1445,7 @@ int _sceMcFatSetAttr(int idx, int path, unsigned short mode)
     unsigned short st[0x100];
     int x, y;
     int r;
-    r = func_002B8188(idx, path, name);
+    r = _sceMcFatCheckPath(idx, path, name);
     if (r) return r;
     r = _sceMcFatSearchFile(idx, name, st, &x, &y);
     if (r != 0x81010011) return r;
@@ -1457,7 +1457,7 @@ int _sceMcFatSetAttr(int idx, int path, unsigned short mode)
 }
 /* merge_units: end _sceMcFatSetAttr */
 /* merge_units: begin func_002BA790 */
-typedef struct { int x; char pad[0x894]; } E2BA790_A790;
+typedef struct E2BA790_A790 { int x; char pad[0x894]; } E2BA790_A790;
 extern E2BA790_A790 D_00513514_A790[] __asm__("D_00513514");
 int _sceMcFatRename(int idx, char *path, char *newname)
 {
@@ -1494,7 +1494,7 @@ int _sceMcFatGetEntSpace(int a, int b)
     char name[0x80];
     int err;
     int v;
-    err = func_002B8188(a, b, name);
+    err = _sceMcFatCheckPath(a, b, name);
     if (err) return err;
     err = _sceMcFatSearchFile(a, name, buf, 0, 0);
     if (err != 0x81010011) return err;

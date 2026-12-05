@@ -14,7 +14,7 @@ extern char D_0049AF00[];
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 void operator_delete(void* allocation);
 }
-typedef struct { int a; int b; int c; void* buffer; } BufHolder393DD0;
+typedef struct BufHolder393DD0 { int a; int b; int c; void* buffer; } BufHolder393DD0;
 extern "C" BufHolder393DD0* _cdeque_imp_cSkaSystem_RequestPtr_1_dtor(BufHolder393DD0* self, short deleteFlag)
 {
     if (self) {

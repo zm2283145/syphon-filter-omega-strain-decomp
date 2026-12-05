@@ -12,9 +12,9 @@
 #include "alloc_guard.h"
 #pragma pop
 
-typedef struct { int used; void* owner; float time; int val; } A1_Slot;
+typedef struct A1_Slot { int used; void* owner; float time; int val; } A1_Slot;
 extern A1_Slot D_0053B560[4];
-typedef struct { char pad[0x108]; A1_Slot* slot; } A1_Ent;
+typedef struct A1_Ent { char pad[0x108]; A1_Slot* slot; } A1_Ent;
 int cParticleBox_RequestBlock(A1_Ent* e, int* out, float t) {
     int ret = 0;
     int val = 0;
@@ -54,7 +54,7 @@ extern "C" {
 int cMemMan_Allocate(int, int, char *, int);
 extern char D_004BC5D0;
 }
-typedef struct { int p; int a; int b; int n; } E39B;
+typedef struct E39B { int p; int a; int b; int n; } E39B;
 #if 0 /* merge_units */
 extern "C" E39B D_0053B560[4];
 #endif /* merge_units */

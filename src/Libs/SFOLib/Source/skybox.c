@@ -447,7 +447,7 @@ static inline void merge_flush_func_003BC280(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
 
-typedef struct { char pad[0x68]; int count; void* items[1]; } G4_Act;
+typedef struct G4_Act { char pad[0x68]; int count; void* items[1]; } G4_Act;
 extern void cSLayer_Update(void* a);
 extern void cGOBJ_NextFrame(G4_Act* a, float dt);
 void cSKYBOX_GOBJ_NextFrame(G4_Act* a, float dt)

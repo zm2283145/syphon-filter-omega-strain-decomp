@@ -17,22 +17,22 @@ struct MRec {
     int fC;
     MRec& operator=(const MRec& o) { p = o.p; h = o.h; b6 = o.b6; b7 = o.b7; f8 = o.f8; fC = o.fC; return *this; }
 };
-typedef struct {
+typedef struct MCache {
     char pad0[0x2C10];
     __int128 keys[0x300];
     MRec recs[1][2];
 } MCache;
-typedef struct {
+typedef struct TEnt {
     char pad[0x44];
     void* f44;
 } TEnt;
-typedef struct {
+typedef struct TMgr {
     int pad[2];
     TEnt** entries;
     char padC[0x440 - 0xC];
     char def[1];
 } TMgr;
-typedef struct {
+typedef struct SkMdl {
     char pad0[0x60];
     __int128 key;
     char pad70[0x1EC0 - 0x70];

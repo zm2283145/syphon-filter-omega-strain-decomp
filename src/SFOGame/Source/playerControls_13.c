@@ -21,8 +21,8 @@ static inline void merge_flush_func_0024FB50(void) {} /* merge_units */
 
 /* merge_units: begin func_0024FBC0 */
 #pragma push /* merge_units */
-typedef struct { unsigned char active; unsigned char passive; char pad[0x9E]; } D6EdgeReq;
-typedef struct { char pad[0x3E0]; D6EdgeReq req[1]; } D6EdgeOwner;
+typedef struct D6EdgeReq { unsigned char active; unsigned char passive; char pad[0x9E]; } D6EdgeReq;
+typedef struct D6EdgeOwner { char pad[0x3E0]; D6EdgeReq req[1]; } D6EdgeOwner;
 void cHumanCollisionRoutine_RequestSearchForLedge(D6EdgeOwner* o, signed char idx, unsigned char passive)
 {
     D6EdgeReq* e = (D6EdgeReq*)((char*)o + 0x3E0) + idx;
@@ -59,7 +59,7 @@ static inline void merge_flush_func_0024FC20(void) {} /* merge_units */
 #include "vc_copy.h"
 #include "v4_asm_copy.h"
 
-typedef struct { int a; int b; char c; char pad[7]; __int128 q; float f; } XFC30;
+typedef struct XFC30 { int a; int b; char c; char pad[7]; __int128 q; float f; } XFC30;
 #pragma opt_propagation off
 XFC30* cTargetInfo_ctor_cObjectIdR_int_bool_cVectorR_etc(XFC30* d, int* pa, int b, char c, __int128* q, float f) {
     d->a = *pa;
@@ -168,7 +168,7 @@ static inline void merge_flush_func_0024FD20(void) {}
 
 /* merge_units: begin cCAS_33_34_CheckActionState */
 #pragma push /* merge_units */
-typedef struct { char pad[0x3C]; int bits[1]; } F24FD50;
+typedef struct F24FD50 { char pad[0x3C]; int bits[1]; } F24FD50;
 int cCAS_33_34_CheckActionState(F24FD50* p, int n)
 {
     return ((p->bits[n / 32] >> (n & 31)) & 1) != 0;
@@ -194,7 +194,7 @@ static inline void merge_flush_func_0024FD80(void) {} /* merge_units */
 
 /* merge_units: begin func_0024FDA0 */
 #pragma push /* merge_units */
-typedef struct { __int128 v; float a; float b; signed char f; } MM24;
+typedef struct MM24 { __int128 v; float a; float b; signed char f; } MM24;
 #pragma push
 #pragma optimization_level 3
 MM24 *cMotionParams_ctor(MM24 *m, __int128 *v, float a, float b, int flag) {
@@ -215,7 +215,7 @@ static inline void merge_flush_func_0024FDA0(void) {}
 
 /* merge_units: begin func_0024FDE0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z; } Vec3;
+typedef struct Vec3 { float x, y, z; } Vec3;
 static inline float WrapPi(float a)
 {
     for (;;) {
@@ -241,7 +241,7 @@ static inline void merge_flush_func_0024FDE0(void) {}
 
 /* merge_units: begin func_0024FF60 */
 #pragma push /* merge_units */
-typedef struct { float m[16]; } Mtx16;
+typedef struct Mtx16 { float m[16]; } Mtx16;
 
 /* Builds a 4x4 matrix from 16 floats; returns it. */
 Mtx16* cMatrix_Set_float_float_float_float_etc(Mtx16* out, float m0, float m1, float m2, float m3, float m4, float m5, float m6, float m7,
@@ -283,7 +283,7 @@ static inline void merge_flush_func_0024FFD0(void) {}
 
 /* merge_units: begin func_0024FFE0 */
 #pragma push /* merge_units */
-typedef struct { int top; int bits[1]; } PrioSet_e8;
+typedef struct PrioSet_e8 { int top; int bits[1]; } PrioSet_e8;
 static inline unsigned char PrioSet_e8_Test(PrioSet_e8* p, int n)
 {
     return ((p->bits[n / 32] >> (n & 31)) & 1) != 0;
@@ -338,8 +338,8 @@ static inline void merge_flush_func_00250190(void) {} /* merge_units */
 
 /* merge_units: begin func_002501B0 */
 #pragma push /* merge_units */
-typedef struct { int pad[3]; int key; } Node2501;
-typedef struct { Node2501* node; int key; } Ref2501;
+typedef struct Node2501 { int pad[3]; int key; } Node2501;
+typedef struct Ref2501 { Node2501* node; int key; } Ref2501;
 Node2501* cSafePtr_cHuman_opCast_cHumanPtr(Ref2501* r) {
     Node2501* n = r->node;
     unsigned char ok = 1;
@@ -354,7 +354,7 @@ static inline void merge_flush_func_002501B0(void) {}
 
 /* merge_units: begin func_002501F0 */
 #pragma push /* merge_units */
-typedef struct { int head; int bits[1]; } SelectorT;
+typedef struct SelectorT { int head; int bits[1]; } SelectorT;
 #pragma optimization_level 3
 SelectorT* cModeSwitch_2_opAssign(SelectorT* d, const SelectorT* s)
 {
@@ -377,7 +377,7 @@ static inline void merge_flush_func_002501F0(void) {}
 
 /* merge_units: begin func_00250280 */
 #pragma push /* merge_units */
-typedef struct { int head; int bits[1]; } E7PS;
+typedef struct E7PS { int head; int bits[1]; } E7PS;
 E7PS* cModeSwitch_12_opAssign(E7PS* dst, E7PS* src) {
     int i;
     dst->head = src->head;
@@ -427,7 +427,7 @@ static inline void merge_flush_func_00250310(void) {}
 
 /* merge_units: begin func_00250350 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int words[1]; } PrioritySet;
+typedef struct PrioritySet { int unk0; int words[1]; } PrioritySet;
 
 /* Returns 1 if bit n is set in the priority set. */
 int cModeSwitch_12_IsModeActivated(PrioritySet* set, int n)
@@ -476,8 +476,8 @@ static inline void merge_flush_func_002503B0(void) {}
 
 /* merge_units: begin func_002503E0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z; } E7V3;
-typedef struct { float x, y; } E7V2;
+typedef struct E7V3 { float x, y, z; } E7V3;
+typedef struct E7V2 { float x, y; } E7V2;
 const float D_0048AE70[2] = { 60.0f, 0.0f };
 const float D_0048AE78[2] = { 160.0f, 0.0f };
 void PlayerInput_GetLookOffset(E7V3* out, E7V2* in, int invX, int invY) {
@@ -498,8 +498,8 @@ static inline void merge_flush_func_002503E0(void) {}
 
 /* merge_units: begin func_00250470 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x38]; int state; } Obj250;
-typedef struct { char pad[0x320C]; int mode; } Ctx250;
+typedef struct Obj250 { char pad[0x38]; int state; } Obj250;
+typedef struct Ctx250 { char pad[0x320C]; int mode; } Ctx250;
 int cPlayerControls_CanChangeWeapon(Obj250* o, Ctx250* c) {
     if (o->state != 6 && c->mode != 0x17 && c->mode != 0x14 && c->mode != 0x15) return 1;
     return 0;

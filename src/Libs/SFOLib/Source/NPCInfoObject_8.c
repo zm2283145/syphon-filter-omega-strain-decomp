@@ -20,9 +20,9 @@ int cMemMan_Deallocate();
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-typedef struct { int key; unsigned char b4; } Ent_433160;
-typedef struct { char pad[0x1C]; Ent_433160* ent; } Obj_433160;
-typedef struct { int v; } Res_433160;
+typedef struct Ent_433160 { int key; unsigned char b4; } Ent_433160;
+typedef struct Obj_433160 { char pad[0x1C]; Ent_433160* ent; } Obj_433160;
+typedef struct Res_433160 { int v; } Res_433160;
 extern "C" {
 extern char D_004BFCA0[];
 extern unsigned char D_005721C0;
@@ -109,7 +109,7 @@ static inline void merge_flush_func_00433160(void) {}
 
 /* merge_units: begin func_004335F0 */
 #pragma push /* merge_units */
-typedef struct { int max; int ver; int flags; unsigned char mode; } Prm_335F0;
+typedef struct Prm_335F0 { int max; int ver; int flags; unsigned char mode; } Prm_335F0;
 extern int NetRegisterObjectStart(void);
 extern int NetObjectField(int* db, int offset, int size, int count, int type, Prm_335F0* prm);
 extern int NetRegisterStructure(int* table, char* name, int size);
@@ -266,7 +266,7 @@ static inline void merge_flush_func_00433760(void) {}
 
 /* merge_units: begin func_00433A60 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1C]; int f1C; } P_433A60;
+typedef struct P_433A60 { char pad[0x1C]; int f1C; } P_433A60;
 extern unsigned char D_005721D0;
 #if 0 /* merge_units */
 extern int D_005827F0;
@@ -353,7 +353,7 @@ static inline void merge_flush_func_00433CE0(void) {}
 
 /* merge_units: begin func_00433EC0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xA]; unsigned char vals[4]; } R1Rec_33EC0;
+typedef struct R1Rec_33EC0 { char pad[0xA]; unsigned char vals[4]; } R1Rec_33EC0;
 #if 0 /* merge_units */
 extern R1Rec_33EC0* cNPCInfoObject_Find(int key, int flag);
 #endif /* merge_units */
@@ -439,7 +439,7 @@ static inline void merge_flush_func_004340C0(void) {}
 
 /* merge_units: begin func_00434190 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x6]; unsigned char vals[4]; } R1Rec_34190;
+typedef struct R1Rec_34190 { char pad[0x6]; unsigned char vals[4]; } R1Rec_34190;
 #if 0 /* merge_units */
 extern R1Rec_34190* cNPCInfoObject_Find(int key, int flag);
 #endif /* merge_units */
@@ -486,7 +486,7 @@ static inline void merge_flush_func_004341F0(void) {}
 
 /* merge_units: begin func_00434380 */
 #pragma push /* merge_units */
-typedef struct { char pad[5]; unsigned char state; } E4380;
+typedef struct E4380 { char pad[5]; unsigned char state; } E4380;
 #if 0 /* merge_units */
 extern void cNPCInfoObject_Setup(int a);
 #endif /* merge_units */

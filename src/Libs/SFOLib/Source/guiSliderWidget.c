@@ -37,7 +37,7 @@ static inline void merge_flush_func_0043EED0(void) {} /* merge_units */
 
 /* merge_units: begin func_0043EF00 */
 #pragma push /* merge_units */
-typedef struct { char p[0x48]; int sel; unsigned char vis[4]; int x0[2]; int x1[2]; char p60[4]; int v; int lo; int hi; } W43EF00;
+typedef struct W43EF00 { char p[0x48]; int sel; unsigned char vis[4]; int x0[2]; int x1[2]; char p60[4]; int v; int lo; int hi; } W43EF00;
 #if 0 /* merge_units */
 extern void GuiWidget_SendChildrenMessage(W43EF00* w, int kind, int pos, int z);
 #endif /* merge_units */
@@ -64,7 +64,7 @@ static inline void merge_flush_func_0043EF00(void) {} /* merge_units */
 
 /* merge_units: begin func_0043EFA0 */
 #pragma push /* merge_units */
-typedef struct { char p[0x48]; int sel; unsigned char vis[4]; int x0[2]; int x1[2]; char p60[4]; int v; int lo; int hi; } W43EFA0;
+typedef struct W43EFA0 { char p[0x48]; int sel; unsigned char vis[4]; int x0[2]; int x1[2]; char p60[4]; int v; int lo; int hi; } W43EFA0;
 extern void GuiWidget_SendParentsMessage(void* w, int kind, int v, int z);
 #if 0 /* merge_units */
 extern void GuiWidget_SendChildrenMessage(W43EFA0* w, int kind, int pos, int z);
@@ -93,7 +93,7 @@ static inline void merge_flush_func_0043EFA0(void) {} /* merge_units */
 
 /* merge_units: begin func_0043F070 */
 #pragma push /* merge_units */
-typedef struct { char p[0x48]; int sel; unsigned char vis[4]; int x0[2]; int x1[2]; char p60[4]; int v; int lo; int hi; } W43F070;
+typedef struct W43F070 { char p[0x48]; int sel; unsigned char vis[4]; int x0[2]; int x1[2]; char p60[4]; int v; int lo; int hi; } W43F070;
 #if 0 /* merge_units */
 extern void GuiWidget_SendChildrenMessage(W43F070* w, int kind, int pos, int z);
 #endif /* merge_units */
@@ -122,7 +122,7 @@ static inline void merge_flush_func_0043F070(void) {} /* merge_units */
 
 /* merge_units: begin func_0043F150 */
 #pragma push /* merge_units */
-typedef struct { char p[0x48]; int sel; unsigned char vis[4]; int x0[2]; int x1[2]; unsigned char b60; char p61[3]; int v; int lo; int hi; int f70; } W43F150;
+typedef struct W43F150 { char p[0x48]; int sel; unsigned char vis[4]; int x0[2]; int x1[2]; unsigned char b60; char p61[3]; int v; int lo; int hi; int f70; } W43F150;
 #if 0 /* merge_units */
 extern void GuiWidget_SendChildrenMessage(W43F150* w, int kind, int pos, int z);
 #endif /* merge_units */
@@ -155,8 +155,8 @@ static inline void merge_flush_func_0043F150(void) {} /* merge_units */
 /* merge_units: begin func_0043F200 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char p[0x48]; int sel; unsigned char vis[4]; int x0[2]; int x1[2]; unsigned char b60; char p61[3]; int v; int lo; int hi; int f70; } W43F200;
-typedef struct { unsigned short type; unsigned short dev; unsigned short b4; unsigned short action; unsigned short key; } Ev43F200;
+typedef struct W43F200 { char p[0x48]; int sel; unsigned char vis[4]; int x0[2]; int x1[2]; unsigned char b60; char p61[3]; int v; int lo; int hi; int f70; } W43F200;
+typedef struct Ev43F200 { unsigned short type; unsigned short dev; unsigned short b4; unsigned short action; unsigned short key; } Ev43F200;
 extern "C" {
 void GuiWidget_SendParentsMessage(void* w, int kind, int v, int z);
 #if 0 /* merge_units */
@@ -293,8 +293,8 @@ static inline void merge_flush_func_0043F7A0(void) {} /* merge_units */
 
 /* merge_units: begin func_0043F850 */
 #pragma push /* merge_units */
-typedef struct { char p[0x10]; int f10; int f14; } D43F850;
-typedef struct { char p[0x4C]; unsigned char vis[4]; int x0[2]; int x1[2]; } W43F850;
+typedef struct D43F850 { char p[0x10]; int f10; int f14; } D43F850;
+typedef struct W43F850 { char p[0x4C]; unsigned char vis[4]; int x0[2]; int x1[2]; } W43F850;
 extern void GuiWidget_onAdd(W43F850* w);
 extern int GuiWidget_SendMessage(W43F850* w, W43F850* src, int kind, int a, int out);
 extern char D_004C01D0[];

@@ -8,10 +8,10 @@
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
-typedef struct { char pad[0x28]; int f28; } Itm_455260;
-typedef struct { char pad[0x14]; unsigned short f14; } L_455260;
-typedef struct { char pad[0x48]; void* f48; void* f4C; void* f50; L_455260* f54; } O_455260;
-typedef struct { char pad[0x3528]; void* f3528; } A_455260;
+typedef struct Itm_455260 { char pad[0x28]; int f28; } Itm_455260;
+typedef struct L_455260 { char pad[0x14]; unsigned short f14; } L_455260;
+typedef struct O_455260 { char pad[0x48]; void* f48; void* f4C; void* f50; L_455260* f54; } O_455260;
+typedef struct A_455260 { char pad[0x3528]; void* f3528; } A_455260;
 extern "C" {
 extern Itm_455260* D_00587FF8;
 extern void* g_WeaponDatabase;
@@ -115,9 +115,9 @@ static inline void merge_flush_func_00455260(void) {} /* merge_units */
 
 /* merge_units: begin func_00455550 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x4C]; int type; } A_455550;
-typedef struct { char pad[0x30]; A_455550* f30; } G_455550;
-typedef struct { char pad[0x48]; void* f48; } O_455550;
+typedef struct A_455550 { char pad[0x4C]; int type; } A_455550;
+typedef struct G_455550 { char pad[0x30]; A_455550* f30; } G_455550;
+typedef struct O_455550 { char pad[0x48]; void* f48; } O_455550;
 extern G_455550* g_LocalPlayer;
 extern int g_HumanActorClassKey;
 extern void GuiWidget_onWake(O_455550*);
@@ -186,7 +186,7 @@ static inline void merge_flush_func_00455610(void) {} /* merge_units */
 
 /* merge_units: begin func_004557C0 */
 #pragma push /* merge_units */
-typedef struct { unsigned short a0; unsigned short a2; short pad4; unsigned short a6; unsigned short a8; } E4557C0;
+typedef struct E4557C0 { unsigned short a0; unsigned short a2; short pad4; unsigned short a6; unsigned short a8; } E4557C0;
 extern int GuiStartMenu_ReturnToMenu(void* self, E4557C0* e);
 extern int GuiArrayWidget_onInput(void* self, E4557C0* e);
 int GuiWeaponStats_HandleInput(void* self, E4557C0* e)
@@ -204,8 +204,8 @@ static inline void merge_flush_func_004557C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00455840 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0x60]; int f60; int f64; char pad68[8]; int f70; int f74; } Wpn_00455840;
-typedef struct { char pad0[0x30]; int f30; } G_00455840;
+typedef struct Wpn_00455840 { char pad0[0x60]; int f60; int f64; char pad68[8]; int f70; int f74; } Wpn_00455840;
+typedef struct G_00455840 { char pad0[0x30]; int f30; } G_00455840;
 #if 0 /* merge_units */
 extern G_00455840* g_LocalPlayer;
 #endif /* merge_units */

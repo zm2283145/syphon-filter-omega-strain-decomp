@@ -1,5 +1,5 @@
 typedef struct N { unsigned int size; struct N *next; char data[1]; } N;
-typedef struct { int x; int cur; int size; int used; char *buf; N *head; } L;
+typedef struct L { int x; int cur; int size; int used; char *buf; N *head; } L;
 extern void *memcpy(void *, const void *, unsigned int);
 extern int rt_list_buf_is_valid(L *);
 extern int rt_list_buf_calc_free_contiguous_space(L *, unsigned int *);

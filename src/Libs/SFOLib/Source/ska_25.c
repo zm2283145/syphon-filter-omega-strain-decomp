@@ -32,7 +32,7 @@ static inline void merge_flush_func_003B1420(void) {}
 
 /* merge_units: begin func_003B1450 */
 #pragma push /* merge_units */
-typedef struct { int f0; float s; unsigned char on; char pad[7]; V4 v; } S_3B1450;
+typedef struct S_3B1450 { int f0; float s; unsigned char on; char pad[7]; V4 v; } S_3B1450;
 static inline V4 Scale_(V4* v, float s) {
     V4 r;
     V4* q = &r;
@@ -63,7 +63,7 @@ static inline void merge_flush_func_003B1450(void) {}
 
 /* merge_units: begin func_003B14A0 */
 #pragma push /* merge_units */
-typedef struct { int id; float weight; unsigned char active; char pad[7]; Vec4 v; } AC_3B14A0;
+typedef struct AC_3B14A0 { int id; float weight; unsigned char active; char pad[7]; Vec4 v; } AC_3B14A0;
 AC_3B14A0* cSkaPlaybackItem_opAssign(AC_3B14A0* self, AC_3B14A0* o) {
     self->id = o->id;
     self->weight = o->weight;
@@ -94,7 +94,7 @@ static inline void merge_flush_func_003B14D0(void) {} /* merge_units */
 
 /* merge_units: begin func_003B14E0 */
 #pragma push /* merge_units */
-typedef struct { float a; float b; unsigned char c; } S_3B14E0;
+typedef struct S_3B14E0 { float a; float b; unsigned char c; } S_3B14E0;
 static inline float clamp_3B14E0(float x, float lo, float hi) { asm { max.s lo, x, lo
  min.s lo, lo, hi } return lo; }
 S_3B14E0* cSkaPlaybackGroup_cPlaybackPosWithHistory_ctor(S_3B14E0* s, float x)
@@ -119,7 +119,7 @@ Rel* std_vector_imp_cSkaPlaybackItem_ctor(Rel* r); /* gsynth: defined below */
 #endif /* merge_units */
 Rel * std_vector_imp_cSkaPlaybackItem_ctor(); /* merge_units */
 
-typedef struct { char pad[0xC]; unsigned char flag; } S;
+typedef struct S { char pad[0xC]; unsigned char flag; } S;
 #if 0 /* merge_units */
 extern void std_vector_imp_cSkaPlaybackItem_ctor(S*);
 #endif /* merge_units */

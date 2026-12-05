@@ -6,8 +6,8 @@
 
 #include "types.h"
 
-extern int func_00357150(int);
-extern int func_00357178(int);
+extern int sceInsock_bswap32(int);
+extern int sceInsock_bswap16(int);
 extern int sceInsockInetAddr(void);
 extern int sceInsockInetAton(int, int);
 extern int sceInsockInetLnaof(void);
@@ -99,28 +99,28 @@ int sceNetGlueInetNtoa(int a0) {
 int sceNetGlueHtonl(int a0) {
     int tmp0;
 
-    tmp0 = func_00357150(a0);
+    tmp0 = sceInsock_bswap32(a0);
     return tmp0;
 }
 
 int sceNetGlueHtons(int a0) {
     int tmp0;
 
-    tmp0 = func_00357178((a0 & 65535));
+    tmp0 = sceInsock_bswap16((a0 & 65535));
     return tmp0;
 }
 
 int sceNetGlueNtohl(int a0) {
     int tmp0;
 
-    tmp0 = func_00357150(a0);
+    tmp0 = sceInsock_bswap32(a0);
     return tmp0;
 }
 
 int sceNetGlueNtohs(int a0) {
     int tmp0;
 
-    tmp0 = func_00357178((a0 & 65535));
+    tmp0 = sceInsock_bswap16((a0 & 65535));
     return tmp0;
 }
 

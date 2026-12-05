@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { int a, b, c; } V3_4D59F0;
+typedef struct V3_4D59F0 { int a, b, c; } V3_4D59F0;
 extern char D_00543680[];
 extern char D_005436A0[];
 extern char D_00543670[];

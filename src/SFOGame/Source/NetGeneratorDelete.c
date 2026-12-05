@@ -70,8 +70,8 @@ static inline void merge_flush_func_002D16E0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D1790 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2C]; int a; int b; } Ev1790;
-typedef struct { char pad[8]; int a; int b; } Buf1790;
+typedef struct Ev1790 { char pad[0x2C]; int a; int b; } Ev1790;
+typedef struct Buf1790 { char pad[8]; int a; int b; } Buf1790;
 
 extern void Event_PackHeader(Ev1790* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf);
 int cNetGeneratorDeleteMsg_Pack(Ev1790* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf)
@@ -97,10 +97,10 @@ static inline void merge_flush_func_002D1790(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "net_recv_guard.h"
-typedef struct { char pad[0x10]; void* val; } Node2D1810;
-typedef struct { int a; void* b; } Ent2D1810;
-typedef struct { void* vt; char p4[0x28]; int f2C; int f30; char p34[4]; } Evt2D1810;
-typedef struct { int kind; int id; int f8; int fC; } Arg2D1810;
+typedef struct Node2D1810 { char pad[0x10]; void* val; } Node2D1810;
+typedef struct Ent2D1810 { int a; void* b; } Ent2D1810;
+typedef struct Evt2D1810 { void* vt; char p4[0x28]; int f2C; int f30; char p34[4]; } Evt2D1810;
+typedef struct Arg2D1810 { int kind; int id; int f8; int fC; } Arg2D1810;
 extern "C" {
 extern void cMessage_ctor_cMessageNameR(Evt2D1810* e, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt2D1810* e, void* obj, int a, int b);

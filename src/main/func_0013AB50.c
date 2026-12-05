@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { char pad[0x14]; int x14; char x18[1]; } Los13AB50;
+typedef struct Los13AB50 { char pad[0x14]; int x14; char x18[1]; } Los13AB50;
 extern void nArray_InitSlots_cGOBJPP_int_int_cGOBJPR(void*, int, int, int*);
 extern void cArray_FixedCapacity_cGOBJPtr_2_ResizeActual(int*, int, int*);
 void cCollisionModelList_Resize_ExclusionList(Los13AB50* p, unsigned int n) {

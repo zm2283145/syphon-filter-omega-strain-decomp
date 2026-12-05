@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { int pad0; int size; char pad8[0x40]; long unk48; } Obj;
+typedef struct Obj { int pad0; int size; char pad8[0x40]; long unk48; } Obj;
 /* Resets the object's 64-bit field at +0x48 and sets size 0x2000. */
 int Libc_Fstat(int unused, Obj* o)
 {

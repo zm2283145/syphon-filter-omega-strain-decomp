@@ -28,7 +28,7 @@ extern int D_00532A5C;
 extern char D_00532A30[];
 extern char D_00532A70[];
 extern char cArray_Record_ctor[];
-extern char func_0033C140[];
+extern char __arraydtor_cArray_Record[];
 extern char D_00532A60[];
 extern char D_00532AD0[];
 extern unsigned char D_00532ADC;
@@ -231,7 +231,7 @@ void StaticInit_AgentData(void)
     D_00532A5C = 0;
     __register_global_object(&D_00532A40, cBitArray_224_dtor, D_00532A30);
     __construct_array(D_00532A70, cArray_Record_ctor, cArray_Record_dtor, 0x10, 5);
-    __register_global_object(0, func_0033C140, D_00532A60);
+    __register_global_object(0, __arraydtor_cArray_Record, D_00532A60);
     std_vector_RatingRecord_ctor(D_00532AD0);
     D_00532ADC = 1;
     __register_global_object(D_00532AD0, cArray_RatingRecord_dtor, D_00532AC0);

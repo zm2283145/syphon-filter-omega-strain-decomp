@@ -61,9 +61,9 @@ DEFINE_VTABLE_BASE_DTOR(cOutOfAmmoMsg_dtor, D_004D91E0, cMessage_dtor)
 
 /* merge_units: begin func_0013FAF0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x3C]; int range; } WeapEntD4;
-typedef struct { int a; int b; int id; int c; } SlotD4;
-typedef struct { SlotD4 slots[8]; char pad[4]; unsigned char cur; } LosD4;
+typedef struct WeapEntD4 { char pad[0x3C]; int range; } WeapEntD4;
+typedef struct SlotD4 { int a; int b; int id; int c; } SlotD4;
+typedef struct LosD4 { SlotD4 slots[8]; char pad[4]; unsigned char cur; } LosD4;
 extern void* g_WeaponDatabase;
 extern WeapEntD4* cWeaponDB_GetEntry(void* db, int id);
 float cWeapon_GetMaxRange(LosD4* p)
@@ -95,7 +95,7 @@ extern int g_WeaponDatabase;
 #endif /* merge_units */
 #define g_WeaponDatabase (*(int*)&g_WeaponDatabase) /* merge_units */
 
-typedef struct { char pad[0x68]; int weapon; } S_FB50;
+typedef struct S_FB50 { char pad[0x68]; int weapon; } S_FB50;
 int cWeapon_GetGoggleEntry(S_FB50* p)
 {
     int r;

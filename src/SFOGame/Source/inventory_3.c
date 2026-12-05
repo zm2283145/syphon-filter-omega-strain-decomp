@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int nameHash; int keyHash; char name[0x20]; int unk28; } InvItem; /* size 0x2C */
-typedef struct { int unk0; int count; InvItem* data; } InvVector;
+typedef struct InvItem { int nameHash; int keyHash; char name[0x20]; int unk28; } InvItem; /* size 0x2C */
+typedef struct InvVector { int unk0; int count; InvItem* data; } InvVector;
 extern InvVector D_00587FF0;
 char D_004C3358[] = "D_%s"; /* key format */
 extern char* Libc_Strcpy(char* dst, const char* src);         /* Libc_Strcpy */

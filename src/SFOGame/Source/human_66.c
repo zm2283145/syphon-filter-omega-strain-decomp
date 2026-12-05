@@ -9,7 +9,7 @@
 #pragma cplusplus on
 #include "types.h"
 struct Actor;
-typedef struct { char pad[0x10]; char anim[0x10]; } AnimBlk;
+typedef struct AnimBlk { char pad[0x10]; char anim[0x10]; } AnimBlk;
 typedef struct Lnk { char pad[0xC]; int id; } Lnk;
 struct Actor {
     char pad0[0x2EC0];

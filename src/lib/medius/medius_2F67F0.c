@@ -1,5 +1,5 @@
-typedef struct { char b[8]; } B2F67F0;
-typedef struct { B2F67F0 a; int z[12]; } S2F67F0;
+typedef struct B2F67F0 { char b[8]; } B2F67F0;
+typedef struct S2F67F0 { B2F67F0 a; int z[12]; } S2F67F0;
 extern S2F67F0 D_00525508;
 extern B2F67F0 D_00525540;
 extern int rt_time_start(S2F67F0 *);

@@ -1,6 +1,6 @@
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
-typedef struct { char b[16]; } K16;
-typedef struct { char b[64]; } K64;
+typedef struct K16 { char b[16]; } K16;
+typedef struct K64 { char b[64]; } K64;
 extern void *memcpy(void *, const void *, unsigned int);
 extern int rt_msg_client_is_valid_connection(void);
 extern int rt_msg_get_u2byte(unsigned char *, unsigned short *);

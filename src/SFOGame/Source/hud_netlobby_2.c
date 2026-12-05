@@ -7,8 +7,8 @@
 /* merge_units: begin func_0027ADA0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { float r, g, b, a; } Col27AD;
-typedef struct { char pad0[4]; void* p4; char pad8[4]; void* pC; char pad10[0x1C]; int count; char pad30[8]; int sel; int mode; } Menu27AD;
+typedef struct Col27AD { float r, g, b, a; } Col27AD;
+typedef struct Menu27AD { char pad0[4]; void* p4; char pad8[4]; void* pC; char pad10[0x1C]; int count; char pad30[8]; int sel; int mode; } Menu27AD;
 extern unsigned char D_00504040;
 extern void cHudNetLobby_SetActive(Menu27AD* s);
 extern void cInterfaceElement_SetFilterColor(void* o, Col27AD* c);

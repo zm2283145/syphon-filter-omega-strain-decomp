@@ -9,7 +9,7 @@
 #include "types.h"
 #include "ska_types.h"
 
-typedef struct {
+typedef struct BlockRing {
     unsigned int count;  /* +0x0 number of blocks */
     int unk4;
     unsigned int first;  /* +0x8 first block index */
@@ -90,8 +90,8 @@ static inline void merge_flush_func_003AC520(void) {}
 #pragma cplusplus on
 extern "C" float AnimGroup_IsReady(void* list, int id); /* gsynth: defined below */
 #pragma pop
-typedef struct { char pad[0xE0]; float start; float cur; char grp[4]; } S3AC530;
-typedef struct { float a; float b; } R3AC530;
+typedef struct S3AC530 { char pad[0xE0]; float start; float cur; char grp[4]; } S3AC530;
+typedef struct R3AC530 { float a; float b; } R3AC530;
 extern int cSkaSystem_Request_PlaybackGroupId(void);
 #if 0 /* merge_units */
 extern float AnimGroup_IsReady(void* grp, int x);

@@ -22,10 +22,10 @@ static inline void merge_flush_func_003AB960(void) {} /* merge_units */
 
 /* merge_units: begin func_003AB970 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad[0x20]; int value; } F6Msg;
-typedef struct { int id; int target; } F6Link;
-typedef struct { unsigned char active; char pad[0x17]; float weight; char pad2[0x78]; unsigned char notify; char pad3[3]; F6Link link; } F6Slot;
-typedef struct { char pad[0x18]; char arr[1]; } F6Host;
+typedef struct F6Msg { void* vtable; char pad[0x20]; int value; } F6Msg;
+typedef struct F6Link { int id; int target; } F6Link;
+typedef struct F6Slot { unsigned char active; char pad[0x17]; float weight; char pad2[0x78]; unsigned char notify; char pad3[3]; F6Link link; } F6Slot;
+typedef struct F6Host { char pad[0x18]; char arr[1]; } F6Host;
 extern void std_deque_deleter_cSkaSystem_Request_push_back(void* arr, void* item);
 extern F6Slot* std_deque_deleter_common_cSkaSystem_Request_back_void(void* arr);
 extern char D_00542B68[];

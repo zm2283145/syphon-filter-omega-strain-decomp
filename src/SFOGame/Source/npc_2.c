@@ -10,8 +10,8 @@
 #include "vslot_pad.h"
 
 #pragma cplusplus on
-typedef struct { __int128 q[4]; } M_F380;
-typedef struct { char pad[0x30]; char* p30; } N_F380;
+typedef struct M_F380 { __int128 q[4]; } M_F380;
+typedef struct N_F380 { char pad[0x30]; char* p30; } N_F380;
 extern "C" void cMan_GetGunBarrelMatrix(M_F380* out, void* p, unsigned char f);
 extern "C" int cNPC_GetBulletDir(N_F380* self, M_F380* out, int flag)
 {
@@ -41,9 +41,9 @@ static inline void merge_flush_func_0014F380(void) {} /* merge_units */
 
 /* merge_units: begin func_0014F3F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x4C]; int id; } Ai_F3F0;
-typedef struct { char pad[0x78]; int x78; } Obj_F3F0;
-typedef struct { char pad[0x1B0]; Ai_F3F0* ai; } NPC_F3F0;
+typedef struct Ai_F3F0 { char pad[0x4C]; int id; } Ai_F3F0;
+typedef struct Obj_F3F0 { char pad[0x78]; int x78; } Obj_F3F0;
+typedef struct NPC_F3F0 { char pad[0x1B0]; Ai_F3F0* ai; } NPC_F3F0;
 extern Obj_F3F0* cAIPathData_GetNodeLinkType(int id, int kind);
 extern int cPathNavigator_FallToNode(Ai_F3F0* ai, int v);
 int cNPC_DetermineDeathType(NPC_F3F0* self, int r)
@@ -297,7 +297,7 @@ struct VNpc_14F680 {
 };
 extern "C" {
 
-typedef struct {
+typedef struct Msg_14F680 {
     void* vtable;
     char base[0x1C];
     unsigned char kind;
@@ -306,17 +306,17 @@ typedef struct {
     char how;
 } Msg_14F680;
 
-typedef struct {
+typedef struct Bits_14F680 {
     unsigned char b0 : 1;
     unsigned char b1 : 1;
     unsigned char b2 : 1;
 } Bits_14F680;
 
-typedef struct { char pad[0x20]; Bits_14F680 bits; } Perc_14F680;
-typedef struct { char pad[0x4C]; unsigned char ok; char pad4D[3]; } WTab_14F680;
-typedef struct { char pad[0x310]; unsigned char a; unsigned char b; } Wpn_14F680;
+typedef struct Perc_14F680 { char pad[0x20]; Bits_14F680 bits; } Perc_14F680;
+typedef struct WTab_14F680 { char pad[0x4C]; unsigned char ok; char pad4D[3]; } WTab_14F680;
+typedef struct Wpn_14F680 { char pad[0x310]; unsigned char a; unsigned char b; } Wpn_14F680;
 
-typedef struct {
+typedef struct Actor_14F680 {
     char pad0[0x2C];
     unsigned char f2C;
     unsigned char f2D;
@@ -660,7 +660,7 @@ static inline void merge_flush_func_0014FC00(void) {} /* merge_units */
 
 /* merge_units: begin func_0014FC20 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x120]; int priority; char pad124[0x13D - 0x124]; char kind; } Obj120;
+typedef struct Obj120 { char pad[0x120]; int priority; char pad124[0x13D - 0x124]; char kind; } Obj120;
 
 /* Records a new kind/priority pair unless the current priority is higher. */
 void cNPC_SetAimMode_eAimMode_int(Obj120* self, char kind, int priority)
@@ -1609,7 +1609,7 @@ static inline void merge_flush_func_00151790(void) {} /* merge_units */
 
 /* merge_units: begin func_001519A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x44]; int state; } S1519A0;
+typedef struct S1519A0 { char pad[0x44]; int state; } S1519A0;
 extern int cNPC_Patrol(S1519A0*, int);
 extern int cNPC_EnemySeen(S1519A0*, int);
 extern int cNPC_TakeCover(S1519A0*, int);

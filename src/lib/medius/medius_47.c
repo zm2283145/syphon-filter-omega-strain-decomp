@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin medius_2F68F0 */
-typedef struct { unsigned int count; float rate; float peak; } Rate2F68F0;
-typedef struct { int timer[2]; Rate2F68F0 r[4]; } Stats2F68F0;
+typedef struct Rate2F68F0 { unsigned int count; float rate; float peak; } Rate2F68F0;
+typedef struct Stats2F68F0 { int timer[2]; Rate2F68F0 r[4]; } Stats2F68F0;
 extern Stats2F68F0 D_00525508;
 extern int rt_time_elapsed_msecs(void *t, unsigned int *elapsed);
 #if 0 /* merge_units */
@@ -36,7 +36,7 @@ int rt_comm_metric_update(void)
 
 /* merge_units: begin func_002F6998 */
 #include "types.h"
-typedef struct { unsigned int count; float rate; float peak; } R2F6998;
+typedef struct R2F6998 { unsigned int count; float rate; float peak; } R2F6998;
 int rt_comm_metric_update_single(R2F6998* p, unsigned int ms)
 {
     if (!p) return 2;
@@ -51,8 +51,8 @@ int rt_comm_metric_update_single(R2F6998* p, unsigned int ms)
 /* merge_units: begin func_002F6A48 */
 /* The EE soft-float libcall is aliased to its retail function. */
 __asm__("fptodp = SoftFloat_FloatToDouble");
-typedef struct { unsigned int count; float rate; float peak; } Rate2F6A48;
-typedef struct { int timer[2]; Rate2F6A48 r[4]; } Stats2F6A48;
+typedef struct Rate2F6A48 { unsigned int count; float rate; float peak; } Rate2F6A48;
+typedef struct Stats2F6A48 { int timer[2]; Rate2F6A48 r[4]; } Stats2F6A48;
 #if 0 /* merge_units */
 extern Stats2F6A48 D_00525508;
 #endif /* merge_units */

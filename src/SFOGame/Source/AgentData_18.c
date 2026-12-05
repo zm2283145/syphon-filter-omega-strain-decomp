@@ -14,7 +14,7 @@
 extern "C" void operator_delete(void* allocation);
 extern "C" void* std_vector_eRequirementState_dtor(void* self, short deleteFlag);
 
-typedef struct { int pad0; int member; } Obj_00336A30;
+typedef struct Obj_00336A30 { int pad0; int member; } Obj_00336A30;
 
 extern "C" Obj_00336A30* cAgentData_tAchievement_dtor(Obj_00336A30* self, short deleteFlag)
 {
@@ -108,7 +108,7 @@ static inline void merge_flush_func_00336C50(void) {} /* merge_units */
 
 /* merge_units: begin func_00336D40 */
 #pragma push /* merge_units */
-typedef struct { char a; char pad[7]; int n; char* p; } B3_336D40;
+typedef struct B3_336D40 { char a; char pad[7]; int n; char* p; } B3_336D40;
 void cAgentData_tAchievement_Reset(B3_336D40* s)
 {
     int i;
@@ -209,14 +209,14 @@ static inline void merge_flush_func_00336E40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00336E40 */
 
-/* merge_units: begin func_00336E80 */
+/* merge_units: begin AgentData_GetQueuedLobbyMessage */
 #pragma push /* merge_units */
 #include "net_write_one_word.h"
 
-typedef struct { char d[0xAC]; } E36E80;
+typedef struct E36E80 { char d[0xAC]; } E36E80;
 extern int D_0052FE80;
 extern E36E80 D_0052FE90[];
-E36E80* func_00336E80(int unused, int i)
+E36E80* AgentData_GetQueuedLobbyMessage(int unused, int i)
 {
     if (i >= 0 && i < D_0052FE80)
         return &D_0052FE90[i];
@@ -225,14 +225,14 @@ E36E80* func_00336E80(int unused, int i)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00336E80(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00336E80 */
+/* merge_units: end AgentData_GetQueuedLobbyMessage */
 
-/* merge_units: begin func_00336EC0 */
+/* merge_units: begin AgentData_QueueLobbyMessage */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char s[0x20]; } S20_36EC0;
-typedef struct { char s[0x80]; } S80_36EC0;
-typedef struct { int a, b, c; char s1[0x20]; char s2[0x80]; } E336EC0;
+typedef struct S20_36EC0 { char s[0x20]; } S20_36EC0;
+typedef struct S80_36EC0 { char s[0x80]; } S80_36EC0;
+typedef struct E336EC0 { int a, b, c; char s1[0x20]; char s2[0x80]; } E336EC0;
 #if 0 /* merge_units */
 extern E336EC0 D_0052FE90[];
 #endif /* merge_units */
@@ -242,7 +242,7 @@ extern E336EC0 D_0052FE90[];
 
 
 /* Appends a copy of e to the fixed 64-entry table. */
-extern "C" void func_00336EC0(void* self, E336EC0* e)
+extern "C" void AgentData_QueueLobbyMessage(void* self, E336EC0* e)
 {
     if (e && D_0052FE80 < 0x40) {
         D_0052FE90[D_0052FE80++] = *e;
@@ -252,7 +252,7 @@ extern "C" void func_00336EC0(void* self, E336EC0* e)
 #undef D_0052FE90 /* merge_units */
 static inline void merge_flush_func_00336EC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00336EC0 */
+/* merge_units: end AgentData_QueueLobbyMessage */
 
 /* merge_units: begin func_00336F70 */
 #pragma push /* merge_units */

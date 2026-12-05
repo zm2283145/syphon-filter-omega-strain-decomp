@@ -7,10 +7,10 @@
 /* merge_units: begin func_0032A0B0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char unused; } Alloc0032A0B0; /* empty allocator object passed by value */
-typedef struct { char data[44]; } Elem0032A0B0;
-typedef struct { int unk0; int count; Elem0032A0B0* items; } Src0032A0B0;
-typedef struct { int begin; int end; int cap; } Vec0032A0B0;
+typedef struct Alloc0032A0B0 { char unused; } Alloc0032A0B0; /* empty allocator object passed by value */
+typedef struct Elem0032A0B0 { char data[44]; } Elem0032A0B0;
+typedef struct Src0032A0B0 { int unk0; int count; Elem0032A0B0* items; } Src0032A0B0;
+typedef struct Vec0032A0B0 { int begin; int end; int cap; } Vec0032A0B0;
 extern void std_vector_imp_Slide_init(Vec0032A0B0* v, Elem0032A0B0* first, Elem0032A0B0* last, Alloc0032A0B0 alloc);
 /* Construct an empty vector and fill it from src's items. */
 Vec0032A0B0* std_vector_Slide_ctor(Vec0032A0B0* v, Src0032A0B0* src)
@@ -63,8 +63,8 @@ void opDelete_SlideP_int_bool_charP_etc(void* allocation, int pool, int destroy,
 
 /* merge_units: begin func_0032A280 */
 #pragma push /* merge_units */
-typedef struct { char d[0x20]; } E2A280;
-typedef struct { int first; int count; E2A280* buf; } V2A280;
+typedef struct E2A280 { char d[0x20]; } E2A280;
+typedef struct V2A280 { int first; int count; E2A280* buf; } V2A280;
 extern void GuiSlideShow_Section_dtor(E2A280* e, int flag);
 void std_vector_deleter_Section_clear(V2A280* v)
 {

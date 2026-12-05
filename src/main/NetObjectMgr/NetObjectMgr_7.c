@@ -108,14 +108,14 @@ static inline void merge_flush_func_004312F0(void) {} /* merge_units */
 
 /* merge_units: begin func_004313C0 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } R1Tree_313C0;
-extern void func_0042F970(R1Tree_313C0* t, void* n);
+typedef struct R1Tree_313C0 { int m0; void* m4; } R1Tree_313C0;
+extern void std_tree_pair_int_value_compare_destroy_nodeP_7(R1Tree_313C0* t, void* n);
 extern void operator_delete(void* p);
 R1Tree_313C0* std_tree_pair_int_value_compare_dtor_void_2(R1Tree_313C0* t, short del)
 {
     if (t) {
         if (t->m4)
-            func_0042F970(t, t->m4);
+            std_tree_pair_int_value_compare_destroy_nodeP_7(t, t->m4);
         if (del > 0)
             operator_delete(t);
     }
@@ -128,7 +128,7 @@ static inline void merge_flush_func_004313C0(void) {}
 
 /* merge_units: begin func_00431420 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } R1Tree_00431420;
+typedef struct R1Tree_00431420 { int m0; void* m4; } R1Tree_00431420;
 extern void std_tree_pair_int_value_compare_destroy_nodeP_3(R1Tree_00431420* t, void* n);
 R1Tree_00431420* std_tree_pair_int_value_compare_dtor_void_3(R1Tree_00431420* t, short del)
 {
@@ -147,7 +147,7 @@ static inline void merge_flush_func_00431420(void) {}
 
 /* merge_units: begin func_00431480 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } R1Tree_00431480;
+typedef struct R1Tree_00431480 { int m0; void* m4; } R1Tree_00431480;
 extern void std_tree_pair_int_value_compare_destroy_nodeP_4(R1Tree_00431480* t, void* n);
 R1Tree_00431480* std_tree_pair_int_value_compare_dtor_void_4(R1Tree_00431480* t, short del)
 {
@@ -166,7 +166,7 @@ static inline void merge_flush_func_00431480(void) {}
 
 /* merge_units: begin func_004314E0 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } R1Tree_004314E0;
+typedef struct R1Tree_004314E0 { int m0; void* m4; } R1Tree_004314E0;
 extern void std_tree_pair_int_value_compare_destroy_nodeP_5(R1Tree_004314E0* t, void* n);
 R1Tree_004314E0* std_tree_pair_int_value_compare_dtor_void_5(R1Tree_004314E0* t, short del)
 {
@@ -185,8 +185,8 @@ static inline void merge_flush_func_004314E0(void) {}
 
 /* merge_units: begin func_00431540 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } R1Tree_00431540;
-typedef struct { R1Tree_00431540 tree; } R1Own_00431540;
+typedef struct R1Tree_00431540 { int m0; void* m4; } R1Tree_00431540;
+typedef struct R1Own_00431540 { R1Tree_00431540 tree; } R1Own_00431540;
 #if 0 /* merge_units */
 extern void std_tree_pair_int_value_compare_dtor_void_2(R1Tree_00431540* t, short del);
 #endif /* merge_units */
@@ -213,8 +213,8 @@ static inline void merge_flush_func_00431540(void) {}
 
 /* merge_units: begin func_004315A0 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } R1Tree_004315A0;
-typedef struct { R1Tree_004315A0 tree; } R1Own_004315A0;
+typedef struct R1Tree_004315A0 { int m0; void* m4; } R1Tree_004315A0;
+typedef struct R1Own_004315A0 { R1Tree_004315A0 tree; } R1Own_004315A0;
 #if 0 /* merge_units */
 extern void std_tree_pair_int_value_compare_dtor_void_3(R1Tree_004315A0* t, short del);
 #endif /* merge_units */
@@ -241,8 +241,8 @@ static inline void merge_flush_func_004315A0(void) {}
 
 /* merge_units: begin func_00431600 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } R1Tree_00431600;
-typedef struct { R1Tree_00431600 tree; } R1Own_00431600;
+typedef struct R1Tree_00431600 { int m0; void* m4; } R1Tree_00431600;
+typedef struct R1Own_00431600 { R1Tree_00431600 tree; } R1Own_00431600;
 #if 0 /* merge_units */
 extern void std_tree_pair_int_value_compare_dtor_void_4(R1Tree_00431600* t, short del);
 #endif /* merge_units */
@@ -269,8 +269,8 @@ static inline void merge_flush_func_00431600(void) {}
 
 /* merge_units: begin func_00431660 */
 #pragma push /* merge_units */
-typedef struct { void* root; } R1Tree_31660;
-typedef struct { R1Tree_31660 tree; } R1Own_31660;
+typedef struct R1Tree_31660 { void* root; } R1Tree_31660;
+typedef struct R1Own_31660 { R1Tree_31660 tree; } R1Own_31660;
 extern void** std_tree_pair_short_value_compare_root(R1Tree_31660* t);
 extern void std_tree_pair_short_value_compare_destroy(R1Tree_31660* t, void* n);
 static inline void R1TreeDtor_31660(R1Tree_31660* t)

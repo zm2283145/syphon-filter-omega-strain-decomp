@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00118718 */
-typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam8718;
+typedef struct SemaParam8718 { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam8718;
 extern int CreateSema(SemaParam8718 *);
 extern int D_004878A8;
 int D_004878AC = -1;

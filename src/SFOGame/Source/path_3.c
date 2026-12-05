@@ -260,8 +260,8 @@ static inline void merge_flush_func_00160F60(void) {} /* merge_units */
 
 /* merge_units: begin func_001612D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x7C]; int x7C; } Node_12D0;
-typedef struct { char pad[0x4C]; int start; char pad2[0x5C - 0x50]; int val; unsigned char flags; } S_12D0;
+typedef struct Node_12D0 { char pad[0x7C]; int x7C; } Node_12D0;
+typedef struct S_12D0 { char pad[0x4C]; int start; char pad2[0x5C - 0x50]; int val; unsigned char flags; } S_12D0;
 #if 0 /* merge_units */
 extern int cAIPathData_GetNextPatrolPathNodeIndex(int id);
 #endif /* merge_units */
@@ -301,7 +301,7 @@ static inline void merge_flush_func_001612D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00161370 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x60]; unsigned char lo:4; unsigned char a:1; unsigned char b:1; } PfD4;
+typedef struct PfD4 { char pad[0x60]; unsigned char lo:4; unsigned char a:1; unsigned char b:1; } PfD4;
 void cPathNavigator_SetDestinationReached(PfD4* p, int v)
 {
     if (p->b != (unsigned char)v) {
@@ -455,7 +455,7 @@ static inline void QCopy_14C0(void* dst, void* src, int n0)
 }
 
 extern "C" {
-typedef struct { char pad[0x14]; int id; int arg; int pad1c; void* buf; int count; } S_14C0;
+typedef struct S_14C0 { char pad[0x14]; int id; int arg; int pad1c; void* buf; int count; } S_14C0;
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #endif /* merge_units */
@@ -501,7 +501,7 @@ static inline void merge_flush_func_001614C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00161610 */
 #pragma push /* merge_units */
-typedef struct { __int128 q; int x10; int x14; int x18; int pad1c; int* list; int pad24; int count; } S_1610;
+typedef struct S_1610 { __int128 q; int x10; int x14; int x18; int pad1c; int* list; int pad24; int count; } S_1610;
 void cPathTransfer_Get(S_1610* dst, S_1610* src)
 {
     dst->q = src->q;
@@ -539,7 +539,7 @@ struct T_1720* cPathNavigator_dtor(struct T_1720* t, short del); /* merge_units 
 
 
 extern void operator_delete(void* p);
-typedef struct { char pad[0x74]; void* p; } S_1680;
+typedef struct S_1680 { char pad[0x74]; void* p; } S_1680;
 S_1680* func_00161680(S_1680* self, short flag)
 {
     if (self) {
@@ -602,7 +602,7 @@ static inline void merge_flush_func_00161720(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma push
 #pragma opt_propagation off
-typedef struct {
+typedef struct S_1840 {
     __int128 pad0;
     __int128 q10;
     char pad20[0x4C - 0x20];

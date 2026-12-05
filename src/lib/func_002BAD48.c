@@ -1,4 +1,4 @@
-typedef struct { int a; int b; int pad; int c; int d[0x800]; } R;
+typedef struct R { int a; int b; int pad; int c; int d[0x800]; } R;
 extern R D_005141C0[];
 extern int _sceMcpWriteClust(int, int *, int, int);
 int _sceMcpFlushCache(int i)

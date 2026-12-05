@@ -50,8 +50,8 @@ static inline void merge_flush_func_0028CD70(void) {} /* merge_units */
 /* GuiAgentCreate_Randomize_2: reset the preview skeleton from the current agent table entry, then for
    each appearance row (2..10) step that row's part (mesh, colour, preset, morph or texture)
    a random 1..4 times in the given direction. */
-typedef struct { __int128 a; __int128 b; } Ent_CDE0;
-typedef struct {
+typedef struct Ent_CDE0 { __int128 a; __int128 b; } Ent_CDE0;
+typedef struct Skel_CDE0 {
     char pad0[0x40];
     char app[0x40];             /* +0x40 */
     Ent_CDE0 e[0xF2];           /* +0x80 */
@@ -66,9 +66,9 @@ typedef struct {
     signed char preset;         /* +0x2C10 */
     char pad2C11[0x2DF0 - 0x2C11];
 } Skel_CDE0;
-typedef struct { char pad[0x60]; Skel_CDE0 skel; } Tbl_CDE0;
-typedef struct { unsigned char mode; unsigned char slot; short pos; } Tab_CDE0;
-typedef struct {
+typedef struct Tbl_CDE0 { char pad[0x60]; Skel_CDE0 skel; } Tbl_CDE0;
+typedef struct Tab_CDE0 { unsigned char mode; unsigned char slot; short pos; } Tab_CDE0;
+typedef struct S_CDE0 {
     char pad0[0x70];
     Tbl_CDE0* tbl;          /* +0x70 */
     char pad74[0xDC - 0x74];
@@ -192,14 +192,14 @@ void *memcpy();
 int strcmp(const void *, const void *);
 
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_D4E0;
-typedef struct { char pad[0x130]; V4_D4E0 v; } O_D4E0;
+typedef struct O_D4E0 { char pad[0x130]; V4_D4E0 v; } O_D4E0;
 void cBone_SetScaleZ(O_D4E0* o, float z); /* gsynth: defined below */
-typedef struct { char name[16]; } P_Name;
-typedef struct { float x, y, z, w; } P_Sc;
-typedef struct { unsigned int count; P_Name e[24]; P_Sc* sc[1]; } P_Tbl;
-typedef struct { char pad0[4]; char bones[0x10]; unsigned char hasMorph; char pad15[3]; char morph[4]; } P_Skl;
-typedef struct { char pad0[0xA0]; char name[0x2BC4]; P_Skl* skel; } P_App;
-typedef struct { char pad0[0x70]; P_App* app; } P_Obj;
+typedef struct P_Name { char name[16]; } P_Name;
+typedef struct P_Sc { float x, y, z, w; } P_Sc;
+typedef struct P_Tbl { unsigned int count; P_Name e[24]; P_Sc* sc[1]; } P_Tbl;
+typedef struct P_Skl { char pad0[4]; char bones[0x10]; unsigned char hasMorph; char pad15[3]; char morph[4]; } P_Skl;
+typedef struct P_App { char pad0[0xA0]; char name[0x2BC4]; P_Skl* skel; } P_App;
+typedef struct P_Obj { char pad0[0x70]; P_App* app; } P_Obj;
 #if 0 /* merge_units */
 extern P_Tbl D_00571300;
 #endif /* merge_units */

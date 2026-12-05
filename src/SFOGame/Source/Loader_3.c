@@ -25,8 +25,8 @@ static inline void merge_flush_func_001BFCA0(void) {} /* merge_units */
 /* merge_units: begin func_001BFCB0 */
 #pragma push /* merge_units */
 extern void cSkaSliderValue_dtor(void*, int);
-typedef struct { char d[0x3C]; } G6E1B;
-typedef struct { int x; int count; G6E1B* arr; } G6C1B;
+typedef struct G6E1B { char d[0x3C]; } G6E1B;
+typedef struct G6C1B { int x; int count; G6E1B* arr; } G6C1B;
 void std_vector_deleter_cSkaSliderValue_clear(G6C1B* c)
 {
     G6E1B* arr = c->arr;
@@ -64,8 +64,8 @@ static inline void merge_flush_func_001BFD30(void) {} /* merge_units */
 
 /* merge_units: begin human_1BFD60 */
 #pragma push /* merge_units */
-typedef struct { unsigned int word; unsigned int length; char* data; } Str_1BFD60;
-typedef struct { char* p; } It_1BFD60;
+typedef struct Str_1BFD60 { unsigned int word; unsigned int length; char* data; } Str_1BFD60;
+typedef struct It_1BFD60 { char* p; } It_1BFD60;
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str_1BFD60* s, char* c);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(Str_1BFD60* d, Str_1BFD60* s);
 extern void* String_Dtor(void* s, short f);

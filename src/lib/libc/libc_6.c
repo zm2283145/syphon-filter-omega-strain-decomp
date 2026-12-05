@@ -38,7 +38,7 @@ void Newlib_MallocUnlock(void)
 
 /* merge_units: begin func_00126280 */
 typedef struct B00126280 { struct B00126280 *_next; int _k, _maxwds, _sign, _wds; unsigned int _x[1]; } B00126280;
-typedef struct { char p[0x4C]; B00126280 **_freelist; } R00126280;
+typedef struct R00126280 { char p[0x4C]; B00126280 **_freelist; } R00126280;
 extern void *Newlib_CallocR(R00126280 *, int, int);
 B00126280 *Newlib_Balloc(R00126280 *ptr, int k)
 {
@@ -68,7 +68,7 @@ B00126280 *Newlib_Balloc(R00126280 *ptr, int k)
 /* compiler: ee-gcc 2.95 -O2 (check.py --gcc) */
 
 typedef struct BNode { struct BNode* next; int bucket; } BNode;
-typedef struct { char pad[0x4C]; BNode** buckets; } Table;
+typedef struct Table { char pad[0x4C]; BNode** buckets; } Table;
 
 /* Pushes a node onto the head of its bucket list. */
 void Newlib_Bfree(Table* table, BNode* node)

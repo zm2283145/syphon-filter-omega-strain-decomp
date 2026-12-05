@@ -57,10 +57,10 @@ void cLList_cAnimTexturePtr_Begin(Iter* out, PtrVec* v) {
 
 /* merge_units: begin func_003D2190 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x22]; unsigned short frames; } Anim3D2190;
-typedef struct { char p0[0x44]; Anim3D2190* anim; char p48[4]; int frame; char p50[0x10]; signed char f60; signed char f61; } Tex3D2190;
-typedef struct { int idx; char p4[0x10]; unsigned int count; char p18[0x10]; int cur; } Ent3D2190;
-typedef struct { char p0[8]; Tex3D2190** list; } Mgr3D2190;
+typedef struct Anim3D2190 { char p0[0x22]; unsigned short frames; } Anim3D2190;
+typedef struct Tex3D2190 { char p0[0x44]; Anim3D2190* anim; char p48[4]; int frame; char p50[0x10]; signed char f60; signed char f61; } Tex3D2190;
+typedef struct Ent3D2190 { int idx; char p4[0x10]; unsigned int count; char p18[0x10]; int cur; } Ent3D2190;
+typedef struct Mgr3D2190 { char p0[8]; Tex3D2190** list; } Mgr3D2190;
 extern int cTexMan_GetTexture(int, int);
 extern int XLib_GetTexMan(char*);
 #if 0 /* merge_units */
@@ -161,10 +161,10 @@ int db;
 
 /* merge_units: begin func_003D2320 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x22]; unsigned short frames; } Anim3D2320;
-typedef struct { char p0[0x44]; Anim3D2320* anim; char p48[4]; int frame; char p50[0x10]; signed char f60; signed char f61; } Tex3D2320;
-typedef struct { int idx; char p4[0x10]; unsigned int count; char p18[0x10]; int cur; } Ent3D2320;
-typedef struct { char p0[8]; Tex3D2320** list; } Mgr3D2320;
+typedef struct Anim3D2320 { char p0[0x22]; unsigned short frames; } Anim3D2320;
+typedef struct Tex3D2320 { char p0[0x44]; Anim3D2320* anim; char p48[4]; int frame; char p50[0x10]; signed char f60; signed char f61; } Tex3D2320;
+typedef struct Ent3D2320 { int idx; char p4[0x10]; unsigned int count; char p18[0x10]; int cur; } Ent3D2320;
+typedef struct Mgr3D2320 { char p0[8]; Tex3D2320** list; } Mgr3D2320;
 #if 0 /* merge_units */
 extern int opNe_cConstLListIteratorR_cConstLListIteratorR_5(int*, int);
 #endif /* merge_units */

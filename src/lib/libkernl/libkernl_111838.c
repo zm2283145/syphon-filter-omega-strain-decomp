@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00111838 */
-typedef struct {int fd,used,a,b;} Entry;
+typedef struct Entry {int fd,used,a,b;} Entry;
 extern int D_0048623C,D_004E4800[],D_004E5440;
 extern Entry D_004E5D00[];
 extern char D_004E5F00[];
@@ -154,7 +154,7 @@ int sceWrite(int fd,void *buf,int nbyte){
 /* merge_units: end func_00111E50 */
 
 /* merge_units: begin func_00112110 */
-typedef struct {char b[1024];} SceIoctlArg;
+typedef struct SceIoctlArg {char b[1024];} SceIoctlArg;
 extern int D_0048623C,D_004E4800[],D_004E5440,D_0048624C,D_00486238;
 extern char D_004E5490[];
 extern void *D_004E47C8;extern void _sceFsSigSema(void),sceFsInit(void),WaitSema(int),SignalSema(int),DeleteSema(int);

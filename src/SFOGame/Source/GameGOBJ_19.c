@@ -7,8 +7,8 @@
 /* merge_units: begin func_002129A0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int priority; int count; int flags; unsigned char attr; } Prm_002129A0;
-typedef struct { char pad0[0x8]; int x8; char padC[2]; short xE; short x10; char pad12[2]; int x14; int x18; } Rec_002129A0;
+typedef struct Prm_002129A0 { int priority; int count; int flags; unsigned char attr; } Prm_002129A0;
+typedef struct Rec_002129A0 { char pad0[0x8]; int x8; char padC[2]; short xE; short x10; char pad12[2]; int x14; int x18; } Rec_002129A0;
 extern int D_004F5488;
 extern int NetObjectField(int* out, int off, int size, int count, int type, Prm_002129A0* prm);
 unsigned char cPathedGOBJ_RegisterPathedGobj(Rec_002129A0* r)
@@ -61,7 +61,7 @@ static inline void merge_flush_func_00212AD0(void) {} /* merge_units */
 #pragma pop
 #include "vslot_pad.h"
 
-typedef struct { char d[0x9C]; } Str_00212AE0;
+typedef struct Str_00212AE0 { char d[0x9C]; } Str_00212AE0;
 typedef struct {
     void* vt;
     char pad4[0x74];
@@ -176,7 +176,7 @@ static inline void merge_flush_func_00212BB0(void) {}
 
 /* merge_units: begin func_00212C80 */
 #pragma push /* merge_units */
-typedef struct { char d[0x9C]; } Str_00212C80;
+typedef struct Str_00212C80 { char d[0x9C]; } Str_00212C80;
 typedef struct {
     void* vt;
     char pad4[0x1C];
@@ -443,7 +443,7 @@ static inline void merge_flush_func_00212EE0(void) {}
 /* merge_units: begin func_002135C0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char d[0x9C]; } LuStr;
+typedef struct LuStr { char d[0x9C]; } LuStr;
 typedef struct {
     void* vt;
     char pad4[0x1C];
@@ -453,7 +453,7 @@ typedef struct {
     LuStr s114;
     char pad1B0[0x10];
 } __attribute__((aligned(16))) LuSnd;
-typedef struct { void* vtable; char base[0x20]; int kind; int arg; } LuMsg;
+typedef struct LuMsg { void* vtable; char base[0x20]; int kind; int arg; } LuMsg;
 struct LuShm { int f0; int f4; };
 struct LuSeg { char pad[0x1C]; LuShm* p1C; };
 struct LuCtl { int f0; char pad4[0x1C]; int f20; char pad24[4]; int f28; };

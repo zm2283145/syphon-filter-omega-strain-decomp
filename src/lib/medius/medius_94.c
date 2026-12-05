@@ -57,7 +57,7 @@ void WindowKernel(float *buf, int n, float a, float b)
 /* merge_units: end func_00319E00 */
 
 /* merge_units: begin func_0031A018 */
-typedef struct { int n; int x4; void *buf; } ObjA018;
+typedef struct ObjA018 { int n; int x4; void *buf; } ObjA018;
 extern void *(*D_004E1D34)(int n, int size);
 int InitSpCBM(int n, ObjA018 **out)
 {
@@ -72,7 +72,7 @@ int InitSpCBM(int n, ObjA018 **out)
 /* merge_units: end func_0031A018 */
 
 /* merge_units: begin func_0031A090 */
-typedef struct { char pad[8]; void *buf; } ObjA090;
+typedef struct ObjA090 { char pad[8]; void *buf; } ObjA090;
 extern void (*D_004E1D38)(void *p);
 void FreeSpCBM(ObjA090 **pp)
 {
@@ -89,7 +89,7 @@ void FreeSpCBM(ObjA090 **pp)
 /* merge_units: end func_0031A090 */
 
 /* merge_units: begin func_0031A0F0 */
-typedef struct { int pos; int size; float *buf; } RingA0F0;
+typedef struct RingA0F0 { int pos; int size; float *buf; } RingA0F0;
 extern int (*D_004E1D40)(void *d, const void *s, int n);
 extern int CalcCircBufPosition(int a, int size, int pos);
 void PutFrameSpCBM(RingA0F0 *r, int off, int n, float *in)
@@ -110,7 +110,7 @@ void PutFrameSpCBM(RingA0F0 *r, int off, int n, float *in)
 /* merge_units: end func_0031A0F0 */
 
 /* merge_units: begin func_0031A1E0 */
-typedef struct { int pos; int size; float *buf; } RingA1E0;
+typedef struct RingA1E0 { int pos; int size; float *buf; } RingA1E0;
 void GetFrameSpCBM(RingA1E0 *r, int off, int n, float *out)
 {
     int pos = r->pos;

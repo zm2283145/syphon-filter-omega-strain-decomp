@@ -67,8 +67,8 @@ static inline void merge_flush_func_00326C90(void) {} /* merge_units */
 
 /* merge_units: begin func_00326CC0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x48]; char m48[0x9C]; char mE4[4]; } M326CC0;
-typedef struct { void* vt; char pad[0x44]; char m48[0x24]; char m6C[0xC]; char m78[0x18]; M326CC0 m90; } O326CC0;
+typedef struct M326CC0 { char pad[0x48]; char m48[0x9C]; char mE4[4]; } M326CC0;
+typedef struct O326CC0 { void* vt; char pad[0x44]; char m48[0x24]; char m6C[0xC]; char m78[0x18]; M326CC0 m90; } O326CC0;
 extern void GuiSlideShow_GetClassName();
 extern void GuiSlideShow_IsClass();
 extern void GuiSlideShow_onRender();

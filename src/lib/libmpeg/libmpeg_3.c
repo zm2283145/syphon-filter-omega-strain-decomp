@@ -62,7 +62,7 @@ void _quantMatrixExtension(char * arg0) {
 /* merge_units: end func_00108790 */
 
 /* merge_units: begin func_00108858 */
-typedef struct { char pad[0x154]; int x154; char pad2[0x34]; int x18C; int x190; int x194; int x198; int x19C; int x1A0; int a[3]; int b[3]; } Mpeg8858;
+typedef struct Mpeg8858 { char pad[0x154]; int x154; char pad2[0x34]; int x18C; int x190; int x194; int x198; int x19C; int x1A0; int a[3]; int b[3]; } Mpeg8858;
 extern int _nextBit(Mpeg8858 *, int);
 
 void _pictureDisplayExtension(Mpeg8858 *m)

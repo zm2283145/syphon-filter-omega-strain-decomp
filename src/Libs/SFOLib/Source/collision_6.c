@@ -34,7 +34,7 @@ static inline void merge_flush_func_003C19A0(void) {}
 /* merge_units: begin func_003C19F0 */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { unsigned char c[4]; } Bytes4;
+typedef struct Bytes4 { unsigned char c[4]; } Bytes4;
 
 typedef struct ColNode {
     char pad[0x20];

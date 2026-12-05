@@ -74,8 +74,8 @@ struct GTri { char pad[0x60]; int idx; void* mesh; };
 struct GObj { virtual int filter(GKey*, GTri*); };
 extern "C" void cCollisionEdgeCollector_GetAngledEdgesNotAlreadyOnList(GObj* obj, GVec* vec, GTri* tri); /* gsynth: defined below */
 #pragma pop
-typedef struct { char data[0x70]; } TriC0790;
-typedef struct { TriC0790* data; int count; } VecC0790;
+typedef struct TriC0790 { char data[0x70]; } TriC0790;
+typedef struct VecC0790 { TriC0790* data; int count; } VecC0790;
 extern void std_vector_deleter_cCollisionEdge_clear(void* a);
 extern TriC0790** std_vector_deleter_cCollisionFace_data_void(VecC0790* v);
 #if 0 /* merge_units */

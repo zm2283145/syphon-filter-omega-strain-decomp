@@ -1,5 +1,5 @@
-typedef struct { int x0; int x4; int x8; } Fld2E76D0;
-typedef struct {
+typedef struct Fld2E76D0 { int x0; int x4; int x8; } Fld2E76D0;
+typedef struct Tbl2E76D0 {
     int size;
     int cnt;
     char pad8[0x20];
@@ -7,14 +7,14 @@ typedef struct {
     int off[64];
     char pad228[0x228 - 0x228];
 } Tbl2E76D0;
-typedef struct {
+typedef struct Msg2E76D0 {
     unsigned char x0; unsigned char x1; unsigned char x2; unsigned char x3;
     unsigned char x4; char x5; short x6;
     unsigned short x8; short xA;
     int xC; int x10;
     char x14[0x10];
 } Msg2E76D0;
-typedef struct {
+typedef struct Ent2E76D0 {
     unsigned char x0; unsigned char x1; unsigned char x2; unsigned char x3;
     int x4; int x8;
     char xC[0x10];
@@ -23,7 +23,7 @@ typedef struct {
     int x2C; int x30; int x34;
     int* x38; int* x3C;
 } Ent2E76D0;
-typedef struct { char pad[0x400]; unsigned int x400; char pad404[0x40]; int x444; } Ctx2E76D0;
+typedef struct Ctx2E76D0 { char pad[0x400]; unsigned int x400; char pad404[0x40]; int x444; } Ctx2E76D0;
 extern unsigned int D_0048C450;
 extern int D_0048C464;
 extern int D_0058806C;

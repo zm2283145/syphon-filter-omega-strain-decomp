@@ -23,7 +23,7 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* me
 
 #pragma push
 #pragma cplusplus on
-typedef struct { char p0[20]; unsigned short flags; } PS0_004193D0; /* GuiWidget view */
+typedef struct PS0_004193D0 { char p0[20]; unsigned short flags; } PS0_004193D0; /* GuiWidget view */
 extern "C" void GuiManager_Remove(GuiScreenList* self, PS0_004193D0* widget); /* gsynth: defined below */
 #pragma pop
 #pragma cplusplus on
@@ -188,9 +188,9 @@ static inline void merge_flush_func_00419530(void) {} /* merge_units */
 
 /* merge_units: begin func_00419590 */
 #pragma push /* merge_units */
-typedef struct { char p[8]; void* item; } Node419590;
-typedef struct { int size; int pad; Node419590* first; } List419590;
-typedef struct { char p[0x14]; List419590 a; List419590 b; char s[0x10]; } Obj419590;
+typedef struct Node419590 { char p[8]; void* item; } Node419590;
+typedef struct List419590 { int size; int pad; Node419590* first; } List419590;
+typedef struct Obj419590 { char p[0x14]; List419590 a; List419590 b; char s[0x10]; } Obj419590;
 extern void GuiManager_DestroyWidget(Obj419590* o, void* item, int f);
 extern void* String_Dtor(void* p, short f);
 extern void* cLList_GuiWidgetPtr_dtor(void* p, short f);

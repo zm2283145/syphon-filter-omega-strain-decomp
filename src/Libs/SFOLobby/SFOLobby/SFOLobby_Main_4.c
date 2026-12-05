@@ -7,8 +7,8 @@
 /* merge_units: begin func_00452A70 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad0[0x244]; char flag; char pad245[3]; int* table; } Lobby_452A70;
-typedef struct { char pad0[0x18]; int busy; char pad1C[0x44 - 0x1C]; int val; char name[0x8C - 0x48]; char kind; } Msg_452A70;
+typedef struct Lobby_452A70 { char pad0[0x244]; char flag; char pad245[3]; int* table; } Lobby_452A70;
+typedef struct Msg_452A70 { char pad0[0x18]; int busy; char pad1C[0x44 - 0x1C]; int val; char name[0x8C - 0x48]; char kind; } Msg_452A70;
 extern Lobby_452A70* D_00585E60;
 extern int D_00585F90;
 extern int SFOLobby_IgnoreCallbacks(int a, int b, int c, Msg_452A70* s);
@@ -40,7 +40,7 @@ void func_00452A70(int a, int b, int c, Msg_452A70* s) {
 
 /* merge_units: begin func_00452B40 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct S452B40 {
     char p0[0x1B38]; int f1B38; char p1B3C[0x1B80 - 0x1B3C]; int f1B80;
     char p1B84[0x1EB4 - 0x1B84]; int f1EB4; char f1EB8[0x40];
     char p1EF8[0x2564 - 0x1EF8];
@@ -52,7 +52,7 @@ typedef struct {
 extern char D_004C0FA8[];
 extern char D_004C0FB0[];
 extern void Libc_Strcpy(char*, const char*);
-extern void func_00454010(void*);
+extern void SFOLobby_InitHeadsetAudioParams(void*);
 extern int SFOLobby_FindChannel(S452B40*, char*);
 extern int SFOLobby_CreateChannel(S452B40*, char*, char*);
 extern int SFOLobby_JoinChannel(S452B40*, int, void*);
@@ -73,7 +73,7 @@ int SFOLobby_JoinMissionChannel(S452B40* s, char* name)
     char info[0x60];
 
     Libc_Strcpy(pass, D_004C0FA8);
-    func_00454010(info);
+    SFOLobby_InitHeadsetAudioParams(info);
     if (!SFOLobby_FindChannel(s, name)) {
         if (!SFOLobby_CreateChannel(s, name, pass)) {
             SetErr_452B40(s, 0x17, D_004C0FB0, 0x457);
@@ -118,7 +118,7 @@ int SFOLobby_ShutdownMedius(LobbyMain* self, int notify)
 
 /* merge_units: begin func_00452CD0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Req1C {
     int f0;
     int f4;
     void* f8;
@@ -128,16 +128,16 @@ typedef struct {
     int f18;
 } Req1C;
 
-typedef struct {
+typedef struct Res18 {
     int w[6];
 } Res18;
 
-typedef struct {
+typedef struct Buf80 {
     char a[0x40];
     char b[0x40];
 } Buf80;
 
-typedef struct {
+typedef struct Cb14 {
     void* f0;
     void* f4;
     void* f8;
@@ -145,7 +145,7 @@ typedef struct {
     int f10;
 } Cb14;
 
-typedef struct {
+typedef struct Net {
     char pad0[0x24C];
     int f24C;
     char pad250[0x1EA8 - 0x250];
@@ -313,7 +313,7 @@ int SFOLobby_GetDNASError(LobbyMain* self) {
 
 /* merge_units: begin func_00452FF0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2564]; signed char code; char pad2[3]; char* file; int line; } E452;
+typedef struct E452 { char pad[0x2564]; signed char code; char pad2[3]; char* file; int line; } E452;
 extern int sprintf(char*, const char*, ...);
 signed char SFOLobby_GetErrorDetails(E452* e, char* buf) {
     signed char r = e->code;
@@ -414,7 +414,7 @@ extern char D_005723B8;
 extern unsigned char D_00585FC0;
 }
 
-typedef struct {
+typedef struct Dummy4534A0 {
     char pad0[0x180];
     int port;               /* 0x180 */
     char pad184[0x2564 - 0x184];
@@ -425,7 +425,7 @@ typedef struct {
     char pad2570[0x255C - 0x2570 + 0x20];
 } Dummy4534A0;
 
-typedef struct {
+typedef struct Conn4534A0 {
     char pad0[0x180];
     int port;               /* 0x180 */
     char pad184[0x255C - 0x184];

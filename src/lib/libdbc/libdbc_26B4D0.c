@@ -1,5 +1,5 @@
-typedef struct { unsigned char b0, b1, b2, b3; int f4; char pad[0x14]; unsigned char name[0x20]; } R26B4D0;
-typedef struct { int f0; int f4; char pad[0xC]; unsigned char f14[0x334 - 0x14]; } E26B4D0;
+typedef struct R26B4D0 { unsigned char b0, b1, b2, b3; int f4; char pad[0x14]; unsigned char name[0x20]; } R26B4D0;
+typedef struct E26B4D0 { int f0; int f4; char pad[0xC]; unsigned char f14[0x334 - 0x14]; } E26B4D0;
 extern E26B4D0 D_004FBB88[];
 extern void* memcpy(void* d, const void* s, unsigned int n);
 extern void scePad2GetState();

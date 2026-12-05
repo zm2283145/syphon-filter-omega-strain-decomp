@@ -1,4 +1,4 @@
-typedef struct { char p0[0x38]; int x38; int p3c; int x40; char p44[0xC]; int (*x50)(void *, int, int, int); char p54[0x44]; int x98, x9C, xA0, xA4, xA8, xAC; } S2D8708;
+typedef struct S2D8708 { char p0[0x38]; int x38; int p3c; int x40; char p44[0xC]; int (*x50)(void *, int, int, int); char p54[0x44]; int x98, x9C, xA0, xA4, xA8, xAC; } S2D8708;
 extern int GetCurrentTimeMs(void);
 extern int D_0048C438;
 /* same-unit callee body (weak, discarded at link; the real one is src/lib/StartTime.c): restores retail delay-slot choice */

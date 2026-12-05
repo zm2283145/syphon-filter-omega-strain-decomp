@@ -82,7 +82,7 @@ static inline void merge_flush_func_0023E5D0(void) {} /* merge_units */
 
 /* merge_units: begin func_0023E720 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad4[0x20]; int type; char pad28[8]; } Msg0023E720;
+typedef struct Msg0023E720 { void* vtable; char pad4[0x20]; int type; char pad28[8]; } Msg0023E720;
 extern char D_004F7C28[];
 extern char D_004DC2F0[];
 extern void cMessage_ctor_cMessageNameR(Msg0023E720* ev, void* desc);
@@ -105,7 +105,7 @@ static inline void merge_flush_func_0023E720(void) {} /* merge_units */
 
 /* merge_units: begin func_0023E790 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad04[0x1C]; char b20; char pad21[3]; int i24; char pad28[8]; } Msg0023E790;
+typedef struct Msg0023E790 { void* vtable; char pad04[0x1C]; char b20; char pad21[3]; int i24; char pad28[8]; } Msg0023E790;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg0023E790* m, void* name);
 #endif /* merge_units */

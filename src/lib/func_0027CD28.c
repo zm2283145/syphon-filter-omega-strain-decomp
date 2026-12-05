@@ -1,4 +1,4 @@
-typedef struct { int f0; int f4; int arg; int fc; char s1[0x100]; char s2[0x100]; } M0027CD28;
+typedef struct M0027CD28 { int f0; int f4; int arg; int fc; char s1[0x100]; char s2[0x100]; } M0027CD28;
 extern M0027CD28 D_005040C0;
 extern char D_00504080[];
 extern void sceNetcnfifInit();

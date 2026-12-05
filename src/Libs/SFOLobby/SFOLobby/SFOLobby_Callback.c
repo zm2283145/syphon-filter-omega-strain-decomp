@@ -7,9 +7,9 @@
 /* merge_units: begin func_00445F90 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad0[4]; unsigned char type; char pad5[3]; int f8; int fC; short pad10; unsigned short len; char* data; } LMsg;
-typedef struct { int type; int f4; int f8; char data[0x200]; int len; int code; } LBig;
-typedef struct { int type; char pad4[8]; char s0[0x20]; char s1[0x80]; } LSmall;
+typedef struct LMsg { char pad0[4]; unsigned char type; char pad5[3]; int f8; int fC; short pad10; unsigned short len; char* data; } LMsg;
+typedef struct LBig { int type; int f4; int f8; char data[0x200]; int len; int code; } LBig;
+typedef struct LSmall { int type; char pad4[8]; char s0[0x20]; char s1[0x80]; } LSmall;
 
 extern "C" void* memset(void*, int, unsigned int);
 extern "C" void* memcpy(void*, const void*, unsigned int);

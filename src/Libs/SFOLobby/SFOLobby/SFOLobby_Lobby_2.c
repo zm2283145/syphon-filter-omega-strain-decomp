@@ -2,17 +2,17 @@
 #include "types.h"
 int SFOLobby_GetMillisecs(void);
 
-/* merge_units: begin func_00451AE0 */
+/* merge_units: begin SFOLobby_ClearError */
 #pragma push /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #pragma opt_common_subs off
-void func_00451AE0(int arg0) {
+void SFOLobby_ClearError(int arg0) {
     if (F_(arg0, 0x2564, unsigned char) != 5) {
         F_(arg0, 0x2564, unsigned char) = 0U;
     }
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_00451AE0 */
+/* merge_units: end SFOLobby_ClearError */
 
 /* merge_units: begin func_00451B00 */
 #pragma push /* merge_units */
@@ -29,8 +29,8 @@ void SFOLobby_SetError(int arg0, unsigned char arg1, int arg2, int arg3) {
 
 /* merge_units: begin func_00451B30 */
 #pragma push /* merge_units */
-typedef struct { char p0[0xE8]; int fE8; char pEC[0xF4 - 0xEC]; int fF4; char pF8[0x100 - 0xF8]; } R451B30;
-typedef struct {
+typedef struct R451B30 { char p0[0xE8]; int fE8; char pEC[0xF4 - 0xEC]; int fF4; char pF8[0x100 - 0xF8]; } R451B30;
+typedef struct S451B30 {
     char p0[0xAA4]; char fAA4[0x2C]; R451B30 room;
     char pBD0[0x2480 - 0xBD0]; int f2480; int f2484;
     char p2488[0x2590 - 0x2488]; int f2590;

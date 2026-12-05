@@ -36,7 +36,7 @@ int sceBInetIsOpened(NetIf_8E0 *o, int *out)
 /* merge_units: end libnet_34C8E0 */
 
 /* merge_units: begin func_0034C9A0 */
-typedef struct { void *a; void *b; int n; int z; } NetReq_9A0;
+typedef struct NetReq_9A0 { void *a; void *b; int n; int z; } NetReq_9A0;
 extern int sceSifSetDma(NetReq_9A0 *req, int n);
 extern int sceSifDmaStat(int h);
 int libnetb_trans_data(void *a, void *b, int n)

@@ -172,7 +172,7 @@ static inline void merge_flush_func_0017CC60(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "vu0_quat_rot.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 rot; V4 pos; } P_CCB0;
+typedef struct P_CCB0 { V4 rot; V4 pos; } P_CCB0;
 #pragma push
 #pragma peephole off
 #pragma opt_propagation off
@@ -225,7 +225,7 @@ static inline void merge_flush_func_0017CCB0(void) {} /* merge_units */
 /* Retail computes each quadword address separately (peephole pass off). */
 #pragma peephole off
 
-typedef struct { Vec4 a; Vec4 b; } VecPair;
+typedef struct VecPair { Vec4 a; Vec4 b; } VecPair;
 
 static inline Vec4* CopyVec(Vec4* d, Vec4* s)
 {
@@ -277,7 +277,7 @@ static inline void merge_flush_func_0017CDB0(void) {}
 /* cSplinedMotion_cVector_UpdateVelocity: rate = (b - a) * k; rate *= max(0, 1 - damp * dt). Hand-matched (auto1 family seed).
  * The empty `.set noreorder/.set reorder` asm blocks are scheduling barriers that reproduce retail instruction order. */
 
-typedef struct { char pad[0x10]; V4 a; V4 b; V4 rate; char pad40[0x10]; float damp; } CR_t;
+typedef struct CR_t { char pad[0x10]; V4 a; V4 b; V4 rate; char pad40[0x10]; float damp; } CR_t;
 #pragma push
 #pragma peephole off
 #pragma opt_propagation off
@@ -377,8 +377,8 @@ inline V HS::Evaluate(float u) const
     return mPoints[0].position * h0 + mPoints[1].position * h1 + mPoints[0].tangent * h2 + mPoints[1].tangent * h3;
 }
 }
-typedef struct { char pad[0x40]; float f40; float f44; } A1_X;
-typedef struct { A1_X* x; float t; } A1_P;
+typedef struct A1_X { char pad[0x40]; float f40; float f44; } A1_X;
+typedef struct A1_P { A1_X* x; float t; } A1_P;
 extern "C" GameCameraSplineEval::V cHermiteSpline_cVector_Evaluate(const GameCameraSplineEval::HS*, float);
 extern "C" GameCameraSplineEval::V cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cVector_cVector_Evaluate(A1_P* p) {
     A1_X* x = p->x;
@@ -411,7 +411,7 @@ static inline void merge_flush_func_0017CEE0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "curve_count_down.h"
 
-typedef struct { char pad[0xB4]; float fB4; } S17D070;
+typedef struct S17D070 { char pad[0xB4]; float fB4; } S17D070;
 int cSplinedMotion_cVector_IsTransitionInProgress(S17D070* s) {
     return !(s->fB4 == 0.0f);
 }
@@ -589,8 +589,8 @@ static inline void merge_flush_func_0017D330(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma exceptions off
-typedef struct { char pad[0x40]; float f40; float f44; } A2C17D;
-typedef struct { A2C17D* c; float t; } A2S17D;
+typedef struct A2C17D { char pad[0x40]; float f40; float f44; } A2C17D;
+typedef struct A2S17D { A2C17D* c; float t; } A2S17D;
 extern "C" GameCameraSplineEval::V cHermiteSpline_cQuaternion_Evaluate(const GameCameraSplineEval::HS*, float);
 extern "C" GameCameraSplineEval::V cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_Evaluate(A2S17D* s) {
     A2C17D* c = s->c;
@@ -621,7 +621,7 @@ static inline void merge_flush_func_0017D380(void) {} /* merge_units */
 
 /* merge_units: begin cSplinedMotion_cVector_IsTransitionInProgress_2 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB4]; float fB4; } A1_S;
+typedef struct A1_S { char pad[0xB4]; float fB4; } A1_S;
 int cSplinedMotion_cVector_IsTransitionInProgress_2(A1_S* o) {
     return !(o->fB4 == 0.0f);
 }
@@ -632,7 +632,7 @@ static inline void merge_flush_func_0017D510(void) {}
 
 /* merge_units: begin func_0017D540 */
 #pragma push /* merge_units */
-typedef struct { int pad0; float v; } F17D540_t;
+typedef struct F17D540_t { int pad0; float v; } F17D540_t;
 static inline float F17D540_Max(float a, float b) {
     float r;
     asm {

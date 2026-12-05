@@ -23,7 +23,7 @@ typedef struct ListPos {
     void* node;
 } ListPos;
 
-/* Hud element whose byte fields are set by func_00243480/func_00243490. */
+/* Hud element whose byte fields are set by TextObj_SetAlign/TextObj_SetEllipsis. */
 typedef struct HudElement {
     char pad00[0x10];
     unsigned char unk10;            /* 0x10 */

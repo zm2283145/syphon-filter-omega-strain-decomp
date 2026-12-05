@@ -9,9 +9,9 @@
 #pragma cplusplus on
 #include "types.h"
 #include "net_recv_guard.h"
-typedef struct { char pad[0x10]; void* val; } Node0025E220;
-typedef struct { void* vt; char p4[0x28]; int f2C; int f30; char p34[0x8]; } Evt0025E220;
-typedef struct { char q0[0x4]; int a4; int a8; int aC; } Arg0025E220;
+typedef struct Node0025E220 { char pad[0x10]; void* val; } Node0025E220;
+typedef struct Evt0025E220 { void* vt; char p4[0x28]; int f2C; int f30; char p34[0x8]; } Evt0025E220;
+typedef struct Arg0025E220 { char q0[0x4]; int a4; int a8; int aC; } Arg0025E220;
 extern "C" {
 extern void cMessage_ctor_cMessageNameR(Evt0025E220* e, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0025E220* e, void* obj, int a, int b);

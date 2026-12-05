@@ -149,7 +149,7 @@ static inline void merge_flush_func_00280070(void) {} /* merge_units */
 
 /* merge_units: begin func_00280390 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct O_280390 {
     char pad0[0x320C];
     int x320C;
     char pad3210[0x3248 - 0x3210];

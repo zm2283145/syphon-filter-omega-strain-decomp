@@ -5,11 +5,11 @@
  */
 
 /* merge_units: begin func_00307DD8 */
-typedef struct { int state; char pad4[0x30]; char q34[0x50]; int f84; char pad88[8]; } RtPeer;
-typedef struct {
+typedef struct RtPeer { int state; char pad4[0x30]; char q34[0x50]; int f84; char pad88[8]; } RtPeer;
+typedef struct RtUdp {
     int f0; RtPeer *peers; int f8; char q[0x20]; unsigned int npeers;
 } RtUdp;
-typedef struct {
+typedef struct RtHdr {
     unsigned char flags; unsigned char b1;
     unsigned short len; unsigned int seq4; unsigned int seq;
 } RtHdr;
@@ -145,8 +145,8 @@ ret:
 /* merge_units: end medius_308258 */
 
 /* merge_units: begin medius_308278 */
-typedef struct { int state; char pad[0x88]; int f8C; } RtPeer_s_308278;
-typedef struct { int f0; RtPeer_s_308278 *peers; char pad[0x24]; unsigned int npeers; } RtUdp_s_308278;
+typedef struct RtPeer_s_308278 { int state; char pad[0x88]; int f8C; } RtPeer_s_308278;
+typedef struct RtUdp_s_308278 { int f0; RtPeer_s_308278 *peers; char pad[0x24]; unsigned int npeers; } RtUdp_s_308278;
 extern int rt_udp_setup_packet_header(RtUdp_s_308278 *p, RtPeer_s_308278 *e, int kind, unsigned char *hdr);
 extern int rt_udp_buffer_data_for_send(RtPeer_s_308278 *e, unsigned char *hdr, void *body, int n);
 extern int GetUDPSecurityMode(void);
@@ -182,8 +182,8 @@ fail:
 /* merge_units: end medius_308278 */
 
 /* merge_units: begin medius_308380 */
-typedef struct { int type; char pad[0x18]; int f1C; int f20; int f24; int f28; int f2C; int f30; int f34; int f38; int f3C; char pad2[0x4C]; int f8C; } ScfEnt;
-typedef struct { int f0; ScfEnt *ent; char pad[0x24]; unsigned int count; } ScfTbl;
+typedef struct ScfEnt { int type; char pad[0x18]; int f1C; int f20; int f24; int f28; int f2C; int f30; int f34; int f38; int f3C; char pad2[0x4C]; int f8C; } ScfEnt;
+typedef struct ScfTbl { int f0; ScfEnt *ent; char pad[0x24]; unsigned int count; } ScfTbl;
 extern void rt_udp_send_reset(ScfTbl *t, ScfEnt *e);
 int rt_udp_deny(ScfTbl *t, unsigned int idx)
 {
@@ -200,9 +200,9 @@ int rt_udp_deny(ScfTbl *t, unsigned int idx)
 /* merge_units: end medius_308380 */
 
 /* merge_units: begin medius_3083E8 */
-typedef struct { int state; char pad04[0x18]; char sub[0x58]; int f74; char pad78[0x18]; } RtPeer_s_3083E8;
-typedef struct { int f0; RtPeer_s_3083E8 *peers; } RtUdp_s_3083E8;
-typedef struct { int a; int b; int pad[2]; } RtInfo;
+typedef struct RtPeer_s_3083E8 { int state; char pad04[0x18]; char sub[0x58]; int f74; char pad78[0x18]; } RtPeer_s_3083E8;
+typedef struct RtUdp_s_3083E8 { int f0; RtPeer_s_3083E8 *peers; } RtUdp_s_3083E8;
+typedef struct RtInfo { int a; int b; int pad[2]; } RtInfo;
 extern int rt_udp_connect(RtUdp_s_3083E8 *h, void *a, int *out);
 #if 0 /* merge_units */
 extern int rt_list_buf_get_head(char *o, int *out);
@@ -244,9 +244,9 @@ int rt_udp_pre_accept(RtUdp_s_3083E8 *h, void *a, int *out)
 /* merge_units: end medius_3083E8 */
 
 /* merge_units: begin medius_3084B8 */
-typedef struct { unsigned char kind; unsigned char id; unsigned short len; int val; int seq; } ScfHdr;
-typedef struct { unsigned int type; int f4; int addr[4]; unsigned short port; char pad[0x3A]; int timer[2]; char pad2[0x18]; int f74; char pad3[0x18]; } ScfPeer;
-typedef struct { int sock; ScfPeer *ents; char pad[0x24]; unsigned int count; char pad2[0x18]; unsigned char b48; } ScfSock;
+typedef struct ScfHdr { unsigned char kind; unsigned char id; unsigned short len; int val; int seq; } ScfHdr;
+typedef struct ScfPeer { unsigned int type; int f4; int addr[4]; unsigned short port; char pad[0x3A]; int timer[2]; char pad2[0x18]; int f74; char pad3[0x18]; } ScfPeer;
+typedef struct ScfSock { int sock; ScfPeer *ents; char pad[0x24]; unsigned int count; char pad2[0x18]; unsigned char b48; } ScfSock;
 extern void *memset(void *d, int c, unsigned int n);
 extern int rt_comm_send_to(int sock, void *addr, unsigned short port, void *data, int len, unsigned short *sent);
 extern int rt_udp_send_messages(ScfSock *s, ScfPeer *e);

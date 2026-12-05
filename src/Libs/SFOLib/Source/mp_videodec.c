@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { long a; long b; long unk10; } Pair64; /* 24 bytes; only a and b are used here */
-typedef struct { char pad[8]; long a; long b; } Pair64Out;
+typedef struct Pair64 { long a; long b; long unk10; } Pair64; /* 24 bytes; only a and b are used here */
+typedef struct Pair64Out { char pad[8]; long a; long b; } Pair64Out;
 
 extern char D_0055C4C8[];
 extern void viBufGetTs(void* src, Pair64* out);

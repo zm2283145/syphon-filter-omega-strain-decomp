@@ -9,7 +9,7 @@
 #pragma cplusplus on
 #include "types.h"
 typedef struct LNode_88C0 { struct LNode_88C0* prev; struct LNode_88C0* next; int data; } LNode_88C0;
-typedef union { LNode_88C0* p; LNode_88C0* volatile vp; } LIt_88C0;
+typedef union LIt_88C0 { LNode_88C0* p; LNode_88C0* volatile vp; } LIt_88C0;
 extern "C" {
 #if 0 /* merge_units */
 void std_list_GuiWidgetPtr_begin(LIt_88C0* out, void* list);

@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { void* vtable; char pad[0x20]; unsigned char kind; char pad2[0xB]; char data[0x40]; } Msg;
+typedef struct Msg { void* vtable; char pad[0x20]; unsigned char kind; char pad2[0xB]; char data[0x40]; } Msg;
 extern char g_TeleportMsgClass[];
 extern char D_004D9360[];
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);

@@ -8,9 +8,9 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { unsigned char b0; char pad[3]; int f4; int f8; char fC; } Slot49;
-typedef struct { char pad[0x13C]; void* p13C; Slot49* p140; } Owner49;
-typedef struct { char pad[0x3584]; Slot49* p3584; } Ctx49;
+typedef struct Slot49 { unsigned char b0; char pad[3]; int f4; int f8; char fC; } Slot49;
+typedef struct Owner49 { char pad[0x13C]; void* p13C; Slot49* p140; } Owner49;
+typedef struct Ctx49 { char pad[0x3584]; Slot49* p3584; } Ctx49;
 void cPlayerControls_NetDisableManualAim(Owner49* self, Ctx49* ctx) {
     if (!self->p140) self->p140 = ctx->p3584;
     if (self->p140) self->p140->b0 = 0;
@@ -22,10 +22,10 @@ static inline void merge_flush_func_00249460(void) {}
 
 /* merge_units: begin func_00249490 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z; } Vec49;
-typedef struct { unsigned char b0; char pad[15]; Vec49 v; } Slot49c;
-typedef struct { char pad[0x140]; Slot49c* p140; } Owner49c;
-typedef struct { char pad[0x3584]; Slot49c* p3584; } Ctx49c;
+typedef struct Vec49 { float x, y, z; } Vec49;
+typedef struct Slot49c { unsigned char b0; char pad[15]; Vec49 v; } Slot49c;
+typedef struct Owner49c { char pad[0x140]; Slot49c* p140; } Owner49c;
+typedef struct Ctx49c { char pad[0x3584]; Slot49c* p3584; } Ctx49c;
 void cPlayerControls_NetSetManualTarget(Owner49c* self, Ctx49c* ctx, Vec49* v) {
     if (!self->p140) self->p140 = ctx->p3584;
     if (self->p140) {
@@ -58,9 +58,9 @@ static inline void merge_flush_func_002494E0(void) {}
 
 /* merge_units: begin func_00249530 */
 #pragma push /* merge_units */
-typedef struct { unsigned short count; } Sub49b;
-typedef struct { char pad[0x13C]; Sub49b* p13C; void* p140; } Owner49b;
-typedef struct { char pad[0x3584]; char* p3584; } Ctx49b;
+typedef struct Sub49b { unsigned short count; } Sub49b;
+typedef struct Owner49b { char pad[0x13C]; Sub49b* p13C; void* p140; } Owner49b;
+typedef struct Ctx49b { char pad[0x3584]; char* p3584; } Ctx49b;
 void cPlayerControls_NetShootWeapon(Owner49b* self, Ctx49b* ctx) {
     if (!self->p13C) {
         char* q = ctx->p3584;
@@ -76,8 +76,8 @@ static inline void merge_flush_func_00249530(void) {}
 
 /* merge_units: begin func_00249580 */
 #pragma push /* merge_units */
-typedef struct { char p[0xC]; int id; } Obj249580;
-typedef struct { void* vtable; char base[0x1C]; unsigned char b20; char p21[3]; int f24; unsigned char b28; char p29[3]; int f2C; } Msg249580;
+typedef struct Obj249580 { char p[0xC]; int id; } Obj249580;
+typedef struct Msg249580 { void* vtable; char base[0x1C]; unsigned char b20; char p21[3]; int f24; unsigned char b28; char p29[3]; int f2C; } Msg249580;
 extern char g_ActorActionMsgClass[];
 extern char D_004E01A0[];
 extern char D_004E0840[];
@@ -275,14 +275,14 @@ static inline void merge_flush_func_002497C0(void) {}
 #pragma cplusplus on
 struct Cam_249B10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void GetMatrix(void* m, int a, int b); };
 struct Hit_249B10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual unsigned char Kind(); };
-typedef struct {
+typedef struct Probe_249B10 {
     int a0; void* mat; int a8; unsigned char ac; int b0; float range; int b8; int bc; unsigned char c0;
     int c4; float c8; unsigned char cc; unsigned char cd; int kind; int d4; Hit_249B10* hit; char padDC[0x14];
 } Probe_249B10;
-typedef struct { float m[16]; } Mat_249B10;
-typedef struct { char pad[0xF4]; float beam; } Wpn_249B10;
-typedef struct { char pad[0x58]; Cam_249B10* cam; char pad5C[0x3524 - 0x5C]; Wpn_249B10* wpn; } Pl_249B10;
-typedef struct { char pad[0xC]; int id; } HitData_249B10;
+typedef struct Mat_249B10 { float m[16]; } Mat_249B10;
+typedef struct Wpn_249B10 { char pad[0xF4]; float beam; } Wpn_249B10;
+typedef struct Pl_249B10 { char pad[0x58]; Cam_249B10* cam; char pad5C[0x3524 - 0x5C]; Wpn_249B10* wpn; } Pl_249B10;
+typedef struct HitData_249B10 { char pad[0xC]; int id; } HitData_249B10;
 extern "C" {
 extern char D_004A75B8[];
 float cWeapon_GetMaxRange(Wpn_249B10* w);
@@ -341,11 +341,11 @@ static inline void merge_flush_func_00249B10(void) {}
 /* merge_units: begin func_00249D00 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { void* vtable; char pad[0x20]; int kind; unsigned char b; char pad2[3]; } QtMsg;
-typedef struct { char pad[0x38]; int state; char pad3C[0x24]; float v60[4]; char pad70[0xA4]; float t; unsigned char flag; } QtState;
-typedef struct { float x; float y; } QtIn;
-typedef struct { char pad[0xDC]; unsigned char busy; } QtSub;
-typedef struct { char pad[0x320C]; int mode; char pad3210[0x100]; QtSub* sub; } QtPl;
+typedef struct QtMsg { void* vtable; char pad[0x20]; int kind; unsigned char b; char pad2[3]; } QtMsg;
+typedef struct QtState { char pad[0x38]; int state; char pad3C[0x24]; float v60[4]; char pad70[0xA4]; float t; unsigned char flag; } QtState;
+typedef struct QtIn { float x; float y; } QtIn;
+typedef struct QtSub { char pad[0xDC]; unsigned char busy; } QtSub;
+typedef struct QtPl { char pad[0x320C]; int mode; char pad3210[0x100]; QtSub* sub; } QtPl;
 extern float D_004A7580;
 #if 0 /* merge_units */
 extern "C" void cMessage_ctor_cMessageNameR(QtMsg* m, void* type);
@@ -503,8 +503,8 @@ static inline void merge_flush_func_00249F40(void) {}
 /* merge_units: begin func_0024A1C0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { void* vtable; char pad4[0x1C]; unsigned char x20; char pad21[3]; int kind; unsigned char b; char pad29[3]; } Msg_24A1C0;
-typedef struct { Msg_24A1C0 base; unsigned char x2C; char pad2D[3]; } Msg2_24A1C0;
+typedef struct Msg_24A1C0 { void* vtable; char pad4[0x1C]; unsigned char x20; char pad21[3]; int kind; unsigned char b; char pad29[3]; } Msg_24A1C0;
+typedef struct Msg2_24A1C0 { Msg_24A1C0 base; unsigned char x2C; char pad2D[3]; } Msg2_24A1C0;
 struct Sub_24A1C0 { char pad[0xDC]; unsigned char busy; };
 class Pl_24A1C0 {
 public:

@@ -33,8 +33,8 @@ static inline void merge_flush_func_0015FF90(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "vc_copy.h"
 
-typedef struct { char pad[0x20]; int* ids; int pad24; int n; } T_FFD0;
-typedef struct {
+typedef struct T_FFD0 { char pad[0x20]; int* ids; int pad24; int n; } T_FFD0;
+typedef struct S_FFD0 {
     char pad[0x48];
     int idx;
     int other;
@@ -77,8 +77,8 @@ static inline void merge_flush_func_0015FFD0(void) {}
 
 /* merge_units: begin func_001600A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x20]; int* ids; int pad24; int count; } Path_00A0;
-typedef struct { char pad[0x48]; int cur; char pad2[0x74 - 0x4C]; Path_00A0* path; } S_00A0;
+typedef struct Path_00A0 { char pad[0x20]; int* ids; int pad24; int count; } Path_00A0;
+typedef struct S_00A0 { char pad[0x48]; int cur; char pad2[0x74 - 0x4C]; Path_00A0* path; } S_00A0;
 int cPathNavigator_GetRelativePathPosition(S_00A0* self, int id)
 {
     Path_00A0* p = self->path;
@@ -179,8 +179,8 @@ static inline void merge_flush_func_00160130(void) {}
 
 /* merge_units: begin func_001601E0 */
 #pragma push /* merge_units */
-typedef struct { int pad[2]; void** items; } Reg_01E0;
-typedef struct { char pad[0x4C]; int a; int pad50; int b; } S_01E0;
+typedef struct Reg_01E0 { int pad[2]; void** items; } Reg_01E0;
+typedef struct S_01E0 { char pad[0x4C]; int a; int pad50; int b; } S_01E0;
 extern Reg_01E0* D_004FFBE0;
 void* cPathNavigator_GetLastNodeReached(S_01E0* self)
 {

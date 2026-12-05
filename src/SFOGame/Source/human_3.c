@@ -66,8 +66,8 @@ static inline void merge_flush_func_00185280(void) {} /* merge_units */
 
 /* merge_units: begin func_00185330 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x3524]; void* weapons; } H_185330;
-typedef struct { char pad[0x30]; H_185330* player; } G_185330;
+typedef struct H_185330 { char pad[0x3524]; void* weapons; } H_185330;
+typedef struct G_185330 { char pad[0x30]; H_185330* player; } G_185330;
 extern G_185330* g_LocalPlayer;
 extern void cWeapon_RemoveAllWeapons(void* w);
 extern void cWeapon_Add(void* w, int id, int a, int b, int c, int d);
@@ -101,8 +101,8 @@ static inline void merge_flush_func_00185330(void) {} /* merge_units */
 
 /* merge_units: begin func_00185410 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char base[0x18]; int size; unsigned char kind; char pad[0xF]; } Msg_5410;
-typedef struct { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; int holster; } Hum_5410;
+typedef struct Msg_5410 { void* vtable; char base[0x18]; int size; unsigned char kind; char pad[0xF]; } Msg_5410;
+typedef struct Hum_5410 { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; int holster; } Hum_5410;
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(Msg_5410*, void*);
 #endif /* merge_units */
@@ -193,8 +193,8 @@ static inline void merge_flush_func_001854E0(void) {} /* merge_units */
 
 /* merge_units: begin func_00185550 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; void* weapons; } G_185550;
-typedef union { int i; unsigned char b; } A_185550;
+typedef struct G_185550 { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; void* weapons; } G_185550;
+typedef union A_185550 { int i; unsigned char b; } A_185550;
 #if 0 /* merge_units */
 extern int g_HumanActorClassKey;
 #endif /* merge_units */
@@ -229,9 +229,9 @@ static inline void merge_flush_func_00185550(void) {} /* merge_units */
 
 /* merge_units: begin func_001855C0 */
 #pragma push /* merge_units */
-typedef struct { int pad0; int pad4; int id; int padC; } Slot_1855C0;
-typedef struct { Slot_1855C0 s[8]; char pad80[4]; unsigned char cur; } W_1855C0;
-typedef struct { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; W_1855C0* weapons; } G_1855C0;
+typedef struct Slot_1855C0 { int pad0; int pad4; int id; int padC; } Slot_1855C0;
+typedef struct W_1855C0 { Slot_1855C0 s[8]; char pad80[4]; unsigned char cur; } W_1855C0;
+typedef struct G_1855C0 { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; W_1855C0* weapons; } G_1855C0;
 #if 0 /* merge_units */
 extern G_1855C0* cGOBJ_SOBJ_convert(int handle);
 #endif /* merge_units */
@@ -271,8 +271,8 @@ static inline void merge_flush_func_001855C0(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
 
-typedef struct { void* vtable; char base[0x18]; int size; char pad20[4]; unsigned char holster; char pad25[0xB]; } Msg_185630;
-typedef struct { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; void* weapons; } G_185630;
+typedef struct Msg_185630 { void* vtable; char base[0x18]; int size; char pad20[4]; unsigned char holster; char pad25[0xB]; } Msg_185630;
+typedef struct G_185630 { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; void* weapons; } G_185630;
 #if 0 /* merge_units */
 extern int g_HumanActorClassKey;
 #endif /* merge_units */
@@ -330,7 +330,7 @@ static inline void merge_flush_func_00185630(void) {} /* merge_units */
 #pragma inline_depth(10)
 extern "C" {}
 struct Ctl_56D0 { VPAD16(a) VPAD2(b) VPAD1(c) virtual int isNet(); };
-typedef struct { char pad[0xC]; int idC; int id10; char pad14[0x18]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char pad2F[0x29]; Ctl_56D0* ctl; } Obj_56D0;
+typedef struct Obj_56D0 { char pad[0xC]; int idC; int id10; char pad14[0x18]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char pad2F[0x29]; Ctl_56D0* ctl; } Obj_56D0;
 extern "C" {
 int cNetObj_IsOwner(int id);
 void cNetHuman_CreateNetHuman(void* key, int id);
@@ -445,11 +445,11 @@ static inline void merge_flush_func_00185970(void) {} /* merge_units */
 class V58_5A { public: VPAD16(p) VPAD2(q) virtual void v18(); virtual int v19(); };
 class T_5A { public: VPAD16(p) VPAD2(q) virtual void v18(); virtual void v19(); virtual void v20();
     char pad4[0xC]; char sub10[0x40]; unsigned char b50; };
-typedef struct { char pad0[8]; int id; char padC[4]; } Slot_5A;
-typedef struct { Slot_5A slots[8]; char pad80[4]; unsigned char cur; } Weap_5A;
-typedef struct { short ids[4]; int f; } Ids_5A;
-typedef struct { char pad0[0x40]; char m40[0x40]; } Sub_5A;
-typedef struct {
+typedef struct Slot_5A { char pad0[8]; int id; char padC[4]; } Slot_5A;
+typedef struct Weap_5A { Slot_5A slots[8]; char pad80[4]; unsigned char cur; } Weap_5A;
+typedef struct Ids_5A { short ids[4]; int f; } Ids_5A;
+typedef struct Sub_5A { char pad0[0x40]; char m40[0x40]; } Sub_5A;
+typedef struct O_5A {
     char pad0[0xC]; int iC; int i10; char pad14[0x18];
     unsigned char b2C; unsigned char b2D; unsigned char b2E; char pad2F[0x11];
     float f40; char pad44[0xC]; T_5A* p50; char pad54[4]; V58_5A* o58; char pad5C[4];
@@ -727,7 +727,7 @@ static inline void merge_flush_func_001861F0(void) {} /* merge_units */
 /* merge_units: begin func_00186360 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char d[0x9C]; } Str_00186360;
+typedef struct Str_00186360 { char d[0x9C]; } Str_00186360;
 struct Req_00186360 { char pad0[0x48]; Str_00186360 s48; Str_00186360 sE4; char pad180[0x10]; };
 struct Snd_00186360 {
     void* vt;

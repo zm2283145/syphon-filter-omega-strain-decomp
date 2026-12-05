@@ -64,7 +64,7 @@ static inline void merge_flush_func_00213AC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00213B20 */
 #pragma push /* merge_units */
-typedef struct { char d[0x9C]; } LdStr_00213B20;
+typedef struct LdStr_00213B20 { char d[0x9C]; } LdStr_00213B20;
 typedef struct {
     void* vt;
     char pad4[0x1C];
@@ -74,15 +74,15 @@ typedef struct {
     LdStr_00213B20 s114;
     char pad1B0[0x10];
 } __attribute__((aligned(16))) LdSnd_00213B20;
-typedef struct {
+typedef struct LdSnd2_00213B20 {
     void* vt;
     char pad4[0x74];
     LdStr_00213B20 s78;
     LdStr_00213B20 s114;
     char pad1B0[0x20];
 } LdSnd2_00213B20;
-typedef struct { void* vtable; char base[0x20]; int kind; int arg; } LdMsg_00213B20;
-typedef struct { char pad[0x150]; char preset[0x2E0 - 0x150]; char action[1]; } Lift_00213B20;
+typedef struct LdMsg_00213B20 { void* vtable; char base[0x20]; int kind; int arg; } LdMsg_00213B20;
+typedef struct Lift_00213B20 { char pad[0x150]; char preset[0x2E0 - 0x150]; char action[1]; } Lift_00213B20;
 extern unsigned char g_IsMultiplayer;
 extern unsigned char D_005721C0;
 extern char D_004F5448[];
@@ -147,8 +147,8 @@ static inline void merge_flush_func_00213B20(void) {} /* merge_units */
 
 /* merge_units: begin func_00213C70 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char base[0x1C]; unsigned char action; char pad21[3]; int floor; unsigned char locked; char pad29[3]; } LiftMsg_f4;
-typedef struct { char pad[0x10]; int transport; char pad14[0xF8]; int nfloors; int* locks; } Lift_f4;
+typedef struct LiftMsg_f4 { void* vt; char base[0x1C]; unsigned char action; char pad21[3]; int floor; unsigned char locked; char pad29[3]; } LiftMsg_f4;
+typedef struct Lift_f4 { char pad[0x10]; int transport; char pad14[0xF8]; int nfloors; int* locks; } Lift_f4;
 extern char D_004F54C8[];
 extern void cMessage_getSOBJClassId();
 extern void cNetLockElevatorMsg_Pack();
@@ -211,7 +211,7 @@ static inline void merge_flush_func_00213D60(void) {} /* merge_units */
 
 /* merge_units: begin func_00213DC0 */
 #pragma push /* merge_units */
-typedef struct { char d[0x9C]; } LdStr_f3;
+typedef struct LdStr_f3 { char d[0x9C]; } LdStr_f3;
 typedef struct {
     void* vt;
     char pad4[0x1C];
@@ -221,8 +221,8 @@ typedef struct {
     LdStr_f3 s114;
     char pad1B0[0x10];
 } __attribute__((aligned(16))) LdSnd_f3;
-typedef struct { void* vtable; char base[0x20]; int kind; int arg; } LdMsg_f3;
-typedef struct { char pad[0x150]; char preset[1]; } Lift_f3;
+typedef struct LdMsg_f3 { void* vtable; char base[0x20]; int kind; int arg; } LdMsg_f3;
+typedef struct Lift_f3 { char pad[0x150]; char preset[1]; } Lift_f3;
 extern int cElevatorGOBJ_InsideDoorsAreClosed(Lift_f3* l);
 #if 0 /* merge_units */
 extern int cElevatorGOBJ_ToggleInsideDoors(Lift_f3* l);

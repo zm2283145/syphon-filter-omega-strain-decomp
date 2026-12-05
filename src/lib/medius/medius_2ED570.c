@@ -56,12 +56,12 @@ void AudioSetConnection(int a, int *p, int b, int c)
 /* merge_units: end func_002ED640 */
 
 /* merge_units: begin func_002ED680 */
-typedef struct { int a, b, c, time, e; } E2ED680;
+typedef struct E2ED680 { int a, b, c, time, e; } E2ED680;
 typedef struct T2ED680 {
     struct T2ED680 *next; struct T2ED680 *prev; int a; int b; char c; char p11[0x47];
     int f58; int f5C; E2ED680 *arr; int f64; int f68; int now; int f70; int f74; int f78[3];
 } T2ED680;
-typedef struct { char p[0x50]; int f50; int f54; } X2ED680;
+typedef struct X2ED680 { char p[0x50]; int f50; int f54; } X2ED680;
 extern void rt_memory_allocate_init_zero(void *, unsigned long);
 extern void *memset(void *, int, unsigned int);
 T2ED680 *CreateGrid(int a, T2ED680 *list, int b, int cap)
@@ -105,7 +105,7 @@ T2ED680 *CreateGrid(int a, T2ED680 *list, int b, int cap)
 /* merge_units: end func_002ED680 */
 
 /* merge_units: begin func_002ED838 */
-typedef struct { char pad[0x5C]; int x5C; void *x60; } S838;
+typedef struct S838 { char pad[0x5C]; int x5C; void *x60; } S838;
 extern void CleanupPlayerSet(void *);
 extern int rt_memory_free(void *pp);
 void DestroyGrid(S838 *s)

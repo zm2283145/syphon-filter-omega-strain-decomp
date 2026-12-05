@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #pragma opt_propagation off
 typedef unsigned long long u64_t;
-typedef struct { u64_t lo, hi; } GsQ;
-typedef struct {
+typedef struct GsQ { u64_t lo, hi; } GsQ;
+typedef struct RB810 {
     char pad0[0x1C];
     int w;
     int h;
@@ -120,8 +120,8 @@ static inline void merge_flush_func_0037B810(void) {}
 #pragma push /* merge_units */
 #pragma opt_propagation off
 
-typedef struct { int unk0; int unk4; int unk8; } Sub10CC;
-typedef struct {
+typedef struct Sub10CC { int unk0; int unk4; int unk8; } Sub10CC;
+typedef struct RB810_0037BD40 {
     char pad0[0x1C];
     int w;
     int h;

@@ -7,7 +7,7 @@
 /* merge_units: begin func_00147110 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { void* x0; int x4; void* x8; } S_7110;
+typedef struct S_7110 { void* x0; int x4; void* x8; } S_7110;
 extern void* g_WeaponDatabase;
 extern void WeaponDb_OnModelLoaded(void* db, int a, void* b, int c);
 void cWeaponDB_GunStreamReturn(S_7110* self, int a, int flag)
@@ -133,9 +133,9 @@ static inline void merge_flush_func_00147390(void) {}
 #pragma push /* merge_units */
 #include "fileman_entry.h"
 
-typedef struct { void* buffer; int unk4; int index; int unkC; char pad[4]; int unk14; } Obj_147400;
+typedef struct Obj_147400 { void* buffer; int unk4; int index; int unkC; char pad[4]; int unk14; } Obj_147400;
 
-typedef struct {
+typedef struct WeaponRec_147400 {
     char pad00[0x64];
     int dmg[3];
     char pad70[0xBC - 0x70];
@@ -150,9 +150,9 @@ typedef struct {
     int x13C;
 } WeaponRec_147400;
 
-typedef struct { int magic; int count; } WdbHdr_147400;
+typedef struct WdbHdr_147400 { int magic; int count; } WdbHdr_147400;
 
-typedef struct {
+typedef struct WeaponDb_147400 {
     int pad0;
     WdbHdr_147400* hdr;
     char* data;

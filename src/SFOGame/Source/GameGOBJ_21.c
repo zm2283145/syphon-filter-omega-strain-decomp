@@ -30,7 +30,7 @@ struct Src {
     virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void Refresh();
     char pad4[0xC]; Mtx xform; unsigned char dirty;
-};typedef struct { char pad[0x10]; } Elem16;
+};typedef struct Elem16 { char pad[0x10]; } Elem16;
 struct Obj;
 extern "C" {
 #if 0 /* merge_units */
@@ -43,7 +43,7 @@ void PathObj_GetPoint(PathObj* self, V* out, int idx); /* merge_units */
 
 void cMatrix_Copy_InvertRotTrans(Mtx* out, Mtx* in);
 Elem16* std_vector_cQuaternion_opIndex_uint(void* v, int i);
-int func_002181D0(void* v);
+int cArray_cQuaternion_Size(void* v);
 void cPathedGOBJ_TransformAttached(Obj* o, Mtx m, int f);
 void cPathedGOBJ_TeleportToPathPoint(Obj* self, int idx);
 }
@@ -149,8 +149,8 @@ void cPathedGOBJ_TeleportToPathPoint(Obj* self, int idx) {
     cMatrix_Copy_InvertRotTrans(&inv, GetXform(self->src));
     i = idx;
     if (idx < 0) i = 0;
-    if (i < func_002181D0(self->vecA4)) q = std_vector_cQuaternion_opIndex_uint(self->vecA4, i);
-    else q = std_vector_cQuaternion_opIndex_uint(self->vecA4, func_002181D0(self->vecA4) - 1);
+    if (i < cArray_cQuaternion_Size(self->vecA4)) q = std_vector_cQuaternion_opIndex_uint(self->vecA4, i);
+    else q = std_vector_cQuaternion_opIndex_uint(self->vecA4, cArray_cQuaternion_Size(self->vecA4) - 1);
     QToM(&mat, q);
     p.m[0][0] = mat.r[0].x; p.m[0][1] = mat.r[0].y; p.m[0][2] = mat.r[0].z;
     p.m[1][0] = mat.r[1].x; p.m[1][1] = mat.r[1].y; p.m[1][2] = mat.r[1].z;
@@ -307,14 +307,14 @@ struct Holder { char pad[0x50]; Obj_00218EA0* p50; };
 struct PathObj { char pad[0x6C]; Holder* p6C; char pad70[0x24]; Vec v94; };
 extern "C" {
 V* std_vector_cVector_opIndex(Vec* v, int i);
-int func_00219060(Vec* v);
+int cArray_cVector_Size(Vec* v);
 V* cVector_ctor_cVectorR(V* d, V* s);
 V* cVector_Transform_cMatrixR(V* v, M* m);
 }
 static inline V* At(Vec* v, int i) {
     if (i < 0) i = 0;
-    if (i < func_00219060(v)) return std_vector_cVector_opIndex(v, i);
-    return std_vector_cVector_opIndex(v, func_00219060(v) - 1);
+    if (i < cArray_cVector_Size(v)) return std_vector_cVector_opIndex(v, i);
+    return std_vector_cVector_opIndex(v, cArray_cVector_Size(v) - 1);
 }
 /* Tf is wrapped once more (Tf2) so its temp lands below Add's result on the stack */
 static inline void Tf(V* t2, V* p, M* m) { V t; cVector_ctor_cVectorR(t2, cVector_Transform_cMatrixR(cVector_ctor_cVectorR(&t, p), m)); }

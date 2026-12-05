@@ -9,8 +9,8 @@
 #include "types.h"
 #include "guiManager.h"
 
-typedef struct { char* begin; char* end; char* cap; } String;
-typedef struct { char data[0xA0]; } HogFile;     /* file object read from a HOG archive */
+typedef struct String { char* begin; char* end; char* cap; } String;
+typedef struct HogFile { char data[0xA0]; } HogFile;     /* file object read from a HOG archive */
 
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(void* list, String* s);  /* list<String>::push_back */

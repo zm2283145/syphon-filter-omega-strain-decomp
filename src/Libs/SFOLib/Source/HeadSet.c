@@ -53,7 +53,7 @@ static inline void merge_flush_func_00437440(void) {} /* merge_units */
 
 /* merge_units: begin func_00437490 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } R1Tree_00437490;
+typedef struct R1Tree_00437490 { int m0; void* m4; } R1Tree_00437490;
 extern void std_tree_pair_tNPCInfoPtr_value_compare_destroy(R1Tree_00437490* t, void* n);
 extern void operator_delete(void* p);
 R1Tree_00437490* std_tree_pair_tNPCInfoPtr_value_compare_dtor(R1Tree_00437490* t, short del)
@@ -72,8 +72,8 @@ static inline void merge_flush_func_00437490(void) {} /* merge_units */
 
 /* merge_units: begin func_004374F0 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } R1Tree_004374F0;
-typedef struct { R1Tree_004374F0 tree; } R1Own_004374F0;
+typedef struct R1Tree_004374F0 { int m0; void* m4; } R1Tree_004374F0;
+typedef struct R1Own_004374F0 { R1Tree_004374F0 tree; } R1Own_004374F0;
 #if 0 /* merge_units */
 extern void std_tree_pair_tNPCInfoPtr_value_compare_dtor(R1Tree_004374F0* t, short del);
 #endif /* merge_units */
@@ -146,7 +146,7 @@ static inline void merge_flush_func_004375D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00437600 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int value; } Entry4;
+typedef struct Entry4 { int unk0; int value; } Entry4;
 extern void* D_00583870;
 #if 0 /* merge_units */
 extern void NetGetObject(Entry4** out, void* key);
@@ -174,7 +174,7 @@ static inline void merge_flush_func_00437600(void) {} /* merge_units */
 #include "net_local_id.h"
 #pragma inline_depth(10)
 #pragma opt_dead_code off
-typedef struct { int f0; int f4; } P_437640;
+typedef struct P_437640 { int f0; int f4; } P_437640;
 #if 0 /* merge_units */
 extern unsigned char D_005723C8;
 #endif /* merge_units */
@@ -285,7 +285,7 @@ static inline void merge_flush_func_00437830(void) {} /* merge_units */
 
 /* merge_units: begin func_004378A0 */
 #pragma push /* merge_units */
-typedef struct { int max; int ver; int flags; unsigned char mode; } Prm78A0;
+typedef struct Prm78A0 { int max; int ver; int flags; unsigned char mode; } Prm78A0;
 extern int NetRegisterObjectStart(void);
 extern int NetObjectField(int* db, int offset, int size, int count, int type, Prm78A0* prm);
 extern int NetRegisterStructure(int* table, char* name, int size);
@@ -331,7 +331,7 @@ static inline void merge_flush_func_004378A0(void) {} /* merge_units */
 /* merge_units: begin cHeadSet_Record */
 #pragma push /* merge_units */
 #pragma inline_depth(10)
-typedef struct { int f0; int f4; } P_437950;
+typedef struct P_437950 { int f0; int f4; } P_437950;
 #if 0 /* merge_units */
 void NetGetObject(P_437950** out, void* s);
 #endif /* merge_units */

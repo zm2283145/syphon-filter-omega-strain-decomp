@@ -18,7 +18,7 @@ typedef struct SsoString {
     char* longData;
 } SsoString;
 
-typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
 extern unsigned int strlen(const char* s);
 extern void std_basic_string_char_char_traits_char_reserve(SsoString* str, int n);
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
@@ -70,13 +70,13 @@ void std_basic_string_char_char_traits_char_append_charP_2(String* str, int arg)
 #pragma pop /* merge_units */
 /* merge_units: end std_basic_string_char_char_traits_char_append_charP_2 */
 
-/* merge_units: begin func_0041AFE0 */
+/* merge_units: begin String_Replace_41AFE0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "string_replace_range.h"
 
 extern "C" { char D_004BF1D0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BF1F0[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_0041AFE0, D_004BF1D0, D_004BF1F0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494100, D_00494108, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_41AFE0, D_004BF1D0, D_004BF1F0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494100, D_00494108, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 #pragma pop /* merge_units */
-/* merge_units: end func_0041AFE0 */
+/* merge_units: end String_Replace_41AFE0 */

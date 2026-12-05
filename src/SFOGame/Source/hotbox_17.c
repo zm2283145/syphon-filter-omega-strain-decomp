@@ -32,7 +32,7 @@ static inline void merge_flush_func_00171B30(void) {}
 /* merge_units: begin func_00171B60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x24]; unsigned char kind; char pad2[0xB]; int arg; } F6HbEvt;
+typedef struct F6HbEvt { char pad[0x24]; unsigned char kind; char pad2[0xB]; int arg; } F6HbEvt;
 extern "C" int* cMessage_Name(F6HbEvt*);
 extern "C" int D_004EE698;
 struct F6Hb { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void Handle(int a); };
@@ -91,10 +91,10 @@ static inline void merge_flush_func_00171C40(void) {} /* merge_units */
 
 /* merge_units: begin func_00171C90 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0x1C]; unsigned char kind; char pad21[0x1F]; } Msg_1C90;
-typedef struct { char pad[0x68]; int f68; } Leaf_1C90;
-typedef struct { char pad[0x49]; unsigned char f49; char pad4A[0x4E]; PtrVec f98; } Item_1C90;
-typedef struct { char pad[0x60]; PtrVec items; char pad6C[0x24]; int f90; int f94; } Obj_1C90;
+typedef struct Msg_1C90 { void* vt; char pad[0x1C]; unsigned char kind; char pad21[0x1F]; } Msg_1C90;
+typedef struct Leaf_1C90 { char pad[0x68]; int f68; } Leaf_1C90;
+typedef struct Item_1C90 { char pad[0x49]; unsigned char f49; char pad4A[0x4E]; PtrVec f98; } Item_1C90;
+typedef struct Obj_1C90 { char pad[0x60]; PtrVec items; char pad6C[0x24]; int f90; int f94; } Obj_1C90;
 void cGOBJTriggerEventMsg_ctor(Msg_1C90* m, int type, int a, int b, Obj_1C90* src);
 int QueueMessage_cMessageR_cSystemP_int(Msg_1C90*, void*, int);
 void* cMessage_dtor(void*, short);

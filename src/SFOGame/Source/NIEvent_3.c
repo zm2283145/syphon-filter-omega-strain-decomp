@@ -18,7 +18,7 @@ static inline void merge_flush_func_00237720(void) {} /* merge_units */
 
 /* merge_units: begin func_00237780 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0x20]; signed char f24; char pad2[0x30 - 0x25]; } Msg_7780;
+typedef struct Msg_7780 { void* vt; char pad[0x20]; signed char f24; char pad2[0x30 - 0x25]; } Msg_7780;
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(Msg_7780 *, char *);
 #endif /* merge_units */
@@ -422,7 +422,7 @@ static inline void merge_flush_func_00237B50(void) {} /* merge_units */
  * cLightBundle_ctor (SpecFxDefs_231F00.c). */
 #pragma always_inline on
 #pragma inline_depth(8)
-typedef struct { float x, y, z, w; } V4_7B90;
+typedef struct V4_7B90 { float x, y, z, w; } V4_7B90;
 class Light_7B90 {
 public:
     int id;
@@ -445,7 +445,7 @@ public:
     char mtx[0x10];
     unsigned char dirty;
 };
-typedef struct { float value; char pad[0x20 - 4]; } Track_7B90;
+typedef struct Track_7B90 { float value; char pad[0x20 - 4]; } Track_7B90;
 class Ev_7B90 {
 public:
     VPAD32(a) VPAD32(b) VPAD8(c) VPAD2(d) VPAD1(e)
@@ -471,7 +471,7 @@ public:
     Track_7B90 a;
     Track_7B90 b;
 };
-typedef struct { void* vt; char pad[0x20]; int x24; char pad28[0x30 - 0x28]; } Msg_7B90;
+typedef struct Msg_7B90 { void* vt; char pad[0x20]; int x24; char pad28[0x30 - 0x28]; } Msg_7B90;
 extern "C" {
 extern char g_LightMgr[];
 extern char D_004F7C30[];
@@ -580,7 +580,7 @@ static inline void merge_flush_func_00237B90(void) {} /* merge_units */
 #include "vc_copy.h"
 #include "net_local_id.h"
 
-typedef struct {
+typedef struct LightTrack237EB0 {
     float value;
     int pad4;
     int count;
@@ -592,12 +592,12 @@ typedef struct {
     char pad1D[3];
 } LightTrack237EB0;
 
-typedef struct {
+typedef struct LightEv237EB0 {
     char pad0[0x24];
     int kind;
 } LightEv237EB0;
 
-typedef struct {
+typedef struct LightObj237EB0 {
     char pad0[0x170];
     LightTrack237EB0 a;
     LightTrack237EB0 b;

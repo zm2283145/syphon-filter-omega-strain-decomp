@@ -13,7 +13,7 @@ int sprintf(void *, const void *, ...);
 
 /* merge_units: begin func_001C3940 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int size; unsigned int base; char* cur; } PopReader_1C3940;
+typedef struct PopReader_1C3940 { int unk0; int size; unsigned int base; char* cur; } PopReader_1C3940;
 extern char D_0048B2F8[];
 extern char D_0049F030[];
 extern char g_LevelDirName[];
@@ -62,8 +62,8 @@ static inline void merge_flush_func_001C3940(void) {}
 
 /* merge_units: begin func_001C3B00 */
 #pragma push /* merge_units */
-typedef struct { int cap; int count; void** data; } Vec_1C3B00;
-typedef struct { char pad[0x10]; Vec_1C3B00* vec; } Obj_1C3B00;
+typedef struct Vec_1C3B00 { int cap; int count; void** data; } Vec_1C3B00;
+typedef struct Obj_1C3B00 { char pad[0x10]; Vec_1C3B00* vec; } Obj_1C3B00;
 extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 extern char D_0049EE88[];

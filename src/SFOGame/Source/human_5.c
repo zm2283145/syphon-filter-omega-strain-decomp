@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "v4_asm_copy.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { char pad[0x2E4]; float f2E4; char pad2E8[0x310 - 0x2E8]; V4 pos; char pad320[0x10]; V4 vel; } H_3170;
+typedef struct H_3170 { char pad[0x2E4]; float f2E4; char pad2E8[0x310 - 0x2E8]; V4 pos; char pad320[0x10]; V4 vel; } H_3170;
 #pragma peephole off
 #pragma opt_common_subs off
 #pragma opt_propagation off
@@ -58,8 +58,8 @@ struct Obj {
 };
 extern "C" void cHuman_FigurePickupLoc(M4u* out, Obj* o); /* gsynth: defined below */
 #pragma pop
-typedef struct { int w[16]; } Buf_1A3200;
-typedef struct { char pad[0x3464]; int h; } O_1A3200;
+typedef struct Buf_1A3200 { int w[16]; } Buf_1A3200;
+typedef struct O_1A3200 { char pad[0x3464]; int h; } O_1A3200;
 #if 0 /* merge_units */
 extern void cHuman_FigurePickupLoc(Buf_1A3200* b, O_1A3200* o);
 #endif /* merge_units */
@@ -94,8 +94,8 @@ static inline void merge_flush_func_001A3200(void) {} /* merge_units */
 
 /* merge_units: begin func_001A3250 */
 #pragma push /* merge_units */
-typedef struct { int w[16]; } Buf_1A3250;
-typedef struct { char pad[0x3464]; int h; } O_1A3250;
+typedef struct Buf_1A3250 { int w[16]; } Buf_1A3250;
+typedef struct O_1A3250 { char pad[0x3464]; int h; } O_1A3250;
 #if 0 /* merge_units */
 extern void cHuman_FigurePickupLoc(Buf_1A3250* b, O_1A3250* o);
 #endif /* merge_units */
@@ -497,7 +497,7 @@ static inline void V4StoreVF0_001A3980(void* d) { asm { sqc2 vf0, 0(d) } }
     }
 
 
-typedef struct { char d[0x9C]; } Str_L;
+typedef struct Str_L { char d[0x9C]; } Str_L;
 typedef struct {
     char pad0[0x48];
     Str_L s48;
@@ -523,14 +523,14 @@ typedef struct {
     char pad1B0[0x20];
 } __attribute__((aligned(16))) Snd2_L;
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) Q_L;
-typedef struct { Q_L q; Q_L p; } Plc_L;
-typedef struct { Q_L q; Q_L p; Q_L r; } Plc3_L;
+typedef struct Plc_L { Q_L q; Q_L p; } Plc_L;
+typedef struct Plc3_L { Q_L q; Q_L p; Q_L r; } Plc3_L;
 typedef struct { float m[4][4]; } __attribute__((aligned(16))) Mtx_L;
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Name_L;
-typedef struct { char pad[0x160]; int f160; } Root_L;
-typedef struct { char pad[0xC]; int fC; } Lnk_L;
-typedef struct { char pad[0x24]; int type; } Ev_L;
-typedef struct {
+typedef struct Root_L { char pad[0x160]; int f160; } Root_L;
+typedef struct Lnk_L { char pad[0xC]; int fC; } Lnk_L;
+typedef struct Ev_L { char pad[0x24]; int type; } Ev_L;
+typedef struct Phys_L {
     char pad0[0x14]; unsigned char f14; char pad15[3]; char mode[0x38 - 0x18]; int f38; char pad3C[0xDD - 0x3C];
     unsigned char bDD; char padDE[0xE4 - 0xDE]; float fE4; char padE8[0x374 - 0xE8];
     float f374; char pad378[0x3D0 - 0x378]; unsigned char b3D0; char pad3D1[2]; unsigned char b3D3;
@@ -562,7 +562,7 @@ typedef struct Act_L {
 
 #define MSG_HDR \
     void* vtable; int f04; int f08; int f0C; int f10; int f14; int f18; int f1C; signed char f20; char pad21[3]
-typedef struct { MSG_HDR; int f24; int f28; void* f2C; } Msg4_L;
+typedef struct Msg4_L { MSG_HDR; int f24; int f28; void* f2C; } Msg4_L;
 
 extern "C" {
 extern char g_Game[];

@@ -20,7 +20,7 @@ Rel* std_vector_RatingRecord_ctor(Rel* r) {
 }
 
 /* Static initializer: construct the five entries of D_00532A70. */
-void func_0033C140(void) {
+void __arraydtor_cArray_Record(void) {
     __destroy_array(D_00532A70, cArray_Record_dtor, 16, 5);
 }
 

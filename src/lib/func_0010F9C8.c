@@ -1,7 +1,7 @@
 /* _sceSifCmdIntrHdlr: libkernel SIF command interrupt handler (copies packet, dispatches sys/usr cmd). */
 typedef int u_long128 __attribute__((mode(TI)));
-typedef struct { void (*func)(void *, void *); void *arg; void *gp; } SifCmdHandler;
-typedef struct {
+typedef struct SifCmdHandler { void (*func)(void *, void *); void *arg; void *gp; } SifCmdHandler;
+typedef struct SifCmdData {
     void *buf;
     int f4;
     int f8;
@@ -10,7 +10,7 @@ typedef struct {
     SifCmdHandler *usr;
     int nusr;
 } SifCmdData;
-typedef struct { unsigned int psize:8; unsigned int dsize:24; unsigned int dest; int cid; unsigned int opt; } SifCmdHeader;
+typedef struct SifCmdHeader { unsigned int psize:8; unsigned int dsize:24; unsigned int dest; int cid; unsigned int opt; } SifCmdHeader;
 extern SifCmdData D_004E2D58;
 extern void isceSifSetDChain(void);
 

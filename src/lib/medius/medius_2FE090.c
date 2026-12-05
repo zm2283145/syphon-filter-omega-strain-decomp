@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_002FE090 */
-typedef struct { char p[5]; unsigned char f5; unsigned short f6; } B;
+typedef struct B { char p[5]; unsigned char f5; unsigned short f6; } B;
 extern unsigned char D_004908EC;
 extern int rt_msg_client_is_valid_connection(void);
 extern int rt_msg_client_is_valid_channel(B *);
@@ -30,7 +30,7 @@ int rt_msg_client_update_receive(unsigned short *a, B *b, unsigned char c)
 /* merge_units: end func_002FE090 */
 
 /* merge_units: begin func_002FE168 */
-typedef struct { unsigned char flag; char pad[3]; int x4; void (*cb)(char *, unsigned short); } S2FE168;
+typedef struct S2FE168 { unsigned char flag; char pad[3]; int x4; void (*cb)(char *, unsigned short); } S2FE168;
 extern S2FE168 D_005297E0;
 extern int rt_comm_receive_echo(int, unsigned char *, char *, unsigned short *);
 extern int rt_msg_client_map_comm_error(int);

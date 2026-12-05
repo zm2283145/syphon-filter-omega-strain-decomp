@@ -344,8 +344,8 @@ static inline void merge_flush_func_0026F110(void) {}
 
 /* merge_units: begin func_0026F1D0 */
 #pragma push /* merge_units */
-typedef struct { void* vt; int pad[8]; void* who; int pad2[3]; int whoId; int receiverId; } Evt26F1D0;
-typedef struct { int header; int receiverId; int whoId; } Arg26F1D0;
+typedef struct Evt26F1D0 { void* vt; int pad[8]; void* who; int pad2[3]; int whoId; int receiverId; } Evt26F1D0;
+typedef struct Arg26F1D0 { int header; int receiverId; int whoId; } Arg26F1D0;
 extern void* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26F1D0* e, void* obj, int a, int b);
 extern void* cMessage_dtor(void* e, short f);
@@ -425,8 +425,8 @@ AIMSG_PACK_END(0xC, D_004FF120)
 
 /* merge_units: begin func_0026F400 */
 #pragma push /* merge_units */
-typedef struct { void* vt; int pad[8]; void* who; int pad2[3]; int whoId; int receiverId; } Evt26F400;
-typedef struct { int header; int receiverId; int whoId; } Arg26F400;
+typedef struct Evt26F400 { void* vt; int pad[8]; void* who; int pad2[3]; int whoId; int receiverId; } Evt26F400;
+typedef struct Arg26F400 { int header; int receiverId; int whoId; } Arg26F400;
 
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26F400* e, void* obj, int a, int b);
@@ -480,7 +480,7 @@ static inline void merge_flush_func_0026F400(void) {}
 #pragma push /* merge_units */
 extern int D_004FF118;
 extern int cAIDisguiseTakenMsg_NetAIDisguiseTakenMsgCallback();
-typedef struct { long long buf; int a[2]; } L4E0;
+typedef struct L4E0 { long long buf; int a[2]; } L4E0;
 
 /* Registers the cAIDisguiseTakenMsg network message (field formats, then the receive
  * handler cAIDisguiseTakenMsg_NetAIDisguiseTakenMsgCallback). Returns 1 on success. */
@@ -506,8 +506,8 @@ AIMSG_PACK_END(0xC, D_004FF118)
 
 /* merge_units: begin func_0026F610 */
 #pragma push /* merge_units */
-typedef struct { void* vt; int pad[8]; void* who; unsigned char flag; char pad2[11]; int whoId; int receiverId; } Evt26F610;
-typedef struct { int header; int receiverId; int whoId; unsigned char flag; } Arg26F610;
+typedef struct Evt26F610 { void* vt; int pad[8]; void* who; unsigned char flag; char pad2[11]; int whoId; int receiverId; } Evt26F610;
+typedef struct Arg26F610 { int header; int receiverId; int whoId; unsigned char flag; } Arg26F610;
 
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26F610* e, void* obj, int a, int b);
@@ -562,7 +562,7 @@ static inline void merge_flush_func_0026F610(void) {}
 #pragma push /* merge_units */
 extern int D_004FF110;
 extern int cAIBodyMovedMsg_NetAIBodyMovedMsgCallback();
-typedef struct { long long buf; int a; char b; } L_0026F6F0;
+typedef struct L_0026F6F0 { long long buf; int a; char b; } L_0026F6F0;
 /* Registers the cAIBodyMovedMsg network message (field formats, then the receive
  * handler cAIBodyMovedMsg_NetAIBodyMovedMsgCallback). Returns 1 on success. */
 unsigned char cAIBodyMovedMsg_InitNet(void) {
@@ -596,8 +596,8 @@ AIMSG_PACK_END(0x10, D_004FF110)
 
 /* merge_units: begin func_0026F850 */
 #pragma push /* merge_units */
-typedef struct { void* vt; int pad[8]; void* who; signed char flag; char pad2[11]; int whoId; int receiverId; } Evt26F850;
-typedef struct { int header; int receiverId; int whoId; signed char flag; } Arg26F850;
+typedef struct Evt26F850 { void* vt; int pad[8]; void* who; signed char flag; char pad2[11]; int whoId; int receiverId; } Evt26F850;
+typedef struct Arg26F850 { int header; int receiverId; int whoId; signed char flag; } Arg26F850;
 
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26F850* e, void* obj, int a, int b);
@@ -652,7 +652,7 @@ static inline void merge_flush_func_0026F850(void) {}
 #pragma push /* merge_units */
 extern int D_004FF108;
 extern int cAINewAwarenessMsg_NetAINewAwarenessMsgCallback();
-typedef struct { long long buf; int a; char b; } L_0026F930;
+typedef struct L_0026F930 { long long buf; int a; char b; } L_0026F930;
 /* Registers the cAINewAwarenessMsg network message (field formats, then the receive
  * handler cAINewAwarenessMsg_NetAINewAwarenessMsgCallback). Returns 1 on success. */
 unsigned char cAINewAwarenessMsg_InitNet(void) {
@@ -688,9 +688,9 @@ AIMSG_PACK_END(0x10, D_004FF108)
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct VObj26FA90 { VPAD16(a) VPAD4(b) VPAD1(c) virtual int Check(); char pad[0x20C]; int f210; };
-typedef struct { char pad[0x58]; VObj26FA90* sub; } Obj26FA90;
-typedef struct { void* vt; int pad[8]; void* n1; void* n2; int pad2[2]; int whoId; int receiverId; } Evt26FA90;
-typedef struct { int header; int receiverId; int n1; int n2; } Arg26FA90;
+typedef struct Obj26FA90 { char pad[0x58]; VObj26FA90* sub; } Obj26FA90;
+typedef struct Evt26FA90 { void* vt; int pad[8]; void* n1; void* n2; int pad2[2]; int whoId; int receiverId; } Evt26FA90;
+typedef struct Arg26FA90 { int header; int receiverId; int n1; int n2; } Arg26FA90;
 extern "C" {
 
 extern void* cAIPathData_GetNode(int id);
@@ -755,7 +755,7 @@ static inline void merge_flush_func_0026FA90(void) {}
 #pragma push /* merge_units */
 extern int D_004FF100;
 extern int cAIDestinationReachedMsg_NetAIDestinationReachedMsgCallback();
-typedef struct { long long buf; int a; char b; } L_0026FBF0;
+typedef struct L_0026FBF0 { long long buf; int a; char b; } L_0026FBF0;
 /* Registers the cAIDestinationReachedMsg network message (field formats, then the receive
  * handler cAIDestinationReachedMsg_NetAIDestinationReachedMsgCallback). Returns 1 on success. */
 unsigned char cAIDestinationReachedMsg_InitNet(void) {
@@ -780,8 +780,8 @@ static inline void merge_flush_func_0026FBF0(void) {}
 
 /* merge_units: begin func_0026FC80 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x78]; int netId; } GFC80;
-typedef struct { char pad[0x1C]; int size; char pad2[4]; GFC80* a; GFC80* b; } EFC80;
+typedef struct GFC80 { char pad[0x78]; int netId; } GFC80;
+typedef struct EFC80 { char pad[0x1C]; int size; char pad2[4]; GFC80* a; GFC80* b; } EFC80;
 static inline void pack_FC80(EFC80* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf)
 {
     if (sz >= 0x10 && buf) {
@@ -813,9 +813,9 @@ static inline void merge_flush_func_0026FC80(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct VObj26FD50 { VPAD16(a) VPAD4(b) VPAD1(c) virtual int Check(); char pad[0x20C]; int f210; };
-typedef struct { char pad[0x58]; VObj26FD50* sub; } Obj26FD50;
-typedef struct { void* vt; int pad[8]; void* n1; void* n2; int pad2[2]; int whoId; int receiverId; } Evt26FD50;
-typedef struct { int header; int receiverId; int n1; int n2; } Arg26FD50;
+typedef struct Obj26FD50 { char pad[0x58]; VObj26FD50* sub; } Obj26FD50;
+typedef struct Evt26FD50 { void* vt; int pad[8]; void* n1; void* n2; int pad2[2]; int whoId; int receiverId; } Evt26FD50;
+typedef struct Arg26FD50 { int header; int receiverId; int n1; int n2; } Arg26FD50;
 extern "C" {
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt26FD50* e, void* obj, int a, int b);
@@ -877,7 +877,7 @@ static inline void merge_flush_func_0026FD50(void) {}
 #pragma push /* merge_units */
 extern int D_004FF0F8;
 extern int cAIWaypointReachedMsg_NetAIWaypointReachedMsgCallback();
-typedef struct { long long buf; int a; char b; } L_0026FED0;
+typedef struct L_0026FED0 { long long buf; int a; char b; } L_0026FED0;
 /* Registers the cAIWaypointReachedMsg network message (field formats, then the receive
  * handler cAIWaypointReachedMsg_NetAIWaypointReachedMsgCallback). Returns 1 on success. */
 unsigned char cAIWaypointReachedMsg_InitNet(void) {
@@ -902,8 +902,8 @@ static inline void merge_flush_func_0026FED0(void) {}
 
 /* merge_units: begin func_0026FF60 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x78]; int netId; } GFF60;
-typedef struct { char pad[0x1C]; int size; char pad2[4]; GFF60* a; GFF60* b; } EFF60;
+typedef struct GFF60 { char pad[0x78]; int netId; } GFF60;
+typedef struct EFF60 { char pad[0x1C]; int size; char pad2[4]; GFF60* a; GFF60* b; } EFF60;
 static inline void pack_FF60(EFF60* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf)
 {
     if (sz >= 0x10 && buf) {
@@ -933,8 +933,8 @@ static inline void merge_flush_func_0026FF60(void) {}
 
 /* merge_units: begin func_00270030 */
 #pragma push /* merge_units */
-typedef struct { void* vt; int pad[8]; void* who; int pad2[3]; int whoId; int receiverId; } Evt270030;
-typedef struct { int header; int receiverId; int whoId; } Arg270030;
+typedef struct Evt270030 { void* vt; int pad[8]; void* who; int pad2[3]; int whoId; int receiverId; } Evt270030;
+typedef struct Arg270030 { int header; int receiverId; int whoId; } Arg270030;
 
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt270030* e, void* obj, int a, int b);
@@ -1006,8 +1006,8 @@ static inline void merge_flush_func_00270100(void) {}
 
 /* merge_units: begin func_00270180 */
 #pragma push /* merge_units */
-typedef struct { int pad[3]; int id; } AIDeadSrc;
-typedef struct { int pad[7]; int size; int pad2; AIDeadSrc* src; } AIDeadMsg;
+typedef struct AIDeadSrc { int pad[3]; int id; } AIDeadSrc;
+typedef struct AIDeadMsg { int pad[7]; int size; int pad2; AIDeadSrc* src; } AIDeadMsg;
 #if 0 /* merge_units */
 extern void Event_PackHeader(AIDeadMsg* self, int a1, int* type, int a3, int t0, unsigned int len, int* buf);
 #endif /* merge_units */
@@ -1035,8 +1035,8 @@ static inline void merge_flush_func_00270180(void) {}
 
 /* merge_units: begin func_00270210 */
 #pragma push /* merge_units */
-typedef struct { void* vt; int pad[9]; int receiverId; int pad2; } Evt270210;
-typedef struct { int header; int receiverId; } Arg270210;
+typedef struct Evt270210 { void* vt; int pad[9]; int receiverId; int pad2; } Evt270210;
+typedef struct Arg270210 { int header; int receiverId; } Arg270210;
 
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt270210* e, void* obj, int a, int b);
@@ -1113,8 +1113,8 @@ AIMSG_PACK_END(0x8, D_004FF0E8)
 
 /* merge_units: begin func_00270390 */
 #pragma push /* merge_units */
-typedef struct { void* vt; int pad[8]; void* who; int pad2[3]; int whoId; int receiverId; } Evt270390;
-typedef struct { int header; int receiverId; int whoId; } Arg270390;
+typedef struct Evt270390 { void* vt; int pad[8]; void* who; int pad2[3]; int whoId; int receiverId; } Evt270390;
+typedef struct Arg270390 { int header; int receiverId; int whoId; } Arg270390;
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt270390* e, void* obj, int a, int b);
 #endif /* merge_units */
@@ -1171,7 +1171,7 @@ static inline void merge_flush_func_00270390(void) {}
 #pragma push /* merge_units */
 extern int D_004FF0E0;
 extern int cAIActivatedMsg_NetAIActivatedMsgCallback();
-typedef struct { long long buf; int a; char b; } L_00270470;
+typedef struct L_00270470 { long long buf; int a; char b; } L_00270470;
 /* Registers the cAIActivatedMsg network message (field formats, then the receive
  * handler cAIActivatedMsg_NetAIActivatedMsgCallback). Returns 1 on success. */
 unsigned char cAIActivatedMsg_InitNet(void) {
@@ -1204,8 +1204,8 @@ AIMSG_PACK_END(0xC, D_004FF0E0)
 
 /* merge_units: begin func_002705A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x78]; int netId; } G05A0;
-typedef struct { char pad[0x1C]; int size; char pad2[4]; G05A0* a; G05A0* b; } E05A0;
+typedef struct G05A0 { char pad[0x78]; int netId; } G05A0;
+typedef struct E05A0 { char pad[0x1C]; int size; char pad2[4]; G05A0* a; G05A0* b; } E05A0;
 int cAINodeMsg_Pack(E05A0* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf)
 {
     if (sz >= 0x10 && buf) {

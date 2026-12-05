@@ -10,7 +10,7 @@
 /* merge_units: begin func_0015D3F0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { int idx; int type; } F8Elem_15D;
+typedef struct F8Elem_15D { int idx; int type; } F8Elem_15D;
 struct F8It_15D {
     F8Elem_15D* p;
     bool operator==(const F8It_15D& o) const { return p == o.p; }
@@ -18,8 +18,8 @@ struct F8It_15D {
     F8It_15D& operator++() { p++; return *this; }
     F8Elem_15D* operator->() const { return p; }
 };
-typedef struct { char pad[0x68]; char list[4]; } F8Obj_15D;
-typedef struct { char pad[8]; F8Obj_15D** nodes; } F8Table_15D;
+typedef struct F8Obj_15D { char pad[0x68]; char list[4]; } F8Obj_15D;
+typedef struct F8Table_15D { char pad[8]; F8Obj_15D** nodes; } F8Table_15D;
 extern "C" {
 F8Obj_15D* cAIPathData_GetNode(int self);
 F8Elem_15D* std_vector_imp_tNodeLink_begin_void_2(void* c);

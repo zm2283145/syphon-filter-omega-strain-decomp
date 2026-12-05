@@ -72,7 +72,7 @@ void FindMaxValueFlt(float* a, int n, int* outIdx, float* outVal) {
 /* merge_units: end func_0031BB28 */
 
 /* merge_units: begin func_0031BB78 */
-typedef struct {
+typedef struct S_bb78 {
     int h;
     int pad[6];
     int sub[5];

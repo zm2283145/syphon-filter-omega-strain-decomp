@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { char pad[0x184]; } R_AD00;
+typedef struct R_AD00 { char pad[0x184]; } R_AD00;
 extern char D_0048BDBA[];
 extern int _sceMcCoreWritePage(int a, int b, int c, int d);
 int _sceMcpWriteClust(int a, int b, int c, int d)

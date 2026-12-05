@@ -20,7 +20,7 @@ void cGenInfoObject_DoPendingAdds(NetOwnEnt* tbl);
 void cGenInfoObject_DoPendingActDeacts(NetOwnEnt* tbl);
 void cGenInfoObject_DoPendingOwner(NetOwnEnt* tbl);
 }
-typedef struct { char pad[4]; int owner; char pad8[0x1C - 8]; NetOwnEnt* tbl; } Hdl_9390;
+typedef struct Hdl_9390 { char pad[4]; int owner; char pad8[0x1C - 8]; NetOwnEnt* tbl; } Hdl_9390;
 extern "C" void cGenInfoObject_GenInfoUpdateCallback(int id, int sess, int kind)
 {
     Hdl_9390* h;

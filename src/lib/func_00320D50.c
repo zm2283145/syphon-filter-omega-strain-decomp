@@ -1,6 +1,6 @@
 /* nciQuadrupleDecodeVoicePropSase3200: four-channel variant of nciTripleDecodeVoicePropSase3200 (medius voice/codec setup): validates four
  * contexts and buffers, runs the per-channel analysis and copies the results out. */
-typedef struct {
+typedef struct Ctx_858 {
     long magic;
     char pad8[0x10];
     unsigned char b18;
@@ -9,7 +9,7 @@ typedef struct {
     char pad20[8];
     void* x28;
 } Ctx_858;
-typedef struct {
+typedef struct Buf_858 {
     void* p0;
     int f4;
     void* p8;
@@ -20,7 +20,7 @@ typedef struct {
     unsigned short f12;
     unsigned char f14;
 } Buf_858;
-typedef struct {
+typedef struct Out_858 {
     float f0;
     float a[12];
     float b[12];

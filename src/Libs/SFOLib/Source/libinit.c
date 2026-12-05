@@ -49,7 +49,7 @@ static inline void merge_flush_func_003A61E0(void) {} /* merge_units */
 extern "C" void operator_delete(void* allocation);
 extern "C" void* std_list_cParticleDefinitionPtr_dtor(void* self, short deleteFlag);
 
-typedef struct { int pad0; int member; } Obj_3A6240;
+typedef struct Obj_3A6240 { int pad0; int member; } Obj_3A6240;
 
 extern "C" Obj_3A6240* cParticleSystem_dtor(Obj_3A6240* self, short deleteFlag)
 {

@@ -37,8 +37,8 @@ static inline void merge_flush_func_00261C00(void) {} /* merge_units */
 
 /* merge_units: begin func_00261C90 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad[0x18]; int flags; char pad2[4]; int target; char pad3[8]; } Msg_261C90;
-typedef struct { char pad[0x10]; int id; char pad14[0x18]; unsigned char state; } S_261C90;
+typedef struct Msg_261C90 { void* vtable; char pad[0x18]; int flags; char pad2[4]; int target; char pad3[8]; } Msg_261C90;
+typedef struct S_261C90 { char pad[0x10]; int id; char pad14[0x18]; unsigned char state; } S_261C90;
 extern char g_cDisableMsgClass[];
 extern char D_004E0860[];
 #if 0 /* merge_units */
@@ -209,7 +209,7 @@ static inline void AddV(cVector* r, const cVector* a, const cVector* b) {
     cVector* pr = r; const cVector* pa = a; const cVector* pb = b;
     asm volatile { lqc2 vf1, 0x0(pa); lqc2 vf2, 0x0(pb); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(pr) }
 }
-// .set noreorder: retail has no assembler-inserted nop between mfc1 and qmtc2 (same idiom as func_003E4720.c)
+// .set noreorder: retail has no assembler-inserted nop between mfc1 and qmtc2 (same idiom as cPlane_Transform_cMatrixR.c)
 static inline void ScaleV(cVector* r, const cVector* a, float s) {
     int t; const cVector* pa = a; cVector* pr = r;
     asm volatile { .set noreorder; lqc2 vf1, 0x0(pa); mfc1 t, s; qmtc2.ni t, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(pr); .set reorder }
@@ -391,7 +391,7 @@ static inline void merge_flush_func_00262460(void) {} /* merge_units */
 /* merge_units: begin func_00262470 */
 #pragma push /* merge_units */
 const float D_0048B0E0[2] = { 1.4013e-42f, 0.0f };
-typedef struct { char pad[0x60]; int v; } T262470;
+typedef struct T262470 { char pad[0x60]; int v; } T262470;
 void cFireObj_SetIntensity(T262470* p, float f) {
     p->v = (int)((float)(*(int*)D_0048B0E0) * f / 100.0f);
 }
@@ -403,7 +403,7 @@ static inline void merge_flush_func_00262470(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct VF24 { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B(); virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void f5C(int); };
-typedef struct { char pad[0xC]; int id; } Own24;
+typedef struct Own24 { char pad[0xC]; int id; } Own24;
 typedef struct Fire24 {
     void** vt; char pad4[0x5C]; int x60; char pad64[0x1C]; float x80, x84, x88; char pad8C[4];
     Own24* owner; int ownerId;

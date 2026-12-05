@@ -74,9 +74,9 @@ static inline void merge_flush_func_00274B20(void) {} /* merge_units */
 
 /* merge_units: begin game_274B60 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int marker; } E2GObj;
-typedef struct { void* vtbl; char pad04[0x1C]; unsigned char kind; char pad21[3]; int marker; } E2HudMsg;
-typedef union { int i; void* p; } E2Arg;
+typedef struct E2GObj { char pad[0xC]; int marker; } E2GObj;
+typedef struct E2HudMsg { void* vtbl; char pad04[0x1C]; unsigned char kind; char pad21[3]; int marker; } E2HudMsg;
+typedef union E2Arg { int i; void* p; } E2Arg;
 extern E2GObj* cGOBJ_SOBJ_convert(int);
 extern unsigned char g_IsMultiplayer;
 extern char D_0052ACF8[];

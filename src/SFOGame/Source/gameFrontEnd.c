@@ -10,7 +10,7 @@
 
 #pragma cplusplus on
 extern "C" {
-typedef struct { char p0[0x2409]; unsigned char busy; } O2C84B0;
+typedef struct O2C84B0 { char p0[0x2409]; unsigned char busy; } O2C84B0;
 extern volatile int g_TimerAccum;
 extern long g_TickCounter64;
 extern int g_ProfileLockDepth;
@@ -439,8 +439,8 @@ static inline void merge_flush_func_002C9020(void) {} /* merge_units */
 
 /* merge_units: begin func_002C9070 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24C]; int textIndex; } Ctx9070;
-typedef struct { char pad[0x35]; unsigned char enabled; } Obj9070;
+typedef struct Ctx9070 { char pad[0x24C]; int textIndex; } Ctx9070;
+typedef struct Obj9070 { char pad[0x35]; unsigned char enabled; } Obj9070;
 extern unsigned char g_IsMultiplayer;
 extern Ctx9070* D_004FFC04;
 extern char D_004ACC28[];
@@ -556,7 +556,7 @@ extern char* cGameSystem_GetClientPlayerName(void* tbl, int id);
 extern char g_Game[];
 extern char D_004ACF28[];
 
-typedef struct {
+typedef struct Ent9270 {
     char pad[0xB70];
     unsigned char active;
 } Ent9270;
@@ -601,7 +601,7 @@ static inline void merge_flush_func_002C9270(void) {}
 
 /* merge_units: begin func_002C9420 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x39]; char names[8][32]; char pad2[0x13C - 0x139]; int count; } Menu9420;
+typedef struct Menu9420 { char pad[0x39]; char names[8][32]; char pad2[0x13C - 0x139]; int count; } Menu9420;
 extern char* D_0048C1A0;
 #if 0 /* merge_units */
 extern int sprintf(char* buf, const char* fmt, ...);
@@ -819,7 +819,7 @@ extern char* strncpy(char*, const char*, unsigned int);
 
 extern char D_004ACF48[];
 
-typedef struct {
+typedef struct Obj9860 {
     char pad0[0x28];
     unsigned char f28;
     char pad29[0xE];
@@ -827,7 +827,7 @@ typedef struct {
     unsigned char f38;
 } Obj9860;
 
-typedef struct {
+typedef struct PStr {
     signed char len;
     char text[0x80];
 } PStr;
@@ -957,7 +957,7 @@ extern void* cSystemContainer_GetSystem(char* a, char* b);
 
 
 extern void SoundMgr_StopMusic(void* p);
-typedef struct { char pad[0x30C]; int handle; } Obj9AA0;
+typedef struct Obj9AA0 { char pad[0x30C]; int handle; } Obj9AA0;
 void FrontEnd_StopMusic(Obj9AA0* o)
 {
     void* s = cSystemContainer_GetSystem(g_Game, D_004F2CC0);

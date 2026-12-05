@@ -10,7 +10,7 @@
 #include "loose03_types.h"
 #include "AgentData_types.h"
 
-typedef struct { char data[0x30]; } Rank;
+typedef struct Rank { char data[0x30]; } Rank;
 extern char g_RankRows[];
 extern int nGlobalization_GetStringIndex(const char* s);           /* string hash */
 extern int cAgentData_GetWpnIndex(int hash);
@@ -78,7 +78,7 @@ int Script_cAgentData__RegisterRank_2(RankArgs* args) {
 
 /* merge_units: begin func_0032ECF0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x28]; } Rank_0032ECF0;
+typedef struct Rank_0032ECF0 { char pad[0x28]; } Rank_0032ECF0;
 
 /* Script native: registers rank args[0] with threshold args[1]; returns 0. */
 int Script_cAgentData__RegisterRank(AgentScriptArg* args)
@@ -102,8 +102,8 @@ int Script_cAgentData__RegisterRank(AgentScriptArg* args)
 
 /* merge_units: begin func_0032ED90 */
 #pragma push /* merge_units */
-typedef union { int i; void* p; } ScriptArg_0032ED90;
-typedef struct { char data[0x24]; } BonusReq;
+typedef union ScriptArg_0032ED90 { int i; void* p; } ScriptArg_0032ED90;
+typedef struct BonusReq { char data[0x24]; } BonusReq;
 
 extern char D_00532AA0[];
 extern void* cAgentData_Record_ctor_charP_int_charP_int_etc_2(BonusReq* req, int level, int a, int b, int c, int d);

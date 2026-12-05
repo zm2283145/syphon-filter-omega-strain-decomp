@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int size; char hdr[4]; void* first; } ListC730;
+typedef struct ListC730 { int size; char hdr[4]; void* first; } ListC730;
 #if 0 /* merge_units */
 extern void std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(void** res, ListC730* l, void** first, void** last);
 #endif /* merge_units */
@@ -42,7 +42,7 @@ static inline void merge_flush_func_002CC730(void) {}
 
 /* merge_units: begin func_002CC7B0 */
 #pragma push /* merge_units */
-typedef struct { int size; char hdr[4]; void* first; } ListC7B0;
+typedef struct ListC7B0 { int size; char hdr[4]; void* first; } ListC7B0;
 #if 0 /* merge_units */
 extern void std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(void** res, ListC7B0* l, void** first, void** last);
 #endif /* merge_units */
@@ -79,7 +79,7 @@ static inline void merge_flush_func_002CC7B0(void) {}
 /* library prototypes shared by the blocks below (C linkage) */
 #include "SFOLobby_helpers.h"
 
-typedef struct { char name[0x40]; char desc[0x80]; int text; int index; unsigned char a; unsigned char b; } LevelC820;
+typedef struct LevelC820 { char name[0x40]; char desc[0x80]; int text; int index; unsigned char a; unsigned char b; } LevelC820;
 extern char* D_0048C160[];
 static const unsigned int dat_004ACB60[20] = { 0x0, 0x1, 0x2, 0xFFFFFFFF, 0x3, 0x4, 0xFFFFFFFF, 0xFFFFFFFF, 0x5, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x6, 0x7, 0xFFFFFFFF, 0xFFFFFFFF, 0x8, 0xFFFFFFFF, 0x0, 0x0 };
 static const unsigned int dat_004ACBB0[8] = { 0x1000000, 0x10000, 0x10000, 0x1000000, 0x0, 0x0, 0x0, 0x0 };

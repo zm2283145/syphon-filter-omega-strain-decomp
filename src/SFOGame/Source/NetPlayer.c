@@ -423,8 +423,8 @@ static inline void merge_flush_func_002D8570(void) {} /* merge_units */
 
 /* merge_units: begin func_002D85D0 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x3584]; char* sub; } Own2D85D0;
-typedef struct { void* vt; char p4[0x40]; char* p44; char* p48; Own2D85D0* owner; short h50; } C2D85D0;
+typedef struct Own2D85D0 { char p0[0x3584]; char* sub; } Own2D85D0;
+typedef struct C2D85D0 { void* vt; char p4[0x40]; char* p44; char* p48; Own2D85D0* owner; short h50; } C2D85D0;
 #if 0 /* merge_units */
 extern void* const D_004DE530[];
 #endif /* merge_units */

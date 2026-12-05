@@ -5,9 +5,9 @@
  */
 
 /* merge_units: begin func_003043E8 */
-typedef struct { int type; int f4; int f8; int pad[7]; } UpnpEnt;
-typedef struct { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
-typedef struct { char pad[0x40]; char a40[16]; char a50[16]; unsigned short p60; unsigned short p62; } UpnpAddr;
+typedef struct UpnpEnt { int type; int f4; int f8; int pad[7]; } UpnpEnt;
+typedef struct UpnpObj { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
+typedef struct UpnpAddr { char pad[0x40]; char a40[16]; char a50[16]; unsigned short p60; unsigned short p62; } UpnpAddr;
 extern int rt_p2p_get_peer_address(UpnpObj *o, int peer, int mode, char *addr, unsigned short *port);
 extern int Libc_Strncmp(const char*, const char*, int);
 
@@ -85,7 +85,7 @@ int rt_p2p_find_free_peer_index(UpnpObj *o, int *out)
 /* merge_units: end func_00304618 */
 
 /* merge_units: begin func_003046C8 */
-typedef struct { int magic; char a4[0x10]; char a14[0x10]; unsigned short p24; unsigned short p26; int peer; unsigned char b2C; char pad[3]; char b30[0x40]; } UpnpRec;
+typedef struct UpnpRec { int magic; char a4[0x10]; char a14[0x10]; unsigned short p24; unsigned short p26; int peer; unsigned char b2C; char pad[3]; char b30[0x40]; } UpnpRec;
 extern int rt_p2p_get_my_peer_status(UpnpObj *o, int *type, int *idx);
 extern int rt_p2p_get_my_address(UpnpObj *o, int mode, void *a, void *b);
 #if 0 /* merge_units */
@@ -125,8 +125,8 @@ ok:
 /* merge_units: end func_003046C8 */
 
 /* merge_units: begin func_00304800 */
-typedef struct { int type; int f4; int f8; unsigned char bC, bD, bE, bF; int pad[6]; } UpnpEnt_00304800;
-typedef struct {
+typedef struct UpnpEnt_00304800 { int type; int f4; int f8; unsigned char bC, bD, bE, bF; int pad[6]; } UpnpEnt_00304800;
+typedef struct UpnpObj_00304800 {
     char pad[0x180];
     int h180;
     UpnpEnt_00304800 *ent;

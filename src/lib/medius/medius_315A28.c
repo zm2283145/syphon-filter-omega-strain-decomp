@@ -1,4 +1,4 @@
-typedef struct { int handle; int a; int b; int result; int user; } Req5A28;
+typedef struct Req5A28 { int handle; int a; int b; int result; int user; } Req5A28;
 typedef struct Obj5A28 {
     char pad0[9];
     unsigned char state;

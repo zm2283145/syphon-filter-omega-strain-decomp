@@ -46,7 +46,7 @@ static inline void merge_flush_func_003FCC50(void) {} /* merge_units */
 
 /* merge_units: begin func_003FCCC0 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } TCCC0;
+typedef struct TCCC0 { int m0; void* m4; } TCCC0;
 extern void std_tree_pair_int_value_compare_destroy_nodeP_2(TCCC0* t, void* n);
 extern void operator_delete(void* p);
 TCCC0* std_tree_pair_int_value_compare_dtor_void(TCCC0* t, short del)
@@ -65,7 +65,7 @@ static inline void merge_flush_func_003FCCC0(void) {} /* merge_units */
 
 /* merge_units: begin func_003FCD20 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } TCD20;
+typedef struct TCD20 { int m0; void* m4; } TCD20;
 extern void std_tree_pair_int_value_compare_cAllocator_pair_destroy_nodeP_3(TCD20* t, void* n);
 TCD20* std_tree_pair_int_value_compare_cAllocator_pair_dtor(TCD20* t, short del)
 {

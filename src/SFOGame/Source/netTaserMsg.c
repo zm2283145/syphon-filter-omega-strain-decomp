@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { void* vtable; char data[0x20]; unsigned char mode; char pad[3]; int unk28; char pad2[0x24]; } Visitor;
+typedef struct Visitor { void* vtable; char data[0x20]; unsigned char mode; char pad[3]; int unk28; char pad2[0x24]; } Visitor;
 
 extern char D_00504050[];
 extern char D_004DCDA0[];
@@ -37,7 +37,7 @@ static inline void merge_flush_func_0027BB00(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 typedef int u128_t __attribute__((mode(TI))); struct Vec4_27BB70 { float x, y, z, w; Vec4_27BB70() {} Vec4_27BB70(const Vec4_27BB70& o) { u128_t q; __asm__ volatile("lq %0, 0x0(%2)\n sq %0, 0x0(%1)" : "=&r"(q) : "r"(this), "r"(&o) : "memory"); } } __attribute__((aligned(16)));
-typedef struct {
+typedef struct cNetTaserMsg {
     char pad[0x24];
     unsigned char mode;
     char pad2[3];
@@ -49,7 +49,7 @@ typedef struct {
     char pad4[8];
     Vec4_27BB70 pos;
 } cNetTaserMsg;
-typedef struct { char pad[0x4C]; int kind; char pad2[0x3524 - 0x50]; int* held; } T_0027BB70;
+typedef struct T_0027BB70 { char pad[0x4C]; int kind; char pad2[0x3524 - 0x50]; int* held; } T_0027BB70;
 extern unsigned char* D_005061D0;
 extern int g_HumanActorClassKey[];
 extern "C" void cNetMsg_GetGOBJ(int* out);
@@ -126,7 +126,7 @@ static inline void merge_flush_func_0027BD30(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma opt_dead_assignments off
 
-typedef struct {
+typedef struct cNetTaserMsg_0027BDE0 {
     char pad[0x24];
     unsigned char mode;
     char pad2[3];

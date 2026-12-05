@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin medius_3024C0 */
-typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } ScfSemaParam;
-typedef struct { unsigned char ok; int f4; int f8; int sema; int f10; } ScfSem_4C0;
+typedef struct ScfSemaParam { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } ScfSemaParam;
+typedef struct ScfSem_4C0 { unsigned char ok; int f4; int f8; int sema; int f10; } ScfSem_4C0;
 extern int CreateSema(ScfSemaParam *p);
 int rt_mutex_platform_create(ScfSem_4C0 *o)
 {
@@ -26,7 +26,7 @@ int rt_mutex_platform_create(ScfSem_4C0 *o)
 
 /* merge_units: begin func_00302518 */
 #include "types.h"
-typedef struct { char pad[0xC]; int handle; } Obj;
+typedef struct Obj { char pad[0xC]; int handle; } Obj;
 extern int DeleteSema(int h);
 /* Returns 2 when o is NULL, else whether DeleteSema(o->handle) returned -1. */
 int rt_mutex_platform_destroy(Obj* o)
@@ -42,7 +42,7 @@ int rt_mutex_platform_destroy(Obj* o)
 /* merge_units: begin func_00302548 */
 /* compiler: ee-gcc 2.95 -O2 -G0 (check.py --gcc) */
 
-typedef struct { int pad[3]; int sema; } Obj_00302548;
+typedef struct Obj_00302548 { int pad[3]; int sema; } Obj_00302548;
 extern int WaitSema(int sema); /* syscall 0x44: WaitSema */
 
 /* Waits on the object's semaphore: returns 2 for NULL, 1 if WaitSema failed (-1), else 0. */
@@ -56,7 +56,7 @@ int rt_mutex_platform_lock(Obj_00302548* obj)
 /* merge_units: end func_00302548 */
 
 /* merge_units: begin func_00302578 */
-typedef struct { unsigned char ok; int f4; int f8; int sema; } ScfSem_578;
+typedef struct ScfSem_578 { unsigned char ok; int f4; int f8; int sema; } ScfSem_578;
 extern int PollSema(int s);
 int rt_mutex_platform_lock_no_block(ScfSem_578 *o, unsigned char *out)
 {
@@ -73,7 +73,7 @@ int rt_mutex_platform_lock_no_block(ScfSem_578 *o, unsigned char *out)
 /* merge_units: end func_00302578 */
 
 /* merge_units: begin func_003025E0 */
-typedef struct { int f0; int f4; int f8; int sema; } ScfObj_5E0;
+typedef struct ScfObj_5E0 { int f0; int f4; int f8; int sema; } ScfObj_5E0;
 extern int SignalSema(int s);
 int rt_mutex_platform_unlock(ScfObj_5E0 *o)
 {
@@ -106,10 +106,10 @@ SCF_LOCK_PAIR(rt_mutex_platform_end_critical_section, EnableIntc)
 /* merge_units: end func_00302670 */
 
 /* merge_units: begin medius_302698 */
-typedef struct { unsigned short f0; char pad[2]; unsigned int max; unsigned int f8; int fC; int f10; int f14; int f18; int f1C; void *f20; void *f24; void *f28; void *f2C; void *f30; void *f34; } Cfg;
-typedef struct { int a; int b; int c; } E;
-typedef struct { int f0; int f4; int f8; char pad[0x1C]; } T;
-typedef struct {
+typedef struct Cfg { unsigned short f0; char pad[2]; unsigned int max; unsigned int f8; int fC; int f10; int f14; int f18; int f1C; void *f20; void *f24; void *f28; void *f2C; void *f30; void *f34; } Cfg;
+typedef struct E { int a; int b; int c; } E;
+typedef struct T { int f0; int f4; int f8; char pad[0x1C]; } T;
+typedef struct O {
     E e[32];
     int h;
     T *tbl;
@@ -124,7 +124,7 @@ typedef struct {
     int f1B0;
     int f1B4;
 } O;
-typedef struct { unsigned short f0; int f4; int f8; int fC; int f10; int f14; int f18; int f1C; void *f20; O *f24; } P;
+typedef struct P { unsigned short f0; int f4; int f8; int fC; int f10; int f14; int f18; int f1C; void *f20; O *f24; } P;
 extern int rt_memory_allocate_init_zero(void *, int);
 extern void *memset(void *, int, unsigned int);
 extern int rt_udp_event_cb();
@@ -184,8 +184,8 @@ int rt_p2p_create(Cfg *cfg, O **out)
 /* merge_units: end medius_302698 */
 
 /* merge_units: begin func_003028E8 */
-typedef struct { int type; int f4; int f8; int pad[7]; } UpnpEnt;
-typedef struct { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
+typedef struct UpnpEnt { int type; int f4; int f8; int pad[7]; } UpnpEnt;
+typedef struct UpnpObj { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
 extern void KM_Destroy(int a);
 extern void KM_Cleanup(int a);
 extern void rt_udp_destroy(int h);
@@ -207,7 +207,7 @@ int rt_p2p_destroy(UpnpObj *o)
 /* merge_units: end func_003028E8 */
 
 /* merge_units: begin func_00302968 */
-typedef struct { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; char pad2[0x1C]; int f1B0; } UpnpObj_00302968;
+typedef struct UpnpObj_00302968 { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; char pad2[0x1C]; int f1B0; } UpnpObj_00302968;
 
 extern int rt_udp_resolve_address(int h, int a, int b);
 int rt_p2p_resolve_address(UpnpObj_00302968 *o, int a, int x)

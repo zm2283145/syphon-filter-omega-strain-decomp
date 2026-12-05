@@ -53,10 +53,10 @@ static inline void merge_flush_func_0032AEE0(void) {} /* merge_units */
 
 /* merge_units: begin func_0032AF10 */
 #pragma push /* merge_units */
-typedef struct { unsigned char lng : 1; unsigned char len : 7; } SS32;
-typedef struct { union { SS32 s; unsigned int w; } h; unsigned int size; } Str32;
-typedef struct { char p[0x48]; Str32 name; } Obj32;
-typedef struct { char p[0x4C]; Obj32 *o; } Own32;
+typedef struct SS32 { unsigned char lng : 1; unsigned char len : 7; } SS32;
+typedef struct Str32 { union { SS32 s; unsigned int w; } h; unsigned int size; } Str32;
+typedef struct Obj32 { char p[0x48]; Str32 name; } Obj32;
+typedef struct Own32 { char p[0x4C]; Obj32 *o; } Own32;
 static inline unsigned int size32(Str32 *s) { return (s->h.w & 1) ? s->size : (unsigned char)s->h.s.len; }
 int GuiKeyboard_IsCharAllowed(Own32 *arg0, int c) {
     if ((unsigned char)c == 0x20 && size32(&arg0->o->name) == 0) return 0;
@@ -105,8 +105,8 @@ static inline void merge_flush_func_0032AF70(void) {} /* merge_units */
 
 /* merge_units: begin GuiKeyboard_32AFE0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xE4]; int fE4; } S_32AFE0;
-typedef struct { char pad[0x20]; void* f20; } M_32AFE0;
+typedef struct S_32AFE0 { char pad[0xE4]; int fE4; } S_32AFE0;
+typedef struct M_32AFE0 { char pad[0x20]; void* f20; } M_32AFE0;
 char D_004B8CB8[] = "onGainFocus"; 
 #if 0 /* merge_units */
 void* GuiKeyboard_FindKey(S_32AFE0* o, int id);

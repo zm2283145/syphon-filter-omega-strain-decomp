@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/npc: 10 files, 0014DE90-0014ED00
+ * SFOGame/Source/npc: 12 files, 0014DE90-0014F1C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -53,7 +53,7 @@ char* b; off = self->mode * 20; b = (char*)(off + (int)self); m = (Mode_DEA0*)(b
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0014DEA0(void) {}
+static inline void merge_flush_func_0014DEA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014DEA0 */
 
@@ -91,7 +91,7 @@ char* b; off = self->mode * 20; b = (char*)(off + (int)self); m = (Mode_DFB0*)(b
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0014DFB0(void) {}
+static inline void merge_flush_func_0014DFB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014DFB0 */
 
@@ -158,11 +158,13 @@ LNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_3(voi
 void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_3(void* self); /* merge_units */
 #define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_3(a0) ((LNode *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_3((a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 LNode* std_list_deleter_cLookAtListItem_tail(void*);
 #endif /* merge_units */
 void* std_list_deleter_cLookAtListItem_tail(char* self); /* merge_units */
 #define std_list_deleter_cLookAtListItem_tail(a0) ((LNode *)std_list_deleter_cLookAtListItem_tail((char *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP(It*, LNode*);
@@ -170,20 +172,18 @@ void std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP(It*, LNode*);
 Word* std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP(Word* self, int value); /* merge_units */
 #define std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP(a0, a1) ((void)std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP((Word *)(a0), (int)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP(It*, LNode*);
 #endif /* merge_units */
 Word* std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP(Word* self, int value); /* merge_units */
 #define std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP(a0, a1) ((void)std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP((Word *)(a0), (int)(a1))) /* merge_units */
 
+
 int cAITarget_TestPointInViewCone(void*, V*, int, int);
 void cMessage_ctor_cMessageNameR(void*, void*);
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
-#if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
-#endif /* merge_units */
-void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
 void cNetNPCMsgs_SendMessage(void*, int, int, int, int, int, int);
 void cNPC_UpdateLookAt(Npc* self, float dt);
@@ -366,7 +366,6 @@ void cNPC_UpdateLookAt(Npc* self, float dt)
 #undef std_list_deleter_cLookAtListItem_tail /* merge_units */
 #undef std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP /* merge_units */
 #undef std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP /* merge_units */
-#undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_0014E0C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014E0C0 */
@@ -437,28 +436,31 @@ static inline void merge_flush_func_0014EE50(void) {} /* merge_units */
 
 /* merge_units: begin func_0014EE90 */
 #pragma push /* merge_units */
-typedef struct { int pad[3]; int key; } Tgt_EE90;
-typedef struct { Tgt_EE90* node; int key; } H_EE90;
-typedef struct { H_EE90 h; int pad8; int prio; } Dat_EE90;
+typedef struct Tgt_EE90 { int pad[3]; int key; } Tgt_EE90;
+typedef struct H_EE90 { Tgt_EE90* node; int key; } H_EE90;
+typedef struct Dat_EE90 { H_EE90 h; int pad8; int prio; } Dat_EE90;
 typedef struct N_EE90 { struct N_EE90* prev; struct N_EE90* next; Dat_EE90 d; } N_EE90;
-typedef struct { N_EE90* prev; N_EE90* next; } L_EE90;
-typedef struct { char pad[0x1B8]; void* list; } NPC_EE90;
+typedef struct L_EE90 { N_EE90* prev; N_EE90* next; } L_EE90;
+typedef struct NPC_EE90 { char pad[0x1B8]; void* list; } NPC_EE90;
 #if 0 /* merge_units */
 extern L_EE90* std_list_deleter_cLookAtListItem_tail(void* list);
 #endif /* merge_units */
 #define std_list_deleter_cLookAtListItem_tail(a0) ((L_EE90 *)std_list_deleter_cLookAtListItem_tail((char *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP(N_EE90** it, N_EE90* n);
 #endif /* merge_units */
-#define std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP(a0, a1) ((void)std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP((Word *)(a0), (int)(a1))) /* merge_units */
+#define std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP(a0, a1) ((void)std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP((void *)(a0), (int)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP(N_EE90** it, L_EE90* l);
 #endif /* merge_units */
-#define std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP(a0, a1) ((void)std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP((Word *)(a0), (int)(a1))) /* merge_units */
+#define std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP(a0, a1) ((void)std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP((void *)(a0), (int)(a1))) /* merge_units */
+
 
 
 static inline Tgt_EE90* H_Get(H_EE90* o)
@@ -492,10 +494,10 @@ Tgt_EE90* cNPC_GetMostDenseLookAtGobj(NPC_EE90* self)
     return best;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0014EE90(void) {}
 #undef std_list_deleter_cLookAtListItem_tail /* merge_units */
 #undef std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodeP /* merge_units */
 #undef std_list_deleter_cLookAtListItem_generic_iterator_ctor_nodebaseP /* merge_units */
+static inline void merge_flush_func_0014EE90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014EE90 */
 
@@ -508,13 +510,50 @@ typedef struct PNode { char pad[0x7C]; int kind; } PNode;
 typedef struct Self14 { char pad[0x160]; int f160; } Self14;
 typedef struct Grp { char pad[0x8]; char* arr; } Grp;
 extern char* cAIPathData_GetNode(int id);
+#if 0 /* merge_units */
 extern int* std_vector_imp_tNodeLink_begin_void(void* c);
+#endif /* merge_units */
+int * std_vector_imp_tNodeLink_begin_void(); /* merge_units */
+
+#if 0 /* merge_units */
 extern int* std_vector_imp_tNodeLink_end_void(void* c);
+#endif /* merge_units */
+int * std_vector_imp_tNodeLink_end_void(); /* merge_units */
+
+#if 0 /* merge_units */
 extern void std_vector_tNodeLink_pointer2iterator_tNodeLinkPR(It8* out, void* c, int** raw);
+#endif /* merge_units */
+void std_vector_tNodeLink_pointer2iterator_tNodeLinkPR(); /* merge_units */
+
+#if 0 /* merge_units */
 extern void std_vector_int_begin(Raw4* out, void* c);
+#endif /* merge_units */
+void std_vector_int_begin(); /* merge_units */
+
+#if 0 /* merge_units */
 extern void std_vector_int_end_void(Raw4* out, void* c);
+#endif /* merge_units */
+void std_vector_int_end_void(); /* merge_units */
+
+#if 0 /* merge_units */
 extern void cArray_int_ConstIterator_ctor(It4* out, Raw4* raw);
+#endif /* merge_units */
+Word * cArray_int_ConstIterator_ctor(); /* merge_units */
+
+#if 0 /* merge_units */
 extern void cNPC_AddLookAt(Self14* self, PNode* n, int x, float f);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct S_F240; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Who_F240; /* merge_units */
+#pragma pop /* merge_units */
+void cNPC_AddLookAt(struct S_F240* self, struct Who_F240* who, int t, float val); /* merge_units */
+#define cNPC_AddLookAt(a0, a1, a2, a3) (cNPC_AddLookAt((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
 extern Grp* D_004FFBE8;
 static inline unsigned char ne8(It8 a, It8 b) { return !(a.p == b.p); }
 static inline unsigned char ne4(It4 a, It4 b) { return !(a.p == b.p); }
@@ -556,6 +595,72 @@ void cNPC_AddLinkedNodesToLookAt(Self14* self, int kind, int path, int skip, flo
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0014EF80(void) {}
+#undef cNPC_AddLookAt /* merge_units */
+static inline void merge_flush_func_0014EF80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014EF80 */
+
+/* merge_units: begin func_0014F1C0 */
+#pragma push /* merge_units */
+void std_vector_int_end_void(Iter* out, PtrVec* v) {
+    out->p = v->data + v->count;
+}
+
+Word* cArray_int_ConstIterator_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void std_vector_int_begin(Iter* out, PtrVec* v) {
+    out->p = v->data;
+}
+
+/* End pointer of a vector of 8-byte elements. */
+int* std_vector_imp_tNodeLink_end_void(PtrVec* v) {
+    return v->data + (v->count << 1);
+}
+
+void std_vector_tNodeLink_pointer2iterator_tNodeLinkPR(Iter* out, void* self, Iter* src) {
+    out->p = src->p;
+}
+
+int* std_vector_imp_tNodeLink_begin_void(PtrVec* v) {
+    return v->data;
+}
+static inline void merge_flush_func_0014F1C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0014F1C0 */
+
+/* merge_units: begin func_0014F240 */
+#pragma push /* merge_units */
+typedef struct Who_F240 { char pad[0xC]; int id; } Who_F240;
+typedef struct Ev_F240 { Who_F240* who; int id; float val; int z; unsigned char b; } Ev_F240;
+typedef struct S_F240 { char pad[0x160]; int limit; char pad164[2]; unsigned char flag; char pad167[0x1B8 - 0x167]; char* list; } S_F240;
+void std_list_deleter_cLookAtListItem_insert(void* out, void* list, void* pos, Ev_F240* e);
+void cNPC_AddLookAt(S_F240* self, Who_F240* who, int t, float val)
+{
+    if (t >= self->limit) {
+        int m1;
+        char out[4];
+        void* pos;
+        Ev_F240 e;
+        int* p;
+        char* list;
+        *(&e.id) = -2;
+        e.who = who;
+        if (who) p = &who->id; else { m1 = -1; p = &m1; }
+        e.id = *p;
+        e.val = val;
+        e.b = 0;
+        e.z = 0;
+        list = self->list;
+        if (list) {
+            pos = list + 4;
+            std_list_deleter_cLookAtListItem_insert(out, list, &pos, &e);
+        }
+        self->flag = 1;
+    }
+}
+static inline void merge_flush_func_0014F240(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0014F240 */

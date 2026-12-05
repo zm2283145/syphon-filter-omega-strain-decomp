@@ -321,9 +321,9 @@ extern "C" void cTexMan_EndBatch(TexCache* self)
 
 /* merge_units: begin func_00382C30 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x60]; signed char f60; signed char f61; unsigned char active; } E382C30;
+typedef struct E382C30 { char p0[0x60]; signed char f60; signed char f61; unsigned char active; } E382C30;
 typedef struct N382C30 { int p0; struct N382C30* next; int key; } N382C30;
-typedef struct { char p0[4]; int state; E382C30** items; char pC[0x410]; int count; char list420[4]; } M382C30;
+typedef struct M382C30 { char p0[4]; int state; E382C30** items; char pC[0x410]; int count; char list420[4]; } M382C30;
 extern void std_list_deleter_int_generic_iterator_ctor_nodebaseP(N382C30** out, int it);
 extern int std_list_deleter_int_tail(void* list);
 extern N382C30* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_10(void* list, int off);

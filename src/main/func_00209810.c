@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { int unk0; int unk4; } Pair209;
+typedef struct Pair209 { int unk0; int unk4; } Pair209;
 
 extern void cPointer_cSkaNode_ctor_cPointerR(Pair209* dst, Pair209* src);
 extern void cSkaBlendSequenceExtents_ctor_cSkaBlendSequenceExtentsR(int* dst, int* src);

@@ -1,7 +1,7 @@
-typedef struct { char pad0[0x400]; int x400; char pad404[0x40]; int x444; } Ctx;
-typedef struct { char pad0[6]; unsigned short base; unsigned short n; } Q;
-typedef struct { int f0; int f4; char pad8[0x220]; } Ent;
-typedef struct {
+typedef struct Ctx { char pad0[0x400]; int x400; char pad404[0x40]; int x444; } Ctx;
+typedef struct Q { char pad0[6]; unsigned short base; unsigned short n; } Q;
+typedef struct Ent { int f0; int f4; char pad8[0x220]; } Ent;
+typedef struct P {
     unsigned char b0; unsigned char b1; unsigned char b2; unsigned char b3;
     int f4; int f8; char name[0xF]; char z1B;
     void *f1C; void *f20; char pad24[8]; int f2C; int f30; int f34; void *f38; void *f3C;

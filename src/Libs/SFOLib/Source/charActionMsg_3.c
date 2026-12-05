@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int words[2]; } Reader;
+typedef struct Reader { int words[2]; } Reader;
 extern unsigned int D_0055D488;
 extern int cMessage_RegisterFields(Reader* r);
 extern int NetMessageField(Reader* r, unsigned char* out, int size, int count);

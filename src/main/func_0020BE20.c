@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { char tag; } Alloc;
+typedef struct Alloc { char tag; } Alloc;
 
 extern void* std_vector_imp_cSkaTransBLEND_begin_void_2(void* other);
 extern void* std_vector_imp_cSkaTransBLEND_end_void_2(void* other);

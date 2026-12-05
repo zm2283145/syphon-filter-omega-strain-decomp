@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x104]; int count; int cur; short ids[1]; } S2BDED0;
+typedef struct S2BDED0 { char pad[0x104]; int count; int cur; short ids[1]; } S2BDED0;
 extern void GuiEquipmentModify_LoadQue(S2BDED0* s, short id);
 void GuiEquipmentModify_PrefetchQue(S2BDED0* s, int n)
 {
@@ -314,10 +314,10 @@ static inline void merge_flush_func_002BE910(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct V2BE { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual void v21(int, int); };
-typedef struct { char pad[0x14]; unsigned short flags; } W2BE;
-typedef struct { void* vt; char pad[0x10]; unsigned short flags; char pad2[0x6B]; unsigned char b81; char p82[6]; W2BE* f88; } L2BE;
-typedef struct { char pad[0x94]; L2BE* f94; char p98[0x10]; int fa8; char pad2[0x20]; W2BE* fcc; char pad3[0x34]; int f104; int f108; short h10c[1]; } O2BE;
-typedef struct { char pad[0x80]; char name[4]; } WD2BE;
+typedef struct W2BE { char pad[0x14]; unsigned short flags; } W2BE;
+typedef struct L2BE { void* vt; char pad[0x10]; unsigned short flags; char pad2[0x6B]; unsigned char b81; char p82[6]; W2BE* f88; } L2BE;
+typedef struct O2BE { char pad[0x94]; L2BE* f94; char p98[0x10]; int fa8; char pad2[0x20]; W2BE* fcc; char pad3[0x34]; int f104; int f108; short h10c[1]; } O2BE;
+typedef struct WD2BE { char pad[0x80]; char name[4]; } WD2BE;
 extern "C" {
 extern void GuiTextListWidget_Clear(L2BE*);
 extern void GuiArrayWidget_SetVisibleSize(L2BE*, int, int);

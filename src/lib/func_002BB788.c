@@ -1,4 +1,4 @@
-typedef struct { int used; char pad[0x18]; } SBB788;
+typedef struct SBB788 { int used; char pad[0x18]; } SBB788;
 extern SBB788 D_00518A08[];
 int _get_free_slot(void)
 {

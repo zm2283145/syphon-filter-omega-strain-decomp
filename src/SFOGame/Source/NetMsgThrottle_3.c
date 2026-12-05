@@ -25,7 +25,7 @@ static inline void merge_flush_func_00471F90(void) {} /* merge_units */
 extern "C" void operator_delete(void* allocation);
 extern "C" void* cLList_sMsgInfoPtr_dtor(void* self, short deleteFlag);
 
-typedef struct { int pad0; int member; } Obj_3A6240;
+typedef struct Obj_3A6240 { int pad0; int member; } Obj_3A6240;
 
 extern "C" Obj_3A6240* std_pair_int_sMsgTypeInfo_dtor(Obj_3A6240* self, short deleteFlag)
 {
@@ -241,7 +241,7 @@ static inline void merge_flush_func_00472380(void) {} /* merge_units */
 
 /* merge_units: begin func_004723A0 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } TB5C0;
+typedef struct TB5C0 { int m0; void* m4; } TB5C0;
 #if 0 /* merge_units */
 extern void std_tree_pair_int_value_compare_destroy_nodeP_6(TB5C0* t, void* n);
 #endif /* merge_units */

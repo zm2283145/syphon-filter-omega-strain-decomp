@@ -10,12 +10,12 @@
 #pragma opt_common_subs off
 #include "types.h"
 struct Stack_D390 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void Show(void* w, int ms); virtual void Hide(void* w); };
-typedef struct { int a; int b; int c; int d; } Str_D390;
-typedef struct { void* data; int count; char pad8[0x18]; } List_D390;
-typedef struct { char pad0[0x2A]; unsigned char b2A; char pad2B[0x265 - 0x2B]; unsigned char b265; char pad266[2]; int x268; } Fe_D390;
-typedef struct { char pad0[0x88]; int x88; char pad8c[0x94 - 0x8C]; unsigned char b94; char pad95[0xD0 - 0x95]; List_D390 lst; char padE8[0x108 - 0xD0 - 0x20]; void* x108; char pad10c[0x11C - 0x10C]; int x11C; int x120; } O_D390;
-typedef struct { char pad0[0x8DC]; char sub[0xC4]; int key; } Agent_D390;
-typedef struct { int key; char name[4]; } Ent_D390;
+typedef struct Str_D390 { int a; int b; int c; int d; } Str_D390;
+typedef struct List_D390 { void* data; int count; char pad8[0x18]; } List_D390;
+typedef struct Fe_D390 { char pad0[0x2A]; unsigned char b2A; char pad2B[0x265 - 0x2B]; unsigned char b265; char pad266[2]; int x268; } Fe_D390;
+typedef struct O_D390 { char pad0[0x88]; int x88; char pad8c[0x94 - 0x8C]; unsigned char b94; char pad95[0xD0 - 0x95]; List_D390 lst; char padE8[0x108 - 0xD0 - 0x20]; void* x108; char pad10c[0x11C - 0x10C]; int x11C; int x120; } O_D390;
+typedef struct Agent_D390 { char pad0[0x8DC]; char sub[0xC4]; int key; } Agent_D390;
+typedef struct Ent_D390 { int key; char name[4]; } Ent_D390;
 extern "C" {
 extern Fe_D390* D_004FFC04;
 extern char g_Game[];
@@ -191,8 +191,8 @@ extern "C" void GuiOnlineConnect_DnasRetry(O_D390* o)
 
 /* merge_units: begin func_0029D980 */
 #pragma push /* merge_units */
-typedef struct { int a[4]; } Str_D980;
-typedef struct { char pad[0x88]; int x88; char pad8c[0x11C - 0x8C]; int x11C; } O_D980;
+typedef struct Str_D980 { int a[4]; } Str_D980;
+typedef struct O_D980 { char pad[0x88]; int x88; char pad8c[0x11C - 0x8C]; int x11C; } O_D980;
 #if 0 /* merge_units */
 extern int D_004FFC04;
 #endif /* merge_units */
@@ -278,9 +278,9 @@ void GuiOnlineConnect_DisplayDNASError(O_D980* o, void* src) {
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct Stack_DAF0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void Show(void* w, int ms); virtual void Hide(void* w); };
-typedef struct { char pad[0x14]; unsigned short flags; } W_DAF0;
-typedef struct { char pad[0x88]; int x88; char pad8c[0x95 - 0x8C]; unsigned char b95; char pad96[0x108 - 0x96]; void* x108; char pad10c[0x11C - 0x10C]; int x11C; } O_DAF0;
-typedef struct { int a; int b; int c; int d; } Str_DAF0;
+typedef struct W_DAF0 { char pad[0x14]; unsigned short flags; } W_DAF0;
+typedef struct O_DAF0 { char pad[0x88]; int x88; char pad8c[0x95 - 0x8C]; unsigned char b95; char pad96[0x108 - 0x96]; void* x108; char pad10c[0x11C - 0x10C]; int x11C; } O_DAF0;
+typedef struct Str_DAF0 { int a; int b; int c; int d; } Str_DAF0;
 extern "C" {
 #if 0 /* merge_units */
 extern int D_004FFC04;

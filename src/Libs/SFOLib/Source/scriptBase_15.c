@@ -97,7 +97,7 @@ static inline void merge_flush_func_003D8ED0(void) {}
 
 /* merge_units: begin func_003D8EF0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; unsigned char flag; } Obj003D8EF0;
+typedef struct Obj003D8EF0 { char pad[0xC]; unsigned char flag; } Obj003D8EF0;
 extern void std_vector_imp_FieldDefPtr_1_ctor(Obj003D8EF0* obj, int* src, unsigned char flag);
 #if 0 /* merge_units */
 extern void std_vector_pod_int_reserve(Obj003D8EF0* obj, int value);

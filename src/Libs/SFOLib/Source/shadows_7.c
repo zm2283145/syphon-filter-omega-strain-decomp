@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int head; int value; } ListHead;
+typedef struct ListHead { int head; int value; } ListHead;
 extern void std_list_deleter_int_erase_listdeleter_listdeleter(int* out, void* list, int* value, ListHead** head);
 
 /* Calls std_list_deleter_int_erase_listdeleter_listdeleter on the list at +0x1175C with the head at +0x11760 and its value. */

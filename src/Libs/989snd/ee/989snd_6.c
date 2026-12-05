@@ -9,7 +9,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 /* 0x30-byte argument block of command 0x5C (role unknown); `flags` says which fields are valid */
-typedef struct { union { int i; long long l; } u; int d; int e; __int128 c; short f1; short f2; char p24[4]; int flags; char p2C[4]; } P3A8070;
+typedef struct P3A8070 { union { int i; long long l; } u; int d; int e; __int128 c; short f1; short f2; char p24[4]; int flags; char p2C[4]; } P3A8070;
 extern int snd_SendIOPCommandNoWait(int cmd, int size, void* data, int x, long long y);
 int snd_PlaySoundByNameVolPanPMPB_CB(int a, long long b, __int128 c, int d, int e, short f1, short f2, int x, long long y)
 {
@@ -65,8 +65,8 @@ ret:;
 /* merge_units: begin func_003A8120 */
 #pragma push /* merge_units */
 /* Command 0x60: a word plus an optional six-word block (v[0] = -1 when absent). */
-typedef struct { int v[6]; } S3A8120;
-typedef struct { int a; S3A8120 s; } P3A8120;
+typedef struct S3A8120 { int v[6]; } S3A8120;
+typedef struct P3A8120 { int a; S3A8120 s; } P3A8120;
 #if 0 /* merge_units */
 extern int snd_SendIOPCommandNoWait(int cmd, int size, void* data, int x, int y);
 #endif /* merge_units */

@@ -29,7 +29,7 @@ void ResetPlayerStatus(int a0, int a1) {
 /* merge_units: end medius_2F3228 */
 
 /* merge_units: begin func_002F3250 */
-typedef struct { short a; short b; unsigned short val; unsigned short id; } E2F3250;
+typedef struct E2F3250 { short a; short b; unsigned short val; unsigned short id; } E2F3250;
 unsigned short GetSetPreviousMessage(char* base, E2F3250* k, int v)
 {
     unsigned short id = k->id;
@@ -74,7 +74,7 @@ void DestroyPlayerSet(int handle)
 
 /* merge_units: begin medius_2F3308 */
 typedef struct L2F3308 { struct L2F3308 *prev; struct L2F3308 *next; } L2F3308;
-typedef struct { int count; L2F3308 *head; } List2F3308;
+typedef struct List2F3308 { int count; L2F3308 *head; } List2F3308;
 extern int GetRefFromSet(List2F3308 *, int);
 extern L2F3308 *CreatePlayerRef(char *);
 void AddRefToSet(List2F3308 *l, char *item)

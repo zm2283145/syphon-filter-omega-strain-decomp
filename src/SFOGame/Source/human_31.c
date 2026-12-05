@@ -7,8 +7,8 @@
 /* merge_units: begin func_0018C620 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { void* p; int id; } H_18C620;
-typedef struct { int pad0; unsigned char state; char pad5[0x3B]; int id; } O_18C620;
+typedef struct H_18C620 { void* p; int id; } H_18C620;
+typedef struct O_18C620 { int pad0; unsigned char state; char pad5[0x3B]; int id; } O_18C620;
 static inline void Make_18C620(H_18C620* h, O_18C620* o)
 {
     int* id = &o->id;
@@ -59,7 +59,7 @@ static inline void merge_flush_func_0018C6A0(void) {} /* merge_units */
 
 /* merge_units: begin func_0018C6D0 */
 #pragma push /* merge_units */
-typedef struct { Q a; Q b; Q c; } MR_18C6D0;
+typedef struct MR_18C6D0 { Q a; Q b; Q c; } MR_18C6D0;
 static inline void QCopy_18C6D0(void* d0, void* s0) { int n = 3; void* d = d0; void* s = s0;
     asm {
         .set noreorder

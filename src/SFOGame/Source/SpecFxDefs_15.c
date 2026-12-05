@@ -19,8 +19,8 @@ static inline void merge_flush_func_00235D70(void) {} /* merge_units */
 /* merge_units: begin func_00235DF0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int x0; int x4; int x8; } L_35DF0;
-typedef struct { int f0; char p4[43]; signed char f2F; char p30[48]; int f60; int f64; short f68; char p6A[6]; int f70; L_35DF0 list; unsigned char f80; char p81[0xA0 - 0x81]; int fA0; float fA4; float fA8; float fAC; float fB0; float fB4; } S_35DF0;
+typedef struct L_35DF0 { int x0; int x4; int x8; } L_35DF0;
+typedef struct S_35DF0 { int f0; char p4[43]; signed char f2F; char p30[48]; int f60; int f64; short f68; char p6A[6]; int f70; L_35DF0 list; unsigned char f80; char p81[0xA0 - 0x81]; int fA0; float fA4; float fA8; float fAC; float fB0; float fB4; } S_35DF0;
 extern char D_004DF860[];
 extern char D_004DBC70[];
 int nGobjManager_GetNextId(int*, int);
@@ -421,7 +421,7 @@ extern char D_004DF860;
 extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 
-typedef struct { int f0; char p4[43]; signed char f2F; char p30[48]; int f60; int f64; short f68; char p6A[6]; int f70; int f74; int f78; int f7C; int f80; int f84; } PS0_00236810;
+typedef struct PS0_00236810 { int f0; char p4[43]; signed char f2F; char p30[48]; int f60; int f64; short f68; char p6A[6]; int f70; int f74; int f78; int f7C; int f80; int f84; } PS0_00236810;
 char * cHumanParticleGroup_ctor(PS0_00236810 *arg0, int arg1, int arg2, int arg3, float farg0) {
     int sp9C;
     int sp98;

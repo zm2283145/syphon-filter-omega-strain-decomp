@@ -64,7 +64,7 @@ static inline void merge_flush_func_00272170(void) {} /* merge_units */
 
 /* merge_units: begin func_002721B0 */
 #pragma push /* merge_units */
-typedef struct { int* model; } Obj002721B0;
+typedef struct Obj002721B0 { int* model; } Obj002721B0;
 extern int* LoadInterface_charP_cHogFileR(int name);
 extern void cInterfaceModel_Activate(int a, int b, int c);
 #if 0 /* merge_units */
@@ -89,9 +89,9 @@ static inline void merge_flush_func_002721B0(void) {} /* merge_units */
 
 /* merge_units: begin func_00272200 */
 #pragma push /* merge_units */
-typedef struct { char p[0x20]; int f20; } H272200;
-typedef struct { char p[0x19]; unsigned char b19; char p1A[0x5A]; H272200* h; } O272200;
-typedef struct { char p[0x280]; int f280; } G272200;
+typedef struct H272200 { char p[0x20]; int f20; } H272200;
+typedef struct O272200 { char p[0x19]; unsigned char b19; char p1A[0x5A]; H272200* h; } O272200;
+typedef struct G272200 { char p[0x280]; int f280; } G272200;
 extern O272200* nHud_CreateHudElement(int a, int b);
 extern void cInterfaceElement_SetText(O272200* o, void* x);
 extern void cTextArea_SetColor(H272200* h, void* c);

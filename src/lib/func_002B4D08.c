@@ -1,7 +1,7 @@
 #include "ee_kernel_types.h"
 
-typedef struct { int status; void* func; void* stack; int stack_size; void* gp_reg; int initial_priority; int current_priority; unsigned int attr; unsigned int option; int pad[15]; } TP2B4D08;
-typedef struct { int x0; int x4; int x8; } T2B4D08;
+typedef struct TP2B4D08 { int status; void* func; void* stack; int stack_size; void* gp_reg; int initial_priority; int current_priority; unsigned int attr; unsigned int option; int pad[15]; } TP2B4D08;
+typedef struct T2B4D08 { int x0; int x4; int x8; } T2B4D08;
 extern int D_0048BD88;
 extern int D_00506644;
 extern T2B4D08 D_00506B60;

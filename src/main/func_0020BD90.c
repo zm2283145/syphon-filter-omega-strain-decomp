@@ -3,7 +3,7 @@
 /* Built at a lower optimization level (unscheduled call sequence). */
 #pragma optimization_level 1
 
-typedef struct { char pad[0xC]; unsigned char flag; } Item0C;
+typedef struct Item0C { char pad[0xC]; unsigned char flag; } Item0C;
 extern void std_vector_cSkaTransBLEND_opAssign(Item0C* dst, Item0C* src);
 
 /* Copies the base part with std_vector_cSkaTransBLEND_opAssign, then the flag byte; returns dst. */

@@ -1,5 +1,5 @@
-typedef struct { int seq; int len; char data[248]; } E3136D0;
-typedef struct { int state; int x4; int base; unsigned int count; E3136D0 e[64]; } S3136D0;
+typedef struct E3136D0 { int seq; int len; char data[248]; } E3136D0;
+typedef struct S3136D0 { int state; int x4; int base; unsigned int count; E3136D0 e[64]; } S3136D0;
 extern void *memcpy(void *, const void *, unsigned int);
 void AddSequence(S3136D0 *s, int x4, int seq, void *data, unsigned int len)
 {

@@ -10,13 +10,13 @@ typedef unsigned long fractype;
 typedef unsigned int halffractype;
 typedef double DFtype;
 typedef enum { CLASS_SNAN, CLASS_QNAN, CLASS_ZERO, CLASS_NUMBER, CLASS_INFINITY } fp_class_type;
-typedef struct {
+typedef struct fp_number_type {
     fp_class_type class;
     unsigned int sign;
     int normal_exp;
     union { fractype ll; halffractype l[2]; } fraction;
 } fp_number_type;
-typedef union { DFtype value; fractype value_raw; } FLO_union_type;
+typedef union FLO_union_type { DFtype value; fractype value_raw; } FLO_union_type;
 extern void SoftFloat_UnpackDouble(FLO_union_type* src, fp_number_type* dst);
 extern DFtype SoftFloat_PackDouble(fp_number_type* src);
 static __inline__ int isnan_(fp_number_type* x) { return x->class == CLASS_SNAN || x->class == CLASS_QNAN; }
@@ -154,7 +154,7 @@ DFtype SoftFloat_DoubleDivide(DFtype arg_a, DFtype arg_b)
 /* merge_units: end func_0011C4F0 */
 
 /* merge_units: begin libgcc_11C630 */
-typedef struct {
+typedef struct fp_number_type_c_11C630 {
     fp_class_type class;
     unsigned int sign;
     int normal_exp;
@@ -317,7 +317,7 @@ __asm__(".set nomove\n"
         "dpcmp = SoftFloat_UnpackAndCompare\n");
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
-typedef union { double value; struct { __uint32_t lsw; __uint32_t msw; } parts; } ieee_double_shape_type;
+typedef union ieee_double_shape_type { double value; struct { __uint32_t lsw; __uint32_t msw; } parts; } ieee_double_shape_type;
 #define EXTRACT_WORDS(ix0,ix1,d) do { ieee_double_shape_type ew_u; ew_u.value = (d); (ix0) = ew_u.parts.msw; (ix1) = ew_u.parts.lsw; } while (0)
 #define GET_HIGH_WORD(i,d) do { ieee_double_shape_type gh_u; gh_u.value = (d); (i) = gh_u.parts.msw; } while (0)
 #define GET_LOW_WORD(i,d) do { ieee_double_shape_type gl_u; gl_u.value = (d); (i) = gl_u.parts.lsw; } while (0)
@@ -456,7 +456,7 @@ __int32_t __ieee754_rem_pio2(double x, double *y)
 /* merge_units: end func_0011CA20 */
 
 /* merge_units: begin func_0011CFD8 */
-typedef union { float value; unsigned int word; } ieee_float_shape_type;
+typedef union ieee_float_shape_type { float value; unsigned int word; } ieee_float_shape_type;
 #define GET_FLOAT_WORD(i,d) do { ieee_float_shape_type gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 #define SET_FLOAT_WORD(d,i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 extern float Math_Sqrtf(float x);

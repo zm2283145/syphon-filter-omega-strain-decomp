@@ -47,7 +47,7 @@ extern "C" void cXformNode_UpdateSelf(Xform_EE10* x);
 #define cXformNode_UpdateSelf(a0) (cXformNode_UpdateSelf((Xform_ED40 *)(a0))) /* merge_units */
 
 extern "C" void nMatrix_Multiply_NonTransposedMatrices(void* a, void* b, void* c);
-extern "C" void func_0036F090(void* a, void* b, void* c);
+extern "C" void Transform_cMatrixR_cMatrixR_cMatrixR(void* a, void* b, void* c);
 extern "C" void cMatrix_opAssign(void* d, void* s);
 extern "C" void cXformNode_UpdateAncestorsAndSelf(Xform_EE10* x)
 {
@@ -62,7 +62,7 @@ extern "C" void cXformNode_UpdateAncestorsAndSelf(Xform_EE10* x)
                     cXformNode_UpdateSelf(h);
                     h->dirty = 0;
                 }
-                if (g->parent) func_0036F090(g->world, g->local, g->parent->world);
+                if (g->parent) Transform_cMatrixR_cMatrixR_cMatrixR(g->world, g->local, g->parent->world);
                 else cMatrix_opAssign(g->world, g->local);
                 g->dirty = 0;
             }

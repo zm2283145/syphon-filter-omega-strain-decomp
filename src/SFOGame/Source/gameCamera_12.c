@@ -9,7 +9,7 @@
 #include "types.h"
 
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 a; V4 b; } VP;
+typedef struct VP { V4 a; V4 b; } VP;
 
 extern char D_004DA470[], D_004DA580[], D_004DAD90[], D_004DAD70[], D_004DA440[], D_004DA410[], D_004DA3E0[], D_004DA2F0[];
 extern char g_IdentityMatrix[];

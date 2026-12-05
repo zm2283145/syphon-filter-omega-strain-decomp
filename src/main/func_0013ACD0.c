@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct AcNode { struct AcNode* prev; struct AcNode* next; void* obj; } AcNode;
-typedef struct { AcNode* n; } AcIter;
-typedef struct { void* a; AcNode* first; } AcList;
-typedef struct {
+typedef struct AcIter { AcNode* n; } AcIter;
+typedef struct AcList { void* a; AcNode* first; } AcList;
+typedef struct AcOwner {
     char pad0[0x30];
     char list[4];
     char x34[4];

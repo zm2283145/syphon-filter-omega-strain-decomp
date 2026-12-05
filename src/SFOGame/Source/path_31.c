@@ -64,7 +64,7 @@ DEFINE_VTABLE_CHAIN_DTOR2_PV(cInsertList_cNodeIndex_cStartNode_dtor, D_004D9730,
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vslot_pad.h"
-typedef union { __int128 q; float f[4]; } CxRuV4;
+typedef union CxRuV4 { __int128 q; float f[4]; } CxRuV4;
 struct CxRuMtx { CxRuV4 rows[4];CxRuV4* Pos(){return rows+3;} };
 struct CxRuActor { VPAD32(a) VPAD16(b) VPAD8(c) VPAD2(d) VPAD1(e)
     virtual CxRuMtx Matrix();

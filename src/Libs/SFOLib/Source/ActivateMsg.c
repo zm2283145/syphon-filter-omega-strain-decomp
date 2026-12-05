@@ -7,9 +7,9 @@
 /* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_14 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char unused; } Alloc0041BCE0; /* empty allocator object passed by value */
-typedef struct { unsigned long long isLong : 1; unsigned long long size : 7; } Short0041BCE0;
-typedef union { unsigned int flags; Short0041BCE0 s; struct { int f0; int length; char* data; } l; } Str0041BCE0;
+typedef struct Alloc0041BCE0 { char unused; } Alloc0041BCE0; /* empty allocator object passed by value */
+typedef struct Short0041BCE0 { unsigned long long isLong : 1; unsigned long long size : 7; } Short0041BCE0;
+typedef union Str0041BCE0 { unsigned int flags; Short0041BCE0 s; struct { int f0; int length; char* data; } l; } Str0041BCE0;
 extern void std_basic_string_char_char_traits_char_do_replace(Str0041BCE0* str, int pos, int count, int a, int b, Alloc0041BCE0 alloc);
 /* Forward (0, size) of the string to std_basic_string_char_char_traits_char_do_replace. */
 void std_basic_string_char_char_traits_char_assign_charP_charP_intP_14(Str0041BCE0* s, int a, int b)

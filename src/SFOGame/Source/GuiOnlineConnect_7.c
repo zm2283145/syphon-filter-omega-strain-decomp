@@ -7,8 +7,8 @@
 /* merge_units: begin func_0029DE70 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int a[4]; } S29D;
-typedef struct { char pad[0x94]; unsigned char b94; } O29D;
+typedef struct S29D { int a[4]; } S29D;
+typedef struct O29D { char pad[0x94]; unsigned char b94; } O29D;
 extern int Gui_Manager(void);
 extern void* GuiManager_OpenGui(int, char*, char*);
 extern int Gui_Canvas(void);

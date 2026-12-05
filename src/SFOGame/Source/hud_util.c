@@ -9,7 +9,7 @@
 #include "types.h"
 #pragma global_optimizer off
 typedef union ScriptArg { int i; float f; void* p; } ScriptArg;
-typedef struct { float v; float pad[3]; } E_0ED0;
+typedef struct E_0ED0 { float v; float pad[3]; } E_0ED0;
 extern E_0ED0 D_004F8190[], D_004F8194[], D_004F8198[], D_004F819C[];
 extern unsigned char D_004F8230;
 static inline void SetNVLockColor_0ED0(int idx, float f, int b, int g, int r)
@@ -42,7 +42,7 @@ int Script_SetNVLockColor(ScriptArg* args)
 
 /* merge_units: begin func_00260FB0 */
 #pragma push /* merge_units */
-typedef struct { float v; float pad[3]; } B5fEnt;
+typedef struct B5fEnt { float v; float pad[3]; } B5fEnt;
 extern B5fEnt D_004F80F0[];
 extern B5fEnt D_004F80F4[];
 extern B5fEnt D_004F80F8[];

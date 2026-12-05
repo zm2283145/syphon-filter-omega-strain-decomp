@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 lo, hi; } Box;
+typedef struct Box { V4 lo, hi; } Box;
 unsigned char cBox_Intersects(Box* a, Box* b) {
     V4* ahi = &a->hi;
     V4* bhi = &b->hi;

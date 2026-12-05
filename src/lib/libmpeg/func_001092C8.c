@@ -1,6 +1,6 @@
-typedef struct { char pad[0x10]; int x10; int x14; long x18; long x20; } Ctx92C8;
-typedef struct { char pad[0x98]; int x98; int x9C; unsigned long xA0; char p1[0x20]; int xC8; int xCC; int xD0; int xD4; int xD8; int xDC; int xE0; int xE4; int xE8; char p2[0x784]; Ctx92C8 *x870; } Mpeg92C8;
-typedef struct { char pad[0x28]; int x28; char p1[0x18]; int x44; int x48; int x4C; int x50; int x54; int x58; int x5C; int x60; } Pic92C8;
+typedef struct Ctx92C8 { char pad[0x10]; int x10; int x14; long x18; long x20; } Ctx92C8;
+typedef struct Mpeg92C8 { char pad[0x98]; int x98; int x9C; unsigned long xA0; char p1[0x20]; int xC8; int xCC; int xD0; int xD4; int xD8; int xDC; int xE0; int xE4; int xE8; char p2[0x784]; Ctx92C8 *x870; } Mpeg92C8;
+typedef struct Pic92C8 { char pad[0x28]; int x28; char p1[0x18]; int x44; int x48; int x4C; int x50; int x54; int x58; int x5C; int x60; } Pic92C8;
 static const unsigned int dat_00485F70[16] = { 0x2, 0x0, 0x2, 0x0, 0x2, 0x3, 0x2, 0x3, 0x0, 0x0, 0x0, 0x0, 0x2, 0x4, 0x0, 0x6 };
 extern void _getPtsDtsFlags(Mpeg92C8 *, Pic92C8 *, void *, void *, void *);
 extern int _isOutSizeOK(Mpeg92C8 *, Pic92C8 *);

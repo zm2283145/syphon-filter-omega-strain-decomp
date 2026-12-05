@@ -12,12 +12,12 @@
 #include "vector_destroy_dtor.h"
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_00462CE0, func_00461FA0, D_004C2568)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(func_00462CE0, std_vector_deleter_tQuip_clear_void, D_004C2568)
 static inline void merge_flush_func_00462CE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00462CE0 */
 
-/* merge_units: begin func_00462DD0 */
+/* merge_units: begin Vector_Clear_462DD0 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -27,12 +27,12 @@ static inline void merge_flush_func_00462CE0(void) {} /* merge_units */
 
 #include "loose05_types.h"
 
-void func_00462DD0(Word4* self) {
+void Vector_Clear_462DD0(Word4* self) {
     self->unk04 = 0;
 }
 static inline void merge_flush_func_00462DD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00462DD0 */
+/* merge_units: end Vector_Clear_462DD0 */
 
 /* merge_units: begin func_00462DE0 */
 #pragma push /* merge_units */

@@ -142,9 +142,9 @@ static inline void merge_flush_func_003D6680(void) {} /* merge_units */
 
 /* merge_units: begin func_003D6730 */
 #pragma push /* merge_units */
-typedef struct { int val; char* name; int pad; } E6730;
-typedef struct { char* name; int pad; int count; E6730* ents; } S6730;
-typedef struct { char pad[0xA8]; int* cur; } W6730;
+typedef struct E6730 { int val; char* name; int pad; } E6730;
+typedef struct S6730 { char* name; int pad; int count; E6730* ents; } S6730;
+typedef struct W6730 { char pad[0xA8]; int* cur; } W6730;
 #if 0 /* merge_units */
 extern void ScriptFileBuff_put(W6730* w, int n);
 #endif /* merge_units */
@@ -198,9 +198,9 @@ static inline void merge_flush_func_003D6730(void) {} /* merge_units */
 
 /* merge_units: begin func_003D68B0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xA8]; int* cursor; } Writer;
-typedef struct { char* name; int pad4; int key; } Item;
-typedef struct {
+typedef struct Writer { char pad[0xA8]; int* cursor; } Writer;
+typedef struct Item { char* name; int pad4; int key; } Item;
+typedef struct Obj {
     char pad0[8]; int nItems; Item** items; char pad10[0x18];
     int nKeys; int* keys; char pad30[0x10]; int key40;
 } Obj;
@@ -330,8 +330,8 @@ static inline void merge_flush_func_003D6B40(void) {} /* merge_units */
 
 /* merge_units: begin func_003D6BE0 */
 #pragma push /* merge_units */
-typedef struct { const char* name; } E6BE0;
-typedef struct { int m0; int m4; int m8; int* mC; } T6BE0;
+typedef struct E6BE0 { const char* name; } E6BE0;
+typedef struct T6BE0 { int m0; int m4; int m8; int* mC; } T6BE0;
 extern E6BE0** std_vector_FieldDefPtr_opIndex_uint(int* list, int i);
 extern int String_CompareNoCase(const char* a, const char* b);
 int ClassDef_findField(T6BE0* self, const char* name)

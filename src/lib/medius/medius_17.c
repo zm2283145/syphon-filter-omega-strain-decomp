@@ -6,8 +6,8 @@
 
 /* merge_units: begin medius_2DB8E8 */
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
-typedef struct { int type; unsigned int slot; unsigned int id; int x0C; } MsgDB8E8;
-typedef struct { char x0[6]; unsigned short base; unsigned short cnt; unsigned short first; unsigned short num; } RangeDB8E8;
+typedef struct MsgDB8E8 { int type; unsigned int slot; unsigned int id; int x0C; } MsgDB8E8;
+typedef struct RangeDB8E8 { char x0[6]; unsigned short base; unsigned short cnt; unsigned short first; unsigned short num; } RangeDB8E8;
 extern unsigned int D_0048C450;
 extern int D_0048C464;
 extern int D_0048C47C;
@@ -103,14 +103,14 @@ void NetClientLeaves(unsigned int slot, unsigned int id)
 /* merge_units: end medius_2DB8E8 */
 
 /* merge_units: begin func_002DBBF8 */
-typedef struct {
+typedef struct Player {
     char pad0[0x14];
     enum { S0, S1, S2, S3, S4, S5 } state;
     char pad18[0x24 - 0x18];
     int f24;
 } Player;
 
-typedef struct {
+typedef struct Msg {
     unsigned int slot;
     int id;
     int ctx;
@@ -304,7 +304,7 @@ Codec *CreateCodec(int owner, int type, int mode)
 /* merge_units: end func_002DBD58 */
 
 /* merge_units: begin medius_2DC1F0 */
-typedef struct { char pad[0x24]; void (*cb)(int); char pad2[0x14]; int arg; } XC1F0;
+typedef struct XC1F0 { char pad[0x24]; void (*cb)(int); char pad2[0x14]; int arg; } XC1F0;
 extern void rt_memory_free(XC1F0** pp);
 void DestroyCodec(XC1F0* p)
 {

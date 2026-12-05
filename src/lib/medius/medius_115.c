@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_0046C0B0 */
-typedef struct { char pad[0x18]; int f18; } P;
+typedef struct P { char pad[0x18]; int f18; } P;
 extern short D_00497CC0;
 extern int D_00497CC4;
 extern int D_00497CE8;

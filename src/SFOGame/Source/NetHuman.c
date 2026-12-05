@@ -122,7 +122,7 @@ static inline void merge_flush_func_002D1D50(void) {} /* merge_units */
 
 /* merge_units: begin func_002D1D80 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; void* h; unsigned char done; } Obj1D80;
+typedef struct Obj1D80 { char pad[0x24]; void* h; unsigned char done; } Obj1D80;
 extern int NetRequestObjectPrivateOwnership(void* h);
 void cNetHuman_Activate(Obj1D80* o)
 {
@@ -142,9 +142,9 @@ static inline void merge_flush_func_002D1D80(void) {} /* merge_units */
  */
 
 #include "net_owner.h"
-typedef struct { char pad[0x3584]; void* link; } Obj1DC0;
-typedef struct { char pad[0x1C]; char ref[8]; int owner; unsigned char b28; unsigned char b29; char pad2[2]; int netId; } Sess1DC0;
-typedef struct { char pad[4]; int owner; char pad2[0x14]; Sess1DC0* sess; } Hdl1DC0;
+typedef struct Obj1DC0 { char pad[0x3584]; void* link; } Obj1DC0;
+typedef struct Sess1DC0 { char pad[0x1C]; char ref[8]; int owner; unsigned char b28; unsigned char b29; char pad2[2]; int netId; } Sess1DC0;
+typedef struct Hdl1DC0 { char pad[4]; int owner; char pad2[0x14]; Sess1DC0* sess; } Hdl1DC0;
 extern unsigned char D_0051F080;
 extern Obj1DC0* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 extern void cAimWeapon_Creation(void* ref, Obj1DC0* o);
@@ -184,10 +184,10 @@ static inline void merge_flush_func_002D1DC0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D1F00 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x3584]; void* link; } Obj1F00;
-typedef struct { char pad[0x10]; void* val; } Ent1F00;
-typedef struct { char pad[0x1C]; char ref[8]; int owner; unsigned char b28; unsigned char b29; char pad2[2]; int netId; } Sess1F00;
-typedef struct { char pad[4]; int owner; char pad2[0x14]; Sess1F00* sess; } Hdl1F00;
+typedef struct Obj1F00 { char pad[0x3584]; void* link; } Obj1F00;
+typedef struct Ent1F00 { char pad[0x10]; void* val; } Ent1F00;
+typedef struct Sess1F00 { char pad[0x1C]; char ref[8]; int owner; unsigned char b28; unsigned char b29; char pad2[2]; int netId; } Sess1F00;
+typedef struct Hdl1F00 { char pad[4]; int owner; char pad2[0x14]; Sess1F00* sess; } Hdl1F00;
 #if 0 /* merge_units */
 extern Obj1F00* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 #endif /* merge_units */
@@ -249,7 +249,7 @@ static inline void merge_flush_func_002D1F00(void) {} /* merge_units */
 
 /* merge_units: begin func_002D1FF0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct NetHuman1FF0 {
     unsigned char f00, f01; char p02[2];
     int f04;
     int f08;
@@ -330,7 +330,7 @@ static inline void merge_flush_func_002D1FF0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D2110 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; int id; unsigned char active; } Obj2110;
+typedef struct Obj2110 { char pad[0x24]; int id; unsigned char active; } Obj2110;
 extern int NetReleaseObjectPrivateOwnership(int id);
 void cNetHuman_Deactivate(Obj2110* o)
 {
@@ -343,7 +343,7 @@ static inline void merge_flush_func_002D2110(void) {} /* merge_units */
 
 /* merge_units: begin func_002D2210 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; int id; } Obj2210;
+typedef struct Obj2210 { char pad[0x24]; int id; } Obj2210;
 unsigned char func_002D2210(Obj2210* o)
 {
     return NetOwner_IsMine(o->id);

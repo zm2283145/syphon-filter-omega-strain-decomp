@@ -27,8 +27,8 @@ static inline void merge_flush_func_00198AD0(void) {}
 
 /* merge_units: begin func_00198AF0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x40]; int key; } MotionGroup;
-typedef struct { MotionGroup* group; int key; } MotionKey;
+typedef struct MotionGroup { char pad[0x40]; int key; } MotionGroup;
+typedef struct MotionKey { MotionGroup* group; int key; } MotionKey;
 /* Build a key handle: the group is set only when its key is unassigned (-1). */
 MotionKey* cSkaPlaybackGroupId_ctor_cSkaAnimR(MotionKey* out, MotionGroup* group)
 {
@@ -146,8 +146,8 @@ float cSkaPlaybackGroup_Weight(char* self); /* gsynth: defined below */
 #endif /* merge_units */
 float cSkaPlaybackGroup_Weight(); /* merge_units */
 
-typedef struct { char pad[0xE8]; char map[1]; } Table198;
-typedef struct { char pad[0x3C]; char ref[1]; } Obj198;
+typedef struct Table198 { char pad[0xE8]; char map[1]; } Table198;
+typedef struct Obj198 { char pad[0x3C]; char ref[1]; } Obj198;
 
 extern Table198* Deque_Back(void* ref);
 #if 0 /* merge_units */
@@ -188,10 +188,10 @@ static inline void merge_flush_func_00198CF0(void) {}
 /* merge_units: begin func_00198D00 */
 #pragma push /* merge_units */
 #pragma opt_common_subs off
-typedef struct { void* p; int id; } H_198D00;
+typedef struct H_198D00 { void* p; int id; } H_198D00;
 typedef struct L_198D00 { int pad0; struct L_198D00* next; void* item; } L_198D00;
-typedef struct { L_198D00* n; } It_198D00;
-typedef struct { int raw; } RIt_198D00;
+typedef struct It_198D00 { L_198D00* n; } It_198D00;
+typedef struct RIt_198D00 { int raw; } RIt_198D00;
 extern void std_list_deleter_voidPtr_begin_void_2(RIt_198D00* out, void* self);
 extern void std_list_deleter_voidPtr_end_void_2(RIt_198D00* out, void* self);
 extern void std_list_cSkaPlaybackGroupPtr_generic_iterator_1_ctor(It_198D00* out, int raw);
@@ -251,9 +251,9 @@ static inline void merge_flush_func_00198DD0(void) {} /* merge_units */
 
 /* merge_units: begin func_00198E00 */
 #pragma push /* merge_units */
-typedef struct { void* p; int id; } H_198E00;
-typedef struct { char pad[0x40]; int id; } N_198E00;
-typedef struct { int id; int pad4; int kind; N_198E00** node; } R_198E00;
+typedef struct H_198E00 { void* p; int id; } H_198E00;
+typedef struct N_198E00 { char pad[0x40]; int id; } N_198E00;
+typedef struct R_198E00 { int id; int pad4; int kind; N_198E00** node; } R_198E00;
 static inline void Make_198E00(H_198E00* h, N_198E00* o)
 {
     h->p = (o->id == -1) ? o : 0;

@@ -134,7 +134,7 @@ static inline void merge_flush_func_00251060(void) {} /* merge_units */
 
 /* merge_units: begin func_00251290 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int fx0; int fx1; void* s0; void* s1; } Obj_251290;
+typedef struct Obj_251290 { char pad[0xC]; int fx0; int fx1; void* s0; void* s1; } Obj_251290;
 extern void cSystem_ActualScheduleDelete(int fx, float t);
 extern void cInterfaceElement_Destroy(void* s);
 extern void operator_delete(void* p);

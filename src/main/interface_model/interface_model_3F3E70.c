@@ -10,8 +10,8 @@
 /* merge_units: begin func_003F3E70 */
 #pragma push /* merge_units */
 /* cKeyframeAnimation_float_Update: piecewise-linear curve evaluation (interface_model area). */
-typedef struct { float t; float v; } Key;
-typedef struct {
+typedef struct Key { float t; float v; } Key;
+typedef struct Curve {
     char pad0[0x18];
     int cur;
     float* out;
@@ -71,8 +71,8 @@ static inline void merge_flush_func_003F3E70(void) {}
 
 /* merge_units: begin func_003F3FC0 */
 #pragma push /* merge_units */
-typedef struct { float t; float pad; } Key3F3FC0;
-typedef struct { char pad[0x24]; int count; Key3F3FC0* keys; } List3F3FC0;
+typedef struct Key3F3FC0 { float t; float pad; } Key3F3FC0;
+typedef struct List3F3FC0 { char pad[0x24]; int count; Key3F3FC0* keys; } List3F3FC0;
 float cKeyframeAnimation_float_NumFrames(List3F3FC0* l)
 {
     int n = l->count;

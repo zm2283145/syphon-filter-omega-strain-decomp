@@ -95,7 +95,7 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* me
 #pragma push
 #pragma cplusplus on
 typedef struct ListNode_383150 ListNode_383150;
-typedef struct {
+typedef struct List_383150 {
     int size;
     ListNode_383150* sentinelPrev;
     ListNode_383150* first;

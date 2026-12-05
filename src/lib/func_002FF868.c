@@ -1,5 +1,5 @@
-typedef struct { char b[16]; } K16;
-typedef struct {
+typedef struct K16 { char b[16]; } K16;
+typedef struct O {
     unsigned short id;
     char p2[2];
     int st;

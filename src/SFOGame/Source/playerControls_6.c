@@ -51,8 +51,8 @@ static inline void merge_flush_func_002492A0(void) {}
 #pragma cplusplus on
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 extern "C" int std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter_listdeleter(int *, char *, int *, char **);
-typedef struct { int v; } H;
-typedef struct { char pad[0xC8]; int c8; H cc; char padD0[0xE4-0xD0]; CurveCountDown cd; char list[4]; char* sent; int first; } T;
+typedef struct H { int v; } H;
+typedef struct T { char pad[0xC8]; int c8; H cc; char padD0[0xE4-0xD0]; CurveCountDown cd; char list[4]; char* sent; int first; } T;
 /* .word 0x46000006 is mov.s $f0,$f0: CW deletes the self-move of the max.s idiom after a branch. */
 static inline float Max3_(float a, float b) { float r; asm { .word 0x46000006
  max.s r, b, a } return r; }
@@ -84,8 +84,8 @@ static inline void merge_flush_func_00249330(void) {}
 #define NULL 0
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
-typedef struct { char p0[316]; int f13C; } PS0_002493C0;
-typedef struct { char p0[13604]; int f3524; char p3528[92]; int f3584; } PS1_002493C0;
+typedef struct PS0_002493C0 { char p0[316]; int f13C; } PS0_002493C0;
+typedef struct PS1_002493C0 { char p0[13604]; int f3524; char p3528[92]; int f3584; } PS1_002493C0;
 void cPlayerControls_NetSelectNextWeapon(PS0_002493C0 *arg0, PS1_002493C0 *arg1) {
     int var_v1_2;
     unsigned char temp_a0;
@@ -115,9 +115,9 @@ static inline void merge_flush_func_002493C0(void) {}
 
 /* merge_units: begin func_00249420 */
 #pragma push /* merge_units */
-typedef struct { char pad[5]; char b5; } Sub49;
-typedef struct { char pad[0x13C]; Sub49* p13C; void* p140; } Owner49;
-typedef struct { char pad[0x3584]; char* p3584; } Ctx49;
+typedef struct Sub49 { char pad[5]; char b5; } Sub49;
+typedef struct Owner49 { char pad[0x13C]; Sub49* p13C; void* p140; } Owner49;
+typedef struct Ctx49 { char pad[0x3584]; char* p3584; } Ctx49;
 extern void cPlayerControls_NetDisableManualAim(Owner49* self, Ctx49* ctx);
 void cPlayerControls_NetAimWeapon(Owner49* self, Ctx49* ctx, int a2, char a3) {
     if (!self->p13C) {

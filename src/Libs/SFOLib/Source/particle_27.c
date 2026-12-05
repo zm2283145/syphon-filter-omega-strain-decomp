@@ -6,12 +6,12 @@
 
 /* merge_units: begin func_003A5C50 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Row {
     float v[3];
     float pad;
 } Row;
 
-typedef struct {
+typedef struct Wave {
     Row pos[4];
     Row per[4];
     float vel[2];

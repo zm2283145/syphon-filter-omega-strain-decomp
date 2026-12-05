@@ -51,14 +51,14 @@ public:
     virtual void f68(int h);
 };
 
-typedef struct {
+typedef struct Prop {
     char pad[0xC];
     unsigned char type;
     char padD[0x14 - 0xD];
     int value;
 } Prop;
 
-typedef struct {
+typedef struct Self7D90 {
     char pad[0x29];
     unsigned char f29;
     char pad2A[0x2D - 0x2A];
@@ -173,7 +173,7 @@ extern char* cDME_GetLobby(void);
 extern char g_Game[];
 extern void* cGameSystem_GetAgentData(char* name, int index);
 extern int D_0052FE80;
-extern void* func_00336E80(void* agent, int i);
+extern void* AgentData_GetQueuedLobbyMessage(void* agent, int i);
 extern void SFOLobbyList_Append(void* list, void* item);
 int func_002C7FC0(void)
 {
@@ -187,7 +187,7 @@ int func_002C7FC0(void)
     if (!list)
         return 0;
     for (i = 0; i < D_0052FE80; i++)
-        SFOLobbyList_Append(list, func_00336E80(agent, i));
+        SFOLobbyList_Append(list, AgentData_GetQueuedLobbyMessage(agent, i));
     return 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -197,9 +197,9 @@ static inline void merge_flush_func_002C7FC0(void) {}
 
 /* merge_units: begin func_002C8090 */
 #pragma push /* merge_units */
-typedef struct { int type; } E2C8090;
-typedef struct { int a; int count; } L2C8090;
-typedef struct { char pad[0xB73]; unsigned char flag; } A2C8090;
+typedef struct E2C8090 { int type; } E2C8090;
+typedef struct L2C8090 { int a; int count; } L2C8090;
+typedef struct A2C8090 { char pad[0xB73]; unsigned char flag; } A2C8090;
 #if 0 /* merge_units */
 extern A2C8090* cGameSystem_GetAgentData(void*, int);
 #endif /* merge_units */
@@ -212,7 +212,7 @@ extern char g_Game;
 #define g_Game (*(char*)&g_Game) /* merge_units */
 
 
-extern void func_00336EC0(A2C8090*, E2C8090*);
+extern void AgentData_QueueLobbyMessage(A2C8090*, E2C8090*);
 int FrontEnd_FlushMessages(void) {
     char* g = cDME_GetLobby();
     A2C8090* ag = cGameSystem_GetAgentData(&g_Game, -1);
@@ -231,7 +231,7 @@ int FrontEnd_FlushMessages(void) {
         if (e) {
             switch (e->type) {
             case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 11:
-                func_00336EC0(ag, e);
+                AgentData_QueueLobbyMessage(ag, e);
                 break;
             }
         }

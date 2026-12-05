@@ -25,7 +25,7 @@ static inline void merge_flush_texman_383660(void) {} /* merge_units */
 
 /* merge_units: begin func_00383680 */
 #pragma push /* merge_units */
-typedef struct { unsigned char pad[0x2D96]; short v; } Obj_383680;
+typedef struct Obj_383680 { unsigned char pad[0x2D96]; short v; } Obj_383680;
 void ActorModel_GlowDown(Obj_383680* o)
 {
     o->v -= 2;

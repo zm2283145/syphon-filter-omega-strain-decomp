@@ -46,8 +46,8 @@ static inline void merge_flush_func_001A13F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "types.h"
 
-Rel* std_vector_cTimedEvent_ctor_void(Rel* r); /* gsynth: defined below */typedef struct { char pad[0xC]; unsigned char flag; } Sub;
-typedef struct { unsigned char state; char pad[3]; char items[0x38]; Sub sub; } S;
+Rel* std_vector_cTimedEvent_ctor_void(Rel* r); /* gsynth: defined below */typedef struct Sub { char pad[0xC]; unsigned char flag; } Sub;
+typedef struct S { unsigned char state; char pad[3]; char items[0x38]; Sub sub; } S;
 extern void __construct_array(void* arr, void* ctor, void* dtor, int size, int count);
 extern void cSkaAnimEvent_ctor_void(void);
 extern void* cSkaAnimEvent_dtor(void* self, short deleteFlag);

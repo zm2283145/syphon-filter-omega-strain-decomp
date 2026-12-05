@@ -29,7 +29,7 @@ int Newlib_Errno(void) {
 
 /* merge_units: begin func_00123330 */
 typedef struct A00123330 { struct A00123330 *_next; int _ind; void (*_fns[32])(void); } A00123330;
-typedef struct { char p[0x3C]; void (*__cleanup)(void *); char q[0x108]; A00123330 *_atexit; } R00123330;
+typedef struct R00123330 { char p[0x3C]; void (*__cleanup)(void *); char q[0x108]; A00123330 *_atexit; } R00123330;
 #if 0 /* merge_units */
 extern R00123330 *D_00489738;
 #endif /* merge_units */
@@ -51,7 +51,7 @@ void Libc_Exit(int code)
 
 /* merge_units: begin func_001233E0 */
 typedef struct reent_X { char pad[0x38]; int __sdidinit; void (*__cleanup)(void); } reent_X;
-typedef struct { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; void* _read; void* _write; void* _seek; int (*_close)(void*); unsigned char* _ub_base; int _ub_size; unsigned char* _up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; unsigned char* _lb_base; int _lb_size; int _blksize; int _offset; reent_X* _data; } FILE_X;
+typedef struct FILE_X { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; void* _read; void* _write; void* _seek; int (*_close)(void*); unsigned char* _ub_base; int _ub_size; unsigned char* _up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; unsigned char* _lb_base; int _lb_size; int _blksize; int _offset; reent_X* _data; } FILE_X;
 #if 0 /* merge_units */
 extern reent_X* D_00489738;
 #endif /* merge_units */
@@ -157,7 +157,7 @@ int fflush(FILE *fp)
 /* merge_units: end func_001234E0 */
 
 /* merge_units: begin func_001235F8 */
-typedef struct { unsigned char *_p; int _r; } FILE_001235F8;
+typedef struct FILE_001235F8 { unsigned char *_p; int _r; } FILE_001235F8;
 #if 0 /* merge_units */
 extern int __srefill(FILE_001235F8 *);
 #endif /* merge_units */
@@ -211,7 +211,7 @@ char *Libc_Fgets(char *buf, int n, FILE_001235F8 *fp)
 
 /* merge_units: begin func_00123730 */
 extern int Newlib_Sread(); extern int Newlib_Swrite(); extern int Newlib_Sseek(); extern int Newlib_Sclose();
-typedef struct { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; void* _read; void* _write; void* _seek; void* _close; char pad[0x24]; void* _data; } FILE_00123730;
+typedef struct FILE_00123730 { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; void* _read; void* _write; void* _seek; void* _close; char pad[0x24]; void* _data; } FILE_00123730;
 void Newlib_Std(FILE_00123730* ptr, int flags, int file, void* data)
 {
   ptr->_p = 0;
@@ -331,9 +331,9 @@ extern void Newlib_Std(void* ptr, int flags, int file, void* data);
 #endif /* merge_units */
 #define Newlib_Std(a0, a1, a2, a3) (Newlib_Std((FILE_00123730 *)(a0), (a1), (a2), (a3))) /* merge_units */
 
-typedef struct { char b[0x58]; } FILE_00123940;
+typedef struct FILE_00123940 { char b[0x58]; } FILE_00123940;
 struct glue_00123940 { struct glue_00123940* _next; int _niobs; FILE_00123940* _iobs; };
-typedef struct { char pad0[0x38]; int __sdidinit; void (*__cleanup)(void); char pad1[0x1D8-0x40]; struct glue_00123940 __sglue; FILE_00123940 __sf[3]; } reent_00123940;
+typedef struct reent_00123940 { char pad0[0x38]; int __sdidinit; void (*__cleanup)(void); char pad1[0x1D8-0x40]; struct glue_00123940 __sglue; FILE_00123940 __sf[3]; } reent_00123940;
 void __sinit(reent_00123940* s)
 {
   s->__cleanup = Newlib_CleanupR;
@@ -405,8 +405,8 @@ int Newlib_Sflags(struct reent_00123A28* ptr, const char* mode, int* optr)
 /* merge_units: end func_00123A28 */
 
 /* merge_units: begin libc_123AE0 */
-typedef struct { unsigned char *_base; int _size; } SBUF;
-typedef struct {
+typedef struct SBUF { unsigned char *_base; int _size; } SBUF;
+typedef struct FILE_123AE0 {
     unsigned char *_p; int _r; int _w; short _flags; short _file; SBUF _bf; int _lbfsize;
     void *_cookie; int (*_read)(); int (*_write)(); int (*_seek)(); int (*_close)();
     SBUF _ub; unsigned char *_up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1];
@@ -485,7 +485,7 @@ int Libc_Fprintf(void* p, const char* fmt, ...)
 
 /* merge_units: begin func_00123C40 */
 typedef struct reent_X_00123C40 { char pad[0x3C]; void (*__cleanup)(void); } reent_X_00123C40;
-typedef struct { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; void* _read; void* _write; void* _seek; void* _close; unsigned char* _ub_base; int _ub_size; unsigned char* _up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; unsigned char* _lb_base; int _lb_size; int _blksize; int _offset; reent_X_00123C40* _data; } FILE_X_00123C40;
+typedef struct FILE_X_00123C40 { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; void* _read; void* _write; void* _seek; void* _close; unsigned char* _ub_base; int _ub_size; unsigned char* _up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; unsigned char* _lb_base; int _lb_size; int _blksize; int _offset; reent_X_00123C40* _data; } FILE_X_00123C40;
 #if 0 /* merge_units */
 extern int __srefill(FILE_X_00123C40* fp);
 #endif /* merge_units */

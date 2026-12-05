@@ -1,13 +1,13 @@
 #include "types.h"
 
-typedef struct { char unused; } Alloc;
-typedef struct { int w0; int w1; int w2; } String;
+typedef struct Alloc { char unused; } Alloc;
+typedef struct String { int w0; int w1; int w2; } String;
 extern int strlen(const char* s);
 extern void std_basic_string_char_char_traits_char_reserve(String* str, int capacity);
 extern void std_basic_string_char_char_traits_char_do_replace(String* str, int pos, int n, const char* first, const char* last, Alloc alloc);
 
 /* String constructor from a C string. */
-String* func_002B0020(String* self, const char* cstr)
+String* String_CtorCStr_2B0020(String* self, const char* cstr)
 {
     Alloc alloc;
     int len;

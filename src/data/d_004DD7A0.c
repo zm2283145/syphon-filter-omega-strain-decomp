@@ -104,7 +104,7 @@ extern void cSystem_NetEnable();
 extern void cSystem_ScriptGetObjectId();
 extern void cSystem_SendCreated();
 extern void func_00140E90();
-extern void func_0017ECD0();
+extern void cSplinedMotion_float_dtor();
 
 void *D_004DD7A0[8] = {
     0, 0, &ConcreteWidgetClassRep_GuiMissionSetup_Create, 0,
@@ -118,7 +118,7 @@ void *D_004DD7C0[124] = {
     &GuiEquipmentSetup_onRender, &GuiWidget_onAction, &GuiEquipmentSetup_onAdvanceTime, &GuiEquipmentSetup_onMessage,
     &GuiWidget_Load, &GuiWidget_FindFirstFocus, &GuiWidget_FindLastFocus, &GuiWidget_FindNextFocus,
     &GuiWidget_FindPrevFocus, &GuiEquipmentSetup_GetClassName, &GuiEquipmentSetup_IsClass, 0,
-    0, 0, &func_0017ECD0, &cSplinedMotion_float_TeleportByDelta,
+    0, 0, &cSplinedMotion_float_dtor, &cSplinedMotion_float_TeleportByDelta,
     0, 0, &cSplinedMotion_float_UpdateSplinePoints, &cSplinedMotion_float_FixUpResultOfSplineEvaluation,
     &cSplinedMotion_float_UpdateVelocity, 0, 0, 0,
     0, 0, &cSplinedMotion_Scalar0To1_dtor, &cSplinedMotion_Scalar0To1_TeleportByDelta,

@@ -7,8 +7,8 @@
 /* merge_units: begin func_00400160 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char* data; unsigned short free; unsigned char used; unsigned char type; char* base; int size; } SkmEnt;
-typedef struct { char* buf0; int f4; char* buf8; } SkmSrc;
+typedef struct SkmEnt { char* data; unsigned short free; unsigned char used; unsigned char type; char* base; int size; } SkmEnt;
+typedef struct SkmSrc { char* buf0; int f4; char* buf8; } SkmSrc;
 extern SkmEnt D_005639B0[][2];
 extern void Parts_SetManData(SkmEnt* b, char* buf, unsigned int size, long a, long c, char flag);
 void Parts_PartStreamReturn(SkmSrc* src, SkmEnt* e, int ok)
@@ -42,8 +42,8 @@ static inline void merge_flush_func_00400160(void) {} /* merge_units */
 
 /* merge_units: begin func_004002B0 */
 #pragma push /* merge_units */
-typedef struct { short a; short b; } KTex;
-typedef struct {
+typedef struct KTex { short a; short b; } KTex;
+typedef struct KState {
     char pad0[0x20];
     __int128 m20;
     __int128 m30;
@@ -60,8 +60,8 @@ typedef struct {
     KTex tex[0x2A00];
     __int128 keys[0x600];
 } KState;
-typedef struct { __int128 a; __int128 key; } KOut;
-typedef struct { char pad0[9]; signed char c9; } KB;
+typedef struct KOut { __int128 a; __int128 key; } KOut;
+typedef struct KB { char pad0[9]; signed char c9; } KB;
 static inline __int128 kand(__int128 a, __int128 b) {
     __int128 r;
     asm { pand r, a, b }
@@ -355,13 +355,13 @@ static inline void merge_flush_func_00400990(void) {} /* merge_units */
 
 /* merge_units: begin func_00400F20 */
 #pragma push /* merge_units */
-typedef struct { int a; unsigned short b; unsigned char c; unsigned char d; int e; int f; } Parts;
-typedef struct { __int128 part; __int128 tex; } manAttribs;
-typedef struct { char raw[0x40]; manAttribs attr[32]; } SKL;
-typedef struct { Parts bodyParts[2][32]; short manTexID[32]; short manTexID2[32]; __int128* bloodData[32]; unsigned short manAttribsCount; } ManParts;
-typedef struct { __int128 m[8]; } SwapRule;
-typedef struct { short a; short b; } TexIDs;
-typedef struct {
+typedef struct Parts { int a; unsigned short b; unsigned char c; unsigned char d; int e; int f; } Parts;
+typedef struct manAttribs { __int128 part; __int128 tex; } manAttribs;
+typedef struct SKL { char raw[0x40]; manAttribs attr[32]; } SKL;
+typedef struct ManParts { Parts bodyParts[2][32]; short manTexID[32]; short manTexID2[32]; __int128* bloodData[32]; unsigned short manAttribsCount; } ManParts;
+typedef struct SwapRule { __int128 m[8]; } SwapRule;
+typedef struct TexIDs { short a; short b; } TexIDs;
+typedef struct Monster {
     __int128 blank;
     __int128 none;
     __int128 RACE_MASK;
@@ -507,7 +507,7 @@ static inline void merge_flush_func_00400F20(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi (00401290) - manUtils.cc; mw38 args evaluate right-to-left into asm helpers */
 
-typedef struct {
+typedef struct Monster_00401290 {
     char pad0[0x70];
     __int128 TYPE_MASK;
     char pad80[0x40];
@@ -605,7 +605,7 @@ static inline void merge_flush_func_00401290(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Monster_FindNextSamePart (00401570) - manUtils.cc; badSex=0 initialised before mask build steers mask temp to t0; (int) casts on top assignment defeat CSE */
 
-typedef struct {
+typedef struct Monster_00401570 {
     __int128 blank;
     __int128 none;
     __int128 RACE_MASK;
@@ -712,7 +712,7 @@ static inline void merge_flush_func_00401570(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Monster_FindNextPart (00401970) - manUtils.cc; sibling of FindNextSamePart (00401570) */
 
-typedef struct {
+typedef struct Monster_00401970 {
     __int128 blank;
     __int128 none;
     __int128 RACE_MASK;

@@ -36,8 +36,8 @@ static inline void merge_flush_func_003285D0(void) {} /* merge_units */
 
 /* merge_units: begin func_003285F0 */
 #pragma push /* merge_units */
-typedef struct { char d[0x20]; } E285F0;
-typedef struct { char pad[0x4C]; int count; E285F0* items; } T285F0;E285F0* GuiSlideShow_GetSection(T285F0* self, int i)
+typedef struct E285F0 { char d[0x20]; } E285F0;
+typedef struct T285F0 { char pad[0x4C]; int count; E285F0* items; } T285F0;E285F0* GuiSlideShow_GetSection(T285F0* self, int i)
 {
     if (i < 0 || self->count <= i) return 0;
     return &self->items[i];
@@ -64,8 +64,8 @@ static inline void merge_flush_func_00328630(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define SOUND_EVENT_NO_PROTOS
 #include "sound_event.h"
-typedef struct { int pad[3]; int id; } Voice_328660;
-typedef struct {
+typedef struct Voice_328660 { int pad[3]; int id; } Voice_328660;
+typedef struct Obj_328660 {
     char base[0x48];
     char a[0xC];
     unsigned char a0C;

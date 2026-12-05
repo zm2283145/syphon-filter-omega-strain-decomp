@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/message: 25 files, 003C8AD0-003CA0E0
+ * Libs/SFOLib/Source/message: 29 files, 003C8AD0-003CA3E0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -7,7 +7,7 @@
 /* merge_units: begin func_003C8AD0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int a, b, c, d; } I4;
+typedef struct I4 { int a, b, c, d; } I4;
 extern float D_005383A8;
 extern char g_Video[];
 extern char D_005390F0[];
@@ -115,6 +115,7 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* me
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
 
 
+
 #pragma cplusplus on
 #include "alloc_guard.h"
 extern "C" {
@@ -133,6 +134,7 @@ struct EraseFileNode; /* merge_units */
 struct EraseFileList; /* merge_units */
 void std_list_deleter_tQueuedMessage_erase(EraseFileNode** result, EraseFileList* list, EraseFileNode** first, EraseFileNode** last); /* merge_units */
 #define std_list_deleter_tQueuedMessage_erase(a0, a1, a2, a3) (std_list_deleter_tQueuedMessage_erase((EraseFileNode * *)(a0), (EraseFileList *)(a1), (EraseFileNode * *)(a2), (EraseFileNode * *)(a3))) /* merge_units */
+
 
 }
 extern "C" void ClearMessages(void)
@@ -204,6 +206,7 @@ int std_list_deleter_tQueuedMessage_insert(ListI8_003CA0E0Node** result, ListI8_
 #define std_list_deleter_tQueuedMessage_insert(a0, a1, a2, a3) ((void)std_list_deleter_tQueuedMessage_insert((ListI8_003CA0E0Node * *)(a0), (ListI8_003CA0E0 *)(a1), (ListI8_003CA0E0Node * *)(a2), (const I8_003CA0E0Val *)(a3))) /* merge_units */
 
 
+
 extern int D_005435E0;
 #if 0 /* merge_units */
 extern QNode D_005435C4;
@@ -212,11 +215,13 @@ extern QNode D_005435C4;
 
 
 
+
 extern QNode D_005435E4;
 #if 0 /* merge_units */
 extern QNode* D_005435C8;
 #endif /* merge_units */
 #define D_005435C8 (*(QNode **)&D_005435C8) /* merge_units */
+
 
 
 extern QNode* D_005435E8;
@@ -230,11 +235,13 @@ char* std_list_deleter_tQueuedMessage_generic_iterator_opMul(char** self); /* me
 
 
 
+
 #if 0 /* merge_units */
 void std_advance_listdeleterR_int(QNode**,int);
 #endif /* merge_units */
 void std_advance_listdeleterR_int(G6N3C** pp, int n); /* merge_units */
 #define std_advance_listdeleterR_int(a0, a1) (std_advance_listdeleterR_int((G6N3C * *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -246,12 +253,14 @@ void std_list_deleter_tQueuedMessage_begin(Iter* out, PtrVec* v); /* merge_units
 
 
 
+
 #if 0 /* merge_units */
 void std_list_deleter_tQueuedMessage_erase(int*,int*,int*,int*);
 #endif /* merge_units */
 struct EraseFileNode; /* merge_units */
 struct EraseFileList; /* merge_units */
 #define std_list_deleter_tQueuedMessage_erase(a0, a1, a2, a3) (std_list_deleter_tQueuedMessage_erase((EraseFileNode * *)(a0), (EraseFileList *)(a1), (EraseFileNode * *)(a2), (EraseFileNode * *)(a3))) /* merge_units */
+
 
 
 
@@ -389,10 +398,12 @@ extern "C" char D_005435C0[];
 
 
 
+
 #if 0 /* merge_units */
 extern "C" char D_005435C4[];
 #endif /* merge_units */
 #define D_005435C4 ((char*)&D_005435C4) /* merge_units */
+
 
 
 
@@ -404,6 +415,7 @@ struct ListI8_003CA0E0Node; /* merge_units */
 struct ListI8_003CA0E0; /* merge_units */
 struct I8_003CA0E0Val; /* merge_units */
 #define std_list_deleter_tQueuedMessage_insert(a0, a1, a2, a3) ((void)std_list_deleter_tQueuedMessage_insert((ListI8_003CA0E0Node * *)(a0), (ListI8_003CA0E0 *)(a1), (ListI8_003CA0E0Node * *)(a2), (const I8_003CA0E0Val *)(a3))) /* merge_units */
+
 
 
 
@@ -452,10 +464,12 @@ extern QNode D_005435C4;
 
 
 
+
 #if 0 /* merge_units */
 extern QNode* D_005435C8;
 #endif /* merge_units */
 #define D_005435C8 (*(QNode **)&D_005435C8) /* merge_units */
+
 
 
 
@@ -466,6 +480,7 @@ int cNetObj_GetOwner(int); void cNetObj_SendMessage_int_cMessageR_int_int(int,CM
 void printf(char*);
 #endif /* merge_units */
 #define printf(a0) (printf((a0))) /* merge_units */
+
 
 
 void NetGetMyClientIndex(int*,int);
@@ -627,10 +642,12 @@ int Alloc_Lock(int);
 
 
 
+
 #if 0 /* merge_units */
 int EnableIntc(int);
 #endif /* merge_units */
 #define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+
 
 
 
@@ -640,22 +657,25 @@ int EnableIntc(int);
 struct VC003C99B0 { virtual int v0(...); };
 extern "C" {
 #if 0 /* merge_units */
-int func_003C9B20(...);
+int std_list_deleter_QueuedMessage_generic_iterator_ctor(...);
 #endif /* merge_units */
-Word* func_003C9B20(Word* self, int value); /* merge_units */
-#define func_003C9B20(a0, a1) ((int)func_003C9B20((Word *)(a0), (int)(a1))) /* merge_units */
+Word* std_list_deleter_QueuedMessage_generic_iterator_ctor(Word* self, int value); /* merge_units */
+#define std_list_deleter_QueuedMessage_generic_iterator_ctor(a0, a1) ((int)std_list_deleter_QueuedMessage_generic_iterator_ctor((Word *)(a0), (int)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
-int func_003C9B30(...);
+int std_list_deleter_QueuedMessage_tail(...);
 #endif /* merge_units */
-void* func_003C9B30(char* self); /* merge_units */
-#define func_003C9B30(a0) ((int)func_003C9B30((char *)(a0))) /* merge_units */
+void* std_list_deleter_QueuedMessage_tail(char* self); /* merge_units */
+#define std_list_deleter_QueuedMessage_tail(a0) ((int)std_list_deleter_QueuedMessage_tail((char *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
-char *func_003C9B40(...);
+char *details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14(...);
 #endif /* merge_units */
-void* func_003C9B40(void* self); /* merge_units */
-#define func_003C9B40(a0) ((char *)func_003C9B40((void *)(a0))) /* merge_units */
+void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14(void* self); /* merge_units */
+#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14(a0) ((char *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14((void *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int List_Erase_3C9FE0(...);
@@ -665,10 +685,12 @@ struct EraseFileList; /* merge_units */
 void List_Erase_3C9FE0(EraseFileNode** result, EraseFileList* list, EraseFileNode** pos); /* merge_units */
 #define List_Erase_3C9FE0(a0, a1, a2) (List_Erase_3C9FE0((EraseFileNode * *)(a0), (EraseFileList *)(a1), (EraseFileNode * *)(a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char D_004BD118;
 #endif /* merge_units */
 #define D_004BD118 (*(char*)&D_004BD118) /* merge_units */
+
 
 
 
@@ -679,6 +701,7 @@ extern char D_005435C0;
 
 
 
+
 #if 0 /* merge_units */
 extern char D_005435C4;
 #endif /* merge_units */
@@ -686,14 +709,15 @@ extern char D_005435C4;
 
 
 
+
 }
-typedef struct { int first; void **second; } Pr3C;
+typedef struct Pr3C { int first; void **second; } Pr3C;
 #pragma push
 #pragma inline_depth(10)
 #pragma opt_common_subs off
 
-typedef struct { int r; char *n; int ret[2]; } SL3C;
-static inline int ite0(SL3C *s) { func_003C9B20(&s->r, func_003C9B30(&D_005435C0)); return s->r; }
+typedef struct SL3C { int r; char *n; int ret[2]; } SL3C;
+static inline int ite0(SL3C *s) { std_list_deleter_QueuedMessage_generic_iterator_ctor(&s->r, std_list_deleter_QueuedMessage_tail(&D_005435C0)); return s->r; }
 static inline void er1(char *n);
 static inline void er0(SL3C *s, char *n) { s->n = n; List_Erase_3C9FE0(s->ret, &D_005435C0, &s->n); }
 extern "C" int MsgQueue_EraseFirstPending(int *arg0) {
@@ -703,7 +727,7 @@ extern "C" int MsgQueue_EraseFirstPending(int *arg0) {
     Pr3C *pr;
     SL3C sl;
 
-    var_s0 = (char *)(F_(func_003C9B40(&D_005435C4), 0x4, int));
+    var_s0 = (char *)(F_(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14(&D_005435C4), 0x4, int));
     while (var_s0 != (char *)ite0(&sl)) {
         temp_a0 = (char *)(F_(var_s0, 0xC, int));
         if ((temp_a0 != NULL) && (*(int *)F_(temp_a0, 0x4, int) == *arg0)) {
@@ -725,9 +749,9 @@ extern "C" int MsgQueue_EraseFirstPending(int *arg0) {
 #undef cMemMan_Deallocate /* merge_units */
 #undef Alloc_Lock /* merge_units */
 #undef EnableIntc /* merge_units */
-#undef func_003C9B20 /* merge_units */
-#undef func_003C9B30 /* merge_units */
-#undef func_003C9B40 /* merge_units */
+#undef std_list_deleter_QueuedMessage_generic_iterator_ctor /* merge_units */
+#undef std_list_deleter_QueuedMessage_tail /* merge_units */
+#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14 /* merge_units */
 #undef List_Erase_3C9FE0 /* merge_units */
 #undef D_004BD118 /* merge_units */
 #undef D_005435C0 /* merge_units */
@@ -746,16 +770,16 @@ static inline void merge_flush_func_003C99B0(void) {} /* merge_units */
 
 #include "loose04_types.h"
 
-Word* func_003C9B20(Word* self, int value) {
+Word* std_list_deleter_QueuedMessage_generic_iterator_ctor(Word* self, int value) {
     self->value = value;
     return self;
 }
 
-void* func_003C9B30(char* self) {
+void* std_list_deleter_QueuedMessage_tail(char* self) {
     return self + 4;
 }
 
-void* func_003C9B40(void* self) {
+void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14(void* self) {
     return self;
 }
 static inline void merge_flush_message_3C9B20(void) {} /* merge_units */
@@ -767,21 +791,24 @@ static inline void merge_flush_message_3C9B20(void) {} /* merge_units */
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
 #if 0 /* merge_units */
-int func_003C9B20(int *, int);
+int std_list_deleter_QueuedMessage_generic_iterator_ctor(int *, int);
 #endif /* merge_units */
-#define func_003C9B20(a0, a1) ((int)func_003C9B20((void *)(a0), (a1))) /* merge_units */
+#define std_list_deleter_QueuedMessage_generic_iterator_ctor(a0, a1) ((int)std_list_deleter_QueuedMessage_generic_iterator_ctor((void *)(a0), (a1))) /* merge_units */
+
 
                         
 #if 0 /* merge_units */
-int func_003C9B30(char *);
+int std_list_deleter_QueuedMessage_tail(char *);
 #endif /* merge_units */
-#define func_003C9B30(a0) ((int)func_003C9B30((a0))) /* merge_units */
+#define std_list_deleter_QueuedMessage_tail(a0) ((int)std_list_deleter_QueuedMessage_tail((a0))) /* merge_units */
+
 
                              
 #if 0 /* merge_units */
-char * func_003C9B40();
+char * details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14();
 #endif /* merge_units */
-#define func_003C9B40(a0) ((char *)func_003C9B40((void *)(a0))) /* merge_units */
+#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14(a0) ((char *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14((void *)(a0))) /* merge_units */
+
 
                            
 #if 0 /* merge_units */
@@ -789,10 +816,12 @@ extern char D_005435C0;
 #endif /* merge_units */
 #define D_005435C0 (*(char*)&D_005435C0) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char D_005435C4;
 #endif /* merge_units */
 #define D_005435C4 (*(char*)&D_005435C4) /* merge_units */
+
 
 
 int MsgQueue_CountPending(int *arg0) {
@@ -802,8 +831,8 @@ int MsgQueue_CountPending(int *arg0) {
     char * var_s0;
 
     var_s1 = 0;
-    var_s0 = (char *)(F_(func_003C9B40(&D_005435C4), 0x4, int));
-    func_003C9B20(&sp4C, func_003C9B30(&D_005435C0));
+    var_s0 = (char *)(F_(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14(&D_005435C4), 0x4, int));
+    std_list_deleter_QueuedMessage_generic_iterator_ctor(&sp4C, std_list_deleter_QueuedMessage_tail(&D_005435C0));
     if ((int)(var_s0) != (int)(sp4C)) {
         do {
             temp_v0 = (char *)(F_(var_s0, 0xC, int));
@@ -811,32 +840,32 @@ int MsgQueue_CountPending(int *arg0) {
                 var_s1 += 1;
             }
             var_s0 = (char *)(F_(var_s0, 0x4, int));
-            func_003C9B20(&sp4C, func_003C9B30(&D_005435C0));
+            std_list_deleter_QueuedMessage_generic_iterator_ctor(&sp4C, std_list_deleter_QueuedMessage_tail(&D_005435C0));
         } while ((int)(var_s0) != (int)(sp4C));
     }
     return var_s1;
 }
-#undef func_003C9B20 /* merge_units */
-#undef func_003C9B30 /* merge_units */
-#undef func_003C9B40 /* merge_units */
+#undef std_list_deleter_QueuedMessage_generic_iterator_ctor /* merge_units */
+#undef std_list_deleter_QueuedMessage_tail /* merge_units */
+#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14 /* merge_units */
 #undef D_005435C0 /* merge_units */
 #undef D_005435C4 /* merge_units */
 static inline void merge_flush_func_003C9B50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003C9B50 */
 
-/* merge_units: begin func_003C9C10 */
+/* merge_units: begin MsgQueue_GetPendingSize */
 #pragma push /* merge_units */
-int func_003C9C10(void) {
+int MsgQueue_GetPendingSize(void) {
     return D_005435C0;
 }
 
 int cMessage_Name(Word* self) {
     return self[1].value;
 }
-static inline void merge_flush_func_003C9C10(void) {} /* merge_units */
+static inline void merge_flush_MsgQueue_GetPendingSize(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003C9C10 */
+/* merge_units: end MsgQueue_GetPendingSize */
 
 /* merge_units: begin func_003C9C30 */
 #pragma push /* merge_units */
@@ -887,8 +916,9 @@ extern void operator_delete(void*);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 
+
 extern int D_004DFD80;
-typedef struct { void* vt; } cMessageD4;
+typedef struct cMessageD4 { void* vt; } cMessageD4;
 cMessageD4* cMessage_dtor(cMessageD4* p, short flag)
 {
     if (p) {
@@ -904,9 +934,9 @@ static inline void merge_flush_func_003C9D60(void) {} /* merge_units */
 
 /* merge_units: begin func_003C9DB0 */
 #pragma push /* merge_units */
-typedef struct { unsigned int kind : 2; unsigned int time : 30; } MsgStamp;
-typedef struct { MsgStamp stamp; int target; } MsgInfo;
-typedef struct {
+typedef struct MsgStamp { unsigned int kind : 2; unsigned int time : 30; } MsgStamp;
+typedef struct MsgInfo { MsgStamp stamp; int target; } MsgInfo;
+typedef struct cMessage {
     void* vtable;
     int sender;
     char pad8[4];
@@ -922,6 +952,7 @@ typedef struct {
 extern char D_004DFD80[];
 #endif /* merge_units */
 #define D_004DFD80 ((char*)&D_004DFD80) /* merge_units */
+
 
 
 
@@ -956,20 +987,24 @@ extern char D_004DFD80[];
 
 
 
+
 #if 0 /* merge_units */
 extern char g_IsMultiplayer[];
 #endif /* merge_units */
 #define g_IsMultiplayer ((char*)&g_IsMultiplayer) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern char D_005721D0[];
 #endif /* merge_units */
 #define D_005721D0 ((char*)&D_005721D0) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int cDME_GetTime(int);
 #endif /* merge_units */
 #define cDME_GetTime(a0) ((int)cDME_GetTime((a0))) /* merge_units */
+
 
 
 
@@ -1075,6 +1110,7 @@ extern "C" void* details_compressed_pair_imp_cAllocator_node_compressed_pair_num
 
 
 
+
 struct ListI8_003CA0E0Holder {
     int* alloc;
     ListI8_003CA0E0Node* node;
@@ -1160,11 +1196,21 @@ static inline void merge_flush_func_003CA2B0(void) {} /* merge_units */
 
 /* merge_units: begin func_003CA300 */
 #pragma push /* merge_units */
+#if 0 /* merge_units */
 extern void std_list_deleter_tQueuedMessage_dtor(void* self, short del);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct TA3F0; /* merge_units */
+#pragma pop /* merge_units */
+struct TA3F0* std_list_deleter_tQueuedMessage_dtor(struct TA3F0* self, short del); /* merge_units */
+#define std_list_deleter_tQueuedMessage_dtor(a0, a1) ((void)std_list_deleter_tQueuedMessage_dtor((void *)(a0), (a1))) /* merge_units */
+
 #if 0 /* merge_units */
 extern void operator_delete(void* p);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
 
 void* std_list_tQueuedMessage_dtor(void* self, short del)
 {
@@ -1176,6 +1222,7 @@ void* std_list_tQueuedMessage_dtor(void* self, short del)
     }
     return self;
 }
+#undef std_list_deleter_tQueuedMessage_dtor /* merge_units */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_003CA300(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1189,11 +1236,17 @@ extern void std_list_deleter_tQueuedMessage_begin(int* out, void* self);
 #endif /* merge_units */
 #define std_list_deleter_tQueuedMessage_begin(a0, a1) (std_list_deleter_tQueuedMessage_begin((void *)(a0), (void *)(a1))) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern void std_list_deleter_tQueuedMessage_end(int* out, void* self);
+#endif /* merge_units */
+void std_list_deleter_tQueuedMessage_end(); /* merge_units */
+
 #if 0 /* merge_units */
 extern void std_list_deleter_tQueuedMessage_erase(int* out, void* self, int* first, int* last);
 #endif /* merge_units */
 #define std_list_deleter_tQueuedMessage_erase(a0, a1, a2, a3) (std_list_deleter_tQueuedMessage_erase((void *)(a0), (void *)(a1), (void *)(a2), (void *)(a3))) /* merge_units */
+
 
 void* std_list_imp_tQueuedMessage_dtor(void* self, short del)
 {
@@ -1217,3 +1270,80 @@ void* std_list_imp_tQueuedMessage_dtor(void* self, short del)
 static inline void merge_flush_func_003CA360(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003CA360 */
+
+/* merge_units: begin func_003CA3E0 */
+#pragma push /* merge_units */
+void std_list_deleter_tQueuedMessage_end(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+static inline void merge_flush_func_003CA3E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003CA3E0 */
+
+/* merge_units: begin func_003CA3F0 */
+#pragma push /* merge_units */
+typedef struct TA3F0 { int m0; int m4; int m8; } TA3F0;
+#if 0 /* merge_units */
+extern void std_list_deleter_tQueuedMessage_erase(int* out, TA3F0* self, int* first, int* last);
+#endif /* merge_units */
+#define std_list_deleter_tQueuedMessage_erase(a0, a1, a2, a3) (std_list_deleter_tQueuedMessage_erase((void *)(a0), (void *)(a1), (void *)(a2), (void *)(a3))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+TA3F0* std_list_deleter_tQueuedMessage_dtor(TA3F0* self, short del)
+{
+    if (self) {
+        int r;
+        int first;
+        int last;
+        last = (int)&self->m4;
+        first = self->m8;
+        std_list_deleter_tQueuedMessage_erase(&r, self, &first, &last);
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+#undef std_list_deleter_tQueuedMessage_erase /* merge_units */
+#undef operator_delete /* merge_units */
+static inline void merge_flush_func_003CA3F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003CA3F0 */
+
+/* merge_units: begin func_003CA460 */
+#pragma push /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+typedef struct TB5C0 { int m0; void* m4; } TB5C0;
+extern void std_tree_pair_int_value_compare_cAllocator_pair_destroy_nodeP(TB5C0* t, void* n);
+TB5C0* cAssocArray_int_cLList_tQueuedMessage_dtor(TB5C0* t, short del)
+{
+    if (t) {
+        if (t) {
+            if (t) {
+                if (t->m4)
+                    std_tree_pair_int_value_compare_cAllocator_pair_destroy_nodeP(t, t->m4);
+            }
+        }
+        if (del > 0)
+            operator_delete(t);
+    }
+    return t;
+}
+#undef operator_delete /* merge_units */
+static inline void merge_flush_func_003CA460(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003CA460 */
+
+/* merge_units: begin func_003CA4D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "base_dtor_chain.h"
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(cLList_tQueuedMessage_dtor, std_list_imp_tQueuedMessage_dtor)
+static inline void merge_flush_func_003CA4D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003CA4D0 */

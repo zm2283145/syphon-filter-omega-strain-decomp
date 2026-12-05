@@ -35,15 +35,15 @@ static inline void merge_flush_func_0017EC70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0017EC70 */
 
-/* merge_units: begin func_0017ECD0 */
+/* merge_units: begin cSplinedMotion_float_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* AnimChannelBase destructor, optionally delete. */
-DEFINE_ANIM_CHANNEL_BASE_DTOR(func_0017ECD0)
+DEFINE_ANIM_CHANNEL_BASE_DTOR(cSplinedMotion_float_dtor)
 static inline void merge_flush_func_0017ECD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0017ECD0 */
+/* merge_units: end cSplinedMotion_float_dtor */
 
 /* merge_units: begin func_0017ED20 */
 #pragma push /* merge_units */

@@ -1,5 +1,5 @@
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
-typedef struct {
+typedef struct Arg {
     int a;
     int b;
 } Arg;

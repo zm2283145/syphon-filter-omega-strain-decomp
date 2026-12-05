@@ -23,7 +23,7 @@ int cMemMan_Deallocate();
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(10)
-extern "C" {}typedef struct { int a; } Id_4100;
+extern "C" {}typedef struct Id_4100 { int a; } Id_4100;
 extern "C" {
 extern char D_004A93D0[];
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
@@ -63,11 +63,11 @@ void cNetMsg_GetGOBJ(void* out);
 void* cTurret_ctor(void* mem, void* a, void* b, void* c, int d, void* t);
 void cTurret_NetUnpack(void* t);
 }
-typedef struct { char pad[0x144]; float f; } O_002842F0;
+typedef struct O_002842F0 { char pad[0x144]; float f; } O_002842F0;
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Seg_002842F0 { void* a; O_002842F0* b; char pad8[0x1C]; float f; unsigned char flag;
     Seg_002842F0(void* a_, O_002842F0* b_) { b = b_; a = a_; f = b->f; flag = 0; } };
-typedef struct { char pad[0x64]; struct Seg_002842F0* s0; Seg_002842F0* s1; void* turret; unsigned char b70; } T_002842F0;
+typedef struct T_002842F0 { char pad[0x64]; struct Seg_002842F0* s0; Seg_002842F0* s1; void* turret; unsigned char b70; } T_002842F0;
 static inline void* RO_002842F0(void** x) { cNetMsg_GetGOBJ(x); return *x; }
 static inline char R8_002842F0(void) { return *D_005061D0++; }
 static inline void* New_002842F0(int size, int line) { AllocGuard g; return cMemMan_Allocate(0, size, D_004A93D0, line); }

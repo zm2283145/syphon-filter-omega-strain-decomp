@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00223F10 */
-typedef struct { unsigned char key; char pad; unsigned short val; } K223F10;
+typedef struct K223F10 { unsigned char key; char pad; unsigned short val; } K223F10;
 extern K223F10 D_004A5A50[2][21];
 unsigned int cnv_keypad(int set, unsigned char k)
 {
@@ -23,8 +23,8 @@ unsigned int cnv_keypad(int set, unsigned char k)
 /* merge_units: end func_00223F10 */
 
 /* merge_units: begin func_00223F80 */
-typedef struct { int f0; int f4; int f8; int mode; int f10; int f14; int f18; int f1c; unsigned short s20; unsigned short buf[4]; char pad2[2]; int wr; int rd; int count; } E223F80;
-typedef struct { int count; E223F80* tbl; int f8; int fc; int f10; } G223F80;
+typedef struct E223F80 { int f0; int f4; int f8; int mode; int f10; int f14; int f18; int f1c; unsigned short s20; unsigned short buf[4]; char pad2[2]; int wr; int rd; int count; } E223F80;
+typedef struct G223F80 { int count; E223F80* tbl; int f8; int fc; int f10; } G223F80;
 extern G223F80 D_004F5780;
 int sceUsbKbSetReadMode(int i, unsigned int mode)
 {
@@ -46,8 +46,8 @@ int sceUsbKbSetReadMode(int i, unsigned int mode)
 /* merge_units: end func_00223F80 */
 
 /* merge_units: begin func_00223FF0 */
-typedef struct { int f0; int f4; int f8; int mode; int f10; int f14; int f18; int f1c; unsigned short s20; unsigned short buf[4]; char pad2[2]; int wr; int rd; int count; } E223FF0;
-typedef struct { unsigned int count; E223FF0* tbl; } G223FF0;
+typedef struct E223FF0 { int f0; int f4; int f8; int mode; int f10; int f14; int f18; int f1c; unsigned short s20; unsigned short buf[4]; char pad2[2]; int wr; int rd; int count; } E223FF0;
+typedef struct G223FF0 { unsigned int count; E223FF0* tbl; } G223FF0;
 #if 0 /* merge_units */
 extern G223FF0 D_004F5780;
 #endif /* merge_units */

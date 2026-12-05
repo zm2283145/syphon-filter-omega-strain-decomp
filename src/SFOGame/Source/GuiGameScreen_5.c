@@ -63,11 +63,11 @@ static inline void merge_flush_func_0045C5E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0045C760 */
 #pragma push /* merge_units */
-typedef struct { char p0[8]; int id; char pc[4]; } Slot45;
-typedef struct { Slot45 e[8]; char p80[4]; unsigned char sel; } Slots45;
-typedef struct { char p[0x3524]; Slots45* s; } Gm45;
-typedef struct { char p[0x30]; Gm45* g; } Root45;
-typedef struct { char p[0x70]; PtrVec vec; char p7c[0x14]; int idx; char p94[0x48]; int vis; } W45C760;
+typedef struct Slot45 { char p0[8]; int id; char pc[4]; } Slot45;
+typedef struct Slots45 { Slot45 e[8]; char p80[4]; unsigned char sel; } Slots45;
+typedef struct Gm45 { char p[0x3524]; Slots45* s; } Gm45;
+typedef struct Root45 { char p[0x30]; Gm45* g; } Root45;
+typedef struct W45C760 { char p[0x70]; PtrVec vec; char p7c[0x14]; int idx; char p94[0x48]; int vis; } W45C760;
 extern Root45* g_LocalPlayer;
 extern int D_00497B18;
 extern int cWeapon_GetWeaponSlot(int);

@@ -8,7 +8,7 @@
 #define F(p,o,T) (*(T *)((char *)(p)+(o)))
 extern void *thread_enter(int),*socket_info(int);
 extern void unblock(void);
-extern int func_00358158(void),thread_leave(void *,int),conv_errno(int);
+extern int sceInsock_block(void),thread_leave(void *,int),conv_errno(int);
 extern int sceInetAbort(void *,int,int,int);
 static inline int finish8A10(void *ctx,int err,int site){
  int r=thread_leave(ctx,err);
@@ -26,21 +26,21 @@ int sceInsockAbort(int fd,int mode){
  if(F(sock,12,int)){
   unblock();
   r=sceInetAbort((char *)ctx+20,F(ctx,84,int),F(sock,12,int),mode);
-  if(func_00358158()<0)return finish8A10(ctx,-1,1);
+  if(sceInsock_block()<0)return finish8A10(ctx,-1,1);
   if(r<0)return finish8A10(ctx,conv_errno(r),2);
  }
  for(p=F(sock,80,void *);p;p=F(p,0,void *)){
   if(F(p,12,int)){
    unblock();
    sceInetAbort((char *)ctx+20,F(ctx,84,int),F(p,12,int),mode);
-   if(func_00358158()<0)return finish8A10(ctx,-1,3);
+   if(sceInsock_block()<0)return finish8A10(ctx,-1,3);
   }
  }
  for(p=F(sock,88,void *);p;p=F(p,0,void *)){
   if(F(p,12,int)){
    unblock();
    sceInetAbort((char *)ctx+20,F(ctx,84,int),F(p,12,int),mode);
-   if(func_00358158()<0)return finish8A10(ctx,-1,3);
+   if(sceInsock_block()<0)return finish8A10(ctx,-1,3);
   }
  }
  thread_leave(ctx,0);
@@ -61,7 +61,7 @@ extern int unblock(void);
 #endif /* merge_units */
 #define unblock() ((int)unblock()) /* merge_units */
 
-extern int func_00358158(void);
+extern int sceInsock_block(void);
 extern int GetThreadId(void);
 extern int DeleteSema(int);
 void thread_terminate(N81E0 *n)

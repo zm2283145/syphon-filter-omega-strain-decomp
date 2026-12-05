@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_003179A8 */
-typedef struct {
+typedef struct Obj {
     int f0; char a4[4]; int f8; char pc[4]; char a10[4]; char a14[4]; char a18[4];
     int f1C; int f20; int f24; int f28; int f2C; int f30; float f34; int f38; float f3C;
     int f40; int f44; void *buf; int f4C; char p50[8];
@@ -48,7 +48,7 @@ int NellyInitEncodeSC3(Obj **pp, int arg)
 /* merge_units: end func_003179A8 */
 
 /* merge_units: begin func_00317AC0 */
-typedef struct { void *p0; char a4[0xC]; char a10[4]; char a14[4]; char a18[0x30]; void *buf; } Obj7AC0;
+typedef struct Obj7AC0 { void *p0; char a4[0xC]; char a10[4]; char a14[4]; char a18[0x30]; void *buf; } Obj7AC0;
 extern void (*D_004E1D38)(void *p);
 extern void FreeSpCBM(void *p);
 extern void NellyFreePreProc(void *p);

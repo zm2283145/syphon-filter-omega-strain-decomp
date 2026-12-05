@@ -63,7 +63,7 @@ static inline void merge_flush_func_0032E180(void) {} /* merge_units */
 
 /* merge_units: begin func_0032E1C0 */
 #pragma push /* merge_units */
-typedef struct { char data[0x1C]; } OmegaReq;
+typedef struct OmegaReq { char data[0x1C]; } OmegaReq;
 extern char D_00532BB0[];
 extern int cArray_tRequirementInfo_PushBackActual(Vec28* registry, Elem28* item);
 

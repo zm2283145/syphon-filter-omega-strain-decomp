@@ -9,7 +9,7 @@
 #include "types.h"
 #pragma peephole off
 
-typedef struct { char pad[0x40]; Q q; } Obj40;
+typedef struct Obj40 { char pad[0x40]; Q q; } Obj40;
 
 /* Copies a 16-byte vector into the object at +0x40. */
 void cXform_SetTranslation(Obj40* self, Q* src)
@@ -28,7 +28,7 @@ int cMemMan_Deallocate();
 #pragma cplusplus on
 class VObj { public: virtual ~VObj(); };
 extern "C" {
-typedef struct {
+typedef struct Act {
     char pad0[0xC]; char a0C[0x60 - 0xC]; char a60[0x3310 - 0x60];
     VObj* w3310; VObj* w3314;
 } Act;

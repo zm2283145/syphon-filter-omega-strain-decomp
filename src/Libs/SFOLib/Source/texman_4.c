@@ -12,8 +12,8 @@
 
 /* Erase the first list entry whose value equals v. */
 typedef struct Node_3801A0 { int pad0; struct Node_3801A0* next; int value; } Node_3801A0;
-typedef struct { Node_3801A0* p; } It_3801A0;
-typedef struct { unsigned char pad[0x428]; int list; int header; } Obj_3801A0;
+typedef struct It_3801A0 { Node_3801A0* p; } It_3801A0;
+typedef struct Obj_3801A0 { unsigned char pad[0x428]; int list; int header; } Obj_3801A0;
 
 extern "C" {
 Node_3801A0* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_10(void* header);

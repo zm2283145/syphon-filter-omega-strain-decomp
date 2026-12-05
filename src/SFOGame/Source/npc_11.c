@@ -49,8 +49,8 @@ static inline void merge_flush_func_00149630(void) {}
 
 /* merge_units: begin func_00149660 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x40]; float f40; } NpcState;
-typedef struct { char pad[0x30]; NpcState* state; } NpcObj;
+typedef struct NpcState { char pad[0x40]; float f40; } NpcState;
+typedef struct NpcObj { char pad[0x30]; NpcState* state; } NpcObj;
 
 /* Returns the NPC state float at +0x40 truncated to int. */
 int cNPC_GetHitPoints(NpcObj* self)
@@ -2072,8 +2072,8 @@ static inline void merge_flush_func_0014A2F0(void) {}
 
 /* merge_units: begin func_0014A320 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x21]; unsigned char flag : 1; unsigned char rest : 7; } Sub21;
-typedef struct { char pad[0x1AC]; Sub21* sub; } Obj1AC;
+typedef struct Sub21 { char pad[0x21]; unsigned char flag : 1; unsigned char rest : 7; } Sub21;
+typedef struct Obj1AC { char pad[0x1AC]; Sub21* sub; } Obj1AC;
 /* Sets the low flag bit of the sub-object's byte at +0x21. */
 void cNPC_SendNewAwarenessOfPlayers(Obj1AC* o) { o->sub->flag = 1; }
 /* merge_units: generate this block's code under its own pragmas */
@@ -2675,7 +2675,7 @@ static inline void merge_flush_func_0014A7C0(void) {}
 
 /* merge_units: begin func_0014A810 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* actor; } cNPC_0014A810;
+typedef struct cNPC_0014A810 { char pad[0x30]; void* actor; } cNPC_0014A810;
 extern unsigned char g_IsMultiplayer;
 extern void cHuman_SetInvulnerable(void* actor, int on);
 extern void cNetNPCMsgs_SendMessage(void* actor, int id, int size, unsigned char value, int a, int b, int c);

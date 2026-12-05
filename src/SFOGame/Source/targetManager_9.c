@@ -10,7 +10,7 @@
 #include "types.h"
 #include "alloc_guard.h"
 #include "targetManager_types.h"
-typedef struct { void* vt; char p4[0x1C]; void* arr[29]; char p94[0x7C]; char a110[0xC]; char a11C[4]; } M22D4F0;
+typedef struct M22D4F0 { void* vt; char p4[0x1C]; void* arr[29]; char p94[0x7C]; char a110[0xC]; char a11C[4]; } M22D4F0;
 extern "C" {
 void cSystem_ctor(M22D4F0*, void*);
 void* cMemMan_Allocate(int pool, int size, char* file, int line);

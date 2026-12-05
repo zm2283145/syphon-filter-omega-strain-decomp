@@ -58,7 +58,7 @@ int StopTimerSystemTime(void)
 /* merge_units: begin func_00116DF0 */
 /* 00116DF0 libkernel alarm: re-arm timer 1 for the next alarm group (gcc29). */
 typedef struct Alarm { struct Alarm *next; struct Alarm *prev; int pad8; int padC; unsigned long long x10; unsigned long long x18; unsigned long long x20; } Alarm;
-typedef struct { unsigned long long a; int id; int pad; int cnt; void *buf; Alarm *head; int x1C; } TimCtl;
+typedef struct TimCtl { unsigned long long a; int id; int pad; int cnt; void *buf; Alarm *head; int x1C; } TimCtl;
 extern TimCtl D_00487848;
 extern void SetT2_COMP(int);
 
@@ -154,7 +154,7 @@ ret:
 
 /* merge_units: begin func_00117040 */
 typedef struct Alarm_00117040 { struct Alarm_00117040 *next; struct Alarm_00117040 *prev; int id; unsigned int flags; unsigned long x10; unsigned long x18; unsigned long x20; unsigned long (*handler)(int,unsigned long,unsigned long,void *,void *); void *gp; void *arg; } Alarm_00117040;
-typedef struct { volatile unsigned long a; int id; int seq; int cnt; Alarm_00117040 *free; Alarm_00117040 *head; int cur; } TimCtl_00117040;
+typedef struct TimCtl_00117040 { volatile unsigned long a; int id; int seq; int cnt; Alarm_00117040 *free; Alarm_00117040 *head; int cur; } TimCtl_00117040;
 #if 0 /* merge_units */
 extern TimCtl_00117040 D_00487848;
 #endif /* merge_units */
@@ -216,7 +216,7 @@ int cbTimerHandler(int cause,void *arg,void *addr){
 /* merge_units: end func_00117040 */
 
 /* merge_units: begin func_001172E0 */
-typedef struct { unsigned long long a; int id; volatile int seq; volatile int cnt; void *free; void *head; volatile int cur; } TimCtl_001172E0;
+typedef struct TimCtl_001172E0 { unsigned long long a; int id; volatile int seq; volatile int cnt; void *free; void *head; volatile int cur; } TimCtl_001172E0;
 #if 0 /* merge_units */
 extern TimCtl_001172E0 D_00487848;
 #endif /* merge_units */
@@ -253,7 +253,7 @@ unsigned long iGetTimerSystemTime(void)
 /* merge_units: end func_001172E0 */
 
 /* merge_units: begin func_00117330 */
-typedef struct { unsigned long long a; int id; volatile int seq; volatile int cnt; void *free; void *head; volatile int cur; } TimCtl_00117330;
+typedef struct TimCtl_00117330 { unsigned long long a; int id; volatile int seq; volatile int cnt; void *free; void *head; volatile int cur; } TimCtl_00117330;
 #if 0 /* merge_units */
 extern TimCtl_00117330 D_00487848;
 #endif /* merge_units */
@@ -293,7 +293,7 @@ unsigned long GetTimerSystemTime(void)
 
 /* merge_units: begin func_001173B0 */
 typedef struct Alarm_001173B0 { struct Alarm_001173B0 *next; struct Alarm_001173B0 *prev; volatile int id; int flags; unsigned long long x10; unsigned long long x18; unsigned long long x20; unsigned long (*x28)(int); } Alarm_001173B0;
-typedef struct { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_001173B0 *free; Alarm_001173B0 *head; volatile int cur; } TimCtl_001173B0;
+typedef struct TimCtl_001173B0 { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_001173B0 *free; Alarm_001173B0 *head; volatile int cur; } TimCtl_001173B0;
 #if 0 /* merge_units */
 extern TimCtl_001173B0 D_00487848;
 #endif /* merge_units */
@@ -356,7 +356,7 @@ int AllocTimerCounter(void) {
 
 /* merge_units: begin func_00117468 */
 typedef struct Alarm_00117468 { struct Alarm_00117468 *next; struct Alarm_00117468 *prev; volatile int id; int flags; unsigned long long x10; unsigned long long x18; unsigned long long x20; int x28; } Alarm_00117468;
-typedef struct { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_00117468 *free; Alarm_00117468 *head; volatile int cur; } TimCtl_00117468;
+typedef struct TimCtl_00117468 { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_00117468 *free; Alarm_00117468 *head; volatile int cur; } TimCtl_00117468;
 #if 0 /* merge_units */
 extern TimCtl_00117468 D_00487848;
 #endif /* merge_units */

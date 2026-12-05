@@ -22,7 +22,7 @@ int GetGrid0(int a0) {
 /* merge_units: end medius_2DA918 */
 
 /* merge_units: begin func_002DA920 */
-typedef struct { char b[32]; } B2DA920;
+typedef struct B2DA920 { char b[32]; } B2DA920;
 extern int GetPlayerByID(char *, int);
 int GetClientInfo(char *s, int b, B2DA920 *out)
 {
@@ -82,8 +82,8 @@ int SetRedundancyOff(char *o, int v)
 /* merge_units: begin medius_2DAAB0 */
 typedef struct N N;
 struct N { N *next; N *prev; };
-typedef struct { char p[0x64]; void *f64; int f68; N *f6C; } S;
-typedef struct { char p[0x10]; int f10; int f14; } R;
+typedef struct S { char p[0x64]; void *f64; int f68; N *f6C; } S;
+typedef struct R { char p[0x10]; int f10; int f14; } R;
 extern N *GetPlayerFromGroup(N *, int);
 extern int SetPlayerCurChannel(N *, int);
 extern N *CreatePlayerSpecific(S *, R *);

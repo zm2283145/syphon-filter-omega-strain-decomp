@@ -10,7 +10,7 @@
 #include "loose03_types.h"
 #include "AgentData_types.h"
 
-typedef struct { char data[0x28]; } RankReq;
+typedef struct RankReq { char data[0x28]; } RankReq;
 
 extern char g_RankRows[];
 extern int cArray_tRankInfo_Size(char* list);

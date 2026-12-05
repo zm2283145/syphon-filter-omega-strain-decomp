@@ -8,9 +8,9 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char tag; } Alloc;
-typedef struct { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
-typedef struct { union { unsigned int word; ShortHdr s; } hdr; int longLen; } SsoString;
+typedef struct Alloc { char tag; } Alloc;
+typedef struct ShortHdr { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
+typedef struct SsoString { union { unsigned int word; ShortHdr s; } hdr; int longLen; } SsoString;
 
 extern void std_basic_string_char_char_traits_char_do_replace(SsoString* self, int pos, int n, const char* first, const char* last, Alloc alloc);
 
@@ -23,7 +23,7 @@ void func_002CE6F0(SsoString* self, const char* first, const char* last)
 #pragma pop /* merge_units */
 /* merge_units: end func_002CE6F0 */
 
-/* merge_units: begin func_002CE740 */
+/* merge_units: begin std_vector_deleter_tRequirementInfo_clear_void_3 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -33,8 +33,8 @@ void func_002CE6F0(SsoString* self, const char* first, const char* last)
 
 
 /* Clears the word at +4 (the count when used as a PtrVec). */
-void func_002CE740(PtrVec* v) {
+void std_vector_deleter_tRequirementInfo_clear_void_3(PtrVec* v) {
     v->count = 0;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_002CE740 */
+/* merge_units: end std_vector_deleter_tRequirementInfo_clear_void_3 */

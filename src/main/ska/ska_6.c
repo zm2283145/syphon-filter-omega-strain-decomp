@@ -149,8 +149,8 @@ static inline void merge_flush_func_003B8230(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 typedef struct Node_3B83D0 { struct Node_3B83D0* left; struct Node_3B83D0* right; int pad[2]; char name[0x30]; } Node_3B83D0;
-typedef struct { int pad; Node_3B83D0* root; } Tree_3B83D0;
-typedef struct { Node_3B83D0* node; bool inserted; } Res_3B83D0;
+typedef struct Tree_3B83D0 { int pad; Node_3B83D0* root; } Tree_3B83D0;
+typedef struct Res_3B83D0 { Node_3B83D0* node; bool inserted; } Res_3B83D0;
 extern "C" {
 int Libc_Memcmp(const char* a, const char* b, int n);
 Node_3B83D0* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR(Tree_3B83D0* t, Node_3B83D0* y, bool comp, bool leftmost, const char* key);
@@ -198,8 +198,8 @@ static inline void merge_flush_func_003B83D0(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 typedef struct Node_3B8550 { struct Node_3B8550* left; struct Node_3B8550* right; int pad[2]; char name[0x20]; } Node_3B8550;
-typedef struct { int pad; Node_3B8550* root; } Tree_3B8550;
-typedef struct { Node_3B8550* node; bool inserted; } Res_3B8550;
+typedef struct Tree_3B8550 { int pad; Node_3B8550* root; } Tree_3B8550;
+typedef struct Res_3B8550 { Node_3B8550* node; bool inserted; } Res_3B8550;
 extern "C" {
 Node_3B8550* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR_2(Tree_3B8550* t, Node_3B8550* y, bool comp, bool leftmost, const char* key);
 static bool D_00493508 = true;

@@ -1,6 +1,6 @@
 /* rt_p2p_process_internal_message: medius peer-connection message handler (kinds 0x70 connect/NAT records, 4, 8, 12);
  * sibling of rt_p2p_handle_connected_event (lib/medius). */
-typedef struct {
+typedef struct UpnpEnt4A98 {
     int type;
     int f4;
     int f8;
@@ -10,7 +10,7 @@ typedef struct {
     char pad12[0x24 - 0x12];
     void *x24;
 } UpnpEnt4A98;
-typedef struct {
+typedef struct UpnpObj4A98 {
     char pad[0x180];
     int h180;
     UpnpEnt4A98 *ent;
@@ -20,7 +20,7 @@ typedef struct {
     char pad1A8[0x1B4 - 0x1A8];
     void (*fn1B4)(int idx, unsigned char v);
 } UpnpObj4A98;
-typedef struct {
+typedef struct UpnpMsg4A98 {
     int x0;
     union { signed char name1[16]; int idx4; unsigned char u4; };
     signed char name2[16];
@@ -32,12 +32,12 @@ typedef struct {
     char pad2E[2];
     char x30[1];
 } UpnpMsg4A98;
-typedef struct {
+typedef struct UpnpAddr4A98 {
     char ip[16];
     unsigned short port;
     int peer;
 } UpnpAddr4A98;
-typedef struct { char d[64]; } UpnpBuf4A98;
+typedef struct UpnpBuf4A98 { char d[64]; } UpnpBuf4A98;
 
 extern int rt_p2p_get_my_peer_status(UpnpObj4A98 *o, int *type, int *idx);
 extern void *memset(void *d, int c, unsigned int n);

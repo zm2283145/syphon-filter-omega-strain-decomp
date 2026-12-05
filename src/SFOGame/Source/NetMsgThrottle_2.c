@@ -16,7 +16,7 @@ struct V4_471C20 { float x, y, z, w; V4_471C20(const V4_471C20& o) { float a = o
 struct V3_471C20 { float x, y, z; V3_471C20(const V3_471C20& o) { float a = o.x, b = o.y, c = o.z; x = a; y = b; z = c; } };
 struct E_471C20 { V4_471C20 a; V4_471C20 b; V3_471C20 c; };
 struct Vec_471C20 { unsigned int cap; unsigned int count; E_471C20* data; };
-typedef struct { char pad[0xC]; void* stream; } Err_471C20;
+typedef struct Err_471C20 { char pad[0xC]; void* stream; } Err_471C20;
 extern "C" {
 extern Err_471C20* D_00489738;
 extern char D_004C33E0[];

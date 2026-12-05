@@ -318,7 +318,7 @@ static inline void merge_flush_func_0021A920(void) {} /* merge_units */
 /* merge_units: begin func_0021A940 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { void* vtbl; char pad04[0x18]; int size; char pad20[4]; int id; char pad28[8]; } C1Msg_21A9;
+typedef struct C1Msg_21A9 { void* vtbl; char pad04[0x18]; int size; char pad20[4]; int id; char pad28[8]; } C1Msg_21A9;
 class C1Ch_21A9 {
 public:
     virtual void v0();
@@ -347,7 +347,7 @@ public:
     virtual void v23();
     virtual void Reset(int arg);
 };
-typedef struct { char p0[0x10]; int target; char p14[0x2C - 0x14]; unsigned char flag; char p2d[0x78 - 0x2D]; int n; C1Ch_21A9** ch; } C1Obj_21A9;
+typedef struct C1Obj_21A9 { char p0[0x10]; int target; char p14[0x2C - 0x14]; unsigned char flag; char p2d[0x78 - 0x2D]; int n; C1Ch_21A9** ch; } C1Obj_21A9;
 #if 0 /* merge_units */
 extern "C" unsigned char g_IsMultiplayer;
 #endif /* merge_units */
@@ -432,7 +432,7 @@ public:
     virtual void v22();
     virtual void Reset(int arg);
 };
-typedef struct { char p0[0x10]; int target; char p14[0x2C - 0x14]; unsigned char flag; char p2d[0x78 - 0x2D]; int n; C1Ch_21A9_0021AA20** ch; } C1Obj_21A9_0021AA20;
+typedef struct C1Obj_21A9_0021AA20 { char p0[0x10]; int target; char p14[0x2C - 0x14]; unsigned char flag; char p2d[0x78 - 0x2D]; int n; C1Ch_21A9_0021AA20** ch; } C1Obj_21A9_0021AA20;
 extern "C" char g_cEnableMsgClass[];
 extern "C" char D_004E0880[];
 extern "C" void cEnableMsg_SendEnabled(C1Msg_21A9* m, int target);

@@ -16,10 +16,10 @@ typedef struct Strm6480 {
 } Strm6480;
 
 extern int snd_GetTransStatus(void);
-extern void func_003F6940(int* p1, int* n1, int* p2, int* n2, Strm6480* t, int x);
+extern void iopGetArea(int* p1, int* n1, int* p2, int* n2, Strm6480* t, int x);
 extern int sendToIOP2area(Strm6480* s, int p1, int n1, int p2, int n2, int at, int room, int start, int rest);
 
-void func_003F6480(Strm6480* s)
+void sendToIOP(Strm6480* s)
 {
     int p1;
     int p2;
@@ -34,7 +34,7 @@ void func_003F6480(Strm6480* s)
         n2 = 0;
         break;
     case 2:
-        func_003F6940(&p1, &n1, &p2, &n2, s, (snd_GetTransStatus() & 0xFFFFFF) - s->base);
+        iopGetArea(&p1, &n1, &p2, &n2, s, (snd_GetTransStatus() & 0xFFFFFF) - s->base);
         break;
     case 3:
         return;

@@ -9,7 +9,7 @@
 #pragma peephole off
 #include "types.h"
 typedef struct { float v[4]; } __attribute__((aligned(16))) V4D4;
-typedef struct { float m[3][4]; V4D4 pos; } MtxD4;
+typedef struct MtxD4 { float m[3][4]; V4D4 pos; } MtxD4;
 MtxD4* cMatrix_Set_cMatrixR_cVectorR(MtxD4* d, MtxD4* b, V4D4* p)
 {
     
@@ -97,8 +97,8 @@ static inline void merge_flush_func_001323F0(void) {} /* merge_units */
 
 /* merge_units: begin func_00132400 */
 #pragma push /* merge_units */
-V4* cQuatVec_Translate(V4* a, V4* b); /* gsynth: defined below */typedef struct { Vec4 q; Vec4 pos; } F8Plc;
-typedef struct { F8Plc world; char pad20[0x30]; F8Plc local; } F8RootW;
+V4* cQuatVec_Translate(V4* a, V4* b); /* gsynth: defined below */typedef struct F8Plc { Vec4 q; Vec4 pos; } F8Plc;
+typedef struct F8RootW { F8Plc world; char pad20[0x30]; F8Plc local; } F8RootW;
 typedef struct F8Root { char pad0[0xA0]; unsigned char dirty; char padA1[0xF]; struct F8Root* parent; } F8Root;
 extern F8RootW* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void* self);
 extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(F8Root* r);

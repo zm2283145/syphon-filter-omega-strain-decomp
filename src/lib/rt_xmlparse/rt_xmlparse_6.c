@@ -11,11 +11,11 @@ extern char D_004B0F38[];
 extern char D_004B1200[];
 extern char D_004B1220[];
 extern int printf(const char *, ...);
-typedef struct { int type; void *a; void *b; char name[0x100]; void **arr; unsigned int n; } Node312A90;
+typedef struct Node312A90 { int type; void *a; void *b; char name[0x100]; void **arr; unsigned int n; } Node312A90;
 typedef void (*StartCb312A90)(void *a, char *name, void *user);
 typedef void (*EndCb312A90)(void *a, void *user);
 typedef void (*TextCb312A90)(void *a, void *b, void *user);
-typedef struct {
+typedef struct Ctx312A90 {
     char pad0[0x8008];
     Node312A90 *doc;
     char pad1[0x8C18 - 0x800C];
@@ -96,8 +96,8 @@ int func_00312A90(Ctx312A90 *c)
 /* merge_units: end func_00312A90 */
 
 /* merge_units: begin func_00312E28 */
-typedef struct { char pad[0x10C]; void **arr; unsigned int n; } Node312E28;
-typedef struct { char pad0[0x8008]; Node312E28 *doc; } Ctx312E28;
+typedef struct Node312E28 { char pad[0x10C]; void **arr; unsigned int n; } Node312E28;
+typedef struct Ctx312E28 { char pad0[0x8008]; Node312E28 *doc; } Ctx312E28;
 #if 0 /* merge_units */
 extern int RtXml_NodeStackPop(Ctx312E28 *c, Node312E28 **out);
 #endif /* merge_units */
@@ -110,7 +110,7 @@ extern int RtXml_NodeStackPush(Ctx312E28 *c, void *item);
 #define RtXml_NodeStackPush(a0, a1) (RtXml_NodeStackPush((void *)(a0), (a1))) /* merge_units */
 
 
-extern int func_00313150(Ctx312E28 *c);
+extern int RtXml_FreeNode(Ctx312E28 *c);
 int func_00312E28(Ctx312E28 *c)
 {
     Node312E28 *node = 0;
@@ -139,7 +139,7 @@ int func_00312E28(Ctx312E28 *c)
             CHK(RtXml_NodeStackPush(c, node), 1137);
             CHK(RtXml_NodeStackPush(c, node->arr[j]), 1139);
         } else if (j == node->n) {
-            if ((rc = func_00313150(c)) != 0)
+            if ((rc = RtXml_FreeNode(c)) != 0)
                 printf(D_004B0DE0, D_004B0E18, 1144, D_004B0F38);
             prev = node;
         } else {
@@ -154,14 +154,14 @@ int func_00312E28(Ctx312E28 *c)
 #undef RtXml_NodeStackPush /* merge_units */
 /* merge_units: end func_00312E28 */
 
-/* merge_units: begin func_003130F8 */
+/* merge_units: begin RtXml_AllocNode */
 extern char D_004B0DE0[], D_004B0E18[], D_004B11C0[];
 #if 0 /* merge_units */
 extern void printf(const char *fmt, const char *file, int line, const char *msg);
 #endif /* merge_units */
 
 extern int RtXml_Alloc(void *a, int *p, int n);
-int func_003130F8(void *a, int *p)
+int RtXml_AllocNode(void *a, int *p)
 {
     if (p == 0) {
         printf(D_004B0DE0, D_004B0E18, 0x48F, D_004B11C0);
@@ -170,4 +170,4 @@ int func_003130F8(void *a, int *p)
     *p = 0;
     return RtXml_Alloc(a, p, 0x114);
 }
-/* merge_units: end func_003130F8 */
+/* merge_units: end RtXml_AllocNode */

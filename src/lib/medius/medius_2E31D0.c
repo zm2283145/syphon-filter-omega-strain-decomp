@@ -5,10 +5,10 @@
  */
 
 /* merge_units: begin func_002E31D0 */
-typedef struct { unsigned char mask[0x24]; int n; int f28; } R;
-typedef struct { unsigned char f0; unsigned char f1; unsigned short id; } H;
-typedef struct { unsigned char f0; unsigned char f1; char pad[0x22]; int f24; int f28; } E;
-typedef struct { int h; char data[1]; } M;
+typedef struct R { unsigned char mask[0x24]; int n; int f28; } R;
+typedef struct H { unsigned char f0; unsigned char f1; unsigned short id; } H;
+typedef struct E { unsigned char f0; unsigned char f1; char pad[0x22]; int f24; int f28; } E;
+typedef struct M { int h; char data[1]; } M;
 extern M D_0051F8D8;
 extern unsigned int D_0048C450;
 extern unsigned int D_005983F0;
@@ -54,15 +54,15 @@ int SendGroupedFieldUpdate(unsigned int id, unsigned char type, unsigned char ki
 /* merge_units: end func_002E31D0 */
 
 /* merge_units: begin func_002E3340 */
-typedef struct { char pad[0x400]; int self; char pad2[0x40]; int n; } S;
-typedef struct {
+typedef struct S { char pad[0x400]; int self; char pad2[0x40]; int n; } S;
+typedef struct E_002E3340 {
     unsigned char f0; unsigned char f1; unsigned char f2; unsigned char f3;
     int f4; unsigned int f8; char name[0x10];
     char *f1C; char *f20; int f24; int f28; int f2C; int f30; int f34; int *f38; int *f3C;
 } E_002E3340;
-typedef struct { int pad; int f4; int f8; } X;
-typedef struct { int size; int n; char pad[0x20]; X *items[0x40]; int offs[0x40]; } T;
-typedef struct {
+typedef struct X { int pad; int f4; int f8; } X;
+typedef struct T { int size; int n; char pad[0x20]; X *items[0x40]; int offs[0x40]; } T;
+typedef struct H_002E3340 {
     unsigned char f0; unsigned char f1; unsigned char f2; unsigned char f3;
     unsigned char f4; unsigned short f6; unsigned short id;
     int fC; int f10; char name[0x10];
@@ -196,7 +196,7 @@ __asm__("dpcmp = SoftFloat_UnpackAndCompare\n"
         "dpsub = SoftFloat_DoubleSub\n"
         "fptodp = SoftFloat_FloatToDouble");
 
-typedef struct {
+typedef struct Cmp2E3830 {
     char pad0[0xC];
     unsigned int type;
     int pad10;
@@ -319,11 +319,11 @@ int ElementErrorExceedsThreshold(Cmp2E3830* c, void* pa, void* pb)
 /* merge_units: end func_002E3830 */
 
 /* merge_units: begin func_002E3DE0 */
-typedef union { struct { int a; int b; int c; int d; int e; int f; } s; int w[6]; } Msg;
-typedef struct { int f0; int f4; int f8; int fC; int f10; int f14; int (*f18)(Msg *); } T_002E3DE0;
-typedef struct { char pad[0x20]; T_002E3DE0 *t[0x40]; int off[0x40]; } Sub;
-typedef struct { int f0; int f4; Sub s; } E_002E3DE0;
-typedef struct { unsigned char b0; char pad[0x1B]; int f1C; int f20; } A;
+typedef union Msg { struct { int a; int b; int c; int d; int e; int f; } s; int w[6]; } Msg;
+typedef struct T_002E3DE0 { int f0; int f4; int f8; int fC; int f10; int f14; int (*f18)(Msg *); } T_002E3DE0;
+typedef struct Sub { char pad[0x20]; T_002E3DE0 *t[0x40]; int off[0x40]; } Sub;
+typedef struct E_002E3DE0 { int f0; int f4; Sub s; } E_002E3DE0;
+typedef struct A { unsigned char b0; char pad[0x1B]; int f1C; int f20; } A;
 #if 0 /* merge_units */
 extern E_002E3DE0 D_0058DF98[];
 #endif /* merge_units */
@@ -375,8 +375,8 @@ unsigned char GlobalFieldErrorExceedsThreshold(A *a, int k, unsigned char n)
 /* merge_units: end func_002E3DE0 */
 
 /* merge_units: begin func_002E3F20 */
-typedef struct { unsigned char type, f1, cb, f3, f4, pad5; unsigned short size; unsigned short f8; unsigned short len; } H_002E3F20;
-typedef struct { H_002E3F20 h; char payload[4]; } Out;
+typedef struct H_002E3F20 { unsigned char type, f1, cb, f3, f4, pad5; unsigned short size; unsigned short f8; unsigned short len; } H_002E3F20;
+typedef struct Out { H_002E3F20 h; char payload[4]; } Out;
 extern int rt_circ_buf_is_wrapped(void *, unsigned char *);
 #if 0 /* merge_units */
 extern int rt_circ_buf_normalize(void *, int);

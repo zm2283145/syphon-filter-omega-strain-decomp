@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { float x, y, z, w; } V4_4D54C0;
+typedef struct V4_4D54C0 { float x, y, z, w; } V4_4D54C0;
 extern V4_4D54C0 D_004BC550;
 extern V4_4D54C0 D_0053B660;
 extern V4_4D54C0 D_0053B670;

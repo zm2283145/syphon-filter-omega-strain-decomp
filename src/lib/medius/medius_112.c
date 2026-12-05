@@ -69,9 +69,9 @@ int MediusCloseBare(void) {
 /* merge_units: end func_004689B0 */
 
 /* merge_units: begin func_004689F8 */
-typedef struct { int d[0x27]; } BlkA;
-typedef struct { int d[0x15]; } BlkB;
-typedef struct {
+typedef struct BlkA { int d[0x27]; } BlkA;
+typedef struct BlkB { int d[0x15]; } BlkB;
+typedef struct ConnReq {
     BlkA a;
     BlkB b;
     int arg;
@@ -79,7 +79,7 @@ typedef struct {
     int f8;
     int fc;
 } ConnReq;
-typedef struct {
+typedef struct ConnParam {
     int pad0;
     int arg;
     BlkA a;
@@ -92,8 +92,8 @@ typedef struct {
     BlkB b;
     int pad120[4];
 } ConnParam;
-typedef struct { int pad[2]; int id; int pad2; } ConnResult;
-typedef struct { int id; int err; } ConnOut;
+typedef struct ConnResult { int pad[2]; int id; int pad2; } ConnResult;
+typedef struct ConnOut { int id; int err; } ConnOut;
 extern int D_00497CF0;
 void NetSetDefaultConnectParams(ConnParam*);
 int NetConnect(ConnParam*, ConnResult*);

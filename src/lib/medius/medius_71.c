@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin medius_3064E0 */
-typedef struct { int sec; int usec; } ScfTime;
+typedef struct ScfTime { int sec; int usec; } ScfTime;
 extern int rt_time_get_time_stamp(ScfTime *tv);
 extern int rt_time_calc_diff(ScfTime *a, ScfTime *b, ScfTime *out);
 int rt_time_elapsed_timestamp(ScfTime *in, ScfTime *out)
@@ -47,7 +47,7 @@ int rt_time_get_time_string(int a0) {
 /* merge_units: end func_00306558 */
 
 /* merge_units: begin medius_306570 */
-typedef struct { unsigned long a; unsigned char b; } ScfClk_570;
+typedef struct ScfClk_570 { unsigned long a; unsigned char b; } ScfClk_570;
 extern ScfClk_570 D_00529818;
 #if 0 /* merge_units */
 extern int rt_time_get_time_string(ScfClk_570 *c);
@@ -78,7 +78,7 @@ int rt_time_get_date_time(int a0) {
 /* merge_units: end medius_3065C0 */
 
 /* merge_units: begin func_003065D8 */
-typedef struct { int f0; int f4; int f8; } ScfCnt_5D8;
+typedef struct ScfCnt_5D8 { int f0; int f4; int f8; } ScfCnt_5D8;
 extern ScfCnt_5D8 D_00529830;
 extern int rt_time_platform_update_base(void);
 int rt_time_platform_get_time_stamp(int *out)
@@ -119,8 +119,8 @@ int rt_time_sleep_usecs_platform(unsigned int ms)
 /* merge_units: end func_00306630 */
 
 /* merge_units: begin func_00306740 */
-typedef struct { unsigned char stat, second, minute, hour, pad, day, month, year; } CdClock;
-typedef struct { int f0; int sec; int min; int hour; int day; int month; int year; int t[2]; } ScfClock;
+typedef struct CdClock { unsigned char stat, second, minute, hour, pad, day, month, year; } CdClock;
+typedef struct ScfClock { int f0; int sec; int min; int hour; int day; int month; int year; int t[2]; } ScfClock;
 extern int sceCdReadClock(CdClock *c);
 extern void sceScfGetLocalTimefromRTC(void *t);
 extern int rt_time_get_msecs(void *out);
@@ -143,8 +143,8 @@ int rt_time_platform_update_date_time(void)
 /* merge_units: end func_00306740 */
 
 /* merge_units: begin func_00306870 */
-typedef struct { unsigned int ms; unsigned int sec; unsigned int min; unsigned int hour; unsigned int day; unsigned int month; unsigned int year; unsigned int base; } ScfClock_00306870;
-typedef struct { unsigned int ms; int pad[3]; } ScfNow;
+typedef struct ScfClock_00306870 { unsigned int ms; unsigned int sec; unsigned int min; unsigned int hour; unsigned int day; unsigned int month; unsigned int year; unsigned int base; } ScfClock_00306870;
+typedef struct ScfNow { unsigned int ms; int pad[3]; } ScfNow;
 /* retail defines rt_time_platform_update_date_time earlier in the same unit; declaring it pure reproduces that delay-slot fill */
 extern int rt_time_platform_update_date_time(void) __attribute__((pure));
 extern int sprintf(char *s, const char *fmt, ...);
@@ -182,7 +182,7 @@ int rt_time_platform_get_time_string(char *out)
 /* merge_units: end func_00306870 */
 
 /* merge_units: begin func_003069E0 */
-typedef struct { unsigned int ms; unsigned int sec; unsigned int min; unsigned int hour; unsigned int day; unsigned int month; unsigned int year; unsigned int base; } ScfClock_003069E0;
+typedef struct ScfClock_003069E0 { unsigned int ms; unsigned int sec; unsigned int min; unsigned int hour; unsigned int day; unsigned int month; unsigned int year; unsigned int base; } ScfClock_003069E0;
 #if 0 /* merge_units */
 extern ScfClock_003069E0 D_00529840;
 #endif /* merge_units */

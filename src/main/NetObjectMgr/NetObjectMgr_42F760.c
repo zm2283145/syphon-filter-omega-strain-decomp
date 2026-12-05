@@ -51,14 +51,14 @@ static inline void merge_flush_func_0042F760(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_0042F760 */
 
-/* merge_units: begin func_0042F970 */
+/* merge_units: begin std_tree_pair_int_value_compare_destroy_nodeP_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(8)
 
 extern "C" {
 extern char D_004BFB88[];
-void func_0042F970(RbTree* tree, TransferTreeNode* node);
+void std_tree_pair_int_value_compare_destroy_nodeP_7(RbTree* tree, TransferTreeNode* node);
 void std_tree_pair_int_value_compare_destroy_nodeP_3(RbTree* tree, TransferTreeNode* node);
 void std_tree_pair_int_value_compare_destroy_nodeP_4(RbTree* tree, TransferTreeNode* node);
 void std_tree_pair_int_value_compare_destroy_nodeP_5(RbTree* tree, TransferTreeNode* node);
@@ -91,9 +91,9 @@ void opDelete_nodeP_int_bool_charP_etc_13(TransferTreeNode* node, int pool, int 
 }
 
 /* Destroy timer-map nodes in postorder through the original allocator layers. */
-extern "C" void func_0042F970(RbTree* tree, TransferTreeNode* node)
+extern "C" void std_tree_pair_int_value_compare_destroy_nodeP_7(RbTree* tree, TransferTreeNode* node)
 {
-    TransferTreeDestroy<func_0042F970, std_tree_pair_int_value_compare_alloc_void_4, cAllocator_pair_int_destroy_pairP_6, std_tree_pair_int_value_compare_node_alloc_void_4,
+    TransferTreeDestroy<std_tree_pair_int_value_compare_destroy_nodeP_7, std_tree_pair_int_value_compare_alloc_void_4, cAllocator_pair_int_destroy_pairP_6, std_tree_pair_int_value_compare_node_alloc_void_4,
                         cAllocator_node_deallocate_nodeP_uint_16, opDelete_nodeP_int_bool_charP_etc_16, D_004BFB88>::destroy(tree, node);
 }
 
@@ -120,4 +120,4 @@ extern "C" void std_tree_pair_int_value_compare_destroy_nodeP_5(RbTree* tree, Tr
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0042F970(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_0042F970 */
+/* merge_units: end std_tree_pair_int_value_compare_destroy_nodeP_7 */

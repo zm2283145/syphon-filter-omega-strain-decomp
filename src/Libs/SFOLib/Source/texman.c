@@ -132,9 +132,9 @@ static inline void merge_flush_func_0037FE70(void) {} /* merge_units */
 #pragma cplusplus on
 
 typedef struct Node_37FEA0 { struct Node_37FEA0* prev; struct Node_37FEA0* next; int value; } Node_37FEA0;
-typedef struct { Node_37FEA0* p; } It_37FEA0;
-typedef struct { int count; Node_37FEA0* prev; Node_37FEA0* next; } List_37FEA0;
-typedef struct {
+typedef struct It_37FEA0 { Node_37FEA0* p; } It_37FEA0;
+typedef struct List_37FEA0 { int count; Node_37FEA0* prev; Node_37FEA0* next; } List_37FEA0;
+typedef struct Obj_37FEA0 {
     unsigned char pad0[0x8];
     void** tex;
     int pad0C;

@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[8]; unsigned char b8; } Sub_143BC0;
-typedef struct { Sub_143BC0* sub; char p4[0x9C]; unsigned char a0; char pa1[0x1B]; int bc; int c0; char pc4[0x2B]; unsigned char ef; } S_143BC0;
+typedef struct Sub_143BC0 { char pad[8]; unsigned char b8; } Sub_143BC0;
+typedef struct S_143BC0 { Sub_143BC0* sub; char p4[0x9C]; unsigned char a0; char pa1[0x1B]; int bc; int c0; char pc4[0x2B]; unsigned char ef; } S_143BC0;
 #pragma cplusplus on
 static inline int Busy_143(S_143BC0* s) { int b = (s->ef != 0); if (!b) b = (s->a0 != 0); if (!b) b = (s->bc != 0); if (!b) b = (s->c0 != 0); return b; }
 extern "C" bool cWeapon_CanChangeWeapon(S_143BC0* s) {
@@ -27,8 +27,8 @@ static inline void merge_flush_func_00143BC0(void) {}
 
 /* merge_units: begin func_00143C50 */
 #pragma push /* merge_units */
-typedef struct { int x0; int x4; int x8; int xC; } Slot143C50;
-typedef struct { Slot143C50 s[6]; } Inv143C50;
+typedef struct Slot143C50 { int x0; int x4; int x8; int xC; } Slot143C50;
+typedef struct Inv143C50 { Slot143C50 s[6]; } Inv143C50;
 #if 0 /* merge_units */
 extern void cWeapon_DrawWeapon_eWpnSlot(Inv143C50*, int);
 #endif /* merge_units */
@@ -71,7 +71,7 @@ static inline void merge_flush_func_00143CC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00143CF0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x85]; unsigned char item; } Inv3CF0;
+typedef struct Inv3CF0 { char pad[0x85]; unsigned char item; } Inv3CF0;
 #if 0 /* merge_units */
 extern void cWeapon_DrawWeapon_eWpnSlot(Inv3CF0* p, int item);
 #endif /* merge_units */
@@ -105,8 +105,8 @@ static inline void merge_flush_func_00143D20(void) {} /* merge_units */
 /* merge_units: begin func_00143D60 */
 #pragma push /* merge_units */
 #pragma peephole off
-typedef struct { int a0; int id; int x; int y; } E3D60;
-typedef struct { int pad; E3D60 e[2]; } S3D60;
+typedef struct E3D60 { int a0; int id; int x; int y; } E3D60;
+typedef struct S3D60 { int pad; E3D60 e[2]; } S3D60;
 void cWeapon_EqualizeDualWieldAmmo(char* self)
 {
     E3D60* b = (E3D60*)(self + 0x14);
@@ -138,7 +138,7 @@ static inline void merge_flush_func_00143DE0(void) {} /* merge_units */
 /* merge_units: begin func_00143DF0 */
 #pragma push /* merge_units */
 #pragma opt_propagation off
-typedef struct {
+typedef struct Msg_INV {
     void* vtable;
     char base[0x18];
     int x1C;
@@ -150,10 +150,10 @@ typedef struct {
     char pad35[3];
     int value;
 } Msg_INV;
-typedef struct { int a; int b; int c; int d; } E_INV;
-typedef struct { char pad[0x60]; char equip[0x24A2 - 0x60]; char flags[1]; } Actor_INV;
-typedef struct { void** held; E_INV e[7]; char pad2[0x84 - 0x74]; unsigned char cur; char pad85[3]; Actor_INV* owner; } INV;
-typedef struct { char pad[0x30]; unsigned char type; char pad31[0x70 - 0x31]; int clip; int ammoType; char pad78[0xF0 - 0x78]; unsigned char kind; char padF1[0x13C - 0xF1]; int equip; } WDB;
+typedef struct E_INV { int a; int b; int c; int d; } E_INV;
+typedef struct Actor_INV { char pad[0x60]; char equip[0x24A2 - 0x60]; char flags[1]; } Actor_INV;
+typedef struct INV { void** held; E_INV e[7]; char pad2[0x84 - 0x74]; unsigned char cur; char pad85[3]; Actor_INV* owner; } INV;
+typedef struct WDB { char pad[0x30]; unsigned char type; char pad31[0x70 - 0x31]; int clip; int ammoType; char pad78[0xF0 - 0x78]; unsigned char kind; char padF1[0x13C - 0xF1]; int equip; } WDB;
 extern char D_0052ACC8[];
 extern void* const D_004DE610[];
 extern unsigned char g_IsMultiplayer;
@@ -627,7 +627,7 @@ static inline void merge_flush_func_00144930(void) {} /* merge_units */
 
 /* merge_units: begin func_00144980 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1C]; unsigned char flag; } F44980;
+typedef struct F44980 { char pad[0x1C]; unsigned char flag; } F44980;
 void cLightSrc_Deactivate(F44980* p)
 {
     if (p->flag) {
@@ -746,7 +746,7 @@ static inline void merge_flush_func_00144A60(void) {}
 #include "vc_copy.h"
 #include "v4_asm_copy.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { char pad[0x30]; V4 v30; } C44_O;
+typedef struct C44_O { char pad[0x30]; V4 v30; } C44_O;
 static inline unsigned char eq4_(V4* a, V4* b) {
     int k, f, r;
     asm {
@@ -788,7 +788,7 @@ static inline void merge_flush_func_00144B10(void) {}
 
 /* merge_units: begin func_00144B80 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1C]; unsigned char done; } Obj;
+typedef struct Obj { char pad[0x1C]; unsigned char done; } Obj;
 
 /* Sets the +0x1C flag (and the global flag g_LevelLightsDirty) once. */
 void cLightSrc_Activate(Obj* self)

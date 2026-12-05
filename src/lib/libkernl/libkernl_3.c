@@ -104,8 +104,8 @@ void iDisableDmac(void)
 
 /* merge_units: begin func_0010DE60 */
 /* SDK helper thread: request ring dispatcher */
-typedef struct { unsigned char cmd; unsigned char arg; } ReqDE60;
-typedef struct { unsigned int idx; int pad; ReqDE60 q[512]; } RingDE60;
+typedef struct ReqDE60 { unsigned char cmd; unsigned char arg; } ReqDE60;
+typedef struct RingDE60 { unsigned int idx; int pad; ReqDE60 q[512]; } RingDE60;
 extern int D_004E2400;
 extern int WaitSema(int);
 extern int WakeupThread(int);
@@ -139,8 +139,8 @@ void topThread(RingDE60 *r)
 
 /* merge_units: begin func_0010DF38 */
 /* SDK helper-thread start: semaphore + thread creation */
-typedef struct { int status; void (*func)(void *); void *stack; int stack_size; void *gp_reg; int initial_priority; int current_priority; unsigned int attr; unsigned int option; int waitType; int waitId; int wakeupCount; } ThreadParamDF38;
-typedef struct { int count; int max_count; int init_count; int wait_threads; unsigned int attr; unsigned int option; } SemaParamDF38;
+typedef struct ThreadParamDF38 { int status; void (*func)(void *); void *stack; int stack_size; void *gp_reg; int initial_priority; int current_priority; unsigned int attr; unsigned int option; int waitType; int waitId; int wakeupCount; } ThreadParamDF38;
+typedef struct SemaParamDF38 { int count; int max_count; int init_count; int wait_threads; unsigned int attr; unsigned int option; } SemaParamDF38;
 extern int D_00486198;
 extern int D_004E2408[2];
 extern char D_004E2000[];
@@ -192,8 +192,8 @@ int InitThread(void)
 /* merge_units: end func_0010DF38 */
 
 /* merge_units: begin func_0010E010 */
-typedef struct { unsigned char a; unsigned char b; } EE010;
-typedef struct { int x0; int x4; EE010 e[0x200]; } QE010;
+typedef struct EE010 { unsigned char a; unsigned char b; } EE010;
+typedef struct QE010 { int x0; int x4; EE010 e[0x200]; } QE010;
 #if 0 /* merge_units */
 extern QE010 D_004E2408;
 #endif /* merge_units */
@@ -223,8 +223,8 @@ int iWakeupThread(int tid)
 /* merge_units: end func_0010E010 */
 
 /* merge_units: begin func_0010E0A8 */
-typedef struct { unsigned char a; unsigned char b; } EE0A8;
-typedef struct { int x0; int x4; EE0A8 e[0x200]; } QE0A8;
+typedef struct EE0A8 { unsigned char a; unsigned char b; } EE0A8;
+typedef struct QE0A8 { int x0; int x4; EE0A8 e[0x200]; } QE0A8;
 #if 0 /* merge_units */
 extern QE0A8 D_004E2408;
 #endif /* merge_units */
@@ -246,8 +246,8 @@ int iRotateThreadReadyQueue(unsigned int c)
 /* merge_units: end func_0010E0A8 */
 
 /* merge_units: begin func_0010E128 */
-typedef struct { unsigned char a; unsigned char b; } EE128;
-typedef struct { int x0; int x4; EE128 e[0x200]; } QE128;
+typedef struct EE128 { unsigned char a; unsigned char b; } EE128;
+typedef struct QE128 { int x0; int x4; EE128 e[0x200]; } QE128;
 #if 0 /* merge_units */
 extern QE128 D_004E2408;
 #endif /* merge_units */
@@ -276,7 +276,7 @@ int iSuspendThread_2(int tid)
 /* merge_units: end func_0010E128 */
 
 /* merge_units: begin func_0010E1C0 */
-typedef struct { int count; int max_count; int init_count; int wait_threads; unsigned int attr; void *option; } SemaParamE1C0;
+typedef struct SemaParamE1C0 { int count; int max_count; int init_count; int wait_threads; unsigned int attr; void *option; } SemaParamE1C0;
 #if 0 /* merge_units */
 extern int CreateSema(SemaParamE1C0 *);
 #endif /* merge_units */

@@ -9,7 +9,7 @@
 #include "types.h"
 #include "net_register_type.h"
 
-typedef struct { char a; int b; int c; } Proto_00211820;
+typedef struct Proto_00211820 { char a; int b; int c; } Proto_00211820;
 extern int D_00582748;
 extern void cNetSetGobjMsg_NetSetGobjMsgCallback(void);
 
@@ -66,7 +66,7 @@ static inline void merge_flush_func_00431C50(void) {}
 /* merge_units: begin func_00431D60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { int kind; int id; short f8; short fA; } Pk431D60;
+typedef struct Pk431D60 { int kind; int id; short f8; short fA; } Pk431D60;
 extern "C" {
 extern unsigned char D_005721D0;
 void* nGobjManager_LookupGOBJ_cObjectIdR(int*);

@@ -2,7 +2,7 @@
 
 /* Library code: matches with EE-GCC 2.95 -O2 (check.py --gcc). */
 
-typedef struct { unsigned int state; int pad[3]; } Entry;
+typedef struct Entry { unsigned int state; int pad[3]; } Entry;
 extern Entry* D_00487868;
 extern unsigned int D_0048786C;
 extern Entry D_004E9AC8[];

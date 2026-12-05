@@ -1,6 +1,6 @@
-typedef struct { int type; int x4; unsigned char b8; } SockCfg;
-typedef struct { long long x0; int x8; int xC; int x10[4]; int x20; int pad[9]; } SockDesc;
-typedef struct { int pad[8]; unsigned short port; short pad22; int rest[10]; } SockInfo;
+typedef struct SockCfg { int type; int x4; unsigned char b8; } SockCfg;
+typedef struct SockDesc { long long x0; int x8; int xC; int x10[4]; int x20; int pad[9]; } SockDesc;
+typedef struct SockInfo { int pad[8]; unsigned short port; short pad22; int rest[10]; } SockInfo;
 extern unsigned char D_004908A0[];
 extern char D_00525600[];
 extern char D_00525640[];

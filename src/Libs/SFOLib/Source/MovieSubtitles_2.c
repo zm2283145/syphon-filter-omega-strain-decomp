@@ -14,7 +14,7 @@
 
 #pragma cplusplus on
 
-typedef struct {
+typedef struct SubEntry {
     char text[3][100];   /* 0x000 */
     int count;           /* 0x12C */
     float start;         /* 0x130 */
@@ -23,7 +23,7 @@ typedef struct {
     int lang;            /* 0x13C */
 } SubEntry;
 
-typedef struct {
+typedef struct Subs40FF20 {
     char pad00[0x60];
     SubEntry* entries;   /* 0x60 */
     int max;             /* 0x64 */
@@ -142,13 +142,13 @@ static inline void merge_flush_func_0040FF20(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-typedef struct {
+typedef struct Key_410630 {
     int w0;
     int w1;
     char* w2;
 } Key_410630;
 
-typedef struct {
+typedef struct Font_410630 {
     char name[0x50];  /* 0x00 */
     float color[4];   /* 0x50 */
     int f60;          /* 0x60 */
@@ -250,7 +250,7 @@ static inline void merge_flush_func_00410C10(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-typedef struct {
+typedef struct Subs410C20 {
     char pad00[0x40];
     unsigned char mode;  /* 0x40 */
     char pad41[3];

@@ -1,4 +1,4 @@
-typedef struct { char pad[0x30]; int f30; int f34; } Obj323550;
+typedef struct Obj323550 { char pad[0x30]; int f30; int f34; } Obj323550;
 typedef int (*CopyFn323550)(void* dst, void* src, int n);
 extern CopyFn323550  D_004E1D40;
 extern int VU0CheckStores(Obj323550* o);

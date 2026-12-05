@@ -390,8 +390,8 @@ static inline void merge_flush_func_00368300(void) {} /* merge_units */
 
 /* merge_units: begin func_00368620 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xD4]; float time; char padD8[0xB71 - 0xD8]; unsigned char flagB71; } AgentT;
-typedef struct { char pad[0x70]; void* text; void* text2; char pad78[0x89 - 0x78]; unsigned char useTimer; } S368620;
+typedef struct AgentT { char pad[0xD4]; float time; char padD8[0xB71 - 0xD8]; unsigned char flagB71; } AgentT;
+typedef struct S368620 { char pad[0x70]; void* text; void* text2; char pad78[0x89 - 0x78]; unsigned char useTimer; } S368620;
 extern AgentT* cGameSystem_GetAgentData(void* list, int idx);
 extern float cHud_GetMissionTime(int id);
 #if 0 /* merge_units */
@@ -458,7 +458,7 @@ static inline void merge_flush_func_00368620(void) {} /* merge_units */
 /* merge_units: begin func_00368760 */
 #pragma push /* merge_units */
 #define GuiTextWidget_SetText(a0, a1, a2) (GuiTextWidget_SetText((void *)(a0), (a1), (a2))) /* merge_units */
-typedef struct { char pad[0x64]; int a64; char pad68[0x70 - 0x68]; void* text; void* text2; char pad78[0x89 - 0x78]; unsigned char useTimer; } S368620_00368760;
+typedef struct S368620_00368760 { char pad[0x64]; int a64; char pad68[0x70 - 0x68]; void* text; void* text2; char pad78[0x89 - 0x78]; unsigned char useTimer; } S368620_00368760;
 #if 0 /* merge_units */
 extern void GuiObjectives_UpdateObjectives(S368620_00368760* self);
 #endif /* merge_units */
@@ -545,7 +545,7 @@ struct W_3688C0 {
     char pad8C[0xB0 - 0x8C];
     V4_3688C0 cB0;
 };
-typedef struct {
+typedef struct O_3688C0 {
     char pad[0x48]; W_3688C0* slots[3]; W_3688C0* f54; char pad58[8]; W_3688C0* f60; W_3688C0* f64;
     W_3688C0* f68; W_3688C0* f6C; W_3688C0* f70; W_3688C0* f74; int f78; int f7C; W_3688C0* f80; int f84;
 } O_3688C0;

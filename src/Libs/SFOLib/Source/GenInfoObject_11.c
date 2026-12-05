@@ -7,7 +7,7 @@
 /* merge_units: begin func_00439C70 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int id; unsigned char flags; char pad[3]; } E43AB20;
+typedef struct E43AB20 { int id; unsigned char flags; char pad[3]; } E43AB20;
 extern E43AB20 *D_00583888;
 int cGenInfoObject_GetOwner(int d0, int *arg1) {
     E43AB20 *e;

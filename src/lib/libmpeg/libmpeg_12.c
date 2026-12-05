@@ -120,9 +120,9 @@ ret:
 
 /* merge_units: begin func_0010B450 */
 typedef void *(*CbFnB450)(void *, int *, void *);
-typedef struct { CbFnB450 func; void *arg; void *gp; } CbB450;
-typedef struct { int f0; int f4; int f8; CbB450 cb[1]; } CbTblB450;
-typedef struct { char pad[0x40]; CbTblB450 *tbl; } ObjB450;
+typedef struct CbB450 { CbFnB450 func; void *arg; void *gp; } CbB450;
+typedef struct CbTblB450 { int f0; int f4; int f8; CbB450 cb[1]; } CbTblB450;
+typedef struct ObjB450 { char pad[0x40]; CbTblB450 *tbl; } ObjB450;
 static __inline__ void *GetGP_B450(void)
 {
     void *gp;
@@ -143,9 +143,9 @@ CbFnB450 sceMpegAddCallback(ObjB450 *o, int type, CbFnB450 func, void *arg)
 
 /* merge_units: begin func_0010B488 */
 /* SDK callback dispatch: runs a handler with its own $gp */
-typedef struct { int (*func)(void *, int *, void *); void *arg; void *gp; } CbB488;
-typedef struct { int f0; int f4; int f8; CbB488 cb[1]; } CbTblB488;
-typedef struct { char pad[0x40]; CbTblB488 *tbl; } ObjB488;
+typedef struct CbB488 { int (*func)(void *, int *, void *); void *arg; void *gp; } CbB488;
+typedef struct CbTblB488 { int f0; int f4; int f8; CbB488 cb[1]; } CbTblB488;
+typedef struct ObjB488 { char pad[0x40]; CbTblB488 *tbl; } ObjB488;
 static __inline__ void *ChangeGP_B488(void *gp)
 {
     void *old;
@@ -195,8 +195,8 @@ int _dispatchMpegCbNodata(int a)
 /* merge_units: begin func_0010B528 */
 /* compiler: ee-gcc 2.95 -O2 -G0 (check.py --gcc) */
 
-typedef struct { char pad[0x8C]; int flag; long value; } Packet; /* long is 64-bit on EE-GCC */
-typedef struct { char pad[0x40]; Packet* packet; } Ctx;
+typedef struct Packet { char pad[0x8C]; int flag; long value; } Packet; /* long is 64-bit on EE-GCC */
+typedef struct Ctx { char pad[0x40]; Packet* packet; } Ctx;
 
 /* Stores a 64-bit value into the context's packet and marks it valid; always returns 1. */
 int sceMpegSetDefaultPtsGap(Ctx* ctx, long value)

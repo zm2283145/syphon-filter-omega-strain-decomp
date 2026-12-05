@@ -39,7 +39,7 @@ static inline void merge_flush_func_0044D670(void) {} /* merge_units */
 
 extern int D_004977B8;
 
-typedef struct { char p0[9596]; int f257C; } PS0_0044D700;
+typedef struct PS0_0044D700 { char p0[9596]; int f257C; } PS0_0044D700;
 void SFOLobby_ContactUpdateMemberList(PS0_0044D700 *arg0, int arg1) {
     int temp_a0;
     int temp_s0;
@@ -71,7 +71,7 @@ void* memset(void*, int, unsigned int);
 extern int D_00497890;
 extern char SFOLobby_Callback_GetBuddyInvitations;
 
-typedef struct { char p0[552]; int f228; int f22C; char p230[28]; int f24C; } PS0_0044D780;
+typedef struct PS0_0044D780 { char p0[552]; int f228; int f22C; char p230[28]; int f24C; } PS0_0044D780;
 void SFOLobby_ContactGetInvites(PS0_0044D780 *arg0) {
     int sp30[8];
     int temp_v0;
@@ -182,7 +182,7 @@ static inline void merge_flush_func_0044D860(void) {} /* merge_units */
 
 /* merge_units: begin SFOLobby_ContactRemoveAgent */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct R44D9 {
     char messageId[0x15];
     char sessionKey[0x13];
     int accountId;

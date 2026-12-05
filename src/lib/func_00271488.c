@@ -1,7 +1,7 @@
 /* RPC request-end handler with per-command completion */
-typedef struct { void *pkt_addr; int rpc_id; int sema_id; unsigned int mode; } RpcHdr1488;
-typedef struct { RpcHdr1488 hdr; unsigned int command; void *buff; void *gp; void (*end_function)(void *); void *end_param; void *server; int sema; int x2C; } RpcClient1488;
-typedef struct { char pad[0x1C]; RpcClient1488 *client; unsigned int cid; void *server; void *buff; } RpcRend1488;
+typedef struct RpcHdr1488 { void *pkt_addr; int rpc_id; int sema_id; unsigned int mode; } RpcHdr1488;
+typedef struct RpcClient1488 { RpcHdr1488 hdr; unsigned int command; void *buff; void *gp; void (*end_function)(void *); void *end_param; void *server; int sema; int x2C; } RpcClient1488;
+typedef struct RpcRend1488 { char pad[0x1C]; RpcClient1488 *client; unsigned int cid; void *server; void *buff; } RpcRend1488;
 extern int iSignalSema(int);
 extern void _sceRpcFreePacket_void_2(void *);
 static __inline__ void *ChangeGP_1488(void *gp)

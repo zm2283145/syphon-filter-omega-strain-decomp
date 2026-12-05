@@ -6,7 +6,7 @@ typedef long DItype;
 typedef unsigned long UDItype;
 typedef int word_type;
 struct DIstruct { SItype low, high; };
-typedef union { struct DIstruct s; DItype ll; } DIunion;
+typedef union DIunion { struct DIstruct s; DItype ll; } DIunion;
 
 extern unsigned char D_00498F70[256]; /* __clz_tab */
 #define __clz_tab D_00498F70

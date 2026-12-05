@@ -235,7 +235,7 @@ static inline void merge_flush_func_003616E0(void) {} /* merge_units */
 
 /* merge_units: begin func_00361730 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB8]; char sB8[0x40]; int aF8; char padFC[0x18]; int a114; int a118; } S361730;
+typedef struct S361730 { char pad[0xB8]; char sB8[0x40]; int aF8; char padFC[0x18]; int a114; int a118; } S361730;
 #if 0 /* merge_units */
 extern int std_basic_string_char_char_traits_char_c_str(void* p);
 #endif /* merge_units */
@@ -281,7 +281,7 @@ struct L_3617C0 { char pad[0x14]; char list[0xC]; };
 struct P_3617C0 { char pad[0x4E0]; float zoom; };
 struct S_3617C0 { char pad[0x10]; W_3617C0* w10; char pad14[0xE8]; int fFC; char pad100[0x20]; P_3617C0* p120; };
 struct Ev_3617C0 { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; };
-typedef struct { void* n; } It_3617C0;
+typedef struct It_3617C0 { void* n; } It_3617C0;
 extern "C" {
 L_3617C0* Gui_Manager(void);
 #if 0 /* merge_units */
@@ -382,7 +382,7 @@ struct W_361AA0 {
     char pad16[0x5C - 0x16];
     int f5C;
 };
-typedef struct {
+typedef struct O_361AA0 {
     char pad[0x100]; W_361AA0* f100; W_361AA0* f104; W_361AA0* f108; W_361AA0* f10C; W_361AA0* f110;
     W_361AA0* f114; W_361AA0* f118; W_361AA0* f11C; W_361AA0* f120;
 } O_361AA0;
@@ -841,8 +841,8 @@ static inline void merge_flush_func_00361E70(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 rot; V4 pos; } Plc;
-typedef struct { int w[1]; } It;
+typedef struct Plc { V4 rot; V4 pos; } Plc;
+typedef struct It { int w[1]; } It;
 static inline void QRot(V4* v, V4* q) {
     asm {
         lqc2 vf1, 0x0(v)
@@ -928,7 +928,7 @@ static inline void merge_flush_func_003626B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003626B0 */
 
-/* merge_units: begin func_00362850 */
+/* merge_units: begin cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe_2 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -937,14 +937,14 @@ static inline void merge_flush_func_003626B0(void) {} /* merge_units */
  */
 
 
-int func_00362850(Iter* a, Iter* b) {
+int cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe_2(Iter* a, Iter* b) {
     return !(a->p == b->p);
 }
 
-Iter* func_00362870(Iter* it) {
+Iter* cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opInc_2(Iter* it) {
     it->p++;
     return it;
 }
 static inline void merge_flush_func_00362850(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00362850 */
+/* merge_units: end cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe_2 */

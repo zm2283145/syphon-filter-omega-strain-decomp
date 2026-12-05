@@ -429,8 +429,8 @@ static inline void merge_flush_func_00385130(void) {}
 /* merge_units: begin func_003851C0 */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { char pad[0x170]; V4 a; char pad2[0x10]; V4 b; } O_3851C0;
-typedef struct { char pad[0x2410]; O_3851C0* o; } S_3851C0;
+typedef struct O_3851C0 { char pad[0x170]; V4 a; char pad2[0x10]; V4 b; } O_3851C0;
+typedef struct S_3851C0 { char pad[0x2410]; O_3851C0* o; } S_3851C0;
 static inline void Add3_(V4* a, V4* d, V4* b) {
     asm {
         lqc2 vf1, 0x0(a)

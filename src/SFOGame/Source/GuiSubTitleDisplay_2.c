@@ -53,8 +53,8 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* me
 
 int strlen(const char *);
 
-typedef struct { void** data; int count; } Vec_4593A0;
-typedef struct { char pad[0x58]; Vec_4593A0 v; char pad60[0x6C - 0x60]; int f6C; } S_4593A0;
+typedef struct Vec_4593A0 { void** data; int count; } Vec_4593A0;
+typedef struct S_4593A0 { char pad[0x58]; Vec_4593A0 v; char pad60[0x6C - 0x60]; int f6C; } S_4593A0;
 extern void*** std_vector_pod_int_data(Vec_4593A0*);
 extern void cTimerDisable_ctor(int*);
 #if 0 /* merge_units */
@@ -101,7 +101,7 @@ extern char D_004C1EB0;
 
 
 }
-typedef struct { char pad[0x50]; int buf; int n; } S_459450;
+typedef struct S_459450 { char pad[0x50]; int buf; int n; } S_459450;
 #pragma opt_common_subs off
 extern "C" void GuiSubTitleDisplay_Clear(S_459450* s)
 {
@@ -135,7 +135,7 @@ extern char D_004C1EB0;
 
 
 }
-typedef struct { char pad[0x50]; int buf; int n; } S_459500;
+typedef struct S_459500 { char pad[0x50]; int buf; int n; } S_459500;
 extern "C" int GuiSubTitleDisplay_Atomize(S_459500*);
 
 static inline void Clear_459500(S_459500* s)

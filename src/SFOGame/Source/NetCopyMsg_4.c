@@ -9,9 +9,9 @@
 #include "types.h"
 #include "v4_asm_copy.h"
 #include "vc_copy.h"
-typedef struct { float x, y, z; } V3_2C5D90;
+typedef struct V3_2C5D90 { float x, y, z; } V3_2C5D90;
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_2C5D90;
-typedef struct {
+typedef struct S2C5D90 {
     V3_2C5D90 a; char pC[4];
     V4_2C5D90 q;
     signed char c20; char p21[3];
@@ -68,7 +68,7 @@ static inline void merge_flush_func_002C5E20(void) {} /* merge_units */
 /* peephole off keeps the unfolded addiu+lq/sq 0(reg) quad copies */
 #pragma peephole off
 
-typedef struct {
+typedef struct Rec64 {
     Q q0, q1, q2, q3;
     float f40, f44;
     int i48, i4C, i50, i54, i58, i5C;

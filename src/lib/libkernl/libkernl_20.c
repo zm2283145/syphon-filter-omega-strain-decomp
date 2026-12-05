@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin libkernl_116AA0 */
-typedef struct { long long a; int id; int pad; int cnt; void *buf; } TimCtl;
+typedef struct TimCtl { long long a; int id; int pad; int cnt; void *buf; } TimCtl;
 typedef struct TimBlk { struct TimBlk *next; char pad[0x3C]; } TimBlk;
 unsigned int D_00487848[2] = { 0x0, 0x0 };
 extern TimBlk D_004E76C0[];
@@ -53,7 +53,7 @@ int InitTimer(unsigned int mode)
 /* merge_units: end libkernl_116AA0 */
 
 /* merge_units: begin libkernl_116BF8 */
-typedef struct { long long a; int id; int pad; volatile int cnt; void *buf; } TimCtl_rnl_116BF8;
+typedef struct TimCtl_rnl_116BF8 { long long a; int id; int pad; volatile int cnt; void *buf; } TimCtl_rnl_116BF8;
 #if 0 /* merge_units */
 extern TimCtl_rnl_116BF8 D_00487848;
 #endif /* merge_units */

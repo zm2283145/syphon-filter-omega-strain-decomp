@@ -72,8 +72,8 @@ static inline void merge_flush_func_003240C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00324140 */
 #pragma push /* merge_units */
-typedef struct { int pad[3]; int id; } AIDeadSrc;
-typedef struct { int pad[7]; int size; int pad2; AIDeadSrc* src; } AIDeadMsg;
+typedef struct AIDeadSrc { int pad[3]; int id; } AIDeadSrc;
+typedef struct AIDeadMsg { int pad[7]; int size; int pad2; AIDeadSrc* src; } AIDeadMsg;
 extern void Event_PackHeader(AIDeadMsg* self, int a1, int* type, int a3, int t0, unsigned int len, int* buf);
 int cNetRemoveHudObjectiveMsg_Pack(AIDeadMsg* self, int a1, int* type, int a3, int t0, unsigned int len, int* buf) {
     int r = -1;

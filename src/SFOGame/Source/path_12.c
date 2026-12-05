@@ -10,7 +10,7 @@
 #include "types.h"
 #include "v4_asm_copy.h"
 #include "vc_copy.h"
-typedef union { __int128 q; struct { float x, y, z, w; } f; } RbV4;
+typedef union RbV4 { __int128 q; struct { float x, y, z, w; } f; } RbV4;
 typedef struct RbActor { char pad0[0xC]; int serial; } RbActor;
 typedef struct RbNode { char pad0[0x7C]; int x7C; } RbNode;
 typedef struct RbObj { RbV4 pos; int x10; } RbObj;

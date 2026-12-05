@@ -1,10 +1,10 @@
 #include "types.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { char pad0[3]; unsigned char kind; char pad4[0x14]; int tris; char pad1C[4]; int verts; } Mesh5BD0;
-typedef struct { int vec; int x4; unsigned char mask; } Out5BD0;
-typedef struct { V4 box[2]; unsigned int count; int idx; } Node5BD0;
-typedef struct { char pad[4]; unsigned short v[3]; char flags[2]; } Tri5BD0;
-typedef struct { char pad[0x74]; } Rec5BD0;
+typedef struct Mesh5BD0 { char pad0[3]; unsigned char kind; char pad4[0x14]; int tris; char pad1C[4]; int verts; } Mesh5BD0;
+typedef struct Out5BD0 { int vec; int x4; unsigned char mask; } Out5BD0;
+typedef struct Node5BD0 { V4 box[2]; unsigned int count; int idx; } Node5BD0;
+typedef struct Tri5BD0 { char pad[4]; unsigned short v[3]; char flags[2]; } Tri5BD0;
+typedef struct Rec5BD0 { char pad[0x74]; } Rec5BD0;
 extern int D_00542D20;
 extern int D_00542D1C;
 extern int* cCollisionModel_Data_GetFaceIndices(Mesh5BD0* m, int* p);

@@ -485,7 +485,7 @@ static inline void merge_flush_func_003339E0(void) {} /* merge_units */
 
 /* merge_units: begin func_00333B10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x84]; int bits[1]; } T333B10;
+typedef struct T333B10 { char pad[0x84]; int bits[1]; } T333B10;
 extern __int128 nGlobalization_MakeTag(int id);
 extern int GetObjectiveBitIndex__10cAgentDataF1(__int128 key);
 int cAgentData_IsObjectiveComplete(T333B10* t, int id) {
@@ -503,10 +503,10 @@ static inline void merge_flush_func_00333B10(void) {} /* merge_units */
 /* merge_units: begin func_00333B90 */
 #pragma push /* merge_units */
 /* cAgentData_AddObjective */
-typedef struct { void* vt; char pad04[0x18]; int x1C; signed char kind; char pad21[3]; int key; } Msg_333B90;
-typedef struct { char pad0[4]; int magic; } Pt2_Tag;
-typedef struct { char pad0[0x30]; Pt2_Tag* tgt; } Pt2_Hud;
-typedef struct { char pad0[0x84]; unsigned int done[8]; unsigned int seen[8]; } Pt2_Agent;
+typedef struct Msg_333B90 { void* vt; char pad04[0x18]; int x1C; signed char kind; char pad21[3]; int key; } Msg_333B90;
+typedef struct Pt2_Tag { char pad0[4]; int magic; } Pt2_Tag;
+typedef struct Pt2_Hud { char pad0[0x30]; Pt2_Tag* tgt; } Pt2_Hud;
+typedef struct Pt2_Agent { char pad0[0x84]; unsigned int done[8]; unsigned int seen[8]; } Pt2_Agent;
 extern unsigned char g_IsMultiplayer;
 extern Pt2_Hud* g_LocalPlayer;
 extern char D_005329C0[];
@@ -710,8 +710,8 @@ static inline void merge_flush_func_00333F10(void) {} /* merge_units */
 
 /* merge_units: begin func_00333F60 */
 #pragma push /* merge_units */
-typedef struct { char p0[4]; unsigned char b4; } G333F60;
-typedef struct { char p0[4]; int f4; char p8[0xB70 - 8]; unsigned char bB70; } A333F60;
+typedef struct G333F60 { char p0[4]; unsigned char b4; } G333F60;
+typedef struct A333F60 { char p0[4]; int f4; char p8[0xB70 - 8]; unsigned char bB70; } A333F60;
 extern G333F60 g_MemCard;
 extern void cAgentData_Reset(A333F60* a);
 extern void cAgentData_SetBonusBits(A333F60* a, int b, int c);
@@ -739,7 +739,7 @@ static inline void merge_flush_func_00333F60(void) {} /* merge_units */
 /* merge_units: begin func_00334000 */
 #pragma push /* merge_units */
 typedef struct { int d[0x110]; } __attribute__((aligned(16))) Big;
-typedef struct { char pad[0x9A4]; Big* buf; unsigned char arr[0x100]; } Obj;
+typedef struct Obj { char pad[0x9A4]; Big* buf; unsigned char arr[0x100]; } Obj;
 extern void* SKL_CompressSKL(Big* b, int* len);
 static inline void QMove(void* d, void* s) {
     int n = 0x44; __int128 t;
@@ -775,7 +775,7 @@ static inline void merge_flush_func_00334000(void) {} /* merge_units */
 
 /* merge_units: begin func_003340B0 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x8AC]; char name[0xB73 - 0x8AC]; unsigned char flag; } T340B0;
+typedef struct T340B0 { char p0[0x8AC]; char name[0xB73 - 0x8AC]; unsigned char flag; } T340B0;
 extern int D_0052FE80;
 void AgentData_SetName(T340B0* self, const char* s)
 {

@@ -1,5 +1,5 @@
-typedef struct { unsigned int x; unsigned int y; char data[0x1F8]; } G4Ent;
-typedef struct { int a; unsigned int b; int c; G4Ent e[64]; } G4Tbl;
+typedef struct G4Ent { unsigned int x; unsigned int y; char data[0x1F8]; } G4Ent;
+typedef struct G4Tbl { int a; unsigned int b; int c; G4Ent e[64]; } G4Tbl;
 extern void *memcpy(void *, const void *, unsigned int);
 void AddVSequence(G4Tbl *t, unsigned int seq, void *data, unsigned int len)
 {

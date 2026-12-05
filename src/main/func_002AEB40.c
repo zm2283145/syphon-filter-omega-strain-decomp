@@ -22,7 +22,7 @@ typedef struct Tag {
 extern void std_basic_string_char_char_traits_char_do_replace(String*, int, int, int, int, Tag);
 
 /* Calls std_basic_string_char_char_traits_char_do_replace(str, 0, size(str), a, b, tag). */
-void func_002AEB40(String* str, int a, int b) {
+void std_basic_string_char_char_traits_char_assign_charP_charP_intP_17(String* str, int a, int b) {
     Tag tag;
     int size;
     if (str->l.cap & 1) {

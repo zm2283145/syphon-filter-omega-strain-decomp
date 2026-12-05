@@ -148,7 +148,7 @@ static inline void merge_flush_func_00269150(void) {}
 
 /* merge_units: begin func_00269190 */
 #pragma push /* merge_units */
-typedef union { int i; float f; } ScriptArg_00269190;
+typedef union ScriptArg_00269190 { int i; float f; } ScriptArg_00269190;
 
 extern float RandomInt_float(float range);
 
@@ -168,7 +168,7 @@ static inline void merge_flush_func_00269190(void) {}
 
 /* merge_units: begin func_002691C0 */
 #pragma push /* merge_units */
-typedef union { int i; float f; } ScriptArg_002691C0;
+typedef union ScriptArg_002691C0 { int i; float f; } ScriptArg_002691C0;
 
 extern float Random_float_float(float lo, float hi);
 
@@ -266,7 +266,7 @@ static inline void merge_flush_func_00269380(void) {}
 
 /* merge_units: begin func_002693C0 */
 #pragma push /* merge_units */
-typedef union { int i; void* p; float f; } ScriptArg_002693C0;
+typedef union ScriptArg_002693C0 { int i; void* p; float f; } ScriptArg_002693C0;
 #if 0 /* merge_units */
 extern void Debug_PrintStub(int s);
 #endif /* merge_units */

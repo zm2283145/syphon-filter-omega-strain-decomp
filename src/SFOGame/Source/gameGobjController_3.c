@@ -11,7 +11,7 @@
 
 #pragma cplusplus on
 /* cGameGobjController_Enemy_int: true when this controller's team treats `other` as an enemy */
-typedef struct { unsigned char enemy : 1; unsigned char rest : 7; } Pt1EtRel;
+typedef struct Pt1EtRel { unsigned char enemy : 1; unsigned char rest : 7; } Pt1EtRel;
 struct Pt1EtCtrl {
     VPAD16(a) VPAD8(b)
     virtual int GetTeam();

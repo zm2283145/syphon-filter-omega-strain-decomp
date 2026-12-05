@@ -202,8 +202,8 @@ static inline void merge_flush_func_002B1350(void) {} /* merge_units */
 
 /* merge_units: begin func_002B1970 */
 #pragma push /* merge_units */
-typedef struct { unsigned char flag; char p1[3]; int vals[4]; } Row2B1970;
-typedef struct { char p0[0x48]; int sel; void* labels[4]; } S2B1970;
+typedef struct Row2B1970 { unsigned char flag; char p1[3]; int vals[4]; } Row2B1970;
+typedef struct S2B1970 { char p0[0x48]; int sel; void* labels[4]; } S2B1970;
 #if 0 /* merge_units */
 extern Row2B1970 D_0048BD10[];
 #endif /* merge_units */
@@ -246,8 +246,8 @@ static inline void merge_flush_func_002B1970(void) {} /* merge_units */
 
 /* merge_units: begin func_002B1A50 */
 #pragma push /* merge_units */
-typedef struct { unsigned char flag; char p1[3]; int vals[4]; } Row2B1A50;
-typedef struct { char p0[0x48]; int sel; void* labels[4]; } S2B1A50;
+typedef struct Row2B1A50 { unsigned char flag; char p1[3]; int vals[4]; } Row2B1A50;
+typedef struct S2B1A50 { char p0[0x48]; int sel; void* labels[4]; } S2B1A50;
 #if 0 /* merge_units */
 extern Row2B1A50 D_0048BD10[];
 #endif /* merge_units */

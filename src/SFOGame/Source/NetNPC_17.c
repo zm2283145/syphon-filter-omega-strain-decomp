@@ -335,9 +335,9 @@ static inline void merge_flush_func_002D5160(void) {} /* merge_units */
 
 /* merge_units: begin func_002D5EA0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; short h30; } T2D5EA0;
-typedef struct { char pad[0x3584]; T2D5EA0* p3584; } W2D5EA0;
-typedef struct { char pad[0x30]; W2D5EA0* x30; } S2D5EA0;
+typedef struct T2D5EA0 { char pad[0x30]; short h30; } T2D5EA0;
+typedef struct W2D5EA0 { char pad[0x3584]; T2D5EA0* p3584; } W2D5EA0;
+typedef struct S2D5EA0 { char pad[0x30]; W2D5EA0* x30; } S2D5EA0;
 int cNetNPC_Team(S2D5EA0* s)
 {
     if (s->x30)

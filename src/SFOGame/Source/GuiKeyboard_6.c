@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0032D040 */
+/* merge_units: begin PtrVector_IteratorCopy_32D040 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -15,13 +15,13 @@
 
 extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int count, int* value);
 
-Word* func_0032D040(Word* dst, Word* src) {
+Word* PtrVector_IteratorCopy_32D040(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
 
 /* end() */
-void func_0032D050(Iter* out, PtrVec* v) {
+void PtrVector_End_32D050(Iter* out, PtrVec* v) {
     out->p = v->data + v->count;
 }
 
@@ -30,27 +30,27 @@ int std_vector_GuiWidgetPtr_push_back(PtrVec* v, int* value) {
     return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
 
-void func_0032D090(Iter* out, void* self, Iter* src) {
+void PtrVector_Pointer2Iterator_32D090(Iter* out, void* self, Iter* src) {
     out->p = src->p;
 }
 
 /* begin() */
-int* func_0032D0A0(PtrVec* v) {
+int* PtrVector_Begin_32D0A0(PtrVec* v) {
     return v->data;
 }
 
 /* push_back */
-int func_0032D0B0(PtrVec* v, int* value) {
+int PtrVector_PushBack_32D0B0(PtrVec* v, int* value) {
     return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
 static inline void merge_flush_func_0032D040(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0032D040 */
+/* merge_units: end PtrVector_IteratorCopy_32D040 */
 
 /* merge_units: begin func_0032D0D0 */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
-typedef struct {
+typedef struct KbEntry {
     unsigned char key;
     char p1[5];
     unsigned short a;
@@ -58,14 +58,14 @@ typedef struct {
     char pA[2];
 } KbEntry;
 
-typedef struct {
+typedef struct KbTable {
     KbEntry *items;
     int count;
     int p8;
     int pC;
 } KbTable;
 
-typedef struct {
+typedef struct KbSelf {
     char p0[0x64];
     int count;
     void **widgets;
@@ -151,8 +151,8 @@ static inline void merge_flush_func_0032D0D0(void) {} /* merge_units */
 /* merge_units: begin func_0032D2A0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0xC]; unsigned char flag; char padD[3]; } List0032D2A0;
-typedef struct {
+typedef struct List0032D2A0 { char pad[0xC]; unsigned char flag; char padD[3]; } List0032D2A0;
+typedef struct Widget0032D2A0 {
     void* vtable;
     char pad4[0x10];
     unsigned short flags;

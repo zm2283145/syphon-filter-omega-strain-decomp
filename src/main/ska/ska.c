@@ -47,7 +47,7 @@ static inline void merge_flush_func_003B6740(void) {} /* merge_units */
 
 struct E_6840 { char a[0x10]; char b[0x170]; };
 struct V_6840 { unsigned int cap; unsigned int count; E_6840* data; };
-typedef struct { char pad[0xC]; void* stream; } Err_6840;
+typedef struct Err_6840 { char pad[0xC]; void* stream; } Err_6840;
 extern "C" {
 extern Err_6840* D_00489738;
 extern char D_004BC4E0[];

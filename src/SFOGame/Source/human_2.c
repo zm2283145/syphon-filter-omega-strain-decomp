@@ -32,7 +32,7 @@ static inline void merge_flush_func_00184F20(void) {} /* merge_units */
 
 /* merge_units: begin func_00184F90 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0x20]; unsigned char on; char pad25[3]; float a; float b; } Msg_4F90;
+typedef struct Msg_4F90 { void* vt; char pad[0x20]; unsigned char on; char pad25[3]; float a; float b; } Msg_4F90;
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Msg_4F90*, void*);
 #endif /* merge_units */
@@ -135,8 +135,8 @@ static inline void merge_flush_func_00185090(void) {}
 
 /* merge_units: begin func_00185140 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char base[0x18]; int size; unsigned char kind; char pad[3]; unsigned char value; unsigned char extra; char pad2[0xA]; } Msg_5140;
-typedef struct { char pad[0x4C]; int classKey; char pad50[0x346B - 0x50]; unsigned char value; } Hum_5140;
+typedef struct Msg_5140 { void* vtable; char base[0x18]; int size; unsigned char kind; char pad[3]; unsigned char value; unsigned char extra; char pad2[0xA]; } Msg_5140;
+typedef struct Hum_5140 { char pad[0x4C]; int classKey; char pad50[0x346B - 0x50]; unsigned char value; } Hum_5140;
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(Msg_5140*, void*);
 #endif /* merge_units */

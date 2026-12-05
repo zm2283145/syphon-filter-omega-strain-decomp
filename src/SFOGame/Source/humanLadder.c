@@ -229,22 +229,22 @@ static inline void merge_flush_func_004728D0(void) {} /* merge_units */
 #pragma opt_common_subs on
 #pragma opt_propagation off
 
-typedef struct { float x, y, z, w; } V4_L;
+typedef struct V4_L { float x, y, z, w; } V4_L;
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Name_L;
 typedef struct { float q[4]; float p[4]; } __attribute__((aligned(16))) Plc_L;
-typedef struct { int id; void* a; } Pair_L;
-typedef struct { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
-typedef struct { unsigned char mode; char pad1[0xF]; char sub[0x30]; int f40; int f44; unsigned char f48; char pad49[3]; X_L x; float f98; int f9C; } Sel_L;
-typedef struct { float x, y, z, w; } Rate_L;
-typedef struct { void* model; char pad4; unsigned char b5; char pad6[2]; V4_L v; } Anim_L;
-typedef struct { void* lib; char pad4[0xC]; char f10[0x24]; Anim_L anim; } Sys_L;
-typedef struct { int a, b; } Y_L;
-typedef struct { char pad[0x40]; } Ev_L;
-typedef struct { char pad[0x160]; int f160; } Root_L;
-typedef struct { char pad[0x24]; int tree; } Lib_L;
-typedef struct { int n; } It_L;
-typedef struct { int top; int bits; } Pri_L;
-typedef struct { char pad[0x99E]; unsigned char b99E; unsigned char b99F; unsigned char b9A0; unsigned char b9A1; unsigned char b9A2; char pad9A3; unsigned char b9A4; } Rung_L;
+typedef struct Pair_L { int id; void* a; } Pair_L;
+typedef struct X_L { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
+typedef struct Sel_L { unsigned char mode; char pad1[0xF]; char sub[0x30]; int f40; int f44; unsigned char f48; char pad49[3]; X_L x; float f98; int f9C; } Sel_L;
+typedef struct Rate_L { float x, y, z, w; } Rate_L;
+typedef struct Anim_L { void* model; char pad4; unsigned char b5; char pad6[2]; V4_L v; } Anim_L;
+typedef struct Sys_L { void* lib; char pad4[0xC]; char f10[0x24]; Anim_L anim; } Sys_L;
+typedef struct Y_L { int a, b; } Y_L;
+typedef struct Ev_L { char pad[0x40]; } Ev_L;
+typedef struct Root_L { char pad[0x160]; int f160; } Root_L;
+typedef struct Lib_L { char pad[0x24]; int tree; } Lib_L;
+typedef struct It_L { int n; } It_L;
+typedef struct Pri_L { int top; int bits; } Pri_L;
+typedef struct Rung_L { char pad[0x99E]; unsigned char b99E; unsigned char b99F; unsigned char b9A0; unsigned char b9A1; unsigned char b9A2; char pad9A3; unsigned char b9A4; } Rung_L;
 
 struct Act_L {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -273,8 +273,8 @@ struct Act_L {
 
 #define MSG_HDR \
     void* vtable; int f04; int f08; int f0C; int f10; int f14; int f18; int f1C; signed char f20; char pad21[3]
-typedef struct { MSG_HDR; int act; unsigned char type; char pad29[7]; int flags; int id; char pad38[8]; Plc_L plc; } Msg_L;
-typedef struct { MSG_HDR; int f24; unsigned char f28; char pad29[3]; } Ev2_L;
+typedef struct Msg_L { MSG_HDR; int act; unsigned char type; char pad29[7]; int flags; int id; char pad38[8]; Plc_L plc; } Msg_L;
+typedef struct Ev2_L { MSG_HDR; int f24; unsigned char f28; char pad29[3]; } Ev2_L;
 
 extern "C" {
 extern char D_004E0840[]; extern char g_ActorActionMsgClass[];
@@ -642,7 +642,7 @@ static inline void merge_flush_func_00472E10(void) {} /* merge_units */
 #pragma opt_common_subs on
 #pragma opt_propagation off
 
-typedef struct { char pad[0x28]; int f28; int bits[1]; char pad30[0x988 - 0x30]; float f988; float p98C; float f990; float p994; float f998; char pad99C[2]; unsigned char b99E; unsigned char b99F; unsigned char b9A0; unsigned char b9A1; unsigned char b9A2; char pad9A3; unsigned char b9A4; } Rung_L_gThrottle_474050;
+typedef struct Rung_L_gThrottle_474050 { char pad[0x28]; int f28; int bits[1]; char pad30[0x988 - 0x30]; float f988; float p98C; float f990; float p994; float f998; char pad99C[2]; unsigned char b99E; unsigned char b99F; unsigned char b9A0; unsigned char b9A1; unsigned char b9A2; char pad9A3; unsigned char b9A4; } Rung_L_gThrottle_474050;
 
 
 struct Act_L_gThrottle_474050 {
@@ -831,7 +831,7 @@ static inline void Send24_L_gThrottle_474050(Act_L_gThrottle_474050* actor) {
 }
 
 typedef struct { char c[0x20]; } __attribute__((aligned(16))) Name2_L;
-typedef struct { float a; float b; signed char f; } Pr_L;
+typedef struct Pr_L { float a; float b; signed char f; } Pr_L;
 
 extern "C" {
 extern float D_004A0410; extern float D_004A0418;

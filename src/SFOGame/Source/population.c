@@ -108,7 +108,7 @@ static inline void merge_flush_func_00178C60(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 /* FileManEntry (fileman_entry.h) on the stack; kept as a 0xA0-byte local type. */
-typedef struct { int a[0x28]; } H178;
+typedef struct H178 { int a[0x28]; } H178;
 extern "C" {
 extern int sprintf(char*, const char*, ...);
 extern void cFileMan_ctor_charP_cHogFileR_bool(H178*, char*, void*, int);

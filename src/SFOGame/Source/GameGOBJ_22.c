@@ -16,7 +16,7 @@ Elem16* std_vector_cVector_opIndex(Elem16Vec* v, int i) {
     return &v->data[i];
 }
 
-int func_00219060(Elem16Vec* v) {
+int cArray_cVector_Size(Elem16Vec* v) {
     return v->count;
 }
 static inline void merge_flush_func_00219050(void) {} /* merge_units */
@@ -37,7 +37,7 @@ static inline void merge_flush_func_00219050(void) {} /* merge_units */
 
 #pragma cplusplus on
 typedef struct Obj_00219070 { char pad[0xC]; int id; } Obj_00219070;
-typedef struct { char d[0x9C]; } Str_00219070;
+typedef struct Str_00219070 { char d[0x9C]; } Str_00219070;
 typedef struct {
     void* vt;
     char pad4[0x1C];

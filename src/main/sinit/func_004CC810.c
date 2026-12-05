@@ -1,6 +1,6 @@
 #pragma opt_dead_assignments off
 #include "types.h"
-typedef struct { float x, y, z, w; } V4_CC810;
+typedef struct V4_CC810 { float x, y, z, w; } V4_CC810;
 extern float D_004A3F50, D_004A3F58, D_004A3F60;
 extern V4_CC810 D_004A3F70;
 extern float D_004A3F80, D_004A3F88, D_004A3F90, D_004A3F98, D_004A3FA0;

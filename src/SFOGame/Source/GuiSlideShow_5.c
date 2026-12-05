@@ -41,8 +41,8 @@ static inline void merge_flush_func_00327C70(void) {} /* merge_units */
 
 /* merge_units: begin func_00327CF0 */
 #pragma push /* merge_units */
-typedef struct { char data[0x9C]; } SubObj;
-typedef struct {
+typedef struct SubObj { char data[0x9C]; } SubObj;
+typedef struct Event {
     void* vtable;          /* +0x00 */
     char pad04[0x20 - 4];
     unsigned char flag;    /* +0x20 */
@@ -51,7 +51,7 @@ typedef struct {
     SubObj b;              /* +0x114 */
     char pad1B0[0x1D0 - 0x1B0];
 } Event; /* 0x1D0-byte stack object */
-typedef struct {
+typedef struct Screen {
     char pad[0x58];
     int state;             /* +0x58 */
     char pad5C[0x90 - 0x5C];

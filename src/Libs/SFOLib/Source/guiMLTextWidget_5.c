@@ -17,16 +17,16 @@ static inline void merge_flush_func_0043E660(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043E660 */
 
-/* merge_units: begin func_0043E6C0 */
+/* merge_units: begin std_list_imp_MessageBoxEntry_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "obj_list_dtor_mid.h"
 
 /* Destroy an object list, optionally delete. */
-DEFINE_OBJ_LIST_DTOR_MID(func_0043E6C0)
+DEFINE_OBJ_LIST_DTOR_MID(std_list_imp_MessageBoxEntry_dtor_2)
 static inline void merge_flush_func_0043E6C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0043E6C0 */
+/* merge_units: end std_list_imp_MessageBoxEntry_dtor_2 */
 
 /* merge_units: begin std_vector_deleter_cArray_int_dtor_3 */
 #pragma push /* merge_units */
@@ -95,7 +95,7 @@ static inline void merge_flush_func_0043ECA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end alloc_ptr_node_cAllocator_node_dtor_void_4 */
 
-/* merge_units: begin func_0043ED80 */
+/* merge_units: begin details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_15 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -104,7 +104,7 @@ static inline void merge_flush_func_0043ECA0(void) {} /* merge_units */
  */
 
 
-void* func_0043ED80(char* self) {
+void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_15(char* self) {
     return self + 4;
 }
 
@@ -115,7 +115,7 @@ List* func_0043ED90(List* l) {
 }
 static inline void merge_flush_func_0043ED80(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0043ED80 */
+/* merge_units: end details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_15 */
 
 /* merge_units: begin func_0043EDB0 */
 #pragma push /* merge_units */

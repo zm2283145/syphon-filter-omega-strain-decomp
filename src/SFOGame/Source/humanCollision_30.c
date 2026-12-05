@@ -72,7 +72,7 @@ static inline void merge_flush_func_001EC1C0(void) {} /* merge_units */
 /* merge_units: begin func_001EC2A0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { float mass; float invMass; } PhysMass_b6;
+typedef struct PhysMass_b6 { float mass; float invMass; } PhysMass_b6;
 void cPointMass_SetMass(PhysMass_b6* p, float m)
 {
     if (m == -1.0f || m > 0.0f) {

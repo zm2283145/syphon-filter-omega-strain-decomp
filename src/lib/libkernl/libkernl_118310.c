@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00118310 */
-typedef struct { void *fn; void *arg; int gp; int pad; } HEnt;
+typedef struct HEnt { void *fn; void *arg; int gp; int pad; } HEnt;
 extern HEnt *D_00487868;
 extern int D_0048786C;
 extern HEnt D_004E9AC8[];

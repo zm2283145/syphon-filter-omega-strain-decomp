@@ -107,10 +107,10 @@ static inline void merge_flush_func_003CAA00(void) {} /* merge_units */
 /* merge_units: begin func_003CAA50 */
 #pragma push /* merge_units */
 #pragma opt_common_subs off
-typedef struct { char pad[8]; int* key; } Svc_c7;
+typedef struct Svc_c7 { char pad[8]; int* key; } Svc_c7;
 typedef struct SvcNode_c7 { struct SvcNode_c7* prev; struct SvcNode_c7* next; Svc_c7* svc; } SvcNode_c7;
-typedef struct { SvcNode_c7* p; } SvcIt_c7;
-typedef struct { char pad[0x20]; int list; } SvcMgr_c7;
+typedef struct SvcIt_c7 { SvcNode_c7* p; } SvcIt_c7;
+typedef struct SvcMgr_c7 { char pad[0x20]; int list; } SvcMgr_c7;
 extern void std_list_deleter_voidPtr_end_void(SvcIt_c7* out, void* list);
 #if 0 /* merge_units */
 extern SvcIt_c7* std_list_cSystemPtr_generic_iterator_ctor(SvcIt_c7* dst, SvcIt_c7* src);
@@ -171,10 +171,10 @@ static inline void merge_flush_func_003CAB20(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma opt_common_subs off
-typedef struct { char pad[8]; int* key; } Svc_ab50;
+typedef struct Svc_ab50 { char pad[8]; int* key; } Svc_ab50;
 typedef struct SvcNode_ab50 { struct SvcNode_ab50* prev; struct SvcNode_ab50* next; Svc_ab50* svc; } SvcNode_ab50;
-typedef struct { SvcNode_ab50* p; } SvcIt_ab50;
-typedef struct { char pad[0x20]; int list; } SvcMgr_ab50;
+typedef struct SvcIt_ab50 { SvcNode_ab50* p; } SvcIt_ab50;
+typedef struct SvcMgr_ab50 { char pad[0x20]; int list; } SvcMgr_ab50;
 struct Empty_ab50 { char c; };
 struct Pred_ab50 {
     Empty_ab50 e;
@@ -280,8 +280,8 @@ static inline void merge_flush_func_003CAC40(void) {} /* merge_units */
 #pragma cplusplus on
 struct VObj_ca0 { virtual void v0(); virtual bool v1(int m); };
 typedef struct LNode_ca0 { struct LNode_ca0* prev; struct LNode_ca0* next; VObj_ca0* obj; } LNode_ca0;
-typedef union { LNode_ca0* p; } LIt_ca0;
-typedef struct { char pad[0x20]; int list; } Obj_ca0;
+typedef union LIt_ca0 { LNode_ca0* p; } LIt_ca0;
+typedef struct Obj_ca0 { char pad[0x20]; int list; } Obj_ca0;
 #if 0 /* merge_units */
 extern "C" void std_list_deleter_voidPtr_end_void(LIt_ca0* out, void* list);
 #endif /* merge_units */

@@ -4,7 +4,7 @@ extern void BuildAnimationBlend_RollBack();
 extern char D_00490000[];
 extern char D_0049B5AC[];
 extern char D_004C0300[];
-extern void func_00344E80();
+extern void PtrVector_Begin_344E80();
 
 int D_00476ABC[17] __attribute__((aligned(4))) = {
     0, 0, 0, 0,
@@ -1087,7 +1087,7 @@ void *D_00477AF0[4064] = {
     (void *)0x8000033c, (void *)0x1ef0c2c, (void *)0x8000033c, (void *)0x2ff,
     (void *)0x8000033c, (void *)0x2ff, (void *)0x8000033c, (void *)0x2ff,
     (void *)0x81c0873f, (void *)0x2ff, (void *)0x800007bf, (void *)0x2ff,
-    (void *)0x8030067c, (void *)0x2ff, (void *)0x8000033c, &func_00344E80,
+    (void *)0x8030067c, (void *)0x2ff, (void *)0x8000033c, &PtrVector_Begin_344E80,
     (void *)0x8000033c, (void *)0x344ec1, (void *)0x8000033c, (void *)0x344f02,
     (void *)0x8000033c, (void *)0x1d084db, (void *)0x8000033c, (void *)0x2ff,
     (void *)0x8000033c, (void *)0x2ff, (void *)0x8000033c, (void *)0x2ff,

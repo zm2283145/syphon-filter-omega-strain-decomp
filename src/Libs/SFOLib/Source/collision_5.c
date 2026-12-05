@@ -61,7 +61,7 @@ static inline void merge_flush_func_003C0DF0(void) {} /* merge_units */
 
 /* merge_units: begin func_003C0E00 */
 #pragma push /* merge_units */
-typedef struct { int tri; int side; void* mesh; } ColEdge_f3;
+typedef struct ColEdge_f3 { int tri; int side; void* mesh; } ColEdge_f3;
 extern void* cCollisionModel_GetFace(void* mesh, int tri);
 #if 0 /* merge_units */
 extern int cCollisionModel_EdgeId_FaceVertexNumber0(ColEdge_f3* e);
@@ -155,10 +155,10 @@ static inline void merge_flush_func_003C0F30(void) {}
 
 /* merge_units: begin func_003C0F70 */
 #pragma push /* merge_units */
-typedef struct { unsigned char b0, b1, b2, type; char pad[0x14]; int m18; } H0F70;
-typedef struct { H0F70* h; } P20F70;
-typedef struct { int m0; P20F70* q; } P10F70;
-typedef struct { int idx; P10F70* p; } T0F70;
+typedef struct H0F70 { unsigned char b0, b1, b2, type; char pad[0x14]; int m18; } H0F70;
+typedef struct P20F70 { H0F70* h; } P20F70;
+typedef struct P10F70 { int m0; P20F70* q; } P10F70;
+typedef struct T0F70 { int idx; P10F70* p; } T0F70;
 extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_5(H0F70* h, int* x);
 char* cCollisionModel_FaceLocator_Face(T0F70* t)
 {
@@ -370,7 +370,7 @@ static inline void merge_flush_func_003C14D0(void) {} /* merge_units */
 /* merge_units: begin func_003C14F0 */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_C14;
-typedef struct { char pad[0x40]; V4_C14 n; } C14_P;
+typedef struct C14_P { char pad[0x40]; V4_C14 n; } C14_P;
 static inline float Abs_C14(float x) { float r; asm { abs.s r, x } return r; }
 static inline float Dot_C14(void* b, void* a) {
     void* pa = a; void* pb = b;
@@ -536,23 +536,23 @@ static inline void merge_flush_func_003C1790(void) {} /* merge_units */
 #include "vc_copy.h"
 #include "v4_asm_copy.h"
 
-typedef struct { float x; int pad[3]; __int128 q; } S003C1880;
+typedef struct S003C1880 { float x; int pad[3]; __int128 q; } S003C1880;
 #if 0 /* merge_units */
 S003C1880* cSphere_opAssign(S003C1880* arg0, S003C1880* arg1); /* gsynth: defined below */
 #endif /* merge_units */
 S003C1880 * cSphere_opAssign(); /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 min; V4 max; } Box_18A0;
-typedef struct { float r; int pad[3]; V4 c; } Sphere_18A0;
+typedef struct Box_18A0 { V4 min; V4 max; } Box_18A0;
+typedef struct Sphere_18A0 { float r; int pad[3]; V4 c; } Sphere_18A0;
 #if 0 /* merge_units */
 void cBox_BoundingSphere(Sphere_18A0* out, Box_18A0* b); /* gsynth: defined below */
 #endif /* merge_units */
 void cBox_BoundingSphere(); /* merge_units */
 
 
-typedef struct { int pad[7]; int f1C; } ColData_f3;
-typedef struct { ColData_f3* data; unsigned char loaded; char pad[11]; int f10; } ColHolder_f3;
-typedef struct { int w[11]; } ColTmp_f3;
+typedef struct ColData_f3 { int pad[7]; int f1C; } ColData_f3;
+typedef struct ColHolder_f3 { ColData_f3* data; unsigned char loaded; char pad[11]; int f10; } ColHolder_f3;
+typedef struct ColTmp_f3 { int w[11]; } ColTmp_f3;
 extern int cFileMan_Open(void* f);
 extern void cFileMan_Read_charPP_int(void* f, int* out, int z);
 extern void cFileMan_Close(void* f);

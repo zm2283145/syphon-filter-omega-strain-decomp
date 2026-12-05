@@ -69,8 +69,8 @@ static inline void merge_flush_func_00341240(void) {}
 /* GuiAgentModify_UserInterface: step the selected part option (texture / mesh / colour / patch) back or
  * forward and refresh the slider and counter text; same shape as GuiAgentCreate_UserInterface. */
 
-typedef struct { __int128 a; __int128 b; } Ent_1330;
-typedef struct {
+typedef struct Ent_1330 { __int128 a; __int128 b; } Ent_1330;
+typedef struct Skel_1330 {
     char pad0[0x40];
     char app[0x40];             /* +0x40 */
     Ent_1330 e[0xF2];           /* +0x80 */
@@ -79,10 +79,10 @@ typedef struct {
     char pad23C2[0x2C0D - 0x23C2];
     signed char tone;           /* +0x2C0D */
 } Skel_1330;
-typedef struct { char pad[0x60]; Skel_1330 skel; } Tbl_1330;
-typedef struct { char pad[0x14]; unsigned short flags; } W_1330;
-typedef struct { short pos; char pad[2]; } Tab_1330;
-typedef struct {
+typedef struct Tbl_1330 { char pad[0x60]; Skel_1330 skel; } Tbl_1330;
+typedef struct W_1330 { char pad[0x14]; unsigned short flags; } W_1330;
+typedef struct Tab_1330 { short pos; char pad[2]; } Tab_1330;
+typedef struct S_1330 {
     char pad0[0x78];
     W_1330* w78;            /* +0x78 */
     W_1330* w7C;            /* +0x7C */
@@ -236,10 +236,10 @@ static inline void merge_flush_func_00341330(void) {} /* merge_units */
 void *memcpy();
 int strcmp(const void *, const void *);
 
-typedef union { __int128 q; char s[16]; } KeyCA70;
-typedef struct { __int128 q; char pad[0x10]; } EntCA70;
-typedef struct { char pad[0xE0]; EntCA70 e[(0x2420 - 0xE0) / 0x20]; unsigned short count; } TblCA70;
-typedef struct { char pad[0x8C]; TblCA70* tbl; char pad74[0x10C - 0x90]; char idx; } ObjCA70;
+typedef union KeyCA70 { __int128 q; char s[16]; } KeyCA70;
+typedef struct EntCA70 { __int128 q; char pad[0x10]; } EntCA70;
+typedef struct TblCA70 { char pad[0xE0]; EntCA70 e[(0x2420 - 0xE0) / 0x20]; unsigned short count; } TblCA70;
+typedef struct ObjCA70 { char pad[0x8C]; TblCA70* tbl; char pad74[0x10C - 0x90]; char idx; } ObjCA70;
 extern char D_004B9F80[];
 static inline int kca70eq(__int128 m, __int128 a, __int128 b) {
     __int128 r;
@@ -272,12 +272,12 @@ static inline void merge_flush_func_00341980(void) {}
 
 /* merge_units: begin func_00341A30 */
 #pragma push /* merge_units */
-typedef struct { char name[16]; } P_Name;
-typedef struct { float x, y, z, w; } P_Sc;
-typedef struct { unsigned int count; P_Name e[24]; P_Sc* sc[1]; } P_Tbl;
-typedef struct { char pad0[4]; char bones[0x10]; unsigned char hasMorph; char pad15[3]; char morph[4]; } P_Skl;
-typedef struct { char pad0[0xA0]; char name[0x2BC4]; P_Skl* skel; } P_App;
-typedef struct { char pad0[0x8C]; P_App* app; } P_Obj;
+typedef struct P_Name { char name[16]; } P_Name;
+typedef struct P_Sc { float x, y, z, w; } P_Sc;
+typedef struct P_Tbl { unsigned int count; P_Name e[24]; P_Sc* sc[1]; } P_Tbl;
+typedef struct P_Skl { char pad0[4]; char bones[0x10]; unsigned char hasMorph; char pad15[3]; char morph[4]; } P_Skl;
+typedef struct P_App { char pad0[0xA0]; char name[0x2BC4]; P_Skl* skel; } P_App;
+typedef struct P_Obj { char pad0[0x8C]; P_App* app; } P_Obj;
 extern P_Tbl D_00571300;
 extern float* cArray_cBoneScale_opIndex(void*, int);
 extern void* cArray_cBone_opIndex_int_2(void*, int);
@@ -327,7 +327,7 @@ AgentCreateEntry* func_00341C10(AgentCreateEntryVec* v, int i) {
     return v->data + i;
 }
 
-Rec12* func_00341C30(Rec12Vec* v, int i) {
+Rec12* cArray_cBoneScale_opIndex_2(Rec12Vec* v, int i) {
     return v->data + i;
 }
 static inline void merge_flush_func_00341C10(void) {} /* merge_units */
@@ -336,11 +336,11 @@ static inline void merge_flush_func_00341C10(void) {} /* merge_units */
 
 /* merge_units: begin func_00341C50 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } W_341C50;
-typedef struct { __int128 a; __int128 b; } Ent_341C50;
-typedef struct { char pad[0xE0]; Ent_341C50 e[1]; } Tbl_341C50;
-typedef struct { unsigned char mode; signed char slot; short pos; } Tab_341C50;
-typedef struct {
+typedef struct W_341C50 { char pad[0x14]; unsigned short flags; } W_341C50;
+typedef struct Ent_341C50 { __int128 a; __int128 b; } Ent_341C50;
+typedef struct Tbl_341C50 { char pad[0xE0]; Ent_341C50 e[1]; } Tbl_341C50;
+typedef struct Tab_341C50 { unsigned char mode; signed char slot; short pos; } Tab_341C50;
+typedef struct S_341C50 {
     char pad0[0x78]; W_341C50* w78; W_341C50* w7C; char pad80[0xC]; Tbl_341C50* items; char pad90[0x50];
     int dirty; int count; int pos; char padEC[0x14]; int v100; int v104; char pad108[5];
     signed char slot; unsigned char mode; signed char cur; signed char prev;

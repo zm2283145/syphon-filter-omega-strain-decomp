@@ -16,8 +16,8 @@ struct E_29A0 { V4_29A0 p; V4_29A0 q; E_29A0() {} };
 struct M_29A0 { E_29A0 e[2]; };
 extern "C" M_29A0* cHermiteSpline_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR(M_29A0* m, const V4_29A0* a, const V4_29A0* b, const V4_29A0* c, const V4_29A0* d); /* gsynth: defined below */
 #pragma pop
-typedef struct { float x, y, z, w; } B8V_1B28E0;
-typedef struct { char pad[0x40]; float s; float inv; } B8S_1B28E0;
+typedef struct B8V_1B28E0 { float x, y, z, w; } B8V_1B28E0;
+typedef struct B8S_1B28E0 { char pad[0x40]; float s; float inv; } B8S_1B28E0;
 extern void cVector_opMul(B8V_1B28E0* out, B8V_1B28E0* in, float s);
 #if 0 /* merge_units */
 extern void cHermiteSpline_cVector_ctor_cVectorR_cVectorR_cVectorR_cVectorR(B8S_1B28E0* p, int a, B8V_1B28E0* b, int c, B8V_1B28E0* d);

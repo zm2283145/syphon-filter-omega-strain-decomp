@@ -250,7 +250,7 @@ static inline void merge_flush_func_00262D60(void) {} /* merge_units */
 
 /* merge_units: begin taser_262D90 */
 #pragma push /* merge_units */
-typedef struct { char pad[8]; unsigned char state; } Obj262D;
+typedef struct Obj262D { char pad[8]; unsigned char state; } Obj262D;
 extern void cAirTaser_UpdateShot(Obj262D* s);
 extern void cAirTaser_UpdateShock(Obj262D* s);
 extern void cAirTaser_UpdateRetract(Obj262D* s);

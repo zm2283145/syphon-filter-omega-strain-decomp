@@ -6,9 +6,9 @@
 
 /* merge_units: begin func_00213FE0 */
 #pragma push /* merge_units */
-typedef struct { int floor; } St_00213FE0;
-typedef struct { char pad0[0x68]; int x68; char pad6C[0x98 - 0x6C]; int x98; char pad9C[0xD0 - 0x9C]; int* xD0; char padD4[0xDC - 0xD4]; unsigned char xDC; } Door_00213FE0;
-typedef struct { char pad0[0xEC]; int nDoors; Door_00213FE0** doors; char padF4[0x128 - 0xF4]; St_00213FE0* st; } Lift_00213FE0;
+typedef struct St_00213FE0 { int floor; } St_00213FE0;
+typedef struct Door_00213FE0 { char pad0[0x68]; int x68; char pad6C[0x98 - 0x6C]; int x98; char pad9C[0xD0 - 0x9C]; int* xD0; char padD4[0xDC - 0xD4]; unsigned char xDC; } Door_00213FE0;
+typedef struct Lift_00213FE0 { char pad0[0xEC]; int nDoors; Door_00213FE0** doors; char padF4[0x128 - 0xF4]; St_00213FE0* st; } Lift_00213FE0;
 #pragma opt_strength_reduction off
 #pragma opt_unroll_loops off
 unsigned char cElevatorGOBJ_OutsideDoorsAreOpen(Lift_00213FE0* l)
@@ -39,9 +39,9 @@ static inline void merge_flush_func_00213FE0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad0[0x68]; int state; char pad1[0x98-0x6C]; int count; char pad2[0xD0-0x9C]; int* cur; char pad3[0xDC-0xD4]; unsigned char active; } Obj4080;
-typedef struct { char pad0[0x4C]; int kind; } Ent4080;
-typedef struct { char pad0[0x70]; int num; char vec[8]; Obj4080** objs; } Lift4080;
+typedef struct Obj4080 { char pad0[0x68]; int state; char pad1[0x98-0x6C]; int count; char pad2[0xD0-0x9C]; int* cur; char pad3[0xDC-0xD4]; unsigned char active; } Obj4080;
+typedef struct Ent4080 { char pad0[0x4C]; int kind; } Ent4080;
+typedef struct Lift4080 { char pad0[0x70]; int num; char vec[8]; Obj4080** objs; } Lift4080;
 extern Ent4080** std_vector_cGOBJPtr_opIndex(void* vec, int i);
 extern int g_GameGobjClassWord;
 #pragma opt_strength_reduction off

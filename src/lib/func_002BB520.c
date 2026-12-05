@@ -1,4 +1,4 @@
-typedef struct { int gen; int x4; int x8; char pad[0x74]; } E2BB520;
+typedef struct E2BB520 { int gen; int x4; int x8; char pad[0x74]; } E2BB520;
 extern E2BB520 D_0051AAC0[];
 extern int D_0048C098;
 extern void func_002BC808(void);

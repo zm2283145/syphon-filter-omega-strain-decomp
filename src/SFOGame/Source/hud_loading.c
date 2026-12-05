@@ -7,7 +7,7 @@
 /* merge_units: begin func_00271B10 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int a; void* snd; } B5cObj;
+typedef struct B5cObj { int a; void* snd; } B5cObj;
 extern void cAnimator_AnimateTo(void* s, float v);
 extern void cAnimator_NextFrame(void* s, float v);
 void cHudLoading_SetProgress(B5cObj* o, float x) {
@@ -55,7 +55,7 @@ int cHudLoading_Render(HandleHolder* self) {
 
 /* merge_units: begin func_00271BF0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; void* a; void* c; char pad2[0xC]; void* b; } Obj271B;
+typedef struct Obj271B { char pad[0x24]; void* a; void* c; char pad2[0xC]; void* b; } Obj271B;
 extern void cInterfaceElement_Activate(void* p, int v);
 void cHudLoading_ActivatePressX(Obj271B* s, int v) {
     if (s->a) cInterfaceElement_Activate(s->a, v);

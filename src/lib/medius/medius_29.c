@@ -5,9 +5,9 @@
  */
 
 /* merge_units: begin medius_2E7DC8 */
-typedef struct { unsigned char type, f1, cb, f3, f4, pad5; unsigned short size; unsigned short f8; unsigned short len; char payload[4]; } H2E7DC8;
-typedef struct { unsigned short pad0; unsigned short pad2; unsigned short pad4; unsigned short pad6; unsigned short pad8; unsigned short base; unsigned short span; } E2E7DC8;
-typedef struct { unsigned char state, f1, f2, f3, f4, f5; char pad6[6]; int fC; char *buf; char *end; char *f18; int f1C; int f20; int pad24; int f28; char sub[8]; int f34; int pad38; char *f3C; } O2E7DC8;
+typedef struct H2E7DC8 { unsigned char type, f1, cb, f3, f4, pad5; unsigned short size; unsigned short f8; unsigned short len; char payload[4]; } H2E7DC8;
+typedef struct E2E7DC8 { unsigned short pad0; unsigned short pad2; unsigned short pad4; unsigned short pad6; unsigned short pad8; unsigned short base; unsigned short span; } E2E7DC8;
+typedef struct O2E7DC8 { unsigned char state, f1, f2, f3, f4, f5; char pad6[6]; int fC; char *buf; char *end; char *f18; int f1C; int f20; int pad24; int f28; char sub[8]; int f34; int pad38; char *f3C; } O2E7DC8;
 #if 0 /* merge_units */
 extern int NetGetStreamChannel(unsigned char, O2E7DC8 **);
 #endif /* merge_units */
@@ -107,9 +107,9 @@ int DataStreamUpdatePacketHandler(int a, int b, int c, H2E7DC8 *h)
 /* merge_units: end medius_2E7DC8 */
 
 /* merge_units: begin func_002E80D0 */
-typedef struct { int v[256]; unsigned int cur; } Tab80D0;
-typedef struct { unsigned char state, b1, active, slot, flag, ready; char pad[10]; int x10; int x14; char pad2[0x14]; char x2C[1]; } Ent80D0;
-typedef struct { unsigned char id; } Src80D0;
+typedef struct Tab80D0 { int v[256]; unsigned int cur; } Tab80D0;
+typedef struct Ent80D0 { unsigned char state, b1, active, slot, flag, ready; char pad[10]; int x10; int x14; char pad2[0x14]; char x2C[1]; } Ent80D0;
+typedef struct Src80D0 { unsigned char id; } Src80D0;
 typedef void (*Cb80D0)(int, unsigned int);
 extern Cb80D0 D_00598398[];
 extern int D_00590318[];

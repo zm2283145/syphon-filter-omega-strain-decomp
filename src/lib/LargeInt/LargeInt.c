@@ -101,7 +101,7 @@ next:
 /* merge_units: end func_002EFE68 */
 
 /* merge_units: begin func_002EFEE0 */
-typedef struct { int w[32]; } B_002EFEE0;
+typedef struct B_002EFEE0 { int w[32]; } B_002EFEE0;
 extern void lintAddIP(B_002EFEE0 *, int);
 void lintAdd(B_002EFEE0 *out, B_002EFEE0 *in, int c)
 {
@@ -113,7 +113,7 @@ void lintAdd(B_002EFEE0 *out, B_002EFEE0 *in, int c)
 /* merge_units: end func_002EFEE0 */
 
 /* merge_units: begin func_002F0060 */
-typedef struct { int w[32]; } B_002F0060;
+typedef struct B_002F0060 { int w[32]; } B_002F0060;
 extern void lintSubIP(B_002F0060 *, int);
 void lintSub(B_002F0060 *out, B_002F0060 *in, int c)
 {
@@ -125,7 +125,7 @@ void lintSub(B_002F0060 *out, B_002F0060 *in, int c)
 /* merge_units: end func_002F0060 */
 
 /* merge_units: begin func_002F01E0 */
-typedef struct { int w[32]; } B_002F01E0;
+typedef struct B_002F01E0 { int w[32]; } B_002F01E0;
 extern void MODIP(B_002F01E0 *, int);
 void MOD(B_002F01E0 *out, B_002F01E0 *in, int c)
 {
@@ -137,7 +137,7 @@ void MOD(B_002F01E0 *out, B_002F01E0 *in, int c)
 /* merge_units: end func_002F01E0 */
 
 /* merge_units: begin func_002F0360 */
-typedef struct { int w[32]; } B_002F0360;
+typedef struct B_002F0360 { int w[32]; } B_002F0360;
 #if 0 /* merge_units */
 extern unsigned int lintGetBits(B_002F0360 *);
 #endif /* merge_units */
@@ -224,7 +224,7 @@ void QUO(B_002F0360 *out, B_002F0360 *x, B_002F0360 *y)
 /* merge_units: end func_002F0360 */
 
 /* merge_units: begin func_002F0670 */
-typedef struct { int w[32]; } B_002F0670;
+typedef struct B_002F0670 { int w[32]; } B_002F0670;
 #if 0 /* merge_units */
 extern unsigned int lintGetBits(B_002F0670 *);
 #endif /* merge_units */
@@ -303,7 +303,7 @@ void QRMOD(B_002F0670 *x, B_002F0670 *y, B_002F0670 *q, B_002F0670 *r)
 /* merge_units: end func_002F0670 */
 
 /* merge_units: begin func_002F08D8 */
-typedef struct { int w[32]; } B_002F08D8;
+typedef struct B_002F08D8 { int w[32]; } B_002F08D8;
 #if 0 /* merge_units */
 extern void MODIP(B_002F08D8 *, B_002F08D8 *);
 #endif /* merge_units */
@@ -338,7 +338,7 @@ void GCD(B_002F08D8 *out, B_002F08D8 *x, B_002F08D8 *y)
 /* merge_units: end func_002F08D8 */
 
 /* merge_units: begin func_002F0BE0 */
-typedef struct { int w[32]; } B_002F0BE0;
+typedef struct B_002F0BE0 { int w[32]; } B_002F0BE0;
 extern void __assert(const char *, int, const char *);
 #if 0 /* merge_units */
 extern unsigned int lintGetBits(B_002F0BE0 *);

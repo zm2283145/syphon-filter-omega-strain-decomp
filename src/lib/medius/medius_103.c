@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00321398 */
-typedef struct { long magic; char pad08[0x10]; unsigned char state; char pad19[3]; char inner[0x14]; void *buf30; void *buf34; } H321;
+typedef struct H321 { long magic; char pad08[0x10]; unsigned char state; char pad19[3]; char inner[0x14]; void *buf30; void *buf34; } H321;
 extern unsigned short D_004E1D4C;
 extern void *(*D_004E1D34)(int n, int size);
 extern int func_00322E60(int);
@@ -69,7 +69,7 @@ int nciFreeDecodeSase3200(H321 **pp)
 
 /* merge_units: begin func_00321578 */
 #include "types.h"
-typedef struct { long magic; char pad08[0x10]; unsigned char state; char pad19[3]; void* inner; } Handle_00321578;
+typedef struct Handle_00321578 { long magic; char pad08[0x10]; unsigned char state; char pad19[3]; void* inner; } Handle_00321578;
 extern void NellySetPFactorSase3200(void* p);
 int nciSetPFactorSase3200(Handle_00321578* h)
 {
@@ -81,7 +81,7 @@ int nciSetPFactorSase3200(Handle_00321578* h)
 /* merge_units: end func_00321578 */
 
 /* merge_units: begin func_003215C8 */
-typedef struct { long magic; char pad08[0x10]; unsigned char state; char pad19[3]; void* inner; } Handle_003215C8;
+typedef struct Handle_003215C8 { long magic; char pad08[0x10]; unsigned char state; char pad19[3]; void* inner; } Handle_003215C8;
 extern void NellySetWFactorSase3200(void* p);
 int nciSetWFactorSase3200(Handle_003215C8* h)
 {
@@ -124,7 +124,7 @@ int nciDecodeNeedsInputSase3200(int a0, int a1) {
 /* merge_units: end medius_321638 */
 
 /* merge_units: begin func_00321650 */
-typedef struct { void* p0; int f4; void* p8; unsigned short fC; unsigned short fE; unsigned char f10; char pad11; unsigned short f12; unsigned char f14; } S_00321650;
+typedef struct S_00321650 { void* p0; int f4; void* p8; unsigned short fC; unsigned short fE; unsigned char f10; char pad11; unsigned short f12; unsigned char f14; } S_00321650;
 extern void (*D_004E1D3C)(void* p, int c, int n);
 int nciGetSilenceFrame(S_00321650* s)
 {
@@ -146,7 +146,7 @@ float CalcWarpedFreq(float x) { if (x > 97.0f) return x * (x * D_004E1B94 + D_00
 /* merge_units: end func_003216E0 */
 
 /* merge_units: begin func_00321728 */
-typedef struct {
+typedef struct S_00321728 {
     char pad[0x808];
     float x[65];
     float y[65];
@@ -175,7 +175,7 @@ void SetAmpAndPhase(int n, int start, S_00321728* p, float* out1, float* ta, flo
 /* merge_units: end func_00321728 */
 
 /* merge_units: begin func_003218F8 */
-typedef struct { int w0, w4, w8, wC, w10, w14, w18; char pad1C[0x14]; float rate; float pos; char pad38[0xC]; short hold; short pad46; int buf[1]; } V3218F8;
+typedef struct V3218F8 { int w0, w4, w8, wC, w10, w14, w18; char pad1C[0x14]; float rate; float pos; char pad38[0xC]; short hold; short pad46; int buf[1]; } V3218F8;
 extern void NellySWSynth(float x, float y, float r, int a, int b, int c, int d, int e, int f, int g, int h, int* buf);
 void SubFrameSynth(V3218F8* s, float (*tbl)[2], int arg, int* cnt)
 {
@@ -193,7 +193,7 @@ void SubFrameSynth(V3218F8* s, float (*tbl)[2], int arg, int* cnt)
 /* merge_units: end func_003218F8 */
 
 /* merge_units: begin func_003219F0 */
-typedef struct { int w0, w4, w8, wC, w10, w14, w18; char pad1C[0x14]; float rate; float pos; char pad38[0xC]; short hold; short pad46; int buf[1]; } V3219F0;
+typedef struct V3219F0 { int w0, w4, w8, wC, w10, w14, w18; char pad1C[0x14]; float rate; float pos; char pad38[0xC]; short hold; short pad46; int buf[1]; } V3219F0;
 extern void NellyAltSWSynth(float x, float y, float r, int a, int b, int c, int d, int e, int f, int g, int* buf, int h, int i);
 void SubFrameAltSynth(V3219F0* s, float (*tbl)[2], int arg, int* cnt, int e5, int e6)
 {

@@ -7,14 +7,14 @@
 /* merge_units: begin func_002064D0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char d[0x4]; } B4;
-typedef struct { char d[0x8]; } B8;
-typedef struct { char d[0x10]; } B10;
-typedef struct { char d[0x20]; } B20;
-typedef struct { char d[0x30]; } B30;
-typedef struct { char d[0x40]; } B40;
-typedef struct { char d[0x50]; } B50;
-typedef struct { B10 m2F0; B8 m300; B10 m308; B8 m318; B10 m320; } S2F0;
+typedef struct B4 { char d[0x4]; } B4;
+typedef struct B8 { char d[0x8]; } B8;
+typedef struct B10 { char d[0x10]; } B10;
+typedef struct B20 { char d[0x20]; } B20;
+typedef struct B30 { char d[0x30]; } B30;
+typedef struct B40 { char d[0x40]; } B40;
+typedef struct B50 { char d[0x50]; } B50;
+typedef struct S2F0 { B10 m2F0; B8 m300; B10 m308; B8 m318; B10 m320; } S2F0;
 extern char D_004A3A20[];
 extern void* cString16N_3_ctor_charP(void*, void*);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, float, float, int);
@@ -98,7 +98,7 @@ static inline void merge_flush_func_002064D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00206830 */
 #pragma push /* merge_units */
-typedef struct { B10 m2D0; B8 m2E0; B10 m2E8; B8 m2F8; B10 m300; } S2D0;
+typedef struct S2D0 { B10 m2D0; B8 m2E0; B10 m2E8; B8 m2F8; B10 m300; } S2D0;
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_int_eAxisOfMotion(void*, void*, void*, int, int);
 /* Builds and registers the run-roll-back-left motion nodes. */
 #pragma optimization_level 1
@@ -159,21 +159,21 @@ static inline void merge_flush_func_00206830(void) {} /* merge_units */
 
 /* merge_units: begin func_00206B50 */
 #pragma push /* merge_units */
-typedef struct { char data[0x30]; } Name;
-typedef struct { char data[0x20]; } RegKey;
-typedef struct { char data[0x50]; } Binding;
-typedef struct { char data[0x40]; } Slider;
-typedef struct { char data[0x10]; } Quat;
-typedef struct { char data[0x10]; } Vec;
-typedef struct { char data[0x10]; } SelNode;
-typedef struct { char data[0x8]; } Pair;
-typedef struct { char data[0x10]; } Child;
-typedef struct { char data[0x8]; } Range;
-typedef struct { char data[0x10]; } ChildList;
-typedef struct { int unused; } Handle;
-typedef struct { Child c; Range r; } ChildRange;
-typedef struct { SelNode n; Pair p; } SelPair;
-typedef struct { SelPair sp; ChildRange cr3; ChildRange cr2; ChildRange cr1; ChildList list; } SliderParts;
+typedef struct Name { char data[0x30]; } Name;
+typedef struct RegKey { char data[0x20]; } RegKey;
+typedef struct Binding { char data[0x50]; } Binding;
+typedef struct Slider { char data[0x40]; } Slider;
+typedef struct Quat { char data[0x10]; } Quat;
+typedef struct Vec { char data[0x10]; } Vec;
+typedef struct SelNode { char data[0x10]; } SelNode;
+typedef struct Pair { char data[0x8]; } Pair;
+typedef struct Child { char data[0x10]; } Child;
+typedef struct Range { char data[0x8]; } Range;
+typedef struct ChildList { char data[0x10]; } ChildList;
+typedef struct Handle { int unused; } Handle;
+typedef struct ChildRange { Child c; Range r; } ChildRange;
+typedef struct SelPair { SelNode n; Pair p; } SelPair;
+typedef struct SliderParts { SelPair sp; ChildRange cr3; ChildRange cr2; ChildRange cr1; ChildList list; } SliderParts;
 #if 0 /* merge_units */
 extern Name* cString16N_3_ctor_charP(Name* n, const char* s);
 #endif /* merge_units */
@@ -354,7 +354,7 @@ static inline void merge_flush_func_00206B50(void) {} /* merge_units */
 
 /* merge_units: begin func_00206F90 */
 #pragma push /* merge_units */
-typedef struct { int w[3]; } W12;
+typedef struct W12 { int w[3]; } W12;
 extern int BuildAnimationNode_ForRotatingANonTranslatingAnimation(void*, void*, void*, void*, void*, void*, void*, float, float, void*);
 extern void cString_ctor_charP(void*, void*);
 extern int opAdd_cStringR_cStringR(void*, void*, void*);

@@ -100,7 +100,7 @@ static inline void merge_flush_func_00369A10(void) {} /* merge_units */
 
 /* merge_units: begin func_00369C50 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct PadRaw369C50 {
     unsigned char hi;
     unsigned char lo;
     unsigned char rx;
@@ -110,7 +110,7 @@ typedef struct {
     unsigned char pr[12];
     char pad[0x2C - 0x12];
 } PadRaw369C50;
-typedef struct {
+typedef struct Pad369C50 {
     char pad0[0x100];
     int port;
     unsigned int held;
@@ -243,7 +243,7 @@ static inline void merge_flush_func_00369EE0(void) {} /* merge_units */
 
 /* merge_units: begin func_00369F90 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct PadEntry {
     char pad0[0x40];
     char state[0x14C - 0x40];
     int busy;
@@ -252,7 +252,7 @@ typedef struct {
     char stickR[8];
     char pad17C[0x1C0 - 0x17C];
 } PadEntry;
-typedef struct { int a0; int count; } PadSet;
+typedef struct PadSet { int a0; int count; } PadSet;
 #if 0 /* merge_units */
 extern void cJoyPad_ApplyDeadZone(float* out, void* state, void* stick, int flag);
 #endif /* merge_units */
@@ -285,8 +285,8 @@ static inline void merge_flush_func_00369F90(void) {} /* merge_units */
 
 /* merge_units: begin func_0036A0F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x40]; char item[0x1C0]; } E36A;
-typedef struct { int a; int count; char pad[0x38]; char items[1][0x1C0]; } H36A;
+typedef struct E36A { char pad[0x40]; char item[0x1C0]; } E36A;
+typedef struct H36A { int a; int count; char pad[0x38]; char items[1][0x1C0]; } H36A;
 #if 0 /* merge_units */
 extern void cJoyPad_Read(void* p);
 #endif /* merge_units */
@@ -307,7 +307,7 @@ static inline void merge_flush_func_0036A0F0(void) {} /* merge_units */
 
 /* merge_units: begin func_0036A160 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Pad {
     char pad[0x100];
     int handle;
     char pad104[0x18];
@@ -320,8 +320,8 @@ typedef struct {
     unsigned char active;
     char pad1B1[0xF];
 } Pad;
-typedef struct { char pad[4]; int count; char pad8[0x38]; Pad pads[1]; } PadMgr;
-typedef struct { int type; int analog; int flags; int reserved[2]; } PadDesc;
+typedef struct PadMgr { char pad[4]; int count; char pad8[0x38]; Pad pads[1]; } PadMgr;
+typedef struct PadDesc { int type; int analog; int flags; int reserved[2]; } PadDesc;
 #if 0 /* merge_units */
 extern void cJoyPad_Clear(Pad* pad, int port);
 #endif /* merge_units */
@@ -361,8 +361,8 @@ extern void cJoyPad_Clear(void*, int);
 #define cJoyPad_Clear(a0, a1) (cJoyPad_Clear((char *)(a0), (a1))) /* merge_units */
 
 
-typedef struct { char d[0x1C0]; } G6E36A;
-typedef struct { int a; int n; char pad[0x38]; G6E36A e[2]; int cur; } G6C36A;
+typedef struct G6E36A { char d[0x1C0]; } G6E36A;
+typedef struct G6C36A { int a; int n; char pad[0x38]; G6E36A e[2]; int cur; } G6C36A;
 void cJoystick_Debounce(G6C36A* p)
 {
     int i;
@@ -380,7 +380,7 @@ static inline void merge_flush_func_0036A240(void) {} /* merge_units */
 extern void sceDbcInit(void);
 extern void scePad2Init(int a);
 
-typedef struct { int state; int unk4; char pad[0x3B8]; int unk3C0; } Obj;
+typedef struct Obj { int state; int unk4; char pad[0x3B8]; int unk3C0; } Obj;
 
 /* Initialises the controller subsystem and resets state. */
 void cJoystick_Init(Obj* self)

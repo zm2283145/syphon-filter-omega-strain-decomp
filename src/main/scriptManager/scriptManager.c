@@ -83,7 +83,7 @@ static inline void merge_flush_func_003E3460(void) {} /* merge_units */
 /* merge_units: begin func_003E3480 */
 #pragma push /* merge_units */
 typedef struct Int3E3 { int x; int y; int z; } Int3E3;
-typedef struct { int capacity; int count; Int3E3 *data; } Int3E3Vector;
+typedef struct Int3E3Vector { int capacity; int count; Int3E3 *data; } Int3E3Vector;
 Int3E3 *std_vector_imp_EnumField_erase(Int3E3Vector *v, Int3E3 *first, Int3E3 *last)
 {
     Int3E3 *end;

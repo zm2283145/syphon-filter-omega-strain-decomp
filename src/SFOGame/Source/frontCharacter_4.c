@@ -51,7 +51,7 @@ extern void std_list_cSafePtr_cGOBJ_dtor(void* p, int flag);
 extern void std_list_LosReqElem_dtor(void* p, int flag);
 extern void* cSystem_dtor(void* self, short flag);
 extern void operator_delete(void* p);
-typedef struct { void* vt; } S_D170;
+typedef struct S_D170 { void* vt; } S_D170;
 S_D170* cTargetManager_dtor(S_D170* self, short flag)
 {
     if (self) {

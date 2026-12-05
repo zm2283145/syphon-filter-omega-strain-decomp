@@ -24,7 +24,7 @@ typedef int u_long128 __attribute__((mode(TI)));
 #define IPU_CTRL ((volatile u_int *)0x10002010)
 #define IPU_BP ((volatile u_int *)0x10002020)
 
-typedef struct {
+typedef struct sceIpuDmaEnv {
     u_int d4madr;
     u_int d4tadr;
     u_int d4qwc;
@@ -36,14 +36,14 @@ typedef struct {
     u_int ipuctrl;
 } sceIpuDmaEnv;
 
-typedef struct {
+typedef struct TimeStamp {
     long pts;
     long dts;
     int pos;
     int len;
 } TimeStamp;
 
-typedef struct {
+typedef struct ViBuf {
     u_long128 *data;
     u_long128 *tag;
     int n;
@@ -134,14 +134,14 @@ static inline void merge_flush_func_003F45C0(void) {} /* merge_units */
 
 /* merge_units: begin func_003F4770 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Req {
     long a;
     long b;
     int pos;
     int len;
 } Req;
 
-typedef struct {
+typedef struct ReqQueue {
     char pad0[0x40];
     int lock;
     char pad44[0xC];

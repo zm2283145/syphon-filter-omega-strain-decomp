@@ -13,10 +13,10 @@ int sprintf(void *, const void *, ...);
 
 /* merge_units: begin func_0013FB90 */
 #pragma push /* merge_units */
-typedef struct { int f0; int id; int f8; int ammo; } Slot13F;
-typedef struct { int f0; Slot13F s[6]; char p64[0x20]; unsigned char f84; char p85[3]; char *f88; } PS0_0013FD20;
+typedef struct Slot13F { int f0; int id; int f8; int ammo; } Slot13F;
+typedef struct PS0_0013FD20 { int f0; Slot13F s[6]; char p64[0x20]; unsigned char f84; char p85[3]; char *f88; } PS0_0013FD20;
 int cWeapon_StealAmmoFromInactiveWeapons(PS0_0013FD20* arg0, int arg1, int arg2); /* gsynth: defined below */
-typedef struct { char d[0x9C]; } Str_FB90;
+typedef struct Str_FB90 { char d[0x9C]; } Str_FB90;
 typedef struct {
     void* vt;
     char pad4[0x1C];
@@ -32,8 +32,8 @@ typedef struct {
     Str_FB90 sE4;
     char pad180[0x10];
 } __attribute__((aligned(16))) Req_FB90;
-typedef struct { int f0; int id; int clip; int reserve; } Ent_FB90;
-typedef struct {
+typedef struct Ent_FB90 { int f0; int id; int clip; int reserve; } Ent_FB90;
+typedef struct W_FB90 {
     char pad0[4];
     Ent_FB90 ent[7];
     char pad74[0x10];
@@ -43,7 +43,7 @@ typedef struct {
     char pad8C[0xD];
     unsigned char f99;
 } W_FB90;
-typedef struct { char pad0[0x20]; char snd[0x50]; int clipSize; char pad74[0x98]; int f10C; } Db_FB90;
+typedef struct Db_FB90 { char pad0[0x20]; char snd[0x50]; int clipSize; char pad74[0x98]; int f10C; } Db_FB90;
 extern int g_WeaponDatabase;
 extern char g_Game[];
 extern char D_004DAE30[];

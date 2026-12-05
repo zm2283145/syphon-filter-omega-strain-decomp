@@ -36,7 +36,7 @@ ret:
 /* merge_units: end medius_306C00 */
 
 /* merge_units: begin medius_306C60 */
-typedef struct { unsigned int sec; unsigned int ticks; unsigned int ms; unsigned int last; } TimeCounter306;
+typedef struct TimeCounter306 { unsigned int sec; unsigned int ticks; unsigned int ms; unsigned int last; } TimeCounter306;
 #if 0 /* merge_units */
 extern unsigned char D_00491308[];
 #endif /* merge_units */

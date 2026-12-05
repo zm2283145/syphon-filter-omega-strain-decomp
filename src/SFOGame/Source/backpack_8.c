@@ -282,7 +282,7 @@ static inline void merge_flush_func_00257640(void) {} /* merge_units */
 
 /* merge_units: begin func_002579E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2FC]; int effect; char pad300[0x14]; int unk314; } Obj002579E0;
+typedef struct Obj002579E0 { char pad[0x2FC]; int effect; char pad300[0x14]; int unk314; } Obj002579E0;
 extern void* g_HotboxTracker;
 extern void cHotboxMan_RemoveHotbox(void* mgr, int effect);
 extern void nGobjManager_RemoveGOBJ(int effect);

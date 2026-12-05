@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct Ent {
     int a;
     int b;
     int state;
@@ -6,7 +6,7 @@ typedef struct {
     unsigned int retries;
 } Ent;
 
-typedef struct {
+typedef struct Conn {
     char p0[8];
     int h;
     int xC;
@@ -16,7 +16,7 @@ typedef struct {
     Ent *ents;
 } Conn;
 
-typedef struct {
+typedef struct Msg {
     char p0[0x34];
     int id;
 } Msg;

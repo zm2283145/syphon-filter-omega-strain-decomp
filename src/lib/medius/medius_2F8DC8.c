@@ -1,5 +1,5 @@
 /* same-unit callee stub: weak, in a section the link discards (the real function is defined elsewhere); restores retail delay-slot choices */
-typedef struct { char b[0x40]; } B2F8DC8;
+typedef struct B2F8DC8 { char b[0x40]; } B2F8DC8;
 extern int GetKeyMaster(int);
 extern char *GetKeyChain(int, int);
 int __attribute__((weak, section(".dtors_drop"))) IsNullRCKey(int a0) { return 0; }

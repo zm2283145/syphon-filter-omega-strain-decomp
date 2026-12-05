@@ -7,7 +7,7 @@
 /* merge_units: begin func_0012F0D0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct {
+typedef struct Msg_12F0D0 {
     void* vt;
     char pad04[0x18];
     int f1C;
@@ -326,8 +326,8 @@ static inline void merge_flush_func_0012F5B0(void) {} /* merge_units */
 
 /* merge_units: begin func_0012F630 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24C]; int level; } Cfg_F630;
-typedef struct { char pad[0xB4]; Cfg_F630* cfg; } O_F630;
+typedef struct Cfg_F630 { char pad[0x24C]; int level; } Cfg_F630;
+typedef struct O_F630 { char pad[0xB4]; Cfg_F630* cfg; } O_F630;
 void cSFOini_GetKeyValue(char* buf);
 int sprintf(char*, const char*, ...);
 void printf(char*, int);

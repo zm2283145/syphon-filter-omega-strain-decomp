@@ -10,7 +10,7 @@
 #pragma opt_propagation off
 #pragma peephole off
 #pragma opt_common_subs off
-typedef struct {
+typedef struct Obj290860 {
     unsigned char on;
     unsigned char zero;
     char pad02[2];
@@ -91,7 +91,7 @@ int* std_vector_imp_cSkeletonBBoxContributionPtr_1_begin(PtrVec* v) {
     return v->data;
 }
 
-int** func_00290980(PtrVec* v) {
+int** PtrVector_Data_290980(PtrVec* v) {
     return &v->data;
 }
 
@@ -112,7 +112,7 @@ static inline void merge_flush_func_00290940(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma peephole off
 #pragma opt_common_subs off
-typedef struct {
+typedef struct Obj2909C0 {
     int a;
     unsigned char zero;
     char pad05[3];
@@ -157,7 +157,7 @@ static inline void merge_flush_func_002909C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00290A50 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; unsigned char flag; } Obj00290A50;
+typedef struct Obj00290A50 { char pad[0xC]; unsigned char flag; } Obj00290A50;
 extern void std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor(Obj00290A50* obj, int* src, unsigned char flag);
 extern void std_vector_pod_int_reserve(Obj00290A50* obj, int value);
 /* Construct from src and flag; returns obj. */

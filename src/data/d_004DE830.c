@@ -127,7 +127,7 @@ extern void cSystem_NetEnable();
 extern void cSystem_ScriptGetObjectId();
 extern void cSystem_SendCreated();
 extern void func_00140E90();
-extern void func_0017ECD0();
+extern void cSplinedMotion_float_dtor();
 
 void *D_004DE830[28] = {
     0, 0, &GuiLobbyScreen_dtor, &GuiLobbyScreen_onAdd,
@@ -157,7 +157,7 @@ void *D_004DE920[116] = {
     &GuiAgentModify_onRender, &GuiWidget_onAction, &GuiAgentModify_onAdvanceTime, &GuiAgentModify_HandleEvent,
     &GuiWidget_Load, &GuiWidget_FindFirstFocus, &GuiWidget_FindLastFocus, &GuiWidget_FindNextFocus,
     &GuiWidget_FindPrevFocus, &GuiAgentModify_GetClassName, &GuiAgentModify_IsClass, &GuiAgentModify_SaveDone,
-    0, 0, &func_0017ECD0, &cSplinedMotion_float_TeleportByDelta,
+    0, 0, &cSplinedMotion_float_dtor, &cSplinedMotion_float_TeleportByDelta,
     0, 0, &cSplinedMotion_float_UpdateSplinePoints, &cSplinedMotion_float_FixUpResultOfSplineEvaluation,
     &cSplinedMotion_float_UpdateVelocity, 0, 0, 0,
     0, 0, &cSplinedMotion_Scalar0To1_dtor, &cSplinedMotion_Scalar0To1_TeleportByDelta,

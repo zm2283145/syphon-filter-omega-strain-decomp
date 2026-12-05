@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 extern void cNetNPCMsgs_SendMessage(void* owner, int type, int size, unsigned char a, int b, int c, int d);
-typedef struct { char pad[0xC]; int c; } A5_002D4680_M;
-typedef struct { char pad[0x30]; void* owner; char pad2[0x154 - 0x34]; float t; } A5_002D4680;
+typedef struct A5_002D4680_M { char pad[0xC]; int c; } A5_002D4680_M;
+typedef struct A5_002D4680 { char pad[0x30]; void* owner; char pad2[0x154 - 0x34]; float t; } A5_002D4680;
 void cNetNPC_Sound(A5_002D4680* self, int v, A5_002D4680_M* m) {
     if (self->t <= 0.0f) {
         cNetNPCMsgs_SendMessage(self->owner, 0x3B, 8, v, m->c, 0, 0);
@@ -23,8 +23,8 @@ static inline void merge_flush_func_002D4680(void) {} /* merge_units */
 /* merge_units: begin func_002D46E0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { __int128 q[4]; } M_46E0;
-typedef struct { char pad[0x30]; char* p30; } N_46E0;
+typedef struct M_46E0 { __int128 q[4]; } M_46E0;
+typedef struct N_46E0 { char pad[0x30]; char* p30; } N_46E0;
 extern "C" void cMan_GetGunBarrelMatrix(M_46E0* out, void* p, unsigned char f);
 
 extern "C" int cNetNPC_GetBulletDir(N_46E0* self, M_46E0* out, int flag)
@@ -360,10 +360,10 @@ static inline void merge_flush_func_002D4B30(void) {} /* merge_units */
 
 /* merge_units: begin func_002D4E70 */
 #pragma push /* merge_units */
-typedef struct { CMSG_HEADER; int action; unsigned char on; char p29[7]; } Msg2D4E70;
-typedef struct { char p0[5]; unsigned char ready; } Sub2D4E70;
-typedef struct { char p0[0x30]; void* queue; char p34[0x1E0 - 0x34]; int active; Sub2D4E70* sub; } Self2D4E70;
-typedef struct { char p0[0x2C]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char p2F[0x4C - 0x2F]; int team; } Obj2D4E70;
+typedef struct Msg2D4E70 { CMSG_HEADER; int action; unsigned char on; char p29[7]; } Msg2D4E70;
+typedef struct Sub2D4E70 { char p0[5]; unsigned char ready; } Sub2D4E70;
+typedef struct Self2D4E70 { char p0[0x30]; void* queue; char p34[0x1E0 - 0x34]; int active; Sub2D4E70* sub; } Self2D4E70;
+typedef struct Obj2D4E70 { char p0[0x2C]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char p2F[0x4C - 0x2F]; int team; } Obj2D4E70;
 extern int D_004EA770;
 extern char g_ActorActionMsgClass[], D_004E0840[];
 extern int cAimWeapon_GetFireWeapon(Sub2D4E70*);
@@ -418,10 +418,10 @@ static inline void merge_flush_func_002D4E70(void) {} /* merge_units */
 
 /* merge_units: begin func_002D4FF0 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x2C]; unsigned char b2C; unsigned char b2D; unsigned char b2E; } Obj2D4FF0;
-typedef struct { char p0[0x5C]; int x5C; } Ctl2D4FF0;
-typedef struct { char p0[0x2C]; int id; int val; unsigned char flag; } Ev2D4FF0;
-typedef struct {
+typedef struct Obj2D4FF0 { char p0[0x2C]; unsigned char b2C; unsigned char b2D; unsigned char b2E; } Obj2D4FF0;
+typedef struct Ctl2D4FF0 { char p0[0x5C]; int x5C; } Ctl2D4FF0;
+typedef struct Ev2D4FF0 { char p0[0x2C]; int id; int val; unsigned char flag; } Ev2D4FF0;
+typedef struct Self2D4FF0 {
     char p0[0x30]; Obj2D4FF0* obj; char p34[0x1B0 - 0x34]; Ctl2D4FF0* ctl; char p1B4[0x1F0 - 0x1B4];
     char vec[0x1C]; int val; char p210[4]; unsigned char b0 : 1; unsigned char b1 : 1;
 } Self2D4FF0;

@@ -51,9 +51,9 @@ static inline void merge_flush_func_0033C300(void) {} /* merge_units */
 #pragma cplusplus on
 struct S33 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual void v24(); };
 struct V33 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual void v23(void*, int); virtual void v24(void*); };
-typedef struct { char pad[0x10]; int f10; unsigned short flags; } W33;
-typedef struct { char pad[0x248]; int f248; } G33;
-typedef struct { char pad[0x84]; int f84; } O33;
+typedef struct W33 { char pad[0x10]; int f10; unsigned short flags; } W33;
+typedef struct G33 { char pad[0x248]; int f248; } G33;
+typedef struct O33 { char pad[0x84]; int f84; } O33;
 extern "C" {
 extern G33* D_004FFC04;
 extern char D_004B99D8[];
@@ -168,7 +168,7 @@ static inline void merge_flush_func_0033C320(void) {} /* merge_units */
 
 /* merge_units: begin func_0033C7C0 */
 #pragma push /* merge_units */
-typedef struct { int w[3]; } String;
+typedef struct String { int w[3]; } String;
 #if 0 /* merge_units */
 extern void* D_004FFC04;
 #endif /* merge_units */
@@ -297,11 +297,11 @@ static inline void merge_flush_func_0033C9E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0033CCA0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; unsigned char bc; char name[0x203]; int f210; } E33C;
-typedef struct { char pad[0x20]; int f20; char pad2[0x18]; int f3c; } L33C;
-typedef struct { char pad[0x10]; int f10; } W33C;
-typedef struct { char pad[0x7C]; W33C* f7c; } O33C;
-typedef struct { char pad[0x31]; unsigned char b31; } G33C;
+typedef struct E33C { char pad[0xC]; unsigned char bc; char name[0x203]; int f210; } E33C;
+typedef struct L33C { char pad[0x20]; int f20; char pad2[0x18]; int f3c; } L33C;
+typedef struct W33C { char pad[0x10]; int f10; } W33C;
+typedef struct O33C { char pad[0x7C]; W33C* f7c; } O33C;
+typedef struct G33C { char pad[0x31]; unsigned char b31; } G33C;
 #if 0 /* merge_units */
 extern L33C* cDME_GetLobby(void);
 #endif /* merge_units */

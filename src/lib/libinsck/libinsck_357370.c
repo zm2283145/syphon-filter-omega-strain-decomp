@@ -1,4 +1,4 @@
-extern unsigned int func_00357150(unsigned int x);
+extern unsigned int sceInsock_bswap32(unsigned int x);
 extern unsigned int strtoui_internal(const char *nptr, char **endptr, int base, int *err);
 
 int sceInsockInetAton(const char *cp, unsigned int *addr)
@@ -73,7 +73,7 @@ int sceInsockInetAton(const char *cp, unsigned int *addr)
     }
 
     if (addr != 0)
-        *addr = func_00357150(val);
+        *addr = sceInsock_bswap32(val);
     return 1;
 }
 

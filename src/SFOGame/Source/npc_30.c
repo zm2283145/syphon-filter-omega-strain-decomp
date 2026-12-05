@@ -231,7 +231,7 @@ extern void * const D_004D9380[];
 extern char g_NpcRouteMgr;
 extern char g_Game;
 }
-typedef struct { void *f0; char p4[44]; V158 *f30; char p34[293]; unsigned char f159; char p15A[82]; int f1AC; int f1B0; } PS0_00158550;
+typedef struct PS0_00158550 { void *f0; char p4[44]; V158 *f30; char p34[293]; unsigned char f159; char p15A[82]; int f1AC; int f1B0; } PS0_00158550;
 extern "C" char *cNPC_dtor(PS0_00158550 *arg0, long long arg1) {
     int temp_s2;
 

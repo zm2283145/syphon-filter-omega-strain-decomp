@@ -11,7 +11,7 @@
 /* cNellyMoser_nmsAddBlockToBuffer: append an 8-byte entry to the first of three fixed queues (80 entries each);
  * returns the entry size, or 0 when the queue is full. */
 
-typedef struct { int a; int b; } Item;
+typedef struct Item { int a; int b; } Item;
 
 extern Item* D_00582628;
 extern unsigned char D_00582630;

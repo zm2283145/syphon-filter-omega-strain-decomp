@@ -1,7 +1,7 @@
 /* RtUdp packet parse/dispatch (medius). */
-typedef struct { int state; char pad[0x88]; int key; } PpEnt;
-typedef struct { int pad0; PpEnt *ents; char pad8[0x20]; char *buf; } PpSock;
-typedef union { struct { unsigned char flags; unsigned char id; unsigned short len; int val; int seq; } h; unsigned int w; } PpHdr;
+typedef struct PpEnt { int state; char pad[0x88]; int key; } PpEnt;
+typedef struct PpSock { int pad0; PpEnt *ents; char pad8[0x20]; char *buf; } PpSock;
+typedef union PpHdr { struct { unsigned char flags; unsigned char id; unsigned short len; int val; int seq; } h; unsigned int w; } PpHdr;
 extern PpSock *D_00529860[];
 extern void *memcpy(void *, const void *, unsigned int);
 int __attribute__((weak, section(".dtors_drop"))) GetUDPSecurityMode(void) { return 0; } /* stub: defined in the same original TU */

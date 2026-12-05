@@ -21,7 +21,7 @@ static inline void merge_flush_GuiChatWindow_2AEF10(void) {} /* merge_units */
 
 /* merge_units: begin func_002AEF40 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0xA8]; char mAC[0x1C]; char mC8[0x1C]; char mE4[0x20]; char m104[0x70]; char m174[4]; } O2AEF40;
+typedef struct O2AEF40 { void* vt; char pad[0xA8]; char mAC[0x1C]; char mC8[0x1C]; char mE4[0x20]; char m104[0x70]; char m174[4]; } O2AEF40;
 extern void GuiSaveAgentWidget_SaveDone();
 #if 0 /* merge_units */
 extern void GuiNetAgencyCell_GetClassName();
@@ -145,11 +145,11 @@ static inline void merge_flush_func_002AF010(void) {} /* merge_units */
 
 /* merge_units: begin func_002AF040 */
 #pragma push /* merge_units */
-typedef struct { int w[3]; } String;
-typedef struct { int f0; int count; } L_002AF040;
-typedef struct { char pad0[0x1C]; L_002AF040 list; } G_002AF040;
-typedef struct { int id; int f4; char pad8[0xC - 8]; String fC; char pad18[0x2C - 0x18]; String name; } E_002AF040;
-typedef struct { char pad0[0x78]; unsigned char b78; char pad79[0x174 - 0x79]; String s174; } S_002AF040;
+typedef struct String { int w[3]; } String;
+typedef struct L_002AF040 { int f0; int count; } L_002AF040;
+typedef struct G_002AF040 { char pad0[0x1C]; L_002AF040 list; } G_002AF040;
+typedef struct E_002AF040 { int id; int f4; char pad8[0xC - 8]; String fC; char pad18[0x2C - 0x18]; String name; } E_002AF040;
+typedef struct S_002AF040 { char pad0[0x78]; unsigned char b78; char pad79[0x174 - 0x79]; String s174; } S_002AF040;
 extern void* D_004FFC04;
 extern char D_004ABCD0[];
 #if 0 /* merge_units */
@@ -208,8 +208,8 @@ static inline void merge_flush_func_002AF040(void) {} /* merge_units */
 
 /* merge_units: begin func_002AF190 */
 #pragma push /* merge_units */
-typedef struct { int kind; String name; } Src;
-typedef struct { char pad[0x100]; int kind; String name; } Item;
+typedef struct Src { int kind; String name; } Src;
+typedef struct Item { char pad[0x100]; int kind; String name; } Item;
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* dst, String* src);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* dst, String* src);
 #if 0 /* merge_units */
@@ -250,7 +250,7 @@ static inline void merge_flush_func_002AF190(void) {} /* merge_units */
 
 /* merge_units: begin func_002AF230 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x160]; void* target; } Obj2AF230;
+typedef struct Obj2AF230 { char pad[0x160]; void* target; } Obj2AF230;
 extern void* cDME_GetLobby(void);
 
 extern char* SFOLobby_CellGetMessage(void* p);
@@ -273,7 +273,7 @@ static inline void merge_flush_func_002AF230(void) {} /* merge_units */
 
 /* merge_units: begin func_002AF2A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x160]; void* target; } Obj2AF;
+typedef struct Obj2AF { char pad[0x160]; void* target; } Obj2AF;
 extern void GuiMissionLobbyScreen_onAdvanceTime(Obj2AF* o);
 
 

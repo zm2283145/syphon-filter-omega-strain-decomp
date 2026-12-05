@@ -27,7 +27,7 @@ extern char *D_00585E60;
 static inline bool IsNul(char c) { return !c; }
 
 
-typedef struct {
+typedef struct Req447790 {
     int id;
     char name[0x20];
     int pad24;
@@ -127,7 +127,7 @@ void SFOLobbyList_Append(char *, void *);
 
 }
 
-typedef struct {
+typedef struct Req447A30 {
     int id;
     char name[0x20];
     int f24;

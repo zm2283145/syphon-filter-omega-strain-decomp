@@ -4,10 +4,10 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0030EFD0 */
+/* merge_units: begin UPnP_XmlPathPush */
 extern unsigned int strlen(const char *s);
 extern char *strncpy(char *d, const char *s, unsigned int n);
-int func_0030EFD0(char *buf, unsigned int *pos, char *s)
+int UPnP_XmlPathPush(char *buf, unsigned int *pos, char *s)
 {
     unsigned int n = strlen(s) + 1;
     if (*pos + n >= 256) return 0;
@@ -15,19 +15,19 @@ int func_0030EFD0(char *buf, unsigned int *pos, char *s)
     *pos += n;
     return 1;
 }
-/* merge_units: end func_0030EFD0 */
+/* merge_units: end UPnP_XmlPathPush */
 
-/* merge_units: begin func_0030F050 */
-extern char *func_0030F0E8(char *buf, int len);
+/* merge_units: begin UPnP_XmlPathPop */
+extern char *UPnP_XmlPathLast(char *buf, int len);
 #if 0 /* merge_units */
 extern int strlen(const char *s);
 #endif /* merge_units */
 #define strlen(a0) ((int)strlen((a0))) /* merge_units */
 
 extern int Libc_Strncmp(const char *a, const char *b, int n);
-int func_0030F050(char *buf, int *len, const char *tag)
+int UPnP_XmlPathPop(char *buf, int *len, const char *tag)
 {
-    char *e = func_0030F0E8(buf, *len);
+    char *e = UPnP_XmlPathLast(buf, *len);
     int n = strlen(tag);
     if (Libc_Strncmp(tag, e, n) == 0) {
         *len = *len - n - 1;
@@ -37,11 +37,11 @@ int func_0030F050(char *buf, int *len, const char *tag)
     return 0;
 }
 #undef strlen /* merge_units */
-/* merge_units: end func_0030F050 */
+/* merge_units: end UPnP_XmlPathPop */
 
-/* merge_units: begin func_0030F0E8 */
+/* merge_units: begin UPnP_XmlPathLast */
 /* Returns the start of the last NUL-terminated segment within s[0..n-1]. */
-char *func_0030F0E8(char *s, int n)
+char *UPnP_XmlPathLast(char *s, int n)
 {
     char *r = 0;
     if (s != 0) {
@@ -53,9 +53,9 @@ char *func_0030F0E8(char *s, int n)
     }
     return r;
 }
-/* merge_units: end func_0030F0E8 */
+/* merge_units: end UPnP_XmlPathLast */
 
-/* merge_units: begin func_0030F150 */
+/* merge_units: begin UPnP_DescStartElement */
 #if 0 /* merge_units */
 extern int Libc_Strncmp(const char*, const char*, int);
 #endif /* merge_units */
@@ -67,16 +67,16 @@ extern char *strncpy(char *, const char *, unsigned int);
 #define strncpy(a0, a1, a2) (strncpy((a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int func_0030EFD0(void *, void *, const char *);
+extern int UPnP_XmlPathPush(void *, void *, const char *);
 #endif /* merge_units */
-#define func_0030EFD0(a0, a1, a2) (func_0030EFD0((char *)(a0), (unsigned int *)(a1), (char *)(a2))) /* merge_units */
+#define UPnP_XmlPathPush(a0, a1, a2) (UPnP_XmlPathPush((char *)(a0), (unsigned int *)(a1), (char *)(a2))) /* merge_units */
 
 extern char *D_00491380;
 extern char D_004B0818[];
 extern char D_004B0820[];
 extern char D_004B0828[];
 
-typedef struct {
+typedef struct P_0030F150 {
     char pad0[8];
     char name[0x100];
     char f108[0x100];
@@ -84,13 +84,13 @@ typedef struct {
     unsigned char f20C;
 } P_0030F150;
 
-void func_0030F150(const char *el, const char **atts, P_0030F150 *p)
+void UPnP_DescStartElement(const char *el, const char **atts, P_0030F150 *p)
 {
     int i;
 
     if (p->f20C)
         return;
-    if (!func_0030EFD0(p->f108, p->f208, el))
+    if (!UPnP_XmlPathPush(p->f108, p->f208, el))
         p->f20C = 1;
     if (!Libc_Strncmp(D_004B0818, el, 0x100)) {
         for (i = 0; atts[i]; i++) {
@@ -111,10 +111,10 @@ void func_0030F150(const char *el, const char **atts, P_0030F150 *p)
 }
 #undef Libc_Strncmp /* merge_units */
 #undef strncpy /* merge_units */
-#undef func_0030EFD0 /* merge_units */
-/* merge_units: end func_0030F150 */
+#undef UPnP_XmlPathPush /* merge_units */
+/* merge_units: end UPnP_DescStartElement */
 
-/* merge_units: begin func_0030F298 */
+/* merge_units: begin UPnP_DescEndElement */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #if 0 /* merge_units */
 int Libc_Strncmp(int *, int, int);
@@ -122,14 +122,14 @@ int Libc_Strncmp(int *, int, int);
 #define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((const char *)(a0), (const char *)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-int func_0030F050(int, int, int);
+int UPnP_XmlPathPop(int, int, int);
 #endif /* merge_units */
-#define func_0030F050(a0, a1, a2) (func_0030F050((char *)(a0), (int *)(a1), (const char *)(a2))) /* merge_units */
+#define UPnP_XmlPathPop(a0, a1, a2) (UPnP_XmlPathPop((char *)(a0), (int *)(a1), (const char *)(a2))) /* merge_units */
 
 
-void func_0030F298(int arg0, int arg1) {
+void UPnP_DescEndElement(int arg0, int arg1) {
     if (F_(arg1, 0x20C, unsigned char) == 0) {
-        if (func_0030F050(arg1 + 0x108, arg1 + 0x208, arg0) == 0) {
+        if (UPnP_XmlPathPop(arg1 + 0x108, arg1 + 0x208, arg0) == 0) {
             F_(arg1, 0x20C, unsigned char) = 1U;
         }
         if (Libc_Strncmp(((int*)"service"), arg0, 0x100) == 0) {
@@ -138,5 +138,5 @@ void func_0030F298(int arg0, int arg1) {
     }
 }
 #undef Libc_Strncmp /* merge_units */
-#undef func_0030F050 /* merge_units */
-/* merge_units: end func_0030F298 */
+#undef UPnP_XmlPathPop /* merge_units */
+/* merge_units: end UPnP_DescEndElement */

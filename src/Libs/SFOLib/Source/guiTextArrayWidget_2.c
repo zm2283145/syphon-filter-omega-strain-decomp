@@ -51,7 +51,7 @@ static inline void merge_flush_func_004264D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00426510 */
 #pragma push /* merge_units */
-typedef struct { char b[0xC]; } String;
+typedef struct String { char b[0xC]; } String;
 #if 0 /* merge_units */
 extern char D_004BF7B0[];
 #endif /* merge_units */
@@ -584,17 +584,17 @@ static inline void merge_flush_func_00427100(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00427100 */
 
-/* merge_units: begin func_00427180 */
+/* merge_units: begin String_Replace_427180 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "string_replace_range.h"
 
 extern "C" { char D_004BF7C0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BF7E0[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_00427180, D_004BF7C0, D_004BF7E0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494160, D_00494168, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_427180, D_004BF7C0, D_004BF7E0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494160, D_00494168, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 static inline void merge_flush_func_00427180(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00427180 */
+/* merge_units: end String_Replace_427180 */
 
 /* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_3 */
 #pragma push /* merge_units */

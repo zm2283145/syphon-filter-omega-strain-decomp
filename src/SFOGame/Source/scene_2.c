@@ -23,8 +23,8 @@ Word* cConstLListIterator_cScenePtr_ctor(Word* dst, Word* src) {
 
 /* merge_units: begin func_0013D840 */
 #pragma push /* merge_units */
-typedef struct { int value; } Handle;
-typedef struct { int unk0; int unk4; int value; } HSrc;
+typedef struct Handle { int value; } Handle;
+typedef struct HSrc { int unk0; int unk4; int value; } HSrc;
 
 /* Writes a handle holding the source's field at +8 to *out. */
 void std_list_cScenePtr_begin(Handle* out, HSrc* s)

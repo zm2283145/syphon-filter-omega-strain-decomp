@@ -11,7 +11,7 @@
 #pragma opt_propagation off
 #include "types.h"
 
-typedef struct {
+typedef struct A364B10 {
     char pad0[4];
     float f4;
     float f8;
@@ -87,7 +87,7 @@ static inline void merge_flush_func_00364B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cSplinedMotion_Scalar0To1_TeleportByDelta_2 */
 
-/* merge_units: begin func_00364D00 */
+/* merge_units: begin cSplinedMotion_Scalar0To1_InitPos_2 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -96,13 +96,13 @@ static inline void merge_flush_func_00364B10(void) {} /* merge_units */
  */
 
 
-float func_00364D00(void) {
+float cSplinedMotion_Scalar0To1_InitPos_2(void) {
     return 0.0f;
 }
 
-float func_00364D10(void) {
+float cSplinedMotion_Scalar0To1_ZeroVel_2(void) {
     return 0.0f;
 }
 static inline void merge_flush_func_00364D00(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00364D00 */
+/* merge_units: end cSplinedMotion_Scalar0To1_InitPos_2 */

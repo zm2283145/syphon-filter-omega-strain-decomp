@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct {
+typedef struct PosMsg {
     void* vtable;
     char base[0x20];
     unsigned char flag;

@@ -227,9 +227,9 @@ static inline void KeyQCopyNew(void* dd, void* s, int nn) {
         .set reorder
     }
 }
-typedef union { char s[48]; __int128 q[3]; } Name;
-typedef struct { int pad; Name *p; } Slot_001CAE20;
-typedef struct {
+typedef union Name { char s[48]; __int128 q[3]; } Name;
+typedef struct Slot_001CAE20 { int pad; Name *p; } Slot_001CAE20;
+typedef struct Params {
     char pad[0x24];
     int a;
     signed char b;
@@ -239,7 +239,7 @@ typedef struct {
     char pad3[3];
     float e;
 } Params;
-typedef struct {
+typedef struct Obj {
     char pad0[0xBC];
     Slot_001CAE20 s1;
     Slot_001CAE20 s3;
@@ -309,7 +309,7 @@ static inline void merge_flush_func_001CAE20(void) {} /* merge_units */
 
 /* merge_units: begin func_001CB120 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x312]; unsigned char state; unsigned char req; } Obj_001CB120;
+typedef struct Obj_001CB120 { char pad[0x312]; unsigned char state; unsigned char req; } Obj_001CB120;
 void cHumanIkRoutine_SetAimWeaponMode(Obj_001CB120* o, unsigned char s) {
     o->req = s;
     if (o->state != 0x15 && o->state != 0x16 && o->state != 0x18) {
@@ -332,7 +332,7 @@ enum eMode_L { EM_0 = 0, EM_MAX = 0xFF }; enum eAS_L { AS_0 = 0, AS_5 = 5, AS_6 
 #pragma opt_propagation off
 /* cHumanIkRoutine_NextFrame (0x001CB160) draft - prefix only (through ~CB9D0). */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) Q_L;
-typedef struct { Q_L q; Q_L p; } Plc_L;
+typedef struct Plc_L { Q_L q; Q_L p; } Plc_L;
 typedef struct { Q_L r[4]; } __attribute__((aligned(16))) Mtx_L;
 
 struct Sec_L;

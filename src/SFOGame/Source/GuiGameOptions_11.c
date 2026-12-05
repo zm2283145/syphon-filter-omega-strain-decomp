@@ -154,8 +154,8 @@ static inline void merge_flush_func_0029B920(void) {}
 #pragma push /* merge_units */
 #define SOUND_EVENT_NO_PROTOS
 #include "sound_event.h"
-typedef struct { char pad[0xC]; int id; } Voice_BA10;
-typedef struct {
+typedef struct Voice_BA10 { char pad[0xC]; int id; } Voice_BA10;
+typedef struct G_BA10 {
     void* vtbl;
     char pad4[0x48 - 4];
     int x48;
@@ -226,8 +226,8 @@ DEFINE_VTABLE_BASE_DTOR(GuiSaveAgentWidget_dtor_2, D_004E1220, GuiWidget_dtor)
 #pragma push /* merge_units */
 void cDME_DoQuit(signed char arg0, char* arg1, char* arg2); /* gsynth: defined below */
 int cPlayer_GetHuman(int arg0); /* gsynth: defined below */
-typedef struct { void* vt; char pad[0x20]; int id; int arg; char pad2c[4]; } Msg_BBA0;
-typedef struct { char pad[0x90]; } Name_BBA0;
+typedef struct Msg_BBA0 { void* vt; char pad[0x20]; int id; int arg; char pad2c[4]; } Msg_BBA0;
+typedef struct Name_BBA0 { char pad[0x90]; } Name_BBA0;
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(Msg_BBA0*, void*);
 #endif /* merge_units */

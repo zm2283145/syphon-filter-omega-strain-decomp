@@ -329,15 +329,15 @@ static inline void merge_flush_func_003C84D0(void) {} /* merge_units */
 /* merge_units: begin func_003C8550 */
 #pragma push /* merge_units */
 #pragma opt_unroll_loops off
-typedef struct {
+typedef struct Pair8550 {
     int key;
     unsigned int ofs;
 } Pair8550;
-typedef struct {
+typedef struct Group8550 {
     int count;
     Pair8550 pairs[20];
 } Group8550;
-typedef struct {
+typedef struct Obj8550 {
     unsigned int base[7];
     int group[7];
     int f38;

@@ -7,8 +7,8 @@
 /* merge_units: begin func_003AB880 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char unused; } Alloc;
-typedef struct { Alloc alloc; int value; } TaggedInt;
+typedef struct Alloc { char unused; } Alloc;
+typedef struct TaggedInt { Alloc alloc; int value; } TaggedInt;
 extern void std_list_imp_voidPtr_remove_if(void* self, TaggedInt arg);
 /* Forwards value, paired with an empty allocator tag, to std_list_imp_voidPtr_remove_if. */
 void cLList_cSkaTransPlaybackPtr_Remove(void* self, int value)

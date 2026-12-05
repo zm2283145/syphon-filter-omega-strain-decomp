@@ -6,7 +6,7 @@
 
 /* merge_units: begin medius_30D1E8 */
 typedef struct UpnpD1E8 UpnpD1E8;
-typedef struct {
+typedef struct UpCtxD1E8 {
     int sock;
     int parser;
     int arg;
@@ -23,10 +23,10 @@ int func_0030BC98(void*, unsigned char*); /* merge_units */
 #define func_0030BC98(a0, a1) (func_0030BC98((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void func_00310C30(int p);
+extern void UPnP_DestroyXmlParser(int p);
 #endif /* merge_units */
-int func_00310C30(int p); /* merge_units */
-#define func_00310C30(a0) ((void)func_00310C30((a0))) /* merge_units */
+int UPnP_DestroyXmlParser(int p); /* merge_units */
+#define UPnP_DestroyXmlParser(a0) ((void)UPnP_DestroyXmlParser((a0))) /* merge_units */
 
 extern void rt_comm_destroy(int s);
 extern void *memset(void *d, int c, unsigned int n);
@@ -42,7 +42,7 @@ int func_0030D1E8(UpnpD1E8 *u)
         u->busy = 0;
         r = 11;
     }
-    func_00310C30(c->parser);
+    UPnP_DestroyXmlParser(c->parser);
     c = u->ctx;
     c->parser = 0;
     rt_comm_destroy(c->sock);
@@ -57,12 +57,12 @@ out:
     return r;
 }
 #undef func_0030BC98 /* merge_units */
-#undef func_00310C30 /* merge_units */
+#undef UPnP_DestroyXmlParser /* merge_units */
 /* merge_units: end medius_30D1E8 */
 
 /* merge_units: begin func_0030D2B8 */
 typedef struct UpnpD2B8 UpnpD2B8;
-typedef struct {
+typedef struct UpCtxD2B8 {
     int sock;
     int parser;
     int arg;
@@ -71,7 +71,7 @@ typedef struct {
     char pad2[0x2060 - 0x1028];
     void (*cb)(UpnpD2B8 *u, int r, int arg);
 } UpCtxD2B8;
-typedef struct {
+typedef struct UpListD2B8 {
     char name[12][0x100];
     char value[12][0x100];
     unsigned int count;
@@ -82,11 +82,11 @@ extern int func_0030BC98(UpnpD2B8 *u, unsigned char *done);
 #endif /* merge_units */
 #define func_0030BC98(a0, a1) (func_0030BC98((void *)(a0), (a1))) /* merge_units */
 
-extern int func_00310C90(int p, char *s, int a, int b);
+extern int UPnP_ParseXml(int p, char *s, int a, int b);
 extern int func_00310D20(int p, UpListD2B8 **out);
 extern int Libc_Strncmp(const char* a, const char* b, int n);
 extern int strtol(char *s, char **end, int base);
-extern int func_00310C30(int p);
+extern int UPnP_DestroyXmlParser(int p);
 extern char D_004AFF28[];
 extern char D_004B0008[];
 extern char D_004B0020[];
@@ -99,7 +99,7 @@ int func_0030D2B8(UpnpD2B8 *u)
     if (r == 0 && done == 0) goto out;
     if (u->ctx->status == 200) {
       if (done != 0) {
-        if (func_00310C90(u->ctx->parser, D_004AFF28, 0, 1) == 0) {
+        if (UPnP_ParseXml(u->ctx->parser, D_004AFF28, 0, 1) == 0) {
         UpListD2B8 *list = 0;
         if (func_00310D20(u->ctx->parser, &list) == 0) {
             int a = 0;
@@ -126,7 +126,7 @@ int func_0030D2B8(UpnpD2B8 *u)
         r = 11;
     }
 clean:
-    func_00310C30(u->ctx->parser);
+    UPnP_DestroyXmlParser(u->ctx->parser);
     {
         UpCtxD2B8 *c1 = u->ctx;
         c1->parser = 0;
@@ -151,7 +151,7 @@ out:
 
 /* merge_units: begin func_0030D520 */
 typedef struct Upnp Upnp;
-typedef struct {
+typedef struct UpnpCtx {
     int h0;
     int h4;
     int h8;
@@ -174,9 +174,9 @@ extern int func_0030BC98(Upnp *u, unsigned char *flag);
 
 
 #if 0 /* merge_units */
-extern int func_00310C30(int);
+extern int UPnP_DestroyXmlParser(int);
 #endif /* merge_units */
-#define func_00310C30(a0) (func_00310C30((a0))) /* merge_units */
+#define UPnP_DestroyXmlParser(a0) (UPnP_DestroyXmlParser((a0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -203,7 +203,7 @@ int func_0030D520(Upnp *u)
         r = func_0030BC98(u, &flag);
         if (r != 0 || flag != 0) {
             if (u->ctx->status != 200 || flag == 0) r = 11;
-            func_00310C30(u->ctx->h4);
+            UPnP_DestroyXmlParser(u->ctx->h4);
             u->ctx->h4 = 0;
             rt_comm_destroy(u->ctx->h0);
             u->ctx->h0 = 0;
@@ -216,14 +216,14 @@ int func_0030D520(Upnp *u)
     return r;
 }
 #undef func_0030BC98 /* merge_units */
-#undef func_00310C30 /* merge_units */
+#undef UPnP_DestroyXmlParser /* merge_units */
 #undef rt_comm_destroy /* merge_units */
 #undef memset /* merge_units */
 /* merge_units: end func_0030D520 */
 
 /* merge_units: begin func_0030D610 */
 typedef struct UpnpD610 UpnpD610;
-typedef struct {
+typedef struct UpnpCtx_0030D610 {
     char pad[0x2068];
     void (*cb)(UpnpD610 *u, int state, char *name, unsigned short port);
 } UpnpCtx_0030D610;
@@ -245,15 +245,15 @@ struct UpnpD610 {
     UpnpCtx_0030D610 *ctx;
 };
 typedef unsigned int IpD610;
-typedef struct { IpD610 ip; unsigned short port; } AddrD610;
-typedef struct { unsigned short port; unsigned short recvd; unsigned short port2; } InfoD610;
+typedef struct AddrD610 { IpD610 ip; unsigned short port; } AddrD610;
+typedef struct InfoD610 { unsigned short port; unsigned short recvd; unsigned short port2; } InfoD610;
 extern int rt_comm_receive_from(int sock, char *buf, unsigned short *port, AddrD610 *data, int len, unsigned short *recvd);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern char D_004B00B8[];
 extern int rt_time_get_time_stamp(int *timer);
 extern int rt_time_elapsed(int *timer, unsigned int *elapsed);
 extern int rt_comm_send_to(int sock, char *addr, unsigned short port, char *data, int len, unsigned short *sent);
-extern void func_0030ECF8(UpnpD610 *u);
+extern void UPnP_FreeContext(UpnpD610 *u);
 
 int process_nat_resolution_timeslice(UpnpD610 *u)
 {
@@ -279,7 +279,7 @@ int process_nat_resolution_timeslice(UpnpD610 *u)
             rt_time_get_time_stamp(u->timer);
             u->active = 0;
             u->ctx->cb(u, u->state, u->name, u->port);
-            func_0030ECF8(u);
+            UPnP_FreeContext(u);
         } else {
             ret = 9;
         }
@@ -297,13 +297,13 @@ int process_nat_resolution_timeslice(UpnpD610 *u)
                     u->state = 8;
                     u->active = 0;
                     u->ctx->cb(u, 8, u->name, u->port);
-                    func_0030ECF8(u);
+                    UPnP_FreeContext(u);
                 }
             } else {
                 u->state = 6;
                 u->active = 0;
                 u->ctx->cb(u, 6, u->name, u->port);
-                func_0030ECF8(u);
+                UPnP_FreeContext(u);
             }
         }
     }
@@ -312,7 +312,7 @@ int process_nat_resolution_timeslice(UpnpD610 *u)
 /* merge_units: end func_0030D610 */
 
 /* merge_units: begin func_0030D830 */
-typedef struct {
+typedef struct UpnpD830 {
     int sock;
     char pad[0x24];
     char host[0x10];
@@ -353,8 +353,8 @@ int process_heartbeat_timeslice(UpnpD830 *u)
 /* merge_units: end func_0030D830 */
 
 /* merge_units: begin func_0030D8B0 */
-typedef struct { int f0; int f4; int f8; int state; char pad[0x2023]; unsigned char wide; unsigned char retried; } UpCtxD8B0;
-typedef struct {
+typedef struct UpCtxD8B0 { int f0; int f4; int f8; int state; char pad[0x2023]; unsigned char wide; unsigned char retried; } UpCtxD8B0;
+typedef struct UpnpD8B0 {
     char pad[0x26];
     unsigned short port26;
     char host[0x10];
@@ -370,11 +370,11 @@ extern int UPnP_GetStatusInfo(UpnpD8B0 *u, int arg, void *cb);
 extern int UPnP_GetExternalIPAddress(UpnpD8B0 *u, int arg, void *cb);
 extern int UPnP_GetPortMappingNumberOfEntries(UpnpD8B0 *u, int arg, void *cb);
 extern int UPnP_AddPortMapping(UpnpD8B0 *u, int arg, unsigned short port, void *cb);
-extern int func_0030EA40(UpnpD8B0 *u, char *host, unsigned short port, void *cb);
+extern int UPnP_SendHeartbeat(UpnpD8B0 *u, char *host, unsigned short port, void *cb);
 #if 0 /* merge_units */
-extern void func_0030DB68();
+extern void UPnP_DescriptionCallback();
 #endif /* merge_units */
-void func_0030DB68(); /* merge_units */
+void UPnP_DescriptionCallback(); /* merge_units */
 
 extern void func_0030DBD8();
 #if 0 /* merge_units */
@@ -389,7 +389,7 @@ extern void func_0030DD48();
 #endif /* merge_units */
 void func_0030DD48(); /* merge_units */
 
-extern void func_0030DDA0();
+extern void UPnP_InvokeUserCallback();
 
 int func_0030D8B0(UpnpD8B0 *u)
 {
@@ -400,7 +400,7 @@ int func_0030D8B0(UpnpD8B0 *u)
     switch (u->ctx->state) {
     case 0: case 1: break;
     case 2:
-        r = func_0030E148(u, func_0030DB68);
+        r = func_0030E148(u, UPnP_DescriptionCallback);
         if (r == 0) u->ctx->state = 1; else u->ctx->state = 8;
         break;
     case 3:
@@ -434,7 +434,7 @@ int func_0030D8B0(UpnpD8B0 *u)
     case 8:
         port = u->port38;
         strncpy(host, u->host, 16);
-        r = func_0030EA40(u, host, port, func_0030DDA0);
+        r = UPnP_SendHeartbeat(u, host, port, UPnP_InvokeUserCallback);
         if (r == 0) u->ctx->state = 1;
         else if (u->ctx != 0) u->ctx->state = 0;
         break;
@@ -443,19 +443,19 @@ int func_0030D8B0(UpnpD8B0 *u)
 }
 /* merge_units: end func_0030D8B0 */
 
-/* merge_units: begin func_0030DB38 */
-typedef struct { int f0; int f4; int f8; int state; char pad[0x2023]; unsigned char retried; } ScfConnCtx;
-typedef struct { char pad[0x58]; ScfConnCtx *ctx; } ScfConn;
-void func_0030DB38(ScfConn *o, int err)
+/* merge_units: begin UPnP_SsdpSearchCallback */
+typedef struct ScfConnCtx { int f0; int f4; int f8; int state; char pad[0x2023]; unsigned char retried; } ScfConnCtx;
+typedef struct ScfConn { char pad[0x58]; ScfConnCtx *ctx; } ScfConn;
+void UPnP_SsdpSearchCallback(ScfConn *o, int err)
 {
     if (o == 0) return;
     if (err == 0) o->ctx->state = 2;
     else o->ctx->state = 8;
 }
-/* merge_units: end func_0030DB38 */
+/* merge_units: end UPnP_SsdpSearchCallback */
 
-/* merge_units: begin func_0030DB68 */
-void func_0030DB68(ScfConn *o, int err, int flags)
+/* merge_units: begin UPnP_DescriptionCallback */
+void UPnP_DescriptionCallback(ScfConn *o, int err, int flags)
 {
     if (o == 0) return;
     if (err == 0) {
@@ -464,7 +464,7 @@ void func_0030DB68(ScfConn *o, int err, int flags)
     }
     o->ctx->state = 8;
 }
-/* merge_units: end func_0030DB68 */
+/* merge_units: end UPnP_DescriptionCallback */
 
 /* merge_units: begin func_0030DBD8 */
 #define SCF_CONN_RESULT(name, okstate) void name(ScfConn *o, int err) { ScfConnCtx *c; if (o == 0) return; c = o->ctx; if (err == 0) { c->state = okstate; return; } if (c->retried == 0) { c->retried = 1; o->ctx->state = 3; return; } c->state = 8; }
@@ -472,13 +472,13 @@ SCF_CONN_RESULT(func_0030DBD8, 5)
 /* merge_units: end func_0030DBD8 */
 
 /* merge_units: begin func_0030DC30 */
-typedef struct {
+typedef struct St {
     char pad0[0xC];
     int state;
     char pad10[0x2033 - 0x10];
     unsigned char started;
 } St;
-typedef struct {
+typedef struct Obj {
     char pad0[0x58];
     St *st;
 } Obj;
@@ -507,14 +507,14 @@ SCF_CONN_RESULT(func_0030DCF0, 7)
 /* merge_units: end func_0030DCF0 */
 
 /* merge_units: begin func_0030DD48 */
-typedef struct {
+typedef struct TDD48 {
     char pad[0xC];
     int xC;
     char pad2[0x2023];
     unsigned char b2033;
 } TDD48;
 
-typedef struct {
+typedef struct SDD48 {
     char pad[0x58];
     TDD48 *x58;
 } SDD48;

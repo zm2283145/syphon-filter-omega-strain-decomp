@@ -6,9 +6,9 @@
 
 /* merge_units: begin libkernl_10F460 */
 #define R(a) (*(volatile unsigned int *)(a))
-typedef struct { void (*func)(void *, void *); void *data; int pad; } SysH;
-typedef struct { void *pkt; void *buf; int iop; SysH *sys; int nsys; void *usr; int nusr; int *sregs; } CmdData;
-typedef struct { int x0; int x4; int x8; int xC; void *x10; } CmdPkt;
+typedef struct SysH { void (*func)(void *, void *); void *data; int pad; } SysH;
+typedef struct CmdData { void *pkt; void *buf; int iop; SysH *sys; int nsys; void *usr; int nusr; int *sregs; } CmdData;
+typedef struct CmdPkt { int x0; int x4; int x8; int xC; void *x10; } CmdPkt;
 extern int D_004861A8;
 extern char D_004E2C80[];
 extern char D_004E2D00[];
@@ -102,7 +102,7 @@ int sceSifExitCmd(void)
 
 /* Library code: matches with EE-GCC 2.95 -O2 (check.py --gcc). */
 
-typedef struct { char pad[0x14]; int a; int b; } State;
+typedef struct State { char pad[0x14]; int a; int b; } State;
 #if 0 /* merge_units */
 extern State D_004E2D58;
 #endif /* merge_units */

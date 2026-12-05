@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_0010B250 */
-typedef struct { char pad[0xC8]; int xC8; char pad2[0xF0-0xCC]; unsigned int xF0; int xF4; int xF8; int xFC; } X_0010B250;
-typedef struct { char pad[0x40]; X_0010B250* x; } O_0010B250;
+typedef struct X_0010B250 { char pad[0xC8]; int xC8; char pad2[0xF0-0xCC]; unsigned int xF0; int xF4; int xF8; int xFC; } X_0010B250;
+typedef struct O_0010B250 { char pad[0x40]; X_0010B250* x; } O_0010B250;
 #if 0 /* merge_units */
 extern void _getpic(O_0010B250* o);
 #endif /* merge_units */
@@ -28,8 +28,8 @@ void sceMpegGetPicture(O_0010B250* o, unsigned int a, int b)
 
 /* merge_units: begin func_0010B298 */
 #include "types.h"
-typedef struct { char pad[0xC8]; int unkC8; char padCC[0xF0 - 0xCC]; unsigned int addr; int width; int height; int size; } Packet;
-typedef struct { char pad[0x40]; Packet* packet; } Ctx;
+typedef struct Packet { char pad[0xC8]; int unkC8; char padCC[0xF0 - 0xCC]; unsigned int addr; int width; int height; int size; } Packet;
+typedef struct Ctx { char pad[0x40]; Packet* packet; } Ctx;
 #if 0 /* merge_units */
 extern void _getpic(Ctx* ctx);
 #endif /* merge_units */

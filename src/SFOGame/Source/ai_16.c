@@ -99,12 +99,12 @@ static inline void merge_flush_func_0016C260(void) {} /* merge_units */
 
 /* merge_units: begin func_0016C590 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int serial; } Tgt_C590;
-typedef struct { Tgt_C590* target; int serial; char pad8[0x34]; unsigned char seen; } Rec_C590;
+typedef struct Tgt_C590 { char pad[0xC]; int serial; } Tgt_C590;
+typedef struct Rec_C590 { Tgt_C590* target; int serial; char pad8[0x34]; unsigned char seen; } Rec_C590;
 typedef struct Node_C590 { int pad0; struct Node_C590* next; Rec_C590* val; } Node_C590;
-typedef struct { Node_C590* n; } It_C590;
-typedef struct { int a; } E_C590;
-typedef struct { char pad[0x30]; char map[4]; } Own_C590;
+typedef struct It_C590 { Node_C590* n; } It_C590;
+typedef struct E_C590 { int a; } E_C590;
+typedef struct Own_C590 { char pad[0x30]; char map[4]; } Own_C590;
 extern void std_list_cTargetAwarenessPtr_end_void(E_C590* out, void* map);
 extern void std_list_cTargetAwarenessPtr_begin(E_C590* out, void* map);
 extern void cLListIterator_cTargetAwarenessPtr_ctor(It_C590* out, E_C590* in);
@@ -146,9 +146,9 @@ static inline void merge_flush_func_0016C590(void) {} /* merge_units */
 
 /* merge_units: begin func_0016C6A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; float f24; } B7_6A0Val;
-typedef struct { char pad[8]; B7_6A0Val* val; } B7_6A0Node;
-typedef struct { char pad[0x30]; char map[1]; } B7_6A0Owner;
+typedef struct B7_6A0Val { char pad[0x24]; float f24; } B7_6A0Val;
+typedef struct B7_6A0Node { char pad[8]; B7_6A0Val* val; } B7_6A0Node;
+typedef struct B7_6A0Owner { char pad[0x30]; char map[1]; } B7_6A0Owner;
 extern void cAITarget_cAwareList_Find(B7_6A0Node** out, void* map, int key);
 #if 0 /* merge_units */
 extern void std_list_cTargetAwarenessPtr_end_void(B7_6A0Node** out, void* map);
@@ -222,9 +222,9 @@ static inline void merge_flush_func_0016C730(void) {}
 
 /* merge_units: begin func_0016C770 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x20]; unsigned char f20; char p21[3]; float f24; char p28[0x10]; unsigned char f38; unsigned char f39; unsigned char f3A; char p3B; unsigned char f3C; } Rec_770;
-typedef struct { char pad[8]; Rec_770* val; } Node_770;
-typedef struct { char pad[0x30]; char map[1]; } Owner_770;
+typedef struct Rec_770 { char pad[0x20]; unsigned char f20; char p21[3]; float f24; char p28[0x10]; unsigned char f38; unsigned char f39; unsigned char f3A; char p3B; unsigned char f3C; } Rec_770;
+typedef struct Node_770 { char pad[8]; Rec_770* val; } Node_770;
+typedef struct Owner_770 { char pad[0x30]; char map[1]; } Owner_770;
 #if 0 /* merge_units */
 extern void cAITarget_cAwareList_Find(Node_770** out, void* map, int key);
 #endif /* merge_units */

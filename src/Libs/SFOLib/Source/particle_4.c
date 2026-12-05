@@ -804,7 +804,7 @@ static inline void merge_flush_func_003A3590(void) {} /* merge_units */
 #pragma opt_propagation off
 
 /* Look up a resource by its lower-cased short name (up to 16 chars, stops at '.'). */
-typedef struct { __int128 q; } Name_3A35C0;
+typedef struct Name_3A35C0 { __int128 q; } Name_3A35C0;
 extern Name_3A35C0 D_0053BAB0;
 extern char Libc_Tolower(char c);
 #if 0 /* merge_units */
@@ -839,8 +839,8 @@ static inline void merge_flush_func_003A35C0(void) {} /* merge_units */
 struct PDef { virtual void Destroy(int flags); char pad4[0x74 - 4]; int tex; };
 typedef struct PNode { struct PNode* prev; struct PNode* next; PDef* d; } PNode;
 union PItU { PNode* n; };
-typedef struct { PNode* n; } PIt;
-typedef struct { int pad; PNode header; } PList;
+typedef struct PIt { PNode* n; } PIt;
+typedef struct PList { int pad; PNode header; } PList;
 struct PLib { int pad0; PList defs; };
 struct PBuf { void* p; int n; int pad[2]; };
 extern "C" {
@@ -1029,7 +1029,7 @@ static inline void merge_flush_func_003A3910(void) {} /* merge_units */
 /* cSplineDefinition_SetMiscData (particle, mw38): copy two V4s and a {xyz,(float)count} V4 into a particle emitter.
    GCC-style volatile lq/sq copy + dead address locals give retail's duplicate addius (LESSONS c57da). */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { float x, y, z; } V3;
+typedef struct V3 { float x, y, z; } V3;
 typedef struct P39 { char pad0[0x900]; V4 m900; char pad910[0x40]; V4 m950; V4 m960; char pad970[0xCC]; unsigned int nA3C; } P39;
 static inline void GQ(void* d, const void* s) { __int128 q; __asm__ volatile("lq %0, 0(%2); sq %0, 0(%1)" : "=&r"(q) : "r"(d), "r"(s) : "memory"); }
 static inline V4* VA(V4* d, const V4* s) { GQ(d, s); return d; }

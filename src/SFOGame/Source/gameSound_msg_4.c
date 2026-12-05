@@ -7,8 +7,8 @@
 /* merge_units: begin func_0020EE70 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int a; int b; } Desc0020EE70;
-typedef struct { int a; int pad[1]; int b[4]; int c; int d; char e; } Proto0020EE70;
+typedef struct Desc0020EE70 { int a; int b; } Desc0020EE70;
+typedef struct Proto0020EE70 { int a; int pad[1]; int b[4]; int c; int d; char e; } Proto0020EE70;
 extern int NetRegisterMessageStart(void* reg);
 extern int cMessage_RegisterFields(void* d);
 extern int NetMessageField(void* d, void* field, int size, int count);
@@ -82,10 +82,10 @@ static inline void merge_flush_func_0020EF50(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define SOUND_EVENT_NO_PROTOS
 #include "sound_event.h"
-typedef struct { char pad[0xC]; int id; } Voice_F190;
+typedef struct Voice_F190 { char pad[0xC]; int id; } Voice_F190;
 extern char D_004F53C8[];
 extern char D_004DAE10[];
-typedef struct { int type; int pad[3]; __int128 name; int x20; int pad24[0x57]; int x180; short x184; unsigned char x186; } Src_F190;
+typedef struct Src_F190 { int type; int pad[3]; __int128 name; int x20; int pad24[0x57]; int x180; short x184; unsigned char x186; } Src_F190;
 static inline void Req_Init(SoundRequest* p, int type, __int128 name, Voice_F190* voice, int x180) {
     int tmp; int* r;
     p->type = type;
@@ -105,7 +105,7 @@ static inline void Req_Default(SoundRequest* p) {
     Req_Init(p, -1, -1, 0, 0);
     p->x186 = 0;
 }
-typedef struct { int pad[2]; int type; int pad0c; __int128 name; int x180; int id; unsigned char x186; } Preset_F060;
+typedef struct Preset_F060 { int pad[2]; int type; int pad0c; __int128 name; int x180; int id; unsigned char x186; } Preset_F060;
 extern Voice_F190* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 SoundEvent* cPlaySoundMsg_ctor_cSndFxR_cVectorR_2(SoundEvent* ev, Preset_F060* pr) {
     SoundRequest* p;
@@ -162,7 +162,7 @@ struct Vec_F2A0 {
     Vec_F2A0(const Vec_F2A0& o) { Vec_F2A0* d = this; const Vec_F2A0* s = &o; __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s) : "memory"); __asm__ volatile("sq %0, 0x0(%1)" : : "r"(t), "r"(d) : "memory"); }
     Vec_F2A0& operator=(const Vec_F2A0& o) { Vec_F2A0* d = this; const Vec_F2A0* s = &o; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory"); return *this; }
 } __attribute__((aligned(16)));
-typedef struct {
+typedef struct Src_F2A0 {
     int type; int pad[3]; __int128 name; Voice_F190* voice; int voiceId; int pad28[2];
     Vec_F2A0 pos; char pad40[0x140]; int x180; short x184; unsigned char x186;
 } Src_F2A0;

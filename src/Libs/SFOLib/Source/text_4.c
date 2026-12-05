@@ -8,10 +8,10 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int words[3]; } String;
-typedef struct { float x, y, z, w; } Vec4f;
-typedef struct { String name; int id; Vec4f v; float a; float b; int extra[4]; } Entry;
-typedef struct { int unk0; int list; int head; } Obj;
+typedef struct String { int words[3]; } String;
+typedef struct Vec4f { float x, y, z, w; } Vec4f;
+typedef struct Entry { String name; int id; Vec4f v; float a; float b; int extra[4]; } Entry;
+typedef struct Obj { int unk0; int list; int head; } Obj;
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
 extern void std_list_deleter_cText_insert(void* result, void* list, int* where, Entry* entry);
 extern void* String_Dtor(void* s, short flags);

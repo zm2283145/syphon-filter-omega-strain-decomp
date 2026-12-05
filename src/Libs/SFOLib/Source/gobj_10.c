@@ -11,10 +11,10 @@
 /* merge_units: begin func_003CE6C0 */
 #pragma push /* merge_units */
 Rel* FrameTreeEntry_Construct(Rel* r, int* a, int* b); /* gsynth: defined below */
-typedef struct { int value; } Key;
-typedef struct { int a; int b; } KeyPair;
-typedef struct { int a; int b; int c; } Entry12;
-typedef struct { int value; } InsertResult;
+typedef struct Key { int value; } Key;
+typedef struct KeyPair { int a; int b; } KeyPair;
+typedef struct Entry12 { int a; int b; int c; } Entry12;
+typedef struct InsertResult { int value; } InsertResult;
 
 #if 0 /* merge_units */
 extern void FrameTreeEntry_Construct(Entry12* out, Key* key, KeyPair* pair);

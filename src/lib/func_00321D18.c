@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct S_00321D18 {
     char pad[0x808];
     float x[65];
     float y[65];

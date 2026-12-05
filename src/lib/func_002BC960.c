@@ -1,4 +1,4 @@
-typedef struct { int state; int x4; int x8; int pad[5]; int x20; int x24; } CtxC960;
+typedef struct CtxC960 { int state; int x4; int x8; int pad[5]; int x20; int x24; } CtxC960;
 extern CtxC960 D_0051ECC0;
 extern int Libc_Strncmp(const char *, const char *, int);
 extern int create_mc2_socket(int);

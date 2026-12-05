@@ -101,7 +101,7 @@ static inline void merge_flush_func_0032E470(void) {} /* merge_units */
 /* merge_units: begin func_0032E4D0 */
 #pragma push /* merge_units */
 typedef union ScriptArg_0032E4D0 { int i; float f; void* p; unsigned char b; } ScriptArg_0032E4D0;
-typedef struct { char data[0x20]; } Medal;
+typedef struct Medal { char data[0x20]; } Medal;
 extern char D_00532A90[];
 extern void* cAgentData_Record_ctor_charP_int_charP_int_etc(Medal* c, int a, int b, int c2, int d, unsigned char e);
 #if 0 /* merge_units */
@@ -134,7 +134,7 @@ static inline void merge_flush_func_0032E4D0(void) {} /* merge_units */
 
 /* merge_units: begin func_0032E540 */
 #pragma push /* merge_units */
-typedef struct { char data[0x1C]; } Medal_0032E540;
+typedef struct Medal_0032E540 { char data[0x1C]; } Medal_0032E540;
 #if 0 /* merge_units */
 extern void* cAgentData_Record_ctor_charP_int_charP_int_etc_2(Medal_0032E540* m, int a, int b, int c, int d, int e);
 #endif /* merge_units */
@@ -173,7 +173,7 @@ static inline void merge_flush_func_0032E540(void) {} /* merge_units */
 
 /* merge_units: begin func_0032E5B0 */
 #pragma push /* merge_units */
-typedef struct { char data[0x1C]; } Medal_0032E5B0;
+typedef struct Medal_0032E5B0 { char data[0x1C]; } Medal_0032E5B0;
 #if 0 /* merge_units */
 extern void* cAgentData_Record_ctor_charP_int_charP_int_etc_2(Medal_0032E5B0* m, int a, int b, int c, int d, int e);
 #endif /* merge_units */
@@ -211,7 +211,7 @@ static inline void merge_flush_func_0032E5B0(void) {} /* merge_units */
 /* merge_units: begin func_0032E620 */
 #pragma push /* merge_units */
 typedef union ScriptArg_0032E620 { int i; float f; void* p; unsigned char b; } ScriptArg_0032E620;
-typedef struct { char data[0x20]; } Commendation;
+typedef struct Commendation { char data[0x20]; } Commendation;
 extern char D_00532A80[];
 #if 0 /* merge_units */
 extern void* cAgentData_Record_ctor_charP_int_charP_int_etc(Commendation* c, int a, int b, int c2, int d, unsigned char e);
@@ -430,7 +430,7 @@ static inline void merge_flush_func_0032E7E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0032E850 */
 #pragma push /* merge_units */
-typedef struct { char data[0x20]; } Rating0032E850;
+typedef struct Rating0032E850 { char data[0x20]; } Rating0032E850;
 #if 0 /* merge_units */
 extern char D_00532A70[];
 #endif /* merge_units */
@@ -473,8 +473,8 @@ static inline void merge_flush_func_0032E850(void) {} /* merge_units */
 
 /* merge_units: begin func_0032E8C0 */
 #pragma push /* merge_units */
-typedef union { int i; unsigned char uc; } Arg0032E8C0;
-typedef struct { char data[0x20]; } Rating0032E8C0;
+typedef union Arg0032E8C0 { int i; unsigned char uc; } Arg0032E8C0;
+typedef struct Rating0032E8C0 { char data[0x20]; } Rating0032E8C0;
 extern char D_00532AD0[];
 extern void* cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc(Rating0032E8C0* out, int a, int b, unsigned char c, int d, int e, unsigned char f);
 extern void cArray_RatingRecord_PushBackActual(void* list, void* rating);

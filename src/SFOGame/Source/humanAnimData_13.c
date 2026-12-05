@@ -129,7 +129,7 @@ static inline void merge_flush_func_001F3530(void) {} /* merge_units */
 
 /* merge_units: begin func_001F3540 */
 #pragma push /* merge_units */
-typedef struct { int value; } Temp;
+typedef struct Temp { int value; } Temp;
 extern void std_list_cSkaTransBLENDPtr_end(Temp* out);
 #if 0 /* merge_units */
 extern void cConstLListIterator_cSkaTransBLENDPtr_ctor(void* self, Temp* in);

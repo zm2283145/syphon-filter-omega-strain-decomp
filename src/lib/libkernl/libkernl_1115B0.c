@@ -1,8 +1,8 @@
 typedef char *va_list;
 #define va_start(v,l) (v = (va_list)__builtin_next_arg(l) - 0x30)
-typedef struct { int count; int max_count; int init_count; int wait_threads; unsigned int attr; unsigned int option; } Sema;
-typedef struct { int sema; int *ret; int x8; int flags; int mode; char name[0x400]; int fd; } OpenPkt;
-typedef struct { int x0; int flags; int x8; int xC; } Fd;
+typedef struct Sema { int count; int max_count; int init_count; int wait_threads; unsigned int attr; unsigned int option; } Sema;
+typedef struct OpenPkt { int sema; int *ret; int x8; int flags; int mode; char name[0x400]; int fd; } OpenPkt;
+typedef struct Fd { int x0; int flags; int x8; int xC; } Fd;
 extern OpenPkt D_004E4800;
 extern Fd D_004E5D00[];
 extern char D_004E5F00[];

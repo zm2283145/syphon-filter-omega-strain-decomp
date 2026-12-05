@@ -1,4 +1,4 @@
-typedef struct { int f0; int f4; int f8; int fc; char pad[0x334 - 0x10]; } E26B3A0;
+typedef struct E26B3A0 { int f0; int f4; int f8; int fc; char pad[0x334 - 0x10]; } E26B3A0;
 extern E26B3A0 D_004FBB88[];
 extern int sceDbcDeleteSocket(int port);
 int scePad2DeleteSocket(int port)

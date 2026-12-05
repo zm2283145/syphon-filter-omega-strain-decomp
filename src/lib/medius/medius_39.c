@@ -57,7 +57,7 @@ void KM_Salted_MD5(char *a, char *b, char *c, char *d, char *e)
 
 /* Library code (RSA MD5): matches with EE-GCC 2.95 -O2 (check.py --gcc). */
 
-typedef struct {
+typedef struct MD5_CTX {
     unsigned int state[4];
     unsigned int count[2];
     unsigned char buffer[64];
@@ -75,8 +75,8 @@ void md5Init(MD5_CTX* context)
 /* merge_units: end medius_2F2C28 */
 
 /* merge_units: begin func_002F2C68 */
-typedef struct { unsigned char b[64]; } B2F2C68;
-typedef struct { int st[4]; unsigned int lo, hi; unsigned char buf[64]; } C2F2C68;
+typedef struct B2F2C68 { unsigned char b[64]; } B2F2C68;
+typedef struct C2F2C68 { int st[4]; unsigned int lo, hi; unsigned char buf[64]; } C2F2C68;
 extern void *memcpy(void *, const void *, unsigned int);
 extern void md5Transform(C2F2C68 *);
 void md5Update(C2F2C68 *c, const unsigned char *in, unsigned int len)

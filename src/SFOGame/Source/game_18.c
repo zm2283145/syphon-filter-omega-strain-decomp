@@ -11,7 +11,7 @@
 
 #pragma peephole off
 #pragma opt_common_subs off
-typedef struct { Vec4 r[3]; Vec4 t; } Mtx;
+typedef struct Mtx { Vec4 r[3]; Vec4 t; } Mtx;
 /* Sets the translation row (+0x30) of a matrix and returns it. */
 Mtx* cMatrix_SetTranslation(Mtx* m, Vec4* t) { m->t = *t; return m; }
 #pragma opt_common_subs reset
@@ -239,7 +239,7 @@ static inline void merge_flush_func_001320F0(void) {}
 
 /* merge_units: begin func_00132130 */
 #pragma push /* merge_units */
-typedef struct { float m[4][4]; } Mtx_f4;
+typedef struct Mtx_f4 { float m[4][4]; } Mtx_f4;
 extern float Libc_Sinf(float);
 extern float Libc_Cosf(float);
 Mtx_f4* cMatrix_SetWithAxisAngle(Mtx_f4* out, float x, float y, float z, float angle)

@@ -97,9 +97,9 @@ static inline void merge_flush_func_001EAF30(void) {} /* merge_units */
 
 /* merge_units: begin func_001EB000 */
 #pragma push /* merge_units */
-typedef struct { signed char b0; signed char b1; char pad2[2]; int x4; int x8; int xC; int x10; char x14[0x1C]; unsigned char x30; } Src_B000;
-typedef struct { signed char b0; char pad1[3]; char x4[0x10]; char x14[0x1C]; unsigned char x30; unsigned char x31; unsigned char x32; char pad33[0xD]; char x40[0x60]; char xA0[0x10]; char xB0[0x10]; char xC0[0x10]; char xD0[0x10]; int xE0; int xE4; char padE8[8]; } Col_B000;
-typedef struct { int n; int pad[3]; Col_B000 items[9]; } List_B000;
+typedef struct Src_B000 { signed char b0; signed char b1; char pad2[2]; int x4; int x8; int xC; int x10; char x14[0x1C]; unsigned char x30; } Src_B000;
+typedef struct Col_B000 { signed char b0; char pad1[3]; char x4[0x10]; char x14[0x1C]; unsigned char x30; unsigned char x31; unsigned char x32; char pad33[0xD]; char x40[0x60]; char xA0[0x10]; char xB0[0x10]; char xC0[0x10]; char xD0[0x10]; int xE0; int xE4; char padE8[8]; } Col_B000;
+typedef struct List_B000 { int n; int pad[3]; Col_B000 items[9]; } List_B000;
 #if 0 /* merge_units */
 void cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cMasks_ctor(void* d, int* a, int* b, int* c, int* e);
 #endif /* merge_units */

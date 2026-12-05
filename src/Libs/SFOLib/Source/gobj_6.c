@@ -522,7 +522,7 @@ extern "C" void cGOBJ_HandleMessage();
 
 extern void * const D_004DFF50[];
 extern unsigned char g_ProfileLockEnabled;
-typedef struct { int f0; char p4[68]; unsigned char f48; char p49[7]; int f50; int f54; int f58; } PS0_003CEF20;
+typedef struct PS0_003CEF20 { int f0; char p4[68]; unsigned char f48; char p49[7]; int f50; int f54; int f58; } PS0_003CEF20;
 }
 extern "C" char * cGOBJ_dtor(PS0_003CEF20 *arg0, long long arg1) {
     void **temp_a0;
@@ -618,7 +618,7 @@ static inline void merge_flush_func_003CF0E0(void) {} /* merge_units */
 /* merge_units: begin func_003CF190 */
 #pragma push /* merge_units */
 typedef struct C3FtNode { struct C3FtNode* left; struct C3FtNode* right; int pad; int key; } C3FtNode;
-typedef struct { int pad; C3FtNode* root; } C3FtTree;
+typedef struct C3FtTree { int pad; C3FtNode* root; } C3FtTree;
 extern C3FtNode* FrameTree_Insert(C3FtTree* t, C3FtNode* parent, unsigned char left, unsigned char leftmost, int* key);
 void FrameTree_Find(C3FtNode** out, C3FtTree* t, int* key)
 {

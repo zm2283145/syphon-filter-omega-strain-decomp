@@ -7,7 +7,7 @@
 /* merge_units: begin func_003F6630 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { void* src; void* dest; int size; int attr; } Dma3F6630;
+typedef struct Dma3F6630 { void* src; void* dest; int size; int attr; } Dma3F6630;
 extern "C" {
 void FlushCache(int);
 int sceSifSetDma(Dma3F6630*, int);
@@ -58,11 +58,11 @@ extern "C" int sendToIOP2area(void* self, char* dst, int len, char* dst2, int le
 #pragma pop /* merge_units */
 /* merge_units: end func_003F6630 */
 
-/* merge_units: begin func_003F6940 */
+/* merge_units: begin iopGetArea */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x48]; int base; int size; char pad2[8]; int off; } T6940;
-void func_003F6940(int* p1, int* n1, int* p2, int* n2, T6940* t, int x)
+typedef struct T6940 { char pad[0x48]; int base; int size; char pad2[8]; int off; } T6940;
+void iopGetArea(int* p1, int* n1, int* p2, int* n2, T6940* t, int x)
 {
     int r;
     int d;
@@ -91,14 +91,14 @@ void func_003F6940(int* p1, int* n1, int* p2, int* n2, T6940* t, int x)
     }
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_003F6940 */
+/* merge_units: end iopGetArea */
 
-/* merge_units: begin func_003F6A20 */
+/* merge_units: begin audioDecSendToIOP */
 #pragma push /* merge_units */
 extern int func_003F6180(int, int);
-extern int func_003F6480(int);
+extern int sendToIOP(int);
 
-void func_003F6A20(int a0) {
+void audioDecSendToIOP(int a0) {
     int a1, v0, v1;
     int cond;
 
@@ -112,7 +112,7 @@ void func_003F6A20(int a0) {
     if (cond) goto L003F6A78;
     cond = a1 != v1;
     if (cond) goto L003F6A60;
-    v0 = func_003F6480(a0);
+    v0 = sendToIOP(a0);
     goto L003F6A78;
 L003F6A60:;
     v1 = 0 + 3;
@@ -124,14 +124,14 @@ L003F6A78:;
 ret:;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_003F6A20 */
+/* merge_units: end audioDecSendToIOP */
 
-/* merge_units: begin func_003F6A90 */
+/* merge_units: begin audioDecIsPreset */
 #pragma push /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-int func_003F6A90(char * arg0) {
+int audioDecIsPreset(char * arg0) {
     unsigned char temp_v1;
 
     temp_v1 = F_(arg0, 0x4, unsigned char);
@@ -146,11 +146,11 @@ int func_003F6A90(char * arg0) {
     }
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_003F6A90 */
+/* merge_units: end audioDecIsPreset */
 
 /* merge_units: begin func_003F6B00 */
 #pragma push /* merge_units */
-typedef struct { int state; unsigned char kind; char pad[0x2B]; unsigned int m30; int m34; int m38; int m3C; int m40; int m44; } T6B00;
+typedef struct T6B00 { int state; unsigned char kind; char pad[0x2B]; unsigned int m30; int m34; int m38; int m3C; int m40; int m44; } T6B00;
 void audioDecEndPut(T6B00* t, int n)
 {
     if (t->state == 0) {
@@ -177,7 +177,7 @@ void audioDecEndPut(T6B00* t, int n)
 
 /* merge_units: begin func_003F6BE0 */
 #pragma push /* merge_units */
-typedef struct { int state; unsigned char kind; char pad[3]; char buf[0x28]; int m30; int m34; int m38; int m3C; int m40; } T6BE0;
+typedef struct T6BE0 { int state; unsigned char kind; char pad[3]; char buf[0x28]; int m30; int m34; int m38; int m3C; int m40; } T6BE0;
 void audioDecBeginPut(T6BE0* t, int* p1, int* n1, int* p2, int* n2)
 {
     if (t->state == 0) {
@@ -242,7 +242,7 @@ void audioDecReset(Unk3F6CD0* self) {
 
 /* merge_units: begin func_003F6D20 */
 #pragma push /* merge_units */
-typedef struct { int state; unsigned char mode; char p5[0xF]; int f14; int f18; char p1C[0x2C]; char* buf; int pos; char p50[0xC]; int size; } S3F6D20;
+typedef struct S3F6D20 { int state; unsigned char mode; char p5[0xF]; int f14; int f18; char p1C[0x2C]; char* buf; int pos; char p50[0xC]; int size; } S3F6D20;
 extern void snd_StartMovieSoundEx(char* buf, int pos, char* end, unsigned int a, int b);
 #pragma push
 #pragma opt_common_subs off
@@ -263,7 +263,7 @@ void audioDecStart(S3F6D20* s)
 
 /* merge_units: begin func_003F6DC0 */
 #pragma push /* merge_units */
-typedef struct { int state; unsigned char mode; char p5[0xF]; int f14; int f18; char p1C[0x2C]; char* buf; int pos; char p50[0xC]; int size; } S3F6DC0;
+typedef struct S3F6DC0 { int state; unsigned char mode; char p5[0xF]; int f14; int f18; char p1C[0x2C]; char* buf; int pos; char p50[0xC]; int size; } S3F6DC0;
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
@@ -283,7 +283,7 @@ void audioDecResume(S3F6DC0* s)
 
 /* merge_units: begin func_003F6E60 */
 #pragma push /* merge_units */
-typedef struct { int state; unsigned char mode; char pad[0x43]; int offset; char pad2[0x10]; int time; } Timer3F6;
+typedef struct Timer3F6 { int state; unsigned char mode; char pad[0x43]; int offset; char pad2[0x10]; int time; } Timer3F6;
 
 extern int snd_PauseMovieSound(Timer3F6* self);
 
@@ -309,11 +309,11 @@ int audioDecDelete(void) {
 #pragma pop /* merge_units */
 /* merge_units: end func_003F6EB0 */
 
-/* merge_units: begin func_003F6ED0 */
+/* merge_units: begin audioDecCreate */
 #pragma push /* merge_units */
-typedef struct { int state; unsigned char kind; char pad[0x2B]; unsigned int m30; int m34; int m38; int m3C; int m40; int m44; int m48; int m4C; int m50; int m54; int m58; int m5C; } T6ED0;
+typedef struct T6ED0 { int state; unsigned char kind; char pad[0x2B]; unsigned int m30; int m34; int m38; int m3C; int m40; int m44; int m48; int m4C; int m50; int m54; int m58; int m5C; } T6ED0;
 extern int snd_InitMovieSoundEx(int size, int a, int b, int c, int d, int kind);
-int func_003F6ED0(T6ED0* t, int a, int b, unsigned char kind)
+int audioDecCreate(T6ED0* t, int a, int b, unsigned char kind)
 {
     t->state = 0;
     t->kind = kind;
@@ -338,7 +338,7 @@ int func_003F6ED0(T6ED0* t, int a, int b, unsigned char kind)
     return t->m48 >= 0;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_003F6ED0 */
+/* merge_units: end audioDecCreate */
 
 /* merge_units: begin func_003F6F90 */
 #pragma push /* merge_units */

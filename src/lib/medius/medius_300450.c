@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct Obj0450 {
     unsigned short h;
     char pad[0x92];
     void (*cb)(unsigned short h, unsigned char a, unsigned char b, unsigned char c, unsigned char d, unsigned short len, unsigned char *data);

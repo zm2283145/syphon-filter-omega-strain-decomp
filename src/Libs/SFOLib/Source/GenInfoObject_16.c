@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 #include "net_local_id.h"
-typedef struct { int id; unsigned char lo : 4; unsigned char hi : 4; char pad[3]; } Ent_ABA0;
+typedef struct Ent_ABA0 { int id; unsigned char lo : 4; unsigned char hi : 4; char pad[3]; } Ent_ABA0;
 extern Ent_ABA0* D_00583888;
 static inline Ent_ABA0* Find_ABA0(int k)
 {

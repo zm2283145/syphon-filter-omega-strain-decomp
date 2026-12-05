@@ -8,14 +8,14 @@
 #pragma push /* merge_units */
 #pragma opt_propagation off
 #include "types.h"
-typedef struct {
+typedef struct FileMan {
     char pad[0x9C];
 } FileMan;
-typedef struct {
+typedef struct PStr {
     signed char len;
     char text[0x80];
 } PStr;
-typedef struct {
+typedef struct ObjAB80 {
     int f0;
     char pad4[0x8C];
     unsigned char f90;

@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin medius_2FB630 */
-typedef struct { char c[0x26]; } M2F5A58;
+typedef struct M2F5A58 { char c[0x26]; } M2F5A58;
 static const M2F5A58 months_init = { "JanFebMarAprMayJunJulAugSepOctNovDec" };
 extern int sprintf(char *, const char *, ...);
 extern char *strstr(const char *, const char *);

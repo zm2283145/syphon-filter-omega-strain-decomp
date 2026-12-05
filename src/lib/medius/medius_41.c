@@ -23,7 +23,7 @@ int GetPlayerCountInSet(int a0) {
 
 /* merge_units: begin medius_2F33E0 */
 typedef struct L2F33E0 { struct L2F33E0 *prev; struct L2F33E0 *next; } L2F33E0;
-typedef struct { int count; L2F33E0 *head; } List2F33E0;
+typedef struct List2F33E0 { int count; L2F33E0 *head; } List2F33E0;
 extern L2F33E0 *GetRefFromSet(List2F33E0 *, int);
 extern void DestroyPlayerRef(L2F33E0 *);
 void RemoveRefFromSet(List2F33E0 *l, int key)
@@ -44,9 +44,9 @@ void RemoveRefFromSet(List2F33E0 *l, int key)
 /* merge_units: end medius_2F33E0 */
 
 /* merge_units: begin medius_2F3450 */
-typedef struct { char pad[0x34]; int v; } Inner;
-typedef struct { int a, b; Inner *in; } Node_s_2F3450;
-typedef struct { int a; Node_s_2F3450 *head; } List_s_2F3450;
+typedef struct Inner { char pad[0x34]; int v; } Inner;
+typedef struct Node_s_2F3450 { int a, b; Inner *in; } Node_s_2F3450;
+typedef struct List_s_2F3450 { int a; Node_s_2F3450 *head; } List_s_2F3450;
 #if 0 /* merge_units */
 extern void RemoveRefFromSet(List_s_2F3450 *, int);
 #endif /* merge_units */
@@ -56,7 +56,7 @@ void CleanupPlayerSet(List_s_2F3450 *l) { while (l->head) RemoveRefFromSet(l, l-
 /* merge_units: end medius_2F3450 */
 
 /* merge_units: begin func_002F34A0 */
-typedef struct { unsigned char b[0x80]; } Blk2F34A0;
+typedef struct Blk2F34A0 { unsigned char b[0x80]; } Blk2F34A0;
 
 extern Blk2F34A0 D_0048C780;
 extern int D_00490800;
@@ -88,7 +88,7 @@ Blk2F34A0 lintPoolPrime(void)
 /* merge_units: end func_002F34A0 */
 
 /* merge_units: begin func_002F3698 */
-typedef struct { int a; int b; int c; unsigned char s[256]; } Rc2F3698;
+typedef struct Rc2F3698 { int a; int b; int c; unsigned char s[256]; } Rc2F3698;
 
 void RCInitialize(Rc2F3698* st, unsigned char* key)
 {
@@ -114,7 +114,7 @@ void RCInitialize(Rc2F3698* st, unsigned char* key)
 /* merge_units: end func_002F3698 */
 
 /* merge_units: begin func_002F3728 */
-typedef struct { int a; int b; int c; unsigned char s[256]; } Rc2F3728;
+typedef struct Rc2F3728 { int a; int b; int c; unsigned char s[256]; } Rc2F3728;
 
 void RCSaltyInitialize(Rc2F3728* st, unsigned char* key, int k4)
 {
@@ -150,7 +150,7 @@ void RCSaltyInitialize(Rc2F3728* st, unsigned char* key, int k4)
 /* merge_units: end func_002F3728 */
 
 /* merge_units: begin func_002F3810 */
-typedef struct { int a; int b; int c; unsigned char s[256]; } Rc2F3810;
+typedef struct Rc2F3810 { int a; int b; int c; unsigned char s[256]; } Rc2F3810;
 
 void RCEncrypt(Rc2F3810* st, unsigned char* data, unsigned int len)
 {
@@ -176,7 +176,7 @@ void RCEncrypt(Rc2F3810* st, unsigned char* data, unsigned int len)
 /* merge_units: end func_002F3810 */
 
 /* merge_units: begin func_002F38B8 */
-typedef struct { int a; int b; int c; unsigned char s[256]; } Rc2F38B8;
+typedef struct Rc2F38B8 { int a; int b; int c; unsigned char s[256]; } Rc2F38B8;
 
 void RCDecrypt(Rc2F38B8* st, unsigned char* data, unsigned int len)
 {
@@ -221,7 +221,7 @@ typedef struct Node2F39B8 {
     int f8;
     int data;
 } Node2F39B8;
-typedef struct {
+typedef struct Obj2F39B8 {
     int f0;
     int f4;
     int cnt8;

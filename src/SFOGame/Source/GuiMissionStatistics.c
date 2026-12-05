@@ -111,18 +111,18 @@ static inline void merge_flush_func_0034F380(void) {} /* merge_units */
 
 /* merge_units: begin func_0034F3B0 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } Str;
-typedef struct { unsigned char v; int lo; int hi; } Rng;
-typedef struct {
+typedef struct Str { int a, b, c; } Str;
+typedef struct Rng { unsigned char v; int lo; int hi; } Rng;
+typedef struct Ent {
     Str name;
     unsigned char done;
     Rng r1, r2, r3, r4, r5;
     char pad[0x5C - 0x4C];
 } Ent;
-typedef struct { int r[8]; } Rec_0034F3B0;
-typedef struct { int a; int count; Rec_0034F3B0* recs; } Sub;
-typedef struct { char pad[0xC4]; Sub sub; } Agent;
-typedef struct {
+typedef struct Rec_0034F3B0 { int r[8]; } Rec_0034F3B0;
+typedef struct Sub { int a; int count; Rec_0034F3B0* recs; } Sub;
+typedef struct Agent { char pad[0xC4]; Sub sub; } Agent;
+typedef struct Self {
     char pad[0x6C];
     void* p6C;
     char pad70[4];
@@ -199,10 +199,10 @@ static inline void merge_flush_func_0034F3B0(void) {} /* merge_units */
 
 /* merge_units: begin func_0034F670 */
 #pragma push /* merge_units */
-typedef struct { int w[3]; } Ent34F670;
-typedef struct { int w[4]; } Sub34F670;
-typedef struct { int base[4]; Ent34F670 ents[5]; Sub34F670 sub; } T34F670;
-typedef struct { char pad[0x70]; int v70[3]; } S34F670;
+typedef struct Ent34F670 { int w[3]; } Ent34F670;
+typedef struct Sub34F670 { int w[4]; } Sub34F670;
+typedef struct T34F670 { int base[4]; Ent34F670 ents[5]; Sub34F670 sub; } T34F670;
+typedef struct S34F670 { char pad[0x70]; int v70[3]; } S34F670;
 extern void std_vector_deleter_MissionStats_clear(void* v);
 extern void cString_ctor_void(T34F670* t);
 extern void MissionStats_StatData_ctor(Ent34F670* e);

@@ -48,7 +48,7 @@ S3010 *CreatePlayer(int c)
 /* merge_units: end func_002F3010 */
 
 /* merge_units: begin func_002F3068 */
-typedef struct { char b[32]; } Blk2F3068;
+typedef struct Blk2F3068 { char b[32]; } Blk2F3068;
 typedef struct S2F3068 { struct S2F3068 *a, *b; int c; int d; int pad[4]; Blk2F3068 key; } S2F3068;
 #if 0 /* merge_units */
 extern S2F3068 *CreatePlayer(int c);

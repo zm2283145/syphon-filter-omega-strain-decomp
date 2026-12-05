@@ -741,7 +741,7 @@ static inline void merge_flush_func_0042B320(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042B320 */
 
-/* merge_units: begin func_0042B420 */
+/* merge_units: begin cDME_InitHeadsetAudioParams */
 #pragma push /* merge_units */
 typedef struct NetSessCfg_r8 {
     int unk00;
@@ -791,7 +791,7 @@ static inline void MemClear_r8(void* d0, int n0) { int n = n0; void* dst = d0;
         .set reorder
     }
 }
-void func_0042B420(NetSessCfg_r8* sess)
+void cDME_InitHeadsetAudioParams(NetSessCfg_r8* sess)
 {
     MemClear_r8(sess, 0x54);
     sess->unk10 = 1;
@@ -809,4 +809,4 @@ void func_0042B420(NetSessCfg_r8* sess)
 }
 static inline void merge_flush_func_0042B420(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0042B420 */
+/* merge_units: end cDME_InitHeadsetAudioParams */

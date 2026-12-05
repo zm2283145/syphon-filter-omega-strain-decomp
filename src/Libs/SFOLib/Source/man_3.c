@@ -11,17 +11,17 @@
 #include "vc_copy.h"
 #include "vu0_ops.h"
 
-typedef struct { float x, y, z, w; } V4_385420;
-typedef struct { V4_385420 r[4]; } Mtx_385420;
-typedef struct { V4_385420 trans; float m[3][4]; char pad[0x10]; } Attach_385420;
-typedef struct {
+typedef struct V4_385420 { float x, y, z, w; } V4_385420;
+typedef struct Mtx_385420 { V4_385420 r[4]; } Mtx_385420;
+typedef struct Attach_385420 { V4_385420 trans; float m[3][4]; char pad[0x10]; } Attach_385420;
+typedef struct Skel_385420 {
     char pad0[0x14];
     unsigned char flag14;
     char pad15[3];
     char nodes[0x10];
     void* xform;
 } Skel_385420;
-typedef struct {
+typedef struct Actor_385420 {
     char pad0[0x2450];
     unsigned char node[0x10];
     Attach_385420 attach[0x10];

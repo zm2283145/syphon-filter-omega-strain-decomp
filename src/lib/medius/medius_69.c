@@ -47,7 +47,7 @@ int rt_parse_get_execution_counts(unsigned int idx, int *out, unsigned int n)
 /* merge_units: end func_00305D58 */
 
 /* merge_units: begin func_00305E10 */
-typedef struct { int status; int f4; int f8; int fC; int f10; int f14; int f18; int pad[5]; } ScfThStat;
+typedef struct ScfThStat { int status; int f4; int f8; int fC; int f10; int f14; int f18; int pad[5]; } ScfThStat;
 #if 0 /* merge_units */
 extern int ReferThreadStatus(int id, ScfThStat *st);
 #endif /* merge_units */
@@ -92,7 +92,7 @@ int rt_thread_count_get_remenant_count(int *out)
 /* merge_units: end func_00305E98 */
 
 /* merge_units: begin func_00305F30 */
-typedef struct { unsigned char d[48]; } Info5f30;
+typedef struct Info5f30 { unsigned char d[48]; } Info5f30;
 #if 0 /* merge_units */
 extern void *memset(void *, int, unsigned int);
 #endif /* merge_units */
@@ -140,7 +140,7 @@ int rt_time_get_local(int a0) {
 /* merge_units: end func_00306018 */
 
 /* merge_units: begin func_00306030 */
-typedef struct { int sec; int usec; } ScfTime;
+typedef struct ScfTime { int sec; int usec; } ScfTime;
 extern int rt_time_get_base_diff(ScfTime *tv);
 #define SCF_TIME_GET(name, conv) extern int conv(ScfTime *tv, void *out); int name(void *out) { ScfTime tv; int ret = 2; if (out == 0) return ret; ret = rt_time_get_base_diff(&tv); if (ret != 0) return ret; return conv(&tv, out); }
 SCF_TIME_GET(rt_time_get_msecs, rt_time_timestamp_to_msecs)

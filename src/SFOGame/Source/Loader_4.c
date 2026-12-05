@@ -34,9 +34,9 @@ static inline void merge_flush_func_001BFE90(void) {} /* merge_units */
 
 /* merge_units: begin func_001BFEE0 */
 #pragma push /* merge_units */
-typedef struct { unsigned char len : 7; unsigned char isLong : 1; } SB_1BFEE0;
-typedef union { unsigned int word; SB_1BFEE0 b; } SW_1BFEE0;
-typedef struct { SW_1BFEE0 h; unsigned int length; char* data; } SS_1BFEE0;
+typedef struct SB_1BFEE0 { unsigned char len : 7; unsigned char isLong : 1; } SB_1BFEE0;
+typedef union SW_1BFEE0 { unsigned int word; SB_1BFEE0 b; } SW_1BFEE0;
+typedef struct SS_1BFEE0 { SW_1BFEE0 h; unsigned int length; char* data; } SS_1BFEE0;
 void std_basic_string_char_char_traits_char_end(char** out, SS_1BFEE0* s)
 {
     char* d;
@@ -51,7 +51,7 @@ static inline void merge_flush_func_001BFEE0(void) {} /* merge_units */
 
 /* merge_units: begin func_001BFF20 */
 #pragma push /* merge_units */
-typedef struct { unsigned int w0; int w4; char* ptr; } Str_1BFF20;
+typedef struct Str_1BFF20 { unsigned int w0; int w4; char* ptr; } Str_1BFF20;
 void std_basic_string_char_char_traits_char_begin(char** out, Str_1BFF20* s)
 {
     *out = (s->w0 & 1) ? s->ptr : (char*)s + 1;
@@ -62,9 +62,9 @@ static inline void merge_flush_func_001BFF20(void) {} /* merge_units */
 
 /* merge_units: begin func_001BFF40 */
 #pragma push /* merge_units */
-typedef struct { unsigned int word; unsigned int length; char* data; } Str_1BFF40;
-typedef struct { char pad[0x18]; void* anim; } TN_1BFF40;
-typedef struct { TN_1BFF40* n; } It_1BFF40;
+typedef struct Str_1BFF40 { unsigned int word; unsigned int length; char* data; } Str_1BFF40;
+typedef struct TN_1BFF40 { char pad[0x18]; void* anim; } TN_1BFF40;
+typedef struct It_1BFF40 { TN_1BFF40* n; } It_1BFF40;
 typedef struct { char d[0xA0]; } __attribute__((aligned(16))) File_1BFF40;
 extern int SkaRegistry_AllModelsHaveKey(void* mgr, char* name);
 extern int sprintf(char* buf, const char* fmt, ...);
@@ -143,7 +143,7 @@ static inline void merge_flush_func_001C00C0(void) {} /* merge_units */
 
 /* merge_units: begin func_001C00D0 */
 #pragma push /* merge_units */
-typedef struct { int w[3]; } String;
+typedef struct String { int w[3]; } String;
 extern void std_basic_string_char_char_traits_char_ctor_basicstringR(String* dst, String* src);
 extern void std_basic_string_char_char_traits_char_append_charP(String* s, int arg);
 #if 0 /* merge_units */

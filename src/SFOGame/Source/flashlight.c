@@ -300,7 +300,7 @@ static inline void merge_flush_func_0045AE70(void) {} /* merge_units */
 /* cFlashlight_SetState: switch the flashlight on/off (sound, inventory notice, create/destroy its lights) */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) Pt1FsV4;
 struct Pt1FsId { int a, b, c, d; Pt1FsId() {} } __attribute__((aligned(16)));
-typedef struct { char d[0x9C]; } Pt1FsStr;
+typedef struct Pt1FsStr { char d[0x9C]; } Pt1FsStr;
 typedef struct {
     void* vt;
     char pad4[0x1C];

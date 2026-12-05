@@ -7,11 +7,11 @@
 /* merge_units: begin func_003AB430 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char data[0x40]; } AnimList;
-typedef struct { char data[0x50]; } AnimSet;
-typedef struct { char data[0x18]; } AnimRange;
-typedef struct { int handle; int unk4; } AnimRef;
-typedef struct { void* res; char pad[0xC]; char inst[1]; } AnimModel;
+typedef struct AnimList { char data[0x40]; } AnimList;
+typedef struct AnimSet { char data[0x50]; } AnimSet;
+typedef struct AnimRange { char data[0x18]; } AnimRange;
+typedef struct AnimRef { int handle; int unk4; } AnimRef;
+typedef struct AnimModel { void* res; char pad[0xC]; char inst[1]; } AnimModel;
 extern void* cSkaAnimationSet_GetNode_int(void* res, int a);
 extern void cSkaAnimEndedMessage_ctor_void(AnimList* l);
 extern void cSkaAnimCheckpoints_ctor_void(AnimSet* s);

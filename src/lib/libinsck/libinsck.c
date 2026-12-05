@@ -5,11 +5,11 @@
  */
 
 /* merge_units: begin func_00357640 */
-extern unsigned int func_00357150(void);
+extern unsigned int sceInsock_bswap32(void);
 
 unsigned int sceInsockInetNetof(void)
 {
-    unsigned int v = func_00357150();
+    unsigned int v = sceInsock_bswap32();
     if ((v & 0x80000000) == 0) return v >> 24;
     if ((v & 0xC0000000) != 0x80000000) return v >> 8;
     return v >> 16;
@@ -88,7 +88,7 @@ again:
 /* merge_units: end func_00357680 */
 
 /* merge_units: begin func_00357840 */
-typedef struct { unsigned long long a,b; unsigned short c; } S7840;
+typedef struct S7840 { unsigned long long a,b; unsigned short c; } S7840;
 extern S7840 D_005335C0;
 #if 0 /* merge_units */
 extern int sceInsockInetNtop(int,int*,S7840*,int);

@@ -5,9 +5,9 @@
  */
 
 /* merge_units: begin func_0026B960 */
-typedef struct { int f0; int f4; int f8; int fc; char pad[0x334 - 0x10]; } E26B960;
+typedef struct E26B960 { int f0; int f4; int f8; int fc; char pad[0x334 - 0x10]; } E26B960;
 extern E26B960 D_004FBB88[];
-typedef struct { char pad[0x7C]; int f7c; } R26B960;
+typedef struct R26B960 { char pad[0x7C]; int f7c; } R26B960;
 extern R26B960* scePad2GetSide(int port);
 int scePad2CheckDma(int port)
 {
@@ -21,7 +21,7 @@ int scePad2CheckDma(int port)
 /* merge_units: end func_0026B960 */
 
 /* merge_units: begin func_0026B9C0 */
-typedef struct { int on; int w; int a; int b; } DbcBit;
+typedef struct DbcBit { int on; int w; int a; int b; } DbcBit;
 
 int scePad2SetButtonOrder(unsigned char *bits, DbcBit *o)
 {
@@ -76,7 +76,7 @@ void scePad2StateIntToStr(unsigned int i, char* dst)
 /* merge_units: end func_0026BA70 */
 
 /* merge_units: begin func_0026BAA8 */
-typedef struct {
+typedef struct DbcCmd_baa8 {
     unsigned long cmd : 14;
     unsigned long mode : 2;
     unsigned long len : 8;
@@ -102,7 +102,7 @@ int sceVibGetProfile(int port, unsigned char *out)
 /* merge_units: end func_0026BAA8 */
 
 /* merge_units: begin func_0026BB28 */
-typedef struct {
+typedef struct DbcCmd_bb28 {
     unsigned long cmd : 14;
     unsigned long mode : 2;
     unsigned long len : 8;

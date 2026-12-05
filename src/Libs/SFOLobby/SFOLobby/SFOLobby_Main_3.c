@@ -12,7 +12,7 @@ int SFOLobby_GetMillisecs(void);
 int* SFOLobby_MemAlloc(int);
 void SFOLobby_MemFree(int*);
 int MediusFindWorldByName(void*, void*);
-void func_00454010(char*);
+void SFOLobby_InitHeadsetAudioParams(char*);
 int sprintf(char*, const char*, ...);
 void* memset(void*, int, unsigned int);
 extern int D_00585F90;
@@ -22,9 +22,9 @@ extern char D_004C0FB0[];
 extern char D_004C0FD0[];
 extern char func_00452A70;
 
-typedef struct { char c[0x11]; } Ip_4526D0;
+typedef struct Ip_4526D0 { char c[0x11]; } Ip_4526D0;
 typedef void (*CbFn_4526D0)(int, int);
-typedef struct {
+typedef struct Lobby_4526D0 {
     char pad0[0x244];
     unsigned char f244;
     char pad245[3];
@@ -105,7 +105,7 @@ int func_004526D0(Lobby_4526D0* self, char* room)
             return 0;
         }
     }
-    func_00454010(info);
+    SFOLobby_InitHeadsetAudioParams(info);
     Libc_Strcpy(pass, D_004C0FA8);
     for (j = 0; j < D_00585F90; j++) {
         id = self->f248[j];

@@ -1,7 +1,7 @@
 extern unsigned char D_00499C70[];
 #define isspace(c) ((D_00499C70 + 1)[(unsigned)(c)] & 8)
 
-typedef struct {
+typedef struct Desc_30F310 {
     int flags;
     char s004[0x100];
     char s104[0x100];
@@ -24,7 +24,7 @@ typedef struct {
     char s1204[0x100];
 } Desc_30F310;
 
-typedef struct {
+typedef struct Xml_30F310 {
     char pad0[8];
     char name[0x100];
     char buf[0x100];
@@ -34,7 +34,7 @@ typedef struct {
     Desc_30F310 *dst;
 } Xml_30F310;
 
-typedef struct {
+typedef struct Tags_30F310 {
     char *p[20];
 } Tags_30F310;
 
@@ -53,11 +53,11 @@ extern char *D_004913AC;
 extern char *D_004913B0;
 extern char *D_004913B4;
 extern char *D_004913B8;
-extern char *func_0030F0E8(char *buf, int len);
+extern char *UPnP_XmlPathLast(char *buf, int len);
 extern int Libc_Strncmp(const char *a, const char *b, int n);
 extern char *strncpy(char *d, const char *s, unsigned int n);
 
-void func_0030F310(const char *s, int len, Xml_30F310 *p)
+void UPnP_DescCharacterData(const char *s, int len, Xml_30F310 *p)
 {
     Desc_30F310 *d = p->dst;
     unsigned int i = 0;
@@ -67,7 +67,7 @@ void func_0030F310(const char *s, int len, Xml_30F310 *p)
     if (p->stop) return;
     if (len == 0) return;
     if (isspace(*s)) return;
-    e = func_0030F0E8(p->buf, p->bufLen);
+    e = UPnP_XmlPathLast(p->buf, p->bufLen);
     while (tags.p[i] && Libc_Strncmp(tags.p[i], e, 0x100))
         i++;
     switch (i) {

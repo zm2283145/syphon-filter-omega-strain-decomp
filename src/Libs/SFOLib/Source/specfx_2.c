@@ -301,7 +301,7 @@ static inline void merge_flush_func_003EC690(void) {} /* merge_units */
 
 /* merge_units: begin func_003EC6C0 */
 #pragma push /* merge_units */
-typedef struct { int busy; int pad4; int pad8; unsigned char done; char padD[3]; float time; } OC6C0;
+typedef struct OC6C0 { int busy; int pad4; int pad8; unsigned char done; char padD[3]; float time; } OC6C0;
 extern void cSfxScheduler_UpdateItemList(OC6C0* a, OC6C0* b);
 void cSfxScheduler_NextFrame(OC6C0* s, float dt) {
     s->time += dt;

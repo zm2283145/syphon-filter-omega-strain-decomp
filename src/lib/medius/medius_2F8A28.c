@@ -1,5 +1,5 @@
-typedef struct { char b[0x40]; } B2F8A28;
-typedef struct { char p[0x18]; int arg; int a, b; void *h24; void *h28; B2F8A28 *h2C; } T2F8A28;
+typedef struct B2F8A28 { char b[0x40]; } B2F8A28;
+typedef struct T2F8A28 { char p[0x18]; int arg; int a, b; void *h24; void *h28; B2F8A28 *h2C; } T2F8A28;
 extern T2F8A28 *GetKeyMaster(int);
 extern int IsNullRCKey(B2F8A28 *);
 extern void func_002FB2D8(void *, int);

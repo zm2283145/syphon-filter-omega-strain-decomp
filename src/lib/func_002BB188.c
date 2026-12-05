@@ -1,5 +1,5 @@
-typedef struct { int a; int b; int s; int c; char d[0x2000]; } R;
-typedef struct { char pad0[0x2A]; unsigned short m; unsigned short n; char pad2E[6]; int base; char pad38[0x14C]; } Info;
+typedef struct R { int a; int b; int s; int c; char d[0x2000]; } R;
+typedef struct Info { char pad0[0x2A]; unsigned short m; unsigned short n; char pad2E[6]; int base; char pad38[0x14C]; } Info;
 extern R D_005141C0[];
 extern Info D_0048BD90[];
 extern void *memcpy(void *, const void *, unsigned int);

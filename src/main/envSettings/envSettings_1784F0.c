@@ -80,7 +80,7 @@ extern "C" void cGOBJ_Render();
 extern "C" void cGOBJ_ProcessMessage();
 extern "C" void cGOBJ_HandleMessage();
 extern void * const D_004D9E00[];
-typedef struct { void* vt; char pad[0x9C]; VDel* xA0; } S_84F0;
+typedef struct S_84F0 { void* vt; char pad[0x9C]; VDel* xA0; } S_84F0;
 extern "C" S_84F0* cEnvSettings_dtor(S_84F0* self, short flag)
 {
     if (self) {

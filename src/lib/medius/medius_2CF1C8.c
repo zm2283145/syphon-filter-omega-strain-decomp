@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_002CF1C8 */
-typedef struct { char pad[0x20]; int f20; char name[0x10]; int f34; } Msg_F1C8;
+typedef struct Msg_F1C8 { char pad[0x20]; int f20; char name[0x10]; int f34; } Msg_F1C8;
 extern short D_0048C414;
 extern int D_0048C3D8;
 extern int D_0048C3E0;

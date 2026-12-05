@@ -34,7 +34,7 @@ static inline void merge_flush_func_003B8CB0(void) {}
 
 /* merge_units: begin func_003B8CE0 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int begin; int end; } RangeColl;
+typedef struct RangeColl { int unk0; int begin; int end; } RangeColl;
 RangeColl* cLList_GuiWidgetPtr_ctor(RangeColl* self, RangeColl* src); /* gsynth: defined below */SkaFlaggedVec* NotifyRange_CopyConstruct(SkaFlaggedVec* dst, SkaFlaggedVec* src); /* gsynth: defined below */SkaNotifyTable* cArray_FixedSize_cSkaAnimEvent_7_ctor_cArrayFixedSizeR(SkaNotifyTable* dst, SkaNotifyTable* src); /* gsynth: defined below */extern char D_004DFD80[]; /* base message vtable */
 extern char D_004DA930[]; /* blend channel vtable */
 
@@ -53,9 +53,9 @@ typedef struct Channel {
     float weight;
 } Channel;
 
-typedef struct { char data[0x38]; } Track;
-typedef struct { char data[0x10]; } Curve;
-typedef struct { char data[0xC]; float scale; } Ramp;
+typedef struct Track { char data[0x38]; } Track;
+typedef struct Curve { char data[0x10]; } Curve;
+typedef struct Ramp { char data[0xC]; float scale; } Ramp;
 
 typedef struct BlendState {
     unsigned char kind;

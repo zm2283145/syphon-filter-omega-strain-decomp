@@ -1,5 +1,5 @@
-typedef struct { char pad[0x1C]; int f1C; char f20[0x10]; int f30; int f34; } Msg_F078;
-typedef struct { int f0; void* f4; char f8[0x18]; } Ctx_F078;
+typedef struct Msg_F078 { char pad[0x1C]; int f1C; char f20[0x10]; int f30; int f34; } Msg_F078;
+typedef struct Ctx_F078 { int f0; void* f4; char f8[0x18]; } Ctx_F078;
 extern short D_0048C414;
 extern int D_0048C3D8;
 extern int D_0048C3DC;

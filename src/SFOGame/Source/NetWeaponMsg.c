@@ -46,7 +46,7 @@ static inline void merge_flush_func_00316C80(void) {} /* merge_units */
 /* merge_units: begin func_00316D10 */
 #pragma push /* merge_units */
 typedef struct Pk316D10 { int f0; int f4; signed char f8; char p9[3]; int fC; unsigned char f10; char p11[3]; int f14; } Pk316D10;
-typedef struct { void* vt; char p4[0x20]; int f24; int f28; signed char f2C; char p2D[3]; int f30; unsigned char f34; char p35[3]; int f38; } Msg316D10;
+typedef struct Msg316D10 { void* vt; char p4[0x20]; int f24; int f28; signed char f2C; char p2D[3]; int f30; unsigned char f34; char p35[3]; int f38; } Msg316D10;
 extern unsigned char D_005723C8, D_005721D0;
 extern char D_0052ACC8[], D_004DE610[];
 extern void cMessage_ctor_cMessageNameR(Msg316D10* e, void* type);

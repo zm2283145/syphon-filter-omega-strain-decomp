@@ -52,7 +52,7 @@ static inline void merge_flush_func_0045C480(void) {}
 
 /* merge_units: begin func_0045C540 */
 #pragma push /* merge_units */
-typedef struct { char p[0x6C]; void* f6C; char p70[4]; int count; char p78[0x18]; int sel; char p94[8]; unsigned char b9C; } W45C540;
+typedef struct W45C540 { char p[0x6C]; void* f6C; char p70[4]; int count; char p78[0x18]; int sel; char p94[8]; unsigned char b9C; } W45C540;
 extern void GuiGameScreen_UpdateWeaponPanels(W45C540* w);
 extern void* Gui_Canvas(void);
 extern void GuiWidget_SendMessage(void* w, void* src, int kind, int a, int b);

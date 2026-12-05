@@ -9,7 +9,7 @@
 extern void *thread_enter(int),*socket_info(int);
 extern int thread_leave(void *,int),conv_port_to_inet(int),conv_errno(int);
 extern void conv_addr_to_inet(void *,void *),unblock(void);
-extern int func_00358158(void);
+extern int sceInsock_block(void);
 extern int sceInetCreate(void *,int,void *),sceInetOpen(void *,int,int,int);
 static inline int finish8F58(void *ctx,int err){
  int r=thread_leave(ctx,err);
@@ -31,12 +31,12 @@ int sceInsockConnect(int fd,void *addr,int size){
  lock=(char *)ctx+20;
  unblock();
  r=sceInetCreate(lock,FIELD(ctx,84,int),(char *)sock+16);
- if(func_00358158()<0)return finish8F58(ctx,-1);
+ if(sceInsock_block()<0)return finish8F58(ctx,-1);
  if(r<=0)return finish8F58(ctx,conv_errno(r));
  FIELD(sock,12,int)=r;
  unblock();
  r=sceInetOpen(lock,FIELD(ctx,84,int),FIELD(sock,12,int),-1);
- if(func_00358158()<0)return finish8F58(ctx,-1);
+ if(sceInsock_block()<0)return finish8F58(ctx,-1);
  if(r<0)return finish8F58(ctx,conv_errno(r));
  return finish8F58(ctx,0);
 }
@@ -44,7 +44,7 @@ int sceInsockConnect(int fd,void *addr,int size){
 
 /* merge_units: begin func_003590C0 */
 #define F(p,o,T) (*(T *)((char *)(p)+(o)))
-typedef struct { int w[16]; } Blob;
+typedef struct Blob { int w[16]; } Blob;
 extern int unused_socket_id(void);
 extern void *my_malloc(int);
 extern void my_free(void *);
@@ -74,7 +74,7 @@ int add_listen(void *ctx, void *s)
     F(s,0x54,void *) = n;
     unblock();
     r = sceInetCreate((char *)ctx + 0x14, F(ctx,0x54,int), (char *)n + 0x10);
-    if (func_00358158() < 0) return -1;
+    if (sceInsock_block() < 0) return -1;
     if (r <= 0) {
         if (F(n,0,void *)) F(F(n,0,void *),4,void *) = F(n,4,void *);
         else F(s,0x54,void *) = F(n,4,void *);
@@ -86,7 +86,7 @@ int add_listen(void *ctx, void *s)
     F(n,0xC,int) = r;
     unblock();
     r = sceInetOpen((char *)ctx + 0x14, F(ctx,0x54,int), F(n,0xC,int), 0);
-    if (func_00358158() < 0) return -1;
+    if (sceInsock_block() < 0) return -1;
     if (r < 0 && r != -500) {
     err:
         return conv_errno(r);
@@ -96,7 +96,7 @@ int add_listen(void *ctx, void *s)
 /* merge_units: end func_003590C0 */
 
 /* merge_units: begin func_003592A8 */
-extern int func_00358158(void),thread_leave(void *,int),conv_errno(int),add_listen(void *,void *);
+extern int sceInsock_block(void),thread_leave(void *,int),conv_errno(int),add_listen(void *,void *);
 extern int sceInetControl(void *,int,int,int,void *,int);
 static inline int finish92A8(void *ctx,int err,int site){
  int r=thread_leave(ctx,err);
@@ -120,7 +120,7 @@ int sceInsockListen(int fd,int count){
   if(i==0 && F(sock,20,int)==-1){
    unblock();
    r=sceInetControl((char *)ctx+20,F(ctx,84,int),F(F(sock,80,void *),12,int),1,info,76);
-   if(func_00358158()<0)return finish92A8(ctx,-1,2);
+   if(sceInsock_block()<0)return finish92A8(ctx,-1,2);
    if(r<0)return finish92A8(ctx,conv_errno(r),3);
    F(sock,20,int)=info[8];
   }
@@ -159,7 +159,7 @@ int sceInsockAccept(int fd, char *addr, unsigned int *len)
     F(sock,0x58,void *) = n;
     unblock();
     r = sceInetOpen((char *)ctx + 0x14, F(ctx,0x54,int), F(n,0xC,int), -1);
-    if (func_00358158() < 0) {
+    if (sceInsock_block() < 0) {
         r = -1;
         goto unlinkA;
     }
@@ -181,7 +181,7 @@ int sceInsockAccept(int fd, char *addr, unsigned int *len)
     if (r) goto unlinkB;
     unblock();
     r = sceInetControl((char *)ctx + 0x14, F(ctx,0x54,int), F(n,0xC,int), 1, info, 0x4C);
-    if (func_00358158() < 0) {
+    if (sceInsock_block() < 0) {
         r = -1;
         goto unlinkB;
     }
@@ -221,8 +221,8 @@ unlinkB:
 /* merge_units: end func_00359430 */
 
 /* merge_units: begin func_00359728 */
-typedef struct { char pad[0x14]; char x14[0x40]; void *x54; } Sock9728;
-typedef struct { char pad[0xC]; int xC; int x10; int x14; char x18[0x10]; int x28; } Req9728;
+typedef struct Sock9728 { char pad[0x14]; char x14[0x40]; void *x54; } Sock9728;
+typedef struct Req9728 { char pad[0xC]; int xC; int x10; int x14; char x18[0x10]; int x28; } Req9728;
 
 int connect_check(Sock9728 *s, Req9728 *r)
 {

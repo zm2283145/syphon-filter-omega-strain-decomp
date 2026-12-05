@@ -6,8 +6,8 @@
 
 /* merge_units: begin message_327890 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x10]; int active; char p14[8]; int arg; } E27890;
-typedef struct { char pad[0x4C]; int count; E27890* items; char p54[4]; int cur; } T27890;
+typedef struct E27890 { char p0[0x10]; int active; char p14[8]; int arg; } E27890;
+typedef struct T27890 { char pad[0x4C]; int count; E27890* items; char p54[4]; int cur; } T27890;
 extern void GuiSlideShow_SetCurrentSlide(T27890* self, int idx, int arg);
 #if 0 /* merge_units */
 extern void GuiSlideShow_NextSlide(T27890* self, int flag);
@@ -65,9 +65,9 @@ static inline void merge_flush_func_00327910(void) {} /* merge_units */
 #pragma opt_unroll_loops off
 #pragma opt_strength_reduction off
 #pragma cplusplus on
-typedef struct { char p0[0x10]; int n; char p14[0xC]; } E27960;
-typedef struct { unsigned short type; unsigned short mod; unsigned short p4; unsigned short x6; unsigned short key; } Ev27960;
-typedef struct { char pad[0x4C]; int count; E27960* items; char p54[0x18]; char s6C[0xC]; char s78[0xC]; int x84; } T27960;
+typedef struct E27960 { char p0[0x10]; int n; char p14[0xC]; } E27960;
+typedef struct Ev27960 { unsigned short type; unsigned short mod; unsigned short p4; unsigned short x6; unsigned short key; } Ev27960;
+typedef struct T27960 { char pad[0x4C]; int count; E27960* items; char p54[0x18]; char s6C[0xC]; char s78[0xC]; int x84; } T27960;
 #if 0 /* merge_units */
 extern "C" int GuiSlideShow_NextSlide(T27960* self, int flag);
 #endif /* merge_units */

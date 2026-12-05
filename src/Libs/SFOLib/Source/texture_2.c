@@ -190,7 +190,7 @@ static inline void merge_flush_func_003BB360(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Set the 1-bit field at bit 5 and the 3-bit field at bits 6..8 of the 64-bit
  * register word at +0x58 from flag bits 2/3 of g_DrawMode. */
-typedef struct {
+typedef struct Obj003BB620 {
     char pad[0x58];
     unsigned long reg;              /* 0x58 */
 } Obj003BB620;

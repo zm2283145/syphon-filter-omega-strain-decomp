@@ -11,8 +11,8 @@
  * axis zooms (clamped to pi/12..pi/2), the left stick's vertical axis tilts
  * (clamped to D_0048B2A0..pi/4), and the map widget is told when the sticks
  * start or stop moving (events 16 / 17). */
-typedef struct { float x, y; } V2_BE80;
-typedef struct { int x, y; } I2_BE80; /* the sticks are cleared as words (sw zero); float stores make MW keep &v.y in a saved register */
+typedef struct V2_BE80 { float x, y; } V2_BE80;
+typedef struct I2_BE80 { int x, y; } I2_BE80; /* the sticks are cleared as words (sw zero); float stores make MW keep &v.y in a saved register */
 extern float D_004FF070;
 extern unsigned char D_004FF060;
 extern float D_0048B2B0;

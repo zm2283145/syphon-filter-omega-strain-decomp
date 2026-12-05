@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin medius_2F5A58 */
-typedef struct { char c[0x26]; } M2F5A58;
+typedef struct M2F5A58 { char c[0x26]; } M2F5A58;
 static const M2F5A58 months_init = { "JanFebMarAprMayJunJulAugSepOctNovDec" };
 extern int sprintf(char *, const char *, ...);
 extern char *strstr(const char *, const char *);
@@ -79,8 +79,8 @@ int rt_comm_set_default_options(int *p)
 /* merge_units: end func_002F5C58 */
 
 /* merge_units: begin func_002F5C98 */
-typedef struct { int a; int b; int c; } Opts;
-typedef struct { unsigned char f0; unsigned char used; char pad2[2]; int f4; Opts opts; unsigned short port; char name[1]; } Ent;
+typedef struct Opts { int a; int b; int c; } Opts;
+typedef struct Ent { unsigned char f0; unsigned char used; char pad2[2]; int f4; Opts opts; unsigned short port; char name[1]; } Ent;
 #if 0 /* merge_units */
 extern int rt_comm_get_new_channel_id(int *);
 #endif /* merge_units */
@@ -400,7 +400,7 @@ int rt_comm_get_remote_ip(int a, int b)
 /* merge_units: end func_002F6430 */
 
 /* merge_units: begin func_002F64A0 */
-typedef struct { char b[0x38]; } B2F64A0;
+typedef struct B2F64A0 { char b[0x38]; } B2F64A0;
 extern B2F64A0 D_00525508;
 extern int rt_comm_metric_update(void);
 int rt_comm_get_metrics(B2F64A0 *out)

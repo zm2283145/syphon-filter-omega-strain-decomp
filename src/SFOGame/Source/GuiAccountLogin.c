@@ -23,7 +23,7 @@ static inline void merge_flush_GuiAccountLogin_288DB0(void) {} /* merge_units */
 /* merge_units: begin func_00288DE0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x98]; void* w98; char pad9C[4]; void* wA0; char padA4[9]; char flagAD; } SelfDE0;
+typedef struct SelfDE0 { char pad[0x98]; void* w98; char pad9C[4]; void* wA0; char padA4[9]; char flagAD; } SelfDE0;
 extern "C" char* nGlobalization_GetString_charP(const char*);
 extern "C" void GuiTextWidget_SetText(void*, char*, int);
 extern "C" void GuiAccountLogin_SetMode(SelfDE0* self, char flag)

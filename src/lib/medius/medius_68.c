@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_00305420 */
-typedef struct { int state; char pad[0x24]; } Slot5420;
-typedef struct { char pad[0x184]; Slot5420 *slots; int count; } Owner5420;
+typedef struct Slot5420 { int state; char pad[0x24]; } Slot5420;
+typedef struct Owner5420 { char pad[0x184]; Slot5420 *slots; int count; } Owner5420;
 int rt_p2p_determine_new_host(Owner5420 *o, int *out)
 {
     int i;
@@ -29,9 +29,9 @@ int rt_p2p_determine_new_host(Owner5420 *o, int *out)
 /* merge_units: end func_00305420 */
 
 /* merge_units: begin func_003054C8 */
-typedef struct { int type; int f4; int f8; unsigned char bC, bD, bE, bF; int pad[6]; } UpnpEnt;
-typedef struct { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
-typedef struct { unsigned int magic; int n; int pad; } UpnpMsg3;
+typedef struct UpnpEnt { int type; int f4; int f8; unsigned char bC, bD, bE, bF; int pad[6]; } UpnpEnt;
+typedef struct UpnpObj { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
+typedef struct UpnpMsg3 { unsigned int magic; int n; int pad; } UpnpMsg3;
 extern int rt_p2p_isend(UpnpObj *o, int peer, unsigned char type, void *data, unsigned short len);
 
 int rt_p2p_send_broadcast_disconnect(UpnpObj *o, int n, int base)
@@ -62,10 +62,10 @@ int rt_p2p_send_broadcast_disconnect(UpnpObj *o, int n, int base)
 /* merge_units: end func_003054C8 */
 
 /* merge_units: begin func_003055E8 */
-typedef struct { int h; int a; int b; } UpnpSlot;
-typedef struct { UpnpSlot slot[32]; int h180; } UpnpObj_003055E8;
-typedef struct { int f0; char a[16]; char b[16]; unsigned short pa; unsigned short pb; int f28; } PeerInfo;
-typedef struct { int type; int f4; int f8; char pad[6]; char name[16]; unsigned short port; } PeerOut;
+typedef struct UpnpSlot { int h; int a; int b; } UpnpSlot;
+typedef struct UpnpObj_003055E8 { UpnpSlot slot[32]; int h180; } UpnpObj_003055E8;
+typedef struct PeerInfo { int f0; char a[16]; char b[16]; unsigned short pa; unsigned short pb; int f28; } PeerInfo;
+typedef struct PeerOut { int type; int f4; int f8; char pad[6]; char name[16]; unsigned short port; } PeerOut;
 extern int rt_udp_get_address(int h, int ep, char *addr, unsigned short *port);
 extern int rt_udp_set_peer_id(int h, int ep, int val);
 extern void KM_CreateRandomRCKey(void *buf);

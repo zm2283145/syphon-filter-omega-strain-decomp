@@ -7,8 +7,8 @@
 /* merge_units: begin func_004183A0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char d[0x18]; } g2E180;
-typedef struct { int pad0; int size; g2E180* data; } g2Vec180;
+typedef struct g2E180 { char d[0x18]; } g2E180;
+typedef struct g2Vec180 { int pad0; int size; g2E180* data; } g2Vec180;
 extern void GuiAnimationTrack_dtor(g2E180* e, int flag);
 void std_vector_deleter_GuiAnimationTrack_clear(g2Vec180* v) {
     g2E180* b = v->data;
@@ -25,11 +25,11 @@ static inline void merge_flush_func_004183A0(void) {} /* merge_units */
 
 /* merge_units: begin func_00418420 */
 #pragma push /* merge_units */
-typedef struct { unsigned int word; unsigned int length; char* data; } Str_418420;
-typedef struct { char* p; } It_418420;
-typedef struct { char pad[0x18]; int value; } Node_418420;
-typedef struct { Node_418420* n; } MIt_418420;
-typedef struct { char pad[0x10]; int def; } O_418420;
+typedef struct Str_418420 { unsigned int word; unsigned int length; char* data; } Str_418420;
+typedef struct It_418420 { char* p; } It_418420;
+typedef struct Node_418420 { char pad[0x18]; int value; } Node_418420;
+typedef struct MIt_418420 { Node_418420* n; } MIt_418420;
+typedef struct O_418420 { char pad[0x10]; int def; } O_418420;
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str_418420* s, char* c);
 extern void* String_Dtor(void* s, short f);
 extern void std_basic_string_char_char_traits_char_begin(It_418420* out, Str_418420* s);
@@ -113,11 +113,11 @@ static inline void merge_flush_func_00418580(void) {} /* merge_units */
 
 /* merge_units: begin func_004185A0 */
 #pragma push /* merge_units */
-typedef struct { unsigned int word; unsigned int length; char* data; } Str_4185A0;
-typedef struct { char* p; } It_4185A0;
-typedef struct { Str_4185A0 first; int second; } Pair_4185A0;
-typedef struct { void* it; unsigned char ok; } Res_4185A0;
-typedef struct { char pad[0x10]; int def; } O_4185A0;
+typedef struct Str_4185A0 { unsigned int word; unsigned int length; char* data; } Str_4185A0;
+typedef struct It_4185A0 { char* p; } It_4185A0;
+typedef struct Pair_4185A0 { Str_4185A0 first; int second; } Pair_4185A0;
+typedef struct Res_4185A0 { void* it; unsigned char ok; } Res_4185A0;
+typedef struct O_4185A0 { char pad[0x10]; int def; } O_4185A0;
 #if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str_4185A0* s, char* c);
 #endif /* merge_units */

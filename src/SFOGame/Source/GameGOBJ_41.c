@@ -123,8 +123,8 @@ static inline void merge_flush_func_00219EA0(void) {} /* merge_units */
 
 /* merge_units: begin func_0021A070 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1F0]; char a; char b; } Sub0021A070;
-typedef struct { void* vtable; char pad[0x5C]; unsigned char flag; char pad61[3]; Sub0021A070* sub; } Obj0021A070;
+typedef struct Sub0021A070 { char pad[0x1F0]; char a; char b; } Sub0021A070;
+typedef struct Obj0021A070 { void* vtable; char pad[0x5C]; unsigned char flag; char pad61[3]; Sub0021A070* sub; } Obj0021A070;
 extern void cGameGOBJ_ctor(Obj0021A070* self, void* a1, void* a2, int kind);
 extern void cGOBJ_ReceiveDamage();
 extern void cGOBJ_UpdateMotion();

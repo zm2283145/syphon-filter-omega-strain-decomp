@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 #define FLT_MAX 3.4028235e38f
-typedef struct { void* vt; char pad[0x88C]; float mn[4]; float mx[4]; } BoundsObj;
+typedef struct BoundsObj { void* vt; char pad[0x88C]; float mn[4]; float mx[4]; } BoundsObj;
 extern void* const D_004DFAA0[];
 /* Constructor: sets vtable and empty bounds. */
 BoundsObj* cParticleDefinition_ctor(BoundsObj* o)

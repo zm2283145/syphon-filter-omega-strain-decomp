@@ -6,8 +6,8 @@
 
 /* merge_units: begin GuiKeyboard_3298A0 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } S29930;
-typedef struct { S29930 s0; int c; S29930 s1; unsigned char d; int e, f, g; } E2C;
+typedef struct S29930 { int a, b, c; } S29930;
+typedef struct E2C { S29930 s0; int c; S29930 s1; unsigned char d; int e, f, g; } E2C;
 #if 0 /* merge_units */
 extern void cString_opAssign(S29930* dst, S29930* src);
 #endif /* merge_units */

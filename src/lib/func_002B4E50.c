@@ -1,4 +1,4 @@
-typedef struct { int x0; int x4; int x8; } T2B4E50;
+typedef struct T2B4E50 { int x0; int x4; int x8; } T2B4E50;
 extern int D_0048BD88;
 extern int D_00506644;
 extern T2B4E50 D_00506B60;

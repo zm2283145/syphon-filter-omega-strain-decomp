@@ -203,7 +203,7 @@ static inline void merge_flush_func_001693F0(void) {} /* merge_units */
 
 /* merge_units: begin func_001694B0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x278]; unsigned char b278; } O169;
+typedef struct O169 { char pad[0x278]; unsigned char b278; } O169;
 extern unsigned char D_0048A010;
 extern char D_00555070[];
 extern char D_0048B2F8[];
@@ -296,7 +296,7 @@ static inline void merge_flush_func_001695C0(void) {} /* merge_units */
 
 /* merge_units: begin func_001696D0 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0x28]; char sub[0x18]; char a44[0x108]; char a14C[0x12D]; char m279[4]; } S_96D0;
+typedef struct S_96D0 { void* vt; char pad[0x28]; char sub[0x18]; char a44[0x108]; char a14C[0x12D]; char m279[4]; } S_96D0;
 extern void cSystem_ScriptGetObjectId();
 extern void cSystem_ScriptGetRealObj();
 extern void cSystem_SendCreated();
@@ -447,7 +447,7 @@ static inline void merge_flush_func_001698C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00169920 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x250]; unsigned char state; } S_9920;
+typedef struct S_9920 { char pad[0x250]; unsigned char state; } S_9920;
 #if 0 /* merge_units */
 extern S_9920* GetMachine(void);
 #endif /* merge_units */

@@ -102,7 +102,7 @@ int GuiStartMenu_onSleep(GuiWidget* self) {
 #pragma push /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 int GuiWidget_FindFirstFocus(void);
-typedef struct { char pad[0x10]; int idx; char pad2[0x7C]; int tab[1]; } S456;
+typedef struct S456 { char pad[0x10]; int idx; char pad2[0x7C]; int tab[1]; } S456;
 int GuiStartMenu_FindFirstFocus(S456 *p) {
     int i = p->idx;
     if (i != -1) {

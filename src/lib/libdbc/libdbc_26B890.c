@@ -9,8 +9,8 @@
 
 /* compiler: ee-gcc 2.95 -O2 (check.py --gcc) */
 
-typedef struct { char pad[0x7C]; int priority; } Item;
-typedef struct { char pad[0x10]; Item* items; char pad14[0x334 - 0x14]; } Slot;
+typedef struct Item { char pad[0x7C]; int priority; } Item;
+typedef struct Slot { char pad[0x10]; Item* items; char pad14[0x334 - 0x14]; } Slot;
 extern Slot D_004FBB88[];
 extern void SyncDCache(Item* a, Item* b);
 

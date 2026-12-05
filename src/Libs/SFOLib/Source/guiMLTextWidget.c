@@ -20,7 +20,7 @@ int GuiMLTextWidget_IsClass(void* self, const char* name)
 
 /* merge_units: begin func_0043D760 */
 #pragma push /* merge_units */
-typedef struct { char p[0x64]; int page; int pos; int f6C; int total; char p74[8]; void* sb; } L43D760;
+typedef struct L43D760 { char p[0x64]; int page; int pos; int f6C; int total; char p74[8]; void* sb; } L43D760;
 extern void GuiScrollBarWidget_SetValues(void* sb, unsigned char b, int v, int lo, int hi);
 void GuiMLTextWidget_ScrollDown(L43D760* l, int big)
 {
@@ -40,7 +40,7 @@ void GuiMLTextWidget_ScrollDown(L43D760* l, int big)
 
 /* merge_units: begin func_0043D820 */
 #pragma push /* merge_units */
-typedef struct { char p[0x64]; int page; int pos; int f6C; int total; char p74[8]; void* sb; } L43D820;
+typedef struct L43D820 { char p[0x64]; int page; int pos; int f6C; int total; char p74[8]; void* sb; } L43D820;
 void GuiMLTextWidget_ScrollUp(L43D820* l, int big)
 {
     if (l->pos) {

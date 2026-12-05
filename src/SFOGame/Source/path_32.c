@@ -10,7 +10,7 @@
 
 /* merge_units: begin func_00163F60 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int items[1]; } Arr4;
+typedef struct Arr4 { int unk0; int items[1]; } Arr4;
 static inline Iter Iter_Make(int* p) { Iter it; it.p = p; return it; }
 /* Stores an iterator to the first element (at +4) into out. */
 void std_list_cPathSystemRequestPtr_end_void_2(Iter* out, Arr4* a) { Iter it = Iter_Make(a->items); out->p = it.p; }

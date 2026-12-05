@@ -7,7 +7,7 @@
 /* merge_units: begin libgraph_102888 */
 /* sceGsResetGraph (libgraph). sceGsGetGParam = sceGsGetGParam, GsPutIMR = GsPutIMR, Alloc_Lock = DisableIntc,
  * RemoveIntcHandler = RemoveIntcHandler, SetGsCrt = SetGsCrt (syscall stubs). */
-typedef struct {
+typedef struct sceGsGParam {
     short sceGsInterMode;
     short sceGsOutMode;
     short sceGsFFMode;

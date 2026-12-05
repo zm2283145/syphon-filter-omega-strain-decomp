@@ -44,9 +44,9 @@ struct cMatrix {
 
 };
 
-typedef struct { unsigned char qwc; unsigned char vertCount; } manRefs;
+typedef struct manRefs { unsigned char qwc; unsigned char vertCount; } manRefs;
 
-typedef struct {
+typedef struct Parts {
     u_long128* part;
     unsigned short qwc;
     unsigned char type;
@@ -55,12 +55,12 @@ typedef struct {
     unsigned int* blends;
 } Parts;
 
-typedef struct {
+typedef struct gunBones {
     cVector pos;
     cVector offset;
 } gunBones;
 
-typedef struct {
+typedef struct cBox {
     cVector min;
     cVector max;
     void Extend(const cVector& v)
@@ -80,7 +80,7 @@ typedef struct {
     }
 } cBox;
 
-typedef struct {
+typedef struct gunList {
     char gunName[32];
     char gunAttribsTable[0x100];
     gunBones gunBulletOffset;
@@ -450,7 +450,7 @@ static inline void merge_flush_func_0038DE20(void) {}
 #pragma push /* merge_units */
 int strcmp(const void *, const void *);
 extern char D_004BC318[];
-typedef struct {
+typedef struct Df00Obj {
     char pad0[0x50];
     __int128 name;
     char pad60[0x23F0 - 0x60];

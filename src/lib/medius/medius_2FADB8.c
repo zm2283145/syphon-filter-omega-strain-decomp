@@ -1,5 +1,5 @@
 typedef struct N { int size; struct N *next; char data[1]; } N;
-typedef struct { int x; N *cur; unsigned int size; unsigned int used; char *buf; N *head; } L;
+typedef struct L { int x; N *cur; unsigned int size; unsigned int used; char *buf; N *head; } L;
 extern void *memset(void *, int, unsigned int);
 extern int rt_list_buf_is_valid(L *);
 extern int rt_list_buf_create(L *, unsigned int);

@@ -26,8 +26,8 @@ static inline void merge_flush_func_003796C0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x50]; unsigned long long bits; } Rec50;
-typedef struct { char pad[8]; Rec50** items; } RecTable;
+typedef struct Rec50 { char pad[0x50]; unsigned long long bits; } Rec50;
+typedef struct RecTable { char pad[8]; Rec50** items; } RecTable;
 
 /* Returns the low 14 bits of the 64-bit field of item i (as a 64-bit value). */
 long long cTexMan_GetTxtrAddr(RecTable* t, int i)
@@ -153,8 +153,8 @@ static inline void merge_flush_func_00379840(void) {} /* merge_units */
 #pragma opt_propagation off
 
 typedef unsigned long long u64_t;
-typedef struct { char pad[0x108]; u64_t v108; } Ent;
-typedef struct {
+typedef struct Ent { char pad[0x108]; u64_t v108; } Ent;
+typedef struct Ctx {
     char pad0[0x90];
     u64_t frame1, frame2, zbuf, xyoff, scissor, alpha2, alpha1;
     char padC8[0xEC - 0xC8];
@@ -162,12 +162,12 @@ typedef struct {
     char padF0[0x1F0 - 0xF0];
     Ent ents[1];
 } Ctx;
-typedef struct { char pad[0xA70]; int cur; } CtxCur;
+typedef struct CtxCur { char pad[0xA70]; int cur; } CtxCur;
 extern char D_00537F80[];
 extern u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e);
 extern void cXViewport_Validate(Ent* e);
 
-typedef struct { u64_t lo, hi; } GsQ_98A0;
+typedef struct GsQ_98A0 { u64_t lo, hi; } GsQ_98A0;
 /* Builds the GS environment packet (FRAME/ZBUF/XYOFFSET/SCISSOR/ALPHA/FBA/TEXA via A+D)
    for the current buffer entry; the A+D pairs straddle quadwords. */
 void XLib_UpdateRenderFrameEnv(Ctx* c)
@@ -214,7 +214,7 @@ static inline void merge_flush_func_00379AB0(void) {} /* merge_units */
 
 /* merge_units: begin func_00379AC0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; char blockA[0x40]; char blockB[0xB4]; unsigned char useA; } Obj104;
+typedef struct Obj104 { char pad[0x10]; char blockA[0x40]; char blockB[0xB4]; unsigned char useA; } Obj104;
 #if 0 /* merge_units */
 extern void cXViewport_Validate(Obj104* o);
 #endif /* merge_units */
@@ -246,7 +246,7 @@ static inline void merge_flush_func_00379B00(void) {} /* merge_units */
 
 /* merge_units: begin func_00379B20 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xF00]; char sub[1]; } Obj00379B20;
+typedef struct Obj00379B20 { char pad[0xF00]; char sub[1]; } Obj00379B20;
 extern void XLib_UpdateCompMat(Obj00379B20* obj, int a, int b);
 extern void XLib_TestBBox_cMatrixR_cVectorR_cVectorR(Obj00379B20* obj, void* sub, int a, int b);
 /* Initialise base, then the sub-object at 0xF00. */

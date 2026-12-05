@@ -1,4 +1,4 @@
-typedef struct { short a, b, c; unsigned short port; } C2FE958;
+typedef struct C2FE958 { short a, b, c; unsigned short port; } C2FE958;
 extern unsigned char D_004908EC;
 extern int rt_msg_client_is_valid_channel(C2FE958 *);
 extern int rt_msg_client_calc_connect_msg_size(int, unsigned short *);

@@ -65,7 +65,7 @@ void* Libc_Calloc(unsigned int n, unsigned int size)
 /* merge_units: begin func_00121D68 */
 extern void* _malloc_r(void* reent, unsigned int n);
 extern void* memset(void* p, int c, unsigned int n);
-typedef struct { unsigned int prev_size; unsigned int size; } chunk_00121D68;
+typedef struct chunk_00121D68 { unsigned int prev_size; unsigned int size; } chunk_00121D68;
 #define mem2chunk(mem) ((chunk_00121D68*)((char*)(mem) - 8))
 #define chunksize(p) ((p)->size & ~3)
 #define MALLOC_ZERO(charp, nbytes) \

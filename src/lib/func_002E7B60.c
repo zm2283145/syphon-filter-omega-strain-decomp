@@ -1,7 +1,7 @@
-typedef struct { int off; int a; int b; int kind; int pad[4]; } E2ED280;
-typedef struct { int a; int cnt; char name[0x20]; E2ED280 *objs[64]; int vals[64]; } S2ED280;
-typedef struct { unsigned char sidx; unsigned char cnt; unsigned short id; } Hdr2E7B60;
-typedef struct {
+typedef struct E2ED280 { int off; int a; int b; int kind; int pad[4]; } E2ED280;
+typedef struct S2ED280 { int a; int cnt; char name[0x20]; E2ED280 *objs[64]; int vals[64]; } S2ED280;
+typedef struct Hdr2E7B60 { unsigned char sidx; unsigned char cnt; unsigned short id; } Hdr2E7B60;
+typedef struct Obj2E7B60 {
     unsigned char sidx;
     char pad1[3];
     int h;

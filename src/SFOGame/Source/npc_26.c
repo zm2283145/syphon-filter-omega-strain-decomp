@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0xC]; int id; } Ref;
-typedef struct { char pad[0x40]; Ref* ref; int id; } RefHolder;
+typedef struct Ref { char pad[0xC]; int id; } Ref;
+typedef struct RefHolder { char pad[0x40]; Ref* ref; int id; } RefHolder;
 
 /* Returns the held reference if it is null or still matches the expected id, else 0. */
 Ref* cAITarget_GetTargetGameObject(RefHolder* self)
@@ -27,7 +27,7 @@ static inline void merge_flush_func_00156F50(void) {} /* merge_units */
 /* merge_units: begin func_00156F90 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x24]; unsigned char kind; char pad2[3]; int on; } F6Ev;
+typedef struct F6Ev { char pad[0x24]; unsigned char kind; char pad2[3]; int on; } F6Ev;
 extern "C" int* cMessage_Name(F6Ev*);
 extern "C" int D_004EE550;
 extern "C" void cStateMachine_ChangeState(void*, int, int);
@@ -197,7 +197,7 @@ public:
     unsigned char lo : 7;
     unsigned char dead : 1;
 };
-typedef struct { char pad[0xC]; unsigned int id; char pad10[0x48]; G2Sub157* sub; } G2Gen157;
+typedef struct G2Gen157 { char pad[0xC]; unsigned int id; char pad10[0x48]; G2Sub157* sub; } G2Gen157;
 extern "C" {
 extern unsigned char g_IsMultiplayer;
 void cNPCInfoObject_ctor(int* t);
@@ -234,8 +234,8 @@ static inline void merge_flush_func_001573D0(void) {}
 /* merge_units: begin func_00157510 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { void* vt; char pad04[0x2C]; } Msg1_7510;
-typedef struct { void* vt; char pad04[0x20]; int f24; signed char b28; char pad29[7]; } Msg2_7510;
+typedef struct Msg1_7510 { void* vt; char pad04[0x2C]; } Msg1_7510;
+typedef struct Msg2_7510 { void* vt; char pad04[0x20]; int f24; signed char b28; char pad29[7]; } Msg2_7510;
 extern "C" {
 extern int D_00494178;
 extern int D_005721A8;
@@ -275,7 +275,7 @@ public:
     unsigned char b2D;
     unsigned char b2E;
 };
-typedef struct { char pad[0x30]; Body_7510* body; } Npc_7510;
+typedef struct Npc_7510 { char pad[0x30]; Body_7510* body; } Npc_7510;
 static inline int LocalId_7510(void)
 {
     int a = D_005721A8;
@@ -419,7 +419,7 @@ public:
     char pad4[0x2C];
     G3Ctl157* ctl;
 };
-typedef struct { char pad[0xC]; unsigned int id; char pad10[0x48]; G3Sub157* sub; } G3Gen157;
+typedef struct G3Gen157 { char pad[0xC]; unsigned int id; char pad10[0x48]; G3Sub157* sub; } G3Gen157;
 extern "C" {
 }
 static inline unsigned char G3IsA(G3Gen157* g) { unsigned char r = 0; if (g->sub && g->sub->IsA()) r = 1; return r; }
@@ -463,7 +463,7 @@ void NetGetMyClientIndex(int* p, int v);
 
 void cNetObjectMgr_AddActivate(void* ctl, int v);
 }
-typedef struct { char pad[0xC]; unsigned int flags; } Obj_7940;
+typedef struct Obj_7940 { char pad[0xC]; unsigned int flags; } Obj_7940;
 class NPC_7940 {
 public:
     VPAD32(a) VPAD16(b) VPAD8(c) VPAD2(d)
@@ -558,11 +558,11 @@ public:
     bool Busy() { return b2D && b2C && !b2E; }
 };
 
-typedef struct { char pad[4]; int begin; int end; char padC[8]; unsigned char b14; } Look_7AD0;
+typedef struct Look_7AD0 { char pad[4]; int begin; int end; char padC[8]; unsigned char b14; } Look_7AD0;
 
-typedef struct { char pad[4]; unsigned int magic; } Obj_7AD0;
+typedef struct Obj_7AD0 { char pad[4]; unsigned int magic; } Obj_7AD0;
 
-typedef struct { void* vtable; char pad[0x20]; Actor_7AD0* actor; unsigned char flag; } Msg_7AD0;
+typedef struct Msg_7AD0 { void* vtable; char pad[0x20]; Actor_7AD0* actor; unsigned char flag; } Msg_7AD0;
 
 typedef struct cNPC_7AD0 {
     char pad[0x30];
@@ -857,7 +857,7 @@ struct ActV {
     virtual void s28();
     virtual int s29();
 };
-typedef struct { char pad[0x14]; unsigned char used; char pad15[3]; } LookSlot;
+typedef struct LookSlot { char pad[0x14]; unsigned char used; char pad15[3]; } LookSlot;
 typedef struct Actor : ActV {
     char pad4[0x8];
     int id;
@@ -912,7 +912,7 @@ typedef struct Npc : NpcV {
     char pad1C8[0x1D0 - 0x1C8];
     int u1D0;
 } Npc;
-typedef struct {
+typedef struct Msg {
     void *vt;
     char pad4[0x20];
     int id;
@@ -1103,9 +1103,9 @@ void cNetworkTransferNpc_Get(void* p, void* npc);
 void cMessage_SetTransportFlags(void* p, int v);
 }
 class Snd_8350 { public: VPAD16(a) VPAD4(b) virtual void Stop(); };
-typedef struct { char pad[0x58]; Snd_8350* snd; } Ctl_8350;
-typedef struct { char pad[0x30]; Ctl_8350* ctl; } NPC_8350;
-typedef struct { void* vt; char pad[0x20]; int x24; } Ev_8350;
+typedef struct Ctl_8350 { char pad[0x58]; Snd_8350* snd; } Ctl_8350;
+typedef struct NPC_8350 { char pad[0x30]; Ctl_8350* ctl; } NPC_8350;
+typedef struct Ev_8350 { void* vt; char pad[0x20]; int x24; } Ev_8350;
 #pragma opt_common_subs off
 static inline void Ev_Init(Ev_8350* p, Ctl_8350* c)
 {

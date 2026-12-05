@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002128A0 */
+/* merge_units: begin cPathedGOBJ_PathedGobjDeleteCallback */
 #pragma push /* merge_units */
 #include "types.h"
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -16,7 +16,7 @@ extern unsigned char D_005723C8;
 
 #pragma push
 #pragma opt_common_subs off
-void func_002128A0(void) {
+void cPathedGOBJ_PathedGobjDeleteCallback(void) {
     struct { char pad10[4]; int f14; int f18[2]; } sl;
     int temp_v0;
     int temp_v0_2;
@@ -37,11 +37,11 @@ void func_002128A0(void) {
 #pragma pop
 static inline void merge_flush_func_002128A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002128A0 */
+/* merge_units: end cPathedGOBJ_PathedGobjDeleteCallback */
 
 /* merge_units: begin func_00212920 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int unk4; char pad[4]; unsigned char unkC; char pad2[0x1F]; } NetInit;
+typedef struct NetInit { int unk0; int unk4; char pad[4]; unsigned char unkC; char pad2[0x1F]; } NetInit;
 
 extern int D_004F5480;
 extern int NetRegisterObjectStart(void);
@@ -50,7 +50,7 @@ extern int NetRegisterStructure(int* handle, char* name, int n);
 extern void NetRegisterRemoteObjectCallback(int handle, void (*a)(), void (*b)(), void (*c)());
 extern void cPathedGOBJ_PathedGobjCreationCallback();
 extern void cPathedGOBJ_PathedGobjUpdateCallback();
-extern void func_002128A0();
+extern void cPathedGOBJ_PathedGobjDeleteCallback();
 
 /* Initializes the network service, opens the named handle and registers its callbacks. */
 void cPathedGOBJ_InitNet(void)
@@ -67,7 +67,7 @@ void cPathedGOBJ_InitNet(void)
     if (NetRegisterStructure(&handle, "NetPathedGobj", 0x20))
         return;
     D_004F5480 = handle;
-    NetRegisterRemoteObjectCallback(handle, cPathedGOBJ_PathedGobjCreationCallback, cPathedGOBJ_PathedGobjUpdateCallback, func_002128A0);
+    NetRegisterRemoteObjectCallback(handle, cPathedGOBJ_PathedGobjCreationCallback, cPathedGOBJ_PathedGobjUpdateCallback, cPathedGOBJ_PathedGobjDeleteCallback);
 }
 static inline void merge_flush_func_00212920(void) {} /* merge_units */
 #pragma pop /* merge_units */

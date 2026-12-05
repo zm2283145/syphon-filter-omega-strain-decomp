@@ -34,7 +34,7 @@ typedef struct E4Rid {
     char orientation[0x50];
     unsigned char dirty;
 } E4Rid;
-typedef struct { Q a; Q b; } E4Pair;
+typedef struct E4Pair { Q a; Q b; } E4Pair;
 extern E4Rid* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(void* root);
 extern void* VecCurve_GetPrevious(void* o);
 extern void cVector_opAssign(void* dst, void* src);

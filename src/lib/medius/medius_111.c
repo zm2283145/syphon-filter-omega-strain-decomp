@@ -24,7 +24,7 @@ int MediusGetSystemMessageCallback(void) {
 /* merge_units: end medius_4684F0 */
 
 /* merge_units: begin medius_468500 */
-typedef struct { int x0, x4, x8, xC, x10; int (*x14)(void); int x18, x1C; } P00468500;
+typedef struct P00468500 { int x0, x4, x8, xC, x10; int (*x14)(void); int x18, x1C; } P00468500;
 extern short D_00497CC0;
 unsigned int D_00497D60[1] = { 0x0 };
 extern int D_00497D70;

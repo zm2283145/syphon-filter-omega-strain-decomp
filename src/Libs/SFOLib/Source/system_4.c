@@ -58,7 +58,7 @@ static inline void merge_flush_func_003CB590(void) {} /* merge_units */
 
 /* merge_units: begin func_003CB5C0 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } TB5C0;
+typedef struct TB5C0 { int m0; void* m4; } TB5C0;
 #if 0 /* merge_units */
 extern void std_tree_pair_cSystemPtr_value_compare_destroy(TB5C0* t, void* n);
 #endif /* merge_units */

@@ -92,8 +92,8 @@ static inline void merge_flush_func_0014AB70(void) {} /* merge_units */
 #include "types.h"
 #include "vslot_pad.h"
 
-typedef struct { char pad[0x2C]; unsigned char x2C; unsigned char x2D; unsigned char x2E; char pad2[0x3469 - 0x2F]; unsigned char disguise; } Ctl_AC90;
-typedef struct { char pad[0x30]; Ctl_AC90* ctl; } NPC_AC90;
+typedef struct Ctl_AC90 { char pad[0x2C]; unsigned char x2C; unsigned char x2D; unsigned char x2E; char pad2[0x3469 - 0x2F]; unsigned char disguise; } Ctl_AC90;
+typedef struct NPC_AC90 { char pad[0x30]; Ctl_AC90* ctl; } NPC_AC90;
 extern unsigned char g_IsMultiplayer;
 extern void cNetNPCMsgs_SendMessage(Ctl_AC90* c, int id, int kind, int v, int a, int b, int d);
 void cNPC_SetHasDisguise(NPC_AC90* self, unsigned char v, int send)
@@ -113,7 +113,7 @@ static inline void merge_flush_func_0014AC90(void) {}
 
 /* merge_units: begin func_0014AD30 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct NPC_AD30 {
     char pad00[0x30];
     void* owner;
     char pad34[0x98 - 0x34];
@@ -147,7 +147,7 @@ static inline void merge_flush_func_0014AD30(void) {}
 
 /* merge_units: begin func_0014AE30 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0x30]; int netId; char pad1[0x64]; int timer; char pad2[0xA5]; unsigned char rest : 7; unsigned char active : 1; } NpcB;
+typedef struct NpcB { char pad0[0x30]; int netId; char pad1[0x64]; int timer; char pad2[0xA5]; unsigned char rest : 7; unsigned char active : 1; } NpcB;
 #if 0 /* merge_units */
 extern void cNetNPCMsgs_SendMessage(int id, int ev, int a, int b, int c, int d, int e);
 #endif /* merge_units */
@@ -195,9 +195,9 @@ static inline void merge_flush_func_0014AEC0(void) {}
 
 /* merge_units: begin func_0014AF30 */
 #pragma push /* merge_units */
-typedef struct { int pad[2]; void** items; } Reg_0014AF30;
-typedef struct { char pad[0x58]; int id; } Ai_0014AF30;
-typedef struct { char pad[0x1B0]; Ai_0014AF30* ai; } NPC_0014AF30;
+typedef struct Reg_0014AF30 { int pad[2]; void** items; } Reg_0014AF30;
+typedef struct Ai_0014AF30 { char pad[0x58]; int id; } Ai_0014AF30;
+typedef struct NPC_0014AF30 { char pad[0x1B0]; Ai_0014AF30* ai; } NPC_0014AF30;
 extern Reg_0014AF30* D_004FFBE0;
 void* cNPC_GetDestinationNode(NPC_0014AF30* self)
 {
@@ -214,9 +214,9 @@ static inline void merge_flush_func_0014AF30(void) {}
 
 /* merge_units: begin func_0014AF60 */
 #pragma push /* merge_units */
-typedef struct { int pad[2]; void** items; } Reg_0014AF60;
-typedef struct { char pad[0x50]; int id; } Ai_0014AF60;
-typedef struct { char pad[0x1B0]; Ai_0014AF60* ai; } NPC_0014AF60;
+typedef struct Reg_0014AF60 { int pad[2]; void** items; } Reg_0014AF60;
+typedef struct Ai_0014AF60 { char pad[0x50]; int id; } Ai_0014AF60;
+typedef struct NPC_0014AF60 { char pad[0x1B0]; Ai_0014AF60* ai; } NPC_0014AF60;
 #if 0 /* merge_units */
 extern Reg_0014AF60* D_004FFBE0;
 #endif /* merge_units */
@@ -239,9 +239,9 @@ static inline void merge_flush_func_0014AF60(void) {}
 
 /* merge_units: begin func_0014AF90 */
 #pragma push /* merge_units */
-typedef struct { int pad[2]; void** items; } Reg_0014AF90;
-typedef struct { char pad[0x4C]; int id; } Ai_0014AF90;
-typedef struct { char pad[0x1B0]; Ai_0014AF90* ai; } NPC_0014AF90;
+typedef struct Reg_0014AF90 { int pad[2]; void** items; } Reg_0014AF90;
+typedef struct Ai_0014AF90 { char pad[0x4C]; int id; } Ai_0014AF90;
+typedef struct NPC_0014AF90 { char pad[0x1B0]; Ai_0014AF90* ai; } NPC_0014AF90;
 #if 0 /* merge_units */
 extern Reg_0014AF90* D_004FFBE0;
 #endif /* merge_units */

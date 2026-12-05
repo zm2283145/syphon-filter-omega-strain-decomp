@@ -5,10 +5,10 @@
  */
 
 /* merge_units: begin medius_310C30 */
-typedef struct { int child; char pad[0x20C]; int f210; } ScfNode_C30;
+typedef struct ScfNode_C30 { int child; char pad[0x20C]; int f210; } ScfNode_C30;
 extern int rt_memory_free(void *pp);
 extern int RtXml_DestroyParser(int child);
-int func_00310C30(ScfNode_C30 *o)
+int UPnP_DestroyXmlParser(ScfNode_C30 *o)
 {
     ScfNode_C30 *h = 0;
     int ret = 5;
@@ -32,7 +32,7 @@ int func_00310C30(ScfNode_C30 *o)
 
 extern int RtXml_Parse(int, int, int, int);
 
-int func_00310C90(int a0, int a1, int a2, int a3) {
+int UPnP_ParseXml(int a0, int a1, int a2, int a3) {
     int v0;
     int cond;
 
@@ -51,13 +51,13 @@ ret:
 /* merge_units: end medius_310C90 */
 
 /* merge_units: begin medius_310CC0 */
-extern int func_00311188(int h);
-int func_00310CC0(int* h, unsigned char* out)
+extern int RtXml_IsParseComplete(int h);
+int UPnP_IsParseComplete(int* h, unsigned char* out)
 {
     int ret = 5;
     if (h == 0) return ret;
     if (out == 0) return ret;
-    *out = func_00311188(*h);
+    *out = RtXml_IsParseComplete(*h);
     return 0;
 }
 /* merge_units: end medius_310CC0 */

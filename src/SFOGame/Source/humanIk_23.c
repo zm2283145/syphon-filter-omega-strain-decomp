@@ -1,431 +1,285 @@
 /*
- * SFOGame/Source/humanIk: 1 file, 001D4EB0
+ * SFOGame/Source/humanIk: 5 files, 001D8A60-001DB7A0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001D4EB0 */
+/* merge_units: begin func_001D8A60 */
+#pragma push /* merge_units */
+#include "types.h"
+typedef struct T1D8 { int a[8]; } T1D8;
+extern void cQuatVec_GetUnit(T1D8* t);
+#if 0 /* merge_units */
+extern void cIkTarget_ctor(void* d, T1D8* s, int f);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct QPair8AE0; /* merge_units */
+#pragma pop /* merge_units */
+struct QPair8AE0* cIkTarget_ctor(struct QPair8AE0* dst, struct QPair8AE0* src, char c); /* merge_units */
+#define cIkTarget_ctor(a0, a1, a2) ((void)cIkTarget_ctor((void *)(a0), (void *)(a1), (char)(a2))) /* merge_units */
+
+typedef struct O1D8 { int unk0; char pad[0xC]; char e[6][0x60]; } O1D8;
+#pragma opt_loop_invariants off
+O1D8* cArray_FixedCapacity_cIkTarget_LeftRight_6_ctor(O1D8* p)
+{
+    char* q;
+    p->unk0 = 0;
+    q = p->e[0];
+    do {
+        T1D8 a;
+        T1D8 b;
+        cQuatVec_GetUnit(&a);
+        cIkTarget_ctor(q, &a, -1);
+        cQuatVec_GetUnit(&b);
+        cIkTarget_ctor(q + 0x30, &b, -1);
+        q += 0x60;
+    } while (q != (char*)p + 0x250);
+    return p;
+}
+#undef cIkTarget_ctor /* merge_units */
+static inline void merge_flush_func_001D8A60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001D8A60 */
+
+/* merge_units: begin func_001D8AE0 */
+#pragma push /* merge_units */
+typedef struct QPair8AE0 { Q a; Q b; char c; } QPair8AE0;
+#pragma peephole off
+QPair8AE0* cIkTarget_ctor(QPair8AE0* dst, QPair8AE0* src, char c)
+{
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->c = c;
+    return dst;
+}
+#pragma peephole reset
+static inline void merge_flush_func_001D8AE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001D8AE0 */
+
+/* merge_units: begin func_001D8B10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-class cVector;
-struct CallCopy {};
-extern "C" cVector* cVector_ctor_cVectorR(cVector*, const cVector*);
-static inline cVector* CtorP(cVector* t, const cVector* s) { cVector_ctor_cVectorR(t, s); return t; }
-#include "types.h"
-typedef __int128 u_long128;
-#pragma inline_depth(10)
-#pragma peephole on
-#pragma opt_propagation off
+#pragma always_inline on
+#pragma inline_depth(8)
 
-#pragma opt_dead_assignments off
+extern "C" {
+float COS(float);
+float SIN(float);
+}
 
 class cVector {
 public:
     float x, y, z, w;
     cVector() {}
-    cVector(const cVector* ps) { cVector_ctor_cVectorR(this, ps); cVector* t = this; (void)t; }
-    cVector& operator=(const cVector& o) { cVector* pd = this; const cVector* ps = &o; u_long128 q; asm volatile { lq q, 0(ps); sq q, 0(pd) } return *this; }
-    cVector(const cVector* b, int) { cVector* q1 = this; asm volatile { lqc2 vf1, 0x0(b); vmulax.xyzw ACC, vf0, vf0x; vmsubw.xyzw vf1, vf1, vf0w; sqc2 vf1, 0x0(q1) } }
-    cVector(const cVector* a, const cVector* b) { cVector* pr = this; asm volatile { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(b); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(pr) } }
-    cVector(const cVector& source) { const cVector* s = &source; u_long128 reg; asm volatile { lq reg, 0(s); sq reg, 0(this) } }
-    cVector operator-() const
-    {
-        cVector l0;
-        cVector* q1 = &l0;
-        const cVector* b = this;
-        asm volatile {
-            lqc2 vf1, 0x0(b)
-            vmulax.xyzw ACC, vf0, vf0x
-            vmsubw.xyzw vf1, vf1, vf0w
-            sqc2 vf1, 0x0(q1)
-        }
-        return l0;
-    }
-    cVector& operator+=(const cVector& v)
-    {
-        cVector* t = this;
-        const cVector* o = &v;
-        asm volatile {
-            lqc2 vf1, 0x0(t)
-            lqc2 vf2, 0x0(o)
-            vadd.xyz vf1, vf1, vf2
-            sqc2 vf1, 0x0(t)
-        }
-        return *this;
-    }
-    cVector& operator-=(const cVector& v) { cVector* t = this; cVector n; cVector m(&v, 0); n = m; return *t += n; }
-    cVector operator-(const cVector& v) const
-    {
-        cVector r; r.SubOf(this, &v);
-        
-        return r;
-    }
-    void SubOf(const cVector* a, const cVector* b) { asm volatile { lqc2 vf1, 0x0(a); lqc2 vf2, 0x0(b); vsub.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(this) } }
-    cVector operator+(const cVector& v) const
-    {
-        cVector r;
-        cVector* pr = &r;
-        const cVector* a = this;
-        const cVector* b = &v;
-        asm volatile {
-            lqc2 vf1, 0x0(a)
-            lqc2 vf2, 0x0(b)
-            vadd.xyzw vf1, vf1, vf2
-            sqc2 vf1, 0x0(pr)
-        }
-        return r;
-    }
-    cVector operator*(float s) const
-    {
-        cVector r;
-        cVector* pr = &r;
-        const cVector* a = this;
-        int t;
-        // VU0 scale; noreorder keeps mfc1/qmtc2 back-to-back (no hazard nop), as in retail
-        asm volatile {
-            .set noreorder
-            lqc2 vf1, 0x0(a)
-            mfc1 t, s
-            qmtc2.ni t, vf2
-            vmulx.xyzw vf1, vf1, vf2x
-            sqc2 vf1, 0x0(pr)
-            .set reorder
-        }
-        return *pr;
-    }
-    friend cVector operator*(float s, const cVector& v)
-    {
-        cVector r;
-        cVector* pr = &r;
-        const cVector* a = &v;
-        u_long128 t = 0;
-        asm volatile {
-            .set noreorder
-            lqc2 vf1, 0x0(a)
-            mfc1 t, s
-            qmtc2.ni t, vf2
-            vmulx.xyzw vf1, vf1, vf2x
-            sqc2 vf1, 0x0(pr)
-            .set reorder
-        }
-        return r;
-    }
-    cVector& SetSub(const cVector& a, const cVector& b) { Set(cVector(&a, &b)); return *this; }
-    void Set(const cVector& o) { cVector* pd = this; const cVector* ps = &o; u_long128 q; asm volatile { lq q, 0(ps); sq q, 0(pd) } }
-    void Set2(const cVector& o) { const cVector* ps = &o; u_long128 q; asm volatile { lq q, 0(ps); sq q, 0(this) } }
-    cVector& Set3(const cVector& o) { cVector* pd = this; const cVector* ps = &o; u_long128 q; asm volatile { lq q, 0(ps); sq q, 0(pd) } return *pd; }
-    cVector& SetSub2(const cVector& a, const cVector& b) { cVector* t = this; cVector r(&a, &b); *t = r; return *t; }
-    cVector& SetSub3(const cVector& a, const cVector& b) { return *this = a - b; }
-    float Length() const
-    {
-        float len = 0.0f;
-        const cVector* v = this;
-        int t;
-        asm volatile {
-            lqc2 vf1, 0x0(v)
-            vmul.xyz vf2, vf1, vf1
-            vmulax.w ACC, vf0, vf2x
-            vmadday.w ACC, vf0, vf2y
-            vmaddz.w vf3, vf0, vf2z
-            vsqrt Q, vf3w
-            vwaitq
-            vaddq.x vf4, vf0, Q
-            qmfc2.ni t, vf4
-            mtc1 t, len
-        }
-        return len;
-    }
-    cVector& Normalize()
-    {
-        cVector* refThis = this;
-        asm volatile {
-            lqc2 vf1, 0x0(refThis)
-            vmul.xyz vf2, vf1, vf1
-            vmulax.w ACC, vf0, vf2x
-            vmadday.w ACC, vf0, vf2y
-            vmaddz.w vf3, vf0, vf2z
-            vrsqrt Q, vf0w, vf3w
-            vwaitq
-            vmulq.xyz vf1, vf1, Q
-            sqc2 vf1, 0x0(refThis)
-        }
-        return *this;
-    }
+    cVector(float ax, float ay, float az, float aw) { x = ax; y = ay; z = az; w = aw; }
+    cVector(const cVector& o) { cVector* d = this; const cVector* s = &o; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
+    cVector& operator=(const cVector& o) { cVector* d = this; const cVector* s = &o; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+
+class cEulerAngle_T {
+public:
+    float x, y, z;
+    unsigned pad;
+    cEulerAngle_T(float ax, float ay, float az) { x = ax; y = ay; z = az; }
 } __attribute__((aligned(16)));
 
 class cQuaternion {
 public:
     float x, y, z, w;
-    bool NearId2() const { const cQuaternion* p = this; float d = 1.0f - p->w; float r = 0.0f; asm { abs.s r, d } return r <= 1e-7f; }
+    cQuaternion() {}
+    cQuaternion(const cQuaternion& o) { cQuaternion* d = this; const cQuaternion* s = &o; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
+    cQuaternion& operator=(const cQuaternion& o) { cQuaternion* d = this; const cQuaternion* s = &o; __int128 t; __asm__ volatile("lq %0, 0x0(%0); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "0"(s) : "memory"); return *this; }
+    cQuaternion(const cEulerAngle_T& e)
+    {
+        float hx = 0.5f * e.x;
+        float hy = 0.5f * e.y;
+        float hz = 0.5f * e.z;
+        float cx = COS(hx);
+        float cy = COS(hy);
+        float cz = COS(hz);
+        float sx = SIN(hx);
+        float sy = SIN(hy);
+        float sz = SIN(hz);
+        float cycz = cy * cz;
+        float sysz = sy * sz;
+        float sycz = sy * cz;
+        float cysz = cy * sz;
+        w = cx * cycz - sx * sysz;
+        x = sx * cycz - cx * sysz;
+        y = cx * sycz + sx * cysz;
+        z = cx * cysz + sx * sycz;
+    }
 } __attribute__((aligned(16)));
 
-struct cMatrix { float m[4][4]; } __attribute__((aligned(16)));
-struct cPose {
-    char pad0[0x10];
+class cQuatVec {
+public:
     cQuaternion rot;
-    cVector pos;
+    cVector trans;
+    cQuatVec(const cQuaternion& r, const cVector& t) : rot(r), trans(t) {}
 };
 
-struct cBoneIk {
-    char pad0[0x50];
-    cQuaternion ikAnimRot;
-    cVector ikAnimPos;
-    char pad70[0x20];
-    cQuaternion lookAtRot;
-    cVector lookAtPos;
-    char padB0[0x20];
-    cPose limbPose;
+class cIkTarget {
+public:
+    cQuatVec mTransform;
+    signed char mParentBoneId;
+    cIkTarget(const cQuatVec& t, signed char bone) : mTransform(t), mParentBoneId(bone) {}
 };
 
-struct cHandTarget {
-    char pad0[0x120];
-    cVector pos;
+class cIkTarget_LeftRight {
+public:
+    cIkTarget mLeft;
+    cIkTarget mRight;
 };
 
-struct cHumanIkRoutine {
-    char pad0[0x250];
-    cQuaternion q250;
-    cQuaternion& GetQ() { return q250; }
-    cQuaternion* GetQP() { return &q250; }
-    char pad260[0x490 - 0x260];
-    cVector v490;
-    cHandTarget h4A0;
-    char pad5D0[0x660 - 0x5D0];
-    cHandTarget h660;
+class cWeaponSlotPair {
+public:
+    signed char a, b;
+    cWeaponSlotPair(signed char x, signed char y) { a = x; b = y; }
 };
 
-static inline bool IsNearIdentity(const cQuaternion& cQuaternion) { float d = 1.0f - cQuaternion.w; float r = 0.0f; asm { abs.s r, d } return r <= 1e-7f; }
+class cWeaponSlotTransitionTable;
+struct cIter { int n; };
 
-static inline bool IsNearIdentityP(const cQuaternion* qq) { float d = 1.0f - qq->w; float r = 0.0f; asm { abs.s r, d } return r <= 1e-7f; }
-static inline const cQuaternion& Ref(const cQuaternion& x) { return x; }
-static inline bool IsNearIdentityR(const cQuaternion& x) { const cQuaternion* qq = &x; float d = 1.0f - qq->w; float r = 0.0f; asm { abs.s r, d } return r <= 1e-7f; }
 extern "C" {
-cVector* cVector_Transform_cQuaternionR_cVectorR(cVector*, const cQuaternion*, const cVector*);
-extern cBoneIk D_004F40B0;
-extern cBoneIk D_004F41B0;
-extern cBoneIk UpperBodyNodeTable[];
-cVector* cVector_InverseTranslate(cVector*, const cVector*);
-cVector* cVector_InverseRotate_cQuaternionR(cVector*, const cQuaternion*);
-extern cBoneIk D_004F46B0;
+void cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Find(cIter* out, cWeaponSlotTransitionTable* m, const cWeaponSlotPair* k);
+void cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_End(cIter* out, cWeaponSlotTransitionTable* m);
+int cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Iterator_opEq(const cIter* a, const cIter* b);
+#if 0 /* merge_units */
+void cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Add(cWeaponSlotTransitionTable* m, const cWeaponSlotPair* k, const cIkTarget_LeftRight* v);
+#endif /* merge_units */
+struct IkBytePair; /* merge_units */
+struct SegPair; /* merge_units */
+unsigned char cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Add(void* m, IkBytePair* k, SegPair* v); /* merge_units */
+#define cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Add(a0, a1, a2) ((void)cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Add((void *)(a0), (IkBytePair *)(a1), (SegPair *)(a2))) /* merge_units */
+
+extern cWeaponSlotTransitionTable* D_004F2D88;
 }
 
-static inline cVector XformPt(const cVector& v, const cQuaternion& rot, const cVector& pos)
+class cWeaponSlotTransitionTable;
+
+#define H 1.5707964f
+#define H3 4.712389f
+#define T cIkTarget(cQuatVec(cQuaternion(cEulerAngle_T(0.0f, -H, H3)), cVector(0.0f, 2.0f, 1.5f, 1.0f)), 5)
+struct cIkTarget_LeftRight_Mem;
+extern "C" cIkTarget_LeftRight* cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetR_cIkTargetR(cIkTarget_LeftRight_Mem* self, const cIkTarget& l, const cIkTarget& r);
+struct cIkTarget_LeftRight_Mem {
+    char b[0x60];
+    cIkTarget_LeftRight_Mem() {}
+    cIkTarget_LeftRight_Mem* Self() { return this; }
+    cIkTarget_LeftRight_Mem(int) { cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetR_cIkTargetR(this, T, T); }
+} __attribute__((aligned(16)));
+#define P (*cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetR_cIkTargetR(cIkTarget_LeftRight_Mem().Self(), T, T))
+#define K cWeaponSlotPair
+
+extern "C" cWeaponSlotTransitionTable* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_Add_WithRedundancyCheck(cWeaponSlotTransitionTable* t, const cWeaponSlotPair& k, const cIkTarget_LeftRight& v);
+static inline cWeaponSlotTransitionTable* Fin(cWeaponSlotTransitionTable* t, const cWeaponSlotPair& k, const cIkTarget_LeftRight_Mem& v)
 {
-    cVector tmp;
-    return cVector(cVector_Transform_cQuaternionR_cVectorR(cVector_ctor_cVectorR(&tmp, &v), &rot, &pos));
+    cIter i1;
+    cIter i2;
+    cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Find(&i1, t, &k);
+    cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_End(&i2, t);
+    if (cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Iterator_opEq(&i1, &i2)) {
+        cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Add(t, &k, (const cIkTarget_LeftRight*)&v);
+    }
+    return t;
 }
+#define AW cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_Add_WithRedundancyCheck
 
-
-static inline cVector Sb(const cVector& a, const cVector& b) { return cVector(&a, &b); }
-static inline void Dz(const cVector& a) { cVector z(&a, 0); }
-static inline cVector R0(const cVector& a) { return a; }
-static inline void D2(const cVector& a) { Dz(a); }
-static inline void D3(const cVector& a) { D2(a); }
-static inline void D4(const cVector& a) { D3(a); }
-static inline void D5(const cVector& a) { D4(a); }
-#define DD D3
-static inline void Keep1(cVector& a) { cVector u2 = a; a = u2; }
-static inline cVector Sub1(const cVector& a, const cVector& b) { return a - b; }
-static inline cVector Add1(const cVector& a, const cVector& b) { return a + b; }
-static inline cVector Mul1(const cVector& a, float k) { return a * k; }
-static inline cVector XformPt1(const cVector& v, const cQuaternion& rot, const cVector& pos) { return XformPt(v, rot, pos); }
-static inline cVector XformPt2(const cVector& v, const cQuaternion& rot, const cVector& pos) { return XformPt1(v, rot, pos); }
-static inline cVector XformPt3(const cVector& v, const cQuaternion& rot, const cVector& pos) { return XformPt2(v, rot, pos); }
-static inline void SubEq1(cVector& a, const cVector& b, const cVector& c) { (a -= b) += c; }
-
-static inline cVector& Rotate(cVector& v, const cQuaternion& q)
+extern "C" void cDrawAndHolsterWeapon_ActionManager_InitWeaponSlotTransitionTable(void)
 {
-    cVector* pv = &v;
-    const cQuaternion* pq = &q;
-    asm volatile {
-        lqc2 vf1, 0x0(pv)
-        vmove.w vf6, vf1
-        vmr32.w vf1, vf0
-        lqc2 vf2, 0x0(pq)
-        vmove.w vf3, vf2
-        vsub.xyz vf3, vf0, vf2
-        vmul.xyzw vf4, vf2, vf1
-        vopmula.xyz ACC, vf2, vf1
-        vmaddaw.xyz ACC, vf1, vf2w
-        vopmsub.xyz vf5, vf1, vf2
-        vsubaz.w ACC, vf4, vf4z
-        vmsubay.w ACC, vf0, vf4y
-        vmsubx.w vf5, vf0, vf4x
-        vopmula.xyz ACC, vf5, vf3
-        vmaddaw.xyz ACC, vf5, vf3w
-        vmaddaw.xyz ACC, vf3, vf5w
-        vopmsub.xyz vf6, vf3, vf5
-        sqc2 vf6, 0x0(pv)
-    }
-    return v;
+    (void)Fin(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(D_004F2D88,
+        K(0, 6), P), K(2, 6), P), K(3, 6), P), K(4, 6), P), K(5, 6), P), K(0, 2), P), K(0, 3), P), K(0, 4), P),
+        K(0, 5), P), K(2, 3), P), K(2, 4), P), K(2, 5), P), K(3, 4), P), K(3, 5), P), K(4, 5), cIkTarget_LeftRight_Mem(0));
 }
-
-static inline cVector MulT(const cVector& v, float s)
-{
-    int t; cVector r; cVector* pr = &r; const cVector* a = &v;
-    asm volatile {
-        .set noreorder
-        lqc2 vf1, 0x0(a)
-        mfc1 t, s
-        qmtc2.ni t, vf2
-        vmulx.xyzw vf1, vf1, vf2x
-        sqc2 vf1, 0x0(pr)
-        .set reorder
-    }
-    return r;
-}
-
-static inline cVector& Translate(cVector& v, const cVector& t)
-{
-    float* pw = &v.w;
-    float w = *pw;
-    if (1.0f == w) {
-        v += t;
-    } else {
-        cVector s = MulT(t, w);
-        v += s;
-        float* pw2 = &v.w;
-        *pw2 = s.w;
-    }
-    return v;
-}
-
-static inline cVector& InverseTranslate(cVector& v, const cVector& t) { return *cVector_InverseTranslate(&v, &t); }
-static inline cVector& InverseRotate(cVector& v, const cQuaternion& q) { return *cVector_InverseRotate_cQuaternionR(&v, &q); }
-
-static inline signed char RefBone(unsigned char m)
-{
-    if (m == 10 || m == 11) {
-        return 14;
-    } else if (m == 12 || m == 16) {
-        return 0;
-    } else {
-        return 0;
-    }
-}
-
-extern "C" unsigned char cHumanIkRoutine_CalculateRightWristTargetPos_SkelSpace(cHumanIkRoutine* self, cVector& rWristTargetPos_SkelSpace, unsigned char iMode)
-{
-    unsigned char wasCalculated = 0;
-    switch (iMode) {
-    case 4:
-    case 5:
-    case 23: {
-        cBoneIk& rWristIk = D_004F46B0;
-        cBoneIk& headIk = D_004F40B0;
-        cBoneIk& rShoulderIk = D_004F41B0;
-        const cVector& rWristPos_BaseIk = rWristIk.ikAnimPos;
-        const cVector& headPos_BaseIk = headIk.ikAnimPos;
-        const cVector& headPos_LookAt = headIk.lookAtPos;
-        const cVector& rShoulderPos_BaseIk = rShoulderIk.ikAnimPos;
-        const cVector& rShoulderPos_LookAt = rShoulderIk.lookAtPos;
-        cVector rWristPos_LookAt(rWristPos_BaseIk);
-        (rWristPos_LookAt -= headPos_BaseIk) += headPos_LookAt;
-        float armExtension = cVector().SetSub(rWristPos_BaseIk, rShoulderPos_BaseIk).Length();
-        cVector armDir((rWristPos_LookAt - rShoulderPos_LookAt).Normalize());
-        if (!IsNearIdentityR(self->q250)) {
-            cVector up;
-            cMatrix armMatrix;
-            cQuaternion gunRecoilAdditionalFraction;
-            if (0) {
-            up = armDir;
-            armMatrix.m[0][0] = 0.0f;
-            gunRecoilAdditionalFraction = self->q250;
-            up = Sb(armDir, headPos_LookAt); up = armDir * 2.0f; up = up + armDir;
-            Keep1(up);
-            }
-        }
-        rWristTargetPos_SkelSpace = rShoulderPos_LookAt + armDir * armExtension;
-        wasCalculated = 1;
-        break;
-    }
-    case 3: {
-        cBoneIk& rWristIk = D_004F46B0;
-        cBoneIk& headIk = D_004F40B0;
-        cBoneIk& rShoulderIk = D_004F41B0;
-        const cVector& rWristPos_BaseIk = rWristIk.ikAnimPos;
-        const cVector& headPos_BaseIk = headIk.ikAnimPos;
-        const cQuaternion& headRot_BaseIk = headIk.ikAnimRot;
-        const cVector& headPos_LookAt = headIk.lookAtPos;
-        const cQuaternion& headRot_LookAt = headIk.lookAtRot;
-        const cVector& rShoulderPos_BaseIk = rShoulderIk.ikAnimPos;
-        const cVector& rShoulderPos_LookAt = rShoulderIk.lookAtPos;
-        cQuaternion& q = self->q250;
-        float r = 0.0f; float d = 1.0f - q.w; asm { abs.s r, d } bool b = r <= 1e-7f;
-        cVector rWristPos_LookAt(rWristPos_BaseIk);
-        cQuaternion gunRecoilAdditionalFraction;
-        if (0) { gunRecoilAdditionalFraction = self->q250; R0(rWristPos_LookAt); Dz(rWristPos_LookAt); Dz(rWristPos_LookAt); D2(rWristPos_LookAt); D2(rWristPos_LookAt); }
-        Translate(Rotate(InverseRotate(InverseTranslate(rWristPos_LookAt, headPos_BaseIk), headRot_BaseIk), headRot_LookAt), headPos_LookAt);
-        float armExtension = (rWristPos_BaseIk - rShoulderPos_BaseIk).Length();
-        cVector armDir((rWristPos_LookAt - rShoulderPos_LookAt).Normalize());
-        rWristTargetPos_SkelSpace = rShoulderPos_LookAt + armExtension * armDir;
-        if (0) { DD(armDir); DD(armDir); DD(armDir); DD(armDir); DD(armDir); DD(armDir); DD(armDir); DD(armDir); DD(armDir); }
-        wasCalculated = 1;
-        break;
-    }
-    case 6:
-    case 7: {
-        cBoneIk& rWristIk = D_004F46B0;
-        cBoneIk& rShoulderIk = D_004F41B0;
-        const cVector& rWristPos_BaseIk = rWristIk.ikAnimPos;
-        const cVector& rShoulderPos_BaseIk = rShoulderIk.ikAnimPos;
-        const cVector& rShoulderPos_LookAt = rShoulderIk.lookAtPos;
-        cVector armVec(rWristPos_BaseIk - rShoulderPos_BaseIk);
-        rWristTargetPos_SkelSpace = rShoulderPos_LookAt + armVec;
-        wasCalculated = 1;
-        break;
-    }
-    case 10:
-    case 11:
-    case 12:
-    case 16: {
-        signed char refBone;
-        if (iMode == 10 || iMode == 11) {
-            refBone = 14;
-        } else if (iMode == 12 || iMode == 16) {
-            refBone = 0;
-        } else {
-            refBone = 0;
-        }
-        cBoneIk& rWristIk = D_004F46B0;
-        cBoneIk& refBoneIk = UpperBodyNodeTable[refBone];
-        const cVector& rWristPos_BaseIk = rWristIk.ikAnimPos;
-        const cVector& refBonePos_BaseIk = refBoneIk.ikAnimPos;
-        const cQuaternion& refBoneRot_BaseIk = refBoneIk.ikAnimRot;
-        const cVector& refBonePos_LookAt = refBoneIk.lookAtPos;
-        const cQuaternion& refBoneRot_LookAt = refBoneIk.lookAtRot;
-        switch (iMode) {
-        case 10:
-        case 11: {
-            cQuaternion& q = self->q250;
-            float d = 1.0f - q.w; float r = 0.0f; asm { abs.s r, d } bool b = r <= 1e-7f;
-            cQuaternion gunRecoilAdditionalFraction;
-            if (0) { gunRecoilAdditionalFraction = self->q250; R0(rWristTargetPos_SkelSpace); Dz(rWristTargetPos_SkelSpace); Dz(rWristTargetPos_SkelSpace); D2(rWristTargetPos_SkelSpace); D2(rWristTargetPos_SkelSpace); }
-            rWristTargetPos_SkelSpace = rWristPos_BaseIk;
-            Translate(Rotate(InverseRotate(InverseTranslate(rWristTargetPos_SkelSpace, refBonePos_BaseIk), refBoneRot_BaseIk), refBoneRot_LookAt), refBonePos_LookAt);
-            break;
-        }
-        case 12:
-        case 16:
-            rWristTargetPos_SkelSpace = rWristPos_BaseIk;
-            Translate(Rotate(InverseRotate(InverseTranslate(rWristTargetPos_SkelSpace, refBonePos_BaseIk), refBoneRot_BaseIk), refBoneRot_LookAt), refBonePos_LookAt);
-            break;
-        }
-        wasCalculated = 1;
-        break;
-    }
-    case 0: case 1: case 2: case 8: case 9: case 13: case 14: case 15:
-    case 17: case 18: case 19: case 20: case 21: case 22:
-        break;
-    case 24: {
-        cHandTarget& h = self->h660;
-        rWristTargetPos_SkelSpace = h.pos;
-        wasCalculated = 1;
-        break;
-    }
-    }
-    return wasCalculated;
-}
-static inline void merge_flush_func_001D4EB0(void) {} /* merge_units */
+#undef cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Add /* merge_units */
+static inline void merge_flush_func_001D8B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001D4EB0 */
+/* merge_units: end func_001D8B10 */
+
+/* merge_units: begin func_001DB7A0 */
+#pragma push /* merge_units */
+typedef struct Seg_B850 { __int128 a; __int128 b; signed char f; } Seg_B850;
+typedef struct T_B850 { Seg_B850 s0; Seg_B850 s1; } T_B850;
+#if 0 /* merge_units */
+T_B850* cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetLeftRightR(T_B850* d, T_B850* s); /* gsynth: defined below */
+#endif /* merge_units */
+T_B850 * cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetLeftRightR(); /* merge_units */
+
+/* cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Add (humanIk, mw38): map<IkBytePair,SegPair>::insert(make_pair(*k,*v)).second.
+   Inlined SegPair copy via volatile lq/sq asm + a dead address local. */
+typedef struct Seg { __int128 a; __int128 b; signed char f; } Seg;
+typedef struct SegPair { Seg s0; Seg s1; } SegPair;
+typedef struct IkBytePair { signed char a; signed char b; } IkBytePair;
+typedef struct IkPose { IkBytePair bp; SegPair sp; } IkPose;
+typedef struct InsRes { void* node; unsigned char inserted; } InsRes;
+void std_make_pair_cWeaponSlotPair_cIkTargetLeftRight(IkPose* d, IkBytePair bp, SegPair* s);
+void cDrawAndHolsterWeapon_ActionManager_cWeaponSlotPair_ctor(IkBytePair* d, IkBytePair* s);
+#if 0 /* merge_units */
+void cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetLeftRightR(SegPair* d, SegPair* s);
+#endif /* merge_units */
+T_B850 * cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetLeftRightR(); /* merge_units */
+
+
+void std_tree_pair_cWeaponSlotPair_value_compare_insert_one(InsRes* out, void* t, IkPose* k);
+static inline void GQ(void* d, const void* s) { __int128 q; __asm__ volatile("lq %0, 0(%2); sq %0, 0(%1)" : "=&r"(q) : "r"(d), "r"(s) : "memory"); }
+static inline __int128 GL(const void* s) { __int128 q; __asm__ volatile("lq %0, 0(%1)" : "=r"(q) : "r"(s) : "memory"); return q; }
+static inline void GS(void* d, __int128 q) { __asm__ volatile("sq %0, 0(%1)" : : "r"(q), "r"(d) : "memory"); }
+#pragma peephole off
+unsigned char cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Add(void* m, IkBytePair* k, SegPair* v)
+{
+    InsRes r;
+    IkPose p2;
+    IkPose p1;
+    SegPair tmp;
+    void* d0;
+    __int128 q0;
+    void* x1;
+    d0 = &tmp.s0.a;
+    q0 = GL(&v->s0.a);
+    x1 = &tmp; /* dead */
+    GS(d0, q0);
+    GQ(&tmp.s0.b, &v->s0.b);
+    tmp.s0.f = v->s0.f;
+    GQ(&tmp.s1.a, &v->s1.a);
+    GQ(&tmp.s1.b, &v->s1.b);
+    tmp.s1.f = v->s1.f;
+    std_make_pair_cWeaponSlotPair_cIkTargetLeftRight(&p1, *k, &tmp);
+    cDrawAndHolsterWeapon_ActionManager_cWeaponSlotPair_ctor(&p2.bp, &p1.bp);
+    cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetLeftRightR(&p2.sp, &p1.sp);
+    std_tree_pair_cWeaponSlotPair_value_compare_insert_one(&r, m, &p2);
+    return r.inserted;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001DB7A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001DB7A0 */
+
+/* merge_units: begin func_001DB850 */
+#pragma push /* merge_units */
+#pragma push
+#pragma peephole off
+#pragma opt_propagation off
+
+T_B850* cDrawAndHolsterWeapon_ActionManager_cIkTarget_LeftRight_ctor_cIkTargetLeftRightR(T_B850* d, T_B850* s)
+{
+    __int128 q0; __int128 t;
+    __int128 *s1, *d1, *s2, *d2, *s3, *d3;
+    q0 = s->s0.a;
+d1 = &d->s0.b;
+s1 = &s->s0.b;
+d2 = &d->s1.a; s2 = &s->s1.a; d3 = &d->s1.b; s3 = &s->s1.b;
+    d->s0.a = q0;
+    t = *s1; *d1 = t;
+    d->s0.f = s->s0.f;
+    t = *s2; *d2 = t;
+    t = *s3; *d3 = t;
+    d->s1.f = s->s1.f;
+    return d;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001DB850(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001DB850 */

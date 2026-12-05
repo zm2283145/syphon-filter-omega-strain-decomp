@@ -42,7 +42,7 @@ static inline void merge_flush_func_00354990(void) {} /* merge_units */
 
 /* merge_units: begin func_003549C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x6C]; char s6C[0xC]; char s78[0xC]; signed char a84; char pad85[3]; int a88; } S3549C0;
+typedef struct S3549C0 { char pad[0x6C]; char s6C[0xC]; char s78[0xC]; signed char a84; char pad85[3]; int a88; } S3549C0;
 extern int GuiAchievementScreen_Construct(int id);
 extern char* std_basic_string_char_char_traits_char_c_str(void* str);
 extern void* Gui_Manager(void);
@@ -70,8 +70,8 @@ static inline void merge_flush_func_003549C0(void) {} /* merge_units */
 /* merge_units: begin func_00354A70 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { unsigned short a0; unsigned short a2; short pad4; unsigned short a6; unsigned short a8; } E354A70;
-typedef struct { char pad[0x94]; unsigned char a94; char pad95[0x1AB]; int a240; } S354A70;
+typedef struct E354A70 { unsigned short a0; unsigned short a2; short pad4; unsigned short a6; unsigned short a8; } E354A70;
+typedef struct S354A70 { char pad[0x94]; unsigned char a94; char pad95[0x1AB]; int a240; } S354A70;
 extern "C" {
 void* Gui_Canvas(void);
 #if 0 /* merge_units */
@@ -108,7 +108,7 @@ static inline void merge_flush_func_00354A70(void) {} /* merge_units */
 
 enum { MODE_0, MODE_1, MODE_2 };
 
-typedef struct { int id; char pad4[4]; unsigned char state; char pad9[0x1C - 9]; } E4B50;
+typedef struct E4B50 { int id; char pad4[4]; unsigned char state; char pad9[0x1C - 9]; } E4B50;
 
 struct L4B50 {
     int a0;
@@ -118,7 +118,7 @@ struct L4B50 {
     int size() const { return count; }
 };
 
-typedef struct { char pad0[0x48]; void* tbl; char pad4C[0x84 - 0x4C]; unsigned char kind; char pad85[3]; int arg; } O4B50;
+typedef struct O4B50 { char pad0[0x48]; void* tbl; char pad4C[0x84 - 0x4C]; unsigned char kind; char pad85[3]; int arg; } O4B50;
 
 extern "C" char g_Game[];
 extern "C" const char* D_0048C160[];

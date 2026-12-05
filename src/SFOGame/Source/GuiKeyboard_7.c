@@ -36,7 +36,7 @@ Rel* std_vector_GuiWidgetPtr_ctor(Rel* r) {
 
 /* merge_units: begin func_0032D750 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x14]; char set[1]; } Mgr32D750;
+typedef struct Mgr32D750 { char p0[0x14]; char set[1]; } Mgr32D750;
 extern void* Gui_Canvas(void);
 extern Mgr32D750* Gui_Manager(void);
 extern void cLList_GuiWidgetPtr_Find(int* it, void* set, int* key);

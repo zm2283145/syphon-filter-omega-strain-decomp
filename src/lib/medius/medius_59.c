@@ -40,7 +40,7 @@ int rt_msg_client_calc_connect_aux_udp_msg_size(short* p) {
 /* merge_units: end medius_2FED08 */
 
 /* merge_units: begin medius_2FED28 */
-typedef struct { unsigned char a; unsigned char pad; unsigned short b; } H2FED28;
+typedef struct H2FED28 { unsigned char a; unsigned char pad; unsigned short b; } H2FED28;
 extern unsigned char D_004908EC;
 extern int rt_msg_client_is_valid_channel(void);
 extern int rt_msg_client_set_header(char *, H2FED28 *, unsigned short *);

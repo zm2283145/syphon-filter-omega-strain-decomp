@@ -35,7 +35,7 @@ int _sceCdSC(int cmd,int *out){
 /* merge_units: end func_00119180 */
 
 /* merge_units: begin func_00119230 */
-typedef struct { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
+typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
 extern int D_00487890;
 extern int D_004878A4;
 extern int D_004878A0;
@@ -314,13 +314,13 @@ int sceCdDiskReady(int mode)
 /* merge_units: end func_00119708 */
 
 /* merge_units: begin func_00119910 */
-typedef struct {
+typedef struct CdRMode {
     unsigned char trycount;
     unsigned char spindlctrl;
     unsigned char datapattern;
     unsigned char pad;
 } CdRMode;
-typedef struct {
+typedef struct CdReadCmd {
     int lsn;
     int sectors;
     void *buf;

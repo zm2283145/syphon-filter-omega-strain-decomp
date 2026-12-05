@@ -33,10 +33,10 @@ static inline void merge_flush_func_00175BC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00175BF0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; void* inv; } Hum_5BF0;
-typedef struct { char pad[0x30]; Hum_5BF0* hum; } Obj_5BF0;
-typedef struct { Obj_5BF0* obj; int id; } Arg_5BF0;
-typedef struct { char pad[0x13C]; int ok; } Wdb_5BF0;
+typedef struct Hum_5BF0 { char pad[0x4C]; int classKey; char pad50[0x3524 - 0x50]; void* inv; } Hum_5BF0;
+typedef struct Obj_5BF0 { char pad[0x30]; Hum_5BF0* hum; } Obj_5BF0;
+typedef struct Arg_5BF0 { Obj_5BF0* obj; int id; } Arg_5BF0;
+typedef struct Wdb_5BF0 { char pad[0x13C]; int ok; } Wdb_5BF0;
 Wdb_5BF0* cWeaponDB_GetEntry(int, int);
 int cWeapon_Add(void*, int, int, int, int, int);
 extern int g_HumanActorClassKey;
@@ -105,11 +105,11 @@ static inline void merge_flush_func_00175C80(void) {}
 /* merge_units: begin func_00175CD0 */
 #pragma push /* merge_units */
 #pragma global_optimizer off
-typedef struct { int a0; int a4; int id; int ac; } Slot_P;
-typedef struct { Slot_P s[8]; char pad[4]; unsigned char cur; } Inv_P;
-typedef struct { char pad[0x4C]; int kind; char pad2[0x3524 - 0x50]; Inv_P* inv; } Plr_P;
-typedef struct { char pad[0x30]; Plr_P* ctl; } GObj_P;
-typedef struct { char pad[0x6A4]; Plr_P* player; } Game_P;
+typedef struct Slot_P { int a0; int a4; int id; int ac; } Slot_P;
+typedef struct Inv_P { Slot_P s[8]; char pad[4]; unsigned char cur; } Inv_P;
+typedef struct Plr_P { char pad[0x4C]; int kind; char pad2[0x3524 - 0x50]; Inv_P* inv; } Plr_P;
+typedef struct GObj_P { char pad[0x30]; Plr_P* ctl; } GObj_P;
+typedef struct Game_P { char pad[0x6A4]; Plr_P* player; } Game_P;
 extern Game_P* g_Hud;
 static inline Plr_P* AsPlayer(GObj_P* o) { Plr_P* p = o->ctl; if (p && p->kind == g_HumanActorClassKey) return p; return 0; }
 static inline int ActiveId(Inv_P* inv) { unsigned char c = inv->cur; if (c != 6) return inv->s[c].id; return -1; }
@@ -196,7 +196,7 @@ static inline void merge_flush_func_00175D60(void) {}
 /* merge_units: begin func_00175DA0 */
 #pragma push /* merge_units */
 #pragma global_optimizer off
-typedef struct { char pad[0x6A4]; void* player; } Game_P_00175DA0;
+typedef struct Game_P_00175DA0 { char pad[0x6A4]; void* player; } Game_P_00175DA0;
 #if 0 /* merge_units */
 extern Game_P_00175DA0* g_Hud;
 #endif /* merge_units */
@@ -251,7 +251,7 @@ static inline void merge_flush_func_00175DE0(void) {}
 #pragma push /* merge_units */
 #pragma global_optimizer off
 
-typedef struct { char pad[0x6A4]; Plr_P* player; } Game_P_00175E20;
+typedef struct Game_P_00175E20 { char pad[0x6A4]; Plr_P* player; } Game_P_00175E20;
 #if 0 /* merge_units */
 extern Game_P_00175E20* g_Hud;
 #endif /* merge_units */

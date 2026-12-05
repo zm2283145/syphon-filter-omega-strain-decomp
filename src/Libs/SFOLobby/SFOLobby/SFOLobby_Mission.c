@@ -7,7 +7,7 @@
 /* merge_units: begin func_00442510 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x54]; char f54[4]; int n58; char pad2[0x1E54]; int f1eb0; char pad3[0x84]; int f1f38; char pad4[0x76C]; int f26a8; } L442;
+typedef struct L442 { char pad[0x54]; char f54[4]; int n58; char pad2[0x1E54]; int f1eb0; char pad3[0x84]; int f1f38; char pad4[0x76C]; int f26a8; } L442;
 extern int D_004976D0;
 extern char D_004C0598[];
 extern char D_004C05A0[];
@@ -63,7 +63,7 @@ static inline void merge_flush_func_00442670(void) {} /* merge_units */
 
 /* merge_units: begin func_004426B0 */
 #pragma push /* merge_units */
-typedef struct { char p[0x255C]; int state; } S4426B0;
+typedef struct S4426B0 { char p[0x255C]; int state; } S4426B0;
 extern void SFOLobby_SetCallback(S4426B0* s, int f);
 void SFOLobby_MissionScreenExit(S4426B0* s)
 {

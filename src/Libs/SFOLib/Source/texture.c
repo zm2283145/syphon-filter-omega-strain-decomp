@@ -80,9 +80,9 @@ static inline void merge_flush_func_003BAC20(void) {} /* merge_units */
 
 /* merge_units: begin func_003BAE50 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x60]; unsigned char a; unsigned char b; } BAE50Item;
-typedef struct { int pad[2]; BAE50Item** items; } BAE50Tbl;
-typedef struct { int i0; int i1; } BAE50Pair;
+typedef struct BAE50Item { char pad[0x60]; unsigned char a; unsigned char b; } BAE50Item;
+typedef struct BAE50Tbl { int pad[2]; BAE50Item** items; } BAE50Tbl;
+typedef struct BAE50Pair { int i0; int i1; } BAE50Pair;
 extern BAE50Tbl* g_TextureMgr;
 int cUserFrameEnv_IsVram(BAE50Pair* p) {
     BAE50Item** arr = g_TextureMgr->items;
@@ -103,9 +103,9 @@ static inline void merge_flush_func_003BAE50(void) {} /* merge_units */
 /* merge_units: begin func_003BAED0 */
 #pragma push /* merge_units */
 /* Texture base page (in 32-block units) of the referenced entry, 0 if none. */
-typedef struct { unsigned char pad[0x50]; unsigned long long tex0; } Tex_3BAED0;
-typedef struct { int pad0[2]; Tex_3BAED0** entries; } Table_3BAED0;
-typedef struct { int pad0; int index; } Ref_3BAED0;
+typedef struct Tex_3BAED0 { unsigned char pad[0x50]; unsigned long long tex0; } Tex_3BAED0;
+typedef struct Table_3BAED0 { int pad0[2]; Tex_3BAED0** entries; } Table_3BAED0;
+typedef struct Ref_3BAED0 { int pad0; int index; } Ref_3BAED0;
 #if 0 /* merge_units */
 extern Table_3BAED0* g_TextureMgr;
 #endif /* merge_units */
@@ -126,8 +126,8 @@ static inline void merge_flush_func_003BAED0(void) {} /* merge_units */
 
 /* merge_units: begin func_003BAF20 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x50]; unsigned long bits; } Entry50;
-typedef struct { char pad[8]; Entry50** entries; } EntryTable;
+typedef struct Entry50 { char pad[0x50]; unsigned long bits; } Entry50;
+typedef struct EntryTable { char pad[8]; Entry50** entries; } EntryTable;
 
 #if 0 /* merge_units */
 extern EntryTable* g_TextureMgr;
@@ -189,7 +189,7 @@ extern void cTexMan_UnlockVram(void*, int);
 int cTexMan_UnlockVram(int, int); /* merge_units */
 #define cTexMan_UnlockVram(a0, a1) ((void)cTexMan_UnlockVram((int)(a0), (a1))) /* merge_units */
 
-typedef struct { int a; int b; } Pair_003BAFC0;
+typedef struct Pair_003BAFC0 { int a; int b; } Pair_003BAFC0;
 /* Applies the global handler to the first id and, if valid, the second id. */
 void cUserFrameEnv_ReleaseVram(Pair_003BAFC0* p) { cTexMan_UnlockVram(g_TextureMgr, p->a); if (p->b != -1) cTexMan_UnlockVram(g_TextureMgr, p->b); }
 #undef g_TextureMgr /* merge_units */

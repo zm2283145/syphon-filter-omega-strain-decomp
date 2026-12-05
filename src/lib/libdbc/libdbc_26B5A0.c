@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct DbcCmd_b5a0 {
     unsigned long cmd : 14;
     unsigned long mode : 2;
     unsigned long len : 8;
@@ -6,13 +6,13 @@ typedef struct {
 } DbcCmd_b5a0;
 
 
-typedef struct {
+typedef struct Dev_b5a0 {
     int h0;
     int active;
     char rest[0x334 - 8];
 } Dev_b5a0;
 
-typedef struct {
+typedef struct Ent_b5a0 {
     unsigned char b0;
     int active;
 } Ent_b5a0;

@@ -164,7 +164,7 @@ extern void _sceCd_cd_callback(char *);
 #endif /* merge_units */
 #define _sceCd_cd_callback(a0) (_sceCd_cd_callback((int *)(a0))) /* merge_units */
 
-typedef struct {int n,m;unsigned char *a,*b;unsigned char x[64],y[64];} Req;
+typedef struct Req {int n,m;unsigned char *a,*b;unsigned char x[64],y[64];} Req;
 void _sceCd_cd_read_intr(Req *p){
  int i;
  p=(Req *)((unsigned)p|0x20000000);

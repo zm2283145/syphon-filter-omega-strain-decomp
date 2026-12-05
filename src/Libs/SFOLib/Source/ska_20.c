@@ -129,11 +129,11 @@ static inline void merge_flush_func_003B4630(void) {} /* merge_units */
 /* merge_units: begin func_003B4640 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { Q q[2]; } Name32_4640;
-typedef struct { int a, b, c; } Val_4640;
-typedef struct { Name32_4640 key; Val_4640* val; } Pair_4640;
-typedef struct { char pad[0x44]; Tree tree; } Self_4640;
-typedef struct { int node; char ins; } Res_4640;
+typedef struct Name32_4640 { Q q[2]; } Name32_4640;
+typedef struct Val_4640 { int a, b, c; } Val_4640;
+typedef struct Pair_4640 { Name32_4640 key; Val_4640* val; } Pair_4640;
+typedef struct Self_4640 { char pad[0x44]; Tree tree; } Self_4640;
+typedef struct Res_4640 { int node; char ins; } Res_4640;
 extern "C" void std_map_cString16N_2_cSkaAnimationBlendPtr_cAllocator_pair_end(Iter* out, Tree* t);
 #if 0 /* merge_units */
 extern "C" void cAssocArray_cString16N_2_cSkaAnimationBlendPtr_Iterator_ctor(Iter* out, Iter* in);
@@ -217,10 +217,10 @@ static inline void merge_flush_func_003B47E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003B4800 */
 #pragma push /* merge_units */
-typedef struct { Q q[3]; } Name48_4800;
-typedef struct { Name48_4800 key; int val; } Pair_4800;
-typedef struct { char pad[0x24]; Tree tree; char vec[4]; int count; } Self_4800;
-typedef struct { int node; char ins; } Res_4800;
+typedef struct Name48_4800 { Q q[3]; } Name48_4800;
+typedef struct Pair_4800 { Name48_4800 key; int val; } Pair_4800;
+typedef struct Self_4800 { char pad[0x24]; Tree tree; char vec[4]; int count; } Self_4800;
+typedef struct Res_4800 { int node; char ins; } Res_4800;
 extern void std_map_cString16N_3_int_cAllocator_pair_end_void_2(Iter* out, Tree* t);
 #if 0 /* merge_units */
 extern void cAssocArray_cString16N_3_int_Iterator_ctor(Iter* out, Iter* in);
@@ -455,9 +455,9 @@ static inline void merge_flush_func_003B49A0(void) {} /* merge_units */
 
 /* merge_units: begin func_003B4E70 */
 #pragma push /* merge_units */
-typedef struct { char b[20]; } Elem20;
-typedef struct { int unk0; int count; Elem20* data; } Vec20;
-typedef struct { void* begin; void* end; void* cap; } VecImpl;
+typedef struct Elem20 { char b[20]; } Elem20;
+typedef struct Vec20 { int unk0; int count; Elem20* data; } Vec20;
+typedef struct VecImpl { void* begin; void* end; void* cap; } VecImpl;
 #if 0 /* merge_units */
 VecImpl* std_vector_imp_cSkaSwitchItem_ctor_vectorimpR(VecImpl* self, Vec20* src); /* gsynth: defined below */
 #endif /* merge_units */
@@ -490,7 +490,7 @@ static inline void merge_flush_func_003B4E70(void) {} /* merge_units */
 
 /* merge_units: begin func_003B4EB0 */
 #pragma push /* merge_units */
-typedef struct { char unused; } Allocator;
+typedef struct Allocator { char unused; } Allocator;
 extern void std_vector_imp_cSkaSwitchItem_init(VecImpl* self, Elem20* first, Elem20* last, Allocator alloc);
 
 /* Copy-constructs the vector from the range of src. */

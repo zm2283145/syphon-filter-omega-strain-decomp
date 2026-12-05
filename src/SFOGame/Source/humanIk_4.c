@@ -9,7 +9,7 @@
 #include "types.h"
 #pragma opt_propagation off
 static inline float fmax_EA70(float a, float b) { float r; asm { max.s r, a, b } return r; }
-typedef struct { char p0[0xE4]; float a; char p1[0x1B4-0xE8]; float b; char p2[0x2A4-0x1B8]; float c; char p3[0x374-0x2A8]; float d; } XEA70;
+typedef struct XEA70 { char p0[0xE4]; float a; char p1[0x1B4-0xE8]; float b; char p2[0x2A4-0x1B8]; float c; char p3[0x374-0x2A8]; float d; } XEA70;
 float cHandIkTargetList_GetTransitionTimeLeftForBothHands(XEA70* s) {
     float c; float d; float m1; float a; float b; c = s->c; d = s->d; m1 = fmax_EA70(c, d); a = s->a; b = s->b; return fmax_EA70(fmax_EA70(a, b), m1);
 }
@@ -174,9 +174,9 @@ static inline void merge_flush_func_001CEE00(void) {} /* merge_units */
 
 /* merge_units: begin func_001CEE20 */
 #pragma push /* merge_units */
-typedef struct { int* p; } F8It_1CE;
-typedef struct { float m[4][4]; } F8Mtx_1CE;
-typedef struct { char pad0[0x50]; unsigned char dirty; char pad51[0xF]; F8Mtx_1CE basis; char padA0[0x4]; char kids[4]; } F8Bone_1CE;
+typedef struct F8It_1CE { int* p; } F8It_1CE;
+typedef struct F8Mtx_1CE { float m[4][4]; } F8Mtx_1CE;
+typedef struct F8Bone_1CE { char pad0[0x50]; unsigned char dirty; char pad51[0xF]; F8Mtx_1CE basis; char padA0[0x4]; char kids[4]; } F8Bone_1CE;
 #if 0 /* merge_units */
 extern void cArray_cXformNodePtr_Begin(F8It_1CE* out, void* v);
 #endif /* merge_units */
@@ -264,8 +264,8 @@ static inline void merge_flush_func_001CEF10(void) {} /* merge_units */
 
 /* merge_units: begin func_001CEF50 */
 #pragma push /* merge_units */
-typedef struct { void** p; } It_EF50;
-typedef struct { char pad[0x50]; unsigned char a50; char pad51[0x53]; int lA4[3]; } S_EF50;
+typedef struct It_EF50 { void** p; } It_EF50;
+typedef struct S_EF50 { char pad[0x50]; unsigned char a50; char pad51[0x53]; int lA4[3]; } S_EF50;
 extern void** std_vector_imp_cXformNodePtr_1_begin(void* v);
 extern void** std_vector_imp_cXformNodePtr_1_end(void* v);
 extern void std_vector_cXformNodePtr_pointer2iterator(It_EF50* out, void* v, void*** p);

@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00113D88 */
-typedef struct { int sem,out,size;signed char name[1024];unsigned char payload[1024];int mode,len,outbuf,outlen; } PathReq;
+typedef struct PathReq { int sem,out,size;signed char name[1024];unsigned char payload[1024];int mode,len,outbuf,outlen; } PathReq;
 extern int D_0048623C,D_004E5440;
 extern char D_004E4800[];
 extern char D_004E5F00[];
@@ -35,7 +35,7 @@ int sceDevctl(unsigned char *name,int mode,unsigned char *payload,unsigned len,v
 /* merge_units: end func_00113D88 */
 
 /* merge_units: begin func_00113FC0 */
-typedef struct { int sem,out,size;signed char name[1024],name2[1024]; } PathReq_00113FC0;
+typedef struct PathReq_00113FC0 { int sem,out,size;signed char name[1024],name2[1024]; } PathReq_00113FC0;
 int sceSymlink(unsigned char *name,unsigned char *name2){
  int sem[8],out,n,id,status;PathReq_00113FC0 *req=(PathReq_00113FC0 *)D_004E4800;
  _sceFsWaitS(17);
@@ -56,7 +56,7 @@ int sceSymlink(unsigned char *name,unsigned char *name2){
 /* merge_units: end func_00113FC0 */
 
 /* merge_units: begin func_001141A0 */
-typedef struct { int sem,out,size,pad,arg;signed char name[1024]; } PathReq_001141A0;
+typedef struct PathReq_001141A0 { int sem,out,size,pad,arg;signed char name[1024]; } PathReq_001141A0;
 int sceReadlink(unsigned char *name,void *arg,unsigned len){
  int sem[8],out,n,id,status;PathReq_001141A0 *req=(PathReq_001141A0 *)D_004E4800;
  _sceFsWaitS(17);
@@ -77,7 +77,7 @@ int sceReadlink(unsigned char *name,void *arg,unsigned len){
 /* merge_units: end func_001141A0 */
 
 /* merge_units: begin func_00114368 */
-typedef struct { char pad[0x24]; int serve; } RpcCd;
+typedef struct RpcCd { char pad[0x24]; int serve; } RpcCd;
 extern RpcCd D_004E6000;
 unsigned int D_00486258[2] = { 0xFFFFFFFF, 0x0 };
 extern int sceSifBindRpc(RpcCd*, unsigned int, int);

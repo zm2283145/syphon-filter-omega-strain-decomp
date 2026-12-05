@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int node; } MapIter;
-typedef struct { char pad[0x24]; char map[0x18]; int** values; } MotionSet;
+typedef struct MapIter { int node; } MapIter;
+typedef struct MotionSet { char pad[0x24]; char map[0x18]; int** values; } MotionSet;
 extern void cAssocArray_cString16N_3_int_Find(MapIter* out, void* map, int key);  /* map.find(key) */
 extern void cAssocArray_cString16N_3_int_End(MapIter* out, void* map);           /* map.end() */
 extern int cAssocArray_cString16N_3_int_ConstIterator_opNe(MapIter* a, MapIter* b);             /* a != b */

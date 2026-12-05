@@ -11,8 +11,8 @@ extern char D_004B0EC0[];
 extern char D_004B0F50[];
 extern int printf(const char *, ...);
 extern int rt_memory_allocate_init_zero(void **pp, unsigned long size);
-typedef struct { void *ptr; unsigned int size; } Slot3111E0;
-typedef struct { Slot3111E0 slot[0x1000]; unsigned int limit; unsigned int used; } Ctx3111E0;
+typedef struct Slot3111E0 { void *ptr; unsigned int size; } Slot3111E0;
+typedef struct Ctx3111E0 { Slot3111E0 slot[0x1000]; unsigned int limit; unsigned int used; } Ctx3111E0;
 int RtXml_Alloc(Ctx3111E0 *c, void **pp, unsigned int size)
 {
     unsigned int i;
@@ -42,8 +42,8 @@ int RtXml_Alloc(Ctx3111E0 *c, void **pp, unsigned int size)
 
 /* merge_units: begin func_00311320 */
 extern int rt_memory_free(void *p);
-typedef struct { void *ptr; int size; } Slot311320;
-typedef struct { Slot311320 slot[0x1000]; int count; int used; } Ctx311320;
+typedef struct Slot311320 { void *ptr; int size; } Slot311320;
+typedef struct Ctx311320 { Slot311320 slot[0x1000]; int count; int used; } Ctx311320;
 int RtXml_Free(Ctx311320 *c, void **pp)
 {
     unsigned int i;
@@ -69,8 +69,8 @@ int RtXml_Free(Ctx311320 *c, void **pp)
 /* merge_units: begin func_00311418 */
 extern char D_004B0F38[];
 extern int Libc_Strncmp(const char*, const char*, int);
-typedef struct { int type; char *str; unsigned int len; } Node311418;
-typedef struct {
+typedef struct Node311418 { int type; char *str; unsigned int len; } Node311418;
+typedef struct Ctx311418 {
     char pad0[0x8008];
     void *doc;
     char pad1[0x840C - 0x800C];
@@ -82,7 +82,7 @@ typedef struct {
     unsigned char flag;
 } Ctx311418;
 extern int RtXml_NodeStackPop(Ctx311418 *c, Node311418 **pnode);
-extern int func_003130F8(Ctx311418 *c, Node311418 **pnode);
+extern int RtXml_AllocNode(Ctx311418 *c, Node311418 **pnode);
 extern int func_00313200(Ctx311418 *c, Node311418 *n);
 extern int func_003132E0(Ctx311418 *c, Node311418 *n);
 extern int RtXml_AddChild(Ctx311418 *c, Node311418 *parent, Node311418 *n);
@@ -163,7 +163,7 @@ int func_00311418(Ctx311418 *c, char *buf, unsigned int len)
             if (c->len) {
                 CHK(RtXml_NodeStackPop(c, &node), 0x25C);
                 if (node) {
-                    CHK(func_003130F8(c, &n4), 0x260);
+                    CHK(RtXml_AllocNode(c, &n4), 0x260);
                     CHK(func_00313200(c, n4), 0x263);
                     CHK(RtXml_AddChild(c, node, n4), 0x266);
                     CHK(RtXml_NodeStackPush(c, node), 0x269);
@@ -192,14 +192,14 @@ int func_00311418(Ctx311418 *c, char *buf, unsigned int len)
                         CHK(func_003133C0(c, node), 0x298);
                         CHK(RtXml_NodeStackPush(c, node), 0x29B);
                     } else {
-                        CHK(func_003130F8(c, &n4), 0x2A1);
+                        CHK(RtXml_AllocNode(c, &n4), 0x2A1);
                         CHK(func_003132E0(c, n4), 0x2A4);
                         CHK(RtXml_AddChild(c, node, n4), 0x2A7);
                         CHK(RtXml_NodeStackPush(c, node), 0x2AA);
                         CHK(RtXml_NodeStackPush(c, n4), 0x2AD);
                     }
                 } else {
-                    CHK(func_003130F8(c, &n4), 0x2B4);
+                    CHK(RtXml_AllocNode(c, &n4), 0x2B4);
                     CHK(func_003132E0(c, n4), 0x2B7);
                     if (!(0 == c->doc))
                         printf(D_004B0DE0, D_004B0E18, 0x2B9, "NULL == p_iparser->doc");
@@ -235,7 +235,7 @@ int func_00311418(Ctx311418 *c, char *buf, unsigned int len)
                 CHK(RtXml_NodeStackPop(c, &node), 0x2F9);
                 if (node) {
                     if (!c->flag) {
-                        CHK(func_003130F8(c, &n4), 0x2FF);
+                        CHK(RtXml_AllocNode(c, &n4), 0x2FF);
                         CHK(func_003132E0(c, n4), 0x302);
                         CHK(RtXml_AddChild(c, node, n4), 0x305);
                         CHK(RtXml_NodeStackPush(c, node), 0x308);
@@ -259,7 +259,7 @@ int func_00311418(Ctx311418 *c, char *buf, unsigned int len)
             if (c->len) {
                 CHK(RtXml_NodeStackPop(c, &node), 0x329);
                 if (node) {
-                    CHK(func_003130F8(c, &n4), 0x32D);
+                    CHK(RtXml_AllocNode(c, &n4), 0x32D);
                     CHK(func_00313200(c, n4), 0x330);
                     CHK(RtXml_AddChild(c, node, n4), 0x333);
                     CHK(RtXml_NodeStackPush(c, node), 0x336);
@@ -276,7 +276,7 @@ int func_00311418(Ctx311418 *c, char *buf, unsigned int len)
             if (c->len) {
                 CHK(RtXml_NodeStackPop(c, &node), 0x34D);
                 if (node) {
-                    CHK(func_003130F8(c, &n4), 0x351);
+                    CHK(RtXml_AllocNode(c, &n4), 0x351);
                     CHK(func_00313200(c, n4), 0x354);
                     CHK(RtXml_AddChild(c, node, n4), 0x357);
                     CHK(RtXml_NodeStackPush(c, node), 0x35A);
@@ -292,7 +292,7 @@ int func_00311418(Ctx311418 *c, char *buf, unsigned int len)
             if (c->len) {
                 CHK(RtXml_NodeStackPop(c, &node), 0x36F);
                 if (node) {
-                    CHK(func_003130F8(c, &n4), 0x373);
+                    CHK(RtXml_AllocNode(c, &n4), 0x373);
                     CHK(func_00313200(c, n4), 0x376);
                     CHK(RtXml_AddChild(c, node, n4), 0x379);
                     CHK(RtXml_NodeStackPush(c, node), 0x37C);

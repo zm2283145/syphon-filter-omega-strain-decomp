@@ -70,13 +70,13 @@ static inline void merge_flush_func_0028E640(void) {} /* merge_units */
 extern int g_Pad0HeldMask;
 extern unsigned char D_004FFBB8;
 
-typedef struct {
+typedef struct Game59D {
     char pad0[0x59D];
     unsigned char flag;
 } Game59D;
 extern Game59D *g_MemCard;
 
-typedef struct {
+typedef struct Obj {
     char pad0[0xAC];
     float angle;
     char padD0[0xC0 - 0xB0];
@@ -361,9 +361,9 @@ static inline void merge_flush_func_0028F110(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0028F110 */
 
-/* merge_units: begin func_0028F200 */
+/* merge_units: begin PtrVector_Ctor_28F200 */
 #pragma push /* merge_units */
-Rel* func_0028F200(Rel* r) {
+Rel* PtrVector_Ctor_28F200(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -371,7 +371,7 @@ Rel* func_0028F200(Rel* r) {
 }
 static inline void merge_flush_func_0028F200(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0028F200 */
+/* merge_units: end PtrVector_Ctor_28F200 */
 
 /* merge_units: begin func_0028F220 */
 #pragma push /* merge_units */
@@ -400,7 +400,7 @@ struct cSKM_GOBJ {
     cMan mModel;
 };
 
-typedef struct {
+typedef struct tSelInfo {
     signed char menu;
     unsigned char part;
     short count;

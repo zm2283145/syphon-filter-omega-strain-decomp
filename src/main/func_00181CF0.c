@@ -1,7 +1,7 @@
 #include "types.h"
-typedef struct { int h; } H_181CF0;
-typedef struct { char pad[0x20]; int child[8]; } N_181CF0;
-typedef struct { char pad0[2]; signed char kind; char pad3; int count; int root; char padC[4]; int leaf; } T_181CF0;
+typedef struct H_181CF0 { int h; } H_181CF0;
+typedef struct N_181CF0 { char pad[0x20]; int child[8]; } N_181CF0;
+typedef struct T_181CF0 { char pad0[2]; signed char kind; char pad3; int count; int root; char padC[4]; int leaf; } T_181CF0;
 extern N_181CF0* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(T_181CF0* t, H_181CF0* h);
 extern int cBox_Intersects(N_181CF0* n, void* b);
 extern int cCollisionModel_TreeLink_opNe(int* c, int f);

@@ -123,8 +123,8 @@ static inline void merge_flush_func_003EA8E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003EA910 */
 #pragma push /* merge_units */
-typedef struct { int m0; char name[0x94]; int m98; } YA910;
-typedef struct { int m0; unsigned char type; char pad[3]; YA910* y; } XA910;
+typedef struct YA910 { int m0; char name[0x94]; int m98; } YA910;
+typedef struct XA910 { int m0; unsigned char type; char pad[3]; YA910* y; } XA910;
 typedef struct NA910 { int m0; struct NA910* next; XA910* data; } NA910;
 extern void std_list_deleter_voidPtr_begin_void(int* out, void* list);
 #if 0 /* merge_units */
@@ -183,7 +183,7 @@ static inline void merge_flush_func_003EA910(void) {} /* merge_units */
 
 /* merge_units: begin func_003EAA40 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x94]; unsigned char flag; } Obj94;
+typedef struct Obj94 { char pad[0x94]; unsigned char flag; } Obj94;
 
 /* Returns 1 if the byte flag at +0x94 of the second argument is set. */
 unsigned char cFileStreamMan_IsStreamRequestDone(void* self, Obj94* obj)

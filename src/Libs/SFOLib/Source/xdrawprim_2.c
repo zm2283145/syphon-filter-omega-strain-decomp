@@ -8,11 +8,11 @@
 #pragma push /* merge_units */
 #include "types.h"
 typedef unsigned long long u64_t;
-typedef struct { char pad[0xB0]; u64_t tag; u64_t regs; } Pkt;
-typedef struct { u64_t a; u64_t b; } QW;
-typedef struct { char pad[0x24]; Pkt* pk; int aFD8; int padFDC; int aFE0; int aFE4; char padFE8[0x10]; } E;
-typedef struct { char pad[8]; u64_t f8; char pad10[0xFA0]; E ents[1]; } Hdr;
-typedef struct { char pad[8]; u64_t f8; char pad10[0x1010]; int cur; char pad1024[0xC]; int n; int pad1034; int base; int* arr; int pend; char pad1044[0x9C]; unsigned int a10E0; } S;
+typedef struct Pkt { char pad[0xB0]; u64_t tag; u64_t regs; } Pkt;
+typedef struct QW { u64_t a; u64_t b; } QW;
+typedef struct E { char pad[0x24]; Pkt* pk; int aFD8; int padFDC; int aFE0; int aFE4; char padFE8[0x10]; } E;
+typedef struct Hdr { char pad[8]; u64_t f8; char pad10[0xFA0]; E ents[1]; } Hdr;
+typedef struct S { char pad[8]; u64_t f8; char pad10[0x1010]; int cur; char pad1024[0xC]; int n; int pad1034; int base; int* arr; int pend; char pad1044[0x9C]; unsigned int a10E0; } S;
 #if 0 /* merge_units */
 extern void XLib_ApplyContext(S* o, unsigned int flags);
 #endif /* merge_units */
@@ -113,10 +113,10 @@ static inline void merge_flush_func_003701B0(void) {} /* merge_units */
 
 /* merge_units: begin func_00370550 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x80]; int f80; int f84; char pad88[0x28]; u64_t tag; u64_t regs; } Pkt_00370550;
-typedef struct { char pad[0x24]; Pkt_00370550* pk; int aFD8; int padFDC; int aFE0; int aFE4; char padFE8[0x10]; } E_00370550;
-typedef struct { char pad[8]; u64_t f8; char pad10[0xFA0]; E_00370550 ents[1]; } Hdr_00370550;
-typedef struct { char pad[8]; u64_t f8; char pad10[0x1010]; int cur; char pad1024[0xC]; int n; int pad1034; int base; int* arr; int pend; char pad1044[4]; int n1048; char pad104C[0x94]; unsigned int a10E0; } S_00370550;
+typedef struct Pkt_00370550 { char pad[0x80]; int f80; int f84; char pad88[0x28]; u64_t tag; u64_t regs; } Pkt_00370550;
+typedef struct E_00370550 { char pad[0x24]; Pkt_00370550* pk; int aFD8; int padFDC; int aFE0; int aFE4; char padFE8[0x10]; } E_00370550;
+typedef struct Hdr_00370550 { char pad[8]; u64_t f8; char pad10[0xFA0]; E_00370550 ents[1]; } Hdr_00370550;
+typedef struct S_00370550 { char pad[8]; u64_t f8; char pad10[0x1010]; int cur; char pad1024[0xC]; int n; int pad1034; int base; int* arr; int pend; char pad1044[4]; int n1048; char pad104C[0x94]; unsigned int a10E0; } S_00370550;
 #if 0 /* merge_units */
 extern void XLib_ApplyContext(S_00370550* o, unsigned int flags);
 #endif /* merge_units */
@@ -394,7 +394,7 @@ static inline void merge_flush_func_00370CC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00371110 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1030]; int n; int pad1034; int base; int* arr; int pend; } S371110;
+typedef struct S371110 { char pad[0x1030]; int n; int pad1034; int base; int* arr; int pend; } S371110;
 int XLib_ValidateBatch(S371110* o)
 {
     if (o->n > 0 && o->pend > 0) {
@@ -409,8 +409,8 @@ static inline void merge_flush_func_00371110(void) {} /* merge_units */
 
 /* merge_units: begin func_00371170 */
 #pragma push /* merge_units */
-typedef struct { int pad[0x3F6]; int aFD8; int padFDC; int aFE0; int aFE4; char padFE8[0x10]; } E371170;
-typedef struct { char pad[0x1020]; int cur; char pad1024[0xBC]; unsigned int a10E0; } S371170;
+typedef struct E371170 { int pad[0x3F6]; int aFD8; int padFDC; int aFE0; int aFE4; char padFE8[0x10]; } E371170;
+typedef struct S371170 { char pad[0x1020]; int cur; char pad1024[0xBC]; unsigned int a10E0; } S371170;
 #if 0 /* merge_units */
 extern int XLib_ValidateBatch(S371170* o);
 #endif /* merge_units */

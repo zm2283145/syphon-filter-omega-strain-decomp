@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00430A50 */
+/* merge_units: begin std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(8)
@@ -19,7 +19,7 @@ extern char D_004BFBA8[];
 typedef TransferTreeAllocator<TransferMessage*, D_004BFB68, D_004BFBA8> MessageAllocator;
 
 /* Allocate and link a pending-message map node. */
-extern "C" MessageAllocator::Node* func_00430A50(
+extern "C" MessageAllocator::Node* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_6(
     RbTree* tree, MessageAllocator::Node* parent, int left, int first,
     const MessageAllocator::Value* value)
 {
@@ -40,7 +40,7 @@ extern "C" void cAllocator_node_deallocate_nodeP_uint_20(void* allocator, Messag
 }
 static inline void merge_flush_func_00430A50(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00430A50 */
+/* merge_units: end std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_6 */
 
 /* merge_units: begin func_00430D10 */
 #pragma push /* merge_units */

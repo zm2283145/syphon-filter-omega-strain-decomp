@@ -205,7 +205,7 @@ static inline void merge_flush_func_0045BEB0(void) {} /* merge_units */
 /* merge_units: begin func_0045BF10 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { char pad[0xE0]; int menuActive; void* menu; } cPlayer;
+typedef struct cPlayer { char pad[0xE0]; int menuActive; void* menu; } cPlayer;
 
 extern void GuiTextWidget_SetText(void* menu, const char* title, int flags);
 
@@ -330,9 +330,9 @@ static inline void merge_flush_func_0045BF80(void) {} /* merge_units */
 /* merge_units: begin func_0045C030 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } W45C;
-typedef struct { char pad[0x94]; int f94; } M45C;
-typedef struct { char pad[0xE0]; W45C* fe0; int fe4; M45C* fe8; int fec; int ff0; char pad2[0x1C]; unsigned char b110; } P45C;
+typedef struct W45C { char pad[0x14]; unsigned short flags; } W45C;
+typedef struct M45C { char pad[0x94]; int f94; } M45C;
+typedef struct P45C { char pad[0xE0]; W45C* fe0; int fe4; M45C* fe8; int fec; int ff0; char pad2[0x1C]; unsigned char b110; } P45C;
 extern void* Gui_Canvas(void);
 extern void GuiCanvas_SetFocus(void*, M45C*);
 extern char* nGlobalization_GetString_charP(char*);

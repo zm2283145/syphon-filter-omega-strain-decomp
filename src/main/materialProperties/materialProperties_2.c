@@ -37,8 +37,8 @@ static inline void merge_flush_materialProperties_409EC0(void) {} /* merge_units
 
 /* merge_units: begin func_0040A070 */
 #pragma push /* merge_units */
-typedef struct { char d[0x38]; } E124;
-typedef struct { char base[0xC]; E124 e[5]; } T124;
+typedef struct E124 { char d[0x38]; } E124;
+typedef struct T124 { char base[0xC]; E124 e[5]; } T124;
 extern void cString_opAssign(T124* d, const T124* s);
 #if 0 /* merge_units */
 extern void cMaterialProperties_MatPropInfo_opAssign(E124* d, const E124* s);

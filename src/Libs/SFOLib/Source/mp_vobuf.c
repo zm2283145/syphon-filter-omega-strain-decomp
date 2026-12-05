@@ -24,8 +24,8 @@ static inline void merge_flush_func_003F5E80(void) {} /* merge_units */
 
 /* merge_units: begin func_003F5EA0 */
 #pragma push /* merge_units */
-typedef struct { char data[0x4CE40]; } E5EA0;
-typedef struct { int m0; E5EA0* base; int head; int count; int size; } T5EA0;
+typedef struct E5EA0 { char data[0x4CE40]; } E5EA0;
+typedef struct T5EA0 { int m0; E5EA0* base; int head; int count; int size; } T5EA0;
 #pragma bool off
 #pragma opt_propagation off
 static inline int empty5EA0(T5EA0* q) { return q->count == 0; }
@@ -44,8 +44,8 @@ static inline void merge_flush_func_003F5EA0(void) {} /* merge_units */
 
 /* merge_units: begin func_003F5F20 */
 #pragma push /* merge_units */
-typedef struct { char data[0x195000]; } E5F20;
-typedef struct { E5F20* base; int m4; int head; int count; int size; } T5F20;
+typedef struct E5F20 { char data[0x195000]; } E5F20;
+typedef struct T5F20 { E5F20* base; int m4; int head; int count; int size; } T5F20;
 #pragma bool off
 #pragma opt_propagation off
 static inline int full5F20(T5F20* q) { return q->count == q->size; }
@@ -120,8 +120,8 @@ static inline void merge_flush_func_003F6000(void) {} /* merge_units */
 
 /* merge_units: begin func_003F6040 */
 #pragma push /* merge_units */
-typedef struct { int first; char data[0x4CE3C]; } E6040;
-typedef struct { int m0; E6040* base; int head; int count; int size; } T6040;
+typedef struct E6040 { int first; char data[0x4CE3C]; } E6040;
+typedef struct T6040 { int m0; E6040* base; int head; int count; int size; } T6040;
 void voBufCreate(T6040* q, int m0, E6040* base, int size)
 {
     int i;

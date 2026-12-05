@@ -1,4 +1,4 @@
-typedef struct { int f0; void* f4; int f8; int fc; int f10; } P271280;
+typedef struct P271280 { int f0; void* f4; int f8; int fc; int f10; } P271280;
 unsigned int D_0048B2C8[2] = { 0x0, 0x0 };
 extern P271280 D_004FFB00;
 extern char D_004FF300[];

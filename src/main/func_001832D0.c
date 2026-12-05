@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 a; V4 b; } B_32D0;
+typedef struct B_32D0 { V4 a; V4 b; } B_32D0;
 #pragma push
 #pragma peephole off
 #pragma opt_propagation off

@@ -30,9 +30,9 @@ V352750* std_vector_pod_StatType_opAssign(V352750* self, V352750* src)
 
 /* merge_units: begin func_003527A0 */
 #pragma push /* merge_units */
-typedef struct { char unused; } Alloc;
-typedef struct { int begin; int end; int cap; } Vec;
-typedef struct { int unk0; int count; int data; } Src;
+typedef struct Alloc { char unused; } Alloc;
+typedef struct Vec { int begin; int end; int cap; } Vec;
+typedef struct Src { int unk0; int count; int data; } Src;
 extern void std_vector_pod_StatType_init(Vec* self, int first, int last, Alloc alloc);
 
 /* Copy-constructs a range container from src's [data, data+count). */

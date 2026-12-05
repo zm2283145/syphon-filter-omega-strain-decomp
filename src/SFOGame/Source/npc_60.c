@@ -31,9 +31,9 @@ static inline void merge_flush_func_0015B030(void) {} /* merge_units */
 #pragma cplusplus on
 #include "types.h"
 #include "alloc_guard.h"
-typedef struct { int key; int val; int x8; } Ent_B060;
+typedef struct Ent_B060 { int key; int val; int x8; } Ent_B060;
 typedef struct N_B060 { struct N_B060* prev; struct N_B060* next; Ent_B060* e; } N_B060;
-typedef struct { int a; int b; } It2_B060;
+typedef struct It2_B060 { int a; int b; } It2_B060;
 extern "C" {
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 extern char D_0049B670[];
@@ -44,8 +44,8 @@ void std_list_cEnabledListItemPtr_end(N_B060** out, void* list);
 void cLListIterator_cEnabledListItemPtr_ctor(N_B060** out, N_B060** in);
 void std_list_cEnabledListItemPtr_push_back(void* list, Ent_B060** e);
 }
-typedef struct { char pad[0xC]; int id; } Ctl_B060;
-typedef struct { char pad[0x30]; Ctl_B060* ctl; } NPC_B060;
+typedef struct Ctl_B060 { char pad[0xC]; int id; } Ctl_B060;
+typedef struct NPC_B060 { char pad[0x30]; Ctl_B060* ctl; } NPC_B060;
 static inline void Begin(N_B060** out) { N_B060* t; std_list_deleter_voidPtr_begin_void(&t, D_004EA1B0); std_list_cEnabledListItemPtr_generic_iterator_ctor(out, &t); }
 static inline N_B060* End(N_B060** out) { N_B060* t; std_list_cEnabledListItemPtr_end(&t, D_004EA1B0); cLListIterator_cEnabledListItemPtr_ctor(out, &t); return *out; }
 static inline void Ent_Init(Ent_B060* p, Ctl_B060* c) { p->key = -1; p->key = c->id; p->val = 0; p->x8 = 0; }

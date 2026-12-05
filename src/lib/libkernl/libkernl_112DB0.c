@@ -1,4 +1,4 @@
-typedef struct { int fd, used, a, b; } Entry2DB0;
+typedef struct Entry2DB0 { int fd, used, a, b; } Entry2DB0;
 extern Entry2DB0 D_004E5D00[];
 extern int D_0048623C, D_00486248;
 extern int _sceFsWaitS(int);

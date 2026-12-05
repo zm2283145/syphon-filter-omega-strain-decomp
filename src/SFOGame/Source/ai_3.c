@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 #pragma global_optimizer off
-typedef struct { unsigned char enemy : 1; unsigned char rest : 7; } Rel_00169D40;
+typedef struct Rel_00169D40 { unsigned char enemy : 1; unsigned char rest : 7; } Rel_00169D40;
 extern Rel_00169D40 (*D_004EE620)[16];
 static inline void SetAll_00169D40(int team, unsigned char v)
 {

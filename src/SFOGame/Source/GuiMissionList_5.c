@@ -56,17 +56,17 @@ static inline void merge_flush_func_002ABF40(void) {}
 
 /* merge_units: begin func_002AC070 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct S_002AC470 {
     char pad0[0xAC]; unsigned char bAC; unsigned char bAD; char padAE[0xB5 - 0xAE]; unsigned char bB5;
     char padB6[0xBC - 0xB6]; unsigned char bBC; char padBD[0x120 - 0xBD]; int f120;
 } S_002AC470;
-typedef struct {
+typedef struct E_002AC470 {
     int id; char name[0x20]; int f24; char pad28[0x30 - 0x28]; int f30; int f34; int f38; char pad3C[0x40 - 0x3C];
     int f40; int f44;
 } E_002AC470;
 int GuiMissionList_CanSelectAgent(S_002AC470* self, E_002AC470* e); /* gsynth: defined below */
-typedef struct { int id; int idx; int fl; } It_002AC6F0;
-typedef struct {
+typedef struct It_002AC6F0 { int id; int idx; int fl; } It_002AC6F0;
+typedef struct S_002AC6F0 {
     char pad0[0xAC]; unsigned char bAC; char padAD[0xBC - 0xAD]; unsigned char bBC; char padBD[0x110 - 0xBD];
     int count; It_002AC6F0* data; int f118; void* p11C;
 } S_002AC6F0;
@@ -184,8 +184,8 @@ static inline void merge_flush_func_002AC070(void) {}
 
 /* merge_units: begin func_002AC300 */
 #pragma push /* merge_units */
-typedef struct { int x0; int x4; int x8; } I2AC300;
-typedef struct {
+typedef struct I2AC300 { int x0; int x4; int x8; } I2AC300;
+typedef struct S2AC300 {
     char pad0[0x74];
     int x74;
     int pad78;
@@ -203,7 +203,7 @@ typedef struct {
 } S2AC300;
 extern void GuiArrayWidget_onElementGainFocus(S2AC300* s, int a, int b);
 extern void* cDME_GetLobby(void);
-extern void func_00450590(void* p, int a, int b);
+extern void SFOLobby_SetGameListRange(void* p, int a, int b);
 void GuiMissionList_onElementGainFocus(S2AC300* s, int a, int sel)
 {
     GuiArrayWidget_onElementGainFocus(s, a, sel);
@@ -225,7 +225,7 @@ void GuiMissionList_onElementGainFocus(S2AC300* s, int a, int sel)
                     v = s->items[0].x4;
             }
             if (s->bBC)
-                func_00450590(p, v, v + s->x74);
+                SFOLobby_SetGameListRange(p, v, v + s->x74);
         }
     }
 }
@@ -236,8 +236,8 @@ static inline void merge_flush_func_002AC300(void) {}
 
 /* merge_units: begin func_002AC400 */
 #pragma push /* merge_units */
-typedef struct { int x0; int x4; int x8; } I2AC400;
-typedef struct { char pad[0x110]; int count; I2AC400* items; int pad118; void* w; } S2AC400;
+typedef struct I2AC400 { int x0; int x4; int x8; } I2AC400;
+typedef struct S2AC400 { char pad[0x110]; int count; I2AC400* items; int pad118; void* w; } S2AC400;
 #define SFOLobbyList_GetSlot(a0, a1) ((int)SFOLobbyList_GetSlot((a0), (a1))) /* merge_units */
 int GuiMissionList_GetAgentElemFromIndex(S2AC400* s, int i)
 {
@@ -253,7 +253,7 @@ static inline void merge_flush_func_002AC400(void) {}
 
 /* merge_units: begin func_002AC470 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0x248]; int f248; } U_002AC470;
+typedef struct U_002AC470 { char pad0[0x248]; int f248; } U_002AC470;
 extern U_002AC470* D_004FFC04;
 extern unsigned char D_004FFBB5;
 extern char g_Game[];
@@ -369,9 +369,9 @@ static inline void merge_flush_func_002AC6F0(void) {}
 
 /* merge_units: begin func_002AC7E0 */
 #pragma push /* merge_units */
-typedef struct { int id; int idx; int fl; } It_002AC7E0;
-typedef struct { char pad0[0x11C]; void* p11C; } S_002AC7E0;
-typedef struct {
+typedef struct It_002AC7E0 { int id; int idx; int fl; } It_002AC7E0;
+typedef struct S_002AC7E0 { char pad0[0x11C]; void* p11C; } S_002AC7E0;
+typedef struct E_002AC7E0 {
     int f0; char name[0x20]; int f24; char pad28[0x34 - 0x28]; int f34; int f38;
 } E_002AC7E0;
 #if 0 /* merge_units */

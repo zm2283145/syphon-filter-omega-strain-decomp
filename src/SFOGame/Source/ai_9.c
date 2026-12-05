@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int priority; int count; int flags; unsigned char attr; } ThreadParams;
+typedef struct ThreadParams { int priority; int count; int flags; unsigned char attr; } ThreadParams;
 extern int D_004EE610;
 extern int NetRegisterObjectStart(int a);
 extern int NetObjectField(int* out, int a, int b, int c, int size, ThreadParams* params);

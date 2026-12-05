@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00112488 */
-typedef struct {int sem,out,size,fd,cmd;char payload[1024];int outbuf,outlen,inlen;} Request;
+typedef struct Request {int sem,out,size,fd,cmd;char payload[1024];int outbuf,outlen,inlen;} Request;
 extern char D_004E4800[],D_004E5F00[];
 extern int D_0048623C,D_004E5440;
 extern int *get_iob(int);
@@ -35,7 +35,7 @@ int sceIoctl2(int fd,int cmd,void *in,unsigned inlen,void *outbuf,unsigned outle
 /* merge_units: end func_00112488 */
 
 /* merge_units: begin func_00112668 */
-typedef struct { int sem,out,size;signed char name[1024]; } PathReq;
+typedef struct PathReq { int sem,out,size;signed char name[1024]; } PathReq;
 extern char D_004E4800[];
 extern char D_004E5F00[];
 extern void sceFsInit(void),_sceFsWaitS(int),_sceFsSigSema(void),WaitSema(int),DeleteSema(int);
@@ -82,7 +82,7 @@ int sceRemove(int a0) {
 /* merge_units: end libkernl_112810 */
 
 /* merge_units: begin libkernl_112830 */
-typedef struct { int sem,out,size,arg;signed char name[1024]; } PathReq_rnl_112830;
+typedef struct PathReq_rnl_112830 { int sem,out,size,arg;signed char name[1024]; } PathReq_rnl_112830;
 int sceMkdir(unsigned char *name,int arg){
  int sem[8],out,n,id,status;PathReq_rnl_112830 *req=(PathReq_rnl_112830 *)D_004E4800;
  _sceFsWaitS(7);
@@ -118,7 +118,7 @@ int sceRmdir(int a0) {
 /* merge_units: end libkernl_1129E0 */
 
 /* merge_units: begin libkernl_112A00 */
-typedef struct { int sem,out,size;signed char name[1024],name2[1024];unsigned char payload[1024];int len; } PathReq_rnl_112A00;
+typedef struct PathReq_rnl_112A00 { int sem,out,size;signed char name[1024],name2[1024];unsigned char payload[1024];int len; } PathReq_rnl_112A00;
 extern void sceSifWriteBackDCache(void *,int);
 int sceFormat(unsigned char *name,unsigned char *name2,unsigned char *payload,int len){
  int sem[8],out,n,id,status;PathReq_rnl_112A00 *req=(PathReq_rnl_112A00 *)D_004E4800;

@@ -9,12 +9,12 @@
 #define REG(a) (*(volatile unsigned int *)(a))
 #define REGI(a) (*(volatile int *)(a))
 
-typedef struct {
+typedef struct DmaChunk {
     unsigned int cnt;
     unsigned int addr;
 } DmaChunk;
 
-typedef struct {
+typedef struct PicC90 {
     unsigned int addr;
     int x4;
     int x8;
@@ -117,7 +117,7 @@ void _csc_storeRefImage(void *m, PicC90 *p)
 /* merge_units: end func_00109C90 */
 
 /* merge_units: begin func_00109F18 */
-typedef struct {
+typedef struct BitStream9f18 {
     unsigned long buf;
     unsigned char *base;
     unsigned char *ptr;

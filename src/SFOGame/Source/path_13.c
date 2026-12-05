@@ -164,7 +164,7 @@ static inline void merge_flush_func_0015FA70(void) {}
 
 /* merge_units: begin func_0015FB20 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Route_e1 {
     char pad[0x4C]; int node; int altNode; int altArg; char pad58[4]; int t0arg;
     unsigned char b0 : 1; unsigned char b1 : 1; unsigned char b2 : 1; unsigned char rest : 5;
     char pad61[0x70 - 0x61]; int a1arg; int stackArg;

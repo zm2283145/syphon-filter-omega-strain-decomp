@@ -162,8 +162,8 @@ static inline void merge_flush_func_00135D80(void) {} /* merge_units */
 
 /* merge_units: begin func_00135E70 */
 #pragma push /* merge_units */
-typedef struct { float v[4]; } LosVec_f3;
-typedef struct {
+typedef struct LosVec_f3 { float v[4]; } LosVec_f3;
+typedef struct LosQuery_f3 {
     LosVec_f3 from;
     LosVec_f3 to;
     unsigned char active; char pad21[3];
@@ -173,8 +173,8 @@ typedef struct {
     char buf[0xA0];
     int f110; int f114; int f118; int cap;
 } LosQuery_f3;
-typedef struct { char pad[0xC]; unsigned char ready; } LosSub_f3;
-typedef struct {
+typedef struct LosSub_f3 { char pad[0xC]; unsigned char ready; } LosSub_f3;
+typedef struct LosReceiver_f3 {
     void* vtable; char pad4[0x1C];
     LosSub_f3 sub; char pad2D[3];
     char coll30[0xC];

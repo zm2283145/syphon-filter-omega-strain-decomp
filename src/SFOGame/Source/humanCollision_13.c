@@ -9,7 +9,7 @@
 #include "types.h"
 #include "vc_copy.h"
 #include "v4_asm_copy.h"
-typedef struct { char pad[0x10]; __int128 q10; __int128 q20; __int128 q30; __int128 q40; __int128 q50; } P_9600;
+typedef struct P_9600 { char pad[0x10]; __int128 q10; __int128 q20; __int128 q30; __int128 q40; __int128 q50; } P_9600;
 void cPointMass_ClearPhysics(P_9600* p) {
     __int128* d; __int128* s; __int128 t; __int128* z;
     V4StoreZero(&p->q50);
@@ -25,7 +25,7 @@ static inline void merge_flush_func_001E9600(void) {} /* merge_units */
 /* merge_units: begin func_001E9630 */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { char pad[0x10]; V4 pos; V4 p2; } PS;
+typedef struct PS { char pad[0x10]; V4 pos; V4 p2; } PS;
 static inline void Sub2_(V4* q, V4* a, V4* b) {
     asm {
         lqc2 vf1, 0x0(a)
@@ -69,8 +69,8 @@ static inline void merge_flush_func_001E9630(void) {} /* merge_units */
 
 /* merge_units: begin func_001E96A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB0]; int coll; } B5aOwner;
-typedef struct { char pad[0xC]; B5aOwner* owner; char pad2[0xE4 - 0x10]; float z; } B5aObj;
+typedef struct B5aOwner { char pad[0xB0]; int coll; } B5aOwner;
+typedef struct B5aObj { char pad[0xC]; B5aOwner* owner; char pad2[0xE4 - 0x10]; float z; } B5aObj;
 extern float g_NegFltMax;
 extern int D_004A03C8;
 extern void* RootCollection_FindByKey(void* coll, void* key);
@@ -160,8 +160,8 @@ static inline void merge_flush_func_001E9710(void) {} /* merge_units */
 
 /* merge_units: begin func_001E98F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x38]; float level; } W_98F0;
-typedef struct { int pad0; int id; char pad8[0xE4 - 8]; float depth; char padE8[0x170 - 0xE8]; W_98F0 water; } A_98F0;
+typedef struct W_98F0 { char pad[0x38]; float level; } W_98F0;
+typedef struct A_98F0 { int pad0; int id; char pad8[0xE4 - 8]; float depth; char padE8[0x170 - 0xE8]; W_98F0 water; } A_98F0;
 int cWaterFx_RemoveBody(int, int);
 extern int D_004FFC34;
 /* drop the water effect when the actor is in water deeper than 0.974 */

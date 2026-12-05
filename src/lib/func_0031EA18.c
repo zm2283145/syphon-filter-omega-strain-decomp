@@ -1,4 +1,4 @@
-typedef struct { float nf; char pad[0xE]; signed char cnt; signed char flag; } VadNf;
+typedef struct VadNf { float nf; char pad[0xE]; signed char cnt; signed char flag; } VadNf;
 
 void nemVadUpdateNoiseFlr(VadNf *s, float e)
 {

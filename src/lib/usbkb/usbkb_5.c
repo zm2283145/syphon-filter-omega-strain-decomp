@@ -44,7 +44,7 @@ void rpccall_end(void)
 
 /* merge_units: begin func_00223410 */
 typedef int (*Fn223410)(void);
-typedef struct { char pad[0x90]; int mode; int f94; int f98; } G223410;
+typedef struct G223410 { char pad[0x90]; int mode; int f94; int f98; } G223410;
 extern G223410 D_004F5780;
 #if 0 /* merge_units */
 extern void SetResult_GetInfo();
@@ -84,7 +84,7 @@ int SetResult(void)
 /* merge_units: end func_00223410 */
 
 /* merge_units: begin func_00223478 */
-typedef struct { int n; int b; unsigned char data[1]; } KB223478;
+typedef struct KB223478 { int n; int b; unsigned char data[1]; } KB223478;
 extern unsigned char D_004F58C0[];
 extern KB223478* D_004F5818;
 int SetResult_GetInfo(void)
@@ -102,10 +102,10 @@ int SetResult_GetInfo(void)
 /* merge_units: end func_00223478 */
 
 /* merge_units: begin func_002234D0 */
-typedef struct { int led; int mkey; int len; unsigned short keycode[62]; } KbData;
-typedef struct { int state; int cnt; int delay; int interval; unsigned short last; unsigned short buf[4]; int wr; int rd; int count; } KbRep;
-typedef struct { int f0; int f4; int f8; int raw; KbRep rep; } KbEnt;
-typedef struct { int f0; KbEnt* ents; KbData cur; int mode; int idx; KbData* out; } KbCtx;
+typedef struct KbData { int led; int mkey; int len; unsigned short keycode[62]; } KbData;
+typedef struct KbRep { int state; int cnt; int delay; int interval; unsigned short last; unsigned short buf[4]; int wr; int rd; int count; } KbRep;
+typedef struct KbEnt { int f0; int f4; int f8; int raw; KbRep rep; } KbEnt;
+typedef struct KbCtx { int f0; KbEnt* ents; KbData cur; int mode; int idx; KbData* out; } KbCtx;
 #if 0 /* merge_units */
 extern KbCtx D_004F5780;
 #endif /* merge_units */
@@ -301,9 +301,9 @@ ret:
 /* merge_units: end func_00223A98 */
 
 /* merge_units: begin func_00223AD8 */
-typedef struct { int state; int cnt; int f8; int fc; } S223AD8;
-typedef struct { int f0; int f4; int f8; int mode; S223AD8 s; char pad[0x18]; } E223AD8;
-typedef struct { int count; E223AD8* tbl; } G223AD8;
+typedef struct S223AD8 { int state; int cnt; int f8; int fc; } S223AD8;
+typedef struct E223AD8 { int f0; int f4; int f8; int mode; S223AD8 s; char pad[0x18]; } E223AD8;
+typedef struct G223AD8 { int count; E223AD8* tbl; } G223AD8;
 #if 0 /* merge_units */
 extern G223AD8 D_004F5780;
 #endif /* merge_units */
@@ -325,8 +325,8 @@ int vblank_e_handler(void)
 /* merge_units: end func_00223AD8 */
 
 /* merge_units: begin func_00223B60 */
-typedef struct { int f0; int f4; char pad[0x14]; int f1c; int f20; int f24; } Q223B60;
-typedef struct { char pad[0x10]; Q223B60 q; } E223B60;
+typedef struct Q223B60 { int f0; int f4; char pad[0x14]; int f1c; int f20; int f24; } Q223B60;
+typedef struct E223B60 { char pad[0x10]; Q223B60 q; } E223B60;
 extern E223B60* D_004F5784;
 int clear_repbuf(int i)
 {
@@ -340,8 +340,8 @@ int clear_repbuf(int i)
 /* merge_units: end func_00223B60 */
 
 /* merge_units: begin func_00223B90 */
-typedef struct { char pad[0x10]; unsigned short s10; unsigned short buf[4]; char pad2[2]; int wr; int rd; int count; } Q223B90;
-typedef struct { int f0; int f4; int f8; int fc; Q223B90 q; } E223B90;
+typedef struct Q223B90 { char pad[0x10]; unsigned short s10; unsigned short buf[4]; char pad2[2]; int wr; int rd; int count; } Q223B90;
+typedef struct E223B90 { int f0; int f4; int f8; int fc; Q223B90 q; } E223B90;
 #if 0 /* merge_units */
 extern E223B90* D_004F5784;
 #endif /* merge_units */
@@ -360,8 +360,8 @@ int push_repbuf(int i, unsigned short v)
 /* merge_units: end func_00223B90 */
 
 /* merge_units: begin func_00223C00 */
-typedef struct { char pad[0x10]; unsigned short s10; unsigned short buf[4]; char pad2[2]; int wr; int rd; int count; } Q223C00;
-typedef struct { int f0; int f4; int f8; int fc; Q223C00 q; } E223C00;
+typedef struct Q223C00 { char pad[0x10]; unsigned short s10; unsigned short buf[4]; char pad2[2]; int wr; int rd; int count; } Q223C00;
+typedef struct E223C00 { int f0; int f4; int f8; int fc; Q223C00 q; } E223C00;
 #if 0 /* merge_units */
 extern E223C00* D_004F5784;
 #endif /* merge_units */
@@ -380,7 +380,7 @@ int pop_repbuf(int i, unsigned short* out)
 /* merge_units: end func_00223C00 */
 
 /* merge_units: begin func_00223C68 */
-typedef struct { int a,mode,table; char pad[44]; } Map3C68;
+typedef struct Map3C68 { int a,mode,table; char pad[44]; } Map3C68;
 #if 0 /* merge_units */
 extern Map3C68 *D_004F5784;
 #endif /* merge_units */

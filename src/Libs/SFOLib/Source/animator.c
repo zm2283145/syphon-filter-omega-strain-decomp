@@ -7,10 +7,10 @@
 /* merge_units: begin func_003F3FF0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { float x, y, z; } cXyz;
+typedef struct cXyz { float x, y, z; } cXyz;
 
-typedef struct { float t; cXyz v; } Key;
-typedef struct {
+typedef struct Key { float t; cXyz v; } Key;
+typedef struct Curve {
     char pad0[0x18];
     int cur;
     cXyz* out;
@@ -87,8 +87,8 @@ static inline void merge_flush_func_003F4190(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* cKeyframeAnimation_tRGB_Update: piecewise-linear evaluation of a 3-component (colour) track;
  * the key search is cKeyframeAnimation_float_Update's (interface_model_3F3E70.c). */
-typedef struct { float t; float v[3]; } Key_003F41C0;
-typedef struct {
+typedef struct Key_003F41C0 { float t; float v[3]; } Key_003F41C0;
+typedef struct Curve_003F41C0 {
     char pad0[0x18];
     int cur;
     float* out;
@@ -248,7 +248,7 @@ static inline void merge_flush_func_003F43D0(void) {} /* merge_units */
 
 /* merge_units: begin func_003F44E0 */
 #pragma push /* merge_units */
-typedef struct { int f0; float f4; float f8; float fC; float f10; char b14; } S3F44E0;
+typedef struct S3F44E0 { int f0; float f4; float f8; float fC; float f10; char b14; } S3F44E0;
 void cAnimator_AnimateTo(S3F44E0* s, float x) {
     s->f8 = x;
     s->fC = x;
@@ -265,7 +265,7 @@ static inline void merge_flush_func_003F44E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003F4510 */
 #pragma push /* merge_units */
-typedef struct { int pad0; float cur; float lo_; float hi_; float vdir; unsigned char fl; } S3F4510;
+typedef struct S3F4510 { int pad0; float cur; float lo_; float hi_; float vdir; unsigned char fl; } S3F4510;
 void cAnimator_StartAnimation(S3F4510* s, float lo_, float hi_, unsigned char fl)
 {
     if (hi_ < lo_) {

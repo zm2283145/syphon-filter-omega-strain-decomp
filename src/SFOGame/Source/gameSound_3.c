@@ -37,7 +37,7 @@ static inline void merge_flush_func_001C96D0(void) {} /* merge_units */
 /* merge_units: begin func_001C9710 */
 #pragma push /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
-typedef struct { char pad[0x90]; void* ptr; unsigned char flag; char pad2[0x1B0 - 0x95]; } E1C9710;
+typedef struct E1C9710 { char pad[0x90]; void* ptr; unsigned char flag; char pad2[0x1B0 - 0x95]; } E1C9710;
 extern void snd_StopAllSounds(void);
 extern void snd_StopAllStreams(void);
 extern void snd_CloseVAGStreaming(void);
@@ -454,8 +454,8 @@ static inline void merge_flush_func_001C9F80(void) {} /* merge_units */
 
 /* merge_units: begin func_001CA010 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int id; } VoiceA010;
-typedef struct {
+typedef struct VoiceA010 { char pad[0xC]; int id; } VoiceA010;
+typedef struct SoundActionA010 {
     int type;
     char pad04[0xC];
     char name[0x10];
@@ -533,8 +533,8 @@ struct VecA0E0 {
     int v[4];
     VecA0E0& operator=(const VecA0E0& o) { VecA0E0* d = this; const VecA0E0* s = &o; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory"); return *this; }
 } __attribute__((aligned(16)));
-typedef struct { char pad[0xC]; int id; } VoiceA0E0;
-typedef struct {
+typedef struct VoiceA0E0 { char pad[0xC]; int id; } VoiceA0E0;
+typedef struct SoundActionA0E0 {
     int type;
     char pad04[0xC];
     char name[0x10];
@@ -625,8 +625,8 @@ static inline void merge_flush_func_001CA0E0(void) {} /* merge_units */
 
 /* merge_units: begin func_001CA210 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int id; } VoiceA210;
-typedef struct {
+typedef struct VoiceA210 { char pad[0xC]; int id; } VoiceA210;
+typedef struct SoundActionA210 {
     int type;
     char pad04[0xC];
     char name[0x10];

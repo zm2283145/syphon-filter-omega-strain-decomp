@@ -10,8 +10,8 @@
 /* merge_units: begin func_002141A0 */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
-typedef struct { char pad[0x68]; int type; char pad2[0x64]; int* p; char pad3[0x8]; unsigned char flag; } LObj_c7;
-typedef struct { char pad[0xEC]; int count; LObj_c7** objs; char pad2[0x34]; int* index; } Lift_c7;
+typedef struct LObj_c7 { char pad[0x68]; int type; char pad2[0x64]; int* p; char pad3[0x8]; unsigned char flag; } LObj_c7;
+typedef struct Lift_c7 { char pad[0xEC]; int count; LObj_c7** objs; char pad2[0x34]; int* index; } Lift_c7;
 unsigned char cElevatorGOBJ_OutsideDoorsAreClosed(Lift_c7* self) {
     int idx = *self->index;
     unsigned char r = 1;
@@ -40,11 +40,11 @@ static inline void merge_flush_func_002141A0(void) {}
 
 /* merge_units: begin func_00214240 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x4C]; int type; } F214Def;
-typedef struct { F214Def* def; } F214Ent;
-typedef struct { char pad[0xD0]; int* state; char padd4[8]; unsigned char active; } F214Obj;
-typedef struct { char pad[0x68]; int kind; } F214Hdr;
-typedef struct {
+typedef struct F214Def { char pad[0x4C]; int type; } F214Def;
+typedef struct F214Ent { F214Def* def; } F214Ent;
+typedef struct F214Obj { char pad[0xD0]; int* state; char padd4[8]; unsigned char active; } F214Obj;
+typedef struct F214Hdr { char pad[0x68]; int kind; } F214Hdr;
+typedef struct F214Mgr {
     char pad0[0x70];
     int count;
     char list[8];

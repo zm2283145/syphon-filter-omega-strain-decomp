@@ -84,7 +84,7 @@ extern void operator_delete(void* p);
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 
 
-typedef struct { void* vt; } V_EF30;
+typedef struct V_EF30 { void* vt; } V_EF30;
 V_EF30* cGameCameraCollisionRoutine_dtor(V_EF30* self, short flag)
 {
     if (self) {

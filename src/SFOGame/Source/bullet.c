@@ -61,7 +61,7 @@ ret:;
 
 /* merge_units: begin func_002755F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x110]; int w110; char pad2; unsigned char b115; char pad3; unsigned char b117; char pad4[0x150 - 0x118]; } E2755;
+typedef struct E2755 { char pad[0x110]; int w110; char pad2; unsigned char b115; char pad3; unsigned char b117; char pad4[0x150 - 0x118]; } E2755;
 #if 0 /* merge_units */
 extern E2755 D_004FFE60[50];
 #endif /* merge_units */
@@ -85,7 +85,7 @@ void cBulletManager_Render(void)
 
 /* merge_units: begin func_00275670 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x115]; unsigned char active; char pad2[0x150 - 0x116]; } G7_E275;
+typedef struct G7_E275 { char pad[0x115]; unsigned char active; char pad2[0x150 - 0x116]; } G7_E275;
 #if 0 /* merge_units */
 extern G7_E275 D_004FFE60[];
 #endif /* merge_units */

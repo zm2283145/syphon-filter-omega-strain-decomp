@@ -93,8 +93,8 @@ static inline void merge_flush_func_00170C10(void) {}
 
 /* merge_units: begin func_00170D30 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int unk4; int unk8; } Container;
-typedef struct { char pad[0x28]; Container list; } Obj170;
+typedef struct Container { int unk0; int unk4; int unk8; } Container;
+typedef struct Obj170 { char pad[0x28]; Container list; } Obj170;
 
 extern Container g_HotboxList;
 extern void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(int* out, Container* self, int* value, int** where);

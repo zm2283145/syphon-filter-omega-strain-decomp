@@ -13,7 +13,7 @@ typedef long DItype;
 typedef unsigned long UDItype;
 typedef int word_type;
 struct DIstruct { SItype low, high; };
-typedef union { struct DIstruct s; DItype ll; } DIunion;
+typedef union DIunion { struct DIstruct s; DItype ll; } DIunion;
 
 #define SI_TYPE_SIZE 32
 #define __BITS4 (SI_TYPE_SIZE / 4)
@@ -277,7 +277,7 @@ typedef USItype UWtype;
 typedef DItype DWtype;
 typedef UDItype UDWtype;
 struct DWstruct { Wtype low, high; };
-typedef union { struct DWstruct s; DWtype ll; } DWunion;
+typedef union DWunion { struct DWstruct s; DWtype ll; } DWunion;
 
 extern const unsigned char D_00499170[];
 #define __clz_tab D_00499170

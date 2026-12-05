@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { int unk0; int unk4; int unk8; } Obj;
+typedef struct Obj { int unk0; int unk4; int unk8; } Obj;
 extern void compressed_pair_cAllocator_cSkaTransBLEND_int_ctor_cAllocatorR_uint(Obj* self, int a, int b);
 
 /* Constructor: base init then clears +4/+8. */

@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { int pad0[2]; int count; int padC[2]; int bytes; } Counter;
-typedef struct { Counter a; Counter b; } Stats;
+typedef struct Counter { int pad0[2]; int count; int padC[2]; int bytes; } Counter;
+typedef struct Stats { Counter a; Counter b; } Stats;
 extern Stats D_00525508;
 extern void rt_comm_metric_update(void);
 /* Accounts one transfer of (len + overhead) bytes in the send and/or receive counters. */

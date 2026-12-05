@@ -18,7 +18,7 @@ typedef struct SsoString {
     char* longData;
 } SsoString;
 
-typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
 
 /* Replaces count characters at pos with the range [first, last). */
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
@@ -38,7 +38,7 @@ static inline void merge_flush_func_00356590(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_8 */
 
-/* merge_units: begin func_003565E0 */
+/* merge_units: begin std_vector_deleter_tRequirementInfo_clear_void_4 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -47,16 +47,16 @@ static inline void merge_flush_func_00356590(void) {} /* merge_units */
  */
 
 
-void func_003565E0(char* self) {
+void std_vector_deleter_tRequirementInfo_clear_void_4(char* self) {
     *(int*)(self + 4) = 0;
 }
 
-void func_003565F0(char* self) {
+void std_vector_deleter_tAchievementInfo_clear_2(char* self) {
     *(int*)(self + 4) = 0;
 }
 static inline void merge_flush_func_003565E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003565E0 */
+/* merge_units: end std_vector_deleter_tRequirementInfo_clear_void_4 */
 
 /* merge_units: begin func_00356600 */
 #pragma push /* merge_units */

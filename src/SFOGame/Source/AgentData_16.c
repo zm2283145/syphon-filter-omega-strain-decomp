@@ -368,7 +368,7 @@ static inline void merge_flush_func_00336060(void) {} /* merge_units */
 
 /* merge_units: begin func_00336110 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB50]; int* p; } T36110;
+typedef struct T36110 { char pad[0xB50]; int* p; } T36110;
 extern void* D_004FFC04;
 extern char* App_GetAgentRankGate(void* p);
 extern char* nGlobalization_GetString_charP(char* key);
@@ -430,11 +430,11 @@ static inline void merge_flush_func_003361B0(void) {} /* merge_units */
 
 /* merge_units: begin func_003361E0 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int count; char* data; } BV_61E0;
-typedef struct { unsigned char flag; char pad[3]; BV_61E0 v; int pad10; } E20_61E0;
-typedef struct { int unk0; int count; E20_61E0* data; int pad; } V16_61E0;
-typedef struct { int w[8]; } Lvl_61E0;
-typedef struct { int capacity; unsigned int count; Lvl_61E0* data; } LvlVec_61E0;
+typedef struct BV_61E0 { int unk0; int count; char* data; } BV_61E0;
+typedef struct E20_61E0 { unsigned char flag; char pad[3]; BV_61E0 v; int pad10; } E20_61E0;
+typedef struct V16_61E0 { int unk0; int count; E20_61E0* data; int pad; } V16_61E0;
+typedef struct Lvl_61E0 { int w[8]; } Lvl_61E0;
+typedef struct LvlVec_61E0 { int capacity; unsigned int count; Lvl_61E0* data; } LvlVec_61E0;
 
 typedef struct Agent_61E0 {
     char pad00[0x08];

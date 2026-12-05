@@ -20,7 +20,7 @@ int rt_circ_buf_get_used_nowrap(unsigned int *o, unsigned int *out)
 /* merge_units: end medius_2F5840 */
 
 /* merge_units: begin medius_2F5898 */
-typedef struct { int f0; int f4; int end; int start; } X5898;
+typedef struct X5898 { int f0; int f4; int end; int start; } X5898;
 int rt_circ_buf_get_avail(X5898* p, int* out)
 {
     int ret = 2;
@@ -46,7 +46,7 @@ int rt_circ_buf_get_avail_nowrap(unsigned int *o, unsigned int *out)
 /* merge_units: end medius_2F58C8 */
 
 /* merge_units: begin func_002F5918 */
-typedef struct {
+typedef struct Ring2F5918 {
     unsigned int rd;
     unsigned int wr;
     unsigned int size;
@@ -73,7 +73,7 @@ int rt_circ_buf_get_start_used_ptr(Ring2F5918 *r, unsigned char **out)
 /* merge_units: end func_002F5918 */
 
 /* merge_units: begin func_002F5988 */
-typedef struct {
+typedef struct Ring2F5988 {
     unsigned int rd;
     unsigned int wr;
     unsigned int size;
@@ -107,7 +107,7 @@ int rt_circ_buf_get_start_avail_ptr(Ring2F5988 *r, unsigned char **out)
 /* merge_units: end func_002F5988 */
 
 /* merge_units: begin func_002F59F8 */
-typedef struct {
+typedef struct Ring2F59F8 {
     unsigned int rd;
     unsigned int wr;
     unsigned int size;

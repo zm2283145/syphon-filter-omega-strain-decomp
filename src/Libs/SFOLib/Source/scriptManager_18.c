@@ -127,8 +127,8 @@ int cMemMan_Deallocate();
 
 
 #pragma cplusplus on
-typedef struct { void* buf; } S3E00;
-typedef struct { char pad[0x18]; char vec[4]; int n; S3E00** items; } M3E00;
+typedef struct S3E00 { void* buf; } S3E00;
+typedef struct M3E00 { char pad[0x18]; char vec[4]; int n; S3E00** items; } M3E00;
 extern "C" {
 extern void std_vector_pod_int_resize(char*, int, int*);
 extern char D_004BD4C0[];
@@ -163,8 +163,8 @@ static inline void merge_flush_func_003E00E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003E0270 */
 #pragma push /* merge_units */
-typedef struct { void* key; } E0270;
-typedef struct { char pad[0x1C]; int count; E0270** items; } T0270;
+typedef struct E0270 { void* key; } E0270;
+typedef struct T0270 { char pad[0x1C]; int count; E0270** items; } T0270;
 static inline int IsZ_0270(int v) { return (v != 0) ^ 1; }
 #pragma opt_rotateloops off
 #pragma opt_strength_reduction off

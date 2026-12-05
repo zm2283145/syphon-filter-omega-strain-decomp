@@ -857,15 +857,15 @@ static inline void merge_flush_func_002A5AE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_imp_cSkaSwitchValue_resize_6 */
 
-/* merge_units: begin func_002A5B50 */
+/* merge_units: begin std_vector_deleter_cTimedEvent_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_002A5B50, std_vector_deleter_cTimedEvent_clear, D_0049ED38)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cTimedEvent_dtor_3, std_vector_deleter_cTimedEvent_clear, D_0049ED38)
 static inline void merge_flush_func_002A5B50(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A5B50 */
+/* merge_units: end std_vector_deleter_cTimedEvent_dtor_3 */
 
 /* merge_units: begin std_basic_string_char_char_traits_char_compare_basicstringR_3 */
 #pragma push /* merge_units */

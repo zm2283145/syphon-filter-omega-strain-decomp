@@ -86,7 +86,7 @@ static inline void merge_flush_func_002C79E0(void) {} /* merge_units */
 
 /* merge_units: begin func_002C7A00 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Data7A00 {
     int a[5];
     char pad0[0x12C - 0x14];
     int b[4];
@@ -94,7 +94,7 @@ typedef struct {
     char c;
     char pad2[0x2A4 - 0x259];
 } Data7A00;
-typedef struct { int max; int ver; int flags; unsigned char mode; } Prm7A00;
+typedef struct Prm7A00 { int max; int ver; int flags; unsigned char mode; } Prm7A00;
 extern int NetRegisterObjectStart(void);
 extern int NetObjectField(int* db, int offset, int size, int count, int type, Prm7A00* prm);
 extern int NetRegisterStructure(int* table, char* name, int size);

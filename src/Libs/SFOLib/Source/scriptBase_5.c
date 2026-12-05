@@ -104,7 +104,7 @@ static inline void merge_flush_func_003D9280(void) {} /* merge_units */
 
 /* merge_units: begin func_003D9400 */
 #pragma push /* merge_units */
-typedef struct { char pad[8]; char** types; } TypeTable003D9400;
+typedef struct TypeTable003D9400 { char pad[8]; char** types; } TypeTable003D9400;
 extern TypeTable003D9400* D_00554F28;
 extern void std_vector_int_push_back(void* list, int* value);
 /* Add an accepted interface to a script type. */

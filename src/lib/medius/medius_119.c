@@ -538,7 +538,7 @@ extern int MediusUniqueCallbackGameList_ExtraInfoRequestHandler();
 extern int MediusUniqueCallbackGameList_ExtraInfoResponseHandler();
 extern int MediusUniqueCallbackChannelList_ExtraInfoRequestHandler();
 extern int MediusUniqueCallbackChannelList_ExtraInfoResponseHandler();
-extern int func_0046DDF0();
+extern int MediusUniqueCallbackLadderList_ExtraInfoRequestHandler0();
 extern int MediusUniqueCallbackLadderList_ExtraInfoRequestHandler();
 extern int MediusUniqueCallbackLadderList_ExtraInfoResponseHandler();
 extern int MediusUniqueCallbackInvitePlayerToClan_ByNameRequestHandler();
@@ -850,7 +850,7 @@ int RegisterPackets(void)
     rt_parse_register((int)D_005987F4, 1, (int)MediusUniqueCallbackChannelList_ExtraInfoRequestHandler);
     rt_parse_register((int)D_005987F8, 1, (int)MediusUniqueCallbackChannelList_ExtraInfoResponseHandler);
     rt_parse_register((int)D_00598808, 1, (int)MediusUniqueCallbackInvitePlayerToClan_ByNameRequestHandler);
-    rt_parse_register((int)D_005987FC, 1, (int)func_0046DDF0);
+    rt_parse_register((int)D_005987FC, 1, (int)MediusUniqueCallbackLadderList_ExtraInfoRequestHandler0);
     rt_parse_register((int)D_00598804, 1, (int)MediusUniqueCallbackLadderList_ExtraInfoResponseHandler);
     rt_parse_register((int)D_0059882C, 1, (int)MediusUniqueCallbackLadderPosition_ExtraInfoRequestHandler);
     rt_parse_register((int)D_00598830, 1, (int)MediusUniqueCallbackLadderPosition_ExtraInfoResponseHandler);

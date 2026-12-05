@@ -11,7 +11,7 @@
 typedef unsigned long long u64_t;
 
 typedef struct { float m[4][4]; } __attribute__((aligned(16))) Mtx6250;
-typedef struct { __int128 q; } Q6250;
+typedef struct Q6250 { __int128 q; } Q6250;
 
 typedef struct MData6250 {
     char pad0[0x14];
@@ -492,8 +492,8 @@ static inline void merge_flush_func_00376AD0(void) {}
 
 /* merge_units: begin func_00376FF0 */
 #pragma push /* merge_units */
-typedef struct { int pad0; int value; int pad8; int padC; } E376FF0;
-typedef struct { char pad[0xC]; E376FF0* ents; int count; } S376FF0;
+typedef struct E376FF0 { int pad0; int value; int pad8; int padC; } E376FF0;
+typedef struct S376FF0 { char pad[0xC]; E376FF0* ents; int count; } S376FF0;
 int cVU1Model_GetAnimTextures(S376FF0* o, int* out, int max)
 {
     int n = 0;
@@ -561,9 +561,9 @@ static inline void merge_flush_func_00377050(void) {} /* merge_units */
 /* merge_units: begin func_00377120 */
 #pragma push /* merge_units */
 /* cVU1Model_PatchMaterials */
-typedef struct { char pad0[4]; int flags; char pad8[0x40]; int tex[4]; int nTex; char pad5C[0]; } Pt2_Mat;
-typedef struct { char pad0[4]; int flags; char pad8[0x10]; int nMat; char pad1C[0x34]; char* mats; } Pt2_Geo;
-typedef struct { char pad0[4]; Pt2_Geo* geo; char pad8[0x1C]; int flags; } Pt2_Model;
+typedef struct Pt2_Mat { char pad0[4]; int flags; char pad8[0x40]; int tex[4]; int nTex; char pad5C[0]; } Pt2_Mat;
+typedef struct Pt2_Geo { char pad0[4]; int flags; char pad8[0x10]; int nMat; char pad1C[0x34]; char* mats; } Pt2_Geo;
+typedef struct Pt2_Model { char pad0[4]; Pt2_Geo* geo; char pad8[0x1C]; int flags; } Pt2_Model;
 
 void cVU1Model_PatchMaterials(Pt2_Model* m) {
     int i;
@@ -735,7 +735,7 @@ extern int g_TextureMgr;
 #define g_TextureMgr (*(int*)&g_TextureMgr) /* merge_units */
 
 
-typedef struct {
+typedef struct MdlDesc {
     int pad0;
     int flags;
     char p8[0x14 - 0x8];
@@ -744,7 +744,7 @@ typedef struct {
     char names[1];
 } MdlDesc;
 
-typedef struct {
+typedef struct Mdl {
     int pad0;
     MdlDesc* desc;
     short* ids;

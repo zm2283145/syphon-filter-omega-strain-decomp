@@ -6,7 +6,7 @@
 
 /* merge_units: begin guiManager_41AE20 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } V4_r8;
+typedef struct V4_r8 { float x, y, z, w; } V4_r8;
 static inline void Set(V4_r8* o, float x, float y, float z, float w) { o->x = x; o->y = y; o->z = z; o->w = w; }
 void InterpolateColor_tRGBAR_tRGBAR_float_2(V4_r8* out, V4_r8* a, V4_r8* b, float t)
 {

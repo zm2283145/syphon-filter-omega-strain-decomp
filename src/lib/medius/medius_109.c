@@ -38,7 +38,7 @@ int MediusGetProcessingState(void) {
 /* merge_units: end medius_467DE0 */
 
 /* merge_units: begin func_00467DF0 */
-typedef struct { unsigned char b[48]; } Blk7DF0;
+typedef struct Blk7DF0 { unsigned char b[48]; } Blk7DF0;
 extern Blk7DF0 D_00587DD8;
 void MediusSetClientAddrList(Blk7DF0 s)
 {
@@ -47,7 +47,7 @@ void MediusSetClientAddrList(Blk7DF0 s)
 /* merge_units: end func_00467DF0 */
 
 /* merge_units: begin func_00467EC8 */
-typedef struct { unsigned char b[48]; } B467EC8;
+typedef struct B467EC8 { unsigned char b[48]; } B467EC8;
 #if 0 /* merge_units */
 extern B467EC8 D_00587DD8;
 #endif /* merge_units */

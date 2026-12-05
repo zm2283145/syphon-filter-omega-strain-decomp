@@ -9,7 +9,7 @@
 #include "types.h"
 #include "GuiGameScreen_types.h"
 
-typedef struct { char pad[0x6A4]; void* hud; } Game0045ECA0;
+typedef struct Game0045ECA0 { char pad[0x6A4]; void* hud; } Game0045ECA0;
 extern Game0045ECA0* g_Hud;
 extern int nGlobalization_GetString_charP(int id);
 extern void GuiGameScreen_ShowInteract(void* hud, int text, int b, int c);
@@ -110,7 +110,7 @@ static inline void merge_flush_func_0045ED80(void) {}
 
 /* merge_units: begin func_0045EDB0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x6A4]; void* xa; } SoundMgr;
+typedef struct SoundMgr { char pad[0x6A4]; void* xa; } SoundMgr;
 
 #if 0 /* merge_units */
 extern SoundMgr* g_Hud;

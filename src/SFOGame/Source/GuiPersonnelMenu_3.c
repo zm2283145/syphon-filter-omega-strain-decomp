@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00354CF0 */
+/* merge_units: begin cArray_tRequirementInfo_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -12,23 +12,23 @@
 #include "member_dtor_chain.h"
 
 /* Deleting destructor that runs the member destructor. */
-DEFINE_MEMBER_DTOR_CHAIN(func_00354CF0, std_vector_deleter_tRequirementInfo_dtor)
+DEFINE_MEMBER_DTOR_CHAIN(cArray_tRequirementInfo_dtor_3, std_vector_deleter_tRequirementInfo_dtor)
 static inline void merge_flush_func_00354CF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00354CF0 */
+/* merge_units: end cArray_tRequirementInfo_dtor_3 */
 
-/* merge_units: begin func_00354D60 */
+/* merge_units: begin std_vector_tRequirementInfo_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_00354D60, std_vector_deleter_tRequirementInfo_dtor)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tRequirementInfo_dtor_3, std_vector_deleter_tRequirementInfo_dtor)
 static inline void merge_flush_func_00354D60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00354D60 */
+/* merge_units: end std_vector_tRequirementInfo_dtor_3 */
 
-/* merge_units: begin func_00354DC0 */
+/* merge_units: begin std_vector_tRequirementInfo_ctor_3 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -37,7 +37,7 @@ static inline void merge_flush_func_00354D60(void) {} /* merge_units */
  */
 
 
-Rel* func_00354DC0(Rel* r) {
+Rel* std_vector_tRequirementInfo_ctor_3(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -45,7 +45,7 @@ Rel* func_00354DC0(Rel* r) {
 }
 static inline void merge_flush_func_00354DC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00354DC0 */
+/* merge_units: end std_vector_tRequirementInfo_ctor_3 */
 
 /* merge_units: begin std_vector_imp_tRequirementInfo_dtor_3 */
 #pragma push /* merge_units */
@@ -69,8 +69,8 @@ struct W4E40 {
     virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual int IsA(void* t);
 };
-typedef struct { char* begin; char* end; char* cap; int pad; } Str4E40;
-typedef struct { int id; char pad4[4]; unsigned char flag; char pad9[0x14 - 9]; } E4E40;
+typedef struct Str4E40 { char* begin; char* end; char* cap; int pad; } Str4E40;
+typedef struct E4E40 { int id; char pad4[4]; unsigned char flag; char pad9[0x14 - 9]; } E4E40;
 struct L4E40 {
     int a0;
     int count;
@@ -78,8 +78,8 @@ struct L4E40 {
     unsigned char aC;
     int size() const { return count; }
 };
-typedef struct { char pad[0x14]; unsigned short flags; } P4E40;
-typedef struct {
+typedef struct P4E40 { char pad[0x14]; unsigned short flags; } P4E40;
+typedef struct O4E40 {
     char pad0[0x6C]; char s6C[0xC]; char s78[0xC];
     unsigned char kind; char pad85[3]; int arg; int f8C; int f90; bool on;
     char pad95[0xA4 - 0x95]; P4E40* fA4;
@@ -196,7 +196,7 @@ static inline void merge_flush_func_00355120(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_tAchievementInfo_dtor_void_5 */
 
-/* merge_units: begin func_00355180 */
+/* merge_units: begin std_vector_tAchievementInfo_ctor_void_5 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -205,7 +205,7 @@ static inline void merge_flush_func_00355120(void) {} /* merge_units */
  */
 
 
-Rel* func_00355180(Rel* r) {
+Rel* std_vector_tAchievementInfo_ctor_void_5(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -213,7 +213,7 @@ Rel* func_00355180(Rel* r) {
 }
 static inline void merge_flush_func_00355180(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00355180 */
+/* merge_units: end std_vector_tAchievementInfo_ctor_void_5 */
 
 /* merge_units: begin std_vector_imp_tAchievementInfo_dtor_void_5 */
 #pragma push /* merge_units */

@@ -1,18 +1,18 @@
-typedef struct {
+typedef struct NsCfg {
     int mode; char name[16]; unsigned short port; short pad16; unsigned short port2; short pad1A;
     int x1C; int x20; int x24; int x28; int x2C; void *data; unsigned short len; short pad36;
     int x38; int x3C; int x40; int x44; int x48;
 } NsCfg;
-typedef struct {
+typedef struct NsSock {
     char pad0[5]; unsigned char b5; unsigned short x6; char name[16]; unsigned short port; short pad1A;
     int x1C[1]; int t20[2]; int t28[2]; int x30; int t34[2]; unsigned short x3C; short pad3E; int x40;
     unsigned char b44; char pad45[11]; int q50[6]; int q68[7]; short pad84; unsigned short x86; unsigned short x88;
 } NsSock;
-typedef struct {
+typedef struct NsConn {
     unsigned short id; short pad2; unsigned int x4; int x8; NsCfg cfg; int pad58; unsigned char b5C; char pad5D[3];
     int pad60[6]; NsSock *sock[2]; NsSock *active; void *x84; void *x88; void *x8C; void *x90; void *x94;
 } NsConn;
-typedef struct { int x0; int x4; unsigned char b8; char pad[3]; } NsAddr;
+typedef struct NsAddr { int x0; int x4; unsigned char b8; char pad[3]; } NsAddr;
 extern unsigned char D_004908EC;
 extern unsigned short D_004908F0;
 extern unsigned char D_004AF4E8;

@@ -8,9 +8,9 @@
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #include "types.h"
-typedef struct { void* vt; char pad04[0x18]; int x1C; char pad20[4]; int cat; signed char kind; char pad29[3]; int id; int x30; float val; unsigned char flag; char pad39[3]; } Msg_3E67C0;
-typedef struct { char pad0[0x30]; void* owner; } Pt2_Tgt;
-typedef struct { char pad0[0xC]; int id; } Pt2_Hd;
+typedef struct Msg_3E67C0 { void* vt; char pad04[0x18]; int x1C; char pad20[4]; int cat; signed char kind; char pad29[3]; int id; int x30; float val; unsigned char flag; char pad39[3]; } Msg_3E67C0;
+typedef struct Pt2_Tgt { char pad0[0x30]; void* owner; } Pt2_Tgt;
+typedef struct Pt2_Hd { char pad0[0xC]; int id; } Pt2_Hd;
 extern int D_0055A840;
 const float D_00493938[2] = { -1.0f, 0.0f };
 const float D_00493940[2] = { -2.0f, 0.0f };
@@ -67,10 +67,10 @@ static inline void merge_flush_func_003E67C0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #include "canonical_key_copy.h"
-typedef struct { unsigned int w[3]; } Str_3E6910;
-typedef struct { char* p; } It_3E6910;
+typedef struct Str_3E6910 { unsigned int w[3]; } Str_3E6910;
+typedef struct It_3E6910 { char* p; } It_3E6910;
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Key_3E6910;
-typedef struct { void* vt; char pad04[0x18]; int x1C; unsigned char x20; char pad21[3]; int cat; signed char kind; char pad29[3]; int id; Key_3E6910 key; float val; unsigned char flag; } Msg_3E6910;
+typedef struct Msg_3E6910 { void* vt; char pad04[0x18]; int x1C; unsigned char x20; char pad21[3]; int cat; signed char kind; char pad29[3]; int id; Key_3E6910 key; float val; unsigned char flag; } Msg_3E6910;
 extern const float D_00493938[2];
 extern const float D_00493940[2];
 extern char D_004DA910[];

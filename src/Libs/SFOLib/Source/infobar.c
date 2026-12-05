@@ -175,8 +175,8 @@ static inline void merge_flush_func_003FA190(void) {} /* merge_units */
 
 /* merge_units: begin func_003FA1B0 */
 #pragma push /* merge_units */
-typedef struct { char p[0x10]; unsigned char b10; } H3FA1B0;
-typedef struct { char p[0x50C]; H3FA1B0* h; } M3FA1B0;
+typedef struct H3FA1B0 { char p[0x10]; unsigned char b10; } H3FA1B0;
+typedef struct M3FA1B0 { char p[0x50C]; H3FA1B0* h; } M3FA1B0;
 void cInfoBar_SetScrolling(M3FA1B0* m, int on)
 {
     if (m->h) m->h->b10 = on ? 3 : 2;
@@ -187,8 +187,8 @@ static inline void merge_flush_func_003FA1B0(void) {} /* merge_units */
 
 /* merge_units: begin func_003FA1E0 */
 #pragma push /* merge_units */
-typedef struct { char p[0x91]; unsigned char b91; char p92[0xE]; } Sl3FA1E0;
-typedef struct { Sl3FA1E0 s[8]; Sl3FA1E0* cur; char p504[8]; void* h; unsigned char b510, b511, b512; } M3FA1E0;
+typedef struct Sl3FA1E0 { char p[0x91]; unsigned char b91; char p92[0xE]; } Sl3FA1E0;
+typedef struct M3FA1E0 { Sl3FA1E0 s[8]; Sl3FA1E0* cur; char p504[8]; void* h; unsigned char b510, b511, b512; } M3FA1E0;
 #if 0 /* merge_units */
 extern void cTextArea_SetText(void* h, const char* c);
 #endif /* merge_units */
@@ -223,8 +223,8 @@ static inline void merge_flush_func_003FA1E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003FA280 */
 #pragma push /* merge_units */
-typedef struct { char p[0x90]; unsigned char b90; unsigned char b91; char p92[0xE]; } Sl3FA280;
-typedef struct { Sl3FA280 s[8]; Sl3FA280* cur; char p504[8]; void* h; unsigned char b510, b511, b512; char p513[9]; float f51C; } M3FA280;
+typedef struct Sl3FA280 { char p[0x90]; unsigned char b90; unsigned char b91; char p92[0xE]; } Sl3FA280;
+typedef struct M3FA280 { Sl3FA280 s[8]; Sl3FA280* cur; char p504[8]; void* h; unsigned char b510, b511, b512; char p513[9]; float f51C; } M3FA280;
 void cInfoBar_ClearPriorityMessages(M3FA280* m, unsigned char type, int flag)
 {
     Sl3FA280* s = m->s;
@@ -256,8 +256,8 @@ static inline void merge_flush_func_003FA280(void) {} /* merge_units */
 
 /* merge_units: begin func_003FA380 */
 #pragma push /* merge_units */
-typedef struct { char p[0x90]; unsigned char lvl; } L3FA380;
-typedef struct { char p[0x500]; L3FA380* l; unsigned char b504; char p505[7]; void* h; unsigned char b510, b511, b512; char p513[0x9]; float f51C; } S3FA380;
+typedef struct L3FA380 { char p[0x90]; unsigned char lvl; } L3FA380;
+typedef struct S3FA380 { char p[0x500]; L3FA380* l; unsigned char b504; char p505[7]; void* h; unsigned char b510, b511, b512; char p513[0x9]; float f51C; } S3FA380;
 void cInfoBar_SetMinPriority(S3FA380* s, unsigned char v)
 {
     if (s->l && s->l->lvl < v) {
@@ -274,7 +274,7 @@ static inline void merge_flush_func_003FA380(void) {} /* merge_units */
 
 /* merge_units: begin func_003FA3F0 */
 #pragma push /* merge_units */
-typedef struct { char name[0x80]; float v[4]; unsigned char kind; unsigned char used; short pad; int a94; int a98; int pad2; } C4Note3FA;
+typedef struct C4Note3FA { char name[0x80]; float v[4]; unsigned char kind; unsigned char used; short pad; int a94; int a98; int pad2; } C4Note3FA;
 #if 0 /* merge_units */
 extern void cInfoBar_ClearPriorityMessages(C4Note3FA* n, unsigned char kind, int z);
 #endif /* merge_units */
@@ -322,21 +322,21 @@ static inline void merge_flush_func_003FA4B0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma opt_propagation off
 
-typedef struct {
+typedef struct Ent {
     char pad0[0x91];
     unsigned char flag;
     char pad92[0xE];
 } Ent;
 
-typedef struct {
+typedef struct Sub {
     char pad0[0x20];
     int x20;
     char pad24[0x50];
     int x74;
 } Sub;
 
-typedef struct { Ent e[2]; } Pair;
-typedef struct {
+typedef struct Pair { Ent e[2]; } Pair;
+typedef struct Obj {
     Pair pairs[4];
     int x500;
     unsigned char x504;

@@ -11,7 +11,7 @@
 
 enum { MODE_0, MODE_1, MODE_2 };
 
-typedef struct { int id; char pad4[4]; unsigned char state; char pad9[0x1C - 9]; } EEDF0;
+typedef struct EEDF0 { int id; char pad4[4]; unsigned char state; char pad9[0x1C - 9]; } EEDF0;
 
 struct LEDF0 {
     int a0;
@@ -21,7 +21,7 @@ struct LEDF0 {
     int size() const { return count; }
 };
 
-typedef struct { char pad0[0x48]; void* tbl; } OEDF0;
+typedef struct OEDF0 { char pad0[0x48]; void* tbl; } OEDF0;
 
 
 extern "C" char g_Game[];
@@ -89,7 +89,7 @@ struct GuiWidget {
     virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19();
     virtual int IsA(void* t);
 };
-typedef struct { char id[8]; unsigned char state; char pad9[0x1C - 9]; } tRequirementInfo;
+typedef struct tRequirementInfo { char id[8]; unsigned char state; char pad9[0x1C - 9]; } tRequirementInfo;
 struct cAgentData;
 struct cArray;
 extern "C" {
@@ -219,7 +219,7 @@ static inline void merge_flush_func_0034F110(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_deleter_tRequirementInfo_dtor_2 */
 
-/* merge_units: begin func_0034F200 */
+/* merge_units: begin Vector_Clear_34F200 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -228,9 +228,9 @@ static inline void merge_flush_func_0034F110(void) {} /* merge_units */
  */
 
 
-void func_0034F200(char* self) {
+void Vector_Clear_34F200(char* self) {
     *(int*)(self + 4) = 0;
 }
 static inline void merge_flush_func_0034F200(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0034F200 */
+/* merge_units: end Vector_Clear_34F200 */

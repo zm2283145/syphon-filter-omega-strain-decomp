@@ -14,7 +14,7 @@ extern void rt_memory_free(void *pp);
 int rt_memory_free(void* pp); /* merge_units */
 #define rt_memory_free(a0) ((void)rt_memory_free((a0))) /* merge_units */
 
-typedef struct { char pad[0x8000]; unsigned int size; char pad2[0x8410 - 0x8004]; int x8410; } Ctx310D40;
+typedef struct Ctx310D40 { char pad[0x8000]; unsigned int size; char pad2[0x8410 - 0x8004]; int x8410; } Ctx310D40;
 int RtXml_CreateParser(Ctx310D40 **out, int flags, unsigned int size)
 {
     Ctx310D40 *c = 0;

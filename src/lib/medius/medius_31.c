@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin medius_2E9200 */
-typedef struct {
+typedef struct Ent_2E9200 {
     int state;
     int pad[7];
     unsigned int time;

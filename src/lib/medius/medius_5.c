@@ -35,7 +35,7 @@ int MGCLIPStringToBinary(unsigned char *out, const char *s)
 /* merge_units: end func_002D0658 */
 
 /* merge_units: begin func_002D0728 */
-typedef struct { char c[0x26]; } M00468708;
+typedef struct M00468708 { char c[0x26]; } M00468708;
 static const M00468708 months_init = { "JanFebMarAprMayJunJulAugSepOctNovDec" };
 extern int sprintf(char *, const char *, ...);
 #if 0 /* merge_units */
@@ -123,7 +123,7 @@ int MGCLWorldStatusResponse(char *a)
 /* merge_units: end func_002D09B8 */
 
 /* merge_units: begin func_002D0A38 */
-typedef struct { char pad[0x19C]; int f19C; int f1A0; char pad1a4[0x14]; int f1B8; } Msg_0A38;
+typedef struct Msg_0A38 { char pad[0x19C]; int f19C; int f1A0; char pad1a4[0x14]; int f1B8; } Msg_0A38;
 extern int D_0048C3BC;
 extern int D_0048C3F8;
 #if 0 /* merge_units */
@@ -226,7 +226,7 @@ int MGCLSetDefaultConnectParams(int *p)
 /* merge_units: end func_002D0D70 */
 
 /* merge_units: begin func_002D0DB0 */
-typedef struct { int a; int b; char name[0x10]; int x18; char pad[0x18]; int x34; char pad2[0x64]; int x9C; } Rec0DB0;
+typedef struct Rec0DB0 { int a; int b; char name[0x10]; int x18; char pad[0x18]; int x34; char pad2[0x64]; int x9C; } Rec0DB0;
 #if 0 /* merge_units */
 extern char* strncpy(char* d, const char* s, unsigned int n);
 #endif /* merge_units */
@@ -250,7 +250,7 @@ int MGCLSetAuthConnectParams(Rec0DB0* r, const char* name, int x18, int x34, int
 
 /* merge_units: begin func_002D0E28 */
 typedef void (*CB0E28)(int, int);
-typedef struct { int f0; int f4; int f8; int fC; } A0E28;
+typedef struct A0E28 { int f0; int f4; int f8; int fC; } A0E28;
 extern char D_004AD480[];
 extern void printf(char *, ...);
 extern CB0E28 MGCLGetClientConnectCallback(void);

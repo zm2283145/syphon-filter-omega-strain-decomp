@@ -1,5 +1,5 @@
 /* htonl-style byte swap (libinsck). The do-while(0) keeps the first shift ahead of the masked term (loop notes block scheduling). */
-unsigned int func_00357150(unsigned int x)
+unsigned int sceInsock_bswap32(unsigned int x)
 {
     unsigned int r, t;
     do { r = x << 24; } while (0);

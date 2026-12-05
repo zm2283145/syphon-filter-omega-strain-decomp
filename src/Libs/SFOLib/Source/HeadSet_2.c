@@ -7,7 +7,7 @@
 /* merge_units: begin func_00438240 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[8]; char* data; unsigned int len; unsigned int pos; } Buf_8240;
+typedef struct Buf_8240 { char pad[8]; char* data; unsigned int len; unsigned int pos; } Buf_8240;
 int cDME_GetTime(int);
 int cNellyMoser_nmsAddBlockToBuffer(int, char*);
 int NetGetMyClientIndex(int*, int);
@@ -44,7 +44,7 @@ static inline void merge_flush_func_00438240(void) {} /* merge_units */
 
 /* merge_units: begin cHeadSet_InitAudio */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1C]; int f1C; } P_438340;
+typedef struct P_438340 { char pad[0x1C]; int f1C; } P_438340;
 extern unsigned char D_005721C0;
 extern unsigned char D_005721D0;
 extern int D_00582CF0;
@@ -108,8 +108,8 @@ static inline void merge_flush_func_00438340(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "net_local_id.h"
 #pragma inline_depth(10)
-typedef struct { int f0; int f4; } P_4384C0;
-typedef struct {
+typedef struct P_4384C0 { int f0; int f4; } P_4384C0;
+typedef struct Cfg_4384C0 {
     unsigned char a; unsigned char b; unsigned char c; unsigned char d; unsigned short e; unsigned short f;
     unsigned char g; unsigned char h; unsigned short i; unsigned short j;
 } Cfg_4384C0;

@@ -19,10 +19,10 @@ static inline void merge_flush_func_00170160(void) {} /* merge_units */
 /* merge_units: begin func_00170200 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { int f0; int f4; int f8; int fC; int f10; int f14; } Pk70200;
-typedef struct { void* vt; char p4[0x20]; int f24; int f28; int f2C; void* f30; } Msg70200;
-typedef struct { char p0[0x24]; unsigned char action; } Hb70200;
-typedef struct { char p0[0x98]; int f98; } Obj70200;
+typedef struct Pk70200 { int f0; int f4; int f8; int fC; int f10; int f14; } Pk70200;
+typedef struct Msg70200 { void* vt; char p4[0x20]; int f24; int f28; int f2C; void* f30; } Msg70200;
+typedef struct Hb70200 { char p0[0x24]; unsigned char action; } Hb70200;
+typedef struct Obj70200 { char p0[0x98]; int f98; } Obj70200;
 extern "C" {
 extern unsigned char D_005723C8;
 extern unsigned char D_005721D0;
@@ -97,7 +97,7 @@ static inline void merge_flush_func_00170200(void) {}
 
 /* merge_units: begin func_00170360 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int idC; int id10; char pad14[0x7C]; int f90; } Obj_0360;
+typedef struct Obj_0360 { char pad[0xC]; int idC; int id10; char pad14[0x7C]; int f90; } Obj_0360;
 int cNetObj_AddSystem(int, int, Obj_0360*);
 #if 0 /* merge_units */
 Obj_0360* cHotboxMan_CreateInteractBox(int, int, int, int);
@@ -153,9 +153,9 @@ static inline void merge_flush_func_00170360(void) {}
 
 /* merge_units: begin func_00170460 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int id; char pad10[0x80]; int mode; } T_0460;
-typedef struct { char pad[0xC]; int id; } O_0460;
-typedef struct { char pad[0x30]; O_0460* obj; } S_0460;
+typedef struct T_0460 { char pad[0xC]; int id; char pad10[0x80]; int mode; } T_0460;
+typedef struct O_0460 { char pad[0xC]; int id; } O_0460;
+typedef struct S_0460 { char pad[0x30]; O_0460* obj; } S_0460;
 #if 0 /* merge_units */
 extern void* g_HotboxTracker;
 #endif /* merge_units */

@@ -47,10 +47,10 @@ extern "C" void GuiStartMenu_SetCurrentOption(int arg0, int arg1) {
 /* merge_units: begin func_004566D0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_4566D0;
-typedef struct { char pad[0x1C]; void* f1C; } Sel_4566D0;
-typedef struct { char pad[0x20]; Sel_4566D0* sel; } Mgr_4566D0;
-typedef struct { char pad[0xAC]; void* fAC; } O_4566D0;
+typedef struct Ev_4566D0 { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_4566D0;
+typedef struct Sel_4566D0 { char pad[0x1C]; void* f1C; } Sel_4566D0;
+typedef struct Mgr_4566D0 { char pad[0x20]; Sel_4566D0* sel; } Mgr_4566D0;
+typedef struct O_4566D0 { char pad[0xAC]; void* fAC; } O_4566D0;
 extern "C" {
 extern void* g_Hud;
 extern unsigned char D_004FFBB7;

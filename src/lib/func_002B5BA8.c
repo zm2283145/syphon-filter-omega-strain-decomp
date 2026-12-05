@@ -1,8 +1,8 @@
-typedef struct { short v[4]; } B8;
-typedef struct { B8 a; B8 b; int x10; short x14; char pad16[2]; char name[0x20]; } Ent;
-typedef struct { unsigned short x0; int x4; B8 a; char pad10[8]; B8 b; char pad20[0x20]; char name[0x1C0]; } Info;
-typedef struct { int a; int op; int x8; int xC; int x10; int x14; int x18; char p[0x400]; char name[0x80]; char name2[0x80]; } RQ;
-typedef struct { int x0; int x4; int x8; } TH;
+typedef struct B8 { short v[4]; } B8;
+typedef struct Ent { B8 a; B8 b; int x10; short x14; char pad16[2]; char name[0x20]; } Ent;
+typedef struct Info { unsigned short x0; int x4; B8 a; char pad10[8]; B8 b; char pad20[0x20]; char name[0x1C0]; } Info;
+typedef struct RQ { int a; int op; int x8; int xC; int x10; int x14; int x18; char p[0x400]; char name[0x80]; char name2[0x80]; } RQ;
+typedef struct TH { int x0; int x4; int x8; } TH;
 extern RQ D_00506640;
 extern TH D_00506B60;
 extern int SignalSema(int);

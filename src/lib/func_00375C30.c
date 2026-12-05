@@ -2,9 +2,9 @@ typedef unsigned long Word64;
 typedef unsigned int Address;
 typedef char word64_is_eight_bytes[sizeof(Word64)==8?1:-1];
 typedef char address_is_four_bytes[sizeof(Address)==4?1:-1];
-typedef struct { char p0[8]; Word64* end; char pC[4]; Word64* cur; Word64* mark; int addr; unsigned char id; } DmaBuffer;
-typedef struct { char p0[0xC]; Word64* start; } DmaBase;
-typedef struct { DmaBuffer* current[0x33]; DmaBase* base[3]; int overrun; } DmaManager;
+typedef struct DmaBuffer { char p0[8]; Word64* end; char pC[4]; Word64* cur; Word64* mark; int addr; unsigned char id; } DmaBuffer;
+typedef struct DmaBase { char p0[0xC]; Word64* start; } DmaBase;
+typedef struct DmaManager { DmaBuffer* current[0x33]; DmaBase* base[3]; int overrun; } DmaManager;
 #define VIEW1(a) __asm__ volatile("" : "+r"(a))
 #define VIEW2(a,b) __asm__ volatile("" : "+r"(a), "+r"(b))
 #define COMMIT() __asm__ volatile("" : : : "memory")

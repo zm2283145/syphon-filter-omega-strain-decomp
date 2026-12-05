@@ -7,7 +7,7 @@
 /* merge_units: begin func_003BCDD0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x62]; unsigned char useLos; } Col_3BCDD0;
+typedef struct Col_3BCDD0 { char pad[0x62]; unsigned char useLos; } Col_3BCDD0;
 extern int cCollisionProbe_Ray_DetectForCollision_cArrayR_4(Col_3BCDD0* c, void* ray, int mode, void* out);
 extern int cCollisionProbe_Ray_DetectForCollision_cArrayR_3(Col_3BCDD0* c, void* ray, int mode, void* out);
 extern int cCollisionProbe_Ray_DetectForCollision_cArrayR_2(Col_3BCDD0* c, void* ray, int mode, void* out);
@@ -27,8 +27,8 @@ static inline void merge_flush_func_003BCDD0(void) {} /* merge_units */
 
 /* merge_units: begin func_003BCE50 */
 #pragma push /* merge_units */
-typedef struct { char p00[0x62]; unsigned char mask; } ColA_3BCE50;
-typedef struct { char p00[0x40]; unsigned char mask; } ColB_3BCE50;
+typedef struct ColA_3BCE50 { char p00[0x62]; unsigned char mask; } ColA_3BCE50;
+typedef struct ColB_3BCE50 { char p00[0x40]; unsigned char mask; } ColB_3BCE50;
 extern int cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_4(ColA_3BCE50* a, ColB_3BCE50* b, int mode, void* d);
 extern int cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_3(ColA_3BCE50* a, ColB_3BCE50* b, int mode, void* d);
 extern int cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_2(ColA_3BCE50* a, ColB_3BCE50* b, int mode, void* d);
@@ -79,8 +79,8 @@ static inline void merge_flush_func_003BCED0(void) {} /* merge_units */
 /* merge_units: begin func_003BCF20 */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 a; V4 b; } Seg;
-typedef struct { char pad[0x70]; V4 v70; char pad2[0x20]; float fA0; } CQ;
+typedef struct Seg { V4 a; V4 b; } Seg;
+typedef struct CQ { char pad[0x70]; V4 v70; char pad2[0x20]; float fA0; } CQ;
 extern void* cVector_ctor_void(void* p);
 extern V4* cCollisionFace_Vertex(V4* base, int i);
 extern V4* cVector_opAssign(V4* d, V4* s);

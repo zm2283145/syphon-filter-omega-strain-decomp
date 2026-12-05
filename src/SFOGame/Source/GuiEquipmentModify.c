@@ -296,12 +296,12 @@ static inline void merge_flush_func_002BCB50(void) {} /* merge_units */
 /* GuiEquipmentModify_onMessage: equipment-modify screen events (slot pick, window preload, back,
  * category buttons, quit). */
 
-typedef struct { char p0[0x14]; unsigned short flags; } W_D560;
-typedef struct { char p0[4]; char name[0x34]; float f38; } Wid_D560;
-typedef struct { char p0[0x2410]; int slots[10]; char p2438[0x247C - 0x2438]; int x247C; int x2480; } EqSub_D560;
-typedef struct { char p0[0x60]; EqSub_D560 eq; } Eq_D560;
-typedef struct { char p0[0x13C]; int value; } Weapon_D560;
-typedef struct {
+typedef struct W_D560 { char p0[0x14]; unsigned short flags; } W_D560;
+typedef struct Wid_D560 { char p0[4]; char name[0x34]; float f38; } Wid_D560;
+typedef struct EqSub_D560 { char p0[0x2410]; int slots[10]; char p2438[0x247C - 0x2438]; int x247C; int x2480; } EqSub_D560;
+typedef struct Eq_D560 { char p0[0x60]; EqSub_D560 eq; } Eq_D560;
+typedef struct Weapon_D560 { char p0[0x13C]; int value; } Weapon_D560;
+typedef struct Self_D560 {
     char p0[0x48];
     Eq_D560* src;           /* +0x48 */
     Eq_D560* dst;           /* +0x4C */

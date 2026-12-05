@@ -19,14 +19,14 @@ static inline void merge_flush_func_00355270(void) {} /* merge_units */
 
 /* merge_units: begin func_00355300 */
 #pragma push /* merge_units */
-typedef struct { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; } SoundMsg_355490;
-typedef struct { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; char pad1C0[0x10]; } SoundEventMsg_355490;
-typedef struct { char pad[0x14]; unsigned short flags; } Widget_355490;
-typedef struct {
+typedef struct SoundMsg_355490 { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; } SoundMsg_355490;
+typedef struct SoundEventMsg_355490 { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; char pad1C0[0x10]; } SoundEventMsg_355490;
+typedef struct Widget_355490 { char pad[0x14]; unsigned short flags; } Widget_355490;
+typedef struct Self_355490 {
     char pad0[0x8C]; int f8C; int f90; char pad94[4]; Widget_355490* w98; Widget_355490* w9C; Widget_355490* wA0;
     char padA4[0xC]; char action[0x44]; unsigned char playing; char padF5[0x240 - 0xF5]; int state;
 } Self_355490;
-typedef struct { char pad[0x25C]; int f25C; } Cfg_355490;
+typedef struct Cfg_355490 { char pad[0x25C]; int f25C; } Cfg_355490;
 
 extern char g_Game[];
 extern char D_004DADF0[];
@@ -338,8 +338,8 @@ static inline void merge_flush_func_003557D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00355920 */
 #pragma push /* merge_units */
-typedef struct { char unused; } Alloc003491C0; /* empty allocator object passed by value */
-typedef struct { int w0, w4, w8; } Str003491C0;
+typedef struct Alloc003491C0 { char unused; } Alloc003491C0; /* empty allocator object passed by value */
+typedef struct Str003491C0 { int w0, w4, w8; } Str003491C0;
 extern int strlen(const char* s);
 extern void std_basic_string_char_char_traits_char_reserve(Str003491C0* str, int n);
 extern void std_basic_string_char_char_traits_char_do_replace(Str003491C0* str, int pos, int count, const char* first, const char* last, Alloc003491C0 alloc);

@@ -603,7 +603,7 @@ static inline void merge_flush_func_001EEBD0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
-typedef struct { void* vt; int f[7]; char b20; char pad21[3]; char b24; char pad25[3]; int w28; } CEv_f4;
+typedef struct CEv_f4 { void* vt; int f[7]; char b20; char pad21[3]; char b24; char pad25[3]; int w28; } CEv_f4;
 extern "C" {
 extern char D_004DFD80[];
 extern void* const D_004DAD20[];

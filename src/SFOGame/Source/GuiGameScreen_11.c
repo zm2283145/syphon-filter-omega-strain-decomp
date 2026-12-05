@@ -10,8 +10,8 @@
 
 /* merge_units: begin func_0045E540 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; unsigned char flag; char padD[3]; } List0045E540;
-typedef struct {
+typedef struct List0045E540 { char pad[0xC]; unsigned char flag; char padD[3]; } List0045E540;
+typedef struct Widget0045E540 {
     void* vtable;
     char pad4[0x50];
     unsigned char b54, b55;

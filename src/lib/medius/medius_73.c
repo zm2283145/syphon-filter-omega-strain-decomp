@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin medius_306F98 */
-typedef struct { int f0; char pad4[0x18]; char f1C[0x18]; char f34[0x5C]; } RtPeer;
-typedef struct {
+typedef struct RtPeer { int f0; char pad4[0x18]; char f1C[0x18]; char f34[0x5C]; } RtPeer;
+typedef struct RtUdp {
     int f0; RtPeer *peers; int f8; char q[0x20]; int npeers; int f30; int f34; int f38; int f3C; int f40;
     short f44; unsigned short port; int f48; int f4C; int f50;
 } RtUdp;
@@ -37,8 +37,8 @@ int rt_udp_destroy(RtUdp *arg)
 /* merge_units: end medius_306F98 */
 
 /* merge_units: begin medius_307088 */
-typedef struct { int type; char pad[0x18]; int f1C[6]; int f34[23]; } ScfEnt_088;
-typedef struct { int f0; ScfEnt_088 *ent; char pad[0x24]; unsigned int count; } ScfTbl_088;
+typedef struct ScfEnt_088 { int type; char pad[0x18]; int f1C[6]; int f34[23]; } ScfEnt_088;
+typedef struct ScfTbl_088 { int f0; ScfEnt_088 *ent; char pad[0x24]; unsigned int count; } ScfTbl_088;
 extern int rt_list_buf_resize_buffer(void *dst, void *src);
 int rt_udp_set_buffer_size(ScfTbl_088 *o, unsigned int idx, int which, void *p)
 {
@@ -83,8 +83,8 @@ ret:
 /* merge_units: end medius_307128 */
 
 /* merge_units: begin medius_307140 */
-typedef struct { int type; char pad[0x18]; int f1C; int f20; int f24; int f28; int f2C; int f30; int f34; int f38; int f3C; char pad2[0x4C]; int f8C; } ScfEnt;
-typedef struct { int f0; ScfEnt *ent; char pad[0x24]; unsigned int count; } ScfTbl;
+typedef struct ScfEnt { int type; char pad[0x18]; int f1C; int f20; int f24; int f28; int f2C; int f30; int f34; int f38; int f3C; char pad2[0x4C]; int f8C; } ScfEnt;
+typedef struct ScfTbl { int f0; ScfEnt *ent; char pad[0x24]; unsigned int count; } ScfTbl;
 int rt_udp_get_buffer_size(ScfTbl *t, unsigned int idx, int which, int *out)
 {
     ScfEnt *e;

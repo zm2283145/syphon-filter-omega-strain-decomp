@@ -7,7 +7,7 @@
 /* merge_units: begin func_003A7190 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int a; int b; int c; int d; int e; int f; int g; int h; } P3A7190;
+typedef struct P3A7190 { int a; int b; int c; int d; int e; int f; int g; int h; } P3A7190;
 extern int snd_SendIOPCommandNoWait(int cmd, int size, void* data, int x, long long y);
 int snd_PlayVAGStreamByLocEx_CB(int a, int b, unsigned short c, unsigned short d, int ch, int dh, int e, int f, int g, int h, int x, long long y)
 {

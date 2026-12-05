@@ -9,14 +9,14 @@
 
 /* merge_units: begin func_0024A600 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x3D2]; unsigned char crouchBlock; } TryStandPhys_e8;
-typedef struct {
+typedef struct TryStandPhys_e8 { char pad[0x3D2]; unsigned char crouchBlock; } TryStandPhys_e8;
+typedef struct TryStandActor_e8 {
     char pad[0x3204];
     int flags;                  /* 0x3204 */
     char pad3208[0x3310 - 0x3208];
     TryStandPhys_e8* phys;      /* 0x3310 */
 } TryStandActor_e8;
-int cPlayerControls_ExitCrawl_cHumanR(void* self, TryStandActor_e8* actor); /* gsynth: defined below */typedef struct { char pad0[0x4C]; int type; } CzZone;
+int cPlayerControls_ExitCrawl_cHumanR(void* self, TryStandActor_e8* actor); /* gsynth: defined below */typedef struct CzZone { char pad0[0x4C]; int type; } CzZone;
 extern int g_HumanActorClassKey;
 #if 0 /* merge_units */
 extern int cPlayerControls_ExitCrawl_cHumanR(void* p, CzZone* z);
@@ -32,11 +32,11 @@ static inline void merge_flush_func_0024A600(void) {}
 
 /* merge_units: begin func_0024A660 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct PlayerInput_24A660 {
     char p00[0x3C];
     int flags;
 } PlayerInput_24A660;
-typedef struct {
+typedef struct Obj_24A660 {
     char p00[0x4C];
     int type;
 } Obj_24A660;
@@ -57,7 +57,7 @@ static inline void merge_flush_func_0024A660(void) {}
 
 /* merge_units: begin func_0024A6E0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct TryStandMsg_e8 {
     void* vtable;
     char base[0x1C];
     unsigned char b20;  /* 0x20 */

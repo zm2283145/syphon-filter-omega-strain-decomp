@@ -38,7 +38,7 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* me
 void *memcpy();
 int strlen(const char *);
 
-typedef struct { void* name; char pad0[0x3C]; int next; } PsNode;
+typedef struct PsNode { void* name; char pad0[0x3C]; int next; } PsNode;
 extern int String_CompareNoCase(void* a, void* b);
 #if 0 /* merge_units */
 extern PsNode* cScriptBase_getClass(int idx);
@@ -64,9 +64,9 @@ extern char D_004BD3B0[];
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void std_vector_pod_int_resize(void* v, int n, int* val);
 }
-typedef struct { char* name; int id; int val; } E6D00;
-typedef struct { int pad0; int count; E6D00** data; } V6D00;
-typedef struct { int pad0; V6D00 vec; char pad10[0x3C - 0x10]; unsigned char b3C; char pad3D[3]; int x40; unsigned char b44; char pad45[3]; int x48; } S6D00;
+typedef struct E6D00 { char* name; int id; int val; } E6D00;
+typedef struct V6D00 { int pad0; int count; E6D00** data; } V6D00;
+typedef struct S6D00 { int pad0; V6D00 vec; char pad10[0x3C - 0x10]; unsigned char b3C; char pad3D[3]; int x40; unsigned char b44; char pad45[3]; int x48; } S6D00;
 static inline void* SD_Alloc(int n, int line)
 {
     AllocGuard g;
@@ -236,8 +236,8 @@ static inline void merge_flush_func_003D7370(void) {} /* merge_units */
 #pragma inline_depth(10)
 extern "C" {
 }
-typedef struct { int pad0; int count; int* data; unsigned char owns; } V7380;
-typedef struct { int x0; int x4; V7380 vec; int x18; } O7380;
+typedef struct V7380 { int pad0; int count; int* data; unsigned char owns; } V7380;
+typedef struct O7380 { int x0; int x4; V7380 vec; int x18; } O7380;
 extern "C" {
 void std_vector_intPtr_ctor(V7380* v);
 }

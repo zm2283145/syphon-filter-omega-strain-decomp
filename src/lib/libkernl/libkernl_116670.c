@@ -1,4 +1,4 @@
-typedef struct { int a; int b; } Pair6670;
+typedef struct Pair6670 { int a; int b; } Pair6670;
 extern char *D_004865E0;
 extern void kCopy_void_4();
 static void * const dat_00487098[2] = { (void*)0x5A, (void*)kCopy_void_4 };

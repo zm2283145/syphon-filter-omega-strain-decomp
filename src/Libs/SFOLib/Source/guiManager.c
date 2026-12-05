@@ -34,7 +34,7 @@ void std_swap_vectordeleterR_vectordeleterR_49(PtrVec* a, PtrVec* b) {
 
 /* merge_units: begin func_00418150 */
 #pragma push /* merge_units */
-typedef struct { char p0[12]; signed char fC; char pD[3]; int f10; int f14; } E418;
+typedef struct E418 { char p0[12]; signed char fC; char pD[3]; int f10; int f14; } E418;
 int cString_opAssign(E418 *, E418 *);
 static inline void cc418(E418 *d, E418 *s) { cString_opAssign(d, s); d->fC = s->fC; d->f10 = s->f10; d->f14 = s->f14; }
 void std_fill_n_GuiAnimationTrack_int_fill_n(E418 *p, int n, E418 *v) {

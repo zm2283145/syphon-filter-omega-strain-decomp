@@ -8,7 +8,7 @@
 #define F(p,o,T) (*(T *)((char *)(p)+(o)))
 extern void *thread_enter(int), *socket_info(int);
 extern void unblock(void);
-extern int func_00358158(void), thread_leave(void *, int), conv_errno(int), connect_check(void *, void *);
+extern int sceInsock_block(void), thread_leave(void *, int), conv_errno(int), connect_check(void *, void *);
 extern int sceInetControl(void *, int, int, int, void *, int);
 extern void conv_addr_from_inet(void *, void *);
 
@@ -64,7 +64,7 @@ ok:
             r = sceInetControl((char *)ctx + 0x14, F(ctx,0x54,int), F(sock,12,int), 9, optval, 4);
         }
     }
-    if (func_00358158() < 0) return thread_leave(ctx, -1);
+    if (sceInsock_block() < 0) return thread_leave(ctx, -1);
     if (r < 0) return thread_leave(ctx, conv_errno(r));
     *optlen = len;
     return thread_leave(ctx, 0);
@@ -146,7 +146,7 @@ ok:
             r = sceInetControl((char *)ctx + 0x14, F(ctx,0x54,void *), F(sock,12,void *), 11, b13, 0x20);
         }
     }
-    if (func_00358158() < 0) return thread_leave(ctx, -1);
+    if (sceInsock_block() < 0) return thread_leave(ctx, -1);
     if (r < 0) return thread_leave(ctx, conv_errno(r));
     return thread_leave(ctx, 0);
 }
@@ -155,7 +155,7 @@ ok:
 
 /* merge_units: begin func_0035A890 */
 extern void unblock(void),conv_addr_from_inet(void *,void *);
-extern int func_00358158(void),thread_leave(void *,int),conv_errno(int),conv_port_from_inet(int);
+extern int sceInsock_block(void),thread_leave(void *,int),conv_errno(int),conv_port_from_inet(int);
 static inline int finishA890(void *ctx,int err){
  int r=thread_leave(ctx,err);
  /* Return after publishing the socket error. */
@@ -175,7 +175,7 @@ int _get_peer_or_sock_name(int fd,void *addr,unsigned int *len,int peer){
  }
  unblock();
  r=sceInetControl((char *)ctx+20,F(ctx,84,int),F(sock,12,int),1,info,76);
- if(func_00358158()<0)return finishA890(ctx,-1);
+ if(sceInsock_block()<0)return finishA890(ctx,-1);
  if(r<0)return finishA890(ctx,conv_errno(r));
  F(addr,1,unsigned char)=2;
  if(peer){conv_addr_from_inet((char *)addr+4,info+9);port=info[13];}

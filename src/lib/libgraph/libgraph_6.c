@@ -5,12 +5,12 @@
  */
 
 /* merge_units: begin libgraph_104980 */
-typedef struct {
+typedef struct Blk {
     int x0;
     char pad4[0x140 - 4];
 } Blk;
 
-typedef struct {
+typedef struct Ctx {
     char pad0[0x138];
     int Second_Field;
     char pad13C[0x168 - 0x13C];
@@ -149,7 +149,7 @@ void _getAllRefs(Ctx *ctx, int bx, int by, int macroblock_type, int motion_type,
 /* libmpeg _getRef0 (SDK 2.2 mpc.c) on the context-pointer libmpeg: rec[2] at 0x5A8, cur at 0x828,
    refBlockp at 0x834; lumaCopy/chromaCopy tables are D_00485F08/D_00485F28 (.data). The spill-slot
    order needs n/luma/chroma declared after the other locals and dst initialised in its declaration. */
-typedef struct {
+typedef struct MCRefDesc {
     void *dst;
     int xoff;
     int rows0;
@@ -159,7 +159,7 @@ typedef struct {
     void *src1;
 } MCRefDesc;
 
-typedef struct {
+typedef struct MCRecord {
     int refBuf;
     int ipuBuf;
     void *srcAddr[2][4];
@@ -175,7 +175,7 @@ typedef struct {
     int skip;
 } MCRecord;
 
-typedef struct {
+typedef struct Mpeg5088 {
     char pad0[0x5A8];
     MCRecord rec[2];
     int cur;
@@ -298,7 +298,7 @@ void _getRef0(Mpeg5088 *mp, int *img, int lineOff, int predIdx, int yoff, int h,
    copy routines, then copies the intra block / prediction / prediction+residual to the destination. */
 
 
-typedef struct {
+typedef struct MCRecord_001054A8 {
     int refBuf;
     int ipuBuf;
     void *srcAddr[2][4];
@@ -314,7 +314,7 @@ typedef struct {
     int skip;
 } MCRecord_001054A8;
 
-typedef struct {
+typedef struct Mpeg54A8 {
     char pad0[0x5A8];
     MCRecord_001054A8 rec[2];
     int cur;

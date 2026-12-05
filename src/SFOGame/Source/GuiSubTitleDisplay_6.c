@@ -57,7 +57,7 @@ static inline void merge_flush_func_004587D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004587D0 */
 
-/* merge_units: begin func_004588C0 */
+/* merge_units: begin std_vector_imp_cLList_TextAtomPtr_1_ctor */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -66,7 +66,7 @@ static inline void merge_flush_func_004587D0(void) {} /* merge_units */
  */
 
 
-Rel* func_004588C0(Rel* r) {
+Rel* std_vector_imp_cLList_TextAtomPtr_1_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -81,7 +81,7 @@ Rel* std_vector_cLList_TextAtomPtr_ctor(Rel* r) {
 }
 static inline void merge_flush_func_004588C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_004588C0 */
+/* merge_units: end std_vector_imp_cLList_TextAtomPtr_1_ctor */
 
 /* merge_units: begin func_00458900 */
 #pragma push /* merge_units */

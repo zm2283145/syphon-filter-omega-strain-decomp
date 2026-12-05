@@ -9,13 +9,13 @@
 #pragma cplusplus on
 #include "types.h"
 typedef struct Notice_00212540 { void* vtable; char base[0x20]; int kind; int arg; char pad2C[4]; } Notice_00212540;
-typedef struct { int cur; int dir; int target; } Lift_00212540;
-typedef struct {
+typedef struct Lift_00212540 { int cur; int dir; int target; } Lift_00212540;
+typedef struct Obj_00212540 {
     char pad0[0x98]; int count; char pad9C[0xCC - 0x9C]; int fCC; Lift_00212540* lift;
     char padD4[0xDC - 0xD4]; unsigned char bDC; char padDD[3]; int fE0;
 } Obj_00212540;
-typedef struct { char pad[8]; int idx; char padC[2]; unsigned short hi; unsigned short lo; } Req_00212540;
-typedef struct { char pad[0x1C]; Req_00212540* req; } Src_00212540;
+typedef struct Req_00212540 { char pad[8]; int idx; char padC[2]; unsigned short hi; unsigned short lo; } Req_00212540;
+typedef struct Src_00212540 { char pad[0x1C]; Req_00212540* req; } Src_00212540;
 extern "C" {
 extern char D_004F5450[];
 extern void* const D_004DAE90[];

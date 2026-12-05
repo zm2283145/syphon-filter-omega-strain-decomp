@@ -58,8 +58,8 @@ int Newlib_MallocTrimR(void *ptr, unsigned int pad)
 /* merge_units: begin func_001241C8 */
 struct _reent { int _errno; char p[0x34]; int __sdidinit; };
 typedef long fpos_t;
-typedef struct { unsigned char *_base; int _size; } SBUF;
-typedef struct {
+typedef struct SBUF { unsigned char *_base; int _size; } SBUF;
+typedef struct FILE {
     unsigned char *_p; int _r; int _w; short _flags; short _file; SBUF _bf; int _lbfsize;
     void *_cookie; int (*_read)(); int (*_write)(); fpos_t (*_seek)(void *, fpos_t, int); int (*_close)();
     SBUF _ub; unsigned char *_up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1];
@@ -263,7 +263,7 @@ ret:
 
 /* merge_units: begin func_001246D8 */
 typedef struct reent_X { int _errno; char pad[0x34]; int __sdidinit; void (*__cleanup)(void); } reent_X;
-typedef struct { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; int (*_read)(void*, char*, int); void* _write; long (*_seek)(void*, long, int); int (*_close)(void*); unsigned char* _ub_base; int _ub_size; unsigned char* _up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; unsigned char* _lb_base; int _lb_size; int _blksize; int _offset; reent_X* _data; } FILE_X;
+typedef struct FILE_X { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; int (*_read)(void*, char*, int); void* _write; long (*_seek)(void*, long, int); int (*_close)(void*); unsigned char* _ub_base; int _ub_size; unsigned char* _up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; unsigned char* _lb_base; int _lb_size; int _blksize; int _offset; reent_X* _data; } FILE_X;
 #if 0 /* merge_units */
 extern reent_X* D_00489738;
 #endif /* merge_units */
@@ -320,7 +320,7 @@ long Libc_Ftell(register FILE_X * fp)
 /* merge_units: end func_001246D8 */
 
 /* merge_units: begin func_001247E0 */
-typedef struct {
+typedef struct FILE_001247E0 {
     unsigned char *_p; int _r; int _w; short _flags; short _file; SBUF _bf; int _lbfsize;
     void *_cookie; int (*_read)(); int (*_write)(void *, const char *, int); int (*_seek)(); int (*_close)();
 } FILE_001247E0;
@@ -444,7 +444,7 @@ err:
 /* merge_units: end func_001247E0 */
 
 /* merge_units: begin func_00124BC0 */
-typedef struct { char p[0xC]; short _flags; char q[0x4A]; } F00124BC0;
+typedef struct F00124BC0 { char p[0xC]; short _flags; char q[0x4A]; } F00124BC0;
 typedef struct G00124BC0 { struct G00124BC0 *_next; int _niobs; F00124BC0 *_iobs; } G00124BC0;
 int Newlib_Fwalk(char *ptr, int (*function)(F00124BC0 *))
 {

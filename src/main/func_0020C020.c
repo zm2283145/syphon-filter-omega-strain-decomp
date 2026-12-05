@@ -3,7 +3,7 @@
 /* Built at a lower optimization level (unscheduled call sequence). */
 #pragma optimization_level 1
 
-typedef struct { int head; char rest[4]; } Pair;
+typedef struct Pair { int head; char rest[4]; } Pair;
 extern void cPointer_cSkaNode_ctor_cPointerR(Pair* dst, Pair* src);
 extern void cArray_cSkaTransBLEND_ctor_cArrayR(void* dst, void* src);
 

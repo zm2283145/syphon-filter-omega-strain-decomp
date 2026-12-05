@@ -3,7 +3,7 @@ typedef struct Sock9EA8 { struct Sock9EA8 *next,*prev; int fd,id; char params[64
 extern void *thread_enter(int);
 extern Sock9EA8 *socket_info(int),*D_00492CD8,*D_00492CDC;
 extern void unblock(void),my_free(void *);
-extern int func_00358158(void),thread_leave(void *,int),conv_errno(int);
+extern int sceInsock_block(void),thread_leave(void *,int),conv_errno(int);
 extern int sceInetClose(void *,int,int,int);
 static inline int finish9EA8(void *ctx,int err,int site){
  int r=thread_leave(ctx,err);
@@ -22,7 +22,7 @@ int sceInsockShutdown(int fd){
  if(sock->id){
   unblock();
   r=sceInetClose((char *)ctx+20,F(ctx,84,int),sock->id,sock->timeout);
-  if(func_00358158()<0)return finish9EA8(ctx,-1,0);
+  if(sceInsock_block()<0)return finish9EA8(ctx,-1,0);
  }
  prev=sock->prev;
  if(sock->next)sock->next->prev=prev;else D_00492CDC=prev;
@@ -32,7 +32,7 @@ int sceInsockShutdown(int fd){
   if(p->id){
    unblock();
    sceInetClose((char *)ctx+20,F(ctx,84,int),p->id,0);
-   if(func_00358158()<0)return finish9EA8(ctx,-1,1);
+   if(sceInsock_block()<0)return finish9EA8(ctx,-1,1);
   }
   my_free(p);
  }

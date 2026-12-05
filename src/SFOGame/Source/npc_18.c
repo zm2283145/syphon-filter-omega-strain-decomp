@@ -27,12 +27,12 @@ static inline void merge_flush_func_0014D2E0(void) {}
 
 /* merge_units: begin func_0014D2F0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct NPCInfo {
     char pad[0x20];
     unsigned char lo : 4;
     unsigned char flag : 1;
 } NPCInfo;
-typedef struct { char pad[0x1AC]; NPCInfo* info; } NPC;
+typedef struct NPC { char pad[0x1AC]; NPCInfo* info; } NPC;
 
 /* Returns bit 4 of the NPC info flags byte. */
 int cNPC_TargetPositionValid(NPC* self)
@@ -46,8 +46,8 @@ static inline void merge_flush_func_0014D2F0(void) {}
 
 /* merge_units: begin func_0014D310 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x20]; unsigned char b0 : 1; unsigned char b1 : 1; unsigned char b2 : 1; } NpcFlags;
-typedef struct { char pad[0x1AC]; NpcFlags* flags; } cNPC_0014D310;
+typedef struct NpcFlags { char pad[0x20]; unsigned char b0 : 1; unsigned char b1 : 1; unsigned char b2 : 1; } NpcFlags;
+typedef struct cNPC_0014D310 { char pad[0x1AC]; NpcFlags* flags; } cNPC_0014D310;
 
 /* cNPC virtual 0x2B: returns 1 if flag bits 0 and 2 are both set. */
 int cNPC_IsTargetVisible(cNPC_0014D310* self)

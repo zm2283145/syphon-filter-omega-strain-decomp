@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x48]; int id; char pad2[4]; unsigned char pressed; } Widget414;
+typedef struct Widget414 { char pad[0x48]; int id; char pad2[4]; unsigned char pressed; } Widget414;
 
 extern int GuiWidget_onMessage(Widget414* self, int id, unsigned short event);
 

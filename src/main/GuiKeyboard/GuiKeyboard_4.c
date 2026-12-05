@@ -35,9 +35,9 @@ static inline void merge_flush_func_00329EB0(void) {} /* merge_units */
 
 /* merge_units: begin func_00329EF0 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } G4_A;
-typedef struct { int a, b, c, d; } G4_B;
-typedef struct { G4_A a; G4_B b; int c; } G4_E20;
+typedef struct G4_A { int a, b, c; } G4_A;
+typedef struct G4_B { int a, b, c, d; } G4_B;
+typedef struct G4_E20 { G4_A a; G4_B b; int c; } G4_E20;
 #if 0 /* merge_units */
 extern void cString_opAssign(G4_A* d, G4_A* s);
 #endif /* merge_units */
@@ -90,9 +90,9 @@ static inline void merge_flush_GuiKeyboard_329F60(void) {} /* merge_units */
 
 /* merge_units: begin func_00329FD0 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } S29930;
-typedef struct { int first; int count; void* buf; char flag; } V29F60_00329FD0;
-typedef struct { S29930 s0; V29F60_00329FD0 v; int x; } E20;
+typedef struct S29930 { int a, b, c; } S29930;
+typedef struct V29F60_00329FD0 { int first; int count; void* buf; char flag; } V29F60_00329FD0;
+typedef struct E20 { S29930 s0; V29F60_00329FD0 v; int x; } E20;
 #if 0 /* merge_units */
 extern void cString_opAssign(S29930* dst, S29930* src);
 #endif /* merge_units */

@@ -106,8 +106,8 @@ static inline void merge_flush_GuiSaveAgentWidget_441780(void) {} /* merge_units
 
 /* merge_units: begin GuiSaveAgentWidget_441960 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x59D]; unsigned char b59d; unsigned char b59e; } G441;
-typedef struct { char pad[0x48]; int f48; } O441;
+typedef struct G441 { char pad[0x59D]; unsigned char b59d; unsigned char b59e; } G441;
+typedef struct O441 { char pad[0x48]; int f48; } O441;
 #if 0 /* merge_units */
 extern G441* g_MemCard;
 #endif /* merge_units */
@@ -257,7 +257,7 @@ static inline void merge_flush_func_00441C10(void) {} /* merge_units */
 
 /* merge_units: begin GuiSaveAgentWidget_441C20 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x4C]; unsigned char state; char pad4D[8]; char name[1]; } Obj00441C20;
+typedef struct Obj00441C20 { char pad[0x4C]; unsigned char state; char pad4D[8]; char name[1]; } Obj00441C20;
 #if 0 /* merge_units */
 extern char* cGameSystem_GetAgentData(void* mgr, int index);
 #endif /* merge_units */

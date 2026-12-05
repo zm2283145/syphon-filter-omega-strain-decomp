@@ -7,13 +7,13 @@
 /* merge_units: begin func_0030FF20 */
 extern int Libc_Strncmp(const char*, const char*, int);
 
-typedef struct {
+typedef struct Names {
     char *p[26];
 } Names;
 
 extern Names D_004B0C88;
 
-typedef struct {
+typedef struct Obj {
     int f0;
     int type;
     char pad8[0x208];
@@ -114,14 +114,14 @@ void func_0030FF20(Obj *o, const char *s, unsigned int n)
 }
 /* merge_units: end func_0030FF20 */
 
-/* merge_units: begin func_00310238 */
-typedef struct {
+/* merge_units: begin UPnP_QueryStartElement */
+typedef struct Up310238 {
     char pad[0x108];
     char a[0x100];
     char b[4];
     unsigned char bad;
 } Up310238;
-extern int func_0030EFD0(char *a, char *b, char *s);
+extern int UPnP_XmlPathPush(char *a, char *b, char *s);
 #if 0 /* merge_units */
 extern int Libc_Strncmp(const char* a, const char* b, int n);
 #endif /* merge_units */
@@ -134,14 +134,14 @@ extern char D_004B0820[];
 extern char D_004B0D58[];
 extern char D_004B0D68[];
 extern char D_004B0D78[];
-void func_00310238(char *name, char **argv, Up310238 *x)
+void UPnP_QueryStartElement(char *name, char **argv, Up310238 *x)
 {
     unsigned int i;
     unsigned int j;
     char *s;
     if (x->bad != 0)
         return;
-    if (func_0030EFD0(x->a, x->b, name) == 0)
+    if (UPnP_XmlPathPush(x->a, x->b, name) == 0)
         x->bad = 1;
     s = name;
     while (*s != ':')
@@ -186,4 +186,4 @@ void func_00310238(char *name, char **argv, Up310238 *x)
     }
 }
 #undef Libc_Strncmp /* merge_units */
-/* merge_units: end func_00310238 */
+/* merge_units: end UPnP_QueryStartElement */

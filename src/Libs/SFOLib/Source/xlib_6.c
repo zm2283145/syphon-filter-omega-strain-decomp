@@ -822,7 +822,7 @@ static inline void merge_flush_func_0037E0D0(void) {}
 /* merge_units: begin func_0037E210 */
 #pragma push /* merge_units */
 typedef unsigned long long u64_f4;
-typedef struct { char pad[0x90]; u64_f4 frame; u64_f4 frameNoMask; u64_f4 zbuf; u64_f4 xyoffset; char padB0[0x20]; unsigned char dirty; } GsTarget_f4;
+typedef struct GsTarget_f4 { char pad[0x90]; u64_f4 frame; u64_f4 frameNoMask; u64_f4 zbuf; u64_f4 xyoffset; char padB0[0x20]; unsigned char dirty; } GsTarget_f4;
 void XLib_SetFrameEnv(GsTarget_f4* t, unsigned int w, unsigned int h, unsigned int psm, unsigned int fbp,
                    unsigned int fbmsk, unsigned int zpsm, unsigned int zbp, unsigned int zmsk, unsigned char field)
 {
@@ -1340,7 +1340,7 @@ static inline void merge_flush_func_0037E780(void) {} /* merge_units */
 
 /* merge_units: begin func_0037F670 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x1C]; int w; int h; int bpp; int clut; char p2C[0x100]; int f12C; int f130; int f134; int f138; int f13C; int f140; } T37F670;
+typedef struct T37F670 { char p0[0x1C]; int w; int h; int bpp; int clut; char p2C[0x100]; int f12C; int f130; int f134; int f138; int f13C; int f140; } T37F670;
 /* Computes the texture's VRAM page layout (page counts for image and CLUT). */
 struct XLib_0037E780;
 void XLib_CalcVramAddrs(struct XLib_0037E780* texture)
@@ -1370,8 +1370,8 @@ static inline void merge_flush_func_0037F670(void) {}
 
 /* merge_units: begin func_0037F740 */
 #pragma push /* merge_units */
-typedef struct { float w, h; } Res;
-typedef struct {
+typedef struct Res { float w, h; } Res;
+typedef struct Rnd {
     unsigned int flags;
     char pad4[0x10 - 4];
     int dispw;

@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin medius_2F4A38 */
-typedef struct { int w[32]; } B_002F4A38;
+typedef struct B_002F4A38 { int w[32]; } B_002F4A38;
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern void EMODM(B_002F4A38 *, B_002F4A38 *, B_002F4A38 *, B_002F4A38 *);

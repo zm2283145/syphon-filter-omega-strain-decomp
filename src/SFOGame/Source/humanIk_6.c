@@ -64,9 +64,9 @@ static inline void merge_flush_func_001CF090(void) {} /* merge_units */
 /* merge_units: begin func_001CF160 */
 #pragma push /* merge_units */
 #include "v4_asm_copy.h"
-typedef struct { __int128 q; } V_F160;
-typedef struct { int p; } It_F160;
-typedef struct { char pad[0x50]; unsigned char a50; char pad51[0x3F]; V_F160 v90; char padA0[4]; int lA4[3]; } S_F160;
+typedef struct V_F160 { __int128 q; } V_F160;
+typedef struct It_F160 { int p; } It_F160;
+typedef struct S_F160 { char pad[0x50]; unsigned char a50; char pad51[0x3F]; V_F160 v90; char padA0[4]; int lA4[3]; } S_F160;
 #if 0 /* merge_units */
 extern void cArray_cXformNodePtr_Begin(It_F160* it, void* c);
 #endif /* merge_units */
@@ -120,7 +120,7 @@ static inline void merge_flush_func_001CF160(void) {} /* merge_units */
 
 /* merge_units: begin func_001CF1F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x60]; float m[12]; } Src1CF;
+typedef struct Src1CF { char pad[0x60]; float m[12]; } Src1CF;
 #if 0 /* merge_units */
 extern void cMatrix_ctor_float_float_float_float_etc(Mtx44* m, float m00, float m01, float m02, float m03, float m10, float m11, float m12, float m13,
                       float m20, float m21, float m22, float m23, float m30, float m31, float m32, float m33);
@@ -226,7 +226,7 @@ static inline void merge_flush_func_001CF3A0(void) {} /* merge_units */
 
 /* merge_units: begin func_001CF3F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x90]; Vec4 v; } Obj90;
+typedef struct Obj90 { char pad[0x90]; Vec4 v; } Obj90;
 /* Copies the vector at +0x90 out. */
 #pragma peephole off
 void cXformNode_GetTranslation_ParentRelative(Vec4* out, Obj90* o) { *out = o->v; }
@@ -237,8 +237,8 @@ static inline void merge_flush_func_001CF3F0(void) {} /* merge_units */
 
 /* merge_units: begin func_001CF400 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } B8V_1B28E0;
-typedef struct { char pad[0x40]; float s; float inv; } B8S_1B28E0;
+typedef struct B8V_1B28E0 { float x, y, z, w; } B8V_1B28E0;
+typedef struct B8S_1B28E0 { char pad[0x40]; float s; float inv; } B8S_1B28E0;
 extern void cQuaternion_opMul_float(B8V_1B28E0* out, B8V_1B28E0* in, float s);
 #if 0 /* merge_units */
 extern void cHermiteSpline_cQuaternion_ctor_cQuaternionR_cQuaternionR_cQuaternionR_cQuaternionR(B8S_1B28E0* p, int a, B8V_1B28E0* b, int c, B8V_1B28E0* d);
@@ -318,7 +318,7 @@ static inline void merge_flush_func_001CF520(void) {} /* merge_units */
 /* merge_units: begin func_001CF530 */
 #pragma push /* merge_units */
 #include "vu0_scale_eq.h"
-typedef struct { VSESeg a; VSESeg b; float dur; float rate; } C_F530;
+typedef struct C_F530 { VSESeg a; VSESeg b; float dur; float rate; } C_F530;
 #pragma push
 #pragma peephole off
 #pragma opt_propagation off
@@ -531,7 +531,7 @@ static inline void merge_flush_func_001CFA70(void) {} /* merge_units */
 
 /* merge_units: begin func_001CFA90 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xE4]; float a; char pad2[0x1B4 - 0xE8]; float b; } CFA90_t;
+typedef struct CFA90_t { char pad[0xE4]; float a; char pad2[0x1B4 - 0xE8]; float b; } CFA90_t;
 int cIkTargetWithSplinedTransition_HasTransitionEnded(CFA90_t* p) {
     return p->a == 0.0f && p->b == 0.0f;
 }

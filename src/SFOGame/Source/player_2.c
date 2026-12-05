@@ -9,7 +9,7 @@
 #include "types.h"
 
 #pragma global_optimizer off
-typedef struct { char pad[0x4C]; int kind; char pad2[0x3528 - 0x50]; void* inv; } Obj_P;
+typedef struct Obj_P { char pad[0x4C]; int kind; char pad2[0x3528 - 0x50]; void* inv; } Obj_P;
 extern Obj_P* cGOBJ_SOBJ_convert(void* o);
 extern int g_HumanActorClassKey;
 extern void cInventory_Remove_charP_int(void* inv, int a, int b);
@@ -61,15 +61,15 @@ static inline void merge_flush_func_00175910(void) {} /* merge_units */
 /* merge_units: begin func_00175980 */
 #pragma push /* merge_units */
 #pragma global_optimizer off
-typedef struct {
+typedef struct Msg_SM {
     void* vtable;
     char base[0x1C];
     unsigned char kind;
     char pad[3];
     int count;
 } Msg_SM;
-typedef struct { char pad[0x14]; unsigned char local; } Ctl_SM;
-typedef struct { char pad[0x30]; Ctl_SM* ctl; char pad2[0x1B8 - 0x34]; int maxNpc; } Plr_SM;
+typedef struct Ctl_SM { char pad[0x14]; unsigned char local; } Ctl_SM;
+typedef struct Plr_SM { char pad[0x30]; Ctl_SM* ctl; char pad2[0x1B8 - 0x34]; int maxNpc; } Plr_SM;
 extern char D_004F53F8[];
 extern void cMessage_getSOBJClassId();
 #if 0 /* merge_units */

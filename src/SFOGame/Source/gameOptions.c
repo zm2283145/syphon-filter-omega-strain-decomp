@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/gameOptions: 8 files, 00459BA0-0045A3A0
+ * SFOGame/Source/gameOptions: 9 files, 00459BA0-0045A7A0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -71,8 +71,10 @@ extern int D_004979A0;
 #if 0 /* merge_units */
 extern Msg* cGameOptions_ctor(Msg*);
 #endif /* merge_units */
-void* cGameOptions_ctor(void*); /* merge_units */
-#define cGameOptions_ctor(a0) ((Msg *)cGameOptions_ctor((void *)(a0))) /* merge_units */
+struct Settings0045A7A0; /* merge_units */
+Settings0045A7A0* cGameOptions_ctor(Settings0045A7A0* s); /* merge_units */
+#define cGameOptions_ctor(a0) ((Msg *)cGameOptions_ctor((Settings0045A7A0 *)(a0))) /* merge_units */
+
 
 extern int cMemCard_GetFileSize(Net*, int);
 extern int cMemCard_LoadFile(Net*, int, void*, int);
@@ -82,12 +84,14 @@ extern int cGameOptions_GetDifferenceMask(Msg*, Msg*);
 int cGameOptions_GetDifferenceMask(char* arg0, char* arg1); /* merge_units */
 #define cGameOptions_GetDifferenceMask(a0, a1) (cGameOptions_GetDifferenceMask((char *)(a0), (char *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cGameOptions_Apply(Msg*, int);
 #endif /* merge_units */
 struct LightCfg_h5; /* merge_units */
 void cGameOptions_Apply(LightCfg_h5* cfg, unsigned int mask); /* merge_units */
 #define cGameOptions_Apply(a0, a1) (cGameOptions_Apply((LightCfg_h5 *)(a0), (unsigned int)(a1))) /* merge_units */
+
 
 int cGameOptions_Load(Msg* s);
 }
@@ -287,7 +291,7 @@ static inline void merge_flush_func_0045A600(void) {} /* merge_units */
 
 /* merge_units: begin func_0045A700 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Settings0045A700 {
     int unk0;
     unsigned char b4, b5, b6, b7;
     float unk8;
@@ -303,6 +307,7 @@ typedef struct {
 extern Settings0045A700* cGameOptions_ctor(Settings0045A700* s);
 #endif /* merge_units */
 #define cGameOptions_ctor(a0) ((Settings0045A700 *)cGameOptions_ctor((void *)(a0))) /* merge_units */
+
 
 /* Initialise with defaults, then override three fields. */
 void cGameOptions_LoadDefaults(Settings0045A700* s)
@@ -330,3 +335,39 @@ void cGameOptions_LoadDefaults(Settings0045A700* s)
 static inline void merge_flush_func_0045A700(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045A700 */
+
+/* merge_units: begin GuiSubTitleDisplay_45A7A0 */
+#pragma push /* merge_units */
+typedef struct Settings0045A7A0 {
+    int unk0;
+    unsigned char b4, b5, b6, b7;
+    float unk8;
+    float unkC;
+    float unk10;
+    int unk14;
+    unsigned char b18, b19;
+    char pad1A[2];
+    int unk1C;
+    int unk20;
+} Settings0045A7A0;
+/* Initialise settings with defaults. */
+Settings0045A7A0* cGameOptions_ctor(Settings0045A7A0* s)
+{
+    s->unk0 = 1;
+    s->b4 = 0;
+    s->b5 = 1;
+    s->b6 = 1;
+    s->b7 = 0;
+    s->unk8 = 0.8f;
+    s->unkC = 1.0f;
+    s->unk10 = 0.8f;
+    s->unk14 = 0;
+    s->b18 = 1;
+    s->b19 = 1;
+    s->unk1C = 0;
+    s->unk20 = 0;
+    return s;
+}
+static inline void merge_flush_GuiSubTitleDisplay_45A7A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiSubTitleDisplay_45A7A0 */

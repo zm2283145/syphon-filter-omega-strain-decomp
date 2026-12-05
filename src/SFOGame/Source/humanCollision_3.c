@@ -92,7 +92,7 @@ static inline void merge_flush_func_001E0EA0(void) {} /* merge_units */
 
 /* merge_units: begin func_001E0F70 */
 #pragma push /* merge_units */
-typedef struct { int unk0; void* p; } S;
+typedef struct S { int unk0; void* p; } S;
 /* Returns whether the second field is null. */
 int cArray_cCollisionEdgePtr_Empty(S* s) { return s->p == 0; }
 static inline void merge_flush_func_001E0F70(void) {} /* merge_units */
@@ -163,7 +163,7 @@ static inline void merge_flush_func_001E1130(void) {} /* merge_units */
 
 /* merge_units: begin func_001E1150 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; unsigned char flag; } Obj1E;
+typedef struct Obj1E { char pad[0xC]; unsigned char flag; } Obj1E;
 
 #if 0 /* merge_units */
 extern void std_vector_cCollisionEdgePtr_ctor(Obj1E* self);
@@ -629,8 +629,8 @@ static inline void merge_flush_func_001E1990(void) {} /* merge_units */
 
 /* merge_units: begin func_001E19F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB0]; } B4Coll;
-typedef struct { char pad0[0xC]; B4Coll* c; char pad1[0x990 - 0x10]; float f990; float f994; float f998; char b99C; char b99D; } B4Obj1;
+typedef struct B4Coll { char pad[0xB0]; } B4Coll;
+typedef struct B4Obj1 { char pad0[0xC]; B4Coll* c; char pad1[0x990 - 0x10]; float f990; float f994; float f998; char b99C; char b99D; } B4Obj1;
 extern void* RootCollection_FindByKey(void*, void*);
 extern void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);
 extern float* cQuatVec_Translation(void*);
@@ -645,7 +645,7 @@ static inline void merge_flush_func_001E19F0(void) {} /* merge_units */
 
 /* merge_units: begin func_001E1A60 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0xC]; char* c; char pad1[0x990 - 0x10]; float f990; float f994; float f998; char b99C; char b99D; } B4Obj2;
+typedef struct B4Obj2 { char pad0[0xC]; char* c; char pad1[0x990 - 0x10]; float f990; float f994; float f998; char b99C; char b99D; } B4Obj2;
 extern float D_004A0410;
 void cHumanCollisionRoutine_DetermineIfHasReachedBottomOfLadder(B4Obj2* p) {
     float* pos = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(p->c + 0xB0, D_004A03D8)));

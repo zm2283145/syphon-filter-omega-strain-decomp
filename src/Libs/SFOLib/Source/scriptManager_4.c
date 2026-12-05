@@ -83,8 +83,8 @@ static inline void merge_flush_func_003D9DA0(void) {}
 
 /* merge_units: begin func_003D9F40 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x58]; void* m58; } O9F40;
-typedef struct { char pad[0x4E50]; int count; void** groups; } T9F40;
+typedef struct O9F40 { char pad[0x58]; void* m58; } O9F40;
+typedef struct T9F40 { char pad[0x4E50]; int count; void** groups; } T9F40;
 extern int cGroup_Find_cSystemP(void* g, void* o);
 extern void cGroup_Remove(void* g, void* o);
 #pragma opt_strength_reduction off
@@ -108,9 +108,9 @@ static inline void merge_flush_func_003D9F40(void) {}
 
 /* merge_units: begin func_003DA010 */
 #pragma push /* merge_units */
-typedef struct { int x0; int* args; char pad[0x44]; } SrvCtx;
-typedef struct { char pad[0x14]; void* init; unsigned char pending; char pad19[3]; void* owner; } SrvVar;
-typedef struct { int x0; int count; SrvVar** vars; } SrvScript;
+typedef struct SrvCtx { int x0; int* args; char pad[0x44]; } SrvCtx;
+typedef struct SrvVar { char pad[0x14]; void* init; unsigned char pending; char pad19[3]; void* owner; } SrvVar;
+typedef struct SrvScript { int x0; int count; SrvVar** vars; } SrvScript;
 extern char D_00555070[];
 extern void FuncDef_ctor_charP_voidP_intP(SrvCtx*, void*, SrvScript*, void*);
 extern void cScriptInterpreter_setInstructionPtr(void*, void*);

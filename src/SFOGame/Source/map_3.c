@@ -248,9 +248,9 @@ static inline void merge_flush_func_0026C7E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0026C830 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; int state; } Sub26C8;
-typedef struct { Sub26C8* sub; } Self26C8;
-typedef struct { char pad[0x10]; int kind; } Obj26C8;
+typedef struct Sub26C8 { char pad[0x24]; int state; } Sub26C8;
+typedef struct Self26C8 { Sub26C8* sub; } Self26C8;
+typedef struct Obj26C8 { char pad[0x10]; int kind; } Obj26C8;
 #if 0 /* merge_units */
 extern Obj26C8* cHudTargetManager_GetObjectiveTarget(Sub26C8* s);
 #endif /* merge_units */
@@ -382,9 +382,9 @@ typedef struct Slot { char pad0[0xF0]; float fF0; float fF4; float fF8; float fF
 typedef struct Render { char pad0[0xA80]; Mtx mtx[0x14]; } Render;
 
 struct DbObj { VPAD16(a) VPAD4(b) virtual void Draw(); char pad[0x34]; int kind; float depth; };
-typedef struct { int a, b, c, d; } DbMap;
-typedef struct { float f; DbObj* o; } DbPair;
-typedef struct { char* p; } DbIt;
+typedef struct DbMap { int a, b, c, d; } DbMap;
+typedef struct DbPair { float f; DbObj* o; } DbPair;
+typedef struct DbIt { char* p; } DbIt;
 struct HSelf { char pad0[8]; Ctx* ctx; char padC[4]; char cull[4]; int count; DbObj** objs; char pad1C[4]; Mtx mtx; };
 
 extern "C" {

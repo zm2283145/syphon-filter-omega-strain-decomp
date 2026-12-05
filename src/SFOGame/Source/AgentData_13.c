@@ -16,8 +16,8 @@ extern unsigned char* D_005061D0;
 static inline void W16_00331870(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
 static inline void W32_00331870(int v) { W16_00331870((unsigned short)v); W16_00331870(v >> 16); }
 static inline void WF_00331870(float f) { W32_00331870(*(int*)&f); }
-typedef struct { int v; char pad[0x1C]; } E_00331870;
-typedef struct { char pad[8]; int a[31]; int b[17]; int n; E_00331870* e; char padd0[4]; float f; char padd8[0x8AC - 0xD8]; char sub[0xB74 - 0x8AC]; unsigned char c; } S_00331870;
+typedef struct E_00331870 { int v; char pad[0x1C]; } E_00331870;
+typedef struct S_00331870 { char pad[8]; int a[31]; int b[17]; int n; E_00331870* e; char padd0[4]; float f; char padd8[0x8AC - 0xD8]; char sub[0xB74 - 0x8AC]; unsigned char c; } S_00331870;
 extern int cBitArray_224_NumChunks(void);
 extern void cNetMsg_PutString(void* p);
 void cAgentData_NetPack(S_00331870* p) {
@@ -37,8 +37,8 @@ static inline void merge_flush_func_00331870(void) {} /* merge_units */
 
 /* merge_units: begin func_00332500 */
 #pragma push /* merge_units */
-typedef struct { int cap; int count; int* data; } PtrVec2500;
-typedef struct { char pad0[0xB58]; char awards[4]; int numAwards; char pad1[0xB68 - 0xB60]; unsigned char reduced; char pad2[3]; int best; } AgentData2500;
+typedef struct PtrVec2500 { int cap; int count; int* data; } PtrVec2500;
+typedef struct AgentData2500 { char pad0[0xB58]; char awards[4]; int numAwards; char pad1[0xB68 - 0xB60]; unsigned char reduced; char pad2[3]; int best; } AgentData2500;
 #if 0 /* merge_units */
 extern int cAgentData_GetClearancePoints(AgentData2500* a);
 #endif /* merge_units */
@@ -252,8 +252,8 @@ static inline void merge_flush_func_003327A0(void) {} /* merge_units */
 
 /* merge_units: begin func_00332860 */
 #pragma push /* merge_units */
-typedef struct { signed char a, b, c, d; } E332;
-typedef struct { char pad[0xD8]; int count; E332 ent[1]; } H332;
+typedef struct E332 { signed char a, b, c, d; } E332;
+typedef struct H332 { char pad[0xD8]; int count; E332 ent[1]; } H332;
 int cAgentData_HasUnseenZeusItems(H332* h, int a, int b)
 {
     int i;
@@ -270,8 +270,8 @@ static inline void merge_flush_func_00332860(void) {} /* merge_units */
 
 /* merge_units: begin func_003328D0 */
 #pragma push /* merge_units */
-typedef struct { signed char a, b, c, d; } E3328;
-typedef struct { char pad[0xD8]; int count; E3328 ent[(0xB72 - 0xDC) / 4]; char pad2[2]; unsigned char dirty; } H3328;
+typedef struct E3328 { signed char a, b, c, d; } E3328;
+typedef struct H3328 { char pad[0xD8]; int count; E3328 ent[(0xB72 - 0xDC) / 4]; char pad2[2]; unsigned char dirty; } H3328;
 void cAgentData_SetZeusItemSeen(H3328* h, int a, int b, int c, int v)
 {
     int i;
@@ -292,8 +292,8 @@ static inline void merge_flush_func_003328D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00332950 */
 #pragma push /* merge_units */
-typedef struct { signed char a, b, c, v; } E32950;
-typedef struct { char pad[0xD8]; int count; E32950 e[1]; } T32950;
+typedef struct E32950 { signed char a, b, c, v; } E32950;
+typedef struct T32950 { char pad[0xD8]; int count; E32950 e[1]; } T32950;
 int cAgentData_SeenZeusItem(T32950* self, int a, int b, int c)
 {
     int i;
@@ -310,8 +310,8 @@ static inline void merge_flush_func_00332950(void) {} /* merge_units */
 
 /* merge_units: begin func_003329B0 */
 #pragma push /* merge_units */
-typedef struct { signed char a, b, c, v; } E329B0;
-typedef struct { char pad[0xD8]; int count; E329B0 e[1]; } T329B0;
+typedef struct E329B0 { signed char a, b, c, v; } E329B0;
+typedef struct T329B0 { char pad[0xD8]; int count; E329B0 e[1]; } T329B0;
 int cAgentData_HasZeusItem(T329B0* self, int a, int b, int c)
 {
     int i;
@@ -328,8 +328,8 @@ static inline void merge_flush_func_003329B0(void) {} /* merge_units */
 
 /* merge_units: begin func_00332A10 */
 #pragma push /* merge_units */
-typedef struct { signed char a, b, c, v; } E32A10;
-typedef struct { char pad[0xD8]; int count; E32A10 e[(0xB72 - 0xDC) / 4]; char p[2]; unsigned char dirty; } T32A10;
+typedef struct E32A10 { signed char a, b, c, v; } E32A10;
+typedef struct T32A10 { char pad[0xD8]; int count; E32A10 e[(0xB72 - 0xDC) / 4]; char p[2]; unsigned char dirty; } T32A10;
 static inline unsigned char Has32A10(T32A10* self, int a, int b, int c)
 {
     int i;
@@ -387,7 +387,7 @@ static inline void merge_flush_func_00332AC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00332BB0 */
 #pragma push /* merge_units */
-typedef struct { int a, b, need; int pad[6]; } E32BB0;
+typedef struct E32BB0 { int a, b, need; int pad[6]; } E32BB0;
 extern int D_00532B74;
 extern E32BB0* D_00532B78;
 extern int cAgentData_GetClearancePoints(void* self);
@@ -473,7 +473,7 @@ struct Bits_2F40 {
     int w[1];
     bool test(int n) const { return (w[n / 32] >> (n & 31)) & 1; }
 };
-typedef struct { char pad[0xB2C]; Bits_2F40 bits; } AgentD2F40;
+typedef struct AgentD2F40 { char pad[0xB2C]; Bits_2F40 bits; } AgentD2F40;
 #pragma opt_propagation off
 extern "C" bool cAgentData_HadSpecialBonus(AgentD2F40* self, unsigned char idx)
 {
@@ -489,7 +489,7 @@ static inline void merge_flush_func_00332F40(void) {} /* merge_units */
 
 /* merge_units: begin func_00332F90 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB08]; int bits[1]; } Pt2_Flags;
+typedef struct Pt2_Flags { char pad[0xB08]; int bits[1]; } Pt2_Flags;
 int cAgentData_HasSpecialBonus(Pt2_Flags* p, unsigned char bit) {
     int b = bit;
     if (b > -1) return ((p->bits[b / 32] >> (b & 0x1F)) & 1) != 0;
@@ -503,7 +503,7 @@ static inline void merge_flush_func_00332F90(void) {} /* merge_units */
 /* merge_units: begin func_00332FE0 */
 #pragma push /* merge_units */
 extern int GetLevelBitIndex__10cAgentDataF1(__int128 key);
-typedef struct { char pad[0xB08]; int bits[1]; } AgentD2FE0;
+typedef struct AgentD2FE0 { char pad[0xB08]; int bits[1]; } AgentD2FE0;
 int HasBonusLevel__10cAgentDataF1(AgentD2FE0* self, __int128 key)
 {
     int i = GetLevelBitIndex__10cAgentDataF1(key);
@@ -519,7 +519,7 @@ static inline void merge_flush_func_00332FE0(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern __int128 nGlobalization_MakeTag(const char* s);
 extern int GetWeaponBitIndex__10cAgentDataF1(__int128 key);
-typedef struct { char pad[0xB08]; unsigned int bits[1]; } AgentD3050;
+typedef struct AgentD3050 { char pad[0xB08]; unsigned int bits[1]; } AgentD3050;
 void cAgentData_UnlockWeapon(AgentD3050* self, const char* name)
 {
     int i = GetWeaponBitIndex__10cAgentDataF1(nGlobalization_MakeTag(name));
@@ -532,7 +532,7 @@ static inline void merge_flush_func_00333050(void) {} /* merge_units */
 
 /* merge_units: begin func_003330C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB08]; unsigned int bits[1]; } AgentD30C0;
+typedef struct AgentD30C0 { char pad[0xB08]; unsigned int bits[1]; } AgentD30C0;
 void cAgentData_UnlockLevel(AgentD30C0* self, const char* name)
 {
     int i = GetLevelBitIndex__10cAgentDataF1(nGlobalization_MakeTag(name));

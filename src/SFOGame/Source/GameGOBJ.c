@@ -52,7 +52,7 @@ static inline void merge_flush_func_002105C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002105C0 */
 
-/* merge_units: begin func_00210620 */
+/* merge_units: begin tGimmeTheElevatorMenu_UpdateCallback */
 #pragma push /* merge_units */
 #define LOCALID_(X) { int ld_a = D_005721A8; /* read before the flag test: retail loads it ahead of the branch */ if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, ld_a); X = D_00494178; } else X = 0; }
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -70,7 +70,7 @@ extern unsigned char D_005723C8;
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void func_00210620(void) {
+void tGimmeTheElevatorMenu_UpdateCallback(void) {
     struct { char pad[4]; int f14; char* f18; } sl;
     int temp_v0;
     int var_a1;
@@ -97,4 +97,4 @@ void func_00210620(void) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00210620(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00210620 */
+/* merge_units: end tGimmeTheElevatorMenu_UpdateCallback */

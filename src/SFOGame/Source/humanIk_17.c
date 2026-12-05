@@ -7,10 +7,10 @@
 /* merge_units: begin func_001DB9A0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int w[0x60 / 4]; } A_1DB9A0;
-typedef struct { int w[0x70 / 4]; } B_1DB9A0;
-typedef struct { int w[0x78 / 4]; } C_1DB9A0;
-typedef struct { int w[3]; } R_1DB9A0;
+typedef struct A_1DB9A0 { int w[0x60 / 4]; } A_1DB9A0;
+typedef struct B_1DB9A0 { int w[0x70 / 4]; } B_1DB9A0;
+typedef struct C_1DB9A0 { int w[0x78 / 4]; } C_1DB9A0;
+typedef struct R_1DB9A0 { int w[3]; } R_1DB9A0;
 extern void std_map_cWeaponSlotPair_cIkTarget_LeftRight_end(int* it, void* map);
 extern void cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Iterator_ctor(int* dst, int* src);
 extern void std_tree_pair_cWeaponSlotPair_value_compare_find(int* it, void* map, short* key);

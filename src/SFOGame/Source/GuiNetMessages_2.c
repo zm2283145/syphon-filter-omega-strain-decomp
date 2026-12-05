@@ -14,11 +14,11 @@ int sprintf(void *, const void *, ...);
 #pragma cplusplus on
 struct V346 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); };
 extern "C" {
-typedef struct { char pad[0x14]; unsigned short flags; } W346;
-typedef struct { void* fn[32]; } VT346;
-typedef struct { VT346* vt; char pad[0x88]; W346* w8c; W346* w90; W346* w94; int p98; int p9c; W346* wa0; W346* wa4; } O346;
-typedef struct { int type; char pad[8]; char name[0x20]; char text[0x20]; } I346;
-typedef struct { int a[4]; } S346;
+typedef struct W346 { char pad[0x14]; unsigned short flags; } W346;
+typedef struct VT346 { void* fn[32]; } VT346;
+typedef struct O346 { VT346* vt; char pad[0x88]; W346* w8c; W346* w90; W346* w94; int p98; int p9c; W346* wa0; W346* wa4; } O346;
+typedef struct I346 { int type; char pad[8]; char name[0x20]; char text[0x20]; } I346;
+typedef struct S346 { int a[4]; } S346;
 extern int cDME_GetLobby(void);
 #if 0 /* merge_units */
 extern void GuiTextWidget_SetText(W346*, char*, int);
@@ -249,8 +249,8 @@ static inline void merge_flush_func_003476B0(void) {} /* merge_units */
 
 /* merge_units: begin func_003477D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } Widget;
-typedef struct { char pad[0x8C]; Widget* a; Widget* b; Widget* c; char pad2[0xC]; Widget* d; } Screen;
+typedef struct Widget { char pad[0x14]; unsigned short flags; } Widget;
+typedef struct Screen { char pad[0x8C]; Widget* a; Widget* b; Widget* c; char pad2[0xC]; Widget* d; } Screen;
 extern void GuiScreen_Wake(Screen* s);
 /* Hides three widgets, shows the fourth, then refreshes. */
 #pragma opt_common_subs off
@@ -759,7 +759,7 @@ static inline void merge_flush_func_003488E0(void) {}
 
 /* merge_units: begin func_00348950 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x94]; int a94; int a98; int a9C; } S348950;
+typedef struct S348950 { char pad[0x94]; int a94; int a98; int a9C; } S348950;
 int GuiNetMessageArray_GetMessageIcon(S348950* o, int k)
 {
     switch (k) {
@@ -885,9 +885,9 @@ static inline void merge_flush_func_00348AD0(void) {}
 /* merge_units: begin func_00348B90 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x10]; unsigned char b10; unsigned char b11; unsigned char b12; char pad2[0x45]; unsigned char b58; } C48B90;
-typedef struct { char pad[0x90]; C48B90* f90; } B48B90;
-typedef struct { int f0; int f4; } L48B90;
+typedef struct C48B90 { char pad[0x10]; unsigned char b10; unsigned char b11; unsigned char b12; char pad2[0x45]; unsigned char b58; } C48B90;
+typedef struct B48B90 { char pad[0x90]; C48B90* f90; } B48B90;
+typedef struct L48B90 { int f0; int f4; } L48B90;
 class W48B90 {
 public:
     VPAD16(a) VPAD4(b) VPAD1(c)
@@ -1053,8 +1053,8 @@ static inline void merge_flush_func_00348D90(void) {} /* merge_units */
 #include "vtable_member_base_dtor.h"
 #pragma pop
 
-typedef struct { int a; int b; int c; } Str348FC0;
-typedef struct {
+typedef struct Str348FC0 { int a; int b; int c; } Str348FC0;
+typedef struct S348FC0 {
     void* vtable; char pad4[0x54]; unsigned char a58; char pad59[0x37];
     int a90; int a94; int a98; int a9C; int padA0; int aA4; Str348FC0 sA8;
 } S348FC0;
@@ -1195,8 +1195,8 @@ static inline void merge_flush_func_00349190(void) {}
 
 /* merge_units: begin func_003491C0 */
 #pragma push /* merge_units */
-typedef struct { char unused; } Alloc003491C0; /* empty allocator object passed by value */
-typedef struct { int w0, w4, w8; } Str003491C0;
+typedef struct Alloc003491C0 { char unused; } Alloc003491C0; /* empty allocator object passed by value */
+typedef struct Str003491C0 { int w0, w4, w8; } Str003491C0;
 extern void std_basic_string_char_char_traits_char_reserve(Str003491C0* str, int n);
 extern void std_basic_string_char_char_traits_char_do_replace(Str003491C0* str, int pos, int count, const char* first, const char* last, Alloc003491C0 alloc);
 /* Construct a string from a C string. */
@@ -1217,17 +1217,17 @@ static inline void merge_flush_func_003491C0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_003491C0 */
 
-/* merge_units: begin func_00349240 */
+/* merge_units: begin String_Replace_349240 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "string_replace_range.h"
 
 extern "C" { char D_004BA410[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BA430[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_00349240, D_004BA410, D_004BA430, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00492BA0, D_00492BA8, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_349240, D_004BA410, D_004BA430, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00492BA0, D_00492BA8, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 static inline void merge_flush_func_00349240(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00349240 */
+/* merge_units: end String_Replace_349240 */
 
 /* merge_units: begin func_00349730 */
 #pragma push /* merge_units */

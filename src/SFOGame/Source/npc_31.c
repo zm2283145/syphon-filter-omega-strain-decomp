@@ -7,7 +7,7 @@
 /* merge_units: begin func_00158A80 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x14]; unsigned char used; char pad15[3]; } E_8A80;
+typedef struct E_8A80 { char pad[0x14]; unsigned char used; char pad15[3]; } E_8A80;
 extern E_8A80 D_004EA1D0[16];
 extern int g_MaxActiveNpcCount;
 extern int D_004EA358;

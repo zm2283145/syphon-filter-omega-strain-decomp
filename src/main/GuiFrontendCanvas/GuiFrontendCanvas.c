@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00465FA0 */
+/* merge_units: begin String_Replace_465FA0 */
 #pragma push /* merge_units */
 #include "types.h"
 #pragma cplusplus on
@@ -12,10 +12,10 @@
 
 extern "C" { char D_004C29B0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004C29D0[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE_XD(func_00465FA0, D_004C29B0, D_004C29D0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00497BF8, D_00497C00, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP, String_Dtor)
+DEFINE_STRING_REPLACE_RANGE_XD(String_Replace_465FA0, D_004C29B0, D_004C29D0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00497BF8, D_00497C00, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP, String_Dtor)
 static inline void merge_flush_func_00465FA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00465FA0 */
+/* merge_units: end String_Replace_465FA0 */
 
 /* merge_units: begin func_00466410 */
 #pragma push /* merge_units */
@@ -40,7 +40,7 @@ static inline void merge_flush_func_00466750(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00466750 */
 
-/* merge_units: begin func_00466840 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_22 */
 #pragma push /* merge_units */
 /* Short/long string header: bit 0 = long form, bits 1-7 = inline length. */
 typedef struct StrHdr {
@@ -58,7 +58,7 @@ typedef struct Alloc {
 extern void std_basic_string_char_char_traits_char_do_replace(StrHdr* str, int start, int len, int a, int b, char alloc);
 
 /* Forwards the whole string (start 0, current length) to std_basic_string_char_char_traits_char_do_replace. */
-void func_00466840(StrHdr* str, int a, int b) {
+void std_basic_string_char_char_traits_char_assign_charP_charP_intP_22(StrHdr* str, int a, int b) {
     volatile Alloc alloc;
     int len;
     if (*(int*)str & 1) {
@@ -70,7 +70,7 @@ void func_00466840(StrHdr* str, int a, int b) {
 }
 static inline void merge_flush_func_00466840(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00466840 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_22 */
 
 /* merge_units: begin func_00466890 */
 #pragma push /* merge_units */

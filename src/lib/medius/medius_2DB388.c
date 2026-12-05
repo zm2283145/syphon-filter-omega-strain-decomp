@@ -50,7 +50,7 @@ void NetFreeClientPointers(void)
 /* merge_units: end func_002DB440 */
 
 /* merge_units: begin func_002DB470 */
-typedef struct { int x0; unsigned short x4, x6, x8, xA, xC; } N2DB470;
+typedef struct N2DB470 { int x0; unsigned short x4, x6, x8, xA, xC; } N2DB470;
 extern signed char D_0058C178[];
 extern int NetIGetDataStream(unsigned char **, unsigned int);
 void ReserveNetObjectsAndDataStreamsForClient(N2DB470 *n)

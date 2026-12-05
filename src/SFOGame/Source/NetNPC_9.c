@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 #include "npc_auth.h"
-typedef struct { char pad[0x30]; void* net; char pad2[0xE8]; int i11C; int i120; char pad3[0x19]; unsigned char b13D; } Npc39D0;
+typedef struct Npc39D0 { char pad[0x30]; void* net; char pad2[0xE8]; int i11C; int i120; char pad3[0x19]; unsigned char b13D; } Npc39D0;
 void cNetNPC_ResumeAIAiming(Npc39D0* o)
 {
     if (NpcAuth_IsLocal()) {
@@ -24,7 +24,7 @@ static inline void merge_flush_func_002D39D0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3A30 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; char pad2[0xE8]; int i11C; } Npc3A30;
+typedef struct Npc3A30 { char pad[0x30]; void* net; char pad2[0xE8]; int i11C; } Npc3A30;
 void cNetNPC_SetAimSubtarget(Npc3A30* o, signed char v)
 {
     if (NpcAuth_IsLocal())
@@ -37,7 +37,7 @@ static inline void merge_flush_func_002D3A30(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3A90 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc3A90;
+typedef struct Npc3A90 { char pad[0x30]; void* net; } Npc3A90;
 extern void cNPC_SetAimMode_eAimMode(Npc3A90* o, unsigned char v);
 void cNetNPC_SetAimMode(Npc3A90* o, unsigned char v)
 {
@@ -51,7 +51,7 @@ static inline void merge_flush_func_002D3A90(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3B10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc2D3B10;
+typedef struct Npc2D3B10 { char pad[0x30]; void* net; } Npc2D3B10;
 extern void cNPC_SetAggressiveness(Npc2D3B10* o, float v);
 void cNetNPC_SetAggressiveness(Npc2D3B10* o, float v)
 {

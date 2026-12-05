@@ -84,7 +84,7 @@ static inline void merge_flush_func_0022D1F0(void) {} /* merge_units */
 
 /* merge_units: begin func_0022D380 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x98]; int a[30]; } S22D380;
+typedef struct S22D380 { char pad[0x98]; int a[30]; } S22D380;
 int cTargetManager_FindGobj(S22D380* s, int v) {
     int i;
     for (i = 0; i < 30; i++) {

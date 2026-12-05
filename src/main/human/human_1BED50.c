@@ -7,8 +7,8 @@
 /* merge_units: begin func_001BED50 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int a[4]; float f; } T_001BED50;
-typedef struct { T_001BED50* t; float v; } D_001BED50;
+typedef struct T_001BED50 { int a[4]; float f; } T_001BED50;
+typedef struct D_001BED50 { T_001BED50* t; float v; } D_001BED50;
 void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset(D_001BED50* d, T_001BED50* t, float v) {
     d->t = t;
     if (v < 0.0f) v = t->f;

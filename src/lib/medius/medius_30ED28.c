@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct UpCtxED28 {
     int f0;
     int f4;
     int flags;
@@ -7,7 +7,7 @@ typedef struct {
     void (*cb2048)(void *u, int r, int flags);
     void (*cb204C)(void *u, int r, int flags);
 } UpCtxED28;
-typedef struct { char pad[0x50]; int state; char pad2[4]; UpCtxED28 *ctx; } UpnpED28;
+typedef struct UpnpED28 { char pad[0x50]; int state; char pad2[4]; UpCtxED28 *ctx; } UpnpED28;
 
 extern unsigned char D_0049134C;
 extern unsigned char D_0049134D;

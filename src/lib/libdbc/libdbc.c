@@ -18,21 +18,21 @@
 #define DBC_RPC_SIZE     0x280
 
 /* RPC request/reply layouts in the shared buffer D_004F8640 */
-typedef struct { void *f0; void *f4; void *f8; void *fC; void *f10; } DbcHdr;
-typedef struct {
+typedef struct DbcHdr { void *f0; void *f4; void *f8; void *fC; void *f10; } DbcHdr;
+typedef struct DbcSock {
     DbcHdr h;
     char name[16];
     int ret;
     int a;
     int b;
 } DbcSock;
-typedef struct { int x0, x4, x8, xC; unsigned char sdata[0x200]; unsigned char rdata[0x200]; int x410; } DbcSR;
-typedef struct { int x0, x4, x8; unsigned char data[0x200]; int x20C; } DbcSD;
-typedef struct { int x0, x4, x8; unsigned char data[0x1084]; } DbcSD2;
-typedef struct { int x0, x4, x8; unsigned char data[0x2084]; } DbcSD3;
-typedef struct { int x0, x4, x8; unsigned char data[0x200]; int x20C; } DbcRD;
+typedef struct DbcSR { int x0, x4, x8, xC; unsigned char sdata[0x200]; unsigned char rdata[0x200]; int x410; } DbcSR;
+typedef struct DbcSD { int x0, x4, x8; unsigned char data[0x200]; int x20C; } DbcSD;
+typedef struct DbcSD2 { int x0, x4, x8; unsigned char data[0x1084]; } DbcSD2;
+typedef struct DbcSD3 { int x0, x4, x8; unsigned char data[0x2084]; } DbcSD3;
+typedef struct DbcRD { int x0, x4, x8; unsigned char data[0x200]; int x20C; } DbcRD;
 /* 64-byte socket state block DMA'd by dbcman.irx */
-typedef struct { unsigned char b[64]; } Blk64;
+typedef struct Blk64 { unsigned char b[64]; } Blk64;
 
 extern int D_0048B238;                  /* initialised flag */
 extern SifRpcClientData D_004F85C8;     /* main RPC client */
@@ -383,7 +383,7 @@ int scePad2Init(void) {
 /* merge_units: end libdbc_26B1F0 */
 
 /* merge_units: begin libdbc_26B230 */
-typedef struct { int used; char pad[0x330]; } E26B230;
+typedef struct E26B230 { int used; char pad[0x330]; } E26B230;
 #if 0 /* merge_units */
 extern int D_0048B250;
 #endif /* merge_units */

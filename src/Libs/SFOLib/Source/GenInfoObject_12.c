@@ -29,8 +29,8 @@ LIt_9D00 std_list_tGenInfoPtr_end(void* list);
 void cLListIterator_tGenInfoPtr_ctor(LIt_9D00* r, const LIt_9D00& s);
 void std_list_tGenInfoPtr_push_back(void* list, NetOwnEnt** p);
 }
-typedef struct { unsigned char lo : 4; unsigned char hi : 4; } Bits_9D00;
-typedef struct { int key; Bits_9D00 b; } Ent2_9D00;
+typedef struct Bits_9D00 { unsigned char lo : 4; unsigned char hi : 4; } Bits_9D00;
+typedef struct Ent2_9D00 { int key; Bits_9D00 b; } Ent2_9D00;
 extern "C" void cGenInfoObject_SetOwner(void* self, int* key, int owner)
 {
     NetOwnEnt* e = NetOwn_Find(*key);

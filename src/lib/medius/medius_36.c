@@ -22,7 +22,7 @@ int GridGetChannel(int a0) {
 /* merge_units: end medius_2ED938 */
 
 /* merge_units: begin func_002ED940 */
-typedef struct {
+typedef struct Ent {
     int a;
     char *b;
     int state;
@@ -35,7 +35,7 @@ typedef struct Node_002ED940 {
     struct Node_002ED940 *next;
 } Node_002ED940;
 
-typedef struct {
+typedef struct Conn {
     char p0[8];
     int h;
     int xC;
@@ -143,8 +143,8 @@ again:
 
 /* merge_units: begin func_002EDC60 */
 extern char *strncpy(char *, const char *, unsigned int);
-typedef struct { char p0[0xC]; int xC; char x10[0x48]; int x58; } A;
-typedef struct { unsigned short x0, x2, x4, x6; char x8[0x3C]; } B;
+typedef struct A { char p0[0xC]; int xC; char x10[0x48]; int x58; } A;
+typedef struct B { unsigned short x0, x2, x4, x6; char x8[0x3C]; } B;
 void GridSetChannelInfo(A *a, B *b)
 {
     unsigned short u, v;
@@ -171,8 +171,8 @@ void GridGetEnumChannelInfo(char *src, unsigned short *d)
 /* merge_units: end func_002EDCB0 */
 
 /* merge_units: begin func_002EDD08 */
-typedef struct { unsigned char type; unsigned char ver; unsigned short len; unsigned short id; unsigned short seq; } H2EDD08;
-typedef struct { int x0; int x4; void *conn; unsigned int xC; } S2EDD08;
+typedef struct H2EDD08 { unsigned char type; unsigned char ver; unsigned short len; unsigned short id; unsigned short seq; } H2EDD08;
+typedef struct S2EDD08 { int x0; int x4; void *conn; unsigned int xC; } S2EDD08;
 extern void GetLocalID(void *, int *);
 #if 0 /* merge_units */
 extern int GetPackSequence(void *);
@@ -196,7 +196,7 @@ void GridSetPackHeader(S2EDD08 *s, H2EDD08 *h, int type, int len)
 
 /* merge_units: begin func_002EDD88 */
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
-typedef struct { int a, b, c, time, e; } E2EDD88;
+typedef struct E2EDD88 { int a, b, c, time, e; } E2EDD88;
 extern int GetCurrentTimeMs(void);
 extern void rt_memory_allocate_init_zero(void *, unsigned long);
 extern int rt_memory_free(void *);
@@ -226,7 +226,7 @@ int GridExpandConnections(void *s)
 /* merge_units: end func_002EDD88 */
 
 /* merge_units: begin func_002EDEE8 */
-typedef struct {
+typedef struct Ent_002EDEE8 {
     int a;
     int b;
     int state;
@@ -234,7 +234,7 @@ typedef struct {
     unsigned int retries;
 } Ent_002EDEE8;
 
-typedef struct {
+typedef struct Conn_002EDEE8 {
     char p0[8];
     int h;
     int xC;
@@ -250,7 +250,7 @@ typedef struct {
     int x80;
 } Conn_002EDEE8;
 
-typedef struct {
+typedef struct Stamp {
     int a;
     int t;
     int c, d;
@@ -356,7 +356,7 @@ int GridUpdate(Conn_002EDEE8 *s)
 /* merge_units: end func_002EDEE8 */
 
 /* merge_units: begin func_002EE1E0 */
-typedef struct {
+typedef struct Ent_002EE1E0 {
     int a;
     int b;
     int state;
@@ -364,7 +364,7 @@ typedef struct {
     unsigned int retries;
 } Ent_002EE1E0;
 
-typedef struct {
+typedef struct Conn_002EE1E0 {
     char p0[8];
     int h;
     int xC;
@@ -375,23 +375,23 @@ typedef struct {
     Ent_002EE1E0 *ents;
 } Conn_002EE1E0;
 
-typedef struct {
+typedef struct Key {
     unsigned char b0;
     char p1[3];
     unsigned short port;
 } Key;
 
-typedef struct {
+typedef struct Peer {
     char p0[0x34];
     int x34;
 } Peer;
 
-typedef struct {
+typedef struct Grp {
     char p0[0xC];
     int arr[4];
 } Grp;
 
-typedef struct {
+typedef struct Chan {
     char p0[0x1C];
     int x1C;
     char p20[0x18];
@@ -514,7 +514,7 @@ int GridProcessAudioPack(Conn_002EE1E0 *s, Key *key, Peer *p, char *buf, int len
 /* merge_units: end func_002EE1E0 */
 
 /* merge_units: begin medius_2EE4C8 */
-typedef struct {
+typedef struct Peer_2EE4C8 {
     int id;
     int addr;
     int type;
@@ -522,12 +522,12 @@ typedef struct {
     int retries;
 } Peer_2EE4C8;
 
-typedef struct {
+typedef struct Group_2EE4C8 {
     char pad0[0xC];
     int ids[4];
 } Group_2EE4C8;
 
-typedef struct {
+typedef struct Net_2EE4C8 {
     char pad0[0x8];
     int handle;
     char pad0C[0x50 - 0xC];
@@ -537,18 +537,18 @@ typedef struct {
     Peer_2EE4C8* peers;
 } Net_2EE4C8;
 
-typedef struct {
+typedef struct Pkt_2EE4C8 {
     unsigned char type;
     char pad1[3];
     unsigned short id;
 } Pkt_2EE4C8;
 
-typedef struct {
+typedef struct Self_2EE4C8 {
     char pad0[0x34];
     int selfId;
 } Self_2EE4C8;
 
-typedef struct {
+typedef struct Conn_2EE4C8 {
     char pad0[0x38];
     unsigned int flags;
     char pad3C[0x844 - 0x3C];

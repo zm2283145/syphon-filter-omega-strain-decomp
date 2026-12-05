@@ -47,11 +47,11 @@ static inline void merge_flush_func_0016DB20(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
 
-typedef struct { char pad[0xC]; int serial; } Tgt_DB40;
-typedef struct { Tgt_DB40* target; int serial; } Rec_DB40;
+typedef struct Tgt_DB40 { char pad[0xC]; int serial; } Tgt_DB40;
+typedef struct Rec_DB40 { Tgt_DB40* target; int serial; } Rec_DB40;
 typedef struct Node_DB40 { int pad0; struct Node_DB40* next; Rec_DB40* val; } Node_DB40;
-typedef struct { Node_DB40* n; } It_DB40;
-typedef struct { int a; } E_DB40;
+typedef struct It_DB40 { Node_DB40* n; } It_DB40;
+typedef struct E_DB40 { int a; } E_DB40;
 extern void std_list_deleter_voidPtr_end_void(E_DB40* out);
 #if 0 /* merge_units */
 extern void std_list_cTargetAwarenessPtr_generic_iterator_ctor(It_DB40* out, E_DB40* in);
@@ -199,10 +199,10 @@ static inline void merge_flush_func_0016DC60(void) {} /* merge_units */
 /* merge_units: begin func_0016DDB0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0xC]; int serial; char pad10[0x48]; int f58; } Tgt_DDB0;
-typedef struct { char pad[0x10]; char pos[0x2A]; unsigned char b3A; } Rec_DDB0;
-typedef struct { char pad[8]; Rec_DDB0* val; } Node_DDB0;
-typedef struct {
+typedef struct Tgt_DDB0 { char pad[0xC]; int serial; char pad10[0x48]; int f58; } Tgt_DDB0;
+typedef struct Rec_DDB0 { char pad[0x10]; char pos[0x2A]; unsigned char b3A; } Rec_DDB0;
+typedef struct Node_DDB0 { char pad[8]; Rec_DDB0* val; } Node_DDB0;
+typedef struct Flags_DDB0 {
     unsigned char b0 : 1;
     unsigned char b1 : 1;
     unsigned char b2 : 1;
@@ -212,7 +212,7 @@ typedef struct {
     unsigned char b6 : 1;
     unsigned char b7 : 1;
 } Flags_DDB0;
-typedef struct {
+typedef struct Perc_DDB0 {
     char pad[0x1C];
     int prio;
     Flags_DDB0 flags;
@@ -384,7 +384,7 @@ static inline void merge_flush_func_0016E040(void) {} /* merge_units */
 
 /* merge_units: begin func_0016E0A0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Obj {
     char pad[0x18];
     int unk18;
     int unk1C;
@@ -468,7 +468,7 @@ static inline void merge_flush_func_0016E160(void) {} /* merge_units */
 #include "hotbox_types.h"
 #include "vslot_pad.h"
 
-typedef struct { int x0; int x4; int x8; unsigned char xC; } Req16E170;
+typedef struct Req16E170 { int x0; int x4; int x8; unsigned char xC; } Req16E170;
 unsigned char cStateMachine_ChangeState(Req16E170* p, int v, int pri) {
     unsigned char r = 0;
     if (pri >= p->x8) {

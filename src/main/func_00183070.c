@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { int count; int items[1]; } A_183070;
+typedef struct A_183070 { int count; int items[1]; } A_183070;
 int* cArray_FixedCapacity_cGOBJPtr_2_Find(A_183070* a, int* key)
 {
     int* it = a->items;

@@ -13,13 +13,13 @@
 #include "types.h"
 #include "SFOLobby_helpers.h"
 int cMemMan_Deallocate();
-typedef struct { int pad; int count; char** names; } List5E10;
-typedef struct { __int128 name; char pad[0x10]; } Ent5F10;
-typedef struct { char pad[0x50]; Ent5F10 ent[1]; } Obj5F10;
-typedef struct { __int128 name; char pad[0x10]; } Ent6040;
-typedef struct { char pad[0x50]; Ent6040 ent[1]; } Obj6040;
+typedef struct List5E10 { int pad; int count; char** names; } List5E10;
+typedef struct Ent5F10 { __int128 name; char pad[0x10]; } Ent5F10;
+typedef struct Obj5F10 { char pad[0x50]; Ent5F10 ent[1]; } Obj5F10;
+typedef struct Ent6040 { __int128 name; char pad[0x10]; } Ent6040;
+typedef struct Obj6040 { char pad[0x50]; Ent6040 ent[1]; } Obj6040;
 
-typedef union { __int128 q; char s[16]; } Key5E10;
+typedef union Key5E10 { __int128 q; char s[16]; } Key5E10;
 
 extern __int128 D_005716E0;
 extern char* strchr(const char*, int);
@@ -194,7 +194,7 @@ static inline void merge_flush_func_00406040(void) {}
  * digit ('1'/'2') and is not yet listed, then every colour key likewise, pairing each with
  * the first matching mesh key; returns the new pair count. The digit scan of ToneOf is
  * evaluated for nothing, as in retail. */
-typedef struct { __int128 a; __int128 key; } KOut;
+typedef struct KOut { __int128 a; __int128 key; } KOut;
 /* 128-bit key masking/compare: MMI pand/pceqw/ppach/pcpyld have no C equivalent */
 static inline __int128 kfrom(__int128 v) {
     __int128 r;
@@ -234,7 +234,7 @@ static inline int kmeqE(__int128 b, __int128 a, __int128 m) {
     }
     return x == -1;
 }
-typedef struct {
+typedef struct PartCache {
     char pad0[0x10];
     __int128 m10;
     char pad20[0x10];
@@ -346,8 +346,8 @@ static inline void merge_flush_func_004061B0(void) {} /* merge_units */
 
 /* merge_units: begin func_00406570 */
 #pragma push /* merge_units */
-typedef struct { __int128 a; __int128 b; } H2Pair;
-typedef struct { char hdr[0x40]; H2Pair pairs[1]; } H2Pack;
+typedef struct H2Pair { __int128 a; __int128 b; } H2Pair;
+typedef struct H2Pack { char hdr[0x40]; H2Pair pairs[1]; } H2Pack;
 static inline int h2count(H2Pack* p) {
     int n = 0;
     while ((long long)p->pairs[n].a != 0) n++;

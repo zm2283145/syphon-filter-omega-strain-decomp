@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00102EB8 */
-typedef struct { char pad[6]; short x6; } GsInfo2EB8;
+typedef struct GsInfo2EB8 { char pad[6]; short x6; } GsInfo2EB8;
 extern GsInfo2EB8 *sceGsGetGParam(void);
 
 void sceGsPutDispEnv(unsigned long *db)
@@ -49,11 +49,11 @@ int sceGszbufaddr(short mode, short width, short height)
 /* merge_units: begin func_00103040 */
 typedef unsigned long u_long __attribute__((mode(DI)));
 
-typedef struct { u_long AC:1; u_long pad01:63; } sceGsPrmodecont;
-typedef struct { u_long CLAMP:1; u_long pad01:63; } sceGsColclamp;
-typedef struct { u_long DTHE:1; u_long pad01:63; } sceGsDthe;
+typedef struct sceGsPrmodecont { u_long AC:1; u_long pad01:63; } sceGsPrmodecont;
+typedef struct sceGsColclamp { u_long CLAMP:1; u_long pad01:63; } sceGsColclamp;
+typedef struct sceGsDthe { u_long DTHE:1; u_long pad01:63; } sceGsDthe;
 
-typedef struct {
+typedef struct sceGsDrawEnv1 {
     u_long frame1;
     u_long frame1addr;
     u_long zbuf1;

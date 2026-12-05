@@ -143,8 +143,8 @@ static inline void merge_flush_func_0013B340(void) {} /* merge_units */
 
 /* merge_units: begin func_0013B430 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x20]; char flag; char pad2[0xBF]; } G6E13;
-typedef struct { int x; int count; G6E13* arr; } G6C13;
+typedef struct G6E13 { char pad[0x20]; char flag; char pad2[0xBF]; } G6E13;
+typedef struct G6C13 { int x; int count; G6E13* arr; } G6C13;
 void std_vector_deleter_cLosRequest_cCollisionModelList_Game_clear(G6C13* c)
 {
     G6E13* arr = c->arr;

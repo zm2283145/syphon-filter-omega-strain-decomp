@@ -167,7 +167,7 @@ static inline void merge_flush_func_003CC7B0(void) {}
 
 /* merge_units: begin func_003CC870 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad[0x5C]; int script; unsigned char flag; char pad2[3]; int owner; } SubScript;
+typedef struct SubScript { void* vtable; char pad[0x5C]; int script; unsigned char flag; char pad2[3]; int owner; } SubScript;
 
 extern char D_004DFE40[];
 extern void cGOBJ_ctor(SubScript* self, int* a, int b, int* c);

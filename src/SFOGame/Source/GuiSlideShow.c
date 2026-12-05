@@ -40,10 +40,10 @@ static inline void merge_flush_func_00326DB0(void) {} /* merge_units */
 /* merge_units: begin func_00326DE0 */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
-typedef struct { char pad[0x1C]; unsigned char used; char pad1D[3]; int cat; int idx; int sub; } Item6DE0;
-typedef struct { char pad[0x14]; Item6DE0* items; char pad18[4]; int sel; char pad20[0]; } Grp6DE0;
-typedef struct { char pad[0x48]; char list[8]; Grp6DE0* groups; char pad54[4]; int sel; } Menu6DE0;
-typedef struct { char pad[0x25C]; int db; } G6DE0;
+typedef struct Item6DE0 { char pad[0x1C]; unsigned char used; char pad1D[3]; int cat; int idx; int sub; } Item6DE0;
+typedef struct Grp6DE0 { char pad[0x14]; Item6DE0* items; char pad18[4]; int sel; char pad20[0]; } Grp6DE0;
+typedef struct Menu6DE0 { char pad[0x48]; char list[8]; Grp6DE0* groups; char pad54[4]; int sel; } Menu6DE0;
+typedef struct G6DE0 { char pad[0x25C]; int db; } G6DE0;
 extern G6DE0* D_004FFC04;
 extern char g_Game[];
 extern char D_004B8748[];
@@ -196,9 +196,9 @@ static inline void merge_flush_func_00327090(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Stops the current voice line and plays a new one. */
 
-typedef struct { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; } SoundMsg_327120;
-typedef struct { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; char pad1C0[0x10]; } SoundEventMsg_327120;
-typedef struct {
+typedef struct SoundMsg_327120 { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; } SoundMsg_327120;
+typedef struct SoundEventMsg_327120 { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; char pad1C0[0x10]; } SoundEventMsg_327120;
+typedef struct Self_327120 {
     char pad0[0x90]; char action[0x44]; unsigned char playing;
 } Self_327120;
 #if 0 /* merge_units */
@@ -287,8 +287,8 @@ static inline void merge_flush_func_00327220(void) {} /* merge_units */
 /* merge_units: begin func_003272B0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x10]; int n; char pad14[8]; int sel; } G_3272B0;
-typedef struct { char pad[0x4C]; int count; G_3272B0* groups; int pad54; int cur; } S_3272B0;
+typedef struct G_3272B0 { char pad[0x10]; int n; char pad14[8]; int sel; } G_3272B0;
+typedef struct S_3272B0 { char pad[0x4C]; int count; G_3272B0* groups; int pad54; int cur; } S_3272B0;
 extern "C" void GuiSlideShow_UpdateCurrentSlide(S_3272B0* o, int dir);
 
 static inline G_3272B0* At_3272B0(G_3272B0** gp, int i) { return &(*gp)[i]; }
@@ -352,12 +352,12 @@ static inline void merge_flush_func_003272B0(void) {} /* merge_units */
 
 /* merge_units: begin func_00327530 */
 #pragma push /* merge_units */
-typedef struct { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; } SoundMsg_327530;
-typedef struct { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; char pad1C0[0x10]; } SoundEventMsg_327530;
-typedef struct { char pad[0x14]; unsigned short flags; } Widget_327530;
-typedef struct { char name[0xC]; int fC; char sound[0xC]; unsigned char b1C; char pad1D[3]; int f20; int f24; int f28; } Item_327530;
-typedef struct { char name[0x10]; int n; Item_327530* items; char pad18[4]; int sel; } Group_327530;
-typedef struct {
+typedef struct SoundMsg_327530 { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; } SoundMsg_327530;
+typedef struct SoundEventMsg_327530 { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; char pad1C0[0x10]; } SoundEventMsg_327530;
+typedef struct Widget_327530 { char pad[0x14]; unsigned short flags; } Widget_327530;
+typedef struct Item_327530 { char name[0xC]; int fC; char sound[0xC]; unsigned char b1C; char pad1D[3]; int f20; int f24; int f28; } Item_327530;
+typedef struct Group_327530 { char name[0x10]; int n; Item_327530* items; char pad18[4]; int sel; } Group_327530;
+typedef struct Self_327530 {
     char pad0[0x4C]; int count; Group_327530* groups; char pad54[4]; int cur; int w5C; int w60; int w64; Widget_327530* w68;
     char pad6C[0x24]; char action[0x44]; unsigned char playing;
 } Self_327530;

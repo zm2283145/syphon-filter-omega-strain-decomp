@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { float x, y; } Vec2;
-typedef struct { char pad[0x12C]; char left[8]; char right[8]; } Pad;
+typedef struct Vec2 { float x, y; } Vec2;
+typedef struct Pad { char pad[0x12C]; char left[8]; char right[8]; } Pad;
 extern void cJoyPad_ApplyDeadZone(Vec2* out, Pad* pad, void* stick, int deadzone);
 
 /* Reads both analog sticks of the pad into *left and *right. */

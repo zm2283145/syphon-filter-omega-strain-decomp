@@ -43,8 +43,8 @@ static inline void merge_flush_func_00316370(void) {} /* merge_units */
 
 /* merge_units: begin func_00316480 */
 #pragma push /* merge_units */
-typedef struct { int kind; int f4; int f8; int fC; int f10; } Pk316480;
-typedef struct { void* vt; char p4[0x20]; int f24; int f28; int f2C; int p30; } Msg316480;
+typedef struct Pk316480 { int kind; int f4; int f8; int fC; int f10; } Pk316480;
+typedef struct Msg316480 { void* vt; char p4[0x20]; int f24; int f28; int f2C; int p30; } Msg316480;
 extern unsigned char D_005723C8, D_005721D0;
 extern char D_0052ACB0[], D_004DE5D0[];
 extern void cMessage_ctor_cMessageNameR(Msg316480* e, void* type);
@@ -82,7 +82,7 @@ static inline void merge_flush_func_00316480(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "net_register_type.h"
 
-typedef struct { int a; int b; int c; } Proto_00316550;
+typedef struct Proto_00316550 { int a; int b; int c; } Proto_00316550;
 extern int D_0052ACA8;
 extern int cNetScoreMsg_ScoreMsgCallback(int a0, int a1, int a2, void* packet);
 

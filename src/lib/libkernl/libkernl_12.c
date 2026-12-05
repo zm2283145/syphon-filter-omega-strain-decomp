@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin libkernl_111160 */
-typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam1160;
+typedef struct SemaParam1160 { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam1160;
 extern int CreateSema(SemaParam1160 *);
 int D_00486244 = -1;
 void _sceFsSemInit(void)

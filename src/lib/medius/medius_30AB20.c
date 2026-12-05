@@ -6,9 +6,9 @@
 
 /* merge_units: begin func_0030AB20 */
 typedef enum { TyEnum_0 } TyEnum;
-typedef struct { unsigned char kind; unsigned char id; unsigned short pad; TyEnum val; int pad2; } ScfHdr;
-typedef struct { int sock; char pad[0x44]; unsigned char b48; } ScfSock;
-typedef struct { int f0; int f4; int addr[4]; unsigned short port; char pad[0x5A]; int f74; } ScfPeer;
+typedef struct ScfHdr { unsigned char kind; unsigned char id; unsigned short pad; TyEnum val; int pad2; } ScfHdr;
+typedef struct ScfSock { int sock; char pad[0x44]; unsigned char b48; } ScfSock;
+typedef struct ScfPeer { int f0; int f4; int addr[4]; unsigned short port; char pad[0x5A]; int f74; } ScfPeer;
 extern void *memset(void *d, int c, unsigned int n);
 extern int rt_comm_send_to(int sock, void *addr, unsigned short port, void *data, int len, unsigned short *sent);
 int rt_udp_send_reset(ScfSock *s, ScfPeer *e)
@@ -29,7 +29,7 @@ int rt_udp_send_reset(ScfSock *s, ScfPeer *e)
 /* merge_units: end func_0030AB20 */
 
 /* merge_units: begin func_0030ABA8 */
-typedef struct { unsigned char kind; unsigned char id; unsigned short pad; int val; int pad2; } ScfHdr_0030ABA8;
+typedef struct ScfHdr_0030ABA8 { unsigned char kind; unsigned char id; unsigned short pad; int val; int pad2; } ScfHdr_0030ABA8;
 int rt_udp_reset(ScfSock *s, void *addr, unsigned short port, int val)
 {
     ScfHdr_0030ABA8 hdr;
@@ -46,10 +46,10 @@ int rt_udp_reset(ScfSock *s, void *addr, unsigned short port, int val)
 /* merge_units: end func_0030ABA8 */
 
 /* merge_units: begin func_0030AC40 */
-typedef struct { unsigned char kind; unsigned char id; unsigned short len; int val; int seq; } ScfHdr_0030AC40;
-typedef struct { unsigned char b[4]; } ScfU32u;
-typedef struct { unsigned char flags; unsigned char pad[7]; ScfU32u seq; } ScfRxHdr;
-typedef struct { int sock; char pad[0x44]; int b48; } ScfSock_0030AC40;
+typedef struct ScfHdr_0030AC40 { unsigned char kind; unsigned char id; unsigned short len; int val; int seq; } ScfHdr_0030AC40;
+typedef struct ScfU32u { unsigned char b[4]; } ScfU32u;
+typedef struct ScfRxHdr { unsigned char flags; unsigned char pad[7]; ScfU32u seq; } ScfRxHdr;
+typedef struct ScfSock_0030AC40 { int sock; char pad[0x44]; int b48; } ScfSock_0030AC40;
 extern void *memcpy(void *d, const void *s, unsigned int n);
 extern int rt_udp_buffer_data_for_send(ScfPeer *e, ScfHdr_0030AC40 *h, void *data, int len);
 
@@ -69,10 +69,10 @@ int rt_udp_send_ack(ScfSock_0030AC40 *s, ScfPeer *e, ScfRxHdr *p)
 /* merge_units: end func_0030AC40 */
 
 /* merge_units: begin func_0030ACD8 */
-typedef struct { unsigned char b[12]; } ScfAddr12;
-typedef struct { union { unsigned int w; unsigned char flags; } u; int val; int seq; } ScfHdr_0030ACD8;
-typedef struct { unsigned int type; char pad[0x30]; int list; char pad2[0x48]; unsigned int f80; unsigned int f84; char pad3[0x8]; } ScfPeer_0030ACD8;
-typedef struct { int sock; ScfPeer_0030ACD8 *ents; } ScfSock_0030ACD8;
+typedef struct ScfAddr12 { unsigned char b[12]; } ScfAddr12;
+typedef struct ScfHdr_0030ACD8 { union { unsigned int w; unsigned char flags; } u; int val; int seq; } ScfHdr_0030ACD8;
+typedef struct ScfPeer_0030ACD8 { unsigned int type; char pad[0x30]; int list; char pad2[0x48]; unsigned int f80; unsigned int f84; char pad3[0x8]; } ScfPeer_0030ACD8;
+typedef struct ScfSock_0030ACD8 { int sock; ScfPeer_0030ACD8 *ents; } ScfSock_0030ACD8;
 extern int rt_list_buf_get_head(int *list, void **node);
 extern unsigned int rt_list_buf_get_data_size(void *node);
 extern char *rt_list_buf_get_data_ptr(void *node);
@@ -120,7 +120,7 @@ int rt_udp_is_duplicate_packet(ScfSock_0030ACD8 *s, ScfPeer_0030ACD8 *e, ScfHdr_
 /* merge_units: end func_0030ACD8 */
 
 /* merge_units: begin func_0030AE88 */
-typedef struct {
+typedef struct RtUdpRtt {
     char pad[0x5C];
     int timer[2];
     int pending;
@@ -161,8 +161,8 @@ int rt_udp_calculate_rto(void *ctx, RtUdpRtt *r, unsigned char flags, int seq)
 /* merge_units: end func_0030AE88 */
 
 /* merge_units: begin func_0030AF68 */
-typedef struct { int sock; char pad[0x20]; void *buf1; void *buf2; char pad2[0xC]; unsigned int mtu; char pad3[0xA]; unsigned short port; unsigned int idx; } ScfSock_0030AF68;
-typedef struct { int a; unsigned int size; int c; } ScfSockOpt;
+typedef struct ScfSock_0030AF68 { int sock; char pad[0x20]; void *buf1; void *buf2; char pad2[0xC]; unsigned int mtu; char pad3[0xA]; unsigned short port; unsigned int idx; } ScfSock_0030AF68;
+typedef struct ScfSockOpt { int a; unsigned int size; int c; } ScfSockOpt;
 extern int rt_memory_allocate_init_zero(void *out, unsigned long n);
 extern int rt_comm_create(int *sock, int a, unsigned short port, ScfSockOpt *opt);
 extern int rt_comm_startup(void);
@@ -225,7 +225,7 @@ int rt_udp_create_shared_channel_data(ScfSock_0030AF68 *s)
 /* merge_units: end func_0030AF68 */
 
 /* merge_units: begin func_0030B220 */
-typedef struct {
+typedef struct ScfSock_0030B220 {
     int sock;
     char pad4[4];
     void *ext;
@@ -330,9 +330,9 @@ void rt_udp_uber_resolve_cb(int a0, int abort, int a2, int a3, int t0, ScfSock_0
 #undef D_00529860 /* merge_units */
 /* merge_units: end func_0030B338 */
 
-/* merge_units: begin func_0030B468 */
+/* merge_units: begin UPnP_StrSep */
 /* strsep-style tokenizer: returns the current token and advances *sp past the next delimiter. */
-char *func_0030B468(char **sp, const char *delim)
+char *UPnP_StrSep(char **sp, const char *delim)
 {
     char *s = *sp;
     const char *d;
@@ -352,14 +352,14 @@ char *func_0030B468(char **sp, const char *delim)
     *sp = 0;
     return s;
 }
-/* merge_units: end func_0030B468 */
+/* merge_units: end UPnP_StrSep */
 
-/* merge_units: begin func_0030B510 */
+/* merge_units: begin UPnP_StrNCaseCmp */
 typedef unsigned int size_t;
 extern unsigned char D_00499C70[];
 #define isupper(c) ((D_00499C70 + 1)[(unsigned)(c)] & 1)
 #define tolower(c) ({ int __x = (c); isupper(__x) ? (__x - 'A' + 'a') : __x; })
-int func_0030B510(const char *s1, const char *s2, size_t n)
+int UPnP_StrNCaseCmp(const char *s1, const char *s2, size_t n)
 {
     if (n == 0)
         return 0;
@@ -371,18 +371,18 @@ int func_0030B510(const char *s1, const char *s2, size_t n)
     }
     return tolower(*(unsigned char *)s1) - tolower(*(unsigned char *)s2);
 }
-/* merge_units: end func_0030B510 */
+/* merge_units: end UPnP_StrNCaseCmp */
 
-/* merge_units: begin func_0030B5F0 */
+/* merge_units: begin UPnP_ParseUrl */
 extern char *strncpy(char *d, const char *s, size_t n);
 extern size_t strlen(const char *s);
 extern long strtol(const char *s, char **end, int base);
-extern char *func_0030B468(char **sp, const char *delim);
+extern char *UPnP_StrSep(char **sp, const char *delim);
 extern const char D_004AF990[];
 #define isdigit(c) ((D_00499C70 + 1)[(int)(c)] & 4)
 
 /* Splits "proto://host:port/path"-style URL text: copies the path to path, host to host, port to *port. */
-int func_0030B5F0(char *url, char *path, char *host, unsigned short *port)
+int UPnP_ParseUrl(char *url, char *path, char *host, unsigned short *port)
 {
     char *rest = 0;
     int slashes = 0;
@@ -403,7 +403,7 @@ int func_0030B5F0(char *url, char *path, char *host, unsigned short *port)
             } else if (slashes == 3) {
                 strncpy(path, p + 1, 0x200);
                 *p = 0;
-                tok = func_0030B468(&rest, D_004AF990);
+                tok = UPnP_StrSep(&rest, D_004AF990);
                 if (!isdigit(*tok)) return 11;
                 strncpy(host, tok, 0x10);
                 if (rest != 0)
@@ -415,19 +415,19 @@ int func_0030B5F0(char *url, char *path, char *host, unsigned short *port)
     }
     return 0;
 }
-/* merge_units: end func_0030B5F0 */
+/* merge_units: end UPnP_ParseUrl */
 
 /* merge_units: begin func_0030B760 */
 const char D_004AF990[] = ":";
 #define isspace(c) ((D_00499C70 + 1)[(int)(c)] & 8)
-char *func_0012AC70(char *s, const char *delim);
+char *strtok(char *s, const char *delim);
 long strtol(const char *s, char **end, int base);
-int func_0030B510(const char *s1, const char *s2, size_t n);
-char *func_0030B468(char **sp, const char *delim);
+int UPnP_StrNCaseCmp(const char *s1, const char *s2, size_t n);
+char *UPnP_StrSep(char **sp, const char *delim);
 size_t strlen(const char *s);
 char *strncpy(char *d, const char *s, size_t n);
 
-typedef struct {
+typedef struct SsdpResp {
     int status;
     int maxage;
     int clen;
@@ -453,10 +453,10 @@ int func_0030B760(char *buf, SsdpResp *r)
     char *tok;
     int i;
 
-    tok = func_0012AC70(buf, "\r\n");
+    tok = strtok(buf, "\r\n");
     while (tok) {
         if (line == 0) {
-            if (func_0030B510(tok, "http/1.", 7) == 0) {
+            if (UPnP_StrNCaseCmp(tok, "http/1.", 7) == 0) {
                 p = tok + 9;
                 status = (short)strtol(p, 0, 10);
                 r->status = status;
@@ -467,18 +467,18 @@ int func_0030B760(char *buf, SsdpResp *r)
             }
         } else {
             p = tok;
-            func_0030B468(&p, D_004AF990);
+            UPnP_StrSep(&p, D_004AF990);
             while (isspace(*p))
                 p++;
             for (i = strlen(tok); i > 0; i--) {
                 if (isspace(tok[i]))
                     tok[i] = 0;
             }
-            for (i = 0; names[i] && func_0030B510(names[i], tok, strlen(names[i])); i++)
+            for (i = 0; names[i] && UPnP_StrNCaseCmp(names[i], tok, strlen(names[i])); i++)
                 ;
             switch (i) {
             case 0:
-                if (func_0030B510(func_0030B468(&p, "="), "max-age", 7) == 0)
+                if (UPnP_StrNCaseCmp(UPnP_StrSep(&p, "="), "max-age", 7) == 0)
                     r->maxage = strtol(p, 0, 10);
                 break;
             case 1:
@@ -510,19 +510,19 @@ int func_0030B760(char *buf, SsdpResp *r)
                 break;
             }
         }
-        tok = func_0012AC70(0, "\r\n");
+        tok = strtok(0, "\r\n");
         line++;
     }
     return status;
 }
 /* merge_units: end func_0030B760 */
 
-/* merge_units: begin func_0030BA90 */
+/* merge_units: begin UPnP_GetScpdUrl */
 extern char D_004AFA98[];
 #if 0 /* merge_units */
-extern int func_0030B510(const char *a, const char *b, unsigned int n);
+extern int UPnP_StrNCaseCmp(const char *a, const char *b, unsigned int n);
 #endif /* merge_units */
-#define func_0030B510(a0, a1, a2) (func_0030B510((a0), (a1), (size_t)(a2))) /* merge_units */
+#define UPnP_StrNCaseCmp(a0, a1, a2) (UPnP_StrNCaseCmp((a0), (a1), (size_t)(a2))) /* merge_units */
 
 #if 0 /* merge_units */
 extern char *strncpy(char *d, const char *s, unsigned int n);
@@ -530,7 +530,7 @@ extern char *strncpy(char *d, const char *s, unsigned int n);
 #define strncpy(a0, a1, a2) (strncpy((a0), (a1), (size_t)(a2))) /* merge_units */
 
 extern char *Libc_Strncat(char *d, const char *s, unsigned int n);
-int func_0030BA90(char *base, int kind, char *dst)
+int UPnP_GetScpdUrl(char *base, int kind, char *dst)
 {
     char *src;
     if (base == 0) return 2;
@@ -538,7 +538,7 @@ int func_0030BA90(char *base, int kind, char *dst)
     if (kind == 0x1000) src = base + 0x1004;
     else if (kind == 0x800) src = base + 0xC04;
     else return 2;
-    if (func_0030B510(src, D_004AFA98, 4) == 0) {
+    if (UPnP_StrNCaseCmp(src, D_004AFA98, 4) == 0) {
         strncpy(dst, src, 0x800);
     } else {
         strncpy(dst, base + 4, 0x800);
@@ -546,25 +546,25 @@ int func_0030BA90(char *base, int kind, char *dst)
     }
     return 0;
 }
-#undef func_0030B510 /* merge_units */
+#undef UPnP_StrNCaseCmp /* merge_units */
 #undef strncpy /* merge_units */
-/* merge_units: end func_0030BA90 */
+/* merge_units: end UPnP_GetScpdUrl */
 
-/* merge_units: begin func_0030BB48 */
+/* merge_units: begin UPnP_GetControlUrl */
 #if 0 /* merge_units */
-extern int func_0030B510(const char *a, const char *b, size_t n);
+extern int UPnP_StrNCaseCmp(const char *a, const char *b, size_t n);
 #endif /* merge_units */
-#define func_0030B510(a0, a1, a2) (func_0030B510((a0), (a1), (a2))) /* merge_units */
+#define UPnP_StrNCaseCmp(a0, a1, a2) (UPnP_StrNCaseCmp((a0), (a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
 extern char *Libc_Strncat(char *d, const char *s, size_t n);
 #endif /* merge_units */
 #define Libc_Strncat(a0, a1, a2) (Libc_Strncat((a0), (a1), (unsigned int)(a2))) /* merge_units */
 
-extern int func_0030BA90(char *base, int kind, char *dst);
+extern int UPnP_GetScpdUrl(char *base, int kind, char *dst);
 
 /* Resolves the relative URL for kind against the base URL into dst. */
-int func_0030BB48(char *base, int kind, char *dst)
+int UPnP_GetControlUrl(char *base, int kind, char *dst)
 {
     char *src;
     int slashes;
@@ -573,16 +573,16 @@ int func_0030BB48(char *base, int kind, char *dst)
     if (kind == 0x1000) src = base + 0x1104;
     else if (kind == 0x800) src = base + 0xD04;
     else return 2;
-    if (func_0030B510(src, D_004AFA98, 4) == 0) {
+    if (UPnP_StrNCaseCmp(src, D_004AFA98, 4) == 0) {
         strncpy(dst, src, 0x800);
         return 0;
     }
-    if (func_0030B510(base + 4, D_004AFA98, 4) == 0) {
+    if (UPnP_StrNCaseCmp(base + 4, D_004AFA98, 4) == 0) {
         strncpy(dst, base + 4, 0x800);
         Libc_Strncat(dst, src, 0x800);
         return 0;
     }
-    func_0030BA90(base, kind, dst);
+    UPnP_GetScpdUrl(base, kind, dst);
     slashes = 0;
     for (i = 0; i < strlen(dst); i++) {
         if (dst[i] == '/') {
@@ -595,6 +595,6 @@ int func_0030BB48(char *base, int kind, char *dst)
     }
     return 0;
 }
-#undef func_0030B510 /* merge_units */
+#undef UPnP_StrNCaseCmp /* merge_units */
 #undef Libc_Strncat /* merge_units */
-/* merge_units: end func_0030BB48 */
+/* merge_units: end UPnP_GetControlUrl */

@@ -7,8 +7,8 @@
 /* merge_units: begin func_00143A60 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int a0; int a4; int id; int ac; } E3A60;
-typedef struct { E3A60 e[8]; char pad[4]; unsigned char cur; } S3A60;
+typedef struct E3A60 { int a0; int a4; int id; int ac; } E3A60;
+typedef struct S3A60 { E3A60 e[8]; char pad[4]; unsigned char cur; } S3A60;
 extern int cWeapon_CanChangeWeapon(S3A60* self);
 extern void cWeapon_DrawWeapon_void(S3A60* self);
 extern void cWeapon_DrawWeapon_eWpnSlot(S3A60* self, unsigned char slot, int a, unsigned char prev);

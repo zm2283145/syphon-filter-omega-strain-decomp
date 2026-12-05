@@ -42,7 +42,7 @@ void Cepstrum4VocalFry(float *lpc, float *cep, float *err, float *dist, int p, f
 /* merge_units: end func_00317550 */
 
 /* merge_units: begin func_00317680 */
-typedef struct { float f0; int x4; void *buf; } Obj7680;
+typedef struct Obj7680 { float f0; int x4; void *buf; } Obj7680;
 extern void *(*D_004E1D34)(int n, int size);
 extern void *(*D_004E1D3C)(void *d, int c, int n);
 int NellyInitVocalFry(Obj7680 **out)
@@ -65,7 +65,7 @@ int NellyInitVocalFry(Obj7680 **out)
 /* merge_units: end func_00317680 */
 
 /* merge_units: begin func_00317728 */
-typedef struct { char pad[8]; void *buf; } Obj7728;
+typedef struct Obj7728 { char pad[8]; void *buf; } Obj7728;
 extern void (*D_004E1D38)(void *p);
 int NellyFreeVocalFry(Obj7728 **pp)
 {

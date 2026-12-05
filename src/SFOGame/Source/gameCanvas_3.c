@@ -8,10 +8,10 @@
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #include "types.h"
-typedef struct { int a[4]; } S465;
-typedef struct { char pad[0x14]; unsigned short flags; } W465;
-typedef struct { char pad[0x6A8]; unsigned char b6a8; } G465;
-typedef struct { char pad[0x1EC]; int f1ec; } X465;
+typedef struct S465 { int a[4]; } S465;
+typedef struct W465 { char pad[0x14]; unsigned short flags; } W465;
+typedef struct G465 { char pad[0x6A8]; unsigned char b6a8; } G465;
+typedef struct X465 { char pad[0x1EC]; int f1ec; } X465;
 extern int g_Pad0State;
 extern X465 D_0055A300;
 extern int D_00587B20;
@@ -127,8 +127,8 @@ static inline void merge_flush_func_00465A50(void) {} /* merge_units */
 /* merge_units: begin GuiSound_465B50 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { char b[0x9C]; } SoundPart;
-typedef struct {
+typedef struct SoundPart { char b[0x9C]; } SoundPart;
+typedef struct SoundEvent {
     void* vtable;
     char base[0x1C];
     unsigned char local;
@@ -187,7 +187,7 @@ static inline void merge_flush_func_00465BC0(void) {} /* merge_units */
 /* merge_units: begin func_00465C50 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct {
+typedef struct Msg00239780 {
     void* vtable;
     char pad04[0x1C];
     char b20;
@@ -251,8 +251,8 @@ static inline void merge_flush_func_00465CC0(void) {} /* merge_units */
 /* merge_units: begin TeamDelEnemy_int_int_4 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { unsigned char flag : 1; unsigned char rest : 7; } Bits00465D50;
-typedef struct { Bits00465D50 slots[16]; } Row00465D50;
+typedef struct Bits00465D50 { unsigned char flag : 1; unsigned char rest : 7; } Bits00465D50;
+typedef struct Row00465D50 { Bits00465D50 slots[16]; } Row00465D50;
 #if 0 /* merge_units */
 extern Row00465D50* D_004EE620;
 #endif /* merge_units */
@@ -414,8 +414,8 @@ static inline void merge_flush_func_00465EC0(void) {} /* merge_units */
 /* merge_units: begin func_00465F20 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { char tag; } Alloc;
-typedef struct { char* begin; char* end; char* cap; } String;
+typedef struct Alloc { char tag; } Alloc;
+typedef struct String { char* begin; char* end; char* cap; } String;
 
 extern int strlen(const char* s); /* strlen */
 extern void std_basic_string_char_char_traits_char_reserve(String* self, int n);

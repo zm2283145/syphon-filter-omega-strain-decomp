@@ -66,9 +66,9 @@ static inline void merge_flush_func_003E43B0(void) {} /* merge_units */
  * 2.14 fixed values and optionally transformed by the referenced object's camera node. */
 
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 a; V4 b; float c; float d; int e; } Sub;
-typedef struct { void* vt; char p4[0x2C]; Sub sub; } Msg;
-typedef struct {
+typedef struct Sub { V4 a; V4 b; float c; float d; int e; } Sub;
+typedef struct Msg { void* vt; char p4[0x2C]; Sub sub; } Msg;
+typedef struct Pkt {
     int kind, id;
     float x, y, z;
     union { struct { float x, y, z, w; } f; struct { int obj; short px, py; float pz, pw; } i; } q;
@@ -76,7 +76,7 @@ typedef struct {
     unsigned short u26;
 } Pkt;
 /* object id handle built by cObjectId_ctor_uint; 8 bytes gives retail's slot at sp+296 */
-typedef struct { int v; int pad; } Handle;
+typedef struct Handle { int v; int pad; } Handle;
 
 extern unsigned char D_005723C8, D_005721D0;
 extern char D_004E0100[], D_004E0840[];
@@ -127,15 +127,15 @@ extern float* cVector_X_void_2(V4* v);
 extern float* cVector_Y_void_2(V4* v);
 extern float* cVector_Z_void_2(V4* v);
 #if 0 /* merge_units */
-extern Sub* func_003E4850(Sub* s);
+extern Sub* cDestinationParams_GetDestinationPos(Sub* s);
 #endif /* merge_units */
-void * func_003E4850(); /* merge_units */
+void * cDestinationParams_GetDestinationPos(); /* merge_units */
 
 extern void cVector_ctor_cVectorR(V4* d, Sub* s);
 #if 0 /* merge_units */
-extern void func_003E4840(V4* d, V4* s);
+extern void cPlane_ctor_cPlaneR(V4* d, V4* s);
 #endif /* merge_units */
-Vec4 * func_003E4840(); /* merge_units */
+Vec4 * cPlane_ctor_cPlaneR(); /* merge_units */
 
 extern int func_003E4830(void);
 extern void cObjectId_ctor_uint(Handle* h, int id);
@@ -144,30 +144,30 @@ extern void* cGOBJ_GetXform_void(void* o);
 extern void* cXform_GetMatrix(void* n);
 extern void cVector_Transform_cMatrixR(V4* v, void* m);
 #if 0 /* merge_units */
-extern void func_003E4720(V4* v, void* m);
+extern void cPlane_Transform_cMatrixR(V4* v, void* m);
 #endif /* merge_units */
-V4 * func_003E4720(); /* merge_units */
+V4 * cPlane_Transform_cMatrixR(); /* merge_units */
 
 #if 0 /* merge_units */
-extern void func_003E4710(Sub* s, void* o);
+extern void cDestinationParams_SetObjRef(Sub* s, void* o);
 #endif /* merge_units */
-void func_003E4710(); /* merge_units */
+void cDestinationParams_SetObjRef(); /* merge_units */
 
 #if 0 /* merge_units */
-extern void func_003E4700(Sub* s, V4* v);
+extern void cDestinationParams_SetDestinationPos(Sub* s, V4* v);
 #endif /* merge_units */
-void func_003E4700(); /* merge_units */
+void cDestinationParams_SetDestinationPos(); /* merge_units */
 
 #if 0 /* merge_units */
-extern void func_003E46F0(Sub* s, V4* v);
+extern void cDestinationParams_SetPlane(Sub* s, V4* v);
 #endif /* merge_units */
-void func_003E46F0(); /* merge_units */
+void cDestinationParams_SetPlane(); /* merge_units */
 
 #if 0 /* merge_units */
-extern void func_003E46E0(Sub* s, float f);
+extern void cDestinationParams_SetSpeedOfMotion(Sub* s, float f);
 #endif /* merge_units */
-void func_003E46E0(char* self, float value); /* merge_units */
-#define func_003E46E0(a0, a1) (func_003E46E0((char *)(a0), (a1))) /* merge_units */
+void cDestinationParams_SetSpeedOfMotion(char* self, float value); /* merge_units */
+#define cDestinationParams_SetSpeedOfMotion(a0, a1) (cDestinationParams_SetSpeedOfMotion((char *)(a0), (a1))) /* merge_units */
 
 extern void** cNetObj_GetNetSystem(int id);
 #if 0 /* merge_units */
@@ -214,8 +214,8 @@ int cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq(int x, in
             rx = cVector_X_void_2(&d);
             ry = cVector_Y_void_2(&d);
             cPlane_ctor_float_float_float_float(&e, *rx, *ry, *cVector_Z_void_2(&d), p->q.i.pw);
-            cVector_ctor_cVectorR(&g, func_003E4850(&m->sub));
-            func_003E4840(&h, &e);
+            cVector_ctor_cVectorR(&g, cDestinationParams_GetDestinationPos(&m->sub));
+            cPlane_ctor_cPlaneR(&h, &e);
             id = p->q.i.obj;
             if (id != func_003E4830()) {
                 Handle hd;
@@ -227,14 +227,14 @@ int cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq(int x, in
                     if (n) {
                         void* m = cXform_GetMatrix(n);
                         cVector_Transform_cMatrixR(&g, m);
-                        func_003E4720(&h, m);
+                        cPlane_Transform_cMatrixR(&h, m);
                     }
-                    func_003E4710(&m->sub, o);
+                    cDestinationParams_SetObjRef(&m->sub, o);
                 }
             }
-            func_003E4700(&m->sub, &g);
-            func_003E46F0(&m->sub, &h);
-            func_003E46E0(&m->sub, 1.0f);
+            cDestinationParams_SetDestinationPos(&m->sub, &g);
+            cDestinationParams_SetPlane(&m->sub, &h);
+            cDestinationParams_SetSpeedOfMotion(&m->sub, 1.0f);
             cPlane_dtor(&h, -1);
             cPlane_dtor(&e, -1);
         }
@@ -248,51 +248,51 @@ int cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq(int x, in
 }
 #undef cPlane_ctor_float_float_float_float /* merge_units */
 #undef cDestinationParams_ctor_cVectorR_cPlaneR_float_float /* merge_units */
-#undef func_003E46E0 /* merge_units */
+#undef cDestinationParams_SetSpeedOfMotion /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int_int /* merge_units */
 static inline void merge_flush_cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq */
 
-/* merge_units: begin func_003E46E0 */
+/* merge_units: begin cDestinationParams_SetSpeedOfMotion */
 #pragma push /* merge_units */
-void func_003E46E0(char* self, float value) {
+void cDestinationParams_SetSpeedOfMotion(char* self, float value) {
     *(float*)(self + 36) = value;
 }
 static inline void merge_flush_func_003E46E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003E46E0 */
+/* merge_units: end cDestinationParams_SetSpeedOfMotion */
 
-/* merge_units: begin func_003E46F0 */
+/* merge_units: begin cDestinationParams_SetPlane */
 #pragma push /* merge_units */
 #pragma peephole off
-typedef struct { char pad[0x10]; Vec4 v; } S;
+typedef struct S { char pad[0x10]; Vec4 v; } S;
 /* Copies a vector into +0x10. */
-void func_003E46F0(S* dst, Vec4* src) { dst->v = *src; }
+void cDestinationParams_SetPlane(S* dst, Vec4* src) { dst->v = *src; }
 static inline void merge_flush_func_003E46F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003E46F0 */
+/* merge_units: end cDestinationParams_SetPlane */
 
-/* merge_units: begin func_003E4700 */
+/* merge_units: begin cDestinationParams_SetDestinationPos */
 #pragma push /* merge_units */
 /* Quadword copy. */
-void func_003E4700(Q* dst, Q* src) {
+void cDestinationParams_SetDestinationPos(Q* dst, Q* src) {
     Q tmp;
 
     tmp = *src;
     *dst = tmp;
 }
 
-void func_003E4710(char* self, int value) {
+void cDestinationParams_SetObjRef(char* self, int value) {
     *(int*)(self + 40) = value;
 }
 static inline void merge_flush_func_003E4700(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003E4700 */
+/* merge_units: end cDestinationParams_SetDestinationPos */
 
-/* merge_units: begin func_003E4720 */
+/* merge_units: begin cPlane_Transform_cMatrixR */
 #pragma push /* merge_units */
-typedef struct { V4 r[4]; } M4;
+typedef struct M4 { V4 r[4]; } M4;
 #pragma push
 #pragma peephole off
 #pragma opt_common_subs off
@@ -337,7 +337,7 @@ static inline V4* Tr(M4* m) { return &m->r[3]; }
 static inline void CpV(V4* d, V4* s) { *d = *s; }
 static inline void Set4(V4* v, float w, float x, float y, float z) { v->w = w; v->x = x; v->y = y; v->z = z; }
 static inline void Cp(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory"); }
-V4* func_003E4720(V4* p, M4* m)
+V4* cPlane_Transform_cMatrixR(V4* p, M4* m)
 {
     V4 n;
     V4 pt;
@@ -375,7 +375,7 @@ V4* func_003E4720(V4* p, M4* m)
 #pragma pop
 static inline void merge_flush_func_003E4720(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003E4720 */
+/* merge_units: end cPlane_Transform_cMatrixR */
 
 /* merge_units: begin func_003E4830 */
 #pragma push /* merge_units */
@@ -383,12 +383,12 @@ int func_003E4830(void) {
     return -1;
 }
 
-Vec4* func_003E4840(Vec4* d, Vec4* s) {
+Vec4* cPlane_ctor_cPlaneR(Vec4* d, Vec4* s) {
     *d = *s;
     return d;
 }
 
-void* func_003E4850(void* self) {
+void* cDestinationParams_GetDestinationPos(void* self) {
     return self;
 }
 static inline void merge_flush_func_003E4830(void) {} /* merge_units */

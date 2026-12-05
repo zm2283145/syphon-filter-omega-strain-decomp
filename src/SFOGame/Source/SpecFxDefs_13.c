@@ -10,14 +10,14 @@
 
 /* merge_units: begin func_00232460 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Mtx2324A0 {
     Vec4 r[4];
 } Mtx2324A0;
-typedef struct {
+typedef struct FxDesc2324A0 {
     int id;
     Mtx2324A0* m;
 } FxDesc2324A0;
-typedef struct {
+typedef struct Fx2324A0 {
     char pad[0x14];
     void* vt;
 } Fx2324A0;
@@ -55,7 +55,7 @@ static inline void merge_flush_func_00232460(void) {}
 
 /* merge_units: begin func_002324A0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct FxObj2324A0 {
     signed char flag;
     unsigned char active;
     char pad2[2];

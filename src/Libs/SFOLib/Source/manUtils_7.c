@@ -12,8 +12,8 @@
 #include "SFOLobby_helpers.h"
 int cMemMan_Deallocate();
 
-typedef struct { __int128 a; __int128 b; } HM_Pair;
-typedef struct { __int128 slot0; __int128 slot1; __int128 q20; __int128 q30; HM_Pair pairs[32]; } HM_Pack;
+typedef struct HM_Pair { __int128 a; __int128 b; } HM_Pair;
+typedef struct HM_Pack { __int128 slot0; __int128 slot1; __int128 q20; __int128 q30; HM_Pair pairs[32]; } HM_Pack;
 extern char D_004BE910[];
 extern char D_004BE920[];
 extern char g_AgentPartCache[];
@@ -61,11 +61,11 @@ static inline void merge_flush_func_00405940(void) {}
  */
 #pragma cplusplus on
 #include "alloc_guard.h"
-typedef union { __int128 q; struct { char tag; char name[15]; } s; } A60Name;
-typedef struct { A60Name a; A60Name b; } A60Pair;
-typedef struct { char pad[0x40]; A60Pair pairs[1]; } A60Obj;
-typedef struct { int pad; int count; } A60Dir;
-typedef struct { char pad[0x148]; A60Dir* dir; unsigned char loaded; } A60Hog;
+typedef union A60Name { __int128 q; struct { char tag; char name[15]; } s; } A60Name;
+typedef struct A60Pair { A60Name a; A60Name b; } A60Pair;
+typedef struct A60Obj { char pad[0x40]; A60Pair pairs[1]; } A60Obj;
+typedef struct A60Dir { int pad; int count; } A60Dir;
+typedef struct A60Hog { char pad[0x148]; A60Dir* dir; unsigned char loaded; } A60Hog;
 extern "C" {
 extern char D_004BE7F0[];
 extern char D_004BE930[];

@@ -208,8 +208,8 @@ static inline void merge_flush_func_001E8C90(void) {} /* merge_units */
 #pragma inline_depth(8)
 extern "C" {
 typedef struct RNode RNode;
-typedef struct { RNode** data; int count; } RVec;
-typedef struct { RNode** p; } RIt;
+typedef struct RVec { RNode** data; int count; } RVec;
+typedef struct RIt { RNode** p; } RIt;
 struct RNode { int f0; RNode* parent; RVec children; };
 extern int cTreeNode_cSkaSystemPtr_HasChildren(RNode* n);
 extern unsigned char cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(RNode* n, RNode* t);

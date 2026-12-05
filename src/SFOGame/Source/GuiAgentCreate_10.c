@@ -54,11 +54,11 @@ static inline void merge_flush_func_0028D5D0(void) {} /* merge_units */
 
 /* merge_units: begin func_0028D610 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } W_28D610;
-typedef struct { __int128 a; __int128 b; } Ent_28D610;
-typedef struct { char pad[0xE0]; Ent_28D610 e[1]; } Tbl_28D610;
-typedef struct { unsigned char mode; signed char slot; short pos; } Tab_28D610;
-typedef struct {
+typedef struct W_28D610 { char pad[0x14]; unsigned short flags; } W_28D610;
+typedef struct Ent_28D610 { __int128 a; __int128 b; } Ent_28D610;
+typedef struct Tbl_28D610 { char pad[0xE0]; Ent_28D610 e[1]; } Tbl_28D610;
+typedef struct Tab_28D610 { unsigned char mode; signed char slot; short pos; } Tab_28D610;
+typedef struct S_28D610 {
     char pad0[0x58]; W_28D610* w58; W_28D610* w5C; char pad60[0x10]; Tbl_28D610* items; char pad74[0x4C];
     int dirty; int count; int pos; char padCC[0xC]; int row; char padDC[4]; int vE0; int vE4; char padE8[5];
     signed char slot; unsigned char mode; signed char cur; signed char prev;

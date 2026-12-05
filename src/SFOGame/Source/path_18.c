@@ -58,8 +58,8 @@ static inline void merge_flush_func_00163FD0(void) {}
 
 /* merge_units: begin func_001640B0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int serial; } Tgt_40B0;
-typedef struct { Tgt_40B0* t; int serial; int x8; char c; unsigned char d; unsigned char e; } S_40B0;
+typedef struct Tgt_40B0 { char pad[0xC]; int serial; } Tgt_40B0;
+typedef struct S_40B0 { Tgt_40B0* t; int serial; int x8; char c; unsigned char d; unsigned char e; } S_40B0;
 S_40B0* cPathSystemRequest_ctor(S_40B0* self, Tgt_40B0* t, char c)
 {
     int none;

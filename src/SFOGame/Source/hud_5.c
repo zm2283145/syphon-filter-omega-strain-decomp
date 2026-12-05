@@ -57,7 +57,7 @@ static inline void merge_flush_func_002429F0(void) {}
 
 /* merge_units: begin func_00242B00 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x100]; char list[0x6E4 - 0x100]; int owner; } C1Hud_242B;
+typedef struct C1Hud_242B { char p0[0x100]; char list[0x6E4 - 0x100]; int owner; } C1Hud_242B;
 extern void cInfoBar_AddMessage(void* list, void* item, int owner, int a, int b);
 void cHud_Message(C1Hud_242B* h, void* item)
 {
@@ -75,10 +75,10 @@ extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 void Alloc_Lock(int id);
 void EnableIntc(int id);
-typedef struct { void* vtable; char pad[0x18]; int x1C; unsigned char x20; char pad21[3]; unsigned char x24; char pad25[3]; int key; char pad2C[0x18]; int id; unsigned char flag; unsigned char x49; } Msg_242B40;
-typedef struct { int key; int x4; int id; int c; int d; } Ent_242B40;
+typedef struct Msg_242B40 { void* vtable; char pad[0x18]; int x1C; unsigned char x20; char pad21[3]; unsigned char x24; char pad25[3]; int key; char pad2C[0x18]; int id; unsigned char flag; unsigned char x49; } Msg_242B40;
+typedef struct Ent_242B40 { int key; int x4; int id; int c; int d; } Ent_242B40;
 typedef struct Node_242B40 { struct Node_242B40* prev; struct Node_242B40* next; Ent_242B40* ent; } Node_242B40;
-typedef struct { Node_242B40* n; } It_242B40;
+typedef struct It_242B40 { Node_242B40* n; } It_242B40;
 
 extern unsigned char g_IsMultiplayer;
 extern char D_0051EE48[];
@@ -209,7 +209,7 @@ static inline void merge_flush_func_00242E30(void) {} /* merge_units */
 
 /* merge_units: begin func_00242E40 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Msg_242E40 {
     void* vt; char pad04[0x18]; int w1C; signed char kind; char pad21[3]; signed char b24; char pad25[3];
     int id; float f0; float f1; char key[16]; int a3; signed char c0; signed char c1;
 } Msg_242E40;

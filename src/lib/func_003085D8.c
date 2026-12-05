@@ -1,6 +1,6 @@
 typedef struct RtPkt RtPkt;
-typedef struct { unsigned int w; int x4; int seq; } RtSeqHdr;
-typedef struct {
+typedef struct RtSeqHdr { unsigned int w; int x4; int seq; } RtSeqHdr;
+typedef struct RtEnt {
     enum { S0 } state; int id; int pad8[5]; int list1C[2]; int x24; int x28; int pad2C[2]; int list34[6]; int timer[2];
     int pad54[12]; int x84; int pad88[2];
 } RtEnt;

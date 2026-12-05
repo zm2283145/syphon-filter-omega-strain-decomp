@@ -61,7 +61,7 @@ static inline void merge_flush_func_00374BC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00374DF0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Vp374 {
     float x, y, w, h;
     char pad10[0x90 - 0x10];
     float vs[4];
@@ -261,7 +261,7 @@ static inline void merge_flush_func_00375360(void) {} /* merge_units */
 
 /* merge_units: begin func_00375390 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Cam375 {
     char pad0[8];
     float width;
     float height;
@@ -360,8 +360,8 @@ static inline void merge_flush_func_003754A0(void) {} /* merge_units */
 /* merge_units: begin func_003755C0 */
 #pragma push /* merge_units */
 static inline void UnitMtx_55C0(void* m) { int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
-typedef struct { __int128 r[4]; } M44;
-typedef struct {
+typedef struct M44 { __int128 r[4]; } M44;
+typedef struct CameraRecord {
     char pad0[0x10];
     M44 m10;
     M44 m50;

@@ -208,7 +208,7 @@ int cMemMan_Deallocate();
 
 #pragma cplusplus on
 #include "alloc_guard.h"
-typedef struct { char pad[0xC]; void* buf; } E4Own;
+typedef struct E4Own { char pad[0xC]; void* buf; } E4Own;
 extern "C" {
 extern char D_004A6E38[];
 void cParticle_dtor(void* p, int n);
@@ -312,8 +312,8 @@ static inline void merge_flush_func_00236EA0(void) {}
 
 /* merge_units: begin func_00236F20 */
 #pragma push /* merge_units */
-typedef struct { unsigned char flag; char pad[7]; } D2_FxFlag;
-typedef struct { int a; int b; } D2_FxEntry;
+typedef struct D2_FxFlag { unsigned char flag; char pad[7]; } D2_FxFlag;
+typedef struct D2_FxEntry { int a; int b; } D2_FxEntry;
 extern D2_FxFlag D_004F7A54[];
 extern D2_FxEntry SpecFxTable[];
 static inline D2_FxEntry* d2_get(int id) {
@@ -331,8 +331,8 @@ static inline void merge_flush_func_00236F20(void) {}
 
 /* merge_units: begin func_00236F80 */
 #pragma push /* merge_units */
-typedef struct { int obj; unsigned char flag; char pad[3]; } E236F;
-typedef struct { char pad[0xD0]; E236F e[15]; } G236F;
+typedef struct E236F { int obj; unsigned char flag; char pad[3]; } E236F;
+typedef struct G236F { char pad[0xD0]; E236F e[15]; } G236F;
 #if 0 /* merge_units */
 extern G236F SpecFxTable;
 #endif /* merge_units */

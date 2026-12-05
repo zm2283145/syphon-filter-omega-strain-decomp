@@ -27,7 +27,7 @@ int SFOLobby_IgnoreCallbacks();
 /* 0x00451AE0: clear the lobby's error state (byte 0x2564) unless it is 5.
    Takes the lobby; some callers still have it in a0 and pass nothing, so no
    prototype. */
-void func_00451AE0();
+void SFOLobby_ClearError();
 
 /* 0x00452FC0: set a lobby mode value (`(LobbyMain *self, int value)`); one
    caller passes only the lobby, so no prototype. */

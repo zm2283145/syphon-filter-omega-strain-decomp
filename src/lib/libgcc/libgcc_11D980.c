@@ -6,7 +6,7 @@
 
 /* merge_units: begin func_0011D980 */
 #include "types.h"
-typedef union { float value; unsigned int word; } ieee_float_shape_type;
+typedef union ieee_float_shape_type { float value; unsigned int word; } ieee_float_shape_type;
 #define GET_FLOAT_WORD(i,d) do { ieee_float_shape_type gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 #define SET_FLOAT_WORD(d,i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 static const float dat_004994E0[4] = { 0.5f, -0.5f, 9.9999994e29f, 7.8886086e-31f };

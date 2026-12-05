@@ -102,7 +102,7 @@ static inline void merge_flush_func_00136A70(void) {}
 /* merge_units: begin func_00136A90 */
 #pragma push /* merge_units */
 typedef struct G1Ev G1Ev;
-typedef struct {
+typedef struct G1Ob {
     char pad[0x50]; char state; char prevState; char pad2[0xE8 - 0x52]; void* anim;
     char pad3[0x1C4 - 0xEC]; unsigned char f1C4; unsigned char f1C5; unsigned char f1C6;
 } G1Ob;
@@ -181,8 +181,8 @@ static inline void merge_flush_func_00136BD0(void) {} /* merge_units */
 
 /* merge_units: begin func_00136CD0 */
 #pragma push /* merge_units */
-typedef struct { int unk0; } Guard;
-typedef struct { char pad[0x90]; void* resource; } Holder90;
+typedef struct Guard { int unk0; } Guard;
+typedef struct Holder90 { char pad[0x90]; void* resource; } Holder90;
 #if 0 /* merge_units */
 extern void cTimerDisable_ctor(Guard* g);
 #endif /* merge_units */

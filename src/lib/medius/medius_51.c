@@ -70,8 +70,8 @@ ret:;
 /* merge_units: end medius_2F84A0 */
 
 /* merge_units: begin medius_2F84D0 */
-typedef struct { char b[0x40]; } B2F84D0;
-typedef struct { int a, b; int key; B2F84D0 *data; } E2F84D0;
+typedef struct B2F84D0 { char b[0x40]; } B2F84D0;
+typedef struct E2F84D0 { int a, b; int key; B2F84D0 *data; } E2F84D0;
 #if 0 /* merge_units */
 extern void *GetKeyMaster(int);
 #endif /* merge_units */

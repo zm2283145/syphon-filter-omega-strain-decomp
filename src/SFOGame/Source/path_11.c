@@ -52,7 +52,7 @@ static inline void VCopyF(void* d, const void* s) {
 }
 #include "vslot_pad.h"
 /* cPathSystem_RequestPath: queue (or reuse) a node-to-node route request; trivial/cached results are reported immediately */
-typedef union { __int128 q; struct { float x, y, z, w; } f; } RqV4;
+typedef union RqV4 { __int128 q; struct { float x, y, z, w; } f; } RqV4;
 struct RqMat { RqV4 r[3]; RqV4 t; RqMat() {} RqMat(const RqMat& o); RqV4& Pos() { return t; } };
 struct RqMat; struct RqActor { VPAD32(a) VPAD16(b) VPAD8(c) VPAD2(d) VPAD1(e) virtual RqMat GetXform(); char pad4[0xC - 0x4]; int serial; char pad10[0x14 - 0x10]; unsigned char direct; char pad15[0x58 - 0x15]; struct RqActor* owner; };
 typedef struct RqCached { char pad0[0x11]; unsigned char flags; } RqCached;
@@ -88,7 +88,7 @@ typedef struct RqMsg {
     int node2;
 } RqMsg;
 typedef struct RqRouter { char pad0[0x20]; char queue[0x10]; } RqRouter;
-typedef struct { int i; } RqIt;
+typedef struct RqIt { int i; } RqIt;
 extern "C" {
 extern char D_004ED9B8[];
 #if 0 /* merge_units */

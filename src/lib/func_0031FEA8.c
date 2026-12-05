@@ -1,4 +1,4 @@
-typedef struct { float re, im; } Cpx;
+typedef struct Cpx { float re, im; } Cpx;
 typedef struct P1FEA8 {
     int f0;
     Cpx *f4;
@@ -6,7 +6,7 @@ typedef struct P1FEA8 {
     float *f14;
     float *f18;
 } P1FEA8;
-typedef union { float *p; int i; } TblU;
+typedef union TblU { float *p; int i; } TblU;
 extern TblU D_004E1D5C;
 extern TblU D_004E1D58;
 extern void RealInverseFft(float *buf, int a, int b);

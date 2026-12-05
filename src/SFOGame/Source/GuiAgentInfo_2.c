@@ -98,8 +98,8 @@ static inline void merge_flush_func_00364D20(void) {} /* merge_units */
 /* merge_units: begin func_00364FB0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { float a; float b; } FPair;
-typedef struct { FPair items[2]; float scale; } FPairTable;
+typedef struct FPair { float a; float b; } FPair;
+typedef struct FPairTable { FPair items[2]; float scale; } FPairTable;
 
 /* Sets entry idx to (*a, *b * scale). */
 void cHermiteSplineWithScaledDuration_float_ResetPoint_00364FB0(FPairTable* self, int idx, float* a, float* b)
@@ -115,7 +115,7 @@ static inline void merge_flush_func_00364FB0(void) {} /* merge_units */
 /* merge_units: begin func_00364FE0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { int a[13]; float f; } S364;
+typedef struct S364 { int a[13]; float f; } S364;
 int cSplinedMotion_float_IsTransitionInProgress_00364FE0(S364* s) { return !(s->f == 0.0f); }
 static inline void merge_flush_func_00364FE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -156,8 +156,8 @@ static inline void merge_flush_func_00365010(void) {} /* merge_units */
 /* merge_units: begin func_003650B0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { char pad[0x10]; float f10; } A5_003650B0_B;
-typedef struct { char pad[0x28]; float f28; char pad2[4]; A5_003650B0_B* b; float f34; } A5_003650B0;
+typedef struct A5_003650B0_B { char pad[0x10]; float f10; } A5_003650B0_B;
+typedef struct A5_003650B0 { char pad[0x28]; float f28; char pad2[4]; A5_003650B0_B* b; float f34; } A5_003650B0;
 int AnimChannel_IsFreshSegment_3650B0(A5_003650B0* p) {
     return p->f34 == p->b->f10 && p->f28 > 0.0f;
 }
@@ -168,7 +168,7 @@ static inline void merge_flush_func_003650B0(void) {} /* merge_units */
 /* merge_units: begin func_00365100 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { char pad0[8]; float t; char pad1[0x38 - 0xC]; unsigned char wrap; } B4Obj3;
+typedef struct B4Obj3 { char pad0[8]; float t; char pad1[0x38 - 0xC]; unsigned char wrap; } B4Obj3;
 extern float Libc_Fmodf(float, float);
 static inline float b4clamp(float x, float lo, float hi) { float r; asm { max.s r, x, lo; min.s r, r, hi } return r; }
 void AnimChannel_ClampValue_365100(B4Obj3* p) {
@@ -190,7 +190,7 @@ static inline void merge_flush_func_00365100(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 static inline float fmax_(float a, float b) { float r; asm { max.s r, a, b } return r; }
-typedef struct {
+typedef struct B7_AnimCh {
     char pad0[4];
     float f4;
     float f8;
@@ -269,8 +269,8 @@ static inline void merge_flush_func_003652D0(void) {} /* merge_units */
 /* merge_units: begin func_00365300 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { int words[3]; } SsoString;
-typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
+typedef struct SsoString { int words[3]; } SsoString;
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
 extern int strlen(const char* s); /* strlen */
 extern void std_basic_string_char_char_traits_char_reserve(SsoString* s, int capacity);
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* s, int pos, int count, const char* first, const char* last, Allocator alloc);
@@ -292,7 +292,7 @@ static inline void merge_flush_func_00365300(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00365300 */
 
-/* merge_units: begin func_00365380 */
+/* merge_units: begin String_Replace_365380 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
@@ -300,10 +300,10 @@ static inline void merge_flush_func_00365300(void) {} /* merge_units */
 
 extern "C" { char D_004BBA30[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BBA50[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_00365380, D_004BBA30, D_004BBA50, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00492F50, D_00492F58, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_365380, D_004BBA30, D_004BBA50, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00492F50, D_00492F58, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 static inline void merge_flush_func_00365380(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00365380 */
+/* merge_units: end String_Replace_365380 */
 
 /* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_9 */
 #pragma push /* merge_units */

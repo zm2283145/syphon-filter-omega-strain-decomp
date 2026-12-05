@@ -149,13 +149,13 @@ static inline void merge_flush_func_0016F060(void) {} /* merge_units */
 
 /* merge_units: begin func_0016F0E0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct E3AIMsgF0 {
     void* vtable;
     char base[0x1C];
     unsigned char kind;
     char pad[0xF];
 } E3AIMsgF0;
-typedef struct { char pad[0x30]; void* owner; char pad2[0x29]; unsigned char disabled; } E3cAIF0;
+typedef struct E3cAIF0 { char pad[0x30]; void* owner; char pad2[0x29]; unsigned char disabled; } E3cAIF0;
 extern char g_ScriptAIDeactivatedMsgKey[];
 #if 0 /* merge_units */
 extern void cAIDeactivatedMsg_dtor();
@@ -215,7 +215,7 @@ static inline void merge_flush_func_0016F160(void) {} /* merge_units */
 
 /* merge_units: begin func_0016F1C0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct AIMsg {
     void* vtable;
     char base[0x18];
     int size;
@@ -224,8 +224,8 @@ typedef struct {
     void* target;
     char pad2[8];
 } AIMsg;
-typedef struct { char pad[0x30]; void* target; } NetCtx;
-typedef struct { char pad[0x30]; void* owner; char pad2[0x28]; unsigned char disabled; } cAI;
+typedef struct NetCtx { char pad[0x30]; void* target; } NetCtx;
+typedef struct cAI { char pad[0x30]; void* owner; char pad2[0x28]; unsigned char disabled; } cAI;
 extern NetCtx* g_LocalPlayer;
 extern char g_ScriptAIActivatedMsgKey[];
 #if 0 /* merge_units */
@@ -288,8 +288,8 @@ static inline void merge_flush_func_0016F260(void) {} /* merge_units */
 
 /* merge_units: begin func_0016F2D0 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0x20]; unsigned char on; char pad25[3]; int target; char pad2C[4]; } Ev_F2D0;
-typedef struct { char pad[0x50]; unsigned char pending; char pad51[7]; float timer; } S_F2D0;
+typedef struct Ev_F2D0 { void* vt; char pad[0x20]; unsigned char on; char pad25[3]; int target; char pad2C[4]; } Ev_F2D0;
+typedef struct S_F2D0 { char pad[0x50]; unsigned char pending; char pad51[7]; float timer; } S_F2D0;
 extern char D_004EE550[];
 extern char D_004D9340[];
 extern char g_ScriptAITimeElapsedMsgKey[];

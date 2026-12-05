@@ -31,7 +31,7 @@ unsigned char cCharActionMsg_ObjectId_InitNet(void) {
 
 /* merge_units: begin func_003E5470 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int a; int b; int c; int d; } Hdr;
+typedef struct Hdr { char pad[0xC]; int a; int b; int c; int d; } Hdr;
 extern char D_0055A1E8[];
 #if 0 /* merge_units */
 extern int NetMessageField(Hdr* h, void* dst, int size, int count);

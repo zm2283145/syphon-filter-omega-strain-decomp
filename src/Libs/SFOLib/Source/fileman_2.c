@@ -7,7 +7,7 @@
 /* merge_units: begin fileman_36E310 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { unsigned int flags; char name[0x80]; char pad[0x14]; char* a98; } F36DFB0;
+typedef struct F36DFB0 { unsigned int flags; char name[0x80]; char pad[0x14]; char* a98; } F36DFB0;
 #if 0 /* merge_units */
 void cFSHandle_ctor(void*);
 #endif /* merge_units */
@@ -359,9 +359,9 @@ static inline void merge_flush_func_0036EC10(void) {} /* merge_units */
 /* merge_units: begin func_0036EC20 */
 #pragma push /* merge_units */
 #include "q4_asm_copy.h"
-typedef struct { __int128 q[4]; } M36EC20;
-typedef struct { int p; } It36EC20;
-typedef struct { char pad[0x50]; unsigned char a50; char pad51[0xF]; M36EC20 m60; char padA0[4]; int lA4[3]; } S36EC20;
+typedef struct M36EC20 { __int128 q[4]; } M36EC20;
+typedef struct It36EC20 { int p; } It36EC20;
+typedef struct S36EC20 { char pad[0x50]; unsigned char a50; char pad51[0xF]; M36EC20 m60; char padA0[4]; int lA4[3]; } S36EC20;
 extern void cArray_cXformNodePtr_Begin(It36EC20* it, void* c);
 extern void cArray_cXformNodePtr_End(It36EC20* it, void* c);
 extern int cArray_cXformNodePtr_ConstIterator_opNe(It36EC20* a, It36EC20* b);
@@ -410,7 +410,7 @@ static inline void merge_flush_func_0036ECD0(void) {} /* merge_units */
 
 /* merge_units: begin func_0036ECF0 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0x50]; unsigned char dirty; char pad1[0x4F]; void* parent; } XfNode;
+typedef struct XfNode { char pad0[0x50]; unsigned char dirty; char pad1[0x4F]; void* parent; } XfNode;
 extern void cXformNode_UpdateAncestorsAndSelf(void* p);
 extern void cXformNode_UpdateSelf(XfNode* x);
 void cXformNode_UpdateTreeNode(XfNode* x)

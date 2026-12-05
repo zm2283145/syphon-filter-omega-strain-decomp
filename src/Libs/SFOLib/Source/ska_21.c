@@ -7,9 +7,9 @@
 /* merge_units: begin func_003B50A0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { unsigned int word; unsigned int length; char* data; } Str_50A0;
-typedef struct { char* p; } It_50A0;
-typedef struct { char pad[0x148]; struct { int a; int n; }* p148; } Obj_50A0;
+typedef struct Str_50A0 { unsigned int word; unsigned int length; char* data; } Str_50A0;
+typedef struct It_50A0 { char* p; } It_50A0;
+typedef struct Obj_50A0 { char pad[0x148]; struct { int a; int n; }* p148; } Obj_50A0;
 extern int cHogFile_GetBlock_int(Obj_50A0* o, int i);
 extern char* cHogFile_GetBlockName(Obj_50A0* o, int i);
 #if 0 /* merge_units */
@@ -137,10 +137,10 @@ static inline void merge_flush_func_003B5300(void) {}
 void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(int a, void* str, unsigned int* desc); /* gsynth: defined below */
 #pragma cplusplus on
 #include "alloc_guard.h"
-typedef struct { unsigned int word; unsigned int length; char* data; } Str_5310;
+typedef struct Str_5310 { unsigned int word; unsigned int length; char* data; } Str_5310;
 struct Buf_5310 { char* p; };
-typedef struct { int a; char name[1]; } File_5310;
-typedef struct { char pad[0x14]; char list[1]; } Self_5310;
+typedef struct File_5310 { int a; char name[1]; } File_5310;
+typedef struct Self_5310 { char pad[0x14]; char list[1]; } Self_5310;
 extern "C" {
 int cFileMan_Open(File_5310* f);
 int cFileMan_GetSize(File_5310* f);
@@ -267,18 +267,18 @@ static inline void merge_flush_func_003B54C0(void) {}
 
 /* merge_units: begin func_003B5580 */
 #pragma push /* merge_units */
-typedef struct { unsigned int word; unsigned int length; char* data; } Str_6150;
-typedef struct { char* data; unsigned int len; } Src_6150;
-typedef struct { Src_6150* s; unsigned int pos; unsigned char empty; } Tok_6150;
+typedef struct Str_6150 { unsigned int word; unsigned int length; char* data; } Str_6150;
+typedef struct Src_6150 { char* data; unsigned int len; } Src_6150;
+typedef struct Tok_6150 { Src_6150* s; unsigned int pos; unsigned char empty; } Tok_6150;
 Tok_6150* cSkaAnimationSet_cMyIStream_opShr(Tok_6150* self, Str_6150* out); /* gsynth: defined below */
 #pragma cplusplus on
 #pragma inline_depth(8)
 extern "C" {struct StrP_5580 { unsigned int word; unsigned int length; char* data; };
-typedef struct { unsigned int word; unsigned int length; char* data; } Str2_5580;
-typedef struct { char* data; unsigned int len; } Src_5580;
-typedef struct { Src_5580* s; unsigned int pos; unsigned char empty; } Tok_5580;
-typedef struct { unsigned int cap; unsigned int count; int* data; } Vec_5580;
-typedef struct { float f0; Vec_5580 keys; char pad10[0x24]; Vec_5580 clips; } Skas_5580;
+typedef struct Str2_5580 { unsigned int word; unsigned int length; char* data; } Str2_5580;
+typedef struct Src_5580 { char* data; unsigned int len; } Src_5580;
+typedef struct Tok_5580 { Src_5580* s; unsigned int pos; unsigned char empty; } Tok_5580;
+typedef struct Vec_5580 { unsigned int cap; unsigned int count; int* data; } Vec_5580;
+typedef struct Skas_5580 { float f0; Vec_5580 keys; char pad10[0x24]; Vec_5580 clips; } Skas_5580;
 #if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_ctor_charP(StrP_5580* s, char* c);
 #endif /* merge_units */

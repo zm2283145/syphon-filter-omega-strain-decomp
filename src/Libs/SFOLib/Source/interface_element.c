@@ -49,7 +49,7 @@ static inline void merge_flush_func_003E7ED0(void) {} /* merge_units */
 
 /* merge_units: begin func_003E7EE0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1A]; unsigned char r, g, b, a; } O_E7EE0;
+typedef struct O_E7EE0 { char pad[0x1A]; unsigned char r, g, b, a; } O_E7EE0;
 void cInterfaceElement_SetFilterColor(O_E7EE0* o, float* c)
 {
     unsigned char g = (unsigned int)(255.0f * c[1]);
@@ -67,8 +67,8 @@ static inline void merge_flush_func_003E7EE0(void) {}
 
 /* merge_units: begin func_003E8040 */
 #pragma push /* merge_units */
-typedef struct { __int128 a, b, c, d; } M_8040;
-typedef struct { char pad[0x30]; M_8040 m; } S_8040;
+typedef struct M_8040 { __int128 a, b, c, d; } M_8040;
+typedef struct S_8040 { char pad[0x30]; M_8040 m; } S_8040;
 #pragma peephole off
 void cInterfaceElement_SetView(S_8040* s, M_8040* m)
 {
@@ -89,8 +89,8 @@ static inline void merge_flush_func_003E8040(void) {}
 /* merge_units: begin func_003E8070 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { __int128 q[4]; } M4_E070;
-typedef struct { char pad[0x30]; M4_E070 m; } Elem_E070;
+typedef struct M4_E070 { __int128 q[4]; } M4_E070;
+typedef struct Elem_E070 { char pad[0x30]; M4_E070 m; } Elem_E070;
 extern "C" {
 float COS(float);
 float SIN(float);
@@ -121,7 +121,7 @@ static inline void merge_flush_func_003E8070(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma peephole off
 
-typedef struct { char pad[0x20]; Q v; } Obj20;
+typedef struct Obj20 { char pad[0x20]; Q v; } Obj20;
 
 /* Copies a quadword into the object's field at +0x20. */
 void cInterfaceElement_SetLocation(Obj20* obj, Q* v)
@@ -333,11 +333,11 @@ static inline void merge_flush_func_003E87D0(void) {} /* merge_units */
 /* merge_units: begin func_003E8800 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { __int128 q[4]; } M4_E88;
+typedef struct M4_E88 { __int128 q[4]; } M4_E88;
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_E88;
-typedef struct { char pad[0xA80]; M4_E88 m[1]; } MStack_E88;
-typedef struct { char pad[0x62]; unsigned char b62; } Info_E88;
-typedef struct { char pad[0x20]; V4_E88 v20; float m30[16]; Info_E88* p70; } Elem_E88;
+typedef struct MStack_E88 { char pad[0xA80]; M4_E88 m[1]; } MStack_E88;
+typedef struct Info_E88 { char pad[0x62]; unsigned char b62; } Info_E88;
+typedef struct Elem_E88 { char pad[0x20]; V4_E88 v20; float m30[16]; Info_E88* p70; } Elem_E88;
 extern "C" {
 #if 0 /* merge_units */
 extern MStack_E88 g_Video;

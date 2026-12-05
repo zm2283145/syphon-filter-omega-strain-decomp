@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { char pad[0xC]; unsigned char ready; } Obj_4D0910;
+typedef struct Obj_4D0910 { char pad[0xC]; unsigned char ready; } Obj_4D0910;
 extern char D_004F8350[], D_004F8338[];
 extern char cArray_cAirTaserPtr_dtor[];
 extern signed char D_004EA0C8;

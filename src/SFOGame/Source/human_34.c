@@ -69,7 +69,7 @@ static inline void merge_flush_func_00190060(void) {} /* merge_units */
 /* merge_units: begin func_00190100 */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 rot; V4 pos; } Plc;
+typedef struct Plc { V4 rot; V4 pos; } Plc;
 static inline V4 QMul_(V4* a, V4* b) {
     V4 r; V4* p = &r;
     asm {

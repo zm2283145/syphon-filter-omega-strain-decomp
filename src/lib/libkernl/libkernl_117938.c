@@ -19,7 +19,7 @@ int GetTimerBaseTime(int a)
 
 /* merge_units: begin func_00117988 */
 typedef struct Alarm { struct Alarm *next; struct Alarm *prev; volatile int id; unsigned int flags; long long x10; long long x18; long long x20; int x28; } Alarm;
-typedef struct { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm *free; Alarm *head; volatile int cur; } TimCtl;
+typedef struct TimCtl { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm *free; Alarm *head; volatile int cur; } TimCtl;
 extern TimCtl D_00487848;
 extern void UnlinkAlarm(Alarm *);
 extern long long iGetTimerSystemTime(void);

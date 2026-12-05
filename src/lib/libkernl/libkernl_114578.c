@@ -1,4 +1,4 @@
-typedef struct { int mode; signed char name[252]; } Path4578;
+typedef struct Path4578 { int mode; signed char name[252]; } Path4578;
 extern int D_00486258, D_004E6040;
 extern char D_004E6000[];
 extern Path4578 D_004E60C0;

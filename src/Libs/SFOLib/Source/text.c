@@ -70,7 +70,7 @@ static inline void merge_flush_func_003CF220(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef int s32; typedef unsigned int u32; typedef char s8; typedef unsigned char u8; typedef float f32; typedef long long s64;
 /* Text layout follows the matched line counter TextObj_GetLineCount. */
-typedef struct { int x,y,w,h; unsigned char align,flip,center,pad13; char str[12]; void *font; char pad24[12]; float color[4]; float scroll,last,speed,alphaSpeed,alphaEnd,wrap; unsigned char noWrap,fade,done,ellipsis; } TextLayout;
+typedef struct TextLayout { int x,y,w,h; unsigned char align,flip,center,pad13; char str[12]; void *font; char pad24[12]; float color[4]; float scroll,last,speed,alphaSpeed,alphaEnd,wrap; unsigned char noWrap,fade,done,ellipsis; } TextLayout;
 extern char *std_basic_string_char_char_traits_char_c_str(void*);
 extern void Libc_Strcpy(char*,const char*);
 extern void Libc_Strncat(char*,const char*,int);
@@ -574,7 +574,7 @@ static inline void merge_flush_func_003CFAB0(void) {} /* merge_units */
 
 /* merge_units: begin func_003D04C0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct T04C0 {
     int x0;
     int x4;
     int w;
@@ -708,7 +708,7 @@ static inline void merge_flush_func_003D0810(void) {} /* merge_units */
 
 /* merge_units: begin func_003D0850 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x3C]; float f3C; char pad40[0xC]; float f4C; float f50; char pad54[5]; char b59; } S3D0850;
+typedef struct S3D0850 { char pad[0x3C]; float f3C; char pad40[0xC]; float f4C; float f50; char pad54[5]; char b59; } S3D0850;
 void cTextArea_FadeTo(S3D0850* s, float x, float t) {
     if (t == 0.0f) {
         s->f3C = x;
@@ -729,7 +729,7 @@ static inline void merge_flush_func_003D0850(void) {} /* merge_units */
 #pragma mpwc_relax on
 /*fc*/
 int std_basic_string_char_char_traits_char_ctor_charP();                      
-typedef struct { char c; } Tag_08B0;
+typedef struct Tag_08B0 { char c; } Tag_08B0;
 int std_basic_string_char_char_traits_char_do_replace(void*, int, int, int, int, Tag_08B0);                  
 void* String_Dtor(void* self, short deleteFlag);                            
 int std_basic_string_char_char_traits_char_assign_basicstringR();                          
@@ -756,7 +756,7 @@ static inline void merge_flush_func_003D08B0(void) {} /* merge_units */
 
 /* merge_units: begin func_003D0940 */
 #pragma push /* merge_units */
-typedef struct { int f0; char f4[0xC]; char f10[0xC]; unsigned char b1C; } M3D1020;
+typedef struct M3D1020 { int f0; char f4[0xC]; char f10[0xC]; unsigned char b1C; } M3D1020;
 extern signed char D_00543740;
 extern M3D1020 D_00543760;
 extern char D_00543764[];
@@ -782,7 +782,7 @@ static inline M3D1020* Def_3D0940(void)
     }
     return &D_00543760;
 }
-typedef struct { float x, y, z, w; } V4_940;
+typedef struct V4_940 { float x, y, z, w; } V4_940;
 typedef struct S3D0940 {
     int a0, a4, a8, aC;
     unsigned char b10, b11, b12;
@@ -845,7 +845,7 @@ static inline void merge_flush_func_003D0A90(void) {} /* merge_units */
 
 /* merge_units: begin func_003D0B10 */
 #pragma push /* merge_units */
-typedef struct { int m0; int m4; int m8; } T0B10;
+typedef struct T0B10 { int m0; int m4; int m8; } T0B10;
 extern void std_list_deleter_cText_erase(int* out, T0B10* self, int* first, int* last);
 #if 0 /* merge_units */
 extern void operator_delete(void* p);

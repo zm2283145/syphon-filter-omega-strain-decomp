@@ -47,8 +47,8 @@ static inline void merge_flush_func_003E7C80(void) {} /* merge_units */
 
 /* merge_units: begin func_003E7CF0 */
 #pragma push /* merge_units */
-typedef struct { int words[3]; } String;
-typedef struct { char unk0; unsigned char unk1; unsigned char unk2; char pad; int unk4; int pad8; int index; char pad10[8]; String names[1]; } Obj;
+typedef struct String { int words[3]; } String;
+typedef struct Obj { char unk0; unsigned char unk1; unsigned char unk2; char pad; int unk4; int pad8; int index; char pad10[8]; String names[1]; } Obj;
 static const unsigned int dat_004BDF28[2] = { 0x0, 0x0 };
 #if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
@@ -89,8 +89,8 @@ static inline void merge_flush_func_003E7CF0(void) {} /* merge_units */
 
 /* merge_units: begin func_003E7D60 */
 #pragma push /* merge_units */
-typedef struct { unsigned int word; unsigned int length; char* data; } Str_E7D60;
-typedef struct {
+typedef struct Str_E7D60 { unsigned int word; unsigned int length; char* data; } Str_E7D60;
+typedef struct Con_E7D60 {
     unsigned char b0;
     unsigned char b1;
     unsigned char b2;

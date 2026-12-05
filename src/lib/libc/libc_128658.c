@@ -42,7 +42,7 @@ int Newlib_InitSignalR(struct _reent *ptr)
 
 /* merge_units: begin func_00128720 */
 typedef void (*sigf_t)(int);
-typedef struct { int _errno; char p[0x1D0]; sigf_t *_sig_func; } R00128720;
+typedef struct R00128720 { int _errno; char p[0x1D0]; sigf_t *_sig_func; } R00128720;
 #if 0 /* merge_units */
 extern int Newlib_InitSignalR(R00128720 *);
 #endif /* merge_units */
@@ -64,7 +64,7 @@ sigf_t Newlib_SignalR(R00128720 *ptr, int sig, sigf_t func)
 /* merge_units: end func_00128720 */
 
 /* merge_units: begin func_001287A0 */
-typedef struct { int _errno; char p[0x1D0]; sigf_t *_sig_func; } R001287A0;
+typedef struct R001287A0 { int _errno; char p[0x1D0]; sigf_t *_sig_func; } R001287A0;
 #if 0 /* merge_units */
 extern int Newlib_InitSignalR(R001287A0 *);
 #endif /* merge_units */

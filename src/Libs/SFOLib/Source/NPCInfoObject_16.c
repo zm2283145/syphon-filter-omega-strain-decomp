@@ -7,7 +7,7 @@
 /* merge_units: begin func_004361C0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int key; unsigned char b4; unsigned char state; unsigned char a6[4]; unsigned char aA[4]; } NpcInfoRec;
+typedef struct NpcInfoRec { int key; unsigned char b4; unsigned char state; unsigned char a6[4]; unsigned char aA[4]; } NpcInfoRec;
 extern NpcInfoRec* D_005827F0;
 extern NpcInfoRec* D_005827F8;
 extern NpcInfoRec* D_00582800;

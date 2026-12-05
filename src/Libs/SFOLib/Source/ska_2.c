@@ -19,8 +19,8 @@ static inline void merge_flush_func_003ABA60(void) {} /* merge_units */
 
 /* merge_units: begin func_003ABAC0 */
 #pragma push /* merge_units */
-typedef struct { char data[0xF8]; } DequeItem;
-typedef struct { unsigned int mapSize; int unk4; unsigned int start; DequeItem** map; unsigned int first; unsigned int count; } Deque;
+typedef struct DequeItem { char data[0xF8]; } DequeItem;
+typedef struct Deque { unsigned int mapSize; int unk4; unsigned int start; DequeItem** map; unsigned int first; unsigned int count; } Deque;
 
 /* Returns a pointer to the last element of a block-based deque (8 items per block). */
 DequeItem* std_deque_deleter_common_cSkaSystem_Request_back_void(Deque* self)
@@ -36,7 +36,7 @@ static inline void merge_flush_func_003ABAC0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct AcPair { int token; int target; } AcPair;
 typedef struct AcHost { unsigned char active; char p1[3]; AcPair pairs[6]; } AcHost;
-void cSkaAnimCheckpoints_TriggerCheckpointEvent(AcHost* h, int idx, unsigned char clear); /* gsynth: defined below */typedef struct { char pad[0x28]; unsigned char kind; char pad29[3]; void* target; unsigned char sent; char pad31[3]; float value; } D6AnimMsg;
+void cSkaAnimCheckpoints_TriggerCheckpointEvent(AcHost* h, int idx, unsigned char clear); /* gsynth: defined below */typedef struct D6AnimMsg { char pad[0x28]; unsigned char kind; char pad29[3]; void* target; unsigned char sent; char pad31[3]; float value; } D6AnimMsg;
 void cSkaAnimEndedMessage_Trigger(D6AnimMsg* m, unsigned char kind, float value); /* gsynth: defined below */
 /* cSkaRequestStream_SignalInterruptionOfCurrentlyPlayingItems: walks the active motion deque, resetting both message slots and the notify slot of
  * every 0xF8-byte record (cSkaRequestStream_ClearCurrentlyPlayingItems without the final deque clear). Same iterator idiom
@@ -279,18 +279,18 @@ static inline void merge_flush_func_003ABF80(void) {}
 
 /* merge_units: begin func_003AC100 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad[0x20]; int value; } UtMsg;
-typedef struct { int id; int target; } UtLink;
-typedef struct { unsigned char active; UtLink links[6]; } UtNotify;
-typedef struct { char pad[0x28]; unsigned char kind; char pad29[3]; int target; unsigned char sent; char pad31[3]; float value; } UtAnimMsg;
-typedef struct {
+typedef struct UtMsg { void* vtable; char pad[0x20]; int value; } UtMsg;
+typedef struct UtLink { int id; int target; } UtLink;
+typedef struct UtNotify { unsigned char active; UtLink links[6]; } UtNotify;
+typedef struct UtAnimMsg { char pad[0x28]; unsigned char kind; char pad29[3]; int target; unsigned char sent; char pad31[3]; float value; } UtAnimMsg;
+typedef struct UtSlot {
     unsigned char active; unsigned char done; char pad2[0x16]; float weight; char pad1C[8];
     UtAnimMsg msg; char pad5C[0x38]; UtNotify notify;
 } UtSlot;
-typedef struct { int cap; int size; int start; int data; int first; int count; } UtArr;
-typedef struct { int a; int b; } UtRange;
-typedef struct { char pad0[5]; unsigned char hold; char pad6[2]; UtRange range; char pad10[8]; UtArr arr; UtArr queue; } UtCtl;
-typedef struct { char pad[8]; UtRange range; } UtReq;
+typedef struct UtArr { int cap; int size; int start; int data; int first; int count; } UtArr;
+typedef struct UtRange { int a; int b; } UtRange;
+typedef struct UtCtl { char pad0[5]; unsigned char hold; char pad6[2]; UtRange range; char pad10[8]; UtArr arr; UtArr queue; } UtCtl;
+typedef struct UtReq { char pad[8]; UtRange range; } UtReq;
 #if 0 /* merge_units */
 extern void* const D_004DFBD0[8];
 #endif /* merge_units */

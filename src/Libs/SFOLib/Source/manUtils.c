@@ -11,7 +11,7 @@
 #include "net_recv_guard.h"
 #include "vslot_pad.h"
 struct Obj003FF8B0 { VPAD8(a) virtual void Set(int v); };
-typedef struct { int kind; int id; int val; } Pk003FF8B0;
+typedef struct Pk003FF8B0 { int kind; int id; int val; } Pk003FF8B0;
 extern "C" {
 extern unsigned char D_005721D0;
 Obj003FF8B0** cNetObj_GetNetSystem(int);
@@ -77,7 +77,7 @@ float BlendFloat(float* p, float a, float b) {
 
 /* merge_units: begin func_003FFA70 */
 #pragma push /* merge_units */
-typedef struct { char name[16]; } MorphShape;
+typedef struct MorphShape { char name[16]; } MorphShape;
 extern MorphShape* D_005712F8[];
 extern int D_005712F0[];
 extern int strcmp(const char*, const char*);
@@ -97,8 +97,8 @@ int FindFace(const char* name, int set)
 
 /* merge_units: begin func_003FFB20 */
 #pragma push /* merge_units */
-typedef union { __int128 q; char c[16]; } SkmName;
-typedef struct { char* data; short free; char flag; char type; char* base; } SkmPkt;
+typedef union SkmName { __int128 q; char c[16]; } SkmName;
+typedef struct SkmPkt { char* data; short free; char flag; char type; char* base; } SkmPkt;
 extern SkmName D_005609B0[];
 extern unsigned char D_005639B6[];
 extern int Libc_Strncmp(const char*, const char*, int);
@@ -199,7 +199,7 @@ void Parts_SetManData(SkmPkt* b, char* buf, int size, long a, long c, char flag)
 
 /* merge_units: begin func_00400090 */
 #pragma push /* merge_units */
-typedef struct { char* data; short free; char used; char type; char* base; int pos; } B090;
+typedef struct B090 { char* data; short free; char used; char type; char* base; int pos; } B090;
 static inline __int128 b090zero(void) {
     __int128 z;
     long long t;

@@ -143,14 +143,14 @@ int sceGsSyncVCallback(int arg0) {
 typedef unsigned long u_long __attribute__((mode(DI)));
 typedef long s_long __attribute__((mode(DI)));
 
-typedef struct {
+typedef struct sceGsScissor {
     u_long SCAX0:11; u_long pad11:5;
     u_long SCAX1:11; u_long pad27:5;
     u_long SCAY0:11; u_long pad43:5;
     u_long SCAY1:11; u_long pad59:5;
 } sceGsScissor;
 
-typedef struct {
+typedef struct sceGsDrawEnv1 {
     u_long frame1; u_long frame1addr;
     u_long zbuf1; u_long zbuf1addr;
     u_long xyoffset1; u_long xyoffset1addr;
@@ -169,7 +169,7 @@ void sceGsSetHalfOffset(sceGsDrawEnv1 *draw, short centerx, short centery, short
 /* merge_units: end func_00103B60 */
 
 /* merge_units: begin func_00103BE8 */
-typedef struct { volatile int chcr; } DmaChan3BE8;
+typedef struct DmaChan3BE8 { volatile int chcr; } DmaChan3BE8;
 extern int scePrintf(const char *, ...);
 #if 0 /* merge_units */
 extern unsigned int sceDmaPause(DmaChan3BE8 *);
@@ -193,7 +193,7 @@ void WaitDma(DmaChan3BE8 *d)
 /* merge_units: end func_00103BE8 */
 
 /* merge_units: begin func_00103C58 */
-typedef struct { volatile int chcr; int p0[3]; volatile unsigned int madr; } DmaChan3C58;
+typedef struct DmaChan3C58 { volatile int chcr; int p0[3]; volatile unsigned int madr; } DmaChan3C58;
 extern char D_00498308[];
 #if 0 /* merge_units */
 extern unsigned int sceDmaPause(DmaChan3C58 *);

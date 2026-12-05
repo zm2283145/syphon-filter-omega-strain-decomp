@@ -46,7 +46,7 @@ static inline void merge_flush_func_003167C0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "net_register_type.h"
 
-typedef struct { int a; int b; } Proto_0020E420;
+typedef struct Proto_0020E420 { int a; int b; } Proto_0020E420;
 extern int D_0052ACB8;
 extern int cNetShatterMsg_NetShatterMsgCallback(int, int, int, char*);
 

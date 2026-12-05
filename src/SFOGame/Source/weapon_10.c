@@ -7,7 +7,7 @@
 /* merge_units: begin func_001429D0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct {
+typedef struct Msg_INV {
     void* vtable;
     char base[0x18];
     int x1C;
@@ -19,8 +19,8 @@ typedef struct {
     char pad35[3];
     int value;
 } Msg_INV;
-typedef struct { int a; int b; int c; int d; } E_INV;
-typedef struct { int pad; E_INV e[7]; char pad2[0x88 - 0x74]; void* owner; } INV;
+typedef struct E_INV { int a; int b; int c; int d; } E_INV;
+typedef struct INV { int pad; E_INV e[7]; char pad2[0x88 - 0x74]; void* owner; } INV;
 extern char D_0052ACC8[];
 extern void* const D_004DE610[];
 extern unsigned char g_IsMultiplayer;

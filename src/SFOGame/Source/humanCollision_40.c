@@ -36,7 +36,7 @@ static inline void merge_flush_func_001EF370(void) {} /* merge_units */
 /* merge_units: begin func_001EF3B0 */
 #pragma push /* merge_units */
 extern void cArray_cCollisionEdgePtr_opAssign(void*, int);
-typedef struct { int a[4]; } G6E1E;
+typedef struct G6E1E { int a[4]; } G6E1E;
 void std_fill_n_cEdgeGroup_int_fill_n(G6E1E* p, int n, int x)
 {
     while (n != 0) {

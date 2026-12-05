@@ -1,4 +1,4 @@
-typedef struct { int x0; char p[0x8C]; int x90; int x94; int x98; } S30A0;
+typedef struct S30A0 { int x0; char p[0x8C]; int x90; int x94; int x98; } S30A0;
 extern int D_0048AB18;
 extern S30A0 D_004F5780;
 extern unsigned char D_004F5880[];

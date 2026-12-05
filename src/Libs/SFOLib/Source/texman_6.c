@@ -26,7 +26,7 @@ int tTDXHeader_OffToImageData(TexHdr* t) {
 /* merge_units: begin func_003809E0 */
 #pragma push /* merge_units */
 /* Relocate the texture's image data and build its GS registers. */
-typedef struct { int data; int pad; int altData; } Tex_3809E0;
+typedef struct Tex_3809E0 { int data; int pad; int altData; } Tex_3809E0;
 extern void* g_TextureMgr;
 extern int cTexMan_PatchupTDX_charP_intR(void* tdx, int data, int* extra);
 extern void cTexture_Init_charP_tTDXHeaderP_uint(void* out, void* out2, int data, int extra);

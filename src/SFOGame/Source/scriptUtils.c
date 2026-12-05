@@ -44,7 +44,7 @@ static inline void merge_flush_func_002675B0(void) {}
 
 /* merge_units: begin func_00267620 */
 #pragma push /* merge_units */
-typedef union { int i; unsigned char uc; signed char sc; } Arg00267620;
+typedef union Arg00267620 { int i; unsigned char uc; signed char sc; } Arg00267620;
 #if 0 /* merge_units */
 extern unsigned char Global_AddMaterialProperties(int a, unsigned char b, int c, signed char d, int e, int f, int g, float h);
 #endif /* merge_units */

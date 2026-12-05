@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_0010FBC0 */
-typedef struct {
+typedef struct SifRpcData {
     int pid;
     void *pkt_table;
     int pkt_table_len;
@@ -18,14 +18,14 @@ typedef struct {
     int rdata_table_idx;
 } SifRpcData;
 
-typedef struct {
+typedef struct SifCmdHeader {
     int psize;
     void *dest;
     int cid;
     int opt;
 } SifCmdHeader;
 
-typedef struct {
+typedef struct SifRpcPkt {
     SifCmdHeader header;
     char body[48];
 } SifRpcPkt;
@@ -98,8 +98,8 @@ void sceSifExitRpc(void)
 /* merge_units: end libkernl_10FD60 */
 
 /* merge_units: begin libkernl_10FD88 */
-typedef struct { int pad[4]; unsigned int rec_id; void *paddr; int pid; } RpcPkt;
-typedef struct { int pid; RpcPkt *table; int len; } RpcData;
+typedef struct RpcPkt { int pad[4]; unsigned int rec_id; void *paddr; int pid; } RpcPkt;
+typedef struct RpcData { int pid; RpcPkt *table; int len; } RpcData;
 void *_sceRpcGetPacket_void(RpcData *rd)
 {
     RpcPkt *p;
@@ -131,7 +131,7 @@ void *_sceRpcGetPacket_void(RpcData *rd)
 
 /* compiler: ee-gcc -O2 (check.py --gcc) */
 
-typedef struct { char pad[0x10]; unsigned int flags; char pad2[4]; int unk18; } FlagObj;
+typedef struct FlagObj { char pad[0x10]; unsigned int flags; char pad2[4]; int unk18; } FlagObj;
 
 /* Clears bit 0 of the flags at +0x10 and zeroes +0x18. */
 void _sceRpcFreePacket_void(FlagObj* self)
@@ -142,7 +142,7 @@ void _sceRpcFreePacket_void(FlagObj* self)
 /* merge_units: end libkernl_10FE30 */
 
 /* merge_units: begin libkernl_10FE50 */
-typedef struct { char b[64]; } E;
-typedef struct { char pad[0x14]; E *base; int n; char pad2[8]; int idx; } R;
+typedef struct E { char b[64]; } E;
+typedef struct R { char pad[0x14]; E *base; int n; char pad2[8]; int idx; } R;
 E *_sceRpcGetFPacket(R *r) { int i = r->idx % r->n; E *e = &r->base[i]; r->idx = i + 1; return e; }
 /* merge_units: end libkernl_10FE50 */

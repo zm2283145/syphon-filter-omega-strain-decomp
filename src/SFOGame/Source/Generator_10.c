@@ -460,8 +460,8 @@ static inline void merge_flush_func_00220D00(void) {} /* merge_units */
 
 /* merge_units: begin func_00220D70 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad04[0x18]; int size; signed char kind; char pad21[3]; int target; } Msg_220D70;
-typedef struct { char pad[0xC]; char sub[4]; int id; char pad14[0x18]; unsigned char state; char pad2d[0xCC - 0x2D]; int mask; } G_220D70;
+typedef struct Msg_220D70 { void* vtable; char pad04[0x18]; int size; signed char kind; char pad21[3]; int target; } Msg_220D70;
+typedef struct G_220D70 { char pad[0xC]; char sub[4]; int id; char pad14[0x18]; unsigned char state; char pad2d[0xCC - 0x2D]; int mask; } G_220D70;
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(Msg_220D70* msg, void* type);
 #endif /* merge_units */
@@ -543,7 +543,7 @@ static inline void merge_flush_func_00220D70(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {}
-typedef struct { char pad[0xC]; char key[0x20]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char pad2F[0x9D]; unsigned int maskCC; } Gen_12D0;
+typedef struct Gen_12D0 { char pad[0xC]; char key[0x20]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char pad2F[0x9D]; unsigned int maskCC; } Gen_12D0;
 extern "C" {
 void cGOBJ_NetActivate(void);
 #if 0 /* merge_units */
@@ -586,9 +586,9 @@ static inline void merge_flush_func_00220E60(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {}
-typedef struct { char pad[0xC]; unsigned int h; } Own_0FD0;
-typedef struct { char pad[0xC]; char key[4]; int id10; char pad14[0x18]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char pad2F[0x9D]; unsigned int maskCC; } Gen_0FD0;
-typedef struct { char* vt; char pad[0x18]; int f1C; signed char f20; char pad21[3]; int f24; } Msg_0FD0;
+typedef struct Own_0FD0 { char pad[0xC]; unsigned int h; } Own_0FD0;
+typedef struct Gen_0FD0 { char pad[0xC]; char key[4]; int id10; char pad14[0x18]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char pad2F[0x9D]; unsigned int maskCC; } Gen_0FD0;
+typedef struct Msg_0FD0 { char* vt; char pad[0x18]; int f1C; signed char f20; char pad21[3]; int f24; } Msg_0FD0;
 extern "C" {
 extern char D_004E0880[];
 extern char g_cEnableMsgClass[];
@@ -750,7 +750,7 @@ static inline void merge_flush_func_00221420(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define cGenInfoObject_ctor(a0) (cGenInfoObject_ctor((void *)(a0))) /* merge_units */
 #define cGenInfoObject_Deactivate(a0, a1) (cGenInfoObject_Deactivate((void *)(a0), (a1))) /* merge_units */
-typedef struct { char pad[0xC]; char f0C[4]; } Gen00221460;
+typedef struct Gen00221460 { char pad[0xC]; char f0C[4]; } Gen00221460;
 #if 0 /* merge_units */
 extern void cGOBJ_Deactivate(Gen00221460* self, int a);
 #endif /* merge_units */

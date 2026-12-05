@@ -44,9 +44,9 @@ static inline void merge_flush_func_0036F010(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0036F010 */
 
-/* merge_units: begin func_0036F090 */
+/* merge_units: begin Transform_cMatrixR_cMatrixR_cMatrixR */
 #pragma push /* merge_units */
-void func_0036F090(V4* a, V4* b, V4* c) {
+void Transform_cMatrixR_cMatrixR_cMatrixR(V4* a, V4* b, V4* c) {
     asm {
         lqc2 vf4, 0x0(c)
         lqc2 vf5, 0x10(c)
@@ -80,7 +80,7 @@ void func_0036F090(V4* a, V4* b, V4* c) {
 }
 static inline void merge_flush_func_0036F090(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0036F090 */
+/* merge_units: end Transform_cMatrixR_cMatrixR_cMatrixR */
 
 /* merge_units: begin func_0036F110 */
 #pragma push /* merge_units */
@@ -159,7 +159,7 @@ struct M { V r[4];
 static inline void G4(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void G1(void* d, void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
 static inline void GMV(void* o, void* m, void* v) { __asm__ volatile("lqc2 vf8, 0x0(%2); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); lqc2 vf7, 0x30(%1); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; sqc2 vf12, 0x0(%0)" : : "r"(o), "r"(m), "r"(v) : "memory"); }
-typedef struct { int p; } It;
+typedef struct It { int p; } It;
 extern "C" {
 #if 0 /* merge_units */
 void cArray_cXformNodePtr_Begin(It* it, void* c);
@@ -701,7 +701,7 @@ static inline void QC(void* s, void* d) {
     }
 }
 typedef struct { float m[4][4]; } __attribute__((aligned(16))) M6F6E0;
-typedef struct { int p; } It6F6E0;
+typedef struct It6F6E0 { int p; } It6F6E0;
 class X6F6E0 {
 public:
     VPAD16(a) VPAD4(b)
@@ -843,9 +843,9 @@ static inline void merge_flush_func_0036F6E0(void) {} /* merge_units */
 #pragma cplusplus on
 static inline void QR_F920(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void MM_F920(void* d, void* a, void* b) { __asm__ volatile("lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); lqc2 vf7, 0x30(%1); lqc2 vf8, 0x0(%2); lqc2 vf9, 0x10(%2); lqc2 vf10, 0x20(%2); lqc2 vf11, 0x30(%2); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; vmulax.xyzw ACC, vf4, vf9x; vmadday.xyzw ACC, vf5, vf9y; vmaddaz.xyzw ACC, vf6, vf9z; vmaddw.xyzw vf13, vf7, vf9w; vmulax.xyzw ACC, vf4, vf10x; vmadday.xyzw ACC, vf5, vf10y; vmaddaz.xyzw ACC, vf6, vf10z; vmaddw.xyzw vf14, vf7, vf10w; vmulax.xyzw ACC, vf4, vf11x; vmadday.xyzw ACC, vf5, vf11y; vmaddaz.xyzw ACC, vf6, vf11z; vmaddw.xyzw vf15, vf7, vf11w; sqc2 vf12, 0x0(%0); sqc2 vf13, 0x10(%0); sqc2 vf14, 0x20(%0); sqc2 vf15, 0x30(%0)" : : "r"(d), "r"(a), "r"(b) : "memory"); }
-typedef struct { __int128 q[4]; } M_F920;
-typedef struct { __int128 q; } V_F920;
-typedef struct { int p; } It_F920;
+typedef struct M_F920 { __int128 q[4]; } M_F920;
+typedef struct V_F920 { __int128 q; } V_F920;
+typedef struct It_F920 { int p; } It_F920;
 class XV_F920 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -1167,7 +1167,7 @@ static inline void merge_flush_func_0036FDA0(void) {} /* merge_units */
 /* merge_units: begin func_0036FE60 */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_36FE60;
-typedef struct { V4_36FE60 r[4]; } M_36FE60;
+typedef struct M_36FE60 { V4_36FE60 r[4]; } M_36FE60;
 static inline M_36FE60* QuatToMtx_36FE60(M_36FE60* a, V4_36FE60* b)
 {
     asm {
@@ -1291,7 +1291,7 @@ static inline void merge_flush_func_0036FFB0(void) {} /* merge_units */
 /* merge_units: begin func_0036FFC0 */
 #pragma push /* merge_units */
 #pragma peephole off
-typedef struct { char pad[0x40]; Vec4 v; } S;
+typedef struct S { char pad[0x40]; Vec4 v; } S;
 /* Copies the vector at +0x40 of src into dst. */
 void cXform_GetTranslation_ParentRelative(Vec4* dst, S* src) { *dst = src->v; }
 static inline void merge_flush_func_0036FFC0(void) {} /* merge_units */
@@ -1300,8 +1300,8 @@ static inline void merge_flush_func_0036FFC0(void) {} /* merge_units */
 
 /* merge_units: begin func_0036FFD0 */
 #pragma push /* merge_units */
-typedef struct { __int128 q[4]; } M36FFD0;
-typedef struct { char pad[0x10]; M36FFD0 m; } S36FFD0;
+typedef struct M36FFD0 { __int128 q[4]; } M36FFD0;
+typedef struct S36FFD0 { char pad[0x10]; M36FFD0 m; } S36FFD0;
 #pragma peephole off
 void cXform_SetMatrix_ParentRelative(S36FFD0* dst, M36FFD0* src)
 {
@@ -1349,7 +1349,7 @@ static inline void merge_flush_func_00370000(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma peephole off
 
-typedef struct { char pad[0x40]; Q v; } Obj40;
+typedef struct Obj40 { char pad[0x40]; Q v; } Obj40;
 
 /* Copies a quadword into the object's field at +0x40. */
 void cXform_SetTranslation_ParentRelative(Obj40* obj, Q* v)

@@ -1,6 +1,6 @@
-typedef struct { int off; int a; int b; int kind; unsigned int x10; int x14; int x18; unsigned char c1C; char pad[3]; } E2E2F30;
-typedef struct { int a; int cnt; char name[0x20]; E2E2F30 *objs[64]; int vals[64]; } S2E2F30;
-typedef struct { unsigned char b0; unsigned char b1; unsigned char b2; unsigned char b3; int x4; int x8;
+typedef struct E2E2F30 { int off; int a; int b; int kind; unsigned int x10; int x14; int x18; unsigned char c1C; char pad[3]; } E2E2F30;
+typedef struct S2E2F30 { int a; int cnt; char name[0x20]; E2E2F30 *objs[64]; int vals[64]; } S2E2F30;
+typedef struct Q2E2F30 { unsigned char b0; unsigned char b1; unsigned char b2; unsigned char b3; int x4; int x8;
                  char name[16]; char *x1C; char *x20; int x24; int x28; int x2C; int x30; int x34; int *x38; unsigned int *x3C; char pad40[4]; } Q2E2F30;
 extern S2E2F30 D_0058DF98[];
 extern unsigned int D_0058806C;

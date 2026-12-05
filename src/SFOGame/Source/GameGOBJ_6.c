@@ -264,7 +264,7 @@ static inline void merge_flush_func_00210AC0(void) {}
 
 /* merge_units: begin func_00210E30 */
 #pragma push /* merge_units */
-typedef union { int i; void* p; } ScriptArg_00210E30;
+typedef union ScriptArg_00210E30 { int i; void* p; } ScriptArg_00210E30;
 
 extern void cElevatorGOBJ_SetFloorName(void* elevator, int floor, int name);
 

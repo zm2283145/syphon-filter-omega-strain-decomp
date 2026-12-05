@@ -8,9 +8,9 @@
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
-typedef struct { char* base; char* y; int pad8; int padC; int count; } MovieBufs;
-typedef struct { int a; int b; int stopped; char pad[0xA8 - 0xC]; int state; } MovieCtx;
-typedef struct { int y; int uv; } Frame;
+typedef struct MovieBufs { char* base; char* y; int pad8; int padC; int count; } MovieBufs;
+typedef struct MovieCtx { int a; int b; int stopped; char pad[0xA8 - 0xC]; int state; } MovieCtx;
+typedef struct Frame { int y; int uv; } Frame;
 extern "C" {
 int sceMpegIsEnd(MovieCtx*);
 void sceMpegReset(MovieCtx*);
@@ -70,7 +70,7 @@ static inline void merge_flush_func_003F57E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003F5A10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x48]; char x48[0x60]; int xA8; } G3S_003F5A10;
+typedef struct G3S_003F5A10 { char pad[0x48]; char x48[0x60]; int xA8; } G3S_003F5A10;
 extern void viBufReset(void* p);
 extern void voBufReset(void* p);
 #if 0 /* merge_units */
@@ -100,7 +100,7 @@ static inline void merge_flush_func_003F5A10(void) {} /* merge_units */
 
 /* merge_units: begin func_003F5A80 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x48]; int m48; } T5A80;
+typedef struct T5A80 { char pad[0x48]; int m48; } T5A80;
 extern int viBufCount(void* p);
 extern int sceMpegIsRefBuffEmpty(T5A80* t);
 unsigned char videoDecIsFlushed(T5A80* t)
@@ -128,7 +128,7 @@ extern void viBufBeginPut(void* ring, unsigned int* p1, int* n1, unsigned int* p
 extern void viBufEndPut(void* ring, int n);
 extern void viBufFlush(void* ring);
 extern void* memcpy(void* d, const void* s, unsigned int n);
-typedef struct { float f; } F4; extern F4 D_004939E8;
+typedef struct F4 { float f; } F4; extern F4 D_004939E8;
 
 static inline int Ring_Write2(void* ring, char* d1, int n1, char* d2, int n2,
                               const char* a, int alen, const char* b, int blen)
@@ -185,10 +185,10 @@ static inline void merge_flush_func_003F5AE0(void) {} /* merge_units */
 
 /* merge_units: begin func_003F5C90 */
 #pragma push /* merge_units */
-typedef struct { long a; long b; int rel; int extra; } Req;
+typedef struct Req { long a; long b; int rel; int extra; } Req;
 extern void viBufPutTs(void* list, Req* req);
 
-typedef struct { char pad[0x48]; int base; } Obj;
+typedef struct Obj { char pad[0x48]; int base; } Obj;
 
 /* Builds a request (offset relative to +0x48) and submits it. */
 void videoDecPutTs(Obj* self, long a, long b, int pos, int extra)

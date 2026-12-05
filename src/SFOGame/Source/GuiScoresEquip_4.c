@@ -740,8 +740,8 @@ static inline void merge_flush_func_0035DF30(void) {}
 
 /* merge_units: begin func_0035DF40 */
 #pragma push /* merge_units */
-typedef struct { unsigned char flag : 1; unsigned char rest : 7; } FlagByte;
-typedef struct { FlagByte b[16]; } FlagRow;
+typedef struct FlagByte { unsigned char flag : 1; unsigned char rest : 7; } FlagByte;
+typedef struct FlagRow { FlagByte b[16]; } FlagRow;
 #if 0 /* merge_units */
 extern FlagRow* D_004EE620;
 #endif /* merge_units */

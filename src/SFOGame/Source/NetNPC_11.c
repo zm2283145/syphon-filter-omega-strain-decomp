@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 #include "npc_auth.h"
-typedef struct { char pad[0x30]; void* net; } Npc3BB0;
+typedef struct Npc3BB0 { char pad[0x30]; void* net; } Npc3BB0;
 extern void cNPC_ActivateByRadiusOff(Npc3BB0* o);
 void cNetNPC_ActivateByRadiusOff(Npc3BB0* o)
 {
@@ -22,7 +22,7 @@ static inline void merge_flush_func_002D3BB0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3C20 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* owner; } B5eObj;
+typedef struct B5eObj { char pad[0x30]; void* owner; } B5eObj;
 extern unsigned char g_IsMultiplayer;
 extern unsigned char D_005721C0;
 extern void cNPC_ActivateByRadius(B5eObj* o, float x);

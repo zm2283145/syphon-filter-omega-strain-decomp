@@ -7,8 +7,8 @@
 /* merge_units: begin func_0033D8C0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0xAC]; signed char v; } T;
-typedef struct { char pad[0x88]; T* t; } S;
+typedef struct T { char pad[0xAC]; signed char v; } T;
+typedef struct S { char pad[0x88]; T* t; } S;
 /* Returns the linked object's byte at +0xAC, or 1 when none. */
 int GuiMissionLobbyScreen_GetDisplayMode(S* s) { if (s->t) return s->t->v; return 1; }
 static inline void merge_flush_func_0033D8C0(void) {} /* merge_units */
@@ -17,7 +17,7 @@ static inline void merge_flush_func_0033D8C0(void) {} /* merge_units */
 
 /* merge_units: begin func_0033D8E0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Obj {
     char pad0[0x88];
     void *ui;
     char pad8C[0xA8 - 0x8C];
@@ -62,9 +62,9 @@ static inline void merge_flush_func_0033D8E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0033DA00 */
 #pragma push /* merge_units */
-typedef struct { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_33DA00;
-typedef struct { char pad[0x20]; void* f20; } M_33DA00;
-typedef struct { char pad[0x88]; void* f88; void* f8C; int f90; char pad94[4]; void* f98; void* f9C; void* fA0; void* fA4; } O_33DA00;
+typedef struct Ev_33DA00 { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_33DA00;
+typedef struct M_33DA00 { char pad[0x20]; void* f20; } M_33DA00;
+typedef struct O_33DA00 { char pad[0x88]; void* f88; void* f8C; int f90; char pad94[4]; void* f98; void* f9C; void* fA0; void* fA4; } O_33DA00;
 M_33DA00* Gui_Canvas(void);
 void GuiCanvas_SetFocus(void* mgr, void* w);
 void GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);
@@ -126,10 +126,10 @@ static inline void merge_flush_func_0033DA00(void) {} /* merge_units */
 
 /* merge_units: begin func_0033DE00 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x28]; char key[4]; char p2c[0x68 - 0x2C]; unsigned int flags; } G3DE00;
-typedef struct { int id; char a[0x20]; char b[0x40]; unsigned char c; } E3DE00;
-typedef struct { char d[0x4]; int count; } L3DE00;
-typedef struct {
+typedef struct G3DE00 { char pad[0x28]; char key[4]; char p2c[0x68 - 0x2C]; unsigned int flags; } G3DE00;
+typedef struct E3DE00 { int id; char a[0x20]; char b[0x40]; unsigned char c; } E3DE00;
+typedef struct L3DE00 { char d[0x4]; int count; } L3DE00;
+typedef struct T3DE00 {
     char p0[0x8C]; void* p8C; char p90[0xAC - 0x90];
     char lAC[4]; int count;
 } T3DE00;

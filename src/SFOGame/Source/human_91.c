@@ -60,8 +60,8 @@ static inline void merge_flush_func_001A9160(void) {}
 
 /* merge_units: begin func_001A91A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; float pos[4]; char pad2[0x30]; } PlaceD4;
-typedef struct { PlaceD4 world; PlaceD4 base; } RootIdD4;
+typedef struct PlaceD4 { char pad[0x10]; float pos[4]; char pad2[0x30]; } PlaceD4;
+typedef struct RootIdD4 { PlaceD4 world; PlaceD4 base; } RootIdD4;
 extern void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(void* r);
 extern void cSkaAnimAnchor_TreeNode_UpdateTransform(void* r);
 extern RootIdD4* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void* r);
@@ -99,8 +99,8 @@ static inline void merge_flush_func_001A9200(void) {} /* merge_units */
 
 /* merge_units: begin func_001A9210 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x20]; int x20; } P_1A9210;
-typedef struct { char pad[0x3210]; int flags; char pad2[0x3310 - 0x3214]; P_1A9210* p; } O_1A9210;
+typedef struct P_1A9210 { char pad[0x20]; int x20; } P_1A9210;
+typedef struct O_1A9210 { char pad[0x3210]; int flags; char pad2[0x3310 - 0x3214]; P_1A9210* p; } O_1A9210;
 static inline int NZ_1A9210(int x) { return x != 0; }
 static inline unsigned char Idle_1A9210(O_1A9210* o)
 {
@@ -149,8 +149,8 @@ typedef struct { char c[0x20]; } __attribute__((aligned(16))) Buf_20;
 typedef struct { char c[0x100]; } __attribute__((aligned(16))) Buf_100;
 typedef struct { char c[0x200]; } __attribute__((aligned(16))) Buf_200;
 typedef struct { char c[0x400]; } __attribute__((aligned(16))) Buf_400;
-typedef struct { int a, b; } Y2;
-typedef struct { float x, y, z; } V4u;
+typedef struct Y2 { int a, b; } Y2;
+typedef struct V4u { float x, y, z; } V4u;
 
 class Ctl_L { public: VPAD16(a) VPAD2(b) VPAD1(c) virtual int IsLocal(); };
 
@@ -431,7 +431,7 @@ static inline void QCp(void* d, const void* s) { const void* ss = s; void* dd = 
         } \
         (dst)[ckc_i] = 0; \
     }
-typedef struct { unsigned char kind; char pad[3]; char pairs[0x38]; char tail[0x10]; } XS;
+typedef struct XS { unsigned char kind; char pad[3]; char pairs[0x38]; char tail[0x10]; } XS;
 static inline void XInit(XS* x) { x->kind = 0; cArray_FixedSize_cSkaAnimEvent_7_ctor_void(x->pairs); cArray_cTimedEvent_ctor_void(x->tail); }
 static inline void XDtor(XS* x) { cArray_cTimedEvent_dtor(x->tail, -1); cArray_FixedSize_cSkaAnimEvent_7_dtor(x->pairs, -1); }
 #define FwdMsg(a, m, f) { \

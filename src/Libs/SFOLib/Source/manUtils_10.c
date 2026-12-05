@@ -7,8 +7,8 @@
 /* merge_units: begin func_00406DC0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { __int128 a; __int128 b; } H2Pair;
-typedef struct { char hdr[0x40]; H2Pair pairs[1]; } H2Pack;
+typedef struct H2Pair { __int128 a; __int128 b; } H2Pair;
+typedef struct H2Pack { char hdr[0x40]; H2Pair pairs[1]; } H2Pack;
 int SKL_CountAttribs(H2Pack* p) {
     int n = 0;
     while ((long long)p->pairs[n].a != 0) n++;
@@ -69,10 +69,10 @@ static inline void merge_flush_func_00406E00(void) {} /* merge_units */
 
 /* merge_units: begin func_00406EC0 */
 #pragma push /* merge_units */
-typedef struct { __int128 a; __int128 b; } H2E_Pair;
-typedef struct { __int128 slot0; __int128 slot1; __int128 q20; __int128 q30; H2E_Pair pairs[32]; } H2E_Pack;
-typedef struct { char name[16]; } H2E_Name;
-typedef struct { unsigned int count; H2E_Name e[24]; } H2E_Presets;
+typedef struct H2E_Pair { __int128 a; __int128 b; } H2E_Pair;
+typedef struct H2E_Pack { __int128 slot0; __int128 slot1; __int128 q20; __int128 q30; H2E_Pair pairs[32]; } H2E_Pack;
+typedef struct H2E_Name { char name[16]; } H2E_Name;
+typedef struct H2E_Presets { unsigned int count; H2E_Name e[24]; } H2E_Presets;
 extern H2E_Presets D_00571300;
 extern __int128 D_005609B0[];
 extern __int128 D_005699B0[];
@@ -208,7 +208,7 @@ static inline void merge_flush_func_00406EC0(void) {} /* merge_units */
 
 /* merge_units: begin func_004073C0 */
 #pragma push /* merge_units */
-typedef struct { short n; short v[1]; } H2E_Hdr;
+typedef struct H2E_Hdr { short n; short v[1]; } H2E_Hdr;
 extern __int128 D_0055DE20;
 extern unsigned int D_0055DE60;
 extern unsigned int D_0055DE68;
@@ -321,13 +321,13 @@ static inline void merge_flush_func_004073C0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
 
-typedef union { long long q[4]; char s[32]; __int128 v[2]; } H2Key;
-typedef struct { char b[0x440]; } H2Pack_00407830;
-typedef struct { H2Key* keys; H2Pack_00407830* packs; int count; } H2Registry;
-typedef struct { int pad; int n; } Lst;
-typedef struct { char pad[0x148]; Lst* list; unsigned char loaded; } Arc;
-typedef struct { int flags; char pad[0x94]; void* p98; } FObj;
-typedef struct {
+typedef union H2Key { long long q[4]; char s[32]; __int128 v[2]; } H2Key;
+typedef struct H2Pack_00407830 { char b[0x440]; } H2Pack_00407830;
+typedef struct H2Registry { H2Key* keys; H2Pack_00407830* packs; int count; } H2Registry;
+typedef struct Lst { int pad; int n; } Lst;
+typedef struct Arc { char pad[0x148]; Lst* list; unsigned char loaded; } Arc;
+typedef struct FObj { int flags; char pad[0x94]; void* p98; } FObj;
+typedef struct BodyTab {
     char pad[0xF8];
     H2Pack_00407830* a[4];
     H2Pack_00407830* b[4];

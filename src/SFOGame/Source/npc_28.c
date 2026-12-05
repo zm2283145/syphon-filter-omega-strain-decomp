@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int unk0; int unk4; int unk8; } Container;
-typedef struct {
+typedef struct Container { int unk0; int unk4; int unk8; } Container;
+typedef struct Npc14F {
     char pad[0x15C];
     int unk15C;
     int priority;

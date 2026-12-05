@@ -23,7 +23,7 @@ static inline void merge_flush_func_002B3EC0(void) {} /* merge_units */
 /* merge_units: begin func_002B3ED0 */
 #pragma push /* merge_units */
 typedef struct RippleNode_b6 { int p0; struct RippleNode_b6* next; unsigned char pad[0x60 - 8]; float timer; } RippleNode_b6;
-typedef struct { int p0; int list; int sentinel; } RippleEmitter_b6;
+typedef struct RippleEmitter_b6 { int p0; int list; int sentinel; } RippleEmitter_b6;
 #if 0 /* merge_units */
 extern RippleNode_b6* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_7(int*);
 #endif /* merge_units */

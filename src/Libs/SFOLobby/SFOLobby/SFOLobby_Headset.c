@@ -66,7 +66,7 @@ void SFOLobby_AudioOnFrame(SFOLobby* lobby)
 #pragma pop /* merge_units */
 /* merge_units: end func_00453FB0 */
 
-/* merge_units: begin func_00454010 */
+/* merge_units: begin SFOLobby_InitHeadsetAudioParams */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -75,13 +75,13 @@ void SFOLobby_AudioOnFrame(SFOLobby* lobby)
 
 
 extern int memset(void* dst, int value, int size); /* memset */
-extern void func_0042B420(void* obj);
+extern void cDME_InitHeadsetAudioParams(void* obj);
 extern int cHeadSet_JoinChannel(int handle, int arg);
 
-/* Clears an 84-byte record and hands it to func_0042B420. */
-void func_00454010(void* rec) {
+/* Clears an 84-byte record and hands it to cDME_InitHeadsetAudioParams. */
+void SFOLobby_InitHeadsetAudioParams(void* rec) {
     memset(rec, 0, 84);
-    func_0042B420(rec);
+    cDME_InitHeadsetAudioParams(rec);
 }
 
 void SFOLobby_AudioStartup(SFOLobby* self) {
@@ -90,7 +90,7 @@ void SFOLobby_AudioStartup(SFOLobby* self) {
     }
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_00454010 */
+/* merge_units: end SFOLobby_InitHeadsetAudioParams */
 
 /* merge_units: begin func_00454080 */
 #pragma push /* merge_units */

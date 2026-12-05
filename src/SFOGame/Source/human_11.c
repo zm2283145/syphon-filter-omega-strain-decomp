@@ -19,9 +19,9 @@ static inline void merge_flush_func_00190FF0(void) {} /* merge_units */
 /* merge_units: begin cSkaAnimCheckpoints_cTimedEvent_ctor */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { float x; float y; unsigned char c; } A_191040;
-typedef struct { int p; int q; } B_191040;
-typedef struct { A_191040 a; B_191040 b; } P_191040;
+typedef struct A_191040 { float x; float y; unsigned char c; } A_191040;
+typedef struct B_191040 { int p; int q; } B_191040;
+typedef struct P_191040 { A_191040 a; B_191040 b; } P_191040;
 P_191040* cSkaAnimCheckpoints_cTimedEvent_ctor(P_191040* d, A_191040* a, B_191040* b)
 {
     A_191040 t;
@@ -66,8 +66,8 @@ static inline void merge_flush_func_001910A0(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 rot; V4 pos; } Plc;
-typedef struct { int w[1]; } It;
+typedef struct Plc { V4 rot; V4 pos; } Plc;
+typedef struct It { int w[1]; } It;
 static inline void QRot(V4* v, V4* q) {
     asm {
         lqc2 vf1, 0x0(v)

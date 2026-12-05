@@ -33,8 +33,8 @@ int sceBInetGetBuildTimestamp(char *out, int n)
 /* merge_units: end libnet_34BD28 */
 
 /* merge_units: begin func_0034BE80 */
-typedef struct { int type; int f4; int id; int mode; } NetIf_E80;
-typedef struct { int f0; int f4; int f8[6]; int f20; } NetCfg_E80;
+typedef struct NetIf_E80 { int type; int f4; int id; int mode; } NetIf_E80;
+typedef struct NetCfg_E80 { int f0; int f4; int f8[6]; int f20; } NetCfg_E80;
 extern int rt_memory_allocate_init_zero(NetIf_E80 **pp, int size);
 extern int libnetb_alloc_bufs(NetIf_E80 *o);
 #if 0 /* merge_units */
@@ -83,7 +83,7 @@ int sceBInetCreate(void *cd, int *buf, NetIf_E80 **out, NetCfg_E80 *cfg)
 
 /* merge_units: begin func_0034BFA8 */
 typedef struct NetCtx_FA8 { int f0; int f4; int f8; int state; int f10; int f14; int f18; char *f1C; struct NetCtx_FA8 *f20; char pad[0x10]; int f34; int f38; } NetCtx_FA8;
-typedef struct { int f0; int f4; int f8; int fC; char pad[0x10]; NetCtx_FA8 *tx; NetCtx_FA8 *rx; } NetObj_FA8;
+typedef struct NetObj_FA8 { int f0; int f4; int f8; int fC; char pad[0x10]; NetCtx_FA8 *tx; NetCtx_FA8 *rx; } NetObj_FA8;
 extern int libnetb_prepare_async_receive(void *cd, NetCtx_FA8 *c);
 extern int libnetb_prepare_async_send(void *cd, NetCtx_FA8 *c);
 extern int sceInetOpen(void *cd, int *buf, int a, int b);
@@ -137,7 +137,7 @@ int sceBInetOpen(void *cd, int *buf, NetObj_FA8 *o, int flag)
 /* merge_units: end func_0034BFA8 */
 
 /* merge_units: begin func_0034C168 */
-typedef struct { int a; int b; int id; } NetObj_168;
+typedef struct NetObj_168 { int a; int b; int id; } NetObj_168;
 extern int sceSifMCallRpc(void *cd, unsigned int fno, unsigned int mode, void *send, int ssize, void *recv, int rsize, void *end, void *edata);
 #if 0 /* merge_units */
 extern int libnetb_free_bufs(NetObj_168 *p);
@@ -168,9 +168,9 @@ int sceBInetClose(void *cd, int *buf, NetObj_168 *p, int x)
 /* merge_units: end func_0034C168 */
 
 /* merge_units: begin func_0034C200 */
-typedef struct { void *a; void *b; int n; int z; } NetReq_200;
-typedef struct { int avail; int f4; int f8; int fC; char pad[0xC]; char *base; void *f20; int pos; } NetCtx_200;
-typedef struct { char pad[0x20]; NetCtx_200 *ctx; } NetObj_200;
+typedef struct NetReq_200 { void *a; void *b; int n; int z; } NetReq_200;
+typedef struct NetCtx_200 { int avail; int f4; int f8; int fC; char pad[0xC]; char *base; void *f20; int pos; } NetCtx_200;
+typedef struct NetObj_200 { char pad[0x20]; NetCtx_200 *ctx; } NetObj_200;
 extern void FlushCache(int a);
 extern int sceSifSetDma(NetReq_200 *req, int n);
 extern int sceSifDmaStat(int h);

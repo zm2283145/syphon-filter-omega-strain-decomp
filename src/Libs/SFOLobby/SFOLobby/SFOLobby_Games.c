@@ -64,7 +64,7 @@ static inline void merge_flush_func_0044E060(void) {} /* merge_units */
 /* merge_units: begin func_0044E1A0 */
 #pragma push /* merge_units */
 /* Looks like a Medius game-list filter: field, comparison operator, value. */
-typedef struct {
+typedef struct Request {
     char messageId[0x15];
     char sessionKey[0x13];
     int field;
@@ -114,8 +114,8 @@ static inline void merge_flush_func_0044E1A0(void) {} /* merge_units */
 int SFOLobby_IgnoreCallbacks();
 extern SFOLobby * D_00585E60;
 
-typedef struct { char c[21]; } SCc21;
-typedef struct { int c[39]; } SCi39;
+typedef struct SCc21 { char c[21]; } SCc21;
+typedef struct SCi39 { int c[39]; } SCi39;
 /* Reply callback: flags gotReply210 and copies the 0xBC-byte reply into reply1C30. */
 void SFOLobby_Callback_JoinGame(int d0, int d1, int d2, signed char *arg3) {
     signed char *temp_a3;
@@ -247,7 +247,7 @@ extern int D_005721A8;
 extern int D_00584520;
 void SFOLobby_Callback_JoinGame(); /* gsynth: address taken */
 
-typedef struct {
+typedef struct JoinReq {
     char messageId[0x15];
     char sessionKey[0x13];
     int id;             /* 0x28 */
@@ -548,7 +548,7 @@ extern char D_004C0EF0;
 extern int D_00585E50;
 extern void SFOLobby_Callback_RefreshGameInfo(void);
 
-typedef struct {
+typedef struct Msg44EBD0 {
     char a[0x15];
     char b[0x13];
     int id;
@@ -634,9 +634,9 @@ static inline void merge_flush_func_0044EBD0(void) {} /* merge_units */
 
 /* merge_units: begin func_0044EDC0 */
 #pragma push /* merge_units */
-typedef struct { int id; int f4; int f8; char name[0x18]; int f24; int f28; } E44EDC0;
-typedef struct { int pad0; int count; } L44EDC0;
-typedef struct {
+typedef struct E44EDC0 { int id; int f4; int f8; char name[0x18]; int f24; int f28; } E44EDC0;
+typedef struct L44EDC0 { int pad0; int count; } L44EDC0;
+typedef struct S44EDC0 {
     char p0[0x8C]; char l8C[0x1C]; char lA8[0x1C]; char lC4[0x1C]; char lE0[0x38];
     L44EDC0 list; char p120[0x22C4]; void* l23E4; void* l23E8; char p23EC[4]; void* l23F0; void* l23F4;
 } S44EDC0;
@@ -733,7 +733,7 @@ char * SFOLobbyList_GetSlot(char * , int);
 
                    
 
-typedef struct { int f0; int f4; int f8; char pC[4]; int f10; char p14[4]; int f18; int f1C; char p20[4]; int f24; } PS0_0044EFF0;
+typedef struct PS0_0044EFF0 { int f0; int f4; int f8; char pC[4]; int f10; char p14[4]; int f18; int f1C; char p20[4]; int f24; } PS0_0044EFF0;
 void SFOLobby_RefreshGameInfo(int d0, char * arg1, PS0_0044EFF0 *arg2) {
     int temp_s1;
     int var_s0;

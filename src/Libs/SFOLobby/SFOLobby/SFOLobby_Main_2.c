@@ -7,7 +7,7 @@
 /* merge_units: begin func_004536B0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x255C]; int mode; } S4536B0;
+typedef struct S4536B0 { char pad[0x255C]; int mode; } S4536B0;
 extern unsigned char D_00585FB8;
 extern int SFOLobby_Poll(S4536B0*, int, int, int);
 extern void SFOLobby_ConfigScreenIntel(S4536B0*);
@@ -117,7 +117,7 @@ static inline void merge_flush_func_004537D0(void) {} /* merge_units */
 
 /* merge_units: begin func_004538D0 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x23D8]; int h[11]; } S4538D0;
+typedef struct S4538D0 { char p0[0x23D8]; int h[11]; } S4538D0;
 extern void SFOLobbyList_ClearAndCompactList(int h);
 extern void SFOLobbyList_FreeList(void* p);
 static inline void Release4538D0(int* h) { int t = *h; if (t != 0) SFOLobbyList_ClearAndCompactList(t); *h = 0; }
@@ -177,7 +177,7 @@ static inline void merge_flush_func_00453A50(void) {} /* merge_units */
 
 /* merge_units: begin func_00453B00 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct S453B00 {
     char p0[0x1C]; char f1C[0x1C]; char f38[0x1C]; char f54[0x1C];
     char p70[0x180 - 0x70]; int f180;
     char p184[0x1EA8 - 0x184]; int f1EA8;
@@ -326,8 +326,8 @@ int SFOLobbyList_AllocList();
 #endif /* merge_units */
 
 
-typedef struct { char pad[0x1A]; unsigned char flag; char pad1B; } Slot;
-typedef struct {
+typedef struct Slot { char pad[0x1A]; unsigned char flag; char pad1B; } Slot;
+typedef struct Game {
     Slot slots[13];
     char state[0x1EA4 - 0x16C];   /* cleared block starts here */
     int mode;

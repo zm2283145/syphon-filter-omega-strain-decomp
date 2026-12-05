@@ -21,9 +21,9 @@ static inline void merge_flush_func_0014B100(void) {} /* merge_units */
 
 /* merge_units: begin func_0014B160 */
 #pragma push /* merge_units */
-typedef struct { float m[3][4]; } R_B160;
-typedef struct { __int128 q; } V_B160;
-typedef struct { float m[3][4]; V_B160 p; } M_B160;
+typedef struct R_B160 { float m[3][4]; } R_B160;
+typedef struct V_B160 { __int128 q; } V_B160;
+typedef struct M_B160 { float m[3][4]; V_B160 p; } M_B160;
 #pragma peephole off
 M_B160* cMatrix_ctor_cMatrixR_cVectorR(M_B160* self, R_B160* r, V_B160* p)
 {
@@ -190,8 +190,8 @@ static inline void merge_flush_func_0014B370(void) {}
 
 /* merge_units: begin func_0014B410 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int id; } Item_B410;
-typedef struct {
+typedef struct Item_B410 { char pad[0xC]; int id; } Item_B410;
+typedef struct NPC_B410 {
     char pad[0x90]; float f90;
     char pad2[0x141 - 0x94];
     unsigned char b0 : 1; unsigned char b1 : 1; unsigned char b2 : 1; unsigned char b3 : 1; unsigned char b4 : 1; unsigned char b5 : 3;
@@ -256,7 +256,7 @@ static inline void merge_flush_func_0014B470(void) {}
 
 /* merge_units: begin func_0014B550 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x118]; int prio; char pad2[0x22]; char state; } NPC;
+typedef struct NPC { char pad[0x118]; int prio; char pad2[0x22]; char state; } NPC;
 /* Sets the state when the given priority is at least the current one. */
 void cNPC_SetFireMode(NPC* n, char state, int prio) { if (prio >= n->prio) { n->state = state; n->prio = prio; } }
 static inline void merge_flush_func_0014B550(void) {} /* merge_units */
@@ -316,8 +316,8 @@ static inline void merge_flush_func_0014B600(void) {} /* merge_units */
 
 /* merge_units: begin func_0014B610 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2C]; unsigned char x2C; unsigned char x2D; unsigned char x2E; char pad2[0x3468 - 0x2F]; unsigned char x3468; } Ctl_B610;
-typedef struct {
+typedef struct Ctl_B610 { char pad[0x2C]; unsigned char x2C; unsigned char x2D; unsigned char x2E; char pad2[0x3468 - 0x2F]; unsigned char x3468; } Ctl_B610;
+typedef struct NPC_B610 {
     char pad[0x30]; Ctl_B610* ctl;
     char pad2[0x141 - 0x34];
     unsigned char b0 : 1; unsigned char b1 : 1; unsigned char b2 : 1; unsigned char b3 : 5;
@@ -339,8 +339,8 @@ static inline void merge_flush_func_0014B610(void) {} /* merge_units */
 
 /* merge_units: begin func_0014B680 */
 #pragma push /* merge_units */
-typedef struct { unsigned char b0 : 1; unsigned char b1 : 1; unsigned char flag : 1; } NpcBits;
-typedef struct { char pad[0x30]; void* owner; char pad2[0x10D]; NpcBits bits; } cNPC_0014B680;
+typedef struct NpcBits { unsigned char b0 : 1; unsigned char b1 : 1; unsigned char flag : 1; } NpcBits;
+typedef struct cNPC_0014B680 { char pad[0x30]; void* owner; char pad2[0x10D]; NpcBits bits; } cNPC_0014B680;
 
 extern unsigned char g_IsMultiplayer; /* networked game */
 extern unsigned char D_005721C0; /* is host */
@@ -411,7 +411,7 @@ static inline void merge_flush_func_0014B740(void) {}
 
 /* merge_units: begin func_0014B770 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB0]; int w0; int w1; } NPC_B770;
+typedef struct NPC_B770 { char pad[0xB0]; int w0; int w1; } NPC_B770;
 int cNPC_GetWeapon(NPC_B770* self, int which) { if ((unsigned char)which == 0) return self->w0; else return self->w1; }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0014B770(void) {}
@@ -420,8 +420,8 @@ static inline void merge_flush_func_0014B770(void) {}
 
 /* merge_units: begin func_0014B790 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int seed; char pad2[0x3524 - 0x10]; void* inv; } Ctl_NPCW;
-typedef struct { char pad[0x30]; Ctl_NPCW* ctl; char pad2[0xA4 - 0x34]; int burst; int burstCount; } NPC_W;
+typedef struct Ctl_NPCW { char pad[0xC]; int seed; char pad2[0x3524 - 0x10]; void* inv; } Ctl_NPCW;
+typedef struct NPC_W { char pad[0x30]; Ctl_NPCW* ctl; char pad2[0xA4 - 0x34]; int burst; int burstCount; } NPC_W;
 #if 0 /* merge_units */
 extern int cHuman_IsHoldingGun(Ctl_NPCW* c);
 #endif /* merge_units */
@@ -533,7 +533,7 @@ static inline void merge_flush_func_0014B8B0(void) {}
 
 /* merge_units: begin func_0014B9E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x84]; unsigned char cur; } Inv_B9E0;
+typedef struct Inv_B9E0 { char pad[0x84]; unsigned char cur; } Inv_B9E0;
 extern void cWeapon_SelectNext(Inv_B9E0* inv, int wrap);
 void cNPC_ChangeWeapon(NPC_W* self)
 {
@@ -581,10 +581,10 @@ static inline void merge_flush_func_0014BBD0(void) {}
 
 /* merge_units: begin func_0014BCB0 */
 #pragma push /* merge_units */
-typedef struct { int a0; int a4; int id; int ac; } Slot_BCB0;
-typedef struct { Slot_BCB0 s[8]; char pad[4]; unsigned char cur; } Inv_BCB0;
-typedef struct { char pad[0x3524]; Inv_BCB0* inv; } Ctl_BCB0;
-typedef struct { char pad[0x30]; Ctl_BCB0* ctl; } NPC_BCB0;
+typedef struct Slot_BCB0 { int a0; int a4; int id; int ac; } Slot_BCB0;
+typedef struct Inv_BCB0 { Slot_BCB0 s[8]; char pad[4]; unsigned char cur; } Inv_BCB0;
+typedef struct Ctl_BCB0 { char pad[0x3524]; Inv_BCB0* inv; } Ctl_BCB0;
+typedef struct NPC_BCB0 { char pad[0x30]; Ctl_BCB0* ctl; } NPC_BCB0;
 int cNPC_GetActiveWeapon(NPC_BCB0* self) { Inv_BCB0* inv = self->ctl->inv; if (inv->cur != 6) return inv->s[inv->cur].id; return -1; }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0014BCB0(void) {}
@@ -664,8 +664,8 @@ public:
     char pad2[0x48];
     void* x58;
 };
-typedef struct { char pad[0x78]; int x78; } Src_BD60;
-typedef struct { char pad[0x44]; int mode; char pad2[0xF0 - 0x48]; int xF0; int xF4; } NPC_BD60;
+typedef struct Src_BD60 { char pad[0x78]; int x78; } Src_BD60;
+typedef struct NPC_BD60 { char pad[0x44]; int mode; char pad2[0xF0 - 0x48]; int xF0; int xF4; } NPC_BD60;
 #if 0 /* merge_units */
 extern "C" void cStateMachine_ChangeState(int* mode, int m, int t);
 #endif /* merge_units */
@@ -753,8 +753,8 @@ struct Bits_0014BF00 {
     void set(int n) { w[n / 32] |= 1 << (n & 31); }
     void reset(int n) { w[n / 32] &= ~(1 << (n & 31)); }
 };
-typedef struct { char pad[0x7C]; int id; } Obj_0014BF00;
-typedef struct { char pad[0xBC]; Bits_0014BF00 bits; } NPC_0014BF00;
+typedef struct Obj_0014BF00 { char pad[0x7C]; int id; } Obj_0014BF00;
+typedef struct NPC_0014BF00 { char pad[0xBC]; Bits_0014BF00 bits; } NPC_0014BF00;
 extern "C" void cNPC_RemoveGroupFromPathRegion(NPC_0014BF00* self, Obj_0014BF00* o)
 {
     int id = o->id;
@@ -774,8 +774,8 @@ struct Bits_0014BF60 {
     void set(int n) { w[n / 32] |= 1 << (n & 31); }
     void reset(int n) { w[n / 32] &= ~(1 << (n & 31)); }
 };
-typedef struct { char pad[0x7C]; int id; } Obj_0014BF60;
-typedef struct { char pad[0xBC]; Bits_0014BF60 bits; } NPC_0014BF60;
+typedef struct Obj_0014BF60 { char pad[0x7C]; int id; } Obj_0014BF60;
+typedef struct NPC_0014BF60 { char pad[0xBC]; Bits_0014BF60 bits; } NPC_0014BF60;
 extern "C" void cNPC_AddGroupToPathRegion(NPC_0014BF60* self, Obj_0014BF60* o)
 {
     int id = o->id;
@@ -788,7 +788,7 @@ static inline void merge_flush_func_0014BF60(void) {}
 
 /* merge_units: begin func_0014BFB0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xBC]; int bits[8]; } S_BFB0;
+typedef struct S_BFB0 { char pad[0xBC]; int bits[8]; } S_BFB0;
 unsigned char cNPC_GroupInPathRegion(S_BFB0* self, int i)
 {
     unsigned char r = 1;

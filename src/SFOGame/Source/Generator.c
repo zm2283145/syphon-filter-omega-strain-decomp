@@ -32,7 +32,7 @@ static inline void merge_flush_func_0021C180(void) {} /* merge_units */
 #pragma opt_dead_assignments off
 #pragma opt_rotateloops off
 typedef struct { int x[4]; } __attribute__((aligned(16))) E16_C190;
-typedef struct { int pad; int size; E16_C190* data; } Vec_C190;
+typedef struct Vec_C190 { int pad; int size; E16_C190* data; } Vec_C190;
 E16_C190* std_vector_imp_cVector_erase(Vec_C190* v, E16_C190* first, E16_C190* last)
 {
     E16_C190* end;

@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char data[0xA0]; } TextObj;
-typedef struct { char pad[0xC]; void* target; void* enabled; int color; } Label412; /* 0x18 bytes */
+typedef struct TextObj { char data[0xA0]; } TextObj;
+typedef struct Label412 { char pad[0xC]; void* target; void* enabled; int color; } Label412; /* 0x18 bytes */
 
 extern void* std_basic_string_char_char_traits_char_c_str(Label412* label);
 extern int sprintf(char* buf, const char* fmt, ...);

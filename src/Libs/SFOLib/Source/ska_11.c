@@ -34,10 +34,10 @@ extern "C" void func_003ACD30(void* list, int flag); /* gsynth: defined below */
 #pragma cplusplus on
 
 struct Slot;
-typedef struct { void* vtable; char pad[0x20]; int value; char pad2[8]; } NMsg;
-typedef struct { int id; int target; } NLink;
-typedef struct { unsigned char active; char pad[3]; NLink links[6]; } NNotify;
-typedef struct { char pad[0x28]; unsigned char kind; char pad29[3]; int target; unsigned char sent; char pad31[3]; float value; } AMsg;
+typedef struct NMsg { void* vtable; char pad[0x20]; int value; char pad2[8]; } NMsg;
+typedef struct NLink { int id; int target; } NLink;
+typedef struct NNotify { unsigned char active; char pad[3]; NLink links[6]; } NNotify;
+typedef struct AMsg { char pad[0x28]; unsigned char kind; char pad29[3]; int target; unsigned char sent; char pad31[3]; float value; } AMsg;
 struct Slot {
     unsigned char active; unsigned char done; char pad2[0x1A]; unsigned char IsActive() const { return active; } unsigned char IsDone() const { return done; } int x1C[2];
     AMsg msg; AMsg msg2; NNotify notify; char padC8[0x18]; float cur; float end; int grp;
@@ -186,13 +186,13 @@ static inline void merge_flush_func_003AC6E0(void) {}
 #pragma cplusplus on
 
 /* Set the flag byte of every node's target in a list. */
-typedef struct { unsigned char pad[0x33]; unsigned char flag; } Tgt_3ACD30;
+typedef struct Tgt_3ACD30 { unsigned char pad[0x33]; unsigned char flag; } Tgt_3ACD30;
 typedef struct Node_3ACD30 { int pad0; struct Node_3ACD30* next; Tgt_3ACD30* target; } Node_3ACD30;
-typedef struct { Node_3ACD30* p; } It_3ACD30;
-typedef struct { int w[1]; } Raw_3ACD30;
+typedef struct It_3ACD30 { Node_3ACD30* p; } It_3ACD30;
+typedef struct Raw_3ACD30 { int w[1]; } Raw_3ACD30;
 
 extern "C" {
-void func_003ACDC0(Raw_3ACD30* out, void* list);
+void cConstLListIterator_cSkaPlaybackGroupPtr_ctor_cLListIteratorR(Raw_3ACD30* out, void* list);
 void cLListIterator_cSkaPlaybackGroupPtr_ctor(It_3ACD30* out, Raw_3ACD30* raw);
 void std_list_cSkaPlaybackGroupPtr_end(Raw_3ACD30* out, void* list);
 }
@@ -205,7 +205,7 @@ extern "C" void func_003ACD30(void* list, int flag)
     Raw_3ACD30 rawLast;
     Node_3ACD30* n;
     Node_3ACD30* end;
-    func_003ACDC0(&rawFirst, list);
+    cConstLListIterator_cSkaPlaybackGroupPtr_ctor_cLListIteratorR(&rawFirst, list);
     cLListIterator_cSkaPlaybackGroupPtr_ctor(&first, &rawFirst);
     n = first.p;
     std_list_cSkaPlaybackGroupPtr_end(&rawLast, list);

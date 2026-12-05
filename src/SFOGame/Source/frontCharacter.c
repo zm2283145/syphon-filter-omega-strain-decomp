@@ -1,10 +1,11 @@
 /*
- * main/frontCharacter: range (3 files, 00229EB0-0022A140)
+ * SFOGame/Source/frontCharacter: 5 files, 00229EB0-0022A200
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* headers shared by the blocks below */
+/* merge_units: begin func_00229EB0 */
+#pragma push /* merge_units */
 #include "types.h"
 #pragma push
 #pragma cplusplus on
@@ -14,8 +15,6 @@
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
 
-/* merge_units: begin func_00229EB0 */
-#pragma push /* merge_units */
 #pragma cplusplus on
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
@@ -81,7 +80,7 @@ extern "C" void CCI_Screen_ScreenCleanup(char * arg0) {
     cHuman_UnInitStatics();
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00229EB0(void) {}
+static inline void merge_flush_func_00229EB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00229EB0 */
 
@@ -103,14 +102,23 @@ int cArray_cString4_ctor(char * );
 #if 0 /* merge_units */
 int LoadIdleAnim();
 #endif /* merge_units */
+void LoadIdleAnim(void); /* merge_units */
 #define LoadIdleAnim() (LoadIdleAnim()) /* merge_units */
+
                                   
-int CCI_Screen_myTexWads(int, int);                            
+#if 0 /* merge_units */
+int CCI_Screen_myTexWads(int, int);
+#endif /* merge_units */
+struct PS0_0022A220; /* merge_units */
+void CCI_Screen_myTexWads(PS0_0022A220* arg0, int arg1); /* merge_units */
+#define CCI_Screen_myTexWads(a0, a1) (CCI_Screen_myTexWads((PS0_0022A220 *)(a0), (a1))) /* merge_units */
+                            
 extern char D_004A6320;
 #if 0 /* merge_units */
 extern char * D_004F77A0;
 #endif /* merge_units */
 #define D_004F77A0 (*(char **)&D_004F77A0) /* merge_units */
+
 
 }
 extern "C" void CCI_Screen_ScreenInit(int arg0, int arg1) {
@@ -134,10 +142,11 @@ extern "C" void CCI_Screen_ScreenInit(int arg0, int arg1) {
     LoadIdleAnim();
     CCI_Screen_myTexWads(arg0, arg1);
 }
-#undef LoadIdleAnim /* merge_units */
-#undef D_004F77A0 /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0022A040(void) {}
+#undef LoadIdleAnim /* merge_units */
+#undef CCI_Screen_myTexWads /* merge_units */
+#undef D_004F77A0 /* merge_units */
+static inline void merge_flush_func_0022A040(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022A040 */
 
@@ -146,13 +155,18 @@ static inline void merge_flush_func_0022A040(void) {}
 extern void cHuman_InitStatics(void);
 extern int cFileMan_EncodeFilename_charP_cFileIOP_bool(void* h, const char* name, int arg, int opt);
 extern void cSkaAnimationSet_AddAnimation_cFileManR(void* a, void* e);
+#if 0 /* merge_units */
 extern int cArray_cString4_PushBackActual(void* v, void* value);
+#endif /* merge_units */
+int cArray_cString4_PushBackActual(); /* merge_units */
+
 extern char D_004A6340[];
 extern char D_004A6360[];
 #if 0 /* merge_units */
 extern char* D_004F77A0;
 #endif /* merge_units */
 #define D_004F77A0 (*(char **)&D_004F77A0) /* merge_units */
+
 
 
 /* Loads the front-end idle animation and pushes an empty 4-char tag onto the character list. */
@@ -178,8 +192,79 @@ void LoadIdleAnim(void)
     cArray_cString4_PushBackActual(D_004F77A0 + 4, tag);
     cFileMan_dtor(&e, -1);
 }
-#undef D_004F77A0 /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0022A140(void) {}
+#undef D_004F77A0 /* merge_units */
+static inline void merge_flush_func_0022A140(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022A140 */
+
+/* merge_units: begin func_0022A200 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "frontCharacter_types.h"
+
+extern int std_vector_imp_cString4_insert(FcVec* v, int* pos, int n, int value);  /* vector insert */
+
+/* push_back(v, value) */
+int cArray_cString4_PushBackActual(FcVec* v, int value) {
+    return std_vector_imp_cString4_insert(v, v->data + v->count, 1, value);
+}
+static inline void merge_flush_func_0022A200(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022A200 */
+
+/* merge_units: begin func_0022A220 */
+#pragma push /* merge_units */
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+char * cHogList_Open();                   
+int cMan_ManInit();                                
+int Monster_LoadFaceHog(char *, char * );                        
+int cMan_LipSyncLoad(char * , char *);                       
+int Monster_LoadSwapRules(char *, char *);                          
+int Monster_LoadTexHog(char *, char * );                       
+int Monster_LoadParts(char *, char * );
+
+typedef struct PS0_0022A220 { char p0[4]; int f4; int f8; int fC; int f10; int f14; } PS0_0022A220;
+void CCI_Screen_myTexWads(PS0_0022A220 *arg0, int arg1) {
+    char * temp_a0;
+    char * temp_a1;
+    char * temp_a1_2;
+    char * temp_a1_3;
+
+    arg0->f4 = NULL;
+    arg0->f8 = NULL;
+    arg0->fC = NULL;
+    arg0->f10 = 0;
+    arg0->f14 = NULL;
+    Monster_LoadSwapRules(&g_AgentPartCache, "GAMEDATA\\FRONTEND\\SWAPIT.TBL");
+    arg0->f14 = (int)(cHogList_Open(arg1, "GAMEDATA\\FRONTEND\\MANTEX.HOG", 0, 0));
+    temp_a1 = (char *)(arg0->f14);
+    if (F_(temp_a1, 0x14C, unsigned char) != 0) {
+        Monster_LoadTexHog(&g_AgentPartCache, temp_a1);
+    }
+    arg0->f4 = (int)(cHogList_Open(arg1, "GAMEDATA\\FRONTEND\\MORPH.HOG", 0, 0));
+    temp_a1_2 = (char *)(arg0->f4);
+    if (F_(temp_a1_2, 0x14C, unsigned char) != 0) {
+        Monster_LoadFaceHog(&g_AgentPartCache, temp_a1_2);
+    }
+    arg0->f8 = (int)(cHogList_Open(arg1, "GAMEDATA\\FRONTEND\\MANSKM.HOG", 0, 0));
+    temp_a1_3 = (char *)(arg0->f8);
+    if (F_(temp_a1_3, 0x14C, unsigned char) != 0) {
+        Monster_LoadParts(&g_AgentPartCache, temp_a1_3);
+    }
+    cMan_ManInit();
+    arg0->fC = (int)(cHogList_Open(arg1, "GAMEDATA\\FRONTEND\\LIPS.HOG", 0, 0));
+    temp_a0 = (char *)(arg0->fC);
+    if (F_(temp_a0, 0x14C, unsigned char) != 0) {
+        cMan_LipSyncLoad(temp_a0, "cdrom0:GAMEDATA\\FRONTEND\\LIPS.BNK");
+    }
+}
+static inline void merge_flush_func_0022A220(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0022A220 */

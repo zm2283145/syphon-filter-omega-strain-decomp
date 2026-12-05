@@ -1,4 +1,4 @@
-typedef struct { unsigned int mt[625]; int mti; } MT1DC8;
+typedef struct MT1DC8 { unsigned int mt[625]; int mti; } MT1DC8;
 extern MT1DC8 D_00490910;
 extern void setNewSeed(int seed);
 #define hiBit(u)       ((u) & 0x80000000U)

@@ -9,7 +9,7 @@ typedef unsigned long u_long __attribute__((mode(DI)));
 typedef unsigned int u_int;
 typedef unsigned char u_char;
 
-typedef struct {
+typedef struct sceGsClear {
     u_long testa;
     u_long testaaddr;
     u_long prim;
@@ -86,10 +86,10 @@ int sceGsPutDrawEnv(unsigned long *tag)
 /* merge_units: begin func_00103418 */
 typedef int u_long128 __attribute__((mode(TI)));
 
-typedef struct { u_long FBP:9; u_long FBW:6; u_long PSM:5; u_long pad:12; u_long DBX:11; u_long DBY:11; u_long pad2:10; } sceGsDispfb;
-typedef struct { u_long FBP:9; u_long pad:7; u_long FBW:6; u_long pad2:2; u_long PSM:6; u_long pad3:2; u_long FBMSK:32; } sceGsFrame;
+typedef struct sceGsDispfb { u_long FBP:9; u_long FBW:6; u_long PSM:5; u_long pad:12; u_long DBX:11; u_long DBY:11; u_long pad2:10; } sceGsDispfb;
+typedef struct sceGsFrame { u_long FBP:9; u_long pad:7; u_long FBW:6; u_long pad2:2; u_long PSM:6; u_long pad3:2; u_long FBMSK:32; } sceGsFrame;
 
-typedef struct {
+typedef struct sceGsDispEnv {
     u_long pmode;
     u_long smode2;
     sceGsDispfb dispfb;
@@ -124,16 +124,16 @@ typedef struct {
     u_long REGS15:4;
 } sceGifTag __attribute__((aligned(16)));
 
-typedef struct {
+typedef struct sceGsDrawEnv1 {
     sceGsFrame frame1;
     u_long rest[15];
 } sceGsDrawEnv1;
 
-typedef struct {
+typedef struct sceGsClear_00103418 {
     u_long d[12];
 } sceGsClear_00103418;
 
-typedef struct {
+typedef struct sceGsDBuffDc {
     sceGsDispEnv disp[2];
     sceGifTag giftag0;
     sceGsDrawEnv1 draw0;
@@ -143,7 +143,7 @@ typedef struct {
     sceGsClear_00103418 clear1;
 } sceGsDBuffDc;
 
-typedef struct { short sceGsInterMode; short sceGsOutMode; short sceGsFFMode; short sceGsVersion; } sceGsGParam;
+typedef struct sceGsGParam { short sceGsInterMode; short sceGsOutMode; short sceGsFFMode; short sceGsVersion; } sceGsGParam;
 
 extern sceGsGParam *sceGsGetGParam(void);
 extern void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short dx, short dy);
@@ -210,7 +210,7 @@ int sceGsSwapDBuff(char *db, int field)
 /* merge_units: end func_001036B0 */
 
 /* merge_units: begin func_00103710 */
-typedef struct { short x0; short x2; int x4; int x8; } GsInfo3710;
+typedef struct GsInfo3710 { short x0; short x2; int x4; int x8; } GsInfo3710;
 #if 0 /* merge_units */
 extern GsInfo3710 *sceGsGetGParam(void);
 #endif /* merge_units */

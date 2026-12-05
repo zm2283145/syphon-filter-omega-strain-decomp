@@ -1,5 +1,5 @@
-typedef struct { int sock; char pad[0x24]; void *buf; char pad2[0xC]; unsigned short f38; char pad3[0xE]; unsigned int state; } RtCtx;
-typedef struct { int a[4]; } RtAddr;
+typedef struct RtCtx { int sock; char pad[0x24]; void *buf; char pad2[0xC]; unsigned short f38; char pad3[0xE]; unsigned int state; } RtCtx;
+typedef struct RtAddr { int a[4]; } RtAddr;
 extern int rt_comm_receive_from(int sock, RtAddr *addr, unsigned short *port, void *buf, unsigned short size, unsigned short *len);
 extern int rt_udp_process_message(RtCtx *c, RtAddr *addr, unsigned short port, unsigned short len);
 

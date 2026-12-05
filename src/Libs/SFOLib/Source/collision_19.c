@@ -20,7 +20,7 @@ int cMemMan_Deallocate();
 #pragma opt_propagation off
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
 typedef struct { char pad[0x60]; } __attribute__((aligned(16))) Bnd26;
-typedef struct {
+typedef struct Tri26 {
     V4 v[3];
     V4 n;
     char part40[0x10];
@@ -30,7 +30,7 @@ typedef struct {
     char pad53[0xD];
     int part60[4];
 } Tri26;
-typedef struct {
+typedef struct Q26 {
     unsigned char hit;
     V4 a;
     V4 b;

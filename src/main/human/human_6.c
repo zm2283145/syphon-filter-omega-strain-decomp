@@ -35,7 +35,7 @@ static inline void merge_flush_func_001BF240(void) {} /* merge_units */
 
 /* merge_units: begin func_001BF280 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x3C]; } G4_E3C;
+typedef struct G4_E3C { char pad[0x3C]; } G4_E3C;
 #if 0 /* merge_units */
 extern void cSplinedMotion_Scalar0To1_opAssign(G4_E3C* d, void* v);
 #endif /* merge_units */

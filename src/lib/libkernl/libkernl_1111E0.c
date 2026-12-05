@@ -16,7 +16,7 @@ void _sceFsSigSema(void)
 /* merge_units: end func_001111E0 */
 
 /* merge_units: begin func_001111F0 */
-typedef struct { int x0; int x4; } P11F0;
+typedef struct P11F0 { int x0; int x4; } P11F0;
 extern P11F0 D_004E5F80;
 extern volatile int D_004E5FC0;
 int D_0048623C = 0;
@@ -44,7 +44,7 @@ int scePowerOffHandler(int a, int b)
 /* merge_units: end func_001111F0 */
 
 /* merge_units: begin func_00111298 */
-typedef struct { void (*func)(void *); void *arg; } Cb11298;
+typedef struct Cb11298 { void (*func)(void *); void *arg; } Cb11298;
 #if 0 /* merge_units */
 extern void *D_004E5FC0;
 #endif /* merge_units */

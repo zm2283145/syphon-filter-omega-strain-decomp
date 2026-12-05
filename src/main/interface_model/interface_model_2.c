@@ -42,7 +42,7 @@ static inline void merge_flush_func_003F2970(void) {} /* merge_units */
 inline void* operator new(unsigned int, void* p) { return p; }
 struct E_3F29B0 { float x, y; E_3F29B0(const E_3F29B0& o) { x = o.x; y = o.y; } };
 struct Vec_3F29B0 { unsigned int cap; unsigned int count; E_3F29B0* data; };
-typedef struct { char pad[0xC]; void* stream; } Err_3F29B0;
+typedef struct Err_3F29B0 { char pad[0xC]; void* stream; } Err_3F29B0;
 extern "C" {
 extern Err_3F29B0* D_00489738;
 extern char D_004BE100[];

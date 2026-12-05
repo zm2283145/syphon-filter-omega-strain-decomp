@@ -35,8 +35,8 @@ struct SgArr {
     void Destroy() { void* d = data; AllocGuard g2; cMemMan_Deallocate(0, d, D_004A82B8, 0x12D); }
 };
 typedef struct SgNode { struct SgNode* prev; struct SgNode* next; void* e; } SgNode;
-typedef struct { SgNode* n; } SgIt;
-typedef struct { int pad; SgNode header; } SgList;
+typedef struct SgIt { SgNode* n; } SgIt;
+typedef struct SgList { int pad; SgNode header; } SgList;
 extern "C" {
 extern SgList D_004F83C0;
 extern SgList D_004F83E0;

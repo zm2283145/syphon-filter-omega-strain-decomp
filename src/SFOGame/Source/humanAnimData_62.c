@@ -23,7 +23,7 @@ static inline void merge_flush_func_00201E90(void) {} /* merge_units */
 
 /* merge_units: begin func_00201EA0 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char kind; char pad[11]; Vec4 rot; } MotionNode;
+typedef struct MotionNode { void* vtable; char kind; char pad[11]; Vec4 rot; } MotionNode;
 extern void* const D_004DFC50[];
 extern void cQuaternion_GetRotated(Vec4* out, Vec4* a, Vec4* b);
 extern void cQuaternion_ctor_cQuaternionR(Vec4* dst, Vec4* src);
@@ -44,8 +44,8 @@ static inline void merge_flush_func_00201EA0(void) {} /* merge_units */
 
 /* merge_units: begin func_00201EF0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z; } Vec3;
-typedef struct { float x, y, z, w; } Quat;
+typedef struct Vec3 { float x, y, z; } Vec3;
+typedef struct Quat { float x, y, z, w; } Quat;
 extern float COS(float);
 extern float SIN(float);
 

@@ -9,7 +9,7 @@
 #include "types.h"
 #include "human_types.h"
 
-typedef struct { unsigned int capacity; int unk4; unsigned int start; int* data; } Ring00198EF0;
+typedef struct Ring00198EF0 { unsigned int capacity; int unk4; unsigned int start; int* data; } Ring00198EF0;
 int* RingBuffer_At(Ring00198EF0* ring, unsigned int index); /* gsynth: defined below */
 #if 0 /* merge_units */
 void* func_00198F20(void* self); /* gsynth: defined below */
@@ -283,7 +283,7 @@ static inline void merge_flush_func_001990F0(void) {} /* merge_units */
 
 /* merge_units: begin func_00199190 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char base[0x20]; signed char value; signed char which; char pad26[2]; } Msg_199190;
+typedef struct Msg_199190 { void* vtable; char base[0x20]; signed char value; signed char which; char pad26[2]; } Msg_199190;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_199190* msg, void* name);
 #endif /* merge_units */

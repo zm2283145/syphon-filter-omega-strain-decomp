@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 #pragma cplusplus on
-typedef struct { int obj; int pad; } F8Elem_15D;
+typedef struct F8Elem_15D { int obj; int pad; } F8Elem_15D;
 struct F8It_15D {
     F8Elem_15D* p;
     bool operator==(const F8It_15D& o) const { return p == o.p; }
@@ -16,7 +16,7 @@ struct F8It_15D {
     F8It_15D& operator++() { p++; return *this; }
     int& operator*() const { return p->obj; }
 };
-typedef struct { char pad[0x64]; int flags; char list[4]; } F8Obj_15D;
+typedef struct F8Obj_15D { char pad[0x64]; int flags; char list[4]; } F8Obj_15D;
 extern "C" {
 F8Obj_15D* cAIPathData_GetNode(int self);
 F8Elem_15D* std_vector_imp_tNodeLink_begin_void_2(void* c);

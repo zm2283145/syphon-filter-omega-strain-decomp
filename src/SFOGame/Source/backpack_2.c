@@ -10,9 +10,9 @@
 extern unsigned char* D_005061D0;
 static inline void W8_002539B0(int v) { *D_005061D0++ = v; }
 static inline void W16_002539B0(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
-typedef struct { int a[4]; int b[4]; int x; int n; } Sub_002539B0;
-typedef struct { unsigned char id; char pad[3]; Sub_002539B0 s[5]; int count; unsigned char flag; char pad2[3]; } Ent_002539B0;
-typedef struct { char pad[0x64]; Ent_002539B0 e[3]; int count; int b; int c; int d; char pad2f0; unsigned char f; } S_002539B0;
+typedef struct Sub_002539B0 { int a[4]; int b[4]; int x; int n; } Sub_002539B0;
+typedef struct Ent_002539B0 { unsigned char id; char pad[3]; Sub_002539B0 s[5]; int count; unsigned char flag; char pad2[3]; } Ent_002539B0;
+typedef struct S_002539B0 { char pad[0x64]; Ent_002539B0 e[3]; int count; int b; int c; int d; char pad2f0; unsigned char f; } S_002539B0;
 void cBackpack_Pack(S_002539B0* p) {
     int i; Ent_002539B0* e; int j; Sub_002539B0* s; int k;
     W8_002539B0(p->count);

@@ -182,7 +182,7 @@ static inline void merge_flush_func_002722B0(void) {} /* merge_units */
 
 /* merge_units: begin func_002726F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; float f10; } Src_D640;
+typedef struct Src_D640 { char pad[0x10]; float f10; } Src_D640;
 typedef struct Ch_D640 {
     char pad[0x1C]; float f1C; float f20; float f24; float f28; float f2C; Src_D640* p30; float f34;
 } Ch_D640;

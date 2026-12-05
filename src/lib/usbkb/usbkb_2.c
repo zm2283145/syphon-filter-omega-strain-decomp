@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00222E38 */
-typedef struct { char pad[0x90]; int x90; int x94; void *x98; } KbState;
+typedef struct KbState { char pad[0x90]; int x90; int x94; void *x98; } KbState;
 extern int D_0048AB18;
 extern char D_004F5820[];
 extern char D_004F5880[];
@@ -34,7 +34,7 @@ int sceUsbKbGetInfo(void *info)
 /* merge_units: end func_00222E38 */
 
 /* merge_units: begin func_00222EE0 */
-typedef struct { unsigned int max; char pad[0x8C]; int x90; int x94; void *x98; } KbState_00222EE0;
+typedef struct KbState_00222EE0 { unsigned int max; char pad[0x8C]; int x90; int x94; void *x98; } KbState_00222EE0;
 #if 0 /* merge_units */
 extern unsigned char D_004F5880[];
 #endif /* merge_units */

@@ -264,7 +264,7 @@ static inline void merge_flush_func_00267F90(void) {} /* merge_units */
 
 /* merge_units: begin func_00268030 */
 #pragma push /* merge_units */
-typedef union { int i; void* p; } ScriptArg_00268030;
+typedef union ScriptArg_00268030 { int i; void* p; } ScriptArg_00268030;
 extern void* cNPC_SOBJ_convert(void* p);
 
 extern void nScriptUtils_SetCalloutLabel_cNPCP_charP_int_bool(void* obj, int label, int value, int flag);int Script_SetCalloutLabel_4(ScriptArg_00268030* args)

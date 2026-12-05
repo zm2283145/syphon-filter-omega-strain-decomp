@@ -1,5 +1,5 @@
-typedef struct { int type; int f4; int f8; char pad[6]; char name[0x10]; unsigned short port; char pad2[4]; } UpnpEnt;
-typedef struct { char pad[0x180]; void *h180; UpnpEnt *ent; } UpnpObj;
+typedef struct UpnpEnt { int type; int f4; int f8; char pad[6]; char name[0x10]; unsigned short port; char pad2[4]; } UpnpEnt;
+typedef struct UpnpObj { char pad[0x180]; void *h180; UpnpEnt *ent; } UpnpObj;
 extern int rt_udp_get_address(void *h, int key, char *name, unsigned short *port);
 extern int rt_p2p_get_peer_by_connection(UpnpObj *o, int key, int *out);
 extern void rt_udp_disconnect(void *h, int key);

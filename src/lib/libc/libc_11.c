@@ -9,21 +9,21 @@
 
 extern char D_00489738[];
 #if 0 /* merge_units */
-extern int func_0012AC90(int, int, int);
+extern int strtok_r(int, int, int);
 #endif /* merge_units */
-char * func_0012AC90(); /* merge_units */
+char * strtok_r(); /* merge_units */
 
 
-int func_0012AC70(int a0, int a1) {
+int strtok(int a0, int a1) {
     int tmp0;
 
     tmp0 = *(int*)D_00489738;
-    return func_0012AC90(a0, a1, (tmp0 + 92));
+    return strtok_r(a0, a1, (tmp0 + 92));
 }
 /* merge_units: end libc_12AC70 */
 
 /* merge_units: begin libc_12AC90 */
-char *func_0012AC90(char *s, const char *delim, char **lasts)
+char *strtok_r(char *s, const char *delim, char **lasts)
 {
     char *spanp;
     int c, sc;

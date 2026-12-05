@@ -50,7 +50,7 @@ int handler_endimage(void)
 
 /* merge_units: begin func_003F7060 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* base; int head; int count; int size; } T5EA0;
+typedef struct T5EA0 { int m0; void* base; int head; int count; int size; } T5EA0;
 extern volatile int D_0055C228;
 extern char D_0055C230[];
 extern char D_0055C290[];
@@ -143,8 +143,8 @@ int vblankHandler(void)
 typedef unsigned long u_long64;
 typedef unsigned int u_int;
 typedef __int128 u_long128;
-typedef struct { u_long128 q; } GTag;
-typedef struct { u_long128* cur; int a; int b; int c; } VifPk;
+typedef struct GTag { u_long128 q; } GTag;
+typedef struct VifPk { u_long128* cur; int a; int b; int c; } VifPk;
 extern int D_0053820C;
 extern int D_00538210;
 extern GTag D_004939F0;
@@ -227,7 +227,7 @@ u_long128* setImageTag(void* buf, u_long128* tex, int skip, int w, int h)
 
 /* merge_units: begin func_003F76C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x50004]; int count; } T76C0;
+typedef struct T76C0 { char pad[0x50004]; int count; } T76C0;
 int readBufEndGet(T76C0* t, int n)
 {
     int k = t->count < n ? t->count : n;
@@ -239,7 +239,7 @@ int readBufEndGet(T76C0* t, int n)
 
 /* merge_units: begin func_003F7710 */
 #pragma push /* merge_units */
-typedef struct { char data[0x50000]; int head; int count; int size; } T7710;
+typedef struct T7710 { char data[0x50000]; int head; int count; int size; } T7710;
 int readBufBeginGet(T7710* t, char** out)
 {
     int c = t->count;
@@ -252,7 +252,7 @@ int readBufBeginGet(T7710* t, char** out)
 
 /* merge_units: begin func_003F7770 */
 #pragma push /* merge_units */
-typedef struct { char data[0x50000]; int head; int count; int size; } T7770;
+typedef struct T7770 { char data[0x50000]; int head; int count; int size; } T7770;
 int readBufEndPut(T7770* t, int n)
 {
     int size = t->size;
@@ -266,7 +266,7 @@ int readBufEndPut(T7770* t, int n)
 
 /* merge_units: begin func_003F77F0 */
 #pragma push /* merge_units */
-typedef struct { char data[0x50000]; int head; int count; int size; } T77F0;
+typedef struct T77F0 { char data[0x50000]; int head; int count; int size; } T77F0;
 int readBufBeginPut(T77F0* t, char** out)
 {
     int f = t->size - t->count;
@@ -293,7 +293,7 @@ void readBufDelete(void) {
 
 /* merge_units: begin func_003F7840 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x50000]; int unk50000; int unk50004; int capacity; } BigBuf;
+typedef struct BigBuf { char pad[0x50000]; int unk50000; int unk50004; int capacity; } BigBuf;
 
 /* Resets the large buffer's counters and sets its capacity to 0x50000. */
 void readBufCreate(BigBuf* self)
@@ -307,8 +307,8 @@ void readBufCreate(BigBuf* self)
 
 /* merge_units: begin func_003F7870 */
 #pragma push /* merge_units */
-typedef struct { unsigned char volume; unsigned char a; unsigned char b; } PlayParams;
-typedef struct { int unk0; int active; char pad[8]; int cursor; } Stream3F7;
+typedef struct PlayParams { unsigned char volume; unsigned char a; unsigned char b; } PlayParams;
+typedef struct Stream3F7 { int unk0; int active; char pad[8]; int cursor; } Stream3F7;
 extern void snd_StreamSafeCdRead(int pos, int blocks, void* data, PlayParams* params);
 extern void snd_StreamSafeCdSync(int a);
 
@@ -335,7 +335,7 @@ int strFileRead(Stream3F7* s, void* data, int size)
 
 /* merge_units: begin func_003F78F0 */
 #pragma push /* merge_units */
-typedef struct { unsigned char active; char pad1[3]; int f4; int pad8; void* handle; int pad10; char sub[4]; } S78F0;
+typedef struct S78F0 { unsigned char active; char pad1[3]; int f4; int pad8; void* handle; int pad10; char sub[4]; } S78F0;
 extern void sceSifFreeIopHeap(void* h);
 extern void cFileMan_Close(void* p);
 int strFileClose(S78F0* s) {
@@ -514,8 +514,8 @@ int cMoviePlayer_PcmCallback(void* self, struct Hdr_F7BD0* h, char* ring)
 /* merge_units: begin func_003F7D90 */
 #pragma push /* merge_units */
 typedef unsigned long u64_7D90;
-typedef struct { char pad[8]; char* src; unsigned int len; long f10; long f18; } Pkt_7D90;
-typedef struct { char data[0x50008]; int end; } Ring_7D90;
+typedef struct Pkt_7D90 { char pad[8]; char* src; unsigned int len; long f10; long f18; } Pkt_7D90;
+typedef struct Ring_7D90 { char data[0x50008]; int end; } Ring_7D90;
 extern char D_0055C480[];
 extern void videoDecBeginPut(void* s, int* a, int* sz, int* b, int* bsz);
 extern void videoDecPutTs(void* s, long a, long b, int c, int n);
@@ -629,7 +629,7 @@ void cMoviePlayer_SwitchThread(void)
 
 /* merge_units: begin func_003F8000 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Ply3F8000 {
     char pad[0x188];
     int f188;
     int f18C;
@@ -642,8 +642,8 @@ typedef struct {
     unsigned char f235;
     unsigned char f236;
 } Ply3F8000;
-typedef struct { char pad[8]; int f8; } Hdr3F8000;
-typedef struct { char pad[0x50008]; int f50008; } Buf3F8000;
+typedef struct Hdr3F8000 { char pad[8]; int f8; } Hdr3F8000;
+typedef struct Buf3F8000 { char pad[0x50008]; int f50008; } Buf3F8000;
 #if 0 /* merge_units */
 extern char D_0055C540[];
 #endif /* merge_units */
@@ -658,8 +658,8 @@ void RotateThreadReadyQueue(int n);
 void videoDecSetState(char* p, int n);
 void videoDecAbort(char* p);
 int voBufIsFull(char* p);
-void func_003F6A20(char* p);
-int func_003F6A90(char* p);
+void audioDecSendToIOP(char* p);
+int audioDecIsPreset(char* p);
 void audioDecStart(char* p);
 void audioDecResume(char* p);
 void audioDecPause(char* p);
@@ -728,9 +728,9 @@ void cMoviePlayer_ReadMpeg(Ply3F8000* self, Hdr3F8000* hdr, Buf3F8000* buf, void
             readBufEndGet(buf, n);
             self->f18C -= n;
         }
-        func_003F6A20(D_0055C540);
+        audioDecSendToIOP(D_0055C540);
         if (!self->f230 && voBufIsFull(D_0055C460)) {
-            int ok = self->f236 ? func_003F6A90(D_0055C540) : 1;
+            int ok = self->f236 ? audioDecIsPreset(D_0055C540) : 1;
             if (ok) {
                 startDisplay(1);
                 if (self->f236) audioDecStart(D_0055C540);

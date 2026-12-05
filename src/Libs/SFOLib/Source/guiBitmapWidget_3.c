@@ -40,9 +40,9 @@ static inline void merge_flush_GenInfoObject_43C810(void) {} /* merge_units */
 
 /* merge_units: begin func_0043C890 */
 #pragma push /* merge_units */
-typedef struct { unsigned int word; unsigned int length; char* data; } Str_43C890;
-typedef struct { char* p; } It_43C890;
-typedef struct { char pad[0x14]; unsigned short flags; char pad16[0x32]; int h48; int f4C; Str_43C890 name; } O_43C890;
+typedef struct Str_43C890 { unsigned int word; unsigned int length; char* data; } Str_43C890;
+typedef struct It_43C890 { char* p; } It_43C890;
+typedef struct O_43C890 { char pad[0x14]; unsigned short flags; char pad16[0x32]; int h48; int f4C; Str_43C890 name; } O_43C890;
 #if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str_43C890* s, char* c);
 #endif /* merge_units */
@@ -124,8 +124,8 @@ static inline void merge_flush_func_0043C890(void) {} /* merge_units */
 
 /* merge_units: begin func_0043CA20 */
 #pragma push /* merge_units */
-typedef struct { int words[3]; } String;
-typedef struct { char pad[0x48]; int handle; int unk4C; String name; } Obj;
+typedef struct String { int words[3]; } String;
+typedef struct Obj { char pad[0x48]; int handle; int unk4C; String name; } Obj;
 #if 0 /* merge_units */
 extern void* g_TextureMgr;
 #endif /* merge_units */
@@ -243,8 +243,8 @@ static inline void merge_flush_func_0043CAA0(void) {} /* merge_units */
 
 /* merge_units: begin func_0043CB90 */
 #pragma push /* merge_units */
-typedef struct { char unused; } Alloc0043CB90; /* empty allocator object passed by value */
-typedef struct { int w0, w4, w8; } Str0043CB90;
+typedef struct Alloc0043CB90 { char unused; } Alloc0043CB90; /* empty allocator object passed by value */
+typedef struct Str0043CB90 { int w0, w4, w8; } Str0043CB90;
 extern int strlen(const char* s);
 extern void std_basic_string_char_char_traits_char_reserve(Str0043CB90* str, int n);
 extern void std_basic_string_char_char_traits_char_do_replace(Str0043CB90* str, int pos, int count, const char* first, const char* last, Alloc0043CB90 alloc);
@@ -265,16 +265,16 @@ static inline void merge_flush_func_0043CB90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043CB90 */
 
-/* merge_units: begin func_0043CC10 */
+/* merge_units: begin String_Replace_43CC10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "string_replace_range.h"
 
 extern "C" { char D_004C0020[] = "basic_string: out_of_range"; char D_004C0040[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_0043CC10, D_004C0020, D_004C0040, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_004976A8, D_004976B0, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_43CC10, D_004C0020, D_004C0040, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_004976A8, D_004976B0, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 static inline void merge_flush_func_0043CC10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0043CC10 */
+/* merge_units: end String_Replace_43CC10 */
 
 /* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_2 */
 #pragma push /* merge_units */

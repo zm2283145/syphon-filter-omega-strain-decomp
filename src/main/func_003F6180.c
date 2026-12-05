@@ -4,7 +4,7 @@
  * block per channel from the stream ring into the SPU staging buffer (ADPCM loop flags set at
  * the ring start/end) and DMA it to the IOP. */
 
-typedef struct { void* src; void* dest; int size; int attr; } Dma6180;
+typedef struct Dma6180 { void* src; void* dest; int size; int attr; } Dma6180;
 
 typedef struct Strm6180 {
     int state;
@@ -25,8 +25,8 @@ typedef struct Strm6180 {
 } Strm6180;
 
 extern unsigned char D_0055C110[];
-extern int func_003A6BD0(void);
-extern void func_003A6BE0(int n, int at);
+extern int snd_GetMovieNAX(void);
+extern void snd_UpdateMovieADPCM(int n, int at);
 extern void FlushCache(int);
 extern int sceSifSetDma(Dma6180*, int);
 extern int sceSifDmaStat(int);
@@ -58,7 +58,7 @@ void func_003F6180(Strm6180* s)
         room = 0x1000 - s->sent;
         break;
     case 2:
-        room = (func_003A6BD0() - s->spu + 0x1000) & 0xFFF;
+        room = (snd_GetMovieNAX() - s->spu + 0x1000) & 0xFFF;
         break;
     case 3:
         return;
@@ -97,7 +97,7 @@ void func_003F6180(Strm6180* s)
                     id = SendDma(&t);
                     while (sceSifDmaStat(id) >= 0) {
                     }
-                    func_003A6BE0(0x100, at);
+                    snd_UpdateMovieADPCM(0x100, at);
                 }
                 i++;
                 off += 0x1000;

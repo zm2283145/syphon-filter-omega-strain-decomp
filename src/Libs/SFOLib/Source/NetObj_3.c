@@ -53,7 +53,7 @@ static inline void merge_flush_func_003FBEC0(void) {}
 /* merge_units: begin func_003FBF40 */
 #pragma push /* merge_units */
 /* map<int, {int, int}>::operator[] with value {0, -2} */
-typedef struct { int key; int a; int b; } PBF40;
+typedef struct PBF40 { int key; int a; int b; } PBF40;
 DEFINE_INT_MAP_SUBSCRIPT(std_tree_pair_int_value_compare_cAllocator_pair_find_or_insert_intR_2, PBF40, std_tree_pair_int_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR_3, (v.a = 0, v.b = -2))
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003FBF40(void) {}

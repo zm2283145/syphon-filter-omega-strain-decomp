@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_00313870 */
-typedef struct { int n; char pad[0xFC]; } G7Slot;
-typedef struct { int a; int b; int head; int c; int d; G7Slot slot[64]; } G7Ring;
+typedef struct G7Slot { int n; char pad[0xFC]; } G7Slot;
+typedef struct G7Ring { int a; int b; int head; int c; int d; G7Slot slot[64]; } G7Ring;
 int GetAvailableBytes(G7Ring* r)
 {
     int sum = 0;
@@ -94,7 +94,7 @@ int GetSequenceData(Ring* r, void** out, char* dst, u32 len)
 /* merge_units: end func_003138C0 */
 
 /* merge_units: begin func_00313A20 */
-typedef struct { int w[21]; int tail[3]; } Blk3A20;
+typedef struct Blk3A20 { int w[21]; int tail[3]; } Blk3A20;
 static Blk3A20 D_004913D0 = { { 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0 }, { 0, 0, 0 } };
 #if 0 /* merge_units */
 extern void endianTest(int *p);
@@ -109,7 +109,7 @@ void SHAInit(Blk3A20 *p)
 /* merge_units: end func_00313A20 */
 
 /* merge_units: begin medius_313AE8 */
-typedef struct {
+typedef struct Ctx3AE8 {
     unsigned char buf[0x40];
     unsigned char state[0x14];
     int order;
@@ -167,7 +167,7 @@ void SHAUpdate(Ctx3AE8 *c, unsigned char *data, unsigned int len)
 /* merge_units: end medius_313AE8 */
 
 /* merge_units: begin medius_313C80 */
-typedef struct {
+typedef struct Ctx3C80 {
     unsigned char buf[0x38];
     unsigned int lenHi;
     unsigned int lenLo;
@@ -232,7 +232,7 @@ void endianTest(int *out)
 /* merge_units: end func_00313D90 */
 
 /* merge_units: begin func_00313DB8 */
-typedef struct { char pad[0x18]; unsigned int count; char pad2[0xA4 - 0x1C]; int sock; char pad3[0xFC - 0xA8]; int ids[64]; unsigned char busy; char pad4[3]; unsigned int cur; } Obj3DB8;
+typedef struct Obj3DB8 { char pad[0x18]; unsigned int count; char pad2[0xA4 - 0x1C]; int sock; char pad3[0xFC - 0xA8]; int ids[64]; unsigned char busy; char pad4[3]; unsigned int cur; } Obj3DB8;
 extern short D_00491432;
 extern unsigned char D_00491430;
 #if 0 /* merge_units */
@@ -264,7 +264,7 @@ int NetIStreamMediaJoinChannel(int id, unsigned int idx)
 /* merge_units: end func_00313DB8 */
 
 /* merge_units: begin func_00313E70 */
-typedef struct { char pad[0x18]; unsigned int count; char pad2[0xA4 - 0x1C]; int sock; char pad3[0xFC - 0xA8]; int ids[64]; unsigned char busy; } Obj3E70;
+typedef struct Obj3E70 { char pad[0x18]; unsigned int count; char pad2[0xA4 - 0x1C]; int sock; char pad3[0xFC - 0xA8]; int ids[64]; unsigned char busy; } Obj3E70;
 #if 0 /* merge_units */
 extern int NetStreamMediaGetValidInfo(int id, Obj3E70 **out);
 #endif /* merge_units */
@@ -290,8 +290,8 @@ int NetIStreamMediaQuitChannel(int id, unsigned int idx)
 /* merge_units: end func_00313E70 */
 
 /* merge_units: begin func_00313F18 */
-typedef struct { int id; unsigned int idx; int val; } Res3F18;
-typedef struct {
+typedef struct Res3F18 { int id; unsigned int idx; int val; } Res3F18;
+typedef struct Obj3F18 {
     char pad[0x18];
     unsigned int count;
     char pad2[0xA4 - 0x1C];

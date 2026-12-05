@@ -309,7 +309,7 @@ static inline void merge_flush_func_003C01B0(void) {} /* merge_units */
 
 /* merge_units: begin func_003C01E0 */
 #pragma push /* merge_units */
-typedef struct { int a; float b; } A1_P1;
+typedef struct A1_P1 { int a; float b; } A1_P1;
 int func_003C01E0(A1_P1* p, float x) { return p->b <= x; }
 static inline void merge_flush_func_003C01E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -329,7 +329,7 @@ static inline void merge_flush_func_003C0200(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_003C0220;
 static inline void Q0220(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory"); }
-typedef struct {
+typedef struct ColQuery {
     char pad0[0x80];
     V4_003C0220 v80;
     char pad90[0xF0 - 0x90];

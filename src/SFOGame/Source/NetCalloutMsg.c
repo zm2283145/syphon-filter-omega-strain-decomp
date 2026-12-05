@@ -7,7 +7,7 @@
 /* merge_units: begin GuiEquipmentModify_2C5270 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct {
+typedef struct Cfg5270 {
     unsigned char a, b, c;
     int d;
     int e;

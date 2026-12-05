@@ -201,17 +201,17 @@ static inline void merge_flush_func_00334790(void) {}
 
 /* merge_units: begin func_00335070 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct O_3351E0 {
     char pad0[8];
     int v[(0xB00 - 8) / 4];
     unsigned char* flags;
 } O_3351E0;
 void cAgentData_UpdateRatings(O_3351E0* o, int force); /* gsynth: defined below */
-typedef struct { char pad[0xB08]; unsigned int bits[1]; } A352C0;
+typedef struct A352C0 { char pad[0xB08]; unsigned int bits[1]; } A352C0;
 void cAgentData_UnlockPrize(A352C0* self, int id); /* gsynth: defined below */
-typedef struct { char p0[4]; int count; unsigned char* data; } B335350;
-typedef struct { unsigned char state; char p1[3]; B335350 b; } P335350;
-typedef struct { char p0[0x10]; int arg; } Q335350;
+typedef struct B335350 { char p0[4]; int count; unsigned char* data; } B335350;
+typedef struct P335350 { unsigned char state; char p1[3]; B335350 b; } P335350;
+typedef struct Q335350 { char p0[0x10]; int arg; } Q335350;
 void cAgentData_UpdateAchievement(void* self, P335350* p, Q335350* q, int force); /* gsynth: defined below */
 #pragma opt_strength_reduction off
 
@@ -321,7 +321,7 @@ static inline void merge_flush_func_00335070(void) {}
 /* merge_units: begin func_003351E0 */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
-typedef struct {
+typedef struct E_3351E0 {
     char pad0[8];
     unsigned char idx;
     char pad9[7];
@@ -360,7 +360,7 @@ static inline void merge_flush_func_003351E0(void) {}
 
 /* merge_units: begin func_003352C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x80]; char name[1]; } W352C0;
+typedef struct W352C0 { char pad[0x80]; char name[1]; } W352C0;
 
 extern void* g_WeaponDatabase;
 extern W352C0* cWeaponDB_GetEntry(void* db, int id);

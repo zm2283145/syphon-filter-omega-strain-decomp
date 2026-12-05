@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00113138 */
-typedef struct { int sem,out,size,arg;unsigned char name[1024]; } PathReq;
+typedef struct PathReq { int sem,out,size,arg;unsigned char name[1024]; } PathReq;
 extern int D_0048623C,D_004E5440;
 extern char D_004E4800[];
 extern char D_004E5F00[];
@@ -30,7 +30,7 @@ int sceGetstat(unsigned char *name,int arg){
 /* merge_units: end func_00113138 */
 
 /* merge_units: begin func_001132D8 */
-typedef struct { int sem,out,size,arg;char info[64];unsigned char name[1024]; } PathReq_001132D8;
+typedef struct PathReq_001132D8 { int sem,out,size,arg;char info[64];unsigned char name[1024]; } PathReq_001132D8;
 extern void sceSifWriteBackDCache(void *,int);
 int sceChstat(unsigned char *name,void *info,int arg){
  int sem[8],out,n,id,status;PathReq_001132D8 *req=(PathReq_001132D8 *)D_004E4800;
@@ -53,7 +53,7 @@ int sceChstat(unsigned char *name,void *info,int arg){
 /* merge_units: end func_001132D8 */
 
 /* merge_units: begin func_00113518 */
-typedef struct { int sem,out,size;signed char name[1024],name2[1024]; } PathReq_00113518;
+typedef struct PathReq_00113518 { int sem,out,size;signed char name[1024],name2[1024]; } PathReq_00113518;
 int sceRename(unsigned char *name,unsigned char *name2){
  int sem[8],out,n,id,status;PathReq_00113518 *req=(PathReq_00113518 *)D_004E4800;
  _sceFsWaitS(17);
@@ -94,7 +94,7 @@ int sceChdir(int a0) {
 /* merge_units: end libkernl_113708 */
 
 /* merge_units: begin func_00113728 */
-typedef struct { int sem,out,size,pad,arg;signed char name[1024]; } PathReq_00113728;
+typedef struct PathReq_00113728 { int sem,out,size,pad,arg;signed char name[1024]; } PathReq_00113728;
 int sceSync(unsigned char *name,int arg){
  int sem[8],out,n,id,status;PathReq_00113728 *req=(PathReq_00113728 *)D_004E4800;
  _sceFsWaitS(19);
@@ -114,7 +114,7 @@ int sceSync(unsigned char *name,int arg){
 /* merge_units: end func_00113728 */
 
 /* merge_units: begin func_001138C0 */
-typedef struct { int sem,out,size;signed char name[1024],name2[1024];unsigned char payload[1024];int mode,len; } PathReq_001138C0;
+typedef struct PathReq_001138C0 { int sem,out,size;signed char name[1024],name2[1024];unsigned char payload[1024];int mode,len; } PathReq_001138C0;
 int sceMount(unsigned char *name,unsigned char *name2,int mode,unsigned char *payload,int len){
  int sem[8],out,n,id,status;PathReq_001138C0 *req=(PathReq_001138C0 *)D_004E4800;
  _sceFsWaitS(20);

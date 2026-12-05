@@ -36,7 +36,7 @@ static inline void merge_flush_func_00415870(void) {} /* merge_units */
 
 /* merge_units: begin func_004158C0 */
 #pragma push /* merge_units */
-typedef struct { char p[0x14]; unsigned short flags; char p16[0x3B]; unsigned char b51; unsigned char b52; } W4158C0;
+typedef struct W4158C0 { char p[0x14]; unsigned short flags; char p16[0x3B]; unsigned char b51; unsigned char b52; } W4158C0;
 extern void cUSBKeybd_Init(void* p);
 extern void cUSBKeybd_SetKeyMode(void* p);
 void GuiCanvas_Activate(W4158C0* w, int on)
@@ -201,7 +201,7 @@ static inline void merge_flush_func_00415B20(void) {} /* merge_units */
 
 /* merge_units: begin func_00415B60 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } Ent415B60;
+typedef struct Ent415B60 { char pad[0x14]; unsigned short flags; } Ent415B60;
 extern void GuiWidget_SendChildrenMessage(Ent415B60* e, int kind, int v, int z);
 void GuiCanvas_AdvanceAnimations(Ent415B60* e, float v)
 {
@@ -360,8 +360,8 @@ public:
     virtual void s23();
     virtual void s24(int);
 };
-typedef struct { char pad[8]; int arg; } N415F00;
-typedef struct { void* vt; char p0[0x24]; int count; N415F00* head; char p1[0x54 - 0x30]; char sub[4]; } T415F00;
+typedef struct N415F00 { char pad[8]; int arg; } N415F00;
+typedef struct T415F00 { void* vt; char p0[0x24]; int count; N415F00* head; char p1[0x54 - 0x30]; char sub[4]; } T415F00;
 extern "C" {
 extern "C" void GuiCanvas_GetClassName();
 extern "C" void GuiCanvas_IsType();
@@ -548,9 +548,9 @@ static inline void merge_flush_func_00416660(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end alloc_ptr_node_cAllocator_node_dtor_void_3 */
 
-/* merge_units: begin func_00416740 */
+/* merge_units: begin details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_13 */
 #pragma push /* merge_units */
-void* func_00416740(char* self) {
+void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_13(char* self) {
     return self + 4;
 }
 
@@ -561,4 +561,4 @@ List* func_00416750(List* l) {
 }
 static inline void merge_flush_func_00416740(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00416740 */
+/* merge_units: end details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_13 */

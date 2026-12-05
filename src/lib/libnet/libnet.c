@@ -64,7 +64,7 @@ int libnetb_get_valid_data_header_ptr(Ctx *c, Blk **out, unsigned char *flag)
 /* merge_units: end func_0034A6E8 */
 
 /* merge_units: begin func_0034A7A8 */
-typedef struct { char pad[0x30]; int bufsize; } NetCd_7A8;
+typedef struct NetCd_7A8 { char pad[0x30]; int bufsize; } NetCd_7A8;
 extern int scePrintf(const char *fmt, ...);
 extern int sceSifMCallRpc(void *cd, unsigned int fno, unsigned int mode, void *send, int ssize, void *recv, int rsize, void *end, void *edata);
 int Libnet_CallRpc(NetCd_7A8 *cd, int fno, void *buf, int ssize, int rsize)
@@ -83,7 +83,7 @@ int Libnet_CallRpc(NetCd_7A8 *cd, int fno, void *buf, int ssize, int rsize)
 /* merge_units: end func_0034A7A8 */
 
 /* merge_units: begin func_0034A828 */
-typedef struct { char pad[0x30]; int bufsize; } NetCd_828;
+typedef struct NetCd_828 { char pad[0x30]; int bufsize; } NetCd_828;
 extern void *memcpy(void *d, const void *s, unsigned int n);
 int MemcpyD(NetCd_828 *cd, char *buf, int idx, void *src, int len)
 {
@@ -96,7 +96,7 @@ int MemcpyD(NetCd_828 *cd, char *buf, int idx, void *src, int len)
 /* merge_units: end func_0034A828 */
 
 /* merge_units: begin func_0034A880 */
-typedef struct { char pad[0x30]; int bufsize; } NetCd_880;
+typedef struct NetCd_880 { char pad[0x30]; int bufsize; } NetCd_880;
 int MemcpyS(NetCd_880 *cd, void *dst, char *buf, int idx, int len)
 {
     int room = cd->bufsize - idx * 4;
@@ -108,7 +108,7 @@ int MemcpyS(NetCd_880 *cd, void *dst, char *buf, int idx, int len)
 /* merge_units: end func_0034A880 */
 
 /* merge_units: begin func_0034A8D8 */
-typedef struct { char pad[0x30]; int bufsize; } NetCd_8D8;
+typedef struct NetCd_8D8 { char pad[0x30]; int bufsize; } NetCd_8D8;
 extern unsigned int strlen(const char *s);
 extern char *Libc_Strcpy(char *d, const char *s);
 int StrcpyD(NetCd_8D8 *cd, char *buf, int idx, char *s)
@@ -872,7 +872,7 @@ int sceInetCtlGetState(void *cd, unsigned int *buf, unsigned int a, unsigned int
 
 /* merge_units: begin func_0034B710 */
 extern int sceSifMBindRpcParam(void *cd, unsigned int num, int mode, unsigned int bufsize, unsigned int stacksize, int prio);
-typedef struct { char pad[0x24]; void *serve; } NetCd34B710;
+typedef struct NetCd34B710 { char pad[0x24]; void *serve; } NetCd34B710;
 int sceLibnetInitialize(NetCd34B710 *cd, unsigned int bufsize, unsigned int stacksize, int prio)
 {
     int i;

@@ -1,5 +1,5 @@
-typedef struct { int a; int b; char pad[0xF8]; } ScfSlot;
-typedef struct { int f0; int f4; int f8; int fC; ScfSlot slot[64]; } ScfSlotTbl;
+typedef struct ScfSlot { int a; int b; char pad[0xF8]; } ScfSlot;
+typedef struct ScfSlotTbl { int f0; int f4; int f8; int fC; ScfSlot slot[64]; } ScfSlotTbl;
 void InitSequence(ScfSlotTbl *t)
 {
     unsigned int i;

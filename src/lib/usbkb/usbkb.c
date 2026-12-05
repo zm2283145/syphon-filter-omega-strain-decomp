@@ -8,18 +8,18 @@
 #include "ee_kernel_types.h"
 #include "sif_rpc_types.h"
 
-typedef struct {
+typedef struct KbEnt {
     int f0; int f4; int f8; int raw;
     int state; int cnt; int delay; int interval;
     unsigned short last; unsigned short buf[4]; short pad;
     int wr; int rd; int count;
 } KbEnt;
-typedef struct {
+typedef struct KbCtx {
     int max; KbEnt* ents; int led; int mkey; int len;
     char pad[0x9C - 0x14];
     int handler;
 } KbCtx;
-typedef struct { int max_connect; int now_connect; int info; unsigned char status[0x84]; } KbInfo;
+typedef struct KbInfo { int max_connect; int now_connect; int info; unsigned char status[0x84]; } KbInfo;
 
 extern KbCtx D_004F5780;
 extern SifRpcClientData D_004F5820;

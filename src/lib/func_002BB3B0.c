@@ -1,4 +1,4 @@
-typedef struct { int a; int b; int c; } G;
+typedef struct G { int a; int b; int c; } G;
 extern int D_00518200[];
 extern int _sceMcCoreReadPage2(int, int *, int, int, int);
 int _sceMcpMakeSpecoutBlock(int idx, G *g, int *out)

@@ -9,7 +9,7 @@
 
 /* merge_units: begin func_003C0B30 */
 #pragma push /* merge_units */
-typedef struct { long long a; int b; } S;
+typedef struct S { long long a; int b; } S;
 /* Stores an 8-byte value and an int. */
 void cCollisionModel_EdgeLocator_Set(S* dst, long long* src, int b) { dst->a = *src; dst->b = b; }
 /* merge_units: generate this block's code under its own pragmas */
@@ -38,8 +38,8 @@ static inline void merge_flush_func_003C0B40(void) {}
 
 /* merge_units: begin func_003C0B50 */
 #pragma push /* merge_units */
-typedef struct { char pad[3]; unsigned char format; char pad2[0x14]; int offset; } ImageHdr;
-typedef struct { int unk0; ImageHdr** image; } ImageRef;
+typedef struct ImageHdr { char pad[3]; unsigned char format; char pad2[0x14]; int offset; } ImageHdr;
+typedef struct ImageRef { int unk0; ImageHdr** image; } ImageRef;
 extern unsigned char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_5(ImageHdr* hdr, int* offset);
 
 /* Reads one texel byte at (x, y) from an image whose row stride depends on its format. */
@@ -75,10 +75,10 @@ static inline void merge_flush_func_003C0B50(void) {}
 
 /* merge_units: begin func_003C0C10 */
 #pragma push /* merge_units */
-typedef struct { char pad[3]; unsigned char format; char pad2[0x14]; int data; } Obj3C0;
-char* cCollisionModel_Data_GetFace(Obj3C0* o, int idx); /* gsynth: defined below */int cCollisionModel_EdgeId_FaceIndex(char* self); /* gsynth: defined below */typedef struct { int unk0; unsigned short verts[1]; } TriData;
-typedef struct { void* mesh; } MeshRef;
-typedef struct { int unk0; MeshRef* ref; } ColTri;
+typedef struct Obj3C0 { char pad[3]; unsigned char format; char pad2[0x14]; int data; } Obj3C0;
+char* cCollisionModel_Data_GetFace(Obj3C0* o, int idx); /* gsynth: defined below */int cCollisionModel_EdgeId_FaceIndex(char* self); /* gsynth: defined below */typedef struct TriData { int unk0; unsigned short verts[1]; } TriData;
+typedef struct MeshRef { void* mesh; } MeshRef;
+typedef struct ColTri { int unk0; MeshRef* ref; } ColTri;
 extern void cCollisionModel_EdgeId_GetIndicesIntoFaceVertexList(void* ctx, int* a, int* b, int* c);
 #if 0 /* merge_units */
 extern int cCollisionModel_EdgeId_FaceIndex(void* ctx);

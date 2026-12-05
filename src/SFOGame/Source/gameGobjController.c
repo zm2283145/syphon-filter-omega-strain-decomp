@@ -258,7 +258,7 @@ static inline void merge_flush_func_0022F2A0(void) {} /* merge_units */
 #include "npc_auth.h"
 #include "vslot_pad.h"
 
-typedef struct { char pad[0x30]; void* net; char pad34[4]; float skill; } Npc0022F2D0;
+typedef struct Npc0022F2D0 { char pad[0x30]; void* net; char pad34[4]; float skill; } Npc0022F2D0;
 void cGameGobjController_SetSkill_float_2(Npc0022F2D0* self, float skill)
 {
     self->skill = skill;
@@ -274,7 +274,7 @@ static inline void merge_flush_func_0022F2D0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 /* cGameGobjController_Enemy_cGOBJP: true when this controller's team treats `other`'s team as an enemy */
-typedef struct { unsigned char enemy : 1; unsigned char rest : 7; } IsEnRel;
+typedef struct IsEnRel { unsigned char enemy : 1; unsigned char rest : 7; } IsEnRel;
 struct IsEnCtrl {
     VPAD16(a) VPAD8(b)
     virtual int GetTeam();

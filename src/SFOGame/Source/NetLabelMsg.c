@@ -47,8 +47,8 @@ static inline void merge_flush_func_002D2530(void) {} /* merge_units */
 /* merge_units: begin func_002D2650 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } Msg_2D2650;
-typedef struct { char pad0[8]; signed char b8; char pad9[3]; int wC; int k10; int k14; } Pkt_2D2650;
+typedef struct Msg_2D2650 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } Msg_2D2650;
+typedef struct Pkt_2D2650 { char pad0[8]; signed char b8; char pad9[3]; int wC; int k10; int k14; } Pkt_2D2650;
 extern "C" {
 extern unsigned char D_005723C8;
 extern unsigned char D_005721D0;
@@ -139,8 +139,8 @@ static inline void merge_flush_func_002D2850(void) {} /* merge_units */
 
 /* merge_units: begin func_002D2920 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1C]; int flags; char pad2[4]; int a; signed char b; char pad3[3]; int c; int d; } Ev2920;
-typedef struct { char pad[8]; signed char b; char pad2[3]; int a; int c; int d; } Buf2920;
+typedef struct Ev2920 { char pad[0x1C]; int flags; char pad2[4]; int a; signed char b; char pad3[3]; int c; int d; } Ev2920;
+typedef struct Buf2920 { char pad[8]; signed char b; char pad2[3]; int a; int c; int d; } Buf2920;
 
 extern void Event_PackHeader(Ev2920* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf);
 int cNetLabelMsg_Pack(Ev2920* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf)
@@ -161,13 +161,13 @@ static inline void merge_flush_func_002D2920(void) {} /* merge_units */
 
 /* merge_units: begin func_002D29C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned char b14; } C2D29C0;
-typedef struct { char pad[0x30]; C2D29C0* x30; } M2D29C0;
-typedef struct { char pad[0x58]; M2D29C0* x58; } A2D29C0;
-typedef struct { char pad[0xC]; unsigned short hC; } D2D29C0;
-typedef struct { char pad[0x30]; D2D29C0* x30; char pad34[0x150 - 0x34]; unsigned short id; } S2D29C0;
-typedef struct { char pad[0x30]; char x30[4]; } X2D29C0;
-typedef struct { char* p; int n; } B2D29C0;
+typedef struct C2D29C0 { char pad[0x14]; unsigned char b14; } C2D29C0;
+typedef struct M2D29C0 { char pad[0x30]; C2D29C0* x30; } M2D29C0;
+typedef struct A2D29C0 { char pad[0x58]; M2D29C0* x58; } A2D29C0;
+typedef struct D2D29C0 { char pad[0xC]; unsigned short hC; } D2D29C0;
+typedef struct S2D29C0 { char pad[0x30]; D2D29C0* x30; char pad34[0x150 - 0x34]; unsigned short id; } S2D29C0;
+typedef struct X2D29C0 { char pad[0x30]; char x30[4]; } X2D29C0;
+typedef struct B2D29C0 { char* p; int n; } B2D29C0;
 extern A2D29C0* cNPC_Human(S2D29C0* s, X2D29C0* x);
 extern void cNPC_RemoveFromActiveList(D2D29C0* d);
 #if 0 /* merge_units */
@@ -230,9 +230,9 @@ static inline void merge_flush_func_002D2A80(void) {} /* merge_units */
 /* merge_units: begin func_002D2AB0 */
 #pragma push /* merge_units */
 /* Returns 1 when the attached object's flag bytes 0x2D and 0x2C are set and 0x2E is clear. */
-typedef struct { char p0[0x2C]; unsigned char b2C, b2D, b2E; } C2D2AB0;
-typedef struct { char p0[0x60]; C2D2AB0* c; } B2D2AB0;
-typedef struct { char p0[0x1E8]; B2D2AB0* b; } A2D2AB0;
+typedef struct C2D2AB0 { char p0[0x2C]; unsigned char b2C, b2D, b2E; } C2D2AB0;
+typedef struct B2D2AB0 { char p0[0x60]; C2D2AB0* c; } B2D2AB0;
+typedef struct A2D2AB0 { char p0[0x1E8]; B2D2AB0* b; } A2D2AB0;
 #pragma push
 #pragma optimization_level 1
 #pragma schedule on

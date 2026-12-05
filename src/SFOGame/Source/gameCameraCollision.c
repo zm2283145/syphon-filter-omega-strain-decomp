@@ -78,8 +78,8 @@ static inline void merge_flush_func_0020CA30(void) {} /* merge_units */
 
 /* merge_units: begin func_0020CAE0 */
 #pragma push /* merge_units */
-typedef struct { int w[9]; } ECAE0;
-typedef struct { int x0; unsigned int count; } VCAE0;
+typedef struct ECAE0 { int w[9]; } ECAE0;
+typedef struct VCAE0 { int x0; unsigned int count; } VCAE0;
 #if 0 /* merge_units */
 extern int std_distance_cSkaTransBLENDP_cSkaTransBLENDP(ECAE0* first, ECAE0* last);
 #endif /* merge_units */
@@ -186,7 +186,7 @@ static inline void merge_flush_func_0020CC20(void) {} /* merge_units */
 
 /* merge_units: begin func_0020CC50 */
 #pragma push /* merge_units */
-typedef struct { char d[36]; } E;
+typedef struct E { char d[36]; } E;
 #pragma optimization_level 1
 /* Returns the number of 36-byte elements between a and b. */
 int std_distance_cSkaTransBLENDP_cSkaTransBLENDP_randomaccessiteratortag(E* a, E* b) { return b - a; }
@@ -319,9 +319,9 @@ static inline void merge_flush_func_0020CC80(void) {} /* merge_units */
 /* Camera_ZoomSweep: sweeps the camera's view volume from its position to its
  * target; on a hit narrows the zoom angle so the hit point stays in view. */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 r[4]; } Mtx;
-typedef struct { unsigned char hit; char p1[0x7F]; V4 v80; char p90[0x80]; unsigned char b110; char p111[7]; unsigned char b118; char p119[0xC7]; } Res;
-typedef struct { char p0[4]; unsigned char b4; char p5[3]; float zoom; char pC[4]; V4 q; float f20; float f24; char p28[8]; V4 from; V4 to; } Cam;
+typedef struct Mtx { V4 r[4]; } Mtx;
+typedef struct Res { unsigned char hit; char p1[0x7F]; V4 v80; char p90[0x80]; unsigned char b110; char p111[7]; unsigned char b118; char p119[0xC7]; } Res;
+typedef struct Cam { char p0[4]; unsigned char b4; char p5[3]; float zoom; char pC[4]; V4 q; float f20; float f24; char p28[8]; V4 from; V4 to; } Cam;
 extern "C" {
 extern V4 D_004A3FB0;
 extern float D_004A3FC0;

@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_00108DF8 */
-typedef struct { char pad[0xF4]; int xF4; int xF8; int xFC; } Mpeg8DF8;
-typedef struct { int x0; int x4; int x8; int xC; int x10; } Pic8DF8;
+typedef struct Mpeg8DF8 { char pad[0xF4]; int xF4; int xF8; int xFC; } Mpeg8DF8;
+typedef struct Pic8DF8 { int x0; int x4; int x8; int xC; int x10; } Pic8DF8;
 extern int sprintf(char *, const char *, ...);
 extern void _Error(Mpeg8DF8 *, char *);
 int _isOutSizeOK(Mpeg8DF8 *m, Pic8DF8 *p)
@@ -89,7 +89,7 @@ void _cpr8(void *m, int *pic)
 
 /* compiler: ee-gcc 2.95 -O2 -G0 (check.py --gcc) */
 
-typedef struct {
+typedef struct Dec {
     char pad0[8]; int state; char padC[0xC4 - 0xC];
     int unkC4; char padC8[0x130 - 0xC8]; int unk130; char pad134[0x838 - 0x134]; int unk838;
 } Dec;

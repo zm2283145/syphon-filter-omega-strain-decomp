@@ -11,10 +11,10 @@ extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 void Alloc_Lock(int id);
 void EnableIntc(int id);
-typedef struct { int key; float f4; int id; int c; int d; int x14; signed char x18; } Ent_242FA0;
+typedef struct Ent_242FA0 { int key; float f4; int id; int c; int d; int x14; signed char x18; } Ent_242FA0;
 typedef struct Node_242FA0 { struct Node_242FA0* prev; struct Node_242FA0* next; Ent_242FA0* ent; } Node_242FA0;
-typedef struct { Node_242FA0* n; } It_242FA0;
-typedef struct { float v[4]; } Buf_242FA0;
+typedef struct It_242FA0 { Node_242FA0* n; } It_242FA0;
+typedef struct Buf_242FA0 { float v[4]; } Buf_242FA0;
 
 extern char D_004A7210[];
 extern char D_004A7508[];
@@ -33,9 +33,9 @@ void std_list_tCalloutPtr_begin(It_242FA0* out, char* l);
 void std_list_tCalloutPtr_end_void(It_242FA0* out, char* l);
 void cLListIterator_tCalloutPtr_ctor(It_242FA0* out, It_242FA0* in);
 void std_list_tCalloutPtr_push_back(char* l, Ent_242FA0** v);
-void func_00243460(float f, int h);
-void func_00243480(int h, int v);
-void func_00243490(int h, int v);
+void TextObj_SetWrap(float f, int h);
+void TextObj_SetAlign(int h, int v);
+void TextObj_SetEllipsis(int h, int v);
 int cInterfaceElement_GetTextArea(int c);
 int cPROJECTED_GOBJ_ctor(void* self, int c, int* key);
 int cIE_GOBJ_ctor(void* self, int c, int* key);
@@ -91,8 +91,8 @@ int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, 
                 e->d = (int)m;
                 h = cInterfaceElement_GetTextArea(e->c);
                 if (h) {
-                    func_00243490(h, 1);
-                    func_00243480(h, 2);
+                    TextObj_SetEllipsis(h, 1);
+                    TextObj_SetAlign(h, 2);
                 }
             } else {
                 int h;
@@ -110,7 +110,7 @@ int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, 
                     e->d = (int)m;
                 }
                 h = cInterfaceElement_GetTextArea(e->c);
-                if (h) func_00243460(1.0f, h);
+                if (h) TextObj_SetWrap(1.0f, h);
             }
             e->id = id;
             if (e->c) {

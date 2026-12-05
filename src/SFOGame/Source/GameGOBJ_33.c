@@ -16,7 +16,7 @@ Elem16* std_vector_cQuaternion_opIndex_uint(Elem16Vec* v, int i) {
     return &v->data[i];
 }
 
-int func_002181D0(Elem16Vec* v) {
+int cArray_cQuaternion_Size(Elem16Vec* v) {
     return v->count;
 }
 
@@ -94,7 +94,7 @@ V cVector_Copy_WSet0(const V& v);
 int* std_vector_cGOBJPtr_opIndex(PtrVec* v, int i);
 void cArray_cSafePtr_cGOBJ_PopBack(PHVec* v);
 PHandle* cSafePtr_cGOBJ_opAssign_cSafePtrR(PHandle* d, PHandle* s);
-PHandle* func_002186D0(PHVec* v, int i);
+PHandle* std_vector_cSafePtr_cGOBJ_opIndex_uint(PHVec* v, int i);
 int cArray_cSafePtr_cGOBJ_Size(PHVec* v);
 void cPathedGOBJ_TransformAttached(PathObj* self, M m, int msg);
 }
@@ -111,7 +111,7 @@ static inline void Erase(PHVec* v, int i)
     int n = cArray_cSafePtr_cGOBJ_Size(v);
     if (i >= 0 && i < n) {
         for (int j = i + 1; j < n; j++)
-            cSafePtr_cGOBJ_opAssign_cSafePtrR(func_002186D0(v, j - 1), func_002186D0(v, j));
+            cSafePtr_cGOBJ_opAssign_cSafePtrR(std_vector_cSafePtr_cGOBJ_opIndex_uint(v, j - 1), std_vector_cSafePtr_cGOBJ_opIndex_uint(v, j));
         cArray_cSafePtr_cGOBJ_PopBack(v);
     }
 }

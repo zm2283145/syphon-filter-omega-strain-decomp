@@ -1,6 +1,6 @@
 /* same-unit callee stubs: weak, in a section the link discards (the real functions are defined elsewhere); restore retail delay-slot choices */
-typedef struct { int w[67]; } N_002F9000;
-typedef struct { int x0; int x4; int x8; void *xC; N_002F9000 *x10; N_002F9000 *x14; unsigned char *x18; } S_002F9000;
+typedef struct N_002F9000 { int w[67]; } N_002F9000;
+typedef struct S_002F9000 { int x0; int x4; int x8; void *xC; N_002F9000 *x10; N_002F9000 *x14; unsigned char *x18; } S_002F9000;
 extern int GetKeyMaster(int);
 extern S_002F9000 *GetKeyChain(int, int);
 extern S_002F9000 *NewKeyChain(void);

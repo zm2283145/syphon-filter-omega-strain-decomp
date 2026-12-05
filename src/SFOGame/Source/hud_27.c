@@ -7,8 +7,8 @@
 /* merge_units: begin func_002465B0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { float x, y; } B8P_2465B0;
-typedef struct { float x, y, w, h; } B8R_2465B0;
+typedef struct B8P_2465B0 { float x, y; } B8P_2465B0;
+typedef struct B8R_2465B0 { float x, y, w, h; } B8R_2465B0;
 unsigned char PointInRect(B8P_2465B0* p, B8R_2465B0* r) {
     unsigned char res = 0;
     unsigned char iny = 0;

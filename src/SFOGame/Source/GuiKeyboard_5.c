@@ -23,10 +23,10 @@ static inline void merge_flush_func_0032C110(void) {} /* merge_units */
 
 /* merge_units: begin func_0032C120 */
 #pragma push /* merge_units */
-typedef struct { unsigned short from; unsigned short to; } E32C120;
-typedef struct { char p0[4]; E32C120* data; int count; } M32C120;
-typedef struct { char p0[0x98]; M32C120* map; } O32C120;
-typedef struct { char p0[2]; unsigned short keys[4]; unsigned char flags; } I32C120;
+typedef struct E32C120 { unsigned short from; unsigned short to; } E32C120;
+typedef struct M32C120 { char p0[4]; E32C120* data; int count; } M32C120;
+typedef struct O32C120 { char p0[0x98]; M32C120* map; } O32C120;
+typedef struct I32C120 { char p0[2]; unsigned short keys[4]; unsigned char flags; } I32C120;
 #if 0 /* merge_units */
 extern int GuiKeyboard_GetModifierIndex(O32C120* o, I32C120* it);
 #endif /* merge_units */
@@ -54,10 +54,10 @@ static inline void merge_flush_func_0032C120(void) {} /* merge_units */
 
 /* merge_units: begin func_0032C1E0 */
 #pragma push /* merge_units */
-typedef struct { unsigned short key; char p2[10]; } E32C1E0;
-typedef struct { char p0[8]; E32C1E0* data; int count; } T32C1E0;
-typedef struct { char p0[0x90]; T32C1E0* tab; } O32C1E0;
-typedef struct { char p0[2]; unsigned short keys[4]; unsigned char flags; } I32C1E0;
+typedef struct E32C1E0 { unsigned short key; char p2[10]; } E32C1E0;
+typedef struct T32C1E0 { char p0[8]; E32C1E0* data; int count; } T32C1E0;
+typedef struct O32C1E0 { char p0[0x90]; T32C1E0* tab; } O32C1E0;
+typedef struct I32C1E0 { char p0[2]; unsigned short keys[4]; unsigned char flags; } I32C1E0;
 #if 0 /* merge_units */
 extern int GuiKeyboard_GetModifierIndex(O32C1E0* o, I32C1E0* it);
 #endif /* merge_units */
@@ -81,9 +81,9 @@ static inline void merge_flush_func_0032C1E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032C1E0 */
 
-/* merge_units: begin func_0032C290 */
+/* merge_units: begin GuiKeyboard_IsModifierActive */
 #pragma push /* merge_units */
-typedef struct { char pad[0xA]; unsigned char mask; } MaskObj;
+typedef struct MaskObj { char pad[0xA]; unsigned char mask; } MaskObj;
 #if 0 /* merge_units */
 extern int GuiKeyboard_GetModifierIndex(void* self, MaskObj* obj);
 #endif /* merge_units */
@@ -92,19 +92,19 @@ int GuiKeyboard_GetModifierIndex(); /* merge_units */
 
 
 /* Tests the mask bit (4 << slot) of obj, where slot comes from GuiKeyboard_GetModifierIndex. */
-int func_0032C290(void* self, MaskObj* obj)
+int GuiKeyboard_IsModifierActive(void* self, MaskObj* obj)
 {
     int slot = GuiKeyboard_GetModifierIndex(self, obj);
     return (obj->mask & (4 << slot)) != 0;
 }
 static inline void merge_flush_func_0032C290(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0032C290 */
+/* merge_units: end GuiKeyboard_IsModifierActive */
 
 /* merge_units: begin func_0032C2D0 */
 #pragma push /* merge_units */
-typedef struct { char p0[0xE4]; unsigned int flags; } O32C2D0;
-typedef struct { char p0[0xA]; unsigned char flags; } I32C2D0;
+typedef struct O32C2D0 { char p0[0xE4]; unsigned int flags; } O32C2D0;
+typedef struct I32C2D0 { char p0[0xA]; unsigned char flags; } I32C2D0;
 /* Picks which of the item's key slots (0-3) applies for the object's current mode bits. */
 int GuiKeyboard_GetModifierIndex(O32C2D0* o, I32C2D0* it)
 {
@@ -135,14 +135,14 @@ static inline void merge_flush_func_0032C2D0(void) {} /* merge_units */
 
 /* merge_units: begin func_0032C390 */
 #pragma push /* merge_units */
-typedef struct { unsigned char lng : 1; unsigned char len : 7; } SS_C390;
-typedef struct { union { SS_C390 s; unsigned int w; } h; int size; } Str_C390;
-typedef struct { char p0[0x48]; Str_C390 name; char p50[0x3C]; int sel; } Menu_C390;
-typedef struct { unsigned short from; unsigned short to; } Remap_C390;
-typedef struct { unsigned short key; char p2[2]; Remap_C390* data; int count; } Entry_C390;
-typedef struct { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item_C390;
-typedef struct { Item_C390* items; int p4; Entry_C390* data; int count; } Table_C390;
-typedef struct {
+typedef struct SS_C390 { unsigned char lng : 1; unsigned char len : 7; } SS_C390;
+typedef struct Str_C390 { union { SS_C390 s; unsigned int w; } h; int size; } Str_C390;
+typedef struct Menu_C390 { char p0[0x48]; Str_C390 name; char p50[0x3C]; int sel; } Menu_C390;
+typedef struct Remap_C390 { unsigned short from; unsigned short to; } Remap_C390;
+typedef struct Entry_C390 { unsigned short key; char p2[2]; Remap_C390* data; int count; } Entry_C390;
+typedef struct Item_C390 { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item_C390;
+typedef struct Table_C390 { Item_C390* items; int p4; Entry_C390* data; int count; } Table_C390;
+typedef struct Self_C390 {
     char p0[0x4C];
     Menu_C390* menu;
     int max;
@@ -160,7 +160,7 @@ typedef struct {
     char pE2[2];
     unsigned int flags;
 } Self_C390;
-typedef struct { char p0[0x10]; int id; } Arg_C390;
+typedef struct Arg_C390 { char p0[0x10]; int id; } Arg_C390;
 
 extern void GuiKeyboard_Close(Self_C390* self, int v);
 extern void GuiKeyboard_Relabel(Self_C390* self, unsigned int flags);
@@ -311,8 +311,8 @@ static inline void merge_flush_func_0032C390(void) {} /* merge_units */
 
 /* merge_units: begin func_0032C860 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x94]; int mods; } Kb_32C860;
-typedef struct {
+typedef struct Kb_32C860 { char pad[0x94]; int mods; } Kb_32C860;
+typedef struct Self_32C860 {
     char p0[0x9C];
     unsigned char b9C;
     char p9D[0x44];
@@ -372,7 +372,7 @@ static inline void merge_flush_func_0032C860(void) {} /* merge_units */
 
 /* merge_units: begin func_0032C9A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x68]; unsigned int flags; } Mgr;
+typedef struct Mgr { char pad[0x68]; unsigned int flags; } Mgr;
 extern void GuiWidget_onSleep(void* self);
 extern Mgr* Gui_Canvas(void);
 extern void GuiWidget_SendMessage(void* self, Mgr* mgr, int a, int b, int c);
@@ -519,11 +519,11 @@ void std_list_deleter_voidPtr_begin_void(ChildIterator* result, ChildList* list)
 void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator* source);
 void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);
 void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);
-void func_0032D0B0(PVec* v, KW** w);
-KW** func_0032D0A0(PVec* v);
-void func_0032D090(PIt* out, PVec* v, KW*** p);
-void func_0032D050(PIt* out, PVec* v);
-void func_0032D040(PIt* out, PIt* in);
+void PtrVector_PushBack_32D0B0(PVec* v, KW** w);
+KW** PtrVector_Begin_32D0A0(PVec* v);
+void PtrVector_Pointer2Iterator_32D090(PIt* out, PVec* v, KW*** p);
+void PtrVector_End_32D050(PIt* out, PVec* v);
+void PtrVector_IteratorCopy_32D040(PIt* out, PIt* in);
 void std_vector_int_push_back(IVec* v, int* value);
 int Loc_GetLanguage(void);
 void GuiKeyboard_ApplyLayout(KSelf* self, int lang);
@@ -590,7 +590,7 @@ extern "C" void GuiKeyboard_onAdd(KSelf* self)
                 k = (k && k->IsA(D_004A9870)) ? k : 0;
                 if (!k)
                     return;
-                func_0032D0B0(&self->keys, (KW**)&key->widget);
+                PtrVector_PushBack_32D0B0(&self->keys, (KW**)&key->widget);
                 key = key->next;
                 std_list_GuiWidgetPtr_end(&rawEnd2, keys);
                 cLListIterator_GuiWidgetPtr_ctor_listR(&end2, &rawEnd2);
@@ -612,11 +612,11 @@ extern "C" void GuiKeyboard_onAdd(KSelf* self)
         }
         row = 0;
         col = 0;
-        first = func_0032D0A0(&self->keys);
-        func_0032D090(&it, &self->keys, &first);
+        first = PtrVector_Begin_32D0A0(&self->keys);
+        PtrVector_Pointer2Iterator_32D090(&it, &self->keys, &first);
         KW** p = it.p;
-        func_0032D050(&rawEnd3, &self->keys);
-        func_0032D040(&end3, &rawEnd3);
+        PtrVector_End_32D050(&rawEnd3, &self->keys);
+        PtrVector_IteratorCopy_32D040(&end3, &rawEnd3);
         if (Ne(p, &end3)) {
             do {
                 int u, d, l, r, x, y;
@@ -642,8 +642,8 @@ extern "C" void GuiKeyboard_onAdd(KSelf* self)
                     row++;
                 }
                 p++;
-                func_0032D050(&rawEnd3, &self->keys);
-                func_0032D040(&end3, &rawEnd3);
+                PtrVector_End_32D050(&rawEnd3, &self->keys);
+                PtrVector_IteratorCopy_32D040(&end3, &rawEnd3);
             } while (Ne(p, &end3));
         }
     }

@@ -486,10 +486,10 @@ static inline void merge_flush_func_00154DD0(void) {}
 
 /* merge_units: begin func_001552B0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int serial; char pad10[0x3C]; int type; } Tgt_552B0;
-typedef struct { Tgt_552B0* target; int serial; } Hdl_552B0;
-typedef struct { char pad[0x40]; Hdl_552B0 h; } Ai_552B0;
-typedef struct { char pad[0x158]; unsigned char f158; char pad159[0x53]; Ai_552B0* ai; } Npc_552B0;
+typedef struct Tgt_552B0 { char pad[0xC]; int serial; char pad10[0x3C]; int type; } Tgt_552B0;
+typedef struct Hdl_552B0 { Tgt_552B0* target; int serial; } Hdl_552B0;
+typedef struct Ai_552B0 { char pad[0x40]; Hdl_552B0 h; } Ai_552B0;
+typedef struct Npc_552B0 { char pad[0x158]; unsigned char f158; char pad159[0x53]; Ai_552B0* ai; } Npc_552B0;
 extern int g_HumanActorClassKey;
 #if 0 /* merge_units */
 extern Tgt_552B0* cSafePtr_cGOBJ_opCast_cGOBJPtr(Hdl_552B0* h);

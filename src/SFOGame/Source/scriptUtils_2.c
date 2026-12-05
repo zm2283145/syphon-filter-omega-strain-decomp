@@ -9,8 +9,8 @@
 
 /* merge_units: begin func_00267690 */
 #pragma push /* merge_units */
-typedef struct { int a[3]; } Str_7690;
-typedef struct { Str_7690 name; int fc; int f10; Str_7690 s14; Str_7690 s20; int f2c; float f30; unsigned char b34; } Mat_7690;
+typedef struct Str_7690 { int a[3]; } Str_7690;
+typedef struct Mat_7690 { Str_7690 name; int fc; int f10; Str_7690 s14; Str_7690 s20; int f2c; float f30; unsigned char b34; } Mat_7690;
 extern Mat_7690* cMaterialProperties_MatPropInfo_ctor_charP_int_charP_charP_etc(Mat_7690* o, char* a, int b, char* c, char* d, float f, unsigned char g);
 extern unsigned char cMaterialPropertiesTable_AddPropertyInfo(void* reg, int a, int b, Mat_7690* m);
 extern void* String_Dtor(void* s, short f);

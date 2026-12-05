@@ -6,7 +6,7 @@
 typedef unsigned long u_long;
 typedef unsigned long s_long;
 
-typedef struct {
+typedef struct sceGsGParam {
     short sceGsInterMode;
     short sceGsOutMode;
     short sceGsFFMode;
@@ -15,7 +15,7 @@ typedef struct {
     int sceGsVSCid;
 } sceGsGParam;
 
-typedef struct {
+typedef struct tGS_PMODE {
     unsigned EN1     : 1;   /* */
     unsigned EN2     : 1;   /* */
     unsigned CRTMD   : 3;   /* CRT mode */
@@ -27,7 +27,7 @@ typedef struct {
     unsigned int p1;
 } tGS_PMODE;
 
-typedef struct {
+typedef struct tGS_SMODE2 {
     unsigned INT  : 1;  /* Interlace mode */
     unsigned FFMD : 1;  /* */
     unsigned DPMS : 2;  /* VESA DPMS mode */
@@ -35,7 +35,7 @@ typedef struct {
     unsigned int p1;
 } tGS_SMODE2;
 
-typedef struct {
+typedef struct tGS_DISPFB2 {
     unsigned FBP: 9;    /* Base pointer */
     unsigned FBW: 6;    /* Buffer width */
     unsigned PSM: 5;    /* Pixel store mode */
@@ -45,7 +45,7 @@ typedef struct {
     unsigned p1 :10;
 } tGS_DISPFB2;
 
-typedef struct {
+typedef struct tGS_DISPLAY2 {
     unsigned DX  :12;   /* */
     unsigned DY  :11;   /* */
     unsigned MAGH: 4;   /* */
@@ -56,7 +56,7 @@ typedef struct {
     unsigned p1  : 9;
 } tGS_DISPLAY2;
 
-typedef struct {
+typedef struct tGS_BGCOLOR {
     unsigned R : 8;     /* Background color Bulue */
     unsigned G : 8;     /* Background color Green */
     unsigned B : 8;     /* Background color Red */

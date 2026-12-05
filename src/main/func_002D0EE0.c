@@ -1,7 +1,7 @@
 #pragma cplusplus on
 #include "types.h"
 #include "alloc_guard.h"
-typedef struct { void* vt; char pad[0x2C]; char f30[0x10]; char f40[0x10]; int f50, f54, f58, f5c, f60; char pad2[0xC]; } M2D0;
+typedef struct M2D0 { void* vt; char pad[0x2C]; char f30[0x10]; char f40[0x10]; int f50, f54, f58, f5c, f60; char pad2[0xC]; } M2D0;
 extern "C" {
 extern void* cMemMan_Allocate(int, int, char*, int);
 extern void cMessage_ctor_cMessageR(M2D0*, M2D0*);

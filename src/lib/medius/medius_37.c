@@ -6,7 +6,7 @@
 
 /* merge_units: begin func_002EF230 */
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
-typedef struct { int key; int a; int used; int b; int c; } E2EF230;
+typedef struct E2EF230 { int key; int a; int used; int b; int c; } E2EF230;
 extern int GetLocalID(void *, int *);
 extern int GetResourceManager(int);
 extern int GetResourceLimit(int);
@@ -33,8 +33,8 @@ one:
 /* merge_units: end func_002EF230 */
 
 /* merge_units: begin func_002EF330 */
-typedef struct { short type; short id; unsigned short count; short pad; int self; int pad2; } H2EF330;
-typedef struct { int key; int a; int used; int b; int c; } E2EF330;
+typedef struct H2EF330 { short type; short id; unsigned short count; short pad; int self; int pad2; } H2EF330;
+typedef struct E2EF330 { int key; int a; int used; int b; int c; } E2EF330;
 extern int GetCurChannel(int);
 extern void GridSetPackHeader(void *, void *, int, int);
 extern int SendPackage(int, int, void *, void *, int);
@@ -68,8 +68,8 @@ int GridSendGreeting(void *s, int key, int force)
 /* merge_units: end func_002EF330 */
 
 /* merge_units: begin medius_2EF440 */
-typedef struct { int key; int a, b, c, d; } G7E20;
-typedef struct { char pad[0x5C]; int count; G7E20* arr; } G7T20;
+typedef struct G7E20 { int key; int a, b, c, d; } G7E20;
+typedef struct G7T20 { char pad[0x5C]; int count; G7E20* arr; } G7T20;
 G7E20* GridGetConnection(G7T20* t, int key)
 {
     int i;
@@ -132,8 +132,8 @@ void GridQuit(char *s)
 /* merge_units: end func_002EF500 */
 
 /* merge_units: begin func_002EF5B0 */
-typedef struct { int w[8]; } S2EF5B0;
-typedef struct { int key; char *obj; int type; int b; int c; } E2EF5B0;
+typedef struct S2EF5B0 { int w[8]; } S2EF5B0;
+typedef struct E2EF5B0 { int key; char *obj; int type; int b; int c; } E2EF5B0;
 extern int GetPlayerStatus(char *);
 int EnumGridConnectedPlayer(void *s, int (*cb)(void *, int, S2EF5B0 *), int arg)
 {

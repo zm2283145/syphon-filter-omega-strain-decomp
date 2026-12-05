@@ -7,10 +7,10 @@
 /* merge_units: begin func_0036AA50 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x44]; unsigned short* hdr; } FontTex;
-typedef struct { char pad[8]; FontTex** tex; } FontMgr;
-typedef struct { float x0, x1, y0, y1; } Glyph;
-typedef struct {
+typedef struct FontTex { char pad[0x44]; unsigned short* hdr; } FontTex;
+typedef struct FontMgr { char pad[8]; FontTex** tex; } FontMgr;
+typedef struct Glyph { float x0, x1, y0, y1; } Glyph;
+typedef struct Font {
     int texId;
     char pad4[0x94 - 0x4];
     float spaceWidth;

@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct Conn_2D9C10 {
     char pad0[0xC];
     unsigned int state;
     char pad10[0x10];

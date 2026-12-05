@@ -1,5 +1,5 @@
-typedef struct { float x, y, z, w; } V4_4D5670;
-typedef struct {
+typedef struct V4_4D5670 { float x, y, z, w; } V4_4D5670;
+typedef struct O_4D5670 {
     char pad0[0xD0];
     int xD0;
     char padD4[0xE0 - 0xD4];

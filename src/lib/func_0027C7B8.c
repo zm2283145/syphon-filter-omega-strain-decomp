@@ -1,5 +1,5 @@
-typedef struct { int result; char pad[0x30C]; } McRes;
-typedef struct { char pad[0x108]; char name[0x138]; } McEnt;
+typedef struct McRes { int result; char pad[0x30C]; } McRes;
+typedef struct McEnt { char pad[0x108]; char name[0x138]; } McEnt;
 extern int sceNetcnfifSync(int);
 extern int sceNetcnfifGetResult(McRes *);
 extern int sceNetcnfifGetCount(const char *, int);

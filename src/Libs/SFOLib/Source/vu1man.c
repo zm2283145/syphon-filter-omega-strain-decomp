@@ -9,9 +9,9 @@
 #pragma cplusplus on
 #pragma opt_propagation off
 #include "types.h"
-typedef struct { __int128 r[4]; } Mtx4;
+typedef struct Mtx4 { __int128 r[4]; } Mtx4;
 struct V4f { float f[4]; V4f() {} V4f(float a, float b, float c, float d) { f[0] = a; f[1] = b; f[2] = c; f[3] = d; } };
-typedef struct {
+typedef struct Cam {
     char pad0[0x10];
     float mA[16];
     float mB[16];
@@ -37,7 +37,7 @@ extern void XLib_UpdateCompMat(void* r);
 extern void cXViewport_Validate(Cam* c);
 extern void* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int n, int c, int d);
 }
-typedef struct { char pad[0x150]; __int128 q150; } Obj7C70;
+typedef struct Obj7C70 { char pad[0x150]; __int128 q150; } Obj7C70;
 static inline Cam* CurCam() { return (Cam*)(g_Video + D_00538C60 * 0x110 + 0x1F0); }
 static inline __int128* CamQ(Cam* c) { cXViewport_Validate(c); if (c->useA) return &c->qB0; return &c->qD0; }
 static inline float* CamMtx(Cam* c) { cXViewport_Validate(c); if (c->useA) return c->mA; return c->mB; }
@@ -76,8 +76,8 @@ static inline void merge_flush_func_00377C70(void) {} /* merge_units */
 
 /* merge_units: begin func_00377F20 */
 #pragma push /* merge_units */
-typedef struct { int first; unsigned int last; } R377F20;
-typedef struct { int count; R377F20 r[20]; } G377F20;
+typedef struct R377F20 { int first; unsigned int last; } R377F20;
+typedef struct G377F20 { int count; R377F20 r[20]; } G377F20;
 extern G377F20 D_00492F80[5];
 extern unsigned int D_00493300[5];
 
@@ -111,9 +111,9 @@ static inline void merge_flush_func_00377F20(void) {} /* merge_units */
 
 /* merge_units: begin func_00378020 */
 #pragma push /* merge_units */
-typedef struct { int first; int last; } R378020;
-typedef struct { int count; R378020 r[20]; } G378020;
-typedef struct { char p0[0x78]; int map[1]; } O378020;
+typedef struct R378020 { int first; int last; } R378020;
+typedef struct G378020 { int count; R378020 r[20]; } G378020;
+typedef struct O378020 { char p0[0x78]; int map[1]; } O378020;
 #if 0 /* merge_units */
 extern G378020 D_00492F80[5];
 #endif /* merge_units */

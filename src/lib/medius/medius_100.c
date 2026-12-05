@@ -22,7 +22,7 @@ float nemAgcGetMeanEnergy(int a0) {
 /* merge_units: end medius_31E7B8 */
 
 /* merge_units: begin func_0031E7C0 */
-typedef struct { float* buf; int pad4; short count; } g2Scl;
+typedef struct g2Scl { float* buf; int pad4; short count; } g2Scl;
 extern float D_004E1C70;
 void nemAgcUpdateCounter(g2Scl* s) {
     short i;
@@ -41,7 +41,7 @@ void nemAgcUpdateCounter(g2Scl* s) {
 /* merge_units: end func_0031E7C0 */
 
 /* merge_units: begin func_0031E828 */
-typedef struct { float* hist; float mean; short flag; } H_0031E828;
+typedef struct H_0031E828 { float* hist; float mean; short flag; } H_0031E828;
 extern void* (*D_004E1D34)(int n, int size);
 int nemAgcInit(H_0031E828** pp)
 {
@@ -61,12 +61,12 @@ int nemAgcInit(H_0031E828** pp)
 
 /* merge_units: begin func_0031E8B0 */
 extern void (*D_004E1D38)(void*);
-typedef struct { void* buf; } S_0031E8B0;
+typedef struct S_0031E8B0 { void* buf; } S_0031E8B0;
 int nemAgcFree(S_0031E8B0** pp) { S_0031E8B0* p = *pp; if (!p) return 1; if (p->buf) { D_004E1D38(p->buf); p->buf = 0; p = *pp; } if (p) { D_004E1D38(p); *pp = 0; } return 0; }
 /* merge_units: end func_0031E8B0 */
 
 /* merge_units: begin func_0031E920 */
-typedef struct {
+typedef struct S_0031E920 {
     float x;
     float y;
     char pad8[0x13 - 8];
@@ -83,7 +83,7 @@ void nemVadBlockDec(S_0031E920* s, float lim)
 /* merge_units: end func_0031E920 */
 
 /* merge_units: begin func_0031E988 */
-typedef struct { char pad[0xE]; short cnt; char pad2[3]; char on; char flag; } G1S;
+typedef struct G1S { char pad[0xE]; short cnt; char pad2[3]; char on; char flag; } G1S;
 extern float D_004E1C1C;
 void nemVadSpkrDec(short a, G1S* p, float lim, float v)
 {

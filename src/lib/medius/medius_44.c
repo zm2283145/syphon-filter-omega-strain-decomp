@@ -90,7 +90,7 @@ int rt_circ_buf_destroy(int *p)
 /* merge_units: begin medius_2F5398 */
 /* compiler: ee-gcc 2.95 -O2 (check.py --gcc) */
 
-typedef struct { int unk0; int unk4; int unk8; int unkC; } Obj;
+typedef struct Obj { int unk0; int unk4; int unk8; int unkC; } Obj;
 
 /* Resets an object; returns 2 if it is NULL, 0 otherwise. */
 int rt_circ_buf_clear(Obj* obj)
@@ -107,7 +107,7 @@ int rt_circ_buf_clear(Obj* obj)
 /* merge_units: end medius_2F5398 */
 
 /* merge_units: begin func_002F53B8 */
-typedef struct {
+typedef struct Ring2F53B8 {
     unsigned int rd;
     unsigned int wr;
     unsigned int size;
@@ -160,7 +160,7 @@ int rt_circ_buf_free(Ring2F53B8 *r, unsigned int n)
 /* merge_units: end func_002F53B8 */
 
 /* merge_units: begin func_002F5460 */
-typedef struct {
+typedef struct Ring2F5460 {
     unsigned int rd;
     unsigned int wr;
     unsigned int size;
@@ -213,7 +213,7 @@ int rt_circ_buf_use(Ring2F5460 *r, unsigned int n)
 /* merge_units: end func_002F5460 */
 
 /* merge_units: begin func_002F5508 */
-typedef struct { unsigned int rd; unsigned int wr; unsigned int size; unsigned int count; char *buf; } Ring;
+typedef struct Ring { unsigned int rd; unsigned int wr; unsigned int size; unsigned int count; char *buf; } Ring;
 #if 0 /* merge_units */
 extern int rt_circ_buf_get_avail(Ring *, unsigned int *);
 #endif /* merge_units */
@@ -254,7 +254,7 @@ int rt_circ_buf_store(Ring *r, char *src, unsigned int n)
 /* merge_units: end func_002F5508 */
 
 /* merge_units: begin medius_2F5618 */
-typedef struct {
+typedef struct Ring2F5618 {
     unsigned int rd;
     unsigned int wr;
     unsigned int size;

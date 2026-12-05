@@ -742,9 +742,9 @@ static inline void merge_flush_func_00152C50(void) {}
 
 /* merge_units: begin func_00152FD0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int serial; char pad10[0x1C]; unsigned char f2C; unsigned char f2D; unsigned char f2E; } Tgt_52FD0;
-typedef struct { char pad[0xC]; int id; char pad10[0x114]; Tgt_52FD0* target; int serial; } Src_52FD0;
-typedef struct { char pad[0x30]; Tgt_52FD0* f30; char pad34[0x10]; int mode; char pad48[0xAC]; int fF4; char padF8[0xB4]; void* perc; } Npc_52FD0;
+typedef struct Tgt_52FD0 { char pad[0xC]; int serial; char pad10[0x1C]; unsigned char f2C; unsigned char f2D; unsigned char f2E; } Tgt_52FD0;
+typedef struct Src_52FD0 { char pad[0xC]; int id; char pad10[0x114]; Tgt_52FD0* target; int serial; } Src_52FD0;
+typedef struct Npc_52FD0 { char pad[0x30]; Tgt_52FD0* f30; char pad34[0x10]; int mode; char pad48[0xAC]; int fF4; char padF8[0xB4]; void* perc; } Npc_52FD0;
 extern void cAITarget_AddAwareness(void* p, void* src, int kind, float amt);
 
 extern unsigned char cGrenade_GetDamageType(Src_52FD0* s);

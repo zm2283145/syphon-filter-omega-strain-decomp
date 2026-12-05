@@ -135,7 +135,7 @@ static inline void merge_flush_func_002467A0(void) {}
 
 /* merge_units: begin func_002467D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; float time; char sub[1]; } cNetTimerMsg;
+typedef struct cNetTimerMsg { char pad[0x24]; float time; char sub[1]; } cNetTimerMsg;
 
 extern unsigned char* D_005061D0; /* network write cursor */
 extern void cNetMsg_PutString(void* sub);

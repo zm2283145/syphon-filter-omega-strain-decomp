@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char first[16]; char second[16]; } H2Pair;
-typedef struct { char hdr[0x40]; H2Pair pairs[32]; } H2Pack;
+typedef struct H2Pair { char first[16]; char second[16]; } H2Pair;
+typedef struct H2Pack { char hdr[0x40]; H2Pair pairs[32]; } H2Pack;
 /* Returns the first tone digit found in the manifest pairs, '_' when none. */
 int SKL_FindRace(H2Pack* p) {
     char* s;
@@ -61,9 +61,9 @@ static inline void merge_flush_func_004067E0(void) {}
 
 /* merge_units: begin func_004068B0 */
 #pragma push /* merge_units */
-typedef union { __int128 q; struct { char tag; char name[15]; } s; } P8B0Name;
-typedef struct { P8B0Name a; P8B0Name b; } P8B0Pair;
-typedef struct { char pad[0x40]; P8B0Pair pairs[1]; } P8B0Obj;
+typedef union P8B0Name { __int128 q; struct { char tag; char name[15]; } s; } P8B0Name;
+typedef struct P8B0Pair { P8B0Name a; P8B0Name b; } P8B0Pair;
+typedef struct P8B0Obj { char pad[0x40]; P8B0Pair pairs[1]; } P8B0Obj;
 #if 0 /* merge_units */
 extern int Libc_Strncmp(const char* a, const char* b, int n);
 #endif /* merge_units */
@@ -94,18 +94,18 @@ static inline void merge_flush_func_004068B0(void) {}
 /* merge_units: begin func_00406950 */
 #pragma push /* merge_units */
 /* SKL_AddAccessorySKL (00406950) - manUtils.cc */
-typedef struct { __int128 partName; __int128 texName; } manAttribs;
-typedef struct { char c[16]; } Name16;
-typedef struct {
+typedef struct manAttribs { __int128 partName; __int128 texName; } manAttribs;
+typedef struct Name16 { char c[16]; } Name16;
+typedef struct SKL {
     Name16 boneScaleName;
     __int128 faceBaseName;
     __int128 gunOffsetPart;
     __int128 skeletonName128;
     manAttribs manAttribsTable[32];
 } SKL;
-typedef struct { char s[32]; } SKLKey;
-typedef struct { SKLKey* keys; SKL* packs; int count; } SKLRegistry;
-typedef struct {
+typedef struct SKLKey { char s[32]; } SKLKey;
+typedef struct SKLRegistry { SKLKey* keys; SKL* packs; int count; } SKLRegistry;
+typedef struct SKLMasks {
     __int128 blank;
     __int128 none;
     __int128 RACE_MASK;

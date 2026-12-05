@@ -7,10 +7,10 @@
 /* merge_units: begin func_002B2A40 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x44]; struct { char pad[0x22]; unsigned short count; } *info; } E2Model;
-typedef struct { char pad[8]; E2Model** models; } E2ModelTable;
-typedef struct { int a; int b; } E2List;
-typedef struct {
+typedef struct E2Model { char pad[0x44]; struct { char pad[0x22]; unsigned short count; } *info; } E2Model;
+typedef struct E2ModelTable { char pad[8]; E2Model** models; } E2ModelTable;
+typedef struct E2List { int a; int b; } E2List;
+typedef struct E2WaterSub {
     float rate;
     E2List list;
     char pad0c[4];
@@ -20,7 +20,7 @@ typedef struct {
     int model;
     int count;
 } E2WaterSub;
-typedef struct {
+typedef struct E2WaterFx {
     int f0;
     int f4;
     char pad08[0x38];

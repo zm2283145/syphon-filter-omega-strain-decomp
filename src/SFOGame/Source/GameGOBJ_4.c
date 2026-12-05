@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00210780 */
+/* merge_units: begin tGimmeTheElevatorMenu_DeleteCallback */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
@@ -18,8 +18,8 @@ struct Guard210780 {
     Guard210780() { if (!D_005723C8) D_005723C8 = 1; }
     __declspec(weak) __declspec(GUARD_DTOR) ~Guard210780() { D_005723C8 = 0; }
 };
-typedef struct { char pad[0x1C]; int* ids; } R210780;
-extern "C" void func_00210780(void) {
+typedef struct R210780 { char pad[0x1C]; int* ids; } R210780;
+extern "C" void tGimmeTheElevatorMenu_DeleteCallback(void) {
     Guard210780 g;
     R210780* r;
     if (NetGetObject(&r) == 0) {
@@ -30,22 +30,22 @@ extern "C" void func_00210780(void) {
 }
 static inline void merge_flush_func_00210780(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00210780 */
+/* merge_units: end tGimmeTheElevatorMenu_DeleteCallback */
 
 /* merge_units: begin func_002107F0 */
 #pragma push /* merge_units */
-typedef struct { int a; int b; int c; signed char d; } Desc_2107F0;
+typedef struct Desc_2107F0 { int a; int b; int c; signed char d; } Desc_2107F0;
 extern int NetRegisterObjectStart(void);
 extern int NetObjectField(void* out, int a, int b, int c, int d, Desc_2107F0* desc);
 extern int NetRegisterStructure(int* h, void* name, int n);
 extern void NetRegisterRemoteObjectCallback(int h, void* a, void* b, void* c);
 extern int D_0048AAE8;
-extern void func_002106F0();
-extern void func_00210620();
+extern void tGimmeTheElevatorMenu_CreationCallback();
+extern void tGimmeTheElevatorMenu_UpdateCallback();
 #if 0 /* merge_units */
-extern void func_00210780();
+extern void tGimmeTheElevatorMenu_DeleteCallback();
 #endif /* merge_units */
-#define func_00210780() (func_00210780()) /* merge_units */
+#define tGimmeTheElevatorMenu_DeleteCallback() (tGimmeTheElevatorMenu_DeleteCallback()) /* merge_units */
 
 void tGimmeTheElevatorMenu_NetRegister(void)
 {
@@ -57,9 +57,9 @@ void tGimmeTheElevatorMenu_NetRegister(void)
     desc.c = 0;
     if (NetRegisterObjectStart() == 0 && NetObjectField(out, 0, 4, 5, 1, &desc) == 0 &&
         NetRegisterStructure(&D_0048AAE8, "tGimmeTheElevatorMenu", 8) == 0)
-        NetRegisterRemoteObjectCallback(D_0048AAE8, func_002106F0, func_00210620, func_00210780);
+        NetRegisterRemoteObjectCallback(D_0048AAE8, tGimmeTheElevatorMenu_CreationCallback, tGimmeTheElevatorMenu_UpdateCallback, tGimmeTheElevatorMenu_DeleteCallback);
 }
-#undef func_00210780 /* merge_units */
+#undef tGimmeTheElevatorMenu_DeleteCallback /* merge_units */
 static inline void merge_flush_func_002107F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002107F0 */

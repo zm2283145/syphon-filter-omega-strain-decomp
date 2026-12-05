@@ -119,9 +119,9 @@ static inline void merge_flush_func_00254990(void) {}
 
 /* merge_units: begin func_00254CA0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; int id; } Ent_4CA0;
-typedef struct { union { unsigned char type; Ent_4CA0 ents[5]; } u; int pad; int count; unsigned char flag; char pad2[3]; } Slot_4CA0;
-typedef struct { char pad[0x64]; Slot_4CA0 slots[3]; } Pack_4CA0;
+typedef struct Ent_4CA0 { char pad[0x24]; int id; } Ent_4CA0;
+typedef struct Slot_4CA0 { union { unsigned char type; Ent_4CA0 ents[5]; } u; int pad; int count; unsigned char flag; char pad2[3]; } Slot_4CA0;
+typedef struct Pack_4CA0 { char pad[0x64]; Slot_4CA0 slots[3]; } Pack_4CA0;
 #if 0 /* merge_units */
 extern int cWeapon_GetWeaponSlot(int key);
 #endif /* merge_units */

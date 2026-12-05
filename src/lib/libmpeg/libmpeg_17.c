@@ -37,7 +37,7 @@ void _clearOnce(int arg0) { init(arg0,0x70000000); }
 
 /* merge_units: begin func_0010BC80 */
 #define R(a) (*(volatile unsigned int*)(a))
-typedef struct { char pad[0x1C8]; int x1C8; char pad2[0x830-0x1CC]; int x830; } O_0010BC80;
+typedef struct O_0010BC80 { char pad[0x1C8]; int x1C8; char pad2[0x830-0x1CC]; int x830; } O_0010BC80;
 extern int DIntr(void);
 extern void EIntr(void);
 extern void sceIpuSync(int a, int b);

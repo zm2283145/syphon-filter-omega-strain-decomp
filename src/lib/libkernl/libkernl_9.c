@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_0010FE80 */
-typedef struct { char pad[0x1C]; char *x1C; int x20; } TblFE80;
+typedef struct TblFE80 { char pad[0x1C]; char *x1C; int x20; } TblFE80;
 extern char *_sceRpcGetFPacket(TblFE80 *, int);
 
 char *_sceRpcGetFPacket2(TblFE80 *t, int idx)
@@ -17,9 +17,9 @@ char *_sceRpcGetFPacket2(TblFE80 *t, int idx)
 
 /* merge_units: begin func_0010FEC0 */
 /* SIF RPC request-end handler */
-typedef struct { void *pkt_addr; int rpc_id; int sema_id; unsigned int mode; } RpcHdrFEC0;
-typedef struct { RpcHdrFEC0 hdr; unsigned int command; void *buff; void *gp; void (*end_function)(void *); void *end_param; void *server; } RpcClientFEC0;
-typedef struct { char pad[0x1C]; RpcClientFEC0 *client; unsigned int cid; void *server; void *buff; } RpcRendFEC0;
+typedef struct RpcHdrFEC0 { void *pkt_addr; int rpc_id; int sema_id; unsigned int mode; } RpcHdrFEC0;
+typedef struct RpcClientFEC0 { RpcHdrFEC0 hdr; unsigned int command; void *buff; void *gp; void (*end_function)(void *); void *end_param; void *server; } RpcClientFEC0;
+typedef struct RpcRendFEC0 { char pad[0x1C]; RpcClientFEC0 *client; unsigned int cid; void *server; void *buff; } RpcRendFEC0;
 extern int iSignalSema(int);
 extern void _sceRpcFreePacket_void(void *);
 static __inline__ void *ChangeGP_FEC0(void *gp)

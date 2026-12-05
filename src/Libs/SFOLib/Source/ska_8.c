@@ -141,7 +141,7 @@ static inline void merge_flush_func_003ADEB0(void) {} /* merge_units */
 
 /* merge_units: begin func_003ADF00 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct AnimPhase_3ADF00 {
     float start;
     float cur;
     unsigned char clamp01;
@@ -176,7 +176,7 @@ static inline void merge_flush_func_003ADF60(void) {} /* merge_units */
 
 /* merge_units: begin func_003ADF80 */
 #pragma push /* merge_units */
-typedef struct { float prev; float max; unsigned char unitBounds; } D6Phase;
+typedef struct D6Phase { float prev; float max; unsigned char unitBounds; } D6Phase;
 static inline float d6_clamp(float x, float lo, float hi) { asm { max.s lo, x, lo; min.s lo, lo, hi } return lo; }
 static inline float d6_clampr(float x, float lo, float hi) { float r; asm { max.s r, x, lo; min.s r, r, hi } return r; }
 void cSkaPlaybackGroup_cPlaybackPosWithHistory_SetPrev(D6Phase* p, float v)
@@ -203,7 +203,7 @@ static inline void merge_flush_func_003ADFE0(void) {} /* merge_units */
 
 /* merge_units: begin func_003ADFF0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x20]; float a; float b; int pad28; int c; unsigned char d; unsigned char e; } XDFF0;
+typedef struct XDFF0 { char pad[0x20]; float a; float b; int pad28; int c; unsigned char d; unsigned char e; } XDFF0;
 static inline float clamp_DFF0(float x, float lo, float hi) { asm { max.s lo, x, lo
  min.s lo, lo, hi } return lo; }
 #pragma opt_propagation off
@@ -290,10 +290,10 @@ static inline void merge_flush_func_003AE020(void) {} /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
 /* cSkaPlaybackList_StartOfFrameUpdate: drop the motion-group contributions that received no weight this frame, reset the rest */
-typedef struct { char unused; } Alloc;
+typedef struct Alloc { char unused; } Alloc;
 struct TaggedInt { Alloc alloc; int value; TaggedInt(const Alloc& a, int v) : alloc(a), value(v) {} };
-typedef struct { int cap; int count; int* data; } IntVec;
-typedef struct { int x0; int f4; unsigned char b8; char pad9[7]; __int128 v10; } Elem;
+typedef struct IntVec { int cap; int count; int* data; } IntVec;
+typedef struct Elem { int x0; int f4; unsigned char b8; char pad9[7]; __int128 v10; } Elem;
 typedef struct Contrib {
     int id;
     IntVec vec;
@@ -312,8 +312,8 @@ typedef struct Contrib {
 typedef struct LNode { struct LNode* prev; struct LNode* next; Contrib* c; } LNode;
 /* one-member union: memory-resident iterator like retail; the user operator= keeps the separate reload of it for cur */
 union LIt { LNode* p; LIt& operator=(const LIt& o) { p = o.p; return *this; } };
-typedef struct { int w; } Raw;
-typedef struct { int pad[3]; float unkC; } AnimGroup;
+typedef struct Raw { int w; } Raw;
+typedef struct AnimGroup { int pad[3]; float unkC; } AnimGroup;
 extern "C" {
 Raw std_list_deleter_voidPtr_begin_void(AnimGroup* g);
 void std_list_cSkaPlaybackGroupPtr_generic_iterator_ctor(LIt* out, const Raw& r);

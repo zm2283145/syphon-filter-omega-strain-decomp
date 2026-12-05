@@ -112,7 +112,7 @@ extern "C" void cGOBJ_ProcessMessage();
 extern "C" void cGOBJ_HandleMessage();
 extern void * const D_004D9F50[];
 extern "C" char D_004DA1D0[];
-typedef struct { void* vt; char pad[0x5C]; VDel* x60; } S_00178EF0;
+typedef struct S_00178EF0 { void* vt; char pad[0x5C]; VDel* x60; } S_00178EF0;
 extern "C" S_00178EF0* cGameSceneLight_dtor(S_00178EF0* self, short flag)
 {
     if (self) {
@@ -666,8 +666,8 @@ static inline void merge_flush_func_00179490(void) {} /* merge_units */
 
 /* merge_units: begin func_001794A0 */
 #pragma push /* merge_units */
-typedef struct { int a; int b; } E794;
-typedef struct { char pad0[0x1C]; unsigned char flag; char pad1[0x60-0x1D]; E794 e[16]; } S794;
+typedef struct E794 { int a; int b; } E794;
+typedef struct S794 { char pad0[0x1C]; unsigned char flag; char pad1[0x60-0x1D]; E794 e[16]; } S794;
 extern unsigned char g_LevelLightsDirty;
 void cSceneLight_Init(S794* p) {
     unsigned int i;
@@ -1127,7 +1127,7 @@ static inline void merge_flush_func_00179BF0(void) {}
 #pragma cplusplus on
 struct E4Del { int pad; virtual ~E4Del(); };
 struct E4Inner { int pad; E4Del d; };
-typedef struct {
+typedef struct E4Light {
     void* vt;
     char pad[0x5C];
     E4Del* m60;
@@ -1230,7 +1230,7 @@ extern "C" char D_004DA0B0[];
 #define D_004DA0B0 ((char*)&D_004DA0B0) /* merge_units */
 
 
-typedef struct { void* vt; char pad[0x5C]; VDel* x60; } S_00179D70;
+typedef struct S_00179D70 { void* vt; char pad[0x5C]; VDel* x60; } S_00179D70;
 extern "C" S_00179D70* cGameDirectionalLight_dtor(S_00179D70* self, short flag)
 {
     if (self) {

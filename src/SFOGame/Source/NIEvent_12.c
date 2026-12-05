@@ -61,10 +61,10 @@ static inline void merge_flush_func_0023F620(void) {} /* merge_units */
 #pragma cplusplus on
 #include "net_recv_guard.h"
 #include "npc_auth.h"
-typedef struct { void* vt; char p4[0x20]; unsigned char b24; char p25[0x3]; } EvF680;
-typedef struct { char p0[0xC]; int id; char p10[0x50]; int kind; char p64[0xDC]; void* cam; } ObjF680;
-typedef struct { char pad[0x10]; ObjF680* val; } NodeF680;
-typedef struct { char q0[0x4]; int id; unsigned char off; } ArgF680;
+typedef struct EvF680 { void* vt; char p4[0x20]; unsigned char b24; char p25[0x3]; } EvF680;
+typedef struct ObjF680 { char p0[0xC]; int id; char p10[0x50]; int kind; char p64[0xDC]; void* cam; } ObjF680;
+typedef struct NodeF680 { char pad[0x10]; ObjF680* val; } NodeF680;
+typedef struct ArgF680 { char q0[0x4]; int id; unsigned char off; } ArgF680;
 extern "C" {
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(EvF680* e, void* type);
@@ -166,7 +166,7 @@ static inline void merge_flush_func_0023F680(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "net_register_type.h"
 
-typedef struct { char a; } Proto_0023F890;
+typedef struct Proto_0023F890 { char a; } Proto_0023F890;
 #if 0 /* merge_units */
 extern char D_004F7C48[];
 #endif /* merge_units */
@@ -204,9 +204,9 @@ static inline void merge_flush_func_0023F920(void) {} /* merge_units */
 /* merge_units: begin func_0023F9A0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x10]; void* val; } Node0023F9A0;
-typedef struct { void* vt; char p4[0x20]; int f24; char p28[0x4]; } Evt0023F9A0;
-typedef struct { char q0[0x4]; int a4; int a8; } Arg0023F9A0;
+typedef struct Node0023F9A0 { char pad[0x10]; void* val; } Node0023F9A0;
+typedef struct Evt0023F9A0 { void* vt; char p4[0x20]; int f24; char p28[0x4]; } Evt0023F9A0;
+typedef struct Arg0023F9A0 { char q0[0x4]; int a4; int a8; } Arg0023F9A0;
 extern "C" {
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Evt0023F9A0* e, void* type);
@@ -273,7 +273,7 @@ static inline void merge_flush_func_0023F9A0(void) {}
 
 /* merge_units: begin func_0023FAA0 */
 #pragma push /* merge_units */
-typedef struct { int a; } Proto_0023FAA0;
+typedef struct Proto_0023FAA0 { int a; } Proto_0023FAA0;
 #if 0 /* merge_units */
 extern char D_004F7C40[];
 #endif /* merge_units */
@@ -310,7 +310,7 @@ static inline void merge_flush_func_0023FB30(void) {} /* merge_units */
 struct VBase_23FBB0 { int x; };
 
 struct VObj_23FBB0 : VBase_23FBB0 { virtual void Destroy(int f); };
-typedef struct {
+typedef struct Light_23FBB0 {
     void* vt;
     char pad04[0x98];
     char m9C[0x10];
@@ -320,7 +320,7 @@ typedef struct {
     char m190[0x4];
     char m194[0x1C];
 } Light_23FBB0;
-typedef struct { char pad[0x140]; VObj_23FBB0* obj; } LightP_23FBB0;
+typedef struct LightP_23FBB0 { char pad[0x140]; VObj_23FBB0* obj; } LightP_23FBB0;
 extern "C" {
 extern char D_004DBED0[];
 extern void* const D_004DC190[];

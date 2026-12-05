@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 #include "npc_auth.h"
-typedef struct { char pad[0x30]; void* net; } Npc3070;
+typedef struct Npc3070 { char pad[0x30]; void* net; } Npc3070;
 extern void cNPC_ResumeMovement(Npc3070* o);
 void cNetNPC_ResumeMovement(Npc3070* o)
 {
@@ -22,7 +22,7 @@ static inline void merge_flush_func_002D3070(void) {} /* merge_units */
 
 /* merge_units: begin func_002D30E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc2D30E0;
+typedef struct Npc2D30E0 { char pad[0x30]; void* net; } Npc2D30E0;
 extern void cNPC_StopMovement(Npc2D30E0* o, int x, float v);
 void cNetNPC_StopMovement(Npc2D30E0* o, int x, float v)
 {
@@ -35,7 +35,7 @@ static inline void merge_flush_func_002D30E0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3170 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc3170;
+typedef struct Npc3170 { char pad[0x30]; void* net; } Npc3170;
 float cNetNPC_SetFiringThreshold(Npc3170* o, float v)
 {
     cNetNPCMsgs_SendMessage(o->net, 0x1A, 8, *(volatile int*)&v, 0, 0, 0);
@@ -47,8 +47,8 @@ static inline void merge_flush_func_002D3170(void) {} /* merge_units */
 
 /* merge_units: begin func_002D31B0 */
 #pragma push /* merge_units */
-typedef struct { unsigned char f0 : 1; unsigned char f1 : 1; unsigned char f2 : 1; } Bits31B0;
-typedef struct { char pad[0x30]; void* net; char pad2[0x10D]; Bits31B0 bits; } Npc31B0;
+typedef struct Bits31B0 { unsigned char f0 : 1; unsigned char f1 : 1; unsigned char f2 : 1; } Bits31B0;
+typedef struct Npc31B0 { char pad[0x30]; void* net; char pad2[0x10D]; Bits31B0 bits; } Npc31B0;
 void cNetNPC_DeactivateDead(Npc31B0* o, unsigned char v)
 {
     if (NpcAuth_IsLocal())
@@ -61,7 +61,7 @@ static inline void merge_flush_func_002D31B0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3240 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc3240;
+typedef struct Npc3240 { char pad[0x30]; void* net; } Npc3240;
 extern void cNPC_LookAround(Npc3240* o, int v);
 void cNetNPC_LookAround(Npc3240* o, int v)
 {
@@ -75,7 +75,7 @@ static inline void merge_flush_func_002D3240(void) {} /* merge_units */
 
 /* merge_units: begin func_002D32C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc32C0;
+typedef struct Npc32C0 { char pad[0x30]; void* net; } Npc32C0;
 extern void cNPC_ResumeAILookAt(Npc32C0* o, int v);
 void cNetNPC_ResumeAILookAt(Npc32C0* o, int v)
 {
@@ -89,8 +89,8 @@ static inline void merge_flush_func_002D32C0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3340 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int id; } Tgt002D3340;
-typedef struct { char pad[0x30]; void* net; } Npc002D3340;
+typedef struct Tgt002D3340 { char pad[0xC]; int id; } Tgt002D3340;
+typedef struct Npc002D3340 { char pad[0x30]; void* net; } Npc002D3340;
 extern void cNPC_RequestFacial(Npc002D3340* o, Tgt002D3340* t, int x, float v);
 void cNetNPC_RequestFacial(Npc002D3340* o, Tgt002D3340* t, int x, float v)
 {
@@ -103,8 +103,8 @@ static inline void merge_flush_func_002D3340(void) {} /* merge_units */
 
 /* merge_units: begin func_002D33E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int id; } Tgt002D33E0;
-typedef struct { char pad[0x30]; void* net; } Npc002D33E0;
+typedef struct Tgt002D33E0 { char pad[0xC]; int id; } Tgt002D33E0;
+typedef struct Npc002D33E0 { char pad[0x30]; void* net; } Npc002D33E0;
 extern void cNPC_RequestLookAt_cGOBJP_float_int(Npc002D33E0* o, Tgt002D33E0* t, int x, float v);
 void cNetNPC_RequestLookAt_cGOBJP_float_int(Npc002D33E0* o, Tgt002D33E0* t, int x, float v)
 {
@@ -150,7 +150,7 @@ static inline void merge_flush_func_002D34A0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D34C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; char pad2[0xE4]; int i118; char pad3[0x22]; unsigned char b13E; } Npc34C0;
+typedef struct Npc34C0 { char pad[0x30]; void* net; char pad2[0xE4]; int i118; char pad3[0x22]; unsigned char b13E; } Npc34C0;
 void cNetNPC_ResumeAIFiring(Npc34C0* o)
 {
     if (NpcAuth_IsLocal()) {
@@ -199,7 +199,7 @@ static inline void merge_flush_func_002D3510(void) {} /* merge_units */
 
 /* merge_units: begin func_002D35A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc35A0;
+typedef struct Npc35A0 { char pad[0x30]; void* net; } Npc35A0;
 void cNetNPC_SetTravelSpeed(Npc35A0* o, float v)
 {
     cNetNPCMsgs_SendMessage(o->net, 0x12, 8, *(volatile int*)&v, 0, 0, 0);
@@ -210,8 +210,8 @@ static inline void merge_flush_func_002D35A0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D35E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[8]; int* items; } Tbl35E0;
-typedef struct { char pad[0x20C]; int slot; } Obj35E0;
+typedef struct Tbl35E0 { char pad[8]; int* items; } Tbl35E0;
+typedef struct Obj35E0 { char pad[0x20C]; int slot; } Obj35E0;
 extern Tbl35E0* D_004FFBE0;
 int cNetNPC_GetDestinationNode(Obj35E0* o)
 {
@@ -228,13 +228,13 @@ static inline void merge_flush_func_002D35E0(void) {} /* merge_units */
 /* merge_units: begin func_002D3610 */
 #pragma push /* merge_units */
 /* Looks up the table entry for index +0x208 (0 when negative). */
-typedef struct { char pad00[8]; int *entries; } Table_002D3610;
+typedef struct Table_002D3610 { char pad00[8]; int *entries; } Table_002D3610;
 #if 0 /* merge_units */
 extern Table_002D3610 *D_004FFBE0;
 #endif /* merge_units */
 #define D_004FFBE0 (*(Table_002D3610 **)&D_004FFBE0) /* merge_units */
 
-typedef struct { char pad00[0x208]; int index; } Obj_002D3610;
+typedef struct Obj_002D3610 { char pad00[0x208]; int index; } Obj_002D3610;
 int cNetNPC_GetCurrentNode(Obj_002D3610 *obj) {
     int result = 0;
     int index = obj->index;
@@ -274,8 +274,8 @@ static inline void merge_flush_func_002D3640(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3690 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc3690;
-typedef struct { char pad[0x78]; int netId; } Gobj3690;
+typedef struct Npc3690 { char pad[0x30]; void* net; } Npc3690;
+typedef struct Gobj3690 { char pad[0x78]; int netId; } Gobj3690;
 void cNetNPC_Teleport(Npc3690* o, Gobj3690* g)
 {
     int id;
@@ -291,9 +291,9 @@ static inline void merge_flush_func_002D3690(void) {} /* merge_units */
 
 /* merge_units: begin func_002D36C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc36C0;
-typedef struct { char pad[0xC]; int id; } Arg36C0;
-typedef struct { char pad[0x78]; int netId; } Gobj36C0;
+typedef struct Npc36C0 { char pad[0x30]; void* net; } Npc36C0;
+typedef struct Arg36C0 { char pad[0xC]; int id; } Arg36C0;
+typedef struct Gobj36C0 { char pad[0x78]; int netId; } Gobj36C0;
 extern void cNPC_CarryBodyToNode(Npc36C0* o, Arg36C0* a, Gobj36C0* g);
 int cNetNPC_CarryBodyToNode(Npc36C0* o, Arg36C0* a, Gobj36C0* g)
 {
@@ -313,8 +313,8 @@ static inline void merge_flush_func_002D36C0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3760 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc3760;
-typedef struct { char pad[0x78]; int netId; } Gobj3760;
+typedef struct Npc3760 { char pad[0x30]; void* net; } Npc3760;
+typedef struct Gobj3760 { char pad[0x78]; int netId; } Gobj3760;
 extern void cNPC_SetMode(Npc3760* o, unsigned char a, Gobj3760* g);
 void cNetNPC_SetMode(Npc3760* o, unsigned char a, Gobj3760* g)
 {
@@ -328,8 +328,8 @@ static inline void merge_flush_func_002D3760(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3800 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc3800;
-typedef struct { char pad[0xC]; int id; } Gobj3800;
+typedef struct Npc3800 { char pad[0x30]; void* net; } Npc3800;
+typedef struct Gobj3800 { char pad[0xC]; int id; } Gobj3800;
 extern void cNPC_MoveToGobj(Npc3800* o, Gobj3800* g);
 int cNetNPC_MoveToGobj(Npc3800* o, Gobj3800* g)
 {
@@ -344,8 +344,8 @@ static inline void merge_flush_func_002D3800(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3880 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc3880;
-typedef struct { char pad[0x78]; int netId; } Node3880;
+typedef struct Npc3880 { char pad[0x30]; void* net; } Npc3880;
+typedef struct Node3880 { char pad[0x78]; int netId; } Node3880;
 extern void cNPC_MoveToNode(Npc3880* o, Node3880* n);
 int cNetNPC_MoveToNode(Npc3880* o, Node3880* n)
 {

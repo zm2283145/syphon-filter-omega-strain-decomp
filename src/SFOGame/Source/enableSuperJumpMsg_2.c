@@ -7,7 +7,7 @@
 /* merge_units: begin func_00326AF0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { void* vtable; char pad4[0x18]; int flags; char pad20[4]; unsigned char enable; char pad25[0xB]; } Msg00326AF0;
+typedef struct Msg00326AF0 { void* vtable; char pad4[0x18]; int flags; char pad20[4]; unsigned char enable; char pad25[0xB]; } Msg00326AF0;
 extern char D_0052AF10[];
 extern char D_004DE6F0[];
 extern char D_004DCF10[];

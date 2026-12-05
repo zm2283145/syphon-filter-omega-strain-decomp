@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_0010A3B0 */
-typedef struct {
+typedef struct BsA3B0 {
     unsigned long buf;
     unsigned char *base;
     unsigned char *ptr;
@@ -17,7 +17,7 @@ typedef struct {
     int size;
 } BsA3B0;
 
-typedef struct {
+typedef struct PesA3B0 {
     long id;
     int len;
     int scramble;
@@ -30,7 +30,7 @@ typedef struct {
 
 typedef enum { CbA3B0_NONE = 0, CbA3B0_STR = 6 } CbTypeA3B0;
 
-typedef struct {
+typedef struct CbArgA3B0 {
     CbTypeA3B0 type;
     unsigned char *header;
     unsigned char *data;
@@ -39,14 +39,14 @@ typedef struct {
     long dts;
 } CbArgA3B0;
 
-typedef struct {
+typedef struct HdrA3B0 {
     unsigned int pack[6];
     PesA3B0 pes;
 } HdrA3B0;
 
 typedef int (*HandlerA3B0)(void *, CbArgA3B0 *, void *);
 
-typedef struct {
+typedef struct HookA3B0 {
     unsigned long key;
     unsigned long mask;
     HandlerA3B0 handler;
@@ -55,13 +55,13 @@ typedef struct {
     int pad;
 } HookA3B0;
 
-typedef struct {
+typedef struct LibA3B0 {
     char pad[0x60];
     HookA3B0 *hooks;
     int count;
 } LibA3B0;
 
-typedef struct {
+typedef struct CtxA3B0 {
     char pad[0x40];
     LibA3B0 *lib;
 } CtxA3B0;
@@ -181,10 +181,10 @@ int sceMpegDemuxPss(int a0, int a1, int a2) {
 
 /* merge_units: begin func_0010A6E0 */
 register int context_gp asm("$28");
-typedef struct { unsigned long long key, mask; int handler, arg; void *gp; int pad; } Hook6E0;
-typedef struct { char pad[0x60]; Hook6E0 *hooks; int count; } Lib6E0;
-typedef struct { char pad[0x40]; Lib6E0 *lib; } Ctx6E0;
-typedef struct { unsigned long long a,b; } Pair6E0;
+typedef struct Hook6E0 { unsigned long long key, mask; int handler, arg; void *gp; int pad; } Hook6E0;
+typedef struct Lib6E0 { char pad[0x60]; Hook6E0 *hooks; int count; } Lib6E0;
+typedef struct Ctx6E0 { char pad[0x40]; Lib6E0 *lib; } Ctx6E0;
+typedef struct Pair6E0 { unsigned long long a,b; } Pair6E0;
 extern Pair6E0 D_00485FB0[];
 extern unsigned long long _type2id(int,int);
 static inline int current_gp(void){int v=context_gp; /* Snapshot the callback global-pointer context. */ __asm__ volatile("" : "+r"(v) :: "memory"); return v;}

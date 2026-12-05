@@ -120,11 +120,11 @@ static inline void merge_flush_func_0038A7C0(void) {} /* merge_units */
  * Volatile debug-ID reads retain the original per-entry lookup order.
  */
 #pragma cplusplus on
-typedef struct {
+typedef struct TxEntry {
     char pad[0x50];
     long long value;
 } TxEntry;
-typedef struct {
+typedef struct TxManager {
     int pad[2];
     TxEntry**entries;
     char padc[10];
@@ -133,7 +133,7 @@ typedef struct {
     unsigned count;
     short queue[512];
 } TxManager;
-typedef struct {
+typedef struct TxEquip {
     char pad[0x3c0];
     short cur[8],prev[8];
     char pad3e0[0x40c-0x3e0];
@@ -143,7 +143,7 @@ typedef struct {
     char pad412[5];
     signed char state;
 } TxEquip;
-typedef struct {
+typedef struct TxModel {
     char pad[0x22c0];
     short cur[32],prev[32];
     char pad2340[0x80];
@@ -421,7 +421,7 @@ static inline void merge_flush_func_0038B120(void) {} /* merge_units */
 
 /* merge_units: begin func_0038B530 */
 #pragma push /* merge_units */
-typedef struct { int t; float v; } KtKey;
+typedef struct KtKey { int t; float v; } KtKey;
 #if 0 /* merge_units */
 float AnimMix(int t, KtKey* keys); /* gsynth: defined below */
 #endif /* merge_units */
@@ -433,10 +433,10 @@ typedef signed char s8;
 typedef short s16;
 typedef unsigned short u16;
 
-typedef struct { u8 pad[0x40D]; u8 n; } Grip_38B530;
-typedef struct { s8 a[0x18]; s8 b[0x18]; } GripTab_38B530;
+typedef struct Grip_38B530 { u8 pad[0x40D]; u8 n; } Grip_38B530;
+typedef struct GripTab_38B530 { s8 a[0x18]; s8 b[0x18]; } GripTab_38B530;
 
-typedef struct {
+typedef struct Equip_38B530 {
     u8 pad0[0x23D0];
     float w0;
     float w0b;
@@ -599,8 +599,8 @@ static inline void merge_flush_func_0038B8B0(void) {} /* merge_units */
 
 /* merge_units: begin func_0038B8D0 */
 #pragma push /* merge_units */
-typedef struct { unsigned char pad[7]; unsigned char count; unsigned char* data; unsigned char pad2[4]; } Grp_B8D0;
-typedef struct {
+typedef struct Grp_B8D0 { unsigned char pad[7]; unsigned char count; unsigned char* data; unsigned char pad2[4]; } Grp_B8D0;
+typedef struct Model_B8D0 {
     unsigned char pad0[0x1EC0];
     Grp_B8D0 groups[0x48];
     unsigned char* bufs[0x20];
@@ -641,15 +641,15 @@ static inline void merge_flush_func_0038B8D0(void) {}
 
 /* merge_units: begin func_0038B990 */
 #pragma push /* merge_units */
-typedef struct { unsigned char a; unsigned char n; } HgPair;
-typedef struct { char pad0[2]; HgPair p[1]; } HgDef;
-typedef struct {
+typedef struct HgPair { unsigned char a; unsigned char n; } HgPair;
+typedef struct HgDef { char pad0[2]; HgPair p[1]; } HgDef;
+typedef struct HgEnt {
     char pad0[7];
     unsigned char count;
     HgDef* def;
     char padC[4];
 } HgEnt;
-typedef struct {
+typedef struct HitGore {
     char pad0[0x1EC0];
     HgEnt ents[32];
     char pad20C0[0x2340 - 0x20C0];
@@ -707,10 +707,10 @@ static inline void merge_flush_func_0038B990(void) {}
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 
 typedef struct { float x, y, z, w; } cVector;
-typedef struct { unsigned int x, y, z, w; } hexVect;
-typedef struct { unsigned char qwc; unsigned char vertCount; } manRefs;
+typedef struct hexVect { unsigned int x, y, z, w; } hexVect;
+typedef struct manRefs { unsigned char qwc; unsigned char vertCount; } manRefs;
 
-typedef struct {
+typedef struct bloodHitInfo {
     cVector vert;
     cVector normal;
     float closestDist;
@@ -728,14 +728,14 @@ typedef struct {
     float hitRadius;
 } bloodHitInfo;
 
-typedef struct {
+typedef struct manPart {
     u_long128* data;
     char pad4[4];
     manRefs* refs;
     char padC[4];
 } manPart;
 
-typedef struct {
+typedef struct cMan {
     char pad0[0x1EC0];
     manPart parts[32];
 } cMan;
@@ -811,7 +811,7 @@ static inline void merge_flush_func_0038BA80(void) {} /* merge_units */
 /* 0038BD30 cMan::BloodHitPart(bloodHitInfo&, int, int) - SFOLib man.cc */
 
 
-typedef struct {
+typedef struct Parts {
     u_long128* part;
     unsigned short qwc;
     unsigned char type;
@@ -820,7 +820,7 @@ typedef struct {
     unsigned int* blends;
 } Parts;
 
-typedef struct {
+typedef struct ManParts {
     Parts bodyParts[64];
     short manTexID[32];
     short manTexID2[32];
@@ -828,7 +828,7 @@ typedef struct {
     unsigned short manAttribsCount;
 } ManParts;
 
-typedef struct {
+typedef struct cMan_0038BD30 {
     char pad0[0x1EC0];
     ManParts parts;
 } cMan_0038BD30;
@@ -963,7 +963,7 @@ static inline void merge_flush_func_0038BD30(void) {} /* merge_units */
 #include "canonical_key_copy.h"
 
 
-typedef struct {
+typedef struct ManParts_0038C050 {
     Parts bodyParts[2][32];
     short manTexID[32];
     short manTexID2[32];
@@ -971,7 +971,7 @@ typedef struct {
     unsigned short manAttribsCount;
 } ManParts_0038C050;
 
-typedef struct {
+typedef struct cMan_0038C050 {
     char pad0[0x1EC0];
     ManParts_0038C050 parts;
     char pad23C4[0x2C08 - 0x23C4];

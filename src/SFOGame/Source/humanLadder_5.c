@@ -122,7 +122,7 @@ static inline void merge_flush_func_004762A0(void) {} /* merge_units */
 
 /* merge_units: begin func_00476490 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct NavDirMsg_h5 {
     void* vtable;
     char base[0x1C];
     unsigned char b20;  /* 0x20 */

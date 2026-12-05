@@ -6,8 +6,8 @@
 
 /* merge_units: begin libkernl_10F748 */
 /* SDK callback-table registration (stores handler, argument and caller $gp) */
-typedef struct { void *func; void *arg; void *gp; } CbF748;
-typedef struct { int f0; int f4; int f8; CbF748 *neg; int f10; CbF748 *pos; } CbTblF748;
+typedef struct CbF748 { void *func; void *arg; void *gp; } CbF748;
+typedef struct CbTblF748 { int f0; int f4; int f8; CbF748 *neg; int f10; CbF748 *pos; } CbTblF748;
 extern CbTblF748 D_004E2D58;
 void sceSifAddCmdHandler(int id, void *func, void *arg)
 {
@@ -32,7 +32,7 @@ void sceSifAddCmdHandler(int id, void *func, void *arg)
 /* merge_units: begin libkernl_10F7C0 */
 #include "types.h"
 
-typedef struct { int used; int unk4; int unk8; } Slot12;
+typedef struct Slot12 { int used; int unk4; int unk8; } Slot12;
 
 extern Slot12* D_004E2D64;
 extern Slot12* D_004E2D6C;
@@ -50,8 +50,8 @@ void sceSifRemoveCmdHandler(int handle)
 /* merge_units: end libkernl_10F7C0 */
 
 /* merge_units: begin func_0010F810 */
-typedef struct { unsigned int psize : 8; unsigned int dsize : 24; void *dest; int cid; unsigned int opt; } CmdHdr;
-typedef struct { unsigned int src; unsigned int dest; unsigned int size; unsigned int attr; } DmaT;
+typedef struct CmdHdr { unsigned int psize : 8; unsigned int dsize : 24; void *dest; int cid; unsigned int opt; } CmdHdr;
+typedef struct DmaT { unsigned int src; unsigned int dest; unsigned int size; unsigned int attr; } DmaT;
 extern void *D_004E2D60;
 extern void sceSifWriteBackDCache(void *, int);
 extern unsigned int sceSifSetDma(DmaT *, int);

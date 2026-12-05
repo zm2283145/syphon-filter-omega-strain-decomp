@@ -135,7 +135,7 @@ static inline void merge_flush_func_00287540(void) {} /* merge_units */
 #include "vslot_pad.h"
 
 struct V4 { union { __int128 q; struct { float x, y, z, w; } f; }; V4() {} };
-typedef union { __int128 q; struct { float x, y, z, w; } f; } GV4;
+typedef union GV4 { __int128 q; struct { float x, y, z, w; } f; } GV4;
 struct Mtx { GV4 r[3]; GV4 t; };
 struct Node_00287710 { VPAD16(a) VPAD4(b) virtual void Refresh(); int pad4[3]; Mtx m; unsigned char dirty; };
 struct Ctl { VPAD16(a) VPAD2(b) VPAD1(c) virtual int Active(); };

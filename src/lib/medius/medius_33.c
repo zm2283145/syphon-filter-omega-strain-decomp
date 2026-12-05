@@ -31,8 +31,8 @@ int NetIRegisterObjectStart(void)
 /* merge_units: end medius_2ED000 */
 
 /* merge_units: begin func_002ED028 */
-typedef struct { int d[4]; } Blk_D028;
-typedef struct { int a; int b; int c; int d; Blk_D028 info; } Ent_D028;
+typedef struct Blk_D028 { int d[4]; } Blk_D028;
+typedef struct Ent_D028 { int a; int b; int c; int d; Blk_D028 info; } Ent_D028;
 #if 0 /* merge_units */
 extern int D_0048C4E0;
 #endif /* merge_units */
@@ -79,9 +79,9 @@ int NetIObjectField(int *out, int a, int b, int d, int c, Blk_D028 *info)
 /* merge_units: end func_002ED028 */
 
 /* merge_units: begin func_002ED168 */
-typedef struct { int off; int a; int b; int kind; } E2ED168;
-typedef struct { int a; int n; char p[0x20]; E2ED168 *e[(0x228 - 0x28) / 4]; } U2ED168;
-typedef struct { int a; int cnt; char p[0x20]; E2ED168 *objs[64]; int vals[64]; } S2ED168;
+typedef struct E2ED168 { int off; int a; int b; int kind; } E2ED168;
+typedef struct U2ED168 { int a; int n; char p[0x20]; E2ED168 *e[(0x228 - 0x28) / 4]; } U2ED168;
+typedef struct S2ED168 { int a; int cnt; char p[0x20]; E2ED168 *objs[64]; int vals[64]; } S2ED168;
 extern U2ED168 D_0058BD18[];
 void RegisterChildStructure(S2ED168 *s, U2ED168 *u, int base)
 {

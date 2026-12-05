@@ -24,8 +24,8 @@ static inline void merge_flush_func_002B3FB0(void) {} /* merge_units */
 
 /* merge_units: begin func_002B3FC0 */
 #pragma push /* merge_units */
-typedef struct { void* p; } It2B3FC0;
-typedef struct { int vt; char list[4]; char end[4]; void* first; } O2B3FC0;
+typedef struct It2B3FC0 { void* p; } It2B3FC0;
+typedef struct O2B3FC0 { int vt; char list[4]; char end[4]; void* first; } O2B3FC0;
 #if 0 /* merge_units */
 extern void std_list_deleter_tNode_erase_listdeleter_listdeleter(It2B3FC0* out, void* list, It2B3FC0* first, It2B3FC0* last);
 #endif /* merge_units */

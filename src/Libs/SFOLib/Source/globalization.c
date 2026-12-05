@@ -7,14 +7,14 @@
 /* merge_units: begin keyframe_3FD290 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef union { int i; void* p; float f; } ScriptArg;
-extern int func_003FD2C0(int id);
+typedef union ScriptArg { int i; void* p; float f; } ScriptArg;
+extern int anon_globalization_GetString_charP(int id);
 /* Script native: returns the string for the id argument. */
 int Script_GetString(ScriptArg* args)
 {
     volatile int result;
     volatile int id = args[0].i;
-    result = func_003FD2C0(id);
+    result = anon_globalization_GetString_charP(id);
     return result;
 }
 static inline void merge_flush_keyframe_3FD290(void) {} /* merge_units */

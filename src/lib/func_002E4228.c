@@ -4,9 +4,9 @@ __asm__("dpcmp = SoftFloat_UnpackAndCompare\n"
         "litodp = SoftFloat_IntToDouble");
 
 typedef unsigned int u32;
-typedef struct { char pad[0x400]; int f400; } Conn_2E4228;
-typedef struct { char pad[0xA]; unsigned short base; unsigned short count; } Tbl_2E4228;
-typedef struct {
+typedef struct Conn_2E4228 { char pad[0x400]; int f400; } Conn_2E4228;
+typedef struct Tbl_2E4228 { char pad[0xA]; unsigned short base; unsigned short count; } Tbl_2E4228;
+typedef struct Ent_2E4228 {
     unsigned char state;
     unsigned char pad1[2];
     unsigned char slot;

@@ -39,7 +39,7 @@ static inline void merge_flush_func_001AD710(void) {} /* merge_units */
 
 /* merge_units: begin func_001AD750 */
 #pragma push /* merge_units */
-typedef struct { float a; float b; float ia; float ib; } S1AD750;
+typedef struct S1AD750 { float a; float b; float ia; float ib; } S1AD750;
 static inline float fmin_(float a, float b) { float r; asm { min.s r, a, b } return r; }
 S1AD750* cSkaCrossFadeDuration_ctor_float_float(S1AD750* s, float a, float b) {
     s->a = a;
@@ -102,9 +102,9 @@ static inline void merge_flush_func_001AD7F0(void) {} /* merge_units */
 
 /* merge_units: begin func_001AD8C0 */
 #pragma push /* merge_units */
-typedef struct { int pad0; int count; int* data; } PtrVec_1AD8C0;
-typedef struct { char pad[8]; PtrVec_1AD8C0 list; } Own_1AD8C0;
-typedef struct { int pad0; Own_1AD8C0* owner; } Ch_1AD8C0;
+typedef struct PtrVec_1AD8C0 { int pad0; int count; int* data; } PtrVec_1AD8C0;
+typedef struct Own_1AD8C0 { char pad[8]; PtrVec_1AD8C0 list; } Own_1AD8C0;
+typedef struct Ch_1AD8C0 { int pad0; Own_1AD8C0* owner; } Ch_1AD8C0;
 #if 0 /* merge_units */
 extern void cArray_cTreeNode_cSkaSystemPtrPtr_Remove_OrderNotPreserved(PtrVec_1AD8C0* v, Ch_1AD8C0** value);
 #endif /* merge_units */
@@ -150,7 +150,7 @@ static inline void merge_flush_func_001AD920(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
 
-typedef struct { int pad0; int count; int* data; } PtrVec_1AD940;
+typedef struct PtrVec_1AD940 { int pad0; int count; int* data; } PtrVec_1AD940;
 extern void std_vector_pod_int_resize(PtrVec_1AD940* v, int n, int* fill);
 
 void cArray_cTreeNode_cSkaSystemPtrPtr_Remove_OrderNotPreserved(PtrVec_1AD940* v, int* value)
@@ -176,9 +176,9 @@ static inline void merge_flush_func_001AD940(void) {}
 
 /* merge_units: begin func_001AD9C0 */
 #pragma push /* merge_units */
-typedef struct { Q a; Q b; } VP_1AD9C0;
-typedef struct { char pad[0x50]; VP_1AD9C0 orient; char pad70[0x30]; unsigned char dirty; } Id_1AD9C0;
-typedef struct { char pad[0x160]; int x160; } R_1AD9C0;
+typedef struct VP_1AD9C0 { Q a; Q b; } VP_1AD9C0;
+typedef struct Id_1AD9C0 { char pad[0x50]; VP_1AD9C0 orient; char pad70[0x30]; unsigned char dirty; } Id_1AD9C0;
+typedef struct R_1AD9C0 { char pad[0x160]; int x160; } R_1AD9C0;
 extern Id_1AD9C0* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(R_1AD9C0* self);
 extern void cQuatVec_opAssign(VP_1AD9C0* d, VP_1AD9C0* s);
 extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(R_1AD9C0* self);
@@ -290,7 +290,7 @@ static inline void merge_flush_func_001ADAF0(void) {} /* merge_units */
 
 /* merge_units: begin func_001ADB30 */
 #pragma push /* merge_units */
-typedef struct { unsigned char latched; unsigned char value; } LatchEdge;
+typedef struct LatchEdge { unsigned char latched; unsigned char value; } LatchEdge;
 void cHumanCollisionRoutine_cFinalLedgeSearchInfo_RequestSearch(LatchEdge* e, int v) {
     if (e->latched) {
         e->value = e->value && v;
@@ -378,9 +378,9 @@ static inline void merge_flush_func_001ADC50(void) {} /* merge_units */
 
 /* merge_units: begin func_001ADC80 */
 #pragma push /* merge_units */
-typedef struct { void* p; int id; } H_1ADC80;
-typedef struct { int pad0; unsigned char state; char pad5[0x3B]; int id; } N_1ADC80;
-typedef struct { char pad[0x30]; N_1ADC80* node; H_1ADC80 h; } R_1ADC80;
+typedef struct H_1ADC80 { void* p; int id; } H_1ADC80;
+typedef struct N_1ADC80 { int pad0; unsigned char state; char pad5[0x3B]; int id; } N_1ADC80;
+typedef struct R_1ADC80 { char pad[0x30]; N_1ADC80* node; H_1ADC80 h; } R_1ADC80;
 static inline void Make_1ADC80(H_1ADC80* h, N_1ADC80* o)
 {
     h->p = (o->id == -1) ? o : 0;
@@ -451,9 +451,9 @@ static inline void merge_flush_func_001ADD40(void) {} /* merge_units */
 #pragma cplusplus on
 struct Res_1ADD90 { int a; int b; Res_1ADD90() {} };
 class Obj_1ADD90 { public: VPAD2(p) virtual Res_1ADD90 Get(); };
-typedef struct { int o; } Ref_1ADD90;
+typedef struct Ref_1ADD90 { int o; } Ref_1ADD90;
 typedef struct { char name[0x30]; Ref_1ADD90 ref; int ra; int rb; } __attribute__((aligned(16))) MR_1ADD90;
-typedef struct { char pad[0x34]; int reg; } Map_1ADD90;
+typedef struct Map_1ADD90 { char pad[0x34]; int reg; } Map_1ADD90;
 extern "C" int cSkaAnimationSet_GetNodeId(Map_1ADD90* m, MR_1ADD90* name);
 extern "C" Ref_1ADD90* cArray_cSkaNodePtr_opIndex(int* reg, int idx);
 static inline void QZero_1ADD90(void* d0) { int n = 3; void* d = d0;
@@ -488,7 +488,7 @@ static inline void merge_flush_func_001ADD90(void) {}
 /* merge_units: begin func_001ADE40 */
 #pragma push /* merge_units */
 typedef struct { int w[12]; } __attribute__((aligned(16))) MRHead_c7;
-typedef struct {
+typedef struct MotionReq_c7 {
     MRHead_c7 head;
     int a30, a34, a38;
     float f3C, f40, f44, f48, f4C, f50, f54, f58;
@@ -577,7 +577,7 @@ static inline void merge_flush_func_001ADF50(void) {} /* merge_units */
 
 /* merge_units: begin func_001AE020 */
 #pragma push /* merge_units */
-typedef struct { float a; float b; unsigned char c; } S_1AE020;
+typedef struct S_1AE020 { float a; float b; unsigned char c; } S_1AE020;
 static inline float clamp_1AE020(float x, float lo, float hi) { asm { max.s lo, x, lo
  min.s lo, lo, hi } return lo; }
 S_1AE020* cSkaTimeSpan_Normalized_ctor_float_bool(S_1AE020* s, unsigned char c, float x)
@@ -624,7 +624,7 @@ static inline void merge_flush_func_001AE050(void) {}
 
 /* merge_units: begin func_001AE080 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int bits[1]; } BitSet001AE080;
+typedef struct BitSet001AE080 { int unk0; int bits[1]; } BitSet001AE080;
 /* Test bit `index` of a bitset that starts at offset 4. */
 int cHuman_cStates_CheckState(BitSet001AE080* set, unsigned char index)
 {
@@ -756,8 +756,8 @@ static inline void merge_flush_func_001AE1A0(void) {}
 
 /* merge_units: begin func_001AE230 */
 #pragma push /* merge_units */
-typedef struct { char pad[5]; char flag; char pad6[10]; __int128 q; char pad20[0x50]; } E_E230;
-typedef struct { char pad[0x3A0]; E_E230 e[4]; } O_E230;
+typedef struct E_E230 { char pad[5]; char flag; char pad6[10]; __int128 q; char pad20[0x50]; } E_E230;
+typedef struct O_E230 { char pad[0x3A0]; E_E230 e[4]; } O_E230;
 void cHumanIkRoutine_SetAimAtPoint(O_E230* o, unsigned char i, __int128* src) {
     E_E230* e = (E_E230*)((char*)o->e + i * sizeof(E_E230));
     __int128* d = &e->q;

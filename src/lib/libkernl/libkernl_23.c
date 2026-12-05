@@ -5,9 +5,9 @@
  */
 
 /* merge_units: begin func_00110528 */
-typedef struct { int count; int max_count; int init_count; int wait_threads; unsigned int attr; unsigned int option; } Sema;
-typedef struct { int x0[4]; int rec_id; int pkt_addr; int rpc_id; int client; int rpc_number; int send_size; int receive; int recv_size; int rmode; int server; } CallPkt;
-typedef struct { int pkt_addr; int rpc_id; int sema_id; int mode; int command; int buff; int gp; int end_function; void *end_param; int server; } Client;
+typedef struct Sema { int count; int max_count; int init_count; int wait_threads; unsigned int attr; unsigned int option; } Sema;
+typedef struct CallPkt { int x0[4]; int rec_id; int pkt_addr; int rpc_id; int client; int rpc_number; int send_size; int receive; int recv_size; int rmode; int server; } CallPkt;
+typedef struct Client { int pkt_addr; int rpc_id; int sema_id; int mode; int command; int buff; int gp; int end_function; void *end_param; int server; } Client;
 extern char D_004E4780[];
 extern CallPkt *_sceRpcGetPacket_void(void *);
 extern void sceSifWriteBackDCache(void *, int);
@@ -104,7 +104,7 @@ int sceSifCheckStatRpc(int arg0) {
 
 /* merge_units: begin func_00110760 */
 typedef struct N0760 { int x0, x4, x8, xC, x10; struct N0760 *next; } N0760;
-typedef struct { char pad[0x28]; N0760 *head; } L0760;
+typedef struct L0760 { char pad[0x28]; N0760 *head; } L0760;
 #if 0 /* merge_units */
 extern L0760 D_004E4780;
 #endif /* merge_units */
@@ -146,7 +146,7 @@ void sceSifSetRpcQueue(N0760 *n, int x)
 
 /* merge_units: begin func_001107F8 */
 typedef struct SifServe07F8 { int command; void *func; void *buff; int xC; void *cfunc; void *cbuff; char pad[0x20]; struct SifServe07F8 *next; struct SifServe07F8 *link; void *base; } SifServe07F8;
-typedef struct { int x0; int x4; SifServe07F8 *link; } SifQueue07F8;
+typedef struct SifQueue07F8 { int x0; int x4; SifServe07F8 *link; } SifQueue07F8;
 
 void sceSifRegisterRpc(SifServe07F8 *sd, int id, void *func, void *buf, void *cfunc, void *cbuf, SifQueue07F8 *qd)
 {
@@ -177,7 +177,7 @@ void sceSifRegisterRpc(SifServe07F8 *sd, int id, void *func, void *buf, void *cf
 
 /* merge_units: begin func_001108C8 */
 typedef struct N08C8 { char pad[0x38]; struct N08C8 *next; } N08C8;
-typedef struct { char pad[0x8]; struct N08C8 *head; } L08C8;
+typedef struct L08C8 { char pad[0x8]; struct N08C8 *head; } L08C8;
 extern int EIntr(void);
 
 N08C8 *sceSifRemoveRpc(N08C8 *it, L08C8 *l)
@@ -202,7 +202,7 @@ out:
 
 /* merge_units: begin func_00110960 */
 typedef struct N0960 { char pad[0x14]; struct N0960 *next; } N0960;
-typedef struct { char pad[0x28]; struct N0960 *head; } L0960;
+typedef struct L0960 { char pad[0x28]; struct N0960 *head; } L0960;
 #if 0 /* merge_units */
 extern L0960 D_004E4780;
 #endif /* merge_units */
@@ -233,7 +233,7 @@ out:
 
 /* merge_units: begin func_001109F0 */
 typedef struct N09F0 { char pad[0x3C]; struct N09F0 *next; } N09F0;
-typedef struct { int x0; int busy; int x8; N09F0 *head; } Q09F0;
+typedef struct Q09F0 { int x0; int busy; int x8; N09F0 *head; } Q09F0;
 
 N09F0 *sceSifGetNextRequest(Q09F0 *q)
 {
@@ -252,9 +252,9 @@ N09F0 *sceSifGetNextRequest(Q09F0 *q)
 /* merge_units: end func_001109F0 */
 
 /* merge_units: begin func_00110A48 */
-typedef struct { int src; int dest; int size; int attr; } DmaT;
-typedef struct { int x0; int (*func)(int, int, int); int buf; int size; int x10; int x14; int x18; void *client; int pkt_addr; int rpc_number; int receive; int rsize; int rmode; unsigned int rid; } Srv;
-typedef struct { int x0[4]; int rec_id; int x14; int rpc_id; void *client; int cid; } Rend;
+typedef struct DmaT { int src; int dest; int size; int attr; } DmaT;
+typedef struct Srv { int x0; int (*func)(int, int, int); int buf; int size; int x10; int x14; int x18; void *client; int pkt_addr; int rpc_number; int receive; int rsize; int rmode; unsigned int rid; } Srv;
+typedef struct Rend { int x0[4]; int rec_id; int x14; int rpc_id; void *client; int cid; } Rend;
 
 #if 0 /* merge_units */
 extern void sceSifWriteBackDCache(int, int);
@@ -354,7 +354,7 @@ void sceSifRpcLoop(void *q)
 /* merge_units: end func_00110C10 */
 
 /* merge_units: begin func_00110C50 */
-typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam0C50;
+typedef struct SemaParam0C50 { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam0C50;
 #if 0 /* merge_units */
 extern int CreateSema(SemaParam0C50 *);
 #endif /* merge_units */
@@ -379,7 +379,7 @@ void _sceFsIobSemaMK(void)
 /* merge_units: end func_00110C50 */
 
 /* merge_units: begin func_00110CB0 */
-typedef struct { int x0; int x4; int x8; int xC; } Ent0CB0;
+typedef struct Ent0CB0 { int x0; int x4; int x8; int xC; } Ent0CB0;
 extern Ent0CB0 D_004E5D00[];
 extern int D_00486248;
 extern void _sceFsIobSemaMK(void);
@@ -403,7 +403,7 @@ Ent0CB0 *new_iob(void)
 /* merge_units: end func_00110CB0 */
 
 /* merge_units: begin func_00110D38 */
-typedef struct { int a[4]; } Ent0D38;
+typedef struct Ent0D38 { int a[4]; } Ent0D38;
 #if 0 /* merge_units */
 extern Ent0D38 D_004E5D00[];
 #endif /* merge_units */
@@ -432,9 +432,9 @@ Ent0D38 *get_iob(unsigned int idx)
 /* _sceFs_Rcv_Intr (libkernl filestub.c; newer double-buffered version of the SDK 2.2 source).
    dst is pinned to t0 in the two case-2 copy loops (global-alloc priority otherwise gives the src base t0). */
 typedef unsigned int size_t;
-typedef struct { char v[4]; } SceFsVersion;
-typedef struct { char v[0x144]; } SceFsDirent;
-typedef struct { char v[0x40]; } SceFsStatRec;
+typedef struct SceFsVersion { char v[4]; } SceFsVersion;
+typedef struct SceFsDirent { char v[0x144]; } SceFsDirent;
+typedef struct SceFsStatRec { char v[0x40]; } SceFsStatRec;
 extern void *memcpy(void *, const void *, size_t);
 extern int iSignalSema(int);
 extern int D_00486240;

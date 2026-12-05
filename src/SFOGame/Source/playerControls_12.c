@@ -9,8 +9,8 @@
 #include "types.h"
 #include "prio_bitset.h"
 PB_DEFINE(PS_24A850, 1)
-typedef struct { char pad[0x30]; int x30; int x34; int x38; int x3C; PS_24A850 ps; } O_24A850;
-typedef struct { char pad[0x2E00]; unsigned char state; } X_24A850;
+typedef struct O_24A850 { char pad[0x30]; int x30; int x34; int x38; int x3C; PS_24A850 ps; } O_24A850;
+typedef struct X_24A850 { char pad[0x2E00]; unsigned char state; } X_24A850;
 extern int cSplinedMotion_cQuaternion_IsTransitionInProgress(void* y);
 extern void cPlayerControls_NetDisableManualAim(O_24A850* o, X_24A850* x);
 extern unsigned char g_IsMultiplayer;
@@ -48,7 +48,7 @@ typedef struct Msg {
     unsigned char flag;     /* 0x28 */
     char pad[7];
 } Msg;
-typedef struct { char pad[0x3524]; void* owner; } Player;
+typedef struct Player { char pad[0x3524]; void* owner; } Player;
 extern char g_ActorActionMsgClass[];
 extern char D_004E0840[];
 extern int cWeapon_CanReload(void* owner);
@@ -97,8 +97,8 @@ typedef struct DbgCam {
 } DbgCam;
 
 long long SoftFloat_FloatToDouble(float f);
-typedef struct { float v[3]; } DbgPos3;
-typedef struct { float v[5]; } DbgPos5;
+typedef struct DbgPos3 { float v[3]; } DbgPos3;
+typedef struct DbgPos5 { float v[5]; } DbgPos5;
 extern DbgPos3 D_0048AEA0;
 extern DbgPos5 D_0048AEB0;
 extern void* GetTextSystem(void);
@@ -240,7 +240,7 @@ static inline void merge_flush_func_0024AAF0(void) {}
 /* merge_units: begin func_0024B410 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x40]; int cur; int bits[54]; int x11C; int x120; } F6Bits;
+typedef struct F6Bits { char pad[0x40]; int cur; int bits[54]; int x11C; int x120; } F6Bits;
 static inline bool F6Test(F6Bits* s, int i) { return ((s->bits[i / 32] >> (i & 31)) & 1) ? true : false; }
 extern "C" void cPlayerControls_HandleRespawn(F6Bits* s)
 {

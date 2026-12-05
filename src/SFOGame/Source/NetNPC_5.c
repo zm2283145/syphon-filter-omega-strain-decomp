@@ -31,8 +31,8 @@ static inline void merge_flush_func_002D3000(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3040 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* owner; } S2D3040;
-typedef struct { char pad[0xC]; int arg; } A2D3040;
+typedef struct S2D3040 { char pad[0x30]; void* owner; } S2D3040;
+typedef struct A2D3040 { char pad[0xC]; int arg; } A2D3040;
 #if 0 /* merge_units */
 extern int cNetNPCMsgs_SendMessage(void* owner, int id, int kind, int arg, int a4, int a5, int a6);
 #endif /* merge_units */

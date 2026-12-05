@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int unk0; int unk4; int unk8; } Container;
+typedef struct Container { int unk0; int unk4; int unk8; } Container;
 
 extern void std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter_listdeleter(int* out, Container* self, int* value, int** where);
 

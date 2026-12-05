@@ -1,4 +1,4 @@
-typedef struct { int w[0x61]; } S2BAB88;
+typedef struct S2BAB88 { int w[0x61]; } S2BAB88;
 extern S2BAB88 D_0048BD90[];
 extern char D_00518200[];
 extern void *memset(void *, int, unsigned int);

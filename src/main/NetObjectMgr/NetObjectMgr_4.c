@@ -76,19 +76,19 @@ typedef struct Node_7E0 {
 } Node_7E0;
 
 #if 0 /* merge_units */
-void* func_00430A40(void* t);
+void* std_tree_pair_short_value_compare_alloc_2(void* t);
 #endif /* merge_units */
-void * func_00430A40(); /* merge_units */
+void * std_tree_pair_short_value_compare_alloc_2(); /* merge_units */
 
 #if 0 /* merge_units */
-void* func_00430A20(void* t);
+void* std_tree_pair_short_value_compare_node_alloc_2(void* t);
 #endif /* merge_units */
-void * func_00430A20(); /* merge_units */
+void * std_tree_pair_short_value_compare_node_alloc_2(); /* merge_units */
 
 #if 0 /* merge_units */
-void func_00430A30(void* a, int* v);
+void std_allocator_pair_short_destroy_2(void* a, int* v);
 #endif /* merge_units */
-void func_00430A30(); /* merge_units */
+void std_allocator_pair_short_destroy_2(); /* merge_units */
 
 #if 0 /* merge_units */
 void std_allocator_node_deallocate(void* a, Node_7E0* n, int count);
@@ -104,8 +104,8 @@ static inline void Leaf_7E0(void* t, Node_7E0* g)
         std_tree_pair_short_value_compare_destroy(t, g->left);
     if (g->right)
         std_tree_pair_short_value_compare_destroy(t, g->right);
-    func_00430A30(func_00430A40(t), &g->val);
-    std_allocator_node_deallocate(func_00430A20(t), g, 1);
+    std_allocator_pair_short_destroy_2(std_tree_pair_short_value_compare_alloc_2(t), &g->val);
+    std_allocator_node_deallocate(std_tree_pair_short_value_compare_node_alloc_2(t), g, 1);
 }
 
 static inline void Mid_7E0(void* t, Node_7E0* c)
@@ -115,8 +115,8 @@ static inline void Mid_7E0(void* t, Node_7E0* c)
         Leaf_7E0(t, g);
     if ((g = c->right) != 0)
         Leaf_7E0(t, g);
-    func_00430A40(t);
-    func_00430A20(t);
+    std_tree_pair_short_value_compare_alloc_2(t);
+    std_tree_pair_short_value_compare_node_alloc_2(t);
     operator_delete(c);
 }
 
@@ -143,7 +143,7 @@ static inline void merge_flush_func_00430A10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00430A10 */
 
-/* merge_units: begin func_00430A20 */
+/* merge_units: begin std_tree_pair_short_value_compare_node_alloc_2 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -152,16 +152,16 @@ static inline void merge_flush_func_00430A10(void) {} /* merge_units */
  */
 
 
-void* func_00430A20(char* self) {
+void* std_tree_pair_short_value_compare_node_alloc_2(char* self) {
     return self + 4;
 }
 
-void func_00430A30(void) {
+void std_allocator_pair_short_destroy_2(void) {
 }
 
-void* func_00430A40(void* self) {
+void* std_tree_pair_short_value_compare_alloc_2(void* self) {
     return self;
 }
 static inline void merge_flush_func_00430A20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00430A20 */
+/* merge_units: end std_tree_pair_short_value_compare_node_alloc_2 */

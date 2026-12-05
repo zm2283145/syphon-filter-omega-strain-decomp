@@ -48,7 +48,7 @@ static inline void merge_flush_func_0020FEC0(void) {} /* merge_units */
 extern unsigned char* D_005061D0;
 static inline short R16_20FFD0(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
 static inline int R32_20FFD0(void) { unsigned short lo = R16_20FFD0(); return lo + ((unsigned short)R16_20FFD0() << 16); }
-typedef struct { void* vtable; char pad[0x20]; signed char b; } M_20FFD0;
+typedef struct M_20FFD0 { void* vtable; char pad[0x20]; signed char b; } M_20FFD0;
 extern char D_004F5410[];
 #if 0 /* merge_units */
 extern char D_004DAE50[];
@@ -98,7 +98,7 @@ static inline void merge_flush_func_0020FFD0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "net_write_one_word.h"
 
-typedef struct { char pad[0x24]; unsigned char value; } Atm002100C0;
+typedef struct Atm002100C0 { char pad[0x24]; unsigned char value; } Atm002100C0;
 
 void cAtmosphericEffectMsg_Pack(Atm002100C0* self)
 {
@@ -152,7 +152,7 @@ static inline short R16_002101D0(void) { unsigned char lo = *D_005061D0++; unsig
 static inline int R32_002101D0(void) { unsigned short lo = R16_002101D0(); return lo + ((unsigned short)R16_002101D0() << 16); }
 static inline float RF_002101D0(void) { int i = R32_002101D0(); return *(float*)&i; }
 static inline char R8_002101D0(void) { return *D_005061D0++; }
-typedef struct { void* vtable; char pad[0x1C]; unsigned char one; char p21[3]; int f; } M_002101D0;
+typedef struct M_002101D0 { void* vtable; char pad[0x1C]; unsigned char one; char p21[3]; int f; } M_002101D0;
 extern char D_004F53F8[];
 extern char D_004DAE70[];
 #if 0 /* merge_units */

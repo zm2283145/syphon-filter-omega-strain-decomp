@@ -9,8 +9,8 @@
 #include "types.h"
 #include "v4_asm_copy.h"
 #include "vc_copy.h"
-typedef struct { __int128 q; } V_B420;
-typedef struct {
+typedef struct V_B420 { __int128 q; } V_B420;
+typedef struct M_B420 {
     void* vt;
     char pad[0x20];
     unsigned char on;

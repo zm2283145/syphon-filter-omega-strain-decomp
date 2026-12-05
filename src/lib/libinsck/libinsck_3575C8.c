@@ -2,9 +2,9 @@
 
 /* Library code: matches with EE-GCC 2.95 -O2 (check.py --gcc). */
 
-extern void func_00357150(unsigned int value);
+extern void sceInsock_bswap32(unsigned int value);
 
-/* Packs (prefix, value) with a prefix-length-dependent mask and passes it to func_00357150. */
+/* Packs (prefix, value) with a prefix-length-dependent mask and passes it to sceInsock_bswap32. */
 void sceInsockInetMakeaddr(unsigned int prefix, unsigned int value)
 {
     if (prefix < 0x80)
@@ -15,5 +15,5 @@ void sceInsockInetMakeaddr(unsigned int prefix, unsigned int value)
         prefix = (prefix << 8) | (value & 0xFF);
     else
         prefix = prefix | value;
-    func_00357150(prefix);
+    sceInsock_bswap32(prefix);
 }

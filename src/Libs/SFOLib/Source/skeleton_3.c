@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/skeleton: 9 files, 003AA160-003AA230
+ * Libs/SFOLib/Source/skeleton: 10 files, 003AA160-003AA640
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 /* cSkeletonDataBank_GetSkeletonData */
-typedef struct { char* name; void* skel; } Pt2_SkelEnt;
+typedef struct Pt2_SkelEnt { char* name; void* skel; } Pt2_SkelEnt;
 typedef struct Pt2_SkelNode { int pad; struct Pt2_SkelNode* next; Pt2_SkelEnt* e; } Pt2_SkelNode;
 extern char D_005429B0[];
 extern void std_list_deleter_voidPtr_begin_void_2(void*, void*);
@@ -17,18 +17,27 @@ extern void std_list_cSkeletonDataBankEntryPtr_generic_iterator_1_ctor(void*, vo
 #endif /* merge_units */
 int * std_list_cSkeletonDataBankEntryPtr_generic_iterator_1_ctor(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void std_list_cSkeletonDataBankEntryPtr_end_void(void*, void*);
 #endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
 struct IterRet; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
 struct IterContainer; /* merge_units */
+#pragma pop /* merge_units */
 void std_list_cSkeletonDataBankEntryPtr_end_void(struct IterRet* out, struct IterContainer* c); /* merge_units */
 #define std_list_cSkeletonDataBankEntryPtr_end_void(a0, a1) (std_list_cSkeletonDataBankEntryPtr_end_void((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cConstLListIterator_cSkeletonDataBankEntryPtr_ctor(void*, void*);
 #endif /* merge_units */
 Word * cConstLListIterator_cSkeletonDataBankEntryPtr_ctor(); /* merge_units */
+
 
 extern int strcmp(const char*, const char*);
 
@@ -144,14 +153,15 @@ struct SkEnt {
     }
 };
 typedef struct SkNode { struct SkNode* prev; struct SkNode* next; SkEnt* e; } SkNode;
-typedef struct { SkNode* n; } SkIt;
-typedef struct { int pad; SkNode header; } SkList;
+typedef struct SkIt { SkNode* n; } SkIt;
+typedef struct SkList { int pad; SkNode header; } SkList;
 extern "C" {
 #if 0 /* merge_units */
 extern void std_list_cSkeletonDataBankEntryPtr_begin(SkIt* out, SkList* l);
 #endif /* merge_units */
 void std_list_cSkeletonDataBankEntryPtr_begin(Iter* out, PtrVec* v); /* merge_units */
 #define std_list_cSkeletonDataBankEntryPtr_begin(a0, a1) (std_list_cSkeletonDataBankEntryPtr_begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -161,11 +171,13 @@ Word* cLListIterator_cSkeletonDataBankEntryPtr_ctor(Word* dst, Word* src); /* me
 #define cLListIterator_cSkeletonDataBankEntryPtr_ctor(a0, a1) ((SkIt *)cLListIterator_cSkeletonDataBankEntryPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void std_list_cSkeletonDataBankEntryPtr_end_void_2(SkIt* out, SkList* l);
 #endif /* merge_units */
 void std_list_cSkeletonDataBankEntryPtr_end_void_2(Iter* out, Tree* t); /* merge_units */
 #define std_list_cSkeletonDataBankEntryPtr_end_void_2(a0, a1) (std_list_cSkeletonDataBankEntryPtr_end_void_2((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
 
 
 extern void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(SkIt* out, SkList* l, SkIt* first, SkIt* last);
@@ -235,7 +247,14 @@ struct Elem_3AA510 { unsigned char b[0x1D0]; };
 struct Arr_3AA510;
 extern "C" {
 void std_vector_imp_cBone_insert(Arr_3AA510* a, Elem_3AA510* pos, unsigned int n, const Elem_3AA510& fill);
+#if 0 /* merge_units */
 void std_vector_imp_cBone_erase(Arr_3AA510* a, Elem_3AA510* first, Elem_3AA510* last);
+#endif /* merge_units */
+struct SkelNode; /* merge_units */
+struct SkelVec; /* merge_units */
+SkelNode* std_vector_imp_cBone_erase(SkelVec* v, SkelNode* first, SkelNode* last); /* merge_units */
+#define std_vector_imp_cBone_erase(a0, a1, a2) ((void)std_vector_imp_cBone_erase((SkelVec *)(a0), (SkelNode *)(a1), (SkelNode *)(a2))) /* merge_units */
+
 }
 struct Arr_3AA510 {
     int pad0;
@@ -253,14 +272,15 @@ extern "C" void std_vector_imp_cBone_resize(Arr_3AA510* a, unsigned int n, const
     else if (n < a->size())
         std_vector_imp_cBone_erase(a, a->begin() + n, a->end());
 }
+#undef std_vector_imp_cBone_erase /* merge_units */
 static inline void merge_flush_func_003AA510(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AA510 */
 
 /* merge_units: begin func_003AA5B0 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } D6Scale;
-typedef struct { int unk0; unsigned int count; D6Scale* data; } D6Scales;
+typedef struct D6Scale { int a, b, c; } D6Scale;
+typedef struct D6Scales { int unk0; unsigned int count; D6Scale* data; } D6Scales;
 extern void std_vector_imp_cBoneScale_insert(D6Scales* s, D6Scale* at, unsigned int n, int v);
 extern void std_vector_imp_cBoneScale_erase(D6Scales* s, D6Scale* from, D6Scale* to, int v);
 #pragma opt_common_subs off
@@ -279,3 +299,39 @@ void std_vector_imp_cBoneScale_resize(D6Scales* s, unsigned int n, int v)
 static inline void merge_flush_func_003AA5B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AA5B0 */
+
+/* merge_units: begin func_003AA640 */
+#pragma push /* merge_units */
+typedef struct SkelNode { char pad[0x1D0]; } SkelNode;
+typedef struct SkelVec { int cap; int count; SkelNode* data; } SkelVec;
+extern void cBone_opAssign(SkelNode* d, SkelNode* s);
+extern void cBone_dtor(SkelNode* p, int f);
+
+SkelNode* std_vector_imp_cBone_erase(SkelVec* v, SkelNode* first, SkelNode* last)
+{
+    SkelNode* end;
+    int n;
+    SkelNode* p;
+    if (first == last) return first;
+    end = v->data + v->count;
+    n = end - last;
+    if (n != 0) {
+        SkelNode* s;
+        SkelNode* d;
+        d = first; s = last;
+        while (s < end) {
+            cBone_opAssign(d, s);
+            s++; d++;
+        }
+    }
+    p = first + n;
+    while (p < end) {
+        cBone_dtor(p, -1);
+        p++;
+    }
+    v->count -= last - first;
+    return first;
+}
+static inline void merge_flush_func_003AA640(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AA640 */

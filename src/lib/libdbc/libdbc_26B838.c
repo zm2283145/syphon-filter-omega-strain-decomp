@@ -1,4 +1,4 @@
-typedef struct { int f0; int f4; int f8; int fc; char pad[0x334 - 0x10]; } E26B838;
+typedef struct E26B838 { int f0; int f4; int f8; int fc; char pad[0x334 - 0x10]; } E26B838;
 extern E26B838 D_004FBB88[];
 extern int sceDbcGetDepNumber(int port);
 int scePad2LinkDriver(int port)

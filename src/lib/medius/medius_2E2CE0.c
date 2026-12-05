@@ -42,8 +42,8 @@ int NetIReleaseObjectPrivateOwnership(unsigned int id)
 /* merge_units: end func_002E2CE0 */
 
 /* merge_units: begin func_002E2DD0 */
-typedef struct { unsigned char mask[0x24]; int n; int f28; } R;
-typedef struct { char pad[0x400]; int self; char pad2[0x40]; int n; } S;
+typedef struct R { unsigned char mask[0x24]; int n; int f28; } R;
+typedef struct S { char pad[0x400]; int self; char pad2[0x40]; int n; } S;
 extern int (*D_00590218[])(int, unsigned int);
 #if 0 /* merge_units */
 extern int NetGetConnInfo(unsigned int, S **);

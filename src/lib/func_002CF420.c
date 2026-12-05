@@ -8,7 +8,7 @@ extern void MGCLSetClientConnectCallback(void *cb);
 extern int NetConnect(void *msg, void *resp);
 extern void MGCLLocalConnectCallback(void);
 
-typedef struct {
+typedef struct ConnInfo {
     char hdr[8];
     char name[0x10];
     int f18;
@@ -17,12 +17,12 @@ typedef struct {
     char pad38[0x64];
 } ConnInfo;
 
-typedef struct {
+typedef struct ConnReq {
     ConnInfo info;
     void *cb;
 } ConnReq;
 
-typedef struct {
+typedef struct ConnMsg {
     int f0;
     int f4;
     ConnInfo info;
@@ -30,7 +30,7 @@ typedef struct {
     char pad[0x130 - 0xA8];
 } ConnMsg;
 
-typedef struct {
+typedef struct ConnResp {
     int f0;
     int f4;
     int f8;

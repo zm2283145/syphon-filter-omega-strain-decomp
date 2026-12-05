@@ -207,7 +207,7 @@ static inline void merge_flush_func_00215530(void) {}
 
 /* merge_units: begin func_002155F0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct ElevatorMsg {
     void* vtable;
     char base[0x1C];
     unsigned char kind;
@@ -216,7 +216,7 @@ typedef struct {
     unsigned char locked;
     char pad2[7];
 } ElevatorMsg;
-typedef struct { char pad[0x10]; void* transport; char pad2[0xF8]; int floorCount; int* floorLocked; } cElevatorGOBJ_002155F0;
+typedef struct cElevatorGOBJ_002155F0 { char pad[0x10]; void* transport; char pad2[0xF8]; int floorCount; int* floorLocked; } cElevatorGOBJ_002155F0;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(ElevatorMsg* msg, void* name);
 #endif /* merge_units */
@@ -274,7 +274,7 @@ int cMemMan_Deallocate();
 int sprintf(void *, const void *, ...);
 int strlen(const char *);
 
-typedef struct { char pad[0x10C]; int count; int* locks; } Lift56C0;
+typedef struct Lift56C0 { char pad[0x10C]; int count; int* locks; } Lift56C0;
 void cElevatorGOBJ_SetLockState(Lift56C0* p, int floor, unsigned char lock) {
     if (floor >= 0 && floor < p->count) {
         p->locks[floor] = lock;

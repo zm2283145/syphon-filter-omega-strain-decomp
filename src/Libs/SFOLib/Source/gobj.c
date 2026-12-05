@@ -82,8 +82,8 @@ static inline void merge_flush_func_003CC2A0(void) {}
 
 /* merge_units: begin func_003CC2D0 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad4[0x18]; int flags; char pad20[4]; int target; char pad28[8]; } Msg003CC2D0;
-typedef struct { char pad[0x64]; unsigned char busy; } Obj003CC2D0;
+typedef struct Msg003CC2D0 { void* vtable; char pad4[0x18]; int flags; char pad20[4]; int target; char pad28[8]; } Msg003CC2D0;
+typedef struct Obj003CC2D0 { char pad[0x64]; unsigned char busy; } Obj003CC2D0;
 extern char g_cDisableMsgClass[];
 extern char D_004E0860[];
 extern void cMessage_ctor_cMessageNameR(Msg003CC2D0* ev, void* desc);
@@ -109,8 +109,8 @@ static inline void merge_flush_func_003CC2D0(void) {}
 
 /* merge_units: begin func_003CC350 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char data[0x18]; int size; char pad[4]; int index; char pad2[8]; } Visitor;
-typedef struct { char pad[0x64]; unsigned char flag; } SubScript;
+typedef struct Visitor { void* vtable; char data[0x18]; int size; char pad[4]; int index; char pad2[8]; } Visitor;
+typedef struct SubScript { char pad[0x64]; unsigned char flag; } SubScript;
 
 extern char g_cEnableMsgClass[];
 extern char D_004E0880[];

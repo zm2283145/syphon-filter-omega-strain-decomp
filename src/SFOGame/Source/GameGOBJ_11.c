@@ -30,7 +30,7 @@ static inline void merge_flush_func_00214BC0(void) {} /* merge_units */
 int cMemMan_Deallocate();
 int strlen(const char *);
 
-typedef struct { char pad[0xFC]; int n; int* items; char pad2[0x24]; int* f128; } E214;
+typedef struct E214 { char pad[0xFC]; int n; int* items; char pad2[0x24]; int* f128; } E214;
 extern void* g_LocalPlayer;
 extern void cPlayer_SetMenuReceiver(void*, E214*);
 extern void cPlayer_SetMenuDefault(void*, int);
@@ -168,8 +168,8 @@ static inline void merge_flush_func_00214C90(void) {}
 
 /* merge_units: begin func_00214FA0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x28]; int state; } ElevState;
-typedef struct { char pad[0x128]; ElevState* st; } ElevGobj;
+typedef struct ElevState { char pad[0x28]; int state; } ElevState;
+typedef struct ElevGobj { char pad[0x128]; ElevState* st; } ElevGobj;
 extern int cElevatorGOBJ_DoorsAreClosed(ElevGobj* self);
 extern int cElevatorGOBJ_DoorsAreOpen(ElevGobj* self);
 int cElevatorGOBJ_GetState(ElevGobj* self)

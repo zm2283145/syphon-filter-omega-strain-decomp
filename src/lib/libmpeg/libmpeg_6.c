@@ -5,9 +5,9 @@
  */
 
 /* merge_units: begin func_001093D8 */
-typedef struct { char pad[0x10]; volatile int x10; int x14; long x18; long x20; volatile int x28; int x2C; long x30; long x38; } Ctx93D8;
-typedef struct { char pad[0x98]; int x98; int x9C; volatile unsigned long xA0; char p1[0x20]; int xC8; int xCC; int xD0; int xD4; int xD8; int xDC; int xE0; int xE4; int xE8; char p2[0xA0]; int x18C; char p3[0x6E0]; Ctx93D8 *x870; } Mpeg93D8;
-typedef struct { char pad[0x10]; int x10; char p0[0x14]; int x28; char p1[0x18]; int x44; int x48; int x4C; int x50; int x54; int x58; int x5C; int x60; } Pic93D8;
+typedef struct Ctx93D8 { char pad[0x10]; volatile int x10; int x14; long x18; long x20; volatile int x28; int x2C; long x30; long x38; } Ctx93D8;
+typedef struct Mpeg93D8 { char pad[0x98]; int x98; int x9C; volatile unsigned long xA0; char p1[0x20]; int xC8; int xCC; int xD0; int xD4; int xD8; int xDC; int xE0; int xE4; int xE8; char p2[0xA0]; int x18C; char p3[0x6E0]; Ctx93D8 *x870; } Mpeg93D8;
+typedef struct Pic93D8 { char pad[0x10]; int x10; char p0[0x14]; int x28; char p1[0x18]; int x44; int x48; int x4C; int x50; int x54; int x58; int x5C; int x60; } Pic93D8;
 extern void _getPtsDtsFlags(Mpeg93D8 *, Pic93D8 *, void *, void *, void *);
 extern int _isOutSizeOK(Mpeg93D8 *, Pic93D8 *);
 extern void _csc_storeRefImage(Mpeg93D8 *, Pic93D8 *);
@@ -62,7 +62,7 @@ void _dispRefImageField(Mpeg93D8 *m, Pic93D8 *top, Pic93D8 *bot)
 /* libmpeg: motion-compensation reference fetch (the tag-building tail of _motionComp0 in the SDK 2.2 mpc.c,
    split into its own function in this SDK). Builds the SPR-to DMA chain in uncached D_004E1E00 and kicks ch.9.
    i is pinned to t3: the source order otherwise gives tag t3 / i t2 (global-alloc priority). */
-typedef struct {
+typedef struct MCRec {
     int refBuf;
     int pad4;
     int srcAddr[2][4];
@@ -71,7 +71,7 @@ typedef struct {
     char pad130[0x140 - 0x130];
 } MCRec;
 
-typedef struct {
+typedef struct Mpeg9590 {
     char pad0[0x5A8];
     MCRec rec[2];
     char pad828[0x828 - 0x5A8 - 0x280];
@@ -160,7 +160,7 @@ void _doCSC(void *m, unsigned int addr, int n)
 /* merge_units: begin func_001098B0 */
 #define ExitHandler() __asm__ volatile("sync\n\tei")
 
-typedef struct {
+typedef struct DmaState {
     volatile int cnt;
     int done;
     int rem;
@@ -259,7 +259,7 @@ void _doCSC2(void *m, unsigned int addr, int n)
 /* merge_units: end func_001099F8 */
 
 /* merge_units: begin func_00109BB8 */
-typedef struct {
+typedef struct DmaChunk {
     unsigned int cnt;
     unsigned int addr;
 } DmaChunk;

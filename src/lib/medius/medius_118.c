@@ -19,7 +19,7 @@ int MediusUniqueCallbackFileUploadFromClientResponseHandler(void) {
 /* merge_units: end medius_46E0E8 */
 
 /* merge_units: begin medius_46E0F0 */
-typedef struct {
+typedef struct In_46E0F0 {
     int f0;
     int f4;
     int f8;
@@ -28,7 +28,7 @@ typedef struct {
     int f20;
     char f24;
 } In_46E0F0;
-typedef struct {
+typedef struct Pkt_46E0F0 {
     char data[0x1D0];
     int f0;
     int len;

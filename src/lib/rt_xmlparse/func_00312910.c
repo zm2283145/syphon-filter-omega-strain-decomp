@@ -4,7 +4,7 @@ extern char D_004B0EA8[];
 extern char D_004B0F38[];
 extern int printf(const char *, ...);
 extern void *memcpy(void *, const void *, unsigned int);
-typedef struct { char pad[0x10C]; void **arr; int n; } Obj312910;
+typedef struct Obj312910 { char pad[0x10C]; void **arr; int n; } Obj312910;
 /* same-unit callee stubs: weak, in a section the link discards; restore retail delay-slot choices */
 int __attribute__((weak, section(".dtors_drop"))) RtXml_Alloc(void *c, void **pp, unsigned int size) { return 0; }
 int __attribute__((weak, section(".dtors_drop"))) RtXml_Free(void *c, void *pp) { return 0; }

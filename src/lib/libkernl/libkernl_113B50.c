@@ -1,4 +1,4 @@
-typedef struct {int fd,used,a,b;} Entry;
+typedef struct Entry {int fd,used,a,b;} Entry;
 extern int D_0048623C,D_004E4800[],D_004E5440,D_0048624C;
 extern volatile int D_004861B8[32];
 extern Entry D_004E5D00[];

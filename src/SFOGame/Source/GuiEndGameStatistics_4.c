@@ -131,26 +131,26 @@ static inline void merge_flush_func_00463310(void) {} /* merge_units */
 
 /* merge_units: begin func_00463390 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Line_463390 {
     char voice[8];
     int duration;
 } Line_463390;
 
-typedef struct {
+typedef struct Agent_463390 {
     char pad0[0xB70];
     unsigned char bB70;
     char padB71[3];
     unsigned char bB74;
 } Agent_463390;
 
-typedef struct {
+typedef struct IntVec_463390 {
     int unk0;
     int count;
     int* data;
     unsigned char owned;
 } IntVec_463390;
 
-typedef struct {
+typedef struct Self_463390 {
     char pad0[0x254];
     unsigned char b254;
     unsigned char b255;
@@ -268,7 +268,7 @@ static inline void merge_flush_func_00463390(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00463390 */
 
-/* merge_units: begin func_004637B0 */
+/* merge_units: begin std_vector_int_push_back_4 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -279,7 +279,7 @@ static inline void merge_flush_func_00463390(void) {} /* merge_units */
 extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
 
 /* Appends one value at the end of the vector. */
-int func_004637B0(PtrVec* v, int value) {
+int std_vector_int_push_back_4(PtrVec* v, int value) {
     int count;
     int* data;
 
@@ -289,7 +289,7 @@ int func_004637B0(PtrVec* v, int value) {
 }
 static inline void merge_flush_func_004637B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_004637B0 */
+/* merge_units: end std_vector_int_push_back_4 */
 
 /* merge_units: begin func_004637D0 */
 #pragma push /* merge_units */

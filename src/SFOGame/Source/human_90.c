@@ -13,9 +13,9 @@ typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_7D80;
 V4_7D80* cQuaternion_Rotate(V4_7D80* self, V4_7D80* o); /* gsynth: defined below */
 #endif /* merge_units */
 V4_7D80 * cQuaternion_Rotate(); /* merge_units */
-typedef struct { float m[4]; } E2Quat;
-typedef struct { char pad[0xA0]; unsigned char dirty; } E2Ident;
-typedef struct { char pad[0x160]; int f160; } E2Root;
+typedef struct E2Quat { float m[4]; } E2Quat;
+typedef struct E2Ident { char pad[0xA0]; unsigned char dirty; } E2Ident;
+typedef struct E2Root { char pad[0x160]; int f160; } E2Root;
 extern E2Ident* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(E2Root*);
 #if 0 /* merge_units */
 extern void* cJointInfo_Limits_InJointSpace(void*);
@@ -145,7 +145,7 @@ static inline void merge_flush_func_001A7E40(void) {} /* merge_units */
 
 /* merge_units: begin func_001A7E60 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; int mode; int bits[1]; } Physical;
+typedef struct Physical { char pad[0x10]; int mode; int bits[1]; } Physical;
 static inline unsigned char Pcm_Test(Physical* p, int n)
 {
     return ((p->bits[n / 32] >> (n & 31)) & 1) != 0;
@@ -169,9 +169,9 @@ static inline void merge_flush_func_001A7E60(void) {}
 
 /* merge_units: begin func_001A7F40 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; unsigned int type; unsigned char sub; } Ev;
-typedef struct { char pad[0xA0]; unsigned char bA0; } Inv;
-typedef struct { char pad[0x320C]; char anim[0x33E4 - 0x320C]; unsigned char b33E4; unsigned char b33E5; char pad33E6[2]; unsigned char b33E8;
+typedef struct Ev { char pad[0x24]; unsigned int type; unsigned char sub; } Ev;
+typedef struct Inv { char pad[0xA0]; unsigned char bA0; } Inv;
+typedef struct Act { char pad[0x320C]; char anim[0x33E4 - 0x320C]; unsigned char b33E4; unsigned char b33E5; char pad33E6[2]; unsigned char b33E8;
     char pad33E9[0x3524 - 0x33E9]; Inv* inv; } Act;
 extern unsigned char AnimPriority_Helper3(void*, int);
 extern void AnimPriority_Helper2(void*, int, int);

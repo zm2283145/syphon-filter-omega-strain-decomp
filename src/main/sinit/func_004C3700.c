@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { int a, b, c; } Str_4C3700;
-typedef struct { char pad[0xC]; void* c; void* d; void* e; } Obj_4C3700;
+typedef struct Str_4C3700 { int a, b, c; } Str_4C3700;
+typedef struct Obj_4C3700 { char pad[0xC]; void* c; void* d; void* e; } Obj_4C3700;
 extern char D_004EA030[], D_004EA020[];
 extern char DarknessDecreaser, NpcDarknessDecreaser, D_00489BC0;
 extern char D_00493888[], D_00493880[], D_00493878[], D_00493890[], D_004938A0[];

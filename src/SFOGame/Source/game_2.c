@@ -39,7 +39,7 @@ static inline void merge_flush_func_0012EE30(void) {}
 
 /* merge_units: begin func_0012EEE0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Msg_12EEE0 {
     void* vt;
     char pad04[0x18];
     int f1C;

@@ -7,13 +7,13 @@
 /* merge_units: begin func_00204C90 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char d[0x4]; } B4;
-typedef struct { char d[0x8]; } B8;
-typedef struct { char d[0x10]; } B10;
-typedef struct { char d[0x30]; } B30;
-typedef struct { char d[0x40]; } B40;
-typedef struct { char d[0x50]; } B50;
-typedef struct { B10 m2C0; B8 m2D0; B10 m2D8; B8 m2E8; B10 m2F0; } S2C0;
+typedef struct B4 { char d[0x4]; } B4;
+typedef struct B8 { char d[0x8]; } B8;
+typedef struct B10 { char d[0x10]; } B10;
+typedef struct B30 { char d[0x30]; } B30;
+typedef struct B40 { char d[0x40]; } B40;
+typedef struct B50 { char d[0x50]; } B50;
+typedef struct S2C0 { B10 m2C0; B8 m2D0; B10 m2D8; B8 m2E8; B10 m2F0; } S2C0;
 extern void* cString16N_3_ctor_charP(void*, void*);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_int_eAxisOfMotion(void*, void*, void*, int, int);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
@@ -91,9 +91,9 @@ static inline void merge_flush_func_00204C90(void) {} /* merge_units */
 
 /* merge_units: begin func_00204FC0 */
 #pragma push /* merge_units */
-typedef struct { char d[0x20]; } B20;
-typedef struct { B8 m830; B10 m838; B8 m848; } S830;
-typedef struct { B8 m7C0; B10 m7C8; B10 m7D8; B10 m7E8; B10 m7F8; B10 m808; B8 m818; } S7C0;
+typedef struct B20 { char d[0x20]; } B20;
+typedef struct S830 { B8 m830; B10 m838; B8 m848; } S830;
+typedef struct S7C0 { B8 m7C0; B10 m7C8; B10 m7D8; B10 m7E8; B10 m7F8; B10 m808; B8 m818; } S7C0;
 extern char D_004A0F90[];
 extern char D_004A2B90[];
 extern char D_004A2CA0[];

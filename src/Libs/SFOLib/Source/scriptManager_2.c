@@ -32,7 +32,7 @@ static inline void merge_flush_func_003D9960(void) {} /* merge_units */
 
 /* merge_units: begin func_003D9990 */
 #pragma push /* merge_units */
-typedef struct { int a; int count; int* items; } G399;
+typedef struct G399 { int a; int count; int* items; } G399;
 extern void cScriptBase_sm_printf(char*);
 extern int cScriptInterpreter_getObjPtr(int);
 int cGroup_Get(G399* g, int i) {
@@ -89,7 +89,7 @@ static inline void merge_flush_func_003D9AC0(void) {} /* merge_units */
 /* merge_units: begin func_003D9AD0 */
 #pragma push /* merge_units */
 /* cGroup_Remove */
-typedef struct { int pad0; int count; int* ids; } Pt2_Group;
+typedef struct Pt2_Group { int pad0; int count; int* ids; } Pt2_Group;
 extern int cScriptInterpreter_PackPtr(void*);
 extern void std_vector_imp_cObjectId_resize(Pt2_Group*, int, int*);
 
@@ -119,7 +119,7 @@ static inline void merge_flush_func_003D9AD0(void) {} /* merge_units */
 
 /* merge_units: begin func_003D9BA0 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int count; void** data; } PtrVector;
+typedef struct PtrVector { int unk0; int count; void** data; } PtrVector;
 #if 0 /* merge_units */
 extern void* cScriptInterpreter_PackPtr(void* object);
 #endif /* merge_units */

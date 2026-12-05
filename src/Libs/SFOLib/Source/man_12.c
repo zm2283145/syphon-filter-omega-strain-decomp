@@ -204,11 +204,11 @@ static inline void merge_flush_func_00391300(void) {}
 /* merge_units: begin func_003913D0 */
 #pragma push /* merge_units */
 /* cMan_SetBoneSet */
-typedef struct { char name[16]; } Pt2_PresetName;
-typedef struct { unsigned int count; Pt2_PresetName e[24]; } Pt2_PresetTbl;
-typedef struct { float x, y, z, w; } Pt2_Sc;
-typedef struct { char pad0[4]; char bones[0x10]; unsigned char hasMorph; char pad15[3]; char morph[4]; } Pt2_Skl;
-typedef struct { char pad0[0x40]; char name[0x2BC4]; Pt2_Skl* skel; char pad2C08[8]; unsigned char preset; } Pt2_App;
+typedef struct Pt2_PresetName { char name[16]; } Pt2_PresetName;
+typedef struct Pt2_PresetTbl { unsigned int count; Pt2_PresetName e[24]; } Pt2_PresetTbl;
+typedef struct Pt2_Sc { float x, y, z, w; } Pt2_Sc;
+typedef struct Pt2_Skl { char pad0[4]; char bones[0x10]; unsigned char hasMorph; char pad15[3]; char morph[4]; } Pt2_Skl;
+typedef struct Pt2_App { char pad0[0x40]; char name[0x2BC4]; Pt2_Skl* skel; char pad2C08[8]; unsigned char preset; } Pt2_App;
 extern Pt2_PresetTbl D_00571300;
 extern Pt2_Sc* D_00571484[];
 extern float* cArray_cBoneScale_opIndex(void*, int);
@@ -255,12 +255,12 @@ static inline void merge_flush_func_003913D0(void) {}
 
 /* merge_units: begin func_003915B0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct lipSyncData {
     short time;
     unsigned short value;
 } lipSyncData;
 
-typedef struct {
+typedef struct lipSyncKeys {
     short count;
     unsigned short timeIndex;
     short time1;
@@ -269,7 +269,7 @@ typedef struct {
     float value2;
 } lipSyncKeys;
 
-typedef struct {
+typedef struct cMan {
     char pad0[0x23F0];
     float faceBlends[8];
     char pad2410[0x2BC1 - 0x2410];
@@ -356,14 +356,14 @@ static inline void merge_flush_func_003915B0(void) {} /* merge_units */
 
 /* merge_units: begin func_00391810 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct LpdKey {
     short a;
     unsigned short ua;
     short b;
     unsigned short ub;
 } LpdKey;
 
-typedef struct {
+typedef struct LpdTrack {
     short count;
     short on;
     short a;
@@ -372,7 +372,7 @@ typedef struct {
     float fb;
 } LpdTrack;
 
-typedef struct {
+typedef struct Lpd {
     char pad0[0x2C18];
     LpdTrack trk[21];
     int** tbl;
@@ -429,10 +429,10 @@ static inline void merge_flush_func_00391810(void) {} /* merge_units */
  * lip-sync tracks of an archive, cMan_EyeTracking drives the look-at face channels.
  * VU0 macro-mode ops, lq/sq quad copies and the VU0 flag test are inline asm (no C spelling). */
 
-typedef struct { char pad[4]; int count; } HogHdr_391B30;
-typedef struct { char pad[0x148]; HogHdr_391B30* hdr; } Arc_391B30;
+typedef struct HogHdr_391B30 { char pad[4]; int count; } HogHdr_391B30;
+typedef struct Arc_391B30 { char pad[0x148]; HogHdr_391B30* hdr; } Arc_391B30;
 extern "C" {
-typedef struct { int* data[16]; } LpdTab_391B30;
+typedef struct LpdTab_391B30 { int* data[16]; } LpdTab_391B30;
 extern char D_004BC420[];
 extern char D_0053B370[][16];
 extern LpdTab_391B30 D_0053B470;

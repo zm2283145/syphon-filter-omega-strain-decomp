@@ -67,7 +67,7 @@ typedef struct SsoString {
     char* longData;
 } SsoString;
 
-typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
 
 /* Replaces count characters at pos with the range [first, last). */
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);

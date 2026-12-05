@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int words[3]; } Reader;
+typedef struct Reader { int words[3]; } Reader;
 extern char D_0055A1E0[];
 extern void cCharActionMsg_Scalar_NetCharActionScalarReq();
 extern int NetRegisterMessageStart(void);
@@ -308,8 +308,8 @@ void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (char *)(a2), (a3))) /* merge_units */
 
 cVector cVector_Copy_WSet0_2(const cPlane* plane);
-float func_003E5EE0(const cPlane* plane);
-void func_003E5E80(cPlane* plane, const cVector* point, const cVector* normal);
+float cPlane_D(const cPlane* plane);
+void cPlane_Set_cVectorR_cVectorR(cPlane* plane, const cVector* point, const cVector* normal);
 cVector* cMatrix_GetTranslation(cMatrix* m);
 
 }
@@ -335,9 +335,9 @@ static inline void* operator new(unsigned int size, const char* file, int line) 
 static inline void TransformPlane(cPlane& plane, cMatrix& m) {
     cVector n = cVector_Copy_WSet0_2(&plane);
     n.Rotate(m);
-    cVector pt = -func_003E5EE0(&plane) * n;
+    cVector pt = -cPlane_D(&plane) * n;
     pt.Translate(*cMatrix_GetTranslation(&m));
-    func_003E5E80(&plane, &pt, &n);
+    cPlane_Set_cVectorR_cVectorR(&plane, &pt, &n);
 }
 static inline int FloatToFixed(float k, float f) { int r = 0; float s = k * f; float t; asm { cvt.w.s t, s; mfc1 r, t } return r; }
 static inline short ToShort(float f) { return (short)FloatToFixed(16384.0f, f); }

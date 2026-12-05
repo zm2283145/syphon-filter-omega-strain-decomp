@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00314180 */
-typedef struct { char pad[0xA4]; int sock; } Obj4180;
+typedef struct Obj4180 { char pad[0xA4]; int sock; } Obj4180;
 extern short D_00491432;
 extern unsigned char D_00491430;
 #if 0 /* merge_units */
@@ -34,7 +34,7 @@ int NetIStreamMediaEndRecording(int id, int h)
 /* merge_units: end func_00314180 */
 
 /* merge_units: begin func_00314208 */
-typedef struct { char pad[0xA4]; int sock; char pad2[1]; unsigned char mode; } Obj4208;
+typedef struct Obj4208 { char pad[0xA4]; int sock; char pad2[1]; unsigned char mode; } Obj4208;
 #if 0 /* merge_units */
 extern int NetStreamMediaGetValidInfo(int id, Obj4208 **out);
 #endif /* merge_units */
@@ -61,8 +61,8 @@ int NetIStreamMediaGetCurrentChannelState(int id, int *out)
 /* merge_units: end func_00314208 */
 
 /* merge_units: begin func_003142A0 */
-typedef struct { int pad; int id; int h; int flag; } Arg42A0;
-typedef struct { char pad[0xA4]; int sock; } Obj42A0;
+typedef struct Arg42A0 { int pad; int id; int h; int flag; } Arg42A0;
+typedef struct Obj42A0 { char pad[0xA4]; int sock; } Obj42A0;
 #if 0 /* merge_units */
 extern int NetStreamMediaGetValidInfo(int id, Obj42A0 **out);
 #endif /* merge_units */
@@ -122,7 +122,7 @@ int NetStreamMediaShutdown(void)
 
 /* merge_units: begin func_00314430 */
 /* volatile fields keep the retail source-order stores (no store scheduling) */
-typedef struct { volatile int f[21]; } Cfg4430;
+typedef struct Cfg4430 { volatile int f[21]; } Cfg4430;
 int NetStreamMediaSetDefaultParams(Cfg4430 *c)
 {
     if (c == 0) return 0x17;
@@ -153,7 +153,7 @@ int NetStreamMediaSetDefaultParams(Cfg4430 *c)
 /* merge_units: end func_00314430 */
 
 /* merge_units: begin func_003144C8 */
-typedef struct { char pad[9]; unsigned char state; char pad2[0xA4 - 10]; int sock; } Obj44C8;
+typedef struct Obj44C8 { char pad[9]; unsigned char state; char pad2[0xA4 - 10]; int sock; } Obj44C8;
 #if 0 /* merge_units */
 extern int NetStreamMediaGetValidInfo(int id, Obj44C8 **out);
 #endif /* merge_units */
@@ -180,7 +180,7 @@ int NetStreamMediaUpdate(int id, unsigned char st)
 /* merge_units: end func_003144C8 */
 
 /* merge_units: begin func_00314550 */
-typedef struct {
+typedef struct Cfg {
     int x00;
     int x04;
     unsigned int count;
@@ -204,7 +204,7 @@ typedef struct {
     int x50;
 } Cfg;
 
-typedef struct {
+typedef struct Prm {
     int port;
     int x04;
     int x08;
@@ -223,14 +223,14 @@ typedef struct {
     void *x3C;
 } Prm;
 
-typedef struct {
+typedef struct Ent {
     int id;
     unsigned char a;
     unsigned char b;
     unsigned char c;
 } Ent;
 
-typedef struct {
+typedef struct Obj {
     int slot;
     int count;
     unsigned char state;
@@ -250,7 +250,7 @@ typedef struct {
     Ent *ents;
 } Obj;
 
-typedef struct {
+typedef struct Info {
     int type;
     char x04[0x10];
     int x14;
@@ -414,7 +414,7 @@ int NetStreamMediaEnableOnConnection(int slot, int unused, Cfg *cfg)
 /* merge_units: end func_00314550 */
 
 /* merge_units: begin func_00314A98 */
-typedef struct { char pad[8]; unsigned char b8; unsigned char b9; unsigned char bA; char pad2; int size; char pad3[0xA4 - 0x10]; int sock; } Obj4A98;
+typedef struct Obj4A98 { char pad[8]; unsigned char b8; unsigned char b9; unsigned char bA; char pad2; int size; char pad3[0xA4 - 0x10]; int sock; } Obj4A98;
 #if 0 /* merge_units */
 extern int NetStreamMediaGetValidInfo(int id, Obj4A98 **out);
 #endif /* merge_units */
@@ -450,8 +450,8 @@ int NetStreamMediaDisableOnConnection(int id)
 /* merge_units: end func_00314A98 */
 
 /* merge_units: begin func_00314B40 */
-typedef struct { char pad[4]; unsigned char b4; unsigned char b5; unsigned char b6; } Ent4B40;
-typedef struct {
+typedef struct Ent4B40 { char pad[4]; unsigned char b4; unsigned char b5; unsigned char b6; } Ent4B40;
+typedef struct Obj4B40 {
     char pad[0xA];
     unsigned char mode;
     char pad1;
@@ -519,7 +519,7 @@ int NetStreamMediaSetClientIndex(int id, int sz)
 /* merge_units: end func_00314B40 */
 
 /* merge_units: begin func_00314CB0 */
-typedef struct { char pad[8]; unsigned char state; } Obj4CB0;
+typedef struct Obj4CB0 { char pad[8]; unsigned char state; } Obj4CB0;
 extern int NetIsValidConnectionIndex(int id);
 #if 0 /* merge_units */
 extern int NetStreamMediaGetInfo(int id, Obj4CB0 **out);
@@ -544,7 +544,7 @@ int NetStreamMediaIsEnabledOnConnection(int id)
 /* merge_units: end func_00314CB0 */
 
 /* merge_units: begin func_00314D50 */
-typedef struct { int idx; unsigned int n; unsigned char b8; char pad; unsigned char bA; char pad2; int size; char pad3[0x204 - 0x10]; void *buf; } Obj4D50;
+typedef struct Obj4D50 { int idx; unsigned int n; unsigned char b8; char pad; unsigned char bA; char pad2; int size; char pad3[0x204 - 0x10]; void *buf; } Obj4D50;
 #if 0 /* merge_units */
 extern Obj4D50 *D_0052AC98[];
 #endif /* merge_units */
@@ -589,7 +589,7 @@ int NetStreamMediaCreateInfo(int idx, unsigned int n)
 /* merge_units: end func_00314D50 */
 
 /* merge_units: begin func_00314EA8 */
-typedef struct { char pad[0x204]; int sub; } Obj4EA8;
+typedef struct Obj4EA8 { char pad[0x204]; int sub; } Obj4EA8;
 #if 0 /* merge_units */
 extern Obj4EA8 *D_0052AC98[];
 #endif /* merge_units */

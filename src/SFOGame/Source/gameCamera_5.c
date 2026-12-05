@@ -92,7 +92,7 @@ static inline void merge_flush_func_0017DD00(void) {}
 /* merge_units: begin func_0017DD10 */
 #pragma push /* merge_units */
 #pragma peephole off
-typedef struct { char pad[0x40]; Vec4 v; } S;
+typedef struct S { char pad[0x40]; Vec4 v; } S;
 /* Sets the curve's target vector (+0x40). */
 void cSplinedMotion_cVector_SetTargetVal(S* dst, Vec4* src) { dst->v = *src; }
 /* merge_units: generate this block's code under its own pragmas */
@@ -102,7 +102,7 @@ static inline void merge_flush_func_0017DD10(void) {}
 
 /* merge_units: begin func_0017DD20 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z; } Vec3_0017DD20;
+typedef struct Vec3_0017DD20 { float x, y, z; } Vec3_0017DD20;
 extern float Libc_Cosf(float a);
 extern float Libc_Sinf(float a);
 /* cMatrix_ctor_cEulerAngleTR: rotation matrix from Euler angles (x, y, z), the
@@ -179,7 +179,7 @@ static inline void merge_flush_func_0017DE50(void) {} /* merge_units */
 /* merge_units: begin func_0017DEA0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x10]; float f10; } DSeg;
+typedef struct DSeg { char pad[0x10]; float f10; } DSeg;
 class DCurve {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -231,7 +231,7 @@ static inline void merge_flush_func_0017DEA0(void) {}
 /* merge_units: begin func_0017DFF0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { float p0, m0, p1, m1, t1, inv; } SSeg;
+typedef struct SSeg { float p0, m0, p1, m1, t1, inv; } SSeg;
 class SCurve {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -711,15 +711,15 @@ extern void cSplinedMotion_float_UpdateSplinePoints();
 extern void cSplinedMotion_float_UpdateVelocity();
 extern void cSplinedMotion_float_FixUpResultOfSplineEvaluation();
 extern void cSplinedMotion_cVector_FixUpResultOfSplineEvaluation();
-extern void func_0017ECD0();
+extern void cSplinedMotion_float_dtor();
 extern void cCollisionSystem_cBox_dtor_void();
 extern void cSplinedMotion_float_TeleportByDelta();
-void * const D_004DA380[12] = { (void*)0x0, (void*)0x0, (void*)func_0017ECD0, (void*)cSplinedMotion_float_TeleportByDelta, (void*)0x0, (void*)0x0, (void*)cSplinedMotion_float_UpdateSplinePoints, (void*)cSplinedMotion_float_FixUpResultOfSplineEvaluation, (void*)cSplinedMotion_float_UpdateVelocity, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const D_004DA380[12] = { (void*)0x0, (void*)0x0, (void*)cSplinedMotion_float_dtor, (void*)cSplinedMotion_float_TeleportByDelta, (void*)0x0, (void*)0x0, (void*)cSplinedMotion_float_UpdateSplinePoints, (void*)cSplinedMotion_float_FixUpResultOfSplineEvaluation, (void*)cSplinedMotion_float_UpdateVelocity, (void*)0x0, (void*)0x0, (void*)0x0 };
 void * const D_004DA3B0[12] = { (void*)0x0, (void*)0x0, (void*)cCollisionSystem_cBox_dtor_void, (void*)cSplinedMotion_cVector_TeleportByDelta, (void*)0x0, (void*)0x0, (void*)cSplinedMotion_cVector_UpdateSplinePoints, (void*)cSplinedMotion_cVector_FixUpResultOfSplineEvaluation, (void*)cSplinedMotion_cVector_UpdateVelocity, (void*)0x0, (void*)0x0, (void*)0x0 };
 extern char D_004DA3E0[];
 extern void cSplinedMotion_Scalar_dtor_void(void* p, int f);
 extern void operator_delete(void* p);
-typedef struct { void* vt; } V_EB50;
+typedef struct V_EB50 { void* vt; } V_EB50;
 V_EB50* cCameraShake_dtor(V_EB50* self, short flag)
 {
     if (self) {

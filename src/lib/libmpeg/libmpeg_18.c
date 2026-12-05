@@ -45,7 +45,7 @@ extern void FlushCache(int);
 extern int DIntr(void);
 extern void EIntr(void);
 
-typedef struct {
+typedef struct DmaTag {
     u_long tag;
     u_long pad;
 } DmaTag;
@@ -86,7 +86,7 @@ void _sendDataToIPU(char *mp, int addr, int size)
 
 /* Library code: matches with EE-GCC 2.95 -O2 (check.py --gcc). */
 
-typedef struct { int unk0; int x; int y; int x16; int y16; } Pos;
+typedef struct Pos { int unk0; int x; int y; int x16; int y16; } Pos;
 
 /* Stores a position and its 1/16 scaled copy; returns 1. */
 int _RefImageInit(Pos* p, int x, int y)

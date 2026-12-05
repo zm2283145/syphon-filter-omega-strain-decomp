@@ -6,7 +6,7 @@
 
 /* merge_units: begin func_0031C668 */
 #include "types.h"
-typedef struct { long magic; char pad08[0x10]; unsigned char state; char pad19[3]; char f1C[0x14]; void* p30; void* p34; } Handle_0031C668;
+typedef struct Handle_0031C668 { long magic; char pad08[0x10]; unsigned char state; char pad19[3]; char f1C[0x14]; void* p30; void* p34; } Handle_0031C668;
 extern unsigned short D_004E1D4C;
 extern void (*D_004E1D38)(void*);
 extern void NellyFreeEncodeSC3(void* p);
@@ -57,7 +57,7 @@ void NellyPackSC3(unsigned int* p, unsigned char* buf, unsigned short* pos, unsi
 /* merge_units: end func_0031C728 */
 
 /* merge_units: begin func_0031C7A8 */
-typedef struct { float prev; float y; float coef; } g2DcState;
+typedef struct g2DcState { float prev; float y; float coef; } g2DcState;
 extern float D_004E1C78;
 extern float D_004E1C7C;
 void NellyPreProcess(short* in, float* out, int n, g2DcState* st) {
@@ -78,7 +78,7 @@ void NellyPreProcess(short* in, float* out, int n, g2DcState* st) {
 /* merge_units: end func_0031C7A8 */
 
 /* merge_units: begin func_0031C838 */
-typedef struct { int a; int b; float c; } T_0031C838;
+typedef struct T_0031C838 { int a; int b; float c; } T_0031C838;
 extern T_0031C838* (*D_004E1D34)(int n, int size);
 int NellyInitPreProc(T_0031C838** pp, float x) { T_0031C838* p = D_004E1D34(1, sizeof(T_0031C838)); *pp = p; if (!p) return 1; p->c = x; p->b = 0; p->a = 0; return 0; }
 /* merge_units: end func_0031C838 */

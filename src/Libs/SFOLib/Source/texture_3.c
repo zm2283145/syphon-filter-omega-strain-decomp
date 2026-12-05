@@ -51,9 +51,9 @@ void cUserFrameEnv_Activate(Pair* p)
 /* merge_units: begin func_003BB180 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[4]; unsigned short w; unsigned short h; } Pt2_Dim;
-typedef struct { char pad[0x44]; Pt2_Dim* dim; } Pt2_Tex;
-typedef struct { char pad[8]; Pt2_Tex** tex; } Pt2_TexTbl;
+typedef struct Pt2_Dim { char pad[4]; unsigned short w; unsigned short h; } Pt2_Dim;
+typedef struct Pt2_Tex { char pad[0x44]; Pt2_Dim* dim; } Pt2_Tex;
+typedef struct Pt2_TexTbl { char pad[8]; Pt2_Tex** tex; } Pt2_TexTbl;
 #if 0 /* merge_units */
 extern Pt2_TexTbl* g_TextureMgr;
 #endif /* merge_units */

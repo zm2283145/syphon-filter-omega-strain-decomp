@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002C4530 */
+/* merge_units: begin String_Replace_2C4530 */
 #pragma push /* merge_units */
 #include "types.h"
 #pragma cplusplus on
@@ -12,10 +12,10 @@
 
 extern "C" { char D_004AC6F0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004AC710[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_002C4530, D_004AC6F0, D_004AC710, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_0048C0B0, D_0048C0B8, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_2C4530, D_004AC6F0, D_004AC710, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_0048C0B0, D_0048C0B8, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 static inline void merge_flush_func_002C4530(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C4530 */
+/* merge_units: end String_Replace_2C4530 */
 
 /* merge_units: begin func_002C4A20 */
 #pragma push /* merge_units */
@@ -98,7 +98,7 @@ static inline void merge_flush_func_002C4EA0(void) {} /* merge_units */
 /* merge_units: begin GuiEquipmentModify_2C4F20 */
 #pragma push /* merge_units */
 static unsigned int dat_0048C0C0[2] = { 0x1, 0x0 };
-typedef struct { unsigned short max; unsigned short cur; } Ctr4F20;
+typedef struct Ctr4F20 { unsigned short max; unsigned short cur; } Ctr4F20;
 unsigned char cAimWeapon_GetFireWeapon(Ctr4F20* c)
 {
     unsigned char r;
@@ -116,8 +116,8 @@ static inline void merge_flush_GuiEquipmentModify_2C4F20(void) {} /* merge_units
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
-typedef struct { char c[16]; } N2C4;
-typedef struct { void* vt; int f4, f8, fc, f10, f14, f18, f1c; signed char b20; char p21[3]; signed char b24; char p25[3]; int f28; float f2c; float f30; N2C4 name; int f44; unsigned char b48; unsigned char b49; char p4a[2]; } M2C4;
+typedef struct N2C4 { char c[16]; } N2C4;
+typedef struct M2C4 { void* vt; int f4, f8, fc, f10, f14, f18, f1c; signed char b20; char p21[3]; signed char b24; char p25[3]; int f28; float f2c; float f30; N2C4 name; int f44; unsigned char b48; unsigned char b49; char p4a[2]; } M2C4;
 extern "C" {
 #if 0 /* merge_units */
 extern void* cMemMan_Allocate(int, int, char*, int);
@@ -164,8 +164,8 @@ static inline void merge_flush_func_002C4F80(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "net_recv_guard.h"
-typedef struct { int f0; int f4; signed char f8; unsigned char f9; unsigned char fA; char pB; int fC; int f10; float f14; float f18; int f1C; } Pk2C50E0;
-typedef struct { void* vt; char p4[0x24]; int f28; float f2C; float f30; char name[16]; int f44; unsigned char b48; unsigned char b49; char p4A[2]; } Msg2C50E0;
+typedef struct Pk2C50E0 { int f0; int f4; signed char f8; unsigned char f9; unsigned char fA; char pB; int fC; int f10; float f14; float f18; int f1C; } Pk2C50E0;
+typedef struct Msg2C50E0 { void* vt; char p4[0x24]; int f28; float f2C; float f30; char name[16]; int f44; unsigned char b48; unsigned char b49; char p4A[2]; } Msg2C50E0;
 extern "C" {
 extern unsigned char D_005721D0;
 extern char D_0051EE48[], D_004DE0F0[];

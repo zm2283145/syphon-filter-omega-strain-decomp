@@ -5,9 +5,9 @@
  */
 
 /* merge_units: begin func_002E74E8 */
-typedef struct { int f0; int f4; int f8; } Ent;
-typedef struct { char pad[0x400]; int f400; } Ctx;
-typedef struct { unsigned char a; char pad; unsigned short b; } Pk;
+typedef struct Ent { int f0; int f4; int f8; } Ent;
+typedef struct Ctx { char pad[0x400]; int f400; } Ctx;
+typedef struct Pk { unsigned char a; char pad; unsigned short b; } Pk;
 extern unsigned int D_0048C450;
 extern int D_005983E0;
 extern int NetIGetObject(unsigned int *, unsigned short);

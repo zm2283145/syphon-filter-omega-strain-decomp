@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin libkernl_112C70 */
-typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam2C70;
-typedef struct { int sema; int *res; int size; int xC; } S2C70;
+typedef struct SemaParam2C70 { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam2C70;
+typedef struct S2C70 { int sema; int *res; int size; int xC; } S2C70;
 extern S2C70 D_004E4800;
 extern int D_0048623C;
 extern char D_004E5F00[];

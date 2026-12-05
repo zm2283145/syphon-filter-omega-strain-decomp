@@ -7,8 +7,8 @@
 /* merge_units: begin func_00375CD0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int pad0[3]; long long* start; long long* end; int count; int pad18; unsigned char open; char pad1D[3]; } B375770;
-typedef struct {
+typedef struct B375770 { int pad0[3]; long long* start; long long* end; int count; int pad18; unsigned char open; char pad1D[3]; } B375770;
+typedef struct S375770 {
     B375770* cur[3]; char padC[0x20]; char bufs[0xA0];
     B375770* last0; B375770* lastA; B375770* lastB; int aD8; int idx0; int idxA; int idxB; int size0; int sizeA; int sizeB;
 } S375770;
@@ -54,8 +54,8 @@ static inline void merge_flush_func_00375CD0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
-typedef struct { int size; long long* base; unsigned int limit; unsigned int start; unsigned int cur; int count; int pad18; unsigned char open; char pad1D[3]; } B375E50;
-typedef struct {
+typedef struct B375E50 { int size; long long* base; unsigned int limit; unsigned int start; unsigned int cur; int count; int pad18; unsigned char open; char pad1D[3]; } B375E50;
+typedef struct S375E50 {
     B375E50* cur[3]; B375E50 bufs[2][3];
     B375E50* last0; B375E50* lastA; B375E50* lastB; int aD8; int idx0; int idxA; int idxB; int size0; int sizeA; int sizeB;
 } S375E50;

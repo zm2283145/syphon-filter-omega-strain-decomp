@@ -33,10 +33,10 @@ static inline void merge_flush_std_vector_GuiAnimationTrack_pointer2iterator(voi
 
 /* merge_units: begin func_00416F70 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } Str_416F70;
-typedef struct { float x, y, z, w; } V4_416F70;
-typedef struct { Str_416F70 name; unsigned char b; char pad[3]; int c; int d; } E_416F70;
-typedef struct {
+typedef struct Str_416F70 { int a, b, c; } Str_416F70;
+typedef struct V4_416F70 { float x, y, z, w; } V4_416F70;
+typedef struct E_416F70 { Str_416F70 name; unsigned char b; char pad[3]; int c; int d; } E_416F70;
+typedef struct O_416F70 {
     char pad[8]; Str_416F70 s8; Str_416F70 s14; char pad20[8]; unsigned char b28; char pad29[7];
     char m30[0x40]; char v70[4]; int n74; E_416F70* v78;
 } O_416F70;
@@ -146,7 +146,7 @@ static inline void merge_flush_func_004172E0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vslot_classes.h"
 
-typedef struct { char pad[4]; VSlots67* ctl; char p1[0x1C]; void* res; } Obj_417340;
+typedef struct Obj_417340 { char pad[4]; VSlots67* ctl; char p1[0x1C]; void* res; } Obj_417340;
 extern "C" void cInterfaceElement_Activate(void*, int);
 extern "C" void cInterfaceElement_Render(void*, int);
 
@@ -620,8 +620,8 @@ static inline void merge_flush_func_00417AE0(void) {} /* merge_units */
 
 /* merge_units: begin func_00417BC0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; unsigned char enabled; char pad2[3]; } SubState;
-typedef struct {
+typedef struct SubState { char pad[0xC]; unsigned char enabled; char pad2[3]; } SubState;
+typedef struct Widget {
     void* vtable;
     int unk4;
     int a, b, c, d, e, f;   /* 0x08..0x1C */

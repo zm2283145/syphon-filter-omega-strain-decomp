@@ -10,13 +10,13 @@ typedef struct SsoString {
     char* longData;
 } SsoString;
 
-typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
 extern unsigned int strlen(const char* s);
 extern void std_basic_string_char_char_traits_char_reserve(SsoString* str, int n);
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
 
 /* Constructs the string from a C string. */
-SsoString* func_002AE0B0(SsoString* str, const char* text)
+SsoString* String_CtorCStr_2AE0B0(SsoString* str, const char* text)
 {
     Allocator alloc;
     unsigned int len;

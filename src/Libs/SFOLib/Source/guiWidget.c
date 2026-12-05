@@ -325,7 +325,7 @@ int GuiWidget_AddChild(GuiWidget* self, GuiWidget* child) {
 }
 
 /* push_back on a list whose sentinel node is at +4. */
-L4Iter* func_0041DD90(void* list, int value) {
+L4Iter* std_list_GuiWidgetPtr_push_back_GuiWidgetPR_3(void* list, int value) {
     L4Iter it[2];
 
     it[0].node = (L4Node*)((char*)list + 4);

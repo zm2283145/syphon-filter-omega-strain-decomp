@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct PitchState {
     float x[4];
     float y[4];
     float p;

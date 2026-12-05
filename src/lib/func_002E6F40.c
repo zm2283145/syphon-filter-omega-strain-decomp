@@ -1,5 +1,5 @@
-typedef struct { int code; int val; } Msg;
-typedef struct { int x0; unsigned short x4; unsigned short x6; } Arg;
+typedef struct Msg { int code; int val; } Msg;
+typedef struct Arg { int x0; unsigned short x4; unsigned short x6; } Arg;
 extern unsigned char D_0048C454[];
 extern int D_0048C478[];
 extern int D_0058DF90;

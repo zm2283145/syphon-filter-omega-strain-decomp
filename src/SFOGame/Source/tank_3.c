@@ -39,9 +39,9 @@ static inline void merge_flush_func_00282D00(void) {} /* merge_units */
 
 /* merge_units: begin func_00282D40 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x50]; float cone; } Ang2D40;
-typedef struct { char pad[0x6C]; Ang2D40* angles; } Tank2D40;
-typedef union { int i; Tank2D40* p; } Arg2D40;
+typedef struct Ang2D40 { char pad[0x50]; float cone; } Ang2D40;
+typedef struct Tank2D40 { char pad[0x6C]; Ang2D40* angles; } Tank2D40;
+typedef union Arg2D40 { int i; Tank2D40* p; } Arg2D40;
 int Script_cTank_SetFiringCone(Arg2D40* args) {
     float deg[1];
     Ang2D40* a;
@@ -78,9 +78,9 @@ static inline void merge_flush_func_00282D90(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "vslot_pad.h"
 
-typedef struct { char pad[0x68]; int weapon; int weaponId; } Ang2DC0;
-typedef struct { char pad[0x6C]; Ang2DC0* angles; } Tank2DC0;
-typedef union { int i; Tank2DC0* p; } Arg2DC0;
+typedef struct Ang2DC0 { char pad[0x68]; int weapon; int weaponId; } Ang2DC0;
+typedef struct Tank2DC0 { char pad[0x6C]; Ang2DC0* angles; } Tank2DC0;
+typedef union Arg2DC0 { int i; Tank2DC0* p; } Arg2DC0;
 extern int g_WeaponDatabase;
 #if 0 /* merge_units */
 extern int cWeaponDB_GetEntry(int db, int id);

@@ -20,8 +20,8 @@ int NetStreamMediaGetAudioHandle(int a, int* out)
 /* merge_units: end func_00315190 */
 
 /* merge_units: begin func_003151D8 */
-typedef struct { int a; int b; } Ent51D8;
-typedef struct { char pad[4]; int count; char pad2[0x204 - 8]; Ent51D8 *tbl; } Obj51D8;
+typedef struct Ent51D8 { int a; int b; } Ent51D8;
+typedef struct Obj51D8 { char pad[4]; int count; char pad2[0x204 - 8]; Ent51D8 *tbl; } Obj51D8;
 #if 0 /* merge_units */
 extern int NetStreamMediaIsValidInfo(Obj51D8 *o);
 #endif /* merge_units */
@@ -41,9 +41,9 @@ int NetStreamMediaGetInternalClientInfo(Obj51D8 *o, int i, Ent51D8 **out)
 /* merge_units: end func_003151D8 */
 
 /* merge_units: begin func_00315260 */
-typedef struct { int addrB; int addrA; int portB; int portA; } Src5260;
+typedef struct Src5260 { int addrB; int addrA; int portB; int portA; } Src5260;
 typedef enum { T0, T1, T2 } Ty5260;
-typedef struct { Ty5260 typeA; char addrA[0x10]; int portA; Ty5260 typeB; char addrB[0x10]; int portB; } Dst5260;
+typedef struct Dst5260 { Ty5260 typeA; char addrA[0x10]; int portA; Ty5260 typeB; char addrB[0x10]; int portB; } Dst5260;
 extern void *memset(void *d, int c, unsigned int n);
 extern void rt_audio_iptostring(int a, char *dst);
 int NetStreamMediaAddressToAddressList(Src5260 *s, Dst5260 *d)
@@ -62,8 +62,8 @@ int NetStreamMediaAddressToAddressList(Src5260 *s, Dst5260 *d)
 /* merge_units: end func_00315260 */
 
 /* merge_units: begin func_003152E8 */
-typedef struct { char pad[4]; unsigned char b4; unsigned char b5; unsigned char b6; } Ent52E8;
-typedef struct {
+typedef struct Ent52E8 { char pad[4]; unsigned char b4; unsigned char b5; unsigned char b6; } Ent52E8;
+typedef struct Obj52E8 {
     char pad[0xA];
     unsigned char mode;
     char pad1[0xA4 - 0xB];
@@ -129,8 +129,8 @@ int NetStreamMediaRemoteClientConnects(int id, int sz)
 /* merge_units: end func_003152E8 */
 
 /* merge_units: begin func_00315410 */
-typedef struct { char pad[4]; unsigned char b4; unsigned char b5; unsigned char b6; } Ent5410;
-typedef struct { char pad[0xA4]; int sock; } Obj5410;
+typedef struct Ent5410 { char pad[4]; unsigned char b4; unsigned char b5; unsigned char b6; } Ent5410;
+typedef struct Obj5410 { char pad[0xA4]; int sock; } Obj5410;
 #if 0 /* merge_units */
 extern int NetStreamMediaGetValidInfo(int id, Obj5410 **out);
 #endif /* merge_units */
@@ -171,11 +171,11 @@ int NetStreamMediaRemoteClientDisconnects(int id, int sz)
 /* merge_units: end func_00315410 */
 
 /* merge_units: begin func_003154F0 */
-typedef struct { int a; int b; int c; int d; int e; int f; int g; int h; } Src54F0;
-typedef struct { char b[0x30]; } Dst54F0;
-typedef struct { int pad; int sz; int a; int b; int c; int d; int e; } Req54F0;
-typedef struct { char pad[4]; unsigned char b4; unsigned char b5; } Ent54F0;
-typedef struct { char pad[0xA4]; int sock; } Obj54F0;
+typedef struct Src54F0 { int a; int b; int c; int d; int e; int f; int g; int h; } Src54F0;
+typedef struct Dst54F0 { char b[0x30]; } Dst54F0;
+typedef struct Req54F0 { int pad; int sz; int a; int b; int c; int d; int e; } Req54F0;
+typedef struct Ent54F0 { char pad[4]; unsigned char b4; unsigned char b5; } Ent54F0;
+typedef struct Obj54F0 { char pad[0xA4]; int sock; } Obj54F0;
 #if 0 /* merge_units */
 extern int NetStreamMediaGetValidInfo(int id, Obj54F0 **out);
 #endif /* merge_units */
@@ -279,7 +279,7 @@ int NetStreamMediaGridTypeToNodes(int a, int* out)
 /* merge_units: end func_00315730 */
 
 /* merge_units: begin func_00315768 */
-typedef struct {
+typedef struct Obj5768 {
     char pad0[0x18];
     unsigned int count;
     char pad1[0xFC - 0x1C];
@@ -308,9 +308,9 @@ int NetStreamMediaConvertChannelNum(Obj5768 *o, int id, unsigned int *out)
 /* merge_units: end func_00315768 */
 
 /* merge_units: begin func_00315818 */
-typedef struct { int a; int b; int c; int d; int e; int f; int g; } Arg5818;
-typedef struct { int h; char pad[2]; unsigned char b6; } Ent5818;
-typedef struct {
+typedef struct Arg5818 { int a; int b; int c; int d; int e; int f; int g; } Arg5818;
+typedef struct Ent5818 { int h; char pad[2]; unsigned char b6; } Ent5818;
+typedef struct Obj5818 {
     int id;
     char pad0[8];
     int xC;
@@ -353,7 +353,7 @@ int NetStreamMediaSendAddressInfo(Obj5818 *o, Ent5818 *e)
 /* merge_units: end func_00315818 */
 
 /* merge_units: begin func_003158D8 */
-typedef struct {
+typedef struct Obj58D8 {
     char pad0[0xFC];
     int ids[0x40];
     char pad1FC[0x208 - 0x1FC];

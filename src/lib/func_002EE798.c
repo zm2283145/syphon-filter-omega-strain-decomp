@@ -1,5 +1,5 @@
 typedef struct Player_2EE798 Player_2EE798;
-typedef struct {
+typedef struct Ent_2EE798 {
     int id;
     Player_2EE798* addr;
     int state;
@@ -7,7 +7,7 @@ typedef struct {
     unsigned int retries;
 } Ent_2EE798;
 
-typedef struct {
+typedef struct Net_2EE798 {
     char p0[8];
     int h;
     int xC;
@@ -21,7 +21,7 @@ typedef struct {
     int x78[3];
 } Net_2EE798;
 
-typedef struct {
+typedef struct Pkt_2EE798 {
     unsigned char type, version;
     unsigned short payloadLength;
     unsigned short id, sequence;
@@ -43,9 +43,9 @@ struct Player_2EE798 {
 };
 typedef Player_2EE798 Self_2EE798;
 
-typedef struct { int a, b, c; } Addr_2EE798;
+typedef struct Addr_2EE798 { int a, b, c; } Addr_2EE798;
 
-typedef struct {
+typedef struct ChanInfo_2EE798 {
     unsigned short size;
     unsigned short chan;
     unsigned short count;

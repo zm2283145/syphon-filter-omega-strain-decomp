@@ -64,8 +64,8 @@ static inline void WF_0027C070(float f) { W32_0027C070(*(int*)&f); }
 static inline short R16_0027C070(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
 static inline int R32_0027C070(void) { unsigned short lo = R16_0027C070(); return lo + ((unsigned short)R16_0027C070() << 16); }
 static inline float RF_0027C070(void) { int i = R32_0027C070(); return *(float*)&i; }
-typedef struct { char pad[0x4C]; int kind; } T_0027C070;
-typedef struct { char pad[0x24]; int id; char p28[8]; float pos[4]; float f; } M_0027C070;
+typedef struct T_0027C070 { char pad[0x4C]; int kind; } T_0027C070;
+typedef struct M_0027C070 { char pad[0x24]; int id; char p28[8]; float pos[4]; float f; } M_0027C070;
 extern int g_HumanActorClassKey;
 extern void cNetMsg_GetID(int* p);
 extern float cNetMsg_GetFloat_void(void);
@@ -88,7 +88,7 @@ static inline void merge_flush_func_0027C070(void) {} /* merge_units */
 static inline void W16_0027C1A0(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
 static inline void W32_0027C1A0(int v) { W16_0027C1A0((unsigned short)v); W16_0027C1A0(v >> 16); }
 static inline void WF_0027C1A0(float f) { W32_0027C1A0(*(int*)&f); }
-typedef struct { char pad[0x24]; int id; char pad28[8]; float x; float y; float z; char pad3c[4]; float w; } M_0027C1A0;
+typedef struct M_0027C1A0 { char pad[0x24]; int id; char pad28[8]; float x; float y; float z; char pad3c[4]; float w; } M_0027C1A0;
 extern void cNetMsg_PutFloat(float f);
 void cNetGrenadeMsg_Pack(M_0027C1A0* m) {
     W32_0027C1A0(m->id);

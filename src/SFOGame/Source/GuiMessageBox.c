@@ -30,7 +30,7 @@ typedef struct SsoString {
     char* longData;
 } SsoString;
 
-typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
 
 /* Replaces count characters at pos with the range [first, last). */
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
@@ -491,9 +491,9 @@ static inline void merge_flush_GuiMessageBox_2A7E90(void) {} /* merge_units */
 
 /* merge_units: begin GuiMessageBox_2A8390 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } E2A8390;
-typedef struct { E2A8390* e; char pad[0x10]; } Ent2A8390;
-typedef struct { char pad[0x54]; int sel; Ent2A8390 ent[3]; } S2A8390;
+typedef struct E2A8390 { char pad[0x14]; unsigned short flags; } E2A8390;
+typedef struct Ent2A8390 { E2A8390* e; char pad[0x10]; } Ent2A8390;
+typedef struct S2A8390 { char pad[0x54]; int sel; Ent2A8390 ent[3]; } S2A8390;
 void GuiMessageBox_SetActiveMessageBox(S2A8390* s, int sel)
 {
     int i;
@@ -675,7 +675,7 @@ static inline void merge_flush_func_002A8740(void) {} /* merge_units */
 
 /* merge_units: begin func_002A8800 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x14]; char set[1]; } Mgr2A8800;
+typedef struct Mgr2A8800 { char p0[0x14]; char set[1]; } Mgr2A8800;
 #if 0 /* merge_units */
 extern void* Gui_Canvas(void);
 #endif /* merge_units */

@@ -7,7 +7,7 @@
 /* merge_units: begin GuiCommandCenter_296A80 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x88]; int h; } F296A80_Obj;
+typedef struct F296A80_Obj { char pad[0x88]; int h; } F296A80_Obj;
 extern int GuiWidget_SendMessage(void* o, int a, int b, int c, int d);
 extern int Gui_Canvas(void);
 void GuiCommandCenter_UpdateBackground(F296A80_Obj* o, float t) {
@@ -31,10 +31,10 @@ static inline void merge_flush_GuiCommandCenter_296A80(void) {} /* merge_units *
 /* merge_units: begin func_00296B70 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[4]; char* name; unsigned char kind; char pad9[3]; int a; int b; int c; int d; } Item_96B70;
-typedef struct { char pad[8]; unsigned char kind; char pad9[0xB]; } Row_96B70;
-typedef struct { char pad[0x14]; unsigned short flags; } W_96B70;
-typedef struct { char pad[0x190]; W_96B70* panel; void* list; } Scr_96B70;
+typedef struct Item_96B70 { char pad[4]; char* name; unsigned char kind; char pad9[3]; int a; int b; int c; int d; } Item_96B70;
+typedef struct Row_96B70 { char pad[8]; unsigned char kind; char pad9[0xB]; } Row_96B70;
+typedef struct W_96B70 { char pad[0x14]; unsigned short flags; } W_96B70;
+typedef struct Scr_96B70 { char pad[0x190]; W_96B70* panel; void* list; } Scr_96B70;
 struct Rows_96B70;
 struct AwardVec_96B70;
 extern "C" {

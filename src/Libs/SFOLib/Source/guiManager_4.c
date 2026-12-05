@@ -69,7 +69,7 @@ int cLList_GuiWidgetPtr_Begin();
 int cLListIterator_GuiWidgetPtr_ctor_void();                               
 int GuiManager_DestroyWidget();                    
 
-typedef struct { char pad[0x18]; unsigned short cnt; } N418;
+typedef struct N418 { char pad[0x18]; unsigned short cnt; } N418;
 int GuiManager_CloseGui(char *arg0, char *arg1) {
     char * sp4C;
     int sp48;

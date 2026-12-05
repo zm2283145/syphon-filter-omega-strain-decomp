@@ -19,7 +19,7 @@ static inline void merge_flush_func_00408D20(void) {} /* merge_units */
 
 /* merge_units: begin func_00408D80 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } T8D80;
+typedef struct T8D80 { int m0; void* m4; } T8D80;
 extern void std_tree_pair_cString_value_compare_destroy_nodeP_4(T8D80* t, void* n);
 #if 0 /* merge_units */
 extern void operator_delete(void* p);
@@ -91,7 +91,7 @@ static inline void merge_flush_func_00408DF0(void) {} /* merge_units */
 
 /* merge_units: begin func_00408EA0 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } T8FB0;
+typedef struct T8FB0 { int m0; void* m4; } T8FB0;
 T8FB0* cAssocArray_cString_char_dtor(T8FB0* t, short del); /* gsynth: defined below */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
@@ -123,7 +123,7 @@ int std_vector_deleter_cMaterialProperties_dtor(int, int);
 extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 
-typedef struct { int f0; int f4; unsigned char f8; } PS0_00408EA0;
+typedef struct PS0_00408EA0 { int f0; int f4; unsigned char f8; } PS0_00408EA0;
 void cMaterialPropertiesTable_Reset(PS0_00408EA0 *arg0) {
     int sp38[2];
     int temp_s1;

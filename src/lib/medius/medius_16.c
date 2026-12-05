@@ -56,7 +56,7 @@ int GetState(char *o)
 
 /* merge_units: begin func_002DAD10 */
 #include "types.h"
-typedef struct {
+typedef struct S_002DAD10 {
     char pad[0x28];
     unsigned int t0, t1;
     unsigned int n0, n1;
@@ -78,8 +78,8 @@ void GetCPULoad(S_002DAD10* s, float* a, float* b, float* c, float* d)
 
 /* merge_units: begin func_002DAF00 */
 typedef enum { TyEnum_0 } TyEnum;
-typedef struct { char p[0x20]; int x20; int x24; int x28; } C2DAF00;
-typedef struct { char p0[0x68]; C2DAF00 *x68; char p1[0x84 - 0x6C]; int x84; int x88; int x8C; char p2[0xBC - 0x90]; TyEnum xBC; char p3[0xD4 - 0xC0]; void (*xD4)(void *, int, int); } S2DAF00;
+typedef struct C2DAF00 { char p[0x20]; int x20; int x24; int x28; } C2DAF00;
+typedef struct S2DAF00 { char p0[0x68]; C2DAF00 *x68; char p1[0x84 - 0x6C]; int x84; int x88; int x8C; char p2[0xBC - 0x90]; TyEnum xBC; char p3[0xD4 - 0xC0]; void (*xD4)(void *, int, int); } S2DAF00;
 extern void rt_udp_get_resolved_address(int, char *, int *);
 extern int rt_audio_stringtoip(char *);
 void rt_audio_process_resolve_event(S2DAF00 *s, int flag)

@@ -37,7 +37,7 @@ static inline void merge_flush_func_003F5D40(void) {} /* merge_units */
 
 /* merge_units: begin func_003F5D80 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x48]; char sub[0x60]; int mA8; } T5D80;
+typedef struct T5D80 { char pad[0x48]; char sub[0x60]; int mA8; } T5D80;
 extern void sceMpegCreate(T5D80* t, int a, int b);
 extern void sceMpegAddCallback(T5D80* t, int id, void* cb, int z);
 extern void viBufCreate(void* sub, int a, int b, int c, int d, int e);

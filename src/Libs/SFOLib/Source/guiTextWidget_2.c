@@ -76,8 +76,8 @@ static inline void merge_flush_func_0041C0F0(void) {} /* merge_units */
 
 /* merge_units: begin func_0041C110 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x11]; unsigned char b11; unsigned char b12; } PC110;
-typedef struct { char pad[0x74]; unsigned char mode; char pad2[3]; PC110* p; } TC110;
+typedef struct PC110 { char pad[0x11]; unsigned char b11; unsigned char b12; } PC110;
+typedef struct TC110 { char pad[0x74]; unsigned char mode; char pad2[3]; PC110* p; } TC110;
 void GuiTextWidget_SetVerticleJustify(TC110* t, unsigned char mode) {
     t->mode = mode;
     if (t->p) {
@@ -447,8 +447,8 @@ static inline void merge_flush_func_0041C6A0(void) {} /* merge_units */
 
 /* merge_units: begin func_0041C7D0 */
 #pragma push /* merge_units */
-typedef struct { char p[0x11]; unsigned char b11, b12; } S41C7D0;
-typedef struct { void* vt; char p4[0x44]; int f48; int f4C; int f50; int f54; char p58[8]; float f60, f64, f68; char p6C[4]; int f70; unsigned char b74, b75, b76; char p77; S41C7D0* f78; } W41C7D0;
+typedef struct S41C7D0 { char p[0x11]; unsigned char b11, b12; } S41C7D0;
+typedef struct W41C7D0 { void* vt; char p4[0x44]; int f48; int f4C; int f50; int f54; char p58[8]; float f60, f64, f68; char p6C[4]; int f70; unsigned char b74, b75, b76; char p77; S41C7D0* f78; } W41C7D0;
 extern void GuiWidget_ctor(W41C7D0* w);
 #if 0 /* merge_units */
 extern void* const D_004E0AC0[];
@@ -487,8 +487,8 @@ static inline void merge_flush_func_0041C7D0(void) {} /* merge_units */
 
 /* merge_units: begin func_0041C870 */
 #pragma push /* merge_units */
-typedef struct { char unused; } Alloc;
-typedef struct { int w0; int w1; int w2; } String;
+typedef struct Alloc { char unused; } Alloc;
+typedef struct String { int w0; int w1; int w2; } String;
 extern int strlen(const char* s);
 extern void std_basic_string_char_char_traits_char_reserve(String* str, int capacity);
 extern void std_basic_string_char_char_traits_char_do_replace(String* str, int pos, int n, const char* first, const char* last, Alloc alloc);
@@ -510,14 +510,14 @@ static inline void merge_flush_func_0041C870(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C870 */
 
-/* merge_units: begin func_0041C8F0 */
+/* merge_units: begin String_Replace_41C8F0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "string_replace_range.h"
 
 extern "C" { char D_004BF2F0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BF310[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_0041C8F0, D_004BF2F0, D_004BF310, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494110, D_00494118, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_41C8F0, D_004BF2F0, D_004BF310, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494110, D_00494118, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 static inline void merge_flush_func_0041C8F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0041C8F0 */
+/* merge_units: end String_Replace_41C8F0 */

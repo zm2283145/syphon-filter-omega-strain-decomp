@@ -22,7 +22,7 @@ extern char D_0049B310;
 extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 
-typedef struct {
+typedef struct WEnt {
     char p0[0x64];
     int a64, a68, a6C;
     char p70[0xBC - 0x70];
@@ -38,12 +38,12 @@ typedef struct {
     int x13C;
 } WEnt;
 
-typedef struct {
+typedef struct WHdr {
     int pad;
     int count;
 } WHdr;
 
-typedef struct {
+typedef struct WDb {
     int pad0;
     WHdr* hdr;
     char* data;
@@ -133,9 +133,9 @@ static inline void merge_flush_func_00147840(void) {}
 
 /* merge_units: begin func_00147880 */
 #pragma push /* merge_units */
-typedef struct { int a[4]; } Q_7880;
-typedef struct { char pad[0x2C0]; Q_7880 e[16]; short x3C0; char pad2[0x40C - 0x3C2]; unsigned char count; } T_7880;
-typedef struct { char pad[0xCC]; T_7880* t; } S_7880;
+typedef struct Q_7880 { int a[4]; } Q_7880;
+typedef struct T_7880 { char pad[0x2C0]; Q_7880 e[16]; short x3C0; char pad2[0x40C - 0x3C2]; unsigned char count; } T_7880;
+typedef struct S_7880 { char pad[0xCC]; T_7880* t; } S_7880;
 static const unsigned int dat_00489CE0[8] = { 0xFF0000, 0x1, 0x401FF06, 0xFF020404, 0x2010105, 0x3030202, 0xFFFF0105, 0xFF };
 extern int D_0055DE90;
 Q_7880* cWeaponDB_GetShellCasing(S_7880* self, int id)

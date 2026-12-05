@@ -9,7 +9,7 @@
 #pragma peephole off
 #include "types.h"
 typedef struct { float m[4][4]; } __attribute__((aligned(16))) M40;
-typedef struct { M40 m; __int128 q4; __int128 q5; } Xf60;
+typedef struct Xf60 { M40 m; __int128 q4; __int128 q5; } Xf60;
 
 extern void cXform_GetInverseMatrix(M40* out, void* xf);
 extern void cMatrix_Copy_InvertRotTrans(M40* out, M40* in);

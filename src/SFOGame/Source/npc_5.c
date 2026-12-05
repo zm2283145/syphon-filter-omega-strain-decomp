@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 #pragma cplusplus on
-typedef struct { void* vtable; char base[0x20]; unsigned char kind; char pad25[3]; int node; } AiMsg_f3;
-typedef struct { char pad[0x3204]; int flags; } AiOwner_f3;
+typedef struct AiMsg_f3 { void* vtable; char base[0x20]; unsigned char kind; char pad25[3]; int node; } AiMsg_f3;
+typedef struct AiOwner_f3 { char pad[0x3204]; int flags; } AiOwner_f3;
 class AiChar_f3 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -93,7 +93,7 @@ static inline void merge_flush_func_0014D610(void) {} /* merge_units */
 
 /* merge_units: begin func_0014D670 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x60]; float x60; } NpcB1;
+typedef struct NpcB1 { char pad[0x60]; float x60; } NpcB1;
 int cNPC_GetTravelSpeed_void(NpcB1* n) {
     float f = n->x60;
     int r;
@@ -111,7 +111,7 @@ static inline void merge_flush_func_0014D670(void) {} /* merge_units */
 
 /* merge_units: begin func_0014D6F0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct cNPC {
     char pad[0x60];
     float value;
     int level;

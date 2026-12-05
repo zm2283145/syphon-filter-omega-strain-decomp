@@ -1,7 +1,7 @@
 /* same-unit callee stub: weak, in a section the link discards (the real function is defined elsewhere); restores retail delay-slot choices */
-typedef struct { char pad[0x400]; unsigned int f400; char p404[0x40]; int f444; } Obj2E4550;
-typedef struct { char pad[0x29]; unsigned char f29; } Ent2E4550;
-typedef struct { int f0; unsigned int f4; unsigned int f8; char pC[0x24]; unsigned int f30; unsigned int f34; } Peer2E4550;
+typedef struct Obj2E4550 { char pad[0x400]; unsigned int f400; char p404[0x40]; int f444; } Obj2E4550;
+typedef struct Ent2E4550 { char pad[0x29]; unsigned char f29; } Ent2E4550;
+typedef struct Peer2E4550 { int f0; unsigned int f4; unsigned int f8; char pC[0x24]; unsigned int f30; unsigned int f34; } Peer2E4550;
 extern unsigned int D_0048C450;
 extern int D_0048C464;
 extern signed char D_0058C178[];

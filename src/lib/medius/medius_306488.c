@@ -1,5 +1,5 @@
 /* same-unit callee stub: weak, in a section the link discards (the real function is defined elsewhere); restores retail delay-slot choices */
-typedef struct { int sec; int usec; } ScfTime;
+typedef struct ScfTime { int sec; int usec; } ScfTime;
 extern unsigned char D_00491300;
 extern ScfTime D_00529828;
 int __attribute__((weak, section(".dtors_drop"))) rt_time_initialize(void) { return 0; }

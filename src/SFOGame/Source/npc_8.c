@@ -101,8 +101,8 @@ static inline void QCopy_89D0(void* dst, void* src, int n0)
         .set reorder
     }
 }
-typedef struct { char pad[0x74]; void* obj; int arg; } Sub_89D0;
-typedef struct { char pad[0x1AC]; int id; Sub_89D0* sub; } Src_89D0;
+typedef struct Sub_89D0 { char pad[0x74]; void* obj; int arg; } Sub_89D0;
+typedef struct Src_89D0 { char pad[0x1AC]; int id; Sub_89D0* sub; } Src_89D0;
 extern "C" {
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void cAiTransfer_Put(void* dst, Src_89D0* obj);
@@ -181,8 +181,8 @@ static inline void QCopy_8B50(void* dst, void* src, int n0)
         .set reorder
     }
 }
-typedef struct { char pad[0x74]; void* obj; int arg; } Sub_8B50;
-typedef struct { char pad[0x1AC]; int id; Sub_8B50* sub; } Src_8B50;
+typedef struct Sub_8B50 { char pad[0x74]; void* obj; int arg; } Sub_8B50;
+typedef struct Src_8B50 { char pad[0x1AC]; int id; Sub_8B50* sub; } Src_8B50;
 extern "C" {
 extern char D_0049C080[];
 void cAiTransfer_Get(void* dst, Src_8B50* obj);

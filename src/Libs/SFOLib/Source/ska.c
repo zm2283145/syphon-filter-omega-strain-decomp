@@ -161,7 +161,7 @@ static inline void merge_flush_func_003AACC0(void) {} /* merge_units */
 /* merge_units: begin func_003AAD00 */
 #pragma push /* merge_units */
 typedef struct Vec3AD { float x; float y; float z; } Vec3AD;
-typedef struct { int capacity; int count; Vec3AD *data; } Vec3ADVector;
+typedef struct Vec3ADVector { int capacity; int count; Vec3AD *data; } Vec3ADVector;
 Vec3AD *std_vector_imp_cBoneScale_erase(Vec3ADVector *v, Vec3AD *first, Vec3AD *last)
 {
     Vec3AD *end;

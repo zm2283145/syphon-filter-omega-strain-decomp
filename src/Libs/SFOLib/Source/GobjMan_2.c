@@ -18,7 +18,7 @@ static inline void merge_flush_materialProperties_40B410(void) {} /* merge_units
 
 /* merge_units: begin func_0040B4B0 */
 #pragma push /* merge_units */
-typedef struct { int pad; int count; void** data; } Vec40B4B0;
+typedef struct Vec40B4B0 { int pad; int count; void** data; } Vec40B4B0;
 #if 0 /* merge_units */
 extern Vec40B4B0* GetPurgeList(void);
 #endif /* merge_units */
@@ -196,8 +196,8 @@ static inline void merge_flush_func_0040B720(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Obj40B790 { char pad[0xC]; int key; } Obj40B790;
 typedef struct Node40B790 { struct Node40B790* parent; char list[4]; } Node40B790;
-typedef struct { int key; Obj40B790* val; } Pair40B790;
-typedef struct { void* it; unsigned char ok; } Res40B790;
+typedef struct Pair40B790 { int key; Obj40B790* val; } Pair40B790;
+typedef struct Res40B790 { void* it; unsigned char ok; } Res40B790;
 #if 0 /* merge_units */
 extern void std_vector_cSystemPtr_push_back(void* list, Obj40B790** o);
 #endif /* merge_units */
@@ -249,8 +249,8 @@ static inline void merge_flush_func_0040B810(void) {} /* merge_units */
 
 /* merge_units: begin func_0040B830 */
 #pragma push /* merge_units */
-typedef struct { int pad; int count; void** data; } Vec40B830;
-typedef struct { void* vt; char m4[0x10]; char m14[0xC]; } Obj40B830;
+typedef struct Vec40B830 { int pad; int count; void** data; } Vec40B830;
+typedef struct Obj40B830 { void* vt; char m4[0x10]; char m14[0xC]; } Obj40B830;
 #if 0 /* merge_units */
 extern Vec40B830* GetPurgeList(void);
 #endif /* merge_units */

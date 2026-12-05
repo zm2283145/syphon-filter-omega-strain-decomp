@@ -7,7 +7,7 @@
 /* merge_units: begin func_00120BC0 */
 __asm__(".set nomove\n"
         "dpsub = SoftFloat_DoubleSub\n");
-typedef union { double value; struct { unsigned int lsw; unsigned int msw; } parts; } ieee_double_shape_type;
+typedef union ieee_double_shape_type { double value; struct { unsigned int lsw; unsigned int msw; } parts; } ieee_double_shape_type;
 #define GET_HIGH_WORD(i,d) do { ieee_double_shape_type gh_u; gh_u.value = (d); (i) = gh_u.parts.msw; } while (0)
 extern double __kernel_cos(double x, double y);
 extern double __kernel_sin(double x, double y, int iy);
@@ -196,7 +196,7 @@ double Libc_Sin(double x)
 /* merge_units: end func_001211A8 */
 
 /* merge_units: begin func_001212E0 */
-typedef union { float value; unsigned int word; } ieee_float_shape_type;
+typedef union ieee_float_shape_type { float value; unsigned int word; } ieee_float_shape_type;
 #define GET_FLOAT_WORD(i,d) do { ieee_float_shape_type gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 static const float atanhi[] = {
   4.6364760399e-01, /* atan(0.5)hi */

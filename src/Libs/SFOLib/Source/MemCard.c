@@ -73,7 +73,7 @@ Map* std_tree_pair_cObjectId_value_compare_ctor(Map* m, unsigned char* cmp) {
 
 /* merge_units: begin func_0040D300 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } TD300;
+typedef struct TD300 { int m0; void* m4; } TD300;
 extern void std_tree_pair_cObjectId_value_compare_destroy(TD300* t, void* n);
 extern void operator_delete(void* p);
 /* Deleting destructor of a tree owner: erase the root, then delete. */
@@ -92,8 +92,8 @@ TD300* std_tree_pair_cObjectId_value_compare_dtor(TD300* t, short del)
 
 /* merge_units: begin func_0040D360 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } TD360;
-typedef struct { TD360 tree; } OD360;
+typedef struct TD360 { int m0; void* m4; } TD360;
+typedef struct OD360 { TD360 tree; } OD360;
 #if 0 /* merge_units */
 extern void std_tree_pair_cObjectId_value_compare_dtor(TD360* t, short del);
 #endif /* merge_units */
@@ -163,8 +163,8 @@ extern "C" void cMemCard_FullCheck(Pump_D3C0* s)
 
 /* merge_units: begin func_0040D580 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x59F]; unsigned char flag; } CD580;
-typedef struct { CD580* cfg; } OD580;
+typedef struct CD580 { char pad[0x59F]; unsigned char flag; } CD580;
+typedef struct OD580 { CD580* cfg; } OD580;
 /* Number of 1 KB blocks needed for a payload, plus overhead. */
 int cMemCard_GetClustersNeeded(OD580* o, int bytes) {
     int n = (bytes + 0x3FF) / 1024 + 1;

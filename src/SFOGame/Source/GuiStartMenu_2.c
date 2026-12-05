@@ -530,7 +530,7 @@ int* cObjectId_ctor_uint(int*, int);
 extern char D_004C1CE0[];
 extern void* const D_004E1290[];
 }
-typedef struct {
+typedef struct SndReq {
     int type;
     char pad04[0xC];
     __int128 name;
@@ -547,7 +547,7 @@ typedef struct {
     short x184;
     char x186;
 } SndReq;
-typedef struct {
+typedef struct W57900 {
     void* vt;
     char pad[0x4C];
     SndReq r;

@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { char pad[0x180]; V4 v180; } B2250;
+typedef struct B2250 { char pad[0x180]; V4 v180; } B2250;
 #pragma push
 #pragma opt_common_subs off
 #pragma peephole off
@@ -34,7 +34,7 @@ static inline void merge_flush_func_003B2250(void) {} /* merge_units */
 
 /* merge_units: begin func_003B2290 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x110]; V4 v[1]; } A_2290;
+typedef struct A_2290 { char pad[0x110]; V4 v[1]; } A_2290;
 #pragma push
 #pragma peephole off
 #pragma opt_propagation off
@@ -78,7 +78,7 @@ static inline void merge_flush_func_003B2290(void) {} /* merge_units */
 
 /* merge_units: begin func_003B22F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xF0]; V4 v; } A_22F0;
+typedef struct A_22F0 { char pad[0xF0]; V4 v; } A_22F0;
 static inline V4 Scale_(V4* v, float s) {
     V4 r; int t; V4* q = &r;
     asm {
@@ -138,7 +138,7 @@ static inline void merge_flush_func_003B2340(void) {}
 
 /* merge_units: begin func_003B2370 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xE0]; V4 acc; char pad2[0x60]; V4 q; } A_2370;
+typedef struct A_2370 { char pad[0xE0]; V4 acc; char pad2[0x60]; V4 q; } A_2370;
 static inline float Dot_2370(V4* a, V4* b) {
     int rv0;
     float ret;

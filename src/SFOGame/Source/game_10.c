@@ -244,7 +244,7 @@ public:
     bool IsActive() { return b2D && b2C && !b2E; }
 };
 typedef struct AlNode_r { struct AlNode_r* next; struct AlNode_r* prev; AlObj_r* obj; } AlNode_r;
-typedef struct { char pad[0xC4]; int list; int padC8; AlNode_r* head; } AlList_r;
+typedef struct AlList_r { char pad[0xC4]; int list; int padC8; AlNode_r* head; } AlList_r;
 struct AlEq_r { char c; };
 struct AlPred_r { AlEq_r op; AlObj_r** ref; AlPred_r(const AlEq_r& e, AlObj_r** r) : op(e), ref(r) {} };
 extern "C" {
@@ -304,7 +304,7 @@ public:
     int id;
 };
 typedef struct AlNode_f3 { struct AlNode_f3* next; struct AlNode_f3* prev; AlObj_f3* obj; } AlNode_f3;
-typedef struct { char pad[0xC4]; int list; int padC8; AlNode_f3* head; } AlList_f3;
+typedef struct AlList_f3 { char pad[0xC4]; int list; int padC8; AlNode_f3* head; } AlList_f3;
 extern "C" {
 #if 0 /* merge_units */
 extern AlObj_f3* D_00583878;

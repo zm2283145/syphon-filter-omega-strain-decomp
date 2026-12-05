@@ -34,8 +34,8 @@ void std_swap_vectordeleterR_vectordeleterR_47(PtrVec* a, PtrVec* b) {
 
 /* merge_units: begin func_00409E30 */
 #pragma push /* merge_units */
-typedef struct { char d[0x38]; } E124;
-typedef struct { char base[0xC]; E124 e[5]; } T124;
+typedef struct E124 { char d[0x38]; } E124;
+typedef struct T124 { char base[0xC]; E124 e[5]; } T124;
 extern void cString_opAssign(T124* d, const T124* s);
 extern void cMaterialProperties_MatPropInfo_opAssign(E124* d, const E124* s);
 static inline void t124_assign(T124* d, const T124* s) {

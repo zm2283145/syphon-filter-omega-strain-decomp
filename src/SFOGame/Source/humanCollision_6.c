@@ -7,7 +7,7 @@
 /* merge_units: begin func_001E5070 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x10]; Q a; Q b; Q c; } S1E5070;
+typedef struct S1E5070 { char pad[0x10]; Q a; Q b; Q c; } S1E5070;
 #pragma peephole off
 #pragma opt_propagation off
 void cPointMass_ClearVelocity(S1E5070* s)
@@ -25,7 +25,7 @@ static inline void merge_flush_func_001E5070(void) {} /* merge_units */
 
 /* merge_units: begin func_001E5090 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x40]; __int128 q; } Q5090;
+typedef struct Q5090 { char pad[0x40]; __int128 q; } Q5090;
 #pragma peephole off
 #pragma opt_propagation off
 void cPointMass_ClearAcceleration(Q5090* s) {
@@ -40,7 +40,7 @@ static inline void merge_flush_func_001E5090(void) {} /* merge_units */
 
 /* merge_units: begin func_001E50A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x50]; __int128 q; } Q50A0;
+typedef struct Q50A0 { char pad[0x50]; __int128 q; } Q50A0;
 #pragma peephole off
 #pragma opt_propagation off
 void cPointMass_ClearForce(Q50A0* s) {
@@ -103,8 +103,8 @@ static inline void merge_flush_func_001E50E0(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma bool off
 /* Physical_SetChildOffsets: apply an orientation to every child root and mark it dirty */
-typedef struct { char** p; } It_1E5120;
-typedef struct { char pad[0xB4]; int vec; int count; } O_1E5120;
+typedef struct It_1E5120 { char** p; } It_1E5120;
+typedef struct O_1E5120 { char pad[0xB4]; int vec; int count; } O_1E5120;
 extern "C" {
 #if 0 /* merge_units */
 char** std_vector_imp_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_1_begin(int* v);
@@ -203,7 +203,7 @@ static inline void merge_flush_func_001E5220(void) {} /* merge_units */
 
 /* merge_units: begin func_001E5280 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct AnimScalar_1E5280 {
     int f0;
     float slopeA;
     int f8;
@@ -616,8 +616,8 @@ static inline void merge_flush_func_001E5830(void) {} /* merge_units */
 
 /* merge_units: begin func_001E5840 */
 #pragma push /* merge_units */
-typedef struct { __int128 q; } V_5840;
-typedef struct { char pad[0x10]; V_5840 a; V_5840 b; } S_5840;
+typedef struct V_5840 { __int128 q; } V_5840;
+typedef struct S_5840 { char pad[0x10]; V_5840 a; V_5840 b; } S_5840;
 #pragma push
 #pragma peephole off
 
@@ -641,7 +641,7 @@ static inline void merge_flush_func_001E5840(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vslot_pad.h"
 #include "v4_asm_copy.h"
-typedef struct { __int128 q; } V_5880;
+typedef struct V_5880 { __int128 q; } V_5880;
 struct Mdl_5880 { VPAD16(a) VPAD4(b) virtual void Update(); int pad4[3]; V_5880 m[4]; unsigned char dirty; };
 struct Ctx_5880 { char pad[0x28]; Mdl_5880* model; char pad2c[0x24]; V_5880 pos; };
 /* anchor point: refresh the model if dirty, transform pos by its matrix (VU0) */

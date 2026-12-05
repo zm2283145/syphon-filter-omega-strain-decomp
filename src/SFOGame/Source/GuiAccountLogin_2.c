@@ -756,8 +756,8 @@ static inline void merge_flush_func_0028A470(void) {} /* merge_units */
 
 /* merge_units: begin func_0028A4B0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } W;
-typedef struct { char pad0[0x10]; int state; char pad14[0x8C - 0x14]; W* p8C; int pad90; W* p94; int pad98; char* p9C; char padA0[4]; unsigned char bA4; } S;
+typedef struct W { char pad[0x14]; unsigned short flags; } W;
+typedef struct S { char pad0[0x10]; int state; char pad14[0x8C - 0x14]; W* p8C; int pad90; W* p94; int pad98; char* p9C; char padA0[4]; unsigned char bA4; } S;
 char* cAgentData_GetUserName(char* a);
 void GuiScreen_Wake(S* s);
 #if 0 /* merge_units */
@@ -875,8 +875,8 @@ static inline void merge_flush_func_0028A5C0(void) {} /* merge_units */
 
 /* merge_units: begin func_0028A7E0 */
 #pragma push /* merge_units */
-typedef struct { int words[3]; } SsoString;
-typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
+typedef struct SsoString { int words[3]; } SsoString;
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
 extern int strlen(const char* s); /* strlen */
 extern void std_basic_string_char_char_traits_char_reserve(SsoString* s, int capacity);
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* s, int pos, int count, const char* first, const char* last, Allocator alloc);
@@ -898,17 +898,17 @@ static inline void merge_flush_func_0028A7E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0028A7E0 */
 
-/* merge_units: begin func_0028A860 */
+/* merge_units: begin String_Replace_28A860 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "string_replace_range.h"
 
 extern "C" { char D_004A97C0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004A97E0[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_0028A860, D_004A97C0, D_004A97E0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_0048B430, D_0048B438, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_28A860, D_004A97C0, D_004A97E0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_0048B430, D_0048B438, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 static inline void merge_flush_func_0028A860(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0028A860 */
+/* merge_units: end String_Replace_28A860 */
 
 /* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_7 */
 #pragma push /* merge_units */

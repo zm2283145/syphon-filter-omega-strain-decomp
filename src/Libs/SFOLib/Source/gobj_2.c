@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/gobj: 3 files, 003CC510-003CC5C0
+ * Libs/SFOLib/Source/gobj: 4 files, 003CC510-003CC670
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -75,12 +75,20 @@ static inline void merge_flush_func_003CC580(void) {} /* merge_units */
 
 /* merge_units: begin func_003CC5C0 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; signed char b24; char pad25[3]; int id; int hp; } Msg_3CC5C0;
-typedef struct { char pad[0xC]; int id; char pad10[0x30]; float hp; } Obj_3CC5C0;
+typedef struct Msg_3CC5C0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; signed char b24; char pad25[3]; int id; int hp; } Msg_3CC5C0;
+typedef struct Obj_3CC5C0 { char pad[0xC]; int id; char pad10[0x30]; float hp; } Obj_3CC5C0;
 extern unsigned char g_IsMultiplayer;
 extern char D_00582750[];
 extern void cMessage_getSOBJClassId();
+#if 0 /* merge_units */
 extern void cNetSetGobjMsg_dtor();
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct TC670; /* merge_units */
+#pragma pop /* merge_units */
+struct TC670* cNetSetGobjMsg_dtor(struct TC670* self, short del); /* merge_units */
+
 extern void cNetSetGobjMsg_Clone();
 extern void cNetSetGobjMsg_Pack();
 void * const D_004E0EE0[8] = { (void*)0x0, (void*)0x0, (void*)cNetSetGobjMsg_dtor, (void*)cNetSetGobjMsg_Clone, (void*)cNetSetGobjMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
@@ -113,3 +121,28 @@ int Script_cGOBJ_SetHitpoints(int* args) {
 static inline void merge_flush_func_003CC5C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003CC5C0 */
+
+/* merge_units: begin func_003CC670 */
+#pragma push /* merge_units */
+typedef struct TC670 { void* vt; } TC670;
+extern void* const D_004E0EE0[];
+#if 0 /* merge_units */
+extern void* cMessage_dtor(void* self, short del);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+extern void operator_delete(void* p);
+TC670* cNetSetGobjMsg_dtor(TC670* self, short del)
+{
+    if (self) {
+        self->vt = ((char*)D_004E0EE0);
+        cMessage_dtor(self, 0);
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_003CC670(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003CC670 */

@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_004768E0 */
+/* merge_units: begin cActivateBodyTossMsg_NetReceive */
 #pragma push /* merge_units */
 #include "types.h"
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -18,7 +18,7 @@ extern char D_004E1AE0;
 extern signed char *D_005061D0;
 extern char D_00588038;
 
-void func_004768E0(int arg0) {
+void cActivateBodyTossMsg_NetReceive(int arg0) {
     struct { char * f20[8]; signed char f40[4]; signed char f44[12]; } sl;
     signed char temp_v1;
 
@@ -35,7 +35,7 @@ void func_004768E0(int arg0) {
     cMessage_dtor(sl.f20, 0);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_004768E0 */
+/* merge_units: end cActivateBodyTossMsg_NetReceive */
 
 /* merge_units: begin func_00476970 */
 #pragma push /* merge_units */

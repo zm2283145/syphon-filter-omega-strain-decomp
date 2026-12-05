@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_002FD0A8 */
-typedef struct { unsigned char flag; char pad[3]; int x4; int x8; } S2FD0A8;
+typedef struct S2FD0A8 { unsigned char flag; char pad[3]; int x4; int x8; } S2FD0A8;
 extern unsigned char D_004908EC;
 extern unsigned short D_004908F0;
 extern S2FD0A8 D_005297E0;

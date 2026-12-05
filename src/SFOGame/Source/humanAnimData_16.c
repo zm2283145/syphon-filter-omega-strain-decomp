@@ -51,7 +51,7 @@ static inline void merge_flush_func_00207280(void) {} /* merge_units */
 
 /* merge_units: begin func_002072B0 */
 #pragma push /* merge_units */
-typedef struct { int words[4]; } Value16;
+typedef struct Value16 { int words[4]; } Value16;
 #if 0 /* merge_units */
 extern void cString_ctor_cStringR(Value16* dst, void* src);
 #endif /* merge_units */
@@ -100,28 +100,28 @@ static inline void merge_flush_func_00207310(void) {} /* merge_units */
 
 /* merge_units: begin func_00207340 */
 #pragma push /* merge_units */
-typedef struct { char d[0x4]; } B4;
-typedef struct { char d[0x8]; } B8;
-typedef struct { char d[0xC]; } BC;
-typedef struct { char d[0x10]; } B10;
-typedef struct { char d[0x30]; } B30;
-typedef struct { char d[0x40]; } B40;
-typedef struct { char d[0x50]; } B50;
-typedef struct { B8 m17E0; B10 m17E8; B10 m17F8; B8 m1808; } S17E0;
-typedef struct { B8 m1780; B10 m1788; B10 m1798; B8 m17A8; } S1780;
-typedef struct { B8 m1720; B10 m1728; B8 m1738; } S1720;
-typedef struct { B8 m16C0; B10 m16C8; B8 m16D8; } S16C0;
-typedef struct { B8 m1660; B10 m1668; B8 m1678; } S1660;
-typedef struct { B8 m1600; B10 m1608; B8 m1618; } S1600;
-typedef struct { B8 m1590; B10 m1598; B10 m15A8; B8 m15B8; } S1590;
-typedef struct { B8 m1520; B10 m1528; B10 m1538; B8 m1548; } S1520;
-typedef struct { B8 m14B0; B10 m14B8; B10 m14C8; B8 m14D8; } S14B0;
-typedef struct { B8 m1440; B10 m1448; B10 m1458; B8 m1468; } S1440;
-typedef struct { B8 m13D0; B10 m13D8; B10 m13E8; B8 m13F8; } S13D0;
-typedef struct { B8 m1360; B10 m1368; B10 m1378; B8 m1388; } S1360;
-typedef struct { B8 m12F0; B10 m12F8; B10 m1308; B8 m1318; } S12F0;
-typedef struct { B8 m1280; B10 m1288; B10 m1298; B8 m12A8; } S1280;
-typedef struct { B8 m1220; B10 m1228; B10 m1238; B8 m1248; } S1220;
+typedef struct B4 { char d[0x4]; } B4;
+typedef struct B8 { char d[0x8]; } B8;
+typedef struct BC { char d[0xC]; } BC;
+typedef struct B10 { char d[0x10]; } B10;
+typedef struct B30 { char d[0x30]; } B30;
+typedef struct B40 { char d[0x40]; } B40;
+typedef struct B50 { char d[0x50]; } B50;
+typedef struct S17E0 { B8 m17E0; B10 m17E8; B10 m17F8; B8 m1808; } S17E0;
+typedef struct S1780 { B8 m1780; B10 m1788; B10 m1798; B8 m17A8; } S1780;
+typedef struct S1720 { B8 m1720; B10 m1728; B8 m1738; } S1720;
+typedef struct S16C0 { B8 m16C0; B10 m16C8; B8 m16D8; } S16C0;
+typedef struct S1660 { B8 m1660; B10 m1668; B8 m1678; } S1660;
+typedef struct S1600 { B8 m1600; B10 m1608; B8 m1618; } S1600;
+typedef struct S1590 { B8 m1590; B10 m1598; B10 m15A8; B8 m15B8; } S1590;
+typedef struct S1520 { B8 m1520; B10 m1528; B10 m1538; B8 m1548; } S1520;
+typedef struct S14B0 { B8 m14B0; B10 m14B8; B10 m14C8; B8 m14D8; } S14B0;
+typedef struct S1440 { B8 m1440; B10 m1448; B10 m1458; B8 m1468; } S1440;
+typedef struct S13D0 { B8 m13D0; B10 m13D8; B10 m13E8; B8 m13F8; } S13D0;
+typedef struct S1360 { B8 m1360; B10 m1368; B10 m1378; B8 m1388; } S1360;
+typedef struct S12F0 { B8 m12F0; B10 m12F8; B10 m1308; B8 m1318; } S12F0;
+typedef struct S1280 { B8 m1280; B10 m1288; B10 m1298; B8 m12A8; } S1280;
+typedef struct S1220 { B8 m1220; B10 m1228; B10 m1238; B8 m1248; } S1220;
 #if 0 /* merge_units */
 extern void cString_ctor_cStringR(void*, void*);
 #endif /* merge_units */
@@ -878,8 +878,8 @@ static inline void merge_flush_func_00209620(void) {} /* merge_units */
 
 /* merge_units: begin func_00209680 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } E9680;
-typedef struct { int x0; unsigned int count; } V9680;
+typedef struct E9680 { int a, b, c; } E9680;
+typedef struct V9680 { int x0; unsigned int count; } V9680;
 extern int std_distance_cSkaBlendSequenceItemP_cSkaBlendSequenceItemP(E9680* first, E9680* last);
 extern unsigned int std_vector_imp_cSkaBlendSequenceItem_max_size(V9680* v);
 extern void std_msl_error(const char* msg);

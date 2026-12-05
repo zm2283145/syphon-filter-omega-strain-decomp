@@ -10,7 +10,7 @@
 
 #pragma peephole off
 typedef struct { int x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { unsigned char on; char pad[0xF]; V4 a; V4 b; } Obj;
+typedef struct Obj { unsigned char on; char pad[0xF]; V4 a; V4 b; } Obj;
 extern signed char D_004E1D88;
 extern V4 D_004E1D90;
 /* Inlined cVector_GetZero (cVector_GetZero): lazily zeroed shared vector. */

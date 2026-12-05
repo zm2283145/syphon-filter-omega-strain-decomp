@@ -46,12 +46,12 @@ static inline void merge_flush_func_00259290(void) {} /* merge_units */
 
 /* merge_units: begin func_002592F0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } V4_92F0;
-typedef struct { V4_92F0 mn; V4_92F0 mx; } Box_92F0;
+typedef struct V4_92F0 { float x, y, z, w; } V4_92F0;
+typedef struct Box_92F0 { V4_92F0 mn; V4_92F0 mx; } Box_92F0;
 extern signed char D_004F7FB0;
 extern Box_92F0 D_004F7FC0;
 extern char* g_WeaponDatabase;
-typedef struct { char pad[0x60]; char* p; unsigned char idx; } Self_92F0;
+typedef struct Self_92F0 { char pad[0x60]; char* p; unsigned char idx; } Self_92F0;
 void* cHudWeapon_GetBBox(Self_92F0* self)
 {
     char* p;

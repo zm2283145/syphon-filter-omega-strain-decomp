@@ -1,452 +1,309 @@
 /*
- * SFOGame/Source/human: 7 files, 0019FE90-001A0280
+ * SFOGame/Source/human: 3 files, 0019DC30-0019DD80
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0019FE90 */
+/* merge_units: begin func_0019DC30 */
 #pragma push /* merge_units */
 #include "types.h"
-
-#pragma cplusplus on
-#pragma always_inline on
-#pragma inline_depth(8)
-
-/* Sets a root's local placement; when it has a parent (ib0 set), the placement
- * is re-expressed relative to the inverse of the parent's world placement. */
-
-/* 16-byte quad copy (lq/sq have no C equivalent). */
-static inline void Q16(void* d, const void* s) { __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q) : "r"(d), "r"(s) : "memory"); }
-
-struct V {
-    float x, y, z, w;
-    /* The unused xx keeps retail's dead source-address addiu. */
-    V& operator=(const V& o) { void* xx = (void*)&o; Q16(this, &o); return *this; }
-} __attribute__((aligned(16)));
-struct Plc { V rot, pos; };
-
-extern "C" {
-void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(void*);
-void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);
+typedef struct Ctl { char pad[0x810]; int flags; } Ctl;
+typedef struct AnimBlk { char pad[0x10]; char anim[0x10]; } AnimBlk;
+typedef struct Actor {
+    char pad0[0x2EC0];
+    AnimBlk blk;            /* 0x2EC0 */
+    char pad2EE0[0x31C0 - 0x2EE0];
+    float lean;             /* 0x31C0 */
+    char pad31C4[0xC];
+    float speed;            /* 0x31D0 */
+    char pad31D4[0x34];
+    int flags3208;          /* 0x3208 */
+    char pad320C[0x3C];
+    int flags3248;          /* 0x3248 */
+    char pad324C[0xC4];
+    Ctl* ctl;               /* 0x3310 */
+} Actor;
+extern float D_0049CF58;
 #if 0 /* merge_units */
-void cQuatVec_opAssign(Plc*, void*);
+extern void cHuman_ClearMotionSettings(Actor* a, int b, int c, int d, int e);
 #endif /* merge_units */
-void cQuatVec_opAssign(void*, void*); /* merge_units */
-#define cQuatVec_opAssign(a0, a1) (cQuatVec_opAssign((void *)(a0), (a1))) /* merge_units */
-
-void cQuatVec_InvertAssumingUnitQuat(Plc*);
-void cQuaternion_ctor_void(V*);
-void cQuaternion_VU0Multiply(V*, V*, V*);
-void cQuaternion_ctor_cQuaternionR(V*, V*);
-void cSkaAnimAnchor_TreeNode_SetSkeletonTarget_WorldSpace(struct S* s, Plc* in);
-}
-
-struct S {
-    char pad00[0x80];
-    Plc p;              /* 0x80 */
-    char padA0[2];
-    unsigned char ba2;  /* 0xA2 */
-    char padA3[0xD];
-    int ib0;            /* 0xB0 */
-};
-
-static inline void QRot(V* v, V* q) {
-    asm {
-        lqc2 vf1, 0x0(v)
-        vmove.w vf6, vf1
-        vmr32.w vf1, vf0
-        lqc2 vf2, 0x0(q)
-        vmove.w vf3, vf2
-        vsub.xyz vf3, vf0, vf2
-        vmul.xyzw vf4, vf2, vf1
-        vopmula.xyz ACC, vf2, vf1
-        vmaddaw.xyz ACC, vf1, vf2w
-        vopmsub.xyz vf5, vf1, vf2
-        vsubaz.w ACC, vf4, vf4z
-        vmsubay.w ACC, vf0, vf4y
-        vmsubx.w vf5, vf0, vf4x
-        vopmula.xyz ACC, vf5, vf3
-        vmaddaw.xyz ACC, vf5, vf3w
-        vmaddaw.xyz ACC, vf3, vf5w
-        vopmsub.xyz vf6, vf3, vf5
-        sqc2 vf6, 0x0(v)
-    }
-}
-static inline void VAdd3(V* s, V* d) {
-    asm {
-        lqc2 vf1, 0x0(d)
-        lqc2 vf2, 0x0(s)
-        vadd.xyz vf1, vf1, vf2
-        sqc2 vf1, 0x0(d)
-    }
-}
-
-void cSkaAnimAnchor_TreeNode_SetSkeletonTarget_WorldSpace(S* s, Plc* in)
-{
-    {
-        Plc* d = &s->p;
-        Q16(&d->rot, &in->rot);
-        Q16(&d->pos, &in->pos);
-    }
-    if (s->ib0) {
-        Plc inv;
-        cQuatVec_opAssign(&inv, cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(s)));
-        cQuatVec_InvertAssumingUnitQuat(&inv);
-        Plc* p;
-        Plc* pi = &inv;
-        p = &s->p;
-        V r;
-        V q;
-        cQuaternion_ctor_void(&q);
-        cQuaternion_VU0Multiply(&q, &pi->rot, &p->rot);
-        cQuaternion_ctor_cQuaternionR(&r, &q);
-        p->rot = r;
-        QRot(&p->pos, &pi->rot);
-        VAdd3(&pi->pos, &p->pos);
-    }
-    s->ba2 = 1;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0019FE90(void) {}
-#undef cQuatVec_opAssign /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_0019FE90 */
-
-/* merge_units: begin func_0019FFC0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { char pad[0x70]; V4 q; char pad80[0x21]; unsigned char dirty; char padA2[0xE]; void* parent; } R;
-#if 0 /* merge_units */
-extern void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(R*);
-#endif /* merge_units */
-#define cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(a0) (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void((void *)(a0))) /* merge_units */
-
-
-extern void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);
-extern V4* cQuatVec_Rotation(void*);
-extern V4* cQuaternion_opAssign(V4*, V4*);
-extern V4* cQuaternion_InvertUnitQuat(V4*);
-static inline void QRot_(V4* q, V4* v) {
-    asm {
-        lqc2 vf1, 0x0(v)
-        vmove.w vf6, vf1
-        vmr32.w vf1, vf0
-        lqc2 vf2, 0x0(q)
-        vmove.w vf3, vf2
-        vsub.xyz vf3, vf0, vf2
-        vmul.xyzw vf4, vf2, vf1
-        vopmula.xyz ACC, vf2, vf1
-        vmaddaw.xyz ACC, vf1, vf2w
-        vopmsub.xyz vf5, vf1, vf2
-        vsubaz.w ACC, vf4, vf4z
-        vmsubay.w ACC, vf0, vf4y
-        vmsubx.w vf5, vf0, vf4x
-        vopmula.xyz ACC, vf5, vf3
-        vmaddaw.xyz ACC, vf5, vf3w
-        vmaddaw.xyz ACC, vf3, vf5w
-        vopmsub.xyz vf6, vf3, vf5
-        sqc2 vf6, 0x0(v)
-    }
-}
-
-#pragma peephole off
-#pragma opt_propagation off
-/* Sets the local orientation quat; when parented, rotates it into the parent's frame. */
-void cSkaAnimAnchor_TreeNode_SetDeltaPos_WorldSpace(R* self, V4* q)
-{
-    V4 t;
-    {V4* d = &self->q; asm { .set reorder } *d = *q;}
-    if (self->parent) {
-        cQuaternion_opAssign(&t, cQuatVec_Rotation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(self))));
-        cQuaternion_InvertUnitQuat(&t);
-        QRot_(&t, &self->q);
-    }
-    self->dirty = 1;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0019FFC0(void) {}
-#undef cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Actor_0019DD80; /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0019FFC0 */
+void cHuman_ClearMotionSettings(struct Actor_0019DD80* self, int b, int c, int d, int e); /* merge_units */
+#define cHuman_ClearMotionSettings(a0, a1, a2, a3, a4) (cHuman_ClearMotionSettings((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
-/* merge_units: begin func_001A0080 */
-#pragma push /* merge_units */
-#pragma opt_strength_reduction off
-typedef struct { int pad0; int count; int* data; } PtrVec_1A0080;
-typedef struct { char pad[0xB4]; PtrVec_1A0080 list; } Owner_1A0080;
-typedef struct { char pad[0xB0]; Owner_1A0080* owner; } O_1A0080;
-extern void std_vector_pod_int_resize(PtrVec_1A0080* v, int n, int* fill);
-static inline void Remove_1A0080(PtrVec_1A0080* v, int value)
+extern void cSkaParams_SetSliderValue_UsingSplineForInterpolation(void* a, int idx, unsigned int n, float target, float dur, float damping);
+/* Picks the lean-channel target (left/right/neutral) from the lean value and controller flags. */
+void cHuman_Hang_NextFrame(Actor* self)
 {
-    int i;
-    int last = v->count - 1;
-    int fill;
-    for (i = 0; last >= i; i++) {
-        int* e = &v->data[i];
-        if (*e == value) {
-            *e = v->data[last];
-            last--;
-        }
+    AnimBlk* blk = &self->blk;
+    float t;
+    if (0.0f == self->speed) {
+        self->flags3208 |= 1;
     }
-    fill = 0;
-    std_vector_pod_int_resize(v, last + 1, &fill);
-}
-void cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachParent(O_1A0080* o)
-{
-    if (o->owner) {
-        Remove_1A0080(&o->owner->list, (int)o);
-        o->owner = 0;
+    cHuman_ClearMotionSettings(self, 0, 0, 0, 1);
+    if (self->lean < -0.75f && self->ctl && ((self->ctl->flags >> 10) & 1)) {
+        t = 0.0f;
+        self->flags3248 |= 0x100;
+    } else if (!(self->lean <= 0.75f) && self->ctl && ((self->ctl->flags >> 11) & 1)) {
+        t = 1.0f;
+        self->flags3248 |= 0x200;
+    } else {
+        t = 0.5f;
+        self->flags3248 &= ~0x100;
+        self->flags3248 &= ~0x200;
     }
+    cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 6, 0, t, D_0049CF58, 3.0f);
 }
-#pragma opt_strength_reduction reset
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001A0080(void) {}
+#undef cHuman_ClearMotionSettings /* merge_units */
+static inline void merge_flush_func_0019DC30(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001A0080 */
+/* merge_units: end func_0019DC30 */
 
-/* merge_units: begin func_001A0110 */
+/* merge_units: begin func_0019DD80 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; float rot[0x14]; float wrot[8]; char pad80[0x2]; unsigned char dirty; char padA3[0xD]; void* xform; } RootIdn_f4;
-#if 0 /* merge_units */
-extern RootIdn_f4* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void*);
-#endif /* merge_units */
-void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void*); /* merge_units */
-#define cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(a0) ((RootIdn_f4 *)cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void((a0))) /* merge_units */
-
-extern void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(void*);
-extern void cQuatVec_opAssign(void*, void*);
-
-extern void cQuatVec_Transform(void*, void*);
-void* cSkaAnimAnchor_TreeNode_GetSkeletonTarget_WorldSpace(RootIdn_f4* self)
-{
-    void* pl;
-    if (self->xform != 0) {
-        if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(self)->dirty) {
-            pl = cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(self));
-            cQuatVec_opAssign(cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(self)->rot, cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(self)->wrot);
-            cQuatVec_Transform(cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(self)->rot, pl);
-            cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(self)->dirty = 0;
-        }
-        return self->rot;
-    }
-    return self->wrot;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001A0110(void) {}
-#undef cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001A0110 */
-
-/* merge_units: begin func_001A01C0 */
-#pragma push /* merge_units */
-typedef struct { float m[4][4]; } Mtx_e1;
-typedef struct { char pad[0x20]; float pos[4]; char pad30[0x40]; float wpos[4]; char pad80[0x21]; unsigned char dirty; char padA2[0xE]; void* motion; } RootIdn_e1;
-#if 0 /* merge_units */
-extern RootIdn_e1* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void*);
-#endif /* merge_units */
-#define cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(a0) ((RootIdn_e1 *)cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void((a0))) /* merge_units */
-
-
-extern void cVector_opAssign(float*, float*);
-extern Mtx_e1* cMatrix_ctor_cQuatVecR(Mtx_e1*, void*);
-extern void cVector_Rotate_cMatrixR(float*, Mtx_e1*);
-float* cSkaAnimAnchor_TreeNode_GetDeltaPos_WorldSpace(RootIdn_e1* self)
-{
-    Mtx_e1 m;
-    void* pl;
-    if (self->motion != 0) {
-        if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(self)->dirty) {
-            pl = cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(self));
-            cVector_opAssign(cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(self)->pos, cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(self)->wpos);
-            cVector_Rotate_cMatrixR(cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(self)->pos, cMatrix_ctor_cQuatVecR(&m, pl));
-            cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(self)->dirty = 0;
-        }
-        return self->pos;
-    }
-    return self->wpos;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001A01C0(void) {}
-#undef cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001A01C0 */
-
-/* merge_units: begin func_001A0280 */
-#pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
- */
-
-
-extern void* RootCollection_FindByKey(void*, int);
-
-int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(char* self) {
-    return *(int*)(self + 176);
-}
-
-/* back(): address of the last element. */
-int* cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Back(PtrVec* v) {
-    return v->data + v->count - 1;
-}
-
-/* Find in the root collection at +0xB0. */
-void* cSkaSystem_GetAnchor(char* self, int key) {
-    return RootCollection_FindByKey(self + 176, key);
-}
-static inline void merge_flush_func_001A0280(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001A0280 */
-
-/* merge_units: begin func_001A02C0 */
-#pragma push /* merge_units */
-/* Actor_UnlinkAll = cHuman::LetGoOfBodyBeingCarried. opt_propagation off keeps inline ctor 'this' in s0;
- * the empty member dtors on Arr7_L/Tail_L keep X_L's ctor 'this' live while X_L's own dtor (with
- * (char*)this+off forms) avoids the member null checks. Temporaries as args order the X/rate slots;
- * Name_L declared between the two messages orders the slots. UNDEF __dl__FPv is the usual benign one. */
+#pragma opt_pulloutconstants off
 #pragma cplusplus on
 #pragma inline_depth(10)
-#pragma opt_propagation off
-#include "vslot_pad.h"
-
-static inline int IsNullNV(void* p) { return (p != 0) ^ 1; }
-static inline int DiffNV(int a, int b) { return a ^ b; }
-static inline int SameNV(int a, int b) { return (unsigned)DiffNV(a, b) < 1; }
-
-typedef struct { char c[0x30]; } __attribute__((aligned(16))) Name_L;
-typedef struct { int id; void* a; } Pair_L;
 extern "C" {
-void cArray_FixedSize_cSkaAnimEvent_7_ctor_void(void* p);
-void cArray_cTimedEvent_ctor_void(void* p);
-void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
-void __destroy_array(void* p, void* dtor, int size, int n);
-void* cSkaAnimEvent_dtor(void* p, short f);
+typedef struct Ctl_0019DD80 { char pad[0xDC]; unsigned char dc; } Ctl_0019DD80;
+typedef union Q4 { int i[4]; __int128 q; } Q4;
+typedef struct Actor_0019DD80 {
+    char pad0[0x2EC0];
+    AnimBlk blk;            /* 0x2EC0 */
+    char pad2EE0[0x31E0 - 0x2EE0];
+    float rate;             /* 0x31E0 */
+    char pad31E4[0x3204 - 0x31E4];
+    int f3204;              /* 0x3204 */
+    char pad3208[0x3210 - 0x3208];
+    int f3210;              /* 0x3210 */
+    char pad3214[0x3248 - 0x3214];
+    int f3248;              /* 0x3248 */
+    char pad324C[0x3310 - 0x324C];
+    Ctl_0019DD80* ctl;               /* 0x3310 */
+} Actor_0019DD80;
+typedef struct ActorB {
+    char pad0[0x3034];
+    int f3034;
+    char pad3038[8];
+    Q4 v3040;
+} ActorB;
+extern float D_0049CF50;
+extern float D_0049CF68;
+extern float D_0049CF80;
+extern float D_0049CFA0;
+extern float D_0049CFB0;
+extern float D_0049CFB8;
+extern float D_0049CFC0;
+extern float D_0049CFE0;
+extern void cSkaParams_SetSliderValue_int_float_float_bool(void* a, int idx, unsigned int n, float target, float rate);
+extern float AnimChannel_GetCurrentValue(void* a, int idx);
+extern float cSkaSystem_GetSliderValue(void* a, int idx);
+extern void cSkaParams_SetSwitchNextGoalState(void* a, int idx, int n);
+
 }
-#pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
-struct Arr7_L { Pair_L p[7]; Arr7_L() { cArray_FixedSize_cSkaAnimEvent_7_ctor_void(this); } __declspec(weak) __declspec(MSG_DTOR) ~Arr7_L() {} };
-struct Tail_L { char t[0x14]; Tail_L() { cArray_cTimedEvent_ctor_void(this); } __declspec(weak) __declspec(MSG_DTOR) ~Tail_L() {} };
-struct X_L { unsigned char kind; Arr7_L pairs; Tail_L tail;
-    X_L() : kind(0) {}
-    __declspec(weak) __declspec(MSG_DTOR) ~X_L() { std_vector_deleter_cTimedEvent_dtor((char*)this + 0x3C, 0); __destroy_array((char*)this + 4, (void*)cSkaAnimEvent_dtor, 8, 7); } };
-struct Rate_L { float x, y, z, w; Rate_L(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
-typedef struct { int a, b; } Y_L;
-typedef struct { char pad[0x40]; } Ev_L;
-typedef struct { void* lib; char pad4[0xFC]; char node[0x10]; } Sys_L;
+typedef unsigned char u8;
+static inline int HasCtl(Actor_0019DD80* a) { u8 r = 0; if (a->ctl && a->ctl->dc) r = 1; return r; }
+static inline u8 Flag0(Actor_0019DD80* a) { return (((ActorB*)a)->f3034 & 1) != 0; }
+static inline u8 NFlag0(Actor_0019DD80* a) { return !Flag0(a); }
+static inline u8 C1(Actor_0019DD80* a) { u8 r = 0; if (HasCtl(a)) { if (NFlag0(a)) r = 1; } return r; }
+static inline u8 Bit4(Actor_0019DD80* a) { return ((a->f3210 >> 4) & 1) != 0; }
+static inline u8 Bit5(Actor_0019DD80* a) { return ((a->f3210 >> 5) & 1) != 0; }
+static inline u8 Bit10(Actor_0019DD80* a) { return ((a->f3210 >> 10) & 1) != 0; }
+static inline u8 Bit11(Actor_0019DD80* a) { return ((a->f3210 >> 11) & 1) != 0; }
+static inline u8 Bit15(Actor_0019DD80* a) { return ((a->f3248 >> 15) & 1) != 0; }
+static inline u8 C2(Actor_0019DD80* a) { u8 r = 1; if (!C1(a)) { if (!Bit4(a)) r = 0; } return r; }
+static inline u8 C3(Actor_0019DD80* a) { u8 r = 1; if (!C2(a)) { if (!Bit5(a)) r = 0; } return r; }
+static inline u8 C4(Actor_0019DD80* a) { u8 r = 1; if (!C3(a)) { if (!Bit10(a)) r = 0; } return r; }
+static inline u8 C5(Actor_0019DD80* a) { u8 r = 1; if (!C4(a)) { if (!Bit11(a)) r = 0; } return r; }
+static inline int C6(Actor_0019DD80* a) { u8 r = 1; if (!C5(a)) { if (!Bit15(a)) r = 0; } return r; }
+/* 16-byte lq/sq copy idiom (GCC-style asm keeps retail's unfolded address setup) */
+static inline void Q4_Zero(Q4* p) { Q4 z; z.i[0] = 0; z.i[1] = 0; z.i[2] = 0; z.i[3] = 0; __int128 q; __asm__ volatile("lq %0,0(%2); sq %0,0(%1)" : "=&r"(q) : "r"(p), "r"(&z) : "memory"); }
 
-struct Obj_L { VPAD16(a) VPAD2(b) VPAD1(c) virtual unsigned char IsPlayer(); char pad[0x2C]; int f30; };
-struct Act_L;
-struct Hdl { Act_L* volatile obj; int serial;
-    int IsValid();
-    Act_L* Raw() { return obj; } Act_L* Get() { return IsValid() ? Raw() : 0; }
-    void Set(Act_L* l);
-};
-struct Act_L {
-    char pad0[0xC]; int serial; char pad10[4]; unsigned char b14; char pad15[0x58 - 0x15];
-    Obj_L* o58; char pad5C[0x2EC0 - 0x5C];
-    Sys_L sys;
-    char pad2FD0[0x3254 - 0x2FD0];
-    int f3254; char pad3258[4]; int f325C; char pad3260[0x3478 - 0x3260];
-    Hdl carried;
-};
-inline int Hdl::IsValid() { Act_L* p = obj; unsigned char ok = 1; if (!IsNullNV(p) && !SameNV(p->serial, serial)) ok = 0; return ok; }
-inline void Hdl::Set(Act_L* l) { int none; serial = *((obj = l) ? &l->serial : (none = -1, &none)); }
-
-extern "C" {
-extern char D_004FF2B0[]; extern char D_004DCD70[]; extern char D_004DCC70[];
-extern char D_004EE960[]; extern char D_004DA890[];
-void cSkaSystem_DetachChildrenAnchors_All(void* p);
-void cTreeNode_cSkaSystemPtr_DetachChildren(void* p);
-void cMessage_ctor_cMessageNameR(void* m, char* cls);
-void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
-void* cMessage_dtor(void* m, short f);
-void cHuman_HandleBodyImpactWithGroundAndReturnAnimationToPlayAndTransitionDuration(Act_L* a, Name_L* n, float* out, int x, int y);
-int cSkaAnimationSet_GetNode_cString16NR(void* lib, Name_L* n);
-void cSkaAnimEndedMessage_ctor_void(Ev_L* e);
-void* func_0018C6A0(Sys_L* s);
-void nSka_GetPlaybackGroupId(Y_L* y, int m);
-void cSkaRequestStream_AddRequest(void* ctl, int id, int mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
-void cSkaAnimEndedMessage_dtor(void* p, int f);
-void Actor_UnlinkAll(Act_L* a);
-}
-
-struct MsgB {
-    void* vtable; void* type; int pad8[6]; unsigned char prio; char pad21[3]; int who; unsigned char picked; char pad29[3];
-    MsgB(void* t) { cMessage_ctor_cMessageNameR(this, (char*)t); }
-    __declspec(weak) __declspec(MSG_DTOR) ~MsgB() { cMessage_dtor(this, 0); }
-};
-struct GobjMsg : MsgB {
-    GobjMsg(int w) : MsgB(D_004FF2B0) { vtable = D_004DCD70; who = w; prio = 2; }
-    __declspec(weak) __declspec(MSG_DTOR) ~GobjMsg() { vtable = D_004DCD70; }
-};
-struct BodyMovedMsg : GobjMsg {
-    BodyMovedMsg(int w) : GobjMsg(w) { vtable = D_004DCC70; picked = 0; }
-    __declspec(weak) __declspec(MSG_DTOR) ~BodyMovedMsg() { vtable = D_004DCC70; }
-};
-struct PickupMsg : MsgB {
-    PickupMsg() : MsgB(D_004EE960) { vtable = D_004DA890; }
-    __declspec(weak) __declspec(MSG_DTOR) ~PickupMsg() { vtable = D_004DA890; }
-};
-
-static inline void QZero_L(void* dd) { int n = 3; void* d = dd;
-    asm {
-        .set noreorder
-    lp:
-        nop
-        addi n, n, -1
-        sq $zero, 0(d)
-        bgtz n, lp
-        addiu d, d, 0x10
-        .set reorder
-    }
-}
-
-static inline unsigned char IsPlayer_L(Act_L* h) { unsigned char r = 0; if (h->o58 && h->o58->IsPlayer()) r = 1; return r; }
-static inline void Play_L(Sys_L* sys, Name_L* n, const Rate_L& r, const X_L& x)
+extern "C" void cHuman_ClearMotionSettings(Actor_0019DD80* self, int b, int c, int d, int e)
 {
-    int mo = cSkaAnimationSet_GetNode_cString16NR(sys->lib, n);
-    if (mo) {
-        Ev_L e1;
-        Ev_L e2;
-        Y_L y;
-        void* ctl;
-        cSkaAnimEndedMessage_ctor_void(&e1);
-        cSkaAnimEndedMessage_ctor_void(&e2);
-        ctl = func_0018C6A0(sys);
-        nSka_GetPlaybackGroupId(&y, mo);
-        cSkaRequestStream_AddRequest(ctl, mo, 1, (void*)&r, &y, &e1, &e2, (void*)&x, -1.0f, 0.0f);
-        cSkaAnimEndedMessage_dtor(&e2, -1);
-        cSkaAnimEndedMessage_dtor(&e1, -1);
+    unsigned char busy = C6(self);
+    AnimBlk* blk = &self->blk;
+    if (!busy || ((self->f3248 >> 15) & 1)) {
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 4, 0, 0.0f, D_0049CFB0, 3.0f);
+    }
+    if ((self->f3204 >> 3) & 1) {
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 10, 0, 1.0f, D_0049CFA0, 5.5f);
+    } else {
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 10, 0, 0.0f, D_0049CFA0, 5.5f);
+    }
+    if ((self->f3204 >> 4) & 1) {
+        cSkaParams_SetSliderValue_int_float_float_bool(blk->anim, 11, 0, 1.0f, self->rate);
+    } else {
+        cSkaParams_SetSliderValue_int_float_float_bool(blk->anim, 11, 0, 0.0f, self->rate);
+    }
+    if (!busy) {
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 3, 0, 0.0f, D_0049CF80, 3.0f);
+    } else {
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 3, 0, AnimChannel_GetCurrentValue(blk, 3), -1.0f, 0.0f);
+    }
+    cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 2, 0, 0.0f, D_0049CF50, 3.0f);
+    if (!busy) {
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 5, 0, 0.5f, D_0049CF68, 3.0f);
+        if (!e) {
+            cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 6, 0, 0.5f, D_0049CF58, 3.0f);
+        }
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 7, 0, 0.0f, D_0049CFC0, 3.0f);
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 8, 0, 0.0f, D_0049CFC0, 3.0f);
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 9, 0, cSkaSystem_GetSliderValue(blk, 6), D_0049CF58, 3.0f);
+    } else {
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 5, 0, AnimChannel_GetCurrentValue(blk, 5), -1.0f, 0.0f);
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 6, 0, AnimChannel_GetCurrentValue(blk, 6), -1.0f, 0.0f);
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 7, 0, AnimChannel_GetCurrentValue(blk, 7), -1.0f, 0.0f);
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 8, 0, AnimChannel_GetCurrentValue(blk, 8), -1.0f, 0.0f);
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 9, 0, AnimChannel_GetCurrentValue(blk, 9), -1.0f, 0.0f);
+    }
+    cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 0, 0, 0.5f, D_0049CFE0, 3.0f);
+    cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 1, 0, 0.5f, D_0049CFE0, 3.0f);
+    if (!b) {
+        cSkaParams_SetSliderValue_UsingSplineForInterpolation(blk->anim, 14, 0, 0.5f, D_0049CFB8, 6.5f);
+    }
+    if (!d) {
+        cSkaParams_SetSliderValue_int_float_float_bool(blk->anim, 17, 0, 0.5f, self->rate);
+    }
+    {
+        Q4_Zero(&((ActorB*)self)->v3040);
+    }
+    if (!c) {
+        cSkaParams_SetSwitchNextGoalState(blk->anim, 3, 0);
     }
 }
-static inline bool Bit4(int f) { return (f >> 4) & 1; }
-static inline bool Skip_L(Act_L* a) { return Bit4(a->f325C) && !Bit4(a->f3254); }
-
-void Actor_UnlinkAll(Act_L* a)
-{
-    Sys_L* s = &a->sys;
-    cSkaSystem_DetachChildrenAnchors_All(s);
-    cTreeNode_cSkaSystemPtr_DetachChildren(s->node);
-    if (a->carried.Get()) {
-        if (IsPlayer_L(a) && a->b14) {
-            BodyMovedMsg m(a->o58->f30);
-            m.prio = 2;
-            QueueMessage_cMessageR_cSystemP_int(&m, a->carried.Get(), 0);
-        }
-        Name_L n;
-        float dur;
-        {
-            PickupMsg m;
-            QueueMessage_cMessageR_cSystemP_int(&m, a->carried.Get(), 0);
-        }
-        if (!Skip_L(a)) {
-            QZero_L(&n);
-            cHuman_HandleBodyImpactWithGroundAndReturnAnimationToPlayAndTransitionDuration(a->carried.Get(), &n, &dur, 0, 0);
-            Play_L(&a->carried.Get()->sys, &n, Rate_L(0.5f, 0.5f, 2.0f, 2.0f), X_L());
-        }
-        a->carried.Set(0);
-    }
-}
-static inline void merge_flush_func_001A02C0(void) {} /* merge_units */
+static inline void merge_flush_func_0019DD80(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001A02C0 */
+/* merge_units: end func_0019DD80 */
+
+/* merge_units: begin func_0019E330 */
+#pragma push /* merge_units */
+/* cHuman_PreventRemotePlayerFromFallingThroughDeactivatedTerrain: in multiplayer, for a networked actor that is not
+ * held/attached, if its root sits more than a margin below the ground plane
+ * stored at +0x3570, snap it down onto the plane (offset by a slope-dependent
+ * height) and push the plane normal to the attached body. */
+#pragma cplusplus on
+#pragma inline_depth(8)
+/* lq/sq: 128-bit quadword moves have no C equivalent (asm). */
+struct V {
+    float x, y, z, w;
+    V() {}
+    V(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    V(const V& o) { V* pd = this; const V* ps = &o; __int128 q; asm volatile { lq q, 0(ps); sq q, 0(pd) } }
+    V& operator=(const V& o) { V* pd = this; const V* ps = &o; __int128 q; asm volatile { lq q, 0(ps); sq q, 0(pd) } return *this; }
+} __attribute__((aligned(16)));
+#define VD(n) virtual void n();
+#define VD10(p) VD(p##0) VD(p##1) VD(p##2) VD(p##3) VD(p##4) VD(p##5) VD(p##6) VD(p##7) VD(p##8) VD(p##9)
+class Link {
+public:
+    VD10(a) VD(b0) VD(b1) VD(b2) VD(b3) VD(b4) VD(b5) VD(b6) VD(b7) VD(b8)
+    virtual int Active();
+};
+struct Body { char pad[0x20]; int x20; char pad24[0x1E0 - 0x24]; V n; };
+class Actor_0019E330 {
+public:
+    VD10(a) VD10(b) VD10(c) VD10(d) VD10(e) VD10(f)
+    virtual int Probe(V* out);
+    char pad4[0x14 - 4]; unsigned char held; char pad15[0x58 - 0x15]; Link* link;
+    char pad5C[0x3210 - 0x5C]; int flags; char pad3214[0x3290 - 0x3214]; void* root;
+    char pad3294[0x3310 - 0x3294]; Body* body; char pad3314[0x3570 - 0x3314]; V plane;
+};
+extern "C" {
+extern unsigned char g_IsMultiplayer;
+extern float D_0049CFF8;
+extern float D_0049D000;
+extern float D_0049D008;
+void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);
+V* cQuatVec_Rotation(void* p);
+V* cQuatVec_Translation(void* p);
+void cQuaternion_opAssign(V* d, V* s);
+void cVector_opAssign(V* d, V* s);
+V* cVector_ctor_cVectorR(V* d, const V* s);
+V* cVector_SetW(V* v, float w);
+void NpcAi_GroundActor(Actor_0019E330* a, int b, int c, float z);
+void cHuman_PreventRemotePlayerFromFallingThroughDeactivatedTerrain(Actor_0019E330* self);
+}
+static inline float Dot(const V& a_, const V& b_) {
+    const V* a = &a_; const V* b = &b_;
+    int rv0;
+    float ret;
+    asm {
+        lqc2 vf1, 0x0(a)
+        lqc2 vf2, 0x0(b)
+        vmul.xyzw vf3, vf1, vf2
+        mtsah zero, 0x6
+        vmulax.w ACC, vf0, vf3x
+        vmadday.w ACC, vf0, vf3y
+        vmaddaz.w ACC, vf0, vf3z
+        vmaddw.w vf4, vf0, vf3w
+        qmfc2.ni rv0, vf4
+        qfsrv rv0, rv0, rv0
+        mtc1 rv0, ret
+    }
+    return ret;
+}
+static inline bool Bit(int f, int n) { return (bool)((f >> n) & 1); }
+static inline bool Bit2(int f, int n) { bool r = (f >> n) & 1; return r; }
+static inline bool Free(Body* b) { return !b || b->x20 == 0; }
+static inline bool IsNull(void* p) { return !p; }
+static inline bool IsZero(int x) { return x == 0; }
+static inline bool FreeA(Body* b) { bool r = true; if (b && b->x20) r = false; return r; }
+static inline bool FreeB(Body* b) { if (!b || b->x20 == 0) return true; return false; }
+static inline bool NotBit(int f, int n) { return !Bit(f, n); }
+static inline bool IsNZ(int x) { return x != 0; }
+static inline bool Eq(int x, int y) { return x == y; }
+static inline bool Free2(Actor_0019E330* s) { return !s->body || IsZero(s->body->x20); }
+static inline bool Z(float v) { return v == 0.0f; }
+/* horizontal part of the plane normal, written through an out pointer (keeps retail's copy register order) */
+static inline void Horiz(V* out, const V& v) { V n = v; V* p = &n; p->w = 0.0f; { V* pt = out; *pt = *p; } }
+static inline float GroundZ(const V& n, float x, float y) { float h = 0.0f; if (n.z != 0.0f) { V p(x, y, 0.0f, 1.0f); float z = n.z; return -Dot(n, p) / z; } return h; }
+static inline void SetN(Body* b, const V& v) { b->n = v; }
+static inline float Abs(float x) { float r = 0.0f; asm { abs.s r, x } return r; }
+static inline float Clamp(float v, float lo, float hi) { float r = 0.0f; asm { max.s r, v, lo; min.s r, r, hi } return r; }
+static inline V AsDir(const V& v) { V t; V* r = cVector_SetW(cVector_ctor_cVectorR(&t, &v), 0.0f); return *r; }
+
+void cHuman_PreventRemotePlayerFromFallingThroughDeactivatedTerrain(Actor_0019E330* self)
+{
+    if (g_IsMultiplayer) {
+        bool linked = false;
+        if (self->link && self->link->Active())
+            linked = true;
+        if (linked && !self->held) {
+            bool b = false;
+            bool a = false;
+            if (Free2(self) && NotBit(self->flags, 4))
+                a = true;
+            if (a && NotBit(self->flags, 5))
+                b = true;
+            if (b) {
+                void* root = self->root;
+                V q;
+                V pos;
+                V tmp;
+                cQuaternion_opAssign(&q, cQuatVec_Rotation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(root)));
+                cVector_opAssign(&pos, cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(root)));
+                if (Z(self->plane.x) && Z(self->plane.y) && Z(self->plane.z) && Z(self->plane.w))
+                    return;
+                {
+                    float h = GroundZ(self->plane, pos.x, pos.y);
+                    if (pos.z < h - D_0049CFF8) {
+                        V m; Horiz(&m, self->plane);
+                        const V* pm = &m; const float* pz = &pm->z; float s = 1.0f - Abs(*pz); float k = Clamp(s, 0.0f, 1.0f);
+                        { float off = D_0049D000 + k * D_0049D008; pos.z = (h - D_0049CFF8) - off; }
+                        if (!self->Probe(&tmp)) {
+                            NpcAi_GroundActor(self, 1, 0, pos.z);
+                            if (self->body)
+                                SetN(self->body, AsDir(self->plane));
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+static inline void merge_flush_func_0019E330(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0019E330 */

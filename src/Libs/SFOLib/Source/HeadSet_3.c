@@ -171,8 +171,8 @@ int cHeadSet_AudioOutput(char* src, int count)
 #include "net_local_id.h"
 #pragma inline_depth(10)
 #pragma opt_rebuildconditionals off
-typedef struct { int f0; int f4; } P_437F90;
-typedef struct { int f0; char* buf; int f8; int len; } Pkt_437F90;
+typedef struct P_437F90 { int f0; int f4; } P_437F90;
+typedef struct Pkt_437F90 { int f0; char* buf; int f8; int len; } Pkt_437F90;
 extern unsigned char D_00497540;
 extern int D_00582CF8;
 #if 0 /* merge_units */

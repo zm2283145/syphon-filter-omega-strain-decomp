@@ -14,7 +14,7 @@
 extern "C" void operator_delete(void* allocation);
 extern "C" void* std_vector_StatType_dtor(void* self, short deleteFlag);
 
-typedef struct { int pad0; int member; } Obj_00351FC0;
+typedef struct Obj_00351FC0 { int pad0; int member; } Obj_00351FC0;
 
 extern "C" Obj_00351FC0* MissionStats_StatsRequirement_dtor(Obj_00351FC0* self, short deleteFlag)
 {

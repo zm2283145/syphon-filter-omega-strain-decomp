@@ -51,7 +51,7 @@ static inline void merge_flush_func_00169A60(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 class Ai_9AC0 { public: VPAD16(a) VPAD4(b) virtual int IsA(); virtual int IsB(); };
-typedef struct { char pad[0x58]; Ai_9AC0* ai; } Obj_9AC0;
+typedef struct Obj_9AC0 { char pad[0x58]; Ai_9AC0* ai; } Obj_9AC0;
 extern "C" Obj_9AC0* cGOBJ_SOBJ_convert(int id);
 extern "C" void cNPC_SOBJ_toInt(Ai_9AC0* ai);
 static inline unsigned char TestA(Obj_9AC0* o) { unsigned char r = 0; if (o->ai && o->ai->IsA()) r = 1; return r; }
@@ -101,9 +101,9 @@ static inline void merge_flush_func_00169B70(void) {}
 
 /* merge_units: begin func_00169C00 */
 #pragma push /* merge_units */
-typedef union { int i; void* p; } ScriptArg;
-typedef struct { unsigned char enemy : 1; unsigned char rest : 7; } TeamRel;
-typedef struct { TeamRel rel[16]; } Team;
+typedef union ScriptArg { int i; void* p; } ScriptArg;
+typedef struct TeamRel { unsigned char enemy : 1; unsigned char rest : 7; } TeamRel;
+typedef struct Team { TeamRel rel[16]; } Team;
 
 extern Team* D_004EE620;
 
@@ -128,7 +128,7 @@ static inline void merge_flush_func_00169C00(void) {}
 /* merge_units: begin func_00169CA0 */
 #pragma push /* merge_units */
 typedef union ScriptArg_00169CA0 { int i; float f; void* p; } ScriptArg_00169CA0;
-typedef struct { unsigned char enemy0 : 1; unsigned char r0 : 7; unsigned char enemy1 : 1; unsigned char r1 : 7; unsigned char enemy2 : 1; unsigned char r2 : 7; unsigned char enemy3 : 1; unsigned char r3 : 7; char pad[12]; } Team_00169CA0;
+typedef struct Team_00169CA0 { unsigned char enemy0 : 1; unsigned char r0 : 7; unsigned char enemy1 : 1; unsigned char r1 : 7; unsigned char enemy2 : 1; unsigned char r2 : 7; unsigned char enemy3 : 1; unsigned char r3 : 7; char pad[12]; } Team_00169CA0;
 #if 0 /* merge_units */
 extern Team_00169CA0* D_004EE620;
 #endif /* merge_units */

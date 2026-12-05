@@ -5,9 +5,9 @@
  */
 
 /* merge_units: begin func_003171A8 */
-typedef struct { int x0; int x4; int x8; int xC[3]; } Out71A8;
-typedef struct { char pad[0x38]; float f38; float f3C; } St71A8;
-typedef struct { float f0; float f4; float f8; float fC; float f10; int x14[3]; } Prm71A8;
+typedef struct Out71A8 { int x0; int x4; int x8; int xC[3]; } Out71A8;
+typedef struct St71A8 { char pad[0x38]; float f38; float f3C; } St71A8;
+typedef struct Prm71A8 { float f0; float f4; float f8; float fC; float f10; int x14[3]; } Prm71A8;
 extern int QuanPvSC3(float a, float b, float c);
 extern void UnQuanPvSC3(float x, int v, float *a, float *b);
 extern int NellyQuanPitchSC3(float x);
@@ -49,13 +49,13 @@ void corrfunc(float *best, int n, float *x, int *y, float *pos, float step, floa
 /* merge_units: end func_00317278 */
 
 /* merge_units: begin func_00317330 */
-typedef struct {
+typedef struct A {
     int pad[2];
     float v[2];
     float gain;
 } A;
 
-typedef struct {
+typedef struct B {
     float x;
     float y;
     float *cep;
@@ -85,8 +85,8 @@ int Detect_VocalFry(A *a, B *b, float *lpc, int p)
 /* merge_units: end func_00317330 */
 
 /* merge_units: begin func_00317490 */
-typedef struct { float x, y; } G7V2;
-typedef struct { float a; float pad; G7V2 v; } G7A;
+typedef struct G7V2 { float x, y; } G7V2;
+typedef struct G7A { float a; float pad; G7V2 v; } G7A;
 extern float D_004E1BE0, D_004E1CB8, D_004E1C4C, D_004E1C50, D_004E1C30, D_004E1CBC;
 void UpdateVF_States(G7A* a, G7V2* b)
 {

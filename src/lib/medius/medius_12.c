@@ -49,8 +49,8 @@ int CreateChannel(char *s, int a1, int *id, const char *name)
 /* merge_units: end func_002D9550 */
 
 /* merge_units: begin func_002D96C8 */
-typedef struct { char b[8]; } Raw;
-typedef struct {
+typedef struct Raw { char b[8]; } Raw;
+typedef struct Hdr {
     unsigned char type;
     unsigned char id;
     unsigned short len;
@@ -72,7 +72,7 @@ typedef struct Conn {
     int x30;
     int x34;
 } Conn;
-typedef struct {
+typedef struct S {
     char pad0[0x6C];
     Conn *x6C;
     int pad70;

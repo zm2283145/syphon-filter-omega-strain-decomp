@@ -34,7 +34,7 @@ static inline void merge_flush_func_0012FA00(void) {} /* merge_units */
 /* merge_units: begin func_0012FA60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct {
+typedef struct Msg_12FA60 {
     void* vt;
     char pad04[0x1C];
     signed char kind;
@@ -117,7 +117,7 @@ static inline void merge_flush_func_0012FBD0(void) {} /* merge_units */
 /* merge_units: begin func_0012FC30 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad0[0x3C]; char x3C[0x26]; unsigned char b62; char pad1[0xB4-0x63]; void* pB4; } Obj_0012FC30;
+typedef struct Obj_0012FC30 { char pad0[0x3C]; char x3C[0x26]; unsigned char b62; char pad1[0xB4-0x63]; void* pB4; } Obj_0012FC30;
 extern "C" {
 void EventQueue_ClearAll(void);
 void cGameFrontEnd_DestroyGui(void* p);
@@ -139,7 +139,7 @@ static inline void merge_flush_func_0012FC30(void) {}
 /* merge_units: begin func_0012FC80 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad0[0x62]; unsigned char b62; char p63; unsigned char b64; char pad1[0xB4-0x65]; void* pB4; } Obj_0012FC80;
+typedef struct Obj_0012FC80 { char pad0[0x62]; unsigned char b62; char p63; unsigned char b64; char pad1[0xB4-0x65]; void* pB4; } Obj_0012FC80;
 extern "C" {
 void cGameFrontEnd_NextFrame(void* p);
 void cGameFrontEnd_Render(void* p);
@@ -159,8 +159,8 @@ static inline void merge_flush_func_0012FC80(void) {}
 /* merge_units: begin func_0012FCD0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x2B]; unsigned char b2B; } Sub_0012FCD0;
-typedef struct { char pad0[0x62]; unsigned char b62; char p63; unsigned char b64; char pad1[0xB4-0x65]; Sub_0012FCD0* pB4; } Obj_0012FCD0;
+typedef struct Sub_0012FCD0 { char pad[0x2B]; unsigned char b2B; } Sub_0012FCD0;
+typedef struct Obj_0012FCD0 { char pad0[0x62]; unsigned char b62; char p63; unsigned char b64; char pad1[0xB4-0x65]; Sub_0012FCD0* pB4; } Obj_0012FCD0;
 extern "C" {
 void cGameSystem_InitAgentData(void);
 void cGameFrontEnd_Init(void* p);
@@ -237,7 +237,7 @@ public:
         return r;
     }
 };
-typedef struct {
+typedef struct S_12FD60 {
     char pad[0xAC];
     Q_12FD60* q;
     void* b0;

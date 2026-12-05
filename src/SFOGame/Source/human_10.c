@@ -28,9 +28,9 @@ static inline void merge_flush_func_0018C940(void) {} /* merge_units */
 /* merge_units: begin func_0018C9D0 */
 #pragma push /* merge_units */
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Name_18C9D0;
-typedef struct { int n; } It_18C9D0;
-typedef struct { char pad[0x24]; int tree; } Map_18C9D0;
-typedef struct { char pad[0x2EC0]; Map_18C9D0* map; char pad2[0x34E4 - 0x2EC4]; int slot[1]; } O_18C9D0;
+typedef struct It_18C9D0 { int n; } It_18C9D0;
+typedef struct Map_18C9D0 { char pad[0x24]; int tree; } Map_18C9D0;
+typedef struct O_18C9D0 { char pad[0x2EC0]; Map_18C9D0* map; char pad2[0x34E4 - 0x2EC4]; int slot[1]; } O_18C9D0;
 #if 0 /* merge_units */
 extern void cAssocArray_cString16N_3_int_Find(It_18C9D0* out, int* tree, Name_18C9D0* key);
 #endif /* merge_units */
@@ -232,7 +232,7 @@ static inline void merge_flush_func_0018D140(void) {} /* merge_units */
 /* merge_units: begin func_0018D1A0 */
 #pragma push /* merge_units */
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Key_18D1A0;
-typedef struct { char pad[0x320C]; int state; char pad2[0x324C - 0x3210]; int flags; char pad3[0x3314 - 0x3250]; int target; } O_18D1A0;
+typedef struct O_18D1A0 { char pad[0x320C]; int state; char pad2[0x324C - 0x3210]; int flags; char pad3[0x3314 - 0x3250]; int target; } O_18D1A0;
 extern void* const D_004DA930[];
 extern char D_00542B60[];
 #if 0 /* merge_units */
@@ -296,25 +296,25 @@ static inline void merge_flush_func_0018D1A0(void) {} /* merge_units */
 #pragma opt_common_subs on
 #pragma opt_propagation off
 
-typedef struct { float x, y, z, w; } V4_L;
+typedef struct V4_L { float x, y, z, w; } V4_L;
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Name_L;
 typedef struct { float v[4]; } __attribute__((aligned(16))) Q_L;
 typedef struct { float m[4][4]; } __attribute__((aligned(16))) Mtx_L;
-typedef struct { Q_L q; Q_L p; } Plc_L;
-typedef struct { int id; void* a; } Pair_L;
-typedef struct { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
-typedef struct { unsigned char mode; char pad1[0xF]; char sub[0x30]; int f40; int f44; unsigned char f48; char pad49[3]; X_L x; float f98; int f9C; } Sel_L;
-typedef struct { float x, y, z, w; } Rate_L;
-typedef struct { void* model; char pad4; unsigned char b5; char pad6[2]; V4_L v; } Anim_L;
-typedef struct { void* lib; char pad4[0xC]; char f10[0x24]; Anim_L anim; } Sys_L;
-typedef struct { int a, b; } Y_L;
-typedef struct { char pad[0x40]; } Ev_L;
-typedef struct { float lo, hi; unsigned char flag; } Range_L;
-typedef struct { char pad[0x160]; int f160; } Root_L;
-typedef struct { char pad[0x24]; int tree; } Lib_L;
-typedef struct { char pad[0x24]; char* f24; } Anm_L;
-typedef struct { int n; } It_L;
-typedef struct { char pad[0x28]; int mode; int bits[1]; } Phys_L;
+typedef struct Plc_L { Q_L q; Q_L p; } Plc_L;
+typedef struct Pair_L { int id; void* a; } Pair_L;
+typedef struct X_L { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
+typedef struct Sel_L { unsigned char mode; char pad1[0xF]; char sub[0x30]; int f40; int f44; unsigned char f48; char pad49[3]; X_L x; float f98; int f9C; } Sel_L;
+typedef struct Rate_L { float x, y, z, w; } Rate_L;
+typedef struct Anim_L { void* model; char pad4; unsigned char b5; char pad6[2]; V4_L v; } Anim_L;
+typedef struct Sys_L { void* lib; char pad4[0xC]; char f10[0x24]; Anim_L anim; } Sys_L;
+typedef struct Y_L { int a, b; } Y_L;
+typedef struct Ev_L { char pad[0x40]; } Ev_L;
+typedef struct Range_L { float lo, hi; unsigned char flag; } Range_L;
+typedef struct Root_L { char pad[0x160]; int f160; } Root_L;
+typedef struct Lib_L { char pad[0x24]; int tree; } Lib_L;
+typedef struct Anm_L { char pad[0x24]; char* f24; } Anm_L;
+typedef struct It_L { int n; } It_L;
+typedef struct Phys_L { char pad[0x28]; int mode; int bits[1]; } Phys_L;
 
 struct Ctl_L {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -333,10 +333,10 @@ struct Xf_L {
     Mtx_L m;
     unsigned char b50;
 };
-typedef struct { char pad[0x50]; Xf_L* xf; } Node_L;
-typedef struct { char pad[0xA8]; Node_L* node; void* push; } Obj_L;
+typedef struct Node_L { char pad[0x50]; Xf_L* xf; } Node_L;
+typedef struct Obj_L { char pad[0xA8]; Node_L* node; void* push; } Obj_L;
 
-typedef struct {
+typedef struct Act_L {
     char pad0[0x14]; unsigned char b14; char pad15[0x58 - 0x15];
     Ctl_L* ctl; char pad5C[0x2EC0 - 0x5C];
     Sys_L sys; char pad2EF4_[0x320C - 0x2EC0 - sizeof(Sys_L)];
@@ -353,8 +353,8 @@ typedef struct {
 extern "C" char D_004DFD80[]; extern "C" char D_004E0840[]; extern "C" char D_004E0160[];
 #define MSG_HDR \
     void* vtable; int f04; int f08; int f0C; int f10; int f14; int f18; int f1C; signed char f20; char pad21[3]
-typedef struct { MSG_HDR; int type; unsigned char kind; char pad29[3]; int id; } Msg_L;
-typedef struct { MSG_HDR; int type; signed char kind; char pad29[3]; int id; Name_L key; float val; unsigned char flag; } MsgA_L;
+typedef struct Msg_L { MSG_HDR; int type; unsigned char kind; char pad29[3]; int id; } Msg_L;
+typedef struct MsgA_L { MSG_HDR; int type; signed char kind; char pad29[3]; int id; Name_L key; float val; unsigned char flag; } MsgA_L;
 struct Msg3C_L { MSG_HDR; int type; signed char kind; char pad29[3]; int id; int anchor; float val; unsigned char flag;
     Msg3C_L() {}
     Msg3C_L(const Msg3C_L& src)
@@ -371,8 +371,8 @@ struct Msg3C_L { MSG_HDR; int type; signed char kind; char pad29[3]; int id; int
         flag = src.flag;
     }
 };
-typedef struct { MSG_HDR; int f24; int f28; void* f2C; } Msg4_L;
-typedef struct { MSG_HDR; int f24; unsigned char f28; char pad29[3]; int f2C; unsigned char f30; char pad31[3]; float f34; char pad38[8]; } AEv_L;
+typedef struct Msg4_L { MSG_HDR; int f24; int f28; void* f2C; } Msg4_L;
+typedef struct AEv_L { MSG_HDR; int f24; unsigned char f28; char pad29[3]; int f2C; unsigned char f30; char pad31[3]; float f34; char pad38[8]; } AEv_L;
 
 extern "C" {
 #if 0 /* merge_units */

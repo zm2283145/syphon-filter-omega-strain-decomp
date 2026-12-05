@@ -81,8 +81,8 @@ void CleanupAudio(Obj *o)
 /* merge_units: end medius_2D8E40 */
 
 /* merge_units: begin medius_2D8FB0 */
-typedef struct { char name[16]; short port; } Addr;
-typedef struct { char pad0[0x8C]; int sock; char pad90[0xBC - 0x90]; int state; char name[16]; int port; volatile int mode; } Conn;
+typedef struct Addr { char name[16]; short port; } Addr;
+typedef struct Conn { char pad0[0x8C]; int sock; char pad90[0xBC - 0x90]; int state; char name[16]; int port; volatile int mode; } Conn;
 extern int strlen(const char *);
 extern char *strncpy(char*, const char*, unsigned int);
 extern void *memset(void*, int, unsigned int);

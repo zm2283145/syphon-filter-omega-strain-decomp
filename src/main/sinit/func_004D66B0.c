@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { int a, b, c, d; } Str_4D66B0;
-typedef struct { char pad[0xC]; void* c; void* d; void* e; } Obj_4D66B0;
+typedef struct Str_4D66B0 { int a, b, c, d; } Str_4D66B0;
+typedef struct Obj_4D66B0 { char pad[0xC]; void* c; void* d; void* e; } Obj_4D66B0;
 extern char D_0055A240[], D_0055A230[];
 extern char confunc_INTERFACE[], cConsCommand_dtor[];
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str_4D66B0* s, const char* c);

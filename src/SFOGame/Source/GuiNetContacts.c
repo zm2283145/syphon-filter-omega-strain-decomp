@@ -63,7 +63,7 @@ static inline void merge_flush_func_002AD870(void) {} /* merge_units */
 
 /* merge_units: begin GuiMissionList_2AD920 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0xA8]; char mAC[0x1C]; char mC8[0x1C]; char mE4[0x20]; char m104[4]; } O2AD920;
+typedef struct O2AD920 { void* vt; char pad[0xA8]; char mAC[0x1C]; char mC8[0x1C]; char mE4[0x20]; char m104[4]; } O2AD920;
 extern void GuiSaveAgentWidget_SaveDone();
 #if 0 /* merge_units */
 extern void GuiNetContacts_GetClassName();
@@ -196,9 +196,9 @@ static inline void merge_flush_func_002AD9E0(void) {} /* merge_units */
 
 /* merge_units: begin GuiMissionList_2ADA10 */
 #pragma push /* merge_units */
-typedef struct { char b[0xC]; } String;
-typedef struct { int id; char name[1]; } NameRec;
-typedef struct { char pad[0x100]; int id; String name; } Obj2AD;
+typedef struct String { char b[0xC]; } String;
+typedef struct NameRec { int id; char name[1]; } NameRec;
+typedef struct Obj2AD { char pad[0x100]; int id; String name; } Obj2AD;
 extern void* D_004FFC04;
 const unsigned int D_004ABB08[2] = { 0x0, 0x0 };
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
@@ -365,9 +365,9 @@ static inline void merge_flush_func_002ADE00(void) {} /* merge_units */
 
 /* merge_units: begin func_002ADE60 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB4]; unsigned char bB4; unsigned char bB5; } P2ADE60;
-typedef struct { char pad[0x255C]; int mode; } G2ADE60;
-typedef struct { char pad0[0x80]; unsigned char shown; char pad81[7]; P2ADE60* p88; char pad8C[0xAC - 0x8C]; char mAC[0x1C]; char mC8[4]; } S2ADE60;
+typedef struct P2ADE60 { char pad[0xB4]; unsigned char bB4; unsigned char bB5; } P2ADE60;
+typedef struct G2ADE60 { char pad[0x255C]; int mode; } G2ADE60;
+typedef struct S2ADE60 { char pad0[0x80]; unsigned char shown; char pad81[7]; P2ADE60* p88; char pad8C[0xAC - 0x8C]; char mAC[0x1C]; char mC8[4]; } S2ADE60;
 #if 0 /* merge_units */
 extern G2ADE60* cDME_GetLobby(void);
 #endif /* merge_units */

@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00318658 */
-typedef struct {
+typedef struct S_00318658 {
     char f00[0x10];
     char f10[0x10];
     int f20;

@@ -41,7 +41,7 @@ typedef struct Pair { int key; int value; } Pair;
 typedef struct InsertResult { void* it; unsigned char inserted; } InsertResult;
 
 extern char D_005826E0[];
-extern "C" void func_0042F400(InsertResult* out, void* map, Pair* p);
+extern "C" void std_tree_pair_int_value_compare_insert_one_pairR_5(InsertResult* out, void* map, Pair* p);
 
 /* Inserts the pair (self key, value from obj virtual +0xC) into the D_005826E0 map. */
 extern "C" void cNetObjectMgr_AddCopyMsg(int* self, Obj* obj)
@@ -51,7 +51,7 @@ extern "C" void cNetObjectMgr_AddCopyMsg(int* self, Obj* obj)
     int value = obj->GetValue();
     p.key = *self;
     p.value = value;
-    func_0042F400(&result, D_005826E0, &p);
+    std_tree_pair_int_value_compare_insert_one_pairR_5(&result, D_005826E0, &p);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0042D310(void) {}

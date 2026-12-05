@@ -12,9 +12,9 @@
 #include "alloc_guard.h"
 
 typedef struct Node_380DB0 { struct Node_380DB0* prev; struct Node_380DB0* next; int value; } Node_380DB0;
-typedef struct { Node_380DB0* p; } It_380DB0;
-typedef struct { int count; Node_380DB0* prev; Node_380DB0* next; } List_380DB0;
-typedef struct {
+typedef struct It_380DB0 { Node_380DB0* p; } It_380DB0;
+typedef struct List_380DB0 { int count; Node_380DB0* prev; Node_380DB0* next; } List_380DB0;
+typedef struct Obj_380DB0 {
     unsigned char pad0[0x8];
     void** tex;
     int pad0C;
@@ -86,8 +86,8 @@ static inline void merge_flush_func_00380DB0(void) {} /* merge_units */
 
 /* merge_units: begin func_00380FB0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x64]; int refs; } RefObj;
-typedef struct { char pad[8]; RefObj** items; char pad2[4]; int count; } RefTable;
+typedef struct RefObj { char pad[0x64]; int refs; } RefObj;
+typedef struct RefTable { char pad[8]; RefObj** items; char pad2[4]; int count; } RefTable;
 
 /* Increments the reference count of item index; returns 1 if the item exists. */
 unsigned char cTexMan_AddTextureReference(RefTable* self, int index)
@@ -109,7 +109,7 @@ static inline void merge_flush_func_00380FB0(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
 
-typedef struct { char pad[0x10]; int count; } E2List;
+typedef struct E2List { char pad[0x10]; int count; } E2List;
 extern void cFileMan_ctor_void(void*);
 extern void cFileMan_EncodeFilename_charP_cFileIOP_bool(void*, void*, int, int);
 extern int cTexMan_AddTextureFromFile_cFileManR(E2List*, void*);
@@ -133,10 +133,10 @@ static inline void merge_flush_func_00381000(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 typedef struct ListNode_381080 ListNode_381080;
-typedef struct { int size; ListNode_381080* sentinelPrev; ListNode_381080* first; } List_381080;
-typedef struct { char pad[0x10]; unsigned short h10; } S44_381080;
-typedef struct { char pad[0x44]; S44_381080* p44; char pad2[0x60 - 0x48]; char b60; char b61; } Obj_381080;
-typedef struct {
+typedef struct List_381080 { int size; ListNode_381080* sentinelPrev; ListNode_381080* first; } List_381080;
+typedef struct S44_381080 { char pad[0x10]; unsigned short h10; } S44_381080;
+typedef struct Obj_381080 { char pad[0x44]; S44_381080* p44; char pad2[0x60 - 0x48]; char b60; char b61; } Obj_381080;
+typedef struct Mgr_381080 {
     char pad[8]; Obj_381080** arr; int total; int count;
     char pad14[0x41C - 0x14]; List_381080 l41C; List_381080 l428; List_381080 l434;
 } Mgr_381080;
@@ -200,7 +200,7 @@ typedef struct Node_3812D0 {
     int pad4;
     int value;
 } Node_3812D0;
-typedef struct {
+typedef struct Obj_3812D0 {
     unsigned char pad0[0x8];
     void** tex;
     unsigned char pad0C[0x428 - 0xC];
@@ -211,9 +211,9 @@ typedef struct {
 } Obj_3812D0;
 extern "C" void cTexMan_FlushDeletedTextures(Obj_3812D0* o); /* gsynth: defined below */
 #pragma pop
-typedef struct { char pad[0x10]; unsigned short h10; } G7S44;
-typedef struct { char pad[0x44]; G7S44* p44; char pad2[0x60 - 0x48]; char b60; char b61; } G7Obj;
-typedef struct { char pad[8]; G7Obj** arr; int pad2; int count; } G7Mgr;
+typedef struct G7S44 { char pad[0x10]; unsigned short h10; } G7S44;
+typedef struct G7Obj { char pad[0x44]; G7S44* p44; char pad2[0x60 - 0x48]; char b60; char b61; } G7Obj;
+typedef struct G7Mgr { char pad[8]; G7Obj** arr; int pad2; int count; } G7Mgr;
 #if 0 /* merge_units */
 extern void cTexMan_FlushDeletedTextures(G7Mgr* m);
 #endif /* merge_units */
@@ -282,7 +282,7 @@ static inline void merge_flush_func_003812D0(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-typedef struct {
+typedef struct Obj_3813A0 {
     unsigned char pad0[0x8];
     void** tex;
     unsigned char pad0C[0x428 - 0xC];
@@ -360,7 +360,7 @@ int strlen(const char *);
 
 #pragma push
 #pragma cplusplus on
-typedef struct {
+typedef struct TdxHdr_381870 {
     char pad0[0x22];
     unsigned short nframes;
     unsigned short n1;
@@ -370,14 +370,14 @@ typedef struct {
     int relocated;
     char data[1];
 } TdxHdr_381870;
-typedef struct {
+typedef struct Tex_381870 {
     char pad0[0x44];
     TdxHdr_381870* hdr;
     int flags;
     char pad4C[0x64 - 0x4C];
     int loaded;
 } Tex_381870;
-typedef struct {
+typedef struct Obj_381870 {
     unsigned char pad0[0x8];
     Tex_381870** tex;
     unsigned char pad0C[0x434 - 0xC];
@@ -385,10 +385,10 @@ typedef struct {
 } Obj_381870;
 extern "C" void cTexMan_RemoveTextureTDX(Obj_381870* o, int* file, int idx); /* gsynth: defined below */
 #pragma pop
-typedef struct { char pad[0x148]; struct { int pad0; int count; }* list; } F3814D0;
-typedef struct { char pad[0x98]; F3814D0* f; } A3814D0;
-typedef struct { char pad[8]; char** names; int pad0C; int count; } S3814D0;
-typedef struct { int pad0; char path[0x9C]; } B3814D0;
+typedef struct F3814D0 { char pad[0x148]; struct { int pad0; int count; }* list; } F3814D0;
+typedef struct A3814D0 { char pad[0x98]; F3814D0* f; } A3814D0;
+typedef struct S3814D0 { char pad[8]; char** names; int pad0C; int count; } S3814D0;
+typedef struct B3814D0 { int pad0; char path[0x9C]; } B3814D0;
 extern int cHogFile_GetBlockName(void*, int);
 extern void cFileMan_EncodeFilename_charP_cFileManR(void*, int, void*);
 extern void cFileMan_Open(void*);
@@ -513,8 +513,8 @@ static inline void merge_flush_func_003816F0(void) {}
 
 /* merge_units: begin func_00381870 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x54]; int v; } F_00381B90;
-typedef struct { F_00381B90* a[5]; F_00381B90* b[1]; int o0; int o1; } T_00381B90;
+typedef struct F_00381B90 { char pad[0x54]; int v; } F_00381B90;
+typedef struct T_00381B90 { F_00381B90* a[5]; F_00381B90* b[1]; int o0; int o1; } T_00381B90;
 void tTDXImageFrame_UnPatchup(T_00381B90* t, int base, int n1, int n2, int x, int y); /* gsynth: defined below */
 #pragma cplusplus on
 #pragma opt_rotateloops off

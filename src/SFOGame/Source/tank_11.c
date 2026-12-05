@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x18]; float a[6]; char pad30[0x20]; float b; char pad54[0x18]; int c; } S_00284D80;
+typedef struct S_00284D80 { char pad[0x18]; float a[6]; char pad30[0x20]; float b; char pad54[0x18]; int c; } S_00284D80;
 void cTurret_NetPack(S_00284D80* p); /* gsynth: defined below */
 #pragma cplusplus on
 extern unsigned char* D_005061D0;
@@ -18,8 +18,8 @@ static inline void WF_00284750(float f) { W32_00284750(*(int*)&f); }
 static inline short R16_00284750(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
 static inline int R32_00284750(void) { unsigned short lo = R16_00284750(); return lo + ((unsigned short)R16_00284750() << 16); }
 static inline float RF_00284750(void) { int i = R32_00284750(); return *(float*)&i; }
-typedef struct { void* a; void* b; void* c; } P_00284750;
-typedef struct { char pad[0x64]; P_00284750* s0; P_00284750* s1; P_00284750* turret; unsigned char b70; } T_00284750;
+typedef struct P_00284750 { void* a; void* b; void* c; } P_00284750;
+typedef struct T_00284750 { char pad[0x64]; P_00284750* s0; P_00284750* s1; P_00284750* turret; unsigned char b70; } T_00284750;
 extern "C" void cNetMsg_PutGOBJ(void* o);
 #if 0 /* merge_units */
 extern "C" void cTurret_NetPack(P_00284750* p);
@@ -59,7 +59,7 @@ extern void* cWeaponDB_GetEntry(void* db, int id);
 static inline short R16_00284870(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
 static inline int R32_00284870(void) { unsigned short lo = R16_00284870(); return lo + ((unsigned short)R16_00284870() << 16); }
 static inline float RF_00284870(void) { int i = R32_00284870(); return *(float*)&i; }
-typedef struct { char pad[0x18]; float a[6]; char pad30[0x20]; float b; char pad54[0x14]; void* w; int id; } S_00284870;
+typedef struct S_00284870 { char pad[0x18]; float a[6]; char pad30[0x20]; float b; char pad54[0x14]; void* w; int id; } S_00284870;
 static inline void SetW_00284870(S_00284870* p, int id) { void* db = g_WeaponDatabase; p->id = id; p->w = cWeaponDB_GetEntry(db, id); }
 void cTurret_NetUnpack(S_00284870* p) {
     p->a[0] = RF_00284870();
@@ -145,8 +145,8 @@ static inline void merge_flush_func_00285310(void) {}
 
 /* merge_units: begin func_00285360 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x50]; float angle; } Ang5360;
-typedef struct { char pad[0x6C]; Ang5360* angles; } AngOwner5360;
+typedef struct Ang5360 { char pad[0x50]; float angle; } Ang5360;
+typedef struct AngOwner5360 { char pad[0x6C]; Ang5360* angles; } AngOwner5360;
 void cTank_SetFiringCone(AngOwner5360* self, float deg) {
     Ang5360* a = self->angles;
     if (a) {
@@ -341,8 +341,8 @@ static inline void merge_flush_func_00285690(void) {} /* merge_units */
 
 /* merge_units: begin func_002856E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x54]; char on; } T;
-typedef struct { char pad[0x6C]; T* t; } S;
+typedef struct T { char pad[0x54]; char on; } T;
+typedef struct S { char pad[0x6C]; T* t; } S;
 extern void cTurret_Fire(T*);
 /* Clears the child's active flag and notifies it, if a child exists. */
 void cTank_Fire_2(S* s) { if (s->t) { s->t->on = 0; cTurret_Fire(s->t); } }

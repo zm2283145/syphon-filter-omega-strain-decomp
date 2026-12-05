@@ -56,7 +56,7 @@ DEFINE_PTR4_HOLDER_DTOR(alloc_ptr_node_cAllocator_node_dtor_void_5, D_0049AE80)
 #pragma pop /* merge_units */
 /* merge_units: end alloc_ptr_node_cAllocator_node_dtor_void_5 */
 
-/* merge_units: begin func_004209B0 */
+/* merge_units: begin details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_14 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -65,7 +65,7 @@ DEFINE_PTR4_HOLDER_DTOR(alloc_ptr_node_cAllocator_node_dtor_void_5, D_0049AE80)
  */
 
 
-void* func_004209B0(char* self) {
+void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_14(char* self) {
     return self + 4;
 }
 
@@ -75,7 +75,7 @@ List* func_004209C0(List* l) {
     return l;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_004209B0 */
+/* merge_units: end details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_14 */
 
 /* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7 */
 #pragma push /* merge_units */

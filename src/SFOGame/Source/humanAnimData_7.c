@@ -7,21 +7,21 @@
 /* merge_units: begin func_002057F0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char data[0x30]; } Name;
-typedef struct { char data[0x20]; } RegKey;
-typedef struct { char data[0x50]; } Binding;
-typedef struct { char data[0x40]; } Slider;
-typedef struct { char data[0x10]; } Quat;
-typedef struct { char data[0x10]; } Vec;
-typedef struct { char data[0x10]; } SelNode;
-typedef struct { char data[0x8]; } Pair;
-typedef struct { char data[0x10]; } Child;
-typedef struct { char data[0x8]; } Range;
-typedef struct { char data[0x10]; } ChildList;
-typedef struct { int unused; } Handle;
-typedef struct { Child c; Range r; } ChildRange;
-typedef struct { SelNode n; Pair p; } SelPair;
-typedef struct { SelPair sp; ChildRange cr3; ChildRange cr2; ChildRange cr1; ChildList list; } SliderParts;
+typedef struct Name { char data[0x30]; } Name;
+typedef struct RegKey { char data[0x20]; } RegKey;
+typedef struct Binding { char data[0x50]; } Binding;
+typedef struct Slider { char data[0x40]; } Slider;
+typedef struct Quat { char data[0x10]; } Quat;
+typedef struct Vec { char data[0x10]; } Vec;
+typedef struct SelNode { char data[0x10]; } SelNode;
+typedef struct Pair { char data[0x8]; } Pair;
+typedef struct Child { char data[0x10]; } Child;
+typedef struct Range { char data[0x8]; } Range;
+typedef struct ChildList { char data[0x10]; } ChildList;
+typedef struct Handle { int unused; } Handle;
+typedef struct ChildRange { Child c; Range r; } ChildRange;
+typedef struct SelPair { SelNode n; Pair p; } SelPair;
+typedef struct SliderParts { SelPair sp; ChildRange cr3; ChildRange cr2; ChildRange cr1; ChildList list; } SliderParts;
 extern Name* cString16N_3_ctor_charP(Name* n, const char* s);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_int_eAxisOfMotion(Binding* b, Name* n, void* obj, int a, int b2);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier_cEulerAngleTR_etc(Binding* b, Name* n, void* obj, int a, Vec* v, int c);

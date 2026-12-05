@@ -98,9 +98,9 @@ static inline void merge_flush_func_00286560(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma exceptions off
 extern "C" {
-typedef struct { char pad[0xC]; int id; } Target_286570;
-typedef struct { char pad[0xA4]; float f; } Aux_286570;
-typedef struct {
+typedef struct Target_286570 { char pad[0xC]; int id; } Target_286570;
+typedef struct Aux_286570 { char pad[0xA4]; float f; } Aux_286570;
+typedef struct Turret_286570 {
     char pad0[0x10];
     float cooldown;
     char pad14[0x40];

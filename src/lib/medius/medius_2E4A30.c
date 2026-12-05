@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_002E4A30 */
-typedef struct { char pad[0x400]; int f400; char p404[0x34]; int f438; char p43C[8]; int f444; } Obj2E4A30;
-typedef struct { char pad[0x28]; unsigned char f28; } Ent2E4A30;
+typedef struct Obj2E4A30 { char pad[0x400]; int f400; char p404[0x34]; int f438; char p43C[8]; int f444; } Obj2E4A30;
+typedef struct Ent2E4A30 { char pad[0x28]; unsigned char f28; } Ent2E4A30;
 extern int D_0048C450;
 extern unsigned char D_0048C454;
 extern int D_0048C458;
@@ -74,7 +74,7 @@ tail:
 /* merge_units: end func_002E4A30 */
 
 /* merge_units: begin func_002E4C48 */
-typedef struct { unsigned char b[24]; } B2E4C48;
+typedef struct B2E4C48 { unsigned char b[24]; } B2E4C48;
 extern B2E4C48 D_00520340;
 int NetIGetNetUpdateErrors(B2E4C48* p)
 {
@@ -87,7 +87,7 @@ int NetIGetNetUpdateErrors(B2E4C48* p)
 
 /* merge_units: begin func_002E4CA8 */
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
-typedef struct { unsigned int slot; int a, b, c; int d; } R2E4CA8;
+typedef struct R2E4CA8 { unsigned int slot; int a, b, c; int d; } R2E4CA8;
 extern void (*D_0048C470)(R2E4CA8 *);
 extern int D_0048C474;
 extern unsigned char D_0048C4AC;

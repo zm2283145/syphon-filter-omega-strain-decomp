@@ -543,8 +543,8 @@ static inline void merge_flush_func_003BA5F0(void) {} /* merge_units */
 /* merge_units: begin func_003BA710 */
 #pragma push /* merge_units */
 /* Zero the bone's translation and rotation accumulators. */
-typedef struct { __int128 q; } Q_3BA710;
-typedef struct { unsigned char pad[0x180]; Q_3BA710 accumT; Q_3BA710 accumR; } Bone_3BA710;
+typedef struct Q_3BA710 { __int128 q; } Q_3BA710;
+typedef struct Bone_3BA710 { unsigned char pad[0x180]; Q_3BA710 accumT; Q_3BA710 accumR; } Bone_3BA710;
 
 #pragma peephole off
 #pragma opt_propagation off
@@ -563,8 +563,8 @@ static inline void merge_flush_func_003BA710(void) {}
 
 /* merge_units: begin func_003BA730 */
 #pragma push /* merge_units */
-typedef struct { __int128 q[4]; } MBA730_;
-typedef struct { char pad[0xD0]; MBA730_ m; } SBA730_;
+typedef struct MBA730_ { __int128 q[4]; } MBA730_;
+typedef struct SBA730_ { char pad[0xD0]; MBA730_ m; } SBA730_;
 #pragma peephole off
 void cBone_SetMeshSpaceToBoneSpaceMatrix(SBA730_* dst, MBA730_* src)
 {
@@ -618,8 +618,8 @@ static inline void merge_flush_func_003BA760(void) {}
 
 /* merge_units: begin func_003BA7F0 */
 #pragma push /* merge_units */
-typedef struct { char data[0x1D0]; } SkelInit; /* temporary built from the record */
-typedef struct { char pad[0xC0]; void* record; } SkelNode;
+typedef struct SkelInit { char data[0x1D0]; } SkelInit; /* temporary built from the record */
+typedef struct SkelNode { char pad[0xC0]; void* record; } SkelNode;
 extern void cBone_ctor_void(SkelInit* init, void* record);
 extern void cBone_opAssign(SkelNode* node, SkelInit* init);
 extern void cBone_dtor(SkelInit* init, int flags);

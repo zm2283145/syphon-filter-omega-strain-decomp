@@ -92,8 +92,8 @@ static inline void merge_flush_func_003D75E0(void) {} /* merge_units */
 extern "C" {
 void std_vector_pod_int_resize(void* v, int n, int* val);
 }
-typedef struct { int pad0; int count; int* data; } V76D0;
-typedef struct { int pad0; int x4; V76D0 vec; char pad14[0x38 - 0x14]; int x38; } O76D0;
+typedef struct V76D0 { int pad0; int count; int* data; } V76D0;
+typedef struct O76D0 { int pad0; int x4; V76D0 vec; char pad14[0x38 - 0x14]; int x38; } O76D0;
 extern "C" {
 O76D0* FuncDef_ctor_charP_intPintPint_bool(void* p, char* name, int a, signed char f);
 #if 0 /* merge_units */
@@ -166,9 +166,9 @@ static inline void merge_flush_func_003D7930(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(10)
 
-typedef struct { int pad0; int count; void** data; } Pool_3D7960;
-typedef struct { void* buf; char m4[0x10]; void* p14; } A_3D7960;
-typedef struct { void* buf; char pad4[0x10]; void* p14; } C_3D7960;
+typedef struct Pool_3D7960 { int pad0; int count; void** data; } Pool_3D7960;
+typedef struct A_3D7960 { void* buf; char m4[0x10]; void* p14; } A_3D7960;
+typedef struct C_3D7960 { void* buf; char pad4[0x10]; void* p14; } C_3D7960;
 struct G_3D7960;
 extern "C" {
 extern Pool_3D7960* volatile D_00554F18;
@@ -593,7 +593,7 @@ typedef char* va_list;
 #define va_arg(__AP, __type) (*(__type *) (void *) ((__AP += 8) - 8))
 
 extern int g_ProfileLockDepth;
-typedef struct { char pad[8]; char** tab; } ScrMgr;
+typedef struct ScrMgr { char pad[8]; char** tab; } ScrMgr;
 #if 0 /* merge_units */
 extern ScrMgr* D_00554F28;
 #endif /* merge_units */

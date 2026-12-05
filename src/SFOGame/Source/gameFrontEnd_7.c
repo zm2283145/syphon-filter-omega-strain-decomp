@@ -35,12 +35,12 @@ extern int D_00538C60;
 extern float D_00539170[4];
 extern char D_00571DC0[];
 
-typedef struct {
+typedef struct SelfB8C0 {
     unsigned char pad[0x29];
     unsigned char done;
 } SelfB8C0;
 
-typedef struct {
+typedef struct SlotB8C0 {
     char pad[0x1F0];
     float v[4];
     char pad200[0x2F5 - 0x200];
@@ -154,7 +154,7 @@ public:
     virtual void Update(float dt);
 };
 
-typedef struct { void* vtable; char pad[0x2C]; } Msg;
+typedef struct Msg { void* vtable; char pad[0x2C]; } Msg;
 
 extern "C" {
 unsigned long long cTimer_GetMillisecondTime(void);
@@ -255,7 +255,7 @@ static inline void merge_flush_func_002CBCE0(void) {} /* merge_units */
  * selected agent: team, accuracy/headshot percentages, stats, rating and
  * award bits, appearance block. Stat use as in GuiAgentInfo_DisplayLocalAgent
  * (GuiAgentInfo_360610.c). */
-typedef struct { char pad[8]; unsigned char on; char pad2[0xB]; } Item_BD40;
+typedef struct Item_BD40 { char pad[8]; unsigned char on; char pad2[0xB]; } Item_BD40;
 struct Rel_BD40 { int a0; int count; Item_BD40* data; unsigned char own; char pad[3]; int Size() { return count; } Item_BD40& operator[](unsigned int i) { return data[i]; } };
 struct App_BD40 { char d[0xC0]; };
 struct Agent_BD40 { char pad0[0x9A8]; App_BD40 app; char pad1[0xB50 - 0x9A8 - 0xC0]; int* team; };

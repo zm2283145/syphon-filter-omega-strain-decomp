@@ -1,5 +1,5 @@
-typedef struct { char p0[0x3C]; int x3C; int p40; int x44; char p48[0xC]; int (*x54)(void *, int, void *); char p58[0x44]; int x9C, xA0; char pA4[0xC]; int xB0, xB4, xB8; } S2D87B8;
-typedef struct { char p0[0x34]; int x34; char p38[0x840 - 0x38]; void * x840; int x844; char p848[0x10]; int x858; char *x85C; } T2D87B8;
+typedef struct S2D87B8 { char p0[0x3C]; int x3C; int p40; int x44; char p48[0xC]; int (*x54)(void *, int, void *); char p58[0x44]; int x9C, xA0; char pA4[0xC]; int xB0, xB4, xB8; } S2D87B8;
+typedef struct T2D87B8 { char p0[0x34]; int x34; char p38[0x840 - 0x38]; void * x840; int x844; char p848[0x10]; int x858; char *x85C; } T2D87B8;
 extern int GetCurrentTimeMs(void);
 extern int D_0048C438;
 /* same-unit callee bodies (weak, discarded at link; the real ones are in src/lib): restore retail scheduling */

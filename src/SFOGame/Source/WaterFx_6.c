@@ -27,7 +27,7 @@ static inline void merge_flush_func_002B3010(void) {}
 
 /* merge_units: begin func_002B3070 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct C3WaterFx {
     char pad0[0x300];
     float sinTab[64];
     void* slots[20];

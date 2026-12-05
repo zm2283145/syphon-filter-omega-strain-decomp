@@ -59,7 +59,7 @@ static inline void merge_flush_func_0017A050(void) {} /* merge_units */
 
 /* merge_units: begin func_0017A080 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0x1C]; unsigned char flag; char pad21[3]; char m24[0xC]; } Ev_A080;
+typedef struct Ev_A080 { void* vt; char pad[0x1C]; unsigned char flag; char pad21[3]; char m24[0xC]; } Ev_A080;
 extern char D_004EE930[];
 extern char D_004DA310[];
 extern char D_004DCF10[];
@@ -334,7 +334,7 @@ static inline void merge_flush_func_0017A5D0(void) {}
 
 /* merge_units: begin func_0017A600 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB10]; Vec4 v; } ObjB10;
+typedef struct ObjB10 { char pad[0xB10]; Vec4 v; } ObjB10;
 /* Copies a vector into the object's field at +0xB10. */
 #pragma peephole off
 void cGameCamera_SetGlobalOffset(ObjB10* obj, Vec4* v) { obj->v = *v; }
@@ -346,7 +346,7 @@ static inline void merge_flush_func_0017A600(void) {}
 
 /* merge_units: begin func_0017A610 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x9C4]; float v; } F17A610_t;
+typedef struct F17A610_t { char pad[0x9C4]; float v; } F17A610_t;
 int cSplinedMotion_cQuaternion_IsTransitionInProgress(F17A610_t* p) {
     return !(0.0f == p->v);
 }
@@ -951,7 +951,7 @@ static inline void merge_flush_func_0017A640(void) {} /* merge_units */
 
 /* merge_units: begin func_0017C760 */
 #pragma push /* merge_units */
-typedef struct { char pad[4]; float f4; float f8; float vel; float f10; float f14; } D2_Curve;
+typedef struct D2_Curve { char pad[4]; float f4; float f8; float vel; float f10; float f14; } D2_Curve;
 static inline float d2_max(float a, float b) { float r; asm { max.s r, a, b } return r; }
 void cSplinedMotion_float_UpdateVelocity(D2_Curve* c, float dt, float scale) {
     c->vel = scale * (c->f8 - c->f4);
@@ -980,8 +980,8 @@ static inline void merge_flush_func_0017C7B0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "curve_count_down.h"
 
-typedef struct { float p0, m0, p1, m1, t1, inv; } B5dSeg;
-typedef struct { B5dSeg* seg; float t; } B5dCurve;
+typedef struct B5dSeg { float p0, m0, p1, m1, t1, inv; } B5dSeg;
+typedef struct B5dCurve { B5dSeg* seg; float t; } B5dCurve;
 float cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Evaluate(void* curve) {
     B5dCurve* c = (B5dCurve*)curve;
     B5dSeg* s = c->seg;
@@ -1008,7 +1008,7 @@ static inline void merge_flush_func_0017C7C0(void) {}
 
 /* merge_units: begin func_0017C870 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x34]; float f34; } A5_Curve;
+typedef struct A5_Curve { char pad[0x34]; float f34; } A5_Curve;
 int cSplinedMotion_float_IsTransitionInProgress(void* curve) {
     A5_Curve* c = (A5_Curve*)curve;
     return !(c->f34 == 0.0f);
@@ -1029,7 +1029,7 @@ static inline void merge_flush_func_0017C8A0(void) {} /* merge_units */
 /* merge_units: begin func_0017C900 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x10]; float f10; } B4CurveTgt;
+typedef struct B4CurveTgt { char pad[0x10]; float f10; } B4CurveTgt;
 class B4Curve {
 public:
     virtual void v0(); virtual void v1(); virtual void v2();

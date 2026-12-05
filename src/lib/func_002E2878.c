@@ -1,6 +1,6 @@
-typedef struct { char pad[0x400]; int cur; char pad404[0x444 - 0x404]; int max; } Ctx2E2878;
-typedef struct { char pad[0xA]; unsigned short base; unsigned short cnt; } Grp2E2878;
-typedef struct {
+typedef struct Ctx2E2878 { char pad[0x400]; int cur; char pad404[0x444 - 0x404]; int max; } Ctx2E2878;
+typedef struct Grp2E2878 { char pad[0xA]; unsigned short base; unsigned short cnt; } Grp2E2878;
+typedef struct Ent2E2878 {
     unsigned char state; unsigned char b1; unsigned char b2; unsigned char b3;
     unsigned char b4; unsigned char b5; char pad6[2];
     int x8; int xC; int buf; int end; int cur; int x1C; int x20;

@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin libkernl_116210 */
-typedef struct { int count; int max_count; int init_count; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam_00116210;
+typedef struct SemaParam_00116210 { int count; int max_count; int init_count; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam_00116210;
 extern int CreateSema(SemaParam_00116210* p);
 int D_004868D0 = 0;
 int D_004868D4 = 0;

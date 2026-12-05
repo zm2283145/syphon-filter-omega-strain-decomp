@@ -63,19 +63,19 @@ static inline void merge_flush_func_00285710(void) {}
 #pragma cplusplus on
 extern "C" {
 
-typedef struct { char pad[0x14]; float x; float y; } Tgt_285810;
-typedef struct { Tgt_285810* obj; float x; float y; } Elem_285810;
-typedef struct { char pad[0x144]; float t; } Clock_285810;
-typedef struct {
+typedef struct Tgt_285810 { char pad[0x14]; float x; float y; } Tgt_285810;
+typedef struct Elem_285810 { Tgt_285810* obj; float x; float y; } Elem_285810;
+typedef struct Clock_285810 { char pad[0x144]; float t; } Clock_285810;
+typedef struct Part_285810 {
     int pad0;
     Clock_285810* clock;
     Elem_285810 e[2];
     int count;
     float last;
 } Part_285810;
-typedef struct { char pad[0xC]; int id; } Target_285810;
-typedef struct { char pad[0xA4]; float f; } Aux_285810;
-typedef struct {
+typedef struct Target_285810 { char pad[0xC]; int id; } Target_285810;
+typedef struct Aux_285810 { char pad[0xA4]; float f; } Aux_285810;
+typedef struct Turret_285810 {
     char pad0[0x10];
     float cooldown;
     char pad14[0x40];
@@ -86,7 +86,7 @@ typedef struct {
     char pad64[4];
     Aux_285810* aux;
 } Turret_285810;
-typedef struct {
+typedef struct Tank_285810 {
     char pad0[0x64];
     Part_285810* a;
     Part_285810* b;
@@ -177,7 +177,7 @@ char * cMemMan_Allocate(...);
 extern char D_004A93D0;
 extern unsigned char g_ProfileLockEnabled;
 }
-typedef struct { char p0[104]; int f68; } PS0_00285AA0;
+typedef struct PS0_00285AA0 { char p0[104]; int f68; } PS0_00285AA0;
 extern "C" void cTank_SetRightTread(PS0_00285AA0 *arg0, int arg1, char * arg2) {
     char * temp_s0;
     char * temp_s0_2;
@@ -214,7 +214,7 @@ static inline void merge_flush_func_00285AA0(void) {}
 
 extern "C" {
 }
-typedef struct { char p0[100]; int f64; } PS0_00285C00;
+typedef struct PS0_00285C00 { char p0[100]; int f64; } PS0_00285C00;
 extern "C" void cTank_SetLeftTread(PS0_00285C00 *arg0, int arg1, char * arg2) {
     char * temp_s0;
     char * temp_s0_2;

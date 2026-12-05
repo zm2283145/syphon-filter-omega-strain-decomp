@@ -9,8 +9,8 @@
 
 /* merge_units: begin func_00189590 */
 #pragma push /* merge_units */
-typedef struct { int pad0; int cur[2]; int dirty[2]; } Bits_189740;
-void AnimPriority_Helper0(Bits_189740* b, int bit, unsigned char on); /* gsynth: defined below */typedef struct { int top; int bits[1]; } E7PSet;
+typedef struct Bits_189740 { int pad0; int cur[2]; int dirty[2]; } Bits_189740;
+void AnimPriority_Helper0(Bits_189740* b, int bit, unsigned char on); /* gsynth: defined below */typedef struct E7PSet { int top; int bits[1]; } E7PSet;
 void AnimPriority_Helper1(E7PSet* s); /* gsynth: defined below */void AnimPriority_Helper2(unsigned int* bits, int idx, int set); /* gsynth: defined below */extern unsigned char AnimPriority_Helper3(void* bits, int index);
 #if 0 /* merge_units */
 extern void AnimPriority_Helper2(void* p, int index, int v);
@@ -28,13 +28,13 @@ extern void AnimPriority_Helper0(void* p, int index, unsigned char on);
 #define AnimPriority_Helper0(a0, a1, a2) (AnimPriority_Helper0((void *)(a0), (a1), (a2))) /* merge_units */
 
 extern float D_004A03E0;
-typedef struct {
+typedef struct Sub3310 {
     char pad[0x374];
     float f374;
     char pad378[0x9C0 - 0x378];
     unsigned char b9C0;
 } Sub3310;
-typedef struct {
+typedef struct Act {
     char pad[0x320C];
     char prio[0x3310 - 0x320C];
     Sub3310* s3310;

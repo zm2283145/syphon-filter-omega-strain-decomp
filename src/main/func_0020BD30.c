@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { int unk0; int unk4; } Pair209;
+typedef struct Pair209 { int unk0; int unk4; } Pair209;
 
 extern void cPointer_cSkaNode_opAssign(Pair209* dst, Pair209* src);
 extern void cArray_cSkaTransBLEND_opAssign(int* dst, int* src);

@@ -14,7 +14,7 @@
 int SignalSema(int, int, int);
 int WaitSema(int);
 
-typedef struct { int f0; char p4[4]; int f8; int fC; int f10; int f14; int f18; char p1C[36]; int f40; } PS0_003F53B0;
+typedef struct PS0_003F53B0 { int f0; char p4[4]; int f8; int fC; int f10; int f14; int f18; char p1C[36]; int f40; } PS0_003F53B0;
 #pragma push
 
 void viBufBeginPut(PS0_003F53B0 *arg0, int *arg1, int *arg2, int *arg3, char * arg4) {
@@ -62,8 +62,8 @@ typedef unsigned long u64;
 #define D4_QWC       (*(volatile unsigned int*)0x1000B420)
 #define D4_TADR      (*(volatile unsigned int*)0x1000B430)
 
-typedef struct { long a; long b; int c; int d; } Slot18;
-typedef struct { u64 tag; u64 pad; } DmaTag;
+typedef struct Slot18 { long a; long b; int c; int d; } Slot18;
+typedef struct DmaTag { u64 tag; u64 pad; } DmaTag;
 
 typedef struct IpuFeed {
     char* buf;      /* 0x00 */

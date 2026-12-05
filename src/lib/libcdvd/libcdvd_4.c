@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00118CF8 */
-typedef struct { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
+typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
 extern int D_00487890;
 extern volatile int D_004878A8;
 extern int D_0048789C;

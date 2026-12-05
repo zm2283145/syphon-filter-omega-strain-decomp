@@ -35,8 +35,8 @@ static inline void merge_flush_func_00337980(void) {} /* merge_units */
 
 /* merge_units: begin func_003379C0 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } G4_In;
-typedef struct { char a; G4_In b; unsigned char c; } G4_E14;
+typedef struct G4_In { int a, b, c; } G4_In;
+typedef struct G4_E14 { char a; G4_In b; unsigned char c; } G4_E14;
 #if 0 /* merge_units */
 extern void std_vector_pod_eRequirementState_opAssign(G4_In* d, G4_In* s);
 #endif /* merge_units */
@@ -59,8 +59,8 @@ static inline void merge_flush_func_003379C0(void) {}
 
 /* merge_units: begin func_00337A30 */
 #pragma push /* merge_units */
-typedef struct { int cap; int size; char* buf; } V3A9E0;
-typedef struct { signed char a; V3A9E0 v; unsigned char b; } E37A30;
+typedef struct V3A9E0 { int cap; int size; char* buf; } V3A9E0;
+typedef struct E37A30 { signed char a; V3A9E0 v; unsigned char b; } E37A30;
 #if 0 /* merge_units */
 extern V3A9E0* std_vector_pod_eRequirementState_opAssign(V3A9E0* d, V3A9E0* s);
 #endif /* merge_units */

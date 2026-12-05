@@ -78,9 +78,9 @@ static inline void merge_flush_GuiOnlineOfflineSelect_2A0F60(void) {} /* merge_u
 
 /* merge_units: begin func_002A1140 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x32]; unsigned char unk32; } G_2A1140;
-typedef struct { int unk0; char name[4]; } Ctl_2A1140;
-typedef struct { char pad[0xDC]; Ctl_2A1140* unkDC; Ctl_2A1140* unkE0; } Obj_2A1140;
+typedef struct G_2A1140 { char pad[0x32]; unsigned char unk32; } G_2A1140;
+typedef struct Ctl_2A1140 { int unk0; char name[4]; } Ctl_2A1140;
+typedef struct Obj_2A1140 { char pad[0xDC]; Ctl_2A1140* unkDC; Ctl_2A1140* unkE0; } Obj_2A1140;
 
 extern int std_basic_string_char_char_traits_char_compare_charP(void*, const char*);
 #if 0 /* merge_units */

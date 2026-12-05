@@ -28,7 +28,7 @@ static inline void merge_flush_func_001BC330(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-typedef struct { V4 rot; V4 pos; } Plc;
+typedef struct Plc { V4 rot; V4 pos; } Plc;
 static inline void QRot(V4* v, V4* q) {
     asm {
         lqc2 vf1, 0x0(v)

@@ -35,7 +35,7 @@ DEFINE_SHORT_STRING_SUBSTR_CTOR(std_basic_string_char_char_traits_char_ctor_basi
 inline void* operator new(unsigned int, void* p) { return p; }
 struct E_3B7270 { int v; E_3B7270(const E_3B7270& o) { v = o.v; } };
 struct Vec_3B7270 { unsigned int cap; unsigned int count; E_3B7270* data; };
-typedef struct { char pad[0xC]; void* stream; } Err_3B7270;
+typedef struct Err_3B7270 { char pad[0xC]; void* stream; } Err_3B7270;
 extern "C" {
 extern Err_3B7270* D_00489738;
 extern char D_0049F388[];

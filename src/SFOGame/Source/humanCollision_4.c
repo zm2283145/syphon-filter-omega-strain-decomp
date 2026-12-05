@@ -73,11 +73,11 @@ public:
     VPAD16(d)
     virtual void Upd58();
 };
-typedef struct { char p0[0x38]; float f38; char p3C[0x50 - 0x3C]; unsigned char b50; } CtlD_L;
-typedef struct { char p0[0x20]; char* p20; char p24[4]; void* ctl; char p2C[0x50 - 0x2C]; char m50[0x10]; } Mdl_L;
-typedef struct { char p0[0xB0]; int iB0; char pB4[0xD0 - 0xB4]; float fD0; } Root_L;
-typedef struct { char p0[0x8]; float z; } Pos_L;
-typedef struct {
+typedef struct CtlD_L { char p0[0x38]; float f38; char p3C[0x50 - 0x3C]; unsigned char b50; } CtlD_L;
+typedef struct Mdl_L { char p0[0x20]; char* p20; char p24[4]; void* ctl; char p2C[0x50 - 0x2C]; char m50[0x10]; } Mdl_L;
+typedef struct Root_L { char p0[0xB0]; int iB0; char pB4[0xD0 - 0xB4]; float fD0; } Root_L;
+typedef struct Pos_L { char p0[0x8]; float z; } Pos_L;
+typedef struct Phys_L {
     char p0[0x8]; Mdl_L* mdl; char* owner;
     char p10; unsigned char b11; unsigned char b12; unsigned char b13; unsigned char b14; char p15[0x20 - 0x15];
     int i20; char p24[0x34 - 0x24]; int flags; char p38[0x40 - 0x38];
@@ -113,7 +113,7 @@ extern char D_004A03C8[], D_004A03D0[], D_004A03D8[];
 extern V4 D_004A03F0;
 extern float D_004A0348, D_004A0350;
 typedef struct { int x, y, z, w; } __attribute__((aligned(16))) V4I;
-typedef struct { unsigned char b0; char p1[0x2F]; V4 v30; char p40[0x10]; V4 v50; char o60[0x20]; V4 v80; char p90[0x110 - 0x90]; unsigned char b110; char p111[3]; float f114; unsigned char b118; char p119[0x1E0 - 0x119]; } Res_L;
+typedef struct Res_L { unsigned char b0; char p1[0x2F]; V4 v30; char p40[0x10]; V4 v50; char o60[0x20]; V4 v80; char p90[0x110 - 0x90]; unsigned char b110; char p111[3]; float f114; unsigned char b118; char p119[0x1E0 - 0x119]; } Res_L;
 extern "C" {
 void ActorBody_CalcQueryHeight(float, float, float, float, float*, float*, unsigned char);
 V4* cVector_SetZ(V4*, float);
@@ -228,8 +228,8 @@ extern signed char D_004E1D88;
 extern V4I D_004E1D90;
 #define D_004E1D90F (*(V4*)&D_004E1D90)
 
-typedef struct { unsigned char hit; V4 a; V4 b; char part30[0x10]; V4 to; V4 from; unsigned char b60; unsigned char b61; unsigned char b62; void* p64; } RayQ_L;
-typedef struct { char p[0x70]; } RayP_L;
+typedef struct RayQ_L { unsigned char hit; V4 a; V4 b; char part30[0x10]; V4 to; V4 from; unsigned char b60; unsigned char b61; unsigned char b62; void* p64; } RayQ_L;
+typedef struct RayP_L { char p[0x70]; } RayP_L;
 extern "C" {
 V4* cVector_GetZero(void);
 void cVector_Get0001(V4*);
@@ -240,7 +240,7 @@ void cCollisionProbe_Ray_dtor(RayP_L*, int);
 unsigned char cCollisionProbe_Ray_DetectForCollision_cArrayR_bool(RayQ_L*, V4*, int);
 void Los_CombineResult(Res_L*, RayQ_L*, V4*);
 }
-typedef struct { char p[0x10]; } Tmp270_L;
+typedef struct Tmp270_L { char p[0x10]; } Tmp270_L;
 extern "C" {
 void cPlane_ctor_cVectorR_cVectorR(Tmp270_L*, V4*, V4*);
 void cPlane_opAssign(void*, Tmp270_L*);

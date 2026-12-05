@@ -1,5 +1,37 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Struct tagging, 236 names and 86 more merges (tagn)
+
+A full rescan (lookahead 3) retains **86 more reductions: 4,340 -> 4,254
+units** (684 fewer than the original 4,938), from 81 accepted groups (167
+units -> 81): human -11; medius -6; humanIk and ska -5 each; gameCanvas,
+gameobj, Generator, GuiDossiers, GuiEndGameAwards, guiTextListWidget,
+NetGeneratorCreate, scriptManager, tank and weapon -2 each; and 41 more
+modules -1 each. DisableMsg, guiScrollBarWidget, hoglist, message
+(SFOLib), GuiDossiers, GuiRanks, NetNPCMsgs and gameOptions (SFOGame) are
+now single complete units at their original paths; the inventory reports
+88 complete modules and no required moves.
+
+Shared type cleanup: the largest scan blocker was "illegal function
+overloading". A C block declares a function and a later C++ block defines it
+using a file-local anonymous `typedef struct {...} Name;`, which the merger
+could not forward-declare. **6,330 anonymous struct typedefs in 1,492 files**
+were given a tag equal to their typedef name (`typedef struct Name {`),
+wherever that tag was unused in the file. Tagging renumbers MWCC `@N`
+temporaries, so the data anchors of 70 section-layout pieces in
+`config/section_layouts.json` were remapped to their new numbers. `medius_21`
+is excluded because its codegen changed (a GPREL16 overflow at link).
+
+Names recovered: **236** more `func_XXXXXXXX` functions (two evidence-backed
+rounds: 100 + 136) were renamed in `src`/`include` and
+`config/symbol_addrs.txt`.
+
+Verification: clean build (renames regenerate INCLUDE_ASM inputs without a
+ninja edge). The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/tagn/`.
 ## Prototype normalization, forward-declaration wrap and 483 names (protos1)
 
 A full rescan (lookahead 3) retains **52 more reductions: 4,392 -> 4,340

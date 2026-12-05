@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { char c; } Tag0020C110;
+typedef struct Tag0020C110 { char c; } Tag0020C110;
 extern void* std_vector_deleter_cSkaTransBLEND_alloc_void_2(void* other);
 extern void std_vector_deleter_cSkaTransBLEND_ctor_cAllocatorR(void* self, void* v);
 extern void* std_vector_imp_cSkaTransBLEND_begin_void_2(void* other);

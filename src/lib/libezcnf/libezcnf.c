@@ -13,10 +13,10 @@ extern char ezNetCnf_rpcBuf[];
 #define EZNETCNF_LOG_HEADER() scePrintf("%s> ", "libezcnf.c")
 
 /* Combination list filled in by ezNetCnfGetCombinationList: a count, then 0x68-byte entries. */
-typedef struct { char b[0x68]; } EzNetCnfCombination;
-typedef struct { int listLength; char pad[0x2C]; EzNetCnfCombination list[1]; } EzNetCnfCombinationList;
+typedef struct EzNetCnfCombination { char b[0x68]; } EzNetCnfCombination;
+typedef struct EzNetCnfCombinationList { int listLength; char pad[0x2C]; EzNetCnfCombination list[1]; } EzNetCnfCombinationList;
 /* The same list as ezNetCnfGetDefault reads it: unsigned counts. */
-typedef struct {
+typedef struct EzNetCnfCombinationListU {
     unsigned int listLength;
     unsigned int defaultNumber;
     char pad[0x28];

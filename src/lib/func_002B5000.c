@@ -2,7 +2,7 @@ extern int D_0048BD88;
 extern int D_00506644;
 extern int sceDbcSearchPortSpecific(void *);
 extern int _sceMcCoreChangeSocketTypeDbc2Mc(int);
-typedef struct { int x0; int x4; int a; int b; char pad[0x20]; } Q2B5000;
+typedef struct Q2B5000 { int x0; int x4; int a; int b; char pad[0x20]; } Q2B5000;
 int sceMc2SearchSocket(int a, int b)
 {
     Q2B5000 q;

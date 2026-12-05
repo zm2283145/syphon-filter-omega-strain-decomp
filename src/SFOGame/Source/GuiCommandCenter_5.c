@@ -7,7 +7,7 @@
 /* merge_units: begin func_00294B20 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x98]; void* a98; void* a9C; } S294B20;
+typedef struct S294B20 { char pad[0x98]; void* a98; void* a9C; } S294B20;
 extern void Libc_Strcpy(char* dst, const char* src);
 extern char* strchr(const char* s, int c);
 extern void GuiTextWidget_SetText(void* w, char* text, int f);
@@ -45,7 +45,7 @@ static inline void merge_flush_func_00294B20(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct V294BF0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); };
-typedef struct { char pad[0x44]; V294BF0* m44; } O294BF0;
+typedef struct O294BF0 { char pad[0x44]; V294BF0* m44; } O294BF0;
 extern "C" O294BF0* GuiWidget_FindChild_charP(int a, int b);
 extern "C" void GuiCommandCenter_SetActiveByName(int a, int b, int on)
 {
@@ -181,8 +181,8 @@ static inline void merge_flush_func_00294C60(void) {} /* merge_units */
 
 /* merge_units: begin func_00294F50 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } E294F50;
-typedef struct { char pad[0x118]; E294F50* items[45]; int cur; } S294F50;
+typedef struct E294F50 { char pad[0x14]; unsigned short flags; } E294F50;
+typedef struct S294F50 { char pad[0x118]; E294F50* items[45]; int cur; } S294F50;
 #if 0 /* merge_units */
 extern int GuiCommandCenter_GetDefaultButton(S294F50* s);
 #endif /* merge_units */
@@ -234,8 +234,8 @@ static inline void merge_flush_func_00294F50(void) {} /* merge_units */
 
 /* merge_units: begin func_00295090 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } E295090;
-typedef struct { char pad[0x30]; unsigned char b30; } Ui295090;
+typedef struct E295090 { char pad[0x14]; unsigned short flags; } E295090;
+typedef struct Ui295090 { char pad[0x30]; unsigned char b30; } Ui295090;
 typedef struct S295090 {
     char pad0[0xF8];
     unsigned char bF8[0x11];
@@ -303,8 +303,8 @@ static inline void merge_flush_func_00295090(void) {} /* merge_units */
 
 /* merge_units: begin func_002952C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } Obj_52C0;
-typedef struct {
+typedef struct Obj_52C0 { char pad[0x14]; unsigned short flags; } Obj_52C0;
+typedef struct Self_52C0 {
     char pad0[0x118];
     Obj_52C0* objs[24];
     unsigned char avail[24];
@@ -345,8 +345,8 @@ static inline void merge_flush_func_002952C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00295430 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2E]; unsigned char b2e; char p2f; unsigned char b30; char p31; unsigned char b32; } G295;
-typedef struct { char pad[0x2F4]; unsigned char b2f4; } O295;
+typedef struct G295 { char pad[0x2E]; unsigned char b2e; char p2f; unsigned char b30; char p31; unsigned char b32; } G295;
+typedef struct O295 { char pad[0x2F4]; unsigned char b2f4; } O295;
 #if 0 /* merge_units */
 extern G295* D_004FFC04;
 #endif /* merge_units */

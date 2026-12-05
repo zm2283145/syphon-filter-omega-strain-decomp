@@ -1,6 +1,6 @@
-typedef struct { char b[8]; } Name8;
-typedef struct { int id; float x; float y; } Ent;
-typedef struct { Name8 name; Ent e[4]; } Info;
+typedef struct Name8 { char b[8]; } Name8;
+typedef struct Ent { int id; float x; float y; } Ent;
+typedef struct Info { Name8 name; Ent e[4]; } Info;
 
 extern int rt_comm_get_metrics(Info *out);
 extern int rt_msg_client_map_comm_error(int r);

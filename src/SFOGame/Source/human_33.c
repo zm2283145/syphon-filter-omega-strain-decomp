@@ -20,7 +20,7 @@ struct V {
 } __attribute__((aligned(16)));
 
 /* cBone_SkeletonBBoxContribution (human.cc) */
-typedef struct {
+typedef struct Obj1AF600 {
     unsigned char doesBoneContribute;
     unsigned char isOffsetZero;
     char pad02[2];
@@ -118,7 +118,7 @@ static inline void merge_flush_func_001AF6B0(void) {} /* merge_units */
 #include "vc_copy.h"
 #include "v4_asm_copy.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_1AF720;
-typedef struct { unsigned char enable; unsigned char mode; char p2[2]; float radius; char p8[8]; V4_1AF720 centre; } S_1AF720;
+typedef struct S_1AF720 { unsigned char enable; unsigned char mode; char p2[2]; float radius; char p8[8]; V4_1AF720 centre; } S_1AF720;
 extern signed char D_004E1D88;
 extern float D_004E1D90;
 extern float D_004E1D94;
@@ -158,7 +158,7 @@ static inline void merge_flush_func_001AF790(void) {} /* merge_units */
 
 /* merge_units: begin func_001AF7A0 */
 #pragma push /* merge_units */
-typedef struct { int w; } G_1AF7A0;
+typedef struct G_1AF7A0 { int w; } G_1AF7A0;
 extern void* D_004EE9D0;
 extern void* D_004EE9D8;
 extern char D_0049D8D0[];

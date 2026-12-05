@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { int* p; } It_183270;
-typedef struct { int cap; int count; int* data; } V_183270;
+typedef struct It_183270 { int* p; } It_183270;
+typedef struct V_183270 { int cap; int count; int* data; } V_183270;
 void std_vector_cGOBJPtr_rbegin(It_183270* out, V_183270* v)
 {
     It_183270 a;

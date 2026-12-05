@@ -156,8 +156,8 @@ struct W_45DFD0 {
     V4_45DFD0 cE0;
     unsigned char bF0;
 };
-typedef struct { char pad[0x10]; unsigned char b10; unsigned char b11; } T_45DFD0;
-typedef struct {
+typedef struct T_45DFD0 { char pad[0x10]; unsigned char b10; unsigned char b11; } T_45DFD0;
+typedef struct O_45DFD0 {
     char pad[0x48]; T_45DFD0* f48; W_45DFD0* f4C; W_45DFD0* f50; char pad54[0x14]; W_45DFD0* f68; W_45DFD0* f6C;
     char pad70[0x30]; W_45DFD0* fA0; W_45DFD0* fA4; char padA8[0x38]; W_45DFD0* fE0; W_45DFD0* fE4; W_45DFD0* fE8;
     char padEC[0x28]; W_45DFD0* f114; W_45DFD0* f118; W_45DFD0* f11C; W_45DFD0* f120; W_45DFD0* f124;

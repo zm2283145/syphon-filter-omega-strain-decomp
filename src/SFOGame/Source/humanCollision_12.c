@@ -87,8 +87,8 @@ static inline void merge_flush_func_001E8FF0(void) {} /* merge_units */
 #pragma cplusplus on
 extern "C" {
 typedef struct RNode RNode;
-typedef struct { RNode** data; int count; } RVec;
-typedef struct { RNode** p; } RIt;
+typedef struct RVec { RNode** data; int count; } RVec;
+typedef struct RIt { RNode** p; } RIt;
 struct RNode { int f0; RNode* parent; RVec children; };
 #if 0 /* merge_units */
 extern int cTreeNode_cSkaSystemPtr_HasChildren(RNode* n);
@@ -224,8 +224,8 @@ static inline void merge_flush_func_001E9250(void) {} /* merge_units */
 
 /* merge_units: begin func_001E9290 */
 #pragma push /* merge_units */
-typedef struct { char pad0[2]; unsigned char valid; char pad1[0x6D]; int mask; char pad2[0x2C]; } HgSlot;
-typedef struct { char pad0[0x3E0]; HgSlot slots[7]; } HgActor;
+typedef struct HgSlot { char pad0[2]; unsigned char valid; char pad1[0x6D]; int mask; char pad2[0x2C]; } HgSlot;
+typedef struct HgActor { char pad0[0x3E0]; HgSlot slots[7]; } HgActor;
 int cHumanCollisionRoutine_CanClimbUpFromHang(HgActor* a)
 {
     HgSlot* s;
@@ -252,7 +252,7 @@ static inline void merge_flush_func_001E9290(void) {} /* merge_units */
 #include "vu0_addeq.h"
 #include "vc_copy.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V_9300;
-typedef struct { char p0[0x40]; V_9300 a; char p50[0x20]; V_9300 b; char p80[0x2F0 - 0x80]; V_9300 c; V_9300 d; } Act_9300;
+typedef struct Act_9300 { char p0[0x40]; V_9300 a; char p50[0x20]; V_9300 b; char p80[0x2F0 - 0x80]; V_9300 c; V_9300 d; } Act_9300;
 /* shift both teleport lanes and two positions by dv (VU0 adds) */
 #pragma push
 #pragma peephole off

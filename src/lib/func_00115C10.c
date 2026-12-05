@@ -1,8 +1,8 @@
-typedef struct {
+typedef struct TLBEntry {
     unsigned PageMask, EntryHi, EntryLo0, EntryLo1;
 } TLBEntry;
 
-typedef struct {
+typedef struct TLBInfo {
     int NumKernel, NumDefault, NumExtended, NumWired;
     TLBEntry *kernelTLB, *defaultTLB, *extendedTLB;
 } TLBInfo;

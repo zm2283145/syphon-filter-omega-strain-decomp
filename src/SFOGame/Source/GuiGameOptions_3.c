@@ -388,8 +388,8 @@ static inline void merge_flush_func_0029AD00(void) {} /* merge_units */
 
 /* merge_units: begin func_0029AD10 */
 #pragma push /* merge_units */
-typedef struct { int a; unsigned char b4, b5, b6, b7; float f8, fc, f10; int f14; unsigned char b18, b19; char p1a[2]; float f1c; int f20; } C_AD10;
-typedef struct { char pad[0x4C]; unsigned char b4c; char pad4d[0xB8 - 0x4D]; C_AD10 cfg; char pad3[0x401 - 0xDC]; unsigned char b401; } G_AD10;
+typedef struct C_AD10 { int a; unsigned char b4, b5, b6, b7; float f8, fc, f10; int f14; unsigned char b18, b19; char p1a[2]; float f1c; int f20; } C_AD10;
+typedef struct G_AD10 { char pad[0x4C]; unsigned char b4c; char pad4d[0xB8 - 0x4D]; C_AD10 cfg; char pad3[0x401 - 0xDC]; unsigned char b401; } G_AD10;
 extern C_AD10* g_OptionsRecord;
 extern int cGameOptions_GetDifferenceMask(C_AD10*, C_AD10*);
 #if 0 /* merge_units */
@@ -542,7 +542,7 @@ typedef struct SoundEventMsg {
     char partB[0xAC];
     char pad1C0[0x10];
 } SoundEventMsg;
-typedef struct { char pad[0x400]; unsigned char b400; } G_B070;
+typedef struct G_B070 { char pad[0x400]; unsigned char b400; } G_B070;
 extern char* D_0048B908;
 extern char D_004AA780[];
 extern char D_004DADF0[];
@@ -609,9 +609,9 @@ static inline void merge_flush_func_0029B070(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct V29B { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual char* v19(); };
-typedef struct { int a; unsigned char b4, b5, b6, b7; float f8, fc, f10; int f14; unsigned char b18, b19; char p1a[2]; float f1c; int f20; } C29B;
-typedef struct { char pad[0x14]; unsigned short flags; } W29B;
-typedef struct { char pad[0xA8]; W29B* fa8; char pad2[0xC]; C29B cfg; char pad3[0x324]; unsigned char b400; char pad4[0x2B]; W29B* f42c; } G29B;
+typedef struct C29B { int a; unsigned char b4, b5, b6, b7; float f8, fc, f10; int f14; unsigned char b18, b19; char p1a[2]; float f1c; int f20; } C29B;
+typedef struct W29B { char pad[0x14]; unsigned short flags; } W29B;
+typedef struct G29B { char pad[0xA8]; W29B* fa8; char pad2[0xC]; C29B cfg; char pad3[0x324]; unsigned char b400; char pad4[0x2B]; W29B* f42c; } G29B;
 extern "C" {
 extern void GuiWidget_onWake(G29B*);
 #if 0 /* merge_units */

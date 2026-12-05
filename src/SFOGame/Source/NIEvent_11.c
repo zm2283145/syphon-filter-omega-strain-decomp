@@ -92,8 +92,8 @@ static inline void merge_flush_func_0023EEA0(void) {} /* merge_units */
 
 /* merge_units: begin func_0023F350 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; unsigned char enabled; } Part;
-typedef struct {
+typedef struct Part { char pad[0xC]; unsigned char enabled; } Part;
+typedef struct Obj {
     void* vtable;
     char pad[0x98];
     Part a;

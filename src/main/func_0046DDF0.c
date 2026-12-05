@@ -6,6 +6,6 @@
 
 #include "types.h"
 
-int func_0046DDF0(void) {
+int MediusUniqueCallbackLadderList_ExtraInfoRequestHandler0(void) {
     return 40;
 }

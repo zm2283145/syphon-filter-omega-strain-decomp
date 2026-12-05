@@ -52,7 +52,7 @@ extern "C" {
 /*fc*/
                          
 int std_list_deleter_voidPtr_begin_void(...);                          
-int func_00396A90(...);                            
+int std_list_cParticleDefinitionPtr_dtor_2(...);                            
 int cLListIterator_cSkaPlaybackGroupPtr_ctor(...);                        
 int std_list_cSkaPlaybackGroupPtr_end(...);                          
 int std_list_cSkaPlaybackGroupPtr_generic_iterator_ctor(...);                      
@@ -89,7 +89,7 @@ extern "C" int func_00396910(int arg0, long long arg1) {
                 var_s0 = (char *)(F_(var_s0, 0x4, int));
         }
         if (arg0 != 0) {
-            func_00396A90(arg0, 0);
+            std_list_cParticleDefinitionPtr_dtor_2(arg0, 0);
         }
         if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
             operator_delete(arg0);

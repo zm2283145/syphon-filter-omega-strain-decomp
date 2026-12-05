@@ -13,7 +13,7 @@
 #pragma pop
 
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V_5E40;
-typedef struct { V_5E40 a; V_5E40 b; float c; float d; int e; } T_5E40;
+typedef struct T_5E40 { V_5E40 a; V_5E40 b; float c; float d; int e; } T_5E40;
 T_5E40* cDestinationParams_ctor_cDestinationParamsR(T_5E40* d, const T_5E40* s); /* gsynth: defined below */
 #pragma cplusplus on
 extern "C" {
@@ -68,7 +68,7 @@ static inline void merge_flush_func_003E5E40(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_003E5E40 */
 
-/* merge_units: begin func_003E5E80 */
+/* merge_units: begin cPlane_Set_cVectorR_cVectorR */
 #pragma push /* merge_units */
 /* GCC-style VU0 asm (operand form) lets MW schedule the p->x/y/z loads in retail order. */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
@@ -82,7 +82,7 @@ static inline float Dot3(const V4* a, const V4* b)
 static inline void MK(V4* t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 #pragma peephole off
 #pragma opt_propagation off
-void func_003E5E80(V4* out, const V4* n, const V4* p)
+void cPlane_Set_cVectorR_cVectorR(V4* out, const V4* n, const V4* p)
 {
     V4 t;
     float d = Dot3(p, n);
@@ -92,9 +92,9 @@ void func_003E5E80(V4* out, const V4* n, const V4* p)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003E5E80(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_003E5E80 */
+/* merge_units: end cPlane_Set_cVectorR_cVectorR */
 
-/* merge_units: begin func_003E5EE0 */
+/* merge_units: begin cPlane_D */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -104,12 +104,12 @@ static inline void merge_flush_func_003E5E80(void) {}
 
 #include "character_types.h"
 
-float func_003E5EE0(Character* self) {
+float cPlane_D(Character* self) {
     return self->unk0C;
 }
 static inline void merge_flush_func_003E5EE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003E5EE0 */
+/* merge_units: end cPlane_D */
 
 /* merge_units: begin cVector_Copy_WSet0_2 */
 #pragma push /* merge_units */

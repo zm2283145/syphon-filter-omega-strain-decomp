@@ -395,7 +395,7 @@ int rt_msg_client_ishutdown(void)
 /* merge_units: end func_002FC7A0 */
 
 /* merge_units: begin func_002FC928 */
-typedef struct { unsigned char on; char pad[3]; int h; } S2FC928;
+typedef struct S2FC928 { unsigned char on; char pad[3]; int h; } S2FC928;
 #if 0 /* merge_units */
 extern S2FC928 D_005297E0;
 #endif /* merge_units */
@@ -415,7 +415,7 @@ int rt_msg_client_iecho_shutdown(void)
 
 /* merge_units: begin medius_2FC970 */
 extern void *memset(void *, int, unsigned int);
-typedef struct { unsigned char flag; char pad[3]; int x4; int x8; } S2FC970;
+typedef struct S2FC970 { unsigned char flag; char pad[3]; int x4; int x8; } S2FC970;
 #if 0 /* merge_units */
 extern S2FC970 D_005297E0;
 #endif /* merge_units */

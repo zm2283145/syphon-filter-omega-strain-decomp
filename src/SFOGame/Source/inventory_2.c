@@ -17,7 +17,7 @@ int cMemMan_Deallocate();
 /* merge_units: begin func_004702A0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x28]; void* model; } Pt2_ItemDef;
+typedef struct Pt2_ItemDef { char pad[0x28]; void* model; } Pt2_ItemDef;
 extern "C" {
 extern int D_00587FF4;
 extern Pt2_ItemDef* D_00587FF8;
@@ -47,7 +47,7 @@ static inline void merge_flush_func_004702A0(void) {}
 
 /* merge_units: begin func_004703B0 */
 #pragma push /* merge_units */
-typedef struct { char p[8]; char m8[0x20]; char m28[4]; } E4703B0;
+typedef struct E4703B0 { char p[8]; char m8[0x20]; char m28[4]; } E4703B0;
 extern void* g_WeaponDatabase;
 #if 0 /* merge_units */
 extern E4703B0* D_00587FF8;

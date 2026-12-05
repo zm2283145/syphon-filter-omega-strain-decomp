@@ -9,7 +9,7 @@
 #include "types.h"
 #include "net_register_type.h"
 
-typedef struct { short a; short b; } Proto_0020E420;
+typedef struct Proto_0020E420 { short a; short b; } Proto_0020E420;
 extern int D_00582758;
 extern void cNetTerrainActivation_NetTerrainActivationCallback(void);
 

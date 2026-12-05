@@ -28,7 +28,7 @@ int strlen(const char *);
 /* merge_units: begin func_00224F30 */
 #pragma push /* merge_units */
 void* cObjective_SOBJ_convert(void* self); /* gsynth: defined below */
-typedef struct { char pad[0x10]; int id; char pad14[0x11]; unsigned char active; } ObjAct_e8;
+typedef struct ObjAct_e8 { char pad[0x10]; int id; char pad14[0x11]; unsigned char active; } ObjAct_e8;
 void cObjective_Activate(ObjAct_e8* self); /* gsynth: defined below */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -228,8 +228,8 @@ static inline void merge_flush_func_00225380(void) {}
 
 /* merge_units: begin func_002253D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x68]; int string; } Objective;
-typedef union { int i; void* p; } ScriptArg_002253D0;
+typedef struct Objective { char pad[0x68]; int string; } Objective;
+typedef union ScriptArg_002253D0 { int i; void* p; } ScriptArg_002253D0;
 
 #if 0 /* merge_units */
 extern Objective* cObjective_SOBJ_convert(void* p);
@@ -264,7 +264,7 @@ static inline void merge_flush_func_002253D0(void) {}
 /* merge_units: begin func_00225420 */
 #pragma push /* merge_units */
 typedef union ScriptArg_00225420 { int i; float f; void* p; } ScriptArg_00225420;
-typedef struct { char pad[0x80]; int failString; } Objective_00225420;
+typedef struct Objective_00225420 { char pad[0x80]; int failString; } Objective_00225420;
 #if 0 /* merge_units */
 extern Objective_00225420* cObjective_SOBJ_convert(void* object);
 #endif /* merge_units */
@@ -334,7 +334,7 @@ static inline void merge_flush_func_00225470(void) {}
 /* merge_units: begin func_002254C0 */
 #pragma push /* merge_units */
 typedef union ScriptArg_002254C0 { int i; float f; void* p; } ScriptArg_002254C0;
-typedef struct { char pad[0x70]; int addString; } Objective_002254C0;
+typedef struct Objective_002254C0 { char pad[0x70]; int addString; } Objective_002254C0;
 #if 0 /* merge_units */
 extern Objective_002254C0* cObjective_SOBJ_convert(void* object);
 #endif /* merge_units */
@@ -441,7 +441,7 @@ static inline void merge_flush_func_00225560(void) {}
 
 /* merge_units: begin func_002255B0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x4C]; int name; } Objective002255B0;
+typedef struct Objective002255B0 { char pad[0x4C]; int name; } Objective002255B0;
 #if 0 /* merge_units */
 extern Objective002255B0* cObjective_SOBJ_convert(int handle);
 #endif /* merge_units */
@@ -491,7 +491,7 @@ static inline void merge_flush_func_00225600(void) {}
 /* merge_units: begin func_00225620 */
 #pragma push /* merge_units */
 typedef union ScriptArg_00225620 { int i; float f; void* p; } ScriptArg_00225620;
-typedef struct { char pad[0x48]; int achievementId; } Objective_00225620;
+typedef struct Objective_00225620 { char pad[0x48]; int achievementId; } Objective_00225620;
 #if 0 /* merge_units */
 extern Objective_00225620* cObjective_SOBJ_convert(void* object);
 #endif /* merge_units */
@@ -585,8 +585,8 @@ static inline void merge_flush_func_00225690(void) {}
 
 /* merge_units: begin func_002256E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x26]; unsigned char type; } Objective_002256E0;
-typedef union { int i; unsigned char b; void* p; } ScriptArg_002256E0;
+typedef struct Objective_002256E0 { char pad[0x26]; unsigned char type; } Objective_002256E0;
+typedef union ScriptArg_002256E0 { int i; unsigned char b; void* p; } ScriptArg_002256E0;
 
 #if 0 /* merge_units */
 extern Objective_002256E0* cObjective_SOBJ_convert(void* p);
@@ -609,7 +609,7 @@ static inline void merge_flush_func_002256E0(void) {}
 
 /* merge_units: begin func_00225710 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x70]; int id; } cObjective_00225710;
+typedef struct cObjective_00225710 { char pad[0x70]; int id; } cObjective_00225710;
 void cObjective_Add(); /* gsynth: defined below */
 #if 0 /* merge_units */
 extern void* cObjective_SOBJ_convert(int handle);
@@ -637,14 +637,14 @@ static inline void merge_flush_func_00225710(void) {}
 /* merge_units: begin func_00225740 */
 #pragma push /* merge_units */
 void* cObjectiveMan_SOBJ_convert(void* self); /* gsynth: defined below */
-typedef struct { char pad0[0xC]; int owner; } Obj_227A90;
+typedef struct Obj_227A90 { char pad0[0xC]; int owner; } Obj_227A90;
 void cObjectiveMan_SetDisplayLabel(void* mgr, char* key, Obj_227A90* obj, int quiet); /* gsynth: defined below */
 #pragma push
 #pragma cplusplus on
 struct ObjBase_227C60 {
     virtual void Destroy(int flags);
 };
-typedef struct {
+typedef struct ObjMan_227C60 {
     char pad0[0xB0];
     ObjBase_227C60* objs[32][32];
     ObjBase_227C60* extra[32];
@@ -771,11 +771,11 @@ static inline void merge_flush_func_002258C0(void) {}
 #pragma push /* merge_units */
 void cObjectiveMan_SetPartialSuccess(int d0, int arg1, int arg2); /* gsynth: defined below */
 void cObjectiveMan_SucceedPart(void* self, void* obj); /* gsynth: defined below */
-typedef struct { char p[0x4C]; int kind; } Act225FA0;
+typedef struct Act225FA0 { char p[0x4C]; int kind; } Act225FA0;
 void cObjectiveMan_Succeed(void* self, void* obj, Act225FA0* actor); /* gsynth: defined below */
-typedef struct { char pad[0x4C]; int type; } E7FActor;
+typedef struct E7FActor { char pad[0x4C]; int type; } E7FActor;
 void cObjectiveMan_Fail(void* self, void* obj, E7FActor* actor); /* gsynth: defined below */
-typedef struct {
+typedef struct C1Man_2273 {
     char p0[0xA4];
     int cur;
     char pA8[0xB0 - 0xA8];
@@ -784,8 +784,8 @@ typedef struct {
     int counts[32];
 } C1Man_2273;
 void cObjectiveMan_StartStage(C1Man_2273* m, int stage, int quiet); /* gsynth: defined below */
-typedef struct { char p[0x20]; int id; } C1Obj_2275;
-typedef struct {
+typedef struct C1Obj_2275 { char p[0x20]; int id; } C1Obj_2275;
+typedef struct C1Man_2275 {
     char p0[0xB0];
     C1Obj_2275* lists[32][32];
     C1Obj_2275* extra[32];
@@ -1022,7 +1022,7 @@ struct ObjBase_227450 {
     char pad04[0x28];
     int kind;
 };
-typedef struct {
+typedef struct ObjMan_227450 {
     char pad0[0xB0];
     ObjBase_227450* objs[33][32];
     int counts[32];
@@ -1030,8 +1030,8 @@ typedef struct {
 } ObjMan_227450;
 extern "C" void cObjectiveMan_RemoveObjective(ObjMan_227450* m, ObjBase_227450* o, int f); /* gsynth: defined below */
 #pragma pop
-typedef struct { char p[0xAC]; unsigned char bAC; } Man225CF0;
-typedef struct { char p[0x2C]; unsigned char kind; char p2D[3]; int stage; int id; } Ev225CF0;
+typedef struct Man225CF0 { char p[0xAC]; unsigned char bAC; } Man225CF0;
+typedef struct Ev225CF0 { char p[0x2C]; unsigned char kind; char p2D[3]; int stage; int id; } Ev225CF0;
 extern int D_005436B0;
 int* cMessage_Name(void* ev);
 void cObjectiveMan_DisplayObjectiveScreen(); /* gsynth: defined below */
@@ -1075,9 +1075,9 @@ static inline void merge_flush_func_00225CF0(void) {}
 
 /* merge_units: begin func_00225DF0 */
 #pragma push /* merge_units */
-typedef struct { void* vt; } ObjEv225EA0;
+typedef struct ObjEv225EA0 { void* vt; } ObjEv225EA0;
 ObjEv225EA0* cNetObjectiveMsg_dtor(ObjEv225EA0* self, short flag); /* gsynth: defined below */
-typedef struct { char pad[0x28]; char total; char count; } Obj00228BE0;
+typedef struct Obj00228BE0 { char pad[0x28]; char total; char count; } Obj00228BE0;
 void cObjective_SetPartialSuccess(Obj00228BE0* self, int n); /* gsynth: defined below */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
@@ -1175,7 +1175,7 @@ struct Obj8C30 {
 };
 extern "C" void cObjective_SucceedPart(Obj8C30* self); /* gsynth: defined below */
 #pragma pop
-typedef struct { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[0xB]; unsigned char b2C; char p2D[3]; int f30; char p34[0x1C]; } Msg225F00;
+typedef struct Msg225F00 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[0xB]; unsigned char b2C; char p2D[3]; int f30; char p34[0x1C]; } Msg225F00;
 #if 0 /* merge_units */
 extern char D_0051F0B0[];
 #endif /* merge_units */
@@ -1236,9 +1236,9 @@ static inline void merge_flush_func_00225F00(void) {}
 /* merge_units: begin func_00225FA0 */
 #pragma push /* merge_units */
 int cObjectiveMan_GetSucceededObjectives(void* a, void* b, void* c, unsigned char flag); /* gsynth: defined below */
-typedef struct { char pad0[0xA4]; int cur; char pad1[0x1130-0xA8]; int counts[32]; int total; } ObjManD4;
+typedef struct ObjManD4 { char pad0[0xA4]; int cur; char pad1[0x1130-0xA8]; int counts[32]; int total; } ObjManD4;
 int cObjectiveMan_GetObjectiveCount(ObjManD4* m); /* gsynth: defined below */
-typedef struct { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[0xB]; unsigned char b2C; char p2D[3]; int f30; char p34[0x1C]; } Msg225FA0;
+typedef struct Msg225FA0 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[0xB]; unsigned char b2C; char p2D[3]; int f30; char p34[0x1C]; } Msg225FA0;
 #if 0 /* merge_units */
 extern char D_0051F0B0[];
 #endif /* merge_units */
@@ -1325,9 +1325,9 @@ static inline void merge_flush_func_00225FA0(void) {}
 
 /* merge_units: begin func_002260F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; unsigned char state; char pad2[0x5B]; int notify; } Objective_228DC0;
+typedef struct Objective_228DC0 { char pad[0x24]; unsigned char state; char pad2[0x5B]; int notify; } Objective_228DC0;
 void cObjective_Fail(Objective_228DC0* o); /* gsynth: defined below */
-typedef struct {
+typedef struct E7FMsg {
     void* vtable;
     char base[0x18];
     int f1C;
@@ -1423,7 +1423,7 @@ static inline void merge_flush_func_002261C0(void) {}
 
 /* merge_units: begin func_00226200 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct ObjEnt {
     char pad0[0x24];
     signed char state;
     unsigned char active;
@@ -1432,17 +1432,17 @@ typedef struct {
     char* name;
 } ObjEnt;
 
-typedef struct {
+typedef struct FontMgr {
     char pad0[0x280];
     int fonts[1];
 } FontMgr;
 
-typedef struct {
+typedef struct ObjMgrHdr {
     char pad0[0xB0];
     ObjEnt* lists[1];
 } ObjMgrHdr;
 
-typedef struct {
+typedef struct ObjMgr {
     char pad0[0xA4];
     int cur;
     char pad_a8[0x10B0 - 0xA8];
@@ -1496,7 +1496,7 @@ static inline void merge_flush_func_00226200(void) {}
 
 /* merge_units: begin func_002262F0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct ObjEnt_002262F0 {
     char pad0[0x24];
     signed char state;
     unsigned char active;
@@ -1504,12 +1504,12 @@ typedef struct {
     char* name;
 } ObjEnt_002262F0;
 
-typedef struct {
+typedef struct ObjMgrHdr_002262F0 {
     char pad0[0xB0];
     ObjEnt_002262F0* lists[1];
 } ObjMgrHdr_002262F0;
 
-typedef struct {
+typedef struct ObjMgr_002262F0 {
     char pad0[0xA4];
     int cur;
     char pad_a8[0x10B0 - 0xA8];
@@ -1753,13 +1753,13 @@ static inline void merge_flush_func_00226D60(void) {}
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
-typedef struct {
+typedef struct Obj_227170 {
     char pad0[0x24];
     signed char state;
     unsigned char flag25;
     signed char kind;
 } Obj_227170;
-typedef struct {
+typedef struct Man_227170 {
     char p0[0xA4];
     int cur;
     char pA8[0xB0 - 0xA8];
@@ -1891,7 +1891,7 @@ static inline void merge_flush_func_00227170(void) {}
 
 /* merge_units: begin func_00227330 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct C1Msg_2273 {
     void* vtbl;
     char pad04[0x18];
     int size;
@@ -2137,7 +2137,7 @@ static inline void merge_flush_func_00227880(void) {}
 
 /* merge_units: begin func_002278D0 */
 #pragma push /* merge_units */
-typedef struct { float r, g, b, a; } ColorF;
+typedef struct ColorF { float r, g, b, a; } ColorF;
 void ObjectiveColor_SetRgba(ColorF* out, int r, int g, int b, float a); /* gsynth: defined below */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -2277,7 +2277,7 @@ static inline void merge_flush_func_002279B0(void) {}
 /* merge_units: begin func_002279D0 */
 #pragma push /* merge_units */
 void Global_SetObjectiveColor(int r, int g, int b, float a); /* gsynth: defined below */
-typedef union { int i; float f; } ScriptArg_002279D0;
+typedef union ScriptArg_002279D0 { int i; float f; } ScriptArg_002279D0;
 
 #if 0 /* merge_units */
 extern void Global_SetObjectiveColor(int objective, int a, int b, float c);
@@ -2346,7 +2346,7 @@ static inline void merge_flush_func_00227A40(void) {}
 
 /* merge_units: begin func_00227A90 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } Msg_227A90;
+typedef struct Msg_227A90 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } Msg_227A90;
 extern int D_005721A8;
 extern int D_00494178;
 #if 0 /* merge_units */
@@ -2504,7 +2504,7 @@ static inline void merge_flush_func_00227C60(void) {}
 
 /* merge_units: begin func_00227E60 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; } ObjMan00227E60;
+typedef struct ObjMan00227E60 { void* vtable; } ObjMan00227E60;
 extern unsigned char cObjectiveMan_HandleMessage();
 #if 0 /* merge_units */
 extern int cObjectiveMan_getSOBJClassId();
@@ -2556,7 +2556,7 @@ static inline void merge_flush_func_00227E60(void) {}
 /* merge_units: begin func_00227ED0 */
 #pragma push /* merge_units */
 #pragma inline_depth(10)
-typedef struct {
+typedef struct ObjMan_7ED0 {
     char* vt; char pad4[8]; int idC; int id10; unsigned char b14; char pad15[0xF]; unsigned char b24; char pad25[0x7F];
     int fA4; int fA8; unsigned char bAC; char padAD[0x1130 - 0xAD]; int arr[0x20]; int f11B0;
 } ObjMan_7ED0;
@@ -2603,7 +2603,7 @@ static inline void merge_flush_func_00227ED0(void) {}
 #pragma cplusplus on
 
 typedef struct Tracked { char pad[0xC]; int serial; } Tracked;
-typedef struct { Tracked* obj; int serial; } WeakRef;
+typedef struct WeakRef { Tracked* obj; int serial; } WeakRef;
 
 extern "C" {
 int cHudTargetManager_RemoveObjective(void*, int*);
@@ -3030,7 +3030,7 @@ static inline void merge_flush_func_00228DC0(void) {}
 
 /* merge_units: begin func_00228E10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2C]; unsigned char kind; char p1[3]; int arg; int id; char name[4]; } Ev228E10;
+typedef struct Ev228E10 { char pad[0x2C]; unsigned char kind; char p1[3]; int arg; int id; char name[4]; } Ev228E10;
 #if 0 /* merge_units */
 extern int* cMessage_Name(Ev228E10*);
 #endif /* merge_units */
@@ -3172,7 +3172,7 @@ static inline void merge_flush_func_00228FE0(void) {}
 
 /* merge_units: begin func_00229000 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct ObjActMsg_e8 {
     void* vtable;
     char base[0x18];
     int flags;      /* 0x1C */
@@ -3237,8 +3237,8 @@ extern "C" VtableObject* cActivateMsg_dtor(VtableObject* self, short deleteFlag)
 
 /* merge_units: begin func_00229100 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char data[0x2C]; } Visitor;
-typedef struct { char pad[0x10]; void* target; char pad2[0x11]; unsigned char active; } Objective_00229100;
+typedef struct Visitor { void* vtable; char data[0x2C]; } Visitor;
+typedef struct Objective_00229100 { char pad[0x10]; void* target; char pad2[0x11]; unsigned char active; } Objective_00229100;
 extern char D_00572198[];
 extern char D_004E0E80[];
 #if 0 /* merge_units */

@@ -439,7 +439,7 @@ struct AxisAng { float x, y, z, a; } __attribute__((aligned(16)));
 struct Mtx { QuatF r[4]; };
 struct M44 { QuatF r[4]; M44() {} M44(const M44&); };
 struct Q58 { float x, y, z, w; Q58() {} Q58(const Q58&); } __attribute__((aligned(16)));
-typedef struct { char pad[0xD84]; int d84; } CamD84;
+typedef struct CamD84 { char pad[0xD84]; int d84; } CamD84;
 class VCam { public:
     virtual void s0();
     virtual void s1();

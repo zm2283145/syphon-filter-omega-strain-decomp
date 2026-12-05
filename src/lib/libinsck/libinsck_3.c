@@ -34,12 +34,12 @@ int sceInsockSetFreeFunction(int a0) {
 /* merge_units: end libinsck_358138 */
 
 /* merge_units: begin libinsck_358158 */
-typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam8158;
+typedef struct SemaParam8158 { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam8158;
 extern int CreateSema(SemaParam8158 *);
 extern int WaitSema(int);
 unsigned int D_00492CC8[1] = { 0xFFFFFFFF };
 
-int func_00358158(void)
+int sceInsock_block(void)
 {
     SemaParam8158 p;
     int r;
@@ -86,7 +86,7 @@ extern int unblock(void);
 #endif /* merge_units */
 #define unblock() (unblock()) /* merge_units */
 
-extern int func_00358158(void);
+extern int sceInsock_block(void);
 extern int GetThreadId(void);
 extern int sceLibnetInitialize(void *, unsigned int, int, int);
 
@@ -94,7 +94,7 @@ N81E0 *thread_enter(int flag)
 {
     int tid = GetThreadId();
     N81E0 *n;
-    if (func_00358158() < 0) return 0;
+    if (sceInsock_block() < 0) return 0;
     for (n = D_00492CD0; n; n = n->next) {
         if (tid == n->tid) goto out;
     }

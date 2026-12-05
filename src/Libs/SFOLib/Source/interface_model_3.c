@@ -7,8 +7,8 @@
 /* merge_units: begin func_003ED250 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { __int128 r[4]; } M_D250;
-typedef struct { char pad[0xA74]; int top; char flag; char pad2[7]; M_D250 m[8]; } S_D250;
+typedef struct M_D250 { __int128 r[4]; } M_D250;
+typedef struct S_D250 { char pad[0xA74]; int top; char flag; char pad2[7]; M_D250 m[8]; } S_D250;
 void XLib_SetView(S_D250* s, M_D250* src) {
     M_D250* d; __int128 qa, qb; int one;
     int t = s->top;
@@ -31,8 +31,8 @@ static inline void merge_flush_func_003ED250(void) {} /* merge_units */
 
 /* merge_units: begin func_003ED290 */
 #pragma push /* merge_units */
-typedef struct { __int128 r[4]; } M_D290;
-typedef struct { char pad[0xA74]; int top; char flag; char pad2[7]; M_D290 m[8]; } S_D290;
+typedef struct M_D290 { __int128 r[4]; } M_D290;
+typedef struct S_D290 { char pad[0xA74]; int top; char flag; char pad2[7]; M_D290 m[8]; } S_D290;
 void XLib_PushView(S_D290* s) {
     M_D290* d; M_D290* p; __int128 qa; __int128 qb; S_D290* b;
     int t = s->top; p = &s->m[t];

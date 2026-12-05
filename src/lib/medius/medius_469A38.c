@@ -1,5 +1,5 @@
-typedef struct { char pad[0xB8]; int fB8; } P;
-typedef struct { int f0; void (*f4)(void); char f8[0x18]; } S;
+typedef struct P { char pad[0xB8]; int fB8; } P;
+typedef struct S { int f0; void (*f4)(void); char f8[0x18]; } S;
 extern short D_00497CC0;
 extern int D_00497CC4;
 int D_00497D34 = 0;

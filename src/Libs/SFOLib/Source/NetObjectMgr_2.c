@@ -19,7 +19,7 @@ cGOBJ* nGobjManager_LookupGOBJ_cObjectIdR(const GobjId* id);
 void std_tree_pair_int_value_compare_find_uintR(PendingTransferIterator* result, RbTree* tree, const GobjId* id);
 PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree);
 void cAssocArray_int_cMessagePtr_Iterator_ctor(PendingTransferIterator* result, const PendingTransferIterator& source);
-void func_0042F2C0(RbTree* tree, const PendingTransferIterator& position);
+void std_tree_pair_int_value_compare_erase_tree_6(RbTree* tree, const PendingTransferIterator& position);
 int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, TransferMessage* message, int flags, short peer);
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 void cNetObjectMgr_TerrainActivation(cGOBJ* object);
@@ -62,7 +62,7 @@ static inline void erase_pending(PendingTransferNode* node)
 {
     PendingTransferIterator position;
     position.node = node;
-    func_0042F2C0(&D_005826E0, position);
+    std_tree_pair_int_value_compare_erase_tree_6(&D_005826E0, position);
 }
 
 /* Send queued or newly created transfer state, then update the object's transfer status. */

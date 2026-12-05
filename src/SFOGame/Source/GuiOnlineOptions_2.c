@@ -25,7 +25,7 @@ static inline void merge_flush_func_002A97E0(void) {} /* merge_units */
 
 /* merge_units: begin func_002A97F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x8C]; void* x8C; int x90; int pad94; int pad98; int x9C; } S2A97F0;
+typedef struct S2A97F0 { char pad[0x8C]; void* x8C; int x90; int pad94; int pad98; int x9C; } S2A97F0;
 extern int GuiTextListWidget_GetItemId(int a, int b);
 extern char* GuiTextListWidget_GetItemText(int a, int b);
 extern void GuiTextWidget_SetText(void* w, char* text, int f);
@@ -241,8 +241,8 @@ static inline void merge_flush_func_002A9A20(void) {} /* merge_units */
 
 /* merge_units: begin func_002A9B50 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1C]; } M2A9B50;
-typedef struct { char pad0[0x80]; unsigned char active; char pad81[0xA0 - 0x81]; M2A9B50 mA0; } S2A9B50;
+typedef struct M2A9B50 { char pad[0x1C]; } M2A9B50;
+typedef struct S2A9B50 { char pad0[0x80]; unsigned char active; char pad81[0xA0 - 0x81]; M2A9B50 mA0; } S2A9B50;
 extern void* cDME_GetLobby(void);
 
 extern void SFOLobby_ServerScreenExit(void* p);

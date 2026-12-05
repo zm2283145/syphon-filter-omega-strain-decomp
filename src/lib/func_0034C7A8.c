@@ -1,6 +1,6 @@
 extern void *memset(void *d, int c, unsigned int n);
 extern int Libc_Sscanf(const char *s, const char *fmt, ...);
-typedef struct { int family; unsigned char addr[4]; int pad[2]; } NetAddr_7A8;
+typedef struct NetAddr_7A8 { int family; unsigned char addr[4]; int pad[2]; } NetAddr_7A8;
 int sceBInetIP2Address(NetAddr_7A8 *ip, char *str)
 {
     int a, b, c, d;

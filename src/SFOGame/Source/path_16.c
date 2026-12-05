@@ -9,9 +9,9 @@
 #include "types.h"
 
 typedef struct N_1FA0 { struct N_1FA0* prev; struct N_1FA0* next; int pad8; int padC; int a; int b; int fa; int fb; } N_1FA0;
-typedef struct { char pad[0x64]; int flags; } Obj_1FA0;
-typedef struct { int pad[2]; Obj_1FA0** items; } Reg_1FA0;
-typedef struct { char pad[0x18]; N_1FA0* first; int pad1c; N_1FA0 end; } S_1FA0;
+typedef struct Obj_1FA0 { char pad[0x64]; int flags; } Obj_1FA0;
+typedef struct Reg_1FA0 { int pad[2]; Obj_1FA0** items; } Reg_1FA0;
+typedef struct S_1FA0 { char pad[0x18]; N_1FA0* first; int pad1c; N_1FA0 end; } S_1FA0;
 extern Reg_1FA0* D_004FFBE0;
 void cNodeRequest_SetCompanionNodeLOSResultForRestOfList(S_1FA0* self, int id, unsigned char v)
 {

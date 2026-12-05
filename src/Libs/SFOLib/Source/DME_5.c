@@ -75,7 +75,7 @@ static inline void merge_flush_func_00429CB0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "net_local_id.h"
 
-typedef struct { void* vt; char base[0x18]; int size; char pad20[4]; int value; char rest[0x30 - 0x28]; } NetLevelInfoMsg;
+typedef struct NetLevelInfoMsg { void* vt; char base[0x18]; int size; char pad20[4]; int value; char rest[0x30 - 0x28]; } NetLevelInfoMsg;
 extern char D_004E1180[]; /* NetLevelInfoMsg vtable */
 extern char D_005839A0[]; /* message type key "NetLevelInfoMsg" */
 extern char D_004BF9B0[]; /* "DME.cc" */

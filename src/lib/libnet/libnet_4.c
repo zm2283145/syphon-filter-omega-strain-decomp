@@ -23,7 +23,7 @@ int libnetb_send_echo(int a, unsigned short v, int c, int *out, int *err)
 /* merge_units: end func_0034CF00 */
 
 /* merge_units: begin func_0034CF80 */
-typedef struct { int f0; int f4; int f8; int size; int h10; int p14; int h18; int p1C; int f20; int f24; } NetPool_F80;
+typedef struct NetPool_F80 { int f0; int f4; int f8; int size; int h10; int p14; int h18; int p1C; int f20; int f24; } NetPool_F80;
 extern int rt_memory_align_alloc_init_zero(int *h, int size, int align);
 extern int rt_memory_free(int *h);
 int libnetb_alloc_bufs(NetPool_F80 *o)

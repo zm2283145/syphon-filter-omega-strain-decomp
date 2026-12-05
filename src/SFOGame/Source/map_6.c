@@ -260,9 +260,9 @@ static inline void merge_flush_func_0026D620(void) {}
 
 /* merge_units: begin func_0026D6D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int c; } C_D6D0;
-typedef struct { char pad[0x30]; C_D6D0* p30; } B_D6D0;
-typedef struct { char pad[0x60]; int t60; int t64; char pad68[8]; __int128 q70; __int128 q80; char pad90[4]; int x94; } A_D6D0;
+typedef struct C_D6D0 { char pad[0xC]; int c; } C_D6D0;
+typedef struct B_D6D0 { char pad[0x30]; C_D6D0* p30; } B_D6D0;
+typedef struct A_D6D0 { char pad[0x60]; int t60; int t64; char pad68[8]; __int128 q70; __int128 q80; char pad90[4]; int x94; } A_D6D0;
 #if 0 /* merge_units */
 extern B_D6D0* g_LocalPlayer;
 #endif /* merge_units */

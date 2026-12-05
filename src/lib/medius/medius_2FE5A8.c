@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_002FE5A8 */
-typedef struct { char p[0x3C]; void *h3C; char q[0x38]; void *conn[2]; } S2FE5A8;
+typedef struct S2FE5A8 { char p[0x3C]; void *h3C; char q[0x38]; void *conn[2]; } S2FE5A8;
 extern unsigned char D_004908EC;
 extern unsigned short D_004908F0;
 extern S2FE5A8 **D_004908F4;
@@ -40,7 +40,7 @@ int rt_msg_client_free_connection_index(unsigned short id)
 
 /* merge_units: begin func_002FE720 */
 typedef struct C2FE720 { char pad[6]; unsigned short id; } C2FE720;
-typedef struct {
+typedef struct O2FE720 {
     unsigned short id; short pad;
     int f4;
     unsigned int f8;

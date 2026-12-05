@@ -7,8 +7,8 @@
 /* merge_units: begin func_002C65E0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x24]; int a; int b; float x; float y; float z; int c; int d; } Msg;
-typedef struct { int h0, h1; int a; int b; float x; float y; float z; int c; int d; } Buf;
+typedef struct Msg { char pad[0x24]; int a; int b; float x; float y; float z; int c; int d; } Msg;
+typedef struct Buf { int h0, h1; int a; int b; float x; float y; float z; int c; int d; } Buf;
 extern int D_0051EE60;
 extern int Event_PackHeader(Msg* m, int p1, int* type, int p3, int p4, unsigned int size, void* buf);
 /* Serialises the message's fields into buf; returns the size written (0x24) or -1. */

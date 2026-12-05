@@ -112,9 +112,9 @@ static inline void merge_flush_func_0017F2E0(void) {}
 
 /* merge_units: begin func_0017F330 */
 #pragma push /* merge_units */
-typedef struct { char b[0x18]; } Curve;
-typedef struct { char b[0x10]; } CurveBinding;
-typedef struct {
+typedef struct Curve { char b[0x18]; } Curve;
+typedef struct CurveBinding { char b[0x10]; } CurveBinding;
+typedef struct Obj17F {
     void* vtable;
     float min;
     float cur;

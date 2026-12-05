@@ -1,7 +1,7 @@
 #include "types.h"
 
-typedef struct { char tag; } Alloc;
-typedef struct { int unk0; int count; char* data; } ByteVec;
+typedef struct Alloc { char tag; } Alloc;
+typedef struct ByteVec { int unk0; int count; char* data; } ByteVec;
 
 extern void std_vector_pod_eRequirementState_init(ByteVec* self, char* begin, char* end, Alloc alloc);
 

@@ -48,7 +48,7 @@ int NetSetDefaultInitializeParams(int *p)
 /* merge_units: end func_002E9480 */
 
 /* merge_units: begin func_002E94E0 */
-typedef struct { int f0; int f4; } Res;
+typedef struct Res { int f0; int f4; } Res;
 extern unsigned char D_0048C4D7, D_0048C4DC;
 extern unsigned int D_0048C4D8;
 extern char D_005253F0[];

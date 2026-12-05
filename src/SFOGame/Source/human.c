@@ -59,10 +59,10 @@ static inline void merge_flush_func_00184BE0(void) {}
 
 /* merge_units: begin func_00184BF0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x4C]; unsigned char ok; char pad4D[3]; } T_184BF0;
+typedef struct T_184BF0 { char pad[0x4C]; unsigned char ok; char pad4D[3]; } T_184BF0;
 extern T_184BF0 SecondaryStateTable[];
-typedef struct { char pad[0x310]; unsigned char a; unsigned char b; } P_184BF0;
-typedef struct { char pad[0x3314]; P_184BF0* p; } O_184BF0;static inline T_184BF0* Get_184BF0(int i) { return &SecondaryStateTable[i]; }
+typedef struct P_184BF0 { char pad[0x310]; unsigned char a; unsigned char b; } P_184BF0;
+typedef struct O_184BF0 { char pad[0x3314]; P_184BF0* p; } O_184BF0;static inline T_184BF0* Get_184BF0(int i) { return &SecondaryStateTable[i]; }
 int cHuman_IsAimed(O_184BF0* o) { P_184BF0* p = o->p; if (p) { return Get_184BF0(p->a)->ok != 0 && Get_184BF0(p->b)->ok != 0; } return 0; }
 static inline void merge_flush_func_00184BF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -93,8 +93,8 @@ static inline void merge_flush_func_00184C60(void) {}
 
 /* merge_units: begin func_00184C80 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x32]; unsigned char b32; } Sub32;
-typedef struct { char pad[0x3584]; Sub32* sub; } Obj3584;
+typedef struct Sub32 { char pad[0x32]; unsigned char b32; } Sub32;
+typedef struct Obj3584 { char pad[0x3584]; Sub32* sub; } Obj3584;
 
 /* Returns sub->b32, or 0 if there is no sub object. */
 unsigned char cHuman_GetStatus(Obj3584* self)
@@ -150,7 +150,7 @@ static inline void merge_flush_func_00184CC0(void) {}
 /* merge_units: begin func_00184CE0 */
 #pragma push /* merge_units */
 /* cHuman_Shock: stun countdown; when expired, notify, play sound and send death state */
-typedef struct { char d[0x9C]; } Pt1StStr;
+typedef struct Pt1StStr { char d[0x9C]; } Pt1StStr;
 typedef struct {
     void* vt;
     char pad4[0x1C];
@@ -160,7 +160,7 @@ typedef struct {
     Pt1StStr s114;
     char pad1B0[0x10];
 } __attribute__((aligned(16))) Pt1StSnd;
-typedef struct {
+typedef struct Pt1StShockMsg {
     void* vt;
     char pad4[0x20];
     char flag;
@@ -168,7 +168,7 @@ typedef struct {
     float time;
     float arg;
 } Pt1StShockMsg;
-typedef struct {
+typedef struct Pt1StStateMsg {
     void* vt;
     char pad4[0x1C];
     char immediate;

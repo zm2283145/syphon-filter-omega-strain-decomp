@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 #include "npc_auth.h"
-typedef struct { char pad[0x30]; void* net; } Npc3D00;
-typedef struct { char pad[0xC]; int id; } Arg3D00;
+typedef struct Npc3D00 { char pad[0x30]; void* net; } Npc3D00;
+typedef struct Arg3D00 { char pad[0xC]; int id; } Arg3D00;
 void cNetNPC_ResendNewAwarenessMessage(Npc3D00* o, Arg3D00* a)
 {
     int id = -1;
@@ -23,7 +23,7 @@ static inline void merge_flush_func_002D3D00(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3D30 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc3D30;
+typedef struct Npc3D30 { char pad[0x30]; void* net; } Npc3D30;
 extern void cNPC_AddAwarenessOfPlayers(Npc3D30* o);
 void cNetNPC_AddAwarenessOfPlayers(Npc3D30* o)
 {
@@ -37,8 +37,8 @@ static inline void merge_flush_func_002D3D30(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3DA0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; char pad2[0x178]; void* body; } Npc3DA0;
-typedef struct { char pad[0xC]; int id; } Arg3DA0;
+typedef struct Npc3DA0 { char pad[0x30]; void* net; char pad2[0x178]; void* body; } Npc3DA0;
+typedef struct Arg3DA0 { char pad[0xC]; int id; } Arg3DA0;
 extern void cAITarget_RemoveAwareness(void* body, Arg3DA0* a);
 void cNetNPC_RemoveAwareness(Npc3DA0* o, Arg3DA0* a)
 {
@@ -52,8 +52,8 @@ static inline void merge_flush_func_002D3DA0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3E20 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; char pad2[0x178]; void* body; } Npc3E20;
-typedef struct { char pad[0xC]; int id; } Arg3E20;
+typedef struct Npc3E20 { char pad[0x30]; void* net; char pad2[0x178]; void* body; } Npc3E20;
+typedef struct Arg3E20 { char pad[0xC]; int id; } Arg3E20;
 extern void cAITarget_AddAwareness(void* body, Arg3E20* a, int f, float t);
 void cNetNPC_AddAwareness(Npc3E20* o, Arg3E20* a)
 {
@@ -67,7 +67,7 @@ static inline void merge_flush_func_002D3E20(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3EB0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc3EB0;
+typedef struct Npc3EB0 { char pad[0x30]; void* net; } Npc3EB0;
 extern void cNPC_ResumeAIMode(Npc3EB0* o);
 void cNetNPC_ResumeAIMode(Npc3EB0* o)
 {
@@ -81,7 +81,7 @@ static inline void merge_flush_func_002D3EB0(void) {} /* merge_units */
 
 /* merge_units: begin cNetNPC_SetTeam */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* net; } Npc3F20;
+typedef struct Npc3F20 { char pad[0x30]; void* net; } Npc3F20;
 extern void cAI_SetTeam(Npc3F20* o, int v);
 void cNetNPC_SetTeam(Npc3F20* o, int v)
 {
@@ -110,8 +110,8 @@ static inline void merge_flush_func_002D3FA0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D3FB0 */
 #pragma push /* merge_units */
-typedef struct { char pad[8]; int id; } Ref3FB0;
-typedef struct { char pad[0x1E0]; Ref3FB0* target; } Obj3FB0;
+typedef struct Ref3FB0 { char pad[8]; int id; } Ref3FB0;
+typedef struct Obj3FB0 { char pad[0x1E0]; Ref3FB0* target; } Obj3FB0;
 extern void* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 void* cNetNPC_GetTargetGobj(Obj3FB0* o)
 {
@@ -318,14 +318,14 @@ public:
     unsigned char done;
 };
 
-typedef struct {
+typedef struct Msg_4460 {
     void* vtable; void* type; unsigned int magic; unsigned int time; int unk10; void* target;
     unsigned int stampKind; int flags; unsigned char kind; unsigned char pad21[3];
     Actor_4460* actor;
     unsigned char flag;
 } Msg_4460;
 
-typedef struct { char pad[4]; unsigned int magic; } Obj_4460;
+typedef struct Obj_4460 { char pad[4]; unsigned int magic; } Obj_4460;
 
 extern "C" {
 extern char D_004A4A68[];

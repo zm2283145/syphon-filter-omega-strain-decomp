@@ -35,7 +35,7 @@ static inline void merge_flush_func_004343E0(void) {}
 
 /* merge_units: begin func_00434440 */
 #pragma push /* merge_units */
-typedef struct { char pad[4]; unsigned char state; } E4440;
+typedef struct E4440 { char pad[4]; unsigned char state; } E4440;
 extern int cNPCInfoObject_Setup(int a);
 #if 0 /* merge_units */
 extern E4440* cNPCInfoObject_Find(int key, int b);

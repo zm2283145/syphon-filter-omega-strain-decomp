@@ -38,7 +38,7 @@ static inline void merge_flush_func_0037B2C0(void) {}
 
 /* merge_units: begin func_0037B2F0 */
 #pragma push /* merge_units */
-typedef struct { int a; int b; int kind; } Request3;
+typedef struct Request3 { int a; int b; int kind; } Request3;
 extern void std_list_deleter_tDataDelRec_insert(int* out, void* list, void** slot, Request3* req);
 
 /* Builds a kind-2 request (a, b) and submits it to the list at +0x1108 with slot +0x110C. */

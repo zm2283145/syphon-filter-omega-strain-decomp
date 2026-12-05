@@ -323,7 +323,7 @@ static inline int read32(void)
     return lo + ((unsigned short)read16() << 16);
 }
 
-typedef struct { char pad[0x20]; unsigned char received; char pad21[3]; int a; int b; char item[1]; } cInventoryMsg;
+typedef struct cInventoryMsg { char pad[0x20]; unsigned char received; char pad21[3]; int a; int b; char item[1]; } cInventoryMsg;
 extern void cNetMsg_GetGOBJ(void* item);
 extern void QueueMessage_cMessageR_cSystemP_int(cInventoryMsg* msg, void* target, int flags);
 
@@ -356,7 +356,7 @@ static inline void write32(int v)
     write16(v >> 16);
 }
 
-typedef struct { char pad[0x24]; int a; int b; void* item; } cInventoryMsg_00258600;
+typedef struct cInventoryMsg_00258600 { char pad[0x24]; int a; int b; void* item; } cInventoryMsg_00258600;
 extern void cNetMsg_PutGOBJ(void* item);
 
 /* cInventoryMsg virtual 4: serializes the item, then writes two 32-bit values. */
@@ -373,7 +373,7 @@ static inline void merge_flush_func_00258600(void) {}
 
 /* merge_units: begin func_00258770 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char data[0x2C]; } Visitor; /* 0x30-byte stack object */
+typedef struct Visitor { void* vtable; char data[0x2C]; } Visitor; /* 0x30-byte stack object */
 extern char D_004F7EE0[];
 extern char D_004DC460[]; /* visitor vtable */
 extern char D_004DCF10[]; /* base vtable */
@@ -476,7 +476,7 @@ static inline void writeFloat(float f)
     write32(*(int*)&f);
 }
 
-typedef struct { char pad[0x24]; int a; int b; void* crate; } cCrateInteractMsg;
+typedef struct cCrateInteractMsg { char pad[0x24]; int a; int b; void* crate; } cCrateInteractMsg;
 #if 0 /* merge_units */
 extern void cNetMsg_PutGOBJ(void* crate);
 #endif /* merge_units */

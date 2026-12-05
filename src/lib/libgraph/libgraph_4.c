@@ -9,7 +9,7 @@
 
 /* Library code: matches with EE-GCC 2.95 -O2 (check.py --gcc). */
 
-typedef struct { char pad[0x10]; unsigned int limit; } Ctx;
+typedef struct Ctx { char pad[0x10]; unsigned int limit; } Ctx;
 extern void WatchDma(Ctx* ctx, unsigned int value, int arg);
 
 /* Mode 1: returns whether ctx->limit < value; otherwise calls WatchDma(ctx, value, arg) and returns 0. */

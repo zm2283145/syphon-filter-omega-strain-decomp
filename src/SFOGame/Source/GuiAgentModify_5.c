@@ -71,7 +71,7 @@ static inline void merge_flush_func_003428D0(void) {}
 #pragma push /* merge_units */
 extern int g_Pad0HeldMask;
 
-typedef struct {
+typedef struct Obj {
     char pad0[0xCC];
     float angle;
     char padD0[0xE0 - 0xD0];
@@ -183,11 +183,11 @@ static inline void merge_flush_func_00342E80(void) {} /* merge_units */
 
 /* merge_units: begin func_00342F00 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short a14; } W342F00;
-typedef struct { char pad[0x78]; W342F00* a78; char pad7C[0xDC]; unsigned char a158; } S342F00;
-typedef struct { char pad[0x2F]; unsigned char a2F; } G342F00;
-typedef struct { char pad[0x68]; unsigned int a68; } M342F00;
-typedef struct { char pad[0xB68]; unsigned char aB68; char padB69[9]; unsigned char aB72; } A342F00;
+typedef struct W342F00 { char pad[0x14]; unsigned short a14; } W342F00;
+typedef struct S342F00 { char pad[0x78]; W342F00* a78; char pad7C[0xDC]; unsigned char a158; } S342F00;
+typedef struct G342F00 { char pad[0x2F]; unsigned char a2F; } G342F00;
+typedef struct M342F00 { char pad[0x68]; unsigned int a68; } M342F00;
+typedef struct A342F00 { char pad[0xB68]; unsigned char aB68; char padB69[9]; unsigned char aB72; } A342F00;
 extern G342F00* D_004FFC04;
 extern char g_Game[];
 extern void GuiWidget_onWake(S342F00* o);
@@ -222,8 +222,8 @@ static inline void merge_flush_func_00342F00(void) {}
 
 /* merge_units: begin func_00342FA0 */
 #pragma push /* merge_units */
-typedef struct { char data[0x10]; __int128 key; } E;
-typedef struct {
+typedef struct E { char data[0x10]; __int128 key; } E;
+typedef struct Sub {
     char pad[0x80];
     E e[(0x22C0 - 0x80) / 0x20];
     short a[0x20];
@@ -232,8 +232,8 @@ typedef struct {
     unsigned char u;
     signed char s;
 } Sub;
-typedef struct { char pad[0x60]; Sub sub; } P;
-typedef struct { char pad[0x8C]; P *p; } O;
+typedef struct P { char pad[0x60]; Sub sub; } P;
+typedef struct O { char pad[0x8C]; P *p; } O;
 void GuiAgentModify_CheckBigPatch(O* o, int idx); /* gsynth: defined below */
 #pragma cplusplus on
 struct W_342FA0 {
@@ -245,9 +245,9 @@ struct W_342FA0 {
     char pad4[0x44];
     void* f48;
 };
-typedef struct { char pad[0xA0]; char fA0[4]; } C_342FA0;
-typedef struct { char pad[0xB70]; unsigned char bB70; } A_342FA0;
-typedef struct {
+typedef struct C_342FA0 { char pad[0xA0]; char fA0[4]; } C_342FA0;
+typedef struct A_342FA0 { char pad[0xB70]; unsigned char bB70; } A_342FA0;
+typedef struct O_342FA0 {
     char pad[0x78]; W_342FA0* f78; W_342FA0* f7C; W_342FA0* f80; W_342FA0* f84; W_342FA0* f88; C_342FA0* f8C;
     char pad90[0x114 - 0x90];
     int f114; int f118; int f11C; int f120; int f124; int f128;
@@ -351,7 +351,7 @@ static inline void merge_flush_func_00342FA0(void) {}
 /* merge_units: begin func_00343680 */
 #pragma push /* merge_units */
 #pragma opt_propagation off
-typedef union { __int128 q; char c[16]; } Key;
+typedef union Key { __int128 q; char c[16]; } Key;
 
 
 
@@ -451,10 +451,10 @@ static inline void merge_flush_func_003437C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00343940 */
 #pragma push /* merge_units */
-typedef struct { __int128 a; __int128 b; } GmEnt;
-typedef struct { char pad[0x80]; GmEnt e[1]; } GmMan;
-typedef struct { char pad[0x60]; GmMan man; } GmModel;
-typedef struct {
+typedef struct GmEnt { __int128 a; __int128 b; } GmEnt;
+typedef struct GmMan { char pad[0x80]; GmEnt e[1]; } GmMan;
+typedef struct GmModel { char pad[0x60]; GmMan man; } GmModel;
+typedef struct GmSelf {
     char pad0[0x8C];
     GmModel* model;
     char pad90[0xE4 - 0x90];
@@ -468,9 +468,9 @@ typedef struct {
     char pad10E;
     signed char f10F;
 } GmSelf;
-typedef struct { unsigned char mode; signed char slot; short pos; } GmTab;
-typedef struct { signed char slot; char pad[3]; } GmTabS;
-typedef struct { short pos; short pad; } GmTabP;
+typedef struct GmTab { unsigned char mode; signed char slot; short pos; } GmTab;
+typedef struct GmTabS { signed char slot; char pad[3]; } GmTabS;
+typedef struct GmTabP { short pos; short pad; } GmTabP;
 extern GmTab D_00492A00[16];
 extern GmTabS D_00492A01[16];
 extern GmTabP D_00492A02[16];

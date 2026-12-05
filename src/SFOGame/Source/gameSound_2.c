@@ -7,7 +7,7 @@
 /* merge_units: begin func_001C7340 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { void* vt; char pad[0x20]; int id; int arg; char pad2c[4]; } Msg_7340;
+typedef struct Msg_7340 { void* vt; char pad[0x20]; int id; int arg; char pad2c[4]; } Msg_7340;
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(Msg_7340*, void*);
 #endif /* merge_units */
@@ -89,7 +89,7 @@ static inline void merge_flush_func_001C7460(void) {} /* merge_units */
 
 /* merge_units: begin func_001C7500 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad[0x2C]; } Event001C7500;
+typedef struct Event001C7500 { void* vtable; char pad[0x2C]; } Event001C7500;
 extern char D_004F2CE8[];
 extern void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
@@ -383,8 +383,8 @@ static inline void merge_flush_func_001C78E0(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int sprintf(void *, const void *, ...);
 
-typedef struct { int type; char pad[0x3C]; void* ptr; unsigned char flag; } G3S_001C7D80;
-typedef struct { char pad[0x50]; G3S_001C7D80 s; char pad2[0x1B0 - 0x50 - sizeof(G3S_001C7D80)]; } G3E_001C7D80;
+typedef struct G3S_001C7D80 { int type; char pad[0x3C]; void* ptr; unsigned char flag; } G3S_001C7D80;
+typedef struct G3E_001C7D80 { char pad[0x50]; G3S_001C7D80 s; char pad2[0x1B0 - 0x50 - sizeof(G3S_001C7D80)]; } G3E_001C7D80;
 extern void snd_StopSound(void* p);
 extern void snd_FlushSoundCommands(void);
 void SoundMgr_StopMusic(G3E_001C7D80* arg) {
@@ -512,7 +512,7 @@ static inline void merge_flush_func_001C7E00(void) {} /* merge_units */
 
 /* merge_units: begin func_001C80B0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; unsigned char on; } S1C80B0;
+typedef struct S1C80B0 { char pad[0xC]; unsigned char on; } S1C80B0;
 extern void snd_PauseAllSoundsInGroup(int);
 extern void snd_ContinueAllSoundsInGroup(int);
 void cPauseMusicCB_Call(S1C80B0* s) { if (s->on) snd_PauseAllSoundsInGroup(2); else snd_ContinueAllSoundsInGroup(2); }
@@ -749,9 +749,9 @@ static inline void merge_flush_func_001C83A0(void) {} /* merge_units */
 
 /* merge_units: begin func_001C86F0 */
 #pragma push /* merge_units */
-typedef struct { int type; char pad[0x40]; unsigned char state; } E1C86F0;
-typedef struct { E1C86F0* a; E1C86F0* b; unsigned char active; } P1C86F0;
-typedef struct { char pad[0xC]; P1C86F0* pair; } S1C86F0;
+typedef struct E1C86F0 { int type; char pad[0x40]; unsigned char state; } E1C86F0;
+typedef struct P1C86F0 { E1C86F0* a; E1C86F0* b; unsigned char active; } P1C86F0;
+typedef struct S1C86F0 { char pad[0xC]; P1C86F0* pair; } S1C86F0;
 void cStopVagCB_Call(S1C86F0* s)
 {
     E1C86F0* a = s->pair->a;
@@ -837,7 +837,7 @@ void cGameSound_StopVAG(cGameSound* self, int bank, cSndFx* fx, int f);
 #define cGameSound_StopVAG(a0, a1, a2, a3) (cGameSound_StopVAG((Ent_83A0 *)(a0), (signed char)(a1), (Slot_83A0 *)(a2), (unsigned char)(a3))) /* merge_units */
 
 
-int func_003C9C10(void);
+int MsgQueue_GetPendingSize(void);
 int MsgQueue_CountPending(void* q);
 void MsgQueue_EraseFirstPending(void* q);
 void SoundMsg_WrapAction(cMessageX* m, const cSndFx* fx);
@@ -950,7 +950,7 @@ extern "C" void cGameSound_PlaySound(cGameSound* self, const cSndFx& sndFx)
         if (checkPriFlag == 0)
             return;
         if (checkPriFlag < 0) {
-            if (func_003C9C10() >= 4 && MsgQueue_CountPending(D_004F53C8) >= 4)
+            if (MsgQueue_GetPendingSize() >= 4 && MsgQueue_CountPending(D_004F53C8) >= 4)
                 MsgQueue_EraseFirstPending(D_004F53C8);
             {
                 cPlaySoundMsg msg(sndFx);

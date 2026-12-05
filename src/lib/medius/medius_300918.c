@@ -26,7 +26,7 @@ int rt_msg_client_process_memory_poke(int a, int b, int c, unsigned char *buf, u
 /* merge_units: end func_00300918 */
 
 /* merge_units: begin func_003009C8 */
-typedef struct { unsigned char type; char pad; unsigned short val; } Pfx09C8;
+typedef struct Pfx09C8 { unsigned char type; char pad; unsigned short val; } Pfx09C8;
 extern int rt_msg_set_ubyte(unsigned char *dst, unsigned char v);
 extern int rt_msg_set_u2byte(unsigned char *dst, unsigned short v);
 int rt_msg_client_set_header(unsigned char *dst, Pfx09C8 *p, unsigned short *len)
@@ -44,7 +44,7 @@ int rt_msg_client_set_header(unsigned char *dst, Pfx09C8 *p, unsigned short *len
 /* merge_units: end func_003009C8 */
 
 /* merge_units: begin func_00300A58 */
-typedef struct { unsigned char type; char pad; unsigned short val; } Pfx0A58;
+typedef struct Pfx0A58 { unsigned char type; char pad; unsigned short val; } Pfx0A58;
 extern int rt_msg_get_ubyte(unsigned char *dst, Pfx0A58 *p);
 extern int rt_msg_get_u2byte(unsigned char *dst, unsigned short *v);
 int rt_msg_client_get_header(unsigned char *dst, Pfx0A58 *p, unsigned short *len)

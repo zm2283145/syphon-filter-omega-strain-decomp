@@ -37,7 +37,7 @@ static inline void merge_flush_func_00191390(void) {}
 
 /* merge_units: begin func_001913E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB8]; void* unkB8; } ObjB8;
+typedef struct ObjB8 { char pad[0xB8]; void* unkB8; } ObjB8;
 
 /* Returns whether the pointer field at +0xB8 is set. */
 int cTreeNode_cSkaAnimAnchor_TreeNodeData_HasChildren(ObjB8* o)
@@ -53,7 +53,7 @@ static inline void merge_flush_func_001913E0(void) {}
 #pragma push /* merge_units */
 #include "vu0_quat_rot.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 rot; V4 pos; } P_1400;
+typedef struct P_1400 { V4 rot; V4 pos; } P_1400;
 #pragma push
 #pragma peephole off
 #pragma opt_propagation off
@@ -212,15 +212,15 @@ enum eDestinationType { eLOCAL=1,eSM=2,eREMOTE=4,eOWNER=8,eALL=5,eALLREGARDLESS=
 enum eParamType { PARAM_TYPE_None=0,PARAM_TYPE_Bool=1,PARAM_TYPE_Int=2,PARAM_TYPE_Scalar=3,PARAM_TYPE_Vector=4,PARAM_TYPE_ObjectId=5,PARAM_TYPE_ObjectId_Int=6,PARAM_TYPE_ObjectId_Int_Scalar_Bool=7,PARAM_TYPE_AnimName=8,PARAM_TYPE_ObjectId_AnimName=9,PARAM_TYPE_ObjectId_AnimName_Scalar_Bool=10,PARAM_TYPE_TargetInfo=11,PARAM_TYPE_MotionParams=12,PARAM_TYPE_DestinationParams=13,PARAM_TYPE_InteractParams=14,PARAM_TYPE_Count=15 };
 
 
-typedef struct { float x, y, z, w; } V4_L;
+typedef struct V4_L { float x, y, z, w; } V4_L;
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Name_L;
 typedef struct { char c[0x20]; } __attribute__((aligned(16))) Name2_L;
-typedef struct { int id; void* a; } Pair_L;
-typedef struct { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
-typedef struct { float x, y, z, w; } Rate_L;
-typedef struct { void* model; char pad4; unsigned char b5; char pad6[2]; V4_L v; } Anim_L;
-typedef struct { char* lib; char pad4[0x30]; Anim_L anim; } Sys_L;
-typedef struct { int a, b; } Y_L;
+typedef struct Pair_L { int id; void* a; } Pair_L;
+typedef struct X_L { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
+typedef struct Rate_L { float x, y, z, w; } Rate_L;
+typedef struct Anim_L { void* model; char pad4; unsigned char b5; char pad6[2]; V4_L v; } Anim_L;
+typedef struct Sys_L { char* lib; char pad4[0x30]; Anim_L anim; } Sys_L;
+typedef struct Y_L { int a, b; } Y_L;
 /* Complete native message header; ordinary implicit automatic cleanup. */
 struct cMessageName; struct cMessage {
     cMessage(const cMessage& s):mName(s.mName),f8(s.f8),fC(s.fC),f10(s.f10),f14(s.f14),f18(s.f18),f1C(s.f1C),f20(s.f20){}
@@ -275,10 +275,10 @@ typedef char EventEndedOffset[EVENT_OFFSET(mHasEnded)==0x30?1:-1];
 typedef char EventStepOffset[EVENT_OFFSET(timeStep)==0x34?1:-1];
 #undef EVENT_OFFSET
 
-typedef struct { float lo, hi; unsigned char flag; } Range_L;
-typedef struct { int a, b; } P2_L;
-typedef struct { char pad[0x14]; } Rec_L;
-typedef struct { char pad[0x160]; int f160; } Root_L;
+typedef struct Range_L { float lo, hi; unsigned char flag; } Range_L;
+typedef struct P2_L { int a, b; } P2_L;
+typedef struct Rec_L { char pad[0x14]; } Rec_L;
+typedef struct Root_L { char pad[0x160]; int f160; } Root_L;
 class Ctl_L { public: VPAD16(a) VPAD2(b) VPAD1(c) virtual unsigned char IsActive(); };
 enum eJumpDestinationType {
     JUMP_DESTINATION_TYPE_None,
@@ -347,7 +347,7 @@ int** cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ConstIterator_opMul(void* i
 
 }
 
-typedef struct { char pad[0x40]; } Ev_L;
+typedef struct Ev_L { char pad[0x40]; } Ev_L;
 extern "C" void cSkaAnimEndedMessage_ctor_void(Ev_L* e);
 extern "C" void cSkaAnimEndedMessage_dtor(void* p, int f);
 extern "C" void cSkaRequestStream_AddRequestE(void* ctl, int id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);

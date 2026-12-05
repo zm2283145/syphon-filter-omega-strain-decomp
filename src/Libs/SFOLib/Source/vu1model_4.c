@@ -8,10 +8,10 @@
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
-typedef struct { char pad[0x58]; int n; } MatL;
-typedef struct { int pad0; int count; int pad8; int mat; } MeshL;
-typedef struct { int id; int pad; } LightL;
-typedef struct {
+typedef struct MatL { char pad[0x58]; int n; } MatL;
+typedef struct MeshL { int pad0; int count; int pad8; int mat; } MeshL;
+typedef struct LightL { int id; int pad; } LightL;
+typedef struct HdrL {
     char pad0[0x10];
     int nMesh;
     char pad14[4];
@@ -28,7 +28,7 @@ typedef struct {
     LightL* p60;
     unsigned char loaded;
 } HdrL;
-typedef struct {
+typedef struct ModelL {
     char* base;
     HdrL* hdr;
     char pad8[8];

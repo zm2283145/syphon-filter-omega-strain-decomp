@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x30]; void* owner; } Obj2D3;
+typedef struct Obj2D3 { char pad[0x30]; void* owner; } Obj2D3;
 
 extern unsigned char g_IsMultiplayer;
 extern unsigned char D_005721C0;

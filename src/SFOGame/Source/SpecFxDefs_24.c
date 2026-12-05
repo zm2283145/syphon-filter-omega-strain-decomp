@@ -22,18 +22,18 @@ typedef struct LightRef235A00 {
     Vec4 pos;
 } LightRef235A00;
 
-typedef struct {
+typedef struct ListIt235A00 {
     ListNode235A00* node;
 } ListIt235A00;
 
-typedef struct {
+typedef struct Fx235A00 {
     char pad0[0x38];
     int key;
     char pad3C[0x74 - 0x3C];
     char list[8];
 } Fx235A00;
 
-typedef struct {
+typedef struct Mtx235A00 {
     Vec4 r[4];
 } Mtx235A00;
 

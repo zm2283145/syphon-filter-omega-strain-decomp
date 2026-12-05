@@ -24,7 +24,7 @@ DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_002A3980, D_004DAE10)
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct Slot_3A10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual unsigned char state(); };
-typedef struct { char pad[0xC0]; int xC0; } O_3A10;
+typedef struct O_3A10 { char pad[0xC0]; int xC0; } O_3A10;
 extern "C" {
 extern unsigned char g_IsMultiplayer;
 extern unsigned char D_005721C0;

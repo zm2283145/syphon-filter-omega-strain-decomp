@@ -20,7 +20,7 @@
 #pragma opt_common_subs off
 #pragma opt_dead_assignments off
 /* cGenerator_Spawn: allocate and construct one spawned NPC, register it with the generator and (online) announce it */
-typedef union { __int128 q; struct { float x, y, z, w; } f; } GsV4;
+typedef union GsV4 { __int128 q; struct { float x, y, z, w; } f; } GsV4;
 struct GsMtx { GsV4 r[3]; GsV4 t; };
 struct GsNode { VPAD16(a) VPAD4(b) virtual void Refresh(); int pad4[3]; GsMtx m; unsigned char dirty; };
 struct GsObj {

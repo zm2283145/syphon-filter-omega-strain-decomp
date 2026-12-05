@@ -1,5 +1,5 @@
-typedef struct { int status; void* func; void* stack; int stack_size; void* gp_reg; int initial_priority; int current_priority; unsigned int attr; unsigned int option; } TP27D1D0;
-typedef struct { unsigned char b[16]; } B27D1D0;
+typedef struct TP27D1D0 { int status; void* func; void* stack; int stack_size; void* gp_reg; int initial_priority; int current_priority; unsigned int attr; unsigned int option; } TP27D1D0;
+typedef struct B27D1D0 { unsigned char b[16]; } B27D1D0;
 extern char D_004E9B70[];
 extern B27D1D0 D_00506140;
 extern void sce_callback_function(void* p);

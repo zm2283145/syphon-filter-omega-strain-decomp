@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { int n; int a[2]; } FA13A;
+typedef struct FA13A { int n; int a[2]; } FA13A;
 void cArray_FixedCapacity_cGOBJPtr_2_ResizeActual(FA13A *s, unsigned int n, int *v) {
     int i;
     if (n < 3U) {

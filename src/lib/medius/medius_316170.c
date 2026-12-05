@@ -1,9 +1,9 @@
-typedef struct {
+typedef struct Slot6170 {
     unsigned int flags;
     unsigned int len;
     unsigned char data[0x1F8];
 } Slot6170;
-typedef struct {
+typedef struct Q6170 {
     unsigned int head;
     int pad4;
     int count;

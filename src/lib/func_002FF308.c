@@ -1,6 +1,6 @@
-typedef struct { unsigned short id; char pad[6]; int f8; } O;
-typedef struct { char pad[5]; unsigned char f5; unsigned short f6; char pad2[0x48]; char ring[4]; } P;
-typedef struct { unsigned char type; char p1; unsigned short len; } H;
+typedef struct O { unsigned short id; char pad[6]; int f8; } O;
+typedef struct P { char pad[5]; unsigned char f5; unsigned short f6; char pad2[0x48]; char ring[4]; } P;
+typedef struct H { unsigned char type; char p1; unsigned short len; } H;
 extern int D_004908F8[];
 extern int rt_msg_client_is_valid_connection(O *);
 extern int rt_msg_client_is_valid_channel(P *);

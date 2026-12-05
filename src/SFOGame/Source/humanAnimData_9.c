@@ -147,7 +147,7 @@ static inline void merge_flush_func_001F3E10(void) {} /* merge_units */
 
 /* merge_units: begin func_001F3E80 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0x20]; char x24[1]; } MS1F3E80;
+typedef struct MS1F3E80 { void* vt; char pad[0x20]; char x24[1]; } MS1F3E80;
 extern void cSkaSlider_UpdateNodes();
 extern void cSkaNode_PlaybackGroupId();
 extern void * const D_004DFBF0[];

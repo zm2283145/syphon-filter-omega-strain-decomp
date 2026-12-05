@@ -9,8 +9,8 @@
 #include "types.h"
 
 /* ItemInv_Any */
-typedef struct { int id; int count; } Pt2_Item;
-typedef struct { int pad0; int n; Pt2_Item* items; } Pt2_ItemInv;
+typedef struct Pt2_Item { int id; int count; } Pt2_Item;
+typedef struct Pt2_ItemInv { int pad0; int n; Pt2_Item* items; } Pt2_ItemInv;
 
 #pragma opt_strength_reduction off
 int ItemInv_Any(Pt2_ItemInv* inv) {
@@ -50,7 +50,7 @@ static inline void merge_flush_func_00470560(void) {} /* merge_units */
 /* merge_units: begin func_004705D0 */
 #pragma push /* merge_units */
 /* cInventory_GetCount_charP */
-typedef struct { int key; char pad[40]; } Pt2_ItemDef;
+typedef struct Pt2_ItemDef { int key; char pad[40]; } Pt2_ItemDef;
 extern int D_00587FF4;
 extern Pt2_ItemDef* D_00587FF8;
 extern int nGlobalization_GetStringIndex(const char*);
@@ -80,15 +80,15 @@ static inline void merge_flush_func_004705D0(void) {} /* merge_units */
 
 /* merge_units: begin func_004706C0 */
 #pragma push /* merge_units */
-typedef struct { int item; int count; } InvPair_h5;
-typedef struct {
+typedef struct InvPair_h5 { int item; int count; } InvPair_h5;
+typedef struct Inventory_h5 {
     int unk0;
     volatile int size;  /* 0x04 */
     InvPair_h5* data;   /* 0x08 */
     int unkC;
     void* owner;        /* 0x10 */
 } Inventory_h5;
-typedef struct {
+typedef struct InvMsg_h5 {
     void* vtable;
     char base[0x18];
     int kind;            /* 0x1C */
@@ -308,8 +308,8 @@ static inline short R16_00470B20(void) { unsigned char lo = *D_005061D0++; unsig
 static inline int R32_00470B20(void) { unsigned short lo = R16_00470B20(); return lo + ((unsigned short)R16_00470B20() << 16); }
 static inline float RF_00470B20(void) { int i = R32_00470B20(); return *(float*)&i; }
 static inline char R8_00470B20(void) { return *D_005061D0++; }
-typedef struct { void* vtable; char pad[0x20]; short a; char b; char c; char pad28[8]; } M_00470B20;
-typedef struct { char pad[0x3528]; void* mgr; } T_00470B20;
+typedef struct M_00470B20 { void* vtable; char pad[0x20]; short a; char b; char c; char pad28[8]; } M_00470B20;
+typedef struct T_00470B20 { char pad[0x3528]; void* mgr; } T_00470B20;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(M_00470B20* m, void* type);
 #endif /* merge_units */

@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00306258 */
-typedef struct { int sec; int usec; } ScfTime;
+typedef struct ScfTime { int sec; int usec; } ScfTime;
 const unsigned int D_00491300[2] = { 0x0, 0x0 };
 extern ScfTime D_00529828;
 extern int rt_time_get_time_stamp(ScfTime *tv);
@@ -21,7 +21,7 @@ int rt_time_initialize(void)
 /* merge_units: end func_00306258 */
 
 /* merge_units: begin func_003062A8 */
-typedef struct { unsigned int sec; unsigned int usec; } Tv62A8;
+typedef struct Tv62A8 { unsigned int sec; unsigned int usec; } Tv62A8;
 int rt_time_calc_diff(Tv62A8 *a, Tv62A8 *b, Tv62A8 *d)
 {
     int ret = 2;
@@ -53,7 +53,7 @@ done:
 /* merge_units: end func_003062A8 */
 
 /* merge_units: begin func_00306380 */
-typedef struct { unsigned int sec; unsigned int usec; } ScfTime_00306380;
+typedef struct ScfTime_00306380 { unsigned int sec; unsigned int usec; } ScfTime_00306380;
 int rt_time_timestamp_to_secs(ScfTime_00306380 *tv, unsigned int *out)
 {
     int ret = 2;
@@ -66,7 +66,7 @@ int rt_time_timestamp_to_secs(ScfTime_00306380 *tv, unsigned int *out)
 /* merge_units: end func_00306380 */
 
 /* merge_units: begin medius_3063D0 */
-typedef struct { unsigned int sec; unsigned int usec; } TimeD4;
+typedef struct TimeD4 { unsigned int sec; unsigned int usec; } TimeD4;
 int rt_time_timestamp_to_msecs(TimeD4* t, unsigned int* out)
 {
     if (t == 0) return 2;
@@ -78,7 +78,7 @@ int rt_time_timestamp_to_msecs(TimeD4* t, unsigned int* out)
 /* merge_units: end medius_3063D0 */
 
 /* merge_units: begin medius_306440 */
-typedef struct { unsigned int sec; unsigned int usec; } ScfTime_s_306440;
+typedef struct ScfTime_s_306440 { unsigned int sec; unsigned int usec; } ScfTime_s_306440;
 int rt_time_timestamp_to_usecs(ScfTime_s_306440 *tv, unsigned int *out)
 {
     int ret = 2;

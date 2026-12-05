@@ -92,20 +92,20 @@ static inline void merge_flush_func_0045F860(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 
-typedef struct {
+typedef struct EntFAB0 {
     void *obj;
     int val;
     char name[16];
 } EntFAB0;
 
-typedef struct {
+typedef struct ObjFAB0 {
     char pad0[0x48];
     EntFAB0 e[15];
     int pad1B0;
     int n;
 } ObjFAB0;
 
-typedef struct {
+typedef struct ItemFAB0 {
     int text;
     int unk4;
     unsigned char type;
@@ -120,18 +120,18 @@ struct ListFAB0 {
     int Count() const { return count; }
 };
 
-typedef struct {
+typedef struct CurFAB0 {
     int text;
     int idx;
 } CurFAB0;
 
-typedef struct {
+typedef struct AgentFAB0 {
     char pad0[0xB50];
     CurFAB0 *cur;
     CurFAB0 *b54;
 } AgentFAB0;
 
-typedef struct {
+typedef struct GFAB0 {
     char pad[0x25C];
     int f25C;
 } GFAB0;

@@ -26,7 +26,7 @@ void MGCLResolveAddrCallback(int arg0) {
 /* merge_units: end func_002CE8B0 */
 
 /* merge_units: begin func_002CE908 */
-typedef struct { unsigned char b[76]; } BlkE908;
+typedef struct BlkE908 { unsigned char b[76]; } BlkE908;
 extern int D_0048C408;
 extern BlkE908 D_0051F008;
 void MGCLSetQueuedRequest(int mode, BlkE908 *src)

@@ -30,8 +30,8 @@ void p2p_connect_cb(int port, unsigned short n, int x)
 
 /* merge_units: begin func_002E6178 */
 typedef enum { TyEnum_0 } TyEnum;
-typedef struct { TyEnum a, b, c, d, e; } Msg;
-typedef struct { char pad[0x438]; int f438; } T;
+typedef struct Msg { TyEnum a, b, c, d, e; } Msg;
+typedef struct T { char pad[0x438]; int f438; } T;
 extern void (*D_0048C470)(Msg *);
 extern int D_0048C474;
 #if 0 /* merge_units */
@@ -63,7 +63,7 @@ void p2p_disconnect_cb(int code)
 /* merge_units: end func_002E6178 */
 
 /* merge_units: begin func_002E6230 */
-typedef struct { int type; int a; int b; } E6230;
+typedef struct E6230 { int type; int a; int b; } E6230;
 extern void (*D_0048C480)(E6230 *);
 extern int D_0048C484;
 void p2p_host_change_cb(int a)
@@ -81,18 +81,18 @@ void p2p_host_change_cb(int a)
 
 /* merge_units: begin func_002E6298 */
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
-typedef struct {
+typedef struct Info {
     int f0;
     char name[0x10];
     int port;
     char pad[0x18];
 } Info;
-typedef struct {
+typedef struct G {
     int f0;
     int f4;
     Info d;
 } G;
-typedef struct {
+typedef struct Q_002E6298 {
     char name[0x10];
     unsigned short port;
 } Q_002E6298;
@@ -221,7 +221,7 @@ void p2p_broadcast_update_cb(int a, unsigned char flag)
 /* merge_units: end func_002E6600 */
 
 /* merge_units: begin func_002E6640 */
-typedef struct { int h; unsigned char b; int c; int d; unsigned char e; unsigned short f; int g; int x; } M2E6640;
+typedef struct M2E6640 { int h; unsigned char b; int c; int d; unsigned char e; unsigned short f; int g; int x; } M2E6640;
 extern void (*D_0048C490)(M2E6640 *);
 extern int D_0048C494;
 extern int RtMsgToDmeConnectionIndex(unsigned short);
@@ -359,8 +359,8 @@ int FindFreeDataStreamBlock(int n)
 /* merge_units: end func_002E69B8 */
 
 /* merge_units: begin func_002E6AA8 */
-typedef struct { signed char f0; unsigned char f1; char name[6]; char f8[8]; } Q_002E6AA8;
-typedef struct { char pad[0x400]; int f400; } Ctx;
+typedef struct Q_002E6AA8 { signed char f0; unsigned char f1; char name[6]; char f8[8]; } Q_002E6AA8;
+typedef struct Ctx { char pad[0x400]; int f400; } Ctx;
 extern char D_00588074[];
 extern unsigned short D_0058D178, D_0058C0B0;
 #if 0 /* merge_units */
@@ -484,8 +484,8 @@ int ClientUpdatePacketHandler(unsigned int slot, int a1, int a2, Msg_002E6C78 *m
 /* merge_units: end func_002E6C78 */
 
 /* merge_units: begin func_002E6DC8 */
-typedef struct { unsigned char b[4]; } IP4;
-typedef struct { int port; IP4 ip; } Addr;
+typedef struct IP4 { unsigned char b[4]; } IP4;
+typedef struct Addr { int port; IP4 ip; } Addr;
 extern int D_0058D17C, D_0058D180, D_005983D8;
 extern IP4 D_0058DF80;
 extern unsigned short D_0058C0B0;

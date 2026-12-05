@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002106F0 */
+/* merge_units: begin tGimmeTheElevatorMenu_CreationCallback */
 #pragma push /* merge_units */
 #include "types.h"
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -16,7 +16,7 @@ extern unsigned char D_005723C8;
 
 #pragma push
 #pragma opt_common_subs off
-void func_002106F0(int d0, int arg1) {
+void tGimmeTheElevatorMenu_CreationCallback(int d0, int arg1) {
     struct { char pad30[4]; int f34; int f38[2]; } sl;
     int temp_s0;
     int temp_v0;
@@ -39,4 +39,4 @@ void func_002106F0(int d0, int arg1) {
 #pragma pop
 static inline void merge_flush_func_002106F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002106F0 */
+/* merge_units: end tGimmeTheElevatorMenu_CreationCallback */

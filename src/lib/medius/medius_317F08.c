@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct Sub317 {
     char pad0[0x20];
     short start;
     short end;
@@ -6,7 +6,7 @@ typedef struct {
     unsigned short f28;
 } Sub317;
 
-typedef struct {
+typedef struct Obj317 {
     char pad0[0x8];
     char f8[0x28];
     float f30;

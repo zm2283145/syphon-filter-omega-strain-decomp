@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int unk0; int unk4; int unk8; } Obj;
+typedef struct Obj { int unk0; int unk4; int unk8; } Obj;
 #if 0 /* merge_units */
 extern void compressed_pair_cAllocator_cSkaSwitchItem_int_ctor_uint(Obj* self, int a);
 #endif /* merge_units */
@@ -144,7 +144,7 @@ static inline void merge_flush_func_001F3260(void) {} /* merge_units */
 
 /* merge_units: begin func_001F3280 */
 #pragma push /* merge_units */
-typedef struct { void* node; } It1F3280;
+typedef struct It1F3280 { void* node; } It1F3280;
 extern void std_list_deleter_voidPtr_end_void(It1F3280* out, void* list);
 extern void std_list_deleter_voidPtr_insert(It1F3280* out, void* list, It1F3280* pos, void* value);
 #pragma optimization_level 1

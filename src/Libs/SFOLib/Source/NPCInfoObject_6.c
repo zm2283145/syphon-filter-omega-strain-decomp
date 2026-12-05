@@ -13,8 +13,8 @@ extern "C" {
 #include "net_local_id.h"
 #include "npc_info_rec.h"
 }
-typedef struct { int key; char pad[0xC]; int f10; } Ent_2D00;
-typedef struct { char pad[0xC]; Ent_2D00* e; unsigned char flag; } Node_2D00;
+typedef struct Ent_2D00 { int key; char pad[0xC]; int f10; } Ent_2D00;
+typedef struct Node_2D00 { char pad[0xC]; Ent_2D00* e; unsigned char flag; } Node_2D00;
 struct It_2D00 { Node_2D00* node; It_2D00() {} };
 extern "C" {
 extern char D_00582B50[];

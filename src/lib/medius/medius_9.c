@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_002D88C0 */
-typedef struct { int x; } A;
-typedef struct { char p[0x18]; int f18; char p2[0x848 - 0x1C]; int f848; } B;
+typedef struct A { int x; } A;
+typedef struct B { char p[0x18]; int f18; char p2[0x848 - 0x1C]; int f848; } B;
 extern unsigned int GetPlayerStatus(B *);
 extern int GetSequenceData(int, int *, char *, int);
 extern int StreamOutput(A *, B *, int, char *, int);
@@ -56,7 +56,7 @@ void UpdateVideo(int a)
 /* merge_units: end func_002D89E0 */
 
 /* merge_units: begin func_002D8A28 */
-typedef struct { char p0[0x74]; int x74; char p78[0x90 - 0x78]; int x90; int x94; char p98[0xBC - 0x98]; int xBC; char pC0[0xD4 - 0xC0]; int xD4; } T2D8A28;
+typedef struct T2D8A28 { char p0[0x74]; int x74; char p78[0x90 - 0x78]; int x90; int x94; char p98[0xBC - 0x98]; int xBC; char pC0[0xD4 - 0xC0]; int xD4; } T2D8A28;
 extern void rt_memory_allocate_init_zero(void *, unsigned long);
 extern void *memset(void *, int, unsigned int);
 T2D8A28 *CreateAudio(void)

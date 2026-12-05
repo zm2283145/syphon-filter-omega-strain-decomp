@@ -133,9 +133,9 @@ static inline void merge_flush_func_0025CCE0(void) {} /* merge_units */
 
 /* merge_units: begin func_0025CD10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x80]; int v[12]; char pad2[0xC0 - 0xB0]; } Rec_CD10;
-typedef struct { char pad[0x34]; Rec_CD10* recs; } Ent_CD10;
-typedef struct {
+typedef struct Rec_CD10 { char pad[0x80]; int v[12]; char pad2[0xC0 - 0xB0]; } Rec_CD10;
+typedef struct Ent_CD10 { char pad[0x34]; Rec_CD10* recs; } Ent_CD10;
+typedef struct S_CD10 {
     char pad[0xFA0];
     Ent_CD10 ent[1];
     char pad1[0x1020 - 0xFA0 - 0x38];
@@ -339,7 +339,7 @@ static inline void merge_flush_func_0025CDC0(void) {} /* merge_units */
 
 /* merge_units: begin func_0025D3D0 */
 #pragma push /* merge_units */
-typedef struct { void* vt; } D2_Proj;
+typedef struct D2_Proj { void* vt; } D2_Proj;
 extern void cGOBJ_ReceiveDamage();
 extern void cGOBJ_CriticalNextFrame();
 extern void cGOBJ_UpdateMotion();

@@ -80,14 +80,14 @@ int cWeaponVisChangeMsg_v03(void) {
 
 /* merge_units: begin func_0043FBB0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Map_FBB0 {
     int count;
     unsigned short chars[0xDE];
     unsigned char buf[4][0x100];
     unsigned char* pages[256];
 } Map_FBB0;
 
-typedef struct { char pad[0xC4]; char* text; char padC8[8]; } File_FBB0;
+typedef struct File_FBB0 { char pad[0xC4]; char* text; char padC8[8]; } File_FBB0;
 
 extern char D_004C02A0[];
 extern unsigned int strlen(const char*);

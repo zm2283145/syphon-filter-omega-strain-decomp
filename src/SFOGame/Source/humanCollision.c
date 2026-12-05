@@ -7,9 +7,9 @@
 /* merge_units: begin humanIk_1DFA30 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x40]; } Part;
-typedef struct { char pad[0x30]; char tail[0x20]; } Part2;
-typedef struct { char pad[0x40]; Part a; Part2 b; Vec4 v0; Vec4 v1; char m[0x10]; } S;
+typedef struct Part { char pad[0x40]; } Part;
+typedef struct Part2 { char pad[0x30]; char tail[0x20]; } Part2;
+typedef struct S { char pad[0x40]; Part a; Part2 b; Vec4 v0; Vec4 v1; char m[0x10]; } S;
 extern void cBoneIk_cPose_ctor(void*);
 extern void cBoneIk_cIntermediatePose_cAnimSource_ctor(void*);
 extern void cQuaternion_GetIdentity(Vec4*);

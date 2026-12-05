@@ -116,7 +116,7 @@ static inline void merge_flush_func_00266200(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 class O266 { public: int pad; virtual ~O266(); };
-typedef struct { int a; int b; unsigned char flag; char pad[3]; O266* child; char sub[4]; } S266;
+typedef struct S266 { int a; int b; unsigned char flag; char pad[3]; O266* child; char sub[4]; } S266;
 #if 0 /* merge_units */
 extern "C" void cAirTaser_Release(S266*);
 #endif /* merge_units */
@@ -270,8 +270,8 @@ static inline void merge_flush_func_002665B0(void) {} /* merge_units */
 
 /* merge_units: begin func_00266630 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; unsigned char ready; } Sub_00266630;
-typedef struct {
+typedef struct Sub_00266630 { char pad[0xC]; unsigned char ready; } Sub_00266630;
+typedef struct S {
     int unk0;           /* 0x00 */
     int owner;          /* 0x04 */
     unsigned char flag; /* 0x08 */

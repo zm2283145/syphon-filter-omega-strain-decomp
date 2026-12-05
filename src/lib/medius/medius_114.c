@@ -38,9 +38,9 @@ const char* MediusGetErrorCodeString(int err)
 
 /* merge_units: begin func_0046BA68 */
 typedef unsigned int size_t;
-typedef struct { int d[0x27]; } BlkA;
-typedef struct { int d[0x15]; } BlkB;
-typedef struct {
+typedef struct BlkA { int d[0x27]; } BlkA;
+typedef struct BlkB { int d[0x15]; } BlkB;
+typedef struct ConnParam {
     int pad0;
     int arg;
     BlkA a;
@@ -53,7 +53,7 @@ typedef struct {
     BlkB b;
     int pad120[4];
 } ConnParam;
-typedef struct {
+typedef struct ConnSetup {
     int f0;
     int f4;
     char name[0x10];

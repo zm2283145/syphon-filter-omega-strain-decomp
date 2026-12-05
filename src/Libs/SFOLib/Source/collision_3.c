@@ -129,8 +129,8 @@ static inline void merge_flush_func_003BF460(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
 static inline void QF470(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory"); }
-typedef struct { signed char hit; char pad[0xF]; V4 a; V4 b; V4 c; V4 d; V4 e; V4 f; } LosResult;
-typedef struct { signed char hit; char pad[0xF]; V4 p; V4 n; V4 t; V4 r; V4 q; } LosHit;
+typedef struct LosResult { signed char hit; char pad[0xF]; V4 a; V4 b; V4 c; V4 d; V4 e; V4 f; } LosResult;
+typedef struct LosHit { signed char hit; char pad[0xF]; V4 p; V4 n; V4 t; V4 r; V4 q; } LosHit;
 extern void cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc(LosResult* r, void* x, V4* a, V4* b, int k, float f0, float f1, float f2, float f3, float f4);
 void Los_CombineResult(LosResult* r, LosHit* h, void* x)
 {
@@ -267,8 +267,8 @@ static inline void merge_flush_func_003BF750(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "vc_copy.h"
 
-typedef struct { V4 r[4]; } Mtx;
-typedef struct { int cap; int n; } VecE;
+typedef struct Mtx { V4 r[4]; } Mtx;
+typedef struct VecE { int cap; int n; } VecE;
 extern void* func_003C0200(VecE* v, int index);
 extern void* cVector_ctor_void(void* p);
 extern V4* cCollisionFace_Vertex(void* base, int i);
@@ -379,9 +379,9 @@ static inline void merge_flush_func_003BF900(void) {} /* merge_units */
 
 /* merge_units: begin func_003BF9E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[3]; unsigned char type; char pad2[0x14]; int f18; } B4Track;
-typedef struct { int f0; B4Track** tracks; } B4Anim;
-typedef struct { char pad[0x60]; int idx; B4Anim* anim; } B4Obj5;
+typedef struct B4Track { char pad[3]; unsigned char type; char pad2[0x14]; int f18; } B4Track;
+typedef struct B4Anim { int f0; B4Track** tracks; } B4Anim;
+typedef struct B4Obj5 { char pad[0x60]; int idx; B4Anim* anim; } B4Obj5;
 extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_5(B4Track*, int*);
 float func_003BF9E0(B4Obj5* p) {
     int idx = p->idx;

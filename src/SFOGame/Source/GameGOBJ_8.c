@@ -15,7 +15,7 @@
 #include "vslot_pad.h"
 
 #pragma cplusplus on
-typedef struct { int kind; int id; int floor; unsigned char lock; } Pk2115E0;
+typedef struct Pk2115E0 { int kind; int id; int floor; unsigned char lock; } Pk2115E0;
 extern "C" {
 extern unsigned char D_005721D0;
 void** cNetObj_GetNetSystem(int);
@@ -54,8 +54,8 @@ static inline void merge_flush_func_00211680(void) {} /* merge_units */
 /* merge_units: begin func_00211700 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { int kind; int id; unsigned short h8; short pA; int fC; int f10; int f14; } Pk211700;
-typedef struct { void* vt; char p4[0x14]; int f18; char p1C[8]; int f24; int f28; int f2C; int f30; char p34[4]; } Msg211700;
+typedef struct Pk211700 { int kind; int id; unsigned short h8; short pA; int fC; int f10; int f14; } Pk211700;
+typedef struct Msg211700 { void* vt; char p4[0x14]; int f18; char p1C[8]; int f24; int f28; int f2C; int f30; char p34[4]; } Msg211700;
 struct Obj211700 { VPAD8(a) VPAD2(b) virtual int Accept(Msg211700* m); };
 extern "C" {
 extern char g_TriggerMsgKey[], D_004DAF10[];
@@ -101,7 +101,7 @@ static inline void merge_flush_func_00211700(void) {}
 #pragma push /* merge_units */
 #include "net_register_type.h"
 
-typedef struct { short a; int b; int c; } Proto_00211820;
+typedef struct Proto_00211820 { short a; int b; int c; } Proto_00211820;
 #if 0 /* merge_units */
 extern char D_004F5470[];
 #endif /* merge_units */

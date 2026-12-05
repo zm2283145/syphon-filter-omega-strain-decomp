@@ -1,4 +1,4 @@
-typedef struct { int used; int sock; int pad[5]; } Sock;
+typedef struct Sock { int used; int sock; int pad[5]; } Sock;
 extern Sock D_00518A08[];
 extern int _sceMcCoreCheckSocket(int);
 extern int sceDbcDeleteSocket(int);

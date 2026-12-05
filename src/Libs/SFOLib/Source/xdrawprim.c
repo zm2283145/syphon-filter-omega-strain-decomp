@@ -66,7 +66,7 @@ static inline void merge_flush_func_00370110(void) {} /* merge_units */
 
 /* merge_units: begin func_00370120 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x78]; int prog[30]; int cur; char pad2[0x50]; int uploads; } D2_Vu1Ctx;
+typedef struct D2_Vu1Ctx { char pad[0x78]; int prog[30]; int cur; char pad2[0x50]; int uploads; } D2_Vu1Ctx;
 extern char D_00477AF0[];
 extern char D_0047BA70[];
 extern char D_0047DB00[];

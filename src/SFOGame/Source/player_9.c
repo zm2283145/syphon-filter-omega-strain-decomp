@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x6AC]; char timer[0x30]; float baseTime; } SoundMgr175;
-typedef union { int i; float f; } ScriptArg;
+typedef struct SoundMgr175 { char pad[0x6AC]; char timer[0x30]; float baseTime; } SoundMgr175;
+typedef union ScriptArg { int i; float f; } ScriptArg;
 
 extern SoundMgr175* g_Hud;
 extern int nGlobalization_GetString_charP(int id);

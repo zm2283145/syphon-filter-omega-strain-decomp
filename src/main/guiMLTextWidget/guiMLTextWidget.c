@@ -1,5 +1,5 @@
 /*
- * main/guiMLTextWidget: 7 files, 0043FE20-004401E0
+ * main/guiMLTextWidget: 9 files, 0043FE20-00440370
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -7,7 +7,7 @@
 /* merge_units: begin guiMLTextWidget_43FE20 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int n; unsigned short v[1]; } S43F;
+typedef struct S43F { int n; unsigned short v[1]; } S43F;
 extern char D_004C02A0[];
 extern int Libc_Sscanf(const char*, const char*, ...);
 extern char* strchr(const char*, int);
@@ -76,7 +76,11 @@ extern int cMessage_RegisterFields(void* p);
 extern int NetMessageField(void* a, void* b, int c, int d);
 extern int NetRegisterMessage(void* t, int id, void* fn);
 extern int D_00583988;
+#if 0 /* merge_units */
 extern int cNetTransferRecvMsg_NetReceive();
+#endif /* merge_units */
+int cNetTransferRecvMsg_NetReceive(); /* merge_units */
+
 unsigned char cNetTransferRecvMsg_NetRegister(void) {
     int a[2];
     int buf[2];
@@ -165,7 +169,16 @@ static inline void merge_flush_func_004401E0(void) {} /* merge_units */
 /* merge_units: begin func_004402E0 */
 #pragma push /* merge_units */
 extern int D_00583998;
+#if 0 /* merge_units */
 extern int cNetLevelInfoMsg_NetReceive();
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct E440; /* merge_units */
+#pragma pop /* merge_units */
+int cNetLevelInfoMsg_NetReceive(int a0, int a1, int a2, struct E440* ev); /* merge_units */
+#define cNetLevelInfoMsg_NetReceive(a0, a1, a2, a3) (cNetLevelInfoMsg_NetReceive((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
 unsigned char cNetMsg_InitNet(void) {
     int a[2];
     int buf[2];
@@ -177,6 +190,61 @@ unsigned char cNetMsg_InitNet(void) {
     }
     return r;
 }
+#undef cNetLevelInfoMsg_NetReceive /* merge_units */
 static inline void merge_flush_func_004402E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004402E0 */
+
+/* merge_units: begin func_00440370 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#if 0 /* merge_units */
+extern "C" unsigned char D_005723C8;
+#endif /* merge_units */
+#define D_005723C8 (*(unsigned char*)&D_005723C8) /* merge_units */
+
+#pragma define_section REENT_DTOR ".dtors_drop" far_absolute RX
+struct ReentGuard {
+    ReentGuard() { if (!D_005723C8) D_005723C8 = 1; }
+    __declspec(weak) __declspec(REENT_DTOR) ~ReentGuard() { D_005723C8 = 0; }
+};typedef struct E440 { int a, b, f8; } E440;
+extern "C" {
+extern int D_00494198;
+extern int Gui_Canvas(void);
+extern void GuiWidget_SendMessage(int, int, int, int, int);
+}
+extern "C" int cNetLevelInfoMsg_NetReceive(int a0, int a1, int a2, E440* ev) {
+    ReentGuard g;
+    if (ev->f8 == D_00494198) {
+        if (Gui_Canvas()) GuiWidget_SendMessage(Gui_Canvas(), Gui_Canvas(), 0x1E, 1, 0);
+    } else {
+        if (Gui_Canvas()) GuiWidget_SendMessage(Gui_Canvas(), Gui_Canvas(), 0x1E, 0, (int)"F_TO_CONNECT");
+    }
+    return 12;
+}
+#undef D_005723C8 /* merge_units */
+static inline void merge_flush_func_00440370(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00440370 */
+
+/* merge_units: begin func_00440450 */
+#pragma push /* merge_units */
+extern void printf(char* s);
+int NetLevelInfoMsg_Send(void* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf)
+{
+    int r = -1;
+    if (sz >= 12 && buf) {
+        char* b = (char*)buf;
+        Event_PackHeader(e, a1, type, a3, a4, sz, buf);
+        MP_I(b, 8) = MP_I(e, 0x24);
+        if (type) {
+            r = 12;
+            *type = D_00583998;
+        }
+    }
+    printf("\n\n*** cNetLevelInfoMsg: sending\n");
+    return r;
+}
+static inline void merge_flush_func_00440450(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00440450 */

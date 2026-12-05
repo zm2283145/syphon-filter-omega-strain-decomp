@@ -89,10 +89,10 @@ static inline void merge_flush_func_003E8EC0(void) {} /* merge_units */
  * identity matrix, optional text object from info->rD0, and RGBA bytes from info->colA0. */
 struct V4_9000 { float x, y, z, w; V4_9000(const V4_9000& o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
 struct C4_9000 { unsigned char r, g, b, a; C4_9000() {} C4_9000(V4_9000 v) : r(255.0f * v.x), g(255.0f * v.y), b(255.0f * v.z), a(255.0f * v.w) {} };
-typedef struct { float f0, f4; char pad8[8]; float f10, f14; char pad18[4]; float f1C; } Rect_9000;
-typedef struct { char pad[0xA0]; V4_9000 colA0; char padB0[0x20]; Rect_9000* rD0; } Info_9000;
-typedef struct { char pad[0x20]; int font; } Text_9000;
-typedef struct { __int128 q[4]; } M4_9000;
+typedef struct Rect_9000 { float f0, f4; char pad8[8]; float f10, f14; char pad18[4]; float f1C; } Rect_9000;
+typedef struct Info_9000 { char pad[0xA0]; V4_9000 colA0; char padB0[0x20]; Rect_9000* rD0; } Info_9000;
+typedef struct Text_9000 { char pad[0x20]; int font; } Text_9000;
+typedef struct M4_9000 { __int128 q[4]; } M4_9000;
 struct Ie_9000 {
     void* vt;
     float f4;
@@ -176,7 +176,7 @@ static inline void merge_flush_func_003E9000(void) {} /* merge_units */
 
 /* merge_units: begin func_003E9390 */
 #pragma push /* merge_units */
-typedef struct { void* vt; } T9390;
+typedef struct T9390 { void* vt; } T9390;
 #if 0 /* merge_units */
 extern void operator_delete(void* p);
 #endif /* merge_units */

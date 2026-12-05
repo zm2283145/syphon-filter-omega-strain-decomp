@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_002FD288 */
-typedef struct { unsigned char flag; char pad[3]; int x4; int x8; } S2FD288;
+typedef struct S2FD288 { unsigned char flag; char pad[3]; int x4; int x8; } S2FD288;
 extern unsigned char D_004908EC;
 extern S2FD288 D_005297E0;
 extern unsigned int strlen(const char *);
@@ -27,8 +27,8 @@ int rt_msg_client_isend_echo(unsigned char *out, char *name, unsigned short x)
 /* merge_units: end func_002FD288 */
 
 /* merge_units: begin func_002FD338 */
-typedef struct { char pad[0x48]; unsigned int f48; unsigned int f4C; char q50[0x18]; char q68[4]; } S;
-typedef struct { char pad[0x78]; S *sub[2]; } O;
+typedef struct S { char pad[0x48]; unsigned int f48; unsigned int f4C; char q50[0x18]; char q68[4]; } S;
+typedef struct O { char pad[0x78]; S *sub[2]; } O;
 extern int rt_msg_client_get_valid_connection(unsigned short, O **);
 extern int rt_circ_buf_get_used(void *, unsigned int *);
 int rt_msg_client_iget_buffer_status(unsigned short id, unsigned int *a, unsigned int *b, unsigned int *pa, unsigned int *pb)

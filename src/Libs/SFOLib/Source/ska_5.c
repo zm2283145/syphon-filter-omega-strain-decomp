@@ -12,8 +12,8 @@
 #include "alloc_guard.h"
 
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_3AB510;
-typedef struct { V4_3AB510 r[4]; } M_3AB510;
-typedef struct { int w[1]; } LIt_3AB510;
+typedef struct M_3AB510 { V4_3AB510 r[4]; } M_3AB510;
+typedef struct LIt_3AB510 { int w[1]; } LIt_3AB510;
 
 struct BIt_3AB510;
 static inline bool BEq(const BIt_3AB510* a, const BIt_3AB510* b);
@@ -43,25 +43,25 @@ struct Out_3AB510 {
     virtual void SetXform(M_3AB510* m); virtual void SetPos(void* p);
 };
 
-typedef struct {
+typedef struct Skel_3AB510 {
     char pad0[0x18];
     BVec_3AB510 bones;
     char pad24[0x28 - 0x24];
     Out_3AB510* out;
 } Skel_3AB510;
 
-typedef struct {
+typedef struct Pair_3AB510 {
     int a;
     int b;
 } Pair_3AB510;
 
-typedef struct {
+typedef struct Root_3AB510 {
     char pad0[0x10];
     V4_3AB510 quat;
     char tail[0x10];
 } Root_3AB510;
 
-typedef struct {
+typedef struct AnimModel_3AB510 {
     char pad0[0x10];
     unsigned int count;
     float hist[4];

@@ -56,18 +56,18 @@ typedef struct LightRef232E00 {
     unsigned char enabled;
 } LightRef232E00;
 
-typedef struct {
+typedef struct ListIt232E00 {
     ListNode232E00* node;
 } ListIt232E00;
 
-typedef struct {
+typedef struct Fx232E00 {
     char pad0[0x38];
     int key;
     char pad3C[0x74 - 0x3C];
     char list[8];
 } Fx232E00;
 
-typedef struct {
+typedef struct Mtx232E00 {
     Vec4 r[4];
 } Mtx232E00;
 
@@ -306,8 +306,8 @@ struct ONode10 { ONode10* prev; ONode10* next; Obj10* value; };
 struct OIt10 { ONode10* n; };
 struct Eq10 {};
 struct Pred10 { Eq10 op; Entry10** ref; Pred10(const Eq10& e, Entry10** r) : op(e), ref(r) {} };
-typedef struct { int a; int b; } FxDef;
-typedef struct { unsigned char flag; char pad[7]; } FxFlag;
+typedef struct FxDef { int a; int b; } FxDef;
+typedef struct FxFlag { unsigned char flag; char pad[7]; } FxFlag;
 
 struct Self10 {
     char p0[0x74];

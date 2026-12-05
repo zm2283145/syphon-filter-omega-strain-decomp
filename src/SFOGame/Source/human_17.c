@@ -33,14 +33,14 @@ static inline void merge_flush_func_0019E660(void) {} /* merge_units */
 #pragma opt_propagation off
 
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Name_L;
-typedef struct { int id; void* a; } Pair_L;
-typedef struct { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
-typedef struct { float x, y, z, w; } Rate_L;
-typedef struct { void* lib; char pad4[0x30]; } Sys_L;
-typedef struct { int a, b; } Y_L;
-typedef struct { char pad[0x40]; } Ev_L;
-typedef struct { char pad[0x18]; } Anm_L;
-typedef struct { char pad[0xDC]; unsigned char bDC; } Phys_L;
+typedef struct Pair_L { int id; void* a; } Pair_L;
+typedef struct X_L { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
+typedef struct Rate_L { float x, y, z, w; } Rate_L;
+typedef struct Sys_L { void* lib; char pad4[0x30]; } Sys_L;
+typedef struct Y_L { int a, b; } Y_L;
+typedef struct Ev_L { char pad[0x40]; } Ev_L;
+typedef struct Anm_L { char pad[0x18]; } Anm_L;
+typedef struct Phys_L { char pad[0xDC]; unsigned char bDC; } Phys_L;
 
 struct Ctl_L {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -51,7 +51,7 @@ struct Ctl_L {
     char pad4[0x110];
     int f114;
 };
-typedef struct {
+typedef struct Act_L {
     char pad0[0x58];
     Ctl_L* ctl; char pad5C[0x2EC0 - 0x5C];
     Sys_L sys; char pad2EF4_[0x320C - 0x2EC0 - sizeof(Sys_L)];

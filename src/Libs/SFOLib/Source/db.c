@@ -13,7 +13,7 @@ extern "C" {
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void operator_delete(void* p);
 }
-typedef struct { unsigned char owns; char pad[3]; int len; void* buf; } S_CC0F0;
+typedef struct S_CC0F0 { unsigned char owns; char pad[3]; int len; void* buf; } S_CC0F0;
 extern "C" S_CC0F0* cDB_dtor(S_CC0F0* self, short flag)
 {
     if (self) {
@@ -57,7 +57,7 @@ static inline void merge_flush_func_003CC1D0(void) {} /* merge_units */
 
 /* merge_units: begin func_003CC1F0 */
 #pragma push /* merge_units */
-typedef struct { void* vt; } TC1F0;
+typedef struct TC1F0 { void* vt; } TC1F0;
 extern void cGOBJ_ReceiveDamage();
 extern void cGOBJ_NextFrame();
 extern void cGOBJ_CriticalNextFrame();

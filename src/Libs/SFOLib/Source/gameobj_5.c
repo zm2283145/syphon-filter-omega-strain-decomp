@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/gameobj: 8 files, 00392F50-00393380
+ * Libs/SFOLib/Source/gameobj: 14 files, 00392F50-00393600
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -48,7 +48,7 @@ static inline void merge_flush_func_00392FD0(void) {} /* merge_units */
 #include "types.h"
 
 /* Deleting destructor: unlink from the owner, orphan all children, free the list. */
-typedef struct { int w[1]; } It_3963B0;
+typedef struct It_3963B0 { int w[1]; } It_3963B0;
 typedef struct Node_3963B0 { unsigned char pad[4]; struct Node_3963B0* owner; int children; } Node_3963B0;
 
 extern "C" {
@@ -59,11 +59,13 @@ void cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void(It_3963B0* out, void* vec);
 int cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void(char*, char*); /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void(a0, a1) ((void)cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void((char *)(a0), (char *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cArray_cTreeNode_cSkaSystemPtrPtr_End_void(It_3963B0* out, void* vec);
 #endif /* merge_units */
 int cArray_cTreeNode_cSkaSystemPtrPtr_End_void(char*, char*); /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_End_void(a0, a1) ((void)cArray_cTreeNode_cSkaSystemPtrPtr_End_void((char *)(a0), (char *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 bool cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opNe(It_3963B0* a, It_3963B0* b);
@@ -71,11 +73,13 @@ bool cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opNe(It_3963B0* a, It_3963B0* b)
 int cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opNe(char*, char*); /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opNe(a0, a1) ((bool)cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opNe((char *)(a0), (char *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 Node_3963B0** cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opMul(It_3963B0* it);
 #endif /* merge_units */
 void** cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opMul(char*); /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opMul(a0) ((Node_3963B0 * *)cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opMul((char *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opInc(It_3963B0* it);
@@ -83,11 +87,13 @@ void cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opInc(It_3963B0* it);
 int cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opInc(char*); /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opInc(a0) ((void)cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opInc((char *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cArray_cTreeNode_cSkaSystemPtrPtr_Clear(void* vec);
 #endif /* merge_units */
 void cArray_cTreeNode_cSkaSystemPtrPtr_Clear(PtrVec* v); /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_Clear(a0) (cArray_cTreeNode_cSkaSystemPtrPtr_Clear((PtrVec *)(a0))) /* merge_units */
+
 
 
 void* std_vector_cTreeNode_cSkaSystemPtrPtr_dtor(void* vec, short deleteFlag);
@@ -154,8 +160,8 @@ static inline void merge_flush_func_003931E0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
-typedef struct { int pad0; int count; } Vec_3932F0;
-typedef struct { unsigned char pad[0xB0]; Vec_3932F0 vec; } Obj_3932F0;
+typedef struct Vec_3932F0 { int pad0; int count; } Vec_3932F0;
+typedef struct Obj_3932F0 { unsigned char pad[0xB0]; Vec_3932F0 vec; } Obj_3932F0;
 extern "C" void cSkaSystem_DetachParentAnchors_All(Obj_3932F0* o); /* gsynth: defined below */
 #pragma pop
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -172,12 +178,15 @@ char *cMatrix_GetYAxis(char *);
 #if 0 /* merge_units */
 int cArray_cTreeNode_cSkaSystemPtrPtr_Clear(char *);
 #endif /* merge_units */
-#define cArray_cTreeNode_cSkaSystemPtrPtr_Clear(a0) (cArray_cTreeNode_cSkaSystemPtrPtr_Clear((PtrVec *)(a0))) /* merge_units */
+#define cArray_cTreeNode_cSkaSystemPtrPtr_Clear(a0) (cArray_cTreeNode_cSkaSystemPtrPtr_Clear((void *)(a0))) /* merge_units */
+
                                
 #if 0 /* merge_units */
 int cSkaSystem_DetachParentAnchors_All(int);
 #endif /* merge_units */
-#define cSkaSystem_DetachParentAnchors_All(a0) (cSkaSystem_DetachParentAnchors_All((Obj_3932F0 *)(a0))) /* merge_units */
+void cSkaSystem_DetachParentAnchors_All(Obj_3932F0* o); /* merge_units */
+#define cSkaSystem_DetachParentAnchors_All(a0) (cSkaSystem_DetachParentAnchors_All((void *)(a0))) /* merge_units */
+
 
                                
 
@@ -217,18 +226,24 @@ static inline void merge_flush_func_003931F0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Run the per-element cleanup over a vector of 0x180-byte entries. */
-typedef struct { unsigned char pad[0x10]; unsigned char sub[0x170]; } Elem_3932F0;
+typedef struct Elem_3932F0 { unsigned char pad[0x10]; unsigned char sub[0x170]; } Elem_3932F0;
 
 
 
 extern "C" {
+#if 0 /* merge_units */
 Elem_3932F0** std_vector_deleter_cSkaAnimAnchorListEntry_data(Vec_3932F0* v);
+#endif /* merge_units */
+void* std_vector_deleter_cSkaAnimAnchorListEntry_data(char* self); /* merge_units */
+#define std_vector_deleter_cSkaAnimAnchorListEntry_data(a0) ((Elem_3932F0 * *)std_vector_deleter_cSkaAnimAnchorListEntry_data((char *)(a0))) /* merge_units */
+
 #if 0 /* merge_units */
 void cSkaAnimAnchor_TreeNode_DetachParent(void* p);
 #endif /* merge_units */
 struct Root; /* merge_units */
 void cSkaAnimAnchor_TreeNode_DetachParent(Root* self); /* merge_units */
 #define cSkaAnimAnchor_TreeNode_DetachParent(a0) (cSkaAnimAnchor_TreeNode_DetachParent((Root *)(a0))) /* merge_units */
+
 
 }
 
@@ -246,6 +261,7 @@ extern "C" void cSkaSystem_DetachParentAnchors_All(Obj_3932F0* o)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef std_vector_deleter_cSkaAnimAnchorListEntry_data /* merge_units */
 #undef cSkaAnimAnchor_TreeNode_DetachParent /* merge_units */
 static inline void merge_flush_func_003932F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -271,7 +287,13 @@ void cSkaAnimAnchor_TreeNode_UpdateTransform(Root* r);
 char* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(Root* r);
 void cSkaAnimAnchor_TreeNode_UpdateDeltaPos(Root* r);
 void cSkaAnimAnchor_TreeNode_UpdateSkeletonTarget(Root* r);
+#if 0 /* merge_units */
 void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Remove_OrderNotPreserved(void* vec, Root** value);
+#endif /* merge_units */
+struct PtrVec_393600; /* merge_units */
+void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Remove_OrderNotPreserved(PtrVec_393600* v, int* value); /* merge_units */
+#define cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Remove_OrderNotPreserved(a0, a1) (cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Remove_OrderNotPreserved((PtrVec_393600 *)(a0), (int *)(a1))) /* merge_units */
+
 Ident* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(Root* r);
 void cQuatVec_opAssign(Plc* d, Plc* s);
 int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(Root* r);
@@ -361,6 +383,254 @@ extern "C" void cSkaAnimAnchor_TreeNode_DetachParent(Root* self)
         SetPose(self, &q);
     }
 }
+#undef cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Remove_OrderNotPreserved /* merge_units */
 static inline void merge_flush_func_00393380(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00393380 */
+
+/* merge_units: begin func_00393600 */
+#pragma push /* merge_units */
+#pragma opt_strength_reduction off
+
+/* Remove every entry equal to *value (swap with last), then shrink. */
+typedef struct PtrVec_393600 { int pad0; int count; int* data; } PtrVec_393600;
+extern void std_vector_pod_int_resize(PtrVec_393600* v, int n, int* fill);
+
+void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Remove_OrderNotPreserved(PtrVec_393600* v, int* value)
+{
+    int i;
+    int last = v->count - 1;
+    int fill;
+    for (i = 0; last >= i; i++) {
+        int* e = &v->data[i];
+        if (*e == *value) {
+            *e = v->data[last];
+            last--;
+        }
+    }
+    fill = 0;
+    std_vector_pod_int_resize(v, last + 1, &fill);
+}
+#pragma opt_strength_reduction reset
+static inline void merge_flush_func_00393600(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00393600 */
+
+/* merge_units: begin func_00393680 */
+#pragma push /* merge_units */
+/* Address of the member at +8. */
+void* std_vector_deleter_cSkaAnimAnchorListEntry_data(char* self) {
+    return self + 8;
+}
+static inline void merge_flush_func_00393680(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00393680 */
+
+/* merge_units: begin func_00393690 */
+#pragma push /* merge_units */
+#pragma mpwc_relax on
+/*fc*/
+int cArray_cSkaAnimAnchorListEntry_Iterator_opNe();                        
+int cArray_cSkaAnimAnchorListEntry_Iterator_opInc();                               
+int cSkaAnimAnchor_DetachParent();                               
+int cSkaAnimAnchorListEntry_Anchor();                             
+int cArray_cSkaAnimAnchorListEntry_Iterator_opArrow();                             
+int cArray_cSkaAnimAnchorListEntry_End();                          
+int cArray_cSkaAnimAnchorListEntry_Begin();                          
+int cSkaParams_GetAnimAnchorList();                             
+#if 0 /* merge_units */
+int cArray_cTreeNode_cSkaSystemPtrPtr_Remove_OrderNotPreserved();
+#endif /* merge_units */
+#define cArray_cTreeNode_cSkaSystemPtrPtr_Remove_OrderNotPreserved(a0, a1) (cArray_cTreeNode_cSkaSystemPtrPtr_Remove_OrderNotPreserved((void *)(a0), (void *)(a1))) /* merge_units */
+                      
+
+void cSkaSystem_DetachParent(int arg0) {
+    int sp3C;
+    int sp38;
+    char * sp34;
+    int temp_v0;
+    int temp_v1_2;
+    char * temp_v1;
+
+    temp_v0 = cSkaParams_GetAnimAnchorList(arg0 + 0x10);
+    cArray_cSkaAnimAnchorListEntry_Begin(&sp3C, temp_v0);
+    cArray_cSkaAnimAnchorListEntry_End(&sp38, temp_v0);
+    if (cArray_cSkaAnimAnchorListEntry_Iterator_opNe(&sp3C, &sp38) != 0) {
+        do {
+            cSkaAnimAnchor_DetachParent(cSkaAnimAnchorListEntry_Anchor(cArray_cSkaAnimAnchorListEntry_Iterator_opArrow(&sp3C)));
+            cArray_cSkaAnimAnchorListEntry_Iterator_opInc(&sp3C);
+        } while (cArray_cSkaAnimAnchorListEntry_Iterator_opNe(&sp3C, &sp38) != 0);
+    }
+    temp_v1 = (char *)(arg0 + 0x100);
+    sp34 = temp_v1;
+    temp_v1_2 = F_(*(char * volatile *)&sp34, 0x4, int);
+    if (temp_v1_2 != 0) {
+        cArray_cTreeNode_cSkaSystemPtrPtr_Remove_OrderNotPreserved(temp_v1_2 + 8, &sp34);
+        F_(sp34, 0x4, int) = 0;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cArray_cTreeNode_cSkaSystemPtrPtr_Remove_OrderNotPreserved /* merge_units */
+static inline void merge_flush_func_00393690(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00393690 */
+
+/* merge_units: begin func_00393760 */
+#pragma push /* merge_units */
+#pragma opt_propagation off
+
+typedef struct V4 { float v[4]; } V4;
+typedef struct SkelNode { char p[0x1D8]; } SkelNode;
+
+typedef struct Anim {
+    int x0;
+    char p4[0xC];
+    char x10[0xF0];
+    char x100[0x10];
+} Anim;
+
+typedef struct Sub2E50 {
+    int x0;
+    char x4[0x10];
+    unsigned char x14;
+    char p15[3];
+    char x18[0x10];
+    int x28;
+    char p2c[4];
+    char x30[0x20];
+    V4 x50;
+} Sub2E50;
+
+typedef struct Tail {
+    int x0;
+    char p4[0xC];
+    float mn[4];
+    float mx[4];
+    int x30;
+    int x34;
+    char p38[8];
+    Sub2E50* x40;
+    int x44;
+} Tail;
+
+static inline void Tail_ctor(Tail* t, Sub2E50* s)
+{
+    t->x0 = 0;
+    t->mn[0] = 3.4028235e38f;
+    t->mn[1] = 3.4028235e38f;
+    t->mn[2] = 3.4028235e38f;
+    t->mn[3] = 1.0f;
+    t->mx[0] = -3.4028235e38f;
+    t->mx[1] = -3.4028235e38f;
+    t->mx[2] = -3.4028235e38f;
+    t->mx[3] = 1.0f;
+    t->x30 = 0;
+    t->x34 = 0;
+    t->x40 = s;
+    t->x44 = 0;
+}
+
+typedef struct Actor {
+    void* vt;
+    char p4[0x2B];
+    unsigned char x2F;
+    int x30;
+    char p34[0x2C];
+    char x60[0x2E50 - 0x60];
+    Sub2E50 x2E50;
+    int x2EB0;
+    char p2EB4[0xC];
+    Anim x2EC0;
+    char p2FD0[0x2FE0 - 0x2EC0 - sizeof(Anim)];
+    Tail x2FE0;
+} Actor;
+
+
+extern void* const D_004DF740[];
+extern void cGOBJ_ctor(Actor* self, int* name, int type, int* extra);
+extern void cMan_ctor(void*);
+extern void cArray_cBoneScale_ctor(void*);
+extern void cBone_ctor_void(SkelNode*);
+extern void cArray_cBone_ctor(void*, int, SkelNode*);
+extern void cBone_dtor(SkelNode*, int);
+extern void cBox_ctor_void(void*);
+extern void cVector_Get0001(V4*);
+extern void cVector_ctor_cVectorR(V4*, V4*);
+extern void cSkaParams_ctor(void*, void*, void*);
+extern void cTreeNode_cSkaSystemPtr_ctor(void*, Anim**);
+extern void cSkaSystem_SetInitialAnimation(Anim*);
+
+static inline void Anim_ctor(Anim* a, void* owner)
+{
+    a->x0 = 0;
+    cSkaParams_ctor(a->x10, owner, 0);
+    cTreeNode_cSkaSystemPtr_ctor(a->x100, &a);
+    cSkaSystem_SetInitialAnimation(a);
+}
+
+Actor* cSKM_GOBJ_ctor_cObjectIdR_cSubclassIdR(Actor* me, int* name, int* extra)
+{
+    Sub2E50* s;
+    Actor* self = me;
+    cGOBJ_ctor(me, name, 2, extra);
+    self->vt = ((char*)D_004DF740);
+    cMan_ctor(self->x60);
+    s = &self->x2E50;
+    s->x0 = 0;
+    cArray_cBoneScale_ctor(s->x4);
+    s->x14 = 0;
+    {
+        SkelNode n;
+        cBone_ctor_void(&n);
+        cArray_cBone_ctor(s->x18, 0, &n);
+        cBone_dtor(&n, -1);
+    }
+    s->x28 = 0;
+    cBox_ctor_void(s->x30);
+    {
+        V4 v;
+        cVector_Get0001(&v);
+        cVector_ctor_cVectorR(&s->x50, &v);
+    }
+    self->x2EB0 = 0xDEADBEEF;
+    Anim_ctor(&self->x2EC0, &self->x2E50);
+    Tail_ctor(&self->x2FE0, &self->x2E50);
+    self->x2F = 1;
+    self->x30 = 0;
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00393760(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00393760 */
+
+/* merge_units: begin func_003938B0 */
+#pragma push /* merge_units */
+/* Iterator inequality. */
+int opNe_cLListIteratorR_cLListIteratorR_8(Iter* a, Iter* b) {
+    return a->p != b->p;
+}
+
+void cLList_cSkaTransPlaybackPtr_End(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+
+/* Advances a linked-list iterator to the node's next pointer (+4). */
+Iter* cLListIterator_cSkaTransPlaybackPtr_opInc(Iter* it) {
+    it->p = (int*)it->p[1];
+    return it;
+}
+static inline void merge_flush_func_003938B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003938B0 */
+
+/* merge_units: begin func_00393900 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_release.h"
+
+/* Free an allocation under the allocator guard. */
+DEFINE_GUARDED_RELEASE(opDelete_cSkaTransPlaybackP_int_bool_charP_etc)
+static inline void merge_flush_func_00393900(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00393900 */

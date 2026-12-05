@@ -7,9 +7,9 @@
 /* merge_units: begin func_00201FE0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char data[0x30]; } Name;
-typedef struct { char data[0x50]; } Binding;
-typedef struct { int unused; } Handle;
+typedef struct Name { char data[0x30]; } Name;
+typedef struct Binding { char data[0x50]; } Binding;
+typedef struct Handle { int unused; } Handle;
 extern Name* cString16N_3_ctor_charP(Name* n, const char* s);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(Binding* b, Name* n, void* obj, int a);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(Handle* h, void* obj, Name* n, Binding* b);

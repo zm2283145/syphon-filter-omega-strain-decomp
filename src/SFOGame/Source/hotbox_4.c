@@ -34,11 +34,11 @@ static inline void merge_flush_func_00171EA0(void) {} /* merge_units */
 void* cLList_cEnvSettingsPtr_opIndex(char* obj, int n); /* gsynth: defined below */
 #pragma cplusplus on
 struct V171 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(); virtual int v25(); };
-typedef struct { void* vt; char pad[0x18]; int f1c; unsigned char b20; char p21[3]; int f24; int f28; int f2c; } MA171;
-typedef struct { void* vt; char pad[0x18]; int f1c; unsigned char b20; char p21[3]; int f24; int f28; int f2c; int f30; char p34[0xC]; } MB171;
-typedef struct { char pad[0x49]; unsigned char b49; } T171;
-typedef struct { char pad[0xC]; int fc; } E171;
-typedef struct { char pad[0x64]; int n; T171** items; char pad2[0x24]; int type; int f94; } O171;
+typedef struct MA171 { void* vt; char pad[0x18]; int f1c; unsigned char b20; char p21[3]; int f24; int f28; int f2c; } MA171;
+typedef struct MB171 { void* vt; char pad[0x18]; int f1c; unsigned char b20; char p21[3]; int f24; int f28; int f2c; int f30; char p34[0xC]; } MB171;
+typedef struct T171 { char pad[0x49]; unsigned char b49; } T171;
+typedef struct E171 { char pad[0xC]; int fc; } E171;
+typedef struct O171 { char pad[0x64]; int n; T171** items; char pad2[0x24]; int type; int f94; } O171;
 extern "C" {
 extern unsigned char g_IsMultiplayer;
 extern char g_cDisableMsgClass[];

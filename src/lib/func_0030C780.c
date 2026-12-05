@@ -6,7 +6,7 @@
  * cleanup tail: jump2 cross-jumps them after scheduling, which gives retail's shared jalr.
  * Built with gcc 2.96 -G0 (with -G8 the "UDP" literal would go to .sdata).
  */
-typedef struct {
+typedef struct Req_30C780 {
     void* p0;
     void* h;
     int flags;
@@ -19,20 +19,20 @@ typedef struct {
     void (*cb)(void* c, int r, int flags, int state);
 } Req_30C780;
 
-typedef struct {
+typedef struct Conn_30C780 {
     char pad[0x50];
     int f50;
     int pad54;
     Req_30C780* req;
 } Conn_30C780;
 
-typedef struct {
+typedef struct List_30C780 {
     char keys[12][256];
     char vals[12][256];
     unsigned int count;
 } List_30C780;
 
-typedef struct {
+typedef struct Req_30CA90 {
     void* p0;
     void* h;
     int flags;
@@ -45,7 +45,7 @@ typedef struct {
     void (*cb)(void* c, int r, int flags, char* name);
 } Req_30CA90;
 
-typedef struct {
+typedef struct Conn_30CA90 {
     char pad[0x14];
     char name[16];
     char pad24[0x50 - 0x24];
@@ -54,13 +54,13 @@ typedef struct {
     Req_30CA90* req;
 } Conn_30CA90;
 
-typedef struct {
+typedef struct List_30CA90 {
     char keys[12][256];
     char vals[12][256];
     unsigned int count;
 } List_30CA90;
 
-typedef struct {
+typedef struct Req_30CD00 {
     void* p0;
     void* h;
     int flags;
@@ -80,7 +80,7 @@ typedef struct {
     char buf[0x100];
 } Req_30CD00;
 
-typedef struct {
+typedef struct Conn_30CD00 {
     int f0;
     char host[0x20];
     unsigned short port;
@@ -91,7 +91,7 @@ typedef struct {
     Req_30CD00* req;
 } Conn_30CD00;
 
-typedef struct {
+typedef struct List_30CD00 {
     char keys[12][256];
     char vals[12][256];
     unsigned int count;
@@ -113,9 +113,9 @@ extern char* D_00491360[];
 extern char D_00529880[];
 
 int func_0030BC98(void* c, unsigned char* ok);
-int func_00310C90(void* h, char* name, int a, int b);
+int UPnP_ParseXml(void* h, char* name, int a, int b);
 int func_00310D20(void* h, void* out);
-int func_00310C30(void* h);
+int UPnP_DestroyXmlParser(void* h);
 void rt_comm_destroy(void* p);
 int UPnP_SendSoapAction(void* c, char* a, char* b);
 void rt_time_get_time_stamp(void* p);
@@ -141,7 +141,7 @@ int func_0030C780(Conn_30C780* c)
     if (q->status == 200 && ok) {
         if (!q->b2030) {
             char* v = 0;
-            e = func_00310C90(q->h, D_004AFF28, 0, 1);
+            e = UPnP_ParseXml(q->h, D_004AFF28, 0, 1);
             if (e == 0) {
                 e = func_00310D20(c->req->h, &v);
                 if (e == 0)
@@ -149,7 +149,7 @@ int func_0030C780(Conn_30C780* c)
             }
         } else {
             List_30C780* l = 0;
-            e = func_00310C90(q->h, D_004AFF28, 0, 1);
+            e = UPnP_ParseXml(q->h, D_004AFF28, 0, 1);
             if (e == 0) {
                 e = func_00310D20(c->req->h, &l);
                 if (e == 0) {
@@ -176,7 +176,7 @@ int func_0030C780(Conn_30C780* c)
         } else
             r = 4;
     }
-    func_00310C30(c->req->h);
+    UPnP_DestroyXmlParser(c->req->h);
     c->req->h = 0;
     rt_comm_destroy(c->req->p0);
     c->req->p0 = 0;
@@ -219,7 +219,7 @@ int func_0030CA90(Conn_30CA90* c)
     if (q->status == 200 && ok) {
         if (!q->b2030) {
             char* v = 0;
-            e = func_00310C90(q->h, D_004AFF28, 0, 1);
+            e = UPnP_ParseXml(q->h, D_004AFF28, 0, 1);
             if (e == 0) {
                 e = func_00310D20(c->req->h, &v);
                 if (e == 0)
@@ -227,7 +227,7 @@ int func_0030CA90(Conn_30CA90* c)
             }
         } else {
             List_30CA90* l = 0;
-            e = func_00310C90(q->h, D_004AFF28, 0, 1);
+            e = UPnP_ParseXml(q->h, D_004AFF28, 0, 1);
             if (e == 0) {
                 e = func_00310D20(c->req->h, &l);
                 if (e == 0) {
@@ -242,7 +242,7 @@ int func_0030CA90(Conn_30CA90* c)
         if (e != 0)
             r = 4;
     }
-    func_00310C30(c->req->h);
+    UPnP_DestroyXmlParser(c->req->h);
     c->req->h = 0;
     rt_comm_destroy(c->req->p0);
     c->req->p0 = 0;
@@ -285,7 +285,7 @@ int func_0030CD00(Conn_30CD00* c)
     if (c->req->status == 200 && ok) {
         if (!c->req->b2030) {
             char* v = 0;
-            if (func_00310C90(c->req->h, D_004AFF28, 0, 1) != 0)
+            if (UPnP_ParseXml(c->req->h, D_004AFF28, 0, 1) != 0)
                 goto fail;
             e = func_00310D20(c->req->h, &v);
             if (e != 0)
@@ -304,7 +304,7 @@ int func_0030CD00(Conn_30CD00* c)
             unsigned char hit, proto, pmatch;
             unsigned short port;
             unsigned int i;
-            if (func_00310C90(c->req->h, D_004AFF28, 0, 1) != 0)
+            if (UPnP_ParseXml(c->req->h, D_004AFF28, 0, 1) != 0)
                 goto fail;
             e = func_00310D20(c->req->h, &l);
             if (e != 0)
@@ -362,7 +362,7 @@ int func_0030CD00(Conn_30CD00* c)
         }
     }
 done:
-    func_00310C30(c->req->h);
+    UPnP_DestroyXmlParser(c->req->h);
     c->req->h = 0;
     rt_comm_destroy(c->req->p0);
     c->req->p0 = 0;

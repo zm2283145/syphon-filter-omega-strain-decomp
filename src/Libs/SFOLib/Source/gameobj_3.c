@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 /* cSKM_GOBJ_Load */
-typedef struct { void* skel; int p50; int pad[2]; float a, b, c, d, e; } Pt2_MCInit;
-typedef struct { char pad0[0x50]; int x50; char pad54[0xC]; char app[0x70]; char xD0[0x2B94]; void* p2C64; char pad2C68[0x1E8]; char ctx[0x10]; } Pt2_SkelActor;
+typedef struct Pt2_MCInit { void* skel; int p50; int pad[2]; float a, b, c, d, e; } Pt2_MCInit;
+typedef struct Pt2_SkelActor { char pad0[0x50]; int x50; char pad54[0xC]; char app[0x70]; char xD0[0x2B94]; void* p2C64; char pad2C68[0x1E8]; char ctx[0x10]; } Pt2_SkelActor;
 extern char D_0053BB70[];
 extern void cMan_Load(void*, int, int, int);
 extern void* cSkeletonDataBank_GetSkeletonData(void*, void*);
@@ -69,8 +69,8 @@ static inline void merge_flush_func_00392BF0(void) {} /* merge_units */
 
 /* merge_units: begin func_00392C10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2EC0]; } F8Actor_pad;
-typedef struct {
+typedef struct F8Actor_pad { char pad[0x2EC0]; } F8Actor_pad;
+typedef struct F8Actor_392 {
     void* vt;
     char pad4[0x5C];
     char x60[0x2E50 - 0x60];

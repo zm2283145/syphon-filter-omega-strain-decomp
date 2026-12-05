@@ -30,7 +30,7 @@ static inline void merge_flush_func_0036B070(void) {} /* merge_units */
 /* merge_units: begin func_0036B090 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x814]; int handle; } H36B090;
+typedef struct H36B090 { char pad[0x814]; int handle; } H36B090;
 extern H36B090 D_00533CB0[4];
 extern int cMemBin_HaveAllocationInRange(H36B090* h, void* a, void* b);
 int cMemMan_HaveAllocationInRange(void* a, void* b)

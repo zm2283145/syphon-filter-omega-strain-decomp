@@ -1,4 +1,4 @@
-typedef struct { int state; int x4; int x8; int pad[5]; int x20; int x24; } CtxC868;
+typedef struct CtxC868 { int state; int x4; int x8; int pad[5]; int x20; int x24; } CtxC868;
 extern CtxC868 D_0051ECC0;
 extern char D_0051ED00[];
 extern int sceMc2SearchSocket(int, int);

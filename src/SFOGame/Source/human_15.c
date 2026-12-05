@@ -91,7 +91,7 @@ struct Ctl_00186BF0 {
     char pad[0x1D6 - 4]; unsigned char b1D6;
 };
 struct Msg_00186BF0 { void* vt; char pad4[0x18]; int f1C; char pad20[4]; int kind; unsigned char b28; char pad29[3]; int anim; };
-typedef struct { char d[0x9C]; } Str_00186BF0;
+typedef struct Str_00186BF0 { char d[0x9C]; } Str_00186BF0;
 struct Snd_00186BF0 {
     void* vt;
     char pad4[0x1C];

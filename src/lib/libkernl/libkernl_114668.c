@@ -57,8 +57,8 @@ unsigned int sceSifQueryBlockSize(int a0)
 /* merge_units: end func_00114838 */
 
 /* merge_units: begin func_001148B8 */
-typedef struct { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
-typedef struct { char c[4]; } Name4;
+typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
+typedef struct Name4 { char c[4]; } Name4;
 extern RpcCd D_004E63C0;
 extern int D_004E61C0[];
 extern Name4 D_004E63E8;

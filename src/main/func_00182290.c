@@ -1,7 +1,7 @@
 #include "types.h"
 #include "vu0_ops.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 lo, hi; } Box;
+typedef struct Box { V4 lo, hi; } Box;
 static inline void BoxExt2_(void* box, void* q, int off) {
     char* hi = (char*)box + 0x10;
     char* p = (char*)q + off;

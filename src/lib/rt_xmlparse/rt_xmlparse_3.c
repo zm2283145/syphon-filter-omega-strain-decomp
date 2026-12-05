@@ -10,7 +10,7 @@ extern char D_004B0E18[];
 extern char D_004B0EA8[];
 extern char D_004B11C0[];
 extern int printf(const char *, ...);
-typedef struct { char pad[0x800C]; void *stack[0x100]; unsigned int sp; } Ctx3127;int RtXml_NodeStackPush(Ctx3127 *c, void *item)
+typedef struct Ctx3127 { char pad[0x800C]; void *stack[0x100]; unsigned int sp; } Ctx3127;int RtXml_NodeStackPush(Ctx3127 *c, void *item)
 {
     unsigned int n;
     if (c == 0) {

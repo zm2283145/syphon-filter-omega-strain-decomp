@@ -8,9 +8,9 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[5]; unsigned char v; } Cfg_1470;
-typedef struct { char pad[0x67]; unsigned char on; char pad68[0x1DC - 0x68]; Cfg_1470* cfg; } S_1470;
-typedef struct { char pad[0xC]; unsigned char flag; } G_1470;
+typedef struct Cfg_1470 { char pad[5]; unsigned char v; } Cfg_1470;
+typedef struct S_1470 { char pad[0x67]; unsigned char on; char pad68[0x1DC - 0x68]; Cfg_1470* cfg; } S_1470;
+typedef struct G_1470 { char pad[0xC]; unsigned char flag; } G_1470;
 extern unsigned char g_IsMultiplayer;
 extern G_1470* g_Fader;
 void nRumbleManager_StopAll(void);

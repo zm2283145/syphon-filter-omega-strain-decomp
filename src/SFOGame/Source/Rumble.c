@@ -91,7 +91,7 @@ static inline void merge_flush_func_0026BD60(void) {} /* merge_units */
 
 /* merge_units: begin func_0026BDE0 */
 #pragma push /* merge_units */
-typedef struct { unsigned char type; int a; float f; int b; int c; int id; unsigned char used; } C4Slot26B;
+typedef struct C4Slot26B { unsigned char type; int a; float f; int b; int c; int id; unsigned char used; } C4Slot26B;
 static unsigned int dat_0048B270[2] = { 0x1, 0x0 };
 int nRumbleManager_Start(int idx, unsigned char type, int a, int b, float f) {
     int i;

@@ -25,7 +25,7 @@ void nScriptUtils_SetCalloutLabel_cNPCP_charP_int_bool(CalloutOwner* owner, int 
 
 /* merge_units: begin func_00268120 */
 #pragma push /* merge_units */
-void nScriptUtils_SetCallout_cNPCP_charP_int_bool(CalloutOwner* owner, int a1, int value, int a3); /* gsynth: defined below */typedef union { int i; void* p; } ScriptArg;
+void nScriptUtils_SetCallout_cNPCP_charP_int_bool(CalloutOwner* owner, int a1, int value, int a3); /* gsynth: defined below */typedef union ScriptArg { int i; void* p; } ScriptArg;
 extern void* cNPC_SOBJ_convert(void* p);
 #if 0 /* merge_units */
 extern void nScriptUtils_SetCallout_cNPCP_charP_int_bool(void* obj, int label, int value, int flag);

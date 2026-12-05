@@ -6,8 +6,8 @@
 
 /* merge_units: begin func_003534A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x64]; int a; int b; char pad2[0x7C - 0x6C]; unsigned char kind; char pad3[3]; char text[4]; } O3534A0;
-typedef struct { char d[12]; } Str3534A0;
+typedef struct O3534A0 { char pad[0x64]; int a; int b; char pad2[0x7C - 0x6C]; unsigned char kind; char pad3[3]; char text[4]; } O3534A0;
+typedef struct Str3534A0 { char d[12]; } Str3534A0;
 extern void *Gui_Manager(void);
 extern O3534A0 *GuiManager_OpenGui(void *mgr, char *type, char *name);
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str3534A0 *s, char *c);
@@ -59,7 +59,7 @@ O3534A0 *GuiAchievementScreen_Construct(unsigned char kind)
 /* merge_units: begin func_003535D0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct {
+typedef struct S3535D0 {
     char pad[0x48]; int a48; char pad4C[0x18]; int a64; int a68; char pad6C[4]; int a70;
     char pad74[8]; signed char a7C; char pad7D[3]; char s80[0xC];
 } S3535D0;
@@ -83,8 +83,8 @@ void GuiAchievementScreen_ItemAction(S3535D0* o, int arg)
 
 /* merge_units: begin func_003536A0 */
 #pragma push /* merge_units */
-typedef struct { int pad[3]; int aC; int pad10; } E3536A0;
-typedef struct { char pad[0x48]; int a48; char pad4C[0x28]; E3536A0* a74; } S3536A0;
+typedef struct E3536A0 { int pad[3]; int aC; int pad10; } E3536A0;
+typedef struct S3536A0 { char pad[0x48]; int a48; char pad4C[0x28]; E3536A0* a74; } S3536A0;
 extern void GuiPersonnelScreen_SetupPreviewWidgets(S3536A0* o, int i, int v);
 void GuiAchievementScreen_ItemGainFocus(S3536A0* o)
 {
@@ -100,14 +100,14 @@ void GuiAchievementScreen_ItemGainFocus(S3536A0* o)
 
 typedef enum { MODE_OFF, MODE_ON } Mode3700;
 
-typedef struct {
+typedef struct E3700 {
     int id;
     int f4;
     bool flag;
     unsigned char pad[11];
 } E3700;
 
-typedef struct {
+typedef struct O3700 {
     unsigned char pad0[0x48];
     void* tbl;
     unsigned char pad4C[0x70 - 0x4C];
@@ -131,8 +131,8 @@ extern "C" void GuiAchievementScreen_PopulateList(O3700* self)
 
 /* merge_units: begin func_00353790 */
 #pragma push /* merge_units */
-typedef struct { char b[0xC]; } String;
-typedef struct { char pad[0x64]; int unk64; int unk68; char pad2[0x10]; char kind; char pad3[3]; String name; } Obj353;
+typedef struct String { char b[0xC]; } String;
+typedef struct Obj353 { char pad[0x64]; int unk64; int unk68; char pad2[0x10]; char kind; char pad3[3]; String name; } Obj353;
 #if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
 #endif /* merge_units */
@@ -192,8 +192,8 @@ void GuiAchievementScreen_onWake(GuiAchievementScreen* self) {
 
 /* merge_units: begin func_00353850 */
 #pragma push /* merge_units */
-typedef struct { int words[3]; } String_00353850; /* 12-byte short-string-optimized string */
-typedef struct { char pad[0x64]; int unk64; int unk68; char pad6C[0x7C - 0x6C]; unsigned char unk7C; char pad7D[3]; String_00353850 name; } Obj80;
+typedef struct String_00353850 { int words[3]; } String_00353850; /* 12-byte short-string-optimized string */
+typedef struct Obj80 { char pad[0x64]; int unk64; int unk68; char pad6C[0x7C - 0x6C]; unsigned char unk7C; char pad7D[3]; String_00353850 name; } Obj80;
 static const unsigned int dat_004BAF98[2] = { 0x0, 0x0 };
 extern void GuiPersonnelScreen_onAdd(Obj80* self);
 #if 0 /* merge_units */
@@ -232,8 +232,8 @@ void GuiAchievementScreen_onAdd(Obj80* self)
 
 /* merge_units: begin func_003538B0 */
 #pragma push /* merge_units */
-typedef struct { char tag; } Alloc;
-typedef struct { char* begin; char* end; char* cap; } String_003538B0;
+typedef struct Alloc { char tag; } Alloc;
+typedef struct String_003538B0 { char* begin; char* end; char* cap; } String_003538B0;
 
 extern int strlen(const char* s); /* strlen */
 extern void std_basic_string_char_char_traits_char_reserve(String_003538B0* self, int n);
@@ -255,16 +255,16 @@ String_003538B0* String_CtorCStr_3538B0(String_003538B0* self, const char* s)
 #pragma pop /* merge_units */
 /* merge_units: end func_003538B0 */
 
-/* merge_units: begin func_00353930 */
+/* merge_units: begin String_Replace_353930 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "string_replace_range.h"
 
 extern "C" { char D_004BAFA0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BAFC0[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_00353930, D_004BAFA0, D_004BAFC0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00492C38, D_00492C40, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_353930, D_004BAFA0, D_004BAFC0, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00492C38, D_00492C40, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 #pragma pop /* merge_units */
-/* merge_units: end func_00353930 */
+/* merge_units: end String_Replace_353930 */
 
 /* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_8 */
 #pragma push /* merge_units */
@@ -297,7 +297,7 @@ DEFINE_STREAM_STRING_DTOR(String_Dtor_3541F0)
 #pragma pop /* merge_units */
 /* merge_units: end func_003541F0 */
 
-/* merge_units: begin func_003542E0 */
+/* merge_units: begin Vector_Clear_3542E0 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -306,11 +306,11 @@ DEFINE_STREAM_STRING_DTOR(String_Dtor_3541F0)
  */
 
 
-void func_003542E0(char* self) {
+void Vector_Clear_3542E0(char* self) {
     *(int*)(self + 4) = 0;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_003542E0 */
+/* merge_units: end Vector_Clear_3542E0 */
 
 /* merge_units: begin func_003542F0 */
 #pragma push /* merge_units */

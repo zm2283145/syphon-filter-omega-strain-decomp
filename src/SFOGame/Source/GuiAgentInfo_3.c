@@ -15,7 +15,7 @@
 #pragma opt_propagation off
 #pragma peephole off
 #pragma opt_common_subs off
-typedef struct {
+typedef struct Obj290860 {
     unsigned char on;
     unsigned char zero;
     char pad02[2];
@@ -61,17 +61,17 @@ static inline void merge_flush_func_00363CD0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_00363CD0 */
 
-/* merge_units: begin func_00363D60 */
+/* merge_units: begin cBone_SkeletonBBoxContribution_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_00363D60)
+DEFINE_TRIVIAL_DTOR(cBone_SkeletonBBoxContribution_dtor_2)
 static inline void merge_flush_func_00363D60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00363D60 */
+/* merge_units: end cBone_SkeletonBBoxContribution_dtor_2 */
 
-/* merge_units: begin func_00363DB0 */
+/* merge_units: begin std_vector_imp_cSkeletonBBoxContributionPtr_1_end_2 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -80,15 +80,15 @@ static inline void merge_flush_func_00363D60(void) {} /* merge_units */
  */
 
 
-int* func_00363DB0(PtrVec* v) {
+int* std_vector_imp_cSkeletonBBoxContributionPtr_1_end_2(PtrVec* v) {
     return v->data + v->count;
 }
 
-void func_00363DD0(Iter* out, void* self, Iter* src) {
+void std_vector_cSkeletonBBoxContributionPtr_pointer2iterator_2(Iter* out, void* self, Iter* src) {
     out->p = src->p;
 }
 
-int func_00363DE0(char* self) {
+int std_vector_imp_cSkeletonBBoxContributionPtr_1_begin_2(char* self) {
     return *(int*)(self + 8);
 }
 
@@ -96,12 +96,12 @@ void* func_00363DF0(char* self) {
     return self + 8;
 }
 
-void* func_00363E00(char* self) {
+void* cSKM_GOBJ_GetSkeleton_void_3(char* self) {
     return self + 11856;
 }
 static inline void merge_flush_func_00363DB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00363DB0 */
+/* merge_units: end std_vector_imp_cSkeletonBBoxContributionPtr_1_end_2 */
 
 /* merge_units: begin func_00363E10 */
 #pragma push /* merge_units */
@@ -113,19 +113,19 @@ static inline void merge_flush_func_00363E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00363E10 */
 
-/* merge_units: begin func_00363E60 */
+/* merge_units: begin cArray_cSkeletonBBoxContributionPtr_PushBackActual_2 */
 #pragma push /* merge_units */
 #include "GuiAgentInfo_types.h"
 
 extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
 
 /* push_back on a pointer vector. */
-int func_00363E60(PtrVec* v, int value) {
+int cArray_cSkeletonBBoxContributionPtr_PushBackActual_2(PtrVec* v, int value) {
     return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
 static inline void merge_flush_func_00363E60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00363E60 */
+/* merge_units: end cArray_cSkeletonBBoxContributionPtr_PushBackActual_2 */
 
 /* merge_units: begin func_00363E80 */
 #pragma push /* merge_units */
@@ -134,7 +134,7 @@ static inline void merge_flush_func_00363E60(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma peephole off
 #pragma opt_common_subs off
-typedef struct {
+typedef struct Obj2909C0 {
     int a;
     unsigned char zero;
     char pad05[3];
@@ -210,9 +210,9 @@ static inline void merge_flush_func_00363F60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00363F60 */
 
-/* merge_units: begin func_00364050 */
+/* merge_units: begin std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_4 */
 #pragma push /* merge_units */
-Rel* func_00364050(Rel* r) {
+Rel* std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_4(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -220,7 +220,7 @@ Rel* func_00364050(Rel* r) {
 }
 static inline void merge_flush_func_00364050(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00364050 */
+/* merge_units: end std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_4 */
 
 /* merge_units: begin func_00364070 */
 #pragma push /* merge_units */
@@ -602,7 +602,7 @@ static inline void merge_flush_func_003647D0(void) {}
 
 /* merge_units: begin cGOBJ_ScriptGetRealObj_2 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x58]; void* other; } Obj58;
+typedef struct Obj58 { char pad[0x58]; void* other; } Obj58;
 /* Returns the linked object at +0x58, or the object itself. */
 void* cGOBJ_ScriptGetRealObj_2(Obj58* p) { if (p->other) return p->other; return p; }
 /* merge_units: generate this block's code under its own pragmas */
@@ -629,7 +629,7 @@ static inline void merge_flush_func_00364820(void) {}
 
 /* merge_units: begin cGOBJ_GetHealthState_2 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x40]; float f40; } FObj;
+typedef struct FObj { char pad[0x40]; float f40; } FObj;
 
 /* Returns 3 if the float at +0x40 truncates to 0, else 0. */
 int cGOBJ_GetHealthState_2(FObj* self)
@@ -667,7 +667,7 @@ static inline void merge_flush_func_00364870(void) {}
 
 /* merge_units: begin func_003648C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[4]; float f4; float f8; float vel; float f10; float f14; } D2_Curve;
+typedef struct D2_Curve { char pad[4]; float f4; float f8; float vel; float f10; float f14; } D2_Curve;
 static inline float d2_max(float a, float b) { float r; asm { max.s r, a, b } return r; }
 void Curve_SetVelocity_3648C0(D2_Curve* c, float dt, float scale) {
     c->vel = scale * (c->f8 - c->f4);

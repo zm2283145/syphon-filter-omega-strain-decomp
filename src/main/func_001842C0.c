@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { int w[4]; } V4_1842;
-typedef struct { V4_1842 v[4]; int f40[4]; unsigned char b50; unsigned char b51; unsigned char b52; char pad[13]; int f60[4]; } E_1842;
+typedef struct V4_1842 { int w[4]; } V4_1842;
+typedef struct E_1842 { V4_1842 v[4]; int f40[4]; unsigned char b50; unsigned char b51; unsigned char b52; char pad[13]; int f60[4]; } E_1842;
 extern void cVector_opAssign(V4_1842* d, V4_1842* s);
 extern void cCollisionModel_FaceProperties_opAssign(int* d, int* s);
 extern void cCollisionModel_FaceLocator_opAssign(int* d, int* s);

@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003ACDC0 */
+/* merge_units: begin cConstLListIterator_cSkaPlaybackGroupPtr_ctor_cLListIteratorR */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -13,12 +13,12 @@
 
 #include "types.h"
 
-void func_003ACDC0(Iter* out, PtrVec* v) {
+void cConstLListIterator_cSkaPlaybackGroupPtr_ctor_cLListIteratorR(Iter* out, PtrVec* v) {
     out->p = v->data;
 }
 static inline void merge_flush_func_003ACDC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003ACDC0 */
+/* merge_units: end cConstLListIterator_cSkaPlaybackGroupPtr_ctor_cLListIteratorR */
 
 /* merge_units: begin func_003ACDD0 */
 #pragma push /* merge_units */
@@ -57,9 +57,9 @@ static inline void merge_flush_func_003ACDD0(void) {}
 #pragma cplusplus on
 
 /* For every phase overlapping the given one, run its handler. */
-typedef struct { unsigned char pad[0xC]; unsigned char sub[8]; } Phase_3ACEA0;
-typedef struct { int pad0; int count; } Vec_3ACEA0;
-typedef struct { unsigned char enabled; unsigned char pad[0x3B]; Vec_3ACEA0 phases; } Obj_3ACEA0;
+typedef struct Phase_3ACEA0 { unsigned char pad[0xC]; unsigned char sub[8]; } Phase_3ACEA0;
+typedef struct Vec_3ACEA0 { int pad0; int count; } Vec_3ACEA0;
+typedef struct Obj_3ACEA0 { unsigned char enabled; unsigned char pad[0x3B]; Vec_3ACEA0 phases; } Obj_3ACEA0;
 
 extern "C" {
 Phase_3ACEA0** cSkaPlaybackGroup_PlaybackPosWithHistory(Vec_3ACEA0* v);

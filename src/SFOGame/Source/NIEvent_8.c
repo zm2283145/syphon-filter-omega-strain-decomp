@@ -123,7 +123,7 @@ struct X_23C1C0 {
         Q4COPY_N(d, s, qa, qb)
     }
 };
-typedef struct { int version; int size; unsigned int base; char* cur; } Pop_23C1C0;
+typedef struct Pop_23C1C0 { int version; int size; unsigned int base; char* cur; } Pop_23C1C0;
 struct Name_23C1C0 { char* p; Name_23C1C0(char* s) : p(s) {} };
 static inline char* ReadStr_23C1C0(Pop_23C1C0* r)
 {
@@ -183,7 +183,7 @@ static inline void merge_flush_func_0023C1C0(void) {}
 #pragma push /* merge_units */
 #pragma always_inline on
 #pragma cplusplus on
-typedef struct { int version; int size; unsigned int base; char* cur; } Pop_23C3C0;
+typedef struct Pop_23C3C0 { int version; int size; unsigned int base; char* cur; } Pop_23C3C0;
 struct Obj_23C3C0 { char pad[0xA0]; };
 struct Self_23C3C0;
 struct Info_23C3C0 {

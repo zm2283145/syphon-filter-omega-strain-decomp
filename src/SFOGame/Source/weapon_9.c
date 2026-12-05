@@ -1,287 +1,588 @@
 /*
- * SFOGame/Source/weapon: 8 files, 00142E80-00143510
+ * SFOGame/Source/weapon: 13 files, 001450F0-00146000
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00142E80 */
+/* merge_units: begin func_001450F0 */
 #pragma push /* merge_units */
 #include "types.h"
 #pragma push
 #pragma cplusplus on
-#include "message_two_member_dtor.h"
+#include "alloc_guard.h"
 #pragma pop
 
-typedef struct { unsigned char flag; char p[3]; int id; int c; int ammo; } E_INV;
-typedef struct { int pad; E_INV e[7]; char pad2[0x84 - 0x74]; unsigned char cur; } INV;
-typedef struct { char pad[0x200]; int x[64]; } WDef;
-extern void* g_WeaponDatabase;
-typedef struct { char pad[0xF4]; int xF4; } WD_2E80;
+/* library prototypes shared by the blocks below (C linkage) */
 #if 0 /* merge_units */
-extern WD_2E80* cWeaponDB_GetEntry(void* db, int id);
+int cMemMan_Deallocate();
 #endif /* merge_units */
-struct WeaponDef; /* merge_units */
-struct WeaponDef* cWeaponDB_GetEntry(void* table, int id); /* merge_units */
-#define cWeaponDB_GetEntry(a0, a1) ((WD_2E80 *)cWeaponDB_GetEntry((a0), (a1))) /* merge_units */
+void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
 
-int cWeapon_GetMostVisible(INV* self)
+
+int sprintf(void *, const void *, ...);
+
+#pragma push
+#pragma cplusplus on
+struct E_00145200 { char pad[0xD8]; int xD8; char padDC[0x11C - 0xDC]; void* p11C; char pad120[0x134 - 0x120]; int x134; unsigned char x138; char p139[3]; void* p13C; };
+struct I_00145200 { int a; int n; };
+struct S_00145200 { int x0; I_00145200* info; char pad8[0xC]; E_00145200* arr; unsigned char x18; char pad1c[0xB8 - 0x1C]; void* pB8[7]; void* pD4; };
+extern "C" void cWeaponDB_UnloadLevelSpecific(S_00145200* self); /* gsynth: defined below */
+#pragma pop
+extern char D_0048B2F8[];
+extern char D_004FFB8C[];
+typedef struct S_HOG { char pad[0x10]; unsigned char loaded; char pad2[0xB]; char hog[4]; } S_HOG;
+#if 0 /* merge_units */
+extern void cWeaponDB_UnloadLevelSpecific(S_HOG* self);
+#endif /* merge_units */
+void cWeaponDB_UnloadLevelSpecific(struct S_00145200* self); /* merge_units */
+#define cWeaponDB_UnloadLevelSpecific(a0) (cWeaponDB_UnloadLevelSpecific((void *)(a0))) /* merge_units */
+
+
+
+extern void cHogList_Close(char* a, char* b);
+extern void cFileMan_Close(void* p);
+void cWeaponDB_CloseWeaponsHog(S_HOG* self)
 {
-    int best = 0;
-    int i = 0;
-    INV* p = self;
-    do {
-        if ((p->e[0].flag || i == self->cur) && p->e[0].id != -1) {
-            int v = cWeaponDB_GetEntry(g_WeaponDatabase, p->e[0].id)->xF4;
-            if (best < v)
-                best = v;
-        }
-        i++;
-        p = (INV*)((char*)p + 16);
-    } while (i < 6);
-    return best;
+    if (self->loaded) {
+        char buf[0x80];
+        cWeaponDB_UnloadLevelSpecific(self);
+        sprintf(buf, "%s\\COMMON\\WPNHOG.HOG", D_0048B2F8);
+        cHogList_Close(D_004FFB8C, buf);
+        cFileMan_Close(self->hog);
+        self->loaded = 0;
+    }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef cWeaponDB_GetEntry /* merge_units */
-static inline void merge_flush_func_00142E80(void) {} /* merge_units */
+#undef cMemMan_Deallocate /* merge_units */
+#undef cWeaponDB_UnloadLevelSpecific /* merge_units */
+static inline void merge_flush_func_001450F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00142E80 */
+/* merge_units: end func_001450F0 */
 
-/* merge_units: begin func_00142F20 */
+/* merge_units: begin func_00145160 */
 #pragma push /* merge_units */
-float GetMagnificationDegs(float arg0, float arg1); /* gsynth: defined below */
-#pragma opt_dead_assignments off
-typedef struct { char d[0x9C]; } Str_2F20;
-typedef struct {
-    void* vt;
-    char pad4[0x1C];
-    unsigned char flag;
-    char pad21[0x57];
-    Str_2F20 s78;
-    Str_2F20 s114;
-    char pad1B0[0x10];
-} __attribute__((aligned(16))) Snd_2F20;
-typedef struct {
-    void* vt;
-    char pad4[0x1C];
-    unsigned char flag;
-    char pad21[0x57];
-    Str_2F20 s78;
-    Str_2F20 s114;
-    char pad1B0[0x20];
-} __attribute__((aligned(16))) Snd2_2F20;
-typedef struct { int f0; int id; int clip; int reserve; } Ent_2F20;
-typedef struct {
-    char pad0[4];
-    Ent_2F20 ent[7];
-    char pad74[0x10];
-    unsigned char cur;
-    char pad85[3];
-    void* owner;
-    char pad8C[0x5C];
-    float fE8;
-    unsigned char fEC;
-    unsigned char fED;
-    unsigned char fEE;
-    char padEF;
-    unsigned char fF0;
-} W_2F20;
-typedef struct { char pad0[0xAC]; float fAC; int fB0; int fB4; char padB8[0x58]; float f110; float f114; } Db_2F20;
+extern char D_0049B210[];
+extern void* cHogList_Open(char* a, char* b, int c, int d);
+extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(void* hog, char* name, void* arc, int z);
 #if 0 /* merge_units */
-extern int g_WeaponDatabase;
+extern void WeaponDb_LoadShellsArchive(S_HOG* self, void* arc);
 #endif /* merge_units */
-extern void* g_WeaponDatabase; /* merge_units */
-#define g_WeaponDatabase (*(int*)&g_WeaponDatabase) /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Slot46; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Src46; /* merge_units */
+#pragma pop /* merge_units */
+void WeaponDb_LoadShellsArchive(struct Slot46* self, struct Src46* src); /* merge_units */
+#define WeaponDb_LoadShellsArchive(a0, a1) (WeaponDb_LoadShellsArchive((void *)(a0), (void *)(a1))) /* merge_units */
 
 
-extern unsigned char D_004EA140;
-extern float D_00489CA8;
-extern float D_00489CB0;
-extern char D_004F2170[];
-extern char g_Game[];
-extern char D_004DAE30[];
-extern char D_004DADF0[];
-#if 0 /* merge_units */
-Db_2F20* cWeaponDB_GetEntry(int db, int id);
-#endif /* merge_units */
-#define cWeaponDB_GetEntry(a0, a1) ((Db_2F20 *)cWeaponDB_GetEntry((void *)(a0), (a1))) /* merge_units */
-
-
-int cWeapon_GetEquipmentType(void);
-#if 0 /* merge_units */
-float GetMagnificationDegs(float v, float def);
-#endif /* merge_units */
-#define GetMagnificationDegs(a0, a1) (GetMagnificationDegs((a0), (a1))) /* merge_units */
-
-
-void cPlaySoundMsg_ctor_cSndFxR(Snd_2F20* e, void* preset, void* owner);
-void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2_2F20* e, void* preset, void* owner);
-void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
-#if 0 /* merge_units */
-void* cMessage_dtor(void* msg, short flags);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
-
-
-#if 0 /* merge_units */
-void* cFileMan_dtor(void* s, short flag);
-#endif /* merge_units */
-#define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
-
-
-
-static inline float Clamp_2F20(float x, float lo, float hi) { float r; asm { max.s r, x, lo; min.s r, r, hi } return r; }
-static inline float Abs_2F20(float x) { float r; asm { abs.s r, x } return r; }
-
-float cWeapon_GetFOV(W_2F20* self, unsigned char zoom, int dir, float cur, float dt)
+void cWeaponDB_OpenWeaponsHog(S_HOG* self)
 {
-    float fov = 65.0f;
-    unsigned char play = 0;
-    unsigned char canZoom = 0;
-    if ((unsigned char)cWeapon_GetEquipmentType() == 1)
-        zoom = 0;
-    if (zoom != self->fED) {
-        self->fED = zoom;
-        self->fEE = 1;
+    if (!self->loaded) {
+        char buf[0x80];
+        void* arc;
+        sprintf(buf, D_0049B210, D_0048B2F8);
+        arc = cHogList_Open(D_004FFB8C, buf, 0, 0);
+        cFileMan_EncodeFilename_charP_cHogFileR_bool(self->hog, "DUMMY.SKL", arc, 0);
+        WeaponDb_LoadShellsArchive(self, arc);
+        self->loaded = 1;
     }
-    if (self->cur != 6) {
-        int id = self->ent[self->cur].id;
-        if (id != -1) {
-            Db_2F20* db = cWeaponDB_GetEntry(g_WeaponDatabase, id);
-            float wide = GetMagnificationDegs(db->f110, 65.0f);
-            float narrow = GetMagnificationDegs(db->f114, 65.0f);
-            if (zoom) {
-                float d = (float)dir * dt;
-                float step = 0.0f;
-                float v;
-                if (db->fB4) {
-                    if (!self->fEC && d)
-                        { float sg; float range; sg = d > 0.0f ? 1.0f : -1.0f; range = narrow - wide; step = range * sg / (float)db->fB4; }
-                    self->fEC = d != 0.0f;
-                } else {
-                    step = d * (narrow - wide) / db->fAC;
-                }
-                v = self->fE8 + step;
-                fov = Clamp_2F20(v, narrow, wide);
-                self->fE8 = fov;
-            } else if (!D_004EA140 && !self->fEE) {
-                self->fE8 = wide;
-            }
-            canZoom = db->fB0 != 0 && narrow < wide;
-        }
-    }
-    {
-        float target = 0.017453292f * fov;
-        if (canZoom || self->fEE) {
-            float delta; float lim = D_00489CA8; float diff = target - cur; float lo = -lim; asm { max.s lo, diff, lo; min.s lo, lo, lim } delta = D_00489CB0 * (lo * dt);
-            cur += delta;
-            if (Abs_2F20(delta) < 0.01f)
-                self->fEE = 0;
-            if (!(Abs_2F20(delta) <= 0.001f) && canZoom && dir)
-                play = 1;
-        } else {
-            cur = target;
-        }
-    }
-    if (play) {
-        if (!self->fF0) {
-            Snd_2F20 snd;
-            cPlaySoundMsg_ctor_cSndFxR(&snd, D_004F2170, self->owner);
-            snd.flag = 1;
-            QueueMessage_cMessageR_cSystemP_int(&snd, g_Game, 0);
-            self->fF0 = 1;
-            snd.vt = D_004DAE30;
-            cFileMan_dtor(&snd.s114, -1);
-            cFileMan_dtor(&snd.s78, -1);
-            cMessage_dtor(&snd, 0);
-        }
-    } else if (self->fF0) {
-        Snd2_2F20 snd;
-        cStopSoundMsg_ctor_cSndFxR_cGOBJP(&snd, D_004F2170, self->owner);
-        snd.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&snd, g_Game, 0);
-        self->fF0 = 0;
-        snd.vt = D_004DADF0;
-        cFileMan_dtor(&snd.s114, -1);
-        cFileMan_dtor(&snd.s78, -1);
-        cMessage_dtor(&snd, 0);
-    }
-    return cur;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_WeaponDatabase /* merge_units */
-#undef cWeaponDB_GetEntry /* merge_units */
-#undef GetMagnificationDegs /* merge_units */
-#undef cMessage_dtor /* merge_units */
-#undef cFileMan_dtor /* merge_units */
-static inline void merge_flush_func_00142F20(void) {} /* merge_units */
+#undef WeaponDb_LoadShellsArchive /* merge_units */
+static inline void merge_flush_func_00145160(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00142F20 */
+/* merge_units: end func_00145160 */
 
-/* merge_units: begin func_001432E0 */
+/* merge_units: begin func_00145200 */
+#pragma push /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+#pragma cplusplus on
+struct G_00145200 { char c; };
+extern "C" {
+extern char D_0049B1D0[];
+void cTimerDisable_ctor(G_00145200* g);
+void cTimerDisable_dtor(G_00145200* g, int flag);
+#if 0 /* merge_units */
+void cArray_charPtr_dtor_void(void* p, int flag);
+#endif /* merge_units */
+void* cArray_charPtr_dtor_void(void* self, short deleteFlag); /* merge_units */
+#define cArray_charPtr_dtor_void(a0, a1) ((void)cArray_charPtr_dtor_void((a0), (short)(a1))) /* merge_units */
+
+
+void ActorModel_Release(void* p);
+}
+
+
+
+static inline void Free_00145200(void* p, int line) { AllocGuard g; cMemMan_Deallocate(0, p, D_0049B1D0, line); }
+static inline void DelD4_00145200(void* p, int line) { G_00145200 g; cTimerDisable_ctor(&g); cArray_charPtr_dtor_void(p, -1); cMemMan_Deallocate(0, p, D_0049B1D0, line); cTimerDisable_dtor(&g, -1); }
+extern "C" void cWeaponDB_UnloadLevelSpecific(S_00145200* self)
+{
+    int i;
+    for (i = 0; i < self->info->n; i++) {
+        if (self->arr[i].p13C) {
+            ActorModel_Release(self->arr[i].p13C);
+            Free_00145200(self->arr[i].p13C, 0x3FD);
+            self->arr[i].p13C = 0;
+            self->arr[i].x138 = 0;
+        }
+        if (self->arr[i].p11C) {
+            ActorModel_Release(self->arr[i].p11C);
+            Free_00145200(self->arr[i].p11C, 0x406);
+            self->arr[i].p11C = 0;
+        }
+        self->arr[i].x134 = -1;
+        self->arr[i].xD8 = -1;
+    }
+    { int j; for (j = 0; j < 7; j++) {
+        if (self->pB8[j]) {
+            ActorModel_Release(self->pB8[j]);
+            Free_00145200(self->pB8[j], 0x413);
+            self->pB8[j] = 0;
+        }
+    } }
+    {
+        void* p = self->pD4;
+        if (p) {
+            DelD4_00145200(p, 0x419);
+            self->pD4 = 0;
+        }
+    }
+    self->x18 = 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Deallocate /* merge_units */
+#undef cArray_charPtr_dtor_void /* merge_units */
+static inline void merge_flush_func_00145200(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00145200 */
+
+/* merge_units: begin func_001454E0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "base_dtor_chain.h"
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(cArray_charPtr_dtor_void, std_vector_imp_charPtr_1_dtor_void)
+static inline void merge_flush_func_001454E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001454E0 */
+
+/* merge_units: begin func_00145540 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "buf_holder_dtor.h"
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+int strlen(const char *);
+
+#pragma cplusplus on
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_charPtr_1_dtor_void)
+static inline void merge_flush_func_00145540(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00145540 */
+
+/* merge_units: begin func_00145630 */
+#pragma push /* merge_units */
+typedef struct R_5630 { char pad[0x41C]; int refs; } R_5630;
+typedef struct E_5630 { char pad[0xE0]; char xE0[0x40]; char name[0x18]; unsigned char count; char mode; char pad4[2]; R_5630* res; } E_5630;
+typedef struct S_5630 { char pad[0x14]; E_5630* e; } S_5630;
+extern int strstr(char* a, char* b);
+#if 0 /* merge_units */
+extern void String_CompareNoCase(char* a, char* b);
+#endif /* merge_units */
+int String_CompareNoCase(const char* a, const char* b); /* merge_units */
+#define String_CompareNoCase(a0, a1) ((void)String_CompareNoCase((const char *)(a0), (const char *)(a1))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void WeaponDb_FreeModel(S_5630* self, R_5630* r);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Wpn64; /* merge_units */
+#pragma pop /* merge_units */
+void WeaponDb_FreeModel(struct Wpn64* w, char* name); /* merge_units */
+#define WeaponDb_FreeModel(a0, a1) (WeaponDb_FreeModel((void *)(a0), (char *)(a1))) /* merge_units */
+
+void cWeaponDB_UnloadWeapon(S_5630* self, int idx, int release)
+{
+    E_5630* e = &self->e[idx];
+    e->count--;
+    if (e->count == 0) {
+        if (strlen(e->name) && !strstr(e->name, ".skl"))
+            strstr(e->name, ".SKL");
+        String_CompareNoCase(e->xE0, "na");
+        if (e->res) {
+            e->res->refs--;
+            if (release && e->res->refs <= 0)
+                WeaponDb_FreeModel(self, e->res);
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef String_CompareNoCase /* merge_units */
+#undef WeaponDb_FreeModel /* merge_units */
+static inline void merge_flush_func_00145630(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00145630 */
+
+/* merge_units: begin func_00145710 */
+#pragma push /* merge_units */
+typedef struct R_5710 { char pad[0x41C]; int refs; } R_5710;
+typedef struct E_5710 { char pad[0xCC]; unsigned char cc; char pad2[0x108 - 0xCD]; unsigned char x108; char pad3[0x138 - 0x109]; unsigned char count; char mode; char pad4[2]; R_5710* res; } E_5710;
+typedef struct S_5710 { char pad[0x14]; E_5710* e; } S_5710;
+#if 0 /* merge_units */
+extern void cWeaponDB_LoadGun(S_5710* self, E_5710* e, R_5710** out, int idx, int z, int cc, int x108);
+#endif /* merge_units */
+void cWeaponDB_LoadGun(void*, void*, void*, int, int, int, int); /* merge_units */
+#define cWeaponDB_LoadGun(a0, a1, a2, a3, a4, a5, a6) (cWeaponDB_LoadGun((void *)(a0), (void *)(a1), (void *)(a2), (a3), (a4), (a5), (a6))) /* merge_units */
+
+
+
+void cWeaponDB_LoadWeapon(S_5710* self, int idx, char mode)
+{
+    E_5710* e = &self->e[idx];
+    e->count++;
+    if (e->res)
+        e->res->refs++;
+    if (e->count < 2) {
+        e->mode = mode;
+        if (!e->res) {
+            cWeaponDB_LoadGun(self, e, &e->res, idx, 0, e->cc, e->x108);
+            if (e->res)
+                e->res->refs++;
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cWeaponDB_LoadGun /* merge_units */
+static inline void merge_flush_func_00145710(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00145710 */
+
+/* merge_units: begin func_001457C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "pop_reader.h"
+/* cWeaponDB_LoadLevelSpecific: upper-case the agent model names, load the level's morph/sort data,
+   collect the weapon ids the population uses and preload them, build the agent models, then
+   resolve every weapon entry's skeleton, model and particle names. */
+struct Arc_1457C0;
+struct Db_1457C0;
+struct Model_1457C0;
+struct Vec_1457C0;
+extern "C" {
+extern char* D_00489CC0[];
+extern char D_0049B228[];
+extern char D_0049B238[];
+extern char D_0049B240[];
+extern char D_0049B248[];
+extern char D_0053B540[];
+extern char g_AgentPartCache[];
+extern char g_LevelDirName[];
+void* GetMachine(void);
+void cMachine_ShowLoadingScreen(void* app, char* msg, int z);
+#if 0 /* merge_units */
+int sprintf(char* buf, const char* fmt, ...);
+#endif /* merge_units */
+
+
+#if 0 /* merge_units */
+Arc_1457C0* cHogList_Open(void* list, char* name, int a, int b);
+#endif /* merge_units */
+#define cHogList_Open(a0, a1, a2, a3) ((Arc_1457C0 *)cHogList_Open((char *)(a0), (a1), (a2), (a3))) /* merge_units */
+
+
+void Monster_LoadFaceHog(void* cache, Arc_1457C0* arc);
+void Monster_ReadSortTable(void* cache, char* name);
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#if 0 /* merge_units */
+void std_vector_charPtr_ctor_void(void* p);
+#endif /* merge_units */
+Rel* std_vector_charPtr_ctor_void(Rel* r); /* merge_units */
+#define std_vector_charPtr_ctor_void(a0) ((void)std_vector_charPtr_ctor_void((Rel *)(a0))) /* merge_units */
+
+void SKLHog_LoadIdentities(char* a, char* b);
+#if 0 /* merge_units */
+void WeaponDb_LoadShellsArchive(Db_1457C0* self, Arc_1457C0* arc);
+#endif /* merge_units */
+struct Slot46; /* merge_units */
+struct Src46; /* merge_units */
+#define WeaponDb_LoadShellsArchive(a0, a1) (WeaponDb_LoadShellsArchive((Slot46 *)(a0), (Src46 *)(a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+void cFileMan_EncodeFilename_charP_cHogFileR_bool(void* hog, char* name, Arc_1457C0* arc, int z);
+#endif /* merge_units */
+#define cFileMan_EncodeFilename_charP_cHogFileR_bool(a0, a1, a2, a3) (cFileMan_EncodeFilename_charP_cHogFileR_bool((a0), (a1), (void *)(a2), (a3))) /* merge_units */
+
+
+void Monster_LoadTexHog(void* cache, Arc_1457C0* arc);
+void Monster_LoadParts(void* cache, Arc_1457C0* arc);
+#if 0 /* merge_units */
+void cWeaponDB_LoadWeapon(Db_1457C0* self, int idx, char mode);
+#endif /* merge_units */
+#define cWeaponDB_LoadWeapon(a0, a1, a2) (cWeaponDB_LoadWeapon((S_5710 *)(a0), (a1), (a2))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+void gunList_LoadGunInit(Model_1457C0* m, char* name, int idx, int a, int b, int c, int d, int e);
+#endif /* merge_units */
+void gunList_LoadGunInit(void*, char*, int, int, int, int, int, int); /* merge_units */
+#define gunList_LoadGunInit(a0, a1, a2, a3, a4, a5, a6, a7) (gunList_LoadGunInit((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7))) /* merge_units */
+
+int String_CompareNoCase(const char* a, const char* b);
+#if 0 /* merge_units */
+void std_vector_charPtr_push_back_charPR(Vec_1457C0* v, char** s);
+#endif /* merge_units */
+int std_vector_charPtr_push_back_charPR(PtrVec* v, int* value); /* merge_units */
+#define std_vector_charPtr_push_back_charPR(a0, a1) ((void)std_vector_charPtr_push_back_charPR((PtrVec *)(a0), (int *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+int strlen(const char* s);
+#endif /* merge_units */
+#define strlen(a0) (strlen((a0))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+char* strstr(const char* a, const char* b);
+#endif /* merge_units */
+#define strstr(a0, a1) ((char *)strstr((char *)(a0), (char *)(a1))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+void cWeaponDB_LoadGun(Db_1457C0* self, char* name, void** out, int idx, int z, int cc, int x108);
+#endif /* merge_units */
+#define cWeaponDB_LoadGun(a0, a1, a2, a3, a4, a5, a6) (cWeaponDB_LoadGun((void *)(a0), (void *)(a1), (void *)(a2), (a3), (a4), (a5), (a6))) /* merge_units */
+
+
+
+void cParticleSystem_RequestEffectLoad(char* lib, char* name, int* out);
+void cWeaponDB_LoadLevelSpecific(Db_1457C0* self, PopReader* r, void* list);
+}
+struct Arc_1457C0 { char pad[0x14C]; unsigned char loaded; };
+struct Vec_1457C0 { int cap; int n; char** data; };
+struct Skl_1457C0 { char pad[0xC]; unsigned char ready; };
+struct Part_1457C0 { char d[32]; Part_1457C0() {} };
+struct Model_1457C0 {
+    char pad0[0x140];
+    Part_1457C0 parts[12];
+    char pad2C0[0x3E0 - 0x2C0];
+    float mn[4];
+    float mx[4];
+    char pad400[0x41C - 0x400];
+    int refs;
+    static void* operator new(unsigned int sz) { AllocGuard g; return cMemMan_Allocate(0, sz, D_0049B1D0, 848); }
+    Model_1457C0() {
+        *(int*)&mn[0] = 0x7F7FFFFF;
+        *(int*)&mn[1] = 0x7F7FFFFF;
+        *(int*)&mn[2] = 0x7F7FFFFF;
+        mn[3] = 1.0f;
+        *(int*)&mx[0] = 0xFF7FFFFF;
+        *(int*)&mx[1] = 0xFF7FFFFF;
+        *(int*)&mx[2] = 0xFF7FFFFF;
+        mx[3] = 1.0f;
+    }
+};
+
+struct Ent_1457C0 {
+    char pad0[0x90];
+    char skl[0x48];     /* 0x90 */
+    int particle;       /* 0xD8 */
+    char padDC[0xE0 - 0xDC];
+    char fx[0x3C];      /* 0xE0 */
+    void* model;        /* 0x11C */
+    char mdl[0x10];     /* 0x120 */
+    int sklIdx;         /* 0x130 */
+    int fx2;            /* 0x134 */
+    char pad138[0x140 - 0x138];
+};
+struct Info_1457C0 { int a; int n; };
+struct Db_1457C0 {
+    int x0;
+    Info_1457C0* info;   /* 0x4 */
+    char pad8[0x14 - 0x8];
+    Ent_1457C0* e;       /* 0x14 */
+    char pad18[0x1C - 0x18];
+    char hog[0x9C];      /* 0x1C */
+    Model_1457C0* models[7]; /* 0xB8 */
+    Vec_1457C0* skl;     /* 0xD4 */
+};
+
+void cWeaponDB_LoadLevelSpecific(Db_1457C0* self, PopReader* r, void* list)
+{
+    char* nm;
+    char buf[0x80];
+    char buf2[0x80];
+    char buf4[0x80];
+    char buf3[0x80];
+    int ids[128];
+    int n;
+    int cnt;
+    int i;
+    int a;
+    int m;
+    int b;
+    Arc_1457C0* arc;
+    int li;
+    Ent_1457C0* e;
+    int lk;
+    int mi;
+    int id;
+    int pl;
+    bool found;
+    Model_1457C0* mdl;
+    int c;
+    n = 0;
+    cnt = 0;
+    cMachine_ShowLoadingScreen(GetMachine(), "Loading Level Specific Weapon Data...", 0);
+    for (i = 0; i < 7; i++) {
+        char* p = D_00489CC0[i];
+        while (*p) {
+            if (*p >= 'a' && *p <= 'z')
+                *p -= 32;
+            p++;
+        }
+        self->models[i] = 0;
+    }
+    sprintf(buf, "%s\\COMMON\\MORPH.HOG", D_0048B2F8);
+    arc = cHogList_Open(list, buf, 0, 0);
+    if (arc->loaded)
+        Monster_LoadFaceHog(g_AgentPartCache, arc);
+    sprintf(buf, "%s\\FRONTEND\\MANSORT2.TXT", D_0048B2F8);
+    Monster_ReadSortTable(g_AgentPartCache, buf);
+    {
+        Skl_1457C0* s;
+        { AllocGuard g; s = (Skl_1457C0*)cMemMan_Allocate(0, 16, D_0049B1D0, 736); }
+        if (s) {
+            std_vector_charPtr_ctor_void(s);
+            s->ready = 1;
+        }
+        self->skl = (Vec_1457C0*)s;
+    }
+    SKLHog_LoadIdentities(D_0048B2F8, g_LevelDirName);
+    ids[cnt++] = 103;
+    if (r) {
+        int mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+        if (mis)
+            r->cur += 4 - mis;
+        if ((unsigned char)cPopulation_SeekBlock(r, 0x3A4E5057)) {
+            n = *(int*)r->cur;
+            r->cur += 4;
+        }
+        for (a = 0; a < n; a++) {
+            m = *(int*)r->cur;
+            r->cur += 4;
+            for (b = 0; b < m; b++) {
+                id = *(int*)r->cur;
+                found = false;
+                r->cur += 4;
+                for (c = 0; c < cnt; c++) {
+                    if (ids[c] == id) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found)
+                    ids[cnt++] = id;
+            }
+        }
+        if (cnt) {
+            sprintf(buf2, "%s\\%s\\WPN.HOG", D_0048B2F8, g_LevelDirName);
+            arc = cHogList_Open(list, buf2, 0, 0);
+            if (arc->loaded)
+                WeaponDb_LoadShellsArchive(self, arc);
+            sprintf(buf2, D_0049B210, D_0048B2F8);
+            cFileMan_EncodeFilename_charP_cHogFileR_bool(self->hog, D_0049B228, cHogList_Open(list, buf2, 1, 0), 0);
+            sprintf(buf3, "%s\\%s\\NPCTEX.HOG", D_0048B2F8, g_LevelDirName);
+            arc = cHogList_Open(list, buf3, 0, 0);
+            if (arc->loaded)
+                Monster_LoadTexHog(g_AgentPartCache, arc);
+            sprintf(buf4, "%s\\%s\\NPCSKM.HOG", D_0048B2F8, g_LevelDirName);
+            arc = cHogList_Open(list, buf4, 0, 0);
+            if (arc->loaded)
+                Monster_LoadParts(g_AgentPartCache, arc);
+            for (pl = 0; pl < cnt; pl++)
+                cWeaponDB_LoadWeapon(self, ids[pl], 1);
+            for (mi = 0; mi < 7; mi++) {
+                if (!self->models[mi]) {
+                    mdl = new Model_1457C0;
+                    self->models[mi] = mdl;
+                    gunList_LoadGunInit(self->models[mi], D_00489CC0[mi], mi, 0, 0, 0, 0, -1);
+                    self->models[mi]->refs++;
+                }
+            }
+        }
+    }
+    for (li = 0; li < self->info->n; li++) {
+        e = &self->e[li];
+        if (e->skl[0] && self->skl) {
+            for (lk = 0; lk < self->skl->n; lk++) {
+                /* (unsigned) index: retail re-indexes data[lk] every pass instead of walking a pointer */
+                if (!String_CompareNoCase(e->skl, self->skl->data[(unsigned)lk]))
+                    break;
+            }
+            e->sklIdx = lk;
+            if (lk >= self->skl->n) {
+                nm = e->skl;
+                std_vector_charPtr_push_back_charPR(self->skl, &nm);
+            }
+        } else {
+            e->sklIdx = -1;
+        }
+        if (strlen(e->mdl)) {
+            if (strstr(e->mdl, D_0049B238) || strstr(e->mdl, D_0049B240)) {
+                if (!e->model)
+                    cWeaponDB_LoadGun(self, e->mdl, &e->model, li, 1, -1, -1);
+            } else {
+                cParticleSystem_RequestEffectLoad(D_0053B540, e->mdl, &e->fx2);
+            }
+        }
+        if (!String_CompareNoCase(e->fx, D_0049B248))
+            e->particle = -1;
+        else
+            cParticleSystem_RequestEffectLoad(D_0053B540, e->fx, &e->particle);
+    }
+}
+#undef cHogList_Open /* merge_units */
+#undef std_vector_charPtr_ctor_void /* merge_units */
+#undef WeaponDb_LoadShellsArchive /* merge_units */
+#undef cFileMan_EncodeFilename_charP_cHogFileR_bool /* merge_units */
+#undef cWeaponDB_LoadWeapon /* merge_units */
+#undef gunList_LoadGunInit /* merge_units */
+#undef std_vector_charPtr_push_back_charPR /* merge_units */
+#undef strlen /* merge_units */
+#undef strstr /* merge_units */
+#undef cWeaponDB_LoadGun /* merge_units */
+static inline void merge_flush_func_001457C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001457C0 */
+
+/* merge_units: begin func_00145F10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-/* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor, D_004DADF0)
-static inline void merge_flush_func_001432E0(void) {} /* merge_units */
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR(std_vector_charPtr_dtor_void)
+static inline void merge_flush_func_00145F10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001432E0 */
+/* merge_units: end func_00145F10 */
 
-/* merge_units: begin func_00143370 */
-#pragma push /* merge_units */
-float Libc_Tanf(float);
-float Libc_Atanf(float);
-float GetMagnificationDegs(float arg0, float arg1) {
-    float r = Libc_Tanf((0.017453292f * arg1) / 2.0f);
-    r = r / arg0;
-    r = 2.0f * Libc_Atanf(r); return 57.295776f * r;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00143370(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00143370 */
-
-/* merge_units: begin func_00143400 */
-#pragma push /* merge_units */
-typedef struct {
-    unsigned char pad[0xA0]; unsigned char busy; unsigned char pa1[8]; unsigned char idx; unsigned char paa[2];
-    float level[4]; int ptr[4]; float cc[4];
-} Unit_b6;
-#if 0 /* merge_units */
-extern int cWeapon_GetClipAmmo(Unit_b6*, int);
-#endif /* merge_units */
-int cWeapon_GetClipAmmo(void*, int); /* merge_units */
-#define cWeapon_GetClipAmmo(a0, a1) (cWeapon_GetClipAmmo((void *)(a0), (a1))) /* merge_units */
-
-int cWeapon_ReadyToFire(Unit_b6* s, int b)
-{
-    return !s->busy && s->level[s->idx] <= 0.0f && cWeapon_GetClipAmmo(s, 6) > 0 && (b || !s->ptr[s->idx]) && !s->cc[s->idx];
-}
-/* merge_units: generate this block's code under its own pragmas */
-#undef cWeapon_GetClipAmmo /* merge_units */
-static inline void merge_flush_func_00143400(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_00143400 */
-
-/* merge_units: begin func_001434D0 */
-#pragma push /* merge_units */
-typedef struct { int unk0; int unk4; int id; int unkC; } D6InvSlot;
-int cWeapon_HasAnyWeapons(D6InvSlot* s)
-{
-    int i;
-    for (i = 0; i < 8; i++, s++) {
-        if (s->id != -1) {
-            return 1;
-        }
-    }
-    return 0;
-}
-/* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001434D0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001434D0 */
-
-/* merge_units: begin func_00143510 */
+/* merge_units: begin func_00146000 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -290,67 +591,305 @@ static inline void merge_flush_func_001434D0(void) {} /* merge_units */
 
 #include "weapon_types.h"
 
-/* Equip mode of the selected weapon; 0 when holstered (slot 6). */
-int cWeapon_GetPoseType(Inventory* inv) {
-    int selected = inv->selected;
-    int mode = 0;
+extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int* value);
 
-    if (selected != 6) {
-        InventorySlot* slot = &inv->slots[selected];
-
-        mode = cWeaponDB_GetEntry(g_WeaponDatabase, slot->id)->equipMode;
-    }
-    return mode;
+/* push_back on a pointer vector. */
+int std_vector_charPtr_push_back_charPR(PtrVec* v, int* value) {
+    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
-static inline void merge_flush_func_00143510(void) {} /* merge_units */
+
+Rel* std_vector_charPtr_ctor_void(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+static inline void merge_flush_func_00146000(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00143510 */
+/* merge_units: end func_00146000 */
 
-/* merge_units: begin func_00143560 */
+/* merge_units: begin func_00146040 */
 #pragma push /* merge_units */
+#pragma push
 #pragma cplusplus on
+#pragma pop
 
-typedef struct {
-    int pad0; char pad4[0x14]; int x18; char pad1C[0x68];
-    unsigned char cur; char pad85[0x1B]; unsigned char busy; char padA1[0x1B]; int xBC; int xC0;
-} INV_00143560;
-typedef struct { char pad[0x70]; int x70; char pad74[4]; unsigned char x78; char pad79[0x93]; int x10C; } WD;
+/* library prototypes shared by the blocks below (C linkage) */
 #if 0 /* merge_units */
-extern "C" void* g_WeaponDatabase;
+int cMemMan_Deallocate();
 #endif /* merge_units */
-#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+
+
+#pragma cplusplus on
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+#if 0 /* merge_units */
+extern "C" void Alloc_Lock(int);
+#endif /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
-extern "C" WD* cWeaponDB_GetEntry(void* db, int id);
+extern "C" void EnableIntc(int);
 #endif /* merge_units */
-#define cWeaponDB_GetEntry(a0, a1) ((WD *)cWeaponDB_GetEntry((a0), (a1))) /* merge_units */
+#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern "C" int cWeapon_GetClipAmmo(INV_00143560* s, int slot);
+extern "C" void *cMemMan_Allocate(int, int, char *, int);
 #endif /* merge_units */
-#define cWeapon_GetClipAmmo(a0, a1) (cWeapon_GetClipAmmo((void *)(a0), (a1))) /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
 
-extern "C" int cWeapon_HasAmmoType(INV_00143560* s, int x);
+struct Sub46 { char p[0x20]; Sub46() {} };
+struct Obj46 {
+    char p0[0x140];
+    Sub46 sub[12];
+    char p2C0[0x3E0 - 0x2C0];
+    float mn[4];
+    float mx[4];
+    char p400[0x20];
+    Obj46() { mn[0] = 3.4028235e38f; mn[1] = 3.4028235e38f; mn[2] = 3.4028235e38f; mn[3] = 1.0f; mx[0] = -3.4028235e38f; mx[1] = -3.4028235e38f; mx[2] = -3.4028235e38f; mx[3] = 1.0f; }
+    void *operator new(unsigned int sz, int line) { void *o; if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; o = cMemMan_Allocate(0, sz, D_0049B1D0, line); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; return o; }
+};
+typedef struct Tbl46 { char p0[4]; int f4; } Tbl46;
+typedef struct Src46 { char p0[0x148]; Tbl46 *f148; } Src46;
+typedef struct Slot46 { char p0[0xB8]; Obj46 *slot[7]; } Slot46;
+extern "C" char *cHogFile_GetBlockName(Src46 *, int);
+extern "C" int cHogFile_GetBlock_int(Src46 *, int);
+#if 0 /* merge_units */
+extern "C" void gunList_LoadGunInit(Obj46 *, char *, int, int, int, int, int, int);
+#endif /* merge_units */
+#define gunList_LoadGunInit(a0, a1, a2, a3, a4, a5, a6, a7) (gunList_LoadGunInit((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7))) /* merge_units */
 
-extern "C" bool cWeapon_CanReload(INV_00143560* s)
+extern "C" void gunList_LoadGunHog(Obj46 *, int);
+extern "C" void WeaponDb_CloneModel(void *, Obj46 *, Obj46 *);
+
+static inline int NameCmp_46(const char *a, const char *b)
 {
-    bool ret = false;
-    if (s->cur != 6 && !s->busy && !s->xBC && !s->xC0) {
-        int id = *(int*)((char*)s + s->cur * 16 + 8);
-        if (id != -1) {
-            WD* wd = cWeaponDB_GetEntry(g_WeaponDatabase, id);
-            int clip = cWeapon_GetClipAmmo(s, 6);
-            bool half = !(s->x18 == -1) && s->cur == 0;
-            if (half) clip /= 2;
-            ret = wd->x78 != 2 && clip < wd->x70 && cWeapon_HasAmmoType(s, wd->x10C);
+    for (;;) {
+        int ca = *a;
+        int cb = *b;
+        int d;
+        if (ca == '.') ca = 0;
+        if (ca >= 'a' && ca <= 'z') ca -= 0x20;
+        if (cb == '.') cb = 0;
+        if (cb >= 'a' && cb <= 'z') cb -= 0x20;
+        d = ca - cb;
+        if (d) return d;
+        if (!ca) return 0;
+        a++;
+        b++;
+    }
+}
+
+#define OBJ46_NEW(o, line) do { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; o = (Obj46 *)cMemMan_Allocate(0, 0x420, D_0049B1D0, line); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; o = new (o) Obj46; } while (0)
+
+extern "C" void WeaponDb_LoadShellsArchive(Slot46 *self, Src46 *src)
+{
+    int n __attribute__((aligned(32))) = src->f148->f4;
+    int i;
+    for (i = 0; i < n; i++) {
+        int found = 0;
+        char *name = cHogFile_GetBlockName(src, i);
+        int x = cHogFile_GetBlock_int(src, i);
+        int k;
+        for (k = 0; k < 7; k++) {
+            if (NameCmp_46(D_00489CC0[k], name) == 0) {
+                self->slot[k] = new (0x293) Obj46;
+                gunList_LoadGunInit(self->slot[k], D_00489CC0[k], k, 0, 0, 0, 0, 0);
+                gunList_LoadGunHog(self->slot[k], x);
+                found = 1;
+            }
+        }
+        if (!found) {
+            Obj46 *t = new (0x2B4) Obj46;
+            gunList_LoadGunInit(t, name, 0, 0, 0, 0, 0, 0);
+            gunList_LoadGunHog(t, x);
+            WeaponDb_CloneModel(self, t, t);
+            if (g_ProfileLockEnabled) Alloc_Lock(9);
+            g_ProfileLockDepth++;
+            cMemMan_Deallocate(0, t, D_0049B1D0, 0x2BC);
+            if (g_ProfileLockEnabled) EnableIntc(9);
+            g_ProfileLockDepth--;
         }
     }
-    return ret;
 }
-#undef g_WeaponDatabase /* merge_units */
-#undef cWeaponDB_GetEntry /* merge_units */
-#undef cWeapon_GetClipAmmo /* merge_units */
-static inline void merge_flush_func_00143560(void) {} /* merge_units */
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Deallocate /* merge_units */
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
+#undef gunList_LoadGunInit /* merge_units */
+static inline void merge_flush_func_00146040(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00143560 */
+/* merge_units: end func_00146040 */
+
+/* merge_units: begin func_00146460 */
+#pragma push /* merge_units */
+#pragma inline_depth(8)
+#pragma cplusplus on
+typedef struct Blk64 { char p0[0x418]; unsigned char f418; char p419[3]; int f41C; } Blk64;
+typedef struct Ent64 { char name[0x11C]; Blk64 *f11C; char name2[0x1C]; Blk64 *f13C; } Ent64;
+typedef struct Cnt64 { char p0[4]; int f4; } Cnt64;
+typedef struct Wpn64 { char p0[4]; Cnt64 *f4; char p8[0xC]; Ent64 *f14; } Wpn64;
+#if 0 /* merge_units */
+extern "C" void ActorModel_Release(Blk64 *);
+#endif /* merge_units */
+#define ActorModel_Release(a0) (ActorModel_Release((void *)(a0))) /* merge_units */
+
+
+static inline int NameCmp_64(const char *a, const char *b)
+{
+    for (;;) {
+        int ca = *a;
+        int cb = *b;
+        int d;
+    if (ca == '.') ca = 0;
+    if (ca >= 'a' && ca <= 'z') ca -= 0x20;
+    if (cb == '.') cb = 0;
+    if (cb >= 'a' && cb <= 'z') cb -= 0x20;
+        d = ca - cb;
+    if (d) return d;
+    if (!ca) return 0;
+        a++;
+        b++;
+    }
+}
+
+#define FREE64(p, line) { AllocGuard g; cMemMan_Deallocate(0, p, D_0049B1D0, line); }
+
+static inline void FreeAll(Wpn64 *w, char *name, int n, int& cnt)
+{
+    int i = 0;
+    for (; i < n; i++) {
+        Ent64 *e = &w->f14[i];
+        if (!NameCmp_64(name, e->name)) {
+            if (!cnt) ActorModel_Release(e->f13C);
+            { Blk64 *p = e->f13C; cnt++; FREE64(p, 0x270); }
+            e->f13C = 0;
+        }
+        if (!NameCmp_64(name, e->name2)) {
+            if (!cnt) ActorModel_Release(e->f11C);
+            { Blk64 *p = e->f11C; cnt++; FREE64(p, 0x279); }
+            e->f11C = 0;
+        }
+    }
+}
+extern "C" void WeaponDb_FreeModel(Wpn64 *w, char *name)
+{
+    int cnt;
+    char* const nm = name; /* const copy: keeps its own register (s3) */
+    int total = 0;
+    int n = w->f4->f4;
+    int i;
+    for (i = 0; i < n; i++) {
+    Ent64 *e = &w->f14[i];
+    if (!NameCmp_64(nm, e->name)) {
+        total += e->f13C->f41C;
+        if (!e->f13C->f418) return;
+    }
+    if (!NameCmp_64(nm, e->name2)) {
+        total += e->f11C->f41C;
+        if (!e->f11C->f418) return;
+    }
+    }
+    if (total > 0) return;
+    cnt = 0;
+    FreeAll(w, nm, n, cnt);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef ActorModel_Release /* merge_units */
+static inline void merge_flush_func_00146460(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00146460 */
+
+/* merge_units: begin func_001468E0 */
+#pragma push /* merge_units */
+#define NULL 0
+typedef struct { int q[0x107]; int f41C; } __attribute__((aligned(16))) Blk;
+typedef struct BlkV { char pad[0x404]; int f404; unsigned short f408; short f40A; char p40C; unsigned char f40D; unsigned char f40E; char p40F[10]; unsigned char f419; char p41A[2]; int f41C; } BlkV;
+typedef struct Ent { char name[0xCC]; unsigned char fCC; char pCD[0x3B]; unsigned char f108; char p109[3]; int f10C; char p110[0xC]; BlkV *f11C; char name2[0x1C]; BlkV *f13C; } Ent;
+typedef struct Res { int f0; unsigned short f4; } Res;
+typedef struct Wpn { char p0[4]; int *f4; char p8[0xC]; Ent *f14; } Wpn;
+Res *cWeaponDB_GetShellCasing(Wpn *, int, int);
+
+static inline int Cmp(char *a, char *b) {
+    int ca, cb;
+    int d;
+    for (;;) {
+        ca = *a;
+        cb = *b;
+        if (ca == '.') ca = 0;
+        if (ca >= 'a' && ca <= 'z') ca -= 0x20;
+        if (cb == '.') cb = 0;
+        if (cb >= 'a' && cb <= 'z') cb -= 0x20;
+        d = ca - cb;
+        if (d != 0) {
+            return d;
+        } else {
+            if (ca == 0) return 0;
+            a++;
+            b++;
+        }
+    }
+}
+
+#pragma opt_rotateloops off
+#pragma opt_strength_reduction off
+static inline void QCopy(void *dd, void *ss, int nn) {
+    int n = nn; void *d = dd; __int128 t; void *s = ss;
+    asm {
+        .set noreorder
+    lp:
+        lq t, 0(s)
+        addiu d, d, 16
+        addi n, n, -1
+        addiu s, s, 16
+        bgtz n, lp
+        sq t, -16(d)
+        .set reorder
+    }
+}
+
+void WeaponDb_PropagateModel(Wpn *w, char *name, Blk *src) {
+    int n = w->f4[1];
+    int i = 0;
+    while (i < n) {
+        Ent *e = &w->f14[i];
+        if (Cmp(name, e->name) == 0) {
+            BlkV *b = e->f13C;
+            int save;
+            Res *r;
+            if ((Blk *)b == src) goto next;
+            save = b->f41C;
+            QCopy(b, src, 66);
+            e->f13C->f41C = save;
+            e->f13C->f40A = i;
+            e->f13C->f40D = e->fCC;
+            e->f13C->f40E = e->f108;
+            r = cWeaponDB_GetShellCasing(w, e->f10C, save);
+            if (r != NULL) {
+                e->f13C->f404 = r->f0;
+                e->f13C->f408 = r->f4;
+            }
+        }
+        if (Cmp(name, e->name2) == 0) {
+            int save;
+            BlkV *b = e->f11C;
+            if ((Blk *)b != src) {
+                save = b->f41C;
+                QCopy(b, src, 66);
+                e->f11C->f41C = save;
+                e->f11C->f40A = i;
+                e->f11C->f419 = 1;
+            }
+        }
+        next:
+        i++;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001468E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001468E0 */

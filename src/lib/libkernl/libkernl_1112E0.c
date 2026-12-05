@@ -6,8 +6,8 @@
 
 /* merge_units: begin func_001112E0 */
 /* sceFsInit (gcc29). D_004E5F80 is a {int;void*} pair: distinct field types give the two stores different alias sets, which drives the retail prologue schedule. */
-typedef struct {char v[4];} SceFsVersion;
-typedef struct {int w[9];int serve;} Client;
+typedef struct SceFsVersion {char v[4];} SceFsVersion;
+typedef struct Client {int w[9];int serve;} Client;
 extern void sceSifInitRpc(int);
 extern int DIntr(void);
 extern void EIntr(void);
@@ -17,7 +17,7 @@ extern int sceSifBindRpc(void*, unsigned int, int);
 extern int sceSifCallRpc(void *,int,int,void *,int,void *,int,void *,void *);
 extern void _sceFsIobSemaMK(void);extern int WaitSema(int),SignalSema(int);
 extern int D_00486248,D_0048623C,D_00486240;
-typedef struct {int a;void *b;} CB;extern CB D_004E5F80;
+typedef struct CB {int a;void *b;} CB;extern CB D_004E5F80;
 extern char D_004E5F40[],D_004E5D00[],D_004E5480[],D_004E5440[],D_004E5F28[];
 extern Client D_004E5F00;
 extern void *D_004E47C0[2];

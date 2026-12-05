@@ -95,9 +95,9 @@ static inline void merge_flush_func_002A9670(void) {} /* merge_units */
 
 /* merge_units: begin func_002A96A0 */
 #pragma push /* merge_units */
-typedef struct { char d[0x10]; } Str;
-typedef struct { char pad[0x268]; int f268; } Ui;
-typedef struct { char pad[0x98]; int f98; } S;
+typedef struct Str { char d[0x10]; } Str;
+typedef struct Ui { char pad[0x268]; int f268; } Ui;
+typedef struct S { char pad[0x98]; int f98; } S;
 extern Ui* D_004FFC04;
 extern char D_004AB808[];
 extern int GuiLobbyScreen_GetLobbyString(S* self, int a, int b, int c, int d, int e);

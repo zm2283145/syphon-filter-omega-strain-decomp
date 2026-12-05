@@ -9,7 +9,7 @@
 
 /* merge_units: begin func_0019FDE0 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int unk4; } Obj4;
+typedef struct Obj4 { int unk0; int unk4; } Obj4;
 /* Returns whether the field at +4 is zero. */
 int cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Empty(Obj4* o) { return o->unk4 == 0; }
 /* merge_units: generate this block's code under its own pragmas */

@@ -10,7 +10,7 @@
 /* merge_units: begin func_00164780 */
 #pragma push /* merge_units */
 typedef struct LNode { struct LNode* unk0; struct LNode* prev; struct LNode* next; } LNode;
-typedef struct { char pad[8]; LNode* node; char pad2[0x10]; int count; } LOwner;
+typedef struct LOwner { char pad[8]; LNode* node; char pad2[0x10]; int count; } LOwner;
 
 /* Unlinks the owner's node from its doubly linked list, decrements the count and returns the node. */
 LNode* cPriorityQueue_cPathCell_Pop(LOwner* self)
@@ -33,7 +33,7 @@ static inline void merge_flush_func_00164780(void) {}
 /* merge_units: begin func_001647B0 */
 #pragma push /* merge_units */
 typedef struct LNode_001647B0 { int unk0; struct LNode_001647B0* next; struct LNode_001647B0* prev; } LNode_001647B0;
-typedef struct { char pad[8]; LNode_001647B0* node; char pad2[0x10]; int count; } LOwner_001647B0;
+typedef struct LOwner_001647B0 { char pad[8]; LNode_001647B0* node; char pad2[0x10]; int count; } LOwner_001647B0;
 
 /* Unlinks the owner's current node from its doubly linked list and decrements the count. */
 LNode_001647B0* cPriorityQueue_cNodeIndex_Pop(LOwner_001647B0* o)

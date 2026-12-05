@@ -221,9 +221,9 @@ static inline void merge_flush_func_00261360(void) {} /* merge_units */
 
 /* merge_units: begin func_00261540 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; float f30; } O_1540;
-typedef struct { int pad0; float cur; } M_1540;
-typedef struct { O_1540* obj; int pad4; M_1540* a; M_1540* b; } S_1540;
+typedef struct O_1540 { char pad[0x30]; float f30; } O_1540;
+typedef struct M_1540 { int pad0; float cur; } M_1540;
+typedef struct S_1540 { O_1540* obj; int pad4; M_1540* a; M_1540* b; } S_1540;
 extern float cHudTargetManager_GetDangerMag(O_1540* o);
 extern void cAnimator_StartAnimation(M_1540* m, float lo, float hi, unsigned char fl);
 #if 0 /* merge_units */
@@ -440,7 +440,7 @@ extern int D_004FFD50;
 extern int D_004FFD58;
 extern int D_004FFD60;
 
-typedef struct { char p0[4]; int f4; int f8; int fC; int f10; int f14; int f18; } PS0_002619B0;
+typedef struct PS0_002619B0 { char p0[4]; int f4; int f8; int fC; int f10; int f14; int f18; } PS0_002619B0;
 char * cHudRadar_ctor(PS0_002619B0 *arg0, int arg1) {
     arg0->f4 = (int)(&D_004DC930);
     arg0->f4 = (int)(&D_004DC950);

@@ -1,6 +1,6 @@
-typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam15D0;
+typedef struct SemaParam15D0 { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam15D0;
 typedef struct E15D0 { char p0[0x14]; int x14; int x18; int x1C; int x20; int x24; int x28; int x2C; } E15D0;
-typedef struct { int x0; int x4; int x8; int xC; int x10; char p[0x10]; int x24; int x28; int x2C; int x30; int x34; int x38; } C15D0;
+typedef struct C15D0 { int x0; int x4; int x8; int xC; int x10; char p[0x10]; int x24; int x28; int x2C; int x30; int x34; int x38; } C15D0;
 extern char D_004A8CF0[];
 extern char D_004FFB00[];
 extern int scePrintf(const char *, ...);

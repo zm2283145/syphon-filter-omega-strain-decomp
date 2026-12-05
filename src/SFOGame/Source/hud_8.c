@@ -7,7 +7,7 @@
 /* merge_units: begin func_00244B20 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x74]; void* widget; } Hud;
+typedef struct Hud { char pad[0x74]; void* widget; } Hud;
 extern void cAnimator_SetFrame(void* w, float v);
 extern void cAnimator_AnimateTo(void* w, float v);
 /* Positions the widget based on the row index. */
@@ -82,10 +82,10 @@ static inline void merge_flush_func_00244B90(void) {}
 /* merge_units: begin func_00244D10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x14]; unsigned short flags; } Tx_244D10;
-typedef struct { char pad[0x14]; unsigned short flags; char pad16[0x32]; char sub[4]; } Ob_244D10;
-typedef struct { float time; unsigned char b4; char pad5[3]; float f8; unsigned char bC; char padD[3]; Ob_244D10* obj; Tx_244D10* text; } T_244D10;
-typedef struct { float r, g, b, a; } Col_244D10;
+typedef struct Tx_244D10 { char pad[0x14]; unsigned short flags; } Tx_244D10;
+typedef struct Ob_244D10 { char pad[0x14]; unsigned short flags; char pad16[0x32]; char sub[4]; } Ob_244D10;
+typedef struct T_244D10 { float time; unsigned char b4; char pad5[3]; float f8; unsigned char bC; char padD[3]; Ob_244D10* obj; Tx_244D10* text; } T_244D10;
+typedef struct Col_244D10 { float r, g, b, a; } Col_244D10;
 extern "C" int MakeClockString(char* buf, float seconds);
 extern "C" void GuiTextWidget_SetTextColor(Tx_244D10* t, Col_244D10* c);
 #if 0 /* merge_units */
@@ -149,7 +149,7 @@ static inline void merge_flush_func_00244D10(void) {}
 
 /* merge_units: begin func_00244EE0 */
 #pragma push /* merge_units */
-typedef struct { float time; unsigned char b4; char pad5[3]; int f8; int pad; void* target; } T4EE0;
+typedef struct T4EE0 { float time; unsigned char b4; char pad5[3]; int f8; int pad; void* target; } T4EE0;
 extern char D_004A7218[];
 extern void GuiTextWidget_SetText(void* target, const char* text, int zero);
 
@@ -459,10 +459,10 @@ static inline void merge_flush_func_00245400(void) {}
 
 /* merge_units: begin func_00245560 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Msg_245560 {
     void* vt; char pad04[0x18]; int w1C; signed char kind; char pad21[3]; float f; char key[16];
 } Msg_245560;
-typedef struct {
+typedef struct EMsg_245560 {
     void* vtable;
     char pad04[0x1C];
     char b20;
@@ -470,7 +470,7 @@ typedef struct {
     char memberA[0x9C];
     char memberB[0xAC];
 } EMsg_245560;
-typedef struct { void* owner; } Net_245560;
+typedef struct Net_245560 { void* owner; } Net_245560;
 extern char D_004F7DC0[];
 extern char D_004DC310[];
 extern char D_004DAE30[];

@@ -20,12 +20,12 @@ N8480 *socket_info(int id)
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-int func_00357150(int);                             
+int sceInsock_bswap32(int);                             
 int memset(int, int, int);                                     
 
 void conv_addr_to_inet(int arg0, int *arg1) {
     memset(arg0, 0, 0x10);
-    F_(arg0, 0x4, int) = func_00357150(*arg1);
+    F_(arg0, 0x4, int) = sceInsock_bswap32(*arg1);
 }
 /* merge_units: end func_003584B8 */
 
@@ -33,7 +33,7 @@ void conv_addr_to_inet(int arg0, int *arg1) {
                              
 
 void conv_addr_from_inet(int *arg0, int arg1) {
-    *arg0 = func_00357150(F_(arg1, 0x4, int));
+    *arg0 = sceInsock_bswap32(F_(arg1, 0x4, int));
 }
 /* merge_units: end func_00358500 */
 
@@ -46,7 +46,7 @@ void conv_addr_from_inet(int *arg0, int arg1) {
 
 #include "types.h"
 
-extern int func_00357178(int);
+extern int sceInsock_bswap16(int);
 
 int conv_port_to_inet(int a0) {
     int v0;
@@ -58,7 +58,7 @@ int conv_port_to_inet(int a0) {
     goto L0035854C;
 L00358544:;
     a0 = a0 & 65535;
-    v0 = func_00357178(a0);
+    v0 = sceInsock_bswap16(a0);
 L0035854C:;
     goto ret;
 ret:
@@ -68,7 +68,7 @@ ret:
 int conv_port_from_inet(int a0) {
     int tmp0;
 
-    tmp0 = func_00357178((a0 & 65535));
+    tmp0 = sceInsock_bswap16((a0 & 65535));
     return tmp0;
 }
 /* merge_units: end libinsck_358530 */
@@ -194,7 +194,7 @@ int sceInsockSetSifMBindRpcValue(unsigned int a, int b, int c)
 /* merge_units: end func_003586F0 */
 
 /* merge_units: begin func_00358890 */
-typedef struct { char pad[0x60]; int f60; } E358890;
+typedef struct E358890 { char pad[0x60]; int f60; } E358890;
 extern int thread_enter(int x);
 
 #if 0 /* merge_units */
@@ -219,7 +219,7 @@ int sceInsockSetRecvTimeout(int a, int b)
 /* merge_units: end func_00358890 */
 
 /* merge_units: begin func_00358910 */
-typedef struct { char pad[0x64]; int f60; } E358910;
+typedef struct E358910 { char pad[0x64]; int f60; } E358910;
 
 #if 0 /* merge_units */
 extern E358910* socket_info(int a);
@@ -242,7 +242,7 @@ int sceInsockSetSendTimeout(int a, int b)
 /* merge_units: end func_00358910 */
 
 /* merge_units: begin func_00358990 */
-typedef struct { char pad[0x68]; int f60; } E358990;
+typedef struct E358990 { char pad[0x68]; int f60; } E358990;
 
 #if 0 /* merge_units */
 extern E358990* socket_info(int a);

@@ -109,11 +109,11 @@ static inline void merge_flush_func_0042CC40(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "net_recv_guard.h"
-typedef struct { char pad[0xC]; int fC; } Obj0042CCC0;
-typedef struct { void* vt; char p4[0x18]; int f1C; char p20[0xC]; int f2C; } Ev2_0042CCC0;
-typedef struct { char pad[0x10]; Obj0042CCC0* val; } Node0042CCC0;
-typedef struct { void* vt; char p4[0x18]; int f1C; char p20[0xC]; int f2C; char p30[0xC]; } Evt0042CCC0;
-typedef struct { char q0[0x4]; int a4; int a8; } Arg0042CCC0;
+typedef struct Obj0042CCC0 { char pad[0xC]; int fC; } Obj0042CCC0;
+typedef struct Ev2_0042CCC0 { void* vt; char p4[0x18]; int f1C; char p20[0xC]; int f2C; } Ev2_0042CCC0;
+typedef struct Node0042CCC0 { char pad[0x10]; Obj0042CCC0* val; } Node0042CCC0;
+typedef struct Evt0042CCC0 { void* vt; char p4[0x18]; int f1C; char p20[0xC]; int f2C; char p30[0xC]; } Evt0042CCC0;
+typedef struct Arg0042CCC0 { char q0[0x4]; int a4; int a8; } Arg0042CCC0;
 extern "C" {
 extern void cMessage_ctor_cMessageNameR(Evt0042CCC0* e, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0042CCC0* e, void* obj, int a, int b);

@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_0010FFD0 */
-typedef struct { char p0[0x10]; unsigned int x10; int x14; char p1[4]; int x1C; unsigned int x20; int x24; int x28; int x2C; } RFFD0;
+typedef struct RFFD0 { char p0[0x10]; unsigned int x10; int x14; char p1[4]; int x1C; unsigned int x20; int x24; int x28; int x2C; } RFFD0;
 #if 0 /* merge_units */
 extern RFFD0 *_sceRpcGetFPacket(int);
 #endif /* merge_units */
@@ -66,7 +66,7 @@ int sceSifGetOtherData(int *client,int src,int dst,int len,int mode){
 
 typedef struct Item { int key; char pad[0x34]; struct Item* next; } Item;
 typedef struct Group { char pad[8]; Item* items; char padC[8]; struct Group* next; } Group;
-typedef struct { char pad[0x28]; Group* groups; } Owner;
+typedef struct Owner { char pad[0x28]; Group* groups; } Owner;
 
 /* Searches all groups of owner for the item with the given key. */
 Item* _search_svdata(int key, Owner* owner)
@@ -119,8 +119,8 @@ ret:
 /* merge_units: end func_00110248 */
 
 /* merge_units: begin func_00110288 */
-typedef struct { char p0[0x14]; int x14; char p1[4]; int x1C; unsigned int x20; int x24; int x28; } R0288;
-typedef struct { int x0; int x4; int x8; } S0288;
+typedef struct R0288 { char p0[0x14]; int x14; char p1[4]; int x1C; unsigned int x20; int x24; int x28; } R0288;
+typedef struct S0288 { int x0; int x4; int x8; } S0288;
 #if 0 /* merge_units */
 extern R0288 *_sceRpcGetFPacket(int);
 #endif /* merge_units */
@@ -181,9 +181,9 @@ int sceSifBindRpc(int *client,int sid,int mode){
 
 /* merge_units: begin func_00110498 */
 typedef struct Srv Srv;
-typedef struct { int tid; int active; int x8; int start; int end; } Queue;
+typedef struct Queue { int tid; int active; int x8; int start; int end; } Queue;
 struct Srv { int x0; int x4; int x8; int s0C; int x10; int x14; int x18; int s1C; int s20; int s24; int s28; int s2C; int s30; int s34; int x38; Srv *link; Queue *base; };
-typedef struct { int x0; int x4; int x8; int xC; int r10; int r14; int x18; int r1C; int r20; int r24; int r28; int r2C; int r30; Srv *server; } CallPkt;
+typedef struct CallPkt { int x0; int x4; int x8; int xC; int r10; int r14; int x18; int r1C; int r20; int r24; int r28; int r2C; int r30; Srv *server; } CallPkt;
 extern void iWakeupThread(int);
 void _request_call(CallPkt *req, void *data)
 {

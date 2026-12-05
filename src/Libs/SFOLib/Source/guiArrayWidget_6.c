@@ -328,7 +328,7 @@ void GuiArrayWidget_GetSize(GuiWidget424C50* self, int* outA, int* outB) {
 
 /* merge_units: begin func_00424750 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x48]; unsigned int n48; int f4c; int f50; int f54; char pad2[8]; char vec[4]; int f64; char pad3[8]; int f70; char pad4[0x18]; void* f8c; } O424;
+typedef struct O424 { char pad[0x48]; unsigned int n48; int f4c; int f50; int f54; char pad2[8]; char vec[4]; int f64; char pad3[8]; int f70; char pad4[0x18]; void* f8c; } O424;
 extern void std_vector_int_push_back(void*, char*);
 #if 0 /* merge_units */
 extern void GuiScrollBarWidget_SetValues(void*, int, int, int, int);
@@ -350,16 +350,16 @@ void GuiArrayWidget_SetSize(O424* o, int a, int b) {
 #pragma pop /* merge_units */
 /* merge_units: end func_00424750 */
 
-/* merge_units: begin func_00424800 */
+/* merge_units: begin std_vector_int_push_back_2 */
 #pragma push /* merge_units */
 extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int count, int value);
 
 /* push_back. */
-int func_00424800(PtrVec* v, int value) {
+int std_vector_int_push_back_2(PtrVec* v, int value) {
     return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_00424800 */
+/* merge_units: end std_vector_int_push_back_2 */
 
 /* merge_units: begin func_00424820 */
 #pragma push /* merge_units */

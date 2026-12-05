@@ -99,9 +99,9 @@ static inline void merge_flush_func_003FB8D0(void) {}
 
 /* merge_units: begin func_003FB9C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; unsigned int h; } Obj_B9C0;
-typedef struct { Obj_B9C0* o; int id; } Pair_B9C0;
-typedef struct { int k; Pair_B9C0 p; } Ent_B9C0;
+typedef struct Obj_B9C0 { char pad[0xC]; unsigned int h; } Obj_B9C0;
+typedef struct Pair_B9C0 { Obj_B9C0* o; int id; } Pair_B9C0;
+typedef struct Ent_B9C0 { int k; Pair_B9C0 p; } Ent_B9C0;
 extern unsigned char D_005724B0;
 Ent_B9C0* std_tree_pair_int_value_compare_cAllocator_pair_find_or_insert_intR_2(void* map, int* key);
 int cNPCInfoObject_ctor(void* ctx);
@@ -139,7 +139,7 @@ static inline void merge_flush_func_003FB9C0(void) {}
 
 /* merge_units: begin func_003FBB10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; int val; } E4Node;
+typedef struct E4Node { char pad[0x10]; int val; } E4Node;
 extern char D_0055C7A0[];
 extern void std_tree_pair_int_value_compare_find_intR(E4Node** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);

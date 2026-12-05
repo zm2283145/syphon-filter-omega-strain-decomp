@@ -1,4 +1,4 @@
-unsigned int func_00357178(unsigned int input)
+unsigned int sceInsock_bswap16(unsigned int input)
 {
     register unsigned int x asm("$4") = input;
     register unsigned int r asm("$2") = (x << 8) & 0xFF00;

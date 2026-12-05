@@ -1,8 +1,8 @@
 #define F(p,o,T) (*(T *)((char *)(p)+(o)))
-typedef struct { int fd; short events; short revents; } PollFd;
+typedef struct PollFd { int fd; short events; short revents; } PollFd;
 extern void *thread_enter(int), *socket_info(int);
 extern void unblock(void);
-extern int func_00358158(void), thread_leave(void *, int), conv_errno(int), connect_check(void *, void *);
+extern int sceInsock_block(void), thread_leave(void *, int), conv_errno(int), connect_check(void *, void *);
 extern void *my_malloc(int);
 extern void my_free(void *);
 extern int sceInetPoll(void *, int, PollFd *, int, int);
@@ -39,7 +39,7 @@ int sceInsockPoll(PollFd *fds, int nfds, int timeout)
     }
     unblock();
     r = sceInetPoll((char *)ctx + 0x14, F(ctx,0x54,int), fds, nfds, timeout);
-    if (func_00358158() < 0) {
+    if (sceInsock_block() < 0) {
         my_free(save);
         return thread_leave(ctx, -1);
     }

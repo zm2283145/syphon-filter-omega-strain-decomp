@@ -32,8 +32,8 @@ static inline void merge_flush_func_00234070(void) {}
 
 /* merge_units: begin func_00234090 */
 #pragma push /* merge_units */
-typedef struct { void* p; } Iter4;
-typedef struct { int unk0; int data[1]; } Seq;
+typedef struct Iter4 { void* p; } Iter4;
+typedef struct Seq { int unk0; int data[1]; } Seq;
 
 /* Writes an iterator pointing at the sequence's data at +4 to *out. */
 void std_list_cHotboxPtr_end_void_2(Iter4* out, Seq* s)

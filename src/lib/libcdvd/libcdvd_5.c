@@ -24,7 +24,7 @@ int sceCdSyncS(int mode)
 /* merge_units: end func_00118FA0 */
 
 /* merge_units: begin func_00119010 */
-typedef struct { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
+typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
 #if 0 /* merge_units */
 extern int D_00487890;
 #endif /* merge_units */

@@ -19,11 +19,11 @@ struct VC_002536D0 { virtual int v0(); virtual int v1(); virtual int v2(); virtu
 static inline int R8_002536D0(void) { return (char)*D_005061D0++; }
 static inline unsigned char RU8_002536D0(void) { return *D_005061D0++; }
 static inline short R16_002536D0(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
-typedef struct { int a[4]; int b[4]; int x; int n; } Sub_002536D0;
-typedef struct { char id; char pad[3]; Sub_002536D0 s[5]; int count; unsigned char flag; char pad2[3]; } Ent_002536D0;
-typedef struct { char pad[0x94]; int v; } Obj_002536D0;
+typedef struct Sub_002536D0 { int a[4]; int b[4]; int x; int n; } Sub_002536D0;
+typedef struct Ent_002536D0 { char id; char pad[3]; Sub_002536D0 s[5]; int count; unsigned char flag; char pad2[3]; } Ent_002536D0;
+typedef struct Obj_002536D0 { char pad[0x94]; int v; } Obj_002536D0;
 struct S_002536D0;
-typedef struct { char pad[0x5C]; void (*f)(struct S_002536D0* p, int a); } VT_002536D0;
+typedef struct VT_002536D0 { char pad[0x5C]; void (*f)(struct S_002536D0* p, int a); } VT_002536D0;
 typedef struct S_002536D0 { VT_002536D0* vt; char pad4[8]; int id; char pad10[0x54]; Ent_002536D0 e[3]; int count; int b; int c; int d; char pad2f0; unsigned char f; char pad2f2[10]; Obj_002536D0* obj; } S_002536D0;
 extern "C" void cBackpack_Unpack(S_002536D0* p) {
     int i; Ent_002536D0* e; int j; Sub_002536D0* s; int k;

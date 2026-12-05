@@ -22,10 +22,10 @@ void cCellAnimTexture_Reset(char* self) {
 
 /* merge_units: begin func_003D1960 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x22]; unsigned short count; } Clip;
-typedef struct { char pad[0x44]; Clip* clip; char pad48[4]; int frame; char pad50[0x10]; unsigned char b60, b61; } Anim;
-typedef struct { char pad[8]; Anim** anims; } AnimTbl;
-typedef struct {
+typedef struct Clip { char pad[0x22]; unsigned short count; } Clip;
+typedef struct Anim { char pad[0x44]; Clip* clip; char pad48[4]; int frame; char pad50[0x10]; unsigned char b60, b61; } Anim;
+typedef struct AnimTbl { char pad[8]; Anim** anims; } AnimTbl;
+typedef struct Seq {
     int idx;
     char pad4[0x10];
     unsigned int range;
@@ -95,10 +95,10 @@ void cCellAnimTexture_Update(Seq* s, float dt)
 #pragma push /* merge_units */
 #pragma cplusplus on
 typedef struct VT3D1B60 { int a, b, c; void (*fn)(void*); } VT3D1B60;
-typedef struct { int kind; float rate; } A3D1B60;
-typedef struct { char pad[0x44]; struct { char pad[0x22]; unsigned short count; }* info; } E3D1B60;
-typedef struct { int a, b; E3D1B60** list; } M3D1B60;
-typedef struct {
+typedef struct A3D1B60 { int kind; float rate; } A3D1B60;
+typedef struct E3D1B60 { char pad[0x44]; struct { char pad[0x22]; unsigned short count; }* info; } E3D1B60;
+typedef struct M3D1B60 { int a, b; E3D1B60** list; } M3D1B60;
+typedef struct S3D1B60 {
     int id; A3D1B60* a; int b; int c; VT3D1B60* vt;
     int count; int first; int last; int kind; float inv; int cur; int step;
 } S3D1B60;

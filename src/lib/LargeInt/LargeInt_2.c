@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_002F1058 */
-typedef struct { int w[32]; } B2F1058;
+typedef struct B2F1058 { int w[32]; } B2F1058;
 extern void lintDecrement(B2F1058 *, int);
 extern int IsEven(B2F1058 *);
 extern void ShiftRight(B2F1058 *, int);
@@ -39,7 +39,7 @@ int LucasTest(B2F1058 *in, int arg)
 static const unsigned int dat_0048C738[2] = { 0x0, 0x0 };
 extern void setNewSeed(int);
 extern unsigned int randomMT(void);
-typedef struct { unsigned int v[32]; } T2F11A8;
+typedef struct T2F11A8 { unsigned int v[32]; } T2F11A8;
 void lintRandomize(unsigned int *buf, unsigned int bits)
 {
     unsigned int n = 0;
@@ -65,7 +65,7 @@ void lintRandomize(unsigned int *buf, unsigned int bits)
 /* merge_units: end func_002F11A8 */
 
 /* merge_units: begin func_002F12A8 */
-typedef struct { int w[32]; } B2F12A8;
+typedef struct B2F12A8 { int w[32]; } B2F12A8;
 extern void __assert(const char *, int, const char *);
 extern void lintSetSmallValue(B2F12A8 *, int);
 #if 0 /* merge_units */

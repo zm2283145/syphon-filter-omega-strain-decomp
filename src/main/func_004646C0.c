@@ -6,6 +6,6 @@
 
 #include "loose05_types.h"
 
-void func_004646C0(Word4* self) {
+void Vector_Clear_4646C0(Word4* self) {
     self->unk04 = 0;
 }

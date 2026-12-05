@@ -24,7 +24,7 @@ static inline void merge_flush_func_003FAAA0(void) {} /* merge_units */
 /* merge_units: begin func_003FAAB0 */
 #pragma push /* merge_units */
 #include "net_local_id.h"
-typedef struct { int busy; int addr; int slot; } Join_AAB0;
+typedef struct Join_AAB0 { int busy; int addr; int slot; } Join_AAB0;
 extern char D_00493A10[];
 extern char D_00572418[];
 extern char D_0055C7C0[];

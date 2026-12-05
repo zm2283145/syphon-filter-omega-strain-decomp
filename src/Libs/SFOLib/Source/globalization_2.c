@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003FD2C0 */
+/* merge_units: begin anon_globalization_GetString_charP */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -23,16 +23,16 @@ int nGlobalization_GetString_charP(); /* merge_units */
 
 
 
-void func_003FD2C0(void) {
+void anon_globalization_GetString_charP(void) {
     nGlobalization_GetString_charP();
 }
 static inline void merge_flush_func_003FD2C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003FD2C0 */
+/* merge_units: end anon_globalization_GetString_charP */
 
 /* merge_units: begin func_003FD2D0 */
 #pragma push /* merge_units */
-typedef struct { int w[4]; } SD2D0;
+typedef struct SD2D0 { int w[4]; } SD2D0;
 extern unsigned char D_0055D450;
 extern void std_basic_string_char_char_traits_char_ctor_charP(SD2D0* s, const char* c);
 #if 0 /* merge_units */
@@ -368,7 +368,7 @@ static inline void merge_flush_func_003FD740(void) {} /* merge_units */
 
 /* merge_units: begin func_003FDA40 */
 #pragma push /* merge_units */
-typedef union { __int128 q; char c[16]; } NA40;
+typedef union NA40 { __int128 q; char c[16]; } NA40;
 extern void* memset(void* d, int c, unsigned int n);
 extern char* strncpy(char* d, const char* s, unsigned int n);
 #if 0 /* merge_units */
@@ -400,7 +400,7 @@ static inline void merge_flush_func_003FDA40(void) {} /* merge_units */
 
 /* merge_units: begin globalization_3FDAE0 */
 #pragma push /* merge_units */
-typedef struct { int a; int b; char* items; } T3FDAE0;
+typedef struct T3FDAE0 { int a; int b; char* items; } T3FDAE0;
 extern char D_004BE400[];
 extern int D_0055CA80;
 extern char* D_0055CA48;

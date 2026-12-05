@@ -1,9 +1,9 @@
-typedef struct { char pad[0x10]; int herr; char x14[0x40]; int x54; } TS;
-typedef struct { char *h_name; char **h_aliases; int h_addrtype; int h_length; char **h_addr_list; } HE;
+typedef struct TS { char pad[0x10]; int herr; char x14[0x40]; int x54; } TS;
+typedef struct HE { char *h_name; char **h_aliases; int h_addrtype; int h_length; char **h_addr_list; } HE;
 extern TS *thread_enter(int);
 extern void unblock(void);
 extern int sceInetName2Address(void *, int, int, void *, const char *, int, int);
-extern int func_00358158(void);
+extern int sceInsock_block(void);
 extern int thread_leave(TS *, int);
 extern int conv_errno(int);
 extern void conv_addr_from_inet(void *, void *);
@@ -23,7 +23,7 @@ HE *sceInsockGethostbyname(const char *name)
     s->herr = 0;
     unblock();
     r = sceInetName2Address(s->x14, s->x54, 0x41, addr, name, 0, 0);
-    if (func_00358158() < 0) {
+    if (sceInsock_block() < 0) {
         s->herr = -1;
         thread_leave(s, -1);
         return 0;

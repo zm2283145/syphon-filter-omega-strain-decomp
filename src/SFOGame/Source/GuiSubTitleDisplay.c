@@ -325,8 +325,8 @@ static inline void merge_flush_func_00458080(void) {} /* merge_units */
 /* merge_units: begin func_00458140 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x10]; unsigned char b10; char pad2[0x47]; unsigned char b58; } C458;
-typedef struct { char pad[0x3C]; float f3c; float f40; char pad2[4]; C458* f48; int f4c; char pad3[0x28]; int f78; } W458;
+typedef struct C458 { char pad[0x10]; unsigned char b10; char pad2[0x47]; unsigned char b58; } C458;
+typedef struct W458 { char pad[0x3C]; float f3c; float f40; char pad2[4]; C458* f48; int f4c; char pad3[0x28]; int f78; } W458;
 extern "C" {
 extern void GuiWidget_onWake(W458*);
 extern int Gui_Manager(void);

@@ -68,8 +68,8 @@ static inline void merge_flush_func_00393FD0(void) {} /* merge_units */
 
 #pragma opt_propagation off
 
-typedef struct { float v[4]; } V4;
-typedef struct { char p[0x1D8]; } SkelNode;
+typedef struct V4 { float v[4]; } V4;
+typedef struct SkelNode { char p[0x1D8]; } SkelNode;
 
 typedef struct Anim {
     int x0;
@@ -383,11 +383,11 @@ static inline void Q43(void* d, const void* s) { __int128 t; __asm__ volatile("l
 typedef struct {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec4_003943A0;
-typedef struct {
+typedef struct Box {
     Vec4_003943A0 min;
     Vec4_003943A0 max;
 } Box;
-typedef struct {
+typedef struct Obj {
     char pad[0x64];
     void *mdl;
     char pad68[8];
@@ -433,7 +433,7 @@ static inline void merge_flush_func_003943A0(void) {} /* merge_units */
 
 /* Refresh the attached node (virtual update if flagged) and hand it on. */
 typedef struct Node_394520 { void* vt; unsigned char pad[0xC]; unsigned char data[0x40]; unsigned char dirty; } Node_394520;
-typedef struct {
+typedef struct Obj_394520 {
     unsigned char pad0[0x38]; int arg;
     unsigned char pad1[0x14]; Node_394520* node;
     unsigned char pad2[0x10]; int target;
@@ -607,10 +607,10 @@ static inline void merge_flush_func_00394740(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Resolve the attached animation data pointer, directly or via lookup. */
-typedef struct { int valid; unsigned char* data; } Ref_3947A0;
-typedef struct { int pad0; int count; int key; int pad1; int key2; } Tab_3947A0;
-typedef struct { Tab_3947A0* tab; } Inner_3947A0;
-typedef struct { int pad0; Inner_3947A0* inner; } Res_3947A0;
+typedef struct Ref_3947A0 { int valid; unsigned char* data; } Ref_3947A0;
+typedef struct Tab_3947A0 { int pad0; int count; int key; int pad1; int key2; } Tab_3947A0;
+typedef struct Inner_3947A0 { Tab_3947A0* tab; } Inner_3947A0;
+typedef struct Res_3947A0 { int pad0; Inner_3947A0* inner; } Res_3947A0;
 class Obj_3947A0 {
 public:
     virtual void s0();
@@ -1744,7 +1744,7 @@ static inline void merge_flush_func_00396340(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: unlink from the owner, orphan all children, free the list. */
-typedef struct { int w[1]; } It_3963B0;
+typedef struct It_3963B0 { int w[1]; } It_3963B0;
 
 
 extern "C" {

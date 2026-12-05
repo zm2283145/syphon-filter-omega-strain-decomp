@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 #include "scriptUtils_types.h"
-typedef struct { char data[0x18]; } F1Row32EF;
+typedef struct F1Row32EF { char data[0x18]; } F1Row32EF;
 extern int D_00532BC0;
 extern char D_005329F0[];
 extern char D_00532A10[];
@@ -60,7 +60,7 @@ static inline void merge_flush_func_0032F090(void) {} /* merge_units */
 
 /* merge_units: begin func_0032F0D0 */
 #pragma push /* merge_units */
-typedef struct { char data[0x18]; } ObjRow_32F0D0;
+typedef struct ObjRow_32F0D0 { char data[0x18]; } ObjRow_32F0D0;
 #if 0 /* merge_units */
 extern void* cAgentData_Record_ctor_charP_int_int(ObjRow_32F0D0* r, int a, int b, int id);
 #endif /* merge_units */
@@ -84,7 +84,7 @@ static inline void merge_flush_func_0032F0D0(void) {} /* merge_units */
 
 /* merge_units: begin func_0032F130 */
 #pragma push /* merge_units */
-typedef union { int i; void* p; } ScriptArg_0032F130;
+typedef union ScriptArg_0032F130 { int i; void* p; } ScriptArg_0032F130;
 
 extern void cAgentData_CompleteRequirement(void* agent, int kind, int index);
 
@@ -111,7 +111,7 @@ extern void cAgentData_CompleteRequirement(void* agent, int kind, int value);
 
 
 
-typedef union { int i; void* p; float f; } ScriptArg_0032F160;
+typedef union ScriptArg_0032F160 { int i; void* p; float f; } ScriptArg_0032F160;
 
 /* Script native: completes an Omega requirement (kind 4) on the agent data. */
 int Script_cAgentData_CompleteOmegaReq(ScriptArg_0032F160* args)
@@ -263,7 +263,7 @@ static inline void merge_flush_func_0032F280(void) {}
 
 /* merge_units: begin func_0032F2B0 */
 #pragma push /* merge_units */
-typedef union { int i; void* p; } ScriptArg_0032F2B0;
+typedef union ScriptArg_0032F2B0 { int i; void* p; } ScriptArg_0032F2B0;
 
 #if 0 /* merge_units */
 extern void cAgentData_UnlockRequirement(void* agent, int kind, int index);
@@ -421,7 +421,7 @@ static inline void merge_flush_func_0032F420(void) {}
 /* merge_units: begin func_0032F510 */
 #pragma push /* merge_units */
 typedef union ScriptArg_0032F510 { int i; float f; void* p; unsigned char b; } ScriptArg_0032F510;
-typedef struct { char pad[0xB08]; unsigned int bits[1]; } A2F510;
+typedef struct A2F510 { char pad[0xB08]; unsigned int bits[1]; } A2F510;
 int Script_cAgentData_UnlockSpecial(ScriptArg_0032F510* args)
 {
     int i = args[1].b;

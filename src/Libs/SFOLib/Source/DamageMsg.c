@@ -7,9 +7,9 @@
 /* merge_units: begin func_00407DA0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef union { long long q[4]; char s[32]; __int128 v[2]; } H2Key;
-typedef struct { char b[0x440]; } H2Pack;
-typedef struct { H2Key* keys; H2Pack* packs; int count; } H2Registry;
+typedef union H2Key { long long q[4]; char s[32]; __int128 v[2]; } H2Key;
+typedef struct H2Pack { char b[0x440]; } H2Pack;
+typedef struct H2Registry { H2Key* keys; H2Pack* packs; int count; } H2Registry;
 extern void strCpyPad(char* dst, int n, char* src);
 /* Finds the registry packing whose key equals the upper-cased stem of name. */
 H2Pack* SKLHog_FindSKL(H2Registry* reg, char* name) {
@@ -175,8 +175,8 @@ static inline void merge_flush_func_00408100(void) {} /* merge_units */
 struct Tgt4081E0 { char pad[0x38]; int kind; };
 struct Sub4081E0 { VPAD16(a) VPAD2(b) VPAD1(c) virtual int Check(); };
 struct Obj4081E0 { VPAD32(a) VPAD16(b) VPAD8(c) VPAD4(d) VPAD2(e) virtual void Hit(float amt, Tgt4081E0* src, int a, int b, int c, int d, int e); char pad[0x10]; unsigned char b14; char p15[0x43]; Sub4081E0* sub; };
-typedef struct { int kind; int id; unsigned char b8; char p9[3]; int fC; short h10; short h12; unsigned short h14; } Pk4081E0;
-typedef struct { void* vt; char p4[0x20]; int amt; Tgt4081E0* tgt; signed char b2C; signed char b2D; char p2E[6]; int tid; } Evt4081E0;
+typedef struct Pk4081E0 { int kind; int id; unsigned char b8; char p9[3]; int fC; short h10; short h12; unsigned short h14; } Pk4081E0;
+typedef struct Evt4081E0 { void* vt; char p4[0x20]; int amt; Tgt4081E0* tgt; signed char b2C; signed char b2D; char p2E[6]; int tid; } Evt4081E0;
 extern "C" {
 extern unsigned char D_005721D0;
 extern char g_MsgLibDamageRequestKey[], D_004E08A0[];
@@ -242,7 +242,7 @@ static inline void merge_flush_func_004083D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00408470 */
 #pragma push /* merge_units */
-typedef struct { int a; int b; unsigned char ready; } O470;
+typedef struct O470 { int a; int b; unsigned char ready; } O470;
 extern int cMaterialPropertiesTable_Lookup_charP_ucharR(O470* o, const char* name, unsigned char* out);
 unsigned char cMaterialPropertiesTable_Lookup_charP(O470* o, const char* name) {
     unsigned char r = 0;

@@ -7,8 +7,8 @@
 /* merge_units: begin func_00462FA0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int f0; char p4[0xC]; __int128 q10; int f20; int f24; char p28[8]; int f30; int f34; int f38; char p3C[0xC]; char m48[0x9C]; char mE4[0x9C]; int f180; short h184; unsigned char b186; } S462FA0;
-typedef struct { char p[0xC]; unsigned char bC; char pD[3]; int f10; char p14[0xC]; S462FA0 s; int f1B0; } T462FA0;
+typedef struct S462FA0 { int f0; char p4[0xC]; __int128 q10; int f20; int f24; char p28[8]; int f30; int f34; int f38; char p3C[0xC]; char m48[0x9C]; char mE4[0x9C]; int f180; short h184; unsigned char b186; } S462FA0;
+typedef struct T462FA0 { char p[0xC]; unsigned char bC; char pD[3]; int f10; char p14[0xC]; S462FA0 s; int f1B0; } T462FA0;
 #if 0 /* merge_units */
 extern void std_vector_tQuip_ctor(T462FA0* t);
 #endif /* merge_units */

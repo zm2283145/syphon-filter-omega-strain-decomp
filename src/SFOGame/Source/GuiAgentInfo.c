@@ -104,9 +104,9 @@ static inline void merge_flush_GuiAgentInfo_360510(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma mpwc_relax on
 
-typedef struct { char c[16]; } C16;
-typedef struct { Q q[64]; } Q64;
-typedef struct { C16 a; __int128 b; C16 c; C16 d; Q64 e; } Blk;
+typedef struct C16 { char c[16]; } C16;
+typedef struct Q64 { Q q[64]; } Q64;
+typedef struct Blk { C16 a; __int128 b; C16 c; C16 d; Q64 e; } Blk;
 
 #if 0 /* merge_units */
 extern void GuiAgentInfo_AgentInfo_Reset(char*);
@@ -142,7 +142,7 @@ extern C16 D_0055D530;
 extern C16 D_0055D540;
 extern Q64 D_0055D550;
 
-typedef struct { unsigned char type, b1, b2, b3; unsigned short h4, h6, h8, hA, hC, hE; int x10, x14, x18, x1C, x20, mask; char data[0xC0]; int xE8; } Msg;
+typedef struct Msg { unsigned char type, b1, b2, b3; unsigned short h4, h6, h8, hA, hC, hE; int x10, x14, x18, x1C, x20, mask; char data[0xC0]; int xE8; } Msg;
 void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
     char s1[16];
     char s2[16];
@@ -238,8 +238,8 @@ static inline void merge_flush_func_00360610(void) {} /* merge_units */
 #pragma cplusplus on
 typedef __int128 u128;
 
-typedef struct { char p[16]; } Str_09F0;
-typedef struct { char pad[8]; unsigned char on; char pad2[0xB]; } Item_09F0;
+typedef struct Str_09F0 { char p[16]; } Str_09F0;
+typedef struct Item_09F0 { char pad[8]; unsigned char on; char pad2[0xB]; } Item_09F0;
 struct Rel_09F0 { int a0; int count; Item_09F0* data; unsigned char own; char pad[3]; int Size() { return count; } Item_09F0& operator[](unsigned int i) { return data[i]; } };
 struct Pair_09F0 { signed char a, b; Pair_09F0() {} };
 struct Blk_09F0 { u128 a, b; Blk_09F0() {} };
@@ -250,7 +250,7 @@ struct Pal_09F0 {
     Pair_09F0 p2[8];
     Blk_09F0 blk[32];
 };
-typedef struct {
+typedef struct Agent_09F0 {
     char pad0[0x8BC];
     char name[0x9A4 - 0x8BC];
     Pal_09F0* pal;
@@ -258,7 +258,7 @@ typedef struct {
     int* team;
 } Agent_09F0;
 struct Obj_09F0 { char pad[0xA0]; Pal_09F0 pal; void SetPal(const Pal_09F0& s) { pal = s; } };
-typedef struct {
+typedef struct Panel_09F0 {
     char pad0[0x88];
     int s88, s8C, s90, s94, s98, s9C;
     int pA0, pA4;
@@ -434,7 +434,7 @@ static inline void merge_flush_func_00360F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_tAchievementInfo_dtor_void_6 */
 
-/* merge_units: begin func_00360F80 */
+/* merge_units: begin std_vector_tAchievementInfo_ctor_void_6 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -443,7 +443,7 @@ static inline void merge_flush_func_00360F20(void) {} /* merge_units */
  */
 
 
-Rel* func_00360F80(Rel* r) {
+Rel* std_vector_tAchievementInfo_ctor_void_6(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -451,7 +451,7 @@ Rel* func_00360F80(Rel* r) {
 }
 static inline void merge_flush_func_00360F80(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00360F80 */
+/* merge_units: end std_vector_tAchievementInfo_ctor_void_6 */
 
 /* merge_units: begin std_vector_imp_tAchievementInfo_dtor_void_6 */
 #pragma push /* merge_units */

@@ -7,7 +7,7 @@
 /* merge_units: begin func_002D74A0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int h0; int h4; unsigned char b8; int iC; int i10; char name[16]; } F6ObjNet;
+typedef struct F6ObjNet { int h0; int h4; unsigned char b8; int iC; int i10; char name[16]; } F6ObjNet;
 extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(F6ObjNet*);
 extern int NetMessageField(F6ObjNet*, void*, int, int);
@@ -40,8 +40,8 @@ static inline void merge_flush_func_002D74A0(void) {} /* merge_units */
 
 /* merge_units: begin func_002D7580 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2C]; signed char type; char pad2d[3]; int id; int value; char name[0x10]; } ObjEvt_e1;
-typedef struct { char pad[8]; signed char type; char pad9[3]; int id; int value; char name[0x10]; } ObjPkt_e1;
+typedef struct ObjEvt_e1 { char pad[0x2C]; signed char type; char pad2d[3]; int id; int value; char name[0x10]; } ObjEvt_e1;
+typedef struct ObjPkt_e1 { char pad[8]; signed char type; char pad9[3]; int id; int value; char name[0x10]; } ObjPkt_e1;
 #if 0 /* merge_units */
 extern int D_0051F0B8;
 #endif /* merge_units */
@@ -75,7 +75,7 @@ static inline void merge_flush_func_002D7580(void) {} /* merge_units */
 
 /* merge_units: begin func_002D7620 */
 #pragma push /* merge_units */
-typedef struct { char s[16]; } F1Name2D7;
+typedef struct F1Name2D7 { char s[16]; } F1Name2D7;
 typedef struct F1Data2D7 { int a; int id; signed char c; char pad9[3]; int d; int e; F1Name2D7 name; } F1Data2D7;
 typedef struct F1Msg2D7 { void* vt; char base[0x20]; int a; int id; signed char c; char pad2D[3]; int d; int e; F1Name2D7 name; } F1Msg2D7;
 typedef struct F1Ent2D7 { void* queue; } F1Ent2D7;

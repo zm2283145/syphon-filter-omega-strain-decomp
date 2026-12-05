@@ -25,7 +25,7 @@ int GetTimerUsedUnusedCounters(int arg0, int arg1) {
 
 /* merge_units: begin func_00117608 */
 typedef struct Alarm { struct Alarm *next; struct Alarm *prev; volatile int id; int flags; unsigned long long x10; unsigned long long x18; unsigned long long x20; int x28; } Alarm;
-typedef struct { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm *free; Alarm *head; volatile int cur; } TimCtl;
+typedef struct TimCtl { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm *free; Alarm *head; volatile int cur; } TimCtl;
 extern TimCtl D_00487848;
 extern void UnlinkAlarm(Alarm *);
 extern unsigned long long iGetTimerSystemTime(void);
@@ -79,7 +79,7 @@ int StartTimerCounter(int a)
 
 /* merge_units: begin func_00117708 */
 typedef struct Alarm_00117708 { struct Alarm_00117708 *next; struct Alarm_00117708 *prev; volatile int id; unsigned int flags; long long x10; long long x18; long long x20; int x28; } Alarm_00117708;
-typedef struct { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_00117708 *free; Alarm_00117708 *head; volatile int cur; } TimCtl_00117708;
+typedef struct TimCtl_00117708 { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_00117708 *free; Alarm_00117708 *head; volatile int cur; } TimCtl_00117708;
 #if 0 /* merge_units */
 extern TimCtl_00117708 D_00487848;
 #endif /* merge_units */
@@ -166,7 +166,7 @@ int StopTimerCounter(int a)
 
 /* merge_units: begin func_00117820 */
 typedef struct Alarm_00117820 { struct Alarm_00117820 *next; struct Alarm_00117820 *prev; volatile int id; unsigned int flags; long long x10; long long x18; long long x20; int x28; } Alarm_00117820;
-typedef struct { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_00117820 *free; Alarm_00117820 *head; volatile int cur; } TimCtl_00117820;
+typedef struct TimCtl_00117820 { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_00117820 *free; Alarm_00117820 *head; volatile int cur; } TimCtl_00117820;
 #if 0 /* merge_units */
 extern TimCtl_00117820 D_00487848;
 #endif /* merge_units */
@@ -230,7 +230,7 @@ long long SetTimerCount(int id, long long val)
 
 /* merge_units: begin func_001178F0 */
 typedef struct Alarm_001178F0 { struct Alarm_001178F0 *next; struct Alarm_001178F0 *prev; volatile int id; unsigned int flags; long long x10; long long x18; long long x20; int x28; } Alarm_001178F0;
-typedef struct { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_001178F0 *free; Alarm_001178F0 *head; volatile int cur; } TimCtl_001178F0;
+typedef struct TimCtl_001178F0 { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_001178F0 *free; Alarm_001178F0 *head; volatile int cur; } TimCtl_001178F0;
 #if 0 /* merge_units */
 extern TimCtl_001178F0 D_00487848;
 #endif /* merge_units */

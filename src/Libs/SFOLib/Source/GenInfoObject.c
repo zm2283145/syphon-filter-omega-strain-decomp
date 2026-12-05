@@ -7,8 +7,8 @@
 /* merge_units: begin func_00438AE0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int id; unsigned int a : 4; unsigned int b : 4; } T_438AE0;
-typedef struct { int max; int ver; int flags; unsigned char mode; } Prm_38AE0;
+typedef struct T_438AE0 { int id; unsigned int a : 4; unsigned int b : 4; } T_438AE0;
+typedef struct Prm_38AE0 { int max; int ver; int flags; unsigned char mode; } Prm_38AE0;
 extern int NetRegisterObjectStart(void);
 extern int NetObjectField(int* db, int offset, int size, int count, int type, Prm_38AE0* prm);
 extern int NetRegisterStructure(int* table, char* name, int size);

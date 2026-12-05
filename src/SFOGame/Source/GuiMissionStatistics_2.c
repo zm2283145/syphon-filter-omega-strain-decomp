@@ -166,7 +166,7 @@ static inline void merge_flush_func_0034FA40(void) {} /* merge_units */
 /* merge_units: begin func_0034FA80 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { unsigned short a0; unsigned short a2; short pad4; unsigned short a6; unsigned short a8; } E34FA80;
+typedef struct E34FA80 { unsigned short a0; unsigned short a2; short pad4; unsigned short a6; unsigned short a8; } E34FA80;
 extern "C" {
 void* Gui_Manager(void);
 void* Gui_Canvas(void);
@@ -208,7 +208,7 @@ static inline void merge_flush_func_0034FB40(void) {} /* merge_units */
 
 /* merge_units: begin func_0034FB50 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x6C]; void* a6C; char pad70[0x10]; int a80; } S34FB50;
+typedef struct S34FB50 { char pad[0x6C]; void* a6C; char pad70[0x10]; int a80; } S34FB50;
 extern void GuiMissionStatistics_UpdateMissionStats(S34FB50* o);
 extern void GuiPersonnelScreen_onWake(S34FB50* o);
 extern void GuiArrayWidget_SetSelected(void* p, int a, int b);
@@ -365,11 +365,11 @@ static inline void merge_flush_func_0034FE60(void) {} /* merge_units */
 
 /* merge_units: begin func_0034FEC0 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0xC]; unsigned char en; char p1[3]; unsigned char b10; char p2[0xB];
+typedef struct E34FEC0 { char pad0[0xC]; unsigned char en; char p1[3]; unsigned char b10; char p2[0xB];
     unsigned char b1C; char p3[0xB]; unsigned char b28; char p4[0xB]; unsigned char b34; char p5[0xB];
     unsigned char b40; char p6[0x1B]; } E34FEC0;
-typedef struct { int a; unsigned int count; E34FEC0* items; } T34FEC0;
-typedef struct { char pad[0xC0]; T34FEC0* tab; } S34FEC0;
+typedef struct T34FEC0 { int a; unsigned int count; E34FEC0* items; } T34FEC0;
+typedef struct S34FEC0 { char pad[0xC0]; T34FEC0* tab; } S34FEC0;
 extern char D_00587BA0[];
 extern char D_00587BB0[];
 extern char D_00587BC0[];
@@ -414,9 +414,9 @@ static inline void merge_flush_func_0034FEC0(void) {} /* merge_units */
 /* merge_units: begin func_00350050 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { int w; int len; char* data; } Str;
-typedef struct { unsigned char ok; int a; int b; } Rng;
-typedef struct {
+typedef struct Str { int w; int len; char* data; } Str;
+typedef struct Rng { unsigned char ok; int a; int b; } Rng;
+typedef struct Item {
     Str name;
     unsigned char on;
     Rng r[5];

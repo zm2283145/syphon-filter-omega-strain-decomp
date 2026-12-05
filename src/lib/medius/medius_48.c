@@ -131,7 +131,7 @@ int rt_comm_platform2_receive(int a, void *buf, unsigned short len, short *out)
 /* merge_units: end func_002F72D8 */
 
 /* merge_units: begin func_002F73A8 */
-typedef struct { char b[16]; } Addr;
+typedef struct Addr { char b[16]; } Addr;
 #if 0 /* merge_units */
 extern char D_00525640[];
 #endif /* merge_units */
@@ -653,7 +653,7 @@ int IsNullRCKey(unsigned char *s)
 
 /* merge_units: begin medius_2F7D68 */
 typedef struct G4Node { int a; struct G4Node* next; int b, c; int id; } G4Node;
-typedef struct { G4Node* head; int x, y; } G4List;
+typedef struct G4List { G4Node* head; int x, y; } G4List;
 extern G4List D_004908D8;G4Node* GetKeyMaster(int id)
 {
     G4Node* p = D_004908D8.head;

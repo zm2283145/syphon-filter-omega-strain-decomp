@@ -1,10 +1,10 @@
 /*
- * main/gameobj: 8 files, 00396A90-00396B80
+ * main/gameobj: 12 files, 00396A90-00396F90
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00396A90 */
+/* merge_units: begin std_list_cParticleDefinitionPtr_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -12,10 +12,10 @@
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_00396A90, std_vector_deleter_cArray_int_dtor)
-static inline void merge_flush_func_00396A90(void) {} /* merge_units */
+DEFINE_BASE_DTOR_CHAIN(std_list_cParticleDefinitionPtr_dtor_2, std_vector_deleter_cArray_int_dtor)
+static inline void merge_flush_std_list_cParticleDefinitionPtr_dtor_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00396A90 */
+/* merge_units: end std_list_cParticleDefinitionPtr_dtor_2 */
 
 /* merge_units: begin func_00396AF0 */
 #pragma push /* merge_units */
@@ -73,8 +73,8 @@ static inline void merge_flush_func_00396AF0(void) {} /* merge_units */
 #pragma pop
 
 /* Destroy every 0x1D0-byte element from the back, then empty the array. */
-typedef struct { unsigned char b[0x1D0]; } Elem_396B80;
-typedef struct { int pad0; int count; Elem_396B80* data; } Arr_396B80;
+typedef struct Elem_396B80 { unsigned char b[0x1D0]; } Elem_396B80;
+typedef struct Arr_396B80 { int pad0; int count; Elem_396B80* data; } Arr_396B80;
 extern void cBone_dtor(Elem_396B80* e, int flag);
 
 void std_vector_deleter_cBone_clear(Arr_396B80* a)
@@ -102,7 +102,7 @@ char D_004BC4C0[] = "allocator.hh";
 }
 DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cSkaPlaybackItem_dtor_2, std_vector_deleter_cSkaPlaybackItem_clear, D_004BC4C0)
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00396C10(void) {} /* merge_units */
+static inline void merge_flush_std_vector_deleter_cSkaPlaybackItem_dtor_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_deleter_cSkaPlaybackItem_dtor_2 */
 
@@ -113,13 +113,14 @@ static inline void merge_flush_func_00396C10(void) {} /* merge_units */
 struct P1C9F10 { char pad[0x10]; char memberA[0x110]; char memberB[4]; };
 extern "C" P1C9F10* cSkaAnimAnchorListEntry_dtor(P1C9F10* self, short deleteFlag); /* gsynth: defined below */
 #pragma pop
-typedef struct { char d[0x180]; } g2E180;
-typedef struct { int pad0; int size; g2E180* data; } g2Vec180;
+typedef struct g2E180 { char d[0x180]; } g2E180;
+typedef struct g2Vec180 { int pad0; int size; g2E180* data; } g2Vec180;
 #if 0 /* merge_units */
 extern void* cSkaAnimAnchorListEntry_dtor(void* e, short flag);
 #endif /* merge_units */
 struct P1C9F10* cSkaAnimAnchorListEntry_dtor(struct P1C9F10* self, short deleteFlag); /* merge_units */
 #define cSkaAnimAnchorListEntry_dtor(a0, a1) ((void *)cSkaAnimAnchorListEntry_dtor((void *)(a0), (a1))) /* merge_units */
+
 
 
 void std_vector_deleter_cSkaAnimAnchorListEntry_clear(g2Vec180* v) {
@@ -153,11 +154,18 @@ Root_396DF0* cSkaAnimAnchor_TreeNode_dtor(Root_396DF0* self, short deleteFlag); 
 #define cSkaAnimAnchor_TreeNode_dtor(a0, a1) ((void)cSkaAnimAnchor_TreeNode_dtor((Root_396DF0 *)(a0), (short)(a1))) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 void cArray_FixedSize_cVector_4_dtor(void* member, int flags);
+#endif /* merge_units */
+void* cArray_FixedSize_cVector_4_dtor(void* self, short deleteFlag); /* merge_units */
+#define cArray_FixedSize_cVector_4_dtor(a0, a1) ((void)cArray_FixedSize_cVector_4_dtor((a0), (short)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
 
 
 }
@@ -175,6 +183,7 @@ extern "C" P1C9F10* cSkaAnimAnchorListEntry_dtor(P1C9F10* self, short deleteFlag
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cSkaAnimAnchor_TreeNode_dtor /* merge_units */
+#undef cArray_FixedSize_cVector_4_dtor /* merge_units */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_00396D80(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -204,7 +213,13 @@ void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(Root_396DF0* r);
 int cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Empty(void* v);
 int* cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Back(void* v);
 void cSkaAnimAnchor_TreeNode_DetachChild(Root_396DF0* r, int child);
+#if 0 /* merge_units */
 void cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachChildren(Root_396DF0* r);
+#endif /* merge_units */
+struct O_1A07F0; /* merge_units */
+void cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachChildren(O_1A07F0* self); /* merge_units */
+#define cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachChildren(a0) (cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachChildren((O_1A07F0 *)(a0))) /* merge_units */
+
 void* cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_dtor(void* p, short deleteFlag);
 void operator_delete(void* allocation);
 }
@@ -237,6 +252,7 @@ extern "C" Root_396DF0* cSkaAnimAnchor_TreeNode_dtor(Root_396DF0* self, short de
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachChildren /* merge_units */
 static inline void merge_flush_func_00396DF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00396DF0 */
@@ -250,3 +266,130 @@ DEFINE_BASE_DTOR_CHAIN(cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_dtor, std
 static inline void merge_flush_func_00396F30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00396F30 */
+
+/* merge_units: begin func_00396F90 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "buf_holder_dtor.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "trivial_dtor.h"
+#pragma pop
+
+#pragma cplusplus on
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_1_dtor)
+static inline void merge_flush_func_00396F90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00396F90 */
+
+/* merge_units: begin func_00397080 */
+#pragma push /* merge_units */
+#pragma opt_common_subs off
+#pragma bool off
+typedef struct E_1A07F0 { char pad0[0xB0]; int x4; } E_1A07F0;
+typedef struct It_1A07F0 { E_1A07F0** p; } It_1A07F0;
+typedef struct O_1A07F0 { char pad[0xB4]; int vec; int xC; } O_1A07F0;
+extern E_1A07F0** std_vector_imp_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_1_begin(int* v);
+extern E_1A07F0** std_vector_imp_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_1_end(int* v);
+extern void std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_pointer2iterator(It_1A07F0* out, int* v, E_1A07F0*** p);
+static inline int Eq_1A07F0(E_1A07F0** a, E_1A07F0** b) { return a == b; }
+void cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachChildren(O_1A07F0* self)
+{
+    It_1A07F0 b;
+    It_1A07F0 e;
+    E_1A07F0** t0;
+    E_1A07F0** t1;
+    E_1A07F0** it;
+    E_1A07F0** end;
+    t0 = std_vector_imp_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_1_begin(&self->vec);
+    std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_pointer2iterator(&b, &self->vec, &t0);
+    it = b.p;
+    t1 = std_vector_imp_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_1_end(&self->vec);
+    std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_pointer2iterator(&e, &self->vec, &t1);
+    end = e.p;
+    while (Eq_1A07F0(it, end) ^ 1) {
+        (*it)->x4 = 0;
+        it++;
+    }
+    self->xC = 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00397080(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00397080 */
+
+/* merge_units: begin func_00397120 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Deleting destructor with nothing to destroy. */
+DEFINE_TRIVIAL_DTOR(cArray_FixedSize_cVector_4_dtor)
+static inline void merge_flush_func_00397120(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00397120 */
+
+/* merge_units: begin func_00397170 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+typedef struct T_397170 { char d[0xF8]; } T_397170;
+struct MapIt_397170 {
+    T_397170** node;
+    T_397170** mapBegin;
+    T_397170** split;
+    T_397170** mapEnd;
+    MapIt_397170() {}
+    MapIt_397170(const MapIt_397170& o) : node(o.node), mapBegin(o.mapBegin), split(o.split), mapEnd(o.mapEnd) {}
+    void inc() { if (++node == mapEnd) node = mapBegin; }
+};
+struct It_397170 {
+    MapIt_397170 m;
+    T_397170* cur;
+    T_397170* end;
+};
+
+extern "C" {
+extern unsigned int D_004BC478;
+void* cSkaSystem_Request_dtor(void* p, short flags);
+}
+
+static inline const int& imin_397170(const int& a, const int& b) { return b < a ? b : a; }
+static inline const unsigned int& umin_397170(const unsigned int& a, const unsigned int& b) { return b < a ? b : a; }
+
+extern "C" void std_deque_deleter_cSkaSystem_Request_destroy(void* self, It_397170* first, It_397170* last)
+{
+    if (first->cur != last->cur) {
+        unsigned int n;
+
+        T_397170* p;
+        T_397170* e;
+        T_397170** sp = last->m.split;
+        int nodes = last->m.node - first->m.node;
+        if (!(last->m.node < sp)) {
+            if (first->m.node < sp)
+                nodes -= last->m.mapEnd - last->m.mapBegin;
+        } else if (!(first->m.node < sp)) {
+            nodes += last->m.mapEnd - last->m.mapBegin;
+        }
+        n = nodes * 8 - (last->end - last->cur) + (first->end - first->cur);
+        MapIt_397170 mi(first->m); T_397170*** pe = &mi.mapEnd; T_397170*** pb = &mi.mapBegin;
+        p = first->cur;
+        e = p + imin_397170(n, first->end - p);
+        for (;;) {
+            n -= e - p;
+            for (; p < e; p++) cSkaSystem_Request_dtor(p, -1);
+            if (n == 0) break;
+            if (++mi.node == *pe) mi.node = *pb;
+            p = *mi.node;
+            e = p + umin_397170(n, D_004BC478);
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00397170(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00397170 */

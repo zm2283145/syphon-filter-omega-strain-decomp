@@ -27,8 +27,8 @@ static inline void merge_flush_func_002D3990(void) {} /* merge_units */
 
 /* merge_units: begin func_002D39B0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x40]; float f40; } NpcState;
-typedef struct { char pad[0x30]; NpcState* state; } NpcObj;
+typedef struct NpcState { char pad[0x40]; float f40; } NpcState;
+typedef struct NpcObj { char pad[0x30]; NpcState* state; } NpcObj;
 
 /* Returns the NPC state float at +0x40 truncated to int. */
 int cNetNPC_GetHitPoints(NpcObj* self)

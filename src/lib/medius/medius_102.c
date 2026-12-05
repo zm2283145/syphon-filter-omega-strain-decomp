@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin medius_3201A8 */
-typedef struct { float re, im; } Cpx;
+typedef struct Cpx { float re, im; } Cpx;
 typedef struct P201A8 {
     int f0;
     Cpx *f4;
@@ -13,7 +13,7 @@ typedef struct P201A8 {
     float *f14;
     float *f18;
 } P201A8;
-typedef union { float *p; int i; } TblU;
+typedef union TblU { float *p; int i; } TblU;
 extern TblU D_004E1D5C;
 extern TblU D_004E1D58;
 extern void RealInverseFft(float *buf, int a, int b);
@@ -90,8 +90,8 @@ void FftQuadrupleSumCosOlAdd(int n0, int n1, int n2, int n3, int len, short *out
 /* merge_units: end medius_3201A8 */
 
 /* merge_units: begin medius_320570 */
-typedef struct { char c[12]; } Name12;
-typedef struct {
+typedef struct Name12 { char c[12]; } Name12;
+typedef struct S320570 {
     short f0;
     Name12 name;
     char pad0E[0x28 - 0x0E];
@@ -149,7 +149,7 @@ int nciDecodeSase3200(int a0, int a1) {
 /* merge_units: end medius_320670 */
 
 /* merge_units: begin medius_320688 */
-typedef struct {
+typedef struct Buf_320688 {
     void *in;
     int a4;
     void *out;
@@ -160,7 +160,7 @@ typedef struct {
     unsigned char b14;
 } Buf_320688;
 
-typedef struct {
+typedef struct Ctx_320688 {
     long magic;
     char pad8[0x10];
     unsigned char b18;
@@ -169,7 +169,7 @@ typedef struct {
     Buf_320688 *cur;
 } Ctx_320688;
 
-typedef struct {
+typedef struct Out_320688 {
     float f;
     float a[12];
     float b[12];
@@ -235,7 +235,7 @@ int nciTripleDecodeSase3200(int a, int b, int c, int d, int e, int f)
 /* merge_units: end medius_320830 */
 
 /* merge_units: begin medius_320858 */
-typedef struct {
+typedef struct Ctx_858 {
     long magic;
     char pad8[0x10];
     unsigned char b18;
@@ -244,7 +244,7 @@ typedef struct {
     char pad20[8];
     void* x28;
 } Ctx_858;
-typedef struct {
+typedef struct Buf_858 {
     void* p0;
     int f4;
     void* p8;
@@ -255,7 +255,7 @@ typedef struct {
     unsigned short f12;
     unsigned char f14;
 } Buf_858;
-typedef struct {
+typedef struct Out_858 {
     float f0;
     float a[12];
     float b[12];
@@ -360,7 +360,7 @@ int nciTripleDecodeVoicePropSase3200(Ctx_858* a, Ctx_858* b, Ctx_858* c, Buf_858
 /* merge_units: begin medius_320D28 */
 /* Library code: matches with EE-GCC 2.95 -O2 (check.py --gcc). */
 
-typedef struct { int a; int pad4; int b; int padC; int c; int pad14; int d; int pad1C; } Block;
+typedef struct Block { int a; int pad4; int b; int padC; int c; int pad14; int d; int pad1C; } Block;
 extern void nciQuadrupleDecodeVoicePropSase3200(void* p);
 
 /* Forwards p to nciQuadrupleDecodeVoicePropSase3200; clears an (unused) local block first. */

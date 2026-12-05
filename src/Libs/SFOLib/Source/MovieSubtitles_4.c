@@ -75,8 +75,8 @@ static inline void merge_flush_func_00411550(void) {} /* merge_units */
 
 /* merge_units: begin func_00411600 */
 #pragma push /* merge_units */
-typedef struct { float u0; float u1; float v0; float v1; } Glyph411600;
-typedef struct {
+typedef struct Glyph411600 { float u0; float u1; float v0; float v1; } Glyph411600;
+typedef struct Font411600 {
     int tex;                     /* 0x000 */
     char pad004[0x8C];
     unsigned char h90;           /* 0x090 */
@@ -90,9 +90,9 @@ typedef struct {
     unsigned char hasKern;       /* 0xBE0 */
     signed char kern[1];         /* 0xBE1 */
 } Font411600;
-typedef struct { char pad[4]; unsigned short h; } Tex411600;
-typedef struct { char pad[0x44]; Tex411600* tex; } TexEnt411600;
-typedef struct { char pad[8]; TexEnt411600** ents; } TexMgr411600;
+typedef struct Tex411600 { char pad[4]; unsigned short h; } Tex411600;
+typedef struct TexEnt411600 { char pad[0x44]; Tex411600* tex; } TexEnt411600;
+typedef struct TexMgr411600 { char pad[8]; TexEnt411600** ents; } TexMgr411600;
 extern TexMgr411600* g_TextureMgr;
 
 void cSubtitleFont_GetBounds(Font411600* f, const char* s, const char* end, float* w, float* h)

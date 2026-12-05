@@ -57,7 +57,7 @@ static inline void merge_flush_func_0017F3E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0017F460 */
 #pragma push /* merge_units */
-typedef struct { Vec4 a; Vec4 b; } VecPair;
+typedef struct VecPair { Vec4 a; Vec4 b; } VecPair;
 /* Builds a vector pair from two vectors. */
 #pragma peephole off
 VecPair* cQuatVec_ctor_cQuaternionR_cVectorR(VecPair* p, Vec4* a, Vec4* b) { p->a = *a; p->b = *b; return p; }

@@ -1,5 +1,5 @@
-typedef struct { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
-typedef struct { int x0; int x4; int x8; int xC; char name[0x400]; } McArg;
+typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
+typedef struct McArg { int x0; int x4; int x8; int xC; char name[0x400]; } McArg;
 extern RpcCd D_00504080;
 extern McArg D_005040C0;
 extern int sceNetcnfifInit(void);

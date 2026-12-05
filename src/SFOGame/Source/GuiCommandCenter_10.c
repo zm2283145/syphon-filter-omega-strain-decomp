@@ -152,7 +152,7 @@ static inline void merge_flush_func_00298420(void) {} /* merge_units */
 
 /* merge_units: begin func_002984D0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Scr_2984D0 {
     void* vtbl;             /* 0x000 */
     char p04[0x10];
     unsigned short flags;   /* 0x014 */

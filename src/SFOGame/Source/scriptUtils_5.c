@@ -62,7 +62,7 @@ static inline void merge_flush_func_002679F0(void) {} /* merge_units */
 
 /* merge_units: begin func_00267A90 */
 #pragma push /* merge_units */
-typedef union { int i; float f; void* p; } ScriptArg;
+typedef union ScriptArg { int i; float f; void* p; } ScriptArg;
 
 extern void* cNPC_SOBJ_convert(void* p);
 extern float nScriptUtils_Distance_cNPCP_cNPCP(void* a, void* b);

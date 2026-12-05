@@ -42,11 +42,11 @@ static inline void merge_flush_func_00231EC0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "v4_asm_copy.h"
 
-typedef struct { float pos[4]; float dir[4]; float a; float b; float c; } LDesc_f4;
-typedef struct { char pad[0x14]; void* vt; } LFx_f4;
-LFx_f4* cLightBundle_ctor(LFx_f4* self, LDesc_f4* d); /* gsynth: defined below */typedef struct { __int128 q; } Q231F00;
-typedef struct { char p[0x30]; Q231F00 pos; } O231F00;
-typedef struct { float sx, sy, sz, pad; Q231F00 pos; int f20; float a; float b; int pad2; } L231F00;
+typedef struct LDesc_f4 { float pos[4]; float dir[4]; float a; float b; float c; } LDesc_f4;
+typedef struct LFx_f4 { char pad[0x14]; void* vt; } LFx_f4;
+LFx_f4* cLightBundle_ctor(LFx_f4* self, LDesc_f4* d); /* gsynth: defined below */typedef struct Q231F00 { __int128 q; } Q231F00;
+typedef struct O231F00 { char p[0x30]; Q231F00 pos; } O231F00;
+typedef struct L231F00 { float sx, sy, sz, pad; Q231F00 pos; int f20; float a; float b; int pad2; } L231F00;
 extern void* cSfxBundle_opNew(int size);
 #if 0 /* merge_units */
 extern void cLightBundle_ctor(void* p, L231F00* l);
@@ -76,10 +76,10 @@ static inline void merge_flush_func_00231F00(void) {}
 
 /* merge_units: begin func_00231F60 */
 #pragma push /* merge_units */
-void cSfxScheduler_AddItem(void* list, void* owner, float x, float y); /* gsynth: defined below */typedef struct { float x, y, z, w; } V4_f4;
+void cSfxScheduler_AddItem(void* list, void* owner, float x, float y); /* gsynth: defined below */typedef struct V4_f4 { float x, y, z, w; } V4_f4;
 
 
-typedef struct { int pad0; void* vt; } LObj_f4;
+typedef struct LObj_f4 { int pad0; void* vt; } LObj_f4;
 extern void cLightBundle_dtor();
 extern void cSfxScheduler_Render();
 extern void cSfxScheduler_NextFrame();
@@ -127,7 +127,7 @@ static inline void merge_flush_func_00231F60(void) {}
 
 /* merge_units: begin func_00232050 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct FxSlot232050 {
     void* owner;
     float x;
     float y;

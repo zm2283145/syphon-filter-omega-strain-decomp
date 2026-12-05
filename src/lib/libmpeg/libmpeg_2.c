@@ -33,7 +33,7 @@ int _sliceB(char * arg0) {
 /* merge_units: end func_001080C8 */
 
 /* merge_units: begin func_00108130 */
-typedef struct { int a; long b; long c; } Pic8130;
+typedef struct Pic8130 { int a; long b; long c; } Pic8130;
 extern void _nextStartCode(void *);
 extern unsigned int _nextBit(void *, int);
 extern void _sequenceHeader(void *);
@@ -166,7 +166,7 @@ void _extensionAndUserData(void *ctx){
 
 /* merge_units: begin func_00108440 */
 /* 00108440 (libmpeg, gcc29): 8 diffs with stock gcc29 build; 0 diffs (MATCH) when the gcc29 991111 cc1 output is assembled with the ee-gcc2.96 gas (asx.py). See NOTES.md 'gas finding'. */
-typedef struct {
+typedef struct MpegCtx {
     char pad0[0xEC];
     int picStructure;
     char pad1[0x17C - 0xF0];
@@ -245,7 +245,7 @@ void _extrainfo(void *m)
 
 /* compiler: ee-gcc 2.95 -O2 (check.py --gcc) */
 
-typedef struct {
+typedef struct Stream {
     char pad0[0x168];
     int state;
     char pad16C[0x1C4 - 0x16C];

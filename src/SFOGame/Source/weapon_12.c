@@ -10,9 +10,9 @@
 
 /* merge_units: begin func_00142B50 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x64]; int rate; } Weap_2B50;
-typedef struct { int pad0; int pad4; int id; int padC; } Slot_2B50;
-typedef struct { Slot_2B50 slots[8]; char pad[4]; unsigned char cur; } S_2B50;
+typedef struct Weap_2B50 { char pad[0x64]; int rate; } Weap_2B50;
+typedef struct Slot_2B50 { int pad0; int pad4; int id; int padC; } Slot_2B50;
+typedef struct S_2B50 { Slot_2B50 slots[8]; char pad[4]; unsigned char cur; } S_2B50;
 extern void* g_WeaponDatabase;
 const float D_00489C10[2] = { 1.0f, 0.0f };
 Weap_2B50* cWeaponDB_GetEntry(void* db, int id);
@@ -33,7 +33,7 @@ static inline void merge_flush_func_00142B50(void) {}
 #pragma push /* merge_units */
 #pragma bool off
 static inline int E1IsNone(int x) { return x == -1; }
-typedef struct { char pad[0x18]; int id; char pad1c[0x84 - 0x1C]; unsigned char state; unsigned char sub; char pad86[2]; char* equip; char pad8c[0xA4 - 0x8C]; int timer; } AnimHost_e1;
+typedef struct AnimHost_e1 { char pad[0x18]; int id; char pad1c[0x84 - 0x1C]; unsigned char state; unsigned char sub; char pad86[2]; char* equip; char pad8c[0xA4 - 0x8C]; int timer; } AnimHost_e1;
 extern unsigned char WeaponHandAttachPoints[];
 extern unsigned char WeaponHolsterAttachPoints[];
 extern void cMan_ChangeGunPlacement(void*, int, int);
@@ -56,7 +56,7 @@ static inline void merge_flush_func_00142BB0(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct WiId { int a, b, c, d; WiId() {} } __attribute__((aligned(16)));
-typedef struct { char d[0x9C]; } WiStr;
+typedef struct WiStr { char d[0x9C]; } WiStr;
 typedef struct {
     void* vt;
     char pad4[0x1C];
@@ -81,7 +81,7 @@ struct WiOwner {
     char pad5C[4];
     WiEquip equip;
 };
-typedef struct {
+typedef struct WiInv {
     char pad0[0x18];
     int id;
     char pad1C[0x84 - 0x1C];
@@ -157,9 +157,9 @@ static inline void merge_flush_func_00142C50(void) {}
 
 /* merge_units: begin func_00142E00 */
 #pragma push /* merge_units */
-typedef struct { int a; int id; int c; int d; } E_INV;
-typedef struct { int pad; E_INV e[7]; char pad2[0x84 - 0x74]; unsigned char cur; char pad3[3]; void* owner; char pad4[0xA8 - 0x8C]; unsigned char lock; } INV;
-typedef struct { char pad[0x24A2]; unsigned char flags[8]; } Own_2E00;
+typedef struct E_INV { int a; int id; int c; int d; } E_INV;
+typedef struct INV { int pad; E_INV e[7]; char pad2[0x84 - 0x74]; unsigned char cur; char pad3[3]; void* owner; char pad4[0xA8 - 0x8C]; unsigned char lock; } INV;
+typedef struct Own_2E00 { char pad[0x24A2]; unsigned char flags[8]; } Own_2E00;
 void cWeapon_SetHardpointActivation(INV* self, unsigned char slot, char v)
 {
     if (*(int*)((char*)self + slot * 16 + 8) != -1)

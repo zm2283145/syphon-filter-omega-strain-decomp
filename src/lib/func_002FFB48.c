@@ -1,5 +1,5 @@
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
-typedef struct { char b[16]; } K16;
+typedef struct K16 { char b[16]; } K16;
 extern unsigned char D_004908EC;
 extern int rt_msg_client_is_valid_connection(void);
 extern int rt_msg_get_ubyte(unsigned char *, unsigned char *);

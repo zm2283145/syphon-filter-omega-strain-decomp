@@ -113,7 +113,7 @@ int rt_list_buf_clear(int *p)
 
 /* merge_units: begin func_002FA5F8 */
 typedef struct N { unsigned int size; struct N *next; char data[1]; } N;
-typedef struct { int x; int cur; int size; int used; char *buf; N *head; } L;
+typedef struct L { int x; int cur; int size; int used; char *buf; N *head; } L;
 extern void *memcpy(void *, const void *, unsigned int);
 #if 0 /* merge_units */
 extern int rt_list_buf_is_valid(L *);
@@ -161,7 +161,7 @@ int rt_list_buf_insert(L *l, N *n, char *data, unsigned int size)
 
 /* merge_units: begin func_002FA758 */
 typedef struct N_002FA758 { int a; struct N_002FA758 *next; } N_002FA758;
-typedef struct { int x; N_002FA758 *cur; N_002FA758 *end; int p3, p4; N_002FA758 *f14; } L_002FA758;
+typedef struct L_002FA758 { int x; N_002FA758 *cur; N_002FA758 *end; int p3, p4; N_002FA758 *f14; } L_002FA758;
 #if 0 /* merge_units */
 extern int rt_list_buf_is_valid(L_002FA758 *);
 #endif /* merge_units */
@@ -205,7 +205,7 @@ int rt_list_buf_set_new_head(L_002FA758 *l, int b, int c)
 
 /* merge_units: begin func_002FA830 */
 typedef struct N_002FA830 { int size; struct N_002FA830 *next; } N_002FA830;
-typedef struct { int x; N_002FA830 *cur; N_002FA830 *end; int free; int p4; N_002FA830 *last; } L_002FA830;
+typedef struct L_002FA830 { int x; N_002FA830 *cur; N_002FA830 *end; int free; int p4; N_002FA830 *last; } L_002FA830;
 #if 0 /* merge_units */
 extern int rt_list_buf_is_valid(L_002FA830 *);
 #endif /* merge_units */

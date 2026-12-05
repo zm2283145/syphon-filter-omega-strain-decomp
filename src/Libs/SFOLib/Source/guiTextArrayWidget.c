@@ -157,8 +157,8 @@ static inline void merge_flush_func_00425D10(void) {}
 
 /* merge_units: begin func_00425DB0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } Vec4f;
-typedef struct { char pad[0x90]; void* target; char pad2[0xC]; Vec4f color; } Obj;
+typedef struct Vec4f { float x, y, z, w; } Vec4f;
+typedef struct Obj { char pad[0x90]; void* target; char pad2[0xC]; Vec4f color; } Obj;
 #if 0 /* merge_units */
 extern void cTextArea_SetColor(void* target, Vec4f* color);
 #endif /* merge_units */
@@ -211,8 +211,8 @@ static inline void merge_flush_func_00425E00(void) {}
 
 /* merge_units: begin func_00425E20 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x20]; void* inst; } P425E20;
-typedef struct { char pad[0x90]; P425E20* peer; void* inst; } T425E20;
+typedef struct P425E20 { char pad[0x20]; void* inst; } P425E20;
+typedef struct T425E20 { char pad[0x90]; P425E20* peer; void* inst; } T425E20;
 #if 0 /* merge_units */
 extern void* GuiManager_GetFont(void* a, int b);
 #endif /* merge_units */

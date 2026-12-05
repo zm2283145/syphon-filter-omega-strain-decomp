@@ -64,7 +64,7 @@ static inline void merge_flush_func_00192740(void) {}
 
 /* merge_units: begin func_00192750 */
 #pragma push /* merge_units */
-typedef struct { float lo; float hi; unsigned char flag; } R_2750;
+typedef struct R_2750 { float lo; float hi; unsigned char flag; } R_2750;
 static inline float fmax_2750(float a, float b) { float r; asm { max.s r, a, b } return r; }
 static inline float fmin_2750(float a, float b) { float r; asm { min.s r, a, b } return r; }
 static inline float Clamp_2750(float x, float lo, float hi) { float r; asm { max.s r, x, lo; min.s r, r, hi } return r; }

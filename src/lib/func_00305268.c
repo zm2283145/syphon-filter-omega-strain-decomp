@@ -1,5 +1,5 @@
-typedef struct { int type; int f4; int f8; unsigned char bC, bD, bE, bF; int pad[6]; } UpnpEnt;
-typedef struct {
+typedef struct UpnpEnt { int type; int f4; int f8; unsigned char bC, bD, bE, bF; int pad[6]; } UpnpEnt;
+typedef struct UpnpObj {
     char pad[0x180];
     int h180;
     UpnpEnt *ent;

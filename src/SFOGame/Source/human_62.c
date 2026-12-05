@@ -32,10 +32,10 @@ static inline void merge_flush_func_001A0890(void) {} /* merge_units */
 /* merge_units: begin func_001A08D0 */
 #pragma push /* merge_units */
 #pragma opt_common_subs off
-typedef struct { char pad[0x10]; int set; } E_1A08D0;
-typedef struct { E_1A08D0*** p; } It_1A08D0;
-typedef struct { int n; } SIt_1A08D0;
-typedef struct { char pad[0x108]; int vec; } O_1A08D0;
+typedef struct E_1A08D0 { char pad[0x10]; int set; } E_1A08D0;
+typedef struct It_1A08D0 { E_1A08D0*** p; } It_1A08D0;
+typedef struct SIt_1A08D0 { int n; } SIt_1A08D0;
+typedef struct O_1A08D0 { char pad[0x108]; int vec; } O_1A08D0;
 #if 0 /* merge_units */
 extern E_1A08D0*** std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void(int* v);
 #endif /* merge_units */
@@ -158,8 +158,8 @@ static inline void merge_flush_func_001A09F0(void) {} /* merge_units */
 
 /* merge_units: begin func_001A0A30 */
 #pragma push /* merge_units */
-typedef struct { Q a; Q b; } VP_1A0A30;
-typedef struct { Q a; } V4_1A0A30;
+typedef struct VP_1A0A30 { Q a; Q b; } VP_1A0A30;
+typedef struct V4_1A0A30 { Q a; } V4_1A0A30;
 extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(void* self);
 extern VP_1A0A30* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* self);
 extern V4_1A0A30* cSkaAnimAnchor_TreeNode_GetDeltaPos_WorldSpace(void* self);

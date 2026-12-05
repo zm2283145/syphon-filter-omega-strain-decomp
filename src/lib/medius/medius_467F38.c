@@ -27,8 +27,8 @@ void MediusResolveAddrCallback(int arg0) {
 
 /* merge_units: begin func_00467F90 */
 #include "types.h"
-typedef struct { char b[0xC4]; } S_C4;
-typedef struct { char b[0xEC]; } S_EC;
+typedef struct S_C4 { char b[0xC4]; } S_C4;
+typedef struct S_EC { char b[0xEC]; } S_EC;
 extern int D_00497E24;
 extern S_C4 D_00587E08;
 extern S_EC D_00587ED0;
@@ -53,8 +53,8 @@ void MediusGetQueuedRequestType(int *arg0) {
 /* merge_units: end func_00468148 */
 
 /* merge_units: begin func_00468158 */
-typedef struct { char w[0xC4]; } SA;
-typedef struct { char w[0xEC]; } SB;
+typedef struct SA { char w[0xC4]; } SA;
+typedef struct SB { char w[0xEC]; } SB;
 #if 0 /* merge_units */
 extern SA D_00587E08;
 #endif /* merge_units */

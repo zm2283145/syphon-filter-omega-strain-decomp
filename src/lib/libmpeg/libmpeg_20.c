@@ -96,7 +96,7 @@ void sceIpuStopDMA(unsigned int *o)
 /* merge_units: end func_0010C7D8 */
 
 /* merge_units: begin func_0010C8C0 */
-typedef struct { int x0; int x4; int x8; unsigned int xC; int x10; int x14; unsigned int x18; unsigned int x1C; } IpuStateC8C0;
+typedef struct IpuStateC8C0 { int x0; int x4; int x8; unsigned int xC; int x10; int x14; unsigned int x18; unsigned int x1C; } IpuStateC8C0;
 #if 0 /* merge_units */
 extern void setD3_CHCR(unsigned int);
 #endif /* merge_units */

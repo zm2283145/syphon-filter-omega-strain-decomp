@@ -5,9 +5,9 @@
  */
 
 /* merge_units: begin func_00114A80 */
-typedef struct { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
-typedef struct { char d[0xFC]; } Blk252;
-typedef struct { int ret; int size; char name[0xFC]; char data[0xFC]; } RpcBuf;
+typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
+typedef struct Blk252 { char d[0xFC]; } Blk252;
+typedef struct RpcBuf { int ret; int size; char name[0xFC]; char data[0xFC]; } RpcBuf;
 extern RpcCd D_004E63C0;
 extern RpcBuf D_004E61C0;
 extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *endf, void *endp);
@@ -59,7 +59,7 @@ int sceSifStopModule(int id, int size, void *data, int *out)
 /* merge_units: end func_00114C88 */
 
 /* merge_units: begin func_00114E90 */
-typedef struct { char c[4]; } Name4;
+typedef struct Name4 { char c[4]; } Name4;
 #if 0 /* merge_units */
 extern int D_004E61C0[];
 #endif /* merge_units */
@@ -82,7 +82,7 @@ int sceSifUnloadModule(int a0)
 /* merge_units: end func_00114E90 */
 
 /* merge_units: begin func_00114F20 */
-typedef struct { int ret; int pad; char name[0xFC]; } RpcBuf_00114F20;
+typedef struct RpcBuf_00114F20 { int ret; int pad; char name[0xFC]; } RpcBuf_00114F20;
 #if 0 /* merge_units */
 extern RpcBuf_00114F20 D_004E61C0;
 #endif /* merge_units */
@@ -301,8 +301,8 @@ int sceSifSetIopAddr(int id, void *in, int size)
 /* merge_units: end func_00115538 */
 
 /* merge_units: begin func_00115618 */
-typedef struct { unsigned long psize:8; unsigned long dsize:24; int dest; unsigned int cmd; int opt; int length,mode; char args[80]; } ResetPacket5618;
-typedef struct { void *src; unsigned int dest; int size,attr; } Dma5618;
+typedef struct ResetPacket5618 { unsigned long psize:8; unsigned long dsize:24; int dest; unsigned int cmd; int opt; int length,mode; char args[80]; } ResetPacket5618;
+typedef struct Dma5618 { void *src; unsigned int dest; int size,attr; } Dma5618;
 extern ResetPacket5618 D_004E6400;
 extern int sceSifExecNotifyHandler(int,int);
 extern void sceSifStopDma(void);

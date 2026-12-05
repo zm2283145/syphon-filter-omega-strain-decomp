@@ -7,7 +7,7 @@
 /* merge_units: begin func_003EEB30 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x6E]; unsigned short count; char p1[0x84 - 0x70]; void** list; } T3EEB30;
+typedef struct T3EEB30 { char pad[0x6E]; unsigned short count; char p1[0x84 - 0x70]; void** list; } T3EEB30;
 extern int std_basic_string_char_char_traits_char_compare_charP(void* s, const char* name);
 void* cInterfaceModel_GetChild(T3EEB30* t, const char* name) {
     int i;

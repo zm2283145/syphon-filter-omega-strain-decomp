@@ -1,8 +1,8 @@
-typedef struct { int a; int op; int x8; int xC; int x10; int x14; char p[0x404]; char name[0x80]; char name2[0x80]; } RQ;
+typedef struct RQ { int a; int op; int x8; int xC; int x10; int x14; char p[0x404]; char name[0x80]; char name2[0x80]; } RQ;
 extern int D_0048BD88;
 extern RQ D_00506640;
 extern int _sceMcCoreCheckSocket(void);
-extern void func_002BC7E8(void);
+extern void _sceMc2UnlockSema(void);
 extern unsigned int strlen(const char *);
 extern void Libc_Strcpy(char*, const char*);
 int sceMc2ReadFileAsync(int a, char *name, int c, int d, int e)
@@ -17,6 +17,6 @@ int sceMc2ReadFileAsync(int a, char *name, int c, int d, int e)
     D_00506640.xC = c;
     D_00506640.x10 = d;
     D_00506640.x14 = e;
-    func_002BC7E8();
+    _sceMc2UnlockSema();
     return 0;
 }

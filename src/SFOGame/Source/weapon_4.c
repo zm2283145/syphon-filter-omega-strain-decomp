@@ -133,8 +133,8 @@ static inline void merge_flush_func_00140EA0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "vslot_pad.h"
 
-typedef struct { int a; int id; int b; int count; } S141240;
-typedef struct { char pad[0xF0]; unsigned char kind; } W141240;
+typedef struct S141240 { int a; int id; int b; int count; } S141240;
+typedef struct W141240 { char pad[0xF0]; unsigned char kind; } W141240;
 extern void* g_WeaponDatabase;
 #if 0 /* merge_units */
 extern W141240* cWeaponDB_GetEntry(void*, int);
@@ -412,7 +412,7 @@ static inline void merge_flush_func_001414D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00141850 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x40]; float f40; } FObj;
+typedef struct FObj { char pad[0x40]; float f40; } FObj;
 
 /* Returns 3 if the float at +0x40 truncates to 0, else 0. */
 int cGOBJ_GetHealthState(FObj* self)
@@ -796,19 +796,19 @@ static inline void merge_flush_func_00142140(void) {}
 
 /* merge_units: begin func_00142170 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Slot_142170 {
     int a;
     int id;
     int ammo;
     int extra;
 } Slot_142170;
-typedef struct {
+typedef struct Inv_142170 {
     int pad0;
     Slot_142170 slots[6];
     char pad64[0x24];
     int actor;
 } Inv_142170;
-typedef struct {
+typedef struct Wpn_142170 {
     char pad0[0x70];
     int clip;
     int f74;
@@ -876,9 +876,9 @@ static inline void merge_flush_func_00142170(void) {}
 
 /* merge_units: begin func_00142320 */
 #pragma push /* merge_units */
-typedef struct { int a; int id; int c; int d; } E_INV;
-typedef struct { int pad; E_INV e[7]; char pad2[0x84 - 0x74]; unsigned char cur; char pad3[3]; void* owner; char pad4[0xA8 - 0x8C]; unsigned char lock; } INV;
-typedef struct { char pad[0xA8]; unsigned char xA8; } WDef_2320;
+typedef struct E_INV { int a; int id; int c; int d; } E_INV;
+typedef struct INV { int pad; E_INV e[7]; char pad2[0x84 - 0x74]; unsigned char cur; char pad3[3]; void* owner; char pad4[0xA8 - 0x8C]; unsigned char lock; } INV;
+typedef struct WDef_2320 { char pad[0xA8]; unsigned char xA8; } WDef_2320;
 
 #if 0 /* merge_units */
 extern WDef_2320* cWeaponDB_GetEntry(void* db, int id);
@@ -916,7 +916,7 @@ static inline void merge_flush_func_00142320(void) {}
 
 /* merge_units: begin func_001423E0 */
 #pragma push /* merge_units */
-typedef struct { int a0; int a4; int id; int ac; } S23E0;
+typedef struct S23E0 { int a0; int a4; int id; int ac; } S23E0;
 extern void cWeapon_RemoveWeapon(void* self, unsigned char slot, int a, int b, int c);
 
 

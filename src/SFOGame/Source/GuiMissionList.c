@@ -7,7 +7,7 @@
 /* merge_units: begin func_002AAC60 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { void* vt; char pad[0x5C]; char m60[0xAC]; char m10C[4]; } O2AAC60;
+typedef struct O2AAC60 { void* vt; char pad[0x5C]; char m60[0xAC]; char m10C[4]; } O2AAC60;
 #if 0 /* merge_units */
 extern void GuiMissionList_GetClassName();
 #endif /* merge_units */

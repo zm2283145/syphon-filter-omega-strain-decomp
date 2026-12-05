@@ -19,7 +19,7 @@ void ResetVideoSequence(int a0) {
 /* merge_units: end medius_2D8AE8 */
 
 /* merge_units: begin func_002D8AF0 */
-typedef struct { int f0; int n; } X8AF0;
+typedef struct X8AF0 { int f0; int n; } X8AF0;
 int GetAudioSequence(X8AF0* p)
 {
     return p->n++;
@@ -27,7 +27,7 @@ int GetAudioSequence(X8AF0* p)
 /* merge_units: end func_002D8AF0 */
 
 /* merge_units: begin func_002D8B08 */
-typedef struct { int f0; int f4; int n; } X8B08;
+typedef struct X8B08 { int f0; int f4; int n; } X8B08;
 int GetVideoSequence(X8B08* p)
 {
     return p->n++;

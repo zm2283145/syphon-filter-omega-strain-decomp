@@ -9,7 +9,7 @@
 #include "types.h"
 #include "vu0_quat_rot.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 rot; V4 pos; } P_2530;
+typedef struct P_2530 { V4 rot; V4 pos; } P_2530;
 #pragma push
 #pragma peephole off
 #pragma opt_propagation off
@@ -77,8 +77,8 @@ static inline void merge_flush_func_001325E0(void) {} /* merge_units */
 
 /* merge_units: begin func_00132610 */
 #pragma push /* merge_units */
-typedef struct { V4 q; V4 pos; } F8Plc;
-typedef struct { F8Plc world; char pad20[0x30]; F8Plc local; } F8RootW;
+typedef struct F8Plc { V4 q; V4 pos; } F8Plc;
+typedef struct F8RootW { F8Plc world; char pad20[0x30]; F8Plc local; } F8RootW;
 typedef struct F8Root { F8Plc world; char pad20[0x30]; F8Plc local; char pad70[0x30]; unsigned char dirty; char padA1[0xF]; struct F8Root* parent; } F8Root;
 #if 0 /* merge_units */
 extern F8RootW* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void* self);
@@ -247,7 +247,7 @@ static inline void merge_flush_func_00132840(void) {} /* merge_units */
 #include "vslot_pad.h"
 #include "vc_copy.h"
 #include "v4_asm_copy.h"
-typedef struct { __int128 q; } V_2860;
+typedef struct V_2860 { __int128 q; } V_2860;
 struct Mdl_2860 { VPAD16(a) VPAD4(b) virtual void Update(); int pad4[3]; V_2860 m[4]; unsigned char dirty; };
 struct Ctx_2860 { char pad[0x2E78]; Mdl_2860* model; char pad2e7c[0x24]; V_2860 pos; };
 /* anchor point (sibling of cSkeleton_GetCenterOfMass): refresh the model if dirty, transform pos by its matrix (VU0) */

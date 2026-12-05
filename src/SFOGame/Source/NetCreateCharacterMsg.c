@@ -486,10 +486,10 @@ static inline void merge_flush_func_002C6B70(void) {} /* merge_units */
 /* merge_units: begin func_002C7110 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { float x, y, z; } V3;
+typedef struct V3 { float x, y, z; } V3;
 struct V4 { float x, y, z, w; V4() {} V4(const V4& o) { __int128 t; const V4* s = &o; asm volatile { lq t, 0(s)
  sq t, 0(this) } } } __attribute__((aligned(16)));
-typedef struct { V4 r[4]; } M4;
+typedef struct M4 { V4 r[4]; } M4;
 typedef struct {
     char* name;
     int a1;
@@ -648,7 +648,7 @@ static inline void merge_flush_func_002C72A0(void) {} /* merge_units */
 
 /* merge_units: begin func_002C7460 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct SaveHeader {
     void* vtable;
     int version;
     int ids[6];
@@ -713,7 +713,7 @@ static inline void merge_flush_func_002C7460(void) {} /* merge_units */
 
 /* merge_units: begin func_002C7560 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Save7560 {
     void* vtable;
     int version;
     int header[6];

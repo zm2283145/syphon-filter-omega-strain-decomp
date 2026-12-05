@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_00223178 */
-typedef struct { int mode; char p[0x34]; } E3178;
-typedef struct { int x0; E3178 *x4; char p[0x88]; int x90; int x94; int x98; } S30A0;
+typedef struct E3178 { int mode; char p[0x34]; } E3178;
+typedef struct S30A0 { int x0; E3178 *x4; char p[0x88]; int x90; int x94; int x98; } S30A0;
 extern int D_0048AB18;
 extern S30A0 D_004F5780;
 extern unsigned char D_004F5880[];
@@ -40,7 +40,7 @@ int sceUsbKbSetLEDMode(int a, unsigned int b)
 /* merge_units: end func_00223178 */
 
 /* merge_units: begin func_00223278 */
-typedef struct { char pad[0x14]; int f14; int f18; int f1c; char pad2[0x18]; } E223278;
+typedef struct E223278 { char pad[0x14]; int f14; int f18; int f1c; char pad2[0x18]; } E223278;
 extern E223278* D_004F5784;
 int sceUsbKbSetRepeat(int i, int a, int b)
 {

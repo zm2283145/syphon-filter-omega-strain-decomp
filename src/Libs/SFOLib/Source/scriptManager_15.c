@@ -28,7 +28,7 @@ static inline void merge_flush_func_003DFBF0(void) {}
 #pragma push /* merge_units */
 extern void Script_Reschedule_3DFC40(int target, float delay);
 
-typedef union { int i; void* p; float f; } ScriptArg;
+typedef union ScriptArg { int i; void* p; float f; } ScriptArg;
 
 /* Script native: reschedules target args[0] after args[1] seconds. */
 int Script_Reschedule(ScriptArg* args)

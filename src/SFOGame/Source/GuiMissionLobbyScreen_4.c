@@ -7,7 +7,7 @@
 /* merge_units: begin func_0033EE40 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0xA8]; int fa8; char pad2[0x54]; int f100; } O33E;
+typedef struct O33E { char pad[0xA8]; int fa8; char pad2[0x54]; int f100; } O33E;
 extern int cDME_GetLobby(void);
 extern int Gui_Manager(void);
 extern void* GuiManager_OpenGui(int, char*, char*);
@@ -33,7 +33,7 @@ static inline void merge_flush_func_0033EE40(void) {} /* merge_units */
 
 /* merge_units: begin func_0033EF10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x110]; int busy; } UI;
+typedef struct UI { char pad[0x110]; int busy; } UI;
 typedef struct O { char pad[0x88]; UI *ui; int pad8C; int mode; } O;
 extern void *D_004FFC04;
 extern void GuiMissionList_SetSelectMode(UI *ui);
@@ -77,9 +77,9 @@ static inline void merge_flush_func_0033EF10(void) {} /* merge_units */
 
 /* merge_units: begin func_0033F050 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x68]; unsigned int flags; } G3F050;
-typedef struct { char d[0x1C]; } L3F050;
-typedef struct {
+typedef struct G3F050 { char pad[0x68]; unsigned int flags; } G3F050;
+typedef struct L3F050 { char d[0x1C]; } L3F050;
+typedef struct T3F050 {
     char p0[0x78]; unsigned char b78; char p79[0x88 - 0x79];
     void* p88; char p8c[0xA8 - 0x8C]; int fA8;
     L3F050 l0, l1, l2;
@@ -162,10 +162,10 @@ struct W {
     virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual int IsA(void* t);
 };
-typedef struct { char* begin; char* end; char* cap; } String;
-typedef struct { char pad[0x80]; unsigned char b80; char pad81[0xB8 - 0x81]; int fB8; } UI_0033F110;
-typedef struct { char pad[0x68]; int flags; } Mgr;
-typedef struct {
+typedef struct String { char* begin; char* end; char* cap; } String;
+typedef struct UI_0033F110 { char pad[0x80]; unsigned char b80; char pad81[0xB8 - 0x81]; int fB8; } UI_0033F110;
+typedef struct Mgr { char pad[0x68]; int flags; } Mgr;
+typedef struct O_0033F110 {
     char pad[0x78]; unsigned char b78; char pad79[0x84 - 0x79]; int f84; UI_0033F110* f88;
     char pad8C[0xA8 - 0x8C]; void* fA8; char padAC[0x100 - 0xAC]; int f100; char f104[4];
 } O_0033F110;

@@ -133,7 +133,7 @@ static inline void merge_flush_func_001907F0(void) {}
 
 /* merge_units: begin func_00190880 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } V_190880;
+typedef struct V_190880 { float x, y, z, w; } V_190880;
 V_190880* cAxisAngle_ctor_eCoordinateAxis_float(V_190880* v, unsigned char axis, float w)
 {
     v->w = w;
@@ -243,7 +243,7 @@ static inline void merge_flush_func_00190990(void) {}
 
 /* merge_units: begin func_001909B0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1C]; unsigned int mask; } BitObj;
+typedef struct BitObj { char pad[0x1C]; unsigned int mask; } BitObj;
 
 /* Returns 1 if bit n of the mask at +0x1C is set. */
 int cSkaAnimData_BoneHasTranslation(BitObj* self, int n)
@@ -308,14 +308,14 @@ static inline void merge_flush_func_00190A00(void) {} /* merge_units */
 
 /* merge_units: begin func_00190B00 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct ClipData {
     unsigned int type;
     unsigned int frames;
     int stride;
     int pad0C;
     int loop;
 } ClipData;
-typedef struct {
+typedef struct ClipCursor {
     ClipData* d;
     int pad04;
     int pad08;
@@ -377,7 +377,7 @@ static inline void merge_flush_func_00190B00(void) {}
 
 /* merge_units: begin func_00190C70 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct ClipCursor_00190C70 {
     void* d;
     int pad04;
     int pad08;
@@ -471,7 +471,7 @@ static inline void merge_flush_func_00190E50(void) {} /* merge_units */
 
 /* merge_units: begin func_00190E60 */
 #pragma push /* merge_units */
-typedef struct { unsigned int kind; char pad[0x2C]; char a[0x10]; char b[0x30]; char c[1]; } O_190E60;
+typedef struct O_190E60 { unsigned int kind; char pad[0x2C]; char a[0x10]; char b[0x30]; char c[1]; } O_190E60;
 void* cSkaAnimData_DataStart(O_190E60* o)
 {
     if (o->kind >= 3) return o->c;
@@ -506,7 +506,7 @@ static inline void merge_flush_func_00190EA0(void) {}
 
 /* merge_units: begin func_00190EC0 */
 #pragma push /* merge_units */
-typedef struct { int unk0; unsigned int count; int unk8; float scale; } ScaledCount;
+typedef struct ScaledCount { int unk0; unsigned int count; int unk8; float scale; } ScaledCount;
 
 /* Returns count (unsigned) * scale. */
 float cSkaAnimData_GetDuration(ScaledCount* self)
@@ -547,8 +547,8 @@ static inline void merge_flush_func_00190F00(void) {}
 
 /* merge_units: begin func_00190F50 */
 #pragma push /* merge_units */
-typedef struct { int unk0; unsigned char disabled; } Item;
-typedef struct { void* owner; } Holder;
+typedef struct Item { int unk0; unsigned char disabled; } Item;
+typedef struct Holder { void* owner; } Holder;
 extern int cSkaAnimationSet_GetNodeId(void* owner);
 extern Item** cArray_cSkaNodePtr_opIndex(void* table, int key);
 

@@ -7,8 +7,8 @@
 /* merge_units: begin func_00297020 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int pad0; int name; char pad8[0xC]; } Item_7020;
-typedef struct { int a; int count; Item_7020* items; char flag; } List_7020;
+typedef struct Item_7020 { int pad0; int name; char pad8[0xC]; } Item_7020;
+typedef struct List_7020 { int a; int count; Item_7020* items; char flag; } List_7020;
 extern char g_Game;
 extern unsigned char D_0048B868;
 extern char* D_0048C160[];

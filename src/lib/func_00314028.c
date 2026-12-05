@@ -1,5 +1,5 @@
-typedef struct { int id; int addr; int a; int b; } Res4028;
-typedef struct {
+typedef struct Res4028 { int id; int addr; int a; int b; } Res4028;
+typedef struct Obj4028 {
     char pad[0xA4];
     int sock;
     char pad3[0x208 - 0xA8];

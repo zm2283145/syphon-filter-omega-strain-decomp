@@ -8,7 +8,7 @@
 #define F(p,o,T) (*(T *)((char *)(p)+(o)))
 extern void *thread_enter(int), *socket_info(int);
 extern void unblock(void);
-extern int func_00358158(void), thread_leave(void *, int), conv_errno(int), connect_check(void *, void *);
+extern int sceInsock_block(void), thread_leave(void *, int), conv_errno(int), connect_check(void *, void *);
 extern int sceInetSend(void *, int, int, void *, unsigned int, int *, int);
 static inline int finish97E8(void *ctx, int err, int site)
 {
@@ -38,7 +38,7 @@ long sceInsockSend(int fd, char *buf, unsigned int len, int flags)
         chunk = F(ctx,0x58,unsigned int) < len ? F(ctx,0x58,unsigned int) : len;
         unblock();
         r = sceInetSend((char *)ctx + 0x14, F(ctx,0x54,int), F(sock,12,int), buf, chunk, &opt, F(sock,0x64,int));
-        if (func_00358158() < 0) return finish97E8(ctx, -1, 1);
+        if (sceInsock_block() < 0) return finish97E8(ctx, -1, 1);
         if (r < 0) return finish97E8(ctx, conv_errno(r), 1);
         buf += r;
         len -= r;
@@ -83,7 +83,7 @@ long sceInsockRecv(int fd, char *buf, unsigned int len, int flags)
         if (F(ctx,0x58,unsigned int) < len) chunk = F(ctx,0x58,unsigned int);
         unblock();
         r = sceInetRecv((char *)ctx + 0x14, F(ctx,0x54,int), F(sock,12,int), buf, chunk, &opt, F(sock,0x60,int));
-        if (func_00358158() < 0) return finish9998(ctx, -1, 1);
+        if (sceInsock_block() < 0) return finish9998(ctx, -1, 1);
         if (r < 0) return finish9998(ctx, conv_errno(r), 1);
         buf += r;
         len -= r;
@@ -100,7 +100,7 @@ long sceInsockRecv(int fd, char *buf, unsigned int len, int flags)
 
 /* merge_units: begin func_00359B70 */
 extern void unblock(void),conv_addr_to_inet(void *,void *);
-extern int func_00358158(void),thread_leave(void *,int),conv_errno(int),connect_check(void *,void *),conv_port_to_inet(int);
+extern int sceInsock_block(void),thread_leave(void *,int),conv_errno(int),connect_check(void *,void *),conv_port_to_inet(int);
 extern int sceInetSendTo(void *,int,int,void *,unsigned int,int *,void *,int,int);
 static inline int error9B70(void *ctx,int err){ int r=thread_leave(ctx,err); /* Return after error publication. */ __asm__ volatile("" ::: "memory"); return r; }
 long sceInsockSendto(int fd,void *buf,unsigned int len,int flags,void *dest){
@@ -119,7 +119,7 @@ long sceInsockSendto(int fd,void *buf,unsigned int len,int flags,void *dest){
  r=conv_port_to_inet(F(dest,2,unsigned short));
  unblock();
  r=sceInetSendTo((char *)ctx+20,F(ctx,84,int),F(sock,12,int),buf,len,&out,addr,r,F(sock,100,int));
- if(func_00358158()<0)return error9B70(ctx,-1);
+ if(sceInsock_block()<0)return error9B70(ctx,-1);
  if(r<0)return error9B70(ctx,conv_errno(r));
  thread_leave(ctx,0);
  return r;
@@ -128,7 +128,7 @@ long sceInsockSendto(int fd,void *buf,unsigned int len,int flags,void *dest){
 
 /* merge_units: begin func_00359CE0 */
 extern void unblock(void),conv_addr_to_inet(void *,void *),conv_addr_from_inet(void *,void *);
-extern int func_00358158(void),thread_leave(void *,int),conv_errno(int),connect_check(void *,void *),conv_port_to_inet(int),conv_port_from_inet(int);
+extern int sceInsock_block(void),thread_leave(void *,int),conv_errno(int),connect_check(void *,void *),conv_port_to_inet(int),conv_port_from_inet(int);
 extern int sceInetRecvFrom(void *,int,int,void *,unsigned int,int *,void *,int *,int);
 static inline int error9CE0(void *ctx,int err){
  int r=thread_leave(ctx,err);
@@ -154,7 +154,7 @@ long sceInsockRecvfrom(int fd,void *buf,unsigned int len,int flags,void *addr,un
  port=conv_port_to_inet(F(addr,2,unsigned short));
  unblock();
  r=sceInetRecvFrom((char *)ctx+20,F(ctx,84,int),F(sock,12,int),buf,len,&out,ip,&port,F(sock,96,int));
- if(func_00358158()<0)return error9CE0(ctx,-1);
+ if(sceInsock_block()<0)return error9CE0(ctx,-1);
  if(r<0)return error9CE0(ctx,conv_errno(r));
  F(addr,1,unsigned char)=2;
  conv_addr_from_inet(addrdata,ip);

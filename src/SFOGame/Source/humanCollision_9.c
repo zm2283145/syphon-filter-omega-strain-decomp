@@ -9,7 +9,7 @@
 #include "types.h"
 #pragma peephole off
 
-typedef struct { char pad[0x30]; Q v; } Obj30;
+typedef struct Obj30 { char pad[0x30]; Q v; } Obj30;
 
 /* Copies a quadword into the object's field at +0x30. */
 void cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)
@@ -102,8 +102,8 @@ extern void __register_global_object(void*, void*, void*);
 extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_3(SurfOwnerE6* owner, int* key);
 
 /* Returns the surface entry for an index, or a static default for old formats. */
-typedef struct { SurfOwnerE6* owner; } SurfRefE6;
-typedef struct { int pad; SurfRefE6* ref; } SurfCtxE6;
+typedef struct SurfRefE6 { SurfOwnerE6* owner; } SurfRefE6;
+typedef struct SurfCtxE6 { int pad; SurfRefE6* ref; } SurfCtxE6;
 SurfE6* cCollisionModel_GetFaceProperties(SurfCtxE6* ctx, int index)
 {
     int key[1];

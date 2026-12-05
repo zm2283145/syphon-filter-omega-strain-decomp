@@ -42,7 +42,7 @@ static inline void merge_flush_func_001A7370(void) {}
 /* merge_units: begin func_001A73C0 */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_73C0;
-typedef struct { char pad[0xB0]; void* root; } Obj_73C0;
+typedef struct Obj_73C0 { char pad[0xB0]; void* root; } Obj_73C0;
 extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(void* r);
 extern void cSkaAnimAnchor_TreeNode_UpdateTransform(void* r);
 extern char* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void* r);
@@ -75,8 +75,8 @@ static inline void merge_flush_func_001A73C0(void) {}
 
 /* merge_units: begin func_001A7440 */
 #pragma push /* merge_units */
-typedef struct { V4 rot; V4 pos; } P;
-typedef struct { char pad[0xB0]; void* root; } Obj;
+typedef struct P { V4 rot; V4 pos; } P;
+typedef struct Obj { char pad[0xB0]; void* root; } Obj;
 static inline V4* CopyVec(V4* d, V4* s) { *d = *s; return d; }
 static inline P* PCopy(P* d, P* s) { CopyVec(&d->rot, &s->rot); CopyVec(&d->pos, &s->pos); return d; }
 static inline P* PInvert(P* p) {
@@ -267,8 +267,8 @@ static inline void merge_flush_func_001A7560(void) {}
 
 /* merge_units: begin func_001A76A0 */
 #pragma push /* merge_units */
-typedef struct { V4 r[4]; } M4;
-typedef struct { char pad[0x20]; V4 v20; char pad30[0x40]; V4 v70; char pad80[0x21]; unsigned char dirty; char padA2[0xE]; void* root; } Obj_001A76A0;
+typedef struct M4 { V4 r[4]; } M4;
+typedef struct Obj_001A76A0 { char pad[0x20]; V4 v20; char pad30[0x40]; V4 v70; char pad80[0x21]; unsigned char dirty; char padA2[0xE]; void* root; } Obj_001A76A0;
 
 extern V4* cQuatVec_Rotation(void* p);
 extern M4* cMatrix_ctor_cQuaternionR(M4* m, V4* q);

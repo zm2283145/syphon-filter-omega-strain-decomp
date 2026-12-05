@@ -1,7 +1,7 @@
-typedef struct { unsigned char cnt; char pad1[3]; int t[3]; } RtHdr;
-typedef struct { unsigned int w; int x4; int seq; int xC; } RtPktHdr;
-typedef struct { int sock; int pad4[14]; unsigned int x3C; } RtCtx;
-typedef struct { int x0; int pad4; int addr[4]; unsigned short port; short pad1A; int list[14]; int timer54[2]; int timer5C[2]; int x64; int pad68[2]; int x70; int pad74[5]; int x88; int key; } RtConn;
+typedef struct RtHdr { unsigned char cnt; char pad1[3]; int t[3]; } RtHdr;
+typedef struct RtPktHdr { unsigned int w; int x4; int seq; int xC; } RtPktHdr;
+typedef struct RtCtx { int sock; int pad4[14]; unsigned int x3C; } RtCtx;
+typedef struct RtConn { int x0; int pad4; int addr[4]; unsigned short port; short pad1A; int list[14]; int timer54[2]; int timer5C[2]; int x64; int pad68[2]; int x70; int pad74[5]; int x88; int key; } RtConn;
 typedef struct RtPkt RtPkt;
 extern int rt_time_elapsed(void *, unsigned int *);
 extern void rt_time_start(void *);

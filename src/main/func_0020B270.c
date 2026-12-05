@@ -3,7 +3,7 @@
 /* Built at a lower optimization level (unscheduled call sequence). */
 #pragma optimization_level 1
 
-typedef struct {
+typedef struct Node24 {
     char base[0x10];
     float f10;
     float f14;

@@ -57,12 +57,12 @@ static inline void merge_flush_func_0045C960(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int sprintf(void *, const void *, ...);
 
-typedef struct { char pad[0x14]; unsigned short flags; } W_45CA20;
-typedef struct {
+typedef struct W_45CA20 { char pad[0x14]; unsigned short flags; } W_45CA20;
+typedef struct S_45CA20 {
     char pad[0x6C]; W_45CA20* w; char pad70[0x20]; int f90; int f94; int f98; unsigned char f9C;
     char pad9D[3]; void* fA0; void* fA4; char padA8[0x28]; int fD0; int fD4; char padD8[4]; int fDC;
 } S_45CA20;
-typedef struct { char pad[0x6A8]; unsigned char busy; } G_45CA20;
+typedef struct G_45CA20 { char pad[0x6A8]; unsigned char busy; } G_45CA20;
 extern G_45CA20* g_Hud;
 extern int D_00497ACC[];
 extern int D_00497AEC[];
@@ -128,8 +128,8 @@ static inline void merge_flush_func_0045CA20(void) {}
 
 /* merge_units: begin func_0045CC90 */
 #pragma push /* merge_units */
-typedef struct { float x, y; } Vec2_45CC90;
-typedef struct {
+typedef struct Vec2_45CC90 { float x, y; } Vec2_45CC90;
+typedef struct W_45CC90 {
     char pad0[0x14];
     unsigned short flags;
     char pad16[0x34 - 0x16];
@@ -138,7 +138,7 @@ typedef struct {
     char pad44[0xA4 - 0x44];
     unsigned char fA4;
 } W_45CC90;
-typedef struct {
+typedef struct S_45CC90 {
     char pad0[0x6C];
     W_45CC90* root;
     char pad70[0x90 - 0x70];
@@ -228,8 +228,8 @@ typedef struct SoundMsg {
     char partA[0x9C];   /* 0x078 */
     char partB[0xAC];   /* 0x114 */
 } SoundMsg; /* size 0x1C0 */
-typedef struct { char pad[0x14]; unsigned short flags; char pad16[0x78 - 0x16]; int x78; } Sub_5CE10;
-typedef struct { char pad[0x68]; Sub_5CE10* sub; } Scr_5CE10;
+typedef struct Sub_5CE10 { char pad[0x14]; unsigned short flags; char pad16[0x78 - 0x16]; int x78; } Sub_5CE10;
+typedef struct Scr_5CE10 { char pad[0x68]; Sub_5CE10* sub; } Scr_5CE10;
 extern char g_Game[];
 extern char D_004DAE10[];
 extern char D_004C21F8[];
@@ -281,7 +281,7 @@ static inline void merge_flush_func_0045CE10(void) {} /* merge_units */
 
 /* merge_units: begin func_0045CF80 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0x50]; unsigned char* p; } O_45CF80;
+typedef struct O_45CF80 { char pad0[0x50]; unsigned char* p; } O_45CF80;
 unsigned char GuiGameScreen_InteractActive(O_45CF80* o)
 {
     unsigned char r = 0;
@@ -477,8 +477,8 @@ static inline void merge_flush_func_0045D3D0(void) {} /* merge_units */
 
 /* merge_units: begin func_0045D420 */
 #pragma push /* merge_units */
-typedef struct { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_45D420;
-typedef struct { char pad[0x90]; int f90; int f94; int f98; unsigned char b9C; char pad9D[0xD4 - 0x9D]; int fD4; } O_45D420;
+typedef struct Ev_45D420 { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_45D420;
+typedef struct O_45D420 { char pad[0x90]; int f90; int f94; int f98; unsigned char b9C; char pad9D[0xD4 - 0x9D]; int fD4; } O_45D420;
 int GuiGameScreen_IsChooseMenuActive(O_45D420* o);
 void GuiGameScreen_CloseChooseMenu(O_45D420* o);
 #if 0 /* merge_units */
@@ -534,8 +534,8 @@ static inline void merge_flush_func_0045D420(void) {}
 /* merge_units: begin func_0045D710 */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
-typedef struct { char pad[0x416]; signed char v; } T_45D710;
-typedef struct {
+typedef struct T_45D710 { char pad[0x416]; signed char v; } T_45D710;
+typedef struct W_45D710 {
     char pad0[0xF0];
     unsigned char type;
     char padF1[0x11C - 0xF1];
@@ -543,7 +543,7 @@ typedef struct {
     char pad120[0x13C - 0x120];
     T_45D710* main;
 } W_45D710;
-typedef struct {
+typedef struct O_45D710 {
     char pad0[0x74];
     int n;
     int* ids;
@@ -584,7 +584,7 @@ static inline void merge_flush_func_0045D710(void) {}
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
 
-typedef struct {
+typedef struct O_45D710_0045D7F0 {
     char pad0[0x74];
     int n;
     int* ids;

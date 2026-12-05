@@ -1,11 +1,11 @@
-typedef struct {
+typedef struct Field_b6e0 {
     int valid;
     int nbits;
     int byte;
     int shift;
 } Field_b6e0;
 
-typedef struct {
+typedef struct Dev_b6e0 {
     char hdr[0x14];
     Field_b6e0 f[50]; /* sizeof == 0x334 */
 } Dev_b6e0;

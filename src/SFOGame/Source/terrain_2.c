@@ -52,10 +52,10 @@ static inline void merge_flush_func_00173D20(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
 
-typedef struct { int* p; } It_173D60;
-typedef struct { int pad; int size; int* data; } Vec_173D60;
-typedef struct { char pad[0x204]; Vec_173D60 zones; } Zm_173D60;
-typedef struct { char pad[0x4C]; int type; } Obj_173D60;
+typedef struct It_173D60 { int* p; } It_173D60;
+typedef struct Vec_173D60 { int pad; int size; int* data; } Vec_173D60;
+typedef struct Zm_173D60 { char pad[0x204]; Vec_173D60 zones; } Zm_173D60;
+typedef struct Obj_173D60 { char pad[0x4C]; int type; } Obj_173D60;
 
 extern int D_004EE780;
 #if 0 /* merge_units */
@@ -265,7 +265,7 @@ int nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 void std_vector_cGOBJPtr_push_back(void* list, int* obj);
 void std_vector_deleter_cObjectId_clear(IdVec_40E0* v);
 }
-typedef struct { char pad[0x1F4]; int list[4]; IdVec_40E0 ids; char pad2[0x250 - 0x210]; unsigned char resolved; } T_40E0;
+typedef struct T_40E0 { char pad[0x1F4]; int list[4]; IdVec_40E0 ids; char pad2[0x250 - 0x210]; unsigned char resolved; } T_40E0;
 extern "C" void cTerrain_FinalizeActivation(T_40E0* self)
 {
     int* it = self->ids.begin();
@@ -298,9 +298,9 @@ static inline void merge_flush_func_001741A0(void) {} /* merge_units */
 /* merge_units: begin func_001741B0 */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
-typedef struct { int pad; int size; int* data; } Vec_741B0;
-typedef struct { char pad[0xC]; char* cur; } Strm_741B0;
-typedef struct { char pad[0x204]; Vec_741B0 keys; char pad210[0x20]; float a[3]; char pad23C[4]; float b[3]; } Ter_741B0;
+typedef struct Vec_741B0 { int pad; int size; int* data; } Vec_741B0;
+typedef struct Strm_741B0 { char pad[0xC]; char* cur; } Strm_741B0;
+typedef struct Ter_741B0 { char pad[0x204]; Vec_741B0 keys; char pad210[0x20]; float a[3]; char pad23C[4]; float b[3]; } Ter_741B0;
 #if 0 /* merge_units */
 extern void std_vector_imp_cObjectId_reserve(Vec_741B0* v, int n);
 #endif /* merge_units */
@@ -339,10 +339,10 @@ static inline void merge_flush_func_001741B0(void) {} /* merge_units */
 
 /* merge_units: begin func_00174310 */
 #pragma push /* merge_units */
-typedef struct { int pad; int size; int* data; } Vec_74310;
-typedef struct { Vec_74310 v; unsigned char live; } TmpVec_74310;
-typedef struct { char pad[0xC]; char* cur; } Strm_74310;
-typedef struct { char pad[0x204]; Vec_74310 keys; char pad210[0x20]; float a[3]; char pad23C[4]; float b[3]; } Ter_74310;
+typedef struct Vec_74310 { int pad; int size; int* data; } Vec_74310;
+typedef struct TmpVec_74310 { Vec_74310 v; unsigned char live; } TmpVec_74310;
+typedef struct Strm_74310 { char pad[0xC]; char* cur; } Strm_74310;
+typedef struct Ter_74310 { char pad[0x204]; Vec_74310 keys; char pad210[0x20]; float a[3]; char pad23C[4]; float b[3]; } Ter_74310;
 extern int D_0048A138;
 #if 0 /* merge_units */
 extern Vec_74310* std_vector_int_ctor_int_int(Vec_74310* v, int n, int value);

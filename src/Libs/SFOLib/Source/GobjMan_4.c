@@ -136,8 +136,8 @@ static inline void merge_flush_func_0040BED0(void) {} /* merge_units */
 
 /* merge_units: begin func_0040BF10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int serial; } Tgt40BF10;
-typedef struct { Tgt40BF10* obj; int serial; } Ref40BF10;
+typedef struct Tgt40BF10 { char pad[0xC]; int serial; } Tgt40BF10;
+typedef struct Ref40BF10 { Tgt40BF10* obj; int serial; } Ref40BF10;
 #if 0 /* merge_units */
 extern Ref40BF10 D_00571770;
 #endif /* merge_units */
@@ -634,7 +634,7 @@ void* cObjList_cGOBJPtr_dtor(void* self, short del); /* gsynth: defined below */
 
 /* Registered object seen through its vtable; slot 0 is the destructor. */
 struct GobjVirt_0040C5D0 { virtual void Dtor(int flags); };
-typedef struct { char pad[4]; int unk04; } Pool_40C5D0;
+typedef struct Pool_40C5D0 { char pad[4]; int unk04; } Pool_40C5D0;
 struct GobjIter { GobjVirt_0040C5D0** p; };
 struct GobjIterB : GobjIter { GobjIterB() {} };
 /*

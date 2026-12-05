@@ -55,8 +55,8 @@ extern "C" void std_vector_pod_int_do_assign(PRVec_1C50F0* v, int* first, int* l
 
 /* merge_units: begin func_001C5370 */
 #pragma push /* merge_units */
-typedef struct { char unused; } Alloc;
-typedef struct { int* begin; int* end; int* cap; } IntVec;
+typedef struct Alloc { char unused; } Alloc;
+typedef struct IntVec { int* begin; int* end; int* cap; } IntVec;
 extern void std_vector_pod_int_init_uintP_uintP_forwarditeratortag(IntVec* v, int* first, int* last, Alloc alloc);
 /* Constructs a vector as a copy of the range held by src. */
 IntVec* std_vector_pod_int_ctor(IntVec* v, PtrVec* src)

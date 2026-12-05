@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x4C]; int kind; char pad2[0x33B4 - 0x50]; int bodies; } Plr_5400;
+typedef struct Plr_5400 { char pad[0x4C]; int kind; char pad2[0x33B4 - 0x50]; int bodies; } Plr_5400;
 #if 0 /* merge_units */
 extern Plr_5400* cNetObj_GetPlayer(int i);
 #endif /* merge_units */
@@ -35,7 +35,7 @@ static inline void merge_flush_func_00175400(void) {} /* merge_units */
 
 /* merge_units: begin func_00175480 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x4C]; int team; } C3Ent175480;
+typedef struct C3Ent175480 { char pad[0x4C]; int team; } C3Ent175480;
 #if 0 /* merge_units */
 extern C3Ent175480* cNetObj_GetPlayer(int i);
 #endif /* merge_units */
@@ -64,7 +64,7 @@ static inline void merge_flush_func_00175480(void) {} /* merge_units */
 
 /* merge_units: begin func_001754F0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Msg_RB {
     void* vtable;
     char base[0x18];
     int x1C;
@@ -72,7 +72,7 @@ typedef struct {
     char pad[0xB];
     int a;
 } Msg_RB;
-typedef struct { char pad[0xC]; int id; char pad2[0x4C - 0x10]; int kind; } Plr_RB;
+typedef struct Plr_RB { char pad[0xC]; int id; char pad2[0x4C - 0x10]; int kind; } Plr_RB;
 extern char D_004F80A8[];
 extern void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
@@ -144,7 +144,7 @@ static inline void merge_flush_func_001755D0(void) {} /* merge_units */
 
 /* merge_units: begin func_00175630 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Msg_SB {
     void* vtable;
     char base[0x18];
     int x1C;
@@ -153,8 +153,8 @@ typedef struct {
     int a;
     int b;
 } Msg_SB;
-typedef struct { char pad[0xC]; int id; char pad2[0x4C - 0x10]; int kind; } Plr_SB;
-typedef struct { char pad[0xC]; int id; char pad2[0x30 - 0x10]; Plr_SB* ctl; } GObj_SB;
+typedef struct Plr_SB { char pad[0xC]; int id; char pad2[0x4C - 0x10]; int kind; } Plr_SB;
+typedef struct GObj_SB { char pad[0xC]; int id; char pad2[0x30 - 0x10]; Plr_SB* ctl; } GObj_SB;
 extern char D_004F80B8[];
 #if 0 /* merge_units */
 extern void cSwitchBodiesMsg_dtor();

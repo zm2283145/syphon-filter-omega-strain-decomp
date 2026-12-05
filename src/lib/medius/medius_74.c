@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_003071E8 */
-typedef struct {
+typedef struct Ent71e8 {
     int type;
     char pad4[0x20];
     unsigned int total0;
@@ -16,7 +16,7 @@ typedef struct {
     char pad44[0x90 - 0x44];
 } Ent71e8;
 
-typedef struct {
+typedef struct Mgr71e8 {
     int pad0;
     Ent71e8 *ents;
     char pad8[0x24];
@@ -59,12 +59,12 @@ int rt_udp_get_buffer_stats(Mgr71e8 *m, unsigned int idx, int which,
 /* merge_units: end func_003071E8 */
 
 /* merge_units: begin func_00307328 */
-typedef struct {
+typedef struct Req7328 {
     char name[16];
     unsigned short port;
 } Req7328;
 
-typedef struct {
+typedef struct Obj7328 {
     int sock;
     int pad4;
     void *upnp;
@@ -80,7 +80,7 @@ extern void *D_00491320;
 extern unsigned char D_00491324;
 extern int rt_upnp_create(void **out, int sock, unsigned short port);
 extern int func_0030EFB0(void *obj, int value);
-extern int func_0030EBF0(void *u, const char *name, unsigned short port, void *cb, Obj7328 *user);
+extern int rt_upnp_resolve_external_address(void *u, const char *name, unsigned short port, void *cb, Obj7328 *user);
 extern void rt_udp_uber_resolve_cb(void);
 
 int rt_udp_resolve_address(Obj7328 *o, Req7328 *r)
@@ -95,7 +95,7 @@ int rt_udp_resolve_address(Obj7328 *o, Req7328 *r)
         }
         o->upnp = D_00491320;
         if (D_00491324 == 0) {
-            if (func_0030EBF0(D_00491320, r->name, r->port, rt_udp_uber_resolve_cb, o) != 0) return 15;
+            if (rt_upnp_resolve_external_address(D_00491320, r->name, r->port, rt_udp_uber_resolve_cb, o) != 0) return 15;
             o->active = 1;
             D_00491324 = 1;
             goto done;
@@ -105,7 +105,7 @@ int rt_udp_resolve_address(Obj7328 *o, Req7328 *r)
             if (rt_upnp_create(&o->upnp, o->sock, o->port) != 0) return 15;
             if (func_0030EFB0(o->upnp, o->arg40) != 0) return 15;
         }
-        if (func_0030EBF0(o->upnp, r->name, r->port, rt_udp_uber_resolve_cb, o) != 0) return 15;
+        if (rt_upnp_resolve_external_address(o->upnp, r->name, r->port, rt_udp_uber_resolve_cb, o) != 0) return 15;
     }
     o->active = 1;
 done:
@@ -114,7 +114,7 @@ done:
 /* merge_units: end func_00307328 */
 
 /* merge_units: begin func_00307488 */
-typedef struct { char pad[8]; int h; } Obj7488;
+typedef struct Obj7488 { char pad[8]; int h; } Obj7488;
 extern int rt_upnp_get_external_address(int h);
 #if 0 /* merge_units */
 extern int rt_udp_get_local_address(Obj7488 *o, void *a, void *b);
@@ -137,7 +137,7 @@ int rt_udp_get_resolved_address(Obj7488 *o, void *a, void *b)
 /* merge_units: end func_00307488 */
 
 /* merge_units: begin medius_307530 */
-typedef struct { char pad[0x46]; unsigned short h46; } ScfSock_530;
+typedef struct ScfSock_530 { char pad[0x46]; unsigned short h46; } ScfSock_530;
 extern int rt_comm_get_local_ip(void *a);
 int rt_udp_get_local_address(ScfSock_530 *o, void *a, unsigned short *out)
 {
@@ -153,11 +153,11 @@ int rt_udp_get_local_address(ScfSock_530 *o, void *a, unsigned short *out)
 /* merge_units: end medius_307530 */
 
 /* merge_units: begin medius_307598 */
-typedef struct { int f0; int f4; char name[16]; unsigned short port; char pad[0x76]; } RtPeer;
-typedef struct {
+typedef struct RtPeer { int f0; int f4; char name[16]; unsigned short port; char pad[0x76]; } RtPeer;
+typedef struct RtUdp {
     int f0; RtPeer *peers; int f8; char q[0x20]; unsigned int npeers;
 } RtUdp;
-typedef struct { char name[16]; unsigned char port[2]; } RtAddr;
+typedef struct RtAddr { char name[16]; unsigned char port[2]; } RtAddr;
 extern int rt_list_buf_get_head(void *list, void **pkt);
 extern char *rt_list_buf_get_data_ptr(void *pkt);
 extern char *strncpy(char *d, const char *s, unsigned int n);
@@ -215,15 +215,15 @@ ret:
 /* merge_units: end medius_3076B8 */
 
 /* merge_units: begin medius_3076E0 */
-typedef struct {
+typedef struct RtPeer_s_3076E0 {
     int state; int f4; char name[16]; unsigned short port; char pad1A[2];
     char f1C[0x18]; char f34[0x18]; char f4C[8]; char f54[8]; char pad5C[0x10];
     int f6C; int f70; int f74; int f78; int f7C; char pad80[0xC]; int f8C;
 } RtPeer_s_3076E0;
-typedef struct {
+typedef struct RtUdp_s_3076E0 {
     int f0; RtPeer_s_3076E0 *peers; int f8; char q[0x20]; unsigned int npeers; int f30; int f34;
 } RtUdp_s_3076E0;
-typedef struct { char name[16]; unsigned short port; int f14; } RtAddr_s_3076E0;
+typedef struct RtAddr_s_3076E0 { char name[16]; unsigned short port; int f14; } RtAddr_s_3076E0;
 #if 0 /* merge_units */
 extern int rt_udp_get_resolved_address(RtUdp_s_3076E0 *r, char *name, unsigned short *port);
 #endif /* merge_units */
@@ -321,8 +321,8 @@ int rt_udp_connect(RtUdp_s_3076E0 *r, RtAddr_s_3076E0 *a, int *out)
 /* merge_units: end medius_3076E0 */
 
 /* merge_units: begin func_00307928 */
-typedef struct { int state; char pad[0x8C]; } Ent7928;
-typedef struct { char pad[4]; Ent7928 *ents; char pad2[0x24]; unsigned int count; } Pool7928;
+typedef struct Ent7928 { int state; char pad[0x8C]; } Ent7928;
+typedef struct Pool7928 { char pad[4]; Ent7928 *ents; char pad2[0x24]; unsigned int count; } Pool7928;
 #if 0 /* merge_units */
 extern int rt_udp_setup_packet_header(Pool7928 *p, Ent7928 *e, int kind, unsigned char *hdr);
 #endif /* merge_units */
@@ -358,8 +358,8 @@ int rt_udp_disconnect(Pool7928 *p, unsigned int idx)
 /* merge_units: end func_00307928 */
 
 /* merge_units: begin func_003079E0 */
-typedef struct { int type; char pad[0x18]; int f1C; int f20; int f24; int f28; int f2C; int f30; int f34; int f38; int f3C; char pad2[0x4C]; int f8C; } ScfEnt;
-typedef struct { int f0; ScfEnt *ent; char pad[0x24]; unsigned int count; } ScfTbl;
+typedef struct ScfEnt { int type; char pad[0x18]; int f1C; int f20; int f24; int f28; int f2C; int f30; int f34; int f38; int f3C; char pad2[0x4C]; int f8C; } ScfEnt;
+typedef struct ScfTbl { int f0; ScfEnt *ent; char pad[0x24]; unsigned int count; } ScfTbl;
 int rt_udp_set_peer_id(ScfTbl *t, unsigned int idx, int val)
 {
     int ret = 2;
@@ -371,11 +371,11 @@ int rt_udp_set_peer_id(ScfTbl *t, unsigned int idx, int val)
 /* merge_units: end func_003079E0 */
 
 /* merge_units: begin medius_307A20 */
-typedef struct { int state; char pad4[0x18]; char q1C[0x48]; int f64; char pad68[0x20]; int f88; char pad8C[4]; } RtPeer_s_307A20;
-typedef struct {
+typedef struct RtPeer_s_307A20 { int state; char pad4[0x18]; char q1C[0x48]; int f64; char pad68[0x20]; int f88; char pad8C[4]; } RtPeer_s_307A20;
+typedef struct RtUdp_s_307A20 {
     int f0; RtPeer_s_307A20 *peers; char pad8[0x24]; unsigned int npeers; char pad30[8]; unsigned int f38; int f3C;
 } RtUdp_s_307A20;
-typedef struct {
+typedef struct RtHdr {
     unsigned char flags; unsigned char b1;
     unsigned short len; unsigned int seq4; unsigned int seq8;
 } RtHdr;

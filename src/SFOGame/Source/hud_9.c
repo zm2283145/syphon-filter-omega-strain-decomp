@@ -4,20 +4,20 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00243460 */
+/* merge_units: begin TextObj_SetWrap */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x54]; float v; } X3460;
+typedef struct X3460 { char pad[0x54]; float v; } X3460;
 static inline float clamp_3460(float x, float lo, float hi) { asm { max.s lo, x, lo
  min.s lo, lo, hi } return lo; }
-void func_00243460(X3460* t, float x) {
+void TextObj_SetWrap(X3460* t, float x) {
     t->v = clamp_3460(x, 0.0f, 1.0f);
 }
 static inline void merge_flush_func_00243460(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00243460 */
+/* merge_units: end TextObj_SetWrap */
 
-/* merge_units: begin func_00243480 */
+/* merge_units: begin TextObj_SetAlign */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -97,11 +97,11 @@ extern void cIE_GOBJ_NextFrame();
 void * const D_004E0240[72] = { (void*)0x0, (void*)0x0, (void*)cPROJECTED_GOBJ_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cIE_GOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cIE_GOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)func_00140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cPROJECTED_GOBJ_UpdatePosition, (void*)0x0, (void*)0x0, (void*)0x0 };
 extern void* cIE_GOBJ_ctor(void* self, int a1, int a2);
 
-void func_00243480(HudElement* self, char value) {
+void TextObj_SetAlign(HudElement* self, char value) {
     self->unk10 = value;
 }
 
-void func_00243490(HudElement* self, char value) {
+void TextObj_SetEllipsis(HudElement* self, char value) {
     self->unk5B = value;
 }
 
@@ -117,7 +117,7 @@ void* cPROJECTED_GOBJ_ctor(void* self, int a1, int a2) {
 }
 static inline void merge_flush_func_00243480(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00243480 */
+/* merge_units: end TextObj_SetAlign */
 
 /* merge_units: begin func_002434F0 */
 #pragma push /* merge_units */
@@ -542,8 +542,8 @@ static inline void merge_flush_func_002440B0(void) {} /* merge_units */
 
 /* merge_units: begin func_002440D0 */
 #pragma push /* merge_units */
-typedef struct { float v[4]; } Vec4_002440D0;
-typedef struct { char pad[0x10]; float m[4][4]; } Obj;
+typedef struct Vec4_002440D0 { float v[4]; } Vec4_002440D0;
+typedef struct Obj { char pad[0x10]; float m[4][4]; } Obj;
 extern Vec4_002440D0 cInterfaceModel_GetBounds(int a, float b);
 
 void Hud_InitCalloutRects(Obj* p)
@@ -566,7 +566,7 @@ static inline void merge_flush_func_002440D0(void) {}
 /* merge_units: begin func_00244180 */
 #pragma push /* merge_units */
 extern void cAnimator_AnimateTo(void* p, float x);
-typedef struct { char pad[0x70]; void* meter; } D6Hud;
+typedef struct D6Hud { char pad[0x70]; void* meter; } D6Hud;
 void cHud_SetArmor(D6Hud* hud, int cur, int max)
 {
     if (hud->meter) {
@@ -580,7 +580,7 @@ static inline void merge_flush_func_00244180(void) {}
 
 /* merge_units: begin func_002441E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x6C]; void* widget; } H_2441E0;
+typedef struct H_2441E0 { char pad[0x6C]; void* widget; } H_2441E0;
 #if 0 /* merge_units */
 extern void cAnimator_AnimateTo(void* w, float v);
 #endif /* merge_units */
@@ -664,8 +664,8 @@ static inline void merge_flush_func_00244280(void) {}
 
 /* merge_units: begin func_002442E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x68]; void* p68; } Obj_42E0;
-typedef struct { float v[4]; } Buf_42E0;
+typedef struct Obj_42E0 { char pad[0x68]; void* p68; } Obj_42E0;
+typedef struct Buf_42E0 { float v[4]; } Buf_42E0;
 extern void nHud_ComputeColor(Buf_42E0* out, float t);
 #if 0 /* merge_units */
 extern void cInterfaceElement_SetFilterColor(void* p, Buf_42E0* b);

@@ -7,8 +7,8 @@
 /* merge_units: begin func_00268B80 */
 #pragma push /* merge_units */
 #pragma global_optimizer off
-typedef union { int i; float f; void* p; } ScriptArg_268B80;
-typedef struct { float* data; int cap; int count; } Arr_268B80;
+typedef union ScriptArg_268B80 { int i; float f; void* p; } ScriptArg_268B80;
+typedef struct Arr_268B80 { float* data; int cap; int count; } Arr_268B80;
 extern Arr_268B80* Array_SOBJ_convert(int h);
 static inline void SetIdx_268B80(int h, int i, float v)
 {
@@ -33,8 +33,8 @@ static inline void merge_flush_func_00268B80(void) {}
 /* merge_units: begin func_00268BF0 */
 #pragma push /* merge_units */
 #pragma global_optimizer off
-typedef union { int i; float f; void* p; } ScriptArg_268BF0;
-typedef struct { float* data; int cap; int count; } Arr_268BF0;
+typedef union ScriptArg_268BF0 { int i; float f; void* p; } ScriptArg_268BF0;
+typedef struct Arr_268BF0 { float* data; int cap; int count; } Arr_268BF0;
 #if 0 /* merge_units */
 extern Arr_268BF0* Array_SOBJ_convert(int h);
 #endif /* merge_units */
@@ -79,7 +79,7 @@ static inline void merge_flush_func_00268BF0(void) {}
 
 /* merge_units: begin func_00268CC0 */
 #pragma push /* merge_units */
-typedef struct { float* data; int pad; int count; } ScriptArr_e1;
+typedef struct ScriptArr_e1 { float* data; int pad; int count; } ScriptArr_e1;
 #if 0 /* merge_units */
 extern ScriptArr_e1* Array_SOBJ_convert(int);
 #endif /* merge_units */
@@ -109,8 +109,8 @@ static inline void merge_flush_func_00268CC0(void) {}
 
 /* merge_units: begin func_00268D30 */
 #pragma push /* merge_units */
-typedef union { int i; float f; void* p; } ScriptArg_268D30;
-typedef struct { float* data; int cap; int count; } Arr_268D30;
+typedef union ScriptArg_268D30 { int i; float f; void* p; } ScriptArg_268D30;
+typedef struct Arr_268D30 { float* data; int cap; int count; } Arr_268D30;
 #if 0 /* merge_units */
 extern Arr_268D30* Array_SOBJ_convert(int h);
 #endif /* merge_units */
@@ -138,7 +138,7 @@ static inline void merge_flush_func_00268D30(void) {}
 
 /* merge_units: begin func_00268DD0 */
 #pragma push /* merge_units */
-typedef struct { float* data; int pad; int count; } ScriptArr_b6;
+typedef struct ScriptArr_b6 { float* data; int pad; int count; } ScriptArr_b6;
 #if 0 /* merge_units */
 extern ScriptArr_b6* Array_SOBJ_convert(int);
 #endif /* merge_units */
@@ -190,7 +190,7 @@ int Script_Array_Print(ScriptArg* args) {
 
 /* merge_units: begin func_00268EA0 */
 #pragma push /* merge_units */
-typedef struct { float* data; int pad; int count; } SAF_Arr;
+typedef struct SAF_Arr { float* data; int pad; int count; } SAF_Arr;
 #if 0 /* merge_units */
 extern SAF_Arr* Array_SOBJ_convert(void* obj);
 #endif /* merge_units */
@@ -236,8 +236,8 @@ int Script_Array_Count(ScriptArg* args) {
 /* merge_units: begin func_00268F50 */
 #pragma push /* merge_units */
 #pragma global_optimizer off
-typedef union { int i; float f; void* p; } ScriptArg_268F50;
-typedef struct { float* data; int cap; int count; } Arr_268F50;
+typedef union ScriptArg_268F50 { int i; float f; void* p; } ScriptArg_268F50;
+typedef struct Arr_268F50 { float* data; int cap; int count; } Arr_268F50;
 #if 0 /* merge_units */
 extern Arr_268F50* Array_SOBJ_convert(int h);
 #endif /* merge_units */
@@ -268,7 +268,7 @@ static inline void merge_flush_func_00268F50(void) {}
 
 /* merge_units: begin func_00269000 */
 #pragma push /* merge_units */
-typedef struct { float* data; int cap; int count; } E7Arr;
+typedef struct E7Arr { float* data; int cap; int count; } E7Arr;
 #if 0 /* merge_units */
 extern E7Arr* Array_SOBJ_convert(int h);
 #endif /* merge_units */

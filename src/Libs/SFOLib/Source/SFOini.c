@@ -299,7 +299,7 @@ static inline void merge_flush_func_003CBFB0(void) {} /* merge_units */
 
 /* merge_units: begin func_003CC060 */
 #pragma push /* merge_units */
-typedef struct { unsigned char m0; int m4; int m8; int mC; } TC060;
+typedef struct TC060 { unsigned char m0; int m4; int m8; int mC; } TC060;
 #if 0 /* merge_units */
 extern int cFileMan_Open(void* src);
 #endif /* merge_units */

@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00315BB0 */
-typedef struct { int a; int b; int c; int result; int user; } Req5BB0;
+typedef struct Req5BB0 { int a; int b; int c; int result; int user; } Req5BB0;
 typedef struct Obj5BB0 {
     char pad0[9];
     unsigned char state;
@@ -43,7 +43,7 @@ int NetStreamMediaVideoInCallback(int id, int a, int b, int c)
 /* merge_units: end func_00315BB0 */
 
 /* merge_units: begin func_00315C60 */
-typedef struct { int a; int b; int result; int user; } Req5C60;
+typedef struct Req5C60 { int a; int b; int result; int user; } Req5C60;
 typedef struct Obj5C60 {
     char pad0[9];
     unsigned char state;
@@ -79,8 +79,8 @@ int NetStreamMediaVideoOutCallback(int id, int a, int b)
 /* merge_units: end func_00315C60 */
 
 /* merge_units: begin func_00315CF8 */
-typedef struct { char pad[4]; unsigned int flags; } Ent5CF8;
-typedef struct {
+typedef struct Ent5CF8 { char pad[4]; unsigned int flags; } Ent5CF8;
+typedef struct Obj5CF8 {
     char pad[4];
     int count;
     char pad1[0xA4 - 8];
@@ -160,8 +160,8 @@ ret:
 /* merge_units: end medius_315E28 */
 
 /* merge_units: begin medius_315E38 */
-typedef struct { int x; int y; char pad[0x1F8]; } G4Ent;
-typedef struct { int a, b, c; G4Ent e[64]; } G4Tbl;
+typedef struct G4Ent { int x; int y; char pad[0x1F8]; } G4Ent;
+typedef struct G4Tbl { int a, b, c; G4Ent e[64]; } G4Tbl;
 extern void rt_memory_allocate_init_zero(void* out, int size);
 G4Tbl* CreateVSequence(void)
 {

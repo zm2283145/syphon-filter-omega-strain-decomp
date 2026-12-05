@@ -1,5 +1,5 @@
-typedef struct { int x0, x4, x8, xC, x10; char x14; char pad[0x1B]; } SockP;
-typedef struct { int used; int sock; char pad[0x14]; } SBB7C8;
+typedef struct SockP { int x0, x4, x8, xC, x10; char x14; char pad[0x1B]; } SockP;
+typedef struct SBB7C8 { int used; int sock; char pad[0x14]; } SBB7C8;
 extern SBB7C8 D_00518A08[];
 extern char D_0051AAC0[];
 extern int _get_free_slot(void);

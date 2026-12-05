@@ -28,8 +28,8 @@ static inline void merge_flush_func_004446A0(void) {} /* merge_units */
 /* merge_units: begin func_004446E0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char name[0x14]; int ver; char data[0xFC]; char pad[0x118 - 0x114]; } Msg46A9;
-typedef struct { char pad[0x26A0]; unsigned char dirty; } Mgr6E0;
+typedef struct Msg46A9 { char name[0x14]; int ver; char data[0xFC]; char pad[0x118 - 0x114]; } Msg46A9;
+typedef struct Mgr6E0 { char pad[0x26A0]; unsigned char dirty; } Mgr6E0;
 #if 0 /* merge_units */
 extern int D_004976D8;
 #endif /* merge_units */
@@ -153,13 +153,13 @@ static inline void merge_flush_func_004446E0(void) {} /* merge_units */
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 
-typedef struct {
+typedef struct Conn9C0 {
     char pad0[0x38];
     char sub[0x40];
     char pad78[0x9C - 0x78];
     int wait;
 } Conn9C0;
-typedef struct {
+typedef struct Req9C0A {
     char kind[0x15];
     char pad15[0x18 - 0x15];
     int id;
@@ -167,7 +167,7 @@ typedef struct {
     int mode;
     char pad24[0x38 - 0x24];
 } Req9C0A;
-typedef struct {
+typedef struct Req9C0B {
     char kind[0x15];
     char pad15[0x18 - 0x15];
     int one;

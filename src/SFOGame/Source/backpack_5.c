@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/backpack: 20 files, 00255290-00255F60
+ * SFOGame/Source/backpack: 26 files, 00255290-00256620
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -7,7 +7,7 @@
 /* merge_units: begin func_00255290 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x2F0]; unsigned char b2f0; } P255;
+typedef struct P255 { char pad[0x2F0]; unsigned char b2f0; } P255;
 extern int g_WeaponDatabase;
 extern int g_Hud;
 extern char D_004A7B18[];
@@ -18,10 +18,12 @@ int cBackpack_GetWeaponDbs(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern void cBackpack_GetAmmoCounts(P255*, int, int*, int*, int*);
 #endif /* merge_units */
 void cBackpack_GetAmmoCounts(); /* merge_units */
+
 
 
 
@@ -32,6 +34,7 @@ extern char* nGlobalization_GetString_charP(char*);
 extern void cBackpack_TakeAmmo(P255*, int, int);
 #endif /* merge_units */
 int cBackpack_TakeAmmo(); /* merge_units */
+
 
 
 extern int sprintf(char*, const char*, ...);
@@ -158,6 +161,7 @@ unsigned char* cWeaponDB_GetEntry(int, int);
 #define cWeaponDB_GetEntry(a0, a1) ((unsigned char *)cWeaponDB_GetEntry((a0), (a1))) /* merge_units */
 
 
+
 static inline int Min(int a, int b) {
     if (b < a) return b;
     return a;
@@ -222,7 +226,7 @@ static inline void merge_flush_func_00255650(void) {} /* merge_units */
 
 /* merge_units: begin func_00255860 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2E4]; int pending; int a; int b; } Q255;
+typedef struct Q255 { char pad[0x2E4]; int pending; int a; int b; } Q255;
 int cBackpack_TakeFlakJacket(Q255* s, int* a, int* b) {
     if (s->pending) {
         s->pending--;
@@ -241,14 +245,15 @@ static inline void merge_flush_func_00255860(void) {} /* merge_units */
 
 /* merge_units: begin func_002558A0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } V4_558A0;
-typedef struct { V4_558A0 a; V4_558A0 b; int id; int ref; } Ent_558A0;
-typedef struct { unsigned char type; char pad[3]; Ent_558A0 ents[5]; int count; unsigned char flag; char pad2[3]; } Slot_558A0;
-typedef struct { char pad[0x64]; Slot_558A0 slots[3]; } Pack_558A0;
+typedef struct V4_558A0 { float x, y, z, w; } V4_558A0;
+typedef struct Ent_558A0 { V4_558A0 a; V4_558A0 b; int id; int ref; } Ent_558A0;
+typedef struct Slot_558A0 { unsigned char type; char pad[3]; Ent_558A0 ents[5]; int count; unsigned char flag; char pad2[3]; } Slot_558A0;
+typedef struct Pack_558A0 { char pad[0x64]; Slot_558A0 slots[3]; } Pack_558A0;
 #if 0 /* merge_units */
 extern int cWeapon_GetWeaponSlot(int key);
 #endif /* merge_units */
 #define cWeapon_GetWeaponSlot(a0) (cWeapon_GetWeaponSlot((a0))) /* merge_units */
+
 
 
 
@@ -293,8 +298,8 @@ static inline void merge_flush_func_002558A0(void) {} /* merge_units */
 /* merge_units: begin func_002559D0 */
 #pragma push /* merge_units */
 #define cWeapon_GetWeaponSlot(a0) (cWeapon_GetWeaponSlot((a0))) /* merge_units */
-typedef struct { unsigned char type; char pad[0xCF]; unsigned char flag; char pad2[3]; } Slot2559;
-typedef struct { char pad[0x64]; Slot2559 slots[3]; } Pack2559;
+typedef struct Slot2559 { unsigned char type; char pad[0xCF]; unsigned char flag; char pad2[3]; } Slot2559;
+typedef struct Pack2559 { char pad[0x64]; Slot2559 slots[3]; } Pack2559;
 #pragma opt_rotateloops off
 unsigned char cBackpack_SlotIsReplaceable(Pack2559* s, int key) {
     Slot2559* p; int i;
@@ -356,11 +361,13 @@ void nGobjManager_AddGOBJ(Pt1SpObj* o);
 void nGobjManager_AddGOBJ(void*); /* merge_units */
 #define nGobjManager_AddGOBJ(a0) (nGobjManager_AddGOBJ((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 Pt1SpProxy* cHotboxMan_CreateInteractBox(void* mgr, Pt1SpObj* o, int a, int b);
 #endif /* merge_units */
 void* cHotboxMan_CreateInteractBox(void*, void*, int, int); /* merge_units */
 #define cHotboxMan_CreateInteractBox(a0, a1, a2, a3) ((Pt1SpProxy *)cHotboxMan_CreateInteractBox((a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
 
 }
 extern "C" void cBackpack_AddFlakJacket(Pt1SpObj* o, int a, int b)
@@ -433,10 +440,12 @@ extern int g_HotboxTracker;
 
 
 
+
 #if 0 /* merge_units */
 int cWeapon_GetWeaponSlot(int id);
 #endif /* merge_units */
 #define cWeapon_GetWeaponSlot(a0) (cWeapon_GetWeaponSlot((a0))) /* merge_units */
+
 
 
 
@@ -448,10 +457,12 @@ void nGobjManager_AddGOBJ(BP* self);
 
 
 
+
 #if 0 /* merge_units */
 Link* cHotboxMan_CreateInteractBox(int manager, BP* bp, int a2, int a3);
 #endif /* merge_units */
 #define cHotboxMan_CreateInteractBox(a0, a1, a2, a3) ((Link *)cHotboxMan_CreateInteractBox((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
 
 
 
@@ -560,6 +571,7 @@ extern int g_HotboxTracker;
 
 
 
+
 #if 0 /* merge_units */
 void nGobjManager_AddGOBJ(BP_00255CF0* self);
 #endif /* merge_units */
@@ -568,10 +580,12 @@ void nGobjManager_AddGOBJ(BP_00255CF0* self);
 
 
 
+
 #if 0 /* merge_units */
 Link* cHotboxMan_CreateInteractBox(int manager, BP_00255CF0* bp, int a2, int a3);
 #endif /* merge_units */
 #define cHotboxMan_CreateInteractBox(a0, a1, a2, a3) ((Link *)cHotboxMan_CreateInteractBox((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
 
 
 
@@ -684,7 +698,7 @@ static inline void merge_flush_func_00255E50(void) {} /* merge_units */
 
 /* merge_units: begin func_00255F10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x134]; unsigned char b134; char pad2[0x2F1 - 0x135]; unsigned char b2F1; unsigned char b2F2; } Obj255F;
+typedef struct Obj255F { char pad[0x134]; unsigned char b134; char pad2[0x2F1 - 0x135]; unsigned char b2F1; unsigned char b2F2; } Obj255F;
 #if 0 /* merge_units */
 extern void Backpack_UpdateBoxPriority(Obj255F* s);
 #endif /* merge_units */
@@ -694,6 +708,7 @@ struct Obj_00255F60; /* merge_units */
 #pragma pop /* merge_units */
 void Backpack_UpdateBoxPriority(struct Obj_00255F60* o); /* merge_units */
 #define Backpack_UpdateBoxPriority(a0) (Backpack_UpdateBoxPriority((void *)(a0))) /* merge_units */
+
 
 extern void cBackpack_CheckForRemoval(Obj255F* s);
 void cBackpack_Unlock(Obj255F* s) {
@@ -763,7 +778,7 @@ static inline void merge_flush_func_00255F60(void) {} /* merge_units */
 
 /* merge_units: begin func_00256120 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2FC]; int effect; char pad300[0x14]; int unk314; } Obj002579E0;
+typedef struct Obj002579E0 { char pad[0x2FC]; int effect; char pad300[0x14]; int unk314; } Obj002579E0;
 extern void cHotboxMan_RemoveHotbox(void* mgr, int effect);
 extern void nGobjManager_RemoveGOBJ(int effect);
 extern void cSystem_ActualScheduleDelete(int effect, float time);
@@ -797,10 +812,12 @@ extern int g_HotboxTracker;
 
 
 
+
 #if 0 /* merge_units */
 extern BackpackLink* cHotboxMan_CreateInteractBox(int manager, cBackpack* backpack, int a2, int a3);
 #endif /* merge_units */
 #define cHotboxMan_CreateInteractBox(a0, a1, a2, a3) ((BackpackLink *)cHotboxMan_CreateInteractBox((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
 
 
 /* Creates the backpack's link object through manager g_HotboxTracker if it has none. */
@@ -849,7 +866,14 @@ void* GetSceneManager(void);
 void* cSceneManager_GetSceneBelongingTo(void* a, void* w);
 Region_61D0* cScene_FindBestSectorInActivation(void* r, V* p);
 Region_61D0* nActivation_GetClosestTerrainPiece(V* p);
+#if 0 /* merge_units */
 Ref_61D0* cSafePtr_cGOBJ_ctor_cGOBJP(Ref_61D0* r, Pack_61D0* o);
+#endif /* merge_units */
+struct WeakRefD4; /* merge_units */
+struct WRObj; /* merge_units */
+WeakRefD4* cSafePtr_cGOBJ_ctor_cGOBJP(WeakRefD4* r, WRObj* o); /* merge_units */
+#define cSafePtr_cGOBJ_ctor_cGOBJP(a0, a1) ((Ref_61D0 *)cSafePtr_cGOBJ_ctor_cGOBJP((WeakRefD4 *)(a0), (WRObj *)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 void cArray_cSafePtr_cGOBJ_Find(It_61D0* out, void* v, Ref_61D0* ref);
 #endif /* merge_units */
@@ -859,6 +883,7 @@ void cArray_cSafePtr_cGOBJ_Find(Handle** out, HVec* v, Handle* h); /* merge_unit
 #define cArray_cSafePtr_cGOBJ_Find(a0, a1, a2) (cArray_cSafePtr_cGOBJ_Find((Handle * *)(a0), (HVec *)(a1), (Handle *)(a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cArray_cSafePtr_cGOBJ_End(It_61D0* out, void* v);
 #endif /* merge_units */
@@ -866,11 +891,13 @@ void cArray_cSafePtr_cGOBJ_End(Pair** out, PairVec* v); /* merge_units */
 #define cArray_cSafePtr_cGOBJ_End(a0, a1) (cArray_cSafePtr_cGOBJ_End((Pair * *)(a0), (PairVec *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
-int func_002564C0(It_61D0* a, It_61D0* b);
+int cArray_cSafePtr_cGOBJ_Iterator_opEq(It_61D0* a, It_61D0* b);
 #endif /* merge_units */
-int func_002564C0(Word* a, Word* b); /* merge_units */
-#define func_002564C0(a0, a1) (func_002564C0((Word *)(a0), (Word *)(a1))) /* merge_units */
+int cArray_cSafePtr_cGOBJ_Iterator_opEq(Word* a, Word* b); /* merge_units */
+#define cArray_cSafePtr_cGOBJ_Iterator_opEq(a0, a1) (cArray_cSafePtr_cGOBJ_Iterator_opEq((Word *)(a0), (Word *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -880,7 +907,13 @@ int cArray_cSafePtr_cGOBJ_PushBackActual(PairVec* v, int value); /* merge_units 
 #define cArray_cSafePtr_cGOBJ_PushBackActual(a0, a1) ((void)cArray_cSafePtr_cGOBJ_PushBackActual((PairVec *)(a0), (int)(a1))) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 void cHotboxMan_SetupInteractBoxDimensionsAndLocation(void* mgr, void* hb, Pack_61D0* p, int a);
+#endif /* merge_units */
+void cHotboxMan_SetupInteractBoxDimensionsAndLocation(void*, void*, void*, int); /* merge_units */
+#define cHotboxMan_SetupInteractBoxDimensionsAndLocation(a0, a1, a2, a3) (cHotboxMan_SetupInteractBoxDimensionsAndLocation((a0), (a1), (void *)(a2), (a3))) /* merge_units */
+
 void cBackpack_SetBodyLoc(Pack_61D0* p, Mtx_61D0* m, int drop);
 }
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
@@ -932,7 +965,7 @@ void cBackpack_SetBodyLoc(Pack_61D0* p, Mtx_61D0* m, int drop)
                         It_61D0 end;
                         cArray_cSafePtr_cGOBJ_Find(&it, o->packs, cSafePtr_cGOBJ_ctor_cGOBJP(&r1, p));
                         cArray_cSafePtr_cGOBJ_End(&end, o->packs);
-                        if (func_002564C0(&it, &end)) {
+                        if (cArray_cSafePtr_cGOBJ_Iterator_opEq(&it, &end)) {
                             Ref_61D0 r2;
                             cArray_cSafePtr_cGOBJ_PushBackActual(o->packs, cSafePtr_cGOBJ_ctor_cGOBJP(&r2, p));
                         }
@@ -943,10 +976,12 @@ void cBackpack_SetBodyLoc(Pack_61D0* p, Mtx_61D0* m, int drop)
     }
     if (p->hotbox) cHotboxMan_SetupInteractBoxDimensionsAndLocation(g_HotboxTracker, p->hotbox, p, 0);
 }
+#undef cSafePtr_cGOBJ_ctor_cGOBJP /* merge_units */
 #undef cArray_cSafePtr_cGOBJ_Find /* merge_units */
 #undef cArray_cSafePtr_cGOBJ_End /* merge_units */
-#undef func_002564C0 /* merge_units */
+#undef cArray_cSafePtr_cGOBJ_Iterator_opEq /* merge_units */
 #undef cArray_cSafePtr_cGOBJ_PushBackActual /* merge_units */
+#undef cHotboxMan_SetupInteractBoxDimensionsAndLocation /* merge_units */
 static inline void merge_flush_func_002561D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002561D0 */
@@ -966,7 +1001,7 @@ int cArray_cSafePtr_cGOBJ_PushBackActual(PairVec* v, int value) {
     return std_vector_imp_cSafePtr_cGOBJ_insert(v, v->data + v->count, 1, value);
 }
 
-int func_002564C0(Word* a, Word* b) {
+int cArray_cSafePtr_cGOBJ_Iterator_opEq(Word* a, Word* b) {
     return a->value == b->value;
 }
 
@@ -997,7 +1032,12 @@ static inline Tgt_00256500* GetH(Handle* h) {
     return ok ? h->obj : 0;
 }
 struct HVec { int unk0; int count; Handle* data; };
+#if 0 /* merge_units */
 extern "C" Handle** std_vector_deleter_cSafePtr_cGOBJ_data(HVec* v);
+#endif /* merge_units */
+extern "C" void* std_vector_deleter_cSafePtr_cGOBJ_data(char* self); /* merge_units */
+#define std_vector_deleter_cSafePtr_cGOBJ_data(a0) ((Handle * *)std_vector_deleter_cSafePtr_cGOBJ_data((char *)(a0))) /* merge_units */
+
 static inline bool Valid(Handle* h) { bool isNull = !h->obj; return isNull || h->obj->serial == h->serial; }
 static inline Tgt_00256500* GetH2(Handle* h) {
     return Valid(h) ? h->obj : 0;
@@ -1016,6 +1056,247 @@ extern "C" void cArray_cSafePtr_cGOBJ_Find(Handle** out, HVec* v, Handle* h)
     }
     *out = end;
 }
+#undef std_vector_deleter_cSafePtr_cGOBJ_data /* merge_units */
 static inline void merge_flush_func_00256500(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00256500 */
+
+/* merge_units: begin std_vector_deleter_cSafePtr_cGOBJ_data */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+void* std_vector_deleter_cSafePtr_cGOBJ_data(char* self) {
+    return self + 8;
+}
+static inline void merge_flush_std_vector_deleter_cSafePtr_cGOBJ_data(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_deleter_cSafePtr_cGOBJ_data */
+
+/* merge_units: begin func_00256630 */
+#pragma push /* merge_units */
+typedef struct WRObj { int pad[3]; int id; } WRObj;
+typedef struct WeakRefD4 { WRObj* obj; int id; } WeakRefD4;
+WeakRefD4* cSafePtr_cGOBJ_ctor_cGOBJP(WeakRefD4* r, WRObj* o)
+{
+    int def;
+    int* p;
+    r->id = -1;
+    r->obj = o;
+    if (o) {
+        p = &o->id;
+    } else {
+        def = -1;
+        p = &def;
+    }
+    r->id = *p;
+    return r;
+}
+static inline void merge_flush_func_00256630(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00256630 */
+
+/* merge_units: begin func_00256670 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * cBackpack virtual slot (teardown).
+ */
+
+
+#if 0 /* merge_units */
+extern int g_HotboxTracker;
+#endif /* merge_units */
+#define g_HotboxTracker (*(int*)&g_HotboxTracker) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cHotboxMan_SetupInteractBoxDimensionsAndLocation(int manager, BackpackLink* link, cBackpack* backpack, int a3);
+#endif /* merge_units */
+#define cHotboxMan_SetupInteractBoxDimensionsAndLocation(a0, a1, a2, a3) (cHotboxMan_SetupInteractBoxDimensionsAndLocation((void *)(a0), (void *)(a1), (void *)(a2), (a3))) /* merge_units */
+
+extern void cGOBJ_ApplyTranslation(cBackpack* backpack);
+
+/* Calls the base implementation, then unregisters the link object if one exists. */
+void cBackpack_ApplyTranslation(cBackpack* backpack) {
+    cGOBJ_ApplyTranslation(backpack);
+    if (backpack->link != 0) {
+        cHotboxMan_SetupInteractBoxDimensionsAndLocation(g_HotboxTracker, backpack->link, backpack, 0);
+    }
+}
+#undef g_HotboxTracker /* merge_units */
+#undef cHotboxMan_SetupInteractBoxDimensionsAndLocation /* merge_units */
+static inline void merge_flush_func_00256670(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00256670 */
+
+/* merge_units: begin func_002566B0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "alloc_guard.h"
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+int cMemMan_Deallocate();
+
+#pragma cplusplus on
+typedef struct T_66B0 { char pad[0xC]; int serial; char pad10[0x2C - 0x10]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char pad2F[0x3468 - 0x2F]; unsigned char b3468; unsigned char b3469; char pad346A[0x3528 - 0x346A]; int inv; } T_66B0;
+typedef struct RT_66B0 { char pad[0x94]; int id; } RT_66B0;
+class S_66B0 {
+public:
+    VPAD16(a) VPAD4(b) VPAD1(c)
+    virtual void Enable(int on);
+    char padv[0xC - 4];
+    int id;
+    char pad10[0x2FC - 0x10];
+    RT_66B0* rt;
+    T_66B0* tgt;
+    int serial;
+};
+extern "C" {
+#if 0 /* merge_units */
+RT_66B0* cHotboxMan_CreateInteractBox(int, S_66B0*, int, int);
+#endif /* merge_units */
+#define cHotboxMan_CreateInteractBox(a0, a1, a2, a3) ((RT_66B0 *)cHotboxMan_CreateInteractBox((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
+int ItemInv_Any(int);
+#if 0 /* merge_units */
+void nGobjManager_AddGOBJ(S_66B0*);
+#endif /* merge_units */
+#define nGobjManager_AddGOBJ(a0) (nGobjManager_AddGOBJ((void *)(a0))) /* merge_units */
+
+}
+static inline T_66B0* Get_66B0(S_66B0* s) { T_66B0* t = s->tgt; bool ok = !t || t->serial == s->serial; return ok ? t : 0; }
+static inline unsigned char CanA(S_66B0* s)
+{
+    unsigned char r = 0;
+    if (Get_66B0(s)) {
+        T_66B0* g = Get_66B0(s);
+        int ok = g->b2D != 0;
+        ok = ok ? g->b2C != 0 : ok;
+        ok = ok ? (g->b2E != 0) ^ 1 : ok;
+        ok = ok ? g->b3468 != 0 : ok;
+        if (ok) r = 1;
+    }
+    return r;
+}
+static inline unsigned char CanB(S_66B0* s)
+{
+    unsigned char r = 0;
+    if (Get_66B0(s)) {
+        T_66B0* g = Get_66B0(s);
+        int ok = g->b2D != 0;
+        ok = ok ? g->b2C != 0 : ok;
+        ok = ok ? (g->b2E != 0) ^ 1 : ok;
+        ok = ok ? g->b3469 != 0 : ok;
+        if (ok) r = 1;
+    }
+    return r;
+}
+
+extern "C" void cBackpack_SetBody(S_66B0* s, T_66B0* t)
+{
+    s->tgt = t;
+    {
+        int tmp;
+        int* p;
+        if (t) p = &t->serial; else { tmp = -1; p = &tmp; }
+        s->serial = *p;
+    }
+    if (CanA(s) || CanB(s) || (t && ItemInv_Any(t->inv))) {
+        if (!s->rt) {
+            s->Enable(1);
+            nGobjManager_AddGOBJ(s);
+            if (!s->rt) {
+                s->rt = cHotboxMan_CreateInteractBox(g_HotboxTracker, s, 0, 1);
+                s->rt->id = s->id;
+            }
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cHotboxMan_CreateInteractBox /* merge_units */
+#undef nGobjManager_AddGOBJ /* merge_units */
+static inline void merge_flush_func_002566B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002566B0 */
+
+/* merge_units: begin func_002568F0 */
+#pragma push /* merge_units */
+typedef struct A2O256 { char pad[0x314]; float t; } A2O256;
+typedef struct A2L256 { int pad0; int count; A2O256** items; } A2L256;
+extern float D_004F7F70;
+extern A2L256* g_BackpackList;
+extern float D_0048AF18;
+extern void cBackpack_Remove(A2O256* o);
+void cBackpack_Update(float dt) {
+    A2L256* l;
+    int i;
+    float* t;
+    D_004F7F70 += dt;
+    l = g_BackpackList;
+    for (i = 0; i < l->count; i++) {
+        t = &l->items[i]->t;
+        if (!(*t < 0.0f)) {
+            *t += dt;
+            if (!(l->items[i]->t <= D_0048AF18)) {
+                cBackpack_Remove(l->items[i--]);
+            }
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002568F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002568F0 */
+
+/* merge_units: begin func_002569C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Raw_69C0 { int p; };
+extern "C" {
+void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(int*, void*, char**, char**);
+Raw_69C0 std_list_deleter_voidPtr_begin_void(void*);
+Raw_69C0 std_list_CrateSavePtr_end(void*);
+void std_list_CrateSavePtr_generic_iterator_ctor(char**, const Raw_69C0&);
+void cLListIterator_CrateSavePtr_ctor(char**, const Raw_69C0&);
+extern int D_004F7F48;
+extern char D_004F7F4C;
+extern char* D_004F7F50;
+}
+#pragma opt_common_subs off
+extern "C" void cBackpack_PurgeCrateSaves(void) {
+    if (D_004F7F48 > 0) {
+        char* end;
+        {
+            char* n;
+            char* it;
+            std_list_CrateSavePtr_generic_iterator_ctor(&it, std_list_deleter_voidPtr_begin_void(&D_004F7F48));
+            n = it;
+            while ((cLListIterator_CrateSavePtr_ctor(&end, std_list_CrateSavePtr_end(&D_004F7F48)), n != end)) {
+                void* e = F_(n, 0x8, void*);
+                {
+                    AllocGuard g;
+                    cMemMan_Deallocate(0, e, "backpack.cc", 0x202);
+                }
+                n = F_(n, 0x4, char*);
+            }
+        }
+        {
+            int res;
+            char* first;
+            char* last;
+            last = &D_004F7F4C;
+            first = D_004F7F50;
+            std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&res, &D_004F7F48, &first, &last);
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002569C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002569C0 */

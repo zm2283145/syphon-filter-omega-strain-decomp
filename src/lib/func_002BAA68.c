@@ -1,4 +1,4 @@
-typedef struct { int w[0x61]; } S2BAA68;
+typedef struct S2BAA68 { int w[0x61]; } S2BAA68;
 extern S2BAA68 D_0048BD90[];
 extern char D_00518200[];
 extern int _sceMcCoreReadPage2(int, char *, int, int, int);

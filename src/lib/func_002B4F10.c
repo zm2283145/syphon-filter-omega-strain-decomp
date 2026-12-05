@@ -1,4 +1,4 @@
-typedef struct { int a, b, c, d, e; char f; char pad[0x17]; } M2B4F10;
+typedef struct M2B4F10 { int a, b, c, d, e; char f; char pad[0x17]; } M2B4F10;
 extern int D_0048BD88;
 extern int _sceMcCoreCreateSocket(M2B4F10 *, int);
 int sceMc2CreateSocket(int *req, int x)

@@ -1,4 +1,4 @@
-typedef struct { char b[64]; } K64;
+typedef struct K64 { char b[64]; } K64;
 extern unsigned char D_004908EC;
 extern int rt_msg_client_calc_connect_msg_size(int, unsigned short *);
 extern int rt_msg_client_get_client_version(int, unsigned char *, unsigned char *, unsigned char *);

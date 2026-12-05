@@ -8,9 +8,9 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char unused; } Alloc;
-typedef struct { char data[0x14]; } Elem;
-typedef struct { int unk0; int count; Elem* data; unsigned char flag; } Vec;
+typedef struct Alloc { char unused; } Alloc;
+typedef struct Elem { char data[0x14]; } Elem;
+typedef struct Vec { int unk0; int count; Elem* data; unsigned char flag; } Vec;
 extern void std_vector_imp_StatsRequirement_do_assign(Vec* self, Elem* first, Elem* last, Alloc alloc);
 
 /* Copy-assigns a vector of 20-byte elements and its flag byte. */

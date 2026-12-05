@@ -24,11 +24,11 @@ static inline void merge_flush_func_0019D580(void) {} /* merge_units */
 
 /* merge_units: begin func_0019D5A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; float f10; } Src_D640;
-typedef struct {
+typedef struct Src_D640 { char pad[0x10]; float f10; } Src_D640;
+typedef struct Ch_D640 {
     char pad[0x1C]; float f1C; float f20; float f24; float f28; float f2C; Src_D640* p30; float f34;
 } Ch_D640;
-void cSplinedMotion_float_RestartTransition(Ch_D640* c, float d); /* gsynth: defined below */typedef struct {
+void cSplinedMotion_float_RestartTransition(Ch_D640* c, float d); /* gsynth: defined below */typedef struct B7_Chan {
     char pad0[0x10];
     float target;
     float damping;
@@ -36,7 +36,7 @@ void cSplinedMotion_float_RestartTransition(Ch_D640* c, float d); /* gsynth: def
     unsigned char active;
     char pad39[3];
 } B7_Chan;
-typedef struct { char pad[0x80]; B7_Chan* chans; } B7_Anim;
+typedef struct B7_Anim { char pad[0x80]; B7_Chan* chans; } B7_Anim;
 #if 0 /* merge_units */
 extern void cSplinedMotion_float_RestartTransition(B7_Chan* ch, float d);
 #endif /* merge_units */
@@ -86,7 +86,7 @@ static inline void merge_flush_func_0019D6C0(void) {} /* merge_units */
 
 /* merge_units: begin func_0019D6E0 */
 #pragma push /* merge_units */
-typedef struct { int pad0; int pad4; int bits[1]; } Bits_19D6E0;
+typedef struct Bits_19D6E0 { int pad0; int pad4; int bits[1]; } Bits_19D6E0;
 static inline void Set_19D6E0(int* a, int bit) { a[bit/32] |= 1 << (bit&31); }
 static inline void Clr_19D6E0(int* a, int bit) { a[bit/32] &= ~(1 << (bit&31)); }
 void func_0019D6E0(Bits_19D6E0* b, int bit, int on)
@@ -153,7 +153,7 @@ public:
     virtual float Eval();
     float a4; float cur; float cC; float c10; unsigned char pad[0x3C - 0x14];
 };
-typedef struct { unsigned char pad[0x80]; Chan_b6* ch; } Anim_b6;
+typedef struct Anim_b6 { unsigned char pad[0x80]; Chan_b6* ch; } Anim_b6;
 static inline float fmax_b6(float a, float b) { float r; asm { max.s r, a, b } return r; }
 static inline float fmin_b6(float a, float b) { float r; asm { min.s r, a, b } return r; }
 extern "C" void cSkaParams_SetSliderValue_int_float_float_bool(Anim_b6* a, int idx, int wrap, float target, float step)
@@ -188,7 +188,7 @@ static inline void merge_flush_func_0019D7D0(void) {}
 
 /* merge_units: begin func_0019D8E0 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int unk4; unsigned int pending[1]; } D6ActorFlags;
+typedef struct D6ActorFlags { int unk0; int unk4; unsigned int pending[1]; } D6ActorFlags;
 void Actor_SetPendingFlag(D6ActorFlags* a, unsigned char bit, int on)
 {
     if (on) {

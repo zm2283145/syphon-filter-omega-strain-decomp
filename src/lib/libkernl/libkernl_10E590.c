@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_0010E590 */
-typedef struct { int x0; int x4; int x8; char *xC; } SubE590;
-typedef struct { int fd; volatile int x4; volatile unsigned int x8; volatile int xC; char *x10; unsigned char *x14; SubE590 *x18; } CtxE590;
+typedef struct SubE590 { int x0; int x4; int x8; char *xC; } SubE590;
+typedef struct CtxE590 { int fd; volatile int x4; volatile unsigned int x8; volatile int xC; char *x10; unsigned char *x14; SubE590 *x18; } CtxE590;
 extern int kprintf(const char *, ...);
 extern int sceDeci2ExRecv(int, void *, unsigned short);
 extern int sceDeci2ExSend(int, void *, unsigned short);
@@ -56,8 +56,8 @@ void sceTtyHandler(int cmd, int n, CtxE590 *c)
 /* merge_units: end func_0010E590 */
 
 /* merge_units: begin func_0010E728 */
-typedef struct { int size; volatile int count; unsigned char *rd; unsigned char *wr; } Ring;
-typedef struct { volatile int fd; volatile int x4; volatile unsigned int x8; volatile int xC; char *x10; unsigned char *x14; Ring *x18; } Ctx;
+typedef struct Ring { int size; volatile int count; unsigned char *rd; unsigned char *wr; } Ring;
+typedef struct Ctx { volatile int fd; volatile int x4; volatile unsigned int x8; volatile int xC; char *x10; unsigned char *x14; Ring *x18; } Ctx;
 extern Ctx D_004E2950;
 extern char D_004E2980[];
 extern int DIntr(void);
@@ -107,7 +107,7 @@ int sceTtyWrite(char *s, int n)
 /* merge_units: end func_0010E728 */
 
 /* merge_units: begin func_0010E8A0 */
-typedef struct { int fd; volatile int x4; volatile unsigned int x8; volatile int xC; char *x10; unsigned char *x14; Ring *x18; } Ctx_0010E8A0;
+typedef struct Ctx_0010E8A0 { int fd; volatile int x4; volatile unsigned int x8; volatile int xC; char *x10; unsigned char *x14; Ring *x18; } Ctx_0010E8A0;
 #if 0 /* merge_units */
 extern Ctx_0010E8A0 D_004E2950;
 #endif /* merge_units */

@@ -20,10 +20,10 @@ static inline void merge_flush_func_0020EA20(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define SOUND_EVENT_NO_PROTOS
 #include "sound_event.h"
-typedef struct { char pad[0xC]; int id; } Voice_F190;
+typedef struct Voice_F190 { char pad[0xC]; int id; } Voice_F190;
 extern char D_004F53D8[];
 extern char D_004DADF0[];
-typedef struct { int type; int pad[3]; __int128 name; int x20; int pad24[0x57]; int x180; short x184; unsigned char x186; } Src_F190;
+typedef struct Src_F190 { int type; int pad[3]; __int128 name; int x20; int pad24[0x57]; int x180; short x184; unsigned char x186; } Src_F190;
 static inline void Req_Init(SoundRequest* p, int type, __int128 name, Voice_F190* voice, int x180) {
     int tmp; int* r;
     p->type = type;
@@ -43,7 +43,7 @@ static inline void Req_Default(SoundRequest* p) {
     Req_Init(p, -1, -1, 0, 0);
     p->x186 = 0;
 }
-typedef struct { int pad0[2]; int type; int pad[1]; __int128 name; int x20; unsigned char x24; } Src_EAB0;
+typedef struct Src_EAB0 { int pad0[2]; int type; int pad[1]; __int128 name; int x20; unsigned char x24; } Src_EAB0;
 SoundEvent* cStopSoundMsg_ctor_netStopSoundMsgR(SoundEvent* ev, Src_EAB0* src) {
     SoundRequest* p;
     cMessage_ctor_cMessageNameR(ev, D_004F53D8);
@@ -65,7 +65,7 @@ static inline void merge_flush_func_0020EAB0(void) {} /* merge_units */
 
 /* merge_units: begin func_0020EBA0 */
 #pragma push /* merge_units */
-typedef struct { int type; int pad[3]; __int128 name; } Src_EBA0;
+typedef struct Src_EBA0 { int type; int pad[3]; __int128 name; } Src_EBA0;
 SoundEvent* cStopSoundMsg_ctor_cSndFxR_cGOBJP(SoundEvent* ev, Src_EBA0* src, Voice_F190* voice) {
     SoundRequest* p;
     cMessage_ctor_cMessageNameR(ev, D_004F53D8);
@@ -87,9 +87,9 @@ static inline void merge_flush_func_0020EBA0(void) {} /* merge_units */
 
 /* merge_units: begin func_0020ECB0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; int id; } Voice_ECB0;
-typedef struct { int type; int pad[3]; __int128 name; int ref[2]; } Act_ECB0;
-typedef struct {
+typedef struct Voice_ECB0 { char pad[0xC]; int id; } Voice_ECB0;
+typedef struct Act_ECB0 { int type; int pad[3]; __int128 name; int ref[2]; } Act_ECB0;
+typedef struct SoundEv_ECB0 {
     CMSG_HEADER;
     char pad24[0xC];
     SoundRequest req;

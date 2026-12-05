@@ -1,5 +1,5 @@
 /* same-unit callee stub: weak, in a section the link discards (the real function is defined elsewhere); restores retail delay-slot choices */
-typedef struct { int *v[256]; } T2E5360;
+typedef struct T2E5360 { int *v[256]; } T2E5360;
 extern int NetGetConnInfo(unsigned int, T2E5360 **);
 int * __attribute__((weak, section(".dtors_drop"))) DMEmalloc(int a0) { return 0; }
 int NetCreateClientInfo(unsigned int a, unsigned int b, int **out)

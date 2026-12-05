@@ -325,9 +325,9 @@ static inline void merge_flush_func_003D6190(void) {} /* merge_units */
 
 /* merge_units: begin func_003D62D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xA8]; int* cursor; } Writer;
-typedef struct { void* key; } KeyRef;
-typedef struct { char* name; KeyRef* ref; } NamedRef;
+typedef struct Writer { char pad[0xA8]; int* cursor; } Writer;
+typedef struct KeyRef { void* key; } KeyRef;
+typedef struct NamedRef { char* name; KeyRef* ref; } NamedRef;
 #if 0 /* merge_units */
 extern int strlen(const char* s); /* strlen */
 #endif /* merge_units */

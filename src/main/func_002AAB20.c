@@ -16,7 +16,7 @@ typedef struct Alloc {
 extern void std_basic_string_char_char_traits_char_do_replace(StrHdr* str, int start, int len, int a, int b, char alloc);
 
 /* Forwards the whole string (start 0, current length) to std_basic_string_char_char_traits_char_do_replace. */
-void func_002AAB20(StrHdr* str, int a, int b) {
+void std_basic_string_char_char_traits_char_assign_charP_charP_intP_16(StrHdr* str, int a, int b) {
     volatile Alloc alloc;
     int len;
     if (*(int*)str & 1) {

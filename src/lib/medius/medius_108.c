@@ -439,13 +439,13 @@ int MediusInvitePlayerToClan_ByName(char *a, int b)
 /* merge_units: end func_00467C70 */
 
 /* merge_units: begin func_00467D18 */
-typedef struct { unsigned char b[24]; } B467D18;
+typedef struct B467D18 { unsigned char b[24]; } B467D18;
 extern B467D18 D_00587DC0;
 void MediusSetNatServiceAddress(B467D18 x) { D_00587DC0 = x; }
 /* merge_units: end func_00467D18 */
 
 /* merge_units: begin medius_467D90 */
-typedef struct { int w[6]; } S7D90;
+typedef struct S7D90 { int w[6]; } S7D90;
 #if 0 /* merge_units */
 extern S7D90 D_00587DC0;
 #endif /* merge_units */

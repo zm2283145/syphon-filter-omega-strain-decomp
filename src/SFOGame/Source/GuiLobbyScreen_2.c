@@ -320,7 +320,7 @@ static inline void merge_flush_func_0033D580(void) {}
 /* merge_units: begin func_0033D6A0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char* begin; char* end; char* cap; } String;
+typedef struct String { char* begin; char* end; char* cap; } String;
 extern "C" {
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);

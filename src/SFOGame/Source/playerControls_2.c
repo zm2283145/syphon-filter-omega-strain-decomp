@@ -49,7 +49,7 @@
 static inline float Fabs(float x) { float r; asm { abs.s r, x } return r; }
 typedef int long128 __attribute__((mode(TI)));
 
-typedef union { float f[4]; long128 q; } U4;
+typedef union U4 { float f[4]; long128 q; } U4;
 struct V4 { float x, y, z, w; float X() const { return x; } float Y() const { return y; } V4& operator=(const V4& o) { *(U4*)this = *(const U4*)&o; return *this; } void Cp(const V4& o) { const long128* src = (const long128*)&o; long128* dst = (long128*)this; long128 q; __asm__ volatile("lq %0, 0x0(%1)\n\tsq %0, 0x0(%2)" : "=&r"(q) : "r"(src), "r"(dst) : "memory"); } void Zero() { __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Ev30;
 typedef struct { char c[0x40]; } __attribute__((aligned(16))) Ev40;

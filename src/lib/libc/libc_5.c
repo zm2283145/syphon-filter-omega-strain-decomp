@@ -26,7 +26,7 @@ int Newlib_LseekR(struct reent_00124F80* ptr, int fd, void* buf, unsigned int cn
 
 /* merge_units: begin func_00124FE0 */
 typedef struct reent_X { char pad[0x3C]; void (*__cleanup)(void); } reent_X;
-typedef struct { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; void* _read; void* _write; void* _seek; void* _close; unsigned char* _ub_base; int _ub_size; unsigned char* _up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; unsigned char* _lb_base; int _lb_size; int _blksize; int _offset; reent_X* _data; } FILE_X;
+typedef struct FILE_X { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; void* _read; void* _write; void* _seek; void* _close; unsigned char* _ub_base; int _ub_size; unsigned char* _up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; unsigned char* _lb_base; int _lb_size; int _blksize; int _offset; reent_X* _data; } FILE_X;
 struct stat_X { short st_dev; unsigned short st_ino; unsigned int st_mode; char rest[0x68]; };
 extern int Newlib_FstatR(reent_X* r, int fd, struct stat_X* st);
 #if 0 /* merge_units */

@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x40]; void* list; } Owner40;
-typedef struct { char pad[0xDC]; void* widget; char padE0[0xF4 - 0xE0]; Owner40* owner; } Obj2A;
+typedef struct Owner40 { char pad[0x40]; void* list; } Owner40;
+typedef struct Obj2A { char pad[0xDC]; void* widget; char padE0[0xF4 - 0xE0]; Owner40* owner; } Obj2A;
 extern void* GetNext(void* list, int a1, int a2, void* item);
 #if 0 /* merge_units */
 extern void GuiMissionSetup_UpdateTextLabels(Obj2A* self);
@@ -84,8 +84,8 @@ static inline void merge_flush_func_002A1600(void) {} /* merge_units */
 
 /* merge_units: begin func_002A1670 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x40]; int value; char pad44; unsigned char id; } Info;
-typedef struct { char pad[0xE8]; void* valueLabel; void* nameLabel; char pad2[4]; Info* info; } Panel;
+typedef struct Info { char pad[0x40]; int value; char pad44; unsigned char id; } Info;
+typedef struct Panel { char pad[0xE8]; void* valueLabel; void* nameLabel; char pad2[4]; Info* info; } Panel;
 extern char D_004AAFF0[];
 extern int sprintf(char* buf, const char* fmt, ...);
 extern char* nGlobalization_GetString_charP(const char* key);
@@ -107,8 +107,8 @@ static inline void merge_flush_func_002A1670(void) {} /* merge_units */
 
 /* merge_units: begin func_002A1700 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1C]; } M2A1700;
-typedef struct {
+typedef struct M2A1700 { char pad[0x1C]; } M2A1700;
+typedef struct S2A1700 {
     char pad0[0x80];
     unsigned char active;
     char pad81[7];

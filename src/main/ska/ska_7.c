@@ -122,7 +122,7 @@ static inline void merge_flush_func_003B91B0(void) {} /* merge_units */
 
 /* merge_units: begin func_003B92E0 */
 #pragma push /* merge_units */
-typedef struct { int size; int count; int index; } Ring;
+typedef struct Ring { int size; int count; int index; } Ring;
 
 /* Consumes one ring entry: decrements the count and advances the index with wrap-around. */
 void _cdeque_deleter_int_1_pop_front(Ring* self)
@@ -228,7 +228,7 @@ static inline void merge_flush_func_003B9410(void) {}
 /* merge_units: begin func_003B94D0 */
 #pragma push /* merge_units */
 typedef struct LCNode_c7 { struct LCNode_c7* prev; struct LCNode_c7* next; int data; } LCNode_c7;
-typedef struct { LCNode_c7* node; } LCIter_c7;
+typedef struct LCIter_c7 { LCNode_c7* node; } LCIter_c7;
 extern void std_list_deleter_voidPtr_end_void(LCIter_c7* out, void* list);
 extern LCIter_c7* std_list_deleter_voidPtr_insert(LCIter_c7* out, void* list, LCIter_c7* pos, int* value);
 void List_CopyRange(void* list, LCIter_c7 first, LCIter_c7 last) { LCNode_c7* n; for (n = first.node; n != last.node; n = n->next) { LCIter_c7 res; LCIter_c7 pos; std_list_deleter_voidPtr_end_void(&pos, list); std_list_deleter_voidPtr_insert(&res, list, &pos, &n->data); } }

@@ -23,7 +23,7 @@ void MGCLSetServerSessionKey(const char* s)
 /* merge_units: end func_002CEC38 */
 
 /* merge_units: begin func_002CEC70 */
-typedef struct { int w[6]; } SEC70;
+typedef struct SEC70 { int w[6]; } SEC70;
 extern SEC70 D_0051EFF0;
 void MGCLGetNATServiceAddress(SEC70* d)
 {
@@ -32,7 +32,7 @@ void MGCLGetNATServiceAddress(SEC70* d)
 /* merge_units: end func_002CEC70 */
 
 /* merge_units: begin medius_2CECB0 */
-typedef struct { unsigned char b[24]; } B2CECB0;
+typedef struct B2CECB0 { unsigned char b[24]; } B2CECB0;
 #if 0 /* merge_units */
 extern B2CECB0 D_0051EFF0;
 #endif /* merge_units */
@@ -119,16 +119,16 @@ ret:
 /* merge_units: end medius_2CED28 */
 
 /* merge_units: begin medius_2CEDE8 */
-typedef struct { char d[0x30]; } B30_EDE8;
-typedef struct { char d[0x40]; } B40_EDE8;
-typedef struct {
+typedef struct B30_EDE8 { char d[0x30]; } B30_EDE8;
+typedef struct B40_EDE8 { char d[0x40]; } B40_EDE8;
+typedef struct Src_EDE8 {
     char pad0[0x18];
     int f18;
     B30_EDE8 a;
     char pad4c[4];
     B40_EDE8 b;
 } Src_EDE8;
-typedef struct {
+typedef struct Req_EDE8 {
     int f0;
     B30_EDE8 a;
     B40_EDE8 b;

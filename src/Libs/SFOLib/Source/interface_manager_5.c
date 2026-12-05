@@ -9,8 +9,8 @@
 #include "types.h"
 #include "interface_manager_types.h"
 
-typedef struct { char* begin; char* end; char* cap; } String;
-typedef struct { int unk0; int count; String* data; } StringVec;
+typedef struct String { char* begin; char* end; char* cap; } String;
+typedef struct StringVec { int unk0; int count; String* data; } StringVec;
 
 extern void* String_Dtor(void* s, short flags);
 
@@ -177,10 +177,10 @@ static inline void merge_flush_func_00413900(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(10)
 
-typedef struct { char pad[0xC]; } Item_4139C0;
-typedef struct { int pad0; int count; Item_4139C0* data; } List_4139C0;
-typedef struct { char pad[0xC]; void* obj; int active; int handle; } Ent_4139C0;
-typedef struct {
+typedef struct Item_4139C0 { char pad[0xC]; } Item_4139C0;
+typedef struct List_4139C0 { int pad0; int count; Item_4139C0* data; } List_4139C0;
+typedef struct Ent_4139C0 { char pad[0xC]; void* obj; int active; int handle; } Ent_4139C0;
+typedef struct Self_4139C0 {
     Ent_4139C0 ents[20]; int h1E0; List_4139C0* p1E4; int h1E8; List_4139C0* p1EC;
 } Self_4139C0;
 extern "C" {
@@ -368,8 +368,8 @@ static inline void merge_flush_func_00413F00(void) {} /* merge_units */
 
 /* merge_units: begin func_00413F20 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; } E413F20;
-typedef struct { int x; int size; E413F20* data; } V413F20;
+typedef struct E413F20 { char pad[0xC]; } E413F20;
+typedef struct V413F20 { int x; int size; E413F20* data; } V413F20;
 #if 0 /* merge_units */
 extern void* String_Dtor(void* e, short f);
 #endif /* merge_units */

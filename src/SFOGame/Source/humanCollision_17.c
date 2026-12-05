@@ -15,9 +15,9 @@ public:
     virtual int Check54();
     virtual int Check58(void* o);
 };
-typedef struct { char pad[0x4C]; int kind; char pad50[0x58 - 0x50]; Ctl5CF0* ctl; char pad5C[0x346D - 0x5C]; unsigned char inWater; } O_5CF0;
-typedef struct { char pad[0x38]; float level; } W_5CF0;
-typedef struct { int pad0; O_5CF0* obj; char pad8[0xE4 - 8]; float depth; char padE8[0x170 - 0xE8]; W_5CF0 water; } A_5CF0;
+typedef struct O_5CF0 { char pad[0x4C]; int kind; char pad50[0x58 - 0x50]; Ctl5CF0* ctl; char pad5C[0x346D - 0x5C]; unsigned char inWater; } O_5CF0;
+typedef struct W_5CF0 { char pad[0x38]; float level; } W_5CF0;
+typedef struct A_5CF0 { int pad0; O_5CF0* obj; char pad8[0xE4 - 8]; float depth; char padE8[0x170 - 0xE8]; W_5CF0 water; } A_5CF0;
 extern "C" {
 void cWaterFx_AddBody_cGOBJP_float(float, int, O_5CF0*);
 void cWaterFx_RemoveBody(int, O_5CF0*);
@@ -65,10 +65,10 @@ static inline void merge_flush_func_001E5CF0(void) {} /* merge_units */
 
 /* merge_units: begin func_001E5F30 */
 #pragma push /* merge_units */
-typedef struct { __int128 q; } V_5F30;
-typedef struct { V_5F30 rows[4]; char part40[0x10]; unsigned char flag50; unsigned char flag51; unsigned char flag52; char pad53[0xD]; int part60[2]; char pad68[8]; } Tri_5F30;
-typedef struct { unsigned char hit; char p1[0x57]; float f58; char p5C[4]; char src[0xB0]; unsigned char b110; char p111[0xCF]; } Res_5F30;
-typedef struct { char p0[0xE4]; float fE4; char pE8[0x170 - 0xE8]; Tri_5F30 tri; } Act_5F30;
+typedef struct V_5F30 { __int128 q; } V_5F30;
+typedef struct Tri_5F30 { V_5F30 rows[4]; char part40[0x10]; unsigned char flag50; unsigned char flag51; unsigned char flag52; char pad53[0xD]; int part60[2]; char pad68[8]; } Tri_5F30;
+typedef struct Res_5F30 { unsigned char hit; char p1[0x57]; float f58; char p5C[4]; char src[0xB0]; unsigned char b110; char p111[0xCF]; } Res_5F30;
+typedef struct Act_5F30 { char p0[0xE4]; float fE4; char pE8[0x170 - 0xE8]; Tri_5F30 tri; } Act_5F30;
 void cCollisionProbe_SphereSweptRay_ctor(Res_5F30*);
 void cCollisionProbe_SphereSweptRay_Reset_cArrayR_float_float_float_etc(Res_5F30*, void*, V_5F30*, V_5F30*, float, float, float, float, float, int);
 int ColQuery_ExecuteThunk(Res_5F30*, int, int);
@@ -129,11 +129,11 @@ static inline void merge_flush_func_001E5F30(void) {} /* merge_units */
 
 /* merge_units: begin func_001E60C0 */
 #pragma push /* merge_units */
-typedef struct { char pad00[3]; unsigned char version; char pad04[0x14]; int dataOffset; char pad1C[0x10]; int key; } Hdr_60C0;
-typedef struct { Hdr_60C0* hdr; } Ref_60C0;
-typedef struct { int unk00; Ref_60C0* ref; } Owner_60C0;
-typedef struct { unsigned char a, b, c, d; } Surf_60C0;
-typedef struct { int index; Owner_60C0* owner; } Src_60C0;
+typedef struct Hdr_60C0 { char pad00[3]; unsigned char version; char pad04[0x14]; int dataOffset; char pad1C[0x10]; int key; } Hdr_60C0;
+typedef struct Ref_60C0 { Hdr_60C0* hdr; } Ref_60C0;
+typedef struct Owner_60C0 { int unk00; Ref_60C0* ref; } Owner_60C0;
+typedef struct Surf_60C0 { unsigned char a, b, c, d; } Surf_60C0;
+typedef struct Src_60C0 { int index; Owner_60C0* owner; } Src_60C0;
 extern signed char D_004E9F98;
 extern int D_004F4FD0;
 extern Surf_60C0 D_004E9FA0;
@@ -200,7 +200,7 @@ static inline void merge_flush_func_001E60C0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma peephole off
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 v0; V4 v1; V4 v2; V4 n; } Tri_001E6230;
+typedef struct Tri_001E6230 { V4 v0; V4 v1; V4 v2; V4 n; } Tri_001E6230;
 static inline void V4_Sub(V4 *o, V4 *a, V4 *b) {
     V4 *q = a;
     asm {
@@ -302,10 +302,10 @@ struct NodeC {
     char p4[0xC]; MtxC mtx; unsigned char dirty;
     MtxC* GetMatrix() { if (dirty) Update(); return &mtx; }
 };
-typedef struct { char p0[0x50]; NodeC* node; } SupportC;
+typedef struct SupportC { char p0[0x50]; NodeC* node; } SupportC;
 struct RootC { char p0[0xD0]; float weight; };
-typedef struct { char p0[0xB0]; char coll[4]; } OwnerC;
-typedef struct {
+typedef struct OwnerC { char p0[0xB0]; char coll[4]; } OwnerC;
+typedef struct ActorC {
     char p0[0xC]; OwnerC* owner; char p10[0xE8 - 0x10];
     unsigned char active; char pE9[0x164 - 0xE9];
     SupportC** first; char p168[0x1F0 - 0x168];

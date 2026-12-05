@@ -36,7 +36,7 @@ static inline void merge_flush_func_001B97F0(void) {}
 
 /* merge_units: begin func_001B9900 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; int a; char pad28[8]; float x, y, z; } TS_1B9900;
+typedef struct TS_1B9900 { char pad[0x24]; int a; char pad28[8]; float x, y, z; } TS_1B9900;
 extern void cNetMsg_PutFloat(float f);
 void cNetThrowStarMsg_Pack(TS_1B9900* self)
 {

@@ -29,7 +29,7 @@ typedef struct E264370 {
     char p0[0x10]; float f10; char p14[4]; float f18; char p1c[4];
     float f20; char p24[4]; float f28; char p2c[4]; float f30; float f34; char p38[8];
 } E264370;
-typedef struct { char p[0x14]; int n; E264370* d; } V264370;
+typedef struct V264370 { char p[0x14]; int n; E264370* d; } V264370;
 extern float D_0048B110;
 extern float D_0048B128;
 extern float D_0048B138;

@@ -9,9 +9,9 @@
 #pragma dont_reuse_strings on /* merge_units */
 #include "types.h"
 
-typedef struct { char tag; } Alloc;
-typedef struct { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
-typedef struct { union { unsigned int word; ShortHdr s; } hdr; int longLen; } SsoString;
+typedef struct Alloc { char tag; } Alloc;
+typedef struct ShortHdr { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
+typedef struct SsoString { union { unsigned int word; ShortHdr s; } hdr; int longLen; } SsoString;
 
 extern void std_basic_string_char_char_traits_char_do_replace(SsoString* self, int pos, int n, const char* first, const char* last, Alloc alloc);
 
@@ -64,8 +64,8 @@ static inline void merge_flush_func_00299520(void) {} /* merge_units */
 /* merge_units: begin func_002995D0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { char pad[0x48]; char m48[0x9C]; char mE4[4]; } M2995D0;
-typedef struct { void* vt; char pad[0xDC]; M2995D0 mE0; char pad2[0x270 - 0xE0 - sizeof(M2995D0)]; M2995D0 m270; } O2995D0;
+typedef struct M2995D0 { char pad[0x48]; char m48[0x9C]; char mE4[4]; } M2995D0;
+typedef struct O2995D0 { void* vt; char pad[0xDC]; M2995D0 mE0; char pad2[0x270 - 0xE0 - sizeof(M2995D0)]; M2995D0 m270; } O2995D0;
 #if 0 /* merge_units */
 extern void GuiGameOptions_GetClassName();
 #endif /* merge_units */
@@ -245,8 +245,8 @@ static inline void merge_flush_func_00299780(void) {} /* merge_units */
 /* merge_units: begin func_00299800 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } Widget;
-typedef struct {
+typedef struct Widget { char pad[0x14]; unsigned short flags; } Widget;
+typedef struct Menu299 {
     char pad[0x8C];
     Widget* widgets[4];
     void* items[4];
@@ -285,8 +285,8 @@ static inline void merge_flush_func_00299800(void) {} /* merge_units */
 void GuiGameOptions_UpdateHints(int arg0); /* gsynth: defined below */
 #pragma cplusplus on
 struct V2998B0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); };
-typedef struct { V2998B0 v; char pad[0x10]; unsigned short flags; } E2998B0;
-typedef struct {
+typedef struct E2998B0 { V2998B0 v; char pad[0x10]; unsigned short flags; } E2998B0;
+typedef struct S2998B0 {
     char pad0[0x20];
     int x20;
     char pad24[0x8C - 0x24];
@@ -391,8 +391,8 @@ static inline void merge_flush_func_002999B0(void) {} /* merge_units */
 /* merge_units: begin func_00299AA0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { char pad0[0x14]; unsigned short flags; } W_299AA0;
-typedef struct {
+typedef struct W_299AA0 { char pad0[0x14]; unsigned short flags; } W_299AA0;
+typedef struct S_299AA0 {
     char pad0[0x8C];
     W_299AA0* tabs[4];
     char* labels[4];

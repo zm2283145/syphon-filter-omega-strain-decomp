@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x40]; char timer[0x2380]; unsigned short ticks; } Obj390;
+typedef struct Obj390 { char pad[0x40]; char timer[0x2380]; unsigned short ticks; } Obj390;
 
 extern void cMan_MergeSKLs(Obj390* self);
 extern void SKL_RemoveBlanks(void* timer);

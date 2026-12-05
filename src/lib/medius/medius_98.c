@@ -142,7 +142,7 @@ float TDPitchRefine(float rate, float scale, float* buf, int n, float* out) {
 /* merge_units: end func_0031BE68 */
 
 /* merge_units: begin func_0031C080 */
-typedef struct {
+typedef struct Handle_0031C080 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -160,7 +160,7 @@ int nciSetPitchOffsetSase3200(Handle_0031C080* h)
 /* merge_units: end func_0031C080 */
 
 /* merge_units: begin func_0031C0D0 */
-typedef struct {
+typedef struct Handle_0031C0D0 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -178,7 +178,7 @@ int nciSetSpectralFactorSase3200(Handle_0031C0D0* h)
 /* merge_units: end func_0031C0D0 */
 
 /* merge_units: begin func_0031C120 */
-typedef struct {
+typedef struct Handle_0031C120 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -196,7 +196,7 @@ int nciSetSpectralLedgeSase3200(Handle_0031C120* h)
 /* merge_units: end func_0031C120 */
 
 /* merge_units: begin func_0031C170 */
-typedef struct {
+typedef struct Handle_0031C170 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -214,7 +214,7 @@ int nciSetWhisperFactorSase3200(Handle_0031C170* h)
 /* merge_units: end func_0031C170 */
 
 /* merge_units: begin func_0031C1C0 */
-typedef struct {
+typedef struct Handle_0031C1C0 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -232,7 +232,7 @@ int nciSetRoboticFactorSase3200(Handle_0031C1C0* h)
 /* merge_units: end func_0031C1C0 */
 
 /* merge_units: begin func_0031C210 */
-typedef struct {
+typedef struct Handle_0031C210 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -250,7 +250,7 @@ int nciEnableVoiceFontsSase3200(Handle_0031C210* h)
 /* merge_units: end func_0031C210 */
 
 /* merge_units: begin func_0031C260 */
-typedef struct {
+typedef struct Handle_0031C260 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -268,7 +268,7 @@ int nciDisableVoiceFontsSase3200(Handle_0031C260* h)
 /* merge_units: end func_0031C260 */
 
 /* merge_units: begin func_0031C2B0 */
-typedef struct {
+typedef struct Handle_0031C2B0 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -286,7 +286,7 @@ int nciRobotOnSase3200(Handle_0031C2B0* h)
 /* merge_units: end func_0031C2B0 */
 
 /* merge_units: begin func_0031C300 */
-typedef struct {
+typedef struct Handle_0031C300 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -304,7 +304,7 @@ int nciRobotOffSase3200(Handle_0031C300* h)
 /* merge_units: end func_0031C300 */
 
 /* merge_units: begin func_0031C350 */
-typedef struct {
+typedef struct Handle_0031C350 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -322,7 +322,7 @@ int nciWhisperOnSase3200(Handle_0031C350* h)
 /* merge_units: end func_0031C350 */
 
 /* merge_units: begin func_0031C3A0 */
-typedef struct {
+typedef struct Handle_0031C3A0 {
     long magic;
     char pad08[0x10];
     unsigned char state;
@@ -340,7 +340,7 @@ int nciWhisperOffSase3200(Handle_0031C3A0* h)
 /* merge_units: end func_0031C3A0 */
 
 /* merge_units: begin func_0031C3F0 */
-typedef struct {
+typedef struct Buf_c3f0 {
     void *in;
     int a4;
     void *out;
@@ -351,14 +351,14 @@ typedef struct {
     unsigned char b14;
 } Buf_c3f0;
 
-typedef struct {
+typedef struct Ctx_c3f0 {
     long magic;
     char pad8[0x10];
     unsigned char b18;
     void *st;
 } Ctx_c3f0;
 
-typedef struct { float f[20]; } Tmp_c3f0;
+typedef struct Tmp_c3f0 { float f[20]; } Tmp_c3f0;
 
 extern int getVuFftMode(void);
 extern void VU0Save(Ctx_c3f0 *c);
@@ -390,7 +390,7 @@ int nciEncodeSase3200(Ctx_c3f0 *c, Buf_c3f0 *b)
 /* merge_units: end func_0031C3F0 */
 
 /* merge_units: begin medius_31C530 */
-typedef struct {
+typedef struct Ctx_c530 {
     long magic;
     long a8;
     long a10;

@@ -127,8 +127,8 @@ struct cCollisionModel {
 
 struct cGameParticle { VPAD8(a) VPAD4(b) VPAD2(c) virtual void Init(tPARInit* i); VPAD4(d) VPAD2(e) virtual void Activate(int on); char pad[0x60]; void* particle; };
 
-typedef struct { int a; int b; } FxDef;
-typedef struct { unsigned char flag; char pad[7]; } FxFlag;
+typedef struct FxDef { int a; int b; } FxDef;
+typedef struct FxFlag { unsigned char flag; char pad[7]; } FxFlag;
 extern "C" { extern FxFlag D_004F7A54[]; extern FxDef SpecFxTable[]; }
 static inline FxDef* GetDef_(int id) { if ((unsigned int)id < 41) return &SpecFxTable[id]; return 0; }
 static inline FxDef* GetDef(int id) { if (!D_004F7A54[id].flag) return 0; return GetDef_(id); }

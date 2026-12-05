@@ -28,7 +28,7 @@ int cArray_RatingRecord_PushBackActual(Vec24* v, Elem24* value) {
 /* merge_units: begin func_0032E960 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char data[0x1C]; } RatingReq;
+typedef struct RatingReq { char data[0x1C]; } RatingReq;
 extern char D_00532AD0[];
 extern void* cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc_2(RatingReq* r, int a, int b, int c, int d, int e, int f);
 #if 0 /* merge_units */

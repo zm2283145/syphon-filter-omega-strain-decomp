@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int unk0; int list1; int head1; int first1; int list2; int head2; int first2; } Obj;
+typedef struct Obj { int unk0; int list1; int head1; int first1; int list2; int head2; int first2; } Obj;
 extern void std_list_deleter_cText_erase(void* result, void* list, int* first, int* last);
 extern void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(void* result, void* list, int* first, int* last);
 

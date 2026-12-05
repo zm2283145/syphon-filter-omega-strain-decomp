@@ -13,10 +13,10 @@
 DEFINE_PACKET_ONCE_PROCESS(func_003104A8)
 /* merge_units: end func_003104A8 */
 
-/* merge_units: begin func_003104F8 */
+/* merge_units: begin UPnP_QueryCharacterData */
 extern unsigned char D_00499C70[];
 #define isspace(c) ((D_00499C70 + 1)[(unsigned)(c)] & 8)
-typedef struct {
+typedef struct Xml04F8 {
     char pad0[0x108];
     char buf[0x100];
     int bufLen;
@@ -24,22 +24,22 @@ typedef struct {
     char pad1[3];
     char *dst;
 } Xml04F8;
-extern char *func_0030F0E8(char *buf, int len);
+extern char *UPnP_XmlPathLast(char *buf, int len);
 extern int Libc_Strncmp(const char *a, const char *b, int n);
 extern char *strncpy(char *d, const char *s, unsigned int n);
-void func_003104F8(const char *s, int len, Xml04F8 *p)
+void UPnP_QueryCharacterData(const char *s, int len, Xml04F8 *p)
 {
     char *dst = p->dst;
     if (p->stop) return;
     if (len == 0) return;
     if (isspace(*s)) return;
-    if (Libc_Strncmp(func_0030F0E8(p->buf, p->bufLen), "return", 0x100) == 0)
+    if (Libc_Strncmp(UPnP_XmlPathLast(p->buf, p->bufLen), "return", 0x100) == 0)
         strncpy(dst, s, len);
 }
-/* merge_units: end func_003104F8 */
+/* merge_units: end UPnP_QueryCharacterData */
 
-/* merge_units: begin func_00310598 */
-typedef struct {
+/* merge_units: begin UPnP_SoapStartElement */
+typedef struct SoapParse0598 {
     char pad[8];
     char name[0x100];
     char buf108[0x100];
@@ -53,7 +53,7 @@ extern int Libc_Strncmp(const char*, const char*, int);
 #define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((a0), (a1), (int)(a2))) /* merge_units */
 
 extern char *strstr(const char *searchee, const char *lookfor);
-extern int func_0030EFD0(char *a, char *b, char *tag);
+extern int UPnP_XmlPathPush(char *a, char *b, char *tag);
 #if 0 /* merge_units */
 extern char *strncpy(char *, const char *, unsigned int);
 #endif /* merge_units */
@@ -68,13 +68,13 @@ extern char D_004B0D68[];
 extern char D_004B0DA0[];
 extern char D_004B0820[];
 
-void func_00310598(char *tag, char **attrs, SoapParse0598 *c)
+void UPnP_SoapStartElement(char *tag, char **attrs, SoapParse0598 *c)
 {
     char *p;
     unsigned int i, j;
 
     if (c->found) return;
-    if (func_0030EFD0(c->buf108, c->buf208, tag) == 0) c->found = 1;
+    if (UPnP_XmlPathPush(c->buf108, c->buf208, tag) == 0) c->found = 1;
     p = tag;
     while (*p != ':') p++;
     if (Libc_Strncmp(D_004B0D58, p + 1, 0x100) == 0) {
@@ -113,9 +113,9 @@ void func_00310598(char *tag, char **attrs, SoapParse0598 *c)
 }
 #undef Libc_Strncmp /* merge_units */
 #undef strncpy /* merge_units */
-/* merge_units: end func_00310598 */
+/* merge_units: end UPnP_SoapStartElement */
 
-/* merge_units: begin func_00310820 */
+/* merge_units: begin UPnP_SoapEndElement */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #if 0 /* merge_units */
 int strstr(int *, int);
@@ -124,9 +124,9 @@ int strstr(int *, int);
 
                         
 #if 0 /* merge_units */
-int func_0030F050(int, int, int);
+int UPnP_XmlPathPop(int, int, int);
 #endif /* merge_units */
-#define func_0030F050(a0, a1, a2) (func_0030F050((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
+#define UPnP_XmlPathPop(a0, a1, a2) (UPnP_XmlPathPop((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
                    
 #if 0 /* merge_units */
 extern int D_004B0DA0;
@@ -135,9 +135,9 @@ extern int D_004B0DA0;
 
 
 
-void func_00310820(int arg0, int arg1) {
+void UPnP_SoapEndElement(int arg0, int arg1) {
     if (F_(arg1, 0x20C, unsigned char) == 0) {
-        if (func_0030F050(arg1 + 0x108, arg1 + 0x208, arg0) == 0) {
+        if (UPnP_XmlPathPop(arg1 + 0x108, arg1 + 0x208, arg0) == 0) {
             F_(arg1, 0x20C, unsigned char) = 1U;
         }
         if (strstr(&D_004B0DA0, arg0) != 0) {
@@ -146,17 +146,17 @@ void func_00310820(int arg0, int arg1) {
     }
 }
 #undef strstr /* merge_units */
-#undef func_0030F050 /* merge_units */
+#undef UPnP_XmlPathPop /* merge_units */
 #undef D_004B0DA0 /* merge_units */
-/* merge_units: end func_00310820 */
+/* merge_units: end UPnP_SoapEndElement */
 
 /* merge_units: begin medius_310898 */
-typedef struct {
+typedef struct Tbl0898 {
     char names[12][0x100];
     char values[12][0x100];
     int count;
 } Tbl0898;
-typedef struct {
+typedef struct Xml0898 {
     char pad0[8];
     char tag[0x100];
     char buf[0x100];
@@ -170,14 +170,14 @@ extern int strstr(char* a, char* b);
 #endif /* merge_units */
 #define strstr(a0, a1) ((int)strstr((a0), (a1))) /* merge_units */
 
-void func_00310898(const char *s, int len, Xml0898 *p)
+void UPnP_SoapCharacterData(const char *s, int len, Xml0898 *p)
 {
     Tbl0898 *t = p->tbl;
     char *name;
     if (p->stop) return;
     if (len == 0) return;
     if (isspace(*s)) return;
-    name = func_0030F0E8(p->buf, p->bufLen);
+    name = UPnP_XmlPathLast(p->buf, p->bufLen);
     if (strstr(D_004B0DA0, p->tag) == 0) return;
     strncpy(t->names[t->count], name, 0x100);
     strncpy(t->values[t->count], s, len);

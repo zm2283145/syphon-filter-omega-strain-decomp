@@ -5,14 +5,14 @@
  */
 
 /* merge_units: begin func_0030E8A0 */
-typedef struct { char pad[8]; int arg; char pad2[0x2060 - 0xC]; int cb; char pad3[0x2A70 - 0x2064]; char buf[1]; } UpCtxE8A0;
-typedef struct { char pad[0x24]; unsigned short port; unsigned short extPort; char pad2[0x50 - 0x28]; int state; char pad3[4]; UpCtxE8A0 *ctx; } UpnpE8A0;
+typedef struct UpCtxE8A0 { char pad[8]; int arg; char pad2[0x2060 - 0xC]; int cb; char pad3[0x2A70 - 0x2064]; char buf[1]; } UpCtxE8A0;
+typedef struct UpnpE8A0 { char pad[0x24]; unsigned short port; unsigned short extPort; char pad2[0x50 - 0x28]; int state; char pad3[4]; UpCtxE8A0 *ctx; } UpnpE8A0;
 extern char D_004B02F0[];
 extern int sprintf(char *buf, const char *fmt, ...);
 #if 0 /* merge_units */
-extern int func_0030ECC0(UpnpE8A0 *u);
+extern int UPnP_AllocContext(UpnpE8A0 *u);
 #endif /* merge_units */
-int func_0030ECC0(); /* merge_units */
+int UPnP_AllocContext(); /* merge_units */
 
 #if 0 /* merge_units */
 extern int UPnP_SendSoapAction(UpnpE8A0 *u, char *a, char *b);
@@ -27,7 +27,7 @@ int UPnP_GetSpecificPortMappingEntry(UpnpE8A0 *u, int arg, int cb)
     if (u == 0) return 2;
     if (u->state != 0) return 7;
     if (cb == 0) return 2;
-    if (func_0030ECC0(u) != 0) return 3;
+    if (UPnP_AllocContext(u) != 0) return 3;
     u->ctx->arg = arg;
     sprintf(u->ctx->buf, D_004B02F0, u->extPort);
     r = UPnP_SendSoapAction(u, "GetSpecificPortMappingEntry", u->ctx->buf);
@@ -42,12 +42,12 @@ int UPnP_GetSpecificPortMappingEntry(UpnpE8A0 *u, int arg, int cb)
 /* merge_units: end func_0030E8A0 */
 
 /* merge_units: begin func_0030E968 */
-typedef struct { char pad[8]; int arg; char pad2[0x2064 - 0xC]; int cb; char pad3[0x2A70 - 0x2068]; char buf[1]; } UpCtxE968;
-typedef struct { char pad[0x26]; unsigned short extPort; char pad2[0x50 - 0x28]; int state; unsigned char enabled; char pad3[3]; UpCtxE968 *ctx; } UpnpE968;
+typedef struct UpCtxE968 { char pad[8]; int arg; char pad2[0x2064 - 0xC]; int cb; char pad3[0x2A70 - 0x2068]; char buf[1]; } UpCtxE968;
+typedef struct UpnpE968 { char pad[0x26]; unsigned short extPort; char pad2[0x50 - 0x28]; int state; unsigned char enabled; char pad3[3]; UpCtxE968 *ctx; } UpnpE968;
 #if 0 /* merge_units */
-extern int func_0030ECC0(UpnpE968 *u);
+extern int UPnP_AllocContext(UpnpE968 *u);
 #endif /* merge_units */
-int func_0030ECC0(); /* merge_units */
+int UPnP_AllocContext(); /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -62,7 +62,7 @@ int UPnP_DeletePortMapping(UpnpE968 *u, int arg, int cb)
     if (u == 0) return 2;
     if (u->state != 0) return 7;
     if (cb == 0) return 2;
-    if (func_0030ECC0(u) != 0) return 3;
+    if (UPnP_AllocContext(u) != 0) return 3;
     if (u->enabled == 0) goto ok;
     u->ctx->arg = arg;
     sprintf(u->ctx->buf, D_004B02F0, u->extPort);
@@ -81,9 +81,9 @@ ok:
 #undef UPnP_SendSoapAction /* merge_units */
 /* merge_units: end func_0030E968 */
 
-/* merge_units: begin func_0030EA40 */
-typedef struct { char pad[0x2068]; void *cb; } UpCtxEA40;
-typedef struct {
+/* merge_units: begin UPnP_SendHeartbeat */
+typedef struct UpCtxEA40 { char pad[0x2068]; void *cb; } UpCtxEA40;
+typedef struct UpnpEA40 {
     int sock;
     char pad[0x24];
     char host[0x10];
@@ -100,18 +100,18 @@ typedef struct {
 extern void *memset(void *d, int c, unsigned int n);
 extern char *strncpy(char *d, const char *s, unsigned int n);
 #if 0 /* merge_units */
-extern int func_0030ECC0(UpnpEA40 *u);
+extern int UPnP_AllocContext(UpnpEA40 *u);
 #endif /* merge_units */
-int func_0030ECC0(); /* merge_units */
+int UPnP_AllocContext(); /* merge_units */
 
 
 extern int rt_comm_send_to(int sock, void *addr, unsigned short port, void *data, int len, unsigned short *sent);
 #if 0 /* merge_units */
-extern void func_0030ECF8(UpnpEA40 *u);
+extern void UPnP_FreeContext(UpnpEA40 *u);
 #endif /* merge_units */
-int func_0030ECF8(); /* merge_units */
+int UPnP_FreeContext(); /* merge_units */
 
-int func_0030EA40(UpnpEA40 *u, const char *host, unsigned short port, void *cb)
+int UPnP_SendHeartbeat(UpnpEA40 *u, const char *host, unsigned short port, void *cb)
 {
     char pkt[4];
     unsigned short sent = 0;
@@ -119,7 +119,7 @@ int func_0030EA40(UpnpEA40 *u, const char *host, unsigned short port, void *cb)
     if (u->state != 0) return 7;
     if (host == 0) return 2;
     if (cb == 0) return 2;
-    if (func_0030ECC0(u) != 0) return 3;
+    if (UPnP_AllocContext(u) != 0) return 3;
     memset(u->host, 0, 0x28);
     strncpy(u->host, host, 0x10);
     u->port = port;
@@ -127,7 +127,7 @@ int func_0030EA40(UpnpEA40 *u, const char *host, unsigned short port, void *cb)
     u->ctx->cb = cb;
     pkt[2] = 0xE4;
     if (rt_comm_send_to(u->sock, u->host, u->port, pkt, 4, &sent) != 0 || sent != 4) {
-        func_0030ECF8(u);
+        UPnP_FreeContext(u);
         return 8;
     }
     rt_time_get_time_stamp(u->timer);
@@ -135,10 +135,10 @@ int func_0030EA40(UpnpEA40 *u, const char *host, unsigned short port, void *cb)
     u->state = 10;
     return 0;
 }
-/* merge_units: end func_0030EA40 */
+/* merge_units: end UPnP_SendHeartbeat */
 
 /* merge_units: begin func_0030EB60 */
-typedef struct { char pad[0x14]; char name[0x12]; unsigned short port; char pad2[0x28]; int busy; } ScfSvc_B60;
+typedef struct ScfSvc_B60 { char pad[0x14]; char name[0x12]; unsigned short port; char pad2[0x28]; int busy; } ScfSvc_B60;
 int rt_upnp_get_external_address(ScfSvc_B60 *o, char *dst, unsigned short *port)
 {
     int ret = 2;
@@ -183,22 +183,22 @@ ret:
 /* merge_units: end medius_30EBC8 */
 
 /* merge_units: begin medius_30EBF0 */
-typedef struct { char pad[0xC]; int busy; char pad2[0x206C - 0x10]; void *cb; } UpCtxEBF0;
-typedef struct { char pad[0x28]; char name[0x10]; unsigned short port; char pad2[0x50 - 0x3A]; int state; char pad3[4]; UpCtxEBF0 *ctx; int pad4; int user; } UpnpEBF0;
+typedef struct UpCtxEBF0 { char pad[0xC]; int busy; char pad2[0x206C - 0x10]; void *cb; } UpCtxEBF0;
+typedef struct UpnpEBF0 { char pad[0x28]; char name[0x10]; unsigned short port; char pad2[0x50 - 0x3A]; int state; char pad3[4]; UpCtxEBF0 *ctx; int pad4; int user; } UpnpEBF0;
 #if 0 /* merge_units */
-extern int func_0030ECC0(UpnpEBF0 *u);
+extern int UPnP_AllocContext(UpnpEBF0 *u);
 #endif /* merge_units */
-int func_0030ECC0(); /* merge_units */
+int UPnP_AllocContext(); /* merge_units */
 
 extern int UPnP_SendSsdpSearch(UpnpEBF0 *u, int size, void (*cb)());
-extern void func_0030DB38();
-int func_0030EBF0(UpnpEBF0 *u, const char *name, unsigned short port, void *cb, int user)
+extern void UPnP_SsdpSearchCallback();
+int rt_upnp_resolve_external_address(UpnpEBF0 *u, const char *name, unsigned short port, void *cb, int user)
 {
     int r;
     if (u == 0) return 2;
     if (u->state != 0) return 7;
-    if (func_0030ECC0(u) != 0) return 3;
-    r = UPnP_SendSsdpSearch(u, 0x1000, func_0030DB38);
+    if (UPnP_AllocContext(u) != 0) return 3;
+    r = UPnP_SendSsdpSearch(u, 0x1000, UPnP_SsdpSearchCallback);
     if (r == 0) {
         u->user = user;
         u->ctx->cb = cb;
@@ -210,25 +210,25 @@ int func_0030EBF0(UpnpEBF0 *u, const char *name, unsigned short port, void *cb, 
 }
 /* merge_units: end medius_30EBF0 */
 
-/* merge_units: begin func_0030ECC0 */
-typedef struct { int f0; int f4; int f8; int state; char pad[0x205C]; void (*cb)(void *o, int a, int b, int c, unsigned short d, int e); } ScfConnCtx2;
-typedef struct { char pad[0x58]; ScfConnCtx2 *ctx; int f5C; int f60; } ScfConn2;
+/* merge_units: begin UPnP_AllocContext */
+typedef struct ScfConnCtx2 { int f0; int f4; int f8; int state; char pad[0x205C]; void (*cb)(void *o, int a, int b, int c, unsigned short d, int e); } ScfConnCtx2;
+typedef struct ScfConn2 { char pad[0x58]; ScfConnCtx2 *ctx; int f5C; int f60; } ScfConn2;
 extern int rt_memory_allocate_init_zero(void *pp, int size);
-int func_0030ECC0(ScfConn2 *o)
+int UPnP_AllocContext(ScfConn2 *o)
 {
     if (o->ctx == 0) {
         if (rt_memory_allocate_init_zero(&o->ctx, 0x2E70) != 0) return 3;
     }
     return 0;
 }
-/* merge_units: end func_0030ECC0 */
+/* merge_units: end UPnP_AllocContext */
 
-/* merge_units: begin func_0030ECF8 */
+/* merge_units: begin UPnP_FreeContext */
 extern int rt_memory_free(void *pp);
-int func_0030ECF8(ScfConn2 *o)
+int UPnP_FreeContext(ScfConn2 *o)
 {
     rt_memory_free(&o->ctx);
     o->ctx = 0;
     return 0;
 }
-/* merge_units: end func_0030ECF8 */
+/* merge_units: end UPnP_FreeContext */

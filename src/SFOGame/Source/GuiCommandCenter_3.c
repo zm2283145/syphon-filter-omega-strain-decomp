@@ -37,9 +37,9 @@ int GuiCommandCenter_IsClass(void* self, const char* name)
 
 /* merge_units: begin func_00294250 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1C]; int id; } T294250;
-typedef struct { char pad[0x20]; T294250* t; } G294250;
-typedef struct {
+typedef struct T294250 { char pad[0x1C]; int id; } T294250;
+typedef struct G294250 { char pad[0x20]; T294250* t; } G294250;
+typedef struct S294250 {
     char pad0[0x1D4];
     unsigned char idx;
     char pad1[3];

@@ -77,15 +77,15 @@ static inline void merge_flush_func_001F05D0(void) {} /* merge_units */
 
 /* merge_units: begin func_001F05F0 */
 #pragma push /* merge_units */
-typedef struct { char d[0x4]; } B4;
-typedef struct { char d[0x8]; } B8;
-typedef struct { char d[0xC]; } BC;
-typedef struct { char d[0x10]; } B10;
-typedef struct { char d[0x20]; } B20;
-typedef struct { char d[0x30]; } B30;
-typedef struct { char d[0x50]; } B50;
-typedef struct { B8 mA90; BC mA98; } SA90;
-typedef struct { B8 mA80; B8 mA88; } SA80;
+typedef struct B4 { char d[0x4]; } B4;
+typedef struct B8 { char d[0x8]; } B8;
+typedef struct BC { char d[0xC]; } BC;
+typedef struct B10 { char d[0x10]; } B10;
+typedef struct B20 { char d[0x20]; } B20;
+typedef struct B30 { char d[0x30]; } B30;
+typedef struct B50 { char d[0x50]; } B50;
+typedef struct SA90 { B8 mA90; BC mA98; } SA90;
+typedef struct SA80 { B8 mA80; B8 mA88; } SA80;
 extern void* cString16N_3_ctor_charP(void*, void*);
 extern void* cEulerAngle_T_1_2_ctor_float_float_float(void*, float, float, float);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, float, float, int);
@@ -360,14 +360,14 @@ static inline void merge_flush_func_001F1350(void) {} /* merge_units */
 
 /* merge_units: begin func_001F1360 */
 #pragma push /* merge_units */
-typedef struct { char d[0x28]; } B28;
-typedef struct { char d[0x40]; } B40;
-typedef struct { B8 m10D0; B10 m10D8; } S10D0;
-typedef struct { B8 m10A0; B10 m10A8; B8 m10B8; } S10A0;
-typedef struct { B8 m1060; B10 m1068; B8 m1078; } S1060;
-typedef struct { B8 mFB0; B10 mFB8; B10 mFC8; B10 mFD8; B10 mFE8; B10 mFF8; B10 m1008; B10 m1018; B10 m1028; B10 m1038; B8 m1048; } SFB0;
-typedef struct { B8 mFA0; B8 mFA8; } SFA0;
-typedef struct { B28 mF70; B8 mF98; } SF70;
+typedef struct B28 { char d[0x28]; } B28;
+typedef struct B40 { char d[0x40]; } B40;
+typedef struct S10D0 { B8 m10D0; B10 m10D8; } S10D0;
+typedef struct S10A0 { B8 m10A0; B10 m10A8; B8 m10B8; } S10A0;
+typedef struct S1060 { B8 m1060; B10 m1068; B8 m1078; } S1060;
+typedef struct SFB0 { B8 mFB0; B10 mFB8; B10 mFC8; B10 mFD8; B10 mFE8; B10 mFF8; B10 m1008; B10 m1018; B10 m1028; B10 m1038; B8 m1048; } SFB0;
+typedef struct SFA0 { B8 mFA0; B8 mFA8; } SFA0;
+typedef struct SF70 { B28 mF70; B8 mF98; } SF70;
 extern char D_004A0640[];
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_int_eAxisOfMotion(void*, void*, void*, int, int);
 #if 0 /* merge_units */

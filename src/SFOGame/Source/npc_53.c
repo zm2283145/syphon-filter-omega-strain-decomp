@@ -9,7 +9,7 @@
 
 /* merge_units: begin func_00158980 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int begin; int end; int unkC; int unk10; } Obj00158980;
+typedef struct Obj00158980 { int unk0; int begin; int end; int unkC; int unk10; } Obj00158980;
 extern void std_list_deleter_cLookAtListItem_erase(int* result, Obj00158980* obj, int* end, int** begin);
 /* Clear the range [begin, end) and reset fields 0xC and 0x10. */
 void cNPC_cActiveSlot_Init(Obj00158980* obj)

@@ -9,9 +9,9 @@
 
 /* merge_units: begin func_00268270 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; char label[1]; } Callout002682C0;
+typedef struct Callout002682C0 { char pad[0xC]; char label[1]; } Callout002682C0;
 void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(Callout002682C0* callout, int a, int x, int d); /* gsynth: defined below */
-typedef union { int i; void* p; } ScriptArg;
+typedef union ScriptArg { int i; void* p; } ScriptArg;
 
 extern void* cGOBJ_SOBJ_convert(void* p);
 #if 0 /* merge_units */

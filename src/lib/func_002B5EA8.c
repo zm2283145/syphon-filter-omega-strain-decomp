@@ -1,5 +1,5 @@
 /* res is stored in both semaphore branches (gcc merges them); the extra refs give retail's s0/s1/s2 assignment */
-typedef struct { int a; int op; int x8; } RQ;
+typedef struct RQ { int a; int op; int x8; } RQ;
 extern RQ D_00506640;
 extern int D_00506B68;
 extern int WaitSema(int);

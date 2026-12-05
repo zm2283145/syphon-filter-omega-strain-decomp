@@ -68,7 +68,7 @@ static inline void merge_flush_func_003D2710(void) {} /* merge_units */
 
 /* merge_units: begin func_003D27E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; void* vt; } TC8E0;
+typedef struct TC8E0 { char pad[0x10]; void* vt; } TC8E0;
 extern void * const D_004E00A8[];
 #if 0 /* merge_units */
 extern void std_list_cAnimTexturePtr_dtor(void* self, short del);

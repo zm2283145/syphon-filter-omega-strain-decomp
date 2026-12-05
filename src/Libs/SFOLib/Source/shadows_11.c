@@ -7,7 +7,7 @@
 /* merge_units: begin scriptBase_3D5B90 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x1175C]; char tail[1]; } Obj003D5B90;
+typedef struct Obj003D5B90 { char pad[0x1175C]; char tail[1]; } Obj003D5B90;
 extern void __construct_array(void* arr, void (*ctor)(void), void (*dtor)(void), int size, int count);
 extern void cShadowMan_tCaster_ctor(void);
 extern void cShadowMan_tCaster_dtor(void);

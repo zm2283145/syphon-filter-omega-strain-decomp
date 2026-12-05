@@ -1,5 +1,5 @@
-typedef struct { char b[0x40]; } B2F8C50;
-typedef struct { int a, b; int key; int c; void *h10; void *h14; B2F8C50 *h18; } E2F8C50;
+typedef struct B2F8C50 { char b[0x40]; } B2F8C50;
+typedef struct E2F8C50 { int a, b; int key; int c; void *h10; void *h14; B2F8C50 *h18; } E2F8C50;
 extern void *GetKeyMaster(int);
 extern int IsNullRCKey(B2F8C50 *);
 extern E2F8C50 *GetKeyChain(void *, int);

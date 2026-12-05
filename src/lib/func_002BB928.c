@@ -1,4 +1,4 @@
-typedef struct { int used; int id; char pad[0x14]; } SBB928;
+typedef struct SBB928 { int used; int id; char pad[0x14]; } SBB928;
 extern SBB928 D_00518A08[];
 int _sceMcCoreChangeSocketTypeDbc2Mc(int id)
 {

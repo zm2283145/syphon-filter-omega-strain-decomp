@@ -57,7 +57,7 @@ void* std_tree_pair_float_value_compare_alloc(void* self) {
 #pragma push /* merge_units */
 /* float-keyed tree: find insert position, then insert via std_tree_pair_float_value_compare_insert_node_at */
 typedef struct C3FtNode { struct C3FtNode* left; struct C3FtNode* right; int pad; float key; } C3FtNode;
-typedef struct { int pad; C3FtNode* root; } C3FtTree;
+typedef struct C3FtTree { int pad; C3FtNode* root; } C3FtTree;
 extern C3FtNode* std_tree_pair_float_value_compare_insert_node_at(C3FtTree* t, C3FtNode* parent, unsigned char left, unsigned char leftmost, float* key);
 void std_tree_pair_float_value_compare_insert_multi(C3FtNode** out, C3FtTree* t, float* key)
 {

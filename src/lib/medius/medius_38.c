@@ -51,7 +51,7 @@ int GridGetPlayerCount(int a0) {
 
 /* merge_units: begin medius_2EF938 */
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
-typedef struct { int a, b, c, d, e; } E2EF938;
+typedef struct E2EF938 { int a, b, c, d, e; } E2EF938;
 typedef struct N2EF938 { int a; struct N2EF938 *next; void *obj; } N2EF938;
 extern void GetLocalID(int, int *);
 extern int GridExpandConnections(void *);
@@ -91,7 +91,7 @@ void GridConnectAll(void *s)
 
 /* merge_units: begin medius_2EFA38 */
 typedef struct g2Node { int pad0; struct g2Node* next; int pad8; int ids[4]; } g2Node;
-typedef struct { char pad[0x54]; g2Node* list; } g2Owner;
+typedef struct g2Owner { char pad[0x54]; g2Node* list; } g2Owner;
 void GridRemoveAllRedundancy(g2Owner* o, int id) {
     g2Node* head = o->list;
     g2Node* n = head;
@@ -111,7 +111,7 @@ void GridRemoveAllRedundancy(g2Owner* o, int id) {
 /* merge_units: end medius_2EFA38 */
 
 /* merge_units: begin func_002EFA98 */
-typedef struct { char pad[0x34]; int id; } D2EFA98;
+typedef struct D2EFA98 { char pad[0x34]; int id; } D2EFA98;
 typedef struct N2EFA98 { struct N2EFA98 *prev; struct N2EFA98 *next; D2EFA98 *data; int arr[4]; } N2EFA98;
 void GridAddRedundancy(char *s, int key, int id)
 {
@@ -135,8 +135,8 @@ void GridAddRedundancy(char *s, int key, int id)
 /* merge_units: end func_002EFA98 */
 
 /* merge_units: begin func_002EFB28 */
-typedef struct { int x0; char *x4; int x8; int xC; int x10; } E2EFB28;
-typedef struct { unsigned short a, b; } M2EFB28;
+typedef struct E2EFB28 { int x0; char *x4; int x8; int xC; int x10; } E2EFB28;
+typedef struct M2EFB28 { unsigned short a, b; } M2EFB28;
 extern int GetGrid0(int);
 extern void GridSetPackHeader(int, char *, int, int);
 extern void SendPackage(int, int, char *, M2EFB28 *, int);

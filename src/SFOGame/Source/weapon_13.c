@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[4]; unsigned char visible; char pad2[11]; } Hardpoint;
-typedef struct { Hardpoint points[8]; char pad[8]; char* model; } HardpointSet;
+typedef struct Hardpoint { char pad[4]; unsigned char visible; char pad2[11]; } Hardpoint;
+typedef struct HardpointSet { Hardpoint points[8]; char pad[8]; char* model; } HardpointSet;
 
 extern unsigned char WeaponHolsterAttachPoints[]; /* hardpoint index -> model node index */
 

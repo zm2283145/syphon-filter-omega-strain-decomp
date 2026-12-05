@@ -27,9 +27,9 @@ static inline void merge_flush_func_001C3C30(void) {} /* merge_units */
 #include "alloc_guard.h"
 /* load a file member into a fresh buffer and hand it to the owner's buffer list (creating the list on first use) */
 struct Buf_3C50 { char* p; };
-typedef struct { int a; char name[1]; } File_3C50;
+typedef struct File_3C50 { int a; char name[1]; } File_3C50;
 struct List_3C50 { char pad[0xC]; unsigned char owned; };
-typedef struct { char pad[0x10]; List_3C50* list; } Self_3C50;
+typedef struct Self_3C50 { char pad[0x10]; List_3C50* list; } Self_3C50;
 extern "C" {
 int cFileMan_Open(File_3C50* f);
 int cFileMan_GetSize(File_3C50* f);
@@ -122,10 +122,10 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* me
 
 
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Key_1C3E90;
-typedef struct { char pad[0x24]; int tree; } Map_1C3E90;
-typedef struct { char pad[0xC]; Map_1C3E90* second; } Val_1C3E90;
-typedef struct { char pad[0xC]; Val_1C3E90 v; } Node_1C3E90;
-typedef struct { Node_1C3E90* n; } It_1C3E90;
+typedef struct Map_1C3E90 { char pad[0x24]; int tree; } Map_1C3E90;
+typedef struct Val_1C3E90 { char pad[0xC]; Map_1C3E90* second; } Val_1C3E90;
+typedef struct Node_1C3E90 { char pad[0xC]; Val_1C3E90 v; } Node_1C3E90;
+typedef struct It_1C3E90 { Node_1C3E90* n; } It_1C3E90;
 extern char D_004FFBC0[];
 extern void std_tree_pair_cString_value_compare_begin(It_1C3E90* out, void* tree);
 extern void std_tree_pair_cString_value_compare_end(It_1C3E90* out, int tree);
@@ -175,9 +175,9 @@ static inline void merge_flush_func_001C3E90(void) {}
 
 /* merge_units: begin func_001C4000 */
 #pragma push /* merge_units */
-typedef struct { int* p; } It_1C4000;
-typedef struct { int cap; int count; int* data; } Vec_1C4000;
-typedef struct { char pad[0xC]; Vec_1C4000* vec; } Obj_1C4000;
+typedef struct It_1C4000 { int* p; } It_1C4000;
+typedef struct Vec_1C4000 { int cap; int count; int* data; } Vec_1C4000;
+typedef struct Obj_1C4000 { char pad[0xC]; Vec_1C4000* vec; } Obj_1C4000;
 #if 0 /* merge_units */
 extern char D_0049EE88[];
 #endif /* merge_units */
@@ -286,7 +286,7 @@ static inline void merge_flush_func_001C4150(void) {} /* merge_units */
 
 /* merge_units: begin func_001C4190 */
 #pragma push /* merge_units */
-typedef struct { int w[8]; } Pop_1C4190;
+typedef struct Pop_1C4190 { int w[8]; } Pop_1C4190;
 extern char D_0048B2F8[];
 extern char g_Game[];
 extern char g_LevelDirName[];
@@ -354,7 +354,7 @@ static inline void merge_flush_func_001C4190(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int strlen(const char *);
 
-typedef struct { int w0, w4, w8; } String;
+typedef struct String { int w0, w4, w8; } String;
 #if 0 /* merge_units */
 String* std_basic_string_char_char_traits_char_replace_uint_uint_charP(String* str, int pos, int count, const char* s); /* gsynth: defined below */
 #endif /* merge_units */
@@ -394,7 +394,7 @@ static inline void merge_flush_func_001C4300(void) {}
 
 /* merge_units: begin func_001C4330 */
 #pragma push /* merge_units */
-typedef struct { char unused; } Alloc; /* empty allocator object passed by value */
+typedef struct Alloc { char unused; } Alloc; /* empty allocator object passed by value */
 
 extern String* std_basic_string_char_char_traits_char_do_replace(String* str, int pos, int count, const char* first, const char* last, Alloc alloc);
 /* Replaces count characters at pos with the C string s. */
@@ -410,8 +410,8 @@ static inline void merge_flush_func_001C4330(void) {}
 
 /* merge_units: begin func_001C43A0 */
 #pragma push /* merge_units */
-typedef struct { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
-typedef struct { union { unsigned int word; ShortHdr s; } hdr; int longLen; char* longData; } SsoString;
+typedef struct ShortHdr { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
+typedef struct SsoString { union { unsigned int word; ShortHdr s; } hdr; int longLen; char* longData; } SsoString;
 
 extern int std_basic_string_char_char_traits_char_compare_uint_uint_charP_uint(SsoString* self, int pos, int n, const char* s, int len);
 

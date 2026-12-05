@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 /* retail keeps the dead nGlobalization_GetString_charP arm of (t ? nGlobalization_GetString_charP(t) : 0) with a char* t propagated to $zero (beq $zero,$zero): opt_dead_code off */
 #pragma opt_dead_code off
-typedef struct { char pad[0x6AC]; char timer[0x30]; float baseTime; } SoundMgr175B;
-typedef union { int i; float f; } ScriptArg175B;
+typedef struct SoundMgr175B { char pad[0x6AC]; char timer[0x30]; float baseTime; } SoundMgr175B;
+typedef union ScriptArg175B { int i; float f; } ScriptArg175B;
 extern SoundMgr175B* g_Hud;
 extern int nGlobalization_GetString_charP(int id);
 extern void cHud_cHudTimer_ScheduleExpiration(void* timer, int obj, float time);
@@ -22,11 +22,11 @@ static inline void merge_flush_func_00175B00(void) {} /* merge_units */
 /* merge_units: begin func_00175B60 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int a0; int a4; int id; int ac; } Slot_P;
-typedef struct { Slot_P s[8]; } Inv_P;
-typedef struct { char pad[0x4C]; int kind; char pad2[0x3524 - 0x50]; Inv_P* inv; } Plr_P;
-typedef struct { char pad[0x30]; Plr_P* ctl; } GObj_P;
-typedef struct { GObj_P* o; unsigned char slot; } Args_5B60;
+typedef struct Slot_P { int a0; int a4; int id; int ac; } Slot_P;
+typedef struct Inv_P { Slot_P s[8]; } Inv_P;
+typedef struct Plr_P { char pad[0x4C]; int kind; char pad2[0x3524 - 0x50]; Inv_P* inv; } Plr_P;
+typedef struct GObj_P { char pad[0x30]; Plr_P* ctl; } GObj_P;
+typedef struct Args_5B60 { GObj_P* o; unsigned char slot; } Args_5B60;
 extern int g_HumanActorClassKey;
 extern void cPlayer_RemoveWeapon(GObj_P* o, int id, Plr_P* p);
 int Script_cPlayer_RemoveWeaponFromSlot(Args_5B60* args)

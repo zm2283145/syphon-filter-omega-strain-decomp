@@ -20,9 +20,9 @@ static inline void merge_flush_func_0035E7A0(void) {} /* merge_units */
 
 /* merge_units: begin cSplinedMotion_Scalar0To1_opAssign_7 */
 #pragma push /* merge_units */
-typedef struct { char data[0x18]; } Part18;
-typedef struct { char data[8]; } Part8;
-typedef struct { int unk0; float f[5]; Part18 a; Part8 b; unsigned char flag; } Obj35E;
+typedef struct Part18 { char data[0x18]; } Part18;
+typedef struct Part8 { char data[8]; } Part8;
+typedef struct Obj35E { int unk0; float f[5]; Part18 a; Part8 b; unsigned char flag; } Obj35E;
 
 extern void cHermiteSplineWithScaledDuration_float_opAssign(Part18* dst, Part18* src);
 extern float cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_GetTimeLeft(Part8* p);
@@ -47,8 +47,8 @@ static inline void merge_flush_func_0035E810(void) {} /* merge_units */
 
 /* merge_units: begin cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_7 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; float f10; } A2B35E;
-typedef struct { A2B35E* b; float f; } A2A35E;
+typedef struct A2B35E { char pad[0x10]; float f10; } A2B35E;
+typedef struct A2A35E { A2B35E* b; float f; } A2A35E;
 void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_7(A2A35E* a, A2B35E* b, float x) {
     a->b = b;
     if (x < 0.0f) x = b->f10;
@@ -58,7 +58,7 @@ static inline void merge_flush_func_0035E8A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_7 */
 
-/* merge_units: begin func_0035E8C0 */
+/* merge_units: begin cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_GetTimeLeft_6 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -68,7 +68,7 @@ static inline void merge_flush_func_0035E8A0(void) {} /* merge_units */
 
 #include "GuiScoresEquip_types.h"
 
-float func_0035E8C0(char* self) {
+float cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_GetTimeLeft_6(char* self) {
     return *(float*)(self + 4);
 }
 
@@ -83,7 +83,7 @@ Float6* cHermiteSplineWithScaledDuration_float_opAssign_7(Float6* dst, Float6* s
 }
 static inline void merge_flush_func_0035E8C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035E8C0 */
+/* merge_units: end cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_GetTimeLeft_6 */
 
 /* merge_units: begin func_0035E910 */
 #pragma push /* merge_units */
@@ -119,7 +119,7 @@ static inline void merge_flush_func_0035ED90(void) {} /* merge_units */
 
 /* merge_units: begin std_fill_n_cSkaSliderValue_int_fill_n_7 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x3C]; } G4_E3C;
+typedef struct G4_E3C { char pad[0x3C]; } G4_E3C;
 #if 0 /* merge_units */
 extern void cSplinedMotion_Scalar0To1_opAssign(G4_E3C* d, void* v);
 #endif /* merge_units */

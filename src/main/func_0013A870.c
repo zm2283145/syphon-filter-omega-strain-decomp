@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { __int128 q; } Q_A870;
+typedef struct Q_A870 { __int128 q; } Q_A870;
 typedef struct S_A870 {
     Q_A870 a;
     Q_A870 b;

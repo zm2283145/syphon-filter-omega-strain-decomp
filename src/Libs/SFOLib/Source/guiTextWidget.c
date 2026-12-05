@@ -11,7 +11,7 @@
 /* library prototypes shared by the blocks below (C linkage) */
 int strlen(const char *);
 
-typedef struct { char p[0x48]; char m48[0x30]; void* f78; } W41BE50;
+typedef struct W41BE50 { char p[0x48]; char m48[0x30]; void* f78; } W41BE50;
 extern void* std_basic_string_char_char_traits_char_c_str(void* s);
 extern void cTextArea_SetText(void* o, void* s);
 extern void GuiWidget_SendParentsMessage(W41BE50* w, int kind, void* s, int z);
@@ -28,8 +28,8 @@ static inline void merge_flush_func_0041BE50(void) {}
 /* merge_units: begin func_0041BEB0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { unsigned int word; int len; char* data; } Str_BEB0;
-typedef struct { char c; } Tag_BEB0;
+typedef struct Str_BEB0 { unsigned int word; int len; char* data; } Str_BEB0;
+typedef struct Tag_BEB0 { char c; } Tag_BEB0;
 extern "C" {
 extern char D_004BF2C8[];
 void std_basic_string_char_char_traits_char_do_replace(Str_BEB0* s, int pos, int n, const char* first, const char* last, Tag_BEB0 tag);
@@ -84,8 +84,8 @@ static inline void merge_flush_func_0041BEB0(void) {}
 
 /* merge_units: begin func_0041C010 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x20]; int value; } Child;
-typedef struct { char pad[0x54]; int value; char pad2[0x20]; Child* child; } Obj;
+typedef struct Child { char pad[0x20]; int value; } Child;
+typedef struct Obj { char pad[0x54]; int value; char pad2[0x20]; Child* child; } Obj;
 extern void* Gui_Manager(void);
 extern int GuiManager_GetFont(void* mgr, int key);
 

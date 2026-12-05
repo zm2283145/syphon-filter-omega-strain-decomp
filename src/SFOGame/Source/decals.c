@@ -537,8 +537,8 @@ static inline void merge_flush_func_002792F0(void) {} /* merge_units */
 
 /* merge_units: begin func_002795A0 */
 #pragma push /* merge_units */
-typedef struct { char p[0x5C]; int f5C; } E279;
-typedef struct { E279 **a; E279 **b; int p8[2]; int na; int nb; } L279;
+typedef struct E279 { char p[0x5C]; int f5C; } E279;
+typedef struct L279 { E279 **a; E279 **b; int p8[2]; int na; int nb; } L279;
 void DecalMgr_KillAll(L279 *l) {
     int i;
     int j;
@@ -743,8 +743,8 @@ static inline void merge_flush_func_002797C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00279CA0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x5C]; float t; } E279CA0;
-typedef struct {
+typedef struct E279CA0 { char pad[0x5C]; float t; } E279CA0;
+typedef struct R279CA0 {
     E279CA0** items; int pad4; int cap; int padC; int count; int pad14;
     unsigned int head; int pad1C; int base;
 } R279CA0;

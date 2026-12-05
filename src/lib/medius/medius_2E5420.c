@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_002E5420 */
-typedef struct { int v[256]; } T2E5420;
+typedef struct T2E5420 { int v[256]; } T2E5420;
 extern int NetGetConnInfo(unsigned int, T2E5420 **);
 extern void DmeFree(int *);
 int NetDestroyClientInfo(unsigned int a, unsigned int b)
@@ -82,8 +82,8 @@ int NetSetSessionMasterClientIndex(unsigned int a, int v)
 /* merge_units: end func_002E5550 */
 
 /* merge_units: begin func_002E55A0 */
-typedef struct { int a; unsigned short id; short p; int type; void (*cb)(int, void *, int, int, int, int); int time; int x; int y; } E2E55A0;
-typedef struct { int t[4]; } T2E55A0;
+typedef struct E2E55A0 { int a; unsigned short id; short p; int type; void (*cb)(int, void *, int, int, int, int); int time; int x; int y; } E2E55A0;
+typedef struct T2E55A0 { int t[4]; } T2E55A0;
 extern E2E55A0 D_0058D188[];
 extern char D_005880A0[];
 extern short D_0058D178;
@@ -137,7 +137,7 @@ int NetIsPeerToPeerHost(unsigned char *out)
 /* merge_units: end func_002E56D0 */
 
 /* merge_units: begin func_002E5770 */
-typedef struct { unsigned char state; char name[0x11]; unsigned short port; int x14[2]; int x1C[2]; } E2E5770;
+typedef struct E2E5770 { unsigned char state; char name[0x11]; unsigned short port; int x14[2]; int x1C[2]; } E2E5770;
 extern E2E5770 D_00520358[];
 extern int Libc_Strncmp(const char*, const char*, int);
 extern void rt_time_elapsed(int*, unsigned int*);

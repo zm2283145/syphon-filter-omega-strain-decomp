@@ -35,11 +35,11 @@ static inline void merge_flush_func_00396590(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { void** data; int count; } G1Vec;
+typedef struct G1Vec { void** data; int count; } G1Vec;
 extern void* std_vector_pod_int_data(G1Vec* v);
 extern void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(void* p);
 extern void cSkaAnimAnchor_TreeNode_DetachParent(void* p);
-typedef struct { char pad[0xB4]; G1Vec v; } G1Obj;
+typedef struct G1Obj { char pad[0xB4]; G1Vec v; } G1Obj;
 #pragma opt_loop_invariants off
 void cSkaAnimAnchor_TreeNode_DetachChildren(G1Obj* o)
 {
@@ -61,8 +61,8 @@ static inline void merge_flush_func_003965A0(void) {}
 #pragma cplusplus on
 
 /* Deleting destructor: destroy all elements, then the base. */
-typedef struct { int w[8]; } Iter_396620;
-typedef struct { unsigned char pad[0x14]; int count; } Arr_396620;
+typedef struct Iter_396620 { int w[8]; } Iter_396620;
+typedef struct Arr_396620 { unsigned char pad[0x14]; int count; } Arr_396620;
 
 extern "C" {
 void std_deque_deleter_common_cSkaSystem_Request_make_iterator(Iter_396620* out, Arr_396620* a, int index);

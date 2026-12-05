@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 #pragma bool off
-typedef struct { char pad[0x10]; void* event; } SchNode_c7;
-typedef struct { SchNode_c7* p; } SchIt_c7;
+typedef struct SchNode_c7 { char pad[0x10]; void* event; } SchNode_c7;
+typedef struct SchIt_c7 { SchNode_c7* p; } SchIt_c7;
 extern char D_0055A0F0[];
 extern void std_tree_pair_int_value_compare_begin_void(SchIt_c7* out, void* map);
 extern void std_map_int_SchedCallbackPtr_end(SchIt_c7* out, void* map);

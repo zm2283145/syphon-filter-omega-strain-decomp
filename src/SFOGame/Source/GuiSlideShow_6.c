@@ -7,9 +7,9 @@
 /* merge_units: begin func_00327D90 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char p0[0x10]; int n; char p14[0xC]; } E327D90;
-typedef struct { char p0[0x14]; unsigned short flags; } W327D90;
-typedef struct {
+typedef struct E327D90 { char p0[0x10]; int n; char p14[0xC]; } E327D90;
+typedef struct W327D90 { char p0[0x14]; unsigned short flags; } W327D90;
+typedef struct S327D90 {
     char p0[0x4C]; int count; E327D90* data; char p54[0x10]; W327D90* w64;
     char p68[0xD4 - 0x68]; unsigned char active;
 } S327D90;
@@ -77,8 +77,8 @@ static inline void merge_flush_func_00327D90(void) {} /* merge_units */
 
 /* merge_units: begin func_00327F20 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x10]; int n; char p14[0xC]; } E327F20;
-typedef struct { char p0[0x4C]; int count; E327F20* data; } L327F20;
+typedef struct E327F20 { char p0[0x10]; int n; char p14[0xC]; } E327F20;
+typedef struct L327F20 { char p0[0x4C]; int count; E327F20* data; } L327F20;
 #pragma opt_strength_reduction off
 /* Total number of sub-items over all entries. */
 int GuiSlideShow_GetNumSlides(L327F20* l)
@@ -146,10 +146,10 @@ static inline void merge_flush_func_00327FD0(void) {} /* merge_units */
 
 /* merge_units: begin func_00328140 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } Str_328140;
-typedef struct { Str_328140 name; int val; Str_328140 desc; unsigned char flag; char pad[0x2C - 0x1D]; } E_328140;
-typedef struct { char p0[0xC]; char list[4]; int count; E_328140* data; char p18[8]; } G_328140;
-typedef struct {
+typedef struct Str_328140 { int a, b, c; } Str_328140;
+typedef struct E_328140 { Str_328140 name; int val; Str_328140 desc; unsigned char flag; char pad[0x2C - 0x1D]; } E_328140;
+typedef struct G_328140 { char p0[0xC]; char list[4]; int count; E_328140* data; char p18[8]; } G_328140;
+typedef struct O_328140 {
     char pad[0x4C];
     int count;
     G_328140* data;
@@ -231,10 +231,10 @@ static inline void merge_flush_func_003282A0(void) {} /* merge_units */
 
 /* merge_units: begin func_00328310 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } Str_328310;
-typedef struct { int a, b, c, d; } Sub_328310;
-typedef struct { Str_328310 name; Sub_328310 sub; int x; } E_328310;
-typedef struct {
+typedef struct Str_328310 { int a, b, c; } Str_328310;
+typedef struct Sub_328310 { int a, b, c, d; } Sub_328310;
+typedef struct E_328310 { Str_328310 name; Sub_328310 sub; int x; } E_328310;
+typedef struct O_328310 {
     char pad[0x48];
     char v48[4];
     int n4C;

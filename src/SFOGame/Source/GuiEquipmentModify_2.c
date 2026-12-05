@@ -40,7 +40,7 @@ static inline void merge_flush_func_002C1F00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002C1F00 */
 
-/* merge_units: begin func_002C1FF0 */
+/* merge_units: begin PtrVector_End_2C1FF0 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -52,30 +52,30 @@ static inline void merge_flush_func_002C1F00(void) {} /* merge_units */
 extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
 
 /* Vector end(). */
-int* func_002C1FF0(PtrVec* v) {
+int* PtrVector_End_2C1FF0(PtrVec* v) {
     return v->data + v->count;
 }
 
-void func_002C2010(Iter* out, void* self, Iter* src) {
+void PtrVector_Pointer2Iterator_2C2010(Iter* out, void* self, Iter* src) {
     out->p = src->p;
 }
 
 /* Vector data pointer. */
-int* func_002C2020(PtrVec* v) {
+int* PtrVector_Begin_2C2020(PtrVec* v) {
     return v->data;
 }
 
-int** func_002C2030(PtrVec* v) {
+int** PtrVector_Data_2C2030(PtrVec* v) {
     return &v->data;
 }
 
 /* Vector push_back. */
-int func_002C2040(PtrVec* v, int value) {
+int PtrVector_PushBack_2C2040(PtrVec* v, int value) {
     return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
 static inline void merge_flush_func_002C1FF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C1FF0 */
+/* merge_units: end PtrVector_End_2C1FF0 */
 
 /* merge_units: begin cArray_cSkeletonBBoxContributionPtr_ctor_4 */
 #pragma push /* merge_units */
@@ -108,7 +108,7 @@ static inline void merge_flush_func_002C20B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002C20B0 */
 
-/* merge_units: begin func_002C21A0 */
+/* merge_units: begin std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_2 */
 #pragma push /* merge_units */
 #include "loose02_types.h"
 
@@ -127,7 +127,7 @@ int GuiEquipmentModify_DrawGun(void*, void*, int); /* merge_units */
 #define GuiEquipmentModify_DrawGun(a0, a1, a2) (GuiEquipmentModify_DrawGun((void *)(a0), (void *)(a1), (a2))) /* merge_units */
 
 
-Rel* func_002C21A0(Rel* r) {
+Rel* std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_2(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -163,14 +163,14 @@ void EM_Gun2RenderWrapper(void) {
 #undef GuiEquipmentModify_DrawGun /* merge_units */
 static inline void merge_flush_func_002C21A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C21A0 */
+/* merge_units: end std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_2 */
 
 /* merge_units: begin func_002C2290 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x40A]; short h40A; } O2C2290;
-typedef struct { char p0[0x2470]; O2C2290* arr[1]; } P2C2290;
-typedef struct { char p0[0x4C]; P2C2290* p4C; char p50[0x34]; int f84; int f88; char p8C[0x44]; int fD0; char pD4[0x28]; int fFC; } G2C2290;
-typedef struct { char p0[0xF0]; unsigned char kind; char pF1[0x2B]; O2C2290* alt; } W2C2290;
+typedef struct O2C2290 { char p0[0x40A]; short h40A; } O2C2290;
+typedef struct P2C2290 { char p0[0x2470]; O2C2290* arr[1]; } P2C2290;
+typedef struct G2C2290 { char p0[0x4C]; P2C2290* p4C; char p50[0x34]; int f84; int f88; char p8C[0x44]; int fD0; char pD4[0x28]; int fFC; } G2C2290;
+typedef struct W2C2290 { char p0[0xF0]; unsigned char kind; char pF1[0x2B]; O2C2290* alt; } W2C2290;
 #if 0 /* merge_units */
 extern G2C2290* D_0051EE10;
 #endif /* merge_units */
@@ -339,16 +339,16 @@ static inline void merge_flush_std_vector_imp_cSkaSwitchValue_resize_5(void) {} 
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_imp_cSkaSwitchValue_resize_5 */
 
-/* merge_units: begin func_002C2F90 */
+/* merge_units: begin std_vector_deleter_cTimedEvent_dtor_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_destroy_dtor.h"
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_002C2F90, std_vector_deleter_cTimedEvent_clear, D_0049ED38)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cTimedEvent_dtor_4, std_vector_deleter_cTimedEvent_clear, D_0049ED38)
 static inline void merge_flush_func_002C2F90(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C2F90 */
+/* merge_units: end std_vector_deleter_cTimedEvent_dtor_4 */
 
 /* merge_units: begin std_basic_string_char_char_traits_char_compare_basicstringR_2 */
 #pragma push /* merge_units */
@@ -387,8 +387,8 @@ static inline void merge_flush_std_msl_copy_cSkaSliderValue_copy_5(void) {} /* m
 
 /* merge_units: begin cSplinedMotion_Scalar0To1_opAssign_5 */
 #pragma push /* merge_units */
-typedef struct { char data[0x18]; } Sub002C3280;
-typedef struct { int unk0; float f[5]; Sub002C3280 sub; char sub30[8]; unsigned char flag; } Obj002C3280;
+typedef struct Sub002C3280 { char data[0x18]; } Sub002C3280;
+typedef struct Obj002C3280 { int unk0; float f[5]; Sub002C3280 sub; char sub30[8]; unsigned char flag; } Obj002C3280;
 extern void cHermiteSplineWithScaledDuration_float_opAssign(Sub002C3280* dst, Sub002C3280* src);
 extern float cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_GetTimeLeft(void* src);
 extern void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset(void* dst, Sub002C3280* sub, float value);
@@ -411,8 +411,8 @@ static inline void merge_flush_cSplinedMotion_Scalar0To1_opAssign_5(void) {} /* 
 
 /* merge_units: begin cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_5 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; float f10; } T2C3310;
-typedef struct { T2C3310* t; float v; } O2C3310;
+typedef struct T2C3310 { char pad[0x10]; float f10; } T2C3310;
+typedef struct O2C3310 { T2C3310* t; float v; } O2C3310;
 void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_5(O2C3310* o, T2C3310* t, float x) {
     o->t = t;
     if (x < 0.0f) {
@@ -424,10 +424,10 @@ static inline void merge_flush_cSplineWithScaledDuration_Iterator_cHermiteSpline
 #pragma pop /* merge_units */
 /* merge_units: end cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_5 */
 
-/* merge_units: begin func_002C3330 */
+/* merge_units: begin cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_GetTimeLeft_4 */
 #pragma push /* merge_units */
 /* Returns the float at +4 (second float of the record). */
-float func_002C3330(Float6* self) {
+float cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_GetTimeLeft_4(Float6* self) {
     return self->v[1];
 }
 
@@ -443,7 +443,7 @@ Float6* cHermiteSplineWithScaledDuration_float_opAssign_5(Float6* dst, Float6* s
 }
 static inline void merge_flush_func_002C3330(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C3330 */
+/* merge_units: end cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_GetTimeLeft_4 */
 
 /* merge_units: begin func_002C3380 */
 #pragma push /* merge_units */
@@ -562,15 +562,15 @@ static inline void merge_flush_cSplinedMotion_float_ctor_cSplinedMotionR_4(void)
 #pragma pop /* merge_units */
 /* merge_units: end cSplinedMotion_float_ctor_cSplinedMotionR_4 */
 
-/* merge_units: begin func_002C3A00 */
+/* merge_units: begin std_vector_imp_cSkaSwitchValue_erase_4 */
 #pragma push /* merge_units */
 #include "pod8_vector_erase.h"
 
 /* Erase a range from a vector of 8-byte elements. */
-DEFINE_POD8_VECTOR_ERASE(func_002C3A00)
+DEFINE_POD8_VECTOR_ERASE(std_vector_imp_cSkaSwitchValue_erase_4)
 static inline void merge_flush_func_002C3A00(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C3A00 */
+/* merge_units: end std_vector_imp_cSkaSwitchValue_erase_4 */
 
 /* merge_units: begin func_002C3B60 */
 #pragma push /* merge_units */
@@ -608,7 +608,7 @@ void std_swap_vectordeleterR_vectordeleterR_63(PtrVec* a, PtrVec* b) {
 }
 
 /* Vector clear (count = 0). */
-void func_002C3FE0(PtrVec* v) {
+void Vector_Clear_2C3FE0(PtrVec* v) {
     v->count = 0;
 }
 static inline void merge_flush_std_swap_vectordeleterR_vectordeleterR_63(void) {} /* merge_units */
@@ -659,7 +659,7 @@ static inline void merge_flush_std_vector_deleter_cSkaSwitchValue_dtor_5(void) {
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_deleter_cSkaSwitchValue_dtor_5 */
 
-/* merge_units: begin func_002C4370 */
+/* merge_units: begin std_vector_deleter_cSkaSwitchValue_clear_4 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -669,17 +669,17 @@ static inline void merge_flush_std_vector_deleter_cSkaSwitchValue_dtor_5(void) {
 
 
 /* Vector clear (count = 0). */
-void func_002C4370(PtrVec* v) {
+void std_vector_deleter_cSkaSwitchValue_clear_4(PtrVec* v) {
     v->count = 0;
 }
 static inline void merge_flush_func_002C4370(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C4370 */
+/* merge_units: end std_vector_deleter_cSkaSwitchValue_clear_4 */
 
 /* merge_units: begin std_vector_deleter_cSkaSliderValue_clear_5 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x3C]; } G3E_002C4380;
-typedef struct { int vt; int count; G3E_002C4380* data; } G3A_002C4380;
+typedef struct G3E_002C4380 { char pad[0x3C]; } G3E_002C4380;
+typedef struct G3A_002C4380 { int vt; int count; G3E_002C4380* data; } G3A_002C4380;
 #if 0 /* merge_units */
 extern void cSkaSliderValue_dtor(struct Elem60Erase* p, int x);
 #endif /* merge_units */
@@ -713,8 +713,8 @@ static inline void merge_flush_func_002C4400(void) {} /* merge_units */
 
 /* merge_units: begin std_basic_string_char_char_traits_char_ctor_charP_5 */
 #pragma push /* merge_units */
-typedef struct { int words[3]; } SsoString;
-typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
+typedef struct SsoString { int words[3]; } SsoString;
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
 extern int strlen(const char* s); /* strlen */
 extern void std_basic_string_char_char_traits_char_reserve(SsoString* s, int capacity);
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* s, int pos, int count, const char* first, const char* last, Allocator alloc);

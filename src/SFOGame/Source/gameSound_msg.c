@@ -134,7 +134,7 @@ static inline void merge_flush_func_0020E8B0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "net_register_type.h"
 
-typedef struct { int a; int pad; int b[4]; int c; char d; } Proto_0020E950;
+typedef struct Proto_0020E950 { int a; int pad; int b[4]; int c; char d; } Proto_0020E950;
 extern char D_004F53E0[];
 #if 0 /* merge_units */
 extern void cStopSoundMsg_NetStopSoundMsgCallback(void);

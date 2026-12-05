@@ -196,7 +196,7 @@ extern char D_004DFAD8[];
 extern char D_004DFB50[];
 extern struct { int n; float v[0x103]; } D_0053B6A0;
 
-typedef struct {
+typedef struct Info3A1990 {
     char pad0[0xC];
     int xC;
     float x10;
@@ -204,7 +204,7 @@ typedef struct {
     int x180;
 } Info3A1990;
 
-typedef struct {
+typedef struct Self3A1990 {
     void* vt;
     char pad4[8];
     unsigned char xC;
@@ -586,7 +586,7 @@ static inline void merge_flush_func_003A2400(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "particle_types.h"
 
-typedef struct { char pad[0x30]; Q q; char pad2[0x28]; signed char value; } Obj_003A2650;
+typedef struct Obj_003A2650 { char pad[0x30]; Q q; char pad2[0x28]; signed char value; } Obj_003A2650;
 
 /* Optionally copies the vector at +0x30 out and returns the byte at +0x68. */
 #pragma peephole off

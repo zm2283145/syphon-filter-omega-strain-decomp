@@ -39,7 +39,7 @@ static inline void merge_flush_func_001C61A0(void) {}
 /* merge_units: begin func_001C6200 */
 #pragma push /* merge_units */
 #define AND &&
-typedef struct { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; } Msg_1C6200;
+typedef struct Msg_1C6200 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; } Msg_1C6200;
 extern unsigned char g_IsMultiplayer;
 extern void* g_Hud;
 extern char D_0049F490[];
@@ -118,8 +118,8 @@ static inline void merge_flush_func_001C6350(void) {} /* merge_units */
 
 /* merge_units: begin func_001C63B0 */
 #pragma push /* merge_units */
-typedef union { int i; char* s; } ScriptArg_1C63B0;
-typedef struct { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; } Msg_1C63B0;
+typedef union ScriptArg_1C63B0 { int i; char* s; } ScriptArg_1C63B0;
+typedef struct Msg_1C63B0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; } Msg_1C63B0;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_1C63B0* m, void* type);
 #endif /* merge_units */
@@ -237,7 +237,7 @@ void* cFileMan_dtor(void*, short);
 extern char D_004DADF0[];
 extern char g_Game[];
 extern unsigned char func_001C6700(void);
-typedef struct { int w[43]; } A2C4; typedef struct { int w[39]; } A228; typedef struct { int w[18]; } A1E0; typedef struct { int w[47]; } A124; typedef struct { int w[39]; } A88; typedef struct { void* vt; int w[29]; } A10;
+typedef struct A2C4 { int w[43]; } A2C4; typedef struct A228 { int w[39]; } A228; typedef struct A1E0 { int w[18]; } A1E0; typedef struct A124 { int w[47]; } A124; typedef struct A88 { int w[39]; } A88; typedef struct A10 { void* vt; int w[29]; } A10;
 /* stop all quips: broadcast a stop sound event; the message objects share one
  * stack block (4-byte aligned layout) */
 #pragma push

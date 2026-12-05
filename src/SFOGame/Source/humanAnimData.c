@@ -63,12 +63,12 @@ static inline void merge_flush_func_001EFB60(void) {} /* merge_units */
 
 /* merge_units: begin func_001EFC50 */
 #pragma push /* merge_units */
-typedef struct { char d[0x4]; } B4;
-typedef struct { char d[0x8]; } B8;
-typedef struct { char d[0x10]; } B10;
-typedef struct { char d[0x30]; } B30;
-typedef struct { char d[0x38]; } B38;
-typedef struct { char d[0x50]; } B50;
+typedef struct B4 { char d[0x4]; } B4;
+typedef struct B8 { char d[0x8]; } B8;
+typedef struct B10 { char d[0x10]; } B10;
+typedef struct B30 { char d[0x30]; } B30;
+typedef struct B38 { char d[0x38]; } B38;
+typedef struct B50 { char d[0x50]; } B50;
 extern void* cString16N_3_ctor_charP(void*, void*);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
 extern void* cSkaAnim_dtor(void*, short);
@@ -139,7 +139,7 @@ static inline void merge_flush_func_001EFE10(void) {} /* merge_units */
 
 /* merge_units: begin func_001EFE70 */
 #pragma push /* merge_units */
-typedef struct { char d[0x70]; } B70;
+typedef struct B70 { char d[0x70]; } B70;
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(void*, void*, void*, int);
 #if 0 /* merge_units */
 extern void* cSkaAnimPlaybackRange_Normalized_ctor(void*, float, float);

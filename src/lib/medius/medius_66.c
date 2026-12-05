@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_00302B28 */
-typedef struct { int type; int f4; int f8; int pad[7]; } UpnpEnt;
-typedef struct { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
+typedef struct UpnpEnt { int type; int f4; int f8; int pad[7]; } UpnpEnt;
+typedef struct UpnpObj { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
 extern int rt_udp_get_local_address(int h, int a, int b);
 extern int rt_udp_get_resolved_address(int h, int a, int b);
 int rt_p2p_get_my_address(UpnpObj *o, int mode, int a, int b)
@@ -38,9 +38,9 @@ int rt_p2p_get_host_index(UpnpObj *o, int *out)
 /* merge_units: end func_00302B88 */
 
 /* merge_units: begin func_00302C00 */
-typedef struct { int type; int f4; int f8; unsigned char bC, bD, bE, bF; unsigned char b10, b11; char addr[16]; unsigned short port; int f24; } UpnpEnt_00302C00;
-typedef struct { int h; int a; int b; } UpnpSlot;
-typedef struct {
+typedef struct UpnpEnt_00302C00 { int type; int f4; int f8; unsigned char bC, bD, bE, bF; unsigned char b10, b11; char addr[16]; unsigned short port; int f24; } UpnpEnt_00302C00;
+typedef struct UpnpSlot { int h; int a; int b; } UpnpSlot;
+typedef struct UpnpObj_00302C00 {
     UpnpSlot slot[32]; void *h180; UpnpEnt_00302C00 *ent; int count; int f18C; int f190;
 } UpnpObj_00302C00;
 extern int rt_udp_get_buffer_stats(void *h, int key, int dir, int *a, int *b, int *c);
@@ -111,8 +111,8 @@ out:
 /* merge_units: end func_00302C00 */
 
 /* merge_units: begin func_00302E68 */
-typedef struct { int type; int f4; int f8; unsigned char bC, bD, bE, bF; unsigned char b10, b11; char addr[16]; unsigned short port; int f24; } UpnpEnt_00302E68;
-typedef struct {
+typedef struct UpnpEnt_00302E68 { int type; int f4; int f8; unsigned char bC, bD, bE, bF; unsigned char b10, b11; char addr[16]; unsigned short port; int f24; } UpnpEnt_00302E68;
+typedef struct UpnpObj_00302E68 {
     UpnpSlot slot[32]; void *h180; UpnpEnt_00302E68 *ent; int count; int f18C; int f190;
 } UpnpObj_00302E68;
 int rt_p2p_get_peer_buffer_stats(UpnpObj_00302E68 *o, int idx, int *a, int *b, int *c, int *d)
@@ -194,8 +194,8 @@ ret:
 
 /* merge_units: begin medius_3030B0 */
 typedef enum { E0 } Ty30B0;
-typedef struct { Ty30B0 type; int f4; int f8; int pad[7]; } UpnpEnt_s_3030B0;
-typedef struct { char pad[0x180]; int h180; UpnpEnt_s_3030B0 *ent; int count; int f18C; int f190; } UpnpObj_s_3030B0;
+typedef struct UpnpEnt_s_3030B0 { Ty30B0 type; int f4; int f8; int pad[7]; } UpnpEnt_s_3030B0;
+typedef struct UpnpObj_s_3030B0 { char pad[0x180]; int h180; UpnpEnt_s_3030B0 *ent; int count; int f18C; int f190; } UpnpObj_s_3030B0;
 
 extern void rt_p2p_get_my_peer_status(UpnpObj_s_3030B0 *o, int *a, int *b);
 int rt_p2p_host(UpnpObj_s_3030B0 *o, int *out)

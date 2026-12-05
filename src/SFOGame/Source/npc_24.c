@@ -135,9 +135,9 @@ static inline void merge_flush_func_0014DCA0(void) {} /* merge_units */
 
 /* merge_units: begin func_0014DD50 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2C]; unsigned char b2C; unsigned char b2D; unsigned char b2E; } NpcSt_14DD50;
-typedef struct { char pad[0x4C]; int x4C; char pad50[4]; int x54; char pad58[4]; int x5C; } NpcAi_14DD50;
-typedef struct {
+typedef struct NpcSt_14DD50 { char pad[0x2C]; unsigned char b2C; unsigned char b2D; unsigned char b2E; } NpcSt_14DD50;
+typedef struct NpcAi_14DD50 { char pad[0x4C]; int x4C; char pad50[4]; int x54; char pad58[4]; int x5C; } NpcAi_14DD50;
+typedef struct Npc_14DD50 {
     char pad0[0x30];
     NpcSt_14DD50* st;
     char pad34[0x13C - 0x34];
@@ -171,8 +171,8 @@ static inline void merge_flush_func_0014DD50(void) {}
 
 /* merge_units: begin func_0014DE30 */
 #pragma push /* merge_units */
-typedef struct { int time; unsigned char active; char pad[0x14 - 5]; } E_DE30;
-typedef struct { char pad[0x178]; E_DE30 e[3]; } S_DE30;
+typedef struct E_DE30 { int time; unsigned char active; char pad[0x14 - 5]; } E_DE30;
+typedef struct S_DE30 { char pad[0x178]; E_DE30 e[3]; } S_DE30;
 void cNPC_ResumeAILookAt(S_DE30* self, int t)
 {
     int i = 0;

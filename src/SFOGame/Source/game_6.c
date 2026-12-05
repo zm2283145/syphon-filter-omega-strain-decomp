@@ -21,7 +21,7 @@ int strncpy(...);
 extern char D_0049A890;
 extern unsigned char g_ProfileLockEnabled;
 }
-typedef struct { char p0[172]; int fAC; } PS0_001303F0;
+typedef struct PS0_001303F0 { char p0[172]; int fAC; } PS0_001303F0;
 #pragma push
 #pragma opt_common_subs off
 extern "C" void cGameSystem_QueueMovie(PS0_001303F0 *arg0, int arg1) {
@@ -71,8 +71,8 @@ static inline void merge_flush_func_001303F0(void) {} /* merge_units */
 /* merge_units: begin func_00130520 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x3C]; char f3c[0x24]; char pad2; unsigned char b61; char pad3[0x4E]; void* fb0; } O130;
-typedef struct { int a[0x24]; } H130;
+typedef struct O130 { char pad[0x3C]; char f3c[0x24]; char pad2; unsigned char b61; char pad3[0x4E]; void* fb0; } O130;
+typedef struct H130 { int a[0x24]; } H130;
 extern "C" {
 extern int cSystemContainer_GetSystem(O130*, char*);
 extern char D_004F2CC0[];

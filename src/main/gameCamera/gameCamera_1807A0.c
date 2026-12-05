@@ -40,7 +40,7 @@ static inline void merge_flush_func_001807A0(void) {}
 #pragma push /* merge_units */
 /* cGameCamera deleting destructor, written as plain C with explicit vtable stores:
  * each inline member dtor stores the derived then base vtable, guarded by its address. */
-typedef struct { void* vt; } VO;
+typedef struct VO { void* vt; } VO;
 extern char D_004DA580[], D_004DA2F0[], D_004DA3E0[], D_004DA380[], D_004DA410[], D_004DA3B0[];
 extern char D_004DA440[], D_004DA350[], D_004DAD70[], D_004DA330[], D_004DAD90[], D_004DA470[];
 void cActivationTracker_dtor(void*, int);

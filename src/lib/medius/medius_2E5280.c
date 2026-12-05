@@ -25,7 +25,7 @@ int NetDestroyConnInfo(unsigned int i)
 /* merge_units: end func_002E5280 */
 
 /* merge_units: begin func_002E52D8 */
-typedef struct { int v[256]; } T2E52D8;
+typedef struct T2E52D8 { int v[256]; } T2E52D8;
 extern int NetGetConnInfo(unsigned int, T2E52D8 **);
 int NetGetClientInfo(unsigned int a, unsigned int b, int *out)
 {

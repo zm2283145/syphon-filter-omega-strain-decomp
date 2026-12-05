@@ -211,10 +211,10 @@ static inline void merge_flush_func_003DD9F0(void) {}
 
 /* merge_units: begin func_003DDC30 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xA8]; int* cursor; } Writer;
-typedef struct { void* key; } KeyRef;
-typedef struct { char* name; KeyRef* ref; int pad8; int count; KeyRef** args; } ScrEntry;
-typedef struct { int x0; int count; void** data; } PtrList;
+typedef struct Writer { char pad[0xA8]; int* cursor; } Writer;
+typedef struct KeyRef { void* key; } KeyRef;
+typedef struct ScrEntry { char* name; KeyRef* ref; int pad8; int count; KeyRef** args; } ScrEntry;
+typedef struct PtrList { int x0; int count; void** data; } PtrList;
 extern PtrList* D_00554F30;
 #if 0 /* merge_units */
 extern PtrList* D_00554F28;

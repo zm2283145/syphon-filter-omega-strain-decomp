@@ -63,7 +63,7 @@ static inline void merge_flush_func_001EA150(void) {} /* merge_units */
 
 /* merge_units: begin func_001EA1B0 */
 #pragma push /* merge_units */
-typedef struct { int head; int bits[1]; } B1EA1B0;
+typedef struct B1EA1B0 { int head; int bits[1]; } B1EA1B0;
 #pragma optimization_level 3
 B1EA1B0* Physical_CopyModeRecord(B1EA1B0* d, const B1EA1B0* s)
 {

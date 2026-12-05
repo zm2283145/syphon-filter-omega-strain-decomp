@@ -1,10 +1,10 @@
-typedef struct {
+typedef struct SsdpRespHdr {
     int status;
     int maxage;
     int clen;
 } SsdpRespHdr;
 
-typedef struct {
+typedef struct SsdpCtx {
     int h;
     int h2;
     char pad8[0x10 - 0x8];
@@ -19,7 +19,7 @@ typedef struct {
     char hdr[0x200];
 } SsdpCtx;
 
-typedef struct {
+typedef struct SsdpObj {
     char pad[0x58];
     SsdpCtx* ctx;
 } SsdpObj;
@@ -30,8 +30,8 @@ int rt_comm_receive(int a, char* b, unsigned short c, unsigned short* out);
 char* strstr(const char* s, const char* pat);
 char* strncpy(char* d, const char* s, unsigned int n);
 int func_0030B760(char* buf, SsdpRespHdr* r);
-int func_00310C90(int h, char* p, unsigned short n, int z);
-int func_00310CC0(int h, unsigned char* done, SsdpCtx* c);
+int UPnP_ParseXml(int h, char* p, unsigned short n, int z);
+int UPnP_IsParseComplete(int h, unsigned char* done, SsdpCtx* c);
 void rt_time_elapsed(void* timer, unsigned int* out);
 
 int func_0030BC98(SsdpObj* o, unsigned char* done)
@@ -72,7 +72,7 @@ int func_0030BC98(SsdpObj* o, unsigned char* done)
                 return 0xB;
             o->ctx->hdrDone = 1;
         }
-        r = func_00310C90(o->ctx->h2, p, n, 0);
+        r = UPnP_ParseXml(o->ctx->h2, p, n, 0);
         if (r != 0)
             return 4;
         c = o->ctx;
@@ -81,7 +81,7 @@ int func_0030BC98(SsdpObj* o, unsigned char* done)
             *done = 1;
             return r;
         }
-        if (func_00310CC0(c->h2, done, c) != 0)
+        if (UPnP_IsParseComplete(c->h2, done, c) != 0)
             return 4;
     } else {
         rt_time_elapsed(o->ctx->timer, &t);

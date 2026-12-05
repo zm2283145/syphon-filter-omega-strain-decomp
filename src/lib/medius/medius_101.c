@@ -64,7 +64,7 @@ void spectralWarp(float* buf, float* tmp, float ratio)
 /* merge_units: end func_0031F260 */
 
 /* merge_units: begin func_0031F300 */
-typedef struct {
+typedef struct BitRd_0031F300 {
     unsigned char *buf;
     unsigned short size;
     unsigned short pad6;
@@ -104,7 +104,7 @@ void BitUnpackCBuffer(BitRd_0031F300 *r, unsigned char *out, int n)
 /* merge_units: end func_0031F300 */
 
 /* merge_units: begin func_0031F3D8 */
-typedef struct {
+typedef struct Obj_f3d8 {
     char pad0[4];
     char *base;
     char pad8[4];
@@ -118,7 +118,7 @@ typedef struct {
     char buf4C[8];
 } Obj_f3d8;
 
-typedef struct {
+typedef struct Out_f3d8 {
     float f0;
     float f4;
     float q[2];
@@ -126,7 +126,7 @@ typedef struct {
     float f14[15];
 } Out_f3d8;
 
-typedef struct {
+typedef struct Bs_f3d8 {
     int a;
     short b;
     unsigned short *c;
@@ -264,7 +264,7 @@ void NellyAltDecodeSase3200(Obj_f3d8 *o, short *a1, short *a2, int a3, unsigned 
 extern void *(*D_004E1D34)(int, int);
 extern int NellyInitHFRegen(void *pp);
 
-typedef struct {
+typedef struct State {
     void *sub;
     float *a;
     float *b;
@@ -324,7 +324,7 @@ int NellyInitDecodeSase3200(State **pp)
 /* merge_units: end func_0031F7C8 */
 
 /* merge_units: begin func_0031F938 */
-typedef struct { void *p0; void *p4; void *p8; void *pC; void *p10; void *p14; void *p18; } ObjF938;
+typedef struct ObjF938 { void *p0; void *p4; void *p8; void *pC; void *p10; void *p14; void *p18; } ObjF938;
 extern int (*D_004E1D38)(void *p);
 extern void NellyFreeHFRegen(ObjF938 *o);
 int NellyFreeDecodeSase3200(ObjF938 **pp)
@@ -364,7 +364,7 @@ float MidEstPitchD(float a, float b, float c, float d)
 /* merge_units: end MidEstPitchD */
 
 /* merge_units: begin medius_31FAB8 */
-typedef struct {
+typedef struct Obj_fab8 {
     char pad0[0x24];
     float gain;
     char pad28[0x24];
@@ -372,14 +372,14 @@ typedef struct {
     float f50;
 } Obj_fab8;
 
-typedef struct {
+typedef struct Prm_fab8 {
     int i0;
     int i4;
     int i8;
     int sub[3];
 } Prm_fab8;
 
-typedef struct {
+typedef struct Out_fab8 {
     float f0;
     float f4;
     float q[2];

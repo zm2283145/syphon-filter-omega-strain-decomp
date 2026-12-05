@@ -7,9 +7,9 @@
 /* merge_units: begin func_004092D0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int a; int b; int c; } S92Str;
-typedef struct { S92Str key; unsigned char val; } S92Pair;
-typedef struct { void* it; unsigned char ok; } S92Res;
+typedef struct S92Str { int a; int b; int c; } S92Str;
+typedef struct S92Pair { S92Str key; unsigned char val; } S92Pair;
+typedef struct S92Res { void* it; unsigned char ok; } S92Res;
 extern void std_basic_string_char_char_traits_char_ctor_basicstringR(S92Str* dst, const S92Str* src);
 extern void* String_Dtor(void* s, short del);
 extern void std_make_pair_cString_uchar(S92Pair* out, S92Str* key, unsigned char val);

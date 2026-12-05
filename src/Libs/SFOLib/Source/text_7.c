@@ -7,7 +7,7 @@
 /* merge_units: begin func_003D1020 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int f0; char f4[0xC]; char f10[0xC]; unsigned char b1C; } M3D1020;
+typedef struct M3D1020 { int f0; char f4[0xC]; char f10[0xC]; unsigned char b1C; } M3D1020;
 extern signed char D_00543740;
 extern M3D1020 D_00543760;
 extern char D_00543764[];

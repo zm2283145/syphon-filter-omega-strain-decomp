@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { Q a; Q b; } QPair;
+typedef struct QPair { Q a; Q b; } QPair;
 
 #pragma peephole off
 /* Copies a pair of quadwords and returns the destination (unit built with the peephole pass off). */

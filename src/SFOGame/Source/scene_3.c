@@ -159,7 +159,7 @@ static inline void merge_flush_func_0013D950(void) {} /* merge_units */
 
 /* merge_units: begin func_0013D9F0 */
 #pragma push /* merge_units */
-typedef struct { char b[0xC]; } ScalarCollection;
+typedef struct ScalarCollection { char b[0xC]; } ScalarCollection;
 extern signed char D_004EA100;
 extern int D_004EA108;
 extern ScalarCollection D_004EA118;

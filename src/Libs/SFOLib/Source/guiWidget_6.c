@@ -32,10 +32,10 @@ static inline void merge_flush_func_0041F820(void) {} /* merge_units */
 /* merge_units: begin func_0041F890 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { int key; char name[4]; } Data_41F890;
+typedef struct Data_41F890 { int key; char name[4]; } Data_41F890;
 typedef struct Node_41F890 { int pad0; struct Node_41F890* next; Data_41F890* data; } Node_41F890;
-typedef struct { Node_41F890* p; } It_41F890;
-typedef struct { int w[1]; } Raw_41F890;
+typedef struct It_41F890 { Node_41F890* p; } It_41F890;
+typedef struct Raw_41F890 { int w[1]; } Raw_41F890;
 extern "C" {
 void std_list_deleter_voidPtr_begin_void(Raw_41F890* out, void* list);
 void std_list_GuiWidgetPtr_generic_iterator_ctor(It_41F890* out, Raw_41F890* raw);
@@ -112,8 +112,8 @@ static inline void merge_flush_func_0041F9E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0041FA00 */
 #pragma push /* merge_units */
-typedef struct { int words[3]; } SsoString;
-typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
+typedef struct SsoString { int words[3]; } SsoString;
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
 extern int strlen(const char* s); /* strlen */
 extern void std_basic_string_char_char_traits_char_reserve(SsoString* s, int capacity);
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* s, int pos, int count, const char* first, const char* last, Allocator alloc);
@@ -163,17 +163,17 @@ static inline void merge_flush_func_0041FA80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041FA80 */
 
-/* merge_units: begin func_0041FAF0 */
+/* merge_units: begin String_Replace_41FAF0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "string_replace_range.h"
 
 extern "C" { char D_004BF3E0[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BF400[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_0041FAF0, D_004BF3E0, D_004BF400, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494120, D_00494128, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_41FAF0, D_004BF3E0, D_004BF400, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00494120, D_00494128, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 static inline void merge_flush_func_0041FAF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0041FAF0 */
+/* merge_units: end String_Replace_41FAF0 */
 
 /* merge_units: begin func_0041FFE0 */
 #pragma push /* merge_units */

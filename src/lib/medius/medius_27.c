@@ -11,7 +11,7 @@ extern int D_00522758;
 extern int D_0048C474;
 extern void (*D_0048C470)(void *);
 extern void rt_time_elapsed(int *, unsigned int *);
-typedef struct { int a, b, c, d, e; } M2E5ED8;
+typedef struct M2E5ED8 { int a, b, c, d, e; } M2E5ED8;
 int func_002E5ED8(void)
 {
     M2E5ED8 m;
@@ -34,7 +34,7 @@ int func_002E5ED8(void)
 /* merge_units: end func_002E5ED8 */
 
 /* merge_units: begin func_002E5F68 */
-typedef struct { char pad[0x10]; int h; char pad2[0x18]; char sub[0x18]; } E2E5F68;
+typedef struct E2E5F68 { char pad[0x10]; int h; char pad2[0x18]; char sub[0x18]; } E2E5F68;
 extern E2E5F68 *D_0048C4A8;
 extern void DmeFree(int *);
 extern void rt_circ_buf_destroy(char *);

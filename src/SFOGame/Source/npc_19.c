@@ -9,9 +9,9 @@
 #pragma cplusplus on
 #include "types.h"
 #include "alloc_guard.h"
-typedef struct { int key; int val; int x8; } Ent_B060;
+typedef struct Ent_B060 { int key; int val; int x8; } Ent_B060;
 typedef struct N_B060 { struct N_B060* prev; struct N_B060* next; Ent_B060* e; } N_B060;
-typedef struct { int a; int b; } It2_B060;
+typedef struct It2_B060 { int a; int b; } It2_B060;
 extern "C" {
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 extern char D_0049B670[];
@@ -22,8 +22,8 @@ void std_list_cEnabledListItemPtr_end(N_B060** out, void* list);
 void cLListIterator_cEnabledListItemPtr_ctor(N_B060** out, N_B060** in);
 void std_list_cEnabledListItemPtr_push_back(void* list, Ent_B060** e);
 }
-typedef struct { char pad[0xC]; int id; } Ctl_B060;
-typedef struct { char pad[0x30]; Ctl_B060* ctl; } NPC_B060;
+typedef struct Ctl_B060 { char pad[0xC]; int id; } Ctl_B060;
+typedef struct NPC_B060 { char pad[0x30]; Ctl_B060* ctl; } NPC_B060;
 static inline void Begin(N_B060** out) { N_B060* t; std_list_deleter_voidPtr_begin_void(&t, D_004EA1B0); std_list_cEnabledListItemPtr_generic_iterator_ctor(out, &t); }
 static inline N_B060* End(N_B060** out) { N_B060* t; std_list_cEnabledListItemPtr_end(&t, D_004EA1B0); cLListIterator_cEnabledListItemPtr_ctor(out, &t); return *out; }
 static inline void Ent_Init(Ent_B060* p, Ctl_B060* c) { p->key = -1; p->key = c->id; p->val = 0; p->x8 = 0; }
@@ -175,9 +175,9 @@ static inline void merge_flush_func_0015B690(void) {} /* merge_units */
 
 /* merge_units: begin func_0015B7A0 */
 #pragma push /* merge_units */
-typedef struct { int pad[3]; int key; } Tgt_B7A0;
-typedef struct { char pad[0x40]; Tgt_B7A0* node; int key; } Ai_B7A0;
-typedef struct { char pad[0x1AC]; Ai_B7A0* ai; } NPC_B7A0;
+typedef struct Tgt_B7A0 { int pad[3]; int key; } Tgt_B7A0;
+typedef struct Ai_B7A0 { char pad[0x40]; Tgt_B7A0* node; int key; } Ai_B7A0;
+typedef struct NPC_B7A0 { char pad[0x1AC]; Ai_B7A0* ai; } NPC_B7A0;
 Tgt_B7A0* cNPC_GetTargetGobj(NPC_B7A0* self)
 {
     Ai_B7A0* o = self->ai;

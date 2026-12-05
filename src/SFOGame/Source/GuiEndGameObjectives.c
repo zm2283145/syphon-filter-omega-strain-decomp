@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00461FA0 */
+/* merge_units: begin std_vector_deleter_tQuip_clear_void */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -14,7 +14,7 @@
 
 #include "loose05_types.h"
 
-void func_00461FA0(Word4* self) {
+void std_vector_deleter_tQuip_clear_void(Word4* self) {
     self->unk04 = 0;
 }
 
@@ -23,7 +23,7 @@ void std_vector_deleter_tQuip_clear(Word4* self) {
 }
 static inline void merge_flush_func_00461FA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00461FA0 */
+/* merge_units: end std_vector_deleter_tQuip_clear_void */
 
 /* merge_units: begin func_00461FC0 */
 #pragma push /* merge_units */

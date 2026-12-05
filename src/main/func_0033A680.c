@@ -1,4 +1,4 @@
-typedef struct { int cap; unsigned int size; char* buf; } V3A680;
+typedef struct V3A680 { int cap; unsigned int size; char* buf; } V3A680;
 extern void* memcpy(void* d, const void* s, unsigned int n);
 char* std_vector_pod_eRequirementState_erase(V3A680* v, char* first, char* last)
 {

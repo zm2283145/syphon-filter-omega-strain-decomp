@@ -1,4 +1,4 @@
-typedef struct { int x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24, x28, x2C; } P2F9C80;
+typedef struct P2F9C80 { int x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24, x28, x2C; } P2F9C80;
 extern P2F9C80 *GetKeyMaster(int id);
 extern P2F9C80 *GetKeyChain(P2F9C80 *p, int sub);
 extern void KM_SHA1(char *buf, int len, unsigned int *out, int n);

@@ -6,14 +6,14 @@
 
 /* merge_units: begin func_003F48B0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Req {
     long a;
     long b;
     int pos;
     int len;
 } Req;
 
-typedef struct {
+typedef struct ReqQueue {
     char pad0[8];
     int sectors;
     char padC[0x44];
@@ -125,7 +125,7 @@ static inline void merge_flush_func_003F4A60(void) {} /* merge_units */
 #define D4_QWC       (*(volatile unsigned int*)0x1000B420)
 #define D4_TADR      (*(volatile unsigned int*)0x1000B430)
 
-typedef struct { char pad[0x40]; int sema; } Dev40;
+typedef struct Dev40 { char pad[0x40]; int sema; } Dev40;
 extern void DIntr(void); /* DI */
 extern void EIntr(void); /* EI */
 extern void DeleteSema(int sema);
@@ -170,7 +170,7 @@ typedef int u_long128 __attribute__((mode(TI)));
 #define IPU_CMD ((volatile u_int *)0x10002000)
 #define IPU_CTRL ((volatile u_int *)0x10002010)
 
-typedef struct {
+typedef struct sceIpuDmaEnv {
     u_int d4madr;
     u_int d4tadr;
     u_int d4qwc;
@@ -184,7 +184,7 @@ typedef struct {
 
 typedef struct TimeStamp TimeStamp;
 
-typedef struct {
+typedef struct ViBuf {
     u_long128 *data;
     u_long128 *tag;
     int n;
@@ -334,7 +334,7 @@ static inline void merge_flush_func_003F4B40(void) {} /* merge_units */
 #define IPU_CTRL     (*(volatile unsigned int*)0x10002010)
 #define IPU_BP       (*(volatile unsigned int*)0x10002020)
 
-typedef struct {
+typedef struct IpuState {
     char pad0[0x1C];
     unsigned int d4madr;
     unsigned int d4tadr;
@@ -400,12 +400,12 @@ static inline void merge_flush_func_003F4EF0(void) {} /* merge_units */
 
 typedef unsigned long u_long64;
 
-typedef struct {
+typedef struct DmaTag {
     u_long64 tag;
     u_long64 pad;
 } DmaTag;
 
-typedef struct {
+typedef struct IpuRing {
     unsigned int base;  /* 0x00 */
     DmaTag* tags;       /* 0x04 */
     int n;              /* 0x08 */

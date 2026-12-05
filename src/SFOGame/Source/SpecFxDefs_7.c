@@ -51,10 +51,10 @@ struct Box : Box0 {
     }
 };
 
-typedef struct { int x0; int x4; int x8; } L_SF;
-typedef struct { int a; int b; } FxDef;
-typedef struct { unsigned char flag; char pad[7]; } FxFlag;
-typedef struct { char pad[0xC]; int xC; } PDef;
+typedef struct L_SF { int x0; int x4; int x8; } L_SF;
+typedef struct FxDef { int a; int b; } FxDef;
+typedef struct FxFlag { unsigned char flag; char pad[7]; } FxFlag;
+typedef struct PDef { char pad[0xC]; int xC; } PDef;
 
 struct SnowSelf {
     int f0; char p4[43]; signed char f2F; char p30[48]; int f60; int f64; short f68; char p6A[6]; int f70;
@@ -154,8 +154,8 @@ static inline void merge_flush_func_002348E0(void) {} /* merge_units */
 /* merge_units: begin func_00234BB0 */
 #pragma push /* merge_units */
 typedef struct LNode00234BB0 { struct LNode00234BB0* prev; struct LNode00234BB0* next; char data[1]; } LNode00234BB0;
-typedef struct { int pad; LNode00234BB0* head; } LHdr00234BB0;
-typedef struct { LNode00234BB0* node; } LIt00234BB0;
+typedef struct LHdr00234BB0 { int pad; LNode00234BB0* head; } LHdr00234BB0;
+typedef struct LIt00234BB0 { LNode00234BB0* node; } LIt00234BB0;
 extern LHdr00234BB0* std_list_deleter_voidPtr_tail(void* self);
 extern void std_list_deleter_voidPtr_generic_iterator_ctor_nodeP(LIt00234BB0* it, LNode00234BB0* n);
 void* cLList_cParticleDefinitionPtr_opIndex(void* self, int n)

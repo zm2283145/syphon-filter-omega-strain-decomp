@@ -36,7 +36,7 @@ int sceCdMmode(int x)
 /* merge_units: end func_00119D90 */
 
 /* merge_units: begin func_00119E60 */
-typedef struct { unsigned char b[8]; } Clock9E60;
+typedef struct Clock9E60 { unsigned char b[8]; } Clock9E60;
 extern int D_00487890;
 extern int scePrintf(const char *, ...);
 

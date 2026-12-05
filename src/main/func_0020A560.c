@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma optimization_level 1
 
-typedef struct { int unk0; int unk4; int unk8; } Triple;
+typedef struct Triple { int unk0; int unk4; int unk8; } Triple;
 extern void Metrowerks_swap_compressedpairR_compressedpairR(Triple* dst, Triple* src);
 extern void std_swap_cSkaBlendSequenceItemPR_cSkaBlendSequenceItemPR(int* dst, int* src);
 extern void std_swap_uintR_uintR(int* dst, int* src);

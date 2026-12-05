@@ -36,8 +36,8 @@ DEFINE_TRIVIAL_DTOR(cCollisionModel_FaceProperties_dtor)
 /* merge_units: begin func_00131C10 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { __int128 q[4]; } M31C10_;
-typedef struct { char pad[0x10]; M31C10_ m; } S31C10_;
+typedef struct M31C10_ { __int128 q[4]; } M31C10_;
+typedef struct S31C10_ { char pad[0x10]; M31C10_ m; } S31C10_;
 #pragma peephole off
 void cXform_SetMatrix(S31C10_* dst, M31C10_* src)
 {

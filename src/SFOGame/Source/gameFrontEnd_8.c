@@ -190,16 +190,16 @@ static inline void merge_flush_func_002CD9F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end String_Dtor_10 */
 
-/* merge_units: begin func_002CDAE0 */
+/* merge_units: begin ObjectList_EraseRange_2CDAE0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "object_list_erase_range.h"
 
 /* Erase a range of nodes from a linked list. */
-DEFINE_OBJECT_LIST_ERASE_RANGE(func_002CDAE0)
+DEFINE_OBJECT_LIST_ERASE_RANGE(ObjectList_EraseRange_2CDAE0)
 static inline void merge_flush_func_002CDAE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CDAE0 */
+/* merge_units: end ObjectList_EraseRange_2CDAE0 */
 
 /* merge_units: begin std_list_deleter_voidPtr_insert_3 */
 #pragma push /* merge_units */
@@ -223,7 +223,7 @@ static inline void merge_flush_func_002CDDE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end alloc_ptr_node_cAllocator_node_dtor_void_6 */
 
-/* merge_units: begin func_002CDEC0 */
+/* merge_units: begin details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_12 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -232,7 +232,7 @@ static inline void merge_flush_func_002CDDE0(void) {} /* merge_units */
  */
 
 
-void* func_002CDEC0(char* self) {
+void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_12(char* self) {
     return self + 4;
 }
 
@@ -243,7 +243,7 @@ List* func_002CDED0(List* l) {
 }
 static inline void merge_flush_func_002CDEC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CDEC0 */
+/* merge_units: end details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_void_12 */
 
 /* merge_units: begin func_002CDEF0 */
 #pragma push /* merge_units */

@@ -1,4 +1,4 @@
-typedef struct { unsigned int max; char pad[0x8C]; int x90; int x94; void *x98; } KbState;
+typedef struct KbState { unsigned int max; char pad[0x8C]; int x90; int x94; void *x98; } KbState;
 extern int D_0048AB18;
 extern char D_004F5820[];
 extern unsigned char D_004F5880[];

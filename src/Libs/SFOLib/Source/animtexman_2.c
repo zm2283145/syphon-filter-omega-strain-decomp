@@ -50,7 +50,7 @@ extern "C" Obj* cScrollAnimTexture_ctor(Obj* self, float* pos, int a2, int a3, i
 
 /* merge_units: begin func_003D1F00 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; void* vt; } T1F00;
+typedef struct T1F00 { char pad[0x10]; void* vt; } T1F00;
 extern void operator_delete(void* p);
 T1F00* cAnimTexture_dtor(T1F00* self, short del)
 {

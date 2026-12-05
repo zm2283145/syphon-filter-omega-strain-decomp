@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00109F70 */
-typedef struct {
+typedef struct BitStream9f70 {
     unsigned long buf;
     int pad8;
     unsigned char *ptr;
@@ -67,7 +67,7 @@ int _sysbitMarker(int arg0) {
 /* merge_units: end func_0010A058 */
 
 /* merge_units: begin func_0010A0A0 */
-typedef struct {
+typedef struct BitStreamA0A0 {
     unsigned long buf;
     unsigned char *base;
     unsigned char *ptr;
@@ -129,7 +129,7 @@ ret:
 /* merge_units: end func_0010A0F8 */
 
 /* merge_units: begin func_0010A128 */
-typedef struct {
+typedef struct VlcEnt {
     unsigned long code;
     unsigned long mask;
 } VlcEnt;

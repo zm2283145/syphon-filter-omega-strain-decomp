@@ -62,8 +62,8 @@ __asm__(".set nomove\n"
 /* merge_units: end func_0011BB00 */
 
 /* merge_units: begin func_0011BC28 */
-typedef union { float value; unsigned int value_raw; struct { unsigned int fraction:23; unsigned int exp:8; unsigned int sign:1; } bits; } FLO_0011BC28;
-typedef struct { int class; unsigned int sign; int normal_exp; union { unsigned int ll; } fraction; } fpn_0011BC28;
+typedef union FLO_0011BC28 { float value; unsigned int value_raw; struct { unsigned int fraction:23; unsigned int exp:8; unsigned int sign:1; } bits; } FLO_0011BC28;
+typedef struct fpn_0011BC28 { int class; unsigned int sign; int normal_exp; union { unsigned int ll; } fraction; } fpn_0011BC28;
 static __inline__ int fp_iszero(fpn_0011BC28 *x) { return x->class == 2; }
 /* fp-bit pack_f (no NaN/Inf/denormal variant) */
 float SoftFloat_PackFloat(fpn_0011BC28 *src)
@@ -99,8 +99,8 @@ float SoftFloat_PackFloat(fpn_0011BC28 *src)
 /* merge_units: end func_0011BC28 */
 
 /* merge_units: begin func_0011BCE0 */
-typedef union { float value; unsigned int value_raw; struct { unsigned int fraction:23; unsigned int exp:8; unsigned int sign:1; } bits; } FLO_0011BCE0;
-typedef struct { int class; unsigned int sign; int normal_exp; union { unsigned int ll; } fraction; } fpn_0011BCE0;
+typedef union FLO_0011BCE0 { float value; unsigned int value_raw; struct { unsigned int fraction:23; unsigned int exp:8; unsigned int sign:1; } bits; } FLO_0011BCE0;
+typedef struct fpn_0011BCE0 { int class; unsigned int sign; int normal_exp; union { unsigned int ll; } fraction; } fpn_0011BCE0;
 void SoftFloat_UnpackFloat(FLO_0011BCE0 *src, fpn_0011BCE0 *dst)
 {
   unsigned int fraction = src->bits.fraction;
@@ -123,7 +123,7 @@ void SoftFloat_UnpackFloat(FLO_0011BCE0 *src, fpn_0011BCE0 *dst)
 
 /* merge_units: begin libgcc_11BD40 */
 #include "types.h"
-typedef struct { int a; int b; int c; int d; } ReqBD40;
+typedef struct ReqBD40 { int a; int b; int c; int d; } ReqBD40;
 #if 0 /* merge_units */
 extern void SoftFloat_PackFloat(ReqBD40* req);
 #endif /* merge_units */
@@ -142,8 +142,8 @@ void SoftFloat_MakeFloat(int a, int b, int c, int d)
 /* merge_units: end libgcc_11BD40 */
 
 /* merge_units: begin func_0011BD70 */
-typedef union { float value; unsigned int value_raw; } FLO_0011BD70;
-typedef struct { int class; unsigned int sign; int normal_exp; union { unsigned int ll; } fraction; } fpn_0011BD70;
+typedef union FLO_0011BD70 { float value; unsigned int value_raw; } FLO_0011BD70;
+typedef struct fpn_0011BD70 { int class; unsigned int sign; int normal_exp; union { unsigned int ll; } fraction; } fpn_0011BD70;
 #if 0 /* merge_units */
 extern void SoftFloat_UnpackFloat(FLO_0011BD70 *src, fpn_0011BD70 *dst);
 #endif /* merge_units */
@@ -167,13 +167,13 @@ double SoftFloat_FloatToDouble(float arg_a)
 typedef unsigned long fractype;
 typedef unsigned int halffractype;
 typedef enum { CLASS_SNAN, CLASS_QNAN, CLASS_ZERO, CLASS_NUMBER, CLASS_INFINITY } fp_class_type;
-typedef struct {
+typedef struct fp_number_type {
     fp_class_type class;
     unsigned int sign;
     int normal_exp;
     union { fractype ll; halffractype l[2]; } fraction;
 } fp_number_type;
-typedef union {
+typedef union FLO_union_type {
     DFtype value;
     fractype value_raw;
     struct {
@@ -337,7 +337,7 @@ fp_number_type *_fpadd_parts(fp_number_type *a, fp_number_type *b, fp_number_typ
 /* merge_units: end func_0011BF48 */
 
 /* merge_units: begin func_0011C1A8 */
-typedef union { DFtype value; fractype value_raw; } FLO_union_type_0011C1A8;
+typedef union FLO_union_type_0011C1A8 { DFtype value; fractype value_raw; } FLO_union_type_0011C1A8;
 #if 0 /* merge_units */
 extern void SoftFloat_UnpackDouble(FLO_union_type_0011C1A8* src, fp_number_type* dst);
 #endif /* merge_units */
@@ -364,7 +364,7 @@ DFtype SoftFloat_DoubleAdd(DFtype arg_a, DFtype arg_b)
 /* merge_units: end func_0011C1A8 */
 
 /* merge_units: begin func_0011C200 */
-typedef union { DFtype value; fractype value_raw; } FLO_union_type_0011C200;
+typedef union FLO_union_type_0011C200 { DFtype value; fractype value_raw; } FLO_union_type_0011C200;
 #if 0 /* merge_units */
 extern void SoftFloat_UnpackDouble(FLO_union_type_0011C200* src, fp_number_type* dst);
 #endif /* merge_units */

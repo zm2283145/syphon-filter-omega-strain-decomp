@@ -25,7 +25,7 @@ Rel* cString_ctor_void(Rel* r) {
 
 /* merge_units: begin func_002986B0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } V4_r8;
+typedef struct V4_r8 { float x, y, z, w; } V4_r8;
 static inline void Set(V4_r8* o, float x, float y, float z, float w) { o->x = x; o->y = y; o->z = z; o->w = w; }
 void InterpolateColor_tRGBAR_tRGBAR_float(V4_r8* out, V4_r8* a, V4_r8* b, float t)
 {
@@ -64,8 +64,8 @@ StrObj* std_basic_string_char_char_traits_char_ctor_charP_2(StrObj* self, const 
 
 /* merge_units: begin std_basic_string_char_char_traits_char_compare_charP_2 */
 #pragma push /* merge_units */
-typedef struct { unsigned long long isLong : 1; unsigned long long size : 7; } Short002987A0;
-typedef union { unsigned int flags; Short002987A0 s; struct { int f0; int length; char* data; } l; } Str002987A0;
+typedef struct Short002987A0 { unsigned long long isLong : 1; unsigned long long size : 7; } Short002987A0;
+typedef union Str002987A0 { unsigned int flags; Short002987A0 s; struct { int f0; int length; char* data; } l; } Str002987A0;
 extern void std_basic_string_char_char_traits_char_compare_uint_uint_charP_uint(Str002987A0* str, int pos, int count, const char* s, int n);
 /* Replace the whole string with the C string s. */
 void std_basic_string_char_char_traits_char_compare_charP_2(Str002987A0* str, const char* s)

@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00106758 */
-typedef struct { char pad[0x18C]; int picture_structure; int top_field_first; } Ctx;
+typedef struct Ctx { char pad[0x18C]; int picture_structure; int top_field_first; } Ctx;
 
 void _dualPrimeVector(Ctx *ctx, int DMV[][2], int *dmvector, int mvx, int mvy)
 {

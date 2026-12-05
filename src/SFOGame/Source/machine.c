@@ -43,8 +43,8 @@ static inline void merge_flush_func_001653C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00165420 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x250]; unsigned char mode; char pad2[3]; int width; int height; int pad3; int rate; } Disp_16;
-typedef struct { char pad[0x1C]; float scale; } Cfg_16;
+typedef struct Disp_16 { char pad[0x250]; unsigned char mode; char pad2[3]; int width; int height; int pad3; int rate; } Disp_16;
+typedef struct Cfg_16 { char pad[0x1C]; float scale; } Cfg_16;
 extern char g_Video[];
 extern Cfg_16* g_OptionsRecord;
 const float D_004C1FC8[2] = { 191.25f, 0.0f };
@@ -242,11 +242,11 @@ static inline void merge_flush_func_00165630(void) {}
 
 /* merge_units: begin func_00165950 */
 #pragma push /* merge_units */
-typedef struct { char s[0x80]; } S165;
-typedef struct { float f[9]; } M165;
-typedef struct { float f[3]; } V165;
-typedef struct { int v[3]; } I165;
-typedef struct {
+typedef struct S165 { char s[0x80]; } S165;
+typedef struct M165 { float f[9]; } M165;
+typedef struct V165 { float f[3]; } V165;
+typedef struct I165 { int v[3]; } I165;
+typedef struct R165 {
     S165 name;
     int i80;
     M165 m;
@@ -269,7 +269,7 @@ typedef struct {
     int i164;
     unsigned char b168;
 } R165;
-typedef struct { char pad[0x248]; int i248; char p24C[0x280 - 0x24C]; int i280[3]; } O165;
+typedef struct O165 { char pad[0x248]; int i248; char p24C[0x280 - 0x24C]; int i280[3]; } O165;
 extern R165* cHogList_Open(void*, char*, int, int);
 extern void cFont_Load(int, R165*, int);
 extern int* GetTextSystem(void);

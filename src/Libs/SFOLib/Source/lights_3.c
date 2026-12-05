@@ -247,7 +247,7 @@ static inline void merge_flush_func_00373940(void) {} /* merge_units */
 
 /* merge_units: begin func_00373BA0 */
 #pragma push /* merge_units */
-typedef struct { float a; float b; } A5_00373BA0;
+typedef struct A5_00373BA0 { float a; float b; } A5_00373BA0;
 int CompareSources(A5_00373BA0* x, A5_00373BA0* y) {
     float b = y->b, a = x->b;
     if (a < b) return -1;
@@ -280,10 +280,10 @@ static inline void merge_flush_func_00373BE0(void) {} /* merge_units */
 
 /* merge_units: begin func_00373C00 */
 #pragma push /* merge_units */
-typedef struct { char pad0[8]; int id; char padC[0x34]; } LtA;
-typedef struct { char pad0[8]; int id; char padC[0x44]; } LtB;
-typedef struct { char pad0[8]; int id; char padC[0xD4]; } LtD;
-typedef struct { LtA* amb; LtB* pt; LtA* dir; LtD* spot; int nAmb; int nPt; int nDir; int nSpot; } LtMgr;
+typedef struct LtA { char pad0[8]; int id; char padC[0x34]; } LtA;
+typedef struct LtB { char pad0[8]; int id; char padC[0x44]; } LtB;
+typedef struct LtD { char pad0[8]; int id; char padC[0xD4]; } LtD;
+typedef struct LtMgr { LtA* amb; LtB* pt; LtA* dir; LtD* spot; int nAmb; int nPt; int nDir; int nSpot; } LtMgr;
 
 void* cLightMan_GetLightSource(LtMgr* m, int type, int id) {
     switch (type) {
@@ -320,10 +320,10 @@ static inline void merge_flush_func_00373C00(void) {} /* merge_units */
 
 /* merge_units: begin func_00373D70 */
 #pragma push /* merge_units */
-typedef struct { int pad0; void* light; char pad8[24]; } Pt2_LEnt;
-typedef struct { char pad0[0x4C]; int count; char pad50[0x10]; Pt2_LEnt ents[1]; } Pt2_LMgr;
-typedef struct { char pad0[8]; int x8; char padC[0x12]; unsigned char type; } Pt2_Light;
-typedef struct { char pad[0x60]; Pt2_LEnt e; } Pt2_Row;
+typedef struct Pt2_LEnt { int pad0; void* light; char pad8[24]; } Pt2_LEnt;
+typedef struct Pt2_LMgr { char pad0[0x4C]; int count; char pad50[0x10]; Pt2_LEnt ents[1]; } Pt2_LMgr;
+typedef struct Pt2_Light { char pad0[8]; int x8; char padC[0x12]; unsigned char type; } Pt2_Light;
+typedef struct Pt2_Row { char pad[0x60]; Pt2_LEnt e; } Pt2_Row;
 #if 0 /* merge_units */
 extern void SyncDCache(Pt2_LEnt*, Pt2_LEnt*);
 #endif /* merge_units */
@@ -377,12 +377,12 @@ static inline void merge_flush_func_00373D70(void) {} /* merge_units */
 
 /* merge_units: begin func_00373E70 */
 #pragma push /* merge_units */
-typedef struct { char pad[8]; int id; char padC[0x34]; } LmA;
-typedef struct { char pad[8]; int id; char padC[0x44]; } LmB;
-typedef struct { char pad[8]; int id; char padC[0x34]; } LmC;
-typedef struct { char pad[8]; int id; char padC[0xD4]; } LmD;
-typedef struct { char pad[8]; int id; } LmAny;
-typedef struct {
+typedef struct LmA { char pad[8]; int id; char padC[0x34]; } LmA;
+typedef struct LmB { char pad[8]; int id; char padC[0x44]; } LmB;
+typedef struct LmC { char pad[8]; int id; char padC[0x34]; } LmC;
+typedef struct LmD { char pad[8]; int id; char padC[0xD4]; } LmD;
+typedef struct LmAny { char pad[8]; int id; } LmAny;
+typedef struct LightMgr {
     LmA* a;
     LmB* b;
     LmC* c;

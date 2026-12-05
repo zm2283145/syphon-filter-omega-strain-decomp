@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct Obj5968 {
     char pad0[0x208];
     unsigned char state;
     char pad209[0x218 - 0x209];
@@ -7,7 +7,7 @@ typedef struct {
     int x220;
     int x224;
 } Obj5968;
-typedef struct {
+typedef struct Msg5968 {
     char pad0[0x10];
     int key;
     int b;

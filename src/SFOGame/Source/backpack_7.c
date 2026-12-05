@@ -175,9 +175,9 @@ static inline void merge_flush_func_00256D90(void) {} /* merge_units */
 
 /* merge_units: begin func_00256FD0 */
 #pragma push /* merge_units */
-typedef struct { int id; int a[4]; int b[4]; int pad; } G3En_00256FD0;
-typedef struct { G3En_00256FD0 e[5]; int pad2; int cc; unsigned char d0; } G3El_00256FD0;
-typedef struct { int pad; G3El_00256FD0 el[3]; int x280[4]; } G3S_00256FD0;
+typedef struct G3En_00256FD0 { int id; int a[4]; int b[4]; int pad; } G3En_00256FD0;
+typedef struct G3El_00256FD0 { G3En_00256FD0 e[5]; int pad2; int cc; unsigned char d0; } G3El_00256FD0;
+typedef struct G3S_00256FD0 { int pad; G3El_00256FD0 el[3]; int x280[4]; } G3S_00256FD0;
 void cBackpack_InitCrate(G3S_00256FD0* s) {
     int j, i, k;
     for (i = 0; i < 4; i++) s->x280[i] = 0;
@@ -200,8 +200,8 @@ static inline void merge_flush_func_00256FD0(void) {} /* merge_units */
 /* merge_units: begin func_00257040 */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
-typedef struct { char pad[0x2F3]; unsigned char b2F3; char pad2[0x308 - 0x2F4]; int x308; } G3E_00257040;
-typedef struct { int pad; int count; G3E_00257040** items; } G3L_00257040;
+typedef struct G3E_00257040 { char pad[0x2F3]; unsigned char b2F3; char pad2[0x308 - 0x2F4]; int x308; } G3E_00257040;
+typedef struct G3L_00257040 { int pad; int count; G3E_00257040** items; } G3L_00257040;
 extern unsigned char g_IsMultiplayer;
 #if 0 /* merge_units */
 extern G3L_00257040* g_BackpackList;

@@ -22,7 +22,7 @@ void setNewSeed_platform(long seed)
 /* merge_units: end func_00302130 */
 
 /* merge_units: begin func_003021D0 */
-typedef struct { unsigned char ok; int f4; int f8; } ScfSem_1D0;
+typedef struct ScfSem_1D0 { unsigned char ok; int f4; int f8; } ScfSem_1D0;
 extern int rt_mutex_platform_create(ScfSem_1D0 *o);
 int rt_mutex_create(ScfSem_1D0 *o)
 {
@@ -39,7 +39,7 @@ int rt_mutex_create(ScfSem_1D0 *o)
 /* merge_units: end func_003021D0 */
 
 /* merge_units: begin func_00302218 */
-typedef struct { unsigned char ok; int f4; int f8; } ScfSem_218;
+typedef struct ScfSem_218 { unsigned char ok; int f4; int f8; } ScfSem_218;
 extern int rt_mutex_platform_destroy(ScfSem_218 *o);
 int rt_mutex_destroy(ScfSem_218 *o)
 {
@@ -53,7 +53,7 @@ int rt_mutex_destroy(ScfSem_218 *o)
 /* merge_units: end func_00302218 */
 
 /* merge_units: begin func_00302260 */
-typedef struct {
+typedef struct RecursiveLock {
     unsigned char init;
     char pad[3];
     int count;
@@ -115,7 +115,7 @@ int rt_mutex_lock_no_block(RecursiveLock *l, int *out)
 /* merge_units: end func_00302308 */
 
 /* merge_units: begin medius_3023D8 */
-typedef struct { unsigned char init; char pad[3]; int count; int owner; } Lock23D8;
+typedef struct Lock23D8 { unsigned char init; char pad[3]; int count; int owner; } Lock23D8;
 extern int rt_mutex_platform_get_thread_id(int *tid);
 extern int rt_mutex_platform_unlock(Lock23D8 *l);
 int rt_mutex_unlock(Lock23D8 *l, int *left)

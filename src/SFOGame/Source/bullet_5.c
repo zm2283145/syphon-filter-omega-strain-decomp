@@ -66,7 +66,7 @@ static inline void merge_flush_func_00278160(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00278160 */
 
-/* merge_units: begin func_00278230 */
+/* merge_units: begin __arraydtor_cBullet */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -80,9 +80,9 @@ extern void __destroy_array(void*, void*, int, int);
 extern int cBullet_dtor(int, int);
 
 /* Constructs the static array D_004FFE60: 50 elements of 0x150 bytes with cBullet_dtor. */
-void func_00278230(void) {
+void __arraydtor_cBullet(void) {
     __destroy_array(D_004FFE60, cBullet_dtor, 336, 50);
 }
 static inline void merge_flush_func_00278230(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00278230 */
+/* merge_units: end __arraydtor_cBullet */

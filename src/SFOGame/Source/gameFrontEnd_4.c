@@ -149,8 +149,8 @@ static inline void merge_flush_func_002CC260(void) {}
 
 /* merge_units: begin func_002CC3E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2C]; unsigned char b2C; char pad2[0x2AC - 0x2D]; char name[0x40]; } ObjC3E0;
-typedef struct { char pad[0x250]; unsigned char mode; } HudC3E0;
+typedef struct ObjC3E0 { char pad[0x2C]; unsigned char b2C; char pad2[0x2AC - 0x2D]; char name[0x40]; } ObjC3E0;
+typedef struct HudC3E0 { char pad[0x250]; unsigned char mode; } HudC3E0;
 static unsigned int dat_0048C248[2] = { 0x1, 0x0 };
 extern void* g_OptionsRecord;
 extern char D_004ACFA8[];
@@ -186,7 +186,7 @@ static inline void merge_flush_func_002CC3E0(void) {}
 #pragma cplusplus on
 #pragma pop
 
-typedef struct { int size; char hdr[4]; void* first; } ListC520;
+typedef struct ListC520 { int size; char hdr[4]; void* first; } ListC520;
 ListC520* std_list_MessageBoxEntry_dtor(ListC520* self, short deleteFlag); /* gsynth: defined below */
 #pragma cplusplus on
 extern "C" {
@@ -285,7 +285,7 @@ static inline void merge_flush_func_002CC520(void) {}
 
 /* merge_units: begin func_002CC5A0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct ObjC5A0 {
     void* vtable;
     char p004[0x1C];
     long long t20;

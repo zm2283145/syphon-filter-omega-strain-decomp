@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int type; char pad[0x3C]; int owner; unsigned char state; } S1C9430;
+typedef struct S1C9430 { int type; char pad[0x3C]; int owner; unsigned char state; } S1C9430;
 static inline unsigned char S1C9430_busy(S1C9430* p)
 {
     unsigned char r = 1;

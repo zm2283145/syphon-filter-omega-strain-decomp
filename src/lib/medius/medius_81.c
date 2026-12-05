@@ -7,7 +7,7 @@
 /* merge_units: begin medius_30FBA0 */
 extern int Libc_Strncmp(const char*, const char*, int);
 extern char *strncpy(char *, const char *, unsigned int);
-extern int func_0030EFD0(void *, void *, const char *);
+extern int UPnP_XmlPathPush(void *, void *, const char *);
 extern char *D_00491394;
 extern char D_004B0820[];
 extern char D_004B0828[];
@@ -15,7 +15,7 @@ extern char D_004B09F0[];
 extern char D_004B09F8[];
 extern char D_004B0A00[];
 
-typedef struct {
+typedef struct P_0030FBA0 {
     char pad0[8];
     char name[0x100];
     char f108[0x100];
@@ -23,13 +23,13 @@ typedef struct {
     unsigned char f20C;
 } P_0030FBA0;
 
-void func_0030FBA0(const char *el, const char **atts, P_0030FBA0 *p)
+void UPnP_ScpdStartElement(const char *el, const char **atts, P_0030FBA0 *p)
 {
     int i;
 
     if (p->f20C)
         return;
-    if (!func_0030EFD0(p->f108, p->f208, el))
+    if (!UPnP_XmlPathPush(p->f108, p->f208, el))
         p->f20C = 1;
     if (!Libc_Strncmp(D_004B09F0, el, 0x100)) {
         for (i = 0; atts[i]; i++) {

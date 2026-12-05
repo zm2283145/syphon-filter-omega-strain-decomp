@@ -23,12 +23,12 @@ static inline void merge_flush_func_001F44F0(void) {} /* merge_units */
 
 /* merge_units: begin func_001F4530 */
 #pragma push /* merge_units */
-typedef struct { char d[0x4]; } B4;
-typedef struct { char d[0x8]; } B8;
-typedef struct { char d[0x10]; } B10;
-typedef struct { char d[0x30]; } B30;
-typedef struct { char d[0x38]; } B38;
-typedef struct { char d[0x50]; } B50;
+typedef struct B4 { char d[0x4]; } B4;
+typedef struct B8 { char d[0x8]; } B8;
+typedef struct B10 { char d[0x10]; } B10;
+typedef struct B30 { char d[0x30]; } B30;
+typedef struct B38 { char d[0x38]; } B38;
+typedef struct B50 { char d[0x50]; } B50;
 extern void* cString16N_3_ctor_charP(void*, void*);
 extern float nGameUnits_Sec(float);
 extern void* cSkaAnimPlaybackRange_ctor(void*, float, float);
@@ -108,8 +108,8 @@ static inline void merge_flush_func_001F4530(void) {} /* merge_units */
 
 /* merge_units: begin func_001F4A50 */
 #pragma push /* merge_units */
-typedef struct { char d[0x20]; } B20;
-typedef struct { char d[0x40]; } B40;
+typedef struct B20 { char d[0x20]; } B20;
+typedef struct B40 { char d[0x40]; } B40;
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_int_eAxisOfMotion(void*, void*, void*, int, int);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(void*, void*, void*, int);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_3(void*, void*, void*, int, int, void*, int, int, float, float, int);

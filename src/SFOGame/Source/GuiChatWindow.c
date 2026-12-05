@@ -20,7 +20,7 @@ static inline void merge_flush_func_002AEB90(void) {} /* merge_units */
 
 /* merge_units: begin func_002AEC60 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x64]; int start; int remain; int pad6C; int end; } Range;
+typedef struct Range { char pad[0x64]; int start; int remain; int pad6C; int end; } Range;
 #if 0 /* merge_units */
 extern void GuiMLTextWidget_UpdateScrollBars(Range* r);
 #endif /* merge_units */
@@ -43,7 +43,7 @@ static inline void merge_flush_func_002AEC60(void) {} /* merge_units */
 
 /* merge_units: begin func_002AEC90 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x64]; int f64; int f68; int f6c; int f70; } O2AE;
+typedef struct O2AE { char pad[0x64]; int f64; int f68; int f6c; int f70; } O2AE;
 extern unsigned int strlen(const char*);
 extern int sprintf(char*, const char*, ...);
 extern void GuiMLTextWidget_AddText(O2AE*, char*);

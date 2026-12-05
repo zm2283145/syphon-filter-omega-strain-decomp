@@ -1,7 +1,7 @@
-typedef struct { unsigned char b[16]; } N26B298;
-typedef struct { int f0; int f4; int f8; int fc; N26B298 name; } P26B298;
-typedef struct { int f0; int f4; int f8; int fc; int f10; N26B298 name; } S26B298;
-typedef struct { int used; char pad[0xC]; void* buf; char pad2[0x334 - 0x14]; } E26B298;
+typedef struct N26B298 { unsigned char b[16]; } N26B298;
+typedef struct P26B298 { int f0; int f4; int f8; int fc; N26B298 name; } P26B298;
+typedef struct S26B298 { int f0; int f4; int f8; int fc; int f10; N26B298 name; } S26B298;
+typedef struct E26B298 { int used; char pad[0xC]; void* buf; char pad2[0x334 - 0x14]; } E26B298;
 extern E26B298 D_004FBB88[];
 extern int sceDbcCreateSocket(S26B298* p, void* rbuf, void* sbuf);
 extern int scePrintf(const char* fmt, ...);

@@ -1,5 +1,5 @@
 /* same-unit callee stub: weak, in a section the link discards (the real function is defined elsewhere); restores retail delay-slot choices */
-typedef struct { char pad[0xA4]; int sock; } Obj50D0;
+typedef struct Obj50D0 { char pad[0xA4]; int sock; } Obj50D0;
 extern short D_00491432;
 extern unsigned char D_00491430;
 extern int NetStreamMediaGetInfo(int idx, Obj50D0 **out);

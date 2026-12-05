@@ -1,4 +1,4 @@
-typedef struct { char pad[0x24]; void* serve; char pad2[0x14]; } Cd27C328;
+typedef struct Cd27C328 { char pad[0x24]; void* serve; char pad2[0x14]; } Cd27C328;
 extern Cd27C328 D_00504080;
 int D_0048B374 = 0;
 extern int sceSifBindRpc(Cd27C328* cd, unsigned int id, int mode);

@@ -10,7 +10,7 @@
 #include "types.h"
 #include "vslot_pad.h"
 #include "alloc_guard.h"
-typedef struct { __int128 r[4]; } M44;
+typedef struct M44 { __int128 r[4]; } M44;
 struct V4c { float x, y, z, w; } __attribute__((aligned(16)));
 struct Obj { VPAD32(a) VPAD16(b) VPAD4(c) VPAD2(d) VPAD1(e) virtual V4c GetPos(); };
 struct Msg;
@@ -190,7 +190,7 @@ static inline short R16_00230980(void) { unsigned char lo = *D_005061D0++; unsig
 static inline int R32_00230980(void) { unsigned short lo = R16_00230980(); return lo + ((unsigned short)R16_00230980() << 16); }
 static inline float RF_00230980(void) { int i = R32_00230980(); return *(float*)&i; }
 static inline char R8_00230980(void) { return *D_005061D0++; }
-typedef struct { char pad[0x24]; void* obj; float a; float b; } M_00230980;
+typedef struct M_00230980 { char pad[0x24]; void* obj; float a; float b; } M_00230980;
 extern void cNetMsg_GetGOBJ(void* out);
 #if 0 /* merge_units */
 extern void Global_SpawnLight(void* obj, int z, float a, float b);
@@ -214,7 +214,7 @@ static inline void merge_flush_func_00230980(void) {} /* merge_units */
 static inline void W16_00230B00(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
 static inline void W32_00230B00(int v) { W16_00230B00((unsigned short)v); W16_00230B00(v >> 16); }
 static inline void WF_00230B00(float f) { W32_00230B00(*(int*)&f); }
-typedef struct { char pad[0x24]; void* obj; float a; float b; } M_00230B00;
+typedef struct M_00230B00 { char pad[0x24]; void* obj; float a; float b; } M_00230B00;
 extern void cNetMsg_PutGOBJ(void* o);
 void cNetSpawnLightMsg_Pack(M_00230B00* m) {
     cNetMsg_PutGOBJ(m->obj);
@@ -228,7 +228,7 @@ static inline void merge_flush_func_00230B00(void) {} /* merge_units */
 
 /* merge_units: begin func_00230C80 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char data[0x2C]; } Visitor;
+typedef struct Visitor { void* vtable; char data[0x2C]; } Visitor;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Visitor* v, void* arg);
 #endif /* merge_units */

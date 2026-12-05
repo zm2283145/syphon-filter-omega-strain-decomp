@@ -24,7 +24,7 @@ void _ipuSetMPEG1(int a0) {
 /* merge_units: begin libmpeg_1064A0 */
 #define F(p, o, T) (*(T *)((char *)(p) + (o)))
 #define REG(a) (*(volatile unsigned int *)(a))
-typedef struct { int type; int pad; long a; long b; } CbData;
+typedef struct CbData { int type; int pad; long a; long b; } CbData;
 extern void _waitIpuIdle(void *);
 extern int _dispatchMpegCallback(void *, CbData *);
 extern int DIntr(void);

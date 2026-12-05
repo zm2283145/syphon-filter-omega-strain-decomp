@@ -50,7 +50,7 @@ static inline void merge_flush_func_0020E330(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "net_recv_guard.h"
-typedef struct { int kind; int id; signed char b8; char p9[3]; int fC; } Pk20E350;
+typedef struct Pk20E350 { int kind; int id; signed char b8; char p9[3]; int fC; } Pk20E350;
 extern "C" {
 extern unsigned char D_005721D0;
 extern unsigned char g_GameState;
@@ -89,7 +89,7 @@ static inline void merge_flush_func_0020E350(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "net_register_type.h"
 
-typedef struct { char a; int b; } Proto_0020E420;
+typedef struct Proto_0020E420 { char a; int b; } Proto_0020E420;
 #if 0 /* merge_units */
 extern char D_004F53A0[];
 #endif /* merge_units */

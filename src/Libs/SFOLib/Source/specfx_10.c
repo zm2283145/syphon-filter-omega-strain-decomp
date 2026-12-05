@@ -72,7 +72,7 @@ extern "C" void cSfxScheduler_UpdateItemList(HC710* self, void* list, float dt)
 
 /* merge_units: begin func_003EC8E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; void* vt; } TC8E0;
+typedef struct TC8E0 { char pad[0x14]; void* vt; } TC8E0;
 extern void* const D_004E0780[];
 extern void std_list_tItemPtr_dtor(void* self, short del);
 extern void operator_delete(void* p);

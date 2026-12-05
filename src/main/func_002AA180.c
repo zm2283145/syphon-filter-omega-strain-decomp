@@ -1,14 +1,14 @@
 #include "types.h"
 
-typedef struct { char tag; } Alloc;
-typedef struct { char* begin; char* end; char* cap; } String;
+typedef struct Alloc { char tag; } Alloc;
+typedef struct String { char* begin; char* end; char* cap; } String;
 
 extern int strlen(const char* s); /* strlen */
 extern void std_basic_string_char_char_traits_char_reserve(String* self, int n);
 extern void std_basic_string_char_char_traits_char_do_replace(String* self, char* at, int unused, const char* first, const char* last, Alloc alloc);
 
 /* Constructs a string from a C string; returns self. */
-String* func_002AA180(String* self, const char* s)
+String* String_CtorCStr_2AA180(String* self, const char* s)
 {
     int len;
     Alloc alloc;

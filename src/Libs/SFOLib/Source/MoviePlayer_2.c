@@ -59,7 +59,7 @@ static inline void merge_flush_func_003F8390(void) {} /* merge_units */
 
 /* merge_units: begin func_003F8450 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct ThreadParam8450 {
     int status;
     void* entry;
     void* stack;
@@ -70,7 +70,7 @@ typedef struct {
     unsigned int attr;
     unsigned int option;
 } ThreadParam8450;
-typedef struct { char pad[0xA0]; } Obj8450;
+typedef struct Obj8450 { char pad[0xA0]; } Obj8450;
 typedef struct Sys8450 {
     unsigned int f0;
     int pad4;
@@ -138,7 +138,7 @@ extern void FlushCache(int a);
 extern void readBufCreate(int a);
 extern void sceMpegInit(void);
 extern void videoDecCreate(void* a, int b, int c, int d, int e, int f, int g, int h);
-extern void func_003F6ED0(void* a, int b, int c, int d);
+extern void audioDecCreate(void* a, int b, int c, int d);
 extern void videoDecSetStream(void* a, int b, int c, void* d, int e);
 extern void voBufCreate(void* a, unsigned int b, int c, int d);
 extern int CreateThread(ThreadParam8450* tp);
@@ -202,7 +202,7 @@ void cMoviePlayer_Init(Sys8450* s)
     }
     sceMpegInit();
     videoDecCreate(D_0055C480, s->f18, 0x1CA200, s->f38, s->f10, 0x100, s->f48, 0x200);
-    func_003F6ED0(D_0055C540, s->f20, 0xC000, n);
+    audioDecCreate(D_0055C540, s->f20, 0xC000, n);
     videoDecSetStream(D_0055C480, 0, 0, cMoviePlayer_VideoCallback, s->f30);
     if (s->f236) {
         videoDecSetStream(D_0055C480, (unsigned char)n, D_0055C750, cMoviePlayer_PcmCallback, s->f30);
@@ -411,9 +411,9 @@ static inline void merge_flush_func_003F9380(void) {} /* merge_units */
 
 /* merge_units: begin func_003F9470 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14C]; unsigned char active; } O9470;
+typedef struct O9470 { char pad[0x14C]; unsigned char active; } O9470;
 typedef struct N9470 { int m0; struct N9470* next; O9470 obj; char pad[0x170 - 0x8 - sizeof(O9470)]; unsigned char keep; } N9470;
-typedef struct { int m0; int list; } T9470;
+typedef struct T9470 { int m0; int list; } T9470;
 extern N9470* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_11(void* list);
 extern void cHogFile_CloseHog(O9470* o);
 extern void std_list_deleter_cHogFile_erase_listdeleter(N9470** out, T9470* self, N9470** pos);

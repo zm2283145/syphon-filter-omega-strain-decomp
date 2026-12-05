@@ -82,8 +82,8 @@ static inline void merge_flush_func_0014D340(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "npc_types.h"
 
-typedef struct { char pad[0xC]; int serial; } Tracked;
-typedef struct { Tracked* obj; int serial; } WeakRef;
+typedef struct Tracked { char pad[0xC]; int serial; } Tracked;
+typedef struct WeakRef { Tracked* obj; int serial; } WeakRef;
 
 /* Returns the referenced object if it is still the same instance (serial matches), else 0. */
 Tracked* cSafePtr_cGOBJ_GetPtr_void(WeakRef* self)
@@ -131,8 +131,8 @@ static inline void merge_flush_func_0014D390(void) {}
 #include "vc_copy.h"
 #include "v4_asm_copy.h"
 #define V4CopyQ V4Copy
-typedef struct { char pad[0xE8]; unsigned char ok; char pad2[7]; __int128 q; } B_D3D0;
-typedef struct { char pad[0x3310]; B_D3D0* b; } A_D3D0;
+typedef struct B_D3D0 { char pad[0xE8]; unsigned char ok; char pad2[7]; __int128 q; } B_D3D0;
+typedef struct A_D3D0 { char pad[0x3310]; B_D3D0* b; } A_D3D0;
 #pragma push
 
 int cHuman_GetFloorPlane(A_D3D0* a, __int128* out) {
@@ -150,7 +150,7 @@ static inline void merge_flush_func_0014D3D0(void) {} /* merge_units */
 
 /* merge_units: begin func_0014D410 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x50]; Tracked* obj; int serial; } RefHolder;
+typedef struct RefHolder { char pad[0x50]; Tracked* obj; int serial; } RefHolder;
 
 /* Returns the referenced object at +0x50 if it is still the same instance (serial matches), else 0. */
 Tracked* func_0014D410(RefHolder* self)
@@ -188,8 +188,8 @@ static inline void merge_flush_func_0014D450(void) {}
 
 /* merge_units: begin func_0014D470 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x60]; unsigned char b0:3; unsigned char b3:1; unsigned char b4:4; } Info14D470;
-typedef struct { char pad0[0x7C]; int x7C; char pad80[0x20]; int xA0; char padA4[0x98]; unsigned char x13C; char pad13D[0x73]; Info14D470* x1B0; } NPC14D470;
+typedef struct Info14D470 { char pad[0x60]; unsigned char b0:3; unsigned char b3:1; unsigned char b4:4; } Info14D470;
+typedef struct NPC14D470 { char pad0[0x7C]; int x7C; char pad80[0x20]; int xA0; char padA4[0x98]; unsigned char x13C; char pad13D[0x73]; Info14D470* x1B0; } NPC14D470;
 #if 0 /* merge_units */
 extern void cNPC_SetMoveMode(NPC14D470*, int, int);
 #endif /* merge_units */

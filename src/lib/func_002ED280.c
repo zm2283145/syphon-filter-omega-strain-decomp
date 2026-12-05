@@ -1,5 +1,5 @@
-typedef struct { int off; int a; int b; int kind; int pad[4]; } E2ED280;
-typedef struct { int a; int cnt; char name[0x20]; E2ED280 *objs[64]; int vals[64]; } S2ED280;
+typedef struct E2ED280 { int off; int a; int b; int kind; int pad[4]; } E2ED280;
+typedef struct S2ED280 { int a; int cnt; char name[0x20]; E2ED280 *objs[64]; int vals[64]; } S2ED280;
 extern int D_0048C458;
 extern int D_0048C4E0;
 extern unsigned int D_0058DF70;

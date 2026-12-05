@@ -14,11 +14,11 @@
  * rebuilds the columns. Layout and placement as in
  * GuiEquipmentModify_UpdateSelectionHand (GuiEquipmentModify_UpdateSelectionHand.c); id list as in
  * GuiEndGameStatistics_PlayQuips (GuiEndGameStatistics_PlayQuips.c). */
-typedef struct { int a0; int n; int* data; unsigned char owned; char pad[3]; } IntVec_F090;
-typedef struct { char pad[0x30]; unsigned char cls; } Wpn_F090;
-typedef struct { int pad; int n; } WpnList_F090;
-typedef struct { int pad; WpnList_F090* list; } WpnDb_F090;
-typedef struct {
+typedef struct IntVec_F090 { int a0; int n; int* data; unsigned char owned; char pad[3]; } IntVec_F090;
+typedef struct Wpn_F090 { char pad[0x30]; unsigned char cls; } Wpn_F090;
+typedef struct WpnList_F090 { int pad; int n; } WpnList_F090;
+typedef struct WpnDb_F090 { int pad; WpnList_F090* list; } WpnDb_F090;
+typedef struct Self_F090 {
     char pad0[0x88];
     int cat;
     char pad8C[0x94 - 0x8C];
@@ -125,10 +125,10 @@ static inline void merge_flush_func_002BF090(void) {} /* merge_units */
 
 /* merge_units: begin func_002BF370 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x40A]; short id; } Item_2BF370;
-typedef struct { char pad[0x2410]; Item_2BF370* items[10]; } Inv_2BF370;
-typedef struct { char pad[0x60]; Inv_2BF370 inv; } Owner_2BF370;
-typedef struct {
+typedef struct Item_2BF370 { char pad[0x40A]; short id; } Item_2BF370;
+typedef struct Inv_2BF370 { char pad[0x2410]; Item_2BF370* items[10]; } Inv_2BF370;
+typedef struct Owner_2BF370 { char pad[0x60]; Inv_2BF370 inv; } Owner_2BF370;
+typedef struct Self_2BF370 {
     char pad0[0x4C];
     Owner_2BF370* owner;
     char pad50[0x94 - 0x50];

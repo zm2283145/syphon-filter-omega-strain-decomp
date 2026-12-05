@@ -6,15 +6,15 @@
 
 /* merge_units: begin gobj_3D0EF0 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } Str3D;
+typedef struct Str3D { int a, b, c; } Str3D;
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_EF0;
-typedef struct {
+typedef struct Ent3D {
     Str3D name;
     int i;
     V4_EF0 v;
     float f0, f1;
 } Ent3D;
-typedef struct { int value; } Word;
+typedef struct Word { int value; } Word;
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str3D* s, const char* c);
 extern void* String_Dtor(void* s, short d);
 extern void std_list_deleter_cText_insert(Word* out, void* list, Word* pos, Ent3D* e);

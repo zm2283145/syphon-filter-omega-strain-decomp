@@ -25,7 +25,7 @@ static inline void merge_flush_func_0018A870(void) {} /* merge_units */
 
 /* merge_units: begin func_0018A890 */
 #pragma push /* merge_units */
-typedef struct { Q a; Q b; Q c; } Z_18A890;
+typedef struct Z_18A890 { Q a; Q b; Q c; } Z_18A890;
 static inline void QZero_18A890(void* d0) { int n = 3; void* d = d0;
     asm {
         .set noreorder
@@ -168,16 +168,16 @@ class cSkaRequestStream { public: enum eInstruction {
 #pragma pop
 typedef cSkaRequestStream::eInstruction SkaInstruction_L;
 typedef char instruction_storage_is_one_byte[(sizeof(SkaInstruction_L)==1)?1:-1];
-typedef struct { float x, y, z, w; } V4_L;
+typedef struct V4_L { float x, y, z, w; } V4_L;
 class cSkaCrossFadeDuration { public: float mDuration,mAnimOverlapDuration,mOne_Over_Duration,mOne_Over_AnimOverlapDuration; cSkaCrossFadeDuration(float); cSkaCrossFadeDuration(const cSkaCrossFadeDuration&); };
 typedef char native_crossfade_extent16[(sizeof(cSkaCrossFadeDuration)==16)?1:-1];
 
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Name_L;
 typedef struct { float v[4]; } __attribute__((aligned(16))) Q_L;
 typedef struct { float m[4][4]; } __attribute__((aligned(16))) Mtx_L;
-typedef struct { Q_L q; Q_L p; } Plc_L;
-typedef struct { int id; void* a; } Pair_L;
-typedef struct { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
+typedef struct Plc_L { Q_L q; Q_L p; } Plc_L;
+typedef struct Pair_L { int id; void* a; } Pair_L;
+typedef struct X_L { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
 class cSkaNode; class cSkaAnimationSet; class cSkaPlaybackGroupId; class cSkaAnimCheckpoints; class cSkaAnimationBlend;
 #pragma push
 #pragma enumsalwaysint off
@@ -191,17 +191,17 @@ class cSkaRequestStream_AnimationPacket { public:
 };
 #pragma pop
 typedef cSkaRequestStream_AnimationPacket Sel_L;
-typedef struct { float x, y, z, w; } Rate_L;
+typedef struct Rate_L { float x, y, z, w; } Rate_L;
 /* Only the established24B retail borrowed prefix; the inline member below
  * is a reconstruction context, not an asserted original installer identity. */
 struct Anim_L {
     cSkaAnimationSet* model; char pad4; unsigned char b5; char pad6[2]; cSkaCrossFadeDuration v;
     void InstallPacket(const Sel_L& packet);
 };
-typedef struct { void* lib; char pad4[0xC]; char f10[0x24]; Anim_L anim; } Sys_L;
-typedef struct { int a, b; } Y_L;
+typedef struct Sys_L { void* lib; char pad4[0xC]; char f10[0x24]; Anim_L anim; } Sys_L;
+typedef struct Y_L { int a, b; } Y_L;
 /* Actual cSkaAnimEndedMessage extent/alignment from both prototypes. */
-typedef struct { unsigned int words[0x38/4]; } Ev_L;
+typedef struct Ev_L { unsigned int words[0x38/4]; } Ev_L;
 
 /* Complete event/base physical owners from BOTH original prototypes. Methods
  * remain declarations of the existing native providers, not wrapper bodies. */
@@ -253,12 +253,12 @@ typedef char EventStepOffset[EVENT_OFFSET(timeStep)==0x34?1:-1];
 class cSkaAnimCheckpoints;
 extern "C" void NativeEventAddRequest(cSkaRequestStream*,const cSkaNode&,SkaInstruction_L,const cSkaCrossFadeDuration&,const cSkaPlaybackGroupId&,const cSkaAnimEndedMessage&,const cSkaAnimEndedMessage&,const cSkaAnimCheckpoints&,float,float);
 
-typedef struct { float lo, hi; unsigned char flag; } Range_L;
-typedef struct { char pad[0x160]; int f160; } Root_L;
-typedef struct { char pad[0x24]; int tree; } Lib_L;
-typedef struct { char pad[0x24]; char* f24; } Anm_L;
-typedef struct { int n; } It_L;
-typedef struct { char pad0[0x11]; unsigned char b11; char pad12[2]; unsigned char b14; char pad15[0x28 - 0x15]; int mode; int bits[1]; } Phys_L;
+typedef struct Range_L { float lo, hi; unsigned char flag; } Range_L;
+typedef struct Root_L { char pad[0x160]; int f160; } Root_L;
+typedef struct Lib_L { char pad[0x24]; int tree; } Lib_L;
+typedef struct Anm_L { char pad[0x24]; char* f24; } Anm_L;
+typedef struct It_L { int n; } It_L;
+typedef struct Phys_L { char pad0[0x11]; unsigned char b11; char pad12[2]; unsigned char b14; char pad15[0x28 - 0x15]; int mode; int bits[1]; } Phys_L;
 
 struct Ctl_L {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -277,11 +277,11 @@ struct Xf_L {
     Mtx_L m;
     unsigned char b50;
 };
-typedef struct { char pad[0x50]; Xf_L* xf; } Node_L;
-typedef struct { char pad[0xA8]; Node_L* node; void* push; } Obj_L;
+typedef struct Node_L { char pad[0x50]; Xf_L* xf; } Node_L;
+typedef struct Obj_L { char pad[0xA8]; Node_L* node; void* push; } Obj_L;
 
-typedef struct { char pad[0x415]; unsigned char b415; } Ob2_L;
-typedef struct {
+typedef struct Ob2_L { char pad[0x415]; unsigned char b415; } Ob2_L;
+typedef struct Act_L {
     char pad0[0x14]; unsigned char b14; char pad15[0x2C - 0x15];
     unsigned char b2C; unsigned char b2D; unsigned char b2E; char pad2F[0x58 - 0x2F];
     Ctl_L* ctl; char pad5C[0x2DD0 - 0x5C];
@@ -304,8 +304,8 @@ typedef struct {
 extern "C" char D_004DFD80[]; extern "C" char D_004E0840[]; extern "C" char D_004E0160[];
 #define MSG_HDR \
     void* vtable; int f04; int f08; int f0C; int f10; int f14; int f18; int f1C; signed char f20; char pad21[3]
-typedef struct { MSG_HDR; int type; unsigned char kind; char pad29[3]; int id; } Msg_L;
-typedef struct { MSG_HDR; int type; signed char kind; char pad29[3]; int id; Name_L key; float val; unsigned char flag; } MsgA_L;
+typedef struct Msg_L { MSG_HDR; int type; unsigned char kind; char pad29[3]; int id; } Msg_L;
+typedef struct MsgA_L { MSG_HDR; int type; signed char kind; char pad29[3]; int id; Name_L key; float val; unsigned char flag; } MsgA_L;
 struct Msg3C_L { MSG_HDR; int type; signed char kind; char pad29[3]; int id; int anchor; float val; unsigned char flag;
     Msg3C_L() {}
     Msg3C_L(const Msg3C_L& src)
@@ -322,8 +322,8 @@ struct Msg3C_L { MSG_HDR; int type; signed char kind; char pad29[3]; int id; int
         flag = src.flag;
     }
 };
-typedef struct { MSG_HDR; int f24; int f28; void* f2C; } Msg4_L;
-typedef struct { MSG_HDR; int f24; unsigned char f28; char pad29[3]; int f2C; unsigned char f30; char pad31[3]; float f34; } AEv_L;
+typedef struct Msg4_L { MSG_HDR; int f24; int f28; void* f2C; } Msg4_L;
+typedef struct AEv_L { MSG_HDR; int f24; unsigned char f28; char pad29[3]; int f2C; unsigned char f30; char pad31[3]; float f34; } AEv_L;
 
 extern "C" {
 #if 0 /* merge_units */
@@ -1132,7 +1132,7 @@ inline void Anim_L::InstallPacket(const Sel_L& packet)
         NativeEventAddRequest((cSkaRequestStream*)this, *out, packet.GetInstruction(), vec, y, cSkaAnimEndedMessage(), cSkaAnimEndedMessage(), packet.GetAnimCheckpoints(), packet.GetDuration(), func_0018A2C0(&packet));
     }
 }
-typedef struct { char pad[0x2D74]; int voiceId; char pad2[0x2D8C - 0x2D78]; int f2DEC; } V60_L;
+typedef struct V60_L { char pad[0x2D74]; int voiceId; char pad2[0x2D8C - 0x2D78]; int f2DEC; } V60_L;
 
 static inline void Voice2_L(Act_L* a, void* v, int* ptmp)
 {

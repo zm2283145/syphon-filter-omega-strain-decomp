@@ -30,16 +30,16 @@ void* cTextSystem_dtor(void* self, short del)
 
 /* merge_units: begin func_003D0C10 */
 #pragma push /* merge_units */
-typedef struct { int value; } Word_003D0C10;
+typedef struct Word_003D0C10 { int value; } Word_003D0C10;
 typedef struct Node3D { struct Node3D* prev; struct Node3D* next; int f8; int fC; int f10[3]; int f1C; char pad20[0x10]; float f30; float f34; } Node3D;
-typedef struct { int size; Node3D hdr; } List3D;
-typedef struct { int pad; Node3D* nodes_unused; Node3D* data; } Vec3D;
-typedef struct {
+typedef struct List3D { int size; Node3D hdr; } List3D;
+typedef struct Vec3D { int pad; Node3D* nodes_unused; Node3D* data; } Vec3D;
+typedef struct Dummy {
     int f0;
     List3D list;
     char padx[0x10 - 4 - sizeof(List3D) > 0 ? 0x10 - 4 - sizeof(List3D) : 1];
 } Dummy;
-typedef struct {
+typedef struct Obj3D {
     int f0;
     int size;
     Node3D* prev;

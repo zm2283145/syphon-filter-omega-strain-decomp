@@ -7,8 +7,8 @@
 /* merge_units: begin character_3E5F20 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x30]; float v[6]; unsigned char state; } Msg;
-typedef struct { char pad[0xC]; float v[6]; unsigned char isOne; } Buf;
+typedef struct Msg { char pad[0x30]; float v[6]; unsigned char state; } Msg;
+typedef struct Buf { char pad[0xC]; float v[6]; unsigned char isOne; } Buf;
 extern int D_0055A208;
 extern int cCharActionMsg_Pack(Msg* m, int p1, int* type, int p3, int p4, unsigned int size, void* buf);
 /* Serialises six floats and a state flag into buf; returns the size written (0x28) or -1. */

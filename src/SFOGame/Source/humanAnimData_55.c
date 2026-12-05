@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int a; int b; int c; } Elem12;
-typedef struct { int unk0; int index; } ElemRef;
+typedef struct Elem12 { int a; int b; int c; } Elem12;
+typedef struct ElemRef { int unk0; int index; } ElemRef;
 
 extern Elem12** std_vector_deleter_cSkaBlendSequenceItem_data_void_2(ElemRef* self);
 

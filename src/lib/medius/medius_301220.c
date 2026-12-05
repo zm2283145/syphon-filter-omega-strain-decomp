@@ -23,9 +23,9 @@ int rt_msg_client_set_scratch_buf_min_size(unsigned int n)
 /* merge_units: end func_00301220 */
 
 /* merge_units: begin func_003012B0 */
-typedef struct { unsigned int w0; unsigned short f4; unsigned short len; unsigned short pending; unsigned char data[1]; } M;
-typedef struct { char pad0[6]; unsigned short h; char pad8[0x18]; char f20[0x48]; char q[0x18]; M msg; } C;
-typedef struct { unsigned char type; char pad; unsigned short size; } H;
+typedef struct M { unsigned int w0; unsigned short f4; unsigned short len; unsigned short pending; unsigned char data[1]; } M;
+typedef struct C { char pad0[6]; unsigned short h; char pad8[0x18]; char f20[0x48]; char q[0x18]; M msg; } C;
+typedef struct H { unsigned char type; char pad; unsigned short size; } H;
 extern int rt_msg_client_is_valid_channel(void);
 extern int rt_msg_client_create_send_buf_space(C *, unsigned int);
 extern int rt_msg_client_get_encryption_key(unsigned short, int*);
@@ -116,7 +116,7 @@ int rt_msg_client_transfer_last_msg(C *c)
 /* merge_units: end func_003012B0 */
 
 /* merge_units: begin func_00301518 */
-typedef struct { unsigned char f0; char pad; unsigned short f2; } H_00301518;
+typedef struct H_00301518 { unsigned char f0; char pad; unsigned short f2; } H_00301518;
 extern int rt_msg_client_get_header(unsigned char *, H_00301518 *, unsigned short *);
 int rt_msg_client_calc_send_size(unsigned char *buf, unsigned int len, unsigned int max, unsigned int *out)
 {

@@ -40,7 +40,7 @@ int sceScfGetTimeZone(void)
 
 /* merge_units: begin func_00326280 */
 extern int GetOsdConfigParam2(void *, int, int);
-typedef struct { unsigned char lo:4; unsigned char b4:1; unsigned char b5:1; unsigned char top:2; } Cfg6280;
+typedef struct Cfg6280 { unsigned char lo:4; unsigned char b4:1; unsigned char b5:1; unsigned char top:2; } Cfg6280;
 extern unsigned char D_004914A3;
 int sceScfGetDateNotation(void)
 {

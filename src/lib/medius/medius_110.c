@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00468420 */
-typedef struct { int a; int b; } P;
+typedef struct P { int a; int b; } P;
 extern int D_00497CC4;
 #if 0 /* merge_units */
 extern void *MediusGetClientConnectCallback(void);

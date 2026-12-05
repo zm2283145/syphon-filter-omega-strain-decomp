@@ -372,7 +372,7 @@ struct MQ {
 };
 struct NodeQ { void* vt; int pad[3]; MQ world; unsigned char dirty; };
 struct NodeQV { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); };
-typedef struct { char pad[0x50]; NodeQ* node; } OwnQ;
+typedef struct OwnQ { char pad[0x50]; NodeQ* node; } OwnQ;
 struct XfQ { virtual void v0(); virtual void SetMtx(MQ m); };
 struct XfP { virtual void v0(); virtual void SetMtxP(MQ* m); };
 static inline void MulRot_3CDC20(MQ* d, MQ* s, MQ* r)
@@ -529,7 +529,7 @@ static inline void merge_flush_func_003CDF20(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-typedef struct { __int128 r[4]; } Mat_3CDFF0;
+typedef struct Mat_3CDFF0 { __int128 r[4]; } Mat_3CDFF0;
 class Xf_3CDFF0 {
 public:
     virtual void dtor(int f);
@@ -552,7 +552,7 @@ public:
     virtual void attach(Mat_3CDFF0* m, int flag);
     char pad4[0x48 - 4]; unsigned char owns; char pad49[7]; Xf_3CDFF0* xf;
 };
-typedef struct { void* vt; char pad4[0xC]; Mat_3CDFF0 m; unsigned char f50; } Xf2_3CDFF0;
+typedef struct Xf2_3CDFF0 { void* vt; char pad4[0xC]; Mat_3CDFF0 m; unsigned char f50; } Xf2_3CDFF0;
 extern "C" {
 extern char D_004DF6A0[];
 #if 0 /* merge_units */
@@ -621,8 +621,8 @@ typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
 V4* cMatrix_Transform(V4* a, V4* b); /* gsynth: defined below */
 int cMatrix_opEq(int a0, int a1); /* gsynth: defined below */
 #pragma cplusplus on
-typedef struct { float m[16]; } BwMtx_f3;
-typedef struct { float v[4]; } BwVec_f3;
+typedef struct BwMtx_f3 { float m[16]; } BwMtx_f3;
+typedef struct BwVec_f3 { float v[4]; } BwVec_f3;
 class BwSrc_f3 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -634,14 +634,14 @@ public:
     BwMtx_f3 xform;
     unsigned char dirty;
 };
-typedef struct {
+typedef struct BwDst_f3 {
     unsigned char changed; char pad1[0xF];
     BwMtx_f3 xform;
     BwMtx_f3 delta;
     BwVec_f3 vel;
     BwVec_f3 velRate;
 } BwDst_f3;
-typedef struct { char pad[0x50]; BwSrc_f3* src; BwDst_f3* dst; } BwActor_f3;
+typedef struct BwActor_f3 { char pad[0x50]; BwSrc_f3* src; BwDst_f3* dst; } BwActor_f3;
 extern "C" {
 #if 0 /* merge_units */
 extern int cMatrix_opEq(BwMtx_f3* a, BwMtx_f3* b);
@@ -920,8 +920,8 @@ public:
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void Update();
 };
-typedef struct { int a; int b; } D2_WeakRef;
-typedef struct { char pad[0x30]; int id; char pad2[0x24]; D2_Logic* logic; } D2_ActorBase;
+typedef struct D2_WeakRef { int a; int b; } D2_WeakRef;
+typedef struct D2_ActorBase { char pad[0x30]; int id; char pad2[0x24]; D2_Logic* logic; } D2_ActorBase;
 extern "C" D2_WeakRef* cSafePtr_cGOBJ_ctor_cGOBJP(D2_WeakRef* r, void* obj);
 extern "C" void cAssocMultiArray_int_cSafePtr_cGOBJ_Add(void* mgr, int* id, D2_WeakRef* r);
 extern "C" void* g_MotionManager;

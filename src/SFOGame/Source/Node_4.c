@@ -77,7 +77,7 @@ extern void std_vector_deleter_tNodeLink_clear(void* p);
 extern void std_vector_deleter_tNodeLink_dtor(void* p, int flag);
 extern void* cGOBJ_dtor(void* self, short flag);
 extern void operator_delete(void* p);
-typedef struct { void* vt; } S_C2F0;
+typedef struct S_C2F0 { void* vt; } S_C2F0;
 #pragma opt_common_subs off
 S_C2F0* cNode_dtor(S_C2F0* self, short flag)
 {

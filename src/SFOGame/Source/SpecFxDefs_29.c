@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { int handle; unsigned char loaded; } EffSlot;
-typedef struct { int d[0x28]; } HogEnt;
+typedef struct EffSlot { int handle; unsigned char loaded; } EffSlot;
+typedef struct HogEnt { int d[0x28]; } HogEnt;
 extern char D_004A6E60[];
 extern char* D_0048ACD0[];
 extern char* D_0048AD40[];

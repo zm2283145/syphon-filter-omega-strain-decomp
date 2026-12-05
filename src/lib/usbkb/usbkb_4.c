@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_002232C0 */
-typedef struct { int a; int b; int c; char pad[0x38-0xC]; } E002232C0;
-typedef struct { int count; E002232C0* tbl; } T002232C0;
+typedef struct E002232C0 { int a; int b; int c; char pad[0x38-0xC]; } E002232C0;
+typedef struct T002232C0 { int count; E002232C0* tbl; } T002232C0;
 extern T002232C0 D_004F5780;
 int sceUsbKbSetCodeType(int i, unsigned int v)
 {
@@ -21,8 +21,8 @@ int sceUsbKbSetCodeType(int i, unsigned int v)
 /* merge_units: end func_002232C0 */
 
 /* merge_units: begin func_00223310 */
-typedef struct { int a; int b; int c; char pad[0x38-0xC]; } E00223310;
-typedef struct { int count; E00223310* tbl; } T00223310;
+typedef struct E00223310 { int a; int b; int c; char pad[0x38-0xC]; } E00223310;
+typedef struct T00223310 { int count; E00223310* tbl; } T00223310;
 #if 0 /* merge_units */
 extern T00223310 D_004F5780;
 #endif /* merge_units */

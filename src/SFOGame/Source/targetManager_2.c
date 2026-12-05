@@ -438,7 +438,7 @@ static inline void merge_flush_func_0022C0A0(void) {} /* merge_units */
 
 /* merge_units: begin func_0022C140 */
 #pragma push /* merge_units */
-typedef union { int i; float f; void* p; } ScriptArg_0022C140;
+typedef union ScriptArg_0022C140 { int i; float f; void* p; } ScriptArg_0022C140;
 
 extern void* cGOBJ_SOBJ_convert(void* p);
 

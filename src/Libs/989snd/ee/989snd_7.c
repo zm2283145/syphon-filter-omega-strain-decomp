@@ -87,7 +87,7 @@ extern char D_0053DBC0[];
 extern int* D_0053DBE8;
 extern int D_0053DBF0;
 typedef void (*SndCb)(int, unsigned long);
-typedef struct { SndCb func; int pad; unsigned long data; } SndCbEnt;
+typedef struct SndCbEnt { SndCb func; int pad; unsigned long data; } SndCbEnt;
 extern int D_0053DC00;
 extern void (*D_0053DC08)(int);
 extern int D_0053DC10;

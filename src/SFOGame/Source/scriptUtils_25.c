@@ -84,7 +84,7 @@ static inline void merge_flush_func_002695E0(void) {}
 
 /* merge_units: begin func_00269630 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x60]; void* list; } Obj00269630;
+typedef struct Obj00269630 { char pad[0x60]; void* list; } Obj00269630;
 #if 0 /* merge_units */
 extern int cNode_SOBJ_convert(int handle);
 #endif /* merge_units */
@@ -245,7 +245,7 @@ static inline void writeFloat(float f)
     write32(*(int*)&f);
 }
 
-typedef struct { char pad[0x24]; float time; int id; } cNetLocalTimerMsg;
+typedef struct cNetLocalTimerMsg { char pad[0x24]; float time; int id; } cNetLocalTimerMsg;
 
 /* cNetLocalTimerMsg virtual 4: writes the time (raw float bits) and the id little-endian. */
 void cNetLocalTimerMsg_v04(cNetLocalTimerMsg* self)

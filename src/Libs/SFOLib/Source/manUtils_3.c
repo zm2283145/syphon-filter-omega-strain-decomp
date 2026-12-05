@@ -7,7 +7,7 @@
 /* merge_units: begin func_00401DE0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad0[0xCC]; unsigned int count; char pad1[0xBC10 - 0xD0]; __int128 keys[1]; } KS00401DE0;
+typedef struct KS00401DE0 { char pad0[0xCC]; unsigned int count; char pad1[0xBC10 - 0xD0]; __int128 keys[1]; } KS00401DE0;
 static inline int ks00401DE0eq(__int128 a, __int128 b) {
     __int128 t;
     long long r;
@@ -32,7 +32,7 @@ static inline void merge_flush_func_00401DE0(void) {} /* merge_units */
 /* merge_units: begin Monster_CountPartsAndTexByName */
 #pragma push /* merge_units */
 /* pand/pnor/por/pceqw/ppach/pcpyld are MMI instructions with no C spelling. */
-typedef struct {
+typedef struct KS00401E40 {
     char pad0[0x30];
     __int128 m30;
     char pad40[0x10];
@@ -123,8 +123,8 @@ static inline void merge_flush_func_00401E40(void) {} /* merge_units */
  * ('1'/'2' by mode), same masked pattern (m50, or m50|m70 with flag 4), optionally the
  * matching tone digit (flag 1), the same or 'LA' pattern under m60 (flag 2) and, with
  * flag 8, not repeating the previous accepted key; stores the index of an exact match. */
-typedef struct { short a; short b; } KTex;
-typedef struct {
+typedef struct KTex { short a; short b; } KTex;
+typedef struct KState {
     __int128 m00;
     char pad10[0x10];
     __int128 m20;
@@ -255,7 +255,7 @@ static inline void merge_flush_func_00401FF0(void) {} /* merge_units */
 
 /* merge_units: begin func_00402200 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct KS00402200 {
     char pad0[0x30];
     __int128 m30;
     char pad40[0x10];
@@ -321,9 +321,9 @@ static inline void merge_flush_func_00402200(void) {} /* merge_units */
 
 /* merge_units: begin func_004022E0 */
 #pragma push /* merge_units */
-typedef struct { short a, b; } KP4022E0;
-typedef struct { char pad0[0x10]; __int128 val; } KO4022E0;
-typedef struct {
+typedef struct KP4022E0 { short a, b; } KP4022E0;
+typedef struct KO4022E0 { char pad0[0x10]; __int128 val; } KO4022E0;
+typedef struct KS4022E0 {
     __int128 m0;
     char pad10[0x10];
     __int128 m20;
@@ -468,7 +468,7 @@ static inline void merge_flush_func_004022E0(void) {} /* merge_units */
 
 /* merge_units: begin func_004027E0 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0xCC]; unsigned int count; char pad1[0xBC10 - 0xD0]; __int128 keys[1]; } KS004027E0;
+typedef struct KS004027E0 { char pad0[0xCC]; unsigned int count; char pad1[0xBC10 - 0xD0]; __int128 keys[1]; } KS004027E0;
 static inline int ks004027E0eq(__int128 a, __int128 b) {
     __int128 t;
     long long r;
@@ -1012,8 +1012,8 @@ static inline void merge_flush_func_00403490(void) {}
 /* merge_units: begin func_004037F0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x9C]; } FileMan;
-typedef struct { char pad[0xE4]; int count; __int128* buf; } Obj37F0;
+typedef struct FileMan { char pad[0x9C]; } FileMan;
+typedef struct Obj37F0 { char pad[0xE4]; int count; __int128* buf; } Obj37F0;
 extern "C" {
 extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
@@ -1119,8 +1119,8 @@ static inline void merge_flush_func_004037F0(void) {}
 
 /* merge_units: begin func_00403940 */
 #pragma push /* merge_units */
-typedef struct { short a; short b; } P_403940;
-typedef struct {
+typedef struct P_403940 { short a; short b; } P_403940;
+typedef struct S_403940 {
     char pad0[0xD0];
     unsigned int count;
     char padD4[0x810 - 0xD4];
@@ -1157,9 +1157,9 @@ static inline void merge_flush_func_00403940(void) {}
 
 /* merge_units: begin func_00403A20 */
 #pragma push /* merge_units */
-typedef struct { short a; short b; } A3Tex;
-typedef union { __int128 q; int w; } A3Name;
-typedef struct {
+typedef struct A3Tex { short a; short b; } A3Tex;
+typedef union A3Name { __int128 q; int w; } A3Name;
+typedef struct A3State {
     char pad0[0x80];
     __int128 mask;
     char pad1[0xCC - 0x90];
@@ -1263,9 +1263,9 @@ static inline void merge_flush_func_00403A20(void) {}
 
 /* merge_units: begin func_00403D20 */
 #pragma push /* merge_units */
-typedef union { __int128 q; char s[16]; struct { char stem[14]; char lod; char end; } f; } H2Name;
-typedef struct { short a; short b; } H2Tex;
-typedef struct {
+typedef union H2Name { __int128 q; char s[16]; struct { char stem[14]; char lod; char end; } f; } H2Name;
+typedef struct H2Tex { short a; short b; } H2Tex;
+typedef struct H2State {
     char pad0[0xCC];
     unsigned int count;
     unsigned int loaded;
@@ -1273,8 +1273,8 @@ typedef struct {
     H2Tex tex[0x2A00];
     H2Name names[1];
 } H2State;
-typedef struct { char pad[0x148]; int* dir; } H2Hog;
-typedef struct { __int128 x[10]; } H2Reg;
+typedef struct H2Hog { char pad[0x148]; int* dir; } H2Hog;
+typedef struct H2Reg { __int128 x[10]; } H2Reg;
 #if 0 /* merge_units */
 extern void cFileMan_ctor_void(H2Reg* r);
 #endif /* merge_units */
@@ -1384,8 +1384,8 @@ static inline void merge_flush_func_00403FC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00403FD0 */
 #pragma push /* merge_units */
-typedef struct { int a; int b; int c; int pad[5]; } KFD0Rec;
-typedef struct { char pad0[0x80]; __int128 mask; char pad1[0xC0 - 0x90]; unsigned int count; char pad2[0x2C10 - 0xC4]; __int128 keys[0x301]; KFD0Rec recs[1]; } KFD0;
+typedef struct KFD0Rec { int a; int b; int c; int pad[5]; } KFD0Rec;
+typedef struct KFD0 { char pad0[0x80]; __int128 mask; char pad1[0xC0 - 0x90]; unsigned int count; char pad2[0x2C10 - 0xC4]; __int128 keys[0x301]; KFD0Rec recs[1]; } KFD0;
 static inline __int128 kfd0and(__int128 a, __int128 b) {
     __int128 t;
     asm { pand t, a, b }

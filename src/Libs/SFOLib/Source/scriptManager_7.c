@@ -137,10 +137,10 @@ static inline void merge_flush_func_003DC7F0(void) {}
 #pragma cplusplus on
 
 struct VObj_3DC8A0 { virtual void dtor(int f); };
-typedef struct { char pad[0x10]; int refs; } RefA_3DC8A0;
-typedef struct { char pad[0x38]; int refs; } RefB_3DC8A0;
-typedef struct { int pad0; int count; void** data; int padC; } Vec_3DC8A0;
-typedef struct {
+typedef struct RefA_3DC8A0 { char pad[0x10]; int refs; } RefA_3DC8A0;
+typedef struct RefB_3DC8A0 { char pad[0x38]; int refs; } RefB_3DC8A0;
+typedef struct Vec_3DC8A0 { int pad0; int count; void** data; int padC; } Vec_3DC8A0;
+typedef struct Self_3DC8A0 {
     Vec_3DC8A0 v0; Vec_3DC8A0 v10; Vec_3DC8A0 v20; Vec_3DC8A0 v30;
     Vec_3DC8A0 v40; Vec_3DC8A0 v50; Vec_3DC8A0 v60; Vec_3DC8A0 v70;
     void* p80; void* p84; void* p88;

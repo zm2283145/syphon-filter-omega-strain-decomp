@@ -1,12 +1,360 @@
 /*
- * Libs/SFOLib/Source/MovieSubtitles: 14 files, 00412050-00412600
+ * Libs/SFOLib/Source/MovieSubtitles: 17 files, 00411860-00412050
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00412050 */
+/* merge_units: begin func_00411860 */
 #pragma push /* merge_units */
 #include "types.h"
+
+/* library prototypes shared by the blocks below (C linkage) */
+int sprintf(void *, const void *, ...);
+int strlen(const char *);
+
+#pragma cplusplus on
+
+typedef struct DmaBuf {
+    int unk00;
+    unsigned int packet; /* 0x04 */
+    int unk08;
+} DmaBuf; /* size 0x0C */
+
+typedef struct DblBuf {
+    DmaBuf bufs[2];        /* 0x00 */
+    int current;           /* 0x18 */
+    unsigned int tag;      /* 0x1C */
+    unsigned int cur;      /* 0x20 */
+    unsigned long long* tags[4]; /* 0x24 */
+} DblBuf;
+
+extern "C" void cMovieSubtitles_PatchDma(DblBuf* db, int i, int j) {
+    unsigned long long* p = db->tags[j + i * 2];
+    bool other;
+    *p &= 0x8FFFFFFF;
+    *p |= 0x20000000;
+    other = !db->current;
+    *p |= (unsigned long long)db->bufs[other].packet << 32;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00411860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00411860 */
+
+/* merge_units: begin func_004118E0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+typedef unsigned long long u64_18E0;
+typedef struct Vec_18E0 { float x, y, z, w; } Vec_18E0;
+typedef struct DmaBuf_18E0 { int unk00; u64_18E0* packet; int unk08; } DmaBuf_18E0;
+typedef struct TexEnt_18E0 { char pad[0x50]; u64_18E0 tex0; } TexEnt_18E0;
+typedef struct TexMgr_18E0 { char pad[8]; TexEnt_18E0** ents; } TexMgr_18E0;
+typedef struct Font_18E0 { int tex; } Font_18E0;
+typedef struct Sub_18E0 {
+    DmaBuf_18E0 bufs[2];  /* 0x00 */
+    int current;          /* 0x18 */
+    u64_18E0* pkt;        /* 0x1C */
+    u64_18E0* base;       /* 0x20 */
+    int a, b, c, d;       /* 0x24 */
+    unsigned char ready;  /* 0x34 */
+    char pad35[0xB];
+    char f40[8];          /* 0x40 */
+    float w;              /* 0x48 */
+    float h;              /* 0x4C */
+    char pad50[4];
+    Font_18E0* font;      /* 0x54 */
+    char pad58[8];
+    char* text[3];        /* 0x60 */
+    char* cur[3];         /* 0x6C */
+    int count;            /* 0x78 */
+    char pad7C[4];
+    Vec_18E0 color;       /* 0x80 */
+    char pad90[0x14];
+    int flags;            /* 0xA4 */
+    char padA8[4];
+    unsigned char active; /* 0xAC */
+    char padAD[3];
+    unsigned char showTime; /* 0xB0 */
+    char padB1[3];
+    float time;           /* 0xB4 */
+} Sub_18E0;
+
+extern "C" {
+extern TexMgr_18E0* g_TextureMgr;
+extern char D_004BEF10[];
+extern char D_004BEF20[];
+extern u64_18E0* cTexture_GetTEX1_1(TexEnt_18E0* e);
+extern void cSubtitleFont_GetBounds(Font_18E0* f, const char* s, const char* end, float* w, float* h);
+extern u64_18E0* cSubtitleFont_Display(Font_18E0* f, u64_18E0* pkt, float x, const char* s, float y, Vec_18E0* color, void* p, const char* end);
+extern float Libc_Fmodf(float a, float b);
+extern void FlushCache(int mode);
+extern void DIntr(void);
+extern void EIntr(void);
+}
+
+#pragma opt_dead_assignments off
+static inline bool CanDraw(Sub_18E0* s) { return s->font != 0 && s->active != 0; }
+extern "C" void cMovieSubtitles_Render(Sub_18E0* self)
+{
+    if (self->ready) {
+        self->pkt++;
+        self->pkt++;
+        self->pkt++;
+        self->pkt++;
+        *self->pkt++ = g_TextureMgr->ents[self->font->tex]->tex0;
+        *self->pkt++ = 6;
+        *self->pkt++ = *cTexture_GetTEX1_1(g_TextureMgr->ents[self->font->tex]);
+        *self->pkt++ = 0x14;
+        *self->pkt++ = 0x44;
+        *self->pkt++ = 0x42;
+        *self->pkt++ = 0x1D6;
+        *self->pkt++ = 0;
+        if (CanDraw(self)) {
+            float tw;
+            float th;
+            float xs[3];
+            float ys[3];
+            int n = 0;
+            int i;
+            int j;
+            int k;
+            if (self->flags & 8) {
+                for (i = 0; i < self->count; i++) {
+                    if (self->cur[i]) n++;
+                }
+            } else {
+                n = self->count;
+            }
+            for (j = 0; j < n; j++) {
+                xs[j] = 0.5f * -self->w;
+                ys[j] = 0.5f * -self->h;
+                cSubtitleFont_GetBounds(self->font, self->text[j], self->cur[j], &tw, &th);
+                ys[j] += (4.0f + th) * (float)(n - j);
+                if (self->flags & 4) {
+                    float d = self->w - tw;
+                    xs[j] += 0.5f * ((0.0f > d) ? 0.0f : d);
+                }
+            }
+            for (k = 0; k < n; k++) {
+                self->pkt = cSubtitleFont_Display(self->font, self->pkt, xs[k], self->text[k], ys[k], &self->color, self->f40, self->cur[k]);
+            }
+        }
+        if (self->showTime) {
+            Vec_18E0 c;
+            float t = self->time;
+            float m = t / 60.0f;
+            float s = Libc_Fmodf(t, 60.0f);
+            float f = Libc_Fmodf(10.0f * s, 10.0f);
+            sprintf(D_004BEF20, D_004BEF10, (int)m, (int)s, (int)f);
+            c.w = 0.5f;
+            c.x = 1.0f;
+            c.y = 1.0f;
+            c.z = 1.0f;
+            self->pkt = cSubtitleFont_Display(self->font, self->pkt, 200.0f, D_004BEF20, 218.0f, &c, self->f40, 0);
+        }
+        {
+            int qwc = ((self->pkt - self->base) >> 1) - 1;
+            self->base[0] = (unsigned int)(qwc | 0x10000000);
+            self->base[1] = 0;
+            self->base[2] = (long long)(qwc - 1) | (0x8000 | (0x10000000ULL << 32));
+            self->base[3] = 0xE;
+        }
+        FlushCache(0);
+        *self->pkt++ = 0x70000000;
+        *self->pkt++ = 0;
+        DIntr();
+        self->current ^= 1;
+        self->base = self->bufs[self->current].packet;
+        self->pkt = (u64_18E0*)((unsigned int)self->base | 0x20000000);
+        EIntr();
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_004118E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004118E0 */
+
+/* merge_units: begin func_00411DB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+typedef struct Vec411DB0 { float x, y, z, w; } Vec411DB0;
+typedef struct Sub411DB0 {
+    char pad00[0x50];
+    void* src;           /* 0x50 */
+    char pad54[0x8];
+    char* textm1;        /* 0x5C */
+    char* text[3];       /* 0x60 */
+    char* cur[3];        /* 0x6C */
+    int count;           /* 0x78 */
+    char pad7C[4];
+    Vec411DB0 color;     /* 0x80 */
+    int len[3];          /* 0x90 */
+    float start;         /* 0x9C */
+    float stop;          /* 0xA0 */
+    int flags;           /* 0xA4 */
+    int fA8;             /* 0xA8 */
+    unsigned char active;/* 0xAC */
+    char padAD[7];
+    float time;          /* 0xB4 */
+} Sub411DB0;
+
+extern "C" {
+extern unsigned int D_0055C5A8;
+#if 0 /* merge_units */
+extern int cSubtitleFeed_ItemPending(void* src);
+#endif /* merge_units */
+struct SubtitleBlock; /* merge_units */
+int cSubtitleFeed_ItemPending(SubtitleBlock* b); /* merge_units */
+#define cSubtitleFeed_ItemPending(a0) (cSubtitleFeed_ItemPending((SubtitleBlock *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int cSubtitleFeed_GetDisplayFlags(void* src);
+#endif /* merge_units */
+struct EntryTable_004121F0; /* merge_units */
+int cSubtitleFeed_GetDisplayFlags(EntryTable_004121F0* t); /* merge_units */
+#define cSubtitleFeed_GetDisplayFlags(a0) (cSubtitleFeed_GetDisplayFlags((EntryTable_004121F0 *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int cSubtitleFeed_GetNumLines(void* src);
+#endif /* merge_units */
+struct Obj004121D0; /* merge_units */
+int cSubtitleFeed_GetNumLines(Obj004121D0* obj); /* merge_units */
+#define cSubtitleFeed_GetNumLines(a0) (cSubtitleFeed_GetNumLines((Obj004121D0 *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern char* cSubtitleFeed_GetText(void* src, int i);
+#endif /* merge_units */
+struct SubtitleBlock; /* merge_units */
+int cSubtitleFeed_GetText(SubtitleBlock* b, int col); /* merge_units */
+#define cSubtitleFeed_GetText(a0, a1) ((char *)cSubtitleFeed_GetText((SubtitleBlock *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern Vec411DB0* cSubtitleFeed_GetColor(void* src);
+#endif /* merge_units */
+struct SubtitleBlock; /* merge_units */
+char* cSubtitleFeed_GetColor(SubtitleBlock* b); /* merge_units */
+#define cSubtitleFeed_GetColor(a0) ((Vec411DB0 *)cSubtitleFeed_GetColor((SubtitleBlock *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void tRGBA_opAssign(Vec411DB0* d, Vec411DB0* s);
+#endif /* merge_units */
+struct SubVec4; /* merge_units */
+SubVec4* tRGBA_opAssign(SubVec4* dst, SubVec4* src); /* merge_units */
+#define tRGBA_opAssign(a0, a1) ((void)tRGBA_opAssign((SubVec4 *)(a0), (SubVec4 *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern float cSubtitleFeed_GetStartTime(void* src);
+#endif /* merge_units */
+struct EntryTable; /* merge_units */
+float cSubtitleFeed_GetStartTime(EntryTable* t); /* merge_units */
+#define cSubtitleFeed_GetStartTime(a0) (cSubtitleFeed_GetStartTime((EntryTable *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern float cSubtitleFeed_GetEndTime(void* src);
+#endif /* merge_units */
+struct SubtitleTransformTable; /* merge_units */
+float cSubtitleFeed_GetEndTime(SubtitleTransformTable* table); /* merge_units */
+#define cSubtitleFeed_GetEndTime(a0) (cSubtitleFeed_GetEndTime((SubtitleTransformTable *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int cSubtitleFeed_GetLanguage(void* src);
+#endif /* merge_units */
+struct Table; /* merge_units */
+int cSubtitleFeed_GetLanguage(Table* t); /* merge_units */
+#define cSubtitleFeed_GetLanguage(a0) (cSubtitleFeed_GetLanguage((Table *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cSubtitleFeed_NextItem(void* src);
+#endif /* merge_units */
+struct Cursor; /* merge_units */
+void cSubtitleFeed_NextItem(Cursor* c); /* merge_units */
+#define cSubtitleFeed_NextItem(a0) (cSubtitleFeed_NextItem((Cursor *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cMovieSubtitles_ResetText(Sub411DB0* s);
+#endif /* merge_units */
+struct SubtitleBlock; /* merge_units */
+void cMovieSubtitles_ResetText(SubtitleBlock* b); /* merge_units */
+#define cMovieSubtitles_ResetText(a0) (cMovieSubtitles_ResetText((SubtitleBlock *)(a0))) /* merge_units */
+
+}
+
+extern "C" void cMovieSubtitles_NextFrame(Sub411DB0* s)
+{
+    int j;
+    int i;
+    if (!(s->time < s->start)) {
+        if (s->time < s->stop) {
+            s->active = 1;
+            if (s->flags & 8) {
+                for (i = 0; i < s->count; i++) {
+                    if (s->cur[i] == 0) {
+                        bool flag = false;
+                        if (i == 0) {
+                            flag = true;
+                        } else if (s->cur[i - 1] == s->text[i - 1] + s->len[i - 1]) {
+                            s->start = s->time;
+                            flag = true;
+                        }
+                        if (flag) s->cur[i] = s->text[i];
+                    }
+                    {
+                        char* e;
+                        char* c;
+                        char* t = s->text[i];
+                        int n = s->len[i];
+                        e = t + n;
+                        if ((c = s->cur[i]) != 0 && c < e) {
+                            float q = (s->time - s->start) / (0.1f * n);
+                            s->cur[i] = t + (int)(q * n) + 1;
+                        }
+                    }
+                }
+            }
+        }
+        if (!(s->time < s->stop) && s->active) {
+            s->active = 0;
+            if (cSubtitleFeed_ItemPending(s->src)) {
+                s->flags = cSubtitleFeed_GetDisplayFlags(s->src);
+                s->count = cSubtitleFeed_GetNumLines(s->src);
+                for (j = 0; j < s->count; j++) {
+                    s->text[j] = cSubtitleFeed_GetText(s->src, j);
+                    s->len[j] = strlen(s->text[j]);
+                    s->cur[j] = 0;
+                }
+                tRGBA_opAssign(&s->color, cSubtitleFeed_GetColor(s->src));
+                s->start = cSubtitleFeed_GetStartTime(s->src);
+                s->stop = cSubtitleFeed_GetEndTime(s->src);
+                s->fA8 = cSubtitleFeed_GetLanguage(s->src);
+                cSubtitleFeed_NextItem(s->src);
+            } else {
+                cMovieSubtitles_ResetText(s);
+            }
+            if (!(s->time < s->start)) s->active = 1;
+        }
+    }
+    s->time = (float)D_0055C5A8 / 60.0f;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cSubtitleFeed_ItemPending /* merge_units */
+#undef cSubtitleFeed_GetDisplayFlags /* merge_units */
+#undef cSubtitleFeed_GetNumLines /* merge_units */
+#undef cSubtitleFeed_GetText /* merge_units */
+#undef cSubtitleFeed_GetColor /* merge_units */
+#undef tRGBA_opAssign /* merge_units */
+#undef cSubtitleFeed_GetStartTime /* merge_units */
+#undef cSubtitleFeed_GetEndTime /* merge_units */
+#undef cSubtitleFeed_GetLanguage /* merge_units */
+#undef cSubtitleFeed_NextItem /* merge_units */
+#undef cMovieSubtitles_ResetText /* merge_units */
+static inline void merge_flush_func_00411DB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00411DB0 */
+
+/* merge_units: begin func_00412050 */
+#pragma push /* merge_units */
 #include "MovieSubtitles_types.h"
 
 /*
@@ -38,7 +386,7 @@ void cMovieSubtitles_ResetText(SubtitleBlock* b) {
     b->unkAC = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00412050(void) {}
+static inline void merge_flush_func_00412050(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00412050 */
 
@@ -57,14 +405,14 @@ void cSubtitleFeed_NextItem(Cursor* c) {
     if (c->current < c->count) c->current++;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_004120C0(void) {}
+static inline void merge_flush_func_004120C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004120C0 */
 
 /* merge_units: begin func_004120F0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x13C]; int value; } Entry140; /* size 0x140 */
-typedef struct { char pad[0x60]; Entry140* entries; char pad64[4]; int current; } Table;
+typedef struct Entry140 { char pad[0x13C]; int value; } Entry140; /* size 0x140 */
+typedef struct Table { char pad[0x60]; Entry140* entries; char pad64[4]; int current; } Table;
 
 /* Returns the value of the current 0x140-byte entry. */
 int cSubtitleFeed_GetLanguage(Table* t)
@@ -72,7 +420,7 @@ int cSubtitleFeed_GetLanguage(Table* t)
     return t->entries[t->current].value;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_004120F0(void) {}
+static inline void merge_flush_func_004120F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004120F0 */
 
@@ -84,7 +432,7 @@ float cSubtitleFeed_GetEndTime(SubtitleTransformTable* table)
     return table->entries[table->current].unk134;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00412110(void) {}
+static inline void merge_flush_func_00412110(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00412110 */
 
@@ -108,7 +456,7 @@ float cSubtitleFeed_GetStartTime(EntryTable* t) {
     return t->entries[t->current].value;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00412130(void) {}
+static inline void merge_flush_func_00412130(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00412130 */
 
@@ -134,21 +482,21 @@ int cSubtitleFeed_GetText(SubtitleBlock* b, int col) {
     return (base + (row * 320)) + (col * 100);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00412150(void) {}
+static inline void merge_flush_func_00412150(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00412150 */
 
 /* merge_units: begin func_004121D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x12C]; int unk12C; char pad130[0x10]; } Entry004121D0; /* 0x140 */
-typedef struct { char pad[0x60]; Entry004121D0* entries; int unk64; int current; } Obj004121D0;
+typedef struct Entry004121D0 { char pad[0x12C]; int unk12C; char pad130[0x10]; } Entry004121D0; /* 0x140 */
+typedef struct Obj004121D0 { char pad[0x60]; Entry004121D0* entries; int unk64; int current; } Obj004121D0;
 /* Return field 0x12C of the current entry. */
 int cSubtitleFeed_GetNumLines(Obj004121D0* obj)
 {
     return obj->entries[obj->current].unk12C;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_004121D0(void) {}
+static inline void merge_flush_func_004121D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004121D0 */
 
@@ -172,7 +520,7 @@ int cSubtitleFeed_GetDisplayFlags(EntryTable_004121F0* t) {
     return t->entries[t->current].value;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_004121F0(void) {}
+static inline void merge_flush_func_004121F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004121F0 */
 
@@ -183,7 +531,7 @@ int cSubtitleFeed_ItemPending(SubtitleBlock* b) {
     return b->unk68 < b->unk64;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00412210(void) {}
+static inline void merge_flush_func_00412210(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00412210 */
 
@@ -196,7 +544,6 @@ static inline void merge_flush_func_00412210(void) {}
 
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
-int strlen(const char *);
 
 typedef struct Sub412220 {
     char pad00[0x50];
@@ -219,62 +566,72 @@ typedef struct Sub412220 {
 #if 0 /* merge_units */
 extern int cSubtitleFeed_ItemPending(void* src);
 #endif /* merge_units */
-#define cSubtitleFeed_ItemPending(a0) (cSubtitleFeed_ItemPending((SubtitleBlock *)(a0))) /* merge_units */
+#define cSubtitleFeed_ItemPending(a0) (cSubtitleFeed_ItemPending((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int cSubtitleFeed_GetDisplayFlags(void* src);
 #endif /* merge_units */
-#define cSubtitleFeed_GetDisplayFlags(a0) (cSubtitleFeed_GetDisplayFlags((EntryTable_004121F0 *)(a0))) /* merge_units */
+#define cSubtitleFeed_GetDisplayFlags(a0) (cSubtitleFeed_GetDisplayFlags((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int cSubtitleFeed_GetNumLines(void* src);
 #endif /* merge_units */
-#define cSubtitleFeed_GetNumLines(a0) (cSubtitleFeed_GetNumLines((Obj004121D0 *)(a0))) /* merge_units */
+#define cSubtitleFeed_GetNumLines(a0) (cSubtitleFeed_GetNumLines((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern char* cSubtitleFeed_GetText(void* src, int col);
 #endif /* merge_units */
-#define cSubtitleFeed_GetText(a0, a1) ((char *)cSubtitleFeed_GetText((SubtitleBlock *)(a0), (a1))) /* merge_units */
+#define cSubtitleFeed_GetText(a0, a1) ((char *)cSubtitleFeed_GetText((void *)(a0), (a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern SubVec4* cSubtitleFeed_GetColor(void* src);
 #endif /* merge_units */
-#define cSubtitleFeed_GetColor(a0) ((SubVec4 *)cSubtitleFeed_GetColor((SubtitleBlock *)(a0))) /* merge_units */
+#define cSubtitleFeed_GetColor(a0) ((SubVec4 *)cSubtitleFeed_GetColor((void *)(a0))) /* merge_units */
+
 
 
 extern SubVec4* tRGBA_opAssign(SubVec4* dst, SubVec4* src);
 #if 0 /* merge_units */
 extern float cSubtitleFeed_GetStartTime(void* src);
 #endif /* merge_units */
-#define cSubtitleFeed_GetStartTime(a0) (cSubtitleFeed_GetStartTime((EntryTable *)(a0))) /* merge_units */
+#define cSubtitleFeed_GetStartTime(a0) (cSubtitleFeed_GetStartTime((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern float cSubtitleFeed_GetEndTime(void* src);
 #endif /* merge_units */
-#define cSubtitleFeed_GetEndTime(a0) (cSubtitleFeed_GetEndTime((SubtitleTransformTable *)(a0))) /* merge_units */
+#define cSubtitleFeed_GetEndTime(a0) (cSubtitleFeed_GetEndTime((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int cSubtitleFeed_GetLanguage(void* src);
 #endif /* merge_units */
-#define cSubtitleFeed_GetLanguage(a0) (cSubtitleFeed_GetLanguage((Table *)(a0))) /* merge_units */
+#define cSubtitleFeed_GetLanguage(a0) (cSubtitleFeed_GetLanguage((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cSubtitleFeed_NextItem(void* src);
 #endif /* merge_units */
-#define cSubtitleFeed_NextItem(a0) (cSubtitleFeed_NextItem((Cursor *)(a0))) /* merge_units */
+#define cSubtitleFeed_NextItem(a0) (cSubtitleFeed_NextItem((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cMovieSubtitles_ResetText(Sub412220* self);
 #endif /* merge_units */
-#define cMovieSubtitles_ResetText(a0) (cMovieSubtitles_ResetText((SubtitleBlock *)(a0))) /* merge_units */
+#define cMovieSubtitles_ResetText(a0) (cMovieSubtitles_ResetText((void *)(a0))) /* merge_units */
+
 
 
 
@@ -299,7 +656,6 @@ void cMovieSubtitles_FirstFrame(Sub412220* self) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00412220(void) {}
 #undef cSubtitleFeed_ItemPending /* merge_units */
 #undef cSubtitleFeed_GetDisplayFlags /* merge_units */
 #undef cSubtitleFeed_GetNumLines /* merge_units */
@@ -310,6 +666,7 @@ static inline void merge_flush_func_00412220(void) {}
 #undef cSubtitleFeed_GetLanguage /* merge_units */
 #undef cSubtitleFeed_NextItem /* merge_units */
 #undef cMovieSubtitles_ResetText /* merge_units */
+static inline void merge_flush_func_00412220(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00412220 */
 
@@ -319,11 +676,11 @@ static inline void merge_flush_func_00412220(void) {}
 #pragma inline_depth(10)
 
 struct VBig_412320 { char pad[0x8A74]; virtual void dtor(int f); };
-typedef struct { void* buf; int n; int cap; } Buf_412320;
-typedef struct { char pad[0x60]; void* p60; } Sub_412320;
-typedef struct { char pad[0x110]; } Slot_412320;
-typedef struct { char pad[0x2F6]; char f2F6; } Row_412320;
-typedef struct {
+typedef struct Buf_412320 { void* buf; int n; int cap; } Buf_412320;
+typedef struct Sub_412320 { char pad[0x60]; void* p60; } Sub_412320;
+typedef struct Slot_412320 { char pad[0x110]; } Slot_412320;
+typedef struct Row_412320 { char pad[0x2F6]; char f2F6; } Row_412320;
+typedef struct Self_412320 {
     Buf_412320 bufs[2]; char pad18[0x1C - 0x18]; int f1C; int f20; char pad24[0x34 - 0x24];
     unsigned char f34; char pad35[0x50 - 0x35]; Sub_412320* p50; VBig_412320* p54;
 } Self_412320;
@@ -374,7 +731,7 @@ extern "C" void cMovieSubtitles_Purge(Self_412320* self)
     self->f34 = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00412320(void) {}
+static inline void merge_flush_func_00412320(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00412320 */
 
@@ -442,9 +799,18 @@ extern char g_Video[];
 #endif /* merge_units */
 #define g_Video ((char*)&g_Video) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern IdList* g_TextureMgr;
+#endif /* merge_units */
+#define g_TextureMgr (*(IdList **)&g_TextureMgr) /* merge_units */
+
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
+#if 0 /* merge_units */
 void FlushCache(int);
+#endif /* merge_units */
+#define FlushCache(a0) (FlushCache((a0))) /* merge_units */
+
 void cFont_ctor(VBig*);
 void cFont_Load(VBig*, int*, const char*);
 void cTexMan_EndBatch(IdList*);
@@ -587,8 +953,10 @@ extern "C" void cMovieSubtitles_Init(Self* self, void* file, int lang)
     D_00538C68 = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00412600(void) {}
 #undef g_Video /* merge_units */
+#undef g_TextureMgr /* merge_units */
+#undef FlushCache /* merge_units */
+static inline void merge_flush_func_00412600(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00412600 */
 
@@ -604,7 +972,7 @@ void* cMovieSubtitles_dtor(void* self, short deleteFlag) {
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00412BF0(void) {}
+static inline void merge_flush_func_00412BF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00412BF0 */
 
@@ -652,6 +1020,6 @@ loop_1:
     return var_s4;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00412C40(void) {}
+static inline void merge_flush_func_00412C40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00412C40 */

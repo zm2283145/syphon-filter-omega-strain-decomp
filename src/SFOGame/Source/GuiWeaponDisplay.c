@@ -304,7 +304,7 @@ static inline void merge_flush_func_00440EE0(void) {} /* merge_units */
 
 /* merge_units: begin func_00441000 */
 #pragma push /* merge_units */
-typedef struct { char p[0x48]; int id; int val; char p50[0x50]; void* label; } W441000;
+typedef struct W441000 { char p[0x48]; int id; int val; char p50[0x50]; void* label; } W441000;
 extern void GuiTextWidget_SetText(void* label, const char* text, int f);
 extern char D_004C03B8[];
 void GuiWeaponDisplay_SetItem(W441000* w, int id, int val, const char* text)

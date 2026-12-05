@@ -7,7 +7,7 @@
 /* merge_units: begin func_00451BE0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct {
+typedef struct S451BE0 {
     char p0[0x1B38]; int f1B38; char p1B3C[0x1B80 - 0x1B3C]; int f1B80;
     char p1B84[0x1BE8 - 0x1B84]; char f1BE8[0x40];
     int f1C28; int f1C2C; char p1C30[0x1EB4 - 0x1C30]; int f1EB4; char f1EB8[0x40];
@@ -93,9 +93,9 @@ extern int D_00497890;
 extern char D_004C0FB0[];
 extern char SFOLobby_Callback_ChannelInfo;
 
-typedef struct { char c[0x11]; } Ip_451D70;
+typedef struct Ip_451D70 { char c[0x11]; } Ip_451D70;
 typedef void (*CbFn_451D70)(int, int);
-typedef struct {
+typedef struct Lobby_451D70 {
     char pad0[0x200];
     int f200;
     char pad204[0x24C - 0x204];
@@ -167,9 +167,9 @@ static inline void merge_flush_func_00451D70(void) {} /* merge_units */
 int MediusFindWorldByName(void*, void*);
 extern char SFOLobby_Callback_FindChannel;
 
-typedef struct { char c[0x11]; } Ip_451ED0;
+typedef struct Ip_451ED0 { char c[0x11]; } Ip_451ED0;
 typedef void (*CbFn_451ED0)(int, int);
-typedef struct {
+typedef struct Lobby_451ED0 {
     char pad0[0x1FC];
     int f1FC;
     char pad200[0x24C - 0x200];
@@ -257,9 +257,9 @@ extern char SFOLobby_Callback_MediusConnect[];
 extern char SFOLobby_Callback_RemoteClientConnect[];
 extern char SFOLobby_Callback_RemoteClientDisconnect[];
 
-typedef struct { char c[0x11]; } Ip_452050;
+typedef struct Ip_452050 { char c[0x11]; } Ip_452050;
 typedef void (*CbFn_452050)(int, int);
-typedef struct {
+typedef struct Lobby_452050 {
     char pad0[0x180];
     int f180;
     int f184;
@@ -409,9 +409,9 @@ int MediusCreateChannel(void*, void*);
 extern int D_00497758;
 extern char SFOLobby_Callback_CreateChannel;
 
-typedef struct { char c[0x11]; } Ip_4524C0;
+typedef struct Ip_4524C0 { char c[0x11]; } Ip_4524C0;
 typedef void (*CbFn_4524C0)(int, int);
-typedef struct {
+typedef struct Lobby_4524C0 {
     char pad0[0x1F8];
     int f1F8;
     char pad1FC[0x24C - 0x1FC];

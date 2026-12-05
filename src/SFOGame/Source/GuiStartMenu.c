@@ -46,8 +46,8 @@ struct M_454150 {
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(void* o);
 };
-typedef struct { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_454150;
-typedef struct { char pad[0x48]; void* f48; } O_454150;
+typedef struct Ev_454150 { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_454150;
+typedef struct O_454150 { char pad[0x48]; void* f48; } O_454150;
 extern "C" {
 extern void* g_Hud;
 extern char g_Game[];
@@ -128,10 +128,10 @@ static inline void merge_flush_func_00454280(void) {} /* merge_units */
 /* merge_units: begin func_00454380 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-typedef struct { char p[0x14]; unsigned short flags; } C454380;
-typedef struct { char p[0x88]; C454380* c; char p8C[8]; int f94; } S454380;
-typedef struct { char p[0x14]; unsigned short flags; char p16[0x32]; S454380* s; } W454380;
-typedef struct { int p0; int f4; } G454380;
+typedef struct C454380 { char p[0x14]; unsigned short flags; } C454380;
+typedef struct S454380 { char p[0x88]; C454380* c; char p8C[8]; int f94; } S454380;
+typedef struct W454380 { char p[0x14]; unsigned short flags; char p16[0x32]; S454380* s; } W454380;
+typedef struct G454380 { int p0; int f4; } G454380;
 #if 0 /* merge_units */
 extern G454380* g_Hud;
 #endif /* merge_units */
@@ -170,10 +170,10 @@ static inline void merge_flush_func_00454380(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #include "sound_event.h"
-typedef struct { unsigned char flag; char pad1[0x10]; char name[0x10]; } Item_454440;
-typedef struct { int pad0; int count; Item_454440* items; } List_454440;
-typedef struct { char pad[0x94]; int count; } Box_454440;
-typedef struct { char pad[0x48]; Box_454440* box; void* f4C; char f50[4]; } S_454440;
+typedef struct Item_454440 { unsigned char flag; char pad1[0x10]; char name[0x10]; } Item_454440;
+typedef struct List_454440 { int pad0; int count; Item_454440* items; } List_454440;
+typedef struct Box_454440 { char pad[0x94]; int count; } Box_454440;
+typedef struct S_454440 { char pad[0x48]; Box_454440* box; void* f4C; char f50[4]; } S_454440;
 #if 0 /* merge_units */
 extern List_454440* g_Hud;
 #endif /* merge_units */
@@ -332,7 +332,7 @@ static inline void merge_flush_message_454630(void) {} /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 #define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
 #define GuiSubTitleDisplay_Clear(a0) (GuiSubTitleDisplay_Clear((void *)(a0))) /* merge_units */
-typedef struct { char pad[0x4C]; void* f4C; char f50[4]; } S_4546C0;
+typedef struct S_4546C0 { char pad[0x4C]; void* f4C; char f50[4]; } S_4546C0;
 extern char D_004DAE10[];
 extern void GuiSubTitleDisplay_AddMessage(void*, char*);
 extern void cSndFx_SetSndFx(void* action, int kind, char* name, int a, int b);

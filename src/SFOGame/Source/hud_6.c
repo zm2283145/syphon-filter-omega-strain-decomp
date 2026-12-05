@@ -92,7 +92,7 @@ extern "C" void cIE_GOBJ_NextFrame();
 extern "C" void cPIE_GOBJ_dtor();
 void * const D_004E0480[72] = { (void*)0x0, (void*)0x0, (void*)cPIE_GOBJ_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cIE_GOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cIE_GOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)func_00140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)HudLockTracker_Draw, (void*)0x0, (void*)0x0, (void*)0x0 };
 extern unsigned char g_ProfileLockEnabled;
-typedef struct { char p0[92]; int f5C; int f60; int f64; int f68; } PS0_00244380;
+typedef struct PS0_00244380 { char p0[92]; int f5C; int f60; int f64; int f68; } PS0_00244380;
 }
 extern "C" void cHud_SetTarget(PS0_00244380 *arg0, int arg1, int arg2) {
     char **temp_a0;
@@ -263,7 +263,7 @@ static inline void merge_flush_func_00244580(void) {} /* merge_units */
 
 /* merge_units: begin func_00244960 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x68]; void* obj; } O4960;
+typedef struct O4960 { char pad[0x68]; void* obj; } O4960;
 extern void nHud_ComputeColor(void* tmp);
 extern void cInterfaceElement_SetFilterColor(void* obj, void* tmp);
 void cHud_SetAimCursorColor(O4960* self) {
@@ -341,7 +341,7 @@ static inline void merge_flush_func_00244A00(void) {} /* merge_units */
 
 /* merge_units: begin func_00244A10 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x58]; void* res; char p1[0x68 - 0x5C]; void* inst; } T244A10;
+typedef struct T244A10 { char pad[0x58]; void* res; char p1[0x68 - 0x5C]; void* inst; } T244A10;
 #if 0 /* merge_units */
 extern void cHud_ClearTarget(T244A10* p);
 #endif /* merge_units */

@@ -112,7 +112,7 @@ static inline void merge_flush_func_0043AA30(void) {} /* merge_units */
 
 /* merge_units: begin func_0043AA40 */
 #pragma push /* merge_units */
-typedef struct { int id; unsigned char flags; char pad[3]; } E43AA40;
+typedef struct E43AA40 { int id; unsigned char flags; char pad[3]; } E43AA40;
 extern E43AA40 *D_00583888;
 int NetGetMyClientIndex(int *, int);
 static inline int Get43AA40(int a) {

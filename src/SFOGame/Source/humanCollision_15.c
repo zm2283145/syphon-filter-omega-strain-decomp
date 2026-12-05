@@ -248,7 +248,7 @@ static inline void merge_flush_func_001EFA40(void) {} /* merge_units */
 /* merge_units: begin func_001EFB30 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x38]; float v; } EFT_Tri;
+typedef struct EFT_Tri { char pad[0x38]; float v; } EFT_Tri;
 extern "C" bool cHumanCollisionEdgeCollector_ValidateEdge(void* a, void* b, EFT_Tri* t) {
     bool r = true;
     if (t->v < 0.5f) r = false;

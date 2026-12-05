@@ -67,8 +67,8 @@ int sceSetBrokenLink(int a0, int a1) {
 /* merge_units: begin func_0010B5B8 */
 /* compiler: ee-gcc 2.95 -O2 (check.py --gcc) */
 
-typedef struct { char pad[0x108]; unsigned long data; int valid; } Packet;
-typedef struct { char pad[0x40]; Packet* packet; } Ctx;
+typedef struct Packet { char pad[0x108]; unsigned long data; int valid; } Packet;
+typedef struct Ctx { char pad[0x40]; Packet* packet; } Ctx;
 
 /* Stores a 64-bit value into the context packet, marks it valid and returns 1. */
 int sceSetPtm(Ctx* ctx, unsigned long data)

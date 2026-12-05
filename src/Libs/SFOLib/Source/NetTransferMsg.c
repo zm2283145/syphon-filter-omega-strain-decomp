@@ -86,8 +86,8 @@ static inline void merge_flush_func_004320F0(void) {}
 
 /* merge_units: begin func_00432150 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x24]; int a; short b; } Ev1790;
-typedef struct { char pad[8]; int a; short b; } Buf1790;
+typedef struct Ev1790 { char pad[0x24]; int a; short b; } Ev1790;
+typedef struct Buf1790 { char pad[8]; int a; short b; } Buf1790;
 extern void Event_PackHeader(Ev1790* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf);
 int cNetTransferMsg_Pack(Ev1790* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf)
 {

@@ -48,7 +48,7 @@ int rt_list_buf_recalculate_start_index(int *s)
 
 /* merge_units: begin func_002FB238 */
 typedef struct N { int size; struct N *next; } N;
-typedef struct { int x; unsigned int cur; unsigned int end; int free; int base; N *last; } L;
+typedef struct L { int x; unsigned int cur; unsigned int end; int free; int base; N *last; } L;
 #if 0 /* merge_units */
 extern int rt_list_buf_get_head(L *, N **);
 #endif /* merge_units */

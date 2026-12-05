@@ -32,7 +32,7 @@ extern char D_004C0B50[], D_004C0B60[];
 extern int D_00497890;
 extern void SFOLobby_Callback_AccountLogout(void);
 extern int MediusAccountLogout(void*, void*);
-typedef struct {
+typedef struct Msg_4452F0 {
     char a[0x15];
     char b[0x11];
 } Msg_4452F0;
@@ -71,7 +71,7 @@ static inline void merge_flush_func_004452F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern void SFOLobby_Callback_AccountLogin(void);
 extern int MediusAccountLogin(void*, void*);
-typedef struct {
+typedef struct Msg_445420 {
     char a[0x15];
     char b[0x11];
     char c[0x20];
@@ -115,7 +115,7 @@ static inline void merge_flush_func_00445420(void) {} /* merge_units */
 extern int KM_GetSoftwareID(void);
 extern void SFOLobby_OnSettings(void);
 extern int MediusGetAnnouncements(void*, void*);
-typedef struct {
+typedef struct Msg_445570 {
     char a[0x15];
     char b[0x11];
     int t;
@@ -152,7 +152,7 @@ static inline void merge_flush_func_00445570(void) {} /* merge_units */
 
 /* merge_units: begin func_004456C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1B8]; int f1b8; char pad2[0x90]; int f24c; char pad3[0x234]; char f484[0x11C]; signed char c5a0; char pad4[0x1E6F]; int f2410; char p2414[4]; char f2418[0x20]; } O445;
+typedef struct O445 { char pad[0x1B8]; int f1b8; char pad2[0x90]; int f24c; char pad3[0x234]; char f484[0x11C]; signed char c5a0; char pad4[0x1E6F]; int f2410; char p2414[4]; char f2418[0x20]; } O445;
 int SFOLobby_GetPolicy(O445* o, int mode); /* gsynth: defined below */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -185,7 +185,7 @@ static inline void merge_flush_func_004456C0(void) {} /* merge_units */
 
 /* merge_units: begin func_004456E0 */
 #pragma push /* merge_units */
-typedef struct { char name[0x15]; char id[0x13]; int mode; } R445;
+typedef struct R445 { char name[0x15]; char id[0x13]; int mode; } R445;
 
 extern int MediusGetPolicy(R445*, void*);
 extern void SFOLobby_Callback_GetPolicy();
@@ -228,7 +228,7 @@ extern void SFOLobby_Callback_SessionEnd(void);
 extern int MediusSessionEnd(void*, void*);
 extern int SFOLobby_MediusDisconnectMLS(void*);
 extern void SFOLobby_ResetConnectionFlags(void*);
-typedef struct {
+typedef struct Msg_445850 {
     char a[0x15];
     char b[0x11];
 } Msg_445850;
@@ -356,7 +356,7 @@ static inline void merge_flush_func_00445A40(void) {} /* merge_units */
 
 /* merge_units: begin func_00445B90 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x198]; int done; char p19C[0xB0]; int f24C; char p250[0xDC]; int f32C; char p330[0x20E0]; int f2410; char p2414[4]; char name[0x14C]; } S445B90;
+typedef struct S445B90 { char p0[0x198]; int done; char p19C[0xB0]; int f24C; char p250[0xDC]; int f32C; char p330[0x20E0]; int f2410; char p2414[4]; char name[0x14C]; } S445B90;
 extern int SFOLobby_ServerTextFilter(S445B90*, char*, int);
 extern int MediusAccountRegistration(void*, void*);
 extern char D_004C0B50[];
@@ -440,7 +440,7 @@ static inline void merge_flush_func_00445DC0(void) {} /* merge_units */
 /* merge_units: begin func_00445E60 */
 #pragma push /* merge_units */
 /* Reads byte +0x2409 when state +0x255C is 3 (result unused). */
-typedef struct { char pad00[0x2409]; volatile unsigned char flag; char pad[0x255C - 0x240A]; int state; } Obj_00445E60;
+typedef struct Obj_00445E60 { char pad00[0x2409]; volatile unsigned char flag; char pad[0x255C - 0x240A]; int state; } Obj_00445E60;
 void SFOLobby_AccountScreenIntel(Obj_00445E60 *obj) {
     if (obj->state == 3) obj->flag;
 }
@@ -456,7 +456,7 @@ static inline void merge_flush_func_00445E60(void) {} /* merge_units */
 int SFOLobbyList_AllocList(int, int, int, int);                      
 int SFOLobby_SetCallback();                                  
 
-typedef struct { char p0[9208]; int f23F8; int f23FC; int f2400; char p2404[344]; int f255C; } PS0_00445E80;
+typedef struct PS0_00445E80 { char p0[9208]; int f23F8; int f23FC; int f2400; char p2404[344]; int f255C; } PS0_00445E80;
 int SFOLobby_AccountScreenStart(PS0_00445E80 *arg0, int arg1, int arg2, int arg3, char * arg4) {
     if (arg0->f255C != 9) {
         return 0;

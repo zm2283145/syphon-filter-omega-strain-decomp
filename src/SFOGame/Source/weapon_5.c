@@ -7,11 +7,11 @@
 /* merge_units: begin func_00142450 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { void* vt; char pad[0x18]; int size; unsigned char kind; char pad21[0xB]; unsigned char b2C; char pad2D[7]; unsigned char slot; char pad35[3]; int drop; char pad3C[4]; } Ev_2450;
-typedef struct { int pad0; int id; int x8; int count; } Slot_2450;
-typedef struct { char pad[0x60]; char equip[4]; } Own_2450;
-typedef struct { char pad[0x139]; unsigned char keep; } W_2450;
-typedef struct { int pad0; Slot_2450 slots[8]; unsigned char cur; char pad85[3]; Own_2450* own; } S_2450;
+typedef struct Ev_2450 { void* vt; char pad[0x18]; int size; unsigned char kind; char pad21[0xB]; unsigned char b2C; char pad2D[7]; unsigned char slot; char pad35[3]; int drop; char pad3C[4]; } Ev_2450;
+typedef struct Slot_2450 { int pad0; int id; int x8; int count; } Slot_2450;
+typedef struct Own_2450 { char pad[0x60]; char equip[4]; } Own_2450;
+typedef struct W_2450 { char pad[0x139]; unsigned char keep; } W_2450;
+typedef struct S_2450 { int pad0; Slot_2450 slots[8]; unsigned char cur; char pad85[3]; Own_2450* own; } S_2450;
 extern void* g_WeaponDatabase;
 extern unsigned char g_IsMultiplayer;
 extern unsigned char WeaponHolsterAttachPoints[];
@@ -100,10 +100,10 @@ static inline void merge_flush_func_001425C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00142620 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0x18]; int size; unsigned char kind; char pad21[0xB]; unsigned char b2C; char pad2D[7]; unsigned char slot; char pad35[3]; int amount; char pad3C[4]; } Ev_2620;
-typedef struct { int pad0; int id; int x8; int count; } Slot_2620;
-typedef struct { int pad0; Slot_2620 slots[8]; unsigned char cur; char pad85[3]; void* own; } S_2620;
-typedef struct { char pad[0x18]; int x18; } H_2620;
+typedef struct Ev_2620 { void* vt; char pad[0x18]; int size; unsigned char kind; char pad21[0xB]; unsigned char b2C; char pad2D[7]; unsigned char slot; char pad35[3]; int amount; char pad3C[4]; } Ev_2620;
+typedef struct Slot_2620 { int pad0; int id; int x8; int count; } Slot_2620;
+typedef struct S_2620 { int pad0; Slot_2620 slots[8]; unsigned char cur; char pad85[3]; void* own; } S_2620;
+typedef struct H_2620 { char pad[0x18]; int x18; } H_2620;
 extern void* const D_004DE610[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Ev_2620* e, void* type);
@@ -160,7 +160,7 @@ static inline void merge_flush_func_00142620(void) {} /* merge_units */
 
 /* merge_units: begin func_00142760 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Msg_INV {
     void* vtable;
     char base[0x18];
     int x1C;
@@ -172,8 +172,8 @@ typedef struct {
     char pad35[3];
     int value;
 } Msg_INV;
-typedef struct { int a; int b; int c; int d; } E_INV;
-typedef struct { E_INV e[8]; char pad[0x88 - 0x80]; void* owner; } INV;
+typedef struct E_INV { int a; int b; int c; int d; } E_INV;
+typedef struct INV { E_INV e[8]; char pad[0x88 - 0x80]; void* owner; } INV;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name);
 #endif /* merge_units */
@@ -223,14 +223,14 @@ static inline void merge_flush_func_00142760(void) {} /* merge_units */
 
 /* merge_units: begin func_00142830 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xF0]; unsigned char state; char pad2[0x10C-0xF1]; int team; } S2960;
+typedef struct S2960 { char pad[0xF0]; unsigned char state; char pad2[0x10C-0xF1]; int team; } S2960;
 #if 0 /* merge_units */
 int cWeapon_AmmoMatches(void* unused, S2960* a, S2960* b); /* gsynth: defined below */
 #endif /* merge_units */
 int cWeapon_AmmoMatches(); /* merge_units */
 
-typedef struct { int a; int id; int c; int d; } E_830;
-typedef struct { int pad; E_830 e[7]; char pad2[0x84 - 0x74]; signed char held; } INV_830;
+typedef struct E_830 { int a; int id; int c; int d; } E_830;
+typedef struct INV_830 { int pad; E_830 e[7]; char pad2[0x84 - 0x74]; signed char held; } INV_830;
 #if 0 /* merge_units */
 extern int g_WeaponDatabase;
 #endif /* merge_units */

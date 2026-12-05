@@ -7,8 +7,8 @@
 /* merge_units: begin func_0036CAC0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char p0[0x10]; int base; } B36CAC0;
-typedef struct { char p0[0x80]; char io[0xC8]; B36CAC0* p148; unsigned char state; char p14D[0x13]; int* offs; } S36CAC0;
+typedef struct B36CAC0 { char p0[0x10]; int base; } B36CAC0;
+typedef struct S36CAC0 { char p0[0x80]; char io[0xC8]; B36CAC0* p148; unsigned char state; char p14D[0x13]; int* offs; } S36CAC0;
 #if 0 /* merge_units */
 extern int cFileIO_Open(void* io, S36CAC0* s, int mode);
 #endif /* merge_units */
@@ -212,7 +212,7 @@ static inline void merge_flush_func_0036CEF0(void) {} /* merge_units */
 
 /* merge_units: begin func_0036D200 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14C]; unsigned char on; char p1[3]; unsigned int idx; char* cur; char p2[4]; char* base; } SL36D2;
+typedef struct SL36D2 { char pad[0x14C]; unsigned char on; char p1[3]; unsigned int idx; char* cur; char p2[4]; char* base; } SL36D2;
 #pragma opt_rotateloops off
 char* cHogFile_GetBlockName(SL36D2* p, int n) {
     int i;
@@ -236,8 +236,8 @@ static inline void merge_flush_func_0036D200(void) {} /* merge_units */
 
 /* merge_units: begin func_0036D2A0 */
 #pragma push /* merge_units */
-typedef struct { int pad0; int count; } H36D2A0;
-typedef struct { char pad[0x148]; H36D2A0* hdr; unsigned char loaded; char pad14D[0xF]; char* names; } S36D2A0;
+typedef struct H36D2A0 { int pad0; int count; } H36D2A0;
+typedef struct S36D2A0 { char pad[0x148]; H36D2A0* hdr; unsigned char loaded; char pad14D[0xF]; char* names; } S36D2A0;
 extern int String_CompareNoCase(const char* a, const char* b);
 int cHogFile_GetBlockIndex(S36D2A0* o, char* name)
 {
@@ -259,7 +259,7 @@ static inline void merge_flush_func_0036D2A0(void) {} /* merge_units */
 
 /* merge_units: begin func_0036D380 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14C]; unsigned char a14C; char pad2[0x13]; int* a160; } S36D380;
+typedef struct S36D380 { char pad[0x14C]; unsigned char a14C; char pad2[0x13]; int* a160; } S36D380;
 int cHogFile_GetBlockSize(S36D380* o, int k)
 {
     if (!o->a14C) return 0;
@@ -271,8 +271,8 @@ static inline void merge_flush_func_0036D380(void) {} /* merge_units */
 
 /* merge_units: begin func_0036D3C0 */
 #pragma push /* merge_units */
-typedef struct { int pad0; int count; int pad8; int padC; int dataOffset; } H36D3C0;
-typedef struct {
+typedef struct H36D3C0 { int pad0; int count; int pad8; int padC; int dataOffset; } H36D3C0;
+typedef struct S36D3C0 {
     char pad[0x148]; H36D3C0* hdr; unsigned char loaded; char pad14D[0xB];
     char* base; char* names; int* offsets;
 } S36D3C0;
@@ -300,8 +300,8 @@ static inline void merge_flush_func_0036D3C0(void) {} /* merge_units */
 
 /* merge_units: begin func_0036D4E0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; int base; } B;
-typedef struct { char pad[0x148]; B* b; unsigned char on; char p2[0x158-0x14D]; int off; char p3[4]; int* tbl; } S;
+typedef struct B { char pad[0x10]; int base; } B;
+typedef struct S { char pad[0x148]; B* b; unsigned char on; char p2[0x158-0x14D]; int off; char p3[4]; int* tbl; } S;
 /* Returns offset + base + table[i] when enabled, else 0. */
 int cHogFile_GetBlock_int(S* s, int i) { if (!s->on) return 0; return s->off + s->b->base + s->tbl[i]; }
 static inline void merge_flush_func_0036D4E0(void) {} /* merge_units */
@@ -374,7 +374,7 @@ static inline void merge_flush_func_0036D540(void) {} /* merge_units */
 
 /* merge_units: begin func_0036D5D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x80]; char m80[4]; } O36D5D0;
+typedef struct O36D5D0 { char pad[0x80]; char m80[4]; } O36D5D0;
 extern void cFileIO_dtor(void* p, int f);
 extern void operator_delete(void* p);
 O36D5D0* cHogFile_dtor(O36D5D0* self, short del)

@@ -19,7 +19,7 @@ static inline void merge_flush_func_002A89B0(void) {} /* merge_units */
 
 /* merge_units: begin func_002A8A60 */
 #pragma push /* merge_units */
-typedef struct { void* vt; char pad[0xA8]; char mAC[0x1C]; char mC8[0x1C]; char mE4[0x20]; char m104[4]; } O2A8A60;
+typedef struct O2A8A60 { void* vt; char pad[0xA8]; char mAC[0x1C]; char mC8[0x1C]; char mE4[0x20]; char m104[4]; } O2A8A60;
 #if 0 /* merge_units */
 extern void GuiNetJoinMission_IsClass();
 #endif /* merge_units */

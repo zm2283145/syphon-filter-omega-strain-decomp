@@ -39,7 +39,7 @@ int cMemMan_Deallocate();
 
 #pragma cplusplus on
 #include "alloc_guard.h"
-typedef struct { char pad[0x128]; void* buf; } E4Own;
+typedef struct E4Own { char pad[0x128]; void* buf; } E4Own;
 extern "C" {
 void cPickupMenu_dtor(void* p, int n);
 }
@@ -87,8 +87,8 @@ struct St_247410 {
     bool Involves(int s) { return prev == s || cur == s; }
     bool NotIn(int s) { return !(prev == s) && !(cur == s); }
 };
-typedef struct { float a; float b; } HEnt_247410;
-typedef struct { int x; int y; } Tmp_247410;
+typedef struct HEnt_247410 { float a; float b; } HEnt_247410;
+typedef struct Tmp_247410 { int x; int y; } Tmp_247410;
 extern "C" {
 #if 0 /* merge_units */
 void* cHumanMotionParams_cTargetZRotationStackSlot_ctor(Tmp_247410* t, float f);

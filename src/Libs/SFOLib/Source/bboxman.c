@@ -7,7 +7,7 @@
 /* merge_units: begin func_003C8690 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x3E8]; int ival[125]; float fval[125]; int on; int pad7D4; int count; } VU_3C8690;
+typedef struct VU_3C8690 { char pad[0x3E8]; int ival[125]; float fval[125]; int on; int pad7D4; int count; } VU_3C8690;
 #pragma opt_rotateloops off
 void cBBoxMan_EndVisibilityTest(VU_3C8690* p)
 {
@@ -39,9 +39,9 @@ static inline void merge_flush_func_003C8690(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct { int x, y, z, w; } __attribute__((aligned(16))) tIVector;
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) cVector;
-typedef struct { cVector min; cVector max; } cBox;
-typedef struct { cVector r[4]; } cMatrix;
-typedef struct {
+typedef struct cBox { cVector min; cVector max; } cBox;
+typedef struct cMatrix { cVector r[4]; } cMatrix;
+typedef struct cBBoxMan {
     cBox* boxes[125];
     cMatrix* mats[125];
     unsigned int dcodes[125];

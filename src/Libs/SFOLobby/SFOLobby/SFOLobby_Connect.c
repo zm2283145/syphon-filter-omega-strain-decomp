@@ -517,7 +517,7 @@ int func_0044D3D0(SFOLobby* s)
 
 /* merge_units: begin func_0044D510 */
 #pragma push /* merge_units */
-typedef struct { char messageId[0x15]; char sessionKey[0x13]; int f28; unsigned char passwordLen; char password[0x20]; char pad[3]; } R44D;
+typedef struct R44D { char messageId[0x15]; char sessionKey[0x13]; int f28; unsigned char passwordLen; char password[0x20]; char pad[3]; } R44D;
 extern void SFOLobbyList_ClearList(LobbyArray*);
 #if 0 /* merge_units */
 extern int SFOLobby_MediusConnectMAS(SFOLobby*);

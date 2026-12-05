@@ -7,7 +7,7 @@
 /* merge_units: begin func_00465570 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char p[0x6C]; float f6C; } W465570;
+typedef struct W465570 { char p[0x6C]; float f6C; } W465570;
 extern void GuiCanvas_PushGui(W465570* w);
 extern void* GuiWidget_FindChild_charP(void* x, int key);
 extern void GuiWidget_SendMessage(void* w, void* src, int kind, int a, int b);

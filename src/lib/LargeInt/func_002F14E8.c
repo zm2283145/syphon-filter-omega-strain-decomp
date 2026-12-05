@@ -1,4 +1,4 @@
-typedef struct { unsigned int w[32]; } B;
+typedef struct B { unsigned int w[32]; } B;
 extern void __assert(const char *, int, const char *);
 extern unsigned int lintGetBits(B *);
 extern int LargeInt_IsZero(B *);

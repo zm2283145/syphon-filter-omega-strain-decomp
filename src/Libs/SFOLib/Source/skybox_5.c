@@ -197,10 +197,10 @@ static inline void merge_flush_func_003BCB90(void) {}
 
 /* merge_units: begin func_003BCC70 */
 #pragma push /* merge_units */
-typedef struct { int a[0x28]; } H3BC;
-typedef struct { char pad[0x14C]; unsigned char b14c; } T3BC;
-typedef struct { int a; char name[0x94]; T3BC* f98; } S3BC;
-typedef struct { char pad[0x16C]; int f16c; unsigned char b170; char p171[3]; char f174[0x3C]; float m[24]; } O3BC;
+typedef struct H3BC { int a[0x28]; } H3BC;
+typedef struct T3BC { char pad[0x14C]; unsigned char b14c; } T3BC;
+typedef struct S3BC { int a; char name[0x94]; T3BC* f98; } S3BC;
+typedef struct O3BC { char pad[0x16C]; int f16c; unsigned char b170; char p171[3]; char f174[0x3C]; float m[24]; } O3BC;
 extern void cHogFile_ctor(O3BC*);
 extern void cVU1Model_ctor(char*);
 extern void cFileMan_Open(S3BC*);

@@ -25,7 +25,7 @@ static inline void merge_flush_func_00397A80(void) {} /* merge_units */
 
 /* merge_units: begin func_00397A90 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xE0]; char sub[0x48]; unsigned char enabled; } Obj128;
+typedef struct Obj128 { char pad[0xE0]; char sub[0x48]; unsigned char enabled; } Obj128;
 
 /* Returns the sub-block at +0xE0 when the flag at +0x128 is set, else NULL. */
 void* cParticleSpray_GetRenderMatrix(Obj128* o)
@@ -77,9 +77,9 @@ static inline void merge_flush_func_00397AB0(void) {} /* merge_units */
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-typedef struct { char* name; int pad4; int count; int** refs; } E397B20;
-typedef struct { int pad0; int count; E397B20** items; } L397B20;
-typedef struct { char pad[0x1C]; unsigned char loaded; } S397B20;
+typedef struct E397B20 { char* name; int pad4; int count; int** refs; } E397B20;
+typedef struct L397B20 { int pad0; int count; E397B20** items; } L397B20;
+typedef struct S397B20 { char pad[0x1C]; unsigned char loaded; } S397B20;
 extern void cFileMan_ctor_void(void*);
 extern void* cFileMan_dtor(void*, short);
 extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(void*, char*, int, int);

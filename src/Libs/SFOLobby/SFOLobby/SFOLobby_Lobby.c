@@ -49,7 +49,7 @@ static inline void Grow(SFOLobby *lobby, int n)
 }
 
 
-typedef struct {
+typedef struct Game {
     int id;
     int f4;
     unsigned char f8;
@@ -227,7 +227,7 @@ extern int D_004978D8;
 extern int D_00585FA8;
 }
 
-typedef struct {
+typedef struct ReqGames {
     char messageId[0x15];
     char sessionKey[0x11];
     char pad26[2];
@@ -237,7 +237,7 @@ typedef struct {
     char pad30[0];
 } ReqGames;
 
-typedef struct {
+typedef struct L60 {
     LobbyArray array00;
     char pad1C[0xA8 - 0x1C];
     LobbyArray listA8;
@@ -401,10 +401,10 @@ static inline void merge_flush_func_00450060(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_00450060 */
 
-/* merge_units: begin func_00450590 */
+/* merge_units: begin SFOLobby_SetGameListRange */
 #pragma push /* merge_units */
 /* Store an ordered range with a nonnegative lower bound. */
-void func_00450590(SFOLobby* lobby, int start, int end)
+void SFOLobby_SetGameListRange(SFOLobby* lobby, int start, int end)
 {
     if (start < 0)
         start = 0;
@@ -416,7 +416,7 @@ void func_00450590(SFOLobby* lobby, int start, int end)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00450590(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00450590 */
+/* merge_units: end SFOLobby_SetGameListRange */
 
 /* merge_units: begin func_004505C0 */
 #pragma push /* merge_units */
@@ -435,7 +435,7 @@ static inline void merge_flush_func_004505C0(void) {}
 #pragma cplusplus on
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-typedef struct {
+typedef struct Req4505 {
     char messageId[0x15];
     char sessionKey[0x11];
     char info[0xFC];                /* LobbyPlayerInfo (unaligned here) */
@@ -444,8 +444,8 @@ typedef struct {
 /* merge_units: SFOLobby.h is first included by a C block, so LobbyPlayerInfo is
    a C struct here; the original (a C++ file) copied it member by member, so the
    copy below goes through a C++ twin of the same layout. */
-typedef struct { signed char a; signed char b; } merge_LobbyStatPair_cpp;
-typedef struct {
+typedef struct merge_LobbyStatPair_cpp { signed char a; signed char b; } merge_LobbyStatPair_cpp;
+typedef struct merge_LobbyPlayerInfo_cpp {
     unsigned char b0, b1, b2, b3;
     unsigned short h4, h6, h8, hA, hC, hE;
     int w10, w14, w18, w1C, w20, w24;
@@ -697,7 +697,7 @@ static inline void merge_flush_func_00450C60(void) {}
 #define SFOLobbyList_GetSlot(a0, a1) ((LobbyAccountEntry *)SFOLobbyList_GetSlot((a0), (a1))) /* merge_units */
 
 extern int D_00497848;              /* cached info lifetime */
-typedef struct { LobbyStatPair x[0x60]; } Pairs_0CF0;
+typedef struct Pairs_0CF0 { LobbyStatPair x[0x60]; } Pairs_0CF0;
 static inline LobbyAccountEntry* Find_0CF0(SFOLobby* self, int id) {
     int n = self->accountCache.count;
     int i;
@@ -791,7 +791,7 @@ static inline void merge_flush_func_00450EF0(void) {}
 #pragma push /* merge_units */
 #pragma mpwc_relax on
 /* inbox element (0xAC bytes). */
-typedef struct {
+typedef struct InboxEntry_450F30 {
     int type;                       /* 0 game invite, 1 other request */
     int f4;
     int id;
@@ -973,7 +973,7 @@ static inline int* Find(char* o, char* name) {
     return 0;
 }
 
-typedef struct {
+typedef struct Req {
     char messageId[0x15];
     char sessionKey[0x11];
     char accountName[0x20];
@@ -1082,7 +1082,7 @@ static inline void merge_flush_func_00451610(void) {}
 
 /* merge_units: begin func_004516E0 */
 #pragma push /* merge_units */
-typedef struct { char messageId[0x18]; int id; } Req_4516E0;
+typedef struct Req_4516E0 { char messageId[0x18]; int id; } Req_4516E0;
 
 
 extern int MediusGetLobbyPlayerNames_ExtraInfo(Req_4516E0* a, void* b);
@@ -1146,7 +1146,7 @@ static inline void merge_flush_func_004516E0(void) {}
 /* merge_units: begin func_004518F0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct {
+typedef struct Cell {
     char p0[0x170]; int f170; char p174[0x1E98-0x174]; int t98; int t9C; int fA0; int fA4;
     char p1EA8[0x1EAC-0x1EA8]; int fAC; char p1EB0[4]; int fB4;
     char p1EB8[0x23EC-0x1EB8]; int h0; int h2; int h1; char p23F8[0x255C-0x23F8]; int state;

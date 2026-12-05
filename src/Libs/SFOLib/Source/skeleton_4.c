@@ -394,7 +394,7 @@ static inline void merge_flush_func_003A9F20(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
-typedef struct { char* name; int count; int a, b; } N3A9;
+typedef struct N3A9 { char* name; int count; int a, b; } N3A9;
 extern "C" {
 extern void cFileMan_Open(void*);
 extern void cFileMan_Read_charPP_int(void*, int*, int);

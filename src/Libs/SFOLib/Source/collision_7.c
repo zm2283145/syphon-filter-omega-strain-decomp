@@ -355,9 +355,9 @@ static inline void merge_flush_func_003C37A0(void) {}
 
 /* merge_units: begin func_003C3880 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0x40]; unsigned char mask; char pad41[0x2F]; } Pt2_LRec;
-typedef struct { int pad0; int count; } Pt2_LVec;
-typedef struct { unsigned char hit; char pad1[0x5F]; unsigned char want; unsigned char excl; unsigned char alt; } Pt2_LQ;
+typedef struct Pt2_LRec { char pad0[0x40]; unsigned char mask; char pad41[0x2F]; } Pt2_LRec;
+typedef struct Pt2_LVec { int pad0; int count; } Pt2_LVec;
+typedef struct Pt2_LQ { unsigned char hit; char pad1[0x5F]; unsigned char want; unsigned char excl; unsigned char alt; } Pt2_LQ;
 #if 0 /* merge_units */
 extern Pt2_LRec** std_vector_deleter_cCollisionFace_data_void(Pt2_LVec*);
 #endif /* merge_units */

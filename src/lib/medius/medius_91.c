@@ -59,7 +59,7 @@ void GetPitchTable(int a0, int a1) {
 /* merge_units: end func_00318A58 */
 
 /* merge_units: begin func_00318A70 */
-typedef struct { float f; int i; } P8A70;
+typedef struct P8A70 { float f; int i; } P8A70;
 extern P8A70* (*D_004E1D34)(int, int);
 int NellyInitLDPDA(P8A70** out)
 {

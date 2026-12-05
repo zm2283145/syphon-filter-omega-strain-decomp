@@ -9,7 +9,7 @@
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
 #pragma cplusplus on
 
-typedef struct { V4 rot; V4 pos; } Plc;
+typedef struct Plc { V4 rot; V4 pos; } Plc;
 static inline void QRot(V4* v, V4* q) {
     asm {
         lqc2 vf1, 0x0(v)
@@ -84,7 +84,7 @@ static inline V4 MulW(V4* a, float k) { V4 r; V4* d = &r; MulS2(d, a, k); return
 static inline void SetPos(Plc* p, V4* v) { V4* dd = &p->pos; QC(dd, v); }
 static inline void SetPos2(V4* d, V4* v) { V4* dd = d; QC(dd, v); }
 struct Nd { char pad[0x50]; Plc p; char pad70[0x30]; unsigned char dirty; char padA1[0xF]; int bB0; };
-typedef struct { int w[1]; } It;
+typedef struct It { int w[1]; } It;
 extern "C" {
 void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(Nd* n);
 Plc* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);

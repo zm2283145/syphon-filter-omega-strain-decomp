@@ -18,7 +18,7 @@ int strcmp(const void *, const void *);
 
 #pragma cplusplus on
 extern "C" {
-typedef struct {
+typedef struct Rec_S {
     int p;
     unsigned short h;
     unsigned char b6;
@@ -26,7 +26,7 @@ typedef struct {
     int f8;
     void* fC;
 } Rec_S;
-typedef struct {
+typedef struct Cache_S {
     char pad0[0xC0];
     unsigned int count;
     unsigned int fC4;
@@ -40,8 +40,8 @@ typedef struct {
     __int128 keys[0x300];
     Rec_S recs[1][2];
 } Cache_S;
-typedef struct { int pad; int n; } Lst_S;
-typedef struct { char pad[0x148]; Lst_S* list; } Npc_S;
+typedef struct Lst_S { int pad; int n; } Lst_S;
+typedef struct Npc_S { char pad[0x148]; Lst_S* list; } Npc_S;
 extern char D_004BE7F0[];
 extern char D_004BE830[];
 extern char D_004BE838[];
@@ -85,7 +85,7 @@ void Parts_SetManData(void*, void*, int, long long, long long, long long); /* me
 
 
 
-typedef union { __int128 q; char s[16]; } KU;
+typedef union KU { __int128 q; char s[16]; } KU;
 
 void Monster_LoadFaceHog(Cache_S* c, Npc_S* npc)
 {
@@ -232,7 +232,7 @@ static inline void merge_flush_func_00404060(void) {}
 
 /* merge_units: begin func_00404690 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0xC0]; unsigned int count; char pad1[0x2C10 - 0xC4]; __int128 keys[1]; } K690;
+typedef struct K690 { char pad0[0xC0]; unsigned int count; char pad1[0x2C10 - 0xC4]; __int128 keys[1]; } K690;
 static inline int k690eq(__int128 a, __int128 b) {
     __int128 t;
     long long r;
@@ -257,7 +257,7 @@ static inline void merge_flush_func_00404690(void) {}
 
 /* merge_units: begin func_004046F0 */
 #pragma push /* merge_units */
-typedef struct { char pad0[0x80]; __int128 mask; char pad1[0xC0 - 0x90]; unsigned int count; char pad2[0x2C10 - 0xC4]; __int128 keys[1]; } K6F0;
+typedef struct K6F0 { char pad0[0x80]; __int128 mask; char pad1[0xC0 - 0x90]; unsigned int count; char pad2[0x2C10 - 0xC4]; __int128 keys[1]; } K6F0;
 static inline __int128 k6f0and(__int128 a, __int128 b) {
     __int128 t;
     asm { pand t, a, b }
@@ -290,7 +290,7 @@ static inline void merge_flush_func_004046F0(void) {}
 /* Monster_LoadAPart: reference an agent part mesh in the cache, or claim a slot for it and queue
  * its two LOD files (<key><lod suffix>) for streaming. Missing LOD 1 reuses the LOD 0 record.
  * Layout as in Monster_LoadParts (Monster_LoadParts.c) and FindPart__7MonsterF1. */
-typedef struct {
+typedef struct Rec_4750 {
     int p;
     unsigned short h;
     unsigned char b6;
@@ -298,7 +298,7 @@ typedef struct {
     int f8;
     int fC;
 } Rec_4750;
-typedef struct {
+typedef struct Cache_4750 {
     char pad0[0x80];
     __int128 mask;
     char pad90[0xC0 - 0x90];
@@ -311,8 +311,8 @@ typedef struct {
     __int128 keys[0x300];
     Rec_4750 recs[1][2];
 } Cache_4750;
-typedef struct { char pad0[0x98]; int x98; } Hog_4750;
-typedef union { __int128 q; char s[16]; } Key_4750;
+typedef struct Hog_4750 { char pad0[0x98]; int x98; } Hog_4750;
+typedef union Key_4750 { __int128 q; char s[16]; } Key_4750;
 extern __int128 g_AgentPartCache;
 extern __int128 D_0055DE00;
 extern __int128 D_00493A70[2];
@@ -469,7 +469,7 @@ static inline void merge_flush_func_00404750(void) {} /* merge_units */
 
 /* merge_units: begin func_00404AA0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Rec_404AA0 {
     int p;
     unsigned short h;
     unsigned char b6;
@@ -477,7 +477,7 @@ typedef struct {
     int f8;
     int fC;
 } Rec_404AA0;
-typedef struct {
+typedef struct Cache_404AA0 {
     char pad0[0x10];
     __int128 m10;
     char pad20[0x60 - 0x20];
@@ -492,9 +492,9 @@ typedef struct {
     __int128 keys[0x300];
     Rec_404AA0 recs[1][2];
 } Cache_404AA0;
-typedef struct { int pad; int n; } Lst_404AA0;
-typedef struct { char pad[0x148]; Lst_404AA0* list; } Npc_404AA0;
-typedef struct {
+typedef struct Lst_404AA0 { int pad; int n; } Lst_404AA0;
+typedef struct Npc_404AA0 { char pad[0x148]; Lst_404AA0* list; } Npc_404AA0;
+typedef struct Reg_404AA0 {
     int n;
     char keys[24][16];
     void* vals[1];
@@ -810,10 +810,10 @@ int sprintf(void *, const void *, ...);
 #pragma opt_rotateloops off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-typedef struct { int f0; int f4; int h; int fC; } MC_Lod;
-typedef struct { short a; short b; } MC_Tex;
-typedef struct { __int128 x[11]; } MC_File;
-typedef struct {
+typedef struct MC_Lod { int f0; int f4; int h; int fC; } MC_Lod;
+typedef struct MC_Tex { short a; short b; } MC_Tex;
+typedef struct MC_File { __int128 x[11]; } MC_File;
+typedef struct MC_State {
     char pad0[0xC0];
     unsigned int meshCount;
     int meshC4;

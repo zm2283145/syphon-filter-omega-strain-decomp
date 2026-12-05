@@ -43,8 +43,8 @@ extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 extern int g_TextureMgr;
 
-typedef struct { char p0[0x148]; int *f148; unsigned char f14C; } M270_00166190;
-typedef struct { char p0[624]; M270_00166190 *f270; int f274; } PS0_00166190;
+typedef struct M270_00166190 { char p0[0x148]; int *f148; unsigned char f14C; } M270_00166190;
+typedef struct PS0_00166190 { char p0[624]; M270_00166190 *f270; int f274; } PS0_00166190;
 void cMachine_UnloadLoadingScreen(PS0_00166190 *arg0) {
     int sp50[44];
     int n;
@@ -140,7 +140,7 @@ extern int D_004EE518;
 extern char g_LevelDirName;
 extern void loadingThread(void);
 
-typedef struct { char p0[624]; int f270; int f274; char p278[8]; int f280; } PS0_00166430;
+typedef struct PS0_00166430 { char p0[624]; int f270; int f274; char p278[8]; int f280; } PS0_00166430;
 void cMachine_SetLoadingScreen(PS0_00166430 *arg0, int d1, int arg2) {
     int spC0[40];
     int sp40[32];
@@ -229,7 +229,7 @@ int GetThreadId(void);
 extern int D_0048A040;
 extern char D_004E9B70;
 
-typedef struct {
+typedef struct TP_00166690 {
     int status;
     void *func;
     void *stack;
@@ -306,10 +306,10 @@ static inline void merge_flush_func_001667C0(void) {}
 /* merge_units: begin func_00166840 */
 #pragma push /* merge_units */
 typedef unsigned long u64x;
-typedef struct { float x, y, z, w; } Col_66840;
+typedef struct Col_66840 { float x, y, z, w; } Col_66840;
 typedef struct { u64x a, b; } __attribute__((aligned(16))) Q_66840;
-typedef struct { Q_66840 r[4]; } Mtx_66840;
-typedef struct {
+typedef struct Mtx_66840 { Q_66840 r[4]; } Mtx_66840;
+typedef struct Slot_66840 {
     float vp[4];
     char p10[0xF0 - 0x10];
     float fF0;
@@ -321,13 +321,13 @@ typedef struct {
     unsigned char b106;
     char p107[0x110 - 0x107];
 } Slot_66840;
-typedef struct {
+typedef struct Gs_66840 {
     char p0[0x1F0];
     Slot_66840 slot[8];
     char pad[0xA80 - 0x1F0 - 8 * 0x110];
     Mtx_66840 mtx[1];
 } Gs_66840;
-typedef struct { char p0[0x24]; int f24; int f28; } Fx_66840;
+typedef struct Fx_66840 { char p0[0x24]; int f24; int f28; } Fx_66840;
 
 extern Gs_66840 g_Video;
 extern int D_00538C60;

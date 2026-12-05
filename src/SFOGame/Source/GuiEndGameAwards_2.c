@@ -10,15 +10,15 @@
 #pragma cplusplus on
 #include "types.h"
 
-typedef struct { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; } SoundMsg_4610F0;
-typedef struct { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; char pad1C0[0x10]; } SoundEventMsg_4610F0;
+typedef struct SoundMsg_4610F0 { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; } SoundMsg_4610F0;
+typedef struct SoundEventMsg_4610F0 { void* vtbl; char pad004[0x1C]; unsigned char flag; char pad021[0x57]; char partA[0x9C]; char partB[0xAC]; char pad1C0[0x10]; } SoundEventMsg_4610F0;
 
-typedef struct {
+typedef struct Line_4610F0 {
     char voice[8];
     int duration;
 } Line_4610F0;
 
-typedef struct {
+typedef struct Self_4610F0 {
     char pad0[4];
     int count;              /* 0x04 */
     Line_4610F0* lines;     /* 0x08 */
@@ -149,7 +149,7 @@ static inline void merge_flush_func_004612A0(void) {} /* merge_units */
 #define VIFC_COPY(d, s) ((d)->m0 = (s)->m0, (d)->m1 = (s)->m1)
 struct B8_00461770 { char a[8]; };
 struct E_00461770 { B8_00461770 m0; int m1; };
-DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_tQuip_insert, E_00461770, 0x800000, 0x400000, D_004C2500, D_004C2578, 0x5C, std_swap_vectordeleterR_vectordeleterR_52, extern char D_004C2568[]; void func_00461FA0(std_vector_imp_tQuip_insert_V* v);, func_00461FA0(&tmp); { E_00461770* fp_ = tmp.data; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_004C2568, 0x64); } }, VIFC_ASSIGN, VIFC_COPY)
+DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_tQuip_insert, E_00461770, 0x800000, 0x400000, D_004C2500, D_004C2578, 0x5C, std_swap_vectordeleterR_vectordeleterR_52, extern char D_004C2568[]; void std_vector_deleter_tQuip_clear_void(std_vector_imp_tQuip_insert_V* v);, std_vector_deleter_tQuip_clear_void(&tmp); { E_00461770* fp_ = tmp.data; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_004C2568, 0x64); } }, VIFC_ASSIGN, VIFC_COPY)
 static inline void merge_flush_func_00461770(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00461770 */

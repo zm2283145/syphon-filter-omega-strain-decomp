@@ -28,7 +28,7 @@ static inline void merge_flush_func_0044F160(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma opt_common_subs off
 #include "types.h"
-typedef struct {
+typedef struct Arr {
     int cap;
     int count;
     int f8;
@@ -235,7 +235,7 @@ static inline void merge_flush_func_0044F6B0(void) {} /* merge_units */
 #pragma mpwc_relax on
 
 
-typedef struct { int f0; int f4; int f8; char pC[4]; int f10; int f14; } PS0_0044F700;
+typedef struct PS0_0044F700 { int f0; int f4; int f8; char pC[4]; int f10; int f14; } PS0_0044F700;
 void SFOLobbyList_CompactList(PS0_0044F700 *arg0) {
     int temp_v0;
     int var_s1;
@@ -337,7 +337,7 @@ static inline void merge_flush_func_0044F880(void) {} /* merge_units */
                                
 int operator_delete(char * );
 
-typedef struct { int f0; int f4; char p8[8]; int f10; int f14; signed char f18; } PS0_0044F970;
+typedef struct PS0_0044F970 { int f0; int f4; char p8[8]; int f10; int f14; signed char f18; } PS0_0044F970;
 char * SFOLobbyList_dtor(PS0_0044F970 *arg0, long long arg1) {
     int temp_a0;
 

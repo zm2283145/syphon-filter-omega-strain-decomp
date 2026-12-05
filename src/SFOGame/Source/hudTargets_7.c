@@ -25,7 +25,7 @@ typedef struct HudObjMsg_e1 {
     int id;
     char pad2[8];
 } HudObjMsg_e1;
-typedef struct { char pad[0xC]; int id; } GObjId_e1;
+typedef struct GObjId_e1 { char pad[0xC]; int id; } GObjId_e1;
 extern unsigned char g_IsMultiplayer;
 extern char D_0052ACF8[];
 extern void* const D_004DE650[];
@@ -89,8 +89,8 @@ static inline void merge_flush_func_00274C80(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma opt_propagation off
 #pragma cplusplus on
-typedef struct { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_274D40;
-typedef struct { char pad[0xC]; int marker; } HudObjGObj_274D40;
+typedef struct HudObjMsg_274D40 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_274D40;
+typedef struct HudObjGObj_274D40 { char pad[0xC]; int marker; } HudObjGObj_274D40;
 union HudObjArg_274D40 { int i; char* p; };
 extern "C" {
 extern char D_0051F098[];
@@ -174,8 +174,8 @@ static inline void merge_flush_func_00274D40(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma opt_propagation off
 #pragma cplusplus on
-typedef struct { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_274EC0;
-typedef struct { char pad[0xC]; int marker; } HudObjGObj_274EC0;
+typedef struct HudObjMsg_274EC0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_274EC0;
+typedef struct HudObjGObj_274EC0 { char pad[0xC]; int marker; } HudObjGObj_274EC0;
 union HudObjArg_274EC0 { int i; char* p; };
 extern "C" {
 #if 0 /* merge_units */
@@ -302,8 +302,8 @@ static inline void merge_flush_func_00275030(void) {} /* merge_units */
 /* merge_units: begin func_002750E0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_2750E0;
-typedef struct { char pad[0xC]; int marker; } HudObjGObj_2750E0;
+typedef struct HudObjMsg_2750E0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_2750E0;
+typedef struct HudObjGObj_2750E0 { char pad[0xC]; int marker; } HudObjGObj_2750E0;
 extern "C" {
 
 #if 0 /* merge_units */

@@ -55,7 +55,7 @@ int StreamMediaClientInfoPacketHandler(unsigned int port, int unused, unsigned i
 /* merge_units: end func_002E86A8 */
 
 /* merge_units: begin func_002E8730 */
-typedef struct {
+typedef struct Player {
     char pad0[0x14];
     int state;
     int f18;
@@ -65,21 +65,21 @@ typedef struct {
     unsigned char active;
 } Player;
 
-typedef struct {
+typedef struct Tbl {
     Player *pl[256];
     unsigned int host;
     char pad404[0x3C];
     int f440;
 } Tbl;
 
-typedef struct {
+typedef struct Rec {
     char pad0[6];
     short f6;
     char pad8[2];
     short fA;
 } Rec;
 
-typedef struct {
+typedef struct Ev {
     int type;
     int data;
     int pad[2];
@@ -274,8 +274,8 @@ void RegisterDMEmessages(void)
 /* merge_units: end func_002E8A00 */
 
 /* merge_units: begin func_002E8C50 */
-typedef struct { int f0; unsigned short f4; unsigned short f6; } Msg8C50;
-typedef struct { char pad0[6]; unsigned short f6; char pad8[2]; unsigned short fA; } Obj8C50;
+typedef struct Msg8C50 { int f0; unsigned short f4; unsigned short f6; } Msg8C50;
+typedef struct Obj8C50 { char pad0[6]; unsigned short f6; char pad8[2]; unsigned short fA; } Obj8C50;
 extern int D_0058806C;
 #if 0 /* merge_units */
 extern int NetIsValidClientIndex(int);

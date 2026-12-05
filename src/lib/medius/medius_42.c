@@ -58,7 +58,7 @@ void *RequestEncoder(S *s, int id, int lim)
 
 /* merge_units: begin func_002F3CD0 */
 typedef struct N2F3CD0 { struct N2F3CD0 *next; struct N2F3CD0 *prev; int a; int val; } N2F3CD0;
-typedef struct { int owner; int max; char pad8[0x10]; int used; int nfree; int pad20; N2F3CD0 *used_l; N2F3CD0 *free_l; } P2F3CD0;
+typedef struct P2F3CD0 { int owner; int max; char pad8[0x10]; int used; int nfree; int pad20; N2F3CD0 *used_l; N2F3CD0 *free_l; } P2F3CD0;
 extern int rt_memory_allocate_init_zero(void *, int);
 #if 0 /* merge_units */
 extern int CreateCodec(int, int, int);
@@ -148,7 +148,7 @@ int RequestDecoder(P2F3CD0 *q, int key)
 
 /* merge_units: begin func_002F3F00 */
 typedef struct N2F3F00 { struct N2F3F00 *next; struct N2F3F00 *prev; int a; int val; } N2F3F00;
-typedef struct { int owner; int max; char pad8[0x10]; int used; int nfree; int busy; N2F3F00 *used_l; N2F3F00 *free_l; int cur; } P2F3F00;
+typedef struct P2F3F00 { int owner; int max; char pad8[0x10]; int used; int nfree; int busy; N2F3F00 *used_l; N2F3F00 *free_l; int cur; } P2F3F00;
 extern int GetCodecMode(int);
 void ReleaseCodec(P2F3F00 *q, int val)
 {
@@ -185,7 +185,7 @@ void ReleaseCodec(P2F3F00 *q, int val)
 
 /* merge_units: begin func_002F4030 */
 typedef struct N2F4030 { struct N2F4030 *next; struct N2F4030 *prev; int a; int val; } N2F4030;
-typedef struct { int a; int max; int used; int nfree; N2F4030 *used_l; N2F4030 *free_l; } P2F4030;
+typedef struct P2F4030 { int a; int max; int used; int nfree; N2F4030 *used_l; N2F4030 *free_l; } P2F4030;
 extern int CreateSequence(void);
 extern void InitSequence(int);
 int RequestSequencer(P2F4030 *q)
@@ -238,7 +238,7 @@ typedef struct Node_002F4180 {
     int key;
 } Node_002F4180;
 
-typedef struct {
+typedef struct List_002F4180 {
     int unk0;
     int unk4;
     int count;

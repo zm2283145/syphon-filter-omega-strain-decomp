@@ -44,7 +44,7 @@ int MGCLGetProcessingState(void) {
 
 /* merge_units: begin func_002CE768 */
 /* Stores a 48-byte block passed by value into a global. */
-typedef struct { unsigned char b[48]; } Blk2CE768;
+typedef struct Blk2CE768 { unsigned char b[48]; } Blk2CE768;
 extern Blk2CE768 D_0051EFA8;
 void MGCLSetClientAddrList(Blk2CE768 s)
 {
@@ -53,7 +53,7 @@ void MGCLSetClientAddrList(Blk2CE768 s)
 /* merge_units: end func_002CE768 */
 
 /* merge_units: begin func_002CE840 */
-typedef struct { unsigned char b[48]; } B2CE840;
+typedef struct B2CE840 { unsigned char b[48]; } B2CE840;
 #if 0 /* merge_units */
 extern B2CE840 D_0051EFA8;
 #endif /* merge_units */

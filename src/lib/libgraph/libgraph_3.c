@@ -36,7 +36,7 @@ int sceDmaGetChan(unsigned int arg0)
 /* merge_units: end func_00103D40 */
 
 /* merge_units: begin libgraph_103D68 */
-typedef struct {
+typedef struct DmaChan {
     volatile unsigned int chcr; unsigned int p0[3];
     volatile unsigned int madr; unsigned int p1[3];
     volatile unsigned int qwc; unsigned int p2[3];
@@ -47,7 +47,7 @@ typedef struct {
     volatile unsigned int sadr; unsigned int p7[3];
 } DmaChan;
 
-typedef struct { unsigned char d[0x14]; } sceDmaEnv;
+typedef struct sceDmaEnv { unsigned char d[0x14]; } sceDmaEnv;
 
 #if 0 /* merge_units */
 extern DmaChan *D_00485EE0[10];
@@ -96,7 +96,7 @@ int sceDmaReset(int mode)
 /* merge_units: end libgraph_103D68 */
 
 /* merge_units: begin libgraph_103E48 */
-typedef struct {
+typedef struct sceDmaEnv_aph_103E48 {
     unsigned char sts;
     unsigned char std;
     unsigned char mfd;
@@ -156,7 +156,7 @@ int sceDmaPutEnv(sceDmaEnv_aph_103E48 *env)
 /* merge_units: end libgraph_103E48 */
 
 /* merge_units: begin func_00104020 */
-typedef struct { int w[5]; } S4020;
+typedef struct S4020 { int w[5]; } S4020;
 #if 0 /* merge_units */
 extern S4020 D_004E1DB8;
 #endif /* merge_units */
@@ -189,7 +189,7 @@ int sceDmaPutStallAddr(int a0) {
 /* merge_units: end func_00104058 */
 
 /* merge_units: begin func_00104070 */
-typedef struct { volatile int chcr; int p0[3]; volatile unsigned int madr; int p1[3]; volatile unsigned int qwc; int p2[3]; volatile unsigned int tadr; } DmaChan_00104070;
+typedef struct DmaChan_00104070 { volatile int chcr; int p0[3]; volatile unsigned int madr; int p1[3]; volatile unsigned int qwc; int p2[3]; volatile unsigned int tadr; } DmaChan_00104070;
 #if 0 /* merge_units */
 extern void WaitDma(DmaChan_00104070 *);
 #endif /* merge_units */
@@ -238,7 +238,7 @@ void sceDmaSendI(DmaChan *d, void *addr, int qwc)
 /* merge_units: end func_00104150 */
 
 /* merge_units: begin func_001041C8 */
-typedef struct { volatile int chcr; int p0[3]; volatile unsigned int madr; int p1[3]; volatile unsigned int qwc; } DmaChan41C8;
+typedef struct DmaChan41C8 { volatile int chcr; int p0[3]; volatile unsigned int madr; int p1[3]; volatile unsigned int qwc; } DmaChan41C8;
 #if 0 /* merge_units */
 extern void WaitDma(DmaChan41C8 *);
 #endif /* merge_units */

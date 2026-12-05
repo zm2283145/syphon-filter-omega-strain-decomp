@@ -5,12 +5,12 @@
  */
 
 /* merge_units: begin func_0010C030 */
-typedef struct { unsigned int base; unsigned int size; unsigned int cur; unsigned int cur2; } Arena;
+typedef struct Arena { unsigned int base; unsigned int size; unsigned int cur; unsigned int cur2; } Arena;
 /* Released SDK2.5 Create/update graph:104B reference image, two real
  * 64-bit timestamp words at+0x18/+0x20. Names of other private fields are
  * deliberately unrecovered. This is a layout reconstruction, not a vendor
  * internal header transcription or a new API alignment precondition. */
-typedef struct {
+typedef struct MpegImg {
     unsigned char prefix[0x18];
     long long timestamp0;
     long long timestamp1;
@@ -19,7 +19,7 @@ typedef struct {
 typedef char MpegImgExtent[sizeof(MpegImg)==0x68?1:-1];
 typedef char MpegImgWordAlignment[__alignof__(MpegImg)==8?1:-1];
 
-typedef struct {
+typedef struct MpegC030 {
     char pad0[0x114];
     unsigned int x114;
     unsigned int x118;
@@ -48,7 +48,7 @@ typedef struct {
 
 /* Complete public sceMpeg owner from released2.5 libmpeg.h. Only its
  * width, height and sys fields are consumed here. */
-typedef struct {
+typedef struct MpegDecC030 {
     int w;
     int h;
     int frameCount;

@@ -168,7 +168,7 @@ double Newlib_Ulp(double _x)
 /* merge_units: end func_00126D68 */
 
 /* merge_units: begin func_00126E38 */
-typedef union { double d; unsigned int i[2]; } DU;
+typedef union DU { double d; unsigned int i[2]; } DU;
 extern int Newlib_Hi0bits(unsigned int);
 #define Ebits 11
 #define Exp_1 0x3ff00000

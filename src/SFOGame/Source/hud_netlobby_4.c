@@ -27,11 +27,11 @@ void std_list_GameInfoPtr_end(Iter* out, Tree* t) {
 
 /* merge_units: begin func_0027AC90 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; void* widget; } Item27A;
+typedef struct Item27A { char pad[0x14]; void* widget; } Item27A;
 typedef struct ListNode27A { struct ListNode27A* prev; struct ListNode27A* next; Item27A* item; } ListNode27A;
-typedef struct { ListNode27A* node; } Iter27A;
-typedef struct { void* head; } List27A;
-typedef struct {
+typedef struct Iter27A { ListNode27A* node; } Iter27A;
+typedef struct List27A { void* head; } List27A;
+typedef struct Panel27A {
     int unk0;
     void* w4;
     void* w8;

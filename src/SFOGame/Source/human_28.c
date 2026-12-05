@@ -46,9 +46,9 @@ typedef struct Vec14 {
     Rec14* data;
 } Vec14;
 Vec14* std_vector_cTimedEvent_ctor_vectorR(Vec14* self, Vec14* other); /* gsynth: defined below */
-typedef struct { int a; int b; } Pair;
-typedef struct { char pad[0xC]; unsigned char flag; } Tail;
-typedef struct {
+typedef struct Pair { int a; int b; } Pair;
+typedef struct Tail { char pad[0xC]; unsigned char flag; } Tail;
+typedef struct Obj {
     unsigned char kind;
     char pad[3];
     Pair pairs[7];

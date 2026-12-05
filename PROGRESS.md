@@ -1,6 +1,19 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-04, prototype normalization and names)
+## Latest verified snapshot (2026-12-04, struct tagging and names)
+
+6,330 tagged struct typedefs (with 70 remapped data anchors) and 236
+recovered function names retain **86 more reductions: 4,340 -> 4,254
+units** (684 fewer than the original 4,938): human -11, medius -6, humanIk
+and ska -5 each, ten modules -2 each and 41 single reductions. The image
+keeps retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match, and data stays 339,640 /
+339,664. Layout: 88 complete modules (8 new: DisableMsg,
+guiScrollBarWidget, hoglist, message, GuiDossiers, GuiRanks, NetNPCMsgs,
+gameOptions), no moves. See the
+[December 4 handoff](docs/COPILOT_HANDOFF_2026-12-04.md).
+## Previous verified snapshot (2026-12-04, prototype normalization and names)
 
 483 recovered function names, 379 normalized cross-file prototypes and a
 C++-mode forward-declaration wrap in the merger retain **52 more reductions:

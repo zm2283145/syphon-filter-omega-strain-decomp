@@ -7,7 +7,7 @@
 /* merge_units: begin func_00232120 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int x0; unsigned char x4; } FxEnt232120;
+typedef struct FxEnt232120 { int x0; unsigned char x4; } FxEnt232120;
 extern FxEnt232120 SpecFxTable[];
 extern int SfxParticleEffect_int_cMatrixR(int);
 static inline FxEnt232120* GetFx232120(int id) {

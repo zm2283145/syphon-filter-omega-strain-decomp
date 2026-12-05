@@ -20,7 +20,7 @@ int stubDecode(void) {
 
 /* merge_units: begin medius_2DCA70 */
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
-typedef struct { unsigned char b0, b1, b2, b3; int f4; int f8; int fC; } M2DCA70;
+typedef struct M2DCA70 { unsigned char b0, b1, b2, b3; int f4; int f8; int fC; } M2DCA70;
 extern int D_00598420;
 extern int NetGetConnInfo(unsigned int, void **);
 extern int NetGetClientInfo(unsigned int, unsigned int, void **);
@@ -124,7 +124,7 @@ int NetISetBufferSize(int a0, int a1) {
 /* merge_units: end medius_2DCD20 */
 
 /* merge_units: begin func_002DCD48 */
-typedef struct { unsigned int v[100]; } A2DCD48;
+typedef struct A2DCD48 { unsigned int v[100]; } A2DCD48;
 #if 0 /* merge_units */
 extern int NetGetClientPingInfo(unsigned int, A2DCD48 **);
 #endif /* merge_units */
@@ -160,7 +160,7 @@ int NetIGetAverageDelayToClient(unsigned int *out, unsigned int idx)
 /* merge_units: end func_002DCD48 */
 
 /* merge_units: begin func_002DCE20 */
-typedef struct { unsigned int v[100]; unsigned int n; } T2DCE20;
+typedef struct T2DCE20 { unsigned int v[100]; unsigned int n; } T2DCE20;
 #if 0 /* merge_units */
 extern int NetGetClientPingInfo(unsigned int, T2DCE20 **);
 #endif /* merge_units */

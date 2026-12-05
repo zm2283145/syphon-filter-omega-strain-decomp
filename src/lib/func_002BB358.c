@@ -1,5 +1,5 @@
 /* Scale x by the num/den ratio of record i, then forward to func_002BB300. */
-typedef struct {
+typedef struct Rec2BB358 {
     int pad[10];
     unsigned short pad2;
     unsigned short num;

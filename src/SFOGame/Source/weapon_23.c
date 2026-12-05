@@ -15,9 +15,9 @@
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
 
-typedef struct { void* vt; char pad[0x1C]; unsigned char flag; char pad21[0x57]; char m78[0x9C]; char m114[0xBC]; } Msg_4BA0;
-typedef struct { char pad[0x48]; char m48[0x9C]; char mE4[0xAC]; } Req_4BA0;
-typedef struct { char pad[0x88]; int src; char pad8C[0x38]; int snd[6]; } S_4BA0;
+typedef struct Msg_4BA0 { void* vt; char pad[0x1C]; unsigned char flag; char pad21[0x57]; char m78[0x9C]; char m114[0xBC]; } Msg_4BA0;
+typedef struct Req_4BA0 { char pad[0x48]; char m48[0x9C]; char mE4[0xAC]; } Req_4BA0;
+typedef struct S_4BA0 { char pad[0x88]; int src; char pad8C[0x38]; int snd[6]; } S_4BA0;
 extern char D_004DADF0[];
 extern char g_Game[];
 void cSndFx_ctor_int_charP_cGOBJP_int(Req_4BA0* r, int a, int id, int b, int c);

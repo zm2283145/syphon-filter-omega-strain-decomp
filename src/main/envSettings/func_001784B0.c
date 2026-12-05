@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { int unk0; int list4; int value8; int countC; } Container;
+typedef struct Container { int unk0; int list4; int value8; int countC; } Container;
 extern void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(int* out, Container* self, int* value, int** list);
 
 /* Clears the count and calls std_list_deleter_voidPtr_erase_listdeleter_listdeleter with the stored value and list head. */

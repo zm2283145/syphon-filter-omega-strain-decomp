@@ -26,8 +26,8 @@ static inline void merge_flush_func_00272CC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00272CD0 */
 #pragma push /* merge_units */
-typedef struct { int pad[3]; int key; } Node2CD0;
-typedef struct { char pad[0x34]; Node2CD0* node; int key; } Obj2CD0;
+typedef struct Node2CD0 { int pad[3]; int key; } Node2CD0;
+typedef struct Obj2CD0 { char pad[0x34]; Node2CD0* node; int key; } Obj2CD0;
 Node2CD0* cHudTargetManager_GetWaypoint(Obj2CD0* o) {
     Node2CD0* n = o->node;
     unsigned char ok = 1;

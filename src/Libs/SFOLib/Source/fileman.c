@@ -60,8 +60,8 @@ extern "C" int cFileMan_OpenFile(S36D680* o)
 
 /* merge_units: begin func_0036D880 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14C]; unsigned char a14C; } C36D880;
-typedef struct { unsigned int flags; char pad[0x94]; C36D880* a98; } S36D880;
+typedef struct C36D880 { char pad[0x14C]; unsigned char a14C; } C36D880;
+typedef struct S36D880 { unsigned int flags; char pad[0x94]; C36D880* a98; } S36D880;
 int cFileMan_IsClientMemAllocated(S36D880* o)
 {
     if (o->flags & 2) {
@@ -76,7 +76,7 @@ int cFileMan_IsClientMemAllocated(S36D880* o)
 
 /* merge_units: begin func_0036D8E0 */
 #pragma push /* merge_units */
-typedef struct { unsigned int flags; char pad[0x94]; char* a98; } S36D8E0;
+typedef struct S36D8E0 { unsigned int flags; char pad[0x94]; char* a98; } S36D8E0;
 extern int cFileIO_IsReadDone(char* p);
 int cFileMan_IsReadDone(S36D8E0* o)
 {
@@ -95,7 +95,7 @@ int cFileMan_IsReadDone(S36D8E0* o)
 #pragma push /* merge_units */
 extern int cHogFile_Stream_int_voidP_bool(void* target, int id, int value, int flag);
 
-typedef struct { unsigned int flags; char pad[0x80]; short id; char pad2[0x12]; void* target; } Obj;
+typedef struct Obj { unsigned int flags; char pad[0x80]; short id; char pad2[0x12]; void* target; } Obj;
 
 /* If flag bit 1 is set, forwards *value to the target and returns true. */
 unsigned char cFileMan_Stream(Obj* self, int* value)
@@ -113,8 +113,8 @@ unsigned char cFileMan_Stream(Obj* self, int* value)
 /* merge_units: begin func_0036D990 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char* p0; int p4; char* p8; unsigned char c; } H36D990;
-typedef struct { unsigned int flags; char pad[0x80]; short idx; H36D990 h; char* a98; } S36D990;
+typedef struct H36D990 { char* p0; int p4; char* p8; unsigned char c; } H36D990;
+typedef struct S36D990 { unsigned int flags; char pad[0x80]; short idx; H36D990 h; char* a98; } S36D990;
 extern "C" {
 int cFileIO_Read_charP_int_int(void* f, void* buf, int size, int off);
 #if 0 /* merge_units */
@@ -176,9 +176,9 @@ extern "C" int cFileMan_Read_charPP_int(S36D990* o, char** out, int size)
 
 /* merge_units: begin func_0036DC60 */
 #pragma push /* merge_units */
-typedef struct { char* p0; int p4; char* p8; unsigned char c; } H36DC60;
-typedef struct { char pad[0x14C]; unsigned char mode; } D36DC60;
-typedef struct { unsigned int flags; char pad[0x80]; short idx; H36DC60 h; char* a98; } S36DC60;
+typedef struct H36DC60 { char* p0; int p4; char* p8; unsigned char c; } H36DC60;
+typedef struct D36DC60 { char pad[0x14C]; unsigned char mode; } D36DC60;
+typedef struct S36DC60 { unsigned int flags; char pad[0x80]; short idx; H36DC60 h; char* a98; } S36DC60;
 int cFileIO_Read_void(void*, void*);
 char* cHogFile_GetStream(void*);
 void cHogFile_Stream_int_bool(void*, int, int);
@@ -211,7 +211,7 @@ char* cFileMan_Read_void(S36DC60* o)
 
 /* merge_units: begin func_0036DD80 */
 #pragma push /* merge_units */
-typedef struct { unsigned int flags; char pad[0x94]; char* a98; } S36DD80;
+typedef struct S36DD80 { unsigned int flags; char pad[0x94]; char* a98; } S36DD80;
 char* func_0036DD80(S36DD80* o)
 {
     if (o->flags & 2) return o->a98 + 0x80;
@@ -290,8 +290,8 @@ void cFileMan_Close(FileManEntry* entry) {
 
 /* merge_units: begin func_0036DEF0 */
 #pragma push /* merge_units */
-typedef struct { char p0[0x14C]; unsigned char ready; } Y36DEF0;
-typedef struct { unsigned int flags; char p4[0x80]; short h84; char p86[0x12]; Y36DEF0* y; } X36DEF0;
+typedef struct Y36DEF0 { char p0[0x14C]; unsigned char ready; } Y36DEF0;
+typedef struct X36DEF0 { unsigned int flags; char p4[0x80]; short h84; char p86[0x12]; Y36DEF0* y; } X36DEF0;
 extern short cHogFile_GetBlockIndex(Y36DEF0* y, void* p, int z);
 #if 0 /* merge_units */
 extern int cFileMan_OpenFile(X36DEF0* x);
@@ -321,7 +321,7 @@ int cFileMan_Open(X36DEF0* x)
 
 /* merge_units: begin func_0036DFB0 */
 #pragma push /* merge_units */
-typedef struct { unsigned int flags; char name[0x80]; char pad[0x14]; char* a98; } F36DFB0;
+typedef struct F36DFB0 { unsigned int flags; char name[0x80]; char pad[0x14]; char* a98; } F36DFB0;
 char* strncpy(char*, const char*, unsigned int);
 static inline int Kind(F36DFB0* f)
 {
@@ -360,7 +360,7 @@ int cFileMan_EncodeFilename_charP_cFileManR(F36DFB0* d, const char* name, F36DFB
 
 /* merge_units: begin func_0036E140 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Hog_36E1B0 {
     unsigned int flags;
     char name[0x94];
     int f98;
@@ -415,7 +415,7 @@ void cFileIO_dtor(void* p, int n);
 
 void operator_delete(void* p);
 }
-typedef struct { int flags; char pad4[0x94]; void* p98; } F8Obj_36E;
+typedef struct F8Obj_36E { int flags; char pad4[0x94]; void* p98; } F8Obj_36E;
 extern "C" F8Obj_36E* cFileMan_dtor(F8Obj_36E* o, short del)
 {
     if (o) {

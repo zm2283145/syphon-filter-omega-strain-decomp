@@ -1,4 +1,4 @@
-typedef struct { int a; int b; int id; } NetObj_690;
+typedef struct NetObj_690 { int a; int b; int id; } NetObj_690;
 extern int sceInetControl(void *cd, int *buf, int a, int b, void *data, int len);
 int sceBInetControl(void *cd, int *buf, NetObj_690 *p, int b, void *data, int len)
 {

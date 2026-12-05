@@ -227,7 +227,7 @@ static inline void merge_flush_func_003ED880(void) {} /* merge_units */
 
 /* merge_units: begin func_003EE360 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } Vec4_003EE360;
+typedef struct Vec4_003EE360 { float x, y, z, w; } Vec4_003EE360;
 typedef struct Node_003EE360 {
     char pad00[0x6E];
     unsigned short count;

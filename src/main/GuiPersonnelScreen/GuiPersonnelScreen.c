@@ -40,9 +40,9 @@ static inline void merge_flush_func_00356820(void) {} /* merge_units */
 
 /* merge_units: begin func_00356850 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x14]; unsigned short flags; } W356850;
-typedef struct { char pad[0x50]; W356850 *w50; W356850 *w54; W356850 *w58; W356850 *w5C; char pad2[4]; int x64; int x68; } S356850;
-typedef struct { char pad[0x25C]; int f25C; } Cfg356850;
+typedef struct W356850 { char pad[0x14]; unsigned short flags; } W356850;
+typedef struct S356850 { char pad[0x50]; W356850 *w50; W356850 *w54; W356850 *w58; W356850 *w5C; char pad2[4]; int x64; int x68; } S356850;
+typedef struct Cfg356850 { char pad[0x25C]; int f25C; } Cfg356850;
 extern Cfg356850 *D_004FFC04;
 char D_004BB2E8[] = "0_%d_%d.tdx";
 char D_004BB2F8[] = "AB_SPECIAL_%d";

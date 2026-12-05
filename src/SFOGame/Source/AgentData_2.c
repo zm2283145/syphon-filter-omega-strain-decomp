@@ -9,7 +9,7 @@
 #include "types.h"
 
 typedef union ScriptArg { int i; float f; void* p; unsigned char b; } ScriptArg;
-typedef struct { int p0, p4; int stats[1]; } A2FCA0;
+typedef struct A2FCA0 { int p0, p4; int stats[1]; } A2FCA0;
 static inline void Set2FCA0(A2FCA0* s, int i, int v) { s->stats[i] = v; }
 #pragma opt_propagation off
 int Script_cAgentData_SetStat(ScriptArg* args)
@@ -26,7 +26,7 @@ static inline void merge_flush_func_0032FCA0(void) {} /* merge_units */
 
 /* merge_units: begin func_0032FCD0 */
 #pragma push /* merge_units */
-typedef struct { int p0, p4; int stats[18]; int level[1]; } A2FCD0;
+typedef struct A2FCD0 { int p0, p4; int stats[18]; int level[1]; } A2FCD0;
 int Script_cAgentData_AddScore(ScriptArg* args)
 {
     A2FCD0* self;
@@ -81,7 +81,7 @@ static inline void merge_flush_func_0032FD30(void) {} /* merge_units */
 
 /* merge_units: begin func_0032FD70 */
 #pragma push /* merge_units */
-typedef struct { int key; int a; char b; int c; int d; int e; } Medal;
+typedef struct Medal { int key; int a; char b; int c; int d; int e; } Medal;
 extern int nGlobalization_GetStringIndex(const char* name);
 
 /* Medal constructor: resolves the name key and stores the fields; id is 10000 + index. */
@@ -176,7 +176,7 @@ static inline void merge_flush_func_0032FE00(void) {} /* merge_units */
 
 /* merge_units: begin func_0032FF50 */
 #pragma push /* merge_units */
-typedef struct { int name; int unk4; int desc; int value; int id; int extra; } Rec0032FF50;
+typedef struct Rec0032FF50 { int name; int unk4; int desc; int value; int id; int extra; } Rec0032FF50;
 #if 0 /* merge_units */
 extern int nGlobalization_GetStringIndex(int key);
 #endif /* merge_units */
@@ -275,7 +275,7 @@ static inline void merge_flush_func_0032FFD0(void) {} /* merge_units */
 
 /* merge_units: begin func_00330110 */
 #pragma push /* merge_units */
-typedef struct { void* buffer; int unk4; int index; int unkC; char pad[4]; int unk14; } Obj330;
+typedef struct Obj330 { void* buffer; int unk4; int index; int unkC; char pad[4]; int unk14; } Obj330;
 
 extern void* g_WeaponDatabase;
 extern char* cWeaponDB_GetEntry(void* p);
@@ -305,7 +305,7 @@ static inline void merge_flush_func_00330110(void) {} /* merge_units */
 
 /* merge_units: begin func_00330180 */
 #pragma push /* merge_units */
-typedef struct { int text; int unk4; int unk8; int unkC; int unk10; int unk14; } ObjectiveRow_00330180;
+typedef struct ObjectiveRow_00330180 { int text; int unk4; int unk8; int unkC; int unk10; int unk14; } ObjectiveRow_00330180;
 #if 0 /* merge_units */
 extern int nGlobalization_GetStringIndex(const char* key);
 #endif /* merge_units */
@@ -333,8 +333,8 @@ static inline void merge_flush_func_00330180(void) {} /* merge_units */
 
 /* merge_units: begin func_003301E0 */
 #pragma push /* merge_units */
-typedef struct { int pad[4]; int level; } E301E0;
-typedef struct { int a; int count; } T301E0;
+typedef struct E301E0 { int pad[4]; int level; } E301E0;
+typedef struct T301E0 { int a; int count; } T301E0;
 extern int D_00532B34;
 extern E301E0* D_00532B38;
 #if 0 /* merge_units */
@@ -381,11 +381,11 @@ static inline void merge_flush_func_00330280(void) {} /* merge_units */
 
 /* merge_units: begin func_003302A0 */
 #pragma push /* merge_units */
-typedef struct { int idx; int hash; } Col;
-typedef struct { int a; int count; Col *data; char owns; } ColVec;
-typedef struct { char name[16]; int val; } Ent;
-typedef struct { int a; int count; Ent *data; } EntVec;
-typedef struct { int d[0x2A]; } FEnt;
+typedef struct Col { int idx; int hash; } Col;
+typedef struct ColVec { int a; int count; Col *data; char owns; } ColVec;
+typedef struct Ent { char name[16]; int val; } Ent;
+typedef struct EntVec { int a; int count; Ent *data; } EntVec;
+typedef struct FEnt { int d[0x2A]; } FEnt;
 extern EntVec D_00532B30;
 extern char D_004B9280[];
 extern void *cFileMan_ctor_void(void *);
@@ -783,8 +783,8 @@ static inline void merge_flush_func_003309C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00330AA0 */
 #pragma push /* merge_units */
-typedef struct { int key; int value; char pad8[0x10]; } Row330;
-typedef struct { Row330* p; } It330;
+typedef struct Row330 { int key; int value; char pad8[0x10]; } Row330;
+typedef struct It330 { Row330* p; } It330;
 #if 0 /* merge_units */
 extern char D_005329F0[];
 #endif /* merge_units */
@@ -991,7 +991,7 @@ static inline void merge_flush_func_00330D10(void) {} /* merge_units */
 extern unsigned char* D_005061D0;
 static inline short R16_330E40(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
 static inline int R32_330E40(void) { unsigned short lo = R16_330E40(); return lo + ((unsigned short)R16_330E40() << 16); }
-typedef struct { char p0[8]; int f[31]; char p84[0xB70 - 0x84]; unsigned char done; } T330E40;
+typedef struct T330E40 { char p0[8]; int f[31]; char p84[0xB70 - 0x84]; unsigned char done; } T330E40;
 void cAgentData_NetUnpackStats(T330E40* t) {
     int i;
     i = 14; do { t->f[i] = R32_330E40(); i++; } while (i < 31);
@@ -1006,7 +1006,7 @@ static inline void merge_flush_func_00330E40(void) {} /* merge_units */
 #pragma push /* merge_units */
 static inline void W16_00330F00(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
 static inline void W32_00330F00(int v) { W16_00330F00((unsigned short)v); W16_00330F00(v >> 16); }
-typedef struct { char pad[8]; int v[31]; } S_00330F00;
+typedef struct S_00330F00 { char pad[8]; int v[31]; } S_00330F00;
 void cAgentData_NetPackStats(S_00330F00* p) {
     int i;
     for (i = 14; i < 31; i++) {
@@ -1028,8 +1028,8 @@ extern void cAgentData_StartLevel(void* p, int a);
 static inline short R16_003314F0(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
 static inline int R32_003314F0(void) { unsigned short lo = R16_003314F0(); return lo + ((unsigned short)R16_003314F0() << 16); }
 static inline float RF_003314F0(void) { int i = R32_003314F0(); return *(float*)&i; }
-typedef struct { int v; char pad[0x1C]; } E_003314F0;
-typedef struct {
+typedef struct E_003314F0 { int v; char pad[0x1C]; } E_003314F0;
+typedef struct S_003314F0 {
     char pad0[8]; int v[31]; int w[17]; int count; E_003314F0* e; int pad_d0; float f;
     char padd8[0x8AC - 0xD8]; char s0[16]; char s1[16]; char s2[16];
     char pad8dc[0xB70 - 0x8DC]; unsigned char done; char padb71[3]; unsigned char flag;

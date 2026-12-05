@@ -15,7 +15,7 @@ extern "C" {
 }
 struct Ctl_E730 { VPAD16(a) VPAD2(b) VPAD1(c) virtual int isNet(); };
 struct Ent_E730 { char pad[0xC]; unsigned int h; char pad10[0x48]; Ctl_E730* ctl; };
-typedef struct { char* vt; char pad[0x18]; int f1C; signed char f20; char pad21[0xF]; } Msg_E730;
+typedef struct Msg_E730 { char* vt; char pad[0x18]; int f1C; signed char f20; char pad21[0xF]; } Msg_E730;
 extern "C" {
 extern char D_00586170[];
 extern "C" void cMessage_getSOBJClassId();
@@ -101,7 +101,7 @@ static inline void merge_flush_func_0045E8C0(void) {} /* merge_units */
 extern "C" {}
 struct Ctl_E930 { VPAD16(a) VPAD2(b) VPAD1(c) virtual int isNet(); };
 struct Ent_E930 { char pad[0xC]; unsigned int h; char pad10[0x48]; Ctl_E930* ctl; };
-typedef struct { char* vt; char pad[0x18]; int f1C; signed char f20; char pad21[3]; int key; int flag; char pad2C[4]; } Msg_E930;
+typedef struct Msg_E930 { char* vt; char pad[0x18]; int f1C; signed char f20; char pad21[3]; int key; int flag; char pad2C[4]; } Msg_E930;
 extern "C" {
 extern char D_00586158[];
 extern char D_004E1680[];

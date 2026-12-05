@@ -1,8 +1,8 @@
-typedef struct { int x8; int xC; int x10; int x14; } Sub;
-typedef struct { int used; int sock; Sub s; int x18; } SBBBB0;
-typedef struct { int x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24; } PBBBB0;
-typedef struct { int a; void *b; } LBBBB0;
-typedef struct { int gen; int x4; int x8; } E2BB520;
+typedef struct Sub { int x8; int xC; int x10; int x14; } Sub;
+typedef struct SBBBB0 { int used; int sock; Sub s; int x18; } SBBBB0;
+typedef struct PBBBB0 { int x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24; } PBBBB0;
+typedef struct LBBBB0 { int a; void *b; } LBBBB0;
+typedef struct E2BB520 { int gen; int x4; int x8; } E2BB520;
 extern SBBBB0 D_00518A08[];
 extern PBBBB0 D_00518A40;
 extern char D_0051AAC0[];

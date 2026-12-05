@@ -65,10 +65,10 @@ struct C_432230 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual int v15();
 };
-typedef struct { char pad[0x58]; C_432230* f58; } Obj_432230;
-typedef struct { int id; unsigned char b4; unsigned char b5; unsigned char b6; unsigned char b7; unsigned char b8; unsigned char b9; char padA[6]; } T_432230;
-typedef struct { int f0; int f4; char pad8[0x14]; T_432230* f1C; } P_432230;
-typedef struct { int x; } L_432230;
+typedef struct Obj_432230 { char pad[0x58]; C_432230* f58; } Obj_432230;
+typedef struct T_432230 { int id; unsigned char b4; unsigned char b5; unsigned char b6; unsigned char b7; unsigned char b8; unsigned char b9; char padA[6]; } T_432230;
+typedef struct P_432230 { int f0; int f4; char pad8[0x14]; T_432230* f1C; } P_432230;
+typedef struct L_432230 { int x; } L_432230;
 extern "C" {
 #if 0 /* merge_units */
 extern unsigned char D_00582778;

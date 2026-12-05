@@ -154,27 +154,27 @@ DEFINE_BASE_DTOR_CHAIN(cArray_charPtr_dtor_void_4, std_vector_imp_charPtr_1_dtor
 #pragma pop /* merge_units */
 /* merge_units: end cArray_charPtr_dtor_void_4 */
 
-/* merge_units: begin func_00293440 */
+/* merge_units: begin std_vector_imp_charPtr_1_dtor_void_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "buf_holder_dtor.h"
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR_SHALLOW(func_00293440)
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_charPtr_1_dtor_void_3)
 #pragma pop /* merge_units */
-/* merge_units: end func_00293440 */
+/* merge_units: end std_vector_imp_charPtr_1_dtor_void_3 */
 
-/* merge_units: begin func_00293530 */
+/* merge_units: begin std_vector_charPtr_dtor_void_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_00293530)
+DEFINE_BUF_HOLDER_DTOR(std_vector_charPtr_dtor_void_3)
 #pragma pop /* merge_units */
-/* merge_units: end func_00293530 */
+/* merge_units: end std_vector_charPtr_dtor_void_3 */
 
-/* merge_units: begin func_00293620 */
+/* merge_units: begin std_vector_charPtr_opIndex_uint_3 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -185,11 +185,11 @@ DEFINE_BUF_HOLDER_DTOR(func_00293530)
 
 extern void cGameFrontEnd_LobbyCallback(int, int);
 
-int* func_00293620(PtrVec* v, int i) {
+int* std_vector_charPtr_opIndex_uint_3(PtrVec* v, int i) {
     return v->data + i;
 }
 
-Rel* func_00293630(Rel* r) {
+Rel* std_vector_charPtr_ctor_void_3(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -200,11 +200,11 @@ void tempCallback(void) {
     cGameFrontEnd_LobbyCallback(0, 0);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_00293620 */
+/* merge_units: end std_vector_charPtr_opIndex_uint_3 */
 
 /* merge_units: begin func_00293660 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x78]; float t; } S293660;
+typedef struct S293660 { char pad[0x78]; float t; } S293660;
 #if 0 /* merge_units */
 extern void GuiAgentDirectoryWidget_UpdateNameList(S293660*);
 #endif /* merge_units */

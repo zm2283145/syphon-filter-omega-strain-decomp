@@ -9,7 +9,7 @@
 #include "types.h"
 #include "word_fill_range.h"
 
-typedef struct { int n; int a[64]; } FA_00163330;
+typedef struct FA_00163330 { int n; int a[64]; } FA_00163330;
 static const unsigned int dat_0048A000[2] = { 0x0, 0x0 };
 static inline void fill_00163330(FA_00163330 *s, int n, int *v) {
     int i;
@@ -214,7 +214,7 @@ extern void * const D_004D9730[];
 extern void * const D_004D9740[];
 extern void * const D_004D9750[];
 extern void operator_delete(void* p);
-typedef struct { void* vt; } V_3680;
+typedef struct V_3680 { void* vt; } V_3680;
 V_3680* cPriorityQueue_cNodeIndex_dtor(V_3680* self, short flag)
 {
     if (self) {
@@ -251,7 +251,7 @@ static inline void merge_flush_func_00163680(void) {} /* merge_units */
 
 /* merge_units: begin func_00163730 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; void* vt10; void* vt14; char pad18[8]; void* vt20; char pad24[0xC]; char arr[4]; } S_3730;
+typedef struct S_3730 { char pad[0x10]; void* vt10; void* vt14; char pad18[8]; void* vt20; char pad24[0xC]; char arr[4]; } S_3730;
 
 
 

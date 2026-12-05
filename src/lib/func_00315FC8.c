@@ -1,5 +1,5 @@
-typedef struct { unsigned int hdr; int len; char data[504]; } E315FC8;
-typedef struct { unsigned int cur; int x4; int count; E315FC8 e[64]; } S315FC8;
+typedef struct E315FC8 { unsigned int hdr; int len; char data[504]; } E315FC8;
+typedef struct S315FC8 { unsigned int cur; int x4; int count; E315FC8 e[64]; } S315FC8;
 int GetVDataBytes(S315FC8 *s)
 {
     unsigned int first = 0;

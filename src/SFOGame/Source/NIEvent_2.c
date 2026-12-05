@@ -422,8 +422,8 @@ static inline void merge_flush_func_00239590(void) {}
 
 /* merge_units: begin func_002395A0 */
 #pragma push /* merge_units */
-typedef struct { char data[0x9C]; } SubObj;
-typedef struct {
+typedef struct SubObj { char data[0x9C]; } SubObj;
+typedef struct Event {
     void* vtable;          /* +0x00 */
     char pad04[0x20 - 4];
     unsigned char flag;    /* +0x20 */
@@ -571,7 +571,7 @@ static inline void merge_flush_func_00239610(void) {}
 
 /* merge_units: begin func_00239780 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct Msg00239780 {
     void* vtable;
     char pad04[0x1C];
     char b20;
@@ -707,7 +707,7 @@ static inline void merge_flush_func_002397F0(void) {}
 
 /* merge_units: begin func_00239960 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xC]; float c; float d; float a; float b; } S239960;
+typedef struct S239960 { char pad[0xC]; float c; float d; float a; float b; } S239960;
 extern void Blast_Prepare(int, int, int, int, int, int, float, float, float);
 void cBlastFXKey_Execute(S239960* s, int x)
 {

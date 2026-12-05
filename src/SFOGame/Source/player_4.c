@@ -46,11 +46,11 @@ static inline void merge_flush_func_00176060(void) {}
 /* merge_units: begin func_00176110 */
 #pragma push /* merge_units */
 #pragma global_optimizer off
-typedef struct { int a0; int a4; int id; int ac; } Slot_P;
-typedef struct { Slot_P s[8]; char pad[4]; unsigned char cur; } Inv_P;
-typedef struct { char pad[0x4C]; int kind; char pad2[0x3524 - 0x50]; Inv_P* inv; } Plr_P;
-typedef struct { char pad[0x30]; Plr_P* ctl; } GObj_P;
-typedef struct { char pad[0x6A4]; Plr_P* player; } Game_P;
+typedef struct Slot_P { int a0; int a4; int id; int ac; } Slot_P;
+typedef struct Inv_P { Slot_P s[8]; char pad[4]; unsigned char cur; } Inv_P;
+typedef struct Plr_P { char pad[0x4C]; int kind; char pad2[0x3524 - 0x50]; Inv_P* inv; } Plr_P;
+typedef struct GObj_P { char pad[0x30]; Plr_P* ctl; } GObj_P;
+typedef struct Game_P { char pad[0x6A4]; Plr_P* player; } Game_P;
 extern Game_P* g_Hud;
 static inline Plr_P* AsPlayer(GObj_P* o) { Plr_P* p = o->ctl; if (p && p->kind == g_HumanActorClassKey) return p; return 0; }
 static inline int ActiveId(Inv_P* inv) { unsigned char c = inv->cur; if (c != 6) return inv->s[c].id; return -1; }
@@ -98,7 +98,7 @@ static inline void merge_flush_func_00176160(void) {}
 
 /* merge_units: begin func_001761A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x6A4]; void* player; } Game_P_001761A0;
+typedef struct Game_P_001761A0 { char pad[0x6A4]; void* player; } Game_P_001761A0;
 #if 0 /* merge_units */
 extern Game_P_001761A0* g_Hud;
 #endif /* merge_units */
@@ -149,7 +149,7 @@ static inline void merge_flush_func_001761E0(void) {}
 
 /* merge_units: begin func_00176220 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x6A4]; void* player; } Game_P_00176220;
+typedef struct Game_P_00176220 { char pad[0x6A4]; void* player; } Game_P_00176220;
 #if 0 /* merge_units */
 extern Game_P_00176220* g_Hud;
 #endif /* merge_units */
@@ -195,16 +195,16 @@ void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void cBackpack_AutoPickup(void* o, void* c);
 void* cPickupMenu_ctor(void* p, void* s, void* o, void* c, int a, int b);
 }
-typedef struct { void* first; } L_62C0;
-typedef struct { char pad[0x54]; L_62C0* list; } Game_62C0;
+typedef struct L_62C0 { void* first; } L_62C0;
+typedef struct Game_62C0 { char pad[0x54]; L_62C0* list; } Game_62C0;
 #if 0 /* merge_units */
 extern "C" Game_62C0* g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(Game_62C0 **)&g_Hud) /* merge_units */
 
 
-typedef struct { char pad[0x2F2]; unsigned char flag; } Obj_62C0;
-typedef struct {
+typedef struct Obj_62C0 { char pad[0x2F2]; unsigned char flag; } Obj_62C0;
+typedef struct S_62C0 {
     char pad[0x30]; void* ctl;
     char pad2[0x178 - 0x34]; void* fx; unsigned char on;
     char pad3[0x184 - 0x17D]; int x184;
@@ -334,7 +334,7 @@ static inline void merge_flush_func_00176540(void) {} /* merge_units */
 
 /* merge_units: begin func_00176590 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x1AC]; float f1AC; } A2P176;
+typedef struct A2P176 { char pad[0x1AC]; float f1AC; } A2P176;
 void cPlayer_v1E(A2P176* p, float x) {
     if (!(x <= p->f1AC)) p->f1AC = x;
 }
@@ -345,7 +345,7 @@ static inline void merge_flush_func_00176590(void) {}
 
 /* merge_units: begin func_001765B0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; char* obj; char pad2[0x1A8 - 0x34]; float maxv; } S1765B0;
+typedef struct S1765B0 { char pad[0x30]; char* obj; char pad2[0x1A8 - 0x34]; float maxv; } S1765B0;
 #if 0 /* merge_units */
 extern int g_Hud;
 #endif /* merge_units */
@@ -486,7 +486,7 @@ static inline void merge_flush_func_00176660(void) {}
 
 /* merge_units: begin func_00176E60 */
 #pragma push /* merge_units */
-typedef struct { int a; int b; void* vt; } S_6E60;
+typedef struct S_6E60 { int a; int b; void* vt; } S_6E60;
 extern void operator_delete(void* p);
 S_6E60* cCBData_dtor(S_6E60* self, short flag)
 {

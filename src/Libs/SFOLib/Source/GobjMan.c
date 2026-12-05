@@ -151,8 +151,8 @@ static inline void merge_flush_func_0040AFE0(void) {} /* merge_units */
 
 /* merge_units: begin func_0040B000 */
 #pragma push /* merge_units */
-typedef struct { char d[0x124]; } RB000;
-typedef struct { int m0; unsigned int size; RB000* data; } VB000;
+typedef struct RB000 { char d[0x124]; } RB000;
+typedef struct VB000 { int m0; unsigned int size; RB000* data; } VB000;
 extern void cMaterialProperties_dtor(RB000* r, short del);
 /* Destroys every record and sets the size to zero. */
 void std_vector_deleter_cMaterialProperties_clear(VB000* v) {

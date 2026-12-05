@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin medius_3235B8 */
-typedef struct { char pad[0x30]; int f30; int f34; } Obj3235B8;
+typedef struct Obj3235B8 { char pad[0x30]; int f30; int f34; } Obj3235B8;
 typedef int (*CopyFn3235B8)(void* dst, void* src, int n);
 extern CopyFn3235B8 D_004E1D40;
 #if 0 /* merge_units */
@@ -25,7 +25,7 @@ int VU0Restore(Obj3235B8* o)
 /* merge_units: end medius_3235B8 */
 
 /* merge_units: begin medius_323620 */
-typedef struct { char pad[0x30]; int f30; int f34; } ScfObj_620;
+typedef struct ScfObj_620 { char pad[0x30]; int f30; int f34; } ScfObj_620;
 int VU0CheckStores(ScfObj_620 *o)
 {
     if (o != 0 && o->f30 != 0 && o->f34 != 0) return 0;

@@ -1,8 +1,8 @@
-typedef struct {
+typedef struct NcSock {
     int mode; unsigned char kind; char pad5; unsigned short id; char pad8[0x40];
     unsigned int size50; unsigned int size4C; int q50[6]; int q68[7];
 } NcSock;
-typedef struct {
+typedef struct NcConn {
     unsigned short id; short pad2; unsigned int kind; char pad8[0x70]; NcSock *sock[2];
 } NcConn;
 extern unsigned char D_004908EC;

@@ -79,15 +79,15 @@ static inline void merge_flush_func_0035EEF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035EEF0 */
 
-/* merge_units: begin func_0035EF90 */
+/* merge_units: begin std_vector_imp_cSkaSwitchValue_erase_6 */
 #pragma push /* merge_units */
 #include "pod8_vector_erase.h"
 
 /* Erase a range from a vector of 8-byte elements. */
-DEFINE_POD8_VECTOR_ERASE(func_0035EF90)
+DEFINE_POD8_VECTOR_ERASE(std_vector_imp_cSkaSwitchValue_erase_6)
 static inline void merge_flush_func_0035EF90(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035EF90 */
+/* merge_units: end std_vector_imp_cSkaSwitchValue_erase_6 */
 
 /* merge_units: begin func_0035F0F0 */
 #pragma push /* merge_units */
@@ -117,7 +117,7 @@ void std_swap_vectordeleterR_vectordeleterR_66(PtrVec* a, PtrVec* b) {
     }
 }
 
-void func_0035F570(char* self) {
+void Vector_Clear_35F570(char* self) {
     *(int*)(self + 4) = 0;
 }
 static inline void merge_flush_func_0035F530(void) {} /* merge_units */
@@ -147,16 +147,16 @@ static inline void merge_flush_func_0035F6B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_deleter_cSkaSliderValue_dtor_7 */
 
-/* merge_units: begin func_0035F730 */
+/* merge_units: begin opDelete_cSkaSliderValueP_int_bool_charP_etc_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "guarded_destroy_release.h"
 
 /* Destroy and free an allocation under the allocator guard. */
-DEFINE_GUARDED_DESTROY_RELEASE(func_0035F730, cSplinedMotion_Scalar0To1_dtor)
+DEFINE_GUARDED_DESTROY_RELEASE(opDelete_cSkaSliderValueP_int_bool_charP_etc_7, cSplinedMotion_Scalar0To1_dtor)
 static inline void merge_flush_func_0035F730(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035F730 */
+/* merge_units: end opDelete_cSkaSliderValueP_int_bool_charP_etc_7 */
 
 /* merge_units: begin std_vector_deleter_cSkaSwitchValue_dtor_2 */
 #pragma push /* merge_units */
@@ -169,7 +169,7 @@ static inline void merge_flush_func_0035F810(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_deleter_cSkaSwitchValue_dtor_2 */
 
-/* merge_units: begin func_0035F900 */
+/* merge_units: begin std_vector_deleter_cSkaSwitchValue_clear_6 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -178,12 +178,12 @@ static inline void merge_flush_func_0035F810(void) {} /* merge_units */
  */
 
 
-void func_0035F900(char* self) {
+void std_vector_deleter_cSkaSwitchValue_clear_6(char* self) {
     *(int*)(self + 4) = 0;
 }
 static inline void merge_flush_func_0035F900(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035F900 */
+/* merge_units: end std_vector_deleter_cSkaSwitchValue_clear_6 */
 
 /* merge_units: begin std_vector_deleter_cSkaSliderValue_clear_7 */
 #pragma push /* merge_units */
@@ -192,8 +192,8 @@ static inline void merge_flush_func_0035F900(void) {} /* merge_units */
 #include "guarded_new.h"
 #pragma pop
 
-typedef struct { char pad[0x3C]; } G7E35;
-typedef struct { int pad; int count; G7E35* data; } G7V35;
+typedef struct G7E35 { char pad[0x3C]; } G7E35;
+typedef struct G7V35 { int pad; int count; G7E35* data; } G7V35;
 extern void cSkaSliderValue_dtor(void* p, int x);
 void std_vector_deleter_cSkaSliderValue_clear_7(G7V35* v)
 {
@@ -225,8 +225,8 @@ static inline void merge_flush_func_0035F990(void) {}
 
 /* merge_units: begin func_0035FA40 */
 #pragma push /* merge_units */
-typedef struct { char unused; } Alloc; /* empty allocator object passed by value */
-typedef struct { int w0, w4, w8; } String;
+typedef struct Alloc { char unused; } Alloc; /* empty allocator object passed by value */
+typedef struct String { int w0, w4, w8; } String;
 extern int strlen(const char* s);
 extern void std_basic_string_char_char_traits_char_reserve(String* str, int n);
 extern void std_basic_string_char_char_traits_char_do_replace(String* str, int pos, int count, const char* first, const char* last, Alloc alloc);
@@ -247,17 +247,17 @@ static inline void merge_flush_func_0035FA40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035FA40 */
 
-/* merge_units: begin func_0035FAC0 */
+/* merge_units: begin String_Replace_35FAC0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "string_replace_range.h"
 
 extern "C" { char D_004BB700[] = "basic_string: out_of_range"; }
 extern "C" { char D_004BB720[] = "basic_string: length_error"; }
-DEFINE_STRING_REPLACE_RANGE(func_0035FAC0, D_004BB700, D_004BB720, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00492EB0, D_00492EB8, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
+DEFINE_STRING_REPLACE_RANGE(String_Replace_35FAC0, D_004BB700, D_004BB720, D_0049ADE0, 0x5C, D_0049AE90, 0x64, D_00492EB0, D_00492EB8, Libc_Memmove, std_basic_string_char_char_traits_char_assign_charP_charP_intP)
 static inline void merge_flush_func_0035FAC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035FAC0 */
+/* merge_units: end String_Replace_35FAC0 */
 
 /* merge_units: begin func_0035FFB0 */
 #pragma push /* merge_units */

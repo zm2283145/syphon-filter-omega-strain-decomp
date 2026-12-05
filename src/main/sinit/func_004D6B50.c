@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { char pad[0xC]; unsigned char ready; } Obj_4D6B50;
+typedef struct Obj_4D6B50 { char pad[0xC]; unsigned char ready; } Obj_4D6B50;
 extern char D_0055CA40[], D_0055CA30[], D_0055CA70[], D_0055CA58[], D_0055CA90[];
 extern char D_00493898[], D_004938A0[];
 extern char cArray_1_dtor[], cArray_charPtr_dtor_void_2[], Script_GetString[];

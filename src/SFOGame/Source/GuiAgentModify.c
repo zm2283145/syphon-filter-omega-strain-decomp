@@ -499,7 +499,7 @@ static inline void merge_flush_func_00340770(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_tAchievementInfo_dtor_void_3 */
 
-/* merge_units: begin func_003407D0 */
+/* merge_units: begin std_vector_tAchievementInfo_ctor_void_3 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 /*
@@ -509,7 +509,7 @@ static inline void merge_flush_func_00340770(void) {} /* merge_units */
  */
 
 
-Rel* func_003407D0(Rel* r) {
+Rel* std_vector_tAchievementInfo_ctor_void_3(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -517,7 +517,7 @@ Rel* func_003407D0(Rel* r) {
 }
 static inline void merge_flush_func_003407D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003407D0 */
+/* merge_units: end std_vector_tAchievementInfo_ctor_void_3 */
 
 /* merge_units: begin std_vector_imp_tAchievementInfo_dtor_void_3 */
 #pragma push /* merge_units */
@@ -541,8 +541,8 @@ public:
     VPAD2(a) virtual void v2(); virtual void Show(); virtual void Hide();
 };
 struct Wid { char pad[0x44]; Vis* vis; };
-typedef struct { __int128 q; char pad[0x10]; } Ent;
-typedef struct { char pad[0xE0]; Ent e[1]; } Tbl;
+typedef struct Ent { __int128 q; char pad[0x10]; } Ent;
+typedef struct Tbl { char pad[0xE0]; Ent e[1]; } Tbl;
 struct Self {
     char pad0[0x8C];
     Tbl* tbl;
@@ -668,9 +668,9 @@ int strcmp(const void *, const void *);
 
 
 
-typedef struct { char pad[0x14]; unsigned short flags; } W_340C80;
-typedef struct { char pad[4]; char s4[4]; } Snd_340C80;
-typedef struct {
+typedef struct W_340C80 { char pad[0x14]; unsigned short flags; } W_340C80;
+typedef struct Snd_340C80 { char pad[4]; char s4[4]; } Snd_340C80;
+typedef struct O_340C80 {
     char pad[0x88]; W_340C80* f88; char pad8C[0xEC - 0x8C]; int fEC; int fF0; char padF4[4]; int fF8;
     char padFC[0x144 - 0xFC]; int f144; int f148; int f14C; int f150;
 } O_340C80;

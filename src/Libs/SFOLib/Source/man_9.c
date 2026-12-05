@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x40C]; unsigned char type; } EquipItem;
-typedef struct { char pad[0x2410]; EquipItem* slots[8]; } EquipState;
+typedef struct EquipItem { char pad[0x40C]; unsigned char type; } EquipItem;
+typedef struct EquipState { char pad[0x2410]; EquipItem* slots[8]; } EquipState;
 extern void cMan_UpdateHandMorphs(EquipState* e, int slot, EquipItem* it);
 void cMan_AddGun(EquipState* e, int slot, EquipItem* it) {
     if (it) {
@@ -76,7 +76,7 @@ static inline void merge_flush_func_0038C820(void) {}
 
 /* merge_units: begin func_0038C920 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct PartRec {
     int id;
     unsigned short flags;
     unsigned char a;
@@ -85,12 +85,12 @@ typedef struct {
     int y;
 } PartRec;
 
-typedef struct {
+typedef struct NamePair {
     __int128 a;
     __int128 b;
 } NamePair;
 
-typedef struct {
+typedef struct ActorModel {
     char pad0[0x40];
     char appearance[0x10];
     __int128 name;                  /* 0x50 */
@@ -122,7 +122,7 @@ typedef struct {
     signed char stra;               /* 0x2C0F */
 } ActorModel;
 
-typedef struct {
+typedef struct PartCache {
     char pad[0x5C10];
     PartRec recs[1][2];
 } PartCache;
@@ -228,7 +228,7 @@ static inline void merge_flush_func_0038C920(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int sprintf(void *, const void *, ...);
 
-typedef struct {
+typedef struct F38CBF0 {
     char pad0[0x2340];
     void* items[32];
     unsigned short count;
@@ -269,7 +269,7 @@ extern int GetFileStreamMan(void);
 extern int cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(int mgr, void* entry, int flag);
 extern void cTexMan_RemoveTexture(int mgr, int handle, int flags);
 extern int g_TextureMgr;
-typedef struct {
+typedef struct Cc70Obj {
     char name[0x3C0];
     short cur[8];
     short prev[8];

@@ -9,9 +9,9 @@
 #pragma cplusplus on
 #include "vslot_pad.h"
 
-typedef struct { int pad0; void* light; char pad8[24]; } LE18B0;
-typedef struct { char pad0[0x4C]; int count; char pad50[0x10]; LE18B0 ents[1]; } LM18B0;
-typedef struct { char pad[0x60]; LE18B0 e; } LR18B0;
+typedef struct LE18B0 { int pad0; void* light; char pad8[24]; } LE18B0;
+typedef struct LM18B0 { char pad0[0x4C]; int count; char pad50[0x10]; LE18B0 ents[1]; } LM18B0;
+typedef struct LR18B0 { char pad[0x60]; LE18B0 e; } LR18B0;
 
 struct L18B0 {
     char pad0[4];
@@ -95,8 +95,8 @@ static inline void merge_flush_func_003718B0(void) {} /* merge_units */
 /* merge_units: begin func_00371A60 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { void* obj; int arg; } E2Slot;
-typedef struct {
+typedef struct E2Slot { void* obj; int arg; } E2Slot;
+typedef struct E2Group {
     char pad0[0x1C];
     unsigned char dirty;
     char pad1[0x58 - 0x1D];
@@ -126,8 +126,8 @@ static inline void merge_flush_func_00371A60(void) {} /* merge_units */
 
 /* merge_units: begin func_00371B00 */
 #pragma push /* merge_units */
-typedef struct { void* a; int b; } E4Slot;
-typedef struct {
+typedef struct E4Slot { void* a; int b; } E4Slot;
+typedef struct E4Obj {
     char pad0[0x1C];
     unsigned char b1C;
     char pad1D[0x58 - 0x1D];
@@ -162,8 +162,8 @@ static inline void merge_flush_func_00371B00(void) {} /* merge_units */
 
 /* merge_units: begin func_00371B90 */
 #pragma push /* merge_units */
-typedef struct { int id; int val; } LmSlot;
-typedef struct {
+typedef struct LmSlot { int id; int val; } LmSlot;
+typedef struct LmGroup {
     char pad0[8];
     int key;
     char padc[0x5C - 0xC];
@@ -171,7 +171,7 @@ typedef struct {
     LmSlot slots[16];
     char pade0[0xE0 - 0xE0];
 } LmGroup;
-typedef struct { char pad0[0xC]; LmGroup* groups; char pad10[0xC]; int numGroups; } LightMgr;
+typedef struct LightMgr { char pad0[0xC]; LmGroup* groups; char pad10[0xC]; int numGroups; } LightMgr;
 void cLightMan_RemoveSceneLightRef(LightMgr* mgr, int key, int id)
 {
     LmGroup* g = 0;
@@ -680,10 +680,10 @@ static inline void merge_flush_func_00372AC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00372B40 */
 #pragma push /* merge_units */
-typedef struct { unsigned char m; unsigned char t; unsigned char f; unsigned char p3; int v; char pad[0x18]; } Light_00372B40;
-typedef struct { int v; int z; } Cor;
-typedef struct { Light_00372B40 l[256]; Cor c[1]; } Big;
-typedef struct { char pad[0x4C]; int n; int nc; char* buf; char pad58[8]; char d[1]; } LightMgr_00372B40;
+typedef struct Light_00372B40 { unsigned char m; unsigned char t; unsigned char f; unsigned char p3; int v; char pad[0x18]; } Light_00372B40;
+typedef struct Cor { int v; int z; } Cor;
+typedef struct Big { Light_00372B40 l[256]; Cor c[1]; } Big;
+typedef struct LightMgr_00372B40 { char pad[0x4C]; int n; int nc; char* buf; char pad58[8]; char d[1]; } LightMgr_00372B40;
 static inline void FASTDMA_ToSPR(int sadr, int madr, int qwc)
 {
     *(volatile int*)0x1000D420 = qwc;

@@ -130,7 +130,7 @@ static inline void merge_flush_func_0015E830(void) {} /* merge_units */
 #include "v4_asm_copy.h"
 #include "vc_copy.h"
 /* cPathSystem_RequestNodeIndexFromGroup: queue (or reuse) a route search request; report immediate results to the requester */
-typedef union { __int128 q; struct { float x, y, z, w; } f; } Pt1NsV4;
+typedef union Pt1NsV4 { __int128 q; struct { float x, y, z, w; } f; } Pt1NsV4;
 typedef struct Pt1NsArea { float a; float b; unsigned char c; } Pt1NsArea;
 typedef struct Pt1NsActor { char pad0[0xC]; int serial; char pad10[0x58 - 0x10]; struct Pt1NsActor* owner; } Pt1NsActor;
 typedef struct Pt1NsResult { char pad0[0x478]; int node; int node2; } Pt1NsResult;
@@ -168,7 +168,7 @@ typedef struct Pt1NsMsg {
     int node2;
 } Pt1NsMsg;
 typedef struct Pt1NsRouter { char pad0[0x20]; char queue[0x10]; } Pt1NsRouter;
-typedef struct { int i; } Pt1NsIt;
+typedef struct Pt1NsIt { int i; } Pt1NsIt;
 extern "C" {
 extern char D_004ED9B8[];
 extern "C" void Event_PackHeader();

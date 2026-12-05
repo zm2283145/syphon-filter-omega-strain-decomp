@@ -10,7 +10,7 @@
 #pragma opt_common_subs off
 #include "SFOLobby.h"
 
-typedef struct {
+typedef struct Join442840 {
     char messageId[0x15];
     char sessionKey[0x13];
     int worldId;
@@ -188,7 +188,7 @@ static inline void merge_flush_func_00442B50(void) {} /* merge_units */
 
 /* merge_units: begin func_00442C20 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct NetCfg442C20 {
     int type;
     int id;
     char data[0x38];

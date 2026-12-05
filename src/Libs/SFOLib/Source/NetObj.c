@@ -22,7 +22,7 @@ void std_tree_pair_int_value_compare_begin_void_2(Iter* out, Tree* t) {
 
 /* merge_units: begin func_003FA8C0 */
 #pragma push /* merge_units */
-typedef struct { char pad[8]; int a; unsigned char flag; char pad2[3]; int b; } MapEntry;
+typedef struct MapEntry { char pad[8]; int a; unsigned char flag; char pad2[3]; int b; } MapEntry;
 
 extern char D_0055C7A0[];
 extern MapEntry* std_tree_pair_int_value_compare_find_or_insert(void* map, int* key);

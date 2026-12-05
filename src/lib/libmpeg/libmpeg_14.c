@@ -31,7 +31,7 @@ void _alalcFree(int a0) {
 /* merge_units: begin func_0010B608 */
 /* compiler: ee-gcc 2.95 -O2 (check.py --gcc) */
 
-typedef struct { unsigned int base; unsigned int size; unsigned int cur; } Arena;
+typedef struct Arena { unsigned int base; unsigned int size; unsigned int cur; } Arena;
 extern void _Error(void* ctx, const char* msg);
 
 /* Allocates size bytes aligned to align from the arena; reports an error and returns 0 when full. */

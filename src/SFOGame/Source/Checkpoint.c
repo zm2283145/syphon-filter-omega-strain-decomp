@@ -408,7 +408,7 @@ static inline void merge_flush_func_0022E080(void) {} /* merge_units */
 
 /* merge_units: begin func_0022E1A0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x30]; void* target; } S;
+typedef struct S { char pad[0x30]; void* target; } S;
 #if 0 /* merge_units */
 void Global_ReSpawn(S* s); /* gsynth: defined below */
 #endif /* merge_units */
@@ -441,7 +441,7 @@ static inline void merge_flush_func_0022E1A0(void) {} /* merge_units */
 
 /* merge_units: begin func_0022E1D0 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad[0x18]; int flags; char pad2[4]; int value; char pad3[8]; } Msg;
+typedef struct Msg { void* vtable; char pad[0x18]; int flags; char pad2[4]; int value; char pad3[8]; } Msg;
 
 extern char D_004F7940[];
 #if 0 /* merge_units */
@@ -492,7 +492,7 @@ static inline void merge_flush_func_0022E1D0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "net_register_type.h"
 
-typedef struct { int a; } Proto_0022E240;
+typedef struct Proto_0022E240 { int a; } Proto_0022E240;
 extern int D_004F7958;
 #pragma push
 #pragma cplusplus on
@@ -532,8 +532,8 @@ static inline void merge_flush_func_0022E2C0(void) {} /* merge_units */
 /* merge_units: begin func_0022E320 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x10]; void* val; } Node22E320;
-typedef struct { void* vt; int pad[8]; int f24; int pad2[1]; } Evt22E320;
+typedef struct Node22E320 { char pad[0x10]; void* val; } Node22E320;
+typedef struct Evt22E320 { void* vt; int pad[8]; int f24; int pad2[1]; } Evt22E320;
 typedef struct Arg22E320 { int pad; int id; int id2; } Arg22E320;
 extern "C" {
 #if 0 /* merge_units */
@@ -659,8 +659,8 @@ static inline void merge_flush_func_0022E490(void) {} /* merge_units */
 /* merge_units: begin func_0022E4F0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x10]; void* val; } Node0022E4F0;
-typedef struct { void* vt; char p4[0x28]; } Evt0022E4F0;
+typedef struct Node0022E4F0 { char pad[0x10]; void* val; } Node0022E4F0;
+typedef struct Evt0022E4F0 { void* vt; char p4[0x28]; } Evt0022E4F0;
 typedef struct Arg0022E4F0 { char q0[0x4]; int a4; } Arg0022E4F0;
 extern "C" {
 #if 0 /* merge_units */
@@ -731,7 +731,7 @@ static inline void merge_flush_func_0022E4F0(void) {} /* merge_units */
 
 /* merge_units: begin func_0022E5E0 */
 #pragma push /* merge_units */
-typedef struct { int a; char name[0x40]; } Proto0022E5E0;
+typedef struct Proto0022E5E0 { int a; char name[0x40]; } Proto0022E5E0;
 #if 0 /* merge_units */
 extern int cMessage_RegisterFields(void* d);
 #endif /* merge_units */
@@ -793,12 +793,12 @@ static inline void merge_flush_func_0022E680(void) {} /* merge_units */
 
 /* merge_units: begin func_0022E710 */
 #pragma push /* merge_units */
-typedef struct { char pad[8]; int id; char name[1]; } CkSrc_f4;
-typedef struct { void* vt; char pad4[0x20]; void* node; char* label; } CkMsg_f4;
+typedef struct CkSrc_f4 { char pad[8]; int id; char name[1]; } CkSrc_f4;
+typedef struct CkMsg_f4 { void* vt; char pad4[0x20]; void* node; char* label; } CkMsg_f4;
 CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src); /* gsynth: defined below */
 #pragma cplusplus on
-typedef struct { char pad[0x10]; void* val; } Node0022E710;
-typedef struct { void* vt; char p4[0x28]; } Evt0022E710;
+typedef struct Node0022E710 { char pad[0x10]; void* val; } Node0022E710;
+typedef struct Evt0022E710 { void* vt; char p4[0x28]; } Evt0022E710;
 typedef struct Arg0022E710 { char q0[0x4]; int a4; } Arg0022E710;
 extern "C" {
 #if 0 /* merge_units */
@@ -929,8 +929,8 @@ static inline void merge_flush_func_0022E800(void) {} /* merge_units */
 
 /* merge_units: begin func_0022E900 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x6C]; float timer; int text; } B8_Ckpt;
-typedef struct { char pad[0x280]; int fonts[1]; } B8_Res;
+typedef struct B8_Ckpt { char pad[0x6C]; float timer; int text; } B8_Ckpt;
+typedef struct B8_Res { char pad[0x280]; int fonts[1]; } B8_Res;
 extern char D_004F7960;
 extern B8_Res* GetMachine(void);
 extern int cFont_GetStringWidth(int font, int text, int flags);

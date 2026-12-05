@@ -11,9 +11,9 @@
 
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Name_S7;
 typedef struct { float v[4]; } __attribute__((aligned(16))) Q_S7;
-typedef struct { char pad[0xEF]; unsigned char bEF; } Sub3524_S7;
-typedef struct { char pad[0x415]; unsigned char b415; } Ob2_S7;
-typedef struct {
+typedef struct Sub3524_S7 { char pad[0xEF]; unsigned char bEF; } Sub3524_S7;
+typedef struct Ob2_S7 { char pad[0x415]; unsigned char b415; } Ob2_S7;
+typedef struct SA_S7 {
     char pad0[0x14]; unsigned char b14; char pad15[0x3210 - 0x15]; int f3210; char pad3214[0x324C - 0x3214]; int f324C; char pad3250[0x3314 - 0x3250];
     Ob2_S7* s3314; char pad3318[0x33CC - 0x3318];
     int f33CC; Q_S7 q33D0; float f33E0; unsigned char b33E4; char pad33E5[0x3524 - 0x33E5];
@@ -22,8 +22,8 @@ typedef struct {
 
 #define MSG_HDR_S7 \
     void* vtable; int f04; int f08; int f0C; int f10; int f14; int f18; int f1C; signed char f20; char pad21[3]
-typedef struct { MSG_HDR_S7; int f24; unsigned char f28; char pad29[3]; int f2C; unsigned char f30; char pad31[3]; float f34; char pad38[8]; } AEv_S7;
-typedef struct { MSG_HDR_S7; int id; char pad28[8]; Q_S7 pos; float f40; } MsgT_S7;
+typedef struct AEv_S7 { MSG_HDR_S7; int f24; unsigned char f28; char pad29[3]; int f2C; unsigned char f30; char pad31[3]; float f34; char pad38[8]; } AEv_S7;
+typedef struct MsgT_S7 { MSG_HDR_S7; int id; char pad28[8]; Q_S7 pos; float f40; } MsgT_S7;
 
 extern "C" {
 extern char D_00542B60[]; extern void* const D_004DA930[];
@@ -319,10 +319,10 @@ static inline void merge_flush_func_001977F0(void) {}
 #include "alloc_guard.h"
 #pragma pop
 
-typedef struct { char c[128]; } Name_198760;
-typedef struct { int a; Name_198760 name; short s84; int i88; int i8C; int i90; unsigned char b94; int i98; } S_198760;
-S_198760* cFileMan_opAssign(S_198760* d, S_198760* s); /* gsynth: defined below */typedef struct { int a[4]; } C5Dq;
-typedef struct { char pad[0x3C]; C5Dq sel; } C5Motion;
+typedef struct Name_198760 { char c[128]; } Name_198760;
+typedef struct S_198760 { int a; Name_198760 name; short s84; int i88; int i8C; int i90; unsigned char b94; int i98; } S_198760;
+S_198760* cFileMan_opAssign(S_198760* d, S_198760* s); /* gsynth: defined below */typedef struct C5Dq { int a[4]; } C5Dq;
+typedef struct C5Motion { char pad[0x3C]; C5Dq sel; } C5Motion;
 float MotionCtrl_GetSelectorMetric(C5Motion* m, void* arg); /* gsynth: defined below */
 /* cHuman_DetectForAnimationEvents (0x00197E00), mw38 MATCH.
  * Key: the SReq ctor's mask is built with a GCC-style __asm__ pcpyld (MW-style asm{} kept the
@@ -667,7 +667,7 @@ static inline void merge_flush_func_00198760(void) {}
 
 /* merge_units: begin func_001987D0 */
 #pragma push /* merge_units */
-typedef struct { void* cur; void* first; void* last; void** node; int pad[4]; } C5DqIt;
+typedef struct C5DqIt { void* cur; void* first; void* last; void** node; int pad[4]; } C5DqIt;
 
 
 extern void std_deque_cSkaSystem_Request_rend_2(C5DqIt* out, C5Dq* d);

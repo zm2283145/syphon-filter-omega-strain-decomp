@@ -115,7 +115,7 @@ int SFOLobby_NetUp(); /* defined below with (SFOLobby *, int); this block passes
 int SFOLobby_DownCtl(SFOLobby* a); /* gsynth: defined below */
 typedef struct { int w[0x1340 / 4]; } __attribute__((aligned(16))) NetCfg_44BAB0;
 /* netConfigList entry (0x13C0 bytes, see SFOLobby_ConfigGetList) */
-typedef struct {
+typedef struct NetProfile_44BAB0 {
     char hdr[0x80];
     NetCfg_44BAB0 cfg;
 } NetProfile_44BAB0;
@@ -360,20 +360,20 @@ static inline void merge_flush_func_0044BFF0(void) {}
 
 /* merge_units: begin func_0044C0E0 */
 #pragma push /* merge_units */
-typedef struct {
+typedef struct CombEnt {
     int type;
     int status;
     char a[32];
     char b[32];
     char c[32];
 } CombEnt;
-typedef struct {
+typedef struct CombList {
     int count;
     int sel;
     int ids[10];
     CombEnt ent[10];
 } CombList;
-typedef struct {
+typedef struct NetCfgInfo {
     unsigned char isDefault;
     int dev;
     int id;
@@ -385,7 +385,7 @@ typedef struct {
     char pad74[0xC];
     char prop[0x1340];
 } NetCfgInfo;
-typedef struct {
+typedef struct NetCfg {
     char pad[0x23D8];
     struct { int pad; int count; }* list;
 } NetCfg;
@@ -491,7 +491,7 @@ static inline void merge_flush_func_0044C3C0(void) {}
 /* merge_units: begin func_0044C420 */
 #pragma push /* merge_units */
 /* Reads byte +0x2409 when state +0x255C is 3 (result unused). */
-typedef struct { char pad00[0x2409]; volatile unsigned char flag; char pad[0x255C - 0x240A]; int state; } Obj_00445E60;
+typedef struct Obj_00445E60 { char pad00[0x2409]; volatile unsigned char flag; char pad[0x255C - 0x240A]; int state; } Obj_00445E60;
 void SFOLobby_ConfigScreenIntel(Obj_00445E60 *obj) {
     if (obj->state == 1) obj->flag;
 }

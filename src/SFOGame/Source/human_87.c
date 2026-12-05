@@ -42,7 +42,7 @@ static inline void merge_flush_func_001A6FC0(void) {}
 
 /* merge_units: begin func_001A7030 */
 #pragma push /* merge_units */
-typedef struct { int unk0; void* p; } S;
+typedef struct S { int unk0; void* p; } S;
 /* Returns whether the second field is null. */
 int std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_empty(S* s) { return s->p == 0; }
 /* merge_units: generate this block's code under its own pragmas */
@@ -71,9 +71,9 @@ static inline void merge_flush_func_001A7040(void) {}
 /* merge_units: begin func_001A7080 */
 #pragma push /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 q; V4 pos; } Plc;
-typedef struct { int count; int* data; int cap; } PV;
-typedef struct {
+typedef struct Plc { V4 q; V4 pos; } Plc;
+typedef struct PV { int count; int* data; int cap; } PV;
+typedef struct RId {
     Plc world;
     V4 x20;
     Plc x30;

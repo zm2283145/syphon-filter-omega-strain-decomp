@@ -67,11 +67,11 @@ int func_003A6BC0(void) {
     return SFOLibInit_AllowPlayer();
 }
 
-int func_003A6BD0(void) {
+int snd_GetMovieNAX(void) {
     return snd_SendIOPCommandAndWait(91, 0, 0);
 }
 
-void func_003A6BE0(int a0, int a1) {
+void snd_UpdateMovieADPCM(int a0, int a1) {
     int args[2];
 
     args[0] = a0;

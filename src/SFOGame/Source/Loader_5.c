@@ -106,7 +106,7 @@ static inline void merge_flush_func_001C0840(void) {}
 int sprintf(void *, const void *, ...);
 
 #pragma opt_common_subs off
-typedef struct { char* n[3]; } SkNames_c7;
+typedef struct SkNames_c7 { char* n[3]; } SkNames_c7;
 extern SkNames_c7 D_0048A310;
 extern char D_0048B2F8[];
 extern char D_0053BB70[];
@@ -354,9 +354,9 @@ static inline void merge_flush_func_001C0C00(void) {}
 
 /* merge_units: begin func_001C0EE0 */
 #pragma push /* merge_units */
-typedef struct { int unk0; int size; unsigned int base; char* cur; } PopReader_1C0EE0;
-typedef struct { int a, b, c; char f; } Inner_1C0EE0;
-typedef struct { int cap; int count; char* data; } VV_1C0EE0;
+typedef struct PopReader_1C0EE0 { int unk0; int size; unsigned int base; char* cur; } PopReader_1C0EE0;
+typedef struct Inner_1C0EE0 { int a, b, c; char f; } Inner_1C0EE0;
+typedef struct VV_1C0EE0 { int cap; int count; char* data; } VV_1C0EE0;
 extern int D_004FFBE4;
 extern VV_1C0EE0* D_004FFBE8;
 #if 0 /* merge_units */

@@ -92,7 +92,7 @@ static inline void merge_flush_ai_16F9E0(void) {} /* merge_units */
 /* merge_units: begin func_0016FA30 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct {
+typedef struct Hotbox16F {
     void* vt;
     int a[7];
     char b;
@@ -214,8 +214,8 @@ static inline void merge_flush_func_0016FBB0(void) {} /* merge_units */
 
 /* merge_units: begin func_0016FBE0 */
 #pragma push /* merge_units */
-typedef struct { void* vtable; char pad04[0x18]; int size; int pad20; int target; char pad28[0x8]; } Msg_1C5680;
-typedef struct { char pad[0x10]; int id; char pad14[0x18]; unsigned char state; } S_1C5680;
+typedef struct Msg_1C5680 { void* vtable; char pad04[0x18]; int size; int pad20; int target; char pad28[0x8]; } Msg_1C5680;
+typedef struct S_1C5680 { char pad[0x10]; int id; char pad14[0x18]; unsigned char state; } S_1C5680;
 extern unsigned char g_IsMultiplayer;
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Msg_1C5680* msg, void* type);
@@ -470,7 +470,7 @@ static inline void merge_flush_func_0016FFC0(void) {} /* merge_units */
 /* merge_units: begin func_00170080 */
 #pragma push /* merge_units */
 #include "net_register_type.h"
-typedef struct { int a; int b; int c; int d; } Proto_0080;
+typedef struct Proto_0080 { int a; int b; int c; int d; } Proto_0080;
 extern char D_004EE6A0[];
 extern void* cHotboxMsg_HotBoxMsgCallback(void);
 NETREG_BEGIN_KEEP(cHotboxMsg_InitNet, Proto_0080)

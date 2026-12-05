@@ -7,7 +7,7 @@
 /* merge_units: begin func_003ED040 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { float x, y, z; } Vec3_003ED040;
+typedef struct Vec3_003ED040 { float x, y, z; } Vec3_003ED040;
 extern float Libc_Cosf(float a);
 extern float Libc_Sinf(float a);
 /* Build a rotation matrix from Euler angles (x, y, z). */
@@ -74,8 +74,8 @@ static inline void merge_flush_func_003ED170(void) {} /* merge_units */
 
 /* merge_units: begin func_003ED1B0 */
 #pragma push /* merge_units */
-typedef struct { __int128 r[4]; } M_D1B0;
-typedef struct { char pad[0xA74]; int top; char flag; char pad2[7]; M_D1B0 m[8]; } S_D1B0;
+typedef struct M_D1B0 { __int128 r[4]; } M_D1B0;
+typedef struct S_D1B0 { char pad[0xA74]; int top; char flag; char pad2[7]; M_D1B0 m[8]; } S_D1B0;
 void XLib_AppendView(S_D1B0* s, M_D1B0* b) {
     M_D1B0* t = &s->m[s->top];
     asm {

@@ -6,6 +6,6 @@
 
 #include "types.h"
 
-void* func_00464810(void* self) {
+void* details_compressed_pair_imp_cAllocator_tQuip_int_1_first_2(void* self) {
     return self;
 }

@@ -337,7 +337,7 @@ static inline void merge_flush_func_00259880(void) {} /* merge_units */
 
 /* merge_units: begin func_0025A120 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xD4]; unsigned char done; } O_A120;
+typedef struct O_A120 { char pad[0xD4]; unsigned char done; } O_A120;
 O_A120 **func_0025A1C0(void *, int);
 #if 0 /* merge_units */
 int cSystem_ActualScheduleDelete(O_A120 *, float);

@@ -34,9 +34,9 @@ static inline void merge_flush_func_003E1090(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma push
 #pragma opt_strength_reduction off
-typedef struct { int id; } VInfo3E10D0;
-typedef struct { char* name; VInfo3E10D0* info; } Var3E10D0;
-typedef struct { int x0; int count; Var3E10D0** items; } Tbl3E10D0;
+typedef struct VInfo3E10D0 { int id; } VInfo3E10D0;
+typedef struct Var3E10D0 { char* name; VInfo3E10D0* info; } Var3E10D0;
+typedef struct Tbl3E10D0 { int x0; int count; Var3E10D0** items; } Tbl3E10D0;
 
 extern Tbl3E10D0* D_00554F18;
 extern char D_004BD858[];
@@ -97,9 +97,9 @@ static inline void merge_flush_func_003E11C0(void) {} /* merge_units */
 
 /* merge_units: begin func_003E12D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x80]; const char* path; } S12D0;
+typedef struct S12D0 { char pad[0x80]; const char* path; } S12D0;
 typedef struct N12D0 { int m0; struct N12D0* next; S12D0* data; } N12D0;
-typedef struct { char pad[0xC]; int list; } T12D0;
+typedef struct T12D0 { char pad[0xC]; int list; } T12D0;
 extern void std_list_deleter_voidPtr_begin_void(int* out, void* list);
 extern void std_list_SymbolTablePtr_generic_iterator_ctor(N12D0** out, int* in);
 extern void std_list_SymbolTablePtr_end(int* out, void* list);

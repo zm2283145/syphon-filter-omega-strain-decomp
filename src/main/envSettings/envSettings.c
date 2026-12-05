@@ -242,7 +242,7 @@ static inline void merge_flush_func_00178420(void) {} /* merge_units */
 
 /* merge_units: begin func_00178440 */
 #pragma push /* merge_units */
-typedef struct { int a[4]; unsigned char active; float t; float dur; float frac; } S178;
+typedef struct S178 { int a[4]; unsigned char active; float t; float dur; float frac; } S178;
 void cEnvMan_NextFrame(S178* s, float dt) {
     if (s->active) {
         s->t += dt;

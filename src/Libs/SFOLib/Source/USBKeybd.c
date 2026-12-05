@@ -107,7 +107,7 @@ static inline void merge_flush_func_003D1580(void) {} /* merge_units */
 
 /* merge_units: begin func_003D1610 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x98]; int m98; unsigned short m9C; } T1610;
+typedef struct T1610 { char pad[0x98]; int m98; unsigned short m9C; } T1610;
 unsigned char cUSBKeybd_GetAsciiKey(T1610* p)
 {
     unsigned char r = 0;
@@ -129,7 +129,7 @@ static inline void merge_flush_func_003D1610(void) {} /* merge_units */
 
 /* merge_units: begin func_003D1660 */
 #pragma push /* merge_units */
-typedef struct { unsigned char m0; unsigned char m1; char pad[0x8E]; char data[8]; int m98; } T1660;
+typedef struct T1660 { unsigned char m0; unsigned char m1; char pad[0x8E]; char data[8]; int m98; } T1660;
 extern int sceUsbKbRead(unsigned int no, void* data);
 extern int sceUsbKbSync(int mode, int* result);
 #if 0 /* merge_units */
@@ -183,7 +183,7 @@ static inline void merge_flush_func_003D1700(void) {} /* merge_units */
 
 /* merge_units: begin func_003D1770 */
 #pragma push /* merge_units */
-typedef struct { unsigned char m0; unsigned char m1; unsigned char m2; char pad3; char f4[4]; char info[8]; unsigned char m10; } T1770;
+typedef struct T1770 { unsigned char m0; unsigned char m1; unsigned char m2; char pad3; char f4[4]; char info[8]; unsigned char m10; } T1770;
 extern int sceUsbKbInit(void* p);
 extern int sceUsbKbGetInfo(void* info);
 extern int sceUsbKbSetLEDStatus(int no, int s);

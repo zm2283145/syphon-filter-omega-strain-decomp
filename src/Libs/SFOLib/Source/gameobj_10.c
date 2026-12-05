@@ -29,8 +29,8 @@ static inline void merge_flush_func_003939B0(void) {}
 
 /* merge_units: begin func_003939D0 */
 #pragma push /* merge_units */
-Rel* std_vector_cTreeNode_cSkaSystemPtrPtr_ctor(Rel* r); /* gsynth: defined below */typedef struct { char pad[0xC]; unsigned char flag; } Sub;
-typedef struct { int v; int z; Sub sub; } S;
+Rel* std_vector_cTreeNode_cSkaSystemPtrPtr_ctor(Rel* r); /* gsynth: defined below */typedef struct Sub { char pad[0xC]; unsigned char flag; } Sub;
+typedef struct S { int v; int z; Sub sub; } S;
 #if 0 /* merge_units */
 extern void std_vector_cTreeNode_cSkaSystemPtrPtr_ctor(Sub*);
 #endif /* merge_units */

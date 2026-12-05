@@ -83,10 +83,10 @@ static inline void merge_flush_func_0040FB40(void) {} /* merge_units */
 
 /* merge_units: begin func_0040FBC0 */
 #pragma push /* merge_units */
-typedef struct { union { struct { unsigned int word; unsigned int length; char* data; } l; struct { unsigned char isLong : 1; unsigned char len : 7; } s; } u; } Str_40FE50;
+typedef struct Str_40FE50 { union { struct { unsigned int word; unsigned int length; char* data; } l; struct { unsigned char isLong : 1; unsigned char len : 7; } s; } u; } Str_40FE50;
 char* GetValue(void* a, Str_40FE50* s); /* gsynth: defined below */
-typedef struct { int a; int b; int c; } Str40FBC0;
-typedef struct {
+typedef struct Str40FBC0 { int a; int b; int c; } Str40FBC0;
+typedef struct Subs40FBC0 {
     char pad00[0x40];
     unsigned char mode;  /* 0x40 */
     char pad41[3];

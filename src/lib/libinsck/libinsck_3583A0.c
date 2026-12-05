@@ -13,7 +13,7 @@ extern int D_00492CC8;
 extern void sceLibnetTerminate(void *);
 extern void my_free(void *);
 extern int unblock(void);
-extern int func_00358158(void);
+extern int sceInsock_block(void);
 extern int GetThreadId(void);
 extern int DeleteSema(int);
 extern int D_00492CE0;

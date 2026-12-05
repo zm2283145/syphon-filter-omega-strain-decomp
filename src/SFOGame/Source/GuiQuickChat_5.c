@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { char pad[0x4C]; int id; } Slot;
+typedef struct Slot { char pad[0x4C]; int id; } Slot;
 extern int sprintf(char* buf, const char* fmt, ...);
 extern int GuiWidget_FindChild_charP(void* self, const char* name);
 extern void GuiWidget_onAdd(void* self);

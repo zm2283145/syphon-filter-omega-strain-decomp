@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_0010A998 */
-typedef struct {
+typedef struct BS {
     unsigned long buf;
     unsigned char *base;
     unsigned char *ptr;
@@ -14,7 +14,7 @@ typedef struct {
     long pos;
 } BS;
 
-typedef struct {
+typedef struct Hdr {
     long id;
     int len;
     int scramble;
@@ -25,7 +25,7 @@ typedef struct {
     int x28;
 } Hdr;
 
-typedef struct { unsigned char c[16]; } Tbl;
+typedef struct Tbl { unsigned char c[16]; } Tbl;
 extern Tbl D_00498658;
 extern char D_00498668[];
 extern int _sysbitGet(BS *bs, int n);
@@ -270,7 +270,7 @@ int sceMpegDelete(void) {
 /* merge_units: end func_0010B208 */
 
 /* merge_units: begin func_0010B210 */
-typedef struct { char pad[0x40]; int h; } XB210;
+typedef struct XB210 { char pad[0x40]; int h; } XB210;
 extern void _sendDataToIPU(int h, int a, int n);
 int sceMpegAddBs(XB210* p, int a, int n)
 {

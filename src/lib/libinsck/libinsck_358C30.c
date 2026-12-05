@@ -13,7 +13,7 @@ extern int D_00492CC8;
 extern void sceLibnetTerminate(void *);
 extern void my_free(void *);
 extern int unblock(void);
-extern int func_00358158(void);
+extern int sceInsock_block(void);
 extern int GetThreadId(void);
 extern int DeleteSema(int);
 extern void thread_terminate(N81E0 *);
@@ -22,7 +22,7 @@ int sceInsockTerminate(int tid)
 {
     N81E0 *n;
     if (tid == 0) tid = GetThreadId();
-    if (func_00358158() < 0) return -1;
+    if (sceInsock_block() < 0) return -1;
     if (tid == -1) {
         while ((n = D_00492CD0) != 0) thread_terminate(n);
     } else {
@@ -91,7 +91,7 @@ int sceInsockSocket(int domain, int type)
 
 /* merge_units: begin func_00358E60 */
 typedef struct N8E60 { struct N8E60 *next; int x4; int x8; int xC; int x10; int port; } N8E60;
-typedef struct { unsigned char len; unsigned char family; unsigned short port; } Addr8E60;
+typedef struct Addr8E60 { unsigned char len; unsigned char family; unsigned short port; } Addr8E60;
 extern N8E60 *socket_info(int);
 extern int conv_port_to_inet(int);
 #if 0 /* merge_units */

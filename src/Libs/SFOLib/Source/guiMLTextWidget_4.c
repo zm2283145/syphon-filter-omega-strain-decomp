@@ -40,7 +40,7 @@ void* std_list_charPtr_dtor(void* self, short deleteFlag); /* merge_units */
 void* GuiWidget_dtor(void* self, short flag);
 void operator_delete(void* p);
 }
-typedef struct { void* vt; char pad[0x6C]; char m70[0xC]; int x7C; } S_E4C0;
+typedef struct S_E4C0 { void* vt; char pad[0x6C]; char m70[0xC]; int x7C; } S_E4C0;
 extern "C" S_E4C0* GuiMLTextWidget_dtor(S_E4C0* self, short flag)
 {
     if (self) {

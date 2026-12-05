@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_0030C418 */
-typedef struct {
+typedef struct Req_30C418 {
     void* p0;
     void* h;
     int flags;
@@ -15,14 +15,14 @@ typedef struct {
     void (*cb)(void* c, int r, int flags);
 } Req_30C418;
 
-typedef struct {
+typedef struct Conn_30C418 {
     char pad[0x50];
     int f50;
     int pad54;
     Req_30C418* req;
 } Conn_30C418;
 
-typedef struct { int flags; char rest[0x1300]; } Blob_30C418;
+typedef struct Blob_30C418 { int flags; char rest[0x1300]; } Blob_30C418;
 
 extern char D_0049134D;
 extern int D_00491354;
@@ -30,9 +30,9 @@ extern char D_004AFF28[];
 extern Blob_30C418 D_00529980;
 
 int func_0030BC98(Conn_30C418* c, unsigned char* ok);
-int func_00310C90(void* h, char* name, int a, int b);
+int UPnP_ParseXml(void* h, char* name, int a, int b);
 int func_00310D20(void* h, Blob_30C418** out);
-int func_00310C30(void* h);
+int UPnP_DestroyXmlParser(void* h);
 void rt_comm_destroy(void* p);
 void* memset(void* d, int c, unsigned int n);
 
@@ -48,14 +48,14 @@ int func_0030C418(Conn_30C418* c)
     q = c->req;
     if (q->status == 200 && ok) {
         Blob_30C418* v = 0;
-        if (func_00310C90(q->h, D_004AFF28, 0, 1) == 0 && func_00310D20(c->req->h, &v) == 0) {
+        if (UPnP_ParseXml(q->h, D_004AFF28, 0, 1) == 0 && func_00310D20(c->req->h, &v) == 0) {
             D_00529980 = *v;
             c->req->flags = D_00529980.flags;
         }
     }
     D_0049134D = 1;
     D_00491354 = r;
-    func_00310C30(c->req->h);
+    UPnP_DestroyXmlParser(c->req->h);
     c->req->h = 0;
     rt_comm_destroy(c->req->p0);
     c->req->p0 = 0;
@@ -69,7 +69,7 @@ int func_0030C418(Conn_30C418* c)
 /* merge_units: end func_0030C418 */
 
 /* merge_units: begin func_0030C5E8 */
-typedef struct {
+typedef struct Req_30C5E8 {
     void* p0;
     void* h;
     int flags;
@@ -79,7 +79,7 @@ typedef struct {
     void (*cb)(void* c, int r, int flags);
 } Req_30C5E8;
 
-typedef struct {
+typedef struct Conn_30C5E8 {
     char pad[0x50];
     int f50;
     int pad54;
@@ -117,21 +117,21 @@ int func_0030C5E8(Conn_30C5E8* c)
     if (q->status == 200 && ok) {
         if (q->flags & 0x1000) {
             int* v = 0;
-            if (func_00310C90(q->h, D_004AFF28, 0, 1) == 0 && func_00310D20(c->req->h, &v) == 0) {
+            if (UPnP_ParseXml(q->h, D_004AFF28, 0, 1) == 0 && func_00310D20(c->req->h, &v) == 0) {
                 D_0052AC88 = *v;
                 D_0049134E = 1;
                 D_00491358 = r;
             }
         } else if (q->flags & 0x800) {
             int* v = 0;
-            if (func_00310C90(q->h, D_004AFF28, 0, 1) == 0 && func_00310D20(c->req->h, &v) == 0) {
+            if (UPnP_ParseXml(q->h, D_004AFF28, 0, 1) == 0 && func_00310D20(c->req->h, &v) == 0) {
                 D_0052AC90 = *v;
                 D_0049134F = 1;
                 D_0049135C = r;
             }
         }
     }
-    func_00310C30(c->req->h);
+    UPnP_DestroyXmlParser(c->req->h);
     c->req->h = 0;
     rt_comm_destroy(c->req->p0);
     c->req->p0 = 0;

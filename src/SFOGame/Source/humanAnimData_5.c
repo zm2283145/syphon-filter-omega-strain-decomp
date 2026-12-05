@@ -7,27 +7,27 @@
 /* merge_units: begin func_002020E0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char d[0x4]; } B4;
-typedef struct { char d[0x8]; } B8;
-typedef struct { char d[0xC]; } BC;
-typedef struct { char d[0x10]; } B10;
-typedef struct { char d[0x20]; } B20;
-typedef struct { char d[0x30]; } B30;
-typedef struct { char d[0x40]; } B40;
-typedef struct { char d[0x50]; } B50;
-typedef struct { B8 m2010; B10 m2018; B8 m2028; } S2010;
-typedef struct { B8 m1FD0; B10 m1FD8; B8 m1FE8; } S1FD0;
-typedef struct { B8 m1F90; B10 m1F98; B8 m1FA8; } S1F90;
-typedef struct { B8 m1F50; B10 m1F58; B8 m1F68; } S1F50;
-typedef struct { B8 m1F10; B10 m1F18; B8 m1F28; } S1F10;
-typedef struct { B8 m1ED0; B10 m1ED8; B8 m1EE8; } S1ED0;
-typedef struct { B8 m1E90; B10 m1E98; B8 m1EA8; } S1E90;
-typedef struct { B8 m1E50; B10 m1E58; B8 m1E68; } S1E50;
-typedef struct { B8 m1E10; B10 m1E18; B8 m1E28; } S1E10;
-typedef struct { B8 m1DD0; B10 m1DD8; B8 m1DE8; } S1DD0;
-typedef struct { B8 m1DA0; B10 m1DA8; B8 m1DB8; } S1DA0;
-typedef struct { B8 m1D70; B10 m1D78; B8 m1D88; } S1D70;
-typedef struct { B8 m1D30; B10 m1D38; B8 m1D48; } S1D30;
+typedef struct B4 { char d[0x4]; } B4;
+typedef struct B8 { char d[0x8]; } B8;
+typedef struct BC { char d[0xC]; } BC;
+typedef struct B10 { char d[0x10]; } B10;
+typedef struct B20 { char d[0x20]; } B20;
+typedef struct B30 { char d[0x30]; } B30;
+typedef struct B40 { char d[0x40]; } B40;
+typedef struct B50 { char d[0x50]; } B50;
+typedef struct S2010 { B8 m2010; B10 m2018; B8 m2028; } S2010;
+typedef struct S1FD0 { B8 m1FD0; B10 m1FD8; B8 m1FE8; } S1FD0;
+typedef struct S1F90 { B8 m1F90; B10 m1F98; B8 m1FA8; } S1F90;
+typedef struct S1F50 { B8 m1F50; B10 m1F58; B8 m1F68; } S1F50;
+typedef struct S1F10 { B8 m1F10; B10 m1F18; B8 m1F28; } S1F10;
+typedef struct S1ED0 { B8 m1ED0; B10 m1ED8; B8 m1EE8; } S1ED0;
+typedef struct S1E90 { B8 m1E90; B10 m1E98; B8 m1EA8; } S1E90;
+typedef struct S1E50 { B8 m1E50; B10 m1E58; B8 m1E68; } S1E50;
+typedef struct S1E10 { B8 m1E10; B10 m1E18; B8 m1E28; } S1E10;
+typedef struct S1DD0 { B8 m1DD0; B10 m1DD8; B8 m1DE8; } S1DD0;
+typedef struct S1DA0 { B8 m1DA0; B10 m1DA8; B8 m1DB8; } S1DA0;
+typedef struct S1D70 { B8 m1D70; B10 m1D78; B8 m1D88; } S1D70;
+typedef struct S1D30 { B8 m1D30; B10 m1D38; B8 m1D48; } S1D30;
 extern void* cString16N_3_ctor_charP(void*, void*);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(void*, void*, void*, int);
 extern void cSkaAnimationSet_CreateNode_cString16NR_cSkaNodeR(void*, void*, void*, void*);
@@ -567,12 +567,12 @@ static inline void merge_flush_func_002020E0(void) {} /* merge_units */
 
 /* merge_units: begin func_00203DD0 */
 #pragma push /* merge_units */
-typedef struct { B8 mC20; B10 mC28; } SC20;
-typedef struct { B8 mBF0; B10 mBF8; B8 mC08; } SBF0;
-typedef struct { B8 mBC0; B10 mBC8; B8 mBD8; } SBC0;
-typedef struct { B8 mB90; B10 mB98; B8 mBA8; } SB90;
-typedef struct { B8 mB60; B10 mB68; B8 mB78; } SB60;
-typedef struct { B8 mB30; B10 mB38; B8 mB48; } SB30;
+typedef struct SC20 { B8 mC20; B10 mC28; } SC20;
+typedef struct SBF0 { B8 mBF0; B10 mBF8; B8 mC08; } SBF0;
+typedef struct SBC0 { B8 mBC0; B10 mBC8; B8 mBD8; } SBC0;
+typedef struct SB90 { B8 mB90; B10 mB98; B8 mBA8; } SB90;
+typedef struct SB60 { B8 mB60; B10 mB68; B8 mB78; } SB60;
+typedef struct SB30 { B8 mB30; B10 mB38; B8 mB48; } SB30;
 extern char D_004A3410[];
 extern void* cSkaAnimPlaybackRange_Normalized_ctor(void*, float, float);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_2(void*, void*, void*, int, int, void*, void*, int, int, int, float);

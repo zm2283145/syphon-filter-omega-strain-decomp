@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 /* Loads the saved id pair and position, then registers the net message type. */
-typedef struct { float x, y, z; } Vec2D78C0;
-typedef struct { int a, b; } Ids2D78C0;
+typedef struct Vec2D78C0 { float x, y, z; } Vec2D78C0;
+typedef struct Ids2D78C0 { int a, b; } Ids2D78C0;
 extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* f);
 extern int NetMessageField(void* f, void* buf, int size, int count);
@@ -81,10 +81,10 @@ static inline void merge_flush_func_002D79D0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "net_recv_guard.h"
-typedef struct { char pad[0x10]; void* val; } Node2D7A80;
-typedef struct { float x, y, z; } V2D7A80;
-typedef struct { void* vt; char p4[0x28]; int f2C; int f30; unsigned char f34; char p35[3]; V2D7A80 v; } Evt2D7A80;
-typedef struct { int kind; int id; int f8; int fC; unsigned char b10; char p11[3]; V2D7A80 v; } Arg2D7A80;
+typedef struct Node2D7A80 { char pad[0x10]; void* val; } Node2D7A80;
+typedef struct V2D7A80 { float x, y, z; } V2D7A80;
+typedef struct Evt2D7A80 { void* vt; char p4[0x28]; int f2C; int f30; unsigned char f34; char p35[3]; V2D7A80 v; } Evt2D7A80;
+typedef struct Arg2D7A80 { int kind; int id; int f8; int fC; unsigned char b10; char p11[3]; V2D7A80 v; } Arg2D7A80;
 extern "C" {
 extern void cMessage_ctor_cMessageNameR_messagebaseR(Evt2D7A80* e, void* type, Arg2D7A80* a);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt2D7A80* e, void* obj, int a, int b);
@@ -145,8 +145,8 @@ static inline void merge_flush_func_002D7A80(void) {} /* merge_units */
 
 /* merge_units: begin func_002D7BE0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z; int pad; int st; int p14[3]; int *list; int p24; int n; } S7BE0b;
-typedef struct { char p0[0x2C]; int last; int first; char bool34; char p35[3]; float x, y, z; } S7BE0a;
+typedef struct S7BE0b { float x, y, z; int pad; int st; int p14[3]; int *list; int p24; int n; } S7BE0b;
+typedef struct S7BE0a { char p0[0x2C]; int last; int first; char bool34; char p35[3]; float x, y, z; } S7BE0a;
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int, S7BE0a *, int, int);
 void cNetPathMsg_SendPath(S7BE0a *m, int t, S7BE0b *s)
 {

@@ -2,7 +2,7 @@
 #pragma opt_propagation off
 extern char D_004EA7B0[], D_004EA7A0[], D_004ED9F0[], D_004EDA00[], D_004EDA20[], D_004ED9D8[];
 extern char D_004EE000[], D_004EE130[], D_004EE120[];
-extern char cPathCell_ctor[], cPathCell_dtor[], func_00165250[], cNodeIndex_ctor[], cNodeIndex_dtor[], cNodeRequest_dtor[], cArray_FixedCapacity_int_64_dtor[], cNode_dtor[];
+extern char cPathCell_ctor[], cPathCell_dtor[], __arraydtor_cPathCell[], cNodeIndex_ctor[], cNodeIndex_dtor[], cNodeRequest_dtor[], cArray_FixedCapacity_int_64_dtor[], cNode_dtor[];
 extern char* g_NpcRouteMgr;
 extern char* D_004ED9B8;
 extern int D_004EE010;
@@ -19,7 +19,7 @@ void StaticInit_path(void)
 {
     char* s;
     __construct_array(D_004EA7B0, cPathCell_ctor, cPathCell_dtor, 0x20, 0x190);
-    __register_global_object(0, func_00165250, D_004EA7A0);
+    __register_global_object(0, __arraydtor_cPathCell, D_004EA7A0);
     g_NpcRouteMgr = "Path System";
     D_004ED9B8 = "Path Message";
     s = D_004ED9F0;

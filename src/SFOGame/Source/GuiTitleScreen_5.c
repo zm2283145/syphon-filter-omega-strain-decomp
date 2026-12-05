@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct {
+typedef struct Cfg288310 {
     char pad[0x59D];
     unsigned char x59D;
     unsigned char x59E;
@@ -17,11 +17,11 @@ typedef struct {
     int x5A8;
 } Cfg288310;
 
-typedef struct {
+typedef struct Mgr288310 {
     Cfg288310* cfg;
 } Mgr288310;
 
-typedef struct {
+typedef struct Self288310 {
     char pad[0x50];
     int x50;
 } Self288310;

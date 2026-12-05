@@ -11,7 +11,7 @@ int Libc_Strncmp(const char*, const char*, int);
 char* strchr(const char*, int);
 int strlen(const char*);
 
-typedef struct {
+typedef struct LobbyCmd {
     unsigned char id;
     char* name;
 } LobbyCmd;
@@ -89,14 +89,14 @@ char *strncpy(void *, const void *, int);
 #include "SFOLobby.h"
 
 /* Reply to a pending inbox entry of type 1 (SFOLobby_MessageAck): accepted or denied. */
-typedef struct {
+typedef struct Msg_00446560 {
     char messageId[0x18];
     int statusCode;                 /* MediusRequestAccepted or MediusRequestDenied */
     char sessionKey[0x14];
     int requestId;                  /* entry->id */
     int f34;
 } Msg_00446560;
-typedef struct { char pad[8]; int id; } Arg_00446560;
+typedef struct Arg_00446560 { char pad[8]; int id; } Arg_00446560;
 extern int MediusBuddyAddConfirmation(Msg_00446560* m);
 
 int SFOLobby_ContactConfirmation(SFOLobby* self, Arg_00446560* arg, int ok)
@@ -122,8 +122,8 @@ static inline void merge_flush_func_00446560(void) {} /* merge_units */
 
 /* merge_units: begin func_00446640 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x18]; int kind; char name[1]; } Request;
-typedef struct { int type; int pad; int kind; char name[0xA0]; } Record;
+typedef struct Request { char pad[0x18]; int kind; char name[1]; } Request;
+typedef struct Record { int type; int pad; int kind; char name[0xA0]; } Record;
 extern SFOLobby* D_00585E60;
 #if 0 /* merge_units */
 extern int SFOLobbyList_Append(LobbyArray* list, Record* rec);
@@ -214,7 +214,7 @@ static inline void merge_flush_func_00446740(void) {} /* merge_units */
 
 /* merge_units: begin func_004467D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x18]; int statusCode; char accountName[0x2C]; LobbyPlayerInfo info; } S67D0;
+typedef struct S67D0 { char pad[0x18]; int statusCode; char accountName[0x2C]; LobbyPlayerInfo info; } S67D0;
 extern int atoi(S67D0* s);
 extern void SFOLobby_RefreshAgentData(SFOLobby* h, int r, void* p, int q, int t);
 /* Reply callback: on success caches the player's info in accountCache. */
@@ -245,11 +245,11 @@ int SFOLobbyList_Append(LobbyArray *, void *);
 
 extern char D_004C0CC8[]; /* "" */
 }
-typedef struct {
+typedef struct Pair446830 {
     signed char a, b;
 } Pair446830;
 /* One buddy-list reply record (same layout as LobbyBuddyReply). */
-typedef struct {
+typedef struct Msg446830 {
     char messageId[0x15];
     int statusCode;
     int accountId;
@@ -258,7 +258,7 @@ typedef struct {
     signed char endOfList;
 } Msg446830;
 /* LobbyArray element of buddyList (0x50 bytes). */
-typedef struct {
+typedef struct Buddy446830 {
     int accountId;
     char name[0x20];
     int f24;                        /* 1 in a game, 2 in a chat world, 3 otherwise */
@@ -352,15 +352,15 @@ static inline void merge_flush_func_00446AE0(void) {} /* merge_units */
 
 /* merge_units: begin func_00446B40 */
 #pragma push /* merge_units */
-typedef struct { char c[21]; } S21;
-typedef struct { char c[256]; } S256;
-typedef struct { char c[64]; } S64;
+typedef struct S21 { char c[21]; } S21;
+typedef struct S256 { char c[256]; } S256;
+typedef struct S64 { char c[64]; } S64;
 #if 0 /* merge_units */
 int SFOLobby_RefreshGameData();
 #endif /* merge_units */
 #define SFOLobby_RefreshGameData(a0, a1, a2, a3, a4, a5) (SFOLobby_RefreshGameData((void *)(a0), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (void *)(a5))) /* merge_units */
 
-typedef struct { S21 name; int a18, a1C, a20, a24, a28, a2C, a30; S256 s; S64 t; int b174, b178, b17C, b180, b184, b188; } R46B;
+typedef struct R46B { S21 name; int a18, a1C, a20, a24, a28, a2C, a30; S256 s; S64 t; int b174, b178, b17C, b180, b184, b188; } R46B;
 /* Reply callback: flags gotReply20C, forwards a successful record to SFOLobby_RefreshGameData
  * and keeps a copy in reply1D08. */
 void func_00446B40(int d0, int d1, int d2, R46B *src) {
@@ -720,7 +720,7 @@ static inline void merge_flush_func_00447270(void) {} /* merge_units */
 
 /* merge_units: begin func_004472C0 */
 #pragma push /* merge_units */
-typedef struct { int x; char s[0x3EC]; } E4472C0;
+typedef struct E4472C0 { int x; char s[0x3EC]; } E4472C0;
 char D_004C0CD0[] = "{SFOLOBBY_SETTINGS}"; /* defined here: the unit's data (0x004C0CD0) */
 #if 0 /* merge_units */
 extern int Libc_Strncmp(const char* a, const char* b, int n);

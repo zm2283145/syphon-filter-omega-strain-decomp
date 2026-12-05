@@ -1,4 +1,4 @@
-typedef struct { int x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24, x28, x2C; } P2F9780;
+typedef struct P2F9780 { int x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24, x28, x2C; } P2F9780;
 extern void KM_SHA1(char *buf, int len, unsigned int *out, int n);
 /* same-unit callee stub: weak, in a section the link discards; restores retail branch-likely choices */
 int __attribute__((weak, section(".dtors_drop"))) IsNullRCKey(int a) { return 0; }

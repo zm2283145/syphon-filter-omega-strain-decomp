@@ -51,7 +51,7 @@ static inline void merge_flush_func_001B3120(void) {} /* merge_units */
 #include "vslot_pad.h"
 
 #pragma cplusplus on
-typedef struct { char d[0x9C]; } Str;
+typedef struct Str { char d[0x9C]; } Str;
 struct Snd {
     void* vt;
     char pad4[0x1C];
@@ -159,7 +159,7 @@ static inline void merge_flush_func_001B31B0(void) {}
 
 /* merge_units: begin func_001B33D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x352C]; float t; } O_1B33D0;
+typedef struct O_1B33D0 { char pad[0x352C]; float t; } O_1B33D0;
 const float D_0048A208[2] = { 5.0f, 0.0f };
 static const float dat_0048A210[2] = { 0.2f, 0.0f };
 float cHuman_GetRecoilAimAdjust(O_1B33D0* o)
@@ -173,7 +173,7 @@ static inline void merge_flush_func_001B33D0(void) {}
 
 /* merge_units: begin func_001B3400 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x3314]; void* p3314; char pad2[0x352C - 0x3318]; float f352C; } A1_S;
+typedef struct A1_S { char pad[0x3314]; void* p3314; char pad2[0x352C - 0x3318]; float f352C; } A1_S;
 #if 0 /* merge_units */
 extern float D_0048A208;
 #endif /* merge_units */
@@ -208,15 +208,15 @@ typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
 struct Plc4 { V4 rot, pos; };
 struct Mtx { V4 r0, r1, r2, r3; };
 
-typedef struct { float x, y, z, w; } V4_L;
-typedef struct { int id; void* a; } Pair_L;
-typedef struct { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
-typedef struct { unsigned char mode; char pad1[0xF]; char sub[0x30]; int f40; int f44; unsigned char f48; char pad49[3]; X_L x; float f98; int f9C; } Sel_L;
-typedef struct { void* model; char pad4; unsigned char b5; char pad6[2]; V4_L v; } Anim_L;
-typedef struct { void* lib; char pad4[0xC]; char f10[0x24]; Anim_L anim; } Sys_L;
-typedef struct { int a, b; } Y_L;
-typedef struct { char pad[0x40]; } Ev_L;
-typedef struct { char pad[0x160]; int f160; } Root_L;
+typedef struct V4_L { float x, y, z, w; } V4_L;
+typedef struct Pair_L { int id; void* a; } Pair_L;
+typedef struct X_L { unsigned char kind; char pad[3]; Pair_L pairs[7]; char tail[0x10]; } X_L;
+typedef struct Sel_L { unsigned char mode; char pad1[0xF]; char sub[0x30]; int f40; int f44; unsigned char f48; char pad49[3]; X_L x; float f98; int f9C; } Sel_L;
+typedef struct Anim_L { void* model; char pad4; unsigned char b5; char pad6[2]; V4_L v; } Anim_L;
+typedef struct Sys_L { void* lib; char pad4[0xC]; char f10[0x24]; Anim_L anim; } Sys_L;
+typedef struct Y_L { int a, b; } Y_L;
+typedef struct Ev_L { char pad[0x40]; } Ev_L;
+typedef struct Root_L { char pad[0x160]; int f160; } Root_L;
 
 struct Elem { VPAD16(a) VPAD4(b) virtual void Sync(); char pad04[0xC]; Mtx m; unsigned char b50; };
 

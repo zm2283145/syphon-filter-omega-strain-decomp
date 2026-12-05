@@ -7,8 +7,8 @@
 /* merge_units: begin func_00232730 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { void* vtable; char pad4[0x1C]; unsigned char type; char pad21[0xF]; } Msg00232730;
-typedef struct { char pad[0x30]; void* target; } Net00232730;
+typedef struct Msg00232730 { void* vtable; char pad4[0x1C]; unsigned char type; char pad21[0xF]; } Msg00232730;
+typedef struct Net00232730 { char pad[0x30]; void* target; } Net00232730;
 extern char D_0053B5C0[];
 extern unsigned char g_IsMultiplayer;
 extern unsigned char D_005721C0;

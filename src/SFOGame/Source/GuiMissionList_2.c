@@ -386,10 +386,10 @@ static inline void merge_flush_func_002ABC90(void) {}
 /* merge_units: begin func_002ABD50 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { char pad[0x10]; unsigned char b10; unsigned char b11; unsigned char b12; char pad2[0x45]; unsigned char b58; } C2AB;
-typedef struct { char pad[0x90]; C2AB* f90; } B2AB;
-typedef struct { char pad[0x2480]; int f2480; } L2AB;
-typedef struct { char pad[0x3C]; float f3c; float f40; char pad2[0x64]; C2AB* fa8; char p[4]; B2AB* fb0; char p2[8]; unsigned char bbc; char p3[3]; int fc0; int fc4; char p4[4]; int fcc; char p5[0x50]; int f120; } W2AB;
+typedef struct C2AB { char pad[0x10]; unsigned char b10; unsigned char b11; unsigned char b12; char pad2[0x45]; unsigned char b58; } C2AB;
+typedef struct B2AB { char pad[0x90]; C2AB* f90; } B2AB;
+typedef struct L2AB { char pad[0x2480]; int f2480; } L2AB;
+typedef struct W2AB { char pad[0x3C]; float f3c; float f40; char pad2[0x64]; C2AB* fa8; char p[4]; B2AB* fb0; char p2[8]; unsigned char bbc; char p3[3]; int fc0; int fc4; char p4[4]; int fcc; char p5[0x50]; int f120; } W2AB;
 extern "C" {
 extern void GuiArrayWidget_onWake(W2AB*);
 extern void* cMemMan_Allocate(int, int, char*, int);

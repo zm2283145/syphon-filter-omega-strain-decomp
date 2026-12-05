@@ -25,7 +25,7 @@ static inline void merge_flush_func_003FE640(void) {} /* merge_units */
 /* merge_units: begin func_003FE650 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef union { __int128 q; char c[16]; } GTag;
+typedef union GTag { __int128 q; char c[16]; } GTag;
 struct GPtr { __int128* p; __int128& operator[](int i) { return p[i]; } };
 struct GLabels { int a; int count; GPtr items; int Size() { return count; } GPtr& Items() { return items; } };
 extern "C" {

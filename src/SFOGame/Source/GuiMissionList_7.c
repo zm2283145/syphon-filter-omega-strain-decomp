@@ -13,9 +13,9 @@ int strcmp(const void *, const void *);
 
 /* merge_units: begin func_002ACA00 */
 #pragma push /* merge_units */
-typedef struct { int id; int idx; int fl; } It_002ACA00;
-typedef struct { char pad0[0x11C]; void* p11C; } S_002ACA00;
-typedef struct {
+typedef struct It_002ACA00 { int id; int idx; int fl; } It_002ACA00;
+typedef struct S_002ACA00 { char pad0[0x11C]; void* p11C; } S_002ACA00;
+typedef struct E_002ACA00 {
     int f0; char name[0x20]; int f24; char pad28[0x34 - 0x28]; int f34; int f38; char pad3C[0x44 - 0x3C]; int f44;
 } E_002ACA00;
 extern S_002ACA00* D_005065C0;

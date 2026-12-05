@@ -7,7 +7,7 @@
 /* merge_units: begin func_001CA7D0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x324]; float a; float b; } S1CA7D0;
+typedef struct S1CA7D0 { char pad[0x324]; float a; float b; } S1CA7D0;
 void cHumanIkRoutine_ApplyGunRecoil_float_float(S1CA7D0* p, float a, float b)
 {
     p->a = a;
@@ -125,12 +125,12 @@ static inline void merge_flush_func_001CA840(void) {} /* merge_units */
 /* merge_units: begin func_001CA990 */
 #pragma push /* merge_units */
 #include "vu0_scale_eq.h"
-typedef struct { char pad[0x10]; VSE4 v; } E20;
-typedef struct { char pad[0x40]; float f40; } Obj;
-typedef struct { VSE4 a; VSE4 b; signed char c; } Src;
-typedef struct { E20 e[2]; float w; float inv; char pad48[8]; Obj* obj; float e4; char pad58[0x78]; } LayerA;
-typedef struct { E20 e[2]; float w; float inv; char pad48[8]; Obj* obj; float e4; } LayerB;
-typedef struct {
+typedef struct E20 { char pad[0x10]; VSE4 v; } E20;
+typedef struct Obj { char pad[0x40]; float f40; } Obj;
+typedef struct Src { VSE4 a; VSE4 b; signed char c; } Src;
+typedef struct LayerA { E20 e[2]; float w; float inv; char pad48[8]; Obj* obj; float e4; char pad58[0x78]; } LayerA;
+typedef struct LayerB { E20 e[2]; float w; float inv; char pad48[8]; Obj* obj; float e4; } LayerB;
+typedef struct SA {
     VSE4 a; VSE4 b; signed char c; char pad21[0x6F];
     LayerA la; LayerB lb;
 } SA;

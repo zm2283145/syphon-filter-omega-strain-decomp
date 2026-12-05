@@ -29,8 +29,8 @@ static inline void merge_flush_func_004316E0(void) {} /* merge_units */
 #pragma pop
 #include "message_pack.h"
 
-typedef struct { int m0; void* m4; } R1Tree_004316F0;
-typedef struct { R1Tree_004316F0 tree; } R1Own_004316F0;
+typedef struct R1Tree_004316F0 { int m0; void* m4; } R1Tree_004316F0;
+typedef struct R1Own_004316F0 { R1Tree_004316F0 tree; } R1Own_004316F0;
 extern void std_tree_pair_int_value_compare_dtor_void_5(R1Tree_004316F0* t, short del);
 extern void operator_delete(void* p);
 R1Own_004316F0* cAssocArray_int_tNetObjectPtr_dtor(R1Own_004316F0* o, short del)
@@ -173,7 +173,7 @@ extern "C" {
 void* nGobjManager_LookupGOBJ_cObjectIdR(int*);
 void cGOBJ_SetHitpoints(void*, int, int);
 }
-typedef struct { char pad[8]; char done; char p1[3]; int id; int arg; } T431A70;
+typedef struct T431A70 { char pad[8]; char done; char p1[3]; int id; int arg; } T431A70;
 #pragma push
 #pragma opt_propagation off
 extern "C" int cNetSetGobjMsg_NetSetGobjMsgCallback(int a0, int a1, int a2, T431A70* m) {

@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00104450 */
-typedef struct { unsigned int *buf; int x4; int *tag; } Pkt4450;
+typedef struct Pkt4450 { unsigned int *buf; int x4; int *tag; } Pkt4450;
 
 unsigned int *sceGifPkTerminate(Pkt4450 *p)
 {
@@ -20,7 +20,7 @@ unsigned int *sceGifPkTerminate(Pkt4450 *p)
 /* merge_units: end func_00104450 */
 
 /* merge_units: begin func_001044A8 */
-typedef struct { unsigned int *buf; int x4; unsigned int *tag; } Pkt44A8;
+typedef struct Pkt44A8 { unsigned int *buf; int x4; unsigned int *tag; } Pkt44A8;
 #if 0 /* merge_units */
 extern unsigned int *sceGifPkTerminate(Pkt44A8 *);
 #endif /* merge_units */
@@ -43,7 +43,7 @@ void sceGifPkCnt(Pkt44A8 *p, unsigned int x1, unsigned int x2, unsigned int n)
 /* merge_units: end func_001044A8 */
 
 /* merge_units: begin func_00104520 */
-typedef struct { unsigned int *buf; int x4; unsigned int *tag; } Pkt4520;
+typedef struct Pkt4520 { unsigned int *buf; int x4; unsigned int *tag; } Pkt4520;
 #if 0 /* merge_units */
 extern unsigned int *sceGifPkTerminate(Pkt4520 *);
 #endif /* merge_units */
@@ -66,7 +66,7 @@ void sceGifPkRef(Pkt4520 *p, unsigned int addr, unsigned int id, unsigned int x2
 /* merge_units: end func_00104520 */
 
 /* merge_units: begin func_001045B8 */
-typedef struct { unsigned int *buf; int x4; unsigned int *tag; } Pkt45B8;
+typedef struct Pkt45B8 { unsigned int *buf; int x4; unsigned int *tag; } Pkt45B8;
 #if 0 /* merge_units */
 extern unsigned int *sceGifPkTerminate(Pkt45B8 *);
 #endif /* merge_units */
@@ -108,12 +108,12 @@ int sceGifPkReserve(int a0, int a1) {
 
 /* merge_units: begin func_00104648 */
 typedef int u_long128 __attribute__((mode(TI)));
-typedef struct { u_long128 *p; int a, b; u_long128 *last; } QBuf;
+typedef struct QBuf { u_long128 *p; int a, b; u_long128 *last; } QBuf;
 void sceGifPkOpenGifTag(QBuf *b, u_long128 q) { b->last = b->p; *b->p++ = q; }
 /* merge_units: end func_00104648 */
 
 /* merge_units: begin func_00104660 */
-typedef struct {
+typedef struct Pkt4660 {
     unsigned long *cur;
     int pad4;
     int pad8;
@@ -145,7 +145,7 @@ void sceGifPkCloseGifTag(Pkt4660 *p)
 /* merge_units: begin libgraph_104708 */
 /* compiler: ee-gcc 2.95 -O2 (check.py --gcc) */
 
-typedef struct { unsigned long* cur; } Packet;
+typedef struct Packet { unsigned long* cur; } Packet;
 
 /* Appends a (data, register) qword pair to a GIF packet. */
 void sceGifPkAddGsAD(Packet* pkt, unsigned int reg, unsigned long data)
@@ -160,7 +160,7 @@ void sceGifPkAddGsAD(Packet* pkt, unsigned int reg, unsigned long data)
 /* merge_units: begin libgraph_104730 */
 /* libmpeg _motionComp0 (SDK 2.2 mpc.c) on the context-pointer libmpeg: the tag loop is split out into dmaRefImage,
    _getAllRefs is _getAllRefs, _Error1 is _Error1. */
-typedef struct {
+typedef struct MCRec {
     int refBuf;
     int pad4;
     int srcAddr[2][4];
@@ -173,13 +173,13 @@ typedef struct {
     char pad13C[0x140 - 0x13C];
 } MCRec;
 
-typedef struct {
+typedef struct MpegFrame {
     int *buf;
     int pad4[3];
     int w;
 } MpegFrame;
 
-typedef struct {
+typedef struct Mpeg4730 {
     char pad0[0x134];
     int isError;
     char pad138[0x144 - 0x138];

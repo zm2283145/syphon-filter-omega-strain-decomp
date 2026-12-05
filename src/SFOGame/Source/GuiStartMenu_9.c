@@ -50,11 +50,11 @@ struct M_454B10 {
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(void* o);
 };
-typedef struct { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_454B10;
-typedef struct { char pad[0x33E7]; unsigned char b33E7; char pad33E8[0x3524 - 0x33E8]; void* f3524; } A_454B10;
-typedef struct { char pad[0x30]; A_454B10* f30; } G_454B10;
-typedef struct { char pad[0x48]; int f48; } S_454B10;
-typedef struct { char pad[0x48]; S_454B10* f48; void* f4C; } O_454B10;
+typedef struct Ev_454B10 { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; } Ev_454B10;
+typedef struct A_454B10 { char pad[0x33E7]; unsigned char b33E7; char pad33E8[0x3524 - 0x33E8]; void* f3524; } A_454B10;
+typedef struct G_454B10 { char pad[0x30]; A_454B10* f30; } G_454B10;
+typedef struct S_454B10 { char pad[0x48]; int f48; } S_454B10;
+typedef struct O_454B10 { char pad[0x48]; S_454B10* f48; void* f4C; } O_454B10;
 extern "C" {
 extern G_454B10* g_LocalPlayer;
 extern void* g_WeaponDatabase;

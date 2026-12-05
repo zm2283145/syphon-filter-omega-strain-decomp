@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { char pad[0xC]; unsigned char ready; } Obj_4D0190;
+typedef struct Obj_4D0190 { char pad[0xC]; unsigned char ready; } Obj_4D0190;
 extern char D_004F8000[], D_004F7FF0[], D_004F8040[], D_004F8030[];
 extern char D_00493890[];
 extern char BlindDuration, BlindNVFactor;

@@ -35,7 +35,7 @@ static inline void merge_flush_func_00245800(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
 
-typedef struct { char pad[0x6DC]; float a; float b; } B5bObj;
+typedef struct B5bObj { char pad[0x6DC]; float a; float b; } B5bObj;
 extern unsigned char g_IsMultiplayer;
 extern int cDME_GetTime(int);float cHud_GetGlobalTime(B5bObj* o) {
     float t;
@@ -74,14 +74,14 @@ static inline void merge_flush_func_00245890(void) {}
 /* merge_units: begin func_002458E0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { int key; int x4; int id; int c; int d; } Ent_2458E0;
+typedef struct Ent_2458E0 { int key; int x4; int id; int c; int d; } Ent_2458E0;
 typedef struct Node_2458E0 { struct Node_2458E0* prev; struct Node_2458E0* next; Ent_2458E0* ent; } Node_2458E0;
-typedef struct { Node_2458E0* n; } It_2458E0;
+typedef struct It_2458E0 { Node_2458E0* n; } It_2458E0;
 struct Eq_2458E0 {};
 struct Pred_2458E0 { Eq_2458E0 op; void** ref; Pred_2458E0(const Eq_2458E0& e, void** r) : op(e), ref(r) {} };
 struct V6A0_2458E0 { int owner; virtual void v0(); virtual void v1(); virtual void v2(); virtual void Destroy(int f); };
 struct Own_2458E0 { int owner; };
-typedef struct {
+typedef struct Self_2458E0 {
     char pad0[0x54]; void* x54; char pad58[0xC]; int x64; int x68; char pad6C[0x10]; char x7C[0x14]; char x90[0x40];
     Own_2458E0 xD0; char padD4[0x2C]; char x100[0x534]; void* x634; char pad638[0x68]; V6A0_2458E0* x6A0; char pad6A4[0x44]; char x6E8[4];
 } Self_2458E0;

@@ -86,7 +86,7 @@ static inline void merge_flush_func_003E3F60(void) {} /* merge_units */
 
 /* merge_units: begin func_003E3F80 */
 #pragma push /* merge_units */
-typedef struct { int m0; void* m4; } T3F80;
+typedef struct T3F80 { int m0; void* m4; } T3F80;
 extern void std_tree_pair_int_value_compare_destroy_nodeP(T3F80* t, void* n);
 extern void operator_delete(void* p);
 T3F80* cAssocArray_int_SchedCallbackPtr_dtor(T3F80* t, short del)

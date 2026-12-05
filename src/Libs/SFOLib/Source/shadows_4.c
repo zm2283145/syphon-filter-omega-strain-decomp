@@ -10,12 +10,12 @@
 
 #include "types.h"
 
-typedef struct { int head; int value; } ListHead;
+typedef struct ListHead { int head; int value; } ListHead;
 extern void std_list_deleter_int_erase_listdeleter_listdeleter(int* out, void* list, int* value, ListHead** head);
 extern void std_list_deleter_int_insert(int* out, void* list, ListHead** pos, int* value);
 
-typedef struct { int a, b, c; char pad[0x130 - 0xC]; } SMElemA;
-typedef struct { int a; char pad[0x60]; int b; char pad2[0x80 - 0x68]; } SMElemB;
+typedef struct SMElemA { int a, b, c; char pad[0x130 - 0xC]; } SMElemA;
+typedef struct SMElemB { int a; char pad[0x60]; int b; char pad2[0x80 - 0x68]; } SMElemB;
 
 typedef struct ShadowMgr {
     int f0, f4, f8, fC;

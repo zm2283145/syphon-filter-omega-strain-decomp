@@ -9,7 +9,7 @@
 
 /* Library code: matches with EE-GCC 2.95 -O2 (check.py --gcc). */
 
-typedef struct { int value; int pad; } Request;
+typedef struct Request { int value; int pad; } Request;
 #if 0 /* merge_units */
 extern void Deci2Call(int kind, Request* req);
 #endif /* merge_units */
@@ -30,7 +30,7 @@ void sceDeci2Close(int value)
 /* merge_units: begin func_0010E320 */
 /* Library code: matches with EE-GCC 2.95 -O2 (check.py --gcc), not Metrowerks. */
 
-typedef struct { int value; int code; } Request_0010E320;
+typedef struct Request_0010E320 { int value; int code; } Request_0010E320;
 #if 0 /* merge_units */
 extern void Deci2Call(int kind, Request_0010E320* req);
 #endif /* merge_units */
@@ -63,7 +63,7 @@ void sceDeci2Poll(int a) { int r[4]; r[0] = a; Deci2Call(4, r); }
 /* merge_units: begin func_0010E378 */
 /* compiler: ee-gcc 2.95 -O2 (check.py --gcc) */
 
-typedef struct { int code; int a; int b; char pad[0x14]; } Request_0010E378;
+typedef struct Request_0010E378 { int code; int a; int b; char pad[0x14]; } Request_0010E378;
 #if 0 /* merge_units */
 extern void Deci2Call(int kind, Request_0010E378* req);
 #endif /* merge_units */
@@ -95,7 +95,7 @@ int sceDeci2GrpClose(int a)
 /* merge_units: end func_0010E3A8 */
 
 /* merge_units: begin func_0010E3D0 */
-typedef struct { int a; int b; int c; int d; } Request_0010E3D0;
+typedef struct Request_0010E3D0 { int a; int b; int c; int d; } Request_0010E3D0;
 #if 0 /* merge_units */
 extern void Deci2Call(int kind, Request_0010E3D0* req);
 #endif /* merge_units */
@@ -196,7 +196,7 @@ void kputs(int a) { int r[4]; r[0] = a; Deci2Call(0x10, r); }
 /* merge_units: end func_0010E4C0 */
 
 /* merge_units: begin func_0010E4E8 */
-typedef struct { int size; int count; unsigned char* rd; unsigned char* wr; unsigned char buf[1]; } Ring_0010E4E8;
+typedef struct Ring_0010E4E8 { int size; int count; unsigned char* rd; unsigned char* wr; unsigned char buf[1]; } Ring_0010E4E8;
 extern Ring_0010E4E8 D_004E2840;
 Ring_0010E4E8* QueueInit(int size)
 {
@@ -210,7 +210,7 @@ Ring_0010E4E8* QueueInit(int size)
 /* merge_units: end func_0010E4E8 */
 
 /* merge_units: begin func_0010E510 */
-typedef struct { int size; int count; unsigned char* rd; unsigned char* wr; unsigned char buf[1]; } Ring_0010E510;
+typedef struct Ring_0010E510 { int size; int count; unsigned char* rd; unsigned char* wr; unsigned char buf[1]; } Ring_0010E510;
 void QueuePeekWriteDone(Ring_0010E510* r)
 {
     r->count++;
@@ -220,7 +220,7 @@ void QueuePeekWriteDone(Ring_0010E510* r)
 /* merge_units: end func_0010E510 */
 
 /* merge_units: begin func_0010E550 */
-typedef struct { int size; int count; unsigned char* rd; unsigned char* wr; unsigned char buf[1]; } Ring_0010E550;
+typedef struct Ring_0010E550 { int size; int count; unsigned char* rd; unsigned char* wr; unsigned char buf[1]; } Ring_0010E550;
 void QueuePeekReadDone(Ring_0010E550* r)
 {
     r->count--;

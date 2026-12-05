@@ -7,8 +7,8 @@
 /* merge_units: begin func_0027A740 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x3C]; int mode; char pad2[0x16]; unsigned char busy; } Menu27A7;
-typedef struct { char pad[0x14C]; unsigned int pressed; char pad2[8]; unsigned int held; } Pad27A7;
+typedef struct Menu27A7 { char pad[0x3C]; int mode; char pad2[0x16]; unsigned char busy; } Menu27A7;
+typedef struct Pad27A7 { char pad[0x14C]; unsigned int pressed; char pad2[8]; unsigned int held; } Pad27A7;
 #if 0 /* merge_units */
 extern void cHudNetLobby_NextButton(Menu27A7* s, int dir);
 #endif /* merge_units */
@@ -73,7 +73,7 @@ static inline void merge_flush_func_0027A7F0(void) {} /* merge_units */
 
 /* merge_units: begin func_0027A830 */
 #pragma push /* merge_units */
-typedef struct { int a; char pad[0x52]; unsigned char b56; } B8S_27A830;
+typedef struct B8S_27A830 { int a; char pad[0x52]; unsigned char b56; } B8S_27A830;
 extern void cInterface_NextFrame(int);
 extern void cHudNetLobby_UpdateGameInfo(B8S_27A830*);
 extern float D_00504048;
@@ -93,11 +93,11 @@ static inline void merge_flush_func_0027A830(void) {} /* merge_units */
 
 /* merge_units: begin func_0027A8B0 */
 #pragma push /* merge_units */
-typedef struct { char c[16]; } Name27A8;
-typedef struct { Name27A8 name; int x10; } Entry27A8;
+typedef struct Name27A8 { char c[16]; } Name27A8;
+typedef struct Entry27A8 { Name27A8 name; int x10; } Entry27A8;
 typedef struct Node27A8 { int prev; struct Node27A8 *next; Entry27A8 *e; } Node27A8;
-typedef struct { Node27A8 *p; } It27A8;
-typedef struct {
+typedef struct It27A8 { Node27A8 *p; } It27A8;
+typedef struct Menu27A8 {
     char pad[0x2C]; int count; char pad30[8]; int sel; int mode;
     Name27A8 name; int x50; unsigned char b54; unsigned char b55;
 } Menu27A8;
@@ -181,7 +181,7 @@ static inline void merge_flush_func_0027AA80(void) {} /* merge_units */
 
 /* merge_units: begin func_0027AAA0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x2C]; int count; char pad2[8]; int sel; int mode; } Menu27AA;
+typedef struct Menu27AA { char pad[0x2C]; int count; char pad2[8]; int sel; int mode; } Menu27AA;
 extern void cHudNetLobby_SetActive(Menu27AA* s);
 void cHudNetLobby_NextButton(Menu27AA* s, int dir) {
     int n = 0;

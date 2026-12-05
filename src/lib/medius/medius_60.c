@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00300BD8 */
-typedef struct { int type; char pad[0x1C]; char f20[0x48]; char q[4]; } C;
+typedef struct C { int type; char pad[0x1C]; char f20[0x48]; char q[4]; } C;
 extern unsigned char D_004908EC;
 extern int D_004908F8;
 extern int rt_msg_client_is_valid_channel(void);
@@ -58,7 +58,7 @@ done:
 /* merge_units: end func_00300BD8 */
 
 /* merge_units: begin func_00300D68 */
-typedef struct {
+typedef struct R {
     int type;
     char pad4;
     unsigned char ready;
@@ -142,7 +142,7 @@ int rt_msg_client_is_valid_outgoing_msg(int x)
 /* merge_units: end func_00300F80 */
 
 /* merge_units: begin func_00301038 */
-typedef struct { int f0; int f4; unsigned int f8; } ScfObj_038;
+typedef struct ScfObj_038 { int f0; int f4; unsigned int f8; } ScfObj_038;
 int rt_msg_client_change_state(ScfObj_038 *o, unsigned int v)
 {
     int ret = 2;

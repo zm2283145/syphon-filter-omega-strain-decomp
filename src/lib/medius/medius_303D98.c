@@ -5,9 +5,9 @@
  */
 
 /* merge_units: begin func_00303D98 */
-typedef struct { int type; int f4; int f8; unsigned char bC, bD, bE, bF; int pad[6]; } UpnpEnt;
-typedef struct { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
-typedef struct { int magic; char a4[0x10]; char a14[0x10]; unsigned short p24; unsigned short p26; int peer; unsigned char b2C; unsigned char b2D; char pad[2]; char b30[0x40]; } UpnpRec;
+typedef struct UpnpEnt { int type; int f4; int f8; unsigned char bC, bD, bE, bF; int pad[6]; } UpnpEnt;
+typedef struct UpnpObj { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
+typedef struct UpnpRec { int magic; char a4[0x10]; char a14[0x10]; unsigned short p24; unsigned short p26; int peer; unsigned char b2C; unsigned char b2D; char pad[2]; char b30[0x40]; } UpnpRec;
 extern int rt_p2p_get_my_peer_status(UpnpObj *o, int *type, int *idx);
 extern int rt_p2p_get_peer_by_connection(UpnpObj *o, int key, int *out);
 extern int rt_p2p_fill_new_peer_struct(UpnpObj *o, int peer, UpnpRec *r);
@@ -99,7 +99,7 @@ void rt_p2p_handle_connected_event(UpnpObj *o, int key)
 /* merge_units: end func_00303D98 */
 
 /* merge_units: begin func_00304140 */
-typedef struct { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; unsigned char b194; char pad2[0x1B]; void (*cb)(void *buf, int len, int code); } UpnpObj_00304140;
+typedef struct UpnpObj_00304140 { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; unsigned char b194; char pad2[0x1B]; void (*cb)(void *buf, int len, int code); } UpnpObj_00304140;
 #if 0 /* merge_units */
 extern int rt_p2p_get_peer_by_connection(UpnpObj_00304140 *o, int key, int *out);
 #endif /* merge_units */

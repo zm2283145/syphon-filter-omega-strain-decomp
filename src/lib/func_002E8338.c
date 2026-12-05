@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct Pkt {
     unsigned char type;
     unsigned char cli;
     unsigned char b2;
@@ -8,7 +8,7 @@ typedef struct {
     int f8;
     int fC;
 } Pkt;
-typedef struct {
+typedef struct Cl {
     char pad0[0x14];
     int f14;
     int f18;
@@ -20,7 +20,7 @@ typedef struct {
     char pad29;
     unsigned char f2A;
 } Cl;
-typedef struct {
+typedef struct Ev {
     int f0;
     int f4;
     Cl *f8;
@@ -28,14 +28,14 @@ typedef struct {
     void *f10;
     void *f14;
 } Ev;
-typedef struct {
+typedef struct Ctx {
     char pad0[0x400];
     unsigned int x400;
     char pad404[0x24];
     Cl *x428; /* callback; typed like Ev.f8 so its load aliases the ev.f8 store (keeps cl live -> t0) */
     void *x42C;
 } Ctx;
-typedef struct { char a; char b; char c; char d; } Msg;
+typedef struct Msg { char a; char b; char c; char d; } Msg;
 extern int D_005983E4;
 extern int NetGetConnInfo(unsigned int, Ctx **);
 extern int NetGetClientInfo(unsigned int, unsigned int, Cl **);

@@ -125,7 +125,7 @@ static inline void merge_flush_func_0025E530(void) {} /* merge_units */
 /* merge_units: begin func_0025E5B0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct { float a; float b; float c; unsigned char d; } B8S_25E5B0;
+typedef struct B8S_25E5B0 { float a; float b; float c; unsigned char d; } B8S_25E5B0;
 extern "C" int D_005383C4;
 static inline bool b8off(B8S_25E5B0* s) { return !s->d; }
 extern "C" void cScreenFader_Render(B8S_25E5B0* s) {
@@ -146,7 +146,7 @@ static inline void merge_flush_func_0025E5B0(void) {} /* merge_units */
 
 /* merge_units: begin func_0025E660 */
 #pragma push /* merge_units */
-typedef struct { float a; float b; float c; unsigned char fl; } S25E660;
+typedef struct S25E660 { float a; float b; float c; unsigned char fl; } S25E660;
 static inline int isActive_b6(S25E660* s) { return !s->fl && s->b > 0.0f; }
 void cScreenFader_NextFrame(S25E660* s, float dt)
 {
@@ -164,7 +164,7 @@ static inline void merge_flush_func_0025E660(void) {} /* merge_units */
 
 /* merge_units: begin func_0025E6E0 */
 #pragma push /* merge_units */
-typedef struct { float a; float b; float dir; char flag; } F25E6E0_t;
+typedef struct F25E6E0_t { float a; float b; float dir; char flag; } F25E6E0_t;
 void cScreenFader_StartFade(F25E6E0_t* p, unsigned char mode, float t) {
     if (t > 0.0f) {
         p->flag = 0;

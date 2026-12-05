@@ -1,6 +1,6 @@
-typedef struct { void *src; void *dest; int size; int attr; } DmaC440;
-typedef struct { int pending; char pad[8]; int state; char pad2[8]; int cap; void *buf; int ack; char pad3[8]; int dest; } BufC440;
-typedef struct { char pad[0x24]; BufC440 *b; } CdC440;
+typedef struct DmaC440 { void *src; void *dest; int size; int attr; } DmaC440;
+typedef struct BufC440 { int pending; char pad[8]; int state; char pad2[8]; int cap; void *buf; int ack; char pad3[8]; int dest; } BufC440;
+typedef struct CdC440 { char pad[0x24]; BufC440 *b; } CdC440;
 extern char D_004BA7D0[];
 extern void FlushCache(int mode);
 extern void *memcpy(void *d, const void *s, unsigned int n);

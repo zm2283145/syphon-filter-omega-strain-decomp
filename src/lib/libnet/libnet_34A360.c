@@ -51,7 +51,7 @@ int libnetb_is_data_waiting(S *p, unsigned char a, unsigned char b, unsigned cha
 /* merge_units: end func_0034A360 */
 
 /* merge_units: begin func_0034A418 */
-typedef struct { volatile int f0; volatile int f4; volatile int f8; volatile int fC; char p[0x2C]; volatile int f3C; } H34A418;
+typedef struct H34A418 { volatile int f0; volatile int f4; volatile int f8; volatile int fC; char p[0x2C]; volatile int f3C; } H34A418;
 
 /* Header init: returns 2 for a null pointer or a size below 0x80, else stores size-0x40 and zeroes the rest. */
 int libnetb_block_init_buffer(H34A418 *p, unsigned int n) {
@@ -71,7 +71,7 @@ int libnetb_block_init_buffer(H34A418 *p, unsigned int n) {
 /* merge_units: end func_0034A418 */
 
 /* merge_units: begin func_0034A458 */
-typedef struct { int next; int used; int size; int avail; int pad[11]; int busy; } NetBlk_458;
+typedef struct NetBlk_458 { int next; int used; int size; int avail; int pad[11]; int busy; } NetBlk_458;
 int libnetb_block_calc_avail(NetBlk_458 *p, unsigned int size, int *out)
 {
     int total = 0;

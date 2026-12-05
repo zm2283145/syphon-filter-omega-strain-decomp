@@ -1,4 +1,4 @@
-typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParamD2F8;
+typedef struct SemaParamD2F8 { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParamD2F8;
 extern int CreateSema(SemaParamD2F8 *);
 unsigned int D_0048B378[2] = { 0xFFFFFFFF, 0x0 };
 

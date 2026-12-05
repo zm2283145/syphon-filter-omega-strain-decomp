@@ -1,5 +1,5 @@
-typedef struct { unsigned short id; char pad[6]; int f8; char pad2[0x78]; void (*cb)(int, int, int, int, int); } O;
-typedef struct { char pad[5]; unsigned char f5; unsigned short f6; char pad2[0x34]; short f3c; } P;
+typedef struct O { unsigned short id; char pad[6]; int f8; char pad2[0x78]; void (*cb)(int, int, int, int, int); } O;
+typedef struct P { char pad[5]; unsigned char f5; unsigned short f6; char pad2[0x34]; short f3c; } P;
 extern int rt_msg_client_is_valid_connection(O *);
 int __attribute__((weak, section(".dtors_drop"))) rt_msg_client_is_valid_channel(P *p0) { return 0; } /* stub: defined in same original TU; fixes first bne (non-likely) */
 extern void rt_msg_get_u4byte(unsigned char *, unsigned int *);

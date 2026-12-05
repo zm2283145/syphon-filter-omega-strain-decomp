@@ -7,7 +7,7 @@
 /* merge_units: begin func_0024A5A0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct {
+typedef struct PlayerInput_24A5A0 {
     char p00[0x24];
     unsigned char b24;
     char p25[0x3C - 0x25];

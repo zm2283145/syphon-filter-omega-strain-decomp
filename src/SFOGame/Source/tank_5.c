@@ -12,8 +12,8 @@
 #pragma push /* merge_units */
 #pragma peephole off
 typedef union ScriptArg { int i; float f; void* p; } ScriptArg;
-typedef struct { char pad[0x18]; float min; float max; } Turret;
-typedef struct { char pad[0x6C]; Turret* turret; } Tank;
+typedef struct Turret { char pad[0x18]; float min; float max; } Turret;
+typedef struct Tank { char pad[0x6C]; Turret* turret; } Tank;
 /* Sets the turret rotation limits from degrees. */
 static inline void Tank_SetRotLimit(Tank* tank, float lo, float hi)
 {
@@ -40,8 +40,8 @@ static inline void merge_flush_func_00282F30(void) {}
 #pragma push /* merge_units */
 #pragma peephole off
 
-typedef struct { char pad[0x20]; float min; float max; } Turret_00282F90;
-typedef struct { char pad[0x6C]; Turret_00282F90* turret; } Tank_00282F90;
+typedef struct Turret_00282F90 { char pad[0x20]; float min; float max; } Turret_00282F90;
+typedef struct Tank_00282F90 { char pad[0x6C]; Turret_00282F90* turret; } Tank_00282F90;
 /* Sets the turret rotation limits from degrees. */
 static inline void Tank_SetRotLimit_00282F90(Tank_00282F90* tank, float lo, float hi)
 {

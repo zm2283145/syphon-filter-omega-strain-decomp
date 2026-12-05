@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { __int128 a, b, c, d, e, f; } M_62F0;
+typedef struct M_62F0 { __int128 a, b, c, d, e, f; } M_62F0;
 M_62F0* cRayMatrix_opAssign(M_62F0* d, M_62F0* m)
 {
     __int128 t0, t1;

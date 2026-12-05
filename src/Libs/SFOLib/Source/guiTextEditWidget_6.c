@@ -6,7 +6,7 @@
 
 /* merge_units: begin func_0041A8F0 */
 #pragma push /* merge_units */
-typedef struct { float x, y, z, w; } V4_A8F0;
+typedef struct V4_A8F0 { float x, y, z, w; } V4_A8F0;
 extern V4_A8F0 D_004BF1A0;
 extern V4_A8F0 D_004BF1B0;
 extern float D_004BF1C0;
@@ -45,7 +45,7 @@ typedef struct SsoString {
     int longLen;
     char* longData;
 } SsoString;
-typedef struct { char pad[0x48]; SsoString text; char pad2[0x24]; void* view; char pad3[4]; unsigned char active; char pad4[0xB]; int mode; } TextBox;
+typedef struct TextBox { char pad[0x48]; SsoString text; char pad2[0x24]; void* view; char pad3[4]; unsigned char active; char pad4[0xB]; int mode; } TextBox;
 extern void GuiTextWidget_UpdateText(TextBox* t);
 extern void MaskTextArea(void* view, int len);
 extern void GuiTextEditWidget_SetCursorPos(TextBox* t, int mode);
@@ -158,9 +158,9 @@ int GuiTextEditWidget_Load(Unk41ADC0* self, char** cursor)
 
 /* merge_units: begin func_0041AD60 */
 #pragma push /* merge_units */
-typedef struct { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
-typedef struct { union { unsigned int word; ShortHdr s; } hdr; int longLen; char* longData; } SsoString_0041AD60;
-typedef struct { char pad[0x48]; SsoString_0041AD60 text; char pad2[0x24]; void* label; char pad3[4]; unsigned char showLength; } Widget41A;
+typedef struct ShortHdr { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
+typedef struct SsoString_0041AD60 { union { unsigned int word; ShortHdr s; } hdr; int longLen; char* longData; } SsoString_0041AD60;
+typedef struct Widget41A { char pad[0x48]; SsoString_0041AD60 text; char pad2[0x24]; void* label; char pad3[4]; unsigned char showLength; } Widget41A;
 
 extern void GuiTextWidget_onWake(Widget41A* self);
 extern void MaskTextArea(void* label, int length);

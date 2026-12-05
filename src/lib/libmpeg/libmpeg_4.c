@@ -44,7 +44,7 @@ int _decPicture(char *arg0) {
 /* merge_units: end func_001089E0 */
 
 /* merge_units: begin func_00108AB0 */
-typedef struct { char pad[0x110]; int x110; char p1[0x54]; int x168; char p2[0x20]; int x18C; char p3[0x40]; int x1D0; int x1D4; int x1D8; int x1DC; int x1E0; int x1E4; int x1E8; int x1EC; int x1F0; int x1F4; int x1F8; int x1FC; } Mpeg8AB0;
+typedef struct Mpeg8AB0 { char pad[0x110]; int x110; char p1[0x54]; int x168; char p2[0x20]; int x18C; char p3[0x40]; int x1D0; int x1D4; int x1D8; int x1DC; int x1E0; int x1E4; int x1E8; int x1EC; int x1F0; int x1F4; int x1F8; int x1FC; } Mpeg8AB0;
 extern void _dispRefImage(Mpeg8AB0 *, int, int);
 extern void _dispRefImageField(Mpeg8AB0 *, int, int, int);
 
@@ -65,7 +65,7 @@ void _outputFrame(Mpeg8AB0 *m, int n, int flag)
 /* merge_units: end func_00108AB0 */
 
 /* merge_units: begin func_00108B40 */
-typedef struct {
+typedef struct MpegPic {
     char pad0[0x18];
     long x18;
     long x20;
@@ -86,7 +86,7 @@ typedef struct {
     int x60;
 } MpegPic;
 
-typedef struct {
+typedef struct MpegCtx {
     char pad0[0xB8];
     int xB8;
     int xBC;

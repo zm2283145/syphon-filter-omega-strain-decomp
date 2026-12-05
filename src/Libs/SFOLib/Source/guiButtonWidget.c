@@ -93,7 +93,7 @@ static inline void merge_flush_func_00420C20(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
-typedef struct { unsigned short type; unsigned short f2; short p4; unsigned short f6; unsigned short f8; } Ev420C90;
+typedef struct Ev420C90 { unsigned short type; unsigned short f2; short p4; unsigned short f6; unsigned short f8; } Ev420C90;
 extern "C" void GuiWidget_SendMessage(void* w, void* src, int kind, int a, int b);
 extern "C" int GuiButtonWidget_onInput(void* w, Ev420C90* e)
 {

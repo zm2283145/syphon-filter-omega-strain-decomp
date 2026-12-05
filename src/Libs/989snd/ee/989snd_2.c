@@ -227,7 +227,7 @@ static inline void merge_flush_func_003A7EC0(void) {} /* merge_units */
 /* merge_units: begin func_003A8000 */
 #pragma push /* merge_units */
 /* 0x30-byte argument block of command 0x56 (role unknown) */
-typedef struct { int a; int c; long long b; __int128 d; int e; char pad[0xC]; } P3A8000;
+typedef struct P3A8000 { int a; int c; long long b; __int128 d; int e; char pad[0xC]; } P3A8000;
 #if 0 /* merge_units */
 extern int snd_SendIOPCommandNoWait(int cmd, int size, void* data, int x, int y);
 #endif /* merge_units */

@@ -7,13 +7,13 @@
 /* merge_units: begin func_002D5EE0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char pad[0x14]; unsigned char b14; } C2D5EE0;
-typedef struct { char pad[0x30]; C2D5EE0* x30; } M2D5EE0;
-typedef struct { char pad[0x58]; M2D5EE0* x58; } A2D5EE0;
-typedef struct { char pad[0xC]; unsigned short hC; } D2D5EE0;
-typedef struct { char pad[0x30]; D2D5EE0* x30; char pad34[0x150 - 0x34]; unsigned short id; } S2D5EE0;
-typedef struct { char pad[0x30]; char x30[4]; } X2D5EE0;
-typedef struct { char* p; int n; } B2D5EE0;
+typedef struct C2D5EE0 { char pad[0x14]; unsigned char b14; } C2D5EE0;
+typedef struct M2D5EE0 { char pad[0x30]; C2D5EE0* x30; } M2D5EE0;
+typedef struct A2D5EE0 { char pad[0x58]; M2D5EE0* x58; } A2D5EE0;
+typedef struct D2D5EE0 { char pad[0xC]; unsigned short hC; } D2D5EE0;
+typedef struct S2D5EE0 { char pad[0x30]; D2D5EE0* x30; char pad34[0x150 - 0x34]; unsigned short id; } S2D5EE0;
+typedef struct X2D5EE0 { char pad[0x30]; char x30[4]; } X2D5EE0;
+typedef struct B2D5EE0 { char* p; int n; } B2D5EE0;
 extern A2D5EE0* cNPC_Human(S2D5EE0* s, X2D5EE0* x);
 extern void cNPC_RemoveFromActiveList(D2D5EE0* d);
 extern char* nGobjManager_LookupGOBJ_cObjectIdR(unsigned short* id);

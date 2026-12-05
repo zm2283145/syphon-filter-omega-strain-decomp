@@ -28,10 +28,10 @@ static inline void merge_flush_func_001DB8A0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* std_make_pair_cWeaponSlotPair_cIkTargetLeftRight (humanIk, mw38): IkPose ctor - byte pair + SegPair copy.
    Volatile lq/sq asm copies + dead address locals reproduce retail's duplicate addius. */
-typedef struct { __int128 a; __int128 b; signed char f; } Seg;
-typedef struct { Seg s0; Seg s1; } SegPair;
-typedef struct { signed char a; signed char b; } IkBytePair_001DB8C0;
-typedef struct { IkBytePair_001DB8C0 bp; SegPair sp; } IkPose;
+typedef struct Seg { __int128 a; __int128 b; signed char f; } Seg;
+typedef struct SegPair { Seg s0; Seg s1; } SegPair;
+typedef struct IkBytePair_001DB8C0 { signed char a; signed char b; } IkBytePair_001DB8C0;
+typedef struct IkPose { IkBytePair_001DB8C0 bp; SegPair sp; } IkPose;
 static inline void GQ(void* d, const void* s) { __int128 q; __asm__ volatile("lq %0, 0(%2); sq %0, 0(%1)" : "=&r"(q) : "r"(d), "r"(s) : "memory"); }
 static inline __int128 GL(const void* s) { __int128 q; __asm__ volatile("lq %0, 0(%1)" : "=r"(q) : "r"(s) : "memory"); return q; }
 static inline void GS(void* d, __int128 q) { __asm__ volatile("sq %0, 0(%1)" : : "r"(q), "r"(d) : "memory"); }

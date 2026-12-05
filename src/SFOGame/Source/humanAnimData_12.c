@@ -74,22 +74,22 @@ static inline void merge_flush_func_00200660(void) {} /* merge_units */
 
 /* merge_units: begin func_002006B0 */
 #pragma push /* merge_units */
-typedef struct { char d[0x4]; } B4;
-typedef struct { char d[0x8]; } B8;
-typedef struct { char d[0xC]; } BC;
-typedef struct { char d[0x10]; } B10;
-typedef struct { char d[0x30]; } B30;
-typedef struct { char d[0x40]; } B40;
-typedef struct { char d[0x50]; } B50;
-typedef struct { B8 m1060; B10 m1068; B8 m1078; } S1060;
-typedef struct { B8 m1020; B10 m1028; B8 m1038; } S1020;
-typedef struct { B8 mFE0; B10 mFE8; B10 mFF8; B8 m1008; } SFE0;
-typedef struct { B8 mFB0; B10 mFB8; B8 mFC8; } SFB0;
-typedef struct { B8 mF70; B10 mF78; B8 mF88; } SF70;
-typedef struct { B8 mF30; B10 mF38; B8 mF48; } SF30;
-typedef struct { B8 mEF0; B10 mEF8; B8 mF08; } SEF0;
-typedef struct { B8 mEB0; B10 mEB8; B8 mEC8; } SEB0;
-typedef struct { B8 mE70; B10 mE78; B8 mE88; } SE70;
+typedef struct B4 { char d[0x4]; } B4;
+typedef struct B8 { char d[0x8]; } B8;
+typedef struct BC { char d[0xC]; } BC;
+typedef struct B10 { char d[0x10]; } B10;
+typedef struct B30 { char d[0x30]; } B30;
+typedef struct B40 { char d[0x40]; } B40;
+typedef struct B50 { char d[0x50]; } B50;
+typedef struct S1060 { B8 m1060; B10 m1068; B8 m1078; } S1060;
+typedef struct S1020 { B8 m1020; B10 m1028; B8 m1038; } S1020;
+typedef struct SFE0 { B8 mFE0; B10 mFE8; B10 mFF8; B8 m1008; } SFE0;
+typedef struct SFB0 { B8 mFB0; B10 mFB8; B8 mFC8; } SFB0;
+typedef struct SF70 { B8 mF70; B10 mF78; B8 mF88; } SF70;
+typedef struct SF30 { B8 mF30; B10 mF38; B8 mF48; } SF30;
+typedef struct SEF0 { B8 mEF0; B10 mEF8; B8 mF08; } SEF0;
+typedef struct SEB0 { B8 mEB0; B10 mEB8; B8 mEC8; } SEB0;
+typedef struct SE70 { B8 mE70; B10 mE78; B8 mE88; } SE70;
 extern char D_004A1030[];
 extern char D_004A1170[];
 extern char D_004A1490[];
@@ -533,7 +533,7 @@ static inline void merge_flush_func_00201B30(void) {} /* merge_units */
 
 /* merge_units: begin func_00201B60 */
 #pragma push /* merge_units */
-typedef struct { char c; } Tag_201B60;
+typedef struct Tag_201B60 { char c; } Tag_201B60;
 extern int std_vector_imp_cSkaBlendSequenceItem_begin_void(void* o);
 extern int std_vector_imp_cSkaBlendSequenceItem_end_void_2(void* o);
 extern void std_vector_imp_cSkaBlendSequenceItem_do_assign(void* self, int first, int last, Tag_201B60 t);

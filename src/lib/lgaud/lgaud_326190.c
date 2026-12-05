@@ -1,4 +1,4 @@
-typedef struct { unsigned char b[8]; } ScfBytes8;
+typedef struct ScfBytes8 { unsigned char b[8]; } ScfBytes8;
 extern ScfBytes8 D_004914A0;
 void sceScfSetT10kConfig(ScfBytes8 *p)
 {

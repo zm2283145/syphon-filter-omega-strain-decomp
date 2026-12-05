@@ -1,6 +1,6 @@
-typedef struct { int h; int a; int b; } RtUdpSlot;
-typedef struct { int type; int f4; int f8; int pad[7]; } RtUdpPeer;
-typedef struct { RtUdpSlot slot[32]; void *h180; RtUdpPeer *ent; } RtUdpObj;
+typedef struct RtUdpSlot { int h; int a; int b; } RtUdpSlot;
+typedef struct RtUdpPeer { int type; int f4; int f8; int pad[7]; } RtUdpPeer;
+typedef struct RtUdpObj { RtUdpSlot slot[32]; void *h180; RtUdpPeer *ent; } RtUdpObj;
 extern int rt_p2p_get_my_peer_status(RtUdpObj *o, int *type, int *peer);
 extern int rt_p2p_find_free_peer_index(RtUdpObj *o, int *idx);
 extern void rt_udp_deny(void *h, int key);

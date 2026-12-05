@@ -1,4 +1,4 @@
-typedef struct { unsigned int mt[625]; int idx; } Mt1F40;
+typedef struct Mt1F40 { unsigned int mt[625]; int idx; } Mt1F40;
 extern Mt1F40 D_00490910;
 static unsigned int D_004912D8 = 0x98765431;static unsigned int D_004912DC = 0x12345679;static unsigned int D_004912E0 = 0x13579BDF;
 extern void reloadMT(void);

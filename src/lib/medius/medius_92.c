@@ -22,7 +22,7 @@ void CompPredCoef(float* vec, int n, float* mat, float* out, int rows) {
 /* merge_units: end medius_3196B0 */
 
 /* merge_units: begin func_00319718 */
-typedef struct { float re; float im; } Cx319718;
+typedef struct Cx319718 { float re; float im; } Cx319718;
 
 static inline float Dist2_319718(Cx319718* a, Cx319718* b)
 {
@@ -108,7 +108,7 @@ void RS2StageVQ2Enc(int* out, Cx319718* pos, int n, int nA, Cx319718* tabA, Cx31
 /* merge_units: end func_00319718 */
 
 /* merge_units: begin func_00319910 */
-typedef struct { float re; float im; } Cx319910;
+typedef struct Cx319910 { float re; float im; } Cx319910;
 
 #if 0 /* merge_units */
 extern float Dim2VectorLUT(int idx, Cx319910* tab, int n, Cx319910* out);
@@ -141,7 +141,7 @@ void RS2StageVQ2Dec(int* in, Cx319910* pos, int nA, Cx319910* tabA, Cx319910* ta
 /* merge_units: end func_00319910 */
 
 /* merge_units: begin medius_3199F8 */
-typedef struct { float re; float im; } Cx;
+typedef struct Cx { float re; float im; } Cx;
 
 static inline float Dist2(Cx* a, Cx* b)
 {
@@ -185,7 +185,7 @@ void VQ2mbest(Cx *pos, Cx *tab, int n, int *idx, int k)
 /* merge_units: begin medius_319B18 */
 /* compiler: ee-gcc 2.95 -O2 -G0 (check.py --gcc) */
 
-typedef struct { float re; float im; } Complex;
+typedef struct Complex { float re; float im; } Complex;
 
 /* out = conj(table[index]) * a  (complex multiply by the conjugate of a table entry). */
 void RotScaleVQ2(Complex* a, Complex* table, int index, Complex* out)
@@ -197,7 +197,7 @@ void RotScaleVQ2(Complex* a, Complex* table, int index, Complex* out)
 /* merge_units: end medius_319B18 */
 
 /* merge_units: begin medius_319B68 */
-typedef struct { float re; float im; } C319B68;
+typedef struct C319B68 { float re; float im; } C319B68;
 void DeRotScaleVQ2(C319B68* a, C319B68* tab, int idx, C319B68* out)
 {
     C319B68* b = &tab[idx];

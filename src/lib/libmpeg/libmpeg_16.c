@@ -73,8 +73,8 @@ int _decodeOrSkipField(char *mp, int a, int b)
 /* merge_units: end func_0010B9B0 */
 
 /* merge_units: begin func_0010BB28 */
-typedef struct { char p0[4]; int x4; int x8; char p1[0xC4 - 0xC]; int xC4; char p2[0x130 - 0xC8]; int x130; } SBB28;
-typedef struct { char p0[8]; int x8; char p1[0x40 - 0xC]; SBB28 *x40; } ABB28;
+typedef struct SBB28 { char p0[4]; int x4; int x8; char p1[0xC4 - 0xC]; int xC4; char p2[0x130 - 0xC8]; int x130; } SBB28;
+typedef struct ABB28 { char p0[8]; int x8; char p1[0x40 - 0xC]; SBB28 *x40; } ABB28;
 extern void _lastFrame(SBB28 *);
 int _sceMpegFlush(ABB28 *a)
 {

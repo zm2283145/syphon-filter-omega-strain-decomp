@@ -198,7 +198,7 @@ void sceSifInitRebootNotify(void)
 /* merge_units: end func_00118158 */
 
 /* merge_units: begin func_00118180 */
-typedef struct { void *fn; void *arg; int gp; int pad; } HEnt;
+typedef struct HEnt { void *fn; void *arg; int gp; int pad; } HEnt;
 #if 0 /* merge_units */
 extern HEnt *D_00487868;
 #endif /* merge_units */

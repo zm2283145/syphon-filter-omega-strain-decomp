@@ -8,11 +8,11 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-typedef struct { float x, y, z, w; } Vec16;
-typedef struct { char pad[0x10]; char inner[0xC0]; char out[0x30]; } Slot1D2;
-typedef struct { char pad[0x1C0]; Vec16 pos; } Elem1D0;
-typedef struct { char pad[0x20]; Elem1D0* elems; } Table1D2;
-typedef struct { int unk0; Table1D2* table; } Obj1D2;
+typedef struct Vec16 { float x, y, z, w; } Vec16;
+typedef struct Slot1D2 { char pad[0x10]; char inner[0xC0]; char out[0x30]; } Slot1D2;
+typedef struct Elem1D0 { char pad[0x1C0]; Vec16 pos; } Elem1D0;
+typedef struct Table1D2 { char pad[0x20]; Elem1D0* elems; } Table1D2;
+typedef struct Obj1D2 { int unk0; Table1D2* table; } Obj1D2;
 
 extern Slot1D2 UpperBodyNodeTable[];
 extern void cQuaternion_ctor_void(Vec16* v);

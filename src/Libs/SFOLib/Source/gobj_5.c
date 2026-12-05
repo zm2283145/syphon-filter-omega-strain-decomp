@@ -134,9 +134,9 @@ static inline void merge_flush_func_003CC990(void) {} /* merge_units */
 int cMemMan_Deallocate();
 
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { char pad[0xA0]; V4 vA0; } C3_Y;
-typedef struct { char pad[0x54]; C3_Y* p54; } C3_X;
-typedef struct { char pad[0x5C]; C3_X* p5C; } C3_O;
+typedef struct C3_Y { char pad[0xA0]; V4 vA0; } C3_Y;
+typedef struct C3_X { char pad[0x54]; C3_Y* p54; } C3_X;
+typedef struct C3_O { char pad[0x5C]; C3_X* p5C; } C3_O;
 C3_X* cGOBJ_IsOnMovingElevator(C3_O* o) {
     C3_X* x = o->p5C;
     if (x) {
@@ -182,7 +182,7 @@ static inline void merge_flush_func_003CCAC0(void) {}
 struct Ctl_3CCB00 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual int IsGod(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void OnHit(int attacker, int dmg); };
 struct SelfV_3CCB00 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual unsigned char State(); virtual void Kill(int dmg, int attacker, unsigned char p2, int p3, int p6); };
 struct Self_3CCB00 : SelfV_3CCB00 { char pad4[0x10]; unsigned char b14; char pad15[0x2B]; float health; char pad44[0x14]; Ctl_3CCB00* ctl; };
-typedef struct { void* vt; char base[0x1C]; unsigned char kind; char pad21[3]; int dmg; int attacker; char p3; char p2; char flag; char pad2F; } Msg_3CCB00;
+typedef struct Msg_3CCB00 { void* vt; char base[0x1C]; unsigned char kind; char pad21[3]; int dmg; int attacker; char p3; char p2; char flag; char pad2F; } Msg_3CCB00;
 extern "C" {
 extern char D_004E08A0[];
 extern char g_MsgLibDamageRequestKey[];
@@ -578,7 +578,7 @@ static inline void merge_flush_func_003CD520(void) {} /* merge_units */
 #include "vslot_classes.h"
 
 typedef struct Node_3CD5C0 { void* vt; unsigned char pad[0xC]; unsigned char data[0x40]; unsigned char dirty; } Node_3CD5C0;
-typedef struct { unsigned char pad0[0x50]; Node_3CD5C0* node; } Obj_3CD5C0;
+typedef struct Obj_3CD5C0 { unsigned char pad0[0x50]; Node_3CD5C0* node; } Obj_3CD5C0;
 #if 0 /* merge_units */
 extern "C" unsigned char g_IdentityMatrix[];
 #endif /* merge_units */

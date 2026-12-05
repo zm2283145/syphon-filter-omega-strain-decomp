@@ -7,7 +7,7 @@
 /* merge_units: begin func_002C5AC0 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { char d[0x2E0]; } Save5AC0;
+typedef struct Save5AC0 { char d[0x2E0]; } Save5AC0;
 extern void cNetworkTransferNpc_ctor_void(void* buf);
 extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* f);
@@ -103,7 +103,7 @@ static inline void merge_flush_func_002C5B80(void) {} /* merge_units */
 /* merge_units: begin func_002C5C80 */
 #pragma push /* merge_units */
 #include "message_pack.h"
-typedef struct { float x, y, z, w; } V4f_5C80;
+typedef struct V4f_5C80 { float x, y, z, w; } V4f_5C80;
 #define MP_F(p, off) (*(float*)((char*)(p) + (off)))
 extern void cNpcTransfer_opAssign(void* d, void* s);
 extern void cAiTargetTransfer_opAssign(void* d, void* s);

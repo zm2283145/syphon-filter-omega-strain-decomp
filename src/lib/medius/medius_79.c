@@ -6,9 +6,9 @@
 
 /* merge_units: begin medius_30DDA0 */
 typedef enum { S0 } TyDDA0;
-typedef struct { int f0; int f4; int f8; TyDDA0 state; char pad[0x205C]; void (*cb)(void *o, int a, int b, int c, unsigned short d, int e); } ScfConnCtx2;
-typedef struct { char pad[0x58]; ScfConnCtx2 *ctx; int f5C; int f60; } ScfConn2;
-void func_0030DDA0(ScfConn2 *o, int a, int b, unsigned short port)
+typedef struct ScfConnCtx2 { int f0; int f4; int f8; TyDDA0 state; char pad[0x205C]; void (*cb)(void *o, int a, int b, int c, unsigned short d, int e); } ScfConnCtx2;
+typedef struct ScfConn2 { char pad[0x58]; ScfConnCtx2 *ctx; int f5C; int f60; } ScfConn2;
+void UPnP_InvokeUserCallback(ScfConn2 *o, int a, int b, unsigned short port)
 {
     ScfConnCtx2 *c;
     if (o == 0) return;
@@ -41,7 +41,7 @@ int rt_upnp_get_version_string(void) {
 /* merge_units: end medius_30DDF0 */
 
 /* merge_units: begin medius_30DE00 */
-typedef struct { int sock; int x4; char pad[0x1C]; unsigned short port; char pad2[0x32]; void *ctx; } UpnpDE00;
+typedef struct UpnpDE00 { int sock; int x4; char pad[0x1C]; unsigned short port; char pad2[0x32]; void *ctx; } UpnpDE00;
 extern int rt_memory_allocate_init_zero(void *pp, unsigned long size);
 extern void rt_memory_free(void *pp);
 extern int rt_comm_get_local_ip(int *p);
@@ -71,8 +71,8 @@ int rt_upnp_create(UpnpDE00 **out, int sock, unsigned short port)
 /* merge_units: begin medius_30DED8 */
 /* compiler: ee-gcc 2.95 -O2 (check.py --gcc) */
 
-typedef struct { int handle; } Sub;
-typedef struct { char pad[0x58]; Sub* sub; } Obj;
+typedef struct Sub { int handle; } Sub;
+typedef struct Obj { char pad[0x58]; Sub* sub; } Obj;
 extern void rt_comm_destroy(int handle);
 extern void rt_memory_free(void* ref);
 
@@ -95,7 +95,7 @@ int rt_upnp_destroy(Obj* obj)
 /* merge_units: end medius_30DED8 */
 
 /* merge_units: begin medius_30DF28 */
-typedef struct {
+typedef struct UpnpCtxDF28 {
     int sock;
     int f4;
     unsigned int type;
@@ -107,14 +107,14 @@ typedef struct {
     char pad2048[0x2070 - 0x2048];
     char msg[0x100];
 } UpnpCtxDF28;
-typedef struct {
+typedef struct UpnpDF28 {
     char pad[0x50];
     int active;
     int f54;
     UpnpCtxDF28 *ctx;
 } UpnpDF28;
-typedef struct { int a; int b; int c; } OptsDF28;
-extern int func_0030ECC0(UpnpDF28 *u);
+typedef struct OptsDF28 { int a; int b; int c; } OptsDF28;
+extern int UPnP_AllocContext(UpnpDF28 *u);
 extern unsigned char D_0049134C;
 extern void *memset(void *p, int c, unsigned int n);
 extern int sprintf(char *buf, const char *fmt, ...);
@@ -141,7 +141,7 @@ int UPnP_SendSsdpSearch(UpnpDF28 *u, unsigned int type, int arg)
         return 7;
     if (arg == 0)
         return 2;
-    if (func_0030ECC0(u) != 0)
+    if (UPnP_AllocContext(u) != 0)
         return 3;
     if (!D_0049134C) {
         memset(u->ctx->buf, 0, 0x100C);

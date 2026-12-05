@@ -1,5 +1,5 @@
-typedef struct { int count, max_count, init_count, wait_threads, attr, option; } P2BB690;
-typedef struct { int x0, x4, x8, xC, x10, x14, x18; } E2BB690;
+typedef struct P2BB690 { int count, max_count, init_count, wait_threads, attr, option; } P2BB690;
+typedef struct E2BB690 { int x0, x4, x8, xC, x10, x14, x18; } E2BB690;
 extern int D_0048C098;
 extern int D_00518A00[];
 extern E2BB690 D_00518A08[];

@@ -252,7 +252,7 @@ static inline void merge_flush_func_002CA070(void) {} /* merge_units */
 #pragma push /* merge_units */
 char *strncpy(void *, const void *, int);extern char D_004AC9E0[];
 static void * const dat_0048C138[2] = { (void*)D_004AC9E0, (void*)0x0 };
-typedef struct { char pad[0x2AC]; char name[0x40]; } NameObjA0E0;
+typedef struct NameObjA0E0 { char pad[0x2AC]; char name[0x40]; } NameObjA0E0;
 char* cGameFrontEnd_LobbyGetUniverseName_void(NameObjA0E0* o)
 {
     if (o->name[0])
@@ -266,7 +266,7 @@ static inline void merge_flush_func_002CA0E0(void) {} /* merge_units */
 
 /* merge_units: begin func_002CA100 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x26C]; char name[0x40]; } NameObjA100;
+typedef struct NameObjA100 { char pad[0x26C]; char name[0x40]; } NameObjA100;
 void func_002CA100(NameObjA100* o, const char* s)
 {
     if (s == 0)
@@ -283,7 +283,7 @@ static inline void merge_flush_func_002CA100(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern char D_004ACA00[];
 static void * const dat_0048C140[2] = { (void*)D_004ACA00, (void*)0x0 };
-typedef struct { char pad[0x26C]; char name[0x40]; } NameObjA140;
+typedef struct NameObjA140 { char pad[0x26C]; char name[0x40]; } NameObjA140;
 char* cGameFrontEnd_LobbyGetUniverseName_void_2(NameObjA140* o)
 {
     if (o->name[0])
@@ -394,13 +394,13 @@ static inline void merge_flush_func_002CA350(void) {} /* merge_units */
 
 /* merge_units: begin func_002CA580 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x264]; unsigned char b264; } S2CA640;
+typedef struct S2CA640 { char pad[0x264]; unsigned char b264; } S2CA640;
 #if 0 /* merge_units */
 int cGameFrontEnd_LobbyDestroy(S2CA640* s, int a); /* gsynth: defined below */
 #endif /* merge_units */
 int cGameFrontEnd_LobbyDestroy(); /* merge_units */
 
-typedef struct { char p0[0x255C]; int state; } L2CA580;
+typedef struct L2CA580 { char p0[0x255C]; int state; } L2CA580;
 extern unsigned char g_DebugTriangle;
 extern unsigned char D_005723B8;
 #if 0 /* merge_units */
@@ -457,7 +457,7 @@ static inline void merge_flush_func_002CA580(void) {} /* merge_units */
 
 /* merge_units: begin func_002CA640 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x255C]; int mode; } G2CA640;
+typedef struct G2CA640 { char pad[0x255C]; int mode; } G2CA640;
 
 #if 0 /* merge_units */
 extern int cGameFrontEnd_LobbyStopAccountScreen(S2CA640* s);
@@ -567,11 +567,11 @@ void sfo_free(void* p); /* merge_units */
 
 extern int cGameFrontEnd_LobbyStatsCallback();
 
-typedef struct {
+typedef struct Ids {
     int v[10];
 } Ids;
 
-typedef struct {
+typedef struct Info {
     int f0;
     char name[0x80];
     char name2[0x40];
@@ -759,7 +759,7 @@ static inline void merge_flush_func_002CAB70(void) {} /* merge_units */
 /* merge_units: begin func_002CABA0 */
 #pragma push /* merge_units */
 typedef struct NodeABA0 { struct NodeABA0* prev; struct NodeABA0* next; int key; } NodeABA0;
-typedef struct { char pad[0x2FC]; char list[4]; char hdr[4]; } ObjABA0;
+typedef struct ObjABA0 { char pad[0x2FC]; char list[4]; char hdr[4]; } ObjABA0;
 extern NodeABA0* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13(void* p);
 extern NodeABA0* std_list_deleter_MessageBoxEntry_tail(void* p);
 extern void std_list_deleter_MessageBoxEntry_generic_iterator_ctor(NodeABA0** it, NodeABA0* n);

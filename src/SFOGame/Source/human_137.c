@@ -22,8 +22,8 @@ DEFINE_NET_MSG_CLONE_PV(cNetShockMsg_Clone, 0x30, D_0049D8D0, 0x45BB, D_004DA9F0
 
 /* merge_units: begin func_001BAC40 */
 #pragma push /* merge_units */
-typedef struct { int f0; unsigned int count; int* data; } D2_PtrVec;
-typedef struct { int f0; int count; int* data; } D2_PtrVecI;
+typedef struct D2_PtrVec { int f0; unsigned int count; int* data; } D2_PtrVec;
+typedef struct D2_PtrVecI { int f0; int count; int* data; } D2_PtrVecI;
 extern int std_vector_pod_int_insert(D2_PtrVec* v, int* pos, int n, int value);
 extern void std_vector_pod_int_erase(D2_PtrVec* v, int* first, int* last);
 #pragma opt_common_subs off
@@ -46,7 +46,7 @@ static inline void merge_flush_func_001BAC40(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 typedef struct C3TcNode { struct C3TcNode* left; struct C3TcNode* right; int pad[2]; char name[0x30]; } C3TcNode;
-typedef struct { int pad; C3TcNode* root; } C3TcTree;
+typedef struct C3TcTree { int pad; C3TcNode* root; } C3TcTree;
 extern "C" int Libc_Memcmp(const char* a, const char* b, int n);
 static inline bool C3TcLess(const char* a, const char* b)
 {
@@ -78,7 +78,7 @@ static inline void merge_flush_func_001BACB0(void) {}
 /* merge_units: begin func_001BADD0 */
 #pragma push /* merge_units */
 typedef struct C4Node1BA { struct C4Node1BA* left; struct C4Node1BA* right; int pad[2]; char name[0x20]; } C4Node1BA;
-typedef struct { int pad; C4Node1BA header; } C4Tree1BA;
+typedef struct C4Tree1BA { int pad; C4Node1BA header; } C4Tree1BA;
 extern int Libc_Memcmp(const char* a, const char* b, int n);
 static inline int c4less(const char* a, const char* b) {
     return !(a[0] == 0 && b[0] == 0) && Libc_Memcmp(a, b, 0x20) < 0;

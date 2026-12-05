@@ -187,7 +187,7 @@ static inline void merge_flush_func_00211000(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "script_arg.h"
 
-typedef struct { char pad[0xDC]; unsigned char busy; } MoverGS;
+typedef struct MoverGS { char pad[0xDC]; unsigned char busy; } MoverGS;
 typedef enum { MOVER_GS_IDLE0, MOVER_GS_IDLE1 } MoverGSState;
 
 /* The enum-typed inline result keeps MW's movz select (a plain int/bool folds to sltu/xori). */
@@ -203,8 +203,8 @@ static inline void merge_flush_func_002111C0(void) {} /* merge_units */
 
 /* merge_units: begin func_002111E0 */
 #pragma push /* merge_units */
-typedef struct { int start; int len; int cur; } SmSeg;
-typedef struct { char pad0[0xCC]; int target; SmSeg* seg; char pad1[8]; unsigned char stopped; } SmMover;
+typedef struct SmSeg { int start; int len; int cur; } SmSeg;
+typedef struct SmMover { char pad0[0xCC]; int target; SmSeg* seg; char pad1[8]; unsigned char stopped; } SmMover;
 int Script_Mover_Stop(SmMover** args)
 {
     SmMover* m = *args;
@@ -222,14 +222,14 @@ static inline void merge_flush_func_002111E0(void) {}
 /* merge_units: begin func_00211220 */
 #pragma push /* merge_units */
 #define STACK_COPY(arr) (*(int*)(arr))
-typedef struct { void* vtable; char base[0x20]; int kind; int index; } PathMsg_f3;
-typedef struct { int cur; int dir; int target; } PathState_f3;
-typedef struct {
+typedef struct PathMsg_f3 { void* vtable; char base[0x20]; int kind; int index; } PathMsg_f3;
+typedef struct PathState_f3 { int cur; int dir; int target; } PathState_f3;
+typedef struct PathObj_f3 {
     char pad0[0x98]; int count;
     char pad9C[0xCC - 0x9C]; int posCC; PathState_f3* path;
     char padD4[0xDC - 0xD4]; unsigned char bDC; char padDD[3]; int fE0;
 } PathObj_f3;
-typedef struct { PathObj_f3* obj; int target; } PathArgs_f3;
+typedef struct PathArgs_f3 { PathObj_f3* obj; int target; } PathArgs_f3;
 extern char D_004F5450[];
 extern void* const D_004DAE90[];
 #if 0 /* merge_units */
@@ -469,8 +469,8 @@ static inline void merge_flush_func_002114D0(void) {}
 
 /* merge_units: begin func_00211540 */
 #pragma push /* merge_units */
-typedef struct { int a; int b; } Desc00211540;
-typedef struct { int a; char b; } Proto00211540;
+typedef struct Desc00211540 { int a; int b; } Desc00211540;
+typedef struct Proto00211540 { int a; char b; } Proto00211540;
 extern int NetRegisterMessageStart(void* reg);
 extern int cMessage_RegisterFields(Desc00211540* d);
 extern int NetMessageField(Desc00211540* d, void* field, int size, int count);

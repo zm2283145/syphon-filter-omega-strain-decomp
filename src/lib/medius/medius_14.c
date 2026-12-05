@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_002DA050 */
-typedef struct { unsigned char type; unsigned char x; unsigned short c; unsigned short port; unsigned short y; } M2DA050;
+typedef struct M2DA050 { unsigned char type; unsigned char x; unsigned short c; unsigned short port; unsigned short y; } M2DA050;
 #if 0 /* merge_units */
 extern char *GetSpeakAllowedGrid(char *);
 #endif /* merge_units */
@@ -98,7 +98,7 @@ loop:
 /* merge_units: end func_002DA050 */
 
 /* merge_units: begin func_002DA290 */
-typedef struct { unsigned char type; unsigned char x; unsigned short c; unsigned short port; unsigned short y; } M2DA290;
+typedef struct M2DA290 { unsigned char type; unsigned char x; unsigned short c; unsigned short port; unsigned short y; } M2DA290;
 #if 0 /* merge_units */
 extern char *GetVideoAllowedGrid(char *);
 #endif /* merge_units */
@@ -146,7 +146,7 @@ int GetSpeakAllowedGrid(char *o)
 /* merge_units: end medius_2DA338 */
 
 /* merge_units: begin medius_2DA3A0 */
-typedef struct { char pad[0x98]; int n; } OA3A0;
+typedef struct OA3A0 { char pad[0x98]; int n; } OA3A0;
 #if 0 /* merge_units */
 extern int GetGrid(OA3A0* p, int n);
 #endif /* merge_units */
@@ -262,7 +262,7 @@ int EnumChannel(char *s, int (*cb)(char *, int, char *), int arg)
 /* merge_units: end func_002DA5A8 */
 
 /* merge_units: begin func_002DA640 */
-typedef struct { char b[0x18]; unsigned int flags; char c[4]; } I2DA640;
+typedef struct I2DA640 { char b[0x18]; unsigned int flags; char c[4]; } I2DA640;
 extern int GetPlayerStatus(char *);
 int EnumPlayer(char *s, int (*cb)(char *, int, I2DA640 *), int arg)
 {
@@ -284,7 +284,7 @@ int EnumPlayer(char *s, int (*cb)(char *, int, I2DA640 *), int arg)
 /* merge_units: end func_002DA640 */
 
 /* merge_units: begin func_002DA750 */
-typedef struct { unsigned char b[32]; } S2DA750;
+typedef struct S2DA750 { unsigned char b[32]; } S2DA750;
 typedef struct N2DA750 { int a; struct N2DA750 *next; char *obj; } N2DA750;
 #if 0 /* merge_units */
 extern int GetGrid(int, int);

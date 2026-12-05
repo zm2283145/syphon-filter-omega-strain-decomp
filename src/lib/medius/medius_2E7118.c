@@ -6,7 +6,7 @@
 
 /* merge_units: begin func_002E7118 */
 typedef void (*Cb2E7118)(int, void *, int, int, int, int);
-typedef struct {
+typedef struct E2E7118 {
     int f0;
     unsigned short f4;
     int f8;
@@ -15,8 +15,8 @@ typedef struct {
     int f14;
     int f18;
 } E2E7118;
-typedef struct { int f0; unsigned char b4; unsigned char b5; } P2E7118;
-typedef struct { int w0; unsigned char b4; unsigned char b5; char pad[10]; } M2E7118;
+typedef struct P2E7118 { int f0; unsigned char b4; unsigned char b5; } P2E7118;
+typedef struct M2E7118 { int w0; unsigned char b4; unsigned char b5; char pad[10]; } M2E7118;
 extern E2E7118 D_0058D188[];
 extern unsigned short D_0058D178;
 extern char D_005880A0[];
@@ -67,8 +67,8 @@ done:
 /* merge_units: end func_002E7118 */
 
 /* merge_units: begin func_002E7328 */
-typedef struct { int busy; unsigned int n; int a; int len; char p[0x10]; int tm; unsigned char *map; char *data; } T2E7328;
-typedef struct { unsigned char type, sub; unsigned short len; unsigned short x; unsigned short idx; char p[8]; int off; char payload[4]; } H2E7328;
+typedef struct T2E7328 { int busy; unsigned int n; int a; int len; char p[0x10]; int tm; unsigned char *map; char *data; } T2E7328;
+typedef struct H2E7328 { unsigned char type, sub; unsigned short len; unsigned short x; unsigned short idx; char p[8]; int off; char payload[4]; } H2E7328;
 extern int NetFindMultiPacket(int, int, H2E7328 *, T2E7328 **);
 extern void *memcpy(void *, const void *, unsigned int);
 extern void rt_time_get_local(int *);

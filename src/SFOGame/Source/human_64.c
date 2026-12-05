@@ -41,7 +41,7 @@ static inline void merge_flush_func_0019D500(void) {}
 
 /* merge_units: begin func_0019D560 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x10]; float value; } AnimTarget;
+typedef struct AnimTarget { char pad[0x10]; float value; } AnimTarget;
 extern AnimTarget* std_vector_cSkaSliderValue_opIndex(void* curve);
 
 /* Returns the target value (+0x10) of the channel's curve at +0x88. */

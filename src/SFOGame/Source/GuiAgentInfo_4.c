@@ -15,7 +15,7 @@ static inline void merge_flush_func_00362890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cSkaAnimAnchor_TreeNode_TellNeedToUpdate_2 */
 
-/* merge_units: begin func_00362940 */
+/* merge_units: begin cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opMul_2 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -24,39 +24,39 @@ static inline void merge_flush_func_00362890(void) {} /* merge_units */
  */
 
 
-int func_00362940(char* self) {
+int cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opMul_2(char* self) {
     return *(int*)(self + 0);
 }
 
-void func_00362950(Iter* out, PtrVec* v) {
+void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_End_2(Iter* out, PtrVec* v) {
     out->p = v->data + v->count;
 }
 
-void func_00362970(Iter* out, PtrVec* v) {
+void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Begin_2(Iter* out, PtrVec* v) {
     out->p = v->data;
 }
 
-void* func_00362980(char* self) {
+void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Children_2(char* self) {
     return self + 180;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00362940(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00362940 */
+/* merge_units: end cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opMul_2 */
 
-/* merge_units: begin func_00362990 */
+/* merge_units: begin cTreeNode_cSkaAnimAnchor_TreeNodeData_HasChildren_2 */
 #pragma push /* merge_units */
-typedef struct { char pad[0xB8]; int v; } ObjB8;
+typedef struct ObjB8 { char pad[0xB8]; int v; } ObjB8;
 /* Returns whether the field at +0xB8 is set. */
-int func_00362990(ObjB8* o) { return !(o->v == 0); }
+int cTreeNode_cSkaAnimAnchor_TreeNodeData_HasChildren_2(ObjB8* o) { return !(o->v == 0); }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00362990(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00362990 */
+/* merge_units: end cTreeNode_cSkaAnimAnchor_TreeNodeData_HasChildren_2 */
 
 /* merge_units: begin func_003629B0 */
 #pragma push /* merge_units */
-typedef struct { Q a; Q b; } QPair;
+typedef struct QPair { Q a; Q b; } QPair;
 
 #pragma peephole off
 /* Copies a pair of quadwords and returns the destination (unit built with the peephole pass off). */
@@ -74,8 +74,8 @@ static inline void merge_flush_func_003629B0(void) {}
 
 /* merge_units: begin func_003629D0 */
 #pragma push /* merge_units */
-typedef struct { Vec4 q; Vec4 pos; } F8Plc;
-typedef struct { F8Plc world; char pad20[0x30]; F8Plc local; } F8RootW;
+typedef struct F8Plc { Vec4 q; Vec4 pos; } F8Plc;
+typedef struct F8RootW { F8Plc world; char pad20[0x30]; F8Plc local; } F8RootW;
 typedef struct F8Root { char pad0[0xA0]; unsigned char dirty; char padA1[0xF]; struct F8Root* parent; } F8Root;
 extern F8RootW* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(void* self);
 extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(F8Root* r);
@@ -135,7 +135,7 @@ static inline void merge_flush_func_00362AE0(void) {} /* merge_units */
 #pragma always_inline on
 #pragma inline_depth(8)
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 rot; V4 pos; } Plc;
+typedef struct Plc { V4 rot; V4 pos; } Plc;
 static inline void QRot(V4* v, V4* q) {
     asm {
         lqc2 vf1, 0x0(v)
@@ -291,7 +291,7 @@ static inline void merge_flush_func_00362AF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00362AF0 */
 
-/* merge_units: begin func_00362CE0 */
+/* merge_units: begin cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_3 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -300,19 +300,19 @@ static inline void merge_flush_func_00362AF0(void) {} /* merge_units */
  */
 
 
-int func_00362CE0(char* self) {
+int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_3(char* self) {
     return *(int*)(self + 176);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00362CE0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00362CE0 */
+/* merge_units: end cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_3 */
 
 /* merge_units: begin func_00362CF0 */
 #pragma push /* merge_units */
 #pragma peephole off
 
-typedef struct { char pad[0x40]; Q v; } Obj40;
+typedef struct Obj40 { char pad[0x40]; Q v; } Obj40;
 
 /* Copies a quadword into the object's field at +0x40. */
 void func_00362CF0(Obj40* obj, Q* v)
@@ -326,7 +326,7 @@ static inline void merge_flush_func_00362CF0(void) {}
 
 /* merge_units: begin func_00362D00 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x7C]; float angle; char pad80[0x4E0 - 0x80]; float speed; } S362D00;
+typedef struct S362D00 { char pad[0x7C]; float angle; char pad80[0x4E0 - 0x80]; float speed; } S362D00;
 extern void GuiWidget_onAdvanceTime(S362D00* self, float dt);
 #pragma opt_propagation off
 void GuiAgentDisplay_onAdvanceTime(S362D00* self, float dt) {
@@ -631,10 +631,10 @@ static inline void merge_flush_func_00362DC0(void) {} /* merge_units */
 
 /* merge_units: begin func_003634D0 */
 #pragma push /* merge_units */
-typedef struct { char pad[0x48]; } Tmp;
-typedef struct { char pad[4]; char name[0x50]; int count1; int count2; } Def;
-typedef struct { char pad[0x24]; Def* def; char p2[0x50]; char list1[0x10]; char list2[0x18]; char sub[1]; } S;
-typedef struct { int a, b; } Pair;
+typedef struct Tmp { char pad[0x48]; } Tmp;
+typedef struct Def { char pad[4]; char name[0x50]; int count1; int count2; } Def;
+typedef struct S { char pad[0x24]; Def* def; char p2[0x50]; char list1[0x10]; char list2[0x18]; char sub[1]; } S;
+typedef struct Pair { int a, b; } Pair;
 extern void cSkaAnimAnchorList_Reset(void*, void*);
 extern void cSplinedMotion_Scalar0To1_ctor(Tmp*);
 extern void cSkaSliderValue_opAssign(Tmp*, float);
@@ -660,7 +660,7 @@ static inline void merge_flush_func_003634D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003634D0 */
 
-/* merge_units: begin func_00363560 */
+/* merge_units: begin cSkaSwitchValue_dtor_2 */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -674,10 +674,10 @@ static inline void merge_flush_func_003634D0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_00363560)
+DEFINE_TRIVIAL_DTOR(cSkaSwitchValue_dtor_2)
 static inline void merge_flush_func_00363560(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00363560 */
+/* merge_units: end cSkaSwitchValue_dtor_2 */
 
 /* merge_units: begin cSkaSliderValue_dtor_2 */
 #pragma push /* merge_units */

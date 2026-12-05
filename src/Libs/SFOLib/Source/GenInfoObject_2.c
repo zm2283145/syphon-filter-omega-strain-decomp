@@ -69,7 +69,7 @@ static inline void merge_flush_func_00439560(void) {} /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
 struct T_439670 { int id; unsigned int a : 4; unsigned int b : 4; };
-typedef struct { char pad[0x1C]; T_439670* f1C; } P_439670;
+typedef struct P_439670 { char pad[0x1C]; T_439670* f1C; } P_439670;
 extern "C" {
 extern unsigned char g_IsMultiplayer;
 extern unsigned char D_005721B8;

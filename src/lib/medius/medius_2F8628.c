@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_002F8628 */
-typedef struct { char b[64]; } B64;
-typedef struct { char pad[0xC]; B64 *p; } X;
+typedef struct B64 { char b[64]; } B64;
+typedef struct X { char pad[0xC]; B64 *p; } X;
 extern void *GetKeyMaster(int, int);
 extern X *GetKeyChain(void *, int);
 extern int IsNullRSAKey(B64 *);
@@ -32,7 +32,7 @@ int KM_GetPublicKey(int a, int b, B64 *out)
 /* merge_units: end func_002F8628 */
 
 /* merge_units: begin func_002F8730 */
-typedef struct { char pad[0x1C]; B64 *k0; B64 *k1; } S8730;
+typedef struct S8730 { char pad[0x1C]; B64 *k0; B64 *k1; } S8730;
 #if 0 /* merge_units */
 extern S8730 *GetKeyMaster(int, B64 *);
 #endif /* merge_units */

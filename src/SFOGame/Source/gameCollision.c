@@ -7,7 +7,7 @@
 /* merge_units: begin func_00179E20 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct { int unk0; char inl[0x5C]; void* coll; } LosProvider;
+typedef struct LosProvider { int unk0; char inl[0x5C]; void* coll; } LosProvider;
 /* Returns the external collection if set, else the inline one at +4. */
 void* cCollisionModelList_Game_GetList(LosProvider* p) { if (p->coll) return p->coll; return p->inl; }
 static inline void merge_flush_func_00179E20(void) {} /* merge_units */

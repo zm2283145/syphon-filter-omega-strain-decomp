@@ -1,4 +1,4 @@
-typedef struct { unsigned int w[32]; } B;
+typedef struct B { unsigned int w[32]; } B;
 extern int lintDecrement(B *, int);
 extern int lintGetBit(B *, unsigned int);
 extern void ShiftRight(B *, unsigned int);

@@ -29,9 +29,9 @@ int PowerOffCB(void) {
 /* merge_units: end func_00118948 */
 
 /* merge_units: begin func_001189C0 */
-typedef struct { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
-typedef struct { unsigned int lsn; unsigned int size; char name[16]; unsigned char date[8]; unsigned int flag; } sceCdlFILE;
-typedef struct { sceCdlFILE fp; char name[256]; void *dest; int layer; } SearchBuf;
+typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
+typedef struct sceCdlFILE { unsigned int lsn; unsigned int size; char name[16]; unsigned char date[8]; unsigned int flag; } sceCdlFILE;
+typedef struct SearchBuf { sceCdlFILE fp; char name[256]; void *dest; int layer; } SearchBuf;
 extern int D_00487890;
 extern volatile int D_004878A8;
 extern int D_0048789C;

@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_00326590 */
-typedef struct { char days[12]; } MonthTable;
-typedef struct { char pad[5]; unsigned char day; unsigned char month; unsigned char year; } Date;
+typedef struct MonthTable { char days[12]; } MonthTable;
+typedef struct Date { char pad[5]; unsigned char day; unsigned char month; unsigned char year; } Date;
 extern const unsigned int D_004B8620[4];
 void subdate(Date* d)
 {
@@ -28,7 +28,7 @@ void subdate(Date* d)
 /* merge_units: end func_00326590 */
 
 /* merge_units: begin func_00326638 */
-typedef struct { unsigned char a, b, min, hour; } T326638;
+typedef struct T326638 { unsigned char a, b, min, hour; } T326638;
 extern void adddate(T326638* t);
 void addhour(T326638* t)
 {
@@ -40,7 +40,7 @@ void addhour(T326638* t)
 /* merge_units: end func_00326638 */
 
 /* merge_units: begin func_00326668 */
-typedef struct { unsigned char a, b, min, hour; } T326668;
+typedef struct T326668 { unsigned char a, b, min, hour; } T326668;
 #if 0 /* merge_units */
 extern void subdate(T326668* t);
 #endif /* merge_units */
@@ -59,7 +59,7 @@ void subhour(T326668* t)
 /* merge_units: end func_00326668 */
 
 /* merge_units: begin func_00326690 */
-typedef struct { unsigned char a, b, min, d; } T326690;
+typedef struct T326690 { unsigned char a, b, min, d; } T326690;
 extern void convertfrombcd(T326690* t);
 #if 0 /* merge_units */
 extern void addhour(T326690* t);

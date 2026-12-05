@@ -68,7 +68,7 @@ ret:
 /* merge_units: end medius_2FAEE8 */
 
 /* merge_units: begin func_002FAF48 */
-typedef struct { int x0; int x4; int x8; int xC; char *x10; int *x14; } SAF48;
+typedef struct SAF48 { int x0; int x4; int x8; int xC; char *x10; int *x14; } SAF48;
 int rt_list_buf_place_list_head(SAF48 *s)
 {
     int *p = (int *)(s->x10 + s->x4);

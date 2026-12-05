@@ -209,6 +209,18 @@ class PinnedPrototypeTests(unittest.TestCase):
         self.assertIn(mac, blocks[3])
         self.assertNotIn(mac, blocks[4])
 
+    def test_later_block_without_declaration_inherits_the_object_macro(self):
+        a = chunk("func_00100000", "extern char D;\nchar* g(void) { return &D; }\n")
+        b = chunk("func_00100010", "extern char D[];\nchar* k(void) { return D; }\n")
+        c = chunk("func_00100020", "char* m(void) { return D + 1; }\n")
+        d = chunk("func_00100030", "extern char D;\nchar* n(void) { return &D; }\n")
+        text = self.synth([a, b, c, d])
+        mac = "#define D ((char*)&D) /* merge_units */\n"
+        blocks = text.split("/* merge_units: begin ")
+        self.assertIn(mac, blocks[2])
+        self.assertIn(mac, blocks[3])
+        self.assertNotIn(mac, blocks[4])
+
     def test_header_redeclaring_a_function_is_renamed_away(self):
         import tempfile
         from pathlib import Path
@@ -256,6 +268,16 @@ class LooseCallMacroTests(unittest.TestCase):
         theirs = "void f ( int , void * , const char * , int )".split()
         self.assertEqual(mu.call_macro("f", "int f ( )".split(), theirs, c_mode=True),
                          "#define f(a0, a1, a2, a3) (f((int)(a0), (void *)(a1), (const char *)(a2), (int)(a3)))")
+
+    def test_two_loose_prototypes_convert_only_the_result(self):
+        self.assertEqual(mu.call_macro("f", "int f ( ... )".split(), "char * f ( ... )".split()),
+                         "#define f(...) ((int)f(__VA_ARGS__))")
+        self.assertIsNone(mu.call_macro("f", "int f ( ... )".split(), "void f ( ... )".split()))
+
+    def test_word_arguments_are_passed_to_a_variadic_prototype(self):
+        self.assertEqual(
+            mu.call_macro("f", "void * f ( int , char * )".split(), "char * f ( ... )".split()),
+            "#define f(a0, a1) ((void *)f((int)(a0), (char *)(a1)))")
 
 
 if __name__ == "__main__":

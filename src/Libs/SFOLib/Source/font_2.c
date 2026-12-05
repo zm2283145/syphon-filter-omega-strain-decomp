@@ -1,13 +1,68 @@
 /*
- * main/mem: 3 files, 0036AB80-0036AFC0
+ * Libs/SFOLib/Source/font: 4 files, 0036AA50-0036AB80
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_0036AA50 */
+#pragma push /* merge_units */
+#include "types.h"
+typedef struct FontTex { char pad[0x44]; unsigned short* hdr; } FontTex;
+typedef struct FontMgr { char pad[8]; FontTex** tex; } FontMgr;
+typedef struct Glyph { float x0, x1, y0, y1; } Glyph;
+typedef struct Font {
+    int texId;
+    char pad4[0x94 - 0x4];
+    float spaceWidth;
+    char pad98[0x9C - 0x98];
+    int glyphCount;
+    Glyph glyphs[(0xBE0 - 0xA0) / 0x10];
+    unsigned char hasKerning;
+    signed char kerning[1];
+} Font;
+extern FontMgr* g_TextureMgr;
+
+int cFont_GetStringWidth(Font* font, const unsigned char* s, int n) {
+    float scale = (int)g_TextureMgr->tex[font->texId]->hdr[2];
+    float w = 0.0f;
+    int c;
+    while ((c = *s) != 0 && n > 0) {
+        if ((unsigned char)c < 0x20 || (unsigned char)c > font->glyphCount + 0x20) {
+            s++;
+            continue;
+        }
+        {
+            float adv;
+            if (c != ' ') {
+                int idx = c - 0x21;
+                Glyph* g = &font->glyphs[idx];
+                adv = 2.0f;
+                w += scale * (g->x1 - g->x0);
+                if (font->hasKerning) {
+                    int k;
+                    c = s[1];
+                    k = (signed char)(c - 0x21);
+                    if (k != 0 && c != ' ') {
+                        adv -= font->kerning[(signed char)k + idx * font->glyphCount];
+                    }
+                }
+            } else {
+                adv = font->spaceWidth;
+            }
+            s++;
+            w += adv;
+            n--;
+        }
+    }
+    return w;
+}
+static inline void merge_flush_func_0036AA50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0036AA50 */
+
 /* merge_units: begin func_0036AB80 */
 #pragma push /* merge_units */
 #pragma opt_propagation off
-#include "types.h"
 typedef struct FileMan {
     char pad[0x9C];
 } FileMan;
@@ -29,7 +84,11 @@ typedef struct ObjAB80 {
     unsigned char fBE0;
     char fBE1[1];
 } ObjAB80;
+#if 0 /* merge_units */
 extern int g_TextureMgr;
+#endif /* merge_units */
+#define g_TextureMgr (*(int*)&g_TextureMgr) /* merge_units */
+
 extern void cFileMan_ctor_void(FileMan* f);
 extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(FileMan* f, char* name, int a, int b);
 extern void cFileMan_Open(FileMan* f);
@@ -129,11 +188,14 @@ void cFont_Load(ObjAB80* obj, int arg1, char* name)
     cFileMan_dtor(&fm2, -1);
     cFileMan_dtor(&fm, -1);
 }
+#undef g_TextureMgr /* merge_units */
+static inline void merge_flush_func_0036AB80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0036AB80 */
 
 /* merge_units: begin func_0036AF40 */
 #pragma push /* merge_units */
+#define g_TextureMgr (*(int*)&g_TextureMgr) /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable of the subobject at +0x8A74, release the handle at +0. */
@@ -154,6 +216,8 @@ extern "C" O36AF40* cFont_dtor(O36AF40* self, short deleteFlag)
     return self;
 }
 void * const D_004DF630[4] = { (void*)0x0, (void*)0x0, (void*)cFont_dtor, (void*)0x0 };
+#undef g_TextureMgr /* merge_units */
+static inline void merge_flush_func_0036AF40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0036AF40 */
 
@@ -173,11 +237,6 @@ typedef struct Obj36A {
     void* vtable;
 } Obj36A;
 
-#if 0 /* merge_units */
-extern void* const D_004DF630[]; /* vtable */
-#endif /* merge_units */
-#define D_004DF630 ((char*)&D_004DF630) /* merge_units */
-
 
 /* Constructor: sets the vtable, eight (0.5, 0.5, 0.5, 1) entries, enabled = 1. */
 Obj36A* cFont_ctor(Obj36A* self) {
@@ -193,6 +252,6 @@ Obj36A* cFont_ctor(Obj36A* self) {
     self->unk9C = 0;
     return self;
 }
-#undef D_004DF630 /* merge_units */
+static inline void merge_flush_func_0036AFC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0036AFC0 */

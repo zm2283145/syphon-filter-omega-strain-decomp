@@ -1,442 +1,257 @@
 /*
- * lib/medius: 28 files, 002FB840-002FC970
+ * lib/medius: 9 files, 004688D8-00468CD0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002FB840 */
-extern unsigned char D_00490900;
-extern short D_004908EE;
-extern char D_005297F0[];
-extern int rt_mutex_lock(void *, int);
-extern int rt_mutex_unlock(void *, int);
-extern int rt_mutex_destroy(void *);
-extern int rt_msg_client_ishutdown(void);
-int rt_msg_client_shutdown(void)
+/* merge_units: begin medius_4688D8 */
+unsigned int D_00497CD0[5] = { 0x0, 0x0, 0x0, 0x0, 0x0 };
+extern unsigned int strlen(const char *);
+extern char *strncpy(char *, const char *, unsigned int);
+int MediusGetMySessionKey(char *dst)
 {
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_ishutdown();
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    if (r == 0 && D_004908EE == 0) {
-        if (rt_mutex_destroy(D_005297F0)) return 0x1A;
-        D_00490900 = 0;
-    }
-    return r;
-}
-/* merge_units: end func_002FB840 */
-
-/* merge_units: begin func_002FB8F0 */
-extern int rt_msg_client_iecho_shutdown(void);
-int rt_msg_client_echo_shutdown(void)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iecho_shutdown();
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FB8F0 */
-
-/* merge_units: begin func_002FB968 */
-#if 0 /* merge_units */
-extern int rt_msg_client_ienable_echo(void *);
-#endif /* merge_units */
-int rt_msg_client_ienable_echo(); /* merge_units */
-
-int rt_msg_client_enable_echo(void *a)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_ienable_echo(a);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FB968 */
-
-/* merge_units: begin func_002FB9F8 */
-extern int rt_msg_client_iconnect(void *, void *);
-int rt_msg_client_connect(void *a, void *b)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iconnect(a, b);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FB9F8 */
-
-/* merge_units: begin func_002FBA98 */
-extern int rt_msg_client_idisconnect(unsigned short);
-int rt_msg_client_disconnect(unsigned short a)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_idisconnect(a);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FBA98 */
-
-/* merge_units: begin func_002FBB28 */
-extern int rt_msg_client_idisconnect_all(void);
-int rt_msg_client_disconnect_all(void)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_idisconnect_all();
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FBB28 */
-
-/* merge_units: begin func_002FBBA0 */
-extern int rt_msg_client_iupdate(unsigned short, unsigned char);
-int rt_msg_client_update(unsigned short a, unsigned char b)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iupdate(a, b);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FBBA0 */
-
-/* merge_units: begin func_002FBC40 */
-extern int rt_msg_client_iecho_update(void);
-int rt_msg_client_echo_update(void)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iecho_update();
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FBC40 */
-
-/* merge_units: begin func_002FBCB8 */
-extern int rt_msg_client_iupdate_all(unsigned char);
-int rt_msg_client_update_all(unsigned char a)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iupdate_all(a);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FBCB8 */
-
-/* merge_units: begin func_002FBD48 */
-extern int rt_msg_client_isend_target(unsigned short, unsigned short, void *, void *, unsigned short);
-int rt_msg_client_send_target(unsigned short a, unsigned short b, void *c, void *d, unsigned short e)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_isend_target(a, b, c, d, e);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FBD48 */
-
-/* merge_units: begin func_002FBE18 */
-extern int rt_msg_client_isend_client_set(unsigned short, unsigned short, unsigned short, void *, void *, void *, unsigned short);
-int rt_msg_client_send_client_set(unsigned short a, unsigned short b, unsigned short c, void *d, void *e, void *f, unsigned short g)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_isend_client_set(a, b, c, d, e, f, g);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FBE18 */
-
-/* merge_units: begin func_002FBF08 */
-extern int rt_msg_client_isend_echo(void *, void *, unsigned short);
-int rt_msg_client_send_echo(void *a, void *b, unsigned short c)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_isend_echo(a, b, c);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FBF08 */
-
-/* merge_units: begin func_002FBFB8 */
-extern int rt_msg_client_iget_buffer_status(unsigned short, void *, void *, void *, void *);
-int rt_msg_client_get_buffer_status(unsigned short a, void *b, void *c, void *d, void *e)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iget_buffer_status(a, b, c, d, e);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FBFB8 */
-
-/* merge_units: begin func_002FC088 */
-extern int rt_msg_client_iget_local_ip(void *);
-int rt_msg_client_get_local_ip(void *a)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iget_local_ip(a);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC088 */
-
-/* merge_units: begin func_002FC118 */
-extern int rt_msg_client_iget_broadcast_ip(void *);
-int rt_msg_client_get_broadcast_ip(void *a)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iget_broadcast_ip(a);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC118 */
-
-/* merge_units: begin func_002FC1A8 */
-extern int rt_msg_client_iget_host_by_name(void *, void *);
-int rt_msg_client_get_host_by_name(void *a, void *b)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iget_host_by_name(a, b);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC1A8 */
-
-/* merge_units: begin func_002FC248 */
-extern int rt_msg_client_iget_connection_ip(unsigned short, void *);
-int rt_msg_client_get_connection_ip(unsigned short a, void *b)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iget_connection_ip(a, b);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC248 */
-
-/* merge_units: begin func_002FC2E8 */
-extern int rt_msg_client_ireceive_broadcasts(unsigned short, unsigned char);
-int rt_msg_client_receive_broadcasts(unsigned short a, unsigned char b)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_ireceive_broadcasts(a, b);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC2E8 */
-
-/* merge_units: begin func_002FC388 */
-extern int rt_msg_client_iget_metrics(void *, void *);
-int rt_msg_client_get_metrics(void *a, void *b)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iget_metrics(a, b);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC388 */
-
-/* merge_units: begin func_002FC428 */
-extern int rt_msg_client_iset_send_aggregation_time(unsigned short, void *);
-int rt_msg_client_set_send_aggregation_time(unsigned short a, void *b)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iset_send_aggregation_time(a, b);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC428 */
-
-/* merge_units: begin func_002FC4C8 */
-extern int rt_msg_client_iset_server_send_aggregation_time(unsigned short, void *);
-int rt_msg_client_set_server_send_aggregation_time(unsigned short a, void *b)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iset_server_send_aggregation_time(a, b);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC4C8 */
-
-/* merge_units: begin func_002FC568 */
-extern int rt_msg_client_iset_default_connect_options(void *);
-int rt_msg_client_set_default_connect_options(void *a)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iset_default_connect_options(a);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC568 */
-
-/* merge_units: begin func_002FC5F8 */
-extern int rt_msg_client_iecho_set_default_options(void *);
-int rt_msg_client_echo_set_default_options(void *a)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iecho_set_default_options(a);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC5F8 */
-
-/* merge_units: begin func_002FC688 */
-extern int rt_msg_client_idisplay_comm_state(void);
-int rt_msg_client_display_comm_state(void)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_idisplay_comm_state();
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC688 */
-
-/* merge_units: begin func_002FC700 */
-extern int rt_msg_client_iget_interface_data(unsigned short, void *);
-int rt_msg_client_get_interface_data(unsigned short a, void *b)
-{
-    int r = 1;
-    if (D_00490900 != 1) return 0x1A;
-    if (rt_mutex_lock(D_005297F0, 0)) return 0x1A;
-    r = rt_msg_client_iget_interface_data(a, b);
-    if (rt_mutex_unlock(D_005297F0, 0)) return 0x1A;
-    return r;
-}
-/* merge_units: end func_002FC700 */
-
-/* merge_units: begin func_002FC7A0 */
-extern unsigned char D_004908EC;
-extern unsigned short D_004908F0;
-extern int *D_004908F4;
-extern int D_004908F8;
-extern int D_004908FC;
-extern unsigned char D_005297E0;
-extern int rt_msg_client_is_valid_connection_id(unsigned short);
-extern int rt_msg_client_free_connection_index(unsigned short);
-#if 0 /* merge_units */
-extern void rt_msg_client_iecho_shutdown(void);
-#endif /* merge_units */
-#define rt_msg_client_iecho_shutdown() ((void)rt_msg_client_iecho_shutdown()) /* merge_units */
-
-
-extern int rt_comm_shutdown(void);
-extern int rt_msg_client_map_comm_error(int);
-extern int rt_memory_free(void *);
-extern void KM_Cleanup(int);
-int rt_msg_client_ishutdown(void)
-{
-    unsigned short i = 0;
-    int r;
-    if (D_004908EE <= 0) return 5;
-    if (D_004908EC != 1) return 5;
-    if (D_004908EE == 1) {
-        for (; i < D_004908F0; i++) {
-            if (D_004908F4[i]) {
-                if (rt_msg_client_is_valid_connection_id(i) == 1) rt_msg_client_idisconnect(i);
-                else rt_msg_client_free_connection_index(i);
-            }
-        }
-        if (D_005297E0 == 1) rt_msg_client_iecho_shutdown();
-        r = rt_msg_client_map_comm_error(rt_comm_shutdown());
-        if (r) return r;
-        if (D_004908F4) rt_memory_free(&D_004908F4);
-        D_004908F4 = 0;
-        D_004908F0 = 0;
-        if (D_004908F8) {
-            rt_memory_free(&D_004908F8);
-            D_004908FC = 0;
-        }
-        KM_Cleanup(0);
-        D_004908EC = 0;
-    }
-    D_004908EE--;
+    if (((char*)D_00497CD0)[0] == 0) return -0xB;
+    strncpy(dst, ((char*)D_00497CD0), strlen(((char*)D_00497CD0)) + 1);
     return 0;
 }
-#undef rt_msg_client_iecho_shutdown /* merge_units */
-/* merge_units: end func_002FC7A0 */
+/* merge_units: end medius_4688D8 */
 
-/* merge_units: begin func_002FC928 */
-typedef struct S2FC928 { unsigned char on; char pad[3]; int h; } S2FC928;
-#if 0 /* merge_units */
-extern S2FC928 D_005297E0;
-#endif /* merge_units */
-#define D_005297E0 (*(S2FC928*)&D_005297E0) /* merge_units */
-
-
-extern void rt_comm_destroy(int);
-int rt_msg_client_iecho_shutdown(void)
-{
-    if (D_005297E0.on != 1) return 5;
-    rt_comm_destroy(D_005297E0.h);
-    D_005297E0.on = 0;
-    return 0;
-}
-#undef D_005297E0 /* merge_units */
-/* merge_units: end func_002FC928 */
-
-/* merge_units: begin medius_2FC970 */
+/* merge_units: begin func_00468938 */
 extern void *memset(void *, int, unsigned int);
-typedef struct S2FC970 { unsigned char flag; char pad[3]; int x4; int x8; } S2FC970;
 #if 0 /* merge_units */
-extern S2FC970 D_005297E0;
+extern char D_00497CD0[];
 #endif /* merge_units */
-#define D_005297E0 (*(S2FC970*)&D_005297E0) /* merge_units */
+#define D_00497CD0 ((char*)&D_00497CD0) /* merge_units */
 
-extern int rt_comm_create(int *, int, int, int *);
-int rt_msg_client_ienable_echo(int *x)
+
+extern short D_00497CC0;
+extern int D_00497CC4;
+#if 0 /* merge_units */
+extern void MediusDisconnect(void);
+#endif /* merge_units */
+int MediusDisconnect(); /* merge_units */
+
+extern int NetClose(void);
+int MediusClose(void)
 {
-    int m[3];
-    int r;
-    unsigned char st = D_004908EC;
-    if (st != 1) return 5;
-    if (x == 0) return 2;
-    if (D_005297E0.flag) return 1;
-    memset(m, 0, 0xC);
-    m[0] = 3;
-    r = rt_msg_client_map_comm_error(rt_comm_create(&D_005297E0.x4, 0, 0, m));
-    if (r) return r;
-    D_005297E0.x8 = *x;
-    D_005297E0.flag = st;
-    return r;
+    memset(D_00497CD0, 0, 0x11);
+    if (D_00497CC0 != 1) return -0xF;
+    if (D_00497CC4 >= 0) MediusDisconnect();
+    if (NetClose()) return -4;
+    D_00497CC0 = 0;
+    return 0;
 }
-#undef D_005297E0 /* merge_units */
-/* merge_units: end medius_2FC970 */
+#undef D_00497CD0 /* merge_units */
+/* merge_units: end func_00468938 */
+
+/* merge_units: begin func_004689B0 */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+#if 0 /* merge_units */
+int memset(int , int, int);
+#endif /* merge_units */
+#define memset(a0, a1, a2) ((int)memset((void *)(a0), (a1), (unsigned int)(a2))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern int D_00497CD0;
+#endif /* merge_units */
+#define D_00497CD0 (*(int*)&D_00497CD0) /* merge_units */
+
+
+
+
+int MediusCloseBare(void) {
+    int var_v0;
+
+    memset(&D_00497CD0, 0, 0x11);
+    if (!(D_00497CC0 == 1)) return -0xF;
+    D_00497CC0 = 0;
+    return 0;
+}
+#undef memset /* merge_units */
+#undef D_00497CD0 /* merge_units */
+/* merge_units: end func_004689B0 */
+
+/* merge_units: begin func_004689F8 */
+typedef struct BlkA { int d[0x27]; } BlkA;
+typedef struct BlkB { int d[0x15]; } BlkB;
+typedef struct ConnReq {
+    BlkA a;
+    BlkB b;
+    int arg;
+    int cb;
+    int f8;
+    int fc;
+} ConnReq;
+typedef struct ConnParam {
+    int pad0;
+    int arg;
+    BlkA a;
+    void (*cb)(void);
+    int padA8[3];
+    int f8;
+    int padB8;
+    int fc;
+    int padC0[3];
+    BlkB b;
+    int pad120[4];
+} ConnParam;
+typedef struct ConnResult { int pad[2]; int id; int pad2; } ConnResult;
+typedef struct ConnOut { int id; int err; } ConnOut;
+extern int D_00497CF0;
+void NetSetDefaultConnectParams(ConnParam*);
+int NetConnect(ConnParam*, ConnResult*);
+void MediusSetClientConnectCallback(int);
+void MediusLocalConnectCallback(void);
+void MediusClearClientConnectCallback(int, int);
+
+int MediusConnect(ConnReq* req, ConnOut* out)
+{
+    ConnParam p;
+    ConnResult r;
+    int ret;
+
+    if (D_00497CC0 != 1) {
+        out->err = -15;
+        out->id = -1;
+        return -15;
+    }
+    if (D_00497CC4 >= 0) {
+        out->err = -17;
+        out->id = -1;
+        return -17;
+    }
+    NetSetDefaultConnectParams(&p);
+    p.a = req->a;
+    p.arg = req->arg;
+    if (req->cb) {
+        MediusSetClientConnectCallback(req->cb);
+        p.cb = MediusLocalConnectCallback;
+    } else {
+        MediusSetClientConnectCallback(0);
+    }
+    p.f8 = req->f8;
+    p.fc = req->fc;
+    p.b = req->b;
+    ret = NetConnect(&p, &r);
+    if (ret) {
+        D_00497CF0 = ret;
+        out->id = r.id;
+        out->err = -2;
+        MediusClearClientConnectCallback(-2, ret);
+        return -2;
+    }
+    if (!req->cb) D_00497CC4 = r.id;
+    out->id = r.id;
+    out->err = 0;
+    return ret;
+}
+/* merge_units: end func_004689F8 */
+
+/* merge_units: begin func_00468CD0 */
+extern int NetDisconnect(int);
+int MediusDisconnect(void)
+{
+    int r;
+    if (D_00497CC0 != 1) return -0xF;
+    {
+        int *pc = &D_00497CC4;
+        if (*pc < 0) return -0x10;
+        r = NetDisconnect(*pc);
+        *pc = -1;
+    }
+    return r ? -3 : 0;
+}
+/* merge_units: end func_00468CD0 */
+
+/* merge_units: begin func_00468D38 */
+extern unsigned int D_00497CC8;
+extern int D_00497CCC;
+#if 0 /* merge_units */
+extern signed char D_00497CD0;
+#endif /* merge_units */
+#define D_00497CD0 (*(signed char*)&D_00497CD0) /* merge_units */
+
+extern int NetGetLocalTime(int *);
+extern int MediusCheckRequestQueue(void);
+extern int NetUpdate(void);
+int MediusUpdate(void)
+{
+    int t = 0;
+    int r, e;
+    NetGetLocalTime(&t);
+    if (D_00497CC0 != 1) return -15;
+    r = MediusCheckRequestQueue();
+    if (r != 0) return r;
+    if ((unsigned int)(t - D_00497CCC) > D_00497CC8 && D_00497CD0 != 0 && D_00497CC4 >= 0)
+        D_00497CCC = t;
+    e = NetUpdate();
+    if (e == 0) return 0;
+    D_00497CF0 = e;
+    return -10;
+}
+#undef D_00497CD0 /* merge_units */
+/* merge_units: end func_00468D38 */
+
+/* merge_units: begin func_00468DD8 */
+#define D_00497CD0 (*(signed char*)&D_00497CD0) /* merge_units */
+int D_00497CE4 = 0;
+int D_00497CE8 = 0;
+int D_00497CEC = 0;
+int MediusUpdateUniverseInformation(void)
+{
+    int t = 0;
+    int r, e;
+    NetGetLocalTime(&t);
+    if (D_00497CC0 != 1) return -15;
+    r = MediusCheckRequestQueue();
+    if (r != 0) return r;
+    if ((unsigned int)(t - D_00497CCC) > D_00497CC8 && D_00497CD0 != 0 && D_00497CC4 >= 0)
+        D_00497CCC = t;
+    e = NetUpdate();
+    if (D_00497CEC == 1 && D_00497CE4 == D_00497CE8) {
+        D_00497CEC = 0;
+        D_00497CE4 = 0;
+        D_00497CE8 = 0;
+        r = NetDisconnect(D_00497CC4);
+        D_00497CC4 = -1;
+        return r != 0 ? -3 : 0;
+    }
+    if (e == 0) return 0;
+    D_00497CF0 = e;
+    return -10;
+}
+#undef D_00497CD0 /* merge_units */
+/* merge_units: end func_00468DD8 */
+
+/* merge_units: begin func_00468EF0 */
+#define D_00497CD0 (*(signed char*)&D_00497CD0) /* merge_units */
+int MediusUpdateBare(void)
+{
+    int t = 0;
+    int r;
+    NetGetLocalTime(&t);
+    if (D_00497CC0 != 1) return -15;
+    r = MediusCheckRequestQueue();
+    if (r != 0) return r;
+    if ((unsigned int)(t - D_00497CCC) > D_00497CC8 && D_00497CD0 != 0 && D_00497CC4 >= 0)
+        D_00497CCC = t;
+    return 0;
+}
+#undef D_00497CD0 /* merge_units */
+/* merge_units: end func_00468EF0 */
+
+/* merge_units: begin func_00468F78 */
+extern int iTerminateString_void_2(char *, int);
+extern int NetSendMessage(int, int, int, int, int, int, void *);extern int D_00598638;
+int MediusUpdateClientState(char *a)
+{
+    if (D_00497CC0 != 1) return -0xF;
+    if (D_00497CC4 < 0) return -0x10;
+    iTerminateString_void_2(a, 0x11);
+    return NetSendMessage(0x40, D_00497CC4, 0xFFFF, 1, D_00598638, 0x18, a) ? -5 : 0;
+}
+/* merge_units: end func_00468F78 */

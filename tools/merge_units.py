@@ -527,6 +527,26 @@ def call_macro(name, mine, theirs, c_mode=False, structs=False):
     structs: a struct passed by value is reinterpreted in place (`*(U *)&(a0)`),
     for arguments that are lvalues of a same-layout struct."""
     a, b = split_proto(name, mine), split_proto(name, theirs)
+
+    def unprototyped(vals, sp):
+        # f(...) or (in C) f(): any arguments; f(void) takes none
+        return sp is not None and not sp[1] and (sp[2] or "void" not in vals[vals.index(name) + 1:])
+    if a and b and unprototyped(mine, a) and unprototyped(theirs, b):
+        # neither side names the parameters: the calls pass their arguments as
+        # they are, and only the result is converted
+        if a[0] == b[0] or (b[0] == ["void"] and a[0] != ["void"]):
+            return None
+        return f"#define {name}(...) (({' '.join(a[0])}){name}(__VA_ARGS__))"
+    if a and b and b[2] and not b[1] and a[1] and not a[2] and all(word_type(t) for t in a[1]):
+        # theirs is f(...): the block's word arguments are converted to its own
+        # parameter types and passed in the same registers
+        if b[0] == ["void"] and a[0] != ["void"]:
+            return None
+        args = [f"a{i}" for i in range(len(a[1]))]
+        body = f"{name}({', '.join(f'({chr(32).join(t)})({x})' for x, t in zip(args, a[1]))})"
+        if a[0] != b[0]:
+            body = f"({' '.join(a[0])})" + body
+        return f"#define {name}({', '.join(args)}) ({body})"
     loose = bool(a and b and not a[1] and not b[2] and b[1] and all(word_type(t) for t in b[1]))
     if loose:
         # the block declares f() or f(...): its calls pass default-promoted words
@@ -952,6 +972,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         pinned, tags = hidden_protos(base, chunks, unit_dir)
     pin_done = set()
     carried = {}  # function -> call macro of the latest block that declared it with one
+    obj_carried = {}  # object -> object macro of the latest block that declared it with one
     hdr_cast = {}  # function -> (pointer type, signature) of a header declaration renamed away
     for ci, c in enumerate(chunks):
         text = c.text
@@ -1031,6 +1052,17 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             if any(not it.pp and re.search(r"\b" + re.escape(n) + r"\s*\(", it.text) for it in items):
                 block.append(f"{mac} {TAG}\n")
                 undefs.append(n)
+        # likewise an object macro for a later block that uses the object without
+        # declaring it
+        block_objs = {n for it in items if it.kind in ("decl", "var") and not proto(it) for n in it.names}
+        for n, mac in obj_carried.items():
+            if n in block_objs or n in here or n in undefs \
+                    or re.search(r"#\s*define\s+" + re.escape(n) + r"\b", text):
+                continue
+            if any(not it.pp and re.search(r"\b" + re.escape(n) + r"\b", it.text) for it in items):
+                block.append(f"{mac} {TAG}\n")
+                undefs.append(n)
+        block_obj = {}
         for it in items:
             lead = it.lead
             keep = True
@@ -1159,11 +1191,13 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     pin_done.add(o[0])
                     objdecls.setdefault(o[0], "pinned")
                     declared.add(o[0])
+                    block_obj[o[0]] = object_macro(o[0], [v for _, v in it.s if v != '"C"'])
                     continue
                 elif cast and not p and len(it.names) == 1 and objdecls.get(it.names[0], nt) != nt \
                         and it.names[0] not in macros and (mac := object_macro(it.names[0], [v for _, v in it.s])):
                     block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{mac} {TAG}\n")
                     undefs.append(it.names[0])
+                    block_obj[it.names[0]] = mac
                     continue
                 if not p and len(it.names) == 1:
                     objdecls.setdefault(it.names[0], nt)
@@ -1197,6 +1231,9 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             hdr_cast.pop(n, None)
         carried.update(block_mac)
         hdr_cast.update(block_hdr)
+        for n in block_objs:
+            obj_carried.pop(n, None)
+        obj_carried.update(block_obj)
         out.append(f"\n/* merge_units: begin {c.label} */\n")
         if mw:
             out.append(f"#pragma push {TAG}\n")

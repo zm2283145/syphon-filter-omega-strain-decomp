@@ -1,13 +1,147 @@
 /*
- * main/GuiSaveAgentWidget: 2 files, 002958B0-00296660
+ * SFOGame/Source/GuiCommandCenter: 4 files, 002955B0-002958B0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002958B0 */
+/* merge_units: begin func_002955B0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+
+
+struct VC002955B0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(...); };
+extern "C" {
+char * cGameSystem_GetAgentData(...);                    
+int GuiSaveAgentWidget_HandleEvent(...);                            
+extern char g_Game;
+}
+extern "C" void GuiCommandCenter_Exit(char * arg0) {
+    int var_v1;
+    char * temp_v0;
+
+    F_(arg0, 0x2F4, signed char) = 1;
+    temp_v0 = cGameSystem_GetAgentData(&g_Game, -1);
+    var_v1 = F_(temp_v0, 0xB73, unsigned char) != 0;
+    if (var_v1 == 0) {
+        var_v1 = F_(temp_v0, 0xB72, unsigned char) != 0;
+    }
+    if (var_v1 != 0) {
+        F_(arg0, 0x4C, signed char) = 2;
+        GuiSaveAgentWidget_HandleEvent(arg0);
+        return;
+    }
+    ((VC002955B0 *)(arg0))->v21(1);
+}
+static inline void merge_flush_func_002955B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002955B0 */
+
+/* merge_units: begin func_00295640 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Ev_00295640 { unsigned short type; unsigned short f2; unsigned short f4; unsigned short f6; unsigned short btn; };
+struct Ui_00295640 { char pad[0x30]; unsigned char b30; char pad31; unsigned char b32; };
+struct S_00295640 {
+    char pad0[0x118]; void* p118[0x18]; unsigned char b178[0x3C]; signed char c1B4[0x18]; int f1CC; char pad1D0[4]; unsigned char b1D4;
+    char pad1D5[0x2E0 - 0x1D5]; int f2E0; int f2E4; char pad2E8[0x2F8 - 0x2E8]; int f2F8;
+};
+extern "C" {
+extern Ui_00295640* D_004FFC04;
+extern char D_004AA288[];
+#if 0 /* merge_units */
+void GuiCommandCenter_ActivateGroup(S_00295640* self, int a);
+#endif /* merge_units */
+void GuiCommandCenter_ActivateGroup(void*, int); /* merge_units */
+#define GuiCommandCenter_ActivateGroup(a0, a1) (GuiCommandCenter_ActivateGroup((void *)(a0), (a1))) /* merge_units */
+
+void GuiCommandCenter_MoveButtonFocus(S_00295640* self, unsigned char a);
+void* Gui_Canvas(void);
+void GuiWidget_SendMessage(void* a, void* b, int c, int d, int e);
+#if 0 /* merge_units */
+int GuiLobbyScreen_GetLobbyString(S_00295640* self, int a, int b, int c, int d, int e);
+#endif /* merge_units */
+int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_units */
+#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
+
+#if 0 /* merge_units */
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_00295640* d, int e);
+#endif /* merge_units */
+int cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int); /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5))) /* merge_units */
+
+#if 0 /* merge_units */
+void GuiCommandCenter_Exit(S_00295640* self);
+#endif /* merge_units */
+#define GuiCommandCenter_Exit(a0) (GuiCommandCenter_Exit((char *)(a0))) /* merge_units */
+
+
+int GuiLobbyScreen_onInput(S_00295640* self, Ev_00295640* ev);
+}
+extern "C" int GuiCommandCenter_onInput(S_00295640* self, Ev_00295640* ev)
+{
+    bool down = ev->type == 1 && ev->f2 == 0 && ev->f6 == 0;
+    if (down) {
+        unsigned short b = ev->btn;
+        switch (b) {
+        case 4:
+        case 8:
+            if (self->b1D4)
+                GuiCommandCenter_ActivateGroup(self, 0);
+            GuiCommandCenter_MoveButtonFocus(self, ev->btn == 4 ? 4 : 8);
+            return 1;
+        }
+        if (b == 0x40 && !self->b1D4 && self->f1CC != -1) {
+            if (self->b178[self->f1CC])
+                GuiCommandCenter_ActivateGroup(self, self->c1B4[self->f1CC]);
+            else
+                GuiWidget_SendMessage(self->p118[self->f1CC], Gui_Canvas(), 0x10, 4, 0);
+            return 1;
+        }
+        if (b == 0x10) {
+            unsigned char st = self->b1D4;
+            if (st == 4) {
+                self->f2E0 = 0;
+                if (self->f1CC == 0x14)
+                    GuiCommandCenter_ActivateGroup(self, 0);
+                else
+                    GuiCommandCenter_ActivateGroup(self, 1);
+                return 1;
+            }
+            if (st == 5) {
+                self->f2E4 = 0;
+                GuiCommandCenter_ActivateGroup(self, 4);
+                return 1;
+            }
+            if (st == 0) {
+                Ui_00295640* ui = D_004FFC04;
+                if (ui->b30 && !ui->b32)
+                    self->f2F8 = cGameFrontEnd_PushMessageBox(ui, 5, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0xE, 0, 0, 0, 0), self, 0x19);
+                else
+                    GuiCommandCenter_Exit(self);
+            } else {
+                GuiCommandCenter_ActivateGroup(self, 0);
+            }
+            return 1;
+        }
+    }
+    return GuiLobbyScreen_onInput(self, ev);
+}
+#undef GuiCommandCenter_ActivateGroup /* merge_units */
+#undef GuiLobbyScreen_GetLobbyString /* merge_units */
+#undef cGameFrontEnd_PushMessageBox /* merge_units */
+#undef GuiCommandCenter_Exit /* merge_units */
+static inline void merge_flush_func_00295640(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00295640 */
+
+/* merge_units: begin func_002958B0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
 
 struct Str_2958B0 { char pad[0xC]; };
 struct Msg_2958B0 { char pad0[4]; Str_2958B0 name; int f10; char pad14[8]; int f1C; };
@@ -40,8 +174,16 @@ struct S_2958B0 {
 };
 
 extern "C" {
+#if 0 /* merge_units */
 extern Ui_2958B0* D_004FFC04;
+#endif /* merge_units */
+#define D_004FFC04 (*(Ui_2958B0 **)&D_004FFC04) /* merge_units */
+
+#if 0 /* merge_units */
 extern char g_Game[];
+#endif /* merge_units */
+#define g_Game ((char*)&g_Game) /* merge_units */
+
 extern char g_LevelDirName[];
 extern signed char g_GameState;
 extern signed char g_PrevGameState;
@@ -68,16 +210,31 @@ extern char D_004AA478[], D_004AA488[], D_004AA490[], D_004AA498[], D_004AA4A0[]
 void FrontEnd_FlushMessages(Ui_2958B0* ui);
 void FrontEnd_StopSplashThread(Ui_2958B0* ui);
 void FrontEnd_StartSplashThread(Ui_2958B0* ui);
+#if 0 /* merge_units */
 void GuiCommandCenter_Exit(S_2958B0* self);
+#endif /* merge_units */
+#define GuiCommandCenter_Exit(a0) (GuiCommandCenter_Exit((char *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
 void GuiCommandCenter_ActivateGroup(S_2958B0* self, int a);
+#endif /* merge_units */
+#define GuiCommandCenter_ActivateGroup(a0, a1) (GuiCommandCenter_ActivateGroup((void *)(a0), (a1))) /* merge_units */
+
 void GuiCommandCenter_RefreshSeenLevelZeus(S_2958B0* self);
 void cGameFrontEnd_PopMessageBox(Ui_2958B0* ui, int id);
+#if 0 /* merge_units */
 int cGameFrontEnd_PushMessageBox(Ui_2958B0* ui, int kind, char* title, char* text, S_2958B0* owner, int cb);
+#endif /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((void *)(a0), (a1), (a2), (int)(a3), (void *)(a4), (a5))) /* merge_units */
+
 void* Gui_Manager(void);
-void* Gui_Canvas(void);
 void* GuiManager_OpenGui(void* list, char* a, char* b);
 void GuiCanvas_Transition(void* stack, S_2958B0* from, void* to);
+#if 0 /* merge_units */
 char* GuiLobbyScreen_GetLobbyString(S_2958B0* self, int id, int a, char* s, int b, int c);
+#endif /* merge_units */
+#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) ((char *)GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (int)(a3), (a4), (a5))) /* merge_units */
+
 void GuiKeyboard_Display(void* scr, char* text, char* title, S_2958B0* owner, int a, int b, int c);
 int cDME_GetLobby(void);
 int SFOLobby_CellCreate(int lobby, char* s);
@@ -90,7 +247,11 @@ void Libc_Strcpy(char* d, const char* s);
 int std_basic_string_char_char_traits_char_compare_charP(Str_2958B0* s, char* c);
 void MissionSelectData_SelectMission(Lvl_2958B0* l, int lvl);
 char* strncpy(char* d, const char* s, unsigned int n);
+#if 0 /* merge_units */
 int cGameSystem_GetAgentData(void* a, int b);
+#endif /* merge_units */
+#define cGameSystem_GetAgentData(a0, a1) ((int)cGameSystem_GetAgentData((void *)(a0), (int)(a1))) /* merge_units */
+
 void cAgentData_SetZeusItemSeen(int agent, int a, int b, int c, int d);
 void* GuiAchievementScreen_Construct(int a);
 void GuiSlideShow_SetInfo(void* scr, int id, char* s, int a);
@@ -332,11 +493,20 @@ extern "C" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsig
         self->p2D0[self->b1D4] = msg;
     return GuiLobbyScreen_onMessage(self, msg, type, sub, str);
 }
+#undef D_004FFC04 /* merge_units */
+#undef g_Game /* merge_units */
+#undef GuiCommandCenter_Exit /* merge_units */
+#undef GuiCommandCenter_ActivateGroup /* merge_units */
+#undef cGameFrontEnd_PushMessageBox /* merge_units */
+#undef GuiLobbyScreen_GetLobbyString /* merge_units */
+#undef cGameSystem_GetAgentData /* merge_units */
+static inline void merge_flush_func_002958B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002958B0 */
 
 /* merge_units: begin func_00296660 */
 #pragma push /* merge_units */
+#define g_Game ((char*)&g_Game) /* merge_units */
 typedef struct Col_00296660 { float r, g, b, a; } Col_00296660;
 typedef struct W_00296660 { char pad[0x10]; int kind; unsigned short flags; } W_00296660;
 typedef struct Ag_00296660 { char pad[0xB68]; unsigned char bB68; } Ag_00296660;
@@ -355,7 +525,8 @@ void InterpolateColor_tRGBAR_tRGBAR_float(float t, Col_00296660* out, Col_002966
 #if 0 /* merge_units */
 Ag_00296660* cGameSystem_GetAgentData(void* a, int b);
 #endif /* merge_units */
-#define cGameSystem_GetAgentData(a0, a1) ((Ag_00296660 *)cGameSystem_GetAgentData((a0), (a1))) /* merge_units */
+#define cGameSystem_GetAgentData(a0, a1) ((Ag_00296660 *)cGameSystem_GetAgentData((void *)(a0), (int)(a1))) /* merge_units */
+
 
 int cAgentData_HasUnseenZeusItems(Ag_00296660* ag, int a, int b);
 int cAgentData_SeenZeusItem(Ag_00296660* ag, int a, int b, int c);
@@ -452,6 +623,8 @@ int i;
         }
     }
 }
+#undef g_Game /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */
+static inline void merge_flush_func_00296660(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00296660 */

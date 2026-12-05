@@ -196,7 +196,9 @@ How each block is put together:
 - **Conflicting object declarations** (`extern char D_X;` against
   `char D_X[]`): the same approach with `#define D_X (*(T*)&D_X)` or
   `((T*)&D_X)`. An `extern "C"` linkage specifier stays in declarations but
-  is excluded from the generated cast type.
+  is excluded from the generated cast type. A later block that uses the
+  object without declaring it (its duplicate declaration was dropped when
+  its own unit was first merged) gets the same object macro.
 - **Pinned prototypes** (`hidden_protos`). The merged text is run through the
   host C preprocessor (`cpp`, once without and once with `__cplusplus`), so
   the tool also sees prototypes that a macro declares
@@ -222,6 +224,12 @@ How each block is put together:
   through `#define f ((ret (*)(params))f)`, a cast to the block's own
   prototype (undefined at the end of the block), so they keep their
   argument count and codegen.
+- **Two loose prototypes** (`int f(...);` against `char *f(...);`, or `f()`
+  in C): only the result differs, so the call macro is variadic,
+  `#define f(...) ((int)f(__VA_ARGS__))`, and passes the arguments as they
+  are. When the prototype in scope is `f(...)` and the block's has word-sized
+  parameters (int, long, pointers), the block's arguments are cast to its own
+  parameter types and passed through the variadic one.
 - **Header redeclaring a function** (an earlier block declared it with
   another prototype; C++ rejects the pair as "illegal function
   overloading"): when the header only declares the function (no definition,

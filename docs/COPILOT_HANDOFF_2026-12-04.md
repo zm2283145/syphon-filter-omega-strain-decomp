@@ -1,5 +1,32 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Loose-prototype and object-macro carry merges (va1)
+
+A full rescan (lookahead 3) with two merger fixes retains **24 more
+reductions: 4,211 -> 4,187 units** (751 fewer than the original 4,938):
+game -3, backpack -2, HeadSet -2, and -1 each in libkernl, weapon, usbkb,
+tank, GuiAccountLogin, GuiCommandCenter, medius (x2), GuiAgentModify, font,
+particle, 989snd, animtexman, scriptBase, scriptManager, motionManager and
+NPCInfoObject. `HeadSet`, `motionManager` and `GuiAccountLogin` are now
+single units at their original paths: **92 complete modules**, no moves.
+
+Merger changes (`tools/merge_units.py`, see `docs/merge_units.md`):
+- Two loose prototypes that differ only in the result (`int
+  cMemMan_Allocate(...)` against `char *cMemMan_Allocate(...)`) get a
+  variadic call macro, `#define f(...) ((int)f(__VA_ARGS__))` (MWCC accepts
+  `__VA_ARGS__` in C and C++). A block prototype with word-sized parameters
+  is also called through an in-scope `f(...)` with its arguments cast.
+- An object macro (`#define D_0049A890 ((char*)&D_0049A890)`) now carries
+  forward to later blocks that use the object without declaring it, like
+  call macros already did.
+Unit tests cover both (`tests/test_merge_conflicts.py`, 30 tests).
+
+Verification: clean build. The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/va1/`.
+
 ## Header redeclaration handling and 14 more merges (ovl1)
 
 A full rescan (lookahead 3) with a merger fix retains **14 more reductions:

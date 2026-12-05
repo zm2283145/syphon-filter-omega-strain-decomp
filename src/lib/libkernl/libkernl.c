@@ -1,8 +1,17 @@
 /*
- * lib/libkernl: 5 files, 0010D5F0-0010D820
+ * lib/libkernl: 6 files, 0010D5E0-0010D5F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin libkernl_10D5E0 */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+unsigned int D_00486190[1] = { 0x0 };
+
+void sceResetttyinit(void) {
+    (*(int*)D_00486190) = 0;
+}
+/* merge_units: end libkernl_10D5E0 */
 
 /* merge_units: begin func_0010D5F0 */
 #define R(a) (*(volatile unsigned int *)(a))
@@ -47,7 +56,11 @@ long VSync2(void)
 /* merge_units: end func_0010D680 */
 
 /* merge_units: begin func_0010D728 */
+#if 0 /* merge_units */
 extern int D_00486190;
+#endif /* merge_units */
+#define D_00486190 (*(int*)&D_00486190) /* merge_units */
+
 extern int sceTtyInit(void);
 extern int sceTtyWrite(int, int);
 int Libc_Write(int mode, int a, int b)
@@ -62,9 +75,11 @@ int Libc_Write(int mode, int a, int b)
     }
     return -1;
 }
+#undef D_00486190 /* merge_units */
 /* merge_units: end func_0010D728 */
 
 /* merge_units: begin func_0010D7A8 */
+#define D_00486190 (*(int*)&D_00486190) /* merge_units */
 extern int sceTtyRead(int, int);
 int Libc_Read(int mode, int a, int b)
 {
@@ -78,6 +93,7 @@ int Libc_Read(int mode, int a, int b)
     }
     return -1;
 }
+#undef D_00486190 /* merge_units */
 /* merge_units: end func_0010D7A8 */
 
 /* merge_units: begin libkernl_10D820 */

@@ -20,15 +20,32 @@ objects, relocated - also appears in the region executable:
 * every relocated field (R_MIPS_26/HI16/LO16/32/GPREL16/PC16) must resolve
   to the region address of the same target, where a target's region address
   is fixed once for the whole executable: a located function's address,
-  otherwise the address most of its references agree on (a tie resolves for
-  nobody, so every block referring to it stays unmatched), and
-* a located function that an otherwise matching block refers to at another
-  address in the executable is not trusted (counted unmatched).
+  otherwise the displacement most credible references agree on (a tie
+  resolves only with an independent anchor, else for nobody), and
+* a located function that otherwise matching blocks refer to at another
+  copy of it in the executable at least as often as at its place is not
+  trusted (counted unmatched).
 
 Only the relocated bits of each field are exempt from the byte comparison,
 so a different opcode, register, immediate or constant is always a
 mismatch. Functions whose region bytes differ for real (region-specific
 code) stay unmatched; no source is changed for them.
+
+Placement (pin, neighbour order, whole-executable search with resolved
+targets filled in, moving functions to where their references point) is
+iterated with the judging to a fixpoint, and never uses a target only the
+block itself refers to as evidence. See docs/region_progress.md for the
+rules and the status of each block in config/<serial>/symbol_map.txt:
+
+    matched      credited
+    relocation   bytes equal, but a relocated field disagrees with its target
+    dangling     bytes equal, but a field points into a function that has no
+                 region address (its code differs), so it cannot be checked
+    unconfirmed  small block whose only justification would be a target it
+                 alone refers to, contradicting the independent displacement
+    ambiguous    several equally good places
+    unplaced     masked bytes occur, but no consistent, free place
+    absent       masked bytes occur nowhere in the executable
 
 Inputs: build/SCUS_972.64 (+ .ok), build/SCUS_972.64.map, the linked
 objects, objdiff.json, build/report.json and orig/<file> named (with its
@@ -339,16 +356,23 @@ def field_value(img, gp, addr, rtype, partner):
 
 # --- locating blocks in a region -------------------------------------------
 
-class Pattern:
-    """A block's US bytes with its relocated bits masked out."""
+M32 = 0xFFFFFFFF
+WINDOW = 0x40000      # largest gap between located neighbours searched exhaustively
+SEARCH_LIMIT = 64     # whole-executable hits examined per block (more: undecidable)
+ANCHOR_GAP = 0x10000  # largest distance bridged by a neighbour anchor
+MAX_ROUNDS = 12       # place/check rounds before giving up on a fixpoint
+VERBOSE = False
 
-    def __init__(self, us, block):
-        o = block.us - us.image.vaddr
-        self.bytes = us.image.bytes[o:o + block.size]
-        mask = block.mask()
-        self.mask = None if mask == b"\xff" * block.size else int.from_bytes(mask, "little")
+
+class Pattern:
+    """A block's bytes with some bits masked out (relocated or unknown)."""
+
+    def __init__(self, data, mask):
+        self.bytes = data
+        size = len(data)
+        self.mask = None if mask == b"\xff" * size else int.from_bytes(mask, "little")
         if self.mask is not None:
-            self.value = int.from_bytes(self.bytes, "little") & self.mask
+            self.value = int.from_bytes(data, "little") & self.mask
         # The longest unmasked run, to search a whole executable quickly.
         best, best_start, run = 0, 0, None
         for i, v in enumerate(mask + b"\0"):
@@ -358,7 +382,13 @@ class Pattern:
                 if run is not None and i - run > best:
                     best, best_start = i - run, run
                 run = None
-        self.anchor = (best_start, self.bytes[best_start:best_start + best])
+        self.anchor = (best_start, data[best_start:best_start + best])
+
+    @classmethod
+    def of(cls, us, block):
+        """The block's US bytes with every relocated field's relocated bits masked."""
+        o = block.us - us.image.vaddr
+        return cls(us.image.bytes[o:o + block.size], block.mask())
 
     def equal(self, region, start, size):
         off = start - region.vaddr
@@ -398,171 +428,601 @@ def find_all(region, pat, block, lo, hi, limit):
 
 
 class Occupied:
-    """Region address ranges already given to blocks."""
+    """Region address ranges given to blocks (non-overlapping)."""
 
     def __init__(self):
-        self.starts, self.ends = [], []
+        self.starts, self.ends, self.owners = [], [], []
+
+    def overlapping(self, a, size):
+        out = []
+        j = bisect.bisect_left(self.starts, a + size) - 1
+        while j >= 0 and self.ends[j] > a:
+            out.append(self.owners[j])
+            j -= 1
+        return out
 
     def free(self, a, size):
-        i = bisect.bisect_right(self.starts, a)
-        if i < len(self.starts) and self.starts[i] < a + size:
-            return False
-        return not (i and self.ends[i - 1] > a)
+        return not self.overlapping(a, size)
 
-    def add(self, a, size):
+    def add(self, a, size, owner=None):
         i = bisect.bisect_right(self.starts, a)
         self.starts.insert(i, a)
         self.ends.insert(i, a + size)
+        self.owners.insert(i, owner)
+
+    def remove(self, a, owner=None):
+        i = bisect.bisect_left(self.starts, a)
+        while self.owners[i] is not owner:
+            i += 1
+        del self.starts[i], self.ends[i], self.owners[i]
 
 
-WINDOW = 0x40000  # largest gap between located neighbours searched exhaustively
+def field_ok(want, rtype, delta, field):
+    """Whether a relocated field agrees with its target's region displacement."""
+    if want is None:
+        return False
+    if delta is not None:
+        return want == delta
+    if rtype == R_MIPS_LO16:
+        return want & 0xFFFF == field
+    return want == 0 and field == 0  # a lone HI16 is only checkable unmoved
 
 
-def locate(us, region, blocks):
-    """Give each block a region address where its masked bytes occur.
+class Anchors:
+    """Region displacements known independently of a target's own votes.
 
-    The region links mostly the same objects in mostly the same order, but
-    with region code inserted and some objects moved, so:
-    1. blocks whose masked bytes occur exactly once in the executable are
-       placed there (those agreeing with a US-order neighbour first; no
-       two blocks may overlap);
-    2. the rest are tried at the displacement of their nearest located
-       US-order neighbours, then searched between those neighbours when they
-       bound a gap of at most WINDOW bytes (more than one hit there:
-       "ambiguous"), repeating until nothing more is placed."""
-    blocks.sort(key=lambda b: b.us)
-    for i, b in enumerate(blocks):
-        b.index = i
-    pats = [Pattern(us, b) for b in blocks]
-    lo, hi = region.vaddr, region.end
-    occupied = Occupied()
+    Points come from matched blocks (their whole US range) and from targets
+    that at least two blocks agree on. An address inside a matched block
+    takes that block's displacement; any other address takes the
+    displacement its nearest points below and above agree on, when they lie
+    at most ANCHOR_GAP apart."""
 
-    def place(b, r):
-        b.region = r
-        occupied.add(r, b.size)
+    def __init__(self, blocks, points):
+        spans = sorted((b.us, b.us + b.size, (b.region - b.us) & M32) for b in blocks)
+        starts = [s[0] for s in spans]
+        at = {}
+        for u, delta in points:
+            i = bisect.bisect_right(starts, u) - 1
+            if i >= 0 and spans[i][0] <= u < spans[i][1]:
+                continue  # inside a matched block: the block decides
+            at[u] = delta if at.get(u, delta) == delta else None
+        spans += [(u, u + 1, d) for u, d in at.items() if d is not None]
+        spans.sort()
+        self.spans = spans
+        self.starts = [s[0] for s in spans]
 
-    pins = []
-    for b, p in zip(blocks, pats):
-        if b.size >= 16 and len(p.anchor[1]) >= 12:
-            hits = find_all(region, p, b, lo, hi, 1)
-            if len(hits) == 1:
-                pins.append((b.index, hits[0] - b.us))
-    supported = set()
-    for (i, d), (j, e) in zip(pins, pins[1:]):
-        if d == e:
-            supported.update((i, j))
-    for i, d in sorted(pins, key=lambda t: (t[0] not in supported, -blocks[t[0]].size, t[0])):
-        b = blocks[i]
-        if occupied.free(b.us + d, b.size):
-            place(b, b.us + d)
-
-    ambiguous = set()
-    changed = True
-    while changed:
-        changed = False
-        nxt, following = None, [None] * len(blocks)
-        for b in reversed(blocks):
-            following[b.index] = nxt
-            if b.region is not None:
-                nxt = b
-        prev = None
-        for b, p in zip(blocks, pats):
-            if b.region is not None:
-                prev = b
-                continue
-            nb = following[b.index]
-            cands = []
-            for ref in (prev, nb):
-                if ref is not None:
-                    r = b.us + ref.region - ref.us
-                    if r not in cands and occupied.free(r, b.size) and p.equal(region, r, b.size):
-                        cands.append(r)
-            if not cands:
-                wlo = prev.region + prev.size if prev else lo
-                whi = nb.region if nb else hi
-                if 0 <= whi - wlo <= WINDOW:
-                    cands = [r for r in find_all(region, p, b, wlo, whi, 8) if occupied.free(r, b.size)]
-                    if len(cands) > 1:
-                        ambiguous.add(b.index)
-                        continue
-            if cands:
-                place(b, cands[0])
-                ambiguous.discard(b.index)
-                prev = b
-                changed = True
-    for i in ambiguous:
-        blocks[i].status = "ambiguous"
-
-# --- checking relocated fields ---------------------------------------------
-
-def check(us, region, blocks):
-    """Fix every target's region displacement and mark the blocks that match."""
-    located = sorted((b for b in blocks if b.region is not None), key=lambda b: b.us)
-    starts = [b.us for b in located]
-
-    def to_region(addr):
-        i = bisect.bisect_right(starts, addr) - 1
-        if i >= 0 and located[i].us <= addr < located[i].us + located[i].size:
-            return located[i].region + addr - located[i].us
+    def __call__(self, u):
+        if u is None:
+            return None
+        i = bisect.bisect_right(self.starts, u) - 1
+        if i >= 0 and self.spans[i][0] <= u < self.spans[i][1]:
+            return self.spans[i][2]
+        if i < 0 or i + 1 >= len(self.spans):
+            return None
+        below, above = self.spans[i], self.spans[i + 1]
+        if below[2] == above[2] and above[0] - below[1] <= ANCHOR_GAP:
+            return below[2]
         return None
 
-    resolved = {("func", b.unit, b.name): (b.region - b.us) & 0xFFFFFFFF
-                for b in located if b.kind == "code"}
-    votes = defaultdict(Counter)
-    observations = []
-    for b in located:
-        obs = []
+
+class Matcher:
+    """Places the US blocks in a region executable and judges them.
+
+    Placement is heuristic; the verdict is not. A block is matched only if
+    its bytes equal the region's outside relocated bits and every relocated
+    field resolves to its target's one region address (see check())."""
+
+    def __init__(self, us, region, blocks):
+        self.us, self.region = us, region
+        blocks.sort(key=lambda b: b.us)
+        for i, b in enumerate(blocks):
+            b.index = i
+            b.region, b.status = None, "missing"
+        self.blocks = blocks
+        self.pats = [Pattern.of(us, b) for b in blocks]
+        self.func = {("func", b.unit, b.name): b for b in blocks if b.kind == "code"}
+        self.own = {b.index: ("func", b.unit, b.name) for b in blocks if b.kind == "code"}
+        self.occupied = Occupied()
+        self.ambiguous = set()
+        self.moved = set()
+        self.searched = {}
+        self.unique_memo = {}
+        self.res, self.func_res, self.voters = {}, {}, {}
+        self.anchors = Anchors([], [])
+        self.located_us, self.located_starts = [], []
+        self.agree_refs = {}
+
+    # -- placement bookkeeping --
+
+    def place(self, b, r):
+        b.region = r
+        self.occupied.add(r, b.size, b)
+        self.ambiguous.discard(b.index)
+
+    def unplace(self, b):
+        self.occupied.remove(b.region, b)
+        b.region, b.status = None, "missing"
+
+    def to_region(self, addr):
+        i = bisect.bisect_right(self.located_starts, addr) - 1
+        if i >= 0:
+            b = self.located_us[i]
+            if b.us <= addr < b.us + b.size and b.region is not None:
+                return b.region + addr - b.us
+        return None
+
+    def observe(self, b, r):
+        """[(target, type, displacement or None, LO16 difference or None, US value)] at region address r."""
+        us, region = self.us, self.region
+        out = []
         for addr, rtype, ident, partner in b.fields:
-            raddr = b.region + addr - b.us
-            rpartner = to_region(partner) if partner is not None else None
-            u = field_value(us.image, us.gp, addr, rtype, partner)
-            r = field_value(region, region.gp, raddr, rtype, rpartner) if partner is None or rpartner is not None else None
-            if u is None or r is None:
-                # HI16/LO16 without a usable partner: compare what the field holds
-                obs.append((ident, rtype, None, (region.word(raddr) - us.image.word(addr)) & 0xFFFF))
-                continue
-            delta = (r - u) & 0xFFFFFFFF
-            obs.append((ident, rtype, delta, None))
-            votes[ident][delta] += 1
-        observations.append((b, obs))
-    for ident, counter in votes.items():
-        if ident in resolved:
-            continue
-        top = counter.most_common(2)
-        if len(top) == 1 or top[0][1] > top[1][1]:
-            resolved[ident] = top[0][0]
-    by_ident = {("func", b.unit, b.name): b for b in located if b.kind == "code"}
-    distrusted = set()
-    for b, obs in observations:
-        failing = set()
-        for ident, rtype, delta, field in obs:
-            want = resolved.get(ident)
-            if want is None:
-                ok = False
-            elif delta is not None:
-                ok = want == delta
-            elif rtype == R_MIPS_LO16:
-                ok = want & 0xFFFF == field
+            raddr = r + addr - b.us
+            if partner is None:
+                rpartner = None
+            elif b.us <= partner < b.us + b.size:
+                rpartner = r + partner - b.us
             else:
-                ok = want == 0 and field == 0  # a lone HI16 is only checkable unmoved
-            if not ok:
-                failing.add(ident)
-        b.status = "relocation" if failing else "matched"
-        # A block that only disagrees about where one located function is,
-        # pointing into the executable, casts doubt on that function's place.
-        if len(failing) == 1:
-            ident = next(iter(failing))
-            target = by_ident.get(ident)
-            if target is not None and any(
-                    i == ident and d is not None and region.vaddr <= (target.us + d) & 0xFFFFFFFF < region.end
-                    for i, _, d, _ in obs):
-                distrusted.add(ident)
-    for ident in distrusted:
-        by_ident[ident].status = "relocation"
-    for b in blocks:
-        if b.region is None and b.status != "ambiguous":
-            b.status = "missing"
-    return resolved
+                rpartner = self.to_region(partner)
+            u = field_value(us.image, us.gp, addr, rtype, partner)
+            v = field_value(region, region.gp, raddr, rtype, rpartner) \
+                if partner is None or rpartner is not None else None
+            if u is None or v is None:
+                # HI16/LO16 without a usable partner: compare what the field holds
+                out.append((ident, rtype, None, (region.word(raddr) - us.image.word(addr)) & 0xFFFF, u))
+            else:
+                out.append((ident, rtype, (v - u) & M32, None, u))
+        return out
+
+    def interior(self, ident, u):
+        """A reference into (not to the entry of) a function that has no
+        region address: the function differs, so its labels are unknown."""
+        f = self.func.get(ident)
+        return f is not None and ident not in self.func_res and u != f.us
+
+    def target_for(self, b, ident, r, u=None):
+        """A target's region displacement as far as judging block b at r goes.
+
+        b's own function moves with b; a target only b votes for counts as
+        unresolved (b cannot vouch for itself), as does a label inside a
+        function without a region address."""
+        if self.own.get(b.index) == ident:
+            return (r - b.us) & M32, True
+        if ident in self.func_res:
+            return self.func_res[ident], True
+        if self.interior(ident, u):
+            return None, False
+        want = self.res.get(ident)
+        if want is None or not self.voters.get(ident, set()) - {b.index}:
+            return None, False
+        return want, True
+
+    def consistent(self, b, r):
+        """(ok, evidence) for block b at region address r.
+
+        ok: every field to a target with independent evidence agrees with
+        it, and fields to the same other target agree with each other.
+        evidence: how many fields agree with independent evidence."""
+        seen, evidence = {}, 0
+        for ident, rtype, delta, field, u in self.observe(b, r):
+            want, _ = self.target_for(b, ident, r, u)
+            if want is not None:
+                if not field_ok(want, rtype, delta, field):
+                    return False, 0
+                evidence += self.own.get(b.index) != ident
+            elif delta is not None:
+                if seen.setdefault(ident, delta) != delta:
+                    return False, 0
+                evidence += self.anchors(u) == delta and not self.interior(ident, u)
+        return True, evidence
+
+    def predicted(self, b):
+        """b's pattern with the fields of independently resolved targets filled in."""
+        pat = self.pats[b.index]
+        data, mask = bytearray(pat.bytes), bytearray(b.mask())
+        us, region = self.us, self.region
+        for addr, rtype, ident, partner in b.fields:
+            off = addr - b.us
+            if off < 0 or off + 4 > b.size or rtype == R_MIPS_PC16 or self.own.get(b.index) == ident:
+                continue
+            u = field_value(us.image, us.gp, addr, rtype, partner)
+            want, _ = self.target_for(b, ident, 0, u)
+            if want is None or u is None:
+                continue
+            v = (u + want) & M32
+            if rtype == R_MIPS_26:
+                bits = (v >> 2) & 0x03FFFFFF
+            elif rtype == R_MIPS_32:
+                bits = v
+            elif rtype == R_MIPS_GPREL16:
+                g = (v - region.gp) & M32
+                if not (g < 0x8000 or g >= 0xFFFF8000):
+                    continue
+                bits = g & 0xFFFF
+            elif rtype == R_MIPS_LO16:
+                bits = v & 0xFFFF
+            else:
+                bits = ((v + 0x8000) >> 16) & 0xFFFF
+            fm = FIELD_MASK[rtype]
+            word = (int.from_bytes(data[off:off + 4], "little") & ~fm & M32) | (bits & fm)
+            data[off:off + 4] = word.to_bytes(4, "little")
+            mask[off:off + 4] = b"\xff\xff\xff\xff"
+        return Pattern(bytes(data), bytes(mask))
+
+    def neighbours(self, b):
+        prev = next((self.blocks[j] for j in range(b.index - 1, -1, -1) if self.blocks[j].region is not None), None)
+        nxt = next((self.blocks[j] for j in range(b.index + 1, len(self.blocks))
+                    if self.blocks[j].region is not None), None)
+        return prev, nxt
+
+    def strong(self, b):
+        """Whether b's unmasked bytes alone identify it (as for pin())."""
+        return b.size >= 16 and len(self.pats[b.index].anchor[1]) >= 12
+
+    # -- placement rules --
+
+    def pin(self):
+        """Blocks whose masked bytes occur exactly once in the executable."""
+        region, blocks = self.region, self.blocks
+        pins = []
+        for b, p in zip(blocks, self.pats):
+            if b.size >= 16 and len(p.anchor[1]) >= 12:
+                hits = find_all(region, p, b, region.vaddr, region.end, 1)
+                if len(hits) == 1:
+                    pins.append((b.index, hits[0] - b.us))
+        supported = set()
+        for (i, d), (j, e) in zip(pins, pins[1:]):
+            if d == e:
+                supported.update((i, j))
+        for i, d in sorted(pins, key=lambda t: (t[0] not in supported, -blocks[t[0]].size, t[0])):
+            b = blocks[i]
+            if self.occupied.free(b.us + d, b.size):
+                self.place(b, b.us + d)
+
+    def neighbour_pass(self):
+        """Unplaced blocks at their US-order neighbours' displacement, or alone in the gap between them."""
+        region, blocks = self.region, self.blocks
+        lo, hi = region.vaddr, region.end
+        placed_any = False
+        changed = True
+        while changed:
+            changed = False
+            nxt, following = None, [None] * len(blocks)
+            for b in reversed(blocks):
+                following[b.index] = nxt
+                if b.region is not None:
+                    nxt = b
+            prev = None
+            for b, p in zip(blocks, self.pats):
+                if b.region is not None:
+                    prev = b
+                    continue
+                nb = following[b.index]
+                cands = []
+                for ref in (prev, nb):
+                    if ref is not None:
+                        r = b.us + ref.region - ref.us
+                        if r not in cands and self.occupied.free(r, b.size) and p.equal(region, r, b.size):
+                            cands.append(r)
+                if not cands:
+                    wlo = prev.region + prev.size if prev else lo
+                    whi = nb.region if nb else hi
+                    if 0 <= whi - wlo <= WINDOW:
+                        cands = [r for r in find_all(region, p, b, wlo, whi, 8) if self.occupied.free(r, b.size)]
+                        if len(cands) > 1:
+                            # Several copies in the gap: keep the one whose
+                            # relocations agree with independent evidence.
+                            good = [r for r in cands if self.consistent(b, r)[1] > 0]
+                            if len(good) != 1:
+                                self.ambiguous.add(b.index)
+                                continue
+                            cands = good
+                if cands:
+                    self.place(b, cands[0])
+                    prev = b
+                    changed = placed_any = True
+        return placed_any
+
+    def search(self):
+        """Search the whole executable for each unmatched block, its pattern
+        completed with the targets already resolved, and place it at the only
+        candidate whose relocations agree (preferring the neighbour gap)."""
+        region = self.region
+        changed = False
+        for b in self.blocks:
+            if b.status == "matched" or (b.region is not None and b.index in self.moved):
+                continue
+            pred = self.predicted(b)
+            if len(pred.anchor[1]) < 4:
+                continue
+            key = (pred.bytes, pred.mask, b.region)
+            if self.searched.get(b.index) == key:
+                continue
+            self.searched[b.index] = key
+            hits = find_all(region, pred, b, region.vaddr, region.end, SEARCH_LIMIT)
+            if len(hits) > SEARCH_LIMIT:
+                continue
+            cands = []
+            for r in hits:
+                if r == b.region:
+                    continue
+                over = [o for o in self.occupied.overlapping(r, b.size) if o is not b]
+                # Matched blocks and blocks already moved stay put, so
+                # placements cannot chase each other forever.
+                if any(o.status == "matched" or o.index in self.moved for o in over):
+                    continue
+                ok, evidence = self.consistent(b, r)
+                if ok:
+                    cands.append((r, evidence, over))
+            strong = self.strong(b)
+            pick = None
+            if len(cands) == 1:
+                pick = cands[0]
+            elif cands:
+                prev, nxt = self.neighbours(b)
+                wlo = prev.region + prev.size if prev else region.vaddr
+                whi = nxt.region if nxt else region.end
+                inside = [c for c in cands if wlo <= c[0] and c[0] + b.size <= whi]
+                if len(inside) == 1:
+                    pick = inside[0]
+            if pick is not None and (pick[1] > 0 or strong):
+                for o in pick[2]:
+                    self.unplace(o)
+                if b.region is not None:
+                    self.unplace(b)
+                self.place(b, pick[0])
+                self.moved.add(b.index)
+                changed = True
+            elif b.region is None and len(cands) > 1:
+                self.ambiguous.add(b.index)
+        return changed
+
+    def move_functions(self, obs):
+        """Place each function where most otherwise consistent references put it.
+
+        A reference counts for address A only if the function's masked bytes
+        occur at A and every other field of the referring block agrees with
+        its target (or points at a copy of its target function). A function
+        moves only if more blocks refer to A than to its current place."""
+        region, res = self.region, self.res
+        implied = defaultdict(lambda: defaultdict(set))
+        for b in self.blocks:
+            if b.region is None:
+                continue
+            o = obs[b.index]
+            per = defaultdict(set)
+            for ident, _, delta, _, _ in o:
+                if ident[0] == "func" and ident != self.own.get(b.index):
+                    per[ident].add(delta)
+            for ident, deltas in per.items():
+                f = self.func.get(ident)
+                if f is None or len(deltas) != 1 or None in deltas:
+                    continue
+                a = (f.us + next(iter(deltas))) & M32
+                if a == f.region or a % 4 or not self.pats[f.index].equal(region, a, f.size):
+                    continue
+                credible = True
+                for i2, rt, d2, f2, _ in o:
+                    if i2 == ident:
+                        continue
+                    want = res.get(i2)
+                    if want is None or field_ok(want, rt, d2, f2):
+                        continue
+                    g = self.func.get(i2)
+                    if g is not None and d2 is not None and \
+                            self.pats[g.index].equal(region, (g.us + d2) & M32, g.size):
+                        continue
+                    credible = False
+                    break
+                if credible:
+                    implied[ident][a].add(b.index)
+        changed = False
+        for ident in sorted(implied, key=lambda i: self.func[i].us):
+            f = self.func[ident]
+            if f.index in self.moved:
+                continue
+            ranked = sorted(implied[ident].items(), key=lambda kv: (-len(kv[1]), kv[0]))
+            a, refs = ranked[0]
+            if len(ranked) > 1 and len(ranked[1][1]) == len(refs):
+                continue
+            if len(refs) <= len(self.agree_refs.get(ident, ())):
+                continue
+            over = [o for o in self.occupied.overlapping(a, f.size) if o is not f]
+            if any(o.status == "matched" or o.index in self.moved for o in over):
+                continue
+            for o in over:
+                self.unplace(o)
+            if f.region is not None:
+                self.unplace(f)
+            self.place(f, a)
+            self.moved.add(f.index)
+            changed = True
+        return changed
+
+    # -- judging --
+
+    def vote(self, located, obs, idents_u, res):
+        """Non-function targets: the displacement most blocks agree on.
+
+        A block votes for a target only if all its fields to that target
+        agree and (once a first resolution exists) its fields to every other
+        target agree with that target's resolution or are unresolved. A tie
+        is broken by an independent anchor, else the target stays unresolved."""
+        votes = defaultdict(lambda: defaultdict(set))
+        for b in located:
+            o = obs[b.index]
+            failing = set()
+            if res is not None:
+                for ident, rtype, delta, field, _ in o:
+                    want = res.get(ident)
+                    if want is not None and not field_ok(want, rtype, delta, field):
+                        failing.add(ident)
+            per = defaultdict(set)
+            for ident, _, delta, _, u in o:
+                if ident not in self.func_res and not self.interior(ident, u):
+                    per[ident].add(delta)
+            for ident, deltas in per.items():
+                if len(deltas) == 1 and None not in deltas and failing <= {ident}:
+                    votes[ident][next(iter(deltas))].add(b.index)
+        resolved, voters = dict(self.func_res), {}
+        for ident, by_delta in votes.items():
+            ranked = sorted(by_delta.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+            top = [d for d, v in ranked if len(v) == len(ranked[0][1])]
+            if len(top) > 1:
+                anchored = {self.anchors(u) for u in idents_u.get(ident, ())} - {None}
+                if len(anchored) != 1 or next(iter(anchored)) not in top:
+                    continue
+                top = [next(iter(anchored))]
+            resolved[ident] = top[0]
+            voters[ident] = by_delta[top[0]]
+        return resolved, voters
+
+    def byte_unique(self, b, skip):
+        """Whether b's place is the only one in the executable where its bytes
+        and its independently resolved relocations fit."""
+        key = (b.index, b.region, frozenset(skip))
+        if key not in self.unique_memo:
+            pred = self.predicted(b)
+            ok = False
+            if len(pred.anchor[1]) >= 4:
+                hits = find_all(self.region, pred, b, self.region.vaddr, self.region.end, SEARCH_LIMIT)
+                ok = [r for r in hits if self.consistent(b, r)[0]] == [b.region]
+            self.unique_memo[key] = ok
+        return self.unique_memo[key]
+
+    def check(self):
+        """Fix every target's region displacement and judge every block.
+
+        * a located function's target is its located address;
+        * any other target takes the displacement most credible blocks
+          agree on (vote());
+        * a block is matched if every field agrees with its target; a field
+          whose target only this block refers to cannot be checked, so a
+          block relying on such a target that contradicts the independent
+          anchor displacement is unconfirmed unless its own bytes identify
+          it (strong()), it is the only place in the executable that fits
+          (byte_unique()), a credible block refers to it there, or (data)
+          it continues a matched piece of its section (contiguous());
+        * a field into a function without a region address (other than its
+          entry) cannot be checked either: the block is dangling;
+        * a located function is distrusted (relocation) when at least as
+          many otherwise matching blocks point at another copy of it in the
+          executable as at its place."""
+        region = self.region
+        located = [b for b in self.blocks if b.region is not None]
+        self.located_us = located
+        self.located_starts = [b.us for b in located]
+        obs = {b.index: self.observe(b, b.region) for b in located}
+        self.func_res = {self.own[b.index]: (b.region - b.us) & M32 for b in located if b.kind == "code"}
+        idents_u = defaultdict(set)
+        for o in obs.values():
+            for ident, _, _, _, u in o:
+                if u is not None:
+                    idents_u[ident].add(u)
+        matched_before = [b for b in located if b.status == "matched"]
+        self.anchors = Anchors(matched_before, [])
+        res, voters = self.vote(located, obs, idents_u, None)
+        for _ in range(10):
+            self.res, self.voters = res, voters
+            points = [(u, res[i]) for i, v in voters.items() if len(v) >= 2 for u in idents_u[i]]
+            self.anchors = Anchors(matched_before, points)
+            nres, nvoters = self.vote(located, obs, idents_u, res)
+            if nres == res and nvoters == voters:
+                break
+            res, voters = nres, nvoters
+        self.res, self.voters = res, voters
+
+        failing_of, unconfirmed_of = {}, {}
+        agree, disagree = defaultdict(set), defaultdict(set)
+        for b in located:
+            failing, unconfirmed = set(), set()
+            for ident, rtype, delta, field, u in obs[b.index]:
+                want = res.get(ident)
+                if self.interior(ident, u) or not field_ok(want, rtype, delta, field):
+                    failing.add(ident)
+                elif ident not in self.func_res and not voters.get(ident, set()) - {b.index} \
+                        and self.anchors(u) not in (None, want):
+                    unconfirmed.add(ident)
+            failing_of[b.index], unconfirmed_of[b.index] = failing, unconfirmed
+            for ident, _, delta, _, _ in obs[b.index]:
+                if ident in self.func_res and ident != self.own.get(b.index) and failing <= {ident}:
+                    f = self.func[ident]
+                    if ident not in failing:
+                        agree[ident].add(b.index)
+                    elif delta is not None and self.pats[f.index].equal(region, (f.us + delta) & M32, f.size):
+                        disagree[ident].add(b.index)
+        self.agree_refs = agree
+        for b in located:
+            failing = failing_of[b.index]
+            if failing:
+                unlocated = all(i[0] == "func" and i not in self.func_res for i in failing)
+                b.status = "dangling" if unlocated else "relocation"
+            elif unconfirmed_of[b.index] and not self.strong(b) and not agree.get(self.own.get(b.index)) \
+                    and not self.byte_unique(b, unconfirmed_of[b.index]):
+                b.status = "unconfirmed"
+            else:
+                b.status = "matched"
+        self.contiguous(located)
+        for ident, refs in disagree.items():
+            if len(refs) >= len(agree.get(ident, ())):
+                self.func[ident].status = "relocation"
+        for b in self.blocks:
+            if b.region is None:
+                b.status = "ambiguous" if b.index in self.ambiguous else "missing"
+        return obs
+
+    def contiguous(self, located):
+        """An unconfirmed data piece is matched when it continues a matched
+        piece of the same US section at the same displacement: the section
+        is one unit of the link, so its place is fixed by that piece."""
+        blocks = self.blocks
+        changed = True
+        while changed:
+            changed = False
+            for b in located:
+                if b.status != "unconfirmed" or b.kind == "code":
+                    continue
+                for j in (b.index - 1, b.index + 1):
+                    if not 0 <= j < len(blocks):
+                        continue
+                    n = blocks[j]
+                    first, second = (n, b) if j < b.index else (b, n)
+                    if n.status == "matched" and n.name == b.name and n.unit == b.unit \
+                            and first.us + first.size == second.us \
+                            and n.region is not None and n.region - n.us == b.region - b.us:
+                        b.status = "matched"
+                        changed = True
+                        break
+
+    def run(self):
+        self.pin()
+        self.neighbour_pass()
+        for n in range(MAX_ROUNDS):
+            obs = self.check()
+            self.log(f"round {n}")
+            changed = self.move_functions(obs)
+            if changed:
+                self.check()
+            changed |= self.search()
+            changed |= self.neighbour_pass()
+            if not changed:
+                break
+        self.check()
+        self.classify()
+        self.log("final")
+
+    def log(self, what):
+        if VERBOSE:
+            st = Counter((b.kind, b.status) for b in self.blocks)
+            print(f"  {what}:", ", ".join(f"{k} {s} {n}" for (k, s), n in sorted(st.items())), file=sys.stderr)
+
+    def classify(self):
+        """Split unplaced blocks into absent (masked bytes nowhere in the
+        executable) and unplaced (they occur, but no place is justified)."""
+        region = self.region
+        for b in self.blocks:
+            if b.status == "missing":
+                hits = find_all(region, self.pats[b.index], b, region.vaddr, region.end, 0)
+                b.status = "unplaced" if hits else "absent"
 
 
 # --- report ----------------------------------------------------------------
@@ -650,8 +1110,7 @@ def load_region(root, serial):
 
 def measure(us, region, serial):
     blocks, unit_data = build_blocks(us)
-    locate(us, region, blocks)
-    check(us, region, blocks)
+    Matcher(us, region, blocks).run()
     return blocks, make_report(us, serial, blocks, unit_data)
 
 
@@ -674,15 +1133,21 @@ def summary(serial, blocks, report):
           f"{m['matched_code']}/{m['total_code']} code bytes ({m['matched_code_percent']:.2f}%), "
           f"{m['matched_data']}/{m['total_data']} data bytes ({m['matched_data_percent']:.2f}%)")
     st = Counter((b.kind, b.status) for b in blocks)
-    print("   ", ", ".join(f"{k} {s}: {n}" for (k, s), n in sorted(st.items())))
+    size = Counter()
+    for b in blocks:
+        size[(b.kind, b.status)] += b.size
+    print("   ", ", ".join(f"{k} {s}: {n} ({size[(k, s)]} B)" for (k, s), n in sorted(st.items())))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("serials", nargs="*", help="regions to measure (default: every config/*/region.json)")
+    ap.add_argument("-v", "--verbose", action="store_true", help="print each round's counts")
     ap.add_argument("--self-test", action="store_true",
                     help="measure the US executable itself; everything must match in place")
     args = ap.parse_args()
+    global VERBOSE
+    VERBOSE = args.verbose
     us = USBuild(ROOT)
     if args.self_test:
         blocks, report = measure(us, us.image, US_SERIAL)

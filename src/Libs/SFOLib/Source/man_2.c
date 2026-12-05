@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/man: 6 files, 00384A00-00385240
+ * Libs/SFOLib/Source/man: 7 files, 00384A00-00385330
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -422,7 +422,7 @@ extern "C" V_00385130 cMan_GetGun2ndHandOrient(Weapon_00385130* w)
     return v;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00385130(void) {}
+static inline void merge_flush_func_00385130(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00385130 */
 
@@ -456,7 +456,7 @@ V4 cMan_GetGun2ndHand(S_3851C0* s) {
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003851C0(void) {}
+static inline void merge_flush_func_003851C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003851C0 */
 
@@ -498,7 +498,12 @@ struct cMatrix {
     void SetZAxisW(const cVector& v) { SetZAxis(v); } /* one inline level deeper, as retail's schedule needs */
 } __attribute__((aligned(16)));
 struct cMan;
+#if 0 /* merge_units */
 extern "C" void cMan_GetGunBarrelMatrix_WithoutFlippingAxes(cMan* m, cMatrix* out, int hand);
+#endif /* merge_units */
+extern "C" void cMan_GetGunBarrelMatrix_WithoutFlippingAxes(...); /* merge_units */
+#define cMan_GetGunBarrelMatrix_WithoutFlippingAxes(a0, a1, a2) (cMan_GetGunBarrelMatrix_WithoutFlippingAxes((cMan *)(a0), (cMatrix *)(a1), (int)(a2))) /* merge_units */
+
 
 extern "C" cMatrix cMan_GetGunBarrelMatrix(cMan* self, int hand)
 {
@@ -512,6 +517,32 @@ extern "C" cMatrix cMan_GetGunBarrelMatrix(cMan* self, int hand)
     gunMat_WorldSpace.SetZAxisW(y);
     return gunMat_WorldSpace;
 }
+#undef cMan_GetGunBarrelMatrix_WithoutFlippingAxes /* merge_units */
 static inline void merge_flush_func_00385240(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00385240 */
+
+/* merge_units: begin func_00385330 */
+#pragma push /* merge_units */
+/* Result block filled by cMan_GetGunBarrelMatrix_WithoutFlippingAxes; the quadword at +0x30 is returned. */
+typedef struct Result385 {
+    char pad[0x30];
+    Q value;
+} Result385;
+
+#if 0 /* merge_units */
+extern void cMan_GetGunBarrelMatrix_WithoutFlippingAxes(void* src, Result385* out);
+#endif /* merge_units */
+#define cMan_GetGunBarrelMatrix_WithoutFlippingAxes(a0, a1) (cMan_GetGunBarrelMatrix_WithoutFlippingAxes((void *)(a0), (Result385 *)(a1))) /* merge_units */
+
+
+/* Computes a result block from src and copies its quadword at +0x30 to out. */
+void cMan_GetGunBarrelEnd(Q* out, void* src) {
+    Result385 result;
+    cMan_GetGunBarrelMatrix_WithoutFlippingAxes(src, &result);
+    *out = result.value;
+}
+#undef cMan_GetGunBarrelMatrix_WithoutFlippingAxes /* merge_units */
+static inline void merge_flush_func_00385330(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00385330 */

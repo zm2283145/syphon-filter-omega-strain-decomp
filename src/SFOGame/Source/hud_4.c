@@ -1,13 +1,64 @@
 /*
- * SFOGame/Source/hud: 6 files, 002429F0-00242E40
+ * SFOGame/Source/hud: 7 files, 00242900-002429F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_00242900 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "types.h"
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+
+
+struct VC00242900 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(...); };
+extern "C" {
+int cGameSystem_PauseGame(...);                            
+int cJoystick_Debounce(...);                               
+int Gui_Manager(...);                                
+void **Gui_Canvas(...);                             
+int GuiManager_FindOpenGui(...);                        
+extern char g_Game;
+extern unsigned char D_004FFBB7;
+extern char D_0055A300;
+}
+#pragma push
+#pragma opt_common_subs off
+extern "C" void cHud_DeactivateObjectiveMenu(char * arg0) {
+    int temp_v0;
+    int temp_v0_3;
+    void **temp_v0_2;
+    void **temp_v0_4;
+
+    if (F_(arg0, 0x6A8, unsigned char) != 0) {
+        temp_v0 = GuiManager_FindOpenGui(Gui_Manager(), "GuiStartMenu");
+        if (temp_v0 != 0) {
+            temp_v0_2 = Gui_Canvas();
+            ((VC00242900 *)(temp_v0_2))->v24(temp_v0);
+        }
+        temp_v0_3 = GuiManager_FindOpenGui(Gui_Manager(), "GuiStartMenuBackdrop");
+        if (temp_v0_3 != 0) {
+            temp_v0_4 = Gui_Canvas();
+            ((VC00242900 *)(temp_v0_4))->v24(temp_v0_3);
+        }
+        cJoystick_Debounce(&D_0055A300);
+        if (D_004FFBB7 != 0) {
+            cGameSystem_PauseGame(&g_Game, 0);
+        }
+        F_(arg0, 0x6A8, unsigned char) = 0U;
+    }
+}
+#pragma pop
+static inline void merge_flush_func_00242900(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00242900 */
+
 /* merge_units: begin func_002429F0 */
 #pragma push /* merge_units */
 #include "vslot_pad.h"
-#include "types.h"
 
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
@@ -19,17 +70,41 @@ public:
     VPAD16(a) VPAD4(b) VPAD2(c) VPAD1(d) virtual void s23(void* x, int y);
 };
 extern "C" {
+#if 0 /* merge_units */
 void* Gui_Manager(void);
+#endif /* merge_units */
+#define Gui_Manager() ((void *)Gui_Manager()) /* merge_units */
+
+#if 0 /* merge_units */
 Mgr2427* Gui_Canvas(void);
+#endif /* merge_units */
+#define Gui_Canvas() ((Mgr2427 *)Gui_Canvas()) /* merge_units */
+
 void* GuiManager_OpenGui(void* a, void* b, void* c);
+#if 0 /* merge_units */
 void cGameSystem_PauseGame(void* p, int v);
+#endif /* merge_units */
+#define cGameSystem_PauseGame(a0, a1) ((void)cGameSystem_PauseGame((void *)(a0), (int)(a1))) /* merge_units */
+
 void cHud_DeactivateMap(Obj2426* s);
 int Hud_IsGuiFocused(Obj2426* s);
+#if 0 /* merge_units */
 void cJoystick_Debounce(void* p);
+#endif /* merge_units */
+#define cJoystick_Debounce(a0) ((void)cJoystick_Debounce((void *)(a0))) /* merge_units */
+
 void GuiGameScreen_ActivateWeaponSelect(void* p, int v);
 void cHeadSet_Record(int v);
+#if 0 /* merge_units */
 extern char g_Game[];
+#endif /* merge_units */
+#define g_Game ((char*)&g_Game) /* merge_units */
+
+#if 0 /* merge_units */
 extern char D_0055A300[];
+#endif /* merge_units */
+#define D_0055A300 ((char*)&D_0055A300) /* merge_units */
+
 extern char D_004A7260[];
 extern char D_004A7248[];
 }
@@ -51,7 +126,13 @@ extern "C" void cHud_ActivateObjectiveMenu(Obj2426* s) {
     s->b6A8 = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002429F0(void) {}
+#undef Gui_Manager /* merge_units */
+#undef Gui_Canvas /* merge_units */
+#undef cGameSystem_PauseGame /* merge_units */
+#undef cJoystick_Debounce /* merge_units */
+#undef g_Game /* merge_units */
+#undef D_0055A300 /* merge_units */
+static inline void merge_flush_func_002429F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002429F0 */
 
@@ -65,7 +146,7 @@ void cHud_Message(C1Hud_242B* h, void* item)
         cInfoBar_AddMessage(h->list, item, h->owner, 1, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00242B00(void) {}
+static inline void merge_flush_func_00242B00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00242B00 */
 
@@ -90,22 +171,21 @@ void cMessage_ctor_cMessageNameR(Msg_242B40* m, void* type);
 void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_242B40* m, int b, int c);
 #endif /* merge_units */
 void cNetObj_SendMessage_int_cMessageR_int_int(int, void*, int, int); /* merge_units */
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) (cNetObj_SendMessage_int_cMessageR_int_int((a0), (void *)(a1), (a2), (a3))) /* merge_units */
 
-#if 0 /* merge_units */
+
 void* cMessage_dtor(void* m, short flags);
-#endif /* merge_units */
-void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
 void std_list_tCalloutPtr_begin(It_242B40* out, char* l);
 #endif /* merge_units */
 void std_list_tCalloutPtr_begin(); /* merge_units */
+
 
 void std_list_tCalloutPtr_end_void(It_242B40* out, char* l);
 void cLListIterator_tCalloutPtr_ctor(It_242B40* out, It_242B40* in);
@@ -174,10 +254,9 @@ int cHud_ClearCallout(char* o, int* key, int id, signed char flag, int send)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00242B40(void) {}
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */
-#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_00242B40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00242B40 */
 
@@ -220,16 +299,19 @@ extern void cMessage_ctor_cMessageNameR(Msg_242E40* m, void* type);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 extern char* strncpy(char*, const char*, unsigned int);
 #if 0 /* merge_units */
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_242E40* m, int b, int c);
 #endif /* merge_units */
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) (cNetObj_SendMessage_int_cMessageR_int_int((a0), (void *)(a1), (a2), (a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 void cHud_SetCalloutLabel(int a0, int* a1, float f0, float f1, char* key, int a3, signed char c0, signed char c1, int send)

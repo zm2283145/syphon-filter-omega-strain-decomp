@@ -246,6 +246,27 @@ class PinnedPrototypeTests(unittest.TestCase):
         d = chunk("func_00100030", "extern int h2(int n);\nint k2(void) { return h2(2); }\n")
         self.assertIn("void h2(int n)", self.synth([c, d]))
 
+    def test_prototypes_with_other_parameter_counts_share_a_variadic_declaration(self):
+        a = chunk("func_00100000", "typedef struct S S;\nextern S* h(S* p, int n);\n"
+                  "S* g(S* p) { return h(p, 1); }\n")
+        b = chunk("func_00100010", "extern void h(void* p);\nvoid k(void* p) { h(p); }\n")
+        c = chunk("func_00100020", "extern int h(void);\nint m(void) { return h(); }\n")
+        blocks = self.synth([a, b, c]).split("/* merge_units: begin ")
+        self.assertIn("void* h(...); /* merge_units */\n"
+                      "#define h(a0, a1) ((S *)h((S *)(a0), (int)(a1))) /* merge_units */\n", blocks[1])
+        self.assertIn("#define h(a0) ((void)h((void *)(a0))) /* merge_units */\n", blocks[2])
+        self.assertIn("#define h() ((int)h()) /* merge_units */\n", blocks[3])
+        self.assertNotIn("void* h(...)", blocks[2] + blocks[3])
+
+    def test_loose_proto_needs_word_parameters_and_results(self):
+        sig = lambda t: mu.proto_sig("h", t.split())
+        self.assertIsNone(mu.loose_proto("h", [sig("int h ( int )"), sig("int h ( int , int )")[:2] + (True,)]))
+        self.assertIsNone(mu.loose_proto("h", [sig("int h ( int )"), sig("int h ( int )")]))
+        self.assertIsNone(mu.loose_proto("h", [sig("int h ( short )"), sig("int h ( int , int )")]))
+        self.assertIsNone(mu.loose_proto("h", [sig("float h ( int )"), sig("int h ( int , int )")]))
+        self.assertEqual(mu.loose_proto("h", [sig("void h ( int )"), sig("char * h ( int , int )")]),
+                         "char * h ( ... )".split())
+
     def test_void_upgrade_skips_operator_prototypes(self):
         a = chunk("func_00100000", "#pragma cplusplus on\n"
                   "inline void* operator new(unsigned int, void* p) { return p; }\n"

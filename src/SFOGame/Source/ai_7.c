@@ -1,10 +1,11 @@
 /*
- * main/ai: range (3 files, 0016A0A0-0016A550)
+ * SFOGame/Source/ai: 4 files, 0016A0A0-0016A580
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* headers shared by the blocks below */
+/* merge_units: begin func_0016A0A0 */
+#pragma push /* merge_units */
 #include "types.h"
 #pragma push
 #pragma cplusplus on
@@ -14,8 +15,6 @@
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
 
-/* merge_units: begin func_0016A0A0 */
-#pragma push /* merge_units */
 #pragma cplusplus on
 struct P_A0A0 { char pad[0x1C]; void* data; };
 extern "C" {
@@ -31,7 +30,12 @@ extern char D_0049C650[];
 extern char D_0049C648[];
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 int NetCreateObject(int* out, int a, int b, int c, int d, int e, int f, void* g, char* h, int i);
+#if 0 /* merge_units */
 int NetGetObject(P_A0A0** out, int id);
+#endif /* merge_units */
+int NetGetObject(...); /* merge_units */
+#define NetGetObject(a0, a1) (NetGetObject((P_A0A0 * *)(a0), (int)(a1))) /* merge_units */
+
 }
 /* 0x100-byte relation matrix, allocated through a class operator new
    (lock/unlock written out rather than AllocGuard). The non-POD
@@ -88,7 +92,8 @@ extern "C" void cTeam_TeamNetCreate(void)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0016A0A0(void) {}
+#undef NetGetObject /* merge_units */
+static inline void merge_flush_func_0016A0A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016A0A0 */
 
@@ -116,7 +121,7 @@ extern "C" void cTeam_TeamDeleteCallback(void)
     D_005723C8 = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0016A450(void) {}
+static inline void merge_flush_func_0016A450(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016A450 */
 
@@ -126,6 +131,7 @@ static inline void merge_flush_func_0016A450(void) {}
 extern char D_005723C8[];
 #endif /* merge_units */
 #define D_005723C8 ((char*)&D_005723C8) /* merge_units */
+
 
 
 void cTeam_TeamUpdateCallback(void) {
@@ -142,8 +148,47 @@ L0016A568:;
     goto ret;
 ret:;
 }
-#undef D_005723C8 /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0016A550(void) {}
+#undef D_005723C8 /* merge_units */
+static inline void merge_flush_func_0016A550(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016A550 */
+
+/* merge_units: begin func_0016A580 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct P_A580 { char pad[0x1C]; void* data; };
+extern "C" {
+#if 0 /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+int NetGetObject(P_A580** out);
+#endif /* merge_units */
+#define NetGetObject(a0) (NetGetObject((P_A580 * *)(a0))) /* merge_units */
+
+}
+#pragma define_section REENT_DTOR ".dtors_drop" far_absolute RX
+struct Reent_A580 { Reent_A580() { if (!D_005723C8) D_005723C8 = 1; } __declspec(weak) __declspec(REENT_DTOR) ~Reent_A580() { D_005723C8 = 0; } };
+extern "C" void cTeam_TeamCreationCallback(void)
+{
+    Reent_A580 r;
+    {
+        P_A580* p;
+        if (!NetGetObject(&p)) {
+            void* old = D_004EE620;
+            void* nv = p->data;
+            if (old && !D_004EE628) {
+                AllocGuard g;
+                cMemMan_Deallocate(0, old, D_0049C800, 0x1FE);
+            }
+            D_004EE620 = nv;
+            D_004EE628 = 1;
+        }
+    }
+}
+#undef NetGetObject /* merge_units */
+static inline void merge_flush_func_0016A580(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0016A580 */

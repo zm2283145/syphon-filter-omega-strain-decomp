@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiEndGameStatistics: 8 files, 00463130-00463310
+ * SFOGame/Source/GuiEndGameStatistics: 10 files, 00463130-00463980
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -30,10 +30,30 @@ struct S_463160 { char pad0[0x250]; void* f250; };
 extern "C" {
 extern char D_004C2780[];
 extern char D_004C2798[];
+#if 0 /* merge_units */
 Ui_463160* Gui_Canvas(void);
+#endif /* merge_units */
+void** Gui_Canvas(...); /* merge_units */
+#define Gui_Canvas() ((Ui_463160 *)Gui_Canvas()) /* merge_units */
+
+#if 0 /* merge_units */
 void* Gui_Manager(void);
+#endif /* merge_units */
+int Gui_Manager(...); /* merge_units */
+#define Gui_Manager() ((void *)Gui_Manager()) /* merge_units */
+
+#if 0 /* merge_units */
 void* GuiManager_OpenGui(void* a, char* b, char* c);
+#endif /* merge_units */
+int GuiManager_OpenGui(...); /* merge_units */
+#define GuiManager_OpenGui(a0, a1, a2) ((void *)GuiManager_OpenGui((void *)(a0), (char *)(a1), (char *)(a2))) /* merge_units */
+
+#if 0 /* merge_units */
 void GuiCanvas_Transition(void* ui, S_463160* self, void* pg);
+#endif /* merge_units */
+int GuiCanvas_Transition(...); /* merge_units */
+#define GuiCanvas_Transition(a0, a1, a2) ((void)GuiCanvas_Transition((void *)(a0), (S_463160 *)(a1), (void *)(a2))) /* merge_units */
+
 int GuiScoresEquip_onInput(S_463160* self, Ev_463160* ev);
 }
 static inline unsigned char Down_463160(Ev_463160* e)
@@ -78,6 +98,10 @@ extern "C" int GuiEndGameStatistics_HandleInput(S_463160* self, Ev_463160* ev)
     }
     return GuiScoresEquip_onInput(self, ev);
 }
+#undef Gui_Canvas /* merge_units */
+#undef Gui_Manager /* merge_units */
+#undef GuiManager_OpenGui /* merge_units */
+#undef GuiCanvas_Transition /* merge_units */
 static inline void merge_flush_func_00463160(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00463160 */
@@ -102,16 +126,23 @@ extern "C" Manager* Gui_Canvas(void);
 #endif /* merge_units */
 #define Gui_Canvas() ((Manager *)Gui_Canvas()) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern "C" void* Gui_Manager(void);
+#endif /* merge_units */
+#define Gui_Manager() ((void *)Gui_Manager()) /* merge_units */
+
 #if 0 /* merge_units */
 extern "C" void* GuiManager_OpenGui(void* root, char* a, char* b);
 #endif /* merge_units */
-#define GuiManager_OpenGui(a0, a1, a2) (GuiManager_OpenGui((a0), (char *)(a1), (char *)(a2))) /* merge_units */
+#define GuiManager_OpenGui(a0, a1, a2) ((void *)GuiManager_OpenGui((void *)(a0), (char *)(a1), (char *)(a2))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiCanvas_Transition(Manager* mgr, Screen* screen, void* item);
 #endif /* merge_units */
-#define GuiCanvas_Transition(a0, a1, a2) (GuiCanvas_Transition((void *)(a0), (S_463160 *)(a1), (a2))) /* merge_units */
+#define GuiCanvas_Transition(a0, a1, a2) ((void)GuiCanvas_Transition((Manager *)(a0), (Screen *)(a1), (void *)(a2))) /* merge_units */
+
 
 
 /* Passes +0x250 to the manager's virtual +0x68, looks up an item by the two names and hands it to GuiCanvas_Transition. */
@@ -123,6 +154,7 @@ extern "C" void GuiEndGameStatistics_NextScreen(Screen* self)
     GuiCanvas_Transition(Gui_Canvas(), self, item);
 }
 #undef Gui_Canvas /* merge_units */
+#undef Gui_Manager /* merge_units */
 #undef GuiManager_OpenGui /* merge_units */
 #undef GuiCanvas_Transition /* merge_units */
 static inline void merge_flush_func_00463310(void) {} /* merge_units */
@@ -166,8 +198,18 @@ extern char D_004C2610[];
 extern char D_004C2608[];
 extern char D_004C25F8[];
 extern int D_00497BD8[];
+#if 0 /* merge_units */
 extern Agent_463390* cGameSystem_GetAgentData(void* mgr, int idx);
+#endif /* merge_units */
+void* cGameSystem_GetAgentData(void* registry, int agent); /* merge_units */
+#define cGameSystem_GetAgentData(a0, a1) ((Agent_463390 *)cGameSystem_GetAgentData((a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
 extern int cAgentData_GetStat(Agent_463390* agent, int stat);
+#endif /* merge_units */
+int cAgentData_GetStat(void* data, int stat); /* merge_units */
+#define cAgentData_GetStat(a0, a1) (cAgentData_GetStat((void *)(a0), (a1))) /* merge_units */
+
 extern int sprintf(char* buf, const char* fmt, ...);
 extern Line_463390* cQuipList_tQuip_ctor(Line_463390* line, char* voice, int duration);
 extern void cArray_tQuip_PushBackActual(void* vec, Line_463390* line);
@@ -187,7 +229,7 @@ static inline int Pct_463390(Agent_463390* ag, int total, int part)
     return r;
 }
 
-void GuiEndGameStatistics_PlayQuips(Self_463390* self)
+int GuiEndGameStatistics_PlayQuips(Self_463390* self)
 {
     char buf[32];
     IntVec_463390 list;
@@ -264,6 +306,8 @@ void GuiEndGameStatistics_PlayQuips(Self_463390* self)
     }
     std_vector_imp_dtor_13A040(&list, -1);
 }
+#undef cGameSystem_GetAgentData /* merge_units */
+#undef cAgentData_GetStat /* merge_units */
 static inline void merge_flush_func_00463390(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00463390 */
@@ -287,7 +331,7 @@ int std_vector_int_push_back_4(PtrVec* v, int value) {
     data = v->data;
     return std_vector_pod_int_insert(v, data + count, 1, value);
 }
-static inline void merge_flush_func_004637B0(void) {} /* merge_units */
+static inline void merge_flush_std_vector_int_push_back_4(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_int_push_back_4 */
 
@@ -302,16 +346,10 @@ static inline void merge_flush_func_004637D0(void) {} /* merge_units */
 
 /* merge_units: begin func_004638A0 */
 #pragma push /* merge_units */
-#if 0 /* merge_units */
 extern void* cGameSystem_GetAgentData(void* registry, int agent);
-#endif /* merge_units */
-#define cGameSystem_GetAgentData(a0, a1) ((void *)cGameSystem_GetAgentData((a0), (a1))) /* merge_units */
 
 
-#if 0 /* merge_units */
 extern int cAgentData_GetStat(void* data, int stat);
-#endif /* merge_units */
-#define cAgentData_GetStat(a0, a1) (cAgentData_GetStat((Agent_463390 *)(a0), (a1))) /* merge_units */
 
 
 
@@ -326,8 +364,6 @@ int StatPercent(int agent, int part, int total) {
     }
     return percent;
 }
-#undef cGameSystem_GetAgentData /* merge_units */
-#undef cAgentData_GetStat /* merge_units */
 static inline void merge_flush_func_004638A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004638A0 */
@@ -356,3 +392,89 @@ GuiWidget* GuiEndGameStatistics_FindFirstFocus(GuiWidget* self) {
 static inline void merge_flush_func_00463940(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00463940 */
+
+/* merge_units: begin func_00463980 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+
+
+struct VC00463980 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(...); };
+extern "C" {
+int GuiScoresEquip_onMessage(...);                                
+int Gui_Manager(...);                                
+void **Gui_Canvas(...);                             
+int GuiCanvas_Transition(...);              
+int GuiManager_OpenGui(...);                   
+#if 0 /* merge_units */
+extern char D_004C2780;
+#endif /* merge_units */
+#define D_004C2780 (*(char*)&D_004C2780) /* merge_units */
+
+#if 0 /* merge_units */
+extern char D_004C2798;
+#endif /* merge_units */
+#define D_004C2798 (*(char*)&D_004C2798) /* merge_units */
+
+}
+extern "C" int GuiEndGameStatistics_onMessage(char * arg0, int d1, int arg2) {
+    int temp_s0;
+    void **temp_v0;
+
+    if ((arg2 & 0xFFFF) == 2) {
+        temp_v0 = Gui_Canvas();
+        ((VC00463980 *)(temp_v0))->v24(F_(arg0, 0x250, int));
+        temp_s0 = GuiManager_OpenGui(Gui_Manager(), &D_004C2780, &D_004C2798);
+        GuiCanvas_Transition(Gui_Canvas(), arg0, temp_s0);
+        return 1;
+    }
+    return GuiScoresEquip_onMessage();
+}
+#undef D_004C2780 /* merge_units */
+#undef D_004C2798 /* merge_units */
+static inline void merge_flush_func_00463980(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00463980 */
+
+/* merge_units: begin func_00463A20 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma mpwc_relax on
+
+
+struct VC00463A20 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(...); };
+extern "C" {
+int GuiScoresEquip_onWake(...);                             
+int GuiManager_ConstructWidget_charP_GuiWidgetP(...);                     
+#if 0 /* merge_units */
+int GuiEndGameStatistics_PlayQuips(...);
+#endif /* merge_units */
+#define GuiEndGameStatistics_PlayQuips(a0) (GuiEndGameStatistics_PlayQuips((Self_463390 *)(a0))) /* merge_units */
+                            
+}
+#pragma push
+#pragma opt_common_subs off
+extern "C" void GuiEndGameStatistics_onWake(char * arg0) {
+    int temp_s0;
+    void **temp_v0;
+
+    F_(arg0, 0x250, int) = GuiManager_ConstructWidget_charP_GuiWidgetP(Gui_Manager(), "ENDBACK", 0);
+    F_(arg0, 0x256, signed char) = 0;
+    F_(arg0, 0x255, signed char) = 0;
+    F_(arg0, 0x254, signed char) = 0;
+    temp_s0 = F_(arg0, 0x250, int);
+    if (temp_s0 != 0) {
+        temp_v0 = Gui_Canvas();
+        ((VC00463A20 *)(temp_v0))->v23(temp_s0, 0);
+    }
+    GuiScoresEquip_onWake(arg0);
+    GuiEndGameStatistics_PlayQuips(arg0);
+}
+#pragma pop
+#undef GuiEndGameStatistics_PlayQuips /* merge_units */
+static inline void merge_flush_func_00463A20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00463A20 */

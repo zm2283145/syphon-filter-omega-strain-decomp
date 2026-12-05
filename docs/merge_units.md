@@ -223,7 +223,17 @@ How each block is put together:
   In a C block that does not define the function, its calls instead go
   through `#define f ((ret (*)(params))f)`, a cast to the block's own
   prototype (undefined at the end of the block), so they keep their
-  argument count and codegen.
+  argument count (MWCC then calls through a register, `lui`/`addiu`/`jalr`,
+  so such merges rarely match).
+- **Blocks that disagree on the number of parameters** (`void *h(S *p, int n);`
+  in one block, `void h(void *p);` or `int h(void);` in another): when no
+  prototype is variadic and every parameter and non-void result is word-sized
+  (int, long, pointers), the first declaring block gets `ret h(...);` (in C++,
+  `extern "C"`), where `ret` is the first non-void result (`void *` for a
+  pointer to a block type), and each block's calls go through its own call
+  macro, e.g. `#define h(a0, a1) ((S *)h((S *)(a0), (int)(a1)))` or
+  `#define h() ((int)h())`. With all arguments word-sized, MWCC passes them in
+  the same registers and emits the same `jal` as with the original prototype.
 - **Two loose prototypes** (`int f(...);` against `char *f(...);`, or `f()`
   in C): only the result differs, so the call macro is variadic,
   `#define f(...) ((int)f(__VA_ARGS__))`, and passes the arguments as they

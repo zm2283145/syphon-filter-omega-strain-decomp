@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/path: 15 files, 00160CE0-00161930
+ * SFOGame/Source/path: 16 files, 00160CE0-00161DB0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -31,6 +31,7 @@ void cMessage_ctor_cMessageNameR(CxStartMsg*,void*);
 void cMessage_ctor_cMessageNameR(void* m, void* type); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 void* cMessage_dtor(void*, short);
 void cNetPathMsg_SendPath(CxStartMsg*,int,CxStartRoute*);
 #if 0 /* merge_units */
@@ -38,6 +39,7 @@ void cPathNavigator_SetNodeIndex(CxStartPath*,int);
 #endif /* merge_units */
 void cPathNavigator_SetNodeIndex(void*, int); /* merge_units */
 #define cPathNavigator_SetNodeIndex(a0, a1) (cPathNavigator_SetNodeIndex((void *)(a0), (a1))) /* merge_units */
+
 
 int cPathNavigator_NextPathSegment(CxStartPath*);
 }
@@ -167,6 +169,7 @@ PNode* cAIPathData_GetNode(int id);
 void* cAIPathData_GetNode(int); /* merge_units */
 #define cAIPathData_GetNode(a0) ((PNode *)cAIPathData_GetNode((a0))) /* merge_units */
 
+
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 
 #if 0 /* merge_units */
@@ -175,10 +178,12 @@ void QueueMessage_cMessageR_cSystemP_int(void* m, Actor* to, int flags);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (void *)(a1), (a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void* m, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 unsigned char cPathNavigator_StartPathSegment_int(Path* p, int seg);
@@ -188,12 +193,14 @@ void cPathNavigator_SetNodeIndex(Path* p, int node);
 #define cPathNavigator_SetNodeIndex(a0, a1) (cPathNavigator_SetNodeIndex((void *)(a0), (a1))) /* merge_units */
 
 
+
 int cAIPathData_GetNextPatrolPathNodeIndex(int seg);
 #if 0 /* merge_units */
 unsigned char cPathSystem_RestorePath(void* r, int to, int from, Route* obj);
 #endif /* merge_units */
 unsigned char cPathSystem_RestorePath(void*, int, int, void*); /* merge_units */
 #define cPathSystem_RestorePath(a0, a1, a2, a3) (cPathSystem_RestorePath((a0), (a1), (a2), (void *)(a3))) /* merge_units */
+
 
 }
 static inline void Construct(Msg* m, unsigned char kind, int id) { cMessage_ctor_cMessageNameR(m, D_004ED9B8); m->vt = ((char*)D_004D9760); m->kind = kind; m->id = id; }
@@ -268,10 +275,12 @@ extern int cAIPathData_GetNextPatrolPathNodeIndex(int id);
 #define cAIPathData_GetNextPatrolPathNodeIndex(a0) (cAIPathData_GetNextPatrolPathNodeIndex((a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern Node_12D0* cAIPathData_GetNode(int id);
 #endif /* merge_units */
 #define cAIPathData_GetNode(a0) ((Node_12D0 *)cAIPathData_GetNode((a0))) /* merge_units */
+
 
 
 int cPathNavigator_GetGroupIndexForPatrolPath(S_12D0* self)
@@ -462,16 +471,19 @@ void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (void *)(a2), (a3))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void* cSystemContainer_GetSystem(void* reg, void* key);
 #endif /* merge_units */
 #define cSystemContainer_GetSystem(a0, a1) (cSystemContainer_GetSystem((a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 unsigned char cPathSystem_RestorePath(void* svc, int id, int arg, S_14C0* s);
 #endif /* merge_units */
 #define cPathSystem_RestorePath(a0, a1, a2, a3) (cPathSystem_RestorePath((a0), (a1), (a2), (void *)(a3))) /* merge_units */
+
 
 
 }
@@ -536,6 +548,7 @@ extern void cPathNavigator_dtor(void* p, int flag);
 #endif /* merge_units */
 struct T_1720* cPathNavigator_dtor(struct T_1720* t, short del); /* merge_units */
 #define cPathNavigator_dtor(a0, a1) ((void)cPathNavigator_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 
 
 extern void operator_delete(void* p);
@@ -703,20 +716,28 @@ extern "C" void cMessage_ctor_cMessageNameR(void* msg, void* name);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((a0), (a1))) /* merge_units */
 
+
 extern "C" void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
 #if 0 /* merge_units */
 extern "C" void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
+
 extern "C" void cNodeRequest_AddNodesToEvaluate(Pt1SnSelf* self, int mode);
+#if 0 /* merge_units */
 extern "C" Pt1SnNode* cPriorityQueue_cNodeIndex_Pop(void* list);
+#endif /* merge_units */
+extern "C" void* cPriorityQueue_cNodeIndex_Pop(...); /* merge_units */
+#define cPriorityQueue_cNodeIndex_Pop(a0) ((Pt1SnNode *)cPriorityQueue_cNodeIndex_Pop((void *)(a0))) /* merge_units */
+
 #if 0 /* merge_units */
 extern "C" void cNodeRequest_SendLOSRequest(Pt1SnSelf* self, int id, int mask);
 #endif /* merge_units */
 struct Route_1BC0; /* merge_units */
 extern "C" void cNodeRequest_SendLOSRequest(Route_1BC0* r, int idx, unsigned int mask); /* merge_units */
 #define cNodeRequest_SendLOSRequest(a0, a1, a2) (cNodeRequest_SendLOSRequest((Route_1BC0 *)(a0), (a1), (unsigned int)(a2))) /* merge_units */
+
 
 
 
@@ -796,6 +817,7 @@ extern "C" unsigned char cNodeRequest_Update(Pt1SnSelf* self)
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cMessage_dtor /* merge_units */
+#undef cPriorityQueue_cNodeIndex_Pop /* merge_units */
 #undef cNodeRequest_SendLOSRequest /* merge_units */
 static inline void merge_flush_func_00161950(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -803,6 +825,7 @@ static inline void merge_flush_func_00161950(void) {} /* merge_units */
 
 /* merge_units: begin func_00161BC0 */
 #pragma push /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(8)
 #include "vslot_pad.h"
@@ -824,10 +847,12 @@ void cMessage_ctor_cMessageNameR(void*, void*);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 Svc* cSystemContainer_GetSystem(void*, void*);
 #endif /* merge_units */
 #define cSystemContainer_GetSystem(a0, a1) ((Svc *)cSystemContainer_GetSystem((a0), (a1))) /* merge_units */
+
 
 V cNode_GetLoc(Node_1BC0* n);
 void cNodeRequest_SendLOSRequest(Route_1BC0* r, int idx, unsigned int mask);
@@ -861,8 +886,97 @@ void cNodeRequest_SendLOSRequest(Route_1BC0* r, int idx, unsigned int mask)
     }
     D_004ED9D0 = 1;
 }
+#undef cMessage_dtor /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cSystemContainer_GetSystem /* merge_units */
 static inline void merge_flush_func_00161BC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00161BC0 */
+
+/* merge_units: begin func_00161DB0 */
+#pragma push /* merge_units */
+/* N5c route scoring walk: step along the node list until a scored node or a target is found */
+typedef struct Pt1RwNode {
+    char pad0[0x10];
+    int a;
+    int b;
+    int c;
+    int d;
+} Pt1RwNode;
+typedef struct Pt1RwSelf {
+    char pad0[0x10];
+    char list[0x8];
+    Pt1RwNode* cur;
+    char pad1C[0x2C - 0x1C];
+    int active;
+    char pad30[0x468 - 0x30];
+    int mask;
+    unsigned char mode;
+    char pad46D[0x474 - 0x46D];
+    unsigned char status;
+    char pad475[3];
+    int target;
+    int target2;
+    unsigned char reverse;
+    unsigned char retry;
+} Pt1RwSelf;
+extern void cNodeRequest_SetNodeLOSResultForRestOfList(Pt1RwSelf* s, int id, int flag);
+extern void cNodeRequest_SetCompanionNodeLOSResultForRestOfList(Pt1RwSelf* s, int id, int flag);
+#if 0 /* merge_units */
+extern Pt1RwNode* cPriorityQueue_cNodeIndex_Pop(void* list, Pt1RwNode* n);
+#endif /* merge_units */
+#define cPriorityQueue_cNodeIndex_Pop(a0, a1) ((Pt1RwNode *)cPriorityQueue_cNodeIndex_Pop((void *)(a0), (Pt1RwNode *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cNodeRequest_SendLOSRequest(Pt1RwSelf* s, int id, int mask);
+#endif /* merge_units */
+#define cNodeRequest_SendLOSRequest(a0, a1, a2) (cNodeRequest_SendLOSRequest((void *)(a0), (a1), (unsigned int)(a2))) /* merge_units */
+
+
+void cNodeRequest_UpdateLOSResult(Pt1RwSelf* s, unsigned char* flag)
+{
+    Pt1RwNode* cur = s->cur;
+    int found = 0;
+    if (!s->reverse)
+        cNodeRequest_SetNodeLOSResultForRestOfList(s, cur->a, !*flag);
+    else
+        cNodeRequest_SetCompanionNodeLOSResultForRestOfList(s, cur->b, !*flag);
+    do {
+        Pt1RwNode* n = s->cur;
+        if (n->b < 0) {
+            if (n->c == (s->mode != 2)) {
+                s->target = n->a;
+                s->target2 = -1;
+                s->status = 2;
+            }
+            n = cPriorityQueue_cNodeIndex_Pop(s->list, n);
+        } else if (!s->reverse) {
+            if (n->c == (s->mode != 2))
+                s->reverse = 1;
+            else
+                n = cPriorityQueue_cNodeIndex_Pop(s->list, n);
+        } else {
+            if (n->d != (s->mode != 2)) {
+                s->target = n->a;
+                s->target2 = n->b;
+                s->status = 2;
+            }
+            n = cPriorityQueue_cNodeIndex_Pop(s->list, n);
+            s->reverse = 0;
+        }
+        if (s->reverse) {
+            if (n->d < 0) {
+                cNodeRequest_SendLOSRequest(s, n->b, ~s->mask);
+                found = 1;
+            }
+        } else if ((s->target < 0 || s->retry) && s->active && s->cur->c < 0) {
+            cNodeRequest_SendLOSRequest(s, s->cur->a, s->mask);
+            found = 1;
+        }
+    } while (s->status != 2 && !found && s->active);
+}
+#undef cPriorityQueue_cNodeIndex_Pop /* merge_units */
+#undef cNodeRequest_SendLOSRequest /* merge_units */
+static inline void merge_flush_func_00161DB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00161DB0 */

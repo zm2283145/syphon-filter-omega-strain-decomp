@@ -1,5 +1,27 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Parameter-count merges (lp1)
+
+Blocks that declare one external function with different numbers of
+parameters (`void *h(S *p, int n);` in one, `void h(void *p);` or
+`int h(void);` in another) no longer stop a merge. When every parameter and
+non-void result is word-sized, the first declaring block gets `ret h(...);`
+(`extern "C"` in C++), and each block calls through its own macro, such as
+`#define h(a0, a1) ((S *)h((S *)(a0), (int)(a1)))` or `#define h() ((int)h())`.
+MWCC b38, b50 and 3.04 emit the same `jal` and argument registers as with
+the original prototype; casting a call through a function pointer does not
+(`lui`/`addiu`/`jalr`). See `docs/merge_units.md`, "Blocks that disagree on
+the number of parameters". The full scan accepted **26 groups (55 units into
+26)** in weapon, path, ai, hud, tank, NetNPC, scriptManager, 989snd and 14
+more modules; "function call does not match" blockers drop from 142 to 120.
+Units drop from 4,164 to **4,135** (92 complete modules).
+
+Verification: clean build. The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/lp1/`.
+
 ## 47 more function names (nm9)
 
 Naming round 9 renames **47 `func_XXXXXXXX` functions** (21 high and 26

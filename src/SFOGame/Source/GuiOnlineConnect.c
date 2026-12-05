@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiOnlineConnect: 6 files, 0029CAC0-0029CBB0
+ * SFOGame/Source/GuiOnlineConnect: 7 files, 0029CAC0-0029D120
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -15,11 +15,14 @@ extern "C" void GuiOnlineConnect_GetClassName();
 char* GuiOnlineConnect_GetClassName(void); /* merge_units */
 #define GuiOnlineConnect_GetClassName() ((void)GuiOnlineConnect_GetClassName()) /* merge_units */
 
+
 extern "C" void GuiSaveAgentWidget_SaveDone();
 #if 0 /* merge_units */
 extern "C" void GuiOnlineConnect_IsClass();
 #endif /* merge_units */
 int GuiOnlineConnect_IsClass(void* self, const char* name); /* merge_units */
+#define GuiOnlineConnect_IsClass(a0, a1) ((void)GuiOnlineConnect_IsClass((void *)(a0), (const char *)(a1))) /* merge_units */
+
 
 extern "C" void GuiLobbyScreen_StartLobbyScreen();
 extern "C" void GuiLobbyScreen_ExitLobbyScreen();
@@ -63,6 +66,7 @@ extern "C" O0029CAC0* GuiOnlineConnect_dtor(O0029CAC0* self, short deleteFlag)
 }
 void * const GuiOnlineConnect_vtable[28] = { (void*)0x0, (void*)0x0, (void*)GuiOnlineConnect_dtor, (void*)GuiOnlineConnect_onAdd, (void*)GuiOnlineConnect_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiOnlineConnect_onWake, (void*)GuiOnlineConnect_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiOnlineConnect_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiOnlineConnect_Update, (void*)GuiOnlineConnect_HandleEvent, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiOnlineConnect_GetClassName, (void*)GuiOnlineConnect_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiLobbyScreen_StartLobbyScreen, (void*)GuiLobbyScreen_ExitLobbyScreen, (void*)0x0 };
 #undef GuiOnlineConnect_GetClassName /* merge_units */
+#undef GuiOnlineConnect_IsClass /* merge_units */
 static inline void merge_flush_func_0029CAC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0029CAC0 */
@@ -142,6 +146,7 @@ int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_unit
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029CBB0* d, int e);
 #endif /* merge_units */
@@ -149,15 +154,31 @@ int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int); /* merge_uni
 #define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5))) /* merge_units */
 
 
+
 void GuiMLTextWidget_Clear(void* w);
 void GuiMLTextWidget_AddText(void* w, char* s);
+#if 0 /* merge_units */
 Ent_0029CBB0* SFOLobbyList_GetSlot(NameList_0029CBB0* l, int i);
+#endif /* merge_units */
+void* SFOLobbyList_GetSlot(void*, int); /* merge_units */
+#define SFOLobbyList_GetSlot(a0, a1) ((Ent_0029CBB0 *)SFOLobbyList_GetSlot((void *)(a0), (a1))) /* merge_units */
+
 void SFOLobbyList_DeleteSlot(NameList_0029CBB0* l, int i);
 void SFOLobbyList_ClearList(NameList_0029CBB0* l);
+#if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_charP(Str_0029CBB0* s, const char* c);
+#endif /* merge_units */
+void std_basic_string_char_char_traits_char_ctor_charP(void*, const char*); /* merge_units */
+#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */
+
 void std_basic_string_char_char_traits_char_append_basicstringR(Str_0029CBB0* d, Str_0029CBB0* s);
 void globalization_Utf8ToLocal_String(Str_0029CBB0* s);
+#if 0 /* merge_units */
 char* std_basic_string_char_char_traits_char_c_str(Str_0029CBB0* s);
+#endif /* merge_units */
+char* std_basic_string_char_char_traits_char_c_str(void*); /* merge_units */
+#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
+
 int cString_Length(Str_0029CBB0* s);
 void* String_Dtor(void* s, short flags);
 }
@@ -276,6 +297,9 @@ extern "C" void GuiOnlineConnect_ShowGroup(S_0029CBB0* self, unsigned char sel)
 }
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
 #undef cGameFrontEnd_PushMessageBox /* merge_units */
+#undef SFOLobbyList_GetSlot /* merge_units */
+#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
+#undef std_basic_string_char_char_traits_char_c_str /* merge_units */
 static inline void merge_flush_GuiOnlineConnect_29CBB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiOnlineConnect_29CBB0 */
@@ -289,12 +313,19 @@ extern void* D_004FFC04;
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 extern void* cDME_GetLobby(Self*);
+#endif /* merge_units */
+void* cDME_GetLobby(...); /* merge_units */
+#define cDME_GetLobby(a0) (cDME_GetLobby((Self *)(a0))) /* merge_units */
+
 extern void GuiOnlineConnect_Back(Self*, int);
 #if 0 /* merge_units */
 extern int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int);
 #endif /* merge_units */
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
+
 
 
 extern int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int);
@@ -322,7 +353,125 @@ int GuiOnlineConnect_RetrieveServerNotices(Self* self)
     return 1;
 }
 #undef D_004FFC04 /* merge_units */
+#undef cDME_GetLobby /* merge_units */
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
 static inline void merge_flush_GuiOnlineConnect_29D020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiOnlineConnect_29D020 */
+
+/* merge_units: begin GuiOnlineConnect_29D120 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Str_0029D120 { char d[0x10]; };
+struct E_0029D120 { unsigned char b0; char pad1[0x33]; char name[4]; };
+struct L_0029D120;
+struct S_0029D120 {
+    char pad0[0x88]; int f88; char pad8C[8]; unsigned char b94; char pad95[3]; char f98[4]; int f9C; char padA0[0x14];
+    char fB4[0x1C]; char fD0[0x1C]; L_0029D120* pEC;
+};
+extern "C" {
+#if 0 /* merge_units */
+extern void* D_004FFC04;
+#endif /* merge_units */
+#define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
+
+#if 0 /* merge_units */
+void* cDME_GetLobby(void);
+#endif /* merge_units */
+
+void cGameFrontEnd_LobbyCallback(void);
+int SFOLobby_ConfigScreenStart(void* g, void* cb, void* a, void* b, void* c);
+void GuiTextListWidget_Clear(L_0029D120* l);
+#if 0 /* merge_units */
+E_0029D120* SFOLobbyList_GetSlot(void* v, int i);
+#endif /* merge_units */
+#define SFOLobbyList_GetSlot(a0, a1) ((E_0029D120 *)SFOLobbyList_GetSlot((a0), (a1))) /* merge_units */
+
+void GuiTextListWidget_AddItem(L_0029D120* l, char* s, int i, int a);
+void GuiArrayWidget_SetSelected(L_0029D120* l, int a, int b);
+#if 0 /* merge_units */
+void GuiOnlineConnect_ShowGroup(S_0029D120* self, int a);
+#endif /* merge_units */
+#define GuiOnlineConnect_ShowGroup(a0, a1) (GuiOnlineConnect_ShowGroup((S_0029CBB0 *)(a0), (unsigned char)(a1))) /* merge_units */
+
+void SFOLobby_ConfigScreenExit(void* g);
+unsigned char SFOLobby_GetErrorDetails(void* g, int a);
+void cGameFrontEnd_LobbyDestroy(void* ui, int a);
+#if 0 /* merge_units */
+char* GuiLobbyScreen_GetLobbyString(S_0029D120* self, int a, int b, int c, int d, int e);
+#endif /* merge_units */
+#define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) ((char *)GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
+
+#if 0 /* merge_units */
+void std_basic_string_char_char_traits_char_ctor_charP(Str_0029D120* s, const char* c);
+#endif /* merge_units */
+#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+char* std_basic_string_char_char_traits_char_c_str(Str_0029D120* s);
+#endif /* merge_units */
+#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e);
+#endif /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5))) /* merge_units */
+
+}
+extern "C" void GuiOnlineConnect_ListConfigs(S_0029D120* self)
+{
+    void* g = cDME_GetLobby();
+    if (!g)
+        return;
+    if (SFOLobby_ConfigScreenStart(g, (void*)cGameFrontEnd_LobbyCallback, self->f98, self->fB4, self->fD0)) {
+        int sel;
+        int i;
+        self->b94 = 1;
+        self->f88 = 5;
+        GuiTextListWidget_Clear(self->pEC);
+        sel = -1;
+        for (i = 0; i < self->f9C; i++) {
+            E_0029D120* e = SFOLobbyList_GetSlot(self->f98, i);
+            GuiTextListWidget_AddItem(self->pEC, e->name, i, 0);
+            if (e->b0)
+                sel = i;
+        }
+        if (sel != -1)
+            GuiArrayWidget_SetSelected(self->pEC, 0, sel);
+        GuiOnlineConnect_ShowGroup(self, 0);
+    } else {
+        unsigned char r;
+        SFOLobby_ConfigScreenExit(g);
+        self->b94 = 0;
+        r = SFOLobby_GetErrorDetails(g, 0);
+        if (r == 0x2F || r == 0x30) {
+            Str_0029D120 a;
+            Str_0029D120 b;
+            self->f88 = 3;
+            cGameFrontEnd_LobbyDestroy(D_004FFC04, 1);
+            std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 6, 0, 0, 0, 0));
+            std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, r == 0x2F ? 8 : 0x83, 0, 0, 0, 0));
+            {
+                char* tb = std_basic_string_char_char_traits_char_c_str(&b);
+                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&a), tb, self, 0);
+            }
+            String_Dtor(&b, 0);
+            String_Dtor(&a, 0);
+        } else {
+            void* ui;
+            self->f88 = 4;
+            ui = D_004FFC04;
+            cGameFrontEnd_PushMessageBox(ui, 2, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 5, 0, 0, 0, 0), self, 0);
+        }
+    }
+}
+#undef D_004FFC04 /* merge_units */
+#undef SFOLobbyList_GetSlot /* merge_units */
+#undef GuiOnlineConnect_ShowGroup /* merge_units */
+#undef GuiLobbyScreen_GetLobbyString /* merge_units */
+#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
+#undef std_basic_string_char_char_traits_char_c_str /* merge_units */
+#undef cGameFrontEnd_PushMessageBox /* merge_units */
+static inline void merge_flush_GuiOnlineConnect_29D120(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiOnlineConnect_29D120 */

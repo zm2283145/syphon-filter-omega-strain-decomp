@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/character: 25 files, 003E4370-003E46E0
+ * Libs/SFOLib/Source/character: 27 files, 003E4370-003E53F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -79,11 +79,12 @@ typedef struct Pkt {
 typedef struct Handle { int v; int pad; } Handle;
 
 extern unsigned char D_005723C8; extern unsigned char D_005721D0;
-extern char D_004E0100[]; extern char D_004E0840[];
+extern char D_004E0100[]; 
 #if 0 /* merge_units */
 extern void cCharActionMsg_ctor_messagebaseR_int_eParamType(Msg* m, Pkt* p, int a, int b);
 #endif /* merge_units */
 Msg3E43D0 * cCharActionMsg_ctor_messagebaseR_int_eParamType(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern V4* cPlane_ctor_float_float_float_float(V4* v, float x, float y, float z, float w);
@@ -91,21 +92,25 @@ extern V4* cPlane_ctor_float_float_float_float(V4* v, float x, float y, float z,
 Vec4* cPlane_ctor_float_float_float_float(Vec4* v, float x, float y, float z, float w); /* merge_units */
 #define cPlane_ctor_float_float_float_float(a0, a1, a2, a3, a4) ((V4 *)cPlane_ctor_float_float_float_float((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
+
 extern V4* cVector_ctor_float_float_float_float(V4* v, float x, float y, float z, float w);
 #if 0 /* merge_units */
 extern float cCharActionMsg_DestinationParams_UnpackDestinationRotZ(int v);
 #endif /* merge_units */
 float cCharActionMsg_DestinationParams_UnpackDestinationRotZ(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern float cCharActionMsg_DestinationParams_UnpackSpeedOfMotion(unsigned int v);
 #endif /* merge_units */
 float cCharActionMsg_DestinationParams_UnpackSpeedOfMotion(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern float Fixed14ToFloat(int v);
 #endif /* merge_units */
 float Fixed14ToFloat(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cDestinationParams_ctor_cVectorR_cPlaneR_float_float(Sub* s, V4* a, V4* b, float c, float d, int e);
@@ -121,6 +126,7 @@ struct V_003E4880; /* merge_units */
 struct T80* cDestinationParams_ctor_cVectorR_cPlaneR_float_float(struct T80* t, const struct V_003E4880* a, const struct V_003E4880* b, float c, float d, int e); /* merge_units */
 #define cDestinationParams_ctor_cVectorR_cPlaneR_float_float(a0, a1, a2, a3, a4, a5) ((void)cDestinationParams_ctor_cVectorR_cPlaneR_float_float((void *)(a0), (void *)(a1), (void *)(a2), (a3), (a4), (a5))) /* merge_units */
 
+
 extern void cPlane_dtor(V4* v, int flag);
 extern void cVector_Normalize_void(V4* v);
 extern float* cVector_X_void_2(V4* v);
@@ -131,11 +137,13 @@ extern Sub* cDestinationParams_GetDestinationPos(Sub* s);
 #endif /* merge_units */
 void * cDestinationParams_GetDestinationPos(); /* merge_units */
 
+
 extern void cVector_ctor_cVectorR(V4* d, Sub* s);
 #if 0 /* merge_units */
 extern void cPlane_ctor_cPlaneR(V4* d, V4* s);
 #endif /* merge_units */
 Vec4 * cPlane_ctor_cPlaneR(); /* merge_units */
+
 
 extern int func_003E4830(void);
 extern void cObjectId_ctor_uint(Handle* h, int id);
@@ -148,20 +156,24 @@ extern void cPlane_Transform_cMatrixR(V4* v, void* m);
 #endif /* merge_units */
 V4 * cPlane_Transform_cMatrixR(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cDestinationParams_SetObjRef(Sub* s, void* o);
 #endif /* merge_units */
 void cDestinationParams_SetObjRef(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cDestinationParams_SetDestinationPos(Sub* s, V4* v);
 #endif /* merge_units */
 void cDestinationParams_SetDestinationPos(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cDestinationParams_SetPlane(Sub* s, V4* v);
 #endif /* merge_units */
 void cDestinationParams_SetPlane(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void cDestinationParams_SetSpeedOfMotion(Sub* s, float f);
@@ -169,12 +181,14 @@ extern void cDestinationParams_SetSpeedOfMotion(Sub* s, float f);
 void cDestinationParams_SetSpeedOfMotion(char* self, float value); /* merge_units */
 #define cDestinationParams_SetSpeedOfMotion(a0, a1) (cDestinationParams_SetSpeedOfMotion((char *)(a0), (a1))) /* merge_units */
 
+
 extern void** cNetObj_GetNetSystem(int id);
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int_int(Msg* m, void* o, int a, int b);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int_int(void*, void*, int, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 extern void* cMessage_dtor(void* m, short f);
 
@@ -259,7 +273,7 @@ static inline void merge_flush_cCharActionMsg_DestinationParams_NetCharActionDes
 void cDestinationParams_SetSpeedOfMotion(char* self, float value) {
     *(float*)(self + 36) = value;
 }
-static inline void merge_flush_func_003E46E0(void) {} /* merge_units */
+static inline void merge_flush_cDestinationParams_SetSpeedOfMotion(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cDestinationParams_SetSpeedOfMotion */
 
@@ -269,7 +283,7 @@ static inline void merge_flush_func_003E46E0(void) {} /* merge_units */
 typedef struct S { char pad[0x10]; Vec4 v; } S;
 /* Copies a vector into +0x10. */
 void cDestinationParams_SetPlane(S* dst, Vec4* src) { dst->v = *src; }
-static inline void merge_flush_func_003E46F0(void) {} /* merge_units */
+static inline void merge_flush_cDestinationParams_SetPlane(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cDestinationParams_SetPlane */
 
@@ -286,7 +300,7 @@ void cDestinationParams_SetDestinationPos(Q* dst, Q* src) {
 void cDestinationParams_SetObjRef(char* self, int value) {
     *(int*)(self + 40) = value;
 }
-static inline void merge_flush_func_003E4700(void) {} /* merge_units */
+static inline void merge_flush_cDestinationParams_SetDestinationPos(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cDestinationParams_SetDestinationPos */
 
@@ -373,7 +387,7 @@ V4* cPlane_Transform_cMatrixR(V4* p, M4* m)
     return p;
 }
 #pragma pop
-static inline void merge_flush_func_003E4720(void) {} /* merge_units */
+static inline void merge_flush_cPlane_Transform_cMatrixR(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cPlane_Transform_cMatrixR */
 
@@ -476,7 +490,7 @@ static inline void merge_flush_func_003E4920(void) {} /* merge_units */
 typedef struct V4_003E49B0 { float x, y, z, w; } __attribute__((aligned(16))) V4_003E49B0;
 typedef struct Sub_003E49B0 { V4_003E49B0 v; float f40, f44; unsigned char b48; char p49[7]; } Sub_003E49B0;
 typedef struct Packet { int kind, id; unsigned char a8, a9; char pad[2]; float x, y, z, w; float f1C, f20; unsigned char b24; } Packet;
-typedef struct Msg_003E49B0 { void* vt; char p4[0x20]; int a24; unsigned char a28; char p29[7]; Sub_003E49B0 sub; char p50[0x10]; } Msg_003E49B0;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0120[];
+typedef struct Msg_003E49B0 { void* vt; char p4[0x20]; int a24; unsigned char a28; char p29[7]; Sub_003E49B0 sub; char p50[0x10]; } Msg_003E49B0;extern char D_004E0120[];
 extern "C" {
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E49B0*, void*, Packet*);
@@ -486,20 +500,24 @@ void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E49B0*, void*, Packet*);
 
 
 
+
 #if 0 /* merge_units */
 void** cNetObj_GetNetSystem(int);
 #endif /* merge_units */
 #define cNetObj_GetNetSystem(a0) (cNetObj_GetNetSystem((a0))) /* merge_units */
+
  
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E49B0*, void*, int, int);
 #endif /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int_int(a0, a1, a2, a3) (QueueMessage_cMessageR_cSystemP_int_int((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 }
 static inline V4_003E49B0* V4_Set(V4_003E49B0* v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; return v; }
@@ -541,11 +559,12 @@ static inline void merge_flush_func_003E49B0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4AF0{int kind,id;unsigned char action,on;char pad[2];int a,b;float time;unsigned char enabled;}Packet_003E4AF0;
-typedef struct Msg_003E4AF0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;float time;unsigned char enabled;char p39[3];}Msg_003E4AF0;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0160[];
+typedef struct Msg_003E4AF0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;float time;unsigned char enabled;char p39[3];}Msg_003E4AF0;extern char D_004E0160[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4AF0*,void*,Packet_003E4AF0*);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR_messagebaseR(a0, a1, a2) ((void)cMessage_ctor_cMessageNameR_messagebaseR((void *)(a0), (a1), (void *)(a2))) /* merge_units */
+
 
 
 
@@ -558,10 +577,12 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4AF0*,void*,int,int);
 
 
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -589,11 +610,12 @@ static inline void merge_flush_func_003E4AF0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4BE0{int kind,id;unsigned char action,on;char pad[2];int a,b;}Packet_003E4BE0;
-typedef struct Msg_003E4BE0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4BE0;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0180[];
+typedef struct Msg_003E4BE0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4BE0;extern char D_004E0180[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4BE0*,void*,Packet_003E4BE0*);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR_messagebaseR(a0, a1, a2) ((void)cMessage_ctor_cMessageNameR_messagebaseR((void *)(a0), (a1), (void *)(a2))) /* merge_units */
+
 
 
 
@@ -606,10 +628,12 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4BE0*,void*,int,int);
 
 
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -637,11 +661,12 @@ static inline void merge_flush_func_003E4BE0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4CC0{int kind,id;unsigned char action,on;char pad[2];int a,b;}Packet_003E4CC0;
-typedef struct Msg_003E4CC0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4CC0;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E01A0[];
+typedef struct Msg_003E4CC0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4CC0;extern char D_004E01A0[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4CC0*,void*,Packet_003E4CC0*);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR_messagebaseR(a0, a1, a2) ((void)cMessage_ctor_cMessageNameR_messagebaseR((void *)(a0), (a1), (void *)(a2))) /* merge_units */
+
 
 
 
@@ -654,10 +679,12 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4CC0*,void*,int,int);
 
 
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -686,11 +713,12 @@ static inline void merge_flush_func_003E4CC0(void) {} /* merge_units */
 #pragma opt_common_subs off
 typedef struct V4Local{float x,y,z,w;}V4Local;
 typedef struct Packet_003E4DA0{int kind,id;unsigned char action,on;char pad[2];V4Local vec;}Packet_003E4DA0;
-typedef struct Msg_003E4DA0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];char p2c[4];V4Local vec;char p40[8];}Msg_003E4DA0;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0140[];
+typedef struct Msg_003E4DA0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];char p2c[4];V4Local vec;char p40[8];}Msg_003E4DA0;extern char D_004E0140[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4DA0*,void*,Packet_003E4DA0*);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR_messagebaseR(a0, a1, a2) ((void)cMessage_ctor_cMessageNameR_messagebaseR((void *)(a0), (a1), (void *)(a2))) /* merge_units */
+
 
 
 
@@ -703,10 +731,12 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4DA0*,void*,int,int);
 
 
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -736,11 +766,12 @@ static inline void merge_flush_func_003E4DA0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4E90{int kind,id;unsigned char action,on;char pad[2];float a;int b;}Packet_003E4E90;
-typedef struct Msg_003E4E90{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];float a;int b;char p34[4];}Msg_003E4E90;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E01C0[];
+typedef struct Msg_003E4E90{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];float a;int b;char p34[4];}Msg_003E4E90;extern char D_004E01C0[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4E90*,void*,Packet_003E4E90*);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR_messagebaseR(a0, a1, a2) ((void)cMessage_ctor_cMessageNameR_messagebaseR((void *)(a0), (a1), (void *)(a2))) /* merge_units */
+
 
 
 
@@ -753,10 +784,12 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4E90*,void*,int,int);
 
 
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -784,11 +817,12 @@ static inline void merge_flush_func_003E4E90(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4F70{int kind,id;unsigned char action,on;char pad[2];float a;int b;}Packet_003E4F70;
-typedef struct Msg_003E4F70{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4F70;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E01E0[];
+typedef struct Msg_003E4F70{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4F70;extern char D_004E01E0[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4F70*,void*,Packet_003E4F70*);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR_messagebaseR(a0, a1, a2) ((void)cMessage_ctor_cMessageNameR_messagebaseR((void *)(a0), (a1), (void *)(a2))) /* merge_units */
+
 
 
 
@@ -801,10 +835,12 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4F70*,void*,int,int);
 
 
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -828,7 +864,12 @@ static inline void merge_flush_func_003E4F70(void) {} /* merge_units */
 
 /* merge_units: begin func_003E5060 */
 #pragma push /* merge_units */
+#if 0 /* merge_units */
 extern int NetRegisterMessageStart(void* reg);
+#endif /* merge_units */
+int NetRegisterMessageStart(...); /* merge_units */
+#define NetRegisterMessageStart(a0) (NetRegisterMessageStart((void *)(a0))) /* merge_units */
+
 extern int cMessage_RegisterFields(void* desc);
 extern int cCharActionMsg_RegisterFields(void);
 extern int NetMessageField(void* desc, void* field, int size, int count);
@@ -848,17 +889,20 @@ unsigned char cCharActionMsg_InteractParams_InitNet(void* reg)
         ok = 1;
     return ok;
 }
+#undef NetRegisterMessageStart /* merge_units */
 static inline void merge_flush_func_003E5060(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E5060 */
 
 /* merge_units: begin func_003E5120 */
 #pragma push /* merge_units */
+#define NetRegisterMessageStart(a0) (NetRegisterMessageStart((void *)(a0))) /* merge_units */
 extern int D_0055A210;
 #if 0 /* merge_units */
 extern void cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq(void);
 #endif /* merge_units */
 #define cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq(a0, a1, a2, a3) ((void)cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
 
 unsigned char cCharActionMsg_DestinationParams_InitNet(void* reg)
 {
@@ -873,6 +917,7 @@ unsigned char cCharActionMsg_DestinationParams_InitNet(void* reg)
         ok = 1;
     return ok;
 }
+#undef NetRegisterMessageStart /* merge_units */
 #undef cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq /* merge_units */
 static inline void merge_flush_func_003E5120(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -880,10 +925,12 @@ static inline void merge_flush_func_003E5120(void) {} /* merge_units */
 
 /* merge_units: begin func_003E51E0 */
 #pragma push /* merge_units */
+#define NetRegisterMessageStart(a0) (NetRegisterMessageStart((void *)(a0))) /* merge_units */
 #if 0 /* merge_units */
 extern int NetRegisterApplicationMessage(void* type, void* factory);
 #endif /* merge_units */
 #define NetRegisterApplicationMessage(a0, a1) (NetRegisterApplicationMessage((a0), (a1))) /* merge_units */
+
 
 
 extern int D_0055A208;
@@ -891,6 +938,7 @@ extern int D_0055A208;
 extern void cCharActionMsg_MotionParams_NetCharActionMotionParamsReq(void);
 #endif /* merge_units */
 #define cCharActionMsg_MotionParams_NetCharActionMotionParamsReq(a0, a1, a2, a3) ((void)cCharActionMsg_MotionParams_NetCharActionMotionParamsReq((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
 
 
 unsigned char cCharActionMsg_MotionParams_InitNet(void* reg)
@@ -906,6 +954,7 @@ unsigned char cCharActionMsg_MotionParams_InitNet(void* reg)
         ok = 1;
     return ok;
 }
+#undef NetRegisterMessageStart /* merge_units */
 #undef NetRegisterApplicationMessage /* merge_units */
 #undef cCharActionMsg_MotionParams_NetCharActionMotionParamsReq /* merge_units */
 static inline void merge_flush_func_003E51E0(void) {} /* merge_units */
@@ -914,12 +963,14 @@ static inline void merge_flush_func_003E51E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003E52A0 */
 #pragma push /* merge_units */
+#define NetRegisterMessageStart(a0) (NetRegisterMessageStart((void *)(a0))) /* merge_units */
 #define NetRegisterApplicationMessage(a0, a1) (NetRegisterApplicationMessage((a0), (a1))) /* merge_units */
 extern int D_0055A200;
 #if 0 /* merge_units */
 extern void cCharActionMsg_ObjectId_Int_Scalar_Bool_NetCharActionNetObjectIdIntScalarBoolReq(void);
 #endif /* merge_units */
 #define cCharActionMsg_ObjectId_Int_Scalar_Bool_NetCharActionNetObjectIdIntScalarBoolReq(a0, a1, a2, a3) ((void)cCharActionMsg_ObjectId_Int_Scalar_Bool_NetCharActionNetObjectIdIntScalarBoolReq((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
 
 
 unsigned char cCharActionMsg_ObjectId_Int_Scalar_Bool_InitNet(void* reg)
@@ -935,6 +986,7 @@ unsigned char cCharActionMsg_ObjectId_Int_Scalar_Bool_InitNet(void* reg)
         ok = 1;
     return ok;
 }
+#undef NetRegisterMessageStart /* merge_units */
 #undef NetRegisterApplicationMessage /* merge_units */
 #undef cCharActionMsg_ObjectId_Int_Scalar_Bool_NetCharActionNetObjectIdIntScalarBoolReq /* merge_units */
 static inline void merge_flush_func_003E52A0(void) {} /* merge_units */
@@ -943,12 +995,14 @@ static inline void merge_flush_func_003E52A0(void) {} /* merge_units */
 
 /* merge_units: begin func_003E5360 */
 #pragma push /* merge_units */
+#define NetRegisterMessageStart(a0) (NetRegisterMessageStart((void *)(a0))) /* merge_units */
 #define NetRegisterApplicationMessage(a0, a1) (NetRegisterApplicationMessage((a0), (a1))) /* merge_units */
 extern int D_0055A1F8;
 #if 0 /* merge_units */
 extern void cCharActionMsg_ObjectId_Int_NetCharActionNetObjectIdIntReq(void);
 #endif /* merge_units */
 #define cCharActionMsg_ObjectId_Int_NetCharActionNetObjectIdIntReq(a0, a1, a2, a3) ((void)cCharActionMsg_ObjectId_Int_NetCharActionNetObjectIdIntReq((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
 
 
 unsigned char cCharActionMsg_ObjectId_Int_InitNet(void* reg)
@@ -962,8 +1016,92 @@ unsigned char cCharActionMsg_ObjectId_Int_InitNet(void* reg)
         ok = 1;
     return ok;
 }
+#undef NetRegisterMessageStart /* merge_units */
 #undef NetRegisterApplicationMessage /* merge_units */
 #undef cCharActionMsg_ObjectId_Int_NetCharActionNetObjectIdIntReq /* merge_units */
 static inline void merge_flush_func_003E5360(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E5360 */
+
+/* merge_units: begin func_003E53F0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern int NetRegisterMessageStart(void);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern int NetMessageField(void* buf, void* end, int size, int count);
+#endif /* merge_units */
+#define NetMessageField(a0, a1, a2, a3) (NetMessageField((a0), (a1), (a2), (a3))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int NetRegisterApplicationMessage(void* obj, void* callback);
+#endif /* merge_units */
+#define NetRegisterApplicationMessage(a0, a1) (NetRegisterApplicationMessage((a0), (a1))) /* merge_units */
+
+extern char D_0055A1F0[];
+#if 0 /* merge_units */
+extern void cCharActionMsg_ObjectId_NetCharActionNetObjectIDReq();
+#endif /* merge_units */
+#define cCharActionMsg_ObjectId_NetCharActionNetObjectIDReq(a0, a1, a2, a3) ((void)cCharActionMsg_ObjectId_NetCharActionNetObjectIDReq((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
+
+/* Runs the setup sequence; returns 1 only if every step succeeds. */
+unsigned char cCharActionMsg_ObjectId_InitNet(void) {
+    unsigned char ok = 0;
+    char buf[0xC];
+    int err;
+    if (!NetRegisterMessageStart() && cCharActionMsg_RegisterFields() && !(err = NetMessageField(buf, buf + 0xC, 4, 1)) && !err
+        && !NetRegisterApplicationMessage(D_0055A1F0, cCharActionMsg_ObjectId_NetCharActionNetObjectIDReq)) {
+        ok = 1;
+    }
+    return ok;
+}
+#undef NetMessageField /* merge_units */
+#undef NetRegisterApplicationMessage /* merge_units */
+#undef cCharActionMsg_ObjectId_NetCharActionNetObjectIDReq /* merge_units */
+static inline void merge_flush_func_003E53F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E53F0 */
+
+/* merge_units: begin func_003E5470 */
+#pragma push /* merge_units */
+typedef struct Hdr { char pad[0xC]; int a; int b; int c; int d; } Hdr;
+extern char D_0055A1E8[];
+#if 0 /* merge_units */
+extern int NetMessageField(Hdr* h, void* dst, int size, int count);
+#endif /* merge_units */
+#define NetMessageField(a0, a1, a2, a3) (NetMessageField((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern int NetRegisterApplicationMessage(void* table, void* fn);
+#endif /* merge_units */
+#define NetRegisterApplicationMessage(a0, a1) (NetRegisterApplicationMessage((a0), (a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cCharActionMsg_Vector_NetCharActionVectorReq(void);
+#endif /* merge_units */
+#define cCharActionMsg_Vector_NetCharActionVectorReq(a0, a1, a2, a3) ((void)cCharActionMsg_Vector_NetCharActionVectorReq((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
+/* Reads four header words and registers the handler; returns 1 on success. */
+unsigned char cCharActionMsg_Vector_InitNet(void)
+{
+    Hdr h;
+    unsigned char ok = 0;
+    if (NetRegisterMessageStart() == 0 && cCharActionMsg_RegisterFields() != 0 &&
+        NetMessageField(&h, &h.a, 4, 1) == 0 &&
+        NetMessageField(&h, &h.b, 4, 1) == 0 &&
+        NetMessageField(&h, &h.c, 4, 1) == 0 &&
+        NetMessageField(&h, &h.d, 4, 1) == 0 &&
+        NetRegisterApplicationMessage(D_0055A1E8, cCharActionMsg_Vector_NetCharActionVectorReq) == 0)
+        ok = 1;
+    return ok;
+}
+#undef NetMessageField /* merge_units */
+#undef NetRegisterApplicationMessage /* merge_units */
+#undef cCharActionMsg_Vector_NetCharActionVectorReq /* merge_units */
+static inline void merge_flush_func_003E5470(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E5470 */

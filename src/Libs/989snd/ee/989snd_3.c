@@ -1,5 +1,5 @@
 /*
- * Libs/989snd/ee/989snd: 7 files, 003A6AD0-003A6DA0
+ * Libs/989snd/ee/989snd: 8 files, 003A6AD0-003A7060
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -181,6 +181,7 @@ extern int D_0053DC00;
 #endif /* merge_units */
 #define D_0053DC00 (*(int*)&D_0053DC00) /* merge_units */
 
+
 extern int sceCdSearchFile_2(Info3A6DA0* out, char* name);
 extern char* strncpy(char* d, const char* s, unsigned int n);
 extern void SyncDCache(void* p, char* k);
@@ -189,6 +190,7 @@ extern void InvalidDCache(void* p, char* k);
 extern int snd_SendIOPCommandAndWait(int cmd, int size, void* req);
 #endif /* merge_units */
 #define snd_SendIOPCommandAndWait(a0, a1, a2) (snd_SendIOPCommandAndWait((a0), (a1), (int *)(a2))) /* merge_units */
+
 
 }
 #pragma push
@@ -248,6 +250,7 @@ extern void snd_SendIOPCommandNoWait(int cmd, int size, void* data, int a3, int 
 #define snd_SendIOPCommandNoWait(a0, a1, a2, a3, a4) ((void)snd_SendIOPCommandNoWait((a0), (a1), (int *)(a2), (a3), (a4))) /* merge_units */
 
 
+
 int snd_StreamSafeCdBreak(void)
 {
     if (D_0053DC00 == 0)
@@ -270,7 +273,12 @@ extern void InvalidDCache(int*, char*);
 #define InvalidDCache(a0, a1) (InvalidDCache((void *)(a0), (a1))) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 extern int sceCdSync(void);
+#endif /* merge_units */
+int sceCdSync(...); /* merge_units */
+
 extern void snd_FlushSoundCommands(void);
 extern int D_0053DC18;
 extern int D_00542800;
@@ -304,3 +312,73 @@ int snd_StreamSafeCdSync(int wait)
 static inline void merge_flush_func_003A6F70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A6F70 */
+
+/* merge_units: begin particle_3A7060 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void SyncDCache(int*, char*);
+#endif /* merge_units */
+#define SyncDCache(a0, a1) (SyncDCache((void *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void InvalidDCache(int*, char*);
+#endif /* merge_units */
+#define InvalidDCache(a0, a1) (InvalidDCache((void *)(a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int sceCdSync(int);
+#endif /* merge_units */
+#define sceCdSync(a0) (sceCdSync((int)(a0))) /* merge_units */
+
+extern int sceCdRead(int, int, int);
+#if 0 /* merge_units */
+extern int snd_SendIOPCommandNoWait(int, int, int*, int, int);
+#endif /* merge_units */
+#define snd_SendIOPCommandNoWait(a0, a1, a2, a3, a4) (snd_SendIOPCommandNoWait((a0), (a1), (a2), (a3), (a4))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int D_0053DC00;
+#endif /* merge_units */
+#define D_0053DC00 (*(int*)&D_0053DC00) /* merge_units */
+
+extern int D_0053DC10;
+static inline unsigned char Done3A7060(void) { return !D_00542800; }
+static inline int Poll3A7060(char* k) {
+    int t;
+    InvalidDCache(&D_00542800, k);
+    t = Done3A7060();
+    D_0053DC18 = t;
+    return t;
+}
+static inline int Check3A7060(int w) {
+    if (D_0053DC00 == 0) return sceCdSync(w);
+    if (Poll3A7060(&D_0054283F) == 1) return 0;
+    return 1;
+}
+#pragma push
+#pragma bool off
+int snd_StreamSafeCdRead(int a, int b, int c)
+{
+    int buf[3];
+    if (D_0053DC00 == 0) return sceCdRead(a, b, c);
+    if (Check3A7060(1) == 1) return 0;
+    D_00542800 = 1;
+    D_00542810 = 0;
+    SyncDCache(&D_00542800, &D_0054283F);
+    D_0053DC10 = 1;
+    buf[0] = a;
+    buf[1] = b;
+    buf[2] = c;
+    D_0053DC18 = 0;
+    snd_SendIOPCommandNoWait(0x38, 0xC, buf, 0, 0);
+    return 1;
+}
+#pragma pop
+#undef SyncDCache /* merge_units */
+#undef InvalidDCache /* merge_units */
+#undef sceCdSync /* merge_units */
+#undef snd_SendIOPCommandNoWait /* merge_units */
+#undef D_0053DC00 /* merge_units */
+static inline void merge_flush_particle_3A7060(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end particle_3A7060 */

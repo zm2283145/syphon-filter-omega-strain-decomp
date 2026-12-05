@@ -549,6 +549,11 @@ def call_macro(name, mine, theirs, c_mode=False, structs=False):
         if a[0] != b[0]:
             body = f"({' '.join(a[0])})" + body
         return f"#define {name}({', '.join(args)}) ({body})"
+    if a and b and b[2] and not b[1] and not a[1] and not a[2] and a[0] != b[0]:
+        # theirs is f(...) and the block's f(void): only the result is converted
+        if b[0] == ["void"]:
+            return None
+        return f"#define {name}() (({' '.join(a[0])}){name}())"
     loose = bool(a and b and not a[1] and not b[2] and b[1] and all(word_type(t) for t in b[1]))
     if loose:
         # the block declares f() or f(...): its calls pass default-promoted words
@@ -848,7 +853,9 @@ def hidden_protos(text, chunks, unit_dir):
             continue
         ok = [o for o in occ if all(v in KEYWORDS or not re.fullmatch(r"[A-Za-z_]\w*", v)
                                     for t in [o[0][0]] + list(o[0][1]) for v in t)]
-        if ok:
+        if (vals := loose_proto(n, [o[0] for o in occ])):
+            out[n] = (vals, len(chunks))
+        elif ok:
             best = max(ok, key=lambda o: (4 * o[0][2] + 2 * (o[0][0] != ("void",)) + bool(o[0][1]), -o[2]))
             out[n] = (best[1], best[2])
         elif (vals := common_proto(n, [o[0] for o in occ])):
@@ -862,6 +869,26 @@ def hidden_protos(text, chunks, unit_dir):
 
 def builtin(t):
     return all(v in KEYWORDS or not re.fullmatch(r"[A-Za-z_]\w*", v) for v in t)
+
+
+def loose_proto(name, sigs):
+    """`ret name(...)` for prototypes (proto_sig values) that disagree on the
+    parameter count, none variadic, when every parameter is a word (word_type)
+    and every result void or a word. Each block calls it through a call macro
+    that converts the arguments to its own parameter types, which compiles to
+    the same call as its own prototype. The result is the first non-void one
+    (void * for a pointer to a block type). None otherwise."""
+    if any(sg[2] for sg in sigs) or len({len(sg[1]) for sg in sigs}) < 2:
+        return None
+    if not all(word_type(t) for sg in sigs for t in sg[1]):
+        return None
+    rets = [list(sg[0]) for sg in sigs if sg[0] != ("void",)]
+    if not all(word_type(r) for r in rets):
+        return None
+    ret = rets[0] if rets else ["void"]
+    if "*" in ret and not builtin(ret):
+        ret = ["void", "*"]
+    return ret + [name, "(", "...", ")"]
 
 
 def common_proto(name, sigs):

@@ -1,5 +1,34 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Korean-specific matching, round 2 (kor2)
+
+**323** Korean-different functions now match the Korean build, up from 269 (+54),
+with no earlier Korean match lost.
+
+- **Older compiler (+36):** the Korean build used CodeWarrior 3.0 b38 for units
+  that US builds with b50. `tools/region_match.py` maps compilers per region
+  (`REGION_COMPILERS`); no source changes were needed.
+- **Loop bound (+8):** Korean "swap-remove" loops compare `i <= last` where US
+  has `last >= i`, guarded with `#if REGION_KOR` in GobjMan_2, gameobj_5,
+  AgentData_13, taser_6, grenade_3, backpack_3, human_21 and human_93.
+- **Other fixes (+10).**
+
+`tools/region_hunks.py` now also treats a pending pure insertion as pending when
+the same text exists in another file. `config/SCKA_200.32/region_hunks.json`
+has 502 cumulative changes in 139 files.
+
+Verification:
+- On this base, `region_hunks.py apply --serial SCKA_200.32` gives 843
+  already and 18 applied; a second run gives 861 already.
+- Clean US build: SHA-256
+  `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+- PAL check is unchanged (205, no new failures); Korean check gives 323 with
+  no new failures.
+
+Still open: `cBaseObjList_Purge` and functions that call a Korean-only
+function at 0x2A9120. `region_match.py` only resolves symbols that exist in
+the US build. Evidence: `build/agents/copilot_source_merge_20261204_goal/kor2/`.
+
 ## Korean-specific matching (kor1)
 
 **269** functions whose Korean (SCKA-20032, NTSC-J/A) code differs from US now

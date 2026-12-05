@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00331870 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -59,7 +60,11 @@ void cAgentData_GetLockedParts_cArrayP(AgentData2500* a, PtrVec2500* list) {
         int fill;
         key = std_vector_charPtr_opIndex_uint_2(a->awards, i);
         last = list->count - 1;
+#if REGION_KOR
+        for (j = 0; j <= last; j++) {
+#else
         for (j = 0; last >= j; j++) {
+#endif
             int* slot = &list->data[j];
             if (*slot == *key) {
                 *slot = list->data[last];

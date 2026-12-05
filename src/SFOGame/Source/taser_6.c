@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00266200 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -203,7 +204,11 @@ extern "C" Obj266* cAirTaser_dtor(Obj266* self, short deleteFlag) {
             int i;
             int last = D_004F8354 - 1;
             int fill;
+#if REGION_KOR
+            for (i = 0; i <= last; i++) {
+#else
             for (i = 0; last >= i; i++) {
+#endif
                 int* e = &D_004F8358[i];
                 if (*e == (int)self) {
                     *e = D_004F8358[last];

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin AreaEffectPtrVec_opIndex */
 #pragma push /* merge_units */
 /*
@@ -109,7 +110,11 @@ extern "C" GObj25A* AreaEffect_dtor(GObj25A* self, short deleteFlag) {
             int i;
             int last = D_004F8044 - 1;
             int fill;
+#if REGION_KOR
+            for (i = 0; i <= last; i++) {
+#else
             for (i = 0; last >= i; i++) {
+#endif
                 int* e = &D_004F8048[i];
                 if (*e == (int)self) {
                     *e = D_004F8048[last];

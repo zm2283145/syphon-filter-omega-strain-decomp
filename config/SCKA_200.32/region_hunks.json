@@ -404,6 +404,138 @@
   ]
  },
  {
+  "file": "src/Libs/SFOLib/Source/GobjMan_2.c",
+  "line": 95,
+  "before": [
+   "}",
+   "static inline int Ne_40B510(int* a, int* b) { return !(a == b); }",
+   "static inline void Remove_40B510(GobjVec* v, int value, int* fill)",
+   "{",
+   "    int i;",
+   "    int last = v->count - 1;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    for (i = 0; i <= last; i++) {",
+   "#else"
+  ],
+  "after": [
+   "    for (i = 0; last >= i; i++) {",
+   "        int* e = &v->data[i];",
+   "        if (*e == value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }"
+  ],
+  "after_new": [
+   "    for (i = 0; last >= i; i++) {",
+   "#endif",
+   "        int* e = &v->data[i];",
+   "        if (*e == value) {",
+   "            *e = v->data[last];",
+   "            last--;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GobjMan_2.c",
+  "line": 99,
+  "before": [
+   "    int i;",
+   "    int last = v->count - 1;",
+   "#if REGION_KOR",
+   "    for (i = 0; i <= last; i++) {",
+   "#else",
+   "    for (i = 0; last >= i; i++) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        int* e = &v->data[i];",
+   "        if (*e == value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }",
+   "    }"
+  ],
+  "after_new": [
+   "        int* e = &v->data[i];",
+   "        if (*e == value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GobjMan_2.c",
+  "line": 294,
+  "before": [
+   "{",
+   "    if (self) {",
+   "        Vec40B830* v = GetPurgeList();",
+   "        int i;",
+   "        int last = v->count - 1;",
+   "        int zero;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        for (i = 0; i <= last; i++) {",
+   "#else"
+  ],
+  "after": [
+   "        for (i = 0; !(last < i); i++) {",
+   "            if (v->data[i] == self) {",
+   "                v->data[i] = v->data[last];",
+   "                last--;",
+   "            }",
+   "        }"
+  ],
+  "after_new": [
+   "        for (i = 0; !(last < i); i++) {",
+   "#endif",
+   "            if (v->data[i] == self) {",
+   "                v->data[i] = v->data[last];",
+   "                last--;",
+   "            }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GobjMan_2.c",
+  "line": 298,
+  "before": [
+   "        int last = v->count - 1;",
+   "        int zero;",
+   "#if REGION_KOR",
+   "        for (i = 0; i <= last; i++) {",
+   "#else",
+   "        for (i = 0; !(last < i); i++) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            if (v->data[i] == self) {",
+   "                v->data[i] = v->data[last];",
+   "                last--;",
+   "            }",
+   "        }",
+   "        zero = 0;"
+  ],
+  "after_new": [
+   "            if (v->data[i] == self) {",
+   "                v->data[i] = v->data[last];",
+   "                last--;",
+   "            }",
+   "        }",
+   "        zero = 0;"
+  ]
+ },
+ {
   "file": "src/Libs/SFOLib/Source/HeadSet.c",
   "line": 1003,
   "before": [
@@ -1577,6 +1709,72 @@
    "    return var_s4;",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/gameobj_5.c",
+  "line": 405,
+  "before": [
+   "",
+   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Remove_OrderNotPreserved(PtrVec_393600* v, int* value)",
+   "{",
+   "    int i;",
+   "    int last = v->count - 1;",
+   "    int fill;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    for (i = 0; i <= last; i++) {",
+   "#else"
+  ],
+  "after": [
+   "    for (i = 0; last >= i; i++) {",
+   "        int* e = &v->data[i];",
+   "        if (*e == *value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }"
+  ],
+  "after_new": [
+   "    for (i = 0; last >= i; i++) {",
+   "#endif",
+   "        int* e = &v->data[i];",
+   "        if (*e == *value) {",
+   "            *e = v->data[last];",
+   "            last--;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/gameobj_5.c",
+  "line": 409,
+  "before": [
+   "    int last = v->count - 1;",
+   "    int fill;",
+   "#if REGION_KOR",
+   "    for (i = 0; i <= last; i++) {",
+   "#else",
+   "    for (i = 0; last >= i; i++) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        int* e = &v->data[i];",
+   "        if (*e == *value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }",
+   "    }"
+  ],
+  "after_new": [
+   "        int* e = &v->data[i];",
+   "        if (*e == *value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }",
+   "    }"
   ]
  },
  {
@@ -7704,6 +7902,72 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/AgentData_13.c",
+  "line": 63,
+  "before": [
+   "        int j;",
+   "        int last;",
+   "        int* key;",
+   "        int fill;",
+   "        key = std_vector_charPtr_opIndex_uint_2(a->awards, i);",
+   "        last = list->count - 1;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        for (j = 0; j <= last; j++) {",
+   "#else"
+  ],
+  "after": [
+   "        for (j = 0; last >= j; j++) {",
+   "            int* slot = &list->data[j];",
+   "            if (*slot == *key) {",
+   "                *slot = list->data[last];",
+   "                last--;",
+   "            }"
+  ],
+  "after_new": [
+   "        for (j = 0; last >= j; j++) {",
+   "#endif",
+   "            int* slot = &list->data[j];",
+   "            if (*slot == *key) {",
+   "                *slot = list->data[last];",
+   "                last--;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_13.c",
+  "line": 67,
+  "before": [
+   "        key = std_vector_charPtr_opIndex_uint_2(a->awards, i);",
+   "        last = list->count - 1;",
+   "#if REGION_KOR",
+   "        for (j = 0; j <= last; j++) {",
+   "#else",
+   "        for (j = 0; last >= j; j++) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            int* slot = &list->data[j];",
+   "            if (*slot == *key) {",
+   "                *slot = list->data[last];",
+   "                last--;",
+   "            }",
+   "        }"
+  ],
+  "after_new": [
+   "            int* slot = &list->data[j];",
+   "            if (*slot == *key) {",
+   "                *slot = list->data[last];",
+   "                last--;",
+   "            }",
+   "        }"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/AgentData_16.c",
   "line": 582,
   "before": [
@@ -11573,6 +11837,72 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/backpack_3.c",
+  "line": 440,
+  "before": [
+   "    nGobjManager_RemoveGOBJ(self);",
+   "    {",
+   "        Vec* v = g_BackpackList;",
+   "        int i;",
+   "        int last = v->count - 1;",
+   "        int fill;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        for (i = 0; i <= last; i++) {",
+   "#else"
+  ],
+  "after": [
+   "        for (i = 0; last >= i; i++) {",
+   "            void** e = &v->items[i];",
+   "            if (*e == self) {",
+   "                *e = v->items[last];",
+   "                last--;",
+   "            }"
+  ],
+  "after_new": [
+   "        for (i = 0; last >= i; i++) {",
+   "#endif",
+   "            void** e = &v->items[i];",
+   "            if (*e == self) {",
+   "                *e = v->items[last];",
+   "                last--;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/backpack_3.c",
+  "line": 444,
+  "before": [
+   "        int last = v->count - 1;",
+   "        int fill;",
+   "#if REGION_KOR",
+   "        for (i = 0; i <= last; i++) {",
+   "#else",
+   "        for (i = 0; last >= i; i++) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            void** e = &v->items[i];",
+   "            if (*e == self) {",
+   "                *e = v->items[last];",
+   "                last--;",
+   "            }",
+   "        }"
+  ],
+  "after_new": [
+   "            void** e = &v->items[i];",
+   "            if (*e == self) {",
+   "                *e = v->items[last];",
+   "                last--;",
+   "            }",
+   "        }"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/bullet_2.c",
   "line": 733,
   "before": [
@@ -14489,6 +14819,72 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/grenade_3.c",
+  "line": 113,
+  "before": [
+   "    if (self) {",
+   "        self->vt = ((char*)((char*)D_004DC5B0));",
+   "        {",
+   "            int i;",
+   "            int last = D_004F8044 - 1;",
+   "            int fill;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            for (i = 0; i <= last; i++) {",
+   "#else"
+  ],
+  "after": [
+   "            for (i = 0; last >= i; i++) {",
+   "                int* e = &D_004F8048[i];",
+   "                if (*e == (int)self) {",
+   "                    *e = D_004F8048[last];",
+   "                    last--;",
+   "                }"
+  ],
+  "after_new": [
+   "            for (i = 0; last >= i; i++) {",
+   "#endif",
+   "                int* e = &D_004F8048[i];",
+   "                if (*e == (int)self) {",
+   "                    *e = D_004F8048[last];",
+   "                    last--;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/grenade_3.c",
+  "line": 117,
+  "before": [
+   "            int last = D_004F8044 - 1;",
+   "            int fill;",
+   "#if REGION_KOR",
+   "            for (i = 0; i <= last; i++) {",
+   "#else",
+   "            for (i = 0; last >= i; i++) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                int* e = &D_004F8048[i];",
+   "                if (*e == (int)self) {",
+   "                    *e = D_004F8048[last];",
+   "                    last--;",
+   "                }",
+   "            }"
+  ],
+  "after_new": [
+   "                int* e = &D_004F8048[i];",
+   "                if (*e == (int)self) {",
+   "                    *e = D_004F8048[last];",
+   "                    last--;",
+   "                }",
+   "            }"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/hud.c",
   "line": 65,
   "before": [
@@ -14854,6 +15250,72 @@
    "        callback->b4 = 1;",
    "        callback->duration = callbackWaitDuration;",
    "        callback->b5 = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_21.c",
+  "line": 187,
+  "before": [
+   "extern void std_vector_pod_int_resize(PtrVec_1A0080* v, int n, int* fill);",
+   "static inline void Remove_1A0080(PtrVec_1A0080* v, int value)",
+   "{",
+   "    int i;",
+   "    int last = v->count - 1;",
+   "    int fill;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    for (i = 0; i <= last; i++) {",
+   "#else"
+  ],
+  "after": [
+   "    for (i = 0; last >= i; i++) {",
+   "        int* e = &v->data[i];",
+   "        if (*e == value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }"
+  ],
+  "after_new": [
+   "    for (i = 0; last >= i; i++) {",
+   "#endif",
+   "        int* e = &v->data[i];",
+   "        if (*e == value) {",
+   "            *e = v->data[last];",
+   "            last--;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_21.c",
+  "line": 191,
+  "before": [
+   "    int last = v->count - 1;",
+   "    int fill;",
+   "#if REGION_KOR",
+   "    for (i = 0; i <= last; i++) {",
+   "#else",
+   "    for (i = 0; last >= i; i++) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        int* e = &v->data[i];",
+   "        if (*e == value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }",
+   "    }"
+  ],
+  "after_new": [
+   "        int* e = &v->data[i];",
+   "        if (*e == value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }",
+   "    }"
   ]
  },
  {
@@ -15803,6 +16265,72 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/human_93.c",
+  "line": 162,
+  "before": [
+   "",
+   "void cArray_cTreeNode_cSkaSystemPtrPtr_Remove_OrderNotPreserved(PtrVec_1AD940* v, int* value)",
+   "{",
+   "    int i;",
+   "    int last = v->count - 1;",
+   "    int fill;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    for (i = 0; i <= last; i++) {",
+   "#else"
+  ],
+  "after": [
+   "    for (i = 0; last >= i; i++) {",
+   "        int* e = &v->data[i];",
+   "        if (*e == *value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }"
+  ],
+  "after_new": [
+   "    for (i = 0; last >= i; i++) {",
+   "#endif",
+   "        int* e = &v->data[i];",
+   "        if (*e == *value) {",
+   "            *e = v->data[last];",
+   "            last--;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_93.c",
+  "line": 166,
+  "before": [
+   "    int last = v->count - 1;",
+   "    int fill;",
+   "#if REGION_KOR",
+   "    for (i = 0; i <= last; i++) {",
+   "#else",
+   "    for (i = 0; last >= i; i++) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        int* e = &v->data[i];",
+   "        if (*e == *value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }",
+   "    }"
+  ],
+  "after_new": [
+   "        int* e = &v->data[i];",
+   "        if (*e == *value) {",
+   "            *e = v->data[last];",
+   "            last--;",
+   "        }",
+   "    }"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/machine_3.c",
   "line": 74,
   "before": [
@@ -16344,6 +16872,72 @@
    "        self->mTipGlowParticle = p;",
    "    }",
    "    *(void**)&msg = D_004DAE30;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/taser_6.c",
+  "line": 207,
+  "before": [
+   "            }",
+   "        }",
+   "        {",
+   "            int i;",
+   "            int last = D_004F8354 - 1;",
+   "            int fill;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            for (i = 0; i <= last; i++) {",
+   "#else"
+  ],
+  "after": [
+   "            for (i = 0; last >= i; i++) {",
+   "                int* e = &D_004F8358[i];",
+   "                if (*e == (int)self) {",
+   "                    *e = D_004F8358[last];",
+   "                    last--;",
+   "                }"
+  ],
+  "after_new": [
+   "            for (i = 0; last >= i; i++) {",
+   "#endif",
+   "                int* e = &D_004F8358[i];",
+   "                if (*e == (int)self) {",
+   "                    *e = D_004F8358[last];",
+   "                    last--;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/taser_6.c",
+  "line": 211,
+  "before": [
+   "            int last = D_004F8354 - 1;",
+   "            int fill;",
+   "#if REGION_KOR",
+   "            for (i = 0; i <= last; i++) {",
+   "#else",
+   "            for (i = 0; last >= i; i++) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                int* e = &D_004F8358[i];",
+   "                if (*e == (int)self) {",
+   "                    *e = D_004F8358[last];",
+   "                    last--;",
+   "                }",
+   "            }"
+  ],
+  "after_new": [
+   "                int* e = &D_004F8358[i];",
+   "                if (*e == (int)self) {",
+   "                    *e = D_004F8358[last];",
+   "                    last--;",
+   "                }",
+   "            }"
   ]
  },
  {

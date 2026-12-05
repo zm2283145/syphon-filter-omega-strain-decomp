@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00253DD0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -436,7 +437,11 @@ extern "C" void cBackpack_Remove(Bp_00254770* self)
         int i;
         int last = v->count - 1;
         int fill;
+#if REGION_KOR
+        for (i = 0; i <= last; i++) {
+#else
         for (i = 0; last >= i; i++) {
+#endif
             void** e = &v->items[i];
             if (*e == self) {
                 *e = v->items[last];

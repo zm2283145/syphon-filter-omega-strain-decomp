@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin materialProperties_40B410 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -91,7 +92,11 @@ static inline void Remove_40B510(GobjVec* v, int value, int* fill)
 {
     int i;
     int last = v->count - 1;
+#if REGION_KOR
+    for (i = 0; i <= last; i++) {
+#else
     for (i = 0; last >= i; i++) {
+#endif
         int* e = &v->data[i];
         if (*e == value) {
             *e = v->data[last];
@@ -286,7 +291,11 @@ Obj40B830* cBaseObjList_dtor(Obj40B830* self, short del)
         int i;
         int last = v->count - 1;
         int zero;
+#if REGION_KOR
+        for (i = 0; i <= last; i++) {
+#else
         for (i = 0; !(last < i); i++) {
+#endif
             if (v->data[i] == self) {
                 v->data[i] = v->data[last];
                 last--;

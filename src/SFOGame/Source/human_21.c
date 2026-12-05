@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0019FE90 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -183,7 +184,11 @@ static inline void Remove_1A0080(PtrVec_1A0080* v, int value)
     int i;
     int last = v->count - 1;
     int fill;
+#if REGION_KOR
+    for (i = 0; i <= last; i++) {
+#else
     for (i = 0; last >= i; i++) {
+#endif
         int* e = &v->data[i];
         if (*e == value) {
             *e = v->data[last];

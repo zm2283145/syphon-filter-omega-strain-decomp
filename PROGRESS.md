@@ -1,6 +1,16 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-05, Korean-specific matching)
+## Latest verified snapshot (2026-12-05, Korean-specific matching round 2)
+
+**323** Korean-different functions now match the Korean build (SCKA-20032),
+up from 269. Most new matches come from building units with CodeWarrior 3.0
+b38 for Korean, plus a Korean-only loop-bound form. The US build is
+unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match, 4,133 units. PAL stays at 204
+credited matches. See `docs/region_kor_matching.md`.
+
+## Previous verified snapshot (2026-12-05, Korean-specific matching)
 
 **269** Korean-different functions now match the Korean build (SCKA-20032)
 from the shared sources through `REGION_KSEL`/`REGION_KOR` guards

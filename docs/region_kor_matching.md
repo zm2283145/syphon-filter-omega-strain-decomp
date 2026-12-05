@@ -43,7 +43,9 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Tool changes (shared files)
 
-* `include/region.h`: Korean block (`REGION_KOR_ID`, `REGION_KOR`, `REGION_KSEL`).
+* `include/region.h`: Korean block (`REGION_KOR_ID`, `REGION_KOR`, `REGION_KSEL`, and
+  since round 3 `REGION_KARG(x)`, which expands to `, x` under `SFO_KOR` and to nothing
+  otherwise; it adds a trailing parameter or argument).
 * `tools/region_match.py`:
   * `REGION_DEFINES` gains `"SCKA_200.32": "-DSFO_KOR"`.
   * `REGION_COMPILERS` maps a region serial to compiler substitutions:
@@ -52,6 +54,10 @@ matches, but a data relocation target differs); `mismatch`.
     Serials not in the table, including PAL, are unchanged.
   * `Carry` uses `region_progress.Matcher` when it exists and falls back to
     `locate`/`check` otherwise.
+  * Round 3: region-only symbols. `Carry` reads `config/<serial>/region_symbols.txt`
+    (lines `name = 0xADDR;`) when it exists. `target()` resolves a relocation to such
+    a name, which is not in the US symbol tables, to that region address. Only Korean has
+    the file (`KOR_00423440`), so PAL results are identical.
 * `tools/region_hunks.py`:
   * `--serial` on `export`/`apply` (default `SCES_520.33`, the old behaviour).
   * `apply --serial X` applies every manifest up to and including X in order: PAL, then
@@ -102,6 +108,27 @@ matches, but a data relocation target differs); `mismatch`.
 * **Literal-only differences** are wrapped automatically in kor2, with the PAL-style
   autoselect run against Korean.
 
+* **Round 3: call-signature changes.**
+  * `cGameFrontEnd_PushMessageBox` (KOR 0x2A9120) has a 7th byte argument. Prototypes
+    gain `REGION_KARG(int)` and calls gain `REGION_KARG(0)`, across about 41 files. Two
+    GuiOnlineConnect sites pass 1 (KOR 0x2A0E48, 0x2A26E8).
+  * `GuiKeyboard_Display` (KOR 0x332230) gets a byte-limit argument after max-chars:
+    0x20 for 0xF, 0xC8 for 0x28, 0x40 for 0x40.
+  * `GuiOnlineOptions_ExitScreen` (KOR 0x2BBBC0) gets an `ask` argument. `HandleInput`
+    passes 1 for the first button and 0 for the second; the Korean body shows box type 5
+    with string 0xE and callback id 0x21. Matching needs an early `return` after the
+    message branch, so the branch to the shared exit is not threaded.
+* **Message-id shifts.** Many lobby/keyboard message ids are +1 in Korean, both at
+  the call site (`PushMessageBox`/`GuiKeyboard_Display` ids) and in the matching
+  `onMessage` comparisons (e.g. NetContacts 0xD→0xE, NetMessages 0x19→0x1A,
+  OnlineOptions 0x1E→0x1F).
+* **Korean-only helper `KOR_00423440`** (`int f(void*) { return 1; }`, globalization_2,
+  no US counterpart). Korean calls it on a `String` before `c_str` when the text goes to a
+  text widget or the lobby. It is declared as an extern and resolved through
+  `region_symbols.txt`. Matched callers: GuiNetContacts_SelectAgentRemove,
+  GuiNetAgencyCell_SelectAgentRemove, GuiNetMessageArray_onElementRender,
+  GuiNetContacts_onMessage.
+
 ## Blockers / skipped
 
 * `cGameSystem_Render`, `cMap_Activate`/`cMap_Deactivate`, `GuiTitleScreen_onWake`,
@@ -113,8 +140,14 @@ matches, but a data relocation target differs); `mismatch`.
   changed store width and an extra global.
 * `cSkaPlaybackGroup_Rewind`: register allocation swaps `$f0`/`$f1`.
 * `cMovieSubtitles_FirstFrame`/`ResetText`: many subtitle-struct offsets shift.
-* `GuiOnlineOptions_SaveDone`, `GuiCommandCenter_onInput`: the call targets and
-  arguments differ.
+* GuiOnlineConnect (17 functions): Korean restructures the object (0x144 bytes vs
+  0x124) and the carry-over map points these names at unrelated Korean code.
+* `GuiOnlineOptions_onMessage`: Korean adds a handler for callback 0x21 that calls eight
+  Korean-side functions and uses a byte at 0x0058FAF8.
+* Other `KOR_00423440` callers with larger diffs: GuiNetAgencyCell_PollLobby,
+  UpdateCellMessage and Activate; GuiOnlineOptions_ApplyChanges and Activate;
+  GuiMissionLobbyScreen_onAdvanceTime and SelectAgentInfo; GuiMenuScreen_JoinGame;
+  GuiAgentInfo_DisplayRemoteAgent and DisplayLocalAgent.
 * Code-correct but not credited:
   * 15 `unverified`, e.g. MemCard_5, SFOLobby_Account GetPolicy, machine_3/5, hud;
   * 6 `relocation`, e.g. GuiStartMenu_onAdd (D_00497978), cMemMan_Init_void,
@@ -122,12 +155,13 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-323 Korean-different functions match (322 of the 758 that are absent from the
-carry-over, plus 1 unplaced). Round 1 matched 269; round 2 added 54 (36 from
-the b38 compiler, 8 from the loop bound, 10 from other fixes). The 29 carried-over
-functions that the region check reports as not matching are the same before and after
-these edits. The PAL check still reports 205 matches with the same 26 carried-over
-non-matches, and the US build is byte-identical.
+344 Korean-different functions match (342 of the 758 that are absent from the
+carry-over, plus 2 other). Round 1 matched 269, round 2 reached 323, and
+round 3 added 21: the `PushMessageBox` 7th argument, `GuiKeyboard_Display`'s
+extra argument, the id shifts, `KOR_00423440` callers and `GuiOnlineOptions_ExitScreen`.
+The 29 carried-over functions that the region check reports as not matching are the same
+before and after these edits. The PAL check still reports 205 matches with the same 26
+carried-over non-matches, and the US build is byte-identical.
 
 ### Matched functions
 
@@ -248,6 +282,7 @@ non-matches, and the US build is byte-identical.
 | `cMap_dtor` | SFOGame/Source/map_8 | 0x0026E5F0 | 0x0026DDC0 | 0x1C0 |
 | `cBullet_Move` | SFOGame/Source/bullet_2 | 0x00276420 | 0x00276460 | 0x1638 |
 | `cBullet_InitBullet` | SFOGame/Source/bullet_2 | 0x00277A60 | 0x00277AA0 | 0x380 |
+| `GuiTitleScreen_onMessage` | SFOGame/Source/GuiTitleScreen | 0x00287DC0 | 0x00287E00 | 0x268 |
 | `GuiAgentCreate_onAdvanceTime` | SFOGame/Source/GuiAgentCreate_11 | 0x0028F6A0 | 0x0028EA40 | 0xFC |
 | `Vector_Insert_290CB0` | SFOGame/Source/GuiAgentCreate_15 | 0x002922B0 | 0x00290CB0 | 0x4B0 |
 | `Vector_Reserve_291180` | SFOGame/Source/GuiAgentCreate_15 | 0x00292760 | 0x00291180 | 0x240 |
@@ -255,6 +290,7 @@ non-matches, and the US build is byte-identical.
 | `PtrVector_Erase_2939D0` | main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0 | 0x00295A80 | 0x002939D0 | 0x110 |
 | `Vector_Insert_293AF0` | main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0 | 0x00295B90 | 0x00293AF0 | 0x4B0 |
 | `ConcreteWidgetClassRep_GuiAgentLoad_Create` | SFOGame/Source/GuiCommandCenter | 0x00296180 | 0x002940B0 | 0xDC |
+| `GuiCommandCenter_onInput` | SFOGame/Source/GuiCommandCenter_6 | 0x00297710 | 0x00295640 | 0x26C |
 | `GuiGameOptions_RevertProscan` | SFOGame/Source/GuiGameOptions | 0x0029B950 | 0x002996D0 | 0xA4 |
 | `GuiGameOptions_DeactivateGroup` | SFOGame/Source/GuiGameOptions | 0x0029BA80 | 0x00299800 | 0xA8 |
 | `GuiGameOptions_ActivateGroup` | SFOGame/Source/GuiGameOptions | 0x0029BB30 | 0x002998B0 | 0xFC |
@@ -280,6 +316,8 @@ non-matches, and the US build is byte-identical.
 | `cGameFrontEnd_OpenZeusHog` | SFOGame/Source/gameFrontEnd_2 | 0x002A8010 | 0x002C9EE0 | 0x184 |
 | `cGameFrontEnd_LobbyStopAccountScreen` | SFOGame/Source/gameFrontEnd_2 | 0x002A8290 | 0x002CA160 | 0x1EC |
 | `cGameFrontEnd_LobbyStartAccountScreen` | SFOGame/Source/gameFrontEnd_2 | 0x002A8480 | 0x002CA350 | 0x224 |
+| `GuiMissionSetup_FailedLobbyConnect` | SFOGame/Source/GuiMissionSetup | 0x002AD050 | 0x002A0E80 | 0xE0 |
+| `GuiEquipmentSetup_onInput` | SFOGame/Source/GuiEquipmentSetup | 0x002ADF90 | 0x002A1D20 | 0x44C |
 | `GuiEquipmentSetup_dtor` | SFOGame/Source/GuiEquipmentSetup_3 | 0x002B0880 | 0x002A45A0 | 0x1D4 |
 | `GuiEquipmentSetup_ctor` | SFOGame/Source/GuiEquipmentSetup_3 | 0x002B0AC0 | 0x002A47E0 | 0xBBC |
 | `std_vector_imp_cSkaSwitchValue_erase_3` | SFOGame/Source/GuiEquipmentSetup_4 | 0x002B28A0 | 0x002A65C0 | 0x150 |
@@ -290,6 +328,14 @@ non-matches, and the US build is byte-identical.
 | `GuiMessageBox_ctor` | SFOGame/Source/GuiMessageBox | 0x002B4BC0 | 0x002A8780 | 0x84 |
 | `ConcreteWidgetClassRep_GuiMessageBox_Create` | SFOGame/Source/GuiNetJoinMission | 0x002B4DD0 | 0x002A89B0 | 0xAC |
 | `GuiNetJoinMission_onMessage` | SFOGame/Source/GuiNetJoinMission_8 | 0x002B5180 | 0x002A8D60 | 0x268 |
+| `GuiNetJoinMission_Activate` | SFOGame/Source/GuiNetJoinMission_8 | 0x002B5450 | 0x002A9030 | 0x20C |
+| `GuiNetContacts_SelectAgentRemove` | SFOGame/Source/GuiNetContacts | 0x002B87D0 | 0x002ADA10 | 0xAC |
+| `GuiNetContacts_onMessage` | SFOGame/Source/GuiNetContacts | 0x002B8880 | 0x002ADAB0 | 0x3E8 |
+| `GuiNetAgencyCell_SelectAgentRemove` | SFOGame/Source/GuiNetAgencyCell | 0x002BA050 | 0x002AF190 | 0xAC |
+| `GuiOnlineOptions_ExitScreen` | SFOGame/Source/GuiOnlineOptions | 0x002BBBC0 | 0x002A96A0 | 0x178 |
+| `GuiOnlineOptions_SaveDone` | SFOGame/Source/GuiOnlineOptions_2 | 0x002BBD40 | 0x002A97E0 | 0xC |
+| `GuiOnlineOptions_HandleInput` | SFOGame/Source/GuiOnlineOptions_2 | 0x002BBF40 | 0x002A98D0 | 0x15C |
+| `GuiEquipmentModify_onInput` | SFOGame/Source/GuiEquipmentModify | 0x002C9440 | 0x002BCB50 | 0xA04 |
 | `Vector_Insert_2C2770` | SFOGame/Source/GuiEquipmentModify_2 | 0x002CF060 | 0x002C2770 | 0x4B0 |
 | `Vector_Reserve_2C2C40` | SFOGame/Source/GuiEquipmentModify_2 | 0x002CF510 | 0x002C2C40 | 0x240 |
 | `std_vector_imp_cSkaSwitchValue_erase_4` | SFOGame/Source/GuiEquipmentModify_2 | 0x002D02C0 | 0x002C3A00 | 0x150 |
@@ -307,11 +353,19 @@ non-matches, and the US build is byte-identical.
 | `cAgentData_dtor` | SFOGame/Source/AgentData_16 | 0x0033E680 | 0x00336460 | 0x134 |
 | `cNetAddObjectiveMsg_Clone` | SFOGame/Source/AgentData_25 | 0x0033F250 | 0x00337030 | 0x110 |
 | `std_vector_imp_tMissionStats_erase` | main/func_0033AA80 | 0x00342CA0 | 0x0033AA80 | 0x300 |
+| `GuiLobbyScreen_ContactInviteAgent` | SFOGame/Source/GuiLobbyScreen | 0x00344A30 | 0x0033C7C0 | 0x220 |
+| `GuiLobbyScreen_onMessage` | SFOGame/Source/GuiLobbyScreen | 0x00345220 | 0x0033CF90 | 0x130 |
+| `GuiMissionLobbyScreen_SelectAgentChat` | SFOGame/Source/GuiMissionLobbyScreen_4 | 0x00347270 | 0x0033EE40 | 0xC4 |
+| `GuiMissionLobbyScreen_SelectAgent` | SFOGame/Source/GuiMissionLobbyScreen_4 | 0x00347340 | 0x0033EF10 | 0x13C |
+| `GuiAgentModify_onInput` | SFOGame/Source/GuiAgentModify | 0x00347A00 | 0x0033FA80 | 0x8A0 |
 | `GuiAgentModify_HandleEvent` | SFOGame/Source/GuiAgentModify | 0x00348C00 | 0x00340C80 | 0x2D8 |
 | `Vector_Insert_345110` | SFOGame/Source/GuiAgentModify_3 | 0x0034D080 | 0x00345110 | 0x4B0 |
 | `Vector_Reserve_3455E0` | SFOGame/Source/GuiAgentModify_3 | 0x0034D530 | 0x003455E0 | 0x240 |
 | `std_vector_imp_cSkaSwitchValue_erase_5` | SFOGame/Source/GuiAgentModify_3 | 0x0034E280 | 0x00346340 | 0x150 |
+| `GuiNetMessages_onMessage` | SFOGame/Source/GuiNetMessages | 0x0034EC90 | 0x00346D60 | 0x24C |
 | `GuiNetMessages_onWake` | SFOGame/Source/GuiNetMessages_2 | 0x0034F780 | 0x003477D0 | 0x44 |
+| `GuiNetMessageArray_onElementRender` | SFOGame/Source/GuiNetMessages_2 | 0x003504E0 | 0x00348530 | 0x3D4 |
+| `GuiDossiers_ItemAction` | SFOGame/Source/GuiDossiers | 0x00351FB0 | 0x00349FD0 | 0x270 |
 | `GuiRatings_onInput` | SFOGame/Source/GuiRatings | 0x00352440 | 0x0034D2D0 | 0x32C |
 | `GuiPersonnelMenu_onInput` | SFOGame/Source/GuiPersonnelMenu | 0x00366AD0 | 0x00354A70 | 0xD8 |
 | `std_vector_imp_cSkaSwitchValue_erase_6` | main/GuiScoresEquip/GuiScoresEquip | 0x00371040 | 0x0035EF90 | 0x150 |
@@ -454,5 +508,6 @@ non-matches, and the US build is byte-identical.
 | `Vector_Insert_365D30` | SFOGame/Source/GuiAgentInfo_2 | 0x00478640 | 0x00365D30 | 0x4B0 |
 | `Vector_Reserve_366200` | SFOGame/Source/GuiAgentInfo_2 | 0x00478AF0 | 0x00366200 | 0x240 |
 | `std_vector_imp_cSkaSwitchValue_erase_7` | SFOGame/Source/GuiAgentInfo_8 | 0x004798F0 | 0x00367010 | 0x150 |
+| `GuiFrontendCanvas_onMessage` | SFOGame/Source/gameCanvas_7 | 0x0047B2C0 | 0x00465610 | 0x1D4 |
 | `StaticInit_playerControls` | main/sinit/func_004CF9B0 | 0x004DCFA0 | 0x004CF9B0 | 0x304 |
 | `StaticInit_devices` | main/sinit/func_004D68C0 | 0x004E4440 | 0x004D68C0 | 0x94 |

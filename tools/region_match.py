@@ -224,6 +224,12 @@ class Carry:
             m = assign.match(line)
             if m:
                 self.glob.setdefault(m.group(2), int(m.group(1), 16))
+        # Region-only code the US link lacks (config/<serial>/region_symbols.txt: "name = 0xADDR;").
+        self.region_only = {}
+        p = ROOT / "config" / serial / "region_symbols.txt"
+        if p.exists():
+            for m in re.finditer(r"^\s*([A-Za-z_.$][\w.$]*)\s*=\s*0x([0-9A-Fa-f]+)\s*;", p.read_text(), re.M):
+                self.region_only[m.group(1)] = int(m.group(2), 16)
         # Global symbols whose region address this tool inferred and verified.
         self.sym_region, self.sym_evidence, self.objx = {}, {}, {}
         self.glob_by_addr = defaultdict(list)
@@ -457,6 +463,8 @@ class UnitCheck:
             if ua is None and shndx not in (SHN_UNDEF, SHN_COMMON) and self.us_objname:
                 ua = c.local[self.us_objname].get(name)
             if ua is None:
+                if name in c.region_only:
+                    return ("sym", name), c.region_only[name], "region"
                 return ("sym", name), None, "unknown"
             return ("sym", name), c.to_region(("sym", name), ua), "us"
         # a section or local symbol of this object

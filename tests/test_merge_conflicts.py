@@ -258,6 +258,32 @@ class PinnedPrototypeTests(unittest.TestCase):
         self.assertIn("#define h() ((int)h()) /* merge_units */\n", blocks[3])
         self.assertNotIn("void* h(...)", blocks[2] + blocks[3])
 
+    def test_objects_only_blocks_declare_with_other_types_share_a_byte_array(self):
+        a = chunk("func_00100000", "extern int D_00500000;\nint g(void) { return D_00500000; }\n")
+        b = chunk("func_00100010", "extern short D_00500000[];\nint k(void) { return D_00500000[1]; }\n")
+        blocks = self.synth([a, b]).split("/* merge_units: begin ")
+        self.assertIn("extern char D_00500000 []; /* merge_units */\n"
+                      "#define D_00500000 (*(int*)&D_00500000) /* merge_units */\n", blocks[1])
+        self.assertIn("#define D_00500000 ((short*)&D_00500000) /* merge_units */\n", blocks[2])
+        self.assertNotIn("extern char D_00500000 []", blocks[2])
+
+    def test_object_pins_handle_pointers_to_arrays_and_two_dimensional_arrays(self):
+        a = chunk("func_00100000", "typedef struct R { int x; } R;\nextern R (*D_00500000)[16];\n"
+                  "int g(void) { return D_00500000[1][2].x; }\n")
+        b = chunk("func_00100010", "extern void* D_00500000;\nvoid* k(void) { return D_00500000; }\n")
+        c = chunk("func_00100020", "extern short D_00500004[][11];\nint m(void) { return D_00500004[1][2]; }\n")
+        d = chunk("func_00100030", "extern int D_00500004[];\nint n(void) { return D_00500004[3]; }\n")
+        text = self.synth([a, b, c, d])
+        self.assertIn("#define D_00500000 (*(R (**)[16])&D_00500000) /* merge_units */\n", text)
+        self.assertIn("#define D_00500000 (*(void **)&D_00500000) /* merge_units */\n", text)
+        self.assertIn("#define D_00500004 ((short (*)[11])&D_00500004) /* merge_units */\n", text)
+
+    def test_block_only_object_pin_needs_every_declaration_understood(self):
+        a = chunk("func_00100000", "extern int D_00500000;\nint g(void) { return D_00500000; }\n")
+        b = chunk("func_00100010", "extern short D_00500000[];\nint k(void) { return D_00500000[1]; }\n")
+        c = chunk("func_00100020", "extern int (*D_00500000)(void);\nint m(void) { return D_00500000(); }\n")
+        self.assertNotIn("extern char D_00500000 []", self.synth([a, b, c]))
+
     def test_loose_proto_needs_word_parameters_and_results(self):
         sig = lambda t: mu.proto_sig("h", t.split())
         self.assertIsNone(mu.loose_proto("h", [sig("int h ( int )"), sig("int h ( int , int )")[:2] + (True,)]))

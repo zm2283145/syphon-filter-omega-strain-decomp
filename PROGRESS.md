@@ -1,6 +1,17 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-04, parameter-count merges)
+## Latest verified snapshot (2026-12-05, block-only object pins and names round 10)
+
+Blocks that declare the same object with different types (with no shared
+declaration) now share an `extern char D_X [];` read through per-block
+macros, which merges `ai`, `ai_3` and `ai_4` into one unit; units drop from
+4,135 to **4,133** (92 complete modules). Naming round 10 names 9 more
+functions; 82 remain unnamed. The image keeps retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match, and data stays 339,640 /
+339,664. See the [December 4 handoff](docs/COPILOT_HANDOFF_2026-12-04.md).
+
+## Previous verified snapshot (2026-12-04, parameter-count merges)
 
 Blocks that declare a function with different numbers of word-sized
 parameters now share one `ret f(...);` declaration with per-block call

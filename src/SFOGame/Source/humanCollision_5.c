@@ -131,7 +131,7 @@ extern char D_004F5338[];
 extern char D_004F5348[];
 
 void __register_global_object(void* obj, void* dtor, void* rec);
-void* func_001EDCC0(void* self, short flag);
+void* cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor(void* self, short flag);
 void* cBitArray_5_dtor(void* self, short flag);
 int cBitArray_5_opAnd(Mask* out, Mask* a, Mask* b);
 int cBitArray_5_opCompl(Mask* out, Mask* a);
@@ -183,18 +183,18 @@ int cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_TranslateTestResultsToSu
             r->need.w[0] = 0;
             for (i = 0; i < 1; i++) r->forbid.w[i] = f->w[i];
         }
-        __register_global_object(D_004A0380, func_001EDCC0, D_004F5318);
+        __register_global_object(D_004A0380, cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor, D_004F5318);
         { Mask t; RuleInit(This(&D_004A038C), D_0048A980, MaskBit(&t, 0x4)); }
-        __register_global_object(This(&D_004A038C), func_001EDCC0, D_004F5328);
+        __register_global_object(This(&D_004A038C), cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor, D_004F5328);
         { Mask t; RuleInit(This(&D_004A0398), D_0048A988, MaskBit(&t, 0x2)); }
-        __register_global_object(This(&D_004A0398), func_001EDCC0, D_004F5338);
+        __register_global_object(This(&D_004A0398), cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor, D_004F5338);
         {
             Rule* r = This(&D_004A03A4);
             r->bit = -1;
             r->need.w[0] = 0;
             r->forbid.w[0] = 0;
         }
-        __register_global_object(This(&D_004A03A4), func_001EDCC0, D_004F5348);
+        __register_global_object(This(&D_004A03A4), cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor, D_004F5348);
         D_004F5310 = 1;
     }
     res.w[0] = 0;
@@ -220,17 +220,17 @@ static inline void merge_flush_func_001EDA40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001EDA40 */
 
-/* merge_units: begin func_001EDCC0 */
+/* merge_units: begin cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "trivial_dtor.h"
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_001EDCC0)
+DEFINE_TRIVIAL_DTOR(cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor)
 static inline void merge_flush_func_001EDCC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001EDCC0 */
+/* merge_units: end cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor */
 
 /* merge_units: begin func_001EDD10 */
 #pragma push /* merge_units */

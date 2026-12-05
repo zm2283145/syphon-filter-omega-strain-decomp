@@ -1145,8 +1145,6 @@
   "SFOGame/Source/path_31": "cwps2-3.0b38",
   "SFOGame/Source/path_40": "cwps2-3.0b38",
   "SFOGame/Source/path_41": "cwps2-3.0b38",
-  "SFOGame/Source/ai_3": "cwps2-3.0b38",
-  "SFOGame/Source/ai_4": "cwps2-3.0b38",
   "SFOGame/Source/ai_6": "cwps2-3.0b38",
   "SFOGame/Source/ai_10": "cwps2-3.0b38",
   "SFOGame/Source/ai_18": "cwps2-3.0b38",
@@ -1352,7 +1350,6 @@
   "SFOGame/Source/humanLadder_5": "cwps2-3.0b38",
   "SFOGame/Source/hud_22": "cwps2-3.0b38",
   "SFOGame/Source/overlay": "cwps2-3.0b38",
-  "SFOGame/Source/ai": "cwps2-3.0b38",
   "SFOGame/Source/tank_11": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow_6": "cwps2-3.0b38",
   "Libs/SFOLib/Source/skeleton_4": "cwps2-3.0b38",
@@ -2369,5 +2366,6 @@
   "Libs/SFOLib/Source/guiTextEditWidget_5": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Main_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiGameScreen_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiEndGameStatistics_2": "cwps2-3.0b38"
+  "SFOGame/Source/GuiEndGameStatistics_2": "cwps2-3.0b38",
+  "SFOGame/Source/ai": "cwps2-3.0b38"
 }

@@ -163,23 +163,23 @@ extern int cWeapon_GetWeaponSlot(int);
 
 extern void std_vector_int_push_back(PtrVec*, int*);
 extern int cArray_int_Iterator_opNe(Iter*, Iter*);
-extern Iter* func_0045C980(Iter*);
-extern Word* func_0045C9A0(Word*, Iter*);
-extern int* func_0045C9B0(Iter*);
+extern Iter* cArray_int_Iterator_opInc(Iter*);
+extern Word* cArray_int_Iterator_ctor_IteratorR(Word*, Iter*);
+extern int* cArray_int_Iterator_opMul(Iter*);
 extern void cArray_int_End(Iter*, PtrVec*);
-extern void func_0045C9E0(Iter*, PtrVec*);
-extern Word* func_0045C9F0(Word*, Iter*);
+extern void cArray_int_Begin(Iter*, PtrVec*);
+extern Word* cArray_int_Iterator_ctor_wrapiteratorR(Word*, Iter*);
 extern void std_vector_int_end_void_2(Iter*, PtrVec*);
 static inline Word* find45(Word* out, Iter* b, Iter* e, int* v)
 {
     while (cArray_int_Iterator_opNe(b, e)) {
-        if (*v == *func_0045C9B0(b)) {
-            func_0045C9A0(out, b);
+        if (*v == *cArray_int_Iterator_opMul(b)) {
+            cArray_int_Iterator_ctor_IteratorR(out, b);
             return out;
         }
-        func_0045C980(b);
+        cArray_int_Iterator_opInc(b);
     }
-    func_0045C9A0(out, e);
+    cArray_int_Iterator_ctor_IteratorR(out, e);
     return out;
 }
 void GuiGameScreen_BuildWeaponSelectList(W45C760* w)
@@ -202,8 +202,8 @@ void GuiGameScreen_BuildWeaponSelectList(W45C760* w)
         Iter e; Word* r;
         if ((item = s->e[i & 0xFF].id) != -1) {
             std_vector_int_end_void_2(&tmp, &w->vec);
-            func_0045C9F0(&endc, &tmp);
-            func_0045C9E0(&b, &w->vec);
+            cArray_int_Iterator_ctor_wrapiteratorR(&endc, &tmp);
+            cArray_int_Begin(&b, &w->vec);
             cArray_int_End(&e, &w->vec);
             if (r = find45(&found, &b, &e, &item), r->value == endc.value) {
                 std_vector_int_push_back(&w->vec, &item);

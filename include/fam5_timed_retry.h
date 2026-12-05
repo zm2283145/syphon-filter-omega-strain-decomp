@@ -14,12 +14,12 @@ extern int cGameSound_IsVAGPlaying(int, int);
 extern void cQuipList_NextQuip(char*);
 extern int cArray_tQuip_opIndex(char*, int);
 extern int cArray_tQuip_Size(char*);
-extern int func_00461250(void);
+extern int cGameSound_Name(void);
 
 #define DEFINE_TIMED_RETRY(name, idxOff, subOff, baseUpdate)                         \
     void name(char* self, float dt)                                                  \
     {                                                                                \
-        int svc = cSystemContainer_GetSystem(g_Game, func_00461250());                       \
+        int svc = cSystemContainer_GetSystem(g_Game, cGameSound_Name());                       \
         int idx = *(int*)(self + (idxOff));                                          \
         if (idx < cArray_tQuip_Size(self + (subOff))) {                                  \
             if (idx == 0 || !cGameSound_IsVAGPlaying(svc, cArray_tQuip_opIndex(self + (subOff), idx - 1))) { \

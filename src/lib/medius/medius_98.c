@@ -404,7 +404,7 @@ typedef struct Ctx_c530 {
 
 extern void *(*D_004E1D34)(int, int);
 extern unsigned short D_004E1D4C;
-extern int func_00322E60(int);
+extern int expired(int);
 extern void printf(char *);
 extern int NellyInitEncodeSC3(int *sub, int v);
 extern void nciFreeEncodeSase3200(Ctx_c530 **out);
@@ -416,7 +416,7 @@ int nciInitEncodeSase3200(Ctx_c530 **out)
 
     if (out == 0) return 0x181A;
     *out = 0;
-    r = func_00322E60(0);
+    r = expired(0);
     if (r == 1) {
         printf("\nEvaluation period has expired.\nExiting...\n\n");
         return 0x1965;

@@ -319,7 +319,7 @@ void cSkaAnimCheckpoints_ctor_void(void* p);
 void cSkaAnimCheckpoints_dtor(void* p, int f);
 float cSkaAnimationSet_DefaultCrossFadeDuration(void* m);
 void* cSkaCrossFadeDuration_ctor_float(void* p, float f);
-void cSkaSystem_PlayAnimation(void* sys, int* blend, int instr, void* cfd, void* cp);
+void cSkaSystem_PlayAnimation(void* sys, int* blend, int func_002B6318, void* cfd, void* cp);
 void cHuman_HandleFootstepEvent(cHuman* h, int foot, int force);
 int Libc_Rand(void);
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
@@ -367,26 +367,26 @@ extern "C" void cHuman_Land(cHuman* self, unsigned char playLandAnimation)
             if (!D_004EEE28) { D_0049D120.Init(D_0049E148); D_004EEE28 = 1; }
             if (!D_004EEE30) { D_0049D140.Init(D_0049E148); D_004EEE30 = 1; }
             if (!D_004EEE38) { D_0049D160.Init(D_0049E160); D_004EEE38 = 1; }
-            int instr;
+            int func_002B6318;
             unsigned char inWater = self->f30A0 == 0.0f;
             float t2 = g_DefaultMotionTransition;
             if (inWater) {
                 animationName = D_0049D160.charArray;
                 transitionTime = 0.35f;
-                instr = 0;
+                func_002B6318 = 0;
                 t2 = transitionTime;
             } else if ((self->f3248 >> 11) & 1) {
                 animationName = D_0049D100.charArray;
                 transitionTime = 0.2f;
-                instr = 0;
+                func_002B6318 = 0;
             } else if ((self->f3248 >> 13) & 1) {
                 animationName = D_0049D120.charArray;
                 transitionTime = 0.2f;
-                instr = 0;
+                func_002B6318 = 0;
             } else {
                 animationName = D_0049D140.charArray;
                 transitionTime = 0.2f;
-                instr = 0;
+                func_002B6318 = 0;
             }
             /* The retail frame keeps the slots of a third request block (cf/cp/iterator at 0x330..0x398 and
                two message temporaries at 0x1F0..0x270) that no code references: the original had a block that
@@ -439,7 +439,7 @@ extern "C" void cHuman_Land(cHuman* self, unsigned char playLandAnimation)
                 cf.d = Inv(t2);
                 char* ac = (char*)&self->animSet;
                 int* blend = self->blend326C;
-                AddR(ac + 0x34, blend, instr, &cf, cMsgT(), cMsgT(), &cp, -1.0f, 0.0f);
+                AddR(ac + 0x34, blend, func_002B6318, &cf, cMsgT(), cMsgT(), &cp, -1.0f, 0.0f);
                 std_vector_deleter_cTimedEvent_dtor(cp.tail, 0);
                 __destroy_array(cp.pairs, (void*)cSkaAnimEvent_dtor, 8, 7);
             }

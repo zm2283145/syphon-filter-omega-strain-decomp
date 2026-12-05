@@ -198,7 +198,13 @@ How each block is put together:
   `((T*)&D_X)`. An `extern "C"` linkage specifier stays in declarations but
   is excluded from the generated cast type. A later block that uses the
   object without declaring it (its duplicate declaration was dropped when
-  its own unit was first merged) gets the same object macro.
+  its own unit was first merged) gets the same object macro. Pointers to
+  arrays (`T (*D_X)[16]`) use `(*(T (**)[16])&D_X)` and two-dimensional arrays
+  (`T D_X[][11]`) use `((T (*)[11])&D_X)`. When only the blocks declare the
+  object (no header or shared declaration) and they disagree, the first block
+  declares `extern char D_X [];` and every block reads it through its own
+  macro. This is skipped if any declaration naming the object has a form the
+  tool does not handle.
 - **Pinned prototypes** (`hidden_protos`). The merged text is run through the
   host C preprocessor (`cpp`, once without and once with `__cplusplus`), so
   the tool also sees prototypes that a macro declares

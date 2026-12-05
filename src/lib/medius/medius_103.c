@@ -8,7 +8,7 @@
 typedef struct H321 { long magic; char pad08[0x10]; unsigned char state; char pad19[3]; char inner[0x14]; void *buf30; void *buf34; } H321;
 extern unsigned short D_004E1D4C;
 extern void *(*D_004E1D34)(int n, int size);
-extern int func_00322E60(int);
+extern int expired(int);
 extern int getVuFftMode(void);
 extern int NellyInitDecodeSase3200(void *p);
 extern int nciFreeDecodeSase3200(H321 **pp);
@@ -19,7 +19,7 @@ int nciInitDecodeSase3200(H321 **pp)
     int r;
     if (pp == 0) return 0x181A;
     *pp = 0;
-    r = func_00322E60(0);
+    r = expired(0);
     if (r == 1) {
         printf("\nEvaluation period has expired.\nExiting...\n\n");
         return 0x1965;

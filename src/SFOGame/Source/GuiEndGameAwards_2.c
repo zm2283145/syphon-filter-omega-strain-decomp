@@ -104,7 +104,7 @@ int cArray_tQuip_Size(Vec12* v) {
     return v->count;
 }
 
-char* func_00461250(void) {
+char* cGameSound_Name(void) {
     return D_004F2CC0;
 }
 

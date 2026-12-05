@@ -1,5 +1,32 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Block-only object pins and 9 more names (op1)
+
+When the blocks of a merge disagree about an object's type and no header or
+shared declaration names it, the first block now declares
+`extern char D_X [];` and each block reads the object through its own macro.
+Object macros also handle pointers to arrays (`T (*D_X)[16]` becomes
+`(*(T (**)[16])&D_X)`) and two-dimensional arrays (`T D_X[][11]` becomes
+`((T (*)[11])&D_X)`). The pin is skipped if any declaration of the object
+has a form the tool does not handle. See `docs/merge_units.md`. The full scan
+accepted one group, `ai` + `ai_3` + `ai_4` (3 units into 1). Units drop from
+4,135 to **4,133**.
+
+Naming round 10 (`F/ai_names10.txt`) applies 9 of 13 proposals: the
+`cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_cTableEntry_dtor`
+destructor, `expired`, `cGameSound_Name`, `CheckBuffers` and five
+`cArray<int>` iterator helpers. The four mc2fat proposals (`func_002B6318`
+`instr`, `func_002B6448` `isPathCurParent`, `func_002BB300`, `func_002BB358`)
+make `_sceMcFatGetDir` 4 bytes longer, so they stay unnamed. 82 functions are
+still unnamed; nearly all are trivial accessors, stubs or generic destructor
+copies without prototype symbols.
+
+Verification: clean build. The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/op1/`.
+
 ## Parameter-count merges (lp1)
 
 Blocks that declare one external function with different numbers of

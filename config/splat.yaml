@@ -468,8 +468,6 @@ segments:
       - [0x067C40, c, SFOGame/Source/machine_4]
       - [0x069210, c, SFOGame/Source/machine_2]
       - [0x069A60, c, SFOGame/Source/ai]
-      - [0x069D40, c, SFOGame/Source/ai_3]
-      - [0x069E50, c, SFOGame/Source/ai_4]
       - [0x069F60, c, SFOGame/Source/ai_5]
       - [0x06A020, c, SFOGame/Source/ai_6]
       - [0x06A0A0, c, SFOGame/Source/ai_7]

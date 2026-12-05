@@ -461,11 +461,51 @@ def split_proto(name, vals):
     return ret, out, variadic
 
 
+def obj_parts(vals, name):
+    """(type tokens, pointer, dims) of `T name`, `T name[a][b]` or `T (*name)[a]`
+    (vals without a trailing `;`); dims are the bracket contents. None otherwise."""
+    if vals.count(name) != 1 or "{" in vals or "," in vals or "=" in vals:
+        return None
+    k = vals.index(name)
+    ptr = k >= 2 and vals[k - 2:k] == ["(", "*"] and vals[k + 1:k + 2] == [")"]
+    typ, rest = (vals[:k - 2], vals[k + 2:]) if ptr else (vals[:k], vals[k + 1:])
+    if not typ or "(" in typ or ")" in typ or "(" in rest or ")" in rest:
+        return None
+    dims = []
+    while rest:
+        if rest[0] != "[" or "]" not in rest:
+            return None
+        j = rest.index("]")
+        dims.append(rest[1:j])
+        rest = rest[j + 1:]
+    if ptr and not dims:
+        return None
+    return typ, ptr, dims
+
+
+def dims_text(dims):
+    return [t for d in dims for t in ["[", *d, "]"]]
+
+
+def dims_str(dims):
+    return "".join(f"[{' '.join(d)}]" for d in dims)
+
+
+def obj_name(it):
+    """The one object an item declares; for `T (*D)[N]` the parser also lists T."""
+    if len(it.names) == 1:
+        return it.names[0]
+    vals = [v for _, v in it.s]
+    hits = [n for n in it.names for k in range(2, len(vals) - 1)
+            if vals[k] == n and vals[k - 2:k] == ["(", "*"] and vals[k + 1] == ")"]
+    return hits[0] if len(hits) == 1 and len(it.names) == 2 else None
+
+
 def obj_form(it):
     """(name, normalized type tokens) of a single-object declaration or definition
-    (`extern int D[];`, `unsigned int D[2] = {...};`), else None. Array sizes are
-    dropped, so `int D[]` and `int D[2]` agree."""
-    if it.pp or it.kind not in ("decl", "var") or len(it.names) != 1 or it.static:
+    (`extern int D[];`, `unsigned int D[2] = {...};`, `T (*D)[4];`), else None.
+    The outer array size is dropped, so `int D[]` and `int D[2]` agree."""
+    if it.pp or it.kind not in ("decl", "var") or it.static or not (name := obj_name(it)):
         return None
     vals = [v for _, v in it.s]
     if "=" in vals:
@@ -473,32 +513,32 @@ def obj_form(it):
     elif vals[-1:] == [";"]:
         vals = vals[:-1]
     vals = [v for v in vals if v not in ("extern", '"C"')]
-    name = it.names[0]
-    if vals.count(name) != 1 or "(" in vals or "{" in vals or "," in vals or not vals:
+    if not (parts := obj_parts(vals, name)):
         return None
-    k = vals.index(name)
-    rest = vals[k + 1:]
-    if rest and not (rest[0] == "[" and rest[-1] == "]" and rest.count("[") == 1):
-        return None
-    return name, tuple(vals[:k + 1] + (["[", "]"] if rest else []))
+    typ, ptr, dims = parts
+    if ptr:
+        return name, tuple(typ + ["(", "*", name, ")"] + dims_text(dims))
+    return name, tuple(typ + [name] + dims_text([[]] + dims[1:] if dims else []))
 
 
 def object_macro(name, vals):
-    """`#define D (*(T*)&D)` (or `((T*)&D)` for an array) to use an object that is
-    already declared with another type as the block's declaration says."""
+    """`#define D (*(T*)&D)` (or `((T*)&D)` for an array, `((T (*)[b])&D)` for a
+    two-dimensional one, `(*(T (**)[a])&D)` for a pointer to an array) to use an
+    object that is already declared with another type as the block's
+    declaration says."""
     # A language-linkage specifier is not part of the object's cast type.
     vals = [v for v in vals if v not in ("extern", '"C"')]
-    if vals[-1:] != [";"] or vals.count(name) != 1 or "(" in vals or "=" in vals or "," in vals:
+    if vals[-1:] != [";"] or not (parts := obj_parts(vals[:-1], name)):
         return None
-    k = vals.index(name)
-    typ, rest = vals[:k], vals[k + 1:-1]
-    if not typ or "*" in rest:
-        return None
-    if not rest:
-        return f"#define {name} (*({' '.join(typ)}*)&{name})"
-    if rest[0] == "[" and rest[-1] == "]" and rest.count("[") == 1:
-        return f"#define {name} (({' '.join(typ)}*)&{name})"
-    return None
+    typ, ptr, dims = parts
+    t = " ".join(typ)
+    if ptr:
+        return f"#define {name} (*({t} (**){dims_str(dims)})&{name})"
+    if not dims:
+        return f"#define {name} (*({t}*)&{name})"
+    if len(dims) == 1:
+        return f"#define {name} (({t}*)&{name})"
+    return f"#define {name} (({t} (*){dims_str(dims[1:])})&{name})"
 
 
 def word_type(t):
@@ -815,7 +855,7 @@ def hidden_protos(text, chunks, unit_dir):
             return {}, set()
         expanded += r.stdout
     labels = {c.label: k for k, c in enumerate(chunks)}
-    raw, rawobj, objs = [], [], {}
+    raw, rawobj, objs, rawobjs, odd = [], [], {}, {}, set()
     for c in chunks:
         items = split_items(c.text)
         raw.append({p[0] for it in items if it.kind == "decl" and (p := proto(it))})
@@ -830,6 +870,10 @@ def hidden_protos(text, chunks, unit_dir):
             o = obj_form(it)
             if o and not (it.kind == "decl" and o[0] in rawobj[ci]):
                 objs.setdefault(o[0], []).append((o[1], ci))
+            elif o:
+                rawobjs.setdefault(o[0], []).append((o[1], ci))
+            elif it.kind == "decl" and not it.pp:
+                odd.update(v for _, v in it.s)
             p = proto(it)
             if not p or it.static:
                 continue
@@ -864,6 +908,13 @@ def hidden_protos(text, chunks, unit_dir):
     for n, occ in objs.items():
         if n not in out and len({f for f, _ in occ}) == 1:
             out[n] = (list(occ[0][0]), min(ci for _, ci in occ), "object")
+    # objects only the blocks declare, each time in a form object_macro handles,
+    # with other types: an untyped byte array that each block reads through an
+    # object macro of its own type
+    for n, occ in rawobjs.items():
+        if n not in out and n not in objs and n not in found and n not in odd \
+                and len({f for f, _ in occ}) > 1:
+            out[n] = (["char", n, "[", "]"], len(chunks), "object")
     return out, struct_tags(expanded)
 
 

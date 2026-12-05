@@ -18,17 +18,17 @@ int cArray_int_Iterator_opNe(Iter* a, Iter* b) {
     return !(a->p == b->p);
 }
 
-Iter* func_0045C980(Iter* it) {
+Iter* cArray_int_Iterator_opInc(Iter* it) {
     it->p++;
     return it;
 }
 
-Word* func_0045C9A0(Word* dst, Word* src) {
+Word* cArray_int_Iterator_ctor_IteratorR(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
 
-int func_0045C9B0(char* self) {
+int cArray_int_Iterator_opMul(char* self) {
     return *(int*)(self + 0);
 }
 
@@ -36,11 +36,11 @@ void cArray_int_End(Iter* out, PtrVec* v) {
     out->p = v->data + v->count;
 }
 
-void func_0045C9E0(Iter* out, PtrVec* v) {
+void cArray_int_Begin(Iter* out, PtrVec* v) {
     out->p = v->data;
 }
 
-Word* func_0045C9F0(Word* dst, Word* src) {
+Word* cArray_int_Iterator_ctor_wrapiteratorR(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }

@@ -343,10 +343,10 @@ static inline void merge_flush_func_003FBCD0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_003FBCD0 */
 
-/* merge_units: begin func_003FBEB0 */
+/* merge_units: begin CheckBuffers */
 #pragma push /* merge_units */
-void func_003FBEB0(void) {
+void CheckBuffers(void) {
 }
 static inline void merge_flush_func_003FBEB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003FBEB0 */
+/* merge_units: end CheckBuffers */

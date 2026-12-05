@@ -107,7 +107,7 @@ int NetLevelInfoMsg_Send(NetLevelInfoMsg* m, int a, int* out, int b, int c, int 
 int NetSendMessage(int kind, int net, int dst, int ch, unsigned int len, int n, void* buf);
 void printf(char* fmt, char* file, int line, int err); /* debug printf */
 int NetGetTime(int* out);
-void func_003FBEB0(void);
+void CheckBuffers(void);
 void cGenInfoObject_ReleasePrivate(void);
 void cNPCInfoObject_ctor(int* o);
 void cNPCInfoObject_CheckForPendingRelease(int* o);
@@ -164,7 +164,7 @@ int DME_Update(void)
             NetBusyLeave();
             if (D_005721D0 && D_00572420) D_005724E0 = 0;
             D_005724D8 = NetGetTime(&netTime) == 0 ? netTime : -1;
-            if (D_005724D0) func_003FBEB0();
+            if (D_005724D0) CheckBuffers();
             if (D_005721D0) {
                 cGenInfoObject_ReleasePrivate();
                 cNPCInfoObject_ctor(&obj);

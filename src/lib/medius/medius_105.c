@@ -170,13 +170,13 @@ int JulianDay(int m, int d, int y)
 }
 /* merge_units: end func_00322DA8 */
 
-/* merge_units: begin func_00322E60 */
-int func_00322E60(void)
+/* merge_units: begin expired */
+int expired(void)
 {
     volatile char buf[16];
     return 0;
 }
-/* merge_units: end func_00322E60 */
+/* merge_units: end expired */
 
 /* merge_units: begin func_00322E70 */
 typedef void *(*CopyFnE70)(void *dst, void *src, int n);

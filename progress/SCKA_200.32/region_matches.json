@@ -310,6 +310,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cGameSystem_ShowEndMissionScreens",
+   "symbol": "cGameSystem_ShowEndMissionScreens",
+   "unit": "SFOGame/Source/game_33",
+   "region_address": "0x001344A0",
+   "us_address": "0x00134110",
+   "size": 1324,
+   "carry_status": "absent"
+  },
+  {
    "name": "cGameSystem_InitAgentData",
    "symbol": "cGameSystem_InitAgentData",
    "unit": "SFOGame/Source/game_6",
@@ -733,6 +742,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cGameSound_StopVAG",
+   "symbol": "cGameSound_StopVAG",
+   "unit": "SFOGame/Source/gameSound_2",
+   "region_address": "0x001C8B40",
+   "us_address": "0x001C83A0",
+   "size": 840,
+   "carry_status": "absent"
+  },
+  {
    "name": "cPlayQuipMsg_Clone",
    "symbol": "cPlayQuipMsg_Clone",
    "unit": "SFOGame/Source/gameSound_3",
@@ -1147,6 +1165,24 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiAccountLogin_EditPassword",
+   "symbol": "GuiAccountLogin_EditPassword",
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "region_address": "0x0028ACA0",
+   "us_address": "0x0028A180",
+   "size": 168,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiAgentCreate_onInput",
+   "symbol": "GuiAgentCreate_onInput",
+   "unit": "SFOGame/Source/GuiAgentCreate_2",
+   "region_address": "0x0028BFB0",
+   "us_address": "0x0028B3C0",
+   "size": 1756,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiAgentCreate_onAdvanceTime",
    "symbol": "GuiAgentCreate_onAdvanceTime",
    "unit": "SFOGame/Source/GuiAgentCreate_11",
@@ -1450,6 +1486,24 @@
    "region_address": "0x002AD050",
    "us_address": "0x002A0E80",
    "size": 224,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiMissionSetup_onMessage",
+   "symbol": "GuiMissionSetup_onMessage",
+   "unit": "SFOGame/Source/GuiMissionSetup_2",
+   "region_address": "0x002AD3B0",
+   "us_address": "0x002A1140",
+   "size": 420,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiMissionSetup_Activate",
+   "symbol": "GuiMissionSetup_Activate",
+   "unit": "SFOGame/Source/GuiMissionSetup_7",
+   "region_address": "0x002AD9F0",
+   "us_address": "0x002A1780",
+   "size": 564,
    "carry_status": "absent"
   },
   {
@@ -1948,6 +2002,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiStartMenu_onAdd",
+   "symbol": "GuiStartMenu_onAdd",
+   "unit": "SFOGame/Source/GuiStartMenu_10",
+   "region_address": "0x003776A0",
+   "us_address": "0x00456BF0",
+   "size": 404,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiStartMenu_ctor",
    "symbol": "GuiStartMenu_ctor",
    "unit": "SFOGame/Source/GuiStartMenu_10",
@@ -2026,6 +2089,15 @@
    "region_address": "0x0037ACB0",
    "us_address": "0x00459BD0",
    "size": 1200,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cGameOptions_Load",
+   "symbol": "cGameOptions_Load",
+   "unit": "SFOGame/Source/gameOptions",
+   "region_address": "0x0037B300",
+   "us_address": "0x0045A150",
+   "size": 332,
    "carry_status": "absent"
   },
   {
@@ -2875,6 +2947,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "CharMap_Lookup",
+   "symbol": "CharMap_Lookup",
+   "unit": "Libs/SFOLib/Source/globalization_2",
+   "region_address": "0x004233A0",
+   "us_address": "0x003FD6B0",
+   "size": 152,
+   "carry_status": "absent"
+  },
+  {
    "name": "nGlobalization_UnloadLevelStrings",
    "symbol": "nGlobalization_UnloadLevelStrings",
    "unit": "Libs/SFOLib/Source/globalization_2",
@@ -2890,6 +2971,15 @@
    "region_address": "0x004236B0",
    "us_address": "0x003FDCA0",
    "size": 528,
+   "carry_status": "absent"
+  },
+  {
+   "name": "nGlobalization_LoadCommonStrings",
+   "symbol": "nGlobalization_LoadCommonStrings",
+   "unit": "Libs/SFOLib/Source/globalization_2",
+   "region_address": "0x00423950",
+   "us_address": "0x003FDF40",
+   "size": 332,
    "carry_status": "absent"
   },
   {
@@ -2962,6 +3052,42 @@
    "region_address": "0x00433CB0",
    "us_address": "0x0040E090",
    "size": 656,
+   "carry_status": "absent"
+  },
+  {
+   "name": "MemCard_MemCardUpdateMan",
+   "symbol": "MemCard_MemCardUpdateMan",
+   "unit": "Libs/SFOLib/Source/MemCard_5",
+   "region_address": "0x004345D0",
+   "us_address": "0x0040E980",
+   "size": 352,
+   "carry_status": "absent"
+  },
+  {
+   "name": "MemCard_MemCardRenameMan",
+   "symbol": "MemCard_MemCardRenameMan",
+   "unit": "Libs/SFOLib/Source/MemCard_5",
+   "region_address": "0x00434730",
+   "us_address": "0x0040EAE0",
+   "size": 416,
+   "carry_status": "absent"
+  },
+  {
+   "name": "MemCard_MemCardWriteMan",
+   "symbol": "MemCard_MemCardWriteMan",
+   "unit": "Libs/SFOLib/Source/MemCard_5",
+   "region_address": "0x004348D0",
+   "us_address": "0x0040EC80",
+   "size": 592,
+   "carry_status": "absent"
+  },
+  {
+   "name": "MemCard_MemCardMakeSFO",
+   "symbol": "MemCard_MemCardMakeSFO",
+   "unit": "Libs/SFOLib/Source/MemCard_5",
+   "region_address": "0x00434B20",
+   "us_address": "0x0040EED0",
+   "size": 200,
    "carry_status": "absent"
   },
   {
@@ -3124,6 +3250,24 @@
    "region_address": "0x00465380",
    "us_address": "0x0043E330",
    "size": 388,
+   "carry_status": "absent"
+  },
+  {
+   "name": "CharMap_Load",
+   "symbol": "CharMap_Load",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg",
+   "region_address": "0x00466C00",
+   "us_address": "0x0043FBB0",
+   "size": 556,
+   "carry_status": "absent"
+  },
+  {
+   "name": "CharMap_ctor",
+   "symbol": "CharMap_ctor",
+   "unit": "Libs/SFOLib/Source/WeaponVisChangeMsg",
+   "region_address": "0x00466F20",
+   "us_address": "0x0043FDD0",
+   "size": 88,
    "carry_status": "absent"
   },
   {
@@ -3293,6 +3437,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 359,
- "bytes": 203048
+ "count": 375,
+ "bytes": 211544
 }

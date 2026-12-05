@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin GuiOnlineOfflineSelect_2A0C30 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -174,7 +175,7 @@ extern unsigned char D_005064A8;
 
 extern char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d);
 extern char* nGlobalization_GetString_charP(char* key);
-extern void cGameFrontEnd_PushMessageBox(void* gui, int kind, char* title, char* text, int a, int b);
+extern void cGameFrontEnd_PushMessageBox(void* gui, int kind, char* title, char* text, int a, int b REGION_KARG(int));
 extern void Net_CleanupGame(void);
 
 static inline unsigned char Nz2A0E80(int v) { return v != 0; }
@@ -184,10 +185,10 @@ void GuiMissionSetup_FailedLobbyConnect(void* self, int builtin)
     void* g;
     if (builtin) {
         g = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x59, 0, 0, 0, 0), 0, 0);
+        cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x59, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
     } else {
         g = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, nGlobalization_GetString_charP(D_005064B8), 0, 0);
+        cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, nGlobalization_GetString_charP(D_005064B8), 0, 0 REGION_KARG(0));
     }
     if (Nz2A0E80(D_005064B0) == 1) Net_CleanupGame();
     D_005064A8 = 0;

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00465870 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -23,7 +24,7 @@ extern int cGameFrontEnd_FindMessageBox(int, int);
 extern char* nGlobalization_GetString_charP(char*);
 extern void std_basic_string_char_char_traits_char_ctor_charP(S465*, char*);
 extern char* std_basic_string_char_char_traits_char_c_str(S465*);
-extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int);
+extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_KARG(int));
 extern void cGameSystem_PauseGame(char*, int);
 extern void* String_Dtor(void*, short);
 extern void cGameFrontEnd_PopMessageBox(int, int);
@@ -43,7 +44,7 @@ void GuiCommonCanvas_NextFrame(W465* w, float t) {
                 std_basic_string_char_char_traits_char_ctor_charP(&b, nGlobalization_GetString_charP("NoCtrlMessage"));
                 {
                     char* tb = std_basic_string_char_char_traits_char_c_str(&b);
-                    D_00497BE8 = cGameFrontEnd_PushMessageBox(D_004FFC04, 1, std_basic_string_char_char_traits_char_c_str(&a), tb, 0, 0);
+                    D_00497BE8 = cGameFrontEnd_PushMessageBox(D_004FFC04, 1, std_basic_string_char_char_traits_char_c_str(&a), tb, 0, 0 REGION_KARG(0));
                 }
                 cGameSystem_PauseGame(g_Game, 1);
                 String_Dtor(&b, 0);

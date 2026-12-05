@@ -32,10 +32,10 @@ int cGameFrontEnd_PopMessageBox(int, int); /* merge_units */
 #define cGameFrontEnd_PopMessageBox(a0, a1) ((void)cGameFrontEnd_PopMessageBox((int)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(Fe_D390* fe, int kind, char* title, char* text, O_D390* owner, int flags);
+int cGameFrontEnd_PushMessageBox(Fe_D390* fe, int kind, char* title, char* text, O_D390* owner, int flags REGION_KARG(int));
 #endif /* merge_units */
-int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int); /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5))) /* merge_units */
+int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_KARG(int)); /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 #if 0 /* merge_units */
 Stack_D390* Gui_Canvas(void);
@@ -295,9 +295,9 @@ extern void* String_Dtor(void*, short);
 
 
 #if 0 /* merge_units */
-extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_D980*, int);
+extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_D980*, int REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -391,9 +391,9 @@ char* GuiLobbyScreen_GetLobbyString(O_DAF0*, int, int, int, int, int);
 
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_DAF0*, int);
+int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O_DAF0*, int REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -583,9 +583,9 @@ extern char* std_basic_string_char_char_traits_char_c_str(S29D*);
 #define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int);
+extern void cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (a4), (a5) REGION_KARG(0))) /* merge_units */
 
 #if 0 /* merge_units */
 extern void* String_Dtor(void*, short);
@@ -766,9 +766,9 @@ char* std_basic_string_char_char_traits_char_c_str(Str_0029E1A0* s);
 #define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E1A0* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E1A0* d, int e REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 #if 0 /* merge_units */
 void cGameFrontEnd_PlayMusic(void* ui, int a);
@@ -943,9 +943,9 @@ int GuiLobbyScreen_GetLobbyString(S_0029E440* self, int a, int b, int c, int d, 
 
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029E440* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029E440* d, int e REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (char *)(a3), (int)(a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (char *)(a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1136,9 +1136,9 @@ char* GuiLobbyScreen_GetLobbyString(S_0029E8C0* self, int a, int b, int c, int d
 
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E8C0* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029E8C0* d, int e REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1387,9 +1387,9 @@ char* GuiLobbyScreen_GetLobbyString(S_0029ED40* self, int a, int b, int c, int d
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029ED40* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029ED40* d, int e REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((int)(a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 #if 0 /* merge_units */
 Ag_0029ED40* cGameSystem_GetAgentData(void* mgr, int idx);

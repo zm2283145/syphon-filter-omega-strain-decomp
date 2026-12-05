@@ -1,5 +1,30 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Korean-specific matching, round 3 (kor3)
+
+**344** Korean-different functions now match the Korean build, up from 323
+(+21), with no earlier Korean match lost.
+
+- **Extra trailing argument:** the Korean `PushMessageBox` and
+  `GuiKeyboard_Display` take one more argument. New `REGION_KARG(x)` in
+  `include/region.h` expands to `, x` only in the Korean build.
+- **Message-id shifts** and a Korean branch in `GuiNetContacts_onMessage`.
+- **Korean-only callees:** `tools/region_match.py` now reads
+  `config/<serial>/region_symbols.txt` (`name = 0xADDR;`) for code the US link
+  lacks. The first entry is `KOR_00423440` (globalization_2, `return 1`), which
+  unlocks its callers.
+
+`config/SCKA_200.32/region_hunks.json` has 700 cumulative changes.
+
+Verification:
+- On this base, `region_hunks.py apply --serial SCKA_200.32` gives 861
+  already and 198 applied; a second run gives 1059 already.
+- Clean US build: SHA-256
+  `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+- PAL check is unchanged (205, same 26 failures); Korean check gives 344 with
+  the same 29 failures as before. Evidence:
+  `build/agents/copilot_source_merge_20261204_goal/kor3/`.
+
 ## Korean-specific matching, round 2 (kor2)
 
 **323** Korean-different functions now match the Korean build, up from 269 (+54),

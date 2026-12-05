@@ -1,0 +1,2 @@
+/* Korean-only code (absent from the US link), resolved by tools/region_match.py. */
+KOR_00423440 = 0x00423440; /* globalization_2: return 1 */

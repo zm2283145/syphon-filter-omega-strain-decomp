@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00455A20 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -472,7 +473,7 @@ char* nGlobalization_GetString_charP(char* key);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) (nGlobalization_GetString_charP((a0))) /* merge_units */
 
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, Self_4562E0* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, Self_4562E0* d, int e REGION_KARG(int));
 #if 0 /* merge_units */
 void* Gui_Manager(void);
 #endif /* merge_units */
@@ -575,7 +576,7 @@ extern "C" void GuiStartMenu_ActivateOption(Self_4562E0* self, int which)
             char* t = nGlobalization_GetString_charP(D_004C1C18);
             char* m = nGlobalization_GetString_charP(D_004C1C28);
             if (t && m) {
-                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, t, m, self, 0);
+                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, t, m, self, 0 REGION_KARG(0));
             }
         }
         break;

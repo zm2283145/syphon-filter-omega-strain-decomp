@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00133EC0 */
 #pragma push /* merge_units */
 /*
@@ -180,7 +181,7 @@ void ClearMessages(void);
 Stack_134110* Gui_Canvas(void);
 void* Gui_Manager(void);
 int cGameFrontEnd_PopMessageBox(void* ui, int id);
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_KARG(int));
 void cScreenFader_StartFade(Fader_134110* f, int mode, float t);
 void cScreenFader_NextFrame(Fader_134110* f, float dt);
 void cScreenFader_Render(Fader_134110* f);
@@ -234,11 +235,11 @@ extern "C" void cGameSystem_ShowEndMissionScreens(void* svc, unsigned char mode)
     Fade_134110(1);
     if (mode == 1) {
         char* t = Title_134110() ? Title_134110() : nGlobalization_GetString_charP(D_0049AA18);
-        cGameFrontEnd_PushMessageBox(D_004FFC04, 2, t, Text_134110(), 0, 0);
+        cGameFrontEnd_PushMessageBox(D_004FFC04, 2, t, Text_134110(), 0, 0 REGION_KARG(0));
     } else if (mode == 2) {
         char* t = nGlobalization_GetString_charP(D_0049AA18);
         void* ui = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_0049AA28), 0, 0);
+        cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_0049AA28), 0, 0 REGION_KARG(0));
     }
     {
         void* scr = GuiManager_OpenGui(Gui_Manager(), D_0049AA40, D_0049AA58);

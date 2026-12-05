@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0028B390 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -60,7 +61,7 @@ void GuiAgentCreate_NextScreen(Screen* self); /* merge_units */
 void* Gui_Manager(void);
 void* GuiManager_OpenGui(void* a, char* b, char* c);
 char* nGlobalization_GetString_charP(char* key);
-void GuiKeyboard_Display(void* pg, char* title, char* text, Self_0028B3C0* self, int a, int b, int c);
+void GuiKeyboard_Display(void* pg, char* title, char* text, Self_0028B3C0* self, int a REGION_KARG(int), int b, int c);
 void* Gui_Canvas(void);
 void GuiCanvas_Transition(void* a, void* b, void* c);
 void GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);
@@ -97,7 +98,7 @@ static inline unsigned char Plain_0028B3C0(Ev_0028B3C0* e, int b) { unsigned cha
 
 extern "C" int GuiAgentCreate_onInput(Self_0028B3C0* self, Ev_0028B3C0* ev)
 {
-    if (Plain_0028B3C0(ev, 0x40)) {
+    if (Plain_0028B3C0(ev, REGION_KSEL(0x40, 0x20))) {
     }
     if (Plain_0028B3C0(ev, 0x80)) {
         void* ag;
@@ -113,7 +114,7 @@ extern "C" int GuiAgentCreate_onInput(Self_0028B3C0* self, Ev_0028B3C0* ev)
             pg = GuiManager_OpenGui(Gui_Manager(), D_004A98E0, D_004A98F0);
             if (pg) {
                 char* t = nGlobalization_GetString_charP(D_004A9900);
-                GuiKeyboard_Display(pg, t, cAgentData_GetUserName(ag), self, 0xF, 2, 1);
+                GuiKeyboard_Display(pg, t, cAgentData_GetUserName(ag), self, 0xF REGION_KARG(0x20), 2, 1);
             }
             return 1;
         }
@@ -143,7 +144,7 @@ extern "C" int GuiAgentCreate_onInput(Self_0028B3C0* self, Ev_0028B3C0* ev)
             void* pg = GuiManager_OpenGui(Gui_Manager(), D_004A98E0, D_004A98F0);
             if (pg) {
                 char* t = nGlobalization_GetString_charP(D_004A9900);
-                GuiKeyboard_Display(pg, t, cAgentData_GetUserName(ag), self, 0xF, 1, 1);
+                GuiKeyboard_Display(pg, t, cAgentData_GetUserName(ag), self, 0xF REGION_KARG(0x20), 1, 1);
             }
         }
     }
@@ -259,7 +260,7 @@ int nGlobalization_GetString_charP(char* s);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) ((int)nGlobalization_GetString_charP((a0))) /* merge_units */
 
-void cGameFrontEnd_PushMessageBox(int a, int b, int t1, int t2, Screen* s, int c);
+void cGameFrontEnd_PushMessageBox(int a, int b, int t1, int t2, Screen* s, int c REGION_KARG(int));
 }
 /* opt_propagation off + the Holder* local keep the lui/addiu/lw 0 form for g_MemCard. */
 #pragma opt_propagation off
@@ -285,7 +286,7 @@ extern "C" void GuiAgentCreate_NextScreen(Screen* self)
     } else {
         int p = D_004FFC04;
         int t1 = nGlobalization_GetString_charP(D_004A9950);
-        cGameFrontEnd_PushMessageBox(p, 4, t1, nGlobalization_GetString_charP(D_004A9960), self, 3);
+        cGameFrontEnd_PushMessageBox(p, 4, t1, nGlobalization_GetString_charP(D_004A9960), self, 3 REGION_KARG(0));
     }
 }
 /* merge_units: generate this block's code under its own pragmas */

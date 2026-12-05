@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0033DEF0 */
 #pragma push /* merge_units */
 /*
@@ -132,7 +133,7 @@ char* GuiLobbyScreen_GetLobbyString(MenuScreen* o, int a, char* b, char* c, int 
 char* GuiLobbyScreen_GetLobbyString(void*, int, char*, char*, int, int); /* merge_units */
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
 
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_KARG(int));
 int GuiLobbyScreen_onMessage(MenuScreen* o, void* w, unsigned short kind, int code, char* data);
 }
 
@@ -180,7 +181,7 @@ extern "C" int GuiMissionLobbyScreen_onMessage(MenuScreen* o, void* w, unsigned 
             if (o->lobbyId != -1 && data && *data) {
                 if (!cDME_GetLobby() || !SFOLobby_SendChat(cDME_GetLobby(), data, o->lobbyId)) {
                     FrontEnd* dlg = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(dlg, 2, D_004B9C60, GuiLobbyScreen_GetLobbyString(o, 101, 0, 0, 0, 0), 0, 0);
+                    cGameFrontEnd_PushMessageBox(dlg, 2, D_004B9C60, GuiLobbyScreen_GetLobbyString(o, 101, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
                 }
             }
             return 1;
@@ -266,9 +267,9 @@ extern char* GuiLobbyScreen_GetLobbyString(O33E4*, int, char*, int, int, int);
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (char *)(a3), (a4), (a5))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int);
+extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((void *)(a0), (a1), (a2), (a3), (void *)(a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((void *)(a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 extern void FrontEnd_StartSplashThread(int);
 extern void FrontEnd_StopSplashThread(int);

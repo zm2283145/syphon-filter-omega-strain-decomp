@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002AFA20 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -59,7 +60,7 @@ char* SFOLobby_CellGetMessage(G_002AFA80* g);
 void GuiTextWidget_SetText(W_002AFA80* w, char* s, int a);
 unsigned char SFOLobby_CellIsPlayerCellLeader(G_002AFA80* g);
 int GuiLobbyScreen_GetLobbyString(Self_002AFA80* self, int a, int b, int c, int d, int e);
-void cGameFrontEnd_PushMessageBox(void* a, int b, char* c, int d, Self_002AFA80* e, int f);
+void cGameFrontEnd_PushMessageBox(void* a, int b, char* c, int d, Self_002AFA80* e, int f REGION_KARG(int));
 #if 0 /* merge_units */
 void* GuiWidget_FindChild_charP(Self_002AFA80* self, char* name);
 #endif /* merge_units */
@@ -116,7 +117,7 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
             self->b170 = SFOLobby_CellIsPlayerCellLeader(g);
         } else {
             void* ui = D_004FFC04;
-            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(self, 0x58, 0, 0, 0, 0), self, 0xF);
+            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(self, 0x58, 0, 0, 0, 0), self, 0xF REGION_KARG(0));
         }
     }
     w = FindAs_002AFA80(self, D_0048BCF0, D_004A7520);

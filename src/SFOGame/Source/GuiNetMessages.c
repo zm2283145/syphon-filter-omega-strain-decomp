@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00346CC0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -118,7 +119,7 @@ extern int Gui_Canvas(void);
 extern void* GuiManager_OpenGui(int, char*, char*);
 extern void* cDME_GetLobby(void);
 extern int GuiLobbyScreen_GetLobbyString(S_46D60*, int, int, int, int, int);
-extern int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, void* d, int e);
+extern int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, void* d, int e REGION_KARG(int));
 extern void cGameFrontEnd_PopMessageBox(void* ui, int p);
 extern void cGameFrontEnd_LobbyDestroy(void* ui, int a);
 extern void GuiCanvas_Transition(int, S_46D60*, void*);
@@ -129,11 +130,11 @@ extern void SFOLobbyList_SetUpdateFlag(void* l, int a);
 extern int GuiLobbyScreen_onMessage(S_46D60* s, void* from, unsigned short ev, int kind, int data);
 int GuiNetMessages_onMessage(S_46D60* self, void* from, unsigned short ev, int kind, int data)
 {
-    if (kind == 0x19 && ev == 0x1A) {
+    if (kind == REGION_KSEL(0x19, 0x1A) && ev == 0x1A) {
         void* scr = GuiManager_OpenGui(Gui_Manager(), D_004BA310, D_004BA328);
         if (cDME_GetLobby()) {
             void* ui = D_004FFC04;
-            int p = cGameFrontEnd_PushMessageBox(ui, 0, D_004BA338, GuiLobbyScreen_GetLobbyString(self, 0x77, 0, 0, 0, 0), 0, 0);
+            int p = cGameFrontEnd_PushMessageBox(ui, 0, D_004BA338, GuiLobbyScreen_GetLobbyString(self, 0x77, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
             cGameFrontEnd_LobbyDestroy(D_004FFC04, 1);
             cGameFrontEnd_PopMessageBox(D_004FFC04, p);
         }

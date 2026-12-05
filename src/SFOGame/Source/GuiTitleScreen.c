@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin tank_287D60 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -140,7 +141,7 @@ int GuiTitleScreen_VerifyMemCard(void*, int); /* merge_units */
 extern void FrontEnd_StopSplashThread(Ui287E00*);
 extern void FrontEnd_StartSplashThread(Ui287E00*);
 extern void cGameFrontEnd_PopMessageBox(Ui287E00*, int);
-extern int cGameFrontEnd_PushMessageBox(Ui287E00*, int, char*, int, int, int);
+extern int cGameFrontEnd_PushMessageBox(Ui287E00*, int, char*, int, int, int REGION_KARG(int));
 extern int cTimer_GetMillisecondTime(void);
 extern int Gui_Manager(void);
 extern int Gui_Canvas(void);
@@ -185,7 +186,7 @@ int GuiTitleScreen_onMessage(Obj287E00* self, Msg287E00* msg, unsigned short id,
                 Ui287E00* ui;
                 FrontEnd_StartSplashThread(D_004FFC04);
                 ui = D_004FFC04;
-                tok = cGameFrontEnd_PushMessageBox(ui, 0, D_004A9578, nGlobalization_GetString_charP(D_004A9580), 0, 0);
+                tok = cGameFrontEnd_PushMessageBox(ui, 0, D_004A9578, nGlobalization_GetString_charP(D_004A9580), 0, 0 REGION_KARG(0));
             }
             r = GuiManager_OpenGui(Gui_Manager(), D_004A9590, D_004A95A0);
             if (open) {

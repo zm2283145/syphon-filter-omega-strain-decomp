@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin GuiTitleScreen_288310 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -40,7 +41,7 @@ extern char D_004A9628[];
 extern void cMemCard_FullCheck(Mgr288310* m);
 extern int GuiTitleScreen_SavedAgentExists(void);
 extern char* nGlobalization_GetString_charP(const char* key);
-extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* a, const char* b, Self288310* owner, int flag);
+extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* a, const char* b, Self288310* owner, int flag REGION_KARG(int));
 extern int cGameSystem_GetAgentData(void* list, int idx);
 extern int cAgentData_GetNumSavedBytes(int agent);
 extern int cMemCard_GetClustersNeeded(Mgr288310* m, int v);
@@ -65,7 +66,7 @@ void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)
         if (!m->cfg->x59D) {
             void* ui = D_004FFC04;
             char* a = nGlobalization_GetString_charP(D_004A95F0);
-            self->x50 = cGameFrontEnd_PushMessageBox(ui, 4, a, nGlobalization_GetString_charP(D_004A9600), self, 1);
+            self->x50 = cGameFrontEnd_PushMessageBox(ui, 4, a, nGlobalization_GetString_charP(D_004A9600), self, 1 REGION_KARG(0));
         } else if (m->cfg->x59E) {
             int have = m->cfg->x5A4;
             int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1)));
@@ -86,7 +87,7 @@ void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)
                     Libc_Strcpy(buf, text);
                 }
                 ui = D_004FFC04;
-                self->x50 = cGameFrontEnd_PushMessageBox(ui, 4, nGlobalization_GetString_charP(D_004A95F0), buf, self, 1);
+                self->x50 = cGameFrontEnd_PushMessageBox(ui, 4, nGlobalization_GetString_charP(D_004A95F0), buf, self, 1 REGION_KARG(0));
             } else {
                 g_CardSlotId = m->cfg->x5A8;
             }

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002A1590 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -198,7 +199,7 @@ Game_002A1780* cDME_GetLobby(void);
 void SFOLobby_MissionScreenExit(Game_002A1780* g);
 unsigned char SFOLobby_LobbyScreenStart(Game_002A1780* g, void* cb, void* a, void* b, void* c);
 char* GuiLobbyScreen_GetLobbyString(Self_002A1780* self, int a, int b, int c, int d, int e);
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, Self_002A1780* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, Self_002A1780* d, int e REGION_KARG(int));
 }
 
 static inline Obj_002A1780* AsA(Obj_002A1780* obj) { return (obj && obj->IsA(D_004A7520)) ? obj : 0; }
@@ -238,7 +239,7 @@ extern "C" void GuiMissionSetup_Activate(Self_002A1780* self)
                 if (!self->bF8) {
                     asm { .set reorder }
                     char* ui = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(ui, 2, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x5A, 0, 0, 0, 0), self, 0xB);
+                    cGameFrontEnd_PushMessageBox(ui, 2, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x5A, 0, 0, 0, 0), self, REGION_KSEL(0xB, 0xc) REGION_KARG(0));
                 }
             }
         }

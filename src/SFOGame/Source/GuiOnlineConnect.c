@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0029CAC0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -148,10 +149,10 @@ int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_unit
 
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029CBB0* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029CBB0* d, int e REGION_KARG(int));
 #endif /* merge_units */
-int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int); /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5))) /* merge_units */
+int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_KARG(int)); /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 
 
@@ -328,7 +329,7 @@ extern int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int);
 
 
 
-extern int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int);
+extern int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_KARG(int));
 extern void cGameFrontEnd_PopMessageBox(void*, int);
 extern void cGameFrontEnd_LobbyStartAccountScreen(void*);
 extern void SFOLobby_GetAnnouncements(void*);
@@ -344,7 +345,7 @@ int GuiOnlineConnect_RetrieveServerNotices(Self* self)
         return 0;
     }
     g = D_004FFC04;
-    h = cGameFrontEnd_PushMessageBox(g, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0xD, 0, 0, 0, 0), 0, 0);
+    h = cGameFrontEnd_PushMessageBox(g, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0xD, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
     if (self->handle != -1) cGameFrontEnd_PopMessageBox(D_004FFC04, self->handle);
     cGameFrontEnd_LobbyStartAccountScreen(D_004FFC04);
     SFOLobby_GetAnnouncements(r);
@@ -413,9 +414,9 @@ char* std_basic_string_char_char_traits_char_c_str(Str_0029D120* s);
 #define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 }
 extern "C" void GuiOnlineConnect_ListConfigs(S_0029D120* self)

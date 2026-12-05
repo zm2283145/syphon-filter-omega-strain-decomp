@@ -116,7 +116,7 @@ Lobby2A* cDME_GetLobby(void);
 void SFOLobby_MissionScreenExit(Lobby2A*);
 int SFOLobby_LobbyScreenStart(Lobby2A*, void (*)(), void*, void*, void*);
 int GuiLobbyScreen_GetLobbyString(W2A9030*, int, int, int, int, int);
-void cGameFrontEnd_PushMessageBox(char*, int, char*, int, W2A9030*, int);
+void cGameFrontEnd_PushMessageBox(char*, int, char*, int, W2A9030*, int REGION_KARG(int));
 VObj2A* GuiWidget_FindChild_charP(W2A9030*, char*);
 #if 0 /* merge_units */
 void GuiTextWidget_SetText(VObj2A*, char*, int);
@@ -152,7 +152,7 @@ extern "C" void GuiNetJoinMission_Activate(W2A9030* self)
             if (l->state == 4) SFOLobby_MissionScreenExit(l);
             if (!SFOLobby_LobbyScreenStart(l, cGameFrontEnd_LobbyCallback, self->mAC, self->mC8, self->mE4)) {
                 char* g = D_004FFC04;
-                cGameFrontEnd_PushMessageBox(g, 2, D_004AB6B8, GuiLobbyScreen_GetLobbyString(self, 0x5A, 0, 0, 0, 0), self, 0xB);
+                cGameFrontEnd_PushMessageBox(g, 2, D_004AB6B8, GuiLobbyScreen_GetLobbyString(self, 0x5A, 0, 0, 0, 0), self, REGION_KSEL(0xB, 0xc) REGION_KARG(0));
             }
         }
         o = GuiWidget_FindChild_charP(self, D_0048BBD0);

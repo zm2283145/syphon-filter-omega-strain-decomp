@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002A1C30 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -77,7 +78,7 @@ Ui_002A1D20* Gui_Canvas(void);
 void GuiWidget_SendMessage(void* a, void* b, int c, int d, int e);
 void GuiCanvas_SetFocus(void* ui, void* w);
 char* nGlobalization_GetString_charP(char* key);
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_002A1D20* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_002A1D20* d, int e REGION_KARG(int));
 }
 static inline unsigned char Down_002A1D20(Ev_002A1D20* e)
 {
@@ -141,7 +142,7 @@ extern "C" int GuiEquipmentSetup_onInput(S_002A1D20* self, Ev_002A1D20* ev)
             char* a = nGlobalization_GetString_charP("QuitTitle");
             char* c = nGlobalization_GetString_charP("QuitMessage");
             if (a && c)
-                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, a, c, self, 0);
+                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, a, c, self, 0 REGION_KARG(0));
             return 1;
         }
     }

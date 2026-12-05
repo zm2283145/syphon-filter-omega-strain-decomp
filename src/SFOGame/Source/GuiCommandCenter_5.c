@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00294B20 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -355,7 +356,7 @@ extern G295* D_004FFC04;
 extern int Gui_Manager(void);
 extern void* GuiManager_OpenGui(int, char*, char*);
 extern char* GuiLobbyScreen_GetLobbyString(O295*, int, int, int, int, int);
-extern int cGameFrontEnd_PushMessageBox(G295*, int, char*, char*, int, int);
+extern int cGameFrontEnd_PushMessageBox(G295*, int, char*, char*, int, int REGION_KARG(int));
 extern void cGameFrontEnd_LobbyDestroy(G295*, int);
 extern void cGameFrontEnd_PopMessageBox(G295*, int);
 #if 0 /* merge_units */
@@ -375,7 +376,7 @@ void GuiCommandCenter_SaveDone(O295* o) {
         w = GuiManager_OpenGui(Gui_Manager(), "GuiOnlineOfflineSelect", "ONOFFSEL");
         {
             G295* m = D_004FFC04;
-            h = cGameFrontEnd_PushMessageBox(m, 0, D_004AA288, GuiLobbyScreen_GetLobbyString(o, 0x77, 0, 0, 0, 0), 0, 0);
+            h = cGameFrontEnd_PushMessageBox(m, 0, D_004AA288, GuiLobbyScreen_GetLobbyString(o, 0x77, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
         }
         cGameFrontEnd_LobbyDestroy(D_004FFC04, 1);
         cGameFrontEnd_PopMessageBox(D_004FFC04, h);

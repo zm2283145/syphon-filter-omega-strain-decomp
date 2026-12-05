@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin GuiChatWindow_2AEF10 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -163,10 +164,10 @@ extern char* std_basic_string_char_char_traits_char_c_str(String* s);
 extern int String_CompareNoCase(String* a, char* b);
 extern int GuiLobbyScreen_GetLobbyString(S_002AF040* it, int id, String* a, String* b, int c, int d);
 #if 0 /* merge_units */
-extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, char* fmt, int v, S_002AF040* it, int b);
+extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, char* fmt, int v, S_002AF040* it, int b REGION_KARG(int));
 #endif /* merge_units */
-void cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int); /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5))) /* merge_units */
+void cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int REGION_KARG(int)); /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 extern void GuiScreen_PollLobby(S_002AF040* self);
 void GuiNetAgencyCell_PollLobby(S_002AF040* self)
@@ -212,6 +213,9 @@ typedef struct Src { int kind; String name; } Src;
 typedef struct Item { char pad[0x100]; int kind; String name; } Item;
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* dst, String* src);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* dst, String* src);
+#if REGION_KOR
+extern int KOR_00423440(String* s);
+#endif
 #if 0 /* merge_units */
 extern void* String_Dtor(void* s, short flags);
 #endif /* merge_units */
@@ -224,9 +228,9 @@ extern int GuiLobbyScreen_GetLobbyString(Item* it, int id, String* name, int a, 
 
 
 #if 0 /* merge_units */
-extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, char* fmt, int v, Item* it, int b);
+extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, char* fmt, int v, Item* it, int b REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 
 /* Copies kind and name from src, then registers the item. */
@@ -238,8 +242,17 @@ void GuiNetAgencyCell_SelectAgentRemove(Item* it, Src* src)
     std_basic_string_char_char_traits_char_ctor_charP(&tmp, &src->name);
     std_basic_string_char_char_traits_char_assign_basicstringR(&it->name, &tmp);
     String_Dtor(&tmp, 0);
+#if REGION_KOR
+    KOR_00423440(&it->name);
+    {
+        String* h = (String*)std_basic_string_char_char_traits_char_c_str(&it->name);
+        mgr = D_004FFC04;
+        cGameFrontEnd_PushMessageBox(mgr, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(it, 0x51, h, 0, 0, 0), it, 0x13);
+    }
+#else
     mgr = D_004FFC04;
     cGameFrontEnd_PushMessageBox(mgr, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(it, 0x51, &src->name, 0, 0, 0), it, 0x12);
+#endif
 }
 #undef String_Dtor /* merge_units */
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */

@@ -22,7 +22,7 @@ extern char* D_005064B8;
 void Game_ClearOtherAgentsB70(void* p);
 void* cDME_GetLobby(void);
 char* GuiLobbyScreen_GetLobbyString(void* self, int a, int b, int c, int d, int e);
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_KARG(int));
 void GetMachine(void);
 void cMachine_InitDME(void);
 unsigned char SFOLobby_CreateGame(void* g, int a, int b, int c);
@@ -43,7 +43,7 @@ extern "C" void GuiMissionSetup_CreateMission(S_002A0F60* self)
         if (g) {
             Ui_002A0F60* ui = D_004FFC04;
             int k = ui->f248;
-            int h = cGameFrontEnd_PushMessageBox(ui, 0, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x16, 0, 0, 0, 0), 0, 0);
+            int h = cGameFrontEnd_PushMessageBox(ui, 0, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x16, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
             int res;
             GetMachine();
             cMachine_InitDME();

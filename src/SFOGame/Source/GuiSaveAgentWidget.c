@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00441270 */
 #pragma push /* merge_units */
 #pragma peephole off
@@ -102,7 +103,7 @@ extern char D_004C0448[]; extern char D_004C0458[]; extern char D_004C0468[];
 extern char D_004C0478[]; extern char D_004C0488[];
 int cGameSystem_GetAgentData(void*, int);
 char* nGlobalization_GetString_charP(char*);
-int cGameFrontEnd_PushMessageBox(int, int, char*, char*, void*, int);
+int cGameFrontEnd_PushMessageBox(int, int, char*, char*, void*, int REGION_KARG(int));
 void cGameFrontEnd_PopMessageBox(int, int);
 unsigned char cAgentData_Create(int, int, int);
 unsigned char AgentData_Save(int);
@@ -112,7 +113,7 @@ int SaveAgentWidget_FindSlotFile(int, const char*, char*);
 int SaveAgentWidget_SpaceCheck(Obj_441370*);
 }
 
-static inline int ShowDlg(int mgr, int type, char* t, char* m, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(m), cb, x); }
+static inline int ShowDlg(int mgr, int type, char* t, char* m, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(m), cb, x REGION_KARG(0)); }
 
 extern "C" void GuiSaveAgentWidget_Write(Obj_441370* self)
 {

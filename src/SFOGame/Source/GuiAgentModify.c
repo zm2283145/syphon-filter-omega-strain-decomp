@@ -125,7 +125,7 @@ void cGameFrontEnd_LobbySetAgentStats(void* a, Info_0033FA80* i);
 void SFOLobby_UpdateStats(void* a, Info_0033FA80* i);
 void GuiSaveAgentWidget_HandleEvent(Self_0033FA80* self);
 char* nGlobalization_GetString_charP(char* key);
-void cGameFrontEnd_PushMessageBox(void* fe, int kind, char* a, char* b, Self_0033FA80* self, int c);
+void cGameFrontEnd_PushMessageBox(void* fe, int kind, char* a, char* b, Self_0033FA80* self, int c REGION_KARG(int));
 void cMotionManager_FlushUpdateList(void);
 void* Gui_Manager(void);
 #if 0 /* merge_units */
@@ -224,7 +224,7 @@ static inline unsigned char Plain_0033FA80(Ev_0033FA80* e, int b) { unsigned cha
 
 extern "C" int GuiAgentModify_onInput(Self_0033FA80* self, Ev_0033FA80* ev)
 {
-    if (Plain_0033FA80(ev, 0x40)) {
+    if (Plain_0033FA80(ev, REGION_KSEL(0x40, 0x20))) {
     }
     if (Plain_0033FA80(ev, 0x80)) {
         int k = SKL_FindPartIndex(App_0033FA80_(self->f8C->sub60), D_004B9EF8);
@@ -262,7 +262,7 @@ extern "C" int GuiAgentModify_onInput(Self_0033FA80* self, Ev_0033FA80* ev)
             void* fe = D_004FFC04;
             char* a = nGlobalization_GetString_charP(D_004B9F00);
             char* b = nGlobalization_GetString_charP(D_004B9F10);
-            cGameFrontEnd_PushMessageBox(fe, 5, a, b, self, 0xC);
+            cGameFrontEnd_PushMessageBox(fe, 5, a, b, self, REGION_KSEL(0xC, 0xD) REGION_KARG(0));
         } else {
             Monster_RestoreLockedPartsTex(g_AgentPartCache);
             cMotionManager_FlushUpdateList();

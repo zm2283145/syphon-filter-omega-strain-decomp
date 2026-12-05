@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0033EE40 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -17,14 +18,14 @@ extern char* GuiLobbyScreen_GetLobbyString(O33E*, int, int, int, int, int);
 char* GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_units */
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (a3), (a4), (a5))) /* merge_units */
 
-extern void GuiKeyboard_Display(void*, char*, char*, O33E*, int, int, int);
+extern void GuiKeyboard_Display(void*, char*, char*, O33E*, int REGION_KARG(int), int, int);
 extern char D_004B9C60[];
 void GuiMissionLobbyScreen_SelectAgentChat(O33E* o, int* p) {
     void* w;
     if (!o->fa8 || !cDME_GetLobby()) return;
     o->f100 = p ? *p : 0;
     w = GuiManager_OpenGui(Gui_Manager(), "GuiKeyboard", "KEYBOARD");
-    if (w) GuiKeyboard_Display(w, GuiLobbyScreen_GetLobbyString(o, 0x64, 0, 0, 0, 0), D_004B9C60, o, 0x40, 0x1D, 0);
+    if (w) GuiKeyboard_Display(w, GuiLobbyScreen_GetLobbyString(o, 0x64, 0, 0, 0, 0), D_004B9C60, o, 0x40 REGION_KARG(0x40), REGION_KSEL(0x1D, 0x1E), 0);
 }
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
 static inline void merge_flush_func_0033EE40(void) {} /* merge_units */
@@ -45,7 +46,7 @@ extern char *GuiLobbyScreen_GetLobbyString(O *o, int a, char *b, char *c, int d,
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (int)(a2), (int)(a3), (a4), (a5))) /* merge_units */
 
 
-extern int cGameFrontEnd_PushMessageBox(void *ui, int a, char *b, char *c, void *d, int e);
+extern int cGameFrontEnd_PushMessageBox(void *ui, int a, char *b, char *c, void *d, int e REGION_KARG(int));
 
 int GuiMissionLobbyScreen_SelectAgent(O *o, unsigned char mode, int flag)
 {
@@ -66,7 +67,7 @@ int GuiMissionLobbyScreen_SelectAgent(O *o, unsigned char mode, int flag)
         case 3: id = 0x13; break;
         default: return 1;
         }        dlg = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(dlg, 2, D_004B9C60, GuiLobbyScreen_GetLobbyString(o, id, 0, 0, 0, 0), 0, 0);
+        cGameFrontEnd_PushMessageBox(dlg, 2, D_004B9C60, GuiLobbyScreen_GetLobbyString(o, id, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
     }
     return 0;
 }

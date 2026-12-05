@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002A97E0 */
 #pragma push /* merge_units */
 /*
@@ -14,10 +15,10 @@
 
 #include "types.h"
 
-extern int GuiOnlineOptions_ExitScreen(int, int);
+extern int GuiOnlineOptions_ExitScreen(int, int REGION_KARG(int));
 
 int GuiOnlineOptions_SaveDone(int a0) {
-    return GuiOnlineOptions_ExitScreen(a0, 0);
+    return GuiOnlineOptions_ExitScreen(a0, 0 REGION_KARG(0));
 }
 static inline void merge_flush_func_002A97E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -32,7 +33,7 @@ extern void GuiTextWidget_SetText(void* w, char* text, int f);
 #if 0 /* merge_units */
 extern void GuiOnlineOptions_ExitScreen(S2A97F0* s, int f);
 #endif /* merge_units */
-#define GuiOnlineOptions_ExitScreen(a0, a1) ((void)GuiOnlineOptions_ExitScreen((int)(a0), (a1))) /* merge_units */
+#define GuiOnlineOptions_ExitScreen(a0, a1) ((void)GuiOnlineOptions_ExitScreen((int)(a0), (a1) REGION_KARG(0))) /* merge_units */
 
 
 
@@ -44,7 +45,7 @@ int GuiOnlineOptions_onMessage(S2A97F0* s, int a, unsigned short b, int c, int d
         if (s->x8C)
             GuiTextWidget_SetText(s->x8C, GuiTextListWidget_GetItemText(s->x90, d), 0);
     }
-    if (b == 0x1A && c == 0x1E) {
+    if (b == 0x1A && c == REGION_KSEL(0x1E, 0x1F)) {
         GuiOnlineOptions_ExitScreen(s, 0);
         return 1;
     }
@@ -64,7 +65,7 @@ extern "C" {
 #if 0 /* merge_units */
 void GuiOnlineOptions_ExitScreen(S_002A98D0* self, int a);
 #endif /* merge_units */
-#define GuiOnlineOptions_ExitScreen(a0, a1) ((void)GuiOnlineOptions_ExitScreen((int)(a0), (a1))) /* merge_units */
+#define GuiOnlineOptions_ExitScreen(a0, a1, a2) ((void)GuiOnlineOptions_ExitScreen((int)(a0), (a1) REGION_KARG(a2))) /* merge_units */
 
 
 
@@ -105,13 +106,13 @@ extern "C" int GuiOnlineOptions_HandleInput(S_002A98D0* self, Ev_002A98D0* ev)
         if (self->f98 == -1 && self->f9C != -1)
             GuiOnlineOptions_ApplyChanges(self);
         else
-            GuiOnlineOptions_ExitScreen(self, 1);
+            GuiOnlineOptions_ExitScreen(self, 1, 1);
         return 1;
     } else {
         bool b = ev->type == 1 && ev->f2 == 0 && ev->btn == 0x80 && ev->f6 == 0;
         if (b) {
             if (self->f9C == -1 || self->f9C == self->f98)
-                GuiOnlineOptions_ExitScreen(self, 1);
+                GuiOnlineOptions_ExitScreen(self, 1, 0);
             else
                 GuiOnlineOptions_ApplyChanges(self);
             return 1;
@@ -156,10 +157,10 @@ int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_unit
 
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002A9A20* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002A9A20* d, int e REGION_KARG(int));
 #endif /* merge_units */
-int cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int); /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5))) /* merge_units */
+int cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int REGION_KARG(int)); /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -304,9 +305,9 @@ int GuiLobbyScreen_GetLobbyString(S_002A9BA0* self, int a, int b, int c, int d, 
 
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002A9BA0* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002A9BA0* d, int e REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
 
 
 

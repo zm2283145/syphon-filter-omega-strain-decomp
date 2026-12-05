@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00465570 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -60,7 +61,7 @@ extern char D_00586E30[];
 extern char D_00586FD0[];
 extern char D_00587170[];
 char* nGlobalization_GetString_charP(int key);
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_KARG(int));
 int GuiWidget_SendChildrenMessage(void* self, int message, int first, int second);
 int GuiCommonCanvas_onMessage(void* self, void* sender, int message, int first, int second);
 int StopGuiSound(void* sender, char* tbl, int message);
@@ -77,7 +78,7 @@ extern "C" int GuiFrontendCanvas_onMessage(void* self, void* sender, int message
             } else {
                 D_004FFC04->f35 = 0;
                 D_004FFC04->f33 = 0;
-                { Ui_00465610* ui = D_004FFC04; cGameFrontEnd_PushMessageBox(ui, 2, D_004C2988, nGlobalization_GetString_charP(second), 0, 0); }
+                { Ui_00465610* ui = D_004FFC04; cGameFrontEnd_PushMessageBox(ui, 2, D_004C2988, nGlobalization_GetString_charP(second), 0, 0 REGION_KARG(0)); }
             }
         }
         return 1;

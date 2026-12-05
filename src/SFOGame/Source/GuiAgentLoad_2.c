@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00292A20 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -82,7 +83,7 @@ void GuiCanvas_Transition(void* a, void* b, void* c);
 #define GuiCanvas_Transition(a0, a1, a2) (GuiCanvas_Transition((a0), (a1), (int)(a2))) /* merge_units */
 
 
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_KARG(int));
 int GuiSaveAgentWidget_OnEvent(void* self, Obj_00292B90* o, int msg);
 }
 
@@ -133,11 +134,11 @@ extern "C" int GuiAgentLoad_onMessage(void* self, Obj_00292B90* o, int msg)
             } else if (r == 2) {
                 Mgr_00292B90* ui = D_004FFC04;
                 char* t = nGlobalization_GetString_charP(D_004A9D38);
-                cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D48), self, -1);
+                cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D48), self, -1 REGION_KARG(0));
             } else {
                 Mgr_00292B90* ui = D_004FFC04;
                 char* t = nGlobalization_GetString_charP(D_004A9D38);
-                cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D58), self, -1);
+                cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D58), self, -1 REGION_KARG(0));
             }
         }
         return 1;

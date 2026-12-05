@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002BCAF0 */
 #pragma push /* merge_units */
 /*
@@ -57,7 +58,7 @@ struct Widget : GuiWidgetV { char pad4[0x10]; unsigned short unk14; };
 struct Screen { char pad0[0x48]; Agent* unk48; Agent* unk4C; char pad50[0x34]; int unk84; int unk88; int unk8C; int unk90; Widget* unk94; char pad98[0x34]; Widget* unkCC; char padD0[0x2C]; int unkFC; };
 struct Stack { char pad0[0x20]; Widget* unk20; };
 extern "C" {
-void cGameFrontEnd_PushMessageBox(void*,int,char*,char*,void* =0,int=0);
+void cGameFrontEnd_PushMessageBox(void*,int,char*,char*,void* =0,int=0 REGION_KARG(int = 0));
 void cGameSystem_SendAgentData(void*,int,int);
 void GuiCanvas_SetFocus(Stack*,Widget*);
 void GuiCanvas_Transition(Stack*,Screen*,void*);
@@ -196,7 +197,7 @@ extern "C" int GuiEquipmentModify_onInput(Screen* arg0, GuiGridInput* arg1) {
         temp_s0_2 = nGlobalization_GetString_charP(D_004AC2D0);
         temp_v0_8 = nGlobalization_GetString_charP(D_004AC2E0);
         if ((temp_s0_2 != 0) && (temp_v0_8 != 0)) {
-            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, temp_s0_2, temp_v0_8,arg0);
+            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, temp_s0_2, temp_v0_8,arg0 REGION_KARG(0));
         }
         return 1;
     }

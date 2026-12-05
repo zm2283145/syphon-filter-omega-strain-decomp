@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002AF310 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -12,9 +13,9 @@ struct Screen { char pad0[0x88]; int unk88; char pad8C[0xC]; int unk98; char pad
 extern "C" {
     int cGameSystem_GetAgentData(void*,int);
     void cGameFrontEnd_PopMessageBox(int,int);
-    int cGameFrontEnd_PushMessageBox(int,int,char*,int,Screen* = 0,int = 0);
+    int cGameFrontEnd_PushMessageBox(int,int,char*,int,Screen* = 0,int = 0 REGION_KARG(int = 0));
     int Gui_Manager();
-    void GuiKeyboard_Display(int,int,char*,Screen*,int,int,int);
+    void GuiKeyboard_Display(int,int,char*,Screen*,int REGION_KARG(int),int,int);
     void GuiLobbyScreen_PushLobbyScreen(Screen*,int);
     void GuiLobbyScreen_CellInviteAgent(Screen*,int,char*);
     int GuiLobbyScreen_GetLobbyString(Screen*,int,char*,char*,int = 0,int = 0);
@@ -48,20 +49,20 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
 
         if (arg1 == temp_s4->unk164) {
             selected = cGameSystem_GetAgentData(g_Game, -1) + 0x8BC;
-            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, (temp_s4->unk170 != 0) ? 0x45 : 0x44, 0, (char*)selected), temp_s4, 17);
+            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, (temp_s4->unk170 != 0) ? 0x45 : 0x44, 0, (char*)selected), temp_s4, 17 REGION_KARG(0));
             return 1;
         }
         if (arg1 == temp_s4->unk168) {
             int temp_v0 = GuiManager_OpenGui(Gui_Manager(), D_004ABCD8, D_004ABCE8);
             if (temp_v0 != 0) {
-                GuiKeyboard_Display(temp_v0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x49, 0, 0), D_004ABCD0, temp_s4, 15, 16, 0);
+                GuiKeyboard_Display(temp_v0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x49, 0, 0), D_004ABCD0, temp_s4, 15 REGION_KARG(0x20), REGION_KSEL(16, 0x11), 0);
             }
             return 1;
         }
         if (arg1 == temp_s4->unk16C) {
             int temp_v0_2 = GuiManager_OpenGui(Gui_Manager(), D_004ABCD8, D_004ABCE8);
             if (temp_v0_2 != 0) {
-                GuiKeyboard_Display(temp_v0_2, GuiLobbyScreen_GetLobbyString(temp_s4, 0x41, 0, 0), D_004ABCD0, temp_s4, 40, 14, 0);
+                GuiKeyboard_Display(temp_v0_2, GuiLobbyScreen_GetLobbyString(temp_s4, 0x41, 0, 0), D_004ABCD0, temp_s4, 40 REGION_KARG(0xC8), REGION_KSEL(14, 0xF), 0);
             }
             return 1;
         }
@@ -73,7 +74,7 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
             int temp_v0_3 = cDME_GetLobby();
             if (temp_v0_3 != 0) {
                 int temp_s1 = D_004FFC04;
-                int temp_s1_2 = cGameFrontEnd_PushMessageBox(temp_s1, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x42, 0, 0));
+                int temp_s1_2 = cGameFrontEnd_PushMessageBox(temp_s1, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x42, 0, 0) REGION_KARG(0));
                 if (SFOLobby_CellSetMessage(temp_v0_3, var_s0) != 0) {
                     int temp_v0_4 = cDME_GetLobby();
                     if (temp_v0_4 != 0) {
@@ -86,7 +87,7 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
                     }
                 } else {
                     int temp_s0 = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(temp_s0, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x43, 0, 0));
+                    cGameFrontEnd_PushMessageBox(temp_s0, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x43, 0, 0) REGION_KARG(0));
                 }
                 cGameFrontEnd_PopMessageBox(D_004FFC04, temp_s1_2);
             }
@@ -97,15 +98,15 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
             if (temp_v0_5 != 0) {
                 selected = cGameSystem_GetAgentData(g_Game, -1);
                 int temp_s0_2 = D_004FFC04;
-                int temp_s1_3 = cGameFrontEnd_PushMessageBox(temp_s0_2, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x46, 0, (char*)selected + 0x8BC));
+                int temp_s1_3 = cGameFrontEnd_PushMessageBox(temp_s0_2, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x46, 0, (char*)selected + 0x8BC) REGION_KARG(0));
                 if (SFOLobby_CellResign(temp_v0_5) != 0) {
                     selected = cGameSystem_GetAgentData(g_Game, -1);
                     int temp_s0_3 = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(temp_s0_3, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x47, 0, (char*)selected + 0x8BC), temp_s4, 15);
+                    cGameFrontEnd_PushMessageBox(temp_s0_3, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x47, 0, (char*)selected + 0x8BC), temp_s4, 15 REGION_KARG(0));
                 } else {
                     selected = cGameSystem_GetAgentData(g_Game, -1);
                     int temp_s0_4 = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(temp_s0_4, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x48, 0, (char*)selected + 0x8BC));
+                    cGameFrontEnd_PushMessageBox(temp_s0_4, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x48, 0, (char*)selected + 0x8BC) REGION_KARG(0));
                 }
                 cGameFrontEnd_PopMessageBox(D_004FFC04, temp_s1_3);
             }
@@ -118,7 +119,7 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
                     int temp_s1_4 = SFOLobby_GetAgentID(temp_v0_6, var_s0);
                     if (SFOLobby_GetErrorDetails(temp_v0_6, 0) & 0xFF) {
                         int temp_s0_5 = D_004FFC04;
-                        cGameFrontEnd_PushMessageBox(temp_s0_5, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x17, var_s0, 0));
+                        cGameFrontEnd_PushMessageBox(temp_s0_5, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x17, var_s0, 0) REGION_KARG(0));
                     } else {
                         GuiLobbyScreen_CellInviteAgent(temp_s4, temp_s1_4, var_s0);
                     }
@@ -130,13 +131,13 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
             int temp_v0_7 = cDME_GetLobby();
             if (temp_v0_7 != 0) {
                 int temp_s0_6 = D_004FFC04;
-                int temp_s1_5 = cGameFrontEnd_PushMessageBox(temp_s0_6, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x52, 0, 0));
+                int temp_s1_5 = cGameFrontEnd_PushMessageBox(temp_s0_6, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x52, 0, 0) REGION_KARG(0));
                 if (SFOLobby_CellRemoveAgent(temp_v0_7, temp_s4->unk100) != 0) {
                     int temp_s0_7 = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(temp_s0_7, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x53, 0, 0));
+                    cGameFrontEnd_PushMessageBox(temp_s0_7, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x53, 0, 0) REGION_KARG(0));
                 } else {
                     int temp_s0_8 = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(temp_s0_8, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x54, 0, 0));
+                    cGameFrontEnd_PushMessageBox(temp_s0_8, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x54, 0, 0) REGION_KARG(0));
                 }
                 cGameFrontEnd_PopMessageBox(D_004FFC04, temp_s1_5);
             }

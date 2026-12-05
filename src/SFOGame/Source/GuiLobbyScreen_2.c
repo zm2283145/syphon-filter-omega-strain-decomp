@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin GuiLobbyScreen_ReturnToOnlineOfflineSelect */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -33,7 +34,7 @@ extern char D_004B9B98[];
 Stack_3D0C0* Gui_Canvas(void);
 void* Gui_Manager(void);
 int cGameFrontEnd_PopMessageBox(void* ui, int id);
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e);
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_KARG(int));
 void* GuiManager_OpenGui(void* a, char* b, char* c);
 char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d);
 void std_basic_string_char_char_traits_char_ctor_charP(void* s, char* t);
@@ -73,7 +74,7 @@ void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self)
             D_00532DC8 = 0;
             {
                 char* tx = std_basic_string_char_char_traits_char_c_str(&text);
-                cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&title), tx, 0, 0);
+                cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&title), tx, 0, 0 REGION_KARG(0));
             }
             {
                 void* scr = GuiManager_OpenGui(Gui_Manager(), D_004B9B80, D_004B9B98);

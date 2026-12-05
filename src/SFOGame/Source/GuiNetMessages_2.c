@@ -640,6 +640,11 @@ void cTextArea_SetColor(Text* c, void* p);
 char* std_basic_string_char_char_traits_char_c_str(void* s);
 void cTextArea_SetText(Text* c, char* text);
 void TextObj_Draw(Text* c);
+#if REGION_KOR
+void std_basic_string_char_char_traits_char_ctor_charP(void* s, char* text);
+void* String_Dtor(void* self, short flags);
+int KOR_00423440(void* s);
+#endif
 void GuiNetMessageArray_onElementRender(Self* self, int col, unsigned int row, float* r);
 }
 
@@ -714,8 +719,17 @@ extern "C" void GuiNetMessageArray_onElementRender(Self* self, int col, unsigned
     if (col == 1) {
         if (m->type == 10)
             cTextArea_SetText(self->text, std_basic_string_char_char_traits_char_c_str(self->name));
-        else
+        else {
+#if REGION_KOR
+            char tmp[0xC];
+            std_basic_string_char_char_traits_char_ctor_charP(tmp, m->text);
+            KOR_00423440(tmp);
+            cTextArea_SetText(self->text, std_basic_string_char_char_traits_char_c_str(tmp));
+            String_Dtor(tmp, 0);
+#else
             cTextArea_SetText(self->text, m->text);
+#endif
+        }
         SetF10(self->text, 2);
         SetF5B(self->text, 1);
     } else if (col == 3) {

@@ -35,6 +35,9 @@
  *   REGION_KSEL(other, kor)  `kor` in the Korean build, `other` otherwise,
  *                            e.g. REGION_KSEL(REGION_SEL(us, pal), kor)
  *   REGION_KOR               1 in the Korean build, 0 otherwise (for #if blocks)
+ *   REGION_KARG(x)           `, x` in the Korean build, nothing otherwise: an extra
+ *                            trailing parameter or argument, e.g.
+ *                            f(a, b REGION_KARG(0))
  */
 #define REGION_KOR_ID 2
 
@@ -43,9 +46,11 @@
 #define REGION REGION_KOR_ID
 #define REGION_KOR 1
 #define REGION_KSEL(other, kor) (kor)
+#define REGION_KARG(x) , x
 #else
 #define REGION_KOR 0
 #define REGION_KSEL(other, kor) (other)
+#define REGION_KARG(x)
 #endif
 
 #endif /* REGION_H */

@@ -831,7 +831,7 @@ char* nGlobalization_GetString_charP(char* key);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) ((char *)nGlobalization_GetString_charP((char *)(a0))) /* merge_units */
 
-int cGameFrontEnd_PushMessageBox(void* fe, int kind, char* title, char* text, Hud_A190* owner, int id);
+int cGameFrontEnd_PushMessageBox(void* fe, int kind, char* title, char* text, Hud_A190* owner, int id REGION_KARG(int));
 void std_basic_string_char_char_traits_char_ctor_charP(Str_A190* s, char* text);
 char* std_basic_string_char_char_traits_char_c_str(Str_A190* s);
 void* String_Dtor(void* s, short flags);
@@ -915,7 +915,7 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
             sprintf(buf, fmt, n);
             self->w404 = GuiTextListWidget_GetItemId(self->list, text);
             fe = D_004FFC04;
-            cGameFrontEnd_PushMessageBox(fe, 5, nGlobalization_GetString_charP(D_004AA7A0), buf, self, 0xD);
+            cGameFrontEnd_PushMessageBox(fe, 5, nGlobalization_GetString_charP(D_004AA7A0), buf, self, 0xD REGION_KARG(0));
         }
         return 1;
     }
@@ -956,7 +956,7 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
                 Str_A190 s;
                 std_basic_string_char_char_traits_char_ctor_charP(&t, nGlobalization_GetString_charP(D_004AA7B0));
                 std_basic_string_char_char_traits_char_ctor_charP(&s, nGlobalization_GetString_charP(D_004AA7C0));
-                { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&t), txt, self, 0xB); }
+                { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&t), txt, self, 0xB REGION_KARG(0)); }
                 GuiGameOptions_SetValues(self, 0x800);
                 String_Dtor(&s, 0);
                 String_Dtor(&t, 0);
@@ -976,7 +976,7 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
                 Str_A190 s;
                 std_basic_string_char_char_traits_char_ctor_charP(&t, nGlobalization_GetString_charP(D_004AA7D0));
                 std_basic_string_char_char_traits_char_ctor_charP(&s, nGlobalization_GetString_charP(D_004AA7E0));
-                { char* txt = std_basic_string_char_char_traits_char_c_str(&s); self->popup = cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&t), txt, self, 0xC); }
+                { char* txt = std_basic_string_char_char_traits_char_c_str(&s); self->popup = cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&t), txt, self, 0xC REGION_KARG(0)); }
                 self->x78 = 1;
                 self->x7C = cTimer_GetMillisecondTime();
                 cGameFrontEnd_Suspend(D_004FFC04, 1);

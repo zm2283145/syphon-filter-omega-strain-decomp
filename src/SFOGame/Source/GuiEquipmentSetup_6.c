@@ -11,14 +11,14 @@
 #include "message_two_member_dtor.h"
 #pragma pop
 
-/* merge_units: begin func_002A3980 */
+/* merge_units: begin cPlaySoundMsg_dtor_2A3980 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_002A3980, D_004DAE10)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_2A3980, D_004DAE10)
 #pragma pop /* merge_units */
-/* merge_units: end func_002A3980 */
+/* merge_units: end cPlaySoundMsg_dtor_2A3980 */
 
 /* merge_units: begin func_002A3A10 */
 #pragma push /* merge_units */

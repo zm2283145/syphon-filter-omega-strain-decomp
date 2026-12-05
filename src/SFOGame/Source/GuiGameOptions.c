@@ -652,16 +652,16 @@ static inline void merge_flush_func_00299B90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00299B90 */
 
-/* merge_units: begin func_0029A070 */
+/* merge_units: begin cPlaySoundMsg_dtor_29A070 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_0029A070, D_004DAE10)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_29A070, D_004DAE10)
 static inline void merge_flush_func_0029A070(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0029A070 */
+/* merge_units: end cPlaySoundMsg_dtor_29A070 */
 
 /* merge_units: begin cStopSoundMsg_dtor_2 */
 #pragma push /* merge_units */

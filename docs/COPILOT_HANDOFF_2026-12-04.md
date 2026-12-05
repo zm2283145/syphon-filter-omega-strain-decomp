@@ -1,5 +1,24 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## 47 more function names (nm9)
+
+Naming round 9 renames **47 `func_XXXXXXXX` functions** (21 high and 26
+medium confidence), for example `func_003F24A0` ->
+`std_vector_imp_cKeyframe_float_insert`, `func_0029A070` ->
+`cPlaySoundMsg_dtor_29A070` (stores the `cPlaySoundMsg` vtable) and
+`func_00462690` -> `std_vector_imp_tQuip_insert_462690`. Definitions,
+callers, headers and `config/symbol_addrs.txt` are updated together; the
+`<name>_V` vector types that `DEFINE_VECTOR_*` macros paste from a function
+name are renamed with it. 104 of the 151 remaining unnamed functions were
+skipped for lack of evidence (mostly trivial accessors, stubs and generic
+destructor copies). Still **4,164 units, 92 complete modules**.
+
+Verification: clean build. The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/nm9/`.
+
 ## PAL and Korean region tracking
 
 ByteMatch now also tracks the PAL (`SCES_520.33`) and Korean (`SCKA_200.32`)

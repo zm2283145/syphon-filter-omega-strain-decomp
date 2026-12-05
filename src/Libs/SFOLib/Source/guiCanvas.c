@@ -1064,16 +1064,16 @@ static inline void merge_flush_func_00415FC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00415FC0 */
 
-/* merge_units: begin func_00416020 */
+/* merge_units: begin cLList_voidPtr_dtor_416020 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "obj_list_dtor_mid.h"
 
 /* Destroy an object list, optionally delete. */
-DEFINE_OBJ_LIST_DTOR_MID(func_00416020)
+DEFINE_OBJ_LIST_DTOR_MID(cLList_voidPtr_dtor_416020)
 static inline void merge_flush_func_00416020(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00416020 */
+/* merge_units: end cLList_voidPtr_dtor_416020 */
 
 /* merge_units: begin func_004160A0 */
 #pragma push /* merge_units */

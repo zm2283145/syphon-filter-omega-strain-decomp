@@ -172,14 +172,14 @@ static inline void merge_flush_func_00290A50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00290A50 */
 
-/* merge_units: begin func_00290AA0 */
+/* merge_units: begin std_vector_cSkeletonBBoxContributionPtr_dtor_290AA0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "buf_holder_dtor.h"
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_00290AA0)
+DEFINE_BUF_HOLDER_DTOR(std_vector_cSkeletonBBoxContributionPtr_dtor_290AA0)
 static inline void merge_flush_func_00290AA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00290AA0 */
+/* merge_units: end std_vector_cSkeletonBBoxContributionPtr_dtor_290AA0 */

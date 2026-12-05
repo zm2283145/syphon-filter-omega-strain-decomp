@@ -331,7 +331,7 @@ static inline void merge_flush_func_0016DFA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016DFA0 */
 
-/* merge_units: begin func_0016DFD0 */
+/* merge_units: begin cAITarget_dtor_16DFD0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
 extern void cAITarget_dtor(void* self);
@@ -351,7 +351,7 @@ extern void operator_delete(void* p);
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 
 
-void* func_0016DFD0(char* self, short flag)
+void* cAITarget_dtor_16DFD0(char* self, short flag)
 {
     if (self) {
         void* m;
@@ -369,7 +369,7 @@ void* func_0016DFD0(char* self, short flag)
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_0016DFD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0016DFD0 */
+/* merge_units: end cAITarget_dtor_16DFD0 */
 
 /* merge_units: begin func_0016E040 */
 #pragma push /* merge_units */

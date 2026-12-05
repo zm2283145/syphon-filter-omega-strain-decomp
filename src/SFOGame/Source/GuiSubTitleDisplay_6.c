@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00458620 */
+/* merge_units: begin cArray_float_dtor */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -22,20 +22,20 @@
 
 #pragma cplusplus on
 
-DEFINE_NESTED_NULL_DTOR2(func_00458620, std_vector_imp_float_1_dtor)
+DEFINE_NESTED_NULL_DTOR2(cArray_float_dtor, std_vector_imp_float_1_dtor)
 static inline void merge_flush_func_00458620(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00458620 */
+/* merge_units: end cArray_float_dtor */
 
-/* merge_units: begin func_00458680 */
+/* merge_units: begin std_vector_imp_float_1_dtor_458680 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR_SHALLOW(func_00458680)
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_float_1_dtor_458680)
 static inline void merge_flush_func_00458680(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00458680 */
+/* merge_units: end std_vector_imp_float_1_dtor_458680 */
 
 /* merge_units: begin func_00458770 */
 #pragma push /* merge_units */

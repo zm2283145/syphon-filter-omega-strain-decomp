@@ -339,27 +339,27 @@ static inline void merge_flush_func_0028EFC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cArray_charPtr_dtor_void_3 */
 
-/* merge_units: begin func_0028F020 */
+/* merge_units: begin std_vector_imp_charPtr_1_dtor_void_28F020 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "buf_holder_dtor.h"
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR_SHALLOW(func_0028F020)
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_charPtr_1_dtor_void_28F020)
 static inline void merge_flush_func_0028F020(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0028F020 */
+/* merge_units: end std_vector_imp_charPtr_1_dtor_void_28F020 */
 
-/* merge_units: begin func_0028F110 */
+/* merge_units: begin std_vector_charPtr_dtor_void_28F110 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_0028F110)
+DEFINE_BUF_HOLDER_DTOR(std_vector_charPtr_dtor_void_28F110)
 static inline void merge_flush_func_0028F110(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0028F110 */
+/* merge_units: end std_vector_charPtr_dtor_void_28F110 */
 
 /* merge_units: begin PtrVector_Ctor_28F200 */
 #pragma push /* merge_units */

@@ -109,7 +109,7 @@ char* nGlobalization_GetString_charP(char* key);
 void GuiTextWidget_SetText(void* w, char* s, int a);
 char* GetCodename(int n);
 int ES_ManRenderWrapper(void);
-void func_002A5470(W_002A3BF0* w, Vec2 off);
+void GuiWidget_OffsetRecursive(W_002A3BF0* w, Vec2 off);
 }
 static inline W_002A3BF0* FindAs(void* self, char* n, char* t)
 {
@@ -188,21 +188,21 @@ extern "C" void GuiEquipmentSetup_Init(S_002A3BF0* self0)
     switch (n) {
     case 1:
         { V4 t = V4(0.0f, 5.0f, -2.0f, 1.0f); V4* d = &self->f80; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(&t) : "memory"); }
-        func_002A5470(slots[0], Vec2(244.5f, 0.0f));
+        GuiWidget_OffsetRecursive(slots[0], Vec2(244.5f, 0.0f));
         break;
     case 2:
         { V4 t = V4(-1.4f, 5.0f, -2.0f, 1.0f); V4* d = &self->f80; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(&t) : "memory"); }
         { V4 t = V4(1.4f, 5.0f, -2.0f, 1.0f); V4* d = &self->f90; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(&t) : "memory"); }
-        func_002A5470(slots[0], Vec2(163.0f, 0.0f));
-        func_002A5470(slots[1], Vec2(163.0f, 0.0f));
+        GuiWidget_OffsetRecursive(slots[0], Vec2(163.0f, 0.0f));
+        GuiWidget_OffsetRecursive(slots[1], Vec2(163.0f, 0.0f));
         break;
     case 3:
         { V4 t = V4(-2.8f, 5.0f, -2.0f, 1.0f); V4* d = &self->f80; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(&t) : "memory"); }
         { V4 t = V4(0.0f, 5.0f, -2.0f, 1.0f); V4* d = &self->f90; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(&t) : "memory"); }
         { V4 t = V4(2.8f, 5.0f, -2.0f, 1.0f); V4* d = &self->fA0; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(&t) : "memory"); }
-        func_002A5470(slots[0], Vec2(81.5f, 0.0f));
-        func_002A5470(slots[1], Vec2(81.5f, 0.0f));
-        func_002A5470(slots[2], Vec2(81.5f, 0.0f));
+        GuiWidget_OffsetRecursive(slots[0], Vec2(81.5f, 0.0f));
+        GuiWidget_OffsetRecursive(slots[1], Vec2(81.5f, 0.0f));
+        GuiWidget_OffsetRecursive(slots[2], Vec2(81.5f, 0.0f));
         break;
     }
     }

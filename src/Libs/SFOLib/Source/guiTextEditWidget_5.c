@@ -109,7 +109,7 @@ static inline void merge_flush_std_basic_string_char_char_traits_char_replace_ui
 #pragma pop /* merge_units */
 /* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_5 */
 
-/* merge_units: begin func_0041B530 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_41B530 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #define std_basic_string_char_char_traits_char_do_replace std_basic_string_char_char_traits_char_do_replace__mu_func_0041B530 /* merge_units */
@@ -118,8 +118,8 @@ static inline void merge_flush_std_basic_string_char_char_traits_char_replace_ui
 #define std_basic_string_char_char_traits_char_do_replace(a0, a1, a2, a3, a4, a5) ((ShortStr *)std_basic_string_char_char_traits_char_do_replace((SsoString *)(a0), (int)(a1), (int)(a2), (a3), (a4), (*(Allocator *)&(a5)))) /* merge_units */
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN_INL(func_0041B530)
+DEFINE_SHORT_STRING_ASSIGN_INL(std_basic_string_char_char_traits_char_assign_basicstringR_41B530)
 #undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
 static inline void merge_flush_func_0041B530(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0041B530 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_41B530 */

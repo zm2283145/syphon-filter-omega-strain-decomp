@@ -122,7 +122,7 @@ struct C4Anim3AC { char pad[0x1C]; float x1C; char p20[4]; float x24; char p28[9
 struct C4It3AC { void* p; C4It3AC() {} C4It3AC(const C4It3AC& o) : p(o.p) {} };
 extern "C" {
 C4It3AC cArray_cString_REnd(void* list);
-C4It3AC func_00198B60(void* list);
+C4It3AC std_list_cSkaPlaybackGroupPtr_end_void(void* list);
 bool opNe_cConstLListIteratorR_cConstLListIteratorR(C4It3AC* a, C4It3AC* b);
 void cConstLListIterator_cSkaPlaybackGroupPtr_opInc(C4It3AC* it);
 C4Anim3AC** cConstLListIterator_cSkaPlaybackGroupPtr_opMul(C4It3AC* it);
@@ -132,7 +132,7 @@ inline float Ready(C4Anim3AC* a) { if (a->complete) return 0.0f; return a->x1C *
 extern "C" float AnimGroup_IsReady(void* list, int id) {
     C4Anim3AC* found = 0;
     C4It3AC it = cArray_cString_REnd(list);
-    C4It3AC end = func_00198B60(list);
+    C4It3AC end = std_list_cSkaPlaybackGroupPtr_end_void(list);
     while (opNe_cConstLListIteratorR_cConstLListIteratorR(&it, &end)) {
         if (cSkaPlaybackGroup_CheckId(*cConstLListIterator_cSkaPlaybackGroupPtr_opMul(&it), id)) {
             found = *cConstLListIterator_cSkaPlaybackGroupPtr_opMul(&it);

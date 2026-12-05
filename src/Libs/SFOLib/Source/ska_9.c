@@ -85,7 +85,7 @@ typedef struct Ent_3AD1E0 { unsigned char pad[0x20]; Info_3AD1E0 info; } Ent_3AD
 
 extern "C" {
 void cArray_cString_REnd(It_3AD1E0* out, void* map);
-void func_00198B60(It_3AD1E0* out, void* map);
+void std_list_cSkaPlaybackGroupPtr_end_void(It_3AD1E0* out, void* map);
 bool opNe_cConstLListIteratorR_cConstLListIteratorR(It_3AD1E0* a, It_3AD1E0* b);
 Ent_3AD1E0** cConstLListIterator_cSkaPlaybackGroupPtr_opMul(It_3AD1E0* it);
 void cConstLListIterator_cSkaPlaybackGroupPtr_opInc(It_3AD1E0* it);
@@ -99,7 +99,7 @@ extern "C" Info_3AD1E0* cSkaPlaybackGroupList_FindCheckpointsById(void* map, voi
     It_3AD1E0 end;
     Info_3AD1E0 blank;
     cArray_cString_REnd(&it, map);
-    func_00198B60(&end, map);
+    std_list_cSkaPlaybackGroupPtr_end_void(&end, map);
     for (; opNe_cConstLListIteratorR_cConstLListIteratorR(&it, &end); cConstLListIterator_cSkaPlaybackGroupPtr_opInc(&it)) {
         if (cSkaPlaybackGroup_CheckId(*cConstLListIterator_cSkaPlaybackGroupPtr_opMul(&it), key)) {
             found = *cConstLListIterator_cSkaPlaybackGroupPtr_opMul(&it);

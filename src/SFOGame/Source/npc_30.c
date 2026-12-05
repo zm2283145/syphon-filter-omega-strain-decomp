@@ -89,7 +89,7 @@ int cSystemContainer_GetSystem(char *, char *);
 int cAI_dtor(char *, int);
 int func_00161680(int, int);
 int cPathSystem_ClearRequests(int, V158 *);
-int func_0016DFD0(int, int);
+int cAITarget_dtor_16DFD0(int, int);
 int cNetObjectMgr_Delete(char *);
 int operator_delete(char *);
 extern char D_0049B670;
@@ -258,7 +258,7 @@ extern "C" char *cNPC_dtor(PS0_00158550 *arg0, long long arg1) {
         if (temp_s2 != 0) {
             {
                 AllocGuard g;
-                func_0016DFD0(temp_s2, -1);
+                cAITarget_dtor_16DFD0(temp_s2, -1);
                 cMemMan_Deallocate(0, temp_s2, &D_0049B670, 0x7E8);
             }
             arg0->f1AC = 0;

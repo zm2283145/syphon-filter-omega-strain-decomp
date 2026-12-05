@@ -17,12 +17,12 @@
 
 
 extern OwnedVec* std_vector_imp_cKeyframe_float_ctor(OwnedVec* v);
-extern int func_003F24A0(RawVec* v, char* pos, int n, int value);
+extern int std_vector_imp_cKeyframe_float_insert(RawVec* v, char* pos, int n, int value);
 extern int std_vector_cKeyframe_float_reserve(int a0, int a1);
 
 /* push_back on a vector of 8-byte elements. */
 int cArray_cKeyframe_float_PushBackActual(RawVec* v, int value) {
-    return func_003F24A0(v, v->data + (v->count << 3), 1, value);
+    return std_vector_imp_cKeyframe_float_insert(v, v->data + (v->count << 3), 1, value);
 }
 
 int cArray_cKeyframe_float_ReserveActual(int a0, int a1) {
@@ -42,7 +42,7 @@ static inline void merge_flush_func_003F1860(void) {}
 /* merge_units: begin func_003F18C0 */
 #pragma push /* merge_units */
 extern OwnedVec* std_vector_imp_cKeyframe_tRGB_ctor(OwnedVec* v);
-extern int func_003F3370(RawVec* v, char* pos, int n, int value);
+extern int std_vector_imp_cKeyframe_tRGB_insert(RawVec* v, char* pos, int n, int value);
 extern int std_vector_cKeyframe_tRGB_reserve(int a0, int a1);
 
 /* Clears the three vector words. */
@@ -55,7 +55,7 @@ OwnedVec* std_vector_imp_cKeyframe_float_ctor(OwnedVec* v) {
 
 /* push_back on a vector of 16-byte elements. */
 int cArray_cKeyframe_tRGB_PushBackActual(RawVec* v, int value) {
-    return func_003F3370(v, v->data + (v->count << 4), 1, value);
+    return std_vector_imp_cKeyframe_tRGB_insert(v, v->data + (v->count << 4), 1, value);
 }
 
 int cArray_cKeyframe_tRGB_ReserveActual(int a0, int a1) {
@@ -111,7 +111,7 @@ OwnedVec * std_vector_cKeyframe_cXyz_ctor(); /* merge_units */
 
 extern void std_vector_cKeyframe_cXyz_reserve(EVec* v, int n);
 extern FloatVec3* cKeyframe_cXyz_ctor(FloatVec3* dst, float** cursor);
-extern int func_003F2BC0(EVec* v, FloatVec3* pos, int n, FloatVec3* val);
+extern int std_vector_imp_cKeyframe_cXyz_insert(EVec* v, FloatVec3* pos, int n, FloatVec3* val);
 IfModelList* cKeyframeAnimation_cXyz_ctor(IfModelList* self, int a, float** cursor)
 {
     EVec* v;
@@ -135,7 +135,7 @@ IfModelList* cKeyframeAnimation_cXyz_ctor(IfModelList* self, int a, float** curs
     for (i = 0; i < n; i++) {
         FloatVec3 tmp;
         cKeyframe_cXyz_ctor(&tmp, cursor);
-        func_003F2BC0(&self->vec, self->vec.data + self->vec.count, 1, &tmp);
+        std_vector_imp_cKeyframe_cXyz_insert(&self->vec, self->vec.data + self->vec.count, 1, &tmp);
     }
     return self;
 }

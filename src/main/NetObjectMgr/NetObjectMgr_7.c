@@ -63,7 +63,7 @@ void* std_tree_pair_int_value_compare_alloc_void_4(void* self) {
     return self;
 }
 
-Map* func_00431320(Map* m, unsigned char* cmp) {
+Map* std_tree_pair_int_value_compare_ctor_valuecompareR_cAllocatorR_431320(Map* m, unsigned char* cmp) {
     m->count = 0;
     m->head = 0;
     m->cmp = *cmp;

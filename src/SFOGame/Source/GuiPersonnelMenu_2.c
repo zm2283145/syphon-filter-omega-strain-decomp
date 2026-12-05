@@ -98,15 +98,15 @@ static inline void merge_flush_func_00355300(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00355300 */
 
-/* merge_units: begin func_00355400 */
+/* merge_units: begin cPlaySoundMsg_dtor_355400 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_00355400, D_004DAE10)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_355400, D_004DAE10)
 static inline void merge_flush_func_00355400(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00355400 */
+/* merge_units: end cPlaySoundMsg_dtor_355400 */
 
 /* merge_units: begin func_00355490 */
 #pragma push /* merge_units */

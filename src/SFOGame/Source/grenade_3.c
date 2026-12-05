@@ -242,10 +242,10 @@ void nGobjManager_GetNextId(int* id, int kind);
 void cGOBJ_ctor(void* self, int* gid, int n, int* tag);
 void nGobjManager_AddGOBJ(void* o);
 #if 0 /* merge_units */
-void func_0025A860(void* list, AE** p);
+void AreaEffectPtrVec_PushBack(void* list, AE** p);
 #endif /* merge_units */
-int func_0025A860(PtrVec* v, int* value); /* merge_units */
-#define func_0025A860(a0, a1) ((void)func_0025A860((PtrVec *)(a0), (int *)(a1))) /* merge_units */
+int AreaEffectPtrVec_PushBack(PtrVec* v, int* value); /* merge_units */
+#define AreaEffectPtrVec_PushBack(a0, a1) ((void)AreaEffectPtrVec_PushBack((PtrVec *)(a0), (int *)(a1))) /* merge_units */
 
 void* cLightMan_AddLight(void* mgr, int type);
 RGBA* tRGBA_ctor_tRGBR_float(RGBA* out, const RGB* c, float a);
@@ -298,7 +298,7 @@ AE* cAreaEffect_ctor(AE* self, Owner* thrower, V* loc, Def* entry, unsigned char
         self->xform->SetMatrix(mat);
         self->Activate(1);
         nGobjManager_AddGOBJ(self);
-        func_0025A860(D_004F8040, &self);
+        AreaEffectPtrVec_PushBack(D_004F8040, &self);
         self->opaque = self->entry->opaque != 0;
         if (self->entry->kind == 3) {
             self->light = NewLight4(&self);
@@ -336,24 +336,24 @@ AE* cAreaEffect_ctor(AE* self, Owner* thrower, V* loc, Def* entry, unsigned char
 }
 #undef D_004DC5B0 /* merge_units */
 #undef D_004F8040 /* merge_units */
-#undef func_0025A860 /* merge_units */
+#undef AreaEffectPtrVec_PushBack /* merge_units */
 static inline void merge_flush_func_0025A2D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0025A2D0 */
 
-/* merge_units: begin func_0025A860 */
+/* merge_units: begin AreaEffectPtrVec_PushBack */
 #pragma push /* merge_units */
 #include "loose01_types.h"
 
 extern int std_vector_pod_int_insert(PtrVec*, int*, int, int*);
 
 /* push_back */
-int func_0025A860(PtrVec* v, int* value) {
+int AreaEffectPtrVec_PushBack(PtrVec* v, int* value) {
     return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
 static inline void merge_flush_func_0025A860(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0025A860 */
+/* merge_units: end AreaEffectPtrVec_PushBack */
 
 /* merge_units: begin func_0025A880 */
 #pragma push /* merge_units */

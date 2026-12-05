@@ -1,6 +1,17 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-04, void-to-value return merges)
+## Latest verified snapshot (2026-12-04, names round 9)
+
+Naming round 9 gives **47 more `func_XXXXXXXX` functions** evidence-backed
+names (for example `std_vector_imp_cKeyframe_float_insert`,
+`cPlaySoundMsg_dtor_29A070`), updating callers, headers and
+`config/symbol_addrs.txt`. Units stay at 4,164 (92 complete modules). The
+image keeps retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match, and data stays 339,640 /
+339,664. See the [December 4 handoff](docs/COPILOT_HANDOFF_2026-12-04.md).
+
+## Previous verified snapshot (2026-12-04, void-to-value return merges)
 
 The merger now gives a `void` declaration (or a `void` definition without a
 `return`) the return type other blocks use, which merges **37 units into 14**

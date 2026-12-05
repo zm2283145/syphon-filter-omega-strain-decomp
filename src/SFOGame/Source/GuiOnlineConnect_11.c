@@ -16,15 +16,15 @@ DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_
 #pragma pop /* merge_units */
 /* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_13 */
 
-/* merge_units: begin func_0029FB30 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_29FB30 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign_inl.h"
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN_INL(func_0029FB30)
+DEFINE_SHORT_STRING_ASSIGN_INL(std_basic_string_char_char_traits_char_assign_basicstringR_29FB30)
 #pragma pop /* merge_units */
-/* merge_units: end func_0029FB30 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_29FB30 */
 
 /* merge_units: begin func_0029FBF0 */
 #pragma push /* merge_units */

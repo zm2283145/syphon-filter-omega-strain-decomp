@@ -17,17 +17,17 @@ static inline void merge_flush_func_00424D10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cArray_int_dtor_3 */
 
-/* merge_units: begin func_00424D70 */
+/* merge_units: begin std_vector_imp_int_1_dtor_424D70 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "buf_holder_dtor.h"
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR_SHALLOW(func_00424D70)
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_int_1_dtor_424D70)
 static inline void merge_flush_func_00424D70(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00424D70 */
+/* merge_units: end std_vector_imp_int_1_dtor_424D70 */
 
 /* merge_units: begin func_00424E60 */
 #pragma push /* merge_units */

@@ -4,17 +4,17 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00344AA0 */
+/* merge_units: begin std_vector_imp_charPtr_1_dtor_void_344AA0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "buf_holder_dtor.h"
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR_SHALLOW(func_00344AA0)
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_charPtr_1_dtor_void_344AA0)
 static inline void merge_flush_func_00344AA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00344AA0 */
+/* merge_units: end std_vector_imp_charPtr_1_dtor_void_344AA0 */
 
 /* merge_units: begin GuiSaveAgentWidget_dtor_3 */
 #pragma push /* merge_units */
@@ -69,15 +69,15 @@ static inline void merge_flush_func_00344D00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cArray_cSkeletonBBoxContributionPtr_dtor_4 */
 
-/* merge_units: begin func_00344D60 */
+/* merge_units: begin std_vector_imp_cSkeletonBBoxContributionPtr_1_dtor_344D60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR_SHALLOW(func_00344D60)
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_cSkeletonBBoxContributionPtr_1_dtor_344D60)
 static inline void merge_flush_func_00344D60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00344D60 */
+/* merge_units: end std_vector_imp_cSkeletonBBoxContributionPtr_1_dtor_344D60 */
 
 /* merge_units: begin PtrVector_End_344E50 */
 #pragma push /* merge_units */
@@ -134,15 +134,15 @@ static inline void merge_flush_func_00344EC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cArray_cSkeletonBBoxContributionPtr_ctor_3 */
 
-/* merge_units: begin func_00344F10 */
+/* merge_units: begin std_vector_cSkeletonBBoxContributionPtr_dtor_344F10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_00344F10)
+DEFINE_BUF_HOLDER_DTOR(std_vector_cSkeletonBBoxContributionPtr_dtor_344F10)
 static inline void merge_flush_func_00344F10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00344F10 */
+/* merge_units: end std_vector_cSkeletonBBoxContributionPtr_dtor_344F10 */
 
 /* merge_units: begin std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_3 */
 #pragma push /* merge_units */

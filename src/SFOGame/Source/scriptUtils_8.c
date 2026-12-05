@@ -42,7 +42,7 @@ static inline void merge_flush_func_00269B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end String_Dtor_2 */
 
-/* merge_units: begin func_00269C00 */
+/* merge_units: begin ObjectList_EraseRange_269C00 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -50,10 +50,10 @@ static inline void merge_flush_func_00269B10(void) {} /* merge_units */
 #include "object_list_erase_range.h"
 
 /* Erase a range of nodes from a linked list. */
-DEFINE_OBJECT_LIST_ERASE_RANGE(func_00269C00)
+DEFINE_OBJECT_LIST_ERASE_RANGE(ObjectList_EraseRange_269C00)
 static inline void merge_flush_func_00269C00(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00269C00 */
+/* merge_units: end ObjectList_EraseRange_269C00 */
 
 /* merge_units: begin std_list_deleter_voidPtr_erase_listdeleter_2 */
 #pragma push /* merge_units */

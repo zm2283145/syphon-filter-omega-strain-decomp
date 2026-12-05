@@ -4,15 +4,15 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002939D0 */
+/* merge_units: begin PtrVector_Erase_2939D0 */
 #pragma push /* merge_units */
 #include "types.h"
 #include "word_vector_erase.h"
 
 /* Erase a range from a vector of 4-byte elements. */
-DEFINE_WORD_VECTOR_ERASE(func_002939D0)
+DEFINE_WORD_VECTOR_ERASE(PtrVector_Erase_2939D0)
 #pragma pop /* merge_units */
-/* merge_units: end func_002939D0 */
+/* merge_units: end PtrVector_Erase_2939D0 */
 
 /* merge_units: begin func_00293AF0 */
 #pragma push /* merge_units */

@@ -199,7 +199,7 @@ static inline void merge_flush_GuiGameScreen_462620(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiGameScreen_462620 */
 
-/* merge_units: begin func_00462690 */
+/* merge_units: begin std_vector_imp_tQuip_insert_462690 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_insert_fill_cnt.h"
@@ -208,10 +208,10 @@ static inline void merge_flush_GuiGameScreen_462620(void) {} /* merge_units */
 struct B8_00462690 { char a[8]; };
 struct E_00462690 { B8_00462690 m0; int m1; };
 extern "C" char D_004C26D0[] = "vector::insert length error\n";
-DEFINE_VECTOR_INSERT_FILL_CNT(func_00462690, E_00462690, 0x800000, 0x400000, D_004C26D0, D_004C2578, 0x5C, std_swap_vectordeleterR_vectordeleterR_52, extern char D_004C2568[]; void std_vector_deleter_tQuip_clear_void(func_00462690_V* v);, std_vector_deleter_tQuip_clear_void(&tmp); { E_00462690* fp_ = tmp.data; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_004C2568, 0x64); } }, VIFC_ASSIGN, VIFC_COPY)
+DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_tQuip_insert_462690, E_00462690, 0x800000, 0x400000, D_004C26D0, D_004C2578, 0x5C, std_swap_vectordeleterR_vectordeleterR_52, extern char D_004C2568[]; void std_vector_deleter_tQuip_clear_void(std_vector_imp_tQuip_insert_462690_V* v);, std_vector_deleter_tQuip_clear_void(&tmp); { E_00462690* fp_ = tmp.data; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_004C2568, 0x64); } }, VIFC_ASSIGN, VIFC_COPY)
 static inline void merge_flush_func_00462690(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00462690 */
+/* merge_units: end std_vector_imp_tQuip_insert_462690 */
 
 /* merge_units: begin std_swap_vectordeleterR_vectordeleterR_61 */
 #pragma push /* merge_units */

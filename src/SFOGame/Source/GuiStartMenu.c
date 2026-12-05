@@ -379,7 +379,7 @@ static inline void merge_flush_message_4546C0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_004547F0, D_004DAE10)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_4547F0, D_004DAE10)
 static inline void merge_flush_message_4547F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end message_4547F0 */

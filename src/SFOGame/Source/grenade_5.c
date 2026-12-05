@@ -215,22 +215,22 @@ static inline void merge_flush_func_0025D4B0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
-DEFINE_BASE_DTOR_CHAIN(cLList_cAreaEffectPtr_dtor, func_0025DAA0)
+DEFINE_BASE_DTOR_CHAIN(cLList_cAreaEffectPtr_dtor, std_vector_imp_cAreaEffectPtr_1_dtor)
 static inline void merge_flush_func_0025DA40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0025DA40 */
 
-/* merge_units: begin func_0025DAA0 */
+/* merge_units: begin std_vector_imp_cAreaEffectPtr_1_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "buf_holder_dtor.h"
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR_SHALLOW(func_0025DAA0)
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_cAreaEffectPtr_1_dtor)
 static inline void merge_flush_func_0025DAA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0025DAA0 */
+/* merge_units: end std_vector_imp_cAreaEffectPtr_1_dtor */
 
 /* merge_units: begin func_0025DB90 */
 #pragma push /* merge_units */

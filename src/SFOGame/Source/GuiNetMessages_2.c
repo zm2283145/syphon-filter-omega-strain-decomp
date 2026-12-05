@@ -1229,7 +1229,7 @@ static inline void merge_flush_func_00349240(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end String_Replace_349240 */
 
-/* merge_units: begin func_00349730 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_349730 */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -1243,10 +1243,10 @@ static inline void merge_flush_func_00349240(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_00349730)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_349730)
 static inline void merge_flush_func_00349730(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00349730 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_349730 */
 
 /* merge_units: begin func_003497C0 */
 #pragma push /* merge_units */

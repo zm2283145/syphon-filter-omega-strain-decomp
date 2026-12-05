@@ -76,15 +76,15 @@ static inline void merge_flush_func_00354490(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00354490 */
 
-/* merge_units: begin func_00354560 */
+/* merge_units: begin std_vector_tAchievementInfo_dtor_354560 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
-DEFINE_BASE_DTOR_CHAIN(func_00354560, std_vector_imp_tAchievementInfo_dtor_void)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tAchievementInfo_dtor_354560, std_vector_imp_tAchievementInfo_dtor_void)
 static inline void merge_flush_func_00354560(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00354560 */
+/* merge_units: end std_vector_tAchievementInfo_dtor_354560 */
 
 /* merge_units: begin OwnedBuffer8_dtor_3545C0 */
 #pragma push /* merge_units */

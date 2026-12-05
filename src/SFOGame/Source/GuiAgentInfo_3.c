@@ -198,17 +198,17 @@ static inline void merge_flush_func_00363F10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cArray_cSkeletonBBoxContributionPtr_ctor_2 */
 
-/* merge_units: begin func_00363F60 */
+/* merge_units: begin std_vector_cSkeletonBBoxContributionPtr_dtor_363F60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "buf_holder_dtor.h"
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_00363F60)
+DEFINE_BUF_HOLDER_DTOR(std_vector_cSkeletonBBoxContributionPtr_dtor_363F60)
 static inline void merge_flush_func_00363F60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00363F60 */
+/* merge_units: end std_vector_cSkeletonBBoxContributionPtr_dtor_363F60 */
 
 /* merge_units: begin std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_4 */
 #pragma push /* merge_units */

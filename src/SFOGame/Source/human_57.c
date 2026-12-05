@@ -64,15 +64,15 @@ static inline void merge_flush_func_00198B20(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_00198B20 */
 
-/* merge_units: begin func_00198B60 */
+/* merge_units: begin std_list_cSkaPlaybackGroupPtr_end_void */
 #pragma push /* merge_units */
 #include "iter_return_copy.h"
 
 /* Return the end iterator. */
-DEFINE_ITER_END(func_00198B60)
+DEFINE_ITER_END(std_list_cSkaPlaybackGroupPtr_end_void)
 static inline void merge_flush_func_00198B60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00198B60 */
+/* merge_units: end std_list_cSkaPlaybackGroupPtr_end_void */
 
 /* merge_units: begin func_00198B90 */
 #pragma push /* merge_units */

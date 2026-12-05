@@ -28,17 +28,17 @@ static inline void merge_flush_cArray_cSkeletonBBoxContributionPtr_dtor_3(void) 
 #pragma pop /* merge_units */
 /* merge_units: end cArray_cSkeletonBBoxContributionPtr_dtor_3 */
 
-/* merge_units: begin func_002C1F00 */
+/* merge_units: begin std_vector_imp_cSkeletonBBoxContributionPtr_1_dtor_2C1F00 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "buf_holder_dtor.h"
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR_SHALLOW(func_002C1F00)
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_cSkeletonBBoxContributionPtr_1_dtor_2C1F00)
 static inline void merge_flush_func_002C1F00(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C1F00 */
+/* merge_units: end std_vector_imp_cSkeletonBBoxContributionPtr_1_dtor_2C1F00 */
 
 /* merge_units: begin PtrVector_End_2C1FF0 */
 #pragma push /* merge_units */
@@ -98,15 +98,15 @@ static inline void merge_flush_cArray_cSkeletonBBoxContributionPtr_ctor_4(void) 
 #pragma pop /* merge_units */
 /* merge_units: end cArray_cSkeletonBBoxContributionPtr_ctor_4 */
 
-/* merge_units: begin func_002C20B0 */
+/* merge_units: begin std_vector_cSkeletonBBoxContributionPtr_dtor_2C20B0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_002C20B0)
+DEFINE_BUF_HOLDER_DTOR(std_vector_cSkeletonBBoxContributionPtr_dtor_2C20B0)
 static inline void merge_flush_func_002C20B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C20B0 */
+/* merge_units: end std_vector_cSkeletonBBoxContributionPtr_dtor_2C20B0 */
 
 /* merge_units: begin std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_2 */
 #pragma push /* merge_units */
@@ -267,17 +267,17 @@ static inline void merge_flush_std_tree_pair_cString16N_value_compare_cAllocator
 #pragma pop /* merge_units */
 /* merge_units: end std_tree_pair_cString16N_value_compare_cAllocator_pair_find_cString16NR_4 */
 
-/* merge_units: begin func_002C2510 */
+/* merge_units: begin Array_CopyRange20_2C2510 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_init_range.h"
 
 struct VRElem20 { float a; float b; unsigned char c; int d; int e; };
 extern "C" { char D_004AC620[] = "vector length error\n"; }
-DEFINE_VECTOR_INIT_RANGE(func_002C2510, VRElem20, 0x4CCCCC, D_004AC620, D_0049ED58, 0x5C)
+DEFINE_VECTOR_INIT_RANGE(Array_CopyRange20_2C2510, VRElem20, 0x4CCCCC, D_004AC620, D_0049ED58, 0x5C)
 static inline void merge_flush_func_002C2510(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C2510 */
+/* merge_units: end Array_CopyRange20_2C2510 */
 
 /* merge_units: begin std_tree_pair_cString_value_compare_find_cStringR_6 */
 #pragma push /* merge_units */

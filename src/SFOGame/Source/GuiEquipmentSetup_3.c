@@ -609,7 +609,7 @@ static inline void merge_flush_func_002A5440(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A5440 */
 
-/* merge_units: begin func_002A5470 */
+/* merge_units: begin GuiWidget_OffsetRecursive */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct Vec2 { float x, y; Vec2() {} Vec2(float ax, float ay) { x = ax; y = ay; } Vec2& operator+=(const Vec2& o) { x += o.x; y += o.y; return *this; } };
@@ -632,7 +632,7 @@ extern "C" void std_list_GuiWidgetPtr_end(ListIter* out, NodeList* list);
 extern "C" void cLListIterator_GuiWidgetPtr_ctor_listR(ListIter* out, ListIter* in);
 extern "C" void GuiWidget_SetPosition(Widget* w, float x, float y);
 static inline void SetPos(Widget* w, Vec2 v) { GuiWidget_SetPosition(w, v.x, v.y); }
-extern "C" void func_002A5470(Widget* w, Vec2 off)
+extern "C" void GuiWidget_OffsetRecursive(Widget* w, Vec2 off)
 {
     ListIter last;
     ListIter it;
@@ -652,7 +652,7 @@ extern "C" void func_002A5470(Widget* w, Vec2 off)
         cLListIterator_GuiWidgetPtr_ctor_listR(&last, &endIt);
         if (node != last.node) {
             do {
-                func_002A5470(node->data, off);
+                GuiWidget_OffsetRecursive(node->data, off);
                 node = node->next;
                 std_list_GuiWidgetPtr_end(&endIt, list);
                 cLListIterator_GuiWidgetPtr_ctor_listR(&last, &endIt);
@@ -662,7 +662,7 @@ extern "C" void func_002A5470(Widget* w, Vec2 off)
 }
 static inline void merge_flush_func_002A5470(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A5470 */
+/* merge_units: end GuiWidget_OffsetRecursive */
 
 /* merge_units: begin func_002A5570 */
 #pragma push /* merge_units */
@@ -807,7 +807,7 @@ static inline void merge_flush_func_002A56D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_tree_pair_cString16N_value_compare_cAllocator_pair_find_cString16NR_3 */
 
-/* merge_units: begin func_002A57F0 */
+/* merge_units: begin Array_CopyRange20_2A57F0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -815,11 +815,11 @@ struct VRElem20 { float a; float b; unsigned char c; int d; int e; };
 extern "C" {
 char D_004AB2C0[] = "vector length error\n";
 }
-DEFINE_VECTOR_INIT_RANGE(func_002A57F0, VRElem20, 0x4CCCCC, D_004AB2C0, D_0049ED58, 0x5C)
+DEFINE_VECTOR_INIT_RANGE(Array_CopyRange20_2A57F0, VRElem20, 0x4CCCCC, D_004AB2C0, D_0049ED58, 0x5C)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002A57F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A57F0 */
+/* merge_units: end Array_CopyRange20_2A57F0 */
 
 /* merge_units: begin std_tree_pair_cString_value_compare_find_cStringR_7 */
 #pragma push /* merge_units */

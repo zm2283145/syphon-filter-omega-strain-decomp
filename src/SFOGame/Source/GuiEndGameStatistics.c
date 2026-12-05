@@ -10,9 +10,9 @@
 typedef struct { int f0; char p4[0xC]; __int128 q10; int f20; int f24; char p28[8]; int f30; int f34; int f38; char p3C[0xC]; char m48[0x9C]; char mE4[0x9C]; int f180; short h184; unsigned char b186; } S462FA0;
 typedef struct { char p[0xC]; unsigned char bC; char pD[3]; int f10; char p14[0xC]; S462FA0 s; int f1B0; } T462FA0;
 #if 0 /* merge_units */
-extern void func_00463040(T462FA0* t);
+extern void std_vector_tQuip_ctor(T462FA0* t);
 #endif /* merge_units */
-Rel * func_00463040(); /* merge_units */
+Rel * std_vector_tQuip_ctor(); /* merge_units */
 
 
 extern void cFileMan_ctor_void(void* s);
@@ -22,7 +22,7 @@ static inline void SetH462FA0(int* d, int* p) { int none; *d = *(p ? p : (none =
 T462FA0* cQuipList_ctor(T462FA0* t)
 {
     S462FA0* s;
-    func_00463040(t);
+    std_vector_tQuip_ctor(t);
     t->bC = 1;
     s = &t->s;
     *(int*)((char*)t + 0x44) = -2;
@@ -48,7 +48,7 @@ static inline void merge_flush_func_00462FA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00462FA0 */
 
-/* merge_units: begin func_00463040 */
+/* merge_units: begin std_vector_tQuip_ctor */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -57,7 +57,7 @@ static inline void merge_flush_func_00462FA0(void) {} /* merge_units */
  */
 
 
-Rel* func_00463040(Rel* r) {
+Rel* std_vector_tQuip_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -65,7 +65,7 @@ Rel* func_00463040(Rel* r) {
 }
 static inline void merge_flush_func_00463040(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00463040 */
+/* merge_units: end std_vector_tQuip_ctor */
 
 /* merge_units: begin func_00463060 */
 #pragma push /* merge_units */

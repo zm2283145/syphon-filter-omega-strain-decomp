@@ -446,7 +446,7 @@ int strcmp(const char* a, const char* b);
 #endif /* merge_units */
 #define strcmp(a0, a1) (strcmp((const void *)(a0), (const void *)(a1))) /* merge_units */
 
-void strCpyPad(char* dst, int n, const char* src);
+void strCpyPad(char* dst, int n, char* src);
 int snd_BankLoad(const char* name, int flags);
 void cMan_LipSyncLoad(Arc_391B30* a, const char* bank);
 }

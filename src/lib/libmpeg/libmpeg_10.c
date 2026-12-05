@@ -31,7 +31,7 @@ extern char D_00498668[];
 extern int _sysbitGet(BS *bs, int n);
 extern int _sysbitMarker(BS *bs);
 extern void _sysbitJump(BS *bs, int n);
-extern void _Error(void *ctx, char *msg);
+extern void _Error(void* ctx, const char* msg);
 
 int _PES_packet(void *ctx, BS *bs, Hdr *hdr)
 {

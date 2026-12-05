@@ -38,7 +38,7 @@ const V* func_001D3AC0(const cMatrix*);
 const V* cMatrix_GetXAxis(const cMatrix*);
 V* cVector_ctor_void(V*);
 void func_001D3A90(const cMatrix*, V*, V*, V*);
-V func_001D3A60(const V*);
+V cQuaternion_opSub_2(const V*);
 void cMatrix_SetAxes(cMatrix*, const V*, const V*, const V*);
 extern cMatrix g_IdentityMatrix;
 }
@@ -318,7 +318,7 @@ static inline cMatrixC LookAt(const V& aimDir, const V& up)
             cVector_ctor_void(&ay);
             cVector_ctor_void(&az);
             func_001D3A90(&m, &ax, &ay, &az);
-            V nx = func_001D3A60(&ax);
+            V nx = cQuaternion_opSub_2(&ax);
             cMatrix_SetAxes(&m, &az, &ay, &nx);
         }
     }

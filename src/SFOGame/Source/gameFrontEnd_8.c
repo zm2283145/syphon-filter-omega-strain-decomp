@@ -97,7 +97,7 @@ static inline void merge_flush_func_002CD030(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_002CD030 */
 
-/* merge_units: begin func_002CD130 */
+/* merge_units: begin std_basic_string_char_char_traits_char_ctor_charP_6 */
 #pragma push /* merge_units */
 /* String object: three words, zeroed before construction. */
 typedef struct StrObj {
@@ -111,7 +111,7 @@ extern void std_basic_string_char_char_traits_char_reserve(StrObj* str, int capa
 extern void std_basic_string_char_char_traits_char_do_replace(StrObj* str, int pos, int count, const char* first, const char* last, char alloc);
 
 /* String constructor from a C string. */
-StrObj* func_002CD130(StrObj* self, const char* cstr) {
+StrObj* std_basic_string_char_char_traits_char_ctor_charP_6(StrObj* self, const char* cstr) {
     volatile char alloc[4];
     int len;
     self->w0 = 0;
@@ -124,7 +124,7 @@ StrObj* func_002CD130(StrObj* self, const char* cstr) {
 }
 static inline void merge_flush_func_002CD130(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CD130 */
+/* merge_units: end std_basic_string_char_char_traits_char_ctor_charP_6 */
 
 /* merge_units: begin func_002CD1B0 */
 #pragma push /* merge_units */
@@ -155,15 +155,15 @@ static inline void merge_flush_func_002CD1B0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_002CD1B0 */
 
-/* merge_units: begin func_002CD620 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_14 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_002CD620)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_14)
 static inline void merge_flush_func_002CD620(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CD620 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_14 */
 
 /* merge_units: begin func_002CD6B0 */
 #pragma push /* merge_units */
@@ -178,17 +178,17 @@ static inline void merge_flush_func_002CD6B0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_002CD6B0 */
 
-/* merge_units: begin func_002CD9F0 */
+/* merge_units: begin String_Dtor_10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "stream_string_dtor.h"
 
 /* Destroy a string holder: free heap storage, optionally delete. */
-DEFINE_STREAM_STRING_DTOR(func_002CD9F0)
+DEFINE_STREAM_STRING_DTOR(String_Dtor_10)
 static inline void merge_flush_func_002CD9F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CD9F0 */
+/* merge_units: end String_Dtor_10 */
 
 /* merge_units: begin func_002CDAE0 */
 #pragma push /* merge_units */
@@ -201,27 +201,27 @@ static inline void merge_flush_func_002CDAE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002CDAE0 */
 
-/* merge_units: begin func_002CDC20 */
+/* merge_units: begin std_list_deleter_voidPtr_insert_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "list_insert_before.h"
 
 /* Insert an int value before a list position. */
-DEFINE_LIST_INSERT_BEFORE(func_002CDC20)
+DEFINE_LIST_INSERT_BEFORE(std_list_deleter_voidPtr_insert_3)
 static inline void merge_flush_func_002CDC20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CDC20 */
+/* merge_units: end std_list_deleter_voidPtr_insert_3 */
 
-/* merge_units: begin func_002CDDE0 */
+/* merge_units: begin alloc_ptr_node_cAllocator_node_dtor_void_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "ptr4_holder_dtor.h"
 
 /* Free the owned allocation, optionally delete. */
-DEFINE_PTR4_HOLDER_DTOR(func_002CDDE0, D_0049AE80)
+DEFINE_PTR4_HOLDER_DTOR(alloc_ptr_node_cAllocator_node_dtor_void_6, D_0049AE80)
 static inline void merge_flush_func_002CDDE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CDDE0 */
+/* merge_units: end alloc_ptr_node_cAllocator_node_dtor_void_6 */
 
 /* merge_units: begin func_002CDEC0 */
 #pragma push /* merge_units */
@@ -386,10 +386,10 @@ struct Flag_CE1A0 {
 
 struct Holder_CE1A0;
 extern "C" {
-int func_002CE4D0(Holder_CE1A0* h);
-Node_CE1A0* func_002CE4E0(Holder_CE1A0* h);
-int func_002CE4C0(Holder_CE1A0* h);
-void func_002CE420(int alloc, Node_CE1A0* n, int count);
+int alloc_ptr_node_cAllocator_node_allocator_void(Holder_CE1A0* h);
+Node_CE1A0* alloc_ptr_node_cAllocator_node_get_void(Holder_CE1A0* h);
+int alloc_ptr_node_cAllocator_node_capacity_void(Holder_CE1A0* h);
+void cAllocator_node_deallocate_nodeP_uint_21(int alloc, Node_CE1A0* n, int count);
 }
 
 struct Holder_CE1A0 {
@@ -397,8 +397,8 @@ struct Holder_CE1A0 {
     Node_CE1A0* node;
     __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Holder_CE1A0()
     {
-        if (func_002CE4E0(this))
-            func_002CE420(func_002CE4D0(this), func_002CE4E0(this), func_002CE4C0(this));
+        if (alloc_ptr_node_cAllocator_node_get_void(this))
+            cAllocator_node_deallocate_nodeP_uint_21(alloc_ptr_node_cAllocator_node_allocator_void(this), alloc_ptr_node_cAllocator_node_get_void(this), alloc_ptr_node_cAllocator_node_capacity_void(this));
     }
 };
 

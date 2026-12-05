@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00428250 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_14 */
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct { char unused; } Alloc0041BCE0; /* empty allocator object passed by value */
@@ -12,7 +12,7 @@ typedef struct { unsigned long long isLong : 1; unsigned long long size : 7; } S
 typedef union { unsigned int flags; Short0041BCE0 s; struct { int f0; int length; char* data; } l; } Str0041BCE0;
 extern void std_basic_string_char_char_traits_char_do_replace(Str0041BCE0* str, int pos, int count, int a, int b, Alloc0041BCE0 alloc);
 /* Forward (0, size) of the string to std_basic_string_char_char_traits_char_do_replace. */
-void func_00428250(Str0041BCE0* s, int a, int b)
+void std_basic_string_char_char_traits_char_assign_charP_charP_intP_14(Str0041BCE0* s, int a, int b)
 {
     Alloc0041BCE0 alloc;
     int len;
@@ -24,7 +24,7 @@ void func_00428250(Str0041BCE0* s, int a, int b)
     std_basic_string_char_char_traits_char_do_replace(s, 0, len, a, b, alloc);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_00428250 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_14 */
 
 /* merge_units: begin func_004282A0 */
 #pragma push /* merge_units */

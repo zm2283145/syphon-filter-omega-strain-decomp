@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00460170 */
+/* merge_units: begin cArray_tAchievementInfo_dtor_void_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -12,21 +12,21 @@
 #include "member_dtor_chain.h"
 
 /* Deleting destructor that runs the member destructor. */
-DEFINE_MEMBER_DTOR_CHAIN(func_00460170, func_00299360)
+DEFINE_MEMBER_DTOR_CHAIN(cArray_tAchievementInfo_dtor_void_7, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_00460170(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00460170 */
+/* merge_units: end cArray_tAchievementInfo_dtor_void_7 */
 
-/* merge_units: begin func_004601E0 */
+/* merge_units: begin std_vector_tAchievementInfo_dtor_void_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_004601E0, func_00299360)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tAchievementInfo_dtor_void_7, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_004601E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_004601E0 */
+/* merge_units: end std_vector_tAchievementInfo_dtor_void_7 */
 
 /* merge_units: begin func_00460240 */
 #pragma push /* merge_units */
@@ -47,16 +47,16 @@ static inline void merge_flush_func_00460240(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00460240 */
 
-/* merge_units: begin func_00460260 */
+/* merge_units: begin std_vector_imp_tAchievementInfo_dtor_void_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "direct_base_dtor.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_DIRECT_BASE_DTOR(func_00460260, func_00299360)
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_tAchievementInfo_dtor_void_7, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_00460260(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00460260 */
+/* merge_units: end std_vector_imp_tAchievementInfo_dtor_void_7 */
 
 /* merge_units: begin func_004602C0 */
 #pragma push /* merge_units */

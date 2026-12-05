@@ -6,7 +6,7 @@ extern int D_0058DF90;
 extern void (*D_0058DF88)(Msg *);
 extern int D_0058806C;
 extern int NetGetConnInfo(unsigned int, char **);
-extern void NetIGetClient(char **, unsigned int, unsigned int);
+extern void NetIGetClient(char**, unsigned int, int);
 extern int NetILeave(unsigned int);
 extern int NetGetClientInfo(unsigned int, unsigned int, char **);
 extern void SendMyClientStatus(unsigned int, int);

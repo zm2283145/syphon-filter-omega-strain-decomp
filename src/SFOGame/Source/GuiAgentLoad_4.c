@@ -209,7 +209,7 @@ static inline void merge_flush_func_00293950(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00293950 */
 
-/* merge_units: begin func_00293960 */
+/* merge_units: begin std_vector_pod_int_resize_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_resize.h"
@@ -217,8 +217,8 @@ static inline void merge_flush_func_00293950(void) {} /* merge_units */
 /* Resize a vector of 4-byte elements. */
 DEFINE_RESIZE_ELEMENT(Elem4, 4)
 #pragma opt_common_subs off
-DEFINE_VECTOR_RESIZE(func_00293960, Elem4, std_vector_pod_int_insert, std_vector_pod_int_erase)
+DEFINE_VECTOR_RESIZE(std_vector_pod_int_resize_2, Elem4, std_vector_pod_int_insert, std_vector_pod_int_erase)
 #pragma opt_common_subs reset
 static inline void merge_flush_func_00293960(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00293960 */
+/* merge_units: end std_vector_pod_int_resize_2 */

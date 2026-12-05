@@ -31,7 +31,7 @@ DIt* std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(LIt* d, cLListI
 void std_list_cTremorObjPtr_generic_iterator_opCast(DIt* out, LIt* s);
 void std_list_deleter_voidPtr_erase_listdeleter(DIt* out, cLList* l, DIt* pos);
 void cMemMan_Deallocate(int, void*, char*, int);
-void func_00135C10(void*, int);
+void std_list_cTremorObjPtr_dtor(void*, int);
 void operator_delete(void*);
 }
 
@@ -63,7 +63,7 @@ extern "C" cTremorManager* cTremorManager_dtor(cTremorManager* self, short flag)
             curr = Erase1(&self->mTremors, &curr);
             Free1(obj);
         }
-        if (self) func_00135C10(self, 0);
+        if (self) std_list_cTremorObjPtr_dtor(self, 0);
         if (flag > 0) operator_delete(self);
     }
     return self;

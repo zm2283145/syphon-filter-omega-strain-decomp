@@ -16,7 +16,7 @@ typedef struct {
     Sub317 *p48;
 } Obj317;
 
-extern int func_00323250(void);
+extern int isInVuFftMode(void);
 extern void NellySTFTpeaks(void *a, void *b, float *buf, float *val, float *pos, int *count, int max);
 extern void NellySeevocFlattop(float *buf, float *val, float *pos, int count, float *buf2, int max, float scale);
 extern void NellySTCVoicing(void *o, float *buf, float *st, float *st2, float *val, float *pos, int count, int max);
@@ -49,7 +49,7 @@ void OuterFrameParam(void *out, void *a, void *b, float *st, Obj317 *o, void *x,
     max = 0x1C;
     scale = 512.0f;
     p = o->p48;
-    if (func_00323250() == 0) max = 100;
+    if (isInVuFftMode() == 0) max = 100;
     sp = st + 2;
     NellySTFTpeaks(a, b, pb, pv, pp, &count, max);
     scale = scale / sp[0];

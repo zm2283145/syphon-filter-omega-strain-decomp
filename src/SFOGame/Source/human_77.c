@@ -91,9 +91,9 @@ int** cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ConstIterator_opMul(void* i
 void cMessage_ctor_cMessageNameR(cMsg* m, void* name);
 void* cMessage_dtor(void* m, short f);
 void cSkaRequestStream_AddRequest(void* s, int n, int mode, cCrossFade* cf, void* pg, const cMsg& m1, const cMsg& m2, cAnimCheckpoints* x, float f0, float f1);
-void* func_001BE5A0(void* p, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void* func_0018A210(void* self, short deleteFlag);
+void* cSkaAnimEvent_dtor(void* self, short deleteFlag);
 }
 
 static inline void Prio(char* p0, int k, int v)
@@ -197,8 +197,8 @@ extern "C" void cHuman_Fall(cHuman* self)
     blend = *cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ConstIterator_opMul(&it);
     char* ac = (char*)&self->animSet;
     AddR(ac + 0x34, blend, 1, &cf, cMsgT(), cMsgT(), pcp, -1.0f, 0.0f);
-    func_001BE5A0(cp.tail, 0);
-    __destroy_array(cp.pairs, (void*)func_0018A210, 8, 7);
+    std_vector_deleter_cTimedEvent_dtor(cp.tail, 0);
+    __destroy_array(cp.pairs, (void*)cSkaAnimEvent_dtor, 8, 7);
 }
 static inline void merge_flush_func_001A1590(void) {} /* merge_units */
 #pragma pop /* merge_units */

@@ -223,7 +223,7 @@ extern char D_00542B60[];
 extern EntR SecondaryStateTable[];
 extern signed char D_004E1D88;
 extern V D_004E1D90;
-void* __construct_array(void* a, void* ctor, void* dtor, unsigned int size, unsigned int n);
+void* __construct_array(void* a, void* ctor, void* dtor, int size, int n);
 void func_001D8700(void);
 void func_001B4C70(void);
 void cSkaAnimDataIterator_ctor_void(void);

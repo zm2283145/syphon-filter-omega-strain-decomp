@@ -4,13 +4,13 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001D3A60 */
+/* merge_units: begin cQuaternion_opSub_2 */
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
 #pragma push
 #pragma opt_common_subs off
-V4 func_001D3A60(V4* b) {
+V4 cQuaternion_opSub_2(V4* b) {
     V4 l0;
     V4* q1 = &l0;
     asm {
@@ -24,7 +24,7 @@ V4 func_001D3A60(V4* b) {
 #pragma pop
 static inline void merge_flush_func_001D3A60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001D3A60 */
+/* merge_units: end cQuaternion_opSub_2 */
 
 /* merge_units: begin func_001D3A90 */
 #pragma push /* merge_units */

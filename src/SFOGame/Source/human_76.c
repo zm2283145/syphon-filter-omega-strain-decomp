@@ -15,13 +15,13 @@
 #include "vtable2_base_dtor.h"
 #pragma pop
 
-/* merge_units: begin func_001A0720 */
+/* merge_units: begin cTurnOnWeaponPickupMsg_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(func_001A0720, D_004DA890, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cTurnOnWeaponPickupMsg_dtor, D_004DA890, cMessage_dtor)
 #pragma pop /* merge_units */
-/* merge_units: end func_001A0720 */
+/* merge_units: end cTurnOnWeaponPickupMsg_dtor */
 
 /* merge_units: begin func_001A0780 */
 #pragma push /* merge_units */

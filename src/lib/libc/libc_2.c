@@ -327,7 +327,7 @@ typedef struct {
 struct __siov { const void *iov_base; unsigned int iov_len; };
 struct __suio { struct __siov *uio_iov; int uio_iovcnt; int uio_resid; };
 extern int __swsetup(FILE_001247E0 *);
-extern void *Libc_Memmove(void *, const void *, unsigned int);
+extern void *Libc_Memmove(void*, const void*, int);
 extern void *Libc_Memchr(const void *, int, unsigned int);
 #if 0 /* merge_units */
 extern int fflush(FILE_001247E0 *);

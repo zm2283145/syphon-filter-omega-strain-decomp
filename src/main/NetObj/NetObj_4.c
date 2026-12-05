@@ -31,7 +31,7 @@ extern "C" void cAllocator_node_deallocate_nodeP_uint_7(void* tree, void* node)
 #pragma pop /* merge_units */
 /* merge_units: end func_003FC750 */
 
-/* merge_units: begin func_003FC7F0 */
+/* merge_units: begin std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -40,15 +40,15 @@ extern "C" void cAllocator_node_deallocate_nodeP_uint_7(void* tree, void* node)
  */
 
 
-void* func_003FC7F0(char* self) {
+void* std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3(char* self) {
     return self + 4;
 }
 
 void cAllocator_pair_int_destroy_pairP_2(void) {
 }
 
-void* func_003FC810(void* self) {
+void* std_tree_pair_int_value_compare_cAllocator_pair_alloc_void_3(void* self) {
     return self;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_003FC7F0 */
+/* merge_units: end std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3 */

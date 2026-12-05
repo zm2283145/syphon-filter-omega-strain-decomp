@@ -27,7 +27,7 @@ void cHud_DeactivateMap(Obj2426* s);
 int Hud_IsGuiFocused(Obj2426* s);
 void cJoystick_Debounce(void* p);
 void GuiGameScreen_ActivateWeaponSelect(void* p, int v);
-void func_00437950(int v);
+void cHeadSet_Record(int v);
 extern char g_Game[];
 extern char D_0055A300[];
 extern char D_004A7260[];
@@ -47,7 +47,7 @@ extern "C" void cHud_ActivateObjectiveMenu(Obj2426* s) {
         Gui_Canvas()->s23(x, 0);
     }
     GuiGameScreen_ActivateWeaponSelect(s->snd, 0);
-    func_00437950(0);
+    cHeadSet_Record(0);
     s->b6A8 = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -220,7 +220,7 @@ extern void cMessage_ctor_cMessageNameR(Msg_242E40* m, void* type);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
-extern char* strncpy(char*, const char*, int);
+extern char* strncpy(char*, const char*, unsigned int);
 #if 0 /* merge_units */
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_242E40* m, int b, int c);
 #endif /* merge_units */

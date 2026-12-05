@@ -39,7 +39,7 @@ static inline void merge_flush_func_0040FAA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040FAA0 */
 
-/* merge_units: begin func_0040FB40 */
+/* merge_units: begin std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_2 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -52,11 +52,11 @@ static inline void merge_flush_func_0040FAA0(void) {} /* merge_units */
 extern void World_FreePendingTree(Tree* t, int root);
 
 /* Address of the tree header (end()). */
-int* func_0040FB40(Tree* t) {
+int* std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_2(Tree* t) {
     return &t->header;
 }
 
-void* func_0040FB50(void* self) {
+void* std_tree_pair_int_value_compare_cAllocator_pair_alloc_void_2(void* self) {
     return self;
 }
 
@@ -79,7 +79,7 @@ Map* MotionManager_Ctor(Map* m, unsigned char* cmp) {
 }
 static inline void merge_flush_func_0040FB40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0040FB40 */
+/* merge_units: end std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_2 */
 
 /* merge_units: begin func_0040FBC0 */
 #pragma push /* merge_units */

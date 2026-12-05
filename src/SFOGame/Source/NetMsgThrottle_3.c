@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/NetMsgThrottle: 7 files, 00471F90-00472380
+ * SFOGame/Source/NetMsgThrottle: 8 files, 00471F90-00472410
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -42,7 +42,7 @@ static inline void merge_flush_func_00471FF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00471FF0 */
 
-/* merge_units: begin func_00472050 */
+/* merge_units: begin cLListIterator_sMsgInfoPtr_ctor */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -52,23 +52,23 @@ static inline void merge_flush_func_00471FF0(void) {} /* merge_units */
 
 
 /* Iterator copy-assignment. */
-Word* func_00472050(Word* dst, Word* src) {
+Word* cLListIterator_sMsgInfoPtr_ctor(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
 
 /* end(): iterator at the tree header. */
-void func_00472060(Iter* out, Tree* t) {
+void std_list_sMsgInfoPtr_end(Iter* out, Tree* t) {
     out->p = &t->header;
 }
 
 /* begin(): iterator at the leftmost node. */
-void func_00472070(Iter* out, Tree* t) {
+void std_tree_pair_int_value_compare_begin_void_5(Iter* out, Tree* t) {
     out->p = t->leftmost;
 }
-static inline void merge_flush_func_00472050(void) {} /* merge_units */
+static inline void merge_flush_cLListIterator_sMsgInfoPtr_ctor(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00472050 */
+/* merge_units: end cLListIterator_sMsgInfoPtr_ctor */
 
 /* merge_units: begin func_00472080 */
 #pragma push /* merge_units */
@@ -118,20 +118,21 @@ extern int D_00588030;
 extern char D_004C3430[];
 extern char D_004C3410[];
 #if 0 /* merge_units */
-void func_00472070(ThrIt* r, void* map);
+void std_tree_pair_int_value_compare_begin_void_5(ThrIt* r, void* map);
 #endif /* merge_units */
-#define func_00472070(a0, a1) (func_00472070((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+#define std_tree_pair_int_value_compare_begin_void_5(a0, a1) (std_tree_pair_int_value_compare_begin_void_5((Iter *)(a0), (Tree *)(a1))) /* merge_units */
 
 
-ThrIt func_00471EA0(void* map);
-void func_00471E90(ThrIt* r, const ThrIt& s);
+
+ThrIt std_map_int_sMsgTypeInfo_end(void* map);
+void cAssocArray_int_sMsgTypeInfo_Iterator_ctor(ThrIt* r, const ThrIt& s);
 /* ThrLIt has constructors, so these return it through a hidden pointer:
-   ThrLIt func_00472370(ThrList *) / ThrLIt func_00472060(ThrList *). */
-void func_00472370(Iter* out, PtrVec* v);
+   ThrLIt std_list_sMsgInfoPtr_begin(ThrList *) / ThrLIt std_list_sMsgInfoPtr_end(ThrList *). */
+void std_list_sMsgInfoPtr_begin(Iter* out, PtrVec* v);
 #if 0 /* merge_units */
-void func_00472050(ThrLIt* r, const ThrLIt& s);
+void cLListIterator_sMsgInfoPtr_ctor(ThrLIt* r, const ThrLIt& s);
 #endif /* merge_units */
-#define func_00472050(a0, a1) ((void)func_00472050((Word *)(a0), (Word *)(a1))) /* merge_units */
+
 
 
 ThrLIt std_list_deleter_voidPtr_erase_listdeleter(ThrList* l, const ThrLIt& pos);
@@ -147,15 +148,15 @@ static inline void LGet(ThrList* l, ThrLIt* b, ThrLIt* e)
     ThrLIt t;
     ThrLIt u;
 
-    func_00472370((Iter*)&t, (PtrVec*)l);
-    func_00472050((Word*)b, (Word*)&t);
-    func_00472060((Iter*)&u, (Tree*)l);
-    func_00472050((Word*)e, (Word*)&u);
+    std_list_sMsgInfoPtr_begin((Iter*)&t, (PtrVec*)l);
+    cLListIterator_sMsgInfoPtr_ctor((Word*)b, (Word*)&t);
+    std_list_sMsgInfoPtr_end((Iter*)&u, (Tree*)l);
+    cLListIterator_sMsgInfoPtr_ctor((Word*)e, (Word*)&u);
 }
 
 static inline int MapNe(ThrIt* it, ThrIt* end)
 {
-    func_00471E90(end, func_00471EA0(D_00588020));
+    cAssocArray_int_sMsgTypeInfo_Iterator_ctor(end, std_map_int_sMsgTypeInfo_end(D_00588020));
     return (it->node == end->node) ^ 1;
 }
 
@@ -168,7 +169,7 @@ extern "C" void cNetMsgThrottle_NextFrame(void)
     ThrIt begin;
     int now;
 
-    func_00472070(&begin, D_00588020);
+    std_tree_pair_int_value_compare_begin_void_5(&begin, D_00588020);
     it.node = begin.node;
     now = cDME_GetTime(1);
     while (MapNe(&it, &end)) {
@@ -204,21 +205,20 @@ extern "C" void cNetMsgThrottle_NextFrame(void)
         std_red_black_tree_1_increment(&it);
     }
 }
-#undef func_00472070 /* merge_units */
-#undef func_00472050 /* merge_units */
+#undef std_tree_pair_int_value_compare_begin_void_5 /* merge_units */
 static inline void merge_flush_func_00472080(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00472080 */
 
-/* merge_units: begin func_00472370 */
+/* merge_units: begin std_list_sMsgInfoPtr_begin */
 #pragma push /* merge_units */
 /* begin(): iterator at the first element. */
-void func_00472370(Iter* out, PtrVec* v) {
+void std_list_sMsgInfoPtr_begin(Iter* out, PtrVec* v) {
     out->p = v->data;
 }
-static inline void merge_flush_func_00472370(void) {} /* merge_units */
+static inline void merge_flush_std_list_sMsgInfoPtr_begin(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00472370 */
+/* merge_units: end std_list_sMsgInfoPtr_begin */
 
 /* merge_units: begin func_00472380 */
 #pragma push /* merge_units */
@@ -242,11 +242,21 @@ static inline void merge_flush_func_00472380(void) {} /* merge_units */
 /* merge_units: begin func_004723A0 */
 #pragma push /* merge_units */
 typedef struct { int m0; void* m4; } TB5C0;
+#if 0 /* merge_units */
 extern void std_tree_pair_int_value_compare_destroy_nodeP_6(TB5C0* t, void* n);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct TENode_func_00472410; /* merge_units */
+#pragma pop /* merge_units */
+void std_tree_pair_int_value_compare_destroy_nodeP_6(void* t, struct TENode_func_00472410* x); /* merge_units */
+#define std_tree_pair_int_value_compare_destroy_nodeP_6(a0, a1) (std_tree_pair_int_value_compare_destroy_nodeP_6((void *)(a0), (void *)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 extern void operator_delete(void* p);
 #endif /* merge_units */
-#define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
 
 TB5C0* cAssocArray_int_sMsgTypeInfo_dtor(TB5C0* t, short del)
 {
@@ -262,7 +272,74 @@ TB5C0* cAssocArray_int_sMsgTypeInfo_dtor(TB5C0* t, short del)
     }
     return t;
 }
+#undef std_tree_pair_int_value_compare_destroy_nodeP_6 /* merge_units */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_004723A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004723A0 */
+
+/* merge_units: begin NetMsgThrottle_472410 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tstr_types.h"
+struct TENode_func_00472410 { TENode_func_00472410* left; TENode_func_00472410* right; int parentColor; };
+extern "C" {
+void* std_tree_pair_int_value_compare_alloc_void_5(void* t);
+void* std_tree_pair_int_value_compare_node_alloc_void_5(void* t);
+void cAllocator_pair_int_destroy_pairP_7(void* a, void* v);
+void cAllocator_node_deallocate_nodeP_uint_19(void* a, TENode_func_00472410* n, int count);
+void opDelete_nodeP_int_bool_charP_etc_19(TENode_func_00472410* n, int a, int b, char* file, int ln);
+#if 0 /* merge_units */
+void std_pair_int_sMsgTypeInfo_dtor(void* v, int flags);
+#endif /* merge_units */
+#define std_pair_int_sMsgTypeInfo_dtor(a0, a1) ((void)std_pair_int_sMsgTypeInfo_dtor((Obj_3A6240 *)(a0), (short)(a1))) /* merge_units */
+
+void func_00135C90(void* v, int flags);
+void std_tree_pair_int_value_compare_destroy_nodeP_6(void* t, TENode_func_00472410* x);
+#if 0 /* merge_units */
+void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+}
+static inline void L2_func_00472410(void* t, TENode_func_00472410* g)
+{
+    if (g->left)
+        std_tree_pair_int_value_compare_destroy_nodeP_6(t, g->left);
+    if (g->right)
+        std_tree_pair_int_value_compare_destroy_nodeP_6(t, g->right);
+    cAllocator_pair_int_destroy_pairP_7(std_tree_pair_int_value_compare_alloc_void_5(t), (char*)g + 0xC);
+    cAllocator_node_deallocate_nodeP_uint_19(std_tree_pair_int_value_compare_node_alloc_void_5(t), g, 1);
+}
+static inline void L1_func_00472410(void* t, TENode_func_00472410* c)
+{
+    TENode_func_00472410* g;
+    if ((g = c->left) != 0)
+        L2_func_00472410(t, g);
+    if ((g = c->right) != 0)
+        L2_func_00472410(t, g);
+    std_tree_pair_int_value_compare_alloc_void_5(t);
+    std_pair_int_sMsgTypeInfo_dtor((char*)c + 0xC, -1);
+    std_tree_pair_int_value_compare_node_alloc_void_5(t);
+    if (c)
+        opDelete_nodeP_int_bool_charP_etc_19(c, 0, 0, "allocator.hh", 0x64);
+}
+static inline void D3_func_00472410(void* p) { if (p) { if (p) func_00135C90(p, 0); } }
+static inline void D2_func_00472410(void* p) { if (p) D3_func_00472410(p); }
+static inline void D1_func_00472410(char* v) { if (v) D2_func_00472410(v + 4); }
+extern "C" void std_tree_pair_int_value_compare_destroy_nodeP_6(void* t, TENode_func_00472410* x)
+{
+    TENode_func_00472410* c;
+    if ((c = x->left) != 0)
+        L1_func_00472410(t, c);
+    if ((c = x->right) != 0)
+        L1_func_00472410(t, c);
+    D1_func_00472410((char*)x + 0xC);
+    if (x)
+        TStr_Free((char*)x, "allocator.hh", 0x64);
+}
+#undef std_pair_int_sMsgTypeInfo_dtor /* merge_units */
+#undef operator_delete /* merge_units */
+static inline void merge_flush_NetMsgThrottle_472410(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end NetMsgThrottle_472410 */

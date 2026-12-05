@@ -206,7 +206,10 @@ How each block is put together:
   is disabled with `#if 0`, the pinned one is declared in its place when no
   earlier block has it (`/* merge_units */`), and calls go through a call
   macro. A C++ block may declare a later definition's struct types ahead with
-  `struct X; /* merge_units */`. Objects work the same way (the header's,
+  `struct X; /* merge_units */`. Such a forward declaration emitted in a C
+  block is wrapped in `#pragma push` / `#pragma cplusplus on` / `#pragma pop`,
+  so a later C++ definition of the tag does not fail with "tag redefined"
+  (codegen is unchanged). Objects work the same way (the header's,
   macro's or definition's type is declared, the block's view is an object
   macro). When only the blocks disagree, the prototype that accepts the most
   calls (variadic, with a result) is pinned if it names only built-in types,

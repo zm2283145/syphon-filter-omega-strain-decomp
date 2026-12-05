@@ -92,7 +92,7 @@ static inline void merge_flush_func_00396B80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00396B80 */
 
-/* merge_units: begin func_00396C10 */
+/* merge_units: begin std_vector_deleter_cSkaPlaybackItem_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -100,11 +100,11 @@ static inline void merge_flush_func_00396B80(void) {} /* merge_units */
 extern "C" {
 char D_004BC4C0[] = "allocator.hh";
 }
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_00396C10, std_vector_deleter_cSkaPlaybackItem_clear, D_004BC4C0)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cSkaPlaybackItem_dtor_2, std_vector_deleter_cSkaPlaybackItem_clear, D_004BC4C0)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00396C10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00396C10 */
+/* merge_units: end std_vector_deleter_cSkaPlaybackItem_dtor_2 */
 
 /* merge_units: begin func_00396D00 */
 #pragma push /* merge_units */

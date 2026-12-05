@@ -74,7 +74,7 @@ extern TType D_00532A70[];
 extern Item* D_00532BB8;
 extern int D_00532BB4;
 extern void* D_00532AB8;
-void func_00299500(IV* v);
+void std_vector_deleter_tRequirementInfo_clear_void(IV* v);
 void* nGlobalization_GetStringTag(void* name);
 char* nGlobalization_GetString_charP(void* name);
 #if 0 /* merge_units */
@@ -95,7 +95,7 @@ extern "C" void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int i
     Grp* g;
     int i;
     g = &((AgentAw*)a)->type[type].grps[idx]; /* the cast gives retail's a+off add order */
-    func_00299500(out);
+    std_vector_deleter_tRequirementInfo_clear_void(out);
     for (i = 0; i < g->count; i++) {
         Item item;
         Item* ip;
@@ -523,7 +523,7 @@ extern void cNetMsg_Pack();
 void * const D_004DE810[8] = { (void*)0x0, (void*)0x0, (void*)cNetAddObjectiveMsg_dtor, (void*)cNetAddObjectiveMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetAddObjectiveMsg_Pack, (void*)cNetAddObjectiveMsg_GetMsgId };
 extern char D_004DCF10[];
 #if 0 /* merge_units */
-extern __int128 nGlobalization_MakeTag(char*);
+extern __int128 nGlobalization_MakeTag(const char*);
 #endif /* merge_units */
 #define nGlobalization_MakeTag(a0) (nGlobalization_MakeTag((int)(a0))) /* merge_units */
 
@@ -537,7 +537,7 @@ extern int GetObjectiveBitIndex__10cAgentDataF1(__int128);
 
 
 #if 0 /* merge_units */
-extern int nGlobalization_GetStringIndex(char*);
+extern int nGlobalization_GetStringIndex(const char*);
 #endif /* merge_units */
 #define nGlobalization_GetStringIndex(a0) (nGlobalization_GetStringIndex((const char *)(a0))) /* merge_units */
 
@@ -603,7 +603,7 @@ static inline void merge_flush_func_00333CF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00333CF0 */
 
-/* merge_units: begin func_00333D60 */
+/* merge_units: begin cNetAddObjectiveMsg_NetReceive */
 #pragma push /* merge_units */
 typedef struct Msg {
     void* vtable;
@@ -636,7 +636,7 @@ extern void* cMessage_dtor(void* msg, short flags);
 
 
 /* Network handler: reads an objective id and clears that bit on the selected agent. */
-void func_00333D60(void)
+void cNetAddObjectiveMsg_NetReceive(void)
 {
     Msg msg;
     void* agent;
@@ -654,7 +654,7 @@ void func_00333D60(void)
 #undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_00333D60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00333D60 */
+/* merge_units: end cNetAddObjectiveMsg_NetReceive */
 
 /* merge_units: begin func_00333DF0 */
 #pragma push /* merge_units */
@@ -692,7 +692,7 @@ static inline void merge_flush_func_00333EE0(void) {} /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 #include "SFOLobby_helpers.h"
 void *memcpy();
-void *memset(void *, int, int);
+void *memset(void*, int, unsigned int);
 
 void cAgentData_AddScore(int* stats, unsigned char idx, int n)
 {

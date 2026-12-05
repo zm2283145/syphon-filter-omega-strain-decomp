@@ -111,14 +111,14 @@ static inline void merge_flush_func_003E5EE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E5EE0 */
 
-/* merge_units: begin func_003E5EF0 */
+/* merge_units: begin cVector_Copy_WSet0_2 */
 #pragma push /* merge_units */
 #include "vc_copy.h"
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_;
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-V4_ func_003E5EF0(const V4_* v) {
+V4_ cVector_Copy_WSet0_2(const V4_* v) {
     V4_ t;
     float zf = 0.0f;
     V4_* d = &t;
@@ -132,4 +132,4 @@ V4_ func_003E5EF0(const V4_* v) {
 #pragma pop
 static inline void merge_flush_func_003E5EF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003E5EF0 */
+/* merge_units: end cVector_Copy_WSet0_2 */

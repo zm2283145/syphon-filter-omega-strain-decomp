@@ -1,7 +1,7 @@
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
 extern unsigned char D_004908EC;
 extern int rt_msg_get_u2byte(unsigned char *, unsigned short *);
-extern void KM_AddSymmetricKey(int, int, unsigned char *);
+extern void KM_AddSymmetricKey(int, int, char*);
 /* weak stub: the callee was defined in the same original unit (restores the retail branch choice) */
 int __attribute__((weak, section(".dtors_drop"))) rt_msg_client_store_connect_msg_in_send_buf(int a, int b, int c, int d, int e) { return 0; }
 extern int rt_msg_client_change_state(void *, int);

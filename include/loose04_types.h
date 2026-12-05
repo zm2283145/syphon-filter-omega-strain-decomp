@@ -334,7 +334,7 @@ typedef struct Unk3F6CD0 {
     int unk5C;                     /* 0x5C */
 } Unk3F6CD0;
 
-/* Object whose colour/vector at +0xA0 is set by func_003EE5E0. */
+/* Object whose colour/vector at +0xA0 is set by cInterfaceModel_SetFilterColor. */
 typedef struct Unk3EE5E0 {
     char pad00[0xA0];
     Vec4 unkA0;                    /* 0xA0 */
@@ -379,7 +379,7 @@ typedef struct Unk3D1700 {
     char unk02;                    /* 0x02 */
 } Unk3D1700;
 
-/* 24-byte vector element (func_00416F40). */
+/* 24-byte vector element (std_vector_imp_GuiAnimationTrack_end). */
 typedef struct L4Elem18 {
     char pad00[0x18];
 } L4Elem18;

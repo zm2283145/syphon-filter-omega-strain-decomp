@@ -25,7 +25,7 @@ typedef struct { char pad[0x260]; int f260; } Ui287E00;
 typedef struct { char pad[0x4C]; float t; int h; } Obj287E00;
 typedef struct { int m0; char str[4]; } Msg287E00;
 extern int nGlobalization_GetString_charP(char*);
-extern int std_basic_string_char_char_traits_char_compare_charP(void*, char*);
+extern int std_basic_string_char_char_traits_char_compare_charP(void*, const char*);
 extern float _f_ulltof(int);
 #if 0 /* merge_units */
 extern void GuiTitleScreen_VerifyMemCard(Obj287E00*, int);

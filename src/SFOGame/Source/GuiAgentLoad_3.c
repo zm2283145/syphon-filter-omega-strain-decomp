@@ -28,7 +28,7 @@ typedef struct Settings2E {
 extern Settings2E* D_004FFC04;
 extern void* Gui_Manager(void);
 #if 0 /* merge_units */
-extern void* GuiManager_OpenGui(void* lib, const char* a, const char* b);
+extern void* GuiManager_OpenGui(void* lib, char* a, char* b);
 #endif /* merge_units */
 #define GuiManager_OpenGui(a0, a1, a2) ((void *)GuiManager_OpenGui((a0), (char *)(a1), (char *)(a2))) /* merge_units */
 

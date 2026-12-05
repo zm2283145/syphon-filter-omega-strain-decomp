@@ -12,7 +12,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern int rt_memory_allocate_init_zero(void *, int);
 extern void rt_memory_free(void *);
 extern int rt_msg_client_change_state(NcConn *, int);
-extern int rt_circ_buf_create(void *, unsigned int, int);
+extern int rt_circ_buf_create(void*, int, int);
 extern int rt_msg_client_set_scratch_buf_min_size(unsigned int);
 
 int rt_msg_client_create_new_connection_index(unsigned short *out, unsigned int kind, unsigned int rx, unsigned int tx)

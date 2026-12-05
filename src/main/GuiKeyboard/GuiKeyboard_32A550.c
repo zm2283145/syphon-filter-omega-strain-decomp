@@ -45,7 +45,7 @@ struct VRElem20 { int w[11]; };
 struct V32A5A0 { unsigned int cap; unsigned int count; VRElem20* data; };
 extern "C" {
 extern char D_004B88C0[];
-void* opNew_uint_voidP(unsigned int size, void* p);
+void* opNew_uint_voidP(int size, void* p);
 void GuiSlideShow_Slide_ctor(void* dst, const VRElem20* src);
 }
 extern "C" void std_vector_imp_Slide_init(V32A5A0* v, const VRElem20* first, const VRElem20* last)

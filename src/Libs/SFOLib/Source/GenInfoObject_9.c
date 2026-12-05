@@ -66,7 +66,7 @@ LNode_98E0* n;
                 std_list_tGenInfoPtr_push_back(D_005838B8, &p);
                 NetGetObject(&h, D_00497578);
                 if (h->owner == NetLocalId())
-                    func_00439390(NetLocalId(), D_00497578, -2);
+                    cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);
             }
         } else {
             int i;

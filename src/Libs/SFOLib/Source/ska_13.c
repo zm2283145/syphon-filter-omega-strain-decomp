@@ -235,7 +235,7 @@ extern void TransitionReq_Construct(void*, float);
 #define TransitionReq_Construct(a0, a1) ((void)TransitionReq_Construct((SkaTransitionReq *)(a0), (a1))) /* merge_units */
 
 extern void __register_global_object(void*, void*, void*);
-extern void* func_00397400(void* self, short deleteFlag);
+extern void* cSkaSystem_Request_dtor(void* self, short deleteFlag);
 #pragma opt_propagation off
 F6Sel* cSkaRequestStream_GetLatestRequest(F6Ctl* c)
 {
@@ -258,7 +258,7 @@ F6Sel* cSkaRequestStream_GetLatestRequest(F6Ctl* c)
         s->fE0 = -1.0f;
         s->iE4 = 0;
         TransitionReq_Construct(s->trans, 0.0f);
-        __register_global_object(s, func_00397400, D_00542B78);
+        __register_global_object(s, cSkaSystem_Request_dtor, D_00542B78);
         D_00542B70 = 1;
     }
     return &D_00542B90;

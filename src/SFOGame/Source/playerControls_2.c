@@ -243,9 +243,9 @@ void cPlayerControls_HandleReloadButtonPress(char*, bool, char*);
 void cGameCamera_SetDesiredFOV(char*, float);
 void cSafePtr_cGOBJ_Set(char*, int);
 void cVector_VU0PostRotate(V4*, V4*, V4*);
-int func_0024FD50(char*, int);
-int func_0024FD80(int, int);
-int func_0024FD90(char*);
+int cCAS_33_34_CheckActionState(char*, int);
+int cModeSwitch_33_CheckTopMode(int, int);
+int cCAS_33_34_ActionMode(char*);
 V4 nSFOMath_ExpressAngleAsValueBetweenNegAndPos180_cEulerAngleTR(V4*);
 void cMatrix_Set_float_float_float_float_etc(void*, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
 void* cVector_Set(void*, float, float, float);
@@ -1564,7 +1564,7 @@ skip:
                         cHud_Message(hud, nGlobalization_GetString_charP(D_004A77D8));
                     }
                     hint = 0;
-                    if (func_0024FD80(func_0024FD90(a + 0x320C), 0x14) && func_0024FD50(a + 0x320C, 0x20)) {
+                    if (cModeSwitch_33_CheckTopMode(cCAS_33_34_ActionMode(a + 0x320C), 0x14) && cCAS_33_34_CheckActionState(a + 0x320C, 0x20)) {
                         hint = 1;
                     }
                     if (hint) {
@@ -1719,7 +1719,7 @@ skip:
             SB(0xAB) = held;
         }
         if (a) {
-            if (AI(0x320C) != 2 || func_0024FD50(a + 0x320C, 3)) {
+            if (AI(0x320C) != 2 || cCAS_33_34_CheckActionState(a + 0x320C, 3)) {
                 unsigned char sq = (bool)b.f[5];
                 if (SP(0x128) || (b.f[4] != 0.0f && !cModeSwitch_12_IsModeActivated(s + 0x38, 8))) {
                     sq = 0;

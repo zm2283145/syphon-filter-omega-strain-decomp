@@ -344,9 +344,9 @@ int NellyFreeDecodeSase3200(ObjF938 **pp)
 }
 /* merge_units: end func_0031F938 */
 
-/* merge_units: begin func_0031FA08 */
+/* merge_units: begin MidEstPitchD */
 extern float D_004E1BE0;
-float func_0031FA08(float a, float b, float c, float d)
+float MidEstPitchD(float a, float b, float c, float d)
 {
     float r, m;
     if (b <= a * 1.25f && a * D_004E1BE0 <= b) {
@@ -361,7 +361,7 @@ float func_0031FA08(float a, float b, float c, float d)
     }
     return r;
 }
-/* merge_units: end func_0031FA08 */
+/* merge_units: end MidEstPitchD */
 
 /* merge_units: begin medius_31FAB8 */
 typedef struct {
@@ -413,7 +413,7 @@ static const float D_004B5CB8[64] = {
 extern float D_004E1BE4;
 extern float D_004E1BE8;
 extern float Libc_Expf(float x);
-extern float func_0031FA08(float a, float b, float c, float d);
+extern float MidEstPitchD(float a, float b, float c, float d);
 extern void NellyMSVQDecPred(int *src, float *dst, int n, int arg, float v);
 
 void unquantize(Obj_fab8 *o, Prm_fab8 *p, int arg, Out_fab8 *out)
@@ -436,7 +436,7 @@ void unquantize(Obj_fab8 *o, Prm_fab8 *p, int arg, Out_fab8 *out)
     q[0] = q[0] * o->gain;
     if (q[0] < 8.0f) q[0] = 8.0f;
     if (160.0f < q[0]) q[0] = 160.0f;
-    out->f0 = func_0031FA08(b, q[0], a, q[1]);
+    out->f0 = MidEstPitchD(b, q[0], a, q[1]);
     w = p->i0;
     if (w >= 64) w = 0;
     out->f10 = D_004B5CB8[w];

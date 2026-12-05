@@ -36,10 +36,10 @@ extern int FindFreeLocalObject(void);
 extern void NetIGetObject(Ent2E76D0**, int);
 extern void* DMEmalloc(int);
 extern void DmeFree(void*);
-extern void Libc_Strcpy(char*, char*);
+extern void Libc_Strcpy(char*, const char*);
 extern void* memcpy(void*, const void*, unsigned int);
 extern void RemoteObjectCreation(int, int);
-extern void RemoteObjectUpdate(int, int, int);
+extern void RemoteObjectUpdate(int, unsigned int, unsigned int);
 
 int NetObjectFullUpdatePacketHandler(unsigned int slot, int unused, unsigned int id, Msg2E76D0* m)
 {

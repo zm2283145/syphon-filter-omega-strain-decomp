@@ -213,9 +213,9 @@ extern char D_004EE5D8[];
 extern char D_004EE5E0[];
 extern char D_00555070[];
 extern int cScriptInterpreter_CallEvent(int, int, int);
-extern int* func_0022F170(void);
-extern int* func_0026ED30(void);
-extern int* func_0026ED70(void);
+extern int* cGameGobjController_SOBJ_getClassId(void);
+extern int* cAIUnconsciousMsg_SOBJ_getClassId(void);
+extern int* cAIDisguiseTakenMsg_SOBJ_getClassId(void);
 extern int* cAIBodyMovedMsg_SOBJ_getClassId(void);
 extern int* cAIPickupableAwarenessMsg_SOBJ_getClassId(void);
 extern int* cAIWeaponFiredMsg_SOBJ_getClassId(void);
@@ -236,7 +236,7 @@ extern void cScriptBase_declareParent(int, int);
 int cAI_SOBJ_init(void) {
     int* key;
 
-    key = func_0022F170();
+    key = cGameGobjController_SOBJ_getClassId();
     cScriptBase_declareParent(*(int*)D_004EE5E0, *key);
     key = cAIActivatedMsg_SOBJ_getClassId();
     cScriptBase_declareMsgUse(*(int*)D_004EE5E0, *key);
@@ -258,9 +258,9 @@ int cAI_SOBJ_init(void) {
     cScriptBase_declareMsgUse(*(int*)D_004EE5E0, *key);
     key = cAIBodyMovedMsg_SOBJ_getClassId();
     cScriptBase_declareMsgUse(*(int*)D_004EE5E0, *key);
-    key = func_0026ED70();
+    key = cAIDisguiseTakenMsg_SOBJ_getClassId();
     cScriptBase_declareMsgUse(*(int*)D_004EE5E0, *key);
-    key = func_0026ED30();
+    key = cAIUnconsciousMsg_SOBJ_getClassId();
     return cScriptBase_declareMsgUse(*(int*)D_004EE5E0, *key);
 }
 

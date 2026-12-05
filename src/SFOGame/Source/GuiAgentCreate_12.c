@@ -537,7 +537,7 @@ static inline void merge_flush_func_0028F760(void) {}
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_002904C0, std_vector_imp_cSkeletonBBoxContributionPtr_1_dtor)
+DEFINE_BASE_DTOR_CHAIN(cArray_cSkeletonBBoxContributionPtr_dtor_2, std_vector_imp_cSkeletonBBoxContributionPtr_1_dtor)
 static inline void merge_flush_GuiAgentCreate_2904C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiAgentCreate_2904C0 */

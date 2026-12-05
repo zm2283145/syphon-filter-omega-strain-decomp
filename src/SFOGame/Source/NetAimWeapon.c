@@ -28,19 +28,19 @@ static inline void merge_flush_func_002C4A20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002C4A20 */
 
-/* merge_units: begin func_002C4D60 */
+/* merge_units: begin String_Dtor_9 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "stream_string_dtor.h"
 
 /* Destroy a string holder: free heap storage, optionally delete. */
-DEFINE_STREAM_STRING_DTOR(func_002C4D60)
+DEFINE_STREAM_STRING_DTOR(String_Dtor_9)
 static inline void merge_flush_func_002C4D60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C4D60 */
+/* merge_units: end String_Dtor_9 */
 
-/* merge_units: begin func_002C4E50 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_6 */
 #pragma push /* merge_units */
 typedef struct SsoString {
     union {
@@ -57,7 +57,7 @@ typedef struct SsoString {
 extern void std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, signed char tag);
 
 /* Assigns the range [first, last) to the string, replacing its whole contents. */
-void func_002C4E50(SsoString* str, const char* first, const char* last) {
+void std_basic_string_char_char_traits_char_assign_charP_charP_intP_6(SsoString* str, const char* first, const char* last) {
     volatile signed char tag[4]; /* empty tag argument, never initialized */
     int len;
     if (str->mode.word & 1) {
@@ -69,7 +69,7 @@ void func_002C4E50(SsoString* str, const char* first, const char* last) {
 }
 static inline void merge_flush_func_002C4E50(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C4E50 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_6 */
 
 /* merge_units: begin func_002C4EA0 */
 #pragma push /* merge_units */

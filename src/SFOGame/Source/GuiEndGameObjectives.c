@@ -18,7 +18,7 @@ void func_00461FA0(Word4* self) {
     self->unk04 = 0;
 }
 
-void func_00461FB0(Word4* self) {
+void std_vector_deleter_tQuip_clear(Word4* self) {
     self->unk04 = 0;
 }
 static inline void merge_flush_func_00461FA0(void) {} /* merge_units */
@@ -67,16 +67,16 @@ static inline void merge_flush_func_00462070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00462070 */
 
-/* merge_units: begin func_00462140 */
+/* merge_units: begin GuiSaveAgentWidget_dtor_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(func_00462140, D_004E1220, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiSaveAgentWidget_dtor_4, D_004E1220, GuiWidget_dtor)
 static inline void merge_flush_func_00462140(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00462140 */
+/* merge_units: end GuiSaveAgentWidget_dtor_4 */
 
 /* merge_units: begin GuiGameScreen_4621A0 */
 #pragma push /* merge_units */

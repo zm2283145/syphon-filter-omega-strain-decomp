@@ -13,7 +13,7 @@ typedef struct {
     int b;
 } Ent_2E9200;
 extern Ent_2E9200 D_005227F0[];
-extern int rt_time_get_local(unsigned int *);
+extern int rt_time_get_local(int*);
 extern void DmeFree(int *);
 int NetTimeoutMultiPackets(void)
 {

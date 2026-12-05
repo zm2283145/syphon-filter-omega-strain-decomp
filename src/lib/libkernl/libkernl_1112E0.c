@@ -13,7 +13,7 @@ extern int DIntr(void);
 extern void EIntr(void);
 extern void sceSifAddCmdHandler(int,void *,void *);
 extern void _sceFs_Rcv_Intr(void),_sceFs_Poff_Intr(void);
-extern int sceSifBindRpc(void *,int,int);
+extern int sceSifBindRpc(void*, unsigned int, int);
 extern int sceSifCallRpc(void *,int,int,void *,int,void *,int,void *,void *);
 extern void _sceFsIobSemaMK(void);extern int WaitSema(int),SignalSema(int);
 extern int D_00486248,D_0048623C,D_00486240;

@@ -10,7 +10,7 @@ extern "C" {
 extern RbTree D_00582720;
 void std_map_cString_cConsCommandPtr_begin(TransferTimerIterator* result, RbTree* tree);
 TransferTimerIterator std_map_cString_cConsCommandPtr_end_void_2(RbTree* tree);
-void func_0042D0E0(TransferTimerIterator* result, const TransferTimerIterator& source);
+void cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(TransferTimerIterator* result, const TransferTimerIterator& source);
 void std_red_black_tree_1_increment(TransferTimerIterator* position);
 void cNPCInfoObject_ctor(int* shared);
 void* cNPCInfoObject_dtor(void* shared, short flags);
@@ -35,7 +35,7 @@ extern "C" void func_0042CF30(void)
     unsigned int now = retry_threshold();
     cNPCInfoObject_ctor(&shared);
     TransferTimerNode* node;
-    while (func_0042D0E0(&end, std_map_cString_cConsCommandPtr_end_void_2(&D_00582720)),
+    while (cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(&end, std_map_cString_cConsCommandPtr_end_void_2(&D_00582720)),
            node = position.node, (node == end.node) ^ 1) {
         std_red_black_tree_1_increment(&position);
         if (node->deadline < now) {

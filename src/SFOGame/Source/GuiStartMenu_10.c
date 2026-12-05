@@ -233,7 +233,7 @@ static inline void merge_flush_func_00456F90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00456F90 */
 
-/* merge_units: begin func_00457040 */
+/* merge_units: begin GuiStartMenu_SetNavigateButtonsActive */
 #pragma push /* merge_units */
 #include "GuiGameScreen_types.h"
 
@@ -262,7 +262,7 @@ static inline void set_active(GuiGameChild* widget, int active)
 }
 
 /* Toggle the first pair of named widgets when their parent is available. */
-void func_00457040(int active)
+void GuiStartMenu_SetNavigateButtonsActive(int active)
 {
     void* parent = GuiManager_FindOpenGui(Gui_Manager(), D_004C1B00);
     if (parent) {
@@ -274,7 +274,7 @@ void func_00457040(int active)
 }
 
 /* Toggle the second pair of named widgets when their parent is available. */
-void func_00457110(int active)
+void GuiStartMenu_SetSelectButtonsActive(int active)
 {
     void* parent = GuiManager_FindOpenGui(Gui_Manager(), D_004C1B00);
     if (parent) {
@@ -287,4 +287,4 @@ void func_00457110(int active)
 #undef GuiWidget_FindChild_charP /* merge_units */
 static inline void merge_flush_func_00457040(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00457040 */
+/* merge_units: end GuiStartMenu_SetNavigateButtonsActive */

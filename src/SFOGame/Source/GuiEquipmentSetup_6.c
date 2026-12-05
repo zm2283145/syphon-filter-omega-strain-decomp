@@ -31,7 +31,7 @@ extern unsigned char D_005721C0;
 extern int D_005721A8;
 extern char D_0055C770[];
 void NetGetValidClientCount(int* out, int a);
-int func_002A3BA0(void*);
+int cAssocArray_int_cSafePtr_cGOBJ_Size(void*);
 int func_0042B4E0(void);
 Slot_3A10* cNetObj_GetPlayer(int);
 }
@@ -53,7 +53,7 @@ extern "C" void func_002A3A10(O_3A10* o) {
     o->xC0 = 2;
     if (!g_IsMultiplayer) return;
     if (Ok_3A10()) {
-        if (HostCount_3A10() > func_002A3BA0(D_0055C770)) o->xC0 = 0;
+        if (HostCount_3A10() > cAssocArray_int_cSafePtr_cGOBJ_Size(D_0055C770)) o->xC0 = 0;
         if (func_0042B4E0()) o->xC0 = 0;
         if (HostCount_3A10() < 2) o->xC0 = 0;
     }

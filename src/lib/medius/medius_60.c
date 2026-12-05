@@ -12,7 +12,7 @@ extern int rt_msg_client_is_valid_channel(void);
 extern int rt_circ_buf_get_used_nowrap(void *, int *);
 extern int rt_circ_buf_is_wrapped(void *, unsigned char *);
 extern int rt_circ_buf_normalize_with_buf(void *, int, int);
-extern int rt_circ_buf_get_start_used_ptr(void *, unsigned char **);
+extern int rt_circ_buf_get_start_used_ptr(void*, char**);
 extern int rt_circ_buf_free(void *, unsigned short);
 extern int rt_time_start(void *);
 extern int rt_msg_client_channel_send_buf(C *, unsigned char *, int, unsigned short *);
@@ -73,7 +73,7 @@ typedef struct {
 } R;
 extern int rt_circ_buf_get_avail_nowrap(void *, unsigned int *);
 extern int rt_circ_buf_get_start_avail_ptr(void *, unsigned char **);
-extern int rt_comm_receive(int, unsigned char *, unsigned short, unsigned short *);
+extern int rt_comm_receive(int, char*, unsigned short, unsigned short*);
 extern int rt_comm_receive_from(int, char *, unsigned short *, unsigned char *, int, unsigned short *);
 extern int rt_msg_client_map_comm_error(int);
 extern int rt_circ_buf_use(void *, unsigned short);

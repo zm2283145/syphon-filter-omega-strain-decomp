@@ -1,7 +1,7 @@
 typedef struct { int a; int b; int c; } G;
 extern int D_00518200[];
 extern int _sceMcCoreReadPage2(int, int *, int, int, int);
-int func_002BB3B0(int idx, G *g, int *out)
+int _sceMcpMakeSpecoutBlock(int idx, G *g, int *out)
 {
     int *buf = D_00518200;
     int cnt = 0;

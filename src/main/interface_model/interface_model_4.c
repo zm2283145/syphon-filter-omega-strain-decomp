@@ -33,7 +33,7 @@ static inline void merge_flush_func_003F38C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F38C0 */
 
-/* merge_units: begin func_003F3900 */
+/* merge_units: begin std_vector_cKeyframe_tRGB_reserve */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
@@ -58,11 +58,11 @@ void std_swap_vectordeleterR_vectordeleterR_45(Vec_3F3900* a, Vec_3F3900* b);
 #define std_swap_vectordeleterR_vectordeleterR_45(a0, a1) (std_swap_vectordeleterR_vectordeleterR_45((PtrVec *)(a0), (PtrVec *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void func_003F43B0(Vec_3F3900* a);
+void std_vector_deleter_cKeyframe_tRGB_clear(Vec_3F3900* a);
 #endif /* merge_units */
 struct DestroyVector; /* merge_units */
-void func_003F43B0(DestroyVector* self); /* merge_units */
-#define func_003F43B0(a0) (func_003F43B0((DestroyVector *)(a0))) /* merge_units */
+void std_vector_deleter_cKeyframe_tRGB_clear(DestroyVector* self); /* merge_units */
+#define std_vector_deleter_cKeyframe_tRGB_clear(a0) (std_vector_deleter_cKeyframe_tRGB_clear((DestroyVector *)(a0))) /* merge_units */
 
 }
 
@@ -70,7 +70,7 @@ static inline E_3F3900* Alloc_3F3900(unsigned int n) { AllocGuard g; return (E_3
 #pragma push
 #pragma peephole off
 #pragma opt_propagation off
-extern "C" void func_003F3900(Vec_3F3900* v0, unsigned int n0)
+extern "C" void std_vector_cKeyframe_tRGB_reserve(Vec_3F3900* v0, unsigned int n0)
 {
     Vec_3F3900* v = v0;
     unsigned int n = n0;
@@ -94,7 +94,7 @@ extern "C" void func_003F3900(Vec_3F3900* v0, unsigned int n0)
                 tmp.count++;
             }
             std_swap_vectordeleterR_vectordeleterR_45(&tmp, v);
-            func_003F43B0(&tmp);
+            std_vector_deleter_cKeyframe_tRGB_clear(&tmp);
             {
                 E_3F3900* p = tmp.data;
                 if (p) { if (p) { AllocGuard g; cMemMan_Deallocate(0, p, D_004BE120, 0x64); } }
@@ -104,12 +104,12 @@ extern "C" void func_003F3900(Vec_3F3900* v0, unsigned int n0)
 }
 #pragma pop
 #undef std_swap_vectordeleterR_vectordeleterR_45 /* merge_units */
-#undef func_003F43B0 /* merge_units */
+#undef std_vector_deleter_cKeyframe_tRGB_clear /* merge_units */
 static inline void merge_flush_func_003F3900(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003F3900 */
+/* merge_units: end std_vector_cKeyframe_tRGB_reserve */
 
-/* merge_units: begin func_003F3B20 */
+/* merge_units: begin std_vector_deleter_cKeyframe_float_dtor */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -119,27 +119,27 @@ static inline void merge_flush_func_003F3900(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_003F3B20, func_003F4390, D_004BE140)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cKeyframe_float_dtor, std_vector_deleter_cKeyframe_float_clear, D_004BE140)
 static inline void merge_flush_func_003F3B20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003F3B20 */
+/* merge_units: end std_vector_deleter_cKeyframe_float_dtor */
 
-/* merge_units: begin func_003F3C10 */
+/* merge_units: begin std_vector_deleter_cKeyframe_cXyz_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_003F3C10, func_003F43A0, D_004BE130)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cKeyframe_cXyz_dtor, std_vector_deleter_cKeyframe_cXyz_clear, D_004BE130)
 static inline void merge_flush_func_003F3C10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003F3C10 */
+/* merge_units: end std_vector_deleter_cKeyframe_cXyz_dtor */
 
-/* merge_units: begin func_003F3D00 */
+/* merge_units: begin std_vector_deleter_cKeyframe_tRGB_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_003F3D00, func_003F43B0, D_004BE120)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cKeyframe_tRGB_dtor, std_vector_deleter_cKeyframe_tRGB_clear, D_004BE120)
 static inline void merge_flush_func_003F3D00(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003F3D00 */
+/* merge_units: end std_vector_deleter_cKeyframe_tRGB_dtor */

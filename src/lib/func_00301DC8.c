@@ -1,6 +1,6 @@
 typedef struct { unsigned int mt[625]; int mti; } MT1DC8;
 extern MT1DC8 D_00490910;
-extern void setNewSeed(unsigned int seed);
+extern void setNewSeed(int seed);
 #define hiBit(u)       ((u) & 0x80000000U)
 #define loBit(u)       ((u) & 0x00000001U)
 #define loBits(u)      ((u) & 0x7FFFFFFFU)

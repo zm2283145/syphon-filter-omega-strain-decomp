@@ -178,7 +178,7 @@ extern void* cSystemContainer_GetSystem(char* a, char* b);
 extern void cGameSound_SetMasterVolume(void* svc, int ch, int v);
 extern void cGameSound_SetPlaybackMode(void* svc, int v);
 extern char* cSFOini_GetKeyValue(char* key);
-extern int String_CompareNoCase(char* a, char* b);
+extern int String_CompareNoCase(const char* a, const char* b);
 extern void* GetMachine(void);
 extern void cMachine_SetVideoMode(void* a, int mode);
 void cGameOptions_Apply(LightCfg_h5* cfg, unsigned int mask)

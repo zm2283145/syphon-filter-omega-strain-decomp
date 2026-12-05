@@ -47,13 +47,13 @@ S00139D30* cLosRequest_cCollisionModelList_Game_ctor(S00139D30* d, S00139D30* s)
 #pragma pop /* merge_units */
 /* merge_units: end func_00139D30 */
 
-/* merge_units: begin func_00139DF0 */
+/* merge_units: begin std_vector_deleter_cCollisionFace_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_destroy_dtor.h"
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
 extern "C" { char D_0049AE20[] = "allocator.hh"; }
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_00139DF0, std_vector_deleter_cCollisionFace_clear, D_0049AE20)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cCollisionFace_dtor, std_vector_deleter_cCollisionFace_clear, D_0049AE20)
 #pragma pop /* merge_units */
-/* merge_units: end func_00139DF0 */
+/* merge_units: end std_vector_deleter_cCollisionFace_dtor */

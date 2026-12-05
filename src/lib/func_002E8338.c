@@ -42,8 +42,8 @@ extern int NetGetClientInfo(unsigned int, unsigned int, Cl **);
 extern void NetSetSessionMasterClientIndex(unsigned int, unsigned int, int, Cl *);
 extern char NetClientIndexToClientIndexPacket(unsigned int);
 extern void NetSendDmeMessage(int, unsigned int, unsigned int, int, int, Msg *);
-extern void ElectSessionMaster(unsigned int, unsigned int, unsigned int, unsigned int);
-extern void AcceptClientIntoGame(unsigned int, unsigned int, unsigned int, unsigned int);
+extern void ElectSessionMaster(int, int, int, int);
+extern void AcceptClientIntoGame(unsigned int, int, int, int);
 extern void *memset(void *, int, unsigned int);
 
 int UpdateClientStatusPacketHandler(unsigned int idx, int a1, unsigned int len, Pkt *p)

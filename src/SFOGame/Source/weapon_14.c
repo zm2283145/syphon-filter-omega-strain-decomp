@@ -188,7 +188,7 @@ extern int strstr(char* a, char* b);
 #if 0 /* merge_units */
 extern void String_CompareNoCase(char* a, char* b);
 #endif /* merge_units */
-int String_CompareNoCase(char* a, char* b); /* merge_units */
+int String_CompareNoCase(const char* a, const char* b); /* merge_units */
 #define String_CompareNoCase(a0, a1) ((void)String_CompareNoCase((a0), (a1))) /* merge_units */
 
 
@@ -268,7 +268,7 @@ extern char D_0053B540[];
 extern char g_AgentPartCache[];
 extern char g_LevelDirName[];
 void* GetMachine(void);
-void cMachine_ShowLoadingScreen(void* app, const char* msg, int z);
+void cMachine_ShowLoadingScreen(void* app, char* msg, int z);
 #if 0 /* merge_units */
 int sprintf(char* buf, const char* fmt, ...);
 #endif /* merge_units */
@@ -302,7 +302,7 @@ void cWeaponDB_LoadWeapon(Db_1457C0* self, int idx, char mode);
 
 
 void gunList_LoadGunInit(Model_1457C0* m, char* name, int idx, int a, int b, int c, int d, int e);
-int String_CompareNoCase(char* a, char* b);
+int String_CompareNoCase(const char* a, const char* b);
 void std_vector_charPtr_push_back_charPR(Vec_1457C0* v, char** s);
 #if 0 /* merge_units */
 int strlen(const char* s);
@@ -311,7 +311,7 @@ int strlen(const char* s);
 
 
 #if 0 /* merge_units */
-char* strstr(char* a, char* b);
+char* strstr(const char* a, const char* b);
 #endif /* merge_units */
 #define strstr(a0, a1) ((char *)strstr((a0), (a1))) /* merge_units */
 

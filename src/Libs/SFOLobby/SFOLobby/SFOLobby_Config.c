@@ -7,7 +7,7 @@
 /* library prototypes shared by the blocks below (C linkage) */
 #include "SFOLobby_helpers.h"
 void *memcpy();
-void *memset(void *, int, int);
+void *memset(void*, int, unsigned int);
 int sprintf(void *, const void *, ...);
 int strlen(const char *);
 

@@ -174,7 +174,7 @@ typedef struct { char pad[0x20]; NetCtx_200 *ctx; } NetObj_200;
 extern void FlushCache(int a);
 extern int sceSifSetDma(NetReq_200 *req, int n);
 extern int sceSifDmaStat(int h);
-extern void printf(const char *s);
+extern void printf(char* s);
 extern void *memcpy(void *d, const void *s, unsigned int n);
 extern int sceBInetIsOpened(NetObj_200 *o, int *out);
 int sceBInetRecv(void *cd, int *buf, NetObj_200 *o, void *dst, int len, int *out)

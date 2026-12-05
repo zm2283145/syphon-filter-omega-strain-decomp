@@ -6,9 +6,9 @@ extern int rt_msg_client_is_valid_connection(O *);
 extern int rt_msg_client_is_valid_channel(P *);
 extern int rt_circ_buf_is_wrapped(void *, unsigned char *);
 extern int rt_circ_buf_normalize_with_buf(void *, int, int);
-extern int rt_circ_buf_get_used_nowrap(void *, unsigned int *);
+extern int rt_circ_buf_get_used_nowrap(void*, int*);
 extern int rt_msg_client_process_message(O *, P *, unsigned char, unsigned int, unsigned short);
-extern int rt_circ_buf_free(void *, unsigned int);
+extern int rt_circ_buf_free(void*, int);
 extern int rt_circ_buf_get_start_used_ptr(void *, unsigned int *);
 extern int rt_msg_client_get_header(unsigned int, H *, unsigned short *);
 int rt_msg_client_process_recv_buf(O *o, P *p)

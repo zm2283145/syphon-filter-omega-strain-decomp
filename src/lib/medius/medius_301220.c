@@ -28,7 +28,7 @@ typedef struct { char pad0[6]; unsigned short h; char pad8[0x18]; char f20[0x48]
 typedef struct { unsigned char type; char pad; unsigned short size; } H;
 extern int rt_msg_client_is_valid_channel(void);
 extern int rt_msg_client_create_send_buf_space(C *, unsigned int);
-extern int rt_msg_client_get_encryption_key(unsigned short, unsigned int *);
+extern int rt_msg_client_get_encryption_key(unsigned short, int*);
 extern int rt_msg_client_get_client_security_mode(void);
 extern int rt_circ_buf_get_start_avail_ptr(void *, unsigned char **);
 extern int rt_msg_set_u2byte(unsigned char *, unsigned int);

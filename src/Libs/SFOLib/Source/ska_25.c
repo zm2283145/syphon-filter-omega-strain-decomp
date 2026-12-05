@@ -386,7 +386,7 @@ float *cQuaternion_Y_void(V4_003B17D0 *q);
 float *cQuaternion_W_void(V4_003B17D0 *q);
 BoneS **std_vector_deleter_cBone_data_void(BoneVec *v);
 void cQuaternion_opSub(V4_003B17D0 *o, V4_003B17D0 *q);
-float func_001E50E0(V4_003B17D0 *a, V4_003B17D0 *b);
+float cVector_DotXYZW(V4_003B17D0 *a, V4_003B17D0 *b);
 int cQuaternion_IsUnitQuatIdentity(V4_003B17D0 *q);
 void cQuaternion_Negate(V4_003B17D0 *q);
 V4_003B17D0 *cQuaternion_opAdd_void(V4_003B17D0 *q);
@@ -554,7 +554,7 @@ void cSkaAnim_ProcessAnimData(float w, StateS *st, ParamS *pr, V4_003B17D0 *q, S
                 }
                 k0 = cSkaAnimDataFrame_ConstIterator_Quaternion(&it0);
                 k1 = cSkaAnimDataFrame_ConstIterator_Quaternion(&it1);
-                if (func_001E50E0(k0, k1) >= 0.0f) {
+                if (cVector_DotXYZW(k0, k1) >= 0.0f) {
                     cSkaAnim_Lerp(st, &rot, k0, cQuaternion_opAdd_void(k1), wt.w);
                 } else {
                     V4_003B17D0 nq;
@@ -621,7 +621,7 @@ void cSkaAnim_ProcessAnimData(float w, StateS *st, ParamS *pr, V4_003B17D0 *q, S
             if (hasR) {
                 V4_003B17D0 *k0 = cSkaAnimDataFrame_ConstIterator_Quaternion(&it0);
                 V4_003B17D0 *k1 = cSkaAnimDataFrame_ConstIterator_Quaternion(&it1);
-                if (func_001E50E0(k0, k1) >= 0.0f) {
+                if (cVector_DotXYZW(k0, k1) >= 0.0f) {
                     cSkaAnim_Lerp(st, &rot, k0, cQuaternion_opAdd_void(k1), wt.w);
                 } else {
                     V4_003B17D0 nq;

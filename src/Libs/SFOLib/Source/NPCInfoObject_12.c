@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00434BE0 */
+/* merge_units: begin cNPCInfoObject_SetInActiveTerrain */
 #pragma push /* merge_units */
 #include "types.h"
 
@@ -36,7 +36,7 @@ extern char D_00582B50;
 
 #pragma push
 #pragma opt_common_subs off
-void func_00434BE0(int d0, char * arg1, signed char arg2) {
+void cNPCInfoObject_SetInActiveTerrain(int d0, char * arg1, signed char arg2) {
     struct { char pad40[8]; char * f48; signed char f4C[4]; int f50[4]; } sl;
     char * temp_s0;
 
@@ -73,9 +73,9 @@ void func_00434BE0(int d0, char * arg1, signed char arg2) {
 #undef EnableIntc /* merge_units */
 static inline void merge_flush_func_00434BE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00434BE0 */
+/* merge_units: end cNPCInfoObject_SetInActiveTerrain */
 
-/* merge_units: begin func_00434D10 */
+/* merge_units: begin cNPCInfoObject_AddPendingOwnership */
 #pragma push /* merge_units */
 #pragma mpwc_relax on
                       
@@ -86,7 +86,7 @@ int std_list_tNPCInfoPtr_push_back(...); /* merge_units */
 
 extern char D_00582B10;
 
-void func_00434D10(int d0, char * arg1) {
+void cNPCInfoObject_AddPendingOwnership(int d0, char * arg1) {
     char * sp3C;
     char * temp_s0;
 
@@ -119,7 +119,7 @@ void func_00434D10(int d0, char * arg1) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00434D10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00434D10 */
+/* merge_units: end cNPCInfoObject_AddPendingOwnership */
 
 /* merge_units: begin func_00434E20 */
 #pragma push /* merge_units */

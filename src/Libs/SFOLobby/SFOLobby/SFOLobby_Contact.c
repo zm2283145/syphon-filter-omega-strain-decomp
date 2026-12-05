@@ -67,7 +67,7 @@ int Libc_Strcpy(char *, char *);
 void SFOLobby_GuiCallback(void * , int, int);
 int SFOLobby_Poll(void * , int, int, int);
 int MediusGetBuddyInvitations(char *, char *);
-void* memset(void *, int, int);
+void* memset(void*, int, unsigned int);
 extern int D_00497890;
 extern char SFOLobby_Callback_GetBuddyInvitations;
 
@@ -111,7 +111,7 @@ char *strncpy(void *, const void *, int);
 
 #include "SFOLobby.h"
 #if 0 /* merge_units */
-extern void Libc_Strcpy(char*, char*);
+extern void Libc_Strcpy(char*, const char*);
 #endif /* merge_units */
 #define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (a1))) /* merge_units */
 
@@ -180,7 +180,7 @@ static inline void merge_flush_func_0044D860(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0044D860 */
 
-/* merge_units: begin func_0044D9C0 */
+/* merge_units: begin SFOLobby_ContactRemoveAgent */
 #pragma push /* merge_units */
 typedef struct {
     char messageId[0x15];
@@ -192,7 +192,7 @@ extern void SFOLobby_Callback_RemoveFromBuddyList();
 
 /* Sends a buddy request for `accountId` (MediusRemoveFromBuddyList, probably MediusRemoveBuddy)
  * and waits for its status reply (SFOLobby_Callback_RemoveFromBuddyList -> reply238Ok). */
-int func_0044D9C0(SFOLobby* o, int accountId) {
+int SFOLobby_ContactRemoveAgent(SFOLobby* o, int accountId) {
     R44D9 rec;
     if (accountId < 0) {
         SFOLobby_SetError(o, 0x29, D_004C0ED0, 0x14C);
@@ -229,7 +229,7 @@ int func_0044D9C0(SFOLobby* o, int accountId) {
 }
 static inline void merge_flush_func_0044D9C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0044D9C0 */
+/* merge_units: end SFOLobby_ContactRemoveAgent */
 
 /* merge_units: begin func_0044DB60 */
 #pragma push /* merge_units */
@@ -266,7 +266,7 @@ int SFOLobby_SetError(SFOLobby* self, int code, char* file, int line);
 
 
 #if 0 /* merge_units */
-void Libc_Strcpy(char* d, char* s);
+void Libc_Strcpy(char* d, const char* s);
 #endif /* merge_units */
 #define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (a1))) /* merge_units */
 

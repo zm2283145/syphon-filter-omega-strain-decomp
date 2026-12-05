@@ -328,16 +328,16 @@ static inline void merge_flush_func_0028ED60(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_0028ED60 */
 
-/* merge_units: begin func_0028EFC0 */
+/* merge_units: begin cArray_charPtr_dtor_void_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_0028EFC0, std_vector_imp_charPtr_1_dtor_void_2)
+DEFINE_BASE_DTOR_CHAIN(cArray_charPtr_dtor_void_3, std_vector_imp_charPtr_1_dtor_void_2)
 static inline void merge_flush_func_0028EFC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0028EFC0 */
+/* merge_units: end cArray_charPtr_dtor_void_3 */
 
 /* merge_units: begin func_0028F020 */
 #pragma push /* merge_units */

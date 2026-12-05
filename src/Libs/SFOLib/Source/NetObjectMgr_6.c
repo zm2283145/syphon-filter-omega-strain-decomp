@@ -171,8 +171,8 @@ int cNPCInfoObject_GetOwner_cObjectIdR(int* shared, const GobjId* id);
 int cNPCInfoObject_GetPrevOwner(int* shared, const GobjId* id);
 void cNetObj_SetOwner(int id, int peer);
 int NetGetMyClientIndex(int* id, int session);
-int cNetObj_GetOwner(unsigned int id);
-void cMessage_ctor_cMessageNameR(void* notice, const void* descriptor);
+int cNetObj_GetOwner(int id);
+void cMessage_ctor_cMessageNameR(void* notice, void* descriptor);
 void QueueMessage_cMessageR_cSystemP_int(void* notice, cGOBJ* object, int flags);
 void* cMessage_dtor(void* notice, short flags);
 int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, const void* notice, int flags, int peer);
@@ -336,7 +336,7 @@ void std_red_black_tree_1_increment(void* iterator);
 void std_tree_pair_int_value_compare_clear_void_2(RbTree* tree);
 void std_tree_pair_short_value_compare_clear(RbTree* tree);
 void std_tree_pair_int_value_compare_clear_void_3(RbTree* tree);
-void func_0042F4D0(RbTree* tree);
+void std_tree_pair_int_value_compare_clear_void_6(RbTree* tree);
 void std_tree_pair_int_value_compare_clear_void_5(RbTree* tree);
 }
 
@@ -394,7 +394,7 @@ extern "C" void cNetObjectMgr_Reset(void)
         }
         std_red_black_tree_1_increment(&reference);
     }
-    func_0042F4D0(&D_00582700);
+    std_tree_pair_int_value_compare_clear_void_6(&D_00582700);
     std_tree_pair_int_value_compare_clear_void_5(&D_00582720);
 }
 #pragma pop /* merge_units */

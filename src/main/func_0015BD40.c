@@ -8,8 +8,8 @@
 
 extern char D_004EA1D0[];
 extern void __destroy_array(int, int, int, int);
-extern int func_0015BD60(int, int);
+extern int cNPC_cActiveSlot_dtor(int, int);
 
 void func_0015BD40(void) {
-    __destroy_array((int)D_004EA1D0, (int)func_0015BD60, 24, 16);
+    __destroy_array((int)D_004EA1D0, (int)cNPC_cActiveSlot_dtor, 24, 16);
 }

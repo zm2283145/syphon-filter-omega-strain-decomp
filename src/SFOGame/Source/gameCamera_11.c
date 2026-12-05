@@ -74,9 +74,9 @@ extern "C" char D_004DA440[];
 extern "C" void cSplinedMotion_cQuaternion_UpdateVelocity();
 extern "C" void cSplinedMotion_cQuaternion_FixUpResultOfSplineEvaluation();
 extern "C" void cSplinedMotion_cQuaternion_UpdateSplinePoints();
-extern "C" void func_0017EE30();
+extern "C" void cSplinedMotion_cQuaternion_dtor();
 extern "C" void cSplinedMotion_cQuaternion_TeleportByDelta();
-void * const D_004DA350[12] = { (void*)0x0, (void*)0x0, (void*)func_0017EE30, (void*)cSplinedMotion_cQuaternion_TeleportByDelta, (void*)0x0, (void*)0x0, (void*)cSplinedMotion_cQuaternion_UpdateSplinePoints, (void*)cSplinedMotion_cQuaternion_FixUpResultOfSplineEvaluation, (void*)cSplinedMotion_cQuaternion_UpdateVelocity, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const D_004DA350[12] = { (void*)0x0, (void*)0x0, (void*)cSplinedMotion_cQuaternion_dtor, (void*)cSplinedMotion_cQuaternion_TeleportByDelta, (void*)0x0, (void*)0x0, (void*)cSplinedMotion_cQuaternion_UpdateSplinePoints, (void*)cSplinedMotion_cQuaternion_FixUpResultOfSplineEvaluation, (void*)cSplinedMotion_cQuaternion_UpdateVelocity, (void*)0x0, (void*)0x0, (void*)0x0 };
 extern "C" VtableChainObject* cSplinedMotion_Vector_dtor(VtableChainObject* self,
                                    short deleteFlag)
 {

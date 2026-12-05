@@ -32,7 +32,7 @@ ret:
     return v0;
 }
 
-int func_0046E728(void) {
+int MediusUtilEventMsgHandler(void) {
     int v0;
     int cond;
 
@@ -606,7 +606,7 @@ extern int MediusUtilUpdateLobbyWorldRequestHandler();
 extern int MediusUtilUpdateLobbyWorldResponseHandler();
 extern int MediusUtilUpdateGameWorldRequestHandler();
 extern int MediusUtilUpdateGameWorldResponseHandler();
-extern int func_0046E728();
+extern int MediusUtilEventMsgHandler();
 extern int MediusUniqueCallbackGetBuddyInvitationsRequestHandler();
 extern int MediusUniqueCallbackGetBuddyInvitationsResponseHandler();
 int RegisterPackets(void)
@@ -880,7 +880,7 @@ int RegisterPackets(void)
     rt_parse_register((int)D_00598820, 4, (int)MediusUniqueCallbackGetLadderStatsWideRequestHandler);
     rt_parse_register((int)D_00598828, 4, (int)MediusUniqueCallbackGetLadderStatsWideResponseHandler);
     rt_parse_register((int)D_00598800, 4, (int)MediusUniqueCallbackLadderList_ExtraInfoRequestHandler);
-    rt_parse_register((int)D_00598910, 4, (int)func_0046E728);
+    rt_parse_register((int)D_00598910, 4, (int)MediusUtilEventMsgHandler);
     return 0;
 }
 /* merge_units: end func_0046E790 */
@@ -905,7 +905,7 @@ int iCreateAndAllocateMessageID(int a, int b, int unused, char* buf)
 /* merge_units: end func_00470120 */
 
 /* merge_units: begin func_00470150 */
-extern char* strncpy(char* d, const char* s, int n);
+extern char* strncpy(char* d, const char* s, unsigned int n);
 extern int atoi(const char* s);
 int iGetMessageIDValues(char* s, char* out, int* a, int* b)
 {

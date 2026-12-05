@@ -139,8 +139,8 @@ int NetIsPeerToPeerHost(unsigned char *out)
 /* merge_units: begin func_002E5770 */
 typedef struct { unsigned char state; char name[0x11]; unsigned short port; int x14[2]; int x1C[2]; } E2E5770;
 extern E2E5770 D_00520358[];
-extern int Libc_Strncmp(char *, char *, int);
-extern void rt_time_elapsed(int *, int *);
+extern int Libc_Strncmp(const char*, const char*, int);
+extern void rt_time_elapsed(int*, unsigned int*);
 void EchoRequestCallback(char *name, unsigned short port)
 {
     unsigned int i;

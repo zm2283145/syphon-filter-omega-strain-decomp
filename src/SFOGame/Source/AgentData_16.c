@@ -934,7 +934,7 @@ extern "C" {
  void std_vector_imp_tAchievement_insert(void*,tAch*,unsigned int,const tAch*);
  void std_vector_eAchievementState_push_back(void*,const eAch*);
  void cArray_eRequirementState_ResizeActual(void*,int,const eReq*);
- void std_vector_charPtr_reserve(void*,unsigned int);
+ void std_vector_charPtr_reserve(void*, int);
 }
 template<>inline void std::__vector_imp<tAch,cAllocator<tAch>,false>::push_back(const tAch& x){std_vector_imp_tAchievement_insert(this,end(),1,&x);}
 template<>inline void std::vector<eAch,cAllocator<eAch> >::push_back(const eAch& x){std_vector_eAchievementState_push_back(this,&x);}

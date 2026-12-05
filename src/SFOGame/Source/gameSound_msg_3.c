@@ -130,7 +130,7 @@ static inline void merge_flush_func_0020ECB0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "queue_two_member_msg.h"
 
-DEFINE_QUEUE_TWO_MEMBER_MSG(cPlaySoundMsg_NetPlaySoundMsgCallback, 0x1D0, func_0020F060, D_004DAE10)
+DEFINE_QUEUE_TWO_MEMBER_MSG(cPlaySoundMsg_NetPlaySoundMsgCallback, 0x1D0, cPlaySoundMsg_ctor_cSndFxR_cVectorR_2, D_004DAE10)
 static inline void merge_flush_func_0020EDD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0020EDD0 */

@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003DD760 */
+/* merge_units: begin cAssocArray_int_cArray_FuncDefPtrPtr_Iterator_ctor */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -14,12 +14,12 @@
 
 #include "types.h"
 
-Word* func_003DD760(Word* dst, Word* src) {
+Word* cAssocArray_int_cArray_FuncDefPtrPtr_Iterator_ctor(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
 
-void func_003DD770(Iter* out, Tree* t) {
+void std_map_int_cArray_FuncDefPtrPtr_cAllocator_pair_end(Iter* out, Tree* t) {
     out->p = &t->header;
 }
 
@@ -28,7 +28,7 @@ int* cArray_intPtr_opIndex_int(PtrVec* v, int i) {
 }
 static inline void merge_flush_func_003DD760(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003DD760 */
+/* merge_units: end cAssocArray_int_cArray_FuncDefPtrPtr_Iterator_ctor */
 
 /* merge_units: begin func_003DD790 */
 #pragma push /* merge_units */

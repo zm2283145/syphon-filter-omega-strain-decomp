@@ -153,13 +153,13 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_L* s);
 float func_0018A2C0(Sel_L* s);
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void* func_001BE5A0(void* p, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void* func_0018A210(void* p, short f);
+void* cSkaAnimEvent_dtor(void* p, short f);
 void cSkaAnimCheckpoints_dtor(void* p, int f);
 X_L* cSkaAnimCheckpoints_ScheduleEvent(X_L* x, Range_L* r, int a, void* b);
 void cSkaAnimEvent_ctor_char_cSystemR(P2_L* p, int a, void* b);
-void func_00191040(Rec_L* d, Range_L* r, P2_L* p);
+void cSkaAnimCheckpoints_cTimedEvent_ctor(Rec_L* d, Range_L* r, P2_L* p);
 void cArray_cTimedEvent_PushBackActual(void* v, Rec_L* r);
 void cSkaAnimCheckpoints_cTimedEvent_dtor(Rec_L* r, int f);
 int cSkaAnimationSet_GetNode_cString16NR(void* lib, Name_L* n);
@@ -250,7 +250,7 @@ static inline float Recip_L(float v) { return v != 0.0f ? 1.0f / v : 3.4028235e3
 
 static inline void XInit_L(X_L* x) { x->kind = 0; cArray_FixedSize_cSkaAnimEvent_7_ctor_void(x->pairs); cArray_cTimedEvent_ctor_void(x->tail); }
 static inline X_L* XSetR_L(X_L* x, int i, int id, void* a, unsigned char k) { Pair_L* p = &x->pairs[i]; p->id = id; p->a = a; x->kind = k; return x; }
-static inline void XDtor_L(X_L* x) { func_001BE5A0(x->tail, 0); __destroy_array(x->pairs, (void*)func_0018A210, 8, 7); }
+static inline void XDtor_L(X_L* x) { std_vector_deleter_cTimedEvent_dtor(x->tail, 0); __destroy_array(x->pairs, (void*)cSkaAnimEvent_dtor, 8, 7); }
 static inline X_L* Set5_L(X_L* x, int a, int b, int c, int d, int e, void* act)
 {
     return XSetR_L(XSetR_L(XSetR_L(XSetR_L(XSetR_L(x, 0, a, act, 1), 1, b, act, 1), 3, c, act, 1), 5, d, act, 1), 6, e, act, 1);
@@ -404,10 +404,10 @@ static inline void AddI_L(X_L* x, Range_L* r, int k, void* a)
     P2_L p;
     Rec_L rec;
     cSkaAnimEvent_ctor_char_cSystemR(&p, k, a);
-    func_00191040(&rec, r, &p);
+    cSkaAnimCheckpoints_cTimedEvent_ctor(&rec, r, &p);
     cArray_cTimedEvent_PushBackActual(x->tail, &rec);
     cSkaAnimCheckpoints_cTimedEvent_dtor(&rec, -1);
-    func_0018A210(&p, -1);
+    cSkaAnimEvent_dtor(&p, -1);
 }
 
 static inline void BindW_L(Act_L* a, void* o, Msg_L* msg, int idx) { Bind_L(a, o, msg, idx); }

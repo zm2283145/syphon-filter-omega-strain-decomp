@@ -1319,7 +1319,7 @@ int SKL_FindPartIndex(App390940* app, char* type);
 
 
 #if 0 /* merge_units */
-int Libc_Strncmp(char* a, char* b, int n);
+int Libc_Strncmp(const char* a, const char* b, int n);
 #endif /* merge_units */
 #define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((const char *)(a0), (const char *)(a1), (a2))) /* merge_units */
 

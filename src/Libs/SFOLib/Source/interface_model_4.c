@@ -240,7 +240,7 @@ typedef struct Node_003EE360 {
 } Node_003EE360;
 int std_list_imp_voidPtr_size(void* obj);
 int cInterfaceModel_IsInstanced(Node_003EE360* self);
-int func_003EE5E0(Node_003EE360* self, Vec4_003EE360* v);
+int cInterfaceModel_SetFilterColor(Node_003EE360* self, Vec4_003EE360* v);
 void cInterfaceModel_FilterChildren(Node_003EE360* self, Vec4_003EE360* v)
 {
     int i;
@@ -262,7 +262,7 @@ void cInterfaceModel_FilterChildren(Node_003EE360* self, Vec4_003EE360* v)
                     d->color.w = v->w;
                     for (k = 0; k < d->count; k++) {
                         if (cInterfaceModel_IsInstanced(d->children[k]) == 0)
-                            func_003EE5E0(d->children[k], v);
+                            cInterfaceModel_SetFilterColor(d->children[k], v);
                     }
                 }
             }

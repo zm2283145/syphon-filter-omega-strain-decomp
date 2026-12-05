@@ -19,7 +19,7 @@
 #pragma cplusplus on
 
 /* Deleting destructor that runs the member destructor. */
-DEFINE_MEMBER_DTOR_CHAIN(cArray_tAchievementInfo_dtor_void_2, func_00299360)
+DEFINE_MEMBER_DTOR_CHAIN(cArray_tAchievementInfo_dtor_void_2, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_002CC0B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002CC0B0 */
@@ -29,12 +29,12 @@ static inline void merge_flush_func_002CC0B0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(std_vector_tAchievementInfo_dtor_void_2, func_00299360)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tAchievementInfo_dtor_void_2, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_002CC120(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002CC120 */
 
-/* merge_units: begin func_002CC180 */
+/* merge_units: begin std_vector_tAchievementInfo_ctor_void_2 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -43,7 +43,7 @@ static inline void merge_flush_func_002CC120(void) {} /* merge_units */
  */
 
 
-Rel* func_002CC180(Rel* r) {
+Rel* std_vector_tAchievementInfo_ctor_void_2(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -51,7 +51,7 @@ Rel* func_002CC180(Rel* r) {
 }
 static inline void merge_flush_func_002CC180(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CC180 */
+/* merge_units: end std_vector_tAchievementInfo_ctor_void_2 */
 
 /* merge_units: begin func_002CC1A0 */
 #pragma push /* merge_units */
@@ -62,7 +62,7 @@ char *strncpy(void *, const void *, int);
 #include "direct_base_dtor.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_DIRECT_BASE_DTOR(std_vector_imp_tAchievementInfo_dtor_void_2, func_00299360)
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_tAchievementInfo_dtor_void_2, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_002CC1A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002CC1A0 */

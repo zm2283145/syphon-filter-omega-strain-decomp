@@ -4,16 +4,16 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00362890 */
+/* merge_units: begin cSkaAnimAnchor_TreeNode_TellNeedToUpdate_2 */
 #pragma push /* merge_units */
 #include "types.h"
 #include "root_mark_dirty_tree.h"
 
 /* Mark a node and its children dirty. */
-DEFINE_ROOT_MARK_DIRTY_TREE(func_00362890)
+DEFINE_ROOT_MARK_DIRTY_TREE(cSkaAnimAnchor_TreeNode_TellNeedToUpdate_2)
 static inline void merge_flush_func_00362890(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00362890 */
+/* merge_units: end cSkaAnimAnchor_TreeNode_TellNeedToUpdate_2 */
 
 /* merge_units: begin func_00362940 */
 #pragma push /* merge_units */
@@ -679,25 +679,25 @@ static inline void merge_flush_func_00363560(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00363560 */
 
-/* merge_units: begin func_003635B0 */
+/* merge_units: begin cSkaSliderValue_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Anim channel destructor, optionally delete. */
-DEFINE_ANIM_CHANNEL_DTOR_DEEP(func_003635B0)
+DEFINE_ANIM_CHANNEL_DTOR_DEEP(cSkaSliderValue_dtor_2)
 static inline void merge_flush_func_003635B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003635B0 */
+/* merge_units: end cSkaSliderValue_dtor_2 */
 
-/* merge_units: begin func_00363620 */
+/* merge_units: begin cSplinedMotion_QuaternionLERP_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Anim channel destructor, optionally delete. */
-DEFINE_ANIM_CHANNEL_DTOR(func_00363620)
+DEFINE_ANIM_CHANNEL_DTOR(cSplinedMotion_QuaternionLERP_dtor)
 static inline void merge_flush_func_00363620(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00363620 */
+/* merge_units: end cSplinedMotion_QuaternionLERP_dtor */
 
 /* merge_units: begin func_00363680 */
 #pragma push /* merge_units */
@@ -767,7 +767,7 @@ static inline void merge_flush_func_003636C0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_003636C0 */
 
-/* merge_units: begin func_00363760 */
+/* merge_units: begin cIkRoutine_dtor_void_2 */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -780,10 +780,10 @@ static inline void merge_flush_func_003636C0(void) {}
 #pragma cplusplus on
 
 /* AnimChannelBase destructor, optionally delete. */
-DEFINE_ANIM_CHANNEL_BASE_DTOR(func_00363760)
+DEFINE_ANIM_CHANNEL_BASE_DTOR(cIkRoutine_dtor_void_2)
 static inline void merge_flush_func_00363760(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00363760 */
+/* merge_units: end cIkRoutine_dtor_void_2 */
 
 /* merge_units: begin func_003637B0 */
 #pragma push /* merge_units */
@@ -852,16 +852,16 @@ static inline void merge_flush_func_003638E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003638E0 */
 
-/* merge_units: begin func_00363930 */
+/* merge_units: begin cArray_cSkeletonBBoxContributionPtr_dtor_5 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_00363930, std_vector_imp_cSkeletonBBoxContributionPtr_1_dtor)
+DEFINE_BASE_DTOR_CHAIN(cArray_cSkeletonBBoxContributionPtr_dtor_5, std_vector_imp_cSkeletonBBoxContributionPtr_1_dtor)
 static inline void merge_flush_func_00363930(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00363930 */
+/* merge_units: end cArray_cSkeletonBBoxContributionPtr_dtor_5 */
 
 /* merge_units: begin func_00363990 */
 #pragma push /* merge_units */

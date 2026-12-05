@@ -30,17 +30,17 @@ static inline void merge_flush_func_002699F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002699F0 */
 
-/* merge_units: begin func_00269B10 */
+/* merge_units: begin String_Dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "stream_string_dtor.h"
 
 /* Destroy a string holder: free heap storage, optionally delete. */
-DEFINE_STREAM_STRING_DTOR(func_00269B10)
+DEFINE_STREAM_STRING_DTOR(String_Dtor_2)
 static inline void merge_flush_func_00269B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00269B10 */
+/* merge_units: end String_Dtor_2 */
 
 /* merge_units: begin func_00269C00 */
 #pragma push /* merge_units */
@@ -55,38 +55,38 @@ static inline void merge_flush_func_00269C00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00269C00 */
 
-/* merge_units: begin func_00269D40 */
+/* merge_units: begin std_list_deleter_voidPtr_erase_listdeleter_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "object_list_erase_one.h"
 
 /* Erase one node from a linked list. */
-DEFINE_OBJECT_LIST_ERASE_ONE(func_00269D40)
+DEFINE_OBJECT_LIST_ERASE_ONE(std_list_deleter_voidPtr_erase_listdeleter_2)
 static inline void merge_flush_func_00269D40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00269D40 */
+/* merge_units: end std_list_deleter_voidPtr_erase_listdeleter_2 */
 
-/* merge_units: begin func_00269E40 */
+/* merge_units: begin std_list_deleter_voidPtr_insert_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "list_insert_before.h"
 
 /* Insert an int value before a list position. */
-DEFINE_LIST_INSERT_BEFORE(func_00269E40)
+DEFINE_LIST_INSERT_BEFORE(std_list_deleter_voidPtr_insert_2)
 static inline void merge_flush_func_00269E40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00269E40 */
+/* merge_units: end std_list_deleter_voidPtr_insert_2 */
 
-/* merge_units: begin func_0026A000 */
+/* merge_units: begin alloc_ptr_node_cAllocator_node_dtor_void_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "ptr4_holder_dtor.h"
 
 /* Free the owned allocation, optionally delete. */
-DEFINE_PTR4_HOLDER_DTOR(func_0026A000, D_0049AE80)
+DEFINE_PTR4_HOLDER_DTOR(alloc_ptr_node_cAllocator_node_dtor_void_7, D_0049AE80)
 static inline void merge_flush_func_0026A000(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0026A000 */
+/* merge_units: end alloc_ptr_node_cAllocator_node_dtor_void_7 */
 
 /* merge_units: begin func_0026A0E0 */
 #pragma push /* merge_units */

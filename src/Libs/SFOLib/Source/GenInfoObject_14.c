@@ -42,7 +42,7 @@ static inline void merge_flush_func_0043A810(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_0043A810 */
 
-/* merge_units: begin func_0043A8B0 */
+/* merge_units: begin cGenInfoObject_CheckForScheduledRequest */
 #pragma push /* merge_units */
 extern unsigned int D_00583910;
 extern int D_005838B8;
@@ -52,7 +52,7 @@ extern unsigned char D_005838A0[4];
 
 extern unsigned int cDME_GetTime(int synchronized);
 extern int NetRequestObjectPrivateOwnership(void* key);
-extern void func_00439390(int peer, void* key, int event);
+extern void cGenInfoObject_GenInfoUpdateCallback(int peer, void* key, int event);
 
 static inline int current_peer(void)
 {
@@ -66,7 +66,7 @@ static inline int current_peer(void)
 }
 
 /* Poll pending session changes at 500-tick intervals. */
-void func_0043A8B0(void)
+void cGenInfoObject_CheckForScheduledRequest(void)
 {
     if (D_00583910 < cDME_GetTime(1)) {
         if (D_005838B8 || D_005838D8 || D_00583900 ||
@@ -80,7 +80,7 @@ void func_0043A8B0(void)
                 NetRequestObjectPrivateOwnership(D_00497578);
             } else {
                 peer = current_peer();
-                func_00439390(peer, D_00497578, -2);
+                cGenInfoObject_GenInfoUpdateCallback(peer, D_00497578, -2);
             }
         }
         D_00583910 = cDME_GetTime(1) + 500;
@@ -89,9 +89,9 @@ void func_0043A8B0(void)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0043A8B0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_0043A8B0 */
+/* merge_units: end cGenInfoObject_CheckForScheduledRequest */
 
-/* merge_units: begin func_0043AA30 */
+/* merge_units: begin cGenInfoObject_NextFrame */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -101,14 +101,14 @@ static inline void merge_flush_func_0043A8B0(void) {}
 
 #include "types.h"
 
-extern void func_0043A8B0(void);
+extern void cGenInfoObject_CheckForScheduledRequest(void);
 
-void func_0043AA30(void) {
-    func_0043A8B0();
+void cGenInfoObject_NextFrame(void) {
+    cGenInfoObject_CheckForScheduledRequest();
 }
 static inline void merge_flush_func_0043AA30(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0043AA30 */
+/* merge_units: end cGenInfoObject_NextFrame */
 
 /* merge_units: begin func_0043AA40 */
 #pragma push /* merge_units */

@@ -216,11 +216,11 @@ extern void* D_00542CD0;
 extern void* D_00542CD8;
 extern VObj_3C2A80* D_00542CE0;
 extern void* D_00542D00;
-void* func_00139DF0(void* p, short f);
+void* std_vector_deleter_cCollisionFace_dtor(void* p, short f);
 void std_vector_deleter_cVector_dtor(void* p, short f);
 void* std_vector_deleter_cCollisionEdge_dtor(void* p, short f);
 }
-static inline void A3_3C2A80(void* p) { if (p) func_00139DF0(p, 0); }
+static inline void A3_3C2A80(void* p) { if (p) std_vector_deleter_cCollisionFace_dtor(p, 0); }
 static inline void A2_3C2A80(void* p) { if (p) A3_3C2A80(p); }
 static inline void A1_3C2A80(void* p) { if (p) A2_3C2A80(p); }
 static inline void B3_3C2A80(void* p) { if (p) std_vector_deleter_cCollisionEdge_dtor(p, 0); }

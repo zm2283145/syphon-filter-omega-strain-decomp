@@ -167,7 +167,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(void*, void*, int);
 extern void* cMessage_dtor(void*, short);
 extern int cWeapon_GetClipAmmo(Wpn*, int);
 extern int cWeapon_ReadyToFire(Wpn*, unsigned char);
-extern void Libc_Strcpy(char*, char*);
+extern void Libc_Strcpy(char*, const char*);
 extern int Libc_Tolower(int);
 extern void cSndFx_ctor_int_charP_cGOBJP_int(void*, int, char*, int, int);
 extern void cPlaySoundMsg_ctor_cSndFxR(void*, void*, Act*);

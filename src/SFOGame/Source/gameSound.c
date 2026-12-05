@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001C61A0 */
+/* merge_units: begin cPauseMusicCB_dtor */
 #pragma push /* merge_units */
 #include "types.h"
 #pragma push
@@ -19,7 +19,7 @@ extern "C" void cPauseMusicCB_Call();
 extern void * const D_004DAC30[];
 extern char D_004D9DE0[];
 }
-extern "C" Vt8Object* func_001C61A0(Vt8Object* self, short deleteFlag)
+extern "C" Vt8Object* cPauseMusicCB_dtor(Vt8Object* self, short deleteFlag)
 {
     if (self) {
         self->vtable = ((char*)D_004DAC30);
@@ -30,11 +30,11 @@ extern "C" Vt8Object* func_001C61A0(Vt8Object* self, short deleteFlag)
     }
     return self;
 }
-void * const D_004DAC30[8] = { (void*)0x0, (void*)0x0, (void*)func_001C61A0, (void*)cCBData_IsReferencing, (void*)cPauseMusicCB_Call, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const D_004DAC30[8] = { (void*)0x0, (void*)0x0, (void*)cPauseMusicCB_dtor, (void*)cCBData_IsReferencing, (void*)cPauseMusicCB_Call, (void*)0x0, (void*)0x0, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001C61A0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_001C61A0 */
+/* merge_units: end cPauseMusicCB_dtor */
 
 /* merge_units: begin func_001C6200 */
 #pragma push /* merge_units */
@@ -55,7 +55,7 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
-extern int nGlobalization_GetStringIndex(char* s);
+extern int nGlobalization_GetStringIndex(const char* s);
 #if 0 /* merge_units */
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_1C6200* m, int b, int c);
 #endif /* merge_units */

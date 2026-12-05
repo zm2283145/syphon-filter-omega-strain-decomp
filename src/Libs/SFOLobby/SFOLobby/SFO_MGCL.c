@@ -61,7 +61,7 @@ extern int D_00585E80;
 extern char D_00585E90[];
 int MGCLUpdate(void);
 #if 0 /* merge_units */
-void Libc_Strcpy(char*, char*);
+void Libc_Strcpy(char*, const char*);
 #endif /* merge_units */
 int Libc_Strcpy(char*, char*); /* merge_units */
 #define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (a1))) /* merge_units */
@@ -183,7 +183,7 @@ void Libc_Strcpy(char*, const char*);
 
 
 void MGCLSetDefaultConnectParams(Conn9C0*);
-int atoi(char*);
+int atoi(const char*);
 void MGCLSetAuthConnectParams(Conn9C0*, int, int, int, void*);
 void KM_GetMediusPublicKey(char*);
 int Medius_ConnectServer(Conn9C0*, int*);

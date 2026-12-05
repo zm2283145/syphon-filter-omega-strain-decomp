@@ -46,7 +46,7 @@ typedef struct { int unk0; int unk4; char pad[4]; unsigned char unkC; char pad2[
 extern int D_004F5480;
 extern int NetRegisterObjectStart(void);
 extern int cPathedGOBJ_RegisterPathedGobj(NetInit* init);
-extern int NetRegisterStructure(int* handle, const char* name, int n);
+extern int NetRegisterStructure(int* handle, char* name, int n);
 extern void NetRegisterRemoteObjectCallback(int handle, void (*a)(), void (*b)(), void (*c)());
 extern void cPathedGOBJ_PathedGobjCreationCallback();
 extern void cPathedGOBJ_PathedGobjUpdateCallback();

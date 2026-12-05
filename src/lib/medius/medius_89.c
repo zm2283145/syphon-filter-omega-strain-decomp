@@ -107,7 +107,7 @@ extern float D_004E1CD0;
 extern void GetFrameSpCBM(void *in, int a, int n, float *out);
 extern void SymWindowSignal(float *a, float *b, float *out, int n);
 extern float DotProd(float *a, float *b, int n);
-extern int func_00323250(void);
+extern int isInVuFftMode(void);
 extern void nvuFftCenter512(float *x, int n, int m, float *a, float *b);
 extern void NellyFftCenter512(float *x, int n, int m, float *a, float *b);
 extern void NellyLDPDA(float *a, float *b, void *out);
@@ -119,7 +119,7 @@ void CoarsePitchAndFrameEnergy(void *in, void *out, float *energy)
     GetFrameSpCBM(in, 0x91, 0x123, buf);
     SymWindowSignal(buf, D_004B3720, buf, 0x123);
     *energy = DotProd(buf, buf, 0x123) * D_004E1CD0;
-    if (func_00323250())
+    if (isInVuFftMode())
         nvuFftCenter512(buf, 0x123, 9, a, b);
     else
         NellyFftCenter512(buf, 0x123, 9, a, b);
@@ -157,7 +157,7 @@ void PitchAdaptiveSpectrum(void* a, void* b, float x, void* c, void* d, int* out
     GetFrameSpCBM(b, n + 0x91, m, buf);
     ScaleVector(buf, m, buf, 2.0f);
     HammingWindowNormSC(buf, m);
-    if (func_00323250())
+    if (isInVuFftMode())
         nvuFftCenter512(buf, m, 9, c, d);
     else
         NellyFftCenter512(buf, m, 9, c, d);

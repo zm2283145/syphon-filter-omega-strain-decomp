@@ -27,7 +27,7 @@ typedef struct {
 extern char D_004AFAA0[];
 extern char D_004AFAA8[];
 int rt_comm_receive(int a, char* b, unsigned short c, unsigned short* out);
-char* strstr(char* s, char* pat);
+char* strstr(const char* s, const char* pat);
 char* strncpy(char* d, const char* s, unsigned int n);
 int func_0030B760(char* buf, SsdpRespHdr* r);
 int func_00310C90(int h, char* p, unsigned short n, int z);

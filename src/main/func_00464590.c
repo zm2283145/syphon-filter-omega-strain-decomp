@@ -6,7 +6,7 @@
 
 #include "types.h"
 
-void func_00464590(PtrVec* a, PtrVec* b) {
+void std_swap_vectordeleterR_vectordeleterR_68(PtrVec* a, PtrVec* b) {
     if (a != b) {
         int t;
         int* p;

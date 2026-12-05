@@ -5,7 +5,7 @@
 /*fc*/
 int opDelete_cSkaPlaybackGroupP_int_bool_charP_etc();             
 void* cMessage_dtor(void* self, short deleteFlag);                         
-int func_00189FD0();                            
+int cArray_cTimedEvent_dtor();                            
 int cArray_FixedSize_cSkaAnimEvent_7_dtor();                            
 int cLList_cSkaPlaybackGroupPtr_dtor();                            
 int opNe_cLListIteratorR_cLListIteratorR_9();                        
@@ -17,7 +17,7 @@ int operator_delete();
 extern char D_004BC528;
 extern char D_004DA930;
 
-char * func_00397400(char * arg0, short arg1) {
+char * cSkaSystem_Request_dtor(char * arg0, short arg1) {
     int sp3C;
     int sp38;
     int temp_a1;
@@ -39,7 +39,7 @@ char * func_00397400(char * arg0, short arg1) {
             cLList_cSkaPlaybackGroupPtr_dtor(arg0 + 0xE8, 0);
         }
         if ((arg0 + 0x94) != 0) {
-            func_00189FD0(arg0 + 0xD0, -1);
+            cArray_cTimedEvent_dtor(arg0 + 0xD0, -1);
             cArray_FixedSize_cSkaAnimEvent_7_dtor(arg0 + 0x98, -1);
         }
         temp_a0 = arg0 + 0x5C;

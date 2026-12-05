@@ -343,7 +343,7 @@ int func_0014D450(int v);
 int func_0014D460(char* a);
 void cObjectId_ctor_cObjectIdR(void* d, void* s);
 void cSkaAnimCheckpoints_dtor(void* p, int f);
-void func_00189FD0(void* p, int f);
+void cArray_cTimedEvent_dtor(void* p, int f);
 void cArray_FixedSize_cSkaAnimEvent_7_dtor(void* p, int f);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
 int cSkaRequestStream_AnimationPacket_GetInstruction(void* s);
@@ -393,10 +393,10 @@ int cSkaSystem_RequestTransition_HasAnim(void* p);
 void cPointer_cSkaNode_ctor_cSkaNodeP(void* p, int v);
 void* cSkaRequestStream_opShl(void* d, void* s);
 void* cSkaTimeSpan_Normalized_ctor_float_bool(void* d, int k, float f);
-void* func_001AE050(void* x, int i, int id, char* a);
+void* cSkaAnimCheckpoints_ActivateCheckpoint(void* x, int i, int id, char* a);
 int func_001AE0B0(char* p, int v);
 int cHuman_CheckState(char* a, int v);
-char* func_001AE140(char* a);
+char* cSKM_GOBJ_GetModel(char* a);
 void MEMCPY16(void* d, void* s, int n);
 int cString16N_3_Empty(void* k);
 void* func_001AE260(int v);
@@ -433,7 +433,7 @@ static inline void QCp(void* d, const void* s) { const void* ss = s; void* dd = 
     }
 typedef struct { unsigned char kind; char pad[3]; char pairs[0x38]; char tail[0x10]; } XS;
 static inline void XInit(XS* x) { x->kind = 0; cArray_FixedSize_cSkaAnimEvent_7_ctor_void(x->pairs); cArray_cTimedEvent_ctor_void(x->tail); }
-static inline void XDtor(XS* x) { func_00189FD0(x->tail, -1); cArray_FixedSize_cSkaAnimEvent_7_dtor(x->pairs, -1); }
+static inline void XDtor(XS* x) { cArray_cTimedEvent_dtor(x->tail, -1); cArray_FixedSize_cSkaAnimEvent_7_dtor(x->pairs, -1); }
 #define FwdMsg(a, m, f) { \
     Ev30 c; \
     char* ep = c.c; \
@@ -807,7 +807,7 @@ static inline void SetLook(char* a, int slot, void* src)
 struct XT {
     unsigned char kind; char pad[3]; char pairs[0x38]; char tail[0x10];
     XT() { XT* q = this; q->kind = 0; cArray_FixedSize_cSkaAnimEvent_7_ctor_void(q->pairs); cArray_cTimedEvent_ctor_void(q->tail); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~XT() { func_00189FD0(tail, -1); cArray_FixedSize_cSkaAnimEvent_7_dtor(pairs, -1); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~XT() { cArray_cTimedEvent_dtor(tail, -1); cArray_FixedSize_cSkaAnimEvent_7_dtor(pairs, -1); }
     XT* p() { return this; }
 };
 struct RT { float x, y, z, w; RT(float f) { cSkaCrossFadeDuration_ctor_float(this, f); } } __attribute__((aligned(16)));
@@ -1405,10 +1405,10 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
         }
         break;
     case 0x3E:
-        { char* o = nGobjManager_LookupGOBJ_cObjectIdR(m + 0x2C); cMan_SetEyeTarget(func_001AE140(a), o); }
+        { char* o = nGobjManager_LookupGOBJ_cObjectIdR(m + 0x2C); cMan_SetEyeTarget(cSKM_GOBJ_GetModel(a), o); }
         break;
     case 0x3F:
-        cMan_SetEyeTarget(func_001AE140(a), 0);
+        cMan_SetEyeTarget(cSKM_GOBJ_GetModel(a), 0);
         break;
     case 0x8:
         if (AI(0x320C) == 0) {
@@ -1451,7 +1451,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                     {
                         V4u b1, b2;
                         char* pv;
-                        PlaySelT2R(a, cSkaAnimCheckpoints_ScheduleEvent(cSkaAnimCheckpoints_ScheduleEvent(func_001AE050(func_001AE050(func_001AE050(func_001AE050(func_001AE050(XT().p(), 0, 1, a), 1, 2, a), 3, 5, a), 5, 6, a), 6, 7, a), cSkaTimeSpan_Normalized_ctor_float_bool(&b1, 0, f21), 3, a), cSkaTimeSpan_Normalized_ctor_float_bool(&b2, 0, f20), 4, a), ((int*)(a + 0x326C))[(unsigned char)kind], 1, pv);
+                        PlaySelT2R(a, cSkaAnimCheckpoints_ScheduleEvent(cSkaAnimCheckpoints_ScheduleEvent(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(XT().p(), 0, 1, a), 1, 2, a), 3, 5, a), 5, 6, a), 6, 7, a), cSkaTimeSpan_Normalized_ctor_float_bool(&b1, 0, f21), 3, a), cSkaTimeSpan_Normalized_ctor_float_bool(&b2, 0, f20), 4, a), ((int*)(a + 0x326C))[(unsigned char)kind], 1, pv);
                     }
                     {
                         PlaySelT(a, XT(), AI(0x326C), 0);
@@ -1521,7 +1521,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
             (((AI(0x320C) == 7 || AI(0x320C) == 8) && cHumanCollisionRoutine_CanClimbUpFromHang(AP(0x3310))) || (!AB(0x14) && IsLoc(a)))) {
             if (g_IsMultiplayer && AB(0x14) && IsLoc(a)) FwdMsg(a, m, 0);
             {
-                PNT(a, KT(D_0049E540), RT(g_DefaultMotionTransition), func_001AE050(func_001AE050(func_001AE050(func_001AE050(func_001AE050(XT().p(), 0, 0x2E, a), 1, 0x2F, a), 3, 0x30, a), 5, 0x31, a), 6, 0x32, a), 1);
+                PNT(a, KT(D_0049E540), RT(g_DefaultMotionTransition), cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(XT().p(), 0, 0x2E, a), 1, 0x2F, a), 3, 0x30, a), 5, 0x31, a), 6, 0x32, a), 1);
             }
             PlaySlot(a, 0);
             APri(a, 1, 1);
@@ -1662,10 +1662,10 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                 }
                 {
                     V4u rr;
-                    PNT(a, KT(D_0049E558), RT(g_DefaultMotionTransition), cSkaAnimCheckpoints_ScheduleEvent(func_001AE050(func_001AE050(func_001AE050(func_001AE050(func_001AE050(XT().p(), 0, 0x71, a), 1, 0x72, a), 3, 0x74, a), 5, 0x75, a), 6, 0x76, a), cSkaTimeSpan_Normalized_ctor_float_float_bool(&rr, 0.12f, 0.12f, 0), 0x73, a), 1);
+                    PNT(a, KT(D_0049E558), RT(g_DefaultMotionTransition), cSkaAnimCheckpoints_ScheduleEvent(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(XT().p(), 0, 0x71, a), 1, 0x72, a), 3, 0x74, a), 5, 0x75, a), 6, 0x76, a), cSkaTimeSpan_Normalized_ctor_float_float_bool(&rr, 0.12f, 0.12f, 0), 0x73, a), 1);
                 }
                 {
-                    PNT(a, KT(D_0049E570), RT(g_DefaultMotionTransition), func_001AE050(func_001AE050(func_001AE050(func_001AE050(func_001AE050(XT().p(), 0, 0x77, a), 1, 0x78, a), 3, 0x79, a), 5, 0x7A, a), 6, 0x7B, a), 0);
+                    PNT(a, KT(D_0049E570), RT(g_DefaultMotionTransition), cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(XT().p(), 0, 0x77, a), 1, 0x78, a), 3, 0x79, a), 5, 0x7A, a), 6, 0x7B, a), 0);
                 }
                 if (g_IsMultiplayer && AB(0x14)) {
                     Ev30 c;
@@ -1725,7 +1725,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                         cMessage_dtor(ep, 0);
                     }
                     {
-                        PNT(a, *(KT*)&k, RT(g_DefaultMotionTransition), func_001AE050(func_001AE050(func_001AE050(func_001AE050(func_001AE050(XT().p(), 0, 0x7C, a), 1, 0x7D, a), 3, 0x7E, a), 5, 0x7F, a), 6, 0x80, a), 1);
+                        PNT(a, *(KT*)&k, RT(g_DefaultMotionTransition), cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(XT().p(), 0, 0x7C, a), 1, 0x7D, a), 3, 0x7E, a), 5, 0x7F, a), 6, 0x80, a), 1);
                     }
                     PlaySlotB(a, 0);
                     done = 1;
@@ -1741,11 +1741,11 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
     case 0x2E:
         if (!((AI(0x324C) >> 5) & 1)) {
             {
-                PNT(a, KT(D_0049E5C8), RT(g_DefaultMotionTransition), func_001AE050(func_001AE050(func_001AE050(func_001AE050(func_001AE050(XT().p(), 0, 0x81, a), 1, 0x82, a), 3, 0x83, a), 5, 0x84, a), 6, 0x85, a), 1);
+                PNT(a, KT(D_0049E5C8), RT(g_DefaultMotionTransition), cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(XT().p(), 0, 0x81, a), 1, 0x82, a), 3, 0x83, a), 5, 0x84, a), 6, 0x85, a), 1);
             }
             {
                 char* c;
-                PNLTr(a, c, KT(D_0049E5E0), RT(g_DefaultMotionTransition), func_001AE050(func_001AE050(func_001AE050(func_001AE050(func_001AE050(XT().p(), 0, 0x86, a), 1, 0x87, a), 3, 0x89, a), 5, 0x88, a), 6, 0x8A, a), 0);
+                PNLTr(a, c, KT(D_0049E5E0), RT(g_DefaultMotionTransition), cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(XT().p(), 0, 0x86, a), 1, 0x87, a), 3, 0x89, a), 5, 0x88, a), 6, 0x8A, a), 0);
             }
         }
         break;
@@ -1766,7 +1766,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                 break;
             }
             {
-                PNT(a, *(KT*)&k1, RT(g_DefaultMotionTransition), func_001AE050(func_001AE050(func_001AE050(func_001AE050(func_001AE050(XT().p(), 0, 0x8B, a), 1, 0x8C, a), 3, 0x8D, a), 5, 0x8E, a), 6, 0x8F, a), 1);
+                PNT(a, *(KT*)&k1, RT(g_DefaultMotionTransition), cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(XT().p(), 0, 0x8B, a), 1, 0x8C, a), 3, 0x8D, a), 5, 0x8E, a), 6, 0x8F, a), 1);
             }
             {
                 PNLT4(a, *(KT*)&k2, RT2(g_DefaultMotionTransition), XT(), 0);

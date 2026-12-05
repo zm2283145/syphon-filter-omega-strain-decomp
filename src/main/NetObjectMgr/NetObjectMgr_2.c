@@ -42,7 +42,7 @@ static inline void merge_flush_func_0042F2C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042F2C0 */
 
-/* merge_units: begin func_0042F4D0 */
+/* merge_units: begin std_tree_pair_int_value_compare_clear_void_6 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -56,7 +56,7 @@ static inline void merge_flush_func_0042F2C0(void) {} /* merge_units */
 extern void std_tree_pair_int_value_compare_destroy_nodeP_3(RbTree* tree, void* node);
 
 /* Clears the tree: erases all nodes from the root down, then resets the header. */
-void func_0042F4D0(RbTree* tree) {
+void std_tree_pair_int_value_compare_clear_void_6(RbTree* tree) {
     if (tree->root != 0) {
         std_tree_pair_int_value_compare_destroy_nodeP_3(tree, tree->root);
         tree->count = 0;
@@ -66,4 +66,4 @@ void func_0042F4D0(RbTree* tree) {
 }
 static inline void merge_flush_func_0042F4D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0042F4D0 */
+/* merge_units: end std_tree_pair_int_value_compare_clear_void_6 */

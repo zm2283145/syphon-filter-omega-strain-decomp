@@ -8,9 +8,9 @@
 extern unsigned int D_0048C450;
 extern int D_00598408;
 extern int NetGetConnInfo(unsigned int, char **);
-extern int NetIGetObject(char **, unsigned int);
+extern int NetIGetObject(unsigned char**, unsigned int);
 extern int RemoteObjectUpdate(int, unsigned int, int);
-extern int SendGroupedFieldUpdate(unsigned int, int, int);
+extern int SendGroupedFieldUpdate(int, int, int);
 extern int NetSendDmeMessage(int, unsigned int, int, int, int, void *);
 
 int NetIReleaseObjectPrivateOwnership(unsigned int id)

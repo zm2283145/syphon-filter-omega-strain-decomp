@@ -21,7 +21,7 @@ static inline void merge_flush_func_002C7C00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002C7C00 */
 
-/* merge_units: begin func_002C7C40 */
+/* merge_units: begin cGameFrontEnd_DisplayLocalizedImage */
 #pragma push /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int sprintf(void *, const void *, ...);
@@ -39,7 +39,7 @@ extern int D_0048C368;
 
 extern char* Loc_GetCurrentLanguageName_Thunk(void);
 extern void cGameFrontEnd_DisplayAndFlushImage(char* s);
-void func_002C7C40(int a, int b)
+void cGameFrontEnd_DisplayLocalizedImage(int a, int b)
 {
     char buf[0x100];
     char* fmt;
@@ -55,7 +55,7 @@ static inline void merge_flush_func_002C7C40(void) {}
 #undef cTimer_GetMillisecondTime /* merge_units */
 #undef D_0048C368 /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C7C40 */
+/* merge_units: end cGameFrontEnd_DisplayLocalizedImage */
 
 /* merge_units: begin func_002C7CB0 */
 #pragma push /* merge_units */

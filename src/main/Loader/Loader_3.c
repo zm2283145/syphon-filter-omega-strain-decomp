@@ -1,13 +1,40 @@
 /*
- * main/Loader: 3 files, 001C4EA0-001C4F20
+ * main/Loader: 4 files, 001C4E40-001C4EA0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_001C4E40 */
+#pragma push /* merge_units */
+#include "types.h"
+typedef struct { int a[3]; unsigned char c; char pad[3]; } E1C4;
+#if 0 /* merge_units */
+extern void std_vector_pod_int_opAssign(E1C4* d, E1C4* s);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct KcWordVec; /* merge_units */
+#pragma pop /* merge_units */
+struct KcWordVec* std_vector_pod_int_opAssign(struct KcWordVec* self, const struct KcWordVec* other); /* merge_units */
+#define std_vector_pod_int_opAssign(a0, a1) ((void)std_vector_pod_int_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
+void std_fill_n_cArray_int_int_fill_n(E1C4* d, int n, E1C4* s)
+{
+    while (n != 0) {
+        std_vector_pod_int_opAssign(d, s);
+        d->c = s->c;
+        n--;
+        d++;
+    }
+}
+#undef std_vector_pod_int_opAssign /* merge_units */
+static inline void merge_flush_func_001C4E40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4E40 */
+
 /* merge_units: begin func_001C4EA0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "types.h"
 #include "keyed_copy.h"
 DEFINE_FLAGGED_COPY_BACKWARD(std_copy_backward_cArray_int_copy_backward, std_vector_pod_int_opAssign)
 static inline void merge_flush_func_001C4EA0(void) {} /* merge_units */

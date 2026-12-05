@@ -41,7 +41,7 @@ extern char* std_basic_string_char_char_traits_char_c_str(void*);
 extern unsigned int strlen(const char*);
 extern char* cMemMan_Allocate(int, int, char*, int);
 extern void cMemMan_Deallocate(int, void*, char*, int);
-extern void Libc_Strcpy(char*, char*);
+extern void Libc_Strcpy(char*, const char*);
 #if 0 /* merge_units */
 extern void GuiWidget_SendMessage(KB_2B2D0*, void*, int, int, char*);
 #endif /* merge_units */

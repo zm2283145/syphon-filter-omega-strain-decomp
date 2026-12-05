@@ -674,7 +674,7 @@ G_002C9510* cDME_GetLobby(void);
 void cDME_StartUpdateThread(void);
 int Gui_Canvas(void);
 void GuiWidget_SendMessage(int a, int b, int c, int d, int e);
-char* strncpy(char* d, const char* s, int n);
+char* strncpy(char* d, const char* s, unsigned int n);
 void* cSystemContainer_GetSystem(void* a, void* b);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
@@ -811,7 +811,7 @@ extern void cGameFrontEnd_CloseZeusHog(void*);
 extern void cUSBKeybd_SetAsciiMode(void*);
 extern unsigned char* cDME_GetLobby(void);
 #if 0 /* merge_units */
-extern char* strncpy(char*, const char*, int);
+extern char* strncpy(char*, const char*, unsigned int);
 #endif /* merge_units */
 #define strncpy(a0, a1, a2) (strncpy((a0), (a1), (a2))) /* merge_units */
 
@@ -933,7 +933,7 @@ static inline void merge_flush_func_002C99F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002C99F0 */
 
-/* merge_units: begin func_002C9A40 */
+/* merge_units: begin cPauseMusicMsg_dtor_2 */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -942,10 +942,10 @@ static inline void merge_flush_func_002C99F0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: restore vtable, run cMessage base, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(func_002C9A40, D_004D97F0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cPauseMusicMsg_dtor_2, D_004D97F0, cMessage_dtor)
 static inline void merge_flush_func_002C9A40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002C9A40 */
+/* merge_units: end cPauseMusicMsg_dtor_2 */
 
 /* merge_units: begin func_002C9AA0 */
 #pragma push /* merge_units */

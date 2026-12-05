@@ -17,7 +17,7 @@ extern void printf(char*);
 #endif /* merge_units */
 int printf(const char*, ...); /* merge_units */
 
-extern void Libc_Strcpy(char*, char*);
+extern void Libc_Strcpy(char*, const char*);
 extern void SyncDCache(int*, char*);
 extern int sceSifCheckStatRpc(char*);
 #if 0 /* merge_units */

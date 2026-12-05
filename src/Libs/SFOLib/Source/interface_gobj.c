@@ -97,7 +97,7 @@ G9B20* cPROJECTED_GOBJ_dtor(G9B20* self, short del)
 #pragma pop /* merge_units */
 /* merge_units: end func_003E93E0 */
 
-/* merge_units: begin func_003E9460 */
+/* merge_units: begin cPROJECTED_GOBJ_UpdatePosition */
 #pragma push /* merge_units */
 #include "v4_asm_copy.h"
 #include "vc_copy.h"
@@ -114,7 +114,7 @@ extern char D_0055A290[];
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma peephole off
-void func_003E9460(S3E9460* s)
+void cPROJECTED_GOBJ_UpdatePosition(S3E9460* s)
 {
     V3E9460 v;
     V3E9460 t;
@@ -139,4 +139,4 @@ void func_003E9460(S3E9460* s)
 }
 #pragma pop
 #pragma pop /* merge_units */
-/* merge_units: end func_003E9460 */
+/* merge_units: end cPROJECTED_GOBJ_UpdatePosition */

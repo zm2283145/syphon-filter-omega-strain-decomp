@@ -346,7 +346,7 @@ extern Game* D_00585E60;
 
 extern void SFOLobbyList_ctor(Slot* slot);
 #if 0 /* merge_units */
-extern void* memset(void* p, int c, int n);
+extern void* memset(void* p, int c, unsigned int n);
 #endif /* merge_units */
 #define memset(a0, a1, a2) ((void *)memset((a0), (a1), (a2))) /* merge_units */
 

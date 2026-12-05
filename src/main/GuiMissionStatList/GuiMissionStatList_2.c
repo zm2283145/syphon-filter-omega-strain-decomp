@@ -41,16 +41,16 @@ static inline void merge_flush_func_00352020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00352020 */
 
-/* merge_units: begin func_00352110 */
+/* merge_units: begin std_basic_string_char_char_traits_char_ctor_basicstringR_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_copy_ctor.h"
 
 /* Copy-construct a string. */
-DEFINE_SHORT_STRING_COPY_CTOR(func_00352110)
+DEFINE_SHORT_STRING_COPY_CTOR(std_basic_string_char_char_traits_char_ctor_basicstringR_6)
 static inline void merge_flush_func_00352110(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00352110 */
+/* merge_units: end std_basic_string_char_char_traits_char_ctor_basicstringR_6 */
 
 /* merge_units: begin func_003521A0 */
 #pragma push /* merge_units */
@@ -61,7 +61,7 @@ struct VRElem20 { float a; float b; unsigned char c; int d; int e; };
 struct V3521A0 { unsigned int cap; unsigned int count; VRElem20* data; };
 extern "C" {
 extern char D_004BABF0[];
-void* opNew_uint_voidP(unsigned int size, void* p);
+void* opNew_uint_voidP(int size, void* p);
 #if 0 /* merge_units */
 void MissionStats_StatsRequirement_ctor(void* dst, const VRElem20* src);
 #endif /* merge_units */

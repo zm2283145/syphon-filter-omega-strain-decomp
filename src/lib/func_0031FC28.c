@@ -2,7 +2,7 @@ extern void *(*D_004E1D3C)(void *p, int c, int n);
 extern float *D_004E1D5C;
 extern float *D_004E1D58;
 extern const float D_004E1D60;
-extern int func_00323250(void);
+extern int isInVuFftMode(void);
 extern void nvuInverseRealFft(float *re, float *im, int n);
 extern void inverseRealFft(float *re, float *im, int n);
 
@@ -41,7 +41,7 @@ void FftSumCosOlAdd(int n, int len, short *out, int unused, float *ola, float *f
             } while (i < n);
         }
     }
-    if (func_00323250())
+    if (isInVuFftMode())
         nvuInverseRealFft(re, im, 512);
     else
         inverseRealFft(re, im, 512);

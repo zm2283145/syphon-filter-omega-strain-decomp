@@ -351,7 +351,7 @@ void cInterfaceModel_Activate(cInterfaceModel* m, int a, int b);
 #define cInterfaceModel_Activate(a0, a1, a2) (cInterfaceModel_Activate((int)(a0), (a1), (a2))) /* merge_units */
 
 cInterfaceModel* cInterfaceModel_GetChild(cInterfaceModel* m, const char* name);
-void func_003EE5E0(cInterfaceModel* m, void* c);
+void cInterfaceModel_SetFilterColor(cInterfaceModel* m, void* c);
 void cInterfaceModel_SetPerspective(cInterfaceModel* m, int on);
 int sprintf(char* buf, const char* fmt, ...);
 cHogFile* cHogList_Open(cHogList& hl, const char* name, int a, int b);
@@ -407,8 +407,8 @@ extern "C" cMap* cMap_ctor(cMap* self, cHogList& hogList, const char* mapFname)
     D_004FFD68 = cInterfaceModel_GetChild(self->mInterface->mModel, D_004A8810);
     D_004FFD78 = cInterfaceModel_GetChild(self->mInterface->mModel, D_004A8830);
     D_004FFD80 = cInterfaceModel_GetChild(self->mInterface->mModel, D_004A8850);
-    func_003EE5E0(D_004FFD78, D_004FF0C0);
-    func_003EE5E0(D_004FFD80, D_004FF0D0);
+    cInterfaceModel_SetFilterColor(D_004FFD78, D_004FF0C0);
+    cInterfaceModel_SetFilterColor(D_004FFD80, D_004FF0D0);
     cInterfaceModel_SetPerspective(D_004FFD70, 1);
     cInterfaceModel_SetPerspective(D_004FFD68, 1);
     cInterfaceModel_SetPerspective(D_004FFD78, 1);

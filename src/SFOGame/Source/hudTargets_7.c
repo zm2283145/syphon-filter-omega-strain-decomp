@@ -115,7 +115,7 @@ extern void cNetObj_SendMessage_int_cMessageR_int_int(int, HudObjMsg_274D40*, in
 
 
 extern char* nGlobalization_GetString_charP(char*);
-extern int nGlobalization_GetStringIndex(char*);
+extern int nGlobalization_GetStringIndex(const char*);
 extern void printf(char*);
 #if 0 /* merge_units */
 extern HudObjGObj_274D40* cGOBJ_SOBJ_convert(int);

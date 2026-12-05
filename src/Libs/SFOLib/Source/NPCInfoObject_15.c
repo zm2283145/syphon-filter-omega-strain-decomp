@@ -133,7 +133,7 @@ void cNPCInfoObject_DisconnectOwner(int self, int key, unsigned char v)
                 r->a6[r->b4] = 0;
                 r->b4 = v;
                 std_list_tNPCInfoPtr_push_back(D_00582B30, &m);
-                func_00434920(self, h);
+                cNPCInfoObject_GetPrivateCopy(self, h);
             }
         }
     }
@@ -184,7 +184,7 @@ NpcInfoRec* cNPCInfoObject_Find(int* key, int* out);
 #endif /* merge_units */
 #define cNPCInfoObject_Find(a0, a1) (cNPCInfoObject_Find((int)(a0), (a1))) /* merge_units */
 
-void func_00434920(int self, int h);
+void cNPCInfoObject_GetPrivateCopy(int self, int h);
 void cNPCInfoObject_AddPendingAdd(int self, NpcInfoMsg* m);
 
 void cNPCInfoObject_Add(int self, int* key, unsigned char v)
@@ -201,11 +201,11 @@ void cNPCInfoObject_Add(int self, int* key, unsigned char v)
         m.key = *key;
         m.b4 = v;
         cNPCInfoObject_AddPendingAdd(self, &m);
-        func_00434920(self, D_00582A78);
-        func_00434920(self, D_00582A80);
-        func_00434920(self, D_00582A88);
-        func_00434920(self, D_00582A90);
-        func_00434920(self, D_00582A98);
+        cNPCInfoObject_GetPrivateCopy(self, D_00582A78);
+        cNPCInfoObject_GetPrivateCopy(self, D_00582A80);
+        cNPCInfoObject_GetPrivateCopy(self, D_00582A88);
+        cNPCInfoObject_GetPrivateCopy(self, D_00582A90);
+        cNPCInfoObject_GetPrivateCopy(self, D_00582A98);
     } else {
         int i = 0;
         NpcInfoRec* r = cNPCInfoObject_Find(key, 0);

@@ -36,7 +36,7 @@ extern void _motionVectors(void *, int *, int *, int *, int, int, int, int, int,
 extern void _motionVector(void *, int *, int *, int, int, int, int, int);
 extern void receiveDataFromIPU(int, int);
 extern void _waitIpuIdle(void *);
-extern void _sendIpuCommand(void *, int);
+extern void _sendIpuCommand(void*, unsigned int);
 
 int _decMB0(void *m, int *macroblock_type, int *motion_type, int *dct_type,
                   int *PMV, int *mvfs, int *dmvector)

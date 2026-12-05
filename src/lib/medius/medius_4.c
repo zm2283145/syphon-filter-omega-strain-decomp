@@ -6,7 +6,7 @@
 
 /* merge_units: begin func_002CEC00 */
 extern char D_0051EFD8[];
-extern char* strncpy(char* d, const char* s, int n);
+extern char* strncpy(char* d, const char* s, unsigned int n);
 void MGCLGetServerSessionKey(char* d)
 {
     if (d != 0)

@@ -152,7 +152,7 @@ extern void cSystem_NetDisable();
 extern void cSystem_NetEnable();
 extern void cSystem_ScriptGetRealObj();
 extern void cSystem_SendCreated();
-extern void func_0015B820();
+extern void cGobjController_UpdateMotion();
 extern void func_002D29C0();
 extern void cNetNPC_GetNextNode();
 extern void cNetNPC_SetDesiredDistance();
@@ -192,7 +192,7 @@ void *D_004DE2A0[140] = {
     &cSystem_NetActivate, &cSystem_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,
     &cSystem_IsDeliverable, &cNPC_getSOBJClassId, &cNPC_ScriptHandleMessage, &cNPC_CriticalNextFrame,
     &cNetNPC_NextFrame, &cNPC_WantsToBeActive, &cNetNPC_Activate, &cNetNPC_Deactivate,
-    &func_0015B820, &cNetNPC_IsPlayer, &cNetNPC_IsNPC, &cNetNPC_IsNetNPC,
+    &cGobjController_UpdateMotion, &cNetNPC_IsPlayer, &cNetNPC_IsNPC, &cNetNPC_IsNetNPC,
     &cGameGobjController_UpdateToHitProbability, &cNetNPC_GetBulletDir, &cNetNPC_Team, &cGameGobjController_Enemy_int,
     &cGameGobjController_Enemy_cGOBJP, &cGameGobjController_GetVelocity, &cNetNPC_NoticeDamage, &cNetNPC_NoticeDeath,
     &cGobjController_CleanUpAfterTeleportationOfGobj, &cNetNPC_DetermineDeathType, &cNetNPC_GetControllerType, &cGameGobjController_SetGobj,

@@ -10,7 +10,7 @@
 extern char D_004BD328[];
 extern void cTimerDisable_ctor(int* g);
 extern void cTimerDisable_dtor(int* g, int del);
-extern void cMemMan_Deallocate(int heap, void* p, const char* file, int line);
+extern void cMemMan_Deallocate(int heap, void* p, char* file, int line);
 void cAllocator_node_deallocate_nodeP_uint_6(void* self, void* p)
 {
     if (p) {
@@ -162,7 +162,7 @@ static inline void merge_flush_func_003D1660(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "loose04_types.h"
 
-extern int sceUsbKbSetCodeType(int, int);
+extern int sceUsbKbSetCodeType(int, unsigned int);
 
 int cUSBKeybd_SetAsciiMode(Unk3D1700* self) {
     int ret = sceUsbKbSetCodeType(0, 1);

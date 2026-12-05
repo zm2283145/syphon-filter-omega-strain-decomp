@@ -9,7 +9,7 @@ typedef struct { int type; int f4; int f8; int pad[7]; } UpnpEnt;
 typedef struct { char pad[0x180]; int h180; UpnpEnt *ent; int count; int f18C; int f190; } UpnpObj;
 typedef struct { char pad[0x40]; char a40[16]; char a50[16]; unsigned short p60; unsigned short p62; } UpnpAddr;
 extern int rt_p2p_get_peer_address(UpnpObj *o, int peer, int mode, char *addr, unsigned short *port);
-extern int Libc_Strncmp(const char *, const char *, unsigned int);
+extern int Libc_Strncmp(const char*, const char*, int);
 
 int rt_p2p_get_peer_by_address(UpnpObj *o, UpnpAddr *a, int *out)
 {

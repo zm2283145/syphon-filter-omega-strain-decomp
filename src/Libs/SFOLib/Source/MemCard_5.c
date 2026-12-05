@@ -16,7 +16,7 @@ typedef struct {
 extern char* D_00494010;
 extern char D_00571C50[];
 extern int sprintf(char*, const char*, ...);
-extern int func_002B5F48(int*, int*);
+extern int sceMc2CheckAsync(int*, int*);
 #if 0 /* merge_units */
 extern void MemCard_MemCardIdle(S40E5D0*);
 #endif /* merge_units */
@@ -42,12 +42,12 @@ extern void MemCard_MemCardRenameMan(S40E5D0*);
 #endif /* merge_units */
 void MemCard_MemCardRenameMan(); /* merge_units */
 
-extern void func_002B50E0(int);
-extern void func_002B53B0(int, char*, int, int, int);
-extern void func_002B5628(int, char*);
+extern void sceMc2FormatAsync(int);
+extern void sceMc2ReadFileAsync(int, char*, int, int, int);
+extern void sceMc2DeleteAsync(int, char*);
 extern void sceMc2GetInfoAsync(int, char*);
 int MemCard_MemCardMain(S40E5D0* s) {
-    s->r = func_002B5F48(&s->x570, &s->res);
+    s->r = sceMc2CheckAsync(&s->x570, &s->res);
     if (s->r == 0) {
         return s->busy ? s->busy : s->state;
     }
@@ -58,7 +58,7 @@ int MemCard_MemCardMain(S40E5D0* s) {
     case 1:
         switch (s->sub) {
         case 0:
-            func_002B50E0(s->ent[0].h);
+            sceMc2FormatAsync(s->ent[0].h);
             s->sub = 1;
             break;
         case 1:
@@ -87,7 +87,7 @@ int MemCard_MemCardMain(S40E5D0* s) {
         switch (s->sub) {
         case 0:
             sprintf(D_00571C50, "/%s/%s", D_00494010, s->ent[s->idx].name);
-            func_002B53B0(s->ent[0].h, D_00571C50, s->arg, 0, s->ent[s->idx].size);
+            sceMc2ReadFileAsync(s->ent[0].h, D_00571C50, s->arg, 0, s->ent[s->idx].size);
             s->sub = 2;
             break;
         case 2:
@@ -116,7 +116,7 @@ int MemCard_MemCardMain(S40E5D0* s) {
         switch (s->sub) {
         case 0:
             sprintf(D_00571C50, "/%s/%s", D_00494010, s->ent[s->idx].name);
-            func_002B5628(s->ent[0].h, D_00571C50);
+            sceMc2DeleteAsync(s->ent[0].h, D_00571C50);
             s->sub = 2;
             break;
         case 2:
@@ -175,13 +175,13 @@ static inline void merge_flush_func_0040E5D0(void) {} /* merge_units */
 /* merge_units: begin func_0040E980 */
 #pragma push /* merge_units */
 extern char D_004BED60[];
-extern void func_002B5490(int, char*, int, int, int);
+extern void sceMc2WriteFileAsync(int, char*, int, int, int);
 
 void MemCard_MemCardUpdateMan(S40E5D0* s) {
     switch (s->sub) {
     case 0:
         sprintf(D_00571C50, D_004BED60, D_00494010, s->ent[s->idx].name);
-        func_002B5490(s->ent[0].h, D_00571C50, s->arg, 0, s->ent[s->idx].size);
+        sceMc2WriteFileAsync(s->ent[0].h, D_00571C50, s->arg, 0, s->ent[s->idx].size);
         s->sub = 2;
         break;
     case 2:
@@ -221,14 +221,14 @@ static inline void merge_flush_func_0040E980(void) {} /* merge_units */
 
 /* merge_units: begin func_0040EAE0 */
 #pragma push /* merge_units */
-extern void func_002B5A08(int, char*, char*);
+extern void sceMc2RenameAsync(int, char*, char*);
 extern char* Libc_Strcpy(char*, const char*);
 
 void MemCard_MemCardRenameMan(S40E5D0* s) {
     switch (s->sub) {
     case 0:
         sprintf(D_00571C50, D_004BED60, D_00494010, s->ent[s->idx].name);
-        func_002B5A08(s->ent[0].h, D_00571C50, s->p57C);
+        sceMc2RenameAsync(s->ent[0].h, D_00571C50, s->p57C);
         s->sub = 1;
         break;
     case 1:
@@ -278,7 +278,7 @@ static inline void merge_flush_func_0040EAE0(void) {} /* merge_units */
 
 /* merge_units: begin func_0040EC80 */
 #pragma push /* merge_units */
-extern void func_002B5570(int);
+extern void sceMc2CreateFileAsync(int);
 
 void MemCard_MemCardWriteMan(S40E5D0* s) {
     char* buf;
@@ -286,7 +286,7 @@ void MemCard_MemCardWriteMan(S40E5D0* s) {
     buf = D_00571C50;
     switch (s->sub) {
     case 0:
-        func_002B5570(s->ent[0].h);
+        sceMc2CreateFileAsync(s->ent[0].h);
         s->sub = 1;
         break;
     case 1:
@@ -319,7 +319,7 @@ void MemCard_MemCardWriteMan(S40E5D0* s) {
             break;
         }
     case 2:
-        func_002B5490(s->ent[0].h, buf, s->arg, 0, s->ent[s->idx].size);
+        sceMc2WriteFileAsync(s->ent[0].h, buf, s->arg, 0, s->ent[s->idx].size);
         s->sub = 3;
         break;
     case 3:
@@ -359,14 +359,14 @@ static inline void merge_flush_func_0040EC80(void) {} /* merge_units */
 
 /* merge_units: begin func_0040EED0 */
 #pragma push /* merge_units */
-extern void func_002B57D0(int, char*);
+extern void sceMc2MkdirAsync(int, char*);
 
 void MemCard_MemCardMakeSFO(S40E5D0* s) {
     char buf[0x80];
     switch (s->sub) {
     case 0:
         sprintf(buf, "/%s", D_00494010);
-        func_002B57D0(s->ent[0].h, buf);
+        sceMc2MkdirAsync(s->ent[0].h, buf);
         s->sub = 1;
         break;
     case 1:
@@ -403,7 +403,7 @@ extern void sceMc2GetInfoAsync(int, int*);
 #define sceMc2GetInfoAsync(a0, a1) (sceMc2GetInfoAsync((a0), (char *)(a1))) /* merge_units */
 
 extern void sceMc2GetDirAsync(int, char*, int, int, void*, int*);
-extern int atoi(char*);
+extern int atoi(const char*);
 
 void MemCard_MemCardIdle(S40E5D0_0040EFA0* s) {
     int i;

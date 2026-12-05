@@ -3,7 +3,7 @@
  * One translation unit (Sony libmc2 fat.o); each `merge_units: begin` block is one function.
  */
 extern char * Libc_Strcpy();
-extern int func_002BC788();
+extern int _sceMcCoreGetConnection();
 int func_002B6318(char* s, char c);
 int isCorrNameSize(char *s);
 int isCorrFname(char* s);
@@ -13,7 +13,7 @@ char *_strtok(char *str, char *delim);
 int _get_dir_nest(char *s);
 int _make_path(int idx, char *path, char *out);
 int _sceMcFatInit(void);
-int func_002B6A00(int idx, int n, int *err);
+int _sceMcFatGetFatClustNum(int idx, int n, int *err);
 int _sceMcFatFlushFatCache(int idx);
 int _sceMcFatReadFatData(int idx, int n, int *err);
 int _sceMcFatGetNextClust(int idx, int n, int *err);
@@ -38,9 +38,9 @@ int _sceMcFatWriteFile(int dev,char *path,char *data,int off,int len);
 int _sceMcFatDeleteFile(int dev, char *path);
 int _sceMcFatChDir(int idx, char *path, char *out);
 int _sceMcFatGetDir();
-int func_002BA6C8(int idx, int path, unsigned short mode);
+int _sceMcFatSetAttr(int idx, int path, unsigned short mode);
 int _sceMcFatRename(int idx, char *path, char *newname);
-int func_002BA950(int a, int b);
+int _sceMcFatGetEntSpace(int a, int b);
 int _sceMcpInit(void);
 /* merge_units: begin func_002B6318 */
 
@@ -91,7 +91,7 @@ int func_002B6448(char *path)
 }
 /* merge_units: end func_002B6448 */
 /* merge_units: begin func_002B6518 */
-extern int Libc_Strncmp(char *a, char *b, int n);
+extern int Libc_Strncmp(const char* a, const char* b, int n);
 int isWildFit(char *s, char *p)
 {
     int q, a, n;
@@ -182,7 +182,7 @@ int _get_dir_nest(char *s)
 /* merge_units: end func_002B67C0 */
 /* merge_units: begin func_002B6808 */
 extern char *strcpy(char *, const char *);
-extern char *Libc_Strcat(char *, char *);
+extern char *Libc_Strcat(char*, const char*);
 typedef struct { char cwd[0x898]; } MC2Port_6808;
 extern MC2Port_6808 D_00513490_6808[] __asm__("D_00513490");
 int _make_path(int idx, char *path, char *out)
@@ -236,20 +236,20 @@ int _sceMcFatInit(void)
     return 1;
 }
 /* merge_units: end func_002B69A0 */
-/* merge_units: begin func_002B6A00 */
+/* merge_units: begin _sceMcFatGetFatClustNum */
 typedef struct { int buf[0x200]; int f800; int f804; char cwd[0x8C]; int f894; } MC2Cache_6A00;
 typedef struct { char pad[0x50]; int ifc[0x4D]; } MC2Super_6A00;
 extern MC2Cache_6A00 D_00512C88_6A00[] __asm__("D_00512C88");
 extern MC2Super_6A00 D_0048BD90_6A00[] __asm__("D_0048BD90");
-extern int func_002BACB8(int, void *, int, int);
-int func_002B6A00(int idx, int n, int *err)
+extern int _sceMcpReadClust(int, void *, int, int);
+int _sceMcFatGetFatClustNum(int idx, int n, int *err)
 {
     MC2Super_6A00 *sb = &D_0048BD90_6A00[idx];
     int hi = n / 0x10000;
     int lo = n / 0x100 - hi * 0x100;
     int v;
     if (D_00512C88_6A00[idx].f804 != hi) {
-        if (!func_002BACB8(idx, D_00512C88_6A00[idx].buf, sb->ifc[hi], 1)) {
+        if (!_sceMcpReadClust(idx, D_00512C88_6A00[idx].buf, sb->ifc[hi], 1)) {
             *err = 0x8101006F;
             return 0;
         }
@@ -263,15 +263,15 @@ int func_002B6A00(int idx, int n, int *err)
     *err = 0;
     return v;
 }
-/* merge_units: end func_002B6A00 */
+/* merge_units: end _sceMcFatGetFatClustNum */
 /* merge_units: begin func_002B6B28 */
 typedef struct { int buf[0x100]; int buf2[0x100]; int f800; int f804; char cwd[0x8C]; int f894; } MC2Cache_6B28;
 extern MC2Cache_6B28 D_00512C88_6B28[] __asm__("D_00512C88");
-extern int func_002BAD00(int, void *, int, int);
+extern int _sceMcpWriteClust(int, void *, int, int);
 int _sceMcFatFlushFatCache(int idx)
 {
     if (D_00512C88_6B28[idx].f800 > 0 && D_00512C88_6B28[idx].f894 == 1) {
-        if (!func_002BAD00(idx, D_00512C88_6B28[idx].buf2, D_00512C88_6B28[idx].f800, 1)) return 0;
+        if (!_sceMcpWriteClust(idx, D_00512C88_6B28[idx].buf2, D_00512C88_6B28[idx].f800, 1)) return 0;
     }
     D_00512C88_6B28[idx].f894 = 0;
     return 1;
@@ -283,7 +283,7 @@ extern MC2Cache_6BB0 D_00512C88_6BB0[] __asm__("D_00512C88");
 int _sceMcFatReadFatData(int idx, int n, int *err)
 {
     int lo = n % 256;
-    int sec = func_002B6A00(idx, n, err);
+    int sec = _sceMcFatGetFatClustNum(idx, n, err);
     if (*err) return 0;
     if (D_00512C88_6BB0[idx].f800 != sec) {
         if (!_sceMcFatFlushFatCache(idx)) {
@@ -291,12 +291,12 @@ int _sceMcFatReadFatData(int idx, int n, int *err)
             return 0;
         }
         if (D_00512C88_6BB0[idx].f800 > 0 && D_00512C88_6BB0[idx].f894 == 1) {
-            if (!func_002BAD00(idx, D_00512C88_6BB0[idx].buf2, sec, 1)) {
+            if (!_sceMcpWriteClust(idx, D_00512C88_6BB0[idx].buf2, sec, 1)) {
                 *err = 0x8101006F;
                 return 0;
             }
         }
-        if (!func_002BACB8(idx, D_00512C88_6BB0[idx].buf2, sec, 1)) {
+        if (!_sceMcpReadClust(idx, D_00512C88_6BB0[idx].buf2, sec, 1)) {
             *err = 0x8101006F;
             return 0;
         }
@@ -322,11 +322,11 @@ extern MC2Cache_6D60 D_00512C88_6D60[] __asm__("D_00512C88");
 int _sceMcFatWriteFatData(int idx, int n, int val, int *err)
 {
     int lo = n % 256;
-    int sec = func_002B6A00(idx, n, err);
+    int sec = _sceMcFatGetFatClustNum(idx, n, err);
     if (*err) return 0;
     if (D_00512C88_6D60[idx].f800 != sec) {
         if (!_sceMcFatFlushFatCache(idx)) { *err = 0x8101006F; return 0; }
-        if (!func_002BACB8(idx, D_00512C88_6D60[idx].buf2, sec, 1)) { *err = 0x8101006F; return 0; }
+        if (!_sceMcpReadClust(idx, D_00512C88_6D60[idx].buf2, sec, 1)) { *err = 0x8101006F; return 0; }
         D_00512C88_6D60[idx].f800 = sec;
     }
     D_00512C88_6D60[idx].buf2[lo] = val;
@@ -384,13 +384,13 @@ int _sceMcFatGetFreeClustSize(int idx, int *err)
 /* merge_units: begin func_002B70C8 */
 typedef struct { char d[0x200]; } MC2Ent_70C8;
 extern MC2Ent_70C8 D_00513DC0_70C8[] __asm__("D_00513DC0");
-extern int func_002BB2D0(int, void *, int, int);
+extern int _sceMcpReadUserClust(int, void *, int, int);
 int _GetEntryByPos(int idx, MC2Ent_70C8 *out, int cl, int n)
 {
     int err = 0;
     for (;;) {
         if (n < 2) {
-            if (!func_002BB2D0(idx, D_00513DC0_70C8, cl, 1)) return 0x8101006F;
+            if (!_sceMcpReadUserClust(idx, D_00513DC0_70C8, cl, 1)) return 0x8101006F;
             *out = D_00513DC0_70C8[n];
             out->d[0x5F] = 0;
             return 0;
@@ -424,7 +424,7 @@ int _fat_chain_trace(int ctx, int id)
 /* merge_units: begin func_002B7308 */
 typedef struct { char pad[0x28]; unsigned short f28; short p; unsigned short f2C; short p2; int f30; } A_7308;
 typedef struct { int a, b, c, d; } M_7308;
-extern int func_002BB970(int, M_7308 *);
+extern int _sceMcCoreSetCardSpec(int, M_7308 *);
 int _reset_problem_patch(int x, A_7308 *a)
 {
     M_7308 m;
@@ -432,7 +432,7 @@ int _reset_problem_patch(int x, A_7308 *a)
     m.b = a->f2C;
     m.c = (a->f30 << 10) / a->f28;
     m.d = 1;
-    return func_002BB970(x, &m);
+    return _sceMcCoreSetCardSpec(x, &m);
 }
 /* merge_units: end func_002B7308 */
 /* merge_units: begin func_002B7360 */
@@ -442,7 +442,7 @@ typedef struct { unsigned short mode; char pad[0x3E]; char name[0x20]; char rest
 typedef struct { int type; int f4; int free; } MC2Info_7360;
 extern MC2Cache_7360 D_00512C88_7360[] __asm__("D_00512C88");
 extern MC2Super_7360 D_0048BD90_7360[] __asm__("D_0048BD90");
-extern int func_002BAA38(int);
+extern int _sceMcpGetCardSpec(int);
 extern int func_002BAA20(int, int *);
 extern int _sceMcpReadSysInfo(int);
 extern void _sceMcCoreWriteBack(int);
@@ -456,13 +456,13 @@ int _sceMcFatGetInfo(int idx, MC2Info_7360 *info)
     int t;
     int cl, cnt, i, lim, n;
 
-    if (!func_002BC788(idx)) return 0x81010013;
+    if (!_sceMcCoreGetConnection(idx)) return 0x81010013;
     if (info) {
         info->f4 = 0;
         info->type = 0;
         info->free = 0;
     }
-    t = func_002BAA38(idx);
+    t = _sceMcpGetCardSpec(idx);
     if (t == 0) return 0x8101006F;
     if (t == 2) D_00512C88_7360[idx].f888 = 1;
     if (D_00512C88_7360[idx].f888) {
@@ -556,13 +556,13 @@ typedef struct { int w[7]; } Magic_7718;
 extern MC2Cache_7718 D_00512C88_7718[] __asm__("D_00512C88");
 extern MC2Super_7718 D_0048BD90_7718[] __asm__("D_0048BD90");
 extern MCEnt_7718 D_00513DC0_7718[] __asm__("D_00513DC0");
-extern int func_002BB3B0(int, int *, int *);
+extern int _sceMcpMakeSpecoutBlock(int, int *, int *);
 extern int func_002BB300(int, int);
 extern int _sceMcCoreReadClock(int, void *);
-extern int func_002BB2E8(int, void *, int, int);
-extern int func_002BAD48(int);
+extern int _sceMcpWriteUserClust(int, void *, int, int);
+extern int _sceMcpFlushCache(int);
 extern int _sceMcpWriteSysInfo(int);
-extern void scePrintf(char *, ...);
+extern void scePrintf(const char*, ...);
 extern void *memset(void *, int, unsigned int);
 static __inline__ int BCD_7718(unsigned int v) { int d = (v >> 4) * 10; return d + (v & 15); }
 int _sceMcFatFormat(int idx)
@@ -574,7 +574,7 @@ int _sceMcFatFormat(int idx)
     MCEnt_7718 *ent;
     int i, j, k, r, cl, fatlen, ifclen, lim, m, n;
 
-    if (!func_002BC788(idx)) return 0x81010013;
+    if (!_sceMcCoreGetConnection(idx)) return 0x81010013;
     D_00512C88_7718[idx].f894 = 0;
     D_00512C88_7718[idx].f800 = -1;
     D_00512C88_7718[idx].f804 = -1;
@@ -584,7 +584,7 @@ int _sceMcFatFormat(int idx)
     if (!_sceMcpReadSysInfo(idx)) goto fail;
     if (Libc_Strncmp(sb->magic, "Sony PS2 Memory Card Format", 0x1B)) {
         for (i = 0; i < 32; i++) sb->bad[i] = -1;
-        if (!func_002BB3B0(idx, info, sb->bad)) goto fail;
+        if (!_sceMcpMakeSpecoutBlock(idx, info, sb->bad)) goto fail;
     }
     memset(sb, 0, 0x28);
     __builtin_memcpy(sb->magic, "Sony PS2 Memory Card Format", 28);
@@ -636,10 +636,10 @@ int _sceMcFatFormat(int idx)
     for (i = 0; i < 256; i++) D_00512C88_7718[idx].buf2[i] = -1;
     for (i = fatlen - 1; i >= 0; i--, cl++) {
         while (func_002BB358(idx, cl)) cl++;
-        if (!func_002BAD00(idx, D_00512C88_7718[idx].buf2, cl, 1)) goto fail;
+        if (!_sceMcpWriteClust(idx, D_00512C88_7718[idx].buf2, cl, 1)) goto fail;
         D_00512C88_7718[idx].buf[j++] = cl;
         if (j >= 0x100 || i == 0) {
-            if (!func_002BAD00(idx, D_00512C88_7718[idx].buf, sb->ifc[k++], 1)) goto fail;
+            if (!_sceMcpWriteClust(idx, D_00512C88_7718[idx].buf, sb->ifc[k++], 1)) goto fail;
             for (j = 0; j < 256; j++) D_00512C88_7718[idx].buf[j] = -1;
             j = 0;
         }
@@ -702,11 +702,11 @@ int _sceMcFatFormat(int idx)
     ent->index = 0;
     ent->f20 = 0;
     __builtin_memcpy(ent->name, "..", 3);
-    r = func_002BB2E8(idx, D_00513DC0_7718, 0, 1);
+    r = _sceMcpWriteUserClust(idx, D_00513DC0_7718, 0, 1);
     if (!r) goto fail;
     _sceMcFatWriteFatData(idx, 0, -1, &err);
     if (err) return err;
-    if (!func_002BAD48(idx)) goto fail;
+    if (!_sceMcpFlushCache(idx)) goto fail;
     if (!_sceMcFatFlushFatCache(idx)) goto fail;
     if (!_sceMcpWriteSysInfo(idx)) {
 fail:
@@ -726,7 +726,7 @@ int _sceMcFatUnFormat(int idx)
 {
     int info[4];
     int i, n;
-    if (!func_002BC788(idx)) return 0x81010013;
+    if (!_sceMcCoreGetConnection(idx)) return 0x81010013;
     if (!func_002BAA20(idx, info)) return 0x8101006F;
     D_00512C88_8070[idx].f894 = 0;
     D_00512C88_8070[idx].f800 = -1;
@@ -744,15 +744,15 @@ int _sceMcFatUnFormat(int idx)
 /* merge_units: begin func_002B8188 */
 typedef struct { int x; char pad[0x894]; } E2B8188_8188;
 extern E2B8188_8188 D_00513514_8188[] __asm__("D_00513514");
-extern int func_002BAA50(int);
+extern int _sceMcpCheckNewCard(int);
 int func_002B8188(int idx, char *path, char *out)
 {
-    if (!func_002BC788()) return 0x81010013;
+    if (!_sceMcCoreGetConnection()) return 0x81010013;
     if (D_00513514_8188[idx].x == 0) return 0x8101006F;
     if (!_make_path(idx, path, out)) return 0x81010016;
     if (!isCorrFname(out)) return 0x81010016;
     if (!isCorrNameSize(out)) return 0x8101005B;
-    return func_002BAA50(idx) ? 0 : 0x8101006F;
+    return _sceMcpCheckNewCard(idx) ? 0 : 0x8101006F;
 }
 /* merge_units: end func_002B8188 */
 /* merge_units: begin func_002B8260 */
@@ -768,7 +768,7 @@ int _SearchEntry(int idx, MC2Dirent_8260 *out, int *pos, char *name, int cl, int
     /* do/while(0) keeps loop.c from moving the return blocks out of the loop */
     do {
     for (;;) {
-        if (!func_002BB2D0(idx, buf, cl, 1)) return 0x8101006F;
+        if (!_sceMcpReadUserClust(idx, buf, cl, 1)) return 0x8101006F;
         e = buf;
         if (first) {
             first = 0;
@@ -865,9 +865,9 @@ int _SetEntryByPos(int idx, MC2Ent_8928 *ent, int cl, int n)
     int err = 0;
     for (;;) {
         if (n < 2) {
-            if (!func_002BB2D0(idx, D_00513DC0_8928, cl, 1)) return 0x8101006F;
+            if (!_sceMcpReadUserClust(idx, D_00513DC0_8928, cl, 1)) return 0x8101006F;
             D_00513DC0_8928[n] = *ent;
-            return func_002BB2E8(idx, D_00513DC0_8928, cl, 1) ? 0 : 0x8101006F;
+            return _sceMcpWriteUserClust(idx, D_00513DC0_8928, cl, 1) ? 0 : 0x8101006F;
         }
         cl = _sceMcFatGetNextClust(idx, cl, &err);
         if (err) return err;
@@ -886,7 +886,7 @@ int _GetFreeEntrySize(int dev, unsigned int cl, int n, int *err)
     for (;;) {
         int i;
         unsigned short *p;
-        if (func_002BB2D0(dev, D_00513DC0_8AE8, cl, 1) == 0) {
+        if (_sceMcpReadUserClust(dev, D_00513DC0_8AE8, cl, 1) == 0) {
             *err = 0x8101006F;
             return -1;
         }
@@ -931,14 +931,14 @@ int _CreateEntry(int dev, MCEnt_8C10 *entry, int cl, int skip, int *err)
     MCEnt_8C10 *p;
     parent.cl = -1;
     for (;;) {
-        if (!func_002BB2D0(dev,D_00513DC0_8C10,cl,1)) { *err=0x8101006f; return -1; }
+        if (!_sceMcpReadUserClust(dev,D_00513DC0_8C10,cl,1)) { *err=0x8101006f; return -1; }
         for (i=0,p=D_00513DC0_8C10;i<2;i++,p++,count++) {
             if ((unsigned short)(p->mode & 1)) {
                 if (!strcmp(p->name.b,".")) parent=*p;
             }
             if (!(p->mode & 0x8000) || skip==0) {
                 *p=*entry;
-                if (!func_002BB2E8(dev,D_00513DC0_8C10,cl,1)) { *err=0x8101006f; return -1; }
+                if (!_sceMcpWriteUserClust(dev,D_00513DC0_8C10,cl,1)) { *err=0x8101006f; return -1; }
                 if (skip) { *err=0; goto success; }
                 pcl = parent.cl;
                 if (pcl == -1) { *err = 0x81019002; return -1; }
@@ -960,7 +960,7 @@ int _CreateEntry(int dev, MCEnt_8C10 *entry, int cl, int skip, int *err)
             p=D_00513DC0_8C10;
             *p=*entry;
             p[1].mode=0;
-            if (!func_002BB2E8(dev,D_00513DC0_8C10,cl,1)) { *err=0x8101006f; return -1; }
+            if (!_sceMcpWriteUserClust(dev,D_00513DC0_8C10,cl,1)) { *err=0x8101006f; return -1; }
             if (parent.cl == -1) return 0x81019002;
             pcl = parent.cl;
         update:
@@ -1073,10 +1073,10 @@ int _sceMcFatCreateFile(int dev,char *path,int mode)
         p->index=0;
         p->f20=0;
         __builtin_memcpy(p->name.b,"..",3);
-        if(!func_002BB2E8(dev,D_00513DC0_9108,ent.cl,1))return 0x8101006f;
+        if(!_sceMcpWriteUserClust(dev,D_00513DC0_9108,ent.cl,1))return 0x8101006f;
     }
     if(!_sceMcFatFlushFatCache(dev))return 0x8101006f;
-    if (func_002BAD48(dev) == 0) return 0x8101006f;
+    if (_sceMcpFlushCache(dev) == 0) return 0x8101006f;
     return err;
 }
 /* merge_units: end func_002B9108 */
@@ -1109,7 +1109,7 @@ int _sceMcFatReadFile(int idx, char *path, char *buf, int off, int len)
     total = len;
     while (len) {
         if (off < 0x400) {
-            err = func_002BB2D0(idx, D_00513DC0_96D0, cl, 1);
+            err = _sceMcpReadUserClust(idx, D_00513DC0_96D0, cl, 1);
             if (!err) return 0x8101006F;
             n = 0x400 - off;
             if (n < len) {
@@ -1193,7 +1193,7 @@ int _sceMcFatWriteFile(int dev,char *path,char *data,int off,int len)
         if(err)return err;
         io=_sceMcFatFlushFatCache(dev);
         if(!io)goto fail;
-        io=func_002BAD48(dev);
+        io=_sceMcpFlushCache(dev);
         if(!io)goto fail;
     }
     p=data;
@@ -1206,14 +1206,14 @@ for (;;) {
             sum=off+len;
             if(sum<0x400) {
                 if(position<st.size) {
-                    io=func_002BB2D0(dev,D_00513DC0_98D0,cl,1);
+                    io=_sceMcpReadUserClust(dev,D_00513DC0_98D0,cl,1);
                     if(!io)goto fail;
                 }
             }
             n=0x400-off;
             if(n<len) {
                 {char *dst=(char*)off; dst+=(unsigned int)cache; memcpy(dst,p,n); }
-                io=func_002BB2E8(dev,cache,cl,1);
+                io=_sceMcpWriteUserClust(dev,cache,cl,1);
                 if(!io)goto fail;
                 p+=n;
                 len=sum-0x400;
@@ -1221,7 +1221,7 @@ for (;;) {
                 off=0;
             } else {
                 {char *dst=(char*)off; dst+=(unsigned int)cache; memcpy(dst,p,len); }
-                io=func_002BB2E8(dev,cache,cl,1);
+                io=_sceMcpWriteUserClust(dev,cache,cl,1);
                 if(!io)goto fail;
                 position+=len;
                 goto finished;
@@ -1245,7 +1245,7 @@ for (;;) {
 finished:
     io=_sceMcFatFlushFatCache(dev);
     if(!io)return 0x8101006f;
-    io=func_002BAD48(dev);
+    io=_sceMcpFlushCache(dev);
     if(!io)return 0x8101006f;
     _sceMcCoreReadClock(dev,rtc);
     st.size=st.size<position?position:st.size;
@@ -1262,7 +1262,7 @@ finished:
 fail:
     return 0x8101006f;
 last:
-    io=func_002BAD48(dev);
+    io=_sceMcpFlushCache(dev);
     return io?total:0x8101006f;
 }
 /* merge_units: end func_002B98D0 */
@@ -1295,7 +1295,7 @@ int _sceMcFatDeleteFile(int dev, char *path)
     st.mode ^= 0x8000;
     err = _SetEntryByPos(dev, &st, parent, index);
     if (err) return err;
-    if (!func_002BAD48(dev)) goto fail;
+    if (!_sceMcpFlushCache(dev)) goto fail;
     { int first = st.cl;
     if (first == -1) return 0;
     cl = first; }
@@ -1311,7 +1311,7 @@ int _sceMcFatDeleteFile(int dev, char *path)
         cl &= 0x7FFFFFFF;
     }
     if (!_sceMcFatFlushFatCache(dev)) goto fail;
-    if (!func_002BAD48(dev)) {
+    if (!_sceMcpFlushCache(dev)) {
 fail:
         return 0x8101006F;
     }
@@ -1366,7 +1366,7 @@ int _sceMcFatGetDir(int dev, char *path, int start, int max, MCDirOut_A220 *out,
     int done = 0;
     int n, i, cl;
 
-    if (!func_002BC788(dev)) return 0x81010013;
+    if (!_sceMcCoreGetConnection(dev)) return 0x81010013;
     if (D_00513514_A220[dev].x == 0) return 0x8101006F;
     if (!_make_path(dev, path, buf) || !strcmp(buf, "/")) return 0x81010016;
     Libc_Strcpy(dir, buf);
@@ -1403,7 +1403,7 @@ int _sceMcFatGetDir(int dev, char *path, int start, int max, MCDirOut_A220 *out,
     start += 2;
     do {
         if (start < 2) {
-            if (!func_002BB2D0(dev, D_00513DC0_A220, cl, 1)) return 0x8101006F;
+            if (!_sceMcpReadUserClust(dev, D_00513DC0_A220, cl, 1)) return 0x8101006F;
             for (i = start; i < 2; i++) {
                 ent = D_00513DC0_A220[i];
                 ent.name[0x1F] = 0;
@@ -1437,9 +1437,9 @@ int _sceMcFatGetDir(int dev, char *path, int start, int max, MCDirOut_A220 *out,
     return 0;
 }
 /* merge_units: end func_002BA220 */
-/* merge_units: begin func_002BA6C8 */
+/* merge_units: begin _sceMcFatSetAttr */
 
-int func_002BA6C8(int idx, int path, unsigned short mode)
+int _sceMcFatSetAttr(int idx, int path, unsigned short mode)
 {
     char name[0x80];
     unsigned short st[0x100];
@@ -1453,9 +1453,9 @@ int func_002BA6C8(int idx, int path, unsigned short mode)
     st[0] = (st[0] & 0xE7F0) | (mode & 0x180F);
     r = _SetEntryByPos(idx, st, x, y);
     if (r) return r;
-    return func_002BAD48(idx) ? 0 : 0x8101006F;
+    return _sceMcpFlushCache(idx) ? 0 : 0x8101006F;
 }
-/* merge_units: end func_002BA6C8 */
+/* merge_units: end _sceMcFatSetAttr */
 /* merge_units: begin func_002BA790 */
 typedef struct { int x; char pad[0x894]; } E2BA790_A790;
 extern E2BA790_A790 D_00513514_A790[] __asm__("D_00513514");
@@ -1466,7 +1466,7 @@ int _sceMcFatRename(int idx, char *path, char *newname)
     char buf[0x80];
     int x, y;
     int r;
-    if (!func_002BC788(idx)) return 0x81010013;
+    if (!_sceMcCoreGetConnection(idx)) return 0x81010013;
     if (D_00513514_A790[idx].x == 0) return 0x8101006F;
     if (!_make_path(idx, path, name)) return 0x81010016;
     if (strchr(newname, '/')) return 0x81010016;
@@ -1483,12 +1483,12 @@ int _sceMcFatRename(int idx, char *path, char *newname)
     Libc_Strcpy((char *)st + 0x40, newname);
     r = _SetEntryByPos(idx, st, x, y);
     if (r) return r;
-    return func_002BAD48(idx) ? 0 : 0x8101006F;
+    return _sceMcpFlushCache(idx) ? 0 : 0x8101006F;
 }
 /* merge_units: end func_002BA790 */
-/* merge_units: begin func_002BA950 */
+/* merge_units: begin _sceMcFatGetEntSpace */
 
-int func_002BA950(int a, int b)
+int _sceMcFatGetEntSpace(int a, int b)
 {
     char buf[0x200];
     char name[0x80];
@@ -1502,7 +1502,7 @@ int func_002BA950(int a, int b)
     v = _GetFreeEntrySize(a, *(int *)(buf + 0x10), *(int *)(buf + 4), &err);
     return err ? err : v;
 }
-/* merge_units: end func_002BA950 */
+/* merge_units: end _sceMcFatGetEntSpace */
 /* merge_units: begin func_002BA9E8 */
 #include "types.h"
 

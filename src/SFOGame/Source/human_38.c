@@ -492,9 +492,9 @@ void operator_delete(void* p);
 
 
 
-void func_001BE690(void* p, int f);
+void std_vector_deleter_cTargetZRotationStackSlot_dtor(void* p, int f);
 }
-static inline void D3_1B5ED0(void* p) { if (p) func_001BE690(p, 0); }
+static inline void D3_1B5ED0(void* p) { if (p) std_vector_deleter_cTargetZRotationStackSlot_dtor(p, 0); }
 static inline void D2_1B5ED0(void* p) { if (p) D3_1B5ED0(p); }
 static inline void D1_1B5ED0(void* p) { if (p) D2_1B5ED0(p); }
 extern "C" void* cHumanMotionParams_cTargetZRotationStack_dtor(void* self, short deleteFlag)
@@ -1074,8 +1074,8 @@ int cHumanMotionParams_PushTargetZRotationOnStack(void*, float, float);
 void cSplinedMotion_float_SetDamp(void*, float);
 void cSplinedMotion_cVector_SetDamp(void*, float);
 void cBitArray_8_ctor(void*, int);
-void func_001B75B0(void*, int);
-void func_001B7580(void*, int);
+void cModeSwitch_33_ctor(void*, int);
+void cBitArray_34_ctor(void*, int);
 void cCollisionModelList_ctor(void*, int*, int*);
 void cActivationTracker_ctor(void*);
 void cCheckpoint_ctor(void*);
@@ -1309,12 +1309,12 @@ extern "C" Act_001B6AB0* cHuman_ctor_cPopulationR_eCharacterType_SKLP_cGenerator
     }
     {
         S320C* p = &a->x320C;
-        func_001B75B0(p->a[0], 0);
-        func_001B75B0(p->a[1], 0);
-        func_001B75B0(p->a[2], 0);
-        func_001B7580(p->b[0], 0);
-        func_001B7580(p->b[1], 0);
-        func_001B7580(p->b[2], 0);
+        cModeSwitch_33_ctor(p->a[0], 0);
+        cModeSwitch_33_ctor(p->a[1], 0);
+        cModeSwitch_33_ctor(p->a[2], 0);
+        cBitArray_34_ctor(p->b[0], 0);
+        cBitArray_34_ctor(p->b[1], 0);
+        cBitArray_34_ctor(p->b[2], 0);
     }
     a->b3260 = 0;
     a->b3268 = 0;

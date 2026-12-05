@@ -73,7 +73,7 @@ extern void setD4_CHCR_void(int);
 #define setD4_CHCR_void(a0) (setD4_CHCR_void((a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void setD3_CHCR(int);
+extern void setD3_CHCR(unsigned int);
 #endif /* merge_units */
 #define setD3_CHCR(a0) (setD3_CHCR((unsigned int)(a0))) /* merge_units */
 void sceIpuStopDMA(unsigned int *o)
@@ -103,7 +103,7 @@ extern void setD3_CHCR(unsigned int);
 #define setD3_CHCR(a0) (setD3_CHCR((a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void setD4_CHCR_void(unsigned int);
+extern void setD4_CHCR_void(int);
 #endif /* merge_units */
 #define setD4_CHCR_void(a0) (setD4_CHCR_void((int)(a0))) /* merge_units */
 

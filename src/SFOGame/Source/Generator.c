@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0021C180 */
+/* merge_units: begin std_vector_deleter_cSafePtr_cGOBJ_clear */
 #pragma push /* merge_units */
 /*
  * Matched functions from GameGOBJ.cc (byte-identical with the retail executable).
@@ -12,12 +12,12 @@
 
 #include "gobj_types.h"
 
-void func_0021C180(PtrVec* v) {
+void std_vector_deleter_cSafePtr_cGOBJ_clear(PtrVec* v) {
     v->count = 0;
 }
 static inline void merge_flush_func_0021C180(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0021C180 */
+/* merge_units: end std_vector_deleter_cSafePtr_cGOBJ_clear */
 
 /* merge_units: begin func_0021C190 */
 #pragma push /* merge_units */

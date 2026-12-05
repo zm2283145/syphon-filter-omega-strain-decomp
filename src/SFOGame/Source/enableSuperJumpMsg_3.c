@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00326C00 */
+/* merge_units: begin cEnableSuperJumpMsg_NetReceive */
 #pragma push /* merge_units */
 #include "types.h"
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -18,7 +18,7 @@ extern char D_004DE6F0;
 extern signed char *D_005061D0;
 extern char D_0052AF10;
 
-void func_00326C00(int arg0) {
+void cEnableSuperJumpMsg_NetReceive(int arg0) {
     struct { char * f20[8]; signed char f40[4]; signed char f44[12]; } sl;
     signed char temp_v1;
 
@@ -36,7 +36,7 @@ void func_00326C00(int arg0) {
 }
 static inline void merge_flush_func_00326C00(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00326C00 */
+/* merge_units: end cEnableSuperJumpMsg_NetReceive */
 
 /* merge_units: begin func_00326C90 */
 #pragma push /* merge_units */

@@ -265,9 +265,9 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_L* s);
 float func_0018A2C0(Sel_L* s);
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void* func_001BE5A0(void* p, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void* func_0018A210(void* p, short f);
+void* cSkaAnimEvent_dtor(void* p, short f);
 void cHuman_ResetAnimationSliderValuesToDefaults(Npc* a);
 }
 
@@ -400,11 +400,11 @@ static inline float GetZ(V4* v) { return v->z; }
 static inline float H180(V4* v) { return Libc_Atan2f(GetY(v), GetX(v)); }
 static inline float H170(float* v) { return Libc_Atan2f(-v[0], v[1]); }
 static inline X_L* XInit_L(X_L* x) { X_L* px = x; px->kind = 0; cArray_FixedSize_cSkaAnimEvent_7_ctor_void(px->pairs); cArray_cTimedEvent_ctor_void(px->tail); return px; }
-static inline void XDtor_L(X_L* x) { func_001BE5A0(x->tail, 0); __destroy_array(x->pairs, (void*)func_0018A210, 8, 7); }
+static inline void XDtor_L(X_L* x) { std_vector_deleter_cTimedEvent_dtor(x->tail, 0); __destroy_array(x->pairs, (void*)cSkaAnimEvent_dtor, 8, 7); }
 static inline void XDtorN_L(X_L* p) {
     void* t = p->tail;
-    if (t) { if (t) { if (t) func_001BE5A0(t, 0); } }
-    if (p->pairs) __destroy_array(p->pairs, (void*)func_0018A210, 8, 7);
+    if (t) { if (t) { if (t) std_vector_deleter_cTimedEvent_dtor(t, 0); } }
+    if (p->pairs) __destroy_array(p->pairs, (void*)cSkaAnimEvent_dtor, 8, 7);
 }
 static inline void SelAuto_L(Sel_L* s, int v, X_L* x) { s->mode = 2; cString16N_3_ctor_void(s->sub); s->f44 = v; s->f48 = 3; cSkaAnimCheckpoints_ctor_cSkaAnimCheckpointsR(&s->x, x); }
 static inline void Install_L(Npc* a, Sel_L* sel)

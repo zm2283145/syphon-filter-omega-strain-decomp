@@ -18,7 +18,7 @@
 
 extern OwnedVec* std_vector_imp_cKeyframe_float_ctor(OwnedVec* v);
 extern int func_003F24A0(RawVec* v, char* pos, int n, int value);
-extern int func_003F29B0(int a0, int a1);
+extern int std_vector_cKeyframe_float_reserve(int a0, int a1);
 
 /* push_back on a vector of 8-byte elements. */
 int cArray_cKeyframe_float_PushBackActual(RawVec* v, int value) {
@@ -26,7 +26,7 @@ int cArray_cKeyframe_float_PushBackActual(RawVec* v, int value) {
 }
 
 int cArray_cKeyframe_float_ReserveActual(int a0, int a1) {
-    return func_003F29B0(a0, a1);
+    return std_vector_cKeyframe_float_reserve(a0, a1);
 }
 
 OwnedVec* cArray_cKeyframe_float_ctor(OwnedVec* v) {
@@ -43,7 +43,7 @@ static inline void merge_flush_func_003F1860(void) {}
 #pragma push /* merge_units */
 extern OwnedVec* std_vector_imp_cKeyframe_tRGB_ctor(OwnedVec* v);
 extern int func_003F3370(RawVec* v, char* pos, int n, int value);
-extern int func_003F3900(int a0, int a1);
+extern int std_vector_cKeyframe_tRGB_reserve(int a0, int a1);
 
 /* Clears the three vector words. */
 OwnedVec* std_vector_imp_cKeyframe_float_ctor(OwnedVec* v) {
@@ -59,7 +59,7 @@ int cArray_cKeyframe_tRGB_PushBackActual(RawVec* v, int value) {
 }
 
 int cArray_cKeyframe_tRGB_ReserveActual(int a0, int a1) {
-    return func_003F3900(a0, a1);
+    return std_vector_cKeyframe_tRGB_reserve(a0, a1);
 }
 
 OwnedVec* cArray_cKeyframe_tRGB_ctor(OwnedVec* v) {
@@ -109,8 +109,8 @@ extern EVec* std_vector_cKeyframe_cXyz_ctor(EVec* v);
 #endif /* merge_units */
 OwnedVec * std_vector_cKeyframe_cXyz_ctor(); /* merge_units */
 
-extern void func_003F3150(EVec* v, int n);
-extern FloatVec3* func_003F3DF0(FloatVec3* dst, float** cursor);
+extern void std_vector_cKeyframe_cXyz_reserve(EVec* v, int n);
+extern FloatVec3* cKeyframe_cXyz_ctor(FloatVec3* dst, float** cursor);
 extern int func_003F2BC0(EVec* v, FloatVec3* pos, int n, FloatVec3* val);
 IfModelList* cKeyframeAnimation_cXyz_ctor(IfModelList* self, int a, float** cursor)
 {
@@ -131,10 +131,10 @@ IfModelList* cKeyframeAnimation_cXyz_ctor(IfModelList* self, int a, float** curs
     v->unk0C = 1;
     n = *(int*)*cursor;
     *cursor = *cursor + 1;
-    func_003F3150(v, n);
+    std_vector_cKeyframe_cXyz_reserve(v, n);
     for (i = 0; i < n; i++) {
         FloatVec3 tmp;
-        func_003F3DF0(&tmp, cursor);
+        cKeyframe_cXyz_ctor(&tmp, cursor);
         func_003F2BC0(&self->vec, self->vec.data + self->vec.count, 1, &tmp);
     }
     return self;
@@ -221,9 +221,9 @@ static inline void merge_flush_func_003F1BF0(void) {} /* merge_units */
 
 /* merge_units: begin func_003F1C60 */
 #pragma push /* merge_units */
-extern void func_003F1E10(char* self, int value);
-extern int* func_003F1E20(PtrVec* v, int i);
-extern int func_003F1E30(PtrVec* v);
+extern void cKeyframeAnimation_cXyz_UpdateOutputLocation(char* self, int value);
+extern int* cArray_cAnimatorPtr_opIndex(PtrVec* v, int i);
+extern int cArray_cAnimatorPtr_Size(PtrVec* v);
 
 typedef struct Elem3C60 {
     char pad[0x18];
@@ -258,10 +258,10 @@ void PatchAnimation(Model3C60* self, RawVec* types)
         case 0: {
             Elem3C60* e = (Elem3C60*)*p;
             V12_3C60* d = self->dst;
-            int n = func_003F1E30(&e->items);
+            int n = cArray_cAnimatorPtr_Size(&e->items);
             int j;
             for (j = 0; j < n; j++) {
-                func_003F1E10((char*)*func_003F1E20(&e->items, j), (int)d++);
+                cKeyframeAnimation_cXyz_UpdateOutputLocation((char*)*cArray_cAnimatorPtr_opIndex(&e->items, j), (int)d++);
             }
             break;
         }
@@ -281,21 +281,21 @@ static inline void merge_flush_func_003F1C60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F1C60 */
 
-/* merge_units: begin func_003F1E10 */
+/* merge_units: begin cKeyframeAnimation_cXyz_UpdateOutputLocation */
 #pragma push /* merge_units */
 /* Setter for field +0x1C. */
-void func_003F1E10(char* self, int value) {
+void cKeyframeAnimation_cXyz_UpdateOutputLocation(char* self, int value) {
     *(int*)(self + 0x1C) = value;
 }
 
-int* func_003F1E20(PtrVec* v, int i) {
+int* cArray_cAnimatorPtr_opIndex(PtrVec* v, int i) {
     return v->data + i;
 }
 
 /* Getter for field +0x04 (vector count). */
-int func_003F1E30(PtrVec* v) {
+int cArray_cAnimatorPtr_Size(PtrVec* v) {
     return v->count;
 }
 static inline void merge_flush_func_003F1E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003F1E10 */
+/* merge_units: end cKeyframeAnimation_cXyz_UpdateOutputLocation */

@@ -34,7 +34,7 @@ extern "C" {
 extern char D_004BD3B0[];
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 int strlen(const char* s);
-void* memcpy(void* d, const void* s, int n);
+void* memcpy(void* d, const void* s, unsigned int n);
 char* strrchr(const char* s, int c);
 }
 struct EItem { int value; char* name; char* full; };

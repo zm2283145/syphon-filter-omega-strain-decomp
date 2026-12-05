@@ -42,12 +42,12 @@ void opDelete_MissionStatsP_int_bool_charP_etc(void* allocation, int pool, int d
 #pragma pop /* merge_units */
 /* merge_units: end func_00351430 */
 
-/* merge_units: begin func_00351520 */
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_12 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_00351520)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_12)
 #pragma pop /* merge_units */
-/* merge_units: end func_00351520 */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_12 */

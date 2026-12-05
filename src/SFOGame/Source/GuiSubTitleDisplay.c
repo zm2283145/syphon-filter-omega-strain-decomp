@@ -122,7 +122,7 @@ void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12(voi
 #define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12(a0) ((SNode *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12((void *)(a0))) /* merge_units */
 
 
-char* strncpy(char* d, const char* s, int n);
+char* strncpy(char* d, const char* s, unsigned int n);
 int cFont_GetCharH(int font);
 void TextObj_Draw(TextPos* o);
 void cTextArea_SetColor(TextPos* o, V4S* c);

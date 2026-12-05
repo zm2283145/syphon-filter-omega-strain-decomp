@@ -97,7 +97,7 @@ cVector* cVector_Normalize_floatR(cVector* v, float* len);
 void cVector_ctor_cVectorR(cVector* d, cVector* s);
 float cVector_X_void(cVector* v);
 float cVector_Y_void(cVector* v);
-float cVector_Z_void(cVector* v);
+float cVector_Z_void(const cVector* v);
 float SQUARE(float);
 float CLAMP_LOW(float, float);
 float SQRT(float);

@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002181C0 */
+/* merge_units: begin std_vector_cQuaternion_opIndex_uint */
 #pragma push /* merge_units */
 /*
  * Matched functions from GameGOBJ.cc (byte-identical with the retail executable).
@@ -12,7 +12,7 @@
 
 #include "gobj_types.h"
 
-Elem16* func_002181C0(Elem16Vec* v, int i) {
+Elem16* std_vector_cQuaternion_opIndex_uint(Elem16Vec* v, int i) {
     return &v->data[i];
 }
 
@@ -29,7 +29,7 @@ int func_002181F0(PtrVec* v) {
 }
 static inline void merge_flush_func_002181C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002181C0 */
+/* merge_units: end std_vector_cQuaternion_opIndex_uint */
 
 /* merge_units: begin func_00218200 */
 #pragma push /* merge_units */
@@ -92,10 +92,10 @@ void* cMatrix_GetUnit();
 void* cMatrix_ctor_cMatrixR_cVectorR(void* d, void* r, void* t);
 V cVector_Copy_WSet0(const V& v);
 int* std_vector_cGOBJPtr_opIndex(PtrVec* v, int i);
-void func_002186A0(PHVec* v);
+void cArray_cSafePtr_cGOBJ_PopBack(PHVec* v);
 PHandle* cSafePtr_cGOBJ_opAssign_cSafePtrR(PHandle* d, PHandle* s);
 PHandle* func_002186D0(PHVec* v, int i);
-int func_002186E0(PHVec* v);
+int cArray_cSafePtr_cGOBJ_Size(PHVec* v);
 void cPathedGOBJ_TransformAttached(PathObj* self, M m, int msg);
 }
 static inline int IsNullNV(void* p) { return (p != 0) ^ 1; }
@@ -108,11 +108,11 @@ static inline void* KidAt(PtrVec* v, int i) { return (void*)(*KData(v))[i]; }
 static inline void SetPose1(void* d, void* r, const V& p) { SetPose(d, r, p); }
 static inline void Erase(PHVec* v, int i)
 {
-    int n = func_002186E0(v);
+    int n = cArray_cSafePtr_cGOBJ_Size(v);
     if (i >= 0 && i < n) {
         for (int j = i + 1; j < n; j++)
             cSafePtr_cGOBJ_opAssign_cSafePtrR(func_002186D0(v, j - 1), func_002186D0(v, j));
-        func_002186A0(v);
+        cArray_cSafePtr_cGOBJ_PopBack(v);
     }
 }
 

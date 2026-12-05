@@ -17,7 +17,7 @@ Raw_8980 std_list_deleter_voidPtr_begin_void(void*);
 Raw_8980 std_list_GuiWidgetPtr_end(void*);
 void std_list_GuiWidgetPtr_generic_iterator_ctor(char**, const Raw_8980&);
 void cLListIterator_GuiWidgetPtr_ctor_listR(char**, const Raw_8980&);
-int String_CompareNoCase(char*, char*);
+int String_CompareNoCase(const char*, const char*);
 }
 #pragma opt_common_subs off
 extern "C" Obj_8980* GuiManager_FindOpenGui(char* self, char* name) {

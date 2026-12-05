@@ -166,7 +166,7 @@ static inline void merge_flush_func_003F4360(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F4360 */
 
-/* merge_units: begin func_003F4390 */
+/* merge_units: begin std_vector_deleter_cKeyframe_float_clear */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -175,20 +175,20 @@ static inline void merge_flush_func_003F4360(void) {} /* merge_units */
  */
 
 
-void func_003F4390(char* self) {
+void std_vector_deleter_cKeyframe_float_clear(char* self) {
     *(int*)(self + 4) = 0;
 }
 
-void func_003F43A0(char* self) {
+void std_vector_deleter_cKeyframe_cXyz_clear(char* self) {
     *(int*)(self + 4) = 0;
 }
 
-void func_003F43B0(char* self) {
+void std_vector_deleter_cKeyframe_tRGB_clear(char* self) {
     *(int*)(self + 4) = 0;
 }
 static inline void merge_flush_func_003F4390(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003F4390 */
+/* merge_units: end std_vector_deleter_cKeyframe_float_clear */
 
 /* merge_units: begin func_003F43C0 */
 #pragma push /* merge_units */

@@ -29,16 +29,16 @@ static inline void merge_flush_func_00298C80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00298C80 */
 
-/* merge_units: begin func_00298DB0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_00298DB0)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_10)
 static inline void merge_flush_func_00298DB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00298DB0 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_10 */
 
 /* merge_units: begin func_00298E40 */
 #pragma push /* merge_units */
@@ -51,17 +51,17 @@ static inline void merge_flush_func_00298E40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00298E40 */
 
-/* merge_units: begin func_00299180 */
+/* merge_units: begin String_Dtor_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "stream_string_dtor.h"
 
 /* Destroy a string holder: free heap storage, optionally delete. */
-DEFINE_STREAM_STRING_DTOR(func_00299180)
+DEFINE_STREAM_STRING_DTOR(String_Dtor_4)
 static inline void merge_flush_func_00299180(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00299180 */
+/* merge_units: end String_Dtor_4 */
 
 /* merge_units: begin GuiGameOptions_299270 */
 #pragma push /* merge_units */
@@ -70,29 +70,29 @@ static inline void merge_flush_func_00299180(void) {} /* merge_units */
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
 extern "C" { char D_004AA5C8[] = "allocator.hh"; }
-DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_tRequirementInfo_dtor, func_00299500, D_004AA5C8)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_tRequirementInfo_dtor, std_vector_deleter_tRequirementInfo_clear_void, D_004AA5C8)
 static inline void merge_flush_GuiGameOptions_299270(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiGameOptions_299270 */
 
-/* merge_units: begin func_00299360 */
+/* merge_units: begin std_vector_deleter_tAchievementInfo_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
 extern "C" { char D_004AA5B8[] = "allocator.hh"; }
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_00299360, std_vector_deleter_tAchievementInfo_clear, D_004AA5B8)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_tAchievementInfo_dtor, std_vector_deleter_tAchievementInfo_clear, D_004AA5B8)
 static inline void merge_flush_func_00299360(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00299360 */
+/* merge_units: end std_vector_deleter_tAchievementInfo_dtor */
 
-/* merge_units: begin func_00299450 */
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_11 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_00299450)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_11)
 static inline void merge_flush_func_00299450(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00299450 */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_11 */

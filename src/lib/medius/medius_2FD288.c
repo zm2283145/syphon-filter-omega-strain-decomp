@@ -120,7 +120,7 @@ extern int rt_msg_client_get_valid_connection(unsigned short, char **);
 #endif /* merge_units */
 #define rt_msg_client_get_valid_connection(a0, a1) (rt_msg_client_get_valid_connection((a0), (O * *)(a1))) /* merge_units */
 
-extern void Libc_Strcpy(char *, char *);
+extern void Libc_Strcpy(char*, const char*);
 int rt_msg_client_iget_connection_ip(unsigned short id, char *dst)
 {
     char *p = 0;

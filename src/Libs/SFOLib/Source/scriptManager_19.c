@@ -194,8 +194,8 @@ void cMemMan_Deallocate(int, void*, char*, int);
 void cTimerDisable_dtor(G_E2150* g, int f);
 void cTimerDisable_ctor(G_E2150* g);
 void Script_ClearSchedules_3DFB20(void);
-void func_003E2640(It_E2150*, void*);
-void func_003E2630(It_E2150*, void*);
+void std_tree_pair_int_value_compare_cAllocator_pair_begin_void(It_E2150*, void*);
+void std_tree_pair_int_value_compare_cAllocator_pair_end_void(It_E2150*, void*);
 void std_red_black_tree_1_increment(It_E2150*);
 void cArray_FuncDefPtr_dtor(void*, int);
 void cAssocArray_int_cArray_FuncDefPtrPtr_dtor(void*, int);
@@ -245,14 +245,14 @@ extern "C" void cScriptInterpreter_Reset(Mgr_E2150* m)
     Script_ClearSchedules_3DFB20();
     {
         It_E2150 t1;
-        func_003E2640(&t1, m->map);
+        std_tree_pair_int_value_compare_cAllocator_pair_begin_void(&t1, m->map);
         it = t1;
     }
     {
         It_E2150 end;
         {
             It_E2150 t2;
-            func_003E2630(&t2, m->map);
+            std_tree_pair_int_value_compare_cAllocator_pair_end_void(&t2, m->map);
             end = t2;
         }
         while (PNe_E2150(it.p, end.p)) {

@@ -1,6 +1,19 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-04, string-pooling merger fix)
+## Latest verified snapshot (2026-12-04, prototype normalization and names)
+
+483 recovered function names, 379 normalized cross-file prototypes and a
+C++-mode forward-declaration wrap in the merger retain **52 more reductions:
+4,392 -> 4,340 units** (598 fewer than the original 4,938): gameobj -3,
+ska -3, eight modules -2 each and 30 single reductions. The image keeps
+retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match, and data stays 339,640 /
+339,664. Layout: 80 complete modules (75 original-path + 5 inferred;
+`decals` is new), no moves. See the
+[December 4 handoff](docs/COPILOT_HANDOFF_2026-12-04.md).
+
+## Previous verified snapshot (2026-12-04, string-pooling merger fix)
 
 A `dont_reuse_strings` merger fallback, about 57 more `void* const[]` vtable
 declarations and 53 library names retain **23 more reductions: 4,415 ->

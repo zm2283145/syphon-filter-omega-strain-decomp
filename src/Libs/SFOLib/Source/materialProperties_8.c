@@ -45,7 +45,7 @@ Unk409580* cMaterialPropertiesTable_ctor(Unk409580* self) {
 #pragma push /* merge_units */
 typedef struct { int a[4]; } S409;
 typedef struct { int f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c; float f30; unsigned char b34; } O409;
-extern int String_CompareNoCase(char*, char*);
+extern int String_CompareNoCase(const char*, const char*);
 extern void std_basic_string_char_char_traits_char_ctor_charP(S409*, char*);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(void*, S409*);
 extern void* String_Dtor(void*, short);

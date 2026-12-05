@@ -433,7 +433,7 @@ int sprintf(void *, const void *, ...);
 #pragma cplusplus on
 extern "C" {
 extern void* D_004EA0C0;
-void* func_00139DF0(void* p, short f);
+void* std_vector_deleter_cCollisionFace_dtor(void* p, short f);
 }
 extern "C" void cCollisionSystem_cBox_UnInitStatics(void)
 {
@@ -441,7 +441,7 @@ extern "C" void cCollisionSystem_cBox_UnInitStatics(void)
     if (p) {
         {
             AllocGuard g;
-            if (p) { if (p) { if (p) func_00139DF0(p, 0); } }
+            if (p) { if (p) { if (p) std_vector_deleter_cCollisionFace_dtor(p, 0); } }
             cMemMan_Deallocate(0, p, "collision.hh", 0xAF2);
         }
         D_004EA0C0 = 0;

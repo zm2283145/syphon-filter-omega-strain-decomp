@@ -8,7 +8,7 @@ extern void cPlayQuipMsg_v05();
 extern void cStopAllQuipsMsg_Clone();
 extern void cStopAllQuipsMsg_dtor_2();
 extern void cStopVagCB_Call();
-extern void func_001CA6F0();
+extern void cStopVagCB_dtor();
 
 void *D_004DAC70[8] = {
     0, 0, &cStopAllQuipsMsg_dtor_2, &cStopAllQuipsMsg_Clone,
@@ -16,6 +16,6 @@ void *D_004DAC70[8] = {
 };
 
 void *D_004DAC90[8] = {
-    0, 0, &func_001CA6F0, &cCBData_IsReferencing,
+    0, 0, &cStopVagCB_dtor, &cCBData_IsReferencing,
     &cStopVagCB_Call, 0, 0, 0,
 };

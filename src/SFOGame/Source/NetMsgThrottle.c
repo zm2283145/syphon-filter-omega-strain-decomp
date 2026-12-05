@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00471BF0 */
+/* merge_units: begin std_vector_tRecord_reserve */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -16,11 +16,11 @@
 
 extern int std_vector_imp_tRecord_reserve(int, int);
 
-int func_00471BF0(int a0, int a1) {
+int std_vector_tRecord_reserve(int a0, int a1) {
     return std_vector_imp_tRecord_reserve(a0, a1);
 }
 
-Rel* func_00471C00(Rel* r) {
+Rel* std_vector_tRecord_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -28,4 +28,4 @@ Rel* func_00471C00(Rel* r) {
 }
 static inline void merge_flush_func_00471BF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00471BF0 */
+/* merge_units: end std_vector_tRecord_reserve */

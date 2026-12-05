@@ -279,7 +279,7 @@ void cVector_opAssign(void*, void*);
 void cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(Root_L*, void*);
 void cQuatVec_ctor_cQuaternionR_cVectorR(void*, V4*, VV*);
 void Physical_SetChildOffsets(Root_L*, void*);
-float func_001E50E0(void*, void*);
+float cVector_DotXYZW(void*, void*);
 void LerpAndNormalize(void*, void*, void*, float);
 void cQuaternion_opSub(V4*, void*);
 void cSkaAnimAnchor_TreeNode_SetTransformRotation_WorldSpace(Root_L*, void*);
@@ -983,7 +983,7 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
                 void* tq2 = o + 0x80;
                 float d3 = 3.0f * dt;
                 void* q = cSkaAnimAnchor_GetRotation(r1);
-                if (!(func_001E50E0(q, tq2) < 0.0f)) {
+                if (!(cVector_DotXYZW(q, tq2) < 0.0f)) {
                     LerpAndNormalize(lE20, q, tq2, d3);
                 } else {
                     QSub_L(d3, lE20, q, tq2);

@@ -59,7 +59,7 @@ void SelectPeaks(float* a, int n, int* out, int* count, float thr)
 
 /* merge_units: begin func_00318E48 */
 extern void *(*D_004E1D3C)(void *d, int c, int n);
-extern int func_00323250(void);
+extern int isInVuFftMode(void);
 extern void nvuInverseRealFft(float *re, float *im, int n);
 extern void inverseRealFft(float *re, float *im, int n);
 
@@ -76,7 +76,7 @@ void CalcRSbyPower(float *in, int f, float *out, int n)
     for (i = 1; i < 64; i++) *p++ = in[(i * step + 0x4000) >> 15];
     *p = 0;
     D_004E1D3C(im, 0, sizeof(im));
-    if (func_00323250()) nvuInverseRealFft(re, im, 128);
+    if (isInVuFftMode()) nvuInverseRealFft(re, im, 128);
     else inverseRealFft(re, im, 128);
     m = (n + 1) >> 1;
     p = re; q = im;
@@ -115,7 +115,7 @@ void CalcMaskEnvelope(float *in, int n, float *out, int m)
     }
     D_004E1D3C(pr, 0, (0x41 - i) * 4);
     D_004E1D3C(pi, 0, (0x41 - i) * 4);
-    if (func_00323250())
+    if (isInVuFftMode())
         nvuRealFft(re, im, 0x80);
     else
         realFft(re, im, 0x80);

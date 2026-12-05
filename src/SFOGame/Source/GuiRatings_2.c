@@ -476,7 +476,7 @@ typedef struct { char pad[0xC]; unsigned char aC; } M34DF40;
 typedef struct { void* vtable; char pad4[0x60]; int a64; int pad68; int a6C[24]; M34DF40 mCC; } S34DF40;
 extern void* const D_004DECC0[];
 extern void GuiPersonnelScreen_ctor(S34DF40* self);
-extern void func_00296FA0(M34DF40* m);
+extern void std_vector_tAchievementInfo_ctor_void(M34DF40* m);
 S34DF40* GuiRatings_ctor(S34DF40* self)
 {
     int i;
@@ -484,7 +484,7 @@ S34DF40* GuiRatings_ctor(S34DF40* self)
     GuiPersonnelScreen_ctor(self);
     self->vtable = ((char*)D_004DECC0);
     m = &self->mCC;
-    func_00296FA0(m);
+    std_vector_tAchievementInfo_ctor_void(m);
     m->aC = 1;
     for (i = 0; i < 24; i++) self->a6C[i] = 0;
     self->a64 = 3;
@@ -494,27 +494,27 @@ static inline void merge_flush_func_0034DF40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034DF40 */
 
-/* merge_units: begin func_0034DFD0 */
+/* merge_units: begin cArray_tAchievementInfo_dtor_void_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "member_dtor_chain.h"
 
 /* Deleting destructor that runs the member destructor. */
-DEFINE_MEMBER_DTOR_CHAIN(func_0034DFD0, func_00299360)
+DEFINE_MEMBER_DTOR_CHAIN(cArray_tAchievementInfo_dtor_void_4, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_0034DFD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0034DFD0 */
+/* merge_units: end cArray_tAchievementInfo_dtor_void_4 */
 
-/* merge_units: begin func_0034E040 */
+/* merge_units: begin std_vector_tAchievementInfo_dtor_void_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_0034E040, func_00299360)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tAchievementInfo_dtor_void_4, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_0034E040(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0034E040 */
+/* merge_units: end std_vector_tAchievementInfo_dtor_void_4 */
 
 /* merge_units: begin func_0034E0A0 */
 #pragma push /* merge_units */
@@ -546,16 +546,16 @@ static inline void merge_flush_func_0034E100(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034E100 */
 
-/* merge_units: begin func_0034E120 */
+/* merge_units: begin std_vector_imp_tAchievementInfo_dtor_void_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "direct_base_dtor.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_DIRECT_BASE_DTOR(func_0034E120, func_00299360)
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_tAchievementInfo_dtor_void_4, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_0034E120(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0034E120 */
+/* merge_units: end std_vector_imp_tAchievementInfo_dtor_void_4 */
 
 /* merge_units: begin func_0034E180 */
 #pragma push /* merge_units */

@@ -34,7 +34,7 @@ int std_opEq_basicstringR_charP(void* self)
 #pragma pop /* merge_units */
 /* merge_units: end func_003EEAF0 */
 
-/* merge_units: begin func_003EEB20 */
+/* merge_units: begin cInterfaceModel_GetName */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -43,8 +43,8 @@ int std_opEq_basicstringR_charP(void* self)
  */
 
 
-void* func_003EEB20(void* self) {
+void* cInterfaceModel_GetName(void* self) {
     return self;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_003EEB20 */
+/* merge_units: end cInterfaceModel_GetName */

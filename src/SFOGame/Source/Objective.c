@@ -2363,7 +2363,7 @@ extern int cMessage_ctor_cMessageNameR(Msg_227A90* m, void* type);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
-extern int nGlobalization_GetStringIndex(char* s);
+extern int nGlobalization_GetStringIndex(const char* s);
 #if 0 /* merge_units */
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_227A90* m, int b, int c);
 #endif /* merge_units */

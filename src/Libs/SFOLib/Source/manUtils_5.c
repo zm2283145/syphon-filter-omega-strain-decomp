@@ -75,7 +75,7 @@ void* cHogFile_GetBlock_int(void*, int); /* merge_units */
 
 
 void strCpyPad(char* dst, int n, char* src);
-char* strrchr(char* s, int c);
+char* strrchr(const char* s, int c);
 unsigned int Monster_AddMonsterPart(Cache_S* c, __int128 key, int k);
 #if 0 /* merge_units */
 void Parts_SetManData(Rec_S* r, void* pkt, int a, long long slot, long long k, long long z);
@@ -526,7 +526,7 @@ void* cHogFile_GetBlock_int(Npc_404AA0* npc, int i);
 
 
 #if 0 /* merge_units */
-int strcmp(char* a, char* b);
+int strcmp(const char* a, const char* b);
 #endif /* merge_units */
 #define strcmp(a0, a1) (strcmp((const void *)(a0), (const void *)(a1))) /* merge_units */
 
@@ -845,7 +845,7 @@ extern int D_00571300;
 
 
 #if 0 /* merge_units */
-void Libc_Strcat(char* d, char* s);
+void Libc_Strcat(char* d, const char* s);
 #endif /* merge_units */
 #define Libc_Strcat(a0, a1) (Libc_Strcat((a0), (const char *)(a1))) /* merge_units */
 

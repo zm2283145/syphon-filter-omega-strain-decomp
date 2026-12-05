@@ -27,7 +27,7 @@ extern unsigned char g_IsMultiplayer;
 extern unsigned char D_005721C0;
 extern void cNPC_ActivateByRadius(B5eObj* o, float x);
 #if 0 /* merge_units */
-extern void cNetNPCMsgs_SendMessage(void* owner, int id, int size, unsigned int v, int a, int b, int c);
+extern void cNetNPCMsgs_SendMessage(void* owner, int id, int size, int v, int a, int b, int c);
 #endif /* merge_units */
 #define cNetNPCMsgs_SendMessage(a0, a1, a2, a3, a4, a5, a6) (cNetNPCMsgs_SendMessage((a0), (a1), (a2), (int)(a3), (a4), (a5), (a6))) /* merge_units */
 

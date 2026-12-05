@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00364B10 */
+/* merge_units: begin cSplinedMotion_Scalar0To1_TeleportByDelta_2 */
 #pragma push /* merge_units */
 /* Retail reloads the clamp constants each time and keeps 0.5f in one register: CSE and propagation off. */
 #pragma opt_common_subs off
@@ -65,7 +65,7 @@ static inline float WrapDelta(A364B10* p, float d)
 }
 
 /* Advance the anim channel times by *dt, clamp or wrap them, then apply to the target. */
-void func_00364B10(A364B10* p, float* dt)
+void cSplinedMotion_Scalar0To1_TeleportByDelta_2(A364B10* p, float* dt)
 {
     float d;
     p->f4 += *dt;
@@ -85,7 +85,7 @@ void func_00364B10(A364B10* p, float* dt)
 }
 static inline void merge_flush_func_00364B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00364B10 */
+/* merge_units: end cSplinedMotion_Scalar0To1_TeleportByDelta_2 */
 
 /* merge_units: begin func_00364D00 */
 #pragma push /* merge_units */

@@ -12,7 +12,7 @@ typedef struct { int priority; int count; int flags; unsigned char attr; } Threa
 extern int D_004EE610;
 extern int NetRegisterObjectStart(int a);
 extern int NetObjectField(int* out, int a, int b, int c, int size, ThreadParams* params);
-extern int NetRegisterStructure(int* out, const char* name, int size);
+extern int NetRegisterStructure(int* out, char* name, int size);
 extern int NetRegisterRemoteObjectCallback(int handle, void* f1, void* f2, void* f3);
 extern void cTeam_TeamCreationCallback(void);
 extern void cTeam_TeamUpdateCallback(void);

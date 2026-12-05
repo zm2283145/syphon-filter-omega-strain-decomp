@@ -34,7 +34,7 @@ static inline void merge_flush_func_00337AB0(void) {} /* merge_units */
 #include "vector_insert_fill8.h"
 
 extern "C" { char D_004B9958[] = "allocator.hh"; }
-DEFINE_VECTOR_INSERT_FILL8(std_vector_imp_tParTimes_insert, D_004B9320, D_004B9958, 0x5C, std_swap_vectordeleterR_vectordeleterR_29, func_0033B4A0)
+DEFINE_VECTOR_INSERT_FILL8(std_vector_imp_tParTimes_insert, D_004B9320, D_004B9958, 0x5C, std_swap_vectordeleterR_vectordeleterR_29, std_vector_deleter_tParTimes_dtor)
 static inline void merge_flush_AgentData_337B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end AgentData_337B10 */

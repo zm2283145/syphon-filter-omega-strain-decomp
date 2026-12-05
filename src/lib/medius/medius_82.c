@@ -48,7 +48,7 @@ typedef struct {
 } SoapParse0598;
 
 #if 0 /* merge_units */
-extern int Libc_Strncmp(const char *, const char *, unsigned int);
+extern int Libc_Strncmp(const char*, const char*, int);
 #endif /* merge_units */
 #define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((a0), (a1), (int)(a2))) /* merge_units */
 
@@ -166,7 +166,7 @@ typedef struct {
     Tbl0898 *tbl;
 } Xml0898;
 #if 0 /* merge_units */
-extern int strstr(const char *a, const char *b);
+extern int strstr(char* a, char* b);
 #endif /* merge_units */
 #define strstr(a0, a1) ((int)strstr((a0), (a1))) /* merge_units */
 

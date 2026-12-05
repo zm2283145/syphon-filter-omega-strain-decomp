@@ -41,7 +41,7 @@ typedef struct { int x0; int count; Var3E10D0** items; } Tbl3E10D0;
 extern Tbl3E10D0* D_00554F18;
 extern char D_004BD858[];
 extern int sprintf(char*, const char*, ...);
-extern int String_CompareNoCase(char*, char*);
+extern int String_CompareNoCase(const char*, const char*);
 
 Var3E10D0* cScriptInterpreter_findVar(void* self, char* name, int id)
 {
@@ -75,12 +75,12 @@ char D_004BD878[] = "%s\\%s\\%s";
 char D_004BD888[] __attribute__((aligned(8))) = "."; /* 8-aligned in the original data */
 
 
-char*strrchr(char*,int);
+char*strrchr(const char*, int);
 #if 0 /* merge_units */
-int sprintf(char*,char*,...);
+int sprintf(char*, const char*, ...);
 #endif /* merge_units */
 
-void Libc_Strcpy(char*,char*);void Libc_Strcat(char*,char*);
+void Libc_Strcpy(char*, const char*);void Libc_Strcat(char*,char*);
 char*cScriptInterpreter_scriptFileName(struct Script*self,char*name,char*extension,int moduleOnly){
  char*last;
  last=strrchr(name,'\\');if(last)name=last+1;

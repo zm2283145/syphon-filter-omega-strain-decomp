@@ -46,26 +46,26 @@ static inline void merge_flush_func_001A13F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "types.h"
 
-Rel* func_001A1570(Rel* r); /* gsynth: defined below */typedef struct { char pad[0xC]; unsigned char flag; } Sub;
+Rel* std_vector_cTimedEvent_ctor_void(Rel* r); /* gsynth: defined below */typedef struct { char pad[0xC]; unsigned char flag; } Sub;
 typedef struct { unsigned char state; char pad[3]; char items[0x38]; Sub sub; } S;
 extern void __construct_array(void* arr, void* ctor, void* dtor, int size, int count);
 extern void cSkaAnimEvent_ctor_void(void);
-extern void* func_0018A210(void* self, short deleteFlag);
+extern void* cSkaAnimEvent_dtor(void* self, short deleteFlag);
 #if 0 /* merge_units */
-extern void func_001A1570(Sub*);
+extern void std_vector_cTimedEvent_ctor_void(Sub*);
 #endif /* merge_units */
-#define func_001A1570(a0) ((void)func_001A1570((Rel *)(a0))) /* merge_units */
+#define std_vector_cTimedEvent_ctor_void(a0) ((void)std_vector_cTimedEvent_ctor_void((Rel *)(a0))) /* merge_units */
 
 
 /* Constructor: clears state, constructs 7 8-byte items, inits the sub-object and sets its flag. */
-S* cSkaAnimCheckpoints_ctor_void(S* s) { Sub* sub; s->state = 0; __construct_array(s->items, cSkaAnimEvent_ctor_void, func_0018A210, 8, 7); sub = &s->sub; func_001A1570(sub); sub->flag = 1; return s; }
+S* cSkaAnimCheckpoints_ctor_void(S* s) { Sub* sub; s->state = 0; __construct_array(s->items, cSkaAnimEvent_ctor_void, cSkaAnimEvent_dtor, 8, 7); sub = &s->sub; std_vector_cTimedEvent_ctor_void(sub); sub->flag = 1; return s; }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001A1500(void) {}
-#undef func_001A1570 /* merge_units */
+#undef std_vector_cTimedEvent_ctor_void /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001A1500 */
 
-/* merge_units: begin func_001A1570 */
+/* merge_units: begin std_vector_cTimedEvent_ctor_void */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -74,7 +74,7 @@ static inline void merge_flush_func_001A1500(void) {}
  */
 
 
-Rel* func_001A1570(Rel* r) {
+Rel* std_vector_cTimedEvent_ctor_void(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -83,4 +83,4 @@ Rel* func_001A1570(Rel* r) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001A1570(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_001A1570 */
+/* merge_units: end std_vector_cTimedEvent_ctor_void */

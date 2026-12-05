@@ -33,7 +33,7 @@ static inline void merge_flush_func_004143D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004143D0 */
 
-/* merge_units: begin func_00414410 */
+/* merge_units: begin std_fill_n_cString_int_fill_n */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
@@ -48,7 +48,7 @@ static inline void Assign414410(ShortStr* self, const ShortStr* src)
     }
 }
 
-extern "C" void func_00414410(ShortStr* first, unsigned int n, const ShortStr* value)
+extern "C" void std_fill_n_cString_int_fill_n(ShortStr* first, unsigned int n, const ShortStr* value)
 {
     for (; n != 0; --n, ++first) {
         Assign414410(first, value);
@@ -56,7 +56,7 @@ extern "C" void func_00414410(ShortStr* first, unsigned int n, const ShortStr* v
 }
 static inline void merge_flush_func_00414410(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00414410 */
+/* merge_units: end std_fill_n_cString_int_fill_n */
 
 /* merge_units: begin func_004144D0 */
 #pragma push /* merge_units */

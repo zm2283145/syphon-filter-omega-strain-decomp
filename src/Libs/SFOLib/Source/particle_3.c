@@ -262,7 +262,7 @@ void* cMemMan_Allocate(int pool, int size, char* file, int line);
 extern char D_004BC640[];
 extern char D_004BC650[];
 int strstr(char* s, char* t);
-void Libc_Strcat(char* s, char* t);
+void Libc_Strcat(char* s, const char* t);
 void* opNewArray(unsigned int size, int pool, char* file, int line);
 Rel* std_vector_cEffectRequestPtr_ctor(Rel* r);
 void* cArray_intPtr_ctor(void* self);

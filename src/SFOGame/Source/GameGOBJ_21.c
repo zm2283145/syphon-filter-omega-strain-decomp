@@ -42,7 +42,7 @@ void PathObj_GetPoint(PathObj* self, V* out, int idx); /* merge_units */
 #define PathObj_GetPoint(a0, a1, a2) (PathObj_GetPoint((PathObj *)(a0), (V *)(a1), (a2))) /* merge_units */
 
 void cMatrix_Copy_InvertRotTrans(Mtx* out, Mtx* in);
-Elem16* func_002181C0(void* v, int i);
+Elem16* std_vector_cQuaternion_opIndex_uint(void* v, int i);
 int func_002181D0(void* v);
 void cPathedGOBJ_TransformAttached(Obj* o, Mtx m, int f);
 void cPathedGOBJ_TeleportToPathPoint(Obj* self, int idx);
@@ -149,8 +149,8 @@ void cPathedGOBJ_TeleportToPathPoint(Obj* self, int idx) {
     cMatrix_Copy_InvertRotTrans(&inv, GetXform(self->src));
     i = idx;
     if (idx < 0) i = 0;
-    if (i < func_002181D0(self->vecA4)) q = func_002181C0(self->vecA4, i);
-    else q = func_002181C0(self->vecA4, func_002181D0(self->vecA4) - 1);
+    if (i < func_002181D0(self->vecA4)) q = std_vector_cQuaternion_opIndex_uint(self->vecA4, i);
+    else q = std_vector_cQuaternion_opIndex_uint(self->vecA4, func_002181D0(self->vecA4) - 1);
     QToM(&mat, q);
     p.m[0][0] = mat.r[0].x; p.m[0][1] = mat.r[0].y; p.m[0][2] = mat.r[0].z;
     p.m[1][0] = mat.r[1].x; p.m[1][1] = mat.r[1].y; p.m[1][2] = mat.r[1].z;
@@ -196,14 +196,14 @@ struct cMatrix {
 } __attribute__((aligned(16)));
 
 extern "C" {
-float func_001E50E0(const cQuaternion* a, const cQuaternion* b);
+float cVector_DotXYZW(const cQuaternion* a, const cQuaternion* b);
 cQuaternion cQuaternion_opSub(const cQuaternion* q);
 cQuaternion LerpAndNormalize(const cQuaternion* a, const cQuaternion* b, float t);
 }
 
 static inline cQuaternion Interp(const cQuaternion& q0, const cQuaternion& q1, float t)
 {
-    if (func_001E50E0(&q0, &q1) >= 0.0f) return LerpAndNormalize(&q0, &q1, t);
+    if (cVector_DotXYZW(&q0, &q1) >= 0.0f) return LerpAndNormalize(&q0, &q1, t);
     return LerpAndNormalize(&q0, &cQuaternion_opSub(&q1), t);
 }
 

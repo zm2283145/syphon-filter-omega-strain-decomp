@@ -419,10 +419,10 @@ void cArray_cTimedEvent_ctor_void(Y_D430* y);
 void cString16N_3_ctor_cString16NR(void* mr, Str_D430* s);
 void cSkaAnimCheckpoints_ctor_cSkaAnimCheckpointsR(Sel_D430* d, Sel_D430* s);
 #if 0 /* merge_units */
-void* func_001BE5A0(void* y, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* y, short f);
 #endif /* merge_units */
-void* func_001BE5A0(void* self, short flags); /* merge_units */
-#define func_001BE5A0(a0, a1) ((void)func_001BE5A0((void *)(a0), (short)(a1))) /* merge_units */
+void* std_vector_deleter_cTimedEvent_dtor(void* self, short flags); /* merge_units */
+#define std_vector_deleter_cTimedEvent_dtor(a0, a1) ((void)std_vector_deleter_cTimedEvent_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
 void __destroy_array(void* a, void* dtor, int size, int n);
@@ -431,10 +431,10 @@ void __destroy_array(void* array, void* dtor, unsigned int size, unsigned int co
 #define __destroy_array(a0, a1, a2, a3) (__destroy_array((a0), (a1), (unsigned int)(a2), (unsigned int)(a3))) /* merge_units */
 
 #if 0 /* merge_units */
-void* func_0018A210(void* p, short f);
+void* cSkaAnimEvent_dtor(void* p, short f);
 #endif /* merge_units */
-void* func_0018A210(void* self, short flags); /* merge_units */
-#define func_0018A210(a0, a1) ((void)func_0018A210((a0), (short)(a1))) /* merge_units */
+void* cSkaAnimEvent_dtor(void* self, short flags); /* merge_units */
+#define cSkaAnimEvent_dtor(a0, a1) ((void)cSkaAnimEvent_dtor((a0), (short)(a1))) /* merge_units */
 
 void cSkaPlaybackGroupId_ctor_int(Word_D430* w, int a);
 void cSkaRequestStream_AnimationPacket_GetAnimationAndPlaybackGroupId(Req_D430* r, int* sel, Word_D430* w, void* m);
@@ -555,18 +555,18 @@ static inline void Else_D430(Self_D430* self, int i, int kind, V4_D430* tbl, Req
                         str.s[j] = 0;
                     }
                     ReqInit2_D430(req, &str, &sel);
-                    func_001BE5A0(&sel.y, 0);
-                    __destroy_array(&sel.arr, (void*)func_0018A210, 8, 7);
+                    std_vector_deleter_cTimedEvent_dtor(&sel.y, 0);
+                    __destroy_array(&sel.arr, (void*)cSkaAnimEvent_dtor, 8, 7);
                     { float v = (&tbl->x)[k]; float lo = 0.0f; float hi = 1.0f; asm { max.s lo, v, lo } asm { min.s lo, lo, hi } req->f9C = lo; }
                 }
                 Motion_D430(self->models[i], req);
                 {
                     Y_D430* y = &req->sel.y;
-                    if (y) { if (y) { if (y) func_001BE5A0(y, 0); } }
+                    if (y) { if (y) { if (y) std_vector_deleter_cTimedEvent_dtor(y, 0); } }
                 }
                 {
                     Arr7_D430* a = &req->sel.arr;
-                    if (a) __destroy_array(a, (void*)func_0018A210, 8, 7);
+                    if (a) __destroy_array(a, (void*)cSkaAnimEvent_dtor, 8, 7);
                 }
 }
 static inline void Tail_D430(Self_D430* self, int i)
@@ -695,9 +695,9 @@ extern "C" Self_D430* GuiScoresEquip_ctor(Self_D430* p0)
     self->b22C = 1;
     return self;
 }
-#undef func_001BE5A0 /* merge_units */
+#undef std_vector_deleter_cTimedEvent_dtor /* merge_units */
 #undef __destroy_array /* merge_units */
-#undef func_0018A210 /* merge_units */
+#undef cSkaAnimEvent_dtor /* merge_units */
 static inline void merge_flush_func_0035D430(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035D430 */

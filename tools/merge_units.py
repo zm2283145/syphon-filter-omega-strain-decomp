@@ -817,7 +817,9 @@ def pin_decl(it, p, pin, ci, cpp, in_c, types, done, tags=()):
                 if tag and not (types.get(v) or "").startswith("typedef"):
                     ctags[v] = "union" if tag[0] == "union" else "struct"
                     if v in unknown:
-                        fwd.append(f"{ctags[v]} {v}; {TAG}\n")
+                        # declared in C++ mode: a C-mode tag is redefined by a later C++ definition
+                        fwd.append(f"#pragma push {TAG}\n#pragma cplusplus on {TAG}\n"
+                                   f"{ctags[v]} {v}; {TAG}\n#pragma pop {TAG}\n")
             vals = [w for k, v in enumerate(vals)
                     for w in ([ctags[v], v] if v in ctags and (k == 0 or vals[k - 1] not in ("struct", "union", "class", "enum"))
                               else [v])]

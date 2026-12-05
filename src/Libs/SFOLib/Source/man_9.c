@@ -146,7 +146,7 @@ extern void Parts_PartInit(PartRec* r, int a, int b, int c, int d);
 extern int SKL_FindSex(void* a);
 extern void cMan_ChangeGunPlacement(ActorModel* m, int a, int b);
 extern int strcmp(const char* a, const char* b);
-extern int SKL_FindPartIndex(void* a, const char* t);
+extern int SKL_FindPartIndex(void* a, char* t);
 
 static inline int Eq(__int128 a, __int128 b) {
     __int128 t;
@@ -408,7 +408,7 @@ void* cFileMan_dtor(void*, short);
 #endif /* merge_units */
 #define cFileMan_dtor(a0, a1) ((void)cFileMan_dtor((void *)(a0), (a1))) /* merge_units */
 
-void cFileMan_EncodeFilename_charP_cHogFileR_bool(cFileMan*, const char*, cHogFile*, int);
+void cFileMan_EncodeFilename_charP_cHogFileR_bool(cFileMan*, char*, cHogFile*, int);
 short cTexMan_AddTextureFromFile_R_cFileMan(cTexMan*, u_long128, cFileMan*);
 short cTexMan_UseMrYuckTexture(cTexMan*);
 void gunList_GunCalcBBox(gunList*);

@@ -50,7 +50,7 @@ extern int DIntr(void);         /* DI */
 extern int EIntr(void);         /* EI */
 extern void SyncDCache(void *, void *);
 extern int sceSifBindRpc(SifRpcClientData *, unsigned int, int);
-extern int sceSifCallRpc(void *cd, unsigned int fno, int mode, void *send, int ssize, void *recv, int rsize, void *endf, void *endp);
+extern int sceSifCallRpc(void* cd, int fno, int mode, void* send, int ssize, void* recv, int rsize, void* endf, void* endp);
 extern int sceSifCheckStatRpc(void *);
 extern int scePrintf(const char *, ...);
 

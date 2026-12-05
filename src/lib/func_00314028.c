@@ -11,7 +11,7 @@ extern short D_00491432;
 extern unsigned char D_00491430;
 extern int NetIsValidClientIndex(int addr);
 extern int NetStreamMediaGetValidInfo(int id, Obj4028 **out);
-extern int NetGetClientInfo(int id, int addr, int *out);
+extern int NetGetClientInfo(unsigned int id, unsigned int addr, int* out);
 extern int rt_audio_enum_players(int sock, int (*cb)(), int arg);
 extern int NetStreamMediaEnumClientCallback();
 int NetIStreamMediaGetClientInfo(int id, int addr, Res4028 *out)

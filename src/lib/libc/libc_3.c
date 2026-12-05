@@ -70,7 +70,7 @@ extern char **D_0048943C;
 static char ***D_00489440 = &D_0048943C;
 extern void Newlib_EnvLock(void *);
 extern void Newlib_EnvUnlock(void *);
-extern int Libc_Strncmp(const char *, const char *, unsigned int);
+extern int Libc_Strncmp(const char*, const char*, int);
 char *Newlib_FindenvR(void *reent_ptr, const char *name, int *offset)
 {
     int len;

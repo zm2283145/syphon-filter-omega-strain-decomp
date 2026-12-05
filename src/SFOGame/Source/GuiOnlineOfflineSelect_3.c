@@ -71,7 +71,7 @@ extern void FrontEnd_SetOnlineMode(Hud32* hud, int a1);
 #define FrontEnd_SetOnlineMode(a0, a1) (FrontEnd_SetOnlineMode((Game *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void* GuiManager_OpenGui(void* manager, const char* a, const char* b);
+extern void* GuiManager_OpenGui(void* manager, char* a, char* b);
 #endif /* merge_units */
 #define GuiManager_OpenGui(a0, a1, a2) ((void *)GuiManager_OpenGui((a0), (char *)(a1), (char *)(a2))) /* merge_units */
 
@@ -433,7 +433,7 @@ GuiOnlineOfflineSelect* GuiOnlineOfflineSelect_ctor(GuiOnlineOfflineSelect* self
 #pragma pop /* merge_units */
 /* merge_units: end func_002A0A50 */
 
-/* merge_units: begin func_002A0A90 */
+/* merge_units: begin std_basic_string_char_char_traits_char_compare_charP_3 */
 #pragma push /* merge_units */
 typedef struct { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
 typedef struct { union { unsigned int word; ShortHdr s; } hdr; int longLen; char* longData; } SsoString;
@@ -442,13 +442,13 @@ extern int strlen(const char* s); /* strlen */
 extern void std_basic_string_char_char_traits_char_compare_uint_uint_charP_uint(SsoString* self, int pos, int n, const char* s, int len);
 
 /* Assigns a C string to the string by replacing its whole contents. */
-void func_002A0A90(SsoString* self, const char* s)
+void std_basic_string_char_char_traits_char_compare_charP_3(SsoString* self, const char* s)
 {
     int len = strlen(s);
     std_basic_string_char_char_traits_char_compare_uint_uint_charP_uint(self, 0, (self->hdr.word & 1) ? self->longLen : (unsigned char)self->hdr.s.len, s, len);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_002A0A90 */
+/* merge_units: end std_basic_string_char_char_traits_char_compare_charP_3 */
 
 /* merge_units: begin func_002A0B00 */
 #pragma push /* merge_units */

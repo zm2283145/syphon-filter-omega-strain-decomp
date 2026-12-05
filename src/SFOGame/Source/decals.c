@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/decals: 12 files, 002783A0-00279CA0
+ * SFOGame/Source/decals: 13 files, 002783A0-0027A570
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -35,9 +35,10 @@ typedef struct Obj116 {
 } Obj116;
 
 #if 0 /* merge_units */
-extern void func_00278440(Sub78*);
+extern void std_vector_cBulletPtr_ctor(Sub78*);
 #endif /* merge_units */
-Rel * func_00278440(); /* merge_units */
+Rel * std_vector_cBulletPtr_ctor(); /* merge_units */
+
 
 
 
@@ -46,6 +47,7 @@ extern int cArrayCapacity_Int(int*);
 extern void PtrVec_Reserve_Thunk_278430(Sub78*, int);
 #endif /* merge_units */
 int PtrVec_Reserve_Thunk_278430(); /* merge_units */
+
 
 
 
@@ -62,7 +64,7 @@ Obj116* cBullet_ctor(Obj116* o) {
     o->unk74 = -2;
     o->unk70 = 0;
     kind = 5;
-    func_00278440(sub);
+    std_vector_cBulletPtr_ctor(sub);
     PtrVec_Reserve_Thunk_278430(sub, cArrayCapacity_Int(&kind));
     sub->unkC = 0;
     o->unkD0 = 0;
@@ -91,7 +93,7 @@ int PtrVec_Reserve_Thunk_278430(int a0, int a1) {
     return std_vector_pod_int_reserve(a0, a1);
 }
 
-Rel* func_00278440(Rel* r) {
+Rel* std_vector_cBulletPtr_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -635,6 +637,7 @@ struct Obj_7A570; /* merge_units */
 Rec_7A370* DecalMgr_AddBloodRecord(Rec_7A370* r, int flags, V_0027A370* pos, F4_7A370* dir, float f, float g, Obj_7A570* parent); /* merge_units */
 #define DecalMgr_AddBloodRecord(a0, a1, a2, a3, a4, a5, a6) ((Rec_7C0 *)DecalMgr_AddBloodRecord((Rec_7A370 *)(a0), (a1), (V_0027A370 *)(a2), (F4_7A370 *)(a3), (a4), (a5), (Obj_7A570 *)(a6))) /* merge_units */
 
+
 void cDecalMan_AddProjectedDecal(DecalMgr_7C0* self, V_002797C0* pos, int seed, V_002797C0* normal, float size);
 }
 
@@ -745,7 +748,24 @@ typedef struct {
     E279CA0** items; int pad4; int cap; int padC; int count; int pad14;
     unsigned int head; int pad1C; int base;
 } R279CA0;
+#if 0 /* merge_units */
 extern void cDecal_ctor(E279CA0* e, int flags, int a, int b, float x, float y);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Rec_7A570; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct M_0027A570; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Obj_7A570_0027A570; /* merge_units */
+#pragma pop /* merge_units */
+struct Rec_7A570* cDecal_ctor(struct Rec_7A570* r, int flags, struct M_0027A570* m, struct Obj_7A570_0027A570* parent, float f, float g); /* merge_units */
+#define cDecal_ctor(a0, a1, a2, a3, a4, a5) ((void)cDecal_ctor((void *)(a0), (a1), (void *)(a2), (void *)(a3), (a4), (a5))) /* merge_units */
+
 void cDecalMan_AddDecal(R279CA0* r, int a1, int a2, unsigned char a3, int t0, float f)
 {
     unsigned int idx;
@@ -771,6 +791,7 @@ void cDecalMan_AddDecal(R279CA0* r, int a1, int a2, unsigned char a3, int t0, fl
         cDecal_ctor(e, fl, a1, t0, f, (float)a2);
     }
 }
+#undef cDecal_ctor /* merge_units */
 static inline void merge_flush_func_00279CA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00279CA0 */
@@ -816,6 +837,7 @@ void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void CreateSphereNormals(void* p, int n);
 #endif /* merge_units */
 #define CreateSphereNormals(a0, a1) (CreateSphereNormals((cVector *)(a0), (a1))) /* merge_units */
+
 
 extern char D_004A9238[];
 extern int D_00543798;
@@ -923,8 +945,18 @@ struct Obj_7A570 { char pad[0x50]; Node_7A570* node; };
 struct F4_7A370 { float x, y, z, w; void Set(float ax, float ay, float az, float aw) { x = ax; y = ay; z = az; w = aw; } };
 struct Rec_7A370 { int flags; char pad4[0xC]; V_0027A370 r0; F4_7A370 r1; V_0027A370 r2; V_0027A370 r3; float f50; int x54; Obj_7A570* parent; float f5C; };
 extern "C" {
+#if 0 /* merge_units */
 M* cMatrix_ctor_cMatrixR(M* d, M* s);
+#endif /* merge_units */
+void* cMatrix_ctor_cMatrixR(void*, void*); /* merge_units */
+#define cMatrix_ctor_cMatrixR(a0, a1) ((M *)cMatrix_ctor_cMatrixR((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 M* cMatrix_InvertRotTrans(M* m);
+#endif /* merge_units */
+void* cMatrix_InvertRotTrans(void*); /* merge_units */
+#define cMatrix_InvertRotTrans(a0) ((M *)cMatrix_InvertRotTrans((void *)(a0))) /* merge_units */
+
 Rec_7A370* DecalMgr_AddBloodRecord(Rec_7A370* r, int flags, V_0027A370* pos, F4_7A370* dir, float f, float g, Obj_7A570* parent);
 }
 static inline M* GetXform(Node_7A570* s) {
@@ -965,6 +997,86 @@ Rec_7A370* DecalMgr_AddBloodRecord(Rec_7A370* r, int flags, V_0027A370* pos, F4_
     }
     return r;
 }
+#undef cMatrix_ctor_cMatrixR /* merge_units */
+#undef cMatrix_InvertRotTrans /* merge_units */
 static inline void merge_flush_func_0027A370(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0027A370 */
+
+/* merge_units: begin func_0027A570 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(8)
+/* cDecal_ctor: fill a decal record; with a parent object the matrix is stored in the parent's local frame */
+struct V_0027A570 { float x, y, z, w; } __attribute__((aligned(16)));
+struct M_0027A570 {
+    V_0027A570 r0, r1, r2, r3;
+    M_0027A570() {}
+    // 128-bit lq/sq quadword copy idiom
+    M_0027A570& operator=(const M_0027A570& o) { M_0027A570* d = this; __int128 qa, qb; const M_0027A570* s = &o; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); return *this; }
+    M_0027A570(const M_0027A570& o) { M_0027A570* d = this; __int128 qa, qb; const M_0027A570* s = &o; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
+    float* f() { return (float*)this; }
+};
+
+// VU0 macro-mode vector op (COP2), not expressible in C
+static inline void Apply_0027A570(V_0027A570* o, M_0027A570* m, V_0027A570* v) { __asm__ volatile("lqc2 $vf8, 0x0(%2); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; sqc2 $vf12, 0x0(%0)" : : "r"(o), "r"(m), "r"(v) : "memory"); }
+// VU0 macro-mode vector op (COP2), not expressible in C
+static inline void MMulH(M_0027A570* rp, M_0027A570* ap, M_0027A570* bp) { __asm__ volatile("lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); lqc2 $vf8, 0x0(%2); lqc2 $vf9, 0x10(%2); lqc2 $vf10, 0x20(%2); lqc2 $vf11, 0x30(%2); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; vmulax.xyzw $ACC, $vf4, $vf9x; vmadday.xyzw $ACC, $vf5, $vf9y; vmaddaz.xyzw $ACC, $vf6, $vf9z; vmaddw.xyzw $vf13, $vf7, $vf9w; vmulax.xyzw $ACC, $vf4, $vf10x; vmadday.xyzw $ACC, $vf5, $vf10y; vmaddaz.xyzw $ACC, $vf6, $vf10z; vmaddw.xyzw $vf14, $vf7, $vf10w; vmulax.xyzw $ACC, $vf4, $vf11x; vmadday.xyzw $ACC, $vf5, $vf11y; vmaddaz.xyzw $ACC, $vf6, $vf11z; vmaddw.xyzw $vf15, $vf7, $vf11w; sqc2 $vf12, 0x0(%0); sqc2 $vf13, 0x10(%0); sqc2 $vf14, 0x20(%0); sqc2 $vf15, 0x30(%0)" : : "r"(rp), "r"(ap), "r"(bp) : "memory"); }
+/* xx: dead address of a, kept by retail (an extra addiu before the multiply) */
+static inline M_0027A570 MMul(M_0027A570& a, M_0027A570& b) { M_0027A570 r; M_0027A570* rp = &r; void* xx = &a; M_0027A570* bp = &b; M_0027A570* ap = &a; MMulH(rp, ap, bp); return r; }
+struct Node_7A570_0027A570 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void Refresh();
+    char pad4[0xC]; M_0027A570 xform; unsigned char dirty;
+};
+struct Obj_7A570_0027A570 { char pad[0x50]; Node_7A570_0027A570* node; };
+struct Rec_7A570 { int flags; char pad4[0xC]; M_0027A570 m; float f50; int x54; Obj_7A570_0027A570* parent; float f5C; };
+extern "C" {
+#if 0 /* merge_units */
+M_0027A570* cMatrix_ctor_cMatrixR(M_0027A570* d, M_0027A570* s);
+#endif /* merge_units */
+#define cMatrix_ctor_cMatrixR(a0, a1) ((M_0027A570 *)cMatrix_ctor_cMatrixR((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+M_0027A570* cMatrix_InvertRotTrans(M_0027A570* m);
+#endif /* merge_units */
+#define cMatrix_InvertRotTrans(a0) ((M_0027A570 *)cMatrix_InvertRotTrans((void *)(a0))) /* merge_units */
+
+Rec_7A570* cDecal_ctor(Rec_7A570* r, int flags, M_0027A570* m, Obj_7A570_0027A570* parent, float f, float g);
+}
+static inline M_0027A570* GetXform_0027A570(Node_7A570_0027A570* s) {
+    if (s->dirty) s->Refresh();
+    return &s->xform;
+}
+static inline M_0027A570* InvOf_0027A570(M_0027A570* out, Node_7A570_0027A570* n) { M_0027A570 t; return cMatrix_ctor_cMatrixR(out, cMatrix_InvertRotTrans(cMatrix_ctor_cMatrixR(&t, GetXform_0027A570(n)))); }
+/* pass-through layers: deeper inlines get lower stack slots (t below the product) */
+static inline M_0027A570* InvOf2_0027A570(M_0027A570* out, Node_7A570_0027A570* n) { return InvOf_0027A570(out, n); }
+static inline M_0027A570* InvOf3_0027A570(M_0027A570* out, Node_7A570_0027A570* n) { return InvOf2_0027A570(out, n); }
+Rec_7A570* cDecal_ctor(Rec_7A570* r, int flags, M_0027A570* m, Obj_7A570_0027A570* parent, float f, float g)
+{
+    r->flags = flags;
+    r->f50 = f;
+    r->x54 = (int)g;
+    r->parent = parent;
+    r->f5C = -1.0f;
+    if (r->flags & 1) {
+        if (r->parent && !r->parent->node) r->parent = 0;
+        if (!r->parent) {
+            r->m = *m;
+        } else {
+            Node_7A570_0027A570* n = r->parent->node;
+            M_0027A570 inv;
+            InvOf3_0027A570(&inv, n);
+            r->m = MMul(inv, *m);
+        }
+    }
+    return r;
+}
+#undef cMatrix_ctor_cMatrixR /* merge_units */
+#undef cMatrix_InvertRotTrans /* merge_units */
+static inline void merge_flush_func_0027A570(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0027A570 */

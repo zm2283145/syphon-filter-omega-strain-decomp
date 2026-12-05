@@ -18,13 +18,13 @@ extern unsigned char D_004ACC70[];
 extern unsigned char D_004FFBB5;
 extern unsigned char* D_004FFC04;
 int cGameSystem_GetAgentData(void*, int);
-void func_00296FA0(List_7020*);
+void std_vector_tAchievementInfo_ctor_void(List_7020*);
 void cAgentData_GetAchievements(int, int, List_7020*);
 int HasBonusLevel__10cAgentDataF1(int, __int128);
-__int128 nGlobalization_MakeTag(char*);
+__int128 nGlobalization_MakeTag(const char*);
 char* nGlobalization_GetStringTag(int);
-int String_CompareNoCase(char*, char*);
-void* func_00299360(void*, short);
+int String_CompareNoCase(const char*, const char*);
+void* std_vector_deleter_tAchievementInfo_dtor(void*, short);
 
 #pragma opt_strength_reduction off
 void GuiCommandCenter_ValidateMissions(char* self) {
@@ -42,7 +42,7 @@ void GuiCommandCenter_ValidateMissions(char* self) {
     for (k = 0; k < 0x11; k++) self[0x178 + k] = 0;
     self[0x18F] = 0;
     sel = cGameSystem_GetAgentData(&g_Game, -1);
-    func_00296FA0(&list);
+    std_vector_tAchievementInfo_ctor_void(&list);
     list.flag = 1;
     if (D_0048B868) cAgentData_GetAchievements(sel, 3, &list);
     for (i = 0, pn = D_0048C160, pe = D_004ACD30, pi = D_005063D0, pc = D_004ACC70; i <= 0x11; i++, pi++, pc++, pn++, pe++) {
@@ -80,7 +80,7 @@ void GuiCommandCenter_ValidateMissions(char* self) {
         }
     }
     D_0048B868 = 0;
-    func_00299360(&list, 0);
+    std_vector_deleter_tAchievementInfo_dtor(&list, 0);
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_00297020 */

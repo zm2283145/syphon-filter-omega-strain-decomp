@@ -1,6 +1,6 @@
 #include "types.h"
 extern char* D_005329C0;
-extern char func_00333D60[];
+extern char cNetAddObjectiveMsg_NetReceive[];
 extern char D_005329C8[];
 extern int D_005329D0;
 extern char D_005329F0[];
@@ -57,7 +57,7 @@ extern char cArray_tParTimes_dtor[];
 extern char D_00532B80[];
 extern char D_00532BB0[];
 extern unsigned char D_00532BBC;
-extern char func_00296D80[];
+extern char cArray_tRequirementInfo_dtor[];
 extern char D_00532BA0[];
 extern char D_004926F0[];
 extern int D_00532BC8;
@@ -199,7 +199,7 @@ extern int std_vector_RatingRecord_ctor();
 extern int std_vector_PartData_ctor();
 extern int std_vector_tRankInfo_ctor();
 extern int std_vector_tParTimes_ctor();
-extern int func_00296F20();
+extern int std_vector_tRequirementInfo_ctor();
 extern int cScriptBase_registerEnum();
 extern int cScriptBase_addClass();
 extern int cScriptBase_registerFunc_int_intPintPint_intP_charP_etc();
@@ -208,7 +208,7 @@ extern int cScriptBase_registerFunc_intPintPint_intP_charP_int_etc();
 void StaticInit_AgentData(void)
 {
     D_005329C0 = "cNetAddObjectiveMsg";
-    D_005329D0 = cNetMsg_RegisterMsg(func_00333D60, D_005329C8, "cNetAddObjectiveMsg");
+    D_005329D0 = cNetMsg_RegisterMsg(cNetAddObjectiveMsg_NetReceive, D_005329C8, "cNetAddObjectiveMsg");
     std_vector_Record_ctor(D_005329F0);
     D_005329FC = 1;
     __register_global_object(D_005329F0, cArray_Record_dtor, D_005329D8);
@@ -253,9 +253,9 @@ void StaticInit_AgentData(void)
     std_vector_tParTimes_ctor(D_00532B90);
     D_00532B9C = 1;
     __register_global_object(D_00532B90, cArray_tParTimes_dtor, D_00532B80);
-    func_00296F20(D_00532BB0);
+    std_vector_tRequirementInfo_ctor(D_00532BB0);
     D_00532BBC = 1;
-    __register_global_object(D_00532BB0, func_00296D80, D_00532BA0);
+    __register_global_object(D_00532BB0, cArray_tRequirementInfo_dtor, D_00532BA0);
     D_00532BC8 = cScriptBase_registerEnum("cAgentData::eScoreTypes", D_004926F0, 0x1e);
     D_00532BD0 = cScriptBase_registerEnum("cAgentData::eSpecialBonusTypes", D_00492860, 6);
     D_00532BD8 = cScriptBase_addClass("cAgentData", cAgentData_SOBJ_init, 0, 0);

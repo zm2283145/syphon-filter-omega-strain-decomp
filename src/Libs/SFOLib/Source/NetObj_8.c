@@ -19,7 +19,7 @@
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_TREE_ERASE3(std_tree_pair_int_value_compare_cAllocator_pair_destroy_nodeP_3, 0xC, func_003FC810, func_003FC7F0, cAllocator_pair_int_destroy_pairP_2, cAllocator_node_deallocate_nodeP_uint_7, opDelete_nodeP_int_bool_charP_etc_6, D_004BE3A0, 0x64)
+DEFINE_TREE_ERASE3(std_tree_pair_int_value_compare_cAllocator_pair_destroy_nodeP_3, 0xC, std_tree_pair_int_value_compare_cAllocator_pair_alloc_void_3, std_tree_pair_int_value_compare_cAllocator_pair_node_alloc_void_3, cAllocator_pair_int_destroy_pairP_2, cAllocator_node_deallocate_nodeP_uint_7, opDelete_nodeP_int_bool_charP_etc_6, D_004BE3A0, 0x64)
 #pragma pop /* merge_units */
 /* merge_units: end func_003FC240 */
 

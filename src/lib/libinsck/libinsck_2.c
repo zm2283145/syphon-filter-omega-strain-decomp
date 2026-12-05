@@ -6,22 +6,22 @@
 
 /* merge_units: begin func_00357938 */
 extern int sprintf(char* buf, const char* fmt, ...);
-extern int* func_003583F0();
+extern int* __sceInsockErrnoLoc();
 #if 0 /* merge_units */
 extern int sceInsockGetErrnoMode();
 #endif /* merge_units */
 int sceInsockGetErrnoMode(); /* merge_units */
 
 extern int* Newlib_Errno();
-extern void Libc_Strcpy(char* d, char* s);
+extern void Libc_Strcpy(char* d, const char* s);
 char* inet_ntop4(unsigned char* a, char* dst, unsigned int size)
 {
     char buf[16];
     if (size < (unsigned int)sprintf(buf, "%u.%u.%u.%u", a[0], a[1], a[2], a[3])) {
-        *func_003583F0() = 0x1C;
+        *__sceInsockErrnoLoc() = 0x1C;
         if (sceInsockGetErrnoMode()) {
             int* e = Newlib_Errno();
-            *e = *func_003583F0();
+            *e = *__sceInsockErrnoLoc();
         }
         return 0;
     }
@@ -91,10 +91,10 @@ char* inet_ntop6(unsigned char* src, char* dst, unsigned int size)
     *tp++ = '\0';
 
     if ((unsigned int)(tp - tmp) > size) {
-        *func_003583F0() = 0x1C;
+        *__sceInsockErrnoLoc() = 0x1C;
         if (sceInsockGetErrnoMode()) {
             int* e = Newlib_Errno();
-            *e = *func_003583F0();
+            *e = *__sceInsockErrnoLoc();
         }
         return 0;
     }

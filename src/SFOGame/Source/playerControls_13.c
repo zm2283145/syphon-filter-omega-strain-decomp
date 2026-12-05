@@ -166,31 +166,31 @@ static inline void merge_flush_func_0024FD20(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_0024FD20 */
 
-/* merge_units: begin func_0024FD50 */
+/* merge_units: begin cCAS_33_34_CheckActionState */
 #pragma push /* merge_units */
 typedef struct { char pad[0x3C]; int bits[1]; } F24FD50;
-int func_0024FD50(F24FD50* p, int n)
+int cCAS_33_34_CheckActionState(F24FD50* p, int n)
 {
     return ((p->bits[n / 32] >> (n & 31)) & 1) != 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0024FD50(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_0024FD50 */
+/* merge_units: end cCAS_33_34_CheckActionState */
 
-/* merge_units: begin func_0024FD80 */
+/* merge_units: begin cModeSwitch_33_CheckTopMode */
 #pragma push /* merge_units */
 /* Iterator equality against a raw value. */
-int func_0024FD80(Word* it, int value) {
+int cModeSwitch_33_CheckTopMode(Word* it, int value) {
     return it->value == value;
 }
 
-void* func_0024FD90(void* self) {
+void* cCAS_33_34_ActionMode(void* self) {
     return self;
 }
 static inline void merge_flush_func_0024FD80(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0024FD80 */
+/* merge_units: end cModeSwitch_33_CheckTopMode */
 
 /* merge_units: begin func_0024FDA0 */
 #pragma push /* merge_units */

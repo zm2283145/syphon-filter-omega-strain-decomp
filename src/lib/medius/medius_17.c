@@ -22,7 +22,7 @@ int NetFindNextSessionMaster(); /* merge_units */
 
 extern int NetIGetClient(RangeDB8E8 **, unsigned int, unsigned int);
 extern void NetIGetObject(void **, int);
-extern void RemoteObjectUpdate(int, int, int);
+extern void RemoteObjectUpdate(int, unsigned int, unsigned int);
 extern int NetFreeRemoteObject(unsigned int);
 extern void NetIGetDataStream(unsigned char **, int);
 extern void DmeFree(unsigned char *);

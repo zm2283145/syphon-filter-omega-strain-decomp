@@ -15,7 +15,7 @@ int cFSHandle_ctor(void*); /* merge_units */
 #define cFSHandle_ctor(a0) ((void)cFSHandle_ctor((a0))) /* merge_units */
 
 
-char* strncpy(char*, const char*, int);
+char* strncpy(char*, const char*, unsigned int);
 static inline int Kind(F36DFB0* f)
 {
     if (f->flags & 2) return 2;

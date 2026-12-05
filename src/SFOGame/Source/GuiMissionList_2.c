@@ -48,7 +48,7 @@ char* Libc_Strcpy(char*,const char*);
 int sprintf(char*,const char*,...);
 char* nGlobalization_GetString_int(int);
 void* cDME_GetLobby(void);
-int func_00450CF0(void*,int,AgentStats*);
+int SFOLobby_FindAgentInfo(void*,int,AgentStats*);
 extern char g_Video[];
 extern int D_00538C64;
 extern unsigned char D_00538C68;
@@ -118,7 +118,7 @@ extern "C" void GuiMissionList_onElementRender(GuiMissionList* self,unsigned col
             void* lobby=cDME_GetLobby();
             if(lobby) {
                 AgentStats stats;
-                if(func_00450CF0(lobby,elem->id,&stats)) {
+                if(SFOLobby_FindAgentInfo(lobby,elem->id,&stats)) {
                     RankArray& ranks=g_RankRows;
                     int rank=stats.rank;
                     if(rank>=0 && rank<ranks.count) {
@@ -351,7 +351,7 @@ static inline void merge_flush_func_002ABC60(void) {} /* merge_units */
 
 /* library prototypes shared by the blocks below (C linkage) */
 int cMemMan_Deallocate();
-void *memset(void *, int, int);
+void *memset(void*, int, unsigned int);
 
 #pragma cplusplus on
 

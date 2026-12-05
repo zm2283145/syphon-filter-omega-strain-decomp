@@ -140,7 +140,7 @@ TextStringValue* std_basic_string_char_char_traits_char_do_replace(TextStringVal
 }
 
 /* Copy inline string bytes directly and allocate owned storage for long strings. */
-extern "C" TextStringValue* func_00423160(TextStringValue* self, const TextStringValue* source)
+extern "C" TextStringValue* std_basic_string_char_char_traits_char_ctor_basicstringR_3(TextStringValue* self, const TextStringValue* source)
 {
     TextStringAllocator allocator;
     if (!(source->longString.word & 1)) {
@@ -157,7 +157,7 @@ extern "C" TextStringValue* func_00423160(TextStringValue* self, const TextStrin
 }
 
 /* Replace a substring with the complete inline or heap-backed source string. */
-extern "C" TextStringValue* func_004231F0(TextStringValue* self, unsigned int position,
+extern "C" TextStringValue* std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_2(TextStringValue* self, unsigned int position,
                                        unsigned int count, const TextStringValue* source)
 {
     TextStringAllocator allocator;

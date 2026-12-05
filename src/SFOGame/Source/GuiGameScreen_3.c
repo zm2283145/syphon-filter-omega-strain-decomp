@@ -105,7 +105,7 @@ typedef struct { char* vt; char pad[0x18]; int f1C; signed char f20; char pad21[
 extern "C" {
 extern char D_00586158[];
 extern char D_004E1680[];
-int nGlobalization_GetStringIndex(char* s);
+int nGlobalization_GetStringIndex(const char* s);
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Msg_E930* m, void* type);
 #endif /* merge_units */
@@ -184,7 +184,7 @@ static inline void merge_flush_func_0045EB00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045EB00 */
 
-/* merge_units: begin func_0045EB70 */
+/* merge_units: begin cClearClientInteractMsg_NetReceive */
 #pragma push /* merge_units */
 typedef struct EventMsg {
     void* vtbl;
@@ -206,7 +206,7 @@ extern void* cMessage_dtor(void* msg, short flags);
 
 
 /* Constructs a temporary event message around a call to ClearInteract_void. */
-void func_0045EB70(void) {
+void cClearClientInteractMsg_NetReceive(void) {
     EventMsg msg;
     cMessage_ctor_cMessageNameR(&msg, D_00586170);
     msg.vtbl = ((char*)D_004E16A0);
@@ -218,9 +218,9 @@ void func_0045EB70(void) {
 #undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_0045EB70(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0045EB70 */
+/* merge_units: end cClearClientInteractMsg_NetReceive */
 
-/* merge_units: begin func_0045EBC0 */
+/* merge_units: begin cDisplayClientInteractMsg_NetReceive */
 #pragma push /* merge_units */
 #include "GuiGameScreen_types.h"
 
@@ -256,7 +256,7 @@ extern char D_00586158;
 
 
 
-void func_0045EBC0(void) {
+void cDisplayClientInteractMsg_NetReceive(void) {
     struct { char * f30[9]; int f54; int f58[2]; } sl;
     int temp_a0;
 
@@ -278,7 +278,7 @@ void func_0045EBC0(void) {
 #undef D_00586158 /* merge_units */
 static inline void merge_flush_func_0045EBC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0045EBC0 */
+/* merge_units: end cDisplayClientInteractMsg_NetReceive */
 
 /* merge_units: begin func_0045EC60 */
 #pragma push /* merge_units */

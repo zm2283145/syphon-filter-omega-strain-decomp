@@ -450,7 +450,7 @@ static inline void merge_flush_func_001383B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001383B0 */
 
-/* merge_units: begin func_001383E0 */
+/* merge_units: begin cAISoundSystemMessage_Clone_void */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -470,11 +470,11 @@ struct Msg_0022ED30 : ClonedMessageBase {
 extern "C" {
 char D_0049AEB0[] = "player_msg.hh";
 }
-DEFINE_MESSAGE_CLONE(func_001383E0, Msg_0022ED30, 0x24, D_0049AEB0, 0x23, CLONE_BODY)
+DEFINE_MESSAGE_CLONE(cAISoundSystemMessage_Clone_void, Msg_0022ED30, 0x24, D_0049AEB0, 0x23, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001383E0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_001383E0 */
+/* merge_units: end cAISoundSystemMessage_Clone_void */
 
 /* merge_units: begin func_001384E0 */
 #pragma push /* merge_units */

@@ -26,7 +26,7 @@ typedef struct {
     float b[12];
 } Out_858;
 
-extern int func_00323248(void);
+extern int getVuFftMode(void);
 extern void VU0Save(Ctx_858* c);
 extern void VU0Restore(Ctx_858* c);
 extern void NellyAltDecodeSase3200(int h, void* p0, int* f4, void* p8, unsigned short n, unsigned short* pos, unsigned char* bit, float* s, int* k, float* m, float* v, float* g, int last);
@@ -96,7 +96,7 @@ int nciQuadrupleDecodeVoicePropSase3200(Ctx_858* a, Ctx_858* b, Ctx_858* c, Ctx_
     b->x28 = f;
     c->x28 = g;
     d->x28 = h;
-    if (func_00323248() == 3) {
+    if (getVuFftMode() == 3) {
         VU0Save(d);
         VU0Save(c);
         VU0Save(b);
@@ -127,7 +127,7 @@ int nciQuadrupleDecodeVoicePropSase3200(Ctx_858* a, Ctx_858* b, Ctx_858* c, Ctx_
         for (i = 0; i < 12; i++) o3->a[i] = v3[i];
         for (i = 0; i < 12; i++) o3->b[i] = m3[i];
     }
-    if (func_00323248() == 3) {
+    if (getVuFftMode() == 3) {
         VU0Restore(d);
         VU0Restore(c);
         VU0Restore(b);

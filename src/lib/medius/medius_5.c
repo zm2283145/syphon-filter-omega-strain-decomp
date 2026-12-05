@@ -7,7 +7,7 @@
 /* merge_units: begin func_002D0658 */
 extern void *memset(void *, int, unsigned int);
 extern char *strncpy(char *, const char *, unsigned int);
-extern char *strstr(char *, const char *);
+extern char *strstr(const char*, const char*);
 extern int atoi(const char *);
 extern char D_004AD3C8[];
 extern char D_004AD3D0[];
@@ -63,7 +63,7 @@ int MGCLGetMGCLBuildTimeStamp(char *out)
 /* merge_units: begin medius_2D0850 */
 #include "types.h"
 #if 0 /* merge_units */
-extern char* strncpy(char*, const char*, int);
+extern char* strncpy(char*, const char*, unsigned int);
 #endif /* merge_units */
 #define strncpy(a0, a1, a2) (strncpy((a0), (a1), (unsigned int)(a2))) /* merge_units */
 
@@ -228,7 +228,7 @@ int MGCLSetDefaultConnectParams(int *p)
 /* merge_units: begin func_002D0DB0 */
 typedef struct { int a; int b; char name[0x10]; int x18; char pad[0x18]; int x34; char pad2[0x64]; int x9C; } Rec0DB0;
 #if 0 /* merge_units */
-extern char* strncpy(char* d, const char* s, int n);
+extern char* strncpy(char* d, const char* s, unsigned int n);
 #endif /* merge_units */
 #define strncpy(a0, a1, a2) (strncpy((a0), (a1), (unsigned int)(a2))) /* merge_units */
 

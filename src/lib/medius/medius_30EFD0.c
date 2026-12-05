@@ -57,7 +57,7 @@ char *func_0030F0E8(char *s, int n)
 
 /* merge_units: begin func_0030F150 */
 #if 0 /* merge_units */
-extern int Libc_Strncmp(const char *, const char *, unsigned int);
+extern int Libc_Strncmp(const char*, const char*, int);
 #endif /* merge_units */
 #define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((a0), (a1), (int)(a2))) /* merge_units */
 

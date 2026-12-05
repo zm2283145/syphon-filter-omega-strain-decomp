@@ -268,7 +268,7 @@ extern Ent **D_0051F0D0;
 #define D_0051F0D0 (*(Ent * **)&D_0051F0D0) /* merge_units */
 
 
-extern int NetIsValidClientIndex(unsigned int);
+extern int NetIsValidClientIndex(int);
 #if 0 /* merge_units */
 extern Ent *DMEmalloc(int);
 #endif /* merge_units */

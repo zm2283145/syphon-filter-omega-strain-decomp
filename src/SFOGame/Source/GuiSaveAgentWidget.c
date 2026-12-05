@@ -108,7 +108,7 @@ unsigned char cAgentData_Create(int, int, int);
 unsigned char AgentData_Save(int);
 unsigned char cGameOptions_Save(int);
 void cMemCard_DeleteFile(Net_441370*, char*);
-int SaveAgentWidget_FindSlotFile(int, char*, char*);
+int SaveAgentWidget_FindSlotFile(int, const char*, char*);
 int SaveAgentWidget_SpaceCheck(Obj_441370*);
 }
 

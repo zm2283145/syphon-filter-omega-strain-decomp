@@ -3,7 +3,7 @@ extern float D_004B7770[];
 extern const float D_004E1D60;
 extern void reflectionToLpc(float *a, float *b);
 extern void lpcToCepstrum(float *a, float g, float *c);
-extern int func_00323250(void);
+extern int isInVuFftMode(void);
 extern void nvuRealFft(float *re, float *im, int n);
 extern void realFft(float *re, float *im, int n);
 extern void PostFilter(float *a, char *b, float f);
@@ -54,7 +54,7 @@ void NellyAskToEnv(float a, float *c, char *base, float *d, float *e, float b)
     }
     *i0 = *p * 1.6931471f;
     *i1 = *p * 0.30685288f;
-    if (func_00323250())
+    if (isInVuFftMode())
         nvuRealFft(re, im, 128);
     else
         realFft(re, im, 128);

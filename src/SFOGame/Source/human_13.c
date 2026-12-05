@@ -670,8 +670,8 @@ static inline void merge_flush_func_00198760(void) {}
 typedef struct { void* cur; void* first; void* last; void** node; int pad[4]; } C5DqIt;
 
 
-extern void func_00198C40(C5DqIt* out, C5Dq* d);
-extern void func_00198BE0(C5DqIt* out, C5Dq* d);
+extern void std_deque_cSkaSystem_Request_rend_2(C5DqIt* out, C5Dq* d);
+extern void std_deque_cSkaSystem_Request_rbegin_2(C5DqIt* out, C5Dq* d);
 #if 0 /* merge_units */
 extern int func_00198880(C5DqIt* a, C5DqIt* b);
 #endif /* merge_units */
@@ -686,8 +686,8 @@ float MotionCtrl_GetSelectorMetric(C5Motion* m, void* arg) {
     float sum = 0.0f;
     C5DqIt it;
     C5DqIt end;
-    func_00198C40(&it, &m->sel);
-    func_00198BE0(&end, &m->sel);
+    std_deque_cSkaSystem_Request_rend_2(&it, &m->sel);
+    std_deque_cSkaSystem_Request_rbegin_2(&end, &m->sel);
     while (func_00198880(&it, &end)) {
         sum += cSkaPlaybackList_FreezePlayback_cSkaPlaybackGroupIdR_bool(func_00198BC0(func_00198BD0(&it)), arg);
         DequeIter_Next(&it);

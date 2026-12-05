@@ -7,7 +7,7 @@
 /* merge_units: begin func_0010DA58 */
 extern int DIntr(void);
 extern int EIntr(void);
-extern void _sceSDC(unsigned int, unsigned int);
+extern void _sceSDC(int, int);
 void SyncDCache(unsigned int a, unsigned int b)
 {
     int s;

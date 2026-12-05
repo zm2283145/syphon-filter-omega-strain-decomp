@@ -134,15 +134,15 @@ void p2p_resolve_cb(const char *name, unsigned short port, int err)
 extern unsigned int D_0048C4B0;
 extern char D_005880A0[];
 extern unsigned short D_0058D178;
-extern int rt_p2p_get_current_address_type(unsigned int, int, int *);
-extern int rt_p2p_get_peer_address(unsigned int, int, int, char *, unsigned short *);
+extern int rt_p2p_get_current_address_type(int, int, int*);
+extern int rt_p2p_get_peer_address(int, int, int, char*, unsigned short*);
 #if 0 /* merge_units */
 extern int NetGetConnInfo(unsigned int, char **);
 #endif /* merge_units */
 #define NetGetConnInfo(a0, a1) (NetGetConnInfo((a0), (void * *)(a1))) /* merge_units */
 
 
-extern int RemoteClientConnects(int, int, char *, unsigned int);
+extern int RemoteClientConnects(int, int, char*, int);
 extern int RemoteClientDisconnectEvent(int, int);
 void p2p_peer_update_cb(int a, unsigned int b)
 {
@@ -212,7 +212,7 @@ void p2p_unconnected_data_cb(const char *name, unsigned short port, int c, unsig
 
 /* merge_units: begin func_002E6600 */
 extern unsigned char D_0048C454;
-extern void NetISendMyClientUpdate(int a, int b);
+extern void NetISendMyClientUpdate(unsigned int a, int b);
 void p2p_broadcast_update_cb(int a, unsigned char flag)
 {
     if (flag && D_0048C454)
@@ -258,7 +258,7 @@ extern int NetGetConnInfo(unsigned int, char **);
 #endif /* merge_units */
 #define NetGetConnInfo(a0, a1) (NetGetConnInfo((a0), (void * *)(a1))) /* merge_units */
 
-extern int NetIGetObject(char **, unsigned int);
+extern int NetIGetObject(unsigned char**, unsigned int);
 int NetISetFieldChanged(unsigned int id, int bit)
 {
     char *e = 0;
@@ -364,7 +364,7 @@ typedef struct { char pad[0x400]; int f400; } Ctx;
 extern char D_00588074[];
 extern unsigned short D_0058D178, D_0058C0B0;
 #if 0 /* merge_units */
-extern int NetGetConnInfo(int, Ctx **);
+extern int NetGetConnInfo(unsigned int, Ctx**);
 #endif /* merge_units */
 #define NetGetConnInfo(a0, a1) (NetGetConnInfo((unsigned int)(a0), (void * *)(a1))) /* merge_units */
 

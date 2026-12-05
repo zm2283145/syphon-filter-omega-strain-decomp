@@ -28,7 +28,7 @@ int thread_leave(N81E0 *n, int err)
 }
 /* merge_units: end func_003583A0 */
 
-/* merge_units: begin func_003583F0 */
+/* merge_units: begin __sceInsockErrnoLoc */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
@@ -36,7 +36,7 @@ int unblock();
 int thread_enter(int);                               
 int D_00492CE4 = 12;
 
-int func_003583F0(void) {
+int __sceInsockErrnoLoc(void) {
     int temp_v0;
 
     temp_v0 = thread_enter(1);
@@ -46,14 +46,14 @@ int func_003583F0(void) {
     unblock();
     return temp_v0 + 0xC;
 }
-/* merge_units: end func_003583F0 */
+/* merge_units: end __sceInsockErrnoLoc */
 
-/* merge_units: begin func_00358438 */
+/* merge_units: begin __sceInsockHErrnoLoc */
 #pragma mpwc_relax on
                                
 static const unsigned int dat_00492CE8[2] = { 0xFFFFFFFF, 0x0 };
 
-int func_00358438(void) {
+int __sceInsockHErrnoLoc(void) {
     int temp_v0;
 
     temp_v0 = thread_enter(1);
@@ -63,4 +63,4 @@ int func_00358438(void) {
     unblock();
     return temp_v0 + 0x10;
 }
-/* merge_units: end func_00358438 */
+/* merge_units: end __sceInsockHErrnoLoc */

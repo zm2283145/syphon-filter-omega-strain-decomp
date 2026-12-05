@@ -28,16 +28,16 @@ static inline void merge_flush_func_0043E6C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043E6C0 */
 
-/* merge_units: begin func_0043E740 */
+/* merge_units: begin std_vector_deleter_cArray_int_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "obj_list_dtor_shallow.h"
 
 /* Destroy an object list, optionally delete. */
-DEFINE_OBJ_LIST_DTOR_SHALLOW(func_0043E740)
+DEFINE_OBJ_LIST_DTOR_SHALLOW(std_vector_deleter_cArray_int_dtor_3)
 static inline void merge_flush_func_0043E740(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0043E740 */
+/* merge_units: end std_vector_deleter_cArray_int_dtor_3 */
 
 /* merge_units: begin func_0043E7B0 */
 #pragma push /* merge_units */
@@ -84,16 +84,16 @@ static inline void merge_flush_func_0043EAE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043EAE0 */
 
-/* merge_units: begin func_0043ECA0 */
+/* merge_units: begin alloc_ptr_node_cAllocator_node_dtor_void_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "ptr4_holder_dtor.h"
 
 /* Free the owned allocation, optionally delete. */
-DEFINE_PTR4_HOLDER_DTOR(func_0043ECA0, D_0049AE80)
+DEFINE_PTR4_HOLDER_DTOR(alloc_ptr_node_cAllocator_node_dtor_void_4, D_0049AE80)
 static inline void merge_flush_func_0043ECA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0043ECA0 */
+/* merge_units: end alloc_ptr_node_cAllocator_node_dtor_void_4 */
 
 /* merge_units: begin func_0043ED80 */
 #pragma push /* merge_units */

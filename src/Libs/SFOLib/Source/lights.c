@@ -432,11 +432,11 @@ struct Ctx {
 };
 extern "C" {
 #if 0 /* merge_units */
-unsigned char func_00372B30(Light* l);
+unsigned char cLightSrc_GetType(Light* l);
 #endif /* merge_units */
 struct Obj372AC0; /* merge_units */
-signed char func_00372B30(Obj372AC0* self); /* merge_units */
-#define func_00372B30(a0) ((unsigned char)func_00372B30((Obj372AC0 *)(a0))) /* merge_units */
+signed char cLightSrc_GetType(Obj372AC0* self); /* merge_units */
+#define cLightSrc_GetType(a0) ((unsigned char)cLightSrc_GetType((Obj372AC0 *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 V_00372120* cParallelLight_GetDirection(Light* l);
@@ -453,25 +453,25 @@ void* cLightSrc_GetPosition(Obj372AC0* self); /* merge_units */
 #define cLightSrc_GetPosition(a0) ((V_00372120 *)cLightSrc_GetPosition((Obj372AC0 *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-float func_00372B00(Light* l);
+float cLightSrc_GetAttenStart(Light* l);
 #endif /* merge_units */
 struct Obj372AC0; /* merge_units */
-float func_00372B00(Obj372AC0* self); /* merge_units */
-#define func_00372B00(a0) (func_00372B00((Obj372AC0 *)(a0))) /* merge_units */
+float cLightSrc_GetAttenStart(Obj372AC0* self); /* merge_units */
+#define cLightSrc_GetAttenStart(a0) (cLightSrc_GetAttenStart((Obj372AC0 *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-float func_00372AF0(Light* l);
+float cLightSrc_GetAttenEnd(Light* l);
 #endif /* merge_units */
 struct Obj372AC0; /* merge_units */
-float func_00372AF0(Obj372AC0* self); /* merge_units */
-#define func_00372AF0(a0) (func_00372AF0((Obj372AC0 *)(a0))) /* merge_units */
+float cLightSrc_GetAttenEnd(Obj372AC0* self); /* merge_units */
+#define cLightSrc_GetAttenEnd(a0) (cLightSrc_GetAttenEnd((Obj372AC0 *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-float func_00372AE0(Light* l);
+float cSceneLight_GetHotspotAngleCos(Light* l);
 #endif /* merge_units */
 struct Obj372AC0; /* merge_units */
-float func_00372AE0(Obj372AC0* self); /* merge_units */
-#define func_00372AE0(a0) (func_00372AE0((Obj372AC0 *)(a0))) /* merge_units */
+float cSceneLight_GetHotspotAngleCos(Obj372AC0* self); /* merge_units */
+#define cSceneLight_GetHotspotAngleCos(a0) (cSceneLight_GetHotspotAngleCos((Obj372AC0 *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 V_00372120* cSceneLight_GetDirection(Light* l);
@@ -497,15 +497,15 @@ float Math_MinF(float a, float b);
 }
 static inline float Falloff(Light* l, float len)
 {
-    float a = MAX(0.0f, len - func_00372B00(l));
-    float r = func_00372AF0(l) - func_00372B00(l);
+    float a = MAX(0.0f, len - cLightSrc_GetAttenStart(l));
+    float r = cLightSrc_GetAttenEnd(l) - cLightSrc_GetAttenStart(l);
     if (a < r) return 1.0f - a / r;
     return 0.0f;
 }
 static inline float Intensity(Light* l, Ctx* c, V_00372120* d)
 {
     float k = 1.0f;
-    switch (func_00372B30(l)) {
+    switch (cLightSrc_GetType(l)) {
     case 2:
         if (d) cVector_opAssign(d, cParallelLight_GetDirection(l));
         break;
@@ -534,11 +534,11 @@ static inline float Intensity(Light* l, Ctx* c, V_00372120* d)
         n.z = t.z / len;
         if (d) cVector_opAssign(d, &n);
         k = Falloff(l, len);
-        if (func_00372AE0(l) != 1.0f) {
+        if (cSceneLight_GetHotspotAngleCos(l) != 1.0f) {
             float dot = cVector_Dot(cSceneLight_GetDirection(l), &n);
             float lo = cSceneLight_GetFalloffAngleCos(l);
             if (!(dot <= lo)) {
-                float hi = func_00372AE0(l);
+                float hi = cSceneLight_GetHotspotAngleCos(l);
                 if (dot < hi)
                 {
                     float a = 1.0f - dot;
@@ -622,12 +622,12 @@ extern "C" void cLightMan_UpdateSources(Ctx* c, unsigned int mask, unsigned int 
         c->v2060.w = s;
     }
 }
-#undef func_00372B30 /* merge_units */
+#undef cLightSrc_GetType /* merge_units */
 #undef cParallelLight_GetDirection /* merge_units */
 #undef cLightSrc_GetPosition /* merge_units */
-#undef func_00372B00 /* merge_units */
-#undef func_00372AF0 /* merge_units */
-#undef func_00372AE0 /* merge_units */
+#undef cLightSrc_GetAttenStart /* merge_units */
+#undef cLightSrc_GetAttenEnd /* merge_units */
+#undef cSceneLight_GetHotspotAngleCos /* merge_units */
 #undef cSceneLight_GetDirection /* merge_units */
 #undef cSceneLight_GetFalloffAngleCos /* merge_units */
 static inline void merge_flush_func_00372120(void) {} /* merge_units */
@@ -651,15 +651,15 @@ void* cSceneLight_GetDirection(Obj372AC0* self) {
     return self->unk40;
 }
 
-float func_00372AE0(Obj372AC0* self) {
+float cSceneLight_GetHotspotAngleCos(Obj372AC0* self) {
     return self->unk54;
 }
 
-float func_00372AF0(Obj372AC0* self) {
+float cLightSrc_GetAttenEnd(Obj372AC0* self) {
     return self->unk14;
 }
 
-float func_00372B00(Obj372AC0* self) {
+float cLightSrc_GetAttenStart(Obj372AC0* self) {
     return self->unk10;
 }
 
@@ -671,7 +671,7 @@ void* cParallelLight_GetDirection(Obj372AC0* self) {
     return self->unk40;
 }
 
-signed char func_00372B30(Obj372AC0* self) {
+signed char cLightSrc_GetType(Obj372AC0* self) {
     return self->unk1E;
 }
 static inline void merge_flush_func_00372AC0(void) {} /* merge_units */

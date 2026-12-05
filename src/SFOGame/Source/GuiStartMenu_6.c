@@ -25,9 +25,9 @@ void GuiWeaponDisplay_SetItem(void*, int, int, int);
 void GuiWeaponDisplay_SetWeapon(void*, int);
 void GuiTextArrayWidget_SetText(void*, int, int, char*);
 char* nGlobalization_GetString_charP(char*);
-int sprintf(char*, char*, ...);
+int sprintf(char*, const char*, ...);
 char* cWeaponDB_GetEntry(void*, int);
-char* strncpy(char*, char*, int);
+char* strncpy(char*, const char*, unsigned int);
 int cWeapon_GetWeaponSlot(int);
 void GuiWeaponStats_SetWeaponStats(void*, int);
 void GuiMLTextWidget_Clear(void*);
@@ -238,7 +238,7 @@ Wpn_00455840* cWeaponDB_GetEntry(int db, int id);
 #endif /* merge_units */
 #define cWeaponDB_GetEntry(a0, a1) ((Wpn_00455840 *)cWeaponDB_GetEntry((void *)(a0), (a1))) /* merge_units */
 
-void Libc_Strcpy(char* d, char* s);
+void Libc_Strcpy(char* d, const char* s);
 int cGameFrontEnd_GetConvertedWeaponFireRate(int a);
 int cGameFrontEnd_GetConvertedWeaponDamage(int a);
 void cGameFrontEnd_ConvertIntToRomanNumeral(int a, char* buf, int n);

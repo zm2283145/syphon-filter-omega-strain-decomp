@@ -20,7 +20,7 @@ typedef struct SsoString {
 
 typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
 extern unsigned int strlen(const char* s);
-extern void std_basic_string_char_char_traits_char_reserve(SsoString* str, unsigned int n);
+extern void std_basic_string_char_char_traits_char_reserve(SsoString* str, int n);
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
 
 /* Constructs the string from a C string. */
@@ -39,7 +39,7 @@ SsoString* String_CtorCStr_41AF30(SsoString* str, const char* text)
 #pragma pop /* merge_units */
 /* merge_units: end func_0041AF30 */
 
-/* merge_units: begin func_0041AFB0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_append_charP_2 */
 #pragma push /* merge_units */
 /* Short-string-optimized string: bit 0 of the first word selects the long form. */
 typedef union String {
@@ -58,7 +58,7 @@ typedef union String {
 extern void std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR(String*, int, int, int);
 
 /* Calls std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR(str, size(str), 0, arg). */
-void func_0041AFB0(String* str, int arg)
+void std_basic_string_char_char_traits_char_append_charP_2(String* str, int arg)
 {
     int size;
     if (str->l.cap & 1)
@@ -68,7 +68,7 @@ void func_0041AFB0(String* str, int arg)
     std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR(str, size, 0, arg);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_0041AFB0 */
+/* merge_units: end std_basic_string_char_char_traits_char_append_charP_2 */
 
 /* merge_units: begin func_0041AFE0 */
 #pragma push /* merge_units */

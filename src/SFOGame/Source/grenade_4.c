@@ -236,7 +236,7 @@ extern char D_004A7C88[];
 extern char D_004A7C98[];
 extern char D_004A7CA8[];
 extern void* g_DecalMgr;
-void cVector_opSub(V* o, V* a, V* b);
+void cVector_opSub(V* o, const V* a, const V* b);
 void cVector_opMul(V* o, V* a, float k);
 void cVector_opAdd(V* o, V* a, V* b);
 #if 0 /* merge_units */

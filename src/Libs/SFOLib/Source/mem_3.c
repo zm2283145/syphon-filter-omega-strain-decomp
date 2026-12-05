@@ -71,7 +71,7 @@ struct Heap; /* merge_units */
 char* cMemBin_Allocate(Heap* h, unsigned int size, char* file, int line); /* merge_units */
 #define cMemBin_Allocate(a0, a1, a2, a3) (cMemBin_Allocate((Heap *)(a0), (a1), (char *)(a2), (a3))) /* merge_units */
 
-void memset(void* p, int c, unsigned int n);
+void memset(void* p, int c, int n);
 void cMemMan_Init_int_uint_uint(int binIndex, unsigned int heapSize, unsigned int blockSize);
 }
 

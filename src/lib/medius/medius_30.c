@@ -40,8 +40,8 @@ int SMMigrateOrderPacketHandler(unsigned int a, int b, unsigned int c, int *out)
 /* merge_units: end func_002E85B8 */
 
 /* merge_units: begin func_002E86A8 */
-extern int NetIsValidConnectionIndex(unsigned int);
-extern int NetIsValidClientIndex(unsigned int);
+extern int NetIsValidConnectionIndex(int);
+extern int NetIsValidClientIndex(int);
 extern void NetStreamMediaProcessClientInfoPacket(unsigned int, unsigned char *);
 
 int StreamMediaClientInfoPacketHandler(unsigned int port, int unused, unsigned int b, unsigned char *m)
@@ -97,7 +97,7 @@ extern int NetGetConnInfo(unsigned int a, Tbl **out);
 
 
 #if 0 /* merge_units */
-extern int NetGetClientInfo(unsigned int a, unsigned int b, Player **out);
+extern int NetGetClientInfo(unsigned int a, int b, Player** out);
 #endif /* merge_units */
 #define NetGetClientInfo(a0, a1, a2) (NetGetClientInfo((a0), (a1), (char * *)(a2))) /* merge_units */
 
@@ -118,7 +118,7 @@ extern void NetSetSessionMasterClientIndex(unsigned int a, unsigned int b);
 extern void MyClientJoins(unsigned int a, unsigned int b);
 extern void NetISetMyClientReceiveBroadcast(unsigned int a, int b);
 #if 0 /* merge_units */
-extern void AcceptClientIntoGame(unsigned int a, unsigned int b, int c, int d);
+extern void AcceptClientIntoGame(unsigned int a, int b, int c, int d);
 #endif /* merge_units */
 void AcceptClientIntoGame(); /* merge_units */
 
@@ -283,12 +283,12 @@ extern int NetIsValidClientIndex(int);
 #define NetIsValidClientIndex(a0) (NetIsValidClientIndex((unsigned int)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int NetIGetSessionMasterClientIndex(unsigned int*, unsigned int);
+extern int NetIGetSessionMasterClientIndex(int*, unsigned int);
 #endif /* merge_units */
 #define NetIGetSessionMasterClientIndex(a0, a1) (NetIGetSessionMasterClientIndex((int *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int NetGetClientInfo(unsigned int, int, char**);
+extern int NetGetClientInfo(unsigned int, unsigned int, char**);
 #endif /* merge_units */
 #define NetGetClientInfo(a0, a1, a2) (NetGetClientInfo((a0), (unsigned int)(a1), (a2))) /* merge_units */
 

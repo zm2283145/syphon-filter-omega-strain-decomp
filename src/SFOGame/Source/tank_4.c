@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00287420 */
+/* merge_units: begin cStopSoundMsg_dtor_7 */
 #pragma push /* merge_units */
 #include "types.h"
 #pragma push
@@ -15,20 +15,20 @@
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_00287420, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_7, D_004DADF0)
 static inline void merge_flush_func_00287420(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00287420 */
+/* merge_units: end cStopSoundMsg_dtor_7 */
 
-/* merge_units: begin func_002874B0 */
+/* merge_units: begin cPlaySoundMsg_dtor_void_5 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_002874B0, D_004DAE30)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_void_5, D_004DAE30)
 static inline void merge_flush_func_002874B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002874B0 */
+/* merge_units: end cPlaySoundMsg_dtor_void_5 */
 
 /* merge_units: begin func_00287540 */
 #pragma push /* merge_units */

@@ -43,19 +43,19 @@ static inline void merge_flush_func_0029C590(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_0029C590 */
 
-/* merge_units: begin func_0029C8D0 */
+/* merge_units: begin String_Dtor_5 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "stream_string_dtor.h"
 
 /* Destroy a string holder: free heap storage, optionally delete. */
-DEFINE_STREAM_STRING_DTOR(func_0029C8D0)
+DEFINE_STREAM_STRING_DTOR(String_Dtor_5)
 static inline void merge_flush_func_0029C8D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0029C8D0 */
+/* merge_units: end String_Dtor_5 */
 
-/* merge_units: begin func_0029C9C0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_3 */
 #pragma push /* merge_units */
 /* Short-string-optimized string: bit 0 of the first byte marks heap storage. */
 typedef struct SsoString {
@@ -73,7 +73,7 @@ typedef struct { char unused; } Allocator; /* empty allocator object passed by v
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
 
 /* Assigns the range [first, last) to the string (replaces the whole contents). */
-void* func_0029C9C0(SsoString* str, const char* first, const char* last)
+void* std_basic_string_char_char_traits_char_assign_charP_charP_intP_3(SsoString* str, const char* first, const char* last)
 {
     Allocator alloc;
     int len;
@@ -85,7 +85,7 @@ void* func_0029C9C0(SsoString* str, const char* first, const char* last)
 }
 static inline void merge_flush_func_0029C9C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0029C9C0 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_3 */
 
 /* merge_units: begin func_0029CA10 */
 #pragma push /* merge_units */

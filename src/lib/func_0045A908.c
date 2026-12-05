@@ -6,21 +6,21 @@
 
 #include "types.h"
 
-extern int func_003583F0(void);
-extern int func_00358438(void);
+extern int __sceInsockErrnoLoc(void);
+extern int __sceInsockHErrnoLoc(void);
 extern int sceInsockAbort(int, int);
 
-int func_0045A908(void) {
+int __sceNetGlueErrnoLoc(void) {
     int tmp0;
 
-    tmp0 = func_003583F0();
+    tmp0 = __sceInsockErrnoLoc();
     return tmp0;
 }
 
-int func_0045A928(void) {
+int __sceNetGlueHErrnoLoc(void) {
     int tmp0;
 
-    tmp0 = func_00358438();
+    tmp0 = __sceInsockHErrnoLoc();
     return tmp0;
 }
 

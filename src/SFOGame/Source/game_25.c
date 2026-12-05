@@ -54,10 +54,10 @@ extern void* cHogList_Open(void* self, char* path, int a, int b);
 
 
 extern void cScriptInterpreter_SetHog(void* interp, void* script);
-extern void cScriptInterpreter_LoadScript(void* interp, const char* name, int a);
+extern void cScriptInterpreter_LoadScript(void* interp, char* name, int a);
 extern int cScriptInterpreter_CheckAllReferences(void* interp);
 extern void cScriptInterpreter_ExecuteInitCode(void* interp);
-extern void cScriptInterpreter_CallFunction(void* interp, const char* name, int a);
+extern void cScriptInterpreter_CallFunction(void* interp, char* name, int a);
 
 /* Loads and starts the arcade script, then loads the second resource. */
 void OpenScriptHog(void* self)
@@ -151,9 +151,9 @@ static inline void merge_flush_func_00136A90(void) {} /* merge_units */
 struct E_00136BD0 { int f0; int f4; int f8; int fC; };
 struct L_00136BD0 { int f0; int n; E_00136BD0* arr; };
 struct O_00136BD0 { char pad[0x98]; L_00136BD0* l; };
-extern "C" { extern char D_0049A890[]; void func_00139EE0(void* p, short f); 
+extern "C" { extern char D_0049A890[]; void std_vector_deleter_cArray_int_dtor_5(void* p, short f); 
 #if 0 /* merge_units */
-void cMemMan_Deallocate(int pool, void* p, const char* file, int line);
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 #endif /* merge_units */
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (char *)(a2), (a3))) /* merge_units */
@@ -167,7 +167,7 @@ extern "C" void cGameSystem_ClearNodeGroups(O_00136BD0* o)
         l = o->l;
         {
             AllocGuard g;
-            if (l) { if (l) { if (l) func_00139EE0(l, 0); } }
+            if (l) { if (l) { if (l) std_vector_deleter_cArray_int_dtor_5(l, 0); } }
             cMemMan_Deallocate(0, l, D_0049A890, 0x107);
         }
         o->l = 0;

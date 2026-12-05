@@ -47,7 +47,7 @@ static inline void merge_flush_group_3D9CC0(void) {} /* merge_units */
 #include "scriptManager_types.h"
 
 extern ScriptManager D_00555070;
-extern int strlen(void* obj);
+extern int strlen(const void* obj);
 extern int cScriptVars_extend(ScriptBound* self, int binding);
 extern int cScriptInterpreter_FindScriptObj(ScriptManager* manager, void* obj, int* key, int* out);
 

@@ -1,6 +1,6 @@
 extern unsigned int D_0048C450;
 extern int NetGetConnInfo(unsigned int, char **);
-extern int NetIGetDataStream(char **, unsigned int);
+extern int NetIGetDataStream(unsigned char**, unsigned int);
 int NetIEndDataStream(unsigned int id)
 {
     char *q = 0;

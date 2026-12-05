@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0033D0C0 */
+/* merge_units: begin GuiLobbyScreen_ReturnToOnlineOfflineSelect */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -40,7 +40,7 @@ void std_basic_string_char_char_traits_char_ctor_charP(void* s, char* t);
 void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, const void* s);
 void* String_Dtor(void* s, short f);
 char* std_basic_string_char_char_traits_char_c_str(void* s);
-void func_0033D0C0(void* self);
+void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self);
 }
 static inline void Zero3(int* p) { int* q = p; q[0] = 0; q[1] = 0; q[2] = 0; }
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
@@ -52,7 +52,7 @@ struct Str_3D0C0 {
     __declspec(weak) __declspec(DROPDTOR) ~Str_3D0C0() { String_Dtor(this, 0); }
     Str_3D0C0& operator=(const Str_3D0C0& o) { std_basic_string_char_char_traits_char_assign_basicstringR(this, &o); return *this; }
 };
-void func_0033D0C0(void* self)
+void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self)
 {
     if (D_00532FE8) {
         while (cGameFrontEnd_PopMessageBox(D_004FFC04, -1)) {
@@ -85,7 +85,7 @@ void func_0033D0C0(void* self)
 }
 static inline void merge_flush_func_0033D0C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0033D0C0 */
+/* merge_units: end GuiLobbyScreen_ReturnToOnlineOfflineSelect */
 
 /* merge_units: begin func_0033D310 */
 #pragma push /* merge_units */
@@ -104,9 +104,9 @@ extern "C" unsigned char D_00532FE8;
 
 extern "C" void GuiWidget_onAdvanceTime(C3D310* self);
 #if 0 /* merge_units */
-extern "C" void func_0033D0C0(C3D310* self);
+extern "C" void GuiLobbyScreen_ReturnToOnlineOfflineSelect(C3D310* self);
 #endif /* merge_units */
-#define func_0033D0C0(a0) (func_0033D0C0((void *)(a0))) /* merge_units */
+#define GuiLobbyScreen_ReturnToOnlineOfflineSelect(a0) (GuiLobbyScreen_ReturnToOnlineOfflineSelect((void *)(a0))) /* merge_units */
 
 
 extern "C" void GuiLobbyScreen_onAdvanceTime(C3D310* self)
@@ -114,10 +114,10 @@ extern "C" void GuiLobbyScreen_onAdvanceTime(C3D310* self)
     GuiWidget_onAdvanceTime(self);
     self->Slot22();
     if (D_00532FE8)
-        func_0033D0C0(self);
+        GuiLobbyScreen_ReturnToOnlineOfflineSelect(self);
 }
 #undef D_00532FE8 /* merge_units */
-#undef func_0033D0C0 /* merge_units */
+#undef GuiLobbyScreen_ReturnToOnlineOfflineSelect /* merge_units */
 static inline void merge_flush_func_0033D310(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0033D310 */

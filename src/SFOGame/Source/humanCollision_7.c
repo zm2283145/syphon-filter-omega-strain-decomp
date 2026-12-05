@@ -213,18 +213,18 @@ typedef struct { RNode** p; } RIt;
 struct RNode { int f0; RNode* parent; RVec children; };
 extern int cTreeNode_cSkaSystemPtr_HasChildren(RNode* n);
 extern unsigned char cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(RNode* n, RNode* t);
-extern int func_001E8F60(RIt* a, RIt* b);
-extern RIt* func_001E8F80(RIt* it);
+extern int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq(RIt* a, RIt* b);
+extern RIt* std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaSystemPtrPtrPtr_opInc(RIt* it);
 extern RIt std_vector_cTreeNode_cSkaSystemPtrPtr_end(RVec* v);
-extern RIt* func_001E8FC0(RIt* dst, const RIt& src);
-extern RIt func_001E8FD0(RVec* v);
-extern int func_001E8FE0(RVec* v);
-static inline bool NotEmpty(RVec* v) { return !func_001E8FE0(v); }
+extern RIt* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor(RIt* dst, const RIt& src);
+extern RIt std_vector_cTreeNode_cSkaSystemPtrPtr_begin(RVec* v);
+extern int cArray_cTreeNode_cSkaSystemPtrPtr_Empty(RVec* v);
+static inline bool NotEmpty(RVec* v) { return !cArray_cTreeNode_cSkaSystemPtrPtr_Empty(v); }
 extern int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(RIt* a, RIt* b);
-extern RIt* func_001E9010(RIt* it);
-extern RNode** func_001E9030(RIt* w);
+extern RIt* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(RIt* it);
+extern RNode** cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(RIt* w);
 extern void cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2(RIt* out, RVec* v);
-extern void func_001E9060(RIt* out, RVec* v);
+extern void cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(RIt* out, RVec* v);
 unsigned char cTreeNode_cSkaSystemPtr_IsAttached(RNode* n, RNode* t);
 }
 
@@ -233,11 +233,11 @@ static inline bool Check(RNode* n, RNode* t) {
     if (cTreeNode_cSkaSystemPtr_HasChildren(n)) {
         bool found = 0;
         RIt it, end;
-        func_001E9060(&it, &n->children);
+        cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(&it, &n->children);
         cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2(&end, &n->children);
         while (cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(&it, &end)) {
-            if (cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(*func_001E9030(&it), t)) { found = 1; break; }
-            func_001E9010(&it);
+            if (cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(*cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(&it), t)) { found = 1; break; }
+            cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(&it);
         }
         return found;
     }
@@ -254,8 +254,8 @@ static inline unsigned char Up1(RNode* p, RNode* t) {
     return Check(p, t);
 }
 
-static inline void ItBegin(RIt* it, RVec* v) { func_001E8FC0(it, func_001E8FD0(v)); }
-static inline void ItEnd(RIt* it, RVec* v) { func_001E8FC0(it, std_vector_cTreeNode_cSkaSystemPtrPtr_end(v)); }
+static inline void ItBegin(RIt* it, RVec* v) { cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor(it, std_vector_cTreeNode_cSkaSystemPtrPtr_begin(v)); }
+static inline void ItEnd(RIt* it, RVec* v) { cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor(it, std_vector_cTreeNode_cSkaSystemPtrPtr_end(v)); }
 static inline bool Search(RNode* n, RNode* t) {
     if (n == t) return 1;
     if (NotEmpty(&n->children)) {
@@ -263,9 +263,9 @@ static inline bool Search(RNode* n, RNode* t) {
         RIt it, end;
         ItBegin(&it, &n->children);
         ItEnd(&end, &n->children);
-        while (!func_001E8F60(&it, &end)) {
+        while (!cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq(&it, &end)) {
             if (Check(*it.p, t)) { found = 1; break; }
-            func_001E8F80(&it);
+            std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaSystemPtrPtrPtr_opInc(&it);
         }
         return found;
     }

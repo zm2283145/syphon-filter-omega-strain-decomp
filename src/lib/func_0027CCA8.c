@@ -2,7 +2,7 @@ typedef struct { int f0; int f4; int arg; int fc; char s1[0x100]; char s2[0x100]
 extern M0027CCA8 D_005040C0;
 extern char D_00504080[];
 extern void sceNetcnfifInit();
-extern void Libc_Strcpy(char* d, char* s);
+extern void Libc_Strcpy(char* d, const char* s);
 extern void sce_call_rpc(char* a, M0027CCA8* b, int n);void sceNetcnfifDeleteEntry(char* s, int b, char* t)
 {
     M0027CCA8* m;

@@ -149,7 +149,7 @@ void cGameGobjController_SOBJ_init(void) {
     cScriptBase_declareMsgUse(D_004F7A40, D_004F7A20);
 }
 
-int* func_0022F170(void) {
+int* cGameGobjController_SOBJ_getClassId(void) {
     return &D_004F7A38;
 }
 
@@ -172,7 +172,7 @@ void cTimerExpiredMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004F7A28, *cMessage_SOBJ_getClassId());
 }
 
-int* func_0022F1F0(void) {
+int* cTimerExpiredMsg_SOBJ_getClassId(void) {
     return &D_004F7A20;
 }
 

@@ -306,7 +306,7 @@ float cQuaternion_Z_void_2(const cQuaternion* self);
 cVector* cVector_ctor_cVectorR(cVector* self, const cVector* src);
 cVector* cVector_ctor_float_float_float_float(cVector* self, float x, float y, float z, float w);
 cVector* cVector_Normalize_floatR(cVector* self, float* len);
-float cVector_X_void(const cVector* self);
+float cVector_X_void(cVector* self);
 float cVector_Y_void(const cVector* self);
 float cVector_Z_void(const cVector* self);
 float SQUARE(float f);

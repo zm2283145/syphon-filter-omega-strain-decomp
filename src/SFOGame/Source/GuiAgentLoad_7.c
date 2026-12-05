@@ -36,10 +36,10 @@ extern "C" {
     void cMemCard_RenameFile(void*,const char*,const char*);
     char*strchr(const char*,int);
     int strncasecmp(const char*,const char*,int);
-    char*strncpy(char*,const char*,int);
+    char*strncpy(char*, const char*, unsigned int);
     int AgentFile_DecodeName(const char*,char*,int*,int);
-    int AgentFile_EncodeName(const char*,char*,int,int);
-    int cGameFrontEnd_PushMessageBox(void*,int,const char*,const char*,void*,int);
+    int AgentFile_EncodeName(const char*, char*, int, unsigned int);
+    int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, void*, int);
     void cGameFrontEnd_PopMessageBox(void*,int);
     char*nGlobalization_GetString_charP(const char*);
     void GuiTextWidget_SetText(void*,const char*,int);
@@ -144,15 +144,15 @@ extern "C" void GuiAgentDirectoryWidget_UpdateNameList(GuiSaveAgentWidget*self) 
 #pragma pop /* merge_units */
 /* merge_units: end func_00292E80 */
 
-/* merge_units: begin func_002933E0 */
+/* merge_units: begin cArray_charPtr_dtor_void_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_002933E0, std_vector_imp_charPtr_1_dtor_void_2)
+DEFINE_BASE_DTOR_CHAIN(cArray_charPtr_dtor_void_4, std_vector_imp_charPtr_1_dtor_void_2)
 #pragma pop /* merge_units */
-/* merge_units: end func_002933E0 */
+/* merge_units: end cArray_charPtr_dtor_void_4 */
 
 /* merge_units: begin func_00293440 */
 #pragma push /* merge_units */

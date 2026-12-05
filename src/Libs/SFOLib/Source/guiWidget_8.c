@@ -46,15 +46,15 @@ DEFINE_LIST_INSERT_BEFORE(List_InsertBefore_420710)
 #pragma pop /* merge_units */
 /* merge_units: end func_00420710 */
 
-/* merge_units: begin func_004208D0 */
+/* merge_units: begin alloc_ptr_node_cAllocator_node_dtor_void_5 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "ptr4_holder_dtor.h"
 
 /* Free the owned allocation, optionally delete. */
-DEFINE_PTR4_HOLDER_DTOR(func_004208D0, D_0049AE80)
+DEFINE_PTR4_HOLDER_DTOR(alloc_ptr_node_cAllocator_node_dtor_void_5, D_0049AE80)
 #pragma pop /* merge_units */
-/* merge_units: end func_004208D0 */
+/* merge_units: end alloc_ptr_node_cAllocator_node_dtor_void_5 */
 
 /* merge_units: begin func_004209B0 */
 #pragma push /* merge_units */
@@ -77,12 +77,12 @@ List* func_004209C0(List* l) {
 #pragma pop /* merge_units */
 /* merge_units: end func_004209B0 */
 
-/* merge_units: begin func_004209E0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_004209E0)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7)
 #pragma pop /* merge_units */
-/* merge_units: end func_004209E0 */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7 */

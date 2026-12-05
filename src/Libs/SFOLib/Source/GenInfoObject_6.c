@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00439390 */
+/* merge_units: begin cGenInfoObject_GenInfoUpdateCallback */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
@@ -21,7 +21,7 @@ void cGenInfoObject_DoPendingActDeacts(NetOwnEnt* tbl);
 void cGenInfoObject_DoPendingOwner(NetOwnEnt* tbl);
 }
 typedef struct { char pad[4]; int owner; char pad8[0x1C - 8]; NetOwnEnt* tbl; } Hdl_9390;
-extern "C" void func_00439390(int id, int sess, int kind)
+extern "C" void cGenInfoObject_GenInfoUpdateCallback(int id, int sess, int kind)
 {
     Hdl_9390* h;
     if (NetGetObject((NetOwnHdl**)&h, sess) == 0) {
@@ -60,4 +60,4 @@ extern "C" void func_00439390(int id, int sess, int kind)
 }
 static inline void merge_flush_func_00439390(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00439390 */
+/* merge_units: end cGenInfoObject_GenInfoUpdateCallback */

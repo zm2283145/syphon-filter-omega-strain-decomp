@@ -49,7 +49,7 @@ G_002AFA80* cDME_GetLobby(void);
 
 void SFOLobby_MissionScreenExit(G_002AFA80* g);
 void cGameFrontEnd_LobbyCallback(void);
-int func_0044B420(G_002AFA80* g, void* cb, void* a, void* b);
+int SFOLobby_CellScreenStart(G_002AFA80* g, void* cb, void* a, void* b);
 Ag_002AFA80* cGameSystem_GetAgentData(void* a, int b);
 void Libc_Strcpy(char* d, const char* s);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_002AFA80* s, const char* c);
@@ -92,7 +92,7 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
     if (g) {
         if (g->f255C == 4)
             SFOLobby_MissionScreenExit(g);
-        if (func_0044B420(g, (void*)cGameFrontEnd_LobbyCallback, self->fC8, self->fAC)) {
+        if (SFOLobby_CellScreenStart(g, (void*)cGameFrontEnd_LobbyCallback, self->fC8, self->fAC)) {
             char* n = g->name;
             G_002AFA80* g2;
             if (n) {

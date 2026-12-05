@@ -3,7 +3,7 @@ typedef struct { char pad0[0x2A]; unsigned short m; unsigned short n; char pad2E
 extern R D_005141C0[];
 extern Info D_0048BD90[];
 extern void *memcpy(void *, const void *, unsigned int);
-extern int func_002BAD48(int);
+extern int _sceMcpFlushCache(int);
 int _sceMcpWriteUserClustOnCache(int i, char *src, int blk)
 {
     Info *p = &D_0048BD90[i];
@@ -25,7 +25,7 @@ int _sceMcpWriteUserClustOnCache(int i, char *src, int blk)
         D_005141C0[i].c++;
         return 1;
     }
-    r = func_002BAD48(i);
+    r = _sceMcpFlushCache(i);
     D_005141C0[i].a = sec;
     D_005141C0[i].b = sec;
     D_005141C0[i].s = s;

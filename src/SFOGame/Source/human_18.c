@@ -319,16 +319,16 @@ typedef struct { int id; void* a; } Pair_L;
 extern "C" {
 void cArray_FixedSize_cSkaAnimEvent_7_ctor_void(void* p);
 void cArray_cTimedEvent_ctor_void(void* p);
-void* func_001BE5A0(void* p, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void* func_0018A210(void* p, short f);
+void* cSkaAnimEvent_dtor(void* p, short f);
 }
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
 struct Arr7_L { Pair_L p[7]; Arr7_L() { cArray_FixedSize_cSkaAnimEvent_7_ctor_void(this); } __declspec(weak) __declspec(MSG_DTOR) ~Arr7_L() {} };
 struct Tail_L { char t[0x14]; Tail_L() { cArray_cTimedEvent_ctor_void(this); } __declspec(weak) __declspec(MSG_DTOR) ~Tail_L() {} };
 struct X_L { unsigned char kind; Arr7_L pairs; Tail_L tail;
     X_L() : kind(0) {}
-    __declspec(weak) __declspec(MSG_DTOR) ~X_L() { func_001BE5A0((char*)this + 0x3C, 0); __destroy_array((char*)this + 4, (void*)func_0018A210, 8, 7); } };
+    __declspec(weak) __declspec(MSG_DTOR) ~X_L() { std_vector_deleter_cTimedEvent_dtor((char*)this + 0x3C, 0); __destroy_array((char*)this + 4, (void*)cSkaAnimEvent_dtor, 8, 7); } };
 struct Rate_L { float x, y, z, w; Rate_L(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
 typedef struct { int a, b; } Y_L;
 typedef struct { char pad[0x40]; } Ev_L;

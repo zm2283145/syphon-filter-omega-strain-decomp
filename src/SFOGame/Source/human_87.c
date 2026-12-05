@@ -92,7 +92,7 @@ typedef struct Root {
 
 extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(Root* r);
 extern Plc* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(Root* r);
-extern void cQuatVec_ctor_cQuatVecR(Plc* d, Plc* s);
+extern void cQuatVec_ctor_cQuatVecR(Plc* d, const Plc* s);
 extern V4* cSkaAnimAnchor_TreeNode_GetDeltaPos_WorldSpace(Root* r);
 extern void cVector_ctor_cVectorR(V4* d, V4* s);
 extern Plc* cSkaAnimAnchor_TreeNode_GetSkeletonTarget_WorldSpace(Root* r);

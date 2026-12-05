@@ -151,12 +151,12 @@ extern void cFileMan_ctor_void(FileMan_EF660* f);
 extern void cFileMan_EncodeFilename_charP_cFileManR(FileMan_EF660* f, char* name, int a);
 extern void* cFileMan_dtor(void* f, short flag);
 extern int cTexMan_AddTextureFromFile_cFileManR(TexMgr_EF660* mgr, FileMan_EF660* f);
-extern void func_003F0580(Vec_EF660* v);
+extern void std_vector_AnimType_ctor(Vec_EF660* v);
 extern void std_vector_pod_AnimType_reserve(Vec_EF660* v, int n);
 extern void* CreateAnimation(Self_EF660* self, char** cursor, Vec_EF660* types);
 extern void CreateFeature(Self_EF660* self, char** cursor);
 extern void PatchAnimation(Self_EF660* self, Vec_EF660* types);
-extern void func_003F0490(Vec_EF660* v, int f);
+extern void std_vector_AnimType_dtor(Vec_EF660* v, int f);
 Self_EF660* cInterfaceModel_ctor(Self_EF660* self, char** cursor, int arg, Self_EF660* parent);
 }
 
@@ -349,7 +349,7 @@ extern "C" Self_EF660* cInterfaceModel_ctor(Self_EF660* self, char** cursor, int
     } while (++i < n); }
     p = (char*)(((int)p + 3) & ~3);
 
-    func_003F0580(&types);
+    std_vector_AnimType_ctor(&types);
     types.owned = 1;
     n = *(int*)*cursor; *cursor += 4;
     self->n6C = n;
@@ -393,7 +393,7 @@ extern "C" Self_EF660* cInterfaceModel_ctor(Self_EF660* self, char** cursor, int
         if (o) o = cInterfaceModel_ctor(o, cursor, arg, self);
         self->a84[i] = o;
     }
-    func_003F0490(&types, -1);
+    std_vector_AnimType_dtor(&types, -1);
 
     if (self->f18 >= 0 && (g_TextureMgr->tex[self->f18]->flags & 0x100)) {
         self->b63 = 1;

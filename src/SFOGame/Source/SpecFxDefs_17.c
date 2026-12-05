@@ -355,7 +355,7 @@ void func_00234070(It10* dst, It10* src);
 void std_list_deleter_voidPtr_begin_void_2(ONode10** out, void* list);
 void std_list_cHotboxPtr_generic_iterator_1_ctor(OIt10* dst, ONode10* n);
 void std_list_cHotboxPtr_end_void_2(OIt10* out, void* list);
-void func_00234080(OIt10* dst, OIt10* src);
+void cConstLListIterator_cHotboxPtr_ctor(OIt10* dst, OIt10* src);
 void std_list_cElementPtr_push_back_cElementPR(void* list, Entry10** v);
 void std_list_imp_voidPtr_remove_if(void* list, Pred10 p);
 void cParticle_dtor(Tracer10* t, int n);
@@ -363,7 +363,7 @@ void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 Tracer10* cParticle_ctor(void* p, int id, M4* m, float scale);
 void cParticle_NextFrame(Tracer10* t, float dt, M4* m, int z);
 void cParticle_SetBoxData_cGOBJP_float_float_float_etc(Tracer10* t, float a, float b, Cam10* cam, float c, int flag);
-void func_003A3340(Tracer10* t, Cam10* cam, Box0* box, bool flag);
+void cParticleBox_SetBoxData(Tracer10* t, Cam10* cam, Box0* box, bool flag);
 void cParticle_SetBoxData_float_float(Tracer10* t, float s, float f);
 void cWind_NextFrame(void* p, float dt);
 Box func_00234110(Box0* a, Box0* b);
@@ -393,7 +393,7 @@ static inline void OBegI_(OIt10* out, void* l) { ONode10* raw; std_list_deleter_
 static inline void OBegI(OIt10* out, void* l) { OBegI_(out, l); }
 static inline void OBegin0(OIt10* out, void* l) { OIt10 t; OBegI(&t, l); *out = t; }
 static inline void OBegin(OIt10* out, void* l) { OBegin0(out, l); }
-static inline void OEndI_(OIt10* out, void* l) { OIt10 e; std_list_cHotboxPtr_end_void_2(&e, l); func_00234080(out, &e); }
+static inline void OEndI_(OIt10* out, void* l) { OIt10 e; std_list_cHotboxPtr_end_void_2(&e, l); cConstLListIterator_cHotboxPtr_ctor(out, &e); }
 static inline void OEndI(OIt10* out, void* l) { OEndI_(out, l); }
 static inline void OEndW(OIt10* out, void* l) { OEndI(out, l); }
 static inline bool ONotEnd(OIt10* it, void* l) { OIt10 e2; OEndW(&e2, l); return it->n != e2.n; }
@@ -577,7 +577,7 @@ extern "C" void SnowField_Update(Self10* self, float dt)
                 Box b2;
                 b2 = func_00234110(&big, e->obj->GetBox());
                 SetCP(&m, &b2, V4());
-                func_003A3340(e->t, cam, &b2, self->id != 0x16);
+                cParticleBox_SetBoxData(e->t, cam, &b2, self->id != 0x16);
                 cParticle_SetBoxData_float_float(e->t, scale, ((CamF*)*cLList_cCAMERA_GOBJPtr_Front(g_CameraObject))->f60);
                 cParticle_NextFrame(e->t, dt, &m, 0);
             }

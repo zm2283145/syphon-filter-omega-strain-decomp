@@ -56,7 +56,7 @@ void std_swap_vectordeleterR_vectordeleterR_46(Vec_3FECD0* a, Vec_3FECD0* b);
 #endif /* merge_units */
 #define std_swap_vectordeleterR_vectordeleterR_46(a0, a1) (std_swap_vectordeleterR_vectordeleterR_46((PtrVec *)(a0), (PtrVec *)(a1))) /* merge_units */
 
-void func_003F4390(Vec_3FECD0* a);
+void std_vector_deleter_cKeyframe_float_clear(Vec_3FECD0* a);
 }
 
 static inline E_3FECD0* Alloc_3FECD0(unsigned int n) { AllocGuard g; return (E_3FECD0*)cMemMan_Allocate(0, n * sizeof(E_3FECD0), D_004BE530, 0x5C); }

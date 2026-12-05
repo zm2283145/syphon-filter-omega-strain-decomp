@@ -13,11 +13,11 @@
 
 #include "loose05_types.h"
 
-extern Rel* func_00460F20(Rel* r);
+extern Rel* std_vector_imp_tQuip_ctor(Rel* r);
 
 /* Constructor: clears the triple and sets the enabled flag. */
 FlaggedRel* cArray_tQuip_ctor(FlaggedRel* self) {
-    func_00460F20(&self->rel);
+    std_vector_imp_tQuip_ctor(&self->rel);
     self->enabled = 1;
     return self;
 }
@@ -25,7 +25,7 @@ static inline void merge_flush_func_00460E90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00460E90 */
 
-/* merge_units: begin func_00460EC0 */
+/* merge_units: begin std_vector_tQuip_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -33,12 +33,12 @@ static inline void merge_flush_func_00460E90(void) {} /* merge_units */
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_00460EC0, func_00461DC0)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tQuip_dtor, func_00461DC0)
 static inline void merge_flush_func_00460EC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00460EC0 */
+/* merge_units: end std_vector_tQuip_dtor */
 
-/* merge_units: begin func_00460F20 */
+/* merge_units: begin std_vector_imp_tQuip_ctor */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -47,7 +47,7 @@ static inline void merge_flush_func_00460EC0(void) {} /* merge_units */
  */
 
 
-Rel* func_00460F20(Rel* r) {
+Rel* std_vector_imp_tQuip_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -55,7 +55,7 @@ Rel* func_00460F20(Rel* r) {
 }
 static inline void merge_flush_func_00460F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00460F20 */
+/* merge_units: end std_vector_imp_tQuip_ctor */
 
 /* merge_units: begin func_00460F40 */
 #pragma push /* merge_units */

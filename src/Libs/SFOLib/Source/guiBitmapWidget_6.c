@@ -12,7 +12,7 @@
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_0043D5C0)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_3)
 static inline void merge_flush_GenInfoObject_43D5C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GenInfoObject_43D5C0 */

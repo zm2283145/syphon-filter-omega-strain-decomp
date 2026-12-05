@@ -14,7 +14,7 @@ struct E00139920 { int w[28]; };
 struct V00139920 { unsigned int cap; unsigned int count; E00139920* data; };
 extern "C" {
 extern char D_0049AB90[];
-void* opNew_uint_voidP(unsigned int size, void* p);
+void* opNew_uint_voidP(int size, void* p);
 #if 0 /* merge_units */
 void cCollisionFace_ctor_cCollisionFaceR(void* dst, const E00139920* src);
 #endif /* merge_units */
@@ -28,7 +28,7 @@ void std_swap_vectordeleterR_vectordeleterR(V00139920* a, V00139920* b);
 void std_swap_vectordeleterR_vectordeleterR(PtrVec* a, PtrVec* b); /* merge_units */
 #define std_swap_vectordeleterR_vectordeleterR(a0, a1) (std_swap_vectordeleterR_vectordeleterR((PtrVec *)(a0), (PtrVec *)(a1))) /* merge_units */
 
-void* func_00139DF0(void* a, short f);
+void* std_vector_deleter_cCollisionFace_dtor(void* a, short f);
 }
 extern "C" void std_vector_imp_cCollisionFace_reserve(V00139920* v, unsigned int n)
 {
@@ -52,7 +52,7 @@ extern "C" void std_vector_imp_cCollisionFace_reserve(V00139920* v, unsigned int
             tmp.count++;
         }
         std_swap_vectordeleterR_vectordeleterR(&tmp, v);
-        func_00139DF0(&tmp, -1);
+        std_vector_deleter_cCollisionFace_dtor(&tmp, -1);
     }
 }
 #undef cCollisionFace_ctor_cCollisionFaceR /* merge_units */

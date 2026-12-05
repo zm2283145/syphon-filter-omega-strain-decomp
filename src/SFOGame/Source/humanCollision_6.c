@@ -74,9 +74,9 @@ static inline void merge_flush_func_001E50B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001E50B0 */
 
-/* merge_units: begin func_001E50E0 */
+/* merge_units: begin cVector_DotXYZW */
 #pragma push /* merge_units */
-float func_001E50E0(V4* a, V4* b) {
+float cVector_DotXYZW(V4* a, V4* b) {
     int rv0;
     float ret;
     asm {
@@ -96,7 +96,7 @@ float func_001E50E0(V4* a, V4* b) {
 }
 static inline void merge_flush_func_001E50E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001E50E0 */
+/* merge_units: end cVector_DotXYZW */
 
 /* merge_units: begin func_001E5120 */
 #pragma push /* merge_units */

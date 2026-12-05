@@ -83,8 +83,8 @@ extern int opNe_cLListIteratorR_cLListIteratorR_7(A40It* a, A40It* b);
 extern void cLList_int_End(A40It* out, void* list);
 extern void cLListIterator_int_opInc(A40It* out, A40It* it, int n);
 extern void cLList_int_Erase(A40It* out, void* list, A40It* it);
-extern int* func_00380D20(A40It* it);
-extern void func_00380D30(A40It* out, void* list);
+extern int* cLListIterator_int_opMul(A40It* it);
+extern void cLList_int_Begin(A40It* out, void* list);
 
 int cTexMan_AddTextureFromFile_cFileManR(A40Mgr* o, A40File* f) {
     char* s;
@@ -120,9 +120,9 @@ int cTexMan_AddTextureFromFile_cFileManR(A40Mgr* o, A40File* f) {
         idx = i;
     if (idx >= 0) {
         if (o->tex[idx]->refCount == 0) {
-            func_00380D30(&it, o->list);
+            cLList_int_Begin(&it, o->list);
             for (cLList_int_End(&e, o->list); opNe_cLListIteratorR_cLListIteratorR_7(&it, &e); cLList_int_End(&e, o->list)) {
-                if (idx == *func_00380D20(&it)) {
+                if (idx == *cLListIterator_int_opMul(&it)) {
                     cLList_int_Erase(&r, o->list, &it);
                     break;
                 }

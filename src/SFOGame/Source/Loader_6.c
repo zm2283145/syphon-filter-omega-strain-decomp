@@ -632,7 +632,7 @@ void* GetMachine();
 
 
 #if 0 /* merge_units */
-void cMachine_ShowLoadingScreen(void*, const char*, int);
+void cMachine_ShowLoadingScreen(void*, char*, int);
 #endif /* merge_units */
 #define cMachine_ShowLoadingScreen(a0, a1, a2) (cMachine_ShowLoadingScreen((a0), (char *)(a1), (a2))) /* merge_units */
 

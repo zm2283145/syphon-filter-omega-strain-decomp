@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0029FAD0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_13 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -12,9 +12,9 @@
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_0029FAD0)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_13)
 #pragma pop /* merge_units */
-/* merge_units: end func_0029FAD0 */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_13 */
 
 /* merge_units: begin func_0029FB30 */
 #pragma push /* merge_units */
@@ -36,13 +36,13 @@ DEFINE_STRING_RESERVE(String_Reserve_29FBF0, D_004AAD40, D_0049ADE0, 0x5C, D_004
 #pragma pop /* merge_units */
 /* merge_units: end func_0029FBF0 */
 
-/* merge_units: begin func_0029FF30 */
+/* merge_units: begin String_Dtor_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "stream_string_dtor.h"
 
 /* Destroy a string holder: free heap storage, optionally delete. */
-DEFINE_STREAM_STRING_DTOR(func_0029FF30)
+DEFINE_STREAM_STRING_DTOR(String_Dtor_6)
 #pragma pop /* merge_units */
-/* merge_units: end func_0029FF30 */
+/* merge_units: end String_Dtor_6 */

@@ -8,7 +8,7 @@
 typedef struct Sock { char pad[0x8C]; void* udp; char pad2[0xC0 - 0x90]; char name[16]; unsigned int port; } Sock;
 extern unsigned int D_00588068;
 extern void rt_udp_event_check(void*);
-extern int rt_udp_get_address(void*, unsigned int, char*, unsigned short*);
+extern int rt_udp_get_address(void*, int, char*, unsigned short*);
 extern int rt_udp_recv(void*, unsigned int, void*, unsigned int, unsigned int*);
 extern int strcmp(const char*, const char*);
 extern int rt_audio_stringtoip(char*);

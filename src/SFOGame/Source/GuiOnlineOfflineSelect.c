@@ -114,7 +114,7 @@ struct Ctl_2A01C0 { char pad[0x32]; unsigned char b32; };
 extern Ctl_2A01C0* D_004FFC04;
 struct Pg_2A01C0 { char pad[0x10]; int f10; };
 struct W_2A01C0 { int unk0; char name[4]; };
-int std_basic_string_char_char_traits_char_compare_charP(void* a, char* b);
+int std_basic_string_char_char_traits_char_compare_charP(void* a, const char* b);
 void FrontEnd_SetOnlineMode(Ctl_2A01C0* c, int on);
 void* Gui_Manager(void);
 void* Gui_Canvas(void);

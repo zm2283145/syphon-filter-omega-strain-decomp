@@ -169,7 +169,7 @@ void* cMemMan_Allocate(int heap, int size, char* file, int line);
 #define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (a1), (a2), (a3))) /* merge_units */
 
 #if 0 /* merge_units */
-void cMachine_ShowLoadingScreen(void* app, const char* text, int n);
+void cMachine_ShowLoadingScreen(void* app, char* text, int n);
 #endif /* merge_units */
 #define cMachine_ShowLoadingScreen(a0, a1, a2) (cMachine_ShowLoadingScreen((a0), (char *)(a1), (a2))) /* merge_units */
 

@@ -25,7 +25,7 @@ extern char D_004DCB90[];
 extern char D_004DCF10[];
 extern char* g_Hud;
 char* nGlobalization_GetString_charP(char* s);
-int nGlobalization_GetStringIndex(char* s);
+int nGlobalization_GetStringIndex(const char* s);
 void cHud_cHudTimer_ScheduleExpiration(char* t, char* text, float time);
 }
 #pragma opt_propagation off

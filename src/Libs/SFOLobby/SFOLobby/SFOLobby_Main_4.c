@@ -12,9 +12,9 @@ typedef struct { char pad0[0x18]; int busy; char pad1C[0x44 - 0x1C]; int val; ch
 extern Lobby_452A70* D_00585E60;
 extern int D_00585F90;
 extern int SFOLobby_IgnoreCallbacks(int a, int b, int c, Msg_452A70* s);
-extern void Libc_Strcpy(char* d, char* s);
-extern char* strrchr(char* s, int c);
-extern int atoi(char* s);
+extern void Libc_Strcpy(char* d, const char* s);
+extern char* strrchr(const char* s, int c);
+extern int atoi(const char* s);
 void func_00452A70(int a, int b, int c, Msg_452A70* s) {
     char buf[0x40];
     char* p;
@@ -51,7 +51,7 @@ typedef struct {
 } S452B40;
 extern char D_004C0FA8[];
 extern char D_004C0FB0[];
-extern void Libc_Strcpy(char*, char*);
+extern void Libc_Strcpy(char*, const char*);
 extern void func_00454010(void*);
 extern int SFOLobby_FindChannel(S452B40*, char*);
 extern int SFOLobby_CreateChannel(S452B40*, char*, char*);

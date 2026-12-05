@@ -248,7 +248,7 @@ void cVector_opAssign(void*, void*); /* merge_units */
 #if 0 /* merge_units */
 void tIRGBA_opAssign_tRGBAR(V4_0025E750* d, V4_0025E750* s);
 #endif /* merge_units */
-void tIRGBA_opAssign_tRGBAR(void*, void*); /* merge_units */
+void tIRGBA_opAssign_tRGBAR(void*, const void*); /* merge_units */
 #define tIRGBA_opAssign_tRGBAR(a0, a1) (tIRGBA_opAssign_tRGBAR((void *)(a0), (void *)(a1))) /* merge_units */
 
 float tVifFloatToInt_short_4_Bias(void);

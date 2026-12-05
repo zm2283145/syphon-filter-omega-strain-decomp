@@ -1,6 +1,6 @@
 typedef struct { int a; int pad[6]; } EB898;
 extern EB898 D_00518A08[];
-int func_002BB898(unsigned int i)
+int _sceMcCoreCheckSocket(unsigned int i)
 {
     if (i >= 2)
         return 0;

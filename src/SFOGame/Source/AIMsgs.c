@@ -100,7 +100,7 @@ void cAIUnconsciousMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004FF258, *base);
 }
 
-int func_0026ED30(void) {
+int cAIUnconsciousMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF250;
 }
 
@@ -112,7 +112,7 @@ void cAIDisguiseTakenMsg_SOBJ_init(void) {
     cScriptBase_declareParent(D_004FF248, D_004FF178);
 }
 
-int func_0026ED70(void) {
+int cAIDisguiseTakenMsg_SOBJ_getClassId(void) {
     return (int)&D_004FF240;
 }
 

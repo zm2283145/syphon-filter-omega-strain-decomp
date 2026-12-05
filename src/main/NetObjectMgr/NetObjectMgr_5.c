@@ -34,7 +34,7 @@ extern "C" void opDelete_nodeP_int_bool_charP_etc_14(
 }
 
 /* Release one pending-message node using the map's allocation metadata. */
-extern "C" void func_00430C70(void* allocator, MessageAllocator::Node* node, int count)
+extern "C" void cAllocator_node_deallocate_nodeP_uint_20(void* allocator, MessageAllocator::Node* node, int count)
 {
     MessageAllocator::deallocate(allocator, node, count);
 }

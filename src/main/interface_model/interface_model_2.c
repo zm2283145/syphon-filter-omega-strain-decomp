@@ -33,7 +33,7 @@ static inline void merge_flush_func_003F2970(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F2970 */
 
-/* merge_units: begin func_003F29B0 */
+/* merge_units: begin std_vector_cKeyframe_float_reserve */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
@@ -57,14 +57,14 @@ void std_swap_vectordeleterR_vectordeleterR_43(Vec_3F29B0* a, Vec_3F29B0* b);
 #endif /* merge_units */
 #define std_swap_vectordeleterR_vectordeleterR_43(a0, a1) (std_swap_vectordeleterR_vectordeleterR_43((PtrVec *)(a0), (PtrVec *)(a1))) /* merge_units */
 
-void func_003F4390(Vec_3F29B0* a);
+void std_vector_deleter_cKeyframe_float_clear(Vec_3F29B0* a);
 }
 
 static inline E_3F29B0* Alloc_3F29B0(unsigned int n) { AllocGuard g; return (E_3F29B0*)cMemMan_Allocate(0, n * sizeof(E_3F29B0), D_004BE170, 0x5C); }
 #pragma push
 #pragma peephole off
 #pragma opt_propagation off
-extern "C" void func_003F29B0(Vec_3F29B0* v0, unsigned int n0)
+extern "C" void std_vector_cKeyframe_float_reserve(Vec_3F29B0* v0, unsigned int n0)
 {
     Vec_3F29B0* v = v0;
     unsigned int n = n0;
@@ -88,7 +88,7 @@ extern "C" void func_003F29B0(Vec_3F29B0* v0, unsigned int n0)
                 tmp.count++;
             }
             std_swap_vectordeleterR_vectordeleterR_43(&tmp, v);
-            func_003F4390(&tmp);
+            std_vector_deleter_cKeyframe_float_clear(&tmp);
             {
                 E_3F29B0* p = tmp.data;
                 if (p) { if (p) { AllocGuard g; cMemMan_Deallocate(0, p, D_004BE140, 0x64); } }
@@ -100,4 +100,4 @@ extern "C" void func_003F29B0(Vec_3F29B0* v0, unsigned int n0)
 #undef std_swap_vectordeleterR_vectordeleterR_43 /* merge_units */
 static inline void merge_flush_func_003F29B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003F29B0 */
+/* merge_units: end std_vector_cKeyframe_float_reserve */

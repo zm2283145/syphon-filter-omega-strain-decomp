@@ -267,7 +267,7 @@ static inline void merge_flush_func_00445850(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00445850 */
 
-/* merge_units: begin func_004459D0 */
+/* merge_units: begin SFOLobby_AccountLoginValid */
 #pragma push /* merge_units */
 #include "SFOLobby_Account_types.h"
 
@@ -287,7 +287,7 @@ extern int SFOLobby_AccountLogoutRequest(LobbyAccount* self);
 
 
 /* Submit the two account fields, then clear their first bytes after use. */
-unsigned char func_004459D0(LobbyAccount* self, const char* first, const char* second)
+unsigned char SFOLobby_AccountLoginValid(LobbyAccount* self, const char* first, const char* second)
 {
     unsigned char result;
     strncpy(self->first, first, 32);
@@ -303,9 +303,9 @@ unsigned char func_004459D0(LobbyAccount* self, const char* first, const char* s
 #undef SFOLobby_AccountLogoutRequest /* merge_units */
 static inline void merge_flush_func_004459D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_004459D0 */
+/* merge_units: end SFOLobby_AccountLoginValid */
 
-/* merge_units: begin func_00445A40 */
+/* merge_units: begin SFOLobby_AccountLogIn */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
 extern int SFOLobby_AccountLoginRequest(char*);
@@ -323,7 +323,7 @@ extern int SFOLobby_AccountLogoutRequest(char*);
 
 extern int SFOLobby_MediusDisconnectMAS(void*);
 extern int SFOLobby_MediusConnectMLS(void*);
-int func_00445A40(char* s, const char* a, const char* b)
+int SFOLobby_AccountLogIn(char* s, const char* a, const char* b)
 {
     strncpy(s + 0x243D, a, 0x20);
     strncpy(s + 0x245D, b, 0x20);
@@ -352,7 +352,7 @@ int func_00445A40(char* s, const char* a, const char* b)
 #undef SFOLobby_AccountLogoutRequest /* merge_units */
 static inline void merge_flush_func_00445A40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00445A40 */
+/* merge_units: end SFOLobby_AccountLogIn */
 
 /* merge_units: begin func_00445B90 */
 #pragma push /* merge_units */

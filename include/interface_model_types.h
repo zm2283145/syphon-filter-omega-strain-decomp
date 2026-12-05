@@ -32,7 +32,7 @@ typedef struct Vec2f {
     float x, y;
 } Vec2f;
 
-/* Float followed by a 3-float vector, read from a stream by func_003F3DF0. */
+/* Float followed by a 3-float vector, read from a stream by cKeyframe_cXyz_ctor. */
 typedef struct FloatVec3 {
     float f;
     float v[3];

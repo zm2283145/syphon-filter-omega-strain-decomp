@@ -326,7 +326,7 @@ char* std_vector_cSkaPlaybackItem_opIndex(SkaVec* v, int i); /* merge_units */
 #define std_vector_cSkaPlaybackItem_opIndex(a0, a1) ((Elem *)std_vector_cSkaPlaybackItem_opIndex((SkaVec *)(a0), (a1))) /* merge_units */
 
 void std_vector_deleter_cSkaPlaybackItem_clear(IntVec* v);
-void func_00396C10(IntVec* v, int f);
+void std_vector_deleter_cSkaPlaybackItem_dtor_2(IntVec* v, int f);
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void std_list_imp_voidPtr_remove_if(void* self, TaggedInt arg);
 extern char D_004BCFF8[];
@@ -381,7 +381,7 @@ void cSkaPlaybackList_StartOfFrameUpdate(AnimGroup* g)
                 AllocGuard ag;
                 if (d) {
                     IntVec* v = &d->vec;
-                    if (v && v && v) func_00396C10(v, 0); /* triple null test of the nested inline member dtors, as in func_00396910.c */
+                    if (v && v && v) std_vector_deleter_cSkaPlaybackItem_dtor_2(v, 0); /* triple null test of the nested inline member dtors, as in func_00396910.c */
                 }
                 cMemMan_Deallocate(0, d, D_004BCFF8, 0xE1);
             }

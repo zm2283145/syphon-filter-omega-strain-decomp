@@ -303,11 +303,11 @@ extern Msg* D_0055A228;
 extern unsigned int D_0055A210;
 void* cMemMan_Allocate(int pool, int size, const char* file, int line);
 #if 0 /* merge_units */
-void cMemMan_Deallocate(int pool, void* p, const char* file, int line);
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 #endif /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (char *)(a2), (a3))) /* merge_units */
 
-cVector func_003E5EF0(const cPlane* plane);
+cVector cVector_Copy_WSet0_2(const cPlane* plane);
 float func_003E5EE0(const cPlane* plane);
 void func_003E5E80(cPlane* plane, const cVector* point, const cVector* normal);
 cVector* cMatrix_GetTranslation(cMatrix* m);
@@ -333,7 +333,7 @@ static inline void* operator new(unsigned int size, const char* file, int line) 
     return p;
 }
 static inline void TransformPlane(cPlane& plane, cMatrix& m) {
-    cVector n = func_003E5EF0(&plane);
+    cVector n = cVector_Copy_WSet0_2(&plane);
     n.Rotate(m);
     cVector pt = -func_003E5EE0(&plane) * n;
     pt.Translate(*cMatrix_GetTranslation(&m));

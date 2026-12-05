@@ -45,10 +45,10 @@ typedef struct { char pad[0x18]; int a18; } E34EA00;
 typedef struct { int a0; int count; E34EA00* data; unsigned char aC; } L34EA00;
 extern char g_Game[];
 #if 0 /* merge_units */
-extern void func_00296F20(L34EA00* l);
+extern void std_vector_tRequirementInfo_ctor(L34EA00* l);
 #endif /* merge_units */
-void func_00296F20(void*); /* merge_units */
-#define func_00296F20(a0) (func_00296F20((void *)(a0))) /* merge_units */
+void std_vector_tRequirementInfo_ctor(void*); /* merge_units */
+#define std_vector_tRequirementInfo_ctor(a0) (std_vector_tRequirementInfo_ctor((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 extern void* std_vector_deleter_tRequirementInfo_dtor(void* l, short flags);
@@ -67,13 +67,13 @@ extern void GuiPersonnelScreen_SetupPreviewWidgets(void* o, int i, int v);
 void GuiOmegaStrain_ItemGainFocus(void* o, int idx)
 {
     L34EA00 l;
-    func_00296F20(&l);
+    std_vector_tRequirementInfo_ctor(&l);
     l.aC = 1;
     cAgentData_GetRequirements(cGameSystem_GetAgentData(g_Game, -1), 4, 0, &l);
     if (idx >= 0 && idx < l.count) GuiPersonnelScreen_SetupPreviewWidgets(o, idx, ((E34EA00*)((char*)l.data + idx * 28))->a18);
     std_vector_deleter_tRequirementInfo_dtor(&l, 0);
 }
-#undef func_00296F20 /* merge_units */
+#undef std_vector_tRequirementInfo_ctor /* merge_units */
 #undef std_vector_deleter_tRequirementInfo_dtor /* merge_units */
 #undef cAgentData_GetRequirements /* merge_units */
 static inline void merge_flush_func_0034EA00(void) {} /* merge_units */
@@ -121,16 +121,16 @@ static inline void merge_flush_func_0034EB80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034EB80 */
 
-/* merge_units: begin func_0034EBA0 */
+/* merge_units: begin std_vector_imp_tRequirementInfo_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "direct_base_dtor.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_DIRECT_BASE_DTOR(func_0034EBA0, std_vector_deleter_tRequirementInfo_dtor)
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_tRequirementInfo_dtor_2, std_vector_deleter_tRequirementInfo_dtor)
 static inline void merge_flush_func_0034EBA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0034EBA0 */
+/* merge_units: end std_vector_imp_tRequirementInfo_dtor_2 */
 
 /* merge_units: begin func_0034EC00 */
 #pragma push /* merge_units */
@@ -146,9 +146,9 @@ typedef struct { char pad[8]; unsigned char kind; char pad9[3]; int a; int b; in
 struct AwardVec_4EC00;
 extern "C" {
 #if 0 /* merge_units */
-extern void func_00296F20(AwardVec_4EC00*);
+extern void std_vector_tRequirementInfo_ctor(AwardVec_4EC00*);
 #endif /* merge_units */
-#define func_00296F20(a0) (func_00296F20((void *)(a0))) /* merge_units */
+#define std_vector_tRequirementInfo_ctor(a0) (std_vector_tRequirementInfo_ctor((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 extern void* std_vector_deleter_tRequirementInfo_dtor(void*, short);
@@ -187,7 +187,7 @@ extern void GuiCanvas_Transition(int, O4EC00*, void*);
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
 struct AwardVec_4EC00 {
     int x0; int count; Item_4EC00* data; unsigned char owns;
-    AwardVec_4EC00() { func_00296F20(this); owns = 1; }
+    AwardVec_4EC00() { std_vector_tRequirementInfo_ctor(this); owns = 1; }
     /* out-of-line copy is weak and dropped at link (as include/alloc_guard.h) */
     __declspec(weak) __declspec(DROPDTOR) ~AwardVec_4EC00() { std_vector_deleter_tRequirementInfo_dtor(this, 0); }
 };
@@ -222,7 +222,7 @@ extern "C" void GuiOmegaStrain_ItemAction(O4EC00* o, int idx) {
         }
     }
 }
-#undef func_00296F20 /* merge_units */
+#undef std_vector_tRequirementInfo_ctor /* merge_units */
 #undef std_vector_deleter_tRequirementInfo_dtor /* merge_units */
 #undef cAgentData_GetRequirements /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */

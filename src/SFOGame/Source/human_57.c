@@ -98,7 +98,7 @@ typedef struct Iter24 {
     int w[6];
 } Iter24;
 
-extern int func_001BE960(Iter24*, char*, int);
+extern int std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(Iter24*, char*, int);
 
 void* func_00198BC0(char* self) {
     return self + 232;
@@ -109,10 +109,10 @@ int func_00198BD0(char* self) {
 }
 
 /* Lookup using the key at src+0x14; copy the resulting iterator to out. */
-void func_00198BE0(Iter24* out, char* src) {
+void std_deque_cSkaSystem_Request_rbegin_2(Iter24* out, char* src) {
     Iter24 it;
 
-    func_001BE960(&it, src, *(int*)(src + 20));
+    std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(&it, src, *(int*)(src + 20));
     out->w[0] = it.w[0];
     out->w[1] = it.w[1];
     out->w[2] = it.w[2];
@@ -122,11 +122,11 @@ void func_00198BE0(Iter24* out, char* src) {
 }
 
 /* Same lookup with key 0. */
-void func_00198C40(Iter24* out) {
+void std_deque_cSkaSystem_Request_rend_2(Iter24* out) {
     Iter24 it;
     char* src;
 
-    func_001BE960(&it, src, 0);
+    std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(&it, src, 0);
     out->w[0] = it.w[0];
     out->w[1] = it.w[1];
     out->w[2] = it.w[2];

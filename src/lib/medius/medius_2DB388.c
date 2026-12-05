@@ -7,7 +7,7 @@
 /* merge_units: begin func_002DB388 */
 extern int D_0051F0D0;
 extern char D_0048C440;
-extern void NetFreeClient(unsigned int, int);
+extern void NetFreeClient(unsigned int, unsigned int);
 void NetFreeClients(unsigned int a)
 {
     int i;
@@ -20,7 +20,7 @@ void NetFreeClients(unsigned int a)
 
 /* merge_units: begin func_002DB3F0 */
 #if 0 /* merge_units */
-extern void NetFreeClients(int);
+extern void NetFreeClients(unsigned int);
 #endif /* merge_units */
 #define NetFreeClients(a0) (NetFreeClients((unsigned int)(a0))) /* merge_units */
 
@@ -172,7 +172,7 @@ extern void NetIGetClient(char **, unsigned int, int);
 #define NetIGetClient(a0, a1, a2) (NetIGetClient((Ent * *)(a0), (a1), (unsigned int)(a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int NetGetClientInfo(unsigned int, int, char **);
+extern int NetGetClientInfo(unsigned int, unsigned int, char**);
 #endif /* merge_units */
 #define NetGetClientInfo(a0, a1, a2) (NetGetClientInfo((a0), (unsigned int)(a1), (void * *)(a2))) /* merge_units */
 
@@ -227,7 +227,7 @@ extern void NetIGetClient(char **, unsigned int, int);
 #endif /* merge_units */
 #define NetIGetClient(a0, a1, a2) (NetIGetClient((Ent * *)(a0), (a1), (unsigned int)(a2))) /* merge_units */
 
-extern int NetIGetObject(char **, unsigned int);
+extern int NetIGetObject(unsigned char**, unsigned int);
 #if 0 /* merge_units */
 extern void NetISendMyClientUpdate(unsigned int, int);
 #endif /* merge_units */

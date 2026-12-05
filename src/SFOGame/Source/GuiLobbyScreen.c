@@ -181,7 +181,7 @@ extern void cGameFrontEnd_PopMessageBox(void*, int);
 
 extern int SFOLobby_ContactInviteAgent(int, int);
 extern unsigned char SFOLobby_GetErrorDetails(int, int);
-extern void std_basic_string_char_char_traits_char_ctor_charP(String*, char*);
+extern void std_basic_string_char_char_traits_char_ctor_charP(String*, const char*);
 #if 0 /* merge_units */
 extern char* std_basic_string_char_char_traits_char_c_str(String*);
 #endif /* merge_units */
@@ -316,7 +316,7 @@ extern G33C* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(G33C **)&D_004FFC04) /* merge_units */
 
-extern char* strncpy(char*, const char*, int);
+extern char* strncpy(char*, const char*, unsigned int);
 extern void func_003FD2D0(char*);
 extern void cGameFrontEnd_LobbyDestroy(G33C*, int);
 extern void func_002CA6F0(G33C*);
@@ -443,7 +443,7 @@ extern void *cDME_GetLobby(void);
 #define cDME_GetLobby() ((void *)cDME_GetLobby()) /* merge_units */
 
 
-extern int func_0033D0C0(O *o, void *snd, unsigned short msg, int param, int extra);
+extern int GuiLobbyScreen_ReturnToOnlineOfflineSelect(O *o, void *snd, unsigned short msg, int param, int extra);
 #if 0 /* merge_units */
 extern char *GuiLobbyScreen_GetLobbyString(O *o, unsigned char a, char *b, char *c, int d, int e);
 #endif /* merge_units */
@@ -467,7 +467,7 @@ extern int GuiSaveAgentWidget_OnEvent(O *o, void *snd, unsigned short msg, int p
 int GuiLobbyScreen_onMessage(O *o, void *snd, unsigned short msg, int param, int extra)
 {
     if (msg == 0x2000) {
-        func_0033D0C0(o, snd, msg, param, extra);
+        GuiLobbyScreen_ReturnToOnlineOfflineSelect(o, snd, msg, param, extra);
         return 1;
     }
     if (param == 0x13) {

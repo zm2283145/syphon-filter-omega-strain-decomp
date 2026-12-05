@@ -110,10 +110,10 @@ void cLListIterator_GuiWidgetPtr_ctor_listR(void*, void*); /* merge_units */
 void std_list_GuiWidgetPtr_push_back_GuiWidgetPR(List_415950* list, W_415950** v);
 void std_list_deleter_voidPtr_erase_listdeleter(LIt_415950* out, List_415950* list, LIt_415950* pos);
 #if 0 /* merge_units */
-W_415950** func_00415B20(List_415950* list);
+W_415950** std_list_GuiWidgetPtr_front(List_415950* list);
 #endif /* merge_units */
-int* func_00415B20(L4Node** self); /* merge_units */
-#define func_00415B20(a0) ((W_415950 * *)func_00415B20((L4Node * *)(a0))) /* merge_units */
+int* std_list_GuiWidgetPtr_front(L4Node** self); /* merge_units */
+#define std_list_GuiWidgetPtr_front(a0) ((W_415950 * *)std_list_GuiWidgetPtr_front((L4Node * *)(a0))) /* merge_units */
 
 }
 
@@ -155,7 +155,7 @@ extern "C" void GuiCanvas_NextFrame(W_415950* o, float dt)
         }
         o->busy = 1;
         while (o->queue.size) {
-            if ((*func_00415B20(&o->queue))->flags & 4) {
+            if ((*std_list_GuiWidgetPtr_front(&o->queue))->flags & 4) {
                 W_415950* w = o->queue.head->value;
                 ((U_415950*)w)->Update(dt);
                 if (o->queue.size && w == o->queue.head->value) {
@@ -174,17 +174,17 @@ extern "C" void GuiCanvas_NextFrame(W_415950* o, float dt)
 #undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
 #undef std_list_GuiWidgetPtr_end /* merge_units */
 #undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
-#undef func_00415B20 /* merge_units */
+#undef std_list_GuiWidgetPtr_front /* merge_units */
 static inline void merge_flush_func_00415950(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00415950 */
 
-/* merge_units: begin func_00415B20 */
+/* merge_units: begin std_list_GuiWidgetPtr_front */
 #pragma push /* merge_units */
 extern L4Iter* std_list_deleter_voidPtr_insert(L4Iter* out, void* list, L4Iter* pos, int value);
 
 /* Address of the value in the node referenced by the word at +8. */
-int* func_00415B20(L4Node** self) {
+int* std_list_GuiWidgetPtr_front(L4Node** self) {
     return &self[2]->value;
 }
 
@@ -197,7 +197,7 @@ L4Iter* std_list_GuiWidgetPtr_push_back_GuiWidgetPR_2(void* list, int value) {
 }
 static inline void merge_flush_func_00415B20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00415B20 */
+/* merge_units: end std_list_GuiWidgetPtr_front */
 
 /* merge_units: begin func_00415B60 */
 #pragma push /* merge_units */
@@ -493,16 +493,16 @@ static inline void merge_flush_func_00416170(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00416170 */
 
-/* merge_units: begin func_004161F0 */
+/* merge_units: begin std_vector_deleter_cArray_int_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "obj_list_dtor_shallow.h"
 
 /* Destroy an object list, optionally delete. */
-DEFINE_OBJ_LIST_DTOR_SHALLOW(func_004161F0)
+DEFINE_OBJ_LIST_DTOR_SHALLOW(std_vector_deleter_cArray_int_dtor_2)
 static inline void merge_flush_func_004161F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_004161F0 */
+/* merge_units: end std_vector_deleter_cArray_int_dtor_2 */
 
 /* merge_units: begin func_00416260 */
 #pragma push /* merge_units */
@@ -537,16 +537,16 @@ static inline void merge_flush_func_004164A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004164A0 */
 
-/* merge_units: begin func_00416660 */
+/* merge_units: begin alloc_ptr_node_cAllocator_node_dtor_void_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "ptr4_holder_dtor.h"
 
 /* Free the owned allocation, optionally delete. */
-DEFINE_PTR4_HOLDER_DTOR(func_00416660, D_0049AE80)
+DEFINE_PTR4_HOLDER_DTOR(alloc_ptr_node_cAllocator_node_dtor_void_3, D_0049AE80)
 static inline void merge_flush_func_00416660(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00416660 */
+/* merge_units: end alloc_ptr_node_cAllocator_node_dtor_void_3 */
 
 /* merge_units: begin func_00416740 */
 #pragma push /* merge_units */

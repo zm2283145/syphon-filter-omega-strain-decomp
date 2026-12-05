@@ -69,10 +69,10 @@ int nciSetSinFunction(Hook_003224F8 fn)
 
 /* merge_units: begin func_00322518 */
 #if 0 /* merge_units */
-extern void func_00322630(float *re, float *im, int n);
+extern void realFft512(float *re, float *im, int n);
 #endif /* merge_units */
-int func_00322630(void* a, void* b, int n); /* merge_units */
-#define func_00322630(a0, a1, a2) ((void)func_00322630((void *)(a0), (void *)(a1), (a2))) /* merge_units */
+int realFft512(void* a, void* b, int n); /* merge_units */
+#define realFft512(a0, a1, a2) ((void)realFft512((void *)(a0), (void *)(a1), (a2))) /* merge_units */
 
 void NellyFftCenter512(float *src, int n, int shift, float *re, float *im)
 {
@@ -102,18 +102,18 @@ void NellyFftCenter512(float *src, int n, int shift, float *re, float *im)
         *pr++ = 0;
         *pi++ = 0;
     }
-    func_00322630(re, im, m);
+    realFft512(re, im, m);
 }
-#undef func_00322630 /* merge_units */
+#undef realFft512 /* merge_units */
 /* merge_units: end func_00322518 */
 
-/* merge_units: begin func_00322630 */
+/* merge_units: begin realFft512 */
 #include "split_half_pair.h"
 
 /* compiler: ee-gcc 2.96 -O2 */
 /* Process both halves. */
-DEFINE_SPLIT_HALF_PAIR(func_00322630)
-/* merge_units: end func_00322630 */
+DEFINE_SPLIT_HALF_PAIR(realFft512)
+/* merge_units: end realFft512 */
 
 /* merge_units: begin func_00322688 */
 /* compiler: ee-gcc 2.96 -O2 */

@@ -46,7 +46,7 @@ void* std_basic_string_char_char_traits_char_ctor_charP(void* str, const char* c
 void* String_Dtor(void* str, short flags);                      /* dtor (frees long data) */
 char* std_basic_string_char_char_traits_char_c_str(void* str);                                 /* data() / c_str() */
 void* std_basic_string_char_char_traits_char_assign_basicstringR(void* dst, const void* src);                /* operator= */
-void std_basic_string_char_char_traits_char_reserve(void* str, unsigned int n);                 /* 0x0013B970 */
+void std_basic_string_char_char_traits_char_reserve(void* str, int n);                 /* 0x0013B970 */
 #ifdef __cplusplus
 }
 #endif

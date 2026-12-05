@@ -169,7 +169,7 @@ void cNodeList_SOBJ_init(void) {
     cScriptBase_declareParent(D_004F8400, *key);
 }
 
-int func_002697D0(int value) {
+int cNodeList_ref_SOBJ_toInt(int value) {
     return cNodeList_SOBJ_toInt(value);
 }
 
@@ -179,7 +179,7 @@ int cNodeList_SOBJ_toInt(int value) {
     return v;
 }
 
-cNodeList* func_00269800(void* obj) {
+cNodeList* cNodeList_ref_SOBJ_convert(void* obj) {
     return cNodeList_SOBJ_convert(obj);
 }
 #undef cNode_SOBJ_convert /* merge_units */
@@ -201,7 +201,7 @@ void* cNodeList_SOBJ_convert(void* self) {
     return self;
 }
 
-int* func_00269820(void) {
+int* cNodeList_ref_SOBJ_getClassId(void) {
     return cNodeList_SOBJ_getClassId();
 }
 

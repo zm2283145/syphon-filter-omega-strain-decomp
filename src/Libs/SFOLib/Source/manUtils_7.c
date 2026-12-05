@@ -18,7 +18,7 @@ extern char D_004BE910[];
 extern char D_004BE920[];
 extern char g_AgentPartCache[];
 extern char D_0057124C[];
-extern int Libc_Strncmp(char* a, char* b, int n);
+extern int Libc_Strncmp(const char* a, const char* b, int n);
 extern int SKL_FindSex(HM_Pack* p);
 extern int Monster_LoadAPart(void* cache, __int128 name, void* ctx, void* arg);
 /* Requests the hard mesh (slot 2) when asked, then every pair's part mesh; returns the part count. */

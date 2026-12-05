@@ -63,7 +63,7 @@ extern int D_00542D9C;
 extern unsigned int D_004937C0[];
 extern unsigned int D_004937D0[];
 extern unsigned long long* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e);
-extern void cDmaMan_InsertChain(void* q, int ch, unsigned int s, unsigned int e);
+extern void cDmaMan_InsertChain(void* q, int ch, int s, int e);
 extern void XLib_UpdateCompMat(void* x);
 extern void cVU0Man_RunProg(void* m, int i);
 

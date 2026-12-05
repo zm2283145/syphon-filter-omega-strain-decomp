@@ -41,22 +41,22 @@ extern "C" {
 extern char g_Game[];
 extern char D_004AA200[];
 #if 0 /* merge_units */
-extern void func_00296FA0(Rows_96B70*);
+extern void std_vector_tAchievementInfo_ctor_void(Rows_96B70*);
 #endif /* merge_units */
-Rel* func_00296FA0(Rel* r); /* merge_units */
-#define func_00296FA0(a0) ((void)func_00296FA0((Rel *)(a0))) /* merge_units */
+Rel* std_vector_tAchievementInfo_ctor_void(Rel* r); /* merge_units */
+#define std_vector_tAchievementInfo_ctor_void(a0) ((void)std_vector_tAchievementInfo_ctor_void((Rel *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void* func_00299360(void*, short);
+extern void* std_vector_deleter_tAchievementInfo_dtor(void*, short);
 #endif /* merge_units */
-void* func_00299360(void* self, short deleteFlag); /* merge_units */
-#define func_00299360(a0, a1) ((void)func_00299360((void *)(a0), (short)(a1))) /* merge_units */
+void* std_vector_deleter_tAchievementInfo_dtor(void* self, short deleteFlag); /* merge_units */
+#define std_vector_deleter_tAchievementInfo_dtor(a0, a1) ((void)std_vector_deleter_tAchievementInfo_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void func_00296F20(AwardVec_96B70*);
+extern void std_vector_tRequirementInfo_ctor(AwardVec_96B70*);
 #endif /* merge_units */
-Rel* func_00296F20(Rel* r); /* merge_units */
-#define func_00296F20(a0) ((void)func_00296F20((Rel *)(a0))) /* merge_units */
+Rel* std_vector_tRequirementInfo_ctor(Rel* r); /* merge_units */
+#define std_vector_tRequirementInfo_ctor(a0) ((void)std_vector_tRequirementInfo_ctor((Rel *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 extern void* std_vector_deleter_tRequirementInfo_dtor(void*, short);
@@ -69,20 +69,20 @@ extern void cAgentData_GetAchievements(void*, int, Rows_96B70*);
 extern void cAgentData_GetRequirements(void*, int, int, AwardVec_96B70*);
 extern void GuiTextListWidget_Clear(void*);
 extern char* nGlobalization_GetString_charP(char*);
-extern void Libc_Strcpy(char*, char*);
+extern void Libc_Strcpy(char*, const char*);
 extern void GuiTextListWidget_AddItem(void*, char*, int, int);
 void GuiCommandCenter_DisplayBonusMissionInfo(Scr_96B70* s, int idx);
 }
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
 struct Rows_96B70 {
     int x0; int count; Row_96B70* data; unsigned char owns;
-    Rows_96B70() { func_00296FA0(this); owns = 1; }
+    Rows_96B70() { std_vector_tAchievementInfo_ctor_void(this); owns = 1; }
     /* out-of-line copy is weak and dropped at link (as include/alloc_guard.h) */
-    __declspec(weak) __declspec(DROPDTOR) ~Rows_96B70() { func_00299360(this, 0); }
+    __declspec(weak) __declspec(DROPDTOR) ~Rows_96B70() { std_vector_deleter_tAchievementInfo_dtor(this, 0); }
 };
 struct AwardVec_96B70 {
     int x0; int count; Item_96B70* data; unsigned char owns;
-    AwardVec_96B70() { func_00296F20(this); owns = 1; }
+    AwardVec_96B70() { std_vector_tRequirementInfo_ctor(this); owns = 1; }
     int Count() const { return count; }
     /* out-of-line copy is weak and dropped at link (as include/alloc_guard.h) */
     __declspec(weak) __declspec(DROPDTOR) ~AwardVec_96B70() { std_vector_deleter_tRequirementInfo_dtor(this, 0); }
@@ -124,42 +124,42 @@ void GuiCommandCenter_DisplayBonusMissionInfo(Scr_96B70* s, int idx)
         }
     }
 }
-#undef func_00296FA0 /* merge_units */
-#undef func_00299360 /* merge_units */
-#undef func_00296F20 /* merge_units */
+#undef std_vector_tAchievementInfo_ctor_void /* merge_units */
+#undef std_vector_deleter_tAchievementInfo_dtor /* merge_units */
+#undef std_vector_tRequirementInfo_ctor /* merge_units */
 #undef std_vector_deleter_tRequirementInfo_dtor /* merge_units */
 static inline void merge_flush_func_00296B70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00296B70 */
 
-/* merge_units: begin func_00296D80 */
+/* merge_units: begin cArray_tRequirementInfo_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "member_dtor_chain.h"
 
 /* Deleting destructor that runs the member destructor. */
-DEFINE_MEMBER_DTOR_CHAIN(func_00296D80, std_vector_deleter_tRequirementInfo_dtor)
+DEFINE_MEMBER_DTOR_CHAIN(cArray_tRequirementInfo_dtor, std_vector_deleter_tRequirementInfo_dtor)
 static inline void merge_flush_func_00296D80(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00296D80 */
+/* merge_units: end cArray_tRequirementInfo_dtor */
 
-/* merge_units: begin func_00296DF0 */
+/* merge_units: begin std_vector_tRequirementInfo_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_00296DF0, std_vector_deleter_tRequirementInfo_dtor)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tRequirementInfo_dtor, std_vector_deleter_tRequirementInfo_dtor)
 static inline void merge_flush_func_00296DF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00296DF0 */
+/* merge_units: end std_vector_tRequirementInfo_dtor */
 
 /* merge_units: begin func_00296E50 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the member destructor. */
-DEFINE_MEMBER_DTOR_CHAIN(cArray_tAchievementInfo_dtor_void, func_00299360)
+DEFINE_MEMBER_DTOR_CHAIN(cArray_tAchievementInfo_dtor_void, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_00296E50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00296E50 */
@@ -169,12 +169,12 @@ static inline void merge_flush_func_00296E50(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(std_vector_tAchievementInfo_dtor_void, func_00299360)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tAchievementInfo_dtor_void, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_00296EC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00296EC0 */
 
-/* merge_units: begin func_00296F20 */
+/* merge_units: begin std_vector_tRequirementInfo_ctor */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -183,7 +183,7 @@ static inline void merge_flush_func_00296EC0(void) {} /* merge_units */
  */
 
 
-Rel* func_00296F20(Rel* r) {
+Rel* std_vector_tRequirementInfo_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -191,7 +191,7 @@ Rel* func_00296F20(Rel* r) {
 }
 static inline void merge_flush_func_00296F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00296F20 */
+/* merge_units: end std_vector_tRequirementInfo_ctor */
 
 /* merge_units: begin func_00296F40 */
 #pragma push /* merge_units */
@@ -204,9 +204,9 @@ static inline void merge_flush_func_00296F40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00296F40 */
 
-/* merge_units: begin func_00296FA0 */
+/* merge_units: begin std_vector_tAchievementInfo_ctor_void */
 #pragma push /* merge_units */
-Rel* func_00296FA0(Rel* r) {
+Rel* std_vector_tAchievementInfo_ctor_void(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -214,14 +214,14 @@ Rel* func_00296FA0(Rel* r) {
 }
 static inline void merge_flush_func_00296FA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00296FA0 */
+/* merge_units: end std_vector_tAchievementInfo_ctor_void */
 
-/* merge_units: begin func_00296FC0 */
+/* merge_units: begin std_vector_imp_tAchievementInfo_dtor_void */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_DIRECT_BASE_DTOR(func_00296FC0, func_00299360)
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_tAchievementInfo_dtor_void, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_00296FC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00296FC0 */
+/* merge_units: end std_vector_imp_tAchievementInfo_dtor_void */

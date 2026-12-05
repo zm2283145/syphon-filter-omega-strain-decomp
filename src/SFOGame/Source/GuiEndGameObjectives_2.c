@@ -213,7 +213,7 @@ static inline void merge_flush_func_00462690(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00462690 */
 
-/* merge_units: begin func_00462CA0 */
+/* merge_units: begin std_swap_vectordeleterR_vectordeleterR_61 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -222,7 +222,7 @@ static inline void merge_flush_func_00462690(void) {} /* merge_units */
  */
 
 
-void func_00462CA0(PtrVec* a, PtrVec* b) {
+void std_swap_vectordeleterR_vectordeleterR_61(PtrVec* a, PtrVec* b) {
     if (a != b) {
         int t;
         int* p;
@@ -239,4 +239,4 @@ void func_00462CA0(PtrVec* a, PtrVec* b) {
 }
 static inline void merge_flush_func_00462CA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00462CA0 */
+/* merge_units: end std_swap_vectordeleterR_vectordeleterR_61 */

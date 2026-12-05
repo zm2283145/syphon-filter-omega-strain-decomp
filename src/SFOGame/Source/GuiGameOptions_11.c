@@ -213,14 +213,14 @@ static inline void merge_flush_func_0029BA10(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_0029BA10 */
 
-/* merge_units: begin func_0029BB40 */
+/* merge_units: begin GuiSaveAgentWidget_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(func_0029BB40, D_004E1220, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiSaveAgentWidget_dtor_2, D_004E1220, GuiWidget_dtor)
 #pragma pop /* merge_units */
-/* merge_units: end func_0029BB40 */
+/* merge_units: end GuiSaveAgentWidget_dtor_2 */
 
 /* merge_units: begin func_0029BBA0 */
 #pragma push /* merge_units */

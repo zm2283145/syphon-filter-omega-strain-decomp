@@ -66,7 +66,7 @@ struct N_0013C030 { N_0013C030* left; N_0013C030* right; int f8; char val[4]; };
 extern "C" {
 void* String_Dtor(void* p, short f);
 #if 0 /* merge_units */
-void cMemMan_Deallocate(int pool, void* p, const char* file, int line);
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 #endif /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) ((void)cMemMan_Deallocate((a0), (a1), (char *)(a2), (a3))) /* merge_units */
 

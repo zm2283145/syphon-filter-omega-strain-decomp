@@ -182,7 +182,7 @@ extern List_454440* g_Hud;
 
 
 extern char D_004DADF0[];
-extern void Libc_Strcpy(char*, char*);
+extern void Libc_Strcpy(char*, const char*);
 extern void GuiSubTitleDisplay_Clear(void*);
 #if 0 /* merge_units */
 extern void GuiRadioLog_StartPlayback(S_454440*, char*);
@@ -239,7 +239,7 @@ static inline void merge_flush_func_00454440(void) {} /* merge_units */
 #include "message_two_member_dtor.h"
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_004545A0, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_5, D_004DADF0)
 static inline void merge_flush_message_4545A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end message_4545A0 */

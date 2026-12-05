@@ -170,7 +170,7 @@ void cMemMan_Deallocate(int heap, void* p, char* file, int line);
 
 char* cScriptBase_myStrdup(char* s);
 void Libc_Strcpy(char* d, void* s);
-int String_CompareNoCase(char* a, char* b);
+int String_CompareNoCase(const char* a, const char* b);
 void* memcpy(void* d, const void* s, unsigned int n);
 void cFileMan_ctor_void(void* h);
 void cFileMan_Close(void* h);

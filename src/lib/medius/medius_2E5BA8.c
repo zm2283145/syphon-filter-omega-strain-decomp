@@ -48,7 +48,7 @@ int NetDisablePingIPs(void)
 
 /* merge_units: begin func_002E5CC0 */
 extern int NetIsValidClientIndex(int);
-extern int NetGetClientInfo(unsigned int, int, unsigned char **);
+extern int NetGetClientInfo(unsigned int, unsigned int, char**);
 int NetGetClientConnectStatus(unsigned int a, int b, int *out)
 {
     unsigned char *p = 0;

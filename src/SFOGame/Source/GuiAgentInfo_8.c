@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00366820 */
+/* merge_units: begin std_msl_copy_cSkaSliderValue_copy_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -13,12 +13,12 @@
 
 /* Copy a range of 60-byte elements by assignment. */
 DEFINE_COPY_ELEMENT(Elem60, 60)
-DEFINE_RANGE_COPY_ASSIGN(func_00366820, Elem60, cSplinedMotion_Scalar0To1_opAssign)
+DEFINE_RANGE_COPY_ASSIGN(std_msl_copy_cSkaSliderValue_copy_3, Elem60, cSplinedMotion_Scalar0To1_opAssign)
 static inline void merge_flush_func_00366820(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00366820 */
+/* merge_units: end std_msl_copy_cSkaSliderValue_copy_3 */
 
-/* merge_units: begin func_00366890 */
+/* merge_units: begin cSplinedMotion_Scalar0To1_opAssign_3 */
 #pragma push /* merge_units */
 typedef struct { char b[0x18]; } Part18;
 typedef struct { char b[8]; } Part8;
@@ -28,7 +28,7 @@ extern float cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration
 extern void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset(Part8* dst, Part18* a, float v);
 
 /* Copies src into dst field by field; returns dst. */
-Obj366* func_00366890(Obj366* dst, Obj366* src)
+Obj366* cSplinedMotion_Scalar0To1_opAssign_3(Obj366* dst, Obj366* src)
 {
     dst->f[0] = src->f[0];
     dst->f[1] = src->f[1];
@@ -42,20 +42,20 @@ Obj366* func_00366890(Obj366* dst, Obj366* src)
 }
 static inline void merge_flush_func_00366890(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00366890 */
+/* merge_units: end cSplinedMotion_Scalar0To1_opAssign_3 */
 
-/* merge_units: begin func_00366920 */
+/* merge_units: begin cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_3 */
 #pragma push /* merge_units */
 typedef struct { int a[4]; float f; } T_00366920;
 typedef struct { T_00366920* t; float v; } D_00366920;
-void func_00366920(D_00366920* d, T_00366920* t, float v) {
+void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_3(D_00366920* d, T_00366920* t, float v) {
     d->t = t;
     if (v < 0.0f) v = t->f;
     d->v = v;
 }
 static inline void merge_flush_func_00366920(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00366920 */
+/* merge_units: end cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_3 */
 
 /* merge_units: begin func_00366940 */
 #pragma push /* merge_units */
@@ -72,7 +72,7 @@ float func_00366940(Float6* self) {
 }
 
 /* Float6 copy. */
-Float6* func_00366950(Float6* dst, Float6* src) {
+Float6* cHermiteSplineWithScaledDuration_float_opAssign_3(Float6* dst, Float6* src) {
     dst->v[0] = src->v[0];
     dst->v[1] = src->v[1];
     dst->v[2] = src->v[2];
@@ -95,9 +95,9 @@ static inline void merge_flush_func_00366990(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00366990 */
 
-/* merge_units: begin func_00366E10 */
+/* merge_units: begin std_swap_vectordeleterR_vectordeleterR_57 */
 #pragma push /* merge_units */
-void func_00366E10(PtrVec* a, PtrVec* b) {
+void std_swap_vectordeleterR_vectordeleterR_57(PtrVec* a, PtrVec* b) {
     if (a != b) {
         int t;
         int* p;
@@ -114,14 +114,14 @@ void func_00366E10(PtrVec* a, PtrVec* b) {
 }
 static inline void merge_flush_func_00366E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00366E10 */
+/* merge_units: end std_swap_vectordeleterR_vectordeleterR_57 */
 
-/* merge_units: begin func_00366E50 */
+/* merge_units: begin std_fill_n_cSkaSliderValue_int_fill_n_3 */
 #pragma push /* merge_units */
 typedef struct { char b[0x3C]; } E366;
 struct Elem60;
 extern struct Elem60* cSplinedMotion_Scalar0To1_opAssign(struct Elem60* d, const struct Elem60* s);
-void func_00366E50(E366* d, int n, void* s)
+void std_fill_n_cSkaSliderValue_int_fill_n_3(E366* d, int n, void* s)
 {
     while (n != 0) {
         cSplinedMotion_Scalar0To1_opAssign((struct Elem60*)d, (const struct Elem60*)s);
@@ -131,16 +131,16 @@ void func_00366E50(E366* d, int n, void* s)
 }
 static inline void merge_flush_func_00366E50(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00366E50 */
+/* merge_units: end std_fill_n_cSkaSliderValue_int_fill_n_3 */
 
-/* merge_units: begin func_00366EB0 */
+/* merge_units: begin std_copy_backward_cSkaSliderValue_copy_backward_3 */
 #pragma push /* merge_units */
 typedef struct Rec3C {
     char b[0x3C];
 } Rec3C;
 
 /* Copies [first, last) backwards ending at destEnd; returns the new destination begin. */
-Rec3C* func_00366EB0(Rec3C* first, Rec3C* last, Rec3C* destEnd) {
+Rec3C* std_copy_backward_cSkaSliderValue_copy_backward_3(Rec3C* first, Rec3C* last, Rec3C* destEnd) {
     while (last > first) {
         Rec3C* src = --last;
         Rec3C* dst = --destEnd;
@@ -150,7 +150,7 @@ Rec3C* func_00366EB0(Rec3C* first, Rec3C* last, Rec3C* destEnd) {
 }
 static inline void merge_flush_func_00366EB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00366EB0 */
+/* merge_units: end std_copy_backward_cSkaSliderValue_copy_backward_3 */
 
 /* merge_units: begin func_00366F20 */
 #pragma push /* merge_units */
@@ -225,7 +225,7 @@ static inline void merge_flush_func_00367170(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00367170 */
 
-/* merge_units: begin func_003675B0 */
+/* merge_units: begin std_swap_vectordeleterR_vectordeleterR_58 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -234,7 +234,7 @@ static inline void merge_flush_func_00367170(void) {} /* merge_units */
  */
 
 
-void func_003675B0(PtrVec* a, PtrVec* b) {
+void std_swap_vectordeleterR_vectordeleterR_58(PtrVec* a, PtrVec* b) {
     if (a != b) {
         int t;
         int* p;
@@ -255,40 +255,40 @@ void func_003675F0(char* self) {
 }
 static inline void merge_flush_func_003675B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003675B0 */
+/* merge_units: end std_swap_vectordeleterR_vectordeleterR_58 */
 
-/* merge_units: begin func_00367600 */
+/* merge_units: begin std_vector_deleter_cSkaSliderValue_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_release_dtor.h"
 
 /* Destroy a vector through its allocator, optionally delete. */
-DEFINE_VECTOR_RELEASE_DTOR(func_00367600, std_vector_deleter_cSkaSliderValue_clear, opDelete_cSkaSliderValueP_int_bool_charP_etc, D_0049ECD8)
+DEFINE_VECTOR_RELEASE_DTOR(std_vector_deleter_cSkaSliderValue_dtor_3, std_vector_deleter_cSkaSliderValue_clear, opDelete_cSkaSliderValueP_int_bool_charP_etc, D_0049ECD8)
 static inline void merge_flush_func_00367600(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00367600 */
+/* merge_units: end std_vector_deleter_cSkaSliderValue_dtor_3 */
 
-/* merge_units: begin func_00367680 */
+/* merge_units: begin opDelete_cSkaSliderValueP_int_bool_charP_etc_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "guarded_destroy_release.h"
 
 /* Destroy and free an allocation under the allocator guard. */
-DEFINE_GUARDED_DESTROY_RELEASE(func_00367680, cSplinedMotion_Scalar0To1_dtor)
+DEFINE_GUARDED_DESTROY_RELEASE(opDelete_cSkaSliderValueP_int_bool_charP_etc_6, cSplinedMotion_Scalar0To1_dtor)
 static inline void merge_flush_func_00367680(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00367680 */
+/* merge_units: end opDelete_cSkaSliderValueP_int_bool_charP_etc_6 */
 
-/* merge_units: begin func_00367760 */
+/* merge_units: begin std_vector_deleter_cSkaSwitchValue_dtor_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_destroy_dtor.h"
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR(func_00367760, std_vector_deleter_cSkaSwitchValue_clear)
+DEFINE_VECTOR_DESTROY_DTOR(std_vector_deleter_cSkaSwitchValue_dtor_7, std_vector_deleter_cSkaSwitchValue_clear)
 static inline void merge_flush_func_00367760(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00367760 */
+/* merge_units: end std_vector_deleter_cSkaSwitchValue_dtor_7 */
 
 /* merge_units: begin func_00367850 */
 #pragma push /* merge_units */
@@ -299,12 +299,12 @@ static inline void merge_flush_func_00367850(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00367850 */
 
-/* merge_units: begin func_00367860 */
+/* merge_units: begin std_vector_deleter_cSkaSliderValue_clear_3 */
 #pragma push /* merge_units */
 typedef struct { char pad[0x3C]; } E3678;
 typedef struct { int unk0; int count; E3678* data; } V3678;
 extern void cSkaSliderValue_dtor(E3678* e, int a);
-void func_00367860(V3678* v)
+void std_vector_deleter_cSkaSliderValue_clear_3(V3678* v)
 {
     E3678* b = v->data;
     E3678* e = b + v->count;
@@ -316,7 +316,7 @@ void func_00367860(V3678* v)
 }
 static inline void merge_flush_func_00367860(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00367860 */
+/* merge_units: end std_vector_deleter_cSkaSliderValue_clear_3 */
 
 /* merge_units: begin func_003678E0 */
 #pragma push /* merge_units */

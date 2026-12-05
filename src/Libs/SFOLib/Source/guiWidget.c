@@ -219,7 +219,7 @@ static inline void merge_flush_func_0041DA60(void) {} /* merge_units */
 #pragma cplusplus on
 
 extern "C" {
-int std_basic_string_char_char_traits_char_compare_charP(const void* string, const char* name);
+int std_basic_string_char_char_traits_char_compare_charP(void* string, const char* name);
 const char* std_basic_string_char_char_traits_char_c_str(const void* string);
 const char* strstr(const char* text, const char* pattern);
 }

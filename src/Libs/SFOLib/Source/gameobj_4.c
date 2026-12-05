@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/gameobj: 23 files, 00393F60-00395530
+ * Libs/SFOLib/Source/gameobj: 30 files, 00393F60-003961E0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -14,7 +14,20 @@
 
 
 extern Rel* std_vector_imp_cBoneScale_ctor(Rel* r);
+#if 0 /* merge_units */
 extern int std_vector_imp_cBone_init(Rel* r, int a1, int a2);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct V395EB0; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct SkelNode395EB0; /* merge_units */
+#pragma pop /* merge_units */
+void std_vector_imp_cBone_init(struct V395EB0* v, unsigned int n, const struct SkelNode395EB0* val); /* merge_units */
+#define std_vector_imp_cBone_init(a0, a1, a2) (std_vector_imp_cBone_init((void *)(a0), (unsigned int)(a1), (void *)(a2))) /* merge_units */
+
 
 /* Clears the record, then calls std_vector_imp_cBone_init with the incoming a1/a2 unchanged. */
 Rel* std_vector_imp_cBone_ctor(Rel* r, int a1, int a2) {
@@ -31,7 +44,8 @@ RelFlag* cArray_cBoneScale_ctor(RelFlag* r) {
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00393F60(void) {}
+#undef std_vector_imp_cBone_init /* merge_units */
+static inline void merge_flush_func_00393F60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00393F60 */
 
@@ -44,7 +58,7 @@ Rel* std_vector_imp_cBoneScale_ctor(Rel* r) {
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00393FD0(void) {}
+static inline void merge_flush_func_00393FD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00393FD0 */
 
@@ -128,11 +142,13 @@ extern void cGOBJ_ctor(Actor* self, int* name, int type, int* extra);
 void* cGOBJ_ctor(void*, int*, int, int*); /* merge_units */
 #define cGOBJ_ctor(a0, a1, a2, a3) ((void)cGOBJ_ctor((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
+
 extern void cMan_ctor(void*);
 #if 0 /* merge_units */
 extern void cArray_cBoneScale_ctor(void*);
 #endif /* merge_units */
-#define cArray_cBoneScale_ctor(a0) ((void)cArray_cBoneScale_ctor((RelFlag *)(a0))) /* merge_units */
+#define cArray_cBoneScale_ctor(a0) ((void)cArray_cBoneScale_ctor((void *)(a0))) /* merge_units */
+
 
 
 
@@ -187,9 +203,9 @@ Actor* cSKM_GOBJ_ctor_cObjectIdR(Actor* me, int* name)
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00393FF0(void) {}
 #undef cGOBJ_ctor /* merge_units */
 #undef cArray_cBoneScale_ctor /* merge_units */
+static inline void merge_flush_func_00393FF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00393FF0 */
 
@@ -212,7 +228,7 @@ ret:
     return v0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00394140(void) {}
+static inline void merge_flush_func_00394140(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00394140 */
 
@@ -242,7 +258,12 @@ static inline void merge_flush_func_00394170(void) {} /* merge_units */
 #pragma pop
 
 /* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
 int cMemMan_Deallocate();
+#endif /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+
 
 #pragma cplusplus on
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -271,7 +292,8 @@ extern "C" void cPARTICLE_GOBJ_Deactivate(char * arg0, int arg1) {
     cGOBJ_Deactivate(arg0, arg1);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003941A0(void) {}
+#undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_003941A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003941A0 */
 
@@ -313,13 +335,19 @@ struct Self394270 {
 
 extern "C" {
 extern char D_004BC430[];
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
+
 Tracer394270* cParticle_ctor(void* p, int id, void* pos, float scale);
 #if 0 /* merge_units */
 void cGOBJ_Activate(Self394270* self, int arg);
 #endif /* merge_units */
 void cGOBJ_Activate(void*, int); /* merge_units */
 #define cGOBJ_Activate(a0, a1) (cGOBJ_Activate((void *)(a0), (a1))) /* merge_units */
+
 
 
 }
@@ -343,8 +371,9 @@ extern "C" void cPARTICLE_GOBJ_Activate(Self394270* self, int arg)
     cGOBJ_Activate(self, arg);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00394270(void) {}
+#undef cMemMan_Allocate /* merge_units */
 #undef cGOBJ_Activate /* merge_units */
+static inline void merge_flush_func_00394270(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00394270 */
 
@@ -393,7 +422,7 @@ Box *cPARTICLE_GOBJ_GetBBox(Obj *o)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003943A0(void) {}
+static inline void merge_flush_func_003943A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003943A0 */
 
@@ -475,14 +504,13 @@ struct Self394590 {
 };
 
 extern "C" {
-#if 0 /* merge_units */
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
-#endif /* merge_units */
 
 
 #if 0 /* merge_units */
 void cParticle_dtor(Tracer394590* t, int flag);
 #endif /* merge_units */
+
 
 
 void cParticle_NextFrame(Tracer394590* t, void* pos, int z, float dt);
@@ -531,7 +559,7 @@ void cPARTICLE_GOBJ_Load(char* self, int* arg)
     cParticleSystem_RequestEffectLoad(D_0053B540, *arg, self + 0x60);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00394720(void) {}
+static inline void merge_flush_func_00394720(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00394720 */
 
@@ -570,7 +598,7 @@ extern "C" void cPARTICLE_GOBJ_Init(Object* self, char* arg)
     self->unk6C = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00394740(void) {}
+static inline void merge_flush_func_00394740(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00394740 */
 
@@ -665,7 +693,7 @@ extern "C" int cVUM_GOBJ_GetBBox(Obj_3947A0* o)
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003947A0(void) {}
+static inline void merge_flush_func_003947A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003947A0 */
 
@@ -684,7 +712,7 @@ void cVUM_GOBJ_CreateXform(void* self, float* m, int a, int b)
     else cGOBJ_DestroyXform(self);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00394850(void) {}
+static inline void merge_flush_func_00394850(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00394850 */
 
@@ -888,6 +916,7 @@ void cFileStreamMan_IsStreamRequestDone(void*, void*); /* merge_units */
 #define cFileStreamMan_IsStreamRequestDone(a0, a1) (cFileStreamMan_IsStreamRequestDone((a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern int cFileMan_Read_void(Res394EE0* r);
 #endif /* merge_units */
@@ -895,13 +924,15 @@ int cFileMan_Read_void(void*); /* merge_units */
 #define cFileMan_Read_void(a0) (cFileMan_Read_void((void *)(a0))) /* merge_units */
 
 
+
 extern void cHogFile_Open(void* ctx, void* data, int size, int z);
-extern int String_CompareNoCase(char* a, char* b);
+extern int String_CompareNoCase(const char* a, const char* b);
 #if 0 /* merge_units */
 extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(Hog394EE0* h, void* data, void* ctx, int z);
 #endif /* merge_units */
 void cFileMan_EncodeFilename_charP_cHogFileR_bool(void*, void*, void*, int); /* merge_units */
 #define cFileMan_EncodeFilename_charP_cHogFileR_bool(a0, a1, a2, a3) (cFileMan_EncodeFilename_charP_cHogFileR_bool((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -911,6 +942,7 @@ void cVU1Model_Load(void*, void*, void*); /* merge_units */
 #define cVU1Model_Load(a0, a1, a2) (cVU1Model_Load((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cCollisionModelMaster_Load(void* c, Hog394EE0* h);
 #endif /* merge_units */
@@ -918,9 +950,11 @@ void cCollisionModelMaster_Load(void*, void*); /* merge_units */
 #define cCollisionModelMaster_Load(a0, a1) (cCollisionModelMaster_Load((a0), (void *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cGOBJ_Deactivate(Obj394EE0* o, int arg);
 #endif /* merge_units */
+
 
 
 extern void cVU1Model_Unload(Model394EE0* m);
@@ -956,12 +990,12 @@ void cVUM_GOBJ_Deactivate(Obj394EE0* o, int arg)
     cGOBJ_Deactivate(o, arg);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00394EE0(void) {}
 #undef cFileStreamMan_IsStreamRequestDone /* merge_units */
 #undef cFileMan_Read_void /* merge_units */
 #undef cFileMan_EncodeFilename_charP_cHogFileR_bool /* merge_units */
 #undef cVU1Model_Load /* merge_units */
 #undef cCollisionModelMaster_Load /* merge_units */
+static inline void merge_flush_func_00394EE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00394EE0 */
 
@@ -1000,10 +1034,12 @@ extern void cFileStreamMan_IsStreamRequestDone(void* mgr, Res395050* r);
 
 
 
+
 #if 0 /* merge_units */
 extern int cFileMan_Read_void(Res395050* r);
 #endif /* merge_units */
 #define cFileMan_Read_void(a0) (cFileMan_Read_void((void *)(a0))) /* merge_units */
+
 
 
 
@@ -1016,10 +1052,12 @@ extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(Hog395050* h, void* dat
 
 
 
+
 #if 0 /* merge_units */
 extern void cVU1Model_Load(Model395050* m, Hog395050* a, Hog395050* b);
 #endif /* merge_units */
 #define cVU1Model_Load(a0, a1, a2) (cVU1Model_Load((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
+
 
 
 
@@ -1032,10 +1070,12 @@ extern void cCollisionModelMaster_Load(void* c, Hog395050* h);
 
 
 
+
 #if 0 /* merge_units */
 extern void cGOBJ_Activate(Obj395050* o, int arg);
 #endif /* merge_units */
 #define cGOBJ_Activate(a0, a1) (cGOBJ_Activate((void *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -1067,13 +1107,13 @@ void cVUM_GOBJ_Activate(Obj395050* o, int arg)
     cGOBJ_Activate(o, arg);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00395050(void) {}
 #undef cFileStreamMan_IsStreamRequestDone /* merge_units */
 #undef cFileMan_Read_void /* merge_units */
 #undef cFileMan_EncodeFilename_charP_cHogFileR_bool /* merge_units */
 #undef cVU1Model_Load /* merge_units */
 #undef cCollisionModelMaster_Load /* merge_units */
 #undef cGOBJ_Activate /* merge_units */
+static inline void merge_flush_func_00395050(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00395050 */
 
@@ -1138,14 +1178,16 @@ struct S_395530; /* merge_units */
 void cVUM_GOBJ_CreateModelData(S_395530* self_, S_395530* other_); /* merge_units */
 #define cVUM_GOBJ_CreateModelData(a0, a1) (cVUM_GOBJ_CreateModelData((S_395530 *)(a0), (S_395530 *)(a1))) /* merge_units */
 
+
 void Libc_Strcpy(char* d, const char* s);
 char* strchr(const char* s, int c);
 void cFileMan_EncodeFilename_charP_cFileManR(Res3951B0* h, char* path, Res3951B0* r);
-int String_CompareNoCase(char* a, char* b);
+int String_CompareNoCase(const char* a, const char* b);
 #if 0 /* merge_units */
 int cFileMan_Read_void(Res3951B0* r);
 #endif /* merge_units */
 #define cFileMan_Read_void(a0) (cFileMan_Read_void((void *)(a0))) /* merge_units */
+
 
 
 
@@ -1157,6 +1199,7 @@ void cFileMan_EncodeFilename_charP_cHogFileR_bool(Res3951B0* h, void* data, void
 
 
 
+
 #if 0 /* merge_units */
 void cVU1Model_Load(Model3951B0* m, Res3951B0* a, Res3951B0* b);
 #endif /* merge_units */
@@ -1164,10 +1207,12 @@ void cVU1Model_Load(Model3951B0* m, Res3951B0* a, Res3951B0* b);
 
 
 
+
 #if 0 /* merge_units */
 void cCollisionModelMaster_Load(void* c, Res3951B0* h);
 #endif /* merge_units */
 #define cCollisionModelMaster_Load(a0, a1) (cCollisionModelMaster_Load((a0), (void *)(a1))) /* merge_units */
+
 
 
 
@@ -1234,6 +1279,7 @@ static inline void merge_flush_func_003951B0(void) {} /* merge_units */
 
 /* merge_units: begin func_00395530 */
 #pragma push /* merge_units */
+#define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
 #pragma push
 #pragma cplusplus on
 #pragma pop
@@ -1324,7 +1370,8 @@ extern "C" void cVUM_GOBJ_CreateModelData(S_395530* self_, S_395530* other_)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00395530(void) {}
+#undef cMemMan_Allocate /* merge_units */
+static inline void merge_flush_func_00395530(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00395530 */
 
@@ -1394,7 +1441,7 @@ extern "C" int cVUM_GOBJ_Init(S00395910* p) {
     return p->Set(g_IdentityMatrix, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00395910(void) {}
+static inline void merge_flush_func_00395910(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00395910 */
 
@@ -1411,6 +1458,7 @@ void cVU1Model_dtor(void* p, int flag);
 void cCollisionModelMaster_UnLoad(void* p);
 #endif /* merge_units */
 #define cCollisionModelMaster_UnLoad(a0) (cCollisionModelMaster_UnLoad((a0))) /* merge_units */
+
 
 void operator_delete(void* p);
 }
@@ -1455,8 +1503,8 @@ extern "C" S_00395950* cVUM_GOBJ_dtor(S_00395950* self, short flag)
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00395950(void) {}
 #undef cCollisionModelMaster_UnLoad /* merge_units */
+static inline void merge_flush_func_00395950(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00395950 */
 
@@ -1472,6 +1520,7 @@ static inline void merge_flush_func_00395950(void) {}
 extern cGOBJ* cGOBJ_ctor(cGOBJ* self, int* desc, int a2, int* a3);
 #endif /* merge_units */
 #define cGOBJ_ctor(a0, a1, a2, a3) ((cGOBJ *)cGOBJ_ctor((void *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 extern int cHogFile_ctor(int* p);
 
@@ -1509,3 +1558,239 @@ cVUM_GOBJ* cVUM_GOBJ_ctor_cObjectIdR(cVUM_GOBJ* self, int* desc) {
 static inline void merge_flush_func_00395DD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00395DD0 */
+
+/* merge_units: begin func_00395EB0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "tstr_types.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "vector_destroy_dtor.h"
+#pragma pop
+
+#pragma cplusplus on
+
+struct SkelNode395EB0 { char p[0x1D0]; };
+struct V395EB0 { unsigned int cap; unsigned int count; SkelNode395EB0* data; };
+extern "C" {
+extern char D_004BC460[];
+extern char D_004BC510[];
+void cBone_ctor_cBoneR(SkelNode395EB0* d, const SkelNode395EB0* s);
+}
+
+extern "C" void std_vector_imp_cBone_init(V395EB0* v, unsigned int n, const SkelNode395EB0* val)
+{
+    if (n) {
+        if (n > 0x34F72) {
+            Libc_Fprintf(D_00489738->stream, D_004BC460);
+            Libc_Abort();
+        }
+        SkelNode395EB0** pd = &v->data;
+        *pd = (SkelNode395EB0*)TStr_Alloc(n * sizeof(SkelNode395EB0), D_004BC510, 0x5C);
+        v->cap = n;
+        SkelNode395EB0* p = v->data;
+        SkelNode395EB0* e = p + n;
+        for (; p < e; p++) {
+            if (p) cBone_ctor_cBoneR(p, val);
+            v->count++;
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00395EB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00395EB0 */
+
+/* merge_units: begin func_00396000 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+extern "C" {
+char D_004BC500[] = "allocator.hh";
+}
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cBone_dtor, std_vector_deleter_cBoneScale_clear, D_004BC500)
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00396000(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00396000 */
+
+/* merge_units: begin func_003960F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+extern "C" { char D_004BC4F0[] = "allocator.hh"; }
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cSkaPlaybackItem_dtor, std_vector_deleter_cBone_clear, D_004BC4F0)
+static inline void merge_flush_func_003960F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003960F0 */
+
+/* merge_units: begin func_003961E0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "vector_release_dtor.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
+int cMemMan_Deallocate();
+#endif /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+
+
+#pragma cplusplus on
+
+/* Destroy a vector through its allocator, optionally delete. */
+extern "C" {
+char D_004BC4E0[] = "allocator.hh";
+}
+DEFINE_VECTOR_RELEASE_DTOR(std_vector_deleter_cSkaAnimAnchorListEntry_dtor, std_vector_deleter_cSkaAnimAnchorListEntry_clear, opDelete_cSkaAnimAnchorListEntryP_int_bool_charP_etc, D_004BC4E0)
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_003961E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003961E0 */
+
+/* merge_units: begin func_00396260 */
+#pragma push /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
+#pragma push
+#pragma cplusplus on
+extern "C" void* cSkaAnimAnchor_dtor(void* self, short deleteFlag); /* gsynth: defined below */
+#pragma pop
+#pragma cplusplus on
+
+/* Allocator release(ptr, pool, destroy, file, line): destroy the element's member at +4, then cMemMan_Deallocate under the guard. */
+extern "C" {
+#if 0 /* merge_units */
+void* cSkaAnimAnchor_dtor(void* self, short flags);
+#endif /* merge_units */
+#define cSkaAnimAnchor_dtor(a0, a1) (cSkaAnimAnchor_dtor((a0), (a1))) /* merge_units */
+
+
+void opDelete_cSkaAnimAnchorListEntryP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line);
+}
+void opDelete_cSkaAnimAnchorListEntryP_int_bool_charP_etc(void* allocation, int pool, int destroy, char* file, int line)
+{
+    AllocGuard guard;
+    if (destroy) {
+        if (allocation)
+            cSkaAnimAnchor_dtor((char*)allocation + 16, -1);
+    }
+    cMemMan_Deallocate(pool, allocation, file, line);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cMemMan_Deallocate /* merge_units */
+#undef cSkaAnimAnchor_dtor /* merge_units */
+static inline void merge_flush_func_00396260(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00396260 */
+
+/* merge_units: begin func_00396340 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+typedef struct Node_3963B0 { unsigned char pad[0xB0]; struct Node_3963B0* owner; int children; } Node_3963B0;
+extern "C" Node_3963B0* cTreeNode_cSkaAnimAnchor_TreeNodeData_dtor(Node_3963B0* self, short deleteFlag); /* gsynth: defined below */
+#pragma pop
+#pragma cplusplus on
+
+/* Deleting destructor: member cleanup, then base destructor. */
+#if 0 /* merge_units */
+extern "C" void operator_delete(void* allocation);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+
+extern "C" void cSkaAnimAnchor_TreeNode_DetachParent(void* self);
+extern "C" void cSkaAnimAnchor_TreeNode_DetachChildren(void* self);
+#if 0 /* merge_units */
+extern "C" void* cTreeNode_cSkaAnimAnchor_TreeNodeData_dtor(void* self, short deleteFlag);
+#endif /* merge_units */
+extern "C" Node_3963B0* cTreeNode_cSkaAnimAnchor_TreeNodeData_dtor(Node_3963B0* self, short deleteFlag); /* merge_units */
+#define cTreeNode_cSkaAnimAnchor_TreeNodeData_dtor(a0, a1) ((void *)cTreeNode_cSkaAnimAnchor_TreeNodeData_dtor((Node_3963B0 *)(a0), (a1))) /* merge_units */
+
+
+
+extern "C" void* cSkaAnimAnchor_dtor(void* self, short deleteFlag)
+{
+    if (self) {
+        if (self) {
+            cSkaAnimAnchor_TreeNode_DetachParent(self);
+            cSkaAnimAnchor_TreeNode_DetachChildren(self);
+            cTreeNode_cSkaAnimAnchor_TreeNodeData_dtor(self, 0);
+        }
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef operator_delete /* merge_units */
+#undef cTreeNode_cSkaAnimAnchor_TreeNodeData_dtor /* merge_units */
+static inline void merge_flush_func_00396340(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00396340 */
+
+/* merge_units: begin func_003963B0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Deleting destructor: unlink from the owner, orphan all children, free the list. */
+typedef struct { int w[1]; } It_3963B0;
+
+
+extern "C" {
+void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Remove_OrderNotPreserved(void* vec, Node_3963B0** value);
+void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Begin(It_3963B0* out, void* vec);
+void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_End(It_3963B0* out, void* vec);
+bool cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe(It_3963B0* a, It_3963B0* b);
+Node_3963B0** cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opMul(It_3963B0* it);
+void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opInc(It_3963B0* it);
+void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Clear(void* vec);
+void* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_dtor(void* vec, short deleteFlag);
+#if 0 /* merge_units */
+void operator_delete(void* allocation);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+
+}
+
+extern "C" Node_3963B0* cTreeNode_cSkaAnimAnchor_TreeNodeData_dtor(Node_3963B0* self, short deleteFlag)
+{
+    if (self) {
+        Node_3963B0* me = self;
+        It_3963B0 it;
+        It_3963B0 end;
+        if (self->owner) {
+            cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Remove_OrderNotPreserved(&self->owner->children, &me);
+            me->owner = 0;
+        }
+        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Begin(&it, &self->children);
+        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_End(&end, &self->children);
+        for (; cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe(&it, &end); cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opInc(&it))
+            (*cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opMul(&it))->owner = 0;
+        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Clear(&self->children);
+        {
+            void* v = &self->children;
+            if (v)
+                std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_dtor(v, -1);
+        }
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef operator_delete /* merge_units */
+static inline void merge_flush_func_003963B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003963B0 */

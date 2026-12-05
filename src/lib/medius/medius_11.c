@@ -84,8 +84,8 @@ void CleanupAudio(Obj *o)
 typedef struct { char name[16]; short port; } Addr;
 typedef struct { char pad0[0x8C]; int sock; char pad90[0xBC - 0x90]; int state; char name[16]; int port; volatile int mode; } Conn;
 extern int strlen(const char *);
-extern char *strncpy(char *, const char *, int);
-extern void *memset(void *, int, int);
+extern char *strncpy(char*, const char*, unsigned int);
+extern void *memset(void*, int, unsigned int);
 extern int rt_udp_resolve_address(int, Addr *);
 extern void WaitTimeMs(int);
 extern int UpdateAudio(Conn *);

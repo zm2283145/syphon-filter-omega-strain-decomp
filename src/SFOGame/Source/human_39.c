@@ -327,9 +327,9 @@ int cSkaAnimationSet_GetNode_cString16NR(char* lib, char* n);
 void* func_0018C6A0(Sys_L* s);
 void nSka_GetPlaybackGroupId(Y_L* y, int m);
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, void* range, void* pair, const cSkaAnimEndedMessage& m1, const cSkaAnimEndedMessage& m2, void* x, float f0, float f1);
-void* func_001BE5A0(void* p, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void* func_0018A210(void* p, short f);
+void* cSkaAnimEvent_dtor(void* p, short f);
 unsigned char AnimPriority_Helper3(void* bits, int index);
 void AnimPriority_Helper2(void* p, int index, int v);
 void AnimPriority_Helper1(void* p);
@@ -339,7 +339,7 @@ float Libc_Cosf(float);
 float Libc_Sinf(float);
 float Math_Clampf(float v, float lo, float hi);
 void cSkaAnimEvent_ctor_char_cSystemR(P2_L* p, int a, void* b);
-void func_00191040(Rec_L* d, Range_L* r, P2_L* p);
+void cSkaAnimCheckpoints_cTimedEvent_ctor(Rec_L* d, Range_L* r, P2_L* p);
 void cArray_cTimedEvent_PushBackActual(void* v, Rec_L* r);
 void cSkaAnimCheckpoints_cTimedEvent_dtor(Rec_L* r, int f);
 void* cAssocArray_cString16N_2_cSkaAnimationBlendPtr_Find(void* it, void* arr, Name2_L* n);
@@ -431,7 +431,7 @@ static inline void RangeTS_L(Range_L* r, float lo, float hi, unsigned char f, fl
 
 static inline void XInit_L(X_L* x) { x->kind = 0; cArray_FixedSize_cSkaAnimEvent_7_ctor_void(x->pairs); cArray_cTimedEvent_ctor_void(x->tail); }
 static inline X_L* XSetR_L(X_L* x, int i, int id, void* a, unsigned char k) { Pair_L* p = &x->pairs[i]; p->id = id; p->a = a; x->kind = k; return x; }
-static inline void XDtor_L(X_L* x) { func_001BE5A0(x->tail, 0); __destroy_array(x->pairs, (void*)func_0018A210, 8, 7); }
+static inline void XDtor_L(X_L* x) { std_vector_deleter_cTimedEvent_dtor(x->tail, 0); __destroy_array(x->pairs, (void*)cSkaAnimEvent_dtor, 8, 7); }
 static inline X_L* XSetN_L(X_L* x, int i, int id, void* a, unsigned char k) { x->pairs[i].id = id; x->pairs[i].a = a; x->kind = k; return x; }
 static inline X_L* Set5N_L(X_L* x, int a, int b, int c, int d, int e, void* act)
 {
@@ -466,10 +466,10 @@ static inline void AddI0_L(X_L* x, Range_L* r, int k, void* a)
     P2_L p;
     Rec_L rec;
     cSkaAnimEvent_ctor_char_cSystemR(&p, k, a);
-    func_00191040(&rec, r, &p);
+    cSkaAnimCheckpoints_cTimedEvent_ctor(&rec, r, &p);
     cArray_cTimedEvent_PushBackActual(x->tail, &rec);
     cSkaAnimCheckpoints_cTimedEvent_dtor(&rec, -1);
-    func_0018A210(&p, -1);
+    cSkaAnimEvent_dtor(&p, -1);
 }
 static inline void AddI1_L(X_L* x, Range_L* r, int k, void* a) { AddI0_L(x, r, k, a); }
 static inline void AddI_L(X_L* x, Range_L* r, int k, void* a) { AddI1_L(x, r, k, a); }

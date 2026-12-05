@@ -18,7 +18,7 @@ extern char* D_00491560;
 extern char* D_00491568;
 extern void GuiWidget_onWake(S327D90* self);
 extern void cMemMan_ReleaseBin(int a0);
-extern void cMemMan_Init_int_uint_uint(int a0, int a1, int a2);
+extern void cMemMan_Init_int_uint_uint(int a0, unsigned int a1, unsigned int a2);
 extern void cGameFrontEnd_PlayMusic(void* a0, int a1);
 extern void GuiSlideShow_UpdateCurrentSlide(S327D90* self);
 extern W327D90* GuiWidget_FindChild_charP(S327D90* self, char* name);

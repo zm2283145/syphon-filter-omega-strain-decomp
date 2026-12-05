@@ -64,7 +64,7 @@ int cArray_cMaterialProperties_Size(MaterialVec* v) {
 #pragma pop /* merge_units */
 /* merge_units: end func_00409370 */
 
-/* merge_units: begin func_004093E0 */
+/* merge_units: begin cMaterialProperties_opAssign */
 #pragma push /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
@@ -72,7 +72,7 @@ int cArray_cMaterialProperties_Size(MaterialVec* v) {
 #pragma mpwc_relax on
 int std_basic_string_char_char_traits_char_assign_basicstringR();                    
 
-int func_004093E0(int arg0, int arg1) {
+int cMaterialProperties_opAssign(int arg0, int arg1) {
     char * var_s2;
     char * var_s1;
 
@@ -94,7 +94,7 @@ int func_004093E0(int arg0, int arg1) {
     return arg0;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_004093E0 */
+/* merge_units: end cMaterialProperties_opAssign */
 
 /* merge_units: begin func_00409480 */
 #pragma push /* merge_units */

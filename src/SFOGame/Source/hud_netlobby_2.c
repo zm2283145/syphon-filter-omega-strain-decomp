@@ -125,7 +125,7 @@ int cDME_GetServerFromList(tServer*);
 int String_CompareNoCase(const char*, const char*);
 int sprintf(char*, const char*, ...);
 void* cMemMan_Allocate(int, int, const char*, int);
-void cMemMan_Deallocate(int, void*, const char*, int);
+void cMemMan_Deallocate(int, void*, char*, int);
 void cInterfaceElement_Destroy(cInterfaceElement*);
 cInterfaceElement* nHud_CreateHudElement(cInterfaceModel*, const char*);
 void cInterfaceElement_SetText(cInterfaceElement*, const char*);

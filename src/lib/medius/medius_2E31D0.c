@@ -461,7 +461,7 @@ void SendCloseDataStream(int x, unsigned int id)
 
 /* merge_units: begin func_002E4190 */
 #if 0 /* merge_units */
-extern int NetGetStreamChannel(unsigned int, unsigned char **);
+extern int NetGetStreamChannel(unsigned int, char**);
 #endif /* merge_units */
 #define NetGetStreamChannel(a0, a1) (NetGetStreamChannel((a0), (char * *)(a1))) /* merge_units */
 

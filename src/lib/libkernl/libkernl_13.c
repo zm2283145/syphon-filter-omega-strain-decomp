@@ -10,7 +10,7 @@ extern char D_004E4800[],D_004E5F00[];
 extern int D_0048623C,D_004E5440;
 extern int *get_iob(int);
 extern void _sceFsWaitS(int),_sceFsSigSema(void),sceFsInit(void),WaitSema(int),DeleteSema(int),sceSifWriteBackDCache(void *,int);
-extern void *memcpy(void *,const void *,unsigned);
+extern void *memcpy(void*, const void*, unsigned int);
 extern int CreateSema(void *),sceSifCallRpc(void *,int,int,void *,int,void *,int,void *,void *);
 int sceIoctl2(int fd,int cmd,void *in,unsigned inlen,void *outbuf,unsigned outlen){
  int sem[8],out,id,status;

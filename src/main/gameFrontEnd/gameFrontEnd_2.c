@@ -68,7 +68,7 @@ typedef struct {
 } Self7D90;
 
 extern "C" {
-extern void func_002C7C40(char* s, int n);
+extern void cGameFrontEnd_DisplayLocalizedImage(char* s, int n);
 #if 0 /* merge_units */
 extern void FrontEnd_StopSplashThread(Self7D90* self);
 #endif /* merge_units */
@@ -119,7 +119,7 @@ extern "C" void FrontEnd_SetLoadingScreen(Self7D90* self, int on, char* a, char*
     }
     if (!D_004FFBB2) {
         if (on) {
-            func_002C7C40(D_004ACEA8, 3000);
+            cGameFrontEnd_DisplayLocalizedImage(D_004ACEA8, 3000);
         }
         return;
     }

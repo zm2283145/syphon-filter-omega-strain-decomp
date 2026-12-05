@@ -14,12 +14,12 @@ extern void cSystem_ScriptGetRealObj();
 extern void cSystem_ScriptHandleMessage();
 extern void cSystem_SendCreated();
 extern void cSystem_getSOBJClassId();
-extern void func_001383E0();
+extern void cAISoundSystemMessage_Clone_void();
 extern void func_001384E0();
 extern void std_list_deleter_voidPtr_dtor();
 
 void *D_004D90E0[8] = {
-    0, 0, &std_list_deleter_voidPtr_dtor, &func_001383E0,
+    0, 0, &std_list_deleter_voidPtr_dtor, &cAISoundSystemMessage_Clone_void,
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };
 

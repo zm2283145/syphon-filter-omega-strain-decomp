@@ -175,7 +175,7 @@ void cMemMan_Deallocate(int, void *, char *, int);
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
 
 
-int Libc_Sscanf(char *, char *, ...);
+int Libc_Sscanf(const char*, const char*, ...);
 void cTimerDisable_ctor(int *);
 void cTimerDisable_dtor(int *, int);
 int cFont_GetCharH(int);

@@ -65,7 +65,7 @@ extern char D_00493A60;
 extern Blk_00292B90 D_0055D510;
 char* nGlobalization_GetString_charP(char* key);
 char* std_basic_string_char_char_traits_char_c_str(Str_00292B90* s);
-int atoi(char* s);
+int atoi(const char* s);
 Agent_00292B90* cGameSystem_GetAgentData(void* a, int b);
 unsigned char cAgentData_Load(Agent_00292B90* a, char* s, int id);
 void* Gui_Manager(void);

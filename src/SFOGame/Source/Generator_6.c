@@ -239,7 +239,7 @@ void* cMessage_dtor(void* msg, short flags);
 #define cMessage_dtor(a0, a1) ((int)cMessage_dtor((a0), (short)(a1))) /* merge_units */
 
 unsigned char cNetObj_SendMessage_int_int_ucharP_int_etc(int a, int b, void* c, int target, int type);
-int cNetObj_SendMessage_int_cMessageR_int_int(int id, void* msg, int flags, int peer);
+int cNetObj_SendMessage_int_cMessageR_int_int(unsigned int id, const void* msg, int flags, int peer);
 void cEulerAngle_T_1_2_ctor_cMatrixR(GvV4* out, GvMtx* m);
 #if 0 /* merge_units */
 GvNodeL* std_list_deleter_cSafePtr_cGOBJ_tail(void* l);

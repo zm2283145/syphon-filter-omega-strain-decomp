@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002CAC50 */
+/* merge_units: begin std_list_deleter_MessageBoxEntry_generic_iterator_ctor */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -15,21 +15,21 @@
 #include "types.h"
 
 /* Single-word wrapper constructor. */
-int* func_002CAC50(int* self, int value) {
+int* std_list_deleter_MessageBoxEntry_generic_iterator_ctor(int* self, int value) {
     *self = value;
     return self;
 }
 
-void* func_002CAC60(char* self) {
+void* std_list_deleter_MessageBoxEntry_tail(char* self) {
     return self + 4;
 }
 
-void* func_002CAC70(void* self) {
+void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13(void* self) {
     return self;
 }
 static inline void merge_flush_func_002CAC50(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CAC50 */
+/* merge_units: end std_list_deleter_MessageBoxEntry_generic_iterator_ctor */
 
 /* merge_units: begin func_002CAC80 */
 #pragma push /* merge_units */
@@ -88,21 +88,21 @@ void* Gui_Canvas(void); /* merge_units */
 #define Gui_Canvas() ((Mgr *)Gui_Canvas()) /* merge_units */
 
 #if 0 /* merge_units */
-Node_002CAC80* func_002CAC70(void* p);
+Node_002CAC80* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13(void* p);
 #endif /* merge_units */
-#define func_002CAC70(a0) ((Node_002CAC80 *)func_002CAC70((a0))) /* merge_units */
+#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13(a0) ((Node_002CAC80 *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13((a0))) /* merge_units */
 
 
 #if 0 /* merge_units */
-Node_002CAC80* func_002CAC60(void* p);
+Node_002CAC80* std_list_deleter_MessageBoxEntry_tail(void* p);
 #endif /* merge_units */
-#define func_002CAC60(a0) ((Node_002CAC80 *)func_002CAC60((char *)(a0))) /* merge_units */
+#define std_list_deleter_MessageBoxEntry_tail(a0) ((Node_002CAC80 *)std_list_deleter_MessageBoxEntry_tail((char *)(a0))) /* merge_units */
 
 
 #if 0 /* merge_units */
-void func_002CAC50(Node_002CAC80** it, Node_002CAC80* n);
+void std_list_deleter_MessageBoxEntry_generic_iterator_ctor(Node_002CAC80** it, Node_002CAC80* n);
 #endif /* merge_units */
-#define func_002CAC50(a0, a1) ((void)func_002CAC50((int *)(a0), (int)(a1))) /* merge_units */
+#define std_list_deleter_MessageBoxEntry_generic_iterator_ctor(a0, a1) ((void)std_list_deleter_MessageBoxEntry_generic_iterator_ctor((int *)(a0), (int)(a1))) /* merge_units */
 
 
 void std_list_deleter_MessageBoxEntry_erase_listdeleter(void* ret, void* list, Node_002CAC80** it);
@@ -127,11 +127,11 @@ extern "C" bool cGameFrontEnd_PopMessageBox(SelfCAC80* self, int id)
     {
         bool first = 1;
         bool found = 0;
-        Node_002CAC80* n = func_002CAC70(&self->list300)->next;
+        Node_002CAC80* n = details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13(&self->list300)->next;
         char ret[4];
         Node_002CAC80* tmp;
         Node_002CAC80* end;
-        while (func_002CAC50(&end, func_002CAC60(&self->list)), n != end) {
+        while (std_list_deleter_MessageBoxEntry_generic_iterator_ctor(&end, std_list_deleter_MessageBoxEntry_tail(&self->list)), n != end) {
             if (id == -1 || id == n->id) {
                 tmp = n;
                 std_list_deleter_MessageBoxEntry_erase_listdeleter(ret, &self->list, &tmp);
@@ -156,9 +156,9 @@ extern "C" bool cGameFrontEnd_PopMessageBox(SelfCAC80* self, int id)
     }
 }
 #undef Gui_Canvas /* merge_units */
-#undef func_002CAC70 /* merge_units */
-#undef func_002CAC60 /* merge_units */
-#undef func_002CAC50 /* merge_units */
+#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13 /* merge_units */
+#undef std_list_deleter_MessageBoxEntry_tail /* merge_units */
+#undef std_list_deleter_MessageBoxEntry_generic_iterator_ctor /* merge_units */
 #undef GuiMessageBox_SetInfo /* merge_units */
 static inline void merge_flush_func_002CAC80(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -188,19 +188,19 @@ Mgr_002CAE30* Gui_Canvas(void);
 #define Gui_Canvas() ((Mgr_002CAE30 *)Gui_Canvas()) /* merge_units */
 
 #if 0 /* merge_units */
-void* func_002CAC70(void* p);
+void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13(void* p);
 #endif /* merge_units */
-#define func_002CAC70(a0) (func_002CAC70((a0))) /* merge_units */
+#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13(a0) (details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13((a0))) /* merge_units */
 
 #if 0 /* merge_units */
-void* func_002CAC60(void* p);
+void* std_list_deleter_MessageBoxEntry_tail(void* p);
 #endif /* merge_units */
-#define func_002CAC60(a0) (func_002CAC60((char *)(a0))) /* merge_units */
+#define std_list_deleter_MessageBoxEntry_tail(a0) (std_list_deleter_MessageBoxEntry_tail((char *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-void func_002CAC50(void** it, void* n);
+void std_list_deleter_MessageBoxEntry_generic_iterator_ctor(void** it, void* n);
 #endif /* merge_units */
-#define func_002CAC50(a0, a1) ((void)func_002CAC50((int *)(a0), (int)(a1))) /* merge_units */
+#define std_list_deleter_MessageBoxEntry_generic_iterator_ctor(a0, a1) ((void)std_list_deleter_MessageBoxEntry_generic_iterator_ctor((int *)(a0), (int)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
 int std_basic_string_char_char_traits_char_c_str(Str* p);
@@ -292,9 +292,9 @@ extern "C" int cGameFrontEnd_PushMessageBox(SelfCAE30* self, int a4, const char*
         e.a24 = a24;
         first = 1;
         if (self->list) {
-            Node_002CAE30* n = (Node_002CAE30*)((Node_002CAE30*)func_002CAC70(&self->list300))->next;
+            Node_002CAE30* n = (Node_002CAE30*)((Node_002CAE30*)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13(&self->list300))->next;
             for (;;) {
-                func_002CAC50(&end, func_002CAC60(&self->list));
+                std_list_deleter_MessageBoxEntry_generic_iterator_ctor(&end, std_list_deleter_MessageBoxEntry_tail(&self->list));
                 if (n == end || n->state != 1) {
                     tmp = n;
                     std_list_deleter_MessageBoxEntry_insert(ret, &self->list, &tmp, &e);
@@ -325,9 +325,9 @@ extern "C" int cGameFrontEnd_PushMessageBox(SelfCAE30* self, int a4, const char*
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002CAE30(void) {}
 #undef Gui_Canvas /* merge_units */
-#undef func_002CAC70 /* merge_units */
-#undef func_002CAC60 /* merge_units */
-#undef func_002CAC50 /* merge_units */
+#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13 /* merge_units */
+#undef std_list_deleter_MessageBoxEntry_tail /* merge_units */
+#undef std_list_deleter_MessageBoxEntry_generic_iterator_ctor /* merge_units */
 #undef std_basic_string_char_char_traits_char_c_str /* merge_units */
 #undef String_Dtor /* merge_units */
 #undef GuiWidget_SendMessage /* merge_units */
@@ -400,7 +400,7 @@ void cGameFrontEnd_CloseZeusHog(Self_002CB160* self);
 void cWeaponDB_CloseWeaponsHog(int a);
 void cGameFrontEnd_CloseCharacter(Self_002CB160* self, int a);
 void* cSystemContainer_GetSystem(void* a, void* b);
-char* strncpy(char* d, const char* s, int n);
+char* strncpy(char* d, const char* s, unsigned int n);
 void cGameSound_Unload(void* svc);
 void* cDME_GetLobby(void);
 void SFOLobby_FreeLists(void* g);

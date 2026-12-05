@@ -221,7 +221,7 @@ void cAssocArray_cString_char_End(It* out, void* map);
 int cAssocArray_cString_char_Iterator_opNe(It* a, It* b);
 unsigned char* cAssocArray_cString_char_Iterator_opMul(It* it);
 Material* cArray_cMaterialProperties_opIndex(MVec* v, int i);
-void func_004093E0(Material* d, Material* s);
+void cMaterialProperties_opAssign(Material* d, Material* s);
 int cArray_cMaterialProperties_Size(MVec* v);
 void cArray_cMaterialProperties_PushBackActual(MVec* v, Material* m);
 Material* cArray_cMaterialProperties_Back(MVec* v);
@@ -238,7 +238,7 @@ static inline void Add(MProps* s, Material* m)
     cAssocArray_cString_char_Find(&it, s->map, m);
     cAssocArray_cString_char_End(&end, s->map);
     if (cAssocArray_cString_char_Iterator_opNe(&it, &end)) {
-        func_004093E0(cArray_cMaterialProperties_opIndex(s->vec, *cAssocArray_cString_char_Iterator_opMul(&it)), m);
+        cMaterialProperties_opAssign(cArray_cMaterialProperties_opIndex(s->vec, *cAssocArray_cString_char_Iterator_opMul(&it)), m);
     } else if (cArray_cMaterialProperties_Size(s->vec) < 0x80) {
         cArray_cMaterialProperties_PushBackActual(s->vec, m);
         idx = cArray_cMaterialProperties_Size(s->vec) - 1;

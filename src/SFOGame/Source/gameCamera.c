@@ -396,7 +396,7 @@ void cSplinedMotion_cVector_SetTargetVal(void*, V_0017A640*);
 void* cQuatVec_ctor_cQuatVecR(void*, const void*);
 void cSplinedMotion_cVector_NextFrame(void*, float, float);
 void* cVector_ctor_float_float_float_float(void*, float, float, float, float);
-void cQuaternion_opAssign(void*, const void*);
+void cQuaternion_opAssign(void*, void*);
 void cSplinedMotion_cVector_ResetCurrValAndResetCurrVelocity(void*, V_0017A640*, V_0017A640*);
 void cArray_cVector_PushBackActual(void*, V_0017A640*);
 void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cVector_cVector_Evaluate(V_0017A640*, void*);
@@ -404,7 +404,7 @@ int cSplinedMotion_cVector_IsTransitionInProgress(void*);
 void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cVector_cVector_NextFrame(void*, float);
 char* cHermiteSpline_cVector_ControlPoint(void*, int);
 void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_Evaluate(V_0017A640*, void*);
-int func_0017D510(void*);
+int cSplinedMotion_cVector_IsTransitionInProgress_2(void*);
 void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_NextFrame(void*, float);
 float nGameUnits_Sec(float);
 void* cMatrix_ctor_cEulerAngleTR(void*, void*);
@@ -621,7 +621,7 @@ static inline void QStep(char* c, float dt, float inv)
     cQuaternion_opAssign(c + 0x10, c + 0x20);
     O(c)->s18();
     cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_NextFrame(c + 0xB0, dt);
-    if (func_0017D510(c)) {
+    if (cSplinedMotion_cVector_IsTransitionInProgress_2(c)) {
         V_0017A640 q;
         cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_Evaluate(&q, c + 0xB0);
         cQuaternion_opAssign(c + 0x20, &q);

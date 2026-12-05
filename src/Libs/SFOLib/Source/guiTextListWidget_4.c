@@ -114,7 +114,7 @@ static inline void merge_flush_func_004213E0(void) {} /* merge_units */
 
 /* merge_units: begin func_00421430 */
 #pragma push /* merge_units */
-extern char* std_basic_string_char_char_traits_char_c_str(const void* text);
+extern char* std_basic_string_char_char_traits_char_c_str(void* text);
 
 /* Return the selected entry's string data, or null for an invalid index. */
 char* GuiTextListWidget_GetItemText(TextListWidget* self, int index) {
@@ -414,7 +414,7 @@ static inline void destroy_vector_base(TextListEntryVec* entries)
 }
 
 /* Destroy the vector base before optionally releasing the vector itself. */
-extern "C" TextListEntryVec* func_00421AA0(TextListEntryVec* self, short deleteFlag)
+extern "C" TextListEntryVec* cArray_int_dtor_2(TextListEntryVec* self, short deleteFlag)
 {
     if (self) {
         destroy_vector_base(self);
@@ -756,16 +756,16 @@ static inline void merge_flush_func_004220A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004220A0 */
 
-/* merge_units: begin func_00422590 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_00422590)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_4)
 static inline void merge_flush_func_00422590(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00422590 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_4 */
 
 /* merge_units: begin func_00422620 */
 #pragma push /* merge_units */

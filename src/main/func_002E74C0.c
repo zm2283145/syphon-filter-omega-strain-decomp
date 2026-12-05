@@ -6,7 +6,7 @@
 
 #include "types.h"
 
-extern int NetFreeRemoteObject(int value);
+extern int NetFreeRemoteObject(unsigned int value);
 
 int DeleteNetObjectPacketHandler(int a0, int a1, int a2, unsigned short* a3) {
     int result = -1;

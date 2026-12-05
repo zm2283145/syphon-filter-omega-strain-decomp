@@ -7,7 +7,7 @@
 /* merge_units: begin func_0044E060 */
 #pragma push /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
-void *memset(void *, int, int);
+void *memset(void*, int, unsigned int);
 int sprintf(void *, const void *, ...);
 char *strncpy(void *, const void *, int);
 
@@ -655,8 +655,8 @@ extern E44EDC0* SFOLobbyList_GetSlot(L44EDC0*, int);
 
 
 extern void SFOLobbyList_Append(L44EDC0*, E44EDC0*);
-extern void* memcpy(void*, const void*, int);
-extern void* memset(void*, int, int);
+extern void* memcpy(void*, const void*, unsigned int);
+extern void* memset(void*, int, unsigned int);
 
 static inline E44EDC0* Find44EDC0(L44EDC0* list, int id)
 {

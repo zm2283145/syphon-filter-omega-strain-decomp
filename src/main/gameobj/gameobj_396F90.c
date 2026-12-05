@@ -91,7 +91,7 @@ struct It_397170 {
 
 extern "C" {
 extern unsigned int D_004BC478;
-void* func_00397400(void* p, short flags);
+void* cSkaSystem_Request_dtor(void* p, short flags);
 }
 
 static inline const int& imin_397170(const int& a, const int& b) { return b < a ? b : a; }
@@ -118,7 +118,7 @@ extern "C" void std_deque_deleter_cSkaSystem_Request_destroy(void* self, It_3971
         e = p + imin_397170(n, first->end - p);
         for (;;) {
             n -= e - p;
-            for (; p < e; p++) func_00397400(p, -1);
+            for (; p < e; p++) cSkaSystem_Request_dtor(p, -1);
             if (n == 0) break;
             if (++mi.node == *pe) mi.node = *pb;
             p = *mi.node;

@@ -329,7 +329,7 @@ extern char g_Game[];
 extern char D_004AC2F0[], D_004AC300[], D_004AC310[], D_004AC320[], D_004AC330[], D_004AC340[], D_004AC350[], D_004AC360[];
 
 extern char* std_basic_string_char_char_traits_char_c_str(void* str);
-extern int String_CompareNoCase(char* a, char* b);
+extern int String_CompareNoCase(const char* a, const char* b);
 extern Weapon_D560* cWeaponDB_GetEntry(void* table, int id);
 extern void* cGameSystem_GetAgentData(void* a, int b);
 extern int cAgentData_HasSpecialBonus(void* ag, int which);

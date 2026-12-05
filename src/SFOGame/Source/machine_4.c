@@ -171,7 +171,7 @@ void XLib_Init(XLibT*, int, int, int, int, int, int, int);
 void cMachine_InitFonts(cMachine*);
 void FrontEnd_CreateCanvas(FrontEnd*, int);
 void FrontEnd_SetLoadingScreen(FrontEnd*, int, int, int);
-void func_002C7C40(char*, int);
+void cGameFrontEnd_DisplayLocalizedImage(char*, int);
 int func_002C7CB0(FrontEnd*);
 void cGameSystem_InitFrontEnd(void*);
 void cGameSystem_UpdateFrontEnd(void*);
@@ -225,7 +225,7 @@ void Game_ClearOtherAgentsB70(void*);
 void cBackpack_SaveCratesInfo(void);
 void cMachine_ChooseNetworkServer(cMachine*);
 void cMachine_InitDME(void);
-char* cSFOini_GetKeyValue(const char*);
+char* cSFOini_GetKeyValue(char*);
 int atoi(const char*);
 void cDME_ConnectToGame(int);
 void cMachine_CreateNetworkLobbyScreen(cMachine*);
@@ -370,7 +370,7 @@ unsigned char cMachine::NextFrame()
             FrontEnd_CreateCanvas(g_Game.mFrontEnd, 0);
             FrontEnd_SetLoadingScreen(g_Game.mFrontEnd, 1, 0, 0);
         } else {
-            func_002C7C40(D_0049C458, 3000);
+            cGameFrontEnd_DisplayLocalizedImage(D_0049C458, 3000);
         }
         cGameSystem_InitFrontEnd((&g_Game));
         SetGameState(2);

@@ -20,7 +20,7 @@ extern int D_00497890;    /* request timeout */
 extern char D_004C05C8[]; /* "1" (message id) */
 extern char D_004C05D0[]; /* "SFOLobby_Servers.cc" */
 void* memset(void*, int, unsigned int);
-void Libc_Strcpy(char*, char*);
+void Libc_Strcpy(char*, const char*);
 int SFOLobby_GetMillisecs(void);
 int* SFOLobbyList_GetSlot(LobbyArray*, int);
 void SFOLobby_SetError(SFOLobby*, int, char*, int);
@@ -196,7 +196,7 @@ typedef struct {
 
 extern char D_00583A00[];
 char* strncpy(char*, const char*, unsigned int);
-int sceLibnetInitialize(void*, int, int, int);
+int sceLibnetInitialize(void*, unsigned int, int, int);
 int sceLibnetRegisterHandler(void*, void*);
 int sceInetName2Address(void*, void*, int, void*, char*, int, int);
 int sceInetAddress2String(void*, void*, char*, int, void*);

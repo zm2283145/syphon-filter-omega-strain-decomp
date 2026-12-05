@@ -16,15 +16,15 @@ DEFINE_STRING_REPLACE_RANGE(func_003559A0, D_004BB100, D_004BB120, D_0049ADE0, 0
 #pragma pop /* merge_units */
 /* merge_units: end func_003559A0 */
 
-/* merge_units: begin func_00355E90 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_13 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_00355E90)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_13)
 #pragma pop /* merge_units */
-/* merge_units: end func_00355E90 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_13 */
 
 /* merge_units: begin func_00355F20 */
 #pragma push /* merge_units */
@@ -47,31 +47,31 @@ DEFINE_STREAM_STRING_DTOR(String_Dtor_356260)
 #pragma pop /* merge_units */
 /* merge_units: end func_00356260 */
 
-/* merge_units: begin func_00356350 */
+/* merge_units: begin std_vector_deleter_tRequirementInfo_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_destroy_dtor.h"
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_00356350, func_00299500, D_004AA5C8)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_tRequirementInfo_dtor_3, std_vector_deleter_tRequirementInfo_clear_void, D_004AA5C8)
 #pragma pop /* merge_units */
-/* merge_units: end func_00356350 */
+/* merge_units: end std_vector_deleter_tRequirementInfo_dtor_3 */
 
-/* merge_units: begin func_00356440 */
+/* merge_units: begin std_vector_deleter_tQuip_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_00356440, std_vector_deleter_tAchievementInfo_clear, D_004AA5B8)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_tQuip_dtor_3, std_vector_deleter_tAchievementInfo_clear, D_004AA5B8)
 #pragma pop /* merge_units */
-/* merge_units: end func_00356440 */
+/* merge_units: end std_vector_deleter_tQuip_dtor_3 */
 
-/* merge_units: begin func_00356530 */
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_14 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_00356530)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_14)
 #pragma pop /* merge_units */
-/* merge_units: end func_00356530 */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_14 */

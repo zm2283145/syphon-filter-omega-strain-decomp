@@ -78,7 +78,7 @@ extern int cFileMan_GetSize(Res* r);
 extern void Alloc_Lock(int id);
 extern void EnableIntc(int id);
 extern void* cMemMan_Allocate(int heap, int size, const char* file, int line);
-extern void cMemMan_Deallocate(int heap, void* p, const char* file, int line);
+extern void cMemMan_Deallocate(int heap, void* p, char* file, int line);
 extern void cFileMan_Read_charPP_int(Res* r, void** out, int z);
 extern void cFileMan_Close(Res* r);
 extern int cMemCard_SaveFile(MC* c, const char* name, void* data, int size, int flag);

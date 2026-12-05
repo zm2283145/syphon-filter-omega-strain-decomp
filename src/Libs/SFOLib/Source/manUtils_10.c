@@ -356,7 +356,7 @@ void* cHogFile_GetBlock_int(Arc* a, int i);
 int cHogFile_GetBlockSize(Arc* a, int i);
 void SKL_ConvertSKL(H2Pack_00407830* dst, void* text, int len);
 #if 0 /* merge_units */
-int Libc_Strncmp(char* a, char* b, int n);
+int Libc_Strncmp(const char* a, const char* b, int n);
 #endif /* merge_units */
 #define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((void *)(a0), (a1), (a2))) /* merge_units */
 

@@ -61,8 +61,8 @@ void GuiArrayWidget_SetColumnWidth(Wid_1000* w, int col, int width);
 void GuiTextArrayWidget_SetText(Wid_1000* w, int col, int row, char* text);
 void GuiTextArrayWidget_SetElementTextColor(Wid_1000* w, int col, int row, char* colour);
 void GuiTextArrayWidget_SetElementTextFormat(Wid_1000* w, int col, int row, int align);
-void func_00296FA0(Vec_1000* v);
-void* func_00299360(void* v, short f);
+void std_vector_tAchievementInfo_ctor_void(Vec_1000* v);
+void* std_vector_deleter_tAchievementInfo_dtor(void* v, short f);
 void cAgentData_GetRatings(void* ag, Vec_1000* v);
 void cAgentData_GetAchievements(void* ag, int a, Vec_1000* v);
 void GuiBitmapWidget_SetBitmap(void* w, char* name, int img);
@@ -99,7 +99,7 @@ extern "C" void GuiAgentInfo_SetupWidgets(Self_1000* self)
         Vec_1000 r;
         int j;
         int i;
-        func_00296FA0(&r);
+        std_vector_tAchievementInfo_ctor_void(&r);
         r.own = 1;
         cAgentData_GetRatings(cGameSystem_GetAgentData(g_Game, -1), &r);
         j = 0;
@@ -121,7 +121,7 @@ extern "C" void GuiAgentInfo_SetupWidgets(Self_1000* self)
         }
         {
             Vec_1000 a;
-            func_00296FA0(&a);
+            std_vector_tAchievementInfo_ctor_void(&a);
             a.own = 1;
             cAgentData_GetAchievements(ag, 0, &a);
             int n;
@@ -132,9 +132,9 @@ extern "C" void GuiAgentInfo_SetupWidgets(Self_1000* self)
                     GuiTextArrayWidget_SetText(self->w10C, 1, n, nGlobalization_GetString_charP(line));
                 }
             }
-            func_00299360(&a, 0);
+            std_vector_deleter_tAchievementInfo_dtor(&a, 0);
         }
-        func_00299360(&r, 0);
+        std_vector_deleter_tAchievementInfo_dtor(&r, 0);
     }
     self->w110->SetCols(2, 0xC);
     GuiArrayWidget_SetColumnWidth(self->w110, 0, 0xA0);

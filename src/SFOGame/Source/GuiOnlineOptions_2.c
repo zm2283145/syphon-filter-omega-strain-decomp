@@ -181,7 +181,7 @@ int SFOLobby_RegionSelect(G_002A9A20* g, int i);
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_charP(Str_002A9A20* s, const char* c);
 #endif /* merge_units */
-void std_basic_string_char_char_traits_char_ctor_charP(void*, const char*); /* merge_units */
+void std_basic_string_char_char_traits_char_ctor_charP(void*, char*); /* merge_units */
 #define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */
 
 

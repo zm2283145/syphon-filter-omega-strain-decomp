@@ -219,7 +219,7 @@ extern void cScriptInterpreter_ExecClientScripts(char*);
 extern void cAgentData_LoadPartData(int);
 extern void cHogList_Close(char*, char*);
 extern void Monster_MonsterInit(char*);
-extern void cMemMan_Init_int_uint_uint(int, int, int);
+extern void cMemMan_Init_int_uint_uint(int, unsigned int, unsigned int);
 extern void cNellyMoser_nmsCreate(void);
 #pragma opt_propagation off
 void App_BindIopRpc(O169* o) {

@@ -41,16 +41,16 @@ struct Mgr {
 extern "C" {
 extern char D_00543790[];
 extern int D_00543794;
-unsigned char func_00372B30(Light* l);
+unsigned char cLightSrc_GetType(Light* l);
 V* cParallelLight_GetDirection(Light* l);
 V* cLightSrc_GetPosition(Light* l);
-float func_00372B00(Light* l);
-float func_00372AF0(Light* l);
+float cLightSrc_GetAttenStart(Light* l);
+float cLightSrc_GetAttenEnd(Light* l);
 #if 0 /* merge_units */
-float func_00372AE0(Light* l);
+float cSceneLight_GetHotspotAngleCos(Light* l);
 #endif /* merge_units */
-float func_00372AE0(void* light); /* merge_units */
-#define func_00372AE0(a0) (func_00372AE0((void *)(a0))) /* merge_units */
+float cSceneLight_GetHotspotAngleCos(void* light); /* merge_units */
+#define cSceneLight_GetHotspotAngleCos(a0) (cSceneLight_GetHotspotAngleCos((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 V* cSceneLight_GetDirection(Light* l);
@@ -110,15 +110,15 @@ void cLightMan_AquireShadowSources(Mgr* m, V* pos);
 }
 static inline float Falloff(Light* l, float len)
 {
-    float a = MAX(0.0f, len - func_00372B00(l));
-    float r = func_00372AF0(l) - func_00372B00(l);
+    float a = MAX(0.0f, len - cLightSrc_GetAttenStart(l));
+    float r = cLightSrc_GetAttenEnd(l) - cLightSrc_GetAttenStart(l);
     if (a < r) return 1.0f - a / r;
     return 0.0f;
 }
 static inline float Intensity(Light* l, V* pos, V* d)
 {
     float k = 1.0f;
-    switch (func_00372B30(l)) {
+    switch (cLightSrc_GetType(l)) {
     case 2:
         if (d) cVector_opAssign(d, cParallelLight_GetDirection(l));
         break;
@@ -147,11 +147,11 @@ static inline float Intensity(Light* l, V* pos, V* d)
         n.z = t.z / len;
         if (d) cVector_opAssign(d, &n);
         k = Falloff(l, len);
-        if (func_00372AE0(l) != 1.0f) {
+        if (cSceneLight_GetHotspotAngleCos(l) != 1.0f) {
             float dot = cVector_Dot(cSceneLight_GetDirection(l), &n);
             float lo = cSceneLight_GetFalloffAngleCos(l);
             if (!(dot <= lo)) {
-                float hi = func_00372AE0(l);
+                float hi = cSceneLight_GetHotspotAngleCos(l);
                 if (dot < hi)
                 {
                     float a = 1.0f - dot;
@@ -203,7 +203,7 @@ extern "C" void cLightMan_AquireShadowSources(Mgr* m, V* pos)
         }
     }
 }
-#undef func_00372AE0 /* merge_units */
+#undef cSceneLight_GetHotspotAngleCos /* merge_units */
 #undef cSceneLight_GetDirection /* merge_units */
 #undef cSceneLight_GetFalloffAngleCos /* merge_units */
 #undef cVector_opSub /* merge_units */
@@ -252,7 +252,7 @@ extern Pt1LcVec* cSceneLight_GetDirection(void* light);
 #endif /* merge_units */
 #define cSceneLight_GetDirection(a0) ((Pt1LcVec *)cSceneLight_GetDirection((a0))) /* merge_units */
 
-extern float func_00372AE0(void* light);
+extern float cSceneLight_GetHotspotAngleCos(void* light);
 #if 0 /* merge_units */
 extern float cVector_GetLengthSquared(Pt1LcVec* v);
 #endif /* merge_units */
@@ -279,7 +279,7 @@ void cLightMan_AddLightScore(Pt1LcGather* g, Pt1LcEntry* e, Pt1LcVec* pos)
             key *= e->weight;
             if (e->flags == 0x10) {
                 light = e->light;
-                if (func_00372AE0(light) != 1.0f) {
+                if (cSceneLight_GetHotspotAngleCos(light) != 1.0f) {
                     cVector_ctor_cVectorR(&dir, cSceneLight_GetDirection(light));
                     cVector_opSub(&v, &e->pos, pos);
                     cVector_GetNormalized_void(&n, &v);

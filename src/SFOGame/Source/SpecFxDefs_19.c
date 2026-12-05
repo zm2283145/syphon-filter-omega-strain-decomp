@@ -21,7 +21,7 @@ Word* func_00234070(Word* dst, Word* src) {
     return dst;
 }
 
-Word* func_00234080(Word* dst, Word* src) {
+Word* cConstLListIterator_cHotboxPtr_ctor(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }

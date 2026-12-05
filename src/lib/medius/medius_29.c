@@ -22,7 +22,7 @@ extern void DmeFree(void *);
 int DmeFree(void*); /* merge_units */
 #define DmeFree(a0) ((void)DmeFree((a0))) /* merge_units */
 
-extern int NetIGetSessionMasterClientIndex(int *, int);
+extern int NetIGetSessionMasterClientIndex(int*, unsigned int);
 extern int NetIGetClient(E2E7DC8 **, int, int);
 extern int rt_circ_buf_get_avail(void *, unsigned int *);
 extern int rt_circ_buf_free(void *, int);
@@ -126,7 +126,7 @@ int NetGetConnInfo(unsigned int, char**); /* merge_units */
 #define NetGetConnInfo(a0, a1) (NetGetConnInfo((unsigned int)(a0), (char * *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int NetIGetSessionMasterClientIndex(unsigned int *, int);
+extern int NetIGetSessionMasterClientIndex(int*, unsigned int);
 #endif /* merge_units */
 #define NetIGetSessionMasterClientIndex(a0, a1) (NetIGetSessionMasterClientIndex((int *)(a0), (a1))) /* merge_units */
 
@@ -167,9 +167,9 @@ int DataStreamEndPacketHandler(int a0, int a1, int a2, Src80D0 *src)
 /* merge_units: begin func_002E8228 */
 extern int NetGetConnInfo(unsigned int, char **);
 
-extern int NetGetClientInfo(unsigned int, unsigned int, unsigned char **);
-extern void SendMyClientStatus(unsigned int, unsigned int);
-extern void AcceptClientIntoGame(unsigned int, unsigned int, unsigned int, unsigned int);
+extern int NetGetClientInfo(unsigned int, unsigned int, char**);
+extern void SendMyClientStatus(unsigned int, int);
+extern void AcceptClientIntoGame(unsigned int, int, int, int);
 int ArbitrateJoinPacketHandler(unsigned int port, int unused, unsigned int b, unsigned char *m)
 {
     char *p = 0;

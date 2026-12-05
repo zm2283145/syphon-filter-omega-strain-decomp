@@ -225,7 +225,7 @@ static inline void merge_flush_func_00144DC0(void) {}
 #pragma push /* merge_units */
 #include "weapon_types.h"
 
-void* func_001450B0(void* self); /* gsynth: defined below */
+void* cOutOfAmmoMsg_SOBJ_convert(void* self); /* gsynth: defined below */
 /*
  * Matched functions (byte-identical with the retail executable).
  * Actor inventory and weapon-definition helpers, cOutOfAmmoMsg.
@@ -234,9 +234,9 @@ void* func_001450B0(void* self); /* gsynth: defined below */
 
 extern int D_004EA160;   /* cOutOfAmmoMsg script type */
 #if 0 /* merge_units */
-extern cOutOfAmmoMsg* func_001450B0(void* self);
+extern cOutOfAmmoMsg* cOutOfAmmoMsg_SOBJ_convert(void* self);
 #endif /* merge_units */
-#define func_001450B0(a0) ((cOutOfAmmoMsg *)func_001450B0((a0))) /* merge_units */
+#define cOutOfAmmoMsg_SOBJ_convert(a0) ((cOutOfAmmoMsg *)cOutOfAmmoMsg_SOBJ_convert((a0))) /* merge_units */
 
 
 extern int* cMessage_SOBJ_getClassId(void);
@@ -244,7 +244,7 @@ extern void cScriptBase_declareParent(int type, int parentType);
 
 /* volatile mirrors the original stack temporary. */
 int Script_cOutOfAmmoMsg_Weapon(WeaponScriptArg* args) {
-    volatile int weapon = func_001450B0(args[0].p)->weapon;
+    volatile int weapon = cOutOfAmmoMsg_SOBJ_convert(args[0].p)->weapon;
     return weapon;
 }
 
@@ -256,27 +256,27 @@ void ScriptType_cOutOfAmmoMsg_Init(void) {
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00145050(void) {}
-#undef func_001450B0 /* merge_units */
+#undef cOutOfAmmoMsg_SOBJ_convert /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00145050 */
 
-/* merge_units: begin func_001450B0 */
+/* merge_units: begin cOutOfAmmoMsg_SOBJ_convert */
 #pragma push /* merge_units */
 extern int D_004EA158;   /* cOutOfAmmoMsg type id */
-extern int* func_001450C0(void);
+extern int* cOutOfAmmoMsg_SOBJ_getClassId(void);
 
-void* func_001450B0(void* self) {
+void* cOutOfAmmoMsg_SOBJ_convert(void* self) {
     return self;
 }
 
-int* func_001450C0(void) {
+int* cOutOfAmmoMsg_SOBJ_getClassId(void) {
     return &D_004EA158;
 }
 
 int cOutOfAmmoMsg_v03(void) {
-    return *func_001450C0();
+    return *cOutOfAmmoMsg_SOBJ_getClassId();
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001450B0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_001450B0 */
+/* merge_units: end cOutOfAmmoMsg_SOBJ_convert */

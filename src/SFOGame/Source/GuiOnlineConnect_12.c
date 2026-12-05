@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002A0020 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_4 */
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct StrHdr {
@@ -13,7 +13,7 @@ typedef struct StrHdr {
     int longLen;
 } StrHdr;
 extern void std_basic_string_char_char_traits_char_do_replace(StrHdr* str, int pos, int count, const char* first, const char* last, char alloc);
-void func_002A0020(StrHdr* str, const char* first, const char* last)
+void std_basic_string_char_char_traits_char_assign_charP_charP_intP_4(StrHdr* str, const char* first, const char* last)
 {
     volatile char alloc[4];
     int len;
@@ -25,7 +25,7 @@ void func_002A0020(StrHdr* str, const char* first, const char* last)
     std_basic_string_char_char_traits_char_do_replace(str, 0, len, first, last, alloc[0]);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_002A0020 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_4 */
 
 /* merge_units: begin func_002A0070 */
 #pragma push /* merge_units */

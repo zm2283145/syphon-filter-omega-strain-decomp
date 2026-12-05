@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0041CDE0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_5 */
 #pragma push /* merge_units */
 #include "types.h"
 #pragma push
@@ -19,10 +19,10 @@
 #pragma cplusplus on
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_0041CDE0)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_5)
 static inline void merge_flush_func_0041CDE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0041CDE0 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_5 */
 
 /* merge_units: begin func_0041CE70 */
 #pragma push /* merge_units */
@@ -49,13 +49,13 @@ static inline void merge_flush_func_0041D1B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041D1B0 */
 
-/* merge_units: begin func_0041D2A0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_0041D2A0)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_6)
 static inline void merge_flush_func_0041D2A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0041D2A0 */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_6 */

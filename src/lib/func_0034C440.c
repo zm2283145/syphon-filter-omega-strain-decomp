@@ -5,7 +5,7 @@ extern char D_004BA7D0[];
 extern void FlushCache(int mode);
 extern void *memcpy(void *d, const void *s, unsigned int n);
 extern unsigned int sceSifSetDma(DmaC440 *d, int n);
-extern int sceSifDmaStat(unsigned int id);
+extern int sceSifDmaStat(int id);
 extern int printf(const char *fmt, ...);
 int sceBInetSend(int a, int b, CdC440 *cd, void *data, int len)
 {

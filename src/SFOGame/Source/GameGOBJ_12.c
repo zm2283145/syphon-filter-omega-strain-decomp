@@ -68,10 +68,10 @@ extern char g_Game[];
 void cGOBJ_ctor(GObj_21ADD0* o, int* id, int kind, void* info);
 void std_vector_cGOBJPtr_ctor_void(Rel_21ADD0* r);
 #if 0 /* merge_units */
-void func_0021B770(Rel_21ADD0* r);
+void std_vector_cSafePtr_cGOBJ_ctor(Rel_21ADD0* r);
 #endif /* merge_units */
-Rel* func_0021B770(Rel* r); /* merge_units */
-#define func_0021B770(a0) ((void)func_0021B770((Rel *)(a0))) /* merge_units */
+Rel* std_vector_cSafePtr_cGOBJ_ctor(Rel* r); /* merge_units */
+#define std_vector_cSafePtr_cGOBJ_ctor(a0) ((void)std_vector_cSafePtr_cGOBJ_ctor((Rel *)(a0))) /* merge_units */
 
 
 int String_CompareNoCase(const char* a, const char* b);
@@ -174,7 +174,7 @@ extern "C" GObj_21ADD0* cGameGOBJ_ctor(GObj_21ADD0* self, int arg, Reader_21ADD0
     }
     {
         RelFlag_21ADD0* rf = &self->r84;
-        func_0021B770(&rf->rel);
+        std_vector_cSafePtr_cGOBJ_ctor(&rf->rel);
         rf->flag = 1;
     }
     cFileMan_ctor_void(&e);
@@ -276,12 +276,12 @@ self->name18 = NewName_21ADD0();
     cFileMan_dtor(&e, -1);
     return self;
 }
-#undef func_0021B770 /* merge_units */
+#undef std_vector_cSafePtr_cGOBJ_ctor /* merge_units */
 static inline void merge_flush_func_0021ADD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021ADD0 */
 
-/* merge_units: begin func_0021B770 */
+/* merge_units: begin std_vector_cSafePtr_cGOBJ_ctor */
 #pragma push /* merge_units */
 #include "gobj_types.h"
 
@@ -290,7 +290,7 @@ static inline void merge_flush_func_0021ADD0(void) {} /* merge_units */
  */
 
 
-Rel* func_0021B770(Rel* r) {
+Rel* std_vector_cSafePtr_cGOBJ_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -299,7 +299,7 @@ Rel* func_0021B770(Rel* r) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0021B770(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0021B770 */
+/* merge_units: end std_vector_cSafePtr_cGOBJ_ctor */
 
 /* merge_units: begin func_0021B790 */
 #pragma push /* merge_units */

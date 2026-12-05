@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/hud: 11 files, 00241C70-00242180
+ * SFOGame/Source/hud: 13 files, 00241C70-002427F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -79,7 +79,7 @@ void cHud_AddPDAQuip(EntryVec* self, const char* value, const char* name)
     std_vector_imp_PDAQuip_insert(self, self->data + self->count, 1, &e);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00241DA0(void) {}
+static inline void merge_flush_func_00241DA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00241DA0 */
 
@@ -114,7 +114,7 @@ void cHud_UseNightVisionColors(Obj6E4* o, int alt) {
     D_0055A28C = c->a;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00241E30(void) {}
+static inline void merge_flush_func_00241E30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00241E30 */
 
@@ -140,11 +140,13 @@ Spr** std_vector_cInterfaceElementPtr_opIndex(SprVec*, int);
 int* std_vector_cInterfaceElementPtr_opIndex(PtrVec* v, int i); /* merge_units */
 #define std_vector_cInterfaceElementPtr_opIndex(a0, a1) ((Spr * *)std_vector_cInterfaceElementPtr_opIndex((PtrVec *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cInterfaceElement_Activate(Spr*, int);
 #endif /* merge_units */
 void cInterfaceElement_Activate(void*, int); /* merge_units */
 #define cInterfaceElement_Activate(a0, a1) (cInterfaceElement_Activate((void *)(a0), (a1))) /* merge_units */
+
 
 void cAnimator_SetFrame(Spr*, float);
 void cAnimator_AnimateTo(Spr*, float);
@@ -252,6 +254,7 @@ extern int cWeapon_GetClipAmmo(I242*, int);
 extern int sprintf(char*, const char*, ...);
 #endif /* merge_units */
 
+
 extern int g_WeaponDatabase;
 extern W242* cWeaponDB_GetEntry(int, int);
 void cHud_UpdateWeapon(H242* h, P242* p) {
@@ -343,11 +346,13 @@ void std_list_tCalloutPtr_end_void(Iter* out, Tree* t); /* merge_units */
 #define std_list_tCalloutPtr_end_void(a0, a1) (std_list_tCalloutPtr_end_void((Iter *)(a0), (Tree *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cLListIterator_tCalloutPtr_ctor(It_2423* out, It_2423* in);
 #endif /* merge_units */
 Word* cLListIterator_tCalloutPtr_ctor(Word* dst, Word* src); /* merge_units */
 #define cLListIterator_tCalloutPtr_ctor(a0, a1) ((void)cLListIterator_tCalloutPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -357,11 +362,13 @@ Word* std_list_tCalloutPtr_generic_iterator_ctor(Word* dst, Word* src); /* merge
 #define std_list_tCalloutPtr_generic_iterator_ctor(a0, a1) ((void)std_list_tCalloutPtr_generic_iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 
+
 int Hud_IsGuiFocused(Hud_2423* s);
 #if 0 /* merge_units */
 void cInterfaceElement_Activate(Elem_2423* e, int v);
 #endif /* merge_units */
 #define cInterfaceElement_Activate(a0, a1) (cInterfaceElement_Activate((void *)(a0), (a1))) /* merge_units */
+
 
 Obj_2423* nGobjManager_LookupGOBJ_cObjectIdR(Ent_2423* e);
 int cHud_ClearCallout(Hud_2423* o, Ent_2423* key, int id, signed char flag, int send);
@@ -487,7 +494,7 @@ extern char D_0055A300[];void cHud_DeactivateQuickChat(Obj2426* s) {
     s->b6AA = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002426E0(void) {}
+static inline void merge_flush_func_002426E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002426E0 */
 
@@ -500,14 +507,23 @@ void cHud_ActivateQuickChat(Obj2426* s) {
     s->b6AA = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00242740(void) {}
+static inline void merge_flush_func_00242740(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00242740 */
 
 /* merge_units: begin func_002427A0 */
 #pragma push /* merge_units */
 extern int D_0055A6C0;
+#if 0 /* merge_units */
 extern void cHud_DeactivateMap(Obj2426* s);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Obj2426_002427F0; /* merge_units */
+#pragma pop /* merge_units */
+void cHud_DeactivateMap(struct Obj2426_002427F0* s); /* merge_units */
+#define cHud_DeactivateMap(a0) (cHud_DeactivateMap((void *)(a0))) /* merge_units */
+
 extern void cHud_ActivateMap(Obj2426* s);
 void cHud_ToggleMap(Obj2426* s) {
     D_0055A6C0 = -0x41;
@@ -515,6 +531,57 @@ void cHud_ToggleMap(Obj2426* s) {
     else cHud_ActivateMap(s);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_002427A0(void) {}
+#undef cHud_DeactivateMap /* merge_units */
+static inline void merge_flush_func_002427A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002427A0 */
+
+/* merge_units: begin func_002427F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Obj2426_002427F0 { char pad[0x6A4]; void* snd; unsigned char b6A8; unsigned char b6A9; unsigned char b6AA; };
+class Mgr2427 {
+public:
+    VPAD16(a) VPAD4(b) VPAD2(c) VPAD1(d) virtual void s23(void* x, int y); virtual void s24(void* x);
+};
+extern "C" {
+void* Gui_Manager(void);
+#if 0 /* merge_units */
+Mgr2427* Gui_Canvas(void);
+#endif /* merge_units */
+#define Gui_Canvas() ((Mgr2427 *)Gui_Canvas()) /* merge_units */
+
+void* GuiManager_FindOpenGui(void* a, void* b);
+void* GuiManager_OpenGui(void* a, void* b, void* c);
+extern char D_004A7240[];
+}extern "C" void cHud_DeactivateMap(Obj2426_002427F0* s) {
+    if (s->b6A9) {
+        void* x = GuiManager_FindOpenGui(Gui_Manager(), "GuiMapScreen");
+        if (x) Gui_Canvas()->s24(x);
+        s->b6A9 = 0;
+    }
+}
+#undef Gui_Canvas /* merge_units */
+static inline void merge_flush_func_002427F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002427F0 */
+
+/* merge_units: begin func_00242870 */
+#pragma push /* merge_units */
+#define Gui_Canvas() ((Mgr2427 *)Gui_Canvas()) /* merge_units */
+#pragma cplusplus on
+
+extern "C" {
+extern char D_004A7230[];
+}extern "C" void cHud_ActivateMap(Obj2426* s) {
+    if (s->b6A9 || s->b6A8) return;
+    {
+        void* x = GuiManager_OpenGui(Gui_Manager(), D_004A7230, "MAPSCRN");
+        Gui_Canvas()->s23(x, 0);
+        s->b6A9 = 1;
+    }
+}
+#undef Gui_Canvas /* merge_units */
+static inline void merge_flush_func_00242870(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00242870 */

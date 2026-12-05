@@ -7,7 +7,7 @@
 /* merge_units: begin func_0010DB98 */
 extern int DIntr(void);
 extern int EIntr(void);
-extern void _sceIDC(unsigned int, unsigned int);
+extern void _sceIDC(int, int);
 void InvalidDCache(unsigned int a, unsigned int b)
 {
     int s;

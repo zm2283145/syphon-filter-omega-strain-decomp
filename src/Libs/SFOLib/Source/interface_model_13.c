@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003F0490 */
+/* merge_units: begin std_vector_AnimType_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -12,12 +12,12 @@
 #include "owned_buffer8_dtor_deep.h"
 
 extern "C" { char D_004BE190[] = "allocator.hh"; }
-DEFINE_OWNED_BUFFER8_DTOR_DEEP(func_003F0490, D_004BE190)
+DEFINE_OWNED_BUFFER8_DTOR_DEEP(std_vector_AnimType_dtor, D_004BE190)
 static inline void merge_flush_func_003F0490(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003F0490 */
+/* merge_units: end std_vector_AnimType_dtor */
 
-/* merge_units: begin func_003F0580 */
+/* merge_units: begin std_vector_AnimType_ctor */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -26,7 +26,7 @@ static inline void merge_flush_func_003F0490(void) {} /* merge_units */
  */
 
 
-Rel* func_003F0580(Rel* r) {
+Rel* std_vector_AnimType_ctor(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -34,7 +34,7 @@ Rel* func_003F0580(Rel* r) {
 }
 static inline void merge_flush_func_003F0580(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003F0580 */
+/* merge_units: end std_vector_AnimType_ctor */
 
 /* merge_units: begin func_003F05A0 */
 #pragma push /* merge_units */
@@ -308,7 +308,7 @@ extern void* cKeyframeAnimation_cXyz_ctor(void* self, Ent_0BD0* e, char** cursor
 extern void cArray_cAnimatorPtr_PushBackActual(Vec_0BD0* v, void** p);
 extern void cArray_cKeyframe_tRGB_ctor(Vec_0BD0* v);
 extern void cArray_cKeyframe_tRGB_ReserveActual(Vec_0BD0* v, int n);
-extern V4_0BD0* func_003F3E30(V4_0BD0* out, char** cursor);
+extern V4_0BD0* cKeyframe_tRGB_ctor(V4_0BD0* out, char** cursor);
 extern void cArray_cKeyframe_tRGB_PushBackActual(Vec_0BD0* v, V4_0BD0* p);
 extern void cArray_cKeyframe_float_ctor(Vec_0BD0* v);
 extern void cArray_cKeyframe_float_ReserveActual(Vec_0BD0* v, int n);
@@ -366,7 +366,7 @@ static inline ObjB_0BD0* ObjB_Ctor(ObjB_0BD0* o, void* a, char** cursor)
     cArray_cKeyframe_tRGB_ReserveActual(&o->vec, n);
     for (i = 0; i < n; i++) {
         V4_0BD0 t;
-        cArray_cKeyframe_tRGB_PushBackActual(&o->vec, func_003F3E30(&t, cursor));
+        cArray_cKeyframe_tRGB_PushBackActual(&o->vec, cKeyframe_tRGB_ctor(&t, cursor));
     }
     return o;
 }

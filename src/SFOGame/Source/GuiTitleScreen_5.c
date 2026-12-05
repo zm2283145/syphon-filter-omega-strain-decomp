@@ -46,7 +46,7 @@ extern int cAgentData_GetNumSavedBytes(int agent);
 extern int cMemCard_GetClustersNeeded(Mgr288310* m, int v);
 extern int sprintf(char* buf, const char* fmt, ...);
 extern char* strstr(const char* s, const char* sub);
-extern char* strncpy(char* d, const char* s, int n);
+extern char* strncpy(char* d, const char* s, unsigned int n);
 extern void Libc_Strcat(char* d, const char* s);
 extern void Libc_Strcpy(char* d, const char* s);
 

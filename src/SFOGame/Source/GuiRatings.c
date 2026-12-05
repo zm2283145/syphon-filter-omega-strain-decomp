@@ -38,7 +38,7 @@ extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
 extern void * const D_004DECC0[];
 extern char D_004DF0B0[];
-void* func_00299360(void* self, short deleteFlag);
+void* std_vector_deleter_tAchievementInfo_dtor(void* self, short deleteFlag);
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" Vtable2Object* GuiRatings_dtor(Vtable2Object* self, short deleteFlag)
@@ -49,7 +49,7 @@ extern "C" Vtable2Object* GuiRatings_dtor(Vtable2Object* self, short deleteFlag)
         if (member) {
             if (member) {
                 if (member)
-                    func_00299360(member, 0);
+                    std_vector_deleter_tAchievementInfo_dtor(member, 0);
             }
         }
         if (self) {

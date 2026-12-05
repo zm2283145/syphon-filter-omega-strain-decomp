@@ -13,7 +13,7 @@ extern int cScriptBase_registerFunc_intPintPint_intP_charP_int_etc();
 extern int cScriptBase_registerFunc_int_intPintPint_intP_charP_etc();
 extern int cScriptBase_addClass();
 extern int cScriptBase_registerEnum();
-extern int* func_001450C0(void);
+extern int* cOutOfAmmoMsg_SOBJ_getClassId(void);
 
 void StaticInit_weapon(void)
 {
@@ -23,8 +23,8 @@ void StaticInit_weapon(void)
     D_004EA148 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_ReloadWeapons, D_00493880, "ReloadWeapons", 0);
     g_OutOfAmmoMsgClass = "Out Of Ammo";
     D_004EA158 = cScriptBase_addClass("cOutOfAmmoMsg", ScriptType_cOutOfAmmoMsg_Init, 1, 0);
-    D_004EA160 = *func_001450C0();
-    D_004EA168 = cScriptBase_registerFunc_int_intPintPint_intP_charP_etc(*func_001450C0(), Script_cOutOfAmmoMsg_Weapon, D_00493888, "Weapon", 1, func_001450C0());
+    D_004EA160 = *cOutOfAmmoMsg_SOBJ_getClassId();
+    D_004EA168 = cScriptBase_registerFunc_int_intPintPint_intP_charP_etc(*cOutOfAmmoMsg_SOBJ_getClassId(), Script_cOutOfAmmoMsg_Weapon, D_00493888, "Weapon", 1, cOutOfAmmoMsg_SOBJ_getClassId());
     D_004EA170 = cScriptBase_registerEnum("cWeapon::eWpnSlot", D_00489D00, 8);
     D_004EA178 = cScriptBase_registerGlobalVar("doKnifeDmg", (int)&g_DoKnifeDmg, D_00493878);
     if (!D_004EA0C8) {

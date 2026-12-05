@@ -17,15 +17,15 @@ void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 extern char D_0049B670[];
 extern char D_004EA1B0[];
 void std_list_deleter_voidPtr_begin_void(N_B060** out, void* list);
-void func_0015AD60(N_B060** out, N_B060** in);
-void func_0015AD50(N_B060** out, void* list);
-void func_0015AD40(N_B060** out, N_B060** in);
+void std_list_cEnabledListItemPtr_generic_iterator_ctor(N_B060** out, N_B060** in);
+void std_list_cEnabledListItemPtr_end(N_B060** out, void* list);
+void cLListIterator_cEnabledListItemPtr_ctor(N_B060** out, N_B060** in);
 void std_list_cEnabledListItemPtr_push_back(void* list, Ent_B060** e);
 }
 typedef struct { char pad[0xC]; int id; } Ctl_B060;
 typedef struct { char pad[0x30]; Ctl_B060* ctl; } NPC_B060;
-static inline void Begin(N_B060** out) { N_B060* t; std_list_deleter_voidPtr_begin_void(&t, D_004EA1B0); func_0015AD60(out, &t); }
-static inline N_B060* End(N_B060** out) { N_B060* t; func_0015AD50(&t, D_004EA1B0); func_0015AD40(out, &t); return *out; }
+static inline void Begin(N_B060** out) { N_B060* t; std_list_deleter_voidPtr_begin_void(&t, D_004EA1B0); std_list_cEnabledListItemPtr_generic_iterator_ctor(out, &t); }
+static inline N_B060* End(N_B060** out) { N_B060* t; std_list_cEnabledListItemPtr_end(&t, D_004EA1B0); cLListIterator_cEnabledListItemPtr_ctor(out, &t); return *out; }
 static inline void Ent_Init(Ent_B060* p, Ctl_B060* c) { p->key = -1; p->key = c->id; p->val = 0; p->x8 = 0; }
 extern "C" void cNPC_SetEnabled(NPC_B060* self, int bit, int set)
 {

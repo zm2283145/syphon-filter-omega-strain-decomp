@@ -350,7 +350,7 @@ struct AlEq_c { char c; };
 struct AlPred_c { AlEq_c op; void** ref; AlPred_c(const AlEq_c& e, void** r) : op(e), ref(r) {} };
 
 extern "C" {
-void cMemMan_Deallocate(int pool, void* p, const char* file, int line);
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void nGobjManager_RemoveGOBJ(void*);
 void cTargetManager_RemoveGobj(void*, void*);
 void cSystem_ActualScheduleDelete(void*, float);

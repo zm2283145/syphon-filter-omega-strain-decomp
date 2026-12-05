@@ -36,7 +36,7 @@ extern char D_004C3460[];
 extern void cTimerDisable_ctor(int* g);
 extern void cTimerDisable_dtor(int* g, int del);
 #if 0 /* merge_units */
-extern void cMemMan_Deallocate(int heap, void* p, const char* file, int line);
+extern void cMemMan_Deallocate(int heap, void* p, char* file, int line);
 #endif /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (char *)(a2), (a3))) /* merge_units */
 
@@ -55,7 +55,7 @@ static inline void merge_flush_func_00472820(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00472820 */
 
-/* merge_units: begin func_00472880 */
+/* merge_units: begin std_tree_pair_int_value_compare_node_alloc_void_5 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -65,7 +65,7 @@ static inline void merge_flush_func_00472820(void) {} /* merge_units */
 
 extern int cNetMsgThrottle_sMsgTypeInfo_dtor(void* obj, int arg);
 
-void* func_00472880(char* self) {
+void* std_tree_pair_int_value_compare_node_alloc_void_5(char* self) {
     return self + 4;
 }
 
@@ -75,12 +75,12 @@ void cAllocator_pair_int_destroy_pairP_7(int unused, char* obj) {
     }
 }
 
-void* func_004728C0(void* self) {
+void* std_tree_pair_int_value_compare_alloc_void_5(void* self) {
     return self;
 }
 static inline void merge_flush_func_00472880(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00472880 */
+/* merge_units: end std_tree_pair_int_value_compare_node_alloc_void_5 */
 
 /* merge_units: begin func_004728D0 */
 #pragma push /* merge_units */
@@ -312,9 +312,9 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_L* s);
 float func_0018A2C0(Sel_L* s);
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void* func_001BE5A0(void* p, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void* func_0018A210(void* p, short f);
+void* cSkaAnimEvent_dtor(void* p, short f);
 #if 0 /* merge_units */
 float cSkaParams_GetSliderValue(void* p, int i);
 #endif /* merge_units */
@@ -376,11 +376,11 @@ static inline void NameAssign_L(Name_L* dst, char* src) { Name_L tmp; NAME_COPY(
 static inline float Recip_L(float v) { return v != 0.0f ? 1.0f / v : 3.4028235e38f; }
 static inline X_L* XInit_L(X_L* x) { X_L* px = x; px->kind = 0; cArray_FixedSize_cSkaAnimEvent_7_ctor_void(px->pairs); cArray_cTimedEvent_ctor_void(px->tail); return px; }
 static inline X_L* XSetR_L(X_L* x, int i, int id, void* a, unsigned char k) { Pair_L* p = &x->pairs[i]; p->id = id; p->a = a; x->kind = k; return x; }
-static inline void XDtor_L(X_L* x) { func_001BE5A0(x->tail, 0); __destroy_array(x->pairs, (void*)func_0018A210, 8, 7); }
+static inline void XDtor_L(X_L* x) { std_vector_deleter_cTimedEvent_dtor(x->tail, 0); __destroy_array(x->pairs, (void*)cSkaAnimEvent_dtor, 8, 7); }
 static inline void XDtorN_L(X_L* p) {
     void* t = p->tail;
-    if (t) { if (t) { if (t) func_001BE5A0(t, 0); } }
-    if (p->pairs) __destroy_array(p->pairs, (void*)func_0018A210, 8, 7);
+    if (t) { if (t) { if (t) std_vector_deleter_cTimedEvent_dtor(t, 0); } }
+    if (p->pairs) __destroy_array(p->pairs, (void*)cSkaAnimEvent_dtor, 8, 7);
 }
 static inline X_L* Set5_L(X_L* x, int a, int b, int c, int d, int e, void* act)
 {

@@ -276,16 +276,16 @@ static inline void merge_flush_func_0043CC10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043CC10 */
 
-/* merge_units: begin func_0043D100 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_0043D100)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_2)
 static inline void merge_flush_func_0043D100(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0043D100 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_2 */
 
 /* merge_units: begin func_0043D190 */
 #pragma push /* merge_units */

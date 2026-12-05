@@ -322,7 +322,7 @@ int cFileMan_Open(X36DEF0* x)
 /* merge_units: begin func_0036DFB0 */
 #pragma push /* merge_units */
 typedef struct { unsigned int flags; char name[0x80]; char pad[0x14]; char* a98; } F36DFB0;
-char* strncpy(char*, const char*, int);
+char* strncpy(char*, const char*, unsigned int);
 static inline int Kind(F36DFB0* f)
 {
     if (f->flags & 2) return 2;

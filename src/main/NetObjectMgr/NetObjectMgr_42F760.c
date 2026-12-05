@@ -79,7 +79,7 @@ extern char D_004BFBA8[];
 void* std_tree_pair_short_value_compare_alloc(RbTree* tree);
 void std_allocator_pair_short_destroy(void* allocator, GobjId* value);
 void* std_tree_pair_short_value_compare_node_alloc(RbTree* tree);
-void func_00430C70(void* allocator, TransferTreeNode* node, int count);
+void cAllocator_node_deallocate_nodeP_uint_20(void* allocator, TransferTreeNode* node, int count);
 void opDelete_nodeP_int_bool_charP_etc_14(TransferTreeNode* node, int pool, int flags, char* file, int line);
 
 extern char D_004BFBB8[];
@@ -108,7 +108,7 @@ extern "C" void std_tree_pair_int_value_compare_destroy_nodeP_3(RbTree* tree, Tr
 extern "C" void std_tree_pair_int_value_compare_destroy_nodeP_4(RbTree* tree, TransferTreeNode* node)
 {
     TransferTreeDestroy<std_tree_pair_int_value_compare_destroy_nodeP_4, std_tree_pair_short_value_compare_alloc, std_allocator_pair_short_destroy, std_tree_pair_short_value_compare_node_alloc,
-                        func_00430C70, opDelete_nodeP_int_bool_charP_etc_14, D_004BFBA8>::destroy(tree, node);
+                        cAllocator_node_deallocate_nodeP_uint_20, opDelete_nodeP_int_bool_charP_etc_14, D_004BFBA8>::destroy(tree, node);
 }
 
 /* Destroy owned-object map nodes after the entry allocations have been released. */

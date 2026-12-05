@@ -4,13 +4,13 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002CE420 */
+/* merge_units: begin cAllocator_node_deallocate_nodeP_uint_21 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
 #include "alloc_guard.h"
 extern "C" { extern char D_004AD158[]; void cMemMan_Deallocate(int pool, void* p, char* file, int line); }
-extern "C" void func_002CE420(void* tree, void* node)
+extern "C" void cAllocator_node_deallocate_nodeP_uint_21(void* tree, void* node)
 {
     if (node) {
         AllocGuard guard;
@@ -18,9 +18,9 @@ extern "C" void func_002CE420(void* tree, void* node)
     }
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_002CE420 */
+/* merge_units: end cAllocator_node_deallocate_nodeP_uint_21 */
 
-/* merge_units: begin func_002CE4C0 */
+/* merge_units: begin alloc_ptr_node_cAllocator_node_capacity_void */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -30,15 +30,15 @@ extern "C" void func_002CE420(void* tree, void* node)
 
 #include "loose02_types.h"
 
-int func_002CE4C0(void) {
+int alloc_ptr_node_cAllocator_node_capacity_void(void) {
     return 1;
 }
 
-int func_002CE4D0(WordFields* self) {
+int alloc_ptr_node_cAllocator_node_allocator_void(WordFields* self) {
     return self->unk00;
 }
 
-int func_002CE4E0(WordFields* self) {
+int alloc_ptr_node_cAllocator_node_get_void(WordFields* self) {
     return self->unk04;
 }
 
@@ -48,34 +48,34 @@ List* std_list_deleter_MessageBoxEntry_ctor(List* l) {
     return l;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_002CE4C0 */
+/* merge_units: end alloc_ptr_node_cAllocator_node_capacity_void */
 
-/* merge_units: begin func_002CE510 */
+/* merge_units: begin std_vector_deleter_tAchievementInfo_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_destroy_dtor.h"
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_002CE510, std_vector_deleter_tAchievementInfo_clear, D_004AA5B8)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_tAchievementInfo_dtor_2, std_vector_deleter_tAchievementInfo_clear, D_004AA5B8)
 #pragma pop /* merge_units */
-/* merge_units: end func_002CE510 */
+/* merge_units: end std_vector_deleter_tAchievementInfo_dtor_2 */
 
-/* merge_units: begin func_002CE600 */
+/* merge_units: begin std_basic_string_char_char_traits_char_ctor_basicstringR_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_copy_ctor.h"
 
 /* Copy-construct a string. */
-DEFINE_SHORT_STRING_COPY_CTOR(func_002CE600)
+DEFINE_SHORT_STRING_COPY_CTOR(std_basic_string_char_char_traits_char_ctor_basicstringR_7)
 #pragma pop /* merge_units */
-/* merge_units: end func_002CE600 */
+/* merge_units: end std_basic_string_char_char_traits_char_ctor_basicstringR_7 */
 
-/* merge_units: begin func_002CE690 */
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_19 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_002CE690)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_19)
 #pragma pop /* merge_units */
-/* merge_units: end func_002CE690 */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_19 */

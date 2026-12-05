@@ -9,7 +9,7 @@
 #include "types.h"
 typedef struct { int n; unsigned short v[1]; } S43F;
 extern char D_004C02A0[];
-extern int Libc_Sscanf(char*, char*, ...);
+extern int Libc_Sscanf(const char*, const char*, ...);
 extern char* strchr(const char*, int);
 int CharMap_Parse(S43F* s, char* text) {
     int ver[1];

@@ -62,7 +62,7 @@ typedef struct { char pad[8]; short len; short kind; unsigned char data[1]; } Bu
 extern "C" {
 extern int D_005061C8;
 void Event_PackHeader(Msg2823E0* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf);
-void printf(const char* format, ...);
+void printf(char* format, ...);
 }
 #pragma push
 #pragma opt_propagation off

@@ -52,7 +52,7 @@ extern char D_004B8768[];
 extern char D_004B8778[];
 int cGameSystem_GetAgentData(void*, int);
 int nGlobalization_GetString_charP(char*);
-void Libc_Strcpy(char*, char*);
+void Libc_Strcpy(char*, const char*);
 int GuiSlideShow_AddSlide(Menu6DE0*, int, char*, int, char*);
 void GuiSlideShow_AddSection(Menu6DE0*, int);
 void std_vector_deleter_Section_clear(void*);
@@ -181,16 +181,16 @@ static inline void merge_flush_func_00327020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00327020 */
 
-/* merge_units: begin func_00327090 */
+/* merge_units: begin cStopSoundMsg_dtor_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "message_two_member_dtor.h"
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_00327090, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_4, D_004DADF0)
 static inline void merge_flush_func_00327090(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00327090 */
+/* merge_units: end cStopSoundMsg_dtor_4 */
 
 /* merge_units: begin func_00327120 */
 #pragma push /* merge_units */

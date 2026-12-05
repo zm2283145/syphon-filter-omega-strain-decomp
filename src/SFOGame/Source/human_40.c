@@ -149,8 +149,8 @@ int cHumanMotionParams_PushTargetZRotationOnStack(void* p, float a, float b);
 void cSplinedMotion_float_SetDamp(void* p, float d);
 void cSplinedMotion_cVector_SetDamp(void* p, float d);
 void cBitArray_8_ctor(void* p, int v);
-void func_001B75B0(void* p, int v);
-void func_001B7580(void* p, int v);
+void cModeSwitch_33_ctor(void* p, int v);
+void cBitArray_34_ctor(void* p, int v);
 void cCollisionModelList_ctor(void* p, int* a, int* b);
 void cActivationTracker_ctor(void* p);
 void cCheckpoint_ctor(void* p);
@@ -268,12 +268,12 @@ static inline void Body_1B7B00(void* self, int x, unsigned char type, int flag, 
     }
     {
         char* c = (char*)self + 12812;
-        func_001B75B0(c, 0);
-        func_001B75B0(c + 20, 0);
-        func_001B75B0(c + 40, 0);
-        func_001B7580(c + 60, 0);
-        func_001B7580(c + 68, 0);
-        func_001B7580(c + 76, 0);
+        cModeSwitch_33_ctor(c, 0);
+        cModeSwitch_33_ctor(c + 20, 0);
+        cModeSwitch_33_ctor(c + 40, 0);
+        cBitArray_34_ctor(c + 60, 0);
+        cBitArray_34_ctor(c + 68, 0);
+        cBitArray_34_ctor(c + 76, 0);
     }
     B_(self, 12896) = 0;
     B_(self, 12904) = 0;

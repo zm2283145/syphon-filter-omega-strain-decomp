@@ -26,7 +26,7 @@ extern "C" {
     char* nGlobalization_GetString_int(int);
     char* nGlobalization_GetString_charP(char*);
     void cInfoBar_AddMessage(int,char*,void*,int,int=0);
-    char* Libc_Strcpy(char*,char*);
+    char* Libc_Strcpy(char*, const char*);
     int cGameSystem_GetClientPlayerLocation(void*,int);
     void cHud_DeactivateQuickChat(int);
     char* nGlobalization_GetStringTag(int);

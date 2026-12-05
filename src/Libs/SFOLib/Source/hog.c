@@ -150,7 +150,7 @@ void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 
 
 
-void Libc_Strcpy(char* d, char* s);
+void Libc_Strcpy(char* d, const char* s);
 #if 0 /* merge_units */
 int cFileIO_Read_charP_int_int(FileHalFile* f, void* buf, int size, int pos); /* cFileIO_Read_charP_int_int */
 #endif /* merge_units */
@@ -238,7 +238,7 @@ static inline void merge_flush_func_0036D200(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct { int pad0; int count; } H36D2A0;
 typedef struct { char pad[0x148]; H36D2A0* hdr; unsigned char loaded; char pad14D[0xF]; char* names; } S36D2A0;
-extern int String_CompareNoCase(char* a, char* b);
+extern int String_CompareNoCase(const char* a, const char* b);
 int cHogFile_GetBlockIndex(S36D2A0* o, char* name)
 {
     int i;

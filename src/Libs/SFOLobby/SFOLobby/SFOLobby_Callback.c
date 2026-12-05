@@ -11,9 +11,9 @@ typedef struct { char pad0[4]; unsigned char type; char pad5[3]; int f8; int fC;
 typedef struct { int type; int f4; int f8; char data[0x200]; int len; int code; } LBig;
 typedef struct { int type; char pad4[8]; char s0[0x20]; char s1[0x80]; } LSmall;
 
-extern "C" void* memset(void*, int, int);
-extern "C" void* memcpy(void*, const void*, int);
-extern "C" char* strncpy(char*, const char*, int);
+extern "C" void* memset(void*, int, unsigned int);
+extern "C" void* memcpy(void*, const void*, unsigned int);
+extern "C" char* strncpy(char*, const char*, unsigned int);
 extern "C" int String_CompareNoCase(const char*, const char*);
 extern "C" int ParseSystemMessage(char*, int);
 extern "C" void SFOLobbyList_Append(void*, void*);

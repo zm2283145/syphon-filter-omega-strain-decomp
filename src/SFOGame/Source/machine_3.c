@@ -118,7 +118,7 @@ static inline void merge_flush_func_00166190(void) {}
 int cHogList_Open(char *, int, int, int);                     
 int nGlobalization_GetString_charP(char *);                            
 int cMemMan_Allocate(int, int, char *, int);                        
-int atoi(signed char *);                            
+int atoi(const char*);                            
 void RegisterVBLANKHandler(void);
 
 #if 0 /* merge_units */

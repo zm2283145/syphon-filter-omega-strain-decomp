@@ -21,7 +21,7 @@ extern E2E7118 D_0058D188[];
 extern unsigned short D_0058D178;
 extern char D_005880A0[];
 extern unsigned int D_005983DC;
-extern int NetGetClientInfo(unsigned int, int, void **);
+extern int NetGetClientInfo(unsigned int, unsigned int, void**);
 extern int NetIGetTime(void *);
 extern int NetIGetLocalTime(int *);
 extern int NetIIpBinaryToString(void *, void *);

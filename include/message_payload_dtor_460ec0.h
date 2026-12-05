@@ -4,12 +4,12 @@
 /*
  * Deleting destructor of a message whose payload subobject at +0x20 owns
  * two members (+0x68, +0x104) destroyed by cFileMan_dtor, followed by the
- * base destructor func_00460EC0(self, -1); delete when deleteFlag > 0.
+ * base destructor std_vector_tQuip_dtor(self, -1); delete when deleteFlag > 0.
  * C++ only (#pragma cplusplus on before including).
  */
 extern "C" {
 void* cFileMan_dtor(void* member, short flags);
-void func_00460EC0(void* self, int flags);
+void std_vector_tQuip_dtor(void* self, int flags);
 void operator_delete(void* allocation);
 }
 
@@ -30,7 +30,7 @@ struct PayloadMessage460 {
                 cFileMan_dtor(self->memberA, -1);                             \
             }                                                                 \
             if (self)                                                         \
-                func_00460EC0(self, -1);                                      \
+                std_vector_tQuip_dtor(self, -1);                                      \
             if (deleteFlag > 0)                                               \
                 operator_delete(self);                                        \
         }                                                                     \

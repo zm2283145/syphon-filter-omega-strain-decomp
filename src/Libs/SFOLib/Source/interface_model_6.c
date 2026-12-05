@@ -49,12 +49,12 @@ void cInterfaceModel_SetFrame(Node_003EE510 *n, float t)
 #pragma pop /* merge_units */
 /* merge_units: end func_003EE510 */
 
-/* merge_units: begin func_003EE5E0 */
+/* merge_units: begin cInterfaceModel_SetFilterColor */
 #pragma push /* merge_units */
 extern int cInterfaceModel_FilterChildren(Unk3EE5E0*, Vec4*);
 
 /* Stores a vector at +0xA0, then forwards it to cInterfaceModel_FilterChildren. */
-int func_003EE5E0(Unk3EE5E0* self, Vec4* v) {
+int cInterfaceModel_SetFilterColor(Unk3EE5E0* self, Vec4* v) {
     float x;
     float y;
     float z;
@@ -71,7 +71,7 @@ int func_003EE5E0(Unk3EE5E0* self, Vec4* v) {
     return cInterfaceModel_FilterChildren(self, v);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_003EE5E0 */
+/* merge_units: end cInterfaceModel_SetFilterColor */
 
 /* merge_units: begin func_003EE610 */
 #pragma push /* merge_units */
@@ -166,12 +166,12 @@ extern "C" {
 int std_basic_string_char_char_traits_char_compare_charP(void* s, const char* name);
 int cString_opEq(void* s, const char* name);
 int std_opEq_basicstringR_charP(void* s, const char* name);
-void* func_003EEB20(void* s);
+void* cInterfaceModel_GetName(void* s);
 Node_003EE840* cInterfaceModel_FindChild(Node_003EE840* n, const char* name);
 }
 static inline Node_003EE840* F3(Node_003EE840* n, const char* name) {
     int i;
-    if (cString_opEq(func_003EEB20(n), name)) return n;
+    if (cString_opEq(cInterfaceModel_GetName(n), name)) return n;
     for (i = 0; i < n->count; i++) {
         Node_003EE840* r = cInterfaceModel_FindChild(n->kids[i], name);
         if (r) return r;
@@ -180,7 +180,7 @@ static inline Node_003EE840* F3(Node_003EE840* n, const char* name) {
 }
 static inline Node_003EE840* F2(Node_003EE840* n, const char* name) {
     int i;
-    if (std_opEq_basicstringR_charP(func_003EEB20(n), name)) return n;
+    if (std_opEq_basicstringR_charP(cInterfaceModel_GetName(n), name)) return n;
     for (i = 0; i < n->count; i++) {
         Node_003EE840* r = F3(n->kids[i], name);
         if (r) return r;

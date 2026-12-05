@@ -56,7 +56,7 @@ int cMemMan_Deallocate();
 #pragma push
 #pragma cplusplus on
 struct Ent_2750 { int key; unsigned char b4; unsigned char b5; unsigned char arr[10]; };
-extern "C" void func_00432510(int d0, Ent_2750* tbl, int key); /* gsynth: defined below */
+extern "C" void cNPCInfoObject_DoPendingDisconnects(int d0, Ent_2750* tbl, int key); /* gsynth: defined below */
 #pragma pop
 #pragma cplusplus on
 extern "C" {}
@@ -86,9 +86,9 @@ void cNPCInfoObject_DoPendingDeactivates(L_432230* l, T_432230* t, int key);
 void cNPCInfoObject_DoPendingOwnership(L_432230* l, T_432230* t, int key);
 void cNPCInfoObject_DoPendingActiveTerrain(L_432230* l, T_432230* t, int key);
 #if 0 /* merge_units */
-void func_00432510(L_432230* l, T_432230* t, int key);
+void cNPCInfoObject_DoPendingDisconnects(L_432230* l, T_432230* t, int key);
 #endif /* merge_units */
-#define func_00432510(a0, a1, a2) ((void)func_00432510((int)(a0), (Ent_2750 *)(a1), (a2))) /* merge_units */
+#define cNPCInfoObject_DoPendingDisconnects(a0, a1, a2) ((void)cNPCInfoObject_DoPendingDisconnects((int)(a0), (Ent_2750 *)(a1), (a2))) /* merge_units */
 
 
 Obj_432230* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
@@ -112,7 +112,7 @@ void cNPCInfoObject_NPCInfoUpdateCallback(int unused, int key, int code)
             cNPCInfoObject_DoPendingDeactivates(&lk, t, key);
             cNPCInfoObject_DoPendingOwnership(&lk, t, key);
             cNPCInfoObject_DoPendingActiveTerrain(&lk, t, key);
-            func_00432510(&lk, t, key);
+            cNPCInfoObject_DoPendingDisconnects(&lk, t, key);
             for (i = 0; i < 29; i++, t++) {
                 int id2;
                 int id;
@@ -145,11 +145,11 @@ void cNPCInfoObject_NPCInfoUpdateCallback(int unused, int key, int code)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00432230(void) {}
 #undef D_00582778 /* merge_units */
-#undef func_00432510 /* merge_units */
+#undef cNPCInfoObject_DoPendingDisconnects /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00432230 */
 
-/* merge_units: begin func_00432510 */
+/* merge_units: begin cNPCInfoObject_DoPendingDisconnects */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -169,7 +169,7 @@ extern unsigned char g_IsMultiplayer;
 #define Begin_2750(o) std_list_tNPCInfoPtr_generic_iterator_ctor(o, std_list_deleter_voidPtr_begin_void(&D_00582B30))
 #define End_2750(o) cLListIterator_tNPCInfoPtr_ctor(o, std_list_tNPCInfoPtr_end(&D_00582B30))
 static inline unsigned char IsHost_2510() { if (g_IsMultiplayer) return D_005721C0; return 1; }
-extern "C" void func_00432510(int d0, Ent_2750* tbl, int key) {
+extern "C" void cNPCInfoObject_DoPendingDisconnects(int d0, Ent_2750* tbl, int key) {
   if (IsHost_2510() && *(int*)&D_00582B30) {
     char* end;
     {
@@ -212,4 +212,4 @@ extern "C" void func_00432510(int d0, Ent_2750* tbl, int key) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00432510(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00432510 */
+/* merge_units: end cNPCInfoObject_DoPendingDisconnects */

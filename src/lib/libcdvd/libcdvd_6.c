@@ -63,7 +63,7 @@ extern int D_00488A80[];
 extern char D_00498D70[];
 extern char D_00498D90[];
 extern int sceCdSyncS(int);
-extern void sceSifInitRpc(unsigned int);
+extern void sceSifInitRpc(int);
 extern int GetThreadId(void);
 extern void sceSifWriteBackDCache(void *, int);
 extern void cdvd_exit(void);

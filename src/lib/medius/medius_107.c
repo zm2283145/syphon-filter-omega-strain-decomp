@@ -33,12 +33,12 @@ int VU0CheckStores(ScfObj_620 *o)
 }
 /* merge_units: end medius_323620 */
 
-/* merge_units: begin func_00323650 */
+/* merge_units: begin vuSetDMAUseState */
 #include "types.h"
 extern int D_004E1D54;
-void func_00323650(int v) { D_004E1D54 = v; }
-/* merge_units: end func_00323650 */
+void vuSetDMAUseState(int v) { D_004E1D54 = v; }
+/* merge_units: end vuSetDMAUseState */
 
-/* merge_units: begin func_00323658 */
-int func_00323658(void) { return D_004E1D54; }
-/* merge_units: end func_00323658 */
+/* merge_units: begin vuGetDMAUseState */
+int vuGetDMAUseState(void) { return D_004E1D54; }
+/* merge_units: end vuGetDMAUseState */

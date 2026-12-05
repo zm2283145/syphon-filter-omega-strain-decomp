@@ -87,7 +87,7 @@ extern char D_0049A890[];
 extern int func_001C94D0(int, int);
 extern void cGameSound_SetMasterVolume(int, int, int);
 extern void cMemMan_ReleaseBin(int);
-extern void cMemMan_Init_int_uint_uint(int, int, int);
+extern void cMemMan_Init_int_uint_uint(int, unsigned int, unsigned int);
 extern void cFileMan_ctor_void(H130*);
 extern int sprintf(char*, const char*, ...);
 extern int cHogList_Open(char*, char*, int, int);

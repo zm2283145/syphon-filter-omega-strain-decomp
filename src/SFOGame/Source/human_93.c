@@ -593,7 +593,7 @@ static inline void merge_flush_func_001AE020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001AE020 */
 
-/* merge_units: begin func_001AE050 */
+/* merge_units: begin cSkaAnimCheckpoints_ActivateCheckpoint */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -602,7 +602,7 @@ static inline void merge_flush_func_001AE020(void) {} /* merge_units */
  */
 
 
-int func_001AE050(int a0, int a1, int a2, int a3) {
+int cSkaAnimCheckpoints_ActivateCheckpoint(int a0, int a1, int a2, int a3) {
     int v0, v1;
 
     v1 = 0 + 1;
@@ -620,7 +620,7 @@ ret:
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001AE050(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_001AE050 */
+/* merge_units: end cSkaAnimCheckpoints_ActivateCheckpoint */
 
 /* merge_units: begin func_001AE080 */
 #pragma push /* merge_units */
@@ -689,9 +689,9 @@ static inline void merge_flush_func_001AE100(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001AE100 */
 
-/* merge_units: begin func_001AE140 */
+/* merge_units: begin cSKM_GOBJ_GetModel */
 #pragma push /* merge_units */
-void* func_001AE140(char* self) {
+void* cSKM_GOBJ_GetModel(char* self) {
     return self + 96;
 }
 
@@ -702,7 +702,7 @@ void LookCtl_ClearSlot(char* self, int i) {
 }
 static inline void merge_flush_func_001AE140(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001AE140 */
+/* merge_units: end cSKM_GOBJ_GetModel */
 
 /* merge_units: begin func_001AE170 */
 #pragma push /* merge_units */

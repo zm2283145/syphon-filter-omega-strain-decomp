@@ -282,7 +282,7 @@ A_342FA0* cGameSystem_GetAgentData(void* p, int i);
 char* cAgentData_GetUserName(A_342FA0* a);
 char* AgentData_GetRankText(A_342FA0* a);
 void GuiTextWidget_SetText(W_342FA0* w, char* s, int f);
-int nGlobalization_GetStringIndex(char* k);
+int nGlobalization_GetStringIndex(const char* k);
 char* nGlobalization_GetString_int(int id);
 void GuiAgentModify_TattooPatchesLockout(O_342FA0* o);
 void GuiAgentModify_onAdd(O_342FA0* o);
@@ -481,7 +481,7 @@ extern __int128 g_AgentPartCache;
 
 
 extern __int128 D_0055DE00;
-int func_00401E40(void* s, __int128 key, __int128 sub, int* out, int mode, int a, int noSwap);
+int Monster_CountPartsAndTexByName(void* s, __int128 key, __int128 sub, int* out, int mode, int a, int noSwap);
 int Monster_CountTexByName(void* s, __int128 key, int* out, int mode, int a, int b);
 int Monster_CountPartsByName(void* s, __int128 key, int* out, int mode, int cmp);
 
@@ -517,7 +517,7 @@ void GuiAgentModify_CountSelections(GmSelf* self)
     }
     mode = D_00492A00[self->f10F].mode;
     if (mode == 3) {
-        self->fE4 = func_00401E40(&g_AgentPartCache, GmM(self->model)->e[self->f10D].a, GmM(self->model)->e[self->f10D].b, &out, self->fF8, self->fFC, 3);
+        self->fE4 = Monster_CountPartsAndTexByName(&g_AgentPartCache, GmM(self->model)->e[self->f10D].a, GmM(self->model)->e[self->f10D].b, &out, self->fF8, self->fFC, 3);
     }
     if (mode == 0) {
         self->fE4 = Monster_CountPartsByName(&g_AgentPartCache, self->model->man.e[self->f10D].a, &out, self->fF8, 0);
@@ -1113,13 +1113,13 @@ static inline void merge_flush_func_00343E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00343E10 */
 
-/* merge_units: begin func_00344A40 */
+/* merge_units: begin cArray_charPtr_dtor_void_5 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_00344A40, std_vector_imp_charPtr_1_dtor_void_2)
+DEFINE_BASE_DTOR_CHAIN(cArray_charPtr_dtor_void_5, std_vector_imp_charPtr_1_dtor_void_2)
 static inline void merge_flush_func_00344A40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00344A40 */
+/* merge_units: end cArray_charPtr_dtor_void_5 */

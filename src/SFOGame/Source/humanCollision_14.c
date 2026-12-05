@@ -163,7 +163,7 @@ extern V D_004A03F0;
 extern unsigned char D_0048A990;
 void cModeSwitch_12_ctor_uint(void* p, int v);
 int func_001EC310(void* p, int v);
-void cSplinedMotion_float_ctor_floatR_floatR(void* p, const float* a, const float* b);
+void cSplinedMotion_float_ctor_floatR_floatR(void* p, float* a, float* b);
 void cQuaternion_GetIdentity(V* q);
 void cVector_Get0001(V* v);
 void cQuatVec_ctor_cQuaternionR_cVectorR(QV* p, const V* q, const V* v);

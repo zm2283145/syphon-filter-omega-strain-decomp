@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0017EE30 */
+/* merge_units: begin cSplinedMotion_cQuaternion_dtor */
 #pragma push /* merge_units */
 #include "types.h"
 #pragma push
@@ -19,10 +19,10 @@
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-extern "C" void* const D_004DA350[]; DEFINE_VTABLE_CHAIN_DTOR1_DECLARED(func_0017EE30, D_004DA350)
+extern "C" void* const D_004DA350[]; DEFINE_VTABLE_CHAIN_DTOR1_DECLARED(cSplinedMotion_cQuaternion_dtor, D_004DA350)
 static inline void merge_flush_func_0017EE30(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0017EE30 */
+/* merge_units: end cSplinedMotion_cQuaternion_dtor */
 
 /* merge_units: begin func_0017EE80 */
 #pragma push /* merge_units */

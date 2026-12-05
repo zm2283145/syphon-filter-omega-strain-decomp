@@ -82,7 +82,7 @@ int PlayerComp_GetDeathCode(int a0, int a1) {
     return a1;
 }
 
-int func_0016FA20(void) {
+int cGobjController_CreateXform(void) {
     return 0;
 }
 static inline void merge_flush_ai_16F9E0(void) {} /* merge_units */

@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003E6690 */
+/* merge_units: begin nCAS_StopPerformingAction */
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct Obj {char pad[0x30];struct Obj*target;} Obj;
@@ -12,7 +12,7 @@ typedef struct ActionMsg {void*vt;char pad[0x18];int kind;char flag;char p21[3];
 extern char g_ActorActionMsgClass[],D_004E01E0[],D_004E0840[];extern int D_0055A840;
 Obj*cSystem_SOBJ_convert(int);int*cSystem_GetName(Obj*);
 void cMessage_ctor_cMessageNameR(ActionMsg*,void*);void QueueMessage_cMessageR_cSystemP_int(ActionMsg*,Obj*,int);void* cMessage_dtor(void*, short);
-void func_003E6690(Obj*obj,unsigned char count){
+void nCAS_StopPerformingAction(Obj*obj,unsigned char count){
  ActionMsg msg;
  int type=*cSystem_GetName(obj);if(type==D_0055A840)obj=obj->target;
  cMessage_ctor_cMessageNameR(&msg,g_ActorActionMsgClass);
@@ -20,7 +20,7 @@ void func_003E6690(Obj*obj,unsigned char count){
  QueueMessage_cMessageR_cSystemP_int(&msg,obj,0);msg.vt=D_004E0840;cMessage_dtor(&msg,0);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_003E6690 */
+/* merge_units: end nCAS_StopPerformingAction */
 
 /* merge_units: begin func_003E6750 */
 #pragma push /* merge_units */

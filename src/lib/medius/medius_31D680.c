@@ -7,7 +7,7 @@
 /* merge_units: begin func_0031D680 */
 /* NellySTCVoicing: gcc296 (ee-gcc2.96 -O2). The float argument of ScaleVector/ScaleAndCompress/NellyRefineC0 is
    declared in the position matching retail's argument-load order (EABI-equivalent: floats go in \ regardless). */
-extern int func_00323250(void);
+extern int isInVuFftMode(void);
 extern void FindMaxValueFlt(float *a, int n, int *outIdx, float *outVal);
 extern void ScaleVector(float *src, int n, float s, float *dst);
 extern void ScaleAndCompress(float *in, int n, float scale, float *out);
@@ -57,9 +57,9 @@ void NellySTCVoicing(float *pa, float *pb, float *pc, float *pd, float *x, float
         m1 = (m2 < m1) ? m1 : m2;
         if (m1 == 0.0f) scale = 1.0f;
         else scale = 1.0f / m1;
-        if (func_00323250()) ScaleVector(x, cnt, scale, x);
+        if (isInVuFftMode()) ScaleVector(x, cnt, scale, x);
         else ScaleAndCompress(x, cnt, scale, x);
-        if (func_00323250()) ScaleVector(pb, top, scale, buf0);
+        if (isInVuFftMode()) ScaleVector(pb, top, scale, buf0);
         else ScaleAndCompress(pb, top, scale, buf0);
         for (q = 0; q < cnt; q++) {
             m2 = y[q];

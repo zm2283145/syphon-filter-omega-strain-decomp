@@ -26,7 +26,7 @@ extern char D_004BF1D0[];
 
 template <class T> static inline const T& Min(const T& a, const T& b) { return b < a ? b : a; }
 
-extern "C" Str* func_0041BBE0(Str* self, unsigned int pos, unsigned int n1, const Str* str, unsigned int pos2, unsigned int n2)
+extern "C" Str* std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_uint_etc_2(Str* self, unsigned int pos, unsigned int n1, const Str* str, unsigned int pos2, unsigned int n2)
 {
     unsigned int rem;
     Alloc a;

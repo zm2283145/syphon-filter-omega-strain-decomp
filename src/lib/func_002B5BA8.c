@@ -15,15 +15,15 @@ extern int _sceMcFatCreateFile(int, char *, int);
 extern int _sceMcFatDeleteFile(int, char *);
 extern int _sceMcFatChDir(int, char *, int);
 extern int _sceMcFatGetDir(int, char *, int, int, int, int);
-extern int func_002BA6C8(int, char *, unsigned short);
+extern int _sceMcFatSetAttr(int, char *, unsigned short);
 extern int _sceMcFatRename(int, char *, char *);
 extern int _sceMcFatUnFormat(int);
 extern int _sceMcFatSearchFile(int, char *, Info *, int, int);
-extern int func_002BA950(int, char *);
+extern int _sceMcFatGetEntSpace(int, char *);
 extern int _sceMcCoreReadPage2(int, int, int, int, int);
 extern int _sceMcCoreWritePage(int, int, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
-extern void Libc_Strcpy(char *, char *);
+extern void Libc_Strcpy(char*, const char*);
 
 void basic_thread(void)
 {
@@ -70,7 +70,7 @@ void basic_thread(void)
             D_00506640.x8 = _sceMcFatGetDir(D_00506640.a, D_00506640.name, D_00506640.xC, D_00506640.x10, D_00506640.x14, D_00506640.x18);
             break;
         case 11:
-            D_00506640.x8 = func_002BA6C8(D_00506640.a, D_00506640.name, D_00506640.xC);
+            D_00506640.x8 = _sceMcFatSetAttr(D_00506640.a, D_00506640.name, D_00506640.xC);
             break;
         case 7:
             D_00506640.x8 = _sceMcFatRename(D_00506640.a, D_00506640.name, D_00506640.name2);
@@ -94,7 +94,7 @@ void basic_thread(void)
             break;
         }
         case 13:
-            D_00506640.x8 = func_002BA950(D_00506640.a, D_00506640.name);
+            D_00506640.x8 = _sceMcFatGetEntSpace(D_00506640.a, D_00506640.name);
             break;
         case 14:
             D_00506640.x8 = _sceMcCoreReadPage2(D_00506640.a, D_00506640.xC, D_00506640.x10, 1, D_00506640.x14);

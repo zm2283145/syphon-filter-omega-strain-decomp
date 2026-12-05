@@ -12,17 +12,17 @@
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_003543E0)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_9)
 static inline void merge_flush_GuiAchievementScreen_3543E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiAchievementScreen_3543E0 */
 
-/* merge_units: begin func_00354440 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Assigns the range [first, last) to the string (replaces the whole contents). */
-extern "C" void* func_00354440(ShortStr* str, const char* first, const char* last)
+extern "C" void* std_basic_string_char_char_traits_char_assign_charP_charP_intP_7(ShortStr* str, const char* first, const char* last)
 {
     ShortStrIterTag alloc;
     int len;
@@ -34,7 +34,7 @@ extern "C" void* func_00354440(ShortStr* str, const char* first, const char* las
 }
 static inline void merge_flush_func_00354440(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00354440 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_7 */
 
 /* merge_units: begin func_00354490 */
 #pragma push /* merge_units */
@@ -81,7 +81,7 @@ static inline void merge_flush_func_00354490(void) {} /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
-DEFINE_BASE_DTOR_CHAIN(func_00354560, func_00296FC0)
+DEFINE_BASE_DTOR_CHAIN(func_00354560, std_vector_imp_tAchievementInfo_dtor_void)
 static inline void merge_flush_func_00354560(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00354560 */

@@ -84,7 +84,7 @@ extern int func_0030BC98(UpnpD2B8 *u, unsigned char *done);
 
 extern int func_00310C90(int p, char *s, int a, int b);
 extern int func_00310D20(int p, UpListD2B8 **out);
-extern int Libc_Strncmp(char *a, char *b, int n);
+extern int Libc_Strncmp(const char* a, const char* b, int n);
 extern int strtol(char *s, char **end, int base);
 extern int func_00310C30(int p);
 extern char D_004AFF28[];

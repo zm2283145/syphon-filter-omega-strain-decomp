@@ -16,13 +16,13 @@ static inline void merge_flush_func_00190FF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00190FF0 */
 
-/* merge_units: begin func_00191040 */
+/* merge_units: begin cSkaAnimCheckpoints_cTimedEvent_ctor */
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct { float x; float y; unsigned char c; } A_191040;
 typedef struct { int p; int q; } B_191040;
 typedef struct { A_191040 a; B_191040 b; } P_191040;
-P_191040* func_00191040(P_191040* d, A_191040* a, B_191040* b)
+P_191040* cSkaAnimCheckpoints_cTimedEvent_ctor(P_191040* d, A_191040* a, B_191040* b)
 {
     A_191040 t;
     t = *a;
@@ -36,7 +36,7 @@ P_191040* func_00191040(P_191040* d, A_191040* a, B_191040* b)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00191040(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00191040 */
+/* merge_units: end cSkaAnimCheckpoints_cTimedEvent_ctor */
 
 /* merge_units: begin func_001910A0 */
 #pragma push /* merge_units */

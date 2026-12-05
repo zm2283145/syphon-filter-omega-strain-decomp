@@ -42,7 +42,7 @@ extern char D_004BEE30[];
 extern char D_004BEE40[];
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 char* std_basic_string_char_char_traits_char_c_str(void* s);
-int Libc_Strncmp(char* a, char* b, int n);
+int Libc_Strncmp(const char* a, const char* b, int n);
 int atof(char* s);
 float SoftFloat_DoubleToFloat(int v);
 void func_003FD2D0(char* s);
@@ -165,7 +165,7 @@ void* String_Dtor(void* s, short f);
 int cString_Find(void* line, void* key);
 char* cString_CStr(void* line);
 int cString_Length(Key_410630* key);
-int atoi(char* s);
+int atoi(const char* s);
 }
 
 static inline bool IsSp_410630(char c) { return c == ' '; }

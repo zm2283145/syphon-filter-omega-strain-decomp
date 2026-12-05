@@ -17,7 +17,7 @@ extern Buf3A6DA0 D_00542940;
 static Buf3A6DA0* D_00493500 = &D_00542940;
 extern int D_0053DC00;
 extern int sceCdSearchFile_2(Info3A6DA0* out, char* name);
-extern char* strncpy(char* d, const char* s, int n);
+extern char* strncpy(char* d, const char* s, unsigned int n);
 extern void SyncDCache(void* p, char* k);
 extern void InvalidDCache(void* p, char* k);
 extern int snd_SendIOPCommandAndWait(int cmd, int size, void* req);

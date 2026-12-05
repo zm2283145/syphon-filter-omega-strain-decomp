@@ -12,7 +12,7 @@ typedef struct SsoString {
 
 typedef struct { char unused; } Allocator; /* empty allocator object passed by value */
 extern unsigned int strlen(const char* s);
-extern void std_basic_string_char_char_traits_char_reserve(SsoString* str, unsigned int n);
+extern void std_basic_string_char_char_traits_char_reserve(SsoString* str, int n);
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
 
 /* Constructs the string from a C string. */

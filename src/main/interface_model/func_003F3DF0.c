@@ -9,7 +9,7 @@
 
 /* Reads a float and then a 3-float vector from a stream cursor.
  * (Local declaration order matters for register allocation.) */
-FloatVec3* func_003F3DF0(FloatVec3* dst, float** cursor) {
+FloatVec3* cKeyframe_cXyz_ctor(FloatVec3* dst, float** cursor) {
     float* p;
     float x, z, y;
 
@@ -28,7 +28,7 @@ FloatVec3* func_003F3DF0(FloatVec3* dst, float** cursor) {
 
 /* Reads a float and then a 3-float vector from a stream cursor.
  * (Local declaration order matters for register allocation.) */
-FloatVec3* func_003F3E30(FloatVec3* dst, float** cursor) {
+FloatVec3* cKeyframe_tRGB_ctor(FloatVec3* dst, float** cursor) {
     float* p;
     float x, z, y;
 

@@ -40,7 +40,7 @@ struct V139BD0 { unsigned int cap; unsigned int count; E139BD0* data; };
 extern "C" {
 extern char D_0049ABB0[];
 #if 0 /* merge_units */
-void* opNew_uint_voidP(unsigned int size, void* p);
+void* opNew_uint_voidP(int size, void* p);
 #endif /* merge_units */
 #define opNew_uint_voidP(a0, a1) ((void *)opNew_uint_voidP((int)(a0), (int)(a1))) /* merge_units */
 

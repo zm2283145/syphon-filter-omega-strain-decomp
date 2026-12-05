@@ -24,7 +24,7 @@ int rt_msg_client_iset_send_aggregation_time(unsigned short id, int v)
 /* merge_units: end func_002FD7D8 */
 
 /* merge_units: begin func_002FD860 */
-extern int rt_msg_set_u2byte(char *, unsigned short);
+extern int rt_msg_set_u2byte(unsigned char*, unsigned short);
 extern int rt_msg_client_store_msg_in_send_buf(int, int, int, char *, int, int);
 int rt_msg_client_iset_server_send_aggregation_time(unsigned short id, int x)
 {

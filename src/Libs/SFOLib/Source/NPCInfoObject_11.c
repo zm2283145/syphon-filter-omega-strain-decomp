@@ -67,7 +67,7 @@ void cNPCInfoObject_CheckForScheduledRequest(void)
 }
 
 /* Queue a remote-peer request by key, or process a local/missing entry directly. */
-void func_00434920(void* unused, void* key)
+void cNPCInfoObject_GetPrivateCopy(void* unused, void* key)
 {
     NetSessionEntry* entry;
     NetGetObject(&entry, key);

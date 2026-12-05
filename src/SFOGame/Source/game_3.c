@@ -1,8 +1,119 @@
 /*
- * SFOGame/Source/game: 7 files, 0012F280-0012F630
+ * SFOGame/Source/game: 8 files, 0012F0D0-0012F280
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_0012F0D0 */
+#pragma push /* merge_units */
+#include "types.h"
+typedef struct {
+    void* vt;
+    char pad04[0x18];
+    int f1C;
+    signed char kind;
+    char pad21[3];
+    signed char id;
+    char pad25[3];
+    char* agent;
+    unsigned char flag;
+    unsigned char b2D;
+} Msg_12F0D0;
+extern char D_004EA098[];
+extern char D_004D91A0[];
+extern char D_004DCF10[];
+extern char g_Game[];
+extern void cMessage_ctor_cMessageNameR(Msg_12F0D0* m, void* type);
+extern void* cMessage_dtor(void* m, short f);
+#if 0 /* merge_units */
+extern void Stream_ReadByte(signed char* out);
+#endif /* merge_units */
+void Stream_ReadByte(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void cNetMsg_GetChar(unsigned char* out);
+#endif /* merge_units */
+void cNetMsg_GetChar(); /* merge_units */
+
+extern char* cGameSystem_GetAgentData(void*, int);
+extern void cAgentData_NetUnpackStats(char*);
+extern void cAgentData_NetUnpack(char*, int);
+extern char* cNetObj_GetPlayer(int);
+#if 0 /* merge_units */
+extern int cGOBJ_GetGobjClientIndex(char*);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct O_0012F2E0; /* merge_units */
+#pragma pop /* merge_units */
+int cGOBJ_GetGobjClientIndex(struct O_0012F2E0* o); /* merge_units */
+#define cGOBJ_GetGobjClientIndex(a0) (cGOBJ_GetGobjClientIndex((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern char* pString_ctor(char*);
+#endif /* merge_units */
+char * pString_ctor(); /* merge_units */
+
+extern void Hud_AppendCalloutName(char*, char*, int, int);
+#if 0 /* merge_units */
+extern int cGameSystem_GetHud(void*);
+#endif /* merge_units */
+int cGameSystem_GetHud(); /* merge_units */
+
+#if 0 /* merge_units */
+extern char* cSystem_GetObjectID_void(char*);
+#endif /* merge_units */
+void * cSystem_GetObjectID_void(); /* merge_units */
+
+#if 0 /* merge_units */
+extern char* pString_CStr(char*);
+#endif /* merge_units */
+void * pString_CStr(); /* merge_units */
+
+extern void cHud_SetCallout(int, char*, char*, int, int, int, float, float);
+#if 0 /* merge_units */
+extern float func_0012F290(char*);
+#endif /* merge_units */
+float func_0012F290(); /* merge_units */
+
+extern void func_0012F280(char*, float);
+
+void cNetAgentUpdateMsg_NetReceive(void)
+{
+    Msg_12F0D0 m;
+    char buf[0x90];
+    int i;
+    cMessage_ctor_cMessageNameR(&m, D_004EA098);
+    m.vt = D_004D91A0;
+    Stream_ReadByte(&m.id);
+    cNetMsg_GetChar(&m.flag);
+    cNetMsg_GetChar(&m.b2D);
+    m.agent = cGameSystem_GetAgentData(g_Game, m.id);
+    if (m.flag) {
+        cAgentData_NetUnpackStats(m.agent);
+    } else {
+        cAgentData_NetUnpack(m.agent, m.b2D);
+        for (i = 0; i < 4; i++) {
+            char* p = cNetObj_GetPlayer(i);
+            if (p && m.id == cGOBJ_GetGobjClientIndex(p)) {
+                pString_ctor(buf);
+                Hud_AppendCalloutName(buf, p, m.id, 1);
+                cHud_SetCallout(cGameSystem_GetHud(g_Game), cSystem_GetObjectID_void(p), pString_CStr(buf), 0, 0, 0, -1.0f, 0.0f);
+                break;
+            }
+        }
+        if (!m.id) {
+            char* g = cGameSystem_GetAgentData(g_Game, -1);
+            func_0012F280(g, func_0012F290(m.agent));
+        }
+    }
+    m.vt = D_004DCF10;
+    cMessage_dtor(&m, 0);
+}
+#undef cGOBJ_GetGobjClientIndex /* merge_units */
+static inline void merge_flush_func_0012F0D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0012F0D0 */
 
 /* merge_units: begin func_0012F280 */
 #pragma push /* merge_units */
@@ -12,7 +123,6 @@
  * until real names are known.
  */
 
-#include "types.h"
 
 void func_0012F280(char* self, float value) {
     *(float*)(self + 212) = value;
@@ -221,7 +331,7 @@ typedef struct { char pad[0xB4]; Cfg_F630* cfg; } O_F630;
 void cSFOini_GetKeyValue(char* buf);
 int sprintf(char*, const char*, ...);
 void printf(char*, int);
-void cMemMan_Init_int_uint_uint(int, int, int);
+void cMemMan_Init_int_uint_uint(int, unsigned int, unsigned int);
 extern float D_004ACC90[];
 /* size a memory pool from the configured level (MB table), log it and create it */
 void cGameSystem_InitMEM(O_F630* o)

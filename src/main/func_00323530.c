@@ -6,9 +6,9 @@
 
 #include "types.h"
 
-extern void func_00323650(int);
+extern void vuSetDMAUseState(int);
 
 int nciSetDMAUse(int a0) {
-    func_00323650(a0);
+    vuSetDMAUseState(a0);
     return 0;
 }

@@ -437,7 +437,7 @@ extern char* D_00492BC8;
 extern char D_004BAB40[];
 char* std_basic_string_char_char_traits_char_c_str(Str* s);
 void GuiTextArrayWidget_SetText(Tbl* t, int col, int row, char* s);
-void Libc_Strcpy(char* d, char* s);
+void Libc_Strcpy(char* d, const char* s);
 int sprintf(char* buf, const char* fmt, ...);
 void GuiMissionStatList_StatsUpdated(Tbl* self);
 }

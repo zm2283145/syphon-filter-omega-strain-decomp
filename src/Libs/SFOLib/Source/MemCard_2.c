@@ -15,13 +15,13 @@
 #include "types.h"
 #include "loose04_types.h"
 
-extern int func_002B5F48(int* a, int* b);
+extern int sceMc2CheckAsync(int* a, int* b);
 
-/* Polls func_002B5F48 until it returns non-zero. */
+/* Polls sceMc2CheckAsync until it returns non-zero. */
 void cMemCard_WaitUntilNotBusy(void) {
     int loc[2];
 
-    while (func_002B5F48(&loc[1], &loc[0]) == 0) {
+    while (sceMc2CheckAsync(&loc[1], &loc[0]) == 0) {
     }
 }
 static inline void merge_flush_func_0040D5D0(void) {} /* merge_units */

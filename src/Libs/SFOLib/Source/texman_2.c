@@ -392,7 +392,7 @@ typedef struct { int pad0; char path[0x9C]; } B3814D0;
 extern int cHogFile_GetBlockName(void*, int);
 extern void cFileMan_EncodeFilename_charP_cFileManR(void*, int, void*);
 extern void cFileMan_Open(void*);
-extern int String_CompareNoCase(char*, char*);
+extern int String_CompareNoCase(const char*, const char*);
 #if 0 /* merge_units */
 extern void cTexMan_RemoveTextureTDX(void*, void*, int);
 #endif /* merge_units */

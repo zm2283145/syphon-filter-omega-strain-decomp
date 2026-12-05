@@ -79,16 +79,16 @@ static inline void merge_flush_func_00428A00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00428A00 */
 
-/* merge_units: begin func_00428B90 */
+/* merge_units: begin std_basic_string_char_char_traits_char_ctor_basicstringR_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_copy_ctor.h"
 
 /* Copy-construct a string. */
-DEFINE_SHORT_STRING_COPY_CTOR(func_00428B90)
+DEFINE_SHORT_STRING_COPY_CTOR(std_basic_string_char_char_traits_char_ctor_basicstringR_2)
 static inline void merge_flush_func_00428B90(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00428B90 */
+/* merge_units: end std_basic_string_char_char_traits_char_ctor_basicstringR_2 */
 
 /* merge_units: begin func_00428C20 */
 #pragma push /* merge_units */

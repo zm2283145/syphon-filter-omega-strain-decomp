@@ -364,11 +364,11 @@ int Libc_Strncmp(const char* a, const char* b, int n);
 char* Libc_Strcat(char* d, const char* s);
 void cAgentData_GetAchievements(void* ag, unsigned char k, Rel_0320* r);
 void cAgentData_GetRatings(void* ag, Rel_0320* r);
-void func_00296FA0(Rel_0320* r);
-void* func_00299360(void* r, short f);
+void std_vector_tAchievementInfo_ctor_void(Rel_0320* r);
+void* std_vector_deleter_tAchievementInfo_dtor(void* r, short f);
 
 
-int nGlobalization_GetStringIndex(char* k);
+int nGlobalization_GetStringIndex(const char* k);
 char* nGlobalization_GetString_int(int id);
 void GuiAgentModify_SetBigPatch(Self_0320* self);
 }
@@ -430,7 +430,7 @@ extern "C" void GuiAgentModify_SetBigPatch(Self_0320* self)
             if (a != -1) {
                 Rel_0320 r;
                 char* txt;
-                func_00296FA0(&r);
+                std_vector_tAchievementInfo_ctor_void(&r);
                 r.own = 1;
                 txt = 0;
                 if (b == 2 || b == 4 || (b == 3 && c >= 25)) {
@@ -455,7 +455,7 @@ extern "C" void GuiAgentModify_SetBigPatch(Self_0320* self)
                 else
                     GuiTextWidget_SetText(self->f84, D_004B9F40, 0);
                 self->f84->flags |= 2;
-                func_00299360(&r, 0);
+                std_vector_deleter_tAchievementInfo_dtor(&r, 0);
             } else {
                 GuiTextWidget_SetText(self->f84, D_004B9F20, 0);
                 self->f84->flags &= ~2;
@@ -468,7 +468,7 @@ static inline void merge_flush_func_00340320(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00340320 */
 
-/* merge_units: begin func_00340700 */
+/* merge_units: begin cArray_tAchievementInfo_dtor_void_3 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #pragma push
@@ -483,21 +483,21 @@ static inline void merge_flush_func_00340320(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the member destructor. */
-DEFINE_MEMBER_DTOR_CHAIN(func_00340700, func_00299360)
+DEFINE_MEMBER_DTOR_CHAIN(cArray_tAchievementInfo_dtor_void_3, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_00340700(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00340700 */
+/* merge_units: end cArray_tAchievementInfo_dtor_void_3 */
 
-/* merge_units: begin func_00340770 */
+/* merge_units: begin std_vector_tAchievementInfo_dtor_void_3 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_00340770, func_00299360)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tAchievementInfo_dtor_void_3, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_00340770(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00340770 */
+/* merge_units: end std_vector_tAchievementInfo_dtor_void_3 */
 
 /* merge_units: begin func_003407D0 */
 #pragma push /* merge_units */
@@ -519,17 +519,17 @@ static inline void merge_flush_func_003407D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003407D0 */
 
-/* merge_units: begin func_003407F0 */
+/* merge_units: begin std_vector_imp_tAchievementInfo_dtor_void_3 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "direct_base_dtor.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_DIRECT_BASE_DTOR(func_003407F0, func_00299360)
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_tAchievementInfo_dtor_void_3, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_003407F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003407F0 */
+/* merge_units: end std_vector_imp_tAchievementInfo_dtor_void_3 */
 
 /* merge_units: begin func_00340850 */
 #pragma push /* merge_units */
@@ -620,7 +620,7 @@ extern void Monster_RestoreLockedPartsTex(void* a);
 
 
 #if 0 /* merge_units */
-extern int GuiManager_OpenGui(void* a, const char* b, const char* c);
+extern int GuiManager_OpenGui(void* a, char* b, char* c);
 #endif /* merge_units */
 #define GuiManager_OpenGui(a0, a1, a2) ((int)GuiManager_OpenGui((a0), (void *)(a1), (void *)(a2))) /* merge_units */
 

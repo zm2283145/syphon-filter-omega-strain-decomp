@@ -43,22 +43,22 @@ void opDelete_SectionP_int_bool_charP_etc(void* allocation, int pool, int destro
 #pragma pop /* merge_units */
 /* merge_units: end func_0032A370 */
 
-/* merge_units: begin func_0032A460 */
+/* merge_units: begin std_basic_string_char_char_traits_char_ctor_basicstringR_5 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_copy_ctor.h"
 
 /* Copy-construct a string. */
-DEFINE_SHORT_STRING_COPY_CTOR(func_0032A460)
+DEFINE_SHORT_STRING_COPY_CTOR(std_basic_string_char_char_traits_char_ctor_basicstringR_5)
 #pragma pop /* merge_units */
-/* merge_units: end func_0032A460 */
+/* merge_units: end std_basic_string_char_char_traits_char_ctor_basicstringR_5 */
 
-/* merge_units: begin func_0032A4F0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_15 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_0032A4F0)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_15)
 #pragma pop /* merge_units */
-/* merge_units: end func_0032A4F0 */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_15 */

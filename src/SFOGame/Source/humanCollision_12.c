@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001E8F60 */
+/* merge_units: begin cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -16,11 +16,11 @@
 #include "loose00_types.h"
 
 /* Word equality. */
-int func_001E8F60(Word* a, Word* b) {
+int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq(Word* a, Word* b) {
     return a->value == b->value;
 }
 
-Iter* func_001E8F80(Iter* it) {
+Iter* std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaSystemPtrPtrPtr_opInc(Iter* it) {
     it->p++;
     return it;
 }
@@ -29,28 +29,28 @@ void std_vector_cTreeNode_cSkaSystemPtrPtr_end(Iter* out, PtrVec* v) {
     out->p = v->data + v->count;
 }
 
-Word* func_001E8FC0(Word* dst, Word* src) {
+Word* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
 
-void func_001E8FD0(Iter* out, PtrVec* v) {
+void std_vector_cTreeNode_cSkaSystemPtrPtr_begin(Iter* out, PtrVec* v) {
     out->p = v->data;
 }
 static inline void merge_flush_func_001E8F60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001E8F60 */
+/* merge_units: end cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq */
 
-/* merge_units: begin func_001E8FE0 */
+/* merge_units: begin cArray_cTreeNode_cSkaSystemPtrPtr_Empty */
 #pragma push /* merge_units */
 /* Returns whether the word at +4 is zero. */
-int func_001E8FE0(int* self)
+int cArray_cTreeNode_cSkaSystemPtrPtr_Empty(int* self)
 {
     return self[1] == 0;
 }
 static inline void merge_flush_func_001E8FE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001E8FE0 */
+/* merge_units: end cArray_cTreeNode_cSkaSystemPtrPtr_Empty */
 
 /* merge_units: begin func_001E8FF0 */
 #pragma push /* merge_units */
@@ -58,12 +58,12 @@ int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(Iter* a, Iter* b) {
     return !(a->p == b->p);
 }
 
-Iter* func_001E9010(Iter* it) {
+Iter* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(Iter* it) {
     it->p++;
     return it;
 }
 
-int func_001E9030(Word* w) {
+int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(Word* w) {
     return w->value;
 }
 
@@ -71,7 +71,7 @@ void cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2(Iter* out, PtrVec* v) {
     out->p = v->data + v->count;
 }
 
-void func_001E9060(Iter* out, PtrVec* v) {
+void cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(Iter* out, PtrVec* v) {
     out->p = v->data;
 }
 
@@ -103,15 +103,15 @@ extern int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(RIt* a, RIt* b);
 
 
 #if 0 /* merge_units */
-extern RIt* func_001E9010(RIt* it);
+extern RIt* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(RIt* it);
 #endif /* merge_units */
-#define func_001E9010(a0) ((RIt *)func_001E9010((Iter *)(a0))) /* merge_units */
+#define cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(a0) ((RIt *)cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc((Iter *)(a0))) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern RNode** func_001E9030(RIt* w);
+extern RNode** cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(RIt* w);
 #endif /* merge_units */
-#define func_001E9030(a0) ((RNode * *)func_001E9030((Word *)(a0))) /* merge_units */
+#define cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(a0) ((RNode * *)cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul((Word *)(a0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -121,28 +121,28 @@ extern void cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2(RIt* out, RVec* v);
 
 
 #if 0 /* merge_units */
-extern void func_001E9060(RIt* out, RVec* v);
+extern void cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(RIt* out, RVec* v);
 #endif /* merge_units */
-#define func_001E9060(a0, a1) (func_001E9060((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+#define cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(a0, a1) (cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern RNode** func_001E9250(RVec* v);
+extern RNode** std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2(RVec* v);
 #endif /* merge_units */
-int* func_001E9250(PtrVec* v); /* merge_units */
-#define func_001E9250(a0) ((RNode * *)func_001E9250((PtrVec *)(a0))) /* merge_units */
+int* std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2(PtrVec* v); /* merge_units */
+#define std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2(a0) ((RNode * *)std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2((PtrVec *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void func_001E9270(RIt* out, RVec* self, RIt* src);
+extern void std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2(RIt* out, RVec* self, RIt* src);
 #endif /* merge_units */
-void func_001E9270(Iter* out, void* self, Iter* src); /* merge_units */
-#define func_001E9270(a0, a1, a2) (func_001E9270((Iter *)(a0), (void *)(a1), (Iter *)(a2))) /* merge_units */
+void std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2(Iter* out, void* self, Iter* src); /* merge_units */
+#define std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2(a0, a1, a2) (std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2((Iter *)(a0), (void *)(a1), (Iter *)(a2))) /* merge_units */
 
 #if 0 /* merge_units */
-extern RNode** func_001E9280(RVec* v);
+extern RNode** std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2(RVec* v);
 #endif /* merge_units */
-int* func_001E9280(PtrVec* v); /* merge_units */
-#define func_001E9280(a0) ((RNode * *)func_001E9280((PtrVec *)(a0))) /* merge_units */
+int* std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2(PtrVec* v); /* merge_units */
+#define std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2(a0) ((RNode * *)std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2((PtrVec *)(a0))) /* merge_units */
 
 unsigned char cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(RNode* n, RNode* t);
 }
@@ -152,11 +152,11 @@ static inline bool Check(RNode* n, RNode* t) {
     if (cTreeNode_cSkaSystemPtr_HasChildren(n)) {
         bool found = 0;
         RIt it, end;
-        func_001E9060(&it, &n->children);
+        cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(&it, &n->children);
         cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2(&end, &n->children);
         while (cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(&it, &end)) {
-            if (cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(*func_001E9030(&it), t)) { found = 1; break; }
-            func_001E9010(&it);
+            if (cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(*cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(&it), t)) { found = 1; break; }
+            cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(&it);
         }
         return found;
     }
@@ -164,8 +164,8 @@ static inline bool Check(RNode* n, RNode* t) {
 }
 
 static inline bool HasKids(RVec* v) { return !(v->count == 0); }
-static inline void Begin(RIt* it, RVec* v) { RIt t; t.p = func_001E9280(v); func_001E9270(it, v, &t); }
-static inline void End(RIt* it, RVec* v) { RIt t; t.p = func_001E9250(v); func_001E9270(it, v, &t); }
+static inline void Begin(RIt* it, RVec* v) { RIt t; t.p = std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2(v); std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2(it, v, &t); }
+static inline void End(RIt* it, RVec* v) { RIt t; t.p = std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2(v); std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2(it, v, &t); }
 static inline bool NeP(RNode** a, RNode** b) { return !(a == b); }
 static inline bool Ne(RIt* a, RIt* b) { return !(a->p == b->p); }
 
@@ -194,33 +194,33 @@ extern "C" unsigned char cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(RNode* n,
 #pragma pop
 #undef cTreeNode_cSkaSystemPtr_HasChildren /* merge_units */
 #undef cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe /* merge_units */
-#undef func_001E9010 /* merge_units */
-#undef func_001E9030 /* merge_units */
+#undef cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc /* merge_units */
+#undef cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul /* merge_units */
 #undef cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2 /* merge_units */
-#undef func_001E9060 /* merge_units */
-#undef func_001E9250 /* merge_units */
-#undef func_001E9270 /* merge_units */
-#undef func_001E9280 /* merge_units */
+#undef cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2 /* merge_units */
+#undef std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2 /* merge_units */
+#undef std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2 /* merge_units */
+#undef std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2 /* merge_units */
 static inline void merge_flush_func_001E9090(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001E9090 */
 
-/* merge_units: begin func_001E9250 */
+/* merge_units: begin std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2 */
 #pragma push /* merge_units */
-int* func_001E9250(PtrVec* v) {
+int* std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2(PtrVec* v) {
     return v->data + v->count;
 }
 
-void func_001E9270(Iter* out, void* self, Iter* src) {
+void std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2(Iter* out, void* self, Iter* src) {
     out->p = src->p;
 }
 
-int* func_001E9280(PtrVec* v) {
+int* std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2(PtrVec* v) {
     return v->data;
 }
 static inline void merge_flush_func_001E9250(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001E9250 */
+/* merge_units: end std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2 */
 
 /* merge_units: begin func_001E9290 */
 #pragma push /* merge_units */

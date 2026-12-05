@@ -155,8 +155,8 @@ int cAgentData_HasSpecialBonus(AgentFAB0 *a, unsigned char i);
 int cAgentData_HadSpecialBonus(AgentFAB0 *a, unsigned char i);
 void cAgentData_GetAchievements(AgentFAB0 *a, unsigned char type, ListFAB0 *out);
 void cAgentData_GetRatings(AgentFAB0 *a, ListFAB0 *out);
-void func_00296FA0(ListFAB0 *l);
-void* func_00299360(void* l, short f);
+void std_vector_tAchievementInfo_ctor_void(ListFAB0 *l);
+void* std_vector_deleter_tAchievementInfo_dtor(void* l, short f);
 void GuiEndGameAwards_PopulateAwards(ObjFAB0 *o);
 }
 
@@ -194,7 +194,7 @@ void GuiEndGameAwards_PopulateAwards(ObjFAB0 *o)
         AgentFAB0 *agent = cGameSystem_GetAgentData(g_Game, -1);
         ListFAB0 list;
         char *key;
-        func_00296FA0(&list);
+        std_vector_tAchievementInfo_ctor_void(&list);
         list.flag = 1;
         if (HasCur(agent)) {
             CurFAB0 *cur = agent->cur;
@@ -243,7 +243,7 @@ void GuiEndGameAwards_PopulateAwards(ObjFAB0 *o)
                 AddEntry(o, x, 3, i + 0x1A, list.items[i].text);
         }
         }
-        func_00299360(&list, 0);
+        std_vector_deleter_tAchievementInfo_dtor(&list, 0);
     }
 }
 static inline void merge_flush_GuiNewParts_45FAB0(void) {} /* merge_units */

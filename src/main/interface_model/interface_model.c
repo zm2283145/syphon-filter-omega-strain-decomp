@@ -9,21 +9,21 @@
 #include "types.h"
 #include "vtable_nested_member_dtor.h"
 
-DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_cXyz_dtor, D_004E07A0, D_004E0800, func_003F3C10)
+DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_cXyz_dtor, D_004E07A0, D_004E0800, std_vector_deleter_cKeyframe_cXyz_dtor)
 static inline void merge_flush_func_003F1E40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F1E40 */
 
 /* merge_units: begin func_003F1ED0 */
 #pragma push /* merge_units */
-DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_float_dtor, D_004E07C0, D_004E0800, func_003F3B20)
+DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_float_dtor, D_004E07C0, D_004E0800, std_vector_deleter_cKeyframe_float_dtor)
 static inline void merge_flush_func_003F1ED0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F1ED0 */
 
 /* merge_units: begin func_003F1F60 */
 #pragma push /* merge_units */
-DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_tRGB_dtor, D_004E07E0, D_004E0800, func_003F3D00)
+DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_tRGB_dtor, D_004E07E0, D_004E0800, std_vector_deleter_cKeyframe_tRGB_dtor)
 static inline void merge_flush_func_003F1F60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F1F60 */
@@ -111,7 +111,7 @@ static inline void merge_flush_func_003F2300(void) {}
 #define VIFC_ASSIGN(d, s) ((d)->x = (s)->x, (d)->y = (s)->y)
 #define VIFC_COPY(d, s) ((d)->x = (s)->x, (d)->y = (s)->y)
 struct E_003F24A0 { float x, y; };
-DEFINE_VECTOR_INSERT_FILL_CSE(func_003F24A0, E_003F24A0, 0xC00000, 0x600000, D_004BE0E0, D_004BE170, 0x5C, std_swap_vectordeleterR_vectordeleterR_43, extern char D_004BE140[]; void func_003F4390(func_003F24A0_V* v);, func_003F4390(&tmp); { E_003F24A0* fp_ = tmp.data; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_004BE140, 0x64); } }, VIFC_ASSIGN, VIFC_COPY)
+DEFINE_VECTOR_INSERT_FILL_CSE(func_003F24A0, E_003F24A0, 0xC00000, 0x600000, D_004BE0E0, D_004BE170, 0x5C, std_swap_vectordeleterR_vectordeleterR_43, extern char D_004BE140[]; void std_vector_deleter_cKeyframe_float_clear(func_003F24A0_V* v);, std_vector_deleter_cKeyframe_float_clear(&tmp); { E_003F24A0* fp_ = tmp.data; if (fp_) { if (fp_) TStr_Free((char*)fp_, D_004BE140, 0x64); } }, VIFC_ASSIGN, VIFC_COPY)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003F24A0(void) {}
 #pragma pop /* merge_units */

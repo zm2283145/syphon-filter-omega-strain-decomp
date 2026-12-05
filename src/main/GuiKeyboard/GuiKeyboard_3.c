@@ -1,8 +1,38 @@
 /*
- * main/GuiKeyboard: 3 files, 00329930-003299D0
+ * main/GuiKeyboard: 4 files, 003298A0-00329930
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin GuiKeyboard_3298A0 */
+#pragma push /* merge_units */
+typedef struct { int a, b, c; } S29930;
+typedef struct { S29930 s0; int c; S29930 s1; unsigned char d; int e, f, g; } E2C;
+#if 0 /* merge_units */
+extern void cString_opAssign(S29930* dst, S29930* src);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct ShortStr; /* merge_units */
+#pragma pop /* merge_units */
+struct ShortStr* cString_opAssign(struct ShortStr* self, const struct ShortStr* src); /* merge_units */
+#define cString_opAssign(a0, a1) ((void)cString_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+void std_fill_n_Slide_int_fill_n(E2C* dst, int n, E2C* src)
+{
+    for (; n != 0; --n, ++dst) {
+        cString_opAssign(&dst->s0, &src->s0);
+        dst->c = src->c;
+        cString_opAssign(&dst->s1, &src->s1);
+        dst->d = src->d;
+        dst->e = src->e;
+        dst->f = src->f;
+        dst->g = src->g;
+    }
+}
+#undef cString_opAssign /* merge_units */
+static inline void merge_flush_GuiKeyboard_3298A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiKeyboard_3298A0 */
 
 /* merge_units: begin GuiKeyboard_329930 */
 #pragma push /* merge_units */
@@ -28,12 +58,11 @@ static inline void merge_flush_GuiKeyboard_329930(void) {} /* merge_units */
 
 /* merge_units: begin func_003299D0 */
 #pragma push /* merge_units */
-typedef struct { int a, b, c; } S29930;
-typedef struct { S29930 s0; int c; S29930 s1; unsigned char d; int e, f, g; } E2C;
 #if 0 /* merge_units */
 extern void cString_opAssign(S29930* dst, S29930* src);
 #endif /* merge_units */
 #define cString_opAssign(a0, a1) ((void)cString_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
 E2C* std_copy_backward_Slide_copy_backward(E2C* first, E2C* last, E2C* result)
 {
     while (first < last) {

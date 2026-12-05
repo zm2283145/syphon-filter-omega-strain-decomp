@@ -56,7 +56,7 @@ int func_00396A90(...);
 int cLListIterator_cSkaPlaybackGroupPtr_ctor(...);                        
 int std_list_cSkaPlaybackGroupPtr_end(...);                          
 int std_list_cSkaPlaybackGroupPtr_generic_iterator_ctor(...);                      
-int func_00396C10(...);                            
+int std_vector_deleter_cSkaPlaybackItem_dtor_2(...);                            
 int operator_delete(...);
 }
 #pragma inline_depth(10)
@@ -81,7 +81,7 @@ extern "C" int func_00396910(int arg0, long long arg1) {
                 if (temp_s1 != 0) {
                     temp_a0 = temp_s1 + 4;
                     if ((temp_a0 != 0) && (temp_a0 != 0) && (temp_a0 != 0)) {
-                        func_00396C10(temp_a0, 0);
+                        std_vector_deleter_cSkaPlaybackItem_dtor_2(temp_a0, 0);
                     }
                 }
                 cMemMan_Deallocate(0, temp_s1, "ska.icc", 0xCD);

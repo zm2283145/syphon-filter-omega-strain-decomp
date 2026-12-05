@@ -4,11 +4,11 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001B7580 */
+/* merge_units: begin cBitArray_34_ctor */
 #pragma push /* merge_units */
 #include "types.h"
 
-int func_001B7580(int a0, int a1) {
+int cBitArray_34_ctor(int a0, int a1) {
     int v0, v1;
     int cond;
 
@@ -31,9 +31,9 @@ ret:
 }
 static inline void merge_flush_func_001B7580(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001B7580 */
+/* merge_units: end cBitArray_34_ctor */
 
-/* merge_units: begin func_001B75B0 */
+/* merge_units: begin cModeSwitch_33_ctor */
 #pragma push /* merge_units */
 #include "prio_bitset.h"
 PB_DEFINE(PS_1B75B0, 2)
@@ -41,7 +41,7 @@ typedef struct { int a; int b; } Pair_1B75B0;
 typedef struct { PS_1B75B0 ps; Pair_1B75B0 q; } O_1B75B0;
 static inline int* Second_1B75B0(Pair_1B75B0* q) { return &q->b; }
 
-O_1B75B0* func_001B75B0(O_1B75B0* o, int v)
+O_1B75B0* cModeSwitch_33_ctor(O_1B75B0* o, int v)
 {
     int i;
     PS_1B75B0* p = &o->ps;
@@ -61,7 +61,7 @@ O_1B75B0* func_001B75B0(O_1B75B0* o, int v)
 }
 static inline void merge_flush_func_001B75B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001B75B0 */
+/* merge_units: end cModeSwitch_33_ctor */
 
 /* merge_units: begin func_001B78F0 */
 #pragma push /* merge_units */

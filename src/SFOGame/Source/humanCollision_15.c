@@ -59,7 +59,7 @@ struct E1EF530 { int w[4]; };
 struct V1EF530 { unsigned int cap; unsigned int count; E1EF530* data; };
 extern "C" {
 extern char D_004A0558[];
-void* opNew_uint_voidP(unsigned int size, void* p);
+void* opNew_uint_voidP(int size, void* p);
 #if 0 /* merge_units */
 void cEdgeGroup_ctor_cEdgeGroupR(void* dst, const E1EF530* src);
 #endif /* merge_units */

@@ -32,24 +32,24 @@ void std_swap_vectordeleterR_vectordeleterR_8(PtrVec* a, PtrVec* b) {
 #pragma pop /* merge_units */
 /* merge_units: end func_001BE560 */
 
-/* merge_units: begin func_001BE5A0 */
+/* merge_units: begin std_vector_deleter_cTimedEvent_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_destroy_dtor.h"
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_001BE5A0, func_001BFA20, D_0049ED38)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cTimedEvent_dtor, std_vector_deleter_cTimedEvent_clear, D_0049ED38)
 #pragma pop /* merge_units */
-/* merge_units: end func_001BE5A0 */
+/* merge_units: end std_vector_deleter_cTimedEvent_dtor */
 
-/* merge_units: begin func_001BE690 */
+/* merge_units: begin std_vector_deleter_cTargetZRotationStackSlot_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_001BE690, func_001BFA30, D_0049ED28)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cTargetZRotationStackSlot_dtor, std_vector_deleter_cTargetZRotationStackSlot_clear, D_0049ED28)
 #pragma pop /* merge_units */
-/* merge_units: end func_001BE690 */
+/* merge_units: end std_vector_deleter_cTargetZRotationStackSlot_dtor */
 
 /* merge_units: begin func_001BE780 */
 #pragma push /* merge_units */
@@ -57,6 +57,6 @@ DEFINE_VECTOR_DESTROY_DTOR_FILE(func_001BE690, func_001BFA30, D_0049ED28)
 #include "guarded_buffer_dtor.h"
 
 extern "C" { char D_0049ED18[] = "allocator.hh"; }
-DEFINE_GUARDED_BUFFER_CALL_DTOR(std_vector_deleter_tItem_dtor, func_001BFA40, D_0049ED18)
+DEFINE_GUARDED_BUFFER_CALL_DTOR(std_vector_deleter_tItem_dtor, std_vector_deleter_tItem_clear, D_0049ED18)
 #pragma pop /* merge_units */
 /* merge_units: end func_001BE780 */

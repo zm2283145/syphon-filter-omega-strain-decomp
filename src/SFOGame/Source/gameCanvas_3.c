@@ -172,17 +172,17 @@ static inline void merge_flush_GuiSound_465B50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiSound_465B50 */
 
-/* merge_units: begin func_00465BC0 */
+/* merge_units: begin cStopSoundMsg_dtor_6 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "message_two_member_dtor.h"
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_00465BC0, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_6, D_004DADF0)
 static inline void merge_flush_func_00465BC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00465BC0 */
+/* merge_units: end cStopSoundMsg_dtor_6 */
 
 /* merge_units: begin func_00465C50 */
 #pragma push /* merge_units */
@@ -248,7 +248,7 @@ static inline void merge_flush_func_00465CC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00465CC0 */
 
-/* merge_units: begin func_00465D50 */
+/* merge_units: begin TeamDelEnemy_int_int_4 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 typedef struct { unsigned char flag : 1; unsigned char rest : 7; } Bits00465D50;
@@ -261,14 +261,14 @@ extern unsigned char* D_004EE620; /* merge_units */
 
 
 /* Clear the low flag bit of slot (row, col). */
-void func_00465D50(int row, int col)
+void TeamDelEnemy_int_int_4(int row, int col)
 {
     D_004EE620[row].slots[col].flag = 0;
 }
 #undef D_004EE620 /* merge_units */
 static inline void merge_flush_func_00465D50(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00465D50 */
+/* merge_units: end TeamDelEnemy_int_int_4 */
 
 /* merge_units: begin func_00465D80 */
 #pragma push /* merge_units */
@@ -298,15 +298,15 @@ static inline void merge_flush_func_00465D80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00465D80 */
 
-/* merge_units: begin func_00465DB0 */
+/* merge_units: begin TeamEnemy_int_int_4 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #include "grid16_flag_test.h"
 
-DEFINE_GRID16_FLAG_TEST(func_00465DB0, D_004EE620)
+DEFINE_GRID16_FLAG_TEST(TeamEnemy_int_int_4, D_004EE620)
 static inline void merge_flush_func_00465DB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00465DB0 */
+/* merge_units: end TeamEnemy_int_int_4 */
 
 /* merge_units: begin func_00465E10 */
 #pragma push /* merge_units */

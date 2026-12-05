@@ -44,7 +44,7 @@ extern "C" void cGenInfoObject_Activate(void* self, int* key)
             std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);
             NetGetObject(&h, D_00497578);
             if (h->owner == NetLocalId())
-                func_00439390(NetLocalId(), D_00497578, -2);
+                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);
         }
     }
 }

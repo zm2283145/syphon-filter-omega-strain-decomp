@@ -78,12 +78,12 @@ static inline void merge_flush_func_00471C20(void) {} /* merge_units */
  */
 
 
-Word* func_00471E90(Word* dst, Word* src) {
+Word* cAssocArray_int_sMsgTypeInfo_Iterator_ctor(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
 
-void func_00471EA0(Iter* out, Tree* t) {
+void std_map_int_sMsgTypeInfo_end(Iter* out, Tree* t) {
     out->p = &t->header;
 }
 static inline void merge_flush_NetMsgThrottle_471E90(void) {} /* merge_units */

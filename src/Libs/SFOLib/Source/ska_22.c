@@ -1,16 +1,23 @@
 /*
- * main/ska: range (2 files, 003AF0C0-003AF130)
+ * Libs/SFOLib/Source/ska: 3 files, 003AF0C0-003AF170
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* headers shared by the blocks below */
+/* merge_units: begin func_003AF0C0 */
+#pragma push /* merge_units */
 #include "types.h"
 #include "ska_types.h"
 
-/* merge_units: begin func_003AF0C0 */
-#pragma push /* merge_units */
-SkaDirtyFlags* cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(SkaDirtyFlags* dst, SkaDirtyFlags* src); /* gsynth: defined below */Rel* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(Rel* r); /* gsynth: defined below */
+#if 0 /* merge_units */
+SkaDirtyFlags* cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(SkaDirtyFlags* dst, SkaDirtyFlags* src); /* gsynth: defined below */
+#endif /* merge_units */
+SkaDirtyFlags * cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(); /* merge_units */
+#if 0 /* merge_units */
+Rel* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(Rel* r); /* gsynth: defined below */
+#endif /* merge_units */
+Rel * std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(); /* merge_units */
+
 typedef struct { char b[0x50]; } AnimRegion;
 typedef struct { char b[0x10]; } AnimDirty;
 typedef struct { char b[0xC]; unsigned char valid; } AnimRelations;
@@ -21,16 +28,27 @@ typedef struct {
     int unkB0;
     AnimRelations rel;
 } AnimRoot;
+#if 0 /* merge_units */
 extern void cSkaAnimAnchor_TreeNodeData_tData_ctor(AnimRegion* dst, AnimRegion* src);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct T5; /* merge_units */
+#pragma pop /* merge_units */
+struct T5* cSkaAnimAnchor_TreeNodeData_tData_ctor(struct T5* t, const struct T5* s); /* merge_units */
+#define cSkaAnimAnchor_TreeNodeData_tData_ctor(a0, a1) ((void)cSkaAnimAnchor_TreeNodeData_tData_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 extern void cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(AnimDirty* dst, AnimDirty* src);
 #endif /* merge_units */
-#define cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(a0, a1) ((void)cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+SkaDirtyFlags * cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(AnimRelations* rel);
 #endif /* merge_units */
-#define std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(a0) ((void)std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor((void *)(a0))) /* merge_units */
+Rel * std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(); /* merge_units */
+
 
 
 /* Copies an animation root: both regions and the dirty flags; resets the relations. */
@@ -46,10 +64,9 @@ AnimRoot* cTreeNode_cSkaAnimAnchor_TreeNodeData_ctor(AnimRoot* dst, AnimRoot* sr
     rel->valid = 1;
     return dst;
 }
-#undef cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor /* merge_units */
-#undef std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003AF0C0(void) {}
+#undef cSkaAnimAnchor_TreeNodeData_tData_ctor /* merge_units */
+static inline void merge_flush_func_003AF0C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AF0C0 */
 
@@ -75,6 +92,23 @@ SkaDirtyFlags* cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(SkaDirtyFlags* dst,
     return dst;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003AF130(void) {}
+static inline void merge_flush_func_003AF130(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AF130 */
+
+/* merge_units: begin func_003AF170 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/* lq/sq quad copy written as GCC-style volatile asm; the unused `xx` reproduces retail's dead addiu */
+struct V { float x, y, z, w; V& operator=(const V& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); void* xx = this; return *this; } } __attribute__((aligned(16)));
+struct H0 { V m0; V m1; };
+struct H2 { V m0; V m1; };
+struct T5 { H0 m0; V m1; H2 m2; };
+extern "C" T5* cSkaAnimAnchor_TreeNodeData_tData_ctor(T5* t, const T5* s);
+T5* cSkaAnimAnchor_TreeNodeData_tData_ctor(T5* t, const T5* s) {
+    *t = *s;
+    return t;
+}
+static inline void merge_flush_func_003AF170(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AF170 */

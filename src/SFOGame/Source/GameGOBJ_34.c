@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002186A0 */
+/* merge_units: begin cArray_cSafePtr_cGOBJ_PopBack */
 #pragma push /* merge_units */
 /*
  * Matched functions from GameGOBJ.cc (byte-identical with the retail executable).
@@ -12,7 +12,7 @@
 
 #include "gobj_types.h"
 
-void func_002186A0(IntFloatVec* v) {
+void cArray_cSafePtr_cGOBJ_PopBack(IntFloatVec* v) {
     v->count = v->count - 1;
 }
 
@@ -26,12 +26,12 @@ IntFloat* func_002186D0(IntFloatVec* v, int i) {
     return &v->data[i];
 }
 
-int func_002186E0(IntFloatVec* v) {
+int cArray_cSafePtr_cGOBJ_Size(IntFloatVec* v) {
     return v->count;
 }
 static inline void merge_flush_func_002186A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002186A0 */
+/* merge_units: end cArray_cSafePtr_cGOBJ_PopBack */
 
 /* merge_units: begin func_002186F0 */
 #pragma push /* merge_units */
@@ -142,7 +142,7 @@ extern void* const D_004DAE90[];
 void cGOBJ_NextFrame(PathObj* o, float dt);
 void PathObj_GetPoint(PathObj* o, V* out, int i);
 void cMatrix_Copy_InvertRotTrans(M* out, M* in);
-Qt* func_002181C0(Arr* v, int i);
+Qt* std_vector_cQuaternion_opIndex_uint(Arr* v, int i);
 int func_002181D0(Arr* v);
 float* func_002181E0(Arr* v, int i);
 int func_002181F0(Arr* v);
@@ -192,8 +192,8 @@ static inline Qt* RotAt(PathObj* o, int idx)
 {
     int i = Clamp0(idx);
     Qt* q;
-    if (i < func_002181D0(&o->rots)) q = func_002181C0(&o->rots, i);
-    else q = func_002181C0(&o->rots, func_002181D0(&o->rots) - 1);
+    if (i < func_002181D0(&o->rots)) q = std_vector_cQuaternion_opIndex_uint(&o->rots, i);
+    else q = std_vector_cQuaternion_opIndex_uint(&o->rots, func_002181D0(&o->rots) - 1);
     return q;
 }
 static inline float* SegAt(PathObj* o, int idx)
@@ -219,8 +219,8 @@ extern "C" void cPathedGOBJ_ResetAndTrigger(PathObj* self)
     V pt;
     PathObj_GetPoint(self, &pt, i);
     Qt* q;
-    if (i < func_002181D0(&self->rots)) q = func_002181C0(&self->rots, i);
-    else q = func_002181C0(&self->rots, func_002181D0(&self->rots) - 1);
+    if (i < func_002181D0(&self->rots)) q = std_vector_cQuaternion_opIndex_uint(&self->rots, i);
+    else q = std_vector_cQuaternion_opIndex_uint(&self->rots, func_002181D0(&self->rots) - 1);
     Plc p(M(*q), pt);
     self->SetPlacement(&p);
     cPathedGOBJ_TransformAttached(self, MMul(p, inv), 1);

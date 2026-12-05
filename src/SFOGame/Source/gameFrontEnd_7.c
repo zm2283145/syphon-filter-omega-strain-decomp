@@ -11,7 +11,7 @@ extern char* GetMachine(void);
 extern void cMachine_InitFonts(char* g);
 extern void SetFontColors(int x);
 extern void cInterfaceManager_RemoveHogPath(char* a, char* b);
-extern void func_00413880(char* a, char* b);
+extern void cInterfaceManager_AddHogPath(char* a, char* b);
 extern void cInterfaceManager_SetHogList(char* a, char* b);
 extern void cInterfaceManager_OpenHogOfHog(char* a, char* b);
 extern void cInterfaceManager_Init(char* a);
@@ -77,7 +77,7 @@ void FrontEnd_CreateCanvas(SelfB8C0* self, int flag)
     cInterfaceManager_Init(D_00571DC0);
     cInterfaceManager_SetHogList(D_00571DC0, D_004FFB8C);
     sprintf(buf, D_004AD098, D_0048B2F8);
-    func_00413880(D_00571DC0, buf);
+    cInterfaceManager_AddHogPath(D_00571DC0, buf);
     cInterfaceManager_OpenHogOfHog(D_00571DC0, D_004AD0A8);
     cInterfaceManager_RemoveHogPath(D_00571DC0, buf);
     if (!flag) {
@@ -236,16 +236,16 @@ static inline void merge_flush_func_002CBB30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002CBB30 */
 
-/* merge_units: begin func_002CBCE0 */
+/* merge_units: begin cNextFrameMsg_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
 /* Message destructor: restore vtable, run cMessage base, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(func_002CBCE0, D_004D9160, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNextFrameMsg_dtor_2, D_004D9160, cMessage_dtor)
 static inline void merge_flush_func_002CBCE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CBCE0 */
+/* merge_units: end cNextFrameMsg_dtor_2 */
 
 /* merge_units: begin func_002CBD40 */
 #pragma push /* merge_units */
@@ -270,8 +270,8 @@ void* memset(void* d, int c, unsigned int n);
 void* memcpy(void* d, const void* s, unsigned int n);
 Agent_BD40* cGameSystem_GetAgentData(void* list, int idx);
 int cAgentData_GetStat(Agent_BD40* a, int id);
-void func_00296FA0(Rel_BD40* r);
-void* func_00299360(void* r, short f);
+void std_vector_tAchievementInfo_ctor_void(Rel_BD40* r);
+void* std_vector_deleter_tAchievementInfo_dtor(void* r, short f);
 void cAgentData_GetRatings(Agent_BD40* a, Rel_BD40* r);
 void cAgentData_GetAchievements(Agent_BD40* a, int k, Rel_BD40* r);
 void cGameFrontEnd_LobbySetAgentStats(void* self, Info_BD40* info);
@@ -304,26 +304,26 @@ extern "C" void cGameFrontEnd_LobbySetAgentStats(void* self, Info_BD40* info)
     {
         Rel_BD40 r;
         int i;
-        func_00296FA0(&r);
+        std_vector_tAchievementInfo_ctor_void(&r);
         r.own = 1;
         cAgentData_GetRatings(a, &r);
         for (i = 0; i < r.Size() && i < 24; i++) {
             if (r[i].on)
                 bits |= 1 << i;
         }
-        func_00299360(&r, 0);
+        std_vector_deleter_tAchievementInfo_dtor(&r, 0);
     }
     {
         Rel_BD40 r;
         int i;
-        func_00296FA0(&r);
+        std_vector_tAchievementInfo_ctor_void(&r);
         r.own = 1;
         cAgentData_GetAchievements(a, 0, &r);
         for (i = 0; i < r.Size() && i < 8; i++) {
             if (r[i].on)
                 bits |= 1 << (i + 24);
         }
-        func_00299360(&r, 0);
+        std_vector_deleter_tAchievementInfo_dtor(&r, 0);
     }
     info->bits = bits;
     memset(&info->app, 0, sizeof(App_BD40));

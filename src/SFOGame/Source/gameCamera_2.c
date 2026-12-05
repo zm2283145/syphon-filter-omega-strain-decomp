@@ -619,16 +619,16 @@ static inline void merge_flush_func_0017D380(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0017D380 */
 
-/* merge_units: begin func_0017D510 */
+/* merge_units: begin cSplinedMotion_cVector_IsTransitionInProgress_2 */
 #pragma push /* merge_units */
 typedef struct { char pad[0xB4]; float fB4; } A1_S;
-int func_0017D510(A1_S* o) {
+int cSplinedMotion_cVector_IsTransitionInProgress_2(A1_S* o) {
     return !(o->fB4 == 0.0f);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0017D510(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_0017D510 */
+/* merge_units: end cSplinedMotion_cVector_IsTransitionInProgress_2 */
 
 /* merge_units: begin func_0017D540 */
 #pragma push /* merge_units */

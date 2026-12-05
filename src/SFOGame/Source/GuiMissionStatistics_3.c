@@ -87,16 +87,16 @@ static inline void merge_flush_func_00350620(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00350620 */
 
-/* merge_units: begin func_00350B10 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_11 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_00350B10)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_11)
 static inline void merge_flush_func_00350B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00350B10 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_11 */
 
 /* merge_units: begin func_00350BA0 */
 #pragma push /* merge_units */

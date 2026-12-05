@@ -120,7 +120,7 @@ static inline void merge_flush_func_00298360(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma mpwc_relax on
 int std_basic_string_char_char_traits_char_c_str(int);                             
-int strncpy(signed char *, int, int);
+int strncpy(char*, int, int);
 
 void GuiCommandCenter_StoreStaticGuiState(char * arg0) {
     int var_s2;

@@ -6,6 +6,6 @@
 
 #include "types.h"
 
-void func_0033A580(char* self) {
+void std_vector_deleter_tRequirementInfo_clear_void_2(char* self) {
     *(int*)(self + 4) = 0;
 }

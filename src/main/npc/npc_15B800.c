@@ -15,7 +15,7 @@ void cNPC_v24(Unk001827A0* self, char value) {
     self->unk5D = value;
 }
 
-void func_0015B820(void) {
+void cGobjController_UpdateMotion(void) {
 }
 
 void cGobjController_CleanUpAfterTeleportationOfGobj(void) {

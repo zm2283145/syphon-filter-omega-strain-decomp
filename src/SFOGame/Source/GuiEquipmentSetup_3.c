@@ -261,7 +261,7 @@ void cArray_FixedSize_cSkaAnimEvent_7_ctor_void(Arr7T* a);
 void cArray_cTimedEvent_ctor_void(Yy* y);
 void cString16N_3_ctor_cString16NR(void* mr, StrT* s);
 void cSkaAnimCheckpoints_ctor_cSkaAnimCheckpointsR(SelT* d, SelT* s);
-void* func_001BE5A0(void* y, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* y, short f);
 
 #if 0 /* merge_units */
 void __destroy_array(void* a, void* dtor, int size, int n);
@@ -270,7 +270,7 @@ void __destroy_array(void* array, void* dtor, unsigned int size, unsigned int co
 #define __destroy_array(a0, a1, a2, a3) (__destroy_array((a0), (a1), (unsigned int)(a2), (unsigned int)(a3))) /* merge_units */
 
 
-void* func_0018A210(void* p, short f);
+void* cSkaAnimEvent_dtor(void* p, short f);
 
 void cSkaPlaybackGroupId_ctor_int(Wd* w, int a);
 void cSkaRequestStream_AnimationPacket_GetAnimationAndPlaybackGroupId(ReqT* r, int* sel, Wd* w, void* m);
@@ -396,18 +396,18 @@ static inline void Else(SelfT* self, int i, int kind, V4T* tbl, ReqT* req)
                         str.s[j] = 0;
                     }
                     ReqInit2(req, &str, &sel);
-                    func_001BE5A0(&sel.y, 0);
-                    __destroy_array(&sel.arr, (void*)func_0018A210, 8, 7);
+                    std_vector_deleter_cTimedEvent_dtor(&sel.y, 0);
+                    __destroy_array(&sel.arr, (void*)cSkaAnimEvent_dtor, 8, 7);
                     { float v = (&tbl->x)[k]; float lo = 0.0f; float hi = 1.0f; asm { max.s lo, v, lo } asm { min.s lo, lo, hi } req->f9C = lo; }
                 }
                 Motion(self->people[i], req);
                 {
                     Yy* y = &req->sel.y;
-                    if (y) { if (y) { if (y) func_001BE5A0(y, 0); } }
+                    if (y) { if (y) { if (y) std_vector_deleter_cTimedEvent_dtor(y, 0); } }
                 }
                 {
                     Arr7T* a = &req->sel.arr;
-                    if (a) __destroy_array(a, (void*)func_0018A210, 8, 7);
+                    if (a) __destroy_array(a, (void*)cSkaAnimEvent_dtor, 8, 7);
                 }
 }
 static inline void Tail(SelfT* self, int i)
@@ -797,15 +797,15 @@ static inline void merge_flush_func_002A5650(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cCAMERA_GOBJ_NextFrame_3 */
 
-/* merge_units: begin func_002A56D0 */
+/* merge_units: begin std_tree_pair_cString16N_value_compare_cAllocator_pair_find_cString16NR_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Find a name key in a tree; end() when absent. */
-DEFINE_NAME_TREE_FIND(func_002A56D0)
+DEFINE_NAME_TREE_FIND(std_tree_pair_cString16N_value_compare_cAllocator_pair_find_cString16NR_3)
 static inline void merge_flush_func_002A56D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A56D0 */
+/* merge_units: end std_tree_pair_cString16N_value_compare_cAllocator_pair_find_cString16NR_3 */
 
 /* merge_units: begin func_002A57F0 */
 #pragma push /* merge_units */
@@ -821,68 +821,68 @@ static inline void merge_flush_func_002A57F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A57F0 */
 
-/* merge_units: begin func_002A5980 */
+/* merge_units: begin std_tree_pair_cString_value_compare_find_cStringR_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Find a key in a tree; end() when absent. */
-DEFINE_TREE_FIND(func_002A5980, std_basic_string_char_char_traits_char_compare_basicstringR)
+DEFINE_TREE_FIND(std_tree_pair_cString_value_compare_find_cStringR_7, std_basic_string_char_char_traits_char_compare_basicstringR)
 static inline void merge_flush_func_002A5980(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A5980 */
+/* merge_units: end std_tree_pair_cString_value_compare_find_cStringR_7 */
 
-/* merge_units: begin func_002A5A50 */
+/* merge_units: begin std_vector_imp_cSkaSliderValue_resize_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Resize a vector of 60-byte elements. */
 DEFINE_RESIZE_ELEMENT(Elem60, 60)
 #pragma opt_common_subs off
-DEFINE_VECTOR_RESIZE(func_002A5A50, Elem60, std_vector_imp_cSkaSliderValue_insert, std_vector_imp_cSkaSliderValue_erase)
+DEFINE_VECTOR_RESIZE(std_vector_imp_cSkaSliderValue_resize_3, Elem60, std_vector_imp_cSkaSliderValue_insert, std_vector_imp_cSkaSliderValue_erase)
 #pragma opt_common_subs reset
 static inline void merge_flush_func_002A5A50(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A5A50 */
+/* merge_units: end std_vector_imp_cSkaSliderValue_resize_3 */
 
-/* merge_units: begin func_002A5AE0 */
+/* merge_units: begin std_vector_imp_cSkaSwitchValue_resize_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Resize a vector of 8-byte elements. */
 DEFINE_RESIZE_ELEMENT(Elem8, 8)
 #pragma opt_common_subs off
-DEFINE_VECTOR_RESIZE(func_002A5AE0, Elem8, std_vector_imp_cSkaSwitchValue_insert, std_vector_imp_cSkaSwitchValue_erase)
+DEFINE_VECTOR_RESIZE(std_vector_imp_cSkaSwitchValue_resize_6, Elem8, std_vector_imp_cSkaSwitchValue_insert, std_vector_imp_cSkaSwitchValue_erase)
 #pragma opt_common_subs reset
 static inline void merge_flush_func_002A5AE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A5AE0 */
+/* merge_units: end std_vector_imp_cSkaSwitchValue_resize_6 */
 
 /* merge_units: begin func_002A5B50 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_002A5B50, func_001BFA20, D_0049ED38)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(func_002A5B50, std_vector_deleter_cTimedEvent_clear, D_0049ED38)
 static inline void merge_flush_func_002A5B50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A5B50 */
 
-/* merge_units: begin func_002A5C40 */
+/* merge_units: begin std_basic_string_char_char_traits_char_compare_basicstringR_3 */
 #pragma push /* merge_units */
 /* Compare two strings. */
-DEFINE_SHORT_STRING_COMPARE(func_002A5C40)
+DEFINE_SHORT_STRING_COMPARE(std_basic_string_char_char_traits_char_compare_basicstringR_3)
 static inline void merge_flush_func_002A5C40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A5C40 */
+/* merge_units: end std_basic_string_char_char_traits_char_compare_basicstringR_3 */
 
-/* merge_units: begin func_002A5CA0 */
+/* merge_units: begin std_vector_imp_cSkaSliderValue_erase_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_erase_destroy.h"
 
 /* Erase a range from a vector of 60-byte elements. */
 DEFINE_ERASE_ELEMENT(Elem60Erase, 60)
-DEFINE_VECTOR_ERASE_DESTROY(func_002A5CA0, Elem60Erase, std_msl_copy_cSkaSliderValue_copy, cSkaSliderValue_dtor)
+DEFINE_VECTOR_ERASE_DESTROY(std_vector_imp_cSkaSliderValue_erase_6, Elem60Erase, std_msl_copy_cSkaSliderValue_copy, cSkaSliderValue_dtor)
 static inline void merge_flush_func_002A5CA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A5CA0 */
+/* merge_units: end std_vector_imp_cSkaSliderValue_erase_6 */

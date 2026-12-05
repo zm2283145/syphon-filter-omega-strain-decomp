@@ -31,17 +31,17 @@ void std_swap_vectordeleterR_vectordeleterR_10(PtrVec* a, PtrVec* b) {
 }
 
 /* clear(): count = 0. */
-void func_001BFA20(PtrVec* v) {
+void std_vector_deleter_cTimedEvent_clear(PtrVec* v) {
     v->count = 0;
 }
 
 /* clear(): count = 0. */
-void func_001BFA30(PtrVec* v) {
+void std_vector_deleter_cTargetZRotationStackSlot_clear(PtrVec* v) {
     v->count = 0;
 }
 
 /* clear(): count = 0. */
-void func_001BFA40(PtrVec* v) {
+void std_vector_deleter_tItem_clear(PtrVec* v) {
     v->count = 0;
 }
 #pragma pop /* merge_units */

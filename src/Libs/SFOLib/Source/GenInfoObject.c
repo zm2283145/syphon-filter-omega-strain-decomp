@@ -15,7 +15,7 @@ extern int NetRegisterStructure(int* table, char* name, int size);
 extern int NetRegisterRemoteObjectCallback(int table, void* a, void* b, void* c);
 extern int D_00497570;
 extern void cGenInfoObject_GenInfoCreationCallback();
-extern void func_00439390();
+extern void cGenInfoObject_GenInfoUpdateCallback();
 extern void cGenInfoObject_GenInfoDeleteCallback();
 
 static inline void Reset_38AE0(T_438AE0* r)
@@ -46,7 +46,7 @@ unsigned char cGenInfoObject_InitNet(void)
         for (i = 0; i < 55; i++, q++)
             err = NetObjectField(&db, (char*)q - (char*)base, 1, 1, 8, &prm);
         if (err == 0 && NetRegisterStructure(&D_00497570, "tGenInfoStruct", 0x1B8) == 0) {
-            NetRegisterRemoteObjectCallback(D_00497570, cGenInfoObject_GenInfoCreationCallback, func_00439390, cGenInfoObject_GenInfoDeleteCallback);
+            NetRegisterRemoteObjectCallback(D_00497570, cGenInfoObject_GenInfoCreationCallback, cGenInfoObject_GenInfoUpdateCallback, cGenInfoObject_GenInfoDeleteCallback);
             ok = 1;
         }
     }

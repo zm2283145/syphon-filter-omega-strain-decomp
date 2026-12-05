@@ -6,7 +6,7 @@ extern void cHumanTimeBasedCallback_Call();
 extern void cHumanTimeBasedCallback_dtor();
 extern void cMessage_getSOBJClassId();
 extern void cTurnOnWeaponPickupMsg_Clone();
-extern void func_001A0720();
+extern void cTurnOnWeaponPickupMsg_dtor();
 
 void *D_004DA870[8] = {
     0, 0, &cHumanTimeBasedCallback_dtor, &cCBData_IsReferencing,
@@ -14,6 +14,6 @@ void *D_004DA870[8] = {
 };
 
 void *D_004DA890[8] = {
-    0, 0, &func_001A0720, &cTurnOnWeaponPickupMsg_Clone,
+    0, 0, &cTurnOnWeaponPickupMsg_dtor, &cTurnOnWeaponPickupMsg_Clone,
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };

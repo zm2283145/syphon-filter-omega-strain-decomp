@@ -60,10 +60,10 @@ void* std_basic_string_char_char_traits_char_dtor(void* self, short deleteFlag);
 
 
 #if 0 /* merge_units */
-void func_0013A130(void* m, short f);
+void std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor_2(void* m, short f);
 #endif /* merge_units */
-void* func_0013A130(void* self, short deleteFlag); /* merge_units */
-#define func_0013A130(a0, a1) ((void)func_0013A130((a0), (a1))) /* merge_units */
+void* std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor_2(void* self, short deleteFlag); /* merge_units */
+#define std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor_2(a0, a1) ((void)std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor_2((a0), (a1))) /* merge_units */
 
 void* cSystem_dtor(void* p, short f);
 #if 0 /* merge_units */
@@ -79,7 +79,7 @@ extern "C" O_00135AD0* cLosManager_cCollisionModelList_Game_dtor(O_00135AD0* sel
         self->vt = ((char*)((char*)D_004D90A0));
         if (self->m3C) std_basic_string_char_char_traits_char_dtor(self->m3C, 0);
         if (self->m30) std_basic_string_char_char_traits_char_dtor(self->m30, 0);
-        if (self->m20) { if (self->m20) { if (self->m20) func_0013A130(self->m20, 0); } }
+        if (self->m20) { if (self->m20) { if (self->m20) std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor_2(self->m20, 0); } }
         cSystem_dtor(self, 0);
         if (del > 0) operator_delete(self);
     }
@@ -87,7 +87,7 @@ extern "C" O_00135AD0* cLosManager_cCollisionModelList_Game_dtor(O_00135AD0* sel
 }
 void * const D_004D90A0[16] = { (void*)0x0, (void*)0x0, (void*)cLosManager_cCollisionModelList_Game_dtor, (void*)cLosManager_cCollisionModelList_Game_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
 #undef std_basic_string_char_char_traits_char_dtor /* merge_units */
-#undef func_0013A130 /* merge_units */
+#undef std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor_2 /* merge_units */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_00135AD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -120,15 +120,15 @@ static inline void merge_flush_func_00135B90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00135B90 */
 
-/* merge_units: begin func_00135C10 */
+/* merge_units: begin std_list_cTremorObjPtr_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy an object list: erase all nodes, optionally delete. */
-DEFINE_OBJ_LIST_DTOR(func_00135C10)
+DEFINE_OBJ_LIST_DTOR(std_list_cTremorObjPtr_dtor)
 static inline void merge_flush_func_00135C10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00135C10 */
+/* merge_units: end std_list_cTremorObjPtr_dtor */
 
 /* merge_units: begin func_00135C90 */
 #pragma push /* merge_units */
@@ -267,7 +267,7 @@ static inline void merge_flush_func_00135F50(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the member destructor. */
-DEFINE_MEMBER_DTOR_CHAIN(func_00135FB0, func_0013A130)
+DEFINE_MEMBER_DTOR_CHAIN(func_00135FB0, std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor_2)
 static inline void merge_flush_func_00135FB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00135FB0 */

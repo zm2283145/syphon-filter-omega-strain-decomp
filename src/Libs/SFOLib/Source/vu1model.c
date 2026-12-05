@@ -274,7 +274,7 @@ static inline void merge_flush_func_003767E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003767E0 */
 
-/* merge_units: begin func_00376930 */
+/* merge_units: begin cVU1Model_FreeAnimTextures */
 #pragma push /* merge_units */
 #include "types.h"
 #pragma push
@@ -304,7 +304,7 @@ static inline void Rel376930(void* p, int line)
     AllocGuard g;
     cMemMan_Deallocate(0, p, "vu1model.cc", line);
 }
-extern "C" void func_00376930(S376930* s)
+extern "C" void cVU1Model_FreeAnimTextures(S376930* s)
 {
     if (s->arr) {
         int i;
@@ -323,7 +323,7 @@ extern "C" void func_00376930(S376930* s)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00376930(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00376930 */
+/* merge_units: end cVU1Model_FreeAnimTextures */
 
 /* merge_units: begin func_00376AD0 */
 #pragma push /* merge_units */
@@ -818,9 +818,9 @@ extern void* g_TextureMgr;
 void cLightMan_RemoveSceneLightRef(void* mgr, void* light, void* owner);
 void cTexMan_RemoveTexture(void* mgr, int id, int f);
 #if 0 /* merge_units */
-void func_00376930(M377780* m);
+void cVU1Model_FreeAnimTextures(M377780* m);
 #endif /* merge_units */
-#define func_00376930(a0) (func_00376930((S376930 *)(a0))) /* merge_units */
+#define cVU1Model_FreeAnimTextures(a0) (cVU1Model_FreeAnimTextures((S376930 *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
@@ -853,13 +853,13 @@ extern "C" void cVU1Model_Unload(M377780* m)
         Rel377780(m->ids, 0x122);
         m->ids = 0;
     }
-    func_00376930(m);
+    cVU1Model_FreeAnimTextures(m);
     m->loaded = 0;
     m->h = 0;
 }
 #undef D_004BC170 /* merge_units */
 #undef g_TextureMgr /* merge_units */
-#undef func_00376930 /* merge_units */
+#undef cVU1Model_FreeAnimTextures /* merge_units */
 static inline void merge_flush_func_00377780(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00377780 */

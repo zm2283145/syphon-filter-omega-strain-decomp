@@ -16,16 +16,16 @@ DEFINE_DIRECT_BASE_DTOR(std_vector_imp_SelectElem_dtor, std_vector_deleter_Selec
 #pragma pop /* merge_units */
 /* merge_units: end func_002AD0A0 */
 
-/* merge_units: begin func_002AD100 */
+/* merge_units: begin String_Dtor_8 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "stream_string_dtor.h"
 
 /* Destroy a string holder: free heap storage, optionally delete. */
-DEFINE_STREAM_STRING_DTOR(func_002AD100)
+DEFINE_STREAM_STRING_DTOR(String_Dtor_8)
 #pragma pop /* merge_units */
-/* merge_units: end func_002AD100 */
+/* merge_units: end String_Dtor_8 */
 
 /* merge_units: begin func_002AD1F0 */
 #pragma push /* merge_units */

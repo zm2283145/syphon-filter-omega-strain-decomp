@@ -402,7 +402,7 @@ extern void cFileMan_Close(void*);
 extern void* cMemMan_Allocate(int, int, char*, int);
 extern char D_004BCCF8[];
 extern unsigned int strlen(const char*);
-extern void Libc_Strcpy(char*, char*);
+extern void Libc_Strcpy(char*, const char*);
 extern void std_list_cSkeletonDataBankEntryPtr_push_back(void*, N3A9**);
 }
 extern "C" void cSkeletonDataBank_AddSkeletonData_charP_cFileManR(int* out, void* list, char* name, void* file) {

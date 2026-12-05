@@ -62,7 +62,7 @@ int end[1];
 
 /* merge_units: begin func_0032D7E0 */
 #pragma push /* merge_units */
-extern int strlen(char*);
+extern int strlen(const char*);
 #pragma opt_rotateloops off
 char* func_0032D7E0(char* s) {
     int n;

@@ -100,7 +100,7 @@ char* cArray_tQuip_opIndex(Vec12* v, int i) {
     return v->data + i * 12;
 }
 
-int func_00461240(Vec12* v) {
+int cArray_tQuip_Size(Vec12* v) {
     return v->count;
 }
 

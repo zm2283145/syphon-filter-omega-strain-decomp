@@ -37,8 +37,8 @@ void* SFOLobbyList_dtor(void* l, short flags);
 void* SFOLobbyList_GetSlot(List_D390* l, int i);
 int SFOLobby_ServerScreenStart(int n, int (*cb)(void), List_D390* l);
 char* cSFOini_GetKeyValue(char* key);
-int String_CompareNoCase(char* a, char* b);
-char* func_002CA0E0(Fe_D390* fe);
+int String_CompareNoCase(const char* a, const char* b);
+char* cGameFrontEnd_LobbyGetUniverseName_void(Fe_D390* fe);
 void func_002CA100(Fe_D390* fe, char* s);
 void cGameFrontEnd_LobbyStartAccountScreen(Fe_D390* fe);
 int SFOLobby_ConnectUniverse(int n, int i);
@@ -129,7 +129,7 @@ extern "C" void GuiOnlineConnect_DnasRetry(O_D390* o)
         bool any;
         int ok;
         any = String_CompareNoCase(cSFOini_GetKeyValue(D_004AABF8), D_004AAC08) == 0;
-        cur = func_002CA0E0(D_004FFC04);
+        cur = cGameFrontEnd_LobbyGetUniverseName_void(D_004FFC04);
         found = -1;
         for (i = 0; i < o->lst.count; i++) {
             e = (char*)SFOLobbyList_GetSlot(&o->lst, i);

@@ -324,7 +324,7 @@ extern char D_004AACC8[];
 extern char D_004AACD8[];
 extern char D_004AACE8[];
 extern char* nGlobalization_GetString_charP(char* key);
-extern void Libc_Strcpy(char* d, char* s);
+extern void Libc_Strcpy(char* d, const char* s);
 extern int sprintf(char* d, const char* f, ...);
 void GetDNASErrorStrings(int err, char* title, char* body, char* extra)
 {
@@ -372,7 +372,7 @@ static inline void merge_flush_func_0029F500(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0029F500 */
 
-/* merge_units: begin func_0029F530 */
+/* merge_units: begin std_basic_string_char_char_traits_char_ctor_charP_4 */
 #pragma push /* merge_units */
 typedef struct { char unused; } Alloc0029F530; /* empty allocator object passed by value */
 typedef struct { int w0, w4, w8; } Str0029F530;
@@ -380,7 +380,7 @@ extern int strlen(const char* s);
 extern void std_basic_string_char_char_traits_char_reserve(Str0029F530* str, int n);
 extern void std_basic_string_char_char_traits_char_do_replace(Str0029F530* str, int pos, int count, const char* first, const char* last, Alloc0029F530 alloc);
 /* Construct a string from a C string. */
-Str0029F530* func_0029F530(Str0029F530* str, const char* s)
+Str0029F530* std_basic_string_char_char_traits_char_ctor_charP_4(Str0029F530* str, const char* s)
 {
     Alloc0029F530 alloc;
     int n;
@@ -394,9 +394,9 @@ Str0029F530* func_0029F530(Str0029F530* str, const char* s)
 }
 static inline void merge_flush_func_0029F530(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0029F530 */
+/* merge_units: end std_basic_string_char_char_traits_char_ctor_charP_4 */
 
-/* merge_units: begin func_0029F5B0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_append_charP_3 */
 #pragma push /* merge_units */
 /* Short-string-optimized string: bit 0 of the first word selects the long form. */
 typedef union String {
@@ -415,7 +415,7 @@ typedef union String {
 extern void std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR(String*, int, int, int);
 
 /* Calls std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR(str, size(str), 0, arg). */
-void func_0029F5B0(String* str, int arg) {
+void std_basic_string_char_char_traits_char_append_charP_3(String* str, int arg) {
     int size;
     if (str->l.cap & 1) {
         size = str->l.size;
@@ -426,7 +426,7 @@ void func_0029F5B0(String* str, int arg) {
 }
 static inline void merge_flush_func_0029F5B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0029F5B0 */
+/* merge_units: end std_basic_string_char_char_traits_char_append_charP_3 */
 
 /* merge_units: begin func_0029F5E0 */
 #pragma push /* merge_units */

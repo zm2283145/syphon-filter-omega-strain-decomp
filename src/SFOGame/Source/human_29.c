@@ -50,9 +50,9 @@ static inline void merge_flush_func_0018A890(void) {} /* merge_units */
 /* merge_units: begin func_0018A8C0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-Rel* func_0018A8F0(Rel* r); /* gsynth: defined below */
+Rel* std_vector_imp_cTimedEvent_ctor_void(Rel* r); /* gsynth: defined below */
 #endif /* merge_units */
-Rel * func_0018A8F0(); /* merge_units */
+Rel * std_vector_imp_cTimedEvent_ctor_void(); /* merge_units */
 
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -62,15 +62,15 @@ Rel * func_0018A8F0(); /* merge_units */
 
 
 #if 0 /* merge_units */
-extern Rel* func_0018A8F0(Rel*);
+extern Rel* std_vector_imp_cTimedEvent_ctor_void(Rel*);
 #endif /* merge_units */
-Rel * func_0018A8F0(); /* merge_units */
+Rel * std_vector_imp_cTimedEvent_ctor_void(); /* merge_units */
 
 
 
 /* Clear the three words and set the byte at +0x0C. */
 Rel* cArray_cTimedEvent_ctor_void(Rel* r) {
-    func_0018A8F0(r);
+    std_vector_imp_cTimedEvent_ctor_void(r);
     *((char*)r + 12) = 1;
     return r;
 }
@@ -79,18 +79,18 @@ static inline void merge_flush_func_0018A8C0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_0018A8C0 */
 
-/* merge_units: begin func_0018A8F0 */
+/* merge_units: begin std_vector_imp_cTimedEvent_ctor_void */
 #pragma push /* merge_units */
 /* Array constructor helper: (array, ctor, dtor, element size, count). */
 extern void* __construct_array(void*, void*, void*, int, int);
-extern int func_0018A210(int, int);
+extern int cSkaAnimEvent_dtor(int, int);
 #if 0 /* merge_units */
 extern int* cSkaAnimEvent_ctor_void(int*);
 #endif /* merge_units */
 #define cSkaAnimEvent_ctor_void(a0) (cSkaAnimEvent_ctor_void((a0))) /* merge_units */
 
 
-Rel* func_0018A8F0(Rel* r) {
+Rel* std_vector_imp_cTimedEvent_ctor_void(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -99,14 +99,14 @@ Rel* func_0018A8F0(Rel* r) {
 
 /* Construct an array of seven 8-byte pairs. */
 void* cArray_FixedSize_cSkaAnimEvent_7_ctor_void(void* array) {
-    __construct_array(array, cSkaAnimEvent_ctor_void, func_0018A210, 8, 7);
+    __construct_array(array, cSkaAnimEvent_ctor_void, cSkaAnimEvent_dtor, 8, 7);
     return array;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0018A8F0(void) {}
 #undef cSkaAnimEvent_ctor_void /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0018A8F0 */
+/* merge_units: end std_vector_imp_cTimedEvent_ctor_void */
 
 /* merge_units: begin func_0018A950 */
 #pragma push /* merge_units */
@@ -409,12 +409,12 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_L* s);
 float func_0018A2C0(const Sel_L* s);
 void cSkaRequestStream_AddRequest(void* ctl, void* id, SkaInstruction_L mode, void* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void* func_001BE5A0(void* p, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
 #if 0 /* merge_units */
-void* func_0018A210(void* p, short f);
+void* cSkaAnimEvent_dtor(void* p, short f);
 #endif /* merge_units */
-#define func_0018A210(a0, a1) ((void)func_0018A210((int)(a0), (a1))) /* merge_units */
+#define cSkaAnimEvent_dtor(a0, a1) ((void)cSkaAnimEvent_dtor((int)(a0), (a1))) /* merge_units */
 
 X_L* cSkaAnimCheckpoints_ScheduleEvent(X_L* x, Range_L* r, int a, void* b);
 void* func_0018C6A0(Sys_L* s);
@@ -483,7 +483,7 @@ static inline float Recip_L(float v) { float r; if (v != 0.0f) r = 1.0f / v; els
 static inline X_L* XInit_L(X_L* x) { X_L* px = x; px->kind = 0; cArray_FixedSize_cSkaAnimEvent_7_ctor_void(px->pairs); cArray_cTimedEvent_ctor_void(px->tail); return px; }
 
 
-static inline void XDtor_L(X_L* x) { func_001BE5A0(x->tail, 0); __destroy_array(x->pairs, (void*)func_0018A210, 8, 7); }
+static inline void XDtor_L(X_L* x) { std_vector_deleter_cTimedEvent_dtor(x->tail, 0); __destroy_array(x->pairs, (void*)cSkaAnimEvent_dtor, 8, 7); }
 
 
 
@@ -1108,9 +1108,9 @@ static inline int FindAnchorB_L(Act_L* actor, Name_L* key)
 static inline void XDtorN2_L(X_L* p) {
     void* t = p->tail;
     Pair_L* q;
-    if (t) { if (t) { if (t) func_001BE5A0(t, 0); } }
+    if (t) { if (t) { if (t) std_vector_deleter_cTimedEvent_dtor(t, 0); } }
     q = p->pairs;
-    if (q) __destroy_array(q, (void*)func_0018A210, 8, 7);
+    if (q) __destroy_array(q, (void*)cSkaAnimEvent_dtor, 8, 7);
 }
 
 static inline bool NotG_L(Act_L* a) { return !a->b2E; }
@@ -1452,7 +1452,7 @@ typedef char PacketInstructionOffset[((unsigned int)&((Sel_L*)0)->f48)==72?1:-1]
 #undef cArray_FixedSize_cSkaAnimEvent_7_ctor_void /* merge_units */
 #undef cArray_cTimedEvent_ctor_void /* merge_units */
 #undef cString16N_3_ctor_void /* merge_units */
-#undef func_0018A210 /* merge_units */
+#undef cSkaAnimEvent_dtor /* merge_units */
 static inline void merge_flush_func_0018A950(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0018A950 */

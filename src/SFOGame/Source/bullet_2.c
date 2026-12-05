@@ -852,8 +852,8 @@ extern "C" {
 extern int D_00504038;
 void* cParticle_ctor(void* p, int id, Mtx* m, float scale);
 void cVector_opAssign(void* d, const void* s);
-void cCollisionModel_FaceProperties_opAssign(void* d, const void* s);
-void cCollisionModel_FaceLocator_opAssign(void* d, const void* s);
+void cCollisionModel_FaceProperties_opAssign(void* d, void* s);
+void cCollisionModel_FaceLocator_opAssign(void* d, void* s);
 void cBullet_InitBullet(Bullet_00277AA0* b, Req* r);
 }
 static inline const int& IdOf(Tracked* p) { if (p) return p->serial; int m = -1; return m; }

@@ -123,13 +123,13 @@ void std_vector_FuncDefPtr_push_back(void*, Scr_D2D0**);
 int** cArray_intPtr_opIndex_int(PVec_D2D0*, int);
 void std_tree_pair_int_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR_2(Map_D2D0*, const Cmp_D2D0&, const Al_D2D0&);
 RIt_D2D0 std_tree_pair_int_value_compare_cAllocator_pair_find_intR(Map_D2D0*, int*);
-RIt_D2D0 func_003DD770(Map_D2D0*);
-void func_003DD760(CIt_D2D0*, RIt_D2D0*);
-char* func_003E2DA0(Map_D2D0*, int*);
+RIt_D2D0 std_map_int_cArray_FuncDefPtrPtr_cAllocator_pair_end(Map_D2D0*);
+void cAssocArray_int_cArray_FuncDefPtrPtr_Iterator_ctor(CIt_D2D0*, RIt_D2D0*);
+char* std_tree_pair_int_value_compare_cAllocator_pair_find_or_insert_intR(Map_D2D0*, int*);
 void std_vector_FuncDefPtr_ctor(Lst_D2D0*);
 }
 
-static inline void End_D2D0(CIt_D2D0* e, Map_D2D0* m) { func_003DD760(e, &func_003DD770(m)); }
+static inline void End_D2D0(CIt_D2D0* e, Map_D2D0* m) { cAssocArray_int_cArray_FuncDefPtrPtr_Iterator_ctor(e, &std_map_int_cArray_FuncDefPtrPtr_cAllocator_pair_end(m)); }
 static inline int* Tab_Push(Mgr_D2D0* tab, int v)
 {
     if ((unsigned int)tab->count < 5000) {
@@ -205,7 +205,7 @@ extern "C" Scr_D2D0* cScriptInterpreter_considerFunc(Mgr_D2D0* tab, Def_D2D0* de
                 End_D2D0(&e, tab->map);
                 if (it.p == e.p) {
                     Lst_D2D0* l;
-                    Lst_D2D0** slot = (Lst_D2D0**)(func_003E2DA0(tab->map, &key) + 4);
+                    Lst_D2D0** slot = (Lst_D2D0**)(std_tree_pair_int_value_compare_cAllocator_pair_find_or_insert_intR(tab->map, &key) + 4);
                     {
                         AllocGuard g;
                         l = (Lst_D2D0*)cMemMan_Allocate(0, 0x10, D_004BD4C0, 0xAFF);

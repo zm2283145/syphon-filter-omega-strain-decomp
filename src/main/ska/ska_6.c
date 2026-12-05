@@ -70,7 +70,7 @@ void cString4_opAssign(Elem_3B81B0* dst, const Elem_3B81B0* src);
 
 
 #if 0 /* merge_units */
-void cSkaAnimAnchor_opAssign(void* dst, const void* src);
+void cSkaAnimAnchor_opAssign(void* dst, void* src);
 #endif /* merge_units */
 #define cSkaAnimAnchor_opAssign(a0, a1) (cSkaAnimAnchor_opAssign((a0), (void *)(a1))) /* merge_units */
 
@@ -104,7 +104,7 @@ struct V003B8230 { unsigned int cap; unsigned int count; E003B8230* data; };
 extern "C" {
 extern char D_004BCE80[];
 extern char D_004BCFB8[];
-void* opNew_uint_voidP(unsigned int size, void* p);
+void* opNew_uint_voidP(int size, void* p);
 void cSkaAnimAnchorListEntry_ctor(void* dst, const E003B8230* src);
 #if 0 /* merge_units */
 void std_swap_vectordeleterR_vectordeleterR_41(V003B8230* a, V003B8230* b);
@@ -290,7 +290,7 @@ extern void std_deque_deleter_cSkaSystem_Request_clear(Deq_3B87A0*);
 
 
 extern void* std_deque_deleter_common_cSkaSystem_Request_front(Deq_3B87A0*);
-extern void* func_00397400(void*, short);
+extern void* cSkaSystem_Request_dtor(void*, short);
 #if 0 /* merge_units */
 extern void _cdeque_deleter_int_1_pop_front(Deq_3B87A0*);
 #endif /* merge_units */
@@ -301,7 +301,7 @@ void std_deque_deleter_cSkaSystem_Request_pop_front(Deq_3B87A0* self) {
     if (self->size == 1) {
         std_deque_deleter_cSkaSystem_Request_clear(self);
     } else {
-        func_00397400(std_deque_deleter_common_cSkaSystem_Request_front(self), -1);
+        cSkaSystem_Request_dtor(std_deque_deleter_common_cSkaSystem_Request_front(self), -1);
         self->size--;
         self->pos++;
         while (self->pos >= 0x10) {

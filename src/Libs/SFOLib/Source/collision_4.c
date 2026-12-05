@@ -347,7 +347,7 @@ V* cCollisionFace_Vertex(CT* t, int i);
 void cVector_opSub(V* out, const V* a, const V* b);
 int CheckPotentiallyStoppedByTaperingSpace(V* a, V* b, VecRecordList* l);
 void cBox_Empty(Box* b);
-void cBox_Include(Box* b, V* v);
+void cBox_Include(Box* b, const V* v);
 void cVector_opAdd(V* out, V* a, V* b);
 void cBox_Grow(Box* b, float r);
 int std_vector_imp_cVector_insert(VecRecordList* list, V* pos, int n, V* value);

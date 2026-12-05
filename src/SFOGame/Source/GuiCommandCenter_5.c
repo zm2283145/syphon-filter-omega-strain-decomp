@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct { char pad[0x98]; void* a98; void* a9C; } S294B20;
-extern void Libc_Strcpy(char* dst, char* src);
-extern char* strchr(char* s, int c);
+extern void Libc_Strcpy(char* dst, const char* src);
+extern char* strchr(const char* s, int c);
 extern void GuiTextWidget_SetText(void* w, char* text, int f);
 #pragma bool off
 static inline int IsZero294B20(int c) { return (c != 0) ^ 1; }
@@ -85,7 +85,7 @@ void GuiTextWidget_SetText(void* w, char* s, int a);
 #define GuiTextWidget_SetText(a0, a1, a2) (GuiTextWidget_SetText((a0), (a1), (a2))) /* merge_units */
 
 
-char* strncpy(char* d, const char* s, int n);
+char* strncpy(char* d, const char* s, unsigned int n);
 char* nGlobalization_GetString_charP(char* key);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_00294C60* s, const char* c);
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str12_00294C60* d, Str_00294C60* s);
@@ -314,7 +314,7 @@ typedef struct {
 extern char g_Game;
 int cGameSystem_GetAgentData(void*, int);
 int HasBonusLevel__10cAgentDataF1(int, __int128);
-__int128 nGlobalization_MakeTag(char*);
+__int128 nGlobalization_MakeTag(const char*);
 
 int GuiCommandCenter_GetDefaultButton(Self_52C0* self) {
     int idx;

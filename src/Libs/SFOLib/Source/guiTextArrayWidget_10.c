@@ -27,12 +27,12 @@ DEFINE_GUARDED_DESTROY_RELEASE(opDelete_tTextElementP_int_bool_charP_etc, String
 #pragma pop /* merge_units */
 /* merge_units: end func_00428110 */
 
-/* merge_units: begin func_004281F0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_004281F0)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_4)
 #pragma pop /* merge_units */
-/* merge_units: end func_004281F0 */
+/* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_4 */

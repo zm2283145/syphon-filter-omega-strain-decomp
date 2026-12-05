@@ -9,7 +9,7 @@ typedef struct { long magic; char pad08[0x10]; unsigned char state; char pad19[3
 extern unsigned short D_004E1D4C;
 extern void *(*D_004E1D34)(int n, int size);
 extern int func_00322E60(int);
-extern int func_00323248(void);
+extern int getVuFftMode(void);
 extern int NellyInitDecodeSase3200(void *p);
 extern int nciFreeDecodeSase3200(H321 **pp);
 extern int printf(const char *fmt, ...);
@@ -31,7 +31,7 @@ int nciInitDecodeSase3200(H321 **pp)
     h = D_004E1D34(1, 0x38);
     if (h == 0) return 0x1770;
 *pp = h; h->state = 11; h->magic = 0xFACE;
-    if (func_00323248() == 3) {
+    if (getVuFftMode() == 3) {
         h->buf30 = D_004E1D34(0x1000, 1);
         if (h->buf30 == 0) return 0x1770;
         h->buf34 = D_004E1D34(0x1000, 1);

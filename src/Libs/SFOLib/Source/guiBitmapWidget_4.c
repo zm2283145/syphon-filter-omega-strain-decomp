@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0043D620 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_15 */
 #pragma push /* merge_units */
 #include "types.h"
 
@@ -24,7 +24,7 @@ typedef struct { char unused; } Allocator; /* empty allocator object passed by v
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
 
 /* Assigns the range [first, last) to the string (replaces the whole contents). */
-void* func_0043D620(SsoString* str, const char* first, const char* last)
+void* std_basic_string_char_char_traits_char_assign_charP_charP_intP_15(SsoString* str, const char* first, const char* last)
 {
     Allocator alloc;
     int len;
@@ -36,7 +36,7 @@ void* func_0043D620(SsoString* str, const char* first, const char* last)
 }
 static inline void merge_flush_func_0043D620(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0043D620 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_15 */
 
 /* merge_units: begin func_0043D670 */
 #pragma push /* merge_units */

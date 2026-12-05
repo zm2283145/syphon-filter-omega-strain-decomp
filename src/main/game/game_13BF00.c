@@ -68,7 +68,7 @@ void* std_basic_string_char_char_traits_char_assign_charP_charP_intP(SsoString* 
 #include "alloc_guard.h"
 struct N_0013C030 { N_0013C030* left; N_0013C030* right; int f8; char val[4]; };
 extern "C" {
-void cMemMan_Deallocate(int pool, void* p, const char* file, int line);
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 }
 extern "C" void std_tree_pair_cString_value_compare_destroy_nodeP_2(void* t, N_0013C030* n)
 {

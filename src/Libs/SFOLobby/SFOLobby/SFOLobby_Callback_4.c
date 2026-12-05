@@ -12,14 +12,14 @@
 #pragma cplusplus on
 extern "C" {
 int Libc_Strcpy(char *, char *);
-int Libc_Sscanf(char *, char *, ...);
+int Libc_Sscanf(const char*, const char*, ...);
 void SFOLobbyList_SetBusy(char *, int);
 void SFOLobbyList_CopyListFrom(int, char *);
 int SFOLobbyList_Append(char *, void *);
 int SFOLobby_IgnoreCallbacks();
 void SFOLobby_RefreshAgentData(char *, int, char *, int, int);
-void *memset(void *, int, int);
-unsigned int strlen(char *);
+void *memset(void*, int, unsigned int);
+unsigned int strlen(const char*);
 extern char D_004C0CF0[];
 extern char *D_00585E60;
 }

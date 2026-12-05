@@ -109,7 +109,7 @@ static inline void merge_flush_func_00393C50(void) {}
 /* merge_units: begin func_00393CC0 */
 #pragma push /* merge_units */
 extern Quad4Ext* std_deque_cSkaSystem_Request_ctor(Quad4Ext* q);
-extern Quad4Ext* func_00393D40(Quad4Ext* q);
+extern Quad4Ext* std_deque_deleter_cSkaSystem_Request_ctor(Quad4Ext* q);
 extern Quad4* cdeque_cSkaSystem_RequestPtr_ctor(Quad4* q);
 
 Rel* std_vector_imp_cSkaSliderValue_ctor(Rel* r) {
@@ -125,11 +125,11 @@ Quad4Ext* func_00393CE0(Quad4Ext* q) {
 }
 
 Quad4Ext* std_deque_cSkaSystem_Request_ctor(Quad4Ext* q) {
-    func_00393D40(q);
+    std_deque_deleter_cSkaSystem_Request_ctor(q);
     return q;
 }
 
-Quad4Ext* func_00393D40(Quad4Ext* q) {
+Quad4Ext* std_deque_deleter_cSkaSystem_Request_ctor(Quad4Ext* q) {
     cdeque_cSkaSystem_RequestPtr_ctor(&q->q);
     q->unk10 = 0;
     q->unk14 = 0;

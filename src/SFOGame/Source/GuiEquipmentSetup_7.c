@@ -25,7 +25,7 @@ static inline void merge_flush_func_002A3B80(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_002A3B80 */
 
-/* merge_units: begin func_002A3BA0 */
+/* merge_units: begin cAssocArray_int_cSafePtr_cGOBJ_Size */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -36,7 +36,7 @@ static inline void merge_flush_func_002A3B80(void) {}
 
 extern int GuiWidget_onWake(GuiEquipmentSetup* self);
 
-int func_002A3BA0(char* self) {
+int cAssocArray_int_cSafePtr_cGOBJ_Size(char* self) {
     return *(int*)(self + 0);
 }
 
@@ -51,7 +51,7 @@ int GuiEquipmentSetup_Wake(GuiEquipmentSetup* self) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002A3BA0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_002A3BA0 */
+/* merge_units: end cAssocArray_int_cSafePtr_cGOBJ_Size */
 
 /* merge_units: begin func_002A3BF0 */
 #pragma push /* merge_units */

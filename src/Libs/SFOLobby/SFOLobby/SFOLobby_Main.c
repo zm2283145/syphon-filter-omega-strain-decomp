@@ -16,7 +16,7 @@ extern int D_00497770;
 extern char D_004C0FA0[];
 extern char D_004C0FA8[];
 #if 0 /* merge_units */
-extern void Libc_Strcpy(char*, char*);
+extern void Libc_Strcpy(char*, const char*);
 #endif /* merge_units */
 int Libc_Strcpy(char*, char*); /* merge_units */
 #define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (a1))) /* merge_units */
@@ -88,7 +88,7 @@ static inline void merge_flush_func_00451BE0(void) {} /* merge_units */
 int Libc_Strcpy(char*, char*);
 int SFOLobby_GetMillisecs(void);
 int MediusGetChannelInfo(void*, void*);
-void* memset(void*, int, int);
+void* memset(void*, int, unsigned int);
 extern int D_00497890;
 extern char D_004C0FB0[];
 extern char SFOLobby_Callback_ChannelInfo;
@@ -247,7 +247,7 @@ static inline void merge_flush_func_00451ED0(void) {} /* merge_units */
 #pragma push /* merge_units */
 int MediusJoinChannel(void*, void*);
 int MediusConnect(void*, void*);
-void* memcpy(void*, const void*, int);
+void* memcpy(void*, const void*, unsigned int);
 extern int D_00497728;
 extern int D_00497740;
 extern int D_00497910;

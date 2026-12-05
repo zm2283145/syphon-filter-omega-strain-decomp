@@ -266,15 +266,15 @@ DEFINE_STRING_REPLACE_RANGE(func_00353930, D_004BAFA0, D_004BAFC0, D_0049ADE0, 0
 #pragma pop /* merge_units */
 /* merge_units: end func_00353930 */
 
-/* merge_units: begin func_00353E20 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_8 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_00353E20)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_8)
 #pragma pop /* merge_units */
-/* merge_units: end func_00353E20 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_8 */
 
 /* merge_units: begin func_00353EB0 */
 #pragma push /* merge_units */

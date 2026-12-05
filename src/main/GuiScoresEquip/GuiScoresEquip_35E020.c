@@ -80,14 +80,14 @@ static inline void merge_flush_func_0035E1C0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_0035E1C0 */
 
-/* merge_units: begin func_0035E350 */
+/* merge_units: begin std_tree_pair_cString_value_compare_find_cStringR_8 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Find a key in a tree; end() when absent. */
-DEFINE_TREE_FIND(func_0035E350, std_basic_string_char_char_traits_char_compare_basicstringR)
+DEFINE_TREE_FIND(std_tree_pair_cString_value_compare_find_cStringR_8, std_basic_string_char_char_traits_char_compare_basicstringR)
 #pragma pop /* merge_units */
-/* merge_units: end func_0035E350 */
+/* merge_units: end std_tree_pair_cString_value_compare_find_cStringR_8 */
 
 /* merge_units: begin func_0035E420 */
 #pragma push /* merge_units */
@@ -101,30 +101,30 @@ DEFINE_VECTOR_RESIZE(ChannelVector_Resize_35E420, Elem60, std_vector_imp_cSkaSli
 #pragma pop /* merge_units */
 /* merge_units: end func_0035E420 */
 
-/* merge_units: begin func_0035E4B0 */
+/* merge_units: begin std_vector_imp_cSkaSwitchValue_resize_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Resize a vector of 8-byte elements. */
 DEFINE_RESIZE_ELEMENT(Elem8, 8)
 #pragma opt_common_subs off
-DEFINE_VECTOR_RESIZE(func_0035E4B0, Elem8, std_vector_imp_cSkaSwitchValue_insert, std_vector_imp_cSkaSwitchValue_erase)
+DEFINE_VECTOR_RESIZE(std_vector_imp_cSkaSwitchValue_resize_7, Elem8, std_vector_imp_cSkaSwitchValue_insert, std_vector_imp_cSkaSwitchValue_erase)
 #pragma opt_common_subs reset
 #pragma pop /* merge_units */
-/* merge_units: end func_0035E4B0 */
+/* merge_units: end std_vector_imp_cSkaSwitchValue_resize_7 */
 
-/* merge_units: begin func_0035E520 */
+/* merge_units: begin std_vector_deleter_cTimedEvent_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_0035E520, func_001BFA20, D_0049ED38)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cTimedEvent_dtor_2, std_vector_deleter_cTimedEvent_clear, D_0049ED38)
 #pragma pop /* merge_units */
-/* merge_units: end func_0035E520 */
+/* merge_units: end std_vector_deleter_cTimedEvent_dtor_2 */
 
-/* merge_units: begin func_0035E610 */
+/* merge_units: begin std_basic_string_char_char_traits_char_compare_basicstringR_4 */
 #pragma push /* merge_units */
 /* Compare two strings. */
-DEFINE_SHORT_STRING_COMPARE(func_0035E610)
+DEFINE_SHORT_STRING_COMPARE(std_basic_string_char_char_traits_char_compare_basicstringR_4)
 #pragma pop /* merge_units */
-/* merge_units: end func_0035E610 */
+/* merge_units: end std_basic_string_char_char_traits_char_compare_basicstringR_4 */

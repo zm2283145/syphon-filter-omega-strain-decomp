@@ -22,7 +22,7 @@ typedef struct {
 extern int rt_comm_receive_from(int sock, void *from, unsigned short *fromlen, char *buf, int size, unsigned short *len);
 extern int func_0030B760(char *resp, char *hdr);
 extern int rt_time_elapsed(void *timer, unsigned int *ms);
-extern int Libc_Strncmp(const char *a, const char *b, unsigned int n);
+extern int Libc_Strncmp(const char* a, const char* b, int n);
 extern char D_004AFAB0[];
 extern char D_004AFAE0[];
 extern char D_004AFB18[];

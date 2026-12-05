@@ -38,7 +38,7 @@ extern G_464D20* g_Hud;
 extern P_464D20* g_LocalPlayer;
 int HeadsetSemaphore_GetOwner(void* p);
 int func_004651F0(void);
-void func_00437950(int v);
+void cHeadSet_Record(int v);
 int cDME_GetTime(int v);
 int cGameFrontEnd_IsMessageBoxAwake_void_2(void* p);
 int GuiGameScreen_IsChooseMenuActive(void* p);
@@ -62,7 +62,7 @@ void func_00464D20(O_464D20* o, float dt)
             unsigned char act = func_004651F0();
             if (!D_00582B88 || !act) {
                 if (IsMine_464D20()) {
-                    func_00437950(0);
+                    cHeadSet_Record(0);
                     (*(int*)D_00497BF0) = -1;
                     act = 0;
                     o->b6C = 0;
@@ -76,7 +76,7 @@ void func_00464D20(O_464D20* o, float dt)
                     o->f70 = cDME_GetTime(1) + 200;
                 } else if (D_00582B88 && o->f70 < cDME_GetTime(1)) {
                     if (g_IsMultiplayer) {
-                        func_00437950(1);
+                        cHeadSet_Record(1);
                     } else {
                         o->f70 = 0;
                         o->b6D = 0;
@@ -86,7 +86,7 @@ void func_00464D20(O_464D20* o, float dt)
         } else {
             if (o->b6D) {
                 if (!func_004651F0() || o->f70 < cDME_GetTime(1)) {
-                    func_00437950(0);
+                    cHeadSet_Record(0);
                     (*(int*)D_00497BF0) = -1;
                 } else if (!g_LoadoutPending && !cGameFrontEnd_IsMessageBoxAwake_void_2(D_004FFC04) && !g_Hud->b6A9 && !g_Hud->b6A8
                            && !g_Hud->b6AA && !GuiGameScreen_IsChooseMenuActive(g_Hud->f6A4) && !g_LocalPlayer->f178) {
@@ -100,7 +100,7 @@ void func_00464D20(O_464D20* o, float dt)
             int t = (*(int*)D_00497BF0);
             if (t > -1) {
                 if (t < cDME_GetTime(1)) {
-                    func_00437950(0);
+                    cHeadSet_Record(0);
                     (*(int*)D_00497BF0) = -1;
                     o->b6C = 0;
                 }

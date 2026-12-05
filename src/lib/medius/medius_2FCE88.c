@@ -9,8 +9,8 @@
 extern unsigned char D_004908EC;
 extern int D_004908F8;
 extern int rt_msg_client_get_connection(int, void **);
-extern int rt_circ_buf_get_used(void *, int *);
-extern int rt_msg_client_set_scratch_buf_min_size(int);
+extern int rt_circ_buf_get_used(void*, unsigned int*);
+extern int rt_msg_client_set_scratch_buf_min_size(unsigned int);
 extern int rt_circ_buf_copy(int, void *, int);
 extern void rt_msg_client_send_buffer(void *, int, int, int);
 extern void rt_msg_client_change_state(void *, int);

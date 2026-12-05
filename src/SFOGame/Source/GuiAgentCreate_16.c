@@ -13,7 +13,7 @@
 
 /* Erase a range from a vector of 60-byte elements. */
 DEFINE_ERASE_ELEMENT(Elem60, 60)
-DEFINE_VECTOR_ERASE_DESTROY(func_002914D0, Elem60, std_msl_copy_cSkaSliderValue_copy, cSkaSliderValue_dtor)
+DEFINE_VECTOR_ERASE_DESTROY(std_vector_imp_cSkaSliderValue_erase_2, Elem60, std_msl_copy_cSkaSliderValue_copy, cSkaSliderValue_dtor)
 static inline void merge_flush_GuiSaveAgentWidget_2914D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiSaveAgentWidget_2914D0 */

@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0041D300 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_11 */
 #pragma push /* merge_units */
 #include "types.h"
 
@@ -23,7 +23,7 @@ typedef struct SsoString {
 extern void std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, signed char tag);
 
 /* Assigns the range [first, last) to the string, replacing its whole contents. */
-void func_0041D300(SsoString* str, const char* first, const char* last) {
+void std_basic_string_char_char_traits_char_assign_charP_charP_intP_11(SsoString* str, const char* first, const char* last) {
     volatile signed char tag[4]; /* empty tag argument, never initialized */
     int len;
     if (str->mode.word & 1) {
@@ -35,7 +35,7 @@ void func_0041D300(SsoString* str, const char* first, const char* last) {
 }
 static inline void merge_flush_func_0041D300(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0041D300 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_11 */
 
 /* merge_units: begin func_0041D350 */
 #pragma push /* merge_units */

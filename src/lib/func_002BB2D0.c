@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern int func_002BB188(int, int, int);
+extern int _sceMcpReadUserClustOnCache(int, int, int);
 
-int func_002BB2D0(int a0, int a1, int a2) {
-    return func_002BB188(a0, a1, a2);
+int _sceMcpReadUserClust(int a0, int a1, int a2) {
+    return _sceMcpReadUserClustOnCache(a0, a1, a2);
 }

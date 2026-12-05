@@ -390,7 +390,7 @@ extern EntVec D_00532B30;
 extern char D_004B9280[];
 extern void *cFileMan_ctor_void(void *);
 extern void* cFileMan_dtor(void*, short);
-extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(void *, const char *, int, int);
+extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(void*, char*, int, int);
 extern int cFileMan_Open(void *);
 extern char *cFileMan_Read_void(void *);
 extern int cFileMan_GetSize(void *);
@@ -400,13 +400,13 @@ extern ColVec *std_vector_tColumnData_ctor(ColVec *);
 Rel * std_vector_tColumnData_ctor(); /* merge_units */
 
 
-extern void func_0033A580(ColVec *);
+extern void std_vector_deleter_tRequirementInfo_clear_void_2(ColVec *);
 extern void std_vector_deleter_tColumnData_dtor(ColVec *, int);
 extern void std_vector_imp_tColumnData_insert(ColVec *, Col *, int, Col *);
 extern void std_vector_imp_PartData_insert(EntVec *, Ent *, int, Ent *);
 extern int atoi(const char *);
 extern int strlen(const char *);
-extern char *strncpy(char *, const char *, int);
+extern char *strncpy(char*, const char*, unsigned int);
 #pragma opt_strength_reduction off
 void cAgentData_LoadPartData(int arg)
 {
@@ -443,7 +443,7 @@ void cAgentData_LoadPartData(int arg)
             len = strlen(line);
             if (len == 0) {
                 first = 1;
-                func_0033A580(&v);
+                std_vector_deleter_tRequirementInfo_clear_void_2(&v);
             } else if (first) {
                 first = 0;
                 {
@@ -564,9 +564,9 @@ extern ObjectiveRow** std_vector_deleter_RatingRecord_data(ObjectiveRowVec* v);
 #endif /* merge_units */
 ObjectiveRow * * std_vector_deleter_RatingRecord_data(); /* merge_units */
 
-extern void func_00296FA0(TpList* l);
+extern void std_vector_tAchievementInfo_ctor_void(TpList* l);
 extern void cAgentData_GetAchievements(TpAgent* self, unsigned char kind, TpList* l);
-extern void* func_00299360(void* l, short deleteFlag);
+extern void* std_vector_deleter_tAchievementInfo_dtor(void* l, short deleteFlag);
 
 static inline int TpNeq(ObjectiveRow* a, ObjectiveRow* b) { return !(a == b); }
 
@@ -600,14 +600,14 @@ int cAgentData_GetClearancePoints(TpAgent* self) {
     for (i = 0, t = D_00532A70; i < 5; i++, t++) {
         TpList l;
         int j;
-        func_00296FA0(&l);
+        std_vector_tAchievementInfo_ctor_void(&l);
         l.flag = 1;
         cAgentData_GetAchievements(self, i, &l);
         for (j = 0; j < l.count; j++) {
             if (l.data[(unsigned)j].flag)
                 total += t->data[(unsigned)j].points;
         }
-        func_00299360(&l, 0);
+        std_vector_deleter_tAchievementInfo_dtor(&l, 0);
     }
     total += self->unk40 * 5;
     total += self->unk44 * 5;

@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00364D20 */
+/* merge_units: begin cSplinedMotion_Scalar0To1_UpdateSplinePoints_2 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #include "types.h"
@@ -58,7 +58,7 @@ static inline float Wrap_364D20(Ch364D20* p, float d)
     return r;
 }
 static inline void Set_364D20(Pair364D20* q, float a, float b) { q->a = a; q->b = b; }
-extern "C" void func_00364D20(Ch364D20* o)
+extern "C" void cSplinedMotion_Scalar0To1_UpdateSplinePoints_2(Ch364D20* o)
 {
     if (!o->wrap) {
         if (cSplinedMotion_float_HasTransitionJustBeenStarted(o)) {
@@ -93,7 +93,7 @@ extern "C" void func_00364D20(Ch364D20* o)
 }
 static inline void merge_flush_func_00364D20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00364D20 */
+/* merge_units: end cSplinedMotion_Scalar0To1_UpdateSplinePoints_2 */
 
 /* merge_units: begin func_00364FB0 */
 #pragma push /* merge_units */
@@ -305,7 +305,7 @@ static inline void merge_flush_func_00365380(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00365380 */
 
-/* merge_units: begin func_00365870 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_9 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #pragma push
@@ -320,10 +320,10 @@ static inline void merge_flush_func_00365380(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_00365870)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_9)
 static inline void merge_flush_func_00365870(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00365870 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_9 */
 
 /* merge_units: begin func_00365900 */
 #pragma push /* merge_units */

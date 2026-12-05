@@ -33,7 +33,7 @@ typedef struct Desc_E0D90 {
     int vals[20]; int x6C; int x70; int x74;
 } Desc_E0D90;
 extern Vec_E0D90* D_00554F20;
-int String_CompareNoCase(char*, char*);
+int String_CompareNoCase(const char*, const char*);
 #pragma opt_strength_reduction off
 Ent_E0D90* cScriptInterpreter_findFunc_FuncDefInitP(void* self, Desc_E0D90* d) {
     char* name = d->name;

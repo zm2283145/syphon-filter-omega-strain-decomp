@@ -104,7 +104,7 @@ extern "C" Manager* Gui_Canvas(void);
 
 extern "C" void* Gui_Manager(void);
 #if 0 /* merge_units */
-extern "C" void* GuiManager_OpenGui(void* root, const char* a, const char* b);
+extern "C" void* GuiManager_OpenGui(void* root, char* a, char* b);
 #endif /* merge_units */
 #define GuiManager_OpenGui(a0, a1, a2) (GuiManager_OpenGui((a0), (char *)(a1), (char *)(a2))) /* merge_units */
 
@@ -173,8 +173,8 @@ extern Line_463390* cQuipList_tQuip_ctor(Line_463390* line, char* voice, int dur
 extern void cArray_tQuip_PushBackActual(void* vec, Line_463390* line);
 extern void std_vector_int_ctor_void(IntVec_463390* v);
 extern void std_vector_int_push_back(IntVec_463390* v, int* value);
-extern int func_00460B50(IntVec_463390* v);
-extern int* func_00460B40(IntVec_463390* v, int i);
+extern int cArray_int_Size(IntVec_463390* v);
+extern int* cArray_int_opIndex(IntVec_463390* v, int i);
 extern void cQuipList_QueueUp(void* vec, char* name, float seconds);
 extern void* func_0013A040(void* v, short flags);
 
@@ -247,18 +247,18 @@ void GuiEndGameStatistics_PlayQuips(Self_463390* self)
         if (cGameSystem_GetAgentData(g_Game, -1)->bB74 && !cAgentData_GetStat(cGameSystem_GetAgentData(g_Game, -1), 0x1A))
             std_vector_int_push_back(&list, D_00497BD8);
     }
-    n = func_00460B50(&list);
+    n = cArray_int_Size(&list);
     if (n) {
         if (n > 1) {
             int j;
-            for (j = 0; j < func_00460B50(&list); j++) {
-                sprintf(name, D_004C2610, *func_00460B40(&list, j) + 1);
+            for (j = 0; j < cArray_int_Size(&list); j++) {
+                sprintf(name, D_004C2610, *cArray_int_opIndex(&list, j) + 1);
                 cQuipList_QueueUp(self->lines, name, 0.0f);
             }
             sprintf(name, D_004C2608, 5);
             cQuipList_QueueUp(self->lines, name, 1.0f);
         } else {
-            sprintf(name, D_004C25F8, 5, *func_00460B40(&list, 0) + 1);
+            sprintf(name, D_004C25F8, 5, *cArray_int_opIndex(&list, 0) + 1);
             cQuipList_QueueUp(self->lines, name, 1.0f);
         }
     }

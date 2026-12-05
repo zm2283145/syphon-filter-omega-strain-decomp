@@ -21,7 +21,7 @@ void cAssocArray_tGenInfoPtr_bool_Iterator_ctor(NetOwnIt* r, const NetOwnIt& s);
 void std_red_black_tree_1_increment(NetOwnIt* it);
 void std_tree_pair_tGenInfoPtr_value_compare_insert_one(void* r, void* map, NetOwnVal* v);
 int NetGetObject(NetOwnHdl** out, int id);
-void func_00439390(int id, int sess, int kind);
+void cGenInfoObject_GenInfoUpdateCallback(int id, int sess, int kind);
 }
 static inline unsigned char NetOwn_Ne(NetOwnIt* a, NetOwnIt* b) { return !(a->node == b->node); }
 static inline NetOwnEnt* NetOwn_Find(int key)
@@ -66,7 +66,7 @@ static inline NetOwnEnt* NetOwn_Find(int key)
                 std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);                            \
                 NetGetObject(&h, D_00497578);                                  \
                 if (h->owner == NetLocalId())                                   \
-                    func_00439390(NetLocalId(), D_00497578, -2);                \
+                    cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);                \
             }                                                                   \
         }                                                                       \
     }

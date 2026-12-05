@@ -78,12 +78,12 @@ void insertSubHarmonics(int total, int n, int factor, float *b, float *a, int lo
 
 /* merge_units: begin func_00322340 */
 extern const float D_004E1BD8;
-extern int func_00321F48(void *s);
+extern int NuRand(void *s);
 void unvoicedPhase(int start, int end, void *state, float *out)
 {
     int i;
     for (i = start; i < end; i++)
-        out[i] = func_00321F48(state) * D_004E1BD8;
+        out[i] = NuRand(state) * D_004E1BD8;
 }
 /* merge_units: end func_00322340 */
 

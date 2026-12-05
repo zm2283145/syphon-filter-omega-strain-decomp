@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00355270 */
+/* merge_units: begin cStopSoundMsg_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -12,10 +12,10 @@
 #include "message_two_member_dtor.h"
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_00355270, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_3, D_004DADF0)
 static inline void merge_flush_func_00355270(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00355270 */
+/* merge_units: end cStopSoundMsg_dtor_3 */
 
 /* merge_units: begin func_00355300 */
 #pragma push /* merge_units */

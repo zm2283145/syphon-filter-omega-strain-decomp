@@ -57,7 +57,7 @@ static inline void merge_flush_func_00380CE0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_00380CE0 */
 
-/* merge_units: begin func_00380D20 */
+/* merge_units: begin cLListIterator_int_opMul */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -66,17 +66,17 @@ static inline void merge_flush_func_00380CE0(void) {}
 
 
 /* Address of the value held by the iterator's node. */
-int* func_00380D20(TexListIter* it) {
+int* cLListIterator_int_opMul(TexListIter* it) {
     return &it->node->value;
 }
 
-void func_00380D30(Iter* out, PtrVec* v) {
+void cLList_int_Begin(Iter* out, PtrVec* v) {
     out->p = v->data;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00380D20(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00380D20 */
+/* merge_units: end cLListIterator_int_opMul */
 
 /* merge_units: begin func_00380D40 */
 #pragma push /* merge_units */

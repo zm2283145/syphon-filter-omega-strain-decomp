@@ -2,7 +2,7 @@ typedef struct { int mode; signed char name[252]; } Path4578;
 extern int D_00486258, D_004E6040;
 extern char D_004E6000[];
 extern Path4578 D_004E60C0;
-extern int sceSifCallRpc(void *,unsigned int,int,void *,int,void *,int,void *,void *);
+extern int sceSifCallRpc(void*, int, int, void*, int, void*, int, void*, void*);
 int sceSifLoadIopHeap(unsigned char *name,int mode)
 {
  int n,r;

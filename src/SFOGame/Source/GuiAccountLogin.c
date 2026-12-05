@@ -59,7 +59,7 @@ char* GuiLobbyScreen_GetLobbyString(void*, unsigned char, char*, int, int, int);
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_charP(Str_00288E90* s, const char* c);
 #endif /* merge_units */
-void std_basic_string_char_char_traits_char_ctor_charP(void*, const char*); /* merge_units */
+void std_basic_string_char_char_traits_char_ctor_charP(void*, char*); /* merge_units */
 #define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
@@ -76,7 +76,7 @@ void* String_Dtor(void*, short); /* merge_units */
 
 int SFOLobby_AccountCreate(void* g, char* a, char* b);
 unsigned char SFOLobby_GetErrorDetails(void* g, int a);
-int func_004459D0(void* g, char* a, char* b);
+int SFOLobby_AccountLoginValid(void* g, char* a, char* b);
 void cGameFrontEnd_PopMessageBox(void* ui, int id);
 }
 extern "C" void GuiAccountLogin_RegisterAccount(S_00288E90* self)
@@ -111,7 +111,7 @@ extern "C" void GuiAccountLogin_RegisterAccount(S_00288E90* self)
         cb = -1;
         if (r == 0x3D) {
             char* pw2 = std_basic_string_char_char_traits_char_c_str(self->p94->s48);
-            if (func_004459D0(g, std_basic_string_char_char_traits_char_c_str(self->p8C->s48), pw2)) {
+            if (SFOLobby_AccountLoginValid(g, std_basic_string_char_char_traits_char_c_str(self->p8C->s48), pw2)) {
                 code = 0x24;
                 cb = code;
             } else {

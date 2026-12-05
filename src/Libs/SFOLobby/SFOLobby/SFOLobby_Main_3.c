@@ -14,7 +14,7 @@ void SFOLobby_MemFree(int*);
 int MediusFindWorldByName(void*, void*);
 void func_00454010(char*);
 int sprintf(char*, const char*, ...);
-void* memset(void*, int, int);
+void* memset(void*, int, unsigned int);
 extern int D_00585F90;
 extern int D_00497890;
 extern char D_004C0FA8[];

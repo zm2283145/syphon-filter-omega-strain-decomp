@@ -10,11 +10,11 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-int atoi(char * );                          
+int atoi(const char*);                          
 int SFOLobbyList_Append(int, int *);                        
 int SFOLobby_IgnoreCallbacks();                                
 int memset(int *, int, int);                              
-int strncpy(char *, char * , int);                          
+int strncpy(char*, const char*, int);                          
 extern char * D_00585E60;
 
 void SFOLobby_Callback_ChatTextFilter(int d0, int d1, int d2, char * arg3) {

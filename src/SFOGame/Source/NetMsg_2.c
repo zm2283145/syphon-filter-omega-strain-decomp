@@ -26,7 +26,7 @@ void cNetMsg_GetID(unsigned int* out) {
 #pragma pop /* merge_units */
 /* merge_units: end func_002821A0 */
 
-/* merge_units: begin func_00282240 */
+/* merge_units: begin cPlaySoundMsg_InitNet_void_2 */
 #pragma push /* merge_units */
 #include "net_register_type.h"
 
@@ -34,10 +34,10 @@ typedef struct { short a; short b; char c[0x100]; } Proto_00282240;
 extern char D_005061C8[];
 extern void cNetMsg_Callback(void);
 
-NETREG_BEGIN(func_00282240, Proto_00282240)
+NETREG_BEGIN(cPlaySoundMsg_InitNet_void_2, Proto_00282240)
 NETREG_FIELD(b, 2, 1)
 NETREG_FIELD(a, 2, 1)
 NETREG_FIELD(c, 1, 0x100)
 NETREG_END(D_005061C8, cNetMsg_Callback)
 #pragma pop /* merge_units */
-/* merge_units: end func_00282240 */
+/* merge_units: end cPlaySoundMsg_InitNet_void_2 */

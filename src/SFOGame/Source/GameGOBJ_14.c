@@ -48,7 +48,7 @@ extern int D_004F5478;
 extern char D_004A4580[];
 extern int NetRegisterObjectStart(void);
 extern int NetObjectField(int* out, int off, int size, int count, int type, Prm_002120D0* prm);
-extern int NetRegisterStructure(int* out, const char* name, int size);
+extern int NetRegisterStructure(int* out, char* name, int size);
 extern int NetRegisterRemoteObjectCallback(int handle, void* f1, void* f2, void* f3);
 extern unsigned char cPathedGOBJ_RegisterPathedGobj(Rec_002120D0* r);
 extern void cElevatorGOBJ_ElevatorCreationCallback(void);

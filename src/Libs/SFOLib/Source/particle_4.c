@@ -575,7 +575,7 @@ static inline void merge_flush_func_003A3310(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A3310 */
 
-/* merge_units: begin func_003A3340 */
+/* merge_units: begin cParticleBox_SetBoxData */
 #pragma push /* merge_units */
 typedef struct PSys {
     char pad000[0x74];
@@ -599,7 +599,7 @@ typedef struct PHandle {
     PSys* system;
 } PHandle;
 
-void func_003A3340(PHandle* h, int mode, float* seg, int on) {
+void cParticleBox_SetBoxData(PHandle* h, int mode, float* seg, int on) {
     PSys* s = h->system;
     if (s->sub) s = s->sub;
     s->mode = mode;
@@ -613,7 +613,7 @@ void func_003A3340(PHandle* h, int mode, float* seg, int on) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003A3340(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003A3340 */
+/* merge_units: end cParticleBox_SetBoxData */
 
 /* merge_units: begin func_003A33B0 */
 #pragma push /* merge_units */

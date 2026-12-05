@@ -175,7 +175,7 @@ typedef struct {
     float b[12];
 } Out_320688;
 
-extern int func_00323248(void);
+extern int getVuFftMode(void);
 #if 0 /* merge_units */
 extern void VU0Save(Ctx_320688 *c);
 #endif /* merge_units */
@@ -208,14 +208,14 @@ int nciDecodeVoicePropSase3200(Ctx_320688 *c, Buf_320688 *b, Out_320688 *o)
     if (b->b10 >= 8) return 0x17F7;
     if (b->b14 >= 8) return 0x17FC;
     c->cur = b;
-    if (func_00323248() == 3) VU0Save(c);
+    if (getVuFftMode() == 3) VU0Save(c);
     NellyDecodeSase3200(c->st, b->in, &b->a4, b->out, b->len, &b->posE, &b->b10, m1, m2, &f);
     if (o != 0) {
         o->f = f;
         for (i = 0; i < 12; i++) o->a[i] = m2[i];
         for (i = 0; i < 12; i++) o->b[i] = m1[i];
     }
-    if (func_00323248() == 3) VU0Restore(c);
+    if (getVuFftMode() == 3) VU0Restore(c);
     return 0;
 }
 #undef VU0Save /* merge_units */
@@ -322,7 +322,7 @@ int nciTripleDecodeVoicePropSase3200(Ctx_858* a, Ctx_858* b, Ctx_858* c, Buf_858
     a->x28 = d;
     b->x28 = e;
     c->x28 = f;
-    if (func_00323248() == 3) {
+    if (getVuFftMode() == 3) {
         VU0Save(c);
         VU0Save(b);
         VU0Save(a);
@@ -346,7 +346,7 @@ int nciTripleDecodeVoicePropSase3200(Ctx_858* a, Ctx_858* b, Ctx_858* c, Buf_858
         for (i = 0; i < 12; i++) o->a[i] = v2[i];
         for (i = 0; i < 12; i++) o->b[i] = m2[i];
     }
-    if (func_00323248() == 3) {
+    if (getVuFftMode() == 3) {
         VU0Restore(c);
         VU0Restore(b);
         VU0Restore(a);

@@ -29,7 +29,7 @@ static inline void merge_flush_func_00401DE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00401DE0 */
 
-/* merge_units: begin func_00401E40 */
+/* merge_units: begin Monster_CountPartsAndTexByName */
 #pragma push /* merge_units */
 /* pand/pnor/por/pceqw/ppach/pcpyld are MMI instructions with no C spelling. */
 typedef struct {
@@ -85,7 +85,7 @@ static inline int ks00401E40meq(__int128 m, __int128 a, __int128 b) {
 }
 /* (sub & ~mask) | (k & mask), mask at g_AgentPartCache + 0x60; in-place pands give retail registers. */
 static inline __int128 Splice(__int128 sub, __int128 k) { __int128 m = *(__int128*)(g_AgentPartCache + 0x60); __int128 nm = ks00401E40not(m); asm { pand m, k, m } asm { pand k, sub, nm } return ks00401E40or(k, m); }
-int func_00401E40(KS00401E40* s, __int128 key, __int128 sub, int* out, int mode, int a, int b)
+int Monster_CountPartsAndTexByName(KS00401E40* s, __int128 key, __int128 sub, int* out, int mode, int a, int b)
 {
     __int128 mask = s->m50;
     __int128 cmp;
@@ -115,7 +115,7 @@ int func_00401E40(KS00401E40* s, __int128 key, __int128 sub, int* out, int mode,
 }
 static inline void merge_flush_func_00401E40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00401E40 */
+/* merge_units: end Monster_CountPartsAndTexByName */
 
 /* merge_units: begin func_00401FF0 */
 #pragma push /* merge_units */
@@ -341,7 +341,7 @@ typedef struct {
     __int128 keys[1];
 } KS4022E0;
 extern char D_004BE760[];
-extern int Libc_Strncmp(char*, char*, int);
+extern int Libc_Strncmp(const char*, const char*, int);
 static inline int ks4022E0eq(__int128 a, __int128 b) {
     __int128 t;
     long long r;
@@ -644,13 +644,13 @@ void* cFileMan_dtor(void* f, short del);
 
 
 #if 0 /* merge_units */
-int Libc_Strncmp(char* a, char* b, int n);
+int Libc_Strncmp(const char* a, const char* b, int n);
 #endif /* merge_units */
 #define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((a0), (a1), (a2))) /* merge_units */
 
 
 
-int Libc_Sscanf(char* s, char* fmt, ...);
+int Libc_Sscanf(const char* s, const char* fmt, ...);
 int cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(cMatrix* m, cVector* a, cVector* b, cVector* c, cVector* d);
 }
@@ -947,7 +947,7 @@ int cFileMan_Open(void*);
 int cFileMan_GetSize(void*);
 int cFileMan_Read_charPP_int(void*, char**, int);
 void cFileMan_Close(void*);
-int Libc_Sscanf(char*, char*, ...);
+int Libc_Sscanf(const char*, const char*, ...);
 }
 inline int AtEnd(char* a, char* b) { return a >= b; }
 struct SortEnt { char name[16]; int a, b, c, d, e, f, g, h; };
@@ -1177,7 +1177,7 @@ extern __int128 g_AgentPartCache;
 #define g_AgentPartCache (*(__int128*)&g_AgentPartCache) /* merge_units */
 
 #if 0 /* merge_units */
-extern int Libc_Strncmp(char* a, char* b, int n);
+extern int Libc_Strncmp(const char* a, const char* b, int n);
 #endif /* merge_units */
 #define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((a0), (a1), (a2))) /* merge_units */
 

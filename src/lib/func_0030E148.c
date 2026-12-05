@@ -29,7 +29,7 @@ extern int func_00310988(int *p, int kind, int arg);
 extern int rt_comm_create(UpCtxE148 *c, char *host, unsigned short port, AddrE148 *a);
 extern int func_00310C30(int h);
 extern int rt_comm_destroy(int s);
-extern int rt_comm_send(int s, char *buf, unsigned short len, unsigned short *written);
+extern int rt_comm_send(int s, char* buf, unsigned short len, short* written);
 extern int rt_time_get_time_stamp(void *p);
 int func_0030E148(UpnpE148 *u, int cb)
 {

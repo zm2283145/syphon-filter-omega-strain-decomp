@@ -109,7 +109,7 @@ DEFINE_NET_MSG_CLONE(cNetKickMsg_Clone, 0x2C, D_004AA980, 0x8E, D_004DD5E0,
 #pragma pop /* merge_units */
 /* merge_units: end func_0029BF80 */
 
-/* merge_units: begin func_0029C0A0 */
+/* merge_units: begin std_basic_string_char_char_traits_char_ctor_charP_3 */
 #pragma push /* merge_units */
 typedef struct String {
     int a, b, c;
@@ -125,7 +125,7 @@ extern void std_basic_string_char_char_traits_char_reserve(String*, int);
 extern void std_basic_string_char_char_traits_char_do_replace(String*, int, int, const char*, const char*, Tag);
 
 /* Constructs a string from a C string. */
-String* func_0029C0A0(String* self, const char* text) {
+String* std_basic_string_char_char_traits_char_ctor_charP_3(String* self, const char* text) {
     Tag tag;
     int len;
     self->a = 0;
@@ -137,4 +137,4 @@ String* func_0029C0A0(String* self, const char* text) {
     return self;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_0029C0A0 */
+/* merge_units: end std_basic_string_char_char_traits_char_ctor_charP_3 */

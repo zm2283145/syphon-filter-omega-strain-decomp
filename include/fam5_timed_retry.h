@@ -13,7 +13,7 @@ extern int cSystemContainer_GetSystem(char*, int);
 extern int cGameSound_IsVAGPlaying(int, int);
 extern void cQuipList_NextQuip(char*);
 extern int cArray_tQuip_opIndex(char*, int);
-extern int func_00461240(char*);
+extern int cArray_tQuip_Size(char*);
 extern int func_00461250(void);
 
 #define DEFINE_TIMED_RETRY(name, idxOff, subOff, baseUpdate)                         \
@@ -21,7 +21,7 @@ extern int func_00461250(void);
     {                                                                                \
         int svc = cSystemContainer_GetSystem(g_Game, func_00461250());                       \
         int idx = *(int*)(self + (idxOff));                                          \
-        if (idx < func_00461240(self + (subOff))) {                                  \
+        if (idx < cArray_tQuip_Size(self + (subOff))) {                                  \
             if (idx == 0 || !cGameSound_IsVAGPlaying(svc, cArray_tQuip_opIndex(self + (subOff), idx - 1))) { \
                 float t = *(float*)(self + (subOff) + 0x10) - dt;                    \
                 *(float*)(self + (subOff) + 0x10) = t;                               \

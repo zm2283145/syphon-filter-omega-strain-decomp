@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0035E7A0 */
+/* merge_units: begin std_msl_copy_cSkaSliderValue_copy_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -13,12 +13,12 @@
 
 /* Copy a range of 60-byte elements by assignment. */
 DEFINE_COPY_ELEMENT(Elem60, 60)
-DEFINE_RANGE_COPY_ASSIGN(func_0035E7A0, Elem60, cSplinedMotion_Scalar0To1_opAssign)
+DEFINE_RANGE_COPY_ASSIGN(std_msl_copy_cSkaSliderValue_copy_7, Elem60, cSplinedMotion_Scalar0To1_opAssign)
 static inline void merge_flush_func_0035E7A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035E7A0 */
+/* merge_units: end std_msl_copy_cSkaSliderValue_copy_7 */
 
-/* merge_units: begin func_0035E810 */
+/* merge_units: begin cSplinedMotion_Scalar0To1_opAssign_7 */
 #pragma push /* merge_units */
 typedef struct { char data[0x18]; } Part18;
 typedef struct { char data[8]; } Part8;
@@ -29,7 +29,7 @@ extern float cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration
 extern void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset(Part8* dst, Part18* ref, float value);
 
 /* Copies src into self (floats, sub-objects and flag); returns self. */
-Obj35E* func_0035E810(Obj35E* self, Obj35E* src)
+Obj35E* cSplinedMotion_Scalar0To1_opAssign_7(Obj35E* self, Obj35E* src)
 {
     self->f[0] = src->f[0];
     self->f[1] = src->f[1];
@@ -43,20 +43,20 @@ Obj35E* func_0035E810(Obj35E* self, Obj35E* src)
 }
 static inline void merge_flush_func_0035E810(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035E810 */
+/* merge_units: end cSplinedMotion_Scalar0To1_opAssign_7 */
 
-/* merge_units: begin func_0035E8A0 */
+/* merge_units: begin cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_7 */
 #pragma push /* merge_units */
 typedef struct { char pad[0x10]; float f10; } A2B35E;
 typedef struct { A2B35E* b; float f; } A2A35E;
-void func_0035E8A0(A2A35E* a, A2B35E* b, float x) {
+void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_7(A2A35E* a, A2B35E* b, float x) {
     a->b = b;
     if (x < 0.0f) x = b->f10;
     a->f = x;
 }
 static inline void merge_flush_func_0035E8A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035E8A0 */
+/* merge_units: end cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_Reset_7 */
 
 /* merge_units: begin func_0035E8C0 */
 #pragma push /* merge_units */
@@ -72,7 +72,7 @@ float func_0035E8C0(char* self) {
     return *(float*)(self + 4);
 }
 
-Float6* func_0035E8D0(Float6* dst, Float6* src) {
+Float6* cHermiteSplineWithScaledDuration_float_opAssign_7(Float6* dst, Float6* src) {
     dst->v[0] = src->v[0];
     dst->v[1] = src->v[1];
     dst->v[2] = src->v[2];
@@ -96,9 +96,9 @@ static inline void merge_flush_func_0035E910(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035E910 */
 
-/* merge_units: begin func_0035ED90 */
+/* merge_units: begin std_swap_vectordeleterR_vectordeleterR_67 */
 #pragma push /* merge_units */
-void func_0035ED90(PtrVec* a, PtrVec* b) {
+void std_swap_vectordeleterR_vectordeleterR_67(PtrVec* a, PtrVec* b) {
     if (a != b) {
         int t;
         int* p;
@@ -115,9 +115,9 @@ void func_0035ED90(PtrVec* a, PtrVec* b) {
 }
 static inline void merge_flush_func_0035ED90(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035ED90 */
+/* merge_units: end std_swap_vectordeleterR_vectordeleterR_67 */
 
-/* merge_units: begin func_0035EDD0 */
+/* merge_units: begin std_fill_n_cSkaSliderValue_int_fill_n_7 */
 #pragma push /* merge_units */
 typedef struct { char pad[0x3C]; } G4_E3C;
 #if 0 /* merge_units */
@@ -125,7 +125,7 @@ extern void cSplinedMotion_Scalar0To1_opAssign(G4_E3C* d, void* v);
 #endif /* merge_units */
 #define cSplinedMotion_Scalar0To1_opAssign(a0, a1) ((void)cSplinedMotion_Scalar0To1_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
 
-void func_0035EDD0(G4_E3C* p, unsigned int n, void* v)
+void std_fill_n_cSkaSliderValue_int_fill_n_7(G4_E3C* p, unsigned int n, void* v)
 {
     for (; n != 0; n--, p++) {
         cSplinedMotion_Scalar0To1_opAssign(p, v);
@@ -134,4 +134,4 @@ void func_0035EDD0(G4_E3C* p, unsigned int n, void* v)
 #undef cSplinedMotion_Scalar0To1_opAssign /* merge_units */
 static inline void merge_flush_func_0035EDD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035EDD0 */
+/* merge_units: end std_fill_n_cSkaSliderValue_int_fill_n_7 */

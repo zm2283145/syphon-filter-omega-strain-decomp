@@ -34,9 +34,9 @@ static inline void merge_flush_func_00189EE0(void) {} /* merge_units */
 extern "C" {
 void __destroy_array(void* p, void* dtor, int size, int n);
 #if 0 /* merge_units */
-void* func_0018A210(void* self, short deleteFlag);
+void* cSkaAnimEvent_dtor(void* self, short deleteFlag);
 #endif /* merge_units */
-void* func_0018A210(void* self, short deleteFlag); /* merge_units */
+void* cSkaAnimEvent_dtor(void* self, short deleteFlag); /* merge_units */
 
 #if 0 /* merge_units */
 void operator_delete(void* p);
@@ -45,14 +45,14 @@ void operator_delete(void* p);
 
 
 #if 0 /* merge_units */
-void func_001BE5A0(void* p, short f);
+void std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 #endif /* merge_units */
-void func_001BE5A0(void* self, short deleteFlag); /* merge_units */
-#define func_001BE5A0(a0, a1) (func_001BE5A0((a0), (short)(a1))) /* merge_units */
+void std_vector_deleter_cTimedEvent_dtor(void* self, short deleteFlag); /* merge_units */
+#define std_vector_deleter_cTimedEvent_dtor(a0, a1) (std_vector_deleter_cTimedEvent_dtor((a0), (short)(a1))) /* merge_units */
 
 }
 struct In3_189F40 { int x; };
-static inline void D3_189F40(void* p) { if (p) func_001BE5A0(p, 0); }
+static inline void D3_189F40(void* p) { if (p) std_vector_deleter_cTimedEvent_dtor(p, 0); }
 static inline void D2_189F40(void* p) { if (p) D3_189F40(p); }
 static inline void D1_189F40(void* p) { if (p) D2_189F40(p); }
 struct O_189F40 { int vt; char arr[0x38]; char m[4]; };
@@ -60,7 +60,7 @@ extern "C" void* cSkaAnimCheckpoints_dtor(O_189F40* self, short deleteFlag)
 {
     if (self) {
         D1_189F40(self->m);
-        if (self->arr) __destroy_array(self->arr, (void*)func_0018A210, 8, 7);
+        if (self->arr) __destroy_array(self->arr, (void*)cSkaAnimEvent_dtor, 8, 7);
         if (deleteFlag > 0) operator_delete(self);
     }
     return self;
@@ -68,11 +68,11 @@ extern "C" void* cSkaAnimCheckpoints_dtor(O_189F40* self, short deleteFlag)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00189F40(void) {}
 #undef operator_delete /* merge_units */
-#undef func_001BE5A0 /* merge_units */
+#undef std_vector_deleter_cTimedEvent_dtor /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00189F40 */
 
-/* merge_units: begin func_00189FD0 */
+/* merge_units: begin cArray_cTimedEvent_dtor */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -81,17 +81,17 @@ static inline void merge_flush_func_00189F40(void) {}
 
 #pragma cplusplus on
 
-DEFINE_NESTED_NULL_DTOR3(func_00189FD0, func_001BE5A0)
+DEFINE_NESTED_NULL_DTOR3(cArray_cTimedEvent_dtor, std_vector_deleter_cTimedEvent_dtor)
 static inline void merge_flush_func_00189FD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00189FD0 */
+/* merge_units: end cArray_cTimedEvent_dtor */
 
 /* merge_units: begin func_0018A040 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
 #if 0 /* merge_units */
-void* func_0018A210(void* self, short deleteFlag);
+void* cSkaAnimEvent_dtor(void* self, short deleteFlag);
 #endif /* merge_units */
 
 #if 0 /* merge_units */
@@ -104,7 +104,7 @@ void operator_delete(void* p);
 extern "C" void* cArray_FixedSize_cSkaAnimEvent_7_dtor(void* self, short deleteFlag)
 {
     if (self) {
-        __destroy_array(self, (void*)func_0018A210, 8, 7);
+        __destroy_array(self, (void*)cSkaAnimEvent_dtor, 8, 7);
         if (deleteFlag > 0) operator_delete(self);
     }
     return self;
@@ -167,15 +167,15 @@ static inline void merge_flush_func_0018A0B0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_0018A0B0 */
 
-/* merge_units: begin func_0018A210 */
+/* merge_units: begin cSkaAnimEvent_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_0018A210)
+DEFINE_TRIVIAL_DTOR(cSkaAnimEvent_dtor)
 static inline void merge_flush_func_0018A210(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0018A210 */
+/* merge_units: end cSkaAnimEvent_dtor */
 
 /* merge_units: begin func_0018A260 */
 #pragma push /* merge_units */

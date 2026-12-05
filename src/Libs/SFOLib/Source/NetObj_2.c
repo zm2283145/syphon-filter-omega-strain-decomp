@@ -34,7 +34,7 @@ extern unsigned char D_005724B0;
 #if 0 /* merge_units */
 void printf(void* fmt, int a, int b);
 #endif /* merge_units */
-void printf(const char* fmt, ...); /* merge_units */
+void printf(char* fmt, ...); /* merge_units */
 
 int NetGetClientIpAddress(void* slot, int addr, int idx);
 void cNetObj_RemoteClientJoinCallback(Join_AAB0* j)
@@ -105,7 +105,7 @@ static inline void merge_flush_func_003FAC40(void) {} /* merge_units */
 /* merge_units: begin func_003FAD50 */
 #pragma push /* merge_units */
 extern int NetSendMessage(char type, int session, int target, int flags, int a, int b, void *c);
-extern void printf(const char *fmt, ...);
+extern void printf(char* fmt, ...);
 extern int DME_Update(void);
 #if 0 /* merge_units */
 extern int cDME_GetTime(int);

@@ -43,7 +43,7 @@ V* cMatrix_GetTranslation(M* m);
 void cVector_ctor_float_float_float_float(V* d, float x, float y, float z, float w);
 void cVector_opSub(V* d, const V* c, const V* r);
 void cBox_Include(Box* b, const V* v);
-void cVector_opAdd(V* d, const V* a, const V* b);
+void cVector_opAdd(V* d, V* a, V* b);
 }
 static inline void Mk(NIt* r, NVec* v, MNode* p) { MNode* const& q = p; std_vector_cBone_pointer2iterator(r, v, q); }
 struct NVec {

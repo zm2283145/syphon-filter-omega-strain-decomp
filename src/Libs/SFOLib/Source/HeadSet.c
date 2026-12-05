@@ -169,7 +169,7 @@ static inline void merge_flush_func_00437600(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00437600 */
 
-/* merge_units: begin func_00437640 */
+/* merge_units: begin HeadsetSemaphore_NetHeadsetSemaphoreUpdateCallback */
 #pragma push /* merge_units */
 #include "net_local_id.h"
 #pragma inline_depth(10)
@@ -218,7 +218,7 @@ static inline void Release_437640(void)
     D_00583860 = 0;
 }
 
-void func_00437640(int id, void* sess, int kind)
+void HeadsetSemaphore_NetHeadsetSemaphoreUpdateCallback(int id, void* sess, int kind)
 {
     P_437640* x;
     P_437640* h;
@@ -245,7 +245,7 @@ void func_00437640(int id, void* sess, int kind)
 #undef NetGetObject /* merge_units */
 static inline void merge_flush_func_00437640(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00437640 */
+/* merge_units: end HeadsetSemaphore_NetHeadsetSemaphoreUpdateCallback */
 
 /* merge_units: begin func_00437830 */
 #pragma push /* merge_units */
@@ -296,7 +296,7 @@ extern void HeadsetSemaphore_NetHeadsetSemaphoreCreationCallback();
 #endif /* merge_units */
 
 #if 0 /* merge_units */
-extern void func_00437640();
+extern void HeadsetSemaphore_NetHeadsetSemaphoreUpdateCallback();
 #endif /* merge_units */
 
 #if 0 /* merge_units */
@@ -318,7 +318,7 @@ unsigned char HeadsetSemaphore_InitNet(void)
     if (NetRegisterObjectStart() == 0 &&
         NetObjectField(&db, 0, 1, 1, 1, &prm) == 0 &&
         NetRegisterStructure(&D_00583868, "HeadsetSemaphore", 1) == 0) {
-        NetRegisterRemoteObjectCallback(D_00583868, HeadsetSemaphore_NetHeadsetSemaphoreCreationCallback, func_00437640, HeadsetSemaphore_NetHumanDeleteCallback);
+        NetRegisterRemoteObjectCallback(D_00583868, HeadsetSemaphore_NetHeadsetSemaphoreCreationCallback, HeadsetSemaphore_NetHeadsetSemaphoreUpdateCallback, HeadsetSemaphore_NetHumanDeleteCallback);
         ok = 1;
     }
     return ok;
@@ -328,7 +328,7 @@ static inline void merge_flush_func_004378A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004378A0 */
 
-/* merge_units: begin func_00437950 */
+/* merge_units: begin cHeadSet_Record */
 #pragma push /* merge_units */
 #pragma inline_depth(10)
 typedef struct { int f0; int f4; } P_437950;
@@ -362,7 +362,7 @@ static inline void Release_437950(void)
     D_00583860 = 0;
 }
 
-void func_00437950(int on)
+void cHeadSet_Record(int on)
 {
     if (D_00582B88) {
         if (!on) {
@@ -383,4 +383,4 @@ void func_00437950(int on)
 #undef NetGetObject /* merge_units */
 static inline void merge_flush_func_00437950(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00437950 */
+/* merge_units: end cHeadSet_Record */

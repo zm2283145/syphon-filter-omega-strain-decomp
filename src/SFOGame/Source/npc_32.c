@@ -213,22 +213,22 @@ void std_list_deleter_voidPtr_begin_void(void*, void*); /* merge_units */
 #define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void func_0015AD60(Node_A440**, Raw_A440*);
+void std_list_cEnabledListItemPtr_generic_iterator_ctor(Node_A440**, Raw_A440*);
 #endif /* merge_units */
-Word* func_0015AD60(Word* dst, Word* src); /* merge_units */
-#define func_0015AD60(a0, a1) ((void)func_0015AD60((Word *)(a0), (Word *)(a1))) /* merge_units */
+Word* std_list_cEnabledListItemPtr_generic_iterator_ctor(Word* dst, Word* src); /* merge_units */
+#define std_list_cEnabledListItemPtr_generic_iterator_ctor(a0, a1) ((void)std_list_cEnabledListItemPtr_generic_iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void func_0015AD50(Raw_A440*, void*);
+void std_list_cEnabledListItemPtr_end(Raw_A440*, void*);
 #endif /* merge_units */
-void func_0015AD50(Iter* out, Tree* t); /* merge_units */
-#define func_0015AD50(a0, a1) (func_0015AD50((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+void std_list_cEnabledListItemPtr_end(Iter* out, Tree* t); /* merge_units */
+#define std_list_cEnabledListItemPtr_end(a0, a1) (std_list_cEnabledListItemPtr_end((Iter *)(a0), (Tree *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void func_0015AD40(Node_A440**, Raw_A440*);
+void cLListIterator_cEnabledListItemPtr_ctor(Node_A440**, Raw_A440*);
 #endif /* merge_units */
-Word* func_0015AD40(Word* dst, Word* src); /* merge_units */
-#define func_0015AD40(a0, a1) ((void)func_0015AD40((Word *)(a0), (Word *)(a1))) /* merge_units */
+Word* cLListIterator_cEnabledListItemPtr_ctor(Word* dst, Word* src); /* merge_units */
+#define cLListIterator_cEnabledListItemPtr_ctor(a0, a1) ((void)cLListIterator_cEnabledListItemPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
 void cNpcTransfer_ctor(void*);
@@ -296,7 +296,7 @@ static inline void MkBegin(Node_A440** t)
 {
     Raw_A440 b;
     std_list_deleter_voidPtr_begin_void(&b, D_004EA1B0);
-    func_0015AD60(t, &b);
+    std_list_cEnabledListItemPtr_generic_iterator_ctor(t, &b);
 }
 static inline Node_A440* Begin()
 {
@@ -307,8 +307,8 @@ static inline Node_A440* Begin()
 static inline void MkEnd(Node_A440** en)
 {
     Raw_A440 e;
-    func_0015AD50(&e, D_004EA1B0);
-    func_0015AD40(en, &e);
+    std_list_cEnabledListItemPtr_end(&e, D_004EA1B0);
+    cLListIterator_cEnabledListItemPtr_ctor(en, &e);
 }
 static inline void MkEnd1(Node_A440** en)
 {
@@ -497,9 +497,9 @@ extern "C" void cNPC_CriticalNextFrame(Npc_A440* self, float dt)
         self->VC8(act);
 }
 #undef std_list_deleter_voidPtr_begin_void /* merge_units */
-#undef func_0015AD60 /* merge_units */
-#undef func_0015AD50 /* merge_units */
-#undef func_0015AD40 /* merge_units */
+#undef std_list_cEnabledListItemPtr_generic_iterator_ctor /* merge_units */
+#undef std_list_cEnabledListItemPtr_end /* merge_units */
+#undef cLListIterator_cEnabledListItemPtr_ctor /* merge_units */
 #undef cNpcTransfer_ctor /* merge_units */
 #undef cAiTransfer_ctor /* merge_units */
 #undef cAiTargetTransfer_ctor /* merge_units */
@@ -598,7 +598,7 @@ static inline void merge_flush_func_0015AD10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0015AD10 */
 
-/* merge_units: begin func_0015AD40 */
+/* merge_units: begin cLListIterator_cEnabledListItemPtr_ctor */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -606,22 +606,22 @@ static inline void merge_flush_func_0015AD10(void) {} /* merge_units */
  */
 
 
-Word* func_0015AD40(Word* dst, Word* src) {
+Word* cLListIterator_cEnabledListItemPtr_ctor(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
 
-void func_0015AD50(Iter* out, Tree* t) {
+void std_list_cEnabledListItemPtr_end(Iter* out, Tree* t) {
     out->p = &t->header;
 }
 
-Word* func_0015AD60(Word* dst, Word* src) {
+Word* std_list_cEnabledListItemPtr_generic_iterator_ctor(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
 static inline void merge_flush_func_0015AD40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0015AD40 */
+/* merge_units: end cLListIterator_cEnabledListItemPtr_ctor */
 
 /* merge_units: begin func_0015AD70 */
 #pragma push /* merge_units */

@@ -6,7 +6,7 @@
 
 /* library prototypes shared by the blocks below (C linkage) */
 #include "SFOLobby_helpers.h"
-void *memset(void *, int, int);
+void *memset(void*, int, unsigned int);
 int sprintf(void *, const void *, ...);
 int strlen(const void *);
 char *strncpy(void *, const void *, int);
@@ -2190,7 +2190,7 @@ static inline void ClearLists(SLB* s)
 #pragma pop /* merge_units */
 /* merge_units: end func_0044B370 */
 
-/* merge_units: begin func_0044B420 */
+/* merge_units: begin SFOLobby_CellScreenStart */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
 extern int SFOLobby_CellGetInfo(SLB*);
@@ -2225,7 +2225,7 @@ static inline int Online2(SLB* s)
     }
     return s->f265D;
 }
-int func_0044B420(SLB* s, int mode, void* a, void* b)
+int SFOLobby_CellScreenStart(SLB* s, int mode, void* a, void* b)
 {
     char key[0x60];
     char name[0x100];
@@ -2290,4 +2290,4 @@ int func_0044B420(SLB* s, int mode, void* a, void* b)
 #undef SFOLobbyList_AllocList /* merge_units */
 #undef D_004C0D10 /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0044B420 */
+/* merge_units: end SFOLobby_CellScreenStart */

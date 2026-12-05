@@ -21,7 +21,7 @@ void* cDME_GetLobby(void);
 void SFOLobby_LobbySetDisplay(void* g, int a);
 char* nGlobalization_GetString_charP(char* key);
 void GuiTextWidget_SetText(void* w, char* s, int a);
-void func_0033D800(S_002A8D60* self);
+void GuiNetJoinMission_OpenMissionSetup(S_002A8D60* self);
 int GuiMissionLobbyScreen_onMessage(S_002A8D60* self, void* w, int msg, int sub, char* text);
 }
 extern "C" int GuiNetJoinMission_onMessage(S_002A8D60* self, void* w, int msg, int sub, char* text)
@@ -58,7 +58,7 @@ extern "C" int GuiNetJoinMission_onMessage(S_002A8D60* self, void* w, int msg, i
             return 1;
         }
         if (w == self->p168) {
-            func_0033D800(self);
+            GuiNetJoinMission_OpenMissionSetup(self);
             return 1;
         }
     }

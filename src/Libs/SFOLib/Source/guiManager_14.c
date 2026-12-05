@@ -35,7 +35,7 @@ extern char D_004BF180[];
 extern void cTimerDisable_ctor(int* g);
 extern void cTimerDisable_dtor(int* g, int del);
 #if 0 /* merge_units */
-extern void cMemMan_Deallocate(int heap, void* p, const char* file, int line);
+extern void cMemMan_Deallocate(int heap, void* p, char* file, int line);
 #endif /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (char *)(a2), (a3))) /* merge_units */
 

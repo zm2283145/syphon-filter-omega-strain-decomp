@@ -77,7 +77,7 @@ extern void rt_comm_destroy(int handle);
 extern void rt_memory_free(void* ref);
 
 /* Releases an object and its sub-object; returns 2 on NULL, 0 otherwise. */
-int func_0030DED8(Obj* obj)
+int rt_upnp_destroy(Obj* obj)
 {
     Obj* local = 0;
     int ret = 2;

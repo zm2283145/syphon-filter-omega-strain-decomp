@@ -5,8 +5,8 @@
  */
 
 /* library prototypes shared by the blocks below (C linkage) */
-void *memcpy(void *, const void *, int);
-void *memset(void *, int, int);
+void *memcpy(void*, const void*, unsigned int);
+void *memset(void*, int, unsigned int);
 int strlen(const void *);
 char *strncpy(void *, const void *, int);
 

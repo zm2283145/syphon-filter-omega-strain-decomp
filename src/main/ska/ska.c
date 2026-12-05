@@ -59,7 +59,7 @@ void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 
 void Libc_Abort(void);
 void Libc_Fprintf(void* s, char* msg);
-void* opNew_uint_voidP(unsigned int size, void* p);
+void* opNew_uint_voidP(int size, void* p);
 #if 0 /* merge_units */
 void cSkaAnimAnchorListEntry_ctor(void* d, E_6840* s);
 #endif /* merge_units */

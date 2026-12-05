@@ -459,7 +459,7 @@ extern void* String_Dtor(void*, short);
 #define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
 
 
-extern char *strncpy(char *, const char *, int);
+extern char *strncpy(char*, const char*, unsigned int);
 extern void printf(char *, ...);
 extern void MissionSelectData_SelectMissionByName(int, char *);
 extern int Libc_Tolower(int);

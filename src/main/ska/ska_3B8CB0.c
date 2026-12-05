@@ -234,12 +234,12 @@ static inline void merge_flush_func_003B8F50(void) {}
 /* merge_units: begin func_003B8FB0 */
 #pragma push /* merge_units */
 extern void __construct_array(void* array, void* ctor, void* dtor, int elemSize, int count);
-extern int func_0018A210(int, int);
+extern int cSkaAnimEvent_dtor(int, int);
 extern int cSkaAnimEvent_ctor_void(int);
 
 /* Copy-construct the notification table: construct seven 8-byte entries, then copy all fourteen words. */
 SkaNotifyTable* cArray_FixedSize_cSkaAnimEvent_7_ctor_cArrayFixedSizeR(SkaNotifyTable* dst, SkaNotifyTable* src) {
-    __construct_array(dst, (void*)cSkaAnimEvent_ctor_void, (void*)func_0018A210, 8, 7);
+    __construct_array(dst, (void*)cSkaAnimEvent_ctor_void, (void*)cSkaAnimEvent_dtor, 8, 7);
     dst->words[0] = src->words[0];
     dst->words[1] = src->words[1];
     dst->words[2] = src->words[2];

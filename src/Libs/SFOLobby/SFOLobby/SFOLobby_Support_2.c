@@ -87,7 +87,7 @@ static inline void merge_flush_func_00443260(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma mpwc_relax on
 #if 0 /* merge_units */
-extern int atoi(char*);
+extern int atoi(const char*);
 #endif /* merge_units */
 #define atoi(a0) (atoi((int)(a0))) /* merge_units */
 

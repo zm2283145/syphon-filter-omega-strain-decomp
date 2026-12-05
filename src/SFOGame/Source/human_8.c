@@ -581,7 +581,7 @@ typedef struct Holder_00190F90 {
     Rec14* data;
 } Holder_00190F90;
 
-extern void func_00191040(Tmp20*, int, int*);
+extern void cSkaAnimCheckpoints_cTimedEvent_ctor(Tmp20*, int, int*);
 extern void std_vector_imp_cTimedEvent_insert(void*, Rec14*, int, Tmp20*);
 
 /* Builds a record from (a1, {a2, a3}) and appends it to the vector at +0x3C. */
@@ -590,7 +590,7 @@ Holder_00190F90* cSkaAnimCheckpoints_ScheduleEvent(Holder_00190F90* self, int a1
     int pair[2];
     pair[0] = a2;
     pair[1] = a3;
-    func_00191040(&rec, a1, pair);
+    cSkaAnimCheckpoints_cTimedEvent_ctor(&rec, a1, pair);
     std_vector_imp_cTimedEvent_insert(self->vec, self->data + self->count, 1, &rec);
     return self;
 }

@@ -55,8 +55,8 @@ Agent0450 *cGameSystem_GetAgentData(void *a, int i);
 void std_vector_int_push_back(VecI0450 *v, int *p);
 void* func_0013A040(void* v, short f);
 void std_vector_int_ctor_void(VecI0450 *v);
-void func_00296FA0(List0450 *l);
-void* func_00299360(void* l, short f);
+void std_vector_tAchievementInfo_ctor_void(List0450 *l);
+void* std_vector_deleter_tAchievementInfo_dtor(void* l, short f);
 void cAgentData_GetAchievements(Agent0450 *a, unsigned char type, List0450 *out);
 void cAgentData_GetRatings(Agent0450 *a, List0450 *out);
 #if 0 /* merge_units */
@@ -67,16 +67,16 @@ void cQuipList_QueueUp(Vec12* vec, const char* name, float seconds); /* merge_un
 #define cQuipList_QueueUp(a0, a1, a2) (cQuipList_QueueUp((Vec12 *)(a0), (const char *)(a1), (a2))) /* merge_units */
 
 #if 0 /* merge_units */
-int *func_00460B40(VecI0450 *v, int i);
+int *cArray_int_opIndex(VecI0450 *v, int i);
 #endif /* merge_units */
-int* func_00460B40(PtrVec* v, int i); /* merge_units */
-#define func_00460B40(a0, a1) (func_00460B40((PtrVec *)(a0), (a1))) /* merge_units */
+int* cArray_int_opIndex(PtrVec* v, int i); /* merge_units */
+#define cArray_int_opIndex(a0, a1) (cArray_int_opIndex((PtrVec *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-int func_00460B50(VecI0450 *v);
+int cArray_int_Size(VecI0450 *v);
 #endif /* merge_units */
-int func_00460B50(PtrVec* v); /* merge_units */
-#define func_00460B50(a0) (func_00460B50((PtrVec *)(a0))) /* merge_units */
+int cArray_int_Size(PtrVec* v); /* merge_units */
+#define cArray_int_Size(a0) (cArray_int_Size((PtrVec *)(a0))) /* merge_units */
 
 void GuiEndGameAwards_PlayQuips(Obj0450 *o);
 }
@@ -92,18 +92,18 @@ static inline bool HasCur(Agent0450 *a)
 static inline void Report(Obj0450 *o, VecI0450 *v, int kind)
 {
     char buf[32];
-    int n = func_00460B50(v);
+    int n = cArray_int_Size(v);
     if (n != 0) {
         if (n > 1) {
             int i;
-            for (i = 0; i < func_00460B50(v); i++) {
-                sprintf(buf, D_004C2610, *func_00460B40(v, i) + 1);
+            for (i = 0; i < cArray_int_Size(v); i++) {
+                sprintf(buf, D_004C2610, *cArray_int_opIndex(v, i) + 1);
                 cQuipList_QueueUp(&o->vec350, buf, 0.0f);
             }
             sprintf(buf, D_004C2608, kind);
             cQuipList_QueueUp(&o->vec350, buf, 1.0f);
         } else {
-            sprintf(buf, D_004C25F8, kind, *func_00460B40(v, 0) + 1);
+            sprintf(buf, D_004C25F8, kind, *cArray_int_opIndex(v, 0) + 1);
             cQuipList_QueueUp(&o->vec350, buf, 1.0f);
         }
     }
@@ -130,7 +130,7 @@ void GuiEndGameAwards_PlayQuips(Obj0450 *o)
     for (idx = 0; idx < n; idx++) {
         Agent0450 *agent = cGameSystem_GetAgentData(g_Game, idx);
         List0450 list;
-        func_00296FA0(&list);
+        std_vector_tAchievementInfo_ctor_void(&list);
         list.flag = 1;
         if (agent->b70) {
             if (HasCur(agent))
@@ -161,7 +161,7 @@ void GuiEndGameAwards_PlayQuips(Obj0450 *o)
                 } while (++j < list.count);
             }
         }
-        func_00299360(&list, 0);
+        std_vector_deleter_tAchievementInfo_dtor(&list, 0);
     }
     Report(o, &v6, 6);
     Report(o, &v7, 7);
@@ -173,8 +173,8 @@ void GuiEndGameAwards_PlayQuips(Obj0450 *o)
     func_0013A040(&v6, -1);
 }
 #undef cQuipList_QueueUp /* merge_units */
-#undef func_00460B40 /* merge_units */
-#undef func_00460B50 /* merge_units */
+#undef cArray_int_opIndex /* merge_units */
+#undef cArray_int_Size /* merge_units */
 static inline void merge_flush_func_00460450(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00460450 */
@@ -220,11 +220,11 @@ extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
 extern int cGameFrontEnd_CloseZeusHog(int);
 extern int GuiWidget_onRemove(void* self);
 
-int* func_00460B40(PtrVec* v, int i) {
+int* cArray_int_opIndex(PtrVec* v, int i) {
     return v->data + i;
 }
 
-int func_00460B50(PtrVec* v) {
+int cArray_int_Size(PtrVec* v) {
     return v->count;
 }
 

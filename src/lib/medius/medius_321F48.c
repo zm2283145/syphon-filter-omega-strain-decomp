@@ -1,5 +1,5 @@
 /* Park-Miller minimal standard RNG step. Register-pinned locals reproduce retail register allocation. */
-void func_00321F48(int *seed)
+void NuRand(int *seed)
 {
     register int s asm("$5") = *seed;
     register unsigned int k asm("$6") = 16807;

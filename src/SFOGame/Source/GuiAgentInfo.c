@@ -122,8 +122,8 @@ extern int SFOLobby_CellIsPlayerCellLeader(char*);
 extern int SFOLobby_GetErrorDetails(char*, int);
 extern char* SFOLobby_CellGetName(char*);
 extern char* func_00448FF0(char*, int);
-extern void* memset(void*, int, int);
-extern void* memcpy(void*, void*, int);
+extern void* memset(void*, int, unsigned int);
+extern void* memcpy(void*, const void*, unsigned int);
 extern void* cGameSystem_GetAgentData(void*, int);
 extern void SKL_UncompressSKL(Blk*, char*);
 extern void Monster_LoadMenSKLs(void*, char*, char*);
@@ -312,14 +312,14 @@ void* String_Dtor(void* s, short f);
 
 
 char* cDME_GetLobby(void);
-void Libc_Strcpy(char* dst, char* src);
+void Libc_Strcpy(char* dst, const char* src);
 int cAgentData_GetStat(Agent_09F0* a, int id);
-void func_00296FA0(Rel_09F0* r);
+void std_vector_tAchievementInfo_ctor_void(Rel_09F0* r);
 #if 0 /* merge_units */
-void* func_00299360(void* r, short f);
+void* std_vector_deleter_tAchievementInfo_dtor(void* r, short f);
 #endif /* merge_units */
-void* func_00299360(void* self, short deleteFlag); /* merge_units */
-#define func_00299360(a0, a1) ((void)func_00299360((void *)(a0), (a1))) /* merge_units */
+void* std_vector_deleter_tAchievementInfo_dtor(void* self, short deleteFlag); /* merge_units */
+#define std_vector_deleter_tAchievementInfo_dtor(a0, a1) ((void)std_vector_deleter_tAchievementInfo_dtor((void *)(a0), (a1))) /* merge_units */
 
 
 void cAgentData_GetRatings(Agent_09F0* a, Rel_09F0* r);
@@ -373,7 +373,7 @@ extern "C" void GuiAgentInfo_DisplayLocalAgent(Panel_09F0* p)
     p->sAC = cAgentData_GetStat(a, 7);
     p->sB0 = cAgentData_GetStat(a, 8);
     p->sB4 = cAgentData_GetStat(a, 0);
-    func_00296FA0(&r1);
+    std_vector_tAchievementInfo_ctor_void(&r1);
     r1.own = 1;
     cAgentData_GetRatings(cGameSystem_GetAgentData(&g_Game, -1), &r1);
     int k = 0; for (int i = 0; i < 6; i++) {
@@ -382,7 +382,7 @@ extern "C" void GuiAgentInfo_DisplayLocalAgent(Panel_09F0* p)
             p->flags[i][j] = r1[k++].on != 0;
         }
     }
-    func_00296FA0(&r2);
+    std_vector_tAchievementInfo_ctor_void(&r2);
     r2.own = 1;
     cAgentData_GetAchievements(a, 0, &r2);
     for (int i = 0; i < 8; i++) {
@@ -397,42 +397,42 @@ extern "C" void GuiAgentInfo_DisplayLocalAgent(Panel_09F0* p)
     }
     GuiAgentInfo_SetupWidgets(p);
     p->fFC = 0;
-    func_00299360(&r2, 0);
-    func_00299360(&r1, 0);
+    std_vector_deleter_tAchievementInfo_dtor(&r2, 0);
+    std_vector_deleter_tAchievementInfo_dtor(&r1, 0);
 }
 #undef g_Game /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */
 #undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
 #undef std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */
 #undef String_Dtor /* merge_units */
-#undef func_00299360 /* merge_units */
+#undef std_vector_deleter_tAchievementInfo_dtor /* merge_units */
 #undef GuiAgentInfo_AgentInfo_Reset /* merge_units */
 #undef GuiAgentInfo_SetupWidgets /* merge_units */
 static inline void merge_flush_func_003609F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003609F0 */
 
-/* merge_units: begin func_00360EB0 */
+/* merge_units: begin cArray_tAchievementInfo_dtor_void_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "member_dtor_chain.h"
 
 /* Deleting destructor that runs the member destructor. */
-DEFINE_MEMBER_DTOR_CHAIN(func_00360EB0, func_00299360)
+DEFINE_MEMBER_DTOR_CHAIN(cArray_tAchievementInfo_dtor_void_6, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_00360EB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00360EB0 */
+/* merge_units: end cArray_tAchievementInfo_dtor_void_6 */
 
-/* merge_units: begin func_00360F20 */
+/* merge_units: begin std_vector_tAchievementInfo_dtor_void_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(func_00360F20, func_00299360)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tAchievementInfo_dtor_void_6, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_00360F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00360F20 */
+/* merge_units: end std_vector_tAchievementInfo_dtor_void_6 */
 
 /* merge_units: begin func_00360F80 */
 #pragma push /* merge_units */
@@ -453,13 +453,13 @@ static inline void merge_flush_func_00360F80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00360F80 */
 
-/* merge_units: begin func_00360FA0 */
+/* merge_units: begin std_vector_imp_tAchievementInfo_dtor_void_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "direct_base_dtor.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_DIRECT_BASE_DTOR(func_00360FA0, func_00299360)
+DEFINE_DIRECT_BASE_DTOR(std_vector_imp_tAchievementInfo_dtor_void_6, std_vector_deleter_tAchievementInfo_dtor)
 static inline void merge_flush_func_00360FA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00360FA0 */
+/* merge_units: end std_vector_imp_tAchievementInfo_dtor_void_6 */

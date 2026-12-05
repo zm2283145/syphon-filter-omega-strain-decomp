@@ -33,7 +33,7 @@ static inline void merge_flush_func_001BE870(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BE870 */
 
-/* merge_units: begin func_001BE960 */
+/* merge_units: begin std_deque_deleter_common_cSkaSystem_Request_make_iterator_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -43,12 +43,12 @@ struct RingE960 {
 struct DqItE960 { RingE960 ring; char* elem; char* bend; };
 struct DqE960 { int capacity; int count; int size; int** data; unsigned int start; };
 #if 0 /* merge_units */
-extern "C" void func_001BEAD0(RingE960* out, DqE960* arr);
+extern "C" void _cdeque_deleter_common_int_begin_2(RingE960* out, DqE960* arr);
 #endif /* merge_units */
 struct IntSpan; /* merge_units */
 struct IntArray; /* merge_units */
-extern "C" void func_001BEAD0(IntSpan* out, IntArray* arr); /* merge_units */
-#define func_001BEAD0(a0, a1) (func_001BEAD0((IntSpan *)(a0), (IntArray *)(a1))) /* merge_units */
+extern "C" void _cdeque_deleter_common_int_begin_2(IntSpan* out, IntArray* arr); /* merge_units */
+#define _cdeque_deleter_common_int_begin_2(a0, a1) (_cdeque_deleter_common_int_begin_2((IntSpan *)(a0), (IntArray *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
 extern "C" RingE960* func_001BEAA0(RingE960* d, RingE960* s);
@@ -56,13 +56,13 @@ extern "C" RingE960* func_001BEAA0(RingE960* d, RingE960* s);
 extern "C" Quad* func_001BEAA0(Quad* d, Quad* s); /* merge_units */
 #define func_001BEAA0(a0, a1) ((RingE960 *)func_001BEAA0((Quad *)(a0), (Quad *)(a1))) /* merge_units */
 
-extern "C" void func_001BE960(DqItE960* out, DqE960* dq, int n) {
+extern "C" void std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(DqItE960* out, DqE960* dq, int n) {
     unsigned int idx = n + dq->start;
     RingE960 q;
     RingE960 it;
     RingE960 s;
     char* blk;
-    func_001BEAD0(&s, dq);
+    _cdeque_deleter_common_int_begin_2(&s, dq);
     func_001BEAA0(&q, &s);
     it = q;
     RingE960* rp = &it;
@@ -80,11 +80,11 @@ extern "C" void func_001BE960(DqItE960* out, DqE960* dq, int n) {
     out->elem = blk + (idx & 7) * 248;
     out->bend = blk + 0x7C0;
 }
-#undef func_001BEAD0 /* merge_units */
+#undef _cdeque_deleter_common_int_begin_2 /* merge_units */
 #undef func_001BEAA0 /* merge_units */
 static inline void merge_flush_func_001BE960(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001BE960 */
+/* merge_units: end std_deque_deleter_common_cSkaSystem_Request_make_iterator_2 */
 
 /* merge_units: begin human_1BEAA0 */
 #pragma push /* merge_units */
@@ -106,7 +106,7 @@ Quad* func_001BEAA0(Quad* d, Quad* s) {
 }
 
 /* Build begin/end/capacity-end pointers from a counted int array. */
-void func_001BEAD0(IntSpan* out, IntArray* arr) {
+void _cdeque_deleter_common_int_begin_2(IntSpan* out, IntArray* arr) {
     out->end = arr->data + arr->size;
     out->begin = arr->data;
     out->end2 = out->begin + arr->size;

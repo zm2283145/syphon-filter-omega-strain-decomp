@@ -314,7 +314,7 @@ Tok_6150* cSkaAnimationSet_cMyIStream_opShr(Tok_6150* self, Str_6150* out); /* m
 
 
 extern char* cString_CStr(Str2_5580* s);
-extern int atoi(char* s);
+extern int atoi(const char* s);
 extern long long atof(char* s);
 extern float SoftFloat_DoubleToFloat(long long a);
 #if 0 /* merge_units */

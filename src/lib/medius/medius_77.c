@@ -347,7 +347,7 @@ typedef struct { unsigned char kind; unsigned char id; unsigned short len; int v
 typedef struct { int type; char pad[0x48]; int f4C; char pad2[0x24]; int f74; char pad3[0x18]; } ScfPeer_0030A368;
 typedef struct { int sock; ScfPeer_0030A368 *ents; char pad[0x40]; unsigned char b48; } ScfSock_0030A368;
 extern void *memset(void *d, int c, unsigned int n);
-extern int Libc_Memcmp(const void *a, const void *b, int n);
+extern int Libc_Memcmp(void* a, void* b, int n);
 extern void rt_time_get_time_stamp(int *t);
 
 int rt_udp_process_heartbeat(ScfSock_0030A368 *s, void *key, int idx)

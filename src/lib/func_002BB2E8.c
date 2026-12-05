@@ -2,6 +2,6 @@
 
 extern int _sceMcpWriteUserClustOnCache(int, int, int);
 
-int func_002BB2E8(int a0, int a1, int a2) {
+int _sceMcpWriteUserClust(int a0, int a1, int a2) {
     return _sceMcpWriteUserClustOnCache(a0, a1, a2);
 }

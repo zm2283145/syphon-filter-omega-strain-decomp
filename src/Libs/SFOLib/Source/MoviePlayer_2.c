@@ -120,7 +120,7 @@ extern char D_004E9B70[];
 extern void ClearVram(int a, int b, int c, int d);
 extern void cTexMan_AllocStaticVram(int a, int b, int c, int d);
 extern int strlen(const char* s);
-extern char* strncpy(char* d, const char* s, int n);
+extern char* strncpy(char* d, const char* s, unsigned int n);
 extern void Libc_Strcpy(char* d, const char* s);
 extern void cFileMan_ctor_charP_cFileManR(Obj8450* o, char* path, void* p);
 #if 0 /* merge_units */

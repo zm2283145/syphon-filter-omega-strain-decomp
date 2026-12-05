@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0042D0E0 */
+/* merge_units: begin cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -15,7 +15,7 @@
 #include "types.h"
 
 /* Iterator copy-assignment. */
-Word* func_0042D0E0(Word* dst, Word* src) {
+Word* cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(Word* dst, Word* src) {
     dst->value = src->value;
     return dst;
 }
@@ -30,7 +30,7 @@ void std_map_cString_cConsCommandPtr_begin(Iter* out, Tree* t) {
     out->p = t->leftmost;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_0042D0E0 */
+/* merge_units: end cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor */
 
 /* merge_units: begin func_0042D110 */
 #pragma push /* merge_units */
@@ -48,13 +48,13 @@ void std_map_cString_cConsCommandPtr_end_void_2(TransferTimerIterator* result, R
 #define std_map_cString_cConsCommandPtr_end_void_2(a0, a1) (std_map_cString_cConsCommandPtr_end_void_2((Iter *)(a0), (Tree *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void func_0042D0E0(TransferTimerIterator* result, const TransferTimerIterator* source);
+void cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(TransferTimerIterator* result, const TransferTimerIterator* source);
 #endif /* merge_units */
-#define func_0042D0E0(a0, a1) ((void)func_0042D0E0((Word *)(a0), (Word *)(a1))) /* merge_units */
+#define cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(a0, a1) ((void)cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
 void std_tree_pair_int_value_compare_erase_tree_5(RbTree* tree, TransferTimerIterator* position);
 void std_tree_pair_int_value_compare_insert_one_pairR_4(TransferInsertResult* result, RbTree* tree, const TransferTimerValue* value);
-void printf(const char* format, ...);
+void printf(char* format, ...);
 }
 
 /* Remove an existing transfer timer after logging its object ID. */
@@ -70,7 +70,7 @@ extern "C" void NetObjectMgr_RemoveTransferTimer(const GobjId* id)
     TransferTimerNode* node = found.node;
     printf("RemoveTransferTimer timer for %.8X\n", id->word);
     std_map_cString_cConsCommandPtr_end_void_2(&rawEnd, &D_00582720);
-    func_0042D0E0(&end, &rawEnd);
+    cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(&end, &rawEnd);
     if ((node == end.node) ^ 1) {
         position.node = node;
         std_tree_pair_int_value_compare_erase_tree_5(&D_00582720, &position);
@@ -91,7 +91,7 @@ extern "C" void NetObjectMgr_AddTransferTimer(const GobjId* id)
     TransferTimerNode* node = found.node;
     printf("Adding transfer timer for %.8X\n", id->word);
     std_map_cString_cConsCommandPtr_end_void_2(&rawEnd, &D_00582720);
-    func_0042D0E0(&end, &rawEnd);
+    cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor(&end, &rawEnd);
     if (node == end.node) {
         value.id.word = id->word;
         value.deadline = retry_threshold() + 45000;
@@ -101,6 +101,6 @@ extern "C" void NetObjectMgr_AddTransferTimer(const GobjId* id)
     }
 }
 #undef std_map_cString_cConsCommandPtr_end_void_2 /* merge_units */
-#undef func_0042D0E0 /* merge_units */
+#undef cAssocArray_cString_cConsCommandPtr_ConstIterator_ctor /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042D110 */

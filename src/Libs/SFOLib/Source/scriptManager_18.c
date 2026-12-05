@@ -357,8 +357,8 @@ struct CeInterp { char pad0[0x4E5C]; void* mMessageHandlers; };
 #pragma opt_strength_reduction off
 extern "C" {
 void std_tree_pair_int_value_compare_cAllocator_pair_find_intR(CeIt* out, void* tree, const int* key);
-void func_003DD770(CeIt* out, void* tree);
-void func_003DD760(CeIt* out, CeIt* src);
+void std_map_int_cArray_FuncDefPtrPtr_cAllocator_pair_end(CeIt* out, void* tree);
+void cAssocArray_int_cArray_FuncDefPtrPtr_Iterator_ctor(CeIt* out, CeIt* src);
 int** cArray_intPtr_opIndex_int(void* arr, int i);
 int cGroup_Contains(void* grp, CeSys* g);
 CeClass* cScriptBase_getClass(int t);
@@ -382,8 +382,8 @@ unsigned char cScriptInterpreter_callEvent_cSystemP_cMessageP_charP_int_etc(CeIn
     CeIt end, it, e0;
     std_tree_pair_int_value_compare_cAllocator_pair_find_intR(&it, self->mMessageHandlers, &msgType);
     CeNode* node = it.n;
-    func_003DD770(&e0, self->mMessageHandlers);
-    func_003DD760(&end, &e0);
+    std_map_int_cArray_FuncDefPtrPtr_cAllocator_pair_end(&e0, self->mMessageHandlers);
+    cAssocArray_int_cArray_FuncDefPtrPtr_Iterator_ctor(&end, &e0);
     if (node == end.n)
         return 0;
     {

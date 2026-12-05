@@ -4,19 +4,19 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002A7920 */
+/* merge_units: begin String_Dtor_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "stream_string_dtor.h"
 
 /* Destroy a string holder: free heap storage, optionally delete. */
-DEFINE_STREAM_STRING_DTOR(func_002A7920)
+DEFINE_STREAM_STRING_DTOR(String_Dtor_7)
 static inline void merge_flush_func_002A7920(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A7920 */
+/* merge_units: end String_Dtor_7 */
 
-/* merge_units: begin func_002A7A10 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_5 */
 #pragma push /* merge_units */
 #include "types.h"
 
@@ -36,7 +36,7 @@ typedef struct { char unused; } Allocator; /* empty allocator object passed by v
 extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
 
 /* Assigns the range [first, last) to the string (replaces the whole contents). */
-void* func_002A7A10(SsoString* str, const char* first, const char* last)
+void* std_basic_string_char_char_traits_char_assign_charP_charP_intP_5(SsoString* str, const char* first, const char* last)
 {
     Allocator alloc;
     int len;
@@ -48,7 +48,7 @@ void* func_002A7A10(SsoString* str, const char* first, const char* last)
 }
 static inline void merge_flush_func_002A7A10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002A7A10 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_5 */
 
 /* merge_units: begin func_002A7A60 */
 #pragma push /* merge_units */

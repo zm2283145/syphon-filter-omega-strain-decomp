@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin medius_30FBA0 */
-extern int Libc_Strncmp(const char *, const char *, unsigned int);
+extern int Libc_Strncmp(const char*, const char*, int);
 extern char *strncpy(char *, const char *, unsigned int);
 extern int func_0030EFD0(void *, void *, const char *);
 extern char *D_00491394;

@@ -66,9 +66,9 @@ void cSkaAnimEndedMessage_dtor(void* p, int f);
 void* func_0018C6A0(cSkaSys* s);
 cPlaybackGroupId nSka_GetPlaybackGroupId(int m);
 void cSkaRequestStream_AddRequest(void* s, int node, int mode, cCrossFade* cf, const cPlaybackGroupId& pg, const cAnimEndedMsg& m1, const cAnimEndedMsg& m2, cAnimCheckpoints* x, float f0, float f1);
-void* func_001BE5A0(void* p, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void* func_0018A210(void* self, short deleteFlag);
+void* cSkaAnimEvent_dtor(void* self, short deleteFlag);
 void cSndFx_ctor_int_charP_cGOBJP_int(void* s, int a, char* name, void* g, int b);
 void cPlaySoundMsg_ctor_cSndFxR(void* m, void* s, void* g);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
@@ -144,8 +144,8 @@ extern "C" void cHuman_GrabLedge(cHuman* self)
         name.Init(D_0049DD30);
         int node = cSkaAnimationSet_GetNode_cString16NR(sys->lib, &name);
         Play(sys, node, 1, &cf, pcp);
-        func_001BE5A0(cp.tail, 0);
-        __destroy_array(cp.pairs, (void*)func_0018A210, 8, 7);
+        std_vector_deleter_cTimedEvent_dtor(cp.tail, 0);
+        __destroy_array(cp.pairs, (void*)cSkaAnimEvent_dtor, 8, 7);
     }
     {
         cString48 name;
@@ -165,8 +165,8 @@ extern "C" void cHuman_GrabLedge(cHuman* self)
         name.Init(D_0049DCF0);
         int node = cSkaAnimationSet_GetNode_cString16NR(sys->lib, &name);
         Play(sys, node, 0, &cf, pcp);
-        func_001BE5A0(cp.tail, 0);
-        __destroy_array(cp.pairs, (void*)func_0018A210, 8, 7);
+        std_vector_deleter_cTimedEvent_dtor(cp.tail, 0);
+        __destroy_array(cp.pairs, (void*)cSkaAnimEvent_dtor, 8, 7);
     }
     if (self->prioBits) {
         SetBit(self->prioBits, 5);

@@ -34,7 +34,7 @@ int cAgentData_GetNumSavedBytes(int);
 int cMemCard_GetClustersNeeded(Net_441780*, int);
 int cMemCard_FileExists(Net_441780*, char*);
 #if 0 /* merge_units */
-int SaveAgentWidget_FindSlotFile(int, char*, char*);
+int SaveAgentWidget_FindSlotFile(int, const char*, char*);
 #endif /* merge_units */
 int SaveAgentWidget_FindSlotFile(int slot, const char* want, char* out); /* merge_units */
 #define SaveAgentWidget_FindSlotFile(a0, a1, a2) (SaveAgentWidget_FindSlotFile((a0), (const char *)(a1), (a2))) /* merge_units */
@@ -48,7 +48,7 @@ void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self); /* merge_units */
 
 
 int sprintf(char*, const char*, ...);
-char* strncpy(char*, const char*, int);
+char* strncpy(char*, const char*, unsigned int);
 char* strstr(const char*, const char*);
 char* Libc_Strcat(char*, const char*);
 void Libc_Strcpy(char*, const char*);
@@ -334,7 +334,7 @@ void cMemCard_FullCheck(Net_441CA0*);
 int cMemCard_Format(Net_441CA0*);
 int cMemCard_MakeGameDir(Net_441CA0*);
 #if 0 /* merge_units */
-int SaveAgentWidget_FindSlotFile(int, char*, char*);
+int SaveAgentWidget_FindSlotFile(int, const char*, char*);
 #endif /* merge_units */
 #define SaveAgentWidget_FindSlotFile(a0, a1, a2) (SaveAgentWidget_FindSlotFile((a0), (const char *)(a1), (a2))) /* merge_units */
 

@@ -14,7 +14,7 @@ struct SCRShort { unsigned char isLong : 1; unsigned char len : 7; char buf[11];
 struct SCRStr { union { SCRLong l; SCRShort s; } u; };
 
 extern "C" {
-int Libc_Memcmp(const char* a, const char* b, unsigned int n);
+int Libc_Memcmp(const char* a, const char* b, int n);
 }
 
 static inline unsigned char SCR_ShortLen(const SCRStr* s) { return s->u.s.len; }

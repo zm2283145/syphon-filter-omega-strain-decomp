@@ -28,7 +28,7 @@ extern P_4651F0* g_LocalPlayer;
 extern char D_004C2910[];
 extern char D_004C2930[];
 extern char D_004C2948[];
-int String_CompareNoCase(char* a, char* b);
+int String_CompareNoCase(const char* a, const char* b);
 int cGameFrontEnd_IsMessageBoxAwake_void_2(void* p);
 int GuiGameScreen_IsChooseMenuActive(void* p);
 M_4651F0* Gui_Canvas(void);

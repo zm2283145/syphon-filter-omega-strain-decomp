@@ -61,7 +61,7 @@ extern char D_004A4D80[];
 extern void rpccall_end(void* p);
 extern void WaitSema(int s);
 extern int sceSifCallRpc(void* cd, int fno, int mode, void* send, int ssize, void* recv, int rsize, void (*end)(void*), void* param);
-extern int scePrintf(char* fmt, ...);
+extern int scePrintf(const char* fmt, ...);
 int sceUsbKbClearRbuf(unsigned int port)
 {
     E223FF0* e;

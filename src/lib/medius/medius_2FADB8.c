@@ -4,7 +4,7 @@ extern void *memset(void *, int, unsigned int);
 extern int rt_list_buf_is_valid(L *);
 extern int rt_list_buf_create(L *, unsigned int);
 extern int rt_list_buf_get_tail(L *, N **);
-extern int rt_list_buf_insert(L *, N *, char *, int);
+extern int rt_list_buf_insert(L*, N*, char*, unsigned int);
 /* same-unit callee stub: weak, in a section the link discards (the real function is defined elsewhere); restores retail delay-slot choices */
 int __attribute__((weak, section(".dtors_drop"))) rt_list_buf_destroy(L *p) { return 0; }
 int rt_list_buf_resize_buffer(L *l, unsigned int n)

@@ -284,15 +284,15 @@ static inline void merge_flush_func_0029A190(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0029A190 */
 
-/* merge_units: begin func_0029A950 */
+/* merge_units: begin cPlaySoundMsg_dtor_void_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(func_0029A950, D_004DAE30)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_void_3, D_004DAE30)
 static inline void merge_flush_func_0029A950(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0029A950 */
+/* merge_units: end cPlaySoundMsg_dtor_void_3 */
 
 /* merge_units: begin func_0029A9E0 */
 #pragma push /* merge_units */
@@ -637,11 +637,11 @@ extern V29B* Gui_Canvas(void);
 
 
 
-extern int String_CompareNoCase(char*, char*);
+extern int String_CompareNoCase(const char*, const char*);
 extern unsigned char D_005721C0;
 extern int NumClientConnections(void);
 extern void cMemMan_ReleaseBin(int);
-extern void cMemMan_Init_int_uint_uint(int, int, int);
+extern void cMemMan_Init_int_uint_uint(int, unsigned int, unsigned int);
 }
 static inline int ok29B(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
 extern "C" void GuiGameOptions_onWake(G29B* g) {

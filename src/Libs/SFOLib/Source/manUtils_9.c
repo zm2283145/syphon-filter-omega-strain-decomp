@@ -34,7 +34,7 @@ static inline void merge_flush_func_00406750(void) {}
 
 /* merge_units: begin func_004067E0 */
 #pragma push /* merge_units */
-extern int Libc_Strncmp(char* a, char* b, int n);
+extern int Libc_Strncmp(const char* a, const char* b, int n);
 /* Body kind from the mesh family of the first part pair. */
 int SKL_FindSex(H2Pack* p) {
     char* name;
@@ -121,8 +121,8 @@ int SKL_FindSex(SKL* s);
 #endif /* merge_units */
 #define SKL_FindSex(a0) (SKL_FindSex((H2Pack *)(a0))) /* merge_units */
 
-int strlen(char* s);
-int Libc_Strncmp(char* a, char* b, int n);
+int strlen(const char* s);
+int Libc_Strncmp(const char* a, const char* b, int n);
 
 static inline int kmeq2(__int128 a, __int128 b, __int128 m) {
     __int128 y;

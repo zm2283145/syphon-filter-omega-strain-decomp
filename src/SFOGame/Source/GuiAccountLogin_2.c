@@ -38,7 +38,7 @@ int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, void*, int); /* merge
 #define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5))) /* merge_units */
 
 char* std_basic_string_char_char_traits_char_c_str(void* s);
-int func_00445A40(void* g, char* a, char* b);
+int SFOLobby_AccountLogIn(void* g, char* a, char* b);
 int strcmp(const char* a, const char* b);
 void Libc_Strcpy(char* d, const char* s);
 #if 0 /* merge_units */
@@ -62,7 +62,7 @@ void GuiSaveAgentWidget_HandleEvent(void*); /* merge_units */
 #if 0 /* merge_units */
 void std_basic_string_char_char_traits_char_ctor_charP(Str_00289440* s, const char* c);
 #endif /* merge_units */
-void std_basic_string_char_char_traits_char_ctor_charP(void*, const char*); /* merge_units */
+void std_basic_string_char_char_traits_char_ctor_charP(void*, char*); /* merge_units */
 #define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */
 
 void std_basic_string_char_char_traits_char_assign_basicstringR(Str_00289440* d, Str_00289440* s);
@@ -95,7 +95,7 @@ extern "C" void GuiAccountLogin_LoginAccount(S_00289440* self)
         void* ui = D_004FFC04;
         self->fA8 = cGameFrontEnd_PushMessageBox(ui, 0, D_004A9730, GuiLobbyScreen_GetLobbyString(self, 0x1B, 0, 0, 0, 0), 0, 0);
         pw = std_basic_string_char_char_traits_char_c_str(self->p94->s48);
-        ok = func_00445A40(g, std_basic_string_char_char_traits_char_c_str(self->p8C->s48), pw);
+        ok = SFOLobby_AccountLogIn(g, std_basic_string_char_char_traits_char_c_str(self->p8C->s48), pw);
     }
     if (ok) {
         unsigned char changed;
@@ -242,7 +242,7 @@ struct S_0028A180; /* merge_units */
 void GuiAccountLogin_EditPassword(S_0028A180* self); /* merge_units */
 #define GuiAccountLogin_EditPassword(a0) (GuiAccountLogin_EditPassword((S_0028A180 *)(a0))) /* merge_units */
 
-char* strncpy(char* d, const char* s, int n);
+char* strncpy(char* d, const char* s, unsigned int n);
 void GuiLobbyScreen_PushLobbyScreen(S_00289990* self, int a);
 int GuiLobbyScreen_onInput(S_00289990* self, Ev_00289990* ev);
 }
@@ -910,16 +910,16 @@ static inline void merge_flush_func_0028A860(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0028A860 */
 
-/* merge_units: begin func_0028AD50 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_0028AD50)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_7)
 static inline void merge_flush_func_0028AD50(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0028AD50 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_7 */
 
 /* merge_units: begin func_0028ADE0 */
 #pragma push /* merge_units */
@@ -932,14 +932,14 @@ static inline void merge_flush_func_0028ADE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0028ADE0 */
 
-/* merge_units: begin func_0028B120 */
+/* merge_units: begin String_Dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 #include "stream_string_dtor.h"
 
 /* Destroy a string holder: free heap storage, optionally delete. */
-DEFINE_STREAM_STRING_DTOR(func_0028B120)
+DEFINE_STREAM_STRING_DTOR(String_Dtor_3)
 static inline void merge_flush_func_0028B120(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0028B120 */
+/* merge_units: end String_Dtor_3 */

@@ -16,7 +16,7 @@ int GuiManager_OpenGui(...);
 char * cDME_GetLobby(...);
 extern int D_004FFC04;
 }
-extern "C" void func_0033D800(char * arg0) {
+extern "C" void GuiNetJoinMission_OpenMissionSetup(char * arg0) {
     int temp_s0;
     void **temp_v0_2;
     char * temp_v0;

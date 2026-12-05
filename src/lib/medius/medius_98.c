@@ -360,7 +360,7 @@ typedef struct {
 
 typedef struct { float f[20]; } Tmp_c3f0;
 
-extern int func_00323248(void);
+extern int getVuFftMode(void);
 extern void VU0Save(Ctx_c3f0 *c);
 extern void VU0Restore(Ctx_c3f0 *c);
 extern void NellyEncodeSC(void *in, void *st, Tmp_c3f0 *t);
@@ -380,11 +380,11 @@ int nciEncodeSase3200(Ctx_c3f0 *c, Buf_c3f0 *b)
     if (b->b14 >= 8) return 0x17FC;
     if (c == 0 || c->magic != 0xFACE) return 0x17D4;
     if (c->b18 != 10) return 0x17DE;
-    if (func_00323248() == 3) VU0Save(c);
+    if (getVuFftMode() == 3) VU0Save(c);
     NellyEncodeSC(b->in, c->st, &t1);
     NellyQuantSC3(&t2, c->st, &t1);
     NellyPackSC3(&t2, b->out, &b->pos12, &b->b14, b->len, 0);
-    if (func_00323248() == 3) VU0Restore(c);
+    if (getVuFftMode() == 3) VU0Restore(c);
     return 0;
 }
 /* merge_units: end func_0031C3F0 */
@@ -432,7 +432,7 @@ int nciInitEncodeSase3200(Ctx_c530 **out)
     s->magic = 0xFACE;
     s->a8 = 100;
     s->a10 = 3000;
-    if (func_00323248() == 3) {
+    if (getVuFftMode() == 3) {
         s->buf30 = D_004E1D34(0x1000, 1);
         if (s->buf30 == 0) return 0x1770;
         s->buf34 = D_004E1D34(0x1000, 1);

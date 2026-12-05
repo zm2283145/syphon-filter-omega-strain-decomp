@@ -13,7 +13,7 @@ extern int D_005983E0;
 extern int NetIGetObject(unsigned int *, unsigned short);
 extern int NetGetConnInfo(unsigned int, Ctx **);
 extern int RemoteObjectUpdate(int, unsigned short, int);
-extern unsigned char NetClientIndexToClientIndexPacket(int);
+extern unsigned char NetClientIndexToClientIndexPacket(unsigned int);
 extern int NetSendDmeMessage(int, int, int, int, int, Pk *);
 int RequestOwnershipPacketHandler(int a, int b, int c, unsigned short *idp)
 {
@@ -47,7 +47,7 @@ extern int NetIGetObject(int **, unsigned int);
 #define NetIGetObject(a0, a1) (NetIGetObject((unsigned int *)(a0), (unsigned short)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void RemoteObjectUpdate(int, unsigned int, int);
+extern void RemoteObjectUpdate(int, unsigned int, unsigned int);
 #endif /* merge_units */
 #define RemoteObjectUpdate(a0, a1, a2) ((void)RemoteObjectUpdate((a0), (unsigned short)(a1), (a2))) /* merge_units */
 
@@ -75,7 +75,7 @@ extern int NetIGetObject(int **, unsigned int);
 #define NetIGetObject(a0, a1) (NetIGetObject((unsigned int *)(a0), (unsigned short)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern void RemoteObjectUpdate(int, unsigned int, int);
+extern void RemoteObjectUpdate(int, unsigned int, unsigned int);
 #endif /* merge_units */
 #define RemoteObjectUpdate(a0, a1, a2) ((void)RemoteObjectUpdate((a0), (unsigned short)(a1), (a2))) /* merge_units */
 

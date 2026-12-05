@@ -286,12 +286,12 @@ extern int cWeapon_Select(void* inventory, int a1);
 #endif /* merge_units */
 #define cWeapon_Select(a0, a1) (cWeapon_Select((int)(a0), (a1))) /* merge_units */
 
-extern int* func_001450C0(void);
+extern int* cOutOfAmmoMsg_SOBJ_getClassId(void);
 extern void* cNPC_SOBJ_convert(int handle);
 extern void cHuman_SetInvulnerable(PlayerActor* actor, int invulnerable);
 extern int* cNotifyCheckpointMsg_SOBJ_getClassId(void);
-extern int* func_0022F170(void);
-extern int* func_0022F1F0(void);
+extern int* cGameGobjController_SOBJ_getClassId(void);
+extern int* cTimerExpiredMsg_SOBJ_getClassId(void);
 extern void cPlayerControls_NetSelectNextWeapon(PlayerInputState* input, PlayerActor* actor);
 extern int cScriptBase_declareMsgUse(int type, int messageType);
 extern void cScriptBase_declareParent(int type, int parentType);
@@ -321,15 +321,15 @@ int Script_cPlayer_GetPlayerObject(PlayerScriptArg* args) {
 int cPlayer_SOBJ_init(void) {
     int* type;
 
-    type = func_0022F170();
+    type = cGameGobjController_SOBJ_getClassId();
     cScriptBase_declareParent(D_004EE790, *type);
     type = cNotifyCheckpointMsg_SOBJ_getClassId();
     cScriptBase_declareMsgUse(D_004EE790, *type);
-    type = func_0022F1F0();
+    type = cTimerExpiredMsg_SOBJ_getClassId();
     cScriptBase_declareMsgUse(D_004EE790, *type);
     type = cDamageMsg_SOBJ_getClassId();
     cScriptBase_declareMsgUse(D_004EE790, *type);
-    type = func_001450C0();
+    type = cOutOfAmmoMsg_SOBJ_getClassId();
     return cScriptBase_declareMsgUse(D_004EE790, *type);
 }
 

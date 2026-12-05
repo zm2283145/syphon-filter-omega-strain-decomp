@@ -32,7 +32,7 @@ void * Array_SOBJ_convert(); /* merge_units */
 void Array_SOBJ_init(void) {
 }
 
-int func_00269080(int value) {
+int Array_ref_SOBJ_toInt(int value) {
     return Array_SOBJ_toInt(value);
 }
 
@@ -60,7 +60,7 @@ void* Array_SOBJ_convert(void* self) {
     return self;
 }
 
-int* func_002690D0(void) {
+int* Array_ref_SOBJ_getClassId(void) {
     return Array_SOBJ_getClassId();
 }
 

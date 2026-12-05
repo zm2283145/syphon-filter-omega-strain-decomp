@@ -25,7 +25,7 @@ typedef struct { char pad0[0x48]; void* tbl; } OEDF0;
 
 
 extern "C" char g_Game[];
-extern "C" void func_00296F20(LEDF0* l);
+extern "C" void std_vector_tRequirementInfo_ctor(LEDF0* l);
 extern "C" void* std_vector_deleter_tRequirementInfo_dtor(void* l, short flags);
 extern "C" void* cGameSystem_GetAgentData(void* list, int idx);
 extern "C" void cAgentData_GetRequirements(void* ag, int a, int b, LEDF0* l);
@@ -38,7 +38,7 @@ extern "C" void GuiOmegaStrain_PopulateList(OEDF0* self)
     LEDF0 l;
     int text;
     int i;
-    func_00296F20(&l);
+    std_vector_tRequirementInfo_ctor(&l);
     l.aC = 1;
     cAgentData_GetRequirements(ag, 4, 0, &l);
     text = nGlobalization_GetString_charP("Classified");
@@ -101,9 +101,9 @@ cAgentData* cGameSystem_GetAgentData(char* g, int idx);
 #define cGameSystem_GetAgentData(a0, a1) ((cAgentData *)cGameSystem_GetAgentData((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-void func_00296F20(cArray* l);
+void std_vector_tRequirementInfo_ctor(cArray* l);
 #endif /* merge_units */
-#define func_00296F20(a0) (func_00296F20((LEDF0 *)(a0))) /* merge_units */
+#define std_vector_tRequirementInfo_ctor(a0) (std_vector_tRequirementInfo_ctor((LEDF0 *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 void* std_vector_deleter_tRequirementInfo_dtor(void* l, short flags);
@@ -137,7 +137,7 @@ extern char D_004BA9F8[];
  * Compiled alone, GuiOmegaStrain_onWake differs in 13 words. */
 struct cArray {
     int x0; int count; tRequirementInfo* data; unsigned char mCanExpand;
-    cArray() { func_00296F20(this); mCanExpand = 1; }
+    cArray() { std_vector_tRequirementInfo_ctor(this); mCanExpand = 1; }
     const tRequirementInfo& operator[](unsigned int k) const { return data[k]; }
     int size() const { return count; }
     __declspec(weak) __declspec(DROPDTOR) ~cArray() { std_vector_deleter_tRequirementInfo_dtor(this, 0); }
@@ -165,7 +165,7 @@ extern "C" void GuiOmegaStrain_onWake(GuiWidget* self)
     }
 }
 #undef cGameSystem_GetAgentData /* merge_units */
-#undef func_00296F20 /* merge_units */
+#undef std_vector_tRequirementInfo_ctor /* merge_units */
 #undef std_vector_deleter_tRequirementInfo_dtor /* merge_units */
 #undef cAgentData_GetRequirements /* merge_units */
 #undef g_Game /* merge_units */
@@ -208,16 +208,16 @@ static inline void merge_flush_func_0034F0B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034F0B0 */
 
-/* merge_units: begin func_0034F110 */
+/* merge_units: begin std_vector_deleter_tRequirementInfo_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_destroy_dtor.h"
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_0034F110, func_00299500, D_004AA5C8)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_tRequirementInfo_dtor_2, std_vector_deleter_tRequirementInfo_clear_void, D_004AA5C8)
 static inline void merge_flush_func_0034F110(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0034F110 */
+/* merge_units: end std_vector_deleter_tRequirementInfo_dtor_2 */
 
 /* merge_units: begin func_0034F200 */
 #pragma push /* merge_units */

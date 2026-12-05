@@ -107,9 +107,9 @@ extern int NetGetClientInfo(unsigned int, unsigned int, void **);
 #endif /* merge_units */
 #define NetGetClientInfo(a0, a1, a2) (NetGetClientInfo((int)(a0), (int)(a1), (Ent2E4A30 * *)(a2))) /* merge_units */
 
-extern int NetStreamMediaIsEnabledOnConnection(unsigned int);
+extern int NetStreamMediaIsEnabledOnConnection(int);
 /* callees return int (value ignored): keeps $v0 busy after each call, as in retail */
-extern int NetStreamMediaDisableOnConnection(unsigned int);
+extern int NetStreamMediaDisableOnConnection(int);
 extern int rt_p2p_disconnect(int);
 extern int rt_p2p_tick(int);
 extern int rt_time_start(void *);

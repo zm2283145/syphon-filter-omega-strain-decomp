@@ -16,7 +16,7 @@ static inline void merge_flush_func_0041F7A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F7A0 */
 
-/* merge_units: begin func_0041F820 */
+/* merge_units: begin std_vector_deleter_cArray_int_dtor_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -24,10 +24,10 @@ static inline void merge_flush_func_0041F7A0(void) {} /* merge_units */
 #include "obj_list_dtor_shallow.h"
 
 /* Destroy an object list, optionally delete. */
-DEFINE_OBJ_LIST_DTOR_SHALLOW(func_0041F820)
+DEFINE_OBJ_LIST_DTOR_SHALLOW(std_vector_deleter_cArray_int_dtor_4)
 static inline void merge_flush_func_0041F820(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0041F820 */
+/* merge_units: end std_vector_deleter_cArray_int_dtor_4 */
 
 /* merge_units: begin func_0041F890 */
 #pragma push /* merge_units */
@@ -187,13 +187,13 @@ static inline void merge_flush_func_0041FFE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041FFE0 */
 
-/* merge_units: begin func_00420110 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_basicstringR_6 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
 
 /* Assign one string to another. */
-DEFINE_SHORT_STRING_ASSIGN(func_00420110)
+DEFINE_SHORT_STRING_ASSIGN(std_basic_string_char_char_traits_char_assign_basicstringR_6)
 static inline void merge_flush_func_00420110(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00420110 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_basicstringR_6 */

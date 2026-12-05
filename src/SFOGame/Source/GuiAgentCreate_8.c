@@ -82,7 +82,7 @@ extern char g_AgentPartCache[];
 extern __int128* D_0048B460;
 extern Tab_CDE0 D_0048B500[][11];
 extern unsigned int D_00571300;
-void srand(unsigned int seed);
+void srand(int seed);
 int Libc_Rand(void);
 signed char SKL_FindRace(void* a);
 #if 0 /* merge_units */

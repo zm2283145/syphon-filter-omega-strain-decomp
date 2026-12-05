@@ -10,7 +10,7 @@
 /* library prototypes shared by the blocks below (C linkage) */
 #include "SFOLobby_helpers.h"
 void *memcpy();
-void *memset(void *, int, int);
+void *memset(void*, int, unsigned int);
 int sprintf(void *, const void *, ...);
 int strlen(const char *);
 
@@ -433,7 +433,7 @@ E **std_vector_deleter_Record_data(V *v);
 void *nGlobalization_GetStringTag(void *name);
 int cAgentData_WildcardCompare(void *agent, char *a, void *name, int c);
 unsigned char cAgentData_IsObjectiveComplete(void *agent, void *name);
-void func_00299500(IV *v);
+void std_vector_deleter_tRequirementInfo_clear_void(IV *v);
 char *nGlobalization_GetString_charP(void *name);
 int nGlobalization_GetStringIndex(int k);
 int cAgentData_GetWpnIndex(int k);
@@ -450,7 +450,7 @@ extern "C" void cAgentData_GetLevelRequirements(void *agent, char *s, IV *out)
     E *it;
     E *end;
     if (s == 0 || out == 0) return;
-    func_00299500(out);
+    std_vector_deleter_tRequirementInfo_clear_void(out);
     i = 0;
     len = strlen(s) - 1;
     D_00532990[0] = s[0];

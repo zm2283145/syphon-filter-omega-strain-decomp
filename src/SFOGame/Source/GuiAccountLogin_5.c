@@ -12,17 +12,17 @@
 #include "short_string_replace.h"
 
 /* Replace a range of a string with another string. */
-DEFINE_SHORT_STRING_REPLACE(func_0028B210)
+DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_8)
 static inline void merge_flush_GuiAccountLogin_28B210(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiAccountLogin_28B210 */
 
-/* merge_units: begin func_0028B270 */
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Assigns the range [first, last) to the string, replacing its whole contents. */
-extern "C" void func_0028B270(ShortStr* str, const char* first, const char* last) {
+extern "C" void std_basic_string_char_char_traits_char_assign_charP_charP_intP_2(ShortStr* str, const char* first, const char* last) {
     volatile signed char tag[4]; /* empty tag argument, never initialized */
     int len;
     if (str->u.l.word & 1) {
@@ -34,7 +34,7 @@ extern "C" void func_0028B270(ShortStr* str, const char* first, const char* last
 }
 static inline void merge_flush_func_0028B270(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0028B270 */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_2 */
 
 /* merge_units: begin func_0028B2C0 */
 #pragma push /* merge_units */

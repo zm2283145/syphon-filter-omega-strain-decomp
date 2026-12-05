@@ -42,7 +42,7 @@ static inline void merge_flush_func_00438240(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00438240 */
 
-/* merge_units: begin func_00438340 */
+/* merge_units: begin cHeadSet_InitAudio */
 #pragma push /* merge_units */
 typedef struct { char pad[0x1C]; int f1C; } P_438340;
 extern unsigned char D_005721C0;
@@ -69,7 +69,7 @@ unsigned char cHeadSet_DetectAndSetupUSB(void);
 
 static inline int NetOk_438340(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
 
-unsigned char func_00438340(void)
+unsigned char cHeadSet_InitAudio(void)
 {
     int hint;
     int key;
@@ -102,7 +102,7 @@ unsigned char func_00438340(void)
 #undef NetGetObject /* merge_units */
 static inline void merge_flush_func_00438340(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00438340 */
+/* merge_units: end cHeadSet_InitAudio */
 
 /* merge_units: begin func_004384C0 */
 #pragma push /* merge_units */
@@ -236,9 +236,9 @@ static inline void merge_flush_func_004384C0(void) {} /* merge_units */
 /* merge_units: begin func_00438770 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern int func_00438340(void);
+extern int cHeadSet_InitAudio(void);
 #endif /* merge_units */
-#define func_00438340() ((int)func_00438340()) /* merge_units */
+#define cHeadSet_InitAudio() ((int)cHeadSet_InitAudio()) /* merge_units */
 
 
 extern int NetStreamMediaJoinChannel(int, int);
@@ -257,7 +257,7 @@ void cHeadSet_NextFrame(int force)
     int acc;
     int n;
 
-    if (!func_00438340()) return;
+    if (!cHeadSet_InitAudio()) return;
     if (!D_00582B88) return;
     if (!D_005721D0 && !force) return;
     if (!D_00582D00 && D_005721D0 && !force) {
@@ -302,7 +302,7 @@ void cHeadSet_NextFrame(int force)
     }
     D_00582D10 = now;
 }
-#undef func_00438340 /* merge_units */
+#undef cHeadSet_InitAudio /* merge_units */
 static inline void merge_flush_func_00438770(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00438770 */

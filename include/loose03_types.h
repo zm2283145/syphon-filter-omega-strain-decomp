@@ -70,7 +70,7 @@ typedef struct Mtx34 {
     float m[3][4];
 } Mtx34;
 
-/* Six-float record copied by func_00366950 / func_00345C80. */
+/* Six-float record copied by cHermiteSplineWithScaledDuration_float_opAssign_3 / cHermiteSplineWithScaledDuration_float_opAssign_4. */
 typedef struct Float6 {
     float v[6];
 } Float6;

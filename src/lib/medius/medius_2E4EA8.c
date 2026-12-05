@@ -4,7 +4,7 @@ extern int *D_0048C4A8;
 extern unsigned char D_0048C4AC;
 extern int D_0048C4B0;
 extern int NetDisablePingIPs(void);
-extern int NetGetConnInfo(int, void **);
+extern int NetGetConnInfo(unsigned int, void**);
 extern int NetIDisconnect(int);
 int __attribute__((weak, section(".dtors_drop"))) NetIFreeAllObjects(void) { return 0; }
 extern int NetFreeAllClients(void), NetFreeClientPointers(void), rt_parse_shutdown(void);

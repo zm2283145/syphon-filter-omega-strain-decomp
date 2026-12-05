@@ -915,7 +915,7 @@ struct Screen {
 struct Agent { char pad[0xB70]; unsigned char unkB70; };
 struct State { char pad[0x251]; unsigned char unk251; };
 extern "C" {
-int nGlobalization_GetStringIndex(char*);
+int nGlobalization_GetStringIndex(const char*);
 char* nGlobalization_GetString_int(int);
 char* nGlobalization_GetString_charP(char*);
 Agent* cHuman_GetAgentData(int);
@@ -1387,9 +1387,9 @@ void cArray_FixedSize_cSkaAnimEvent_7_ctor_void(Arr7_1100* a);
 void cArray_cTimedEvent_ctor_void(Y_1100* y);
 void cString16N_3_ctor_cString16NR(void* mr, Str_1100* s);
 void cSkaAnimCheckpoints_ctor_cSkaAnimCheckpointsR(Sel_1100* d, Sel_1100* s);
-void* func_001BE5A0(void* y, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* y, short f);
 void __destroy_array(void* a, void* dtor, int size, int n);
-void* func_0018A210(void* p, short f);
+void* cSkaAnimEvent_dtor(void* p, short f);
 void cSkaPlaybackGroupId_ctor_int(Word_1100* w, int a);
 void cSkaRequestStream_AnimationPacket_GetAnimationAndPlaybackGroupId(Req_1100* r, int* sel, Word_1100* w, void* m);
 float cSkaAnimationSet_DefaultCrossFadeDuration(void* m);
@@ -1601,17 +1601,17 @@ static inline void F_1100(Self_1100* self, M4_1100* mtx, Req_1100* req)
                 str.s[k] = 0;
             }
             ReqInit2_1100(req, &str, &sel);
-            func_001BE5A0(&sel.y, 0);
-            __destroy_array(&sel.arr, (void*)func_0018A210, 8, 7);
+            std_vector_deleter_cTimedEvent_dtor(&sel.y, 0);
+            __destroy_array(&sel.arr, (void*)cSkaAnimEvent_dtor, 8, 7);
         }
         Motion_1100(self->model, req);
         {
             Y_1100* y = &req->sel.y;
-            if (y) { if (y) { if (y) func_001BE5A0(y, 0); } }
+            if (y) { if (y) { if (y) std_vector_deleter_cTimedEvent_dtor(y, 0); } }
         }
         {
             Arr7_1100* a = &req->sel.arr;
-            if (a) __destroy_array(a, (void*)func_0018A210, 8, 7);
+            if (a) __destroy_array(a, (void*)cSkaAnimEvent_dtor, 8, 7);
         }
     SetF_1100(self->model, 1.0f);
     FLD(self->model, float, 0x2454) = 0.0f;

@@ -2,7 +2,7 @@ extern void *(*D_004E1D3C)(void *d, int c, int n);
 void NellyWarpSC36(float *in, float *out);
 float NellyInvLog2(float);
 float NellyLog2(float);
-int func_00323250(void);
+int isInVuFftMode(void);
 void nvuInverseRealFft(float *a, float *b, int n);
 void inverseRealFft(float *a, float *b, int n);
 void NellyDurbin(float *v, int n, int a, int b, float *res);
@@ -27,7 +27,7 @@ void NellyLogEnvelopeToAs(float *a, int n, float *outp, int p3, int p4)
     *q = NellyInvLog2(a[255]);
     b2 = buf2;
     D_004E1D3C(b2, 0, sizeof(buf2));
-    if (func_00323250())
+    if (isInVuFftMode())
         nvuInverseRealFft(b, b2, 0x80);
     else
         inverseRealFft(b, b2, 0x80);

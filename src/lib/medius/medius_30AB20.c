@@ -237,7 +237,7 @@ typedef struct {
 } ScfSock_0030B220;
 extern void rt_comm_destroy(int sock);
 extern void rt_memory_free(void *pp);
-extern void func_0030DED8(void *p);
+extern void rt_upnp_destroy(void *p);
 extern void *D_00491320;
 extern unsigned char D_00491324;
 #if 0 /* merge_units */
@@ -266,7 +266,7 @@ int rt_udp_destroy_shared_channel_data(ScfSock_0030B220 *s)
             rt_memory_free(&D_0049131C);
             D_0049131C = 0;
             if (D_00491320 != 0) {
-                func_0030DED8(D_00491320);
+                rt_upnp_destroy(D_00491320);
                 D_00491320 = 0;
                 D_00491324 = 0;
             }
@@ -276,7 +276,7 @@ int rt_udp_destroy_shared_channel_data(ScfSock_0030B220 *s)
         rt_memory_free(&s->buf1);
         rt_memory_free(&s->buf2);
         if (s->ext != 0) {
-            func_0030DED8(s->ext);
+            rt_upnp_destroy(s->ext);
             s->ext = 0;
         }
     }

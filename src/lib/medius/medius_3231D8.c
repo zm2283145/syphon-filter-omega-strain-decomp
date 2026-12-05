@@ -31,8 +31,8 @@ int setVuFftMode(int mode)
 }
 /* merge_units: end func_003231D8 */
 
-/* merge_units: begin func_00323248 */
+/* merge_units: begin getVuFftMode */
 #include "types.h"
 
-int func_00323248(void) { return D_004E1D50; }
-/* merge_units: end func_00323248 */
+int getVuFftMode(void) { return D_004E1D50; }
+/* merge_units: end getVuFftMode */

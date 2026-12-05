@@ -336,7 +336,7 @@ void cInteractGOBJ_HandleBuddyClimb(cInteractGOBJ_216580* self, In_216580* msg);
 #define cInteractGOBJ_HandleBuddyClimb(a0, a1) (cInteractGOBJ_HandleBuddyClimb((cInteractGOBJ *)(a0), (Notice *)(a1))) /* merge_units */
 
 
-void func_003E6690(Obj_216580* o, int f);
+void nCAS_StopPerformingAction(Obj_216580* o, int f);
 int cGOBJ_HandleMessage(cInteractGOBJ_216580* self, void* ev);
 }
 static inline void* At_216580(Rel_216580* r, unsigned int i) { return r->c[i]; }
@@ -398,7 +398,7 @@ extern "C" int cInteractGOBJ_HandleMessage(cInteractGOBJ_216580* self, In_216580
             for (i = 0; i < 2; i++) {
                 Obj_216580* r = self->riders[i];
                 if (r && r != who)
-                    func_003E6690(r, 1);
+                    nCAS_StopPerformingAction(r, 1);
                 self->riders[i] = 0;
             }
             if (IsAuth_216580()) {
@@ -685,7 +685,7 @@ extern void* const D_004DAE90[];
 void cGOBJ_NextFrame(PathObj* o, float dt);
 void PathObj_GetPoint(PathObj* o, V* out, int i);
 void cMatrix_Copy_InvertRotTrans(M* out, M* in);
-Qt* func_002181C0(Arr* v, int i);
+Qt* std_vector_cQuaternion_opIndex_uint(Arr* v, int i);
 int func_002181D0(Arr* v);
 float* func_002181E0(Arr* v, int i);
 int func_002181F0(Arr* v);
@@ -734,8 +734,8 @@ static inline Qt* RotAt(PathObj* o, int idx)
 {
     int i = Clamp0(idx);
     Qt* q;
-    if (i < func_002181D0(&o->rots)) q = func_002181C0(&o->rots, i);
-    else q = func_002181C0(&o->rots, func_002181D0(&o->rots) - 1);
+    if (i < func_002181D0(&o->rots)) q = std_vector_cQuaternion_opIndex_uint(&o->rots, i);
+    else q = std_vector_cQuaternion_opIndex_uint(&o->rots, func_002181D0(&o->rots) - 1);
     return q;
 }
 static inline float* SegAt(PathObj* o, int idx)

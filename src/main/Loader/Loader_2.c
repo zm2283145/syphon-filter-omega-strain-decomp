@@ -35,7 +35,7 @@ void std_swap_vectordeleterR_vectordeleterR_11(V1C49F0* a, V1C49F0* b);
 void std_swap_vectordeleterR_vectordeleterR_11(PtrVec* a, PtrVec* b); /* merge_units */
 #define std_swap_vectordeleterR_vectordeleterR_11(a0, a1) (std_swap_vectordeleterR_vectordeleterR_11((PtrVec *)(a0), (PtrVec *)(a1))) /* merge_units */
 
-void func_00139EE0(V1C49F0* v, int flags);
+void std_vector_deleter_cArray_int_dtor_5(V1C49F0* v, int flags);
 }
 static inline void Construct1C49F0(E1C49F0* p, const E1C49F0* src)
 {
@@ -117,7 +117,7 @@ extern "C" void std_vector_imp_cArray_int_insert(V1C49F0* v, E1C49F0* pos, unsig
             (*tcount)++;
         }
         std_swap_vectordeleterR_vectordeleterR_11(&tmp, v);
-        func_00139EE0(&tmp, -1);
+        std_vector_deleter_cArray_int_dtor_5(&tmp, -1);
     }
 }
 #undef std_swap_vectordeleterR_vectordeleterR_11 /* merge_units */

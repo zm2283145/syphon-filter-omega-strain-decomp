@@ -68,7 +68,7 @@ int RtXml_Free(Ctx311320 *c, void **pp)
 
 /* merge_units: begin func_00311418 */
 extern char D_004B0F38[];
-extern int Libc_Strncmp(const char *, const char *, unsigned int);
+extern int Libc_Strncmp(const char*, const char*, int);
 typedef struct { int type; char *str; unsigned int len; } Node311418;
 typedef struct {
     char pad0[0x8008];

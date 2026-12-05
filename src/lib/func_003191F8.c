@@ -13,7 +13,7 @@ extern void CompPredCoef(float *vec, int n, float *mat, float *out, int rows);
 extern void RS2StageVQ2Dec(int *in, Cx *pos, int nA, Cx *tabA, Cx *tabB,
                           int nC, Cx *ptsA, Cx *ptsB, int nList, int *list);
 extern float Dim2VectorLUT(int idx, Cx *tab, int n, Cx *out);
-extern int func_00323250(void);
+extern int isInVuFftMode(void);
 extern void RS2StageVQ2Enc(Out3191 *out, Cx *pos, int n, int nA, Cx *tabA, Cx *tabB,
                           int nC, Cx *ptsA, Cx *ptsB, int nList, int *list);
 extern int Dim2VectorQuantize(Cx *p, Cx *pts, int n);
@@ -30,7 +30,7 @@ void NellyMSVQEncPred(float *x, Out3191 *out, int n, float g)
     int mode;
     int i, k, i4;
 
-    mode = func_00323250() ? 1 : 2;
+    mode = isInVuFftMode() ? 1 : 2;
     if (D_004E1BE0 < g) {
         w.tbl.t[0] = &D_004B41D8;
         base = D_004B3B68;

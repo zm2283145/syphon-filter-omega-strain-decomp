@@ -105,7 +105,7 @@ S7840 *sceInsockInetNtoa(int x) {
 /* merge_units: end func_00357840 */
 
 /* merge_units: begin libinsck_3578A0 */
-extern int *func_003583F0(void);
+extern int *__sceInsockErrnoLoc(void);
 extern int inet_ntop4(int, int, int);
 extern int inet_ntop6(int, int, int);
 extern int sceInsockGetErrnoMode(void);
@@ -119,10 +119,10 @@ int sceInsockInetNtop(int op, int a, int b, int c)
     case 0x1C:
         return inet_ntop6(a, b, c);
     }
-    *func_003583F0() = 0x6A;
+    *__sceInsockErrnoLoc() = 0x6A;
     if (sceInsockGetErrnoMode() != 0) {
         e = Newlib_Errno();
-        *e = *func_003583F0();
+        *e = *__sceInsockErrnoLoc();
     }
     return 0;
 }

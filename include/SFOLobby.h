@@ -241,7 +241,7 @@ typedef struct SFOLobby {
     LobbyArray array54;                     /* 0x54 */
     LobbyArray pool70;                      /* 0x70 elem 0x114 bytes */
     LobbyArray list8C;                      /* 0x8C refreshed every few seconds while mode == 0 (SFOLobby_LobbyScreenIntel) */
-    LobbyArray listA8;                      /* 0xA8 refreshed while mode == 1 (func_00450B30) */
+    LobbyArray listA8;                      /* 0xA8 refreshed while mode == 1 (SFOLobby_LobbyUpdateGameList) */
     LobbyArray poolC4;                      /* 0xC4 elem 0x50 bytes */
     LobbyArray buddyList;                   /* 0xE0 LobbyBuddyEntry (0x50), filled by the buddy-list reply callback SFOLobby_Callback_GetBuddyList */
     LobbyArray accountCache;                /* 0xFC LobbyAccountEntry (0x140) keyed by account id (SFOLobby_RefreshAgentData) */

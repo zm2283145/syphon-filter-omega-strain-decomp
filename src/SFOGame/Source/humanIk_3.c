@@ -378,7 +378,7 @@ float Libc_Atan2f(float y, float x);
 void cHumanIkRoutine_SendEndOfUpperBodyAnimMessage(Sec_L* s, float t);
 void cHumanIkRoutine_SendEndOfUpperBodyAnimWithRightHandLookatMessage(Sec_L* s, float t);
 void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_NextFrame(void* c, float t);
-int func_0017D510(void* c);
+int cSplinedMotion_cVector_IsTransitionInProgress_2(void* c);
 void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_Evaluate(Q_L* out, void* c);
 bool cHumanIkRoutine_ApplyGunRecoil_cQuaternionR_float(Sec_L* s, Q_L* q, float t);
 
@@ -1032,7 +1032,7 @@ static inline void U3_L_I(Sec_L* self) { U3_L_I_I(self); }
 static inline void U3_L(Sec_L* self) { U3_L_I(self); }
 static inline void U5_L_I_I(Sec_L* self)
 {
-    if (func_0017D510(self->sub)) {
+    if (cSplinedMotion_cVector_IsTransitionInProgress_2(self->sub)) {
         Q_L t;
         cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_Evaluate(&t, self->c210);
         cQuaternion_opAssign(&self->q180, &t);
@@ -1111,7 +1111,7 @@ static inline void ConjMul2_L(Q_L* qb, Q_L* qa) { ConjMul2_L_I(qb, qa); }
 static inline void ConjMul_L(Q_L* qb, Q_L* qa) { ConjMul2_L(qb, qa); }
 static inline void U5b_L_I_I(Sec_L* self)
 {
-    if (func_0017D510(self->sub2)) {
+    if (cSplinedMotion_cVector_IsTransitionInProgress_2(self->sub2)) {
         Q_L t;
         cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_cQuaternion_cQuaternion_Evaluate(&t, self->c2E0);
         cQuaternion_opAssign(&self->q250, &t);

@@ -7,7 +7,7 @@ extern char ScalarCollection_Dtor_15BDC0[];
 extern char D_004EA1A0[];
 extern char D_004EA1D0[];
 extern char cNPC_cActiveSlot_ctor[];
-extern char func_0015BD60[];
+extern char cNPC_cActiveSlot_dtor[];
 extern char func_0015BD40[];
 extern char D_004EA1C0[];
 extern char g_NpcDeadList[];
@@ -267,7 +267,7 @@ void StaticInit_npc(void)
     __register_global_object(g_NpcThinkList, cLList_cActiveListItemPtr_dtor, D_004EA180);
     std_list_deleter_voidPtr_ctor_void(D_004EA1B0);
     __register_global_object(D_004EA1B0, ScalarCollection_Dtor_15BDC0, D_004EA1A0);
-    __construct_array(D_004EA1D0, cNPC_cActiveSlot_ctor, func_0015BD60, 0x18, 0x10);
+    __construct_array(D_004EA1D0, cNPC_cActiveSlot_ctor, cNPC_cActiveSlot_dtor, 0x18, 0x10);
     __register_global_object(0, func_0015BD40, D_004EA1C0);
     std_list_deleter_voidPtr_ctor_void(g_NpcDeadList);
     __register_global_object(g_NpcDeadList, cLList_cNPCPtr_dtor, D_004EA360);

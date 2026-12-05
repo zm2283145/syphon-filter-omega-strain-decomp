@@ -311,8 +311,8 @@ int cEdgeGroup_IsEdgeInsideGroup(void* e, Desc* d);
 int* std_vector_imp_cCollisionEdgePtr_1_begin(void* v);
 int* std_vector_imp_cCollisionEdgePtr_1_end(void* v);
 
-void cVector_opSub(V* out, V* a, V* b);
-float cVector_Dot(V* a, V* b);
+void cVector_opSub(V* out, const V* a, const V* b);
+float cVector_Dot(const V* a, const V* b);
 void cVector_Cross(V* out, V* a, V* b);
 int cVector_IsZeroXYZ(V* v);
 void cVector_GetNormalized_void(V* out, V* v);

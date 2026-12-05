@@ -118,7 +118,7 @@ extern int D_004934C8;
 extern int D_004934D0;
 extern int D_004934D8;
 extern char D_0053BBC0;
-extern void func_003A6450(void);
+extern void SFOPowerOffHandler(void);
 extern void SFOPowerOffThread(void);
 
 void SFOPreparePowerOff(void) {
@@ -137,14 +137,14 @@ void SFOPreparePowerOff(void) {
         sl.f44[0] = 1;
         D_004934D0 = CreateThread(&sl.f30);
         StartThread(D_004934D0, D_004934D8);
-        sceCdPOffCallback((char*)&func_003A6450, D_004934D8);
+        sceCdPOffCallback((char*)&SFOPowerOffHandler, D_004934D8);
     }
 }
 static inline void merge_flush_func_003A6390(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A6390 */
 
-/* merge_units: begin func_003A6450 */
+/* merge_units: begin SFOPowerOffHandler */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -155,12 +155,12 @@ static inline void merge_flush_func_003A6390(void) {} /* merge_units */
 
 extern void iSignalSema(void);
 
-void func_003A6450(void) {
+void SFOPowerOffHandler(void) {
     iSignalSema();
 }
 static inline void merge_flush_func_003A6450(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003A6450 */
+/* merge_units: end SFOPowerOffHandler */
 
 /* merge_units: begin func_003A6460 */
 #pragma push /* merge_units */
@@ -332,7 +332,7 @@ static inline void merge_flush_func_003A6700(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma mpwc_relax on
 #if 0 /* merge_units */
-int LibInit_LoadIrxModule(char *, int, char *, int);
+int LibInit_LoadIrxModule(const char*, int, const char*, int);
 #endif /* merge_units */
 #define LibInit_LoadIrxModule(a0, a1, a2, a3) (LibInit_LoadIrxModule((const char *)(a0), (a1), (const char *)(a2), (a3))) /* merge_units */
 

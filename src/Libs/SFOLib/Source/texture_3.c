@@ -77,8 +77,8 @@ extern void* g_TextureMgr;
 #endif /* merge_units */
 #define g_TextureMgr (*(void **)&g_TextureMgr) /* merge_units */
 
-extern void Libc_Strcpy(char* dst, char* src);
-extern void Libc_Strcat(char* dst, char* src);
+extern void Libc_Strcpy(char* dst, const char* src);
+extern void Libc_Strcat(char* dst, const char* src);
 extern int cTexMan_AddTexture(void* mgr, char* name, int w, int h, int fmt);
 void cUserFrameEnv_Init(F1RT3BB* rt, char* name, int w, int h, int fmt, int depth)
 {

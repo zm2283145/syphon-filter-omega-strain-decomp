@@ -1,5 +1,50 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Prototype normalization, forward-declaration wrap and 483 names (protos1)
+
+A full rescan (lookahead 3) retains **52 more reductions: 4,392 -> 4,340
+units** (598 fewer than the original 4,938), from 47 accepted groups (99
+units -> 47): gameobj -3; ska -3; gameSound, GobjMan, GuiKeyboard, human,
+humanIk, inventory, scriptManager and WaterFx -2 each; and backpack,
+character, decals, font, game, GenInfoObject, GuiEquipmentModify,
+GuiGameOptions, guiInterfaceDecorator, GuiNetContacts, GuiQuickChat,
+guiTextArrayWidget, hotbox, hud, humanAnimData, humanCollision,
+interface_manager, Loader, map, motionManager, NetCopyMsg, NetMsgThrottle,
+NPCInfoObject, path, scene, scriptBase, SFOLobby_Callback, system, taser and
+terrain -1 each. `decals` is now a single complete unit at its original
+path; the inventory reports 80 complete modules (75 original-path, 5
+inferred) and no required moves.
+
+Names recovered: **483** `func_XXXXXXXX` functions were renamed from
+evidence-backed proposals (token renames in `src`/`include` and
+`config/symbol_addrs.txt`). Renames are not always codegen-neutral: MWCC's
+instruction scheduler is name-sensitive, so seven renames that swapped load
+order in DME, GuiGameScreen and GuiNetMessages objects were dropped, as were
+five names pasted into macro identifiers and `__destroy_array` (clashes
+with `vector_array_member_dtor.h`).
+
+Shared API cleanup: **379 forward declarations of 153 functions in 270
+files** were normalized to one canonical prototype, so blocks of a merged
+unit no longer disagree. Exclusions found by per-object comparison: removing
+`const` from pointer parameters can make MWCC reject (or hang on) C++
+sources, and `int`/`unsigned` parameter changes are not always
+codegen-neutral (`medius_21` shrank 16 bytes), so 39 functions and ten
+files keep their original declarations.
+
+Merger change (`tools/merge_units.py`, documented in
+`docs/merge_units.md`): a pinned prototype in a C++-mode block is now
+wrapped as a forward declaration so it does not collide with the block's own
+definition.
+
+Verification note: renames change generated assembly that INCLUDE_ASM tail
+objects depend on without a ninja edge, so this batch was verified with a
+clean build.
+
+The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/protos1/`.
 ## String-pooling merger fix, more vtable cleanup and library names (vtpv2)
 
 A full rescan (lookahead 3) retains **23 more reductions: 4,415 -> 4,392

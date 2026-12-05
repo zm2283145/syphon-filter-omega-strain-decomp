@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_0030FF20 */
-extern int Libc_Strncmp(const char *, const char *, unsigned int);
+extern int Libc_Strncmp(const char*, const char*, int);
 
 typedef struct {
     char *p[26];
@@ -123,7 +123,7 @@ typedef struct {
 } Up310238;
 extern int func_0030EFD0(char *a, char *b, char *s);
 #if 0 /* merge_units */
-extern int Libc_Strncmp(char *a, char *b, int n);
+extern int Libc_Strncmp(const char* a, const char* b, int n);
 #endif /* merge_units */
 #define Libc_Strncmp(a0, a1, a2) (Libc_Strncmp((const char *)(a0), (const char *)(a1), (unsigned int)(a2))) /* merge_units */
 

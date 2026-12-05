@@ -340,7 +340,7 @@ void cNPCInfoObject_Deactivate(int self, int key)
             m.a6[NetLocalId()] = 0;
             r->a6[NetLocalId()] = 0;
             cNPCInfoObject_AddPendingDeactivate(self, &m);
-            func_00434920(self, h);
+            cNPCInfoObject_GetPrivateCopy(self, h);
         } else {
             r->a6[NetLocalId()] = 0;
         }
@@ -374,7 +374,7 @@ static inline void merge_flush_func_00433EC0(void) {}
 
 /* merge_units: begin func_00433F20 */
 #pragma push /* merge_units */
-void func_00434BE0(int self, NpcInfoMsg* m, unsigned char v);
+void cNPCInfoObject_SetInActiveTerrain(int self, NpcInfoMsg* m, unsigned char v);
 void func_00433F20(int self, int key, signed char v)
 {
     int h;
@@ -388,8 +388,8 @@ void func_00433F20(int self, int key, signed char v)
             m.aA[NetLocalId()] = v;
             m.f10 = h;
             r->aA[NetLocalId()] = v;
-            func_00434BE0(self, &m, v);
-            func_00434920(self, h);
+            cNPCInfoObject_SetInActiveTerrain(self, &m, v);
+            cNPCInfoObject_GetPrivateCopy(self, h);
         }
     }
 }
@@ -475,7 +475,7 @@ void cNPCInfoObject_SetActive(int self, int key)
             r->a6[NetLocalId()] = 1;
             m.f10 = h;
             cNPCInfoObject_AddPendingActivate(self, &m);
-            func_00434920(self, h);
+            cNPCInfoObject_GetPrivateCopy(self, h);
         }
     }
 }

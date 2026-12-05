@@ -62,7 +62,7 @@ extern Blk2F34A0 D_0048C780;
 extern int D_00490800;
 extern unsigned short D_0048C800[];
 
-extern void setNewSeed(unsigned int seed);
+extern void setNewSeed(int seed);
 extern unsigned int randomMT(void);
 extern void lintIncrement(Blk2F34A0* b, int sum);
 

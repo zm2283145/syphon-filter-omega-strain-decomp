@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00256620 */
+/* merge_units: begin std_vector_deleter_cSafePtr_cGOBJ_data */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -14,12 +14,12 @@
 
 #include "types.h"
 
-void* func_00256620(char* self) {
+void* std_vector_deleter_cSafePtr_cGOBJ_data(char* self) {
     return self + 8;
 }
 static inline void merge_flush_func_00256620(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00256620 */
+/* merge_units: end std_vector_deleter_cSafePtr_cGOBJ_data */
 
 /* merge_units: begin func_00256630 */
 #pragma push /* merge_units */

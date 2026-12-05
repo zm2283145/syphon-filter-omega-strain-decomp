@@ -83,9 +83,9 @@ float cSkaRequestStream_AnimationPacket_GetDuration(Sel_898F0* s);
 float func_0018A2C0(Sel_898F0* s);
 void cSkaRequestStream_AddRequest(void* ctl, int id, signed char mode, Vec4_898F0* range, void* pair, void* m1, void* m2, void* x, float f0, float f1);
 void cSkaAnimEndedMessage_dtor(void* p, int f);
-void* func_001BE5A0(void* p, short f);
+void* std_vector_deleter_cTimedEvent_dtor(void* p, short f);
 void __destroy_array(void* p, void* dtor, int size, int n);
-void* func_0018A210(void* self, short deleteFlag);
+void* cSkaAnimEvent_dtor(void* self, short deleteFlag);
 void cHuman_ResetAnimationSliderValuesToDefaults(Act_898F0* a);
 #if 0 /* merge_units */
 unsigned char AnimPriority_Helper3(void* bits, int index);
@@ -109,16 +109,16 @@ void cGOBJ_SetHitpoints(Act_898F0* a, int h, int f);
 void cWeapon_SetAmmoPlayerDeath(int p);
 }
 
-static inline void D3_898F0(void* p) { if (p) func_001BE5A0(p, 0); }
+static inline void D3_898F0(void* p) { if (p) std_vector_deleter_cTimedEvent_dtor(p, 0); }
 static inline void D2_898F0(void* p) { if (p) D3_898F0(p); }
 static inline void D1_898F0(void* p) { if (p) D2_898F0(p); }
-static inline void PD_898F0(void* p) { if (p) __destroy_array(p, (void*)func_0018A210, 8, 7); }
+static inline void PD_898F0(void* p) { if (p) __destroy_array(p, (void*)cSkaAnimEvent_dtor, 8, 7); }
 static inline void XInit_898F0(X_898F0* x) { x->kind = 0; cArray_FixedSize_cSkaAnimEvent_7_ctor_void(x->pairs); cArray_cTimedEvent_ctor_void(x->tail); }
 static inline void XDtor_898F0(X_898F0* p) {
     if (p) {
         void* t = p->tail;
-        if (t) { if (t) { if (t) func_001BE5A0(t, 0); } }
-        if (p->pairs) __destroy_array(p->pairs, (void*)func_0018A210, 8, 7);
+        if (t) { if (t) { if (t) std_vector_deleter_cTimedEvent_dtor(t, 0); } }
+        if (p->pairs) __destroy_array(p->pairs, (void*)cSkaAnimEvent_dtor, 8, 7);
     }
 }
 static inline void SelInit_898F0(Sel_898F0* s, int v, X_898F0* x) {

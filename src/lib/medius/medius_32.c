@@ -1530,9 +1530,9 @@ int NetStreamMediaSetIgnoreState(void *a)
 }
 /* merge_units: end func_002ECC98 */
 
-/* merge_units: begin func_002ECD30 */
+/* merge_units: begin NetSetDefaultStreamMediaParams */
 extern int NetISetDefaultStreamMediaParams(void *);
-int func_002ECD30(void *a)
+int NetSetDefaultStreamMediaParams(void *a)
 {
     int r;
     if (D_0048C4D7 != 1) return 0x11;
@@ -1542,7 +1542,7 @@ int func_002ECD30(void *a)
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
     return r;
 }
-/* merge_units: end func_002ECD30 */
+/* merge_units: end NetSetDefaultStreamMediaParams */
 
 /* merge_units: begin func_002ECDC8 */
 extern int NetISetFieldChanged(void *, void *);
@@ -1558,9 +1558,9 @@ int NetSetFieldChanged(void *a, void *b)
 }
 /* merge_units: end func_002ECDC8 */
 
-/* merge_units: begin func_002ECE70 */
+/* merge_units: begin NetSendFieldUpdates */
 extern int NetISendFieldUpdates(void *);
-int func_002ECE70(void *a)
+int NetSendFieldUpdates(void *a)
 {
     int r;
     if (D_0048C4D7 != 1) return 0x11;
@@ -1570,7 +1570,7 @@ int func_002ECE70(void *a)
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
     return r;
 }
-/* merge_units: end func_002ECE70 */
+/* merge_units: end NetSendFieldUpdates */
 
 /* merge_units: begin func_002ECF08 */
 extern int NetIGetClientBufferStatus(void *, void *, void *, void *, void *, void *);

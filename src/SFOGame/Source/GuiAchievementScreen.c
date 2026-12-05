@@ -50,7 +50,7 @@ extern void * const D_004DEF90[];
 extern char D_004DF0B0[];
 void operator_delete(void* allocation);
 void* String_Dtor(void* self, short deleteFlag);
-void* func_00299360(void* self, short deleteFlag);
+void* std_vector_deleter_tAchievementInfo_dtor(void* self, short deleteFlag);
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 struct O3533B0 { void* vtable; };
@@ -65,7 +65,7 @@ extern "C" O3533B0* GuiAchievementScreen_dtor(O3533B0* self, short deleteFlag)
         if (m) {
             if (m) {
                 if (m)
-                    func_00299360(m, 0);
+                    std_vector_deleter_tAchievementInfo_dtor(m, 0);
             }
         }
         if (self) {

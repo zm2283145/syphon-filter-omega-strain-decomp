@@ -11,7 +11,7 @@
 
 /* merge_units: begin func_004344C0 */
 #pragma push /* merge_units */
-void func_00434D10(int self, NpcInfoMsg* m);
+void cNPCInfoObject_AddPendingOwnership(int self, NpcInfoMsg* m);
 
 void func_004344C0(int self, int key, int v)
 {
@@ -29,8 +29,8 @@ void func_004344C0(int self, int key, int v)
                 m.b4 = r->b4;
                 m.f10 = h;
                 r->state = v;
-                func_00434D10(self, &m);
-                func_00434920(self, h);
+                cNPCInfoObject_AddPendingOwnership(self, &m);
+                cNPCInfoObject_GetPrivateCopy(self, h);
             }
         }
     }
@@ -59,8 +59,8 @@ void cNPCInfoObject_SetOwner_cObjectIdR_int(int self, int key, int v)
                 m.f10 = h;
                 r->state = r->b4;
                 r->b4 = v;
-                func_00434D10(self, &m);
-                func_00434920(self, h);
+                cNPCInfoObject_AddPendingOwnership(self, &m);
+                cNPCInfoObject_GetPrivateCopy(self, h);
             }
         }
     }

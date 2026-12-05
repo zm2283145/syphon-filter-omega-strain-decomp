@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/path: 7 files, 00163330-00163680
+ * SFOGame/Source/path: 11 files, 00163330-00163820
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -167,6 +167,7 @@ extern void cPathRequest_AddStartNodeToList(CxRouteSearch*, int);
 
 
 
+
 void cPathRequest_UpdateLOSResult(CxRouteSearch* self, unsigned char* blocked) {
     unsigned char state = self->state;
     if (state == 2) {
@@ -197,7 +198,15 @@ static inline void merge_flush_func_00163580(void) {} /* merge_units */
 
 /* merge_units: begin func_00163680 */
 #pragma push /* merge_units */
+#if 0 /* merge_units */
 extern void cParticleListItem_cNodeIndex_dtor();
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct VtableChainObject; /* merge_units */
+#pragma pop /* merge_units */
+struct VtableChainObject* cParticleListItem_cNodeIndex_dtor(struct VtableChainObject* self, short deleteFlag); /* merge_units */
+
 extern void cInsertList_cNodeIndex_dtor();
 extern void cInsertList_cNodeIndex_cStartNode_dtor();
 extern void * const D_004D9720[];
@@ -243,35 +252,19 @@ static inline void merge_flush_func_00163680(void) {} /* merge_units */
 /* merge_units: begin func_00163730 */
 #pragma push /* merge_units */
 typedef struct { char pad[0x10]; void* vt10; void* vt14; char pad18[8]; void* vt20; char pad24[0xC]; char arr[4]; } S_3730;
-#if 0 /* merge_units */
-extern void* const D_004D9720[];
-#endif /* merge_units */
-#define D_004D9720 ((char*)&D_004D9720) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern void* const D_004D9730[];
-#endif /* merge_units */
-#define D_004D9730 ((char*)&D_004D9730) /* merge_units */
-
-
-
-#if 0 /* merge_units */
-extern void* const D_004D9740[];
-#endif /* merge_units */
-#define D_004D9740 ((char*)&D_004D9740) /* merge_units */
-
-
-
-#if 0 /* merge_units */
-extern void* const D_004D9750[];
-#endif /* merge_units */
-#define D_004D9750 ((char*)&D_004D9750) /* merge_units */
-
-
-
 void cNodeIndex_dtor(void* p, int f);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct VtableChainObject; /* merge_units */
+#pragma pop /* merge_units */
+struct VtableChainObject* cNodeIndex_dtor(struct VtableChainObject* self, short deleteFlag); /* merge_units */
+#define cNodeIndex_dtor(a0, a1) ((void)cNodeIndex_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 void __destroy_array(void* arr, void* dtor, int size, int n);
 void operator_delete(void* p);
 S_3730* cNodeRequest_dtor(S_3730* self, short del)
@@ -300,10 +293,7 @@ S_3730* cNodeRequest_dtor(S_3730* self, short del)
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004D9720 /* merge_units */
-#undef D_004D9730 /* merge_units */
-#undef D_004D9740 /* merge_units */
-#undef D_004D9750 /* merge_units */
+#undef cNodeIndex_dtor /* merge_units */
 static inline void merge_flush_func_00163730(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00163730 */
@@ -323,3 +313,92 @@ void* cNodePickerParameters_ctor_void(void* self) {
 static inline void merge_flush_func_00163810(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00163810 */
+
+/* merge_units: begin func_00163820 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable_chain_dtor.h"
+
+/* Deleting destructor: restore the vtable chain, optionally delete. */
+#if 0 /* merge_units */
+extern "C" void cPriorityQueueItem_cNodeIndex_dtor();
+#endif /* merge_units */
+extern "C" VtableChainObject* cPriorityQueueItem_cNodeIndex_dtor(VtableChainObject* self, short deleteFlag); /* merge_units */
+
+
+extern void * const D_004D9700[];
+extern void * const D_004D9710[];
+#if 0 /* merge_units */
+extern "C" void* const D_004D9720[];
+#endif /* merge_units */
+#define D_004D9720 ((void * const*)&D_004D9720) /* merge_units */
+
+extern "C" VtableChainObject* cNodeIndex_dtor(VtableChainObject* self,
+                                   short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)((char*)D_004D9710));
+        if (self) {
+            self->vtable = ((char*)((char*)D_004D9700));
+            if (self)
+                self->vtable = ((char*)D_004D9720);
+        }
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004D9700[4] = { (void*)0x0, (void*)0x0, (void*)cPriorityQueueItem_cNodeIndex_dtor, (void*)0x0 };
+void * const D_004D9710[4] = { (void*)0x0, (void*)0x0, (void*)cNodeIndex_dtor, (void*)0x0 };
+#undef D_004D9720 /* merge_units */
+static inline void merge_flush_func_00163820(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00163820 */
+
+/* merge_units: begin func_00163890 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Constructor that only installs vtables (base to derived).
+ */
+
+#include "path_types.h"
+
+
+
+
+typedef struct PathPolyObj {
+    void* vtable;
+} PathPolyObj;
+
+PathPolyObj* cNodeIndex_ctor(PathPolyObj* self) {
+    self->vtable = ((char*)D_004D9720);
+    self->vtable = ((char*)D_004D9700);
+    self->vtable = ((char*)D_004D9710);
+    return self;
+}
+static inline void merge_flush_func_00163890(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00163890 */
+
+/* merge_units: begin func_001638C0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+
+#pragma cplusplus on
+
+/* Deleting destructor: restore the vtable chain, optionally delete. */
+DEFINE_VTABLE_CHAIN_DTOR2_PV(cPriorityQueueItem_cNodeIndex_dtor, D_004D9700, D_004D9720)
+static inline void merge_flush_func_001638C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001638C0 */
+
+/* merge_units: begin func_00163920 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+DEFINE_VTABLE_CHAIN_DTOR1_DECLARED(cParticleListItem_cNodeIndex_dtor, D_004D9720)
+static inline void merge_flush_func_00163920(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00163920 */

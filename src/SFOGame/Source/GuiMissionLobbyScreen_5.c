@@ -42,7 +42,7 @@ extern void cGameFrontEnd_PopMessageBox(FE5B0*, int);
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str5B0*, const char*);
 extern char* std_basic_string_char_char_traits_char_c_str(void*);
 extern void* String_Dtor(void*, short);
-extern char* strncpy(char*, const char*, int);
+extern char* strncpy(char*, const char*, unsigned int);
 extern char* strchr(const char*, int);
 extern int strlen(const char*);
 extern Ent5B0* SFOLobby_GetGameInfo(Lobby5B0*, int);

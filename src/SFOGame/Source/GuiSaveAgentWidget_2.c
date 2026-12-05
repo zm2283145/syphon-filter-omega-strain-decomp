@@ -34,7 +34,7 @@ char* nGlobalization_GetString_charP(char*);
 int cGameFrontEnd_PushMessageBox(int, int, char*, char*, void*, int);
 void cGameFrontEnd_PopMessageBox(int, int);
 int cMemCard_MakeGameDir(Net_4415A0*);
-int SaveAgentWidget_FindSlotFile(int, char*, char*);
+int SaveAgentWidget_FindSlotFile(int, const char*, char*);
 int SaveAgentWidget_SpaceCheck();
 void GuiSaveAgentWidget_Write(Obj_4415A0*);
 }

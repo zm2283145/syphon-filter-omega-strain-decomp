@@ -22,7 +22,7 @@ int cNPCInfoObject_Setup(char *);
 void* cNPCInfoObject_dtor(void*, short);                            
 int cNPCInfoObject_ctor(char *);                               
 int cHeadSet_NextFrame(int);                                 
-int func_0043AA30(char *);                               
+int cGenInfoObject_NextFrame(char *);                               
 int cGenInfoObject_ctor(char *);                               
 static unsigned int dat_00493A18[2] = { 0x1, 0x0 };
 extern int D_0055C7B8;
@@ -39,7 +39,7 @@ void cNetObj_NextFrame(void) {
     cNPCInfoObject_ctor(&sp1C);
     cNPCInfoObject_Setup(&sp1C);
     cGenInfoObject_ctor(&sp18);
-    func_0043AA30(&sp18);
+    cGenInfoObject_NextFrame(&sp18);
     D_0055C7B8 = cDME_GetTime(0) + 0x64;
     cNetObjectMgr_NextFrame();
     cHeadSet_NextFrame(0);

@@ -65,7 +65,7 @@ extern char D_004B88C0[];
 char D_004B8850[] = "vector::assign length error\n";
 void cString_opAssign(TStr* d, const TStr* s);
 void GuiSlideShow_Slide_dtor(E2A870* p, int f);
-void* opNew_uint_voidP(unsigned int size, void* p);
+void* opNew_uint_voidP(int size, void* p);
 #if 0 /* merge_units */
 void GuiSlideShow_Slide_ctor(void* d, const E2A870* s);
 #endif /* merge_units */

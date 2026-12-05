@@ -199,7 +199,7 @@ extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 void cFileMan_ctor_void(cFileMan* fm);
 void* cFileMan_dtor(void* fm, short f);
-void cFileMan_EncodeFilename_charP_cHogFileR_bool(cFileMan* fm, const char* name, cHogFile* hog, int b);
+void cFileMan_EncodeFilename_charP_cHogFileR_bool(cFileMan* fm, char* name, cHogFile* hog, int b);
 void cFileMan_EncodeFilename_charP_cFileIOP_bool(cFileMan* fm, const char* name, void* io, int b);
 void Alloc_Lock(int);
 void EnableIntc(int);

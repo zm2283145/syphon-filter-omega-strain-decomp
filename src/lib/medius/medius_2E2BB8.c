@@ -5,7 +5,7 @@ extern int D_00598404;
 extern int D_005983E0;
 extern int NetGetConnInfo(unsigned int, P **);
 extern int NetIGetObject(Q **, unsigned int);
-extern void RemoteObjectUpdate(int, unsigned int, int);
+extern void RemoteObjectUpdate(int, unsigned int, unsigned int);
 extern unsigned char NetClientIndexToClientIndexPacket(unsigned int);
 extern int NetSendDmeMessage(int, unsigned int, int, int, int, void *);
 

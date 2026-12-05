@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0035EE30 */
+/* merge_units: begin std_copy_backward_cSkaSliderValue_copy_backward_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -13,10 +13,10 @@
 
 /* Copy a range of 60-byte elements backward by assignment. */
 DEFINE_COPY_BACKWARD_ELEMENT(Elem60, 60)
-DEFINE_RANGE_COPY_BACKWARD_ASSIGN(func_0035EE30, Elem60, cSplinedMotion_Scalar0To1_opAssign)
+DEFINE_RANGE_COPY_BACKWARD_ASSIGN(std_copy_backward_cSkaSliderValue_copy_backward_7, Elem60, cSplinedMotion_Scalar0To1_opAssign)
 static inline void merge_flush_func_0035EE30(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035EE30 */
+/* merge_units: end std_copy_backward_cSkaSliderValue_copy_backward_7 */
 
 /* merge_units: begin func_0035EEA0 */
 #pragma push /* merge_units */
@@ -99,9 +99,9 @@ static inline void merge_flush_func_0035F0F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035F0F0 */
 
-/* merge_units: begin func_0035F530 */
+/* merge_units: begin std_swap_vectordeleterR_vectordeleterR_66 */
 #pragma push /* merge_units */
-void func_0035F530(PtrVec* a, PtrVec* b) {
+void std_swap_vectordeleterR_vectordeleterR_66(PtrVec* a, PtrVec* b) {
     if (a != b) {
         int t;
         int* p;
@@ -122,7 +122,7 @@ void func_0035F570(char* self) {
 }
 static inline void merge_flush_func_0035F530(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035F530 */
+/* merge_units: end std_swap_vectordeleterR_vectordeleterR_66 */
 
 /* merge_units: begin func_0035F580 */
 #pragma push /* merge_units */
@@ -136,16 +136,16 @@ static inline void merge_flush_func_0035F580(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035F580 */
 
-/* merge_units: begin func_0035F6B0 */
+/* merge_units: begin std_vector_deleter_cSkaSliderValue_dtor_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_release_dtor.h"
 
 /* Destroy a vector through its allocator, optionally delete. */
-DEFINE_VECTOR_RELEASE_DTOR(func_0035F6B0, std_vector_deleter_cSkaSliderValue_clear, opDelete_cSkaSliderValueP_int_bool_charP_etc, D_0049ECD8)
+DEFINE_VECTOR_RELEASE_DTOR(std_vector_deleter_cSkaSliderValue_dtor_7, std_vector_deleter_cSkaSliderValue_clear, opDelete_cSkaSliderValueP_int_bool_charP_etc, D_0049ECD8)
 static inline void merge_flush_func_0035F6B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035F6B0 */
+/* merge_units: end std_vector_deleter_cSkaSliderValue_dtor_7 */
 
 /* merge_units: begin func_0035F730 */
 #pragma push /* merge_units */
@@ -158,16 +158,16 @@ static inline void merge_flush_func_0035F730(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035F730 */
 
-/* merge_units: begin func_0035F810 */
+/* merge_units: begin std_vector_deleter_cSkaSwitchValue_dtor_2 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_destroy_dtor.h"
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR(func_0035F810, std_vector_deleter_cSkaSwitchValue_clear)
+DEFINE_VECTOR_DESTROY_DTOR(std_vector_deleter_cSkaSwitchValue_dtor_2, std_vector_deleter_cSkaSwitchValue_clear)
 static inline void merge_flush_func_0035F810(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0035F810 */
+/* merge_units: end std_vector_deleter_cSkaSwitchValue_dtor_2 */
 
 /* merge_units: begin func_0035F900 */
 #pragma push /* merge_units */
@@ -185,7 +185,7 @@ static inline void merge_flush_func_0035F900(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035F900 */
 
-/* merge_units: begin func_0035F910 */
+/* merge_units: begin std_vector_deleter_cSkaSliderValue_clear_7 */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -195,7 +195,7 @@ static inline void merge_flush_func_0035F900(void) {} /* merge_units */
 typedef struct { char pad[0x3C]; } G7E35;
 typedef struct { int pad; int count; G7E35* data; } G7V35;
 extern void cSkaSliderValue_dtor(void* p, int x);
-void func_0035F910(G7V35* v)
+void std_vector_deleter_cSkaSliderValue_clear_7(G7V35* v)
 {
     G7E35* b = v->data;
     G7E35* e = b + v->count;
@@ -208,7 +208,7 @@ void func_0035F910(G7V35* v)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0035F910(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_0035F910 */
+/* merge_units: end std_vector_deleter_cSkaSliderValue_clear_7 */
 
 /* merge_units: begin func_0035F990 */
 #pragma push /* merge_units */

@@ -548,7 +548,7 @@ struct Self_80F0;
 extern "C" {
 extern char D_0049F4B0[];
 extern char D_0049F4F0[];
-int String_CompareNoCase(char*, char*);
+int String_CompareNoCase(const char*, const char*);
 #if 0 /* merge_units */
 void cGameSound_StopVAG(Self_80F0*, signed char, int, int);
 #endif /* merge_units */

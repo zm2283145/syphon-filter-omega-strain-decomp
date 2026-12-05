@@ -58,6 +58,15 @@ matches, but a data relocation target differs); `mismatch`.
     (lines `name = 0xADDR;`) when it exists. `target()` resolves a relocation to such
     a name, which is not in the US symbol tables, to that region address. Only Korean has
     the file (`KOR_00423440`), so PAL results are identical.
+  * Round 4: a `region_symbols.txt` name now takes precedence over a US global of the
+    same name. Korean links newer libezctl/libezcnf versions, so `ezNetCtlExit`,
+    `ezNetCnfInit` and `ezNetCnfExit` have different Korean addresses.
+  * Round 4: data-section base inference. A unit with several sections of the same name
+    (e.g. one `.data` per string) used to collapse them into one inferred base, so the
+    unit stayed `unverified`. Inferred bases are now keyed `name#shndx` when a section name
+    repeats, and `check_inferred` parses that key. Units with unique section names keep
+    the old keys. This also verifies more PAL units: the PAL check goes from 205 to 213
+    matched, carried-over non-matches go from 26 to 2, and no PAL match is lost.
 * `tools/region_hunks.py`:
   * `--serial` on `export`/`apply` (default `SCES_520.33`, the old behaviour).
   * `apply --serial X` applies every manifest up to and including X in order: PAL, then
@@ -129,13 +138,32 @@ matches, but a data relocation target differs); `mismatch`.
   GuiNetAgencyCell_SelectAgentRemove, GuiNetMessageArray_onElementRender,
   GuiNetContacts_onMessage.
 
+* **Round 4: Korean-only globals and new code.**
+  * `cMap_Deactivate` sets a Korean-only byte (`KOR_004A0568`) to 1, `cMap_Activate`
+    clears it, and `cMap_ctor` sets it after `cMap_ResetCamera`. The `SfoNew`/`SfoDelete`
+    and `cMap_Activate` `__LINE__` values shift (+5/+6).
+  * `GuiTitleScreen_onWake`: after `VerifyMemCard`, Korean pushes a message box
+    ("MC_ALERT"/"MC_ISAUTOSAVE") and clears three Korean-only globals
+    (`KOR_004979F8`, `KOR_005134E0`, `KOR_004979F0`).
+  * `cMachine_ctor`: the allocation size is `REGION_KSEL(REGION_SEL(0x8A80, 0xa300), 0xCF0)`
+    and the `__LINE__` is the PAL value.
+  * `SFOLibInit_RequestEzNetConfig` calls `ezNetCtlExit` as PAL does
+    (`#if REGION_PAL || REGION_KOR`).
+  * Hunk note: `region_hunks.py` places an added `#include` after the first include
+    block, so sources put `#include "region.h"` there (map_6.c).
+
 ## Blockers / skipped
 
-* `cGameSystem_Render`, `cMap_Activate`/`cMap_Deactivate`, `GuiTitleScreen_onWake`,
+* Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
+  matches with a `do { i--; } while (...)` form, but the second loop needs
+  `addiu v1,a0,0x28; lw a1,0(v1)`. The best variant allocates `a1` instead of `v1`.
+  About 30 variants were tried; the change was reverted.
+* `GuiInterfaceDecorator_onMessage`: `addi`/`addiu` selection differs.
+* `GuiAgentDirectoryWidget_onWake`: not resolved.
+
+* `cGameSystem_Render` (offsets 0x84→0x8C, plus extra calls),
   `GuiAgentLoad_onWake`/`GuiAgentSave_onWake`: Korean adds calls or stores to
   Korean-only functions or globals (e.g. a byte at 0x004A0568).
-* `cMachine_ctor`: the allocation size changes in a way that isn't understood
-  (0x8A80 → `addiu 0xCF0`).
 * `GuiAccountLogin_EditPassword`: an extra argument. `SFOMGCL_Initialize_Module`: a
   changed store width and an extra global.
 * `cSkaPlaybackGroup_Rewind`: register allocation swaps `$f0`/`$f1`.
@@ -149,19 +177,31 @@ matches, but a data relocation target differs); `mismatch`.
   GuiMissionLobbyScreen_onAdvanceTime and SelectAgentInfo; GuiMenuScreen_JoinGame;
   GuiAgentInfo_DisplayRemoteAgent and DisplayLocalAgent.
 * Code-correct but not credited:
-  * 15 `unverified`, e.g. MemCard_5, SFOLobby_Account GetPolicy, machine_3/5, hud;
-  * 6 `relocation`, e.g. GuiStartMenu_onAdd (D_00497978), cMemMan_Init_void,
-    gameSound_2, globalization_2, GuiMissionSetup_onMessage.
+  * 11 `unverified` (round 4), e.g. MemCard_5 (4), GuiAccountLogin_EditPassword,
+    cGameSystem_ShowEndMissionScreens, cMemCard_dtor;
+  * 7 `relocation`, e.g. GuiStartMenu_onAdd (D_00497978), cMemMan_Init_void,
+    cGameSound_StopVAG, nGlobalization_LoadCommonStrings, GuiMissionSetup_onMessage,
+    GuiMissionSetup_Activate, cGameOptions_Load.
 
 ## Results
 
-344 Korean-different functions match (342 of the 758 that are absent from the
-carry-over, plus 2 other). Round 1 matched 269, round 2 reached 323, and
-round 3 added 21: the `PushMessageBox` 7th argument, `GuiKeyboard_Display`'s
-extra argument, the id shifts, `KOR_00423440` callers and `GuiOnlineOptions_ExitScreen`.
-The 29 carried-over functions that the region check reports as not matching are the same
-before and after these edits. The PAL check still reports 205 matches with the same 26
-carried-over non-matches, and the US build is byte-identical.
+359 Korean-different functions match (357 of the 758 that are absent from the
+carry-over, plus 2 other). Round 1 matched 269, round 2 reached 323,
+round 3 reached 344, and round 4 added 15: the `cMap` Korean-only flag and line shifts,
+`GuiTitleScreen_onWake`, `cMachine_ctor`, `SFOLibInit_RequestEzNetConfig`, and functions
+whose units became verifiable through the `region_symbols.txt` precedence and
+duplicate-section fixes.
+
+The carried-over functions that the Korean check reports as not matching dropped from 29
+to 6, all from that earlier list:
+* `nGlobalization_GetLanguageName_eLanguage` and `nGlobalization_GetLanguageName_void`
+  (unverified);
+* `SFOLobby_ConfigLaunchNetGui` (unverified);
+* `GuiGameOptions_ExitScreen` (unverified);
+* `GuiMapScreen_GetClassName` and `GuiPersonnelMenu_onAdd` (relocation).
+
+The PAL check now reports 213 matches, with 2 carried-over non-matches (was 205 and 26),
+and no PAL match is lost. The US build is byte-identical.
 
 ### Matched functions
 
@@ -186,6 +226,7 @@ carried-over non-matches, and the US build is byte-identical.
 | `Game_CountAttractMovies` | SFOGame/Source/game_5 | 0x00130560 | 0x001302F0 | 0xF4 |
 | `cGameSystem_QueueMovie` | SFOGame/Source/game_2 | 0x00130660 | 0x001303F0 | 0x130 |
 | `cGameSystem_LoadHud` | SFOGame/Source/game_2 | 0x00130B30 | 0x001307F0 | 0x154 |
+| `cGameSystem_DestroySkeletons` | SFOGame/Source/game_2 | 0x00130C90 | 0x00130950 | 0x50 |
 | `cGameSystem_DestroyAnimationSets` | SFOGame/Source/game_2 | 0x00130CE0 | 0x001309A0 | 0x134 |
 | `cGameSystem_AddVUMGOBJ` | SFOGame/Source/game_10 | 0x00131060 | 0x00130D10 | 0x208 |
 | `cGameSystem_RemoveCamera` | SFOGame/Source/game_10 | 0x00131450 | 0x001310F0 | 0x148 |
@@ -211,9 +252,12 @@ carried-over non-matches, and the US build is byte-identical.
 | `cNPC_SystemInit` | SFOGame/Source/npc_31 | 0x0015BE80 | 0x00158A80 | 0x80 |
 | `std_vector_imp_tNodeLink_erase` | SFOGame/Source/Node_6 | 0x0015FDB0 | 0x0015CB10 | 0x150 |
 | `cMachine_UnloadLoadingScreen` | SFOGame/Source/machine_3 | 0x00176A30 | 0x00166190 | 0x29C |
+| `cMachine_SetLoadingScreen` | SFOGame/Source/machine_3 | 0x00176CD0 | 0x00166430 | 0x218 |
 | `RegisterVBLANKThread` | SFOGame/Source/machine_3 | 0x00176F30 | 0x00166690 | 0x12C |
 | `cMachine_DestroyNetworkLobbyScreen` | SFOGame/Source/machine_5 | 0x001777C0 | 0x00166F20 | 0xB4 |
+| `cMachine_CreateNetworkLobbyScreen` | SFOGame/Source/machine_5 | 0x00177D80 | 0x001674E0 | 0x148 |
 | `cMachine_ChooseNetworkServer` | SFOGame/Source/machine_5 | 0x00177ED0 | 0x00167630 | 0x60C |
+| `cMachine_ctor` | SFOGame/Source/machine_2 | 0x0017A140 | 0x00169780 | 0x138 |
 | `cHuman_LoadNetworkData` | SFOGame/Source/human_3 | 0x00185E40 | 0x00185840 | 0xF8 |
 | `cHuman_SetParticleEffect` | SFOGame/Source/human_3 | 0x00186340 | 0x00185D40 | 0x4B0 |
 | `cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachParent` | SFOGame/Source/human_21 | 0x001A07C0 | 0x001A0080 | 0x90 |
@@ -247,6 +291,7 @@ carried-over non-matches, and the US build is byte-identical.
 | `cPlayQuipMsg_Clone` | SFOGame/Source/gameSound_3 | 0x001CAB40 | 0x001CA360 | 0x108 |
 | `cStopAllQuipsMsg_Clone` | SFOGame/Source/gameSound_3 | 0x001CADB0 | 0x001CA5D0 | 0x118 |
 | `cElevatorGOBJ_CreateElevatorInfo` | SFOGame/Source/GameGOBJ_2 | 0x002121D0 | 0x00211980 | 0x418 |
+| `cPathedGOBJ_CreatePathedGobjInfo` | SFOGame/Source/GameGOBJ_3 | 0x00212A70 | 0x00212220 | 0x31C |
 | `cPathedGOBJ_PathedGobjCreationCallback` | SFOGame/Source/GameGOBJ_3 | 0x00212F50 | 0x00212700 | 0x19C |
 | `cElevatorGOBJ_SetFloorName` | SFOGame/Source/GameGOBJ_11 | 0x002158A0 | 0x00215010 | 0x198 |
 | `cPathedGOBJ_dtor` | SFOGame/Source/GameGOBJ_22 | 0x00219D60 | 0x00219470 | 0x2B4 |
@@ -265,6 +310,7 @@ carried-over non-matches, and the US build is byte-identical.
 | `cParticleFx_SfxStop` | SFOGame/Source/SpecFxDefs_16 | 0x00237400 | 0x00236D20 | 0xB4 |
 | `cParticleFx_SfxStart` | SFOGame/Source/SpecFxDefs_16 | 0x002374C0 | 0x00236DE0 | 0xC0 |
 | `cNetSpawnParticleMsg_Clone` | SFOGame/Source/SpecFxDefs_29 | 0x00237940 | 0x00237260 | 0x118 |
+| `LoadInterface_charP_cHogFileR` | SFOGame/Source/hud | 0x00237B30 | 0x00241B70 | 0xF4 |
 | `LoadInterface_charP_cHogListR` | SFOGame/Source/hud_2 | 0x00237C30 | 0x00241C70 | 0x124 |
 | `cHud_ToggleMap` | SFOGame/Source/hud_2 | 0x00238770 | 0x002427A0 | 0x44 |
 | `cHud_ClearCallout` | SFOGame/Source/hud_4 | 0x00238B10 | 0x00242B40 | 0x284 |
@@ -279,10 +325,15 @@ carried-over non-matches, and the US build is byte-identical.
 | `cAirTaser_Shoot_cGOBJP_bool_int_cVector` | SFOGame/Source/taser_5 | 0x002663A0 | 0x00265B90 | 0x66C |
 | `cAirTaser_dtor` | SFOGame/Source/taser_6 | 0x00266C80 | 0x00266470 | 0x138 |
 | `nRumbleManager_StopAll` | SFOGame/Source/Rumble | 0x0026C570 | 0x0026BD60 | 0x74 |
+| `cMap_Deactivate` | SFOGame/Source/map_6 | 0x0026DF30 | 0x0026D720 | 0xFC |
+| `cMap_Activate` | SFOGame/Source/map_8 | 0x0026E3E0 | 0x0026DBC0 | 0x204 |
 | `cMap_dtor` | SFOGame/Source/map_8 | 0x0026E5F0 | 0x0026DDC0 | 0x1C0 |
+| `cMap_ctor` | SFOGame/Source/map_8 | 0x0026E8A0 | 0x0026E070 | 0x8C4 |
 | `cBullet_Move` | SFOGame/Source/bullet_2 | 0x00276420 | 0x00276460 | 0x1638 |
 | `cBullet_InitBullet` | SFOGame/Source/bullet_2 | 0x00277A60 | 0x00277AA0 | 0x380 |
 | `GuiTitleScreen_onMessage` | SFOGame/Source/GuiTitleScreen | 0x00287DC0 | 0x00287E00 | 0x268 |
+| `GuiTitleScreen_onWake` | SFOGame/Source/GuiTitleScreen | 0x002882A0 | 0x002882B0 | 0x10C |
+| `GuiAccountLogin_SaveDone` | SFOGame/Source/GuiAccountLogin | 0x00289CE0 | 0x002891D0 | 0x268 |
 | `GuiAgentCreate_onAdvanceTime` | SFOGame/Source/GuiAgentCreate_11 | 0x0028F6A0 | 0x0028EA40 | 0xFC |
 | `Vector_Insert_290CB0` | SFOGame/Source/GuiAgentCreate_15 | 0x002922B0 | 0x00290CB0 | 0x4B0 |
 | `Vector_Reserve_291180` | SFOGame/Source/GuiAgentCreate_15 | 0x00292760 | 0x00291180 | 0x240 |
@@ -370,6 +421,7 @@ carried-over non-matches, and the US build is byte-identical.
 | `GuiPersonnelMenu_onInput` | SFOGame/Source/GuiPersonnelMenu | 0x00366AD0 | 0x00354A70 | 0xD8 |
 | `std_vector_imp_cSkaSwitchValue_erase_6` | main/GuiScoresEquip/GuiScoresEquip | 0x00371040 | 0x0035EF90 | 0x150 |
 | `GuiEquipmentPane_onInput` | SFOGame/Source/GuiStartMenu_9 | 0x00375490 | 0x00454B10 | 0x464 |
+| `GuiStartMenu_SetCurrentOption` | SFOGame/Source/GuiStartMenu_16 | 0x00377020 | 0x00456600 | 0xC4 |
 | `GuiStartMenu_onInput` | SFOGame/Source/GuiStartMenu_16 | 0x003770F0 | 0x004566D0 | 0x154 |
 | `GuiStartMenu_ctor` | SFOGame/Source/GuiStartMenu_10 | 0x00377840 | 0x00456D90 | 0x68 |
 | `GuiStartMenu_Create` | SFOGame/Source/GuiStartMenu_2 | 0x00378080 | 0x004575D0 | 0xE4 |
@@ -384,9 +436,11 @@ carried-over non-matches, and the US build is byte-identical.
 | `SFOLobby_AccountLogoutRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037E8B0 | 0x004452F0 | 0x130 |
 | `SFOLobby_AccountLoginRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037E9E0 | 0x00445420 | 0x148 |
 | `SFOLobby_GetAnnouncements` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037EB30 | 0x00445570 | 0x150 |
+| `SFOLobby_GetPolicy` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037ECA0 | 0x004456E0 | 0x164 |
 | `SFOLobby_AccountLogOut` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037EE10 | 0x00445850 | 0x178 |
 | `SFOLobby_AccountLogIn` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037F000 | 0x00445A40 | 0x144 |
 | `SFOLobby_Callback_AccountLogin` | Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2 | 0x00380B70 | 0x004475E0 | 0x1B0 |
+| `SFOLobby_Callback_CellRevokeClanInvitation` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00381320 | 0x00447D90 | 0x98 |
 | `SFOLobby_Callback_DisbandClan` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x003813C0 | 0x00447E30 | 0xD0 |
 | `SFOLobby_Callback_GetClanByName` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x00381490 | 0x00447F00 | 0x148 |
 | `SFOLobby_Callback_GetClanByID` | Libs/SFOLobby/SFOLobby/SFOLobby_Cell | 0x003815E0 | 0x00448050 | 0x188 |
@@ -463,6 +517,7 @@ carried-over non-matches, and the US build is byte-identical.
 | `cParticleShatter_NextFrame` | Libs/SFOLib/Source/particle_5 | 0x003C1D20 | 0x0039CB70 | 0x2380 |
 | `cParticleShatter_dtor` | Libs/SFOLib/Source/particle_6 | 0x003C48F0 | 0x0039F740 | 0x11C |
 | `cParticleSystem_Clear` | Libs/SFOLib/Source/particle_4 | 0x003C8830 | 0x003A3670 | 0x220 |
+| `SFOLibInit_RequestEzNetConfig` | Libs/SFOLib/Source/libinit | 0x003CB840 | 0x003A6680 | 0x78 |
 | `std_vector_imp_cBoneScale_erase` | Libs/SFOLib/Source/ska | 0x003CFEC0 | 0x003AAD00 | 0x1C8 |
 | `std_vector_imp_EnumField_erase` | main/scriptManager/scriptManager | 0x00408B10 | 0x003E3480 | 0x1C8 |
 | `std_vector_imp_cObjectId_erase` | Libs/SFOLib/Source/character | 0x004091E0 | 0x003E3B60 | 0x110 |

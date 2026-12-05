@@ -10,7 +10,7 @@
    "region_address": "0x0012F530",
    "us_address": "0x0012F2C0",
    "size": 8,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_SetPlayerFilename",
@@ -19,7 +19,7 @@
    "region_address": "0x0012F640",
    "us_address": "0x0012F3D0",
    "size": 344,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_GetClientPlayerLocation",
@@ -28,7 +28,7 @@
    "region_address": "0x0012F820",
    "us_address": "0x0012F5B0",
    "size": 16,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_SetClientPlayerLocation",
@@ -37,7 +37,7 @@
    "region_address": "0x0012F830",
    "us_address": "0x0012F5C0",
    "size": 16,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_GetClientPlayerName",
@@ -46,7 +46,7 @@
    "region_address": "0x0012F840",
    "us_address": "0x0012F5D0",
    "size": 16,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_SetClientPlayerName",
@@ -55,7 +55,7 @@
    "region_address": "0x0012F850",
    "us_address": "0x0012F5E0",
    "size": 72,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_InitMEM",
@@ -64,7 +64,7 @@
    "region_address": "0x0012F8A0",
    "us_address": "0x0012F630",
    "size": 172,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_Restart",
@@ -73,7 +73,7 @@
    "region_address": "0x0012FCD0",
    "us_address": "0x0012FA60",
    "size": 364,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_ShutdownFrontEnd",
@@ -82,7 +82,7 @@
    "region_address": "0x0012FEA0",
    "us_address": "0x0012FC30",
    "size": 72,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_UpdateFrontEnd",
@@ -91,7 +91,7 @@
    "region_address": "0x0012FEF0",
    "us_address": "0x0012FC80",
    "size": 72,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_InitFrontEnd",
@@ -100,7 +100,7 @@
    "region_address": "0x0012FF40",
    "us_address": "0x0012FCD0",
    "size": 104,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_FrontEndRunning",
@@ -109,7 +109,7 @@
    "region_address": "0x0012FFB0",
    "us_address": "0x0012FD40",
    "size": 32,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_UpdateMovie",
@@ -118,7 +118,7 @@
    "region_address": "0x0012FFD0",
    "us_address": "0x0012FD60",
    "size": 492,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_EndMovie",
@@ -127,7 +127,7 @@
    "region_address": "0x001301C0",
    "us_address": "0x0012FF50",
    "size": 40,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_PlayMovie_void",
@@ -136,7 +136,7 @@
    "region_address": "0x001301F0",
    "us_address": "0x0012FF80",
    "size": 588,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "Game_CountAttractMovies",
@@ -145,7 +145,7 @@
    "region_address": "0x00130560",
    "us_address": "0x001302F0",
    "size": 244,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_QueueMovie",
@@ -154,7 +154,7 @@
    "region_address": "0x00130660",
    "us_address": "0x001303F0",
    "size": 304,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GameFlow_StartMovie",
@@ -163,7 +163,7 @@
    "region_address": "0x00130790",
    "us_address": "0x00130520",
    "size": 588,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_LoadHud",
@@ -172,7 +172,16 @@
    "region_address": "0x00130A60",
    "us_address": "0x001307F0",
    "size": 340,
-   "carry_status": "missing"
+   "carry_status": "absent"
+  },
+  {
+   "name": "cGameSystem_DestroySkeletons",
+   "symbol": "cGameSystem_DestroySkeletons",
+   "unit": "SFOGame/Source/game_2",
+   "region_address": "0x00130BC0",
+   "us_address": "0x00130950",
+   "size": 80,
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_DestroyAnimationSets",
@@ -181,7 +190,7 @@
    "region_address": "0x00130C10",
    "us_address": "0x001309A0",
    "size": 308,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_RemoveVUMGOBJNames",
@@ -190,7 +199,7 @@
    "region_address": "0x00130D80",
    "us_address": "0x00130B10",
    "size": 508,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_AddVUMGOBJ",
@@ -199,7 +208,7 @@
    "region_address": "0x00130F80",
    "us_address": "0x00130D10",
    "size": 520,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_RemoveCamera",
@@ -208,7 +217,7 @@
    "region_address": "0x00131360",
    "us_address": "0x001310F0",
    "size": 328,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_PopCamera",
@@ -217,7 +226,7 @@
    "region_address": "0x001314B0",
    "us_address": "0x00131240",
    "size": 216,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_PushCamera",
@@ -226,7 +235,7 @@
    "region_address": "0x00131590",
    "us_address": "0x00131320",
    "size": 168,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_SetPlayer",
@@ -235,7 +244,7 @@
    "region_address": "0x00131670",
    "us_address": "0x00131400",
    "size": 16,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_AddTeleport",
@@ -244,7 +253,7 @@
    "region_address": "0x00131680",
    "us_address": "0x00131410",
    "size": 36,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_PauseGame",
@@ -253,7 +262,7 @@
    "region_address": "0x001316E0",
    "us_address": "0x00131470",
    "size": 116,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_GetAgentData",
@@ -262,7 +271,7 @@
    "region_address": "0x00131760",
    "us_address": "0x001314F0",
    "size": 32,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_PopWeaponCam",
@@ -271,7 +280,7 @@
    "region_address": "0x00131780",
    "us_address": "0x00131510",
    "size": 44,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_PushWeaponCam",
@@ -280,7 +289,7 @@
    "region_address": "0x001317B0",
    "us_address": "0x00131540",
    "size": 1480,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_DestroyPlayerCameraAndScene",
@@ -289,7 +298,7 @@
    "region_address": "0x00132CB0",
    "us_address": "0x00132A40",
    "size": 312,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_CreatePlayerCameraAndScene",
@@ -298,7 +307,7 @@
    "region_address": "0x00132E30",
    "us_address": "0x00132BC0",
    "size": 608,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_Render",
@@ -307,7 +316,7 @@
    "region_address": "0x001330C0",
    "us_address": "0x00132E50",
    "size": 824,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_UpdateTimeStep",
@@ -316,7 +325,7 @@
    "region_address": "0x001335B0",
    "us_address": "0x00133340",
    "size": 212,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_InitAgentData",
@@ -325,7 +334,7 @@
    "region_address": "0x001369B0",
    "us_address": "0x00136710",
    "size": 436,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_LoadWeaponDB",
@@ -334,7 +343,7 @@
    "region_address": "0x00136D10",
    "us_address": "0x00136A70",
    "size": 32,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_HandleMessage",
@@ -343,7 +352,7 @@
    "region_address": "0x00136D30",
    "us_address": "0x00136A90",
    "size": 320,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_ClearNodeGroups",
@@ -352,7 +361,7 @@
    "region_address": "0x00136E70",
    "us_address": "0x00136BD0",
    "size": 252,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_ClearNodeList",
@@ -361,7 +370,7 @@
    "region_address": "0x00136F70",
    "us_address": "0x00136CD0",
    "size": 108,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cMachine_UnloadLoadingScreen",
@@ -370,7 +379,16 @@
    "region_address": "0x00176910",
    "us_address": "0x00166190",
    "size": 668,
-   "carry_status": "missing"
+   "carry_status": "absent"
+  },
+  {
+   "name": "cMachine_SetLoadingScreen",
+   "symbol": "cMachine_SetLoadingScreen",
+   "unit": "SFOGame/Source/machine_3",
+   "region_address": "0x00176BB0",
+   "us_address": "0x00166430",
+   "size": 536,
+   "carry_status": "absent"
   },
   {
    "name": "RegisterVBLANKThread",
@@ -379,7 +397,7 @@
    "region_address": "0x00176E10",
    "us_address": "0x00166690",
    "size": 300,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cMachine_DestroyNetworkLobbyScreen",
@@ -388,7 +406,16 @@
    "region_address": "0x001776A0",
    "us_address": "0x00166F20",
    "size": 180,
-   "carry_status": "missing"
+   "carry_status": "absent"
+  },
+  {
+   "name": "cMachine_CreateNetworkLobbyScreen",
+   "symbol": "cMachine_CreateNetworkLobbyScreen",
+   "unit": "SFOGame/Source/machine_5",
+   "region_address": "0x00177C60",
+   "us_address": "0x001674E0",
+   "size": 328,
+   "carry_status": "absent"
   },
   {
    "name": "cMachine_ChooseNetworkServer",
@@ -397,7 +424,16 @@
    "region_address": "0x00177DB0",
    "us_address": "0x00167630",
    "size": 1548,
-   "carry_status": "missing"
+   "carry_status": "absent"
+  },
+  {
+   "name": "cMachine_ctor",
+   "symbol": "cMachine_ctor",
+   "unit": "SFOGame/Source/machine_2",
+   "region_address": "0x00179FD0",
+   "us_address": "0x00169780",
+   "size": 312,
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_LoadNetworkData",
@@ -406,7 +442,7 @@
    "region_address": "0x00185CD0",
    "us_address": "0x00185840",
    "size": 248,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_SetParticleEffect",
@@ -415,7 +451,7 @@
    "region_address": "0x001861D0",
    "us_address": "0x00185D40",
    "size": 1200,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_Land",
@@ -424,7 +460,7 @@
    "region_address": "0x001A10A0",
    "us_address": "0x001A0B30",
    "size": 2232,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_GrabLedge",
@@ -433,7 +469,7 @@
    "region_address": "0x001A21F0",
    "us_address": "0x001A1C80",
    "size": 2032,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_CreateGobjController",
@@ -442,7 +478,7 @@
    "region_address": "0x001AE9C0",
    "us_address": "0x001AE450",
    "size": 892,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_UnInitStatics",
@@ -451,7 +487,7 @@
    "region_address": "0x001AFD10",
    "us_address": "0x001AF7A0",
    "size": 224,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_InitStatics",
@@ -460,7 +496,7 @@
    "region_address": "0x001B0090",
    "us_address": "0x001AFB20",
    "size": 464,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_NetDeactivate",
@@ -469,7 +505,7 @@
    "region_address": "0x001B4F80",
    "us_address": "0x001B4970",
    "size": 416,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_NetActivate",
@@ -478,7 +514,7 @@
    "region_address": "0x001B5550",
    "us_address": "0x001B4F40",
    "size": 580,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_Deactivate",
@@ -487,7 +523,7 @@
    "region_address": "0x001B57A0",
    "us_address": "0x001B5190",
    "size": 568,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_InitializationToDoUponActivation",
@@ -496,7 +532,7 @@
    "region_address": "0x001B5B70",
    "us_address": "0x001B5560",
    "size": 600,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_dtor",
@@ -505,7 +541,7 @@
    "region_address": "0x001B5DD0",
    "us_address": "0x001B57C0",
    "size": 1620,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_ctor_cPopulationR_eCharacterType_SKLP_cGeneratorParamsP",
@@ -514,7 +550,7 @@
    "region_address": "0x001B70E0",
    "us_address": "0x001B6AB0",
    "size": 2760,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_ctor_cMatrix_int_charP_int_etc",
@@ -523,7 +559,7 @@
    "region_address": "0x001B8130",
    "us_address": "0x001B7B00",
    "size": 1580,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHuman_ctor_cMatrix_int_charP_int_etc_2",
@@ -532,7 +568,7 @@
    "region_address": "0x001B8760",
    "us_address": "0x001B8130",
    "size": 1548,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cTurnOnWeaponPickupMsg_Clone",
@@ -541,7 +577,7 @@
    "region_address": "0x001B9CE0",
    "us_address": "0x001B96B0",
    "size": 248,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cEquipGogglesMsg_Clone",
@@ -550,7 +586,7 @@
    "region_address": "0x001B9E20",
    "us_address": "0x001B97F0",
    "size": 272,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cNetThrowStarMsg_Clone",
@@ -559,7 +595,7 @@
    "region_address": "0x001BA0E0",
    "us_address": "0x001B9AB0",
    "size": 288,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cNetMeleeAttackMsg_Clone",
@@ -568,7 +604,7 @@
    "region_address": "0x001BA260",
    "us_address": "0x001B9C30",
    "size": 280,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cNetUpdateStatsMsg_Clone_void",
@@ -577,7 +613,7 @@
    "region_address": "0x001BABD0",
    "us_address": "0x001BA590",
    "size": 288,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cNetForceHolsterMsg_Clone",
@@ -586,7 +622,7 @@
    "region_address": "0x001BAD30",
    "us_address": "0x001BA6F0",
    "size": 272,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cNetUpdateStatsMsg_Clone_void_2",
@@ -595,7 +631,7 @@
    "region_address": "0x001BAEA0",
    "us_address": "0x001BA860",
    "size": 280,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cNetShockMsg_Clone",
@@ -604,7 +640,7 @@
    "region_address": "0x001BB160",
    "us_address": "0x001BAB20",
    "size": 288,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSound_PauseMusic",
@@ -613,7 +649,7 @@
    "region_address": "0x001C8490",
    "us_address": "0x001C7E00",
    "size": 684,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSound_StopVAG",
@@ -622,7 +658,7 @@
    "region_address": "0x001C8A30",
    "us_address": "0x001C83A0",
    "size": 840,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cPlayQuipMsg_Clone",
@@ -631,7 +667,7 @@
    "region_address": "0x001CAA30",
    "us_address": "0x001CA360",
    "size": 264,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cStopAllQuipsMsg_Clone",
@@ -640,7 +676,7 @@
    "region_address": "0x001CACA0",
    "us_address": "0x001CA5D0",
    "size": 280,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cElevatorGOBJ_CreateElevatorInfo",
@@ -649,25 +685,25 @@
    "region_address": "0x002120B0",
    "us_address": "0x00211980",
    "size": 1048,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cPathedGOBJ_CreatePathedGobjInfo",
    "symbol": "cPathedGOBJ_CreatePathedGobjInfo",
-   "unit": "SFOGame/Source/GameGOBJ_15",
+   "unit": "SFOGame/Source/GameGOBJ_3",
    "region_address": "0x00212950",
    "us_address": "0x00212220",
    "size": 796,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cPathedGOBJ_PathedGobjCreationCallback",
    "symbol": "cPathedGOBJ_PathedGobjCreationCallback",
-   "unit": "SFOGame/Source/GameGOBJ_17",
+   "unit": "SFOGame/Source/GameGOBJ_3",
    "region_address": "0x00212E30",
    "us_address": "0x00212700",
    "size": 412,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cElevatorGOBJ_SetFloorName",
@@ -676,7 +712,7 @@
    "region_address": "0x00215740",
    "us_address": "0x00215010",
    "size": 408,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cElevatorGOBJ_dtor",
@@ -685,7 +721,7 @@
    "region_address": "0x002166B0",
    "us_address": "0x00215F50",
    "size": 736,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cPathedGOBJ_dtor",
@@ -694,7 +730,16 @@
    "region_address": "0x00219BD0",
    "us_address": "0x00219470",
    "size": 692,
-   "carry_status": "missing"
+   "carry_status": "absent"
+  },
+  {
+   "name": "LoadInterface_charP_cHogFileR",
+   "symbol": "LoadInterface_charP_cHogFileR",
+   "unit": "SFOGame/Source/hud",
+   "region_address": "0x00237A10",
+   "us_address": "0x00241B70",
+   "size": 244,
+   "carry_status": "absent"
   },
   {
    "name": "LoadInterface_charP_cHogListR",
@@ -703,16 +748,16 @@
    "region_address": "0x00237B10",
    "us_address": "0x00241C70",
    "size": 292,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHud_ClearCallout",
    "symbol": "cHud_ClearCallout",
-   "unit": "SFOGame/Source/hud_5",
+   "unit": "SFOGame/Source/hud_4",
    "region_address": "0x002389E0",
    "us_address": "0x00242B40",
    "size": 644,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cPlayerControls_KillPickup",
@@ -721,7 +766,7 @@
    "region_address": "0x0023D1D0",
    "us_address": "0x00247320",
    "size": 180,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cAirTaser_Release",
@@ -730,7 +775,7 @@
    "region_address": "0x002636D0",
    "us_address": "0x00263080",
    "size": 1952,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiGameOptions_RevertProscan",
@@ -739,7 +784,7 @@
    "region_address": "0x0029AAF0",
    "us_address": "0x002996D0",
    "size": 164,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiGameOptions_DeactivateGroup",
@@ -748,7 +793,7 @@
    "region_address": "0x0029AC20",
    "us_address": "0x00299800",
    "size": 168,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiGameOptions_UpdateHints",
@@ -757,7 +802,7 @@
    "region_address": "0x0029ADD0",
    "us_address": "0x002999B0",
    "size": 240,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiGameOptions_SelectGroup",
@@ -766,7 +811,7 @@
    "region_address": "0x0029AEC0",
    "us_address": "0x00299AA0",
    "size": 240,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiGameOptions_onInput",
@@ -775,25 +820,25 @@
    "region_address": "0x0029AFB0",
    "us_address": "0x00299B90",
    "size": 1248,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiGameOptions_SetValues",
    "symbol": "GuiGameOptions_SetValues",
-   "unit": "SFOGame/Source/GuiGameOptions_3",
+   "unit": "SFOGame/Source/GuiGameOptions",
    "region_address": "0x0029BEC0",
    "us_address": "0x0029AA50",
    "size": 684,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiGameOptions_UpdateKickList",
    "symbol": "GuiGameOptions_UpdateKickList",
-   "unit": "SFOGame/Source/GuiGameOptions_3",
+   "unit": "SFOGame/Source/GuiGameOptions",
    "region_address": "0x0029C290",
    "us_address": "0x0029AE60",
    "size": 524,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiGameOptions_onAdvanceTime",
@@ -802,7 +847,7 @@
    "region_address": "0x0029CE80",
    "us_address": "0x0029B920",
    "size": 228,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiGameOptions_ctor",
@@ -811,7 +856,7 @@
    "region_address": "0x0029CF70",
    "us_address": "0x0029BA10",
    "size": 292,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameSystem_GetPlayer",
@@ -820,7 +865,7 @@
    "region_address": "0x0029D320",
    "us_address": "0x0029BDA0",
    "size": 8,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiOnlineConnect_Advance",
@@ -829,7 +874,7 @@
    "region_address": "0x002A0280",
    "us_address": "0x0029DFC0",
    "size": 472,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiOnlineConnect_onSleep",
@@ -838,7 +883,7 @@
    "region_address": "0x002A1310",
    "us_address": "0x0029ECD0",
    "size": 112,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiOnlineConnect_onRemove",
@@ -847,7 +892,7 @@
    "region_address": "0x002A15C0",
    "us_address": "0x0029EF30",
    "size": 84,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "FrontEnd_StopSplashThread",
@@ -856,7 +901,7 @@
    "region_address": "0x002A4650",
    "us_address": "0x002C81D0",
    "size": 284,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "FrontEnd_StartSplashThread",
@@ -865,7 +910,7 @@
    "region_address": "0x002A4770",
    "us_address": "0x002C82F0",
    "size": 364,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameFrontEnd_Restore",
@@ -874,7 +919,7 @@
    "region_address": "0x002A59D0",
    "us_address": "0x002C9510",
    "size": 656,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameFrontEnd_CloseCharacter",
@@ -883,7 +928,7 @@
    "region_address": "0x002A6140",
    "us_address": "0x002C9C80",
    "size": 204,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "FrontEnd_GetCharacterData",
@@ -892,7 +937,7 @@
    "region_address": "0x002A6210",
    "us_address": "0x002C9D50",
    "size": 204,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameFrontEnd_CloseZeusHog",
@@ -901,7 +946,7 @@
    "region_address": "0x002A62E0",
    "us_address": "0x002C9E20",
    "size": 188,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameFrontEnd_OpenZeusHog",
@@ -910,7 +955,7 @@
    "region_address": "0x002A63A0",
    "us_address": "0x002C9EE0",
    "size": 388,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameFrontEnd_LobbyStopAccountScreen",
@@ -919,7 +964,7 @@
    "region_address": "0x002A6620",
    "us_address": "0x002CA160",
    "size": 492,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cGameFrontEnd_LobbyStartAccountScreen",
@@ -928,7 +973,7 @@
    "region_address": "0x002A6810",
    "us_address": "0x002CA350",
    "size": 548,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiMissionSetup_onMessage",
@@ -937,7 +982,7 @@
    "region_address": "0x002AB6B0",
    "us_address": "0x002A1140",
    "size": 420,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiEquipmentSetup_dtor",
@@ -946,7 +991,7 @@
    "region_address": "0x002AEB10",
    "us_address": "0x002A45A0",
    "size": 468,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiEquipmentSetup_ctor",
@@ -955,7 +1000,7 @@
    "region_address": "0x002AED50",
    "us_address": "0x002A47E0",
    "size": 3004,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiNetJoinMission_onMessage",
@@ -964,7 +1009,7 @@
    "region_address": "0x002B3390",
    "us_address": "0x002A8D60",
    "size": 616,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiKeyboard_UpdateStateKeys",
@@ -973,7 +1018,7 @@
    "region_address": "0x0032FF20",
    "us_address": "0x0032AFE0",
    "size": 640,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiKeyboard_FindKey",
@@ -982,7 +1027,7 @@
    "region_address": "0x003301A0",
    "us_address": "0x0032B260",
    "size": 104,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiKeyboard_Close",
@@ -991,7 +1036,7 @@
    "region_address": "0x00330210",
    "us_address": "0x0032B2D0",
    "size": 536,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiKeyboard_Relabel",
@@ -1000,7 +1045,7 @@
    "region_address": "0x00330540",
    "us_address": "0x0032B5F0",
    "size": 1048,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiKeyboard_GetKeyChar",
@@ -1009,7 +1054,7 @@
    "region_address": "0x00331180",
    "us_address": "0x0032C120",
    "size": 184,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiKeyboard_FindSpecialKey",
@@ -1018,7 +1063,7 @@
    "region_address": "0x00331240",
    "us_address": "0x0032C1E0",
    "size": 172,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiKeyboard_GetModifierIndex",
@@ -1027,7 +1072,7 @@
    "region_address": "0x00331330",
    "us_address": "0x0032C2D0",
    "size": 192,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiKeyboard_Update",
@@ -1036,7 +1081,7 @@
    "region_address": "0x003319D0",
    "us_address": "0x0032C860",
    "size": 320,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cAgentData_EndLevel",
@@ -1045,7 +1090,7 @@
    "region_address": "0x0033B810",
    "us_address": "0x00335830",
    "size": 1292,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cNetAddObjectiveMsg_Clone",
@@ -1054,7 +1099,7 @@
    "region_address": "0x0033D010",
    "us_address": "0x00337030",
    "size": 272,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiAgentModify_HandleEvent",
@@ -1063,7 +1108,7 @@
    "region_address": "0x003469C0",
    "us_address": "0x00340C80",
    "size": 728,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiNetMessages_onWake",
@@ -1072,7 +1117,7 @@
    "region_address": "0x0034D590",
    "us_address": "0x003477D0",
    "size": 68,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CheckMissionLobby",
@@ -1081,7 +1126,7 @@
    "region_address": "0x003790B0",
    "us_address": "0x00442510",
    "size": 340,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_AccountLogoutRequest",
@@ -1090,7 +1135,7 @@
    "region_address": "0x0037BF10",
    "us_address": "0x004452F0",
    "size": 304,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_AccountLoginRequest",
@@ -1099,7 +1144,7 @@
    "region_address": "0x0037C040",
    "us_address": "0x00445420",
    "size": 328,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_GetAnnouncements",
@@ -1108,7 +1153,16 @@
    "region_address": "0x0037C190",
    "us_address": "0x00445570",
    "size": 336,
-   "carry_status": "missing"
+   "carry_status": "absent"
+  },
+  {
+   "name": "SFOLobby_GetPolicy",
+   "symbol": "SFOLobby_GetPolicy",
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Account",
+   "region_address": "0x0037C300",
+   "us_address": "0x004456E0",
+   "size": 356,
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_AccountLogOut",
@@ -1117,7 +1171,7 @@
    "region_address": "0x0037C470",
    "us_address": "0x00445850",
    "size": 376,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_AccountLogIn",
@@ -1126,7 +1180,7 @@
    "region_address": "0x0037C660",
    "us_address": "0x00445A40",
    "size": 324,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_AccountLogin",
@@ -1135,7 +1189,16 @@
    "region_address": "0x0037E1D0",
    "us_address": "0x004475E0",
    "size": 432,
-   "carry_status": "missing"
+   "carry_status": "absent"
+  },
+  {
+   "name": "SFOLobby_Callback_CellRevokeClanInvitation",
+   "symbol": "SFOLobby_Callback_CellRevokeClanInvitation",
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Cell",
+   "region_address": "0x0037E980",
+   "us_address": "0x00447D90",
+   "size": 152,
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_DisbandClan",
@@ -1144,7 +1207,7 @@
    "region_address": "0x0037EA20",
    "us_address": "0x00447E30",
    "size": 208,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_GetClanByName",
@@ -1153,7 +1216,7 @@
    "region_address": "0x0037EAF0",
    "us_address": "0x00447F00",
    "size": 328,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_GetClanByID",
@@ -1162,7 +1225,7 @@
    "region_address": "0x0037EC40",
    "us_address": "0x00448050",
    "size": 392,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_CellRespondToInvitation",
@@ -1171,7 +1234,7 @@
    "region_address": "0x0037EDD0",
    "us_address": "0x004481E0",
    "size": 144,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_GetCellInvites",
@@ -1180,7 +1243,7 @@
    "region_address": "0x0037EED0",
    "us_address": "0x004482E0",
    "size": 400,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_CellGetMessage",
@@ -1189,7 +1252,7 @@
    "region_address": "0x0037F1B0",
    "us_address": "0x004485C0",
    "size": 312,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_CellSetMessage",
@@ -1198,7 +1261,7 @@
    "region_address": "0x0037F2F0",
    "us_address": "0x00448700",
    "size": 152,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_CellGetMemberList",
@@ -1207,7 +1270,7 @@
    "region_address": "0x0037F390",
    "us_address": "0x004487A0",
    "size": 976,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_CellMemberInvite",
@@ -1216,7 +1279,7 @@
    "region_address": "0x0037F900",
    "us_address": "0x00448D10",
    "size": 280,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Callback_CellCreate",
@@ -1225,7 +1288,7 @@
    "region_address": "0x0037FAA0",
    "us_address": "0x00448EB0",
    "size": 312,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellGetClanByID",
@@ -1234,7 +1297,7 @@
    "region_address": "0x0037FC60",
    "us_address": "0x00449070",
    "size": 260,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellDisband",
@@ -1243,7 +1306,7 @@
    "region_address": "0x0037FD70",
    "us_address": "0x00449180",
    "size": 476,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellRespondToInvitation",
@@ -1252,7 +1315,7 @@
    "region_address": "0x0037FF50",
    "us_address": "0x00449360",
    "size": 428,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellGetSentInvites",
@@ -1261,7 +1324,7 @@
    "region_address": "0x00380100",
    "us_address": "0x00449510",
    "size": 328,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellRevokeInvite",
@@ -1270,7 +1333,7 @@
    "region_address": "0x00380250",
    "us_address": "0x00449660",
    "size": 268,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellUpdateClanInvitations",
@@ -1279,7 +1342,7 @@
    "region_address": "0x003804B0",
    "us_address": "0x004498C0",
    "size": 212,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellGetInfo",
@@ -1288,7 +1351,7 @@
    "region_address": "0x003805F0",
    "us_address": "0x00449A00",
    "size": 800,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellGetMemberList",
@@ -1297,7 +1360,7 @@
    "region_address": "0x00380910",
    "us_address": "0x00449D20",
    "size": 536,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellGetCellByName",
@@ -1306,7 +1369,7 @@
    "region_address": "0x00380B30",
    "us_address": "0x00449F40",
    "size": 276,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellGetMessage_Raw",
@@ -1315,7 +1378,7 @@
    "region_address": "0x00380E80",
    "us_address": "0x0044A290",
    "size": 392,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellRemoveAgent",
@@ -1324,7 +1387,7 @@
    "region_address": "0x003813E0",
    "us_address": "0x0044A810",
    "size": 1016,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CellScreenIntel",
@@ -1333,7 +1396,7 @@
    "region_address": "0x00381D70",
    "us_address": "0x0044B180",
    "size": 484,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_ConfigScreenStart",
@@ -1342,7 +1405,7 @@
    "region_address": "0x003830F0",
    "us_address": "0x0044C440",
    "size": 468,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_MediusConnectMUIS",
@@ -1351,7 +1414,7 @@
    "region_address": "0x00383410",
    "us_address": "0x0044C760",
    "size": 468,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_MediusConnectMLS",
@@ -1360,7 +1423,7 @@
    "region_address": "0x00383B10",
    "us_address": "0x0044CE60",
    "size": 916,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_MediusConnectMAS",
@@ -1369,7 +1432,7 @@
    "region_address": "0x00383EB0",
    "us_address": "0x0044D200",
    "size": 460,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_JoinGame",
@@ -1378,7 +1441,7 @@
    "region_address": "0x00385100",
    "us_address": "0x0044E430",
    "size": 1328,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CreateGame",
@@ -1387,7 +1450,7 @@
    "region_address": "0x00385630",
    "us_address": "0x0044E960",
    "size": 612,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_ChannelInfoRequest",
@@ -1396,7 +1459,7 @@
    "region_address": "0x00388A40",
    "us_address": "0x00451D70",
    "size": 340,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_FindChannel",
@@ -1405,7 +1468,7 @@
    "region_address": "0x00388BA0",
    "us_address": "0x00451ED0",
    "size": 380,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_JoinChannel",
@@ -1414,7 +1477,7 @@
    "region_address": "0x00388D20",
    "us_address": "0x00452050",
    "size": 1124,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_CreateChannel",
@@ -1423,7 +1486,7 @@
    "region_address": "0x00389190",
    "us_address": "0x004524C0",
    "size": 520,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_FindAndJoinChannel",
@@ -1432,34 +1495,34 @@
    "region_address": "0x003893A0",
    "us_address": "0x004526D0",
    "size": 904,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_JoinMissionChannel",
    "symbol": "SFOLobby_JoinMissionChannel",
-   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main_4",
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main_2",
    "region_address": "0x00389810",
    "us_address": "0x00452B40",
    "size": 300,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_InitializeMediusBare",
    "symbol": "SFOLobby_InitializeMediusBare",
-   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main_4",
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main_2",
    "region_address": "0x003899A0",
    "us_address": "0x00452CD0",
    "size": 596,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_Poll",
    "symbol": "SFOLobby_Poll",
-   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main_4",
+   "unit": "Libs/SFOLobby/SFOLobby/SFOLobby_Main_2",
    "region_address": "0x0038A180",
    "us_address": "0x004534A0",
    "size": 524,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_ResetConnectionFlags",
@@ -1468,7 +1531,7 @@
    "region_address": "0x0038A4B0",
    "us_address": "0x004537D0",
    "size": 248,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "SFOLobby_ctor",
@@ -1477,7 +1540,7 @@
    "region_address": "0x0038AB00",
    "us_address": "0x00453E20",
    "size": 264,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cFileIO_Read_charP_int_int",
@@ -1486,7 +1549,7 @@
    "region_address": "0x0038B060",
    "us_address": "0x00369270",
    "size": 600,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cFileIO_Read_void",
@@ -1495,7 +1558,7 @@
    "region_address": "0x0038B2C0",
    "us_address": "0x003694D0",
    "size": 236,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cFileIO_Close",
@@ -1504,7 +1567,7 @@
    "region_address": "0x0038B3B0",
    "us_address": "0x003695C0",
    "size": 228,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cFileIO_dtor",
@@ -1513,7 +1576,7 @@
    "region_address": "0x0038B4F0",
    "us_address": "0x00369700",
    "size": 276,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cJoyPad_GetStickPosition",
@@ -1522,7 +1585,7 @@
    "region_address": "0x0038B770",
    "us_address": "0x00369980",
    "size": 136,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cJoyPad_ApplyDeadZone",
@@ -1531,7 +1594,7 @@
    "region_address": "0x0038B800",
    "us_address": "0x00369A10",
    "size": 576,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cJoystick_IsDormant",
@@ -1540,7 +1603,7 @@
    "region_address": "0x0038BD90",
    "us_address": "0x00369F90",
    "size": 344,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cFont_Display_charP_tRGBAR_float_float_etc",
@@ -1549,7 +1612,7 @@
    "region_address": "0x0038C130",
    "us_address": "0x0036A330",
    "size": 1816,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cFont_GetStringWidth",
@@ -1558,7 +1621,7 @@
    "region_address": "0x0038C850",
    "us_address": "0x0036AA50",
    "size": 296,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cFont_Load",
@@ -1567,7 +1630,25 @@
    "region_address": "0x0038C980",
    "us_address": "0x0036AB80",
    "size": 948,
-   "carry_status": "missing"
+   "carry_status": "absent"
+  },
+  {
+   "name": "cFont_dtor",
+   "symbol": "cFont_dtor",
+   "unit": "Libs/SFOLib/Source/font_2",
+   "region_address": "0x0038CD40",
+   "us_address": "0x0036AF40",
+   "size": 120,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cFont_ctor",
+   "symbol": "cFont_ctor",
+   "unit": "Libs/SFOLib/Source/font_2",
+   "region_address": "0x0038CDC0",
+   "us_address": "0x0036AFC0",
+   "size": 176,
+   "carry_status": "absent"
   },
   {
    "name": "XLib_DeferDeleteDmaData",
@@ -1576,7 +1657,7 @@
    "region_address": "0x0039CEE0",
    "us_address": "0x0037B0C0",
    "size": 500,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "Renderer_Teardown",
@@ -1585,7 +1666,7 @@
    "region_address": "0x003A0140",
    "us_address": "0x0037E320",
    "size": 1120,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cMan_MergeSKLs",
@@ -1594,7 +1675,7 @@
    "region_address": "0x003B2320",
    "us_address": "0x00390940",
    "size": 1660,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cMan_AddDisguise",
@@ -1603,7 +1684,7 @@
    "region_address": "0x003B2A00",
    "us_address": "0x00391020",
    "size": 496,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cMan_RemoveCostume",
@@ -1612,7 +1693,7 @@
    "region_address": "0x003B2BF0",
    "us_address": "0x00391210",
    "size": 228,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cMan_dtor",
@@ -1621,7 +1702,7 @@
    "region_address": "0x003B3C40",
    "us_address": "0x00392260",
    "size": 276,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cMemCard_dtor",
@@ -1630,7 +1711,7 @@
    "region_address": "0x0040BD50",
    "us_address": "0x003EA340",
    "size": 212,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cMoviePlayer_PurgeBuffers",
@@ -1639,7 +1720,7 @@
    "region_address": "0x0041A260",
    "us_address": "0x003F8840",
    "size": 1240,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "MoviePlayer_AllocBuffers",
@@ -1648,7 +1729,7 @@
    "region_address": "0x0041A740",
    "us_address": "0x003F8D20",
    "size": 1500,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "globalization_Utf8ToLocal_String",
@@ -1657,7 +1738,7 @@
    "region_address": "0x0041F810",
    "us_address": "0x003FD740",
    "size": 768,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "nGlobalization_LoadLevelStrings",
@@ -1666,7 +1747,7 @@
    "region_address": "0x0041FD70",
    "us_address": "0x003FDCA0",
    "size": 528,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "nGlobalization_LoadCommonStrings",
@@ -1675,7 +1756,7 @@
    "region_address": "0x00420010",
    "us_address": "0x003FDF40",
    "size": 332,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cMemCard_Init",
@@ -1684,7 +1765,7 @@
    "region_address": "0x00430680",
    "us_address": "0x0040E4C0",
    "size": 272,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cSubtitleFont_Display",
@@ -1693,7 +1774,7 @@
    "region_address": "0x004330E0",
    "us_address": "0x00410E50",
    "size": 1712,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cSubtitleFont_GetBounds",
@@ -1702,7 +1783,7 @@
    "region_address": "0x00433890",
    "us_address": "0x00411600",
    "size": 296,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cSubtitleFont_dtor",
@@ -1711,7 +1792,7 @@
    "region_address": "0x004339C0",
    "us_address": "0x00411730",
    "size": 104,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cSubtitleFeed_GetLanguage",
@@ -1720,7 +1801,7 @@
    "region_address": "0x00434400",
    "us_address": "0x004120F0",
    "size": 40,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cSubtitleFeed_GetEndTime",
@@ -1729,7 +1810,7 @@
    "region_address": "0x00434430",
    "us_address": "0x00412110",
    "size": 40,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cSubtitleFeed_GetStartTime",
@@ -1738,7 +1819,7 @@
    "region_address": "0x00434460",
    "us_address": "0x00412130",
    "size": 40,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cSubtitleFeed_GetText",
@@ -1747,7 +1828,7 @@
    "region_address": "0x004344D0",
    "us_address": "0x00412190",
    "size": 60,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cSubtitleFeed_GetNumLines",
@@ -1756,7 +1837,7 @@
    "region_address": "0x00434510",
    "us_address": "0x004121D0",
    "size": 40,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cMovieSubtitles_Purge",
@@ -1765,7 +1846,7 @@
    "region_address": "0x00434680",
    "us_address": "0x00412320",
    "size": 728,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cDME_CreateLobby",
@@ -1774,7 +1855,7 @@
    "region_address": "0x0044AFF0",
    "us_address": "0x00429510",
    "size": 196,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cDME_SvrResponseCallback",
@@ -1783,7 +1864,7 @@
    "region_address": "0x0044B140",
    "us_address": "0x00429660",
    "size": 260,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "cHeadSet_DetectAndSetupUSB",
@@ -1792,7 +1873,7 @@
    "region_address": "0x0045A0E0",
    "us_address": "0x004384C0",
    "size": 688,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "CharMap_Load",
@@ -1801,7 +1882,7 @@
    "region_address": "0x004617D0",
    "us_address": "0x0043FBB0",
    "size": 540,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "CharMap_ctor",
@@ -1810,7 +1891,7 @@
    "region_address": "0x004619F0",
    "us_address": "0x0043FDD0",
    "size": 72,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "GuiGameScreen_onInput",
@@ -1819,7 +1900,7 @@
    "region_address": "0x00464C20",
    "us_address": "0x0045D420",
    "size": 740,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "StaticInit_playerControls",
@@ -1828,7 +1909,7 @@
    "region_address": "0x004D71A0",
    "us_address": "0x004CF9B0",
    "size": 772,
-   "carry_status": "missing"
+   "carry_status": "absent"
   },
   {
    "name": "StaticInit_devices",
@@ -1837,233 +1918,17 @@
    "region_address": "0x004DE5F0",
    "us_address": "0x004D68C0",
    "size": 148,
-   "carry_status": "missing"
+   "carry_status": "absent"
   }
  ],
  "unchanged_code": [
   {
-   "name": "Game_ParseCommandLine",
-   "unit": "SFOGame/Source/main",
-   "region_address": "0x0013D420",
-   "us_address": "0x0013D080",
-   "size": 1288,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "cGeneratorMessage_dtor",
-   "unit": "SFOGame/Source/npc_15",
-   "region_address": "0x00141E10",
-   "us_address": "0x0014D270",
-   "size": 112,
-   "carry_status": "missing"
-  },
-  {
-   "name": "cCharActionMsg_dtor",
-   "unit": "SFOGame/Source/weapon_3",
-   "region_address": "0x00141E80",
-   "us_address": "0x00140D40",
-   "size": 96,
-   "carry_status": "missing"
-  },
-  {
-   "name": "cMoveMsg_Template_dtor",
-   "unit": "SFOGame/Source/npc_15",
-   "region_address": "0x001424A0",
-   "us_address": "0x0014B100",
-   "size": 96,
-   "carry_status": "missing"
-  },
-  {
-   "name": "cGOBJTriggerEventMsg_dtor",
-   "unit": "SFOGame/Source/hotbox_2",
-   "region_address": "0x00142500",
-   "us_address": "0x00171920",
-   "size": 96,
-   "carry_status": "missing"
-  },
-  {
-   "name": "cMoveMsg_Template_Clone",
-   "unit": "main/func_0015BBB0",
-   "region_address": "0x00142AA0",
-   "us_address": "0x0015BBB0",
-   "size": 296,
-   "carry_status": "missing"
-  },
-  {
-   "name": "cMoveMsg_Template_1_Clone",
-   "unit": "SFOGame/Source/player_5",
-   "region_address": "0x00142BD0",
-   "us_address": "0x00177E30",
-   "size": 296,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "cGobjController_CriticalNextFrame",
-   "unit": "SFOGame/Source/hotbox",
-   "region_address": "0x0016E4F0",
-   "us_address": "0x0016F9E0",
-   "size": 8,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "cStartLevelMsg_dtor",
-   "unit": "SFOGame/Source/machine_2",
-   "region_address": "0x00179A60",
-   "us_address": "0x00169210",
-   "size": 96,
-   "carry_status": "ambiguous"
-  },
-  {
-   "name": "cPauseMusicMsg_dtor",
-   "unit": "SFOGame/Source/machine_2",
-   "region_address": "0x00179AC0",
-   "us_address": "0x00169270",
-   "size": 96,
-   "carry_status": "ambiguous"
-  },
-  {
-   "name": "cPauseMusicMsg_Clone",
-   "unit": "SFOGame/Source/machine_2",
-   "region_address": "0x0017A1B0",
-   "us_address": "0x00169960",
-   "size": 256,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "BuildAnimationBlend_RollBack",
-   "unit": "SFOGame/Source/humanAnimData_21",
-   "region_address": "0x00207220",
-   "us_address": "0x00206B50",
-   "size": 1076,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "alloc_ptr_node_cAllocator_node_dtor_void",
-   "unit": "SFOGame/Source/gameFrontEnd_8",
-   "region_address": "0x002AADB0",
-   "us_address": "0x002CE340",
-   "size": 220,
-   "carry_status": "missing"
-  },
-  {
-   "name": "cAllocator_node_deallocate_nodeP_uint_21",
-   "unit": "main/gameFrontEnd/gameFrontEnd_2CE420",
-   "region_address": "0x002AAE90",
-   "us_address": "0x002CE420",
-   "size": 160,
-   "carry_status": "missing"
-  },
-  {
-   "name": "PtrVector_Begin_344E80",
-   "unit": "SFOGame/Source/GuiAgentModify_3",
-   "region_address": "0x0034ABC0",
-   "us_address": "0x00344E80",
-   "size": 8,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "cXform_GetTranslation_ParentRelative",
-   "unit": "Libs/SFOLib/Source/xform_2",
-   "region_address": "0x00391DC0",
-   "us_address": "0x0036FFC0",
-   "size": 16,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "ConcreteWidgetClassRep_GuiObjectives_Create",
-   "unit": "SFOGame/Source/GuiObjectives",
-   "region_address": "0x00467DF0",
-   "us_address": "0x00368E80",
-   "size": 212,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "GuiMapScreen_dtor_void_2",
-   "unit": "SFOGame/Source/GuiMapScreen",
-   "region_address": "0x00474C10",
-   "us_address": "0x00464820",
-   "size": 96,
-   "carry_status": "missing"
-  },
-  {
-   "name": "GuiMapScreen_GetClassName",
-   "unit": "SFOGame/Source/GuiMapScreen",
-   "region_address": "0x00474C70",
-   "us_address": "0x00464880",
+   "name": "Subtitles_SetEnabled",
+   "unit": "Libs/SFOLib/Source/MoviePlayer",
+   "region_address": "0x004199B0",
+   "us_address": "0x003F7FA0",
    "size": 12,
-   "carry_status": "missing"
-  },
-  {
-   "name": "GuiMapScreen_IsClass",
-   "unit": "SFOGame/Source/GuiMapScreen",
-   "region_address": "0x00474C80",
-   "us_address": "0x00464890",
-   "size": 40,
-   "carry_status": "missing"
-  },
-  {
-   "name": "StaticInit_NetGeneratorCreate",
-   "unit": "main/sinit/func_004D3580",
-   "region_address": "0x004DB180",
-   "us_address": "0x004D3580",
-   "size": 20,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "StaticInit_NetGeneratorDelete",
-   "unit": "main/sinit/func_004D35A0",
-   "region_address": "0x004DB1A0",
-   "us_address": "0x004D35A0",
-   "size": 20,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "StaticInit_NetLabelMsg",
-   "unit": "main/sinit/func_004D35C0",
-   "region_address": "0x004DB1C0",
-   "us_address": "0x004D35C0",
-   "size": 20,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "StaticInit_NetNPCMsgs",
-   "unit": "main/sinit/func_004D35E0",
-   "region_address": "0x004DB1E0",
-   "us_address": "0x004D35E0",
-   "size": 20,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "StaticInit_NetObjectiveMsg",
-   "unit": "main/sinit/func_004D3600",
-   "region_address": "0x004DB200",
-   "us_address": "0x004D3600",
-   "size": 20,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "StaticInit_NetPathMsg",
-   "unit": "main/sinit/func_004D3620",
-   "region_address": "0x004DB220",
-   "us_address": "0x004D3620",
-   "size": 20,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "StaticInit_NetWeaponMsg",
-   "unit": "main/sinit/func_004D3680",
-   "region_address": "0x004DB280",
-   "us_address": "0x004D3680",
-   "size": 20,
-   "carry_status": "relocation"
-  },
-  {
-   "name": "StaticInit_NetRemoveHudObjectiveMsg",
-   "unit": "main/sinit/func_004D36E0",
-   "region_address": "0x004DB2E0",
-   "us_address": "0x004D36E0",
-   "size": 20,
-   "carry_status": "missing"
+   "carry_status": "unconfirmed"
   },
   {
    "name": "StaticInit_GuiEndGameObjectivesFactory",
@@ -2074,6 +1939,6 @@
    "carry_status": "ambiguous"
   }
  ],
- "count": 204,
- "bytes": 101656
+ "count": 213,
+ "bytes": 103960
 }

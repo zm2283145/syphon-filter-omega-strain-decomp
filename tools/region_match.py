@@ -459,12 +459,12 @@ class UnitCheck:
         name, value, size, bind, stype, shndx = self.obj.symbols[symidx]
         c, us = self.c, self.c.us
         if shndx == SHN_UNDEF or (bind in (1, 2) and name):
+            if name in c.region_only:
+                return ("sym", name), c.region_only[name], "region"
             ua = c.glob.get(name)
             if ua is None and shndx not in (SHN_UNDEF, SHN_COMMON) and self.us_objname:
                 ua = c.local[self.us_objname].get(name)
             if ua is None:
-                if name in c.region_only:
-                    return ("sym", name), c.region_only[name], "region"
                 return ("sym", name), None, "unknown"
             return ("sym", name), c.to_region(("sym", name), ua), "us"
         # a section or local symbol of this object
@@ -656,10 +656,15 @@ class UnitCheck:
         h, unknown, inferred = pick[0]
         res["region"] = h
         res["unknown"] = sorted(str(k) for k in unknown)
-        res["inferred"] = {self.obj.sections[s]: v for s, v in inferred.items() if isinstance(s, int)}
+        res["inferred"] = {self.sec_key(s): v for s, v in inferred.items() if isinstance(s, int)}
         res["sym_votes"] = {k[1]: v for k, v in inferred.items() if isinstance(k, tuple)}
         res["status"] = "unverified" if unknown else "match"
         return res
+
+    def sec_key(self, shndx):
+        """Section name, qualified by index when the object has several sections of that name."""
+        name = self.obj.sections[shndx]
+        return name if self.obj.sections.count(name) == 1 else f"{name}#{shndx}"
 
     def check_inferred(self, results):
         """Unit-wide consistency of inferred own-section bases, and their contents."""
@@ -669,7 +674,7 @@ class UnitCheck:
                 bases[sec].add(v)
         verdict = {}
         for secname, vals in bases.items():
-            shndx = self.obj.sections.index(secname)
+            shndx = int(secname.rsplit("#", 1)[1]) if "#" in secname else self.obj.sections.index(secname)
             if len(vals) != 1:
                 verdict[secname] = False
                 continue

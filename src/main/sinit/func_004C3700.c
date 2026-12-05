@@ -1,15 +1,15 @@
 #include "types.h"
 typedef struct Str_4C3700 { int a, b, c; } Str_4C3700;
 typedef struct Obj_4C3700 { char pad[0xC]; void* c; void* d; void* e; } Obj_4C3700;
-extern char D_004EA030[], D_004EA020[];
-extern char DarknessDecreaser, NpcDarknessDecreaser, D_00489BC0;
-extern char D_00493888[], D_00493880[], D_00493878[], D_00493890[], D_004938A0[];
-extern char confunc_RELOADSYS[], cConsCommand_dtor[], cNetAgentUpdateMsg_NetReceive[];
-extern char Script_SetScrollDelay[], Script_RequestLevelEnd[], Script_AddTremor[];
-extern char Script_StartGlobalTimer[], Script_StartGlobalTimer_2[], Script_IsMultiplayer[];
-extern char Script_ResetStats[], Script_ResetLevel[];
-extern int D_004EA008, D_004EA010, D_004EA018, D_004EA058, D_004EA060, D_004EA068;
-extern int D_004EA070, D_004EA078, D_004EA080, D_004EA088, D_004EA090, D_004EA0A8;
+extern char D_004EA030[]; extern char D_004EA020[];
+extern char DarknessDecreaser; extern char NpcDarknessDecreaser; extern char D_00489BC0;
+extern char D_00493888[]; extern char D_00493880[]; extern char D_00493878[]; extern char D_00493890[]; extern char D_004938A0[];
+extern char confunc_RELOADSYS[]; extern char cConsCommand_dtor[]; extern char cNetAgentUpdateMsg_NetReceive[];
+extern char Script_SetScrollDelay[]; extern char Script_RequestLevelEnd[]; extern char Script_AddTremor[];
+extern char Script_StartGlobalTimer[]; extern char Script_StartGlobalTimer_2[]; extern char Script_IsMultiplayer[];
+extern char Script_ResetStats[]; extern char Script_ResetLevel[];
+extern int D_004EA008; extern int D_004EA010; extern int D_004EA018; extern int D_004EA058; extern int D_004EA060; extern int D_004EA068;
+extern int D_004EA070; extern int D_004EA078; extern int D_004EA080; extern int D_004EA088; extern int D_004EA090; extern int D_004EA0A8;
 extern char* D_004EA098;
 extern char* g_LosCheckService;
 extern char D_004EA0A0[];

@@ -8,7 +8,7 @@ typedef struct TLBInfo {
 } TLBInfo;
 
 extern TLBInfo D_00486898;
-extern char D_00498BB0[], D_00498BE8[], D_00498C00[], D_00498C18[];
+extern char D_00498BB0[]; extern char D_00498BE8[]; extern char D_00498C00[]; extern char D_00498C18[];
 extern int kprintf(const char *, ...);
 extern void Exit_2(int);
 extern int _SetTLBEntry(int, unsigned, unsigned, unsigned, unsigned);

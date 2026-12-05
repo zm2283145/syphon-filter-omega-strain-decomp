@@ -17,10 +17,10 @@ typedef struct UpCtxD1E8 {
 } UpCtxD1E8;
 struct UpnpD1E8 { char pad[0x50]; int state; unsigned char busy; char pad2[3]; UpCtxD1E8 *ctx; };
 #if 0 /* merge_units */
-extern int func_0030BC98(UpnpD1E8 *u, unsigned char *done);
+extern int UPnP_RecvHttpResponse(UpnpD1E8 *u, unsigned char *done);
 #endif /* merge_units */
-int func_0030BC98(void*, unsigned char*); /* merge_units */
-#define func_0030BC98(a0, a1) (func_0030BC98((void *)(a0), (a1))) /* merge_units */
+int UPnP_RecvHttpResponse(void*, unsigned char*); /* merge_units */
+#define UPnP_RecvHttpResponse(a0, a1) (UPnP_RecvHttpResponse((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
 extern void UPnP_DestroyXmlParser(int p);
@@ -30,10 +30,10 @@ int UPnP_DestroyXmlParser(int p); /* merge_units */
 
 extern void rt_comm_destroy(int s);
 extern void *memset(void *d, int c, unsigned int n);
-int func_0030D1E8(UpnpD1E8 *u)
+int UPnP_HandleAddPortMappingResponse(UpnpD1E8 *u)
 {
     unsigned char done = 0;
-    int r = func_0030BC98(u, &done);
+    int r = UPnP_RecvHttpResponse(u, &done);
     UpCtxD1E8 *c;
     if (r == 0 && done == 0) goto out;
     u->busy = 1;
@@ -56,11 +56,11 @@ int func_0030D1E8(UpnpD1E8 *u)
 out:
     return r;
 }
-#undef func_0030BC98 /* merge_units */
+#undef UPnP_RecvHttpResponse /* merge_units */
 #undef UPnP_DestroyXmlParser /* merge_units */
 /* merge_units: end medius_30D1E8 */
 
-/* merge_units: begin func_0030D2B8 */
+/* merge_units: begin UPnP_VerifySpecificPortMapping */
 typedef struct UpnpD2B8 UpnpD2B8;
 typedef struct UpCtxD2B8 {
     int sock;
@@ -78,12 +78,12 @@ typedef struct UpListD2B8 {
 } UpListD2B8;
 struct UpnpD2B8 { char pad[4]; char host[0x20]; unsigned short port; char pad26[0x50 - 0x26]; int state; unsigned char busy; char pad2[3]; UpCtxD2B8 *ctx; };
 #if 0 /* merge_units */
-extern int func_0030BC98(UpnpD2B8 *u, unsigned char *done);
+extern int UPnP_RecvHttpResponse(UpnpD2B8 *u, unsigned char *done);
 #endif /* merge_units */
-#define func_0030BC98(a0, a1) (func_0030BC98((void *)(a0), (a1))) /* merge_units */
+#define UPnP_RecvHttpResponse(a0, a1) (UPnP_RecvHttpResponse((void *)(a0), (a1))) /* merge_units */
 
 extern int UPnP_ParseXml(int p, char *s, int a, int b);
-extern int func_00310D20(int p, UpListD2B8 **out);
+extern int UPnP_XmlGetResult(int p, UpListD2B8 **out);
 extern int Libc_Strncmp(const char* a, const char* b, int n);
 extern int strtol(char *s, char **end, int base);
 extern int UPnP_DestroyXmlParser(int p);
@@ -91,17 +91,17 @@ extern char D_004AFF28[];
 extern char D_004B0008[];
 extern char D_004B0020[];
 extern char D_004B00A8[];
-int func_0030D2B8(UpnpD2B8 *u)
+int UPnP_VerifySpecificPortMapping(UpnpD2B8 *u)
 {
     unsigned char done = 0;
-    int r = func_0030BC98(u, &done);
+    int r = UPnP_RecvHttpResponse(u, &done);
     UpCtxD2B8 *c;
     if (r == 0 && done == 0) goto out;
     if (u->ctx->status == 200) {
       if (done != 0) {
         if (UPnP_ParseXml(u->ctx->parser, D_004AFF28, 0, 1) == 0) {
         UpListD2B8 *list = 0;
-        if (func_00310D20(u->ctx->parser, &list) == 0) {
+        if (UPnP_XmlGetResult(u->ctx->parser, &list) == 0) {
             int a = 0;
             int b = 0;
             unsigned int i = 0;
@@ -146,10 +146,10 @@ clean:
 out:
     return r;
 }
-#undef func_0030BC98 /* merge_units */
-/* merge_units: end func_0030D2B8 */
+#undef UPnP_RecvHttpResponse /* merge_units */
+/* merge_units: end UPnP_VerifySpecificPortMapping */
 
-/* merge_units: begin func_0030D520 */
+/* merge_units: begin UPnP_HandleHeartbeatResponse */
 typedef struct Upnp Upnp;
 typedef struct UpnpCtx {
     int h0;
@@ -168,9 +168,9 @@ struct Upnp {
     UpnpCtx *ctx;
 };
 #if 0 /* merge_units */
-extern int func_0030BC98(Upnp *u, unsigned char *flag);
+extern int UPnP_RecvHttpResponse(Upnp *u, unsigned char *flag);
 #endif /* merge_units */
-#define func_0030BC98(a0, a1) (func_0030BC98((void *)(a0), (a1))) /* merge_units */
+#define UPnP_RecvHttpResponse(a0, a1) (UPnP_RecvHttpResponse((void *)(a0), (a1))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -191,7 +191,7 @@ extern void *memset(void *, int, unsigned int);
 #define memset(a0, a1, a2) (memset((a0), (a1), (a2))) /* merge_units */
 
 
-int func_0030D520(Upnp *u)
+int UPnP_HandleHeartbeatResponse(Upnp *u)
 {
     unsigned char flag = 0;
     int r = 0;
@@ -200,7 +200,7 @@ int func_0030D520(Upnp *u)
         u->ctx->cb = 0;
         u->active = 0;
     } else {
-        r = func_0030BC98(u, &flag);
+        r = UPnP_RecvHttpResponse(u, &flag);
         if (r != 0 || flag != 0) {
             if (u->ctx->status != 200 || flag == 0) r = 11;
             UPnP_DestroyXmlParser(u->ctx->h4);
@@ -215,11 +215,11 @@ int func_0030D520(Upnp *u)
     }
     return r;
 }
-#undef func_0030BC98 /* merge_units */
+#undef UPnP_RecvHttpResponse /* merge_units */
 #undef UPnP_DestroyXmlParser /* merge_units */
 #undef rt_comm_destroy /* merge_units */
 #undef memset /* merge_units */
-/* merge_units: end func_0030D520 */
+/* merge_units: end UPnP_HandleHeartbeatResponse */
 
 /* merge_units: begin func_0030D610 */
 typedef struct UpnpD610 UpnpD610;
@@ -352,7 +352,7 @@ int process_heartbeat_timeslice(UpnpD830 *u)
 #undef rt_time_get_time_stamp /* merge_units */
 /* merge_units: end func_0030D830 */
 
-/* merge_units: begin func_0030D8B0 */
+/* merge_units: begin UPnP_ProcessStateTimeslice */
 typedef struct UpCtxD8B0 { int f0; int f4; int f8; int state; char pad[0x2023]; unsigned char wide; unsigned char retried; } UpCtxD8B0;
 typedef struct UpnpD8B0 {
     char pad[0x26];
@@ -364,8 +364,8 @@ typedef struct UpnpD8B0 {
 } UpnpD8B0;
 
 extern char *strncpy(char *, const char *, unsigned int);
-extern int func_0030E148(UpnpD8B0 *u, void *cb);
-extern int func_0030E330(UpnpD8B0 *u, int arg, void *cb);
+extern int UPnP_RequestDescription(UpnpD8B0 *u, void *cb);
+extern int UPnP_RequestServiceDescription(UpnpD8B0 *u, int arg, void *cb);
 extern int UPnP_GetStatusInfo(UpnpD8B0 *u, int arg, void *cb);
 extern int UPnP_GetExternalIPAddress(UpnpD8B0 *u, int arg, void *cb);
 extern int UPnP_GetPortMappingNumberOfEntries(UpnpD8B0 *u, int arg, void *cb);
@@ -376,22 +376,22 @@ extern void UPnP_DescriptionCallback();
 #endif /* merge_units */
 void UPnP_DescriptionCallback(); /* merge_units */
 
-extern void func_0030DBD8();
+extern void UPnP_ScpdCallback();
 #if 0 /* merge_units */
-extern void func_0030DC30();
+extern void UPnP_GetStatusInfoCallback();
 #endif /* merge_units */
-void func_0030DC30(); /* merge_units */
+void UPnP_GetStatusInfoCallback(); /* merge_units */
 
-extern void func_0030DC98();
-extern void func_0030DCF0();
+extern void UPnP_GetExternalIPAddressCallback();
+extern void UPnP_GetPortMappingNumberOfEntriesCallback();
 #if 0 /* merge_units */
-extern void func_0030DD48();
+extern void UPnP_AddPortMappingCallback();
 #endif /* merge_units */
-void func_0030DD48(); /* merge_units */
+void UPnP_AddPortMappingCallback(); /* merge_units */
 
 extern void UPnP_InvokeUserCallback();
 
-int func_0030D8B0(UpnpD8B0 *u)
+int UPnP_ProcessStateTimeslice(UpnpD8B0 *u)
 {
     int r = 0;
     char host[16];
@@ -400,27 +400,27 @@ int func_0030D8B0(UpnpD8B0 *u)
     switch (u->ctx->state) {
     case 0: case 1: break;
     case 2:
-        r = func_0030E148(u, UPnP_DescriptionCallback);
+        r = UPnP_RequestDescription(u, UPnP_DescriptionCallback);
         if (r == 0) u->ctx->state = 1; else u->ctx->state = 8;
         break;
     case 3:
-        if (!u->ctx->wide) r = func_0030E330(u, 0x1000, func_0030DBD8); else r = func_0030E330(u, 0x800, func_0030DBD8);
+        if (!u->ctx->wide) r = UPnP_RequestServiceDescription(u, 0x1000, UPnP_ScpdCallback); else r = UPnP_RequestServiceDescription(u, 0x800, UPnP_ScpdCallback);
         if (r == 0) u->ctx->state = 1; else u->ctx->state = 8;
         break;
     case 4:
-        if (!u->ctx->wide) r = UPnP_GetStatusInfo(u, 0x1000, func_0030DC30); else r = UPnP_GetStatusInfo(u, 0x800, func_0030DC30);
+        if (!u->ctx->wide) r = UPnP_GetStatusInfo(u, 0x1000, UPnP_GetStatusInfoCallback); else r = UPnP_GetStatusInfo(u, 0x800, UPnP_GetStatusInfoCallback);
         if (r == 0) u->ctx->state = 1; else u->ctx->state = 8;
         break;
     case 5:
-        if (!u->ctx->wide) r = UPnP_GetExternalIPAddress(u, 0x1000, func_0030DC98); else r = UPnP_GetExternalIPAddress(u, 0x800, func_0030DC98);
+        if (!u->ctx->wide) r = UPnP_GetExternalIPAddress(u, 0x1000, UPnP_GetExternalIPAddressCallback); else r = UPnP_GetExternalIPAddress(u, 0x800, UPnP_GetExternalIPAddressCallback);
         if (r == 0) u->ctx->state = 1; else u->ctx->state = 8;
         break;
     case 6:
-        if (!u->ctx->wide) r = UPnP_GetPortMappingNumberOfEntries(u, 0x1000, func_0030DCF0); else r = UPnP_GetPortMappingNumberOfEntries(u, 0x800, func_0030DCF0);
+        if (!u->ctx->wide) r = UPnP_GetPortMappingNumberOfEntries(u, 0x1000, UPnP_GetPortMappingNumberOfEntriesCallback); else r = UPnP_GetPortMappingNumberOfEntries(u, 0x800, UPnP_GetPortMappingNumberOfEntriesCallback);
         if (r == 0) u->ctx->state = 1; else u->ctx->state = 8;
         break;
     case 7:
-        if (!u->ctx->wide) r = UPnP_AddPortMapping(u, 0x1000, u->port26, func_0030DD48); else r = UPnP_AddPortMapping(u, 0x800, u->port26, func_0030DD48);
+        if (!u->ctx->wide) r = UPnP_AddPortMapping(u, 0x1000, u->port26, UPnP_AddPortMappingCallback); else r = UPnP_AddPortMapping(u, 0x800, u->port26, UPnP_AddPortMappingCallback);
         if (r == 0) u->ctx->state = 1;
         else {
             UpCtxD8B0 *c = u->ctx;
@@ -441,7 +441,7 @@ int func_0030D8B0(UpnpD8B0 *u)
     }
     return r;
 }
-/* merge_units: end func_0030D8B0 */
+/* merge_units: end UPnP_ProcessStateTimeslice */
 
 /* merge_units: begin UPnP_SsdpSearchCallback */
 typedef struct ScfConnCtx { int f0; int f4; int f8; int state; char pad[0x2023]; unsigned char retried; } ScfConnCtx;
@@ -466,12 +466,12 @@ void UPnP_DescriptionCallback(ScfConn *o, int err, int flags)
 }
 /* merge_units: end UPnP_DescriptionCallback */
 
-/* merge_units: begin func_0030DBD8 */
+/* merge_units: begin UPnP_ScpdCallback */
 #define SCF_CONN_RESULT(name, okstate) void name(ScfConn *o, int err) { ScfConnCtx *c; if (o == 0) return; c = o->ctx; if (err == 0) { c->state = okstate; return; } if (c->retried == 0) { c->retried = 1; o->ctx->state = 3; return; } c->state = 8; }
-SCF_CONN_RESULT(func_0030DBD8, 5)
-/* merge_units: end func_0030DBD8 */
+SCF_CONN_RESULT(UPnP_ScpdCallback, 5)
+/* merge_units: end UPnP_ScpdCallback */
 
-/* merge_units: begin func_0030DC30 */
+/* merge_units: begin UPnP_GetStatusInfoCallback */
 typedef struct St {
     char pad0[0xC];
     int state;
@@ -482,7 +482,7 @@ typedef struct Obj {
     char pad0[0x58];
     St *st;
 } Obj;
-void func_0030DC30(Obj *o, int a1, int a2, int a3)
+void UPnP_GetStatusInfoCallback(Obj *o, int a1, int a2, int a3)
 {
     if (o == 0) return;
     if (a1 == 0 && a3 == 2) {
@@ -496,17 +496,17 @@ void func_0030DC30(Obj *o, int a1, int a2, int a3)
     }
     o->st->state = 8;
 }
-/* merge_units: end func_0030DC30 */
+/* merge_units: end UPnP_GetStatusInfoCallback */
 
-/* merge_units: begin func_0030DC98 */
-SCF_CONN_RESULT(func_0030DC98, 6)
-/* merge_units: end func_0030DC98 */
+/* merge_units: begin UPnP_GetExternalIPAddressCallback */
+SCF_CONN_RESULT(UPnP_GetExternalIPAddressCallback, 6)
+/* merge_units: end UPnP_GetExternalIPAddressCallback */
 
-/* merge_units: begin func_0030DCF0 */
-SCF_CONN_RESULT(func_0030DCF0, 7)
-/* merge_units: end func_0030DCF0 */
+/* merge_units: begin UPnP_GetPortMappingNumberOfEntriesCallback */
+SCF_CONN_RESULT(UPnP_GetPortMappingNumberOfEntriesCallback, 7)
+/* merge_units: end UPnP_GetPortMappingNumberOfEntriesCallback */
 
-/* merge_units: begin func_0030DD48 */
+/* merge_units: begin UPnP_AddPortMappingCallback */
 typedef struct TDD48 {
     char pad[0xC];
     int xC;
@@ -519,7 +519,7 @@ typedef struct SDD48 {
     TDD48 *x58;
 } SDD48;
 
-void func_0030DD48(SDD48 *s, int x)
+void UPnP_AddPortMappingCallback(SDD48 *s, int x)
 {
     if (s == 0) {
         return;
@@ -535,4 +535,4 @@ void func_0030DD48(SDD48 *s, int x)
     }
     s->x58->xC = 8;
 }
-/* merge_units: end func_0030DD48 */
+/* merge_units: end UPnP_AddPortMappingCallback */

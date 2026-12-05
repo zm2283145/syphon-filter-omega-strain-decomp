@@ -264,10 +264,10 @@ static inline void merge_flush_func_002CA0E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cGameFrontEnd_LobbyGetUniverseName_void */
 
-/* merge_units: begin func_002CA100 */
+/* merge_units: begin cGameFrontEnd_SetName */
 #pragma push /* merge_units */
 typedef struct NameObjA100 { char pad[0x26C]; char name[0x40]; } NameObjA100;
-void func_002CA100(NameObjA100* o, const char* s)
+void cGameFrontEnd_SetName(NameObjA100* o, const char* s)
 {
     if (s == 0)
         o->name[0] = 0;
@@ -277,7 +277,7 @@ void func_002CA100(NameObjA100* o, const char* s)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002CA100(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CA100 */
+/* merge_units: end cGameFrontEnd_SetName */
 
 /* merge_units: begin func_002CA140 */
 #pragma push /* merge_units */
@@ -414,9 +414,9 @@ extern int SFOLobby_IsFatalError(L2CA580* l);
 extern int Gui_Manager(void);
 extern void GuiManager_NextFrame(int mgr, float t);
 #if 0 /* merge_units */
-extern void func_002CA6F0(void* s);
+extern void cGameFrontEnd_SendLobbyShutdown(void* s);
 #endif /* merge_units */
-int func_002CA6F0(); /* merge_units */
+int cGameFrontEnd_SendLobbyShutdown(); /* merge_units */
 
 #if 0 /* merge_units */
 extern int cGameFrontEnd_LobbyDestroy(void* s, int v);
@@ -444,7 +444,7 @@ void cGameFrontEnd_LobbyUpdate(void* s)
         return;
     }
     GuiManager_NextFrame(Gui_Manager(), 0.0f);
-    func_002CA6F0(s);
+    cGameFrontEnd_SendLobbyShutdown(s);
     cGameFrontEnd_LobbyDestroy(s, 1);
     SFOLobby_Reset(l, 1);
 }
@@ -502,7 +502,7 @@ static inline void merge_flush_func_002CA640(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002CA640 */
 
-/* merge_units: begin func_002CA6F0 */
+/* merge_units: begin cGameFrontEnd_SendLobbyShutdown */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -514,13 +514,13 @@ static inline void merge_flush_func_002CA640(void) {} /* merge_units */
 extern char D_00532FE8;
 extern int cGameFrontEnd_LobbySendShutdownMessage(int, int, int);
 
-int func_002CA6F0(void) {
+int cGameFrontEnd_SendLobbyShutdown(void) {
     D_00532FE8 = 1;
     return cGameFrontEnd_LobbySendShutdownMessage(8192, 0, 0);
 }
 static inline void merge_flush_func_002CA6F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002CA6F0 */
+/* merge_units: end cGameFrontEnd_SendLobbyShutdown */
 
 /* merge_units: begin func_002CA710 */
 #pragma push /* merge_units */
@@ -550,7 +550,7 @@ extern void SFOLobby_Init(char* o, int a, void* info, char* text, int len, int f
 extern void func_00442670(char* o, int v);
 extern unsigned char Loc_GetLanguage(void);
 extern void SFOLobby_SetStatsCallback(char* o, void* cb);
-extern void func_002C7FC0(void* self);
+extern void cGameFrontEnd_FlushLobbyMessages(void* self);
 #if 0 /* merge_units */
 extern int Sfo_Malloc();
 #endif /* merge_units */
@@ -656,7 +656,7 @@ int cGameFrontEnd_LobbyCreate(void* self)
         *(int*)(o + 0x26A4) = lang;
     }
     SFOLobby_SetStatsCallback(o, cGameFrontEnd_LobbyStatsCallback);
-    func_002C7FC0(self);
+    cGameFrontEnd_FlushLobbyMessages(self);
     return 1;
 }
 #undef cDME_GetLobby /* merge_units */

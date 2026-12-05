@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0030FF20 */
+/* merge_units: begin UPnP_ScpdSetActionFlag */
 extern int Libc_Strncmp(const char*, const char*, int);
 
 typedef struct Names {
@@ -20,7 +20,7 @@ typedef struct Obj {
     unsigned int *flags;
 } Obj;
 
-void func_0030FF20(Obj *o, const char *s, unsigned int n)
+void UPnP_ScpdSetActionFlag(Obj *o, const char *s, unsigned int n)
 {
     unsigned int *p = 0;
     int i = 0;
@@ -112,7 +112,7 @@ void func_0030FF20(Obj *o, const char *s, unsigned int n)
         break;
     }
 }
-/* merge_units: end func_0030FF20 */
+/* merge_units: end UPnP_ScpdSetActionFlag */
 
 /* merge_units: begin UPnP_QueryStartElement */
 typedef struct Up310238 {

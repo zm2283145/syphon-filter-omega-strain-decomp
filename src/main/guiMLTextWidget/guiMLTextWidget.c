@@ -101,7 +101,7 @@ static inline void merge_flush_func_00440070(void) {} /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-int func_0042D300(int *);                             
+int NetObjectMgr_RemoveTransferTimer_42D300(int *);                             
 extern unsigned char D_005721D0;
 extern unsigned char D_005723C8;
 
@@ -113,7 +113,7 @@ int cNetTransferRecvMsg_NetReceive(int d0, int d1, int d2, char * arg3) {
     }
     if (D_005721D0 != 0) {
         sp18[0] = F_(arg3, 0x8, int);
-        func_0042D300(sp18);
+        NetObjectMgr_RemoveTransferTimer_42D300(sp18);
     }
     D_005723C8 = 0;
     return 0xC;

@@ -121,15 +121,15 @@ typedef void (*FnOut)(void*, char*);
 typedef void (*FnE4)(void*, char**);
 typedef void (*Fn64)(char**, void*, int, int);
 
-extern char D_0055A300[], g_ActorActionMsgClass[], D_0055D4D8[];
-extern char D_004E0840[], D_004E0180[], D_004E0120[], D_004E0200[], D_004D9320[], D_004D9DA0[], D_004DAE30[];
-extern char g_Game[], g_CameraObject[], D_004A75A0[], D_004A77B8[], D_004A77C8[], D_004A77D8[], D_004A77E8[], D_004A77F0[];
+extern char D_0055A300[]; extern char g_ActorActionMsgClass[]; extern char D_0055D4D8[];
+extern char D_004E0840[]; extern char D_004E0180[]; extern char D_004E0120[]; extern char D_004E0200[]; extern char D_004D9320[]; extern char D_004D9DA0[]; extern char D_004DAE30[];
+extern char g_Game[]; extern char g_CameraObject[]; extern char D_004A75A0[]; extern char D_004A77B8[]; extern char D_004A77C8[]; extern char D_004A77D8[]; extern char D_004A77E8[]; extern char D_004A77F0[];
 extern char g_NoneWord[];
 extern char* g_Hud;
-extern float D_004BBE10, D_004BBE18, D_004FFB98, D_0048AE58, D_0048AE60, D_0048AE68, D_0048AE80, D_0048AE88;
-extern float D_004A7548, D_004A7560, D_004A7568, D_004A7588, D_004A7598;
-extern unsigned char g_LoadoutPending, g_GameState, D_005721C0, g_IsMultiplayer, D_0048AE90, D_0048AE98;
-extern int g_HumanActorClassKey, g_HotboxTracker, D_004FFC10, g_TimerAccum;
+extern float D_004BBE10; extern float D_004BBE18; extern float D_004FFB98; extern float D_0048AE58; extern float D_0048AE60; extern float D_0048AE68; extern float D_0048AE80; extern float D_0048AE88;
+extern float D_004A7548; extern float D_004A7560; extern float D_004A7568; extern float D_004A7588; extern float D_004A7598;
+extern unsigned char g_LoadoutPending; extern unsigned char g_GameState; extern unsigned char D_005721C0; extern unsigned char g_IsMultiplayer; extern unsigned char D_0048AE90; extern unsigned char D_0048AE98;
+extern int g_HumanActorClassKey; extern int g_HotboxTracker; extern int D_004FFC10; extern int g_TimerAccum;
 extern long g_TickCounter64;
 extern signed char D_0049D02C;
 
@@ -418,7 +418,7 @@ static inline unsigned char IsZero4N(void* v)
     }
     return r;
 }
-extern float D_004A7560, D_004A7568;
+extern float D_004A7560; extern float D_004A7568;
 static inline bool InR(float a) { bool r = 0; if (!(a < D_004A7560) && a <= D_004A7568) r = 1; return r; }
 static inline bool IsZero4B(void* v)
 {

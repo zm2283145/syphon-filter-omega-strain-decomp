@@ -1,10 +1,10 @@
 #include "types.h"
 typedef struct Obj_4D0190 { char pad[0xC]; unsigned char ready; } Obj_4D0190;
-extern char D_004F8000[], D_004F7FF0[], D_004F8040[], D_004F8030[];
+extern char D_004F8000[]; extern char D_004F7FF0[]; extern char D_004F8040[]; extern char D_004F8030[];
 extern char D_00493890[];
-extern char BlindDuration, BlindNVFactor;
-extern char cArray_cVector_dtor[], cLList_cAreaEffectPtr_dtor[];
-extern int D_004F8020, D_004F8028;
+extern char BlindDuration; extern char BlindNVFactor;
+extern char cArray_cVector_dtor[]; extern char cLList_cAreaEffectPtr_dtor[];
+extern int D_004F8020; extern int D_004F8028;
 extern signed char D_004EA0C8;
 extern char* g_LosCheckService;
 extern void std_vector_cVector_ctor(void* p);

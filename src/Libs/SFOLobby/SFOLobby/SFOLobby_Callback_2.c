@@ -149,10 +149,10 @@ static inline void merge_flush_func_00446640(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00446640 */
 
-/* merge_units: begin func_004466B0 */
+/* merge_units: begin SFOLobby_Callback_BuddyGetPermission */
 #pragma push /* merge_units */
 /* Reply callback: flags gotReply230. */
-void func_004466B0(void)
+void SFOLobby_Callback_BuddyGetPermission(void)
 {
     if (!SFOLobby_IgnoreCallbacks())
         D_00585E60->gotReply230 = 1;
@@ -160,7 +160,7 @@ void func_004466B0(void)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_004466B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_004466B0 */
+/* merge_units: end SFOLobby_Callback_BuddyGetPermission */
 
 /* merge_units: begin func_004466F0 */
 #pragma push /* merge_units */
@@ -350,7 +350,7 @@ static inline void merge_flush_func_00446AE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00446AE0 */
 
-/* merge_units: begin func_00446B40 */
+/* merge_units: begin SFOLobby_Callback_GetGameInfo */
 #pragma push /* merge_units */
 typedef struct S21 { char c[21]; } S21;
 typedef struct S256 { char c[256]; } S256;
@@ -363,7 +363,7 @@ int SFOLobby_RefreshGameData();
 typedef struct R46B { S21 name; int a18, a1C, a20, a24, a28, a2C, a30; S256 s; S64 t; int b174, b178, b17C, b180, b184, b188; } R46B;
 /* Reply callback: flags gotReply20C, forwards a successful record to SFOLobby_RefreshGameData
  * and keeps a copy in reply1D08. */
-void func_00446B40(int d0, int d1, int d2, R46B *src) {
+void SFOLobby_Callback_GetGameInfo(int d0, int d1, int d2, R46B *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R46B *d;
         D_00585E60->gotReply20C = 1;
@@ -393,7 +393,7 @@ void func_00446B40(int d0, int d1, int d2, R46B *src) {
 #undef SFOLobby_RefreshGameData /* merge_units */
 static inline void merge_flush_func_00446B40(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00446B40 */
+/* merge_units: end SFOLobby_Callback_GetGameInfo */
 
 /* merge_units: begin func_00446CA0 */
 #pragma push /* merge_units */

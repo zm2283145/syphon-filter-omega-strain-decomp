@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0030C418 */
+/* merge_units: begin UPnP_HandleDescriptionResponse */
 typedef struct Req_30C418 {
     void* p0;
     void* h;
@@ -29,26 +29,26 @@ extern int D_00491354;
 extern char D_004AFF28[];
 extern Blob_30C418 D_00529980;
 
-int func_0030BC98(Conn_30C418* c, unsigned char* ok);
+int UPnP_RecvHttpResponse(Conn_30C418* c, unsigned char* ok);
 int UPnP_ParseXml(void* h, char* name, int a, int b);
-int func_00310D20(void* h, Blob_30C418** out);
+int UPnP_XmlGetResult(void* h, Blob_30C418** out);
 int UPnP_DestroyXmlParser(void* h);
 void rt_comm_destroy(void* p);
 void* memset(void* d, int c, unsigned int n);
 
-int func_0030C418(Conn_30C418* c)
+int UPnP_HandleDescriptionResponse(Conn_30C418* c)
 {
     unsigned char ok;
     int r;
     Req_30C418* q;
 
     ok = 0;
-    r = func_0030BC98(c, &ok);
+    r = UPnP_RecvHttpResponse(c, &ok);
     if (r != 0 || ok != 0) {
     q = c->req;
     if (q->status == 200 && ok) {
         Blob_30C418* v = 0;
-        if (UPnP_ParseXml(q->h, D_004AFF28, 0, 1) == 0 && func_00310D20(c->req->h, &v) == 0) {
+        if (UPnP_ParseXml(q->h, D_004AFF28, 0, 1) == 0 && UPnP_XmlGetResult(c->req->h, &v) == 0) {
             D_00529980 = *v;
             c->req->flags = D_00529980.flags;
         }
@@ -66,9 +66,9 @@ int func_0030C418(Conn_30C418* c)
     }
     return r;
 }
-/* merge_units: end func_0030C418 */
+/* merge_units: end UPnP_HandleDescriptionResponse */
 
-/* merge_units: begin func_0030C5E8 */
+/* merge_units: begin UPnP_HandleScpdResponse */
 typedef struct Req_30C5E8 {
     void* p0;
     void* h;
@@ -94,37 +94,37 @@ extern int D_0052AC88;
 extern int D_0052AC90;
 
 #if 0 /* merge_units */
-int func_0030BC98(Conn_30C5E8* c, unsigned char* ok);
+int UPnP_RecvHttpResponse(Conn_30C5E8* c, unsigned char* ok);
 #endif /* merge_units */
-#define func_0030BC98(a0, a1) (func_0030BC98((Conn_30C418 *)(a0), (a1))) /* merge_units */
+#define UPnP_RecvHttpResponse(a0, a1) (UPnP_RecvHttpResponse((Conn_30C418 *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-int func_00310D20(void* h, int** out);
+int UPnP_XmlGetResult(void* h, int** out);
 #endif /* merge_units */
-#define func_00310D20(a0, a1) (func_00310D20((a0), (Blob_30C418 * *)(a1))) /* merge_units */
+#define UPnP_XmlGetResult(a0, a1) (UPnP_XmlGetResult((a0), (Blob_30C418 * *)(a1))) /* merge_units */
 
 
-int func_0030C5E8(Conn_30C5E8* c)
+int UPnP_HandleScpdResponse(Conn_30C5E8* c)
 {
     unsigned char ok;
     int r;
     Req_30C5E8* q;
 
     ok = 0;
-    r = func_0030BC98(c, &ok);
+    r = UPnP_RecvHttpResponse(c, &ok);
     if (r != 0 || ok != 0) {
     q = c->req;
     if (q->status == 200 && ok) {
         if (q->flags & 0x1000) {
             int* v = 0;
-            if (UPnP_ParseXml(q->h, D_004AFF28, 0, 1) == 0 && func_00310D20(c->req->h, &v) == 0) {
+            if (UPnP_ParseXml(q->h, D_004AFF28, 0, 1) == 0 && UPnP_XmlGetResult(c->req->h, &v) == 0) {
                 D_0052AC88 = *v;
                 D_0049134E = 1;
                 D_00491358 = r;
             }
         } else if (q->flags & 0x800) {
             int* v = 0;
-            if (UPnP_ParseXml(q->h, D_004AFF28, 0, 1) == 0 && func_00310D20(c->req->h, &v) == 0) {
+            if (UPnP_ParseXml(q->h, D_004AFF28, 0, 1) == 0 && UPnP_XmlGetResult(c->req->h, &v) == 0) {
                 D_0052AC90 = *v;
                 D_0049134F = 1;
                 D_0049135C = r;
@@ -142,6 +142,6 @@ int func_0030C5E8(Conn_30C5E8* c)
     }
     return r;
 }
-#undef func_0030BC98 /* merge_units */
-#undef func_00310D20 /* merge_units */
-/* merge_units: end func_0030C5E8 */
+#undef UPnP_RecvHttpResponse /* merge_units */
+#undef UPnP_XmlGetResult /* merge_units */
+/* merge_units: end UPnP_HandleScpdResponse */

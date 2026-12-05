@@ -689,14 +689,14 @@ static inline void merge_flush_func_0014FC40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014FC40 */
 
-/* merge_units: begin func_0014FC60 */
+/* merge_units: begin cNPC_ResetBurstCount */
 #pragma push /* merge_units */
 typedef struct CxBurstActor { char pad0[0xC]; int serial; char pad10[0x3524-0x10]; void* weapons; } CxBurstActor;
 typedef struct CxBurstNpc { char pad0[0x30]; CxBurstActor* actor; char pad34[0xA4-0x34]; int burst; int shots; } CxBurstNpc;
 extern int cHuman_IsHoldingGun(CxBurstActor*);
 extern int Libc_Rand(void);
 extern int cWeapon_GetClipSize(void*,int);
-void func_0014FC60(CxBurstNpc* self) {
+void cNPC_ResetBurstCount(CxBurstNpc* self) {
     CxBurstActor* actor=self->actor;
     if(cHuman_IsHoldingGun(actor)) {
         void* weapons=actor->weapons;
@@ -713,7 +713,7 @@ void func_0014FC60(CxBurstNpc* self) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0014FC60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0014FC60 */
+/* merge_units: end cNPC_ResetBurstCount */
 
 /* merge_units: begin func_0014FD30 */
 #pragma push /* merge_units */

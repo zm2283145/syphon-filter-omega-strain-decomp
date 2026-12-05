@@ -37,7 +37,7 @@ static inline void merge_flush_func_00445130(void) {} /* merge_units */
 #pragma cplusplus on
 extern "C" {
 int MGCLJoinGameResponse(void *);
-int func_003A6BB0(void);
+int DME_GameHasRoom_Thunk(void);
 #if 0 /* merge_units */
 int memset(void *, int, int);
 #endif /* merge_units */
@@ -52,7 +52,7 @@ extern "C" int Callback_ServerJoinGame(int d0, int d1, int d2, char *arg3) {
     Req445 r;
     memset(&r, 0, 0x68);
     strncpy(r.name, arg3, 0x15);
-    r.f15 = nz445(func_003A6BB0()) ^ 1;
+    r.f15 = nz445(DME_GameHasRoom_Thunk()) ^ 1;
     r.f16 = 0;
     /* barrier: empty asm keeps the branchy return (b + delay slot) shape */
     int v; if (MGCLJoinGameResponse(&r) != 0) { v = -0xC; asm { .set reorder } } else v = 0; return v;
@@ -63,7 +63,7 @@ static inline void merge_flush_func_004451B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004451B0 */
 
-/* merge_units: begin func_00445230 */
+/* merge_units: begin Callback_MGCLSessionEnd */
 #pragma push /* merge_units */
 #include "SFOLobby_Callback_types.h"
 
@@ -71,7 +71,7 @@ extern unsigned char D_00584237;
 extern unsigned char D_00584238;
 
 /* Record callback completion separately from its success status. */
-void func_00445230(int unused0, int unused1, int unused2, LobbyStatusResult* result)
+void Callback_MGCLSessionEnd(int unused0, int unused1, int unused2, LobbyStatusResult* result)
 {
     D_00584237 = 1;
     if (!result->status)
@@ -81,4 +81,4 @@ void func_00445230(int unused0, int unused1, int unused2, LobbyStatusResult* res
 }
 static inline void merge_flush_func_00445230(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00445230 */
+/* merge_units: end Callback_MGCLSessionEnd */

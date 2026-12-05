@@ -122,7 +122,7 @@ extern "C" void GuiWidget_RenderFrame(Widget* self, V4* colorp)
 #pragma pop /* merge_units */
 /* merge_units: end func_0041E560 */
 
-/* merge_units: begin func_0041EB70 */
+/* merge_units: begin Quad_opAssign_41EB70 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -131,7 +131,7 @@ extern "C" void GuiWidget_RenderFrame(Widget* self, V4* colorp)
  */
 
 
-Quad* func_0041EB70(Quad* d, Quad* s) {
+Quad* Quad_opAssign_41EB70(Quad* d, Quad* s) {
     d->a = s->a;
     d->b = s->b;
     d->c = s->c;
@@ -139,7 +139,7 @@ Quad* func_0041EB70(Quad* d, Quad* s) {
     return d;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_0041EB70 */
+/* merge_units: end Quad_opAssign_41EB70 */
 
 /* merge_units: begin func_0041EBA0 */
 #pragma push /* merge_units */

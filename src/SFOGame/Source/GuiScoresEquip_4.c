@@ -62,7 +62,7 @@ void SE_ManRenderWrapper(void);
 int SE_ManRenderWrapper(void); /* merge_units */
 #define SE_ManRenderWrapper() ((void)SE_ManRenderWrapper()) /* merge_units */
 
-void func_0041C0D0(W* w, int on);
+void GuiTextWidget_SetStateRecursive(W* w, int on);
 void GuiTextWidget_SetDisableWrap(W* w, int on);
 int sprintf(char* buf, const char* fmt, ...);
 void GuiWidget_SendMessage(Screen* s, W* to, int ev, int name, int data);
@@ -92,7 +92,7 @@ void GuiScoresEquip_onAdd(Screen* s)
             *((char*)D_00492D10 + j * 20) = '1' + i;
             s->grid[i][j] = FindAs(s, D_00492D10[j], D_004A7520);
             if (s->grid[i][j]) {
-                func_0041C0D0(s->grid[i][j], 1);
+                GuiTextWidget_SetStateRecursive(s->grid[i][j], 1);
                 GuiTextWidget_SetDisableWrap(s->grid[i][j], 1);
             }
         }

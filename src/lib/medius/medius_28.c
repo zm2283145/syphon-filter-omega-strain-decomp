@@ -362,7 +362,7 @@ int FindFreeDataStreamBlock(int n)
 typedef struct Q_002E6AA8 { signed char f0; unsigned char f1; char name[6]; char f8[8]; } Q_002E6AA8;
 typedef struct Ctx { char pad[0x400]; int f400; } Ctx;
 extern char D_00588074[];
-extern unsigned short D_0058D178, D_0058C0B0;
+extern unsigned short D_0058D178; extern unsigned short D_0058C0B0;
 #if 0 /* merge_units */
 extern int NetGetConnInfo(unsigned int, Ctx**);
 #endif /* merge_units */
@@ -486,7 +486,7 @@ int ClientUpdatePacketHandler(unsigned int slot, int a1, int a2, Msg_002E6C78 *m
 /* merge_units: begin func_002E6DC8 */
 typedef struct IP4 { unsigned char b[4]; } IP4;
 typedef struct Addr { int port; IP4 ip; } Addr;
-extern int D_0058D17C, D_0058D180, D_005983D8;
+extern int D_0058D17C; extern int D_0058D180; extern int D_005983D8;
 extern IP4 D_0058DF80;
 extern unsigned short D_0058C0B0;
 extern char D_0058808C[];

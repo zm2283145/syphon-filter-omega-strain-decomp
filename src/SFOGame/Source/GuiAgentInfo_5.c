@@ -400,7 +400,7 @@ W_361AA0* GuiWidget_FindChild_charP(void* o, char* name);
 #endif /* merge_units */
 #define GuiWidget_FindChild_charP(a0, a1) ((W_361AA0 *)GuiWidget_FindChild_charP((a0), (a1))) /* merge_units */
 
-void func_0041C0D0(W_361AA0* w, int v);
+void GuiTextWidget_SetStateRecursive(W_361AA0* w, int v);
 void GuiArrayWidget_SetRowHeight(W_361AA0* w, int v);
 void FrontEnd_GetCharacterData(void* p);
 void GuiAgentInfo_onAdd(O_361AA0* o);
@@ -413,7 +413,7 @@ void GuiAgentInfo_onAdd(O_361AA0* o)
     o->f100 = Cast_361AA0(GuiWidget_FindChild_charP(o, D_004BB978), D_004A7520);
     o->f104 = Cast_361AA0(GuiWidget_FindChild_charP(o, D_004BB988), D_004A7520);
     o->f108 = Cast_361AA0(GuiWidget_FindChild_charP(o, D_004BB998), D_004A7520);
-    if (o->f108) func_0041C0D0(o->f108, 1);
+    if (o->f108) GuiTextWidget_SetStateRecursive(o->f108, 1);
     o->f10C = Cast_361AA0(GuiWidget_FindChild_charP(o, D_004BB9A8), D_004ABAB0);
     o->f110 = Cast_361AA0(GuiWidget_FindChild_charP(o, D_004BB9B8), D_004ABAB0);
     o->f114 = Cast_361AA0(GuiWidget_FindChild_charP(o, D_004BB9C8), D_004A9870);

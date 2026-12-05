@@ -445,7 +445,7 @@ static inline void merge_flush_func_001698C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001698C0 */
 
-/* merge_units: begin func_00169920 */
+/* merge_units: begin cMachine_IsIdleOrDone */
 #pragma push /* merge_units */
 typedef struct S_9920 { char pad[0x250]; unsigned char state; } S_9920;
 #if 0 /* merge_units */
@@ -455,7 +455,7 @@ extern S_9920* GetMachine(void);
 
 
 
-unsigned char func_00169920(void)
+unsigned char cMachine_IsIdleOrDone(void)
 {
     unsigned char s = GetMachine()->state;
     unsigned char r = 1;
@@ -466,7 +466,7 @@ unsigned char func_00169920(void)
 #undef GetMachine /* merge_units */
 static inline void merge_flush_func_00169920(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00169920 */
+/* merge_units: end cMachine_IsIdleOrDone */
 
 /* merge_units: begin func_00169960 */
 #pragma push /* merge_units */

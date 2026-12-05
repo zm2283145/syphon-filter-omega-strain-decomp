@@ -232,7 +232,7 @@ void cElevatorGOBJ_SeekFloor(Lift_00214640* l, int floor, unsigned char a2, int 
 void cElevatorGOBJ_SetLockState(Lift_00214640* l, int floor, int lock);
 int cPathedGOBJ_HandleMessage(Lift_00214640* l, void* ev);
 void cNetObj_SendMessage_int_cMessageR_int_int(int target, LiftMsg_00214640* msg, int a, int b);
-void func_00214BC0();
+void Game_IsMultiplayer_214BC0();
 void NetReleaseObjectPrivateOwnership(void* h);
 }
 static inline int IsAuth_00214640(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
@@ -361,7 +361,7 @@ extern "C" int Lift_Receive(Lift_00214640* l, In_00214640* m)
     }
     t = *cMessage_Name(m);
     if (t == D_004F7E48) {
-        if (func_00214BC0 && l->snd && ((In2_00214640*)m)->floor == -0xFF) {
+        if (Game_IsMultiplayer_214BC0 && l->snd && ((In2_00214640*)m)->floor == -0xFF) {
             NetReleaseObjectPrivateOwnership(l->snd->h);
             return 1;
         }

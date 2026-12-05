@@ -1,6 +1,6 @@
 #include "types.h"
 
-/* func_003F6180: movie audio feed - while the IOP side has room, interleave one 0x100-byte
+/* audioDecFeedSpu: movie audio feed - while the IOP side has room, interleave one 0x100-byte
  * block per channel from the stream ring into the SPU staging buffer (ADPCM loop flags set at
  * the ring start/end) and DMA it to the IOP. */
 
@@ -39,7 +39,7 @@ static inline int SendDma(Dma6180* t)
     return r;
 }
 
-void func_003F6180(Strm6180* s)
+void audioDecFeedSpu(Strm6180* s)
 {
     Dma6180 t;
     int room = 0;

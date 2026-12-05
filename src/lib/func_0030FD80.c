@@ -20,7 +20,7 @@ extern char D_004B09F8[];
 /* same-unit callee stub: weak, in a section the link discards; restores retail delay-slot choices */
 char * __attribute__((weak, section(".dtors_drop"))) UPnP_XmlPathLast(char *buf, int len) { return 0; }
 extern int Libc_Strncmp(const char *a, const char *b, int n);
-extern void func_0030FF20(Xml_30FD80 *p, const char *s, int len);
+extern void UPnP_ScpdSetActionFlag(Xml_30FD80 *p, const char *s, int len);
 
 void UPnP_ScpdCharacterData(const char *s, int len, Xml_30FD80 *p)
 {
@@ -45,7 +45,7 @@ void UPnP_ScpdCharacterData(const char *s, int len, Xml_30FD80 *p)
         break;
     case 2:
         if (Libc_Strncmp(D_004B09F8, p->name, 0x100) == 0) {
-            func_0030FF20(p, s, len);
+            UPnP_ScpdSetActionFlag(p, s, len);
             p->name[0] = 0;
         }
         break;

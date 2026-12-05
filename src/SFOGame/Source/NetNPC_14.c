@@ -63,7 +63,7 @@ typedef struct Obj { char pad[0xC]; int id; } Obj;
 struct Msg : CMsg { int a24; unsigned char a28; char p29[7]; };
 struct Msg2 : Msg { int id; int m34; unsigned char m38; char p39[7]; V4 v; float f50; char p54[0xC]; };
 extern int g_NoneWord;
-extern char g_ActorActionMsgClass[], D_004E0840[], D_004E0200[];
+extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0200[];
 extern "C" {
 Obj* nGobjManager_LookupGOBJ_cObjectIdR(int*);
 void QueueMessage_cMessageR_cSystemP_int_int(void*, void*, int, int);
@@ -145,7 +145,7 @@ public:
 };
 struct MsgA : CMsg { int a24; unsigned char a28; char p29[7]; V4_002D48F0 v; };
 struct MsgB : CMsg { int a24; unsigned char a28; char p29[3]; int id; };
-extern char g_ActorActionMsgClass[], D_004E0840[], D_004E0140[], D_004E01A0[];
+extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0140[]; extern char D_004E01A0[];
 extern "C" {
 Actor* cNPC_Human(Self_002D48F0*);
 int cWeapon_Ready(void*);
@@ -258,7 +258,7 @@ struct cNetNPC {
     char pad34[0x1E0 - 0x34];
     cTargetInfo* mTargetInfo;    /* +0x1E0 */
 };
-extern char g_ActorActionMsgClass[], D_004E0840[], D_004E0140[];
+extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0140[];
 /* actor action messages, built as temporaries (their slots sit among the call temporaries) */
 struct cAimActionMsg : CMsg {
     int action; unsigned char mode; char pad29[7]; cVector pos;
@@ -365,7 +365,7 @@ typedef struct Sub2D4E70 { char p0[5]; unsigned char ready; } Sub2D4E70;
 typedef struct Self2D4E70 { char p0[0x30]; void* queue; char p34[0x1E0 - 0x34]; int active; Sub2D4E70* sub; } Self2D4E70;
 typedef struct Obj2D4E70 { char p0[0x2C]; unsigned char b2C; unsigned char b2D; unsigned char b2E; char p2F[0x4C - 0x2F]; int team; } Obj2D4E70;
 extern int D_004EA770;
-extern char g_ActorActionMsgClass[], D_004E0840[];
+extern char g_ActorActionMsgClass[]; extern char D_004E0840[];
 extern int cAimWeapon_GetFireWeapon(Sub2D4E70*);
 #if 0 /* merge_units */
 extern void cNetNPC_AimFire(Self2D4E70*, Obj2D4E70*);
@@ -425,7 +425,7 @@ typedef struct Self2D4FF0 {
     char p0[0x30]; Obj2D4FF0* obj; char p34[0x1B0 - 0x34]; Ctl2D4FF0* ctl; char p1B4[0x1F0 - 0x1B4];
     char vec[0x1C]; int val; char p210[4]; unsigned char b0 : 1; unsigned char b1 : 1;
 } Self2D4FF0;
-extern int D_004ED9B8, g_CasEventMsgClass, D_0051F0C0;
+extern int D_004ED9B8; extern int g_CasEventMsgClass; extern int D_0051F0C0;
 extern int* cMessage_Name(Ev2D4FF0*);
 extern void cNPC_HandleMessage(Self2D4FF0*, Ev2D4FF0*);
 extern void cPathNavigator_Request_int_int_cVectorP(Ctl2D4FF0*, int, int, void*);

@@ -128,7 +128,7 @@ typedef struct P { unsigned short f0; int f4; int f8; int fC; int f10; int f14; 
 extern int rt_memory_allocate_init_zero(void *, int);
 extern void *memset(void *, int, unsigned int);
 extern int rt_udp_event_cb();
-extern int func_002FB2D8(void *, unsigned long long);
+extern int rt_memory_allocate_2FB2D8(void *, unsigned long long);
 extern int rt_udp_create(int *, P *);
 extern void KM_Initialize(int, int);
 extern void KM_Create(int, int, int);
@@ -173,7 +173,7 @@ int rt_p2p_create(Cfg *cfg, O **out)
         o->tbl[i].f4 = -1;
         o->tbl[i].f8 = -1;
     }
-    r3 = func_002FB2D8(o->f190, o->f18C);
+    r3 = rt_memory_allocate_2FB2D8(o->f190, o->f18C);
     if (o == 0) return 3; if (r3 != 0) return 3;
     r4 = rt_udp_create(&o->h, &p);
     if (o->h == 0) return 4; if (r4 != 0) return 4;

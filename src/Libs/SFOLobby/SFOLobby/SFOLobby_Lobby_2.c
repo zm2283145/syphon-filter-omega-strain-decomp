@@ -27,7 +27,7 @@ void SFOLobby_SetError(int arg0, unsigned char arg1, int arg2, int arg3) {
 #pragma pop /* merge_units */
 /* merge_units: end func_00451B00 */
 
-/* merge_units: begin func_00451B30 */
+/* merge_units: begin SFOLobby_RefreshOwnAgentStats */
 #pragma push /* merge_units */
 typedef struct R451B30 { char p0[0xE8]; int fE8; char pEC[0xF4 - 0xEC]; int fF4; char pF8[0x100 - 0xF8]; } R451B30;
 typedef struct S451B30 {
@@ -38,11 +38,11 @@ typedef struct S451B30 {
 extern int D_00497830;
 extern R451B30 D_00585E90;
 extern unsigned char SFOLobby_GetAgentDetails(S451B30*, int);
-extern void func_004499A0(S451B30*);
+extern void SFOLobby_CellRefreshInfo(S451B30*);
 extern void SFOLobby_UpdateStats(S451B30*, R451B30*);
 extern void SFOLobby_RefreshAgentData(S451B30*, int, char*, int, R451B30*);
 
-void func_00451B30(S451B30* s)
+void SFOLobby_RefreshOwnAgentStats(S451B30* s)
 {
     int dt;
     unsigned char ok;
@@ -51,7 +51,7 @@ void func_00451B30(S451B30* s)
     dt = SFOLobby_GetMillisecs() - s->f2590;
     if (D_00497830 < dt) {
         ok = SFOLobby_GetAgentDetails(s, s->f2480);
-        func_004499A0(s);
+        SFOLobby_CellRefreshInfo(s);
         room = ok ? &s->room : &D_00585E90;
         room->fE8 = s->f2484;
         SFOLobby_UpdateStats(s, room);
@@ -59,4 +59,4 @@ void func_00451B30(S451B30* s)
     }
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_00451B30 */
+/* merge_units: end SFOLobby_RefreshOwnAgentStats */

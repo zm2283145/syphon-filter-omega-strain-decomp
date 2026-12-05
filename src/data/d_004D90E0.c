@@ -15,7 +15,7 @@ extern void cSystem_ScriptHandleMessage();
 extern void cSystem_SendCreated();
 extern void cSystem_getSOBJClassId();
 extern void cAISoundSystemMessage_Clone_void();
-extern void func_001384E0();
+extern void cLosManager_cCollisionModelList_Game_dtor_1384E0();
 extern void std_list_deleter_voidPtr_dtor();
 
 void *D_004D90E0[8] = {
@@ -24,7 +24,7 @@ void *D_004D90E0[8] = {
 };
 
 void *D_004D9100[16] = {
-    0, 0, &func_001384E0, &cLosManager_cCollisionModelList_Game_HandleMessage,
+    0, 0, &cLosManager_cCollisionModelList_Game_dtor_1384E0, &cLosManager_cCollisionModelList_Game_HandleMessage,
     &cSystem_ScriptGetObjectId, &cSystem_ScriptGetRealObj, &cSystem_IsNetworked, &cSystem_SendCreated,
     &cSystem_NetActivate, &cSystem_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,
     &cSystem_IsDeliverable, &cSystem_getSOBJClassId, &cSystem_ScriptHandleMessage, 0,

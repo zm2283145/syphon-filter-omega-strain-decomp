@@ -102,12 +102,12 @@ typedef struct SkmPkt { char* data; short free; char flag; char type; char* base
 extern SkmName D_005609B0[];
 extern unsigned char D_005639B6[];
 extern int Libc_Strncmp(const char*, const char*, int);
-extern char D_004BE618[], D_004BE620[], D_004BE628[], D_004BE630[], D_004BE638[], D_004BE640[],
-    D_004BE648[], D_004BE650[], D_004BE658[], D_004BE660[], D_004BE668[], D_004BE670[],
-    D_004BE678[], D_004BE680[], D_004BE688[], D_004BE690[], D_004BE698[], D_004BE6A0[],
-    D_004BE6A8[], D_004BE6B0[], D_004BE6B8[], D_004BE6C0[], D_004BE6C8[], D_004BE6D0[],
-    D_004BE6E0[], D_004BE6F0[], D_004BE700[], D_004BE710[], D_004BE720[], D_004BE730[],
-    D_004BE740[], D_004BE750[];
+extern char D_004BE618[]; extern char D_004BE620[]; extern char D_004BE628[]; extern char D_004BE630[]; extern char D_004BE638[]; extern char D_004BE640[];
+    extern char D_004BE648[]; extern char D_004BE650[]; extern char D_004BE658[]; extern char D_004BE660[]; extern char D_004BE668[]; extern char D_004BE670[];
+    extern char D_004BE678[]; extern char D_004BE680[]; extern char D_004BE688[]; extern char D_004BE690[]; extern char D_004BE698[]; extern char D_004BE6A0[];
+    extern char D_004BE6A8[]; extern char D_004BE6B0[]; extern char D_004BE6B8[]; extern char D_004BE6C0[]; extern char D_004BE6C8[]; extern char D_004BE6D0[];
+    extern char D_004BE6E0[]; extern char D_004BE6F0[]; extern char D_004BE700[]; extern char D_004BE710[]; extern char D_004BE720[]; extern char D_004BE730[];
+    extern char D_004BE740[]; extern char D_004BE750[];
 
 void Parts_SetTypeFlag(SkmPkt* b, int a, int c)
 {

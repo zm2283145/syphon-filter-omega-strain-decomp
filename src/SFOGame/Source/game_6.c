@@ -84,7 +84,7 @@ extern char D_0049A890[];
 #define D_0049A890 ((char*)&D_0049A890) /* merge_units */
 
 
-extern int func_001C94D0(int, int);
+extern int cGameSound_GetMasterVolume(int, int);
 extern void cGameSound_SetMasterVolume(int, int, int);
 extern void cMemMan_ReleaseBin(int);
 extern void cMemMan_Init_int_uint_uint(int, unsigned int, unsigned int);
@@ -108,7 +108,7 @@ extern "C" void GameFlow_StartMovie(O130* o, void* name, unsigned char flag) {
     int svc;
     if (!o->b61) return;
     svc = cSystemContainer_GetSystem(o, D_004F2CC0);
-    D_004EA048 = func_001C94D0(svc, 2);
+    D_004EA048 = cGameSound_GetMasterVolume(svc, 2);
     cGameSound_SetMasterVolume(svc, 2, 0x400);
     if (!o->fb0) {
         H130 hog;

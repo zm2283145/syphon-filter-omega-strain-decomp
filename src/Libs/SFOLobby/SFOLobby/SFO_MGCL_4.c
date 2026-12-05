@@ -112,7 +112,7 @@ void NetGetLocalTime(int*);
 
 int SFOMGCL_Update(int);
 void SFOLobby_GuiCallback(char*, int, int);
-void func_00445230(void);
+void Callback_MGCLSessionEnd(void);
 extern unsigned char D_00584231;
 extern unsigned char D_00584237;
 extern int D_00584528;
@@ -140,7 +140,7 @@ extern "C" int SFOMGCL_Shutdown(int arg) {
         char buf[0x15];
         memset(buf, 0, sizeof(buf));
         Libc_Strcpy(buf, D_004C0B38);
-        if (MGCLSessionEnd(buf, (void*)func_00445230) == 0) {
+        if (MGCLSessionEnd(buf, (void*)Callback_MGCLSessionEnd) == 0) {
             D_00584528 = 0;
             NetGetLocalTime(&D_00584528);
             SFOLobby_GuiCallback(D_00585E60, 2, 1);

@@ -381,7 +381,7 @@ void cSkaPlaybackList_StartOfFrameUpdate(AnimGroup* g)
                 AllocGuard ag;
                 if (d) {
                     IntVec* v = &d->vec;
-                    if (v && v && v) std_vector_deleter_cSkaPlaybackItem_dtor_2(v, 0); /* triple null test of the nested inline member dtors, as in func_00396910.c */
+                    if (v && v && v) std_vector_deleter_cSkaPlaybackItem_dtor_2(v, 0); /* triple null test of the nested inline member dtors, as in cSkaPlaybackGroupList_dtor.c */
                 }
                 cMemMan_Deallocate(0, d, D_004BCFF8, 0xE1);
             }

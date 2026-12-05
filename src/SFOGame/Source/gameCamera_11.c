@@ -45,15 +45,15 @@ static inline void merge_flush_func_0017ECD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cSplinedMotion_float_dtor */
 
-/* merge_units: begin func_0017ED20 */
+/* merge_units: begin cSplinedMotion_cVector_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2(func_0017ED20, D_004DA410, D_004DA3B0)
+DEFINE_VTABLE_CHAIN_DTOR2(cSplinedMotion_cVector_dtor, D_004DA410, D_004DA3B0)
 static inline void merge_flush_func_0017ED20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0017ED20 */
+/* merge_units: end cSplinedMotion_cVector_dtor */
 
 /* merge_units: begin func_0017ED80 */
 #pragma push /* merge_units */

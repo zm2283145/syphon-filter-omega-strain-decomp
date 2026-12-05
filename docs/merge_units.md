@@ -218,6 +218,10 @@ How each block is put together:
   block's prototype is disabled and its calls use the one in scope. No call
   macro is made for a function the block itself defines, or across C++
   reference parameters.
+  In a C block that does not define the function, its calls instead go
+  through `#define f ((ret (*)(params))f)`, a cast to the block's own
+  prototype (undefined at the end of the block), so they keep their
+  argument count and codegen.
 - **Deleting destructors.** The destructor macros in `include/` all use
   `extern "C" void* name(void* self, short deleteFlag)` (the typed object is
   reached as `((T*)self)`), the same prototype the chain macros declare for

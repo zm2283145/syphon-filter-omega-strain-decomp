@@ -1,15 +1,110 @@
 /*
- * lib/medius: 15 files, 00305CC8-00306158
+ * lib/medius: 17 files, 00305A48-00305CC8
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00305CC8 */
-extern int D_004912F4, D_004912F0;
-extern int *D_004912F8;
+/* merge_units: begin medius_305A48 */
 extern unsigned char D_004912E8;
-extern unsigned int D_0052980C;
-extern unsigned int D_00529808;
+extern void *D_004912EC;
+extern int D_004912F0; extern int D_004912F4;
+extern int *D_004912F8;
+extern unsigned int D_00529808; extern unsigned int D_0052980C;
+extern unsigned int D_00529810;
+typedef int (*NetMsgCb)(int, int, int, void *);
+typedef void (*NetMsgPost)(int *, int *, int *);
+#if 0 /* merge_units */
+extern int rt_parse_get_callback(unsigned int type, unsigned int sub, NetMsgCb *cb);
+#endif /* merge_units */
+int rt_parse_get_callback(); /* merge_units */
+
+extern void *memcpy(void *d, const void *s, unsigned int n);
+int rt_parse_execute(int a0, int a1, int a2, unsigned char *data, unsigned int len, NetMsgPost post)
+{
+    NetMsgCb cb;
+    int a, b, c;
+    unsigned int off;
+    unsigned int type, sub;
+    int n;
+    if (D_004912E8 != 1) return 3;
+    if (D_004912F0 == 0) return 3;
+    if (D_004912F4 == 0) return 3;
+    if (D_004912EC == 0) return 3;
+    if (D_004912F8 == 0) return 3;
+    if (data == 0) return 2;
+    if (len < 2) return 2;
+    if (len > D_00529810) return 2;
+    a = a0;
+    b = a1;
+    c = a2;
+    off = 0;
+    while (off < len) {
+        type = data[off];
+        sub = data[off + 1];
+        off += 2;
+        if (type >= D_0052980C || sub >= D_00529808) return 7;
+        if (rt_parse_get_callback(type, sub, &cb) != 0) return 7;
+        if (cb == 0) return 7;
+        D_004912F8[type * D_00529808 + sub]++;
+        memcpy(D_004912EC, data + off, len - off);
+        n = cb(a, b, c, D_004912EC);
+        if (n < 0) { return 7; }
+        off += n;
+        if (off > len) return 7;
+        if (post != 0) post(&a, &b, &c);
+    }
+    return 0;
+}
+/* merge_units: end medius_305A48 */
+
+/* merge_units: begin medius_305C40 */
+#include "types.h"
+#if 0 /* merge_units */
+extern unsigned char D_004912E8[];
+#endif /* merge_units */
+#define D_004912E8 ((unsigned char*)&D_004912E8) /* merge_units */
+
+#if 0 /* merge_units */
+extern int* D_004912F0[];
+#endif /* merge_units */
+#define D_004912F0 ((int **)&D_004912F0) /* merge_units */
+
+#if 0 /* merge_units */
+extern int D_004912F4[];
+#endif /* merge_units */
+#define D_004912F4 ((int*)&D_004912F4) /* merge_units */
+
+#if 0 /* merge_units */
+extern unsigned int D_0052980C[];
+#endif /* merge_units */
+#define D_0052980C ((unsigned int*)&D_0052980C) /* merge_units */
+
+#if 0 /* merge_units */
+extern unsigned int D_00529808[];
+#endif /* merge_units */
+#define D_00529808 ((unsigned int*)&D_00529808) /* merge_units */
+
+int rt_parse_get_callback(unsigned int a, unsigned int b, int* out)
+{
+    if (out == 0) return 2;
+    *out = 0;
+    if (D_004912E8[0] != 1) return 3;
+    if (D_004912F0[0] == 0) return 3;
+    if (D_004912F4[0] == 0) return 3;
+    if (a >= D_0052980C[0]) return 2;
+    if (b >= D_00529808[0]) return 2;
+    *out = D_004912F0[0][a * D_00529808[0] + b];
+    if (*out != 0) return 0;
+    return 2;
+}
+#undef D_004912E8 /* merge_units */
+#undef D_004912F0 /* merge_units */
+#undef D_004912F4 /* merge_units */
+#undef D_0052980C /* merge_units */
+#undef D_00529808 /* merge_units */
+/* merge_units: end medius_305C40 */
+
+/* merge_units: begin func_00305CC8 */
 /* memset declared with an int destination: the address is formed as integer base + offset like retail */
 extern void *memset(int d, int c, unsigned int n);
 int rt_parse_zero_execution_counts(unsigned int idx)
@@ -28,8 +123,6 @@ int rt_parse_zero_execution_counts(unsigned int idx)
 /* merge_units: end func_00305CC8 */
 
 /* merge_units: begin func_00305D58 */
-extern int D_004912F0;
-extern int D_004912F4;
 int rt_parse_get_execution_counts(unsigned int idx, int *out, unsigned int n)
 {
     unsigned int i;
@@ -54,6 +147,7 @@ extern int ReferThreadStatus(int id, ScfThStat *st);
 int ReferThreadStatus(int, void*); /* merge_units */
 #define ReferThreadStatus(a0, a1) (ReferThreadStatus((a0), (void *)(a1))) /* merge_units */
 
+
 int rt_thread_count_get_active_count(int *out)
 {
     ScfThStat st;
@@ -73,6 +167,7 @@ int rt_thread_count_get_active_count(int *out)
 /* merge_units: end func_00305E10 */
 
 /* merge_units: begin func_00305E98 */
+#define ReferThreadStatus(a0, a1) (ReferThreadStatus((a0), (void *)(a1))) /* merge_units */
 int rt_thread_count_get_remenant_count(int *out)
 {
     ScfThStat st;
@@ -89,6 +184,7 @@ int rt_thread_count_get_remenant_count(int *out)
     *out = cnt;
     return 0;
 }
+#undef ReferThreadStatus /* merge_units */
 /* merge_units: end func_00305E98 */
 
 /* merge_units: begin func_00305F30 */
@@ -98,10 +194,12 @@ extern void *memset(void *, int, unsigned int);
 #endif /* merge_units */
 #define memset(a0, a1, a2) (memset((int)(a0), (a1), (a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int ReferThreadStatus(int id, Info5f30 *info);
 #endif /* merge_units */
 #define ReferThreadStatus(a0, a1) (ReferThreadStatus((a0), (void *)(a1))) /* merge_units */
+
 
 
 
@@ -124,13 +222,12 @@ int rt_thread_count_get_thread_info(int id, Info5f30 *out, unsigned int size, in
 /* merge_units: end func_00305F30 */
 
 /* merge_units: begin func_00306018 */
-#include "types.h"
-
 #if 0 /* merge_units */
 extern int rt_time_get_msecs(int);
 #endif /* merge_units */
 int rt_time_get_msecs(void* out); /* merge_units */
 #define rt_time_get_msecs(a0) (rt_time_get_msecs((void *)(a0))) /* merge_units */
+
 
 
 int rt_time_get_local(int a0) {
@@ -156,6 +253,7 @@ extern int rt_time_get_time_stamp(void *tv);
 #endif /* merge_units */
 int rt_time_get_time_stamp(); /* merge_units */
 
+
 int rt_time_start(void *tv)
 {
     return rt_time_get_time_stamp(tv);
@@ -176,6 +274,7 @@ extern int rt_time_elapsed_msecs(int, int);
 #endif /* merge_units */
 int rt_time_elapsed_msecs(void* in, void* out); /* merge_units */
 #define rt_time_elapsed_msecs(a0, a1) (rt_time_elapsed_msecs((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 int rt_time_elapsed(int a0, int a1) {
@@ -204,10 +303,12 @@ extern int rt_time_start(ScfTime *tv);
 #endif /* merge_units */
 #define rt_time_start(a0) (rt_time_start((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int rt_time_elapsed(ScfTime *tv, unsigned int *elapsed);
 #endif /* merge_units */
 #define rt_time_elapsed(a0, a1) (rt_time_elapsed((int)(a0), (int)(a1))) /* merge_units */
+
 
 int rt_time_delay(unsigned int ms)
 {

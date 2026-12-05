@@ -197,7 +197,7 @@ static inline void merge_flush_func_00256FD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00256FD0 */
 
-/* merge_units: begin func_00257040 */
+/* merge_units: begin cBackpack_ClearOwnerIdAll */
 #pragma push /* merge_units */
 #pragma opt_strength_reduction off
 typedef struct G3E_00257040 { char pad[0x2F3]; unsigned char b2F3; char pad2[0x308 - 0x2F4]; int x308; } G3E_00257040;
@@ -210,7 +210,7 @@ extern G3L_00257040* g_BackpackList;
 
 
 
-void func_00257040(int x) {
+void cBackpack_ClearOwnerIdAll(int x) {
     if (g_IsMultiplayer) {
         G3L_00257040* l = g_BackpackList;
         int i;
@@ -227,7 +227,7 @@ void func_00257040(int x) {
 #undef g_BackpackList /* merge_units */
 static inline void merge_flush_func_00257040(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00257040 */
+/* merge_units: end cBackpack_ClearOwnerIdAll */
 
 /* merge_units: begin func_002570C0 */
 #pragma push /* merge_units */

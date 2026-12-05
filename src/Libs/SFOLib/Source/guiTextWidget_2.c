@@ -46,10 +46,10 @@ static inline void merge_flush_func_0041C070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041C070 */
 
-/* merge_units: begin func_0041C0D0 */
+/* merge_units: begin GuiTextWidget_SetStateRecursive */
 #pragma push /* merge_units */
 /* Copy the state byte to the optional child widget. */
-void func_0041C0D0(GuiTextStateOwnerD0* self, unsigned char state)
+void GuiTextWidget_SetStateRecursive(GuiTextStateOwnerD0* self, unsigned char state)
 {
     self->state = state;
     if (self->child)
@@ -58,7 +58,7 @@ void func_0041C0D0(GuiTextStateOwnerD0* self, unsigned char state)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0041C0D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0041C0D0 */
+/* merge_units: end GuiTextWidget_SetStateRecursive */
 
 /* merge_units: begin func_0041C0F0 */
 #pragma push /* merge_units */

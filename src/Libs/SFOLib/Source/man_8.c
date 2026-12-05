@@ -467,7 +467,7 @@ typedef struct Equip_38B530 {
 extern GripTab_38B530 D_00571510[];
 extern u8 D_0053B340[];
 extern u8 D_0053B348[];
-extern char g_MorphCurveGrip[], g_MorphCurveActive[], g_MorphCurvePeriodic[];
+extern char g_MorphCurveGrip[]; extern char g_MorphCurveActive[]; extern char g_MorphCurvePeriodic[];
 #if 0 /* merge_units */
 extern float AnimMix(int frame, char* track);
 #endif /* merge_units */

@@ -6,9 +6,9 @@
 
 /* merge_units: begin func_0035A300 */
 #define F(p,o,T) (*(T *)((char *)(p)+(o)))
-extern void *thread_enter(int), *socket_info(int);
+extern void *thread_enter(int); extern void *socket_info(int);
 extern void unblock(void);
-extern int sceInsock_block(void), thread_leave(void *, int), conv_errno(int), connect_check(void *, void *);
+extern int sceInsock_block(void); extern int thread_leave(void *, int); extern int conv_errno(int); extern int connect_check(void *, void *);
 extern int sceInetControl(void *, int, int, int, void *, int);
 extern void conv_addr_from_inet(void *, void *);
 
@@ -154,8 +154,8 @@ ok:
 /* merge_units: end func_0035A590 */
 
 /* merge_units: begin func_0035A890 */
-extern void unblock(void),conv_addr_from_inet(void *,void *);
-extern int sceInsock_block(void),thread_leave(void *,int),conv_errno(int),conv_port_from_inet(int);
+extern void unblock(void); extern void conv_addr_from_inet(void *,void *);
+extern int sceInsock_block(void); extern int thread_leave(void *,int); extern int conv_errno(int); extern int conv_port_from_inet(int);
 static inline int finishA890(void *ctx,int err){
  int r=thread_leave(ctx,err);
  /* Return after publishing the socket error. */

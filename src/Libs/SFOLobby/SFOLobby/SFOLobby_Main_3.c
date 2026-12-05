@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_004526D0 */
+/* merge_units: begin SFOLobby_FindAndJoinChannel */
 #pragma push /* merge_units */
 #include "types.h"
 int Libc_Strcpy(char*, char*);
@@ -20,7 +20,7 @@ extern int D_00497890;
 extern char D_004C0FA8[];
 extern char D_004C0FB0[];
 extern char D_004C0FD0[];
-extern char func_00452A70;
+extern char SFOLobby_Callback_FindWorldByName;
 
 typedef struct Ip_4526D0 { char c[0x11]; } Ip_4526D0;
 typedef void (*CbFn_4526D0)(int, int);
@@ -68,7 +68,7 @@ static inline void Free_4526D0(Lobby_4526D0* self)
     self->f248 = 0;
 }
 
-int func_004526D0(Lobby_4526D0* self, char* room)
+int SFOLobby_FindAndJoinChannel(Lobby_4526D0* self, char* room)
 {
     struct { char name[0x15]; Ip_4526D0 ip; char room[0x42]; int f68; } req;
     char info[0x60];
@@ -88,7 +88,7 @@ int func_004526D0(Lobby_4526D0* self, char* room)
     self->f248 = SFOLobby_MemAlloc(D_00585F90 * 4);
     for (i = 0; i < D_00585F90; i++)
         self->f248[i] = -1;
-    self->f24C = MediusFindWorldByName(&req, &func_00452A70);
+    self->f24C = MediusFindWorldByName(&req, &SFOLobby_Callback_FindWorldByName);
     while (self->f244 == 0) {
         self->f2409 = 1;
         if (self->cb)
@@ -138,9 +138,9 @@ int func_004526D0(Lobby_4526D0* self, char* room)
     return 0;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_004526D0 */
+/* merge_units: end SFOLobby_FindAndJoinChannel */
 
-/* merge_units: begin func_00452A60 */
+/* merge_units: begin SFOLobby_UsesNumberedChannels */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -151,8 +151,8 @@ int func_004526D0(Lobby_4526D0* self, char* room)
 
 
 /* True when D_00585F90 is nonzero. */
-int func_00452A60(void) {
+int SFOLobby_UsesNumberedChannels(void) {
     return D_00585F90 != 0;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_00452A60 */
+/* merge_units: end SFOLobby_UsesNumberedChannels */

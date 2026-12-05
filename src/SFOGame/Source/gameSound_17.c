@@ -32,10 +32,10 @@ static inline void merge_flush_func_001C9430(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_001C9430 */
 
-/* merge_units: begin func_001C94D0 */
+/* merge_units: begin cGameSound_GetMasterVolume */
 #pragma push /* merge_units */
 extern int snd_GetMasterVolume(int);
-int func_001C94D0(void* self, unsigned char kind)
+int cGameSound_GetMasterVolume(void* self, unsigned char kind)
 {
     int r = 0;
     switch (kind) {
@@ -48,7 +48,7 @@ int func_001C94D0(void* self, unsigned char kind)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001C94D0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_001C94D0 */
+/* merge_units: end cGameSound_GetMasterVolume */
 
 /* merge_units: begin func_001C9540 */
 #pragma push /* merge_units */

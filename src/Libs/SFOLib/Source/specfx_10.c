@@ -121,6 +121,6 @@ extern "C" void* cSpecFx_opNew(int size)
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(cLList_cSfxSchedulerPtr_dtor, func_00135C90)
+DEFINE_BASE_DTOR_CHAIN(cLList_cSfxSchedulerPtr_dtor, cLList_voidPtr_dtor)
 #pragma pop /* merge_units */
 /* merge_units: end specfx_3ECA90 */

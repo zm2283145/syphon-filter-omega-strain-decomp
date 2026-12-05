@@ -16,7 +16,7 @@ int NetReleaseObjectPrivateOwnership(int);
 int NetStreamMediaQuitChannel(int, int);
 int lgAudStopRecording(int);
 int cDME_GetTime(int);
-int func_0042BF90();
+int nellymoser_ResetState();
 int cNellyMoser_nmsDestroy();
 int lgAudClose(int);
 int lgAudStopPlayback(int);
@@ -71,7 +71,7 @@ void cHeadSet_ShutdownAudio(void) {
         D_00582D00 = 0;
         (*(int*)D_00497550) = -1;
         (*(int*)D_00497558) = -1;
-        func_0042BF90();
+        nellymoser_ResetState();
         cNellyMoser_nmsDestroy();
         D_00582D18 = 0;
         D_00497548 = -1;

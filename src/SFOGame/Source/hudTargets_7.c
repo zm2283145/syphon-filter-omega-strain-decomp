@@ -361,7 +361,7 @@ static inline void merge_flush_func_002750E0(void) {} /* merge_units */
 #pragma global_optimizer off
 
 typedef union ScriptArg { int i; float f; void* p; } ScriptArg;
-extern float D_004FFDF0, D_004FFDF4, D_004FFDF8, D_004FFDFC;
+extern float D_004FFDF0; extern float D_004FFDF4; extern float D_004FFDF8; extern float D_004FFDFC;
 
 static inline void Global_SetRadarThreatCol(int r, int g, int b, float a)
 {
@@ -393,7 +393,7 @@ static inline void merge_flush_func_00275250(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma global_optimizer off
 
-extern float D_004FFDE0, D_004FFDE4, D_004FFDE8, D_004FFDEC;
+extern float D_004FFDE0; extern float D_004FFDE4; extern float D_004FFDE8; extern float D_004FFDEC;
 
 static inline void Global_SetRadarNoLosEnemyCol(int r, int g, int b, float a)
 {
@@ -425,7 +425,7 @@ static inline void merge_flush_func_002752D0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma global_optimizer off
 
-extern float D_004FFDD0, D_004FFDD4, D_004FFDD8, D_004FFDDC;
+extern float D_004FFDD0; extern float D_004FFDD4; extern float D_004FFDD8; extern float D_004FFDDC;
 
 static inline void Global_SetRadarEnemyCol(int r, int g, int b, float a)
 {
@@ -457,7 +457,7 @@ static inline void merge_flush_func_00275350(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma global_optimizer off
 
-extern float D_004FFDB0, D_004FFDB4, D_004FFDB8, D_004FFDBC;
+extern float D_004FFDB0; extern float D_004FFDB4; extern float D_004FFDB8; extern float D_004FFDBC;
 
 static inline void Global_SetRadarFriendCol(int r, int g, int b, float a)
 {
@@ -489,7 +489,7 @@ static inline void merge_flush_func_002753D0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma global_optimizer off
 
-extern float g_HudPlayerMarkerColour, D_004FFDC4, D_004FFDC8, D_004FFDCC;
+extern float g_HudPlayerMarkerColour; extern float D_004FFDC4; extern float D_004FFDC8; extern float D_004FFDCC;
 
 static inline void Global_SetRadarTeamCol(int r, int g, int b, float a)
 {

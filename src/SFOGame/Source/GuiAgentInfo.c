@@ -121,7 +121,7 @@ extern char* cDME_GetLobby(void);
 extern int SFOLobby_CellIsPlayerCellLeader(char*);
 extern int SFOLobby_GetErrorDetails(char*, int);
 extern char* SFOLobby_CellGetName(char*);
-extern char* func_00448FF0(char*, int);
+extern char* SFOLobby_GetClanNameByID(char*, int);
 extern void* memset(void*, int, unsigned int);
 extern void* memcpy(void*, const void*, unsigned int);
 extern void* cGameSystem_GetAgentData(void*, int);
@@ -174,7 +174,7 @@ void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
                 std_basic_string_char_char_traits_char_assign_basicstringR(self + 0xC4, s3);
                 String_Dtor(s3, 0);
                 if (arg2->xE8 != -1) {
-                    r = func_00448FF0(o, arg2->xE8);
+                    r = SFOLobby_GetClanNameByID(o, arg2->xE8);
                     if (r) {
                         std_basic_string_char_char_traits_char_ctor_charP(s4, r);
                         std_basic_string_char_char_traits_char_assign_basicstringR(self + 0xC4, s4);

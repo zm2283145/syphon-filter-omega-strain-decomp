@@ -747,7 +747,7 @@ static inline void merge_flush_func_001F25B0(void) {} /* merge_units */
 
 /* Deleting destructor that runs the base destructor (built at -O1). */
 #pragma optimization_level 1
-DEFINE_DIRECT_BASE_DTOR(std_list_cSkaSwitchItemPtr_dtor, func_00135C90)
+DEFINE_DIRECT_BASE_DTOR(std_list_cSkaSwitchItemPtr_dtor, cLList_voidPtr_dtor)
 #pragma optimization_level reset
 static inline void merge_flush_func_001F2620(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -795,7 +795,7 @@ static inline void merge_flush_func_001F2720(void) {} /* merge_units */
 
 /* Deleting destructor that runs the base destructor (built at -O1). */
 #pragma optimization_level 1
-DEFINE_DIRECT_BASE_DTOR(std_list_cSkaTransBLENDPtr_dtor, func_00135C90)
+DEFINE_DIRECT_BASE_DTOR(std_list_cSkaTransBLENDPtr_dtor, cLList_voidPtr_dtor)
 #pragma optimization_level reset
 static inline void merge_flush_func_001F2790(void) {} /* merge_units */
 #pragma pop /* merge_units */

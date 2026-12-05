@@ -60,11 +60,11 @@ int end[1];
 #pragma pop /* merge_units */
 /* merge_units: end func_0032D750 */
 
-/* merge_units: begin func_0032D7E0 */
+/* merge_units: begin GuiKeyboard_TrimString */
 #pragma push /* merge_units */
 extern int strlen(const char*);
 #pragma opt_rotateloops off
-char* func_0032D7E0(char* s) {
+char* GuiKeyboard_TrimString(char* s) {
     int n;
     while (!((*s != 0) ^ 1) && (unsigned char)*s <= ' ') s++;
     n = strlen(s) - 1;
@@ -73,7 +73,7 @@ char* func_0032D7E0(char* s) {
 }
 #pragma opt_rotateloops reset
 #pragma pop /* merge_units */
-/* merge_units: end func_0032D7E0 */
+/* merge_units: end GuiKeyboard_TrimString */
 
 /* merge_units: begin func_0032D870 */
 #pragma push /* merge_units */

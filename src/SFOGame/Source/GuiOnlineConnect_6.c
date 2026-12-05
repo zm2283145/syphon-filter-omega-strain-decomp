@@ -39,7 +39,7 @@ int SFOLobby_ServerScreenStart(int n, int (*cb)(void), List_D390* l);
 char* cSFOini_GetKeyValue(char* key);
 int String_CompareNoCase(const char* a, const char* b);
 char* cGameFrontEnd_LobbyGetUniverseName_void(Fe_D390* fe);
-void func_002CA100(Fe_D390* fe, char* s);
+void cGameFrontEnd_SetName(Fe_D390* fe, char* s);
 void cGameFrontEnd_LobbyStartAccountScreen(Fe_D390* fe);
 int SFOLobby_ConnectUniverse(int n, int i);
 void SFOLobby_ServerScreenExit(int n);
@@ -134,7 +134,7 @@ extern "C" void GuiOnlineConnect_DnasRetry(O_D390* o)
         for (i = 0; i < o->lst.count; i++) {
             e = (char*)SFOLobbyList_GetSlot(&o->lst, i);
             if (e && (String_CompareNoCase(e, cur) == 0 || any)) {
-                func_002CA100(D_004FFC04, e + 0x104);
+                cGameFrontEnd_SetName(D_004FFC04, e + 0x104);
                 found = i;
                 break;
             }

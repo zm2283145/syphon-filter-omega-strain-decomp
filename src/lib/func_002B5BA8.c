@@ -6,7 +6,7 @@ typedef struct TH { int x0; int x4; int x8; } TH;
 extern RQ D_00506640;
 extern TH D_00506B60;
 extern int SignalSema(int);
-extern void func_002BC7C8(void);
+extern void mc2fat_WaitSema_2BC7C8(void);
 extern int _sceMcFatGetInfo(int, int);
 extern int _sceMcFatReadFile(int, char *, int, int, int);
 extern int _sceMcFatWriteFile(int, char *, int, int, int);
@@ -38,7 +38,7 @@ void basic_thread(void)
         __asm__("");
         __asm__("");
         __asm__("");
-        func_002BC7C8();
+        mc2fat_WaitSema_2BC7C8();
         op = D_00506640.op - 2;
         __asm__("" : "+r"(op)); /* keep the switch index in v0 */
         switch (op) {

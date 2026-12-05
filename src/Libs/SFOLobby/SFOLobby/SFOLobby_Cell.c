@@ -119,10 +119,10 @@ void SFOLobby_Callback_GetClanByName(int d0, int d1, int d2, R47 *src) {
 #pragma pop /* merge_units */
 /* merge_units: end func_00447F00 */
 
-/* merge_units: begin func_00448050 */
+/* merge_units: begin SFOLobby_Callback_GetClanByID */
 #pragma push /* merge_units */
 typedef struct R48A { S21 name; int a; int b; S32 c; int d; S32 e; S256 f; int g; } R48A;
-void func_00448050(int d0, int d1, int d2, R48A *src) {
+void SFOLobby_Callback_GetClanByID(int d0, int d1, int d2, R48A *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R48A *d;
         *(int *)(D_00585E60 + 0x1EC) = 1;
@@ -151,7 +151,7 @@ void func_00448050(int d0, int d1, int d2, R48A *src) {
     }
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_00448050 */
+/* merge_units: end SFOLobby_Callback_GetClanByID */
 
 /* merge_units: begin func_004481E0 */
 #pragma push /* merge_units */
@@ -641,30 +641,30 @@ void SFOLobby_Callback_CellCreate(int d0, int d1, int d2, R4E *src) {
 #pragma pop /* merge_units */
 /* merge_units: end func_00448EB0 */
 
-/* merge_units: begin func_00448FF0 */
+/* merge_units: begin SFOLobby_GetClanNameByID */
 #pragma push /* merge_units */
 typedef struct S449070 { char p0[0x1EC]; int done; char p1F0[0x103C]; char res[0x18]; int f1244; char p1248[0x11C0]; signed char busy; char p2409[0xF]; char name[0x68]; int f2480; } S449070;
-char* func_00449070(S449070* s, int arg); /* gsynth: defined below */
+char* SFOLobby_CellGetClanByID(S449070* s, int arg); /* gsynth: defined below */
 #if 0 /* merge_units */
-extern char* func_00449070(void*, int);
+extern char* SFOLobby_CellGetClanByID(void*, int);
 #endif /* merge_units */
-#define func_00449070(a0, a1) (func_00449070((void *)(a0), (a1))) /* merge_units */
+#define SFOLobby_CellGetClanByID(a0, a1) (SFOLobby_CellGetClanByID((void *)(a0), (a1))) /* merge_units */
 
-char* func_00448FF0(char* p, int id) {
+char* SFOLobby_GetClanNameByID(char* p, int id) {
     char* r;
     SFOLobby_ClearError(p);
     /* .set reorder barrier keeps the early-return arm */
     if (id < 0) { asm { .set reorder } return 0; }
-    r = func_00449070(p, id);
+    r = SFOLobby_CellGetClanByID(p, id);
     if (r == 0) return 0;
     if (((unsigned char*)p)[0x2564] == 0) return r + 0x20;
     return 0;
 }
-#undef func_00449070 /* merge_units */
+#undef SFOLobby_CellGetClanByID /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00448FF0 */
+/* merge_units: end SFOLobby_GetClanNameByID */
 
-/* merge_units: begin func_00449070 */
+/* merge_units: begin SFOLobby_CellGetClanByID */
 #pragma push /* merge_units */
 extern void MediusGetClanByID(void*, void*);
 extern int D_00497890;
@@ -674,12 +674,12 @@ extern char D_004C0D10[];
 #define D_004C0D10 ((char*)&D_004C0D10) /* merge_units */
 
 extern char D_004C0D38[];
-void func_00448050(); /* gsynth: address taken */
-#define func_00448050 ((char *)func_00448050) /* merge_units */
+void SFOLobby_Callback_GetClanByID(); /* gsynth: address taken */
+#define SFOLobby_Callback_GetClanByID ((char *)SFOLobby_Callback_GetClanByID) /* merge_units */
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-char* func_00449070(S449070* s, int arg)
+char* SFOLobby_CellGetClanByID(S449070* s, int arg)
 {
     struct { char a[0x15]; char b[0x13]; int f58; int arg; } req;
     int h;
@@ -689,7 +689,7 @@ char* func_00449070(S449070* s, int arg)
     Libc_Strcpy(req.b, s->name);
     req.arg = arg;
     req.f58 = s->f2480;
-    MediusGetClanByID(&req, func_00448050);
+    MediusGetClanByID(&req, SFOLobby_Callback_GetClanByID);
     s->f1244 = -0x3C6;
     h = SFOLobby_GetMillisecs();
     s->done = 0;
@@ -705,12 +705,12 @@ char* func_00449070(S449070* s, int arg)
     return s->res;
 }
 #pragma pop
-#undef func_00448050 /* merge_units */
+#undef SFOLobby_Callback_GetClanByID /* merge_units */
 #undef D_004C0D10 /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00449070 */
+/* merge_units: end SFOLobby_CellGetClanByID */
 
-/* merge_units: begin func_00449180 */
+/* merge_units: begin SFOLobby_CellDisband */
 #pragma push /* merge_units */
 #pragma push
 #pragma cplusplus on
@@ -755,7 +755,7 @@ extern char D_004C0D10[];
 
 void SFOLobby_Callback_DisbandClan(); /* gsynth: address taken */
 #define SFOLobby_Callback_DisbandClan ((char *)SFOLobby_Callback_DisbandClan) /* merge_units */
-int func_00449180(S449180* s)
+int SFOLobby_CellDisband(S449180* s)
 {
     struct { char a[0x15]; char b[0x13]; int x; } req;
     int h;
@@ -806,7 +806,7 @@ int func_00449180(S449180* s)
 #undef SFOLobby_CellGetInfo /* merge_units */
 #undef D_004C0D10 /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00449180 */
+/* merge_units: end SFOLobby_CellDisband */
 
 /* merge_units: begin func_00449360 */
 #pragma push /* merge_units */
@@ -1108,7 +1108,7 @@ void SFOLobby_CellUpdateClanInvitations(char * arg0) {
 #pragma pop /* merge_units */
 /* merge_units: end func_004498C0 */
 
-/* merge_units: begin func_004499A0 */
+/* merge_units: begin SFOLobby_CellRefreshInfo */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -1125,7 +1125,7 @@ extern int SFOLobby_CellGetInfo(LobbyCell* cell);
 
 
 /* Refreshes the cell when it was never updated or the refresh interval has passed. */
-void func_004499A0(LobbyCell* cell) {
+void SFOLobby_CellRefreshInfo(LobbyCell* cell) {
     int last = cell->lastUpdate;
     int elapsed = SFOLobby_GetMillisecs() - last;
     if (last == 0 || D_00497800 < elapsed) {
@@ -1134,7 +1134,7 @@ void func_004499A0(LobbyCell* cell) {
 }
 #undef SFOLobby_CellGetInfo /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_004499A0 */
+/* merge_units: end SFOLobby_CellRefreshInfo */
 
 /* merge_units: begin func_00449A00 */
 #pragma push /* merge_units */
@@ -1657,9 +1657,9 @@ extern int SFOLobby_CellGetMemberList(S44A810*, int);
 #define SFOLobby_CellGetMemberList(a0, a1) (SFOLobby_CellGetMemberList((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int func_00449180(S44A810*);
+extern int SFOLobby_CellDisband(S44A810*);
 #endif /* merge_units */
-#define func_00449180(a0) (func_00449180((void *)(a0))) /* merge_units */
+#define SFOLobby_CellDisband(a0) (SFOLobby_CellDisband((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 extern void SFOLobby_CellGetMessage_Raw(S44A810*);
@@ -1766,7 +1766,7 @@ int SFOLobby_CellRemoveAgent(S44A810* s, int id)
         s->f258C = 0;
         SFOLobby_CellGetInfo(s);
         SFOLobby_CellGetMemberList(s, 0);
-    } else if (Online44A810(s) && id == s->f2480 && !func_00449180(s)) {
+    } else if (Online44A810(s) && id == s->f2480 && !SFOLobby_CellDisband(s)) {
         SFOLobby_SetError(s, 1, D_004C0D10, 0x231);
         return 0;
     }
@@ -1775,7 +1775,7 @@ int SFOLobby_CellRemoveAgent(S44A810* s, int id)
 #undef SFOLobby_Callback_CellMemberRemove /* merge_units */
 #undef SFOLobby_CellGetInfo /* merge_units */
 #undef SFOLobby_CellGetMemberList /* merge_units */
-#undef func_00449180 /* merge_units */
+#undef SFOLobby_CellDisband /* merge_units */
 #undef SFOLobby_CellGetMessage_Raw /* merge_units */
 #undef SFOLobby_FindAgent /* merge_units */
 #undef D_004C0D10 /* merge_units */
@@ -2049,7 +2049,7 @@ void SFOLobby_CellGetMessage_Raw(char*);
 #endif /* merge_units */
 #define SFOLobby_CellGetMessage_Raw(a0) ((void)SFOLobby_CellGetMessage_Raw((void *)(a0))) /* merge_units */
 
-void func_00451B30(char*);
+void SFOLobby_RefreshOwnAgentStats(char*);
 void SFOLobby_PingIntel(char*, char*);
 void SFOLobby_CollectGameInfo(char*, char*);
 void SFOLobby_ContactUpdateMemberList(char*, int);
@@ -2102,7 +2102,7 @@ void SFOLobby_CellScreenIntel(Cell * c) { char* arg0 = (char*)c;
             }
             c->t84 = SFOLobby_GetMillisecs();
         }
-        func_00451B30(arg0);
+        SFOLobby_RefreshOwnAgentStats(arg0);
         SFOLobby_PingIntel(arg0, arg0 + 0xC4);
         SFOLobby_CollectGameInfo(arg0, arg0 + 0xC4);
         SFOLobby_ContactUpdateMemberList(arg0, 0);

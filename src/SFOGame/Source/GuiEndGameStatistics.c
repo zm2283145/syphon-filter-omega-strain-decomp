@@ -74,7 +74,7 @@ static inline void merge_flush_func_00463040(void) {} /* merge_units */
 #pragma mpwc_relax on
 int GuiScoresEquip_dtor(char **, int);                           
 void* cFileMan_dtor(void*, short);                         
-int func_00461DC0(char * , int);                         
+int std_vector_deleter_tQuip_dtor_461DC0(char * , int);                         
 int operator_delete(char **);                            
 extern void GuiScoresEquip_onRender();
 extern void GuiScoresEquip_onAdd();
@@ -116,7 +116,7 @@ char **GuiEndGameStatistics_dtor(char **arg0, long long arg1) {
             }
             temp_a0 = (char *)arg0 + 0x260;
             if ((temp_a0 != NULL) && (temp_a0 != NULL) && (temp_a0 != NULL)) {
-                func_00461DC0(temp_a0, 0);
+                std_vector_deleter_tQuip_dtor_461DC0(temp_a0, 0);
             }
         }
         GuiScoresEquip_dtor(arg0, 0);

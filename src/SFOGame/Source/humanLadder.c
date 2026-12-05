@@ -141,7 +141,7 @@ struct Lad {
     int obj;               /* 0x3514 */
     signed char side;      /* 0x3518 */
 };
-extern float D_004A03C0, D_004A0410, D_004A0418;
+extern float D_004A03C0; extern float D_004A0410; extern float D_004A0418;
 extern "C" {
 }
 struct Msg;

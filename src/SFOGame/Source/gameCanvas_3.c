@@ -83,7 +83,7 @@ static inline void merge_flush_func_00465A40(void) {} /* merge_units */
 /* merge_units: begin func_00465A50 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-extern char D_00586610[], D_005867B0[], D_005862D0[], D_00586470[], D_00586950[];
+extern char D_00586610[]; extern char D_005867B0[]; extern char D_005862D0[]; extern char D_00586470[]; extern char D_00586950[];
 #if 0 /* merge_units */
 extern int PlayGuiSound(void*, void*);
 #endif /* merge_units */

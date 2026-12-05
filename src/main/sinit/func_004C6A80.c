@@ -1,9 +1,9 @@
 #include "types.h"
 extern int D_0049CE18;
-extern int D_004EE908, D_004EE910, D_004EE918, D_004EE920, D_004EE928;
+extern int D_004EE908; extern int D_004EE910; extern int D_004EE918; extern int D_004EE920; extern int D_004EE928;
 extern char* D_004EE930;
 extern char D_004EE938;
-extern int D_004EE940, D_004EE948, D_004EE950, D_004EE958;
+extern int D_004EE940; extern int D_004EE948; extern int D_004EE950; extern int D_004EE958;
 extern char D_00493880;
 extern signed char D_004EA0C8;
 extern char* g_LosCheckService;

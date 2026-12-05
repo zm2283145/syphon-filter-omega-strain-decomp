@@ -1047,8 +1047,14 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 elif cast and p and p[0] in protos and p[0] not in macros \
                         and proto_sig(p[0], p[1]) != proto_sig(p[0], protos[p[0]]):
                     # no call macro possible (another parameter count, `int f();`, variadic):
-                    # the calls use the prototype in scope
+                    # in C, the calls go through a pointer cast to the block's own prototype
+                    # (an object-like macro, so the block's argument count still compiles)
                     block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n")
+                    if not cxx and p[0] not in here and "(" in p[1][p[1].index(p[0]):]:
+                        k = p[1].index(p[0])
+                        ftype = c_text(p[1][:k] + ["(", "*", ")"] + p[1][k + 1:])
+                        block.append(f"#define {p[0]} (({ftype}){p[0]}) {TAG}\n")
+                        undefs.append(p[0])
                     block_plain.add(p[0])
                     continue
                 elif cast and not p and (o := obj_form(it)) and len(pinned.get(o[0], ())) == 3 \

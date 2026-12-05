@@ -74,7 +74,7 @@ static inline void merge_flush_func_003AD1D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AD1D0 */
 
-/* merge_units: begin func_003AD1E0 */
+/* merge_units: begin cSkaPlaybackGroupList_FindCheckpointsById */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -92,7 +92,7 @@ void cConstLListIterator_cSkaPlaybackGroupPtr_opInc(It_3AD1E0* it);
 int cSkaPlaybackGroup_CheckId(Ent_3AD1E0* e, void* key);
 }
 
-extern "C" Info_3AD1E0* func_003AD1E0(void* map, void* key)
+extern "C" Info_3AD1E0* cSkaPlaybackGroupList_FindCheckpointsById(void* map, void* key)
 {
     Ent_3AD1E0* found = 0;
     It_3AD1E0 it;
@@ -115,7 +115,7 @@ extern "C" Info_3AD1E0* func_003AD1E0(void* map, void* key)
 }
 static inline void merge_flush_func_003AD1E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003AD1E0 */
+/* merge_units: end cSkaPlaybackGroupList_FindCheckpointsById */
 
 /* merge_units: begin func_003AD2C0 */
 #pragma push /* merge_units */
@@ -321,7 +321,7 @@ struct F6Req; /* merge_units */
 void AnimCtl_Install(struct F6Ctl2* c, struct F6Req* r, unsigned char mode); /* merge_units */
 #define AnimCtl_Install(a0, a1, a2) (AnimCtl_Install((void *)(a0), (void *)(a1), (a2))) /* merge_units */
 
-extern void func_00396910(void* p, int f);
+extern void cSkaPlaybackGroupList_dtor(void* p, int f);
 extern void cSkaAnimCheckpoints_dtor(void* p, int f);
 extern void cSkaAnimEndedMessage_dtor(void* p, int f);
 #pragma opt_propagation off
@@ -347,7 +347,7 @@ void cSkaRequestStream_AddRequest(void* ctl, int id, unsigned char mode, D5F4* r
     p->iE4 = 0;
     TransitionReq_Construct(p->trans, f1);
     AnimCtl_Install(ctl, &s, mode);
-    func_00396910(s.trans, -1);
+    cSkaPlaybackGroupList_dtor(s.trans, -1);
     cSkaAnimCheckpoints_dtor(s.x94, -1);
     cSkaAnimEndedMessage_dtor(s.ev2, -1);
     cSkaAnimEndedMessage_dtor(s.ev1, -1);

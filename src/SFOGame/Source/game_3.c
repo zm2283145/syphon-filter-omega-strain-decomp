@@ -72,11 +72,11 @@ void * pString_CStr(); /* merge_units */
 
 extern void cHud_SetCallout(int, char*, char*, int, int, int, float, float);
 #if 0 /* merge_units */
-extern float func_0012F290(char*);
+extern float AgentData_GetFloat212(char*);
 #endif /* merge_units */
-float func_0012F290(); /* merge_units */
+float AgentData_GetFloat212(); /* merge_units */
 
-extern void func_0012F280(char*, float);
+extern void AgentData_SetFloat212(char*, float);
 
 void cNetAgentUpdateMsg_NetReceive(void)
 {
@@ -104,7 +104,7 @@ void cNetAgentUpdateMsg_NetReceive(void)
         }
         if (!m.id) {
             char* g = cGameSystem_GetAgentData(g_Game, -1);
-            func_0012F280(g, func_0012F290(m.agent));
+            AgentData_SetFloat212(g, AgentData_GetFloat212(m.agent));
         }
     }
     m.vt = D_004DCF10;
@@ -115,7 +115,7 @@ static inline void merge_flush_func_0012F0D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0012F0D0 */
 
-/* merge_units: begin func_0012F280 */
+/* merge_units: begin AgentData_SetFloat212 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -124,11 +124,11 @@ static inline void merge_flush_func_0012F0D0(void) {} /* merge_units */
  */
 
 
-void func_0012F280(char* self, float value) {
+void AgentData_SetFloat212(char* self, float value) {
     *(float*)(self + 212) = value;
 }
 
-float func_0012F290(char* self) {
+float AgentData_GetFloat212(char* self) {
     return *(float*)(self + 212);
 }
 
@@ -151,7 +151,7 @@ char* pString_ctor(char* str) {
 }
 static inline void merge_flush_func_0012F280(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0012F280 */
+/* merge_units: end AgentData_SetFloat212 */
 
 /* merge_units: begin func_0012F2E0 */
 #pragma push /* merge_units */

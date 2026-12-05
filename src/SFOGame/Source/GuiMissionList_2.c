@@ -322,7 +322,7 @@ static inline void merge_flush_func_002AB2A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002AB2A0 */
 
-/* merge_units: begin func_002ABC60 */
+/* merge_units: begin Quad_opAssign_2ABC60 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -331,7 +331,7 @@ static inline void merge_flush_func_002AB2A0(void) {} /* merge_units */
  */
 
 
-Quad* func_002ABC60(Quad* d, Quad* s) {
+Quad* Quad_opAssign_2ABC60(Quad* d, Quad* s) {
     d->a = s->a;
     d->b = s->b;
     d->c = s->c;
@@ -340,7 +340,7 @@ Quad* func_002ABC60(Quad* d, Quad* s) {
 }
 static inline void merge_flush_func_002ABC60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002ABC60 */
+/* merge_units: end Quad_opAssign_2ABC60 */
 
 /* merge_units: begin func_002ABC90 */
 #pragma push /* merge_units */

@@ -17,13 +17,13 @@ void* cNPCInfoObject_dtor(void* shared, short flags);
 cGOBJ* nGobjManager_LookupGOBJ_cObjectIdR(const GobjId* id);
 int cNPCInfoObject_GetOwner_uint(int* shared, unsigned int id);
 void cNPCInfoObject_SetOwner_cObjectIdR_int(int* shared, const GobjId* id, int peer);
-void func_004344C0(int* shared, const GobjId* id, int peer);
+void cNPCInfoObject_SetOwnerState(int* shared, const GobjId* id, int peer);
 void cNetObjectMgr_AddDeactivate(cGOBJ* object, int previousPeer, int nextPeer);
 void std_tree_pair_int_value_compare_erase_tree_5(RbTree* tree, TransferTimerIterator* position);
 }
 
 /* Expire transfer timers and retry ownership through the saved owner. */
-extern "C" void func_0042CF30(void)
+extern "C" void cNetObjectMgr_ProcessTransferTimers(void)
 {
     TransferTimerIterator position;
     int shared;
@@ -44,7 +44,7 @@ extern "C" void func_0042CF30(void)
             if (object) {
                 int peer = cNPCInfoObject_GetOwner_uint(&shared, node->id.word);
                 cNPCInfoObject_SetOwner_cObjectIdR_int(&shared, &((GobjEntry*)object)->id, -1);
-                func_004344C0(&shared, &((GobjEntry*)object)->id, 0);
+                cNPCInfoObject_SetOwnerState(&shared, &((GobjEntry*)object)->id, 0);
                 if (peer >= 0)
                     cNetObjectMgr_AddDeactivate(object, 0, peer);
             }

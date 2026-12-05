@@ -156,7 +156,7 @@ void SFOLobbyList_DeleteSlot(NameList_0029CBB0* l, int i);
 void SFOLobbyList_ClearList(NameList_0029CBB0* l);
 void std_basic_string_char_char_traits_char_ctor_charP(Str_0029CBB0* s, const char* c);
 void std_basic_string_char_char_traits_char_append_basicstringR(Str_0029CBB0* d, Str_0029CBB0* s);
-void func_003FD740(Str_0029CBB0* s);
+void globalization_Utf8ToLocal_String(Str_0029CBB0* s);
 char* std_basic_string_char_char_traits_char_c_str(Str_0029CBB0* s);
 int cString_Length(Str_0029CBB0* s);
 void* String_Dtor(void* s, short flags);
@@ -218,7 +218,7 @@ extern "C" void GuiOnlineConnect_ShowGroup(S_0029CBB0* self, unsigned char sel)
                         String_Dtor(&s, 0);
                     }
                 }
-                func_003FD740(&list1);
+                globalization_Utf8ToLocal_String(&list1);
                 GuiMLTextWidget_AddText(self->pF4, std_basic_string_char_char_traits_char_c_str(&list1));
                 String_Dtor(&list1, 0);
             }
@@ -265,7 +265,7 @@ extern "C" void GuiOnlineConnect_ShowGroup(S_0029CBB0* self, unsigned char sel)
                     }
                 }
                 if (cString_Length(&list2)) {
-                    func_003FD740(&list2);
+                    globalization_Utf8ToLocal_String(&list2);
                     GuiMLTextWidget_AddText(self->p100, std_basic_string_char_char_traits_char_c_str(&list2));
                 }
                 String_Dtor(&list2, 0);

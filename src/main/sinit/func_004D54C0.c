@@ -4,7 +4,7 @@ extern V4_4D54C0 D_004BC550;
 extern V4_4D54C0 D_0053B660;
 extern V4_4D54C0 D_0053B670;
 extern struct { int n; float v[0x103]; } D_0053B6A0;
-extern char D_0053B544[], D_0053B540[], D_0053B528[];
+extern char D_0053B544[]; extern char D_0053B540[]; extern char D_0053B528[];
 extern char cParticleSystem_dtor[];
 extern void std_list_deleter_voidPtr_ctor_void(void* p);
 extern void __register_global_object(void* obj, void* dtor, void* link);

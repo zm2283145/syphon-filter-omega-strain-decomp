@@ -31,7 +31,7 @@ extern int UPnP_DestroyXmlParser(int h);
 extern int rt_comm_destroy(int s);
 extern int rt_comm_send(int s, char* buf, unsigned short len, short* written);
 extern int rt_time_get_time_stamp(void *p);
-int func_0030E148(UpnpE148 *u, int cb)
+int UPnP_RequestDescription(UpnpE148 *u, int cb)
 {
     int r;
     AddrE148 addr;

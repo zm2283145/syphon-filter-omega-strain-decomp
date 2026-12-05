@@ -1,4 +1,4 @@
-extern const unsigned short D_004A4E50[2][256],D_004A5250[2][256],D_004A5650[2][256];
+extern const unsigned short D_004A4E50[2][256]; extern const unsigned short D_004A5250[2][256]; extern const unsigned short D_004A5650[2][256];
 extern int scePrintf(const char *,...);
 extern unsigned short cnv_keypad(unsigned char,unsigned char);
 unsigned short sceUsbKbCnvRawCode(int type,int mods,int locks,unsigned short key)

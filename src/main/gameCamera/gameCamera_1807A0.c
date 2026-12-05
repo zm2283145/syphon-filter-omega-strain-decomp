@@ -41,11 +41,11 @@ static inline void merge_flush_func_001807A0(void) {}
 /* cGameCamera deleting destructor, written as plain C with explicit vtable stores:
  * each inline member dtor stores the derived then base vtable, guarded by its address. */
 typedef struct VO { void* vt; } VO;
-extern char D_004DA580[], D_004DA2F0[], D_004DA3E0[], D_004DA380[], D_004DA410[], D_004DA3B0[];
-extern char D_004DA440[], D_004DA350[], D_004DAD70[], D_004DA330[], D_004DAD90[], D_004DA470[];
+extern char D_004DA580[]; extern char D_004DA2F0[]; extern char D_004DA3E0[]; extern char D_004DA380[]; extern char D_004DA410[]; extern char D_004DA3B0[];
+extern char D_004DA440[]; extern char D_004DA350[]; extern char D_004DAD70[]; extern char D_004DA330[]; extern char D_004DAD90[]; extern char D_004DA470[];
 void cActivationTracker_dtor(void*, int);
 void cCollisionModelList_dtor(void*, int);
-void func_0017ED20(void*, int);
+void cSplinedMotion_cVector_dtor(void*, int);
 void cCameraShake_cPulsedShakeMagnitude_dtor(void*, int);
 void cSplinedMotion_Scalar_dtor_void(void*, int);
 void std_vector_deleter_cVector_dtor(void*, short);
@@ -68,7 +68,7 @@ void* cGameCamera_dtor(char* self, short flag)
             cCollisionModelList_dtor(self + 0xC70, 0);
         }
         if ((VO*)(self + 0xB20)) {
-            func_0017ED20(self + 0xBA0, -1);
+            cSplinedMotion_cVector_dtor(self + 0xBA0, -1);
             cCameraShake_cPulsedShakeMagnitude_dtor(self + 0xB58, -1);
             cSplinedMotion_Scalar_dtor_void(self + 0xB20, -1);
         }

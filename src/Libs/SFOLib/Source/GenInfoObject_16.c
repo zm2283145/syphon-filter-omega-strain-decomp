@@ -40,7 +40,7 @@ int cGenInfoObject_IsActive(void* self, int* key, int idx)
 #pragma pop /* merge_units */
 /* merge_units: end func_0043ABA0 */
 
-/* merge_units: begin func_0043ACB0 */
+/* merge_units: begin cGenInfoObject_SetDirty */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
 extern int D_00583888;
@@ -49,7 +49,7 @@ extern int D_00583888;
 
 extern unsigned char D_005838A0[];
 /* Mark slot `index` as set while the feature flag is enabled. */
-void func_0043ACB0(int unused, int index)
+void cGenInfoObject_SetDirty(int unused, int index)
 {
     if (D_00583888) {
         D_005838A0[index] = 1;
@@ -57,7 +57,7 @@ void func_0043ACB0(int unused, int index)
 }
 #undef D_00583888 /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0043ACB0 */
+/* merge_units: end cGenInfoObject_SetDirty */
 
 /* merge_units: begin func_0043ACE0 */
 #pragma push /* merge_units */

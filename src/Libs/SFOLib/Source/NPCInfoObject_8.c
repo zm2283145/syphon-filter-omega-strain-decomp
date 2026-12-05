@@ -372,10 +372,10 @@ static inline void merge_flush_func_00433EC0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_00433EC0 */
 
-/* merge_units: begin func_00433F20 */
+/* merge_units: begin cNPCInfoObject_SetLocalInActiveTerrain */
 #pragma push /* merge_units */
 void cNPCInfoObject_SetInActiveTerrain(int self, NpcInfoMsg* m, unsigned char v);
-void func_00433F20(int self, int key, signed char v)
+void cNPCInfoObject_SetLocalInActiveTerrain(int self, int key, signed char v)
 {
     int h;
     NpcInfoMsg m;
@@ -396,7 +396,7 @@ void func_00433F20(int self, int key, signed char v)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00433F20(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00433F20 */
+/* merge_units: end cNPCInfoObject_SetLocalInActiveTerrain */
 
 /* merge_units: begin func_004340C0 */
 #pragma push /* merge_units */

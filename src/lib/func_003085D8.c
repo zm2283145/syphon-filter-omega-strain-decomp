@@ -12,7 +12,7 @@ typedef struct RtTr {
 extern unsigned char D_00491324[];
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_0030ED28(void *);
+extern void UPnP_Update(void *);
 int __attribute__((weak, section(".dtors_drop"))) rt_udp_event_process(RtTr *o) { return 0; } /* stub: defined in the same original TU */
 extern int rt_time_elapsed(void *, unsigned int *);
 extern int rt_list_buf_clear(void *);
@@ -32,7 +32,7 @@ int rt_udp_event_check(RtTr *o)
     int r;
 
     if (!o) return 2;
-    if (o->x8) func_0030ED28(o->x8);
+    if (o->x8) UPnP_Update(o->x8);
     if (o->x48 < 8) {
         if (D_00491324[0]) return 0;
     } else if (o->b45)

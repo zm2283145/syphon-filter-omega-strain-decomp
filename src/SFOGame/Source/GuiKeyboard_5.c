@@ -21,7 +21,7 @@ static inline void merge_flush_func_0032C110(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032C110 */
 
-/* merge_units: begin func_0032C120 */
+/* merge_units: begin GuiKeyboard_GetKeyChar */
 #pragma push /* merge_units */
 typedef struct E32C120 { unsigned short from; unsigned short to; } E32C120;
 typedef struct M32C120 { char p0[4]; E32C120* data; int count; } M32C120;
@@ -34,7 +34,7 @@ int GuiKeyboard_GetModifierIndex(); /* merge_units */
 
 extern int CharMap_Lookup(unsigned short key);
 /* Maps the item's key through the object's remap table (0xFF when unmapped and strict). */
-int func_0032C120(O32C120* o, I32C120* it, int strict)
+int GuiKeyboard_GetKeyChar(O32C120* o, I32C120* it, int strict)
 {
     int k = GuiKeyboard_GetModifierIndex(o, it);
     unsigned short key = it->keys[k];
@@ -50,9 +50,9 @@ int func_0032C120(O32C120* o, I32C120* it, int strict)
 }
 static inline void merge_flush_func_0032C120(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0032C120 */
+/* merge_units: end GuiKeyboard_GetKeyChar */
 
-/* merge_units: begin func_0032C1E0 */
+/* merge_units: begin GuiKeyboard_FindSpecialKey */
 #pragma push /* merge_units */
 typedef struct E32C1E0 { unsigned short key; char p2[10]; } E32C1E0;
 typedef struct T32C1E0 { char p0[8]; E32C1E0* data; int count; } T32C1E0;
@@ -65,7 +65,7 @@ int GuiKeyboard_GetModifierIndex(); /* merge_units */
 
 
 /* Looks up the table entry for the item's key in its current mode. */
-E32C1E0* func_0032C1E0(O32C1E0* o, I32C1E0* it)
+E32C1E0* GuiKeyboard_FindSpecialKey(O32C1E0* o, I32C1E0* it)
 {
     int k = GuiKeyboard_GetModifierIndex(o, it);
     if (it->flags & (4 << k)) {
@@ -79,7 +79,7 @@ E32C1E0* func_0032C1E0(O32C1E0* o, I32C1E0* it)
 }
 static inline void merge_flush_func_0032C1E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0032C1E0 */
+/* merge_units: end GuiKeyboard_FindSpecialKey */
 
 /* merge_units: begin GuiKeyboard_IsModifierActive */
 #pragma push /* merge_units */

@@ -53,14 +53,14 @@ extern "C" {
 extern char D_004F8040[];
 extern float D_0048AFE8;
 extern float D_0048AFE0;
-int *func_002596D0(void *);
-int *func_002596A0(void *);
+int *AreaEffectPtrVec_Begin(void *);
+int *AreaEffectPtrVec_End(void *);
 Iter_002594A0 std_list_cAreaEffectPtr_generic_iterator_ctor(void *, int *const &);
 int ClipSegmentToZRange(V4 *, V4 *, float, float);
 int SegmentIntersectsSphere(V4 *, V4 *, V4 *, float);
 }
-static inline Iter_002594A0 Begin() { return std_list_cAreaEffectPtr_generic_iterator_ctor(D_004F8040, func_002596D0(D_004F8040)); }
-static inline Iter_002594A0 End() { return std_list_cAreaEffectPtr_generic_iterator_ctor(D_004F8040, func_002596A0(D_004F8040)); }
+static inline Iter_002594A0 Begin() { return std_list_cAreaEffectPtr_generic_iterator_ctor(D_004F8040, AreaEffectPtrVec_Begin(D_004F8040)); }
+static inline Iter_002594A0 End() { return std_list_cAreaEffectPtr_generic_iterator_ctor(D_004F8040, AreaEffectPtrVec_End(D_004F8040)); }
 #pragma opt_rotateloops off
 extern "C" Smoke *cAreaEffect_LOS_Obscured(V4 *a, V4 *b)
 {

@@ -261,7 +261,7 @@ void* cArray_FixedSize_bool_10_dtor(void* self, short deleteFlag); /* merge_unit
 #define cArray_FixedSize_bool_10_dtor(a0, a1) ((void)cArray_FixedSize_bool_10_dtor((a0), (short)(a1))) /* merge_units */
 
 
-void func_0017ED20(void*, int);
+void cSplinedMotion_cVector_dtor(void*, int);
 #if 0 /* merge_units */
 void cHumanMotionParams_cTargetZRotationStack_dtor(void*, int);
 #endif /* merge_units */
@@ -410,7 +410,7 @@ extern "C" Npc* cHuman_dtor(Npc* a, short flag)
             cArray_FixedSize_bool_10_dtor(a->m320C, -1);
         }
         if (a->m3030) {
-            func_0017ED20(a->m30F0, -1);
+            cSplinedMotion_cVector_dtor(a->m30F0, -1);
             cHumanMotionParams_cTargetZRotationStack_dtor(a->m3088, -1);
             cSplinedMotion_Angle_dtor(a->m3050, -1);
             cStatesWithHistory_1_dtor(a->m3030, -1);

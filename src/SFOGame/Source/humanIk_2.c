@@ -44,7 +44,7 @@ static inline void merge_flush_func_001D3A90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001D3A90 */
 
-/* merge_units: begin func_001D3AC0 */
+/* merge_units: begin cMatrix_GetZAxis_1D3AC0 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -53,12 +53,12 @@ static inline void merge_flush_func_001D3A90(void) {} /* merge_units */
  */
 
 
-void* func_001D3AC0(char* self) {
+void* cMatrix_GetZAxis_1D3AC0(char* self) {
     return self + 32;
 }
 static inline void merge_flush_func_001D3AC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001D3AC0 */
+/* merge_units: end cMatrix_GetZAxis_1D3AC0 */
 
 /* merge_units: begin func_001D3AD0 */
 #pragma push /* merge_units */

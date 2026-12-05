@@ -517,7 +517,7 @@ V4c cVector_Get0001(void);
 V4c cQuaternion_GetIdentity(void);
 V4c cQuaternion_GetZero(void);
 void func_0017F8B0(void*);
-float func_0017F860(float);
+float gameCamera_ConvertFov(float);
 void cQuaternion_ctor_cQuaternionR(V4c* d, const V4c* s);
 void cSplinedMotion_cQuaternion_ctor(CurveA* c, const V4c* q, const V4c* z);
 void cSplinedMotion_cVector_ctor(CurveB* c, const V4c* o, const V4c* z);
@@ -617,7 +617,7 @@ extern "C" Cam_17E3F0* Camera_ConstructStream(Cam_17E3F0* self, Reader_17E3F0* r
         cCollisionRoutine_cBox_ctor(p);
         p->vtbl = D_004DAD70;
         p->b4 = 0;
-        p->f8 = func_0017F860(D_004A3FC8);
+        p->f8 = gameCamera_ConvertFov(D_004A3FC8);
         cQuaternion_ctor_cQuaternionR(&p->v10, &cQuaternion_GetIdentity());
         p->f20 = 0;
         p->f24 = 0;

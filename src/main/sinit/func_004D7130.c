@@ -1,5 +1,5 @@
 #include "types.h"
-extern float D_004BF1A0, D_004BF1A4, D_004BF1A8, D_004BF1AC, D_004BF1B0, D_004BF1B4, D_004BF1B8, D_004BF1BC;
+extern float D_004BF1A0; extern float D_004BF1A4; extern float D_004BF1A8; extern float D_004BF1AC; extern float D_004BF1B0; extern float D_004BF1B4; extern float D_004BF1B8; extern float D_004BF1BC;
 extern char* D_005720F0;
 extern char* D_005720F8;
 extern char D_004E0AA0[];

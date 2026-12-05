@@ -21,13 +21,13 @@ extern void MediusGetGameInfo(void*, void*);
 extern int D_00497890;    /* request timeout */
 extern char D_004C0EF0[]; /* "1" (message id) */
 extern char D_004C0F00[]; /* "SFOLobby_Games.cc" */
-extern char func_00446B40[];
+extern char SFOLobby_Callback_GetGameInfo[];
 static inline int NonZero44E060(int v) { return v != 0; }
 #pragma push
 #pragma opt_common_subs off
 #pragma bool off
 /* Sends request MediusGetGameInfo for `arg` and waits for its reply (callback
- * func_00446B40 -> reply1D08); returns the reply, or 0 on failure. */
+ * SFOLobby_Callback_GetGameInfo -> reply1D08); returns the reply, or 0 on failure. */
 char* SFOLobby_GetGameInfo(SFOLobby* s, int arg)
 {
     struct { char messageId[0x15]; char sessionKey[0x13]; int arg; } req;
@@ -38,7 +38,7 @@ char* SFOLobby_GetGameInfo(SFOLobby* s, int arg)
     Libc_Strcpy(req.messageId, D_004C0EF0);
     Libc_Strcpy(req.sessionKey, s->sessionKey);
     req.arg = arg;
-    MediusGetGameInfo(&req, func_00446B40);
+    MediusGetGameInfo(&req, SFOLobby_Callback_GetGameInfo);
     t0 = SFOLobby_GetMillisecs();
     s->busy = 1;
     while (NonZero44E060(s->gotReply20C) ^ 1) {

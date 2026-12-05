@@ -86,14 +86,14 @@ static inline void merge_flush_func_00354560(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00354560 */
 
-/* merge_units: begin func_003545C0 */
+/* merge_units: begin OwnedBuffer8_dtor_3545C0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "owned_buffer8_dtor.h"
 
 /* Deleting destructor of a vector of trivially destructible elements (two inlined null tests). */
 extern "C" char D_004AA5B8[];
-extern "C" OwnedBuffer8* func_003545C0(OwnedBuffer8* self, short deleteFlag)
+extern "C" OwnedBuffer8* OwnedBuffer8_dtor_3545C0(OwnedBuffer8* self, short deleteFlag)
 {
     if (self) {
         if (self) {
@@ -113,7 +113,7 @@ extern "C" OwnedBuffer8* func_003545C0(OwnedBuffer8* self, short deleteFlag)
 }
 static inline void merge_flush_func_003545C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003545C0 */
+/* merge_units: end OwnedBuffer8_dtor_3545C0 */
 
 /* merge_units: begin func_003546B0 */
 #pragma push /* merge_units */
@@ -153,7 +153,7 @@ static inline void merge_flush_func_00354710(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00354710 */
 
-/* merge_units: begin func_00354740 */
+/* merge_units: begin cArray_tAchievementInfo_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct E354740 { char c[0x14]; };
@@ -182,7 +182,7 @@ void operator_delete(void* p);
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 
 }
-extern "C" O354740* func_00354740(O354740* self, short del)
+extern "C" O354740* cArray_tAchievementInfo_dtor(O354740* self, short del)
 {
     if (self) {
         if (self) {
@@ -215,7 +215,7 @@ extern "C" O354740* func_00354740(O354740* self, short del)
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_00354740(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00354740 */
+/* merge_units: end cArray_tAchievementInfo_dtor */
 
 /* merge_units: begin func_00354880 */
 #pragma push /* merge_units */

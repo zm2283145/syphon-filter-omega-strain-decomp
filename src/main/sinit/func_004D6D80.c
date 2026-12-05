@@ -1,6 +1,6 @@
 #include "types.h"
-extern char g_AgentPartCache[], D_0055DD90[], D_00571570[];
-extern char Monster_dtor[], cVector_ctor_void[];
+extern char g_AgentPartCache[]; extern char D_0055DD90[]; extern char D_00571570[];
+extern char Monster_dtor[]; extern char cVector_ctor_void[];
 extern float D_005716C0[4];
 extern float D_005716D0[4];
 extern void Monster_ctor(void* p);

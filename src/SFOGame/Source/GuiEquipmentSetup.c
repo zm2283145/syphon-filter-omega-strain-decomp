@@ -797,7 +797,7 @@ void func_002A3A10(S_2A2F00* self);
 
 
 void GuiTextWidget_SetDisableWrap(void* w, int a);
-void func_0041C0D0(void* w, int a);
+void GuiTextWidget_SetStateRecursive(void* w, int a);
 Pl_2A2F00* cNetObj_GetPlayer(int i);
 int SKL_FindSex(void* a);
 void cMan_AddDisguise(void* skel, int snd);
@@ -872,7 +872,7 @@ extern "C" void GuiEquipmentSetup_onAdvanceTime(S_2A2F00* self, float dt)
         wName = FIND(name, D_004A7520);
         if (wName) {
             GuiTextWidget_SetDisableWrap(wName, 1);
-            func_0041C0D0(wName, 1);
+            GuiTextWidget_SetStateRecursive(wName, 1);
         }
         wRank = FIND(rank, D_004A7520);
         wStatus = FIND(status, D_004A7520);

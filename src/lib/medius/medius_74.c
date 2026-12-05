@@ -79,7 +79,7 @@ typedef struct Obj7328 {
 extern void *D_00491320;
 extern unsigned char D_00491324;
 extern int rt_upnp_create(void **out, int sock, unsigned short port);
-extern int func_0030EFB0(void *obj, int value);
+extern int UPnP_SetUserData(void *obj, int value);
 extern int rt_upnp_resolve_external_address(void *u, const char *name, unsigned short port, void *cb, Obj7328 *user);
 extern void rt_udp_uber_resolve_cb(void);
 
@@ -91,7 +91,7 @@ int rt_udp_resolve_address(Obj7328 *o, Req7328 *r)
     if (o->mode < 8) {
         if (D_00491320 == 0) {
             if (rt_upnp_create(&D_00491320, o->sock, o->port) != 0) return 15;
-            if (func_0030EFB0(D_00491320, o->arg40) != 0) return 15;
+            if (UPnP_SetUserData(D_00491320, o->arg40) != 0) return 15;
         }
         o->upnp = D_00491320;
         if (D_00491324 == 0) {
@@ -103,7 +103,7 @@ int rt_udp_resolve_address(Obj7328 *o, Req7328 *r)
     } else {
         if (o->upnp == 0) {
             if (rt_upnp_create(&o->upnp, o->sock, o->port) != 0) return 15;
-            if (func_0030EFB0(o->upnp, o->arg40) != 0) return 15;
+            if (UPnP_SetUserData(o->upnp, o->arg40) != 0) return 15;
         }
         if (rt_upnp_resolve_external_address(o->upnp, r->name, r->port, rt_udp_uber_resolve_cb, o) != 0) return 15;
     }

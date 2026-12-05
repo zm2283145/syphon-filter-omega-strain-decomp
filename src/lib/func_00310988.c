@@ -10,10 +10,10 @@ extern void UPnP_DescStartElement(void);
 extern void UPnP_DescEndElement(void);
 extern void UPnP_DescCharacterData(void);
 extern void UPnP_ScpdStartElement(void);
-extern void func_0030FD30(void);
+extern void UPnP_ScpdEndElement(void);
 extern void UPnP_ScpdCharacterData(void);
 extern void UPnP_QueryStartElement(void);
-extern void func_003104A8(void);
+extern void UPnP_QueryEndElement(void);
 extern void UPnP_QueryCharacterData(void);
 extern void UPnP_SoapStartElement(void);
 extern void UPnP_SoapEndElement(void);
@@ -45,7 +45,7 @@ body:
             break;
         }
         RtXml_SetStartElementHandler(p->ctx, (int)UPnP_ScpdStartElement);
-        RtXml_SetEndElementHandler(p->ctx, (int)func_0030FD30);
+        RtXml_SetEndElementHandler(p->ctx, (int)UPnP_ScpdEndElement);
         RtXml_SetCharacterDataHandler(p->ctx, 0, (int)UPnP_ScpdCharacterData);
         break;
     case 7:
@@ -54,7 +54,7 @@ body:
             break;
         }
         RtXml_SetStartElementHandler(p->ctx, (int)UPnP_ScpdStartElement);
-        RtXml_SetEndElementHandler(p->ctx, (int)func_0030FD30);
+        RtXml_SetEndElementHandler(p->ctx, (int)UPnP_ScpdEndElement);
         RtXml_SetCharacterDataHandler(p->ctx, 0, (int)UPnP_ScpdCharacterData);
         break;
     case 10:
@@ -63,7 +63,7 @@ body:
             break;
         }
         RtXml_SetStartElementHandler(p->ctx, (int)UPnP_QueryStartElement);
-        RtXml_SetEndElementHandler(p->ctx, (int)func_003104A8);
+        RtXml_SetEndElementHandler(p->ctx, (int)UPnP_QueryEndElement);
         RtXml_SetCharacterDataHandler(p->ctx, 0, (int)UPnP_QueryCharacterData);
         break;
     case 11:

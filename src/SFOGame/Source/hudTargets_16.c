@@ -10,7 +10,7 @@
 #pragma global_optimizer off
 
 typedef union ScriptArg { int i; float f; void* p; } ScriptArg;
-extern float D_004FFDA0, D_004FFDA4, D_004FFDA8, D_004FFDAC;
+extern float D_004FFDA0; extern float D_004FFDA4; extern float D_004FFDA8; extern float D_004FFDAC;
 
 static inline void Global_SetRadarObjCol(int r, int g, int b, float a)
 {

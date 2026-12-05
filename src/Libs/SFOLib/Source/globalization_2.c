@@ -30,15 +30,15 @@ static inline void merge_flush_func_003FD2C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end anon_globalization_GetString_charP */
 
-/* merge_units: begin func_003FD2D0 */
+/* merge_units: begin globalization_Utf8ToLocal_charP */
 #pragma push /* merge_units */
 typedef struct SD2D0 { int w[4]; } SD2D0;
 extern unsigned char D_0055D450;
 extern void std_basic_string_char_char_traits_char_ctor_charP(SD2D0* s, const char* c);
 #if 0 /* merge_units */
-extern int func_003FD740(SD2D0* s);
+extern int globalization_Utf8ToLocal_String(SD2D0* s);
 #endif /* merge_units */
-int func_003FD740(); /* merge_units */
+int globalization_Utf8ToLocal_String(); /* merge_units */
 
 
 
@@ -60,7 +60,7 @@ int Libc_Strcpy(char*, int); /* merge_units */
 #define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((a0), (int)(a1))) /* merge_units */
 
 
-int func_003FD2D0(char* buf)
+int globalization_Utf8ToLocal_charP(char* buf)
 {
     SD2D0 s;
     if (!D_0055D450)
@@ -68,7 +68,7 @@ int func_003FD2D0(char* buf)
     if (!buf || !*buf)
         return 1;
     std_basic_string_char_char_traits_char_ctor_charP(&s, buf);
-    if (!func_003FD740(&s)) {
+    if (!globalization_Utf8ToLocal_String(&s)) {
         String_Dtor(&s, 0);
         return 0;
     }
@@ -80,7 +80,7 @@ int func_003FD2D0(char* buf)
 #undef Libc_Strcpy /* merge_units */
 static inline void merge_flush_func_003FD2D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003FD2D0 */
+/* merge_units: end globalization_Utf8ToLocal_charP */
 
 /* merge_units: begin func_003FD380 */
 #pragma push /* merge_units */
@@ -212,9 +212,9 @@ static inline void merge_flush_func_003FD6B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FD6B0 */
 
-/* merge_units: begin func_003FD740 */
+/* merge_units: begin globalization_Utf8ToLocal_String */
 #pragma push /* merge_units */
-/* func_003FD740: converts a UTF-8 string in place to the game's local character set (globalization). */
+/* globalization_Utf8ToLocal_String: converts a UTF-8 string in place to the game's local character set (globalization). */
 
 typedef union String {
     struct {
@@ -315,7 +315,7 @@ static inline void Utf8Decode(unsigned int* ch, int* len, const unsigned char* b
     *len = 1;
 }
 
-int func_003FD740(String* str)
+int globalization_Utf8ToLocal_String(String* str)
 {
     unsigned int ch;
     String out;
@@ -364,7 +364,7 @@ int func_003FD740(String* str)
 #undef std_basic_string_char_char_traits_char_c_str /* merge_units */
 static inline void merge_flush_func_003FD740(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003FD740 */
+/* merge_units: end globalization_Utf8ToLocal_String */
 
 /* merge_units: begin func_003FDA40 */
 #pragma push /* merge_units */

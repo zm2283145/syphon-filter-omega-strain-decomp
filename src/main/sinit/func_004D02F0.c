@@ -35,9 +35,9 @@ extern float D_004A7E5C;
 extern float D_004A7E64;
 extern float D_004A7E68;
 extern float D_004A7E6C;
-extern int D_004F80C0, D_004F80C8, D_004F80D0, D_004F80D8, D_004F80E0;
-extern char D_0048B030[], D_0048B070[], D_00493880[], D_00493890[];
-extern char Script_setFxMode[], Script_setFxFlair[], Script_setFxLightDist[];
+extern int D_004F80C0; extern int D_004F80C8; extern int D_004F80D0; extern int D_004F80D8; extern int D_004F80E0;
+extern char D_0048B030[]; extern char D_0048B070[]; extern char D_00493880[]; extern char D_00493890[];
+extern char Script_setFxMode[]; extern char Script_setFxFlair[]; extern char Script_setFxLightDist[];
 extern int cScriptBase_registerEnum(void* a, void* b, int n);
 extern int cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(void* fn, void* name, void* desc, int n, ...);
 void StaticInit_VisionFxMan(void)

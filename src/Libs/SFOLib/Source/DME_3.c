@@ -240,7 +240,7 @@ extern int g_DmeClientLevelInfo[];
 extern unsigned char D_005721C0;   /* this machine is the host */
 extern int snprintf(char* buf, int n, const char* fmt, ...);
 extern void cGenInfoObject_ctor(void* p);
-extern void func_0043ACB0(void* p, int id);
+extern void cGenInfoObject_SetDirty(void* p, int id);
 }
 
 #pragma define_section GUARD_DTOR_9920 ".dtors_drop" far_absolute RX
@@ -275,7 +275,7 @@ extern "C" void cDME_RemoteClientDisconnectCallback(Pk429920* p)
         else if (g_DmeClientLevelInfo[1] == -1) g_DmeClientLevelInfo[1] = 0;
     }
     cGenInfoObject_ctor(&buf);
-    func_0043ACB0(&buf, p->id);
+    cGenInfoObject_SetDirty(&buf, p->id);
 }
 #undef D_005724B0 /* merge_units */
 static inline void merge_flush_func_00429920(void) {} /* merge_units */

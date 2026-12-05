@@ -1,17 +1,280 @@
 /*
- * lib/libkernl: 6 files, 00112488-00112A00
+ * lib/libkernl: 28 files, 00111838-00113D88
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_00111838 */
+typedef struct Entry {int fd,used,a,b;} Entry;
+extern int D_0048623C; extern int D_004E4800[]; extern int D_004E5440;
+extern Entry D_004E5D00[];
+extern char D_004E5F00[];
+#if 0 /* merge_units */
+extern Entry *get_iob(int);
+#endif /* merge_units */
+int* get_iob(int); /* merge_units */
+#define get_iob(a0) ((Entry *)get_iob((a0))) /* merge_units */
+
+extern int _sceFsWaitS(int);extern void _sceFsSigSema(void); 
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+int WaitSema(int); /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+extern void DeleteSema(int);
+extern int CreateSema(void *);
+extern int sceSifCallRpc(void *,int,int,void *,int,void *,int,void *,void *);
+int sceClose(int fd){
+ int sem[8],out;
+ Entry *entry=get_iob(fd);
+ int *req=D_004E4800;
+ int id,status;
+ _sceFsWaitS(1);
+ if(!D_0048623C){_sceFsSigSema();return -1;}
+ if(!entry || !entry->used){_sceFsSigSema();return -9;}
+ req[3]=entry->fd;req[4]=entry-D_004E5D00;
+ sem[1]=1;sem[2]=0;sem[5]=0;
+ id=CreateSema(sem);
+ req[0]=id;req[1]=(int)&out;req[2]=4;
+ if(sceSifCallRpc(D_004E5F00,1,0,req,20,&D_004E5440,4,0,0)<0){DeleteSema(id);_sceFsSigSema();return -11;}
+ entry->used=0;
+ status=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(!status){DeleteSema(id);return -11;}
+ WaitSema(id);DeleteSema(id);if(out<0)return out;return 0;
+}
+#undef get_iob /* merge_units */
+#undef WaitSema /* merge_units */
+/* merge_units: end func_00111838 */
+
+/* merge_units: begin func_001119B8 */
+#define get_iob(a0) ((Entry *)get_iob((a0))) /* merge_units */
+extern int D_0048624C;
+extern volatile int D_004861B8[32];
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#if 0 /* merge_units */
+extern void SignalSema(int);
+#endif /* merge_units */
+int SignalSema(int); /* merge_units */
+#define SignalSema(a0) ((void)SignalSema((a0))) /* merge_units */
+
+static inline int isNowait(unsigned short mode){return mode&0x8000;}
+int sceLseek(int fd,int offset,int whence){
+ int *g=D_004E4800;
+ Entry *iob;
+ int inuse,uv,h,rc,i,result;
+ int sema[8];
+ iob=get_iob(fd);
+ _sceFsWaitS(4);
+ if(D_0048623C==0){_sceFsSigSema();return -1;}
+ if(iob==0||(inuse=iob->used)==0){_sceFsSigSema();return -9;}
+ g[3]=iob->fd;
+ g[4]=offset;
+ g[5]=whence;
+ g[6]=iob-D_004E5D00;
+ sema[1]=1;sema[2]=0;sema[5]=0;
+ D_004E4800[0]=h=CreateSema(sema);
+ *(int **)(g+1)=&result;
+ g[2]=4;
+ if(inuse&0x8000){
+  WaitSema(D_0048624C);
+  for(i=0;i<32;i++){
+   if(D_004861B8[i]==-1){D_004861B8[i]=g[0];g[0]=-g[0];break;}
+  }
+  SignalSema(D_0048624C);
+ }
+ rc=sceSifCallRpc(D_004E5F00,4,0,D_004E4800,0x1C,&D_004E5440,4,0,0);
+ if(rc<0){DeleteSema(h);_sceFsSigSema();return -11;}
+ uv=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(uv==0){DeleteSema(h);return -11;}
+ if(isNowait(inuse)){DeleteSema(h);return 0;}
+ WaitSema(h);DeleteSema(h);return result;
+}
+#undef get_iob /* merge_units */
+#undef WaitSema /* merge_units */
+#undef SignalSema /* merge_units */
+/* merge_units: end func_001119B8 */
+
+/* merge_units: begin func_00111BF0 */
+#define get_iob(a0) ((Entry *)get_iob((a0))) /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#define SignalSema(a0) ((void)SignalSema((a0))) /* merge_units */
+extern void sceSifWriteBackDCache(void *,int);
+int sceRead(int fd,void *buf,int nbyte){
+ int *g=D_004E4800;
+ Entry *iob;
+ int inuse,uv,h,rc,i,result;
+ int sema[8];
+ iob=get_iob(fd);
+ _sceFsWaitS(2);
+ if(D_0048623C==0){_sceFsSigSema();return -1;}
+ if(iob==0||(inuse=iob->used)==0){_sceFsSigSema();return -9;}
+ g[3]=iob->fd;
+ g[7]=iob-D_004E5D00;
+ *(void **)(g+4)=buf;
+ g[5]=nbyte;
+ sema[1]=1;sema[2]=0;sema[5]=0;
+ D_004E4800[0]=h=CreateSema(sema);
+ *(int **)(g+1)=&result;
+ g[2]=4;
+ if(inuse&0x8000){
+  WaitSema(D_0048624C);
+  for(i=0;i<32;i++){
+   if(D_004861B8[i]==-1){D_004861B8[i]=g[0];g[0]=-g[0];break;}
+  }
+  SignalSema(D_0048624C);
+ }
+ if((inuse&0x20000000)==0)sceSifWriteBackDCache(buf,nbyte);
+ sceSifWriteBackDCache(g,0x20);
+ rc=sceSifCallRpc(D_004E5F00,2,0,D_004E4800,0x20,&D_004E5440,4,0,0);
+ if(rc<0){DeleteSema(h);_sceFsSigSema();return -11;}
+ uv=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(uv==0){DeleteSema(h);return -11;}
+ if(isNowait(inuse)){DeleteSema(h);return 0;}
+ WaitSema(h);DeleteSema(h);return result;
+}
+#undef get_iob /* merge_units */
+#undef WaitSema /* merge_units */
+#undef SignalSema /* merge_units */
+/* merge_units: end func_00111BF0 */
+
+/* merge_units: begin func_00111E50 */
+#define get_iob(a0) ((Entry *)get_iob((a0))) /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#define SignalSema(a0) ((void)SignalSema((a0))) /* merge_units */
+int sceWrite(int fd,void *buf,int nbyte){
+ int *g=D_004E4800;
+ Entry *iob;
+ int inuse,uv,h,rc,i,j,nb,result;
+ char *dst;
+ int sema[8];
+ iob=get_iob(fd);
+ _sceFsWaitS(3);
+ if(D_0048623C==0){_sceFsSigSema();return -1;}
+ if(iob==0||(inuse=iob->used)==0){_sceFsSigSema();return -9;}
+ g[3]=iob->fd;
+ g[11]=iob-D_004E5D00;
+ g[5]=nbyte;
+ *(void **)(g+4)=buf;
+ sema[1]=1;sema[2]=0;sema[5]=0;
+ D_004E4800[0]=h=CreateSema(sema);
+ *(int **)(g+1)=&result;
+ g[2]=4;
+ if(inuse&0x8000){
+  WaitSema(D_0048624C);
+  for(i=0;i<32;i++){
+   if(D_004861B8[i]==-1){D_004861B8[i]=g[0];g[0]=-g[0];break;}
+  }
+  SignalSema(D_0048624C);
+ }
+ if(((unsigned)buf&0xF)==0)nb=0;
+ else nb=(unsigned)buf/16*16+16-(unsigned)buf;
+ if(nb>nbyte)nb=nbyte;
+ if((inuse&0x20000000)==0)sceSifWriteBackDCache(buf,nbyte);
+ buf=(char *)((unsigned)buf|0x20000000);
+ g[6]=nb;
+ for(j=0;j<nb;j++){dst=(char *)(g+7);dst[j]=((char *)buf)[j];}
+ rc=sceSifCallRpc(D_004E5F00,3,0,D_004E4800,0x30,&D_004E5440,4,0,0);
+ if(rc<0){DeleteSema(h);_sceFsSigSema();return -11;}
+ uv=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(uv==0){DeleteSema(h);return -11;}
+ if(isNowait(inuse)){DeleteSema(h);return 0;}
+ WaitSema(h);DeleteSema(h);return result;
+}
+#undef get_iob /* merge_units */
+#undef WaitSema /* merge_units */
+#undef SignalSema /* merge_units */
+/* merge_units: end func_00111E50 */
+
+/* merge_units: begin func_00112110 */
+#define get_iob(a0) ((Entry *)get_iob((a0))) /* merge_units */
+typedef struct SceIoctlArg {char b[1024];} SceIoctlArg;extern int D_00486238;
+extern char D_004E5490[];
+extern void *D_004E47C8;extern void sceFsInit(void); 
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#if 0 /* merge_units */
+extern void SignalSema(int);
+#endif /* merge_units */
+#define SignalSema(a0) ((void)SignalSema((a0))) /* merge_units */
+
+int sceIoctl(int fd,int request,void *argp){
+ int *g=D_004E4800;
+ Entry *iob;
+ int uv,h,rc,i,result;
+ int sema[8];
+ rc=1;
+ iob=get_iob(fd);
+ _sceFsWaitS(5);
+ D_004E47C8=argp;
+ if(D_0048623C==0)sceFsInit();
+ if(iob==0||iob->used==0){_sceFsSigSema();return -9;}
+ g[0x105]=0;g[0x106]=0;
+ switch(request){
+ case 1:
+  WaitSema(D_0048624C);
+  for(i=0;i<0x20;i++){if(D_004861B8[i]!=-1)break;}
+  if(i==0x20)*(int *)D_004E47C8=0;else *(int *)D_004E47C8=1;
+  SignalSema(D_0048624C);
+  _sceFsSigSema();
+  return 0;
+ case 2:
+  *(int *)argp=*(int *)((unsigned)(D_004E5490+D_00486238*0x440)|0x20000000);
+  _sceFsSigSema();
+  return 0;
+ case 3:
+  *(long *)argp=*(long *)((unsigned)(D_004E5490+D_00486238*0x440)|0x20000000);
+  _sceFsSigSema();
+  return 0;
+ }
+ g[3]=iob->fd;
+ g[4]=request;
+ if(argp==0)g[0x107]=0;
+ else{g[0x107]=1024;*(SceIoctlArg *)((char *)g+0x14)=*(SceIoctlArg *)argp;}
+ sema[1]=1;sema[2]=0;sema[5]=0;
+ h=CreateSema(sema);
+ g[2]=4;
+ *(int **)(g+1)=&result;
+ g[0]=h;
+ sceSifWriteBackDCache(D_004E4800,0x420);
+ rc=sceSifCallRpc(D_004E5F00,5,0,D_004E4800,0x420,&D_004E5440,4,0,0);
+ if(rc<0){DeleteSema(h);_sceFsSigSema();return -11;}
+ uv=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(uv==0){DeleteSema(h);return -11;}
+ WaitSema(h);DeleteSema(h);return result;
+}
+#undef get_iob /* merge_units */
+#undef WaitSema /* merge_units */
+#undef SignalSema /* merge_units */
+/* merge_units: end func_00112110 */
+
 /* merge_units: begin func_00112488 */
 typedef struct Request {int sem,out,size,fd,cmd;char payload[1024];int outbuf,outlen,inlen;} Request;
-extern char D_004E4800[],D_004E5F00[];
-extern int D_0048623C,D_004E5440;
+#if 0 /* merge_units */
+extern char D_004E4800[];
+#endif /* merge_units */
+#define D_004E4800 ((char*)&D_004E4800) /* merge_units */
+
 extern int *get_iob(int);
-extern void _sceFsWaitS(int),_sceFsSigSema(void),sceFsInit(void),WaitSema(int),DeleteSema(int),sceSifWriteBackDCache(void *,int);
+#if 0 /* merge_units */
+extern void _sceFsWaitS(int);
+#endif /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+
 extern void *memcpy(void*, const void*, unsigned int);
-extern int CreateSema(void *),sceSifCallRpc(void *,int,int,void *,int,void *,int,void *,void *);
 int sceIoctl2(int fd,int cmd,void *in,unsigned inlen,void *outbuf,unsigned outlen){
  int sem[8],out,id,status;
  Request *req=(Request *)D_004E4800;int *entry=get_iob(fd);
@@ -32,13 +295,26 @@ int sceIoctl2(int fd,int cmd,void *in,unsigned inlen,void *outbuf,unsigned outle
  if(!status){DeleteSema(id);return -11;}
  WaitSema(id);DeleteSema(id);return out;
 }
+#undef D_004E4800 /* merge_units */
+#undef _sceFsWaitS /* merge_units */
+#undef WaitSema /* merge_units */
 /* merge_units: end func_00112488 */
 
 /* merge_units: begin func_00112668 */
 typedef struct PathReq { int sem,out,size;signed char name[1024]; } PathReq;
+#if 0 /* merge_units */
 extern char D_004E4800[];
-extern char D_004E5F00[];
-extern void sceFsInit(void),_sceFsWaitS(int),_sceFsSigSema(void),WaitSema(int),DeleteSema(int);
+#endif /* merge_units */
+#define D_004E4800 ((char*)&D_004E4800) /* merge_units */
+#if 0 /* merge_units */
+extern void _sceFsWaitS(int);
+#endif /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+
 int _sceCallCode(unsigned char *name,int arg){
  int sem[8],out,n,id,status;PathReq *req=(PathReq *)D_004E4800;
  _sceFsWaitS(arg);
@@ -55,6 +331,9 @@ int _sceCallCode(unsigned char *name,int arg){
  if(!status){DeleteSema(id);return -11;}
  WaitSema(id);DeleteSema(id);return out;
 }
+#undef D_004E4800 /* merge_units */
+#undef _sceFsWaitS /* merge_units */
+#undef WaitSema /* merge_units */
 /* merge_units: end func_00112668 */
 
 /* merge_units: begin libkernl_112810 */
@@ -72,6 +351,7 @@ extern int _sceCallCode(int, int);
 #define _sceCallCode(a0, a1) (_sceCallCode((unsigned char *)(a0), (a1))) /* merge_units */
 
 
+
 int sceRemove(int a0) {
     int tmp0;
 
@@ -82,6 +362,8 @@ int sceRemove(int a0) {
 /* merge_units: end libkernl_112810 */
 
 /* merge_units: begin libkernl_112830 */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
 typedef struct PathReq_rnl_112830 { int sem,out,size,arg;signed char name[1024]; } PathReq_rnl_112830;
 int sceMkdir(unsigned char *name,int arg){
  int sem[8],out,n,id,status;PathReq_rnl_112830 *req=(PathReq_rnl_112830 *)D_004E4800;
@@ -99,6 +381,8 @@ int sceMkdir(unsigned char *name,int arg){
  if(!status){DeleteSema(id);return -11;}
  WaitSema(id);DeleteSema(id);return out;
 }
+#undef WaitSema /* merge_units */
+#undef _sceFsWaitS /* merge_units */
 /* merge_units: end libkernl_112830 */
 
 /* merge_units: begin libkernl_1129E0 */
@@ -106,6 +390,7 @@ int sceMkdir(unsigned char *name,int arg){
 extern int _sceCallCode(int, int);
 #endif /* merge_units */
 #define _sceCallCode(a0, a1) (_sceCallCode((unsigned char *)(a0), (a1))) /* merge_units */
+
 
 
 int sceRmdir(int a0) {
@@ -118,8 +403,9 @@ int sceRmdir(int a0) {
 /* merge_units: end libkernl_1129E0 */
 
 /* merge_units: begin libkernl_112A00 */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
 typedef struct PathReq_rnl_112A00 { int sem,out,size;signed char name[1024],name2[1024];unsigned char payload[1024];int len; } PathReq_rnl_112A00;
-extern void sceSifWriteBackDCache(void *,int);
 int sceFormat(unsigned char *name,unsigned char *name2,unsigned char *payload,int len){
  int sem[8],out,n,id,status;PathReq_rnl_112A00 *req=(PathReq_rnl_112A00 *)D_004E4800;
  _sceFsWaitS(14);
@@ -142,4 +428,562 @@ int sceFormat(unsigned char *name,unsigned char *name2,unsigned char *payload,in
  if(!status){DeleteSema(id);return -11;}
  WaitSema(id);DeleteSema(id);return out;
 }
+#undef WaitSema /* merge_units */
+#undef _sceFsWaitS /* merge_units */
 /* merge_units: end libkernl_112A00 */
+
+/* merge_units: begin libkernl_112C70 */
+typedef struct SemaParam2C70 { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam2C70;
+typedef struct S2C70 { int sema; int *res; int size; int xC; } S2C70;
+#if 0 /* merge_units */
+extern S2C70 D_004E4800;
+#endif /* merge_units */
+#define D_004E4800 (*(S2C70*)&D_004E4800) /* merge_units */
+
+#if 0 /* merge_units */
+extern char D_004E5440[];
+#endif /* merge_units */
+#define D_004E5440 ((char*)&D_004E5440) /* merge_units */
+
+#if 0 /* merge_units */
+extern int CreateSema(SemaParam2C70 *);
+#endif /* merge_units */
+#define CreateSema(a0) (CreateSema((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *endf, void *endp);
+#endif /* merge_units */
+#define sceSifCallRpc(a0, a1, a2, a3, a4, a5, a6, a7, a8) (sceSifCallRpc((a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7), (a8))) /* merge_units */
+
+int sceAddDrv(int a)
+{
+    S2C70 *p = &D_004E4800;
+    SemaParam2C70 sp;
+    int result;
+    int s, r;
+    _sceFsWaitS(0xF);
+    if (D_0048623C == 0) sceFsInit();
+    p->xC = a;
+    sp.initCount = 0;
+    sp.maxCount = 1;
+    sp.option = 0;
+    s = CreateSema(&sp);
+    D_004E4800.sema = s;
+    p->res = &result;
+    p->size = 4;
+    if (sceSifCallRpc(D_004E5F00, 0xF, 0, p, 0x10, D_004E5440, 4, 0, 0) < 0) {
+        DeleteSema(s);
+        _sceFsSigSema();
+        return -1;
+    }
+    r = *(int *)((int)D_004E5440 | 0x20000000);
+    _sceFsSigSema();
+    if (r == 0) {
+        DeleteSema(s);
+        return -1;
+    }
+    WaitSema(s);
+    DeleteSema(s);
+    return result;
+}
+#undef D_004E4800 /* merge_units */
+#undef D_004E5440 /* merge_units */
+#undef CreateSema /* merge_units */
+#undef WaitSema /* merge_units */
+#undef sceSifCallRpc /* merge_units */
+/* merge_units: end libkernl_112C70 */
+
+/* merge_units: begin libkernl_112D90 */
+#if 0 /* merge_units */
+extern int _sceCallCode(int, int);
+#endif /* merge_units */
+#define _sceCallCode(a0, a1) (_sceCallCode((unsigned char *)(a0), (a1))) /* merge_units */
+
+
+int sceDelDrv(int a0) {
+    int tmp0;
+
+    tmp0 = _sceCallCode(a0, 16);
+    return tmp0;
+}
+#undef _sceCallCode /* merge_units */
+/* merge_units: end libkernl_112D90 */
+
+/* merge_units: begin libkernl_112DB0 */
+typedef struct Entry2DB0 { int fd, used, a, b; } Entry2DB0;
+#if 0 /* merge_units */
+extern Entry2DB0 D_004E5D00[];
+#endif /* merge_units */
+#define D_004E5D00 ((Entry2DB0*)&D_004E5D00) /* merge_units */
+extern int D_00486248;
+extern Entry2DB0 *new_iob(void);
+#if 0 /* merge_units */
+extern int _sceCallCode(int,int);
+#endif /* merge_units */
+#define _sceCallCode(a0, a1) (_sceCallCode((unsigned char *)(a0), (a1))) /* merge_units */
+
+extern int WaitSema(int); extern int SignalSema(int);
+int sceDopen(int path){
+ Entry2DB0 *e;
+ int r, sem;
+ _sceFsWaitS(9);
+ if(!D_0048623C)sceFsInit();
+ _sceFsSigSema();
+ e=new_iob();
+ if(!e)return -19;
+ r=_sceCallCode(path,9);
+ if(r<0){WaitSema(D_00486248);e->used=0;sem=D_00486248;}
+ else{WaitSema(D_00486248);e->fd=r;sem=D_00486248;r=e-D_004E5D00;}
+ SignalSema(sem);
+ return r;
+}
+#undef D_004E5D00 /* merge_units */
+#undef _sceCallCode /* merge_units */
+/* merge_units: end libkernl_112DB0 */
+
+/* merge_units: begin libkernl_112E78 */
+#if 0 /* merge_units */
+extern S2C70 D_004E4800;
+#endif /* merge_units */
+#define D_004E4800 (*(S2C70*)&D_004E4800) /* merge_units */
+
+#if 0 /* merge_units */
+extern char D_004E5440[];
+#endif /* merge_units */
+#define D_004E5440 ((char*)&D_004E5440) /* merge_units */
+
+typedef struct E2E78 { int x0; int x4; } E2E78;
+#if 0 /* merge_units */
+extern E2E78 *get_iob(int);
+#endif /* merge_units */
+#define get_iob(a0) ((E2E78 *)get_iob((a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int CreateSema(SemaParam2C70 *);
+#endif /* merge_units */
+#define CreateSema(a0) (CreateSema((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *endf, void *endp);
+#endif /* merge_units */
+#define sceSifCallRpc(a0, a1, a2, a3, a4, a5, a6, a7, a8) (sceSifCallRpc((a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7), (a8))) /* merge_units */
+
+int sceDclose(int fd)
+{
+    S2C70 *p = &D_004E4800;
+    SemaParam2C70 sp;
+    int result;
+    int s, r;
+    E2E78 *e = get_iob(fd);
+    _sceFsWaitS(0xA);
+    if (D_0048623C == 0) {
+        _sceFsSigSema();
+        return -1;
+    }
+    if (e == 0 || e->x4 == 0) {
+        _sceFsSigSema();
+        return -9;
+    }
+    p->xC = e->x0;
+    sp.initCount = 0;
+    sp.maxCount = 1;
+    sp.option = 0;
+    s = CreateSema(&sp);
+    D_004E4800.sema = s;
+    p->res = &result;
+    p->size = 4;
+    if (sceSifCallRpc(D_004E5F00, 0xA, 0, p, 0x14, D_004E5440, 4, 0, 0) < 0) {
+        DeleteSema(s);
+        _sceFsSigSema();
+        return -11;
+    }
+    e->x4 = 0;
+    r = *(int *)((int)D_004E5440 | 0x20000000);
+    _sceFsSigSema();
+    if (r == 0) {
+        DeleteSema(s);
+        return -11;
+    }
+    WaitSema(s);
+    DeleteSema(s);
+    if (result < 0) return result;
+    return 0;
+}
+#undef D_004E4800 /* merge_units */
+#undef D_004E5440 /* merge_units */
+#undef get_iob /* merge_units */
+#undef CreateSema /* merge_units */
+#undef WaitSema /* merge_units */
+#undef sceSifCallRpc /* merge_units */
+/* merge_units: end libkernl_112E78 */
+
+/* merge_units: begin libkernl_112FE0 */
+#if 0 /* merge_units */
+extern void _sceFsWaitS(int);
+#endif /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+
+int sceDread(int fd,int arg){
+ int sem[8],out;
+ int *entry=get_iob(fd),*req=D_004E4800;
+ int id,status;
+ _sceFsWaitS(11);
+ if(!D_0048623C){_sceFsSigSema();return -1;}
+ if(!entry || !entry[1]){_sceFsSigSema();return -9;}
+ {int handle=entry[0];req[4]=arg;req[3]=handle;}
+ sem[1]=1;sem[2]=0;sem[5]=0;
+ id=CreateSema(sem);
+ req[0]=id;req[1]=(int)&out;req[2]=4;
+ if(sceSifCallRpc(D_004E5F00,11,0,req,32,&D_004E5440,4,0,0)<0){WaitSema(id);_sceFsSigSema();return -11;}
+ status=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(!status){DeleteSema(id);return -11;}
+ WaitSema(id);DeleteSema(id);return out;
+}
+#undef _sceFsWaitS /* merge_units */
+#undef WaitSema /* merge_units */
+/* merge_units: end libkernl_112FE0 */
+
+/* merge_units: begin func_00113138 */
+typedef struct PathReq_00113138 { int sem,out,size,arg;unsigned char name[1024]; } PathReq_00113138;
+#if 0 /* merge_units */
+extern char D_004E4800[];
+#endif /* merge_units */
+#define D_004E4800 ((char*)&D_004E4800) /* merge_units */
+#if 0 /* merge_units */
+extern void _sceFsWaitS(int);
+#endif /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+
+int sceGetstat(unsigned char *name,int arg){
+ int sem[8],out,n,id,status;PathReq_00113138 *req=(PathReq_00113138 *)D_004E4800;
+ _sceFsWaitS(12);
+ if(!D_0048623C)sceFsInit();
+ for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
+ if(n==1024){req->name[1023]=0;n=1023;}
+ req->arg=arg;
+ sem[1]=1;sem[2]=0;sem[5]=0;
+ id=CreateSema(sem);
+ req->out=(int)&out;req->sem=id;req->size=4;
+ if(sceSifCallRpc(D_004E5F00,12,0,D_004E4800,n+17,&D_004E5440,4,0,0)<0){DeleteSema(id);_sceFsSigSema();return -11;}
+ status=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(!status){DeleteSema(id);return -11;}
+ WaitSema(id);DeleteSema(id);return out;
+}
+#undef D_004E4800 /* merge_units */
+#undef _sceFsWaitS /* merge_units */
+#undef WaitSema /* merge_units */
+/* merge_units: end func_00113138 */
+
+/* merge_units: begin func_001132D8 */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+typedef struct PathReq_001132D8 { int sem,out,size,arg;char info[64];unsigned char name[1024]; } PathReq_001132D8;
+int sceChstat(unsigned char *name,void *info,int arg){
+ int sem[8],out,n,id,status;PathReq_001132D8 *req=(PathReq_001132D8 *)D_004E4800;
+ _sceFsWaitS(13);
+ if(!D_0048623C)sceFsInit();
+ for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
+ if(n==1024){req->name[1023]=0;n=1023;}
+ __builtin_memcpy(req->info,info,64);
+ req->arg=arg;
+ sem[1]=1;sem[2]=0;sem[5]=0;
+ id=CreateSema(sem);
+ req->size=4;req->out=(int)&out;req->sem=id;
+ sceSifWriteBackDCache(D_004E4800,1104);
+ if(sceSifCallRpc(D_004E5F00,13,0,D_004E4800,n+81,&D_004E5440,4,0,0)<0){DeleteSema(id);_sceFsSigSema();return -11;}
+ status=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(!status){DeleteSema(id);return -11;}
+ WaitSema(id);DeleteSema(id);return out;
+}
+#undef WaitSema /* merge_units */
+#undef _sceFsWaitS /* merge_units */
+/* merge_units: end func_001132D8 */
+
+/* merge_units: begin func_00113518 */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+typedef struct PathReq_00113518 { int sem,out,size;signed char name[1024],name2[1024]; } PathReq_00113518;
+int sceRename(unsigned char *name,unsigned char *name2){
+ int sem[8],out,n,id,status;PathReq_00113518 *req=(PathReq_00113518 *)D_004E4800;
+ _sceFsWaitS(17);
+ if(!D_0048623C)sceFsInit();
+ for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
+ if(n==1024)req->name[1023]=0;
+ for(n=0;n<1024&&(req->name2[n]=name2[n]);n++){}
+ if(n==1024)req->name2[1023]=0;
+ sem[2]=0;sem[1]=1;sem[5]=0;
+ id=CreateSema(sem);
+ req->size=4;req->out=(int)&out;req->sem=id;
+ sceSifWriteBackDCache(D_004E4800,2060);
+ if(sceSifCallRpc(D_004E5F00,17,0,D_004E4800,2060,&D_004E5440,4,0,0)<0){DeleteSema(id);_sceFsSigSema();return -11;}
+ status=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(!status){DeleteSema(id);return -11;}
+ WaitSema(id);DeleteSema(id);return out;
+}
+#undef WaitSema /* merge_units */
+#undef _sceFsWaitS /* merge_units */
+/* merge_units: end func_00113518 */
+
+/* merge_units: begin libkernl_113708 */
+#if 0 /* merge_units */
+extern int _sceCallCode(int, int);
+#endif /* merge_units */
+#define _sceCallCode(a0, a1) (_sceCallCode((unsigned char *)(a0), (a1))) /* merge_units */
+
+
+int sceChdir(int a0) {
+    int tmp0;
+
+    tmp0 = _sceCallCode(a0, 18);
+    return tmp0;
+}
+#undef _sceCallCode /* merge_units */
+/* merge_units: end libkernl_113708 */
+
+/* merge_units: begin func_00113728 */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+typedef struct PathReq_00113728 { int sem,out,size,pad,arg;signed char name[1024]; } PathReq_00113728;
+int sceSync(unsigned char *name,int arg){
+ int sem[8],out,n,id,status;PathReq_00113728 *req=(PathReq_00113728 *)D_004E4800;
+ _sceFsWaitS(19);
+ if(!D_0048623C)sceFsInit();
+ for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
+ if(n==1024)req->name[1023]=0;
+ req->arg=arg;
+ sem[1]=1;sem[2]=0;sem[5]=0;
+ id=CreateSema(sem);
+ req->out=(int)&out;req->sem=id;req->size=4;
+ if(sceSifCallRpc(D_004E5F00,19,0,D_004E4800,1044,&D_004E5440,4,0,0)<0){DeleteSema(id);_sceFsSigSema();return -11;}
+ status=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(!status){DeleteSema(id);return -11;}
+ WaitSema(id);DeleteSema(id);return out;
+}
+#undef WaitSema /* merge_units */
+#undef _sceFsWaitS /* merge_units */
+/* merge_units: end func_00113728 */
+
+/* merge_units: begin func_001138C0 */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+typedef struct PathReq_001138C0 { int sem,out,size;signed char name[1024],name2[1024];unsigned char payload[1024];int mode,len; } PathReq_001138C0;
+int sceMount(unsigned char *name,unsigned char *name2,int mode,unsigned char *payload,int len){
+ int sem[8],out,n,id,status;PathReq_001138C0 *req=(PathReq_001138C0 *)D_004E4800;
+ _sceFsWaitS(20);
+ if(!D_0048623C)sceFsInit();
+ for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
+ if(n==1024)req->name[1023]=0;
+ for(n=0;n<1024&&(req->name2[n]=name2[n]);n++){}
+ if(n==1024)req->name2[1023]=0;
+ if(len>1024){_sceFsSigSema();return -7;}
+ for(n=0;n<len;n++)req->payload[n]=payload[n];
+ req->len=len;req->mode=mode;
+ sem[1]=1;sem[2]=0;sem[5]=0;
+ id=CreateSema(sem);
+ req->size=4;req->out=(int)&out;req->sem=id;
+ sceSifWriteBackDCache(D_004E4800,3092);
+ if(sceSifCallRpc(D_004E5F00,20,0,D_004E4800,3092,&D_004E5440,4,0,0)<0){DeleteSema(id);_sceFsSigSema();return -11;}
+ status=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(!status){DeleteSema(id);return -11;}
+ WaitSema(id);DeleteSema(id);return out;
+}
+#undef WaitSema /* merge_units */
+#undef _sceFsWaitS /* merge_units */
+/* merge_units: end func_001138C0 */
+
+/* merge_units: begin libkernl_113B30 */
+#define _sceCallCode(a0, a1) (_sceCallCode((unsigned char *)(a0), (a1))) /* merge_units */
+int sceUmount(int a0) {
+    int tmp0;
+
+    tmp0 = _sceCallCode(a0, 21);
+    return tmp0;
+}
+#undef _sceCallCode /* merge_units */
+/* merge_units: end libkernl_113B30 */
+
+/* merge_units: begin libkernl_113B50 */
+#if 0 /* merge_units */
+extern Entry *get_iob(int);
+#endif /* merge_units */
+#define get_iob(a0) ((Entry *)get_iob((a0))) /* merge_units */
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#if 0 /* merge_units */
+extern void SignalSema(int);
+#endif /* merge_units */
+#define SignalSema(a0) ((void)SignalSema((a0))) /* merge_units */
+
+long long sceLseek64(int fd,long long offset,int whence){
+ int *g=D_004E4800;
+ Entry *iob;
+ int inuse,uv,h,rc,i;
+ long long result;
+ int sema[8];
+ iob=get_iob(fd);
+ _sceFsWaitS(0x16);
+ if(D_0048623C==0){_sceFsSigSema();return -1;}
+ if(iob==0||(inuse=iob->used)==0){_sceFsSigSema();return -9;}
+ *(long long *)(g+4)=offset;
+ g[3]=iob->fd;
+ g[6]=whence;
+ g[7]=iob-D_004E5D00;
+ sema[1]=1;sema[2]=0;sema[5]=0;
+ D_004E4800[0]=h=CreateSema(sema);
+ *(int **)(g+1)=&result;
+ g[2]=8;
+ if(inuse&0x8000){
+  WaitSema(D_0048624C);
+  for(i=0;i<32;i++){
+   if(D_004861B8[i]==-1){D_004861B8[i]=g[0];g[0]=-g[0];break;}
+  }
+  SignalSema(D_0048624C);
+ }
+ rc=sceSifCallRpc(D_004E5F00,0x16,0,D_004E4800,0x20,&D_004E5440,4,0,0);
+ if(rc<0){DeleteSema(h);_sceFsSigSema();return -11;}
+ uv=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(uv==0){DeleteSema(h);return -11;}
+ if(isNowait(inuse)){DeleteSema(h);return 0;}
+ WaitSema(h);DeleteSema(h);return result;
+}
+#undef get_iob /* merge_units */
+#undef WaitSema /* merge_units */
+#undef SignalSema /* merge_units */
+/* merge_units: end libkernl_113B50 */
+
+/* merge_units: begin func_00113D88 */
+typedef struct PathReq_00113D88 { int sem,out,size;signed char name[1024];unsigned char payload[1024];int mode,len,outbuf,outlen; } PathReq_00113D88;
+#if 0 /* merge_units */
+extern char D_004E4800[];
+#endif /* merge_units */
+#define D_004E4800 ((char*)&D_004E4800) /* merge_units */
+#if 0 /* merge_units */
+extern void _sceFsWaitS(int);
+#endif /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+#if 0 /* merge_units */
+extern void WaitSema(int);
+#endif /* merge_units */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+
+int sceDevctl(unsigned char *name,int mode,unsigned char *payload,unsigned len,void *outbuf,unsigned outlen){
+ int sem[8],out,n,id,status;PathReq_00113D88 *req;
+ _sceFsWaitS(23);req=(PathReq_00113D88 *)D_004E4800;
+ if(!D_0048623C)sceFsInit();
+ for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
+ if(n==1024)req->name[1023]=0;
+
+ if(len>1024 || outlen>1024){_sceFsSigSema();return -22;}
+ for(n=0;n<len;n++)req->payload[n]=payload[n];
+ req->len=len;req->mode=mode;
+ sem[1]=1;sem[2]=0;sem[5]=0;
+ id=CreateSema(sem);
+ req->outlen=outlen;req->out=(int)&out;req->size=4;req->outbuf=(int)outbuf;req->sem=id;
+ sceSifWriteBackDCache(D_004E4800,2076);
+ if(sceSifCallRpc(D_004E5F00,23,0,D_004E4800,2076,&D_004E5440,4,0,0)<0){DeleteSema(id);_sceFsSigSema();return -11;}
+ status=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(!status){DeleteSema(id);return -11;}
+ WaitSema(id);DeleteSema(id);return out;
+}
+#undef D_004E4800 /* merge_units */
+#undef _sceFsWaitS /* merge_units */
+#undef WaitSema /* merge_units */
+/* merge_units: end func_00113D88 */
+
+/* merge_units: begin func_00113FC0 */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+typedef struct PathReq_00113FC0 { int sem,out,size;signed char name[1024],name2[1024]; } PathReq_00113FC0;
+int sceSymlink(unsigned char *name,unsigned char *name2){
+ int sem[8],out,n,id,status;PathReq_00113FC0 *req=(PathReq_00113FC0 *)D_004E4800;
+ _sceFsWaitS(17);
+ if(!D_0048623C)sceFsInit();
+ for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
+ if(n==1024)req->name[1023]=0;
+ for(n=0;n<1024&&(req->name2[n]=name2[n]);n++){}
+ if(n==1024)req->name2[1023]=0;
+ sem[2]=0;sem[1]=1;sem[5]=0;
+ id=CreateSema(sem);
+ req->out=(int)&out;req->sem=id;req->size=4;
+ if(sceSifCallRpc(D_004E5F00,24,0,D_004E4800,2060,&D_004E5440,4,0,0)<0){DeleteSema(id);_sceFsSigSema();return -11;}
+ status=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(!status){DeleteSema(id);return -11;}
+ WaitSema(id);DeleteSema(id);return out;
+}
+#undef WaitSema /* merge_units */
+#undef _sceFsWaitS /* merge_units */
+/* merge_units: end func_00113FC0 */
+
+/* merge_units: begin func_001141A0 */
+#define WaitSema(a0) ((void)WaitSema((a0))) /* merge_units */
+#define _sceFsWaitS(a0) ((void)_sceFsWaitS((a0))) /* merge_units */
+typedef struct PathReq_001141A0 { int sem,out,size,pad,arg;signed char name[1024]; } PathReq_001141A0;
+int sceReadlink(unsigned char *name,void *arg,unsigned len){
+ int sem[8],out,n,id,status;PathReq_001141A0 *req=(PathReq_001141A0 *)D_004E4800;
+ _sceFsWaitS(17);
+ if(!D_0048623C)sceFsInit();
+ for(n=0;n<1024&&(req->name[n]=name[n]);n++){}
+ if(n==1024)req->name[1023]=0;
+ len=len<1024?len:1023;
+ req->arg=(int)arg;req->pad=len;sceSifWriteBackDCache(arg,len);
+ sem[2]=0;sem[1]=1;sem[5]=0;
+ id=CreateSema(sem);
+ req->out=(int)&out;req->sem=id;req->size=4;
+ if(sceSifCallRpc(D_004E5F00,25,0,D_004E4800,2060,&D_004E5440,4,0,0)<0){DeleteSema(id);_sceFsSigSema();return -11;}
+ status=*(int *)((unsigned)&D_004E5440|0x20000000);
+ _sceFsSigSema();
+ if(!status){DeleteSema(id);return -11;}
+ WaitSema(id);DeleteSema(id);return out;
+}
+#undef WaitSema /* merge_units */
+#undef _sceFsWaitS /* merge_units */
+/* merge_units: end func_001141A0 */
+
+/* merge_units: begin func_00114368 */
+typedef struct RpcCd { char pad[0x24]; int serve; } RpcCd;
+extern RpcCd D_004E6000;
+unsigned int D_00486258[2] = { 0xFFFFFFFF, 0x0 };
+extern int sceSifBindRpc(RpcCd*, unsigned int, int);
+int sceSifInitIopHeap(void) {
+    int n;
+    for (;;) {
+        if (sceSifBindRpc(&D_004E6000, 0x80000003, 0) < 0) return -1;
+        if (D_004E6000.serve) break;
+        n = 0x100000;
+        while (n--) {}
+    }
+    (*(int*)D_00486258) = 0;
+    /* Keep the completion store before the return-value setup. */
+    __asm__ __volatile__("" ::: "memory");
+    return 0;
+}
+/* merge_units: end func_00114368 */

@@ -130,15 +130,15 @@ static inline void merge_flush_func_00135C10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_list_cTremorObjPtr_dtor */
 
-/* merge_units: begin func_00135C90 */
+/* merge_units: begin cLList_voidPtr_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy an object list, optionally delete. */
-DEFINE_OBJ_LIST_DTOR_MID(func_00135C90)
+DEFINE_OBJ_LIST_DTOR_MID(cLList_voidPtr_dtor)
 static inline void merge_flush_func_00135C90(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00135C90 */
+/* merge_units: end cLList_voidPtr_dtor */
 
 /* merge_units: begin func_00135D10 */
 #pragma push /* merge_units */
@@ -257,20 +257,20 @@ static inline void merge_flush_func_00135E70(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor, func_00135C90)
+DEFINE_BASE_DTOR_CHAIN(std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor, cLList_voidPtr_dtor)
 static inline void merge_flush_func_00135F50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00135F50 */
 
-/* merge_units: begin func_00135FB0 */
+/* merge_units: begin std_vector_cLosRequest_cCollisionModelList_Game_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the member destructor. */
-DEFINE_MEMBER_DTOR_CHAIN(func_00135FB0, std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor_2)
+DEFINE_MEMBER_DTOR_CHAIN(std_vector_cLosRequest_cCollisionModelList_Game_dtor, std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor_2)
 static inline void merge_flush_func_00135FB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00135FB0 */
+/* merge_units: end std_vector_cLosRequest_cCollisionModelList_Game_dtor */
 
 /* merge_units: begin func_00136020 */
 #pragma push /* merge_units */

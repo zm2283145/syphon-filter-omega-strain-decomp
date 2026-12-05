@@ -138,7 +138,7 @@ static inline void merge_flush_func_0026A190(void) {} /* merge_units */
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(cLList_ArrayPtr_dtor, func_00135C90)
+DEFINE_BASE_DTOR_CHAIN(cLList_ArrayPtr_dtor, cLList_voidPtr_dtor)
 static inline void merge_flush_func_0026A210(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0026A210 */
@@ -148,7 +148,7 @@ static inline void merge_flush_func_0026A210(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(cLList_cNodeListPtr_dtor, func_00135C90)
+DEFINE_BASE_DTOR_CHAIN(cLList_cNodeListPtr_dtor, cLList_voidPtr_dtor)
 static inline void merge_flush_func_0026A270(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0026A270 */

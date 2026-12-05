@@ -313,7 +313,7 @@ static inline void merge_flush_func_00341A30(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_00341A30 */
 
-/* merge_units: begin func_00341C10 */
+/* merge_units: begin AgentCreateEntryVec_opIndex */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -323,7 +323,7 @@ static inline void merge_flush_func_00341A30(void) {}
 
 #include "GuiAgentModify_types.h"
 
-AgentCreateEntry* func_00341C10(AgentCreateEntryVec* v, int i) {
+AgentCreateEntry* AgentCreateEntryVec_opIndex(AgentCreateEntryVec* v, int i) {
     return v->data + i;
 }
 
@@ -332,7 +332,7 @@ Rec12* cArray_cBoneScale_opIndex_2(Rec12Vec* v, int i) {
 }
 static inline void merge_flush_func_00341C10(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00341C10 */
+/* merge_units: end AgentCreateEntryVec_opIndex */
 
 /* merge_units: begin func_00341C50 */
 #pragma push /* merge_units */

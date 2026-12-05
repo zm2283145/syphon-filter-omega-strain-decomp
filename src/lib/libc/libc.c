@@ -423,7 +423,7 @@ extern FILE_123AE0 *Newlib_Sfp(void *);
 #define Newlib_Sfp(a0) ((FILE_123AE0 *)Newlib_Sfp((struct _reent *)(a0))) /* merge_units */
 
 extern int Newlib_OpenR(void *, const char *, int, int);
-extern int Newlib_Sread(), Newlib_Swrite(), Newlib_Sseek(), Newlib_Sclose();
+extern int Newlib_Sread(); extern int Newlib_Swrite(); extern int Newlib_Sseek(); extern int Newlib_Sclose();
 extern int Libc_Fseek(FILE_123AE0 *, long, int);
 FILE_123AE0 *Newlib_FopenR(void *ptr, const char *file, const char *mode)
 {

@@ -5,7 +5,7 @@
 int cMessage_ctor_cMessageNameR(char **, char *);                       
 int cNetObj_SendMessage_int_cMessageR_int_int(int, char **, int, int);                    
 void* cMessage_dtor(void*, short);                           
-int func_0042D300(int *);                             
+int NetObjectMgr_RemoveTransferTimer_42D300(int *);                             
 extern void cMessage_getSOBJClassId();
 extern void cNetTransferRecvMsg_dtor();
 extern void cNetTransferRecvMsg_v01();
@@ -15,7 +15,7 @@ extern unsigned char D_005721C0;
 extern unsigned char g_IsMultiplayer;
 extern char D_00583990;
 
-void func_0042CE10(int *arg0) {
+void NetObjectMgr_RequestRemoveTransferTimer(int *arg0) {
     struct { char * f20[7]; int f3C; signed char f40[4]; int f44[3]; } sl;
     int var_v0;
 
@@ -25,7 +25,7 @@ void func_0042CE10(int *arg0) {
         var_v0 = 1;
     }
     if (var_v0 != 0) {
-        func_0042D300(arg0);
+        NetObjectMgr_RemoveTransferTimer_42D300(arg0);
         return;
     }
     cMessage_ctor_cMessageNameR(sl.f20, &D_00583990);

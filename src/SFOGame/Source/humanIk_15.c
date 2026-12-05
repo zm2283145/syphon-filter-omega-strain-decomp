@@ -117,7 +117,7 @@ V cVector_GetNormalized_void(const V*);
 float cVector_Dot(const V*, const V*);
 float Math_Fabs(float);
 void cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(cMatrix*, const V*, const V*);
-const V* func_001D3AC0(const cMatrix*);
+const V* cMatrix_GetZAxis_1D3AC0(const cMatrix*);
 const V* cMatrix_GetXAxis(const cMatrix*);
 V* cVector_ctor_void(V*);
 void func_001D3A90(const cMatrix*, V*, V*, V*);
@@ -273,7 +273,7 @@ static inline cMatrixC LookAt(const V& aimDir, const V& up)
     if (Math_Fabs(cVector_Dot(&n, &up)) < 0.9999985f) {
         cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &aimDir, &up);
     } else {
-        const V* z = func_001D3AC0(&g_IdentityMatrix);
+        const V* z = cMatrix_GetZAxis_1D3AC0(&g_IdentityMatrix);
         if (Math_Fabs(cVector_Dot(&n, z)) < 0.9999985f) {
             cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, z);
         } else {

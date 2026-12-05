@@ -7,7 +7,7 @@
 /* merge_units: begin func_0010BBA0 */
 #define F(p,o) (*(int *)((char *)(p)+(o)))
 extern void _Error(void *,char *,int);
-extern void _dispRefImage(void *,int,int),_dispRefImageField(void *,int,int,int);
+extern void _dispRefImage(void *,int,int); extern void _dispRefImageField(void *,int,int,int);
 void _lastFrame(void *p){
  int n=F(p,0x130);
  if(F(p,0x138))_Error(p,"the second field is missing",n);

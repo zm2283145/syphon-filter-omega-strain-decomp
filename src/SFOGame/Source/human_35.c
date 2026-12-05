@@ -333,7 +333,7 @@ int cAssocArray_int_netSystemField_Erase(char*, Iter*);
 void cBaseObjList_Remove(void*, Act*);
 void cSystem_ActualScheduleDelete(Act*, float);
 void NetFreeObject(int);
-void func_00257040(int);
+void cBackpack_ClearOwnerIdAll(int);
 }
 static inline bool IsOn(Act* a)
 {
@@ -399,7 +399,7 @@ extern "C" bool cHuman_CheckForDisconnectedNetworkedPlayer(Act* a)
                 unsigned char mp = Mp();
                 if (mp && a->p3584) NetFreeObject(a->p3584->w24);
             }
-            func_00257040(idx);
+            cBackpack_ClearOwnerIdAll(idx);
         }
     }
     return ret;

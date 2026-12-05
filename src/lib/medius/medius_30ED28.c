@@ -19,21 +19,21 @@ extern int D_00491358;
 extern int D_0049135C;
 
 extern void rt_comm_destroy(int h);
-extern int func_0030BE60(UpnpED28 *u, char *done);
-extern int func_0030C418(UpnpED28 *u);
-extern int func_0030C5E8(UpnpED28 *u);
-extern int func_0030C780(UpnpED28 *u);
-extern int func_0030CA90(UpnpED28 *u);
-extern int func_0030CD00(UpnpED28 *u);
-extern int func_0030D1E8(UpnpED28 *u);
-extern int func_0030D2B8(UpnpED28 *u);
-extern int func_0030D520(UpnpED28 *u);
+extern int UPnP_RecvSsdpSearchResponse(UpnpED28 *u, char *done);
+extern int UPnP_HandleDescriptionResponse(UpnpED28 *u);
+extern int UPnP_HandleScpdResponse(UpnpED28 *u);
+extern int UPnP_HandleGetStatusInfoResponse(UpnpED28 *u);
+extern int UPnP_HandleGetExternalIPAddressResponse(UpnpED28 *u);
+extern int UPnP_HandleGetPortMappingNumberOfEntriesResponse(UpnpED28 *u);
+extern int UPnP_HandleAddPortMappingResponse(UpnpED28 *u);
+extern int UPnP_VerifySpecificPortMapping(UpnpED28 *u);
+extern int UPnP_HandleHeartbeatResponse(UpnpED28 *u);
 extern int process_nat_resolution_timeslice(UpnpED28 *u);
 extern int process_heartbeat_timeslice(UpnpED28 *u);
-/* weak discarded stub: the retail TU defined func_0030D8B0 before this function (gives the non-likely branch) */
-int __attribute__((weak, section(".dtors_drop"))) func_0030D8B0(UpnpED28 *u) { return 0; }
+/* weak discarded stub: the retail TU defined UPnP_ProcessStateTimeslice before this function (gives the non-likely branch) */
+int __attribute__((weak, section(".dtors_drop"))) UPnP_ProcessStateTimeslice(UpnpED28 *u) { return 0; }
 
-int func_0030ED28(UpnpED28 *u)
+int UPnP_Update(UpnpED28 *u)
 {
     int r = 0;
     unsigned char done;
@@ -46,7 +46,7 @@ int func_0030ED28(UpnpED28 *u)
     case 1:
         if (D_0049134C == 0) {
             done = 0;
-            r = func_0030BE60(u, &done);
+            r = UPnP_RecvSsdpSearchResponse(u, &done);
             if (r != 0 || done != 0) {
                 D_00491350 = r;
                 D_0049134C = 1;
@@ -64,7 +64,7 @@ int func_0030ED28(UpnpED28 *u)
         break;
     case 2:
         if (D_0049134D == 0) {
-            r = func_0030C418(u);
+            r = UPnP_HandleDescriptionResponse(u);
             break;
         }
         u->ctx->cb2048(u, D_00491354, u->ctx->flags);
@@ -73,11 +73,11 @@ int func_0030ED28(UpnpED28 *u)
         break;
     case 3:
         if ((u->ctx->flags & 0x1000) && D_0049134E == 0) {
-            r = func_0030C5E8(u);
+            r = UPnP_HandleScpdResponse(u);
             break;
         }
         if ((u->ctx->flags & 0x800) && D_0049134F == 0) {
-            r = func_0030C5E8(u);
+            r = UPnP_HandleScpdResponse(u);
             break;
         }
         if (u->ctx->flags & 0x1000)
@@ -88,29 +88,29 @@ int func_0030ED28(UpnpED28 *u)
         u->state = 0;
         break;
     case 4:
-        r = func_0030C780(u);
+        r = UPnP_HandleGetStatusInfoResponse(u);
         break;
     case 5:
-        r = func_0030CA90(u);
+        r = UPnP_HandleGetExternalIPAddressResponse(u);
         break;
     case 6:
-        r = func_0030CD00(u);
+        r = UPnP_HandleGetPortMappingNumberOfEntriesResponse(u);
         break;
     case 7:
-        r = func_0030D1E8(u);
+        r = UPnP_HandleAddPortMappingResponse(u);
         break;
     case 8:
-        r = func_0030D2B8(u);
+        r = UPnP_VerifySpecificPortMapping(u);
         break;
     case 9:
-        r = func_0030D520(u);
+        r = UPnP_HandleHeartbeatResponse(u);
         break;
     case 10:
         r = process_nat_resolution_timeslice(u);
         break;
     }
     if (r == 0 && u->ctx != 0)
-        r = func_0030D8B0(u);
+        r = UPnP_ProcessStateTimeslice(u);
     return r;
 }
 

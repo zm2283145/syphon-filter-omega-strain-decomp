@@ -20,9 +20,9 @@ int cMemMan_Deallocate(...);
 int cSkaAnimCheckpoints_dtor(...);                            
 int cSkaAnimEndedMessage_dtor(...);                            
 #if 0 /* merge_units */
-int func_00396910(...);
+int cSkaPlaybackGroupList_dtor(...);
 #endif /* merge_units */
-int func_00396910(int arg0, long long arg1); /* merge_units */
+int cSkaPlaybackGroupList_dtor(int arg0, long long arg1); /* merge_units */
                             
 extern unsigned char g_ProfileLockEnabled;
 }
@@ -30,7 +30,7 @@ extern "C" void opDelete_cSkaSystemRequestP_int_bool_charP_etc(int arg0, int arg
     {
         AllocGuard g;
     if ((arg2 != 0) && (arg0 != 0)) {
-        func_00396910(arg0 + 0xE8, -1);
+        cSkaPlaybackGroupList_dtor(arg0 + 0xE8, -1);
         cSkaAnimCheckpoints_dtor(arg0 + 0x94, -1);
         cSkaAnimEndedMessage_dtor(arg0 + 0x5C, -1);
         cSkaAnimEndedMessage_dtor(arg0 + 0x24, -1);
@@ -42,7 +42,7 @@ static inline void merge_flush_func_00396810(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00396810 */
 
-/* merge_units: begin func_00396910 */
+/* merge_units: begin cSkaPlaybackGroupList_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma mpwc_relax on
@@ -62,7 +62,7 @@ int operator_delete(...);
 #pragma inline_depth(10)
 static inline void itb_(char **o, char *l) { int r; std_list_deleter_voidPtr_begin_void(&r, l); std_list_cSkaPlaybackGroupPtr_generic_iterator_ctor(o, &r); }
 static inline void ite_(char **o, char *l) { int r; std_list_cSkaPlaybackGroupPtr_end(&r, l); cLListIterator_cSkaPlaybackGroupPtr_ctor(o, &r); }
-extern "C" int func_00396910(int arg0, long long arg1) {
+extern "C" int cSkaPlaybackGroupList_dtor(int arg0, long long arg1) {
     int sp6C;
     char * sp68;
     int temp_s1;
@@ -99,4 +99,4 @@ extern "C" int func_00396910(int arg0, long long arg1) {
 }
 static inline void merge_flush_func_00396910(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00396910 */
+/* merge_units: end cSkaPlaybackGroupList_dtor */

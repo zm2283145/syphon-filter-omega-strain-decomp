@@ -120,7 +120,7 @@ struct mallinfo { int arena; int ordblks; };
 extern struct mallinfo D_00489B78;
 extern unsigned long D_00489B58;
 extern char *D_00489B60;
-extern unsigned long D_00489B68, D_00489B70;
+extern unsigned long D_00489B68; extern unsigned long D_00489B70;
 extern char *Newlib_SbrkR(void *, int);
 extern void _free_r(void *, void *);
 #define sbrked_mem (D_00489B78.arena)

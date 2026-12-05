@@ -8,7 +8,7 @@
 #include "loose02_types.h"
 
 /* Sets unk5C; returns 2 on a null argument. */
-int func_0030EFB0(RtObj5C* obj, int value) {
+int UPnP_SetUserData(RtObj5C* obj, int value) {
     int result = 2;
 
     if (obj != 0 && value != 0) {

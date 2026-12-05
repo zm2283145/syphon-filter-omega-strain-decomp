@@ -95,7 +95,7 @@ void iopGetArea(int* p1, int* n1, int* p2, int* n2, T6940* t, int x)
 
 /* merge_units: begin audioDecSendToIOP */
 #pragma push /* merge_units */
-extern int func_003F6180(int, int);
+extern int audioDecFeedSpu(int, int);
 extern int sendToIOP(int);
 
 void audioDecSendToIOP(int a0) {
@@ -118,7 +118,7 @@ L003F6A60:;
     v1 = 0 + 3;
     cond = a1 != v1;
     if (cond) goto L003F6A78;
-    v0 = func_003F6180(a0, a1);
+    v0 = audioDecFeedSpu(a0, a1);
 L003F6A78:;
     goto ret;
 ret:;

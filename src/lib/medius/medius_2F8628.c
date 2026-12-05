@@ -38,7 +38,7 @@ extern S8730 *GetKeyMaster(int, B64 *);
 #endif /* merge_units */
 #define GetKeyMaster(a0, a1) ((S8730 *)GetKeyMaster((a0), (int)(a1))) /* merge_units */
 
-extern void func_002FB2D8(void *, int);
+extern void rt_memory_allocate_2FB2D8(void *, int);
 int KM_SetLocalKeyPair(int a, B64 *k)
 {
     S8730 *s;
@@ -49,8 +49,8 @@ int KM_SetLocalKeyPair(int a, B64 *k)
             if (s->k0) memset(s->k0, 0, 64);
             if (s->k1) memset(s->k1, 0, 64);
         } else {
-            if (s->k0 == 0) func_002FB2D8(&s->k0, 64);
-            if (s->k1 == 0) func_002FB2D8(&s->k1, 64);
+            if (s->k0 == 0) rt_memory_allocate_2FB2D8(&s->k0, 64);
+            if (s->k1 == 0) rt_memory_allocate_2FB2D8(&s->k1, 64);
             *s->k0 = k[0];
             *s->k1 = k[1];
         }

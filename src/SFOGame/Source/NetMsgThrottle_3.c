@@ -294,7 +294,7 @@ void std_pair_int_sMsgTypeInfo_dtor(void* v, int flags);
 #endif /* merge_units */
 #define std_pair_int_sMsgTypeInfo_dtor(a0, a1) ((void)std_pair_int_sMsgTypeInfo_dtor((Obj_3A6240 *)(a0), (short)(a1))) /* merge_units */
 
-void func_00135C90(void* v, int flags);
+void cLList_voidPtr_dtor(void* v, int flags);
 void std_tree_pair_int_value_compare_destroy_nodeP_6(void* t, TENode_func_00472410* x);
 #if 0 /* merge_units */
 void operator_delete(void* p);
@@ -324,7 +324,7 @@ static inline void L1_func_00472410(void* t, TENode_func_00472410* c)
     if (c)
         opDelete_nodeP_int_bool_charP_etc_19(c, 0, 0, "allocator.hh", 0x64);
 }
-static inline void D3_func_00472410(void* p) { if (p) { if (p) func_00135C90(p, 0); } }
+static inline void D3_func_00472410(void* p) { if (p) { if (p) cLList_voidPtr_dtor(p, 0); } }
 static inline void D2_func_00472410(void* p) { if (p) D3_func_00472410(p); }
 static inline void D1_func_00472410(char* v) { if (v) D2_func_00472410(v + 4); }
 extern "C" void std_tree_pair_int_value_compare_destroy_nodeP_6(void* t, TENode_func_00472410* x)

@@ -272,7 +272,7 @@ void Libc_Strcpy(char* d, const char* s);
 
 
 int MediusBuddyGetPermission(void* req, void* cb);
-void func_004466B0(void);
+void SFOLobby_Callback_BuddyGetPermission(void);
 }
 
 struct Req_44DB60 {
@@ -321,7 +321,7 @@ extern "C" int SFOLobby_ContactInviteAgent(SFOLobby* self, int id)
     strncpy(req.sessionKey, self->sessionKey, 0x11);
     req.addType = 1;
     req.accountId = id;
-    self->requestResult = MediusBuddyGetPermission(&req, func_004466B0);
+    self->requestResult = MediusBuddyGetPermission(&req, SFOLobby_Callback_BuddyGetPermission);
     if (self->requestResult) {
         SFOLobby_SetError(self, 1, &D_004C0ED0, 0x104);
         return 0;
@@ -382,7 +382,7 @@ int SFOLobby_RequestBuddyList(SFOLobby* self, int a);
 
 
 void SFOLobby_CellUpdateClanInvitations(SFOLobby* self);
-void func_00451B30(SFOLobby* self);
+void SFOLobby_RefreshOwnAgentStats(SFOLobby* self);
 void SFOLobby_PingIntel(SFOLobby* self, LobbyArray* list);
 void SFOLobby_CollectGameInfo(SFOLobby* self, LobbyArray* list);
 int SFOLobbyList_IsBusy(LobbyArray* list);
@@ -420,7 +420,7 @@ extern "C" void SFOLobby_ContactScreenIntel(SFOLobby* me)
             self->buddyListTime = SFOLobby_GetMillisecs();
         }
         SFOLobby_CellUpdateClanInvitations(self);
-        func_00451B30(self);
+        SFOLobby_RefreshOwnAgentStats(self);
         SFOLobby_PingIntel(self, &self->buddyList);
         SFOLobby_CollectGameInfo(self, &self->buddyList);
         now = SFOLobby_GetMillisecs();

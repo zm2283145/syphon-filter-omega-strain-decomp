@@ -28,7 +28,7 @@ static inline void merge_flush_SFOLobby_Account_4452D0(void) {} /* merge_units *
 
 /* merge_units: begin func_004452F0 */
 #pragma push /* merge_units */
-extern char D_004C0B50[], D_004C0B60[];
+extern char D_004C0B50[]; extern char D_004C0B60[];
 extern int D_00497890;
 extern void SFOLobby_Callback_AccountLogout(void);
 extern int MediusAccountLogout(void*, void*);

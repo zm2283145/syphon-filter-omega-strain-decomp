@@ -380,7 +380,7 @@ typedef struct L3AnimChannel {
     unsigned char wrap;             /* 0x38 */
 } L3AnimChannel;
 
-/* Object with a counter at +4 (func_003C01D0). */
+/* Object with a counter at +4 (std_vector_cCollisionFace_pop_back). */
 typedef struct Counted {
     int unk00;
     int count;                      /* 0x04 */

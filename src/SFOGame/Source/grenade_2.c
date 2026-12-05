@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002596A0 */
+/* merge_units: begin AreaEffectPtrVec_End */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -15,7 +15,7 @@
 #include "types.h"
 #include "loose01_types.h"
 
-int* func_002596A0(PtrVec* v) {
+int* AreaEffectPtrVec_End(PtrVec* v) {
     return v->data + v->count;
 }
 
@@ -23,12 +23,12 @@ void std_list_cAreaEffectPtr_generic_iterator_ctor(Iter* out, void* self, Iter* 
     out->p = src->p;
 }
 
-int* func_002596D0(PtrVec* v) {
+int* AreaEffectPtrVec_Begin(PtrVec* v) {
     return v->data;
 }
 static inline void merge_flush_func_002596A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002596A0 */
+/* merge_units: end AreaEffectPtrVec_End */
 
 /* merge_units: begin func_002596E0 */
 #pragma push /* merge_units */

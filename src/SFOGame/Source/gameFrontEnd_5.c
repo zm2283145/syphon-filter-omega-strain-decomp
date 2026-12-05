@@ -307,7 +307,7 @@ static inline void merge_flush_func_002CCD00(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(cLList_GuiWidgetPtr_dtor, func_00135C90)
+DEFINE_BASE_DTOR_CHAIN(cLList_GuiWidgetPtr_dtor, cLList_voidPtr_dtor)
 static inline void merge_flush_func_002CCD80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002CCD80 */

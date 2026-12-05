@@ -190,7 +190,7 @@ static inline void merge_flush_func_003CBE70(void) {} /* merge_units */
 #pragma mpwc_relax on
 int std_basic_string_char_char_traits_char_reserve(char *, int);
 int cFileMan_Read_charPP_int(char *, int *, int);
-char * func_0036DD80(char *);
+char * cFileMan_GetBuffer(char *);
 int cFileMan_Close(char *);
 int cFileMan_Open(char *);
 void* cFileMan_dtor(void*, short);
@@ -217,7 +217,7 @@ int cSFOini_Load(int arg0) {
     if (D_00543668 == 0) {
         cFileMan_ctor_charP_cFileIOP_bool(sp10, arg0, 0, 0);
         if (!(cFileMan_Open(sp10) & 0xFF)) {
-            D_00543660 = F_(func_0036DD80(sp10), 0x2C, int);
+            D_00543660 = F_(cFileMan_GetBuffer(sp10), 0x2C, int);
             D_00543658 = 0;
             cFileMan_Read_charPP_int(sp10, &D_00543658, 0);
             cFileMan_Close(sp10);

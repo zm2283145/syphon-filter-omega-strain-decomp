@@ -1,18 +1,18 @@
 #include "types.h"
 extern char SpecFxTable[];
 extern char tLoadRec_ctor[];
-extern char Script_FogMyanmar[], Script_SmokeToronto3[], Script_RainTokyo[], Script_RainLorelei[];
-extern char Script_SnowBelarus2[], Script_AtmosphericEffect[], Script_AtmosphericEffect_2[];
-extern char Script_Wind[], Script_Shatter[], Script_SpawnParticle[], Script_SpawnLight[];
-extern char D_00493880[], D_00493888[], D_00493890[];
-extern char D_004A6C38[], D_004A6C58[], D_004A6C68[], D_004A6C78[];
+extern char Script_FogMyanmar[]; extern char Script_SmokeToronto3[]; extern char Script_RainTokyo[]; extern char Script_RainLorelei[];
+extern char Script_SnowBelarus2[]; extern char Script_AtmosphericEffect[]; extern char Script_AtmosphericEffect_2[];
+extern char Script_Wind[]; extern char Script_Shatter[]; extern char Script_SpawnParticle[]; extern char Script_SpawnLight[];
+extern char D_00493880[]; extern char D_00493888[]; extern char D_00493890[];
+extern char D_004A6C38[]; extern char D_004A6C58[]; extern char D_004A6C68[]; extern char D_004A6C78[];
 extern char D_0048AD90[];
-extern int D_004F7B98, D_004F7BA0, D_004F7BA8, D_004F7BB0, D_004F7BB8, D_004F7BC0, D_004F7BC8;
-extern int D_004F7BD0, D_004F7BD8, D_004F7BE0, D_004F7BF8, D_004F7C10, D_004F7C18, D_004F7C20;
+extern int D_004F7B98; extern int D_004F7BA0; extern int D_004F7BA8; extern int D_004F7BB0; extern int D_004F7BB8; extern int D_004F7BC0; extern int D_004F7BC8;
+extern int D_004F7BD0; extern int D_004F7BD8; extern int D_004F7BE0; extern int D_004F7BF8; extern int D_004F7C10; extern int D_004F7C18; extern int D_004F7C20;
 extern char* D_004F7BE8;
 extern char* D_004F7C00;
-extern char D_004F7BF0[], D_004F7C08[];
-extern char cNetSpawnParticleMsg_NetReceive[], cNetSpawnLightMsg_NetReceive[];
+extern char D_004F7BF0[]; extern char D_004F7C08[];
+extern char cNetSpawnParticleMsg_NetReceive[]; extern char cNetSpawnLightMsg_NetReceive[];
 extern signed char D_004EA0C8;
 extern char* g_LosCheckService;
 extern int __construct_array();

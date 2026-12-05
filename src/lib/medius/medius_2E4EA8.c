@@ -7,14 +7,14 @@ extern int NetDisablePingIPs(void);
 extern int NetGetConnInfo(unsigned int, void**);
 extern int NetIDisconnect(int);
 int __attribute__((weak, section(".dtors_drop"))) NetIFreeAllObjects(void) { return 0; }
-extern int NetFreeAllClients(void), NetFreeClientPointers(void), rt_parse_shutdown(void);
+extern int NetFreeAllClients(void); extern int NetFreeClientPointers(void); extern int rt_parse_shutdown(void);
 extern int NetFreeAllDataStreams(void);
 extern int DmeFree(void *);
 extern int NetDestroyClientInfo(int, int);
 extern int NetDestroyConnInfo(int);
 extern int NetCleanupClientPingInfoArray(void);
 extern int rt_p2p_destroy(int);
-extern int rt_msg_client_shutdown(void), NetStreamMediaShutdown(void);
+extern int rt_msg_client_shutdown(void); extern int NetStreamMediaShutdown(void);
 int NetIClose(void)
 {
     void *p = 0;

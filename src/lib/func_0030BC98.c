@@ -29,12 +29,12 @@ extern char D_004AFAA8[];
 int rt_comm_receive(int a, char* b, unsigned short c, unsigned short* out);
 char* strstr(const char* s, const char* pat);
 char* strncpy(char* d, const char* s, unsigned int n);
-int func_0030B760(char* buf, SsdpRespHdr* r);
+int UPnP_ParseHttpHeader(char* buf, SsdpRespHdr* r);
 int UPnP_ParseXml(int h, char* p, unsigned short n, int z);
 int UPnP_IsParseComplete(int h, unsigned char* done, SsdpCtx* c);
 void rt_time_elapsed(void* timer, unsigned int* out);
 
-int func_0030BC98(SsdpObj* o, unsigned char* done)
+int UPnP_RecvHttpResponse(SsdpObj* o, unsigned char* done)
 {
     unsigned short n;
     unsigned int t;
@@ -67,7 +67,7 @@ int func_0030BC98(SsdpObj* o, unsigned char* done)
             p += 4;
             n -= (unsigned short)(p - o->ctx->buf);
             strncpy(o->ctx->hdr, o->ctx->buf, 0x200);
-            func_0030B760(o->ctx->hdr, &o->ctx->resp);
+            UPnP_ParseHttpHeader(o->ctx->hdr, &o->ctx->resp);
             if (o->ctx->resp.status != 200)
                 return 0xB;
             o->ctx->hdrDone = 1;

@@ -263,13 +263,13 @@ static inline void merge_flush_func_003BF750(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BF750 */
 
-/* merge_units: begin func_003BF760 */
+/* merge_units: begin ColFaceList_TransformAndClip */
 #pragma push /* merge_units */
 #include "vc_copy.h"
 
 typedef struct Mtx { V4 r[4]; } Mtx;
 typedef struct VecE { int cap; int n; } VecE;
-extern void* func_003C0200(VecE* v, int index);
+extern void* std_vector_cCollisionFace_opIndex(VecE* v, int index);
 extern void* cVector_ctor_void(void* p);
 extern V4* cCollisionFace_Vertex(void* base, int i);
 #if 0 /* merge_units */
@@ -278,19 +278,19 @@ extern V4* cVector_opAssign(V4* d, V4* s);
 #define cVector_opAssign(a0, a1) ((V4 *)cVector_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
 
 extern V4 cVector_GetTransformed(V4* vp, Mtx* m);
-extern int func_003C01E0(V4* p, float x);
-extern void func_003BFAB0(void* e, VecE* v, int i, float f, V4* t);
+extern int cVector_YLessEqual(V4* p, float x);
+extern void ColFaceList_ClipFaceAgainstPlane(void* e, VecE* v, int i, float f, V4* t);
 #if 0 /* merge_units */
-extern void func_003BF900(void* e, V4* t);
+extern void cCollisionFace_ProjectAndSetNormal(void* e, V4* t);
 #endif /* merge_units */
-void func_003BF900(); /* merge_units */
+void cCollisionFace_ProjectAndSetNormal(); /* merge_units */
 
 
 #pragma opt_rotateloops off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void func_003BF760(VecE* v, Mtx* mtx, float f) {
+void ColFaceList_TransformAndClip(VecE* v, Mtx* mtx, float f) {
     int i;
     for (i = v->n - 1; i >= 0; i--) {
         Mtx m;
@@ -306,7 +306,7 @@ void func_003BF760(VecE* v, Mtx* mtx, float f) {
         d = &m;
         asm { .set reorder; lq qa, 0x0(mtx); lq qb, 0x10(mtx); sq qa, 0x0(d); lq qa, 0x20(mtx); sq qb, 0x10(d); lq qb, 0x30(mtx); sq qa, 0x20(d); sq qb, 0x30(d) }
         pm = &m;
-        e = func_003C0200(v, i);
+        e = std_vector_cCollisionFace_opIndex(v, i);
         cVector_ctor_void(&t[0]);
         cVector_ctor_void(&t[1]);
         cVector_ctor_void(&t[2]);
@@ -316,26 +316,26 @@ void func_003BF760(VecE* v, Mtx* mtx, float f) {
         cVector_opAssign(&t[1], &r1);
         r2 = cVector_GetTransformed(cCollisionFace_Vertex(e, 2), pm);
         cVector_opAssign(&t[2], &r2);
-        if (func_003C01E0(&t[0], f) || func_003C01E0(&t[1], f) || func_003C01E0(&t[2], f)) {
-            func_003BFAB0(e, v, i, f, t);
+        if (cVector_YLessEqual(&t[0], f) || cVector_YLessEqual(&t[1], f) || cVector_YLessEqual(&t[2], f)) {
+            ColFaceList_ClipFaceAgainstPlane(e, v, i, f, t);
         } else {
-            func_003BF900(e, t);
+            cCollisionFace_ProjectAndSetNormal(e, t);
         }
     }
 }
 #undef cVector_opAssign /* merge_units */
 static inline void merge_flush_func_003BF760(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003BF760 */
+/* merge_units: end ColFaceList_TransformAndClip */
 
-/* merge_units: begin func_003BF900 */
+/* merge_units: begin cCollisionFace_ProjectAndSetNormal */
 #pragma push /* merge_units */
 extern void cVector_opSub(V4* out, V4* a, V4* b);
 extern void cVector_Cross(V4* out, V4* a, V4* b);
 #if 0 /* merge_units */
-extern float func_003BF9E0(V4* p);
+extern float cCollisionFace_GetNormalSign(V4* p);
 #endif /* merge_units */
-float func_003BF9E0(); /* merge_units */
+float cCollisionFace_GetNormalSign(); /* merge_units */
 
 
 extern void cVector_opMul(V4* out, V4* v, float s);
@@ -350,7 +350,7 @@ extern void cCollisionFace_SetUnitNormal(V4* p, V4* v);
 #pragma opt_unroll_loops off
 #pragma opt_rotateloops off
 #pragma opt_strength_reduction off
-void func_003BF900(V4* dst, V4* src) {
+void cCollisionFace_ProjectAndSetNormal(V4* dst, V4* src) {
     V4 a;
     V4 b;
     V4 e;
@@ -367,7 +367,7 @@ void func_003BF900(V4* dst, V4* src) {
     cVector_opSub(&a, &dst[1], &dst[0]);
     cVector_opSub(&b, &dst[2], &dst[0]);
     cVector_Cross(&c, &a, &b);
-    cVector_opMul(&d, &c, func_003BF9E0(dst));
+    cVector_opMul(&d, &c, cCollisionFace_GetNormalSign(dst));
     cVector_ctor_cVectorR(&e, cVector_Normalize_void(&d));
     cCollisionFace_SetUnitNormal(dst, &e);
 }
@@ -375,15 +375,15 @@ void func_003BF900(V4* dst, V4* src) {
 #undef cVector_ctor_cVectorR /* merge_units */
 static inline void merge_flush_func_003BF900(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003BF900 */
+/* merge_units: end cCollisionFace_ProjectAndSetNormal */
 
-/* merge_units: begin func_003BF9E0 */
+/* merge_units: begin cCollisionFace_GetNormalSign */
 #pragma push /* merge_units */
 typedef struct B4Track { char pad[3]; unsigned char type; char pad2[0x14]; int f18; } B4Track;
 typedef struct B4Anim { int f0; B4Track** tracks; } B4Anim;
 typedef struct B4Obj5 { char pad[0x60]; int idx; B4Anim* anim; } B4Obj5;
 extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_5(B4Track*, int*);
-float func_003BF9E0(B4Obj5* p) {
+float cCollisionFace_GetNormalSign(B4Obj5* p) {
     int idx = p->idx;
     B4Track* t = p->anim->tracks[0];
     float* v;
@@ -405,4 +405,4 @@ float func_003BF9E0(B4Obj5* p) {
 }
 static inline void merge_flush_func_003BF9E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003BF9E0 */
+/* merge_units: end cCollisionFace_GetNormalSign */

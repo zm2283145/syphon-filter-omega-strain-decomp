@@ -116,7 +116,7 @@ extern void * const D_004E17C0[];
 extern char D_004DF5C0[];
 void operator_delete(void* allocation);
 void* cFileMan_dtor(void* self, short flags);
-void func_00461DC0(void* self, int flags);
+void std_vector_deleter_tQuip_dtor_461DC0(void* self, int flags);
 #if 0 /* merge_units */
 void* GuiWidget_dtor(void* self, short flags);
 #endif /* merge_units */
@@ -141,7 +141,7 @@ extern "C" O4621A0* GuiEndGameObjectives_dtor_void_2(O4621A0* self, short delete
                     if (a) {
                         if (a) {
                             if (a)
-                                func_00461DC0(a, 0);
+                                std_vector_deleter_tQuip_dtor_461DC0(a, 0);
                         }
                     }
                 }

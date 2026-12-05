@@ -48,10 +48,10 @@ int GuiGameCanvas_IsClass(void* self, const char* name); /* merge_units */
 #define GuiGameCanvas_IsClass(a0, a1) ((void)GuiGameCanvas_IsClass((void *)(a0), (const char *)(a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" void func_00464D20();
+extern "C" void GuiGameCanvas_NextFrame();
 #endif /* merge_units */
 struct O_464D20; /* merge_units */
-void func_00464D20(O_464D20* o, float dt); /* merge_units */
+void GuiGameCanvas_NextFrame(O_464D20* o, float dt); /* merge_units */
 
 extern "C" void GuiGameCanvas_DispatchInput();
 extern "C" void GuiGameCanvas_onMessage();
@@ -72,7 +72,7 @@ extern "C" Vtable2Object* GuiGameCanvas_dtor(Vtable2Object* self, short deleteFl
     }
     return self;
 }
-void * const D_004E1940[28] = { (void*)0x0, (void*)0x0, (void*)GuiGameCanvas_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiCanvas_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiGameCanvas_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiGameCanvas_GetClassName, (void*)GuiGameCanvas_IsClass, (void*)GuiCanvas_Render, (void*)func_00464D20, (void*)GuiCanvas_PushGui, (void*)GuiCanvas_PopGui, (void*)GuiGameCanvas_DispatchInput };
+void * const D_004E1940[28] = { (void*)0x0, (void*)0x0, (void*)GuiGameCanvas_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiCanvas_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiGameCanvas_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiGameCanvas_GetClassName, (void*)GuiGameCanvas_IsClass, (void*)GuiCanvas_Render, (void*)GuiGameCanvas_NextFrame, (void*)GuiCanvas_PushGui, (void*)GuiCanvas_PopGui, (void*)GuiGameCanvas_DispatchInput };
 #undef GuiGameCanvas_GetClassName /* merge_units */
 #undef GuiGameCanvas_IsClass /* merge_units */
 static inline void merge_flush_GuiGameScreen_464C70(void) {} /* merge_units */
@@ -130,7 +130,7 @@ extern void* D_004FFC04;
 extern G_464D20* g_Hud;
 extern P_464D20* g_LocalPlayer;
 int HeadsetSemaphore_GetOwner(void* p);
-int func_004651F0(void);
+int GuiGameCanvas_IsQuickChatAllowed(void);
 void cHeadSet_Record(int v);
 int cDME_GetTime(int v);
 int cGameFrontEnd_IsMessageBoxAwake_void_2(void* p);
@@ -148,11 +148,11 @@ static inline int IsMine_464D20(void)
     return 0;
 }
 
-void func_00464D20(O_464D20* o, float dt)
+void GuiGameCanvas_NextFrame(O_464D20* o, float dt)
 {
     if (g_IsMultiplayer) {
         if (o->b6C) {
-            unsigned char act = func_004651F0();
+            unsigned char act = GuiGameCanvas_IsQuickChatAllowed();
             if (!D_00582B88 || !act) {
                 if (IsMine_464D20()) {
                     cHeadSet_Record(0);
@@ -178,7 +178,7 @@ void func_00464D20(O_464D20* o, float dt)
             }
         } else {
             if (o->b6D) {
-                if (!func_004651F0() || o->f70 < cDME_GetTime(1)) {
+                if (!GuiGameCanvas_IsQuickChatAllowed() || o->f70 < cDME_GetTime(1)) {
                     cHeadSet_Record(0);
                     (*(int*)D_00497BF0) = -1;
                 } else if (!g_LoadoutPending && !cGameFrontEnd_IsMessageBoxAwake_void_2(D_004FFC04) && !g_Hud->b6A9 && !g_Hud->b6A8

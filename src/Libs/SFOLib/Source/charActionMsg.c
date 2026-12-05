@@ -83,8 +83,8 @@ static inline void merge_flush_func_003FF030(void) {} /* merge_units */
 #pragma opt_common_subs off
 typedef struct PkFF140 { int kind, id; unsigned char action, on; } PkFF140;
 typedef struct MsgFF140 { void* vt; char p4[0x20]; int action; unsigned char on; char p29[3]; } MsgFF140;
-extern unsigned char D_005723C8, D_005721D0;
-extern char g_ActorActionMsgClass[], D_004E0840[];
+extern unsigned char D_005723C8; extern unsigned char D_005721D0;
+extern char g_ActorActionMsgClass[]; extern char D_004E0840[];
 void cMessage_ctor_cMessageNameR_messagebaseR(MsgFF140*, void*, PkFF140*);
 void** cNetObj_GetNetSystem(int);
 void QueueMessage_cMessageR_cSystemP_int_int(MsgFF140*, void*, int, int);

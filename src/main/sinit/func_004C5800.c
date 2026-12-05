@@ -1,8 +1,8 @@
 #include "types.h"
 #pragma opt_propagation off
-extern char D_004EA7B0[], D_004EA7A0[], D_004ED9F0[], D_004EDA00[], D_004EDA20[], D_004ED9D8[];
-extern char D_004EE000[], D_004EE130[], D_004EE120[];
-extern char cPathCell_ctor[], cPathCell_dtor[], __arraydtor_cPathCell[], cNodeIndex_ctor[], cNodeIndex_dtor[], cNodeRequest_dtor[], cArray_FixedCapacity_int_64_dtor[], cNode_dtor[];
+extern char D_004EA7B0[]; extern char D_004EA7A0[]; extern char D_004ED9F0[]; extern char D_004EDA00[]; extern char D_004EDA20[]; extern char D_004ED9D8[];
+extern char D_004EE000[]; extern char D_004EE130[]; extern char D_004EE120[];
+extern char cPathCell_ctor[]; extern char cPathCell_dtor[]; extern char __arraydtor_cPathCell[]; extern char cNodeIndex_ctor[]; extern char cNodeIndex_dtor[]; extern char cNodeRequest_dtor[]; extern char cArray_FixedCapacity_int_64_dtor[]; extern char cNode_dtor[];
 extern char* g_NpcRouteMgr;
 extern char* D_004ED9B8;
 extern int D_004EE010;

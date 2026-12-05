@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0030BE60 */
+/* merge_units: begin UPnP_RecvSsdpSearchResponse */
 typedef struct UpnpReq {
     int sock;
     char pad4[4];
@@ -20,7 +20,7 @@ typedef struct UpnpObj {
     UpnpReq *req;
 } UpnpObj;
 extern int rt_comm_receive_from(int sock, void *from, unsigned short *fromlen, char *buf, int size, unsigned short *len);
-extern int func_0030B760(char *resp, char *hdr);
+extern int UPnP_ParseHttpHeader(char *resp, char *hdr);
 extern int rt_time_elapsed(void *timer, unsigned int *ms);
 extern int Libc_Strncmp(const char* a, const char* b, int n);
 extern char D_004AFAB0[];
@@ -29,7 +29,7 @@ extern char D_004AFB18[];
 extern char D_004AFB48[];
 
 /* Polls the UPnP discovery reply; sets *done and returns 0 when the expected service answered. */
-int func_0030BE60(UpnpObj *o, unsigned char *done)
+int UPnP_RecvSsdpSearchResponse(UpnpObj *o, unsigned char *done)
 {
     char from[16];
     unsigned short fromlen = 0;
@@ -44,7 +44,7 @@ int func_0030BE60(UpnpObj *o, unsigned char *done)
     if (len != 0) {
         *done = 1;
         o->req->resp[len] = 0;
-        len = func_0030B760(o->req->resp, o->req->hdr);
+        len = UPnP_ParseHttpHeader(o->req->resp, o->req->hdr);
         if (len == 200) {
             switch (o->req->kind) {
             case 0x20:
@@ -74,7 +74,7 @@ int func_0030BE60(UpnpObj *o, unsigned char *done)
     }
     return 0;
 }
-/* merge_units: end func_0030BE60 */
+/* merge_units: end UPnP_RecvSsdpSearchResponse */
 
 /* merge_units: begin func_0030BFE8 */
 typedef struct Req_30BFE8 {

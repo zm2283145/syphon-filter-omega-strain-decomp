@@ -9,11 +9,11 @@
 #include "npc_auth.h"
 #include "npc_info_rec.h"
 
-/* merge_units: begin func_004344C0 */
+/* merge_units: begin cNPCInfoObject_SetOwnerState */
 #pragma push /* merge_units */
 void cNPCInfoObject_AddPendingOwnership(int self, NpcInfoMsg* m);
 
-void func_004344C0(int self, int key, int v)
+void cNPCInfoObject_SetOwnerState(int self, int key, int v)
 {
     int h;
     NpcInfoMsg m;
@@ -38,7 +38,7 @@ void func_004344C0(int self, int key, int v)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_004344C0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_004344C0 */
+/* merge_units: end cNPCInfoObject_SetOwnerState */
 
 /* merge_units: begin func_00434600 */
 #pragma push /* merge_units */

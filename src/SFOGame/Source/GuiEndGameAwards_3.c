@@ -560,7 +560,7 @@ static inline void merge_flush_func_00460CF0(void) {} /* merge_units */
 /* merge_units: begin func_00460E00 */
 #pragma push /* merge_units */
 int cFileMan_dtor(int, int);                            
-int func_00461DC0(int, int);                            
+int std_vector_deleter_tQuip_dtor_461DC0(int, int);                            
 #if 0 /* merge_units */
 int operator_delete(int);
 #endif /* merge_units */
@@ -574,7 +574,7 @@ int cQuipList_dtor(int arg0, long long arg1) {
             cFileMan_dtor(arg0 + 0x68, -1);
         }
         if ((arg0 != 0) && (arg0 != 0) && (arg0 != 0)) {
-            func_00461DC0(arg0, 0);
+            std_vector_deleter_tQuip_dtor_461DC0(arg0, 0);
         }
         if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
             operator_delete(arg0);

@@ -326,7 +326,7 @@ typedef struct Self_D560 {
 
 extern void* g_WeaponDatabase;
 extern char g_Game[];
-extern char D_004AC2F0[], D_004AC300[], D_004AC310[], D_004AC320[], D_004AC330[], D_004AC340[], D_004AC350[], D_004AC360[];
+extern char D_004AC2F0[]; extern char D_004AC300[]; extern char D_004AC310[]; extern char D_004AC320[]; extern char D_004AC330[]; extern char D_004AC340[]; extern char D_004AC350[]; extern char D_004AC360[];
 
 extern char* std_basic_string_char_char_traits_char_c_str(void* str);
 extern int String_CompareNoCase(const char* a, const char* b);

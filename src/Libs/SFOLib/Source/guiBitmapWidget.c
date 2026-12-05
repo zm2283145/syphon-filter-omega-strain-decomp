@@ -188,7 +188,7 @@ static inline void merge_flush_func_0043C6A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043C6A0 */
 
-/* merge_units: begin func_0043C6B0 */
+/* merge_units: begin Quad_opAssign_43C6B0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 /*
@@ -198,7 +198,7 @@ static inline void merge_flush_func_0043C6A0(void) {} /* merge_units */
  */
 
 
-Quad* func_0043C6B0(Quad* d, Quad* s) {
+Quad* Quad_opAssign_43C6B0(Quad* d, Quad* s) {
     d->a = s->a;
     d->b = s->b;
     d->c = s->c;
@@ -207,7 +207,7 @@ Quad* func_0043C6B0(Quad* d, Quad* s) {
 }
 static inline void merge_flush_func_0043C6B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0043C6B0 */
+/* merge_units: end Quad_opAssign_43C6B0 */
 
 /* merge_units: begin func_0043C6E0 */
 #pragma push /* merge_units */

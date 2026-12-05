@@ -167,7 +167,7 @@ static inline void merge_flush_func_002C7D90(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_002C7D90 */
 
-/* merge_units: begin func_002C7FC0 */
+/* merge_units: begin cGameFrontEnd_FlushLobbyMessages */
 #pragma push /* merge_units */
 extern char* cDME_GetLobby(void);
 extern char g_Game[];
@@ -175,7 +175,7 @@ extern void* cGameSystem_GetAgentData(char* name, int index);
 extern int D_0052FE80;
 extern void* AgentData_GetQueuedLobbyMessage(void* agent, int i);
 extern void SFOLobbyList_Append(void* list, void* item);
-int func_002C7FC0(void)
+int cGameFrontEnd_FlushLobbyMessages(void)
 {
     char* owner = cDME_GetLobby();
     void* agent = cGameSystem_GetAgentData(g_Game, -1);
@@ -193,7 +193,7 @@ int func_002C7FC0(void)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002C7FC0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_002C7FC0 */
+/* merge_units: end cGameFrontEnd_FlushLobbyMessages */
 
 /* merge_units: begin func_002C8090 */
 #pragma push /* merge_units */

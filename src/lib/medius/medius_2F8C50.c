@@ -5,7 +5,7 @@ extern int IsNullRCKey(B2F8C50 *);
 extern E2F8C50 *GetKeyChain(void *, int);
 extern E2F8C50 *NewKeyChain(void);
 extern void AppendKeyChain(void *, E2F8C50 *);
-extern void func_002FB2D8(void *, int);
+extern void rt_memory_allocate_2FB2D8(void *, int);
 extern void RCInitialize(void *, B2F8C50 *);
 int KM_AddSymmetricKey(int id, int key, B2F8C50 *src)
 {
@@ -20,9 +20,9 @@ int KM_AddSymmetricKey(int id, int key, B2F8C50 *src)
         e->key = key;
         AppendKeyChain(p, e);
     }
-    if (e->h18 == 0) func_002FB2D8(&e->h18, 0x40);
-    if (e->h10 == 0) func_002FB2D8(&e->h10, 0x10C);
-    if (e->h14 == 0) func_002FB2D8(&e->h14, 0x10C);
+    if (e->h18 == 0) rt_memory_allocate_2FB2D8(&e->h18, 0x40);
+    if (e->h10 == 0) rt_memory_allocate_2FB2D8(&e->h10, 0x10C);
+    if (e->h14 == 0) rt_memory_allocate_2FB2D8(&e->h14, 0x10C);
     *e->h18 = *src;
     RCInitialize(e->h10, src);
     RCInitialize(e->h14, src);

@@ -7,7 +7,7 @@
 /* headers shared by the blocks below */
 #include "types.h"
 
-/* merge_units: begin func_0042D300 */
+/* merge_units: begin NetObjectMgr_RemoveTransferTimer_42D300 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -18,13 +18,13 @@
 
 extern int NetObjectMgr_RemoveTransferTimer(int);
 
-int func_0042D300(int a0) {
+int NetObjectMgr_RemoveTransferTimer_42D300(int a0) {
     return NetObjectMgr_RemoveTransferTimer(a0);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0042D300(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_0042D300 */
+/* merge_units: end NetObjectMgr_RemoveTransferTimer_42D300 */
 
 /* merge_units: begin func_0042D310 */
 #pragma push /* merge_units */

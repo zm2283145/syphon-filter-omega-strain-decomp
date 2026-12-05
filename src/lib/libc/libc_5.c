@@ -441,7 +441,7 @@ extern void Newlib_MallocUnlock(void *);
 #endif /* merge_units */
 #define Newlib_MallocUnlock(a0) (Newlib_MallocUnlock((a0))) /* merge_units */
 
-extern unsigned long D_00489B68, D_00489B70;
+extern unsigned long D_00489B68; extern unsigned long D_00489B70;
 #if 0 /* merge_units */
 extern void _free_r(void *, void *);
 #endif /* merge_units */

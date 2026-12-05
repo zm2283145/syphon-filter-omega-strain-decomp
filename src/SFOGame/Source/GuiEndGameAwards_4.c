@@ -33,7 +33,7 @@ static inline void merge_flush_func_00460E90(void) {} /* merge_units */
 #include "base_dtor_chain.h"
 
 /* Deleting destructor that runs the base destructor. */
-DEFINE_BASE_DTOR_CHAIN(std_vector_tQuip_dtor, func_00461DC0)
+DEFINE_BASE_DTOR_CHAIN(std_vector_tQuip_dtor, std_vector_deleter_tQuip_dtor_461DC0)
 static inline void merge_flush_func_00460EC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_tQuip_dtor */
@@ -65,9 +65,9 @@ static inline void merge_flush_func_00460F20(void) {} /* merge_units */
 void* cFileMan_dtor(void*, short);                         
 void* GuiWidget_dtor(void*, short);                           
 #if 0 /* merge_units */
-int func_00461DC0(char * , int);
+int std_vector_deleter_tQuip_dtor_461DC0(char * , int);
 #endif /* merge_units */
-#define func_00461DC0(a0, a1) ((int)func_00461DC0((void *)(a0), (short)(a1))) /* merge_units */
+#define std_vector_deleter_tQuip_dtor_461DC0(a0, a1) ((int)std_vector_deleter_tQuip_dtor_461DC0((void *)(a0), (short)(a1))) /* merge_units */
                          
 #if 0 /* merge_units */
 int operator_delete(char **);
@@ -90,7 +90,7 @@ char **GuiEndGameAwards_dtor(char **arg0, short arg1) {
             }
             temp_a0 = (char *)arg0 + 0x350;
             if ((temp_a0 != NULL) && (temp_a0 != NULL) && (temp_a0 != NULL)) {
-                func_00461DC0(temp_a0, 0);
+                std_vector_deleter_tQuip_dtor_461DC0(temp_a0, 0);
             }
         }
         if (((char *)arg0 + 0x1C0) != NULL) {
@@ -105,7 +105,7 @@ char **GuiEndGameAwards_dtor(char **arg0, short arg1) {
     return arg0;
 }
 #pragma pop
-#undef func_00461DC0 /* merge_units */
+#undef std_vector_deleter_tQuip_dtor_461DC0 /* merge_units */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_00460F40(void) {} /* merge_units */
 #pragma pop /* merge_units */

@@ -2,7 +2,7 @@ typedef struct E2BBF98 { int a; int h; int b, c, d, e, f; } E2BBF98;
 typedef struct O2BBF98 { int a, b; } O2BBF98;
 typedef struct R2BBF98 { int a, b, n; O2BBF98 v; } R2BBF98;
 extern E2BBF98 D_00518A08[];
-extern char D_0051AAC0[], D_00518A40[];
+extern char D_0051AAC0[]; extern char D_00518A40[];
 extern int D_0048C09C;
 extern int sceDbcGetConnection(int);
 extern void *memset(void *, int, unsigned int);

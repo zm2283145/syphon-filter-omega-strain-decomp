@@ -209,17 +209,17 @@ char* cFileMan_Read_void(S36DC60* o)
 #pragma pop /* merge_units */
 /* merge_units: end func_0036DC60 */
 
-/* merge_units: begin func_0036DD80 */
+/* merge_units: begin cFileMan_GetBuffer */
 #pragma push /* merge_units */
 typedef struct S36DD80 { unsigned int flags; char pad[0x94]; char* a98; } S36DD80;
-char* func_0036DD80(S36DD80* o)
+char* cFileMan_GetBuffer(S36DD80* o)
 {
     if (o->flags & 2) return o->a98 + 0x80;
     if (o->flags & 1) return o->a98;
     return 0;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_0036DD80 */
+/* merge_units: end cFileMan_GetBuffer */
 
 /* merge_units: begin func_0036DDC0 */
 #pragma push /* merge_units */

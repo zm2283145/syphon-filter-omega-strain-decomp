@@ -137,10 +137,10 @@ int CharMap_Load(Map_FBB0* m, const char* path)
 #pragma pop /* merge_units */
 /* merge_units: end func_0043FBB0 */
 
-/* merge_units: begin func_0043FDD0 */
+/* merge_units: begin CharMap_ctor */
 #pragma push /* merge_units */
 /* Initialize an empty lookup table without touching its inline storage. */
-Lookup43FDD0* func_0043FDD0(Lookup43FDD0* self) {
+Lookup43FDD0* CharMap_ctor(Lookup43FDD0* self) {
     int index;
     self->count = 0;
     for (index = 0; index < 256; index++) {
@@ -149,4 +149,4 @@ Lookup43FDD0* func_0043FDD0(Lookup43FDD0* self) {
     return self;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_0043FDD0 */
+/* merge_units: end CharMap_ctor */

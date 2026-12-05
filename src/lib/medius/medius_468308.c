@@ -1,5 +1,5 @@
 /* same-unit callee stub: weak, in a section the link discards (the real function is defined elsewhere); restores retail delay-slot choices */
-extern int D_00497CC4, D_00598564, D_0059857C;
+extern int D_00497CC4; extern int D_00598564; extern int D_0059857C;
 extern int MediusGetProcessingState(void);
 extern void MediusSetProcessingState(int);
 extern void MediusGetQueuedRequestType(int *);

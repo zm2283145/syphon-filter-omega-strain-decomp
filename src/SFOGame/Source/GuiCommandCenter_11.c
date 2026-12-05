@@ -160,7 +160,7 @@ extern "C" {
 GuiManager*Gui_Canvas();
 #endif /* merge_units */
 #define Gui_Canvas() (Gui_Canvas()) /* merge_units */
-CcNetwork*cDME_GetLobby();int func_00442750(void*,void(*)());void cGameFrontEnd_LobbyCallback();
+CcNetwork*cDME_GetLobby();int SFOLobby_ReturnToLobby(void*,void(*)());void cGameFrontEnd_LobbyCallback();
 void GuiTextWidget_SetText(void*,const char*,int);void GuiWidget_SendMessage(void*,void*,int,int,int);char*nGlobalization_GetString_charP(const char*);int sprintf(char*,const char*,...);const char*cAgentData_GetUserName(int);const char*AgentData_GetRankText(int);int cAgentData_GetClearancePoints(int);int cAgentData_GetLevelPrefix(int,const char*);int cAgentData_IsObjectiveComplete(int,const char*);
 #if 0 /* merge_units */
 void GuiCommandCenter_ValidateMissions(void*);
@@ -190,7 +190,7 @@ extern "C" void GuiCommandCenter_Activate(CcBindings*self){
   unsigned char popup=0;
   int online=D_004FFC04->online,mode=D_004FFC04->mode;
   CcNetwork*net=cDME_GetLobby();
-  if(net){if(net->state!=4&&!func_00442750(net,cGameFrontEnd_LobbyCallback))popup=1;self->screen.unk78=1;}else self->screen.unk78=0;
+  if(net){if(net->state!=4&&!SFOLobby_ReturnToLobby(net,cGameFrontEnd_LobbyCallback))popup=1;self->screen.unk78=1;}else self->screen.unk78=0;
   GuiWidget*w=(GuiWidget*)GuiFindAs(self,D_0048B6F8,D_004A9870);
   if(w){char*s=nGlobalization_GetString_charP(online?D_004AA4A8:D_004AA4B8);GuiTextWidget_SetText(w,s?s:D_004AA288,0);}
   GuiWidget*w2=(GuiWidget*)GuiWidget_FindChild_charP(self,D_0048B708);if(w2){if(online)w2->flags|=2;else w2->flags&=0xfffd;}
@@ -225,7 +225,7 @@ extern "C" void GuiCommandCenter_Activate(CcBindings*self){
 typedef struct V4 { float x, y, z, w; } __attribute__((aligned(16))) V4;
 typedef struct Panel { char pad[0xB0]; V4 c0; V4 c1; V4 c2; } Panel;
 typedef struct Self { char pad[0x10]; int state; char pad2[0x194 - 0x14]; Panel* panel; } Self;
-extern V4 D_00587BA0, D_00587BB0, D_00587BC0;
+extern V4 D_00587BA0; extern V4 D_00587BB0; extern V4 D_00587BC0;
 extern void GuiCommandCenter_ResetGuiState(Self*);
 extern void GuiScreen_Wake(Self*);
 static inline void SetV4(V4* d, V4 s) { d->x = s.x; d->y = s.y; d->z = s.z; d->w = s.w; }

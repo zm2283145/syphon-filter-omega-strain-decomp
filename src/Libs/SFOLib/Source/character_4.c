@@ -78,8 +78,8 @@ typedef struct Pkt {
 /* object id handle built by cObjectId_ctor_uint; 8 bytes gives retail's slot at sp+296 */
 typedef struct Handle { int v; int pad; } Handle;
 
-extern unsigned char D_005723C8, D_005721D0;
-extern char D_004E0100[], D_004E0840[];
+extern unsigned char D_005723C8; extern unsigned char D_005721D0;
+extern char D_004E0100[]; extern char D_004E0840[];
 #if 0 /* merge_units */
 extern void cCharActionMsg_ctor_messagebaseR_int_eParamType(Msg* m, Pkt* p, int a, int b);
 #endif /* merge_units */
@@ -476,7 +476,7 @@ static inline void merge_flush_func_003E4920(void) {} /* merge_units */
 typedef struct V4_003E49B0 { float x, y, z, w; } __attribute__((aligned(16))) V4_003E49B0;
 typedef struct Sub_003E49B0 { V4_003E49B0 v; float f40, f44; unsigned char b48; char p49[7]; } Sub_003E49B0;
 typedef struct Packet { int kind, id; unsigned char a8, a9; char pad[2]; float x, y, z, w; float f1C, f20; unsigned char b24; } Packet;
-typedef struct Msg_003E49B0 { void* vt; char p4[0x20]; int a24; unsigned char a28; char p29[7]; Sub_003E49B0 sub; char p50[0x10]; } Msg_003E49B0;extern char g_ActorActionMsgClass[], D_004E0840[], D_004E0120[];
+typedef struct Msg_003E49B0 { void* vt; char p4[0x20]; int a24; unsigned char a28; char p29[7]; Sub_003E49B0 sub; char p50[0x10]; } Msg_003E49B0;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0120[];
 extern "C" {
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E49B0*, void*, Packet*);
@@ -541,7 +541,7 @@ static inline void merge_flush_func_003E49B0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4AF0{int kind,id;unsigned char action,on;char pad[2];int a,b;float time;unsigned char enabled;}Packet_003E4AF0;
-typedef struct Msg_003E4AF0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;float time;unsigned char enabled;char p39[3];}Msg_003E4AF0;extern char g_ActorActionMsgClass[],D_004E0840[],D_004E0160[];
+typedef struct Msg_003E4AF0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;float time;unsigned char enabled;char p39[3];}Msg_003E4AF0;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0160[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4AF0*,void*,Packet_003E4AF0*);
 #endif /* merge_units */
@@ -589,7 +589,7 @@ static inline void merge_flush_func_003E4AF0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4BE0{int kind,id;unsigned char action,on;char pad[2];int a,b;}Packet_003E4BE0;
-typedef struct Msg_003E4BE0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4BE0;extern char g_ActorActionMsgClass[],D_004E0840[],D_004E0180[];
+typedef struct Msg_003E4BE0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4BE0;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0180[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4BE0*,void*,Packet_003E4BE0*);
 #endif /* merge_units */
@@ -637,7 +637,7 @@ static inline void merge_flush_func_003E4BE0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4CC0{int kind,id;unsigned char action,on;char pad[2];int a,b;}Packet_003E4CC0;
-typedef struct Msg_003E4CC0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4CC0;extern char g_ActorActionMsgClass[],D_004E0840[],D_004E01A0[];
+typedef struct Msg_003E4CC0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4CC0;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E01A0[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4CC0*,void*,Packet_003E4CC0*);
 #endif /* merge_units */
@@ -686,7 +686,7 @@ static inline void merge_flush_func_003E4CC0(void) {} /* merge_units */
 #pragma opt_common_subs off
 typedef struct V4Local{float x,y,z,w;}V4Local;
 typedef struct Packet_003E4DA0{int kind,id;unsigned char action,on;char pad[2];V4Local vec;}Packet_003E4DA0;
-typedef struct Msg_003E4DA0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];char p2c[4];V4Local vec;char p40[8];}Msg_003E4DA0;extern char g_ActorActionMsgClass[],D_004E0840[],D_004E0140[];
+typedef struct Msg_003E4DA0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];char p2c[4];V4Local vec;char p40[8];}Msg_003E4DA0;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E0140[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4DA0*,void*,Packet_003E4DA0*);
 #endif /* merge_units */
@@ -736,7 +736,7 @@ static inline void merge_flush_func_003E4DA0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4E90{int kind,id;unsigned char action,on;char pad[2];float a;int b;}Packet_003E4E90;
-typedef struct Msg_003E4E90{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];float a;int b;char p34[4];}Msg_003E4E90;extern char g_ActorActionMsgClass[],D_004E0840[],D_004E01C0[];
+typedef struct Msg_003E4E90{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];float a;int b;char p34[4];}Msg_003E4E90;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E01C0[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4E90*,void*,Packet_003E4E90*);
 #endif /* merge_units */
@@ -784,7 +784,7 @@ static inline void merge_flush_func_003E4E90(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4F70{int kind,id;unsigned char action,on;char pad[2];float a;int b;}Packet_003E4F70;
-typedef struct Msg_003E4F70{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4F70;extern char g_ActorActionMsgClass[],D_004E0840[],D_004E01E0[];
+typedef struct Msg_003E4F70{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4F70;extern char g_ActorActionMsgClass[]; extern char D_004E0840[]; extern char D_004E01E0[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4F70*,void*,Packet_003E4F70*);
 #endif /* merge_units */

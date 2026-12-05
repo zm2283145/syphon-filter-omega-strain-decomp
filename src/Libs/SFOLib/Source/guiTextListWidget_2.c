@@ -576,7 +576,7 @@ static inline void release_entry_buffer(TextListEntryVec* entries)
 }
 
 /* Release allocated entry storage before optional vector deletion. */
-extern "C" TextListEntryVec* func_00421B00(TextListEntryVec* self, short deleteFlag)
+extern "C" TextListEntryVec* TextListEntryVec_dtor_421B00(TextListEntryVec* self, short deleteFlag)
 {
     if (self) {
         release_entry_buffer(self);
@@ -774,7 +774,7 @@ static inline void release_base(TextListEntryVec* entries)
 }
 
 /* Release the entry buffer through both base layers before optional deletion. */
-extern "C" TextListEntryVec* func_00421E20(TextListEntryVec* self, short deleteFlag)
+extern "C" TextListEntryVec* TextListEntryVec_dtor_421E20(TextListEntryVec* self, short deleteFlag)
 {
     if (self) {
         release_base(self);

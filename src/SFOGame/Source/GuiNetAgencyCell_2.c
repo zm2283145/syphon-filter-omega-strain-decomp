@@ -169,7 +169,7 @@ void* GuiWidget_FindChild_charP(S_002AFDC0* self, char* name);
 #endif /* merge_units */
 #define GuiWidget_FindChild_charP(a0, a1) (GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */
 
-void func_0041C0D0(W_002AFDC0* w, int a);
+void GuiTextWidget_SetStateRecursive(W_002AFDC0* w, int a);
 }
 static inline W_002AFDC0* FindAs_002AFDC0(S_002AFDC0* self, char* name, char* type)
 {
@@ -184,7 +184,7 @@ extern "C" void GuiNetAgencyCell_onAdd(S_002AFDC0* self)
     self->p16C = FindAs_002AFDC0(self, *(char**)dat_0048BCE8, D_004A9870);
     self->p160 = FindAs_002AFDC0(self, D_0048BCF8, D_004A7520);
     if (self->p160)
-        func_0041C0D0(self->p160, 1);
+        GuiTextWidget_SetStateRecursive(self->p160, 1);
 }
 #undef GuiWidget_FindChild_charP /* merge_units */
 static inline void merge_flush_func_002AFDC0(void) {} /* merge_units */

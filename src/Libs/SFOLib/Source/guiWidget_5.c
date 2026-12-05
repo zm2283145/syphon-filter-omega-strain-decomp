@@ -154,12 +154,12 @@ extern "C" TraversalWidget* GuiWidget_dtor(TraversalWidget* self, short deleteFl
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F370 */
 
-/* merge_units: begin func_0041F5B0 */
+/* merge_units: begin GuiWidget_ChildList_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 extern "C" {
-void func_00135C90(ChildList* list, int flags);
+void cLList_voidPtr_dtor(ChildList* list, int flags);
 void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(ChildIterator* result, ChildList* list,
                           ChildIterator* first, ChildIterator* last);
 }
@@ -167,7 +167,7 @@ void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(ChildIterator* resul
 static inline void destroy_list_base(ChildList* list)
 {
     if (list)
-        func_00135C90(list, 0);
+        cLList_voidPtr_dtor(list, 0);
 }
 
 static inline void erase_all(ChildList* list)
@@ -183,7 +183,7 @@ static inline void erase_all(ChildList* list)
 }
 
 /* Destroy the child-list base and optionally release its allocation. */
-extern "C" ChildList* func_0041F5B0(ChildList* self, short deleteFlag)
+extern "C" ChildList* GuiWidget_ChildList_dtor(ChildList* self, short deleteFlag)
 {
     if (self) {
         destroy_list_base(self);
@@ -194,7 +194,7 @@ extern "C" ChildList* func_0041F5B0(ChildList* self, short deleteFlag)
 }
 
 /* Erase the full list up to its embedded sentinel before optional deletion. */
-extern "C" ChildList* func_0041F610(ChildList* self, short deleteFlag)
+extern "C" ChildList* GuiWidget_ChildListDeleter_dtor(ChildList* self, short deleteFlag)
 {
     if (self) {
         erase_all(self);
@@ -204,7 +204,7 @@ extern "C" ChildList* func_0041F610(ChildList* self, short deleteFlag)
     return self;
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_0041F5B0 */
+/* merge_units: end GuiWidget_ChildList_dtor */
 
 /* merge_units: begin func_0041F690 */
 #pragma push /* merge_units */

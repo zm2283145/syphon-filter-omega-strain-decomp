@@ -216,7 +216,7 @@ static inline void merge_flush_func_0042BB50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042BB50 */
 
-/* merge_units: begin func_0042BF90 */
+/* merge_units: begin nellymoser_ResetState */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -244,7 +244,7 @@ extern char D_00582650;
 
 
 /* Clears three flags and three counters. */
-void func_0042BF90(void) {
+void nellymoser_ResetState(void) {
     D_00582630 = 0;
     D_00582640 = 0;
     D_00582650 = 0;
@@ -257,7 +257,7 @@ void func_0042BF90(void) {
 #undef D_00582650 /* merge_units */
 static inline void merge_flush_func_0042BF90(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0042BF90 */
+/* merge_units: end nellymoser_ResetState */
 
 /* merge_units: begin func_0042BFD0 */
 #pragma push /* merge_units */

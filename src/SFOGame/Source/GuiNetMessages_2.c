@@ -33,7 +33,7 @@ extern void std_basic_string_char_char_traits_char_ctor_charP(S346*, char*);
 void std_basic_string_char_char_traits_char_ctor_charP(void*, char*); /* merge_units */
 #define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */
 
-extern void func_003FD740(S346*);
+extern void globalization_Utf8ToLocal_String(S346*);
 #if 0 /* merge_units */
 extern char* std_basic_string_char_char_traits_char_c_str(S346*);
 #endif /* merge_units */
@@ -86,7 +86,7 @@ extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
             GuiTextWidget_SetText(self->wa0, buf, 0);
         } else if (info->type == 10) {
             std_basic_string_char_char_traits_char_ctor_charP(&s, info->text);
-            func_003FD740(&s);
+            globalization_Utf8ToLocal_String(&s);
             GuiTextWidget_SetText(self->wa0, std_basic_string_char_char_traits_char_c_str(&s), 0);
             String_Dtor(&s, 0);
         } else {
@@ -583,9 +583,9 @@ static inline void merge_flush_func_00347B40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00347B40 */
 
-/* merge_units: begin func_00348500 */
+/* merge_units: begin Quad_opAssign_348500 */
 #pragma push /* merge_units */
-Quad* func_00348500(Quad* d, Quad* s) {
+Quad* Quad_opAssign_348500(Quad* d, Quad* s) {
     d->a = s->a;
     d->b = s->b;
     d->c = s->c;
@@ -594,7 +594,7 @@ Quad* func_00348500(Quad* d, Quad* s) {
 }
 static inline void merge_flush_func_00348500(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00348500 */
+/* merge_units: end Quad_opAssign_348500 */
 
 /* merge_units: begin func_00348530 */
 #pragma push /* merge_units */

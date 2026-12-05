@@ -118,8 +118,8 @@ int rt_p2p_find_backlog_connection(UpnpObj_003055E8 *o, PeerInfo *in, PeerOut *o
 
 /* merge_units: begin func_003057F8 */
 extern unsigned char D_004912E8;
-extern int D_004912EC, D_004912F0, D_004912F4, D_004912F8;
-extern unsigned int D_00529808, D_0052980C;
+extern int D_004912EC; extern int D_004912F0; extern int D_004912F4; extern int D_004912F8;
+extern unsigned int D_00529808; extern unsigned int D_0052980C;
 extern unsigned int D_00529810;
 extern int rt_memory_allocate_init_zero(void *pp, unsigned long n);
 
@@ -144,7 +144,7 @@ int rt_parse_initialize(unsigned int n, unsigned int a, unsigned int b)
 /* merge_units: end func_003057F8 */
 
 /* merge_units: begin func_00305908 */
-extern int D_004912F4, D_004912F0, D_004912EC, D_004912F8;
+extern int D_004912F4; extern int D_004912F0; extern int D_004912EC; extern int D_004912F8;
 extern int rt_memory_free(int *pp);
 int rt_parse_shutdown(void)
 {

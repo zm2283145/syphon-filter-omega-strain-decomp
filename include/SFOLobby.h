@@ -256,7 +256,7 @@ typedef struct SFOLobby {
     char pad017D[0x180 - 0x17D];
     int connHandle;                         /* 0x180 connection handle from the connect callback SFOLobby_Callback_MediusConnect; -1 = none */
     int gotConnect;                         /* 0x184 set when SFOLobby_Callback_MediusConnect fires */
-    int gotReply188;                        /* 0x188 func_00445F40 */
+    int gotReply188;                        /* 0x188 SFOLobby_Callback_SetLocalizationParams */
     int gotLogin;                           /* 0x18C login reply SFOLobby_Callback_AccountLogin */
     int gotReply190;                        /* 0x190 SFOLobby_Callback_AccountLogout */
     int gotReply194;                        /* 0x194 */
@@ -282,13 +282,13 @@ typedef struct SFOLobby {
     int gotReply200;                        /* 0x200 SFOLobby_Callback_ChannelInfo (reply1BCC) */
     int gotMyIp;                            /* 0x204 SFOLobby_Callback_GetMyIP */
     int gotReply208;                        /* 0x208 SFOLobby_Callback_UpdateStats */
-    int gotReply20C;                        /* 0x20C func_00446B40 (reply1D08) */
+    int gotReply20C;                        /* 0x20C SFOLobby_Callback_GetGameInfo (reply1D08) */
     int gotReply210;                        /* 0x210 */
     char pad0214[0x21C - 0x214];
     int gotReply21C;                        /* 0x21C */
     char pad0220[0x22C - 0x220];
     int gotReply22C;                        /* 0x22C SFOLobby_Callback_GetBuddyInvitations */
-    int gotReply230;                        /* 0x230 func_004466B0 */
+    int gotReply230;                        /* 0x230 SFOLobby_Callback_BuddyGetPermission */
     char pad0234[0x238 - 0x234];
     int gotReply238;                        /* 0x238 SFOLobby_Callback_RemoveFromBuddyList */
     char pad023C[0x240 - 0x23C];
@@ -298,7 +298,7 @@ typedef struct SFOLobby {
     LobbyLoginReply loginReply;             /* 0x250 */
     LobbyIdReply reply314;                  /* 0x314 */
     char pad0334[0x34C - 0x334];
-    int reply188Status;                     /* 0x34C checked by func_0044D3D0 */
+    int reply188Status;                     /* 0x34C checked by SFOLobby_SetLocalizationParams */
     LobbyReply reply350;                    /* 0x350 0x30-byte reply */
     char pad036C[0x380 - 0x36C];
     LobbyReply reply380;                    /* 0x380 */

@@ -12,11 +12,11 @@ typedef struct Ev_4650C0 { unsigned short type; unsigned short b2; char pad4[2];
 typedef struct O_4650C0 { char pad[0x6C]; unsigned char b6C; } O_4650C0;
 extern "C" {
 #if 0 /* merge_units */
-unsigned char func_004651F0(O_4650C0* o);
+unsigned char GuiGameCanvas_IsQuickChatAllowed(O_4650C0* o);
 #endif /* merge_units */
 struct O_4651F0; /* merge_units */
-unsigned char func_004651F0(O_4651F0* o); /* merge_units */
-#define func_004651F0(a0) (func_004651F0((O_4651F0 *)(a0))) /* merge_units */
+unsigned char GuiGameCanvas_IsQuickChatAllowed(O_4651F0* o); /* merge_units */
+#define GuiGameCanvas_IsQuickChatAllowed(a0) (GuiGameCanvas_IsQuickChatAllowed((O_4651F0 *)(a0))) /* merge_units */
 
 void GuiCommonCanvas_ProcessInputEvent(O_4650C0* o, Ev_4650C0* e);
 void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e);
@@ -30,19 +30,19 @@ static inline bool Btn2_4650C0(Ev_4650C0* e, int b) { return Down2_4650C0(e) && 
 extern "C" void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e)
 {
     if (!Btn_4650C0(e, 0x200)) {
-        if (Btn2_4650C0(e, 0x1000) && func_004651F0(o) && e->f12 == 0) {
+        if (Btn2_4650C0(e, 0x1000) && GuiGameCanvas_IsQuickChatAllowed(o) && e->f12 == 0) {
             if (Plain2_4650C0(e)) o->b6C = 1;
             else o->b6C = 0;
         }
     }
     GuiCommonCanvas_ProcessInputEvent(o, e);
 }
-#undef func_004651F0 /* merge_units */
+#undef GuiGameCanvas_IsQuickChatAllowed /* merge_units */
 static inline void merge_flush_GuiGameScreen_4650C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiGameScreen_4650C0 */
 
-/* merge_units: begin func_004651F0 */
+/* merge_units: begin GuiGameCanvas_IsQuickChatAllowed */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct VO_4651F0 {
@@ -71,7 +71,7 @@ int GuiGameScreen_IsChooseMenuActive(void* p);
 M_4651F0* Gui_Canvas(void);
 }
 static inline bool NotBusy(void) { return !g_Hud->b6AA && !GuiGameScreen_IsChooseMenuActive(g_Hud->f6A4); }
-extern "C" unsigned char func_004651F0(O_4651F0* o)
+extern "C" unsigned char GuiGameCanvas_IsQuickChatAllowed(O_4651F0* o)
 {
     unsigned char r;
     M_4651F0* m = Gui_Canvas();
@@ -99,13 +99,13 @@ extern "C" unsigned char func_004651F0(O_4651F0* o)
 }
 static inline void merge_flush_func_004651F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_004651F0 */
+/* merge_units: end GuiGameCanvas_IsQuickChatAllowed */
 
 /* merge_units: begin func_004653B0 */
 #pragma push /* merge_units */
 extern char g_Game[];
 extern unsigned char D_00572400;
-extern char D_00587310[], D_005874B0[], D_00587650[], D_005877F0[], D_00587990[];
+extern char D_00587310[]; extern char D_005874B0[]; extern char D_00587650[]; extern char D_005877F0[]; extern char D_00587990[];
 void cGameSystem_Restart(void*, int);
 extern int PlayGuiSound(void*, void*);
 extern int StopGuiSound(void*, void*);

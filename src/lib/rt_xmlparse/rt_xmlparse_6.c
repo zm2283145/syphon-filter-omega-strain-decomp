@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00312A90 */
+/* merge_units: begin RtXml_WalkTree */
 extern char D_004B0DE0[];
 extern char D_004B0E18[];
 extern char D_004B0F38[];
@@ -44,7 +44,7 @@ int RtXml_NodeStackPush(void*, void*); /* merge_units */
         return rc; \
     }
 
-int func_00312A90(Ctx312A90 *c)
+int RtXml_WalkTree(Ctx312A90 *c)
 {
     Node312A90 *node = 0;
     Node312A90 *prev = 0;
@@ -93,9 +93,9 @@ int func_00312A90(Ctx312A90 *c)
 }
 #undef RtXml_NodeStackPop /* merge_units */
 #undef RtXml_NodeStackPush /* merge_units */
-/* merge_units: end func_00312A90 */
+/* merge_units: end RtXml_WalkTree */
 
-/* merge_units: begin func_00312E28 */
+/* merge_units: begin RtXml_FreeTree */
 typedef struct Node312E28 { char pad[0x10C]; void **arr; unsigned int n; } Node312E28;
 typedef struct Ctx312E28 { char pad0[0x8008]; Node312E28 *doc; } Ctx312E28;
 #if 0 /* merge_units */
@@ -111,7 +111,7 @@ extern int RtXml_NodeStackPush(Ctx312E28 *c, void *item);
 
 
 extern int RtXml_FreeNode(Ctx312E28 *c);
-int func_00312E28(Ctx312E28 *c)
+int RtXml_FreeTree(Ctx312E28 *c)
 {
     Node312E28 *node = 0;
     Node312E28 *prev = 0;
@@ -152,10 +152,10 @@ int func_00312E28(Ctx312E28 *c)
 }
 #undef RtXml_NodeStackPop /* merge_units */
 #undef RtXml_NodeStackPush /* merge_units */
-/* merge_units: end func_00312E28 */
+/* merge_units: end RtXml_FreeTree */
 
 /* merge_units: begin RtXml_AllocNode */
-extern char D_004B0DE0[], D_004B0E18[], D_004B11C0[];
+extern char D_004B0DE0[]; extern char D_004B0E18[]; extern char D_004B11C0[];
 #if 0 /* merge_units */
 extern void printf(const char *fmt, const char *file, int line, const char *msg);
 #endif /* merge_units */

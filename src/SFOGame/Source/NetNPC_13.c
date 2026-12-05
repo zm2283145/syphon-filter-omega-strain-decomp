@@ -192,7 +192,7 @@ extern void* cMessage_dtor(void* m, short flags);
 extern int cWeapon_IsFullyAutomatic(void*);
 extern void cAITarget_Activate(void*);
 extern void cPathNavigator_Activate(void*);
-extern void func_0014FC60(Self*);
+extern void cNPC_ResetBurstCount(Self*);
 extern void cPathNavigator_Request_int_int_cVectorP(void*, int, int, void*);
 }
 /* bool-returning wrapper keeps the sltu/xori + beqz form */
@@ -263,7 +263,7 @@ extern "C" void cNetNPC_Activate(Self* self)
             self->x84 = 0;
             cAITarget_Activate(self->x1AC);
             cPathNavigator_Activate(self->x1B0);
-            func_0014FC60(self);
+            cNPC_ResetBurstCount(self);
             if (self->bf1) {
                 if (self->x20C >= 0) {
                     cPathNavigator_Request_int_int_cVectorP(self->x1B0, self->x208, self->x20C, 0);

@@ -1,5 +1,38 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Declaration splitting, pointer-cast fallback and 128 names (split1)
+
+A full rescan (lookahead 3) retains **29 more reductions: 4,254 -> 4,225
+units** (713 fewer than the original 4,938), from 12 accepted groups, all
+in libraries: libkernl -12, libinsck -7, libmpeg -7, medius -3. No module
+became complete; the inventory still reports 88 complete modules and no
+required moves.
+
+Shared declaration cleanup: many remaining "conflicting types" blockers came
+from file-scope declarations with several declarators
+(`extern int WaitSema(int),SignalSema(int);`), which the merger cannot pin
+or replace with a call macro one name at a time. **273 such declarations in
+102 files** were split into one declaration per statement on the same line,
+so line numbers (and debug line info) are unchanged.
+
+Merger change (`tools/merge_units.py`, see `docs/merge_units.md`): when no
+call macro is possible (another number of parameters) and a C block does
+not define the function itself, its calls now go through
+`#define f ((ret (*)(params))f)`, a cast to the block's own prototype, and
+the macro is undefined at the end of the block. Calls keep their argument
+count and codegen.
+
+Names recovered: **128** more `func_XXXXXXXX` functions (round 7; 133
+proposed, the 5 in `src/lib/mc2fat/mc2fat.c` were dropped because renaming
+them changed MWCC scheduling) were renamed in `src`/`include` and
+`config/symbol_addrs.txt`.
+
+Verification: clean build. The final image retains retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; all
+**14,348 functions and 3,660,472 code bytes** match, data stays **339,640 /
+339,664**. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/split1/`.
+
 ## Struct tagging, 236 names and 86 more merges (tagn)
 
 A full rescan (lookahead 3) retains **86 more reductions: 4,340 -> 4,254

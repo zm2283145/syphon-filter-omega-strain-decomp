@@ -11,9 +11,9 @@
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
 typedef struct VP { V4 a; V4 b; } VP;
 
-extern char D_004DA470[], D_004DA580[], D_004DAD90[], D_004DAD70[], D_004DA440[], D_004DA410[], D_004DA3E0[], D_004DA2F0[];
+extern char D_004DA470[]; extern char D_004DA580[]; extern char D_004DAD90[]; extern char D_004DAD70[]; extern char D_004DA440[]; extern char D_004DA410[]; extern char D_004DA3E0[]; extern char D_004DA2F0[];
 extern char g_IdentityMatrix[];
-extern float D_0048A158, D_0048A160;
+extern float D_0048A158; extern float D_0048A160;
 extern float D_004A3FC8;
 extern signed char D_004E1D80;
 extern VP D_00497F00;
@@ -27,7 +27,7 @@ void cQuaternion_ctor_void(void*);
 void cArray_cVector_ctor(void*);
 V4 cVector_Get0001(void);
 void func_0017F8B0(void*);
-float func_0017F860(float);
+float gameCamera_ConvertFov(float);
 V4 cQuaternion_GetIdentity(void);
 void cQuaternion_ctor_cQuaternionR(void*, V4*);
 V4 cQuaternion_GetZero(void);
@@ -98,7 +98,7 @@ static inline void Fov_Init(char* m0)
     cCollisionRoutine_cBox_ctor(m);
     F(void*, m, 0) = D_004DAD70;
     F(unsigned char, m, 4) = 0;
-    F(float, m, 8) = func_0017F860(D_004A3FC8);
+    F(float, m, 8) = gameCamera_ConvertFov(D_004A3FC8);
     q = cQuaternion_GetIdentity();
     cQuaternion_ctor_cQuaternionR(m + 0x10, &q);
     F(int, m, 0x20) = 0;

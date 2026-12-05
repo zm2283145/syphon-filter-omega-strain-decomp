@@ -147,7 +147,7 @@ static inline void merge_flush_func_00288E90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00288E90 */
 
-/* merge_units: begin func_002891D0 */
+/* merge_units: begin GuiAccountLogin_SaveDone */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct Str_002891D0 { char d[0x10]; };
@@ -185,7 +185,7 @@ void GuiTextWidget_SetText(void* w, char* s, int a);
 
 void cGameFrontEnd_LobbyStopAccountScreen(void* ui);
 void cGameFrontEnd_LobbyCallback(void);
-int func_00442750(void* g, void* cb);
+int SFOLobby_ReturnToLobby(void* g, void* cb);
 #if 0 /* merge_units */
 char* GuiLobbyScreen_GetLobbyString(S_002891D0* self, int a, int b, int c, int d, int e);
 #endif /* merge_units */
@@ -222,7 +222,7 @@ Pg_002891D0* GuiManager_FindOpenGui(void* a, char* b);
 Ui_002891D0* Gui_Canvas(void);
 void GuiWidget_SendMessage(void* a, void* b, int c, int d, int e);
 }
-extern "C" void func_002891D0(S_002891D0* self)
+extern "C" void GuiAccountLogin_SaveDone(S_002891D0* self)
 {
     void* g;
     unsigned char ok;
@@ -239,7 +239,7 @@ extern "C" void func_002891D0(S_002891D0* self)
         return;
     ok = 1;
     cGameFrontEnd_LobbyStopAccountScreen(D_004FFC04);
-    if (!func_00442750(g, (void*)cGameFrontEnd_LobbyCallback)) {
+    if (!SFOLobby_ReturnToLobby(g, (void*)cGameFrontEnd_LobbyCallback)) {
         Str_002891D0 a;
         Str_002891D0 b;
         std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0x1F, 0, 0, 0, 0));
@@ -282,4 +282,4 @@ extern "C" void func_002891D0(S_002891D0* self)
 #undef String_Dtor /* merge_units */
 static inline void merge_flush_func_002891D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_002891D0 */
+/* merge_units: end GuiAccountLogin_SaveDone */

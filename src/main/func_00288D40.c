@@ -7,7 +7,7 @@
 extern "C" {
 extern "C" void GuiAccountLogin_IsClass();
 extern "C" void GuiAccountLogin_GetClassName();
-extern "C" void func_002891D0();
+extern "C" void GuiAccountLogin_SaveDone();
 extern "C" void GuiAccountLogin_onInput();
 extern "C" void GuiAccountLogin_onMessage();
 extern "C" void GuiAccountLogin_Deactivate();
@@ -42,4 +42,4 @@ extern "C" VtableObject* GuiAccountLogin_dtor(VtableObject* self, short deleteFl
     }
     return self;
 }
-void * const D_004DD120[28] = { (void*)0x0, (void*)0x0, (void*)GuiAccountLogin_dtor, (void*)GuiAccountLogin_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiAccountLogin_Wake, (void*)GuiScreen_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiAccountLogin_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiLobbyScreen_onAdvanceTime, (void*)GuiAccountLogin_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiAccountLogin_GetClassName, (void*)GuiAccountLogin_IsClass, (void*)func_002891D0, (void*)GuiScreen_PollLobby, (void*)GuiAccountLogin_Activate, (void*)GuiAccountLogin_Deactivate, (void*)0x0 };
+void * const D_004DD120[28] = { (void*)0x0, (void*)0x0, (void*)GuiAccountLogin_dtor, (void*)GuiAccountLogin_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiAccountLogin_Wake, (void*)GuiScreen_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiAccountLogin_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiLobbyScreen_onAdvanceTime, (void*)GuiAccountLogin_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiAccountLogin_GetClassName, (void*)GuiAccountLogin_IsClass, (void*)GuiAccountLogin_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiAccountLogin_Activate, (void*)GuiAccountLogin_Deactivate, (void*)0x0 };

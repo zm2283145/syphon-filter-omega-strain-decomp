@@ -687,8 +687,8 @@ void PathObj_GetPoint(PathObj* o, V* out, int i);
 void cMatrix_Copy_InvertRotTrans(M* out, M* in);
 Qt* std_vector_cQuaternion_opIndex_uint(Arr* v, int i);
 int cArray_cQuaternion_Size(Arr* v);
-float* func_002181E0(Arr* v, int i);
-int func_002181F0(Arr* v);
+float* SegVec_opIndex_2181E0(Arr* v, int i);
+int SegVec_Size_2181F0(Arr* v);
 void cPathedGOBJ_TransformAttached(PathObj* o, M m, int f);
 M cPathedGOBJ_GetAdjustedRot(PathObj* o, int a, int b, float t);
 }
@@ -742,8 +742,8 @@ static inline float* SegAt(PathObj* o, int idx)
 {
     int i = Clamp0(idx);
     float* q;
-    if (i < func_002181F0(&o->segs)) q = func_002181E0(&o->segs, i);
-    else q = func_002181E0(&o->segs, func_002181F0(&o->segs) - 1);
+    if (i < SegVec_Size_2181F0(&o->segs)) q = SegVec_opIndex_2181E0(&o->segs, i);
+    else q = SegVec_opIndex_2181E0(&o->segs, SegVec_Size_2181F0(&o->segs) - 1);
     return q;
 }
 

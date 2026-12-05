@@ -180,10 +180,10 @@ extern void GuiWidget_ctor(Widget0032D2A0* w);
 extern void std_vector_GuiWidgetPtr_ctor(List0032D2A0* list);
 extern void std_vector_int_ctor_void(List0032D2A0* list);
 extern unsigned char D_004926B8;
-extern char D_00491580[], D_004917D0[], D_00491A20[], D_004925A0[], D_00491C70[], D_00491C90[];
-extern char D_00491CC0[], D_00491CF0[], D_00491D20[], D_004925D0[], D_00491F70[], D_00491FB0[];
-extern char D_00491FE0[], D_00492010[], D_00492260[], D_00492600[], D_004924B0[], D_004924D0[];
-extern char D_00492500[], D_00492530[], D_00492570[];
+extern char D_00491580[]; extern char D_004917D0[]; extern char D_00491A20[]; extern char D_004925A0[]; extern char D_00491C70[]; extern char D_00491C90[];
+extern char D_00491CC0[]; extern char D_00491CF0[]; extern char D_00491D20[]; extern char D_004925D0[]; extern char D_00491F70[]; extern char D_00491FB0[];
+extern char D_00491FE0[]; extern char D_00492010[]; extern char D_00492260[]; extern char D_00492600[]; extern char D_004924B0[]; extern char D_004924D0[];
+extern char D_00492500[]; extern char D_00492530[]; extern char D_00492570[];
 #if 0 /* merge_units */
 extern void* D_0052AF60;
 #endif /* merge_units */

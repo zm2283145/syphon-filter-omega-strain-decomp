@@ -4,14 +4,14 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003104A8 */
+/* merge_units: begin UPnP_QueryEndElement */
 #include "types.h"
 #include "packet_once_process.h"
 
 /* compiler: ee-gcc 2.96 -O2 */
 /* Process the packet once. */
-DEFINE_PACKET_ONCE_PROCESS(func_003104A8)
-/* merge_units: end func_003104A8 */
+DEFINE_PACKET_ONCE_PROCESS(UPnP_QueryEndElement)
+/* merge_units: end UPnP_QueryEndElement */
 
 /* merge_units: begin UPnP_QueryCharacterData */
 extern unsigned char D_00499C70[];

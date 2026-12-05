@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0030E330 */
+/* merge_units: begin UPnP_RequestServiceDescription */
 typedef struct UpCtxE330 {
     int sock;
     int conn;
@@ -40,7 +40,7 @@ extern int UPnP_DestroyXmlParser(int h);
 extern int rt_comm_destroy(int s);
 extern int rt_comm_send(int s, char *buf, unsigned short len, short *written);
 extern int rt_time_get_time_stamp(void *p);
-int func_0030E330(UpnpE330 *u, int flags, int cb)
+int UPnP_RequestServiceDescription(UpnpE330 *u, int flags, int cb)
 {
     int r;
     int kind;
@@ -96,7 +96,7 @@ int func_0030E330(UpnpE330 *u, int flags, int cb)
     u->ctx->flags = flags;
     return 0;
 }
-/* merge_units: end func_0030E330 */
+/* merge_units: end UPnP_RequestServiceDescription */
 
 /* merge_units: begin func_0030E588 */
 typedef struct UpCtxE588 { char pad[8]; int arg; char pad2[0x2050 - 0xC]; int cb; } UpCtxE588;

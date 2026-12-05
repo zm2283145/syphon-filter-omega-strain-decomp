@@ -112,9 +112,9 @@ const char D_004AFF88[] = "Unconfigured";
 extern char* D_00491360[];
 extern char D_00529880[];
 
-int func_0030BC98(void* c, unsigned char* ok);
+int UPnP_RecvHttpResponse(void* c, unsigned char* ok);
 int UPnP_ParseXml(void* h, char* name, int a, int b);
-int func_00310D20(void* h, void* out);
+int UPnP_XmlGetResult(void* h, void* out);
 int UPnP_DestroyXmlParser(void* h);
 void rt_comm_destroy(void* p);
 int UPnP_SendSoapAction(void* c, char* a, char* b);
@@ -125,7 +125,7 @@ long strtol(const char* s, char** e, int base);
 int sprintf(char* d, const char* f, ...);
 void* memset(void* d, int c, unsigned int n);
 
-int func_0030C780(Conn_30C780* c)
+int UPnP_HandleGetStatusInfoResponse(Conn_30C780* c)
 {
     unsigned char ok;
     int r;
@@ -135,7 +135,7 @@ int func_0030C780(Conn_30C780* c)
 
     st = 0;
     ok = 0;
-    r = func_0030BC98(c, &ok);
+    r = UPnP_RecvHttpResponse(c, &ok);
     if (r != 0 || ok != 0) {
     q = c->req;
     if (q->status == 200 && ok) {
@@ -143,7 +143,7 @@ int func_0030C780(Conn_30C780* c)
             char* v = 0;
             e = UPnP_ParseXml(q->h, D_004AFF28, 0, 1);
             if (e == 0) {
-                e = func_00310D20(c->req->h, &v);
+                e = UPnP_XmlGetResult(c->req->h, &v);
                 if (e == 0)
                     strncpy(D_00529880, v, 256);
             }
@@ -151,7 +151,7 @@ int func_0030C780(Conn_30C780* c)
             List_30C780* l = 0;
             e = UPnP_ParseXml(q->h, D_004AFF28, 0, 1);
             if (e == 0) {
-                e = func_00310D20(c->req->h, &l);
+                e = UPnP_XmlGetResult(c->req->h, &l);
                 if (e == 0) {
                     unsigned int i;
                     for (i = 0; i < l->count; i++) {
@@ -205,7 +205,7 @@ out:
     return r;
 }
 
-int func_0030CA90(Conn_30CA90* c)
+int UPnP_HandleGetExternalIPAddressResponse(Conn_30CA90* c)
 {
     unsigned char ok;
     int r;
@@ -213,7 +213,7 @@ int func_0030CA90(Conn_30CA90* c)
     Req_30CA90* q;
 
     ok = 0;
-    r = func_0030BC98(c, &ok);
+    r = UPnP_RecvHttpResponse(c, &ok);
     if (r != 0 || ok != 0) {
     q = c->req;
     if (q->status == 200 && ok) {
@@ -221,7 +221,7 @@ int func_0030CA90(Conn_30CA90* c)
             char* v = 0;
             e = UPnP_ParseXml(q->h, D_004AFF28, 0, 1);
             if (e == 0) {
-                e = func_00310D20(c->req->h, &v);
+                e = UPnP_XmlGetResult(c->req->h, &v);
                 if (e == 0)
                     strncpy(c->name, v, 16);
             }
@@ -229,7 +229,7 @@ int func_0030CA90(Conn_30CA90* c)
             List_30CA90* l = 0;
             e = UPnP_ParseXml(q->h, D_004AFF28, 0, 1);
             if (e == 0) {
-                e = func_00310D20(c->req->h, &l);
+                e = UPnP_XmlGetResult(c->req->h, &l);
                 if (e == 0) {
                     unsigned int i;
                     for (i = 0; i < l->count; i++) {
@@ -273,21 +273,21 @@ out:
 
 extern const char D_004B0088[];
 
-int func_0030CD00(Conn_30CD00* c)
+int UPnP_HandleGetPortMappingNumberOfEntriesResponse(Conn_30CD00* c)
 {
     unsigned char ok;
     int r;
     int e;
 
     ok = 0;
-    r = func_0030BC98(c, &ok);
+    r = UPnP_RecvHttpResponse(c, &ok);
     if (r != 0 || ok != 0) {
     if (c->req->status == 200 && ok) {
         if (!c->req->b2030) {
             char* v = 0;
             if (UPnP_ParseXml(c->req->h, D_004AFF28, 0, 1) != 0)
                 goto fail;
-            e = func_00310D20(c->req->h, &v);
+            e = UPnP_XmlGetResult(c->req->h, &v);
             if (e != 0)
                 goto fail;
             {
@@ -306,7 +306,7 @@ int func_0030CD00(Conn_30CD00* c)
             unsigned int i;
             if (UPnP_ParseXml(c->req->h, D_004AFF28, 0, 1) != 0)
                 goto fail;
-            e = func_00310D20(c->req->h, &l);
+            e = UPnP_XmlGetResult(c->req->h, &l);
             if (e != 0)
                 goto fail;
             hit = 0;
@@ -402,7 +402,7 @@ out:
     return r;
 }
 
-/* Last literal of the block, defined after func_0030CD00 so it is still emitted last. Sized 28
+/* Last literal of the block, defined after UPnP_HandleGetPortMappingNumberOfEntriesResponse so it is still emitted last. Sized 28
  * (27 bytes + the retail zero pad) so the .rodata block ends on a 4-byte boundary
  * (0x4AFF30 + 0x174): tools/data_obj.py pads an odd-sized block with objcopy
  * --update-section, which drops the block's relocations (the 30C780 jump table). */

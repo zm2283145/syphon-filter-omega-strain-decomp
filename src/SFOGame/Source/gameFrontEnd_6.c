@@ -570,7 +570,7 @@ void FrontEnd_GetCharacterData(Self3D0* self);
 void cGameFrontEnd_OpenZeusHog(Self3D0* self);
 void cWeaponDB_OpenWeaponsHog(int a);
 void cDME_StopUpdateThread(void);
-void func_002CA6F0(Self3D0* self);
+void cGameFrontEnd_SendLobbyShutdown(Self3D0* self);
 void cDME_ActivateLobby(int a);
 void FrontEnd_FlushMessages(Self3D0* self);
 void SFOLobby_Reset(int g, int a);
@@ -676,7 +676,7 @@ extern "C" void cGameFrontEnd_InitGui(Self3D0* self, unsigned char flag)
         if (had) cDME_StopUpdateThread();
         Gui_Canvas()->Push(next, 0);
         if (go && !cDME_GetLobby()) {
-            func_002CA6F0(self);
+            cGameFrontEnd_SendLobbyShutdown(self);
             cDME_ActivateLobby(1);
             if (cDME_GetLobby()) {
                 FrontEnd_FlushMessages(self);

@@ -70,7 +70,7 @@ extern unsigned char g_ProfileLockEnabled;
 extern int g_ProfileLockDepth;
 extern int g_TimerAccum;
 extern unsigned long g_TickCounter64;
-extern char D_004BED20[], D_004BED38[], D_004BED48[], D_004BED58[];
+extern char D_004BED20[]; extern char D_004BED38[]; extern char D_004BED48[]; extern char D_004BED58[];
 extern char* D_00494008;
 extern char* D_00494010;
 extern int D_00493C40[];

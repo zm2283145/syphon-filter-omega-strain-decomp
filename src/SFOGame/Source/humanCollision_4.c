@@ -109,9 +109,9 @@ VV cPointMass_GetDisplacement(void*);
 unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithOtherHumans(Phys_L*, V4*, V4*, float);
 VV opMul(float, V4*);
 }
-extern char D_004A03C8[], D_004A03D0[], D_004A03D8[];
+extern char D_004A03C8[]; extern char D_004A03D0[]; extern char D_004A03D8[];
 extern V4 D_004A03F0;
-extern float D_004A0348, D_004A0350;
+extern float D_004A0348; extern float D_004A0350;
 typedef struct { int x, y, z, w; } __attribute__((aligned(16))) V4I;
 typedef struct Res_L { unsigned char b0; char p1[0x2F]; V4 v30; char p40[0x10]; V4 v50; char o60[0x20]; V4 v80; char p90[0x110 - 0x90]; unsigned char b110; char p111[3]; float f114; unsigned char b118; char p119[0x1E0 - 0x119]; } Res_L;
 extern "C" {

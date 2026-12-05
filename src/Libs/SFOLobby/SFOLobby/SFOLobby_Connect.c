@@ -476,14 +476,14 @@ int SFOLobby_MediusConnectMAS(SFOLobby* self)
 #pragma pop /* merge_units */
 /* merge_units: end func_0044D200 */
 
-/* merge_units: begin func_0044D3D0 */
+/* merge_units: begin SFOLobby_SetLocalizationParams */
 #pragma push /* merge_units */
 extern int MediusSetLocalizationParams(void*, void*);
-extern char func_00445F40[];
+extern char SFOLobby_Callback_SetLocalizationParams[];
 #pragma push
 #pragma opt_common_subs off
-/* Request answered by callback func_00445F40 (status in reply188Status). */
-int func_0044D3D0(SFOLobby* s)
+/* Request answered by callback SFOLobby_Callback_SetLocalizationParams (status in reply188Status). */
+int SFOLobby_SetLocalizationParams(SFOLobby* s)
 {
     struct { char messageId[0x15]; char sessionKey[0x13]; int x; int z; } req;
     memset(&req, 0, sizeof(req));
@@ -491,7 +491,7 @@ int func_0044D3D0(SFOLobby* s)
     req.z = s->unk26A4;
     Libc_Strcpy(req.messageId, D_004C0E78);
     Libc_Strcpy(req.sessionKey, s->sessionKey);
-    s->requestResult = MediusSetLocalizationParams(&req, func_00445F40);
+    s->requestResult = MediusSetLocalizationParams(&req, SFOLobby_Callback_SetLocalizationParams);
     if (s->requestResult != 0) {
         SFOLobby_SetError(s, 1, D_004C0E80, 0x68);
         return 0;
@@ -513,7 +513,7 @@ int func_0044D3D0(SFOLobby* s)
 }
 #pragma pop
 #pragma pop /* merge_units */
-/* merge_units: end func_0044D3D0 */
+/* merge_units: end SFOLobby_SetLocalizationParams */
 
 /* merge_units: begin func_0044D510 */
 #pragma push /* merge_units */
@@ -540,14 +540,14 @@ extern int SFOLobby_GetMyIP(SFOLobby*);
 #define SFOLobby_GetMyIP(a0) (SFOLobby_GetMyIP((a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int func_0044D3D0(SFOLobby*);
+extern int SFOLobby_SetLocalizationParams(SFOLobby*);
 #endif /* merge_units */
-#define func_0044D3D0(a0) (func_0044D3D0((a0))) /* merge_units */
+#define SFOLobby_SetLocalizationParams(a0) (SFOLobby_SetLocalizationParams((a0))) /* merge_units */
 
 
 /* Authentication sequence: connect to the auth server, run the reply350 request,
  * send the session key, send the password (a placeholder when none is set), fetch
- * the own IP and finish with func_0044D3D0. */
+ * the own IP and finish with SFOLobby_SetLocalizationParams. */
 int SFOLobby_Authenticate(SFOLobby* o) {
     R44D rec;
     SFOLobbyList_ClearList(&o->accountCache);
@@ -573,12 +573,12 @@ int SFOLobby_Authenticate(SFOLobby* o) {
         MediusDnasSignature(&rec);
     }
     SFOLobby_GetMyIP(o);
-    if (!func_0044D3D0(o)) return 0;
+    if (!SFOLobby_SetLocalizationParams(o)) return 0;
     return 1;
 }
 #undef SFOLobby_MediusConnectMAS /* merge_units */
 #undef SFOLobby_SessionBeginRequest /* merge_units */
 #undef SFOLobby_GetMyIP /* merge_units */
-#undef func_0044D3D0 /* merge_units */
+#undef SFOLobby_SetLocalizationParams /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0044D510 */

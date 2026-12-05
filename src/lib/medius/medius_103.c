@@ -141,7 +141,7 @@ int nciGetSilenceFrame(S_00321650* s)
 /* merge_units: end func_00321650 */
 
 /* merge_units: begin func_003216E0 */
-extern volatile float D_004E1B94, D_004E1B98, D_004E1B9C;
+extern volatile float D_004E1B94; extern volatile float D_004E1B98; extern volatile float D_004E1B9C;
 float CalcWarpedFreq(float x) { if (x > 97.0f) return x * (x * D_004E1B94 + D_004E1B98) + 1.7890625f; return x * D_004E1B9C; }
 /* merge_units: end func_003216E0 */
 

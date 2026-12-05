@@ -43,8 +43,8 @@ typedef struct Msg_4240 {
     char pad04[0x2C];
     char sub30[0x38];
 } Msg_4240;
-extern unsigned char D_005723C8, D_005721D0;
-extern char D_004E00E0[], D_004E0840[];
+extern unsigned char D_005723C8; extern unsigned char D_005721D0;
+extern char D_004E00E0[]; extern char D_004E0840[];
 void cCharActionMsg_ctor_netcharactionreqR(Msg_4240*, Src_4240*);
 V4_4240* cQuaternion_ctor_float_float_float_float(V4_4240*, float, float, float, float);
 V4_4240* cVector_ctor_float_float_float_float(V4_4240*, float, float, float, float);

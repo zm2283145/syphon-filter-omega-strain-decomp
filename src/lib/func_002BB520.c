@@ -1,7 +1,7 @@
 typedef struct E2BB520 { int gen; int x4; int x8; char pad[0x74]; } E2BB520;
 extern E2BB520 D_0051AAC0[];
 extern int D_0048C098;
-extern void func_002BC808(void);
+extern void mc2fat_WaitSema_2BC808(void);
 extern void SyncDCache(void *, void *);
 extern int sceDbcGetConnection(int);
 E2BB520 *SyncDma(int a)
@@ -9,7 +9,7 @@ E2BB520 *SyncDma(int a)
     E2BB520 *q;
     int g0;
     D_0048C098 = 0;
-    func_002BC808();
+    mc2fat_WaitSema_2BC808();
     SyncDCache(p, (char *)p + 0xFF);
     g0 = p->gen;
     q = p + 1;

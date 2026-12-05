@@ -3,9 +3,9 @@ typedef struct Tab3191 { int nA; Cx *tabA; Cx *tabB; int nC; Cx *ptsA; Cx *ptsB;
 typedef struct Pts3191 { int n; Cx *tab; } Pts3191;
 typedef struct Out3191 { int a; int b; } Out3191;
 
-extern Tab3191 D_004B41D8, D_004B4628, D_004B4980, D_004B4C58, D_004B4EE8;
-extern float D_004B3B68[], D_004B3B98[];
-extern float *D_00491438[], *D_00491450[];
+extern Tab3191 D_004B41D8; extern Tab3191 D_004B4628; extern Tab3191 D_004B4980; extern Tab3191 D_004B4C58; extern Tab3191 D_004B4EE8;
+extern float D_004B3B68[]; extern float D_004B3B98[];
+extern float *D_00491438[]; extern float *D_00491450[];
 extern Pts3191 *D_004E1D00[];
 extern float D_004E1BE0;
 

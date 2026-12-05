@@ -3076,5 +3076,21 @@
     "merge_data/d_004E1940": [
       "D_004E1940"
     ]
+  },
+  "lib/libkernl/libkernl_10": {
+    "merge_data/d_0048623C": [
+      "D_0048623C"
+    ],
+    "merge_data/d_00486250": [
+      "dat_00486250"
+    ]
+  },
+  "lib/medius/medius_111": {
+    "merge_data/d_00497D60": [
+      "D_00497D60"
+    ],
+    "merge_data/d_004C2C28": [
+      "months_init"
+    ]
   }
 }

@@ -32,15 +32,15 @@ void std_swap_vectordeleterR_vectordeleterR_52(PtrVec* a, PtrVec* b) {
 #pragma pop /* merge_units */
 /* merge_units: end func_00461D80 */
 
-/* merge_units: begin func_00461DC0 */
+/* merge_units: begin std_vector_deleter_tQuip_dtor_461DC0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vector_destroy_dtor.h"
 
 /* Destroy a vector: destroy elements, free the buffer, optionally delete. */
-DEFINE_VECTOR_DESTROY_DTOR_FILE(func_00461DC0, std_vector_deleter_tQuip_clear_void, D_004C2568)
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_tQuip_dtor_461DC0, std_vector_deleter_tQuip_clear_void, D_004C2568)
 #pragma pop /* merge_units */
-/* merge_units: end func_00461DC0 */
+/* merge_units: end std_vector_deleter_tQuip_dtor_461DC0 */
 
 /* merge_units: begin func_00461EB0 */
 #pragma push /* merge_units */

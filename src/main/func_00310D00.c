@@ -19,7 +19,7 @@ int func_00310D00(RtObj210* obj, int* out) {
 }
 
 /* Reads unk210 into out; returns 5 on a null obj. */
-int func_00310D20(RtObj210* obj, int* out) {
+int UPnP_XmlGetResult(RtObj210* obj, int* out) {
     int result = 5;
 
     if (obj != 0) {

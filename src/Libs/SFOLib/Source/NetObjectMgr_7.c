@@ -82,7 +82,7 @@ void cAssocArray_int_tNetActivateTerrainObjectPtr_Iterator_ctor(TransferReferenc
 void std_red_black_tree_1_increment(TransferReferenceIterator* position);
 void std_tree_pair_int_value_compare_erase_tree_4(RbTree* tree, TransferReferenceIterator* position);
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
-void func_0042CF30(void);
+void cNetObjectMgr_ProcessTransferTimers(void);
 }
 
 static inline cGOBJ* referenced_object(const TransferReference* reference)
@@ -166,7 +166,7 @@ extern "C" void cNetObjectMgr_NextFrame(void)
             erase_reference(node);
         }
     }
-    func_0042CF30();
+    cNetObjectMgr_ProcessTransferTimers();
 }
 #undef std_tree_pair_int_value_compare_begin_void_3 /* merge_units */
 static inline void merge_flush_func_0042EB20(void) {} /* merge_units */

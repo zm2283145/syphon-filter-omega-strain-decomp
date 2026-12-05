@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00313200 */
+/* merge_units: begin RtXml_StoreText */
 extern char D_004B0DE0[];
 extern char D_004B0E18[];
 extern char D_004B0F38[];
@@ -13,7 +13,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 typedef struct Ctx313200 { char pad[0x8414]; char buf[0x800]; int len; } Ctx313200;
 typedef struct Node313200 { int type; char *str; int len; } Node313200;
 extern int RtXml_Alloc(Ctx313200 *c, char **pstr, int size);
-int func_00313200(Ctx313200 *c, Node313200 *n)
+int RtXml_StoreText(Ctx313200 *c, Node313200 *n)
 {
     int r = RtXml_Alloc(c, &n->str, c->len + 1);
     if (r) {
@@ -27,10 +27,10 @@ int func_00313200(Ctx313200 *c, Node313200 *n)
     c->len = 0;
     return 0;
 }
-/* merge_units: end func_00313200 */
+/* merge_units: end RtXml_StoreText */
 
-/* merge_units: begin func_003132E0 */
-int func_003132E0(Ctx313200 *c, Node313200 *n)
+/* merge_units: begin RtXml_StoreElementName */
+int RtXml_StoreElementName(Ctx313200 *c, Node313200 *n)
 {
     int r = RtXml_Alloc(c, &n->str, c->len + 1);
     if (r) {
@@ -44,9 +44,9 @@ int func_003132E0(Ctx313200 *c, Node313200 *n)
     c->len = 0;
     return 0;
 }
-/* merge_units: end func_003132E0 */
+/* merge_units: end RtXml_StoreElementName */
 
-/* merge_units: begin func_003133C0 */
+/* merge_units: begin RtXml_StoreAttribute */
 extern char D_004B0EA8[];
 extern char D_004B11B0[];
 extern unsigned int strlen(const char *);
@@ -59,7 +59,7 @@ extern int RtXml_Alloc(Ctx3133C0 *c, char **pstr, int size);
 #define RtXml_Alloc(a0, a1, a2) (RtXml_Alloc((Ctx313200 *)(a0), (a1), (a2))) /* merge_units */
 
 static inline int IsWs(char ch) { return ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n'; }
-int func_003133C0(Ctx3133C0 *c, Node3133C0 *n)
+int RtXml_StoreAttribute(Ctx3133C0 *c, Node3133C0 *n)
 {
     char *s = c->buf;
     char *p;
@@ -106,4 +106,4 @@ done2:
     return 0;
 }
 #undef RtXml_Alloc /* merge_units */
-/* merge_units: end func_003133C0 */
+/* merge_units: end RtXml_StoreAttribute */

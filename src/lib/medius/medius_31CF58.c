@@ -83,7 +83,7 @@ extern float D_004E1CF4;int NellyQuanPitchSC3(float x)
 /* merge_units: end func_0031D1D8 */
 
 /* merge_units: begin func_0031D260 */
-extern float D_004E1BE4, D_004E1BE8;
+extern float D_004E1BE4; extern float D_004E1BE8;
 extern float Libc_Expf(float x);
 float NellyUnQuanPitchSC3(int n) { return Libc_Expf(D_004E1BE8 - (float)n * D_004E1BE4); }
 /* merge_units: end func_0031D260 */

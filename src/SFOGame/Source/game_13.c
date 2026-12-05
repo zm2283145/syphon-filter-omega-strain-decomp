@@ -476,7 +476,7 @@ static inline void merge_flush_func_001383E0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end cAISoundSystemMessage_Clone_void */
 
-/* merge_units: begin func_001384E0 */
+/* merge_units: begin cLosManager_cCollisionModelList_Game_dtor_1384E0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct O_001384E0 { void* vt; char pad[0x1C]; char m20[0x10]; char m30[0xC]; char m3C[4]; };
@@ -484,14 +484,14 @@ extern "C" {
 extern char D_004D9100[];
 extern void* const D_004D90A0[];
 void std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor(void* m, short f);
-void func_00135FB0(void* m, short f);
+void std_vector_cLosRequest_cCollisionModelList_Game_dtor(void* m, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
 
 }
-extern "C" O_001384E0* func_001384E0(O_001384E0* self, short del)
+extern "C" O_001384E0* cLosManager_cCollisionModelList_Game_dtor_1384E0(O_001384E0* self, short del)
 {
     if (self) {
         self->vt = D_004D9100;
@@ -499,7 +499,7 @@ extern "C" O_001384E0* func_001384E0(O_001384E0* self, short del)
             self->vt = ((char*)D_004D90A0);
             std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor(self->m3C, -1);
             std_vector_deleter_cLosRequest_cCollisionModelList_Game_dtor(self->m30, -1);
-            func_00135FB0(self->m20, -1);
+            std_vector_cLosRequest_cCollisionModelList_Game_dtor(self->m20, -1);
             cSystem_dtor(self, 0);
         }
         if (del > 0) operator_delete(self);
@@ -510,7 +510,7 @@ extern "C" O_001384E0* func_001384E0(O_001384E0* self, short del)
 static inline void merge_flush_func_001384E0(void) {}
 #undef operator_delete /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001384E0 */
+/* merge_units: end cLosManager_cCollisionModelList_Game_dtor_1384E0 */
 
 /* merge_units: begin func_00138580 */
 #pragma push /* merge_units */

@@ -307,8 +307,8 @@ extern L33C* cDME_GetLobby(void);
 #endif /* merge_units */
 #define cDME_GetLobby() ((L33C *)cDME_GetLobby()) /* merge_units */
 
-extern E33C* func_00450EF0(L33C*, int);
-extern void func_00450EC0(L33C*, int);
+extern E33C* SFOLobby_MessageGetSlot(L33C*, int);
+extern void SFOLobby_MessageDelete(L33C*, int);
 extern unsigned char D_00532DC8;
 extern char D_00532DD0[];
 #if 0 /* merge_units */
@@ -317,9 +317,9 @@ extern G33C* D_004FFC04;
 #define D_004FFC04 (*(G33C **)&D_004FFC04) /* merge_units */
 
 extern char* strncpy(char*, const char*, unsigned int);
-extern void func_003FD2D0(char*);
+extern void globalization_Utf8ToLocal_charP(char*);
 extern void cGameFrontEnd_LobbyDestroy(G33C*, int);
-extern void func_002CA6F0(G33C*);
+extern void cGameFrontEnd_SendLobbyShutdown(G33C*);
 #if 0 /* merge_units */
 extern void GuiWidget_SendMessage(O33C*, W33C*, int, int, int);
 #endif /* merge_units */
@@ -333,19 +333,19 @@ void GuiScreen_PollLobby(O33C* o) {
     if (!l) return;
     n = l->f3c;
     for (i = 0; i < n; i++) {
-        e = func_00450EF0(l, i);
+        e = SFOLobby_MessageGetSlot(l, i);
         if (e->f210 == 9) {
-            func_00450EC0(l, i);
+            SFOLobby_MessageDelete(l, i);
             D_00532DC8 = 1;
             if (e->bc) {
                 strncpy(D_00532DD0, (char*)&e->bc, 0x200);
-                func_003FD2D0(D_00532DD0);
+                globalization_Utf8ToLocal_charP(D_00532DD0);
             } else {
                 D_00532DD0[0] = 0;
             }
             D_004FFC04->b31 = 1;
             cGameFrontEnd_LobbyDestroy(D_004FFC04, 1);
-            func_002CA6F0(D_004FFC04);
+            cGameFrontEnd_SendLobbyShutdown(D_004FFC04);
             return;
         }
     }

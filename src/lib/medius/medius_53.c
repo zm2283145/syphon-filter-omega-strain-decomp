@@ -62,14 +62,14 @@ int get_n_intc(int a, int b, int *c)
 
 /* merge_units: begin func_002FA4C8 */
 extern void *memset(void *, int, unsigned int);
-extern int func_002FB2D8(int *, unsigned long);
+extern int rt_memory_allocate_2FB2D8(int *, unsigned long);
 extern int rt_list_buf_place_list_head(char *);
 int rt_list_buf_create(char *s, unsigned int n)
 {
     if (s == 0) return 2;
     if (n < 9) return 2;
     memset(s, 0, 0x18);
-    if (func_002FB2D8((int *)(s + 0x10), n)) return 3;
+    if (rt_memory_allocate_2FB2D8((int *)(s + 0x10), n)) return 3;
     if (*(int *)(s + 0x10) == 0) return 3;
     *(int *)(s + 8) = n;
     n = rt_list_buf_place_list_head(s);

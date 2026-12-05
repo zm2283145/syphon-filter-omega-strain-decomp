@@ -70,7 +70,7 @@ int MGCLSendServerReport(char*);
 void NetGetLocalTime(int*);
 void NetGetTime(int*);
 int NetGetValidClientCount(int*, int);
-int func_003A6BC0(void);
+int SFOLibInit_AllowPlayer_Thunk(void);
 void SFOLobby_Intel(Mgr6E0*);
 int func_00453F30(int);
 void MediusSendPlayerReport(Msg46A9*);
@@ -125,7 +125,7 @@ int SFOMGCL_Update(int update)
             D_005843B0 = status;
             Libc_Strcpy(D_00584398, D_00584220);
             D_005843AC = D_004976D8;
-            D_00584514 = func_003A6BC0() ? 1 : 3;
+            D_00584514 = SFOLibInit_AllowPlayer_Thunk() ? 1 : 3;
             D_00584508 = *(volatile int*)&D_00584514;
             memcpy(D_005843F4, D_00585E70, 0x18);
             MediusSendWorldReport(D_00584398);
@@ -200,9 +200,9 @@ int SFOMGCL_Update(int);
 
 void SFOLobby_GuiCallback(char*, int, int);
 #if 0 /* merge_units */
-void func_00444DD0(void);
+void Callback_MGCLAuthConnect(void);
 #endif /* merge_units */
-void func_00444DD0(int d0, int arg1); /* merge_units */
+void Callback_MGCLAuthConnect(int d0, int arg1); /* merge_units */
 
 void Callback_MGCLServerSessionBegin(void);
 #if 0 /* merge_units */
@@ -253,7 +253,7 @@ int SFOMGCL_Connect_MAS(int a, char* b) {
     memset(&req, 0, sizeof(req));
     memset(&join, 0, sizeof(join));
     MGCLSetDefaultConnectParams(&conn);
-    MGCLSetAuthConnectParams(&conn, a, atoi(b), 1, (void*)func_00444DD0);
+    MGCLSetAuthConnectParams(&conn, a, atoi(b), 1, (void*)Callback_MGCLAuthConnect);
     if (((unsigned char*)D_00585E60)[0x23D6] == 0)
         KM_GetMediusPublicKey(conn.sub);
     else
@@ -305,7 +305,7 @@ static inline void merge_flush_func_004449C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004449C0 */
 
-/* merge_units: begin func_00444DD0 */
+/* merge_units: begin Callback_MGCLAuthConnect */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
 extern signed char D_00584232;
@@ -317,7 +317,7 @@ extern signed char D_00584233;
 #endif /* merge_units */
 #define D_00584233 (*(signed char*)&D_00584233) /* merge_units */
 
-void func_00444DD0(int d0, int arg1) {
+void Callback_MGCLAuthConnect(int d0, int arg1) {
     switch (arg1) {
     case 0:
         D_00584233 = 1;
@@ -332,7 +332,7 @@ void func_00444DD0(int d0, int arg1) {
 #undef D_00584233 /* merge_units */
 static inline void merge_flush_func_00444DD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00444DD0 */
+/* merge_units: end Callback_MGCLAuthConnect */
 
 /* merge_units: begin func_00444E10 */
 #pragma push /* merge_units */

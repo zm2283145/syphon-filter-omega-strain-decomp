@@ -135,7 +135,7 @@ extern PartCache g_AgentPartCache;
 
 extern int D_005712F0[];
 extern __int128* D_005712F8[];
-extern char D_004BC318[], D_004BC328[], D_004BC330[];
+extern char D_004BC318[]; extern char D_004BC328[]; extern char D_004BC330[];
 #if 0 /* merge_units */
 extern int FindPart__7MonsterF1(PartCache* cache, __int128 name);
 #endif /* merge_units */

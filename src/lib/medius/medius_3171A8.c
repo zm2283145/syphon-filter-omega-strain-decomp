@@ -87,7 +87,7 @@ int Detect_VocalFry(A *a, B *b, float *lpc, int p)
 /* merge_units: begin func_00317490 */
 typedef struct G7V2 { float x, y; } G7V2;
 typedef struct G7A { float a; float pad; G7V2 v; } G7A;
-extern float D_004E1BE0, D_004E1CB8, D_004E1C4C, D_004E1C50, D_004E1C30, D_004E1CBC;
+extern float D_004E1BE0; extern float D_004E1CB8; extern float D_004E1C4C; extern float D_004E1C50; extern float D_004E1C30; extern float D_004E1CBC;
 void UpdateVF_States(G7A* a, G7V2* b)
 {
     G7V2* v = &a->v;

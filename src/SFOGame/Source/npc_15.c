@@ -991,7 +991,7 @@ void cNPCInfoObject_ctor(cNPCInfoObject*);
 void* cNPCInfoObject_dtor(void*, short);
 void NetGetMyClientIndex(int*, int);
 unsigned char cNPCInfoObject_IsInActiveTerrain(cNPCInfoObject*, cObjectId*, int);
-void func_00433F20(cNPCInfoObject*, cObjectId*, unsigned char);
+void cNPCInfoObject_SetLocalInActiveTerrain(cNPCInfoObject*, cObjectId*, unsigned char);
 void cPathNavigator_SetDestinationReached(cPathNavigator*, unsigned char);
 void cPathNavigator_Update(cPathNavigator*);
 cGOBJ* cSafePtr_cGOBJ_GetPtr_void(cSafePtr*);
@@ -1206,7 +1206,7 @@ extern "C" void cNPC_UpdateMovement(cNPC_0014BFF0* self)
         cNPCInfoObject npcInfo;
         cNPCInfoObject_ctor(&npcInfo);
         if (self->inActiveSector != cNPCInfoObject_IsInActiveTerrain(&npcInfo, self->mGobj->ObjId(), GetClientIndex(D_005721A8)))
-            func_00433F20(&npcInfo, &self->mGobj->mObjectId, self->inActiveSector);
+            cNPCInfoObject_SetLocalInActiveTerrain(&npcInfo, &self->mGobj->mObjectId, self->inActiveSector);
         if (self->mGobj->mbIsLocal) {
             cNetHuman* netHuman = self->mGobj->m_NetHuman;
             if (netHuman) {

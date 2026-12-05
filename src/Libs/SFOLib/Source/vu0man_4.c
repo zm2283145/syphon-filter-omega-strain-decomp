@@ -13,7 +13,7 @@
    cCollisionProbe_SphereSweptRay::Reset (0x3C66B0). Same probe transform (scale * rotation/translation) and inverse,
    then, for fov > 0, a tan(fov/2) * scale.y horizontal scale is premultiplied into mTransform and its inverse
    postmultiplied into mInvTransform. The face-normal transforms are set to identity (VU0 vf0 unit matrix), the face
-   list is copied into the shared transformed list and moved into probe space by func_003BF760 (by-value inverse
+   list is copied into the shared transformed list and moved into probe space by ColFaceList_TransformAndClip (by-value inverse
    transform, height scaled by 1/scale.y), and Reset_CommonCode gets the probe-space origin and a path whose x/z are
    divided by its y.
    Compiled in MW's less-optimised mode (any volatile asm in the body selects it; the GCC volatile quadword copies
@@ -102,7 +102,7 @@ M* cMatrix_InvertRotTrans(M* m);
 void std_vector_imp_cCollisionFace_do_assign(FaceVec* v, Face* first, Face* last, forward_iterator_tag tag);
 Face** std_vector_deleter_cCollisionFace_data_void_2(FaceVec* v);
 float Libc_Tanf(float x);
-void func_003BF760(Arr* list, M mtx, float f);
+void ColFaceList_TransformAndClip(Arr* list, M mtx, float f);
 void cCollisionProbe_SphereSweptRay_Reset_CommonCode(Probe* self, Arr* faceList, float r, float c1, float c2, float d1, float d2, const V& start, const V& path, unsigned char acc);
 }
 inline M::M(const M* p) { cMatrix_ctor_cMatrixR(this, p); void* xx = this; }
@@ -179,7 +179,7 @@ extern "C" void ColQuery_InitSweep(Probe* self, Arr* faceList,
     /* Dead block (owner review pending, same idiom as Reset_2's): emits nothing, but in the less-optimised mode its
        iterators and matrix temporaries keep their stack slots. Retail's frame has exactly these holes (16 bytes of
        small slots at the top of the frame, three matrix return temporaries and three inline-local matrices), probably
-       left by the per-face loop of Reset_2 that this variant replaced with func_003BF760. */
+       left by the per-face loop of Reset_2 that this variant replaced with ColFaceList_TransformAndClip. */
     if (0) {
         Iterator curr(Begin(&transformedFaceList->mArray));
         Iterator end(End(&transformedFaceList->mArray));
@@ -189,7 +189,7 @@ extern "C" void ColQuery_InitSweep(Probe* self, Arr* faceList,
     }
     {
         V& hv = (V(0.0f, height, 0.0f, 0.0f) *= invScaleMat);
-        func_003BF760(transformedFaceList, self->mInvTransform, GetY(hv));
+        ColFaceList_TransformAndClip(transformedFaceList, self->mInvTransform, GetY(hv));
     }
     {
         V start;

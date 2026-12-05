@@ -1,10 +1,10 @@
 #include "types.h"
-extern char D_00489C10, MaxNpcAmmoPct, D_00489C20, g_DoKnifeDmg;
+extern char D_00489C10; extern char MaxNpcAmmoPct; extern char D_00489C20; extern char g_DoKnifeDmg;
 extern char D_00489D00[];
-extern char D_00493890[], D_00493880[], D_00493888[], D_00493878[];
-extern char Script_ReloadWeapons[], ScriptType_cOutOfAmmoMsg_Init[], Script_cOutOfAmmoMsg_Weapon[];
-extern int D_004EA128, D_004EA130, D_004EA138, D_004EA148, D_004EA158, D_004EA160, D_004EA168;
-extern int D_004EA170, D_004EA178;
+extern char D_00493890[]; extern char D_00493880[]; extern char D_00493888[]; extern char D_00493878[];
+extern char Script_ReloadWeapons[]; extern char ScriptType_cOutOfAmmoMsg_Init[]; extern char Script_cOutOfAmmoMsg_Weapon[];
+extern int D_004EA128; extern int D_004EA130; extern int D_004EA138; extern int D_004EA148; extern int D_004EA158; extern int D_004EA160; extern int D_004EA168;
+extern int D_004EA170; extern int D_004EA178;
 extern char* g_OutOfAmmoMsgClass;
 extern char* g_LosCheckService;
 extern signed char D_004EA0C8;

@@ -143,7 +143,7 @@ extern void cSystem_NetEnable();
 extern void cSystem_ScriptGetObjectId();
 extern void cSystem_SendCreated();
 extern void func_00140E90();
-extern void func_0017ED20();
+extern void cSplinedMotion_cVector_dtor();
 
 void *D_004DA3E0[12] = {
     0, 0, &cSplinedMotion_Scalar_dtor_void, &cSplinedMotion_float_TeleportByDelta,
@@ -152,7 +152,7 @@ void *D_004DA3E0[12] = {
 };
 
 void *D_004DA410[12] = {
-    0, 0, &func_0017ED20, &cSplinedMotion_cVector_TeleportByDelta,
+    0, 0, &cSplinedMotion_cVector_dtor, &cSplinedMotion_cVector_TeleportByDelta,
     &cSplinedMotion_Vector_InitPos, &cSplinedMotion_Vector_ZeroVel, &cSplinedMotion_cVector_UpdateSplinePoints, &cSplinedMotion_Vector_FixUpResultOfSplineEvaluation,
     &cSplinedMotion_cVector_UpdateVelocity, 0, 0, 0,
 };

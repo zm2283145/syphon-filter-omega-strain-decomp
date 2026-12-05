@@ -186,10 +186,10 @@ void std_basic_string_char_char_traits_char_ctor_charP(void*, char*); /* merge_u
 
 
 #if 0 /* merge_units */
-void func_003FD740(Str_002A9A20* s);
+void globalization_Utf8ToLocal_String(Str_002A9A20* s);
 #endif /* merge_units */
-void func_003FD740(void*); /* merge_units */
-#define func_003FD740(a0) (func_003FD740((void *)(a0))) /* merge_units */
+void globalization_Utf8ToLocal_String(void*); /* merge_units */
+#define globalization_Utf8ToLocal_String(a0) (globalization_Utf8ToLocal_String((void *)(a0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -212,7 +212,7 @@ extern "C" void GuiOnlineOptions_ApplyChanges(S_002A9A20* self)
                 Prof_002A9A20* pr = &cGameSystem_GetAgentData(g_Game, -1)->prof;
                 Str_002A9A20 s;
                 std_basic_string_char_char_traits_char_ctor_charP(&s, e->name);
-                func_003FD740(&s);
+                globalization_Utf8ToLocal_String(&s);
                 Libc_Strcpy(pr->name, std_basic_string_char_char_traits_char_c_str(&s));
                 pr->fC4 = e->f0;
                 self->f98 = self->f9C;
@@ -233,7 +233,7 @@ extern "C" void GuiOnlineOptions_ApplyChanges(S_002A9A20* self)
 #undef cGameSystem_GetAgentData /* merge_units */
 #undef SFOLobbyList_GetSlot /* merge_units */
 #undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
-#undef func_003FD740 /* merge_units */
+#undef globalization_Utf8ToLocal_String /* merge_units */
 #undef String_Dtor /* merge_units */
 static inline void merge_flush_func_002A9A20(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -349,9 +349,9 @@ void std_basic_string_char_char_traits_char_ctor_charP(Str_002A9BA0* s, const ch
 
 
 #if 0 /* merge_units */
-void func_003FD740(Str_002A9BA0* s);
+void globalization_Utf8ToLocal_String(Str_002A9BA0* s);
 #endif /* merge_units */
-#define func_003FD740(a0) (func_003FD740((void *)(a0))) /* merge_units */
+#define globalization_Utf8ToLocal_String(a0) (globalization_Utf8ToLocal_String((void *)(a0))) /* merge_units */
 
 
 
@@ -418,7 +418,7 @@ extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
                 if (e) {
                     Str_002A9BA0 s;
                     std_basic_string_char_char_traits_char_ctor_charP(&s, e->name);
-                    func_003FD740(&s);
+                    globalization_Utf8ToLocal_String(&s);
                     GuiTextListWidget_AddItem(self->p90, std_basic_string_char_char_traits_char_c_str(&s), i, 0);
                     if (e->f0 == key && !strcmp(std_basic_string_char_char_traits_char_c_str(&s), pname))
                         self->f98 = i;
@@ -455,7 +455,7 @@ extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
 #undef cGameSystem_GetAgentData /* merge_units */
 #undef SFOLobbyList_GetSlot /* merge_units */
 #undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
-#undef func_003FD740 /* merge_units */
+#undef globalization_Utf8ToLocal_String /* merge_units */
 #undef String_Dtor /* merge_units */
 static inline void merge_flush_func_002A9BA0(void) {} /* merge_units */
 #pragma pop /* merge_units */

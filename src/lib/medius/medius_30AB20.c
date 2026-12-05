@@ -417,7 +417,7 @@ int UPnP_ParseUrl(char *url, char *path, char *host, unsigned short *port)
 }
 /* merge_units: end UPnP_ParseUrl */
 
-/* merge_units: begin func_0030B760 */
+/* merge_units: begin UPnP_ParseHttpHeader */
 const char D_004AF990[] = ":";
 #define isspace(c) ((D_00499C70 + 1)[(int)(c)] & 8)
 char *strtok(char *s, const char *delim);
@@ -441,7 +441,7 @@ typedef struct SsdpResp {
     char clang[0x200];
 } SsdpResp;
 
-int func_0030B760(char *buf, SsdpResp *r)
+int UPnP_ParseHttpHeader(char *buf, SsdpResp *r)
 {
     char *p = 0;
     const char *names[] = {
@@ -515,7 +515,7 @@ int func_0030B760(char *buf, SsdpResp *r)
     }
     return status;
 }
-/* merge_units: end func_0030B760 */
+/* merge_units: end UPnP_ParseHttpHeader */
 
 /* merge_units: begin UPnP_GetScpdUrl */
 extern char D_004AFA98[];

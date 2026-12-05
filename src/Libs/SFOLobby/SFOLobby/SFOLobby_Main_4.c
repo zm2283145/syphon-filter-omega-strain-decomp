@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00452A70 */
+/* merge_units: begin SFOLobby_Callback_FindWorldByName */
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct Lobby_452A70 { char pad0[0x244]; char flag; char pad245[3]; int* table; } Lobby_452A70;
@@ -15,7 +15,7 @@ extern int SFOLobby_IgnoreCallbacks(int a, int b, int c, Msg_452A70* s);
 extern void Libc_Strcpy(char* d, const char* s);
 extern char* strrchr(const char* s, int c);
 extern int atoi(const char* s);
-void func_00452A70(int a, int b, int c, Msg_452A70* s) {
+void SFOLobby_Callback_FindWorldByName(int a, int b, int c, Msg_452A70* s) {
     char buf[0x40];
     char* p;
     int n;
@@ -36,7 +36,7 @@ void func_00452A70(int a, int b, int c, Msg_452A70* s) {
     }
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_00452A70 */
+/* merge_units: end SFOLobby_Callback_FindWorldByName */
 
 /* merge_units: begin func_00452B40 */
 #pragma push /* merge_units */

@@ -7,14 +7,14 @@
 /* merge_units: begin medius_2F8368 */
 typedef struct L2F8368 { struct L2F8368 *next; struct L2F8368 *prev; int a, b; int id; int port; int c; } L2F8368;
 extern L2F8368 *D_004908D8;
-extern char D_00529640[], D_005296C0[], D_00529740[];
+extern char D_00529640[]; extern char D_005296C0[]; extern char D_00529740[];
 #if 0 /* merge_units */
 extern L2F8368 *GetKeyMaster(int);
 #endif /* merge_units */
 int GetKeyMaster(int); /* merge_units */
 #define GetKeyMaster(a0) ((L2F8368 *)GetKeyMaster((a0))) /* merge_units */
 
-extern void func_002FB2D8(void *, int);
+extern void rt_memory_allocate_2FB2D8(void *, int);
 extern void *memset(void *, int, unsigned int);
 extern void KM_SetLocalKeyPair(int, void *);
 #if 0 /* merge_units */
@@ -26,7 +26,7 @@ int KM_Create(int id, int port, int arg)
 {
     L2F8368 *p = GetKeyMaster(id);
     if (p) return 0;
-    func_002FB2D8(&p, 0x30);
+    rt_memory_allocate_2FB2D8(&p, 0x30);
     memset(p, 0, 0x30);
     if (p == 0) return -1;
     p->id = id;
@@ -96,7 +96,7 @@ int KM_SetPublicKey(int id, int key, B2F84D0 *src)
             e->key = key;
             AppendKeyChain(p, e);
         }
-        if (e->data == 0) func_002FB2D8(&e->data, 0x40);
+        if (e->data == 0) rt_memory_allocate_2FB2D8(&e->data, 0x40);
         *e->data = *src;
     }
     return 0;

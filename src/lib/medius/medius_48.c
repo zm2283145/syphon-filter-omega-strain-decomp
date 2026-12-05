@@ -672,12 +672,12 @@ extern G4List D_004908D8;G4Node* GetKeyMaster(int id)
 
 /* merge_units: begin func_002F7DB8 */
 typedef struct N2F7DB8 { int a; int b; int c; int d; int e; int f; int g; } N2F7DB8;
-extern void func_002FB2D8(void *, int);
+extern void rt_memory_allocate_2FB2D8(void *, int);
 /* Allocates and clears a 0x1C-byte node. */
 N2F7DB8 *NewKeyChain(void)
 {
     N2F7DB8 *p = 0;
-    func_002FB2D8(&p, 0x1C);
+    rt_memory_allocate_2FB2D8(&p, 0x1C);
     if (p) {
         p->a = 0;
         p->b = 0;

@@ -4,8 +4,8 @@ extern char D_004B0DE0[];
 extern char D_004B0E18[];
 extern char D_004B0F28[];
 extern int printf(int, int, int, int, int, int, int, int, float, float, float, float, float, float, float, float);
-extern int func_00311418(int, int, int);
-extern int func_00312A90(int);
+extern int RtXml_ParseChunk(int, int, int);
+extern int RtXml_WalkTree(int);
 
 int RtXml_Parse(int a0, int a1, int a2, int a3) {
     int s0, s1, t0, t1, t2, t3, v0, v1;
@@ -31,13 +31,13 @@ L00310FD8:;
     if (cond) goto L00310FF0;
     cond = a3 == 0;
     if (cond) goto L00310FF0;
-    v0 = func_00311418(a0, a1, a2);
+    v0 = RtXml_ParseChunk(a0, a1, a2);
 L00310FF0:;
     if (s1 == 0) {
     goto L00311004;
     }
     a0 = s0;
-    v0 = func_00312A90(a0);
+    v0 = RtXml_WalkTree(a0);
 L00311000:;
 L00311004:;
     goto ret;

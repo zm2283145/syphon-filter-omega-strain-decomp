@@ -156,7 +156,7 @@ void NetStreamMediaQuitChannel(int a, int b);
 int NetStreamMediaQuitChannel(int, int); /* merge_units */
 #define NetStreamMediaQuitChannel(a0, a1) ((void)NetStreamMediaQuitChannel((a0), (a1))) /* merge_units */
 
-void func_0042BF90(void);
+void nellymoser_ResetState(void);
 void cNellyMoser_nmsDestroy(void);
 
 static inline int Owner_4384C0(void)
@@ -217,7 +217,7 @@ unsigned char cHeadSet_DetectAndSetupUSB(void)
         D_00582D00 = 0;
         D_00497550 = -1;
         D_00497558 = -1;
-        func_0042BF90();
+        nellymoser_ResetState();
         cNellyMoser_nmsDestroy();
         D_00582D18 = 0;
         D_00497548 = -1;

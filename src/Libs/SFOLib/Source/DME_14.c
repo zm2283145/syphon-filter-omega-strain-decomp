@@ -48,7 +48,7 @@ static inline bool HasRoom_42B5D0(void)
     return HostCount_42B5D0() < max;
 }
 
-extern "C" bool func_0042B5D0(void)
+extern "C" bool DME_GameHasRoom(void)
 {
     bool ok = !D_00572400 && !D_005723F8 && HasRoom_42B5D0();
     if (ok) {

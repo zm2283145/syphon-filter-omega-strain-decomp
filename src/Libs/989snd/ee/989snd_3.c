@@ -44,7 +44,7 @@ loop_1:
 #pragma pop /* merge_units */
 /* merge_units: end func_003A6AD0 */
 
-/* merge_units: begin func_003A6BB0 */
+/* merge_units: begin DME_GameHasRoom_Thunk */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -55,15 +55,15 @@ loop_1:
 
 /* Sends IOP sound command `cmd` with `size` bytes of arguments and waits. */
 extern int snd_SendIOPCommandAndWait(int cmd, int size, int *args);
-extern int func_0042B5D0(void);
+extern int DME_GameHasRoom(void);
 extern int SFOLibInit_AllowPlayer(void);
 extern int snd_SendIOPCommandNoWait(int cmd, int size, int *args, int a3, int t0);
 
-int func_003A6BB0(void) {
-    return func_0042B5D0();
+int DME_GameHasRoom_Thunk(void) {
+    return DME_GameHasRoom();
 }
 
-int func_003A6BC0(void) {
+int SFOLibInit_AllowPlayer_Thunk(void) {
     return SFOLibInit_AllowPlayer();
 }
 
@@ -135,7 +135,7 @@ void snd_SetReverbType(int a0, int a1) {
     snd_SendIOPCommandNoWait(14, 8, args, 0, 0);
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_003A6BB0 */
+/* merge_units: end DME_GameHasRoom_Thunk */
 
 /* merge_units: begin func_003A6D50 */
 #pragma push /* merge_units */

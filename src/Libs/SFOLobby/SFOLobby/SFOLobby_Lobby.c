@@ -13,7 +13,7 @@ int strcmp(const void *, const void *);
 int strlen(const char *);
 char *strncpy(void *, const void *, int);
 
-/* merge_units: begin func_0044FA70 */
+/* merge_units: begin SFOLobby_Callback_GetGames_44FA70 */
 #pragma push /* merge_units */
 #include "SFOLobby.h"
 void SFOLobby_RefreshAgentData(SFOLobby* s, int id, char* name, int ip, unsigned char* data); /* gsynth: defined below */
@@ -57,7 +57,7 @@ typedef struct Game {
     int f10;
 } Game;
 
-extern "C" void func_0044FA70(int d0, int d1, int d2, char *arg3)
+extern "C" void SFOLobby_Callback_GetGames_44FA70(int d0, int d1, int d2, char *arg3)
 {
     int idx;
     int key;
@@ -206,7 +206,7 @@ extern "C" void func_0044FA70(int d0, int d1, int d2, char *arg3)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0044FA70(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_0044FA70 */
+/* merge_units: end SFOLobby_Callback_GetGames_44FA70 */
 
 /* merge_units: begin func_00450060 */
 #pragma push /* merge_units */
@@ -217,9 +217,9 @@ extern "C" {
 int KM_GetSoftwareID(void);
 int MediusGetGames(void *, void *);
 #if 0 /* merge_units */
-void func_0044FA70(int, int, int, char *);
+void SFOLobby_Callback_GetGames_44FA70(int, int, int, char *);
 #endif /* merge_units */
-#define func_0044FA70(a0, a1, a2, a3) (func_0044FA70((a0), (a1), (a2), (a3))) /* merge_units */
+#define SFOLobby_Callback_GetGames_44FA70(a0, a1, a2, a3) (SFOLobby_Callback_GetGames_44FA70((a0), (a1), (a2), (a3))) /* merge_units */
 
 extern int D_004978A8;
 extern int D_004978C0;
@@ -385,7 +385,7 @@ extern "C" void func_00450060(L60 *self)
             req.ver = KM_GetSoftwareID();
             req.page = lo + 1;
             req.pageSize = D_00497938;
-            self->requestResult = MediusGetGames(&req, (void *)func_0044FA70);
+            self->requestResult = MediusGetGames(&req, (void *)SFOLobby_Callback_GetGames_44FA70);
             if (self->requestResult != 0)
                 g->f8 = 0;
             sent++;
@@ -395,7 +395,7 @@ extern "C" void func_00450060(L60 *self)
     } while (++lo <= hi);
 }
 #undef SFOLobbyList_GetSlot /* merge_units */
-#undef func_0044FA70 /* merge_units */
+#undef SFOLobby_Callback_GetGames_44FA70 /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00450060(void) {}
 #pragma pop /* merge_units */
@@ -614,7 +614,7 @@ static inline void merge_flush_func_00450A90(void) {}
 /* merge_units: begin SFOLobby_LobbyUpdateGameList */
 #pragma push /* merge_units */
 extern int D_004977A0;              /* refresh interval */
-extern char func_00447790[];
+extern char SFOLobby_Callback_GetGames[];
 #if 0 /* merge_units */
 extern void func_00450060(SFOLobby*);
 #endif /* merge_units */
@@ -627,7 +627,7 @@ static inline int Off450B30(SFOLobby* self)
 {
     return D_00585FA8 != 0 && !self->unk17C;
 }
-/* Re-requests listA8 (reply callback func_00447790) once the refresh interval has
+/* Re-requests listA8 (reply callback SFOLobby_Callback_GetGames) once the refresh interval has
  * passed, and marks it dirty when it has entries. */
 void SFOLobby_LobbyUpdateGameList(SFOLobby* s)
 {
@@ -645,7 +645,7 @@ void SFOLobby_LobbyUpdateGameList(SFOLobby* s)
         req.f28 = KM_GetSoftwareID();
         req.f2C = 1;
         req.f2E = D_00497938;
-        s->requestResult = MediusGetGames(&req, func_00447790);
+        s->requestResult = MediusGetGames(&req, SFOLobby_Callback_GetGames);
         if (s->requestResult != 0) return;
         s->listA8Time = SFOLobby_GetMillisecs();
         SFOLobbyList_ClearList(&s->listA8);
@@ -753,7 +753,7 @@ static inline void merge_flush_func_00450CF0(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end SFOLobby_FindAgentInfo */
 
-/* merge_units: begin func_00450EC0 */
+/* merge_units: begin SFOLobby_MessageDelete */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
 extern int SFOLobbyList_DeleteSlot(LobbyArray* list, int index);
@@ -761,7 +761,7 @@ extern int SFOLobbyList_DeleteSlot(LobbyArray* list, int index);
 #define SFOLobbyList_DeleteSlot(a0, a1) (SFOLobbyList_DeleteSlot((a0), (a1))) /* merge_units */
 
 /* Removes element index of array38 when it is within range. */
-void func_00450EC0(SFOLobby* self, int index) {
+void SFOLobby_MessageDelete(SFOLobby* self, int index) {
     if (index < self->array38.count) {
         SFOLobbyList_DeleteSlot(&self->array38, index);
     }
@@ -770,13 +770,13 @@ void func_00450EC0(SFOLobby* self, int index) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00450EC0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00450EC0 */
+/* merge_units: end SFOLobby_MessageDelete */
 
-/* merge_units: begin func_00450EF0 */
+/* merge_units: begin SFOLobby_MessageGetSlot */
 #pragma push /* merge_units */
 #define SFOLobbyList_GetSlot(a0) ((int)SFOLobbyList_GetSlot((a0))) /* merge_units */
 /* Element of array38 (0 when empty). */
-int func_00450EF0(SFOLobby* p) {
+int SFOLobby_MessageGetSlot(SFOLobby* p) {
     /* .set reorder barrier keeps the empty then-arm */
     if (p->array38.count == 0) { asm { .set reorder } return 0; }
     return SFOLobbyList_GetSlot(&p->array38);
@@ -785,7 +785,7 @@ int func_00450EF0(SFOLobby* p) {
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00450EF0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_00450EF0 */
+/* merge_units: end SFOLobby_MessageGetSlot */
 
 /* merge_units: begin func_00450F30 */
 #pragma push /* merge_units */
@@ -1096,7 +1096,7 @@ extern void SFOLobby_PingIntel(SFOLobby*, void*);
 extern void SFOLobby_CellUpdateClanInvitations(SFOLobby*);
 extern void SFOLobby_ContactUpdateMemberList(SFOLobby*, int);
 extern void SFOLobby_CellUpdateMemberList(SFOLobby*, int);
-extern void func_00451B30(SFOLobby*);
+extern void SFOLobby_RefreshOwnAgentStats(SFOLobby*);
 extern int D_00497788;              /* list8C refresh interval */
 /* Re-requests list8C (reply callback SFOLobby_Callback_GetLobbyPlayerNames_ExtraInfo) once the interval has passed. */
 static inline void Tick_4516E0(SFOLobby* self) {
@@ -1134,7 +1134,7 @@ void SFOLobby_LobbyScreenIntel(SFOLobby* self) {
     SFOLobby_CellUpdateClanInvitations(self);
     SFOLobby_ContactUpdateMemberList(self, 0);
     SFOLobby_CellUpdateMemberList(self, 0);
-    func_00451B30(self);
+    SFOLobby_RefreshOwnAgentStats(self);
     }
 }
 #undef SFOLobby_LobbyUpdateGameList /* merge_units */

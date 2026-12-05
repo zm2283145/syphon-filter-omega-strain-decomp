@@ -4,14 +4,14 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003BFAB0 */
+/* merge_units: begin ColFaceList_ClipFaceAgainstPlane */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma always_inline on
 #pragma inline_depth(8)
 #include "types.h"
-/* func_003BFAB0: clips triangle q (corner positions v[3]) against the plane y = h, keeping the part
+/* ColFaceList_ClipFaceAgainstPlane: clips triangle q (corner positions v[3]) against the plane y = h, keeping the part
  * above it. Nothing left: the mesh slot idx is overwritten by the last triangle and the mesh shrinks.
  * Three corners: q is rebuilt from them; four: q takes corners 0,1,2 and a copy of q takes 0,2,3 and
  * is appended. Corners are divided through by their y before use. */
@@ -59,11 +59,11 @@ float* cVector_Z_void_2(V4* v);
 void cCollisionModel_FaceProperties_opAssign(UvX* d, const UvX* s);
 void cCollisionModel_FaceLocator_opAssign(UvY* d, const UvY* s);
 #if 0 /* merge_units */
-void func_003C01D0(CMesh* m);
+void std_vector_cCollisionFace_pop_back(CMesh* m);
 #endif /* merge_units */
 struct Counted; /* merge_units */
-void func_003C01D0(Counted* self); /* merge_units */
-#define func_003C01D0(a0) (func_003C01D0((Counted *)(a0))) /* merge_units */
+void std_vector_cCollisionFace_pop_back(Counted* self); /* merge_units */
+#define std_vector_cCollisionFace_pop_back(a0) (std_vector_cCollisionFace_pop_back((Counted *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
 void func_003C01B0(CTri* t, int i, V4* v);
@@ -72,24 +72,24 @@ void func_003C01B0(Q* table, int index, Q* value); /* merge_units */
 #define func_003C01B0(a0, a1, a2) (func_003C01B0((Q *)(a0), (a1), (Q *)(a2))) /* merge_units */
 
 #if 0 /* merge_units */
-void func_003C0020(CTri* t);
+void cCollisionFace_UpdateUnitNormal(CTri* t);
 #endif /* merge_units */
 struct cCollisionFace; /* merge_units */
-void func_003C0020(cCollisionFace* self); /* merge_units */
-#define func_003C0020(a0) (func_003C0020((cCollisionFace *)(a0))) /* merge_units */
+void cCollisionFace_UpdateUnitNormal(cCollisionFace* self); /* merge_units */
+#define cCollisionFace_UpdateUnitNormal(a0) (cCollisionFace_UpdateUnitNormal((cCollisionFace *)(a0))) /* merge_units */
 
 void cCollisionFace_ctor_cCollisionFaceR(CTri* d, const CTri* s);
 #if 0 /* merge_units */
-void func_003BFFF0(CMesh* m, CTri* t);
+void std_vector_cCollisionFace_push_back(CMesh* m, CTri* t);
 #endif /* merge_units */
 struct Vec112; /* merge_units */
 struct Elem112; /* merge_units */
-int func_003BFFF0(Vec112* v, Elem112* value); /* merge_units */
-#define func_003BFFF0(a0, a1) ((void)func_003BFFF0((Vec112 *)(a0), (Elem112 *)(a1))) /* merge_units */
+int std_vector_cCollisionFace_push_back(Vec112* v, Elem112* value); /* merge_units */
+#define std_vector_cCollisionFace_push_back(a0, a1) ((void)std_vector_cCollisionFace_push_back((Vec112 *)(a0), (Elem112 *)(a1))) /* merge_units */
 
 
 void cCollisionFace_dtor(CTri* t, int flag);
-void func_003BFAB0(CTri* q, CMesh* mesh, int idx, V4* v, float h);
+void ColFaceList_ClipFaceAgainstPlane(CTri* q, CMesh* mesh, int idx, V4* v, float h);
 }
 
 static inline V4 ClipEdge(const V4* a, const V4* b, float h)
@@ -130,14 +130,14 @@ static inline void EmitQuad(CTri* q, CMesh* mesh, V4* out)
     func_003C01B0(q, 0, &out[0]);
     func_003C01B0(q, 1, &out[1]);
     func_003C01B0(q, 2, &out[2]);
-    func_003C0020(q);
+    cCollisionFace_UpdateUnitNormal(q);
     {
         CTri t(*q);
         func_003C01B0(&t, 0, &out[0]);
         func_003C01B0(&t, 1, &out[2]);
         func_003C01B0(&t, 2, &out[3]);
-        func_003C0020(&t);
-        func_003BFFF0(mesh, &t);
+        cCollisionFace_UpdateUnitNormal(&t);
+        std_vector_cCollisionFace_push_back(mesh, &t);
         cCollisionFace_dtor(&t, -1);
     }
 }
@@ -152,13 +152,13 @@ static inline void Finish(CTri* q, CMesh* mesh, V4* out, int n)
             *cVector_Z_void_2(&out[i]) *= inv;
             func_003C01B0(q, i, &out[i]);
         }
-        func_003C0020(q);
+        cCollisionFace_UpdateUnitNormal(q);
     } else if (n == 4) {
         EmitQuad(q, mesh, out);
     }
 }
 
-void func_003BFAB0(CTri* q, CMesh* mesh, int idx, V4* v, float h)
+void ColFaceList_ClipFaceAgainstPlane(CTri* q, CMesh* mesh, int idx, V4* v, float h)
 {
     V4 out[4];
     int n = 0;
@@ -181,20 +181,20 @@ void func_003BFAB0(CTri* q, CMesh* mesh, int idx, V4* v, float h)
         CTri* last = mesh->data + mesh->count - 1;
         CTri* e = &mesh->data[idx];
         AssignTri(e, last);
-        func_003C01D0(mesh);
+        std_vector_cCollisionFace_pop_back(mesh);
     } else if (n >= 3) {
         Finish(q, mesh, out, n);
     }
 }
-#undef func_003C01D0 /* merge_units */
+#undef std_vector_cCollisionFace_pop_back /* merge_units */
 #undef func_003C01B0 /* merge_units */
-#undef func_003C0020 /* merge_units */
-#undef func_003BFFF0 /* merge_units */
+#undef cCollisionFace_UpdateUnitNormal /* merge_units */
+#undef std_vector_cCollisionFace_push_back /* merge_units */
 static inline void merge_flush_func_003BFAB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003BFAB0 */
+/* merge_units: end ColFaceList_ClipFaceAgainstPlane */
 
-/* merge_units: begin func_003BFFF0 */
+/* merge_units: begin std_vector_cCollisionFace_push_back */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -208,18 +208,18 @@ static inline void merge_flush_func_003BFAB0(void) {} /* merge_units */
 extern int std_vector_imp_cCollisionFace_insert(Vec112* v, Elem112* pos, int count, Elem112* value);
 
 /* push_back: insert one element at the end. */
-int func_003BFFF0(Vec112* v, Elem112* value) {
+int std_vector_cCollisionFace_push_back(Vec112* v, Elem112* value) {
     return std_vector_imp_cCollisionFace_insert(v, &v->data[v->count], 1, value);
 }
 static inline void merge_flush_func_003BFFF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003BFFF0 */
+/* merge_units: end std_vector_cCollisionFace_push_back */
 
-/* merge_units: begin func_003C0020 */
+/* merge_units: begin cCollisionFace_UpdateUnitNormal */
 #pragma push /* merge_units */
-/* func_003C0020: cCollisionFace unit-normal update (collision.cc; no prototype counterpart).
+/* cCollisionFace_UpdateUnitNormal: cCollisionFace unit-normal update (collision.cc; no prototype counterpart).
  * unitNormal = normalize(((v1 - v0) ^ (v2 - v0)) * sign(face->x)), where face is the model face the
- * face locator points at and sign is func_003C0180 (+1/-1). Matched by lane X3.
+ * face locator points at and sign is FloatSign_3C0180 (+1/-1). Matched by lane X3.
  * The VU0 macro-mode blocks (lqc2/sqc2/vsub/vopmula/vrsqrt, mfc1+qmtc2) and the 128-bit lq/sq vector
  * copies are inline asm because C cannot express them. The GCC-style volatile asm also reproduces
  * retail's per-site address recomputation (MW drops its address CSE around such statements). */
@@ -236,7 +236,7 @@ extern "C" {
 cCollisionModel* cCollisionModel_FaceLocator_ParentModel(const cCollisionModel_FaceLocator* l);
 int cCollisionModel_FaceLocator_FaceIndex(const cCollisionModel_FaceLocator* l);
 cCollisionModel_Face* cCollisionModel_GetFace(cCollisionModel* m, int i);
-float func_003C0180(float x);
+float FloatSign_3C0180(float x);
 }
 
 /* VU0 helpers one inline level below the operators (by-value result: `V r; Helper(&r, ...); return r;`).
@@ -268,27 +268,27 @@ struct cCollisionFace {
     cCollisionModel_FaceLocator faceLocator;
 };
 
-extern "C" void func_003C0020(cCollisionFace* self)
+extern "C" void cCollisionFace_UpdateUnitNormal(cCollisionFace* self)
 {
     cVector e1 = self->vertices[1] - self->vertices[0];
     cVector e2 = self->vertices[2] - self->vertices[0];
-    float s = func_003C0180(cCollisionModel_GetFace(cCollisionModel_FaceLocator_ParentModel(&self->faceLocator), cCollisionModel_FaceLocator_FaceIndex(&self->faceLocator))->x);
+    float s = FloatSign_3C0180(cCollisionModel_GetFace(cCollisionModel_FaceLocator_ParentModel(&self->faceLocator), cCollisionModel_FaceLocator_FaceIndex(&self->faceLocator))->x);
     cVector n = ((e1 ^ e2) * s).Normalize();
     self->unitNormal = n;
 }
 static inline void merge_flush_func_003C0020(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003C0020 */
+/* merge_units: end cCollisionFace_UpdateUnitNormal */
 
-/* merge_units: begin func_003C0180 */
+/* merge_units: begin FloatSign_3C0180 */
 #pragma push /* merge_units */
-float func_003C0180(float x) {
+float FloatSign_3C0180(float x) {
     if (x > 0.0f) return 1.0f;
     return -1.0f;
 }
 static inline void merge_flush_func_003C0180(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003C0180 */
+/* merge_units: end FloatSign_3C0180 */
 
 /* merge_units: begin func_003C01B0 */
 #pragma push /* merge_units */
@@ -300,30 +300,30 @@ void func_003C01B0(Q* table, int index, Q* value) {
     table[index] = tmp;
 }
 
-void func_003C01D0(Counted* self) {
+void std_vector_cCollisionFace_pop_back(Counted* self) {
     self->count = self->count - 1;
 }
 static inline void merge_flush_func_003C01B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003C01B0 */
 
-/* merge_units: begin func_003C01E0 */
+/* merge_units: begin cVector_YLessEqual */
 #pragma push /* merge_units */
 typedef struct A1_P1 { int a; float b; } A1_P1;
-int func_003C01E0(A1_P1* p, float x) { return p->b <= x; }
+int cVector_YLessEqual(A1_P1* p, float x) { return p->b <= x; }
 static inline void merge_flush_func_003C01E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003C01E0 */
+/* merge_units: end cVector_YLessEqual */
 
-/* merge_units: begin func_003C0200 */
+/* merge_units: begin std_vector_cCollisionFace_opIndex */
 #pragma push /* merge_units */
 /* Address of element `index` in a vector of 112-byte elements. */
-Elem112* func_003C0200(Vec112* v, int index) {
+Elem112* std_vector_cCollisionFace_opIndex(Vec112* v, int index) {
     return &v->data[index];
 }
 static inline void merge_flush_func_003C0200(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003C0200 */
+/* merge_units: end std_vector_cCollisionFace_opIndex */
 
 /* merge_units: begin func_003C0220 */
 #pragma push /* merge_units */

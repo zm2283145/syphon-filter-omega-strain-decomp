@@ -20,11 +20,11 @@ int cArray_cQuaternion_Size(Elem16Vec* v) {
     return v->count;
 }
 
-int* func_002181E0(PtrVec* v, int i) {
+int* SegVec_opIndex_2181E0(PtrVec* v, int i) {
     return v->data + i;
 }
 
-int func_002181F0(PtrVec* v) {
+int SegVec_Size_2181F0(PtrVec* v) {
     return v->count;
 }
 static inline void merge_flush_func_002181C0(void) {} /* merge_units */

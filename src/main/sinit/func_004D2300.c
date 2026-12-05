@@ -1,10 +1,10 @@
 #include "types.h"
-extern char D_004FFE60[], D_004FFE50[];
-extern char cBullet_ctor[], cBullet_dtor[], __arraydtor_cBullet[];
-extern char D_004A91C0[], D_004A91D0[], D_004A91E0[], D_004A91F0[], D_004A9200[], D_004A9208[];
-extern char D_0048B318, D_0048B320, D_0048B330, D_0048B338, D_0048B340, D_0048B348;
-extern char D_00493888[], D_00493890[];
-extern int D_00504000, D_00504008, D_00504010, D_00504018, D_00504020, D_00504028;
+extern char D_004FFE60[]; extern char D_004FFE50[];
+extern char cBullet_ctor[]; extern char cBullet_dtor[]; extern char __arraydtor_cBullet[];
+extern char D_004A91C0[]; extern char D_004A91D0[]; extern char D_004A91E0[]; extern char D_004A91F0[]; extern char D_004A9200[]; extern char D_004A9208[];
+extern char D_0048B318; extern char D_0048B320; extern char D_0048B330; extern char D_0048B338; extern char D_0048B340; extern char D_0048B348;
+extern char D_00493888[]; extern char D_00493890[];
+extern int D_00504000; extern int D_00504008; extern int D_00504010; extern int D_00504018; extern int D_00504020; extern int D_00504028;
 extern int D_004A9098;
 extern char D_004DCD88[];
 extern char* D_00504030;
@@ -14,7 +14,7 @@ extern char D_004A9218[];
 extern void __construct_array(void* arr, void* ctor, void* dtor, int size, int n);
 extern void __register_global_object(void* obj, void* dtor, void* link);
 extern int cScriptBase_registerGlobalVar();
-extern int D_004A90A0, D_004A90A4, D_004A90A8, D_004A90AC, D_004A90B0, D_004A90B4, D_004A90B8, D_004A90BC, D_004A90C0, D_004A90C4, D_004A90C8, D_004A90CC, D_004A90D0, D_004A90D4, D_004A90D8, D_004A90DC, D_004A90E0, D_004A90E4, D_004A9104, D_004A90E8, D_004A90EC, D_004A90F0, D_004A90F4, D_004A90F8, D_004A90FC, D_004A9100, D_004A9108, D_004A910C, D_004A9110, D_004A9114, D_004A9118, D_004A911C, D_004A9120, D_004A9124, D_004A9144, D_004A9128, D_004A912C, D_004A9130, D_004A9134, D_004A9138, D_004A913C, D_004A9140, D_004A9148, D_004A914C, D_004A9150, D_004A9154, D_004A9158, D_004A915C, D_004A9160, D_004A9164, D_004A9184, D_004A9168, D_004A916C, D_004A9170, D_004A9174, D_004A9178, D_004A917C, D_004A9180, D_004A9188, D_004A918C, D_004A9190, D_004A9194, D_004A9198, D_004A919C;
+extern int D_004A90A0; extern int D_004A90A4; extern int D_004A90A8; extern int D_004A90AC; extern int D_004A90B0; extern int D_004A90B4; extern int D_004A90B8; extern int D_004A90BC; extern int D_004A90C0; extern int D_004A90C4; extern int D_004A90C8; extern int D_004A90CC; extern int D_004A90D0; extern int D_004A90D4; extern int D_004A90D8; extern int D_004A90DC; extern int D_004A90E0; extern int D_004A90E4; extern int D_004A9104; extern int D_004A90E8; extern int D_004A90EC; extern int D_004A90F0; extern int D_004A90F4; extern int D_004A90F8; extern int D_004A90FC; extern int D_004A9100; extern int D_004A9108; extern int D_004A910C; extern int D_004A9110; extern int D_004A9114; extern int D_004A9118; extern int D_004A911C; extern int D_004A9120; extern int D_004A9124; extern int D_004A9144; extern int D_004A9128; extern int D_004A912C; extern int D_004A9130; extern int D_004A9134; extern int D_004A9138; extern int D_004A913C; extern int D_004A9140; extern int D_004A9148; extern int D_004A914C; extern int D_004A9150; extern int D_004A9154; extern int D_004A9158; extern int D_004A915C; extern int D_004A9160; extern int D_004A9164; extern int D_004A9184; extern int D_004A9168; extern int D_004A916C; extern int D_004A9170; extern int D_004A9174; extern int D_004A9178; extern int D_004A917C; extern int D_004A9180; extern int D_004A9188; extern int D_004A918C; extern int D_004A9190; extern int D_004A9194; extern int D_004A9198; extern int D_004A919C;
 
 void StaticInit_bullet(void)
 {

@@ -29,7 +29,7 @@ static inline void merge_flush_func_003AC6D0(void) {} /* merge_units */
 
 #pragma push
 #pragma cplusplus on
-extern "C" void func_003ACD30(void* list, int flag); /* gsynth: defined below */
+extern "C" void cSkaPlaybackGroupList_SetAllFlag33(void* list, int flag); /* gsynth: defined below */
 #pragma pop
 #pragma cplusplus on
 
@@ -79,7 +79,7 @@ int cDequeue_cSkaSystem_Request_ReverseIterator_opEq(void* a, void* b);
 void cSkaSystem_Request_Process(float w, Slot* s, unsigned char* a, float* nw, unsigned char* b, void* p, unsigned char* f, float t);
 int cSkaAnimCheckpoints_HasScheduledEvents(NNotify* n);
 int cSkaPlaybackGroupId_IsValid(int* p);
-int func_003AD1E0(int* g, int* p);
+int cSkaPlaybackGroupList_FindCheckpointsById(int* g, int* p);
 void cSkaAnimCheckpoints_TriggerScheduledEvents(NNotify* n, int x);
 #if 0 /* merge_units */
 int cSkaSystem_Request_PlaybackGroupId(Slot* s);
@@ -88,9 +88,9 @@ int cSkaSystem_Request_PlaybackGroupId(Slot* s);
 
 bool AnimGroup_IsComplete(int* g, int x);
 #if 0 /* merge_units */
-void func_003ACD30(int* g, unsigned char f);
+void cSkaPlaybackGroupList_SetAllFlag33(int* g, unsigned char f);
 #endif /* merge_units */
-#define func_003ACD30(a0, a1) ((void)func_003ACD30((void *)(a0), (int)(a1))) /* merge_units */
+#define cSkaPlaybackGroupList_SetAllFlag33(a0, a1) ((void)cSkaPlaybackGroupList_SetAllFlag33((void *)(a0), (int)(a1))) /* merge_units */
 
 
 }
@@ -151,7 +151,7 @@ extern "C" void cSkaRequestStream_ProcessCurrentlyPlayingItems(void* a0, void* a
         s->done = 0;
         cSkaRequestStream_ProcessCurrentlyPlayingItems(a0, a1, q, req, nflag, nw, t);
         if (cSkaAnimCheckpoints_HasScheduledEvents(&s->notify) && cSkaPlaybackGroupId_IsValid(s->x1C)) {
-            cSkaAnimCheckpoints_TriggerScheduledEvents(&s->notify, func_003AD1E0(&s->grp, s->x1C));
+            cSkaAnimCheckpoints_TriggerScheduledEvents(&s->notify, cSkaPlaybackGroupList_FindCheckpointsById(&s->grp, s->x1C));
         }
         if (started) {
             MsgSend(&s->msg, 1, t);
@@ -171,17 +171,17 @@ extern "C" void cSkaRequestStream_ProcessCurrentlyPlayingItems(void* a0, void* a
             MsgSend(&s->msg, 4, t);
             NotifySend(&s->notify, 4, 1);
         }
-        func_003ACD30(&s->grp, flag);
+        cSkaPlaybackGroupList_SetAllFlag33(&s->grp, flag);
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003AC6E0(void) {}
 #undef cSkaSystem_Request_PlaybackGroupId /* merge_units */
-#undef func_003ACD30 /* merge_units */
+#undef cSkaPlaybackGroupList_SetAllFlag33 /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AC6E0 */
 
-/* merge_units: begin func_003ACD30 */
+/* merge_units: begin cSkaPlaybackGroupList_SetAllFlag33 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
@@ -197,7 +197,7 @@ void cLListIterator_cSkaPlaybackGroupPtr_ctor(It_3ACD30* out, Raw_3ACD30* raw);
 void std_list_cSkaPlaybackGroupPtr_end(Raw_3ACD30* out, void* list);
 }
 
-extern "C" void func_003ACD30(void* list, int flag)
+extern "C" void cSkaPlaybackGroupList_SetAllFlag33(void* list, int flag)
 {
     It_3ACD30 first;
     It_3ACD30 last;
@@ -218,4 +218,4 @@ extern "C" void func_003ACD30(void* list, int flag)
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003ACD30(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_003ACD30 */
+/* merge_units: end cSkaPlaybackGroupList_SetAllFlag33 */

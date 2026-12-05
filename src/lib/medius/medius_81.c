@@ -58,5 +58,5 @@ void UPnP_ScpdStartElement(const char *el, const char **atts, P_0030FBA0 *p)
 
 /* compiler: ee-gcc 2.96 -O2 */
 /* Process the packet once. */
-DEFINE_PACKET_ONCE_PROCESS(func_0030FD30)
+DEFINE_PACKET_ONCE_PROCESS(UPnP_ScpdEndElement)
 /* merge_units: end medius_30FD30 */

@@ -586,7 +586,7 @@ extern int SetPlayerStatus(Conn_2EE4C8* c, int flags);
 #endif /* merge_units */
 #define SetPlayerStatus(a0, a1) (SetPlayerStatus((void *)(a0), (a1))) /* merge_units */
 
-extern void func_002FB2D8(void** buf, int size);
+extern void rt_memory_allocate_2FB2D8(void** buf, int size);
 #if 0 /* merge_units */
 extern void* memcpy(void* d, const void* s, unsigned int n);
 #endif /* merge_units */
@@ -683,7 +683,7 @@ int GridProcessVideoPack(Net_2EE4C8* net, Pkt_2EE4C8* pkt, Self_2EE4C8* self, ch
                     return -1;
                 }
                 if (conn->buf == 0) {
-                    func_002FB2D8(&conn->buf, 0x800);
+                    rt_memory_allocate_2FB2D8(&conn->buf, 0x800);
                     if (conn->buf == 0) {
                         return 0;
                     }

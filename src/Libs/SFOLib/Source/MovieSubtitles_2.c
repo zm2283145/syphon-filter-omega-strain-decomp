@@ -45,7 +45,7 @@ char* std_basic_string_char_char_traits_char_c_str(void* s);
 int Libc_Strncmp(const char* a, const char* b, int n);
 int atof(char* s);
 float SoftFloat_DoubleToFloat(int v);
-void func_003FD2D0(char* s);
+void globalization_Utf8ToLocal_charP(char* s);
 }
 
 static inline bool IsSp_40FF20(char c) { return c == ' '; }
@@ -127,7 +127,7 @@ extern "C" void cSubtitleFeed_ParseINISectionFEED(Subs40FF20* self, void* line)
                 if (*p == '"') p++;
                 for (i = 0; *p != '"' && i < 99; i++) *d++ = *p++;
                 *d = 0;
-                func_003FD2D0(e->text[e->count]);
+                globalization_Utf8ToLocal_charP(e->text[e->count]);
                 e->count++;
             }
         }

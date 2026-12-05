@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00214BC0 */
+/* merge_units: begin Game_IsMultiplayer_214BC0 */
 #pragma push /* merge_units */
 /*
  * Matched functions from GameGOBJ.cc (byte-identical with the retail executable).
@@ -14,12 +14,12 @@
 
 extern unsigned char g_IsMultiplayer;
 
-int func_00214BC0(void) {
+int Game_IsMultiplayer_214BC0(void) {
     return g_IsMultiplayer;
 }
 static inline void merge_flush_func_00214BC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00214BC0 */
+/* merge_units: end Game_IsMultiplayer_214BC0 */
 
 /* merge_units: begin func_00214BD0 */
 #pragma push /* merge_units */

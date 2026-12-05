@@ -182,9 +182,9 @@ static inline void merge_flush_func_00424F60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00424F60 */
 
-/* merge_units: begin func_00425600 */
+/* merge_units: begin Quad_opAssign_425600 */
 #pragma push /* merge_units */
-Quad* func_00425600(Quad* d, Quad* s) {
+Quad* Quad_opAssign_425600(Quad* d, Quad* s) {
     d->a = s->a;
     d->b = s->b;
     d->c = s->c;
@@ -193,7 +193,7 @@ Quad* func_00425600(Quad* d, Quad* s) {
 }
 static inline void merge_flush_func_00425600(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00425600 */
+/* merge_units: end Quad_opAssign_425600 */
 
 /* merge_units: begin func_00425630 */
 #pragma push /* merge_units */

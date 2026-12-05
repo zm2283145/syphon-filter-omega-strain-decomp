@@ -44,7 +44,7 @@ extern void GlobalMediusTypeServerSessionBeginCallback(void);
 extern void GlobalMediusTypeServerSessionEndCallback(void);
 extern void GlobalMediusTypeServerMoveGameWorldOnMeCallback(void);
 extern short D_0048C414;
-extern int D_0048C404, D_0048C418, D_0048C3E8, D_0048C3EC, D_0048C3F0, D_0048C3F4;
+extern int D_0048C404; extern int D_0048C418; extern int D_0048C3E8; extern int D_0048C3EC; extern int D_0048C3F0; extern int D_0048C3F4;
 typedef struct InitParams { int x0, x4, x8, xC, x10, x14, x18, x1C; } InitParams;
 typedef struct DmeCfg { int x0, x4, x8, xC, x10, x14, x18; } DmeCfg;
 typedef struct DmeRes { int r[8]; } DmeRes;

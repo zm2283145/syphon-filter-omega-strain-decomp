@@ -1,14 +1,14 @@
 #include "types.h"
-extern char D_00493910[], D_00493880[], D_00493878[], D_00493890[], D_00493898[];
-extern char D_00493938, D_00493940;
+extern char D_00493910[]; extern char D_00493880[]; extern char D_00493878[]; extern char D_00493890[]; extern char D_00493898[];
+extern char D_00493938; extern char D_00493940;
 extern char D_0055A180[];
-extern int D_0055A188, D_0055A190, D_0055A198, D_0055A1A0, D_0055A1A8, D_0055A1B0;
-extern int D_0055A1B8, D_0055A1C0, D_0055A1C8, D_0055A1D0;
+extern int D_0055A188; extern int D_0055A190; extern int D_0055A198; extern int D_0055A1A0; extern int D_0055A1A8; extern int D_0055A1B0;
+extern int D_0055A1B8; extern int D_0055A1C0; extern int D_0055A1C8; extern int D_0055A1D0;
 extern char* g_CasEventMsgClass;
 extern int g_NoneWord;
-extern char Script_PerformAction[], Script_PerformAction_2[], Script_PerformAction_3[];
-extern char Script_PerformAction_WithObject[], Script_PerformAction_WithObject_2[];
-extern char Script_PerformAction_WithObject_3[], Script_PerformAction_WithObject_4[];
+extern char Script_PerformAction[]; extern char Script_PerformAction_2[]; extern char Script_PerformAction_3[];
+extern char Script_PerformAction_WithObject[]; extern char Script_PerformAction_WithObject_2[];
+extern char Script_PerformAction_WithObject_3[]; extern char Script_PerformAction_WithObject_4[];
 extern char Script_StopPerformingAction[];
 extern int cScriptBase_registerEnum();
 extern int cScriptBase_registerGlobalVar();

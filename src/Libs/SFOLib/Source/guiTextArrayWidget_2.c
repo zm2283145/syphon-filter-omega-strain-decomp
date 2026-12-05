@@ -414,7 +414,7 @@ static inline void release_buffer(TextArrayStore* store)
 }
 
 /* Release pointer storage before optional vector deletion. */
-extern "C" TextArrayStore* func_00426AE0(TextArrayStore* self, short deleteFlag)
+extern "C" TextArrayStore* TextArrayStore_dtor_426AE0(TextArrayStore* self, short deleteFlag)
 {
     if (self) {
         release_buffer(self);

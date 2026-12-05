@@ -4,7 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00447790 */
+/* merge_units: begin SFOLobby_Callback_GetGames */
 #pragma push /* merge_units */
 #include "types.h"
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
@@ -43,7 +43,7 @@ typedef struct Req447790 {
     int f4C;
 } Req447790;
 
-extern "C" void func_00447790(int d0, int d1, int d2, char *arg3)
+extern "C" void SFOLobby_Callback_GetGames(int d0, int d1, int d2, char *arg3)
 {
     int n1;
     int n2;
@@ -114,7 +114,7 @@ extern "C" void func_00447790(int d0, int d1, int d2, char *arg3)
     }
 }
 #pragma pop /* merge_units */
-/* merge_units: end func_00447790 */
+/* merge_units: end SFOLobby_Callback_GetGames */
 
 /* merge_units: begin func_00447A30 */
 #pragma push /* merge_units */

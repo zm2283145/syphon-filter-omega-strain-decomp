@@ -74,10 +74,10 @@ int rt_list_buf_recalculate_end_index(L *l)
 #undef rt_list_buf_get_head /* merge_units */
 /* merge_units: end func_002FB238 */
 
-/* merge_units: begin func_002FB2D8 */
+/* merge_units: begin rt_memory_allocate_2FB2D8 */
 void *(*D_004908E0)(int) = 0;
 extern void *Libc_Malloc(int);
-int func_002FB2D8(void **out, long sz)
+int rt_memory_allocate_2FB2D8(void **out, long sz)
 {
     void *p;
     if (D_004908E0 == 0) {
@@ -91,17 +91,17 @@ int func_002FB2D8(void **out, long sz)
     }
     return 0;
 }
-/* merge_units: end func_002FB2D8 */
+/* merge_units: end rt_memory_allocate_2FB2D8 */
 
 /* merge_units: begin func_002FB350 */
-extern int func_002FB2D8(void **out, long sz);
+extern int rt_memory_allocate_2FB2D8(void **out, long sz);
 extern void *memset(void *, int, unsigned int);
 int rt_memory_allocate_init_zero(void **out, long sz)
 {
     int r;
     if (out == 0) return 1;
     *out = 0;
-    r = func_002FB2D8(out, sz);
+    r = rt_memory_allocate_2FB2D8(out, sz);
     if (r) return r;
     if (*out) {
         memset(*out, 0, sz);
@@ -127,9 +127,9 @@ int rt_memory_free(int *p)
 
 /* merge_units: begin func_002FB418 */
 #if 0 /* merge_units */
-extern int func_002FB2D8(int *, unsigned long);
+extern int rt_memory_allocate_2FB2D8(int *, unsigned long);
 #endif /* merge_units */
-#define func_002FB2D8(a0, a1) (func_002FB2D8((void * *)(a0), (long)(a1))) /* merge_units */
+#define rt_memory_allocate_2FB2D8(a0, a1) (rt_memory_allocate_2FB2D8((void * *)(a0), (long)(a1))) /* merge_units */
 
 extern int rt_memory_get_aligned_address(int *, int, unsigned short);
 int rt_memory_align_alloc(int *o, unsigned int size, unsigned short align)
@@ -142,13 +142,13 @@ int rt_memory_align_alloc(int *o, unsigned int size, unsigned short align)
         size += align - 1;
         size += align - size % align;
     }
-    r = func_002FB2D8(o, size);
+    r = rt_memory_allocate_2FB2D8(o, size);
     if (r) return r;
     r = rt_memory_get_aligned_address(o + 1, o[0], align);
     __asm__ __volatile__("");
     return r;
 }
-#undef func_002FB2D8 /* merge_units */
+#undef rt_memory_allocate_2FB2D8 /* merge_units */
 /* merge_units: end func_002FB418 */
 
 /* merge_units: begin func_002FB4A8 */

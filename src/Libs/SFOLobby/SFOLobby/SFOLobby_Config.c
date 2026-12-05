@@ -80,7 +80,7 @@ extern char* strchr(const char*, int);
 extern void Libc_Strupr(char*);
 extern void sceCdInit(int);
 extern void sceSifExitCmd(void);
-extern int func_00169920(void);
+extern int cMachine_IsIdleOrDone(void);
 extern void LoadExecPS2_2(char*, int, char**);
 void SFOLobby_ConfigLaunchNetGui(char* name, char* arg) {
     char buf[0x100];
@@ -97,10 +97,10 @@ void SFOLobby_ConfigLaunchNetGui(char* name, char* arg) {
     has = arg && strlen(arg);
     argc = has + 1;
     if (D_00585E68) {
-        if (func_00169920()) LoadExecPS2_2("cdrom0:\\NETGUI\\NTGUI2CN.ELF;1", argc, argv);
+        if (cMachine_IsIdleOrDone()) LoadExecPS2_2("cdrom0:\\NETGUI\\NTGUI2CN.ELF;1", argc, argv);
         else LoadExecPS2_2("cdrom0:\\NETGUI\\NTGUI2CP.ELF;1", argc, argv);
     } else {
-        if (func_00169920()) LoadExecPS2_2("host0:NETGUI/NTGUI2HN.ELF", argc, argv);
+        if (cMachine_IsIdleOrDone()) LoadExecPS2_2("host0:NETGUI/NTGUI2HN.ELF", argc, argv);
         else LoadExecPS2_2("host0:NETGUI/NTGUI2HP.ELF", argc, argv);
     }
 }

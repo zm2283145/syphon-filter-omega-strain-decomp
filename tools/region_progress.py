@@ -47,6 +47,16 @@ rules and the status of each block in config/<serial>/symbol_map.txt:
     unplaced     masked bytes occur, but no consistent, free place
     absent       masked bytes occur nowhere in the executable
 
+Functions that tools/region_match.py verified by compiling the region
+source (progress/<serial>/region_matches.json) are credited as well:
+
+    source       region-specific code matched through region guards
+    compiled     unchanged code the carry-over could not place
+
+The report adds two categories that split the functions: code shared with
+US and region-specific code (absent from the region, or matched only as
+"source"), so region differences are tracked separately.
+
 Inputs: build/SCUS_972.64 (+ .ok), build/SCUS_972.64.map, the linked
 objects, objdiff.json, build/report.json and orig/<file> named (with its
 SHA-256) by config/<serial>/region.json. The report lists the same units and
@@ -1047,18 +1057,78 @@ def measures(fn, fm, ct, cm, dt, dm, units, complete, cc, cd):
     }
 
 
-def make_report(us, serial, blocks, unit_data):
+CREDITED = ("matched", "source", "compiled")
+
+
+def load_region_matches(root, serial):
+    """Functions tools/region_match.py verified by compiling the region source.
+
+    Returns {(unit, name): (region address, status)}: "source" for code that
+    differs from US and matches through region guards, "compiled" for
+    unchanged code the carry-over could not place.
+    """
+    path = root / "progress" / serial / "region_matches.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text())
+    out = {}
+    for key, status in (("matched", "source"), ("unchanged_code", "compiled")):
+        for m in data.get(key, []):
+            out[(m["unit"], m["name"])] = (int(m["region_address"], 16), status)
+    return out
+
+
+def credit_region_matches(blocks, matches):
+    """Credit verified region-source matches; return the region-specific set.
+
+    A function is region-specific when its US bytes occur nowhere in the
+    region (carry-over status "absent") or it matched only through region
+    guards. Carry-over matches are never overridden.
+    """
+    code = [b for b in blocks if b.kind == "code"]
+    taken = {b.region for b in code if b.status == "matched"}
+    specific = {(b.unit, b.name) for b in code if b.status == "absent"}
+    # A match list written before a unit merge names the old unit; fall back
+    # to the function name when it is unique on both sides.
+    names = defaultdict(list)
+    for (unit, name), hit in matches.items():
+        names[name].append(hit)
+    counts = defaultdict(int)
+    for b in code:
+        counts[b.name] += 1
+    for b in code:
+        hit = matches.get((b.unit, b.name))
+        if hit is None and counts[b.name] == 1 and len(names[b.name]) == 1:
+            hit = names[b.name][0]
+        if hit is None or b.status == "matched" or hit[0] in taken:
+            continue
+        b.region, b.status = hit
+        taken.add(b.region)
+        if b.status == "source":
+            specific.add((b.unit, b.name))
+    return specific
+
+
+def make_report(us, serial, blocks, unit_data, specific=frozenset()):
     by_func = {(b.unit, b.name): b for b in blocks if b.kind == "code"}
     report = {"measures": {}, "units": [], "version": 2, "categories": []}
     cat_rows = defaultdict(list)
     rows = []
+    # Function-level split: code shared with US vs region-specific code.
+    split_rows = {"shared": [], "region_specific": []}
     for unit in us.report["units"]:
         u = copy.deepcopy(unit)
         um = unit["measures"]
         fm = fn = cm = ct = 0
+        part = {k: [0, 0, 0, 0] for k in split_rows}
         for f in u.get("functions", []):
             b = by_func[(unit["name"], f["name"])]
-            ok = b.status == "matched"
+            ok = b.status in CREDITED
+            p = part["region_specific" if (b.unit, b.name) in specific else "shared"]
+            p[0] += 1
+            p[1] += ok
+            p[2] += b.size
+            p[3] += b.size if ok else 0
             f["fuzzy_match_percent"] = 100.0 if ok else 0.0
             meta = f.setdefault("metadata", {})
             if ok:
@@ -1089,11 +1159,23 @@ def make_report(us, serial, blocks, unit_data):
         rows.append(row)
         for cat in u["metadata"].get("progress_categories", []):
             cat_rows[cat].append(row)
+        for key, (pn, pm, pt, pc) in part.items():
+            pdt, pdm = (dt, dm) if key == "shared" else (0, 0)
+            if not pn and not pdt:
+                continue
+            done = pm == pn and pdm == pdt
+            split_rows[key].append((pn, pm, pt, pc, pdt, pdm, 1, int(done),
+                                    pt if done else 0, pdt if done else 0))
     report["measures"] = measures(*[sum(c) for c in zip(*rows)])
     for cat in us.report["categories"]:
         name = serial if cat["id"] == "main" else cat["name"]
         report["categories"].append({"id": cat["id"], "name": name,
                                      "measures": measures(*[sum(c) for c in zip(*cat_rows[cat["id"]])])})
+    if specific:
+        names = {"shared": f"{serial} code shared with US", "region_specific": f"{serial} region-specific code"}
+        for key, srows in split_rows.items():
+            sums = [sum(c) for c in zip(*srows)] if srows else [0] * 10
+            report["categories"].append({"id": key, "name": names[key], "measures": measures(*sums)})
     return report
 
 
@@ -1108,17 +1190,19 @@ def load_region(root, serial):
     return cfg, Image(path)
 
 
-def measure(us, region, serial):
+def measure(us, region, serial, matches=None):
     blocks, unit_data = build_blocks(us)
     Matcher(us, region, blocks).run()
-    return blocks, make_report(us, serial, blocks, unit_data)
+    specific = credit_region_matches(blocks, matches or {})
+    return blocks, make_report(us, serial, blocks, unit_data, specific)
 
 
 def write_outputs(root, serial, blocks, report):
     out = root / "progress" / serial / "report.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, separators=(",", ":")) + "\n", newline="\n")
-    lines = [f"// {serial}: region address of each US function and its carry-over status.",
+    lines = [f"// {serial}: region address of each US function and its carry-over status",
+             "// (source/compiled: matched by compiling the region source, tools/region_match.py).",
              "// Generated by tools/region_progress.py; do not edit."]
     for b in sorted((b for b in blocks if b.kind == "code"), key=lambda b: b.us):
         where = f"0x{b.region:08X}" if b.region is not None else "?"
@@ -1137,6 +1221,11 @@ def summary(serial, blocks, report):
     for b in blocks:
         size[(b.kind, b.status)] += b.size
     print("   ", ", ".join(f"{k} {s}: {n} ({size[(k, s)]} B)" for (k, s), n in sorted(st.items())))
+    for cat in report["categories"]:
+        if cat["id"] in ("shared", "region_specific"):
+            c = cat["measures"]
+            print(f"    {cat['name']}: {c['matched_functions']}/{c['total_functions']} functions, "
+                  f"{c['matched_code']}/{c['total_code']} code bytes ({c['matched_code_percent']:.2f}%)")
 
 
 def main():
@@ -1160,7 +1249,7 @@ def main():
     serials = args.serials or sorted(p.parent.name for p in (ROOT / "config").glob("*/region.json"))
     for serial in serials:
         _, region = load_region(ROOT, serial)
-        blocks, report = measure(us, region, serial)
+        blocks, report = measure(us, region, serial, load_region_matches(ROOT, serial))
         write_outputs(ROOT, serial, blocks, report)
         summary(serial, blocks, report)
 

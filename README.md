@@ -25,8 +25,10 @@ To continue the work, start with [docs/HANDOFF.md](docs/HANDOFF.md).
 ByteMatch report categories cover the main executable, plus separate
 [script/mission and VU components](docs/component_progress.md).
 The PAL (SCES_520.33) and Korean (SCKA_200.32) executables are tracked as the
-`SCES_520.33_report` and `SCKA_200.32_report` artifacts, crediting only the
-existing US matches that carry over unchanged ([Region progress](docs/region_progress.md)).
+`SCES_520.33_report` and `SCKA_200.32_report` artifacts. They credit US matches
+that carry over unchanged plus region-specific functions matched through region
+guards, and split code into "shared with US" and "region-specific"
+([Region progress](docs/region_progress.md)).
 No loadable overlay and no IOP module is tracked (owner's decisions of
 2026-12-03); see [Overlay progress](docs/overlay_progress.md) and
 [Component progress](docs/component_progress.md).

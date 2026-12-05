@@ -110,5 +110,46 @@ class MatcherTests(unittest.TestCase):
             self.assertEqual((b.region, b.status), (b.us, "matched"))
 
 
+class RegionMatchCreditTests(unittest.TestCase):
+    def test_region_source_matches_are_credited_and_split(self):
+        same = func("u", "same", 0x1000, 0x10)
+        same.region, same.status = 0x1100, "matched"
+        diff = func("u", "diff", 0x2000, 0x20)
+        diff.status = "absent"
+        left = func("u", "left", 0x3000, 0x30)
+        left.status = "absent"
+        stub = func("u", "stub", 0x4000, 0x8)
+        stub.status = "unconfirmed"
+        matches = {("u", "diff"): (0x2100, "source"), ("u", "stub"): (0x4100, "compiled"),
+                   ("u", "same"): (0x9000, "compiled")}
+        specific = rp.credit_region_matches([same, diff, left, stub], matches)
+        self.assertEqual(specific, {("u", "diff"), ("u", "left")})
+        self.assertEqual([(b.region, b.status) for b in (same, diff, left, stub)],
+                         [(0x1100, "matched"), (0x2100, "source"), (None, "absent"), (0x4100, "compiled")])
+
+        fns = [{"name": n} for n in ("same", "diff", "left", "stub")]
+        unit = {"name": "u", "functions": fns, "measures": {"total_data": "0", "matched_data": "0"},
+                "metadata": {"progress_categories": ["main"]}}
+        us = SimpleNamespace(report={"units": [unit], "categories": [{"id": "main", "name": "main"}]})
+        report = rp.make_report(us, "SER", [same, diff, left, stub], {}, specific)
+        self.assertEqual(report["measures"]["matched_functions"], 3)
+        cats = {c["id"]: c["measures"] for c in report["categories"]}
+        self.assertEqual((cats["region_specific"]["matched_functions"], cats["region_specific"]["total_functions"]),
+                         (1, 2))
+        self.assertEqual((cats["shared"]["matched_functions"], cats["shared"]["total_functions"]), (2, 2))
+
+    def test_match_from_an_older_unit_is_credited_by_unique_name(self):
+        moved = func("new_unit", "moved", 0x1000, 0x10)
+        moved.status = "absent"
+        dup_a = func("a", "dup", 0x2000, 0x10)
+        dup_a.status = "absent"
+        dup_b = func("b", "dup", 0x3000, 0x10)
+        dup_b.status = "absent"
+        matches = {("old_unit", "moved"): (0x1100, "source"), ("old_unit", "dup"): (0x2100, "source")}
+        rp.credit_region_matches([moved, dup_a, dup_b], matches)
+        self.assertEqual([(b.region, b.status) for b in (moved, dup_a, dup_b)],
+                         [(0x1100, "source"), (None, "absent"), (None, "absent")])
+
+
 if __name__ == "__main__":
     unittest.main()

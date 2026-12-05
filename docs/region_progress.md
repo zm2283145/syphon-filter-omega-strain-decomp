@@ -1,9 +1,18 @@
 # Region progress (PAL and Korea)
 
 The source tree builds the NTSC-U executable `SCUS_972.64`. Two other retail
-releases are tracked in ByteMatch. Their numbers come only from **existing US
-matches that carry over unchanged**. No source is written or changed for
-region-specific code, and no overlay or IRX module is tracked.
+releases are tracked in ByteMatch. Their reports credit two kinds of match:
+
+* **carry-over:** existing US matches whose bytes occur unchanged in the
+  region (the method below);
+* **region source:** functions that differ from US and that
+  `tools/region_match.py` verified by compiling the same source with region
+  guards (`include/region.h`), listed in `progress/<serial>/region_matches.json`
+  ([PAL](region_pal_matching.md), [Korea](region_kor_matching.md)).
+
+Each report splits code into **shared with US** and **region-specific**, so
+the region differences can be tracked on their own. No overlay or IRX module
+is tracked.
 
 | Serial | Release | File size | SHA-256 |
 | --- | --- | --- | --- |
@@ -161,40 +170,69 @@ sizes and categories. The `main` category is named after the serial.
 
 * A function scores 100% if it matched and 0% otherwise. A matched
   function's region address is in `metadata.virtual_address`.
+* After carry-over, each entry of `progress/<serial>/region_matches.json` is
+  credited: `matched` entries as `source`, `unchanged_code` entries as
+  `compiled`. A carry-over match is never overridden, no region address is
+  credited twice, and an entry naming a unit that has since been merged is
+  matched by its function name when that name is unique.
 * Unit data is the US matched data scaled by the share of the unit's
   data-section bytes found intact. This is all-or-nothing per section.
+* Two extra categories split the code:
+  * `region_specific` ("<serial> region-specific code") holds every function
+    whose US bytes are `absent` from the region or that matched only as
+    `source`;
+  * `shared` ("<serial> code shared with US") holds the rest and all data.
 * `config/<serial>/symbol_map.txt` lists every US function's region
-  address (or `?`) and its status: `matched`, `relocation`, `dangling`,
-  `unconfirmed`, `ambiguous`, `unplaced` or `absent`.
+  address (or `?`) and its status: `matched`, `source`, `compiled`,
+  `relocation`, `dangling`, `unconfirmed`, `ambiguous`, `unplaced` or
+  `absent`.
 
 ## Results
 
 | | Functions | Code bytes | Data bytes | Complete units |
 | --- | --- | --- | --- | --- |
-| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 (100%) | 339,640 / 339,664 | 4,163 / 4,164 |
-| `SCES_520.33` | 13,849 / 14,348 | 3,339,900 (91.24%) | 298,667 (87.93%) | 3,792 / 4,164 |
-| `SCKA_200.32` | 13,560 / 14,348 | 3,133,344 (85.60%) | 296,529 (87.30%) | 3,653 / 4,164 |
+| `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 (100%) | 339,640 / 339,664 | 4,132 / 4,133 |
+| `SCES_520.33` | 14,054 / 14,348 | 3,441,560 (94.02%) | 298,669 (87.93%) | 3,815 / 4,133 |
+| `SCKA_200.32` | 13,910 / 14,348 | 3,330,012 (90.97%) | 296,531 (87.30%) | 3,736 / 4,133 |
 
-The previous method (unique pins, neighbours, and plain majority votes)
-gave PAL 13,769 functions (90.94% code, 82.45% data, 3,616 units) and
-Korea 13,471 (85.30%, 81.15%, 3,480).
+Region differences (code only):
+
+| | Shared with US | Region-specific |
+| --- | --- | --- |
+| `SCES_520.33` | 13,850 / 13,869 functions, 99.95% of 3,341,596 B | 204 / 479 functions, 31.87% of 318,876 B |
+| `SCKA_200.32` | 13,566 / 13,588 functions, 99.78% of 3,140,540 B | 344 / 760 functions, 37.78% of 519,932 B |
+
+Credited functions by kind:
+
+| Status | PAL | Korea |
+| --- | --- | --- |
+| matched (carry-over) | 13,849 (3,339,900) | 13,560 (3,133,344) |
+| source (region source) | 204 (101,616) | 344 (196,436) |
+| compiled (unchanged code, compiled) | 1 (44) | 6 (232) |
+
+Before region-source crediting the reports gave PAL 13,849 functions
+(91.24% code) and Korea 13,560 (85.60%). The earlier carry-over method
+(unique pins, neighbours, and plain majority votes) gave PAL 13,769
+functions (90.94% code, 82.45% data, 3,616 units) and Korea 13,471
+(85.30%, 81.15%, 3,480).
 
 Unmatched functions (count, bytes):
 
 | Status | PAL | Korea |
 | --- | --- | --- |
-| absent | 479 (318,876) | 758 (519,752) |
-| unplaced | 9 (1,148) | 10 (1,228) |
-| unconfirmed | 8 (288) | 12 (464) |
-| ambiguous | 2 (88) | 3 (120) |
+| absent | 275 (217,260) | 416 (323,496) |
+| unplaced | 9 (1,148) | 8 (1,048) |
+| unconfirmed | 8 (288) | 7 (276) |
+| ambiguous | 1 (44) | 2 (76) |
 | relocation | 1 (172) | 4 (5,472) |
 | dangling | 0 | 1 (92) |
-| **Total** | **499** | **788** |
+| **Total** | **294** | **438** |
 
-So 96% of the unmatched functions (99.5% of their bytes in PAL, 98.6% in
-Korea) are absent: their
+So most unmatched functions (99.3% of their bytes in PAL, 97.9% in Korea)
+are absent: their
 bytes occur nowhere in the executable, even with every relocated bit
-masked. They are genuinely different code. The rest are small:
+masked. They are genuinely different code still to be matched through region
+guards. The rest are small:
 
 * **unplaced:** generic functions (`*_Clone`, `*_onInput`,
   `String_Compare`, …) whose every region copy is already taken by an
@@ -232,6 +270,8 @@ functions.
 
 ```sh
 ninja && ninja report                     # verified US build (prints OK)
+python tools/region_match.py check        # PAL region-source matches (writes region_matches.json)
+python tools/region_match.py --serial SCKA_200.32 check
 python tools/region_progress.py --self-test
 python tools/region_progress.py           # every config/*/region.json
 python tools/region_progress.py -v        # also print per-round status counts
@@ -239,8 +279,9 @@ python -m unittest tests.test_region_progress
 ```
 
 The output is deterministic. Rerun the tool whenever `progress/report.json`
-is republished, so the region reports keep pace with the US units, and
-commit `progress/<serial>/report.json` and `config/<serial>/symbol_map.txt`.
+or a `progress/<serial>/region_matches.json` is republished, so the region
+reports keep pace, and commit `progress/<serial>/report.json` and
+`config/<serial>/symbol_map.txt`.
 The workflow uploads the reports as `SCES_520.33_report` and
 `SCKA_200.32_report`.
 

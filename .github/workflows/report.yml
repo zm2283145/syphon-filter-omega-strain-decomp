@@ -40,6 +40,12 @@ jobs:
               for field in ('total_code', 'matched_code', 'total_data', 'matched_data'):
                   assert int(m[field]) == sum(int(u['measures'].get(field, 0)) for u in report['units'])
               print(serial, m['matched_functions'], '/', m['total_functions'], 'functions;', m['matched_code_percent'], '% code')
+              cats = {c['id']: c['measures'] for c in report['categories']}
+              assert {'shared', 'region_specific'} <= set(cats)
+              assert int(cats['shared']['total_code']) + int(cats['region_specific']['total_code']) == int(m['total_code'])
+              for cat in ('shared', 'region_specific'):
+                  c = cats[cat]
+                  print(' ', cat, c['matched_functions'], '/', c['total_functions'], 'functions;', c['matched_code_percent'], '% code')
           PY
 
       - name: Upload PAL report artifact

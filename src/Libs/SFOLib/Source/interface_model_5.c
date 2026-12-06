@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003EF120 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -364,6 +365,18 @@ extern "C" Self_EF660* cInterfaceModel_ctor(Self_EF660* self, char** cursor, int
         ((C4_EF660*)p)->b[3] = 255.0f * w;
         p += sizeof(C4_EF660);
     }
+#if REGION_KOR
+    n = *(int*)*cursor; *cursor += 4;
+    self->n6A = n;
+    for (int i = 0; i < n; i++) {
+        FR_EF660* src = (FR_EF660*)*cursor;
+        Face_EF660* o = (Face_EF660*)p;
+        fr.xyz = src->xyz; fr.uv = src->uv; fr.rgb = src->rgb;
+        *cursor += sizeof(FR_EF660);
+        for (int j = 0; j < 3; j++) { o->xyz[j] = fr.xyz.v[j]; o->uv[j] = fr.uv.v[j]; o->rgb[j] = fr.rgb.v[j]; }
+        p += sizeof(S9_EF660);
+    }
+#else
     n = ReadI(cursor);
     self->n6A = n;
     { int i = 0; if (i < n) do {
@@ -376,6 +389,7 @@ extern "C" Self_EF660* cInterfaceModel_ctor(Self_EF660* self, char** cursor, int
 
         p += sizeof(S9_EF660);
     } while (++i < n); }
+#endif
     p = (char*)(((int)p + 3) & ~3);
 
     std_vector_AnimType_ctor(&types);

@@ -493,6 +493,18 @@ matches, but a data relocation target differs); `mismatch`.
     every PAL guard of the file is widened and the `GuiKeyboard_Display` prototype has one byte-limit parameter;
     Korean builds the `String` but drops the convertibility check (`func_pal_0041ED90`) in both.
 
+* **Round 14 (copilot-kor-7): face loop, codename filter, clear loops, class-definition accessor.**
+  * **`cInterfaceModel_ctor`.** Korean reads the face count straight from the cursor (`n = *(int*)*cursor; *cursor += 4;`),
+    uses a plain block-scope `for` counter and copies each face's position, texture and colour records from the source
+    before the unrolled per-vertex loads (read from the copied records, without the separate pointers of US).
+  * **`GuiScoresEquip_onAdvanceTime`.** The codename upper-casing only touches printable ASCII
+    (`c > 0x20 && c < 0x80`), the same Korean filter as `GuiScoresEquip_GetCodename`.
+  * **`cNetObj_Clear`.** The three per-slot records clear their 30-word arrays from the end
+    (`for (j = 29; j >= 0; j--) rec->a[j] = 0;`, the array read as a struct member so the unrolled stores keep the
+    0x1C displacement), with block-scope counters; `Alloc_Lock` takes its real single argument.
+  * **`ClassDef_init`.** The definition vector's data pointer is read through the round 10 reference accessor
+    (`E**& Data(V*)`), which hoists `self + 0xC` and keeps `self` in a saved register.
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
@@ -537,7 +549,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-711 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+715 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

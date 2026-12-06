@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003FB8B0 */
 #pragma push /* merge_units */
 /*
@@ -207,7 +208,14 @@ static inline void merge_flush_func_003FBC40(void) {}
 /* merge_units: begin func_003FBCD0 */
 #pragma push /* merge_units */
 #pragma mpwc_relax on
-int Alloc_Lock(int, int, int);                          
+#if REGION_KOR
+int Alloc_Lock(int);
+#else
+int Alloc_Lock(int, int, int);
+#endif
+#if REGION_KOR
+typedef struct NetObjK { char pad[0x1C]; int a[30]; } NetObjK;
+#endif                          
 int EnableIntc(int);                                  
 int std_tree_pair_int_value_compare_clear_void(int *);                              
 int std_tree_pair_int_value_compare_cAllocator_pair_clear_void(char *);                               
@@ -281,6 +289,22 @@ void cNetObj_Clear(void) {
     cNPCInfoObject_Clear(&sp2C);
     cGenInfoObject_ctor(&sp28);
     cGenInfoObject_Clear(&sp28);
+#if REGION_KOR
+    {
+        int i;
+        int j;
+        char* p = &D_0055C7C0;
+        for (i = 0; i < 3; i++) {
+            F_(p, 0x14, signed char) = 0;
+            F_(p, 0x18, int) = 0;
+            F_(p, 0x94, short) = 0;
+            for (j = 29; j >= 0; j--) {
+                ((NetObjK*)p)->a[j] = 0;
+            }
+            p += 0x98;
+        }
+    }
+#else
     var_a2 = 0;
     var_a0 = &D_0055C7C0;
     do {
@@ -304,10 +328,15 @@ loop_4:
         var_a2 += 1;
         var_a0 += 0x98;
     } while (var_a2 < 3);
+#endif
     temp_s0 = D_0055C988;
     if (temp_s0 != NULL) {
         if (g_ProfileLockEnabled != 0) {
+#if REGION_KOR
+            Alloc_Lock(9);
+#else
             Alloc_Lock(9, var_a1, var_a2);
+#endif
         }
         g_ProfileLockDepth += 1;
         cNPCInfoObject_dtor(temp_s0, -1);

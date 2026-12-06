@@ -3793,6 +3793,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiScoresEquip_onAdvanceTime",
+   "symbol": "GuiScoresEquip_onAdvanceTime",
+   "unit": "SFOGame/Source/GuiScoresEquip",
+   "region_address": "0x0036E030",
+   "us_address": "0x0035BFB0",
+   "size": 2960,
+   "carry_status": "absent"
+  },
+  {
    "name": "GetCodename",
    "symbol": "GetCodename",
    "unit": "SFOGame/Source/GuiScoresEquip",
@@ -5287,6 +5296,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "ClassDef_init",
+   "symbol": "ClassDef_init",
+   "unit": "Libs/SFOLib/Source/scriptBase_2",
+   "region_address": "0x003FC310",
+   "us_address": "0x003D6D00",
+   "size": 560,
+   "carry_status": "absent"
+  },
+  {
    "name": "MemberFunc_ctor",
    "symbol": "MemberFunc_ctor",
    "unit": "Libs/SFOLib/Source/scriptBase_2",
@@ -5395,6 +5413,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cInterfaceModel_ctor",
+   "symbol": "cInterfaceModel_ctor",
+   "unit": "Libs/SFOLib/Source/interface_model_5",
+   "region_address": "0x00414CF0",
+   "us_address": "0x003EF660",
+   "size": 3620,
+   "carry_status": "absent"
+  },
+  {
    "name": "Subtitles_SelectTrack",
    "symbol": "Subtitles_SelectTrack",
    "unit": "Libs/SFOLib/Source/MoviePlayer",
@@ -5491,6 +5518,15 @@
    "region_address": "0x004203D0",
    "us_address": "0x003FAD50",
    "size": 872,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cNetObj_Clear",
+   "symbol": "cNetObj_Clear",
+   "unit": "Libs/SFOLib/Source/NetObj_5",
+   "region_address": "0x004213F0",
+   "us_address": "0x003FBCD0",
+   "size": 464,
    "carry_status": "absent"
   },
   {
@@ -7817,6 +7853,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 711,
- "bytes": 488440
+ "count": 715,
+ "bytes": 496044
 }

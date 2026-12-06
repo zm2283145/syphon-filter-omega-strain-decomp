@@ -777,8 +777,13 @@ extern "C" void GuiScoresEquip_onAdvanceTime(Screen_35BFB0* s, float dt)
                 GuiTextWidget_SetText(s->rows[slot][13], cAgentData_GetUserName(a), 0);
                 sprintf(key, D_004BB558, slot);
                 sprintf(D_00533790, D_004BB568, 0x11, nGlobalization_GetString_charP(key), 0x10);
+#if REGION_KOR
+                for (k = 0; k < strlen(D_00533790); k++)
+                    if (D_00533790[k] > 0x20 && D_00533790[k] < 0x80) D_00533790[k] = Libc_Toupper(D_00533790[k]);
+#else
                 for (k = 0; k < strlen(D_00533790); k++)
                     D_00533790[k] = Libc_Toupper(D_00533790[k]);
+#endif
                 GuiTextWidget_SetText(s->rows[slot][1], D_00533790, 0);
                 GuiTextWidget_SetText(s->rows[slot][14], D_00533790, 0);
                 sprintf(buf, D_004BB578, cAgentData_GetStat(a, 0x1B));

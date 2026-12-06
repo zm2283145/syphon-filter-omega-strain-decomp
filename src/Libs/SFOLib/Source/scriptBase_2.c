@@ -84,6 +84,12 @@ static inline char* Dup(char* s)
     }
     return p;
 }
+#if REGION_KOR
+static inline E6D00**& KData6D00(V6D00* v) { return v->data; }
+#define CD_DATA(s) KData6D00(&(s)->vec)
+#else
+#define CD_DATA(s) (s)->vec.data
+#endif
 extern "C" void ClassDef_init(S6D00* self, int n, char** names, int* vals, int x40, int base)
 {
     int i;
@@ -95,7 +101,7 @@ extern "C" void ClassDef_init(S6D00* self, int n, char** names, int* vals, int x
     self->b3C = 1;
     self->x48 = base + n;
     for (i = 0; i < n; i++) {
-        E6D00** slot = &self->vec.data[i];
+        E6D00** slot = &CD_DATA(self)[i];
         E6D00* e = (E6D00*)SD_Alloc(0xC, 0x17F);
         if (e) {
             char* nm = *names;

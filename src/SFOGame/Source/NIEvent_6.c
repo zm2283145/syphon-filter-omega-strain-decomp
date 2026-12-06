@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00239DF0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -681,11 +682,24 @@ extern "C" void cNIEventOBJ_UpdateChildren(Node_23B120* self)
 {
     int i;
     self->slot70();
+#if REGION_KOR
+    i = 0;
+    if (0 < self->children.count) {
+        int** pp = &self->children.data;
+        do {
+            Child_23B120* c = (Child_23B120*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);
+            if (c->kind == D_004F7C60)
+                cNIEventOBJ_UpdateChildren((Node_23B120*)(*pp)[i]);
+            i++;
+        } while (i < self->children.count);
+    }
+#else
     for (i = 0; i < self->children.count; i++) {
         Child_23B120* c = (Child_23B120*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);
         if (c->kind == D_004F7C60)
             cNIEventOBJ_UpdateChildren((Node_23B120*)self->children.data[i]);
     }
+#endif
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00213FE0 */
 #pragma push /* merge_units */
 typedef struct St_00213FE0 { int floor; } St_00213FE0;
@@ -11,6 +12,33 @@ typedef struct Door_00213FE0 { char pad0[0x68]; int x68; char pad6C[0x98 - 0x6C]
 typedef struct Lift_00213FE0 { char pad0[0xEC]; int nDoors; Door_00213FE0** doors; char padF4[0x128 - 0xF4]; St_00213FE0* st; } Lift_00213FE0;
 #pragma opt_strength_reduction off
 #pragma opt_unroll_loops off
+#if REGION_KOR
+unsigned char cElevatorGOBJ_OutsideDoorsAreOpen(Lift_00213FE0* l)
+{
+    int i;
+    int floor;
+    unsigned char r;
+    Door_00213FE0* d;
+    Door_00213FE0*** pp;
+    floor = l->st->floor;
+    r = 1;
+    if (floor < 0)
+        return 0;
+    floor = floor * 2;
+    i = floor;
+    floor++;
+    pp = &l->doors;
+    for (; i < l->nDoors && i <= floor; i++) {
+        d = (*pp)[i];
+        if (d->x68 == 2) {
+            int f = d->x98 - 1;
+            if (!d->xDC || f != *d->xD0) {
+                r = 0; break; }
+        }
+    }
+    return r;
+}
+#else
 unsigned char cElevatorGOBJ_OutsideDoorsAreOpen(Lift_00213FE0* l)
 {
     int i;
@@ -31,6 +59,7 @@ unsigned char cElevatorGOBJ_OutsideDoorsAreOpen(Lift_00213FE0* l)
     }
     return r;
 }
+#endif
 static inline void merge_flush_func_00213FE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00213FE0 */
@@ -49,6 +78,23 @@ unsigned char cElevatorGOBJ_InsideDoorsAreOpen(Lift4080* p) {
     unsigned char ok = 1;
     int i;
     Obj4080* o;
+#if REGION_KOR
+    i = 0;
+    if (0 < p->num) {
+        Obj4080*** pp = &p->objs;
+        do {
+            Ent4080** e = std_vector_cGOBJPtr_opIndex(p->vec, i);
+            if ((*e)->kind == g_GameGobjClassWord) {
+                o = (*pp)[i];
+                if (o->state == 2) {
+                    int c = o->count - 1;
+                    if (!o->active || c != *o->cur) { ok = 0; break; }
+                }
+            }
+            i++;
+        } while (i < p->num);
+    }
+#else
     for (i = 0; i < p->num; i++) {
         Ent4080** e = std_vector_cGOBJPtr_opIndex(p->vec, i);
         if ((*e)->kind == g_GameGobjClassWord) {
@@ -59,6 +105,7 @@ unsigned char cElevatorGOBJ_InsideDoorsAreOpen(Lift4080* p) {
             }
         }
     }
+#endif
     return ok;
 }
 /* merge_units: generate this block's code under its own pragmas */

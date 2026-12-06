@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003D9960 */
 #pragma push /* merge_units */
 /*
@@ -363,6 +364,21 @@ void cScriptInterpreter_RemoveFromAllGroups(T9F40* self, O9F40* o)
 {
     void* sub = o->m58;
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < self->count) {
+        void* g;
+        void*** pp = &self->groups;
+        do {
+            g = (*pp)[i];
+            if (cGroup_Find_cSystemP(g, o) != -1)
+                cGroup_Remove(g, o);
+            if (sub && cGroup_Find_cSystemP(g, sub) != -1)
+                cGroup_Remove(g, sub);
+            i++;
+        } while (i < self->count);
+    }
+#else
     for (i = 0; i < self->count; i++) {
         void* g = self->groups[i];
         if (cGroup_Find_cSystemP(g, o) != -1)
@@ -370,6 +386,7 @@ void cScriptInterpreter_RemoveFromAllGroups(T9F40* self, O9F40* o)
         if (sub && cGroup_Find_cSystemP(g, sub) != -1)
             cGroup_Remove(g, sub);
     }
+#endif
 }
 #pragma opt_strength_reduction reset
 /* merge_units: generate this block's code under its own pragmas */

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0044D670 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -42,6 +43,28 @@ extern int D_004977B8;
 
 typedef struct PS0_0044D700 { char p0[9596]; int f257C; } PS0_0044D700;
 /* Refreshes the buddy list when forced or when the refresh interval has elapsed. */
+#if REGION_KOR
+unsigned char SFOLobby_ContactUpdateMemberList(PS0_0044D700 *arg0, int arg1) {
+    int temp_a0;
+    int temp_s0;
+
+    temp_s0 = arg0->f257C;
+    temp_a0 = SFOLobby_GetMillisecs() - temp_s0;
+    if ((arg1 == 0) && (temp_s0 != 0)) {
+        if (D_004977B8 < temp_a0) {
+            goto block_4;
+        }
+    } else {
+block_4:
+        {
+            unsigned char r = SFOLobby_RequestBuddyList(arg0, arg1);
+            arg0->f257C = SFOLobby_GetMillisecs();
+            return r;
+        }
+    }
+    return 1;
+}
+#else
 void SFOLobby_ContactUpdateMemberList(PS0_0044D700 *arg0, int arg1) {
     int temp_a0;
     int temp_s0;
@@ -58,6 +81,7 @@ block_4:
         arg0->f257C = SFOLobby_GetMillisecs();
     }
 }
+#endif
 static inline void merge_flush_func_0044D700(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0044D700 */

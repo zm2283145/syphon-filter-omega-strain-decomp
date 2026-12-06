@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00137750 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -195,6 +196,9 @@ void* cGameFrontEnd_ctor(void* p);
 void* cWeaponDB_ctor(void* p);
 void cSystemContainer_AddSystem(void* w, void* p);
 void std_vector_pod_int_reserve(void* p, int n);
+#if REGION_KOR
+void* KOR_0012EFB0(void* p);
+#endif
 }
 
 struct Sub2C_WC { char pad[0xC]; unsigned char bC; };
@@ -208,6 +212,9 @@ struct World_WC {
     char pad14[0x2C - 0x14];
     Sub2C_WC m2C;
     char pad39[0x3C - 0x39];
+#if REGION_KOR
+    void* k3C;
+#endif
     char m3C[0x48 - 0x3C];
     int f48;
     int f4C;
@@ -228,6 +235,9 @@ struct World_WC {
     unsigned char b68;
     char pad69[3];
     int f6C;
+#if REGION_KOR
+    char k74[4];
+#endif
     char m70[0x80 - 0x70];
     void* f80;
     Blk70_WC* f84;
@@ -415,6 +425,14 @@ extern "C" World_WC* World_Construct(World_WC* w)
     w->b67 = 0;
     w->b68 = 0;
     w->f6C = -1;
+#if REGION_KOR
+    {
+        void* p;
+        WC_ALLOC(p, void*, 0x10, 0xC3);
+        if (p) p = KOR_0012EFB0(p);
+        w->k3C = p;
+    }
+#endif
     return w;
 }
 #undef cMemMan_Allocate /* merge_units */

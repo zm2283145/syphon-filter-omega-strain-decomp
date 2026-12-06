@@ -1,5 +1,6 @@
 #ifndef LABEL_TEXT_REFRESH_H
 #define LABEL_TEXT_REFRESH_H
+#include "region.h"
 
 /*
  * Screen refresh: clear the global flag byte (+0x2F of *D_004FFC04), find
@@ -42,8 +43,19 @@ static inline LtrWidget* Ltr_Cast(LtrWidget* w)
         w = Ltr_Cast(GuiWidget_FindChild_charP(self, D_004A9CF8));                        \
         if (w)                                                                \
             GuiTextWidget_SetText(w, nGlobalization_GetString_charP(textKey), 0);                     \
-        GuiAgentDirectoryWidget_UpdateNameList(self);                                                  \
-        GuiWidget_onWake(self);                                                  \
+        LTR_TAIL(self)                                                        \
     }
+
+#if REGION_KOR
+/* Korean: force a name-list rebuild (+0x80 = -4) and refresh after the base wake. */
+#define LTR_TAIL(self)                                                        \
+        ((int*)(self))[0x80 / 4] = -4;                                        \
+        GuiWidget_onWake(self);                                               \
+        GuiAgentDirectoryWidget_UpdateNameList(self);
+#else
+#define LTR_TAIL(self)                                                        \
+        GuiAgentDirectoryWidget_UpdateNameList(self);                         \
+        GuiWidget_onWake(self);
+#endif
 
 #endif /* LABEL_TEXT_REFRESH_H */

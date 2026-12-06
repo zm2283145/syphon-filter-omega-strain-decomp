@@ -141,12 +141,24 @@ extern "C" {
 extern void * const D_004E08B8[];
 void cFont_dtor(void* self, int flags);
 void operator_delete(void* p);
+#if REGION_KOR
+void cTexMan_RemoveTexture(void* m, int id, int a);
+extern unsigned char KOR_0058F4B0;
+extern int KOR_004A1198;
+#endif
 }
-struct V411730 { char pad[REGION_SEL(0x8A74, 0xa2f4)]; void* vtable; };
+struct V411730 { char pad[REGION_KSEL(REGION_SEL(0x8A74, 0xa2f4), 0xCE4)]; void* vtable; };
 extern "C" V411730* cSubtitleFont_dtor(V411730* self, short deleteFlag)
 {
     if (self) {
         self->vtable = ((char*)D_004E08B8);
+#if REGION_KOR
+        if (KOR_0058F4B0) {
+            cTexMan_RemoveTexture(g_TextureMgr, KOR_004A1198, 0);
+            KOR_0058F4B0 = 0;
+            KOR_004A1198 = -1;
+        }
+#endif
         cFont_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);

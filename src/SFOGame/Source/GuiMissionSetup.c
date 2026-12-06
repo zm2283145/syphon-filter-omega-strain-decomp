@@ -13,8 +13,14 @@
 
 /* Factory: allocate, run the base constructor, set the vtable and members. */
 extern "C" { char D_004AAF38[] = "guiWidget.hh"; }
+#if REGION_KOR
+DEFINE_GUARDED_NEW_VT_INIT(GuiOnlineOfflineSelect_Create, 0x60, D_004AAF38, GuiWidget_ctor, D_004DD6B0,
+                           GN_B(0x5C, 0); GN_B(0x5D, 0); GN_B(0x5E, 0); GN_B(0x5F, 0); GN_W(0x58, 0);
+                           GN_W(0x48, 0); GN_W(0x4C, 0); GN_W(0x50, 0); GN_W(0x54, 0))
+#else
 DEFINE_GUARDED_NEW_VT_INIT(GuiOnlineOfflineSelect_Create, 0x4C, D_004AAF38, GuiWidget_ctor, D_004DD6B0,
                            GN_B(0x48, 0))
+#endif
 static inline void merge_flush_GuiOnlineOfflineSelect_2A0C30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiOnlineOfflineSelect_2A0C30 */

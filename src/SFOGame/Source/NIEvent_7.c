@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0023B450 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -465,8 +466,19 @@ extern "C" void cNIEventOBJ_NetDisable(Ev0023BCC0* self)
 {
     int i;
     self->b2C = 0;
+#if REGION_KOR
+    i = 0;
+    if (0 < self->count) {
+        Item0023BCC0*** pp = &self->items;
+        do {
+            (*pp)[i]->reset(-1);
+            i++;
+        } while (i < self->count);
+    }
+#else
     for (i = 0; i < self->count; i++)
         self->items[i]->reset(-1);
+#endif
 }
 #pragma opt_strength_reduction reset
 /* merge_units: generate this block's code under its own pragmas */
@@ -620,6 +632,20 @@ extern "C" void cNIEventOBJ_DeactivateChildren(Node_23BEE0* self, int arg)
     int i;
     if (self->target)
         self->target->slot22(arg);
+#if REGION_KOR
+    i = 0;
+    if (0 < self->children.count) {
+        int** pp = &self->children.data;
+        do {
+            Child_23BEE0* c = (Child_23BEE0*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);
+            if (c->kind == D_004F7C60)
+                cNIEventOBJ_DeactivateChildren((Node_23BEE0*)(*pp)[i], arg);
+            else
+                ((Target_23BEE0*)(*pp)[i])->slot22(arg);
+            i++;
+        } while (i < self->children.count);
+    }
+#else
     for (i = 0; i < self->children.count; i++) {
         Child_23BEE0* c = (Child_23BEE0*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);
         if (c->kind == D_004F7C60)
@@ -627,6 +653,7 @@ extern "C" void cNIEventOBJ_DeactivateChildren(Node_23BEE0* self, int arg)
         else
             ((Target_23BEE0*)self->children.data[i])->slot22(arg);
     }
+#endif
     cGOBJ_Deactivate(self, arg);
 }
 #pragma pop

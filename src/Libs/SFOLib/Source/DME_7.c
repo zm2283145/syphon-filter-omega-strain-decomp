@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0042A960 */
 #pragma push /* merge_units */
 /*
@@ -423,10 +424,17 @@ void cDME_Init(void) {
     int sp10[4];
     int temp_v0;
 
+#if REGION_KOR
+    D_0057241B = 0;
+    D_0057241A = 0;
+    D_00572419 = 0;
+    D_00572418 = 0;
+#else
     D_00572418 = 0;
     D_00572419 = 0;
     D_0057241A = 0;
     D_0057241B = 0;
+#endif
     temp_v0 = NetRegisterMallocFreeCallbacks(&Sfo_Malloc, &sfo_free);
     if (temp_v0 == 0) {
         if (temp_v0 == 0) {
@@ -642,6 +650,9 @@ extern int D_00572428;
 extern int D_0057242C;
 extern int D_00572430;
 extern char D_00572468;
+#if REGION_KOR
+extern char KOR_0058F900;
+#endif
 extern void cDME_ExitGame(void);
 extern int NetFreeAllObjects(void);
 extern int NetLeave(int);
@@ -659,11 +670,18 @@ void Net_CleanupGame(void) {
 /* Clears the session flags and ids back to their defaults. */
 void cDME_ExitGame(void) {
     D_005721D8 = 0;
+#if REGION_KOR
+    KOR_0058F900 = 0;
+#else
     D_005723B8 = 0;
+#endif
     D_005721A8 = -1;
     D_00494180 = 4;
     D_00494178 = -1;
     D_00494198 = -1;
+#if REGION_KOR
+    D_005723B8 = 0;
+#endif
     D_005721C0 = 0;
     D_00572410 = 0;
     D_005723F0 = 0;

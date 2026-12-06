@@ -205,7 +205,7 @@ extern void * const D_004DF630[];
 void operator_delete(void* allocation);
 void cTexMan_RemoveTexture(int mgr, int handle, int flags);
 }
-struct O36AF40 { int handle; char pad[REGION_SEL(0x8A70, 0xA2F0)]; void* vtable; };
+struct O36AF40 { int handle; char pad[REGION_KSEL(REGION_SEL(0x8A70, 0xA2F0), 0xCE0)]; void* vtable; };
 extern "C" O36AF40* cFont_dtor(O36AF40* self, short deleteFlag)
 {
     if (self) {
@@ -234,7 +234,7 @@ typedef struct Obj36A {
     unsigned char enabled;
     char pad2[0xB];
     int unk9C;
-    char pad3[REGION_SEL(0x8A74, 0xA2F4) - 0xA0];
+    char pad3[REGION_KSEL(REGION_SEL(0x8A74, 0xA2F4), 0xCE4) - 0xA0];
     void* vtable;
 } Obj36A;
 

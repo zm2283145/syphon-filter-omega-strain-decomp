@@ -348,7 +348,7 @@ int cGameSystem_HandleMessage(G1Ob* o, G1Ev* e)
     t = *cMessage_Name(e);
     if (t == D_004F5398) {
         if ((unsigned char)o->state != 0x13 && (unsigned char)o->state != 0x14) {
-            if (g_IsMultiplayer) cGameSystem_SendAgentData(o, 0, 1);
+            if (g_IsMultiplayer) cGameSystem_SendAgentData(o, 0, REGION_KSEL(1, o->f1C5 == 0));
             if (o->f1C4 && o->f1C5 && o->f1C6) {
                 o->prevState = o->state;
                 o->state = 0x14;
@@ -510,8 +510,14 @@ typedef struct World_36DF0 {
     void* vt;
     char pad4[0x2C - 0x4];
     char m2C[0x3C - 0x2C];
+#if REGION_KOR
+    void* k3C;
+#endif
     char m3C[0x54 - 0x3C];
     char m54[0x70 - 0x54];
+#if REGION_KOR
+    char k74[4];
+#endif
     char m70[0x80 - 0x70];
     VObj_36DF0* p80;
     void* p84;
@@ -613,34 +619,34 @@ extern "C" World_36DF0* cGameSystem_dtor(World_36DF0* self, short del)
 {
     if (self) {
         self->vt = D_004D9060;
-        DELETE_36DF0(self->pDC, cHud_dtor, 0xCA)
-        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, 0xCD)
-        DELETE_36DF0(self->pE4, cWaterFx_dtor, 0xCF)
+        DELETE_36DF0(self->pDC, cHud_dtor, REGION_KSEL(0xCA, 0xCD))
+        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, REGION_KSEL(0xCD, 0xD0))
+        DELETE_36DF0(self->pE4, cWaterFx_dtor, REGION_KSEL(0xCF, 0xD2))
         {
             void* q = self->pE8;
-            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, 0xD1); }
+            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD1, 0xD4)); }
         }
-        DELETE_36DF0(self->pEC, cDecalMan_dtor, 0xD3)
+        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_KSEL(0xD3, 0xD6))
         if (self->objs) {
             int i;
             for (i = self->objs->count - 1; i >= 0; i--) {
                 VObj_36DF0* q = *std_vector_cNodePtr_opIndex(self->objs, i);
                 AllocGuard g;
                 q->Destroy(-1);
-                cMemMan_Deallocate(0, q, D_0049A890, 0xD7);
+                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD7, 0xDA));
             }
         }
         {
             VObj_36DF0* q = self->p80;
             AllocGuard g;
             q->Destroy(-1);
-            cMemMan_Deallocate(0, q, D_0049A890, 0xD9);
+            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD9, 0xDC));
         }
         {
             void* q = self->p88;
             AllocGuard g;
             if (q) cLoader_DeallocateAllAnimationBuffers(q);
-            cMemMan_Deallocate(0, q, D_0049A890, 0xDA);
+            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDA, 0xDD));
         }
         {
             /* this block's allocator guard was not inlined: explicit calls to its out-of-line ctor/dtor */
@@ -648,24 +654,24 @@ extern "C" World_36DF0* cGameSystem_dtor(World_36DF0* self, short del)
             void* q = self->p84;
             cTimerDisable_ctor(&g);
             cEnvMan_dtor(q, -1);
-            cMemMan_Deallocate(0, q, D_0049A890, 0xDB);
+            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDB, 0xDE));
             cTimerDisable_dtor(&g, -1);
         }
-        DELETE_36DF0(self->p8C, cTremorManager_dtor, 0xDE)
+        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(0xDE, 0xE1))
         {
             void* q = self->p1E0;
             AllocGuard g;
             cWeaponDB_dtor(q, -1);
-            cMemMan_Deallocate(0, q, D_0049A890, 0xE0);
+            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xE0, 0xE3));
         }
         int i;
         void** pp;
         for (i = 0, pp = (void**)self; i < 4; i++, pp++) {
-            void* q = pp[0x1C8 / 4]; /* self->p1C8[i] */
+            void* q = pp[REGION_KSEL(0x1C8, 0x1D0) / 4]; /* self->p1C8[i] */
             if (q) {
                 AllocGuard g;
                 cAgentData_dtor(q, -1);
-                cMemMan_Deallocate(0, q, D_0049A890, 0xE4);
+                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xE4, 0xE7));
             }
         }
         cGameSystem_ClearNodeList(self);
@@ -673,6 +679,14 @@ extern "C" World_36DF0* cGameSystem_dtor(World_36DF0* self, short del)
         cGameSystem_DestroyAnimationSets(self);
         cGameSystem_DestroySkeletons(self);
         cGameSystem_DestroyPlayerCameraAndScene(self);
+#if REGION_KOR
+        {
+            void* q = self->k3C;
+            LOCKC_36DF0()
+            cMemMan_Deallocate(0, q, D_0049A890, 0xF8);
+            UNLOCKC_36DF0()
+        }
+#endif
         /* member destructors (the null tests are the compiler's this-checks) */
         if (self->mC4) std_list_cCAMERA_GOBJPtr_dtor(self->mC4, 0);
         if (self->m9C) std_list_cGOBJPtr_dtor(self->m9C, 0);

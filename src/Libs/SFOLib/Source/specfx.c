@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003EBF10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -108,6 +109,23 @@ extern "C" void cSfxScheduler_ClearItemList(int d0, PS0_003EC130 *arg1) {
     char * temp_a0;
     char * temp_s1;
 
+#if REGION_KOR
+    if (arg1->f0 > 0) {
+        int* pp = &arg1->f8;
+        do {
+            temp_s1 = (char *)(F_(*pp, 0x8, int));
+            temp_a0 = (char *)(F_(temp_s1, 0x0, int));
+            if (temp_a0 != NULL) {
+                ((VC003EC130 *)(temp_a0))->v0(1);
+            }
+            F_(temp_s1, 0x0, int) = NULL;
+            F_(temp_s1, 0xC, signed char) = 0;
+            D_0055C090 -= 1;
+            sp38 = (char *)(*pp);
+            std_list_deleter_voidPtr_erase_listdeleter(&sp3C, arg1, &sp38);
+        } while (arg1->f0 > 0);
+    }
+#else
     if (arg1->f0 > 0) {
         do {
             temp_s1 = (char *)(F_(arg1->f8, 0x8, int));
@@ -122,6 +140,7 @@ extern "C" void cSfxScheduler_ClearItemList(int d0, PS0_003EC130 *arg1) {
             std_list_deleter_voidPtr_erase_listdeleter(&sp3C, arg1, &sp38);
         } while (arg1->f0 > 0);
     }
+#endif
 }
 static inline void merge_flush_func_003EC130(void) {} /* merge_units */
 #pragma pop /* merge_units */

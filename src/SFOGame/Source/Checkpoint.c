@@ -317,6 +317,24 @@ extern int g_ProfileLockDepth;
 
 /* Script command: sends an add checkpoint message with a copy of the name to every player. */
 void Global_SetPlayersCheckpoint(int arg1, int arg2) {
+#if REGION_KOR
+    struct { char * f50[9]; int f74; char f78[0x40]; } sl;
+    int i;
+    int p;
+
+    for (i = 0; i < 4; i++) {
+        p = cNetObj_GetPlayer(i);
+        if (p != 0) {
+            cMessage_ctor_cMessageNameR(sl.f50, &D_004F7930);
+            sl.f50[0] = D_004DB8D0;
+            sl.f74 = arg1;
+            sl.f78[0] = 0;
+            QueueMessage_cMessageR_cSystemP_int(sl.f50, p, 0);
+            sl.f50[0] = D_004DB8D0;
+            cMessage_dtor(sl.f50, 0);
+        }
+    }
+#else
     struct { char * f50[9]; int f74; int f78[2]; } sl;
     int i;
     int p;
@@ -346,6 +364,7 @@ void Global_SetPlayersCheckpoint(int arg1, int arg2) {
             cMessage_dtor(sl.f50, 0);
         }
     }
+#endif
 }
 #undef Alloc_Lock /* merge_units */
 #undef EnableIntc /* merge_units */
@@ -388,6 +407,17 @@ static inline void merge_flush_func_0022E030(void) {} /* merge_units */
 
 /* Script command: sends an add checkpoint message with a copy of the name to the object. */
 void Global_SetCheckpoint(char * arg0, int arg1, int arg2) {
+#if REGION_KOR
+    struct { char * f50[9]; int f74; char f78[0x40]; } sl;
+
+    cMessage_ctor_cMessageNameR(sl.f50, &D_004F7930);
+    sl.f74 = arg1;
+    sl.f78[0] = 0;
+    sl.f50[0] = D_004DB8D0;
+    QueueMessage_cMessageR_cSystemP_int(sl.f50, F_(arg0, 0x30, int), 0);
+    sl.f50[0] = D_004DB8D0;
+    cMessage_dtor(sl.f50, 0);
+#else
     struct { char * f50[9]; int f74; int f78[2]; } sl;
     int temp_s0;
     int temp_s0_2;
@@ -410,6 +440,7 @@ void Global_SetCheckpoint(char * arg0, int arg1, int arg2) {
     QueueMessage_cMessageR_cSystemP_int(sl.f50, F_(arg0, 0x30, int), 0);
     sl.f50[0] = D_004DB8D0;
     cMessage_dtor(sl.f50, 0);
+#endif
 }
 static inline void merge_flush_func_0022E080(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -801,7 +832,7 @@ static inline void merge_flush_func_0022E5E0(void) {} /* merge_units */
 char *strncpy(void *, const void *, int);
 
 #undef PACK_BODY /* merge_units */
-#define PACK_BODY(e, b) MP_I(b, 8) = MP_I(MP_P(e, 0x24), 0xC); strncpy(b + 0xC, MP_P(e, 0x28), 0x40);
+#define PACK_BODY(e, b) MP_I(b, 8) = MP_I(MP_P(e, 0x24), 0xC); strncpy(b + 0xC, REGION_KSEL(MP_P(e, 0x28), (char*)(e) + 0x28), 0x40);
 
 /* Serializes a cAddCheckpointMsg message into the network buffer. */
 DEFINE_MESSAGE_PACK(cAddCheckpointMsg_Pack, 76, D_004F7948, PACK_BODY)
@@ -935,9 +966,13 @@ CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src)
     self->vt = D_004DB8D0;
     id[0] = src->id;
     self->node = nGobjManager_LookupGOBJ_cObjectIdR(id);
+#if REGION_KOR
+    strncpy((char*)&self->label, src->name, strlen(src->name) + 1);
+#else
     n = strlen(src->name) + 1;
     self->label = AllocL_f4(n, D_004A6698, 0x81);
     strncpy(self->label, src->name, n);
+#endif
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -1247,9 +1282,16 @@ extern "C" char D_004DB8D0[];
 #define D_004DB8D0 ((char*)&D_004DB8D0) /* merge_units */
 
 
+#if REGION_KOR
+struct Str40_0022EE30 { char c[0x40]; };
+#endif
 struct Msg_0022EE30 : ClonedMessageBase {
     int a24;
+#if REGION_KOR
+    Str40_0022EE30 a28;
+#else
     int a28;
+#endif
 };
 
 #undef CLONE_BODY /* merge_units */
@@ -1259,7 +1301,7 @@ extern "C" {
 char D_004A67E8[] = "Checkpoint.hh";
 }
 /* Clones a cAddCheckpointMsg message. */
-DEFINE_MESSAGE_CLONE(cAddCheckpointMsg_Clone, Msg_0022EE30, 44, D_004A67E8, 35, CLONE_BODY)
+DEFINE_MESSAGE_CLONE(cAddCheckpointMsg_Clone, Msg_0022EE30, REGION_KSEL(44, 0x68), D_004A67E8, 35, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004DB8D0 /* merge_units */
 static inline void merge_flush_func_0022EE30(void) {} /* merge_units */

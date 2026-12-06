@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_004210C0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -310,11 +311,24 @@ extern char* std_basic_string_char_char_traits_char_c_str(E421540* e);
 int GuiTextListWidget_FindItem_charP(O421540* o, const char* name)
 {
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < o->count) {
+        E421540** pp = &o->items;
+        do {
+            if (strcmp(name, std_basic_string_char_char_traits_char_c_str(&(*pp)[i])) == 0) {
+                return i;
+            }
+            i++;
+        } while (i < o->count);
+    }
+#else
     for (i = 0; i < o->count; i++) {
         if (strcmp(name, std_basic_string_char_char_traits_char_c_str(&o->items[i])) == 0) {
             return i;
         }
     }
+#endif
     return -1;
 }
 /* merge_units: generate this block's code under its own pragmas */

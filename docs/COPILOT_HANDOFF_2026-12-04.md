@@ -1,5 +1,28 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Korean-specific matching, round 6 (kor6)
+
+**450** Korean-different functions now match the Korean build, up from 375
+(+75), with no earlier Korean or PAL match lost.
+
+- More Korean-only symbols and address overrides in
+  `config/SCKA_200.32/region_symbols.txt`, a Korean subtitle block in
+  `include/MovieSubtitles_types.h`, and Korean guards in 52 source files.
+- `#include "region.h"` was moved in 27 sources to where `region_hunks.py`
+  places it, so applying the hunks reproduces the sources exactly (no build
+  effect).
+
+`config/SCKA_200.32/region_hunks.json` has 940 cumulative changes in 213 files.
+
+Verification: Korean hunks give 1093 already / 206 applied, then 1299 already;
+clean US build SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`; PAL 213
+and Korean 450, with the same 2 and 6 failures as before. Open: the
+`GuiOnlineOfflineSelect` state functions, `cGameSystem_dtor` (one stack slot),
+`GuiRadioLog_onAdd` (extra `nop`), `cMovieSubtitles_NextFrame`,
+`CharMap_Parse`, the UTF-8 converters, keyframe `Update` functions and
+GuiOnlineConnect. Evidence: `build/agents/copilot_source_merge_20261204_goal/kor6/`.
+
 ## Korean-specific matching, round 5 (kor5)
 
 **375** Korean-different functions now match the Korean build, up from 359

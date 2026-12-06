@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003534A0 */
 #pragma push /* merge_units */
 typedef struct O3534A0 { char pad[0x64]; int a; int b; char pad2[0x7C - 0x6C]; unsigned char kind; char pad3[3]; char text[4]; } O3534A0;
@@ -121,10 +122,22 @@ extern "C" void GuiTextListWidget_AddItem(void* t, int id, int i, Mode3700 m);
 extern "C" void GuiAchievementScreen_PopulateList(O3700* self)
 {
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < self->count) {
+        E3700** pp = &self->items;
+        do {
+            E3700* e = &(*pp)[(unsigned int)i];
+            GuiTextListWidget_AddItem(self->tbl, e->id, i, e->flag ? MODE_OFF : MODE_ON);
+            i++;
+        } while (i < self->count);
+    }
+#else
     for (i = 0; i < self->count; i++) {
         E3700* e = &self->items[(unsigned int)i];
         GuiTextListWidget_AddItem(self->tbl, e->id, i, e->flag ? MODE_OFF : MODE_ON);
     }
+#endif
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_00353700 */

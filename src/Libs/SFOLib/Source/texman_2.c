@@ -262,6 +262,21 @@ void cLList_int_PushBackActual(void* list, int* value);
 
 extern "C" void cTexMan_FlushDeletedTextures(Obj_3812D0* o)
 {
+#if REGION_KOR
+    if (o->count) {
+        Node_3812D0** pp = &o->head;
+        do {
+            int v = (*pp)->value;
+            int idx = v;
+            if (o->tex[v] && cTexture_GetRefCount(o->tex[idx]) <= 0) {
+                opDelete_cTextureP_int_bool_charP_etc(o->tex[idx], 0, 1, D_004BC300, 0x39E);
+                o->tex[idx] = 0;
+                cTexMan_EraseDeletedTID(o, idx);
+                cLList_int_PushBackActual(o->freeA, &idx);
+            }
+        } while (o->count);
+    }
+#else
     while (o->count) {
         int v = o->head->value;
         int idx = v;
@@ -272,6 +287,7 @@ extern "C" void cTexMan_FlushDeletedTextures(Obj_3812D0* o)
             cLList_int_PushBackActual(o->freeA, &idx);
         }
     }
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003812D0(void) {}

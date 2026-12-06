@@ -48,6 +48,23 @@ static inline void Del_00130B10(void* p, int line) { if (p) { AllocGuard g; cMem
 extern "C" void cGameSystem_RemoveVUMGOBJNames(S_00130B10* self)
 {
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < self->n) {
+        E_00130B10* e;
+        E_00130B10*** pp = &self->arr;
+        do {
+            e = (*pp)[i];
+            Free_00130B10(e->a, 0x969);
+            Del_00130B10(e->b, 0x96C);
+            e->a = 0;
+            e->b = 0;
+            e->x0 = 0;
+            Free_00130B10(e, 0x971);
+            i++;
+        } while (i < self->n);
+    }
+#else
     for (i = 0; i < self->n; i++) {
         E_00130B10* e = self->arr[i];
         Free_00130B10(e->a, REGION_SEL(0x948, 0x952));
@@ -57,6 +74,7 @@ extern "C" void cGameSystem_RemoveVUMGOBJNames(S_00130B10* self)
         e->x0 = 0;
         Free_00130B10(e, REGION_SEL(0x950, 0x95a));
     }
+#endif
     self->n = 0;
     std_vector_pod_int_reserve(self->m2C, 0x100);
 }
@@ -192,6 +210,20 @@ typedef struct Table {
 int cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(Table* t, const char* name, int* out)
 {
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < t->count) {
+        Entry*** pp = &t->entries;
+        do {
+            Entry* e = (*pp)[i];
+            if (!String_CompareNoCase(e->name, name) || (e->alias && !String_CompareNoCase(e->alias, name))) {
+                *out = e->value;
+                return 1;
+            }
+            i++;
+        } while (i < t->count);
+    }
+#else
     for (i = 0; i < t->count; i++) {
         Entry* e = t->entries[i];
         if (!String_CompareNoCase(e->name, name) || (e->alias && !String_CompareNoCase(e->alias, name))) {
@@ -199,6 +231,7 @@ int cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(Table* t, const char* name, int* ou
             return 1;
         }
     }
+#endif
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -214,6 +247,21 @@ static inline void merge_flush_func_00130F40(void) {} /* merge_units */
 int cGameSystem_FindVUMGOBJ_charP_charP_cVUMGOBJPP(Table* t, const char* name, const char* alias, int* out)
 {
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < t->count) {
+        Entry* e;
+        Entry*** pp = &t->entries;
+        do {
+            e = (*pp)[i];
+            if (!String_CompareNoCase(e->name, name) && e->alias && !String_CompareNoCase(e->alias, alias)) {
+                *out = e->value;
+                return 1;
+            }
+            i++;
+        } while (i < t->count);
+    }
+#else
     for (i = 0; i < t->count; i++) {
         Entry* e = t->entries[i];
         if (!String_CompareNoCase(e->name, name) && e->alias && !String_CompareNoCase(e->alias, alias)) {
@@ -221,6 +269,7 @@ int cGameSystem_FindVUMGOBJ_charP_charP_cVUMGOBJPP(Table* t, const char* name, c
             return 1;
         }
     }
+#endif
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00164180 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -233,10 +234,17 @@ extern "C" void cPathSystem_Init(char *arg0) {
         sp6C += 0x610;
     } while (var_s2 < 0x10);
     D_004ED9D0 = 0;
+#if REGION_KOR
+    D_004ED9CC = -1;
+    D_004ED9C8 = -1;
+    D_004ED9C4 = -1;
+    g_NpcRegionTable = -1;
+#else
     g_NpcRegionTable = -1;
     D_004ED9C4 = -1;
     D_004ED9C8 = -1;
     D_004ED9CC = -1;
+#endif
     D_004EA798 = 0;
 }
 #pragma pop

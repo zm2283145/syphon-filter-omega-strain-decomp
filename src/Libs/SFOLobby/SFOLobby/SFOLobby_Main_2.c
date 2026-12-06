@@ -392,22 +392,25 @@ signed char SFOLobby_GetErrorDetails(E452* e, char* buf) {
     case 45: s = "ERROR_DNSLOOKUP_FAILED"; break;
     case 46: s = "ERROR_REQUESTEZNET_FAILED"; break;
     case 47: s = "ERROR_CONFIGGETLIST_FAILED"; break;
-    case 48: s = "ERROR_CONFIGGETLIST_INVALID_MEMCARD"; break;
-    case 49: s = "ERROR_SFOMGCL_STARTUP_FAILED"; break;
-    case 50: s = "ERROR_CREATE_GAME_FAILED"; break;
-    case 51: s = "ERROR_GAME_NOTFOUND"; break;
-    case 52: s = "ERROR_EMPTY_LIST_SLOT"; break;
-    case 53: s = "ERROR_JOINGAME_FILTER_PING"; break;
-    case 54: s = "ERROR_JOINGAME_FILTER_CELL"; break;
-    case 55: s = "ERROR_JOINGAME_FILTER_CONTACT"; break;
-    case 56: s = "ERROR_JOINGAME_GENERAL"; break;
-    case 57: s = "ERROR_JOINGAME_CLOSED"; break;
-    case 58: s = "ERROR_INCORRECTPASSWORD"; break;
-    case 59: s = "ERROR_ACCOUNT_NOT_FOUND"; break;
-    case 60: s = "ERROR_ACCOUNT_LOGGEDIN"; break;
-    case 61: s = "ERROR_ACCOUNT_ALREADY_EXISTS"; break;
-    case 62: s = "ERROR_USER_CANCEL"; break;
-    case 63: s = "ERROR_CELL_FULL_BUT_REVOKABLE"; break;
+#if REGION_KOR
+    case 48: s = "ERROR_CONFIGGETLIST_EMPTY"; break;
+#endif
+    case REGION_KSEL(48, 49): s = "ERROR_CONFIGGETLIST_INVALID_MEMCARD"; break;
+    case REGION_KSEL(49, 50): s = "ERROR_SFOMGCL_STARTUP_FAILED"; break;
+    case REGION_KSEL(50, 51): s = "ERROR_CREATE_GAME_FAILED"; break;
+    case REGION_KSEL(51, 52): s = "ERROR_GAME_NOTFOUND"; break;
+    case REGION_KSEL(52, 53): s = "ERROR_EMPTY_LIST_SLOT"; break;
+    case REGION_KSEL(53, 54): s = "ERROR_JOINGAME_FILTER_PING"; break;
+    case REGION_KSEL(54, 55): s = "ERROR_JOINGAME_FILTER_CELL"; break;
+    case REGION_KSEL(55, 56): s = "ERROR_JOINGAME_FILTER_CONTACT"; break;
+    case REGION_KSEL(56, 57): s = "ERROR_JOINGAME_GENERAL"; break;
+    case REGION_KSEL(57, 58): s = "ERROR_JOINGAME_CLOSED"; break;
+    case REGION_KSEL(58, 59): s = "ERROR_INCORRECTPASSWORD"; break;
+    case REGION_KSEL(59, 60): s = "ERROR_ACCOUNT_NOT_FOUND"; break;
+    case REGION_KSEL(60, 61): s = "ERROR_ACCOUNT_LOGGEDIN"; break;
+    case REGION_KSEL(61, 62): s = "ERROR_ACCOUNT_ALREADY_EXISTS"; break;
+    case REGION_KSEL(62, 63): s = "ERROR_USER_CANCEL"; break;
+    case REGION_KSEL(63, 64): s = "ERROR_CELL_FULL_BUT_REVOKABLE"; break;
         default: s = "ERROR_UNKNOWN"; break;
         }
         sprintf(buf, "Error: %d - %s, File: %s, Line: %d", c, s, e->file, e->line);
@@ -415,7 +418,7 @@ signed char SFOLobby_GetErrorDetails(E452* e, char* buf) {
     if ((unsigned char)e->code != 5) {
         e->code = 0;
         e->file = D_004C0FB0;
-        e->line = 0x2EA;
+        e->line = REGION_KSEL(0x2EA, 0x302);
     }
     return r;
 }

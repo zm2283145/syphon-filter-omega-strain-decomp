@@ -46,7 +46,18 @@ void cElevatorGOBJ_ChooseFloor(E214* e) {
     cPlayer_SetMenuReceiver(m, e);
     cPlayer_SetMenuDefault(m, *e->f128);
     cPlayer_SetMenuTitle_2(m, nGlobalization_GetString_charP("ElevChooseFloor"));
+#if REGION_KOR
+    i = 0;
+    if (0 < e->n) {
+        int** pp = &e->items;
+        do {
+            cPlayer_AddMenuChoice_2(m, (*pp)[i]);
+            i++;
+        } while (i < e->n);
+    }
+#else
     for (i = 0; i < e->n; i++) cPlayer_AddMenuChoice_2(m, e->items[i]);
+#endif
     cPlayer_LaunchChooseMenu_2(m);
 }
 /* merge_units: generate this block's code under its own pragmas */

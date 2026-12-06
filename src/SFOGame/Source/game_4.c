@@ -84,9 +84,17 @@ struct Actor_133420 {
 };
 struct Msg_133420 { void* vt; char pad[0x2C]; };
 struct World_133420 {
+#if REGION_KOR
+    char pad0[0x3C];
+    void* k3C;
+    char pad40[0x6B - 0x40];
+    unsigned char paused;
+    char pad6C[0x88 - 0x6C];
+#else
     char pad0[0x67];
     unsigned char paused;
     char pad68[0x80 - 0x68];
+#endif
     void* receiver;
     EnvBlend_133420* env;
     char pad88[0x8C - 0x88];
@@ -122,6 +130,9 @@ extern char D_004D9160[];
 extern char D_004F2CC0[];
 extern unsigned char g_IsMultiplayer;
 extern int D_00489BC0;
+#if REGION_KOR
+void KOR_0012EF40(void* p, float dt);
+#endif
 #if 0 /* merge_units */
 float cGameSystem_UpdateTimeStep(World_133420* w);
 #endif /* merge_units */
@@ -284,6 +295,9 @@ extern "C" int cGameSystem_NextFrame(World_133420* self)
     cDecalMan_NextFrame(self->decals, dt);
     nRumbleManager_NextFrame(dt);
     if (self->tremors) cTremorManager_NextFrame(self->tremors, dt);
+#if REGION_KOR
+    KOR_0012EF40(self->k3C, dt);
+#endif
     cBackpack_Update(dt);
     {
         Msg_133420 m;

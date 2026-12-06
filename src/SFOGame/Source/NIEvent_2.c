@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00238850 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -84,6 +85,20 @@ extern "C" bool cNIEventFXTrack_Update(A1_Obj* o, float dt) {
     float t = o->time + dt;
     int i;
     if (o->active) {
+#if REGION_KOR
+        i = 0;
+        if (0 < o->count) {
+            A1_Item*** pp = &o->items;
+            do {
+                A1_Item* it = (*pp)[i];
+                if (it->t <= t && !(it->t <= o->time)) {
+                    it->Fire(o->a0);
+                    ret = true;
+                }
+                i++;
+            } while (i < o->count);
+        }
+#else
         for (i = 0; i < o->count; i++) {
             A1_Item* it = o->items[i];
             if (it->t <= t && !(it->t <= o->time)) {
@@ -91,6 +106,7 @@ extern "C" bool cNIEventFXTrack_Update(A1_Obj* o, float dt) {
                 ret = true;
             }
         }
+#endif
         o->time = t;
     }
     return ret;

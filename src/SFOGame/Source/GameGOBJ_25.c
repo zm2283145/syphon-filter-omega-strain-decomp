@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* headers shared by the blocks below */
 #include "types.h"
 
@@ -16,6 +17,9 @@ unsigned char cElevatorGOBJ_OutsideDoorsAreClosed(Lift_c7* self) {
     int idx = *self->index;
     unsigned char r = 1;
     int i;
+#if REGION_KOR
+    LObj_c7*** pp;
+#endif
     int count;
     if (idx < 0) {
         r = 0;
@@ -24,12 +28,24 @@ unsigned char cElevatorGOBJ_OutsideDoorsAreClosed(Lift_c7* self) {
         idx = idx * 2;
         i = idx;
         idx = idx + 1;
+#if REGION_KOR
+        {
+        pp = &self->objs;
+        for (; i < count && i <= idx; i++) {
+            LObj_c7* o = (*pp)[i];
+            if (o->type == 2) {
+                if (!o->flag || *o->p != 0) { r = 0; break; }
+            }
+        }
+        }
+#else
         for (; i < count && i <= idx; i++) {
             LObj_c7* o = self->objs[i];
             if (o->type == 2) {
                 if (!o->flag || *o->p != 0) { r = 0; break; }
             }
         }
+#endif
     }
     return r;
 }
@@ -57,6 +73,25 @@ unsigned char cElevatorGOBJ_InsideDoorsAreClosed(F214Mgr* m)
 {
     unsigned char result = 1;
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < m->count) {
+        F214Obj*** pp = &m->objs;
+        do {
+            F214Ent* e = std_vector_cGOBJPtr_opIndex(m->list, i);
+            if (e->def->type == g_GameGobjClassWord) {
+                F214Obj* o = (*pp)[i];
+                if (((F214Hdr*)o)->kind == 2) {
+                    if (!o->active || *o->state) {
+                        result = 0;
+                        break;
+                    }
+                }
+            }
+            i++;
+        } while (i < m->count);
+    }
+#else
     for (i = 0; i < m->count; i++) {
         F214Ent* e = std_vector_cGOBJPtr_opIndex(m->list, i);
         if (e->def->type == g_GameGobjClassWord) {
@@ -69,6 +104,7 @@ unsigned char cElevatorGOBJ_InsideDoorsAreClosed(F214Mgr* m)
             }
         }
     }
+#endif
     return result;
 }
 #pragma opt_strength_reduction reset

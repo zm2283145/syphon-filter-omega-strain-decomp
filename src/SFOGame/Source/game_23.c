@@ -21,7 +21,7 @@ struct Env { char pad0[0xC]; Fog* fog; unsigned char b10; char pad11[0xB]; float
 struct Cam { char pad0[0x60]; float x60; };
 struct CamHolder { char pad0[8]; Cam* cam; };
 struct World {
-    char pad0[REGION_SEL(0x84, 0x8c)];
+    char pad0[REGION_KSEL(REGION_SEL(0x84, 0x8c), 0x8c)];
     Env* env;
     char pad88[0xCC - 0x88];
     CamHolder* ch;
@@ -53,6 +53,11 @@ void func_0025C650(void);
 void cAirTaser_RenderAll(void);
 void cHud_Render(int x);
 void cScreenFader_Render(int x, int y);
+#if REGION_KOR
+extern unsigned char KOR_00552F90;
+extern void* g_TextureMgr;
+int cTexMan_UseMrYuckTexture(void* self);
+#endif
 void cGameSystem_Render(World* self);
 }
 
@@ -131,6 +136,11 @@ void cGameSystem_Render(World* self)
     D_00538C60--;
     SLOT(D_00538C60)->f2F6 = 1;
     cScreenFader_Render(self->xE8, 1);
+#if REGION_KOR
+    KOR_00552F90 = 1;
+    cTexMan_UseMrYuckTexture(g_TextureMgr);
+    KOR_00552F90 = 0;
+#endif
 }
 static inline void merge_flush_func_00132E50(void) {} /* merge_units */
 #pragma pop /* merge_units */

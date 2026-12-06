@@ -605,10 +605,14 @@ void cMemCard_Init(Ctx40E4C0* c);
 }
 static inline void* new40E4C0(void) {
     AllocGuard guard;
-    return cMemMan_Allocate(0, 0x5C0, D_004BED38, REGION_SEL(0x2F9, 0x2FB));
+    return cMemMan_Allocate(0, 0x5C0, D_004BED38, REGION_KSEL(REGION_SEL(0x2F9, 0x2FB), 0x300));
 }
 void cMemCard_Init(Ctx40E4C0* c)
 {
+#if REGION_KOR
+    if (c->card)
+        return;
+#endif
     Card40E4C0* m = (Card40E4C0*)new40E4C0();
     if (m)
         m = MemCard_ctor(m);

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* headers shared by the blocks below */
 #include "types.h"
 
@@ -340,6 +341,24 @@ void cAgentData_UnlockPrize(O_3351E0* o, int arg);
 void cAgentData_UpdateRatings(O_3351E0* o, int force)
 {
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < D_00532AD4) {
+        unsigned char** pp = &o->flags;
+        do {
+            E_3351E0* e = &D_00532AD8[i];
+            if (o->v[e->idx] >= e->need) {
+                if (force) {
+                    (*pp)[i] = 2;
+                } else if ((*pp)[i] == 0) {
+                    (*pp)[i] = 1;
+                }
+                cAgentData_UnlockPrize(o, e->arg);
+            }
+            i++;
+        } while (i < D_00532AD4);
+    }
+#else
     for (i = 0; i < D_00532AD4; i++) {
         E_3351E0* e = &D_00532AD8[i];
         if (o->v[e->idx] >= e->need) {
@@ -351,6 +370,7 @@ void cAgentData_UpdateRatings(O_3351E0* o, int force)
             cAgentData_UnlockPrize(o, e->arg);
         }
     }
+#endif
 }
 #undef cAgentData_UnlockPrize /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */

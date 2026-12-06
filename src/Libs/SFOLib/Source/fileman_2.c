@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin fileman_36E310 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -141,7 +142,14 @@ extern "C" Obj36E600* cXformNode_dtor(Obj36E600* self, short del)
     if (self) {
         *(void**)self = D_004DF640;
         self->Clear(1);
+#if REGION_KOR
+        if (self->count) {
+            void*** pp = &self->items;
+            do self->Remove((*pp)[*(volatile int*)&self->count - 1], 1); while (self->count);
+        }
+#else
         while (self->count) self->Remove(self->items[*(volatile int*)&self->count - 1], 1);
+#endif
         if (self->mA4) std_vector_cXformNodePtr_dtor(self->mA4, -1);
         Base36E600(self);
         if (del > 0) operator_delete(self);

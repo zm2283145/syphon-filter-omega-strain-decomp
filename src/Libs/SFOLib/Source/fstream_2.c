@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003EB340 */
 #pragma push /* merge_units */
 #pragma enumsalwaysint off
@@ -245,9 +246,36 @@ static inline void* At(LSelf* s, int i) {
     return *std_list_cFSDataPtr_generic_iterator_opMul(&it);
 }
 
+#if REGION_KOR
+static inline void* ListAtP(LNode** pp, int n) {
+    LNode* p = *pp;
+    if (n >= 0) {
+        while (n > 0) { p = p->next; n--; }
+    } else {
+        while (n < 0) { p = p->prev; n++; }
+    }
+    return p->data;
+}
+#endif
 extern "C" void cFileStreamMan_Purge(LSelf* self) {
     int n = self->count;
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < n) {
+        LNode** pp = &self->header.next;
+        do {
+            void* p;
+            cFSData_FreeStream(ListAtP(pp, i), 0);
+            p = At(self, i);
+            {
+                AllocGuard g;
+                cMemMan_Deallocate(0, p, D_004BE010, 0x1B9);
+            }
+            i++;
+        } while (i < n);
+    }
+#else
     for (i = 0; i < n; i++) {
         void* p;
         cFSData_FreeStream(ListAt(self, i), 0);
@@ -257,6 +285,7 @@ extern "C" void cFileStreamMan_Purge(LSelf* self) {
             cMemMan_Deallocate(0, p, D_004BE010, 0x1B9);
         }
     }
+#endif
     {
         int res;
         LNode* first;

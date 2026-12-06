@@ -71,12 +71,20 @@ extern "C" void GuiArrayWidget_SetColumnWidth(Menu* self, int column, int width)
 extern "C" void GuiTextArrayWidget_SetFont(Menu* self, const char* name);
 extern "C" void GuiTextArrayWidget_SetTextFormat(Menu* self, int value);
 extern "C" void GuiWeaponStats_SetWeaponStats(Menu* self, int index);
+#if REGION_KOR
+extern "C" unsigned char Loc_GetLanguage(void);
+#endif
 
 /* Menu setup: base init, virtual +0x5C(2, 4), two column widths, the "callout" name, then GuiWeaponStats_SetWeaponStats(-1). */
 extern "C" void GuiWeaponStats_onAdd(Menu* self)
 {
     GuiTextArrayWidget_onAdd(self);
     self->Method5C(2, 4);
+#if REGION_KOR
+    if (Loc_GetLanguage() == 2)
+        GuiArrayWidget_SetColumnWidth(self, 0, 0xAA);
+    else
+#endif
     GuiArrayWidget_SetColumnWidth(self, 0, 0x73);
     GuiArrayWidget_SetColumnWidth(self, 1, 10);
     GuiTextArrayWidget_SetFont(self, "callout");

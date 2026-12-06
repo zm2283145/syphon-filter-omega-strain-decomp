@@ -72,8 +72,8 @@ static inline void merge_flush_func_001303F0(void) {} /* merge_units */
 /* merge_units: begin func_00130520 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-typedef struct O130 { char pad[REGION_SEL(0x3C, 0x40)]; char f3c[0x24]; char pad2; unsigned char b61; char pad3[0x4E + REGION_SEL(0, 4)]; void* fb0; } O130;
-typedef struct H130 { int a[0x24]; } H130;
+typedef struct O130 { char pad[REGION_KSEL(REGION_SEL(0x3C, 0x40), 0x40)]; char f3c[0x24]; char pad2; unsigned char b61; char pad3[0x4E + REGION_KSEL(REGION_SEL(0, 4), 4)]; void* fb0; } O130;
+typedef struct H130 { int a[REGION_KSEL(0x24, 0x27)]; } H130;
 extern "C" {
 extern int cSystemContainer_GetSystem(O130*, char*);
 extern char D_004F2CC0[];
@@ -106,6 +106,14 @@ extern void* cMemMan_Allocate(int, int, char*, int);
 
 
 extern void* cMoviePlayer_ctor(void*, H130*, unsigned char);
+#if REGION_KOR
+extern char* strrchr(const char*, int);
+extern int strlen(const char*);
+extern void Libc_Strcpy(char* d, const char* s);
+extern char KOR_004A7688[];
+extern char KOR_004A7690[];
+extern void* KOR_0041E9F0(void*, H130*, H130*, unsigned char);
+#endif
 extern void* cFileMan_dtor(void*, short);
 }
 extern "C" void GameFlow_StartMovie(O130* o, void* name, unsigned char flag) {
@@ -130,9 +138,30 @@ extern "C" void GameFlow_StartMovie(O130* o, void* name, unsigned char flag) {
         } else {
             cFileMan_EncodeFilename_charP_cFileIOP_bool(&hog, name, 0, 0);
         }
+#if REGION_KOR
+        H130 sub;
+        char subName[0x80];
+        char subHog[0x40];
+        {
+            char* base;
+            int len;
+            cFileMan_ctor_void(&sub);
+            base = strrchr((char*)name, '\\');
+            if (base == 0) base = (char*)name;
+            else base++;
+            len = strlen(base);
+            strncpy(subName, base, len);
+            Libc_Strcpy(subName + len - 3, KOR_004A7688);
+            sprintf(subHog, KOR_004A7690);
+            cFileMan_EncodeFilename_charP_cHogFileR_bool(&sub, subName, cHogList_Open(o->f3c, subHog, 0, 0), 0);
+        }
+#endif
         lang = Loc_GetLanguage();
         l = lang;
         switch (l) {
+#if REGION_KOR
+        case 7: sel = 8; break;
+#endif
         case 6: sel = 6; break;
         case 2: sel = 2; break;
         case 5: sel = 3; break;
@@ -142,8 +171,14 @@ extern "C" void GameFlow_StartMovie(O130* o, void* name, unsigned char flag) {
         case 1: sel = 1; break;
         default: sel = 0; break;
         }
+#if REGION_KOR
+        if (l != 0 && l != 7) {
+            if (l == 7) lang = 1;
+            Subtitles_SelectTrack((unsigned char)lang);
+#else
         if (l) {
             Subtitles_SelectTrack((unsigned char)lang);
+#endif
             Subtitles_SetEnabled(1);
         } else {
             Subtitles_SelectTrack(-1);
@@ -151,10 +186,16 @@ extern "C" void GameFlow_StartMovie(O130* o, void* name, unsigned char flag) {
         }
         {
             AllocGuard g;
-            p = cMemMan_Allocate(0, 0x238, D_0049A890, REGION_SEL(0x9F3, 0x9fd));
+            p = cMemMan_Allocate(0, REGION_KSEL(0x238, 0x2D4), D_0049A890, REGION_KSEL(REGION_SEL(0x9F3, 0x9fd), 0xA31));
         }
+#if REGION_KOR
+        if (p) p = KOR_0041E9F0(p, &hog, &sub, sel);
+        o->fb0 = p;
+        cFileMan_dtor(&sub, -1);
+#else
         if (p) p = cMoviePlayer_ctor(p, &hog, sel);
         o->fb0 = p;
+#endif
         cFileMan_dtor(&hog, -1);
     }
 }

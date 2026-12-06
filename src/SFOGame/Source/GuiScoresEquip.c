@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0035AE80 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -906,7 +907,12 @@ char* GetCodename(int n)
     unsigned int i;
     sprintf(buf, D_004BB558, n);
     sprintf(D_00533790, D_004BB568, 0x11, nGlobalization_GetString_charP(buf), 0x10);
+#if REGION_KOR
+    for (i = 0; i < strlen(D_00533790); i++)
+        if (D_00533790[i] > 0x20 && D_00533790[i] < 0x80) D_00533790[i] = Libc_Toupper(D_00533790[i]);
+#else
     for (i = 0; i < strlen(D_00533790); i++) D_00533790[i] = Libc_Toupper(D_00533790[i]);
+#endif
     return D_00533790;
 }
 /* merge_units: generate this block's code under its own pragmas */

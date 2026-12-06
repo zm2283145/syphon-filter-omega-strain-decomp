@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00215310 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -120,9 +121,20 @@ public:
 struct C4Obj215 { char pad[0x11C]; int count; C4It215** items; };
 extern "C" void cElevatorGOBJ_DisableCallboxes(C4Obj215* o) {
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < o->count) {
+        C4It215*** pp = &o->items;
+        do {
+            (*pp)[i]->Fn(-1);
+            i++;
+        } while (i < o->count);
+    }
+#else
     for (i = 0; i < o->count; i++) {
         o->items[i]->Fn(-1);
     }
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00215430(void) {}
@@ -141,9 +153,20 @@ struct C5Lift { char pad[0x11C]; int count; C5Item** items; };
 #pragma opt_strength_reduction off
 extern "C" void cElevatorGOBJ_EnableCallboxes(C5Lift* p) {
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < p->count) {
+        C5Item*** pp = &p->items;
+        do {
+            (*pp)[i]->Method64(-1);
+            i++;
+        } while (i < p->count);
+    }
+#else
     for (i = 0; i < p->count; i++) {
         p->items[i]->Method64(-1);
     }
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002154B0(void) {}

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00292820 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -40,6 +41,19 @@ extern void GuiCanvas_Transition(void* mgr, int arg, void* res);
 
 
 /* Looks up the mode-dependent resource and hands it to the manager. */
+#if REGION_KOR
+void GuiAgentSave_SaveDone(int arg, int ok) {
+    void* res;
+    if (ok) {
+        if (D_004FFC04->altMode) {
+            res = GuiManager_OpenGui(Gui_Manager(), "GuiCommandCenter", "CMDCENTR");
+        } else {
+            res = GuiManager_OpenGui(Gui_Manager(), "GuiOnlineOfflineSelect", "onoffsel");
+        }
+        GuiCanvas_Transition(Gui_Canvas(), arg, res);
+    }
+}
+#else
 void GuiAgentSave_SaveDone(int arg) {
     void* res;
     if (D_004FFC04->altMode) {
@@ -49,6 +63,7 @@ void GuiAgentSave_SaveDone(int arg) {
     }
     GuiCanvas_Transition(Gui_Canvas(), arg, res);
 }
+#endif
 #undef GuiManager_OpenGui /* merge_units */
 #undef GuiCanvas_Transition /* merge_units */
 #pragma pop /* merge_units */

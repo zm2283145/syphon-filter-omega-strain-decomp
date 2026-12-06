@@ -186,18 +186,18 @@ typedef struct Sub411DB0 {
     void* src;           /* 0x50 */
     char pad54[0x8];
     char* textm1;        /* 0x5C */
-    char* text[3];       /* 0x60 */
-    char* cur[3];        /* 0x6C */
+    char* text[REGION_KSEL(3, 4)];       /* 0x60 */
+    char* cur[REGION_KSEL(3, 4)];        /* 0x6C */
     int count;           /* 0x78 */
-    char pad7C[4];
+    char pad7C[REGION_KSEL(4, 0xC)];
     Vec411DB0 color;     /* 0x80 */
-    int len[3];          /* 0x90 */
+    int len[REGION_KSEL(3, 4)];          /* 0x90 */
     float start;         /* 0x9C */
     float stop;          /* 0xA0 */
     int flags;           /* 0xA4 */
     int fA8;             /* 0xA8 */
     unsigned char active;/* 0xAC */
-    char padAD[7];
+    char padAD[REGION_KSEL(7, 0x13)];
     float time;          /* 0xB4 */
 } Sub411DB0;
 
@@ -376,6 +376,11 @@ void cMovieSubtitles_ResetText(SubtitleBlock* b) {
     b->unk68 = 0;
     b->unk98 = 0;
     b->unk74 = 0;
+#if REGION_KOR
+    b->kText3 = 0;
+    b->kCur3 = 0;
+    b->kLen3 = 0;
+#endif
     b->color.x = 1.0f;
     b->color.y = 1.0f;
     b->color.z = 1.0f;
@@ -504,7 +509,7 @@ static inline void merge_flush_func_004121D0(void) {} /* merge_units */
 /* merge_units: begin func_004121F0 */
 #pragma push /* merge_units */
 typedef struct Entry140_004121F0 {
-    char pad000[0x138];
+    char pad000[REGION_KSEL(0x138, 0x19C)];
     int value; /* 0x138 */
     char pad13C[4];
 } Entry140_004121F0; /* size 0x140 */
@@ -550,18 +555,18 @@ typedef struct Sub412220 {
     char pad00[0x50];
     void* src;          /* 0x50 */
     char pad54[0x60 - 0x54];
-    char* lines[3];     /* 0x60 */
-    int pos[3];         /* 0x6C */
+    char* lines[REGION_KSEL(3, 4)];     /* 0x60 */
+    int pos[REGION_KSEL(3, 4)];         /* 0x6C */
     int count;          /* 0x78 */
-    char pad7C[4];
+    char pad7C[REGION_KSEL(4, 0xC)];
     SubVec4 color;      /* 0x80 */
-    int lens[3];        /* 0x90 */
+    int lens[REGION_KSEL(3, 4)];        /* 0x90 */
     float f9C;          /* 0x9C */
     float fA0;          /* 0xA0 */
     int iA4;            /* 0xA4 */
     int iA8;            /* 0xA8 */
-    char padAC[0xB4 - 0xAC];
-    int iB4;            /* 0xB4 */
+    char padAC[REGION_KSEL(0xB4 - 0xAC, 0x14)];
+    int iB4;            /* 0xB4 (KOR: 0xD4) */
 } Sub412220;
 
 #if 0 /* merge_units */

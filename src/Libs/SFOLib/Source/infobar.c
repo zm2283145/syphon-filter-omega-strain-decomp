@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003F9E20 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -172,12 +173,19 @@ static inline void merge_flush_func_003FA190(void) {} /* merge_units */
 
 /* merge_units: begin func_003FA1B0 */
 #pragma push /* merge_units */
-typedef struct H3FA1B0 { char p[0x10]; unsigned char b10; } H3FA1B0;
+typedef struct H3FA1B0 { char p[0x10]; unsigned char b10; unsigned char b11; unsigned char b12; } H3FA1B0;
 typedef struct M3FA1B0 { char p[0x50C]; H3FA1B0* h; } M3FA1B0;
 /* Sets the text area's scrolling mode. */
 void cInfoBar_SetScrolling(M3FA1B0* m, int on)
 {
+#if REGION_KOR
+    if (m->h) {
+        m->h->b10 = on ? 3 : 2;
+        m->h->b12 = (on != 0) ^ 1;
+    }
+#else
     if (m->h) m->h->b10 = on ? 3 : 2;
+#endif
 }
 static inline void merge_flush_func_003FA1B0(void) {} /* merge_units */
 #pragma pop /* merge_units */

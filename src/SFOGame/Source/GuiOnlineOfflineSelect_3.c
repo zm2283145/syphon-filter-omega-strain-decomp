@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002A0380 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -385,9 +386,32 @@ W2A0970* GuiWidget_FindChild_charP(S2A0970* s, const char* name);
 }
 
 static inline int Nz2A0970(unsigned char v) { return v != 0; }
+#if REGION_KOR
+class KorOOSWidget { public: VPAD16(a) VPAD4(b) virtual int IsClass(char* name); };
+struct KorOOSSelf { char pad[0x48]; KorOOSWidget* w48; KorOOSWidget* w4C; KorOOSWidget* w50; KorOOSWidget* w54; int s58; unsigned char b5C, b5D; };
+extern "C" {
+extern char* KOR_00498100; /* "selectregional" */
+extern char D_004A9870[];  /* "GuiButtonWidget" */
+extern char D_004A7520[];  /* "GuiTextWidget" */
+}
+static inline KorOOSWidget* KorOOSCast(W2A0970* w, char* cls) {
+    KorOOSWidget* p = (KorOOSWidget*)w;
+    return (p && p->IsClass(cls)) ? p : 0;
+}
+#endif
 /* Screen init: copies the global mode flag and shows/hides two widgets accordingly. */
 extern "C" void GuiOnlineOfflineSelect_onAdd(S2A0970* s)
 {
+#if REGION_KOR
+    KorOOSSelf* k = (KorOOSSelf*)s;
+    GuiWidget_onAdd(s);
+    k->b5C = 0;
+    k->b5D = 0;
+    k->w48 = KorOOSCast(GuiWidget_FindChild_charP(s, D_0048BA28), D_004A9870);
+    k->w4C = KorOOSCast(GuiWidget_FindChild_charP(s, D_0048BA30), D_004A9870);
+    k->w50 = KorOOSCast(GuiWidget_FindChild_charP(s, D_0048BA38), D_004A9870);
+    k->w54 = KorOOSCast(GuiWidget_FindChild_charP(s, KOR_00498100), D_004A7520);
+#else
     W2A0970* w;
     GuiWidget_onAdd(s);
     s->b48 = D_00506488;
@@ -402,6 +426,7 @@ extern "C" void GuiOnlineOfflineSelect_onAdd(S2A0970* s)
         if (Nz2A0970(s->b48) ^ 1) w->flags |= 4;
         else w->flags &= ~4;
     }
+#endif
 }
 #undef D_0048BA38 /* merge_units */
 #undef D_0048BA30 /* merge_units */
@@ -419,6 +444,18 @@ extern "C" void GuiOnlineOfflineSelect_onAdd(S2A0970* s)
 
 #include "loose02_types.h"
 
+#if REGION_KOR
+/* Korean layout: four cached child widgets, a state word and four flags. */
+typedef struct KorOnlineOfflineSelect {
+    GuiWidget base;
+    void* w48;
+    void* w4C;
+    void* w50;
+    void* w54;
+    int state58;
+    unsigned char b5C, b5D, b5E, b5F;
+} KorOnlineOfflineSelect;
+#endif
 
 extern void* const D_004DD6B0[];   /* GuiOnlineOfflineSelect vtable */
 extern void GuiWidget_ctor(GuiWidget* self);
@@ -427,7 +464,19 @@ extern void GuiWidget_ctor(GuiWidget* self);
 GuiOnlineOfflineSelect* GuiOnlineOfflineSelect_ctor(GuiOnlineOfflineSelect* self) {
     GuiWidget_ctor(&self->base);
     self->base.vtable = ((char*)D_004DD6B0);
+#if REGION_KOR
+    ((KorOnlineOfflineSelect*)self)->b5C = 0;
+    ((KorOnlineOfflineSelect*)self)->b5D = 0;
+    ((KorOnlineOfflineSelect*)self)->b5E = 0;
+    ((KorOnlineOfflineSelect*)self)->b5F = 0;
+    ((KorOnlineOfflineSelect*)self)->state58 = 0;
+    ((KorOnlineOfflineSelect*)self)->w48 = 0;
+    ((KorOnlineOfflineSelect*)self)->w4C = 0;
+    ((KorOnlineOfflineSelect*)self)->w50 = 0;
+    ((KorOnlineOfflineSelect*)self)->w54 = 0;
+#else
     self->unk48 = 0;
+#endif
     return self;
 }
 #pragma pop /* merge_units */

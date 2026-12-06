@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00464820 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -284,10 +285,39 @@ int GuiMapScreen_onWake(GuiWidget464B30* self) {
     return cMap_Activate(self->unk4C);
 }
 
+#if REGION_KOR
+#pragma cplusplus on
+#include "vslot_pad.h"
+class KorMapWidget { public: VPAD16(a) VPAD4(b) virtual int IsClass(char* name); };
+extern "C" {
+extern char D_004A7520[];
+extern char* nGlobalization_GetString_charP(char* key);
+extern void GuiTextWidget_SetText(void* widget, const char* text, int flags);
+}
+static inline KorMapWidget* KorMapCast(int i) {
+    KorMapWidget* p = (KorMapWidget*)i;
+    return (p && p->IsClass(D_004A7520)) ? p : 0;
+}
+#define KOR_MAP_LABEL(name, key) \
+    w = KorMapCast(GuiWidget_FindChild_charP(self, name)); \
+    if (w) { s = nGlobalization_GetString_charP(key); if (s) GuiTextWidget_SetText(w, s, 0); }
+#endif
 /* Looks up the named child widget. */
+#if REGION_KOR
+extern "C"
+#endif
 void GuiMapScreen_onAdd(GuiWidget464B30* self) {
+#if REGION_KOR
+    KorMapWidget* w;
+    char* s;
+#endif
     GuiWidget_onAdd(self);
     self->child = GuiWidget_FindChild_charP(self, D_004C28A8);
+#if REGION_KOR
+    KOR_MAP_LABEL("label_select", "SelectLabel")
+    KOR_MAP_LABEL("r", "AnalogRightTag")
+    KOR_MAP_LABEL("l", "AnalogLeftTag")
+#endif
 }
 #undef g_Hud /* merge_units */
 static inline void merge_flush_GuiGameScreen_464B30(void) {} /* merge_units */

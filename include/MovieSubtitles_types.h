@@ -11,6 +11,23 @@ typedef struct SubVec4 {
 typedef struct SubtitleBlock {
     char pad00[0x50];
     char unk50[0x60 - 0x50];    /* 0x50 */
+#if REGION_KOR
+    /* KOR: four subtitle lines (text[4] at 0x60, len[4] at 0x70, cur[4] at 0xA0); later fields +0x14 */
+    int base;
+    int unk64;
+    int unk68;
+    int kText3;
+    int unk6C;
+    int unk70;
+    int unk74;
+    int kLen3;
+    char pad80[0x90 - 0x80];
+    SubVec4 color;
+    int unk90;
+    int unk94;
+    int unk98;
+    int kCur3;
+#else
     int base;                   /* 0x60 text buffer base address */
     int unk64;                  /* 0x64 */
     int unk68;                  /* 0x68 current row */
@@ -22,6 +39,7 @@ typedef struct SubtitleBlock {
     int unk90;                  /* 0x90 */
     int unk94;                  /* 0x94 */
     int unk98;                  /* 0x98 */
+#endif
     int unk9C;                  /* 0x9C initialised to 0x749DC5AE */
     float unkA0;                /* 0xA0 initialised to -1.0f */
     int unkA4;                  /* 0xA4 initialised to 3 */

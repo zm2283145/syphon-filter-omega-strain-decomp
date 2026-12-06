@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002886D0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -55,9 +56,13 @@ int GuiTitleScreen_onAdd(Unk288A80* self) {
     int selected;
 
     GuiWidget_onAdd(self);
+#if REGION_KOR
+    self->unk48 = 0;
+#else
     selected = Game_CountAttractMovies(&g_Game);
     self->unk48 = selected != 0;
     return selected;
+#endif
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_002888B0 */

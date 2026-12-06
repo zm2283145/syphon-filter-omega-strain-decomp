@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_004191D0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -253,7 +254,14 @@ extern void operator_delete(void* p);
 Obj419590* GuiManager_dtor(Obj419590* self, short del)
 {
     if (self) {
+#if REGION_KOR
+        if (self->a.size) {
+            Node419590** pp = &self->a.first;
+            do GuiManager_DestroyWidget(self, (*pp)->item, 1); while (self->a.size);
+        }
+#else
         while (self->a.size) GuiManager_DestroyWidget(self, self->a.first->item, 1);
+#endif
         if (self->s) String_Dtor(self->s, 0);
         if (&self->b) cLList_GuiWidgetPtr_dtor(&self->b, 0);
         if (&self->a) cLList_GuiWidgetPtr_dtor(&self->a, 0);

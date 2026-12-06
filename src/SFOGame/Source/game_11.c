@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00134640 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -25,7 +26,13 @@ struct VDel_134640 { virtual void Del(int f); };
 struct List_134640 { int x; char head[4]; void* first; };
 struct V3_134640 { int a; int b; int c; };
 struct World_134640 {
+#if REGION_KOR
+    char pad0[0x3C];
+    void* f3C;
+    char pad40[0x88 - 0x40];
+#else
     char pad0[0x80];
+#endif
     void* f80;
     void* f84;
     void* f88;
@@ -177,6 +184,9 @@ static inline bool TakeFlag_134640(void)
     return false;
 }
 
+#if REGION_KOR
+extern "C" void KOR_0012EF90(void* p, int a, int b);
+#endif
 extern "C" void cGameSystem_Reset(World_134640* w)
 {
     void* svc;
@@ -193,7 +203,7 @@ extern "C" void cGameSystem_Reset(World_134640* w)
         void* p = w->fEC;
         AllocGuard g;
         cDecalMan_dtor(p, -1);
-        cMemMan_Deallocate(0, p, D_0049A890, 0x2CF);
+        cMemMan_Deallocate(0, p, D_0049A890, REGION_KSEL(0x2CF, 0x2E6));
     }
     w->fEC = 0;
     nRumbleManager_StopAll();
@@ -202,7 +212,7 @@ extern "C" void cGameSystem_Reset(World_134640* w)
         void* p = w->f8C;
         AllocGuard g;
         cTremorManager_dtor(p, -1);
-        cMemMan_Deallocate(0, p, D_0049A890, 0x2D3);
+        cMemMan_Deallocate(0, p, D_0049A890, REGION_KSEL(0x2D3, 0x2EA));
     }
     w->f8C = 0;
     cVisionFxMan_SetMode(w->fE0, 0, 1);
@@ -270,13 +280,13 @@ extern "C" void cGameSystem_Reset(World_134640* w)
         void* p = w->f1F4;
         AllocGuard g;
         if (p) cBaseObjList_dtor(p, 0);
-        cMemMan_Deallocate(0, p, D_0049A890, 0x34D);
+        cMemMan_Deallocate(0, p, D_0049A890, REGION_KSEL(0x34D, 0x364));
     }
     {
         void* p = w->f1F8;
         AllocGuard g;
         if (p) cBaseObjList_dtor(p, 0);
-        cMemMan_Deallocate(0, p, D_0049A890, 0x34E);
+        cMemMan_Deallocate(0, p, D_0049A890, REGION_KSEL(0x34E, 0x365));
     }
     w->f1F4 = 0;
     w->f1F8 = 0;
@@ -286,7 +296,7 @@ extern "C" void cGameSystem_Reset(World_134640* w)
         void* p = w->fDC;
         AllocGuard g;
         cHud_dtor(p, -1);
-        cMemMan_Deallocate(0, p, D_0049A890, 0x35C);
+        cMemMan_Deallocate(0, p, D_0049A890, REGION_KSEL(0x35C, 0x373));
     }
     w->fDC = 0;
     cGameSystem_DestroyAnimationSets(w);
@@ -295,7 +305,7 @@ extern "C" void cGameSystem_Reset(World_134640* w)
         VDel_134640* p = cSystemContainer_RemoveSystem(w, cSystemContainer_GetSystem(w, g_LosCheckService));
         AllocGuard g;
         p->Del(-1);
-        cMemMan_Deallocate(0, p, D_0049A890, 0x366);
+        cMemMan_Deallocate(0, p, D_0049A890, REGION_KSEL(0x366, 0x37D));
     }
     cCollisionSystem_cBox_UnInitStatics();
     nCollision_UnInitStatics();
@@ -315,6 +325,9 @@ extern "C" void cGameSystem_Reset(World_134640* w)
     D_005721B8 = 0;
     ClearMessages();
     EventQueue_ClearAll();
+#if REGION_KOR
+    KOR_0012EF90(w->f3C, 0, 0);
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cMemMan_Deallocate /* merge_units */
@@ -469,7 +482,13 @@ struct Cam_1350E0 { char pad[0x20]; int f20; };
 struct Coll_1350E0 { char pad[0xC]; unsigned char bC; };
 struct World_1350E0 {
     char pad0[0x3C];
+#if REGION_KOR
+    void* k3C;
     char f3C[0x80 - 0x3C];
+    char k84[4];
+#else
+    char f3C[0x80 - 0x3C];
+#endif
     Cam_1350E0* f80;
     char pad84[0x88 - 0x84];
     int f88;
@@ -612,13 +631,13 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     nGobjManager_InitIDs();
     {
         void* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x24, D_0049A890, 0x1E3); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x24, D_0049A890, REGION_KSEL(0x1E3, 0x1F8)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) cBaseObjList_ctor(p, 0x82, nGobjManager_GetGOBJList());
         w->f1F4 = p;
     }
     {
         void* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x24, D_0049A890, 0x1E4); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x24, D_0049A890, REGION_KSEL(0x1E4, 0x1F9)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) cBaseObjList_ctor(p, 0x3E8, nGobjManager_GetGOBJList());
         w->f1F8 = p;
     }
@@ -626,7 +645,7 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     GetMachine();
     if (w->f98 == 0) {
         Coll_1350E0* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = (Coll_1350E0*)cMemMan_Allocate(0, 0x10, D_0049A890, 0x1EC); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = (Coll_1350E0*)cMemMan_Allocate(0, 0x10, D_0049A890, REGION_KSEL(0x1EC, 0x201)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) {
             std_vector_cArray_int_ctor(p);
             p->bC = 1;
@@ -635,7 +654,7 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     }
     if (w->f90 == 0) {
         Coll_1350E0* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = (Coll_1350E0*)cMemMan_Allocate(0, 0x10, D_0049A890, 0x1EF); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = (Coll_1350E0*)cMemMan_Allocate(0, 0x10, D_0049A890, REGION_KSEL(0x1EF, 0x204)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) {
             std_vector_cNodePtr_ctor(p);
             p->bC = 1;
@@ -652,13 +671,13 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     cParticleSystem_Init(D_0053B540, 0x1388);
     {
         void* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x230, D_0049A890, 0x20C); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x230, D_0049A890, REGION_KSEL(0x20C, 0x221)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) p = cDecalMan_ctor(p, 0x64, 0x14);
         w->fEC = p;
     }
     {
         void* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0xC, D_0049A890, 0x20F); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0xC, D_0049A890, REGION_KSEL(0x20F, 0x224)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) std_list_deleter_voidPtr_ctor_void(p);
         w->f8C = p;
     }
@@ -674,7 +693,7 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     nRumbleManager_SetEnabled(w->f1DC->b5);
     {
         Los_1350E0* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = (Los_1350E0*)cMemMan_Allocate(0, 0x4C, D_0049A890, 0x22E); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = (Los_1350E0*)cMemMan_Allocate(0, 0x4C, D_0049A890, REGION_KSEL(0x22E, 0x243)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) {
             LosReceiver_Construct(p, 0x1E);
             p->vtbl = D_004D9100;
@@ -727,6 +746,9 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
         s->b278 = 1;
     }
     w->f1F0 = 0;
+#if REGION_KOR
+    KOR_0012EF90(w->k3C, 0, 0);
+#endif
     m.vtbl = D_004DAE30;
     cFileMan_dtor(m.partB, -1);
     cFileMan_dtor(m.partA, -1);

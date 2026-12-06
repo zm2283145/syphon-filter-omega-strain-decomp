@@ -181,7 +181,11 @@ static inline void merge_flush_func_002A7AD0(void) {} /* merge_units */
 #include "vslot_pad.h"
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 class M2A7B00 { public: VPAD16(a) VPAD8(b) virtual void Remove(void* o); };
-struct O2A7B00 { char p0[0x10]; int sel; char p14[0x34]; int mode; int cur; int f50; };
+struct O2A7B00 { char p0[0x10]; int sel; char p14[0x34]; int mode; int cur; int f50;
+#if REGION_KOR
+    void (*cb)(unsigned short);
+#endif
+};
 extern "C" {
 extern void* D_004FFC04;
 #if 0 /* merge_units */
@@ -223,6 +227,9 @@ extern "C" int GuiMessageBox_onInput(O2A7B00* o, char* ev)
             o->cur = ValidateWidget_GuiWidgetP(o->cur);
             old = o->sel;
             GuiWidget_SendMessage(o, o->cur, o->mode == 2 ? 0x1A : 0x1B, o->f50, 0);
+#if REGION_KOR
+            if (o->cb) o->cb(o->mode == 2 ? 0x1A : 0x1B);
+#endif
             if (!cGameFrontEnd_PopMessageBox(D_004FFC04, old) && old == o->sel) {
                 o->sel = -1;
                 Gui_Canvas()->Remove(o);
@@ -245,7 +252,11 @@ static inline void merge_flush_func_002A7B00(void) {} /* merge_units */
 #pragma cplusplus on
 class M2A7C20 { public: VPAD16(a) VPAD8(b) virtual void Remove(void* o); };
 struct E2A7C20 { int f0; int f4; void* item; void* btnA; void* btnB; };
-struct O2A7C20 { char p0[0x10]; int sel; char p14[0x34]; int mode; int cur; int f50; int idx; E2A7C20 entries[1]; };
+struct O2A7C20 { char p0[0x10]; int sel; char p14[0x34]; int mode; int cur; int f50;
+#if REGION_KOR
+    void (*cb)(unsigned short);
+#endif
+    int idx; E2A7C20 entries[1]; };
 extern "C" {
 #if 0 /* merge_units */
 void GuiWidget_SendMessage(O2A7C20* o, int a, int b, int c, int d);
@@ -265,6 +276,11 @@ M2A7C20* Gui_Canvas(void);
 
 }
 
+#if REGION_KOR
+#define KOR_MB_CB(c) if (o->cb) o->cb(c)
+#else
+#define KOR_MB_CB(c)
+#endif
 extern "C" int GuiMessageBox_onMessage(O2A7C20* o, void* sender, unsigned short msg)
 {
     if (msg == 2) {
@@ -283,8 +299,10 @@ extern "C" int GuiMessageBox_onMessage(O2A7C20* o, void* sender, unsigned short 
         } else {
             if (sender == e->btnA) {
                 GuiWidget_SendMessage(o, o->cur, 0x1A, o->f50, 0);
+                KOR_MB_CB(0x1A);
             } else if (sender == e->btnB) {
                 GuiWidget_SendMessage(o, o->cur, 0x1B, o->f50, 0);
+                KOR_MB_CB(0x1B);
             }
         }
         if (!cGameFrontEnd_PopMessageBox(D_004FFC04, old) && old == o->sel) {
@@ -328,13 +346,17 @@ typedef struct Label14 {
 } Label14;
 
 typedef struct LabelSet {
-    char pad00[0x54];
+    char pad00[REGION_KSEL(0x54, 0x58)];
     int current;           /* 0x54 */
     Label14 labels[4];     /* 0x58 */
 } LabelSet;
 
 const unsigned int D_004AB580[4] = { 0x0, 0x0, 0x0, 0x0 };
 extern void GuiTextWidget_SetText(void* widget, const char* text, int flags);
+#if REGION_KOR
+extern void GuiTextWidget_SetFont(void* widget, const char* font);
+extern int TextObj_GetLineCount(void* t);
+#endif
 
 /* Sets the title/body text of the current label, using "" for null strings. */
 void GuiMessageBox_SetMessageText(LabelSet* set, const char* title, const char* body) {
@@ -344,6 +366,19 @@ void GuiMessageBox_SetMessageText(LabelSet* set, const char* title, const char* 
     }
     if (label->body) {
         GuiTextWidget_SetText(label->body, body ? body : ((char*)D_004AB580), 0);
+#if REGION_KOR
+        if (*(void**)((char*)label->body + 0x78)) {
+            if (set->current) {
+                if (TextObj_GetLineCount(*(void**)((char*)label->body + 0x78)) > 8) {
+                    GuiTextWidget_SetFont(label->body, "callout");
+                } else {
+                    GuiTextWidget_SetFont(label->body, "default");
+                }
+            } else {
+                GuiTextWidget_SetFont(label->body, "largefnt");
+            }
+        }
+#endif
     }
 }
 static inline void merge_flush_GuiMessageBox_2A7DF0(void) {} /* merge_units */
@@ -366,6 +401,9 @@ public:
     int mode;
     int x4C;
     int x50;
+#if REGION_KOR
+    int x54;
+#endif
     int sel;
     E7E e[3];
 };
@@ -405,6 +443,9 @@ extern "C" void GuiMessageBox_SetInfo(S7E* self, int mode, char* t1, char* t2, i
     self->mode = mode;
     self->x4C = a4;
     self->x50 = a5;
+#if REGION_KOR
+    self->x54 = 0;
+#endif
     if (mode == 6) {
         int i;
         for (i = 0; i < 3; i++) {
@@ -475,7 +516,24 @@ extern "C" void GuiMessageBox_SetInfo(S7E* self, int mode, char* t1, char* t2, i
     }
     e = &self->e[self->sel];
     if (e->w4) GuiTextWidget_SetText(e->w4, t1 ? t1 : (t1 = (char*)D_004AB580), 0);
+#if REGION_KOR
+    if (e->w8) {
+        GuiTextWidget_SetText(e->w8, t2 ? t2 : (t2 = (char*)D_004AB580), 0);
+        if (*(void**)((char*)e->w8 + 0x78)) {
+            if (self->sel) {
+                if (TextObj_GetLineCount(*(void**)((char*)e->w8 + 0x78)) > 8) {
+                    GuiTextWidget_SetFont(e->w8, "callout");
+                } else {
+                    GuiTextWidget_SetFont(e->w8, "default");
+                }
+            } else {
+                GuiTextWidget_SetFont(e->w8, "largefnt");
+            }
+        }
+    }
+#else
     if (e->w8) GuiTextWidget_SetText(e->w8, t2 ? t2 : (t2 = (char*)D_004AB580), 0);
+#endif
     if (self->flags & 8) {
         if (self->mode == 5) self->focus = self->e[self->sel].w10;
         else self->focus = self->DefFocus();

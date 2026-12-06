@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00414A80 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -1036,7 +1037,14 @@ void operator_delete(void* p);
 extern "C" T415F00* GuiCanvas_dtor(T415F00* self, short flag) {
     if (self) {
         self->vt = ((char*)((char*)D_004E08D0));
+#if REGION_KOR
+        if (self->count) {
+            N415F00** pp = &self->head;
+            do ((V415F00*)self)->s24((*pp)->arg); while (self->count);
+        }
+#else
         while (self->count) ((V415F00*)self)->s24(self->head->arg);
+#endif
         if (self->sub) cLList_GuiWidgetPtr_dtor(self->sub, 0);
         GuiWidget_dtor(self, 0);
         if (flag > 0) operator_delete(self);

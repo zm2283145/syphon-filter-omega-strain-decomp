@@ -8,6 +8,22 @@ KOR_004A0568 = 0x004A0568; /* map: Korean-only byte flag set by cMap_Deactivate 
 KOR_004979F8 = 0x004979F8; /* Korean-only autosave-alert flag (byte, initially 1) */
 KOR_004979F0 = 0x004979F0; /* Korean-only int (initially -4) reset by GuiTitleScreen_onWake */
 KOR_005134E0 = 0x005134E0; /* Korean-only byte reset by GuiTitleScreen_onWake */
+KOR_0058F900 = 0x0058F900; /* DME: Korean-only byte cleared by cDME_ExitGame */
+KOR_0012EF40 = 0x0012EF40; /* game: Korean-only timer tick (o->f8 += (int)(1000 * dt)), called by cGameSystem_NextFrame */
+KOR_0012EF90 = 0x0012EF90; /* game: Korean-only setter (o->f8 = 0, o->f4 = max(b, 0), o->f0 = a), called by cGameSystem_Reset */
+KOR_00552F90 = 0x00552F90; /* game: Korean-only byte set around cTexMan_UseMrYuckTexture in cGameSystem_Render */
+KOR_0012EFB0 = 0x0012EFB0; /* game: Korean-only 0x10-byte object ctor (b0 = 0, f4 = f8 = fC = 0), allocated into cGameSystem::k3C by World_Construct */
+KOR_0041E9F0 = 0x0041E9F0; /* MoviePlayer: Korean cMoviePlayer ctor (movie hog + subtitle hog), called by GameFlow_StartMovie */
+KOR_004A7688 = 0x004A7688; /* game_2: Korean subtitle-file extension string used by GameFlow_StartMovie */
+KOR_004A7690 = 0x004A7690; /* game_2: Korean subtitle hog path string used by GameFlow_StartMovie */
+KOR_0058F4B0 = 0x0058F4B0; /* MovieSubtitles: Korean-only byte flag (subtitle texture loaded), cleared by cSubtitleFont_dtor */
+KOR_004A1198 = 0x004A1198; /* MovieSubtitles: Korean-only subtitle texture id (reset to -1) removed by cSubtitleFont_dtor */
+cFont_dtor = 0x00390210; /* Korean cFont_dtor: 0xCE8-byte cFont, vtable at 0xCE4 */
+cFont_ctor = 0x00390280; /* Korean cFont_ctor: vtable at 0xCE4 */
+TextObj_GetLineCount = 0x003F57A0; /* Korean TextObj_GetLineCount (rewritten, absent from carry-over), called by GuiMessageBox_SetMessageText */
+KOR_00542800 = 0x00542800; /* SFO_MGCL: Korean-only word at +0x20 of the MGCL state block (0x2FC bytes), cleared by SFOMGCL_Initialize_Module */
+KOR_00423AA0 = 0x00423AA0; /* globalization: Korean-only language-suffix lookup by language (table 0x4A0B30), used by StringPool_Load */
+KOR_004A9B08 = 0x004A9B08; /* machine_2: Korean loading-screen name format string (ROOT + language suffix) used by StringPool_Load */
 /* US data symbols whose carried-over placement is unconfirmed or wrong. The Korean address
    is the one the Korean code uses, backed by contents: pointer words map to the
    corresponding Korean objects, equal strings, or the same neighbours at the same offsets
@@ -28,3 +44,10 @@ D_0048A330 = 0x00496958; /* gameSound byte flag: all three US references map to 
 CharMap_ctor = 0x00466F20; /* Korean CharMap_ctor(self, src, size): larger layout, pages at 0x6010 */
 D_0055CA90 = 0x00574720; /* Korean CharMap object (CharMap_ctor and CharMap_Load use it); its glyph count is at +8 */
 KOR_00574728 = 0x00574728; /* glyph count of the Korean CharMap object (D_0055CA90 + 8) */
+D_004DF630 = 0x004ED240; /* cFont vtable {0, 0, cFont_dtor, 0}: pointers map (0x390210); carry-over 0x4EF3A0 is zero data */
+D_004AB580 = 0x004B8E90; /* GuiMessageBox empty-string default (zeros); Korean code references 0x4B8E90, before the new callout/default/largefnt strings; carry-over 0x4B8EB0 is the pad before the jump table */
+SFOLobby_RequestBuddyList = 0x00386F00; /* Korean SFOLobby_RequestBuddyList (changed, absent from carry-over); third function of the SFOLobby_Contact block after 0x386D90 */
+KOR_00498100 = 0x00498100; /* pointer to "selectregional" (GuiOnlineOfflineSelect_onAdd) */
+D_0048BA28 = 0x004980E8; /* pointer table (d_0048B990): "online" */
+D_0048BA30 = 0x004980F0; /* pointer table (d_0048B990): "offline" */
+D_0048BA38 = 0x004980F8; /* pointer table (d_0048B990): "lan" */

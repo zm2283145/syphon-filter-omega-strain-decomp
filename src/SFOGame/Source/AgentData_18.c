@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00336A30 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -113,9 +114,20 @@ void cAgentData_tAchievement_Reset(B3_336D40* s)
 {
     int i;
     s->a = 0;
+#if REGION_KOR
+    i = 0;
+    if (0 < s->n) {
+        char** pp = &s->p;
+        do {
+            (*pp)[i] = 0;
+            i++;
+        } while (i < s->n);
+    }
+#else
     for (i = 0; i < s->n; i++) {
         s->p[i] = 0;
     }
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00336D40(void) {} /* merge_units */

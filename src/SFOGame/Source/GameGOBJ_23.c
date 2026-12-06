@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0021A200 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -382,8 +383,19 @@ extern "C" void cGameGOBJ_Disable(C1Obj_21A9* o)
         cMessage_dtor(&msg, 0);
     }
     o->flag = 0;
+#if REGION_KOR
+    i = 0;
+    if (0 < o->n) {
+        C1Ch_21A9*** pp = &o->ch;
+        do {
+            (*pp)[i]->Reset(-1);
+            i++;
+        } while (i < o->n);
+    }
+#else
     for (i = 0; i < o->n; i++)
         o->ch[i]->Reset(-1);
+#endif
 }
 #undef g_IsMultiplayer /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -457,8 +469,19 @@ extern "C" void cGameGOBJ_Enable(C1Obj_21A9_0021AA20* o)
         cMessage_dtor(&msg, 0);
     }
     o->flag = 1;
+#if REGION_KOR
+    i = 0;
+    if (0 < o->n) {
+        C1Ch_21A9_0021AA20*** pp = &o->ch;
+        do {
+            (*pp)[i]->Reset(-1);
+            i++;
+        } while (i < o->n);
+    }
+#else
     for (i = 0; i < o->n; i++)
         o->ch[i]->Reset(-1);
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0021AA20(void) {}

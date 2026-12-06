@@ -327,6 +327,9 @@ void* cMoviePlayer_dtor(void* self, short del)
         void* m;
         cMoviePlayer_Purge(self);
         cMoviePlayer_PurgeBuffers(self);
+#if REGION_KOR
+        cFileMan_dtor((char*)self + 0x22C, -1);
+#endif
         cFileMan_dtor((char*)self + 0x190, -1);
         m = (char*)self + 0x58;
         if (m)

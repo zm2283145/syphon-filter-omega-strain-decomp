@@ -15,6 +15,21 @@ void cBullet_RemoveBlastSibling(BulletOwner* owner, int value) {
     int i;
     int last = owner->list.count - 1;
     int fill;
+#if REGION_KOR
+    i = 0;
+    if (i <= last) {
+        int* e;
+        int** pp = &owner->list.data;
+        do {
+            e = &(*pp)[i];
+            if (*e == value) {
+                *e = (*pp)[last];
+                last--;
+            }
+            i++;
+        } while (last >= i);
+    }
+#else
     for (i = 0; last >= i; i++) {
         int* e = &owner->list.data[i];
         if (*e == value) {
@@ -22,6 +37,7 @@ void cBullet_RemoveBlastSibling(BulletOwner* owner, int value) {
             last--;
         }
     }
+#endif
     fill = 0;
     std_vector_pod_int_resize(&owner->list, last + 1, &fill);
 }

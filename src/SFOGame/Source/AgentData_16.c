@@ -315,6 +315,27 @@ extern "C" void cAgentData_SetBonusBits(AE50 *self, int x, int reset)
         self->n4C = 0;
         self->n48 = 0;
     }
+#if REGION_KOR
+    i = 0;
+    if (0 < self->nLevels - 1) {
+        RecE50 **pp = &self->recs;
+        do {
+            char *name = nGlobalization_GetStringTag(D_00532AF8[(unsigned)i].name);
+            rec = &(*pp)[(unsigned)i];
+            cAgentData_UpdateLevelObjectives(self, name, rec);
+            rec->tC = D_00532B98[(unsigned)i].b;
+            rec->t8 = D_00532B98[(unsigned)i].a;
+            if (rec->tC <= 0) rec->t4 = -1;
+            if (reset) {
+                if (rec->t0 > 0 && rec->t0 <= rec->t8) self->n40++;
+                if (rec->t4 > 0 && rec->t4 <= rec->tC) self->n44++;
+                if (rec->i14 == 0) self->n48++;
+                if (rec->i10 == 0) self->n4C++;
+            }
+            i++;
+        } while (i < self->nLevels - 1);
+    }
+#else
     for (i = 0; i < self->nLevels - 1; i++) {
         char *name = nGlobalization_GetStringTag(D_00532AF8[(unsigned)i].name);
         rec = &self->recs[(unsigned)i];
@@ -329,6 +350,7 @@ extern "C" void cAgentData_SetBonusBits(AE50 *self, int x, int reset)
             if (rec->i10 == 0) self->n4C++;
         }
     }
+#endif
     { int j; for (j = 0; j < 9; j++) self->unkB08[j] = 0; }
     self->iB5C = 0;
     cScriptInterpreter_CallFunction(D_00555070, D_004B92E0, 1, self);

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_004446A0 */
 #pragma push /* merge_units */
 #include "SFOLobby_Callback_types.h"
@@ -536,8 +537,11 @@ extern signed char D_00584378;
 extern short D_0058438A;
 extern short D_0058438C;
 
+#if REGION_KOR
+extern int KOR_00542800;
+#endif
 int SFOMGCL_Initialize_Module(short arg0, short arg1, short arg2, short arg3) {
-    memset(&D_00584220, 0, 0x2F8);
+    memset(&D_00584220, 0, REGION_KSEL(0x2F8, 0x2FC));
     Libc_Strcpy(&D_00584220, &(*(char*)dat_004C0B48));
     D_0058438A = arg0;
     D_005842C4 = -1;
@@ -558,6 +562,9 @@ int SFOMGCL_Initialize_Module(short arg0, short arg1, short arg2, short arg3) {
     D_00584240 = 0;
     D_00584241 = 0;
     D_0058423C = 0;
+#if REGION_KOR
+    KOR_00542800 = 0;
+#endif
     D_00584242 = 0;
     D_00584262 = 0;
     D_00584282 = 0;

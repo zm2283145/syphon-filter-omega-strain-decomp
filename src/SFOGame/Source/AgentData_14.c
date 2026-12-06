@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0032F680 */
 #pragma push /* merge_units */
 #pragma push
@@ -221,12 +222,26 @@ extern int String_CompareNoCase(void* a, void* b);
 static inline unsigned char Has2F9C0(Agent2F9C0* ag, void* name)
 {
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < ag->count) {
+        Rec2F9C0** pp = &ag->recs;
+        do {
+            if (String_CompareNoCase(nGlobalization_GetStringTag(D_00532AF8[i].name), name) == 0) {
+                int v = (*pp)[i].value;
+                if (v > 0 && v <= ((int*)D_00532B98)[i * 2]) return 1;
+            }
+            i++;
+        } while (i < ag->count);
+    }
+#else
     for (i = 0; i < ag->count; i++) {
         if (String_CompareNoCase(nGlobalization_GetStringTag(D_00532AF8[i].name), name) == 0) {
             int v = ag->recs[i].value;
             if (v > 0 && v <= ((int*)D_00532B98)[i * 2]) return 1;
         }
     }
+#endif
     return 0;
 }
 

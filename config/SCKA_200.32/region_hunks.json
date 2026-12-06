@@ -33332,7 +33332,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 472,
+  "line": 476,
   "before": [
    "#if 0 /* merge_units */",
    "char* std_basic_string_char_char_traits_char_c_str(Str_0029D120* s);",
@@ -33352,21 +33352,21 @@
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_PAL_ARG(0))) /* merge_units */",
    "",
    "}",
-   "extern \"C\" void GuiOnlineConnect_ListConfigs(S_0029D120* self)",
-   "{"
+   "#if REGION_PAL",
+   "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */"
   ],
   "after_new": [
    "#endif /* merge_units */",
    "#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */",
    "",
    "}",
-   "extern \"C\" void GuiOnlineConnect_ListConfigs(S_0029D120* self)",
-   "{"
+   "#if REGION_PAL",
+   "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiOnlineConnect.c",
-  "line": 474,
+  "line": 478,
   "before": [
    "#endif /* merge_units */",
    "#define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */",
@@ -33384,18 +33384,18 @@
   "after": [
    "",
    "}",
-   "extern \"C\" void GuiOnlineConnect_ListConfigs(S_0029D120* self)",
-   "{",
-   "    void* g = cDME_GetLobby();",
-   "    if (!g)"
+   "#if REGION_PAL",
+   "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */",
+   "struct PStr_0029D120;",
+   "struct PV_0029D120;"
   ],
   "after_new": [
    "",
    "}",
-   "extern \"C\" void GuiOnlineConnect_ListConfigs(S_0029D120* self)",
-   "{",
-   "    void* g = cDME_GetLobby();",
-   "    if (!g)"
+   "#if REGION_PAL",
+   "/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */",
+   "struct PStr_0029D120;",
+   "struct PV_0029D120;"
   ]
  },
  {

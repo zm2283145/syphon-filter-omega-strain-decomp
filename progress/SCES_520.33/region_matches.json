@@ -1552,15 +1552,6 @@
    "carry_status": "absent"
   },
   {
-   "name": "GuiCommandCenter_onAdvanceTime",
-   "symbol": "GuiCommandCenter_onAdvanceTime",
-   "unit": "SFOGame/Source/GuiCommandCenter_6",
-   "region_address": "0x00297A80",
-   "us_address": "0x00296660",
-   "size": 1048,
-   "carry_status": "absent"
-  },
-  {
    "name": "GuiCommandCenter_Activate",
    "symbol": "GuiCommandCenter_Activate",
    "unit": "SFOGame/Source/GuiCommandCenter_11",
@@ -1738,15 +1729,6 @@
    "region_address": "0x0029E6B0",
    "us_address": "0x0029D020",
    "size": 376,
-   "carry_status": "absent"
-  },
-  {
-   "name": "GuiOnlineConnect_ListConfigs",
-   "symbol": "GuiOnlineConnect_ListConfigs",
-   "unit": "SFOGame/Source/GuiOnlineConnect",
-   "region_address": "0x0029E830",
-   "us_address": "0x0029D120",
-   "size": 2576,
    "carry_status": "absent"
   },
   {
@@ -2593,15 +2575,6 @@
    "region_address": "0x00331CB0",
    "us_address": "0x0032CB40",
    "size": 1280,
-   "carry_status": "absent"
-  },
-  {
-   "name": "GuiKeyboard_ApplyLayout",
-   "symbol": "GuiKeyboard_ApplyLayout",
-   "unit": "SFOGame/Source/GuiKeyboard_6",
-   "region_address": "0x00332240",
-   "us_address": "0x0032D0D0",
-   "size": 860,
    "carry_status": "absent"
   },
   {
@@ -4905,18 +4878,6 @@
    "size": 120
   },
   {
-   "symbol": "__dt__11PV_0029D120Fv",
-   "unit": "SFOGame/Source/GuiOnlineConnect",
-   "region_address": "0x0029F330",
-   "size": 88
-  },
-  {
-   "symbol": "__dt__13PStr_0029D120Fv",
-   "unit": "SFOGame/Source/GuiOnlineConnect",
-   "region_address": "0x001386F0",
-   "size": 88
-  },
-  {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiOnlineConnect_12",
    "region_address": "0x0012F7A0",
@@ -5463,6 +5424,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 481,
- "bytes": 325176
+ "count": 478,
+ "bytes": 320692
 }

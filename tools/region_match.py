@@ -453,7 +453,7 @@ _compiler_overrides = {}
 
 
 def region_compiler_overrides(serial):
-    """config/<serial>/compiler_overrides.json: {unit: {"compiler": build, "flags": str}}.
+    """config/<serial>/compiler_overrides.json: {unit: {"compiler": build, "flags": str, "alone": bool}}.
 
     The region's EE-GCC (SDK library) units may come from another compiler
     build than the US ones; units not listed use the US unit's compiler."""
@@ -518,6 +518,13 @@ def compile_unit(us, unit, serial, outdir):
     out.parent.mkdir(parents=True, exist_ok=True)
     argv = [str(out) if a == target else a for a in argv]
     env = None
+    if (region_compiler_overrides(serial).get(unit, {}).get("alone")
+            and any(a.endswith("compile_after.py") for a in argv) and "--" in argv):
+        # config/same_invocation.json compiles this US unit after earlier sources in one compiler run
+        # (compiler state carried between files). The region's build ran the compiler over another
+        # sequence of files; "alone": true compiles the region unit in its own invocation.
+        sep = argv.index("--")
+        argv = argv[sep + 1:] + ["-o", str(out), argv[sep - 1]]
     if any(a.endswith("compile_aligned.py") for a in argv) and "--" in argv:
         argv = gcc_region_command(argv, unit, serial, out)
         env = dict(os.environ, GLIBC_TUNABLES=GCC_GLIBC_TUNABLES)
@@ -534,7 +541,7 @@ def compile_unit(us, unit, serial, outdir):
             return None, f"compiler build {ov['compiler']} not found in build.ninja"
         argv[cc] = exe
         argv.insert(cc + 1, REGION_DEFINES[serial])
-    elif region_compiler_overrides(serial).get(unit):
+    elif region_compiler_overrides(serial).get(unit, {}).get("compiler"):
         # A unit the US build compiles with MWCC but the region built with EE-GCC
         # (an SDK function written for MWCC in the US tree): run the region compiler directly.
         ov = region_compiler_overrides(serial)[unit]

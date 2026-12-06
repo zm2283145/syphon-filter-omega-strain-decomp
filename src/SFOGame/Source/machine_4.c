@@ -91,7 +91,7 @@ struct tRECT { float x0, y0, x1, y1; };
 struct Viewport { tRECT win; char pad10[0xF0 - 0x10]; int ominz; int pminz; float omaxz; float pmaxz; float fov; unsigned char isOrtho; unsigned char isOnScreen; unsigned char isDirty; char pad107[0x110 - 0x107]; };
 struct XLibT { char pad[0x1F0]; Viewport vp[8]; char padA70[0xA80 - 0xA70]; __int128 view[16][4]; };
 // Only the proven retail frontend pointer is exposed; prefix remains opaque.
-struct GameSystemInterface { char opaque[REGION_SEL(0xB4, 0xBC)]; FrontEnd* mFrontEnd; }; /* PAL: the front end pointer sits 8 bytes later */
+struct GameSystemInterface { char opaque[REGION_KSEL(REGION_SEL(0xB4, 0xBC), 0xBC)]; FrontEnd* mFrontEnd; }; /* PAL: the front end pointer sits 8 bytes later */
 struct cMachine {
     unsigned char NextFrame();
     char pad0[0x2C];
@@ -336,7 +336,7 @@ static inline unsigned short R2() { return D_005723B0 == 1 ? 0x668 : 0x667; }
 static inline int R3() { if (D_005723B0 == 1) return 0x668; return 0x667; }
 static inline unsigned short R4() { unsigned short r; if (D_005723B0 == 1) r = 0x668; else r = 0x667; return r; }
 typedef char* (*QMF)();
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: the quit request (cDME::DoQuit, see GuiGameOptions_11.c) is latched once; NextFrame expands it inline. */
 extern "C" {
 extern unsigned char D_pal_0057D440; /* quit already requested */
@@ -371,7 +371,7 @@ static inline void DoQuit(unsigned char mode, const char* title, const char* msg
  * s4, front end s5 at the first site; s2/s3 at the second). No instruction is added. */
 static inline void QuitBox(void)
 {
- char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(REGION_SEL(D_0049C4B8, D_pal_004A3EC8)); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0) REGION_KARG(0));
+ char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(REGION_KSEL(REGION_SEL(D_0049C4B8, D_pal_004A3EC8), D_pal_004A3EC8)); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0) REGION_KARG(0));
 }
 unsigned char cMachine::NextFrame()
 {
@@ -405,6 +405,9 @@ unsigned char cMachine::NextFrame()
         if (D_004FFBB2) {
             FrontEnd_CreateCanvas(g_Game.mFrontEnd, 0);
             FrontEnd_SetLoadingScreen(g_Game.mFrontEnd, 1, 0, 0);
+#if REGION_KOR /* Korean: wait for the loading screen (memory-card check) before the front end starts */
+            while (!func_002C7CB0(g_Game.mFrontEnd)) ;
+#endif
         } else {
             cGameFrontEnd_DisplayLocalizedImage(D_0049C458, 3000);
         }
@@ -463,7 +466,7 @@ unsigned char cMachine::NextFrame()
             cMachine_InitFonts(this);
             {
                 cJoystick& js = D_0055A300;
-                D_004EE480 = (js.buttons & 0x40) == 0;
+                D_004EE480 = (js.buttons & REGION_KSEL(0x40, 0x20)) == 0;
             }
             cGameSystem_PlayMovie_void((&g_Game));
             SetGameState(13);
@@ -473,14 +476,31 @@ unsigned char cMachine::NextFrame()
         if (D_004FFC00) {
             cJoystick& js = D_0055A300;
             if (!D_004EE480) {
-                D_004EE480 = (js.buttons & 0x40) == 0;
-            } else if (js.buttons & 0x40) {
+                D_004EE480 = (js.buttons & REGION_KSEL(0x40, 0x20)) == 0;
+            } else if (js.buttons & REGION_KSEL(0x40, 0x20)) {
                 cGameSystem_EndMovie((&g_Game));
                 cJoystick_Debounce(&js);
             }
         }
         cGameSystem_UpdateMovie((&g_Game));
         if (!D_004FFC00) {
+#if REGION_KOR /* Korean: switch on the raw state (addi) */
+            switch ((unsigned char)g_PrevGameState) {
+            case 7:
+            case 8:
+            case 9:
+                SetGameState(1);
+                break;
+            case 11:
+                SetGameState(14);
+                break;
+            case 12:
+                SetGameState(1);
+                break;
+            case 10:
+                SetGameState(2);
+                break;
+#else
             switch ((unsigned char)g_PrevGameState - 7) { /* states 7..12 */
             case 0:
             case 1:
@@ -496,6 +516,7 @@ unsigned char cMachine::NextFrame()
             case 3:
                 SetGameState(2);
                 break;
+#endif
             default:
                 SetGameState(14);
                 break;
@@ -507,10 +528,15 @@ unsigned char cMachine::NextFrame()
         App_BindIopRpc(this);
         cHogList_CloseAll(D_004FFB8C);
         Renderer_Teardown(&g_Video);
-        InitVideo(this, this->mVideoMode, 0x10, 0x157C, -1);
+        InitVideo(this, this->mVideoMode, 0x10, REGION_KSEL(0x157C, 0xDAC), -1);
         D_005383D4 = this->mFrameRateCap;
-        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }
+#if REGION_KOR /* Korean: the fonts are loaded before the level bin is created */
         cMachine_InitFonts(this);
+#endif
+        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }
+#if !REGION_KOR
+        cMachine_InitFonts(this);
+#endif
         cMachine_NetInit(GetMachine());
         SetGameState(18);
         D_004EE470 = 1;
@@ -552,7 +578,7 @@ unsigned char cMachine::NextFrame()
                     void* gameSound = cSystemContainer_GetSystem((&g_Game), D_004F2CC0);
                     QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGLIB::cNextFrameMsg(), gameSound, 1);
                 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 /* Retail initialises this local through a temporary and a copy (`addiu v0,zero,-2 ...
                  * daddu s4,v0`). FIXED REGISTER (see the file header): the asm emits nothing and ties
                  * `none` to $v0 so that the copy survives register allocation. */
@@ -575,7 +601,7 @@ unsigned char cMachine::NextFrame()
                         while (cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, -1)) ;
                         ((VObj*)g_LocalPlayer->man)->SetState(4);
                     }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                     if (((unsigned char(*)())cDME::Quit)() && !D_pal_004F6380) {
                         QuitBox();
                         if (box != -2) cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, box);
@@ -665,7 +691,7 @@ unsigned char cMachine::NextFrame()
         if (STATE == 15 || STATE == 19) {
             if (g_IsMultiplayer) {
                 cNetObj_NextFrame();
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 if (B3() && D_pal_0057D660 == 0) DoQuit(0, D_pal_004A3F20, nGlobalization_GetString_charP(D_pal_004A3F10));
 #endif
                 if (STATE != 19 && ((unsigned char(*)())cDME::Quit)()) QuitBox();
@@ -713,6 +739,10 @@ unsigned char cMachine::NextFrame()
         D_00533CA0 = 0;
         cMemMan_ReleaseBin(3);
         eolFlags = &D_004FFD14;
+#if REGION_KOR /* Korean: a restart goes straight back to loading the level */
+        if (eolFlags->restartLevel == 1) SetGameState(14);
+        else
+#endif
         if (eolFlags->skipEOL) SetGameState(1);
         else SetGameState(12);
     }

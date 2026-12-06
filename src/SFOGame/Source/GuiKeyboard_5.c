@@ -137,8 +137,8 @@ static inline void merge_flush_func_0032C2D0(void) {} /* merge_units */
 /* merge_units: begin func_0032C390 */
 #pragma push /* merge_units */
 typedef struct SS_C390 { unsigned char lng : 1; unsigned char len : 7; } SS_C390;
-typedef struct Str_C390 { union { SS_C390 s; unsigned int w; } h; int size; } Str_C390;
-typedef struct Menu_C390 { char p0[0x48]; Str_C390 name; char p50[0x3C]; int sel; } Menu_C390;
+typedef struct Str_C390 { union { SS_C390 s; unsigned int w; } h; int size; char* data; } Str_C390;
+typedef struct Menu_C390 { char p0[0x48]; Str_C390 name; char p54[0x38]; int sel; } Menu_C390;
 typedef struct Remap_C390 { unsigned short from; unsigned short to; } Remap_C390;
 typedef struct Entry_C390 { unsigned short key; char p2[2]; Remap_C390* data; int count; } Entry_C390;
 typedef struct Item_C390 { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item_C390;
@@ -147,7 +147,7 @@ typedef struct Self_C390 {
     char p0[0x4C];
     Menu_C390* menu;
     int max;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     int f54;
     char p58[0xC];
     int f64;
@@ -215,7 +215,7 @@ static inline unsigned char Remap(Self_C390* o, Item_C390* it)
     return CharMap_Lookup(key);
 }
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_C390* d, Str_C390* s);
 extern int func_pal_0041ED90(Str_C390* s);
 extern void String_Dtor(Str_C390* s, int f);
@@ -242,6 +242,9 @@ int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, 
             case 0x428:
                 if (self->b9C) {
                     GuiKeyboard_Relabel(self, (self->flags & 4) ? self->flags & ~4 : self->flags | 4);
+#if REGION_KOR
+                    self->cur = 0;
+#endif
                 } else {
                     ok = 0;
                 }
@@ -260,8 +263,13 @@ int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, 
                 }
                 break;
             case 0x2A:
+#if REGION_KOR
+                self->cur = 0;
+                if (self->menu) GuiTextEditWidget_RemoveCharAtCursor(self->menu, 0);
+#else
                 if (self->menu) GuiTextEditWidget_RemoveCharAtCursor(self->menu, 0);
                 self->cur = 0;
+#endif
                 break;
             case 0x28:
                 GuiKeyboard_Close(self, 1);
@@ -283,7 +291,7 @@ int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, 
                         Item_C390* it = &self->tab->items[idx];
                         int slot = GuiKeyboard_GetModifierIndex(self, it);
                         if (it->flags & (4 << slot)) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                             if (self->cur == Lookup(self, it)) {
                                 self->cur = 0;
                             } else {
@@ -302,7 +310,10 @@ int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, 
             }
             if (prev != self->cur) GuiKeyboard_Relabel(self, self->flags);
             if (self->menu && found && ch != 0xFF) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
+#if REGION_KOR
+                char buf[16]; /* Korean: a wider character buffer, declared first */
+#endif
                 Str_C390 s;
                 unsigned char allowed = 0;
                 std_basic_string_char_char_traits_char_ctor_basicstringR(&s, &self->menu->name);
@@ -310,7 +321,9 @@ int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, 
                     allowed = GuiKeyboard_IsCharAllowed(self, ch);
                 }
                 if (allowed && StrSize(&self->menu->name) < self->max) {
+#if !REGION_KOR
                     char buf[2];
+#endif
                     buf[0] = ch;
                     buf[1] = 0;
                     GuiTextEditWidget_InsertAtCursor(self->menu, buf);
@@ -383,7 +396,9 @@ void GuiKeyboard_Update(Self_32C860* self)
         int m = k->mods;
         unsigned int f = 0;
         unsigned char changed;
+#if !REGION_KOR /* Korean: the alternate-layout modifier keys are not polled */
         if (self->b9C && ((m & 4) || (m & 0x40))) f |= 4;
+#endif
         if ((m & 2) || (m & 0x20)) f |= 1;
         changed = 0;
         if ((f & self->flags) != f) {
@@ -544,10 +559,10 @@ struct KSelf {
     char pad0[0x48];
     KW* w48;
     KW* w4C;
-    char pad50[REGION_SEL(4, 8)];
+    char pad50[REGION_KSEL(REGION_SEL(4, 8), 8)];
     int x54;
     int x58;
-    char pad5C[REGION_SEL(4, 8)];
+    char pad5C[REGION_KSEL(REGION_SEL(4, 8), 8)];
     PVec keys;     /* 0x60 */
     IVec labels;   /* 0x70 */
     char pad80[0xA0 - 0x80];
@@ -692,7 +707,7 @@ extern "C" void GuiKeyboard_onAdd(KSelf* self)
             } while (Ne(p, &end3));
         }
     }
-    GuiKeyboard_ApplyLayout(self, Loc_GetLanguage());
+    GuiKeyboard_ApplyLayout(self, REGION_KSEL(Loc_GetLanguage(), 0)); /* Korean: always layout 0 */
     {
         KW* w = GuiWidget_FindChild_charP(self, D_00492648);
         w = (w && w->IsA(D_004A9880)) ? w : 0;

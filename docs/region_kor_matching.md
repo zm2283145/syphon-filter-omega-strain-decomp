@@ -467,6 +467,32 @@ matches, but a data relocation target differs); `mismatch`.
     `GuiStartMenu_ActivateOption` (Korean menu entry 6 = restart, quit moves to 7), `GuiOnlineOfflineSelect_onMessage`
     (state gate at 0x10, "online" connects at once, the reconnect box 0x15B3 records its answer).
 
+* **Round 13 (claude-kor-6): keyboard, per-unit compiler invocation, widened message handlers.**
+  * **Compiler invocation.** `config/same_invocation.json` compiles `machine_3` / `machine_4` after `Node_4.c` in one
+    compiler run for the US build (CodeWarrior keeps the argument-register masks of its runtime-helper calls between
+    files). The Korean code of `cMachine_NextFrame` and `loadingThread` has the shape these units get when compiled in
+    their own run (viewport index and rectangle pointer in `$a1`/`$a2` where US and PAL have `$a2`/`$a3`), so the
+    Korean build ran the compiler over another file sequence. `config/SCKA_200.32/compiler_overrides.json` takes
+    `{"alone": true}` for a unit and `tools/region_match.py` then compiles it without the earlier sources.
+    `loadingThread` needs nothing else (no source change).
+  * **`cMachine_NextFrame`.** PAL form (whole file widened, including PAL's fixed-register device for the `box`
+    initialisation: `int none = -2; asm { move v0, none } int box = none;`, ladder step 4, one register) plus Korean
+    logic: after `FrontEnd_SetLoadingScreen(fe, 1, 0, 0)` in state 1 it waits on `func_002C7CB0` (the memory-card
+    check of the loading screen); the movie skip button is 0x20; the state switch after a movie is on the raw state
+    (`addi`); the level heap request is 0xDAC; the fonts are loaded before the level bin is created; a level restart
+    (`eolFlags->restartLevel == 1`) goes back to state 14.
+  * **GuiKeyboard.** The string object is 12 bytes (third member added to `Str_C390`; the PAL frame is unchanged) and
+    the Korean character buffers are `char buf[16]`. `HandleEvent`: PAL form, `cur = 0` after the Relabel of the
+    0x3EC/0x428 keys and before `RemoveCharAtCursor`. `Update`: the alternate-layout modifier is not polled. `onAdd`:
+    `GuiKeyboard_ApplyLayout(self, 0)`. `Relabel`: the three embedded vectors are read through a reference accessor
+    on the vector object (round 10 form) and the terminator is only written when the key has a character.
+    `GuiKeyboard_ctor`: PAL layout plus one more layout-table entry (entry 14, `KOR_00539130` = `KOR_0049EC00`, 0x31
+    keys). The layout data moved inside the unit's data, so its symbols are given in `region_symbols.txt` (each decoded
+    from the matching code, table spacing as in US).
+  * **Widening a whole file.** `GuiCommandCenter_onMessage` and `GuiNetAgencyCell_onMessage` are the PAL forms once
+    every PAL guard of the file is widened and the `GuiKeyboard_Display` prototype has one byte-limit parameter;
+    Korean builds the `String` but drops the convertibility check (`func_pal_0041ED90`) in both.
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
@@ -505,15 +531,13 @@ matches, but a data relocation target differs); `mismatch`.
 * `GuiOnlineConnect_IsRetryableError`: the carried Korean address is inside another
   function.
 * Register swaps: `cBaseObjList_Purge` (see round 10).
-* `cMachine_NextFrame`: the compiled diff does not resolve the unit's relocations, so it
-  could not be compared.
 * Misaligned or unresolved: `cMemCard_GetClustersNeeded`, `cMemCard_FileExists`,
   `GuiDecorator_ctor`, `GuiOnlineOfflineSelect_onInput`, `GuiPersonnelMenu_onAdd`
   (relocation into an unplaced `.data` section).
 
 ## Results
 
-702 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+711 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

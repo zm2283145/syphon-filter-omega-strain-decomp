@@ -15,7 +15,7 @@ extern "C" {
     void cGameFrontEnd_PopMessageBox(int,int);
     int cGameFrontEnd_PushMessageBox(int,int,char*,int,Screen* = 0,int = 0 REGION_PAL_ARG(int = 0) REGION_KARG(int = 0));
     int Gui_Manager();
-    void GuiKeyboard_Display(int,int,char*,Screen*,int REGION_KARG(int),int REGION_PAL_ARG(int),int);
+    void GuiKeyboard_Display(int,int,char*,Screen*,int,int REGION_PAL_ARG(int) REGION_KARG(int),int);
     void GuiLobbyScreen_PushLobbyScreen(Screen*,int);
     void GuiLobbyScreen_CellInviteAgent(Screen*,int,char*);
     int GuiLobbyScreen_GetLobbyString(Screen*,int,char*,char*,int = 0,int = 0);
@@ -33,7 +33,7 @@ extern "C" {
     extern char D_004ABCD0[],D_004ABCD8[],D_004ABCE8[],g_Game[];
     extern int D_004FFC04;
 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 struct PStrNA { int w; int l; char* d; };
 extern "C" {
     void std_basic_string_char_char_traits_char_ctor_charP(PStrNA*, const char*);
@@ -43,7 +43,7 @@ extern "C" {
     void func_pal_002B82C0(Screen*);
 }
 #endif
-#define AC(x) ((x) + REGION_SEL(0, 1))
+#define AC(x) ((x) + REGION_KSEL(REGION_SEL(0, 1), 1))
 extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int arg3, char* arg4) {
     Screen* temp_s4;
     Screen* var_a0;
@@ -60,7 +60,7 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
 
         if (arg1 == temp_s4->unk164) {
             selected = cGameSystem_GetAgentData(g_Game, -1) + 0x8BC;
-            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, (temp_s4->unk170 != 0) ? 0x45 : 0x44, 0, (char*)selected), temp_s4, REGION_SEL(17, 18) REGION_KARG(0));
+            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, (temp_s4->unk170 != 0) ? 0x45 : 0x44, 0, (char*)selected), temp_s4, REGION_KSEL(REGION_SEL(17, 18), 18) REGION_KARG(0));
             return 1;
         }
         if (arg1 == temp_s4->unk168) {
@@ -86,10 +86,14 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
             if (temp_v0_3 != 0) {
                 int temp_s1 = D_004FFC04;
                 int temp_s1_2 = cGameFrontEnd_PushMessageBox(temp_s1, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x42, 0, 0) REGION_KARG(0));
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 PStrNA t;
                 std_basic_string_char_char_traits_char_ctor_charP(&t, var_s0);
+#if REGION_KOR /* Korean: no convertibility check of the text */
+                if (SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {
+#else
                 if (func_pal_0041ED90(&t) && SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {
+#endif
                     func_pal_002B82C0(temp_s4);
 #else
                 if (SFOLobby_CellSetMessage(temp_v0_3, var_s0) != 0) {
@@ -108,7 +112,7 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
                     cGameFrontEnd_PushMessageBox(temp_s0, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x43, 0, 0) REGION_KARG(0));
                 }
                 cGameFrontEnd_PopMessageBox(D_004FFC04, temp_s1_2);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 String_Dtor(&t, 0);
 #endif
             }
@@ -137,7 +141,7 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
             if ((var_s0 != 0) && (*var_s0 != 0)) {
                 int temp_v0_6 = cDME_GetLobby();
                 if (temp_v0_6 != 0) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                     PStrNA t;
                     int temp_s1_4 = -1;
                     std_basic_string_char_char_traits_char_ctor_charP(&t, var_s0);

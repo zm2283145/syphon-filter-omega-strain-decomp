@@ -171,6 +171,19 @@ void cInterfaceElement_SetFilterColor(void* e, const Col& c);
 void GuiKeyboard_Relabel(Self* self, unsigned int flags);
 }
 
+#if REGION_KOR
+/* Korean reads the three embedded vectors ({x0, count, data}) through an accessor on the vector object. */
+struct KVec { int x0; int count; int* data; };
+static inline int*& KVecData(KVec* v) { return v->data; }
+#define KB_INDEX(o) (KVecData((KVec*)((char*)&(o)->index - 8)))
+#define KB_KEYS(o) (KVecData((KVec*)((char*)&(o)->keys - 8)))
+#define KB_CODES(o) (KVecData((KVec*)((char*)&(o)->codes - 8)))
+#else
+#define KB_INDEX(o) ((o)->index)
+#define KB_KEYS(o) ((o)->keys)
+#define KB_CODES(o) ((o)->codes)
+#endif
+
 static inline unsigned char KeyCh(Self* o, Item* it)
 {
     int k = GuiKeyboard_GetModifierIndex(o, it);
@@ -192,16 +205,25 @@ extern "C" void GuiKeyboard_Relabel(Self* self, unsigned int flags)
     int i;
     self->flags = flags;
     for (i = 0; i < self->nKeys; i++) {
-        if (*(int*)((char*)self->index + i * sizeof(int)) != -1) {
-            Item* it = &self->tab->items[*(int*)((char*)self->index + i * sizeof(int))];
+        if (*(int*)((char*)KB_INDEX(self) + i * sizeof(int)) != -1) {
+            Item* it = &self->tab->items[*(int*)((char*)KB_INDEX(self) + i * sizeof(int))];
             unsigned char ch = KeyCh(self, it);
-            char buf[2];
+            char buf[REGION_KSEL(2, 16)];
             void* e;
+#if REGION_KOR
+            if (ch == 0xFF) {
+                buf[0] = 0;
+            } else {
+                buf[0] = ch;
+                buf[1] = 0;
+            }
+#else
             buf[0] = ch == 0xFF ? 0 : ch;
             buf[1] = 0;
-            GuiTextWidget_SetText(*(Wid**)((char*)self->keys + i * sizeof(Wid*)), buf, 0);
+#endif
+            GuiTextWidget_SetText(*(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), buf, 0);
             e = 0;
-            if (GuiWidget_SendMessage(self, *(Wid**)((char*)self->keys + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {
+            if (GuiWidget_SendMessage(self, *(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {
                 if (ch == 0xFF) {
                     cInterfaceElement_SetFilterColor(e, Col(0.75f, 0.75f, 0.75f, 1.0f));
                 } else {
@@ -227,9 +249,9 @@ extern "C" void GuiKeyboard_Relabel(Self* self, unsigned int flags)
                 }
             }
         }
-        if (*(int*)((char*)self->codes + i * sizeof(int)) == 1004) {
+        if (*(int*)((char*)KB_CODES(self) + i * sizeof(int)) == 1004) {
             void* e = 0;
-            if (GuiWidget_SendMessage(self, *(Wid**)((char*)self->keys + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {
+            if (GuiWidget_SendMessage(self, *(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {
                 if (self->caps) cInterfaceElement_SetFilterColor(e, Col(1.0f, 1.0f, 1.0f, 1.0f));
                 else cInterfaceElement_SetFilterColor(e, Col(0.75f, 0.75f, 0.75f, 1.0f));
             }
@@ -264,7 +286,7 @@ typedef struct Self_BA10 {
     char p24[0x4C - 0x24];
     Menu_BA10* menu;        /* +0x4C */
     int max;                /* +0x50 */
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     int lim;                /* +0x54 */
     char p58[0x60 - 0x58];
     int cur;                /* +0x60 */
@@ -340,7 +362,7 @@ extern void GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);
 
 extern VO_BA10* GuiWidget_GetInterface(Wid_BA10* w);
 int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_BA10* d, Str_BA10* s);
 void* String_Dtor(void* self, short flags);
 int func_pal_0041ED90(Str_BA10* s);
@@ -432,7 +454,7 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
         if (!m) return 1;
         prev = self->curEntry;
         key = ev->btn;
-        switch (REGION_SEL(key, ev->btn)) {
+        switch (REGION_KSEL(REGION_SEL(key, ev->btn), ev->btn)) {
         case 0x28:
             GuiKeyboard_Close(self, 1);
             break;
@@ -462,7 +484,7 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
             unsigned char ok = 0;
             if (StrSize_BA10(&self->menu->name) < self->max) {
                 int n;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 Str_BA10 t;
                 unsigned char fits;
                 fits = 0;
@@ -473,14 +495,14 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
 #endif
                 /* volatile read: retail reloads the code count on every pass */
                 for (n = 0; n < *(volatile int*)&self->ncodes; n++) {
-                    if (REGION_SEL(key, ev->btn) == *(int*)((char*)self->codes + n * sizeof(int))) {
+                    if (REGION_KSEL(REGION_SEL(key, ev->btn), ev->btn) == *(int*)((char*)self->codes + n * sizeof(int))) {
                         int idx = *(int*)((char*)self->index + n * sizeof(int));
                         if (idx != -1) {
                             Item_BA10* it = &self->tab->items[idx];
                             unsigned char ch = 0xFF;
                             int slot = GuiKeyboard_GetModifierIndex(self, it);
                             if (it->flags & (4 << slot)) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                                 if (self->curEntry == Lookup_BA10(self, it))
                                     self->curEntry = 0;
                                 else
@@ -501,7 +523,7 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
                         break;
                     }
                 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 String_Dtor(&t, 0);
 #endif
             }

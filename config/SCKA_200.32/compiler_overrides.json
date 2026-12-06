@@ -5,5 +5,11 @@
  },
  "SFOGame/Source/GuiStartMenu_8": {
   "compiler": "mwcps2-3.0b38-030307"
+ },
+ "SFOGame/Source/machine_4": {
+  "alone": true
+ },
+ "SFOGame/Source/machine_3": {
+  "alone": true
  }
 }

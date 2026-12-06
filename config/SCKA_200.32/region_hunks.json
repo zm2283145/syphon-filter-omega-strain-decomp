@@ -489,6 +489,11 @@
    "#define D_pal_0049B5F0 KOR_004A1100",
    "#define D_pal_0049B5F8 KOR_004A1108",
    "#define D_pal_0049F038 KOR_004A4AE0",
+   "#define D_pal_004A3EC8 KOR_004A9A68",
+   "#define D_pal_004A3ED8 KOR_004A9A78",
+   "#define D_pal_004A3EF0 KOR_004A9A90",
+   "#define D_pal_004A3F10 KOR_004A9AB0",
+   "#define D_pal_004A3F20 KOR_004A9AC0",
    "#define D_pal_004A41B0 KOR_004A9D50",
    "#define D_pal_004A4A90 KOR_004AA630",
    "#define D_pal_004A4DD0 KOR_004AA970",
@@ -526,6 +531,7 @@
    "#define D_pal_004F1C34 KOR_004F7A34",
    "#define D_pal_004F1C7C KOR_004F7A7C",
    "#define D_pal_004F1DA4 KOR_004F7BA4",
+   "#define D_pal_004F6380 KOR_004FC180",
    "#define D_pal_0050D800 KOR_00513640",
    "#define D_pal_0050E018 KOR_00513E58",
    "#define D_pal_0050E030 KOR_00513E70",
@@ -548,6 +554,7 @@
    "#define D_pal_0057D450 KOR_0058F910",
    "#define D_pal_0057D460 KOR_0058F920",
    "#define D_pal_0057D638 KOR_0058FAF8",
+   "#define D_pal_0057D660 KOR_0058FB20",
    "#define D_pal_00590748 KOR_005A2C08",
    "#define D_pal_00590770 KOR_005A2C30",
    "#define D_pal_005908A0 KOR_005A2D60",
@@ -30695,7 +30702,7 @@
    "void GuiKeyboard_Display(void* scr, char* text, char* title, S_2958B0* owner, int a, int b REGION_PAL_ARG(int n), int c);"
   ],
   "new": [
-   "void GuiKeyboard_Display(void* scr, char* text, char* title, S_2958B0* owner, int a REGION_KARG(int), int b REGION_PAL_ARG(int n), int c);"
+   "void GuiKeyboard_Display(void* scr, char* text, char* title, S_2958B0* owner, int a, int b REGION_PAL_ARG(int n) REGION_KARG(int n), int c);"
   ],
   "after": [
    "int cDME_GetLobby(void);",
@@ -30712,6 +30719,142 @@
    "int GuiLobbyScreen_PushLobbyScreen(S_2958B0* self, int a);",
    "void std_basic_string_char_char_traits_char_ctor_charP(Str_2958B0* s, char* c);",
    "char* std_basic_string_char_char_traits_char_c_str(Str_2958B0* s);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 263,
+  "before": [
+   "void* GuiAchievementScreen_Construct(int a);",
+   "void GuiSlideShow_SetInfo(void* scr, int id, char* s, int a);",
+   "void GuiSlideShow_BuildZeusSlideShow(void* scr, int a, int b, int c, int d);",
+   "int sprintf(char* d, const char* f, ...);",
+   "char* nGlobalization_GetString_charP(char* s);",
+   "int GuiLobbyScreen_onMessage(S_2958B0* self, Msg_2958B0* msg, unsigned short type, int sub, char* str);"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "int func_pal_0041ED90(Str_2958B0* s);",
+   "#endif",
+   "}",
+   "",
+   "extern \"C\" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsigned short type, int sub, char* str)",
+   "{"
+  ],
+  "after_new": [
+   "int func_pal_0041ED90(Str_2958B0* s);",
+   "#endif",
+   "}",
+   "",
+   "extern \"C\" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsigned short type, int sub, char* str)",
+   "{"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 270,
+  "before": [
+   "int func_pal_0041ED90(Str_2958B0* s);",
+   "#endif",
+   "}",
+   "",
+   "extern \"C\" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsigned short type, int sub, char* str)",
+   "{"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    Str_2958B0 name;",
+   "#endif",
+   "    Str_2958B0 title;",
+   "    Str_2958B0 text;",
+   "    char buf[0x40];",
+   ""
+  ],
+  "after_new": [
+   "    Str_2958B0 name;",
+   "#endif",
+   "    Str_2958B0 title;",
+   "    Str_2958B0 text;",
+   "    char buf[0x40];",
+   ""
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 284,
+  "before": [
+   "        self->b2E8 = 1;",
+   "        return 1;",
+   "    }",
+   "    if (type == 0x10 && sub == 1)",
+   "        return 1;",
+   "    if (type == 0x1B || type == 0x1A) {"
+  ],
+  "old": [
+   "        if (sub == REGION_SEL(0x19, 0x1A) && type == 0x1A) {"
+  ],
+  "new": [
+   "        if (sub == REGION_KSEL(REGION_SEL(0x19, 0x1A), 0x1A) && type == 0x1A) {"
+  ],
+  "after": [
+   "            FrontEnd_FlushMessages(D_004FFC04);",
+   "            GuiCommandCenter_Exit(self);",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->f2F8);",
+   "            return 1;",
+   "        }",
+   "        if (sub == REGION_SEL(0x1A, 0x1B) && type == 0x1A) {"
+  ],
+  "after_new": [
+   "            FrontEnd_FlushMessages(D_004FFC04);",
+   "            GuiCommandCenter_Exit(self);",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->f2F8);",
+   "            return 1;",
+   "        }",
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1A, 0x1B), 0x1B) && type == 0x1A) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 290,
+  "before": [
+   "        if (sub == REGION_KSEL(REGION_SEL(0x19, 0x1A), 0x1A) && type == 0x1A) {",
+   "            FrontEnd_FlushMessages(D_004FFC04);",
+   "            GuiCommandCenter_Exit(self);",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->f2F8);",
+   "            return 1;",
+   "        }"
+  ],
+  "old": [
+   "        if (sub == REGION_SEL(0x1A, 0x1B) && type == 0x1A) {"
+  ],
+  "new": [
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1A, 0x1B), 0x1B) && type == 0x1A) {"
+  ],
+  "after": [
+   "            void* scr = GuiManager_OpenGui(Gui_Manager(), D_004AA368, D_004AA378);",
+   "            if (scr)",
+   "                GuiKeyboard_Display(scr, GuiLobbyScreen_GetLobbyString(self, 0x5D, 0, 0, 0, 0), D_004AA288, self, 0xF REGION_PAL_ARG(0x20), REGION_SEL(0x1B, 0x1C), 0);",
+   "            return 1;",
+   "        }",
+   "        if (sub == REGION_SEL(0x1B, 0x1C) && type == 0x1A) {"
+  ],
+  "after_new": [
+   "            void* scr = GuiManager_OpenGui(Gui_Manager(), D_004AA368, D_004AA378);",
+   "            if (scr)",
+   "                GuiKeyboard_Display(scr, GuiLobbyScreen_GetLobbyString(self, 0x5D, 0, 0, 0, 0), D_004AA288, self, 0xF REGION_PAL_ARG(0x20) REGION_KARG(0x20), REGION_KSEL(REGION_SEL(0x1B, 0x1C), 0x1C), 0);",
+   "            return 1;",
+   "        }",
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1B, 0x1C), 0x1C) && type == 0x1A) {"
   ]
  },
  {
@@ -30721,7 +30864,7 @@
    "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->f2F8);",
    "            return 1;",
    "        }",
-   "        if (sub == REGION_SEL(0x1A, 0x1B) && type == 0x1A) {",
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1A, 0x1B), 0x1B) && type == 0x1A) {",
    "            void* scr = GuiManager_OpenGui(Gui_Manager(), D_004AA368, D_004AA378);",
    "            if (scr)"
   ],
@@ -30742,20 +30885,193 @@
   "after_new": [
    "            return 1;",
    "        }",
-   "        if (sub == REGION_SEL(0x1B, 0x1C) && type == 0x1A) {",
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1B, 0x1C), 0x1C) && type == 0x1A) {",
    "            int lobby = cDME_GetLobby();",
    "            if (lobby && str && *str) {",
    "                Ui_2958B0* ui = D_004FFC04;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 296,
+  "before": [
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1A, 0x1B), 0x1B) && type == 0x1A) {",
+   "            void* scr = GuiManager_OpenGui(Gui_Manager(), D_004AA368, D_004AA378);",
+   "            if (scr)",
+   "                GuiKeyboard_Display(scr, GuiLobbyScreen_GetLobbyString(self, 0x5D, 0, 0, 0, 0), D_004AA288, self, 0xF REGION_PAL_ARG(0x20) REGION_KARG(0x20), REGION_KSEL(REGION_SEL(0x1B, 0x1C), 0x1C), 0);",
+   "            return 1;",
+   "        }"
+  ],
+  "old": [
+   "        if (sub == REGION_SEL(0x1B, 0x1C) && type == 0x1A) {"
+  ],
+  "new": [
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1B, 0x1C), 0x1C) && type == 0x1A) {"
+  ],
+  "after": [
+   "            int lobby = cDME_GetLobby();",
+   "            if (lobby && str && *str) {",
+   "                Ui_2958B0* ui = D_004FFC04;",
+   "                int popup = cGameFrontEnd_PushMessageBox(ui, 0, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x7E, 0, str, 0, 0), 0, 0);",
+   "#if REGION_PAL",
+   "                std_basic_string_char_char_traits_char_ctor_charP(&name, str);"
+  ],
+  "after_new": [
+   "            int lobby = cDME_GetLobby();",
+   "            if (lobby && str && *str) {",
+   "                Ui_2958B0* ui = D_004FFC04;",
+   "                int popup = cGameFrontEnd_PushMessageBox(ui, 0, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x7E, 0, str, 0, 0), 0, 0);",
+   "#if REGION_KOR /* Korean: the name goes through a String but is not checked for convertibility */",
+   "                std_basic_string_char_char_traits_char_ctor_charP(&name, str);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 301,
+  "before": [
+   "        }",
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1B, 0x1C), 0x1C) && type == 0x1A) {",
+   "            int lobby = cDME_GetLobby();",
+   "            if (lobby && str && *str) {",
+   "                Ui_2958B0* ui = D_004FFC04;",
+   "                int popup = cGameFrontEnd_PushMessageBox(ui, 0, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x7E, 0, str, 0, 0), 0, 0);"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_KOR /* Korean: the name goes through a String but is not checked for convertibility */",
+   "                std_basic_string_char_char_traits_char_ctor_charP(&name, str);",
+   "                if (SFOLobby_CellCreate(lobby, std_basic_string_char_char_traits_char_c_str(&name))) {",
+   "#elif REGION_PAL"
+  ],
+  "after": [
+   "                std_basic_string_char_char_traits_char_ctor_charP(&name, str);",
+   "                unsigned char ok = func_pal_0041ED90(&name);",
+   "                if (ok && SFOLobby_CellCreate(lobby, std_basic_string_char_char_traits_char_c_str(&name))) {",
+   "#else",
+   "                if (SFOLobby_CellCreate(lobby, str)) {",
+   "#endif"
+  ],
+  "after_new": [
+   "                std_basic_string_char_char_traits_char_ctor_charP(&name, str);",
+   "                unsigned char ok = func_pal_0041ED90(&name);",
+   "                if (ok && SFOLobby_CellCreate(lobby, std_basic_string_char_char_traits_char_c_str(&name))) {",
+   "#else",
+   "                if (SFOLobby_CellCreate(lobby, str)) {",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 331,
+  "before": [
+   "                    case 0x1C: id = 0x62; break;",
+   "                    default: id = 0x63; break;",
+   "                    }",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&title, GuiLobbyScreen_GetLobbyString(self, 0x5E, 0, 0, 0, 0));",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&text, GuiLobbyScreen_GetLobbyString(self, (unsigned char)id, 0, str, 0, 0));",
+   "                    char* t = std_basic_string_char_char_traits_char_c_str(&text);"
+  ],
+  "old": [
+   "                    cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&title), t, self, REGION_SEL(0x1C, 0x1D));"
+  ],
+  "new": [
+   "                    cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&title), t, self, REGION_KSEL(REGION_SEL(0x1C, 0x1D), 0x1D));"
+  ],
+  "after": [
+   "                    String_Dtor(&text, 0);",
+   "                    String_Dtor(&title, 0);",
+   "                }",
+   "                cGameFrontEnd_PopMessageBox(D_004FFC04, popup);",
+   "#if REGION_PAL",
+   "                String_Dtor(&name, 0);"
+  ],
+  "after_new": [
+   "                    String_Dtor(&text, 0);",
+   "                    String_Dtor(&title, 0);",
+   "                }",
+   "                cGameFrontEnd_PopMessageBox(D_004FFC04, popup);",
+   "#if REGION_PAL || REGION_KOR",
+   "                String_Dtor(&name, 0);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 336,
+  "before": [
+   "                    char* t = std_basic_string_char_char_traits_char_c_str(&text);",
+   "                    cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&title), t, self, REGION_KSEL(REGION_SEL(0x1C, 0x1D), 0x1D));",
+   "                    String_Dtor(&text, 0);",
+   "                    String_Dtor(&title, 0);",
+   "                }",
+   "                cGameFrontEnd_PopMessageBox(D_004FFC04, popup);"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                String_Dtor(&name, 0);",
+   "#endif",
+   "            }",
+   "            return 1;",
+   "        }",
+   "        if (sub == REGION_SEL(0x1C, 0x1D) && type == 0x1A) {"
+  ],
+  "after_new": [
+   "                String_Dtor(&name, 0);",
+   "#endif",
+   "            }",
+   "            return 1;",
+   "        }",
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1C, 0x1D), 0x1D) && type == 0x1A) {"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
   "line": 342,
   "before": [
+   "#if REGION_PAL || REGION_KOR",
+   "                String_Dtor(&name, 0);",
+   "#endif",
+   "            }",
+   "            return 1;",
+   "        }"
+  ],
+  "old": [
+   "        if (sub == REGION_SEL(0x1C, 0x1D) && type == 0x1A) {"
+  ],
+  "new": [
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1C, 0x1D), 0x1D) && type == 0x1A) {"
+  ],
+  "after": [
+   "            void* scr = GuiManager_OpenGui(Gui_Manager(), D_004AA368, D_004AA378);",
+   "            if (scr)",
+   "                GuiKeyboard_Display(scr, GuiLobbyScreen_GetLobbyString(self, 0x5D, 0, 0, 0, 0), D_004AA288, self, 0xF REGION_PAL_ARG(0x20), REGION_SEL(0x1B, 0x1C), 0);",
+   "            return 1;",
+   "        }",
+   "    }"
+  ],
+  "after_new": [
+   "            void* scr = GuiManager_OpenGui(Gui_Manager(), D_004AA368, D_004AA378);",
+   "            if (scr)",
+   "                GuiKeyboard_Display(scr, GuiLobbyScreen_GetLobbyString(self, 0x5D, 0, 0, 0, 0), D_004AA288, self, 0xF REGION_PAL_ARG(0x20) REGION_KARG(0x20), REGION_KSEL(REGION_SEL(0x1B, 0x1C), 0x1C), 0);",
+   "            return 1;",
+   "        }",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 345,
+  "before": [
    "            }",
    "            return 1;",
    "        }",
-   "        if (sub == REGION_SEL(0x1C, 0x1D) && type == 0x1A) {",
+   "        if (sub == REGION_KSEL(REGION_SEL(0x1C, 0x1D), 0x1D) && type == 0x1A) {",
    "            void* scr = GuiManager_OpenGui(Gui_Manager(), D_004AA368, D_004AA378);",
    "            if (scr)"
   ],
@@ -30784,7 +31100,177 @@
  },
  {
   "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
-  "line": 597,
+  "line": 380,
+  "before": [
+   "                if (ui->b30) {",
+   "                    if (ui->b32) {",
+   "                        scr = GuiManager_OpenGui(Gui_Manager(), D_004AA390, D_004AA3A0);",
+   "                    } else {",
+   "                        if (!GuiLobbyScreen_PushLobbyScreen(self, 6)) {",
+   "                            Ui_2958B0* ui2 = D_004FFC04;"
+  ],
+  "old": [
+   "                            cGameFrontEnd_PushMessageBox(ui2, 2, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5B, 0, 0, 0, 0), self, REGION_SEL(0x18, 0x19));"
+  ],
+  "new": [
+   "                            cGameFrontEnd_PushMessageBox(ui2, 2, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5B, 0, 0, 0, 0), self, REGION_KSEL(REGION_SEL(0x18, 0x19), 0x19));"
+  ],
+  "after": [
+   "                        }",
+   "                        return 1;",
+   "                    }",
+   "                } else {",
+   "                    ui->b35 = 1;",
+   "                    D_004FFC04->b33 = 0;"
+  ],
+  "after_new": [
+   "                        }",
+   "                        return 1;",
+   "                    }",
+   "                } else {",
+   "                    ui->b35 = 1;",
+   "                    D_004FFC04->b33 = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 399,
+  "before": [
+   "            } else if (!std_basic_string_char_char_traits_char_compare_charP(&msg->name, D_0048B708)) {",
+   "                if (D_004FFC04->b32)",
+   "                    return 1;",
+   "                if (self->f1CC >= 0 && self->f1CC < 0x11 && ls->fC0 >= 0) {",
+   "                    if (!GuiLobbyScreen_PushLobbyScreen(self, 2)) {",
+   "                        Ui_2958B0* ui2 = D_004FFC04;"
+  ],
+  "old": [
+   "                        cGameFrontEnd_PushMessageBox(ui2, 2, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5B, 0, 0, 0, 0), self, REGION_SEL(0x18, 0x19));"
+  ],
+  "new": [
+   "                        cGameFrontEnd_PushMessageBox(ui2, 2, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5B, 0, 0, 0, 0), self, REGION_KSEL(REGION_SEL(0x18, 0x19), 0x19));"
+  ],
+  "after": [
+   "                    }",
+   "                    return 1;",
+   "                }",
+   "            }",
+   "            if (scr)",
+   "                GuiCanvas_Transition(Gui_Canvas(), self, scr);"
+  ],
+  "after_new": [
+   "                    }",
+   "                    return 1;",
+   "                }",
+   "            }",
+   "            if (scr)",
+   "                GuiCanvas_Transition(Gui_Canvas(), self, scr);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 444,
+  "before": [
+   "            if (scr)",
+   "                GuiCanvas_Transition(Gui_Canvas(), self, scr);",
+   "        } else if (id == self->f1E0) {",
+   "            MissionSelectData_SelectMission(&D_004FFC04->lvl, -1);",
+   "            if (!std_basic_string_char_char_traits_char_compare_charP(&msg->name, D_0048B710)) {",
+   "                if (!GuiLobbyScreen_PushLobbyScreen(self, 3)) {"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                    int lobby = cDME_GetLobby();",
+   "                    if (!lobby || (unsigned char)SFOLobby_GetErrorDetails(lobby, 0)) {",
+   "                        Str_2958B0 a;",
+   "                        Str_2958B0 b;",
+   "                        std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0x19, 0, 0, 0, 0));",
+   "                        std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, 0x58, 0, 0, 0, 0));"
+  ],
+  "after_new": [
+   "                    int lobby = cDME_GetLobby();",
+   "                    if (!lobby || (unsigned char)SFOLobby_GetErrorDetails(lobby, 0)) {",
+   "                        Str_2958B0 a;",
+   "                        Str_2958B0 b;",
+   "                        std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0x19, 0, 0, 0, 0));",
+   "                        std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, 0x58, 0, 0, 0, 0));"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 459,
+  "before": [
+   "                        String_Dtor(&b, 0);",
+   "                        String_Dtor(&a, 0);",
+   "                    } else",
+   "#endif",
+   "                    {",
+   "                    Ui_2958B0* ui = D_004FFC04;"
+  ],
+  "old": [
+   "                    cGameFrontEnd_PushMessageBox(ui, 5, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5C, 0, 0, 0, 0), self, REGION_SEL(0x1A, 0x1B));"
+  ],
+  "new": [
+   "                    cGameFrontEnd_PushMessageBox(ui, 5, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5C, 0, 0, 0, 0), self, REGION_KSEL(REGION_SEL(0x1A, 0x1B), 0x1B));"
+  ],
+  "after": [
+   "                    }",
+   "                }",
+   "                return 1;",
+   "            }",
+   "            if (!std_basic_string_char_char_traits_char_compare_charP(&msg->name, D_0048B718)) {",
+   "#if REGION_PAL"
+  ],
+  "after_new": [
+   "                    }",
+   "                }",
+   "                return 1;",
+   "            }",
+   "            if (!std_basic_string_char_char_traits_char_compare_charP(&msg->name, D_0048B718)) {",
+   "#if REGION_PAL || REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 465,
+  "before": [
+   "                    cGameFrontEnd_PushMessageBox(ui, 5, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5C, 0, 0, 0, 0), self, REGION_KSEL(REGION_SEL(0x1A, 0x1B), 0x1B));",
+   "                    }",
+   "                }",
+   "                return 1;",
+   "            }",
+   "            if (!std_basic_string_char_char_traits_char_compare_charP(&msg->name, D_0048B718)) {"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                if (!GuiLobbyScreen_PushLobbyScreen(self, 4)) {",
+   "                    Str_2958B0 a;",
+   "                    Str_2958B0 b;",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0x19, 0, 0, 0, 0));",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, 0x9A, 0, 0, 0, 0));",
+   "                    char* t = std_basic_string_char_char_traits_char_c_str(&b);"
+  ],
+  "after_new": [
+   "                if (!GuiLobbyScreen_PushLobbyScreen(self, 4)) {",
+   "                    Str_2958B0 a;",
+   "                    Str_2958B0 b;",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0x19, 0, 0, 0, 0));",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, 0x9A, 0, 0, 0, 0));",
+   "                    char* t = std_basic_string_char_char_traits_char_c_str(&b);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
+  "line": 600,
   "before": [
    "    Col_00296660 col;",
    "    Ag_00296660* ag;",
@@ -30818,7 +31304,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiCommandCenter_6.c",
-  "line": 682,
+  "line": 685,
   "before": [
    "                    GuiTextWidget_SetTextColor(self->w2FC[k], &col);",
    "                else",
@@ -33513,6 +33999,534 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 174,
+  "before": [
+   "/* the out pointer is declared int: passed as (int)&e retail keeps &e in a saved register */",
+   "int GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);",
+   "void cInterfaceElement_SetFilterColor(void* e, const Col& c);",
+   "void GuiKeyboard_Relabel(Self* self, unsigned int flags);",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean reads the three embedded vectors ({x0, count, data}) through an accessor on the vector object. */",
+   "struct KVec { int x0; int count; int* data; };",
+   "static inline int*& KVecData(KVec* v) { return v->data; }",
+   "#define KB_INDEX(o) (KVecData((KVec*)((char*)&(o)->index - 8)))",
+   "#define KB_KEYS(o) (KVecData((KVec*)((char*)&(o)->keys - 8)))",
+   "#define KB_CODES(o) (KVecData((KVec*)((char*)&(o)->codes - 8)))",
+   "#else",
+   "#define KB_INDEX(o) ((o)->index)",
+   "#define KB_KEYS(o) ((o)->keys)",
+   "#define KB_CODES(o) ((o)->codes)",
+   "#endif",
+   ""
+  ],
+  "after": [
+   "static inline unsigned char KeyCh(Self* o, Item* it)",
+   "{",
+   "    int k = GuiKeyboard_GetModifierIndex(o, it);",
+   "    unsigned short key = it->keys[k];",
+   "    Entry* m = o->curEntry;",
+   "    if (m) {"
+  ],
+  "after_new": [
+   "static inline unsigned char KeyCh(Self* o, Item* it)",
+   "{",
+   "    int k = GuiKeyboard_GetModifierIndex(o, it);",
+   "    unsigned short key = it->keys[k];",
+   "    Entry* m = o->curEntry;",
+   "    if (m) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 208,
+  "before": [
+   " * character, green: dead-key entry, grey/white otherwise; caps key lit when caps is on). */",
+   "extern \"C\" void GuiKeyboard_Relabel(Self* self, unsigned int flags)",
+   "{",
+   "    int i;",
+   "    self->flags = flags;",
+   "    for (i = 0; i < self->nKeys; i++) {"
+  ],
+  "old": [
+   "        if (*(int*)((char*)self->index + i * sizeof(int)) != -1) {",
+   "            Item* it = &self->tab->items[*(int*)((char*)self->index + i * sizeof(int))];"
+  ],
+  "new": [
+   "        if (*(int*)((char*)KB_INDEX(self) + i * sizeof(int)) != -1) {",
+   "            Item* it = &self->tab->items[*(int*)((char*)KB_INDEX(self) + i * sizeof(int))];"
+  ],
+  "after": [
+   "            unsigned char ch = KeyCh(self, it);",
+   "            char buf[2];",
+   "            void* e;",
+   "            buf[0] = ch == 0xFF ? 0 : ch;",
+   "            buf[1] = 0;",
+   "            GuiTextWidget_SetText(*(Wid**)((char*)self->keys + i * sizeof(Wid*)), buf, 0);"
+  ],
+  "after_new": [
+   "            unsigned char ch = KeyCh(self, it);",
+   "            char buf[REGION_KSEL(2, 16)];",
+   "            void* e;",
+   "#if REGION_KOR",
+   "            if (ch == 0xFF) {",
+   "                buf[0] = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 211,
+  "before": [
+   "    int i;",
+   "    self->flags = flags;",
+   "    for (i = 0; i < self->nKeys; i++) {",
+   "        if (*(int*)((char*)KB_INDEX(self) + i * sizeof(int)) != -1) {",
+   "            Item* it = &self->tab->items[*(int*)((char*)KB_INDEX(self) + i * sizeof(int))];",
+   "            unsigned char ch = KeyCh(self, it);"
+  ],
+  "old": [
+   "            char buf[2];"
+  ],
+  "new": [
+   "            char buf[REGION_KSEL(2, 16)];"
+  ],
+  "after": [
+   "            void* e;",
+   "            buf[0] = ch == 0xFF ? 0 : ch;",
+   "            buf[1] = 0;",
+   "            GuiTextWidget_SetText(*(Wid**)((char*)self->keys + i * sizeof(Wid*)), buf, 0);",
+   "            e = 0;",
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)self->keys + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {"
+  ],
+  "after_new": [
+   "            void* e;",
+   "#if REGION_KOR",
+   "            if (ch == 0xFF) {",
+   "                buf[0] = 0;",
+   "            } else {",
+   "                buf[0] = ch;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 213,
+  "before": [
+   "    for (i = 0; i < self->nKeys; i++) {",
+   "        if (*(int*)((char*)KB_INDEX(self) + i * sizeof(int)) != -1) {",
+   "            Item* it = &self->tab->items[*(int*)((char*)KB_INDEX(self) + i * sizeof(int))];",
+   "            unsigned char ch = KeyCh(self, it);",
+   "            char buf[REGION_KSEL(2, 16)];",
+   "            void* e;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            if (ch == 0xFF) {",
+   "                buf[0] = 0;",
+   "            } else {",
+   "                buf[0] = ch;",
+   "                buf[1] = 0;",
+   "            }",
+   "#else"
+  ],
+  "after": [
+   "            buf[0] = ch == 0xFF ? 0 : ch;",
+   "            buf[1] = 0;",
+   "            GuiTextWidget_SetText(*(Wid**)((char*)self->keys + i * sizeof(Wid*)), buf, 0);",
+   "            e = 0;",
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)self->keys + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {",
+   "                if (ch == 0xFF) {"
+  ],
+  "after_new": [
+   "            buf[0] = ch == 0xFF ? 0 : ch;",
+   "            buf[1] = 0;",
+   "#endif",
+   "            GuiTextWidget_SetText(*(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), buf, 0);",
+   "            e = 0;",
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 223,
+  "before": [
+   "                buf[0] = ch;",
+   "                buf[1] = 0;",
+   "            }",
+   "#else",
+   "            buf[0] = ch == 0xFF ? 0 : ch;",
+   "            buf[1] = 0;"
+  ],
+  "old": [
+   "            GuiTextWidget_SetText(*(Wid**)((char*)self->keys + i * sizeof(Wid*)), buf, 0);"
+  ],
+  "new": [
+   "#endif",
+   "            GuiTextWidget_SetText(*(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), buf, 0);"
+  ],
+  "after": [
+   "            e = 0;",
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)self->keys + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {",
+   "                if (ch == 0xFF) {",
+   "                    cInterfaceElement_SetFilterColor(e, Col(0.75f, 0.75f, 0.75f, 1.0f));",
+   "                } else {",
+   "                    bool dead = false;"
+  ],
+  "after_new": [
+   "            e = 0;",
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {",
+   "                if (ch == 0xFF) {",
+   "                    cInterfaceElement_SetFilterColor(e, Col(0.75f, 0.75f, 0.75f, 1.0f));",
+   "                } else {",
+   "                    bool dead = false;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 226,
+  "before": [
+   "#else",
+   "            buf[0] = ch == 0xFF ? 0 : ch;",
+   "            buf[1] = 0;",
+   "#endif",
+   "            GuiTextWidget_SetText(*(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), buf, 0);",
+   "            e = 0;"
+  ],
+  "old": [
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)self->keys + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {"
+  ],
+  "new": [
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {"
+  ],
+  "after": [
+   "                if (ch == 0xFF) {",
+   "                    cInterfaceElement_SetFilterColor(e, Col(0.75f, 0.75f, 0.75f, 1.0f));",
+   "                } else {",
+   "                    bool dead = false;",
+   "                    if (self->curEntry) {",
+   "                        int k = GuiKeyboard_GetModifierIndex(self, it);"
+  ],
+  "after_new": [
+   "                if (ch == 0xFF) {",
+   "                    cInterfaceElement_SetFilterColor(e, Col(0.75f, 0.75f, 0.75f, 1.0f));",
+   "                } else {",
+   "                    bool dead = false;",
+   "                    if (self->curEntry) {",
+   "                        int k = GuiKeyboard_GetModifierIndex(self, it);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 252,
+  "before": [
+   "                    } else {",
+   "                        cInterfaceElement_SetFilterColor(e, dead ? Col(0.5f, 0.5f, 0.5f, 1.0f) : Col(1.0f, 1.0f, 1.0f, 1.0f));",
+   "                    }",
+   "                }",
+   "            }",
+   "        }"
+  ],
+  "old": [
+   "        if (*(int*)((char*)self->codes + i * sizeof(int)) == 1004) {"
+  ],
+  "new": [
+   "        if (*(int*)((char*)KB_CODES(self) + i * sizeof(int)) == 1004) {"
+  ],
+  "after": [
+   "            void* e = 0;",
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)self->keys + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {",
+   "                if (self->caps) cInterfaceElement_SetFilterColor(e, Col(1.0f, 1.0f, 1.0f, 1.0f));",
+   "                else cInterfaceElement_SetFilterColor(e, Col(0.75f, 0.75f, 0.75f, 1.0f));",
+   "            }",
+   "        }"
+  ],
+  "after_new": [
+   "            void* e = 0;",
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {",
+   "                if (self->caps) cInterfaceElement_SetFilterColor(e, Col(1.0f, 1.0f, 1.0f, 1.0f));",
+   "                else cInterfaceElement_SetFilterColor(e, Col(0.75f, 0.75f, 0.75f, 1.0f));",
+   "            }",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 254,
+  "before": [
+   "                    }",
+   "                }",
+   "            }",
+   "        }",
+   "        if (*(int*)((char*)KB_CODES(self) + i * sizeof(int)) == 1004) {",
+   "            void* e = 0;"
+  ],
+  "old": [
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)self->keys + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {"
+  ],
+  "new": [
+   "            if (GuiWidget_SendMessage(self, *(Wid**)((char*)KB_KEYS(self) + i * sizeof(Wid*)), 5, (int)&e, 0) && e) {"
+  ],
+  "after": [
+   "                if (self->caps) cInterfaceElement_SetFilterColor(e, Col(1.0f, 1.0f, 1.0f, 1.0f));",
+   "                else cInterfaceElement_SetFilterColor(e, Col(0.75f, 0.75f, 0.75f, 1.0f));",
+   "            }",
+   "        }",
+   "    }",
+   "}"
+  ],
+  "after_new": [
+   "                if (self->caps) cInterfaceElement_SetFilterColor(e, Col(1.0f, 1.0f, 1.0f, 1.0f));",
+   "                else cInterfaceElement_SetFilterColor(e, Col(0.75f, 0.75f, 0.75f, 1.0f));",
+   "            }",
+   "        }",
+   "    }",
+   "}"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 289,
+  "before": [
+   "typedef struct Self_BA10 {",
+   "    char p0[0x20];",
+   "    Wid_BA10* hover;        /* +0x20 */",
+   "    char p24[0x4C - 0x24];",
+   "    Menu_BA10* menu;        /* +0x4C */",
+   "    int max;                /* +0x50 */"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    int lim;                /* +0x54 */",
+   "    char p58[0x60 - 0x58];",
+   "    int cur;                /* +0x60 */",
+   "    int minFree;            /* +0x64 */",
+   "    char p68[0x70 - 0x68];",
+   "#else"
+  ],
+  "after_new": [
+   "    int lim;                /* +0x54 */",
+   "    char p58[0x60 - 0x58];",
+   "    int cur;                /* +0x60 */",
+   "    int minFree;            /* +0x64 */",
+   "    char p68[0x70 - 0x68];",
+   "#else"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 365,
+  "before": [
+   "#endif /* merge_units */",
+   "#define GuiWidget_SendMessage(a0, a1, a2, a3, a4) ((void)GuiWidget_SendMessage((a0), (a1), (a2), (a3), (a4))) /* merge_units */",
+   "",
+   "",
+   "extern VO_BA10* GuiWidget_GetInterface(Wid_BA10* w);",
+   "int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev);"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_BA10* d, Str_BA10* s);",
+   "void* String_Dtor(void* self, short flags);",
+   "int func_pal_0041ED90(Str_BA10* s);",
+   "#endif",
+   "}",
+   ""
+  ],
+  "after_new": [
+   "void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_BA10* d, Str_BA10* s);",
+   "void* String_Dtor(void* self, short flags);",
+   "int func_pal_0041ED90(Str_BA10* s);",
+   "#endif",
+   "}",
+   ""
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 457,
+  "before": [
+   "        Menu_BA10* m = self->menu;",
+   "        Entry_BA10* prev;",
+   "        int key;",
+   "        if (!m) return 1;",
+   "        prev = self->curEntry;",
+   "        key = ev->btn;"
+  ],
+  "old": [
+   "        switch (REGION_SEL(key, ev->btn)) {"
+  ],
+  "new": [
+   "        switch (REGION_KSEL(REGION_SEL(key, ev->btn), ev->btn)) {"
+  ],
+  "after": [
+   "        case 0x28:",
+   "            GuiKeyboard_Close(self, 1);",
+   "            break;",
+   "        case 0x29:",
+   "            GuiKeyboard_Close(self, 0);",
+   "            break;"
+  ],
+  "after_new": [
+   "        case 0x28:",
+   "            GuiKeyboard_Close(self, 1);",
+   "            break;",
+   "        case 0x29:",
+   "            GuiKeyboard_Close(self, 0);",
+   "            break;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 487,
+  "before": [
+   "            self->curEntry = 0;",
+   "            break;",
+   "        default: {",
+   "            unsigned char ok = 0;",
+   "            if (StrSize_BA10(&self->menu->name) < self->max) {",
+   "                int n;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                Str_BA10 t;",
+   "                unsigned char fits;",
+   "                fits = 0;",
+   "                std_basic_string_char_char_traits_char_ctor_basicstringR(&t, &self->menu->name);",
+   "                if (func_pal_0041ED90(&t) && self->lim - StrSize_BA10(&t) > self->minFree)",
+   "                    fits = 1;"
+  ],
+  "after_new": [
+   "                Str_BA10 t;",
+   "                unsigned char fits;",
+   "                fits = 0;",
+   "                std_basic_string_char_char_traits_char_ctor_basicstringR(&t, &self->menu->name);",
+   "                if (func_pal_0041ED90(&t) && self->lim - StrSize_BA10(&t) > self->minFree)",
+   "                    fits = 1;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 498,
+  "before": [
+   "                if (func_pal_0041ED90(&t) && self->lim - StrSize_BA10(&t) > self->minFree)",
+   "                    fits = 1;",
+   "                if (fits)",
+   "#endif",
+   "                /* volatile read: retail reloads the code count on every pass */",
+   "                for (n = 0; n < *(volatile int*)&self->ncodes; n++) {"
+  ],
+  "old": [
+   "                    if (REGION_SEL(key, ev->btn) == *(int*)((char*)self->codes + n * sizeof(int))) {"
+  ],
+  "new": [
+   "                    if (REGION_KSEL(REGION_SEL(key, ev->btn), ev->btn) == *(int*)((char*)self->codes + n * sizeof(int))) {"
+  ],
+  "after": [
+   "                        int idx = *(int*)((char*)self->index + n * sizeof(int));",
+   "                        if (idx != -1) {",
+   "                            Item_BA10* it = &self->tab->items[idx];",
+   "                            unsigned char ch = 0xFF;",
+   "                            int slot = GuiKeyboard_GetModifierIndex(self, it);",
+   "                            if (it->flags & (4 << slot)) {"
+  ],
+  "after_new": [
+   "                        int idx = *(int*)((char*)self->index + n * sizeof(int));",
+   "                        if (idx != -1) {",
+   "                            Item_BA10* it = &self->tab->items[idx];",
+   "                            unsigned char ch = 0xFF;",
+   "                            int slot = GuiKeyboard_GetModifierIndex(self, it);",
+   "                            if (it->flags & (4 << slot)) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 505,
+  "before": [
+   "                        int idx = *(int*)((char*)self->index + n * sizeof(int));",
+   "                        if (idx != -1) {",
+   "                            Item_BA10* it = &self->tab->items[idx];",
+   "                            unsigned char ch = 0xFF;",
+   "                            int slot = GuiKeyboard_GetModifierIndex(self, it);",
+   "                            if (it->flags & (4 << slot)) {"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                                if (self->curEntry == Lookup_BA10(self, it))",
+   "                                    self->curEntry = 0;",
+   "                                else",
+   "#endif",
+   "                                self->curEntry = Lookup_BA10(self, it);",
+   "                            } else {"
+  ],
+  "after_new": [
+   "                                if (self->curEntry == Lookup_BA10(self, it))",
+   "                                    self->curEntry = 0;",
+   "                                else",
+   "#endif",
+   "                                self->curEntry = Lookup_BA10(self, it);",
+   "                            } else {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_3.c",
+  "line": 526,
+  "before": [
+   "                                ok = 1;",
+   "                            }",
+   "                        }",
+   "                        break;",
+   "                    }",
+   "                }"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                String_Dtor(&t, 0);",
+   "#endif",
+   "            }",
+   "            if (!ok)",
+   "                GuiWidget_SendMessage(self, Gui_Canvas(), 0x10, 4, 0);",
+   "            break;"
+  ],
+  "after_new": [
+   "                String_Dtor(&t, 0);",
+   "#endif",
+   "            }",
+   "            if (!ok)",
+   "                GuiWidget_SendMessage(self, Gui_Canvas(), 0x10, 4, 0);",
+   "            break;"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/GuiKeyboard_5.c",
   "line": 29,
   "before": [
@@ -33616,7 +34630,347 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard_5.c",
-  "line": 358,
+  "line": 140,
+  "before": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0032C2D0 */",
+   "",
+   "/* merge_units: begin func_0032C390 */",
+   "#pragma push /* merge_units */",
+   "typedef struct SS_C390 { unsigned char lng : 1; unsigned char len : 7; } SS_C390;"
+  ],
+  "old": [
+   "typedef struct Str_C390 { union { SS_C390 s; unsigned int w; } h; int size; } Str_C390;",
+   "typedef struct Menu_C390 { char p0[0x48]; Str_C390 name; char p50[0x3C]; int sel; } Menu_C390;"
+  ],
+  "new": [
+   "typedef struct Str_C390 { union { SS_C390 s; unsigned int w; } h; int size; char* data; } Str_C390;",
+   "typedef struct Menu_C390 { char p0[0x48]; Str_C390 name; char p54[0x38]; int sel; } Menu_C390;"
+  ],
+  "after": [
+   "typedef struct Remap_C390 { unsigned short from; unsigned short to; } Remap_C390;",
+   "typedef struct Entry_C390 { unsigned short key; char p2[2]; Remap_C390* data; int count; } Entry_C390;",
+   "typedef struct Item_C390 { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item_C390;",
+   "typedef struct Table_C390 { Item_C390* items; int p4; Entry_C390* data; int count; } Table_C390;",
+   "typedef struct Self_C390 {",
+   "    char p0[0x4C];"
+  ],
+  "after_new": [
+   "typedef struct Remap_C390 { unsigned short from; unsigned short to; } Remap_C390;",
+   "typedef struct Entry_C390 { unsigned short key; char p2[2]; Remap_C390* data; int count; } Entry_C390;",
+   "typedef struct Item_C390 { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item_C390;",
+   "typedef struct Table_C390 { Item_C390* items; int p4; Entry_C390* data; int count; } Table_C390;",
+   "typedef struct Self_C390 {",
+   "    char p0[0x4C];"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 150,
+  "before": [
+   "typedef struct Item_C390 { char p0[2]; unsigned short keys[4]; unsigned char flags; char pB; } Item_C390;",
+   "typedef struct Table_C390 { Item_C390* items; int p4; Entry_C390* data; int count; } Table_C390;",
+   "typedef struct Self_C390 {",
+   "    char p0[0x4C];",
+   "    Menu_C390* menu;",
+   "    int max;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    int f54;",
+   "    char p58[0xC];",
+   "    int f64;",
+   "    char p68[0x18];",
+   "#else",
+   "    char p54[0x24];"
+  ],
+  "after_new": [
+   "    int f54;",
+   "    char p58[0xC];",
+   "    int f64;",
+   "    char p68[0x18];",
+   "#else",
+   "    char p54[0x24];"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 218,
+  "before": [
+   "        }",
+   "        return 0xFF;",
+   "    }",
+   "    return CharMap_Lookup(key);",
+   "}",
+   ""
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "extern void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_C390* d, Str_C390* s);",
+   "extern int func_pal_0041ED90(Str_C390* s);",
+   "extern void String_Dtor(Str_C390* s, int f);",
+   "#endif",
+   "int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, int a3, int param)",
+   "{"
+  ],
+  "after_new": [
+   "extern void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_C390* d, Str_C390* s);",
+   "extern int func_pal_0041ED90(Str_C390* s);",
+   "extern void String_Dtor(Str_C390* s, int f);",
+   "#endif",
+   "int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, int a3, int param)",
+   "{"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 245,
+  "before": [
+   "            type = self->types[id];",
+   "            switch (type) {",
+   "            case 0x3EC:",
+   "            case 0x428:",
+   "                if (self->b9C) {",
+   "                    GuiKeyboard_Relabel(self, (self->flags & 4) ? self->flags & ~4 : self->flags | 4);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                    self->cur = 0;",
+   "#endif"
+  ],
+  "after": [
+   "                } else {",
+   "                    ok = 0;",
+   "                }",
+   "                break;",
+   "            case 0x39:",
+   "                GuiKeyboard_Relabel(self, (self->flags & 2) ? self->flags & ~2 : self->flags | 2);"
+  ],
+  "after_new": [
+   "                } else {",
+   "                    ok = 0;",
+   "                }",
+   "                break;",
+   "            case 0x39:",
+   "                GuiKeyboard_Relabel(self, (self->flags & 2) ? self->flags & ~2 : self->flags | 2);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 266,
+  "before": [
+   "                } else {",
+   "                    GuiKeyboard_Relabel(self, self->flags | 1);",
+   "                    self->bE1 = 1;",
+   "                }",
+   "                break;",
+   "            case 0x2A:"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                self->cur = 0;",
+   "                if (self->menu) GuiTextEditWidget_RemoveCharAtCursor(self->menu, 0);",
+   "#else"
+  ],
+  "after": [
+   "                if (self->menu) GuiTextEditWidget_RemoveCharAtCursor(self->menu, 0);",
+   "                self->cur = 0;",
+   "                break;",
+   "            case 0x28:",
+   "                GuiKeyboard_Close(self, 1);",
+   "                break;"
+  ],
+  "after_new": [
+   "                if (self->menu) GuiTextEditWidget_RemoveCharAtCursor(self->menu, 0);",
+   "                self->cur = 0;",
+   "#endif",
+   "                break;",
+   "            case 0x28:",
+   "                GuiKeyboard_Close(self, 1);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 272,
+  "before": [
+   "#if REGION_KOR",
+   "                self->cur = 0;",
+   "                if (self->menu) GuiTextEditWidget_RemoveCharAtCursor(self->menu, 0);",
+   "#else",
+   "                if (self->menu) GuiTextEditWidget_RemoveCharAtCursor(self->menu, 0);",
+   "                self->cur = 0;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                break;",
+   "            case 0x28:",
+   "                GuiKeyboard_Close(self, 1);",
+   "                break;",
+   "            case 0x4F:",
+   "                GuiTextEditWidget_SetCursorPos(self->menu, self->menu->sel + 1);"
+  ],
+  "after_new": [
+   "                break;",
+   "            case 0x28:",
+   "                GuiKeyboard_Close(self, 1);",
+   "                break;",
+   "            case 0x4F:",
+   "                GuiTextEditWidget_SetCursorPos(self->menu, self->menu->sel + 1);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 294,
+  "before": [
+   "                {",
+   "                    int idx = self->index[id];",
+   "                    if (idx != -1) {",
+   "                        Item_C390* it = &self->tab->items[idx];",
+   "                        int slot = GuiKeyboard_GetModifierIndex(self, it);",
+   "                        if (it->flags & (4 << slot)) {"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                            if (self->cur == Lookup(self, it)) {",
+   "                                self->cur = 0;",
+   "                            } else {",
+   "                                self->cur = Lookup(self, it);",
+   "                            }",
+   "#else"
+  ],
+  "after_new": [
+   "                            if (self->cur == Lookup(self, it)) {",
+   "                                self->cur = 0;",
+   "                            } else {",
+   "                                self->cur = Lookup(self, it);",
+   "                            }",
+   "#else"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 313,
+  "before": [
+   "                    }",
+   "                }",
+   "                break;",
+   "            }",
+   "            if (prev != self->cur) GuiKeyboard_Relabel(self, self->flags);",
+   "            if (self->menu && found && ch != 0xFF) {"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "#if REGION_KOR",
+   "                char buf[16]; /* Korean: a wider character buffer, declared first */",
+   "#endif"
+  ],
+  "after": [
+   "                Str_C390 s;",
+   "                unsigned char allowed = 0;",
+   "                std_basic_string_char_char_traits_char_ctor_basicstringR(&s, &self->menu->name);",
+   "                if (func_pal_0041ED90(&s) && self->f54 - StrSize(&s) > self->f64) {",
+   "                    allowed = GuiKeyboard_IsCharAllowed(self, ch);",
+   "                }"
+  ],
+  "after_new": [
+   "                Str_C390 s;",
+   "                unsigned char allowed = 0;",
+   "                std_basic_string_char_char_traits_char_ctor_basicstringR(&s, &self->menu->name);",
+   "                if (func_pal_0041ED90(&s) && self->f54 - StrSize(&s) > self->f64) {",
+   "                    allowed = GuiKeyboard_IsCharAllowed(self, ch);",
+   "                }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 324,
+  "before": [
+   "                unsigned char allowed = 0;",
+   "                std_basic_string_char_char_traits_char_ctor_basicstringR(&s, &self->menu->name);",
+   "                if (func_pal_0041ED90(&s) && self->f54 - StrSize(&s) > self->f64) {",
+   "                    allowed = GuiKeyboard_IsCharAllowed(self, ch);",
+   "                }",
+   "                if (allowed && StrSize(&self->menu->name) < self->max) {"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "                    char buf[2];",
+   "                    buf[0] = ch;",
+   "                    buf[1] = 0;",
+   "                    GuiTextEditWidget_InsertAtCursor(self->menu, buf);",
+   "                    ok = 1;",
+   "                } else {"
+  ],
+  "after_new": [
+   "                    char buf[2];",
+   "#endif",
+   "                    buf[0] = ch;",
+   "                    buf[1] = 0;",
+   "                    GuiTextEditWidget_InsertAtCursor(self->menu, buf);",
+   "                    ok = 1;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 326,
+  "before": [
+   "                if (func_pal_0041ED90(&s) && self->f54 - StrSize(&s) > self->f64) {",
+   "                    allowed = GuiKeyboard_IsCharAllowed(self, ch);",
+   "                }",
+   "                if (allowed && StrSize(&self->menu->name) < self->max) {",
+   "#if !REGION_KOR",
+   "                    char buf[2];"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                    buf[0] = ch;",
+   "                    buf[1] = 0;",
+   "                    GuiTextEditWidget_InsertAtCursor(self->menu, buf);",
+   "                    ok = 1;",
+   "                } else {",
+   "                    ok = 0;"
+  ],
+  "after_new": [
+   "                    buf[0] = ch;",
+   "                    buf[1] = 0;",
+   "                    GuiTextEditWidget_InsertAtCursor(self->menu, buf);",
+   "                    ok = 1;",
+   "                } else {",
+   "                    ok = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 371,
   "before": [
    "/* merge_units: end func_0032C390 */",
    "",
@@ -33650,7 +35004,71 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard_5.c",
-  "line": 426,
+  "line": 399,
+  "before": [
+   "    GuiWidget_onAdvanceTime(self);",
+   "    k = &D_0055A700;",
+   "    if (D_0055A701) {",
+   "        int m = k->mods;",
+   "        unsigned int f = 0;",
+   "        unsigned char changed;"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR /* Korean: the alternate-layout modifier keys are not polled */"
+  ],
+  "after": [
+   "        if (self->b9C && ((m & 4) || (m & 0x40))) f |= 4;",
+   "        if ((m & 2) || (m & 0x20)) f |= 1;",
+   "        changed = 0;",
+   "        if ((f & self->flags) != f) {",
+   "            if (f & 1) self->bE1 = 0;",
+   "            self->flags |= f;"
+  ],
+  "after_new": [
+   "        if (self->b9C && ((m & 4) || (m & 0x40))) f |= 4;",
+   "#endif",
+   "        if ((m & 2) || (m & 0x20)) f |= 1;",
+   "        changed = 0;",
+   "        if ((f & self->flags) != f) {",
+   "            if (f & 1) self->bE1 = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 401,
+  "before": [
+   "    if (D_0055A701) {",
+   "        int m = k->mods;",
+   "        unsigned int f = 0;",
+   "        unsigned char changed;",
+   "#if !REGION_KOR /* Korean: the alternate-layout modifier keys are not polled */",
+   "        if (self->b9C && ((m & 4) || (m & 0x40))) f |= 4;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        if ((m & 2) || (m & 0x20)) f |= 1;",
+   "        changed = 0;",
+   "        if ((f & self->flags) != f) {",
+   "            if (f & 1) self->bE1 = 0;",
+   "            self->flags |= f;",
+   "            changed = 1;"
+  ],
+  "after_new": [
+   "        if ((m & 2) || (m & 0x20)) f |= 1;",
+   "        changed = 0;",
+   "        if ((f & self->flags) != f) {",
+   "            if (f & 1) self->bE1 = 0;",
+   "            self->flags |= f;",
+   "            changed = 1;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 441,
   "before": [
    "extern void GuiWidget_SendMessage(void* self, Mgr* mgr, int a, int b, int c);",
    "",
@@ -33684,7 +35102,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard_5.c",
-  "line": 447,
+  "line": 462,
   "before": [
    "struct Menu_32CA00 { char p0[0x78]; char* slider; };",
    "struct Self_32CA00 {",
@@ -33718,7 +35136,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard_5.c",
-  "line": 449,
+  "line": 464,
   "before": [
    "    char p0[0x20];",
    "    W_32CA00* focus;",
@@ -33752,7 +35170,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiKeyboard_5.c",
-  "line": 506,
+  "line": 521,
   "before": [
    "    self->bE1 = 0;",
    "    self->mods = 0;",
@@ -33782,6 +35200,108 @@
    "    }",
    "}",
    "#undef GuiKeyboard_Relabel /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 562,
+  "before": [
+   "struct PIt { KW** p; };",
+   "struct IVec { unsigned int cap; unsigned int count; int* data; int pad; };",
+   "struct KSelf {",
+   "    char pad0[0x48];",
+   "    KW* w48;",
+   "    KW* w4C;"
+  ],
+  "old": [
+   "    char pad50[REGION_SEL(4, 8)];"
+  ],
+  "new": [
+   "    char pad50[REGION_KSEL(REGION_SEL(4, 8), 8)];"
+  ],
+  "after": [
+   "    int x54;",
+   "    int x58;",
+   "    char pad5C[REGION_SEL(4, 8)];",
+   "    PVec keys;     /* 0x60 */",
+   "    IVec labels;   /* 0x70 */",
+   "    char pad80[0xA0 - 0x80];"
+  ],
+  "after_new": [
+   "    int x54;",
+   "    int x58;",
+   "    char pad5C[REGION_KSEL(REGION_SEL(4, 8), 8)];",
+   "    PVec keys;     /* 0x60 */",
+   "    IVec labels;   /* 0x70 */",
+   "    char pad80[0xA0 - 0x80];"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 565,
+  "before": [
+   "    char pad0[0x48];",
+   "    KW* w48;",
+   "    KW* w4C;",
+   "    char pad50[REGION_KSEL(REGION_SEL(4, 8), 8)];",
+   "    int x54;",
+   "    int x58;"
+  ],
+  "old": [
+   "    char pad5C[REGION_SEL(4, 8)];"
+  ],
+  "new": [
+   "    char pad5C[REGION_KSEL(REGION_SEL(4, 8), 8)];"
+  ],
+  "after": [
+   "    PVec keys;     /* 0x60 */",
+   "    IVec labels;   /* 0x70 */",
+   "    char pad80[0xA0 - 0x80];",
+   "    IVec up;       /* 0xA0 */",
+   "    IVec down;     /* 0xB0 */",
+   "    IVec left;     /* 0xC0 */"
+  ],
+  "after_new": [
+   "    PVec keys;     /* 0x60 */",
+   "    IVec labels;   /* 0x70 */",
+   "    char pad80[0xA0 - 0x80];",
+   "    IVec up;       /* 0xA0 */",
+   "    IVec down;     /* 0xB0 */",
+   "    IVec left;     /* 0xC0 */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_5.c",
+  "line": 710,
+  "before": [
+   "                p++;",
+   "                PtrVector_End_32D050(&rawEnd3, &self->keys);",
+   "                PtrVector_IteratorCopy_32D040(&end3, &rawEnd3);",
+   "            } while (Ne(p, &end3));",
+   "        }",
+   "    }"
+  ],
+  "old": [
+   "    GuiKeyboard_ApplyLayout(self, Loc_GetLanguage());"
+  ],
+  "new": [
+   "    GuiKeyboard_ApplyLayout(self, REGION_KSEL(Loc_GetLanguage(), 0)); /* Korean: always layout 0 */"
+  ],
+  "after": [
+   "    {",
+   "        KW* w = GuiWidget_FindChild_charP(self, D_00492648);",
+   "        w = (w && w->IsA(D_004A9880)) ? w : 0;",
+   "        self->w4C = w;",
+   "    }",
+   "    if (self->w4C) {"
+  ],
+  "after_new": [
+   "    {",
+   "        KW* w = GuiWidget_FindChild_charP(self, D_00492648);",
+   "        w = (w && w->IsA(D_004A9880)) ? w : 0;",
+   "        self->w4C = w;",
+   "    }",
+   "    if (self->w4C) {"
   ]
  },
  {
@@ -34177,6 +35697,176 @@
    "            int i2;",
    "            int off2;",
    "            int k;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_6.c",
+  "line": 241,
+  "before": [
+   "typedef struct List0032D2A0 { char pad[0xC]; unsigned char flag; char padD[3]; } List0032D2A0;",
+   "typedef struct Widget0032D2A0 {",
+   "    void* vtable;",
+   "    char pad4[0x10];",
+   "    unsigned short flags;",
+   "    char pad16[0x32];"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    int unk48, unk4C, unk50, palU54, unk54, unk58, unk5C, pal64;",
+   "#else",
+   "    int unk48, unk4C, unk50, unk54, unk58, unk5C;",
+   "#endif",
+   "    List0032D2A0 list60;",
+   "    List0032D2A0 list70;"
+  ],
+  "after_new": [
+   "    int unk48, unk4C, unk50, palU54, unk54, unk58, unk5C, pal64;",
+   "#else",
+   "    int unk48, unk4C, unk50, unk54, unk58, unk5C;",
+   "#endif",
+   "    List0032D2A0 list60;",
+   "    List0032D2A0 list70;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_6.c",
+  "line": 294,
+  "before": [
+   "extern void* D_004925EC; extern int D_004925F0;",
+   "extern void* D_00492604; extern int D_00492608;",
+   "extern void* D_00492610; extern int D_00492614;",
+   "extern void* D_0049261C; extern int D_00492620;",
+   "extern void* D_00492628; extern int D_0049262C;",
+   "extern void* D_00492634; extern int D_00492638;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "extern char KOR_0049EC00[]; extern void* KOR_00539130; extern int KOR_00539134;",
+   "#endif"
+  ],
+  "after": [
+   "",
+   "Widget0032D2A0* GuiKeyboard_ctor(Widget0032D2A0* w)",
+   "{",
+   "    List0032D2A0 *l, *l2, *l3, *l4, *l5, *l6, *l7;",
+   "    GuiWidget_ctor(w);",
+   "    w->vtable = D_004DE790;"
+  ],
+  "after_new": [
+   "",
+   "Widget0032D2A0* GuiKeyboard_ctor(Widget0032D2A0* w)",
+   "{",
+   "    List0032D2A0 *l, *l2, *l3, *l4, *l5, *l6, *l7;",
+   "    GuiWidget_ctor(w);",
+   "    w->vtable = D_004DE790;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_6.c",
+  "line": 315,
+  "before": [
+   "    l7 = &w->listD0; std_vector_int_ctor_void(l7); l7->flag = 1;",
+   "    w->unk5C = 0;",
+   "    w->unkE4 = 0;",
+   "    w->unkE1 = 0;",
+   "    w->unk98 = 0;",
+   "    w->unk9C = 0;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    w->pal64 = 1;",
+   "#endif",
+   "    w->flags &= ~0x20;",
+   "    w->unk48 = 0;",
+   "    w->unk4C = 0;",
+   "    w->unk54 = 0;"
+  ],
+  "after_new": [
+   "    w->pal64 = 1;",
+   "#endif",
+   "    w->flags &= ~0x20;",
+   "    w->unk48 = 0;",
+   "    w->unk4C = 0;",
+   "    w->unk54 = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_6.c",
+  "line": 324,
+  "before": [
+   "    w->flags &= ~0x20;",
+   "    w->unk48 = 0;",
+   "    w->unk4C = 0;",
+   "    w->unk54 = 0;",
+   "    w->unk58 = 0;",
+   "    w->unk50 = 0;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    w->palU54 = 0;",
+   "#endif",
+   "    if (D_004926B8) {",
+   "        D_004926B8 = 0;",
+   "        D_0052AF60 = D_00491580; D_0052AF64 = 0x31;",
+   "        D_0052AF70 = D_004917D0; D_0052AF74 = 0x31;"
+  ],
+  "after_new": [
+   "    w->palU54 = 0;",
+   "#endif",
+   "    if (D_004926B8) {",
+   "        D_004926B8 = 0;",
+   "        D_0052AF60 = D_00491580; D_0052AF64 = 0x31;",
+   "        D_0052AF70 = D_004917D0; D_0052AF74 = 0x31;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiKeyboard_6.c",
+  "line": 350,
+  "before": [
+   "        D_0052AFB8 = D_00492600; D_0052AFBC = 5;",
+   "        D_00492604 = D_004924B0; D_00492608 = 7;",
+   "        D_00492610 = D_004924D0; D_00492614 = 0xB;",
+   "        D_0049261C = D_00492500; D_00492620 = 0xB;",
+   "        D_00492628 = D_00492530; D_0049262C = 0xD;",
+   "        D_00492634 = D_00492570; D_00492638 = 0xC;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        KOR_00539130 = KOR_0049EC00; KOR_00539134 = 0x31; /* Korean: one more layout (entry 14 of the layout table) */",
+   "#endif"
+  ],
+  "after": [
+   "    }",
+   "    w->unk90 = 0;",
+   "    return w;",
+   "}",
+   "#undef D_0052AF60 /* merge_units */",
+   "static inline void merge_flush_func_0032D2A0(void) {} /* merge_units */"
+  ],
+  "after_new": [
+   "    }",
+   "    w->unk90 = 0;",
+   "    return w;",
+   "}",
+   "#undef D_0052AF60 /* merge_units */",
+   "static inline void merge_flush_func_0032D2A0(void) {} /* merge_units */"
   ]
  },
  {
@@ -38618,7 +40308,7 @@
   ],
   "after_new": [
    "    int Gui_Manager();",
-   "    void GuiKeyboard_Display(int,int,char*,Screen*,int REGION_KARG(int),int REGION_PAL_ARG(int),int);",
+   "    void GuiKeyboard_Display(int,int,char*,Screen*,int,int REGION_PAL_ARG(int) REGION_KARG(int),int);",
    "    void GuiLobbyScreen_PushLobbyScreen(Screen*,int);",
    "    void GuiLobbyScreen_CellInviteAgent(Screen*,int,char*);",
    "    int GuiLobbyScreen_GetLobbyString(Screen*,int,char*,char*,int = 0,int = 0);",
@@ -38640,7 +40330,7 @@
    "    void GuiKeyboard_Display(int,int,char*,Screen*,int,int REGION_PAL_ARG(int),int);"
   ],
   "new": [
-   "    void GuiKeyboard_Display(int,int,char*,Screen*,int REGION_KARG(int),int REGION_PAL_ARG(int),int);"
+   "    void GuiKeyboard_Display(int,int,char*,Screen*,int,int REGION_PAL_ARG(int) REGION_KARG(int),int);"
   ],
   "after": [
    "    void GuiLobbyScreen_PushLobbyScreen(Screen*,int);",
@@ -38661,6 +40351,74 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
+  "line": 36,
+  "before": [
+   "    int SFOLobby_CellRemoveAgent(int,int);",
+   "    int SFOLobby_GetAgentID(int,char*);",
+   "    unsigned char SFOLobby_GetErrorDetails(int,int);",
+   "    extern char D_004ABCD0[],D_004ABCD8[],D_004ABCE8[],g_Game[];",
+   "    extern int D_004FFC04;",
+   "}"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "struct PStrNA { int w; int l; char* d; };",
+   "extern \"C\" {",
+   "    void std_basic_string_char_char_traits_char_ctor_charP(PStrNA*, const char*);",
+   "    char* std_basic_string_char_char_traits_char_c_str(PStrNA*);",
+   "    void* String_Dtor(void*, short);",
+   "    int func_pal_0041ED90(PStrNA*);"
+  ],
+  "after_new": [
+   "struct PStrNA { int w; int l; char* d; };",
+   "extern \"C\" {",
+   "    void std_basic_string_char_char_traits_char_ctor_charP(PStrNA*, const char*);",
+   "    char* std_basic_string_char_char_traits_char_c_str(PStrNA*);",
+   "    void* String_Dtor(void*, short);",
+   "    int func_pal_0041ED90(PStrNA*);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
+  "line": 46,
+  "before": [
+   "    char* std_basic_string_char_char_traits_char_c_str(PStrNA*);",
+   "    void* String_Dtor(void*, short);",
+   "    int func_pal_0041ED90(PStrNA*);",
+   "    void func_pal_002B82C0(Screen*);",
+   "}",
+   "#endif"
+  ],
+  "old": [
+   "#define AC(x) ((x) + REGION_SEL(0, 1))"
+  ],
+  "new": [
+   "#define AC(x) ((x) + REGION_KSEL(REGION_SEL(0, 1), 1))"
+  ],
+  "after": [
+   "extern \"C\" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int arg3, char* arg4) {",
+   "    Screen* temp_s4;",
+   "    Screen* var_a0;",
+   "    int temp_v1;",
+   "    char *var_s0;",
+   "    char *var_v0;"
+  ],
+  "after_new": [
+   "extern \"C\" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int arg3, char* arg4) {",
+   "    Screen* temp_s4;",
+   "    Screen* var_a0;",
+   "    int temp_v1;",
+   "    char *var_s0;",
+   "    char *var_v0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
   "line": 63,
   "before": [
    "    temp_s4 = var_a0;",
@@ -38674,7 +40432,7 @@
    "            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, (temp_s4->unk170 != 0) ? 0x45 : 0x44, 0, (char*)selected), temp_s4, REGION_SEL(17, 18));"
   ],
   "new": [
-   "            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, (temp_s4->unk170 != 0) ? 0x45 : 0x44, 0, (char*)selected), temp_s4, REGION_SEL(17, 18) REGION_KARG(0));"
+   "            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, (temp_s4->unk170 != 0) ? 0x45 : 0x44, 0, (char*)selected), temp_s4, REGION_KSEL(REGION_SEL(17, 18), 18) REGION_KARG(0));"
   ],
   "after": [
    "            return 1;",
@@ -38697,7 +40455,7 @@
   "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
   "line": 69,
   "before": [
-   "            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, (temp_s4->unk170 != 0) ? 0x45 : 0x44, 0, (char*)selected), temp_s4, REGION_SEL(17, 18) REGION_KARG(0));",
+   "            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, (temp_s4->unk170 != 0) ? 0x45 : 0x44, 0, (char*)selected), temp_s4, REGION_KSEL(REGION_SEL(17, 18), 18) REGION_KARG(0));",
    "            return 1;",
    "        }",
    "        if (arg1 == temp_s4->unk168) {",
@@ -38773,31 +40531,99 @@
    "                int temp_s1 = D_004FFC04;"
   ],
   "old": [
-   "                int temp_s1_2 = cGameFrontEnd_PushMessageBox(temp_s1, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x42, 0, 0));"
+   "                int temp_s1_2 = cGameFrontEnd_PushMessageBox(temp_s1, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x42, 0, 0));",
+   "#if REGION_PAL"
   ],
   "new": [
-   "                int temp_s1_2 = cGameFrontEnd_PushMessageBox(temp_s1, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x42, 0, 0) REGION_KARG(0));"
+   "                int temp_s1_2 = cGameFrontEnd_PushMessageBox(temp_s1, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x42, 0, 0) REGION_KARG(0));",
+   "#if REGION_PAL || REGION_KOR"
   ],
   "after": [
-   "#if REGION_PAL",
    "                PStrNA t;",
    "                std_basic_string_char_char_traits_char_ctor_charP(&t, var_s0);",
    "                if (func_pal_0041ED90(&t) && SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {",
    "                    func_pal_002B82C0(temp_s4);",
-   "#else"
+   "#else",
+   "                if (SFOLobby_CellSetMessage(temp_v0_3, var_s0) != 0) {"
   ],
   "after_new": [
-   "#if REGION_PAL",
    "                PStrNA t;",
    "                std_basic_string_char_char_traits_char_ctor_charP(&t, var_s0);",
-   "                if (func_pal_0041ED90(&t) && SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {",
-   "                    func_pal_002B82C0(temp_s4);",
-   "#else"
+   "#if REGION_KOR /* Korean: no convertibility check of the text */",
+   "                if (SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {",
+   "#else",
+   "                if (func_pal_0041ED90(&t) && SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
-  "line": 108,
+  "line": 92,
+  "before": [
+   "            if (temp_v0_3 != 0) {",
+   "                int temp_s1 = D_004FFC04;",
+   "                int temp_s1_2 = cGameFrontEnd_PushMessageBox(temp_s1, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x42, 0, 0) REGION_KARG(0));",
+   "#if REGION_PAL || REGION_KOR",
+   "                PStrNA t;",
+   "                std_basic_string_char_char_traits_char_ctor_charP(&t, var_s0);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR /* Korean: no convertibility check of the text */",
+   "                if (SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {",
+   "#else"
+  ],
+  "after": [
+   "                if (func_pal_0041ED90(&t) && SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {",
+   "                    func_pal_002B82C0(temp_s4);",
+   "#else",
+   "                if (SFOLobby_CellSetMessage(temp_v0_3, var_s0) != 0) {",
+   "                    int temp_v0_4 = cDME_GetLobby();",
+   "                    if (temp_v0_4 != 0) {"
+  ],
+  "after_new": [
+   "                if (func_pal_0041ED90(&t) && SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {",
+   "#endif",
+   "                    func_pal_002B82C0(temp_s4);",
+   "#else",
+   "                if (SFOLobby_CellSetMessage(temp_v0_3, var_s0) != 0) {",
+   "                    int temp_v0_4 = cDME_GetLobby();"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
+  "line": 96,
+  "before": [
+   "                PStrNA t;",
+   "                std_basic_string_char_char_traits_char_ctor_charP(&t, var_s0);",
+   "#if REGION_KOR /* Korean: no convertibility check of the text */",
+   "                if (SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {",
+   "#else",
+   "                if (func_pal_0041ED90(&t) && SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                    func_pal_002B82C0(temp_s4);",
+   "#else",
+   "                if (SFOLobby_CellSetMessage(temp_v0_3, var_s0) != 0) {",
+   "                    int temp_v0_4 = cDME_GetLobby();",
+   "                    if (temp_v0_4 != 0) {",
+   "                        var_v0 = SFOLobby_CellGetMessage(temp_v0_4);"
+  ],
+  "after_new": [
+   "                    func_pal_002B82C0(temp_s4);",
+   "#else",
+   "                if (SFOLobby_CellSetMessage(temp_v0_3, var_s0) != 0) {",
+   "                    int temp_v0_4 = cDME_GetLobby();",
+   "                    if (temp_v0_4 != 0) {",
+   "                        var_v0 = SFOLobby_CellGetMessage(temp_v0_4);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
+  "line": 112,
   "before": [
    "                            GuiTextWidget_SetText(temp_a0, var_v0, 0);",
    "                        }",
@@ -38823,7 +40649,7 @@
   "after_new": [
    "                }",
    "                cGameFrontEnd_PopMessageBox(D_004FFC04, temp_s1_2);",
-   "#if REGION_PAL",
+   "#if REGION_PAL || REGION_KOR",
    "                String_Dtor(&t, 0);",
    "#endif",
    "            }"
@@ -38831,7 +40657,41 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
-  "line": 122,
+  "line": 115,
+  "before": [
+   "#endif",
+   "                } else {",
+   "                    int temp_s0 = D_004FFC04;",
+   "                    cGameFrontEnd_PushMessageBox(temp_s0, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x43, 0, 0) REGION_KARG(0));",
+   "                }",
+   "                cGameFrontEnd_PopMessageBox(D_004FFC04, temp_s1_2);"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                String_Dtor(&t, 0);",
+   "#endif",
+   "            }",
+   "            return 1;",
+   "        }",
+   "        if (arg3 == AC(17)) {"
+  ],
+  "after_new": [
+   "                String_Dtor(&t, 0);",
+   "#endif",
+   "            }",
+   "            return 1;",
+   "        }",
+   "        if (arg3 == AC(17)) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
+  "line": 126,
   "before": [
    "        }",
    "        if (arg3 == AC(17)) {",
@@ -38865,7 +40725,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
-  "line": 126,
+  "line": 130,
   "before": [
    "                selected = cGameSystem_GetAgentData(g_Game, -1);",
    "                int temp_s0_2 = D_004FFC04;",
@@ -38899,7 +40759,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
-  "line": 130,
+  "line": 134,
   "before": [
    "                    selected = cGameSystem_GetAgentData(g_Game, -1);",
    "                    int temp_s0_3 = D_004FFC04;",
@@ -38933,7 +40793,41 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
-  "line": 164,
+  "line": 144,
+  "before": [
+   "            return 1;",
+   "        }",
+   "        if (arg3 == AC(16)) {",
+   "            if ((var_s0 != 0) && (*var_s0 != 0)) {",
+   "                int temp_v0_6 = cDME_GetLobby();",
+   "                if (temp_v0_6 != 0) {"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                    PStrNA t;",
+   "                    int temp_s1_4 = -1;",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&t, var_s0);",
+   "                    if (func_pal_0041ED90(&t)) {",
+   "                        temp_s1_4 = SFOLobby_GetAgentID(temp_v0_6, std_basic_string_char_char_traits_char_c_str(&t));",
+   "                    }"
+  ],
+  "after_new": [
+   "                    PStrNA t;",
+   "                    int temp_s1_4 = -1;",
+   "                    std_basic_string_char_char_traits_char_ctor_charP(&t, var_s0);",
+   "                    if (func_pal_0041ED90(&t)) {",
+   "                        temp_s1_4 = SFOLobby_GetAgentID(temp_v0_6, std_basic_string_char_char_traits_char_c_str(&t));",
+   "                    }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
+  "line": 168,
   "before": [
    "                    }",
    "                    String_Dtor(&t, 0);",
@@ -38967,7 +40861,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
-  "line": 177,
+  "line": 181,
   "before": [
    "            return 1;",
    "        }",
@@ -39001,7 +40895,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
-  "line": 180,
+  "line": 184,
   "before": [
    "            int temp_v0_7 = cDME_GetLobby();",
    "            if (temp_v0_7 != 0) {",
@@ -39035,7 +40929,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetAgencyCell_5.c",
-  "line": 183,
+  "line": 187,
   "before": [
    "                int temp_s1_5 = cGameFrontEnd_PushMessageBox(temp_s0_6, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x52, 0, 0) REGION_KARG(0));",
    "                if (SFOLobby_CellRemoveAgent(temp_v0_7, temp_s4->unk100) != 0) {",
@@ -62694,6 +64588,40 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
+  "line": 94,
+  "before": [
+   "struct tServer { char pad[0x10]; int port; char pad14[0xC]; };",
+   "struct cString { char pad[0x10]; };",
+   "struct tRECT { float x0, y0, x1, y1; };",
+   "struct Viewport { tRECT win; char pad10[0xF0 - 0x10]; int ominz; int pminz; float omaxz; float pmaxz; float fov; unsigned char isOrtho; unsigned char isOnScreen; unsigned char isDirty; char pad107[0x110 - 0x107]; };",
+   "struct XLibT { char pad[0x1F0]; Viewport vp[8]; char padA70[0xA80 - 0xA70]; __int128 view[16][4]; };",
+   "// Only the proven retail frontend pointer is exposed; prefix remains opaque."
+  ],
+  "old": [
+   "struct GameSystemInterface { char opaque[REGION_SEL(0xB4, 0xBC)]; FrontEnd* mFrontEnd; }; /* PAL: the front end pointer sits 8 bytes later */"
+  ],
+  "new": [
+   "struct GameSystemInterface { char opaque[REGION_KSEL(REGION_SEL(0xB4, 0xBC), 0xBC)]; FrontEnd* mFrontEnd; }; /* PAL: the front end pointer sits 8 bytes later */"
+  ],
+  "after": [
+   "struct cMachine {",
+   "    unsigned char NextFrame();",
+   "    char pad0[0x2C];",
+   "    char mConsole[0x250 - 0x2C];",
+   "    unsigned char mVideoMode;   /* 0x250 */",
+   "    int mScrResX;               /* 0x254 */"
+  ],
+  "after_new": [
+   "struct cMachine {",
+   "    unsigned char NextFrame();",
+   "    char pad0[0x2C];",
+   "    char mConsole[0x250 - 0x2C];",
+   "    unsigned char mVideoMode;   /* 0x250 */",
+   "    int mScrResX;               /* 0x254 */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
   "line": 221,
   "before": [
    "void cHeadSet_NextFrame(int);",
@@ -62728,6 +64656,40 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
+  "line": 339,
+  "before": [
+   "static inline bool B2() { return g_IsMultiplayer ? D_005721C0 : true; }",
+   "static inline unsigned short R1() { if (D_005723B0 == 1) return 0x668; return 0x667; }",
+   "static inline unsigned short R2() { return D_005723B0 == 1 ? 0x668 : 0x667; }",
+   "static inline int R3() { if (D_005723B0 == 1) return 0x668; return 0x667; }",
+   "static inline unsigned short R4() { unsigned short r; if (D_005723B0 == 1) r = 0x668; else r = 0x667; return r; }",
+   "typedef char* (*QMF)();"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "/* PAL: the quit request (cDME::DoQuit, see GuiGameOptions_11.c) is latched once; NextFrame expands it inline. */",
+   "extern \"C\" {",
+   "extern unsigned char D_pal_0057D440; /* quit already requested */",
+   "extern unsigned char D_pal_004F6380; /* quit box shown */",
+   "extern int D_pal_0057D660;",
+   "extern unsigned char D_005721D8;"
+  ],
+  "after_new": [
+   "/* PAL: the quit request (cDME::DoQuit, see GuiGameOptions_11.c) is latched once; NextFrame expands it inline. */",
+   "extern \"C\" {",
+   "extern unsigned char D_pal_0057D440; /* quit already requested */",
+   "extern unsigned char D_pal_004F6380; /* quit box shown */",
+   "extern int D_pal_0057D660;",
+   "extern unsigned char D_005721D8;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
   "line": 374,
   "before": [
    " * The quit-message getter is held in the function-pointer local `pf`, declared before `fe`: the callee",
@@ -62741,7 +64703,7 @@
    " char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(REGION_SEL(D_0049C4B8, D_pal_004A3EC8)); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0));"
   ],
   "new": [
-   " char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(REGION_SEL(D_0049C4B8, D_pal_004A3EC8)); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0) REGION_KARG(0));"
+   " char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(REGION_KSEL(REGION_SEL(D_0049C4B8, D_pal_004A3EC8), D_pal_004A3EC8)); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0) REGION_KARG(0));"
   ],
   "after": [
    "}",
@@ -62762,7 +64724,391 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 599,
+  "line": 408,
+  "before": [
+   "        D_005383D4 = this->mFrameRateCap;",
+   "        SetFontScale();",
+   "        cMachine_InitFonts(this);",
+   "        if (D_004FFBB2) {",
+   "            FrontEnd_CreateCanvas(g_Game.mFrontEnd, 0);",
+   "            FrontEnd_SetLoadingScreen(g_Game.mFrontEnd, 1, 0, 0);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR /* Korean: wait for the loading screen (memory-card check) before the front end starts */",
+   "            while (!func_002C7CB0(g_Game.mFrontEnd)) ;",
+   "#endif"
+  ],
+  "after": [
+   "        } else {",
+   "            cGameFrontEnd_DisplayLocalizedImage(D_0049C458, 3000);",
+   "        }",
+   "        cGameSystem_InitFrontEnd((&g_Game));",
+   "        SetGameState(2);",
+   "    }"
+  ],
+  "after_new": [
+   "        } else {",
+   "            cGameFrontEnd_DisplayLocalizedImage(D_0049C458, 3000);",
+   "        }",
+   "        cGameSystem_InitFrontEnd((&g_Game));",
+   "        SetGameState(2);",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 469,
+  "before": [
+   "            InitVideo(this, movieXInitFlags, 0, -1, -1);",
+   "            D_005383D4 = this->mFrameRateCap;",
+   "            SetFontScale();",
+   "            cMachine_InitFonts(this);",
+   "            {",
+   "                cJoystick& js = D_0055A300;"
+  ],
+  "old": [
+   "                D_004EE480 = (js.buttons & 0x40) == 0;"
+  ],
+  "new": [
+   "                D_004EE480 = (js.buttons & REGION_KSEL(0x40, 0x20)) == 0;"
+  ],
+  "after": [
+   "            }",
+   "            cGameSystem_PlayMovie_void((&g_Game));",
+   "            SetGameState(13);",
+   "        }",
+   "    }",
+   "    if (STATE == 13) {"
+  ],
+  "after_new": [
+   "            }",
+   "            cGameSystem_PlayMovie_void((&g_Game));",
+   "            SetGameState(13);",
+   "        }",
+   "    }",
+   "    if (STATE == 13) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 479,
+  "before": [
+   "        }",
+   "    }",
+   "    if (STATE == 13) {",
+   "        if (D_004FFC00) {",
+   "            cJoystick& js = D_0055A300;",
+   "            if (!D_004EE480) {"
+  ],
+  "old": [
+   "                D_004EE480 = (js.buttons & 0x40) == 0;",
+   "            } else if (js.buttons & 0x40) {"
+  ],
+  "new": [
+   "                D_004EE480 = (js.buttons & REGION_KSEL(0x40, 0x20)) == 0;",
+   "            } else if (js.buttons & REGION_KSEL(0x40, 0x20)) {"
+  ],
+  "after": [
+   "                cGameSystem_EndMovie((&g_Game));",
+   "                cJoystick_Debounce(&js);",
+   "            }",
+   "        }",
+   "        cGameSystem_UpdateMovie((&g_Game));",
+   "        if (!D_004FFC00) {"
+  ],
+  "after_new": [
+   "                cGameSystem_EndMovie((&g_Game));",
+   "                cJoystick_Debounce(&js);",
+   "            }",
+   "        }",
+   "        cGameSystem_UpdateMovie((&g_Game));",
+   "        if (!D_004FFC00) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 487,
+  "before": [
+   "                cGameSystem_EndMovie((&g_Game));",
+   "                cJoystick_Debounce(&js);",
+   "            }",
+   "        }",
+   "        cGameSystem_UpdateMovie((&g_Game));",
+   "        if (!D_004FFC00) {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR /* Korean: switch on the raw state (addi) */",
+   "            switch ((unsigned char)g_PrevGameState) {",
+   "            case 7:",
+   "            case 8:",
+   "            case 9:",
+   "                SetGameState(1);",
+   "                break;",
+   "            case 11:",
+   "                SetGameState(14);",
+   "                break;",
+   "            case 12:",
+   "                SetGameState(1);",
+   "                break;",
+   "            case 10:",
+   "                SetGameState(2);",
+   "                break;",
+   "#else"
+  ],
+  "after": [
+   "            switch ((unsigned char)g_PrevGameState - 7) { /* states 7..12 */",
+   "            case 0:",
+   "            case 1:",
+   "            case 2:",
+   "                SetGameState(1);",
+   "                break;"
+  ],
+  "after_new": [
+   "            switch ((unsigned char)g_PrevGameState - 7) { /* states 7..12 */",
+   "            case 0:",
+   "            case 1:",
+   "            case 2:",
+   "                SetGameState(1);",
+   "                break;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 519,
+  "before": [
+   "            case 5:",
+   "                SetGameState(1);",
+   "                break;",
+   "            case 3:",
+   "                SetGameState(2);",
+   "                break;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            default:",
+   "                SetGameState(14);",
+   "                break;",
+   "            }",
+   "            Renderer_Teardown(&g_Video);",
+   "        }"
+  ],
+  "after_new": [
+   "            default:",
+   "                SetGameState(14);",
+   "                break;",
+   "            }",
+   "            Renderer_Teardown(&g_Video);",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 531,
+  "before": [
+   "        }",
+   "    }",
+   "    if (STATE == 14) {",
+   "        App_BindIopRpc(this);",
+   "        cHogList_CloseAll(D_004FFB8C);",
+   "        Renderer_Teardown(&g_Video);"
+  ],
+  "old": [
+   "        InitVideo(this, this->mVideoMode, 0x10, 0x157C, -1);"
+  ],
+  "new": [
+   "        InitVideo(this, this->mVideoMode, 0x10, REGION_KSEL(0x157C, 0xDAC), -1);"
+  ],
+  "after": [
+   "        D_005383D4 = this->mFrameRateCap;",
+   "        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }",
+   "        cMachine_InitFonts(this);",
+   "        cMachine_NetInit(GetMachine());",
+   "        SetGameState(18);",
+   "        D_004EE470 = 1;"
+  ],
+  "after_new": [
+   "        D_005383D4 = this->mFrameRateCap;",
+   "#if REGION_KOR /* Korean: the fonts are loaded before the level bin is created */",
+   "        cMachine_InitFonts(this);",
+   "#endif",
+   "        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }",
+   "#if !REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 533,
+  "before": [
+   "    if (STATE == 14) {",
+   "        App_BindIopRpc(this);",
+   "        cHogList_CloseAll(D_004FFB8C);",
+   "        Renderer_Teardown(&g_Video);",
+   "        InitVideo(this, this->mVideoMode, 0x10, REGION_KSEL(0x157C, 0xDAC), -1);",
+   "        D_005383D4 = this->mFrameRateCap;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR /* Korean: the fonts are loaded before the level bin is created */",
+   "        cMachine_InitFonts(this);",
+   "#endif"
+  ],
+  "after": [
+   "        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }",
+   "        cMachine_InitFonts(this);",
+   "        cMachine_NetInit(GetMachine());",
+   "        SetGameState(18);",
+   "        D_004EE470 = 1;",
+   "    }"
+  ],
+  "after_new": [
+   "        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }",
+   "#if !REGION_KOR",
+   "        cMachine_InitFonts(this);",
+   "#endif",
+   "        cMachine_NetInit(GetMachine());",
+   "        SetGameState(18);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 537,
+  "before": [
+   "        InitVideo(this, this->mVideoMode, 0x10, REGION_KSEL(0x157C, 0xDAC), -1);",
+   "        D_005383D4 = this->mFrameRateCap;",
+   "#if REGION_KOR /* Korean: the fonts are loaded before the level bin is created */",
+   "        cMachine_InitFonts(this);",
+   "#endif",
+   "        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "        cMachine_InitFonts(this);",
+   "        cMachine_NetInit(GetMachine());",
+   "        SetGameState(18);",
+   "        D_004EE470 = 1;",
+   "    }",
+   "    cMachine_NetUpdate(this);"
+  ],
+  "after_new": [
+   "        cMachine_InitFonts(this);",
+   "#endif",
+   "        cMachine_NetInit(GetMachine());",
+   "        SetGameState(18);",
+   "        D_004EE470 = 1;",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 539,
+  "before": [
+   "#if REGION_KOR /* Korean: the fonts are loaded before the level bin is created */",
+   "        cMachine_InitFonts(this);",
+   "#endif",
+   "        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }",
+   "#if !REGION_KOR",
+   "        cMachine_InitFonts(this);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        cMachine_NetInit(GetMachine());",
+   "        SetGameState(18);",
+   "        D_004EE470 = 1;",
+   "    }",
+   "    cMachine_NetUpdate(this);",
+   "    if (STATE == 18) {"
+  ],
+  "after_new": [
+   "        cMachine_NetInit(GetMachine());",
+   "        SetGameState(18);",
+   "        D_004EE470 = 1;",
+   "    }",
+   "    cMachine_NetUpdate(this);",
+   "    if (STATE == 18) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 581,
+  "before": [
+   "                GuiCanvas_ProcessInput_void(Gui_Canvas());",
+   "                Gui_Canvas()->NextFrame(fstep);",
+   "                {",
+   "                    void* gameSound = cSystemContainer_GetSystem((&g_Game), D_004F2CC0);",
+   "                    QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGLIB::cNextFrameMsg(), gameSound, 1);",
+   "                }"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                /* Retail initialises this local through a temporary and a copy (`addiu v0,zero,-2 ...",
+   "                 * daddu s4,v0`). FIXED REGISTER (see the file header): the asm emits nothing and ties",
+   "                 * `none` to $v0 so that the copy survives register allocation. */",
+   "                int none = -2;",
+   "                asm { move v0, none }",
+   "                int box = none;"
+  ],
+  "after_new": [
+   "                /* Retail initialises this local through a temporary and a copy (`addiu v0,zero,-2 ...",
+   "                 * daddu s4,v0`). FIXED REGISTER (see the file header): the asm emits nothing and ties",
+   "                 * `none` to $v0 so that the copy survives register allocation. */",
+   "                int none = -2;",
+   "                asm { move v0, none }",
+   "                int box = none;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 604,
+  "before": [
+   "                        }",
+   "                        gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C490);",
+   "                        if (gui) Gui_Canvas()->RemoveWidget(gui);",
+   "                        while (cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, -1)) ;",
+   "                        ((VObj*)g_LocalPlayer->man)->SetState(4);",
+   "                    }"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                    if (((unsigned char(*)())cDME::Quit)() && !D_pal_004F6380) {",
+   "                        QuitBox();",
+   "                        if (box != -2) cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, box);",
+   "                        D_pal_004F6380 = 1;",
+   "                    }",
+   "                    if (TestAndClear(D_005723B8)) {"
+  ],
+  "after_new": [
+   "                    if (((unsigned char(*)())cDME::Quit)() && !D_pal_004F6380) {",
+   "                        QuitBox();",
+   "                        if (box != -2) cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, box);",
+   "                        D_pal_004F6380 = 1;",
+   "                    }",
+   "                    if (TestAndClear(D_005723B8)) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 625,
   "before": [
    "                            cString title;",
    "                            cString message;",
@@ -62792,6 +65138,75 @@
    "                        }",
    "                    }",
    "#endif"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 694,
+  "before": [
+   "        }",
+   "    }",
+   "    {",
+   "        if (STATE == 15 || STATE == 19) {",
+   "            if (g_IsMultiplayer) {",
+   "                cNetObj_NextFrame();"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                if (B3() && D_pal_0057D660 == 0) DoQuit(0, D_pal_004A3F20, nGlobalization_GetString_charP(D_pal_004A3F10));",
+   "#endif",
+   "                if (STATE != 19 && ((unsigned char(*)())cDME::Quit)()) QuitBox();",
+   "                if (TestAndClear(D_005723B8)) cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);",
+   "            }",
+   "            if (STATE == 19 && g_Fader->level == 0.0f && cGameSystem_AllAgentDataReceived((&g_Game))) SetGameState(20);"
+  ],
+  "after_new": [
+   "                if (B3() && D_pal_0057D660 == 0) DoQuit(0, D_pal_004A3F20, nGlobalization_GetString_charP(D_pal_004A3F10));",
+   "#endif",
+   "                if (STATE != 19 && ((unsigned char(*)())cDME::Quit)()) QuitBox();",
+   "                if (TestAndClear(D_005723B8)) cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);",
+   "            }",
+   "            if (STATE == 19 && g_Fader->level == 0.0f && cGameSystem_AllAgentDataReceived((&g_Game))) SetGameState(20);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 742,
+  "before": [
+   "        cHogList_CloseAll(D_004FFB8C);",
+   "        Renderer_Teardown(&g_Video);",
+   "        cMemMan_ReleaseBin(1);",
+   "        D_00533CA0 = 0;",
+   "        cMemMan_ReleaseBin(3);",
+   "        eolFlags = &D_004FFD14;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR /* Korean: a restart goes straight back to loading the level */",
+   "        if (eolFlags->restartLevel == 1) SetGameState(14);",
+   "        else",
+   "#endif"
+  ],
+  "after": [
+   "        if (eolFlags->skipEOL) SetGameState(1);",
+   "        else SetGameState(12);",
+   "    }",
+   "    if (*(unsigned char*)&g_GameState == 16) {",
+   "        signed char t = g_PrevGameState; g_PrevGameState = g_GameState; g_GameState = t;",
+   "    }"
+  ],
+  "after_new": [
+   "        if (eolFlags->skipEOL) SetGameState(1);",
+   "        else SetGameState(12);",
+   "    }",
+   "    if (*(unsigned char*)&g_GameState == 16) {",
+   "        signed char t = g_PrevGameState; g_PrevGameState = g_GameState; g_GameState = t;",
+   "    }"
   ]
  },
  {

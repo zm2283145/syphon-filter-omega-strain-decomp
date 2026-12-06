@@ -238,7 +238,7 @@ typedef struct Widget0032D2A0 {
     char pad4[0x10];
     unsigned short flags;
     char pad16[0x32];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     int unk48, unk4C, unk50, palU54, unk54, unk58, unk5C, pal64;
 #else
     int unk48, unk4C, unk50, unk54, unk58, unk5C;
@@ -291,6 +291,9 @@ extern void* D_00492610; extern int D_00492614;
 extern void* D_0049261C; extern int D_00492620;
 extern void* D_00492628; extern int D_0049262C;
 extern void* D_00492634; extern int D_00492638;
+#if REGION_KOR
+extern char KOR_0049EC00[]; extern void* KOR_00539130; extern int KOR_00539134;
+#endif
 
 Widget0032D2A0* GuiKeyboard_ctor(Widget0032D2A0* w)
 {
@@ -309,7 +312,7 @@ Widget0032D2A0* GuiKeyboard_ctor(Widget0032D2A0* w)
     w->unkE1 = 0;
     w->unk98 = 0;
     w->unk9C = 0;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     w->pal64 = 1;
 #endif
     w->flags &= ~0x20;
@@ -318,7 +321,7 @@ Widget0032D2A0* GuiKeyboard_ctor(Widget0032D2A0* w)
     w->unk54 = 0;
     w->unk58 = 0;
     w->unk50 = 0;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     w->palU54 = 0;
 #endif
     if (D_004926B8) {
@@ -344,6 +347,9 @@ Widget0032D2A0* GuiKeyboard_ctor(Widget0032D2A0* w)
         D_0049261C = D_00492500; D_00492620 = 0xB;
         D_00492628 = D_00492530; D_0049262C = 0xD;
         D_00492634 = D_00492570; D_00492638 = 0xC;
+#if REGION_KOR
+        KOR_00539130 = KOR_0049EC00; KOR_00539134 = 0x31; /* Korean: one more layout (entry 14 of the layout table) */
+#endif
     }
     w->unk90 = 0;
     return w;

@@ -236,7 +236,7 @@ char* GuiLobbyScreen_GetLobbyString(S_2958B0* self, int id, int a, char* s, int 
 #endif /* merge_units */
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) ((char *)GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (a2), (int)(a3), (a4), (a5))) /* merge_units */
 
-void GuiKeyboard_Display(void* scr, char* text, char* title, S_2958B0* owner, int a REGION_KARG(int), int b REGION_PAL_ARG(int n), int c);
+void GuiKeyboard_Display(void* scr, char* text, char* title, S_2958B0* owner, int a, int b REGION_PAL_ARG(int n) REGION_KARG(int n), int c);
 int cDME_GetLobby(void);
 int SFOLobby_CellCreate(int lobby, char* s);
 int SFOLobby_GetErrorDetails(int lobby, int a);
@@ -260,14 +260,14 @@ void GuiSlideShow_BuildZeusSlideShow(void* scr, int a, int b, int c, int d);
 int sprintf(char* d, const char* f, ...);
 char* nGlobalization_GetString_charP(char* s);
 int GuiLobbyScreen_onMessage(S_2958B0* self, Msg_2958B0* msg, unsigned short type, int sub, char* str);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 int func_pal_0041ED90(Str_2958B0* s);
 #endif
 }
 
 extern "C" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsigned short type, int sub, char* str)
 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     Str_2958B0 name;
 #endif
     Str_2958B0 title;
@@ -281,24 +281,27 @@ extern "C" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsig
     if (type == 0x10 && sub == 1)
         return 1;
     if (type == 0x1B || type == 0x1A) {
-        if (sub == REGION_SEL(0x19, 0x1A) && type == 0x1A) {
+        if (sub == REGION_KSEL(REGION_SEL(0x19, 0x1A), 0x1A) && type == 0x1A) {
             FrontEnd_FlushMessages(D_004FFC04);
             GuiCommandCenter_Exit(self);
             cGameFrontEnd_PopMessageBox(D_004FFC04, self->f2F8);
             return 1;
         }
-        if (sub == REGION_SEL(0x1A, 0x1B) && type == 0x1A) {
+        if (sub == REGION_KSEL(REGION_SEL(0x1A, 0x1B), 0x1B) && type == 0x1A) {
             void* scr = GuiManager_OpenGui(Gui_Manager(), D_004AA368, D_004AA378);
             if (scr)
                 GuiKeyboard_Display(scr, GuiLobbyScreen_GetLobbyString(self, 0x5D, 0, 0, 0, 0), D_004AA288, self, 0xF REGION_PAL_ARG(0x20) REGION_KARG(0x20), REGION_KSEL(REGION_SEL(0x1B, 0x1C), 0x1C), 0);
             return 1;
         }
-        if (sub == REGION_SEL(0x1B, 0x1C) && type == 0x1A) {
+        if (sub == REGION_KSEL(REGION_SEL(0x1B, 0x1C), 0x1C) && type == 0x1A) {
             int lobby = cDME_GetLobby();
             if (lobby && str && *str) {
                 Ui_2958B0* ui = D_004FFC04;
                 int popup = cGameFrontEnd_PushMessageBox(ui, 0, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x7E, 0, str, 0, 0), 0, 0);
-#if REGION_PAL
+#if REGION_KOR /* Korean: the name goes through a String but is not checked for convertibility */
+                std_basic_string_char_char_traits_char_ctor_charP(&name, str);
+                if (SFOLobby_CellCreate(lobby, std_basic_string_char_char_traits_char_c_str(&name))) {
+#elif REGION_PAL
                 std_basic_string_char_char_traits_char_ctor_charP(&name, str);
                 unsigned char ok = func_pal_0041ED90(&name);
                 if (ok && SFOLobby_CellCreate(lobby, std_basic_string_char_char_traits_char_c_str(&name))) {
@@ -325,18 +328,18 @@ extern "C" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsig
                     std_basic_string_char_char_traits_char_ctor_charP(&title, GuiLobbyScreen_GetLobbyString(self, 0x5E, 0, 0, 0, 0));
                     std_basic_string_char_char_traits_char_ctor_charP(&text, GuiLobbyScreen_GetLobbyString(self, (unsigned char)id, 0, str, 0, 0));
                     char* t = std_basic_string_char_char_traits_char_c_str(&text);
-                    cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&title), t, self, REGION_SEL(0x1C, 0x1D));
+                    cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&title), t, self, REGION_KSEL(REGION_SEL(0x1C, 0x1D), 0x1D));
                     String_Dtor(&text, 0);
                     String_Dtor(&title, 0);
                 }
                 cGameFrontEnd_PopMessageBox(D_004FFC04, popup);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 String_Dtor(&name, 0);
 #endif
             }
             return 1;
         }
-        if (sub == REGION_SEL(0x1C, 0x1D) && type == 0x1A) {
+        if (sub == REGION_KSEL(REGION_SEL(0x1C, 0x1D), 0x1D) && type == 0x1A) {
             void* scr = GuiManager_OpenGui(Gui_Manager(), D_004AA368, D_004AA378);
             if (scr)
                 GuiKeyboard_Display(scr, GuiLobbyScreen_GetLobbyString(self, 0x5D, 0, 0, 0, 0), D_004AA288, self, 0xF REGION_PAL_ARG(0x20) REGION_KARG(0x20), REGION_KSEL(REGION_SEL(0x1B, 0x1C), 0x1C), 0);
@@ -374,7 +377,7 @@ extern "C" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsig
                     } else {
                         if (!GuiLobbyScreen_PushLobbyScreen(self, 6)) {
                             Ui_2958B0* ui2 = D_004FFC04;
-                            cGameFrontEnd_PushMessageBox(ui2, 2, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5B, 0, 0, 0, 0), self, REGION_SEL(0x18, 0x19));
+                            cGameFrontEnd_PushMessageBox(ui2, 2, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5B, 0, 0, 0, 0), self, REGION_KSEL(REGION_SEL(0x18, 0x19), 0x19));
                         }
                         return 1;
                     }
@@ -393,7 +396,7 @@ extern "C" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsig
                 if (self->f1CC >= 0 && self->f1CC < 0x11 && ls->fC0 >= 0) {
                     if (!GuiLobbyScreen_PushLobbyScreen(self, 2)) {
                         Ui_2958B0* ui2 = D_004FFC04;
-                        cGameFrontEnd_PushMessageBox(ui2, 2, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5B, 0, 0, 0, 0), self, REGION_SEL(0x18, 0x19));
+                        cGameFrontEnd_PushMessageBox(ui2, 2, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5B, 0, 0, 0, 0), self, REGION_KSEL(REGION_SEL(0x18, 0x19), 0x19));
                     }
                     return 1;
                 }
@@ -438,7 +441,7 @@ extern "C" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsig
             MissionSelectData_SelectMission(&D_004FFC04->lvl, -1);
             if (!std_basic_string_char_char_traits_char_compare_charP(&msg->name, D_0048B710)) {
                 if (!GuiLobbyScreen_PushLobbyScreen(self, 3)) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                     int lobby = cDME_GetLobby();
                     if (!lobby || (unsigned char)SFOLobby_GetErrorDetails(lobby, 0)) {
                         Str_2958B0 a;
@@ -453,13 +456,13 @@ extern "C" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsig
 #endif
                     {
                     Ui_2958B0* ui = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(ui, 5, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5C, 0, 0, 0, 0), self, REGION_SEL(0x1A, 0x1B));
+                    cGameFrontEnd_PushMessageBox(ui, 5, D_004AA288, GuiLobbyScreen_GetLobbyString(self, 0x5C, 0, 0, 0, 0), self, REGION_KSEL(REGION_SEL(0x1A, 0x1B), 0x1B));
                     }
                 }
                 return 1;
             }
             if (!std_basic_string_char_char_traits_char_compare_charP(&msg->name, D_0048B718)) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 if (!GuiLobbyScreen_PushLobbyScreen(self, 4)) {
                     Str_2958B0 a;
                     Str_2958B0 b;

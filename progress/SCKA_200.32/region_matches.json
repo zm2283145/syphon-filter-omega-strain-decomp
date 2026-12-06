@@ -987,7 +987,7 @@
   {
    "name": "std_vector_pod_int_init_uintP_uintP_forwarditeratortag",
    "symbol": "std_vector_pod_int_init_uintP_uintP_forwarditeratortag",
-   "unit": "SFOGame/Source/GameParticle_3",
+   "unit": "SFOGame/Source/GameParticle_2",
    "region_address": "0x001C5B70",
    "us_address": "0x001C53C0",
    "size": 448,
@@ -6905,12 +6905,6 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GameParticle_2",
-   "region_address": "0x0012F7A0",
-   "size": 120
-  },
-  {
-   "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GameParticle_3",
    "region_address": "0x0012F7A0",
    "size": 120
   },

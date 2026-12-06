@@ -1,5 +1,5 @@
 /*
- * main/materialProperties: 5 files, 00409EC0-0040A070
+ * main/materialProperties: 6 files, 00409EC0-0040A380
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -44,6 +44,7 @@ extern void cString_opAssign(T124* d, const T124* s);
 extern void cMaterialProperties_MatPropInfo_opAssign(E124* d, const E124* s);
 #endif /* merge_units */
 #define cMaterialProperties_MatPropInfo_opAssign(a0, a1) ((void)cMaterialProperties_MatPropInfo_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 static inline void t124_assign(T124* d, const T124* s) {
     E124* a;
@@ -149,3 +150,14 @@ extern "C" void opDelete_cMaterialPropertiesP_int_bool_charP_etc(void* allocatio
 static inline void merge_flush_func_0040A290(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040A290 */
+
+/* merge_units: begin materialProperties_40A380 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tree_erase3_strval.h"
+
+extern "C" { char D_004BEC78[] = "allocator.hh"; }
+DEFINE_TREE_ERASE3_STRVAL(std_tree_pair_cString_value_compare_destroy_nodeP_3, std_tree_pair_cString_value_compare_alloc_void, std_tree_pair_cString_value_compare_node_alloc_void, cAllocator_pair_cString_destroy_pairP, cAllocator_node_deallocate_nodeP_uint_9, opDelete_nodeP_int_bool_charP_etc_8, D_004BEC78, std_pair_cString_char_dtor, details_compressed_pair_imp_rep_s_2_first_void, std_basic_string_char_char_traits_char_long_cap, std_basic_string_char_char_traits_char_long_pointer, std_basic_string_char_char_traits_char_alloc, opDelete_charP_int_bool_charP_etc, D_0049AE90)
+static inline void merge_flush_materialProperties_40A380(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end materialProperties_40A380 */

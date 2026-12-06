@@ -1,5 +1,55 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Merge tool improvement (rm3)
+
+Many "code differs" blockers were really a data-order problem. When a group's
+data subsegments were adjacent, the checker always joined them in file order.
+MW emits the blocks' data in another order, so the merged code addressed the
+wrong statics. For example, GenInfoObject_12+13 got `lbu 30080(at)` where
+retail has `30088(at)` at 0043A31C.
+
+Changes in `tools/merge_units.py` (`--section-aware` only; see
+`docs/merge_units.md`):
+- **Retry:** a group that fails on code or data bytes with joined data is
+  linked again with each data section at its own retail address. Every gain
+  came from this.
+- **`dat_<ADDR>` statics:** these now count as symbols at that address.
+- **Relocation addresses:** used only when they land inside the group's own
+  retail data.
+- **GCC sections:** a section that spans consecutive subsegments joins them
+  into one piece.
+
+Each candidate must still reproduce the retail code and data bytes, and the
+whole image is rebuilt and hashed.
+
+Results:
+- A full-tree dry-run finds 20 more possible merges.
+- 4 of them are in region-guarded modules (SFOGame game and path, SFOLib
+  gameobj), so they are excluded.
+- The other 16 were applied, merging 28 units into 12 (4,112 → 4,096 units)
+  in 11 modules: main/game, human, GameGOBJ, NIEvent, ska,
+  materialProperties, NetObjectMgr (7 → 2), SFOGame ai, gameCamera and
+  Loader, and SFOLib GenInfoObject.
+
+Verification:
+- The rebuild was re-verified on top of Korean round 14 (5a569e2d).
+- US SHA-256: `9924da91…dd31dc6`.
+- PAL: 485 region-source, 14,342 / 14,342.
+- Korean: 715 region-source, 14,289 / 14,348.
+- 0 carried-over losses.
+
+Remaining blockers need manual source work:
+- unify conflicting prototypes and extern types per module (SFOLib
+  GenInfoObject, the `std_list_*`/`cAssocArray_*` helpers, `g_AgentPartCache`);
+- neighbouring units built with different compilers;
+- MW string-literal pooling.
+
+Most "no unique retail anchor" errors are garbage relocation addresses
+computed from code that doesn't match retail. They hide a real code mismatch
+rather than a layout problem.
+
+Evidence: `build/agents/copilot_source_merge_20261204_goal/rm3/`.
+
 ## Source merging with rework (rm2)
 
 A full `merge_units.py --all --section-aware --lookahead 3` scan on 4b2aeb6a

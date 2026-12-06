@@ -1,18 +1,82 @@
 /*
- * main/human: 3 files, 001BE870-001BEAA0
+ * main/human: 7 files, 001BE560-001BE870
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_001BE560 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "types.h"
+
+void std_swap_vectordeleterR_vectordeleterR_8(PtrVec* a, PtrVec* b) {
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+static inline void merge_flush_func_001BE560(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001BE560 */
+
+/* merge_units: begin std_vector_deleter_cTimedEvent_dtor */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_destroy_dtor.h"
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cTimedEvent_dtor, std_vector_deleter_cTimedEvent_clear, D_0049ED38)
+static inline void merge_flush_std_vector_deleter_cTimedEvent_dtor(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_deleter_cTimedEvent_dtor */
+
+/* merge_units: begin std_vector_deleter_cTargetZRotationStackSlot_dtor */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+DEFINE_VECTOR_DESTROY_DTOR_FILE(std_vector_deleter_cTargetZRotationStackSlot_dtor, std_vector_deleter_cTargetZRotationStackSlot_clear, D_0049ED28)
+static inline void merge_flush_std_vector_deleter_cTargetZRotationStackSlot_dtor(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_vector_deleter_cTargetZRotationStackSlot_dtor */
+
+/* merge_units: begin func_001BE780 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_buffer_dtor.h"
+
+extern "C" { char D_0049ED18[] = "allocator.hh"; }
+DEFINE_GUARDED_BUFFER_CALL_DTOR(std_vector_deleter_tItem_dtor, std_vector_deleter_tItem_clear, D_0049ED18)
+static inline void merge_flush_func_001BE780(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001BE780 */
+
 /* merge_units: begin func_001BE870 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "types.h"
 #include "alloc_guard.h"
 struct N_1BE870;
 struct T_1BE870 { int count; N_1BE870* header; int pad8; N_1BE870* leftmost; };
 extern "C" { void std_red_black_tree_1_increment(N_1BE870** it); void std_red_black_tree_1_balance_erase(N_1BE870* n, N_1BE870* header);
-void cMemMan_Deallocate(int pool, void* p, char* file, int line); }
+#if 0 /* merge_units */
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+#endif /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
+}
 extern "C" { char D_0049ED08[] = "allocator.hh"; }
 extern "C" void std_tree_pair_int_value_compare_erase_tree(T_1BE870* t, N_1BE870** it)
 {
@@ -29,6 +93,7 @@ extern "C" void std_tree_pair_int_value_compare_erase_tree(T_1BE870* t, N_1BE870
     }
     t->count--;
 }
+#undef cMemMan_Deallocate /* merge_units */
 static inline void merge_flush_func_001BE870(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BE870 */
@@ -50,11 +115,13 @@ struct IntArray; /* merge_units */
 extern "C" void _cdeque_deleter_common_int_begin_2(IntSpan* out, IntArray* arr); /* merge_units */
 #define _cdeque_deleter_common_int_begin_2(a0, a1) (_cdeque_deleter_common_int_begin_2((IntSpan *)(a0), (IntArray *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" RingE960* _cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2(RingE960* d, RingE960* s);
 #endif /* merge_units */
 extern "C" Quad* _cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2(Quad* d, Quad* s); /* merge_units */
 #define _cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2(a0, a1) ((RingE960 *)_cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2((Quad *)(a0), (Quad *)(a1))) /* merge_units */
+
 
 extern "C" void std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(DqItE960* out, DqE960* dq, int n) {
     unsigned int idx = n + dq->start;
@@ -82,7 +149,7 @@ extern "C" void std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(DqIt
 }
 #undef _cdeque_deleter_common_int_begin_2 /* merge_units */
 #undef _cdeque_imp_cSkaSystem_RequestPtr_1_generic_iterator_ctor_2 /* merge_units */
-static inline void merge_flush_func_001BE960(void) {} /* merge_units */
+static inline void merge_flush_std_deque_deleter_common_cSkaSystem_Request_make_iterator_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_deque_deleter_common_cSkaSystem_Request_make_iterator_2 */
 

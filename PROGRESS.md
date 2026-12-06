@@ -1,6 +1,20 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, source merging batch rm2)
+## Latest verified snapshot (2026-12-06, source merging batch rm3)
+
+`merge_units.py --section-aware` now retries a failing group with each data
+section linked at its own retail address. It also accepts more data-placement
+evidence. With this it merged 28 more units into 12, taking the tree from
+4,112 to 4,096 units, in 11 modules: main/game, main/human, main/GameGOBJ,
+main/NIEvent, main/ska, main/materialProperties, main/NetObjectMgr (7 → 2),
+SFOGame ai, gameCamera and Loader, and SFOLib GenInfoObject. The US build is
+unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match. Region matching is unaffected:
+PAL 14,342 / 14,342 (485 region-source) and Korean 14,289 / 14,348 (715
+region-source), with no carried-over match lost.
+
+## Previous verified snapshot (2026-12-06, source merging batch rm2)
 
 21 more units are merged into their modules: 4,133 → 4,112 units, with 13
 modules now in a single file (bone, interface, interface_element, vu1model,

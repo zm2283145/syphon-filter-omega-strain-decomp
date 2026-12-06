@@ -3332,5 +3332,113 @@
     "merge_data/d_004DAE50": [
       "D_004DAE50"
     ]
+  },
+  "main/game/game_6": {
+    "merge_data/d_0049AE10": [
+      "D_0049AE10"
+    ],
+    "merge_data/d_0049AE20": [
+      "D_0049AE20"
+    ],
+    "merge_data/d_0049AE30": [
+      "@97"
+    ]
+  },
+  "SFOGame/Source/ai_2": {
+    "merge_data/d_004D9850": [
+      "D_004D9850"
+    ],
+    "merge_data/d_004D9870": [
+      "D_004D9870"
+    ]
+  },
+  "SFOGame/Source/gameCamera_3": {
+    "merge_data/d_004DA330": [
+      "D_004DA330"
+    ],
+    "merge_data/d_004DA350": [
+      "D_004DA350"
+    ]
+  },
+  "main/human/human_4": {
+    "merge_data/d_0049ED08": [
+      "D_0049ED08"
+    ],
+    "merge_data/d_0049ED18": [
+      "D_0049ED18"
+    ]
+  },
+  "SFOGame/Source/Loader": {
+    "merge_data/d_0049ECC8": [
+      "D_0049ECC8"
+    ],
+    "merge_data/d_0049ECD8": [
+      "D_0049ECD8"
+    ]
+  },
+  "main/GameGOBJ/GameGOBJ_2": {
+    "merge_data/d_004A49F8": [
+      "D_004A49F8"
+    ],
+    "merge_data/d_004A4A08": [
+      "D_004A4A08"
+    ]
+  },
+  "main/NIEvent/NIEvent": {
+    "merge_data/d_004A7168": [
+      "D_004A7168"
+    ],
+    "merge_data/d_004A7178": [
+      "D_004A7178"
+    ]
+  },
+  "main/ska/ska_3": {
+    "merge_data/d_004BCF88": [
+      "D_004BCF88"
+    ],
+    "merge_data/d_004BCF98": [
+      "D_004BCF98"
+    ]
+  },
+  "main/materialProperties/materialProperties_2": {
+    "merge_data/d_004BEC78": [
+      "D_004BEC78"
+    ],
+    "merge_data/d_004BEC88": [
+      "D_004BEC88"
+    ]
+  },
+  "main/NetObjectMgr/NetObjectMgr_2": {
+    "merge_data/d_004BFB88": [
+      "D_004BFB88"
+    ],
+    "merge_data/d_004BFB98": [
+      "D_004BFB98"
+    ],
+    "merge_data/d_004BFBA8": [
+      "D_004BFBA8"
+    ]
+  },
+  "main/NetObjectMgr/NetObjectMgr_3": {
+    "merge_data/d_004BFB48": [
+      "D_004BFB48"
+    ],
+    "merge_data/d_004BFB58": [
+      "D_004BFB58"
+    ],
+    "merge_data/d_004BFB68": [
+      "D_004BFB68"
+    ],
+    "merge_data/d_004BFB78": [
+      "D_004BFB78"
+    ]
+  },
+  "Libs/SFOLib/Source/GenInfoObject_8": {
+    "merge_data/d_00497580": [
+      "dat_00497580"
+    ],
+    "merge_data/d_00497588": [
+      "dat_00497588"
+    ]
   }
 }

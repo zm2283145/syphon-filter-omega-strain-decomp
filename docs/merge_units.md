@@ -120,6 +120,27 @@ per-owner build specifications and separate comparison/link sections. See
 The ordinary adjacent-data path is unchanged. Existing section-aware owners
 can participate in later merges even without passing the flag again.
 
+With `--section-aware`, the placement evidence is read more tolerantly; every
+candidate still has to reproduce the retail code and data bytes:
+
+- A group whose data subsegments are adjacent is first checked with its data
+  concatenated, as before. If that gives `code differs` or a data mismatch, the
+  same object is checked again with every data section placed at its own retail
+  address. The compiler may emit the blocks' data in another order, or with
+  other gaps, than the retail subsegments. For example, `GenInfoObject` blocks
+  reference their `dat_` statics in the opposite order to the retail layout.
+- `dat_<ADDR>` statics count as retail symbols at `<ADDR>`. Their names are the
+  project's convention for a static at that address.
+- Without a retail symbol, a section is placed only from relocation-derived
+  addresses that put it inside the group's own retail data. Relocation pairs that
+  point elsewhere are ignored. These come from a mismatching HI16/LO16 pairing or
+  from code that does not match yet. Symbol addresses still win over relocation
+  evidence, and two in-range candidates still reject the candidate.
+- A section that spans consecutive data subsegments of one kind joins them into
+  one piece. EE-GCC emits one `.rodata` per file, so retail splits it only where
+  the subsegments were cut. The real merge folds the later subsegments into the
+  piece's `merge_data/d_<VRAM>` subsegment in `splat.yaml`.
+
 Always regenerate configuration, rebuild the complete executable, and check
 the data report after applying a merge. A candidate's exact linked bytes are
 necessary but do not alone prove that objdiff describes all data correctly.

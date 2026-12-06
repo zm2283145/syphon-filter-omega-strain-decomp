@@ -1598,6 +1598,87 @@ def first_error(err):
 
 
 
+def static_hint(name):
+    """dat_<ADDR>: the project's name for a static data object at its retail address."""
+    m = re.fullmatch(r"dat_([0-9A-F]{8})", name or "")
+    return int(m.group(1), 16) if m else None
+
+
+def infer_layout(blob, specs, address, references=None):
+    """section_data.infer_pieces, tolerant of noisy evidence; the caller byte-checks the result.
+
+    specs: the group's data subsegments in order, each with its segment index.
+    A section's base comes from its retail symbols (also dat_<ADDR> statics) or,
+    without any, from the code/data references that place it inside the group's
+    retail data; references that point elsewhere (pairs of a mismatching HI16/LO16)
+    are ignored. A section that spans consecutive subsegments of one kind joins
+    them into one piece; its "parts" lists the joined subsegments' starts."""
+    import data_obj
+    secs, data = section_data.data_sections(blob)
+    symbols = data_obj.symbols(blob, secs)
+    parent = list(range(len(specs)))
+
+    def find(i):
+        while parent[i] != i:
+            i = parent[i]
+        return i
+
+    def owner(start, size):
+        """(first, last) spec indices of the shortest run of consecutive same-kind specs holding it"""
+        for i, p in enumerate(specs):
+            if not p["start"] <= start < p["start"] + p["size"]:
+                continue
+            j = i
+            while start + size > specs[j]["start"] + specs[j]["size"]:
+                if (j + 1 >= len(specs) or specs[j + 1]["index"] != specs[j]["index"] + 1
+                        or specs[j + 1]["kind"] != p["kind"]):
+                    return None
+                j += 1
+            return i, j
+        return None
+
+    placed = []
+    for sec in data:
+        named = [(s[1], address(s[1]) if address(s[1]) is not None else static_hint(s[1]), s[2])
+                 for s in symbols if s[-1] == sec[0] and s[4] != 3 and s[1]]
+        known = [(n, a, o) for n, a, o in named if a is not None]
+        bases = {a - o for _, a, o in known}
+        if not bases:
+            bases = {b for b in (references or {}).get(sec[0], set()) if owner(b, sec[5])}
+        if len(bases) != 1:
+            raise ValueError(f"data section {sec[0]} ({sec[2]}) lacks a unique retail anchor")
+        start = bases.pop()
+        run = owner(start, sec[5])
+        if run is None:
+            raise ValueError(f"data section {sec[0]} does not fit one owned retail range")
+        for j in range(run[0] + 1, run[1] + 1):
+            parent[find(j)] = find(run[0])
+        anchors = [n for n, _, _ in known] or [n for n, _, _ in named]
+        placed.append((sec, start, run[0], sorted(anchors)[0] if anchors else f"section:{sec[0]}:{sec[2]}"))
+    out, root_piece = [], {}
+    for i, p in enumerate(specs):
+        r = find(i)
+        if r in root_piece:
+            piece = root_piece[r]
+            piece["size"] += p["size"]
+            piece["parts"].append(p["start"])
+            continue
+        piece = dict(name=p["name"], start=p["start"], size=p["size"], kind=p["kind"],
+                     anchors=[], parts=[p["start"]])
+        root_piece[r] = piece
+        out.append(piece)
+    expected = {}
+    for sec, start, first, anchor in placed:
+        root_piece[find(first)]["anchors"].append(anchor)
+        expected[sec[0]] = start
+    if any(not p["anchors"] for p in out):
+        raise ValueError("an owned retail range has no compiler-emitted data")
+    for piece, members, offsets, _ in section_data.select_sections(blob, out):
+        if any(offsets[i] != expected[i] for i in members):
+            raise ValueError(f"section order/alignment differs for {piece['name']}")
+    return out
+
+
 class Checker:
     def __init__(self, segs, end_off, section_aware=False):
         import check_match as cm
@@ -1692,84 +1773,102 @@ class Checker:
                 return "data without a data subsegment"
             separated = (any(self.segs[i][2] in self.section_layouts for i in text_idx)
                          or self.section_aware and any(b != a + 1 for a, b in zip(pieces, pieces[1:])))
-            layout = None
-            if separated:
-                specs = [dict(name=self.segs[p][2], start=self.segs[p][0] + BASE,
-                              size=self.nxt(p) - self.segs[p][0], kind=self.segs[p][1])
-                         for p in pieces]
-                try:
-                    with open(obj, "rb") as fh:
-                        references = self.cm.data_addresses(ELFFile(fh), self.rom, self.names)
-                    layout = section_data.infer_pieces(Path(obj).read_bytes(), specs, self.addr_of, references)
-                    selected = section_data.select_sections(Path(obj).read_bytes(), layout)
-                except ValueError as exc:
-                    return "section layout: " + str(exc)
-                renamed = section_data.rename_sections(
-                    Path(obj).read_bytes(),
-                    {i: f".merge_data.{i}" for _, members, _, _ in selected for i in members})
-                Path(obj).write_bytes(renamed)
-            tend = self.nxt(text_idx[-1]) + BASE
-            lines = ["SECTIONS\n{", f"    _gp = {self.gp:#x};"]
-            for n in undef:
-                a = self.addr_of(n)
-                if a is not None:  # else only used by discarded sections, or the link fails
-                    lines.append(f"    \"{n}\" = {a:#x};")  # quoted: C++ names may hold any character
-            for name, address in sorted(forced_aliases.items()):
-                lines.append(f'    "{name}" = {address:#x};')
-            lines.append(f"    .text {start:#x} : {{ *(.text*) }}")
-            pstart = pend = None
-            if layout is not None:
-                for piece, members, _, _ in selected:
-                    lines.append(f"    {section_data.section_name(piece)} {piece['start']:#x} : "
-                                 f"{{ *({' '.join(f'.merge_data.{i}' for i in members)}) }}")
-            elif pieces:
-                pstart = self.segs[pieces[0]][0] + BASE
-                pend = self.nxt(pieces[-1]) + BASE
-                lines.append(f"    .dat {pstart:#x} : {{ *(.data* .rodata* .sdata*) }}")
-            lines += ["    /DISCARD/ : { *(*) }", "}"]
-            script = obj + ".ld"
-            Path(script).write_text("\n".join(lines) + "\n")
-            elf = obj + ".elf"
-            r = subprocess.run([self.ld, "-EL", "-T", script, "-o", elf, obj, "--no-check-sections"],
-                               capture_output=True, text=True)
-            if r.returncode:
-                return "link: " + " | ".join((r.stdout + r.stderr).strip().splitlines()[-3:])
-            with open(elf, "rb") as fh:
-                e = ELFFile(fh)
-                t = e.get_section_by_name(".text")
-                code = t.data() if t is not None else b""
-                d = e.get_section_by_name(".dat")
-                dat = d.data() if d is not None else b""
-                separate_data = [(piece, e.get_section_by_name(section_data.section_name(piece)).data())
-                                 for piece in layout] if layout is not None else []
-            end = start + len(code)
-            if end > tend:
-                return f"code {len(code):#x} bytes longer than the units ({tend - start:#x})"
-            nstart = tend
-            nalign = next(a for a in (16, 8, 4) if nstart % a == 0) if nstart != self.end_off + BASE else 4
-            if (end + nalign - 1) // nalign * nalign < nstart or any(self.rom[end - BASE:tend - BASE]):
-                return f"code {len(code):#x} bytes shorter than the units ({tend - start:#x})"
-            rom = self.rom[start - BASE:end - BASE]
-            if code != rom:
-                k = next(i for i in range(len(code)) if code[i] != rom[i])
-                return f"code differs at {start + k:08X}"
-            if layout is not None:
-                for piece, dat in separate_data:
-                    if (len(dat) + 3) // 4 * 4 != piece["size"]:
-                        return f"data size differs for {piece['name']}"
-                    begin = piece["start"] - BASE
-                    if dat != self.rom[begin:begin + len(dat)] or any(
-                            self.rom[begin + len(dat):begin + piece["size"]]):
-                        return f"data differs at {piece['start']:08X}"
-                self.checked_layouts[(tuple(text_idx), kind)] = layout
-            elif pieces:
-                if (len(dat) + 3) // 4 * 4 != pend - pstart:
-                    return f"data {len(dat):#x} bytes vs data subsegments {pend - pstart:#x}"
-                rd = self.rom[pstart - BASE:pstart - BASE + len(dat)]
-                if dat != rd:
-                    k = next(i for i in range(len(dat)) if dat[i] != rd[i])
-                    return f"data differs at {pstart + k:08X}"
-            return None
+            # concatenated data may still be placed piece by piece: the compiler can emit
+            # the blocks' data in another order, or with other gaps, than the retail pieces
+            modes = [separated] + ([True] if not separated and self.section_aware and len(pieces) > 1 else [])
+            raw = Path(obj).read_bytes()
+            first_why = None
+
+            def place(separated):
+                nonlocal script, elf
+                layout = None
+                if separated:
+                    specs = [dict(name=self.segs[p][2], start=self.segs[p][0] + BASE,
+                                  size=self.nxt(p) - self.segs[p][0], kind=self.segs[p][1], index=p)
+                             for p in pieces]
+                    try:
+                        with open(obj, "rb") as fh:
+                            references = self.cm.data_addresses(ELFFile(fh), self.rom, self.names)
+                        layout = infer_layout(Path(obj).read_bytes(), specs, self.addr_of, references)
+                        selected = section_data.select_sections(Path(obj).read_bytes(), layout)
+                    except ValueError as exc:
+                        return "section layout: " + str(exc)
+                    renamed = section_data.rename_sections(
+                        Path(obj).read_bytes(),
+                        {i: f".merge_data.{i}" for _, members, _, _ in selected for i in members})
+                    Path(obj).write_bytes(renamed)
+                tend = self.nxt(text_idx[-1]) + BASE
+                lines = ["SECTIONS\n{", f"    _gp = {self.gp:#x};"]
+                for n in undef:
+                    a = self.addr_of(n)
+                    if a is not None:  # else only used by discarded sections, or the link fails
+                        lines.append(f"    \"{n}\" = {a:#x};")  # quoted: C++ names may hold any character
+                for name, address in sorted(forced_aliases.items()):
+                    lines.append(f'    "{name}" = {address:#x};')
+                lines.append(f"    .text {start:#x} : {{ *(.text*) }}")
+                pstart = pend = None
+                if layout is not None:
+                    for piece, members, _, _ in selected:
+                        lines.append(f"    {section_data.section_name(piece)} {piece['start']:#x} : "
+                                     f"{{ *({' '.join(f'.merge_data.{i}' for i in members)}) }}")
+                elif pieces:
+                    pstart = self.segs[pieces[0]][0] + BASE
+                    pend = self.nxt(pieces[-1]) + BASE
+                    lines.append(f"    .dat {pstart:#x} : {{ *(.data* .rodata* .sdata*) }}")
+                lines += ["    /DISCARD/ : { *(*) }", "}"]
+                script = obj + ".ld"
+                Path(script).write_text("\n".join(lines) + "\n")
+                elf = obj + ".elf"
+                r = subprocess.run([self.ld, "-EL", "-T", script, "-o", elf, obj, "--no-check-sections"],
+                                   capture_output=True, text=True)
+                if r.returncode:
+                    return "link: " + " | ".join((r.stdout + r.stderr).strip().splitlines()[-3:])
+                with open(elf, "rb") as fh:
+                    e = ELFFile(fh)
+                    t = e.get_section_by_name(".text")
+                    code = t.data() if t is not None else b""
+                    d = e.get_section_by_name(".dat")
+                    dat = d.data() if d is not None else b""
+                    separate_data = [(piece, e.get_section_by_name(section_data.section_name(piece)).data())
+                                     for piece in layout] if layout is not None else []
+                end = start + len(code)
+                if end > tend:
+                    return f"code {len(code):#x} bytes longer than the units ({tend - start:#x})"
+                nstart = tend
+                nalign = next(a for a in (16, 8, 4) if nstart % a == 0) if nstart != self.end_off + BASE else 4
+                if (end + nalign - 1) // nalign * nalign < nstart or any(self.rom[end - BASE:tend - BASE]):
+                    return f"code {len(code):#x} bytes shorter than the units ({tend - start:#x})"
+                rom = self.rom[start - BASE:end - BASE]
+                if code != rom:
+                    k = next(i for i in range(len(code)) if code[i] != rom[i])
+                    return f"code differs at {start + k:08X}"
+                if layout is not None:
+                    for piece, dat in separate_data:
+                        if (len(dat) + 3) // 4 * 4 != piece["size"]:
+                            return f"data size differs for {piece['name']}"
+                        begin = piece["start"] - BASE
+                        if dat != self.rom[begin:begin + len(dat)] or any(
+                                self.rom[begin + len(dat):begin + piece["size"]]):
+                            return f"data differs at {piece['start']:08X}"
+                    self.checked_layouts[(tuple(text_idx), kind)] = layout
+                elif pieces:
+                    if (len(dat) + 3) // 4 * 4 != pend - pstart:
+                        return f"data {len(dat):#x} bytes vs data subsegments {pend - pstart:#x}"
+                    rd = self.rom[pstart - BASE:pstart - BASE + len(dat)]
+                    if dat != rd:
+                        k = next(i for i in range(len(dat)) if dat[i] != rd[i])
+                        return f"data differs at {pstart + k:08X}"
+                return None
+
+            for separated in modes:
+                Path(obj).write_bytes(raw)
+                why = place(separated)
+                if why is None:
+                    return None
+                first_why = first_why or why
+                if not why.startswith(("code differs", "data")):
+                    break
+            return first_why
         finally:
             if not os.environ.get("MERGE_UNITS_KEEP"):
                 for p in (src, obj, script, elf):
@@ -1964,7 +2063,7 @@ def main():
         bymod.setdefault(m, []).extend(groups)
     rename, drop, new_files, ovr = {}, set(), {}, {}
     old_files = []
-    piece_names, new_layouts = {}, {}
+    piece_names, new_layouts, folded = {}, {}, {}
     for m, groups in bymod.items():
         names = name_groups(m, groups, segs)
         for g in groups:
@@ -1978,6 +2077,8 @@ def main():
                 for piece in layout:
                     alias = f"merge_data/d_{piece['start']:08X}"
                     piece_names[piece["start"] - BASE] = alias
+                    for part in piece.get("parts", [])[1:]:
+                        folded[part - BASE] = alias
                     new_layouts[new][alias] = piece["anchors"]
             if len(members) == 1:
                 # a lone unit renamed to a part file: a merged file keeps its text, a
@@ -2010,6 +2111,11 @@ def main():
     out = []
     for s in segs:
         start, t, n, comments = s
+        if start in folded and t in PIECE_TYPES:
+            # a later subsegment of a piece whose data section spans several: one subsegment now
+            assert out and out[-1][2] == folded[start], (hex(start), out[-1])
+            out[-1][3] += comments
+            continue
         if start in piece_names and t in PIECE_TYPES:
             out.append([start, t, piece_names[start], list(comments)])
         elif n in rename:

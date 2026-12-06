@@ -1,5 +1,5 @@
 /*
- * main/human: 3 files, 001BF9E0-001BFAD0
+ * SFOGame/Source/Loader: 4 files, 001BF9E0-001BFBB0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -44,6 +44,7 @@ void std_vector_deleter_cTargetZRotationStackSlot_clear(PtrVec* v) {
 void std_vector_deleter_tItem_clear(PtrVec* v) {
     v->count = 0;
 }
+static inline void merge_flush_func_001BF9E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BF9E0 */
 
@@ -55,6 +56,7 @@ void std_vector_deleter_tItem_clear(PtrVec* v) {
 /* Destroy a vector through its allocator, optionally delete. */
 extern "C" { char D_0049ECD8[] = "allocator.hh"; }
 DEFINE_VECTOR_RELEASE_DTOR(std_vector_deleter_cSkaSliderValue_dtor, std_vector_deleter_cSkaSliderValue_clear, opDelete_cSkaSliderValueP_int_bool_charP_etc, D_0049ECD8)
+static inline void merge_flush_func_001BFA50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BFA50 */
 
@@ -65,5 +67,18 @@ DEFINE_VECTOR_RELEASE_DTOR(std_vector_deleter_cSkaSliderValue_dtor, std_vector_d
 
 /* Destroy and free an allocation under the allocator guard. */
 DEFINE_GUARDED_DESTROY_RELEASE(opDelete_cSkaSliderValueP_int_bool_charP_etc, cSplinedMotion_Scalar0To1_dtor)
+static inline void merge_flush_func_001BFAD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BFAD0 */
+
+/* merge_units: begin human_1BFBB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_destroy_dtor.h"
+extern "C" { char D_0049ECC8[] = "allocator.hh"; }
+
+/* Destroy a vector: destroy elements, free the buffer, optionally delete. */
+DEFINE_VECTOR_DESTROY_DTOR(std_vector_deleter_cSkaSwitchValue_dtor, std_vector_deleter_cSkaSwitchValue_clear)
+static inline void merge_flush_human_1BFBB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end human_1BFBB0 */

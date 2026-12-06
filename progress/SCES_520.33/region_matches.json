@@ -1075,6 +1075,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "sceNetcnfifSetup",
+   "symbol": "sceNetcnfifSetup",
+   "unit": "lib/func_0027C328",
+   "region_address": "0x0027BD88",
+   "us_address": "0x0027C328",
+   "size": 192,
+   "carry_status": "absent"
+  },
+  {
    "name": "sceNetcnfifInit",
    "symbol": "sceNetcnfifInit",
    "unit": "lib/func_0027C3D0",
@@ -1100,6 +1109,24 @@
    "us_address": "0x0027C4D8",
    "size": 92,
    "carry_status": "absent"
+  },
+  {
+   "name": "sceNetcnfifSync",
+   "symbol": "sceNetcnfifSync",
+   "unit": "main/func_0027C538",
+   "region_address": "0x0027BFB0",
+   "us_address": "0x0027C538",
+   "size": 20,
+   "carry_status": "unplaced"
+  },
+  {
+   "name": "sceNetcnfifCheck",
+   "symbol": "sceNetcnfifCheck",
+   "unit": "main/func_0027C540",
+   "region_address": "0x0027BFC8",
+   "us_address": "0x0027C540",
+   "size": 24,
+   "carry_status": "unplaced"
   },
   {
    "name": "sceNetcnfifGetResult",
@@ -1315,6 +1342,15 @@
    "region_address": "0x0027CE18",
    "us_address": "0x0027D3A8",
    "size": 148,
+   "carry_status": "absent"
+  },
+  {
+   "name": "sce_sync",
+   "symbol": "sce_sync",
+   "unit": "lib/func_0027D438",
+   "region_address": "0x0027CEB0",
+   "us_address": "0x0027D438",
+   "size": 156,
    "carry_status": "absent"
   },
   {
@@ -2368,6 +2404,15 @@
    "region_address": "0x002C7328",
    "us_address": "0x002BC868",
    "size": 172,
+   "carry_status": "absent"
+  },
+  {
+   "name": "my_open",
+   "symbol": "my_open",
+   "unit": "lib/func_002BC960",
+   "region_address": "0x002C7428",
+   "us_address": "0x002BC960",
+   "size": 216,
    "carry_status": "absent"
   },
   {
@@ -4147,6 +4192,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "Libs/SFOLib/Source/GobjMan_4",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/HeadSet",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -5118,6 +5169,12 @@
    "size": 120
   },
   {
+   "symbol": "__dt__5AiMsgFv",
+   "unit": "SFOGame/Source/taser_4",
+   "region_address": "0x0014AF80",
+   "size": 96
+  },
+  {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/taser_6",
    "region_address": "0x0012F7A0",
@@ -5214,6 +5271,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 458,
- "bytes": 316656
+ "count": 463,
+ "bytes": 317264
 }

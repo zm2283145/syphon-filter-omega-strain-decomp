@@ -473,8 +473,13 @@ def gcc_region_command(argv, unit, serial, out):
     src, cc = argv[sep - 1], argv[sep + 1:]
     ov = region_compiler_overrides(serial).get(unit)
     if ov:
-        exe = next(i for i, a in enumerate(cc) if Path(a).name.lower() in ("ee-gcc", "ee-gcc.exe"))
+        exe = next((i for i, a in enumerate(cc) if Path(a).name.lower() in ("ee-gcc", "ee-gcc.exe")), None)
         d = ROOT / ".tools" / "eegcc" / ov["compiler"] / "bin"
+        if exe is None:
+            # The US build compiles this unit with MWCC through the alignment wrapper, the region
+            # built it with EE-GCC (netcnfif's sceNetcnfifSync): run the region compiler directly.
+            return ([str(d / "ee-gcc")] + shlex.split(ov["flags"]) + [a for a in cc if a.startswith("-I")]
+                    + [REGION_DEFINES[serial], "-o", str(out), src])
         if (d / "ee-gcc").is_file() and os.name != "nt":
             path = [str(d / "ee-gcc")]
         else:

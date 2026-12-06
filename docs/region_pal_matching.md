@@ -138,6 +138,9 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   (0x241480) has the shifted pad block, another dead zone and a mode flag for the left stick,
   and GuiSaveAgentWidget_OnEvent (0x371AA0) is the PAL memory card dialogue flow. Korean
   stays 565.
+* Round pal6 (claude-pal-2): 463 (+5), the ee-gcc 2.96 SDK units: sce_sync (0x27CEB0),
+  sceNetcnfifSync (0x27BFB0), sceNetcnfifCheck (0x27BFC8), my_open (0x2C7428) and
+  sceNetcnfifSetup (0x27BD88). See "EE-GCC 2.96 translation units" below.
 * 8 more functions match with unchanged US code. The carry-over missed them because their
   relocations point at different PAL addresses (`unchanged_code`). Static initializers
   (`__sinit_*`) are counted when their data references resolve by content
@@ -203,6 +206,20 @@ After `ninja -t clean`, `ninja report` needs the target objects again
 * **Quit requests** (pal5): PAL latches cDME's quit request (`D_pal_0057D440`, see
   cDME_DoQuit in GuiGameOptions_11.c); cMachine_NextFrame expands that inline for a lost
   host (`HOST_LOST_NET`, `HOST_ABORT_M`) where US pushes a message box.
+* **EE-GCC 2.96 translation units** (pal6): the SDK 3.0 archives on the build PC give the
+  original file layout (`netcnfif.a`: `netcnfif.o` Setup..Term, `rpc.o` sce_cbfunc,
+  sce_create_sema, sce_delete_sema, sce_call_rpc, sce_sync; `netifmc2.a` `userdef.o`:
+  initialize_mc2_socket, create_mc2_socket, delete_mc2_socket, my_open, ...). ee-gcc 2.96
+  fills delay slots differently when the callee was **defined earlier in the same
+  translation unit**: sce_sync gets PAL's `beq` (not `beql`) only with sce_delete_sema
+  defined before it, my_open gets PAL's `beql` only with delete_mc2_socket defined before it.
+  The PAL sources of these two units therefore define that callee first (`#ifdef SFO_PAL`,
+  same body as the callee's own unit; the checker verifies the copy against the same PAL
+  address). sceNetcnfifSync/Check are 2.96 code in PAL (frame + sibling `j sce_sync`), so
+  their units are in `compiler_overrides.json`; `region_match.py` now also handles a listed
+  unit that the US build compiles with MWCC through the alignment wrapper.
+  sceNetcnfifSetup's PAL delay loop is the plain `i = 0x10000; while (i--);`: 2.96 steps it
+  by 4 and the assembler pads the short loop with nops (the US source spells the nops out).
 * **Address CSE** (pal4): when one member is read and written (or read several times around
   calls) through the same struct view, MWCC keeps the member's address in a callee-saved
   register; PAL reloads from the object. Reading through a second view of the same object
@@ -244,12 +261,12 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   this destructor, 0x375530 and 0x46BBC0, both carried by GuiObjectives_dtor_2 and
   GuiMapScreen_dtor_void; US has three); the two string-compare template copies of
   GuiOnlineOfflineSelect_3 (no copy inside the PAL unit 0x2A3390-0x2A3F50).
-* sceNetcnfifSync/Check are `j sce_sync` and wait for sce_sync; dmaIOP waits for the PAL
-  libezctl data layout.
+* dmaIOP waits for the PAL libezctl data layout.
 * **SDK library versions**: the PAL libezcnf/libezctl (ezNetCnf*/ezNetCtl*, 14 functions)
   are a different SDK release (other function sizes and an extra function); no cheap match.
-  sceNetcnfifSetup, LoadEntryAuto, sce_sync and my_open (gcc 2.96) are near misses:
-  sce_sync and my_open differ only in one `beq`/`beql` choice, in opposite directions.
+  sceNetcnfifLoadEntryAuto (gcc 2.96) is a register-allocation near miss: PAL keeps `match`
+  in a register and `mode` on the stack, ours the reverse (20 bytes shorter); the US
+  devices and earlier definitions in the unit do not change it.
 * About 260 remaining functions differ in length or control flow. `classify` and `diff`
   show them, ranked by how many lines differ.
 
@@ -445,6 +462,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `SFOGame/Source/taser_15`: cAirTaser_UpdateShock 0x00263EE0
 - `SFOGame/Source/taser_3`: cAirTaser_Release 0x002636D0
 - `SFOGame/Source/taser_9`: cAirTaser_UpdateShot 0x00265270
+- `lib/func_0027C328`: sceNetcnfifSetup 0x0027BD88
 - `lib/func_0027C3D0`: sceNetcnfifInit 0x0027BE48
 - `lib/func_0027C410`: sceNetcnfifCreateCallbackThread 0x0027BE88
 - `lib/func_0027C4D8`: sceNetcnfifDeleteCallbackThread 0x0027BF50
@@ -470,10 +488,14 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `lib/func_0027D2F8`: sce_create_sema 0x0027CD68
 - `lib/func_0027D350`: sce_delete_sema 0x0027CDC0
 - `lib/func_0027D3A8`: sce_call_rpc 0x0027CE18
+- `lib/func_0027D438`: sce_sync 0x0027CEB0
 - `lib/func_002BC828`: initialize_mc2_socket 0x002C72E8
 - `lib/func_002BC868`: create_mc2_socket 0x002C7328
+- `lib/func_002BC960`: my_open 0x002C7428
 - `lib/func_002BCA38`: my_read 0x002C7500
 - `lib/libnet/libnet_34BCE0`: sceBInetGetVersionStringPtr 0x00326B98
+- `main/func_0027C538`: sceNetcnfifSync 0x0027BFB0
+- `main/func_0027C540`: sceNetcnfifCheck 0x0027BFC8
 - `main/GuiKeyboard/GuiKeyboard`: GuiKeyboard_dtor_2 0x0032FC10
 - `main/GuiKeyboard/GuiKeyboard_2`: ConcreteWidgetClassRep_GuiKeyboard_Create 0x00334040
 - `main/gameFrontEnd/gameFrontEnd_2`: FrontEnd_SetLoadingScreen 0x002A41B0, FrontEnd_StopSplashThread 0x002A4650, FrontEnd_StartSplashThread 0x002A4770

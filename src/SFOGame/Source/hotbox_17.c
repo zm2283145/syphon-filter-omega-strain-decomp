@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00171B30 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -104,6 +105,13 @@ int** std_vector_pod_int_data(PtrVec* v);
 extern unsigned char D_005721C0;
 extern unsigned char g_IsMultiplayer;
 extern char D_004DAF10[];
+#if REGION_KOR
+/* Korean: the item array pointer is read through its address (the address is hoisted out of the loop). */
+static inline int** DataP_1C90(PtrVec* v) { return (int**)&v->data; }
+#define ITEM_1C90(self, i) ((*DataP_1C90(&(self)->items))[i])
+#else
+#define ITEM_1C90(self, i) ((self)->items.data[i])
+#endif
 static inline unsigned char IsLocal_1C90(void) { unsigned char v; if (g_IsMultiplayer) v = D_005721C0; else v = 1; return v; }
 static inline Leaf_1C90* First_1C90(PtrVec* v) { return cArray_cGameGOBJPtr_Size(v) ? (Leaf_1C90*)*cArray_cGameGOBJPtr_opIndex(v, 0) : 0; }
 #pragma push
@@ -119,10 +127,10 @@ int cHotbox_HandleInteract(Obj_1C90* self, int arg)
         cGOBJTriggerEventMsg_ctor(&m, 4, self->f94, arg, self);
         if (g_IsMultiplayer) {
             int owned = 0;
-            if (self->f94 == -1 && ((Item_1C90*)self->items.data[i])->f49 == 0xE) {
+            if (self->f94 == -1 && ((Item_1C90*)ITEM_1C90(self, i))->f49 == 0xE) {
                 Item_1C90* it = (Item_1C90*)(*std_vector_pod_int_data(&self->items))[i];
                 if (First_1C90(&it->f98)) {
-                    Item_1C90* it2 = (Item_1C90*)self->items.data[i];
+                    Item_1C90* it2 = (Item_1C90*)ITEM_1C90(self, i);
                     owned = First_1C90(&it2->f98)->f68 == 3;
                 }
             }
@@ -131,7 +139,7 @@ int cHotbox_HandleInteract(Obj_1C90* self, int arg)
             else
                 m.kind = IsLocal_1C90() ? 1 : 2;
         }
-        QueueMessage_cMessageR_cSystemP_int(&m, (void*)self->items.data[i], 0);
+        QueueMessage_cMessageR_cSystemP_int(&m, (void*)ITEM_1C90(self, i), 0);
         m.vt = D_004DAF10;
         cMessage_dtor(&m, 0);
     }

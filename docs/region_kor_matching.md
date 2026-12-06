@@ -274,6 +274,30 @@ matches, but a data relocation target differs); `mismatch`.
   * **Manifest note.** `include/region_kor_names.h` is a new file and, like `include/region.h`, is copied rather than produced
     by the hunks; the per-block pragma guards carry a block-name comment so each hunk is unique.
 
+* **Round 10 (claude-kor-2): container accessors (565 -> 589).**
+  * **Hoisted data-pointer address.** In about 40 functions whose PAL code equals US, the Korean code is 8 to 0x14 bytes
+    longer: before a loop it computes the address of an array's data pointer (`addiu $sN, obj, off`) and reads the pointer
+    through that register on every pass, where US reads `off(obj)` directly. The Korean accessor is an inline that takes
+    the embedded container object (`{x0, count, data}` at `off - 8`, or a list `{n, head}`) and reads the pointer through a
+    reference (C++ `T*& Data() { return data; }`) or its address (C `T** DataP(Arr* a) { return &a->data; }`); it is
+    called as `Data((Arr*)&obj->member)`. MWCC then keeps `obj + off` as a value and hoists it out of the loop. An accessor
+    on the outer object pointer does not do this. Each site is a `#if REGION_KOR` accessor plus a macro that expands to the
+    plain member access elsewhere, so US and PAL text is unchanged after preprocessing.
+  * **Loop variables.** Where the loop counter (or count) then lands in another register than in the Korean code, the
+    Korean loop has its own block-scope variables (`for (int j ...)`, `{ int m; int j; ... }`) instead of reusing the
+    function-level ones (`cSkeleton_CreateBones`, `cAgentData_Reset`, `cTerrain_InitializeActivation_cPopulationR`,
+    `ClassDef_exportFields`).
+  * **Matched:** `cSkeleton_CreateBones`, `cScriptInterpreter_Reset` (vector `back()` and list `front()`),
+    `cScriptInterpreter_exportData`, `cScriptInterpreter_callScheduledFunction`, `EnumDef_exportData`,
+    `ClassDef_exportFields`, `MemberFunc_ctor`, `GuiRatings_onAdd`, `GuiCanvas_ProcessInput_cJoystickR` and
+    `GuiCanvas_NextFrame` (list `front()`), `GuiArrayWidget_onRender`, `cHotbox_HandleInteract`, `cHud_SetScope`,
+    `cAgentData_Reset`, `cAgentData_GetRequirements`, `cInteractGOBJ_HandleMessage`, `cPathedGOBJ_HandleMessage`,
+    `cNIEventBase_NumChildrenActive`, `cNIEventBase_GetFirstVUM`, `cNIEventFXTrack_Init`, `cNetMsgThrottle_NextFrame`,
+    `cTerrain_AddActivation`, `cTerrain_InitializeActivation_cPopulationR` and `_cArrayP`.
+  * **Same family, still open** (right length, two registers swapped between the hoisted address and another temporary):
+    `cBaseObjList_Purge`, `GuiMissionList_UpdateSelectList`, `cScriptInterpreter_SymbolTable_dtor`,
+    `cScriptInterpreter_removeString` (also `i <= n`), `cNIEventFloatTrack_Init_cPopulationR` (one `nop`).
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
@@ -311,7 +335,7 @@ matches, but a data relocation target differs); `mismatch`.
   GuiEndGameObjectives registration; the mapping is suspect.
 * `GuiOnlineConnect_IsRetryableError`: the carried Korean address is inside another
   function.
-* Register swaps: `EnumDef_exportData`, `ClassDef_exportFields`, `cBaseObjList_Purge`.
+* Register swaps: `cBaseObjList_Purge` (see round 10).
 * `cMachine_NextFrame`: the compiled diff does not resolve the unit's relocations, so it
   could not be compared.
 * Misaligned or unresolved: `cMemCard_GetClustersNeeded`, `cMemCard_FileExists`,
@@ -320,7 +344,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-565 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+589 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

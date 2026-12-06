@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00173D00 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -131,6 +132,13 @@ int nGobjManager_LookupGOBJ_cObjectIdR(int* id); /* merge_units */
 #define nGobjManager_LookupGOBJ_cObjectIdR(a0) ((Obj_173D60 *)nGobjManager_LookupGOBJ_cObjectIdR((a0))) /* merge_units */
 
 
+#if REGION_KOR
+/* Korean: the element accessor reads the array's data pointer through its address; the address is hoisted out of the loop. */
+static inline int** DataP_173D60(Vec_173D60* v) { return &v->data; }
+#define DATA_173D60(v) (*DataP_173D60(v))
+#else
+#define DATA_173D60(v) ((v)->data)
+#endif
 void cTerrain_AddActivation(Zm_173D60* self, char* zone, int recurse, char* other)
 {
     int* key = (int*)(zone + 0xC);
@@ -182,7 +190,7 @@ void cTerrain_AddActivation(Zm_173D60* self, char* zone, int recurse, char* othe
     if (recurse) {
         int i;
         for (i = 0; i < self->zones.size; i++) {
-            Obj_173D60* o = nGobjManager_LookupGOBJ_cObjectIdR(&self->zones.data[i]);
+            Obj_173D60* o = nGobjManager_LookupGOBJ_cObjectIdR(&DATA_173D60(&self->zones)[i]);
             if (o && o != (Obj_173D60*)self && o->type == D_004EE780)
                 cTerrain_AddActivation((Zm_173D60*)o, zone, 0, other);
         }
@@ -311,6 +319,13 @@ extern void std_vector_imp_cObjectId_insert(Vec_741B0* v, int* pos, int n, int* 
 #endif /* merge_units */
 #define std_vector_imp_cObjectId_insert(a0, a1, a2, a3) (std_vector_imp_cObjectId_insert((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
+#if REGION_KOR
+/* Korean: the element accessor reads the array's data pointer through its address; the address is hoisted out of the loop. */
+static inline int** DataP_741B0(Vec_741B0* v) { return &v->data; }
+#define DATA_741B0(v) (*DataP_741B0(v))
+#else
+#define DATA_741B0(v) ((v)->data)
+#endif
 void cTerrain_InitializeActivation_cPopulationR_cArrayP(Ter_741B0* self, Strm_741B0* s, Vec_741B0* src)
 {
     int n;
@@ -327,7 +342,7 @@ void cTerrain_InitializeActivation_cPopulationR_cArrayP(Ter_741B0* self, Strm_74
         for (i = 0; i < n; i++) {
             unsigned int v = src->data[i];
             int hi = (v & 0xFF0000) >> 16; int k = (v & 0xFFFF) | (hi << 16);
-            std_vector_imp_cObjectId_insert(&self->keys, self->keys.data + self->keys.size, 1, &k);
+            std_vector_imp_cObjectId_insert(&self->keys, DATA_741B0(&self->keys) + self->keys.size, 1, &k);
         }
     }
 }
@@ -368,6 +383,13 @@ extern void std_vector_imp_cObjectId_insert(Vec_74310* v, int* pos, int n, int* 
 #define std_vector_imp_cObjectId_insert(a0, a1, a2, a3) (std_vector_imp_cObjectId_insert((void *)(a0), (a1), (a2), (a3))) /* merge_units */
 
 
+#if REGION_KOR
+/* Korean: the element accessor reads the array's data pointer through its address; the address is hoisted out of the loop. */
+static inline int** DataP_74310(Vec_74310* v) { return &v->data; }
+#define DATA_74310(v) (*DataP_74310(v))
+#else
+#define DATA_74310(v) ((v)->data)
+#endif
 void cTerrain_InitializeActivation_cPopulationR(Ter_74310* self, Strm_74310* s)
 {
     int n;
@@ -382,6 +404,9 @@ void cTerrain_InitializeActivation_cPopulationR(Ter_74310* self, Strm_74310* s)
     if (n > 0) {
         TmpVec_74310 t;
         int k;
+#if REGION_KOR
+        int j;
+#endif
         std_vector_int_ctor_int_int(&t.v, n, D_0048A138);
         t.live = 1;
         for (i = 0; i < n; i++) {
@@ -389,10 +414,16 @@ void cTerrain_InitializeActivation_cPopulationR(Ter_74310* self, Strm_74310* s)
             *p = *(int*)s->cur; s->cur += 4;
         }
         std_vector_imp_cObjectId_reserve(&self->keys, (int)((unsigned int)self->keys.size + n / 2));
+#if REGION_KOR
+        for (j = 0; j < n; j += 2) {
+            int lo = *std_vector_int_opIndex_uint_2(&t.v, j + 1);
+            k = lo | (*std_vector_int_opIndex_uint_2(&t.v, j) << 16);
+#else
         for (i = 0; i < n; i += 2) {
             int lo = *std_vector_int_opIndex_uint_2(&t.v, i + 1);
             k = lo | (*std_vector_int_opIndex_uint_2(&t.v, i) << 16);
-            std_vector_imp_cObjectId_insert(&self->keys, self->keys.data + self->keys.size, 1, &k);
+#endif
+            std_vector_imp_cObjectId_insert(&self->keys, DATA_74310(&self->keys) + self->keys.size, 1, &k);
         }
         std_vector_imp_dtor_13A040(&t, -1);
     }

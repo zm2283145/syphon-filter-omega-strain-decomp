@@ -4822,7 +4822,216 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiArrayWidget_6.c",
-  "line": 145,
+  "line": 20,
+  "before": [
+   "extern \"C\" {",
+   "int GuiArrayWidget_VisibleToFixedRow(GuiGridWidget* self, unsigned int visibleRow);",
+   "void GuiWidget_onRender(GuiGridWidget* self);",
+   "}",
+   "",
+   "/* Draw visible column backgrounds, row backgrounds and cells before drawing children. */"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */",
+   "struct WidthArr_423670 { int x0; int count; unsigned int* data; };",
+   "static inline unsigned int*& WidthData_423670(WidthArr_423670* v) { return v->data; }",
+   "#define COLW_423670(s) WidthData_423670((WidthArr_423670*)((char*)(s) + 0x60))",
+   "#else",
+   "#define COLW_423670(s) ((s)->columnWidths)",
+   "#endif"
+  ],
+  "after": [
+   "extern \"C\" void GuiArrayWidget_onRender(GuiGridWidget* self)",
+   "{",
+   "    GuiGridRect columnRect;",
+   "    GuiGridRect rowRect;",
+   "    GuiGridRect cellRect;",
+   "    float height = (float)(self->rowHeight * self->visibleRows);"
+  ],
+  "after_new": [
+   "extern \"C\" void GuiArrayWidget_onRender(GuiGridWidget* self)",
+   "{",
+   "    GuiGridRect columnRect;",
+   "    GuiGridRect rowRect;",
+   "    GuiGridRect cellRect;",
+   "    float height = (float)(self->rowHeight * self->visibleRows);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiArrayWidget_6.c",
+  "line": 39,
+  "before": [
+   "    float height = (float)(self->rowHeight * self->visibleRows);",
+   "    float x = self->x;",
+   "    for (unsigned int column = 0; column < self->visibleColumns; ++column) {",
+   "        columnRect.x = x;",
+   "        columnRect.y = self->y;",
+   "        columnRect.width = self->columns == 1 ? self->width :"
+  ],
+  "old": [
+   "            (float)(int)self->columnWidths[column + self->firstColumn];"
+  ],
+  "new": [
+   "            (float)(int)COLW_423670(self)[column + self->firstColumn];"
+  ],
+  "after": [
+   "        columnRect.height = height;",
+   "        if (column + self->firstColumn >= self->columns)",
+   "            break;",
+   "        self->draw_column(column + self->firstColumn, &columnRect);",
+   "        x += (float)(int)self->columnWidths[column + self->firstColumn];",
+   "    }"
+  ],
+  "after_new": [
+   "        columnRect.height = height;",
+   "        if (column + self->firstColumn >= self->columns)",
+   "            break;",
+   "        self->draw_column(column + self->firstColumn, &columnRect);",
+   "        x += (float)(int)COLW_423670(self)[column + self->firstColumn];",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiArrayWidget_6.c",
+  "line": 44,
+  "before": [
+   "        columnRect.width = self->columns == 1 ? self->width :",
+   "            (float)(int)COLW_423670(self)[column + self->firstColumn];",
+   "        columnRect.height = height;",
+   "        if (column + self->firstColumn >= self->columns)",
+   "            break;",
+   "        self->draw_column(column + self->firstColumn, &columnRect);"
+  ],
+  "old": [
+   "        x += (float)(int)self->columnWidths[column + self->firstColumn];"
+  ],
+  "new": [
+   "        x += (float)(int)COLW_423670(self)[column + self->firstColumn];"
+  ],
+  "after": [
+   "    }",
+   "",
+   "    float y = self->y;",
+   "    float width = 0.0f;",
+   "    for (unsigned int column = 0; column < self->visibleColumns; ++column)",
+   "        width += (float)(int)self->columnWidths[column + self->firstColumn];"
+  ],
+  "after_new": [
+   "    }",
+   "",
+   "    float y = self->y;",
+   "    float width = 0.0f;",
+   "    for (unsigned int column = 0; column < self->visibleColumns; ++column)",
+   "        width += (float)(int)COLW_423670(self)[column + self->firstColumn];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiArrayWidget_6.c",
+  "line": 50,
+  "before": [
+   "        x += (float)(int)COLW_423670(self)[column + self->firstColumn];",
+   "    }",
+   "",
+   "    float y = self->y;",
+   "    float width = 0.0f;",
+   "    for (unsigned int column = 0; column < self->visibleColumns; ++column)"
+  ],
+  "old": [
+   "        width += (float)(int)self->columnWidths[column + self->firstColumn];"
+  ],
+  "new": [
+   "        width += (float)(int)COLW_423670(self)[column + self->firstColumn];"
+  ],
+  "after": [
+   "",
+   "    for (unsigned int row = 0; row < self->visibleRows; ++row) {",
+   "        rowRect.x = self->x;",
+   "        rowRect.y = y;",
+   "        rowRect.width = width;",
+   "        rowRect.height = (float)self->rowHeight;"
+  ],
+  "after_new": [
+   "",
+   "    for (unsigned int row = 0; row < self->visibleRows; ++row) {",
+   "        rowRect.x = self->x;",
+   "        rowRect.y = y;",
+   "        rowRect.width = width;",
+   "        rowRect.height = (float)self->rowHeight;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiArrayWidget_6.c",
+  "line": 76,
+  "before": [
+   "    for (unsigned int row = 0; row < self->visibleRows; ++row) {",
+   "        float cellX = self->x;",
+   "        for (unsigned int column = 0; column < self->visibleColumns; ++column) {",
+   "            cellRect.x = cellX;",
+   "            cellRect.y = cellY;",
+   "            cellRect.width = self->columns == 1 ? self->width :"
+  ],
+  "old": [
+   "                (float)(int)self->columnWidths[column + self->firstColumn];"
+  ],
+  "new": [
+   "                (float)(int)COLW_423670(self)[column + self->firstColumn];"
+  ],
+  "after": [
+   "            cellRect.height = (float)self->rowHeight;",
+   "            if (self->fixedViewport) {",
+   "                int mappedRow = GuiArrayWidget_VisibleToFixedRow(self, row);",
+   "                if (mappedRow >= 0)",
+   "                    self->draw_cell(column + self->firstColumn, mappedRow, &cellRect);",
+   "            } else {"
+  ],
+  "after_new": [
+   "            cellRect.height = (float)self->rowHeight;",
+   "            if (self->fixedViewport) {",
+   "                int mappedRow = GuiArrayWidget_VisibleToFixedRow(self, row);",
+   "                if (mappedRow >= 0)",
+   "                    self->draw_cell(column + self->firstColumn, mappedRow, &cellRect);",
+   "            } else {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiArrayWidget_6.c",
+  "line": 85,
+  "before": [
+   "                int mappedRow = GuiArrayWidget_VisibleToFixedRow(self, row);",
+   "                if (mappedRow >= 0)",
+   "                    self->draw_cell(column + self->firstColumn, mappedRow, &cellRect);",
+   "            } else {",
+   "                self->draw_cell(column + self->firstColumn, row + self->firstRow, &cellRect);",
+   "            }"
+  ],
+  "old": [
+   "            cellX += (float)(int)self->columnWidths[column + self->firstColumn];"
+  ],
+  "new": [
+   "            cellX += (float)(int)COLW_423670(self)[column + self->firstColumn];"
+  ],
+  "after": [
+   "        }",
+   "        cellY -= (float)self->rowHeight;",
+   "    }",
+   "    GuiWidget_onRender(self);",
+   "}",
+   ""
+  ],
+  "after_new": [
+   "        }",
+   "        cellY -= (float)self->rowHeight;",
+   "    }",
+   "    GuiWidget_onRender(self);",
+   "}",
+   ""
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiArrayWidget_6.c",
+  "line": 153,
   "before": [
    "}",
    "",
@@ -4852,6 +5061,108 @@
    "        }",
    "        unsigned int column = self->selectedColumn;",
    "        unsigned int row = self->selectedRow;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiArrayWidget_6.c",
+  "line": 390,
+  "before": [
+   "}",
+   "",
+   "/* Let the last column consume remaining width, falling back to its requested size. */",
+   "extern \"C\" void GuiArrayWidget_SetColumnWidth(GuiGridWidget* self, unsigned int column, unsigned int width)",
+   "{",
+   "    if (column < self->columns - 1)"
+  ],
+  "old": [
+   "        self->columnWidths[column] = width;"
+  ],
+  "new": [
+   "        COLW_423670(self)[column] = width;"
+  ],
+  "after": [
+   "    if (column == self->columns - 1) {",
+   "        int remaining = (int)self->width;",
+   "        for (unsigned int previous = 0; previous < self->columns - 1; ++previous)",
+   "            remaining -= GuiArrayWidget_GetColumnWidth(self, previous);",
+   "        self->columnWidths[column] = remaining > 0 ? remaining : width;",
+   "    }"
+  ],
+  "after_new": [
+   "    if (column == self->columns - 1) {",
+   "        int remaining = (int)self->width;",
+   "        for (unsigned int previous = 0; previous < self->columns - 1; ++previous)",
+   "            remaining -= GuiArrayWidget_GetColumnWidth(self, previous);",
+   "        COLW_423670(self)[column] = remaining > 0 ? remaining : width;",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiArrayWidget_6.c",
+  "line": 395,
+  "before": [
+   "    if (column < self->columns - 1)",
+   "        COLW_423670(self)[column] = width;",
+   "    if (column == self->columns - 1) {",
+   "        int remaining = (int)self->width;",
+   "        for (unsigned int previous = 0; previous < self->columns - 1; ++previous)",
+   "            remaining -= GuiArrayWidget_GetColumnWidth(self, previous);"
+  ],
+  "old": [
+   "        self->columnWidths[column] = remaining > 0 ? remaining : width;"
+  ],
+  "new": [
+   "        COLW_423670(self)[column] = remaining > 0 ? remaining : width;"
+  ],
+  "after": [
+   "    }",
+   "}",
+   "",
+   "/* Return a configured column width, or zero beyond the column count. */",
+   "extern \"C\" unsigned int GuiArrayWidget_GetColumnWidth(GuiGridWidget* self, unsigned int column)",
+   "{"
+  ],
+  "after_new": [
+   "    }",
+   "}",
+   "",
+   "/* Return a configured column width, or zero beyond the column count. */",
+   "extern \"C\" unsigned int GuiArrayWidget_GetColumnWidth(GuiGridWidget* self, unsigned int column)",
+   "{"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiArrayWidget_6.c",
+  "line": 404,
+  "before": [
+   "",
+   "/* Return a configured column width, or zero beyond the column count. */",
+   "extern \"C\" unsigned int GuiArrayWidget_GetColumnWidth(GuiGridWidget* self, unsigned int column)",
+   "{",
+   "    if (column >= self->columns)",
+   "        return 0;"
+  ],
+  "old": [
+   "    return self->columnWidths[column];"
+  ],
+  "new": [
+   "    return COLW_423670(self)[column];"
+  ],
+  "after": [
+   "}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00424820 */",
+   "",
+   "/* merge_units: begin func_004249D0 */",
+   "#pragma push /* merge_units */"
+  ],
+  "after_new": [
+   "}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00424820 */",
+   "",
+   "/* merge_units: begin func_004249D0 */",
+   "#pragma push /* merge_units */"
   ]
  },
  {
@@ -4890,7 +5201,255 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiCanvas.c",
-  "line": 1040,
+  "line": 518,
+  "before": [
+   "    short p0A;",
+   "    int p0C;",
+   "    short p10;",
+   "    short count;",
+   "};",
+   "struct Node_415510 { char pad[8]; int value; };"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the focus list's front() reads the head pointer through a reference (its address is hoisted out of the loops). */",
+   "struct L_415510 { int n; Node_415510* head; Node_415510*& Head() { return head; } int front() { return Head()->value; } };",
+   "#define FRONT_415510(w) (((L_415510*)&(w)->count)->front())",
+   "#else",
+   "#define FRONT_415510(w) ((w)->first->value)",
+   "#endif"
+  ],
+  "after": [
+   "struct Pad_415510 { char pad[0x14C]; unsigned int cur; char pad150[8]; unsigned int prev; char pad15C[0x1C0 - 0x15C]; };",
+   "struct W_415510 {",
+   "    VPAD16(p) VPAD8(q) VPAD1(r)",
+   "    virtual void Event(Ev_415510* ev);",
+   "    char pad[0x24];",
+   "    int count;"
+  ],
+  "after_new": [
+   "struct Pad_415510 { char pad[0x14C]; unsigned int cur; char pad150[8]; unsigned int prev; char pad15C[0x1C0 - 0x15C]; };",
+   "struct W_415510 {",
+   "    VPAD16(p) VPAD8(q) VPAD1(r)",
+   "    virtual void Event(Ev_415510* ev);",
+   "    char pad[0x24];",
+   "    int count;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiCanvas.c",
+  "line": 584,
+  "before": [
+   "                ev.a = 0;",
+   "                unsigned int bm = D_004940B0[j];",
+   "                bool rel = !(bm & cur);",
+   "                ev.b = rel;",
+   "                ev.button = D_004940B0[j];",
+   "                ev.count = 0;"
+  ],
+  "old": [
+   "                D_00571FD8 = w->count ? w->first->value : 0;"
+  ],
+  "new": [
+   "                D_00571FD8 = w->count ? FRONT_415510(w) : 0;"
+  ],
+  "after": [
+   "                D_00571FE0[p][j] = 0;",
+   "                D_00572060[p][j] = now;",
+   "                w->Event(&ev);",
+   "            } else if ((m & cur) && (w->mask & m) && w->count && D_00571FD8 == w->first->value) {",
+   "                int e = now - D_00572060[p][j] - 300;",
+   "                if (e >= 0) {"
+  ],
+  "after_new": [
+   "                D_00571FE0[p][j] = 0;",
+   "                D_00572060[p][j] = now;",
+   "                w->Event(&ev);",
+   "            } else if ((m & cur) && (w->mask & m) && w->count && D_00571FD8 == FRONT_415510(w)) {",
+   "                int e = now - D_00572060[p][j] - 300;",
+   "                if (e >= 0) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiCanvas.c",
+  "line": 588,
+  "before": [
+   "                ev.button = D_004940B0[j];",
+   "                ev.count = 0;",
+   "                D_00571FD8 = w->count ? FRONT_415510(w) : 0;",
+   "                D_00571FE0[p][j] = 0;",
+   "                D_00572060[p][j] = now;",
+   "                w->Event(&ev);"
+  ],
+  "old": [
+   "            } else if ((m & cur) && (w->mask & m) && w->count && D_00571FD8 == w->first->value) {"
+  ],
+  "new": [
+   "            } else if ((m & cur) && (w->mask & m) && w->count && D_00571FD8 == FRONT_415510(w)) {"
+  ],
+  "after": [
+   "                int e = now - D_00572060[p][j] - 300;",
+   "                if (e >= 0) {",
+   "                    int c = D_00571FE0[p][j];",
+   "                    int n = c >= 4 ? (e - 600) / 75 + 5 : e / 150 + 1;",
+   "                    if (c < n) {",
+   "                        Ev_415510 ev;"
+  ],
+  "after_new": [
+   "                int e = now - D_00572060[p][j] - 300;",
+   "                if (e >= 0) {",
+   "                    int c = D_00571FE0[p][j];",
+   "                    int n = c >= 4 ? (e - 600) / 75 + 5 : e / 150 + 1;",
+   "                    if (c < n) {",
+   "                        Ev_415510 ev;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiCanvas.c",
+  "line": 730,
+  "before": [
+   "int* std_list_GuiWidgetPtr_front(L4Node** self); /* merge_units */",
+   "#define std_list_GuiWidgetPtr_front(a0) ((W_415950 * *)std_list_GuiWidgetPtr_front((L4Node * *)(a0))) /* merge_units */",
+   "",
+   "",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the queue's front accessor reads the head pointer through a reference; its address is hoisted out of the loop. */",
+   "static inline LNode_415950*& QHead_415950(List_415950* l) { return l->head; }",
+   "#define QHEAD_415950(o) QHead_415950(&(o)->queue)",
+   "#else",
+   "#define QHEAD_415950(o) ((o)->queue.head)",
+   "#endif"
+  ],
+  "after": [
+   "extern \"C\" void GuiCanvas_NextFrame(W_415950* o, float dt)",
+   "{",
+   "    if (o->flags & 4) {",
+   "        LIt_415950 last;",
+   "        LIt_415950 it;",
+   "        LIt_415950 res1;"
+  ],
+  "after_new": [
+   "extern \"C\" void GuiCanvas_NextFrame(W_415950* o, float dt)",
+   "{",
+   "    if (o->flags & 4) {",
+   "        LIt_415950 last;",
+   "        LIt_415950 it;",
+   "        LIt_415950 res1;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiCanvas.c",
+  "line": 776,
+  "before": [
+   "                cLListIterator_GuiWidgetPtr_ctor_listR(&last, &endTmp);",
+   "            } while (n != last.node);",
+   "        }",
+   "        o->busy = 1;",
+   "        while (o->queue.size) {",
+   "            if ((*std_list_GuiWidgetPtr_front(&o->queue))->flags & 4) {"
+  ],
+  "old": [
+   "                W_415950* w = o->queue.head->value;"
+  ],
+  "new": [
+   "                W_415950* w = QHEAD_415950(o)->value;"
+  ],
+  "after": [
+   "                ((U_415950*)w)->Update(dt);",
+   "                if (o->queue.size && w == o->queue.head->value) {",
+   "                    pos1.node = o->queue.head;",
+   "                    std_list_deleter_voidPtr_erase_listdeleter(&res1, &o->queue, &pos1);",
+   "                }",
+   "            } else {"
+  ],
+  "after_new": [
+   "                ((U_415950*)w)->Update(dt);",
+   "                if (o->queue.size && w == QHEAD_415950(o)->value) {",
+   "                    pos1.node = QHEAD_415950(o);",
+   "                    std_list_deleter_voidPtr_erase_listdeleter(&res1, &o->queue, &pos1);",
+   "                }",
+   "            } else {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiCanvas.c",
+  "line": 778,
+  "before": [
+   "        }",
+   "        o->busy = 1;",
+   "        while (o->queue.size) {",
+   "            if ((*std_list_GuiWidgetPtr_front(&o->queue))->flags & 4) {",
+   "                W_415950* w = QHEAD_415950(o)->value;",
+   "                ((U_415950*)w)->Update(dt);"
+  ],
+  "old": [
+   "                if (o->queue.size && w == o->queue.head->value) {",
+   "                    pos1.node = o->queue.head;"
+  ],
+  "new": [
+   "                if (o->queue.size && w == QHEAD_415950(o)->value) {",
+   "                    pos1.node = QHEAD_415950(o);"
+  ],
+  "after": [
+   "                    std_list_deleter_voidPtr_erase_listdeleter(&res1, &o->queue, &pos1);",
+   "                }",
+   "            } else {",
+   "                pos2.node = o->queue.head;",
+   "                std_list_deleter_voidPtr_erase_listdeleter(&res2, &o->queue, &pos2);",
+   "            }"
+  ],
+  "after_new": [
+   "                    std_list_deleter_voidPtr_erase_listdeleter(&res1, &o->queue, &pos1);",
+   "                }",
+   "            } else {",
+   "                pos2.node = QHEAD_415950(o);",
+   "                std_list_deleter_voidPtr_erase_listdeleter(&res2, &o->queue, &pos2);",
+   "            }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiCanvas.c",
+  "line": 783,
+  "before": [
+   "                ((U_415950*)w)->Update(dt);",
+   "                if (o->queue.size && w == QHEAD_415950(o)->value) {",
+   "                    pos1.node = QHEAD_415950(o);",
+   "                    std_list_deleter_voidPtr_erase_listdeleter(&res1, &o->queue, &pos1);",
+   "                }",
+   "            } else {"
+  ],
+  "old": [
+   "                pos2.node = o->queue.head;"
+  ],
+  "new": [
+   "                pos2.node = QHEAD_415950(o);"
+  ],
+  "after": [
+   "                std_list_deleter_voidPtr_erase_listdeleter(&res2, &o->queue, &pos2);",
+   "            }",
+   "        }",
+   "        o->busy = 0;",
+   "    }",
+   "}"
+  ],
+  "after_new": [
+   "                std_list_deleter_voidPtr_erase_listdeleter(&res2, &o->queue, &pos2);",
+   "            }",
+   "        }",
+   "        o->busy = 0;",
+   "    }",
+   "}"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiCanvas.c",
+  "line": 1054,
   "before": [
    "void* GuiWidget_dtor(void* p, short f);",
    "void operator_delete(void* p);",
@@ -4927,7 +5486,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiCanvas.c",
-  "line": 1047,
+  "line": 1061,
   "before": [
    "        if (self->count) {",
    "            N415F00** pp = &self->head;",
@@ -8039,6 +8598,299 @@
   ]
  },
  {
+  "file": "src/Libs/SFOLib/Source/scriptBase.c",
+  "line": 597,
+  "before": [
+   "static inline void WInt6730(W6730* w, int v)",
+   "{",
+   "    ScriptFileBuff_expand(w, 1);",
+   "    *w->cur++ = v;",
+   "}",
+   "#pragma opt_strength_reduction off"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the entry array (an embedded array object at +4: x0, count, data) is indexed through an accessor that takes the",
+   "   array object; the address of its data pointer is hoisted out of the loop. */",
+   "typedef struct A6730 { int x0; int count; E6730* data; } A6730;",
+   "static inline E6730** Ents6730(A6730* a) { return &a->data; }",
+   "#define ENTS6730(s) (*Ents6730((A6730*)&(s)->pad))",
+   "#else",
+   "#define ENTS6730(s) ((s)->ents)",
+   "#endif"
+  ],
+  "after": [
+   "void EnumDef_exportData(S6730* s, W6730* w)",
+   "{",
+   "    int n;",
+   "    int i;",
+   "    WStr6730(w, s->name);",
+   "    n = s->count;"
+  ],
+  "after_new": [
+   "void EnumDef_exportData(S6730* s, W6730* w)",
+   "{",
+   "    int n;",
+   "    int i;",
+   "    WStr6730(w, s->name);",
+   "    n = s->count;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptBase.c",
+  "line": 614,
+  "before": [
+   "    int n;",
+   "    int i;",
+   "    WStr6730(w, s->name);",
+   "    n = s->count;",
+   "    WInt6730(w, n);",
+   "    for (i = 0; i < n; i++) {"
+  ],
+  "old": [
+   "        WStr6730(w, s->ents[i].name);",
+   "        WInt6730(w, s->ents[i].val);"
+  ],
+  "new": [
+   "        WStr6730(w, ENTS6730(s)[i].name);",
+   "        WInt6730(w, ENTS6730(s)[i].val);"
+  ],
+  "after": [
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef strlen /* merge_units */",
+   "#undef Libc_Strcpy /* merge_units */",
+   "#undef ScriptFileBuff_put /* merge_units */"
+  ],
+  "after_new": [
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef strlen /* merge_units */",
+   "#undef Libc_Strcpy /* merge_units */",
+   "#undef ScriptFileBuff_put /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptBase.c",
+  "line": 671,
+  "before": [
+   "{",
+   "    ScriptFileBuff_expand(w, 1);",
+   "    *w->cursor++ = v;",
+   "}",
+   "#pragma opt_strength_reduction off",
+   "/* Serialises the name key, the item name/key pairs and the key list. */"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor takes the embedded array object (x0, count, data) and reads its data pointer through its address; the address is hoisted out of the loop. */",
+   "typedef struct Arr3D68B0 { int x0; int count; void* data; } Arr3D68B0;",
+   "static inline void** ArrP3D68B0(Arr3D68B0* a) { return &a->data; }",
+   "#define ITEMS3D68B0(o) ((Item**)*ArrP3D68B0((Arr3D68B0*)((char*)(o) + 0x4)))",
+   "#define KEYS3D68B0(o) ((__typeof__((o)->keys))*ArrP3D68B0((Arr3D68B0*)((char*)(o) + 0x24)))",
+   "#else",
+   "#define ITEMS3D68B0(o) ((o)->items)",
+   "#define KEYS3D68B0(o) ((o)->keys)",
+   "#endif"
+  ],
+  "after": [
+   "void ClassDef_exportFields(Obj* o, Writer* w)",
+   "{",
+   "    int n;",
+   "    int i;",
+   "    if (o->key40 >= 0)",
+   "        Writer_PutString(w, cScriptBase_getClassName(o->key40));"
+  ],
+  "after_new": [
+   "void ClassDef_exportFields(Obj* o, Writer* w)",
+   "{",
+   "    int n;",
+   "    int i;",
+   "    if (o->key40 >= 0)",
+   "        Writer_PutString(w, cScriptBase_getClassName(o->key40));"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptBase.c",
+  "line": 692,
+  "before": [
+   "        Writer_PutString(w, cScriptBase_getClassName(o->key40));",
+   "    else",
+   "        Writer_PutInt(w, 0);",
+   "    n = o->nItems;",
+   "    Writer_PutInt(w, n);",
+   "    for (i = 0; i < n; i++) {"
+  ],
+  "old": [
+   "        Writer_PutString(w, o->items[i]->name);",
+   "        Writer_PutString(w, cScriptBase_getClassName(o->items[i]->key));"
+  ],
+  "new": [
+   "        Writer_PutString(w, ITEMS3D68B0(o)[i]->name);",
+   "        Writer_PutString(w, cScriptBase_getClassName(ITEMS3D68B0(o)[i]->key));"
+  ],
+  "after": [
+   "    }",
+   "    n = o->nKeys;",
+   "    Writer_PutInt(w, n);",
+   "    for (i = 0; i < n; i++)",
+   "        Writer_PutString(w, cScriptBase_getClassName(o->keys[i]));",
+   "}"
+  ],
+  "after_new": [
+   "    }",
+   "#if REGION_KOR",
+   "    { int m; int j; m = o->nKeys;",
+   "    Writer_PutInt(w, m);",
+   "    for (j = 0; j < m; j++)",
+   "        Writer_PutString(w, cScriptBase_getClassName(KEYS3D68B0(o)[j])); }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptBase.c",
+  "line": 695,
+  "before": [
+   "    n = o->nItems;",
+   "    Writer_PutInt(w, n);",
+   "    for (i = 0; i < n; i++) {",
+   "        Writer_PutString(w, ITEMS3D68B0(o)[i]->name);",
+   "        Writer_PutString(w, cScriptBase_getClassName(ITEMS3D68B0(o)[i]->key));",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    { int m; int j; m = o->nKeys;",
+   "    Writer_PutInt(w, m);",
+   "    for (j = 0; j < m; j++)",
+   "        Writer_PutString(w, cScriptBase_getClassName(KEYS3D68B0(o)[j])); }",
+   "#else"
+  ],
+  "after": [
+   "    n = o->nKeys;",
+   "    Writer_PutInt(w, n);",
+   "    for (i = 0; i < n; i++)",
+   "        Writer_PutString(w, cScriptBase_getClassName(o->keys[i]));",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ],
+  "after_new": [
+   "    n = o->nKeys;",
+   "    Writer_PutInt(w, n);",
+   "    for (i = 0; i < n; i++)",
+   "        Writer_PutString(w, cScriptBase_getClassName(KEYS3D68B0(o)[i]));",
+   "#endif",
+   "}"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptBase.c",
+  "line": 704,
+  "before": [
+   "    for (j = 0; j < m; j++)",
+   "        Writer_PutString(w, cScriptBase_getClassName(KEYS3D68B0(o)[j])); }",
+   "#else",
+   "    n = o->nKeys;",
+   "    Writer_PutInt(w, n);",
+   "    for (i = 0; i < n; i++)"
+  ],
+  "old": [
+   "        Writer_PutString(w, cScriptBase_getClassName(o->keys[i]));"
+  ],
+  "new": [
+   "        Writer_PutString(w, cScriptBase_getClassName(KEYS3D68B0(o)[i]));",
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef strlen /* merge_units */",
+   "#undef Libc_Strcpy /* merge_units */",
+   "#undef ScriptFileBuff_put /* merge_units */",
+   "#undef ScriptFileBuff_charsToInts /* merge_units */"
+  ],
+  "after_new": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef strlen /* merge_units */",
+   "#undef Libc_Strcpy /* merge_units */",
+   "#undef ScriptFileBuff_put /* merge_units */",
+   "#undef ScriptFileBuff_charsToInts /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptBase_2.c",
+  "line": 245,
+  "before": [
+   "}",
+   "typedef struct V7380 { int pad0; int count; int* data; unsigned char owns; } V7380;",
+   "typedef struct O7380 { int x0; int x4; V7380 vec; int x18; } O7380;",
+   "extern \"C\" {",
+   "void std_vector_intPtr_ctor(V7380* v);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */",
+   "static inline int*& Data7380(V7380* v) { return v->data; }",
+   "static inline int* At(V7380* v, unsigned int i) { return &Data7380(v)[i]; }",
+   "#else"
+  ],
+  "after": [
+   "static inline int* At(V7380* v, unsigned int i) { return &v->data[i]; }",
+   "extern \"C\" O7380* MemberFunc_ctor(O7380* o, int x0, int x4, int x18, int n, int* src)",
+   "{",
+   "    V7380* v; int i; int zero;",
+   "    v = &o->vec;",
+   "    std_vector_intPtr_ctor(v);"
+  ],
+  "after_new": [
+   "static inline int* At(V7380* v, unsigned int i) { return &v->data[i]; }",
+   "#endif",
+   "extern \"C\" O7380* MemberFunc_ctor(O7380* o, int x0, int x4, int x18, int n, int* src)",
+   "{",
+   "    V7380* v; int i; int zero;",
+   "    v = &o->vec;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptBase_2.c",
+  "line": 251,
+  "before": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */",
+   "static inline int*& Data7380(V7380* v) { return v->data; }",
+   "static inline int* At(V7380* v, unsigned int i) { return &Data7380(v)[i]; }",
+   "#else",
+   "static inline int* At(V7380* v, unsigned int i) { return &v->data[i]; }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "extern \"C\" O7380* MemberFunc_ctor(O7380* o, int x0, int x4, int x18, int n, int* src)",
+   "{",
+   "    V7380* v; int i; int zero;",
+   "    v = &o->vec;",
+   "    std_vector_intPtr_ctor(v);",
+   "    v->owns = 1;"
+  ],
+  "after_new": [
+   "extern \"C\" O7380* MemberFunc_ctor(O7380* o, int x0, int x4, int x18, int n, int* src)",
+   "{",
+   "    V7380* v; int i; int zero;",
+   "    v = &o->vec;",
+   "    std_vector_intPtr_ctor(v);",
+   "    v->owns = 1;"
+  ]
+ },
+ {
   "file": "src/Libs/SFOLib/Source/scriptManager_10.c",
   "line": 106,
   "before": [
@@ -8103,6 +8955,113 @@
    "   int len=strlen(str);",
    "   char* copy=(char*)Alloc(len+1,0x76D);",
    "   Libc_Strcpy(copy,str);*ptr=copy;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
+  "line": 40,
+  "before": [
+   "static inline void Pt2_FreeObj(Pt2_RObj* o) {",
+   "    AllocGuard g;",
+   "    o->Destroy(-1);",
+   "    cMemMan_Deallocate(0, o, D_004BD4C0, 0x752);",
+   "}",
+   "#pragma opt_strength_reduction off"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */",
+   "struct Pt2_ArgArr { int x0; int count; Pt2_ArgType** data; };",
+   "static inline Pt2_ArgType**& Pt2_ArgData(Pt2_ArgArr* v) { return v->data; }",
+   "#define PT2_ARGTYPES(h) Pt2_ArgData((Pt2_ArgArr*)((char*)(h) + 8))",
+   "#else",
+   "#define PT2_ARGTYPES(h) ((h)->argTypes)",
+   "#endif"
+  ],
+  "after": [
+   "extern \"C\" int cScriptInterpreter_callScheduledFunction(Pt2_Interp* in, Pt2_Handler* h, int* args, int n, int ctx) {",
+   "    int ret = 0;",
+   "    int j;",
+   "    int i;",
+   "    if (ctx >= 0 && ctx != in->ctx) {",
+   "        cScriptInterpreter_error(in, \"ignoring scheduled %s call (scheduled before reload)\", h->name);"
+  ],
+  "after_new": [
+   "extern \"C\" int cScriptInterpreter_callScheduledFunction(Pt2_Interp* in, Pt2_Handler* h, int* args, int n, int ctx) {",
+   "    int ret = 0;",
+   "    int j;",
+   "    int i;",
+   "    if (ctx >= 0 && ctx != in->ctx) {",
+   "        cScriptInterpreter_error(in, \"ignoring scheduled %s call (scheduled before reload)\", h->name);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
+  "line": 59,
+  "before": [
+   "        cScriptInterpreter_error(in, \"ignoring scheduled %s call (scheduled before reload)\", h->name);",
+   "    } else {",
+   "        i = 0;",
+   "        if (i < n) {",
+   "            int* a = args;",
+   "            do {"
+  ],
+  "old": [
+   "                int t = h->argTypes[i]->type;"
+  ],
+  "new": [
+   "                int t = PT2_ARGTYPES(h)[i]->type;"
+  ],
+  "after": [
+   "                if (t >= 100) {",
+   "                    Pt2_TInfo* ti = cScriptBase_getClass(t);",
+   "                    if (ti && ti->isObj && !cScriptInterpreter_UseIdInsteadOfPointer(in, h, ti)) *a = cScriptInterpreter_getObjPtr(*a);",
+   "                }",
+   "                i++;",
+   "                a++;"
+  ],
+  "after_new": [
+   "                if (t >= 100) {",
+   "                    Pt2_TInfo* ti = cScriptBase_getClass(t);",
+   "                    if (ti && ti->isObj && !cScriptInterpreter_UseIdInsteadOfPointer(in, h, ti)) *a = cScriptInterpreter_getObjPtr(*a);",
+   "                }",
+   "                i++;",
+   "                a++;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_11.c",
+  "line": 73,
+  "before": [
+   "        }",
+   "        ret = cScriptInterpreter_callFunction(in, h, args, n);",
+   "        j = 0;",
+   "        if (j < n) {",
+   "            ",
+   "            do {"
+  ],
+  "old": [
+   "                int t = h->argTypes[j]->type;"
+  ],
+  "new": [
+   "                int t = PT2_ARGTYPES(h)[j]->type;"
+  ],
+  "after": [
+   "                if (t >= 100) {",
+   "                    Pt2_TInfo* ti = cScriptBase_getClass(t);",
+   "                    if (ti && ti->owned) Pt2_FreeObj((Pt2_RObj*)*args);",
+   "                }",
+   "                j++;",
+   "                args++;"
+  ],
+  "after_new": [
+   "                if (t >= 100) {",
+   "                    Pt2_TInfo* ti = cScriptBase_getClass(t);",
+   "                    if (ti && ti->owned) Pt2_FreeObj((Pt2_RObj*)*args);",
+   "                }",
+   "                j++;",
+   "                args++;"
   ]
  },
  {
@@ -8181,6 +9140,342 @@
    "#undef cGroup_Find_cSystemP /* merge_units */",
    "#undef cGroup_Remove /* merge_units */",
    "static inline void merge_flush_func_003D9F40(void) {} /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_20.c",
+  "line": 270,
+  "before": [
+   "static inline bool ItNe_E2150(const It_E2150& a, const It_E2150& b) { return !ItEq_E2150(a, b); }",
+   "static inline Pred_E2150 MakePred_E2150(void** p) { Cmp_E2150 c; return Pred_E2150(c, p); }",
+   "static inline void D3_E2150(void* p) { if (p) std_vector_deleter_cObjectId_dtor(p, 0); }",
+   "static inline void D2_E2150(void* p) { if (p) D3_E2150(p); }",
+   "static inline void D1_E2150(void* p) { if (p) D2_E2150(p); }",
+   "static inline void D0_E2150(void* p) { if (p) D1_E2150(p); }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: container accessors read the data/head pointer through a reference (the address is hoisted out of the loops). */",
+   "static inline void**& Data_E2150(PV_E2150* v) { return v->data; }",
+   "static inline void* Back_E2150(PV_E2150* v) { return Data_E2150(v)[v->count - 1]; }",
+   "struct L_E2150 { int n; ANode_E2150* head; ANode_E2150*& Head() { return head; } void* front() { return Head()->val; } };",
+   "#else"
+  ],
+  "after": [
+   "static inline void* Back_E2150(PV_E2150* v) { return v->data[v->count - 1]; }",
+   "static inline void DelL0_E2150(void* l) { G_E2150 g; cArray_FuncDefPtr_dtor(l, -1); cMemMan_Deallocate(0, l, D_004BD4C0, 0x7F); }",
+   "static inline void DelM0_E2150(void* mp) { G_E2150 g; cAssocArray_int_cArray_FuncDefPtrPtr_dtor(mp, -1); cMemMan_Deallocate(0, mp, D_004BD4C0, 0x81); }",
+   "static inline void DelL_E2150(void* l) { DelL0_E2150(l); }",
+   "static inline void DelM_E2150(void* l) { DelM0_E2150(l); }",
+   "static inline void DelO_E2150(void* p) { AllocGuard g; cScriptInterpreter_SymbolTable_dtor(p, -1); cMemMan_Deallocate(0, p, D_004BD4C0, 0x88); }"
+  ],
+  "after_new": [
+   "static inline void* Back_E2150(PV_E2150* v) { return v->data[v->count - 1]; }",
+   "#endif",
+   "static inline void DelL0_E2150(void* l) { G_E2150 g; cArray_FuncDefPtr_dtor(l, -1); cMemMan_Deallocate(0, l, D_004BD4C0, 0x7F); }",
+   "static inline void DelM0_E2150(void* mp) { G_E2150 g; cAssocArray_int_cArray_FuncDefPtrPtr_dtor(mp, -1); cMemMan_Deallocate(0, mp, D_004BD4C0, 0x81); }",
+   "static inline void DelL_E2150(void* l) { DelL0_E2150(l); }",
+   "static inline void DelM_E2150(void* l) { DelM0_E2150(l); }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_20.c",
+  "line": 277,
+  "before": [
+   "/* Korean: container accessors read the data/head pointer through a reference (the address is hoisted out of the loops). */",
+   "static inline void**& Data_E2150(PV_E2150* v) { return v->data; }",
+   "static inline void* Back_E2150(PV_E2150* v) { return Data_E2150(v)[v->count - 1]; }",
+   "struct L_E2150 { int n; ANode_E2150* head; ANode_E2150*& Head() { return head; } void* front() { return Head()->val; } };",
+   "#else",
+   "static inline void* Back_E2150(PV_E2150* v) { return v->data[v->count - 1]; }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "static inline void DelL0_E2150(void* l) { G_E2150 g; cArray_FuncDefPtr_dtor(l, -1); cMemMan_Deallocate(0, l, D_004BD4C0, 0x7F); }",
+   "static inline void DelM0_E2150(void* mp) { G_E2150 g; cAssocArray_int_cArray_FuncDefPtrPtr_dtor(mp, -1); cMemMan_Deallocate(0, mp, D_004BD4C0, 0x81); }",
+   "static inline void DelL_E2150(void* l) { DelL0_E2150(l); }",
+   "static inline void DelM_E2150(void* l) { DelM0_E2150(l); }",
+   "static inline void DelO_E2150(void* p) { AllocGuard g; cScriptInterpreter_SymbolTable_dtor(p, -1); cMemMan_Deallocate(0, p, D_004BD4C0, 0x88); }",
+   "static inline void DelS_E2150(void* p) { AllocGuard g; if (p) { if (p) { if (p) { if (p) std_vector_deleter_cObjectId_dtor(p, 0); } } } cMemMan_Deallocate(0, p, D_004BD4C0, 0x92); }"
+  ],
+  "after_new": [
+   "static inline void DelL0_E2150(void* l) { G_E2150 g; cArray_FuncDefPtr_dtor(l, -1); cMemMan_Deallocate(0, l, D_004BD4C0, 0x7F); }",
+   "static inline void DelM0_E2150(void* mp) { G_E2150 g; cAssocArray_int_cArray_FuncDefPtrPtr_dtor(mp, -1); cMemMan_Deallocate(0, mp, D_004BD4C0, 0x81); }",
+   "static inline void DelL_E2150(void* l) { DelL0_E2150(l); }",
+   "static inline void DelM_E2150(void* l) { DelM0_E2150(l); }",
+   "static inline void DelO_E2150(void* p) { AllocGuard g; cScriptInterpreter_SymbolTable_dtor(p, -1); cMemMan_Deallocate(0, p, D_004BD4C0, 0x88); }",
+   "static inline void DelS_E2150(void* p) { AllocGuard g; if (p) { if (p) { if (p) { if (p) std_vector_deleter_cObjectId_dtor(p, 0); } } } cMemMan_Deallocate(0, p, D_004BD4C0, 0x92); }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_20.c",
+  "line": 321,
+  "before": [
+   "            std_red_black_tree_1_increment(&it);",
+   "        }",
+   "    }",
+   "    DelM_E2150(m->map);",
+   "    m->map = 0;",
+   "    while (m->alCount > m->x4E60) {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        o = ((L_E2150*)&m->alCount)->front();",
+   "#else"
+  ],
+  "after": [
+   "        o = m->alHead->val;",
+   "        std_list_imp_voidPtr_remove_if(&m->alCount, MakePred_E2150(&o));",
+   "        {",
+   "            void* p = o;",
+   "            AllocGuard g;",
+   "            cScriptInterpreter_SymbolTable_dtor(p, -1);"
+  ],
+  "after_new": [
+   "        o = m->alHead->val;",
+   "#endif",
+   "        std_list_imp_voidPtr_remove_if(&m->alCount, MakePred_E2150(&o));",
+   "        {",
+   "            void* p = o;",
+   "            AllocGuard g;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_20.c",
+  "line": 325,
+  "before": [
+   "    m->map = 0;",
+   "    while (m->alCount > m->x4E60) {",
+   "#if REGION_KOR",
+   "        o = ((L_E2150*)&m->alCount)->front();",
+   "#else",
+   "        o = m->alHead->val;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        std_list_imp_voidPtr_remove_if(&m->alCount, MakePred_E2150(&o));",
+   "        {",
+   "            void* p = o;",
+   "            AllocGuard g;",
+   "            cScriptInterpreter_SymbolTable_dtor(p, -1);",
+   "            cMemMan_Deallocate(0, p, D_004BD4C0, 0x88);"
+  ],
+  "after_new": [
+   "        std_list_imp_voidPtr_remove_if(&m->alCount, MakePred_E2150(&o));",
+   "        {",
+   "            void* p = o;",
+   "            AllocGuard g;",
+   "            cScriptInterpreter_SymbolTable_dtor(p, -1);",
+   "            cMemMan_Deallocate(0, p, D_004BD4C0, 0x88);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_5.c",
+  "line": 287,
+  "before": [
+   "        e = (ScrEntry*)At(D_00554F20, i);",
+   "        Writer_PutString(w, e->name);",
+   "        na = e->count;",
+   "        Writer_PutString(w, cScriptBase_getClassName(e->ref->key));",
+   "        Writer_PutInt(w, na);",
+   "        for (j = 0; j < na; j++)"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            /* Korean: the argument list (count at 0xC, data at 0x10) is indexed through the list accessor. */",
+   "            Writer_PutString(w, cScriptBase_getClassName(((KeyRef*)At((PtrList*)&e->pad8, j))->key));",
+   "#else"
+  ],
+  "after": [
+   "            Writer_PutString(w, cScriptBase_getClassName(e->args[(unsigned int)j]->key));",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_003DDC30(void) {}",
+   "#undef D_00554F28 /* merge_units */"
+  ],
+  "after_new": [
+   "            Writer_PutString(w, cScriptBase_getClassName(e->args[(unsigned int)j]->key));",
+   "#endif",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_003DDC30(void) {}"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_5.c",
+  "line": 292,
+  "before": [
+   "        for (j = 0; j < na; j++)",
+   "#if REGION_KOR",
+   "            /* Korean: the argument list (count at 0xC, data at 0x10) is indexed through the list accessor. */",
+   "            Writer_PutString(w, cScriptBase_getClassName(((KeyRef*)At((PtrList*)&e->pad8, j))->key));",
+   "#else",
+   "            Writer_PutString(w, cScriptBase_getClassName(e->args[(unsigned int)j]->key));"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_003DDC30(void) {}",
+   "#undef D_00554F28 /* merge_units */",
+   "#undef D_00554F18 /* merge_units */"
+  ],
+  "after_new": [
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_003DDC30(void) {}",
+   "#undef D_00554F28 /* merge_units */",
+   "#undef D_00554F18 /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/skeleton_2.c",
+  "line": 150,
+  "before": [
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "",
+   "struct SNode { unsigned char b[0x1D0]; };",
+   "struct SRec { char pad[0x20]; };",
+   "struct SHdr { int count; char pad[0xC]; SRec recs[1]; };"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor goes through a reference to the data pointer (its address is hoisted out of the loops). */",
+   "struct SArr { int pad0; int count; SNode* data; SNode*& Data() { return data; } SNode& At(unsigned int i) { return Data()[i]; } int Size() const { return count; } };",
+   "#else"
+  ],
+  "after": [
+   "struct SArr { int pad0; int count; SNode* data; SNode& At(unsigned int i) { return data[i]; } int Size() const { return count; } };",
+   "struct SMtx { float m[16]; };",
+   "struct SkelNodesT {",
+   "    SHdr* hdr;",
+   "    char pad4[0x10];",
+   "    unsigned char flag;"
+  ],
+  "after_new": [
+   "struct SArr { int pad0; int count; SNode* data; SNode& At(unsigned int i) { return data[i]; } int Size() const { return count; } };",
+   "#endif",
+   "struct SMtx { float m[16]; };",
+   "struct SkelNodesT {",
+   "    SHdr* hdr;",
+   "    char pad4[0x10];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/skeleton_2.c",
+  "line": 155,
+  "before": [
+   "struct SHdr { int count; char pad[0xC]; SRec recs[1]; };",
+   "#if REGION_KOR",
+   "/* Korean: the element accessor goes through a reference to the data pointer (its address is hoisted out of the loops). */",
+   "struct SArr { int pad0; int count; SNode* data; SNode*& Data() { return data; } SNode& At(unsigned int i) { return Data()[i]; } int Size() const { return count; } };",
+   "#else",
+   "struct SArr { int pad0; int count; SNode* data; SNode& At(unsigned int i) { return data[i]; } int Size() const { return count; } };"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "struct SMtx { float m[16]; };",
+   "struct SkelNodesT {",
+   "    SHdr* hdr;",
+   "    char pad4[0x10];",
+   "    unsigned char flag;",
+   "    char pad15[3];"
+  ],
+  "after_new": [
+   "struct SMtx { float m[16]; };",
+   "struct SkelNodesT {",
+   "    SHdr* hdr;",
+   "    char pad4[0x10];",
+   "    unsigned char flag;",
+   "    char pad15[3];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/skeleton_2.c",
+  "line": 193,
+  "before": [
+   "    cBone_ctor_void(&tmp);",
+   "    std_vector_imp_cBone_resize(&s->nodes, s->hdr->count, tmp);",
+   "    cBone_dtor(&tmp, -1);",
+   "    for (i = 0; i < s->nodes.count; i++) {",
+   "        cBone_Init(&s->nodes.At(i), &s->hdr->recs[i]);",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    for (int j = 0; j < s->nodes.Size(); j++) {",
+   "        SNode* n = &s->nodes.At(j);",
+   "#else"
+  ],
+  "after": [
+   "    for (i = 0; i < s->nodes.Size(); i++) {",
+   "        SNode* n = &s->nodes.At(i);",
+   "        unsigned char p = **(unsigned char**)(n->b + 0xC0);",
+   "        if (p != 0xFF)",
+   "            cBone_SetParent(n, &s->nodes.At(p));",
+   "        else"
+  ],
+  "after_new": [
+   "    for (i = 0; i < s->nodes.Size(); i++) {",
+   "        SNode* n = &s->nodes.At(i);",
+   "#endif",
+   "        unsigned char p = **(unsigned char**)(n->b + 0xC0);",
+   "        if (p != 0xFF)",
+   "            cBone_SetParent(n, &s->nodes.At(p));"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/skeleton_2.c",
+  "line": 199,
+  "before": [
+   "#if REGION_KOR",
+   "    for (int j = 0; j < s->nodes.Size(); j++) {",
+   "        SNode* n = &s->nodes.At(j);",
+   "#else",
+   "    for (i = 0; i < s->nodes.Size(); i++) {",
+   "        SNode* n = &s->nodes.At(i);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        unsigned char p = **(unsigned char**)(n->b + 0xC0);",
+   "        if (p != 0xFF)",
+   "            cBone_SetParent(n, &s->nodes.At(p));",
+   "        else",
+   "            cBone_SetParent(n, 0);",
+   "    }"
+  ],
+  "after_new": [
+   "        unsigned char p = **(unsigned char**)(n->b + 0xC0);",
+   "        if (p != 0xFF)",
+   "            cBone_SetParent(n, &s->nodes.At(p));",
+   "        else",
+   "            cBone_SetParent(n, 0);",
+   "    }"
   ]
  },
  {
@@ -17094,6 +18389,114 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/AgentData_12.c",
+  "line": 93,
+  "before": [
+   "int cAgentData_GetWpnIndex(int k);",
+   "void std_vector_imp_tRequirementInfo_insert(IV* v, Item* pos, int n, Item* val);",
+   "void cAgentData_UpdateAchievement(void* self, AwardP* p, void* q, int force);",
+   "void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int idx, IV* out);",
+   "}",
+   "#pragma opt_strength_reduction off"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the state array (an embedded array object at Grp+4: x0, count, data) is indexed through an accessor that takes",
+   "   the array object; the address of its data pointer is hoisted out of the loop. */",
+   "struct GrpArr { int x0; int count; char* data; };",
+   "static inline char*& GrpArrData(GrpArr* v) { return v->data; }",
+   "#define GRP_STATES(g) GrpArrData((GrpArr*)&(g)->b)",
+   "#else",
+   "#define GRP_STATES(g) ((g)->states)",
+   "#endif"
+  ],
+  "after": [
+   "static inline bool IsDone(AwardP* p) { bool r = false; if (p) r = p->done != 0; return r; }",
+   "extern \"C\" void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int idx, IV* out)",
+   "{",
+   "    Grp* g;",
+   "    int i;",
+   "    g = &((AgentAw*)a)->type[type].grps[idx]; /* the cast gives retail's a+off add order */"
+  ],
+  "after_new": [
+   "static inline bool IsDone(AwardP* p) { bool r = false; if (p) r = p->done != 0; return r; }",
+   "extern \"C\" void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int idx, IV* out)",
+   "{",
+   "    Grp* g;",
+   "    int i;",
+   "    g = &((AgentAw*)a)->type[type].grps[idx]; /* the cast gives retail's a+off add order */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_12.c",
+  "line": 114,
+  "before": [
+   "    std_vector_deleter_tRequirementInfo_clear_void(out);",
+   "    for (i = 0; i < g->count; i++) {",
+   "        Item item;",
+   "        Item* ip;",
+   "        if (type == 4) {",
+   "            ip = &D_00532BB8[i];"
+  ],
+  "old": [
+   "            ip->state = g->states[i];"
+  ],
+  "new": [
+   "            ip->state = GRP_STATES(g)[i];"
+  ],
+  "after": [
+   "        } else {",
+   "            void* name;",
+   "            int off = idx * sizeof(TEnt);",
+   "            char st = g->states[i];",
+   "            name = nGlobalization_GetStringTag(((TEnt*)((char*)D_00532A70[type].ents + off))->names + i);",
+   "            item.text = nGlobalization_GetString_charP(name);"
+  ],
+  "after_new": [
+   "        } else {",
+   "            void* name;",
+   "            int off = idx * sizeof(TEnt);",
+   "            char st = GRP_STATES(g)[i];",
+   "            name = nGlobalization_GetStringTag(((TEnt*)((char*)D_00532A70[type].ents + off))->names + i);",
+   "            item.text = nGlobalization_GetString_charP(name);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_12.c",
+  "line": 118,
+  "before": [
+   "        if (type == 4) {",
+   "            ip = &D_00532BB8[i];",
+   "            ip->state = GRP_STATES(g)[i];",
+   "        } else {",
+   "            void* name;",
+   "            int off = idx * sizeof(TEnt);"
+  ],
+  "old": [
+   "            char st = g->states[i];"
+  ],
+  "new": [
+   "            char st = GRP_STATES(g)[i];"
+  ],
+  "after": [
+   "            name = nGlobalization_GetStringTag(((TEnt*)((char*)D_00532A70[type].ents + off))->names + i);",
+   "            item.text = nGlobalization_GetString_charP(name);",
+   "            item.name = name;",
+   "            item.state = st;",
+   "            void* k = 0;",
+   "            item.agent = k ? cAgentData_GetWpnIndex(nGlobalization_GetStringIndex(0)) : -1;"
+  ],
+  "after_new": [
+   "            name = nGlobalization_GetStringTag(((TEnt*)((char*)D_00532A70[type].ents + off))->names + i);",
+   "            item.text = nGlobalization_GetString_charP(name);",
+   "            item.name = name;",
+   "            item.state = st;",
+   "            void* k = 0;",
+   "            item.agent = k ? cAgentData_GetWpnIndex(nGlobalization_GetStringIndex(0)) : -1;"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/AgentData_13.c",
   "line": 63,
   "before": [
@@ -17321,7 +18724,120 @@
  },
  {
   "file": "src/SFOGame/Source/AgentData_16.c",
-  "line": 604,
+  "line": 509,
+  "before": [
+   "",
+   "",
+   "",
+   "",
+   "void std_vector_imp_tMissionStats_resize(LvlVec_61E0* v, unsigned int n, const Lvl_61E0* value);",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the array data pointers are read through their address (the address is hoisted out of the loops). */",
+   "static inline E20_61E0** ListData_61E0(V16_61E0* v) { return &v->data; }",
+   "static inline char** ByteData_61E0(BV_61E0* v) { return &v->data; }",
+   "#define LIST_AT_61E0(v, i) ((*ListData_61E0(v))[i])",
+   "#define BYTE_AT_61E0(v, i) ((*ByteData_61E0(v))[i])",
+   "#else",
+   "#define LIST_AT_61E0(v, i) ((v)->data[i])",
+   "#define BYTE_AT_61E0(v, i) ((v)->data[i])",
+   "#endif"
+  ],
+  "after": [
+   "void cAgentData_Reset(Agent_61E0* a)",
+   "{",
+   "    int i;",
+   "    int k;",
+   "    int n;",
+   "    Lvl_61E0 e1;"
+  ],
+  "after_new": [
+   "void cAgentData_Reset(Agent_61E0* a)",
+   "{",
+   "    int i;",
+   "    int k;",
+   "    int n;",
+   "    Lvl_61E0 e1;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_16.c",
+  "line": 530,
+  "before": [
+   "    Lvl_61E0 e1;",
+   "    Lvl_61E0 e0;",
+   "    for (i = 0; i < 31; i++) a->stats[i] = 0;",
+   "    for (k = 0; k < 5; k++) {",
+   "        int j;",
+   "        for (j = 0; j < a->lists[k].count; j++) {"
+  ],
+  "old": [
+   "            E20_61E0* e = &a->lists[k].data[(unsigned)j];"
+  ],
+  "new": [
+   "            E20_61E0* e = &LIST_AT_61E0(&a->lists[k], (unsigned)j);"
+  ],
+  "after": [
+   "            int m;",
+   "            e->flag = 0;",
+   "            for (m = 0; m < cArray_eRequirementState_Size(&e->v); m++) *cArray_eRequirementState_opIndex(&e->v, m) = 0;",
+   "        }",
+   "    }",
+   "    for (i = 0; i < a->bytes.count; i++) a->bytes.data[i] = 0;"
+  ],
+  "after_new": [
+   "            int m;",
+   "            e->flag = 0;",
+   "            for (m = 0; m < cArray_eRequirementState_Size(&e->v); m++) *cArray_eRequirementState_opIndex(&e->v, m) = 0;",
+   "        }",
+   "    }",
+   "#if REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_16.c",
+  "line": 536,
+  "before": [
+   "            E20_61E0* e = &LIST_AT_61E0(&a->lists[k], (unsigned)j);",
+   "            int m;",
+   "            e->flag = 0;",
+   "            for (m = 0; m < cArray_eRequirementState_Size(&e->v); m++) *cArray_eRequirementState_opIndex(&e->v, m) = 0;",
+   "        }",
+   "    }"
+  ],
+  "old": [
+   "    for (i = 0; i < a->bytes.count; i++) a->bytes.data[i] = 0;"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "    { int j; for (j = 0; j < a->bytes.count; j++) BYTE_AT_61E0(&a->bytes, j) = 0; }",
+   "#else",
+   "    for (i = 0; i < a->bytes.count; i++) BYTE_AT_61E0(&a->bytes, i) = 0;",
+   "#endif"
+  ],
+  "after": [
+   "    for (i = 0; i < 8; i++) a->objectiveBits[i] = 0;",
+   "    for (i = 0; i < 8; i++) a->missionBits[i] = 0;",
+   "    { int j; for (j = 0; j < 9; j++) a->unkB08[j] = 0; }",
+   "    { int j; for (j = 0; j < 9; j++) a->unkB2C[j] = 0; }",
+   "    a->unkD8 = 0;",
+   "    a->unkB50 = 0;"
+  ],
+  "after_new": [
+   "    for (i = 0; i < 8; i++) a->objectiveBits[i] = 0;",
+   "    for (i = 0; i < 8; i++) a->missionBits[i] = 0;",
+   "    { int j; for (j = 0; j < 9; j++) a->unkB08[j] = 0; }",
+   "    { int j; for (j = 0; j < 9; j++) a->unkB2C[j] = 0; }",
+   "    a->unkD8 = 0;",
+   "    a->unkB50 = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_16.c",
+  "line": 618,
   "before": [
    "    char * temp_a0_3;",
    "",
@@ -17355,7 +18871,7 @@
  },
  {
   "file": "src/SFOGame/Source/AgentData_16.c",
-  "line": 977,
+  "line": 991,
   "before": [
    "  for(int j=0;j<sAchievementRecords[i].Size();j++){",
    "   mAchievements[i].push_back(tAchievement(sAchievementRecords[i][j].mNumRequirements));",
@@ -18221,8 +19737,183 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/GameGOBJ_20.c",
+  "line": 343,
+  "before": [
+   "#define cInteractGOBJ_HandleBuddyClimb(a0, a1) (cInteractGOBJ_HandleBuddyClimb((cInteractGOBJ *)(a0), (Notice *)(a1))) /* merge_units */",
+   "",
+   "",
+   "void nCAS_StopPerformingAction(Obj_216580* o, int f);",
+   "int cGOBJ_HandleMessage(cInteractGOBJ_216580* self, void* ev);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the array's data pointer through a reference; the address of the pointer is hoisted out of the loop. */",
+   "static inline void**& Data_216580(Rel_216580* r) { return r->c; }",
+   "static inline void* At_216580(Rel_216580* r, unsigned int i) { return Data_216580(r)[i]; }",
+   "#else"
+  ],
+  "after": [
+   "static inline void* At_216580(Rel_216580* r, unsigned int i) { return r->c[i]; }",
+   "static inline int IsAuth_216580(void) { return g_IsMultiplayer ? D_005721C0 : 1; }",
+   "static inline int ObjId_216580(Obj_216580* o) { return o ? o->id : 0; }",
+   "static inline void Free_216580(Msg_216580* p, int line)",
+   "{",
+   "    AllocGuard g;"
+  ],
+  "after_new": [
+   "static inline void* At_216580(Rel_216580* r, unsigned int i) { return r->c[i]; }",
+   "#endif",
+   "static inline int IsAuth_216580(void) { return g_IsMultiplayer ? D_005721C0 : 1; }",
+   "static inline int ObjId_216580(Obj_216580* o) { return o ? o->id : 0; }",
+   "static inline void Free_216580(Msg_216580* p, int line)",
+   "{"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_20.c",
+  "line": 349,
+  "before": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the array's data pointer through a reference; the address of the pointer is hoisted out of the loop. */",
+   "static inline void**& Data_216580(Rel_216580* r) { return r->c; }",
+   "static inline void* At_216580(Rel_216580* r, unsigned int i) { return Data_216580(r)[i]; }",
+   "#else",
+   "static inline void* At_216580(Rel_216580* r, unsigned int i) { return r->c[i]; }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "static inline int IsAuth_216580(void) { return g_IsMultiplayer ? D_005721C0 : 1; }",
+   "static inline int ObjId_216580(Obj_216580* o) { return o ? o->id : 0; }",
+   "static inline void Free_216580(Msg_216580* p, int line)",
+   "{",
+   "    AllocGuard g;",
+   "    p->Destroy(-1);"
+  ],
+  "after_new": [
+   "static inline int IsAuth_216580(void) { return g_IsMultiplayer ? D_005721C0 : 1; }",
+   "static inline int ObjId_216580(Obj_216580* o) { return o ? o->id : 0; }",
+   "static inline void Free_216580(Msg_216580* p, int line)",
+   "{",
+   "    AllocGuard g;",
+   "    p->Destroy(-1);"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/GameGOBJ_22.c",
-  "line": 381,
+  "line": 82,
+  "before": [
+   "void* cFileMan_dtor(void* p, short flag); /* merge_units */",
+   "#define cFileMan_dtor(a0, a1) (cFileMan_dtor((void *)(a0), (a1))) /* merge_units */",
+   "",
+   "",
+   "extern int cGOBJ_HandleMessage(Path_00219070* self, void* ev);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the array's data pointer through a reference; the address of the pointer is hoisted out of the loop. */",
+   "struct NodeArr_00219070 { int x0; int count; Node_00219070** data; };",
+   "static inline Node_00219070**& NodeData_00219070(NodeArr_00219070* v) { return v->data; }",
+   "#define NODES_00219070(s) NodeData_00219070((NodeArr_00219070*)((char*)(s) + 0x74))",
+   "#else",
+   "#define NODES_00219070(s) ((s)->nodes)",
+   "#endif"
+  ],
+  "after": [
+   "static inline int ObjId_00219070(Obj_00219070* o) { return o ? o->id : 0; }",
+   "#pragma opt_strength_reduction off",
+   "extern \"C\" int cPathedGOBJ_HandleMessage(Path_00219070* self, void* ev)",
+   "{",
+   "    int t = *cMessage_Name(ev);",
+   "    if (t == g_TriggerMsgKey) {"
+  ],
+  "after_new": [
+   "static inline int ObjId_00219070(Obj_00219070* o) { return o ? o->id : 0; }",
+   "#pragma opt_strength_reduction off",
+   "extern \"C\" int cPathedGOBJ_HandleMessage(Path_00219070* self, void* ev)",
+   "{",
+   "    int t = *cMessage_Name(ev);",
+   "    if (t == g_TriggerMsgKey) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_22.c",
+  "line": 121,
+  "before": [
+   "            s.vt = D_004DAE30;",
+   "            cFileMan_dtor(&s.s114, -1);",
+   "            cFileMan_dtor(&s.s78, -1);",
+   "            cMessage_dtor(&s, 0);",
+   "        }",
+   "        for (i = 0; i < self->count; i++) {"
+  ],
+  "old": [
+   "            if (self->nodes[i]->type == 0xB) {"
+  ],
+  "new": [
+   "            if (NODES_00219070(self)[i]->type == 0xB) {"
+  ],
+  "after": [
+   "                LiftMsg_00219070* m = &msg;",
+   "                cMessage_ctor_cMessageNameR(m, &g_TriggerMsgKey);",
+   "                msg.vtable = D_004DAF10;",
+   "                msg.kind = 0;",
+   "                msg.floor = 0;",
+   "                m->to = ObjId_00219070(0);"
+  ],
+  "after_new": [
+   "                LiftMsg_00219070* m = &msg;",
+   "                cMessage_ctor_cMessageNameR(m, &g_TriggerMsgKey);",
+   "                msg.vtable = D_004DAF10;",
+   "                msg.kind = 0;",
+   "                msg.floor = 0;",
+   "                m->to = ObjId_00219070(0);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_22.c",
+  "line": 129,
+  "before": [
+   "                cMessage_ctor_cMessageNameR(m, &g_TriggerMsgKey);",
+   "                msg.vtable = D_004DAF10;",
+   "                msg.kind = 0;",
+   "                msg.floor = 0;",
+   "                m->to = ObjId_00219070(0);",
+   "                m->from = ObjId_00219070(0);"
+  ],
+  "old": [
+   "                QueueMessage_cMessageR_cSystemP_int(&msg, self->nodes[i], 0);"
+  ],
+  "new": [
+   "                QueueMessage_cMessageR_cSystemP_int(&msg, NODES_00219070(self)[i], 0);"
+  ],
+  "after": [
+   "                msg.vtable = D_004DAF10;",
+   "                cMessage_dtor(&msg, 0);",
+   "            }",
+   "        }",
+   "        return 1;",
+   "    }"
+  ],
+  "after_new": [
+   "                msg.vtable = D_004DAF10;",
+   "                cMessage_dtor(&msg, 0);",
+   "            }",
+   "        }",
+   "        return 1;",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_22.c",
+  "line": 389,
   "before": [
    "            cMemMan_Deallocate(0, e, D_004A4550, 0x266);",
    "        }",
@@ -32838,6 +34529,73 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/GuiRatings.c",
+  "line": 560,
+  "before": [
+   "    unsigned short flags;",
+   "    char pad16[0x60 - 0x16];",
+   "    float r, g, b, a;",
+   "    void SetColor(QCol c) { r = c.r; g = c.g; b = c.b; a = c.a; }",
+   "};",
+   "typedef struct Entry { char pad[8]; unsigned char used; char pad9[0xB]; } Entry;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the data pointer through a reference (its address is hoisted out of the loop). */",
+   "struct RList { int f0; int count; Entry *entries; int Count() { return count; } Entry *&Data() { return entries; } Entry &operator[](unsigned int i) { return Data()[i]; } };",
+   "#else"
+  ],
+  "after": [
+   "struct RList { int f0; int count; Entry *entries; int Count() { return count; } Entry &operator[](unsigned int i) { return entries[i]; } };",
+   "struct Self_0034DD20 {",
+   "    char pad[0x64];",
+   "    int f64;",
+   "    char pad68[4];",
+   "    W *items[24];"
+  ],
+  "after_new": [
+   "struct RList { int f0; int count; Entry *entries; int Count() { return count; } Entry &operator[](unsigned int i) { return entries[i]; } };",
+   "#endif",
+   "struct Self_0034DD20 {",
+   "    char pad[0x64];",
+   "    int f64;",
+   "    char pad68[4];"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiRatings.c",
+  "line": 565,
+  "before": [
+   "typedef struct Entry { char pad[8]; unsigned char used; char pad9[0xB]; } Entry;",
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the data pointer through a reference (its address is hoisted out of the loop). */",
+   "struct RList { int f0; int count; Entry *entries; int Count() { return count; } Entry *&Data() { return entries; } Entry &operator[](unsigned int i) { return Data()[i]; } };",
+   "#else",
+   "struct RList { int f0; int count; Entry *entries; int Count() { return count; } Entry &operator[](unsigned int i) { return entries[i]; } };"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "struct Self_0034DD20 {",
+   "    char pad[0x64];",
+   "    int f64;",
+   "    char pad68[4];",
+   "    W *items[24];",
+   "    RList list;"
+  ],
+  "after_new": [
+   "struct Self_0034DD20 {",
+   "    char pad[0x64];",
+   "    int f64;",
+   "    char pad68[4];",
+   "    W *items[24];",
+   "    RList list;"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/GuiSaveAgentWidget.c",
   "line": 110,
   "before": [
@@ -34320,6 +36078,80 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/NIEvent_11.c",
+  "line": 80,
+  "before": [
+   "    }",
+   "    return 0;",
+   "}",
+   "#pragma push",
+   "#pragma inline_depth(8)",
+   "#pragma opt_strength_reduction off"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */",
+   "static inline Node_0023EEA0**& KidData_0023EEA0(Vec* v) { return v->p; }",
+   "#define KIDS_0023EEA0(x) KidData_0023EEA0(&(x)->kids)",
+   "#else",
+   "#define KIDS_0023EEA0(x) ((x)->kids.p)",
+   "#endif"
+  ],
+  "after": [
+   "extern \"C\" Node_0023EEA0* cNIEventBase_GetFirstVUM(Node_0023EEA0* x)",
+   "{",
+   "    if (x->Find()) return x->Find();",
+   "    for (int i = 0; i < x->kids.n; i++) {",
+   "        if (H(x->kids.p[i]))",
+   "            return H(x->kids.p[i]);"
+  ],
+  "after_new": [
+   "extern \"C\" Node_0023EEA0* cNIEventBase_GetFirstVUM(Node_0023EEA0* x)",
+   "{",
+   "    if (x->Find()) return x->Find();",
+   "    for (int i = 0; i < x->kids.n; i++) {",
+   "        if (H(KIDS_0023EEA0(x)[i]))",
+   "            return H(KIDS_0023EEA0(x)[i]);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NIEvent_11.c",
+  "line": 91,
+  "before": [
+   "#define KIDS_0023EEA0(x) ((x)->kids.p)",
+   "#endif",
+   "extern \"C\" Node_0023EEA0* cNIEventBase_GetFirstVUM(Node_0023EEA0* x)",
+   "{",
+   "    if (x->Find()) return x->Find();",
+   "    for (int i = 0; i < x->kids.n; i++) {"
+  ],
+  "old": [
+   "        if (H(x->kids.p[i]))",
+   "            return H(x->kids.p[i]);"
+  ],
+  "new": [
+   "        if (H(KIDS_0023EEA0(x)[i]))",
+   "            return H(KIDS_0023EEA0(x)[i]);"
+  ],
+  "after": [
+   "    }",
+   "    return 0;",
+   "}",
+   "#pragma pop",
+   "static inline void merge_flush_func_0023EEA0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ],
+  "after_new": [
+   "    }",
+   "    return 0;",
+   "}",
+   "#pragma pop",
+   "static inline void merge_flush_func_0023EEA0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/NIEvent_18.c",
   "line": 55,
   "before": [
@@ -34471,6 +36303,78 @@
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
    "static inline void merge_flush_func_00238990(void) {}"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NIEvent_2.c",
+  "line": 163,
+  "before": [
+   "{",
+   "    AllocGuard g;",
+   "    return cMemMan_Allocate(0, size, \"NIEvent.cc\", line);",
+   "}",
+   "#pragma push",
+   "#pragma opt_strength_reduction off"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */",
+   "static inline void**& VecData_00238A50(Vec_00238A50* v) { return v->data; }",
+   "#define VECDATA_00238A50(v) VecData_00238A50(v)",
+   "#else",
+   "#define VECDATA_00238A50(v) ((v)->data)",
+   "#endif"
+  ],
+  "after": [
+   "extern \"C\" void cNIEventFXTrack_Init(Trk_00238A50* self, int owner, Pop_00238A50* r)",
+   "{",
+   "    int n = (int)ReadF_00238A50(r);",
+   "    void* fill1 = 0;",
+   "    void* fill0 = 0;",
+   "    int i;"
+  ],
+  "after_new": [
+   "extern \"C\" void cNIEventFXTrack_Init(Trk_00238A50* self, int owner, Pop_00238A50* r)",
+   "{",
+   "    int n = (int)ReadF_00238A50(r);",
+   "    void* fill1 = 0;",
+   "    void* fill0 = 0;",
+   "    int i;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NIEvent_2.c",
+  "line": 239,
+  "before": [
+   "                p = (Cue_00238A50*)cStopSndFXKey_ctor(p, r, owner);",
+   "            c = p;",
+   "            }",
+   "            break;",
+   "        }",
+   "        if (c)"
+  ],
+  "old": [
+   "            self->vec.data[i] = c;"
+  ],
+  "new": [
+   "            VECDATA_00238A50(&self->vec)[i] = c;"
+  ],
+  "after": [
+   "    }",
+   "    self->owner = owner;",
+   "    self->f8 = 0x80000000;",
+   "    self->f4 = 0;",
+   "}",
+   "#pragma pop"
+  ],
+  "after_new": [
+   "    }",
+   "    self->owner = owner;",
+   "    self->f8 = 0x80000000;",
+   "    self->f4 = 0;",
+   "}",
+   "#pragma pop"
   ]
  },
  {
@@ -34696,6 +36600,152 @@
    "/* merge_units: generate this block's code under its own pragmas */",
    "static inline void merge_flush_func_0023BEE0(void) {}",
    "#pragma pop /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NIEvent_8.c",
+  "line": 923,
+  "before": [
+   "extern int cGOBJ_IsActive(NodeObj* o);",
+   "",
+   "#define COUNTS(o, flag) (!(flag) || (o)->state == 3 || (o)->state == 1 || (o)->state == 6)",
+   "#pragma push",
+   "#pragma opt_strength_reduction off",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the array's data pointer through its address; the address is hoisted out of the loop. */",
+   "static inline int** KidsP_3D810(PtrVec* v) { return (int**)&v->data; }",
+   "#define KIDS_3D810(v) (*KidsP_3D810(v))",
+   "#else",
+   "#define KIDS_3D810(v) ((v)->data)",
+   "#endif"
+  ],
+  "after": [
+   "int cNIEventBase_NumChildrenActive(NodeObj* self, int flag)",
+   "{",
+   "    int total = 0; int ok;",
+   "    int i;",
+   "    ok = self->f2D != 0 && self->f2C != 0 && !(self->f2E != 0); if (ok) {",
+   "        if (COUNTS(self, flag)) total++;"
+  ],
+  "after_new": [
+   "int cNIEventBase_NumChildrenActive(NodeObj* self, int flag)",
+   "{",
+   "    int total = 0; int ok;",
+   "    int i;",
+   "    ok = self->f2D != 0 && self->f2C != 0 && !(self->f2E != 0); if (ok) {",
+   "        if (COUNTS(self, flag)) total++;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NIEvent_8.c",
+  "line": 938,
+  "before": [
+   "    int total = 0; int ok;",
+   "    int i;",
+   "    ok = self->f2D != 0 && self->f2C != 0 && !(self->f2E != 0); if (ok) {",
+   "        if (COUNTS(self, flag)) total++;",
+   "    }",
+   "    for (i = 0; i < self->kids.count; i++) {"
+  ],
+  "old": [
+   "        NodeObj* c = (NodeObj*)self->kids.data[i];"
+  ],
+  "new": [
+   "        NodeObj* c = (NodeObj*)KIDS_3D810(&self->kids)[i];"
+  ],
+  "after": [
+   "        int n = 0;",
+   "        int j;",
+   "        ok = c->f2D != 0 && c->f2C != 0 && !(cGOBJ_IsStreaming(c) != 0); if (ok) {",
+   "            if (COUNTS(c, flag)) n++;",
+   "        }",
+   "        for (j = 0; j < std_vector_cNIEventBasePtr_size(&c->kids); j++) {"
+  ],
+  "after_new": [
+   "        int n = 0;",
+   "        int j;",
+   "        ok = c->f2D != 0 && c->f2C != 0 && !(cGOBJ_IsStreaming(c) != 0); if (ok) {",
+   "            if (COUNTS(c, flag)) n++;",
+   "        }",
+   "        for (j = 0; j < std_vector_cNIEventBasePtr_size(&c->kids); j++) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NetMsgThrottle_3.c",
+  "line": 158,
+  "before": [
+   "    std_list_sMsgInfoPtr_begin((Iter*)&t, (PtrVec*)l);",
+   "    cLListIterator_sMsgInfoPtr_ctor((Word*)b, (Word*)&t);",
+   "    std_list_sMsgInfoPtr_end((Iter*)&u, (Tree*)l);",
+   "    cLListIterator_sMsgInfoPtr_ctor((Word*)e, (Word*)&u);",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the list's front accessor reads the head pointer through a reference; its address is hoisted out of the loop. */",
+   "struct ThrL { int n; ThrListNode* head; ThrListNode*& Head() { return head; } };",
+   "#define THR_HEAD(l) (((ThrL*)&(l)->pad0[4])->Head())",
+   "#else",
+   "#define THR_HEAD(l) ((l)->head)",
+   "#endif"
+  ],
+  "after": [
+   "static inline int MapNe(ThrIt* it, ThrIt* end)",
+   "{",
+   "    cAssocArray_int_sMsgTypeInfo_Iterator_ctor(end, std_map_int_sMsgTypeInfo_end(D_00588020));",
+   "    return (it->node == end->node) ^ 1;",
+   "}",
+   ""
+  ],
+  "after_new": [
+   "static inline int MapNe(ThrIt* it, ThrIt* end)",
+   "{",
+   "    cAssocArray_int_sMsgTypeInfo_Iterator_ctor(end, std_map_int_sMsgTypeInfo_end(D_00588020));",
+   "    return (it->node == end->node) ^ 1;",
+   "}",
+   ""
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NetMsgThrottle_3.c",
+  "line": 195,
+  "before": [
+   "            l->count = 1;",
+   "            for (i = 0; i <= n; i++) {",
+   "                ThrEntry* ent;",
+   "                ThrMsg* msg;",
+   "                LGet(l, &b, &e);",
+   "                if (e.node == b.node) break;"
+  ],
+  "old": [
+   "                ent = l->head->entry;",
+   "                std_list_deleter_voidPtr_erase_listdeleter(l, ThrLIt(l->head));"
+  ],
+  "new": [
+   "                ent = THR_HEAD(l)->entry;",
+   "                std_list_deleter_voidPtr_erase_listdeleter(l, ThrLIt(THR_HEAD(l)));"
+  ],
+  "after": [
+   "                printf(D_004C3430, now, ++D_00588030, it.node->key);",
+   "                QueueMessage_cMessageR_cSystemP_int(ent->msg, ent->target, ent->flags);",
+   "                msg = ent->msg;",
+   "                {",
+   "                    AllocGuard guard;",
+   "                    msg->~ThrMsg();"
+  ],
+  "after_new": [
+   "                printf(D_004C3430, now, ++D_00588030, it.node->key);",
+   "                QueueMessage_cMessageR_cSystemP_int(ent->msg, ent->target, ent->flags);",
+   "                msg = ent->msg;",
+   "                {",
+   "                    AllocGuard guard;",
+   "                    msg->~ThrMsg();"
   ]
  },
  {
@@ -43128,6 +45178,146 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/hotbox_17.c",
+  "line": 108,
+  "before": [
+   "int* cArray_cGameGOBJPtr_opIndex(PtrVec* v, int i);",
+   "int cArray_cGameGOBJPtr_Size(PtrVec* v);",
+   "int** std_vector_pod_int_data(PtrVec* v);",
+   "extern unsigned char D_005721C0;",
+   "extern unsigned char g_IsMultiplayer;",
+   "extern char D_004DAF10[];"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the item array pointer is read through its address (the address is hoisted out of the loop). */",
+   "static inline int** DataP_1C90(PtrVec* v) { return (int**)&v->data; }",
+   "#define ITEM_1C90(self, i) ((*DataP_1C90(&(self)->items))[i])",
+   "#else",
+   "#define ITEM_1C90(self, i) ((self)->items.data[i])",
+   "#endif"
+  ],
+  "after": [
+   "static inline unsigned char IsLocal_1C90(void) { unsigned char v; if (g_IsMultiplayer) v = D_005721C0; else v = 1; return v; }",
+   "static inline Leaf_1C90* First_1C90(PtrVec* v) { return cArray_cGameGOBJPtr_Size(v) ? (Leaf_1C90*)*cArray_cGameGOBJPtr_opIndex(v, 0) : 0; }",
+   "#pragma push",
+   "#pragma opt_strength_reduction off",
+   "int cHotbox_HandleInteract(Obj_1C90* self, int arg)",
+   "{"
+  ],
+  "after_new": [
+   "static inline unsigned char IsLocal_1C90(void) { unsigned char v; if (g_IsMultiplayer) v = D_005721C0; else v = 1; return v; }",
+   "static inline Leaf_1C90* First_1C90(PtrVec* v) { return cArray_cGameGOBJPtr_Size(v) ? (Leaf_1C90*)*cArray_cGameGOBJPtr_opIndex(v, 0) : 0; }",
+   "#pragma push",
+   "#pragma opt_strength_reduction off",
+   "int cHotbox_HandleInteract(Obj_1C90* self, int arg)",
+   "{"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hotbox_17.c",
+  "line": 130,
+  "before": [
+   "    case 8:",
+   "    for (i = 0; i < self->items.count; i++) {",
+   "        Msg_1C90 m;",
+   "        cGOBJTriggerEventMsg_ctor(&m, 4, self->f94, arg, self);",
+   "        if (g_IsMultiplayer) {",
+   "            int owned = 0;"
+  ],
+  "old": [
+   "            if (self->f94 == -1 && ((Item_1C90*)self->items.data[i])->f49 == 0xE) {"
+  ],
+  "new": [
+   "            if (self->f94 == -1 && ((Item_1C90*)ITEM_1C90(self, i))->f49 == 0xE) {"
+  ],
+  "after": [
+   "                Item_1C90* it = (Item_1C90*)(*std_vector_pod_int_data(&self->items))[i];",
+   "                if (First_1C90(&it->f98)) {",
+   "                    Item_1C90* it2 = (Item_1C90*)self->items.data[i];",
+   "                    owned = First_1C90(&it2->f98)->f68 == 3;",
+   "                }",
+   "            }"
+  ],
+  "after_new": [
+   "                Item_1C90* it = (Item_1C90*)(*std_vector_pod_int_data(&self->items))[i];",
+   "                if (First_1C90(&it->f98)) {",
+   "                    Item_1C90* it2 = (Item_1C90*)ITEM_1C90(self, i);",
+   "                    owned = First_1C90(&it2->f98)->f68 == 3;",
+   "                }",
+   "            }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hotbox_17.c",
+  "line": 133,
+  "before": [
+   "        cGOBJTriggerEventMsg_ctor(&m, 4, self->f94, arg, self);",
+   "        if (g_IsMultiplayer) {",
+   "            int owned = 0;",
+   "            if (self->f94 == -1 && ((Item_1C90*)ITEM_1C90(self, i))->f49 == 0xE) {",
+   "                Item_1C90* it = (Item_1C90*)(*std_vector_pod_int_data(&self->items))[i];",
+   "                if (First_1C90(&it->f98)) {"
+  ],
+  "old": [
+   "                    Item_1C90* it2 = (Item_1C90*)self->items.data[i];"
+  ],
+  "new": [
+   "                    Item_1C90* it2 = (Item_1C90*)ITEM_1C90(self, i);"
+  ],
+  "after": [
+   "                    owned = First_1C90(&it2->f98)->f68 == 3;",
+   "                }",
+   "            }",
+   "            if (self->f90 == 0x12 || owned)",
+   "                m.kind = 1;",
+   "            else"
+  ],
+  "after_new": [
+   "                    owned = First_1C90(&it2->f98)->f68 == 3;",
+   "                }",
+   "            }",
+   "            if (self->f90 == 0x12 || owned)",
+   "                m.kind = 1;",
+   "            else"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hotbox_17.c",
+  "line": 142,
+  "before": [
+   "            }",
+   "            if (self->f90 == 0x12 || owned)",
+   "                m.kind = 1;",
+   "            else",
+   "                m.kind = IsLocal_1C90() ? 1 : 2;",
+   "        }"
+  ],
+  "old": [
+   "        QueueMessage_cMessageR_cSystemP_int(&m, (void*)self->items.data[i], 0);"
+  ],
+  "new": [
+   "        QueueMessage_cMessageR_cSystemP_int(&m, (void*)ITEM_1C90(self, i), 0);"
+  ],
+  "after": [
+   "        m.vt = D_004DAF10;",
+   "        cMessage_dtor(&m, 0);",
+   "    }",
+   "    return 1;",
+   "    }",
+   "    return 0;"
+  ],
+  "after_new": [
+   "        m.vt = D_004DAF10;",
+   "        cMessage_dtor(&m, 0);",
+   "    }",
+   "    return 1;",
+   "    }",
+   "    return 0;"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/hud.c",
   "line": 65,
   "before": [
@@ -43265,7 +45455,110 @@
  },
  {
   "file": "src/SFOGame/Source/hud_2.c",
-  "line": 530,
+  "line": 126,
+  "before": [
+   "/* merge_units: end func_00241E30 */",
+   "",
+   "/* merge_units: begin func_00241EC0 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "struct Spr { int f0; float f4; };"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the data pointer through a reference (its address is hoisted out of the loop). */",
+   "struct SprVec { int cap; int n; Spr** data; int pad; Spr**& Data() { return data; } };",
+   "#define SPR_AT(h, i) ((h)->v.Data()[i])",
+   "#else"
+  ],
+  "after": [
+   "struct SprVec { int cap; int n; Spr** data; int pad; };",
+   "struct Tgt { char pad[0x130]; int f130; };",
+   "struct Ent { char pad[0xF0]; unsigned char type; char padF1[0xF]; signed char b100; char p101[0x2F]; int f130; };",
+   "struct Hud { char pad[0x7C]; SprVec v; int cur; };",
+   "extern \"C\" {",
+   "extern char g_CameraObject[];"
+  ],
+  "after_new": [
+   "struct SprVec { int cap; int n; Spr** data; int pad; };",
+   "#define SPR_AT(h, i) ((h)->v.data[i])",
+   "#endif",
+   "struct Tgt { char pad[0x130]; int f130; };",
+   "struct Ent { char pad[0xF0]; unsigned char type; char padF1[0xF]; signed char b100; char p101[0x2F]; int f130; };",
+   "struct Hud { char pad[0x7C]; SprVec v; int cur; };"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hud_2.c",
+  "line": 132,
+  "before": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the data pointer through a reference (its address is hoisted out of the loop). */",
+   "struct SprVec { int cap; int n; Spr** data; int pad; Spr**& Data() { return data; } };",
+   "#define SPR_AT(h, i) ((h)->v.Data()[i])",
+   "#else",
+   "struct SprVec { int cap; int n; Spr** data; int pad; };"
+  ],
+  "old": [],
+  "new": [
+   "#define SPR_AT(h, i) ((h)->v.data[i])",
+   "#endif"
+  ],
+  "after": [
+   "struct Tgt { char pad[0x130]; int f130; };",
+   "struct Ent { char pad[0xF0]; unsigned char type; char padF1[0xF]; signed char b100; char p101[0x2F]; int f130; };",
+   "struct Hud { char pad[0x7C]; SprVec v; int cur; };",
+   "extern \"C\" {",
+   "extern char g_CameraObject[];",
+   "extern void* D_004FFC10;"
+  ],
+  "after_new": [
+   "struct Tgt { char pad[0x130]; int f130; };",
+   "struct Ent { char pad[0xF0]; unsigned char type; char padF1[0xF]; signed char b100; char p101[0x2F]; int f130; };",
+   "struct Hud { char pad[0x7C]; SprVec v; int cur; };",
+   "extern \"C\" {",
+   "extern char g_CameraObject[];",
+   "extern void* D_004FFC10;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hud_2.c",
+  "line": 218,
+  "before": [
+   "        Select(h, idx);",
+   "        Unselect(h, h->cur);",
+   "    }",
+   "    if (idx < 0) cHud_DeactivateNoFireIcon(h);",
+   "    if (e && e->type == 1) cHud_DeactivateNoFireIcon(h);",
+   "    for (int i = 0; i < h->v.n; i++) {"
+  ],
+  "old": [
+   "        if (i != idx - 1 && h->v.data[i]->f4 == 0.0f)"
+  ],
+  "new": [
+   "        if (i != idx - 1 && SPR_AT(h, i)->f4 == 0.0f)"
+  ],
+  "after": [
+   "            cInterfaceElement_Activate(*std_vector_cInterfaceElementPtr_opIndex(&h->v, i), 0);",
+   "    }",
+   "    h->cur = idx;",
+   "    return a2;",
+   "}",
+   "#pragma pop"
+  ],
+  "after_new": [
+   "            cInterfaceElement_Activate(*std_vector_cInterfaceElementPtr_opIndex(&h->v, i), 0);",
+   "    }",
+   "    h->cur = idx;",
+   "    return a2;",
+   "}",
+   "#pragma pop"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/hud_2.c",
+  "line": 537,
   "before": [
    "#pragma pop /* merge_units */",
    "void cHud_DeactivateMap(struct Obj2426_002427F0* s); /* merge_units */",
@@ -46306,6 +48599,293 @@
    "                    hud = g_Hud;",
    "                    cHud_SetCallout(5.0f, 0.0f, hud, pos, nGlobalization_GetString_charP(D_pal_004AF3D0), -1, 0, 0);",
    "                }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/terrain_2.c",
+  "line": 135,
+  "before": [
+   "extern Obj_173D60* nGobjManager_LookupGOBJ_cObjectIdR(int* id);",
+   "#endif /* merge_units */",
+   "int nGobjManager_LookupGOBJ_cObjectIdR(int* id); /* merge_units */",
+   "#define nGobjManager_LookupGOBJ_cObjectIdR(a0) ((Obj_173D60 *)nGobjManager_LookupGOBJ_cObjectIdR((a0))) /* merge_units */",
+   "",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the array's data pointer through its address; the address is hoisted out of the loop. */",
+   "static inline int** DataP_173D60(Vec_173D60* v) { return &v->data; }",
+   "#define DATA_173D60(v) (*DataP_173D60(v))",
+   "#else",
+   "#define DATA_173D60(v) ((v)->data)",
+   "#endif"
+  ],
+  "after": [
+   "void cTerrain_AddActivation(Zm_173D60* self, char* zone, int recurse, char* other)",
+   "{",
+   "    int* key = (int*)(zone + 0xC);",
+   "    It_173D60 r1;",
+   "    It_173D60 r2;",
+   "    It_173D60 e;"
+  ],
+  "after_new": [
+   "void cTerrain_AddActivation(Zm_173D60* self, char* zone, int recurse, char* other)",
+   "{",
+   "    int* key = (int*)(zone + 0xC);",
+   "    It_173D60 r1;",
+   "    It_173D60 r2;",
+   "    It_173D60 e;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/terrain_2.c",
+  "line": 193,
+  "before": [
+   "            std_vector_imp_cObjectId_insert(&self->zones, self->zones.data + self->zones.size, 1, key);",
+   "        }",
+   "    }",
+   "    if (recurse) {",
+   "        int i;",
+   "        for (i = 0; i < self->zones.size; i++) {"
+  ],
+  "old": [
+   "            Obj_173D60* o = nGobjManager_LookupGOBJ_cObjectIdR(&self->zones.data[i]);"
+  ],
+  "new": [
+   "            Obj_173D60* o = nGobjManager_LookupGOBJ_cObjectIdR(&DATA_173D60(&self->zones)[i]);"
+  ],
+  "after": [
+   "            if (o && o != (Obj_173D60*)self && o->type == D_004EE780)",
+   "                cTerrain_AddActivation((Zm_173D60*)o, zone, 0, other);",
+   "        }",
+   "    }",
+   "}",
+   "#pragma opt_strength_reduction reset"
+  ],
+  "after_new": [
+   "            if (o && o != (Obj_173D60*)self && o->type == D_004EE780)",
+   "                cTerrain_AddActivation((Zm_173D60*)o, zone, 0, other);",
+   "        }",
+   "    }",
+   "}",
+   "#pragma opt_strength_reduction reset"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/terrain_2.c",
+  "line": 322,
+  "before": [
+   "",
+   "#if 0 /* merge_units */",
+   "extern void std_vector_imp_cObjectId_insert(Vec_741B0* v, int* pos, int n, int* key);",
+   "#endif /* merge_units */",
+   "#define std_vector_imp_cObjectId_insert(a0, a1, a2, a3) (std_vector_imp_cObjectId_insert((void *)(a0), (a1), (a2), (a3))) /* merge_units */",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the array's data pointer through its address; the address is hoisted out of the loop. */",
+   "static inline int** DataP_741B0(Vec_741B0* v) { return &v->data; }",
+   "#define DATA_741B0(v) (*DataP_741B0(v))",
+   "#else",
+   "#define DATA_741B0(v) ((v)->data)",
+   "#endif"
+  ],
+  "after": [
+   "void cTerrain_InitializeActivation_cPopulationR_cArrayP(Ter_741B0* self, Strm_741B0* s, Vec_741B0* src)",
+   "{",
+   "    int n;",
+   "    int i;",
+   "    self->a[0] = *(float*)s->cur; s->cur += 4;",
+   "    self->a[1] = *(float*)s->cur; s->cur += 4;"
+  ],
+  "after_new": [
+   "void cTerrain_InitializeActivation_cPopulationR_cArrayP(Ter_741B0* self, Strm_741B0* s, Vec_741B0* src)",
+   "{",
+   "    int n;",
+   "    int i;",
+   "    self->a[0] = *(float*)s->cur; s->cur += 4;",
+   "    self->a[1] = *(float*)s->cur; s->cur += 4;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/terrain_2.c",
+  "line": 345,
+  "before": [
+   "    n = src->size;",
+   "    if (n > 0) {",
+   "        std_vector_imp_cObjectId_reserve(&self->keys, self->keys.size + n);",
+   "        for (i = 0; i < n; i++) {",
+   "            unsigned int v = src->data[i];",
+   "            int hi = (v & 0xFF0000) >> 16; int k = (v & 0xFFFF) | (hi << 16);"
+  ],
+  "old": [
+   "            std_vector_imp_cObjectId_insert(&self->keys, self->keys.data + self->keys.size, 1, &k);"
+  ],
+  "new": [
+   "            std_vector_imp_cObjectId_insert(&self->keys, DATA_741B0(&self->keys) + self->keys.size, 1, &k);"
+  ],
+  "after": [
+   "        }",
+   "    }",
+   "}",
+   "#undef std_vector_imp_cObjectId_reserve /* merge_units */",
+   "#undef std_vector_imp_cObjectId_insert /* merge_units */",
+   "static inline void merge_flush_func_001741B0(void) {} /* merge_units */"
+  ],
+  "after_new": [
+   "        }",
+   "    }",
+   "}",
+   "#undef std_vector_imp_cObjectId_reserve /* merge_units */",
+   "#undef std_vector_imp_cObjectId_insert /* merge_units */",
+   "static inline void merge_flush_func_001741B0(void) {} /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/terrain_2.c",
+  "line": 386,
+  "before": [
+   "#if 0 /* merge_units */",
+   "extern void std_vector_imp_cObjectId_insert(Vec_74310* v, int* pos, int n, int* key);",
+   "#endif /* merge_units */",
+   "#define std_vector_imp_cObjectId_insert(a0, a1, a2, a3) (std_vector_imp_cObjectId_insert((void *)(a0), (a1), (a2), (a3))) /* merge_units */",
+   "",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the element accessor reads the array's data pointer through its address; the address is hoisted out of the loop. */",
+   "static inline int** DataP_74310(Vec_74310* v) { return &v->data; }",
+   "#define DATA_74310(v) (*DataP_74310(v))",
+   "#else",
+   "#define DATA_74310(v) ((v)->data)",
+   "#endif"
+  ],
+  "after": [
+   "void cTerrain_InitializeActivation_cPopulationR(Ter_74310* self, Strm_74310* s)",
+   "{",
+   "    int n;",
+   "    int i;",
+   "    self->a[0] = *(float*)s->cur; s->cur += 4;",
+   "    self->a[1] = *(float*)s->cur; s->cur += 4;"
+  ],
+  "after_new": [
+   "void cTerrain_InitializeActivation_cPopulationR(Ter_74310* self, Strm_74310* s)",
+   "{",
+   "    int n;",
+   "    int i;",
+   "    self->a[0] = *(float*)s->cur; s->cur += 4;",
+   "    self->a[1] = *(float*)s->cur; s->cur += 4;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/terrain_2.c",
+  "line": 407,
+  "before": [
+   "    self->b[1] = *(float*)s->cur; s->cur += 4;",
+   "    self->b[2] = *(float*)s->cur; s->cur += 4;",
+   "    n = *(int*)s->cur; s->cur += 4;",
+   "    if (n > 0) {",
+   "        TmpVec_74310 t;",
+   "        int k;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        int j;",
+   "#endif"
+  ],
+  "after": [
+   "        std_vector_int_ctor_int_int(&t.v, n, D_0048A138);",
+   "        t.live = 1;",
+   "        for (i = 0; i < n; i++) {",
+   "            int* p = std_vector_int_opIndex_uint_2(&t.v, i);",
+   "            *p = *(int*)s->cur; s->cur += 4;",
+   "        }"
+  ],
+  "after_new": [
+   "        std_vector_int_ctor_int_int(&t.v, n, D_0048A138);",
+   "        t.live = 1;",
+   "        for (i = 0; i < n; i++) {",
+   "            int* p = std_vector_int_opIndex_uint_2(&t.v, i);",
+   "            *p = *(int*)s->cur; s->cur += 4;",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/terrain_2.c",
+  "line": 417,
+  "before": [
+   "        t.live = 1;",
+   "        for (i = 0; i < n; i++) {",
+   "            int* p = std_vector_int_opIndex_uint_2(&t.v, i);",
+   "            *p = *(int*)s->cur; s->cur += 4;",
+   "        }",
+   "        std_vector_imp_cObjectId_reserve(&self->keys, (int)((unsigned int)self->keys.size + n / 2));"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        for (j = 0; j < n; j += 2) {",
+   "            int lo = *std_vector_int_opIndex_uint_2(&t.v, j + 1);",
+   "            k = lo | (*std_vector_int_opIndex_uint_2(&t.v, j) << 16);",
+   "#else"
+  ],
+  "after": [
+   "        for (i = 0; i < n; i += 2) {",
+   "            int lo = *std_vector_int_opIndex_uint_2(&t.v, i + 1);",
+   "            k = lo | (*std_vector_int_opIndex_uint_2(&t.v, i) << 16);",
+   "            std_vector_imp_cObjectId_insert(&self->keys, self->keys.data + self->keys.size, 1, &k);",
+   "        }",
+   "        std_vector_imp_dtor_13A040(&t, -1);"
+  ],
+  "after_new": [
+   "        for (i = 0; i < n; i += 2) {",
+   "            int lo = *std_vector_int_opIndex_uint_2(&t.v, i + 1);",
+   "            k = lo | (*std_vector_int_opIndex_uint_2(&t.v, i) << 16);",
+   "#endif",
+   "            std_vector_imp_cObjectId_insert(&self->keys, DATA_74310(&self->keys) + self->keys.size, 1, &k);",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/terrain_2.c",
+  "line": 425,
+  "before": [
+   "            int lo = *std_vector_int_opIndex_uint_2(&t.v, j + 1);",
+   "            k = lo | (*std_vector_int_opIndex_uint_2(&t.v, j) << 16);",
+   "#else",
+   "        for (i = 0; i < n; i += 2) {",
+   "            int lo = *std_vector_int_opIndex_uint_2(&t.v, i + 1);",
+   "            k = lo | (*std_vector_int_opIndex_uint_2(&t.v, i) << 16);"
+  ],
+  "old": [
+   "            std_vector_imp_cObjectId_insert(&self->keys, self->keys.data + self->keys.size, 1, &k);"
+  ],
+  "new": [
+   "#endif",
+   "            std_vector_imp_cObjectId_insert(&self->keys, DATA_74310(&self->keys) + self->keys.size, 1, &k);"
+  ],
+  "after": [
+   "        }",
+   "        std_vector_imp_dtor_13A040(&t, -1);",
+   "    }",
+   "}",
+   "#undef std_vector_int_ctor_int_int /* merge_units */",
+   "#undef std_vector_imp_cObjectId_reserve /* merge_units */"
+  ],
+  "after_new": [
+   "        }",
+   "        std_vector_imp_dtor_13A040(&t, -1);",
+   "    }",
+   "}",
+   "#undef std_vector_int_ctor_int_int /* merge_units */",
+   "#undef std_vector_imp_cObjectId_reserve /* merge_units */"
   ]
  },
  {

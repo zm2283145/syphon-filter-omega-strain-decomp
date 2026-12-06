@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003E1EF0 */
 #pragma push /* merge_units */
 /*
@@ -266,7 +267,14 @@ static inline void D3_E2150(void* p) { if (p) std_vector_deleter_cObjectId_dtor(
 static inline void D2_E2150(void* p) { if (p) D3_E2150(p); }
 static inline void D1_E2150(void* p) { if (p) D2_E2150(p); }
 static inline void D0_E2150(void* p) { if (p) D1_E2150(p); }
+#if REGION_KOR
+/* Korean: container accessors read the data/head pointer through a reference (the address is hoisted out of the loops). */
+static inline void**& Data_E2150(PV_E2150* v) { return v->data; }
+static inline void* Back_E2150(PV_E2150* v) { return Data_E2150(v)[v->count - 1]; }
+struct L_E2150 { int n; ANode_E2150* head; ANode_E2150*& Head() { return head; } void* front() { return Head()->val; } };
+#else
 static inline void* Back_E2150(PV_E2150* v) { return v->data[v->count - 1]; }
+#endif
 static inline void DelL0_E2150(void* l) { G_E2150 g; cArray_FuncDefPtr_dtor(l, -1); cMemMan_Deallocate(0, l, D_004BD4C0, 0x7F); }
 static inline void DelM0_E2150(void* mp) { G_E2150 g; cAssocArray_int_cArray_FuncDefPtrPtr_dtor(mp, -1); cMemMan_Deallocate(0, mp, D_004BD4C0, 0x81); }
 static inline void DelL_E2150(void* l) { DelL0_E2150(l); }
@@ -310,7 +318,11 @@ extern "C" void cScriptInterpreter_Reset(Mgr_E2150* m)
     DelM_E2150(m->map);
     m->map = 0;
     while (m->alCount > m->x4E60) {
+#if REGION_KOR
+        o = ((L_E2150*)&m->alCount)->front();
+#else
         o = m->alHead->val;
+#endif
         std_list_imp_voidPtr_remove_if(&m->alCount, MakePred_E2150(&o));
         {
             void* p = o;

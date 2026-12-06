@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00471F90 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -154,6 +155,13 @@ static inline void LGet(ThrList* l, ThrLIt* b, ThrLIt* e)
     cLListIterator_sMsgInfoPtr_ctor((Word*)e, (Word*)&u);
 }
 
+#if REGION_KOR
+/* Korean: the list's front accessor reads the head pointer through a reference; its address is hoisted out of the loop. */
+struct ThrL { int n; ThrListNode* head; ThrListNode*& Head() { return head; } };
+#define THR_HEAD(l) (((ThrL*)&(l)->pad0[4])->Head())
+#else
+#define THR_HEAD(l) ((l)->head)
+#endif
 static inline int MapNe(ThrIt* it, ThrIt* end)
 {
     cAssocArray_int_sMsgTypeInfo_Iterator_ctor(end, std_map_int_sMsgTypeInfo_end(D_00588020));
@@ -184,8 +192,8 @@ extern "C" void cNetMsgThrottle_NextFrame(void)
                 ThrMsg* msg;
                 LGet(l, &b, &e);
                 if (e.node == b.node) break;
-                ent = l->head->entry;
-                std_list_deleter_voidPtr_erase_listdeleter(l, ThrLIt(l->head));
+                ent = THR_HEAD(l)->entry;
+                std_list_deleter_voidPtr_erase_listdeleter(l, ThrLIt(THR_HEAD(l)));
                 printf(D_004C3430, now, ++D_00588030, it.node->key);
                 QueueMessage_cMessageR_cSystemP_int(ent->msg, ent->target, ent->flags);
                 msg = ent->msg;

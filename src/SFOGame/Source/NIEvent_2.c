@@ -160,6 +160,13 @@ static inline void* Alloc_00238A50(int size, int line)
 }
 #pragma push
 #pragma opt_strength_reduction off
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */
+static inline void**& VecData_00238A50(Vec_00238A50* v) { return v->data; }
+#define VECDATA_00238A50(v) VecData_00238A50(v)
+#else
+#define VECDATA_00238A50(v) ((v)->data)
+#endif
 extern "C" void cNIEventFXTrack_Init(Trk_00238A50* self, int owner, Pop_00238A50* r)
 {
     int n = (int)ReadF_00238A50(r);
@@ -229,7 +236,7 @@ extern "C" void cNIEventFXTrack_Init(Trk_00238A50* self, int owner, Pop_00238A50
             break;
         }
         if (c)
-            self->vec.data[i] = c;
+            VECDATA_00238A50(&self->vec)[i] = c;
     }
     self->owner = owner;
     self->f8 = 0x80000000;

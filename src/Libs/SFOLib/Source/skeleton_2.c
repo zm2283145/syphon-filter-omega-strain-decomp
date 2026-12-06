@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003A9220 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -146,7 +147,12 @@ static inline void merge_flush_func_003A94C0(void) {} /* merge_units */
 struct SNode { unsigned char b[0x1D0]; };
 struct SRec { char pad[0x20]; };
 struct SHdr { int count; char pad[0xC]; SRec recs[1]; };
+#if REGION_KOR
+/* Korean: the element accessor goes through a reference to the data pointer (its address is hoisted out of the loops). */
+struct SArr { int pad0; int count; SNode* data; SNode*& Data() { return data; } SNode& At(unsigned int i) { return Data()[i]; } int Size() const { return count; } };
+#else
 struct SArr { int pad0; int count; SNode* data; SNode& At(unsigned int i) { return data[i]; } int Size() const { return count; } };
+#endif
 struct SMtx { float m[16]; };
 struct SkelNodesT {
     SHdr* hdr;
@@ -184,8 +190,13 @@ void cSkeleton_CreateBones(SkelNodesT* s)
     for (i = 0; i < s->nodes.count; i++) {
         cBone_Init(&s->nodes.At(i), &s->hdr->recs[i]);
     }
+#if REGION_KOR
+    for (int j = 0; j < s->nodes.Size(); j++) {
+        SNode* n = &s->nodes.At(j);
+#else
     for (i = 0; i < s->nodes.Size(); i++) {
         SNode* n = &s->nodes.At(i);
+#endif
         unsigned char p = **(unsigned char**)(n->b + 0xC0);
         if (p != 0xFF)
             cBone_SetParent(n, &s->nodes.At(p));

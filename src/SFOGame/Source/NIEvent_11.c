@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0023EE90 */
 #pragma push /* merge_units */
 /*
@@ -76,12 +77,19 @@ static inline Node_0023EEA0* H(Node_0023EEA0* o)
 #pragma push
 #pragma inline_depth(8)
 #pragma opt_strength_reduction off
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */
+static inline Node_0023EEA0**& KidData_0023EEA0(Vec* v) { return v->p; }
+#define KIDS_0023EEA0(x) KidData_0023EEA0(&(x)->kids)
+#else
+#define KIDS_0023EEA0(x) ((x)->kids.p)
+#endif
 extern "C" Node_0023EEA0* cNIEventBase_GetFirstVUM(Node_0023EEA0* x)
 {
     if (x->Find()) return x->Find();
     for (int i = 0; i < x->kids.n; i++) {
-        if (H(x->kids.p[i]))
-            return H(x->kids.p[i]);
+        if (H(KIDS_0023EEA0(x)[i]))
+            return H(KIDS_0023EEA0(x)[i]);
     }
     return 0;
 }

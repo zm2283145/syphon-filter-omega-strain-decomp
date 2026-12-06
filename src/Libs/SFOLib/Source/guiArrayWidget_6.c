@@ -17,6 +17,14 @@ void GuiWidget_onRender(GuiGridWidget* self);
 }
 
 /* Draw visible column backgrounds, row backgrounds and cells before drawing children. */
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */
+struct WidthArr_423670 { int x0; int count; unsigned int* data; };
+static inline unsigned int*& WidthData_423670(WidthArr_423670* v) { return v->data; }
+#define COLW_423670(s) WidthData_423670((WidthArr_423670*)((char*)(s) + 0x60))
+#else
+#define COLW_423670(s) ((s)->columnWidths)
+#endif
 extern "C" void GuiArrayWidget_onRender(GuiGridWidget* self)
 {
     GuiGridRect columnRect;
@@ -28,18 +36,18 @@ extern "C" void GuiArrayWidget_onRender(GuiGridWidget* self)
         columnRect.x = x;
         columnRect.y = self->y;
         columnRect.width = self->columns == 1 ? self->width :
-            (float)(int)self->columnWidths[column + self->firstColumn];
+            (float)(int)COLW_423670(self)[column + self->firstColumn];
         columnRect.height = height;
         if (column + self->firstColumn >= self->columns)
             break;
         self->draw_column(column + self->firstColumn, &columnRect);
-        x += (float)(int)self->columnWidths[column + self->firstColumn];
+        x += (float)(int)COLW_423670(self)[column + self->firstColumn];
     }
 
     float y = self->y;
     float width = 0.0f;
     for (unsigned int column = 0; column < self->visibleColumns; ++column)
-        width += (float)(int)self->columnWidths[column + self->firstColumn];
+        width += (float)(int)COLW_423670(self)[column + self->firstColumn];
 
     for (unsigned int row = 0; row < self->visibleRows; ++row) {
         rowRect.x = self->x;
@@ -65,7 +73,7 @@ extern "C" void GuiArrayWidget_onRender(GuiGridWidget* self)
             cellRect.x = cellX;
             cellRect.y = cellY;
             cellRect.width = self->columns == 1 ? self->width :
-                (float)(int)self->columnWidths[column + self->firstColumn];
+                (float)(int)COLW_423670(self)[column + self->firstColumn];
             cellRect.height = (float)self->rowHeight;
             if (self->fixedViewport) {
                 int mappedRow = GuiArrayWidget_VisibleToFixedRow(self, row);
@@ -74,7 +82,7 @@ extern "C" void GuiArrayWidget_onRender(GuiGridWidget* self)
             } else {
                 self->draw_cell(column + self->firstColumn, row + self->firstRow, &cellRect);
             }
-            cellX += (float)(int)self->columnWidths[column + self->firstColumn];
+            cellX += (float)(int)COLW_423670(self)[column + self->firstColumn];
         }
         cellY -= (float)self->rowHeight;
     }
@@ -379,12 +387,12 @@ extern "C" void GuiArrayWidget_SetRowHeight(GuiGridWidget* self, unsigned int he
 extern "C" void GuiArrayWidget_SetColumnWidth(GuiGridWidget* self, unsigned int column, unsigned int width)
 {
     if (column < self->columns - 1)
-        self->columnWidths[column] = width;
+        COLW_423670(self)[column] = width;
     if (column == self->columns - 1) {
         int remaining = (int)self->width;
         for (unsigned int previous = 0; previous < self->columns - 1; ++previous)
             remaining -= GuiArrayWidget_GetColumnWidth(self, previous);
-        self->columnWidths[column] = remaining > 0 ? remaining : width;
+        COLW_423670(self)[column] = remaining > 0 ? remaining : width;
     }
 }
 
@@ -393,7 +401,7 @@ extern "C" unsigned int GuiArrayWidget_GetColumnWidth(GuiGridWidget* self, unsig
 {
     if (column >= self->columns)
         return 0;
-    return self->columnWidths[column];
+    return COLW_423670(self)[column];
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_00424820 */

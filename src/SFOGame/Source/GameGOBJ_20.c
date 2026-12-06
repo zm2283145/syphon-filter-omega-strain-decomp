@@ -340,7 +340,13 @@ void cInteractGOBJ_HandleBuddyClimb(cInteractGOBJ_216580* self, In_216580* msg);
 void nCAS_StopPerformingAction(Obj_216580* o, int f);
 int cGOBJ_HandleMessage(cInteractGOBJ_216580* self, void* ev);
 }
+#if REGION_KOR
+/* Korean: the element accessor reads the array's data pointer through a reference; the address of the pointer is hoisted out of the loop. */
+static inline void**& Data_216580(Rel_216580* r) { return r->c; }
+static inline void* At_216580(Rel_216580* r, unsigned int i) { return Data_216580(r)[i]; }
+#else
 static inline void* At_216580(Rel_216580* r, unsigned int i) { return r->c[i]; }
+#endif
 static inline int IsAuth_216580(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
 static inline int ObjId_216580(Obj_216580* o) { return o ? o->id : 0; }
 static inline void Free_216580(Msg_216580* p, int line)

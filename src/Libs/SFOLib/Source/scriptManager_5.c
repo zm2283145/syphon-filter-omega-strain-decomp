@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin cAssocArray_int_cArray_FuncDefPtrPtr_Iterator_ctor */
 #pragma push /* merge_units */
 /*
@@ -283,7 +284,12 @@ void cScriptInterpreter_exportData(void* self, Writer* w)
         Writer_PutString(w, cScriptBase_getClassName(e->ref->key));
         Writer_PutInt(w, na);
         for (j = 0; j < na; j++)
+#if REGION_KOR
+            /* Korean: the argument list (count at 0xC, data at 0x10) is indexed through the list accessor. */
+            Writer_PutString(w, cScriptBase_getClassName(((KeyRef*)At((PtrList*)&e->pad8, j))->key));
+#else
             Writer_PutString(w, cScriptBase_getClassName(e->args[(unsigned int)j]->key));
+#endif
     }
 }
 /* merge_units: generate this block's code under its own pragmas */

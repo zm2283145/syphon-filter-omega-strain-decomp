@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00333170 */
 #pragma push /* merge_units */
 /*
@@ -89,6 +90,15 @@ void cAgentData_UpdateAchievement(void* self, AwardP* p, void* q, int force);
 void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int idx, IV* out);
 }
 #pragma opt_strength_reduction off
+#if REGION_KOR
+/* Korean: the state array (an embedded array object at Grp+4: x0, count, data) is indexed through an accessor that takes
+   the array object; the address of its data pointer is hoisted out of the loop. */
+struct GrpArr { int x0; int count; char* data; };
+static inline char*& GrpArrData(GrpArr* v) { return v->data; }
+#define GRP_STATES(g) GrpArrData((GrpArr*)&(g)->b)
+#else
+#define GRP_STATES(g) ((g)->states)
+#endif
 static inline bool IsDone(AwardP* p) { bool r = false; if (p) r = p->done != 0; return r; }
 extern "C" void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int idx, IV* out)
 {
@@ -101,11 +111,11 @@ extern "C" void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int i
         Item* ip;
         if (type == 4) {
             ip = &D_00532BB8[i];
-            ip->state = g->states[i];
+            ip->state = GRP_STATES(g)[i];
         } else {
             void* name;
             int off = idx * sizeof(TEnt);
-            char st = g->states[i];
+            char st = GRP_STATES(g)[i];
             name = nGlobalization_GetStringTag(((TEnt*)((char*)D_00532A70[type].ents + off))->names + i);
             item.text = nGlobalization_GetString_charP(name);
             item.name = name;

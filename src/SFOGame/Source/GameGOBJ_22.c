@@ -79,6 +79,14 @@ void* cFileMan_dtor(void* p, short flag); /* merge_units */
 
 extern int cGOBJ_HandleMessage(Path_00219070* self, void* ev);
 }
+#if REGION_KOR
+/* Korean: the element accessor reads the array's data pointer through a reference; the address of the pointer is hoisted out of the loop. */
+struct NodeArr_00219070 { int x0; int count; Node_00219070** data; };
+static inline Node_00219070**& NodeData_00219070(NodeArr_00219070* v) { return v->data; }
+#define NODES_00219070(s) NodeData_00219070((NodeArr_00219070*)((char*)(s) + 0x74))
+#else
+#define NODES_00219070(s) ((s)->nodes)
+#endif
 static inline int ObjId_00219070(Obj_00219070* o) { return o ? o->id : 0; }
 #pragma opt_strength_reduction off
 extern "C" int cPathedGOBJ_HandleMessage(Path_00219070* self, void* ev)
@@ -110,7 +118,7 @@ extern "C" int cPathedGOBJ_HandleMessage(Path_00219070* self, void* ev)
             cMessage_dtor(&s, 0);
         }
         for (i = 0; i < self->count; i++) {
-            if (self->nodes[i]->type == 0xB) {
+            if (NODES_00219070(self)[i]->type == 0xB) {
                 LiftMsg_00219070* m = &msg;
                 cMessage_ctor_cMessageNameR(m, &g_TriggerMsgKey);
                 msg.vtable = D_004DAF10;
@@ -118,7 +126,7 @@ extern "C" int cPathedGOBJ_HandleMessage(Path_00219070* self, void* ev)
                 msg.floor = 0;
                 m->to = ObjId_00219070(0);
                 m->from = ObjId_00219070(0);
-                QueueMessage_cMessageR_cSystemP_int(&msg, self->nodes[i], 0);
+                QueueMessage_cMessageR_cSystemP_int(&msg, NODES_00219070(self)[i], 0);
                 msg.vtable = D_004DAF10;
                 cMessage_dtor(&msg, 0);
             }

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003D6C80 */
 #pragma push /* merge_units */
 /*
@@ -241,7 +242,13 @@ typedef struct O7380 { int x0; int x4; V7380 vec; int x18; } O7380;
 extern "C" {
 void std_vector_intPtr_ctor(V7380* v);
 }
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */
+static inline int*& Data7380(V7380* v) { return v->data; }
+static inline int* At(V7380* v, unsigned int i) { return &Data7380(v)[i]; }
+#else
 static inline int* At(V7380* v, unsigned int i) { return &v->data[i]; }
+#endif
 extern "C" O7380* MemberFunc_ctor(O7380* o, int x0, int x4, int x18, int n, int* src)
 {
     V7380* v; int i; int zero;

@@ -506,6 +506,16 @@ char * cArray_eRequirementState_opIndex(); /* merge_units */
 
 void std_vector_imp_tMissionStats_resize(LvlVec_61E0* v, unsigned int n, const Lvl_61E0* value);
 
+#if REGION_KOR
+/* Korean: the array data pointers are read through their address (the address is hoisted out of the loops). */
+static inline E20_61E0** ListData_61E0(V16_61E0* v) { return &v->data; }
+static inline char** ByteData_61E0(BV_61E0* v) { return &v->data; }
+#define LIST_AT_61E0(v, i) ((*ListData_61E0(v))[i])
+#define BYTE_AT_61E0(v, i) ((*ByteData_61E0(v))[i])
+#else
+#define LIST_AT_61E0(v, i) ((v)->data[i])
+#define BYTE_AT_61E0(v, i) ((v)->data[i])
+#endif
 void cAgentData_Reset(Agent_61E0* a)
 {
     int i;
@@ -517,13 +527,17 @@ void cAgentData_Reset(Agent_61E0* a)
     for (k = 0; k < 5; k++) {
         int j;
         for (j = 0; j < a->lists[k].count; j++) {
-            E20_61E0* e = &a->lists[k].data[(unsigned)j];
+            E20_61E0* e = &LIST_AT_61E0(&a->lists[k], (unsigned)j);
             int m;
             e->flag = 0;
             for (m = 0; m < cArray_eRequirementState_Size(&e->v); m++) *cArray_eRequirementState_opIndex(&e->v, m) = 0;
         }
     }
-    for (i = 0; i < a->bytes.count; i++) a->bytes.data[i] = 0;
+#if REGION_KOR
+    { int j; for (j = 0; j < a->bytes.count; j++) BYTE_AT_61E0(&a->bytes, j) = 0; }
+#else
+    for (i = 0; i < a->bytes.count; i++) BYTE_AT_61E0(&a->bytes, i) = 0;
+#endif
     for (i = 0; i < 8; i++) a->objectiveBits[i] = 0;
     for (i = 0; i < 8; i++) a->missionBits[i] = 0;
     { int j; for (j = 0; j < 9; j++) a->unkB08[j] = 0; }

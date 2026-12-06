@@ -515,6 +515,13 @@ struct Ev_415510 {
     short count;
 };
 struct Node_415510 { char pad[8]; int value; };
+#if REGION_KOR
+/* Korean: the focus list's front() reads the head pointer through a reference (its address is hoisted out of the loops). */
+struct L_415510 { int n; Node_415510* head; Node_415510*& Head() { return head; } int front() { return Head()->value; } };
+#define FRONT_415510(w) (((L_415510*)&(w)->count)->front())
+#else
+#define FRONT_415510(w) ((w)->first->value)
+#endif
 struct Pad_415510 { char pad[0x14C]; unsigned int cur; char pad150[8]; unsigned int prev; char pad15C[0x1C0 - 0x15C]; };
 struct W_415510 {
     VPAD16(p) VPAD8(q) VPAD1(r)
@@ -574,11 +581,11 @@ extern "C" int GuiCanvas_ProcessInput_cJoystickR(W_415510* w, Pad_415510* pads)
                 ev.b = rel;
                 ev.button = D_004940B0[j];
                 ev.count = 0;
-                D_00571FD8 = w->count ? w->first->value : 0;
+                D_00571FD8 = w->count ? FRONT_415510(w) : 0;
                 D_00571FE0[p][j] = 0;
                 D_00572060[p][j] = now;
                 w->Event(&ev);
-            } else if ((m & cur) && (w->mask & m) && w->count && D_00571FD8 == w->first->value) {
+            } else if ((m & cur) && (w->mask & m) && w->count && D_00571FD8 == FRONT_415510(w)) {
                 int e = now - D_00572060[p][j] - 300;
                 if (e >= 0) {
                     int c = D_00571FE0[p][j];
@@ -720,6 +727,13 @@ int* std_list_GuiWidgetPtr_front(L4Node** self); /* merge_units */
 
 }
 
+#if REGION_KOR
+/* Korean: the queue's front accessor reads the head pointer through a reference; its address is hoisted out of the loop. */
+static inline LNode_415950*& QHead_415950(List_415950* l) { return l->head; }
+#define QHEAD_415950(o) QHead_415950(&(o)->queue)
+#else
+#define QHEAD_415950(o) ((o)->queue.head)
+#endif
 extern "C" void GuiCanvas_NextFrame(W_415950* o, float dt)
 {
     if (o->flags & 4) {
@@ -759,14 +773,14 @@ extern "C" void GuiCanvas_NextFrame(W_415950* o, float dt)
         o->busy = 1;
         while (o->queue.size) {
             if ((*std_list_GuiWidgetPtr_front(&o->queue))->flags & 4) {
-                W_415950* w = o->queue.head->value;
+                W_415950* w = QHEAD_415950(o)->value;
                 ((U_415950*)w)->Update(dt);
-                if (o->queue.size && w == o->queue.head->value) {
-                    pos1.node = o->queue.head;
+                if (o->queue.size && w == QHEAD_415950(o)->value) {
+                    pos1.node = QHEAD_415950(o);
                     std_list_deleter_voidPtr_erase_listdeleter(&res1, &o->queue, &pos1);
                 }
             } else {
-                pos2.node = o->queue.head;
+                pos2.node = QHEAD_415950(o);
                 std_list_deleter_voidPtr_erase_listdeleter(&res2, &o->queue, &pos2);
             }
         }

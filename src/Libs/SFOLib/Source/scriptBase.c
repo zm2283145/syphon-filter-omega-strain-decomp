@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003D5C30 */
 #pragma push /* merge_units */
 /*
@@ -593,6 +594,15 @@ static inline void WInt6730(W6730* w, int v)
     *w->cur++ = v;
 }
 #pragma opt_strength_reduction off
+#if REGION_KOR
+/* Korean: the entry array (an embedded array object at +4: x0, count, data) is indexed through an accessor that takes the
+   array object; the address of its data pointer is hoisted out of the loop. */
+typedef struct A6730 { int x0; int count; E6730* data; } A6730;
+static inline E6730** Ents6730(A6730* a) { return &a->data; }
+#define ENTS6730(s) (*Ents6730((A6730*)&(s)->pad))
+#else
+#define ENTS6730(s) ((s)->ents)
+#endif
 void EnumDef_exportData(S6730* s, W6730* w)
 {
     int n;
@@ -601,8 +611,8 @@ void EnumDef_exportData(S6730* s, W6730* w)
     n = s->count;
     WInt6730(w, n);
     for (i = 0; i < n; i++) {
-        WStr6730(w, s->ents[i].name);
-        WInt6730(w, s->ents[i].val);
+        WStr6730(w, ENTS6730(s)[i].name);
+        WInt6730(w, ENTS6730(s)[i].val);
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -658,6 +668,16 @@ static inline void Writer_PutInt(Writer* w, int v)
 }
 #pragma opt_strength_reduction off
 /* Serialises the name key, the item name/key pairs and the key list. */
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object (x0, count, data) and reads its data pointer through its address; the address is hoisted out of the loop. */
+typedef struct Arr3D68B0 { int x0; int count; void* data; } Arr3D68B0;
+static inline void** ArrP3D68B0(Arr3D68B0* a) { return &a->data; }
+#define ITEMS3D68B0(o) ((Item**)*ArrP3D68B0((Arr3D68B0*)((char*)(o) + 0x4)))
+#define KEYS3D68B0(o) ((__typeof__((o)->keys))*ArrP3D68B0((Arr3D68B0*)((char*)(o) + 0x24)))
+#else
+#define ITEMS3D68B0(o) ((o)->items)
+#define KEYS3D68B0(o) ((o)->keys)
+#endif
 void ClassDef_exportFields(Obj* o, Writer* w)
 {
     int n;
@@ -669,13 +689,20 @@ void ClassDef_exportFields(Obj* o, Writer* w)
     n = o->nItems;
     Writer_PutInt(w, n);
     for (i = 0; i < n; i++) {
-        Writer_PutString(w, o->items[i]->name);
-        Writer_PutString(w, cScriptBase_getClassName(o->items[i]->key));
+        Writer_PutString(w, ITEMS3D68B0(o)[i]->name);
+        Writer_PutString(w, cScriptBase_getClassName(ITEMS3D68B0(o)[i]->key));
     }
+#if REGION_KOR
+    { int m; int j; m = o->nKeys;
+    Writer_PutInt(w, m);
+    for (j = 0; j < m; j++)
+        Writer_PutString(w, cScriptBase_getClassName(KEYS3D68B0(o)[j])); }
+#else
     n = o->nKeys;
     Writer_PutInt(w, n);
     for (i = 0; i < n; i++)
-        Writer_PutString(w, cScriptBase_getClassName(o->keys[i]));
+        Writer_PutString(w, cScriptBase_getClassName(KEYS3D68B0(o)[i]));
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef strlen /* merge_units */

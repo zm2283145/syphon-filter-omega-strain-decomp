@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0023C100 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -919,6 +920,13 @@ extern int cGOBJ_IsActive(NodeObj* o);
 #pragma push
 #pragma opt_strength_reduction off
 
+#if REGION_KOR
+/* Korean: the element accessor reads the array's data pointer through its address; the address is hoisted out of the loop. */
+static inline int** KidsP_3D810(PtrVec* v) { return (int**)&v->data; }
+#define KIDS_3D810(v) (*KidsP_3D810(v))
+#else
+#define KIDS_3D810(v) ((v)->data)
+#endif
 int cNIEventBase_NumChildrenActive(NodeObj* self, int flag)
 {
     int total = 0; int ok;
@@ -927,7 +935,7 @@ int cNIEventBase_NumChildrenActive(NodeObj* self, int flag)
         if (COUNTS(self, flag)) total++;
     }
     for (i = 0; i < self->kids.count; i++) {
-        NodeObj* c = (NodeObj*)self->kids.data[i];
+        NodeObj* c = (NodeObj*)KIDS_3D810(&self->kids)[i];
         int n = 0;
         int j;
         ok = c->f2D != 0 && c->f2C != 0 && !(cGOBJ_IsStreaming(c) != 0); if (ok) {

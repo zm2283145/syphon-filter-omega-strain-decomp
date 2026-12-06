@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003DF710 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -36,6 +37,14 @@ static inline void Pt2_FreeObj(Pt2_RObj* o) {
     cMemMan_Deallocate(0, o, D_004BD4C0, 0x752);
 }
 #pragma opt_strength_reduction off
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loop. */
+struct Pt2_ArgArr { int x0; int count; Pt2_ArgType** data; };
+static inline Pt2_ArgType**& Pt2_ArgData(Pt2_ArgArr* v) { return v->data; }
+#define PT2_ARGTYPES(h) Pt2_ArgData((Pt2_ArgArr*)((char*)(h) + 8))
+#else
+#define PT2_ARGTYPES(h) ((h)->argTypes)
+#endif
 extern "C" int cScriptInterpreter_callScheduledFunction(Pt2_Interp* in, Pt2_Handler* h, int* args, int n, int ctx) {
     int ret = 0;
     int j;
@@ -47,7 +56,7 @@ extern "C" int cScriptInterpreter_callScheduledFunction(Pt2_Interp* in, Pt2_Hand
         if (i < n) {
             int* a = args;
             do {
-                int t = h->argTypes[i]->type;
+                int t = PT2_ARGTYPES(h)[i]->type;
                 if (t >= 100) {
                     Pt2_TInfo* ti = cScriptBase_getClass(t);
                     if (ti && ti->isObj && !cScriptInterpreter_UseIdInsteadOfPointer(in, h, ti)) *a = cScriptInterpreter_getObjPtr(*a);
@@ -61,7 +70,7 @@ extern "C" int cScriptInterpreter_callScheduledFunction(Pt2_Interp* in, Pt2_Hand
         if (j < n) {
             
             do {
-                int t = h->argTypes[j]->type;
+                int t = PT2_ARGTYPES(h)[j]->type;
                 if (t >= 100) {
                     Pt2_TInfo* ti = cScriptBase_getClass(t);
                     if (ti && ti->owned) Pt2_FreeObj((Pt2_RObj*)*args);

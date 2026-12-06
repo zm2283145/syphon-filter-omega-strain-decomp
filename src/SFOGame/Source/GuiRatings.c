@@ -557,7 +557,12 @@ public:
     void SetColor(QCol c) { r = c.r; g = c.g; b = c.b; a = c.a; }
 };
 typedef struct Entry { char pad[8]; unsigned char used; char pad9[0xB]; } Entry;
+#if REGION_KOR
+/* Korean: the element accessor reads the data pointer through a reference (its address is hoisted out of the loop). */
+struct RList { int f0; int count; Entry *entries; int Count() { return count; } Entry *&Data() { return entries; } Entry &operator[](unsigned int i) { return Data()[i]; } };
+#else
 struct RList { int f0; int count; Entry *entries; int Count() { return count; } Entry &operator[](unsigned int i) { return entries[i]; } };
+#endif
 struct Self_0034DD20 {
     char pad[0x64];
     int f64;

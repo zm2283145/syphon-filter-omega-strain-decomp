@@ -123,7 +123,14 @@ static inline void merge_flush_func_00241E30(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct Spr { int f0; float f4; };
+#if REGION_KOR
+/* Korean: the element accessor reads the data pointer through a reference (its address is hoisted out of the loop). */
+struct SprVec { int cap; int n; Spr** data; int pad; Spr**& Data() { return data; } };
+#define SPR_AT(h, i) ((h)->v.Data()[i])
+#else
 struct SprVec { int cap; int n; Spr** data; int pad; };
+#define SPR_AT(h, i) ((h)->v.data[i])
+#endif
 struct Tgt { char pad[0x130]; int f130; };
 struct Ent { char pad[0xF0]; unsigned char type; char padF1[0xF]; signed char b100; char p101[0x2F]; int f130; };
 struct Hud { char pad[0x7C]; SprVec v; int cur; };
@@ -208,7 +215,7 @@ extern "C" int cHud_SetScope(Hud* h, int on, int a2_, Ent* e, Tgt* t)
     if (idx < 0) cHud_DeactivateNoFireIcon(h);
     if (e && e->type == 1) cHud_DeactivateNoFireIcon(h);
     for (int i = 0; i < h->v.n; i++) {
-        if (i != idx - 1 && h->v.data[i]->f4 == 0.0f)
+        if (i != idx - 1 && SPR_AT(h, i)->f4 == 0.0f)
             cInterfaceElement_Activate(*std_vector_cInterfaceElementPtr_opIndex(&h->v, i), 0);
     }
     h->cur = idx;

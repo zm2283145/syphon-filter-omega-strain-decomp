@@ -56,12 +56,17 @@ This document covers the PAL-specific source for those functions and how it is c
   `ee-gcc2.96 -c -O2 -G0 -w` (8-byte register slots, sibling-call `j` tails, nops before
   8-aligned jump targets), while the US build used 2.95.3/2.9-991111. The file maps
   `unit -> {"compiler", "flags"}`; `region_match.py` runs that compiler directly for the
-  listed EE-GCC units (keeping the `-I` flags of the US command, plus `-DSFO_PAL`). The US
+  listed EE-GCC units (keeping the `-I` flags of the US command, plus `-DSFO_PAL`); a listed
+  unit that the US build compiles with MWCC (`main/func_0027CFB0`, sceNetcnfifFreeWorkarea)
+  is compiled with the region EE-GCC in the same way. The US
   build ignores the file. Only list units the carry-over doesn't already match (overriding
   the mc2 `_sceMcCore*` units made carried functions regress).
 * **Inferred-symbol rules** in `region_match.py` (`Carry.validate_symbols`, `verify`):
   * bss/zero-data symbols with no located neighbour are accepted when another such symbol
-    within 0x400 has the same US->PAL delta (a library's bss moved as a whole);
+    within 0x400 has the same US->PAL delta (a library's bss moved as a whole); the distance
+  to a neighbour is the gap between the two objects (an object extends to the next symbol),
+  so a 4 KiB bss buffer is adjacent to the symbol after its end (pal4: the netcnfif
+  callback and mc2 thread stacks);
   * a data symbol whose PAL address comes only from a small (<= 8 bytes), all-zero data
     block placed by the carry-over between its neighbours (`Carry.weak_data`) may be
     re-voted by compiled references; the vote is then validated like any other
@@ -121,6 +126,12 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   Korean layout has them (`k3C`, `k74`), so the dtor reuses the Korean path with
   `#if REGION_KOR || REGION_PAL` and `REGION_KSEL(REGION_SEL(us, pal), kor)`. Other units
   with `#if REGION_KOR` layout guards may yield more PAL matches the same way.
+* Round pal4 (claude-pal-1, 2026-12-06): 453 (+12). cGameSound_Load (PAL format string
+  `SNDVAG%s.HOG`), GuiNetAgencyCell_PollLobby and _onMessage, GuiOnlineOptions_onMessage,
+  GuiSaveAgentWidget_StartChecks (PAL 0x371590, Prepare inlined),
+  GuiOnlineOfflineSelect_onAdvanceTime/onWake/SetOnlineState,
+  std_vector_deleter_cString_clear (PAL 0x2A2EF0), sce_callback_function,
+  sceNetcnfifCreateMc2Thread and sceNetcnfifFreeWorkarea. Korean stays 506.
 * 8 more functions match with unchanged US code. The carry-over missed them because their
   relocations point at different PAL addresses (`unchanged_code`). Static initializers
   (`__sinit_*`) are counted when their data references resolve by content
@@ -174,6 +185,19 @@ After `ninja -t clean`, `ninja report` needs the target objects again
 * **Checker mapping fixes**: when a US data symbol maps to the wrong PAL address (pointer
   variables, or functions without a verified PAL address such as a PAL-rewritten
   StartChecks), use a `D_pal_`/`func_pal_` literal inside the `REGION_PAL` code.
+* **Address CSE** (pal4): when one member is read and written (or read several times around
+  calls) through the same struct view, MWCC keeps the member's address in a callee-saved
+  register; PAL reloads from the object. Reading through a second view of the same object
+  (another struct type with the member at the same offset) gives the PAL code. Disclosed in
+  the source where used (StartChecks, Refresh_pal_OOS).
+* **Label padding** (pal4): the join label of a user `if` is aligned to 8 bytes with a `nop`,
+  the internal label of a `&&` chain is not; a flag computed as `a && b && !c` instead of
+  nested `if`s moves the `nop` (Refresh_pal_OOS). A flag declared `unsigned char`/`int`
+  instead of `bool` changes its register priority.
+* **Scoped busy flag**: a 16-byte hole at the top of a PAL frame is the busy-flag guard
+  object (inline ctor/dtor), also in GuiOnlineOptions_onMessage (that block is C++ in PAL).
+* **Reused locals**: a pointer local reused for a later value keeps its early register
+  priority (PollLobby: the name pointer of the comparison is reused for `b.c_str()`).
 * **MWCC tips**: locals declared first get higher stack slots and callee-saved register
   priority. Call arguments are evaluated left to right, so precompute into a temporary when
   PAL evaluates a later argument first.
@@ -183,11 +207,20 @@ After `ninja -t clean`, `ninja report` needs the target objects again
 * Earlier blockers that are now matched: the `PushMessageBox` callers, the PAL video
   rewrites (GetDisplayFlags, Render, FirstFrame, Init), cFont_ctor/dtor, cDME_ExitGame,
   SFOLibInit_RequestEzNetConfig and GuiOnlineConnect_ctor.
-* **Register-allocation near misses** (structure right, registers differ), for example
-  GuiSaveAgentWidget_StartChecks (PAL 0x371590, Prepare inlined: an extra callee-saved
-  register holds `&self->dlg`), cHotbox_HandleEnter, GuiCommandCenter_onAdvanceTime and
-  GuiOnlineConnect_Connect.
-* **No standalone PAL counterpart**: SaveAgentWidget_Prepare (inlined into StartChecks).
+* **Near misses** (pal4 state): GuiKeyboard_ApplyLayout (3 words: PAL emits the hoisted
+  `&sp.count` after the two other hoisted addresses), cSubtitleFeed_LoadINI (PAL keeps
+  `len - 12` in `v1` in the `bnez` delay slot and adds it to `file + 4` after the join),
+  cGameFrontEnd_NextFrame (PAL computes `&o->s300` and `+ 4` in two instructions before
+  the test), GuiCommandCenter_onAdvanceTime.
+* **No standalone PAL counterpart**: SaveAgentWidget_Prepare (inlined into StartChecks, PAL
+  0x371590); cMemCard_FileExists (its search loop is inlined into
+  cMemCard_GetClustersNeeded, PAL 0x42F738; PAL MemCard_3 runs GetFilenames 0x42F820 ->
+  MakeGameDir 0x42F8B0 with no gap); GuiEndGameObjectives_dtor_void (PAL has two copies of
+  this destructor, 0x375530 and 0x46BBC0, both carried by GuiObjectives_dtor_2 and
+  GuiMapScreen_dtor_void; US has three); the two string-compare template copies of
+  GuiOnlineOfflineSelect_3 (no copy inside the PAL unit 0x2A3390-0x2A3F50).
+* sceNetcnfifSync/Check are `j sce_sync` and wait for sce_sync; dmaIOP waits for the PAL
+  libezctl data layout.
 * **SDK library versions**: the PAL libezcnf/libezctl (ezNetCnf*/ezNetCtl*, 14 functions)
   are a different SDK release (other function sizes and an extra function); no cheap match.
   sceNetcnfifSetup, LoadEntryAuto, sce_sync and my_open (gcc 2.96) are near misses:

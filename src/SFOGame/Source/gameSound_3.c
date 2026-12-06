@@ -270,7 +270,7 @@ int cGameSound_Load(char* arg0) {
         else
             suf = Loc_GetLanguageSuffix();
         sprintf(snd, "%s\\%s\\SND.HOG", D_0048B2F8, g_LevelDirName);
-        sprintf(vag, "%s\\%s\\SNDVAG.HOG%s", D_0048B2F8, g_LevelDirName, suf);
+        sprintf(vag, "%s\\%s\\SNDVAG%s.HOG", D_0048B2F8, g_LevelDirName, suf);
         sprintf(vagloc, "ZMEDIA\\SNDVAG%s.HOG", suf);
     }
 #else

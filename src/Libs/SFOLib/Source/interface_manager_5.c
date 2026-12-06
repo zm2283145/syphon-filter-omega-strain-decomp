@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00413800 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -375,7 +376,13 @@ extern void* String_Dtor(void* e, short f);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
 
+#if REGION_PAL
+/* PAL destroys each element through the string destructor that takes -1, without a null test. */
+extern void* String_Dtor_138350(void* e, short f);
+static inline void destroy_(E413F20* p) { String_Dtor_138350(p, -1); }
+#else
 static inline void destroy_(E413F20* p) { if (p) String_Dtor(p, 0); }
+#endif
 void std_vector_deleter_cString_clear(V413F20* v)
 {
     E413F20* b = v->data;

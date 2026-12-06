@@ -312,11 +312,22 @@ class Carry:
         return self.symbol_contents_match(ua, ra) is None
 
     def neighbour_delta(self, name, ua, delta, span=0x400):
-        """Whether a located US symbol near ua (other than name) has the same region delta."""
+        """Whether a located US symbol near ua (other than name) has the same region delta.
+
+        The distance is the gap between the two objects (an object extends to the next
+        symbol), not between their starts: a 4 KiB bss buffer is still adjacent to the
+        symbol right after its end."""
         i = bisect.bisect_left(self.us_sym_addrs, ua)
-        for j in list(range(i - 1, max(i - 6, -1), -1)) + list(range(i + 1, min(i + 6, len(self.us_sym_addrs)))):
+        n = len(self.us_sym_addrs)
+        for j in list(range(i - 1, max(i - 6, -1), -1)) + list(range(i + 1, min(i + 6, n))):
             a = self.us_sym_addrs[j]
-            if abs(a - ua) > span or a == ua:
+            if a == ua:
+                continue
+            if a > ua:
+                gap = a - (self.us_sym_addrs[i + 1] if self.us_sym_addrs[i] == ua and i + 1 < n else ua)
+            else:
+                gap = ua - self.us_sym_addrs[j + 1]
+            if max(gap, 0) > span:
                 continue
             for nm in self.glob_by_addr.get(a, [None]):
                 if nm == name:
@@ -493,6 +504,14 @@ def compile_unit(us, unit, serial, outdir):
     env = None
     if any(a.endswith("compile_aligned.py") for a in argv) and "--" in argv:
         argv = gcc_region_command(argv, unit, serial, out)
+        env = dict(os.environ, GLIBC_TUNABLES=GCC_GLIBC_TUNABLES)
+    elif region_compiler_overrides(serial).get(unit):
+        # A unit the US build compiles with MWCC but the region built with EE-GCC
+        # (an SDK function written for MWCC in the US tree): run the region compiler directly.
+        ov = region_compiler_overrides(serial)[unit]
+        src = next(a for a in argv if a.endswith((".c", ".cpp")) and a.startswith("src/"))
+        argv = ([str(ROOT / ".tools" / "eegcc" / ov["compiler"] / "bin" / "ee-gcc")] + shlex.split(ov["flags"])
+                + [a for a in argv if a.startswith("-I")] + [REGION_DEFINES[serial], "-o", str(out), src])
         env = dict(os.environ, GLIBC_TUNABLES=GCC_GLIBC_TUNABLES)
     else:
         cc = next((i for i, a in enumerate(argv) if a.lower().endswith(("mwccps2.exe", "ee-gcc.exe"))), None)

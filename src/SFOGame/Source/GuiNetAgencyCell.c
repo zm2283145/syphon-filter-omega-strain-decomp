@@ -183,16 +183,22 @@ extern void GuiScreen_PollLobby(S_002AF040* self);
 extern int func_pal_0041F810(String* s);
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* dst, String* src);
 #endif
+#if REGION_PAL
+static inline int PollLobby_MsgId(E_002AF040* e)
+{
+    return e->id == 2 ? 0x2F : 0x7F;
+}
+#endif
 void GuiNetAgencyCell_PollLobby(S_002AF040* self)
 {
-#if REGION_PAL
-    int k;
-#endif
     G_002AF040* g;
     int i;
     E_002AF040* e;
     L_002AF040* list;
     int n;
+#if REGION_PAL
+    char* pb;
+#endif
     if (!self->b78)
         return;
     g = cDME_GetLobby();
@@ -204,19 +210,24 @@ void GuiNetAgencyCell_PollLobby(S_002AF040* self)
         e = SFOLobbyList_GetSlot(list, i);
         if (e && (e->id == 2 || e->id == 6) && !e->f4) {
             e->f4 = 1;
+#if REGION_PAL
+            pb = std_basic_string_char_char_traits_char_c_str(&self->s174);
+            if (!String_CompareNoCase(&e->name, pb)) {
+#else
             if (!String_CompareNoCase(&e->name, std_basic_string_char_char_traits_char_c_str(&self->s174))) {
+#endif
 #if REGION_PAL
                 String a;
                 String b;
-                char* pa;
-                char* pb;
+                                char* pa;
                 void* mgr;
+                int k;
                 self->b78 = 0;
                 std_basic_string_char_char_traits_char_ctor_charP(&a, &e->fC);
                 std_basic_string_char_char_traits_char_ctor_charP(&b, &e->name);
                 func_pal_0041F810(&a);
                 func_pal_0041F810(&b);
-                k = e->id == 2 ? 0x2F : 0x7F;
+                k = PollLobby_MsgId(e);
                 pb = std_basic_string_char_char_traits_char_c_str(&b);
                 pa = std_basic_string_char_char_traits_char_c_str(&a);
                 mgr = D_004FFC04;

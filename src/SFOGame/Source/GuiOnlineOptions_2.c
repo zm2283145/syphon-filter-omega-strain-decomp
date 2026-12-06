@@ -42,7 +42,7 @@ extern int GuiLobbyScreen_onMessage(S2A97F0* s, int a, unsigned short b, int c, 
 extern void* D_004FFC04;
 extern unsigned char D_pal_0057D638; /* busy flag of the 0x21 handler */
 extern void func_pal_002A4770(void*);
-extern int FrontEnd_FlushMessages(void*);
+extern void FrontEnd_StopSplashThread(void*);
 extern void* Gui_Manager(void);
 extern void* Gui_Canvas(void);
 extern void* GuiManager_OpenGui(void*, char*, char*);
@@ -53,15 +53,23 @@ int cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int, int);
 int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int);
 #endif
 #if REGION_PAL
+#pragma cplusplus on
+extern "C" {
+struct Busy_002A97F0 {
+    Busy_002A97F0() { if (!D_pal_0057D638) D_pal_0057D638 = 1; }
+    ~Busy_002A97F0() { D_pal_0057D638 = 0; }
+};
+}
+#endif
+#if REGION_PAL
 /* PAL: leave the lobby for the online/offline selection screen.
- * Code matches PAL; only the frame differs (PAL 0x70 vs 0x60). */
+ * The busy flag is a scoped object (its 16-byte slot gives the PAL frame), so this block is C++ in PAL. */
 static inline void pal_to_onoffsel(S2A97F0* s)
 {
+    Busy_002A97F0 busy;
     void* scr;
     void* ui;
     int box;
-    if (!D_pal_0057D638)
-        D_pal_0057D638 = 1;
     func_pal_002A4770(D_004FFC04);
     scr = GuiManager_OpenGui(Gui_Manager(), "GuiOnlineOfflineSelect", "ONOFFSEL");
     ui = D_004FFC04;
@@ -70,9 +78,11 @@ static inline void pal_to_onoffsel(S2A97F0* s)
     cGameFrontEnd_PopMessageBox(D_004FFC04, box);
     if (scr)
         GuiCanvas_Transition(Gui_Canvas(), s, scr);
-    FrontEnd_FlushMessages(D_004FFC04);
-    D_pal_0057D638 = 0;
+    FrontEnd_StopSplashThread(D_004FFC04);
 }
+#endif
+#if REGION_PAL
+extern "C"
 #endif
 int GuiOnlineOptions_onMessage(S2A97F0* s, int a, unsigned short b, int c, int d)
 {

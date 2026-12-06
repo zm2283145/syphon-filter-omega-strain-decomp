@@ -80,6 +80,10 @@
   "compiler": "ee-gcc2.96",
   "flags": "-c -O2 -G0 -w"
  },
+ "main/func_0027CFB0": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
  "lib/func_0027CFE8": {
   "compiler": "ee-gcc2.96",
   "flags": "-c -O2 -G0 -w"

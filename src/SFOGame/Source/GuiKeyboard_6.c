@@ -153,7 +153,7 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
         }
         GuiKeyboard_Relabel(self, 0);
 #if REGION_PAL
-        /* PAL layout hash; matches except s0-s3 assignment in the specials loop */
+        /* PAL layout hash; 3 words left: PAL emits the hoisted &sp.count (s1) after the &sp.pairs / &pr.b hoists */
         self->hash = 1;
         {
             int i2;
@@ -176,25 +176,29 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
             }
             {
                 int i3;
+                int k3;
                 int off3;
+                int * pc;
+                int off4;
                 i3 = 0;
                 if (i3 < self->tab->pC) {
                     off3 = 0;
                     do {
                         KbPalSpecial sp;
                         sp = *(KbPalSpecial *)((char *)self->tab->p8 + off3);
+                        pc = &sp.count;
                         self->hash = func_pal_00332A50(self->hash, sp.id);
-                        k = 0;
-                        if (k < *(volatile int *)&sp.count) {
-                            off2 = 0;
+                        k3 = 0;
+                        if (k3 < *pc) {
+                            off4 = 0;
                             do {
                                 KbPalPair pr;
-                                pr = *(KbPalPair *)((char *)*(KbPalPair * volatile *)&sp.pairs + off2);
+                                pr = *(KbPalPair *)((char *)*(KbPalPair * volatile *)&sp.pairs + off4);
                                 self->hash = func_pal_00332A50(self->hash, pr.a);
                                 self->hash = func_pal_00332A50(self->hash, pr.b);
-                                k++;
-                                off2 += sizeof(KbPalPair);
-                            } while (k < *(volatile int *)&sp.count);
+                                k3++;
+                                off4 += sizeof(KbPalPair);
+                            } while (k3 < *pc);
                         }
                         i3++;
                         off3 += sizeof(KbPalSpecial);

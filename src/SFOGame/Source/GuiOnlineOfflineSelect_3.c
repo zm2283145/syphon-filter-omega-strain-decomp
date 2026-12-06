@@ -215,19 +215,31 @@ static inline bool CardReady2_pal_OOS()
         r = Card_pal_OOS()->b59D;
     return r;
 }
+/* code-shape device: the three reads of the button pointer (null test, focus test, hide) go through
+ * three views of the screen object; with one view MWCC keeps &self->w48 in a callee-saved register,
+ * PAL reloads it from self each time */
+struct SelfB_pal_OOS { char pad[0x48]; Ctl_002A05B0* w48; };
+struct SelfC_pal_OOS { char pad[0x48]; Ctl_002A05B0* w48; };
 static inline void Refresh_pal_OOS(Self_pal_OOS* self)
 {
     if (self->state58 == 0 && self->w48) {
-        bool hide;
+        unsigned char hide;
         if (D_004FFC04->b31) {
             self->w48->flags &= ~4;
             return;
         }
-        hide = CardReady2_pal_OOS() && !D_0051EEA0;
-        if (!hide && Gui_Canvas()->p20 == self->w48) {
-            GuiCanvas_SetFocus(Gui_Canvas(), self->w48->h->Make(self->w48, 1));
+        {
+            G_pal_002A05B0** pc = (G_pal_002A05B0**)&g_MemCard;
+            hide = ((G_pal_002A05B0*)g_MemCard)->b59E && (*pc)->b59D && !D_0051EEA0;
         }
-        SetHidden_002A05B0(self->w48, hide);
+        if (!hide) {
+            Ui_002A05B0* c = Gui_Canvas();
+            Ctl_002A05B0* w2;
+            w2 = ((SelfB_pal_OOS*)self)->w48;
+            if (c->p20 == w2)
+                GuiCanvas_SetFocus(Gui_Canvas(), w2->h->Make(w2, 1));
+        }
+        SetHidden_002A05B0(((SelfC_pal_OOS*)self)->w48, hide);
     }
 }
 #endif

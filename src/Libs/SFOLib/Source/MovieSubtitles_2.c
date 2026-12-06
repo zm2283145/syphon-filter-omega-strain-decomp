@@ -325,6 +325,7 @@ static inline void Free_410C20(void* p)
 /* PAL first looks for the subtitle file under ZMEDIA\ (last 12 characters of its name). */
 extern "C" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)
 {
+    void* f;
     int size;
     char* volatile buf;
     char* s;
@@ -335,7 +336,6 @@ extern "C" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)
     self->mode = 0;
     char path[32] = "ZMEDIA\\";
     char fm[0xA0];
-    void* f;
     len = strlen(((SubsFile410C20*)file)->name);
     if (len > 12) off = len - 12; else off = 0;
     Libc_Strcat(path, ((SubsFile410C20*)file)->name + off);

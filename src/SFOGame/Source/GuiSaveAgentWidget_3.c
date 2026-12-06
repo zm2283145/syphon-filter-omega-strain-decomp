@@ -198,6 +198,67 @@ extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O441*, int REGIO
 #define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
+#if REGION_PAL
+#pragma push
+#pragma cplusplus on
+extern "C" {
+typedef struct O441P { virtual void v00(); char pad04[0x44]; int dlg; unsigned char mode; int f50; unsigned char shown; char name[1]; } O441P;
+extern int D_pal_004F1C34;
+extern int D_pal_004F1C30;
+#define g_CardSlotId D_pal_004F1C30
+extern int func_pal_0042F490(struct Net_441780*);
+extern char D_004C0498[];
+void GuiSaveAgentWidget_Write(void*);
+static inline int ShowDlgP(int mgr, int type, char* t, char* m, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(m), cb, x); }
+
+static inline void PrepareP(O441P* self)
+{
+    if (!func_pal_0042F490((struct Net_441780*)&g_MemCard)) {
+        if (!SaveAgentWidget_SpaceCheck((struct Obj_441780*)self)) return;
+        {
+            /* code-shape device: the old handle is read through the O441 view and the new one stored
+             * through O441P; with one view for both, MWCC keeps &self->dlg in a callee-saved register */
+            int old = ((O441*)self)->f48;
+            self->dlg = ShowDlgP(D_004FFC04, 4, "MC_CREATEDIRT", "MC_CREATEDIRM", self, 4);
+            cGameFrontEnd_PopMessageBox(D_004FFC04, old);
+        }
+        return;
+    }
+    {
+        struct Net_441780* net = (struct Net_441780*)&g_MemCard;
+        char* agent = (char*)cGameSystem_GetAgentData(g_Game, -1);
+        unsigned char other = ((struct Net_441780*)&g_MemCard)->impl->f5A8 != D_pal_004F1C34;
+        if (self->mode != 4) {
+            char* name = 0;
+            if (self->mode != 0 && !other) name = (self->mode == 3) ? self->name : agent + 0x8AC;
+            if (SaveAgentWidget_FindSlotFile(self->f50, name, 0)) {
+                g_CardSlotId = net->impl->f5A8;
+                self->dlg = ShowDlgP(D_004FFC04, 5, D_004C0448, D_004C0498, self, 1);
+                return;
+            }
+        }
+        GuiSaveAgentWidget_Write(self);
+    }
+}
+
+void GuiSaveAgentWidget_StartChecks(O441* o) {
+    struct Net_441780* net = (struct Net_441780*)&g_MemCard;
+    if (!((struct Net_441780*)&g_MemCard)->impl->f59D) {
+        (GuiSaveAgentWidget_HandleEvent)((struct Obj_441A10*)o);
+    } else if (!net->impl->f59E) {
+        int m = D_004FFC04;
+        char* t;
+        g_CardSlotId = net->impl->f5A8;
+        t = nGlobalization_GetString_charP(D_004C0448);
+        o->f48 = cGameFrontEnd_PushMessageBox(m, 5, t, nGlobalization_GetString_charP("MC_ASKFORMAT"), o, 0);
+    } else {
+        PrepareP((O441P*)o);
+    }
+}
+}
+#undef g_CardSlotId
+#pragma pop
+#else
 void GuiSaveAgentWidget_StartChecks(O441* o) {
     G441* g = g_MemCard;
     if (!g->b59d) {
@@ -210,6 +271,7 @@ void GuiSaveAgentWidget_StartChecks(O441* o) {
         SaveAgentWidget_Prepare(o);
     }
 }
+#endif
 #undef g_MemCard /* merge_units */
 #undef GuiSaveAgentWidget_HandleEvent /* merge_units */
 #undef cGameFrontEnd_PushMessageBox /* merge_units */
@@ -452,7 +514,11 @@ int SaveAgentWidget_FindSlotFile(int, const char*, char*);
 #define SaveAgentWidget_FindSlotFile(a0, a1, a2) (SaveAgentWidget_FindSlotFile((a0), (const char *)(a1), (a2))) /* merge_units */
 
 
+#if REGION_PAL
+#define GuiSaveAgentWidget_Write(a0) (GuiSaveAgentWidget_Write((void *)(a0)))
+#else
 void GuiSaveAgentWidget_Write(Obj_441CA0*);
+#endif
 #if 0 /* merge_units */
 void GuiSaveAgentWidget_StartChecks(Obj_441CA0*);
 #endif /* merge_units */

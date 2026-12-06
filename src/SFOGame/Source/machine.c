@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001653C0 */
 #pragma push /* merge_units */
 /*
@@ -228,7 +229,15 @@ void cMachine_InitINI(Game* g) {
                     return;
                 }
                 if (j == 6) {
+#if REGION_PAL
+                    if (ukEnglish) {
+                        Loc_SetLanguage(1);
+                    } else {
+                        Loc_SetLanguage(0);
+                    }
+#else
                     Loc_SetLanguage(0);
+#endif
                 }
             }
         }

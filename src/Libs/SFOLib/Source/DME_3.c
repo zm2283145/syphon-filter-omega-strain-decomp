@@ -242,8 +242,24 @@ extern unsigned char D_005721C0;   /* this machine is the host */
 extern int snprintf(char* buf, int n, const char* fmt, ...);
 extern void cGenInfoObject_ctor(void* p);
 extern void cGenInfoObject_SetDirty(void* p, int id);
+#if REGION_PAL
+extern unsigned char D_pal_0057D440;
+extern char D_pal_0057D450[16];
+extern char D_pal_0057D460[0x80];
+extern char D_pal_004C9420[];
+extern char D_pal_004C9430[];
+extern char* nGlobalization_GetString_charP(char* key);
+#endif
 }
 
+#if REGION_KOR
+extern "C" {
+extern unsigned char KOR_0058F900;
+extern char KOR_0058F920[];
+extern char KOR_004CF1D0[]; /* "HOST_LOST" */
+extern char* nGlobalization_GetString_charP(const char* key);
+}
+#endif
 #pragma define_section GUARD_DTOR_9920 ".dtors_drop" far_absolute RX
 /* Scoped busy flag; the guard object also reserves the top stack slot retail has. */
 struct Guard_9920 {
@@ -264,8 +280,26 @@ extern "C" void cDME_RemoteClientDisconnectCallback(Pk429920* p)
     NetGetPeerToPeerHostClientIndex(D_005721A8, &slot);
     if (p->id == slot) {
         D_00572410 = 1;
+#if REGION_KOR
+        if (!KOR_0058F900) {
+            D_005721D8 = 1;
+            snprintf(D_005721E0, 0x10, D_004BF9D0);
+            snprintf(KOR_0058F920, 0x80, nGlobalization_GetString_charP(KOR_004CF1D0));
+            KOR_0058F900 = 1;
+        }
+#else
+#if REGION_PAL
+        if (!D_pal_0057D440) {
+            D_005721D8 = 1;
+            snprintf(D_pal_0057D450, 0x10, D_pal_004C9420);
+            snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));
+            D_pal_0057D440 = 1;
+        }
+#else
         D_005721D8 = 1;
         snprintf(D_005721E0, 0x10, D_004BF9D0);
+#endif
+#endif
         D_005724B0 = DME_STATE_DISCONNECTED;
     }
     D_00572418[p->id] = 1;
@@ -296,11 +330,43 @@ extern char D_005721E0[16];
 extern int snprintf(char* buf, int size, const char* fmt, ...); /* snprintf-like */
 
 /* Join-failure callback: records the "HOST_DISCONNECT" disconnect reason. */
+#if REGION_KOR
+extern unsigned char KOR_0058F900;
+extern char KOR_0058F920[];
+extern char KOR_004CF1D0[]; /* "HOST_LOST" */
+extern char* nGlobalization_GetString_charP(const char* key);
+#endif
+#if REGION_PAL
+extern unsigned char D_pal_0057D440;
+extern char D_pal_0057D450[16];
+extern char D_pal_0057D460[0x80];
+extern char D_pal_004C9420[];
+extern char D_pal_004C9430[];
+extern char* nGlobalization_GetString_charP(char* key);
+#endif
 void cDME_HostChangeCallback(void)
 {
     D_00572410 = 1;
+#if REGION_KOR
+    if (!KOR_0058F900) {
+        D_005721D8 = 1;
+        snprintf(D_005721E0, 16, D_004BF9D0);
+        snprintf(KOR_0058F920, 0x80, nGlobalization_GetString_charP(KOR_004CF1D0));
+        KOR_0058F900 = 1;
+    }
+#else
+#if REGION_PAL
+    if (!D_pal_0057D440) {
+        D_005721D8 = 1;
+        snprintf(D_pal_0057D450, 16, D_pal_004C9420);
+        snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));
+        D_pal_0057D440 = 1;
+    }
+#else
     D_005721D8 = 1;
     snprintf(D_005721E0, 16, D_004BF9D0);
+#endif
+#endif
 }
 #undef D_005721E0 /* merge_units */
 static inline void merge_flush_func_00429A60(void) {} /* merge_units */

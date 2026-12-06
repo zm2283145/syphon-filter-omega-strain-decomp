@@ -147,7 +147,14 @@ typedef struct Self_C390 {
     char p0[0x4C];
     Menu_C390* menu;
     int max;
+#if REGION_PAL
+    int f54;
+    char p58[0xC];
+    int f64;
+    char p68[0x18];
+#else
     char p54[0x24];
+#endif
     int* types;
     char p7C[0xC];
     int* index;
@@ -208,6 +215,11 @@ static inline unsigned char Remap(Self_C390* o, Item_C390* it)
     return CharMap_Lookup(key);
 }
 
+#if REGION_PAL
+extern void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_C390* d, Str_C390* s);
+extern int func_pal_0041ED90(Str_C390* s);
+extern void String_Dtor(Str_C390* s, int f);
+#endif
 int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, int a3, int param)
 {
     if (msg == 0x2000) {
@@ -271,7 +283,15 @@ int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, 
                         Item_C390* it = &self->tab->items[idx];
                         int slot = GuiKeyboard_GetModifierIndex(self, it);
                         if (it->flags & (4 << slot)) {
+#if REGION_PAL
+                            if (self->cur == Lookup(self, it)) {
+                                self->cur = 0;
+                            } else {
+                                self->cur = Lookup(self, it);
+                            }
+#else
                             self->cur = Lookup(self, it);
+#endif
                         } else {
                             ch = Remap(self, it);
                             self->cur = 0;
@@ -282,6 +302,26 @@ int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, 
             }
             if (prev != self->cur) GuiKeyboard_Relabel(self, self->flags);
             if (self->menu && found && ch != 0xFF) {
+#if REGION_PAL
+                Str_C390 s;
+                unsigned char allowed = 0;
+                std_basic_string_char_char_traits_char_ctor_basicstringR(&s, &self->menu->name);
+                if (func_pal_0041ED90(&s) && self->f54 - StrSize(&s) > self->f64) {
+                    allowed = GuiKeyboard_IsCharAllowed(self, ch);
+                }
+                if (allowed && StrSize(&self->menu->name) < self->max) {
+                    char buf[2];
+                    buf[0] = ch;
+                    buf[1] = 0;
+                    GuiTextEditWidget_InsertAtCursor(self->menu, buf);
+                    ok = 1;
+                } else {
+                    ok = 0;
+                }
+                if (self->bE1) GuiKeyboard_Relabel(self, (self->flags & 1) ? self->flags & ~1 : self->flags | 1);
+                self->bE1 = 0;
+                String_Dtor(&s, 0);
+#else
                 if ((unsigned char)GuiKeyboard_IsCharAllowed(self, ch) && StrSize(&self->menu->name) < self->max) {
                     char buf[2];
                     buf[0] = ch;
@@ -293,6 +333,7 @@ int GuiKeyboard_HandleEvent(Self_C390* self, Arg_C390* arg, unsigned short msg, 
                 }
                 if (self->bE1) GuiKeyboard_Relabel(self, (self->flags & 1) ? self->flags & ~1 : self->flags | 1);
                 self->bE1 = 0;
+#endif
             }
             if (ok) {
                 GuiWidget_SendParentsMessage(self, 0x10, 1, 0);
@@ -403,9 +444,9 @@ struct Self_32CA00 {
     W_32CA00* focus;
     char p24[0x28];
     Menu_32CA00* menu;
-    char p50[REGION_KSEL(0xC, 0x10)];
+    char p50[REGION_KSEL(REGION_SEL(0xC, 0x10), 0x10)];
     int sel;
-#if REGION_KOR
+#if REGION_KOR || REGION_PAL
     int kor64;
 #endif
     Vec_32CA00 vec;
@@ -503,10 +544,10 @@ struct KSelf {
     char pad0[0x48];
     KW* w48;
     KW* w4C;
-    char pad50[4];
+    char pad50[REGION_SEL(4, 8)];
     int x54;
     int x58;
-    char pad5C[4];
+    char pad5C[REGION_SEL(4, 8)];
     PVec keys;     /* 0x60 */
     IVec labels;   /* 0x70 */
     char pad80[0xA0 - 0x80];

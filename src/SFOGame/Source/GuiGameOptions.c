@@ -278,7 +278,7 @@ void GuiGameOptions_ExitScreen(int arg0) {
         GuiStartMenu_ReturnToMenu();
         return;
     }
-    temp_s0 = GuiManager_OpenGui(Gui_Manager(), ((int*)"GuiTitleScreen"), ((int*)"TITLESCR"));
+    temp_s0 = GuiManager_OpenGui(Gui_Manager(), ((int*)"GuiTitleScreen"), ((int*)REGION_KSEL("TITLESCR", "TITLE_K")));
     GuiCanvas_Transition(Gui_Canvas(), arg0, temp_s0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -334,7 +334,7 @@ typedef struct E2998B0 { V2998B0 v; char pad[0x10]; unsigned short flags; } E299
 typedef struct S2998B0 {
     char pad0[0x20];
     int x20;
-    char pad24[REGION_KSEL(0x8C, 0x90) - 0x24];
+    char pad24[REGION_KSEL(REGION_SEL(0x8C, 0x90), 0x90) - 0x24];
     E2998B0* items[4];
     void* objs[4];
     E2998B0* xAC;
@@ -783,7 +783,7 @@ struct Hud_A190 {
     char pad4C[0x78 - 0x4C];
     int x78;
     int x7C;
-    char pad80[0xB8 - 0x80];
+    char pad80[0xB8 - 0x80 + REGION_SEL(0, 4)];
     char xB8[4];
     unsigned char bBC, bBD, bBE, bBF;
     float fC0, fC4, fC8;
@@ -791,8 +791,12 @@ struct Hud_A190 {
     char padD0[4];
     float fD4;
     int iD8;
+#if REGION_PAL
+    char snd[0x404 - 0xE0];
+#else
     char padDC[4];
     char snd[0x404 - 0xE0];
+#endif
     int w404;
     Wdg_A190* w408;
     Wdg_A190* w40C;
@@ -831,7 +835,7 @@ char* nGlobalization_GetString_charP(char* key);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) ((char *)nGlobalization_GetString_charP((char *)(a0))) /* merge_units */
 
-int cGameFrontEnd_PushMessageBox(void* fe, int kind, char* title, char* text, Hud_A190* owner, int id REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(void* fe, int kind, char* title, char* text, Hud_A190* owner, int id REGION_PAL_ARG(int) REGION_KARG(int));
 void std_basic_string_char_char_traits_char_ctor_charP(Str_A190* s, char* text);
 char* std_basic_string_char_char_traits_char_c_str(Str_A190* s);
 void* String_Dtor(void* s, short flags);
@@ -893,6 +897,16 @@ void* cFileMan_dtor(void* part, short flags);
 void EffectMsg_WrapRequest(void* msg, void* action);
 int GuiSaveAgentWidget_OnEvent(Hud_A190* self, Wdg_A190* w, unsigned short msg, int sub, int text);
 }
+#if REGION_PAL
+extern "C" void std_basic_string_char_char_traits_char_assign_basicstringR(Str_A190* d, Str_A190* s);
+static inline Str_A190* StrSelf_A190(Str_A190* p) { return p; }
+struct StrB_A190 : Str_A190 { StrB_A190() { Str_A190* p = StrSelf_A190(this); p->a = 0; p->b = 0; p->c = 0; } };
+struct StrD_A190 : StrB_A190 { StrD_A190() {} };
+struct StrT_A190 : Str_A190 {
+    StrT_A190(char* p) { std_basic_string_char_char_traits_char_ctor_charP(this, p); }
+    ~StrT_A190() { String_Dtor(this, 0); }
+};
+#endif
 static inline unsigned char IsLocal_A190(Plr_A190* p) { unsigned char r = 0; if (p->ctl && p->ctl->IsLocal()) r = 1; return r; }
 static inline int LocalId_A190(Plr_A190* p) { int id; if (g_IsMultiplayer) { if (IsLocal_A190(p)) id = ((p->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
 static inline Plr_A190* AsHuman_A190(Plr_A190* p) { return (p && p->kind == g_HumanActorClassKey) ? p : 0; }
@@ -915,7 +929,7 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
             sprintf(buf, fmt, n);
             self->w404 = GuiTextListWidget_GetItemId(self->list, text);
             fe = D_004FFC04;
-            cGameFrontEnd_PushMessageBox(fe, 5, nGlobalization_GetString_charP(D_004AA7A0), buf, self, 0xD REGION_KARG(0));
+            cGameFrontEnd_PushMessageBox(fe, 5, nGlobalization_GetString_charP(D_004AA7A0), buf, self, REGION_SEL(0xD, 0xE) REGION_PAL_ARG(0) REGION_KARG(0));
         }
         return 1;
     }
@@ -953,10 +967,21 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
             if (self->iD8 >= 2) self->iD8 = 0;
             if (self->iD8 == 1) {
                 Str_A190 t;
+#if !REGION_PAL
                 Str_A190 s;
+#endif
                 std_basic_string_char_char_traits_char_ctor_charP(&t, nGlobalization_GetString_charP(D_004AA7B0));
+#if REGION_PAL
+                StrD_A190 s;
+                {
+                    char nbuf[0x200];
+                    sprintf(nbuf, nGlobalization_GetString_charP(D_004AA7C0), 8);
+                    std_basic_string_char_char_traits_char_assign_basicstringR(&s, &StrT_A190(nbuf));
+                }
+#else
                 std_basic_string_char_char_traits_char_ctor_charP(&s, nGlobalization_GetString_charP(D_004AA7C0));
-                { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&t), txt, self, 0xB REGION_KARG(0)); }
+#endif
+                { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&t), txt, self, REGION_KSEL(REGION_SEL(0xB, 0xC), 0xB) REGION_PAL_ARG(0) REGION_KARG(0)); }
                 GuiGameOptions_SetValues(self, 0x800);
                 String_Dtor(&s, 0);
                 String_Dtor(&t, 0);
@@ -970,13 +995,13 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
         return 1;
     }
     if (msg == 0x1A || msg == 0x1B) {
-        if (sub == 11) {
+        if (sub == REGION_SEL(11, 12)) {
             if (msg == 0x1A) {
                 Str_A190 t;
                 Str_A190 s;
                 std_basic_string_char_char_traits_char_ctor_charP(&t, nGlobalization_GetString_charP(D_004AA7D0));
                 std_basic_string_char_char_traits_char_ctor_charP(&s, nGlobalization_GetString_charP(D_004AA7E0));
-                { char* txt = std_basic_string_char_char_traits_char_c_str(&s); self->popup = cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&t), txt, self, 0xC REGION_KARG(0)); }
+                { char* txt = std_basic_string_char_char_traits_char_c_str(&s); self->popup = cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&t), txt, self, REGION_SEL(0xC, 0xD) REGION_PAL_ARG(0) REGION_KARG(0)); }
                 self->x78 = 1;
                 self->x7C = cTimer_GetMillisecondTime();
                 cGameFrontEnd_Suspend(D_004FFC04, 1);
@@ -990,7 +1015,7 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
             }
             return 1;
         }
-        if (sub == 12) {
+        if (sub == REGION_SEL(12, 13)) {
             if (msg == 0x1A) {
                 self->x78 = 0;
             } else {
@@ -998,7 +1023,7 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
             }
             return 1;
         }
-        if (sub == 13) {
+        if (sub == REGION_SEL(13, 14)) {
             if (msg == 0x1A && g_LocalPlayer) {
                 int id; Plr_A190* o = g_LocalPlayer->plr;
                 if (AsHuman_A190(o)) {
@@ -1181,7 +1206,7 @@ static inline void merge_flush_func_0029AD00(void) {} /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
 typedef struct C_AD10 { int a; unsigned char b4, b5, b6, b7; float f8, fc, f10; int f14; unsigned char b18, b19; char p1a[2]; float f1c; int f20; } C_AD10;
-typedef struct G_AD10 { char pad[0x4C]; unsigned char b4c; char pad4d[0xB8 - 0x4D]; C_AD10 cfg; char pad3[0x401 - 0xDC]; unsigned char b401; } G_AD10;
+typedef struct G_AD10 { char pad[0x4C]; unsigned char b4c; char pad4d[0xB8 - 0x4D + REGION_SEL(0, 4)]; C_AD10 cfg; char pad3[0x401 - 0xDC - REGION_SEL(0, 4)]; unsigned char b401; } G_AD10;
 extern C_AD10* g_OptionsRecord;
 extern int cGameOptions_GetDifferenceMask(C_AD10*, C_AD10*);
 #if 0 /* merge_units */
@@ -1213,7 +1238,9 @@ void GuiGameOptions_ApplySettings(G_AD10* g, int apply) {
     int m;
     C_AD10* c;
     diff = cGameOptions_GetDifferenceMask(&g->cfg, g_OptionsRecord);
+#if !REGION_PAL
     if (diff != 0 || !g->b401) {
+#endif
         if (apply) {
             c = g_OptionsRecord;
             c->a = g->cfg.a;
@@ -1238,9 +1265,11 @@ void GuiGameOptions_ApplySettings(G_AD10* g, int apply) {
             cGameOptions_Apply(g_OptionsRecord, diff);
             if (m) cGameFrontEnd_Restore(D_004FFC04);
         }
+#if !REGION_PAL
     } else {
         GuiWidget_SendMessage(g, Gui_Canvas(), 0x10, 4, 0);
     }
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004FFC04 /* merge_units */
@@ -1412,7 +1441,7 @@ static inline void merge_flush_func_0029B070(void) {} /* merge_units */
 struct V29B { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual char* v19(); };
 typedef struct C29B { int a; unsigned char b4, b5, b6, b7; float f8, fc, f10; int f14; unsigned char b18, b19; char p1a[2]; float f1c; int f20; } C29B;
 typedef struct W29B { char pad[0x14]; unsigned short flags; } W29B;
-typedef struct G29B { char pad[0xA8]; W29B* fa8; char pad2[0xC]; C29B cfg; char pad3[0x324]; unsigned char b400; char pad4[0x2B]; W29B* f42c; } G29B;
+typedef struct G29B { char pad[REGION_SEL(0xA8, 0xAC)]; W29B* fa8; char pad2[0xC]; C29B cfg; char pad3[REGION_SEL(0x324, 0x320)]; unsigned char b400; char pad4[0x2B]; W29B* f42c; } G29B;
 extern "C" {
 extern void GuiWidget_onWake(G29B*);
 #if 0 /* merge_units */
@@ -1446,6 +1475,9 @@ extern unsigned char D_005721C0;
 extern int NumClientConnections(void);
 extern void cMemMan_ReleaseBin(int);
 extern void cMemMan_Init_int_uint_uint(int, unsigned int, unsigned int);
+#if REGION_PAL
+extern W29B* GuiWidget_FindChild_charP(G29B*, const char*);
+#endif
 }
 static inline int ok29B(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
 extern "C" void GuiGameOptions_onWake(G29B* g) {
@@ -1475,6 +1507,14 @@ extern "C" void GuiGameOptions_onWake(G29B* g) {
     } else {
         cMemMan_ReleaseBin(1);
         cMemMan_Init_int_uint_uint(1, 0x100000, 0x800);
+#if REGION_PAL
+        {
+            W29B* w;
+            if ((w = GuiWidget_FindChild_charP(g, "textbackground4")) != 0) w->flags &= ~2;
+            if ((w = GuiWidget_FindChild_charP(g, "buttonsquare")) != 0) w->flags &= ~2;
+            if ((w = GuiWidget_FindChild_charP(g, "accept")) != 0) w->flags &= ~2;
+        }
+#endif
     }
 }
 /* merge_units: generate this block's code under its own pragmas */

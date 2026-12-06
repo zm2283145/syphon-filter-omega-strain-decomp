@@ -4,6 +4,7 @@
  * until real names are known.
  */
 
+#include "region.h"
 #include "types.h"
 
 extern char D_00504080[];
@@ -12,6 +13,18 @@ extern int sceSifCallRpc(int, int, int, int, int, int, int, int);
 extern int sceNetcnfifInit(void);
 extern void sce_delete_callback_thread(int);
 
+#if REGION_PAL
+int sceNetcnfifDeleteCallbackThread(int id) {
+    int r;
+    int loc[4];
+    sce_delete_callback_thread(id);
+    sceNetcnfifInit();
+    *(int*)(char*)loc = 0;
+    r = sceSifCallRpc((int)D_00504080, 15, 0, (int)D_005040C0, 4096, (int)D_005040C0, 4096, 0);
+    if (r < 0) return r;
+    return 0;
+}
+#else
 int sceNetcnfifDeleteCallbackThread(void) {
     int loc[4];
     int a0, a1, a2, a3, t0, t1, t2, t3, v0, v1;
@@ -35,3 +48,4 @@ int sceNetcnfifDeleteCallbackThread(void) {
 ret:
     return v0;
 }
+#endif

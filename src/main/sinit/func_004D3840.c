@@ -1,3 +1,4 @@
+#include "region.h"
 #include "types.h"
 extern char* D_005329C0;
 extern char cNetAddObjectiveMsg_NetReceive[];
@@ -212,6 +213,16 @@ void StaticInit_AgentData(void)
     std_vector_Record_ctor(D_005329F0);
     D_005329FC = 1;
     __register_global_object(D_005329F0, cArray_Record_dtor, D_005329D8);
+#if REGION_KOR
+    D_00532A2C = 0;
+    D_00532A28 = 0;
+    D_00532A24 = 0;
+    D_00532A20 = 0;
+    D_00532A1C = 0;
+    D_00532A18 = 0;
+    D_00532A14 = 0;
+    D_00532A10 = 0;
+#else
     D_00532A10 = 0;
     D_00532A14 = 0;
     D_00532A18 = 0;
@@ -220,7 +231,18 @@ void StaticInit_AgentData(void)
     D_00532A24 = 0;
     D_00532A28 = 0;
     D_00532A2C = 0;
+#endif
     __register_global_object(&D_00532A10, cBitArray_224_dtor, D_00532A00);
+#if REGION_KOR
+    D_00532A5C = 0;
+    D_00532A58 = 0;
+    D_00532A54 = 0;
+    D_00532A50 = 0;
+    D_00532A4C = 0;
+    D_00532A48 = 0;
+    D_00532A44 = 0;
+    D_00532A40 = 0;
+#else
     D_00532A40 = 0;
     D_00532A44 = 0;
     D_00532A48 = 0;
@@ -229,6 +251,7 @@ void StaticInit_AgentData(void)
     D_00532A54 = 0;
     D_00532A58 = 0;
     D_00532A5C = 0;
+#endif
     __register_global_object(&D_00532A40, cBitArray_224_dtor, D_00532A30);
     __construct_array(D_00532A70, cArray_Record_ctor, cArray_Record_dtor, 0x10, 5);
     __register_global_object(0, __arraydtor_cArray_Record, D_00532A60);

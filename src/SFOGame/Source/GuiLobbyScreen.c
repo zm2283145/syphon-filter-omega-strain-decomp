@@ -65,10 +65,10 @@ char* GuiLobbyScreen_GetLobbyString(void* self, unsigned char id, char* a, char*
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (unsigned char)(a1), (a2), (a3), (a4), (a5))) /* merge_units */
 
 #if 0 /* merge_units */
-extern int cGameFrontEnd_PushMessageBox(G33*, int, char*, char*, int, int REGION_KARG(int));
+extern int cGameFrontEnd_PushMessageBox(G33*, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, int, int REGION_KARG(int)); /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((void *)(a0), (a1), (a2), (a3), (a4), (a5) REGION_KARG(0))) /* merge_units */
+int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((void *)(a0), (a1), (a2), (a3), (a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 extern void FrontEnd_StartSplashThread(G33*);
 extern void FrontEnd_StopSplashThread(G33*);
@@ -84,6 +84,12 @@ extern void GuiManager_CloseGui(int, W33*);
 extern int cDME_GetLobby(void);
 extern int SFOLobby_CheckMissionLobby(int, int);
 extern int SFOLobby_CellIsPlayerInCell(int);
+#if REGION_PAL
+extern int SFOLobby_ContactListContainsAgent(int, int);
+#if REGION_PAL
+extern unsigned char SFOLobby_ContactUpdateMemberList(int, int);
+#endif
+#endif
 extern V33* Gui_Canvas(void);
 #if 0 /* merge_units */
 extern void GuiWidget_SendMessage(W33*, V33*, int, int, int);
@@ -142,6 +148,16 @@ extern "C" int GuiLobbyScreen_PushLobbyScreen(O33* self, int type) {
                 return 0;
             }
         }
+#if REGION_PAL
+        if (type == 4) {
+            int p = cDME_GetLobby();
+            if (!p || !SFOLobby_ContactUpdateMemberList(p, 1)) {
+                if (h != -1) cGameFrontEnd_PopMessageBox(D_004FFC04, h);
+                GuiManager_CloseGui(Gui_Manager(), w);
+                return 0;
+            }
+        }
+#endif
         if (type == 0 || type == 7) w->f10 = 1;
     }
     ((S33*)self)->v24();
@@ -176,7 +192,7 @@ extern void* D_004FFC04;
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
 
 
-extern int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, int, int REGION_KARG(int));
+extern int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int));
 
 extern void cGameFrontEnd_PopMessageBox(void*, int);
 
@@ -199,11 +215,11 @@ void GuiLobbyScreen_ContactInviteAgent(O33* self, int buddy, char* name)
     if (!lobby) return;
     {
         void* g = D_004FFC04;
-        h = cGameFrontEnd_PushMessageBox(g, 0, D_004B99D8, GuiLobbyScreen_GetLobbyString(self, 0x39, name, 0, 0, 0), 0, 0 REGION_KARG(0));
+        h = cGameFrontEnd_PushMessageBox(g, 0, D_004B99D8, GuiLobbyScreen_GetLobbyString(self, 0x39, name, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     }
     if (SFOLobby_ContactInviteAgent(lobby, buddy)) {
         void* g = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(g, 2, D_004B99D8, GuiLobbyScreen_GetLobbyString(self, 0x3A, name, 0, 0, 0), 0, 0 REGION_KARG(0));
+        cGameFrontEnd_PushMessageBox(g, 2, D_004B99D8, GuiLobbyScreen_GetLobbyString(self, 0x3A, name, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     } else {
         int c;
         String a;
@@ -219,7 +235,7 @@ void GuiLobbyScreen_ContactInviteAgent(O33* self, int buddy, char* name)
         std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, (unsigned char)c, name, 0, 0, 0));
         {
             char* t = std_basic_string_char_char_traits_char_c_str(&b);
-            cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a), t, 0, 0 REGION_KARG(0));
+            cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a), t, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
         }
         String_Dtor(&b, 0);
         String_Dtor(&a, 0);
@@ -250,21 +266,21 @@ void GuiLobbyScreen_CellInviteAgent(O33* self, int buddy, char* name)
     if (!lobby) return;
     {
         void* g = D_004FFC04;
-        h = cGameFrontEnd_PushMessageBox(g, 0, D_004B99D8, GuiLobbyScreen_GetLobbyString(self, 0x4A, name, 0, 0, 0), 0, 0 REGION_KARG(0));
+        h = cGameFrontEnd_PushMessageBox(g, 0, D_004B99D8, GuiLobbyScreen_GetLobbyString(self, 0x4A, name, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     }
     if (SFOLobby_CellInviteAgent(lobby, buddy)) {
         void* g = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(g, 2, D_004B99D8, GuiLobbyScreen_GetLobbyString(self, 0x4B, name, 0, 0, 0), 0, 0 REGION_KARG(0));
+        cGameFrontEnd_PushMessageBox(g, 2, D_004B99D8, GuiLobbyScreen_GetLobbyString(self, 0x4B, name, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     } else {
         unsigned char r = SFOLobby_GetErrorDetails(lobby, 0);
-        if (r == 0x3F) {
+        if (r == REGION_SEL(0x3F, 0x40)) {
             String a;
             String b;
             std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0x4C, 0, 0, 0, 0));
             std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, 0x55, 0, 0, 0, 0));
             {
                 char* t = std_basic_string_char_char_traits_char_c_str(&b);
-                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&a), t, (int)self, REGION_KSEL(0x13, 0x14) REGION_KARG(0));
+                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&a), t, (int)self, REGION_KSEL(REGION_SEL(0x13, 0x14), 0x14) REGION_PAL_ARG(0) REGION_KARG(0));
             }
             String_Dtor(&b, 0);
             String_Dtor(&a, 0);
@@ -277,13 +293,16 @@ void GuiLobbyScreen_CellInviteAgent(O33* self, int buddy, char* name)
             case 0x1D: c = 0x17; break;
             case 0x1F: c = 0x4E; break;
             case 0x2A: c = 0x4F; break;
+#if REGION_PAL
+            case 0x25: c = 0x97; break;
+#endif
             default: c = 0x4D; break;
             }
             std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0x4C, 0, 0, 0, 0));
             std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, (unsigned char)c, name, 0, 0, 0));
             {
                 char* t = std_basic_string_char_char_traits_char_c_str(&b);
-                cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a), t, 0, 0 REGION_KARG(0));
+                cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a), t, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
             }
             String_Dtor(&b, 0);
             String_Dtor(&a, 0);
@@ -453,9 +472,9 @@ extern char *GuiLobbyScreen_GetLobbyString(O *o, unsigned char a, char *b, char 
 
 
 #if 0 /* merge_units */
-extern int cGameFrontEnd_PushMessageBox(void *ui, int a, char *b, char *c, void *d, int e REGION_KARG(int));
+extern int cGameFrontEnd_PushMessageBox(void *ui, int a, char *b, char *c, void *d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 extern int SFOLobby_CellRevokeAllInvites(void *p);
 #if 0 /* merge_units */
@@ -471,7 +490,7 @@ int GuiLobbyScreen_onMessage(O *o, void *snd, unsigned short msg, int param, int
         GuiLobbyScreen_ReturnToOnlineOfflineSelect(o, snd, msg, param, extra);
         return 1;
     }
-    if (param == REGION_KSEL(0x13, 0x14)) {
+    if (param == REGION_KSEL(REGION_SEL(0x13, 0x14), 0x14)) {
         void *owner = cDME_GetLobby();
         if (owner) {
             void *ui = D_004FFC04;

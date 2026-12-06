@@ -32,7 +32,7 @@ extern char D_004C0448[]; extern char D_004C0458[]; extern char D_004C0468[];
 extern char D_004C0498[]; extern char D_004C04A8[];
 int cGameSystem_GetAgentData(void*, int);
 char* nGlobalization_GetString_charP(char*);
-int cGameFrontEnd_PushMessageBox(int, int, char*, char*, void*, int REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(int, int, char*, char*, void*, int REGION_PAL_ARG(int) REGION_KARG(int));
 void cGameFrontEnd_PopMessageBox(int, int);
 int cMemCard_MakeGameDir(Net_4415A0*);
 int SaveAgentWidget_FindSlotFile(int, const char*, char*);
@@ -40,7 +40,7 @@ int SaveAgentWidget_SpaceCheck();
 void GuiSaveAgentWidget_Write(Obj_4415A0*);
 }
 
-static inline int ShowDlg(int mgr, int type, char* t, char* m, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(m), cb, x REGION_KARG(0)); }
+static inline int ShowDlg(int mgr, int type, char* t, char* m, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(m), cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
 
 extern "C" void SaveAgentWidget_Prepare(Obj_4415A0* self)
 {

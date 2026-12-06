@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00264BB0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -263,6 +264,10 @@ extern float D_0048B100;
 extern float D_0048B108;
 extern int g_HumanActorClassKey;
 extern char D_004A8210[];
+#if REGION_PAL
+extern char D_pal_004AF3D0[]; /* "FlakJacket" */
+char* nGlobalization_GetString_charP(const char*);
+#endif
 extern int g_Hud;
 void GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(Mtx* m, V4* v, Vd* out);
 void cAirTaser_Release(HeldItem_00264E10* h);
@@ -420,7 +425,16 @@ extern "C" void cAirTaser_UpdateShot(HeldItem_00264E10* self, float dt) {
             if (blocked || t->x320C == 2 || t->x320C == 0x1A || cHuman_IsInvulnerable(t) || t->b346A || cAirTaser_LosBlocked(self)) {
                 cAirTaser_Release(self);
             } else if ((m2 || q.hit == 3) && t->x33A0) {
+#if REGION_PAL
+                {
+                    int hud;
+                    char* pos = (char*)t + 0xC;
+                    hud = g_Hud;
+                    cHud_SetCallout(5.0f, 0.0f, hud, pos, nGlobalization_GetString_charP(D_pal_004AF3D0), -1, 0, 0);
+                }
+#else
                 cHud_SetCallout(5.0f, 0.0f, g_Hud, (char*)t + 0xC, D_004A8210, -1, 0, 0);
+#endif
                 cAirTaser_Release(self);
             } else {
                 cAirTaser_BeginShocking_cHumanP_int(self, t, q.part);

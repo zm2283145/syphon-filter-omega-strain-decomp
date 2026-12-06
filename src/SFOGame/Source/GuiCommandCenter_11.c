@@ -171,7 +171,7 @@ void GuiCommandCenter_ValidateMissions(void*);
 void GuiCommandCenter_RefreshSeenLevelZeus(void*);
 #endif /* merge_units */
 #define GuiCommandCenter_RefreshSeenLevelZeus(a0) (GuiCommandCenter_RefreshSeenLevelZeus((int)(a0))) /* merge_units */
-void cGameFrontEnd_PlayMusic(void*,int);void GuiCommandCenter_RestoreGuiState(void*);const char*GuiLobbyScreen_GetLobbyString(void*,int,int,int,int,int);int cGameFrontEnd_PushMessageBox(void*,int,const char*,const char*,void*,int REGION_KARG(int));
+void cGameFrontEnd_PlayMusic(void*,int);void GuiCommandCenter_RestoreGuiState(void*);const char*GuiLobbyScreen_GetLobbyString(void*,int,int,int,int,int);int cGameFrontEnd_PushMessageBox(void*,int,const char*,const char*,void*,int REGION_PAL_ARG(int) REGION_KARG(int));
 #if 0 /* merge_units */
 extern CcGameState*D_004FFC04;
 #endif /* merge_units */
@@ -184,6 +184,21 @@ extern char*D_0048C1A0;
 extern char*D_0048B658;extern char*D_0048B660;extern char*D_0048B680;extern char*D_0048B688;extern char*D_0048B690;extern char*D_0048B698;extern char*D_0048B6A0;extern char*D_0048B6F8;extern char*D_0048B708;
 extern char D_004A7520[],D_004A9870[],D_004AA270[],D_004AA288[],D_004AA2C8[],D_004AA2E8[],D_004AA308[],D_004AA4A8[],D_004AA4B8[],D_004AA4C8[];
 }
+#if REGION_PAL
+extern "C" char D_pal_004B1710[];
+/* this string-pointer table sits 0x10 later in PAL than the inferred spot */
+extern "C" char *D_pal_004923E8, *D_pal_004923F0, *D_pal_00492410, *D_pal_00492418, *D_pal_00492420,
+    *D_pal_00492428, *D_pal_00492430, *D_pal_00492488, *D_pal_00492498;
+#define D_0048B658 D_pal_004923E8
+#define D_0048B660 D_pal_004923F0
+#define D_0048B680 D_pal_00492410
+#define D_0048B688 D_pal_00492418
+#define D_0048B690 D_pal_00492420
+#define D_0048B698 D_pal_00492428
+#define D_0048B6A0 D_pal_00492430
+#define D_0048B6F8 D_pal_00492488
+#define D_0048B708 D_pal_00492498
+#endif
 extern "C" void GuiCommandCenter_Activate(CcBindings*self){
  SsoString title,message;char score[32],key[16];
  if(!self->screen.active){
@@ -209,7 +224,7 @@ extern "C" void GuiCommandCenter_Activate(CcBindings*self){
   GuiCommandCenter_RefreshSeenLevelZeus(self);
   {int i;CcBindings*walk;i=0;walk=self;for(;i<24;i++,walk=(CcBindings*)((char*)walk+4)){if(walk->buttons[0]){if(!self->unlocked[i])GuiWidget_SendMessage(self,walk->buttons[0],6,(int)D_004AA2E8,0);else if((i<17&&self->states[i])||(i==20&&self->states[17]))GuiWidget_SendMessage(self,walk->buttons[0],6,(int)D_004AA2C8,0);}}
   }cGameFrontEnd_PlayMusic(D_004FFC04,0);GuiCommandCenter_RestoreGuiState(self);
-  if(popup){std_basic_string_char_char_traits_char_ctor_charP(&title,GuiLobbyScreen_GetLobbyString(self,20,0,0,0,0));std_basic_string_char_char_traits_char_ctor_charP(&message,GuiLobbyScreen_GetLobbyString(self,134,0,0,0,0));char*msg=std_basic_string_char_char_traits_char_c_str(&message);self->popupId=cGameFrontEnd_PushMessageBox(D_004FFC04,2,std_basic_string_char_char_traits_char_c_str(&title),msg,self,25 REGION_KARG(0));String_Dtor(&message,0);String_Dtor(&title,0);}
+  if(popup){std_basic_string_char_char_traits_char_ctor_charP(&title,REGION_SEL(GuiLobbyScreen_GetLobbyString(self,20,0,0,0,0),nGlobalization_GetString_charP(D_pal_004B1710 /* "NET_ERROR" */)));std_basic_string_char_char_traits_char_ctor_charP(&message,GuiLobbyScreen_GetLobbyString(self,134,0,0,0,0));char*msg=std_basic_string_char_char_traits_char_c_str(&message);self->popupId=cGameFrontEnd_PushMessageBox(D_004FFC04,2,std_basic_string_char_char_traits_char_c_str(&title),msg,self,REGION_SEL(25,26) REGION_PAL_ARG(0) REGION_KARG(0));String_Dtor(&message,0);String_Dtor(&title,0);}
   self->screen.active=1;
  }
 }

@@ -80,10 +80,15 @@ extern void snd_StreamSafeCdBreak(void);                    /* snd_StreamSafeCdB
 extern int sprintf(char* buf, const char* fmt, ...);
 extern void printf(char* tag, char* msg);
 /* Poll the current read: 1 done, 0 still busy, -1 error or timeout (read aborted). */
+#if REGION_PAL
+extern unsigned char D_pal_0053E990;
+#endif
 int cFileIO_IsReadDone(FileHalFile* o)
 {
     char msg2[128];
+#if !REGION_PAL
     char msg1[128];
+#endif
     int r = 1;
     int err = snd_StreamSafeCdGetError();
     int busy = snd_StreamSafeCdSync(r);
@@ -97,13 +102,20 @@ int cFileIO_IsReadDone(FileHalFile* o)
             r = 0;
         }
     } else if (err) {
+#if !REGION_PAL
         sprintf(msg1, D_004BBE00, err);
         printf(D_004BBDF8, msg1);
+#endif
         r = -1;
     }
     if (r == -1) {
         snd_StreamSafeCdBreak();
         snd_StreamSafeCdSync(0);
+#if REGION_PAL
+        D_pal_0053E990 = 1;
+    } else {
+        D_pal_0053E990 = 0;
+#endif
     }
     if (r) g_CdReadStatus = 0;
     return r;

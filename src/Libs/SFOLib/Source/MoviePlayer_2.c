@@ -110,6 +110,9 @@ typedef struct Sys8450 {
 } Sys8450;
 extern int g_Video;
 extern unsigned char D_0055C740;
+#if REGION_PAL
+extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */
+#endif
 extern int g_TextureMgr;
 extern char D_004BE1D8[];
 extern char D_0055C230[];
@@ -169,6 +172,9 @@ void cMoviePlayer_Init(Sys8450* s)
     char* name;
     int n;
     D_0055C740 = (g_Video & 4) != 0;
+#if REGION_PAL
+    D_pal_00567888 = (g_Video & 2) != 0;
+#endif
     ClearVram(0, 0, 0, 0x80);
     cTexMan_AllocStaticVram(g_TextureMgr, 0x2D0, 0x240, 0x20);
     name = s->name;

@@ -125,7 +125,7 @@ void cGameFrontEnd_LobbySetAgentStats(void* a, Info_0033FA80* i);
 void SFOLobby_UpdateStats(void* a, Info_0033FA80* i);
 void GuiSaveAgentWidget_HandleEvent(Self_0033FA80* self);
 char* nGlobalization_GetString_charP(char* key);
-void cGameFrontEnd_PushMessageBox(void* fe, int kind, char* a, char* b, Self_0033FA80* self, int c REGION_KARG(int));
+void cGameFrontEnd_PushMessageBox(void* fe, int kind, char* a, char* b, Self_0033FA80* self, int c REGION_PAL_ARG(int) REGION_KARG(int));
 void cMotionManager_FlushUpdateList(void);
 void* Gui_Manager(void);
 #if 0 /* merge_units */
@@ -262,7 +262,7 @@ extern "C" int GuiAgentModify_onInput(Self_0033FA80* self, Ev_0033FA80* ev)
             void* fe = D_004FFC04;
             char* a = nGlobalization_GetString_charP(D_004B9F00);
             char* b = nGlobalization_GetString_charP(D_004B9F10);
-            cGameFrontEnd_PushMessageBox(fe, 5, a, b, self, REGION_KSEL(0xC, 0xD) REGION_KARG(0));
+            cGameFrontEnd_PushMessageBox(fe, 5, a, b, self, REGION_KSEL(REGION_SEL(0xC, 0xD), 0xD) REGION_PAL_ARG(0) REGION_KARG(0));
         } else {
             Monster_RestoreLockedPartsTex(g_AgentPartCache);
             cMotionManager_FlushUpdateList();

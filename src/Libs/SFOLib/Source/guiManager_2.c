@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_004183A0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -287,6 +288,30 @@ static inline void merge_flush_func_00418780(void) {} /* merge_units */
 
 /* merge_units: begin func_004187C0 */
 #pragma push /* merge_units */
+#if REGION_KOR
+#pragma cplusplus on
+#include "alloc_guard.h"
+struct KWidget_4187C0 { virtual ~KWidget_4187C0(); };
+extern "C" {
+extern char D_004BF138[];
+int cMemMan_Deallocate(int, void*, char*, int);
+extern KWidget_4187C0* AbstractWidgetClassRep_Create(void* b);
+extern void* GuiManager_ConstructWidget_charP_GuiWidgetP(void* a, void* c, KWidget_4187C0* r);
+void* GuiManager_ConstructGui(void* a, void* b, void* c);
+}
+void* GuiManager_ConstructGui(void* a, void* b, void* c) {
+    void* w;
+    KWidget_4187C0* r = AbstractWidgetClassRep_Create(b);
+    if (!r) return 0;
+    w = GuiManager_ConstructWidget_charP_GuiWidgetP(a, c ? c : b, r);
+    if (!w) {
+        AllocGuard g;
+        r->~KWidget_4187C0();
+        cMemMan_Deallocate(0, r, D_004BF138, 0x1A6);
+    }
+    return w;
+}
+#else
 extern int AbstractWidgetClassRep_Create(void* b);
 extern void* GuiManager_ConstructWidget_charP_GuiWidgetP(void* a, void* c, int r);
 void* GuiManager_ConstructGui(void* a, void* b, void* c) {
@@ -295,6 +320,7 @@ void* GuiManager_ConstructGui(void* a, void* b, void* c) {
     /* .set reorder barrier keeps the empty then-arm */
     return GuiManager_ConstructWidget_charP_GuiWidgetP(a, c ? c : b, r);
 }
+#endif
 static inline void merge_flush_func_004187C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004187C0 */

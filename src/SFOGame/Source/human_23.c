@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001898C0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -101,6 +102,10 @@ void ActionFlags_Clear(void* p);
 void cMan_UnDead(void* p);
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void nCallback_SetCallback(void* p);
+#if REGION_PAL
+extern void* D_pal_004F1BFC;
+void func_pal_0012EF90(void* t, unsigned char on, int ms);
+#endif
 void* cGOBJ_GetXform_void_2(void* p);
 void* cXform_GetMatrix(void* p);
 void cHuman_TeleportAndResetPhysics(Act_898F0* a, void* t);
@@ -209,7 +214,7 @@ extern "C" void Actor_Revive(Act_898F0* self)
                 self->s3584->b34 = 1;
             {
                 AllocGuard guard;
-                o = (Obj_898F0*)cMemMan_Allocate(0, 0x14, D_0049D8D0, 0x3E38);
+                o = (Obj_898F0*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_SEL(0x3E38, 0x3E77));
             }
             if (o) {
                 o->vt = D_004D9DE0;
@@ -221,6 +226,9 @@ extern "C" void Actor_Revive(Act_898F0* self)
                 o->b10 = 0;
             }
             nCallback_SetCallback(o);
+#if REGION_PAL
+            func_pal_0012EF90(D_pal_004F1BFC, 1, 1000);
+#endif
             self->b3269 = 1;
         }
     }

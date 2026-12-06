@@ -115,9 +115,30 @@ extern void cFileMan_ctor_void(void*);
 extern void cFileMan_EncodeFilename_charP_cFileIOP_bool(void*, void*, int, int);
 extern int cTexMan_AddTextureFromFile_cFileManR(E2List*, void*);
 extern void* cFileMan_dtor(void*, short);
+#if REGION_KOR
+typedef struct KTex_381000 { char pad[0x50]; unsigned long long x50; char pad58[8]; unsigned char x60, x61, x62; } KTex_381000;
+typedef struct KMgr_381000 { unsigned int x0; char pad4[4]; KTex_381000** tex; char padC[4]; int count; char pad14[0x48C - 0x14]; unsigned int x48C; } KMgr_381000;
+extern unsigned char KOR_00552F90;
+#endif
 int cTexMan_UseMrYuckTexture(E2List* s) {
     char buf[0xA0];
     int r;
+#if REGION_KOR
+    if (KOR_00552F90) {
+        KMgr_381000* m = (KMgr_381000*)s;
+        KTex_381000** arr = m->tex;
+        int i;
+        for (i = m->count; i > 0; i--) {
+            KTex_381000* tx = *arr++;
+            if (tx && !tx->x62 && (unsigned int)(int)(tx->x50 & 0x3FFF) >= m->x0) {
+                tx->x60 = 0;
+                tx->x61 = 0;
+            }
+        }
+        m->x48C = m->x0;
+        return 0;
+    }
+#endif
     cFileMan_ctor_void(buf);
     cFileMan_EncodeFilename_charP_cFileIOP_bool(buf, "GAMEDATA\\COMMON\\ERROR.TDX", 0, 0);
     r = cTexMan_AddTextureFromFile_cFileManR(s, buf);

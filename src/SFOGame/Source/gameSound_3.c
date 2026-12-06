@@ -162,9 +162,15 @@ extern void cHogList_Close(void* a, const char* name);
 extern char D_0048B2F8[];
 extern char D_004FFB8C[];
 extern char g_LevelDirName[];
+#if REGION_PAL
+#define D_0049F550 D_pal_004A6730 /* PAL format has a language suffix */
+#endif
 extern char D_0049F550[];
 extern char D_0049F570[];
 extern char D_0049F590[];
+#if REGION_PAL
+extern char* Loc_GetLanguageSuffix(void);
+#endif
 #pragma opt_propagation off
 void cGameSound_Unload(char* arg0) {
     int i;
@@ -202,7 +208,7 @@ void cGameSound_Unload(char* arg0) {
     char b[0x80];
     char c[0x80];
     char* fs = D_004FFB8C;
-    sprintf(a, D_0049F550, D_0048B2F8, g_LevelDirName);
+    sprintf(a, D_0049F550, D_0048B2F8, g_LevelDirName REGION_PAL_ARG(Loc_GetLanguageSuffix()));
     sprintf(b, D_0049F570);
     sprintf(c, D_0049F590, g_LevelDirName);
     cHogList_Close(fs, a);
@@ -238,6 +244,10 @@ extern void snd_ResolveBankXREFS(void);
 extern int cHogList_Get(void* a, char* name);
 extern int snd_BankLoadByLoc(int loc, int size);
 extern signed char D_0048A330;
+#if REGION_PAL
+extern unsigned char Loc_GetLanguage(void);
+extern char* func_pal_00420160(unsigned char lang);
+#endif
 
 int cGameSound_Load(char* arg0) {
     char snd[0x80];
@@ -252,9 +262,22 @@ int cGameSound_Load(char* arg0) {
     snd_SetVAGStreamChannelRange(1, 0, 1);
     snd_SetVAGStreamChannelRange(2, 2, 2);
     snd_SetVAGStreamChannelRange(0xE, 2, 2);
+#if REGION_PAL
+    {
+        char* suf;
+        if (Loc_GetLanguage() == 1)
+            suf = func_pal_00420160(0);
+        else
+            suf = Loc_GetLanguageSuffix();
+        sprintf(snd, "%s\\%s\\SND.HOG", D_0048B2F8, g_LevelDirName);
+        sprintf(vag, "%s\\%s\\SNDVAG.HOG%s", D_0048B2F8, g_LevelDirName, suf);
+        sprintf(vagloc, "ZMEDIA\\SNDVAG%s.HOG", suf);
+    }
+#else
     sprintf(snd, "%s\\%s\\SND.HOG", D_0048B2F8, g_LevelDirName);
     sprintf(vag, "%s\\%s\\SNDVAG.HOG%s", D_0048B2F8, g_LevelDirName, Loc_GetLanguageSuffix());
     sprintf(vagloc, "ZMEDIA\\SNDVAG%s.HOG", Loc_GetLanguageSuffix());
+#endif
     sprintf(music, D_0049F590);
     arc = cHogList_Open(fs, snd, 1, 0);
     if (arc->f14C) {

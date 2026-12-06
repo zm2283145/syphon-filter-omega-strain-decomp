@@ -272,7 +272,10 @@ extern void XLib_Init(void* p, int a, int b, int c, int d, int e, int f, int g);
 extern void cMachine_InitFonts(F1Game1695* g);
 extern void FrontEnd_CreateCanvas(void* p, int n);
 extern void FrontEnd_SetLoadingScreen(void* p, int a, void* b, int c);
-#if REGION_KOR
+#if REGION_PAL
+extern int Loc_GetLanguage(void);
+extern char* func_pal_00420160(int lang);
+#elif REGION_KOR
 extern unsigned char Loc_GetLanguage(void);
 extern char* KOR_00423AA0(unsigned char lang);
 extern char KOR_004A9B08[];
@@ -292,7 +295,13 @@ void StringPool_Load(F1Game1695* g)
         D_005383C0 = (unsigned char)(int)(D_004C1FC8 * g_OptionsRecord->scale);
         cMachine_InitFonts(g);
         FrontEnd_CreateCanvas(D_004FFC04, 0);
-#if REGION_KOR
+#if REGION_PAL
+        {
+            char buf[0x20];
+            sprintf(buf, "ROOT%s", func_pal_00420160(Loc_GetLanguage()));
+            FrontEnd_SetLoadingScreen(D_004FFC04, 1, buf, 0);
+        }
+#elif REGION_KOR
         {
             char buf[0x20];
             sprintf(buf, KOR_004A9B08, KOR_00423AA0(Loc_GetLanguage()));

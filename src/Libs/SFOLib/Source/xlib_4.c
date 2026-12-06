@@ -521,6 +521,9 @@ static inline void GsCtx_SetBufferRegs_0037A9F0(GsCtx37A9F0* c, unsigned int w, 
     c->dirty = 1;
 }
 
+#if REGION_PAL
+extern void (*D_pal_00544440)(void);
+#endif
 void XLib_NextFrame(GsCtx37A9F0* c)
 {
     int i;
@@ -548,6 +551,12 @@ void XLib_NextFrame(GsCtx37A9F0* c)
         col[2] = 0x80;
         XLib_ClearActiveBuffer(c, c->w, c->h, col, 0, 3);
     }
+#if REGION_PAL
+    if (D_pal_00544440) {
+        D_pal_00544440();
+        D_pal_00544440 = 0;
+    }
+#endif
     while ((*(volatile int*)0x10009000 & 0x100) || (*(volatile int*)0x10003C00 & 3) ||
            (*(volatile int*)0x10003C00 & 0x1F000000))
         ;

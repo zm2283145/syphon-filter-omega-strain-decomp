@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00213A60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -179,8 +180,16 @@ int cElevatorGOBJ_SendCreated(Lift_f4* self, void* dest)
 {
     LiftMsg_f4 msg;
     int i;
+#if REGION_KOR
+    i = 0;
+    if (self->nfloors != 0) {
+    int** pp = &self->locks;
+    do {
+        if ((*pp)[i] != 0) {
+#else
     for (i = 0; i != self->nfloors; i++) {
         if (self->locks[i] != 0) {
+#endif
             cMessage_ctor_cMessageNameR(&msg, D_004F54C8);
             msg.vt = ((char*)D_004DAEF0);
             msg.floor = i;
@@ -190,7 +199,13 @@ int cElevatorGOBJ_SendCreated(Lift_f4* self, void* dest)
             msg.vt = ((char*)D_004DAEF0);
             cMessage_dtor(&msg, 0);
         }
+#if REGION_KOR
+        i++;
+    } while (i != self->nfloors);
     }
+#else
+    }
+#endif
     return 1;
 }
 /* merge_units: generate this block's code under its own pragmas */

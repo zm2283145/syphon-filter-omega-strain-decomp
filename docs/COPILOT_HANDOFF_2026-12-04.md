@@ -1,5 +1,37 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## PAL round 2 and Korean round 7 (pal2)
+
+**440** PAL-different functions now match the PAL build (up from 213) and
+**503** Korean-different functions match the Korean build (up from 450), with no
+earlier PAL or Korean match lost.
+
+- PAL: struct, line-number and argument fixes across the GUI, lobby and game
+  code; PAL-only helpers named `func_pal_<addr>`; the netcnfif/mc2 SDK code is
+  compiled with ee-gcc 2.96 through the new
+  `config/SCES_520.33/compiler_overrides.json` (used by `tools/region_match.py`
+  only); checker fixes for StaticInit functions and weakly placed zero data.
+- Korean round 7: 53 more functions, more entries in
+  `config/SCKA_200.32/region_symbols.txt`, and quoted (template) names in that
+  file.
+- The PAL and Korean edits overlapped in many files. Where both regions change
+  a value it is nested as `REGION_KSEL(REGION_SEL(us, pal), kor)`. Where both
+  add the same argument it is `x REGION_PAL_ARG(a) REGION_KARG(b)`. Where both
+  add or drop the same code the guard is `#if REGION_PAL || REGION_KOR` or
+  `#if !REGION_PAL && !REGION_KOR`. `include/region.h` gains `REGION_PAL_ARG`.
+- `tools/region_hunks.py`: on a Korean apply, PAL changes are also checked
+  against the file with the Korean edits undone, so reruns are idempotent.
+- Manifests: `config/SCES_520.33/region_hunks.json` has 933 PAL edits relative
+  to 6931875b. `config/SCKA_200.32/region_hunks.json` has 1095 Korean edits
+  relative to the PAL-applied text.
+
+Verification: applying the hunks to main gives 933 already and 2028 already; a
+clean US build gives SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`. The PAL
+check gives 440 and the Korean check 503, with no failures and match lists
+identical to the agent's (`de6784cc`). Evidence:
+`build/agents/copilot_source_merge_20261204_goal/pal2/`.
+
 ## Korean-specific matching, round 6 (kor6)
 
 **450** Korean-different functions now match the Korean build, up from 375

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00442FB0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -85,21 +86,26 @@ extern "C" int SFOLobby_ServerTextFilter(char* self, char* name, int port) {
     F_(self, 0x1D0, int) = 0;
     F_(self, 0x2410, int) = SFOLobby_GetMillisecs();
     F_(self, 0x24C, int) = MediusTextFilter(&req, (void*)SFOLobby_Callback_TextFilter);
-    if (F_(self, 0x24C, int) != 0) return 0;
+    if (F_(self, 0x24C, int) != 0) {
+#if REGION_PAL || REGION_KOR
+        SFOLobby_SetError(self, 0x19, D_004C0600, 0x196);
+#endif
+        return 0;
+    }
     while (F_(self, 0x1D0, int) == 0) {
         SFOLobby_GuiCallback(self, 0, 0);
         if (!SFOLobby_Poll(self, F_(self, 0x2410, int), D_00497890, 0)) {
-            SFOLobby_SetError(self, 2, D_004C0600, 0x19F);
+            SFOLobby_SetError(self, 2, D_004C0600, REGION_KSEL(REGION_SEL(0x19F, 0x1A0), 0x1A0));
             return 0;
         }
     }
     st = F_(self, 0x1030, int);
     if (st == -966) {
-        SFOLobby_SetError(self, 3, D_004C0600, 0x1A7);
+        SFOLobby_SetError(self, 3, D_004C0600, REGION_KSEL(REGION_SEL(0x1A7, 0x1A8), 0x1A8));
         return 0;
     }
     if (st == -967) {
-        SFOLobby_SetError(self, 0x19, D_004C0600, 0x1AE);
+        SFOLobby_SetError(self, 0x19, D_004C0600, REGION_KSEL(REGION_SEL(0x1AE, 0x1AF), 0x1AF));
         return 0;
     }
     return 1;

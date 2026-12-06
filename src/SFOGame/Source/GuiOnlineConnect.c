@@ -50,8 +50,26 @@ extern void * const GuiOnlineConnect_vtable[];
 void* SFOLobbyList_dtor(void* self, short deleteFlag);
 void* GuiLobbyScreen_dtor(void* self, short deleteFlag);
 void operator_delete(void* allocation);
+#if REGION_PAL
+void std_vector_deleter_cString_dtor(void* p, int f);
+#endif
 }
+#if REGION_KOR
+struct O0029CAC0 { void* vtable; char pad[0x94]; char kv[0x10]; char m0[0x1C]; char m1[0x1C]; char m2[4]; };
+extern "C" void std_vector_deleter_cString_dtor(void* p, int f);
+static inline void KV3_29CAC0(void* p) { if (p) std_vector_deleter_cString_dtor(p, 0); }
+static inline void KV2_29CAC0(void* p) { if (p) KV3_29CAC0(p); }
+static inline void KV1_29CAC0(void* p) { if (p) KV2_29CAC0(p); }
+#else
+#if REGION_PAL
+static inline void VecDel_0029CAC0(void* p) { if (p) std_vector_deleter_cString_dtor(p, 0); }
+static inline void VecImp_0029CAC0(void* p) { if (p) VecDel_0029CAC0(p); }
+static inline void Vec_0029CAC0(void* p) { if (p) VecImp_0029CAC0(p); }
+struct O0029CAC0 { void* vtable; char pad[0x94]; char vec[0x10]; char m0[0x1C]; char m1[0x1C]; char m2[4]; };
+#else
 struct O0029CAC0 { void* vtable; char pad[0x94]; char m0[0x1C]; char m1[0x1C]; char m2[4]; };
+#endif
+#endif
 extern "C" O0029CAC0* GuiOnlineConnect_dtor(O0029CAC0* self, short deleteFlag)
 {
     if (self) {
@@ -59,6 +77,12 @@ extern "C" O0029CAC0* GuiOnlineConnect_dtor(O0029CAC0* self, short deleteFlag)
         SFOLobbyList_dtor(self->m2, -1);
         SFOLobbyList_dtor(self->m1, -1);
         SFOLobbyList_dtor(self->m0, -1);
+#if REGION_KOR
+        KV1_29CAC0(self->kv);
+#endif
+#if REGION_PAL
+        Vec_0029CAC0(self->vec);
+#endif
         GuiLobbyScreen_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -130,8 +154,8 @@ struct S_0029CBB0 {
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
     virtual int v15();
-    char pad4[0x88 - 4]; int f88; char pad8C[0xF0 - 0x8C]; void* pF0; void* pF4; char padF8[0x100 - 0xF8]; void* p100;
-    char pad104[0x10C - 0x104]; Tab_0029CBB0* tabs[3]; int f118;
+    char pad4[0x88 - 4]; int f88; char pad8C[0xF0 - 0x8C + REGION_SEL(0, 0x10)]; void* pF0; void* pF4; char padF8[0x100 - 0xF8]; void* p100;
+    char pad104[0x10C - 0x104 + REGION_SEL(0, 8)]; Tab_0029CBB0* tabs[3]; int f118;
 };
 extern "C" {
 extern Ui_0029CBB0* D_004FFC04;
@@ -149,10 +173,10 @@ int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_unit
 
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029CBB0* d, int e REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_0029CBB0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_KARG(int)); /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
+int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
 
@@ -307,7 +331,16 @@ static inline void merge_flush_GuiOnlineConnect_29CBB0(void) {} /* merge_units *
 
 /* merge_units: begin GuiOnlineConnect_29D020 */
 #pragma push /* merge_units */
-typedef struct Self { char pad[0x120]; int handle; } Self;
+#if REGION_PAL
+#pragma cplusplus on
+extern "C" unsigned char D_pal_0057D638;
+struct Busy_0029D020 {
+    Busy_0029D020() { if (!D_pal_0057D638) D_pal_0057D638 = 1; }
+    ~Busy_0029D020() { D_pal_0057D638 = 0; }
+};
+extern "C" {
+#endif
+typedef struct Self { char pad[REGION_SEL(0x120, 0x138)]; int handle; } Self;
 #if 0 /* merge_units */
 extern void* D_004FFC04;
 #endif /* merge_units */
@@ -321,7 +354,7 @@ extern void* cDME_GetLobby(Self*);
 void* cDME_GetLobby(...); /* merge_units */
 #define cDME_GetLobby(a0) (cDME_GetLobby((Self *)(a0))) /* merge_units */
 
-extern void GuiOnlineConnect_Back(Self*, int);
+extern void GuiOnlineConnect_Back(Self*, int REGION_PAL_ARG(int));
 #if 0 /* merge_units */
 extern int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int);
 #endif /* merge_units */
@@ -329,33 +362,55 @@ extern int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int);
 
 
 
-extern int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_KARG(int));
+extern int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int));
 extern void cGameFrontEnd_PopMessageBox(void*, int);
 extern void cGameFrontEnd_LobbyStartAccountScreen(void*);
+#if REGION_PAL
+extern int SFOLobby_GetAnnouncements(void*);
+extern int SFOLobby_GetUsagePolicy(void*);
+extern int SFOLobby_GetPrivacyPolicy(void*);
+extern void FrontEnd_StartSplashThread(void* ui);
+extern void FrontEnd_StopSplashThread(void* ui);
+#else
 extern void SFOLobby_GetAnnouncements(void*);
 extern int SFOLobby_GetUsagePolicy(void*);
 extern void SFOLobby_GetPrivacyPolicy(void*);
+#endif
 int GuiOnlineConnect_RetrieveServerNotices(Self* self)
 {
     void* r = cDME_GetLobby(self);
     void* g;
     int h;
     if (r == 0) {
-        GuiOnlineConnect_Back(self, 1);
+        GuiOnlineConnect_Back(self, REGION_SEL(1, 2) REGION_PAL_ARG(0));
         return 0;
     }
     g = D_004FFC04;
-    h = cGameFrontEnd_PushMessageBox(g, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0xD, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
+    h = cGameFrontEnd_PushMessageBox(g, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0xD, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     if (self->handle != -1) cGameFrontEnd_PopMessageBox(D_004FFC04, self->handle);
     cGameFrontEnd_LobbyStartAccountScreen(D_004FFC04);
+#if REGION_PAL
+    if (!SFOLobby_GetAnnouncements(r) || !SFOLobby_GetUsagePolicy(r) || !SFOLobby_GetPrivacyPolicy(r)) {
+        Busy_0029D020 busy;
+        FrontEnd_StartSplashThread(D_004FFC04);
+        GuiOnlineConnect_Back(self, 2, 0);
+        FrontEnd_StopSplashThread(D_004FFC04);
+        cGameFrontEnd_PopMessageBox(D_004FFC04, h);
+        return 0;
+    }
+#else
     SFOLobby_GetAnnouncements(r);
     if (SFOLobby_GetUsagePolicy(r)) SFOLobby_GetPrivacyPolicy(r);
+#endif
     cGameFrontEnd_PopMessageBox(D_004FFC04, h);
     return 1;
 }
 #undef D_004FFC04 /* merge_units */
 #undef cDME_GetLobby /* merge_units */
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
+#if REGION_PAL
+}
+#endif
 static inline void merge_flush_GuiOnlineConnect_29D020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiOnlineConnect_29D020 */
@@ -414,9 +469,9 @@ char* std_basic_string_char_char_traits_char_c_str(Str_0029D120* s);
 #define std_basic_string_char_char_traits_char_c_str(a0) (std_basic_string_char_char_traits_char_c_str((void *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_KARG(0))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 }
 extern "C" void GuiOnlineConnect_ListConfigs(S_0029D120* self)

@@ -120,6 +120,9 @@ typedef struct Pad369C50 {
     int x110;
     int x114;
     int prev;
+#if REGION_PAL
+    int raw;
+#endif
     char pad11C[0x10];
     float stick[4];
     float delta[4];
@@ -164,6 +167,9 @@ void cJoyPad_Read(Pad369C50* p)
             bits = (b.hi << 8) | b.lo;
             p->held |= bits;
             bits ^= 0xFFFF;
+#if REGION_PAL
+            p->raw = bits;
+#endif
             bits &= p->held;
             p->pressed = bits & ~p->cur;
             p->cur = bits;
@@ -206,38 +212,38 @@ void cJoyPad_Clear(char * arg0, int arg1) {
     int temp_a1;
 
     var_a0 = arg0;
-    F_(var_a0, 0x12C + REGION_KSEL(0, 4), int) = 0;
+    F_(var_a0, 0x12C + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
     temp_a1 = ~arg1;
-    F_(var_a0, 0x130 + REGION_KSEL(0, 4), int) = 0;
+    F_(var_a0, 0x130 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
     var_a2 = 0;
-    F_(var_a0, 0x134 + REGION_KSEL(0, 4), int) = 0;
-    F_(var_a0, 0x138 + REGION_KSEL(0, 4), int) = 0;
-    F_(var_a0, 0x13C + REGION_KSEL(0, 4), int) = 0;
-    F_(var_a0, 0x140 + REGION_KSEL(0, 4), int) = 0;
-    F_(var_a0, 0x144 + REGION_KSEL(0, 4), int) = 0;
-    F_(var_a0, 0x148 + REGION_KSEL(0, 4), int) = 0;
+    F_(var_a0, 0x134 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+    F_(var_a0, 0x138 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+    F_(var_a0, 0x13C + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+    F_(var_a0, 0x140 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+    F_(var_a0, 0x144 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+    F_(var_a0, 0x148 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
     F_(var_a0, 0x10C, int) = (int) (F_(var_a0, 0x10C, int) & temp_a1);
     F_(var_a0, 0x110, int) = (int) (F_(var_a0, 0x110, int) & temp_a1);
     F_(var_a0, 0x114, int) = (int) (F_(var_a0, 0x114, int) & temp_a1);
     F_(var_a0, 0x118, int) = (int) (F_(var_a0, 0x118, int) & temp_a1);
     F_(var_a0, 0x104, int) = (int) (F_(var_a0, 0x104, int) & temp_a1);
-#if REGION_KOR
+#if REGION_KOR || REGION_PAL
     F_(var_a0, 0x11C, int) = (int) (F_(var_a0, 0x11C, int) & temp_a1);
 #endif
     do {
-        F_(var_a0, 0x17C + REGION_KSEL(0, 4), int) = 0;
-        F_(var_a0, 0x14C + REGION_KSEL(0, 4), int) = 0;
+        F_(var_a0, 0x17C + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+        F_(var_a0, 0x14C + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
         var_a2 += 6;
-        F_(var_a0, 0x180 + REGION_KSEL(0, 4), int) = 0;
-        F_(var_a0, 0x150 + REGION_KSEL(0, 4), int) = 0;
-        F_(var_a0, 0x184 + REGION_KSEL(0, 4), int) = 0;
-        F_(var_a0, 0x154 + REGION_KSEL(0, 4), int) = 0;
-        F_(var_a0, 0x188 + REGION_KSEL(0, 4), int) = 0;
-        F_(var_a0, 0x158 + REGION_KSEL(0, 4), int) = 0;
-        F_(var_a0, 0x18C + REGION_KSEL(0, 4), int) = 0;
-        F_(var_a0, 0x15C + REGION_KSEL(0, 4), int) = 0;
-        F_(var_a0, 0x190 + REGION_KSEL(0, 4), int) = 0;
-        F_(var_a0, 0x160 + REGION_KSEL(0, 4), int) = 0;
+        F_(var_a0, 0x180 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+        F_(var_a0, 0x150 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+        F_(var_a0, 0x184 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+        F_(var_a0, 0x154 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+        F_(var_a0, 0x188 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+        F_(var_a0, 0x158 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+        F_(var_a0, 0x18C + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+        F_(var_a0, 0x15C + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+        F_(var_a0, 0x190 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
+        F_(var_a0, 0x160 + REGION_KSEL(REGION_SEL(0, 4), 4), int) = 0;
         var_a0 += 0x18;
     } while (var_a2 < 0xC);
 }
@@ -314,7 +320,7 @@ static inline void merge_flush_func_0036A0F0(void) {} /* merge_units */
 typedef struct Pad {
     char pad[0x100];
     int handle;
-    char pad104[REGION_KSEL(0x18, 0x1C)];
+    char pad104[REGION_KSEL(REGION_SEL(0x18, 0x1C), 0x1C)];
     float deadzoneX;
     float deadzoneY;
     float scaleX;
@@ -322,7 +328,7 @@ typedef struct Pad {
     char pad12C[0x80];
     int state;
     unsigned char active;
-    char pad1B1[REGION_KSEL(0xF, 0xB)];
+    char pad1B1[REGION_KSEL(REGION_SEL(0xF, 0xB), 0xB)];
 } Pad;
 typedef struct PadMgr { char pad[4]; int count; char pad8[0x38]; Pad pads[1]; } PadMgr;
 typedef struct PadDesc { int type; int analog; int flags; int reserved[2]; } PadDesc;

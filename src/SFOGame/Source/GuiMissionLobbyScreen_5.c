@@ -38,9 +38,13 @@ extern char g_LevelDirName[];
 extern int g_OnlineMissionTable[];
 extern char* D_0048C160[];
 extern char* GuiLobbyScreen_GetLobbyString(O5B0*, unsigned char, char*, int, int, int);
-extern int cGameFrontEnd_PushMessageBox(FE5B0*, int, char*, char*, O5B0*, int REGION_KARG(int));
+extern int cGameFrontEnd_PushMessageBox(FE5B0*, int, char*, char*, O5B0*, int REGION_PAL_ARG(int) REGION_KARG(int));
 extern void cGameFrontEnd_PopMessageBox(FE5B0*, int);
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str5B0*, const char*);
+#if REGION_PAL
+extern int func_pal_0041F810(Str5B0*);
+extern void func_pal_0041F3A0(char*);
+#endif
 extern char* std_basic_string_char_char_traits_char_c_str(void*);
 extern void* String_Dtor(void*, short);
 extern char* strncpy(char*, const char*, unsigned int);
@@ -62,15 +66,24 @@ extern void Net_CleanupGame(void);
 }
 extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
     Str5B0 a1;
+#if REGION_PAL
+    Str5B0 n1;
+#endif
     Str5B0 b1;
     Str5B0 a2;
     Str5B0 b2;
     Str5B0 a3;
+#if REGION_PAL
+    Str5B0 n3;
+#endif
     Str5B0 b3;
     Str5B0 a4;
     Str5B0 a5;
+#if REGION_PAL
+    Str5B0 n5;
+#endif
     Str5B0 b5;
-    char buf[0x10];
+    char buf[REGION_SEL(0x10, 0x20)];
     Lobby5B0* lobby;
     int h;
     char* name;
@@ -80,7 +93,7 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
     lobby = cDME_GetLobby();
     {
         FE5B0* g = D_004FFC04;
-        h = cGameFrontEnd_PushMessageBox(g, 0, D_004B9C60, GuiLobbyScreen_GetLobbyString(o, 0x15, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
+        h = cGameFrontEnd_PushMessageBox(g, 0, D_004B9C60, GuiLobbyScreen_GetLobbyString(o, 0x15, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     }
     name = 0;
     if (info->rest.w[7] >= 0 && info->rest.w[7] < 9) {
@@ -94,13 +107,22 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
         strncpy(g_LevelDirName, name, 0x80);
     } else {
         std_basic_string_char_char_traits_char_ctor_charP(&a1, GuiLobbyScreen_GetLobbyString(o, 0x66, 0, 0, 0, 0));
+#if REGION_PAL
+        std_basic_string_char_char_traits_char_ctor_charP(&n1, info->name.c);
+        func_pal_0041F810(&n1);
+        std_basic_string_char_char_traits_char_ctor_charP(&b1, GuiLobbyScreen_GetLobbyString(o, 0x68, std_basic_string_char_char_traits_char_c_str(&n1), 0, 0, 0));
+#else
         std_basic_string_char_char_traits_char_ctor_charP(&b1, GuiLobbyScreen_GetLobbyString(o, 0x68, info->name.c, 0, 0, 0));
+#endif
         {
             char* tb = std_basic_string_char_char_traits_char_c_str(&b1);
-            cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a1), tb, 0, 0 REGION_KARG(0));
+            cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a1), tb, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
         }
         cGameFrontEnd_PopMessageBox(D_004FFC04, h);
         String_Dtor(&b1, 0);
+#if REGION_PAL
+        String_Dtor(&n1, 0);
+#endif
         String_Dtor(&a1, 0);
         return;
     }
@@ -116,8 +138,11 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
                 if (arg2) {
                     char* p = strchr(e->nm, 9);
                     int len = p ? p - e->nm : strlen(e->nm);
-                    if (len < 1 || len > 15) fail = true;
+                    if (len < 1 || len > REGION_SEL(15, 31)) fail = true;
                     else strncpy(buf, e->nm, len);
+#if REGION_PAL
+                    func_pal_0041F3A0(buf);
+#endif
                     if (!fail) {
                         o->id = info->id;
                         o->name = info->name;
@@ -137,7 +162,7 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
                             std_basic_string_char_char_traits_char_ctor_charP(&b2, GuiLobbyScreen_GetLobbyString(o, 0x8A, buf, 0, 0, 0));
                             {
                                 char* tb = std_basic_string_char_char_traits_char_c_str(&b2);
-                                cGameFrontEnd_PushMessageBox(D_004FFC04, 4, std_basic_string_char_char_traits_char_c_str(&a2), tb, o, 0x1E REGION_KARG(0));
+                                cGameFrontEnd_PushMessageBox(D_004FFC04, 4, std_basic_string_char_char_traits_char_c_str(&a2), tb, o, REGION_SEL(0x1E, 0x1F) REGION_PAL_ARG(0) REGION_KARG(0));
                             }
                             cGameFrontEnd_PopMessageBox(D_004FFC04, h);
                             String_Dtor(&b2, 0);
@@ -154,13 +179,22 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
     }
     if (fail) {
         std_basic_string_char_char_traits_char_ctor_charP(&a3, GuiLobbyScreen_GetLobbyString(o, 0x66, 0, 0, 0, 0));
+#if REGION_PAL
+        std_basic_string_char_char_traits_char_ctor_charP(&n3, info->name.c);
+        func_pal_0041F810(&n3);
+        std_basic_string_char_char_traits_char_ctor_charP(&b3, GuiLobbyScreen_GetLobbyString(o, 0x68, std_basic_string_char_char_traits_char_c_str(&n3), 0, 0, 0));
+#else
         std_basic_string_char_char_traits_char_ctor_charP(&b3, GuiLobbyScreen_GetLobbyString(o, 0x68, info->name.c, 0, 0, 0));
+#endif
         {
             char* tb = std_basic_string_char_char_traits_char_c_str(&b3);
-            cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a3), tb, 0, 0 REGION_KARG(0));
+            cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a3), tb, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
         }
         cGameFrontEnd_PopMessageBox(D_004FFC04, h);
         String_Dtor(&b3, 0);
+#if REGION_PAL
+        String_Dtor(&n3, 0);
+#endif
         String_Dtor(&a3, 0);
         return;
     }
@@ -195,7 +229,7 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
                 char* msg;
                 std_basic_string_char_char_traits_char_ctor_charP(&a4, GuiLobbyScreen_GetLobbyString(o, 0x66, 0, 0, 0, 0));
                 msg = nGlobalization_GetString_charP(timeout ? D_004B9C98 : D_00533000);
-                cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a4), msg, 0, 0 REGION_KARG(0));
+                cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a4), msg, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                 if (timeout) {
                     int s = D_005721A8;
                     D_005721A8 = 0;
@@ -213,22 +247,31 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
             int code;
             switch (SFOLobby_GetErrorDetails(lobby, 0)) {
             case 2: code = 0x6A; break;
-            case 0x33: code = 0x6E; break;
-            case 0x35: code = 0x6B; break;
-            case 0x36: code = 0x6C; break;
-            case 0x37: code = 0x6D; break;
-            case 0x39: code = 0x76; break;
+            case 0x33 + REGION_SEL(0, 1): code = 0x6E; break;
+            case 0x35 + REGION_SEL(0, 1): code = 0x6B; break;
+            case 0x36 + REGION_SEL(0, 1): code = 0x6C; break;
+            case 0x37 + REGION_SEL(0, 1): code = 0x6D; break;
+            case 0x39 + REGION_SEL(0, 1): code = 0x76; break;
             default: code = 0x68; break;
             }
             {
                 std_basic_string_char_char_traits_char_ctor_charP(&a5, GuiLobbyScreen_GetLobbyString(o, 0x66, 0, 0, 0, 0));
+#if REGION_PAL
+                std_basic_string_char_char_traits_char_ctor_charP(&n5, info->name.c);
+                func_pal_0041F810(&n5);
+                std_basic_string_char_char_traits_char_ctor_charP(&b5, GuiLobbyScreen_GetLobbyString(o, code, std_basic_string_char_char_traits_char_c_str(&n5), 0, 0, 0));
+#else
                 std_basic_string_char_char_traits_char_ctor_charP(&b5, GuiLobbyScreen_GetLobbyString(o, code, info->name.c, 0, 0, 0));
+#endif
                 {
                     char* tb = std_basic_string_char_char_traits_char_c_str(&b5);
-                    cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a5), tb, 0, 0 REGION_KARG(0));
+                    cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a5), tb, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                 }
                 MissionSelectData_SelectMission(ls, saved);
                 String_Dtor(&b5, 0);
+#if REGION_PAL
+                String_Dtor(&n5, 0);
+#endif
                 String_Dtor(&a5, 0);
             }
         }

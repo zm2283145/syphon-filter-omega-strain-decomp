@@ -774,7 +774,10 @@ extern char D_004BE3D8[];
 extern char D_004BE3E0[];
 extern char D_004BE3E8[];
 extern char D_004BE3F0[];
-static void * const dat_00493A20[8] = { (void*)D_004BE3C0, (void*)D_004BE3C8, (void*)D_004BE3D0, (void*)D_004BE3D8, (void*)D_004BE3E0, (void*)D_004BE3E8, (void*)D_004BE3F0, (void*)0x0 };
+#if REGION_KOR
+extern char KOR_004CDB90[]; /* "KOREAN" */
+#endif
+static void * const dat_00493A20[8] = { (void*)D_004BE3C0, (void*)D_004BE3C8, (void*)D_004BE3D0, (void*)D_004BE3D8, (void*)D_004BE3E0, (void*)D_004BE3E8, (void*)D_004BE3F0, REGION_KSEL((void*)0x0, (void*)KOR_004CDB90) };
 /* STRINGS<suffix>.DAT file suffixes, indexed by language id (index 0 is ""). */
 #if 0 /* merge_units */
 extern char* D_00493A40[LANGUAGE_COUNT + 1];

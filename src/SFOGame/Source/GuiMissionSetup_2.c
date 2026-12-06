@@ -10,7 +10,11 @@
 #pragma cplusplus on
 #include "types.h"
 struct P_002A0F60 { char pad[0x40]; int f40; char pad44; unsigned char b45; };
-struct Ui_002A0F60 { char pad[0x32]; unsigned char b32; char pad33[0x248 - 0x33]; int f248; char pad24C[8]; int f254; };
+struct Ui_002A0F60 { char pad[0x32]; unsigned char b32; char pad33[0x248 - 0x33]; int f248; char pad24C[8]; int f254;
+#if REGION_PAL
+    char pad258[0x2EE - 0x258]; unsigned char b2EE;
+#endif
+};
 struct S_002A0F60 { char pad[0xF4]; P_002A0F60* pF4; };
 extern "C" {
 extern Ui_002A0F60* D_004FFC04;
@@ -22,7 +26,7 @@ extern char* D_005064B8;
 void Game_ClearOtherAgentsB70(void* p);
 void* cDME_GetLobby(void);
 char* GuiLobbyScreen_GetLobbyString(void* self, int a, int b, int c, int d, int e);
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 void GetMachine(void);
 void cMachine_InitDME(void);
 unsigned char SFOLobby_CreateGame(void* g, int a, int b, int c);
@@ -32,6 +36,11 @@ void cGameFrontEnd_PopMessageBox(void* ui, int id);
 void cGameFrontEnd_LobbyCallback(int a, int b);
 void SFOLobby_Intel(void* g);
 void GuiMissionSetup_SuccessLobbyConnect(void* self);
+#if REGION_PAL
+void FrontEnd_StartSplashThread(void* ui);
+void FrontEnd_StopSplashThread(void* ui);
+unsigned long long cTimer_GetMillisecondTime(void);
+#endif
 }
 static inline bool Nz_002A0F60(int v) { return v != 0; }
 extern "C" void GuiMissionSetup_CreateMission(S_002A0F60* self)
@@ -43,23 +52,46 @@ extern "C" void GuiMissionSetup_CreateMission(S_002A0F60* self)
         if (g) {
             Ui_002A0F60* ui = D_004FFC04;
             int k = ui->f248;
-            int h = cGameFrontEnd_PushMessageBox(ui, 0, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x16, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
+            int h = cGameFrontEnd_PushMessageBox(ui, 0, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x16, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
             int res;
+#if REGION_PAL
+            D_004FFC04->b2EE = 0;
+            FrontEnd_StartSplashThread(D_004FFC04);
+#endif
             GetMachine();
             cMachine_InitDME();
             D_005064A8 = 0;
             D_005064B0 = 0;
             D_005064B8 = 0;
             res = SFOLobby_CreateGame(g, k, self->pF4->f40, self->pF4->b45);
-            if (res == 0 && SFOLobby_GetErrorDetails(g, 0) == 0x31) {
+#if REGION_PAL
+            D_004FFC04->b2EE = 1;
+            FrontEnd_StopSplashThread(D_004FFC04);
+#endif
+            if (res == 0 && SFOLobby_GetErrorDetails(g, 0) == REGION_SEL(0x31, 0x32)) {
                 GuiMissionSetup_FailedLobbyConnect(self, 1);
                 cGameFrontEnd_PopMessageBox(D_004FFC04, h);
                 return;
             }
+#if REGION_PAL
+            {
+                int deadline = cTimer_GetMillisecondTime() + 30000;
+                while (Nz_002A0F60(D_005064A8) ^ 1) {
+                    cGameFrontEnd_LobbyCallback(0, 0);
+                    SFOLobby_Intel(g);
+                    if (deadline < cTimer_GetMillisecondTime()) {
+                        GuiMissionSetup_FailedLobbyConnect(self, 1);
+                        cGameFrontEnd_PopMessageBox(D_004FFC04, h);
+                        return;
+                    }
+                }
+            }
+#else
             while (Nz_002A0F60(D_005064A8) ^ 1) {
                 cGameFrontEnd_LobbyCallback(0, 0);
                 SFOLobby_Intel(g);
             }
+#endif
             {
                 bool r = Nz_002A0F60(D_005064B0);
                 if (r == 1 && (unsigned char)res == 1) {

@@ -569,7 +569,7 @@ void sfo_free(void* p); /* merge_units */
 extern int cGameFrontEnd_LobbyStatsCallback();
 
 typedef struct Ids {
-    int v[10];
+    int v[REGION_SEL(10, 8)];
 } Ids;
 
 typedef struct Info {
@@ -586,6 +586,123 @@ extern char D_004ACFA8[];
 extern int g_OnlineMissionTable[];
 extern unsigned char D_0051EEA8;
 
+#if REGION_PAL
+typedef struct Ids2 { int v[2]; } Ids2;
+typedef struct StrCA710 { int a[4]; } StrCA710;
+typedef struct Self2ED { char pad[0x2ED]; unsigned char b2ED; } Self2ED;
+extern Ids2 D_pal_00492A20;
+extern Ids2 D_pal_00492A28;
+extern unsigned char D_pal_004929F8;
+extern Ids D_pal_00492A00;
+extern unsigned char D_pal_0050E030;
+extern void std_basic_string_char_char_traits_char_ctor_charP(StrCA710*, char*);
+extern char* std_basic_string_char_char_traits_char_c_str(StrCA710*);
+extern void String_Dtor(StrCA710*, int);
+extern void func_pal_0041ED90(StrCA710*);
+extern void* memset(void*, int, unsigned int);
+
+int cGameFrontEnd_LobbyCreate(Self2ED* self)
+{
+    Ids2 a;
+    Ids2 b;
+    StrCA710 t1;
+    StrCA710 t2;
+    Ids ids;
+    char text[0x400];
+    char line[0x80];
+    char line2[0x80];
+    Info info;
+    char* o;
+    unsigned int i;
+    int* p;
+    int* pa;
+    unsigned int k;
+    int* pb;
+    int j;
+    int len;
+    char* ag;
+
+    if (cDME_GetLobby()) {
+        return 0;
+    }
+    if (D_pal_004929F8) {
+        if (Iop_LoadNetModules(0)) {
+            D_pal_0050E030 = 1;
+            sceSifMInitRpc(0);
+            D_pal_004929F8 = 0;
+        } else {
+            return 0;
+        }
+    }
+    NetRegisterMallocFreeCallbacks(Sfo_Malloc, sfo_free);
+    cDME_CreateLobby();
+    o = (char*)cDME_GetLobby();
+    p = ids.v;
+    ids = D_pal_00492A00;
+    text[0] = 0;
+    for (i = 0; i < 8; i++, p++) {
+        char* s = cSFOini_GetKeyValue(*p);
+        if (s && *s) {
+            sprintf(line, D_004ACFA0, *p, s);
+            Libc_Strcat(text, line);
+        }
+    }
+    p = a.v;
+    a = D_pal_00492A20;
+    pb = b.v;
+    b = D_pal_00492A28;
+    for (k = 0; k < 2; k++, pb++, p++) {
+        char* s = cSFOini_GetKeyValue(self->b2ED ? *pb : *p);
+        if (s && *s) {
+            sprintf(line2, D_004ACFA0, *p, s);
+            Libc_Strcat(text, line2);
+        }
+    }
+    len = strlen(text);
+    ag = cGameSystem_GetAgentData(g_Game, -1) + 0x8DC;
+    __clear((char*)&info, 0xC4);
+
+    {
+        char* s = cSFOini_GetKeyValue((int)D_004ACFA8);
+        if (s) {
+            std_basic_string_char_char_traits_char_ctor_charP(&t1, s);
+            func_pal_0041ED90(&t1);
+            memset(info.name, 0, 0x80);
+            strncpy(info.name, std_basic_string_char_char_traits_char_c_str(&t1), 0x7F);
+            String_Dtor(&t1, 0);
+        }
+    }
+    std_basic_string_char_char_traits_char_ctor_charP(&t2, ag + 0x80);
+    func_pal_0041ED90(&t2);
+    memset(info.name2, 0, 0x40);
+    strncpy(info.name2, std_basic_string_char_char_traits_char_c_str(&t2), 0x3F);
+    String_Dtor(&t2, 0);
+    SFOLobby_Init(o, 0, &info, text, len, 1);
+    {
+        int* q = g_OnlineMissionTable;
+        for (j = 0; j < 9; j++, q++) {
+            SFOLobby_AddMission(o, D_0048C160[*q]);
+        }
+    }
+    {
+        int lang;
+        switch (Loc_GetLanguage()) {
+        case 0: lang = 1; break;
+        case 1: lang = 2; break;
+        case 2: lang = 8; break;
+        case 3: lang = 5; break;
+        case 4: lang = 7; break;
+        case 5: lang = 6; break;
+        case 6: lang = 3; break;
+        default: lang = 1; break;
+        }
+        *(int*)(o + 0x26A4) = lang;
+    }
+    SFOLobby_SetStatsCallback(o, cGameFrontEnd_LobbyStatsCallback);
+    cGameFrontEnd_FlushLobbyMessages(self);
+    return 1;
+}
+#else
 int cGameFrontEnd_LobbyCreate(void* self)
 {
     Ids ids;
@@ -660,6 +777,7 @@ int cGameFrontEnd_LobbyCreate(void* self)
     cGameFrontEnd_FlushLobbyMessages(self);
     return 1;
 }
+#endif
 #undef cDME_GetLobby /* merge_units */
 #undef cSFOini_GetKeyValue /* merge_units */
 #undef Sfo_Malloc /* merge_units */

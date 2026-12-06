@@ -1,0 +1,147 @@
+{
+ "_comment": "Region compiler for EE-GCC (SDK library) units, used by tools/region_match.py only. The PAL netcnfif library was built with ee-gcc2.96 (8-byte register slots, sibling calls).",
+ "lib/func_0027C328": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027C3D0": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027C410": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027C4D8": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027C548": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027C618": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027C628": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027C690": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027C720": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027C7B8": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CB80": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CC08": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CCA8": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CD28": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CDA8": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CE00": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CE58": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CEB0": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CF38": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CF70": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027CFE8": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027D038": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027D078": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027D160": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027D1D0": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027D278": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027D2D0": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027D2F8": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027D350": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027D3A8": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_0027D438": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_002BC828": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_002BC868": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_002BC960": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_002BCA38": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ },
+ "lib/func_002BCA88": {
+  "compiler": "ee-gcc2.96",
+  "flags": "-c -O2 -G0 -w"
+ }
+}

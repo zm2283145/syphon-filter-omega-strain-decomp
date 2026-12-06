@@ -137,12 +137,18 @@ static inline void merge_flush_func_0045A150(void) {} /* merge_units */
 extern "C" {
 extern int cMemCard_SaveFile(Net*, int, void*, int, int);
 int cGameOptions_Save(Msg* src);
+#if REGION_PAL
+Msg* func_pal_00378880(Msg* src);
+#endif
 }
 /* Saves game options to the memory card. */
 int cGameOptions_Save(Msg* src)
 {
     Net* n = &g_MemCard;
     if (((n->busy != 0) ^ 1) && n->obj->ready) {
+#if REGION_PAL
+        return cMemCard_SaveFile(n, D_004979A0, func_pal_00378880(src), sizeof(Msg), 1) != 0;
+#else
         Msg m(*src);
         int saved = m.g;
         int r;
@@ -150,6 +156,7 @@ int cGameOptions_Save(Msg* src)
         r = cMemCard_SaveFile(n, D_004979A0, &m, sizeof(Msg), 1);
         m.g = saved;
         return r != 0;
+#endif
     }
     return 0;
 }
@@ -364,15 +371,19 @@ Settings0045A7A0* cGameOptions_ctor(Settings0045A7A0* s)
     s->unk0 = 1;
     s->b4 = 0;
     s->b5 = 1;
-    s->b6 = 1;
-    s->b7 = 0;
+    s->b6 = REGION_KSEL(1, 0);
+    s->b7 = REGION_KSEL(0, 1);
     s->unk8 = 0.8f;
     s->unkC = 1.0f;
     s->unk10 = 0.8f;
     s->unk14 = 0;
     s->b18 = 1;
     s->b19 = 1;
+#if REGION_KOR
+    *(float*)&s->unk1C = 0.15f;
+#else
     s->unk1C = 0;
+#endif
     s->unk20 = 0;
     return s;
 }

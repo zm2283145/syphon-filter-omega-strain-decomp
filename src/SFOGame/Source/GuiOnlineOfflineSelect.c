@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin GuiOnlineOfflineSelect_2A0120 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -123,8 +124,53 @@ void GuiCanvas_Transition(void* ui, void* self, void* pg);
 int GuiWidget_onMessage(void* self, W_2A01C0* w, int msg, int sub, char* text);
 }
 
+#if REGION_PAL
+/* PAL: the buttons are cached widgets; page 0 picks online/offline, page 1 (online) picks the network. */
+struct S_pal_2A01C0 { char pad[0x48]; W_2A01C0* w48; W_2A01C0* w4C; W_2A01C0* w50; W_2A01C0* w54; int state58; };
+struct FE_pal_2A01C0 { char pad[0x2ED]; unsigned char b2ED; };
+extern "C" void GuiOnlineOfflineSelect_SetMode(void* self, int mode);
+#endif
 extern "C" int GuiOnlineOfflineSelect_onMessage(void* self, W_2A01C0* w, int msg, int sub, char* text)
 {
+#if REGION_PAL
+    S_pal_2A01C0* s = (S_pal_2A01C0*)self;
+    unsigned short m = msg;
+    if (m == 2) {
+        if (s->state58 == 0) {
+            if (w == s->w48) {
+                GuiOnlineOfflineSelect_SetMode(self, 1);
+                return 1;
+            }
+            if (w == s->w4C) {
+                Pg_2A01C0* pg;
+                FrontEnd_SetOnlineMode(D_004FFC04, 0);
+                D_004FFC04->b32 = 0;
+                pg = GuiManager_OpenGui(Gui_Manager(), D_004AAEB0, D_004AAEC8);
+                pg->f10 = 1;
+                GuiCanvas_Transition(Gui_Canvas(), self, pg);
+                return 1;
+            }
+            if (w == s->w50) {
+                Pg_2A01C0* pg;
+                pg = GuiManager_OpenGui(Gui_Manager(), D_004AAEB0, D_004AAEC8);
+                pg->f10 = 1;
+                GuiCanvas_Transition(Gui_Canvas(), self, pg);
+                return 1;
+            }
+        } else if (s->state58 == 1) {
+            if (w == s->w48 || w == s->w4C) {
+                void* pg;
+                ((FE_pal_2A01C0*)D_004FFC04)->b2ED = (w == s->w4C);
+                D_00532FE8 = 0;
+                FrontEnd_SetOnlineMode(D_004FFC04, 1);
+                D_004FFC04->b32 = 0;
+                pg = GuiManager_OpenGui(Gui_Manager(), D_004AAE80, D_004AAE98);
+                GuiCanvas_Transition(Gui_Canvas(), self, pg);
+                return 1;
+            }
+        }
+    }
+#else
     unsigned short m = msg;
     if (m == 2) {
         if (!std_basic_string_char_char_traits_char_compare_charP(w->name, D_0048BA28)) {
@@ -153,6 +199,7 @@ extern "C" int GuiOnlineOfflineSelect_onMessage(void* self, W_2A01C0* w, int msg
             return 1;
         }
     }
+#endif
     return GuiWidget_onMessage(self, w, msg, sub, text);
 }
 static inline void merge_flush_func_002A01C0(void) {} /* merge_units */

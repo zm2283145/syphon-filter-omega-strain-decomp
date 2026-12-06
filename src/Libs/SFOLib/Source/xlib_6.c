@@ -1151,6 +1151,11 @@ static inline void SetBuffers(XLib_0037E780* self, unsigned int fbw, unsigned in
     self->screen.xyoffset = (u_long)xoff | ((u_long)yoff << 32);
 }
 
+#if REGION_PAL
+extern "C" int D_pal_00544440;
+#endif
+/* PAL's xlib.cpp has eight more lines above XLib_Init */
+#define LN_XI(x) ((x) + REGION_SEL(0, 8))
 void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, int zDepth, unsigned int modeFlags, int maxVerts, int maxStrips)
 {
     unsigned int kVertBuffByteSize;
@@ -1159,6 +1164,9 @@ void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, i
     int s;
     int i;
 
+#if REGION_PAL
+    D_pal_00544440 = 0;
+#endif
     if (self->displayFlags != -1)
         Renderer_Teardown(self);
     self->displayFlags = modeFlags;
@@ -1222,12 +1230,12 @@ void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, i
     self->flipMat.m[0][3] = 0.0f; self->flipMat.m[1][3] = 0.0f; self->flipMat.m[2][3] = 0.0f; self->flipMat.m[3][3] = 1.0f;
     XLib_CalcVramAddrs(self);
     {
-        void* p = XNew(0x494, 0x14B);
+        void* p = XNew(0x494, LN_XI(0x14B));
         if (p) p = cTexMan_ctor(p, self->vram.txtrBuffAddr, 0x800);
         self->texMan = (cTexMan*)p;
     }
     {
-        void* p = XNew(0x14, 0x14D);
+        void* p = XNew(0x14, LN_XI(0x14D));
         if (p) p = cAnimTexMan_ctor(p);
         self->animTexMan = (cAnimTexMan*)p;
     }
@@ -1283,14 +1291,14 @@ void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, i
     kStripBuffByteSize = self->maxFrameStrips * sizeof(tVU1InputBuffHeader) + 16;
     for (b = 0; b < 2; b++) {
         tXPrimBuf& buf = self->primBuf[b];
-        buf.vertsMem = (char*)XNew(kVertBuffByteSize, 0x1A8);
+        buf.vertsMem = (char*)XNew(kVertBuffByteSize, LN_XI(0x1A8));
         memset(buf.vertsMem, 0, kVertBuffByteSize);
         buf.normsMem = 0;
-        buf.colsMem = (char*)XNew(kVertBuffByteSize, 0x1AE);
+        buf.colsMem = (char*)XNew(kVertBuffByteSize, LN_XI(0x1AE));
         memset(buf.colsMem, 0, kVertBuffByteSize);
-        buf.stqsMem = (char*)XNew(kVertBuffByteSize, 0x1AF);
+        buf.stqsMem = (char*)XNew(kVertBuffByteSize, LN_XI(0x1AF));
         memset(buf.stqsMem, 0, kVertBuffByteSize);
-        buf.stripsMem = (char*)XNew(kStripBuffByteSize, 0x1B0);
+        buf.stripsMem = (char*)XNew(kStripBuffByteSize, LN_XI(0x1B0));
         memset(buf.stripsMem, 0, kStripBuffByteSize);
         buf.frameVerts = (cVector*)Al16(buf.vertsMem);
         buf.frameNorms = 0;
@@ -1316,7 +1324,7 @@ void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, i
             buf.frameStrips[s].inputGifTag[1] = 0xE;
         }
     }
-    self->numStripVerts = (int*)XNew(self->maxFrameStrips * sizeof(int), 0x1D0);
+    self->numStripVerts = (int*)XNew(self->maxFrameStrips * sizeof(int), LN_XI(0x1D0));
     self->currPrimBuf = 0;
     self->maxUsedFrameVerts = 0;
     self->maxUsedFrameStrips = 0;

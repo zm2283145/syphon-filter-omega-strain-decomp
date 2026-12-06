@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin GuiGameScreen_4650C0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -27,8 +28,41 @@ static inline bool Down2_4650C0(Ev_4650C0* e) { return e->type == 1 && e->b2 == 
 static inline bool Plain2_4650C0(Ev_4650C0* e) { return Down2_4650C0(e) && e->b6 == 0; }
 static inline bool Btn2_4650C0(Ev_4650C0* e, int b) { return Down2_4650C0(e) && e->btn == b; }
 
+#if REGION_PAL
+struct G_4651F0;
+struct P_4651F0;
+typedef struct PalHud_4650C0 { char pad[0x6A4]; void* f6A4; unsigned char b6A8; unsigned char b6A9; unsigned char b6AA; } PalHud_4650C0;
+typedef struct PalPlayer_4650C0 { char pad[0x178]; int f178; } PalPlayer_4650C0;
+extern "C" {
+extern unsigned char g_IsMultiplayer;
+extern unsigned char g_LoadoutPending;
+extern void* D_004FFC04;
+extern G_4651F0* g_Hud;
+extern P_4651F0* g_LocalPlayer;
+int cGameFrontEnd_IsMessageBoxAwake_void_2(void* p);
+int GuiGameScreen_IsChooseMenuActive(void* p);
+void cHud_ActivateQuickChat(G_4651F0* h);
+}
+static inline bool Btn3_4650C0(Ev_4650C0* e, int b) { return Btn2_4650C0(e, b) && e->b6 == 0; }
+#define PalHud_4650C0_g ((PalHud_4650C0*)g_Hud)
+#endif
+
 extern "C" void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e)
 {
+#if REGION_PAL
+    /* PAL: in multiplayer the 0x1000 button opens quick chat directly; otherwise 0x200 arms it. */
+    if (g_IsMultiplayer && Btn3_4650C0(e, 0x1000) && e->f12 == 0 && !g_LoadoutPending && !cGameFrontEnd_IsMessageBoxAwake_void_2(D_004FFC04)
+        && !PalHud_4650C0_g->b6A9 && !PalHud_4650C0_g->b6A8 && !PalHud_4650C0_g->b6AA
+        && !GuiGameScreen_IsChooseMenuActive(PalHud_4650C0_g->f6A4) && !((PalPlayer_4650C0*)g_LocalPlayer)->f178) {
+        cHud_ActivateQuickChat(g_Hud);
+        return;
+    }
+    if (Btn2_4650C0(e, 0x200) && GuiGameCanvas_IsQuickChatAllowed(o) && e->f12 == 0) {
+        if (Plain2_4650C0(e)) o->b6C = 1;
+        else o->b6C = 0;
+    }
+    GuiCommonCanvas_ProcessInputEvent(o, e);
+#else
     if (!Btn_4650C0(e, 0x200)) {
         if (Btn2_4650C0(e, 0x1000) && GuiGameCanvas_IsQuickChatAllowed(o) && e->f12 == 0) {
             if (Plain2_4650C0(e)) o->b6C = 1;
@@ -36,6 +70,7 @@ extern "C" void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e)
         }
     }
     GuiCommonCanvas_ProcessInputEvent(o, e);
+#endif
 }
 #undef GuiGameCanvas_IsQuickChatAllowed /* merge_units */
 static inline void merge_flush_GuiGameScreen_4650C0(void) {} /* merge_units */
@@ -110,9 +145,15 @@ void cGameSystem_Restart(void*, int);
 extern int PlayGuiSound(void*, void*);
 extern int StopGuiSound(void*, void*);
 extern int GuiCommonCanvas_onMessage(void*, void*, unsigned short, int, int);
+#if REGION_PAL
+extern unsigned char D_pal_004F6380;
+#endif
 int GuiGameCanvas_onMessage(void* self, void* b, unsigned short type, int idx, int e)
 {
     if (type == 0x1A && idx == 0x667) {
+#if REGION_PAL
+        D_pal_004F6380 = 0;
+#endif
         cGameSystem_Restart(g_Game, D_00572400 ? 2 : 3);
         return 1;
     }

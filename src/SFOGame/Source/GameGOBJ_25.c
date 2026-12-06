@@ -138,9 +138,16 @@ extern "C" unsigned char cElevatorGOBJ_ToggleOutsideDoors(Lift214310* l)
     unsigned char found = 0;
     int base = l->state->cur * 2;
     int i;
+#if REGION_KOR
+    Car214310*** pc = &l->cars;
+#endif
     for (i = base; i < l->count && i <= base + 1; i++) {
         found = 1;
+#if REGION_KOR
+        if ((*pc)[i]->kind == 2) {
+#else
         if (l->cars[i]->kind == 2) {
+#endif
             Msg214310 m;
             Msg214310* p = &m;
             cMessage_ctor_cMessageNameR(&m, g_TriggerMsgKey);
@@ -150,7 +157,11 @@ extern "C" unsigned char cElevatorGOBJ_ToggleOutsideDoors(Lift214310* l)
             p->to = ObjId214310(0);
             p->from = ObjId214310(0);
             m.b20 = 1;
+#if REGION_KOR
+            QueueMessage_cMessageR_cSystemP_int(&m, (*pc)[i], 0);
+#else
             QueueMessage_cMessageR_cSystemP_int(&m, l->cars[i], 0);
+#endif
             m.vtable = D_004DAF10;
             cMessage_dtor(&m, 0);
         }
@@ -197,6 +208,10 @@ extern "C" unsigned char cElevatorGOBJ_ToggleInsideDoors(Lift214470* l)
 {
     unsigned char found = 0;
     int i;
+#if REGION_KOR
+    Msg214470* p;
+    Car214470*** pc;
+#endif
     Msg214470 m;
     {
         ElevatorMsg214470 msg;
@@ -209,9 +224,20 @@ extern "C" unsigned char cElevatorGOBJ_ToggleInsideDoors(Lift214470* l)
     }
     for (i = 0; i < l->count; i++) {
         found = 1;
+#if REGION_KOR
+        pc = &l->cars;
+#endif
         Ent214470* e = *std_vector_cGOBJPtr_opIndex(l->list, i); if (e->type == g_GameGobjClassWord) {
+#if REGION_KOR
+            if ((*pc)[i]->kind == 2) {
+#else
             if (l->cars[i]->kind == 2) {
+#endif
+#if REGION_KOR
+                p = &m;
+#else
                 Msg214470* p = &m;
+#endif
                 cMessage_ctor_cMessageNameR(&m, g_TriggerMsgKey);
                 m.vtable = D_004DAF10;
                 m.kind = 0;
@@ -219,7 +245,11 @@ extern "C" unsigned char cElevatorGOBJ_ToggleInsideDoors(Lift214470* l)
                 p->to = ObjId214470(0);
                 p->from = ObjId214470(0);
                 m.b20 = 1;
+#if REGION_KOR
+                QueueMessage_cMessageR_cSystemP_int(&m, (*pc)[i], 0);
+#else
                 QueueMessage_cMessageR_cSystemP_int(&m, l->cars[i], 0);
+#endif
                 m.vtable = D_004DAF10;
                 cMessage_dtor(&m, 0);
             }

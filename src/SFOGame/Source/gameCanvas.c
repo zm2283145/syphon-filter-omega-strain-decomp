@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin GuiGameScreen_464C70 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
@@ -181,10 +182,13 @@ void GuiGameCanvas_NextFrame(O_464D20* o, float dt)
                 if (!GuiGameCanvas_IsQuickChatAllowed() || o->f70 < cDME_GetTime(1)) {
                     cHeadSet_Record(0);
                     (*(int*)D_00497BF0) = -1;
-                } else if (!g_LoadoutPending && !cGameFrontEnd_IsMessageBoxAwake_void_2(D_004FFC04) && !g_Hud->b6A9 && !g_Hud->b6A8
+                }
+#if !REGION_PAL
+                else if (!g_LoadoutPending && !cGameFrontEnd_IsMessageBoxAwake_void_2(D_004FFC04) && !g_Hud->b6A9 && !g_Hud->b6A8
                            && !g_Hud->b6AA && !GuiGameScreen_IsChooseMenuActive(g_Hud->f6A4) && !g_LocalPlayer->f178) {
                     cHud_ActivateQuickChat(g_Hud);
                 }
+#endif
             }
             o->f70 = 0;
             o->b6D = 0;

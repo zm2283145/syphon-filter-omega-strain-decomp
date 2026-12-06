@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001B3120 */
 #pragma push /* merge_units */
 /*
@@ -955,7 +956,7 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
             if (!c || (c && c->State() != 2)) {
                 if (g_ProfileLockEnabled) Alloc_Lock(9);
                 g_ProfileLockDepth++;
-                p = cMemMan_Allocate(0, 0x220, &D_0049D8D0, 0x543);
+                p = cMemMan_Allocate(0, 0x220, &D_0049D8D0, REGION_SEL(0x543, 0x548));
                 if (g_ProfileLockEnabled) EnableIntc(9);
                 g_ProfileLockDepth--;
                 if (p) p = cNetNPC_ctor(p, 0, self);
@@ -1058,7 +1059,7 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
         }
         self->x3450 = (int)self->x40;
         self->x3458 = self->x33A0;
-        cCheckpoint_SetString(self->x33F0, e->x28);
+        cCheckpoint_SetString(self->x33F0, REGION_SEL(e->x28, 0));
         return 1;
     } else if ((t = *cMessage_Name(e), t == D_004F7940)) {
         self->x3594 = e->xC;

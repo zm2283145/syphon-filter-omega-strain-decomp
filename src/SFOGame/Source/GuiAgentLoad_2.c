@@ -83,8 +83,18 @@ void GuiCanvas_Transition(void* a, void* b, void* c);
 #define GuiCanvas_Transition(a0, a1, a2) (GuiCanvas_Transition((a0), (a1), (int)(a2))) /* merge_units */
 
 
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 int GuiSaveAgentWidget_OnEvent(void* self, Obj_00292B90* o, int msg);
+#if REGION_PAL
+extern char D_pal_004B0EC8[];
+extern char D_pal_004B0EE0[];
+void std_basic_string_char_char_traits_char_ctor_charP(Str_00292B90* s, const char* c);
+void* String_Dtor(void* s, short flags);
+void FrontEnd_StartSplashThread(void* ui);
+void FrontEnd_StopSplashThread(void* ui);
+void cGameFrontEnd_PopMessageBox(void* ui, int id);
+int DelayThread(unsigned int usec);
+#endif
 }
 
 static inline void QCopy(void* d0, void* s0, int n0) { int n = n0; void* d = d0; void* s = s0;
@@ -116,6 +126,18 @@ extern "C" int GuiAgentLoad_onMessage(void* self, Obj_00292B90* o, int msg)
         }
         o = p;
         if (o) {
+#if REGION_PAL
+            Str_00292B90 a;
+            Str_00292B90 b;
+            int h;
+            char* tb;
+            std_basic_string_char_char_traits_char_ctor_charP(&a, nGlobalization_GetString_charP(D_pal_004B0EC8));
+            std_basic_string_char_char_traits_char_ctor_charP(&b, nGlobalization_GetString_charP(D_pal_004B0EE0));
+            tb = std_basic_string_char_char_traits_char_c_str(&b);
+            h = cGameFrontEnd_PushMessageBox(D_004FFC04, 0, std_basic_string_char_char_traits_char_c_str(&a), tb, 0, 0, 0);
+            FrontEnd_StartSplashThread(D_004FFC04);
+            DelayThread(750000);
+#endif
             int id = atoi(std_basic_string_char_char_traits_char_c_str(&o->s4));
             Agent_00292B90* ag = (Agent_00292B90*)cGameSystem_GetAgentData(g_Game, -1);
             unsigned char r = cAgentData_Load(ag, std_basic_string_char_char_traits_char_c_str(&o->s48), id);
@@ -134,12 +156,18 @@ extern "C" int GuiAgentLoad_onMessage(void* self, Obj_00292B90* o, int msg)
             } else if (r == 2) {
                 Mgr_00292B90* ui = D_004FFC04;
                 char* t = nGlobalization_GetString_charP(D_004A9D38);
-                cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D48), self, -1 REGION_KARG(0));
+                cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D48), self, -1 REGION_PAL_ARG(0) REGION_KARG(0));
             } else {
                 Mgr_00292B90* ui = D_004FFC04;
                 char* t = nGlobalization_GetString_charP(D_004A9D38);
-                cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D58), self, -1 REGION_KARG(0));
+                cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D58), self, -1 REGION_PAL_ARG(0) REGION_KARG(0));
             }
+#if REGION_PAL
+            FrontEnd_StopSplashThread(D_004FFC04);
+            cGameFrontEnd_PopMessageBox(D_004FFC04, h);
+            String_Dtor(&b, 0);
+            String_Dtor(&a, 0);
+#endif
         }
         return 1;
     }

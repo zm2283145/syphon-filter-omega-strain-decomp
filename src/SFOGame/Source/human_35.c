@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001B28E0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -334,6 +335,13 @@ void cBaseObjList_Remove(void*, Act*);
 void cSystem_ActualScheduleDelete(Act*, float);
 void NetFreeObject(int);
 void cBackpack_ClearOwnerIdAll(int);
+#if REGION_PAL
+extern unsigned char D_pal_0057D440;
+extern int D_005721A8;
+extern int D_pal_00490F54[];
+int NetGetPeerToPeerHostClientIndex(int, int*);
+int cDME_GetTime(int);
+#endif
 }
 static inline bool IsOn(Act* a)
 {
@@ -364,6 +372,60 @@ extern "C" bool cHuman_CheckForDisconnectedNetworkedPlayer(Act* a)
     int idx;
     if (IsOn(a) && !a->b14) {
         idx = PIdx(a);
+#if REGION_PAL
+        int host;
+        int host2;
+        if (D_00572418[idx]) {
+            if (!D_pal_0057D440) {
+                NetGetPeerToPeerHostClientIndex(D_005721A8, &host);
+                if (idx != host)
+                    D_pal_00490F54[idx] = cDME_GetTime(1) + 3000;
+            }
+            D_0055C780[idx] = 0;
+            cGameSystem_GetAgentData(g_Game, idx)->bB70 = 0;
+            cNetObj_RemovePlayer_int(idx);
+            {
+                int key = a->wC;
+                Iter e, f;
+                cAssocArray_int_netSystemField_End(&e, D_0055C7A0);
+                cAssocArray_int_netSystemField_Find(&f, D_0055C7A0, &key);
+                if (cAssocArray_int_netSystemField_Iterator_opNe(&e, &f)) {
+                    Iter g;
+                    cAssocArray_int_netSystemField_Find(&g, D_0055C7A0, &key);
+                    cAssocArray_int_netSystemField_Erase(D_0055C7A0, &g);
+                }
+            }
+            cBaseObjList_Remove(g_ActorList, a);
+            cSystem_ActualScheduleDelete(a, 0.1f);
+            a->Fn60(1);
+            ret = 1;
+            {
+                unsigned char mp = Mp();
+                if (mp && a->p3584) NetFreeObject(a->p3584->w24);
+            }
+            cBackpack_ClearOwnerIdAll(idx);
+        } else {
+            NetGetPeerToPeerHostClientIndex(D_005721A8, &host2);
+            if (idx != host2) {
+                int* t = &D_pal_00490F54[idx];
+                int tm = *t;
+                if (tm != -1 && tm < cDME_GetTime(1)) {
+                    char buf[0x100];
+                    Color c;
+                    int pl = NetIdx(a);
+                    char* fmt = nGlobalization_GetString_charP(D_0049E8B0);
+                    sprintf(buf, fmt, cGameSystem_GetClientPlayerName(g_Game, pl));
+                    c.r = 1.0f;
+                    c.g = 0.0f;
+                    c.b = 0.0f;
+                    c.a = 1.0f;
+                    cInfoBar_AddMessage(g_Hud + 0x100, buf, &c, 1, 0);
+                    cHuman_PlayQuip(a, 3);
+                    *t = -1;
+                }
+            }
+        }
+#else
         if (D_00572418[idx]) {
             char buf[0x100];
             Color c;
@@ -401,6 +463,7 @@ extern "C" bool cHuman_CheckForDisconnectedNetworkedPlayer(Act* a)
             }
             cBackpack_ClearOwnerIdAll(idx);
         }
+#endif
     }
     return ret;
 }

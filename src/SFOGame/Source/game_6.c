@@ -537,6 +537,9 @@ typedef struct World_36DF0 {
     char pad1D8[0x1E0 - 0x1D8];
     void* p1E0;
 } World_36DF0;
+#if REGION_KOR
+typedef struct KGuard_36DF0 { char pad[0xC]; Guard_36DF0 g; } KGuard_36DF0;
+#endif
 
 extern "C" {
 void EnableIntc(int id);
@@ -650,12 +653,19 @@ extern "C" World_36DF0* cGameSystem_dtor(World_36DF0* self, short del)
         }
         {
             /* this block's allocator guard was not inlined: explicit calls to its out-of-line ctor/dtor */
+#if REGION_KOR
+            /* Korean: the guard sits 0xC bytes into a 0x1C-byte local */
+            KGuard_36DF0 kg;
+            void* q = self->p84;
+            cTimerDisable_ctor((char*)&kg + 0xC);
+#else
             Guard_36DF0 g;
             void* q = self->p84;
             cTimerDisable_ctor(&g);
+#endif
             cEnvMan_dtor(q, -1);
             cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDB, 0xDE));
-            cTimerDisable_dtor(&g, -1);
+            cTimerDisable_dtor(REGION_KSEL(&g, &kg.g), -1);
         }
         DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(0xDE, 0xE1))
         {

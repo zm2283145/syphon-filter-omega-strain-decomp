@@ -61,7 +61,7 @@ void GuiAgentCreate_NextScreen(Screen* self); /* merge_units */
 void* Gui_Manager(void);
 void* GuiManager_OpenGui(void* a, char* b, char* c);
 char* nGlobalization_GetString_charP(char* key);
-void GuiKeyboard_Display(void* pg, char* title, char* text, Self_0028B3C0* self, int a REGION_KARG(int), int b, int c);
+void GuiKeyboard_Display(void* pg, char* title, char* text, Self_0028B3C0* self, int a REGION_KARG(int), int b REGION_PAL_ARG(int n), int c);
 void* Gui_Canvas(void);
 void GuiCanvas_Transition(void* a, void* b, void* c);
 void GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);
@@ -114,7 +114,7 @@ extern "C" int GuiAgentCreate_onInput(Self_0028B3C0* self, Ev_0028B3C0* ev)
             pg = GuiManager_OpenGui(Gui_Manager(), D_004A98E0, D_004A98F0);
             if (pg) {
                 char* t = nGlobalization_GetString_charP(D_004A9900);
-                GuiKeyboard_Display(pg, t, cAgentData_GetUserName(ag), self, 0xF REGION_KARG(0x20), 2, 1);
+                GuiKeyboard_Display(pg, t, cAgentData_GetUserName(ag), self, 0xF REGION_PAL_ARG(0x20) REGION_KARG(0x20), 2, 1);
             }
             return 1;
         }
@@ -144,7 +144,7 @@ extern "C" int GuiAgentCreate_onInput(Self_0028B3C0* self, Ev_0028B3C0* ev)
             void* pg = GuiManager_OpenGui(Gui_Manager(), D_004A98E0, D_004A98F0);
             if (pg) {
                 char* t = nGlobalization_GetString_charP(D_004A9900);
-                GuiKeyboard_Display(pg, t, cAgentData_GetUserName(ag), self, 0xF REGION_KARG(0x20), 1, 1);
+                GuiKeyboard_Display(pg, t, cAgentData_GetUserName(ag), self, 0xF REGION_PAL_ARG(0x20) REGION_KARG(0x20), 1, 1);
             }
         }
     }
@@ -260,7 +260,7 @@ int nGlobalization_GetString_charP(char* s);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) ((int)nGlobalization_GetString_charP((a0))) /* merge_units */
 
-void cGameFrontEnd_PushMessageBox(int a, int b, int t1, int t2, Screen* s, int c REGION_KARG(int));
+void cGameFrontEnd_PushMessageBox(int a, int b, int t1, int t2, Screen* s, int c REGION_PAL_ARG(int) REGION_KARG(int));
 }
 /* opt_propagation off + the Holder* local keep the lui/addiu/lw 0 form for g_MemCard. */
 #pragma opt_propagation off
@@ -286,7 +286,7 @@ extern "C" void GuiAgentCreate_NextScreen(Screen* self)
     } else {
         int p = D_004FFC04;
         int t1 = nGlobalization_GetString_charP(D_004A9950);
-        cGameFrontEnd_PushMessageBox(p, 4, t1, nGlobalization_GetString_charP(D_004A9960), self, 3 REGION_KARG(0));
+        cGameFrontEnd_PushMessageBox(p, 4, t1, nGlobalization_GetString_charP(D_004A9960), self, 3 REGION_PAL_ARG(0) REGION_KARG(0));
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -323,6 +323,9 @@ extern "C" {
 extern char D_004A7520[];
 extern unsigned char D_004FFBB8;
 extern int g_CardSlotId;
+#if REGION_PAL
+extern int D_pal_004F1C30;
+#endif
 #if 0 /* merge_units */
 extern Ui_0028BBE0* D_004FFC04;
 #endif /* merge_units */
@@ -420,6 +423,9 @@ extern "C" int GuiAgentCreate_onMessage(Self_0028BBE0* self, Src_0028BBE0* w, in
             void* pg;
             D_004FFBB8 = 0;
             g_CardSlotId = -1;
+#if REGION_PAL
+            D_pal_004F1C30 = *(int*)((char*)g_MemCard.cfg + 0x5A8);
+#endif
             cAgentData_Create(cGameSystem_GetAgentData(g_Game, -1), 0, 1);
             if (D_004FFC04->b2E)
                 pg = GuiManager_OpenGui(Gui_Manager(), "GuiCommandCenter", "CMDCENTR");

@@ -423,7 +423,7 @@ void MemCard_MemCardIdle(S40E5D0_0040EFA0* s) {
         s->f59D = s->t0 == 2;
         s->f59E = s->t1 == 1;
         if (s->res < 0) {
-            s->x5A8 = -1;
+            s->x5A8 = REGION_SEL(-1, s->f59D ? -2 : -3);
             s->p560 = 0;
             s->x5A4 = 0;
             s->f59F = 0;

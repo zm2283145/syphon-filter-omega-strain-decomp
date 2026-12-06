@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002AAD10 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -59,6 +60,9 @@ extern int g_OnlineMissionTable[];
 extern int D_0051EF10[];
 extern RankArray g_RankRows;
 extern char D_004AB980[];
+#if REGION_PAL
+void globalization_Utf8ToLocal_charP(char*);
+#endif
 }
 struct Render { char pad[0xA80]; Mat mtx[20]; };
 static inline Mat* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
@@ -101,7 +105,11 @@ extern "C" void GuiMissionList_onElementRender(GuiMissionList* self,unsigned col
         switch(type) {
         case 0:
         case 3:
-            ellipsis=1;Libc_Strcpy(text,elem->name);break;
+            ellipsis=1;Libc_Strcpy(text,elem->name);
+#if REGION_PAL
+            globalization_Utf8ToLocal_charP(text);
+#endif
+            break;
         case 1: {
             unsigned char set=0;
             if(self->displayMissionName && (elem->status==0 || elem->status==1) && elem->gameMissionID>=0 && elem->gameMissionID<9) {

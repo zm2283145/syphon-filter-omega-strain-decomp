@@ -317,7 +317,7 @@ extern int g_ProfileLockDepth;
 
 /* Script command: sends an add checkpoint message with a copy of the name to every player. */
 void Global_SetPlayersCheckpoint(int arg1, int arg2) {
-#if REGION_KOR
+#if REGION_PAL || REGION_KOR
     struct { char * f50[9]; int f74; char f78[0x40]; } sl;
     int i;
     int p;
@@ -407,7 +407,7 @@ static inline void merge_flush_func_0022E030(void) {} /* merge_units */
 
 /* Script command: sends an add checkpoint message with a copy of the name to the object. */
 void Global_SetCheckpoint(char * arg0, int arg1, int arg2) {
-#if REGION_KOR
+#if REGION_PAL || REGION_KOR
     struct { char * f50[9]; int f74; char f78[0x40]; } sl;
 
     cMessage_ctor_cMessageNameR(sl.f50, &D_004F7930);
@@ -832,7 +832,7 @@ static inline void merge_flush_func_0022E5E0(void) {} /* merge_units */
 char *strncpy(void *, const void *, int);
 
 #undef PACK_BODY /* merge_units */
-#define PACK_BODY(e, b) MP_I(b, 8) = MP_I(MP_P(e, 0x24), 0xC); strncpy(b + 0xC, REGION_KSEL(MP_P(e, 0x28), (char*)(e) + 0x28), 0x40);
+#define PACK_BODY(e, b) MP_I(b, 8) = MP_I(MP_P(e, 0x24), 0xC); strncpy(b + 0xC, REGION_KSEL(REGION_SEL(MP_P(e, 0x28), (char*)(e) + 0x28), (char*)(e) + 0x28), 0x40);
 
 /* Serializes a cAddCheckpointMsg message into the network buffer. */
 DEFINE_MESSAGE_PACK(cAddCheckpointMsg_Pack, 76, D_004F7948, PACK_BODY)
@@ -843,11 +843,15 @@ static inline void merge_flush_func_0022E680(void) {} /* merge_units */
 /* merge_units: begin func_0022E710 */
 #pragma push /* merge_units */
 typedef struct CkSrc_f4 { char pad[8]; int id; char name[1]; } CkSrc_f4;
+#if REGION_PAL
+typedef struct CkMsg_f4 { void* vt; char pad4[0x20]; void* node; char label[0x40]; } CkMsg_f4;
+#else
 typedef struct CkMsg_f4 { void* vt; char pad4[0x20]; void* node; char* label; } CkMsg_f4;
+#endif
 CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src);
 #pragma cplusplus on
 typedef struct Node0022E710 { char pad[0x10]; void* val; } Node0022E710;
-typedef struct Evt0022E710 { void* vt; char p4[REGION_KSEL(0x28, 0x68)]; } Evt0022E710;
+typedef struct Evt0022E710 { void* vt; char p4[REGION_KSEL(REGION_SEL(0x28, 0x64), 0x68)]; } Evt0022E710;
 typedef struct Arg0022E710 { char q0[0x4]; int a4; } Arg0022E710;
 extern "C" {
 #if 0 /* merge_units */
@@ -970,7 +974,9 @@ CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src)
     strncpy((char*)&self->label, src->name, strlen(src->name) + 1);
 #else
     n = strlen(src->name) + 1;
+#if !REGION_PAL
     self->label = AllocL_f4(n, D_004A6698, 0x81);
+#endif
     strncpy(self->label, src->name, n);
 #endif
     return self;
@@ -1282,6 +1288,13 @@ extern "C" char D_004DB8D0[];
 #define D_004DB8D0 ((char*)&D_004DB8D0) /* merge_units */
 
 
+#if REGION_PAL
+struct Label_0022EE30 { char c[0x40]; };
+struct Msg_0022EE30 : ClonedMessageBase {
+    int a24;
+    Label_0022EE30 a28;
+};
+#else
 #if REGION_KOR
 struct Str40_0022EE30 { char c[0x40]; };
 #endif
@@ -1293,6 +1306,7 @@ struct Msg_0022EE30 : ClonedMessageBase {
     int a28;
 #endif
 };
+#endif
 
 #undef CLONE_BODY /* merge_units */
 #define CLONE_BODY(p, s) p->vtable = D_004DB8D0; p->a24 = s->a24; p->a28 = s->a28;
@@ -1301,7 +1315,7 @@ extern "C" {
 char D_004A67E8[] = "Checkpoint.hh";
 }
 /* Clones a cAddCheckpointMsg message. */
-DEFINE_MESSAGE_CLONE(cAddCheckpointMsg_Clone, Msg_0022EE30, REGION_KSEL(44, 0x68), D_004A67E8, 35, CLONE_BODY)
+DEFINE_MESSAGE_CLONE(cAddCheckpointMsg_Clone, Msg_0022EE30, REGION_KSEL(REGION_SEL(44, 0x68), 0x68), D_004A67E8, 35, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004DB8D0 /* merge_units */
 static inline void merge_flush_func_0022EE30(void) {} /* merge_units */

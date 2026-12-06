@@ -1576,7 +1576,9 @@ int SFOLobby_CellSetMessage(S44A420* s, char* msg)
 
     SFOLobby_ClearError();
     if (SFOLobby_ServerTextFilter(s, msg, 0) == 0) {
+#if !REGION_PAL && !REGION_KOR
         SFOLobby_SetError(s, 3, D_004C0D10, 0x268);
+#endif
         return 0;
     }
     SFOLobbyList_ctor(&list);
@@ -1623,14 +1625,14 @@ int SFOLobby_CellSetMessage(S44A420* s, char* msg)
     s->f2410 = SFOLobby_GetMillisecs();
     s->f24C = MediusSendClanMessage(&req3, SFOLobby_Callback_CellSetMessage);
     if (s->f24C != 0) {
-        SFOLobby_SetError(s, 1, D_004C0D10, 0x2BB);
+        SFOLobby_SetError(s, 1, D_004C0D10, REGION_KSEL(REGION_SEL(0x2BB, 0x2BE), 0x2BE));
         SFOLobbyList_dtor(&list, -1);
         return 0;
     }
     while ((s->f220 != 0) ^ 1) {
         SFOLobby_GuiCallback(s, 0, 0);
         if (SFOLobby_Poll(s, s->f2410, D_00497890, 0) == 0) {
-            SFOLobby_SetError(s, 2, D_004C0D10, 0x2C6);
+            SFOLobby_SetError(s, 2, D_004C0D10, REGION_KSEL(REGION_SEL(0x2C6, 0x2C9), 0x2C9));
             SFOLobbyList_dtor(&list, -1);
             return 0;
         }
@@ -1909,15 +1911,28 @@ int SFOLobby_CellInviteAgent(S44AC10* s, int id)
     SFOLobby_ClearError();
     SFOLobby_CellGetInfo(s);
     if (id < 0) {
-        SFOLobby_SetError(s, 0x1D, D_004C0D10, 0x161);
+        SFOLobby_SetError(s, 0x1D, D_004C0D10, REGION_KSEL(REGION_SEL(0x161, 0x15F), 0x15F));
         return 0;
     }
     if (!Online44AC10(s)) {
-        SFOLobby_SetError(s, 0x1F, D_004C0D10, 0x169);
+        SFOLobby_SetError(s, 0x1F, D_004C0D10, REGION_KSEL(REGION_SEL(0x169, 0x167), 0x167));
         return 0;
     }
+#if REGION_KOR
+    if (id == s->f2480) {
+        SFOLobby_SetError(s, 0x25, D_004C0D10, 0x16E);
+        return 0;
+    }
+#endif
+#if REGION_PAL
+    /* PAL: refuses to invite the local player. */
+    if (id == *(int*)((char*)s + 0x2480)) {
+        SFOLobby_SetError(s, 0x25, D_004C0D10, 0x16E);
+        return 0;
+    }
+#endif
     if (Known44AC10(s, id, 1)) {
-        SFOLobby_SetError(s, 0x1E, D_004C0D10, 0x170);
+        SFOLobby_SetError(s, 0x1E, D_004C0D10, REGION_KSEL(REGION_SEL(0x170, 0x175), 0x175));
         return 0;
     }
     memset(&req, 0, sizeof(req));
@@ -1929,18 +1944,18 @@ int SFOLobby_CellInviteAgent(S44AC10* s, int id)
     s->f2410 = SFOLobby_GetMillisecs();
     s->f24C = MediusInvitePlayerToClan(&req, SFOLobby_Callback_CellMemberInvite);
     if (s->f24C != 0) {
-        SFOLobby_SetError(s, 1, D_004C0D10, 0x183);
+        SFOLobby_SetError(s, 1, D_004C0D10, REGION_KSEL(REGION_SEL(0x183, 0x188), 0x188));
         return 0;
     }
     while (s->f1D8 == 0) {
         SFOLobby_GuiCallback(s, 0, 0);
         if (s->f24C != 0) {
-            SFOLobby_SetError(s, 1, D_004C0D10, 0x18E);
+            SFOLobby_SetError(s, 1, D_004C0D10, REGION_KSEL(REGION_SEL(0x18E, 0x193), 0x193));
             s->busy = 0;
             return 0;
         }
         if (SFOLobby_Poll(s, s->f2410, D_00497890, 0) == 0) {
-            SFOLobby_SetError(s, 2, D_004C0D10, 0x196);
+            SFOLobby_SetError(s, 2, D_004C0D10, REGION_KSEL(REGION_SEL(0x196, 0x19B), 0x19B));
             s->busy = 0;
             return 0;
         }
@@ -1950,11 +1965,11 @@ int SFOLobby_CellInviteAgent(S44AC10* s, int id)
         if (SFOLobby_GetErrorDetails(s, 0) == 0x2A) {
             SFOLobby_CellGetSentInvites(s);
             if (s->f74 != 0) {
-                SFOLobby_SetError(s, 0x3F, D_004C0D10, 0x1A6);
+                SFOLobby_SetError(s, REGION_KSEL(REGION_SEL(0x3F, 0x40), 0x40), D_004C0D10, REGION_KSEL(REGION_SEL(0x1A6, 0x1AB), 0x1AB));
             }
             return 0;
         }
-        SFOLobby_SetError(s, 1, D_004C0D10, 0x1AB);
+        SFOLobby_SetError(s, 1, D_004C0D10, REGION_KSEL(REGION_SEL(0x1AB, 0x1B0), 0x1B0));
         return 0;
     }
     SFOLobby_ClearError(s);
@@ -2023,7 +2038,9 @@ int SFOLobby_CellCreate(S44AF60* s, char* arg1)
         return 0;
     }
     if (SFOLobby_ServerTextFilter(s, arg1, 0) == 0) {
+#if !REGION_PAL && !REGION_KOR
         SFOLobby_SetError(s, 3, D_004C0D10, 0xF7);
+#endif
         return 0;
     }
     memset(&req, 0, sizeof(req));
@@ -2034,7 +2051,7 @@ int SFOLobby_CellCreate(S44AF60* s, char* arg1)
     s->done = 0;
     s->f2410 = SFOLobby_GetMillisecs();
     s->f24C = MediusCreateClan(&req, SFOLobby_Callback_CellCreate);
-    SFOLobby_SetError(s, 0, D_004C0D10, 0x113);
+    SFOLobby_SetError(s, 0, D_004C0D10, REGION_KSEL(REGION_SEL(0x113, 0x111), 0x111));
     s->busy = 1;
     while (s->done == 0) {
         SFOLobby_GuiCallback(s, 0, 0);
@@ -2043,7 +2060,7 @@ int SFOLobby_CellCreate(S44AF60* s, char* arg1)
             return 0;
         }
         if (SFOLobby_Poll(s, s->f2410, D_00497890, 0) == 0) {
-            SFOLobby_SetError(s, 2, D_004C0D10, 0x123);
+            SFOLobby_SetError(s, 2, D_004C0D10, REGION_KSEL(REGION_SEL(0x123, 0x121), 0x121));
             s->busy = 0;
             return 0;
         }

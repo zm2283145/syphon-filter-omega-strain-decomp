@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin std_list_deleter_MessageBoxEntry_generic_iterator_ctor */
 #pragma push /* merge_units */
 /*
@@ -246,6 +247,9 @@ struct Ent_002CAE30 {
     Str s14;
     int a20;
     int a24;
+#if REGION_PAL
+    bool a28;
+#endif
     __declspec(weak) __declspec(DROPDTOR) ~Ent_002CAE30() {}
 };
 
@@ -272,7 +276,11 @@ struct SelfCAE30 {
     int counter;
 };
 
+#if REGION_PAL
+extern "C" int cGameFrontEnd_PushMessageBox(SelfCAE30* self, int a4, const char* n1, const char* n2, int a20, int a24, bool a28)
+#else
 extern "C" int cGameFrontEnd_PushMessageBox(SelfCAE30* self, int a4, const char* n1, const char* n2, int a20, int a24)
+#endif
 {
     if (!self->obj)
         return -1;
@@ -290,6 +298,9 @@ extern "C" int cGameFrontEnd_PushMessageBox(SelfCAE30* self, int a4, const char*
         e.s14 = Str(n2);
         e.a20 = a20;
         e.a24 = a24;
+#if REGION_PAL
+        e.a28 = a28;
+#endif
         first = 1;
         if (self->list) {
             Node_002CAE30* n = (Node_002CAE30*)((Node_002CAE30*)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_13(&self->list300))->next;
@@ -409,12 +420,20 @@ void std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(Node_002CB16
 }
 extern "C" void cGameFrontEnd_DestroyGui(Self_002CB160* self)
 {
+#if REGION_PAL
+    if (self->b29) {
+#else
     if (self->b28) {
+#endif
         Gui_Destroy();
         cInterfaceManager_Reset(D_00571DC0);
         if (self->b310)
             FrontEnd_StopSplashThread(self);
+#if REGION_PAL
+        if (self->b28 && !self->b36) {
+#else
         if (!self->b36) {
+#endif
             int i;
             Obj_002CB160* p;
             void* svc;
@@ -424,7 +443,7 @@ extern "C" void cGameFrontEnd_DestroyGui(Self_002CB160* self)
             if (p) {
                 AllocGuard g;
                 p->Destroy(-1);
-                cMemMan_Deallocate(0, p, D_004ACF10, 0x465);
+                cMemMan_Deallocate(0, p, D_004ACF10, REGION_SEL(0x465, 0x4F1));
             }
             self->p260 = 0;
             { W_002CB160* w = GetMachine(); w->b278 = 1; }
@@ -582,6 +601,24 @@ W3D0* GetMachine(void);
 
 void cUSBKeybd_SetKeyMode(void* p);
 }
+#if REGION_PAL
+struct PStrIG { int w; int l; char* d; };
+extern "C" {
+extern unsigned char D_pal_004929F0;
+extern unsigned char D_pal_0050E018;
+extern unsigned char D_pal_00590748;
+extern char D_pal_00565970[];
+extern int D_pal_004F1DA4;
+extern char D_pal_004B2A10[];
+extern char D_pal_004B2A20[];
+extern char D_pal_004B2A30[];
+const char* nGlobalization_GetString_charP(const char* key);
+int DelayThread(int usec);
+void cMemCard_FullCheck(void* mc);
+int func_pal_0042F490(void* mc);
+void cGameOptions_Load(int o);
+}
+#endif
 extern "C" void cGameFrontEnd_InitGui(Self3D0* self, unsigned char flag)
 {
     Scr3D0* scr;
@@ -607,6 +644,45 @@ extern "C" void cGameFrontEnd_InitGui(Self3D0* self, unsigned char flag)
         PStr3D0 buf;
         Msg3D0 m1;
         Msg3D0 m2;
+#if REGION_PAL
+        if (D_pal_004929F0) {
+            PStrIG t1;
+            PStrIG t2;
+            int box;
+            const char* msg;
+            std_basic_string_char_char_traits_char_ctor_charP((Str*)&t1, nGlobalization_GetString_charP(D_pal_004B2A10));
+            std_basic_string_char_char_traits_char_ctor_charP((Str*)&t2, nGlobalization_GetString_charP(D_pal_004B2A20));
+            D_pal_0050E018 = 1;
+            D_pal_00590748 = 1;
+            msg = (const char*)std_basic_string_char_char_traits_char_c_str(&t2);
+            box = cGameFrontEnd_PushMessageBox((SelfCAE30*)self, 0, (const char*)std_basic_string_char_char_traits_char_c_str(&t1), msg, 0, 0, 0);
+            DelayThread(5000000);
+            cGameFrontEnd_PopMessageBox((SelfCAC80*)self, box);
+            D_pal_00590748 = 0;
+            D_pal_0050E018 = 0;
+            String_Dtor(&t2, 0);
+            String_Dtor(&t1, 0);
+            cMemCard_FullCheck(D_pal_00565970);
+            if (func_pal_0042F490(D_pal_00565970)) {
+                PStrIG t3;
+                PStrIG t4;
+                std_basic_string_char_char_traits_char_ctor_charP((Str*)&t3, nGlobalization_GetString_charP(D_pal_004B2A10));
+                std_basic_string_char_char_traits_char_ctor_charP((Str*)&t4, nGlobalization_GetString_charP(D_pal_004B2A30));
+                D_pal_0050E018 = 1;
+                D_pal_00590748 = 1;
+                msg = (const char*)std_basic_string_char_char_traits_char_c_str(&t4);
+            box = cGameFrontEnd_PushMessageBox((SelfCAE30*)self, 0, (const char*)std_basic_string_char_char_traits_char_c_str(&t3), msg, 0, 0, 0);
+                DelayThread(750000);
+                cGameOptions_Load(D_pal_004F1DA4);
+                cGameFrontEnd_PopMessageBox((SelfCAC80*)self, box);
+                D_pal_00590748 = 0;
+                D_pal_0050E018 = 0;
+                String_Dtor(&t4, 0);
+                String_Dtor(&t3, 0);
+            }
+            D_pal_004929F0 = 0;
+        }
+#endif
         {
             Slot3D0* s = (Slot3D0*)(g_Video + D_00538C60 * 0x110);
             float* v = D_00539170;

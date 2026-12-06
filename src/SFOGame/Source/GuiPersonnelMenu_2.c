@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin cStopSoundMsg_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -58,6 +59,10 @@ extern void SoundMsg_WrapAction(SoundMsg_355490* msg, void* action);
 extern void GuiBitmapWidget_SetBitmap(Widget_355490* w, char* s, int v);
 extern void GuiBitmapWidget_ClearBitmap(Widget_355490* w);
 extern int sprintf(char* buf, const char* fmt, ...);
+#if REGION_PAL
+extern unsigned char Loc_GetLanguage(void);
+extern char* Libc_Strcpy(char*, const char*);
+#endif
 
 static inline void StopVoice_355490(Self_355490* self)
 {
@@ -126,6 +131,9 @@ extern void* cMessage_dtor(void* msg, short flags);
 void GuiPersonnelMenu_SetMode(Self_355490* self, int on)
 {
     char buf[0x20];
+#if REGION_PAL
+    self->state = on;
+#endif
     if (on == 1) {
         if (self->wA0) self->wA0->flags |= 2;
         if (self->w9C) self->w9C->flags &= ~2;
@@ -134,6 +142,13 @@ void GuiPersonnelMenu_SetMode(Self_355490* self, int on)
             GuiBitmapWidget_SetBitmap(self->w98, buf, D_004FFC04->f25C);
             self->w98->flags |= 2;
             sprintf(buf, "0_%d_%d", self->f8C, self->f90);
+#if REGION_PAL
+            if (Loc_GetLanguage() == 2 && self->f8C == 4) {
+                if (self->f90 == 6) Libc_Strcpy(buf, "0_4_7");
+                else if (self->f90 == 7) Libc_Strcpy(buf, "0_4_6");
+            }
+            if (!(self->f8C == 2 && self->f90 == 12) && !(Loc_GetLanguage() == 2 && self->f8C == 2 && self->f90 == 13))
+#endif
             PlayVoice_355490(self, buf);
         }
     } else {
@@ -145,7 +160,9 @@ void GuiPersonnelMenu_SetMode(Self_355490* self, int on)
         }
         StopVoice_355490(self);
     }
+#if !REGION_PAL
     self->state = on;
+#endif
 }
 #undef cFileMan_dtor /* merge_units */
 #undef cMessage_dtor /* merge_units */

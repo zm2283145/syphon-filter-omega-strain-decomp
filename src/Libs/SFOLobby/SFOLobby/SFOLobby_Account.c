@@ -371,11 +371,15 @@ int SFOLobby_AccountCreate(S445B90* s, char* arg1, char* arg2)
 
     SFOLobby_GuiCallback(s, 2, 1);
     if (SFOLobby_ServerTextFilter(s, arg1, 0) == 0) {
+#if !REGION_PAL && !REGION_KOR
         SFOLobby_SetError(s, 3, D_004C0B60, 0xD5);
+#endif
         return 0;
     }
     if (SFOLobby_ServerTextFilter(s, arg2, 0) == 0) {
+#if !REGION_PAL && !REGION_KOR
         SFOLobby_SetError(s, 3, D_004C0B60, 0xDA);
+#endif
         return 0;
     }
     memset(&req, 0, sizeof(req));
@@ -390,23 +394,23 @@ int SFOLobby_AccountCreate(S445B90* s, char* arg1, char* arg2)
     while (s->done == 0) {
         SFOLobby_GuiCallback(s, 0, 0);
         if (s->f24C != 0) {
-            SFOLobby_SetError(s, 0xB, D_004C0B60, 0xF5);
+            SFOLobby_SetError(s, 0xB, D_004C0B60, REGION_KSEL(REGION_SEL(0xF5, 0xF0), 0xF0));
             return 0;
         }
         if (SFOLobby_Poll(s, s->f2410, D_00497890, 0) == 0) {
-            SFOLobby_SetError(s, 2, D_004C0B60, 0xFC);
+            SFOLobby_SetError(s, 2, D_004C0B60, REGION_KSEL(REGION_SEL(0xFC, 0xF7), 0xF7));
             return 0;
         }
     }
     if (s->f32C != 0) {
         if (s->f32C == -0x3E7) {
-            SFOLobby_SetError(s, 0x3D, D_004C0B60, 0x105);
+            SFOLobby_SetError(s, REGION_KSEL(REGION_SEL(0x3D, 0x3E), 0x3E), D_004C0B60, REGION_KSEL(REGION_SEL(0x105, 0x100), 0x100));
         } else {
-            SFOLobby_SetError(s, 0xB, D_004C0B60, 0x109);
+            SFOLobby_SetError(s, 0xB, D_004C0B60, REGION_KSEL(REGION_SEL(0x109, 0x104), 0x104));
         }
         return 0;
     }
-    SFOLobby_SetError(s, 0, D_004C0B60, 0x10E);
+    SFOLobby_SetError(s, 0, D_004C0B60, REGION_KSEL(REGION_SEL(0x10E, 0x109), 0x109));
     return 1;
 }
 static inline void merge_flush_func_00445B90(void) {} /* merge_units */

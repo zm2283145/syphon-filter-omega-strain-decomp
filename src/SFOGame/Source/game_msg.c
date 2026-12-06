@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0020E220 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -57,12 +58,43 @@ extern char D_005721F0;
 extern char g_Game[];
 char* strncpy(char*, const char*, unsigned int);
 void cGameSystem_Restart(void*, int);
+#if REGION_PAL
+extern unsigned char D_pal_0057D440;
+extern char D_pal_0057D450[];
+extern char D_pal_0057D460[];
+#endif
 }
+#if REGION_PAL
+static inline void EndLevel_HostLeft(void) {
+    if (!D_pal_0057D440) {
+        D_005721D8 = 1;
+        D_005723B0 = 2;
+        strncpy(D_pal_0057D450, "HOST_ABORTGAME", 0x10);
+        D_pal_0057D460[0] = 0;
+        D_pal_0057D440 = 1;
+    }
+}
+#endif
 #pragma push
 #pragma opt_propagation off
 /* Network receive handler: restarts the game for the next level, flagging a host-left disconnect when requested. */
 extern "C" int cEndLevelMsg_NetEndLevelCallback(int a0, int a1, int a2, Pk20E350* arg) {
     NetRecvGuard g;
+#if REGION_PAL
+    if (D_005721D0) {
+        Pk20E350* p = arg;
+        int st = g_GameState;
+        if (st == 0xF || st == 0x12) {
+            if (p->fC == 1) {
+                EndLevel_HostLeft();
+            } else if (st == 0x12) {
+                EndLevel_HostLeft();
+            } else {
+                cGameSystem_Restart(g_Game, p->b8);
+            }
+        }
+    }
+#else
     if (D_005721D0) {
         Pk20E350* p = arg;
         if (g_GameState == 0xF || g_GameState == 0x12) {
@@ -75,6 +107,7 @@ extern "C" int cEndLevelMsg_NetEndLevelCallback(int a0, int a1, int a2, Pk20E350
             cGameSystem_Restart(g_Game, p->b8);
         }
     }
+#endif
     return 0x10;
 }
 #pragma pop

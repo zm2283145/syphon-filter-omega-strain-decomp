@@ -28,8 +28,12 @@ struct W_0029B360 {
     char pad4[0x10 - 4]; int index; unsigned short flags; char pad16[0x88 - 0x16]; W_0029B360* link;
 };
 struct S_0029B360 {
-    char pad0[0x80]; W_0029B360* p80; W_0029B360* p84; W_0029B360* p88; W_0029B360* tab[4]; W_0029B360* tabLabel[4];
-    W_0029B360* pAC; W_0029B360* pB0; char padB4[0x401 - 0xB4]; unsigned char b401; char pad402[0x408 - 0x402];
+    char pad0[0x80]; W_0029B360* p80; W_0029B360* p84; W_0029B360* p88;
+#if REGION_PAL
+    W_0029B360* p8C;
+#endif
+    W_0029B360* tab[4]; W_0029B360* tabLabel[4];
+    W_0029B360* pAC; W_0029B360* pB0; char padB4[0x401 - 0xB4 - REGION_SEL(0, 4)]; unsigned char b401; char pad402[0x408 - 0x402];
     W_0029B360* p408; W_0029B360* p40C; W_0029B360* p410; W_0029B360* p414; W_0029B360* p418; W_0029B360* p41C;
     W_0029B360* p420; W_0029B360* p424; W_0029B360* p428; W_0029B360* p42C; W_0029B360* p430; W_0029B360* p434;
     char* t438[2]; char* t440[2]; char* t448[4]; char* t458; char* t45C; char* t460; char* t464;
@@ -71,6 +75,9 @@ extern "C" void GuiGameOptions_onAdd(S_0029B360* self)
     self->p80 = GuiWidget_FindChild_charP(self, "buttonsquare");
     self->p84 = GuiWidget_FindChild_charP(self, "buttonx");
     self->p88 = FindAs_0029B360(self, "label_to_map", D_004A7520);
+#if REGION_PAL
+    self->p8C = GuiWidget_FindChild_charP(self, "squarebutton_message");
+#endif
     self->p408 = FindAs_0029B360(self, "value_manualaim", D_004A9870);
     self->p40C = FindAs_0029B360(self, "value_rumble", D_004A9870);
     self->p410 = FindAs_0029B360(self, "value_freelookx", D_004A9870);
@@ -104,6 +111,13 @@ extern "C" void GuiGameOptions_onAdd(S_0029B360* self)
     self->t45C = nGlobalization_GetString_charP("ControlNormal");
     self->t460 = nGlobalization_GetString_charP("MB_On");
     self->t464 = nGlobalization_GetString_charP("MB_Off");
+#if REGION_PAL
+    if (self->p42C)
+        self->p42C->flags &= ~2;
+    { W_0029B360* w = GuiWidget_FindChild_charP(self, "label_videomode"); if (w) w->flags &= ~2; }
+    { W_0029B360* w = GuiWidget_FindChild_charP(self, "textbackground107"); if (w) w->flags &= ~2; }
+    { W_0029B360* w = GuiWidget_FindChild_charP(self, "textbackground87"); if (w) w->flags &= ~2; }
+#endif
     self->b401 = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -315,6 +329,38 @@ extern signed char D_005721E0;
 extern signed char D_005721F0;
 extern signed char D_005723B0;
 
+#if REGION_KOR
+extern unsigned char KOR_0058F900;
+void cDME_DoQuit(signed char arg0, char *arg1, char *arg2) {
+    if (KOR_0058F900) return;
+    D_005723B0 = arg0;
+    D_005721D8 = 1;
+    strncpy(&D_005721E0, arg1, 0x10);
+    if (arg2 != 0) {
+        strncpy(&D_005721F0, arg2, 0x80);
+    } else {
+        D_005721F0 = 0;
+    }
+    KOR_0058F900 = 1;
+}
+#else
+#if REGION_PAL
+extern unsigned char D_pal_0057D440;
+
+void cDME_DoQuit(signed char arg0, char *arg1, char *arg2) {
+    if (D_pal_0057D440 == 0) {
+        D_005723B0 = arg0;
+        D_005721D8 = 1;
+        strncpy(&D_005721E0, arg1, 0x10);
+        if (arg2 != 0) {
+            strncpy(&D_005721F0, arg2, 0x80);
+        } else {
+            D_005721F0 = 0;
+        }
+        D_pal_0057D440 = 1;
+    }
+}
+#else
 void cDME_DoQuit(signed char arg0, char *arg1, char *arg2) {
     D_005723B0 = arg0;
     D_005721D8 = 1;
@@ -325,6 +371,8 @@ void cDME_DoQuit(signed char arg0, char *arg1, char *arg2) {
     }
     D_005721F0 = 0;
 }
+#endif
+#endif
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0029BD00(void) {}
 #pragma pop /* merge_units */

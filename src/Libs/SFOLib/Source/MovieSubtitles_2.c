@@ -16,8 +16,8 @@
 #pragma cplusplus on
 
 typedef struct SubEntry {
-    char text[3][100];   /* 0x000 */
-    int count;           /* 0x12C */
+    char text[REGION_SEL(3, 4)][100];   /* 0x000 */
+    int count;           /* 0x12C (PAL 0x190) */
     float start;         /* 0x130 */
     float end;           /* 0x134 */
     int flags;           /* 0x138 */
@@ -67,7 +67,7 @@ static inline char* SkipBlank_40FF20(char* p)
 static inline SubEntry* Alloc_40FF20(int size)
 {
     AllocGuard g;
-    return (SubEntry*)cMemMan_Allocate(0, size, D_004BEE90, 0x37E);
+    return (SubEntry*)cMemMan_Allocate(0, size, D_004BEE90, REGION_SEL(0x37E, 0x39A));
 }
 
 extern "C" void cSubtitleFeed_ParseINISectionFEED(Subs40FF20* self, void* line)
@@ -122,7 +122,7 @@ extern "C" void cSubtitleFeed_ParseINISectionFEED(Subs40FF20* self, void* line)
         p = SkipBlank_40FF20(p);
         if (self->num > 0) {
             SubEntry* e = &self->entries[self->num - 1];
-            if (e->count < 3) {
+            if (e->count < REGION_SEL(3, 4)) {
                 char* d = e->text[e->count];
                 int i;
                 if (*p == '"') p++;
@@ -266,6 +266,14 @@ int cFileMan_GetSize(void* file);
 void cFileMan_Read_charPP_int(void* file, char** out, int z);
 void cFileMan_Close(void* file);
 void cSubtitleFeed_ParseINI(Subs410C20* self, const char* s, const char* end);
+#if REGION_PAL
+typedef struct SubsFile410C20 { int pad0; char name[0x40]; } SubsFile410C20;
+int strlen(const char* s);
+char* Libc_Strcat(char* s1, const char* s2);
+void cFileMan_ctor_void(void* fm);
+int cFileMan_EncodeFilename_charP_cFileIOP_bool(void* fm, const char* name, int arg, int opt);
+void* cFileMan_dtor(void* fm, short flags);
+#endif
 }
 
 static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;
@@ -303,16 +311,64 @@ static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d
 static inline char* Alloc_410C20(int size)
 {
     AllocGuard g;
-    return (char*)cMemMan_Allocate(0, size, D_004BEE90, 0x2A9);
+    return (char*)cMemMan_Allocate(0, size, D_004BEE90, REGION_SEL(0x2A9, 0x2C5));
 }
 
 static inline void Free_410C20(void* p)
 {
     AllocGuard g;
-    cMemMan_Deallocate(0, p, D_004BEE90, 0x2C6);
+    cMemMan_Deallocate(0, p, D_004BEE90, REGION_SEL(0x2C6, 0x2E2));
 }
 
 #pragma opt_propagation off
+#if REGION_PAL
+/* PAL first looks for the subtitle file under ZMEDIA\ (last 12 characters of its name). */
+extern "C" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)
+{
+    int size;
+    char* volatile buf;
+    char* s;
+    char* e;
+    int len;
+    int off;
+    self->lang = lang;
+    self->mode = 0;
+    char path[32] = "ZMEDIA\\";
+    char fm[0xA0];
+    void* f;
+    len = strlen(((SubsFile410C20*)file)->name);
+    if (len > 12) off = len - 12; else off = 0;
+    Libc_Strcat(path, ((SubsFile410C20*)file)->name + off);
+    cFileMan_ctor_void(fm);
+    cFileMan_EncodeFilename_charP_cFileIOP_bool(fm, path, 0, 0);
+    f = 0;
+    if (!(unsigned char)cFileMan_Open(fm)) f = fm;
+    else if (!(unsigned char)cFileMan_Open(file)) f = file;
+    if (f) {
+        size = cFileMan_GetSize(f);
+        buf = Alloc_410C20(size);
+        MemClear_410C20(buf, size);
+        cFileMan_Read_charPP_int(f, (char**)&buf, 0);
+        cFileMan_Close(f);
+        {
+        unsigned char* u = (unsigned char*)buf;
+        if (u != 0) {
+        if (size > 3 && u[0] == 0xEF && u[1] == 0xBB && u[2] == 0xBF) {
+            s = (char*)u + 3;
+            e = (char*)u + size - 3;
+        } else {
+            s = buf;
+            e = s + size;
+        }
+        cSubtitleFeed_ParseINI(self, s, e);
+        Free_410C20(buf);
+        self->f68 = 0;
+        }
+        }
+    }
+    cFileMan_dtor(fm, -1);
+}
+#else
 extern "C" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)
 {
     int size;
@@ -342,6 +398,7 @@ extern "C" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)
     Free_410C20(buf);
     self->f68 = 0;
 }
+#endif
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00410C20(void) {}
 #pragma pop /* merge_units */

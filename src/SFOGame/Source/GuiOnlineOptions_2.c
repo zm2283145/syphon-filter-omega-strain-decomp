@@ -15,10 +15,10 @@
 
 #include "types.h"
 
-extern int GuiOnlineOptions_ExitScreen(int, int REGION_KARG(int));
+extern int GuiOnlineOptions_ExitScreen(int, int REGION_PAL_ARG(int) REGION_KARG(int));
 
 int GuiOnlineOptions_SaveDone(int a0) {
-    return GuiOnlineOptions_ExitScreen(a0, 0 REGION_KARG(0));
+    return GuiOnlineOptions_ExitScreen(a0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
 }
 static inline void merge_flush_func_002A97E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -33,11 +33,47 @@ extern void GuiTextWidget_SetText(void* w, char* text, int f);
 #if 0 /* merge_units */
 extern void GuiOnlineOptions_ExitScreen(S2A97F0* s, int f);
 #endif /* merge_units */
-#define GuiOnlineOptions_ExitScreen(a0, a1) ((void)GuiOnlineOptions_ExitScreen((int)(a0), (a1) REGION_KARG(0))) /* merge_units */
+#define GuiOnlineOptions_ExitScreen(a0, a1) ((void)GuiOnlineOptions_ExitScreen((int)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
 
 extern int GuiLobbyScreen_onMessage(S2A97F0* s, int a, unsigned short b, int c, int d);
+#if REGION_PAL
+extern void* D_004FFC04;
+extern unsigned char D_pal_0057D638; /* busy flag of the 0x21 handler */
+extern void func_pal_002A4770(void*);
+extern int FrontEnd_FlushMessages(void*);
+extern void* Gui_Manager(void);
+extern void* Gui_Canvas(void);
+extern void* GuiManager_OpenGui(void*, char*, char*);
+extern void GuiCanvas_Transition(void*, void*, void*);
+extern void cGameFrontEnd_LobbyDestroy(void*, int);
+extern int cGameFrontEnd_PopMessageBox(void*, int);
+int cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int, int);
+int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int);
+#endif
+#if REGION_PAL
+/* PAL: leave the lobby for the online/offline selection screen.
+ * Code matches PAL; only the frame differs (PAL 0x70 vs 0x60). */
+static inline void pal_to_onoffsel(S2A97F0* s)
+{
+    void* scr;
+    void* ui;
+    int box;
+    if (!D_pal_0057D638)
+        D_pal_0057D638 = 1;
+    func_pal_002A4770(D_004FFC04);
+    scr = GuiManager_OpenGui(Gui_Manager(), "GuiOnlineOfflineSelect", "ONOFFSEL");
+    ui = D_004FFC04;
+    box = cGameFrontEnd_PushMessageBox(ui, 0, "", GuiLobbyScreen_GetLobbyString(s, 0x77, 0, 0, 0, 0), 0, 0, 0);
+    cGameFrontEnd_LobbyDestroy(D_004FFC04, 1);
+    cGameFrontEnd_PopMessageBox(D_004FFC04, box);
+    if (scr)
+        GuiCanvas_Transition(Gui_Canvas(), s, scr);
+    FrontEnd_FlushMessages(D_004FFC04);
+    D_pal_0057D638 = 0;
+}
+#endif
 int GuiOnlineOptions_onMessage(S2A97F0* s, int a, unsigned short b, int c, int d)
 {
     if (s->x90 == a && b == 0x13) {
@@ -45,10 +81,16 @@ int GuiOnlineOptions_onMessage(S2A97F0* s, int a, unsigned short b, int c, int d
         if (s->x8C)
             GuiTextWidget_SetText(s->x8C, GuiTextListWidget_GetItemText(s->x90, d), 0);
     }
-    if (b == 0x1A && c == REGION_KSEL(0x1E, 0x1F)) {
+    if (b == 0x1A && c == REGION_KSEL(REGION_SEL(0x1E, 0x1F), 0x1F)) {
         GuiOnlineOptions_ExitScreen(s, 0);
         return 1;
     }
+#if REGION_PAL
+    if (b == 0x1A && c == 0x21) {
+        pal_to_onoffsel(s);
+        return 1;
+    }
+#endif
     return GuiLobbyScreen_onMessage(s, a, b, c, d);
 }
 #undef GuiOnlineOptions_ExitScreen /* merge_units */
@@ -65,7 +107,7 @@ extern "C" {
 #if 0 /* merge_units */
 void GuiOnlineOptions_ExitScreen(S_002A98D0* self, int a);
 #endif /* merge_units */
-#define GuiOnlineOptions_ExitScreen(a0, a1, a2) ((void)GuiOnlineOptions_ExitScreen((int)(a0), (a1) REGION_KARG(a2))) /* merge_units */
+#define GuiOnlineOptions_ExitScreen(a0, a1, a2) ((void)GuiOnlineOptions_ExitScreen((int)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(a2))) /* merge_units */
 
 
 
@@ -106,7 +148,11 @@ extern "C" int GuiOnlineOptions_HandleInput(S_002A98D0* self, Ev_002A98D0* ev)
         if (self->f98 == -1 && self->f9C != -1)
             GuiOnlineOptions_ApplyChanges(self);
         else
+#if REGION_PAL
+            (GuiOnlineOptions_ExitScreen)((int)self, 1, 1);
+#else
             GuiOnlineOptions_ExitScreen(self, 1, 1);
+#endif
         return 1;
     } else {
         bool b = ev->type == 1 && ev->f2 == 0 && ev->btn == 0x80 && ev->f6 == 0;
@@ -157,10 +203,10 @@ int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_unit
 
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002A9A20* d, int e REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002A9A20* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-int cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int REGION_KARG(int)); /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
+int cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -202,8 +248,53 @@ void* String_Dtor(void*, short); /* merge_units */
 
 void Libc_Strcpy(char* d, const char* s);
 void GuiSaveAgentWidget_HandleEvent(S_002A9A20* self);
+#if REGION_PAL
+char* strncpy(char* d, const char* s, unsigned int n);
+#endif
 }
 extern "C" void GuiOnlineOptions_ApplyChanges(S_002A9A20* self)
+#if REGION_PAL
+{
+    G_002A9A20* g = cDME_GetLobby();
+    if (g) {
+        E_002A9A20* e = SFOLobbyList_GetSlot(self->fA0, self->f9C);
+        if (e) {
+            Str_002A9A20 s;
+            Str_002A9A20 msg;
+            int h;
+            std_basic_string_char_char_traits_char_ctor_charP(&s, e->name);
+            globalization_Utf8ToLocal_String(&s);
+            std_basic_string_char_char_traits_char_ctor_charP(&msg, (char*)GuiLobbyScreen_GetLobbyString(self, 0x94, (int)std_basic_string_char_char_traits_char_c_str(&s), 0, 0, 0));
+            h = cGameFrontEnd_PushMessageBox(D_004FFC04, 0, (char*)0, (int)std_basic_string_char_char_traits_char_c_str(&msg), 0, 0);
+            if (SFOLobby_RegionSelect(g, self->f9C)) {
+                Prof_002A9A20* pr = &cGameSystem_GetAgentData(g_Game, -1)->prof;
+                strncpy(pr->name, std_basic_string_char_char_traits_char_c_str(&s), 0x40);
+                pr->fC4 = e->f0;
+                self->f98 = self->f9C;
+                cGameFrontEnd_PopMessageBox(D_004FFC04, h);
+            } else {
+                Str_002A9A20 title;
+                Str_002A9A20 text;
+                std_basic_string_char_char_traits_char_ctor_charP(&title, (char*)GuiLobbyScreen_GetLobbyString(self, 0x70, 0, 0, 0, 0));
+                std_basic_string_char_char_traits_char_ctor_charP(&text, (char*)GuiLobbyScreen_GetLobbyString(self, 0x86, 0, 0, 0, 0));
+                char* t;
+                t = std_basic_string_char_char_traits_char_c_str(&text);
+                cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&title), (int)t, self, 0x21);
+                cGameFrontEnd_PopMessageBox(D_004FFC04, h);
+                String_Dtor(&text, 0);
+                String_Dtor(&title, 0);
+                String_Dtor(&msg, 0);
+                String_Dtor(&s, 0);
+                return;
+            }
+            String_Dtor(&msg, 0);
+            String_Dtor(&s, 0);
+        }
+    }
+    self->b4C = 1;
+    GuiSaveAgentWidget_HandleEvent(self);
+}
+#else
 {
     G_002A9A20* g = cDME_GetLobby();
     if (g) {
@@ -228,6 +319,7 @@ extern "C" void GuiOnlineOptions_ApplyChanges(S_002A9A20* self)
     self->b4C = 1;
     GuiSaveAgentWidget_HandleEvent(self);
 }
+#endif
 #undef cDME_GetLobby /* merge_units */
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
 #undef cGameFrontEnd_PushMessageBox /* merge_units */
@@ -305,9 +397,9 @@ int GuiLobbyScreen_GetLobbyString(S_002A9BA0* self, int a, int b, int c, int d, 
 
 
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002A9BA0* d, int e REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002A9BA0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
 
@@ -372,6 +464,13 @@ static inline W_002A9BA0* FindAs_002A9BA0(S_002A9BA0* self, char* name, char* ty
     W_002A9BA0* w = (W_002A9BA0*)GuiWidget_FindChild_charP(self, name);
     return (w && w->IsA(type)) ? w : 0;
 }
+#if REGION_PAL
+extern "C" unsigned char D_pal_0057D638;
+extern "C" char* D_pal_00492DC0;
+extern "C" char* D_pal_00492DB0;
+extern "C" void func_pal_002A4770(void*);
+extern "C" void func_pal_002A4650(void*);
+#endif
 extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
 {
     G_002A9BA0* g;
@@ -388,7 +487,7 @@ extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
             SFOLobby_MissionScreenExit(g);
         if (!SFOLobby_ServerScreenStart(g, (void*)cGameFrontEnd_LobbyCallback, self->fA0)) {
             void* ui = D_004FFC04;
-            cGameFrontEnd_PushMessageBox(ui, 2, D_004AB808, GuiLobbyScreen_GetLobbyString(self, 0x72, 0, 0, 0, 0), self, 0x1E);
+            cGameFrontEnd_PushMessageBox(ui, 2, D_004AB808, GuiLobbyScreen_GetLobbyString(self, 0x72, 0, 0, 0, 0), self, REGION_SEL(0x1E, 0x1F));
             return;
         }
     }
@@ -397,10 +496,10 @@ extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
         GuiTextWidget_SetDisableWrap(self->p88, 1);
         GuiTextWidget_SetText(self->p88, nGlobalization_GetString_charP("GameTitle"), 0);
     }
-    w = FindAs_002A9BA0(self, D_0048BBF8, D_004A7520);
+    w = FindAs_002A9BA0(self, REGION_SEL(D_0048BBF8, D_pal_00492DC0), D_004A7520);
     if (w)
         GuiTextWidget_SetText(w, cAgentData_GetUserName(cGameSystem_GetAgentData(g_Game, -1)), 0);
-    w = FindAs_002A9BA0(self, D_0048BBE8, D_004A7520);
+    w = FindAs_002A9BA0(self, REGION_SEL(D_0048BBE8, D_pal_00492DB0), D_004A7520);
     if (w && self->p88)
         GuiTextWidget_SetText(w, std_basic_string_char_char_traits_char_c_str(self->p88->s48), 0);
     self->f9C = -1;
@@ -410,7 +509,19 @@ extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
     pname = pr->name;
     if (self->p90) {
         unsigned char ok;
+#if REGION_PAL
+        int box;
+#endif
         GuiTextListWidget_Clear(self->p90);
+#if REGION_PAL
+        if (!D_pal_0057D638)
+            D_pal_0057D638 = 1;
+        {
+            void* ui = D_004FFC04;
+            box = cGameFrontEnd_PushMessageBox(ui, 0, D_004AB808, GuiLobbyScreen_GetLobbyString(self, 0xF, 0, 0, 0, 0), 0, 0);
+        }
+        func_pal_002A4770(D_004FFC04);
+#endif
         ok = SFOLobby_ServerMuisGetRegionList(g);
         if (ok) {
             int i;
@@ -427,11 +538,21 @@ extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
                 }
             }
         }
+#if REGION_PAL
+        cGameFrontEnd_PopMessageBox(D_004FFC04, box);
+        func_pal_002A4650(D_004FFC04);
+#endif
         if (!ok || !self->p90->f94) {
             void* ui = D_004FFC04;
-            cGameFrontEnd_PushMessageBox(ui, 2, D_004AB808, GuiLobbyScreen_GetLobbyString(self, 0x72, 0, 0, 0, 0), self, 0x1E);
+            cGameFrontEnd_PushMessageBox(ui, 2, D_004AB808, GuiLobbyScreen_GetLobbyString(self, 0x72, 0, 0, 0, 0), self, REGION_SEL(0x1E, 0x1F));
+#if REGION_PAL
+            D_pal_0057D638 = 0;
+#endif
             return;
         }
+#if REGION_PAL
+        D_pal_0057D638 = 0;
+#endif
     }
     if (self->f98 == -1) {
         void* ui = D_004FFC04;
@@ -439,7 +560,11 @@ extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
         if (self->p8C)
             GuiTextWidget_SetText(self->p8C, nGlobalization_GetString_charP("NotSet"), 0);
         pr->fC4 = -1;
+#if REGION_PAL
+        strncpy(pr->name, D_004AB808, 0x40);
+#else
         Libc_Strcpy(pr->name, D_004AB808);
+#endif
     } else {
         if (self->p8C)
             GuiTextWidget_SetText(self->p8C, pname, 0);

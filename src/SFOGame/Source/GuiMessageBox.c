@@ -351,9 +351,18 @@ typedef struct LabelSet {
     Label14 labels[4];     /* 0x58 */
 } LabelSet;
 
+#if REGION_PAL
+/* PAL places this ahead of the font names below, not at the US-relative address. */
+#define D_004AB580 D_pal_004B3270
+const unsigned int D_004AB580[2] = { 0x0, 0x0 };
+#else
 const unsigned int D_004AB580[4] = { 0x0, 0x0, 0x0, 0x0 };
+#endif
 extern void GuiTextWidget_SetText(void* widget, const char* text, int flags);
-#if REGION_KOR
+#if REGION_PAL
+extern int TextObj_GetLineCount(void* t);
+extern void GuiTextWidget_SetFont(void* widget, const char* name);
+#elif REGION_KOR
 extern void GuiTextWidget_SetFont(void* widget, const char* font);
 extern int TextObj_GetLineCount(void* t);
 #endif
@@ -366,7 +375,22 @@ void GuiMessageBox_SetMessageText(LabelSet* set, const char* title, const char* 
     }
     if (label->body) {
         GuiTextWidget_SetText(label->body, body ? body : ((char*)D_004AB580), 0);
-#if REGION_KOR
+#if REGION_PAL
+        /* PAL picks the body font by line count. */
+        {
+            void* text = *(void**)((char*)label->body + 0x78);
+            if (text) {
+                if (set->current) {
+                    if (TextObj_GetLineCount(text) > 8)
+                        GuiTextWidget_SetFont(label->body, "callout");
+                    else
+                        GuiTextWidget_SetFont(label->body, "default");
+                } else {
+                    GuiTextWidget_SetFont(label->body, "largefnt");
+                }
+            }
+        }
+#elif REGION_KOR
         if (*(void**)((char*)label->body + 0x78)) {
             if (set->current) {
                 if (TextObj_GetLineCount(*(void**)((char*)label->body + 0x78)) > 8) {
@@ -413,7 +437,11 @@ extern char* D_0048BB90;
 extern char* D_0048BB98;
 extern char* D_0048BBA0;
 extern char* D_0048BBA8;
-extern const unsigned int D_004AB580[4];
+extern const unsigned int D_004AB580[REGION_SEL(4, 2)];
+#if REGION_PAL
+extern "C" int TextObj_GetLineCount(void* t);
+extern "C" void GuiTextWidget_SetFont(void* widget, const char* name);
+#endif
 char* nGlobalization_GetString_charP(char* key);
 #if 0 /* merge_units */
 void GuiTextWidget_SetText(W7E* w, char* text, int flags);
@@ -516,7 +544,24 @@ extern "C" void GuiMessageBox_SetInfo(S7E* self, int mode, char* t1, char* t2, i
     }
     e = &self->e[self->sel];
     if (e->w4) GuiTextWidget_SetText(e->w4, t1 ? t1 : (t1 = (char*)D_004AB580), 0);
-#if REGION_KOR
+#if REGION_PAL
+    if (e->w8) {
+        GuiTextWidget_SetText(e->w8, t2 ? t2 : (t2 = (char*)D_004AB580), 0);
+        {
+            void* text = *(void**)((char*)e->w8 + 0x78);
+            if (text) {
+                if (self->sel) {
+                    if (TextObj_GetLineCount(text) > 8)
+                        GuiTextWidget_SetFont(e->w8, "callout");
+                    else
+                        GuiTextWidget_SetFont(e->w8, "default");
+                } else {
+                    GuiTextWidget_SetFont(e->w8, "largefnt");
+                }
+            }
+        }
+    }
+#elif REGION_KOR
     if (e->w8) {
         GuiTextWidget_SetText(e->w8, t2 ? t2 : (t2 = (char*)D_004AB580), 0);
         if (*(void**)((char*)e->w8 + 0x78)) {

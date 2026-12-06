@@ -89,7 +89,11 @@ static inline void merge_flush_func_0032B2D0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vslot_pad.h"
 class Stk { public: VPAD16(a) VPAD4(b) VPAD2(c) VPAD1(d) virtual void Push(void* o, int pri); };
-struct Dlg { char p0[0x48]; void* title; void* body; int f50; int f54; int f58; char p5c[0xE0 - 0x5C]; unsigned char fE0; };
+struct Dlg { char p0[0x48]; void* title; void* body; int f50;
+#if REGION_PAL
+    int fN;
+#endif
+    int f54; int f58; char p5c[REGION_SEL(0xE0 - 0x5C, 0xE8 - 0x60)]; unsigned char fE0; };
 extern "C" {
 void GuiTextWidget_SetText(void* w, char* s, int a);
 void GuiTextEditWidget_SetCursorPos(void* w, int a);
@@ -100,7 +104,7 @@ Stk* Gui_Canvas(void);
 
 
 }
-extern "C" void GuiKeyboard_Display(Dlg* d, char* title, char* body, int a, int b, int c, unsigned char e)
+extern "C" void GuiKeyboard_Display(Dlg* d, char* title, char* body, int a, int b REGION_PAL_ARG(int n), int c, unsigned char e)
 {
     if (d->title) GuiTextWidget_SetText(d->title, title ? title : D_004B8CF0, 0);
     if (d->body) {
@@ -110,6 +114,9 @@ extern "C" void GuiKeyboard_Display(Dlg* d, char* title, char* body, int a, int 
     d->f54 = a;
     d->f58 = c;
     d->f50 = b;
+#if REGION_PAL
+    d->fN = n;
+#endif
     d->fE0 = e;
     Gui_Canvas()->Push(d, 100);
 }
@@ -257,9 +264,17 @@ typedef struct Self_BA10 {
     char p24[0x4C - 0x24];
     Menu_BA10* menu;        /* +0x4C */
     int max;                /* +0x50 */
+#if REGION_PAL
+    int lim;                /* +0x54 */
+    char p58[0x60 - 0x58];
+    int cur;                /* +0x60 */
+    int minFree;            /* +0x64 */
+    char p68[0x70 - 0x68];
+#else
     char p54[0x5C - 0x54];
     int cur;                /* +0x5C */
     char p60[0x68 - 0x60];
+#endif
     Wid_BA10** keys;        /* +0x68 */
     char p6C[0x74 - 0x6C];
     int ncodes;             /* +0x74 */
@@ -325,6 +340,11 @@ extern void GuiWidget_SendMessage(void* a, void* b, int kind, int v, int f);
 
 extern VO_BA10* GuiWidget_GetInterface(Wid_BA10* w);
 int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev);
+#if REGION_PAL
+void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_BA10* d, Str_BA10* s);
+void* String_Dtor(void* self, short flags);
+int func_pal_0041ED90(Str_BA10* s);
+#endif
 }
 
 static inline int StrSize_BA10(Str_BA10* s) { return (s->h.w & 1) ? s->size : (unsigned char)s->h.s.len; }
@@ -412,7 +432,7 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
         if (!m) return 1;
         prev = self->curEntry;
         key = ev->btn;
-        switch (key) {
+        switch (REGION_SEL(key, ev->btn)) {
         case 0x28:
             GuiKeyboard_Close(self, 1);
             break;
@@ -442,15 +462,29 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
             unsigned char ok = 0;
             if (StrSize_BA10(&self->menu->name) < self->max) {
                 int n;
+#if REGION_PAL
+                Str_BA10 t;
+                unsigned char fits;
+                fits = 0;
+                std_basic_string_char_char_traits_char_ctor_basicstringR(&t, &self->menu->name);
+                if (func_pal_0041ED90(&t) && self->lim - StrSize_BA10(&t) > self->minFree)
+                    fits = 1;
+                if (fits)
+#endif
                 /* volatile read: retail reloads the code count on every pass */
                 for (n = 0; n < *(volatile int*)&self->ncodes; n++) {
-                    if (key == *(int*)((char*)self->codes + n * sizeof(int))) {
+                    if (REGION_SEL(key, ev->btn) == *(int*)((char*)self->codes + n * sizeof(int))) {
                         int idx = *(int*)((char*)self->index + n * sizeof(int));
                         if (idx != -1) {
                             Item_BA10* it = &self->tab->items[idx];
                             unsigned char ch = 0xFF;
                             int slot = GuiKeyboard_GetModifierIndex(self, it);
                             if (it->flags & (4 << slot)) {
+#if REGION_PAL
+                                if (self->curEntry == Lookup_BA10(self, it))
+                                    self->curEntry = 0;
+                                else
+#endif
                                 self->curEntry = Lookup_BA10(self, it);
                             } else {
                                 ch = RemapCh_BA10(self, it);
@@ -467,6 +501,9 @@ extern "C" int GuiKeyboard_HandleInput(Self_BA10* self, Ev_BA10* ev)
                         break;
                     }
                 }
+#if REGION_PAL
+                String_Dtor(&t, 0);
+#endif
             }
             if (!ok)
                 GuiWidget_SendMessage(self, Gui_Canvas(), 0x10, 4, 0);

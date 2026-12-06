@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00288510 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -18,6 +19,9 @@ extern char D_00499C70[];
 Vec_288510* std_vector_charPtr_ctor_void_2(Vec_288510* v);
 void* std_vector_charPtr_dtor_void_2(void* v, short del);
 void cMemCard_GetFilenames(Wrap_288510* o, Vec_288510* v);
+#if REGION_PAL
+int cMemCard_IconExists(Wrap_288510* o);
+#endif
 char** std_vector_charPtr_opIndex_uint_2(Vec_288510* v, int i);
 char* strchr(const char* s, int c);
 int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max);
@@ -26,7 +30,7 @@ int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max
 extern "C" unsigned char GuiTitleScreen_SavedAgentExists(void)
 {
     Wrap_288510* w = &g_MemCard;
-    unsigned char ok = (w->p->a && w->p->b) && w->p->c;
+    unsigned char ok = (w->p->a && w->p->b) && REGION_SEL(w->p->c, cMemCard_IconExists(w));
     if (ok) {
         Vec_288510 v;
         char name[16];

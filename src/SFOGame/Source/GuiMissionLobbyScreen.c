@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0033D8C0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -133,7 +134,14 @@ typedef struct T3DE00 {
     char p0[0x8C]; void* p8C; char p90[0xAC - 0x90];
     char lAC[4]; int count;
 } T3DE00;
-extern void GuiLobbyScreen_onAdvanceTime(T3DE00* self);
+extern void GuiLobbyScreen_onAdvanceTime(T3DE00* self REGION_PAL_ARG(float dt));
+#if REGION_PAL
+typedef struct SPal3DE00 { char d[0xC]; } SPal3DE00;
+extern void std_basic_string_char_char_traits_char_ctor_charP(SPal3DE00* dst, char* src);
+extern char* std_basic_string_char_char_traits_char_c_str(SPal3DE00* s);
+extern int func_pal_0041F810(SPal3DE00* s);
+extern void String_Dtor(SPal3DE00* s, int f);
+#endif
 #if 0 /* merge_units */
 extern G3DE00* Gui_Canvas(void);
 #endif /* merge_units */
@@ -148,6 +156,44 @@ extern int cDME_GetLobby(void);
 extern E3DE00* SFOLobbyList_GetSlot(void* list, int i);
 extern void GuiChatWindow_AddChatLine(void* p, char* a, char* b, unsigned char c);
 extern void SFOLobbyList_ClearList(void* list);
+#if REGION_PAL
+/* PAL: the base call comes after the canvas flags, and chat lines go through
+ * func_pal_0041F810 on string copies. */
+void GuiMissionLobbyScreen_onAdvanceTime(T3DE00* self, float dt)
+{
+    G3DE00* g;
+    int on;
+    int i;
+    on = *func_0033DEF0(Gui_Canvas()->key) == self;
+    g = Gui_Canvas();
+    if (on)
+        g->flags |= 3;
+    else
+        g->flags &= ~3;
+    GuiLobbyScreen_onAdvanceTime(self, dt);
+    if (cDME_GetLobby() && self->count) {
+        for (i = 0; i < self->count; i++) {
+            E3DE00* e = SFOLobbyList_GetSlot(self->lAC, i);
+            if (e) {
+                SPal3DE00 a;
+                SPal3DE00 b;
+                char* pa;
+                char* pb;
+                std_basic_string_char_char_traits_char_ctor_charP(&a, e->a);
+                std_basic_string_char_char_traits_char_ctor_charP(&b, e->b);
+                func_pal_0041F810(&a);
+                func_pal_0041F810(&b);
+                pb = std_basic_string_char_char_traits_char_c_str(&b);
+                pa = std_basic_string_char_char_traits_char_c_str(&a);
+                GuiChatWindow_AddChatLine(self->p8C, pa, pb, e->c);
+                String_Dtor(&b, 0);
+                String_Dtor(&a, 0);
+            }
+        }
+        SFOLobbyList_ClearList(self->lAC);
+    }
+}
+#else
 void GuiMissionLobbyScreen_onAdvanceTime(T3DE00* self)
 {
     G3DE00* g;
@@ -169,6 +215,7 @@ void GuiMissionLobbyScreen_onAdvanceTime(T3DE00* self)
         SFOLobbyList_ClearList(self->lAC);
     }
 }
+#endif
 #undef Gui_Canvas /* merge_units */
 #undef cDME_GetLobby /* merge_units */
 static inline void merge_flush_func_0033DE00(void) {} /* merge_units */

@@ -15,7 +15,44 @@
 /* Play a sound on a matching event. */
 extern "C" { char D_004AAED8[] = "GuiTitleScreen"; }
 extern "C" { char D_004AAEE8[] = "titlescr"; }
+#if REGION_PAL
+/* PAL: the select screen has a second (online/offline) page; back returns to the first. */
+struct Ctl_002A05B0;
+struct Ui_002A05B0;
+typedef struct Self_pal_OOS {
+    char pad[0x20];
+    Ctl_002A05B0* p20;
+    char pad24[0x24];
+    Ctl_002A05B0* w48;
+    Ctl_002A05B0* w4C;
+    Ctl_002A05B0* w50;
+    Ctl_002A05B0* w54;
+    int state58;
+    unsigned char b5C;
+    unsigned char b5D;
+} Self_pal_OOS;
+extern "C" void GuiOnlineOfflineSelect_SetMode(Self_pal_OOS* self, int mode);
+extern "C" void GuiCanvas_SetFocus(Ui_002A05B0* ui, void* w);
+extern "C" char D_pal_004B2288[]; /* "GuiTitleScreen" */
+extern "C" char D_pal_004B2298[]; /* "titlescr" */
+extern "C" bool GuiOnlineOfflineSelect_onInput(Self_pal_OOS* self, EvtSndEvent* e)
+{
+    bool b = e->type == 1 && e->sub == 0 && e->id == 0x10 && e->arg6 == 0;
+    if (b) {
+        if (self->state58 == 0) {
+            int s = GuiManager_OpenGui(Gui_Manager(), D_pal_004B2288, D_pal_004B2298);
+            GuiCanvas_Transition(Gui_Canvas(), self, s);
+            return 1;
+        }
+        GuiOnlineOfflineSelect_SetMode(self, 0);
+        GuiCanvas_SetFocus((Ui_002A05B0*)Gui_Canvas(), self->w48);
+        return 1;
+    }
+    return 0;
+}
+#else
 DEFINE_EVENT_SOUND_CHECK(GuiOnlineOfflineSelect_onInput, D_004AAED8, D_004AAEE8)
+#endif
 #pragma pop /* merge_units */
 /* merge_units: end func_002A0380 */
 
@@ -167,8 +204,39 @@ static inline void SetHidden_002A05B0(Ctl_002A05B0* w, bool h)
     else
         w->flags &= ~4;
 }
+#if REGION_PAL
+struct G_pal_002A05B0 { char pad[0x59D]; unsigned char b59D; unsigned char b59E; };
+static inline G_pal_002A05B0* const& Card_pal_OOS() { return *(G_pal_002A05B0**)&g_MemCard; }
+static inline bool CardReady_pal_OOS() { return Card_pal_OOS()->b59E && Card_pal_OOS()->b59D; }
+static inline bool CardReady2_pal_OOS()
+{
+    bool r = Card_pal_OOS()->b59E;
+    if (r)
+        r = Card_pal_OOS()->b59D;
+    return r;
+}
+static inline void Refresh_pal_OOS(Self_pal_OOS* self)
+{
+    if (self->state58 == 0 && self->w48) {
+        bool hide;
+        if (D_004FFC04->b31) {
+            self->w48->flags &= ~4;
+            return;
+        }
+        hide = CardReady2_pal_OOS() && !D_0051EEA0;
+        if (!hide && Gui_Canvas()->p20 == self->w48) {
+            GuiCanvas_SetFocus(Gui_Canvas(), self->w48->h->Make(self->w48, 1));
+        }
+        SetHidden_002A05B0(self->w48, hide);
+    }
+}
+#endif
 extern "C" void GuiOnlineOfflineSelect_onAdvanceTime(Self_002A05B0* self)
 {
+#if REGION_PAL
+    GuiWidget_onAdvanceTime(self);
+    Refresh_pal_OOS((Self_pal_OOS*)self);
+#else
     Ctl_002A05B0* w;
     GuiWidget_onAdvanceTime(self);
     w = GuiWidget_FindChild_charP(self, D_0048BA28);
@@ -184,6 +252,7 @@ extern "C" void GuiOnlineOfflineSelect_onAdvanceTime(Self_002A05B0* self)
         }
         SetHidden_002A05B0(w, hide);
     }
+#endif
 }
 #undef D_004FFC04 /* merge_units */
 #undef Gui_Canvas /* merge_units */
@@ -248,6 +317,16 @@ static inline void SetHidden_002A06C0(Ctl_002A06C0* w, bool h)
 
 extern "C" void GuiOnlineOfflineSelect_onWake(Self_002A06C0* self)
 {
+#if REGION_PAL
+    Self_pal_OOS* s = (Self_pal_OOS*)self;
+    GuiWidget_onWake(self);
+    GuiOnlineOfflineSelect_SetMode(s, 0);
+    cGameFrontEnd_PlayMusic(D_004FFC04, 0);
+    s->p20 = s->b5C ? s->w48 : s->w4C;
+    if (s->w50)
+        SetHidden_002A05B0(s->w50, !D_0051EEA8);
+    Refresh_pal_OOS(s);
+#else
     Ctl_002A06C0* w;
     GuiWidget_onWake(self);
     cGameFrontEnd_PlayMusic(D_004FFC04, 0);
@@ -268,6 +347,7 @@ extern "C" void GuiOnlineOfflineSelect_onWake(Self_002A06C0* self)
         }
         SetHidden_002A06C0(w, hide);
     }
+#endif
 }
 #undef D_004FFC04 /* merge_units */
 #undef g_MemCard /* merge_units */
@@ -334,6 +414,9 @@ static inline void SetHidden_002A0860(Ctl_002A0860* w, bool h)
 }
 extern "C" void GuiOnlineOfflineSelect_SetOnlineState(Self_002A0860* self)
 {
+#if REGION_PAL
+    Refresh_pal_OOS((Self_pal_OOS*)self);
+#else
     Ctl_002A0860* w;
     
     w = GuiWidget_FindChild_charP(self, D_0048BA28);
@@ -349,7 +432,60 @@ extern "C" void GuiOnlineOfflineSelect_SetOnlineState(Self_002A0860* self)
         }
         SetHidden_002A0860(w, hide);
     }
+#endif
 }
+#if REGION_PAL
+extern "C" {
+extern char D_pal_004B22A8[];
+extern char D_pal_004B22B8[];
+extern char D_pal_004B22C8[];
+extern char D_pal_004B22D8[];
+char* nGlobalization_GetString_charP(char* key);
+void GuiTextWidget_SetText(void* w, char* s, int v);
+}
+static inline void SetDisabled_pal_OOS(Ctl_002A05B0* w, bool d)
+{
+    if (d)
+        w->flags |= 2;
+    else
+        w->flags &= ~2;
+}
+static inline void SetText_pal_OOS(Ctl_002A05B0* const& w, char* key)
+{
+    if (w)
+        GuiTextWidget_SetText(w, nGlobalization_GetString_charP(key), 0);
+}
+static inline void Enable_pal_OOS(Ctl_002A05B0* w, bool d)
+{
+    SetDisabled_pal_OOS(w, d);
+}
+/* PAL only: switches between the play-mode page (0) and the online/offline page (1). */
+extern "C" void GuiOnlineOfflineSelect_SetMode(Self_pal_OOS* self, int mode)
+{
+    if (mode == 0) {
+        if (self->w54)
+            Enable_pal_OOS(self->w54, false);
+        SetText_pal_OOS(self->w48, D_pal_004B22A8);
+        if (self->w4C) {
+            GuiTextWidget_SetText(self->w4C, nGlobalization_GetString_charP(D_pal_004B22B8), 0);
+            SetHidden_002A05B0(self->w4C, !self->b5C);
+        }
+        if (self->w50)
+            SetDisabled_pal_OOS(self->w50, !self->b5C && self->b5D);
+    } else if (mode == 1) {
+        if (self->w54)
+            Enable_pal_OOS(self->w54, true);
+        SetText_pal_OOS(self->w48, D_pal_004B22C8);
+        if (self->w4C) {
+            GuiTextWidget_SetText(self->w4C, nGlobalization_GetString_charP(D_pal_004B22D8), 0);
+            SetHidden_002A05B0(self->w4C, true);
+        }
+        if (self->w50)
+            SetDisabled_pal_OOS(self->w50, false);
+    }
+    self->state58 = mode;
+}
+#endif
 #undef D_004FFC04 /* merge_units */
 #undef g_MemCard /* merge_units */
 #undef GuiWidget_onAdvanceTime /* merge_units */
@@ -400,9 +536,36 @@ static inline KorOOSWidget* KorOOSCast(W2A0970* w, char* cls) {
 }
 #endif
 /* Screen init: copies the global mode flag and shows/hides two widgets accordingly. */
+#if REGION_PAL
+extern "C" {
+extern char D_pal_00492848[];
+extern char D_pal_00492850[];
+extern char D_pal_00492858[];
+extern char D_pal_00492860[];
+extern char D_004A9870[];
+extern char D_004A7520[];
+}
+#include "vslot_pad.h"
+struct WV_pal_OOS { VPAD16(p) VPAD4(q) virtual int IsClass(const char* name); };
+static inline WV_pal_OOS* As_pal_OOS(WV_pal_OOS* w, const char* cls)
+{
+    return (w && w->IsClass(cls)) ? w : 0;
+}
+#define FIND_PAL_OOS(dst, name, cls) \
+    self->dst = (Ctl_002A05B0*)As_pal_OOS((WV_pal_OOS*)GuiWidget_FindChild_charP(s, name), cls)
+#endif
 extern "C" void GuiOnlineOfflineSelect_onAdd(S2A0970* s)
 {
-#if REGION_KOR
+#if REGION_PAL
+    Self_pal_OOS* self = (Self_pal_OOS*)s;
+    GuiWidget_onAdd(s);
+    self->b5C = 0;
+    self->b5D = 0;
+    FIND_PAL_OOS(w48, *(char**)D_pal_00492848, D_004A9870);
+    FIND_PAL_OOS(w4C, *(char**)D_pal_00492850, D_004A9870);
+    FIND_PAL_OOS(w50, *(char**)D_pal_00492858, D_004A9870);
+    FIND_PAL_OOS(w54, *(char**)D_pal_00492860, D_004A7520);
+#elif REGION_KOR
     KorOOSSelf* k = (KorOOSSelf*)s;
     GuiWidget_onAdd(s);
     k->b5C = 0;
@@ -464,7 +627,18 @@ extern void GuiWidget_ctor(GuiWidget* self);
 GuiOnlineOfflineSelect* GuiOnlineOfflineSelect_ctor(GuiOnlineOfflineSelect* self) {
     GuiWidget_ctor(&self->base);
     self->base.vtable = ((char*)D_004DD6B0);
-#if REGION_KOR
+#if REGION_PAL
+    {
+        typedef struct { GuiWidget base; void* w48; void* w4C; void* w50; void* w54; int state58; unsigned char b5C; unsigned char b5D; } Pal;
+        ((Pal*)self)->b5C = 0;
+        ((Pal*)self)->b5D = 0;
+        ((Pal*)self)->state58 = 0;
+        ((Pal*)self)->w48 = 0;
+        ((Pal*)self)->w4C = 0;
+        ((Pal*)self)->w50 = 0;
+        ((Pal*)self)->w54 = 0;
+    }
+#elif REGION_KOR
     ((KorOnlineOfflineSelect*)self)->b5C = 0;
     ((KorOnlineOfflineSelect*)self)->b5D = 0;
     ((KorOnlineOfflineSelect*)self)->b5E = 0;

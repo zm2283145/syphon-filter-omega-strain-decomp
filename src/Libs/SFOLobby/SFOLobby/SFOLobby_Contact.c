@@ -43,7 +43,22 @@ extern int D_004977B8;
 
 typedef struct PS0_0044D700 { char p0[9596]; int f257C; } PS0_0044D700;
 /* Refreshes the buddy list when forced or when the refresh interval has elapsed. */
-#if REGION_KOR
+#if REGION_PAL
+unsigned char SFOLobby_ContactUpdateMemberList(PS0_0044D700 *arg0, int arg1) {
+    int temp_a0;
+    int temp_s0;
+    unsigned char r;
+
+    temp_s0 = arg0->f257C;
+    temp_a0 = SFOLobby_GetMillisecs() - temp_s0;
+    if ((arg1 != 0) || (temp_s0 == 0) || (D_004977B8 < temp_a0)) {
+        r = SFOLobby_RequestBuddyList(arg0, arg1);
+        arg0->f257C = SFOLobby_GetMillisecs();
+        return r;
+    }
+    return 1;
+}
+#elif REGION_KOR
 unsigned char SFOLobby_ContactUpdateMemberList(PS0_0044D700 *arg0, int arg1) {
     int temp_a0;
     int temp_s0;
@@ -182,15 +197,21 @@ int SFOLobby_RequestBuddyList(SFOLobby* s, int wait)
     SFOLobbyList_ClearList(&s->buddyList);
     SFOLobbyList_SetBusy(&s->buddyList, 1);
     if (wait) {
+#if REGION_KOR
+        s->waitStart = SFOLobby_GetMillisecs();
+#endif
+#if REGION_PAL
+        s->waitStart = SFOLobby_GetMillisecs();
+#endif
         while (s->buddyListReply.endOfList != 1) {
             SFOLobby_GuiCallback(s, 0, 0);
             if (s->requestResult != 0) {
-                SFOLobby_SetError(s, 1, D_004C0ED0, 0x1A7);
+                SFOLobby_SetError(s, 1, D_004C0ED0, REGION_KSEL(REGION_SEL(0x1A7, 0x1A9), 0x1A9));
                 s->busy = 0;
                 return 0;
             }
             if (SFOLobby_Poll(s, s->waitStart, D_00497890, 0) == 0) {
-                SFOLobby_SetError(s, 2, D_004C0ED0, 0x1AF);
+                SFOLobby_SetError(s, 2, D_004C0ED0, REGION_KSEL(REGION_SEL(0x1AF, 0x1B1), 0x1B1));
                 s->busy = 0;
                 return 0;
             }

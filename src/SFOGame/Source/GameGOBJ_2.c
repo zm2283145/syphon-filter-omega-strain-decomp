@@ -237,7 +237,7 @@ extern "C" void cElevatorGOBJ_ElevatorCreationCallback(void* unused, int h)
                 Shm_00211DE0* old = o->p128;
                 if (old && p) {
                     AllocGuard g;
-                    cMemMan_Deallocate(0, old, "gamegobj.hh", 0x247);
+                    cMemMan_Deallocate(0, old, REGION_KSEL(REGION_SEL("gamegobj.hh", "GameGOBJ.hh"), "GameGOBJ.hh"), 0x247);
                 }
             }
             o->p128 = p;

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin cArray_float_dtor */
 #pragma push /* merge_units */
 #pragma push
@@ -107,14 +108,28 @@ void GuiSubTitleDisplay_CalcLineTimes(char *self)
 
     *(int *)(self + 0x6C) = 0;
     sum = 0.0f;
+#if REGION_KOR
+    i = 0;
+    if (0 < *(int *)(self + 0x5C)) {
+    char ***pp = (char ***)(self + 0x60);
+    do {
+        list = (*pp)[i];
+#else
     for (i = 0; i < *(int *)(self + 0x5C); i++) {
         list = At(self, i);
+#endif
         for (n = *(char **)(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12(list + 4) + 4); std_list_deleter_TextAtom_generic_iterator_ctor(&end, std_list_deleter_TextAtom_tail(list)), n != (char *)end; n = *(char **)(n + 4)) {
             sum += *(float *)(n + 0x10);
             sum += *(int *)(n + 0x3C) / 20.0f;
         }
         std_vector_float_push_back(self + 0x68, &sum);
+#if REGION_KOR
+        i++;
+    } while (i < *(int *)(self + 0x5C));
     }
+#else
+    }
+#endif
 }
 #pragma opt_strength_reduction reset
 static inline void merge_flush_func_00458900(void) {} /* merge_units */

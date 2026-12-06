@@ -73,6 +73,10 @@ void cAgentData_Reset(void *self);
 void cAgentData_SetBonusBits(void *self, int a, int b);
 extern char D_0052FE00[];
 extern int g_CardSlotId;
+#if REGION_PAL
+extern int D_pal_004F1C30;
+char *strncpy(char *, const char *, unsigned int);
+#endif
 }
 static inline bool Idle4110(Mc4110 *m) { return !m->busy; }
 static inline void WInt4110(int v) { *(int *)D_0052FDF0 = v; D_0052FDF0 += 4; }
@@ -80,7 +84,13 @@ static inline void WBuf4110(const void *p, int n) { memcpy(D_0052FDF0, p, n); D_
 static inline bool Ready4110(Mc4110 *m) { return m->cfg->b59D && m->cfg->b59E; }
 static inline int RInt4110(void) { int v = *(int *)D_0052FDF0; D_0052FDF0 += 4; return v; }
 static inline void RBuf4110(void *p, int n) { memcpy(p, D_0052FDF0, n); D_0052FDF0 += n; }
-static inline void RStr4110(char *dst) { int n = RInt4110(); memcpy(D_0052FE00, D_0052FDF0, n); D_0052FDF0 = (char *)((int *)D_0052FDF0 + ((unsigned int)(n + 3) >> 2)); Libc_Strcpy(dst, D_0052FE00); }
+static inline void RStr4110(char *dst) { int n = RInt4110(); memcpy(D_0052FE00, D_0052FDF0, n); D_0052FDF0 = (char *)((int *)D_0052FDF0 + ((unsigned int)(n + 3) >> 2));
+#if REGION_PAL
+    strncpy(dst, D_0052FE00, 0x40);
+#else
+    Libc_Strcpy(dst, D_0052FE00);
+#endif
+}
 extern "C" int cAgentData_Load(A4110 *self, char *name, int digit)
 {
     char tmp[0x80];
@@ -117,7 +127,13 @@ extern "C" int cAgentData_Load(A4110 *self, char *name, int digit)
         ok = cMemCard_LoadFile(mc, fn, D_0052FDF0, 0x4E20) != 0;
         if (ok) {
             g_CardSlotId = mc->cfg->i5A8;
+#if REGION_PAL
+            D_pal_004F1C30 = mc->cfg->i5A8;
+#endif
             *(int *)self->pad00 = RInt4110();
+#if REGION_PAL
+            if (*(int *)self->pad00 != 0x11) return 2;
+#endif
             if (*(int *)self->pad00 >= 0xC) {
                 D_0052FDF0 += 4;
                 len = strlen(D_004926D0);
@@ -141,6 +157,15 @@ extern "C" int cAgentData_Load(A4110 *self, char *name, int digit)
             RBuf4110(self->b8CC, 0x10);
             RBuf4110(self->b8BC, 0x10);
             if (*(int *)self->pad00 >= 0x10) {
+#if REGION_PAL
+                RBuf4110(tmp, 0x40);
+                strncpy(self->b8DC, tmp, 0x40);
+                RBuf4110(tmp, 0x80);
+                strncpy(self->b91C, tmp, 0x40);
+                self->i99C = RInt4110();
+                RBuf4110(tmp, 0x40);
+                strncpy(self->b95C, tmp, 0x40);
+#else
                 RBuf4110(tmp, 0x40);
                 Libc_Strcpy(self->b8DC, tmp);
                 RBuf4110(tmp, 0x80);
@@ -148,6 +173,7 @@ extern "C" int cAgentData_Load(A4110 *self, char *name, int digit)
                 self->i99C = RInt4110();
                 RBuf4110(tmp, 0x40);
                 Libc_Strcpy(self->b95C, tmp);
+#endif
                 self->i9A0 = RInt4110();
             } else {
                 RStr4110(self->b8DC);

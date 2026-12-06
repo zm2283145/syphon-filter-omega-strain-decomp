@@ -48,7 +48,16 @@ void GuiNetAgencyCell_SelectAgentRemove(); /* merge_units */
 #if 0 /* merge_units */
 extern void GuiNetAgencyCell_onAdvanceTime();
 #endif /* merge_units */
+#if REGION_KOR
+void GuiNetAgencyCell_onAdvanceTime(struct Obj2AF* o, float dt);
+#else
+#if REGION_PAL
+struct Obj2AF;
+void GuiNetAgencyCell_onAdvanceTime(struct Obj2AF* o, float dt);
+#else
 void GuiNetAgencyCell_onAdvanceTime(); /* merge_units */
+#endif
+#endif
 
 extern void GuiNetAgencyCell_onMessage();
 extern void GuiNetAgencyCell_Deactivate();
@@ -164,14 +173,21 @@ extern char* std_basic_string_char_char_traits_char_c_str(String* s);
 extern int String_CompareNoCase(String* a, char* b);
 extern int GuiLobbyScreen_GetLobbyString(S_002AF040* it, int id, String* a, String* b, int c, int d);
 #if 0 /* merge_units */
-extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, char* fmt, int v, S_002AF040* it, int b REGION_KARG(int));
+extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, char* fmt, int v, S_002AF040* it, int b REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-void cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int REGION_KARG(int)); /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
+void cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 extern void GuiScreen_PollLobby(S_002AF040* self);
+#if REGION_PAL
+extern int func_pal_0041F810(String* s);
+extern void std_basic_string_char_char_traits_char_ctor_charP(String* dst, String* src);
+#endif
 void GuiNetAgencyCell_PollLobby(S_002AF040* self)
 {
+#if REGION_PAL
+    int k;
+#endif
     G_002AF040* g;
     int i;
     E_002AF040* e;
@@ -189,6 +205,26 @@ void GuiNetAgencyCell_PollLobby(S_002AF040* self)
         if (e && (e->id == 2 || e->id == 6) && !e->f4) {
             e->f4 = 1;
             if (!String_CompareNoCase(&e->name, std_basic_string_char_char_traits_char_c_str(&self->s174))) {
+#if REGION_PAL
+                String a;
+                String b;
+                char* pa;
+                char* pb;
+                void* mgr;
+                self->b78 = 0;
+                std_basic_string_char_char_traits_char_ctor_charP(&a, &e->fC);
+                std_basic_string_char_char_traits_char_ctor_charP(&b, &e->name);
+                func_pal_0041F810(&a);
+                func_pal_0041F810(&b);
+                k = e->id == 2 ? 0x2F : 0x7F;
+                pb = std_basic_string_char_char_traits_char_c_str(&b);
+                pa = std_basic_string_char_char_traits_char_c_str(&a);
+                mgr = D_004FFC04;
+                cGameFrontEnd_PushMessageBox(mgr, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(self, k, (String*)pa, (String*)pb, 0, 0), self, 0x18);
+                String_Dtor(&b, 0);
+                String_Dtor(&a, 0);
+                return;
+#else
                 void* mgr;
                 int k;
                 self->b78 = 0;
@@ -196,6 +232,7 @@ void GuiNetAgencyCell_PollLobby(S_002AF040* self)
                 mgr = D_004FFC04;
                 cGameFrontEnd_PushMessageBox(mgr, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(self, k, &e->fC, &e->name, 0, 0), self, 0x17);
                 return;
+#endif
             }
         }
     }
@@ -228,11 +265,14 @@ extern int GuiLobbyScreen_GetLobbyString(Item* it, int id, String* name, int a, 
 
 
 #if 0 /* merge_units */
-extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, char* fmt, int v, Item* it, int b REGION_KARG(int));
+extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, char* fmt, int v, Item* it, int b REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
+#if REGION_PAL
+extern int func_pal_0041F810(String* s);
+#endif
 /* Copies kind and name from src, then registers the item. */
 void GuiNetAgencyCell_SelectAgentRemove(Item* it, Src* src)
 {
@@ -242,7 +282,14 @@ void GuiNetAgencyCell_SelectAgentRemove(Item* it, Src* src)
     std_basic_string_char_char_traits_char_ctor_charP(&tmp, &src->name);
     std_basic_string_char_char_traits_char_assign_basicstringR(&it->name, &tmp);
     String_Dtor(&tmp, 0);
-#if REGION_KOR
+#if REGION_PAL
+    func_pal_0041F810(&it->name);
+    {
+    String* h = (String*)std_basic_string_char_char_traits_char_c_str(&it->name);
+    mgr = D_004FFC04;
+    cGameFrontEnd_PushMessageBox(mgr, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(it, 0x51, h, 0, 0, 0), it, 0x13);
+    }
+#elif REGION_KOR
     KOR_00423440(&it->name);
     {
         String* h = (String*)std_basic_string_char_char_traits_char_c_str(&it->name);
@@ -276,8 +323,30 @@ void GuiNetAgencyCell_UpdateCellMessage(Obj2AF230* o)
     p = cDME_GetLobby();
     if (p) {
         char* text = SFOLobby_CellGetMessage(p);
+#if REGION_KOR
+        String s;
+        String* ps = &s;
+        std_basic_string_char_char_traits_char_ctor_charP(ps, (String*)(text ? text : D_004ABCD0));
+        if (o->target) {
+            KOR_00423440(&s);
+            GuiTextWidget_SetText(o->target, (const char*)std_basic_string_char_char_traits_char_c_str(&s), 0);
+        }
+        String_Dtor(&s, 0);
+#else
+#if REGION_PAL
+        String tmp;
+        String* tp = &tmp;
+        std_basic_string_char_char_traits_char_ctor_charP(tp, (String*)(text ? text : D_004ABCD0));
+        if (o->target) {
+            func_pal_0041F810(&tmp);
+            GuiTextWidget_SetText(o->target, std_basic_string_char_char_traits_char_c_str(&tmp), 0);
+        }
+        String_Dtor(&tmp, 0);
+#else
         if (o->target)
             GuiTextWidget_SetText(o->target, text ? text : D_004ABCD0, 0);
+#endif
+#endif
     }
 }
 static inline void merge_flush_func_002AF230(void) {} /* merge_units */
@@ -287,10 +356,33 @@ static inline void merge_flush_func_002AF230(void) {} /* merge_units */
 /* merge_units: begin func_002AF2A0 */
 #pragma push /* merge_units */
 typedef struct Obj2AF { char pad[0x160]; void* target; } Obj2AF;
+#if REGION_KOR
+extern void GuiMissionLobbyScreen_onAdvanceTime(Obj2AF* o, float dt);
+#else
+#if REGION_PAL
+extern void GuiMissionLobbyScreen_onAdvanceTime(Obj2AF* o, float dt);
+#else
 extern void GuiMissionLobbyScreen_onAdvanceTime(Obj2AF* o);
+#endif
+#endif
 
 
 /* Refreshes the object and forwards the current text (or a default) to its target. */
+#if REGION_KOR
+void GuiNetAgencyCell_onAdvanceTime(Obj2AF* o, float dt)
+{
+    GuiNetAgencyCell_UpdateCellMessage((Obj2AF230*)o);
+    GuiMissionLobbyScreen_onAdvanceTime(o, dt);
+}
+#else
+#if REGION_PAL
+/* PAL: the message update moved into GuiNetAgencyCell_UpdateCellMessage. */
+void GuiNetAgencyCell_onAdvanceTime(Obj2AF* o, float dt)
+{
+    GuiNetAgencyCell_UpdateCellMessage((Obj2AF230*)o);
+    GuiMissionLobbyScreen_onAdvanceTime(o, dt);
+}
+#else
 void GuiNetAgencyCell_onAdvanceTime(Obj2AF* o)
 {
     void* p;
@@ -302,6 +394,8 @@ void GuiNetAgencyCell_onAdvanceTime(Obj2AF* o)
             GuiTextWidget_SetText(o->target, text ? text : D_004ABCD0, 0);
     }
 }
+#endif
+#endif
 static inline void merge_flush_func_002AF2A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002AF2A0 */

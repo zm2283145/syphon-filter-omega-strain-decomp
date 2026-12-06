@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002CC0B0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -105,6 +106,10 @@ void cJoystick_Poll(void*);
 void* Gui_Canvas(void);
 void GuiCanvas_ProcessInput_void(void*);
 void GuiWidget_SendChildrenMessage(void*, int, int, int);
+#if REGION_PAL
+char* nGlobalization_GetString_charP(char*);
+void func_pal_002A8630(struct ObjCC260*, char*);
+#endif
 
 void cGameFrontEnd_LobbyCallback(int arg0, int arg1)
 {
@@ -122,13 +127,24 @@ void cGameFrontEnd_LobbyCallback(int arg0, int arg1)
     } else if (arg0 == 1) {
         cJoystick_Poll(D_0055A300);
         GuiCanvas_ProcessInput_void(Gui_Canvas());
+#if REGION_PAL
+        if (arg1) {
+            char* s = nGlobalization_GetString_charP((char*)arg1);
+            if (s) func_pal_002A8630(D_004FFC04, s);
+        }
+#endif
         if (D_004FFC04->b310 == 0) {
             cGameFrontEnd_NextFrame(D_004FFC04);
             cGameFrontEnd_Render(D_004FFC04);
         }
     } else if (arg0 == 2) {
+#if REGION_PAL
+        if (arg1 == 2 || arg1 == 3) {
+            GuiWidget_SendChildrenMessage(Gui_Canvas(), arg1 == 2 ? 0x2001 : 0x2002, 0, 0);
+#else
         if (arg1 == 2) {
             GuiWidget_SendChildrenMessage(Gui_Canvas(), 0x2001, 0, 0);
+#endif
             if (D_004FFC04->b310 == 0) {
                 for (i = 0; i < 3; i++) {
                     cGameFrontEnd_NextFrame(D_004FFC04);
@@ -136,8 +152,15 @@ void cGameFrontEnd_LobbyCallback(int arg0, int arg1)
                 }
             }
         }
+#if REGION_PAL
+        else if (arg1 == 5) {
+            GuiWidget_SendChildrenMessage(Gui_Canvas(), 0x2003, 0, 0);
+        } else if (arg1 == 4) {
+            GuiWidget_SendChildrenMessage(Gui_Canvas(), 0x2005, 0, 0);
+        }
+#endif
     } else if (arg0 == 3) {
-        GuiWidget_SendChildrenMessage(Gui_Canvas(), 0x2002, arg1, 0);
+        GuiWidget_SendChildrenMessage(Gui_Canvas(), REGION_SEL(0x2002, 0x2004), arg1, 0);
     }
     g_DebugTriangle = 0;
 }
@@ -160,16 +183,56 @@ extern void SFOLevels_SetupMissionInfo(void);
 extern char* cSFOini_GetKeyValue(char* key);
 extern void cGameFrontEnd_InitGui(ObjC3E0* o, int a);
 extern HudC3E0* GetMachine(void);
+#if REGION_KOR
+typedef struct KStr_2CC3E0 { char pad[0x10]; } KStr_2CC3E0;
+extern void std_basic_string_char_char_traits_char_ctor_charP(KStr_2CC3E0* s, char* text);
+extern char* std_basic_string_char_char_traits_char_c_str(KStr_2CC3E0* s);
+extern void String_Dtor(KStr_2CC3E0* s, int flags);
+extern void KOR_004229E0(KStr_2CC3E0* s);
+#endif
+#if REGION_PAL
+typedef struct StrC3E0 { int a[4]; } StrC3E0;
+extern void std_basic_string_char_char_traits_char_ctor_charP(StrC3E0*, char*);
+extern char* std_basic_string_char_char_traits_char_c_str(StrC3E0*);
+extern void String_Dtor(StrC3E0*, int);
+extern void func_pal_0041ED90(StrC3E0*);
+#endif
 void cGameFrontEnd_Init(ObjC3E0* o)
 {
     if ((*(unsigned char*)dat_0048C248)) {
         char* s;
+#if REGION_KOR
+        o->b2C = 0;
+        SFOLevels_SetupMissionInfo();
+        s = cSFOini_GetKeyValue(D_004ACFA8);
+        if (s) {
+            KStr_2CC3E0 str;
+            std_basic_string_char_char_traits_char_ctor_charP(&str, s);
+            KOR_004229E0(&str);
+            strncpy(o->name, std_basic_string_char_char_traits_char_c_str(&str), 0x40);
+            String_Dtor(&str, 0);
+        }
+#else
+#if REGION_PAL
+        o->b2C = 0;
+        SFOLevels_SetupMissionInfo();
+        s = cSFOini_GetKeyValue(D_004ACFA8);
+        if (s) {
+            StrC3E0 t;
+            std_basic_string_char_char_traits_char_ctor_charP(&t, s);
+            func_pal_0041ED90(&t);
+            strncpy(o->name, std_basic_string_char_char_traits_char_c_str(&t), 0x40);
+            String_Dtor(&t, 0);
+        }
+#else
         cGameOptions_Load(g_OptionsRecord);
         o->b2C = 0;
         SFOLevels_SetupMissionInfo();
         s = cSFOini_GetKeyValue(D_004ACFA8);
         if (s)
             strncpy(o->name, s, 0x40);
+#endif
+#endif
         (*(unsigned char*)dat_0048C248) = 0;
     }
     cGameFrontEnd_InitGui(o, 0);
@@ -314,7 +377,12 @@ typedef struct ObjC5A0 {
     char name26C[0x40];
     char name2AC[0x40];
     unsigned char b2EC;
+#if REGION_PAL
+    unsigned char b2ED, b2EE;
+    char p2EF[1];
+#else
     char p2ED[3];
+#endif
     int i2F0, i2F4, i2F8;
     char list2FC[0xC];
     int i308, i30C;
@@ -368,6 +436,14 @@ ObjC5A0* cGameFrontEnd_ctor(ObjC5A0* o)
     o->b265 = 0;
     o->i268 = 0;
     o->b2EC = 0;
+#if REGION_KOR
+    ((unsigned char*)o->p2ED)[0] = 0;
+    ((unsigned char*)o->p2ED)[1] = 1;
+#endif
+#if REGION_PAL
+    o->b2ED = 0;
+    o->b2EE = 1;
+#endif
     o->i2F0 = 0;
     o->i2F4 = 0;
     o->i2F8 = 0;

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001871C0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -138,6 +139,10 @@ extern int FireDmgToIgnite;
 extern int D_0048A2C0;
 extern int g_Hud;
 extern char D_0049D8F0[];
+#if REGION_PAL
+extern char D_pal_004A4A90[];
+char* nGlobalization_GetString_charP(char*);
+#endif
 extern char D_004D9180[], D_004DAE30[], D_004DCC30[], D_004DCD70[], D_004E01E0[], D_004E0840[], D_004E08A0[];
 extern char g_LosCheckService[], D_004EF0B0[], D_004EF250[], D_004EF730[], D_004EFF50[], D_004F0290[], D_004F05D0[], D_004F0910[];
 extern char g_ScriptAIUnconsciousMsgKey[], g_Game[], g_LosRequestMsgClass[], g_ActorActionMsgClass[];
@@ -268,7 +273,14 @@ int cHuman_ReceiveDamage(Actor* self, float dmg, Actor* src, unsigned char loc, 
             if (type != 9) self->armorHP = (int)((float)self->armorHP - armorDmg);
             snd2 = D_004EF730;
             if (IsHuman(src) && !IsHuman(self))
-                cHud_SetCallout(5.0f, g_Hud, &self->serial, D_0049D8F0, -1, 0.0f, 0, 0);
+                {
+#if REGION_PAL
+                    int h = g_Hud; const int* sr = &self->serial;
+                    cHud_SetCallout(5.0f, h, sr, nGlobalization_GetString_charP(D_pal_004A4A90), -1, 0.0f, 0, 0);
+#else
+                    cHud_SetCallout(5.0f, g_Hud, &self->serial, D_0049D8F0, -1, 0.0f, 0, 0);
+#endif
+                }
         }
         arm -= BodyPenetrationResistance;
     } else {

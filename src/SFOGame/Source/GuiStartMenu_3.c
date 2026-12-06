@@ -71,7 +71,7 @@ extern "C" void GuiArrayWidget_SetColumnWidth(Menu* self, int column, int width)
 extern "C" void GuiTextArrayWidget_SetFont(Menu* self, const char* name);
 extern "C" void GuiTextArrayWidget_SetTextFormat(Menu* self, int value);
 extern "C" void GuiWeaponStats_SetWeaponStats(Menu* self, int index);
-#if REGION_KOR
+#if REGION_PAL || REGION_KOR
 extern "C" unsigned char Loc_GetLanguage(void);
 #endif
 
@@ -80,7 +80,7 @@ extern "C" void GuiWeaponStats_onAdd(Menu* self)
 {
     GuiTextArrayWidget_onAdd(self);
     self->Method5C(2, 4);
-#if REGION_KOR
+#if REGION_PAL || REGION_KOR
     if (Loc_GetLanguage() == 2)
         GuiArrayWidget_SetColumnWidth(self, 0, 0xAA);
     else
@@ -481,7 +481,7 @@ char* nGlobalization_GetString_charP(char* key);
 #endif /* merge_units */
 #define nGlobalization_GetString_charP(a0) (nGlobalization_GetString_charP((a0))) /* merge_units */
 
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, Self_4562E0* d, int e REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, Self_4562E0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 #if 0 /* merge_units */
 void* Gui_Manager(void);
 #endif /* merge_units */
@@ -584,7 +584,7 @@ extern "C" void GuiStartMenu_ActivateOption(Self_4562E0* self, int which)
             char* t = nGlobalization_GetString_charP(D_004C1C18);
             char* m = nGlobalization_GetString_charP(D_004C1C28);
             if (t && m) {
-                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, t, m, self, 0 REGION_KARG(0));
+                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, t, m, self, 0 REGION_PAL_ARG(0) REGION_KARG(0));
             }
         }
         break;

@@ -40,7 +40,7 @@ extern "C" {
     char*strncpy(char*, const char*, unsigned int);
     int AgentFile_DecodeName(const char*,char*,int*,int);
     int AgentFile_EncodeName(const char*, char*, int, unsigned int);
-    int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, void*, int REGION_KARG(int));
+    int cGameFrontEnd_PushMessageBox(void*, int, char*, char*, void*, int REGION_PAL_ARG(int) REGION_KARG(int));
     void cGameFrontEnd_PopMessageBox(void*,int);
     char*nGlobalization_GetString_charP(const char*);
     void GuiTextWidget_SetText(void*,const char*,int);
@@ -92,7 +92,7 @@ extern "C" void GuiAgentDirectoryWidget_UpdateNameList(GuiSaveAgentWidget*self) 
                         if(!popup) {
                             g_CardWaitPollFn=tempCallback;
                             popup=1;
-                            popupId=cGameFrontEnd_PushMessageBox(D_004FFC04,0,D_004A9D80,D_004A9D90,self,0 REGION_KARG(0));
+                            popupId=cGameFrontEnd_PushMessageBox(D_004FFC04,0,D_004A9D80,D_004A9D90,self,0 REGION_PAL_ARG(0) REGION_KARG(0));
                         }
                         char*ext=strchr(AO_DATA(files)[i],'.');
                         strncpy(oldname,AO_DATA(files)[i],ext-AO_DATA(files)[i]);

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_004143D0 */
 #pragma push /* merge_units */
 /*
@@ -38,6 +39,43 @@ static inline void merge_flush_func_004143D0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
 
+#if REGION_PAL
+/* PAL: the string assignment is an out-of-line function that inlines
+ * replace(0, size(), str) down to do_replace(begin, end, str.begin, str.end). */
+typedef struct PalAlloc414410 { char tag; } PalAlloc414410;
+extern "C" ShortStr* std_basic_string_char_char_traits_char_do_replace(ShortStr* self, unsigned int pos, unsigned int n,
+                                   const char* first, const char* last, PalAlloc414410 alloc);
+extern "C" ShortStr* func_pal_002A2DC0(ShortStr* self, const ShortStr* src);
+
+extern "C" void std_fill_n_cString_int_fill_n(ShortStr* first, unsigned int n, const ShortStr* value)
+{
+    for (; n != 0; --n, ++first) {
+        func_pal_002A2DC0(first, value);
+    }
+}
+
+extern "C" ShortStr* func_pal_002A2DC0(ShortStr* self, const ShortStr* src)
+{
+    bool selfLong = ShortStr_IsLong(self);
+    if (!selfLong && !ShortStr_IsLong(src)) {
+        *self = *src;
+    } else {
+        PalAlloc414410 alloc;
+        unsigned int len = selfLong ? self->u.l.length : ShortStr_ShortLen(self);
+        const char* data;
+        unsigned int n;
+        if (!ShortStr_IsLong(src)) {
+            data = src->u.s.buf;
+            n = ShortStr_ShortLen(src);
+        } else {
+            data = src->u.l.data;
+            n = src->u.l.length;
+        }
+        self = std_basic_string_char_char_traits_char_do_replace(self, 0, len, data, data + n, alloc);
+    }
+    return self;
+}
+#else
 static inline void Assign414410(ShortStr* self, const ShortStr* src)
 {
     bool selfLong = ShortStr_IsLong(self);
@@ -54,6 +92,7 @@ extern "C" void std_fill_n_cString_int_fill_n(ShortStr* first, unsigned int n, c
         Assign414410(first, value);
     }
 }
+#endif
 static inline void merge_flush_func_00414410(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_fill_n_cString_int_fill_n */
@@ -62,6 +101,19 @@ static inline void merge_flush_func_00414410(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
+#if REGION_PAL
+extern "C" ShortStr* func_pal_002A2DC0(ShortStr* self, const ShortStr* src);
+
+extern "C" ShortStr* std_copy_backward_cString_copy_backward(ShortStr* first, ShortStr* last, ShortStr* result)
+{
+    while (first < last) {
+        --last;
+        --result;
+        func_pal_002A2DC0(result, last);
+    }
+    return result;
+}
+#else
 static inline void Assign4144D0(ShortStr* self, const ShortStr* src)
 {
     bool selfLong = ShortStr_IsLong(self);
@@ -79,6 +131,7 @@ extern "C" ShortStr* std_copy_backward_cString_copy_backward(ShortStr* first, Sh
     }
     return result;
 }
+#endif
 static inline void merge_flush_func_004144D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004144D0 */

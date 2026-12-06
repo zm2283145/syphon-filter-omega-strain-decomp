@@ -394,7 +394,14 @@ Obj* cInfoBar_ctor(Obj* o, Sub* s, int v)
     o->x512 = 0;
     o->x511 = 0;
     o->x510 = 0;
+#if REGION_KOR
+    o->pairs[0].e[0].flag = 0; o->pairs[0].e[1].flag = 0;
+    o->pairs[1].e[0].flag = 0; o->pairs[1].e[1].flag = 0;
+    o->pairs[2].e[0].flag = 0; o->pairs[2].e[1].flag = 0;
+    o->pairs[3].e[0].flag = 0; o->pairs[3].e[1].flag = 0;
+#else
     { Pair* p; for (i = 0, p = o->pairs; i < 4; i++, p++) { p->e[0].flag = 0; p->e[1].flag = 0; } }
+#endif
     return o;
 }
 #undef cTextArea_SetText /* merge_units */

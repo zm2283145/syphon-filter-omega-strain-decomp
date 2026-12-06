@@ -299,6 +299,11 @@ static inline void merge_flush_func_003A65F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Load or unload the IRX modules of the sound/pad subsystems. */
 extern int LibInit_LoadIrxModule(const char* path, int argc, const char* argv, int flag);
+#if REGION_PAL
+/* PAL links a newer ezNetCnf at different addresses. */
+#define ezNetCnfInit func_pal_00362B48
+#define ezNetCnfExit func_pal_00362C68
+#endif
 extern void ezNetCnfInit(void);
 extern void ezNetCtlInit(void);
 extern void ezNetCnfExit(void);
@@ -363,7 +368,17 @@ int Iop_LoadNetModules(int arg0) {
         if (D_004934B0 != 0) {
             LibInit_LoadIrxModule("INET.IRX", 0xA, "mem=100KB", 1);
             D_0053BBA0 = LibInit_LoadIrxModule("NETCNF.IRX", 0x58, "icon=cdrom0:\\GAMEDATA\\NETWORK\\SYS_NET.ICO;1\0iconsys=cdrom0:\\GAMEDATA\\NETWORK\\ICON.SYS;1", 1);
+#if REGION_PAL
+            if (D_0053BBA0 < 0) {
+                return 0;
+            }
+#endif
             D_0053BBA8 = LibInit_LoadIrxModule("NETCNFIF.IRX", 0, NULL, 1);
+#if REGION_PAL
+            if (D_0053BBA8 < 0) {
+                return 0;
+            }
+#endif
             sceNetcnfifInit();
             sceNetcnfifCreateMc2Thread(1);
             D_004934A0 = 1;

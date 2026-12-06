@@ -13,9 +13,9 @@ struct Screen { char pad0[0x88]; int unk88; char pad8C[0xC]; int unk98; char pad
 extern "C" {
     int cGameSystem_GetAgentData(void*,int);
     void cGameFrontEnd_PopMessageBox(int,int);
-    int cGameFrontEnd_PushMessageBox(int,int,char*,int,Screen* = 0,int = 0 REGION_KARG(int = 0));
+    int cGameFrontEnd_PushMessageBox(int,int,char*,int,Screen* = 0,int = 0 REGION_PAL_ARG(int = 0) REGION_KARG(int = 0));
     int Gui_Manager();
-    void GuiKeyboard_Display(int,int,char*,Screen*,int REGION_KARG(int),int,int);
+    void GuiKeyboard_Display(int,int,char*,Screen*,int REGION_KARG(int),int REGION_PAL_ARG(int),int);
     void GuiLobbyScreen_PushLobbyScreen(Screen*,int);
     void GuiLobbyScreen_CellInviteAgent(Screen*,int,char*);
     int GuiLobbyScreen_GetLobbyString(Screen*,int,char*,char*,int = 0,int = 0);
@@ -55,14 +55,14 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
         if (arg1 == temp_s4->unk168) {
             int temp_v0 = GuiManager_OpenGui(Gui_Manager(), D_004ABCD8, D_004ABCE8);
             if (temp_v0 != 0) {
-                GuiKeyboard_Display(temp_v0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x49, 0, 0), D_004ABCD0, temp_s4, 15 REGION_KARG(0x20), REGION_KSEL(16, 0x11), 0);
+                GuiKeyboard_Display(temp_v0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x49, 0, 0), D_004ABCD0, temp_s4, 15 REGION_PAL_ARG(32) REGION_KARG(0x20), REGION_KSEL(REGION_SEL(16, 17), 0x11), 0);
             }
             return 1;
         }
         if (arg1 == temp_s4->unk16C) {
             int temp_v0_2 = GuiManager_OpenGui(Gui_Manager(), D_004ABCD8, D_004ABCE8);
             if (temp_v0_2 != 0) {
-                GuiKeyboard_Display(temp_v0_2, GuiLobbyScreen_GetLobbyString(temp_s4, 0x41, 0, 0), D_004ABCD0, temp_s4, 40 REGION_KARG(0xC8), REGION_KSEL(14, 0xF), 0);
+                GuiKeyboard_Display(temp_v0_2, GuiLobbyScreen_GetLobbyString(temp_s4, 0x41, 0, 0), D_004ABCD0, temp_s4, 40 REGION_PAL_ARG(200) REGION_KARG(0xC8), REGION_KSEL(REGION_SEL(14, 15), 0xF), 0);
             }
             return 1;
         }

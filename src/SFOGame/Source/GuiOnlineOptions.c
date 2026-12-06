@@ -102,7 +102,7 @@ typedef struct S { char pad[0x98]; int f98; } S;
 extern Ui* D_004FFC04;
 extern char D_004AB808[];
 extern int GuiLobbyScreen_GetLobbyString(S* self, int a, int b, int c, int d, int e);
-extern void cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S* d, int e REGION_KARG(int));
+extern void cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str* s, int c);
 extern int std_basic_string_char_char_traits_char_c_str(Str* s);
 extern void* String_Dtor(void* s, short flags);
@@ -135,8 +135,24 @@ void GuiOnlineOptions_ExitScreen(S* self, int flag, int ask)
     }
 }
 #else
-void GuiOnlineOptions_ExitScreen(S* self, int flag)
+void GuiOnlineOptions_ExitScreen(S* self, int flag REGION_PAL_ARG(int quit))
 {
+#if REGION_PAL
+    if (flag && self->f98 == -1) {
+        Str a;
+        Str b;
+        if (quit) {
+            std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0xE, 0, 0, 0, 0));
+            cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004AB808, std_basic_string_char_char_traits_char_c_str(&a), self, 0x21, 0);
+            String_Dtor(&a, 0);
+        } else {
+            std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, 0x74, 0, 0, 0, 0));
+            cGameFrontEnd_PushMessageBox(D_004FFC04, 2, D_004AB808, std_basic_string_char_char_traits_char_c_str(&b), 0, 0, 0);
+            String_Dtor(&b, 0);
+        }
+        return;
+    }
+#else
     if (flag && self->f98 == -1) {
         Str a;
         Str b;
@@ -144,12 +160,14 @@ void GuiOnlineOptions_ExitScreen(S* self, int flag)
         std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0x73, 0, 0, 0, 0));
         std_basic_string_char_char_traits_char_ctor_charP(&b, GuiLobbyScreen_GetLobbyString(self, 0x74, 0, 0, 0, 0));
         t = std_basic_string_char_char_traits_char_c_str(&b);
-        cGameFrontEnd_PushMessageBox(D_004FFC04, 2, (char*)std_basic_string_char_char_traits_char_c_str(&a), t, 0, 0 REGION_KARG(0));
+        cGameFrontEnd_PushMessageBox(D_004FFC04, 2, (char*)std_basic_string_char_char_traits_char_c_str(&a), t, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
         String_Dtor(&b, 0);
         String_Dtor(&a, 0);
-    } else if (!GuiLobbyScreen_PushLobbyScreen(self, D_004FFC04->f268)) {
+    } else
+#endif
+    if (!GuiLobbyScreen_PushLobbyScreen(self, D_004FFC04->f268)) {
         Ui* ui = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(ui, 2, D_004AB808, GuiLobbyScreen_GetLobbyString(self, 0x71, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
+        cGameFrontEnd_PushMessageBox(ui, 2, D_004AB808, GuiLobbyScreen_GetLobbyString(self, 0x71, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
         D_004FFC04->f268 = 1;
     }
 }

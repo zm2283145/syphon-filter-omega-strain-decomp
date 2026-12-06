@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* headers shared by the blocks below */
 #include "types.h"
 #include "vslot_pad.h"
@@ -25,6 +26,10 @@ extern unsigned char g_IsMultiplayer;
 extern unsigned char D_005721C0;
 extern char g_Game[];
 extern char D_004DAE10[];
+#if REGION_PAL
+extern int String_CompareNoCase(const char* s1, const char* s2);
+extern char D_pal_004A6670[]; /* "3_3_3" */
+#endif
 #if 0 /* merge_units */
 extern void SoundMsg_WrapAction(E2SoundMsg*, E2SoundReq*);
 #endif /* merge_units */
@@ -49,7 +54,12 @@ void Voice_PlayQuip(char* name, int arg) {
     E2SoundReq req;
     E2SoundMsg msg;
     int ok;
+#if REGION_PAL
     if (name == 0 || *name == 0) return;
+    if (String_CompareNoCase(name, D_pal_004A6670) == 0) return;
+#else
+    if (name == 0 || *name == 0) return;
+#endif
     cSndFx_ctor_int_charP_cGOBJP_int(&req, 4, name, 0, arg);
     req.play = 1;
     ok = g_IsMultiplayer ? D_005721C0 : 1;

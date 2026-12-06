@@ -668,9 +668,14 @@ void Net_CleanupGame(void) {
 }
 
 /* Clears the session flags and ids back to their defaults. */
+#if REGION_PAL
+extern unsigned char D_pal_0057D440;
+#endif
 void cDME_ExitGame(void) {
     D_005721D8 = 0;
-#if REGION_KOR
+#if REGION_PAL
+    D_pal_0057D440 = 0;
+#elif REGION_KOR
     KOR_0058F900 = 0;
 #else
     D_005723B8 = 0;
@@ -679,7 +684,7 @@ void cDME_ExitGame(void) {
     D_00494180 = 4;
     D_00494178 = -1;
     D_00494198 = -1;
-#if REGION_KOR
+#if REGION_PAL || REGION_KOR
     D_005723B8 = 0;
 #endif
     D_005721C0 = 0;

@@ -281,6 +281,17 @@ extern "C" void cAirTaser_UpdateShock(HeldItem* s, float dt)
         if (!s->bBC) {
             if (!(s->xB4 <= D_0048B120)) {
                 void* preset = Handle_Get(s)->x3260 == 1 ? D_004F1610 : D_004F1610;
+#if REGION_PAL
+                HSnd a;
+                cPlaySoundMsg_ctor_cSndFxR(&a, preset, Handle_Get(s));
+                a.flag = 1;
+                QueueMessage_cMessageR_cSystemP_int(&a, g_Game, 0);
+                s->bBC = 1;
+                a.vt = D_004DAE30;
+                cFileMan_dtor(&a.s114, -1);
+                cFileMan_dtor(&a.s78, -1);
+                cMessage_dtor(&a, 0);
+#else
                 HSnd a;
                 HSnd b;
                 cPlaySoundMsg_ctor_cSndFxR(&a, preset, Handle_Get(s));
@@ -304,6 +315,7 @@ extern "C" void cAirTaser_UpdateShock(HeldItem* s, float dt)
                 cFileMan_dtor(&a.s114, -1);
                 cFileMan_dtor(&a.s78, -1);
                 cMessage_dtor(&a, 0);
+#endif
             } else if (!(s->xB4 <= D_0048B118)) {
                 s->bBD = 1;
             }

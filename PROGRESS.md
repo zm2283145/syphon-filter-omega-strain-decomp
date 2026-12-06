@@ -1,6 +1,16 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-05, Korean-specific matching round 6)
+## Latest verified snapshot (2026-12-06, PAL round 2 and Korean round 7)
+
+**440** PAL-different functions now match the PAL build (SCES-52033), up from
+213, and **503** Korean-different functions match the Korean build
+(SCKA-20032), up from 450. Overlapping region edits are combined with nested
+`REGION_SEL`/`REGION_KSEL` guards. The US build is unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match, 4,133 units. See
+`docs/region_pal_matching.md` and `docs/region_kor_matching.md`.
+
+## Previous verified snapshot (2026-12-05, Korean-specific matching round 6)
 
 **450** Korean-different functions now match the Korean build (SCKA-20032),
 up from 375. PAL stays at 213. The US build is unchanged: retail SHA-256

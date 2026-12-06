@@ -12,6 +12,8 @@
  *
  *   REGION_SEL(us, pal)  the US or the PAL value of an expression (offset, line, size, ...)
  *   REGION_PAL           1 in the PAL build, 0 otherwise (for #if blocks)
+ *   REGION_PAL_ARG(x)    ", x" in the PAL build, nothing otherwise: a PAL-only trailing
+ *                        argument or parameter, e.g. f(a, b REGION_PAL_ARG(0))
  */
 
 #define REGION_US_ID  0
@@ -21,10 +23,12 @@
 #define REGION REGION_PAL_ID
 #define REGION_PAL 1
 #define REGION_SEL(us, pal) (pal)
+#define REGION_PAL_ARG(x) , x
 #else
 #define REGION REGION_US_ID
 #define REGION_PAL 0
 #define REGION_SEL(us, pal) (us)
+#define REGION_PAL_ARG(x)
 #endif
 
 /*

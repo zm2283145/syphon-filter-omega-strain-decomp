@@ -392,25 +392,25 @@ signed char SFOLobby_GetErrorDetails(E452* e, char* buf) {
     case 45: s = "ERROR_DNSLOOKUP_FAILED"; break;
     case 46: s = "ERROR_REQUESTEZNET_FAILED"; break;
     case 47: s = "ERROR_CONFIGGETLIST_FAILED"; break;
-#if REGION_KOR
+#if REGION_PAL || REGION_KOR
     case 48: s = "ERROR_CONFIGGETLIST_EMPTY"; break;
 #endif
-    case REGION_KSEL(48, 49): s = "ERROR_CONFIGGETLIST_INVALID_MEMCARD"; break;
-    case REGION_KSEL(49, 50): s = "ERROR_SFOMGCL_STARTUP_FAILED"; break;
-    case REGION_KSEL(50, 51): s = "ERROR_CREATE_GAME_FAILED"; break;
-    case REGION_KSEL(51, 52): s = "ERROR_GAME_NOTFOUND"; break;
-    case REGION_KSEL(52, 53): s = "ERROR_EMPTY_LIST_SLOT"; break;
-    case REGION_KSEL(53, 54): s = "ERROR_JOINGAME_FILTER_PING"; break;
-    case REGION_KSEL(54, 55): s = "ERROR_JOINGAME_FILTER_CELL"; break;
-    case REGION_KSEL(55, 56): s = "ERROR_JOINGAME_FILTER_CONTACT"; break;
-    case REGION_KSEL(56, 57): s = "ERROR_JOINGAME_GENERAL"; break;
-    case REGION_KSEL(57, 58): s = "ERROR_JOINGAME_CLOSED"; break;
-    case REGION_KSEL(58, 59): s = "ERROR_INCORRECTPASSWORD"; break;
-    case REGION_KSEL(59, 60): s = "ERROR_ACCOUNT_NOT_FOUND"; break;
-    case REGION_KSEL(60, 61): s = "ERROR_ACCOUNT_LOGGEDIN"; break;
-    case REGION_KSEL(61, 62): s = "ERROR_ACCOUNT_ALREADY_EXISTS"; break;
-    case REGION_KSEL(62, 63): s = "ERROR_USER_CANCEL"; break;
-    case REGION_KSEL(63, 64): s = "ERROR_CELL_FULL_BUT_REVOKABLE"; break;
+    case REGION_KSEL(REGION_SEL(48, 49), 49): s = "ERROR_CONFIGGETLIST_INVALID_MEMCARD"; break;
+    case REGION_KSEL(REGION_SEL(49, 50), 50): s = "ERROR_SFOMGCL_STARTUP_FAILED"; break;
+    case REGION_KSEL(REGION_SEL(50, 51), 51): s = "ERROR_CREATE_GAME_FAILED"; break;
+    case REGION_KSEL(REGION_SEL(51, 52), 52): s = "ERROR_GAME_NOTFOUND"; break;
+    case REGION_KSEL(REGION_SEL(52, 53), 53): s = "ERROR_EMPTY_LIST_SLOT"; break;
+    case REGION_KSEL(REGION_SEL(53, 54), 54): s = "ERROR_JOINGAME_FILTER_PING"; break;
+    case REGION_KSEL(REGION_SEL(54, 55), 55): s = "ERROR_JOINGAME_FILTER_CELL"; break;
+    case REGION_KSEL(REGION_SEL(55, 56), 56): s = "ERROR_JOINGAME_FILTER_CONTACT"; break;
+    case REGION_KSEL(REGION_SEL(56, 57), 57): s = "ERROR_JOINGAME_GENERAL"; break;
+    case REGION_KSEL(REGION_SEL(57, 58), 58): s = "ERROR_JOINGAME_CLOSED"; break;
+    case REGION_KSEL(REGION_SEL(58, 59), 59): s = "ERROR_INCORRECTPASSWORD"; break;
+    case REGION_KSEL(REGION_SEL(59, 60), 60): s = "ERROR_ACCOUNT_NOT_FOUND"; break;
+    case REGION_KSEL(REGION_SEL(60, 61), 61): s = "ERROR_ACCOUNT_LOGGEDIN"; break;
+    case REGION_KSEL(REGION_SEL(61, 62), 62): s = "ERROR_ACCOUNT_ALREADY_EXISTS"; break;
+    case REGION_KSEL(REGION_SEL(62, 63), 63): s = "ERROR_USER_CANCEL"; break;
+    case REGION_KSEL(REGION_SEL(63, 64), 64): s = "ERROR_CELL_FULL_BUT_REVOKABLE"; break;
         default: s = "ERROR_UNKNOWN"; break;
         }
         sprintf(buf, "Error: %d - %s, File: %s, Line: %d", c, s, e->file, e->line);
@@ -418,7 +418,7 @@ signed char SFOLobby_GetErrorDetails(E452* e, char* buf) {
     if ((unsigned char)e->code != 5) {
         e->code = 0;
         e->file = D_004C0FB0;
-        e->line = REGION_KSEL(0x2EA, 0x302);
+        e->line = REGION_KSEL(REGION_SEL(0x2EA, 0x2FA), 0x302);
     }
     return r;
 }
@@ -750,6 +750,9 @@ extern void SFOLobby_FreeLists(S453B00*);
 
 
 extern void SFOLobbyList_ClearList(void*);
+#if REGION_KOR
+extern unsigned char KOR_005446D8;
+#endif
 
 void SFOLobby_Reset(S453B00* s, int full)
 {
@@ -779,11 +782,20 @@ void SFOLobby_Reset(S453B00* s, int full)
             if (s->f1EA8 == -1) {
                 MediusCloseBare();
                 SFOMGCL_Close_API();
+#if REGION_KOR
+                if (!KOR_005446D8)
+#endif
                 NetClose();
             }
+#if REGION_KOR
+            if (!KOR_005446D8)
+#endif
             SFOLobby_DownCtl(s);
             s->f1EA8 = 0;
         }
+#if REGION_KOR
+        if (!KOR_005446D8)
+#endif
         SFOLibInit_RequestEzNetConfig(0);
     }
     s->f180 = -1;
@@ -936,6 +948,9 @@ Game* SFOLobby_ctor(Game* self)
     self->unk2414 = 0;
     self->mode = 8;
     self->active = 1;
+#if REGION_KOR
+    *(int*)((char*)self + 0x23B0) = 0;
+#endif
     self->slots[1].flag = 1;
     SFOLobbyList_AllocList(&self->slots[1], 0x40, 0, 0xAC);
     SFOLobbyList_AllocList(&self->slots[2], 8, 0, 0x214);

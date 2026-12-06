@@ -234,7 +234,7 @@ extern char* nGlobalization_GetString_charP(char*);
 #define nGlobalization_GetString_charP(a0) ((char *)nGlobalization_GetString_charP((int)(a0))) /* merge_units */
 
 
-extern int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_KARG(int));
+extern int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 extern void cGameFrontEnd_PopMessageBox(void* ui, int p);
 extern void FrontEnd_StopSplashThread(void* ui);
 extern int Gui_Manager(void);
@@ -267,7 +267,7 @@ void GuiDossiers_ItemAction(O_49FD0* o, int idx)
             FrontEnd_StartSplashThread(D_004FFC04);
             {
                 void* ui = D_004FFC04;
-                popup = cGameFrontEnd_PushMessageBox(ui, 0, D_004BA5C8, nGlobalization_GetString_charP(D_004BA5D0), 0, 0 REGION_KARG(0));
+                popup = cGameFrontEnd_PushMessageBox(ui, 0, D_004BA5C8, nGlobalization_GetString_charP(D_004BA5D0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
             }
         }
         w = GuiManager_OpenGui(Gui_Manager(), D_004BA5E0, D_004BA5F0);

@@ -60,7 +60,7 @@ char* SFOLobby_CellGetMessage(G_002AFA80* g);
 void GuiTextWidget_SetText(W_002AFA80* w, char* s, int a);
 unsigned char SFOLobby_CellIsPlayerCellLeader(G_002AFA80* g);
 int GuiLobbyScreen_GetLobbyString(Self_002AFA80* self, int a, int b, int c, int d, int e);
-void cGameFrontEnd_PushMessageBox(void* a, int b, char* c, int d, Self_002AFA80* e, int f REGION_KARG(int));
+void cGameFrontEnd_PushMessageBox(void* a, int b, char* c, int d, Self_002AFA80* e, int f REGION_PAL_ARG(int) REGION_KARG(int));
 #if 0 /* merge_units */
 void* GuiWidget_FindChild_charP(Self_002AFA80* self, char* name);
 #endif /* merge_units */
@@ -68,6 +68,11 @@ void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */
 #define GuiWidget_FindChild_charP(a0, a1) (GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */
 
 char* nGlobalization_GetString_charP(char* key);
+#if REGION_PAL
+int func_pal_0041F810(Str_002AFA80* s);
+char* std_basic_string_char_char_traits_char_c_str(Str_002AFA80* s);
+void func_pal_002B82C0(Self_002AFA80* self);
+#endif
 }
 static inline W_002AFA80* FindAs_002AFA80(Self_002AFA80* self, char* name, char* type)
 {
@@ -94,30 +99,52 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
         if (g->f255C == 4)
             SFOLobby_MissionScreenExit(g);
         if (SFOLobby_CellScreenStart(g, (void*)cGameFrontEnd_LobbyCallback, self->fC8, self->fAC)) {
+#if REGION_PAL
+            Ag_002AFA80* ag;
+#endif
             char* n = g->name;
+#if !REGION_PAL
             G_002AFA80* g2;
+#endif
             if (n) {
+#if REGION_PAL
+                ag = cGameSystem_GetAgentData(g_Game, -1);
+                Str_002AFA80 tmp;
+                Str_002AFA80 s;
+                std_basic_string_char_char_traits_char_ctor_charP(&tmp, n);
+                func_pal_0041F810(&tmp);
+                Libc_Strcpy(ag->name, std_basic_string_char_char_traits_char_c_str(&tmp));
+                std_basic_string_char_char_traits_char_ctor_charP(&s, n);
+                std_basic_string_char_char_traits_char_assign_basicstringR(&self->s174, &s);
+                String_Dtor(&s, 0);
+                String_Dtor(&tmp, 0);
+#else
                 Str_002AFA80 s;
                 Libc_Strcpy(cGameSystem_GetAgentData(g_Game, -1)->name, n);
                 std_basic_string_char_char_traits_char_ctor_charP(&s, n);
                 std_basic_string_char_char_traits_char_assign_basicstringR(&self->s174, &s);
                 String_Dtor(&s, 0);
+#endif
             } else {
                 Str_002AFA80 s2;
                 std_basic_string_char_char_traits_char_ctor_charP(&s2, D_004ABCD0);
                 std_basic_string_char_char_traits_char_assign_basicstringR(&self->s174, &s2);
                 String_Dtor(&s2, 0);
             }
+#if REGION_PAL
+            func_pal_002B82C0(self);
+#else
             g2 = cDME_GetLobby();
             if (g2) {
                 char* t = SFOLobby_CellGetMessage(g2);
                 if (self->p160)
                     GuiTextWidget_SetText(self->p160, t ? t : D_004ABCD0, 0);
             }
+#endif
             self->b170 = SFOLobby_CellIsPlayerCellLeader(g);
         } else {
             void* ui = D_004FFC04;
-            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(self, 0x58, 0, 0, 0, 0), self, 0xF REGION_KARG(0));
+            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(self, 0x58, 0, 0, 0, 0), self, REGION_SEL(0xF, 0x10) REGION_PAL_ARG(0) REGION_KARG(0));
         }
     }
     w = FindAs_002AFA80(self, D_0048BCF0, D_004A7520);

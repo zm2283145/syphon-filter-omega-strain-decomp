@@ -10,7 +10,11 @@
 #pragma cplusplus on
 #include "types.h"
 
-struct NetImpl_441780 { char pad[0x59D]; unsigned char f59D; unsigned char f59E; char pad59F[5]; int f5A4; };
+struct NetImpl_441780 { char pad[0x59D]; unsigned char f59D; unsigned char f59E; char pad59F[5]; int f5A4;
+#if REGION_PAL
+    int f5A8;
+#endif
+};
 struct Net_441780 { NetImpl_441780* impl; };
 
 struct Obj_441780 {
@@ -29,7 +33,7 @@ extern char D_004C04B8[]; extern char D_004C04C0[]; extern char D_004C04C8[];
 extern char D_004C04D8[]; extern char D_004C0468[];
 int cGameSystem_GetAgentData(void*, int);
 char* nGlobalization_GetString_charP(char*);
-int cGameFrontEnd_PushMessageBox(int, int, char*, char*, void*, int REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(int, int, char*, char*, void*, int REGION_PAL_ARG(int) REGION_KARG(int));
 void cGameFrontEnd_PopMessageBox(int, int);
 int cAgentData_GetNumSavedBytes(int);
 int cMemCard_GetClustersNeeded(Net_441780*, int);
@@ -55,8 +59,71 @@ char* Libc_Strcat(char*, const char*);
 void Libc_Strcpy(char*, const char*);
 }
 
-static inline int ShowMsg(int mgr, int type, char* t, char* msg, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), msg, cb, x REGION_KARG(0)); }
+static inline int ShowMsg(int mgr, int type, char* t, char* msg, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), msg, cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
 
+#if REGION_PAL
+extern "C" {
+extern char D_004C0448[];
+extern unsigned char D_004FFBB8;
+extern int D_pal_004F1C30;
+int func_pal_0042F6F0(Net_441780*, int);
+}
+struct NetCb_441780 { NetImpl_441780* impl; int f4; void* cb; };
+struct VObj_441780 {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v0A(); virtual void v0B(); virtual void v0C(); virtual void v0D(); virtual void v0E();
+    virtual void v0F(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14();
+    virtual void Close(int a);
+};
+
+extern "C" int SaveAgentWidget_SpaceCheck(Obj_441780* self)
+{
+    Net_441780* net = &g_MemCard;
+    int need = 0;
+    int have;
+    int lim;
+    if (self->mode != 4 && !SaveAgentWidget_FindSlotFile(self->f50, 0, 0))
+        need = cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1));
+    have = func_pal_0042F6F0(net, need);
+    lim = net->impl->f5A4;
+    if (!net->impl->f59D || !net->impl->f59E) {
+        cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+        GuiSaveAgentWidget_HandleEvent(self);
+        return 0;
+    }
+    if (lim < have) {
+        char num[8];
+        char msg[0x108];
+        char* fmt;
+        char* p;
+        int n;
+        if (self->mode == 2 && !D_004FFBB8) {
+            ((NetCb_441780*)net)->cb = 0;
+            ((VObj_441780*)self)->Close(0);
+        } else {
+        sprintf(num, D_004C04C0, have);
+        fmt = nGlobalization_GetString_charP(D_004C04C8);
+        p = strstr(fmt, D_004C04D8);
+        n = p - fmt;
+        if (p) {
+            strncpy(msg, fmt, n);
+            msg[n] = 0;
+            Libc_Strcat(msg, num);
+            Libc_Strcat(msg, p + 4);
+        } else {
+            Libc_Strcpy(msg, fmt);
+        }
+        D_pal_004F1C30 = net->impl->f5A8;
+        cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+        self->dlg = ShowMsg(D_004FFC04, 2, D_004C0448, msg, self, 7);
+        }
+        return 0;
+    }
+    return 1;
+}
+#else
 extern "C" int SaveAgentWidget_SpaceCheck(Obj_441780* self)
 {
     Net_441780* net = &g_MemCard;
@@ -99,6 +166,7 @@ extern "C" int SaveAgentWidget_SpaceCheck(Obj_441780* self)
     }
     return 1;
 }
+#endif
 #undef SaveAgentWidget_FindSlotFile /* merge_units */
 #undef GuiSaveAgentWidget_HandleEvent /* merge_units */
 static inline void merge_flush_GuiSaveAgentWidget_441780(void) {} /* merge_units */
@@ -125,9 +193,9 @@ extern void GuiSaveAgentWidget_HandleEvent(O441*);
 
 extern void SaveAgentWidget_Prepare(O441*);
 #if 0 /* merge_units */
-extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O441*, int REGION_KARG(int));
+extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O441*, int REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
 void GuiSaveAgentWidget_StartChecks(O441* o) {
@@ -198,9 +266,52 @@ void GuiSaveAgentWidget_StartChecks(Obj_441A10*);
 void SaveCallback(void);
 }
 
-static inline int ShowDlg(int mgr, int type, char* t, char* m, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(m), cb, x REGION_KARG(0)); }
+static inline int ShowDlg(int mgr, int type, char* t, char* m, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(m), cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
 
+#if REGION_PAL
+extern "C" int D_pal_004F1C30;
+extern "C" void func_pal_00371590(Obj_441A10*);
+#endif
 extern "C" void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self)
+#if REGION_PAL
+{
+    Net_441A10* net = &g_MemCard;
+    int present;
+    int changed;
+    self->shown = 0;
+    g_MemCard.cb = (void*)SaveCallback;
+    cMemCard_FullCheck(net);
+    present = g_MemCard.impl->f59D != 0;
+    if (self->mode == 0)
+        D_pal_004F1C30 = net->impl->f5A8;
+    else if (self->mode != 4)
+        self->f50 = cGameSystem_GetAgentData(g_Game, -1)[1];
+    if (!present) {
+        if (self->mode == 2 && !D_004FFBB8) {
+            net->cb = 0;
+            self->Close(0);
+            return;
+        }
+        if (self->mode == 4) {
+            self->dlg = ShowDlg(D_004FFC04, 2, D_004C0448, D_004C04F0, self, 10);
+            return;
+        }
+        {
+            char* m = self->mode ? D_004C0500 : D_004C0510;
+            self->dlg = ShowDlg(D_004FFC04, 5, D_004C0448, m, self, 3);
+        }
+        return;
+    }
+    changed = g_MemCard.impl->f5A8 != D_pal_004F1C30;
+    D_pal_004F1C30 = g_MemCard.impl->f5A8;
+    if (changed) {
+        D_004FFBB8 = 1;
+        self->dlg = ShowDlg(D_004FFC04, 5, D_004C0448, D_004C0520, self, 5);
+    }
+    if (!changed)
+        func_pal_00371590(self);
+}
+#else
 {
     Net_441A10* net = &g_MemCard;
     if (self->mode != 0 && self->mode != 4) self->f50 = cGameSystem_GetAgentData(g_Game, -1)[1];
@@ -230,6 +341,7 @@ extern "C" void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self)
     }
     GuiSaveAgentWidget_StartChecks(self);
 }
+#endif
 #undef g_MemCard /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */
 #undef cMemCard_FullCheck /* merge_units */
@@ -356,8 +468,8 @@ void GuiSaveAgentWidget_HandleEvent(Obj_441CA0*);
 int GuiWidget_onMessage(void*, void*, int, int, void*);
 }
 
-static inline int Open1(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, t, nGlobalization_GetString_charP(key), cb, x REGION_KARG(0)); }
-static inline int Open2(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(key), cb, x REGION_KARG(0)); }
+static inline int Open1(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, t, nGlobalization_GetString_charP(key), cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
+static inline int Open2(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(key), cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
 
 extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, int sub, void* arg)
 {

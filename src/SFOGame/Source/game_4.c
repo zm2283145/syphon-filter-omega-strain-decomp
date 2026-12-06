@@ -91,9 +91,9 @@ struct World_133420 {
     unsigned char paused;
     char pad6C[0x88 - 0x6C];
 #else
-    char pad0[0x67];
+    char pad0[REGION_SEL(0x67, 0x6B)];
     unsigned char paused;
-    char pad68[0x80 - 0x68];
+    char pad68[REGION_SEL(0x80 - 0x68, 0x88 - 0x6C)];
 #endif
     void* receiver;
     EnvBlend_133420* env;
@@ -180,6 +180,9 @@ void cTremorManager_NextFrame(void* t, float dt);
 void cBackpack_Update(float dt);
 void* cSystemContainer_GetSystem(World_133420* w, char* name);
 void cGameSystem_SendAgentData(World_133420* w, int a, int b);
+#if REGION_PAL
+void func_pal_0012EF40(void* obj, float dt);
+#endif
 }
 
 static inline float Lerp(float a, float b, float t) { return a + t * (b - a); }
@@ -295,7 +298,9 @@ extern "C" int cGameSystem_NextFrame(World_133420* self)
     cDecalMan_NextFrame(self->decals, dt);
     nRumbleManager_NextFrame(dt);
     if (self->tremors) cTremorManager_NextFrame(self->tremors, dt);
-#if REGION_KOR
+#if REGION_PAL
+    func_pal_0012EF40(*(void**)((char*)self + 0x3C), dt);
+#elif REGION_KOR
     KOR_0012EF40(self->k3C, dt);
 #endif
     cBackpack_Update(dt);

@@ -13,7 +13,11 @@
 
 /* Factory: allocate, run the base constructor, set the vtable and members. */
 extern "C" { char D_004AAF38[] = "guiWidget.hh"; }
-#if REGION_KOR
+#if REGION_PAL
+extern "C" char D_pal_004B2308[]; /* "guiWidget.hh" */
+DEFINE_GUARDED_NEW_VT_INIT(GuiOnlineOfflineSelect_Create, 0x60, D_pal_004B2308, GuiWidget_ctor, D_004DD6B0,
+                           (GN_B(0x5C, 0), GN_B(0x5D, 0), GN_W(0x58, 0), GN_W(0x48, 0), GN_W(0x4C, 0), GN_W(0x50, 0), GN_W(0x54, 0)))
+#elif REGION_KOR
 DEFINE_GUARDED_NEW_VT_INIT(GuiOnlineOfflineSelect_Create, 0x60, D_004AAF38, GuiWidget_ctor, D_004DD6B0,
                            GN_B(0x5C, 0); GN_B(0x5D, 0); GN_B(0x5E, 0); GN_B(0x5F, 0); GN_W(0x58, 0);
                            GN_W(0x48, 0); GN_W(0x4C, 0); GN_W(0x50, 0); GN_W(0x54, 0))
@@ -181,7 +185,7 @@ extern unsigned char D_005064A8;
 
 extern char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d);
 extern char* nGlobalization_GetString_charP(char* key);
-extern void cGameFrontEnd_PushMessageBox(void* gui, int kind, char* title, char* text, int a, int b REGION_KARG(int));
+extern void cGameFrontEnd_PushMessageBox(void* gui, int kind, char* title, char* text, int a, int b REGION_PAL_ARG(int) REGION_KARG(int));
 extern void Net_CleanupGame(void);
 
 static inline unsigned char Nz2A0E80(int v) { return v != 0; }
@@ -191,10 +195,10 @@ void GuiMissionSetup_FailedLobbyConnect(void* self, int builtin)
     void* g;
     if (builtin) {
         g = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x59, 0, 0, 0, 0), 0, 0 REGION_KARG(0));
+        cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x59, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     } else {
         g = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, nGlobalization_GetString_charP(D_005064B8), 0, 0 REGION_KARG(0));
+        cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, nGlobalization_GetString_charP(D_005064B8), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     }
     if (Nz2A0E80(D_005064B0) == 1) Net_CleanupGame();
     D_005064A8 = 0;

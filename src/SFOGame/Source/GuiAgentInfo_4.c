@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin cSkaAnimAnchor_TreeNode_TellNeedToUpdate_2 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -330,10 +331,15 @@ typedef struct S362D00 { char pad[0x7C]; float angle; char pad80[0x4E0 - 0x80]; 
 extern void GuiWidget_onAdvanceTime(S362D00* self, float dt);
 #pragma opt_propagation off
 void GuiAgentDisplay_onAdvanceTime(S362D00* self, float dt) {
+#if !REGION_PAL
     GuiWidget_onAdvanceTime(self, dt);
+#endif
     self->angle += 3.1415927f * (dt / 30.0f) * self->speed;
     if (self->angle > 3.1415927f) self->angle -= 6.2831855f;
     else if (self->angle < -3.1415927f) self->angle += 6.2831855f;
+#if REGION_PAL
+    GuiWidget_onAdvanceTime(self, dt);
+#endif
 }
 static inline void merge_flush_func_00362D00(void) {} /* merge_units */
 #pragma pop /* merge_units */

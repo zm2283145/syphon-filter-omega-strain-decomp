@@ -170,12 +170,19 @@ typedef struct GuiOnlineConnect {
     int unk100;                     /* 0x100 */
     int unk104;                     /* 0x104 */
     int resource;                   /* 0x108: released through GuiManager_DestroyWidget */
+#if REGION_PAL
+    int palHardwareLabel;           /* PAL 0x11C */
+    int palHardwareConfig;          /* PAL 0x120 */
+#endif
     int unk10C;                     /* 0x10C */
     int unk110;                     /* 0x110 */
     int unk114;                     /* 0x114 */
     int unk118;                     /* 0x118: 4 after construction */
     int unk11C;                     /* 0x11C: -2 after construction */
     int unk120;                     /* 0x120: -2 after construction */
+#if REGION_PAL
+    int palUnk13C;                  /* PAL 0x13C: -2 after construction */
+#endif
 } GuiOnlineConnect;
 
 /* GuiMissionSetup screen (table GuiMissionSetup_vtable). */

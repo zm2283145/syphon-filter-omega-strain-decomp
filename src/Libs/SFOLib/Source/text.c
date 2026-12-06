@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003CF220 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -102,6 +103,9 @@ s32 cTextArea_Render(TextLayout *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
     s32 var_s3;
     s32 var_s2;
     s32 temp_s1_2;
+#if REGION_PAL
+    char *d;
+#endif
     s32 var_s0;
     s32 temp_a0_2;
     s32 temp_s0;
@@ -171,6 +175,28 @@ loop_16:
             } else {
                 var_s2 = 0;
                 var_s0 = 0;
+#if REGION_PAL
+                {
+                int over;
+                d = spE0;
+                goto check31;
+loop_31:
+                if(temp_v1_2==10)goto end31;
+                *d=temp_v1_2;
+                var_s2++;
+                temp_s1_2=var_s0;
+                var_s4++;
+                d++;
+                var_s0=cFont_GetStringWidth(arg0->font,spE0,var_s2);
+                over=(float)var_s0>temp_f24;
+                if(over){var_s0=temp_s1_2;goto end31;}
+check31:
+                temp_v1_2=*var_s4;
+                if(temp_v1_2!=0 && (float)var_s0<=temp_f24)goto loop_31;
+                }
+end31:
+                if (*var_s4 != 0xA) {
+#else
                 goto check31;
 loop_31:
                 if(temp_v1_2==10)goto end31;
@@ -185,6 +211,7 @@ check31:
                 if(temp_v1_2!=0 && (float)var_s0<=temp_f24)goto loop_31;
 end31:
                 if (temp_v1_2 != 0xA) {
+#endif
                     Libc_Strcpy(var_s2 + spE0, D_004BD310);
                 } else {
                     spE0[var_s2] = 0;
@@ -320,6 +347,9 @@ void TextObj_Draw(TextLayout *arg0) {
     s32 var_s3;
     s32 var_s2;
     s32 temp_s1;
+#if REGION_PAL
+    char *d;
+#endif
     s32 var_s0;
     s32 temp_a0_2;
     s32 temp_s0;
@@ -433,6 +463,20 @@ void TextObj_Draw(TextLayout *arg0) {
                     }
                     var_s2 = 0;
                     var_s0 = 0;
+#if REGION_PAL
+                    {
+                    int over;
+                    d = spC0;
+                    goto check55;
+loop_55:
+                    if(temp_v1==10)goto end55;
+                    *d=temp_v1;var_s2++;
+                    temp_s1=var_s0;var_s4++;
+                    d++;
+                    var_s0=cFont_GetStringWidth(arg0->font,spC0,var_s2);
+                    over=(float)var_s0>temp_f24;
+                    if(over){var_s0=temp_s1;goto end55;}
+#else
                     goto check55;
 loop_55:
                     if(temp_v1==10)goto end55;
@@ -440,9 +484,13 @@ loop_55:
                     temp_s1=var_s0;var_s4++;
                     var_s0=cFont_GetStringWidth(arg0->font,spC0,var_s2);
                     if(!((float)var_s0<=temp_f24)){var_s0=temp_s1;var_s2--;}
+#endif
 check55:
                     temp_v1=*var_s4;
                     if(temp_v1!=0 && (float)var_s0<=temp_f24)goto loop_55;
+#if REGION_PAL
+                    }
+#endif
 end55:
                     Libc_Strcpy(var_s2 + spC0, D_004BD310);
                     var_f23 += temp_f20_2 + (f32) var_s0;
@@ -491,6 +539,9 @@ loop_76:
                     Libc_Strncat(spC0, var_s4, var_s3);
                     var_s4 = var_s1;
                     var_f23 += (f32) var_s0;
+#if REGION_PAL
+                    var_s0 = 0;
+#endif
                     goto block_102;
                 }
                 if ((arg0->wrap != 1.0f) && (var_f23 <= temp_f20_3)) {
@@ -510,7 +561,11 @@ loop_76:
             spC0[buflen]=0;var_s4=next;var_f23+=(float)var_s7;
                 } else {
 block_102:
+#if REGION_PAL
+                    if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0) && (*var_s4 != 0)) {
+#else
                     if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0)) {
+#endif
                         if (!((var_f23 + (f32) var_s0) < temp_f21)) {
 
                         } else {
@@ -660,6 +715,9 @@ int TextObj_GetLineCount(T04C0* t)
             if (x + wd < right || (x == (float)t->x0 && t->align == 1.0f)) {
                 p = next;
                 x += wd;
+#if REGION_PAL
+                wd = 0;
+#endif
             } else if (t->align != 1.0f && x <= lim) {
                 q = p;
                 for (i = 0; i < cnt; i++) {
@@ -672,7 +730,11 @@ int TextObj_GetLineCount(T04C0* t)
             }
             if (next && *next == '\n')
                 break;
+#if REGION_PAL
+        } while (p && *p && x + wd < right);
+#else
         } while (p && x + wd < right);
+#endif
         lines++;
         x = (float)t->x0;
         if (p && *p == ' ') {

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00171EA0 */
 #pragma push /* merge_units */
 /*
@@ -208,7 +209,12 @@ static inline void merge_flush_func_001723F0(void) {} /* merge_units */
 struct EnableMsg { CMSG_HEADER; int player; } __attribute__((aligned(16)));
 struct HotMsg { CMSG_HEADER; int action; unsigned int code; int value; void* who; } __attribute__((aligned(16)));
 struct TeleportMsg { CMSG_HEADER; signed char mode; char pad25[0xB]; float matrix[16]; } __attribute__((aligned(16)));
+#if REGION_PAL
+/* PAL: the flag after the object became a byte followed by a 0x40-byte buffer. */
+struct SimpleMsg { CMSG_HEADER; int object; unsigned char unknown; char pal29[0x40]; } __attribute__((aligned(16)));
+#else
 struct SimpleMsg { CMSG_HEADER; int object; int unknown; } __attribute__((aligned(16)));
+#endif
 extern "C" {
 #if 0 /* merge_units */
 void cEnvMan_SetCurrent(int,void*);

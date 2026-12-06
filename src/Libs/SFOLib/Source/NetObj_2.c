@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003FAAA0 */
 #pragma push /* merge_units */
 /*
@@ -132,6 +133,32 @@ extern char D_004BE2B0[];
 extern char D_004BE2E0[];
 extern char D_004BE320[];
 extern char D_004BE330[];
+#if REGION_PAL
+extern char D_pal_004C7DA0[];
+extern char D_pal_004C7DB0[]; /* "MC_ALERT" (US D_004BE320 "NET_ERROR") */
+extern unsigned char D_pal_0057D440;
+extern char* nGlobalization_GetString_charP(const char*);
+#define NETOBJ_QUIT_MSG() \
+    { \
+        char* msg = nGlobalization_GetString_charP(D_pal_004C7DA0); \
+        if (!D_pal_0057D440) { \
+            D_005723B0 = 0; \
+            D_005721D8 = 1; \
+            strncpy(D_005721E0, D_pal_004C7DB0, 0x10); \
+            if (msg) strncpy(&D_005721F0, msg, 0x80); \
+            else D_005721F0 = 0; \
+            D_pal_0057D440 = 1; \
+        } \
+    }
+#else
+#define NETOBJ_QUIT_MSG() \
+    { \
+        D_005723B0 = 0; \
+        D_005721D8 = 1; \
+        strncpy(D_005721E0, D_004BE320, 0x10); \
+        D_005721F0 = 0; \
+    }
+#endif
 
 unsigned char cNetObj_SendMessage_int_int_ucharP_int_etc(int a, int b, void *c, int target, int type)
 {
@@ -174,19 +201,13 @@ unsigned char cNetObj_SendMessage_int_int_ucharP_int_etc(int a, int b, void *c, 
                     D_0055C9A0++;
                     if (D_0055C9A0 > 25) {
                         printf(D_004BE2E0);
-                        D_005723B0 = 0;
-                        D_005721D8 = 1;
-                        strncpy(D_005721E0, D_004BE320, 0x10);
-                        D_005721F0 = 0;
+                        NETOBJ_QUIT_MSG()
                     }
                 } else {
                     D_0055C9A4[target]++;
                     if (D_0055C9A4[target] > 25) {
                         printf(D_004BE330);
-                        D_005723B0 = 0;
-                        D_005721D8 = 1;
-                        strncpy(D_005721E0, D_004BE320, 0x10);
-                        D_005721F0 = 0;
+                        NETOBJ_QUIT_MSG()
                     }
                 }
             }

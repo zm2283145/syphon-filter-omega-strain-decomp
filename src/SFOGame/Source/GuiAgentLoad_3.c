@@ -54,8 +54,15 @@ void GuiAgentSave_SaveDone(int arg, int ok) {
     }
 }
 #else
+#if REGION_PAL
+void GuiAgentSave_SaveDone(int arg, int ok) {
+    void* res;
+    if (!ok)
+        return;
+#else
 void GuiAgentSave_SaveDone(int arg) {
     void* res;
+#endif
     if (D_004FFC04->altMode) {
         res = GuiManager_OpenGui(Gui_Manager(), "GuiCommandCenter", "CMDCENTR");
     } else {

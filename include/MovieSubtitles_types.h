@@ -31,14 +31,26 @@ typedef struct SubtitleBlock {
     int base;                   /* 0x60 text buffer base address */
     int unk64;                  /* 0x64 */
     int unk68;                  /* 0x68 current row */
+#if REGION_PAL
+    int palRowA3;               /* PAL blocks hold a fourth text row */
+#endif
     int unk6C;                  /* 0x6C */
     int unk70;                  /* 0x70 */
     int unk74;                  /* 0x74 */
+#if REGION_PAL
+    int palRowB3;
+#endif
     char pad78[0x80 - 0x78];
+#if REGION_PAL
+    char palPad88[8];
+#endif
     SubVec4 color;              /* 0x80 initialised to white (1,1,1,1) */
     int unk90;                  /* 0x90 */
     int unk94;                  /* 0x94 */
     int unk98;                  /* 0x98 */
+#if REGION_PAL
+    int palRowC3;
+#endif
 #endif
     int unk9C;                  /* 0x9C initialised to 0x749DC5AE */
     float unkA0;                /* 0xA0 initialised to -1.0f */

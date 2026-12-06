@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002D78C0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -28,7 +29,11 @@ unsigned char cNetPathMsg_InitNet(void)
     ok = 0;
     p = &L.v;
     p->x = -1.0f; L.v.y = -1.0f; L.v.z = -1.0f;
+#if REGION_KOR
+    *(int*)((char*)&L + 12) = -1; *(int*)((char*)&L + 8) = -1;
+#else
     IInit2D78C0((Ids2D78C0*)((char*)&L + 8));
+#endif
     err = NetRegisterMessageStart();
     if (err == 0 && cMessage_RegisterFields(&L.file) && err == 0 &&
         NetMessageField(&L.file, p, 12, 1) == 0 &&

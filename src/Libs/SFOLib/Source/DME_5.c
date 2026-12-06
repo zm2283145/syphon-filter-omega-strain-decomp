@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00429BA0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -119,6 +120,14 @@ void NetGetNetUpdateErrors(int* arr);
 int snprintf(char* s, int n, const char* fmt, ...);
 void cNetObj_Update(char* p);
 void SFOLobby_Intel(int v);
+#if REGION_PAL
+extern unsigned char D_pal_0057D440;
+extern char D_pal_0057D450[16];
+extern char D_pal_0057D460[0x80];
+extern char D_pal_004C9420[];
+extern char D_pal_004C9430[];
+extern char* nGlobalization_GetString_charP(char* key);
+#endif
 
 #pragma opt_dead_assignments off
 static inline void NetBusyEnter(void) { if (!D_005723C8) D_005723C8 = 1; }
@@ -127,6 +136,9 @@ static inline void NetBusyLeave(void) { D_005723C8 = 0; }
    pumps the network and checks for dropped connections; also updates the lobby. */
 int DME_Update(void)
 {
+#if REGION_PAL
+    int g0;
+#endif
     int obj;
     int ping; int e4; int e0; int dc;
     int g1; int g2;
@@ -149,19 +161,25 @@ int DME_Update(void)
             r = NetLevelInfoMsg_Send(&m, 0, &out, 0, 0, 0x20, buf);
             if (r > -1) {
                 int e = NetSendMessage((signed char)m.size, D_005721A8, i + 1, 2, out, r, buf);
-                if (e) printf("%s : %d SHIT - %d\n", D_004BF9B0, 0x528, e);
+                if (e) printf("%s : %d SHIT - %d\n", D_004BF9B0, REGION_SEL(0x528, 0x537), e);
             }
             D_00572428[i] = -1;
             m.vt = D_004E1180;
             cMessage_dtor(&m, 0);
         }
     }
+#if REGION_PAL
+    { int* p0 = &g0; int* p1 = &g1; }
+#else
     { int* p1 = &g1; int* p2 = &g2; } /* two unused frame slots in retail */
+#endif
     ret = 0xFFFFFF;
     if (D_005723D0) {
         if (!D_005723C8) {
             NetBusyEnter();
+#if !REGION_PAL
             NetBusyLeave();
+#endif
             if (D_005721D0 && D_00572420) D_005724E0 = 0;
             D_005724D8 = NetGetTime(&netTime) == 0 ? netTime : -1;
             if (D_005724D0) CheckBuffers();
@@ -196,19 +214,36 @@ int DME_Update(void)
                         if (k != D_005721A8) {
                             if (v != 2) D_005723B8 = 1;
                         } else if (v != 0xC) {
+#if REGION_PAL
+                            if (!D_pal_0057D440) {
+                                D_005721D8 = 1;
+                                snprintf(D_pal_0057D450, 0x10, D_pal_004C9420);
+                                snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));
+                                D_pal_0057D440 = 1;
+                            }
+#else
                             D_005721D8 = 1;
                             snprintf(D_005721E0, 0x10, "GAME_DISCONNECT");
+#endif
                         }
                     }
                 }
             }
+#if REGION_PAL
+            NetBusyLeave();
+#endif
         }
         cNetObj_Update(D_00572408);
     }
     if (D_00572528 && g_DmeLobby && g_DmeLobbyActive && !D_005723C8) {
         NetBusyEnter();
+#if REGION_PAL
+        SFOLobby_Intel(g_DmeLobby);
+        NetBusyLeave();
+#else
         NetBusyLeave();
         SFOLobby_Intel(g_DmeLobby);
+#endif
     }
     return ret;
 }
@@ -253,6 +288,15 @@ extern int D_005721A8;
 extern char D_00497540;
 extern char D_004BFA10[]; /* "Foo" */
 extern char D_004BFA18[]; /* "F_TO_JOINGAME" */
+#if REGION_PAL
+extern unsigned char D_pal_0057D440;
+extern char D_pal_0057D450[16];
+extern char D_pal_0057D460[0x80];
+extern char D_pal_004C9460[];
+extern char D_pal_004C9430[];
+extern char* nGlobalization_GetString_charP(char* key);
+extern int snprintf(char* buf, int n, const char* fmt, ...);
+#endif
 #if 0 /* merge_units */
 int ReferThreadStatus(int tid, EeThreadParam* st);
 #endif /* merge_units */
@@ -290,8 +334,17 @@ static inline void AbortJoin(void)
     NetLeave(0);
     NetDisconnect(0);
     cDME_ExitGame();
+#if REGION_PAL
+    if (!D_pal_0057D440) {
+        D_005721D8 = 1;
+        sprintf(D_pal_0057D450, D_pal_004C9460);
+        snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));
+        D_pal_0057D440 = 1;
+    }
+#else
     D_005721D8 = 1;
     sprintf(D_005721E0, D_004BFA18);
+#endif
 }
 #pragma opt_propagation off
 /* Stops the DME thread, then joins the game and polls DME_Update until the join

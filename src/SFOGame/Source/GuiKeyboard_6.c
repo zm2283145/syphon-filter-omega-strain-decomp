@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin PtrVector_IteratorCopy_32D040 */
 #pragma push /* merge_units */
 /*
@@ -67,6 +68,10 @@ typedef struct KbTable {
 
 typedef struct KbSelf {
     char p0[0x64];
+#if REGION_PAL
+    int hash;
+    char p68[4];
+#endif
     int count;
     void **widgets;
     char p6C[0x8];
@@ -88,6 +93,11 @@ extern char D_004B8CF0[];
 extern void std_vector_pod_int_resize(void *v, int n, int *fill);
 extern void GuiTextWidget_SetText(void *w, char *s, int a, int b);
 extern void GuiKeyboard_Relabel(KbSelf *self, unsigned int flags);
+#if REGION_PAL
+typedef struct KbPalPair { unsigned short a; unsigned short b; } KbPalPair;
+typedef struct KbPalSpecial { unsigned short id; KbPalPair *pairs; int count; } KbPalSpecial;
+extern int func_pal_00332A50(int h, unsigned short c);
+#endif
 
 void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
 {
@@ -142,6 +152,57 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
             }
         }
         GuiKeyboard_Relabel(self, 0);
+#if REGION_PAL
+        /* PAL layout hash; matches except s0-s3 assignment in the specials loop */
+        self->hash = 1;
+        {
+            int i2;
+            int off2;
+            int k;
+            i2 = 0;
+            if (i2 < self->tab->count) {
+                off2 = 0;
+                do {
+                    KbEntry e;
+                    unsigned short *p;
+                    e = *(KbEntry *)((char *)self->tab->items + off2);
+                    k = 0;
+                    p = (unsigned short *)&e;
+                    for (; k < 4; k++, p++)
+                        self->hash = func_pal_00332A50(self->hash, p[1]);
+                    i2++;
+                    off2 += sizeof(KbEntry);
+                } while (i2 < self->tab->count);
+            }
+            {
+                int i3;
+                int off3;
+                i3 = 0;
+                if (i3 < self->tab->pC) {
+                    off3 = 0;
+                    do {
+                        KbPalSpecial sp;
+                        sp = *(KbPalSpecial *)((char *)self->tab->p8 + off3);
+                        self->hash = func_pal_00332A50(self->hash, sp.id);
+                        k = 0;
+                        if (k < *(volatile int *)&sp.count) {
+                            off2 = 0;
+                            do {
+                                KbPalPair pr;
+                                pr = *(KbPalPair *)((char *)*(KbPalPair * volatile *)&sp.pairs + off2);
+                                self->hash = func_pal_00332A50(self->hash, pr.a);
+                                self->hash = func_pal_00332A50(self->hash, pr.b);
+                                k++;
+                                off2 += sizeof(KbPalPair);
+                            } while (k < *(volatile int *)&sp.count);
+                        }
+                        i3++;
+                        off3 += sizeof(KbPalSpecial);
+                    } while (i3 < self->tab->pC);
+                }
+            }
+        }
+#endif
     }
 }
 static inline void merge_flush_func_0032D0D0(void) {} /* merge_units */
@@ -157,7 +218,11 @@ typedef struct Widget0032D2A0 {
     char pad4[0x10];
     unsigned short flags;
     char pad16[0x32];
+#if REGION_PAL
+    int unk48, unk4C, unk50, palU54, unk54, unk58, unk5C, pal64;
+#else
     int unk48, unk4C, unk50, unk54, unk58, unk5C;
+#endif
     List0032D2A0 list60;
     List0032D2A0 list70;
     List0032D2A0 list80;
@@ -224,12 +289,18 @@ Widget0032D2A0* GuiKeyboard_ctor(Widget0032D2A0* w)
     w->unkE1 = 0;
     w->unk98 = 0;
     w->unk9C = 0;
+#if REGION_PAL
+    w->pal64 = 1;
+#endif
     w->flags &= ~0x20;
     w->unk48 = 0;
     w->unk4C = 0;
     w->unk54 = 0;
     w->unk58 = 0;
     w->unk50 = 0;
+#if REGION_PAL
+    w->palU54 = 0;
+#endif
     if (D_004926B8) {
         D_004926B8 = 0;
         D_0052AF60 = D_00491580; D_0052AF64 = 0x31;

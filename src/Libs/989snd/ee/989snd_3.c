@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003A6AD0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -14,6 +15,23 @@
 int sceSifLoadModule();                       
 int sprintf();                      
 
+#if REGION_PAL
+/* PAL: retries until the module loads, without the attempt counter. */
+int LibInit_LoadIrxModule(char *arg0, int arg1, int arg2, int arg3) {
+    int sp90[20];
+    int sp50[16];
+    int temp_v0;
+
+    sprintf(sp90, "cdrom0:\\IRX\\%s;1", arg0);
+    do {
+        temp_v0 = sceSifLoadModule(sp90, arg1, arg2);
+    } while (temp_v0 < 0);
+    if ((temp_v0 < 0) && (arg3 != 0)) {
+        sprintf(sp50, "\nUnable to Load IRX Module: %s, err: 0x%x\n", sp90, -temp_v0);
+    }
+    return temp_v0;
+}
+#else
 int LibInit_LoadIrxModule(char *arg0, int arg1, int arg2, int arg3) {
     int spF0[8];
     int spB0[16];
@@ -41,6 +59,7 @@ loop_1:
     }
     return temp_v0;
 }
+#endif
 static inline void merge_flush_func_003A6AD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A6AD0 */

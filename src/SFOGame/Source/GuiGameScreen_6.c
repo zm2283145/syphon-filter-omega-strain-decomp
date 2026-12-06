@@ -564,6 +564,25 @@ static inline T_45D710* W_Get(W_45D710* w)
 void GuiGameScreen_WeaponRestoreTransparency(O_45D710* o)
 {
     int i;
+#if REGION_KOR
+    i = 0;
+    if (0 < o->n) {
+    int** pids = &o->ids;
+    int** pvals = &o->vals;
+    do {
+        if ((*pids)[i] == -2) {
+            o->def->v = -1;
+        } else {
+            W_45D710* w = cWeaponDB_GetEntry(g_WeaponDatabase, (*pids)[i]);
+            if (w) {
+                T_45D710* t = W_Get(w);
+                if (t) t->v = (*pvals)[i];
+            }
+        }
+        i++;
+    } while (i < o->n);
+    }
+#else
     for (i = 0; i < o->n; i++) {
         if (o->ids[i] == -2) {
             o->def->v = -1;
@@ -575,6 +594,7 @@ void GuiGameScreen_WeaponRestoreTransparency(O_45D710* o)
             }
         }
     }
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0045D710(void) {}
@@ -602,6 +622,23 @@ void GuiGameScreen_WeaponSaveTransparency(O_45D710_0045D7F0* o)
 {
     int i;
     std_vector_pod_int_resize(o->vec80, o->n, &D_00497B08);
+#if REGION_KOR
+    i = 0;
+    if (0 < o->n) {
+    int** pids = &o->ids;
+    int** pvals = &o->vals;
+    do {
+        if ((*pids)[i] != -2) {
+            W_45D710* w = cWeaponDB_GetEntry(g_WeaponDatabase, (*pids)[i]);
+            if (w) {
+                T_45D710* t = W_Get(w);
+                if (t) (*pvals)[i] = t->v;
+            }
+        }
+        i++;
+    } while (i < o->n);
+    }
+#else
     for (i = 0; i < o->n; i++) {
         if (o->ids[i] != -2) {
             W_45D710* w = cWeaponDB_GetEntry(g_WeaponDatabase, o->ids[i]);
@@ -611,6 +648,7 @@ void GuiGameScreen_WeaponSaveTransparency(O_45D710_0045D7F0* o)
             }
         }
     }
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0045D7F0(void) {}

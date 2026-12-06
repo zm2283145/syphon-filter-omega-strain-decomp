@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0041A8F0 */
 #pragma push /* merge_units */
 typedef struct V4_A8F0 { float x, y, z, w; } V4_A8F0;
@@ -48,18 +49,26 @@ typedef struct SsoString {
 typedef struct TextBox { char pad[0x48]; SsoString text; char pad2[0x24]; void* view; char pad3[4]; unsigned char active; char pad4[0xB]; int mode; } TextBox;
 extern void GuiTextWidget_UpdateText(TextBox* t);
 extern void MaskTextArea(void* view, int len);
+#if REGION_KOR
+extern int KOR_00441A60(char* s);
+extern char* std_basic_string_char_char_traits_char_c_str(void* s);
+#endif
 extern void GuiTextEditWidget_SetCursorPos(TextBox* t, int mode);
 /* Refreshes the text box, updating the view with the text length when active. */
 void GuiTextEditWidget_UpdateText(TextBox* t)
 {
     GuiTextWidget_UpdateText(t);
     if (t->active) {
+#if REGION_KOR
+        MaskTextArea(t->view, KOR_00441A60(std_basic_string_char_char_traits_char_c_str(&t->text)));
+#else
         int len;
         if (!(t->text.h.flags & 1))
             len = (unsigned char)t->text.h.s.shortLen;
         else
             len = t->text.longLen;
         MaskTextArea(t->view, len);
+#endif
     }
     GuiTextEditWidget_SetCursorPos(t, t->mode);
 }
@@ -100,6 +109,10 @@ struct G_AA80 { char pad[0x52]; unsigned char alt; };
 extern "C" G_AA80* Gui_Canvas(void);
 extern "C" int GuiTextEditWidget_RemoveCharAtCursor(O_AA80* o, bool fwd);
 extern "C" int GuiTextEditWidget_InsertAtCursor(O_AA80* o, char* text);
+#if REGION_KOR
+extern "C" char* std_basic_string_char_char_traits_char_c_str(void* s);
+extern "C" int KOR_00441A60(char* s);
+#endif
 
 static inline bool Is3(Ev_AA80* e, unsigned short t, unsigned short m, unsigned short m2) { return e->type == t && e->mod == m && e->mod2 == m2; }
 static inline bool Is4(Ev_AA80* e, unsigned short t, unsigned short m, unsigned short k, unsigned short m2) { return e->type == t && e->mod == m && e->key == k && e->mod2 == m2; }
@@ -116,7 +129,11 @@ extern "C" int GuiTextEditWidget_onInput(O_AA80* self, Ev_AA80* e)
             return 1;
         }
         if (e->ch) {
+#if REGION_KOR
+            if (self->maxLen == -1 || KOR_00441A60(std_basic_string_char_char_traits_char_c_str(&self->str)) < self->maxLen) {
+#else
             if (self->maxLen == -1 || self->str.Size() < self->maxLen) {
+#endif
                 char buf[2];
                 buf[0] = e->ch;
                 buf[1] = 0;
@@ -125,7 +142,7 @@ extern "C" int GuiTextEditWidget_onInput(O_AA80* self, Ev_AA80* e)
             }
         }
     }
-    if (Is4(e, 1, 0, 0x40, 0)) {
+    if (Is4(e, 1, 0, REGION_KSEL(0x40, 0x20), 0)) {
         self->target->Activate();
         return 1;
     }

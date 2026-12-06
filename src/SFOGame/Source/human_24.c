@@ -725,6 +725,11 @@ static inline int LocalId2()
     }
     return r;
 }
+#if REGION_PAL
+extern "C" int D_pal_00490F58;
+extern "C" int D_pal_00490F5C;
+extern "C" int D_pal_00490F60;
+#endif
 static inline bool On(Act_001B5FE0* a)
 {
     bool on = 0;
@@ -741,7 +746,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
     Skl skl;
     Skl* sk;
     {
-        ItemList* l = (ItemList*)Alloc(0x14, 0x31A);
+        ItemList* l = (ItemList*)Alloc(0x14, REGION_SEL(0x31A, 0x31B));
         if (l) {
             cArray_tItem_ctor(l);
             l->owner = a;
@@ -750,7 +755,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
     }
     a->b326B = 0;
     if (type == 1 || type == 3) {
-        void* f = Alloc(0x1C, 0x31E);
+        void* f = Alloc(0x1C, REGION_SEL(0x31E, 0x31F));
         if (f) f = cFlashlight_ctor(f, a);
         a->x33EC = f;
     } else {
@@ -789,7 +794,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
     {
         int len = label ? strlen(label) : 0;
         if (len) {
-            a->x3264 = (char*)Alloc(len + 1, 0x33F);
+            a->x3264 = (char*)Alloc(len + 1, REGION_SEL(0x33F, 0x340));
             Libc_Strcpy(a->x3264, label);
         } else {
             a->x3264 = 0;
@@ -900,6 +905,11 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
                 cGOBJ_SetHitpoints(a, h, 0);
             }
         }
+#if REGION_PAL
+        D_pal_00490F58 = -1;
+        D_pal_00490F5C = -1;
+        D_pal_00490F60 = -1;
+#endif
     }
     a->x33F0.Apply(mtx, 0);
     a->x3450 = (int)a->x40;

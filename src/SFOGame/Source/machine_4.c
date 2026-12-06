@@ -211,7 +211,7 @@ unsigned char cGameFrontEnd_PopMessageBox(FrontEnd*, int);
 char* cDME_GetQuitTitle(void);
 char* cDME_GetQuitMessage(void);
 char* nGlobalization_GetString_charP(const char*);
-int cGameFrontEnd_PushMessageBox(FrontEnd*, int, const char*, const char*, VObj*, int REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(FrontEnd*, int, const char*, const char*, VObj*, int REGION_PAL_ARG(int) REGION_KARG(int));
 void cGameFrontEnd_LobbyDestroy(FrontEnd*, int);
 void std_basic_string_char_char_traits_char_ctor_charP(cString*, const char*);
 const char* std_basic_string_char_char_traits_char_c_str(cString*);
@@ -336,7 +336,7 @@ typedef char* (*QMF)();
  * s4, front end s5 at the first site; s2/s3 at the second). No instruction is added. */
 static inline void QuitBox(void)
 {
- char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(D_0049C4B8); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_KARG(0));
+ char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(D_0049C4B8); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0) REGION_KARG(0));
 }
 unsigned char cMachine::NextFrame()
 {
@@ -542,7 +542,7 @@ unsigned char cMachine::NextFrame()
                             std_basic_string_char_char_traits_char_ctor_charP(&message, nGlobalization_GetString_charP(D_0049C4D8));
                             {
                                 const char* m = std_basic_string_char_char_traits_char_c_str(&message);
-                                cGameFrontEnd_PushMessageBox(g_Game.mFrontEnd, 2, std_basic_string_char_char_traits_char_c_str(&title), m, 0, 0 REGION_KARG(0));
+                                cGameFrontEnd_PushMessageBox(g_Game.mFrontEnd, 2, std_basic_string_char_char_traits_char_c_str(&title), m, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                             }
                             String_Dtor(&message, 0);
                             String_Dtor(&title, 0);

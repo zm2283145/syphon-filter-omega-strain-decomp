@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00242FA0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -65,6 +66,10 @@ int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, 
     int gap;
     Buf_242FA0 buf;
     { int* q = &gap; }
+#if REGION_PAL
+    if (!(char*)a2 || !*(char*)a2)
+        return 0;
+#endif
     Begin_(&b8, o + 0x6E8);
     for (it = b8; End_(&b4, o + 0x6E8), it.n != b4.n; it.n = it.n->next) {
         if (it.n->ent->key == *key && id == it.n->ent->id)
@@ -75,7 +80,7 @@ int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, 
         Ent_242FA0* e;
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
-        e = cMemMan_Allocate(0, 0x1C, D_004A7210, 0x505);
+        e = cMemMan_Allocate(0, 0x1C, D_004A7210, REGION_SEL(0x505, 0x508));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         if (e) {

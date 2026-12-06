@@ -61,6 +61,9 @@ extern char D_00585E70[];
 extern int D_00585E80;
 extern char D_00585E90[];
 int MGCLUpdate(void);
+#if REGION_PAL
+extern int D_00497928;
+#endif
 #if 0 /* merge_units */
 void Libc_Strcpy(char*, const char*);
 #endif /* merge_units */
@@ -78,6 +81,11 @@ void MediusSendPlayerReport(Msg46A9*);
 void MediusSendWorldReport(char*);
 void* memcpy(void*, const void*, unsigned int);
 void* memset(void*, int, unsigned int);
+
+#if REGION_KOR
+extern int D_00497928;
+extern int KOR_00542800;
+#endif
 
 int SFOMGCL_Update(int update)
 {
@@ -133,6 +141,32 @@ int SFOMGCL_Update(int update)
         }
     }
     ret = MGCLUpdate();
+#if REGION_KOR
+    if (KOR_00542800 == 0) {
+        KOR_00542800 = now + D_00497928;
+    }
+    if (ret == 0) {
+        if (!update) {
+            SFOLobby_Intel(D_00585E60);
+        }
+        KOR_00542800 = now + D_00497928;
+    } else if ((unsigned char)func_00453F30(2) == 0 || KOR_00542800 <= now) {
+        D_005723B8 = 1;
+    }
+#else
+#if REGION_PAL
+    if (*(int*)(D_00584220 + 0x20) == 0) {
+        *(int*)(D_00584220 + 0x20) = now + D_00497928;
+    }
+    if (ret == 0) {
+        if (!update) {
+            SFOLobby_Intel(D_00585E60);
+        }
+        *(int*)(D_00584220 + 0x20) = now + D_00497928;
+    } else if ((unsigned char)func_00453F30(2) == 0 || *(int*)(D_00584220 + 0x20) <= now) {
+        D_005723B8 = 1;
+    }
+#else
     if (ret == 0) {
         if (!update) {
             SFOLobby_Intel(D_00585E60);
@@ -140,6 +174,8 @@ int SFOMGCL_Update(int update)
     } else if (func_00453F30(2) == 0) {
         D_005723B8 = 1;
     }
+#endif
+#endif
     return ret;
 }
 #undef D_004976D8 /* merge_units */
@@ -541,7 +577,7 @@ extern short D_0058438C;
 extern int KOR_00542800;
 #endif
 int SFOMGCL_Initialize_Module(short arg0, short arg1, short arg2, short arg3) {
-    memset(&D_00584220, 0, REGION_KSEL(0x2F8, 0x2FC));
+    memset(&D_00584220, 0, REGION_KSEL(REGION_SEL(0x2F8, 0x2FC), 0x2FC));
     Libc_Strcpy(&D_00584220, &(*(char*)dat_004C0B48));
     D_0058438A = arg0;
     D_005842C4 = -1;
@@ -562,7 +598,9 @@ int SFOMGCL_Initialize_Module(short arg0, short arg1, short arg2, short arg3) {
     D_00584240 = 0;
     D_00584241 = 0;
     D_0058423C = 0;
-#if REGION_KOR
+#if REGION_PAL
+    *(int*)(&D_00584220 + 0x20) = 0;
+#elif REGION_KOR
     KOR_00542800 = 0;
 #endif
     D_00584242 = 0;

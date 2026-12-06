@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0040CFF0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -115,6 +116,38 @@ OD360* cAssocArray_cObjectId_cSystemPtr_dtor(OD360* o, short del)
 #pragma pop /* merge_units */
 /* merge_units: end func_0040D360 */
 
+#if REGION_PAL
+#pragma push
+typedef struct EIcon { char pad[0x1C]; char item[0x1C]; } EIcon;
+typedef struct PIcon { EIcon e[(0x560) / 0x38]; char pad[0x560 - (0x560 / 0x38) * 0x38]; int count; char pad564[0x59F - 0x564]; unsigned char ready; } PIcon;
+typedef struct OIcon { PIcon* p; } OIcon;
+extern char D_004BED48[];
+int WildcardCompare(char* pat, char* str);
+
+static inline int icon_find(PIcon* p, char* key) {
+    int i;
+    for (i = 0; i < p->count; i++) {
+        if (!((WildcardCompare(key, p->e[i].item) != 0) ^ 1))
+            return i;
+    }
+    return -1;
+}
+static inline int icon_exists(OIcon* o) {
+    int ok = o->p->ready;
+    if (ok)
+        ok = icon_find(o->p, D_004BED48) >= 0;
+    return ok;
+}
+/* PAL only: whether the card is ready and holds an icon.sys. */
+int cMemCard_IconExists(OIcon* o) {
+    int ok = o->p->ready;
+    if (ok)
+        ok = icon_find(o->p, D_004BED48) >= 0;
+    return ok;
+}
+#pragma pop
+#endif
+
 /* merge_units: begin func_0040D3C0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -168,10 +201,18 @@ typedef struct OD580 { CD580* cfg; } OD580;
 /* Number of 1 KB blocks needed for a payload, plus overhead. */
 int cMemCard_GetClustersNeeded(OD580* o, int bytes) {
     int n = (bytes + 0x3FF) / 1024 + 1;
+#if REGION_PAL
+    /* PAL: the icon.sys check of cMemCard_IconExists, and more overhead */
+    if (!icon_exists((OIcon*)o))
+        n += 0x31;
+    else if (bytes == 0)
+        n = 0;
+#else
     if (!o->cfg->flag)
         n += 0x2E;
     else if (bytes == 0)
         n = 0;
+#endif
     return n;
 }
 #pragma pop /* merge_units */

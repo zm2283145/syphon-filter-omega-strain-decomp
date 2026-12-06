@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0032D950 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -45,7 +46,7 @@ static inline void merge_flush_GuiKeyboard_32DBA0(void) {} /* merge_units */
 #include "guarded_new.h"
 
 extern "C" { char D_004B8D60[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiKeyboard_Create, 0xEC, D_004B8D60, GuiKeyboard_ctor)
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiKeyboard_Create, REGION_SEL(0xEC, 0xF4), D_004B8D60, GuiKeyboard_ctor)
 static inline void merge_flush_func_0032E070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032E070 */

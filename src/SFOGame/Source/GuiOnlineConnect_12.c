@@ -35,6 +35,10 @@ void std_basic_string_char_char_traits_char_assign_charP_charP_intP_4(StrHdr* st
 
 /* Factory: allocate and construct. */
 extern "C" { char D_004AAD88[] = "guiWidget.hh"; }
+#if REGION_PAL
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiOnlineConnect_Create, 0x140, D_004AAD88, GuiOnlineConnect_ctor)
+#else
 DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiOnlineConnect_Create, REGION_KSEL(0x124, 0x144), D_004AAD88, GuiOnlineConnect_ctor)
+#endif
 #pragma pop /* merge_units */
 /* merge_units: end func_002A0070 */

@@ -382,6 +382,10 @@ void* cMemMan_Allocate(int heap, int size, char* file, int line);
 void cSndFx_SetSndFx(void* act, int kind, char* name, void* owner, int b);
 void std_vector_pod_int_resize(void* v, int n, const void* fill);
 Coll_215700* nGobjManager_LookupGOBJ_int_int(int a, int b);
+#if REGION_PAL
+char* nGlobalization_GetString_charP(const char* tag);
+extern char D_pal_004AB7E0[]; /* "Elev_Floor%d" */
+#endif
 }
 static inline int Read_215700(Reader_215700* r) { int v = *(int*)r->cur; r->cur += 4; return v; }
 static inline void* New_215700(int size, int line)
@@ -478,7 +482,7 @@ extern "C" Lift_215700* cElevatorGOBJ_ctor(Lift_215700* self, int a, Reader_2157
                             NetFreeObject(func_00211DA0());
                         } else {
                             AllocGuard g;
-                            cMemMan_Deallocate(0, q, D_004A4550, 0xB83);
+                            cMemMan_Deallocate(0, q, D_004A4550, REGION_SEL(0xB83, 0xB87));
                         }
                         self->prev = 0;
                     }
@@ -513,7 +517,23 @@ extern "C" Lift_215700* cElevatorGOBJ_ctor(Lift_215700* self, int a, Reader_2157
     z2 = 0;
     std_vector_pod_int_resize(&self->names, self->count, &z2);
     for (j = 0; j < self->names.count; j++) {
-        sprintf(buf, D_004A4620, j + 1);
+        sprintf(buf, REGION_SEL(D_004A4620, D_pal_004AB7E0), j + 1);
+#if REGION_PAL
+        if (nGlobalization_GetString_charP(buf)) {
+            void* m;
+            void** slot = &self->names.data[j];
+            int len = strlen(nGlobalization_GetString_charP(buf)) + 1;
+            {
+                AllocGuard g;
+                m = cMemMan_Allocate(0, len, D_004A4550, 0x620);
+            }
+            *slot = m;
+            {
+                void** p = &self->names.data[j];
+                sprintf((char*)*p, D_004A4630, nGlobalization_GetString_charP(buf));
+            }
+        }
+#else
         {
             void* m;
             void** slot = &self->names.data[j];
@@ -525,6 +545,7 @@ extern "C" Lift_215700* cElevatorGOBJ_ctor(Lift_215700* self, int a, Reader_2157
             *slot = m;
         }
         sprintf((char*)self->names.data[j], D_004A4630, buf);
+#endif
     }
     self->f140 = 0;
     return self;

@@ -204,7 +204,9 @@ extern void* D_004FFC04;
 const unsigned int D_004ABB08[2] = { 0x0, 0x0 };
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* dst, String* src);
-#if REGION_KOR
+#if REGION_PAL
+extern int func_pal_0041F810(String* s);
+#elif REGION_KOR
 extern int KOR_00423440(String* s);
 #endif
 #if 0 /* merge_units */
@@ -227,10 +229,10 @@ int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_unit
 
 
 #if 0 /* merge_units */
-extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, const char* text, int b, Obj2AD* o, int c REGION_KARG(int));
+extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, const char* text, int b, Obj2AD* o, int c REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-int cGameFrontEnd_PushMessageBox(void*, int, void*, int, void*, int REGION_KARG(int)); /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
+int cGameFrontEnd_PushMessageBox(void*, int, void*, int, void*, int REGION_PAL_ARG(int) REGION_KARG(int)); /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) ((void)cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
 
@@ -244,12 +246,14 @@ void GuiNetContacts_SelectAgentRemove(Obj2AD* o, NameRec* rec)
     std_basic_string_char_char_traits_char_ctor_charP(&tmp, rec->name);
     std_basic_string_char_char_traits_char_assign_basicstringR(&o->name, &tmp);
     String_Dtor(&tmp, 0);
-#if REGION_KOR
+#if REGION_PAL
+    func_pal_0041F810(&o->name);
+#elif REGION_KOR
     KOR_00423440(&o->name);
 #endif
     h = std_basic_string_char_char_traits_char_c_str(&o->name);
     mgr = D_004FFC04;
-    cGameFrontEnd_PushMessageBox(mgr, 5, ((char*)D_004ABB08), GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0), o, REGION_KSEL(0xD, 0xE));
+    cGameFrontEnd_PushMessageBox(mgr, 5, ((char*)D_004ABB08), GuiLobbyScreen_GetLobbyString(o, 0x35, h, 0, 0, 0), o, REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE));
 }
 #undef String_Dtor /* merge_units */
 #undef std_basic_string_char_char_traits_char_c_str /* merge_units */
@@ -280,13 +284,13 @@ int GuiLobbyScreen_GetLobbyString(S_002ADAB0* self, int a, char* b, int c, int d
 #define GuiLobbyScreen_GetLobbyString(a0, a1, a2, a3, a4, a5) (GuiLobbyScreen_GetLobbyString((void *)(a0), (a1), (int)(a2), (a3), (a4), (a5))) /* merge_units */
 
 
-void GuiKeyboard_Display(void* pg, int a, char* b, S_002ADAB0* c, int d REGION_KARG(int), int e, int f);
+void GuiKeyboard_Display(void* pg, int a, char* b, S_002ADAB0* c, int d REGION_KARG(int), int e REGION_PAL_ARG(int n), int f);
 void* cDME_GetLobby(void);
 char* std_basic_string_char_char_traits_char_c_str(void* s);
 #if 0 /* merge_units */
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002ADAB0* d, int e REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, S_002ADAB0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 #endif /* merge_units */
-#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_KARG(0))) /* merge_units */
+#define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (void *)(a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
 int SFOLobby_ContactRemoveAgent(void* g, int a);
@@ -296,6 +300,9 @@ int SFOLobby_GetErrorDetails(void* g, int a);
 void GuiLobbyScreen_ContactInviteAgent(S_002ADAB0* self, int r, char* t);
 void GuiMissionLobbyScreen_SetDisplayMode(S_002ADAB0* self, int a);
 int GuiMissionLobbyScreen_onMessage(S_002ADAB0* self, void* w, int msg, int sub, char* text);
+#if REGION_PAL
+int func_pal_0041ED90(String* s);
+#endif
 }
 extern "C" int GuiNetContacts_onMessage(S_002ADAB0* self, void* w, int msg, int sub, char* text)
 {
@@ -303,11 +310,11 @@ extern "C" int GuiNetContacts_onMessage(S_002ADAB0* self, void* w, int msg, int 
     if (m == 2 && w == self->p160) {
         void* pg = GuiManager_OpenGui(Gui_Manager(), "GuiKeyboard", "KEYBOARD");
         if (pg)
-            GuiKeyboard_Display(pg, GuiLobbyScreen_GetLobbyString(self, 0x40, 0, 0, 0, 0), D_004ABB08, self, 0xF REGION_KARG(0x20), REGION_KSEL(0xC, 0xD), 0);
+            GuiKeyboard_Display(pg, GuiLobbyScreen_GetLobbyString(self, 0x40, 0, 0, 0, 0), D_004ABB08, self, 0xF REGION_PAL_ARG(0x20) REGION_KARG(0x20), REGION_KSEL(REGION_SEL(0xC, 0xD), 0xD), 0);
         return 1;
     }
     if (m == 0x1A) {
-        if (sub == REGION_KSEL(0xD, 0xE)) {
+        if (sub == REGION_KSEL(REGION_SEL(0xD, 0xE), 0xE)) {
             void* g = cDME_GetLobby();
             if (g) {
                 int h;
@@ -327,10 +334,28 @@ extern "C" int GuiNetContacts_onMessage(S_002ADAB0* self, void* w, int msg, int 
             }
             return 1;
         }
-        if (sub == REGION_KSEL(0xC, 0xD)) {
+        if (sub == REGION_KSEL(REGION_SEL(0xC, 0xD), 0xD)) {
             if (text && *text) {
                 void* g = cDME_GetLobby();
-#if REGION_KOR
+#if REGION_PAL
+                if (g) {
+                    String s;
+                    int r;
+                    unsigned char err;
+                    std_basic_string_char_char_traits_char_ctor_charP(&s, text);
+                    r = -1;
+                    if (func_pal_0041ED90(&s))
+                        r = SFOLobby_GetAgentID(g, std_basic_string_char_char_traits_char_c_str(&s));
+                    err = SFOLobby_GetErrorDetails(g, 0);
+                    if (r < 0 || err) {
+                        void* ui = D_004FFC04;
+                        cGameFrontEnd_PushMessageBox(ui, 2, D_004ABB08, GuiLobbyScreen_GetLobbyString(self, 0x17, text, 0, 0, 0), 0, 0);
+                    } else {
+                        GuiLobbyScreen_ContactInviteAgent(self, r, text);
+                    }
+                    String_Dtor(&s, 0);
+                }
+#elif REGION_KOR
                 if (g) {
                     String tmp;
                     int r;

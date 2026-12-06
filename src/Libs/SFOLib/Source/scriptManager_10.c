@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003DF350 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -102,8 +103,13 @@ extern "C" int cScriptInterpreter_Schedule(Self* self0,Desc* desc0,void** args,i
  int ret[2];
  Pair pair;
  int i=0;
+#if REGION_KOR
+ if(0<count) { Param*** pp; ptr=args; pp=&desc->params; do {
+  int k=(*pp)[i]->kind;
+#else
  if(0<count) { ptr=args; do {
   int k=desc->params[i]->kind;
+#endif
   if(k==3) {
    char* str=(char*)*ptr;
    if(!str) {cScriptInterpreter_error(self,"string param(#%d) null in schedule call",i);return -1;}

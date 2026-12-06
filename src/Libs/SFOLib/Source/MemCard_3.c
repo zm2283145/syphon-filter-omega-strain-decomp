@@ -74,6 +74,10 @@ extern unsigned long g_TickCounter64;
 extern char D_004BED20[]; extern char D_004BED38[]; extern char D_004BED48[]; extern char D_004BED58[];
 extern char* D_00494008;
 extern char* D_00494010;
+#if REGION_PAL
+extern char* D_pal_0049B5F0;
+extern char* D_pal_0049B5F8;
+#endif
 extern int D_00493C40[];
 #if 0 /* merge_units */
 extern int MemCard_MemCardMain(MCP* p);
@@ -154,6 +158,76 @@ static inline void ClearMem(void* dd, int nn)
 #pragma opt_propagation off
 /* Creates the save directory: waits for the card command, then writes the directory
  * file (loaded from GAMEDATA\\COMMON), icon.sys and a timestamp id. */
+#if REGION_PAL
+int cMemCard_MakeGameDir(MC* c, void* data, int dsize)
+{
+    Res r;
+    char path[0x80];
+    char icon[0x20];
+    char sys[0x20];
+    char id[0x40];
+    void* m;
+    void* buf;
+    int size;
+    int ok;
+    int go;
+    MCP* p = c->p;
+    go = p->pad59D[2];
+    if (!go) {
+        p->mode = 2;
+        p->done = 0;
+        c->state = 6;
+        do {
+            c->busy = MemCard_MemCardMain(c->p) != 0;
+            if (((c->busy != 0) ^ 1) != 0)
+                c->state = 0;
+            if (c->cb)
+                c->cb();
+        } while (!((c->busy != 0) ^ 1) || !c->p->done);
+        go = c->p->failed == 0;
+    }
+    if (go) {
+        cFileMan_ctor_void(&r);
+        Libc_Strcpy(path, D_004BED20);
+        Libc_Strcat(path, D_00494008);
+        cFileMan_EncodeFilename_charP_cFileIOP_bool(&r, path, 0, 0);
+        if (!(unsigned char)cFileMan_Open(&r)) {
+            size = cFileMan_GetSize(&r);
+            if (g_ProfileLockEnabled) Alloc_Lock(9);
+            g_ProfileLockDepth++;
+            m = cMemMan_Allocate(0, size, D_004BED38, 1017);
+            if (g_ProfileLockEnabled) EnableIntc(9);
+            g_ProfileLockDepth--;
+            buf = m;
+            ClearMem(buf, size);
+            cFileMan_Read_charPP_int(&r, &buf, 0);
+            cFileMan_Close(&r);
+            if ((unsigned char)(cMemCard_SaveFile(c, D_pal_0049B5F0, data, dsize, 1) != 0)) {
+                ok = cMemCard_SaveFile(c, D_00494008, buf, size, 1) != 0;
+                {
+                    void* q = buf;
+                    if (g_ProfileLockEnabled) Alloc_Lock(9);
+                    g_ProfileLockDepth++;
+                    cMemMan_Deallocate(0, q, D_004BED38, 1028);
+                    if (g_ProfileLockEnabled) EnableIntc(9);
+                    g_ProfileLockDepth--;
+                }
+                if (ok && (unsigned char)(cMemCard_SaveFile(c, D_pal_0049B5F8, icon, 32, 1) != 0)) {
+                    sprintf(id, D_004BED58, (g_TickCounter64 + (unsigned int)(int)((float)(unsigned int)(*(volatile int*)0x10000800 + g_TimerAccum) / 5.76f)) & 0xFFFFFFFF);
+                    id[32] = 0;
+                    if ((unsigned char)(cMemCard_SaveFile(c, id, sys, 32, 1) != 0)) {
+                        ok = cMemCard_SaveFile(c, D_004BED48, D_00493C40, 964, 1);
+                        cFileMan_dtor(&r, -1);
+                        return ok;
+                    }
+                }
+            }
+        }
+        cFileMan_dtor(&r, -1);
+    }
+    return 0;
+}
+#else
 int cMemCard_MakeGameDir(MC* c)
 {
     Res r;
@@ -214,6 +288,7 @@ int cMemCard_MakeGameDir(MC* c)
     }
     return 0;
 }
+#endif
 #pragma pop
 #undef MemCard_MemCardMain /* merge_units */
 #undef Libc_Strcpy /* merge_units */
@@ -418,6 +493,9 @@ int cMemCard_LoadFile(CDF00* c, void* key, void* buf, int bufSize) {
         return 0;
     p->sel = i;
     c->p->buf = buf;
+#if REGION_KOR
+    *(int*)c->p->pad55C = -1;
+#endif
     p = c->p;
     p->mode = 5;
     p->done = 0;

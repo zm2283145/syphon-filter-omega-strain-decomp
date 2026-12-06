@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0041A0D0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -25,9 +26,17 @@ typedef struct SS41A100 { unsigned char lng : 1; unsigned char len : 7; } SS41A1
 typedef struct Str41A100 { union { SS41A100 s; unsigned int w; } h; unsigned int size; } Str41A100;
 typedef struct W41A100 { char p[0x48]; Str41A100 text; char p50[0x3C]; int cursor; } W41A100;
 static inline unsigned int Size41A100(Str41A100* s) { return (s->h.w & 1) ? s->size : (unsigned char)s->h.s.len; }
+#if REGION_KOR
+extern int KOR_00441A60(char* s);
+extern char* std_basic_string_char_char_traits_char_c_str(void* s);
+#endif
 int GuiTextEditWidget_SetCursorPos(W41A100* w, int pos)
 {
+#if REGION_KOR
+    int len = KOR_00441A60(std_basic_string_char_char_traits_char_c_str(&w->text));
+#else
     int len = Size41A100(&w->text);
+#endif
     if (pos == -1) pos = len;
     if (len < pos) { w->cursor = len; return 0; }
     if (pos < 0) { w->cursor = 0; return 0; }
@@ -65,6 +74,37 @@ extern "C" void GuiTextEditWidget_SetCursorPos(O_41A180* o, int c);
 
 extern "C" void std_basic_string_char_char_traits_char_do_replace(Str_41A180* s, int pos, int count, const char* first, const char* last, Alloc_41A180 a);
 
+#if REGION_KOR
+extern "C" {
+char* std_basic_string_char_char_traits_char_c_str(void* s);
+int KOR_00441A60(char* s);
+int KOR_004418C0(char* s, int index);
+int KOR_00441760(char* s);
+}
+
+extern "C" int GuiTextEditWidget_RemoveCharAtCursor(O_41A180* o, int fwd)
+{
+    GuiTextEditWidget_SetCursorPos(o, o->cursor);
+    if (o->str.Size() == 0) return 0;
+    if (fwd) {
+        char* s = std_basic_string_char_char_traits_char_c_str(&o->str);
+        if (o->cursor == KOR_00441A60(s)) return 0;
+        Alloc_41A180 a;
+        s = std_basic_string_char_char_traits_char_c_str(&o->str);
+        int pos = KOR_004418C0(s, o->cursor);
+        std_basic_string_char_char_traits_char_do_replace(&o->str, pos, KOR_00441760(std_basic_string_char_char_traits_char_c_str(&o->str) + pos), 0, 0, a);
+    } else {
+        if (o->cursor == 0) return 0;
+        Alloc_41A180 a;
+        char* s = std_basic_string_char_char_traits_char_c_str(&o->str);
+        int pos = KOR_004418C0(s, o->cursor - 1);
+        std_basic_string_char_char_traits_char_do_replace(&o->str, pos, KOR_00441760(std_basic_string_char_char_traits_char_c_str(&o->str) + pos), 0, 0, a);
+        o->cursor--;
+    }
+    o->Changed();
+    return 1;
+}
+#else
 extern "C" int GuiTextEditWidget_RemoveCharAtCursor(O_41A180* o, int fwd)
 {
     GuiTextEditWidget_SetCursorPos(o, o->cursor);
@@ -82,6 +122,7 @@ extern "C" int GuiTextEditWidget_RemoveCharAtCursor(O_41A180* o, int fwd)
     o->Changed();
     return 1;
 }
+#endif
 #undef GuiTextEditWidget_SetCursorPos /* merge_units */
 static inline void merge_flush_func_0041A180(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -120,6 +161,45 @@ void GuiTextEditWidget_SetCursorPos(O_41A2C0* o, int c);
 
 }
 
+#if REGION_KOR
+extern "C" {
+char* std_basic_string_char_char_traits_char_c_str(void* s);
+int KOR_00441A60(char* s);
+int KOR_004418C0(char* s, int index);
+}
+
+extern "C" int GuiTextEditWidget_InsertAtCursor(O_41A2C0* o, char* text)
+{
+    Str_41A2C0 s;
+    Str_41A2C0 left;
+    Str_41A2C0 right;
+    std_basic_string_char_char_traits_char_ctor_charP(&s, text);
+    int n = KOR_00441A60(std_basic_string_char_char_traits_char_c_str(&s));
+    int m = KOR_00441A60(std_basic_string_char_char_traits_char_c_str(&o->str));
+    if (o->maxLen > 0 && n + m >= o->maxLen) {
+        String_Dtor(&s, 0);
+        return 0;
+    }
+    int pos = KOR_004418C0(std_basic_string_char_char_traits_char_c_str(&o->str), o->cursor);
+    cString_Substr(&left, &o->str, 0, pos);
+    cString_Substr(&right, &o->str, pos, -1);
+    {
+        Str_41A2C0 t1;
+        Str_41A2C0 t2;
+        opAdd_cStringR_cStringR(&t1, &left, &s);
+        opAdd_cStringR_cStringR(&t2, &t1, &right);
+        std_basic_string_char_char_traits_char_assign_basicstringR(&o->str, &t2);
+        String_Dtor(&t2, 0);
+        String_Dtor(&t1, 0);
+    }
+    GuiTextEditWidget_SetCursorPos(o, o->cursor + n);
+    o->Changed();
+    String_Dtor(&right, 0);
+    String_Dtor(&left, 0);
+    String_Dtor(&s, 0);
+    return 1;
+}
+#else
 extern "C" int GuiTextEditWidget_InsertAtCursor(O_41A2C0* o, char* text)
 {
     Str_41A2C0 s;
@@ -148,6 +228,7 @@ extern "C" int GuiTextEditWidget_InsertAtCursor(O_41A2C0* o, char* text)
     String_Dtor(&s, 0);
     return 1;
 }
+#endif
 #undef GuiTextEditWidget_SetCursorPos /* merge_units */
 static inline void merge_flush_func_0041A2C0(void) {} /* merge_units */
 #pragma pop /* merge_units */

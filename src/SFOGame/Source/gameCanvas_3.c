@@ -12,11 +12,18 @@
 typedef struct S465 { int a[4]; } S465;
 typedef struct W465 { char pad[0x14]; unsigned short flags; } W465;
 typedef struct G465 { char pad[0x6A8]; unsigned char b6a8; } G465;
-typedef struct X465 { char pad[0x1EC]; int f1ec; } X465;
+typedef struct X465 { char pad[REGION_SEL(0x1EC, 0x1F0)]; int f1ec; } X465;
+#if REGION_PAL
+#define g_Pad0State D_pal_00565630
+#endif
 extern int g_Pad0State;
 extern X465 D_0055A300;
 extern int D_00587B20;
 extern int D_00497BE8;
+#if REGION_PAL
+extern unsigned char D_pal_0053E990;
+extern int D_pal_0049F038;
+#endif
 extern int D_004FFC04;
 extern G465* g_Hud;
 extern char g_Game[];
@@ -24,7 +31,7 @@ extern int cGameFrontEnd_FindMessageBox(int, int);
 extern char* nGlobalization_GetString_charP(char*);
 extern void std_basic_string_char_char_traits_char_ctor_charP(S465*, char*);
 extern char* std_basic_string_char_char_traits_char_c_str(S465*);
-extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_KARG(int));
+extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, int, int REGION_PAL_ARG(int) REGION_KARG(int));
 extern void cGameSystem_PauseGame(char*, int);
 extern void* String_Dtor(void*, short);
 extern void cGameFrontEnd_PopMessageBox(int, int);
@@ -44,7 +51,7 @@ void GuiCommonCanvas_NextFrame(W465* w, float t) {
                 std_basic_string_char_char_traits_char_ctor_charP(&b, nGlobalization_GetString_charP("NoCtrlMessage"));
                 {
                     char* tb = std_basic_string_char_char_traits_char_c_str(&b);
-                    D_00497BE8 = cGameFrontEnd_PushMessageBox(D_004FFC04, 1, std_basic_string_char_char_traits_char_c_str(&a), tb, 0, 0 REGION_KARG(0));
+                    D_00497BE8 = cGameFrontEnd_PushMessageBox(D_004FFC04, 1, std_basic_string_char_char_traits_char_c_str(&a), tb, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                 }
                 cGameSystem_PauseGame(g_Game, 1);
                 String_Dtor(&b, 0);
@@ -55,6 +62,27 @@ void GuiCommonCanvas_NextFrame(W465* w, float t) {
             D_00497BE8 = -1;
             if (!g_Hud || !g_Hud->b6a8) cGameSystem_PauseGame(g_Game, 0);
         }
+#if REGION_PAL
+        if (D_pal_0053E990) {
+            if (D_pal_0049F038 == -1 || !cGameFrontEnd_FindMessageBox(D_004FFC04, D_pal_0049F038)) {
+                S465 a;
+                S465 b;
+                std_basic_string_char_char_traits_char_ctor_charP(&a, nGlobalization_GetString_charP("MC_ALERT"));
+                std_basic_string_char_char_traits_char_ctor_charP(&b, nGlobalization_GetString_charP("CdError"));
+                {
+                    char* tb = std_basic_string_char_char_traits_char_c_str(&b);
+                    D_pal_0049F038 = cGameFrontEnd_PushMessageBox(D_004FFC04, 1, std_basic_string_char_char_traits_char_c_str(&a), tb, 0, 0, 0);
+                }
+                cGameSystem_PauseGame(g_Game, 1);
+                String_Dtor(&b, 0);
+                String_Dtor(&a, 0);
+            }
+        } else if (D_pal_0049F038 != -1) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, D_pal_0049F038);
+            D_pal_0049F038 = -1;
+            if (!g_Hud || !g_Hud->b6a8) cGameSystem_PauseGame(g_Game, 0);
+        }
+#endif
     }
     GuiCanvas_NextFrame(w, t);
 }
@@ -219,9 +247,15 @@ extern void* cMessage_dtor(void* m, short flags);
 
 
 
+#if REGION_KOR
+extern unsigned char KOR_005A2C08;
+#endif
 int PlayGuiSound(char* self, void* a, void* b)
 {
     Msg00239780 m;
+#if REGION_KOR
+    if (KOR_005A2C08) return 1;
+#endif
     EffectMsg_WrapRequest(&m, a, b);
     m.b20 = 1;
     QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);

@@ -55,10 +55,24 @@ extern char D_004BA338[];
 }
 extern "C" void GuiWidget_SendMessage(O346*, W346*, int, int, int);
 extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
+#if REGION_PAL
+    S346 n9;
+    S346 t9;
+#endif
     S346 s;
+#if REGION_PAL
+    S346 n;
+    S346 t;
+#endif
     char buf[0x80];
+#if REGION_PAL
+    char* tt;
+    int c;
+#endif
     int b0, b1, b2;
+#if !REGION_PAL
     unsigned short mask;
+#endif
     if (!self->w8c || !self->w90 || !self->w94) return;
     if (!cDME_GetLobby()) return;
     b0 = (self->w8c->flags & 2) != 0;
@@ -69,30 +83,51 @@ extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
         case 0: case 1:
             GuiTextWidget_SetText(self->w8c, nGlobalization_GetString_charP("MB_Decline"), 0);
             GuiTextWidget_SetText(self->w90, nGlobalization_GetString_charP("MB_Accept"), 0);
+#if !REGION_PAL
             mask = ~2;
+#endif
             self->w8c->flags |= 2;
             self->w90->flags |= 2;
             self->w94->flags &= ~2;
             break;
         default:
             GuiTextWidget_SetText(self->w94, nGlobalization_GetString_charP("MB_OK"), 0);
+#if !REGION_PAL
             mask = ~2;
+#endif
             self->w8c->flags &= ~2;
             self->w90->flags &= ~2;
             self->w94->flags |= 2;
             break;
         }
         if (info->type == 9) {
+#if REGION_PAL
+            std_basic_string_char_char_traits_char_ctor_charP(&n9, info->name);
+            std_basic_string_char_char_traits_char_ctor_charP(&t9, info->text);
+            globalization_Utf8ToLocal_String(&n9);
+            globalization_Utf8ToLocal_String(&t9);
+            tt = std_basic_string_char_char_traits_char_c_str(&t9);
+            sprintf(buf, "[%c%s%c] - %s", 0x11, std_basic_string_char_char_traits_char_c_str(&n9), 0x10, tt);
+            GuiTextWidget_SetText(self->wa0, buf, 0);
+            String_Dtor(&t9, 0);
+            String_Dtor(&n9, 0);
+#else
             sprintf(buf, "[%c%s%c] - %s", 0x11, info->name, 0x10, info->text);
             GuiTextWidget_SetText(self->wa0, buf, 0);
+#endif
         } else if (info->type == 10) {
             std_basic_string_char_char_traits_char_ctor_charP(&s, info->text);
             globalization_Utf8ToLocal_String(&s);
             GuiTextWidget_SetText(self->wa0, std_basic_string_char_char_traits_char_c_str(&s), 0);
             String_Dtor(&s, 0);
         } else {
+#if REGION_PAL
+            char* tx;
+            c = -1;
+#else
             int c = -1;
             char* t;
+#endif
             switch (info->type) {
             case 0: c = 0x2D; break;
             case 2: c = 0x2F; break;
@@ -105,17 +140,33 @@ extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
             case 8: c = 0x34; break;
             case 11: c = 0x87; break;
             }
+#if REGION_PAL
+            std_basic_string_char_char_traits_char_ctor_charP(&n, info->name);
+            std_basic_string_char_char_traits_char_ctor_charP(&t, info->text);
+            globalization_Utf8ToLocal_String(&n);
+            globalization_Utf8ToLocal_String(&t);
+            if (c == -1) tx = D_004BA338;
+            else { tt = std_basic_string_char_char_traits_char_c_str(&t); tx = GuiLobbyScreen_GetLobbyString(self, (unsigned char)c, std_basic_string_char_char_traits_char_c_str(&n), tt, 0, 0); }
+            GuiTextWidget_SetText(self->wa0, tx, 0);
+            String_Dtor(&t, 0);
+            String_Dtor(&n, 0);
+#else
             if (c == -1) t = D_004BA338;
             else t = GuiLobbyScreen_GetLobbyString(self, (unsigned char)c, info->name, info->text, 0, 0);
             GuiTextWidget_SetText(self->wa0, t, 0);
+#endif
         }
+#if !REGION_PAL
         self->wa4->flags &= mask;
+#endif
     } else {
         self->w8c->flags &= ~2;
         self->w90->flags &= ~2;
         self->w94->flags &= ~2;
         GuiTextWidget_SetText(self->wa0, D_004BA338, 0);
+#if !REGION_PAL
         self->wa4->flags |= 2;
+#endif
     }
     if ((self->w8c->flags & 2) && !b0) GuiWidget_SendMessage(self, self->w8c, 6, (int)"onWake", 0);
     if ((self->w90->flags & 2) && !b1) GuiWidget_SendMessage(self, self->w90, 6, (int)"onWake", 0);
@@ -720,7 +771,13 @@ extern "C" void GuiNetMessageArray_onElementRender(Self* self, int col, unsigned
         if (m->type == 10)
             cTextArea_SetText(self->text, std_basic_string_char_char_traits_char_c_str(self->name));
         else {
-#if REGION_KOR
+#if REGION_PAL
+            S346 s;
+            std_basic_string_char_char_traits_char_ctor_charP(&s, m->text);
+            globalization_Utf8ToLocal_String(&s);
+            cTextArea_SetText(self->text, std_basic_string_char_char_traits_char_c_str(&s));
+            String_Dtor(&s, 0);
+#elif REGION_KOR
             char tmp[0xC];
             std_basic_string_char_char_traits_char_ctor_charP(tmp, m->text);
             KOR_00423440(tmp);

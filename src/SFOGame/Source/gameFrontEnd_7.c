@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002CB8C0 */
 #pragma push /* merge_units */
 #pragma opt_propagation off
@@ -48,9 +49,19 @@ typedef struct SlotB8C0 {
     char f2F6;
 } SlotB8C0;
 
+#if REGION_PAL
+extern char* cSFOini_GetKeyValue(char* key);
+extern int String_CompareNoCase(const char* a, const char* b);
+extern char D_pal_004B2AD8[]; /* "BOOT_VIDEOMODE" */
+extern char D_pal_004B2AE8[]; /* "PAL" */
+extern char D_pal_004B2AF0[]; /* "NTSC" */
+#endif
 void FrontEnd_CreateCanvas(SelfB8C0* self, int flag)
 {
     char buf[0x80];
+#if REGION_PAL
+    char* hog;
+#endif
 
     if (self->done) {
         return;
@@ -76,9 +87,15 @@ void FrontEnd_CreateCanvas(SelfB8C0* self, int flag)
     GuiCanvas_Activate(Gui_Canvas(), 1);
     cInterfaceManager_Init(D_00571DC0);
     cInterfaceManager_SetHogList(D_00571DC0, D_004FFB8C);
+#if REGION_PAL
+    {
+        int pal = String_CompareNoCase(cSFOini_GetKeyValue(D_pal_004B2AD8), D_pal_004B2AE8) == 0;
+        hog = pal ? D_pal_004B2AE8 : D_pal_004B2AF0;
+    }
+#endif
     sprintf(buf, D_004AD098, D_0048B2F8);
     cInterfaceManager_AddHogPath(D_00571DC0, buf);
-    cInterfaceManager_OpenHogOfHog(D_00571DC0, D_004AD0A8);
+    cInterfaceManager_OpenHogOfHog(D_00571DC0, REGION_SEL(D_004AD0A8, hog));
     cInterfaceManager_RemoveHogPath(D_00571DC0, buf);
     if (!flag) {
         SlotB8C0* s = (SlotB8C0*)(g_Video + D_00538C60 * 0x110);
@@ -197,13 +214,53 @@ struct ObjCBB30 {
     unsigned char b2B;
     unsigned char b2C;
     unsigned char b2D;
+#if REGION_PAL
+    char pad2E[0x258 - 0x2E];
+    int f258;
+    char pad25C[0x2FC - 0x25C];
+    int f2FC;
+    struct PalS300BB30 { int a; struct PalSubBB30* p; } s300;
+#endif
 };
+#if REGION_PAL
+struct PalStrBB30 { int a[3]; };
+struct PalYBB30 { char pad[8]; PalStrBB30 title; PalStrBB30 text; };
+struct PalSubBB30 { char pad[8]; PalYBB30 y; char pad2[0x30 - 0x28]; unsigned char b30; };
+extern "C" {
+unsigned long long Libgcc_Umoddi3(unsigned long long, unsigned long long);
+void* memset(void*, int, unsigned int);
+char* Libc_Strcpy(char*, const char*);
+char* Libc_Strcat(char*, const char*);
+char* std_basic_string_char_char_traits_char_c_str(PalStrBB30*);
+void func_pal_002B2360(int, char*, char*);
+}
+static inline void PalLoadingDotsBB30(int box, ObjCBB30::PalS300BB30* s)
+{
+    if (s->p->b30) {
+        char text[256];
+        char dots[4];
+        PalYBB30* y;
+        int n = (int)(cTimer_GetMillisecondTime() % 1000) / 250;
+        if (n == 4) n = 0;
+        y = &s->p->y;
+        memset(dots, '.', 3);
+        dots[n] = 0;
+        Libc_Strcpy(text, std_basic_string_char_char_traits_char_c_str(&y->text));
+        Libc_Strcat(text, dots);
+        func_pal_002B2360(box, std_basic_string_char_char_traits_char_c_str(&y->title), text);
+    }
+}
+#endif
 
 extern "C" void cGameFrontEnd_NextFrame(ObjCBB30* o)
 {
     if (o->b28 || o->b2D) {
         unsigned long long now = cTimer_GetMillisecondTime();
         float dt;
+#if REGION_PAL
+        int n;
+        PalSubBB30** pp;
+#endif
         if (!o->last)
             o->last = 0;
         if (now - o->last > 100)
@@ -213,6 +270,24 @@ extern "C" void cGameFrontEnd_NextFrame(ObjCBB30* o)
             cMemCard_NextFrame(g_MemCard);
         if (g_DebugTriangle) {
             GuiCanvas_AdvanceAnimations(Gui_Canvas(), dt);
+#if REGION_PAL
+            if (o->f258 && o->f2FC) {
+                pp = &o->s300.p;
+                if (o->s300.p->b30) {
+                    char text[256];
+                    char dots[4];
+                    PalYBB30* y;
+                    n = (int)(cTimer_GetMillisecondTime() % 1000) / 250;
+                    if (n == 4) n = 0;
+                    y = &(*pp)->y;
+                    memset(dots, '.', 3);
+                    dots[n] = 0;
+                    Libc_Strcpy(text, std_basic_string_char_char_traits_char_c_str(&y->text));
+                    Libc_Strcat(text, dots);
+                    func_pal_002B2360(o->f258, std_basic_string_char_char_traits_char_c_str(&y->title), text);
+                }
+            }
+#endif
         } else {
             GuiManager_NextFrame(Gui_Manager(), dt);
             GuiCanvas_ProcessInput_void(Gui_Canvas());
@@ -332,3 +407,29 @@ extern "C" void cGameFrontEnd_LobbySetAgentStats(void* self, Info_BD40* info)
 static inline void merge_flush_func_002CBD40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002CBD40 */
+#if REGION_PAL
+
+/* PAL-only (0x002A8630): set the front end's status line text. */
+#pragma push
+typedef struct StrPal8630 { int a[4]; } StrPal8630;
+typedef struct SubPal8630 { char pad[0x1C]; StrPal8630 s; char pad2[0x30 - 0x2C]; unsigned char b30; } SubPal8630;
+typedef struct ObjPal8630 {
+    char pad[0x258]; int f258; char pad2[0x2FC - 0x25C]; int f2FC; char pad3[0x304 - 0x300]; SubPal8630* f304;
+} ObjPal8630;
+extern void std_basic_string_char_char_traits_char_ctor_charP(StrPal8630*, char*);
+extern void std_basic_string_char_char_traits_char_assign_basicstringR(StrPal8630*, StrPal8630*);
+extern void String_Dtor(StrPal8630*, int);
+void func_pal_002A8630(ObjPal8630* o, char* s)
+{
+    if (s && o->f258 && o->f2FC) {
+        SubPal8630* x = o->f304;
+        if (x->b30) {
+            StrPal8630 t;
+            std_basic_string_char_char_traits_char_ctor_charP(&t, s);
+            std_basic_string_char_char_traits_char_assign_basicstringR(&x->s, &t);
+            String_Dtor(&t, 0);
+        }
+    }
+}
+#pragma pop
+#endif

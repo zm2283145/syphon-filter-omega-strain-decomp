@@ -126,9 +126,21 @@ extern "C" void FrontEnd_SetLoadingScreen(Self7D90* self, int on, char* a, char*
     }
     if (on) {
         g_GuiSoundGate = 1;
+#if REGION_PAL
+        {
+            char* aa = a ? a : D_004ACEB0;
+            char* bb = b ? b : D_004ACEB8;
+            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), bb, aa);
+        }
+        if (!D_0051EF80 && a) {
+            b = b ? b : D_004ACEB8;
+            D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, D_004ACEB0);
+        }
+#else
         a = a ? a : D_004ACEB0;
         b = b ? b : D_004ACEB8;
         D_0051EF80 = GuiManager_OpenGui(Gui_Manager(), b, a);
+#endif
         {
             VObj* o = Gui_Canvas();
             o->f64(D_0051EF80, 1000);

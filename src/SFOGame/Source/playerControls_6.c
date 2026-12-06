@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* headers shared by the blocks below */
 #include "types.h"
 #include "curve_count_down.h"
@@ -54,8 +55,12 @@ extern "C" int std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter_listdeleter(int
 typedef struct H { int v; } H;
 typedef struct T { char pad[0xC8]; int c8; H cc; char padD0[0xE4-0xD0]; CurveCountDown cd; char list[4]; char* sent; int first; } T;
 /* .word 0x46000006 is mov.s $f0,$f0: CW deletes the self-move of the max.s idiom after a branch. */
+#if REGION_KOR
+static inline float Max3_(float a, float b) { float r; asm { max.s r, b, a } return r; }
+#else
 static inline float Max3_(float a, float b) { float r; asm { .word 0x46000006
  max.s r, b, a } return r; }
+#endif
 static inline int CD(CurveCountDown* p, float dt) { float old = p->remaining; p->remaining -= dt; p->remaining = Max3_(p->remaining, 0.0f); return old > 0.0f && p->remaining == 0.0f; }
 static inline char* Identity(char*a){return a;}
 static inline void clr0(char*a){int r;int f;char*l;l=Identity(a+0xF0);f=F_(a,0xF4,int);std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter_listdeleter(&r,a+0xEC,&f,&l);}

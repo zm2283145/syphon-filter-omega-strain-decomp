@@ -154,8 +154,8 @@ struct S_0029CBB0 {
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
     virtual int v15();
-    char pad4[0x88 - 4]; int f88; char pad8C[0xF0 - 0x8C + REGION_SEL(0, 0x10)]; void* pF0; void* pF4; char padF8[0x100 - 0xF8]; void* p100;
-    char pad104[0x10C - 0x104 + REGION_SEL(0, 8)]; Tab_0029CBB0* tabs[3]; int f118;
+    char pad4[0x88 - 4]; int f88; char pad8C[0xF0 - 0x8C + REGION_KSEL(REGION_SEL(0, 0x10), 0x10)]; void* pF0; void* pF4; char padF8[0x100 - 0xF8]; void* p100;
+    char pad104[0x10C - 0x104 + REGION_KSEL(REGION_SEL(0, 8), 8)]; Tab_0029CBB0* tabs[3]; int f118;
 };
 extern "C" {
 extern Ui_0029CBB0* D_004FFC04;
@@ -214,6 +214,9 @@ static inline void SetText_0029CBB0(S_0029CBB0* self, char* key)
         GuiTextWidget_SetText(self->pF0, t, 0);
 }
 /* Selects one of the three tabs of the page and fills its list widget. */
+#if REGION_KOR
+extern "C" void* GuiWidget_FindChild_charP(void* self, char* name);
+#endif
 extern "C" void GuiOnlineConnect_ShowGroup(S_0029CBB0* self, unsigned char sel)
 {
     int i;
@@ -223,6 +226,30 @@ extern "C" void GuiOnlineConnect_ShowGroup(S_0029CBB0* self, unsigned char sel)
         if (self->tabs[i])
             self->tabs[i]->flags &= ~2;
     }
+#if REGION_KOR
+    /* Korean: the launch label, its background and the hardware widgets are only shown on group 0 */
+    {
+        Tab_0029CBB0* w = (Tab_0029CBB0*)GuiWidget_FindChild_charP(self, "label_launch_netgui_");
+        if (w) {
+            if (sel == 0) w->flags |= 2;
+            else w->flags &= ~2;
+        }
+        w = (Tab_0029CBB0*)GuiWidget_FindChild_charP(self, "textbackground7");
+        if (w) {
+            if (sel == 0) w->flags |= 2;
+            else w->flags &= ~2;
+        }
+        w = (Tab_0029CBB0*)GuiWidget_FindChild_charP(self, "label_hardware");
+        if (w) {
+            if (sel != 0) w->flags &= ~2;
+        }
+        w = (Tab_0029CBB0*)GuiWidget_FindChild_charP(self, "hardwareconfig");
+        if (w) {
+            if (sel == 0) w->flags |= 2;
+            else w->flags &= ~2;
+        }
+    }
+#endif
     if (sel == 4) {
         self->f118 = 4;
         return;
@@ -451,7 +478,7 @@ void GuiOnlineConnect_ShowGroup(S_0029D120* self, int a);
 #define GuiOnlineConnect_ShowGroup(a0, a1) (GuiOnlineConnect_ShowGroup((S_0029CBB0 *)(a0), (unsigned char)(a1))) /* merge_units */
 
 void SFOLobby_ConfigScreenExit(void* g);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 int SFOLobby_GetErrorDetails(void* g, int a); /* PAL keeps the full register and narrows it at the first test */
 #else
 unsigned char SFOLobby_GetErrorDetails(void* g, int a);
@@ -478,7 +505,7 @@ int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* 
 #define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */
 struct PStr_0029D120;
 struct PV_0029D120;
@@ -536,7 +563,13 @@ struct PV_0029D120 {
     PV_0029D120() { std_vector_cString_ctor(this); own = 1; }
     ~PV_0029D120() { std_vector_deleter_cString_dtor(this, 0); }
     struct It { PStr_0029D120* p; It(PStr_0029D120* q) : p(q) {} It operator+(int n) const { return It(p + n); } };
+#if REGION_KOR
+    /* Korean build: the element array is read through an accessor (hoisted data-pointer address) */
+    PStr_0029D120*& Data() { return data; }
+    void push_back(const PStr_0029D120& s) { std_vector_imp_cString_insert(this, (It(Data()) + count).p, 1, &s); }
+#else
     void push_back(const PStr_0029D120& s) { std_vector_imp_cString_insert(this, (It(data) + count).p, 1, &s); }
+#endif
     int size() { return count; }
     PStr_0029D120& operator[](unsigned int i) { return data[i]; }
     void clear() { std_vector_deleter_cString_clear(this); }
@@ -547,13 +580,28 @@ struct PS_0029D120 {
     char fC4[0x1C]; char fE0[0x1C]; L_0029D120* pFC; char pad100[0x3C]; int f13C;
 };
 struct PFE_0029D120 { char pad[0x310]; unsigned char b310; };
-struct PMC_0029D120 { char pad[0x59D]; unsigned char b59D; };
+struct PMC_0029D120 { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; }; /* Korean: card state bytes 4 higher */
 enum PIcon_0029D120 { PI0, PI1, PI2 };
+#if REGION_KOR
+extern "C" unsigned char KOR_005446D8; /* reconnect answer of the online/offline select screen */
+#endif
 extern "C" void GuiOnlineConnect_ListConfigs(PS_0029D120* self)
 {
     void* g = cDME_GetLobby();
     if (!g)
         return;
+#if REGION_KOR
+    /* Korean: after an accepted reconnect prompt the configuration screen is only restarted (state 0xB) */
+    if (KOR_005446D8) {
+        if (SFOLobby_ConfigScreenStart(g, (void*)cGameFrontEnd_LobbyCallback, self->fA8, self->fC4, self->fE0)) {
+            self->f88 = 0xB;
+        } else {
+            self->f88 = 5;
+            GuiOnlineConnect_Back((Self*)self, 0, 0);
+        }
+        return;
+    }
+#endif
     PStr_0029D120 title(nGlobalization_GetString_charP(D_pal_004B1EC8));
     PStr_0029D120 msg(nGlobalization_GetString_charP(D_pal_004B1ED8));
     self->f13C = PUSHBOX(D_004FFC04, 0, title.c_str(), msg.c_str(), 0, 0, 0);
@@ -616,6 +664,9 @@ extern "C" void GuiOnlineConnect_ListConfigs(PS_0029D120* self)
                 hw = PStr_0029D120(e->name94);
             }
             SU8(&hw);
+#if REGION_KOR
+            if (!special) /* Korean: the placeholder text is not converted */
+#endif
             SU8(&text);
             self->v98.push_back(hw);
             if (e->fC >= 0) {

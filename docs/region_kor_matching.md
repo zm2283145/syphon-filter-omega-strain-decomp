@@ -353,7 +353,7 @@ matches, but a data relocation target differs); `mismatch`.
     helper is called from `GuiTitleScreen_VerifyMemCard` (2), `FrontEnd_SetLoadingScreen`, `SaveAgentWidget_Prepare` and
     `SaveAgentWidget_SpaceCheck`, where the Korean code has the compiled shape.
 
-* **Round 12 (claude-kor-4): the unit compiler, memory-card messages, more PAL forms (628 -> 666).**
+* **Round 12 (claude-kor-4): the unit compiler, memory-card messages, more PAL forms (628 -> 694).**
   * **The "unfilled delay slot / aligned label" signature is the compiler build.** Korean is CodeWarrior b38 output
     throughout. `tools/region_match.py` only mapped b50 to b38; units the US configuration compiles with
     `mwcps2-3.0.3-020716` (`AgentData_9`, `GuiStartMenu_8`) were therefore compiled with 3.0.3 for Korean too, and 3.0.3
@@ -441,6 +441,13 @@ matches, but a data relocation target differs); `mismatch`.
   * **Not in the Korean executable (evidence only, totals unchanged).** `cMemCard_FileExists`: all eight Korean calls
     of `WildcardCompare` lie inside matched functions and between `cMemCard_GetFilenames` and `cMemCard_MakeGameDir`
     there is only a 0x7C-byte wait helper (0x4331F0); PAL lacks the function as well.
+  * **Third batch: GuiOnlineConnect.** All of `GuiOnlineConnect.c` / `GuiOnlineConnect_2.c` now match on the PAL forms
+    (the Korean object has the PAL layout, `include/loose02_types.h`). Korean additions: `ShowGroup` shows/hides
+    `"label_launch_netgui_"`, `"textbackground7"`, `"label_hardware"` and `"hardwareconfig"` after the tab loop;
+    `Connect` skips the progress widget on a reconnect (`arg == -1`), has no DNAS display and leaves on error 6;
+    `onWake` / `ListConfigs` take a short path when the reconnect prompt was accepted (`KOR_005446D8`, state 0xB);
+    `HandleEvent` records the answer of box 0x22 in two bytes at 0x140; `onAdd` shows `"label_press"` on the logo page.
+    `ListConfigs` is pal-3's natural C++ with a `Data()` accessor in `push_back` (hoisted data-pointer address, spilled).
 
 ## Blockers / skipped
 
@@ -488,7 +495,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-687 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+694 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

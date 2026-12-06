@@ -53,10 +53,10 @@ static inline void merge_flush_func_0032D040(void) {} /* merge_units */
 /* PAL: built with strength reduction on (the US text keeps its pragma and hand-written offsets). The two
  * special-key loops are plain indexed `for` loops that the compiler reduces itself; the widget/type/index
  * vectors are indexed with an unsigned value (vector operator[] takes size_type), which it does not reduce. */
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
 #pragma opt_strength_reduction off
 #endif
-#define KB_IDX(i) REGION_SEL(i, (unsigned int)(i))
+#define KB_IDX(i) REGION_KSEL(REGION_SEL(i, (unsigned int)(i)), (unsigned int)(i))
 typedef struct KbEntry {
     unsigned char key;
     char p1[5];
@@ -74,7 +74,7 @@ typedef struct KbTable {
 
 typedef struct KbSelf {
     char p0[0x64];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     int hash;
     char p68[4];
 #endif
@@ -99,12 +99,26 @@ extern char D_004B8CF0[];
 extern void std_vector_pod_int_resize(void *v, int n, int *fill);
 extern void GuiTextWidget_SetText(void *w, char *s, int a, int b);
 extern void GuiKeyboard_Relabel(KbSelf *self, unsigned int flags);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 typedef struct KbPalPair { unsigned short a; unsigned short b; } KbPalPair;
 typedef struct KbPalSpecial { unsigned short id; KbPalPair *pairs; int count; } KbPalSpecial;
 extern int func_pal_00332A50(int h, unsigned short c);
 #endif
 
+#if REGION_KOR
+/* Korean build: the three arrays are read through an accessor of the embedded vectors (hoisted data-pointer addresses) */
+typedef struct KbVec { int x0; int count; void *data; } KbVec;
+static inline void **KbDataP(KbVec *v) { return &v->data; }
+#define KB_INDEX(s) (*(int **)KbDataP((KbVec *)((char *)(s) + 0x88)))
+#define KB_TYPES(s) (*(int **)KbDataP((KbVec *)((char *)(s) + 0x78)))
+#define KB_WIDGETS(s) (*(void ***)KbDataP((KbVec *)((char *)(s) + 0x68)))
+#undef KB_IDX
+#define KB_IDX(i) (unsigned int)(i)
+#else
+#define KB_INDEX(s) ((s)->index)
+#define KB_TYPES(s) ((s)->types)
+#define KB_WIDGETS(s) ((s)->widgets)
+#endif
 void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
 {
     int i;
@@ -115,11 +129,18 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
     self->tab = &D_0052AF60[mode];
     std_vector_pod_int_resize(self->vec80, *(volatile int *)&self->count, &D_004926C0);
     for (i = 0; i < *(volatile int *)&self->count; i++)
-        self->index[KB_IDX(i)] = -1;
+        KB_INDEX(self)[KB_IDX(i)] = -1;
     if (self->count == self->count74) {
         if (self->tab) {
             self->b9C = 0;
-            for (i = 0; i < self->count; i++) {
+#if REGION_KOR
+            { /* Korean: block-scope counter (register order) */
+            int kbi;
+#define KB_I kbi
+#else
+#define KB_I i
+#endif
+            for (KB_I = 0; KB_I < self->count; KB_I++) {
                 KbTable *t;
                 KbEntry *e;
                 int key;
@@ -129,11 +150,11 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
                 j = 0;
                 if (j < n) {
                     e = t->items;
-                    key = self->types[KB_IDX(i)];
+                    key = KB_TYPES(self)[KB_IDX(KB_I)];
                     do {
                         if (e->key == key) {
-                            self->index[KB_IDX(i)] = j;
-                            GuiTextWidget_SetText(self->widgets[KB_IDX(i)], D_004B8CF0, 0, j);
+                            KB_INDEX(self)[KB_IDX(KB_I)] = j;
+                            GuiTextWidget_SetText(KB_WIDGETS(self)[KB_IDX(KB_I)], D_004B8CF0, 0, j);
                             break;
                         }
                         j++;
@@ -141,6 +162,10 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
                     } while (j < n);
                 }
             }
+#if REGION_KOR
+            }
+#endif
+#undef KB_I
             {
                 int k;
                 int off;
@@ -158,7 +183,7 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
             }
         }
         GuiKeyboard_Relabel(self, 0);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         /* PAL layout hash */
         self->hash = 1;
         {

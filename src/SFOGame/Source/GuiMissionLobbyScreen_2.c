@@ -191,7 +191,11 @@ extern "C" int GuiMissionLobbyScreen_onMessage(MenuScreen* o, void* w, unsigned 
                 Str33E4 s;
                 char* t;
                 std_basic_string_char_char_traits_char_ctor_charP(&s, data);
+#if REGION_KOR
+                if (cDME_GetLobby()) { /* Korean: no text conversion check */
+#else
                 if (func_pal_0041ED90(&s) && cDME_GetLobby()) {
+#endif
                     t = std_basic_string_char_char_traits_char_c_str(&s);
                     if (SFOLobby_SendChat(cDME_GetLobby(), t, o->lobbyId)) goto sent;
                 }

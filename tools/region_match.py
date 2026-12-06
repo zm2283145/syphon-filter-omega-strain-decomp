@@ -819,7 +819,9 @@ class UnitCheck:
         if b is not None:
             # Where the carry-over located it, where the alignment puts it,
             # then anywhere between its located US-order neighbours.
-            for a in (b.region, hints.get(b.us)):
+            # (a region_symbols.txt address for the function is tried too: tiny functions have more
+            # identical copies than the search limit; the candidate is verified like any other)
+            for a in (b.region, hints.get(b.us), self.c.region_only.get(name)):
                 if a is not None and a not in near and pat.equal(img, a):
                     near.append(a)
             lo, hi = self.c.window(b)[2:]

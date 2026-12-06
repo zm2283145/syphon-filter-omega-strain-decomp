@@ -263,7 +263,7 @@ typedef struct Game288060 {
 } Game288060;
 
 typedef struct Cfg288060 {
-    char pad[0x59D];
+    char pad[REGION_KSEL(0x59D, 0x5A1)]; /* Korean: card state bytes 4 higher */
     unsigned char x59D;
 } Cfg288060;
 
@@ -287,7 +287,7 @@ extern "C" unsigned char D_004FFBB8;
 
 
 extern "C" unsigned char D_004FFBB1;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern "C" int D_pal_004F1C30;
 #endif
 #if 0 /* merge_units */
@@ -322,7 +322,7 @@ extern "C" void GuiWidget_onAdvanceTime(Self288060* self, float dt);
 extern "C" void GuiTitleScreen_onAdvanceTime(Self288060* self, float dt)
 {
     Ent288060* e = GuiWidget_FindChild_charP(self, D_0048B3F0);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     Cfg288060** mc = &g_MemCard;
 #endif
     unsigned char flag = g_MemCard->x59D != 0;
@@ -338,8 +338,8 @@ extern "C" void GuiTitleScreen_onAdvanceTime(Self288060* self, float dt)
         }
     }
     D_004FFBB8 = flag;
-#if REGION_PAL
-    D_pal_004F1C30 = *(int*)((char*)*mc + 0x5A8);
+#if REGION_PAL || REGION_KOR
+    D_pal_004F1C30 = *(int*)((char*)*mc + REGION_KSEL(0x5A8, 0x5AC));
 #endif
     if (self->x48) {
         if (Gui_Canvas()->x2C->x8 != self) {

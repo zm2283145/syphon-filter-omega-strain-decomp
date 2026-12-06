@@ -353,7 +353,7 @@ matches, but a data relocation target differs); `mismatch`.
     helper is called from `GuiTitleScreen_VerifyMemCard` (2), `FrontEnd_SetLoadingScreen`, `SaveAgentWidget_Prepare` and
     `SaveAgentWidget_SpaceCheck`, where the Korean code has the compiled shape.
 
-* **Round 12 (claude-kor-4): the unit compiler, memory-card messages, more PAL forms (628 -> 652).**
+* **Round 12 (claude-kor-4): the unit compiler, memory-card messages, more PAL forms (628 -> 666).**
   * **The "unfilled delay slot / aligned label" signature is the compiler build.** Korean is CodeWarrior b38 output
     throughout. `tools/region_match.py` only mapped b50 to b38; units the US configuration compiles with
     `mwcps2-3.0.3-020716` (`AgentData_9`, `GuiStartMenu_8`) were therefore compiled with 3.0.3 for Korean too, and 3.0.3
@@ -381,6 +381,20 @@ matches, but a data relocation target differs); `mismatch`.
     constructor keep their existing Korean forms (widening every PAL guard of the file loses the constructor).
   * **Tools (workspace).** `allon.py` widens all PAL guards per merge block and lists functions that then match or change
     size; `qd.py` is a fast compiled-vs-Korean instruction diff; `cscan.py` compiles a variant with every CodeWarrior build.
+  * **Second batch.** `cGameFrontEnd_NextFrame` matches with the shared PAL-round text (`__umoddi3` named in the Korean
+    `region_symbols.txt`). Korean drops the PAL text-conversion checks (`func_pal_0041ED90`) again:
+    `GuiAccountLogin_RegisterAccount`, `GuiAccountLogin_LoginAccount`, `GuiMissionLobbyScreen_onMessage`;
+    `GuiAccountLogin_onInput` has no network-configuration shortcut. Cached state: `GuiTitleScreen_SavedAgentExists`
+    keeps its answer per card slot id (`KOR_004979F0`, `KOR_005134E0`), `GuiAgentDirectoryWidget_UpdateNameList` returns
+    early when the slot id cached at 0x80 is unchanged and `GuiAgentDirectoryWidget_onWake` resets that cache to -4.
+    `GuiOnlineConnect_Update` restarts the connection in state 0xB (set by the reconnect prompt).
+    `GuiKeyboard_ApplyLayout` is the PAL form read through a C accessor of the embedded vectors (unsigned index, block-scope
+    counter in the second loop). `FrontEnd_CreateCanvas` still compares the ini key but has one interface hog.
+    `GuiTitleScreen_onAdvanceTime` and `GuiGameOptions_onMessage` differ from PAL only in card offsets / a box id.
+  * **Placement.** `GuiObjectives_GetClassName` / `_IsClass` are at 0x46C0F0 / 0x46C100 and `GuiMapScreen_IsClass` at
+    0x47A3C0 (the carry-over had paired the GuiMapScreen copies with GuiObjectives); a `region_symbols.txt` address of a
+    function is now also tried as a candidate by `check_function`, because such tiny functions have more identical
+    copies than the search limit.
 
 ## Blockers / skipped
 
@@ -428,7 +442,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-652 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+666 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

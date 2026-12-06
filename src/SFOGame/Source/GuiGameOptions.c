@@ -981,7 +981,7 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
 #else
                 std_basic_string_char_char_traits_char_ctor_charP(&s, nGlobalization_GetString_charP(D_004AA7C0));
 #endif
-                { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&t), txt, self, REGION_KSEL(REGION_SEL(0xB, 0xC), 0xB) REGION_PAL_ARG(0) REGION_KARG(0)); }
+                { char* txt = std_basic_string_char_char_traits_char_c_str(&s); cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&t), txt, self, REGION_KSEL(REGION_SEL(0xB, 0xC), 0xC) REGION_PAL_ARG(0) REGION_KARG(0)); }
                 GuiGameOptions_SetValues(self, 0x800);
                 String_Dtor(&s, 0);
                 String_Dtor(&t, 0);

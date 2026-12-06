@@ -1099,20 +1099,23 @@ void GuiOnlineConnect_Advance(S_0029E1A0* self);
 #endif /* merge_units */
 #define GuiOnlineConnect_Advance(a0) (GuiOnlineConnect_Advance((S_0029DFC0 *)(a0))) /* merge_units */
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_0053B2C8;
 extern char D_pal_004B1EC8[];
 char* nGlobalization_GetString_charP(char* key);
 int GuiOnlineConnect_RetrieveServerNotices(void* self);
 #endif
 }
+#if REGION_KOR
+extern "C" unsigned char KOR_005446D8; /* reconnect answer of the online/offline select screen */
+#endif
 extern "C" void GuiOnlineConnect_Update(S_0029E1A0* self)
 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     unsigned char palBusy = D_pal_0053B2C8;
 #endif
     GuiLobbyScreen_onAdvanceTime(self);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     if (palBusy)
         return;
 #endif
@@ -1128,7 +1131,7 @@ extern "C" void GuiOnlineConnect_Update(S_0029E1A0* self)
             Str_0029E1A0 a;
             Str_0029E1A0 b;
             self->f88 = 4;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             std_basic_string_char_char_traits_char_ctor_charP(&a, nGlobalization_GetString_charP(D_pal_004B1EC8));
 #else
             std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 1, 0, 0, 0, 0));
@@ -1151,7 +1154,7 @@ extern "C" void GuiOnlineConnect_Update(S_0029E1A0* self)
         cGameFrontEnd_PlayMusic(D_004FFC04, 0);
     }
     if (self->f88 == 7) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         if (GuiOnlineConnect_RetrieveServerNotices(self))
             GuiOnlineConnect_Advance(self);
 #else
@@ -1176,6 +1179,15 @@ extern "C" void GuiOnlineConnect_Update(S_0029E1A0* self)
             GuiOnlineConnect_Advance(self);
 #endif
     }
+#if REGION_KOR
+    /* Korean: state 0xB (reconnect requested by the online/offline select screen) starts the connection again */
+    if (self->f88 == 0xB) {
+        self->f88 = 5;
+        GuiOnlineConnect_ShowGroup(self, 4);
+        GuiOnlineConnect_Connect((O_DAF0*)self, (void*)-1);
+        KOR_005446D8 = 0;
+    }
+#endif
 }
 #undef D_004FFC04 /* merge_units */
 #undef FrontEnd_StopMusic /* merge_units */

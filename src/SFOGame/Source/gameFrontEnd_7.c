@@ -88,10 +88,16 @@ void FrontEnd_CreateCanvas(SelfB8C0* self, int flag)
     cInterfaceManager_Init(D_00571DC0);
     cInterfaceManager_SetHogList(D_00571DC0, D_004FFB8C);
 #if REGION_PAL || REGION_KOR
+#if REGION_KOR
+    /* Korean: the key is still compared, but there is only one interface hog */
+    String_CompareNoCase(cSFOini_GetKeyValue(D_pal_004B2AD8), D_pal_004B2AE8);
+    hog = D_pal_004B2AE8;
+#else
     {
         int pal = String_CompareNoCase(cSFOini_GetKeyValue(D_pal_004B2AD8), D_pal_004B2AE8) == 0;
         hog = pal ? D_pal_004B2AE8 : D_pal_004B2AF0;
     }
+#endif
 #endif
     sprintf(buf, D_004AD098, D_0048B2F8);
     cInterfaceManager_AddHogPath(D_00571DC0, buf);

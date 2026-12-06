@@ -1714,6 +1714,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiTitleScreen_onAdvanceTime",
+   "symbol": "GuiTitleScreen_onAdvanceTime",
+   "unit": "SFOGame/Source/GuiTitleScreen",
+   "region_address": "0x00288030",
+   "us_address": "0x00288060",
+   "size": 532,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiTitleScreen_onWake",
    "symbol": "GuiTitleScreen_onWake",
    "unit": "SFOGame/Source/GuiTitleScreen",
@@ -1732,6 +1741,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiTitleScreen_SavedAgentExists",
+   "symbol": "GuiTitleScreen_SavedAgentExists",
+   "unit": "SFOGame/Source/gameConsole",
+   "region_address": "0x002885C0",
+   "us_address": "0x00288510",
+   "size": 424,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiTitleScreen_onAdd",
    "symbol": "GuiTitleScreen_onAdd",
    "unit": "main/tank/tank_2886D0",
@@ -1741,12 +1759,48 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiAccountLogin_RegisterAccount",
+   "symbol": "GuiAccountLogin_RegisterAccount",
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "region_address": "0x00289970",
+   "us_address": "0x00288E90",
+   "size": 876,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiAccountLogin_SaveDone",
    "symbol": "GuiAccountLogin_SaveDone",
    "unit": "SFOGame/Source/GuiAccountLogin",
    "region_address": "0x00289CE0",
    "us_address": "0x002891D0",
    "size": 616,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiAccountLogin_LoginAccount",
+   "symbol": "GuiAccountLogin_LoginAccount",
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "region_address": "0x00289F50",
+   "us_address": "0x00289440",
+   "size": 1440,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiAccountLogin_onInput",
+   "symbol": "GuiAccountLogin_onInput",
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "region_address": "0x0028A4F0",
+   "us_address": "0x00289990",
+   "size": 524,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiAccountLogin_onMessage",
+   "symbol": "GuiAccountLogin_onMessage",
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "region_address": "0x0028A700",
+   "us_address": "0x00289C80",
+   "size": 1432,
    "carry_status": "absent"
   },
   {
@@ -1867,6 +1921,24 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiAgentDirectoryWidget_UpdateNameList",
+   "symbol": "GuiAgentDirectoryWidget_UpdateNameList",
+   "unit": "SFOGame/Source/GuiAgentLoad_7",
+   "region_address": "0x00294560",
+   "us_address": "0x00292E80",
+   "size": 1400,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiAgentDirectoryWidget_onWake",
+   "symbol": "GuiAgentDirectoryWidget_onWake",
+   "unit": "SFOGame/Source/GuiAgentLoad_4",
+   "region_address": "0x00294DE0",
+   "us_address": "0x002936E0",
+   "size": 52,
+   "carry_status": "unplaced"
+  },
+  {
    "name": "PtrVector_Erase_2939D0",
    "symbol": "PtrVector_Erase_2939D0",
    "unit": "main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0",
@@ -1981,6 +2053,15 @@
    "region_address": "0x0029BE10",
    "us_address": "0x00299B90",
    "size": 1248,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiGameOptions_onMessage",
+   "symbol": "GuiGameOptions_onMessage",
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "region_address": "0x0029C410",
+   "us_address": "0x0029A190",
+   "size": 2064,
    "carry_status": "absent"
   },
   {
@@ -2116,6 +2197,15 @@
    "region_address": "0x002A14D0",
    "us_address": "0x0029DFC0",
    "size": 472,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiOnlineConnect_Update",
+   "symbol": "GuiOnlineConnect_Update",
+   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "region_address": "0x002A16B0",
+   "us_address": "0x0029E1A0",
+   "size": 516,
    "carry_status": "absent"
   },
   {
@@ -2386,6 +2476,24 @@
    "region_address": "0x002A96E0",
    "us_address": "0x002CB3D0",
    "size": 1720,
+   "carry_status": "absent"
+  },
+  {
+   "name": "FrontEnd_CreateCanvas",
+   "symbol": "FrontEnd_CreateCanvas",
+   "unit": "SFOGame/Source/gameFrontEnd_7",
+   "region_address": "0x002A9DA0",
+   "us_address": "0x002CB8C0",
+   "size": 544,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cGameFrontEnd_NextFrame",
+   "symbol": "cGameFrontEnd_NextFrame",
+   "unit": "SFOGame/Source/gameFrontEnd_7",
+   "region_address": "0x002AA030",
+   "us_address": "0x002CBB30",
+   "size": 664,
    "carry_status": "absent"
   },
   {
@@ -2893,6 +3001,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiKeyboard_ApplyLayout",
+   "symbol": "GuiKeyboard_ApplyLayout",
+   "unit": "SFOGame/Source/GuiKeyboard_6",
+   "region_address": "0x003343C0",
+   "us_address": "0x0032D0D0",
+   "size": 876,
+   "carry_status": "absent"
+  },
+  {
    "name": "Vector_Insert_32DBA0",
    "symbol": "Vector_Insert_32DBA0",
    "unit": "main/GuiKeyboard/GuiKeyboard_2",
@@ -3079,6 +3196,15 @@
    "region_address": "0x003460E0",
    "us_address": "0x0033DE00",
    "size": 344,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiMissionLobbyScreen_onMessage",
+   "symbol": "GuiMissionLobbyScreen_onMessage",
+   "unit": "SFOGame/Source/GuiMissionLobbyScreen_2",
+   "region_address": "0x00346250",
+   "us_address": "0x0033DF00",
+   "size": 956,
    "carry_status": "absent"
   },
   {
@@ -7162,6 +7288,14 @@
    "carry_status": "unconfirmed"
   },
   {
+   "name": "GuiObjectives_GetClassName",
+   "unit": "main/GuiObjectives/GuiObjectives_367AE0",
+   "region_address": "0x0046C0F0",
+   "us_address": "0x00367AE0",
+   "size": 12,
+   "carry_status": "unplaced"
+  },
+  {
    "name": "GuiMapScreen_IsClass",
    "unit": "SFOGame/Source/GuiMapScreen",
    "region_address": "0x0047A3C0",
@@ -7266,6 +7400,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 652,
- "bytes": 396344
+ "count": 666,
+ "bytes": 408644
 }

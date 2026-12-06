@@ -48,7 +48,7 @@ struct Txt_00288E90 { char pad[0x48]; char s48[4]; };
 struct S_00288E90 { char pad0[0x8C]; Txt_00288E90* p8C; char pad90[4]; Txt_00288E90* p94; char pad98[0x10]; int fA8; };
 extern "C" {
 extern void* D_004FFC04;
-const unsigned int D_004A9730[REGION_SEL(4, 2)] = { 0x0, 0x0 }; /* PAL: 8 bytes, followed by other rodata */
+const unsigned int D_004A9730[REGION_KSEL(REGION_SEL(4, 2), 2)] = { 0x0, 0x0 }; /* PAL: 8 bytes, followed by other rodata */
 void* cDME_GetLobby(void);
 char* std_basic_string_char_char_traits_char_c_str(void* s);
 int strlen(const char* s);
@@ -79,7 +79,7 @@ int SFOLobby_AccountCreate(void* g, char* a, char* b);
 unsigned char SFOLobby_GetErrorDetails(void* g, int a);
 int SFOLobby_AccountLoginValid(void* g, char* a, char* b);
 void cGameFrontEnd_PopMessageBox(void* ui, int id);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_00288E90* s, void* src);
 int func_pal_0041ED90(Str_00288E90* s);
 #endif
@@ -106,30 +106,42 @@ extern "C" void GuiAccountLogin_RegisterAccount(S_00288E90* self)
         void* ui = D_004FFC04;
         self->fA8 = cGameFrontEnd_PushMessageBox(ui, 0, ((char*)D_004A9730), GuiLobbyScreen_GetLobbyString(self, 0x26, 0, 0, 0, 0), 0, 0);
     }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     {
         Str_00288E90 u;
         Str_00288E90 p;
+#if !REGION_KOR
         unsigned char created = 0;
         bool valid;
+#endif
         std_basic_string_char_char_traits_char_ctor_basicstringR(&u, self->p8C->s48);
         std_basic_string_char_char_traits_char_ctor_basicstringR(&p, self->p94->s48);
+#if REGION_KOR
+        /* Korean: no text conversion check of the two strings */
+        pw = std_basic_string_char_char_traits_char_c_str(&p);
+        if ((unsigned char)SFOLobby_AccountCreate(g, std_basic_string_char_char_traits_char_c_str(&u), pw)) {
+#else
         valid = func_pal_0041ED90(&u) && func_pal_0041ED90(&p);
         if (valid) {
             pw = std_basic_string_char_char_traits_char_c_str(&p);
             created = SFOLobby_AccountCreate(g, std_basic_string_char_char_traits_char_c_str(&u), pw);
         }
         if (created) {
+#endif
             void* ui = D_004FFC04;
             cGameFrontEnd_PushMessageBox(ui, 2, ((char*)D_004A9730), GuiLobbyScreen_GetLobbyString(self, 0x25, 0, 0, 0, 0), self, 0x24);
         } else {
             int cb;
             int code;
             int r;
+#if REGION_KOR
+            r = SFOLobby_GetErrorDetails(g, 0);
+#else
             if (valid)
                 r = SFOLobby_GetErrorDetails(g, 0);
             else
                 r = -1;
+#endif
             cb = -1;
             if (r == 0x3E) {
                 char* pw2 = std_basic_string_char_char_traits_char_c_str(&p);
@@ -459,12 +471,16 @@ static inline void Assign_00289440(S_00289440* self, Str_00289440* d, int id)
     std_basic_string_char_char_traits_char_assign_basicstringR(d, &t);
     String_Dtor(&t, 0);
 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern "C" void GuiAccountLogin_LoginAccount(S_00289440* self)
 {
     void* g = cDME_GetLobby();
+#if REGION_KOR
+    unsigned char ok;
+#else
     unsigned char ok;
     unsigned char valid;
+#endif
     char* pw;
     if (!g)
         return;
@@ -473,6 +489,14 @@ extern "C" void GuiAccountLogin_LoginAccount(S_00289440* self)
         Str_00288E90 u;
         Str_00288E90 p;
         self->fA8 = cGameFrontEnd_PushMessageBox(ui, 0, D_004A9730, GuiLobbyScreen_GetLobbyString(self, 0x1B, 0, 0, 0, 0), 0, 0);
+#if REGION_KOR
+        /* Korean: no text conversion check of the two strings */
+        std_basic_string_char_char_traits_char_ctor_basicstringR(&u, self->p8C->s48);
+        std_basic_string_char_char_traits_char_ctor_basicstringR(&p, self->p94->s48);
+        pw = std_basic_string_char_char_traits_char_c_str(&p);
+        ok = SFOLobby_AccountLogIn(g, std_basic_string_char_char_traits_char_c_str(&u), pw);
+        if (ok) {
+#else
         ok = 0;
         std_basic_string_char_char_traits_char_ctor_basicstringR(&u, self->p8C->s48);
         std_basic_string_char_char_traits_char_ctor_basicstringR(&p, self->p94->s48);
@@ -482,6 +506,7 @@ extern "C" void GuiAccountLogin_LoginAccount(S_00289440* self)
             ok = SFOLobby_AccountLogIn(g, std_basic_string_char_char_traits_char_c_str(&u), pw);
         }
         if (ok) {
+#endif
             unsigned char changed;
             char* cur;
             char* n;
@@ -517,8 +542,12 @@ extern "C" void GuiAccountLogin_LoginAccount(S_00289440* self)
             int err;
             std_basic_string_char_char_traits_char_ctor_charP(&a, D_004A9730);
             std_basic_string_char_char_traits_char_ctor_charP(&b, D_004A9730);
+#if REGION_KOR
+            err = (unsigned char)SFOLobby_GetErrorDetails(g, 0);
+#else
             err = -1;
             if (valid) err = (unsigned char)SFOLobby_GetErrorDetails(g, 0);
+#endif
             switch (err) {
             case 0x3D:
                 Assign_00289440(self, &a, 0x1E);
@@ -772,7 +801,7 @@ extern "C" int GuiAccountLogin_onInput(S_00289990* self, Ev_00289990* ev)
 {
     if (Press_00289990(ev, 0x10)) {
         void* ui = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(ui, 5, D_004A9730, GuiLobbyScreen_GetLobbyString(self, 0xE, 0, 0, 0, 0), self, REGION_SEL(0x1E, 0x1F));
+        cGameFrontEnd_PushMessageBox(ui, 5, D_004A9730, GuiLobbyScreen_GetLobbyString(self, 0xE, 0, 0, 0, 0), self, REGION_KSEL(REGION_SEL(0x1E, 0x1F), 0x1F));
         return 1;
     } else {
         bool b = ev->type == 1 && ev->f2 == 0 && ev->btn == 0x80 && ev->f6 == 0;
@@ -796,6 +825,7 @@ extern "C" int GuiAccountLogin_onInput(S_00289990* self, Ev_00289990* ev)
             }
         }
     }
+#if !REGION_KOR /* Korean: no shortcut to the network configuration screen */
     {
         bool d = ev->type == 1 && ev->f2 == 0 && ev->btn == 0x20 && ev->f6 == 0;
         if (d) {
@@ -811,6 +841,7 @@ extern "C" int GuiAccountLogin_onInput(S_00289990* self, Ev_00289990* ev)
             return 1;
         }
     }
+#endif
     return GuiLobbyScreen_onInput(self, ev);
 }
 #undef D_004A9730 /* merge_units */

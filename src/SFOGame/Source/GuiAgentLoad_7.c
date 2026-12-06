@@ -59,10 +59,18 @@ extern "C" {
 static inline int AoCount(AoVec*const&v) {
     return v->vec.b;
 }
+#if REGION_KOR
+/* Korean: the list is rebuilt only when the card slot id (cfg+0x5AC) differs from the one cached at self+0x80 */
+struct KDirW_294560 { char pad[0x80]; int slotId; };
+struct KCfg_294560 { char pad[0x5AC]; int slotId; };
+#endif
 extern "C" void GuiAgentDirectoryWidget_UpdateNameList(GuiSaveAgentWidget*self) {
     int slot,unused,zero;
     AoVec files,slots;
     char decoded[16],oldname[32],newname[32],label[16];
+#if REGION_KOR
+    { KDirW_294560* k = (KDirW_294560*)self; int id = (*(KCfg_294560**)g_MemCard)->slotId; if (k->slotId == id) return; k->slotId = id; }
+#endif
     GuiWidget* focus=Gui_Canvas()->focus;
     unsigned char clearFocus=0,haveSlot=0;
     std_vector_charPtr_ctor_void_2(&files);

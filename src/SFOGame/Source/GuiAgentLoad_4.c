@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_002936E0 */
 #pragma push /* merge_units */
 /*
@@ -22,10 +23,19 @@ extern int GuiWidget_onWake(GuiWidget* self);
 extern void GuiWidget_ctor(GuiWidget* self);
 
 /* GuiSaveAgentWidget vtable slot 5: own update, then the base widget's. */
+#if REGION_KOR
+/* Korean: resets the int at 0x80 to -4, wakes the base widget first and returns the list update's result */
+int GuiAgentDirectoryWidget_onWake(GuiSaveAgentWidget* self) {
+    *(int*)((char*)self + 0x80) = -4;
+    GuiWidget_onWake(&self->base.base);
+    return GuiAgentDirectoryWidget_UpdateNameList(self);
+}
+#else
 int GuiAgentDirectoryWidget_onWake(GuiSaveAgentWidget* self) {
     GuiAgentDirectoryWidget_UpdateNameList(self);
     return GuiWidget_onWake(&self->base.base);
 }
+#endif
 
 /* GuiSaveAgentWidget constructor (GuiItem constructor inlined). */
 GuiSaveAgentWidget* GuiAgentDirectoryWidget_ctor(GuiSaveAgentWidget* self, unsigned char arg) {

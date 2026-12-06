@@ -508,7 +508,7 @@ static inline unsigned char GateOk()
     if (g_IsMultiplayer) return D_005721C0;
     return 1;
 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: the sticks are read with a mode flag, 0 while the control mode (s + 0x38) is 6, 7 or 8. */
 static inline bool ModeIs(char* s, int m) { return PI(s, 0x38) == m; }
 #define STICK_MODE_PARAM , int mode
@@ -832,7 +832,7 @@ static inline unsigned char IsZ4W(V4* p) { return IsZero4N(p); }
 static inline void FlatSub(V4& out, V4* a, V4* b) { VC t = SubC(a, b); V4* o = &out; V4* p = (V4*)&t; p->z = 0.0f; CpN(o, p); }
 static inline void Cp2(V4* d0, V4* s0, V4* d1, V4* s1) { long128 q; __asm__ volatile("lq %0, 0x0(%2)\n\tsq %0, 0x0(%1)\n\tlq %0, 0x0(%4)\n\tsq %0, 0x0(%3)" : "=&r"(q) : "r"(d0), "r"(s0), "r"(d1), "r"(s1) : "memory"); }
 /* PAL: the joystick pad block is 4 bytes further into cJoystick (see joystick_2.c). */
-#define PJ REGION_SEL(0, 4)
+#define PJ REGION_KSEL(REGION_SEL(0, 4), 4)
 extern "C" void PlayerInput_Update(char* s, float dt, char* c, char* o)
 {
     char* a;
@@ -881,7 +881,7 @@ skip:
             unsigned int q0 = (fl & 0x100) != 0;
             unsigned int q21 = (fl & 0x800) != 0;
             unsigned int q22 = (fl & 0x400) != 0;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             b.f[0] = a11;
             b.f[1] = U2F(q0);
 #else
@@ -891,7 +891,7 @@ skip:
             b.f[7] = a7;
             b.f[8] = a5;
             b.f[12] = a10;
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
             b.f[1] = a11;
 #endif
             b.f[14] = a11;
@@ -914,15 +914,15 @@ skip:
             b.f[23] = t;
         }
     }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     int stickMode = (bool)((bool)(ModeIs(s, 8) || ModeIs(s, 7)) || ModeIs(s, 6)) ? 0 : 1;
 #endif
     Vec2f l = StickL(pd + 0x40 STICK_MODE_ARG);
-    Vec2f r = StickR(pd + 0x40 REGION_PAL_ARG(0));
+    Vec2f r = StickR(pd + 0x40 REGION_PAL_ARG(0) REGION_KARG(0));
     {
         float d = D_004BBE10;
         k = 1.0f / d;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         dz = 0.43633232f;
         float dz2 = 0.17453292f;
         sc = 1.0f / (1.5707964f - dz - dz2);
@@ -941,8 +941,8 @@ skip:
         rs.x = r.x * k;
     }
     {
-        Vec2f l = StickL(pd + 0x200 REGION_PAL_ARG(0));
-        Vec2f r = StickR(pd + 0x200 REGION_PAL_ARG(0));
+        Vec2f l = StickL(pd + 0x200 REGION_PAL_ARG(0) REGION_KARG(0));
+        Vec2f r = StickR(pd + 0x200 REGION_PAL_ARG(0) REGION_KARG(0));
         ls2.z = 0.0f;
         ls2.w = 0.0f;
         rs2.z = 0.0f;
@@ -1147,10 +1147,14 @@ skip:
                     SendFx(&sd);
                     cFileMan_dtor(sd.c + 0xE4, -1);
                     cFileMan_dtor(sd.c + 0x48, -1);
-                } else if (b.f[8]) {
+                } else if (b.f[REGION_KSEL(8, 6)]) { /* Korean: the accept button is the other face button */
                     SB(0x2D) = 1;
-                    if (!SB(0xAC)) {
-                        SB(0xAC) = 1;
+                    if (!SB(REGION_KSEL(0xAC, 0xAA))) {
+                        SB(REGION_KSEL(0xAC, 0xAA)) = 1;
+#if REGION_KOR
+                        /* Korean: swallow the press (as the cancel branch does) and mask the button */
+                        { char* jp = D_0055A300; b.f[6] = 0.0f; PI(jp, 0x3C0) = 0x20; cJoystick_Debounce(jp); }
+#endif
                         if (cPickupMenu_AcceptChoices(SP(0x128), a)) {
                             cPlayerControls_KillPickup(s);
                         }
@@ -1179,7 +1183,7 @@ skip:
                 int tmp;
                 cBackpack_InitForDropping(bp, id);
                 cTimerDisable_ctor(&tmp);
-                p = (char*)cMemMan_Allocate(0, 0xB8, D_004A75A0, REGION_SEL(0x31E, 0x367));
+                p = (char*)cMemMan_Allocate(0, 0xB8, D_004A75A0, REGION_KSEL(REGION_SEL(0x31E, 0x367), 0x379));
                 cTimerDisable_dtor(&tmp, -1);
                 if (p) {
                     p = cPickupMenu_ctor(p, h, bp, a, 0, 1);
@@ -1571,7 +1575,7 @@ skip:
         UpdCam(s, c, a, rate, &acc, &off, &rot, &cam);
         {
             char* hud = g_Hud;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct && !PB(hud, 0x6A9)) {
 #else
             if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct) {

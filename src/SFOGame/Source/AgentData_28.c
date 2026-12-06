@@ -19,7 +19,7 @@ int strlen(const char *);
 #pragma push /* merge_units */
 /* cAgentData_Load 00334790 - mw38 MATCH (c62lg) */
 #pragma cplusplus on
-struct Cfg4110 { char pad[0x59D]; unsigned char b59D; unsigned char b59E; char pad59F[0x5A8-0x59F]; int i5A8; };
+struct Cfg4110 { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; /* Korean: config bytes 4 higher */ unsigned char b59E; char pad59F[0x5A8-0x59F]; int i5A8; };
 struct Mc4110 { Cfg4110 *cfg; unsigned char busy; };
 struct Ent4110 { int a, b, c; char s1[0x20]; char s2[0x80]; };
 struct Rec4110 { int v[8]; };
@@ -73,11 +73,16 @@ void cAgentData_Reset(void *self);
 void cAgentData_SetBonusBits(void *self, int a, int b);
 extern char D_0052FE00[];
 extern int g_CardSlotId;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern int D_pal_004F1C30;
 char *strncpy(char *, const char *, unsigned int);
 #endif
 }
+#if REGION_KOR
+/* Korean: the level records are read through the embedded array object's accessor */
+struct RecArr4110 { int x0; int count; Rec4110* data; };
+static inline Rec4110*& Recs4110(RecArr4110* v) { return v->data; }
+#endif
 static inline bool Idle4110(Mc4110 *m) { return !m->busy; }
 static inline void WInt4110(int v) { *(int *)D_0052FDF0 = v; D_0052FDF0 += 4; }
 static inline void WBuf4110(const void *p, int n) { memcpy(D_0052FDF0, p, n); D_0052FDF0 += n; }
@@ -85,7 +90,7 @@ static inline bool Ready4110(Mc4110 *m) { return m->cfg->b59D && m->cfg->b59E; }
 static inline int RInt4110(void) { int v = *(int *)D_0052FDF0; D_0052FDF0 += 4; return v; }
 static inline void RBuf4110(void *p, int n) { memcpy(p, D_0052FDF0, n); D_0052FDF0 += n; }
 static inline void RStr4110(char *dst) { int n = RInt4110(); memcpy(D_0052FE00, D_0052FDF0, n); D_0052FDF0 = (char *)((int *)D_0052FDF0 + ((unsigned int)(n + 3) >> 2));
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     strncpy(dst, D_0052FE00, 0x40);
 #else
     Libc_Strcpy(dst, D_0052FE00);
@@ -127,21 +132,25 @@ extern "C" int cAgentData_Load(A4110 *self, char *name, int digit)
         ok = cMemCard_LoadFile(mc, fn, D_0052FDF0, 0x4E20) != 0;
         if (ok) {
             g_CardSlotId = mc->cfg->i5A8;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             D_pal_004F1C30 = mc->cfg->i5A8;
 #endif
             *(int *)self->pad00 = RInt4110();
-#if REGION_PAL
-            if (*(int *)self->pad00 != 0x11) return 2;
+#if REGION_PAL || REGION_KOR
+            if (*(int *)self->pad00 != REGION_KSEL(0x11, 0x12)) return 2;
+#endif
+#if REGION_KOR
+            /* Korean save format 0x12: the agent name comes first, before the scrambled part */
+            if (*(int *)self->pad00 >= 0x12) RBuf4110(self->name8AC, 0x10);
 #endif
             if (*(int *)self->pad00 >= 0xC) {
                 D_0052FDF0 += 4;
                 len = strlen(D_004926D0);
                 y = 0;
                 buf = (char *)D_0052AFD0;
-                k = buf[4];
-                step = buf[5];
-                for (i = 8; i < 20000; i++) {
+                k = buf[REGION_KSEL(4, 0x14)];
+                step = buf[REGION_KSEL(5, 0x15)];
+                for (i = REGION_KSEL(8, 0x18); i < 20000; i++) {
                     buf[i] ^= (char)(k + D_004926D0[y]);
                     y++;
                     if (y >= len) {
@@ -153,11 +162,14 @@ extern "C" int cAgentData_Load(A4110 *self, char *name, int digit)
             if (*(int *)self->pad00 >= 0xB) RBuf4110(self->stats, 0x38);
             else RBuf4110(self->stats, 0x1C);
             for (a = 0; a < cBitArray_224_NumChunks(); a++) self->objectiveBits[a] = RInt4110();
+#if REGION_KOR
+            if (*(int *)self->pad00 < 0x12)
+#endif
             RBuf4110(self->name8AC, 0x10);
             RBuf4110(self->b8CC, 0x10);
             RBuf4110(self->b8BC, 0x10);
             if (*(int *)self->pad00 >= 0x10) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 RBuf4110(tmp, 0x40);
                 strncpy(self->b8DC, tmp, 0x40);
                 RBuf4110(tmp, 0x80);
@@ -189,7 +201,11 @@ extern "C" int cAgentData_Load(A4110 *self, char *name, int digit)
             if (*(int *)self->pad00 >= 5) RBuf4110(self->bufDC, 0x7D0);
             else memset(self->bufDC, 0, 0x7D0);
             if (*(int *)self->pad00 >= 8) {
+#if REGION_KOR
+                { int m; for (m = 0; m < self->nLevels; m++) RBuf4110(&Recs4110((RecArr4110*)((char*)&self->nLevels - 4))[(unsigned int)m], 0x20); }
+#else
                 for (i = 0; i < self->nLevels; i++) RBuf4110(&self->recs[(unsigned int)i], 0x20);
+#endif
             }
             if (*(int *)self->pad00 >= 0xD) {
                 memcpy(&self->bB68, D_0052FDF0, 1);

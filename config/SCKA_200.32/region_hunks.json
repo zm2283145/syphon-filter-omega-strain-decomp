@@ -315,6 +315,40 @@
   ]
  },
  {
+  "file": "include/loose04_types.h",
+  "line": 104,
+  "before": [
+   "    int unk00[20];                 /* 0x00 */",
+   "    char pad50[0x1C];",
+   "    char unk6C[0x11C];             /* 0x6C: cFileMan_ctor_void object */",
+   "    int unk188;                    /* 0x188 */",
+   "    int unk18C;                    /* 0x18C */",
+   "    char unk190[0x9C];             /* 0x190: cFileMan_ctor_void object */"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    char korSubFile[0x9C];         /* Korean only, 0x22C: cFileMan of the subtitle file; later fields +0x9C */",
+   "#endif"
+  ],
+  "after": [
+   "    int unk22C;                    /* 0x22C */",
+   "    char unk230;                   /* 0x230 */",
+   "    char unk231;                   /* 0x231 */",
+   "    char unk232;                   /* 0x232 */",
+   "    char unk233;                   /* 0x233 */",
+   "    char unk234;                   /* 0x234 */"
+  ],
+  "after_new": [
+   "    int unk22C;                    /* 0x22C */",
+   "    char unk230;                   /* 0x230 */",
+   "    char unk231;                   /* 0x231 */",
+   "    char unk232;                   /* 0x232 */",
+   "    char unk233;                   /* 0x233 */",
+   "    char unk234;                   /* 0x234 */"
+  ]
+ },
+ {
   "file": "include/loose05_types.h",
   "line": 197,
   "before": [
@@ -458,6 +492,10 @@
    "#define func_pal_00420160 KOR_00423AA0",
    "#define func_pal_0042F490 KOR_00432DD0",
    "#define func_pal_0042F6F0 KOR_00433030",
+   "#define D_pal_0049B5F0 KOR_004A1100",
+   "#define D_pal_0049B5F8 KOR_004A1108",
+   "#define D_pal_004A4A90 KOR_004AA630",
+   "#define D_pal_00567888 KOR_005743C8",
    "",
    "#endif /* REGION_KOR_NAMES_H */"
   ],
@@ -1871,6 +1909,143 @@
   ]
  },
  {
+  "file": "src/Libs/SFOLib/Source/MemCard.c",
+  "line": 119,
+  "before": [
+   "    return o;",
+   "}",
+   "#undef std_tree_pair_cObjectId_value_compare_dtor /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0040D360 */",
+   ""
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "#pragma push",
+   "typedef struct EIcon { char pad[0x1C]; char item[0x1C]; } EIcon;",
+   "typedef struct PIcon { EIcon e[(0x560) / 0x38]; char pad[0x560 - (0x560 / 0x38) * 0x38]; int count; char pad564[0x59F - 0x564]; unsigned char ready; } PIcon;",
+   "typedef struct OIcon { PIcon* p; } OIcon;",
+   "extern char D_004BED48[];",
+   "int WildcardCompare(char* pat, char* str);"
+  ],
+  "after_new": [
+   "#pragma push",
+   "typedef struct EIcon { char pad[0x1C]; char item[0x1C]; } EIcon;",
+   "/* Korean: the entry count and the config bytes sit 4 higher */",
+   "typedef struct PIcon { EIcon e[(0x560) / 0x38]; char pad[REGION_KSEL(0x560, 0x564) - (0x560 / 0x38) * 0x38]; int count; char pad564[0x59F - 0x564]; unsigned char ready; } PIcon;",
+   "typedef struct OIcon { PIcon* p; } OIcon;",
+   "extern char D_004BED48[];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard.c",
+  "line": 122,
+  "before": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0040D360 */",
+   "",
+   "#if REGION_PAL || REGION_KOR",
+   "#pragma push",
+   "typedef struct EIcon { char pad[0x1C]; char item[0x1C]; } EIcon;"
+  ],
+  "old": [
+   "typedef struct PIcon { EIcon e[(0x560) / 0x38]; char pad[0x560 - (0x560 / 0x38) * 0x38]; int count; char pad564[0x59F - 0x564]; unsigned char ready; } PIcon;"
+  ],
+  "new": [
+   "/* Korean: the entry count and the config bytes sit 4 higher */",
+   "typedef struct PIcon { EIcon e[(0x560) / 0x38]; char pad[REGION_KSEL(0x560, 0x564) - (0x560 / 0x38) * 0x38]; int count; char pad564[0x59F - 0x564]; unsigned char ready; } PIcon;"
+  ],
+  "after": [
+   "typedef struct OIcon { PIcon* p; } OIcon;",
+   "extern char D_004BED48[];",
+   "int WildcardCompare(char* pat, char* str);",
+   "",
+   "static inline int icon_find(PIcon* p, char* key) {",
+   "    int i;"
+  ],
+  "after_new": [
+   "typedef struct OIcon { PIcon* p; } OIcon;",
+   "extern char D_004BED48[];",
+   "int WildcardCompare(char* pat, char* str);",
+   "",
+   "static inline int icon_find(PIcon* p, char* key) {",
+   "    int i;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard.c",
+  "line": 157,
+  "before": [
+   "",
+   "/* merge_units: begin func_0040D3C0 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "",
+   "struct Ctx_D3C0 {"
+  ],
+  "old": [
+   "    char pad0[0x5A0];"
+  ],
+  "new": [
+   "    char pad0[REGION_KSEL(0x5A0, 0x5A4)];"
+  ],
+  "after": [
+   "    unsigned char f5A0;",
+   "};",
+   "",
+   "struct Pump_D3C0 {",
+   "    Ctx_D3C0* ctx;",
+   "    bool ok;"
+  ],
+  "after_new": [
+   "    unsigned char f5A0;",
+   "};",
+   "",
+   "struct Pump_D3C0 {",
+   "    Ctx_D3C0* ctx;",
+   "    bool ok;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard.c",
+  "line": 205,
+  "before": [
+   "#pragma push /* merge_units */",
+   "typedef struct CD580 { char pad[0x59F]; unsigned char flag; } CD580;",
+   "typedef struct OD580 { CD580* cfg; } OD580;",
+   "/* Number of 1 KB blocks needed for a payload, plus overhead. */",
+   "int cMemCard_GetClustersNeeded(OD580* o, int bytes) {",
+   "    int n = (bytes + 0x3FF) / 1024 + 1;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    /* PAL: the icon.sys check of cMemCard_IconExists, and more overhead */",
+   "    if (!icon_exists((OIcon*)o))",
+   "        n += 0x31;",
+   "    else if (bytes == 0)",
+   "        n = 0;",
+   "#else"
+  ],
+  "after_new": [
+   "    /* PAL: the icon.sys check of cMemCard_IconExists, and more overhead */",
+   "    if (!icon_exists((OIcon*)o))",
+   "        n += 0x31;",
+   "    else if (bytes == 0)",
+   "        n = 0;",
+   "#else"
+  ]
+ },
+ {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
   "line": 12,
   "before": [
@@ -1974,7 +2149,354 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 305,
+  "line": 77,
+  "before": [
+   "extern int g_ProfileLockDepth;",
+   "extern int g_TimerAccum;",
+   "extern unsigned long g_TickCounter64;",
+   "extern char D_004BED20[]; extern char D_004BED38[]; extern char D_004BED48[]; extern char D_004BED58[];",
+   "extern char* D_00494008;",
+   "extern char* D_00494010;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "extern char* D_pal_0049B5F0;",
+   "extern char* D_pal_0049B5F8;",
+   "#endif",
+   "extern int D_00493C40[];",
+   "#if 0 /* merge_units */",
+   "extern int MemCard_MemCardMain(MCP* p);"
+  ],
+  "after_new": [
+   "extern char* D_pal_0049B5F0;",
+   "extern char* D_pal_0049B5F8;",
+   "#endif",
+   "extern int D_00493C40[];",
+   "#if 0 /* merge_units */",
+   "extern int MemCard_MemCardMain(MCP* p);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 99,
+  "before": [
+   "#define Libc_Strcpy(a0, a1) ((void)Libc_Strcpy((void *)(a0), (const void *)(a1))) /* merge_units */",
+   "",
+   "extern void Libc_Strcat(char* d, const char* s);",
+   "extern void cFileMan_EncodeFilename_charP_cFileIOP_bool(Res* r, char* name, int a, int b);",
+   "extern int cFileMan_Open(Res* r);",
+   "extern int cFileMan_GetSize(Res* r);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "typedef struct ResBuf { char pad[0x2C]; int size; } ResBuf;",
+   "extern ResBuf* cFileMan_GetBuffer(Res* r);",
+   "#endif"
+  ],
+  "after": [
+   "extern void Alloc_Lock(int id);",
+   "extern void EnableIntc(int id);",
+   "extern void* cMemMan_Allocate(int heap, int size, const char* file, int line);",
+   "extern void cMemMan_Deallocate(int heap, void* p, char* file, int line);",
+   "extern void cFileMan_Read_charPP_int(Res* r, void** out, int z);",
+   "extern void cFileMan_Close(Res* r);"
+  ],
+  "after_new": [
+   "extern void Alloc_Lock(int id);",
+   "extern void EnableIntc(int id);",
+   "extern void* cMemMan_Allocate(int heap, int size, const char* file, int line);",
+   "extern void cMemMan_Deallocate(int heap, void* p, char* file, int line);",
+   "extern void cFileMan_Read_charPP_int(Res* r, void** out, int z);",
+   "extern void cFileMan_Close(Res* r);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 160,
+  "before": [
+   "        addiu d, d, 1",
+   "    done:",
+   "        .set reorder",
+   "    }",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "static inline int BufSize_D740(Res* f) { return cFileMan_GetBuffer(f)->size; }",
+   "#endif"
+  ],
+  "after": [
+   "#pragma push",
+   "/* propagation off: retail's asm clear reads the copied size/buffer registers (and buf from memory) */",
+   "#pragma opt_propagation off",
+   "/* Creates the save directory: waits for the card command, then writes the directory",
+   " * file (loaded from GAMEDATA\\\\COMMON), icon.sys and a timestamp id. */",
+   "#if REGION_PAL"
+  ],
+  "after_new": [
+   "#pragma push",
+   "/* propagation off: retail's asm clear reads the copied size/buffer registers (and buf from memory) */",
+   "#pragma opt_propagation off",
+   "/* Creates the save directory: waits for the card command, then writes the directory",
+   " * file (loaded from GAMEDATA\\\\COMMON), icon.sys and a timestamp id. */",
+   "#if REGION_PAL || REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 168,
+  "before": [
+   "#endif",
+   "#pragma push",
+   "/* propagation off: retail's asm clear reads the copied size/buffer registers (and buf from memory) */",
+   "#pragma opt_propagation off",
+   "/* Creates the save directory: waits for the card command, then writes the directory",
+   " * file (loaded from GAMEDATA\\\\COMMON), icon.sys and a timestamp id. */"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "int cMemCard_MakeGameDir(MC* c, void* data, int dsize)",
+   "{",
+   "    Res r;",
+   "    char path[0x80];",
+   "    char icon[0x20];",
+   "    char sys[0x20];"
+  ],
+  "after_new": [
+   "int cMemCard_MakeGameDir(MC* c, void* data, int dsize)",
+   "{",
+   "    Res r;",
+   "    char path[0x80];",
+   "    char icon[0x20];",
+   "    char sys[0x20];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 202,
+  "before": [
+   "    if (go) {",
+   "        cFileMan_ctor_void(&r);",
+   "        Libc_Strcpy(path, D_004BED20);",
+   "        Libc_Strcat(path, D_00494008);",
+   "        cFileMan_EncodeFilename_charP_cFileIOP_bool(&r, path, 0, 0);",
+   "        if (!(unsigned char)cFileMan_Open(&r)) {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            /* Korean: the size comes from the file's cache buffer when it has one */",
+   "            size = cFileMan_GetBuffer(&r) ? BufSize_D740(&r) : cFileMan_GetSize(&r);",
+   "#else"
+  ],
+  "after": [
+   "            size = cFileMan_GetSize(&r);",
+   "            if (g_ProfileLockEnabled) Alloc_Lock(9);",
+   "            g_ProfileLockDepth++;",
+   "            m = cMemMan_Allocate(0, size, D_004BED38, 1017);",
+   "            if (g_ProfileLockEnabled) EnableIntc(9);",
+   "            g_ProfileLockDepth--;"
+  ],
+  "after_new": [
+   "            size = cFileMan_GetSize(&r);",
+   "#endif",
+   "            if (g_ProfileLockEnabled) Alloc_Lock(9);",
+   "            g_ProfileLockDepth++;",
+   "            m = cMemMan_Allocate(0, size, D_004BED38, REGION_KSEL(1017, 1039));",
+   "            if (g_ProfileLockEnabled) EnableIntc(9);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 207,
+  "before": [
+   "        if (!(unsigned char)cFileMan_Open(&r)) {",
+   "#if REGION_KOR",
+   "            /* Korean: the size comes from the file's cache buffer when it has one */",
+   "            size = cFileMan_GetBuffer(&r) ? BufSize_D740(&r) : cFileMan_GetSize(&r);",
+   "#else",
+   "            size = cFileMan_GetSize(&r);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            if (g_ProfileLockEnabled) Alloc_Lock(9);",
+   "            g_ProfileLockDepth++;",
+   "            m = cMemMan_Allocate(0, size, D_004BED38, 1017);",
+   "            if (g_ProfileLockEnabled) EnableIntc(9);",
+   "            g_ProfileLockDepth--;",
+   "            buf = m;"
+  ],
+  "after_new": [
+   "            if (g_ProfileLockEnabled) Alloc_Lock(9);",
+   "            g_ProfileLockDepth++;",
+   "            m = cMemMan_Allocate(0, size, D_004BED38, REGION_KSEL(1017, 1039));",
+   "            if (g_ProfileLockEnabled) EnableIntc(9);",
+   "            g_ProfileLockDepth--;",
+   "            buf = m;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 210,
+  "before": [
+   "            size = cFileMan_GetBuffer(&r) ? BufSize_D740(&r) : cFileMan_GetSize(&r);",
+   "#else",
+   "            size = cFileMan_GetSize(&r);",
+   "#endif",
+   "            if (g_ProfileLockEnabled) Alloc_Lock(9);",
+   "            g_ProfileLockDepth++;"
+  ],
+  "old": [
+   "            m = cMemMan_Allocate(0, size, D_004BED38, 1017);"
+  ],
+  "new": [
+   "            m = cMemMan_Allocate(0, size, D_004BED38, REGION_KSEL(1017, 1039));"
+  ],
+  "after": [
+   "            if (g_ProfileLockEnabled) EnableIntc(9);",
+   "            g_ProfileLockDepth--;",
+   "            buf = m;",
+   "            ClearMem(buf, size);",
+   "            cFileMan_Read_charPP_int(&r, &buf, 0);",
+   "            cFileMan_Close(&r);"
+  ],
+  "after_new": [
+   "            if (g_ProfileLockEnabled) EnableIntc(9);",
+   "            g_ProfileLockDepth--;",
+   "            buf = m;",
+   "            ClearMem(buf, size);",
+   "            cFileMan_Read_charPP_int(&r, &buf, REGION_KSEL(0, size));",
+   "            cFileMan_Close(&r);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 215,
+  "before": [
+   "            g_ProfileLockDepth++;",
+   "            m = cMemMan_Allocate(0, size, D_004BED38, REGION_KSEL(1017, 1039));",
+   "            if (g_ProfileLockEnabled) EnableIntc(9);",
+   "            g_ProfileLockDepth--;",
+   "            buf = m;",
+   "            ClearMem(buf, size);"
+  ],
+  "old": [
+   "            cFileMan_Read_charPP_int(&r, &buf, 0);"
+  ],
+  "new": [
+   "            cFileMan_Read_charPP_int(&r, &buf, REGION_KSEL(0, size));"
+  ],
+  "after": [
+   "            cFileMan_Close(&r);",
+   "            if ((unsigned char)(cMemCard_SaveFile(c, D_pal_0049B5F0, data, dsize, 1) != 0)) {",
+   "                ok = cMemCard_SaveFile(c, D_00494008, buf, size, 1) != 0;",
+   "                {",
+   "                    void* q = buf;",
+   "                    if (g_ProfileLockEnabled) Alloc_Lock(9);"
+  ],
+  "after_new": [
+   "            cFileMan_Close(&r);",
+   "            if ((unsigned char)(cMemCard_SaveFile(c, D_pal_0049B5F0, data, dsize, 1) != 0)) {",
+   "                ok = cMemCard_SaveFile(c, D_00494008, buf, size, 1) != 0;",
+   "                {",
+   "                    void* q = buf;",
+   "                    if (g_ProfileLockEnabled) Alloc_Lock(9);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 223,
+  "before": [
+   "            if ((unsigned char)(cMemCard_SaveFile(c, D_pal_0049B5F0, data, dsize, 1) != 0)) {",
+   "                ok = cMemCard_SaveFile(c, D_00494008, buf, size, 1) != 0;",
+   "                {",
+   "                    void* q = buf;",
+   "                    if (g_ProfileLockEnabled) Alloc_Lock(9);",
+   "                    g_ProfileLockDepth++;"
+  ],
+  "old": [
+   "                    cMemMan_Deallocate(0, q, D_004BED38, 1028);"
+  ],
+  "new": [
+   "                    cMemMan_Deallocate(0, q, D_004BED38, REGION_KSEL(1028, 1050));"
+  ],
+  "after": [
+   "                    if (g_ProfileLockEnabled) EnableIntc(9);",
+   "                    g_ProfileLockDepth--;",
+   "                }",
+   "                if (ok && (unsigned char)(cMemCard_SaveFile(c, D_pal_0049B5F8, icon, 32, 1) != 0)) {",
+   "                    sprintf(id, D_004BED58, (g_TickCounter64 + (unsigned int)(int)((float)(unsigned int)(*(volatile int*)0x10000800 + g_TimerAccum) / 5.76f)) & 0xFFFFFFFF);",
+   "                    id[32] = 0;"
+  ],
+  "after_new": [
+   "                    if (g_ProfileLockEnabled) EnableIntc(9);",
+   "                    g_ProfileLockDepth--;",
+   "                }",
+   "                if (ok && (unsigned char)(cMemCard_SaveFile(c, D_pal_0049B5F8, icon, 32, 1) != 0)) {",
+   "                    sprintf(id, D_004BED58, (g_TickCounter64 + (unsigned int)(int)((float)(unsigned int)(*(volatile int*)0x10000800 + g_TimerAccum) / 5.76f)) & 0xFFFFFFFF);",
+   "                    id[32] = 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 237,
+  "before": [
+   "                        ok = cMemCard_SaveFile(c, D_004BED48, D_00493C40, 964, 1);",
+   "                        cFileMan_dtor(&r, -1);",
+   "                        return ok;",
+   "                    }",
+   "                }",
+   "            }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            else { /* Korean frees the directory file when the first save fails */",
+   "                void* q = buf;",
+   "                if (g_ProfileLockEnabled) Alloc_Lock(9);",
+   "                g_ProfileLockDepth++;",
+   "                cMemMan_Deallocate(0, q, D_004BED38, 1067);",
+   "                if (g_ProfileLockEnabled) EnableIntc(9);",
+   "                g_ProfileLockDepth--;",
+   "            }",
+   "#endif"
+  ],
+  "after": [
+   "        }",
+   "        cFileMan_dtor(&r, -1);",
+   "    }",
+   "    return 0;",
+   "}",
+   "#else"
+  ],
+  "after_new": [
+   "        }",
+   "        cFileMan_dtor(&r, -1);",
+   "    }",
+   "    return 0;",
+   "}",
+   "#else"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_3.c",
+  "line": 327,
   "before": [
    "",
    "/* merge_units: begin func_0040DB10 */",
@@ -2008,7 +2530,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 337,
+  "line": 359,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0040DB10 */",
@@ -2042,7 +2564,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 370,
+  "line": 392,
   "before": [
    "/* merge_units: end func_0040DBB0 */",
    "",
@@ -2076,7 +2598,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 419,
+  "line": 441,
   "before": [
    "",
    "/* merge_units: begin func_0040DDC0 */",
@@ -2110,7 +2632,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 467,
+  "line": 489,
   "before": [
    "/* merge_units: end func_0040DDC0 */",
    "",
@@ -2144,7 +2666,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 496,
+  "line": 518,
   "before": [
    "        return 0;",
    "    p = c->p;",
@@ -2178,7 +2700,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 523,
+  "line": 545,
   "before": [
    "",
    "/* merge_units: begin func_0040E090 */",
@@ -2212,7 +2734,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 666,
+  "line": 688,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_0040E370 */",
@@ -2246,7 +2768,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 686,
+  "line": 708,
   "before": [
    "",
    "",
@@ -2280,7 +2802,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_3.c",
-  "line": 690,
+  "line": 712,
   "before": [
    "static inline void* new40E4C0(void) {",
    "    AllocGuard guard;",
@@ -2349,7 +2871,78 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_5.c",
-  "line": 396,
+  "line": 91,
+  "before": [
+   "        MemCard_MemCardUpdateMan(s);",
+   "        break;",
+   "    case 5:",
+   "        switch (s->sub) {",
+   "        case 0:",
+   "            sprintf(D_00571C50, \"/%s/%s\", D_00494010, s->ent[s->idx].name);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            { /* Korean: an explicit read size (field at 0x55C) overrides the directory entry's size */",
+   "            int sz = s->p55C[0];",
+   "            char* b = D_00571C50;",
+   "            if (sz == -1) sz = s->ent[s->idx].size;",
+   "            sceMc2ReadFileAsync(s->ent[0].h, b, s->arg, 0, sz);",
+   "            }",
+   "#else"
+  ],
+  "after": [
+   "            sceMc2ReadFileAsync(s->ent[0].h, D_00571C50, s->arg, 0, s->ent[s->idx].size);",
+   "            s->sub = 2;",
+   "            break;",
+   "        case 2:",
+   "            if (s->res < 0) {",
+   "                s->flag = 1;"
+  ],
+  "after_new": [
+   "            sceMc2ReadFileAsync(s->ent[0].h, D_00571C50, s->arg, 0, s->ent[s->idx].size);",
+   "#endif",
+   "            s->sub = 2;",
+   "            break;",
+   "        case 2:",
+   "            if (s->res < 0) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_5.c",
+  "line": 100,
+  "before": [
+   "            char* b = D_00571C50;",
+   "            if (sz == -1) sz = s->ent[s->idx].size;",
+   "            sceMc2ReadFileAsync(s->ent[0].h, b, s->arg, 0, sz);",
+   "            }",
+   "#else",
+   "            sceMc2ReadFileAsync(s->ent[0].h, D_00571C50, s->arg, 0, s->ent[s->idx].size);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            s->sub = 2;",
+   "            break;",
+   "        case 2:",
+   "            if (s->res < 0) {",
+   "                s->flag = 1;",
+   "                s->saveState = s->state;"
+  ],
+  "after_new": [
+   "            s->sub = 2;",
+   "            break;",
+   "        case 2:",
+   "            if (s->res < 0) {",
+   "                s->flag = 1;",
+   "                s->saveState = s->state;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MemCard_5.c",
+  "line": 405,
   "before": [
    "/* merge_units: end func_0040EED0 */",
    "",
@@ -2383,7 +2976,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_5.c",
-  "line": 426,
+  "line": 435,
   "before": [
    "        s->sub = 1;",
    "        break;",
@@ -2417,7 +3010,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MemCard_5.c",
-  "line": 481,
+  "line": 490,
   "before": [
    "    int iconParams[3];",
    "    char pad3[0x440 - 0x40C];",
@@ -2553,7 +3146,368 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 264,
+  "line": 105,
+  "before": [
+   "    int f60;",
+   "    char pad64[0x188 - 0x64];",
+   "    int f188;",
+   "    int f18C;",
+   "    char part190[4];",
+   "    char name[0x22C - 0x194];"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    char subFile[0x9C]; /* Korean only: cFileMan of the subtitle file (built by the constructor) */",
+   "#endif"
+  ],
+  "after": [
+   "    int f22C;",
+   "    unsigned char f230;",
+   "    char pad231[4];",
+   "    unsigned char f235;",
+   "    unsigned char f236;",
+   "} Sys8450;"
+  ],
+  "after_new": [
+   "    int f22C;",
+   "    unsigned char f230;",
+   "    char pad231[4];",
+   "    unsigned char f235;",
+   "    unsigned char f236;",
+   "} Sys8450;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 116,
+  "before": [
+   "    char pad231[4];",
+   "    unsigned char f235;",
+   "    unsigned char f236;",
+   "} Sys8450;",
+   "extern int g_Video;",
+   "extern unsigned char D_0055C740;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */",
+   "#endif",
+   "extern int g_TextureMgr;",
+   "extern char D_004BE1D8[];",
+   "extern char D_0055C230[];",
+   "extern int D_00538200;"
+  ],
+  "after_new": [
+   "extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */",
+   "#endif",
+   "extern int g_TextureMgr;",
+   "extern char D_004BE1D8[];",
+   "extern char D_0055C230[];",
+   "extern int D_00538200;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 171,
+  "before": [
+   "extern void cMoviePlayer_DefMain(void);",
+   "extern void videoDecMain(void);",
+   "extern void vblankHandler(void);",
+   "extern void handler_endimage(void);",
+   "void cMoviePlayer_Init(Sys8450* s)",
+   "{"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "    char path[0x80];",
+   "    Obj8450 obj;",
+   "    ThreadParam8450 tp;",
+   "    int len;",
+   "    char* name;",
+   "    int n;"
+  ],
+  "after_new": [
+   "    char path[0x80];",
+   "    Obj8450 obj;",
+   "#endif",
+   "    ThreadParam8450 tp;",
+   "#if !REGION_KOR",
+   "    int len;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 174,
+  "before": [
+   "extern void handler_endimage(void);",
+   "void cMoviePlayer_Init(Sys8450* s)",
+   "{",
+   "#if !REGION_KOR",
+   "    char path[0x80];",
+   "    Obj8450 obj;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    ThreadParam8450 tp;",
+   "    int len;",
+   "    char* name;",
+   "    int n;",
+   "    D_0055C740 = (g_Video & 4) != 0;",
+   "#if REGION_PAL"
+  ],
+  "after_new": [
+   "    ThreadParam8450 tp;",
+   "#if !REGION_KOR",
+   "    int len;",
+   "    char* name;",
+   "#endif",
+   "    int n;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 176,
+  "before": [
+   "{",
+   "#if !REGION_KOR",
+   "    char path[0x80];",
+   "    Obj8450 obj;",
+   "#endif",
+   "    ThreadParam8450 tp;"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "    int len;",
+   "    char* name;",
+   "    int n;",
+   "    D_0055C740 = (g_Video & 4) != 0;",
+   "#if REGION_PAL",
+   "    D_pal_00567888 = (g_Video & 2) != 0;"
+  ],
+  "after_new": [
+   "    int len;",
+   "    char* name;",
+   "#endif",
+   "    int n;",
+   "    D_0055C740 = (g_Video & 4) != 0;",
+   "#if REGION_PAL || REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 179,
+  "before": [
+   "    Obj8450 obj;",
+   "#endif",
+   "    ThreadParam8450 tp;",
+   "#if !REGION_KOR",
+   "    int len;",
+   "    char* name;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    int n;",
+   "    D_0055C740 = (g_Video & 4) != 0;",
+   "#if REGION_PAL",
+   "    D_pal_00567888 = (g_Video & 2) != 0;",
+   "#endif",
+   "    ClearVram(0, 0, 0, 0x80);"
+  ],
+  "after_new": [
+   "    int n;",
+   "    D_0055C740 = (g_Video & 4) != 0;",
+   "#if REGION_PAL || REGION_KOR",
+   "    D_pal_00567888 = (g_Video & 2) != 0;",
+   "#endif",
+   "    ClearVram(0, 0, 0, 0x80);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 182,
+  "before": [
+   "#if !REGION_KOR",
+   "    int len;",
+   "    char* name;",
+   "#endif",
+   "    int n;",
+   "    D_0055C740 = (g_Video & 4) != 0;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    D_pal_00567888 = (g_Video & 2) != 0;",
+   "#endif",
+   "    ClearVram(0, 0, 0, 0x80);",
+   "    cTexMan_AllocStaticVram(g_TextureMgr, 0x2D0, 0x240, 0x20);",
+   "    name = s->name;",
+   "    len = strlen(name);"
+  ],
+  "after_new": [
+   "    D_pal_00567888 = (g_Video & 2) != 0;",
+   "#endif",
+   "    ClearVram(0, 0, 0, 0x80);",
+   "    cTexMan_AllocStaticVram(g_TextureMgr, 0x2D0, 0x240, 0x20);",
+   "#if REGION_KOR",
+   "    /* Korean: the subtitle file is a member set up by the constructor */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 187,
+  "before": [
+   "    D_0055C740 = (g_Video & 4) != 0;",
+   "#if REGION_PAL || REGION_KOR",
+   "    D_pal_00567888 = (g_Video & 2) != 0;",
+   "#endif",
+   "    ClearVram(0, 0, 0, 0x80);",
+   "    cTexMan_AllocStaticVram(g_TextureMgr, 0x2D0, 0x240, 0x20);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    /* Korean: the subtitle file is a member set up by the constructor */",
+   "    cMovieSubtitles_Init(D_00571CF0, (Obj8450*)s->subFile, s->f22C);",
+   "#else"
+  ],
+  "after": [
+   "    name = s->name;",
+   "    len = strlen(name);",
+   "    strncpy(path, name, len);",
+   "    Libc_Strcpy(path + len - 3, D_004BE1D8);",
+   "    cFileMan_ctor_charP_cFileManR(&obj, path, s->part190);",
+   "    cMovieSubtitles_Init(D_00571CF0, &obj, s->f22C);"
+  ],
+  "after_new": [
+   "    name = s->name;",
+   "    len = strlen(name);",
+   "    strncpy(path, name, len);",
+   "    Libc_Strcpy(path + len - 3, D_004BE1D8);",
+   "    cFileMan_ctor_charP_cFileManR(&obj, path, s->part190);",
+   "    cMovieSubtitles_Init(D_00571CF0, &obj, s->f22C);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 197,
+  "before": [
+   "    name = s->name;",
+   "    len = strlen(name);",
+   "    strncpy(path, name, len);",
+   "    Libc_Strcpy(path + len - 3, D_004BE1D8);",
+   "    cFileMan_ctor_charP_cFileManR(&obj, path, s->part190);",
+   "    cMovieSubtitles_Init(D_00571CF0, &obj, s->f22C);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    *(volatile int*)0x10003010 = 0;",
+   "    Alloc_Lock(5);",
+   "    ChangeThreadPriority(GetThreadId(), 5);",
+   "    if (D_0055C740) {",
+   "        sceGsSetDefDBuff(D_0055C230, 0, D_00538200, D_00538204, 0, 0, 1);",
+   "    } else {"
+  ],
+  "after_new": [
+   "    *(volatile int*)0x10003010 = 0;",
+   "    Alloc_Lock(5);",
+   "    ChangeThreadPriority(GetThreadId(), 5);",
+   "    if (D_0055C740) {",
+   "        sceGsSetDefDBuff(D_0055C230, 0, D_00538200, D_00538204, 0, 0, 1);",
+   "    } else {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 255,
+  "before": [
+   "    if (!strFileOpen(s->part58, s->part190)) {",
+   "        s->f235 = 1;",
+   "    }",
+   "    s->f188 = s->f60;",
+   "    s->f18C = s->f60;",
+   "    s->f230 = 0;"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "    cFileMan_dtor(&obj, -1);",
+   "}",
+   "#undef cFileMan_dtor /* merge_units */",
+   "#undef sceGsSyncVCallback /* merge_units */",
+   "static inline void merge_flush_func_003F8450(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ],
+  "after_new": [
+   "    cFileMan_dtor(&obj, -1);",
+   "#endif",
+   "}",
+   "#undef cFileMan_dtor /* merge_units */",
+   "#undef sceGsSyncVCallback /* merge_units */",
+   "static inline void merge_flush_func_003F8450(void) {} /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 257,
+  "before": [
+   "    }",
+   "    s->f188 = s->f60;",
+   "    s->f18C = s->f60;",
+   "    s->f230 = 0;",
+   "#if !REGION_KOR",
+   "    cFileMan_dtor(&obj, -1);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "#undef cFileMan_dtor /* merge_units */",
+   "#undef sceGsSyncVCallback /* merge_units */",
+   "static inline void merge_flush_func_003F8450(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_003F8450 */"
+  ],
+  "after_new": [
+   "}",
+   "#undef cFileMan_dtor /* merge_units */",
+   "#undef sceGsSyncVCallback /* merge_units */",
+   "static inline void merge_flush_func_003F8450(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_003F8450 */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 278,
   "before": [
    "}",
    "/* cMemMan_Deallocate from heap 1 under the allocator lock; line is the MoviePlayer.cc source line. */",
@@ -2605,7 +3559,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 291,
+  "line": 305,
   "before": [
    "}",
    "/* cMemMan_Allocate from heap 1 under the allocator lock; line is the MoviePlayer.cc source line. */",
@@ -2639,7 +3593,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 293,
+  "line": 307,
   "before": [
    "static inline char* MovieAlloc(int size, int line) { AllocGuard g; return (char*)cMemMan_Allocate(1, size, MoviePlayer_srcFile, line); }",
    "/* Allocates the ten work buffers (64-byte aligned except the last). */",
@@ -2673,7 +3627,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 295,
+  "line": 309,
   "before": [
    "extern \"C\" void MoviePlayer_AllocBuffers(MovieBuffers* self)",
    "{",
@@ -2707,7 +3661,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 297,
+  "line": 311,
   "before": [
    "    self->buf[0].raw = MovieAlloc(MOVIE_BUF_SIZE_0, REGION_KSEL(REGION_SEL(0x51, 0x52), 0x54));",
    "    self->buf[0].aligned = MOVIE_ALIGN64(self->buf[0].raw);",
@@ -2741,7 +3695,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 299,
+  "line": 313,
   "before": [
    "    self->buf[1].raw = MovieAlloc(MOVIE_BUF_SIZE_1, REGION_KSEL(REGION_SEL(0x55, 0x56), 0x58));",
    "    self->buf[1].aligned = MOVIE_ALIGN64(self->buf[1].raw);",
@@ -2775,7 +3729,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 301,
+  "line": 315,
   "before": [
    "    self->buf[2].raw = MovieAlloc(MOVIE_BUF_SIZE_2, REGION_KSEL(REGION_SEL(0x59, 0x5a), 0x5c));",
    "    self->buf[2].aligned = MOVIE_ALIGN64(self->buf[2].raw);",
@@ -2809,7 +3763,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 303,
+  "line": 317,
   "before": [
    "    self->buf[3].raw = MovieAlloc(MOVIE_BUF_SIZE_3, REGION_KSEL(REGION_SEL(0x5E, 0x5f), 0x61));",
    "    self->buf[3].aligned = MOVIE_ALIGN64(self->buf[3].raw);",
@@ -2843,7 +3797,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 305,
+  "line": 319,
   "before": [
    "    self->buf[4].raw = MovieAlloc(MOVIE_BUF_SIZE_4, REGION_KSEL(REGION_SEL(0x62, 0x63), 0x65));",
    "    self->buf[4].aligned = MOVIE_ALIGN64(self->buf[4].raw);",
@@ -2877,7 +3831,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 307,
+  "line": 321,
   "before": [
    "    self->buf[5].raw = MovieAlloc(MOVIE_BUF_SIZE_5, REGION_KSEL(REGION_SEL(0x67, 0x68), 0x6a));",
    "    self->buf[5].aligned = MOVIE_ALIGN64(self->buf[5].raw);",
@@ -2911,7 +3865,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 309,
+  "line": 323,
   "before": [
    "    self->buf[6].raw = MovieAlloc(MOVIE_BUF_SIZE_6, REGION_KSEL(REGION_SEL(0x6B, 0x6c), 0x6e));",
    "    self->buf[6].aligned = MOVIE_ALIGN64(self->buf[6].raw);",
@@ -2945,7 +3899,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
-  "line": 336,
+  "line": 350,
   "before": [
    "void* cMoviePlayer_dtor(void* self, short del)",
    "{",
@@ -2978,8 +3932,1140 @@
   ]
  },
  {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 391,
+  "before": [
+   "#if 0 /* merge_units */",
+   "extern int MoviePlayer_AllocBuffers(Unk3F9380*);",
+   "#endif /* merge_units */",
+   "#define MoviePlayer_AllocBuffers(a0) (MoviePlayer_AllocBuffers((MovieBuffers *)(a0))) /* merge_units */",
+   "",
+   ""
+  ],
+  "old": [
+   "/* Constructor: clears the object, copies *src into the second sub-object, then runs two setup passes. */",
+   "Unk3F9380* cMoviePlayer_ctor(Unk3F9380* self, int* src, int arg) {"
+  ],
+  "new": [
+   "/* Constructor: clears the object, copies *src into the second sub-object, then runs two setup passes.",
+   " * Korean: a second source record names the subtitle file. */",
+   "#if REGION_KOR",
+   "#define REGION_KOR_PARAM int* subSrc,",
+   "#else",
+   "#define REGION_KOR_PARAM",
+   "#endif",
+   "Unk3F9380* cMoviePlayer_ctor(Unk3F9380* self, int* src, REGION_KOR_PARAM int arg) {"
+  ],
+  "after": [
+   "    self->unk00[0] = 0;",
+   "    self->unk00[1] = 0;",
+   "    self->unk00[2] = 0;",
+   "    self->unk00[3] = 0;",
+   "    self->unk00[4] = 0;",
+   "    self->unk00[5] = 0;"
+  ],
+  "after_new": [
+   "    self->unk00[0] = 0;",
+   "    self->unk00[1] = 0;",
+   "    self->unk00[2] = 0;",
+   "    self->unk00[3] = 0;",
+   "    self->unk00[4] = 0;",
+   "    self->unk00[5] = 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 423,
+  "before": [
+   "    self->unk00[18] = 0;",
+   "    self->unk00[19] = 0;",
+   "    cFileMan_ctor_void(self->unk6C);",
+   "    self->unk188 = 0;",
+   "    self->unk18C = 0;",
+   "    cFileMan_ctor_void(self->unk190);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    cFileMan_ctor_void(self->korSubFile);",
+   "#endif"
+  ],
+  "after": [
+   "    self->unk22C = arg;",
+   "    self->unk230 = 0;",
+   "    self->unk231 = 0;",
+   "    self->unk232 = 0;",
+   "    self->unk233 = 0;",
+   "    self->unk234 = 0;"
+  ],
+  "after_new": [
+   "    self->unk22C = arg;",
+   "    self->unk230 = 0;",
+   "    self->unk231 = 0;",
+   "    self->unk232 = 0;",
+   "    self->unk233 = 0;",
+   "    self->unk234 = 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MoviePlayer_2.c",
+  "line": 435,
+  "before": [
+   "    self->unk232 = 0;",
+   "    self->unk233 = 0;",
+   "    self->unk234 = 0;",
+   "    self->unk235 = 0;",
+   "    self->unk236 = 1;",
+   "    cFileMan_EncodeFilename_charP_cFileManR(self->unk190, src + 1, src);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    cFileMan_EncodeFilename_charP_cFileManR(self->korSubFile, subSrc + 1, subSrc);",
+   "#endif"
+  ],
+  "after": [
+   "    MoviePlayer_AllocBuffers(self);",
+   "    cMoviePlayer_Init(self);",
+   "    return self;",
+   "}",
+   "#undef cMoviePlayer_Init /* merge_units */",
+   "#undef MoviePlayer_AllocBuffers /* merge_units */"
+  ],
+  "after_new": [
+   "    MoviePlayer_AllocBuffers(self);",
+   "    cMoviePlayer_Init(self);",
+   "    return self;",
+   "}",
+   "#undef cMoviePlayer_Init /* merge_units */",
+   "#undef MoviePlayer_AllocBuffers /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 19,
+  "before": [
+   "#include \"alloc_guard.h\"",
+   "#pragma pop",
+   "",
+   "#pragma cplusplus on",
+   "",
+   "typedef struct SubEntry {"
+  ],
+  "old": [
+   "    char text[REGION_SEL(3, 4)][100];   /* 0x000 */"
+  ],
+  "new": [
+   "    char text[REGION_KSEL(REGION_SEL(3, 4), 4)][100];   /* 0x000 */"
+  ],
+  "after": [
+   "    int count;           /* 0x12C (PAL 0x190) */",
+   "    float start;         /* 0x130 */",
+   "    float end;           /* 0x134 */",
+   "    int flags;           /* 0x138 */",
+   "    int lang;            /* 0x13C */",
+   "} SubEntry;"
+  ],
+  "after_new": [
+   "    int count;           /* 0x12C (PAL 0x190) */",
+   "    float start;         /* 0x130 */",
+   "    float end;           /* 0x134 */",
+   "    int flags;           /* 0x138 */",
+   "    int lang;            /* 0x13C */",
+   "} SubEntry;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 70,
+  "before": [
+   "    return p;",
+   "}",
+   "",
+   "static inline SubEntry* Alloc_40FF20(int size)",
+   "{",
+   "    AllocGuard g;"
+  ],
+  "old": [
+   "    return (SubEntry*)cMemMan_Allocate(0, size, D_004BEE90, REGION_SEL(0x37E, 0x39A));"
+  ],
+  "new": [
+   "    return (SubEntry*)cMemMan_Allocate(0, size, D_004BEE90, REGION_KSEL(REGION_SEL(0x37E, 0x39A), 0x52D));"
+  ],
+  "after": [
+   "}",
+   "",
+   "extern \"C\" void cSubtitleFeed_ParseINISectionFEED(Subs40FF20* self, void* line)",
+   "{",
+   "    char* p;",
+   "    if (self->max == 0) return;"
+  ],
+  "after_new": [
+   "}",
+   "",
+   "extern \"C\" void cSubtitleFeed_ParseINISectionFEED(Subs40FF20* self, void* line)",
+   "{",
+   "    char* p;",
+   "    if (self->max == 0) return;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 125,
+  "before": [
+   "            e->count = 0;",
+   "        }",
+   "    } else {",
+   "        p = SkipBlank_40FF20(p);",
+   "        if (self->num > 0) {",
+   "            SubEntry* e = &self->entries[self->num - 1];"
+  ],
+  "old": [
+   "            if (e->count < REGION_SEL(3, 4)) {"
+  ],
+  "new": [
+   "            if (e->count < REGION_KSEL(REGION_SEL(3, 4), 4)) {"
+  ],
+  "after": [
+   "                char* d = e->text[e->count];",
+   "                int i;",
+   "                if (*p == '\"') p++;",
+   "                for (i = 0; *p != '\"' && i < 99; i++) *d++ = *p++;",
+   "                *d = 0;",
+   "                globalization_Utf8ToLocal_charP(e->text[e->count]);"
+  ],
+  "after_new": [
+   "                char* d = e->text[e->count];",
+   "                int i;",
+   "                if (*p == '\"') p++;",
+   "                for (i = 0; *p != '\"' && i < 99; i++) *d++ = *p++;",
+   "                *d = 0;",
+   "#if !REGION_KOR /* Korean keeps the UTF-8 text (converted to glyphs when drawn) */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 131,
+  "before": [
+   "            if (e->count < REGION_KSEL(REGION_SEL(3, 4), 4)) {",
+   "                char* d = e->text[e->count];",
+   "                int i;",
+   "                if (*p == '\"') p++;",
+   "                for (i = 0; *p != '\"' && i < 99; i++) *d++ = *p++;",
+   "                *d = 0;"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR /* Korean keeps the UTF-8 text (converted to glyphs when drawn) */"
+  ],
+  "after": [
+   "                globalization_Utf8ToLocal_charP(e->text[e->count]);",
+   "                e->count++;",
+   "            }",
+   "        }",
+   "    }",
+   "}"
+  ],
+  "after_new": [
+   "                globalization_Utf8ToLocal_charP(e->text[e->count]);",
+   "#endif",
+   "                e->count++;",
+   "            }",
+   "        }",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 133,
+  "before": [
+   "                int i;",
+   "                if (*p == '\"') p++;",
+   "                for (i = 0; *p != '\"' && i < 99; i++) *d++ = *p++;",
+   "                *d = 0;",
+   "#if !REGION_KOR /* Korean keeps the UTF-8 text (converted to glyphs when drawn) */",
+   "                globalization_Utf8ToLocal_charP(e->text[e->count]);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                e->count++;",
+   "            }",
+   "        }",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ],
+  "after_new": [
+   "                e->count++;",
+   "            }",
+   "        }",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 271,
+  "before": [
+   "extern \"C\" {",
+   "int cFileMan_Open(void* file);",
+   "int cFileMan_GetSize(void* file);",
+   "void cFileMan_Read_charPP_int(void* file, char** out, int z);",
+   "void cFileMan_Close(void* file);",
+   "void cSubtitleFeed_ParseINI(Subs410C20* self, const char* s, const char* end);"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "typedef struct SubsFile410C20 { int pad0; char name[0x40]; } SubsFile410C20;",
+   "int strlen(const char* s);",
+   "char* Libc_Strcat(char* s1, const char* s2);",
+   "void cFileMan_ctor_void(void* fm);",
+   "int cFileMan_EncodeFilename_charP_cFileIOP_bool(void* fm, const char* name, int arg, int opt);",
+   "void* cFileMan_dtor(void* fm, short flags);"
+  ],
+  "after_new": [
+   "typedef struct SubsFile410C20 { int pad0; char name[0x40]; } SubsFile410C20;",
+   "int strlen(const char* s);",
+   "char* Libc_Strcat(char* s1, const char* s2);",
+   "void cFileMan_ctor_void(void* fm);",
+   "int cFileMan_EncodeFilename_charP_cFileIOP_bool(void* fm, const char* name, int arg, int opt);",
+   "void* cFileMan_dtor(void* fm, short flags);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 279,
+  "before": [
+   "int strlen(const char* s);",
+   "char* Libc_Strcat(char* s1, const char* s2);",
+   "void cFileMan_ctor_void(void* fm);",
+   "int cFileMan_EncodeFilename_charP_cFileIOP_bool(void* fm, const char* name, int arg, int opt);",
+   "void* cFileMan_dtor(void* fm, short flags);",
+   "#endif"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "void* cFileMan_Read_void(void* file);",
+   "void* memcpy(void* d, const void* s, int n);",
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "",
+   "static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;",
+   "    asm {",
+   "        .set noreorder",
+   "        blez n, done"
+  ],
+  "after_new": [
+   "}",
+   "",
+   "/* Korean: the shared helper's own temporaries ($a0/$v0); the pad before `quads` falls away at this address. */",
+   "#if REGION_KOR",
+   "#define MC_T $a0",
+   "#else"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 285,
+  "before": [
+   "#if REGION_KOR",
+   "void* cFileMan_Read_void(void* file);",
+   "void* memcpy(void* d, const void* s, int n);",
+   "#endif",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "/* Korean: the shared helper's own temporaries ($a0/$v0); the pad before `quads` falls away at this address. */",
+   "#if REGION_KOR",
+   "#define MC_T $a0",
+   "#else",
+   "#define MC_T $v1",
+   "#endif"
+  ],
+  "after": [
+   "static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;",
+   "    asm {",
+   "        .set noreorder",
+   "        blez n, done",
+   "        nop",
+   "        andi $v1, dst, 0xF"
+  ],
+  "after_new": [
+   "static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;",
+   "    asm {",
+   "        .set noreorder",
+   "        blez n, done",
+   "        nop",
+   "        andi MC_T, dst, 0xF"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 296,
+  "before": [
+   "#endif",
+   "static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;",
+   "    asm {",
+   "        .set noreorder",
+   "        blez n, done",
+   "        nop"
+  ],
+  "old": [
+   "        andi $v1, dst, 0xF"
+  ],
+  "new": [
+   "        andi MC_T, dst, 0xF"
+  ],
+  "after": [
+   "        andi $v0, n, 0xF",
+   "        or $v1, $v1, $v0",
+   "        nop",
+   "        bgtz $v1, bytes",
+   "        srl $v0, n, 4",
+   "        nop"
+  ],
+  "after_new": [
+   "        andi $v0, n, 0xF",
+   "        or MC_T, MC_T, $v0",
+   "        nop",
+   "        bgtz MC_T, bytes",
+   "        srl $v0, n, 4",
+   "        nop"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 298,
+  "before": [
+   "    asm {",
+   "        .set noreorder",
+   "        blez n, done",
+   "        nop",
+   "        andi MC_T, dst, 0xF",
+   "        andi $v0, n, 0xF"
+  ],
+  "old": [
+   "        or $v1, $v1, $v0"
+  ],
+  "new": [
+   "        or MC_T, MC_T, $v0"
+  ],
+  "after": [
+   "        nop",
+   "        bgtz $v1, bytes",
+   "        srl $v0, n, 4",
+   "        nop",
+   "        blez $v0, bytes",
+   "        nop"
+  ],
+  "after_new": [
+   "        nop",
+   "        bgtz MC_T, bytes",
+   "        srl $v0, n, 4",
+   "        nop",
+   "        blez $v0, bytes",
+   "        nop"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 300,
+  "before": [
+   "        blez n, done",
+   "        nop",
+   "        andi MC_T, dst, 0xF",
+   "        andi $v0, n, 0xF",
+   "        or MC_T, MC_T, $v0",
+   "        nop"
+  ],
+  "old": [
+   "        bgtz $v1, bytes"
+  ],
+  "new": [
+   "        bgtz MC_T, bytes"
+  ],
+  "after": [
+   "        srl $v0, n, 4",
+   "        nop",
+   "        blez $v0, bytes",
+   "        nop",
+   "        nop",
+   "    quads:"
+  ],
+  "after_new": [
+   "        srl $v0, n, 4",
+   "        nop",
+   "        blez $v0, bytes",
+   "        nop",
+   "#if !REGION_KOR",
+   "        nop"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 305,
+  "before": [
+   "        nop",
+   "        bgtz MC_T, bytes",
+   "        srl $v0, n, 4",
+   "        nop",
+   "        blez $v0, bytes",
+   "        nop"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "        nop",
+   "    quads:",
+   "        addi $v0, $v0, -1",
+   "        sq $zero, 0(dst)",
+   "        bgtz $v0, quads",
+   "        addiu dst, dst, 0x10"
+  ],
+  "after_new": [
+   "        nop",
+   "#endif",
+   "    quads:",
+   "        addi $v0, $v0, -1",
+   "        sq $zero, 0(dst)",
+   "        bgtz $v0, quads"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 307,
+  "before": [
+   "        srl $v0, n, 4",
+   "        nop",
+   "        blez $v0, bytes",
+   "        nop",
+   "#if !REGION_KOR",
+   "        nop"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    quads:",
+   "        addi $v0, $v0, -1",
+   "        sq $zero, 0(dst)",
+   "        bgtz $v0, quads",
+   "        addiu dst, dst, 0x10",
+   "        b done"
+  ],
+  "after_new": [
+   "    quads:",
+   "        addi $v0, $v0, -1",
+   "        sq $zero, 0(dst)",
+   "        bgtz $v0, quads",
+   "        addiu dst, dst, 0x10",
+   "        b done"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 328,
+  "before": [
+   "    }",
+   "}",
+   "",
+   "static inline char* Alloc_410C20(int size)",
+   "{",
+   "    AllocGuard g;"
+  ],
+  "old": [
+   "    return (char*)cMemMan_Allocate(0, size, D_004BEE90, REGION_SEL(0x2A9, 0x2C5));"
+  ],
+  "new": [
+   "    return (char*)cMemMan_Allocate(0, size, D_004BEE90, REGION_KSEL(REGION_SEL(0x2A9, 0x2C5), 0x454));"
+  ],
+  "after": [
+   "}",
+   "",
+   "static inline void Free_410C20(void* p)",
+   "{",
+   "    AllocGuard g;",
+   "    cMemMan_Deallocate(0, p, D_004BEE90, REGION_SEL(0x2C6, 0x2E2));"
+  ],
+  "after_new": [
+   "}",
+   "",
+   "static inline void Free_410C20(void* p)",
+   "{",
+   "    AllocGuard g;",
+   "    cMemMan_Deallocate(0, p, D_004BEE90, REGION_KSEL(REGION_SEL(0x2C6, 0x2E2), 0x475));"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 334,
+  "before": [
+   "    return (char*)cMemMan_Allocate(0, size, D_004BEE90, REGION_KSEL(REGION_SEL(0x2A9, 0x2C5), 0x454));",
+   "}",
+   "",
+   "static inline void Free_410C20(void* p)",
+   "{",
+   "    AllocGuard g;"
+  ],
+  "old": [
+   "    cMemMan_Deallocate(0, p, D_004BEE90, REGION_SEL(0x2C6, 0x2E2));"
+  ],
+  "new": [
+   "    cMemMan_Deallocate(0, p, D_004BEE90, REGION_KSEL(REGION_SEL(0x2C6, 0x2E2), 0x475));"
+  ],
+  "after": [
+   "}",
+   "",
+   "#pragma opt_propagation off",
+   "#if REGION_PAL",
+   "static inline char* Name_410C20(void* f) { return ((SubsFile410C20*)f)->name; }",
+   "/* PAL first looks for the subtitle file under ZMEDIA\\ (last 12 characters of its name)."
+  ],
+  "after_new": [
+   "}",
+   "",
+   "#pragma opt_propagation off",
+   "#if REGION_PAL || REGION_KOR",
+   "static inline char* Name_410C20(void* f) { return ((SubsFile410C20*)f)->name; }",
+   "/* PAL first looks for the subtitle file under ZMEDIA\\ (last 12 characters of its name)."
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 338,
+  "before": [
+   "{",
+   "    AllocGuard g;",
+   "    cMemMan_Deallocate(0, p, D_004BEE90, REGION_KSEL(REGION_SEL(0x2C6, 0x2E2), 0x475));",
+   "}",
+   "",
+   "#pragma opt_propagation off"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "static inline char* Name_410C20(void* f) { return ((SubsFile410C20*)f)->name; }",
+   "/* PAL first looks for the subtitle file under ZMEDIA\\ (last 12 characters of its name).",
+   " * Code shape (no devices): the name goes through the inline accessor (name and offset stay separate values);",
+   " * the offset is computed into a block-local temporary (the arm stays two statements until register",
+   " * allocation, so retail's `b; nop` after the arm survives); `f = 0` follows the first Open call. */",
+   "extern \"C\" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)"
+  ],
+  "after_new": [
+   "static inline char* Name_410C20(void* f) { return ((SubsFile410C20*)f)->name; }",
+   "/* PAL first looks for the subtitle file under ZMEDIA\\ (last 12 characters of its name).",
+   " * Code shape (no devices): the name goes through the inline accessor (name and offset stay separate values);",
+   " * the offset is computed into a block-local temporary (the arm stays two statements until register",
+   " * allocation, so retail's `b; nop` after the arm survives); `f = 0` follows the first Open call. */",
+   "extern \"C\" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 348,
+  "before": [
+   " * the offset is computed into a block-local temporary (the arm stays two statements until register",
+   " * allocation, so retail's `b; nop` after the arm survives); `f = 0` follows the first Open call. */",
+   "extern \"C\" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)",
+   "{",
+   "    void* f;",
+   "    int size;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    /* Korean reads through the file's own buffer and copies it. */",
+   "    char* buf;",
+   "#else"
+  ],
+  "after": [
+   "    char* volatile buf;",
+   "    char* s;",
+   "    char* e;",
+   "    int len;",
+   "    int off;",
+   "    unsigned char r;"
+  ],
+  "after_new": [
+   "    char* volatile buf;",
+   "#endif",
+   "    char* s;",
+   "    char* e;",
+   "    int len;",
+   "    int off;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 353,
+  "before": [
+   "    int size;",
+   "#if REGION_KOR",
+   "    /* Korean reads through the file's own buffer and copies it. */",
+   "    char* buf;",
+   "#else",
+   "    char* volatile buf;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    char* s;",
+   "    char* e;",
+   "    int len;",
+   "    int off;",
+   "    unsigned char r;",
+   "    self->lang = lang;"
+  ],
+  "after_new": [
+   "    char* s;",
+   "    char* e;",
+   "    int len;",
+   "    int off;",
+   "    unsigned char r;",
+   "    self->lang = lang;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 376,
+  "before": [
+   "    if (!r) f = fm;",
+   "    else if (!(unsigned char)cFileMan_Open(file)) f = file;",
+   "    if (f) {",
+   "        size = cFileMan_GetSize(f);",
+   "        buf = Alloc_410C20(size);",
+   "        MemClear_410C20(buf, size);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        { void* p = cFileMan_Read_void(f); if (p) memcpy(buf, p, size); }",
+   "#else"
+  ],
+  "after": [
+   "        cFileMan_Read_charPP_int(f, (char**)&buf, 0);",
+   "        cFileMan_Close(f);",
+   "        {",
+   "        unsigned char* u = (unsigned char*)buf;",
+   "        if (u != 0) {",
+   "        if (size > 3 && u[0] == 0xEF && u[1] == 0xBB && u[2] == 0xBF) {"
+  ],
+  "after_new": [
+   "        cFileMan_Read_charPP_int(f, (char**)&buf, 0);",
+   "#endif",
+   "        cFileMan_Close(f);",
+   "        {",
+   "        unsigned char* u = (unsigned char*)buf;",
+   "        if (u != 0) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
+  "line": 380,
+  "before": [
+   "        buf = Alloc_410C20(size);",
+   "        MemClear_410C20(buf, size);",
+   "#if REGION_KOR",
+   "        { void* p = cFileMan_Read_void(f); if (p) memcpy(buf, p, size); }",
+   "#else",
+   "        cFileMan_Read_charPP_int(f, (char**)&buf, 0);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        cFileMan_Close(f);",
+   "        {",
+   "        unsigned char* u = (unsigned char*)buf;",
+   "        if (u != 0) {",
+   "        if (size > 3 && u[0] == 0xEF && u[1] == 0xBB && u[2] == 0xBF) {",
+   "            s = (char*)u + 3;"
+  ],
+  "after_new": [
+   "        cFileMan_Close(f);",
+   "        {",
+   "        unsigned char* u = (unsigned char*)buf;",
+   "        if (u != 0) {",
+   "        if (size > 3 && u[0] == 0xEF && u[1] == 0xBB && u[2] == 0xBF) {",
+   "            s = (char*)u + 3;"
+  ]
+ },
+ {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 202,
+  "line": 69,
+  "before": [
+   "    char f40[8];          /* 0x40 */",
+   "    float w;              /* 0x48 */",
+   "    float h;              /* 0x4C */",
+   "    char pad50[4];",
+   "    Font_18E0* font;      /* 0x54 */",
+   "    char pad58[8];"
+  ],
+  "old": [
+   "    char* text[REGION_SEL(3, 4)];        /* 0x60 */",
+   "    char* cur[REGION_SEL(3, 4)];         /* 0x6C */"
+  ],
+  "new": [
+   "    char* text[REGION_KSEL(REGION_SEL(3, 4), 4)];        /* 0x60 */",
+   "    char* cur[REGION_KSEL(REGION_SEL(3, 4), 4)];         /* 0x6C */"
+  ],
+  "after": [
+   "    int count;            /* 0x78 */",
+   "    char pad7C[REGION_SEL(4, 0xC)];",
+   "    Vec_18E0 color;       /* 0x80 */",
+   "    char pad90[REGION_SEL(0x14, 0x18)];",
+   "    int flags;            /* 0xA4 */",
+   "    char padA8[4];"
+  ],
+  "after_new": [
+   "    int count;            /* 0x78 */",
+   "    char pad7C[REGION_KSEL(REGION_SEL(4, 0xC), 0xC)];",
+   "    Vec_18E0 color;       /* 0x80 */",
+   "    char pad90[REGION_KSEL(REGION_SEL(0x14, 0x18), 0x18)];",
+   "    int flags;            /* 0xA4 */",
+   "    char padA8[4];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 72,
+  "before": [
+   "    char pad50[4];",
+   "    Font_18E0* font;      /* 0x54 */",
+   "    char pad58[8];",
+   "    char* text[REGION_KSEL(REGION_SEL(3, 4), 4)];        /* 0x60 */",
+   "    char* cur[REGION_KSEL(REGION_SEL(3, 4), 4)];         /* 0x6C */",
+   "    int count;            /* 0x78 */"
+  ],
+  "old": [
+   "    char pad7C[REGION_SEL(4, 0xC)];"
+  ],
+  "new": [
+   "    char pad7C[REGION_KSEL(REGION_SEL(4, 0xC), 0xC)];"
+  ],
+  "after": [
+   "    Vec_18E0 color;       /* 0x80 */",
+   "    char pad90[REGION_SEL(0x14, 0x18)];",
+   "    int flags;            /* 0xA4 */",
+   "    char padA8[4];",
+   "    unsigned char active; /* 0xAC */",
+   "    char padAD[REGION_SEL(3, 0xF)];"
+  ],
+  "after_new": [
+   "    Vec_18E0 color;       /* 0x80 */",
+   "    char pad90[REGION_KSEL(REGION_SEL(0x14, 0x18), 0x18)];",
+   "    int flags;            /* 0xA4 */",
+   "    char padA8[4];",
+   "    unsigned char active; /* 0xAC */",
+   "    char padAD[REGION_KSEL(REGION_SEL(3, 0xF), 0xF)];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 74,
+  "before": [
+   "    char pad58[8];",
+   "    char* text[REGION_KSEL(REGION_SEL(3, 4), 4)];        /* 0x60 */",
+   "    char* cur[REGION_KSEL(REGION_SEL(3, 4), 4)];         /* 0x6C */",
+   "    int count;            /* 0x78 */",
+   "    char pad7C[REGION_KSEL(REGION_SEL(4, 0xC), 0xC)];",
+   "    Vec_18E0 color;       /* 0x80 */"
+  ],
+  "old": [
+   "    char pad90[REGION_SEL(0x14, 0x18)];"
+  ],
+  "new": [
+   "    char pad90[REGION_KSEL(REGION_SEL(0x14, 0x18), 0x18)];"
+  ],
+  "after": [
+   "    int flags;            /* 0xA4 */",
+   "    char padA8[4];",
+   "    unsigned char active; /* 0xAC */",
+   "    char padAD[REGION_SEL(3, 0xF)];",
+   "    unsigned char showTime; /* 0xB0 */",
+   "    char padB1[3];"
+  ],
+  "after_new": [
+   "    int flags;            /* 0xA4 */",
+   "    char padA8[4];",
+   "    unsigned char active; /* 0xAC */",
+   "    char padAD[REGION_KSEL(REGION_SEL(3, 0xF), 0xF)];",
+   "    unsigned char showTime; /* 0xB0 */",
+   "    char padB1[3];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 78,
+  "before": [
+   "    char pad7C[REGION_KSEL(REGION_SEL(4, 0xC), 0xC)];",
+   "    Vec_18E0 color;       /* 0x80 */",
+   "    char pad90[REGION_KSEL(REGION_SEL(0x14, 0x18), 0x18)];",
+   "    int flags;            /* 0xA4 */",
+   "    char padA8[4];",
+   "    unsigned char active; /* 0xAC */"
+  ],
+  "old": [
+   "    char padAD[REGION_SEL(3, 0xF)];"
+  ],
+  "new": [
+   "    char padAD[REGION_KSEL(REGION_SEL(3, 0xF), 0xF)];"
+  ],
+  "after": [
+   "    unsigned char showTime; /* 0xB0 */",
+   "    char padB1[3];",
+   "    float time;           /* 0xB4 */",
+   "} Sub_18E0;",
+   "",
+   "extern \"C\" {"
+  ],
+  "after_new": [
+   "    unsigned char showTime; /* 0xB0 */",
+   "    char padB1[3];",
+   "    float time;           /* 0xB4 */",
+   "} Sub_18E0;",
+   "",
+   "extern \"C\" {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 85,
+  "before": [
+   "    unsigned char showTime; /* 0xB0 */",
+   "    char padB1[3];",
+   "    float time;           /* 0xB4 */",
+   "} Sub_18E0;",
+   "",
+   "extern \"C\" {"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */",
+   "#endif",
+   "extern TexMgr_18E0* g_TextureMgr;",
+   "extern char D_004BEF10[];",
+   "extern char D_004BEF20[];",
+   "extern u64_18E0* cTexture_GetTEX1_1(TexEnt_18E0* e);"
+  ],
+  "after_new": [
+   "extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */",
+   "#endif",
+   "extern TexMgr_18E0* g_TextureMgr;",
+   "extern char D_004BEF10[];",
+   "extern char D_004BEF20[];",
+   "extern u64_18E0* cTexture_GetTEX1_1(TexEnt_18E0* e);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 109,
+  "before": [
+   "{",
+   "    if (self->ready) {",
+   "        self->pkt++;",
+   "        self->pkt++;",
+   "        self->pkt++;",
+   "        self->pkt++;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        { /* Korean reads the font's texture index once */",
+   "        int ti = self->font->tex;",
+   "        *self->pkt++ = g_TextureMgr->ents[ti]->tex0;",
+   "        *self->pkt++ = 6;",
+   "        *self->pkt++ = *cTexture_GetTEX1_1(g_TextureMgr->ents[ti]);",
+   "        }",
+   "#else"
+  ],
+  "after": [
+   "        *self->pkt++ = g_TextureMgr->ents[self->font->tex]->tex0;",
+   "        *self->pkt++ = 6;",
+   "        *self->pkt++ = *cTexture_GetTEX1_1(g_TextureMgr->ents[self->font->tex]);",
+   "        *self->pkt++ = 0x14;",
+   "        *self->pkt++ = 0x44;",
+   "        *self->pkt++ = 0x42;"
+  ],
+  "after_new": [
+   "        *self->pkt++ = g_TextureMgr->ents[self->font->tex]->tex0;",
+   "        *self->pkt++ = 6;",
+   "        *self->pkt++ = *cTexture_GetTEX1_1(g_TextureMgr->ents[self->font->tex]);",
+   "#endif",
+   "        *self->pkt++ = 0x14;",
+   "        *self->pkt++ = 0x44;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 120,
+  "before": [
+   "        *self->pkt++ = *cTexture_GetTEX1_1(g_TextureMgr->ents[ti]);",
+   "        }",
+   "#else",
+   "        *self->pkt++ = g_TextureMgr->ents[self->font->tex]->tex0;",
+   "        *self->pkt++ = 6;",
+   "        *self->pkt++ = *cTexture_GetTEX1_1(g_TextureMgr->ents[self->font->tex]);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        *self->pkt++ = 0x14;",
+   "        *self->pkt++ = 0x44;",
+   "        *self->pkt++ = 0x42;",
+   "        *self->pkt++ = 0x1D6;",
+   "        *self->pkt++ = 0;",
+   "        if (CanDraw(self)) {"
+  ],
+  "after_new": [
+   "        *self->pkt++ = 0x14;",
+   "        *self->pkt++ = 0x44;",
+   "        *self->pkt++ = 0x42;",
+   "        *self->pkt++ = 0x1D6;",
+   "        *self->pkt++ = 0;",
+   "        if (CanDraw(self)) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 129,
+  "before": [
+   "        *self->pkt++ = 0x42;",
+   "        *self->pkt++ = 0x1D6;",
+   "        *self->pkt++ = 0;",
+   "        if (CanDraw(self)) {",
+   "            float tw;",
+   "            float th;"
+  ],
+  "old": [
+   "            float xs[REGION_SEL(3, 4)];",
+   "            float ys[REGION_SEL(3, 4)];",
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "            float xs[REGION_KSEL(REGION_SEL(3, 4), 4)];",
+   "            float ys[REGION_KSEL(REGION_SEL(3, 4), 4)];",
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "            float yoff;",
+   "#endif",
+   "            int n = 0;",
+   "            int i;",
+   "            int j;",
+   "            int k;"
+  ],
+  "after_new": [
+   "            float yoff;",
+   "#endif",
+   "            int n = 0;",
+   "            int i;",
+   "            int j;",
+   "            int k;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 145,
+  "before": [
+   "                for (i = 0; i < self->count; i++) {",
+   "                    if (self->cur[i]) n++;",
+   "                }",
+   "            } else {",
+   "                n = self->count;",
+   "            }"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "            if (D_pal_00567888) yoff = 24.0f; else yoff = 0.0f;",
+   "#endif",
+   "            for (j = 0; j < n; j++) {",
+   "                xs[j] = 0.5f * -self->w;",
+   "                ys[j] = 0.5f * -self->h",
+   "#if REGION_PAL"
+  ],
+  "after_new": [
+   "            if (D_pal_00567888) yoff = 24.0f; else yoff = 0.0f;",
+   "#endif",
+   "            for (j = 0; j < n; j++) {",
+   "                xs[j] = 0.5f * -self->w;",
+   "                ys[j] = 0.5f * -self->h",
+   "#if REGION_PAL || REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 151,
+  "before": [
+   "#if REGION_PAL || REGION_KOR",
+   "            if (D_pal_00567888) yoff = 24.0f; else yoff = 0.0f;",
+   "#endif",
+   "            for (j = 0; j < n; j++) {",
+   "                xs[j] = 0.5f * -self->w;",
+   "                ys[j] = 0.5f * -self->h"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                    + yoff",
+   "#endif",
+   "                    ;",
+   "                cSubtitleFont_GetBounds(self->font, self->text[j], self->cur[j], &tw, &th);",
+   "                ys[j] += (4.0f + th) * (float)(n - j);",
+   "                if (self->flags & 4) {"
+  ],
+  "after_new": [
+   "                    + yoff",
+   "#endif",
+   "                    ;",
+   "                cSubtitleFont_GetBounds(self->font, self->text[j], self->cur[j], &tw, &th);",
+   "                ys[j] += (4.0f + th) * (float)(n - j);",
+   "                if (self->flags & 4) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 211,
   "before": [
    "typedef struct Vec411DB0 { float x, y, z, w; } Vec411DB0;",
    "typedef struct Sub411DB0 {",
@@ -3015,7 +5101,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 205,
+  "line": 214,
   "before": [
    "    void* src;           /* 0x50 */",
    "    char pad54[0x8];",
@@ -3049,7 +5135,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 207,
+  "line": 216,
   "before": [
    "    char* textm1;        /* 0x5C */",
    "    char* text[REGION_KSEL(REGION_SEL(3, 4), 4)];       /* 0x60 */",
@@ -3083,7 +5169,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 213,
+  "line": 222,
   "before": [
    "    int len[REGION_KSEL(REGION_SEL(3, 4), 4)];          /* 0x90 */",
    "    float start;         /* 0x9C */",
@@ -3112,12 +5198,351 @@
    "",
    "extern \"C\" {",
    "extern unsigned int D_0055C5A8;",
-   "#if REGION_PAL"
+   "#if REGION_PAL || REGION_KOR"
   ]
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 402,
+  "line": 228,
+  "before": [
+   "    char padAD[REGION_KSEL(REGION_SEL(7, 0x13), 0x13)];",
+   "    float time;          /* 0xB4 */",
+   "} Sub411DB0;",
+   "",
+   "extern \"C\" {",
+   "extern unsigned int D_0055C5A8;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */",
+   "#endif",
+   "#if 0 /* merge_units */",
+   "extern int cSubtitleFeed_ItemPending(void* src);",
+   "#endif /* merge_units */",
+   "struct SubtitleBlock; /* merge_units */"
+  ],
+  "after_new": [
+   "extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */",
+   "#endif",
+   "#if 0 /* merge_units */",
+   "extern int cSubtitleFeed_ItemPending(void* src);",
+   "#endif /* merge_units */",
+   "struct SubtitleBlock; /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 310,
+  "before": [
+   "struct SubtitleBlock; /* merge_units */",
+   "void cMovieSubtitles_ResetText(SubtitleBlock* b); /* merge_units */",
+   "#define cMovieSubtitles_ResetText(a0) (cMovieSubtitles_ResetText((SubtitleBlock *)(a0))) /* merge_units */",
+   "",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean subtitles stay UTF-8: the typewriter effect advances by characters, not bytes. */",
+   "extern \"C\" int KOR_003F6520(const char* s, const char* end); /* number of UTF-8 characters in [s, end) */",
+   "/* The inline UTF-8 decoder (as in globalization_2.c, but the continuation byte is written as an expression at",
+   " * each use, not kept in a local: the Korean build colours it after the hoisted constants). Only the length is used here. */",
+   "static inline void Utf8Decode_411DB0(unsigned int* ch, int* len, const unsigned char* base, int at)",
+   "{",
+   "    int n;",
+   "    const unsigned char* q;",
+   "    unsigned int v;",
+   "    int c;",
+   "    int i;",
+   "    *ch = 0;",
+   "    q = base + at;",
+   "    if (q == 0) {",
+   "        *len = 0;",
+   "        return;",
+   "    }",
+   "    c = *q;",
+   "    if (c & 0x80) {",
+   "        if (c >= 0xC0 && c < 0xFE) {",
+   "            if (c >> 5 == 6)",
+   "                n = 1;",
+   "            else if (c >> 4 == 0xE)",
+   "                n = 2;",
+   "            else if (c >> 3 == 0x1E)",
+   "                n = 3;",
+   "            else if (c >> 2 == 0x3E)",
+   "                n = 4;",
+   "            else if (c >> 1 == 0x7E)",
+   "                n = 5;",
+   "            else {",
+   "                *len = -1;",
+   "                return;",
+   "            }",
+   "            v = ((1 << (6 - n)) - 1) & c;",
+   "            for (i = 1; i <= n; i++) {",
+   "                if (!(base + at)[i]) {",
+   "                    *len = -i;",
+   "                    return;",
+   "                }",
+   "                if (!(((base + at)[i] & 0xFF) & 0x80)) {",
+   "                    *len = -i;",
+   "                    return;",
+   "                }",
+   "                if (((base + at)[i] & 0xFF) & 0x40) {",
+   "                    *len = -i;",
+   "                    return;",
+   "                }",
+   "                v <<= 6;",
+   "                v += ((base + at)[i] & 0xFF) & 0x3F;",
+   "            }",
+   "            *ch = v;",
+   "            *len = n + 1;",
+   "            return;",
+   "        }",
+   "        *len = -1;",
+   "        return;",
+   "    }",
+   "    *ch = c;",
+   "    *len = 1;",
+   "}",
+   "#endif"
+  ],
+  "after": [
+   "extern \"C\" void cMovieSubtitles_NextFrame(Sub411DB0* s)",
+   "{",
+   "    int j;",
+   "    int i;",
+   "    if (!(s->time < s->start)) {",
+   "        if (s->time < s->stop) {"
+  ],
+  "after_new": [
+   "extern \"C\" void cMovieSubtitles_NextFrame(Sub411DB0* s)",
+   "{",
+   "    int j;",
+   "    int i;",
+   "    if (!(s->time < s->start)) {",
+   "        if (s->time < s->stop) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 393,
+  "before": [
+   "                            s->start = s->time;",
+   "                            flag = true;",
+   "                        }",
+   "                        if (flag) s->cur[i] = s->text[i];",
+   "                    }",
+   "                    {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                        char* c;",
+   "                        char* e;",
+   "#else"
+  ],
+  "after": [
+   "                        char* e;",
+   "                        char* c;",
+   "                        char* t = s->text[i];",
+   "                        int n = s->len[i];",
+   "                        e = t + n;",
+   "                        if ((c = s->cur[i]) != 0 && c < e) {"
+  ],
+  "after_new": [
+   "                        char* e;",
+   "                        char* c;",
+   "#endif",
+   "#if REGION_KOR",
+   "                        int n = s->len[i];",
+   "                        char* t = s->text[i];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 399,
+  "before": [
+   "#if REGION_KOR",
+   "                        char* c;",
+   "                        char* e;",
+   "#else",
+   "                        char* e;",
+   "                        char* c;"
+  ],
+  "old": [],
+  "new": [
+   "#endif",
+   "#if REGION_KOR",
+   "                        int n = s->len[i];",
+   "                        char* t = s->text[i];",
+   "#else"
+  ],
+  "after": [
+   "                        char* t = s->text[i];",
+   "                        int n = s->len[i];",
+   "                        e = t + n;",
+   "                        if ((c = s->cur[i]) != 0 && c < e) {",
+   "                            float q = (s->time - s->start) / (0.1f * n);",
+   "                            s->cur[i] = t + (int)(q * n) + 1;"
+  ],
+  "after_new": [
+   "                        char* t = s->text[i];",
+   "                        int n = s->len[i];",
+   "#endif",
+   "                        e = t + n;",
+   "                        if ((c = s->cur[i]) != 0 && c < e) {",
+   "                            float q = (s->time - s->start) / (0.1f * n);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 406,
+  "before": [
+   "#if REGION_KOR",
+   "                        int n = s->len[i];",
+   "                        char* t = s->text[i];",
+   "#else",
+   "                        char* t = s->text[i];",
+   "                        int n = s->len[i];"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                        e = t + n;",
+   "                        if ((c = s->cur[i]) != 0 && c < e) {",
+   "                            float q = (s->time - s->start) / (0.1f * n);",
+   "                            s->cur[i] = t + (int)(q * n) + 1;",
+   "                        }",
+   "                    }"
+  ],
+  "after_new": [
+   "                        e = t + n;",
+   "                        if ((c = s->cur[i]) != 0 && c < e) {",
+   "                            float q = (s->time - s->start) / (0.1f * n);",
+   "#if REGION_KOR",
+   "                            int k;",
+   "                            int cnt = (int)(q * KOR_003F6520(t, e));"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 410,
+  "before": [
+   "                        char* t = s->text[i];",
+   "                        int n = s->len[i];",
+   "#endif",
+   "                        e = t + n;",
+   "                        if ((c = s->cur[i]) != 0 && c < e) {",
+   "                            float q = (s->time - s->start) / (0.1f * n);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                            int k;",
+   "                            int cnt = (int)(q * KOR_003F6520(t, e));",
+   "                            s->cur[i] = s->text[i];",
+   "                            for (k = 0; k <= cnt; k++) {",
+   "                                unsigned int ch;",
+   "                                int l;",
+   "                                Utf8Decode_411DB0(&ch, &l, (const unsigned char*)s->cur[i], 0);",
+   "                                s->cur[i] += (l > 0) ? l : -l;",
+   "                            }",
+   "#else"
+  ],
+  "after": [
+   "                            s->cur[i] = t + (int)(q * n) + 1;",
+   "                        }",
+   "                    }",
+   "                }",
+   "            }",
+   "        }"
+  ],
+  "after_new": [
+   "                            s->cur[i] = t + (int)(q * n) + 1;",
+   "#endif",
+   "                        }",
+   "                    }",
+   "                }",
+   "            }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 422,
+  "before": [
+   "                                int l;",
+   "                                Utf8Decode_411DB0(&ch, &l, (const unsigned char*)s->cur[i], 0);",
+   "                                s->cur[i] += (l > 0) ? l : -l;",
+   "                            }",
+   "#else",
+   "                            s->cur[i] = t + (int)(q * n) + 1;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                        }",
+   "                    }",
+   "                }",
+   "            }",
+   "        }",
+   "        if (!(s->time < s->stop) && s->active) {"
+  ],
+  "after_new": [
+   "                        }",
+   "                    }",
+   "                }",
+   "            }",
+   "        }",
+   "        if (!(s->time < s->stop) && s->active) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 449,
+  "before": [
+   "            } else {",
+   "                cMovieSubtitles_ResetText(s);",
+   "            }",
+   "            if (!(s->time < s->start)) s->active = 1;",
+   "        }",
+   "    }"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    if (D_pal_00567888) s->time = (float)D_0055C5A8 / 50.0f; else",
+   "#endif",
+   "    s->time = (float)D_0055C5A8 / 60.0f;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cSubtitleFeed_ItemPending /* merge_units */"
+  ],
+  "after_new": [
+   "    if (D_pal_00567888) s->time = (float)D_0055C5A8 / 50.0f; else",
+   "#endif",
+   "    s->time = (float)D_0055C5A8 / 60.0f;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cSubtitleFeed_ItemPending /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 496,
   "before": [
    "    b->unk98 = 0;",
    "    b->unk74 = 0;",
@@ -3152,7 +5577,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 443,
+  "line": 537,
   "before": [
    "static inline void merge_flush_func_004120C0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -3186,7 +5611,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 471,
+  "line": 565,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_00412110 */",
@@ -3220,7 +5645,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 511,
+  "line": 605,
   "before": [
    "}",
    "",
@@ -3254,7 +5679,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 520,
+  "line": 614,
   "before": [
    "static inline void merge_flush_func_00412150(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -3288,7 +5713,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 535,
+  "line": 629,
   "before": [
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_004121D0 */",
@@ -3322,7 +5747,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 581,
+  "line": 675,
   "before": [
    "int cMemMan_Deallocate();",
    "",
@@ -3358,7 +5783,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 584,
+  "line": 678,
   "before": [
    "    char pad00[0x50];",
    "    void* src;          /* 0x50 */",
@@ -3392,7 +5817,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 586,
+  "line": 680,
   "before": [
    "    char pad54[0x60 - 0x54];",
    "    char* lines[REGION_KSEL(REGION_SEL(3, 4), 4)];     /* 0x60 */",
@@ -3426,7 +5851,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 591,
+  "line": 685,
   "before": [
    "    SubVec4 color;      /* 0x80 */",
    "    int lens[REGION_KSEL(REGION_SEL(3, 4), 4)];        /* 0x90 */",
@@ -3462,7 +5887,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 707,
+  "line": 801,
   "before": [
    "",
    "/* merge_units: begin func_00412320 */",
@@ -3496,7 +5921,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 725,
+  "line": 819,
   "before": [
    "extern int D_00538C60;",
    "extern int D_00538C64;",
@@ -3530,7 +5955,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 739,
+  "line": 833,
   "before": [
    "    {",
    "        int idx = D_00538C60;",
@@ -3564,7 +5989,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 747,
+  "line": 841,
   "before": [
    "        self->bufs[i].n = 0;",
    "        self->bufs[i].cap = 0;",
@@ -3598,7 +6023,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 754,
+  "line": 848,
   "before": [
    "            self->p50 = 0;",
    "        }",
@@ -3632,7 +6057,455 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
-  "line": 1048,
+  "line": 884,
+  "before": [
+   "    int lang;",
+   "    char pad48[8];",
+   "    Col col;",
+   "    int f60, f64, f68;",
+   "    char pad6C[4];",
+   "};"
+  ],
+  "old": [
+   "struct VBig { char pad[REGION_SEL(0x8A74, 0xA2F4)]; void* vtbl; char pad8A78[8]; };"
+  ],
+  "new": [
+   "struct VBig { char pad[REGION_KSEL(REGION_SEL(0x8A74, 0xA2F4), 0xA2F4)]; void* vtbl; char pad8A78[8]; };"
+  ],
+  "after": [
+   "struct IdList { char pad[0x16]; unsigned char f16; char pad17; unsigned int n; short ids[0x200]; };",
+   "struct Buf { char* buf; char* aligned; char* end; };",
+   "struct Slot { Col color; char padF0[0xF0 - 0x10]; int fF0; int fF4; float fF8; char padFC[0x104 - 0xFC]; char b104; char b105; char b106; char pad107[0x110 - 0x107]; };",
+   "struct Mtx { __int128 r[4]; };",
+   "struct Render { char pad0[0x1F0]; Slot slots[8]; char pad[0xA80 - 0x1F0 - 8 * 0x110]; Mtx mtx[0x14]; };",
+   "struct Self {"
+  ],
+  "after_new": [
+   "struct IdList { char pad[0x16]; unsigned char f16; char pad17; unsigned int n; short ids[0x200]; };",
+   "struct Buf { char* buf; char* aligned; char* end; };",
+   "struct Slot { Col color; char padF0[0xF0 - 0x10]; int fF0; int fF4; float fF8; char padFC[0x104 - 0xFC]; char b104; char b105; char b106; char pad107[0x110 - 0x107]; };",
+   "struct Mtx { __int128 r[4]; };",
+   "struct Render { char pad0[0x1F0]; Slot slots[8]; char pad[0xA80 - 0x1F0 - 8 * 0x110]; Mtx mtx[0x14]; };",
+   "struct Self {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 900,
+  "before": [
+   "    unsigned char f34;",
+   "    char pad35[0xB];",
+   "    Col rect;",
+   "    Subs* p50;",
+   "    VBig* p54;",
+   "    char pad58[8];"
+  ],
+  "old": [
+   "    int f60[REGION_SEL(3, 4)];",
+   "    int f6C[REGION_SEL(3, 4)];",
+   "    char pad78[REGION_SEL(8, 0x10)];"
+  ],
+  "new": [
+   "    int f60[REGION_KSEL(REGION_SEL(3, 4), 4)];",
+   "    int f6C[REGION_KSEL(REGION_SEL(3, 4), 4)];",
+   "    char pad78[REGION_KSEL(REGION_SEL(8, 0x10), 0x10)];"
+  ],
+  "after": [
+   "    Col col80;",
+   "    int f90[REGION_SEL(3, 4)];",
+   "    float f9C;",
+   "    float fA0;",
+   "    int fA4;",
+   "    int fA8;"
+  ],
+  "after_new": [
+   "    Col col80;",
+   "    int f90[REGION_KSEL(REGION_SEL(3, 4), 4)];",
+   "    float f9C;",
+   "    float fA0;",
+   "    int fA4;",
+   "    int fA8;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 904,
+  "before": [
+   "    VBig* p54;",
+   "    char pad58[8];",
+   "    int f60[REGION_KSEL(REGION_SEL(3, 4), 4)];",
+   "    int f6C[REGION_KSEL(REGION_SEL(3, 4), 4)];",
+   "    char pad78[REGION_KSEL(REGION_SEL(8, 0x10), 0x10)];",
+   "    Col col80;"
+  ],
+  "old": [
+   "    int f90[REGION_SEL(3, 4)];"
+  ],
+  "new": [
+   "    int f90[REGION_KSEL(REGION_SEL(3, 4), 4)];"
+  ],
+  "after": [
+   "    float f9C;",
+   "    float fA0;",
+   "    int fA4;",
+   "    int fA8;",
+   "    unsigned char fAC;",
+   "    char padAD[3];"
+  ],
+  "after_new": [
+   "    float f9C;",
+   "    float fA0;",
+   "    int fA4;",
+   "    int fA8;",
+   "    unsigned char fAC;",
+   "    char padAD[3];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 911,
+  "before": [
+   "    float f9C;",
+   "    float fA0;",
+   "    int fA4;",
+   "    int fA8;",
+   "    unsigned char fAC;",
+   "    char padAD[3];"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    char palB0[0xC];",
+   "#endif",
+   "    unsigned char fB0;",
+   "    char padB1[3];",
+   "    int fB4;",
+   "};"
+  ],
+  "after_new": [
+   "    char palB0[0xC];",
+   "#endif",
+   "    unsigned char fB0;",
+   "    char padB1[3];",
+   "    int fB4;",
+   "};"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 981,
+  "before": [
+   "        .set reorder",
+   "    }",
+   "}",
+   "static inline void* Alloc(unsigned int size, int line) { AllocGuard g; return cMemMan_Allocate(0, size, D_004BEE90, line); }",
+   "",
+   "static inline Subs* NewSubs(void) {"
+  ],
+  "old": [
+   "    Subs* s = (Subs*)Alloc(sizeof(Subs), REGION_SEL(0x74, 0x75));"
+  ],
+  "new": [
+   "    Subs* s = (Subs*)Alloc(sizeof(Subs), REGION_KSEL(REGION_SEL(0x74, 0x75), 0xA6));"
+  ],
+  "after": [
+   "    if (s) {",
+   "        s->lang = 0;",
+   "        s->col.r = 1.0f; s->col.g = 1.0f; s->col.b = 1.0f; s->col.a = 0.5f;",
+   "        s->f60 = 0; s->f64 = 0; s->f68 = 0;",
+   "        MemClear(s, 0x40);",
+   "    }"
+  ],
+  "after_new": [
+   "    if (s) {",
+   "        s->lang = 0;",
+   "        s->col.r = 1.0f; s->col.g = 1.0f; s->col.b = 1.0f; s->col.a = 0.5f;",
+   "        s->f60 = 0; s->f64 = 0; s->f68 = 0;",
+   "        MemClear(s, 0x40);",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 991,
+  "before": [
+   "        s->f60 = 0; s->f64 = 0; s->f68 = 0;",
+   "        MemClear(s, 0x40);",
+   "    }",
+   "    return s;",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the subtitle font is its own 0xD00-byte class; its out-of-line constructor takes the owner. */",
+   "extern \"C\" void* KOR_004384C0(void* font, void* owner);",
+   "static inline VBig* NewVBig(void* owner) {",
+   "    VBig* v = (VBig*)Alloc(0xD00, 0xE6);",
+   "    if (v) v = (VBig*)KOR_004384C0(v, owner);",
+   "    return v;",
+   "}",
+   "#else"
+  ],
+  "after": [
+   "static inline VBig* NewVBig(void) {",
+   "    VBig* v = (VBig*)Alloc(sizeof(VBig), REGION_SEL(0xB4, 0xB5));",
+   "    if (v) {",
+   "        cFont_ctor(v);",
+   "        v->vtbl = D_004E08B8;",
+   "    }"
+  ],
+  "after_new": [
+   "static inline VBig* NewVBig(void) {",
+   "    VBig* v = (VBig*)Alloc(sizeof(VBig), REGION_KSEL(REGION_SEL(0xB4, 0xB5), 0xB5));",
+   "    if (v) {",
+   "        cFont_ctor(v);",
+   "        v->vtbl = D_004E08B8;",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 1001,
+  "before": [
+   "    VBig* v = (VBig*)Alloc(0xD00, 0xE6);",
+   "    if (v) v = (VBig*)KOR_004384C0(v, owner);",
+   "    return v;",
+   "}",
+   "#else",
+   "static inline VBig* NewVBig(void) {"
+  ],
+  "old": [
+   "    VBig* v = (VBig*)Alloc(sizeof(VBig), REGION_SEL(0xB4, 0xB5));"
+  ],
+  "new": [
+   "    VBig* v = (VBig*)Alloc(sizeof(VBig), REGION_KSEL(REGION_SEL(0xB4, 0xB5), 0xB5));"
+  ],
+  "after": [
+   "    if (v) {",
+   "        cFont_ctor(v);",
+   "        v->vtbl = D_004E08B8;",
+   "    }",
+   "    return v;",
+   "}"
+  ],
+  "after_new": [
+   "    if (v) {",
+   "        cFont_ctor(v);",
+   "        v->vtbl = D_004E08B8;",
+   "    }",
+   "    return v;",
+   "}"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 1008,
+  "before": [
+   "    if (v) {",
+   "        cFont_ctor(v);",
+   "        v->vtbl = D_004E08B8;",
+   "    }",
+   "    return v;",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "static inline void AddId(IdList* l, int id) {",
+   "    if (l->n < 0x200) {",
+   "        if (l->n == 0 || l->ids[l->n - 1] != id) {",
+   "            l->ids[l->n++] = id;",
+   "        }"
+  ],
+  "after_new": [
+   "",
+   "static inline void AddId(IdList* l, int id) {",
+   "    if (l->n < 0x200) {",
+   "        if (l->n == 0 || l->ids[l->n - 1] != id) {",
+   "            l->ids[l->n++] = id;",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 1026,
+  "before": [
+   "static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile(\"lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)\" : \"=&r\"(qa), \"=&r\"(qb) : \"r\"(d), \"r\"(s) : \"memory\"); }",
+   "static inline void UM(void* p) { int t; __asm__ volatile(\"sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)\" : \"=&r\"(t) : \"r\"(p) : \"memory\"); }",
+   "",
+   "extern \"C\" void cMovieSubtitles_Init(Self* self, void* file, int lang)",
+   "{",
+   "    int i;"
+  ],
+  "old": [
+   "    for (i = 0; i < REGION_SEL(3, 4); i++) {"
+  ],
+  "new": [
+   "    for (i = 0; i < REGION_KSEL(REGION_SEL(3, 4), 4); i++) {"
+  ],
+  "after": [
+   "        i[self->f60] = 0;",
+   "        i[self->f90] = 0;",
+   "        i[self->f6C] = 0;",
+   "    }",
+   "    self->col80 = Col(1.0f, 1.0f, 1.0f, 1.0f);",
+   "    self->f9C = 1.0e32f;"
+  ],
+  "after_new": [
+   "        i[self->f60] = 0;",
+   "        i[self->f90] = 0;",
+   "        i[self->f6C] = 0;",
+   "    }",
+   "    self->col80 = Col(1.0f, 1.0f, 1.0f, 1.0f);",
+   "    self->f9C = 1.0e32f;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 1039,
+  "before": [
+   "    self->fA0 = -1.0f;",
+   "    self->fA4 = 3;",
+   "    self->fA8 = 1;",
+   "    self->fAC = 0;",
+   "    { int i; for (i = 0; i < 2; i++) {",
+   "        Buf* b = &self->bufs[i];"
+  ],
+  "old": [
+   "        b->buf = (char*)Alloc(REGION_SEL(0x7280, 0x9800), REGION_SEL(0x5E, 0x5F));"
+  ],
+  "new": [
+   "        b->buf = (char*)Alloc(REGION_KSEL(REGION_SEL(0x7280, 0x9800), 0x9800), REGION_KSEL(REGION_SEL(0x5E, 0x5F), 0x90));"
+  ],
+  "after": [
+   "        b->aligned = (char*)(((int)b->buf + 0x7F) / 0x80 * 0x80);",
+   "        b->end = b->buf + REGION_SEL(0x7280, 0x9800);",
+   "    } }",
+   "    FlushCache(0);",
+   "    { int i; for (i = 0; i < 4; i++) i[self->f24] = 0; }",
+   "    self->f18 = 0;"
+  ],
+  "after_new": [
+   "        b->aligned = (char*)(((int)b->buf + 0x7F) / 0x80 * 0x80);",
+   "        b->end = b->buf + REGION_KSEL(REGION_SEL(0x7280, 0x9800), 0x9800);",
+   "    } }",
+   "    FlushCache(0);",
+   "    { int i; for (i = 0; i < 4; i++) i[self->f24] = 0; }",
+   "    self->f18 = 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 1041,
+  "before": [
+   "    self->fA8 = 1;",
+   "    self->fAC = 0;",
+   "    { int i; for (i = 0; i < 2; i++) {",
+   "        Buf* b = &self->bufs[i];",
+   "        b->buf = (char*)Alloc(REGION_KSEL(REGION_SEL(0x7280, 0x9800), 0x9800), REGION_KSEL(REGION_SEL(0x5E, 0x5F), 0x90));",
+   "        b->aligned = (char*)(((int)b->buf + 0x7F) / 0x80 * 0x80);"
+  ],
+  "old": [
+   "        b->end = b->buf + REGION_SEL(0x7280, 0x9800);"
+  ],
+  "new": [
+   "        b->end = b->buf + REGION_KSEL(REGION_SEL(0x7280, 0x9800), 0x9800);"
+  ],
+  "after": [
+   "    } }",
+   "    FlushCache(0);",
+   "    { int i; for (i = 0; i < 4; i++) i[self->f24] = 0; }",
+   "    self->f18 = 0;",
+   "    self->f1C = 0;",
+   "    self->f20 = 0;"
+  ],
+  "after_new": [
+   "    } }",
+   "    FlushCache(0);",
+   "    { int i; for (i = 0; i < 4; i++) i[self->f24] = 0; }",
+   "    self->f18 = 0;",
+   "    self->f1C = 0;",
+   "    self->f20 = 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 1058,
+  "before": [
+   "    cSubtitleFeed_LoadINI(self->p50, file, lang);",
+   "    {",
+   "        const char* name = self->p50->text;",
+   "        if (*name != 0) asm { .set reorder } /* empty scheduling barrier: keeps the retail b/nop branch shape */ else name = 0;",
+   "        if (self->p54 == 0) {",
+   "            if (name == 0) name = D_004BEEE8;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            self->p54 = NewVBig(self);",
+   "#else"
+  ],
+  "after": [
+   "            self->p54 = NewVBig();",
+   "            cFont_Load(self->p54, &D_0055C5D0, name);",
+   "            { IdList* l = g_TextureMgr; l->n = 0; l->f16 = 0; }",
+   "            AddId(g_TextureMgr, *(int*)self->p54);",
+   "            cTexMan_EndBatch(g_TextureMgr);",
+   "            XLib_NextFrame(g_Video);"
+  ],
+  "after_new": [
+   "            self->p54 = NewVBig();",
+   "#endif",
+   "            cFont_Load(self->p54, &D_0055C5D0, name);",
+   "            { IdList* l = g_TextureMgr; l->n = 0; l->f16 = 0; }",
+   "            AddId(g_TextureMgr, *(int*)self->p54);",
+   "            cTexMan_EndBatch(g_TextureMgr);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 1062,
+  "before": [
+   "        if (self->p54 == 0) {",
+   "            if (name == 0) name = D_004BEEE8;",
+   "#if REGION_KOR",
+   "            self->p54 = NewVBig(self);",
+   "#else",
+   "            self->p54 = NewVBig();"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            cFont_Load(self->p54, &D_0055C5D0, name);",
+   "            { IdList* l = g_TextureMgr; l->n = 0; l->f16 = 0; }",
+   "            AddId(g_TextureMgr, *(int*)self->p54);",
+   "            cTexMan_EndBatch(g_TextureMgr);",
+   "            XLib_NextFrame(g_Video);",
+   "            XLib_NextFrame(g_Video);"
+  ],
+  "after_new": [
+   "            cFont_Load(self->p54, &D_0055C5D0, name);",
+   "            { IdList* l = g_TextureMgr; l->n = 0; l->f16 = 0; }",
+   "            AddId(g_TextureMgr, *(int*)self->p54);",
+   "            cTexMan_EndBatch(g_TextureMgr);",
+   "            XLib_NextFrame(g_Video);",
+   "            XLib_NextFrame(g_Video);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/MovieSubtitles_3.c",
+  "line": 1156,
   "before": [
    "    String_Dtor(sp60, 0);",
    "    if (temp_s2 != 0) {",
@@ -10295,6 +13168,863 @@
    "#undef cTexMan_EraseDeletedTID /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_003812D0 */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 81,
+  "before": [
+   "extern char *std_basic_string_char_char_traits_char_c_str(void*);",
+   "extern void Libc_Strcpy(char*,const char*);",
+   "extern void Libc_Strncat(char*,const char*,int);",
+   "extern int cFont_GetCharH(void*);",
+   "extern int cFont_GetStringWidth(void*,const char*,int);",
+   "extern int strlen(const char*);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "extern int KOR_003F63C0(const char* s); /* byte length of the UTF-8 character at s */",
+   "extern int KOR_003F6520(const char* s, const char* end); /* number of UTF-8 characters in [s, end) */",
+   "extern void* memcpy(void* d, const void* s, unsigned int n);",
+   "#endif"
+  ],
+  "after": [
+   "#if 0 /* merge_units */",
+   "extern int TextObj_GetLineCount(TextLayout*);",
+   "#endif /* merge_units */",
+   "int TextObj_GetLineCount(); /* merge_units */",
+   "",
+   "extern char D_004BD310[];"
+  ],
+  "after_new": [
+   "#if 0 /* merge_units */",
+   "extern int TextObj_GetLineCount(TextLayout*);",
+   "#endif /* merge_units */",
+   "int TextObj_GetLineCount(); /* merge_units */",
+   "",
+   "extern char D_004BD310[];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 109,
+  "before": [
+   "    f32 temp_f1_2;",
+   "    f32 temp_f1;",
+   "    int temp_f0;",
+   "    void* temp_a0;",
+   "    s8 *var_s4;",
+   "    s32 var_s3;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    int nb;",
+   "#endif"
+  ],
+  "after": [
+   "    s32 var_s2;",
+   "    s32 temp_s1_2;",
+   "#if REGION_PAL",
+   "    char *d;",
+   "#endif",
+   "    s32 var_s0;"
+  ],
+  "after_new": [
+   "    s32 var_s2;",
+   "    s32 temp_s1_2;",
+   "#if REGION_KOR",
+   "    int cl;",
+   "#elif REGION_PAL",
+   "    char *d;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 114,
+  "before": [
+   "    s32 var_s3;",
+   "#if REGION_KOR",
+   "    int nb;",
+   "#endif",
+   "    s32 var_s2;",
+   "    s32 temp_s1_2;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "    int cl;",
+   "#elif REGION_PAL"
+  ],
+  "after": [
+   "    char *d;",
+   "#endif",
+   "    s32 var_s0;",
+   "    s32 temp_a0_2;",
+   "    s32 temp_s0;",
+   "    s32 temp_s1;"
+  ],
+  "after_new": [
+   "    char *d;",
+   "#endif",
+   "    s32 var_s0;",
+   "    s32 temp_a0_2;",
+   "    s32 temp_s0;",
+   "    s32 temp_s1;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 186,
+  "before": [
+   "            temp_f20 = (f32) cFont_GetStringWidth(arg0->font, D_004BD310, 3);",
+   "            temp_f24 = temp_f21 - (var_f23 + temp_f20);",
+   "            if (temp_f24 <= 0.0f) {",
+   "                var_f23 += temp_f20;",
+   "                Libc_Strcpy(spE0, D_004BD310);",
+   "            } else {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                /* Korean: UTF-8 text is copied one character (1..6 bytes) at a time. */",
+   "                nb = 0;",
+   "#endif"
+  ],
+  "after": [
+   "                var_s2 = 0;",
+   "                var_s0 = 0;",
+   "#if REGION_PAL",
+   "                {",
+   "                int over;",
+   "                d = spE0;"
+  ],
+  "after_new": [
+   "                var_s2 = 0;",
+   "                var_s0 = 0;",
+   "#if REGION_KOR",
+   "                {",
+   "                int over;",
+   "                goto check31;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 192,
+  "before": [
+   "#if REGION_KOR",
+   "                /* Korean: UTF-8 text is copied one character (1..6 bytes) at a time. */",
+   "                nb = 0;",
+   "#endif",
+   "                var_s2 = 0;",
+   "                var_s0 = 0;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "                {",
+   "                int over;",
+   "                goto check31;",
+   "loop_31:",
+   "                if(temp_v1_2==10)goto end31;",
+   "                cl=KOR_003F63C0(var_s4);",
+   "                memcpy(spE0+nb,var_s4,cl);",
+   "                var_s2++;",
+   "                temp_s1_2=var_s0;",
+   "                nb+=cl;",
+   "                var_s4+=cl;",
+   "                var_s0=cFont_GetStringWidth(arg0->font,spE0,var_s2);",
+   "                over=(float)var_s0>temp_f24;",
+   "                if(over){var_s0=temp_s1_2;goto end31;}",
+   "check31:",
+   "                temp_v1_2=*var_s4;",
+   "                if(temp_v1_2!=0 && (float)var_s0<=temp_f24)goto loop_31;",
+   "                }",
+   "end31:",
+   "                if (*var_s4 != 0xA) {",
+   "#elif REGION_PAL"
+  ],
+  "after": [
+   "                {",
+   "                int over;",
+   "                d = spE0;",
+   "                goto check31;",
+   "loop_31:",
+   "                if(temp_v1_2==10)goto end31;"
+  ],
+  "after_new": [
+   "                {",
+   "                int over;",
+   "                d = spE0;",
+   "                goto check31;",
+   "loop_31:",
+   "                if(temp_v1_2==10)goto end31;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 250,
+  "before": [
+   "check31:",
+   "                temp_v1_2=*var_s4;",
+   "                if(temp_v1_2!=0 && (float)var_s0<=temp_f24)goto loop_31;",
+   "end31:",
+   "                if (temp_v1_2 != 0xA) {",
+   "#endif"
+  ],
+  "old": [
+   "                    Libc_Strcpy(var_s2 + spE0, D_004BD310);"
+  ],
+  "new": [
+   "                    Libc_Strcpy(REGION_KSEL(var_s2, nb) + spE0, D_004BD310);"
+  ],
+  "after": [
+   "                } else {",
+   "                    spE0[var_s2] = 0;",
+   "                }",
+   "                var_f23 += temp_f20 + (f32) var_s0;",
+   "            }",
+   "        }"
+  ],
+  "after_new": [
+   "                } else {",
+   "                    spE0[REGION_KSEL(var_s2, nb)] = 0;",
+   "                }",
+   "                var_f23 += temp_f20 + (f32) var_s0;",
+   "            }",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 252,
+  "before": [
+   "                if(temp_v1_2!=0 && (float)var_s0<=temp_f24)goto loop_31;",
+   "end31:",
+   "                if (temp_v1_2 != 0xA) {",
+   "#endif",
+   "                    Libc_Strcpy(REGION_KSEL(var_s2, nb) + spE0, D_004BD310);",
+   "                } else {"
+  ],
+  "old": [
+   "                    spE0[var_s2] = 0;"
+  ],
+  "new": [
+   "                    spE0[REGION_KSEL(var_s2, nb)] = 0;"
+  ],
+  "after": [
+   "                }",
+   "                var_f23 += temp_f20 + (f32) var_s0;",
+   "            }",
+   "        }",
+   "        var_s4 = 0;",
+   "        goto block_75;"
+  ],
+  "after_new": [
+   "                }",
+   "                var_f23 += temp_f20 + (f32) var_s0;",
+   "            }",
+   "        }",
+   "        var_s4 = 0;",
+   "        goto block_75;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 382,
+  "before": [
+   "    f32 temp_f1_2;",
+   "    f32 temp_f1;",
+   "    f32 temp_f0_2;",
+   "    f32 temp_f0;",
+   "    void* temp_a0;",
+   "    s8 *var_s4;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    s8 *var_s1; /* declared here in the Korean build (register order) */",
+   "#endif"
+  ],
+  "after": [
+   "    s32 var_s3;",
+   "    s32 var_s2;",
+   "    s32 temp_s1;",
+   "#if REGION_PAL",
+   "    char *d;",
+   "#endif"
+  ],
+  "after_new": [
+   "    s32 var_s3;",
+   "#if REGION_KOR",
+   "    int nb;",
+   "    int kcnt;",
+   "#endif",
+   "    s32 var_s2;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 386,
+  "before": [
+   "    void* temp_a0;",
+   "    s8 *var_s4;",
+   "#if REGION_KOR",
+   "    s8 *var_s1; /* declared here in the Korean build (register order) */",
+   "#endif",
+   "    s32 var_s3;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    int nb;",
+   "    int kcnt;",
+   "#endif"
+  ],
+  "after": [
+   "    s32 var_s2;",
+   "    s32 temp_s1;",
+   "#if REGION_PAL",
+   "    char *d;",
+   "#endif",
+   "    s32 var_s0;"
+  ],
+  "after_new": [
+   "    s32 var_s2;",
+   "    s32 temp_s1;",
+   "#if REGION_KOR",
+   "    int cl;",
+   "#elif REGION_PAL",
+   "    char *d;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 392,
+  "before": [
+   "#if REGION_KOR",
+   "    int nb;",
+   "    int kcnt;",
+   "#endif",
+   "    s32 var_s2;",
+   "    s32 temp_s1;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "    int cl;",
+   "#elif REGION_PAL"
+  ],
+  "after": [
+   "    char *d;",
+   "#endif",
+   "    s32 var_s0;",
+   "    s32 temp_a0_2;",
+   "    s32 temp_s0;",
+   "    s32 temp_v0;"
+  ],
+  "after_new": [
+   "    char *d;",
+   "#endif",
+   "    s32 var_s0;",
+   "    s32 temp_a0_2;",
+   "    s32 temp_s0;",
+   "    s32 temp_v0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 421,
+  "before": [
+   "    s32 var_v0_2;",
+   "    s32 var_v0_3;",
+   "    s32 var_v0_4;",
+   "    s64 var_v1;",
+   "    s64 var_a1;",
+   "    s8 *temp_v0_4;"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "    s8 *var_s1;",
+   "    s8 *var_s6;",
+   "    int temp_v1;",
+   "    int temp_v1_2;",
+   "    s8 temp_v1_3;",
+   "    s8 temp_v1_4;"
+  ],
+  "after_new": [
+   "    s8 *var_s1;",
+   "#endif",
+   "    s8 *var_s6;",
+   "    int temp_v1;",
+   "    int temp_v1_2;",
+   "    s8 temp_v1_3;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 423,
+  "before": [
+   "    s32 var_v0_4;",
+   "    s64 var_v1;",
+   "    s64 var_a1;",
+   "    s8 *temp_v0_4;",
+   "#if !REGION_KOR",
+   "    s8 *var_s1;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    s8 *var_s6;",
+   "    int temp_v1;",
+   "    int temp_v1_2;",
+   "    s8 temp_v1_3;",
+   "    s8 temp_v1_4;",
+   "    u8 *var_a1_2;"
+  ],
+  "after_new": [
+   "    s8 *var_s6;",
+   "    int temp_v1;",
+   "    int temp_v1_2;",
+   "    s8 temp_v1_3;",
+   "    s8 temp_v1_4;",
+   "    u8 *var_a1_2;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 510,
+  "before": [
+   "                    temp_f24 = temp_f21 - (var_f23 + temp_f20_2);",
+   "                    if (temp_f24 <= 0.0f) {",
+   "                        var_f23 += temp_f20_2;",
+   "                        Libc_Strcpy(spC0, D_004BD310);",
+   "                        var_s4=0;goto ellipse_done;",
+   "                    }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                    nb = 0;",
+   "#endif"
+  ],
+  "after": [
+   "                    var_s2 = 0;",
+   "                    var_s0 = 0;",
+   "#if REGION_PAL",
+   "                    {",
+   "                    int over;",
+   "                    d = spC0;"
+  ],
+  "after_new": [
+   "                    var_s2 = 0;",
+   "                    var_s0 = 0;",
+   "#if REGION_KOR",
+   "                    {",
+   "                    int over;",
+   "                    goto check55;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 515,
+  "before": [
+   "                    }",
+   "#if REGION_KOR",
+   "                    nb = 0;",
+   "#endif",
+   "                    var_s2 = 0;",
+   "                    var_s0 = 0;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_KOR",
+   "                    {",
+   "                    int over;",
+   "                    goto check55;",
+   "loop_55:",
+   "                    if(temp_v1==10)goto end55;",
+   "                    cl=KOR_003F63C0(var_s4);",
+   "                    memcpy(spC0+nb,var_s4,cl);",
+   "                    var_s2++;",
+   "                    temp_s1=var_s0;",
+   "                    nb+=cl;",
+   "                    var_s4+=cl;",
+   "                    var_s0=cFont_GetStringWidth(arg0->font,spC0,var_s2);",
+   "                    over=(float)var_s0>temp_f24;",
+   "                    if(over){var_s0=temp_s1;goto end55;}",
+   "#elif REGION_PAL"
+  ],
+  "after": [
+   "                    {",
+   "                    int over;",
+   "                    d = spC0;",
+   "                    goto check55;",
+   "loop_55:",
+   "                    if(temp_v1==10)goto end55;"
+  ],
+  "after_new": [
+   "                    {",
+   "                    int over;",
+   "                    d = spC0;",
+   "                    goto check55;",
+   "loop_55:",
+   "                    if(temp_v1==10)goto end55;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 555,
+  "before": [
+   "                    var_s0=cFont_GetStringWidth(arg0->font,spC0,var_s2);",
+   "                    if(!((float)var_s0<=temp_f24)){var_s0=temp_s1;var_s2--;}",
+   "#endif",
+   "check55:",
+   "                    temp_v1=*var_s4;",
+   "                    if(temp_v1!=0 && (float)var_s0<=temp_f24)goto loop_55;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                    }",
+   "#endif",
+   "end55:",
+   "                    Libc_Strcpy(var_s2 + spC0, D_004BD310);",
+   "                    var_f23 += temp_f20_2 + (f32) var_s0;",
+   "                    if (1<var_fp) {"
+  ],
+  "after_new": [
+   "                    }",
+   "#endif",
+   "end55:",
+   "                    Libc_Strcpy(REGION_KSEL(var_s2, nb) + spC0, D_004BD310);",
+   "                    var_f23 += temp_f20_2 + (f32) var_s0;",
+   "                    if (1<var_fp) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 559,
+  "before": [
+   "                    temp_v1=*var_s4;",
+   "                    if(temp_v1!=0 && (float)var_s0<=temp_f24)goto loop_55;",
+   "#if REGION_PAL || REGION_KOR",
+   "                    }",
+   "#endif",
+   "end55:"
+  ],
+  "old": [
+   "                    Libc_Strcpy(var_s2 + spC0, D_004BD310);"
+  ],
+  "new": [
+   "                    Libc_Strcpy(REGION_KSEL(var_s2, nb) + spC0, D_004BD310);"
+  ],
+  "after": [
+   "                    var_f23 += temp_f20_2 + (f32) var_s0;",
+   "                    if (1<var_fp) {",
+   "                        goto skipcheck;",
+   "skipbody: var_s4++;",
+   "skipcheck:",
+   "                        temp_v1_2=*var_s4;"
+  ],
+  "after_new": [
+   "                    var_f23 += temp_f20_2 + (f32) var_s0;",
+   "                    if (1<var_fp) {",
+   "                        goto skipcheck;",
+   "skipbody: var_s4++;",
+   "skipcheck:",
+   "                        temp_v1_2=*var_s4;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 596,
+  "before": [
+   "                      if(temp_v1_3==32 || temp_v1_3==10)break;",
+   "                    }",
+   "                    var_s1=(char*)(var_a2_2+(int)var_s4+1);",
+   "                } else {",
+   "                    var_s1 = 0;",
+   "                }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                /* Korean: widths count UTF-8 characters, copies count bytes. */",
+   "                if (var_s1 != 0) {",
+   "                    kcnt = KOR_003F6520(var_s4, var_s1);",
+   "                } else {",
+   "                    kcnt = 1;",
+   "                }",
+   "                if (var_s1 != 0) {",
+   "                    var_s3 = var_s1 - var_s4;",
+   "                } else {",
+   "                    var_s3 = KOR_003F63C0(var_s4);",
+   "                }",
+   "                var_s0 = cFont_GetStringWidth(arg0->font, var_s4, kcnt);",
+   "#else"
+  ],
+  "after": [
+   "                if (var_s1 != 0) {",
+   "                    var_s3 = var_s1 - var_s4;",
+   "                } else {",
+   "                    var_s3 = strlen(var_s4) + 1;",
+   "                }",
+   "                var_s0 = cFont_GetStringWidth(arg0->font, var_s4, var_s3);"
+  ],
+  "after_new": [
+   "                if (var_s1 != 0) {",
+   "                    var_s3 = var_s1 - var_s4;",
+   "                } else {",
+   "                    var_s3 = strlen(var_s4) + 1;",
+   "                }",
+   "                var_s0 = cFont_GetStringWidth(arg0->font, var_s4, var_s3);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 616,
+  "before": [
+   "                if (var_s1 != 0) {",
+   "                    var_s3 = var_s1 - var_s4;",
+   "                } else {",
+   "                    var_s3 = strlen(var_s4) + 1;",
+   "                }",
+   "                var_s0 = cFont_GetStringWidth(arg0->font, var_s4, var_s3);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                if (((var_f23 + (f32) var_s0) < temp_f21) || ((var_f23 == (f32) arg0->x) && (arg0->wrap == 1.0f))) {",
+   "                    Libc_Strncat(spC0, var_s4, var_s3);",
+   "                    var_s4 = var_s1;",
+   "                    var_f23 += (f32) var_s0;",
+   "#if REGION_PAL",
+   "                    var_s0 = 0;"
+  ],
+  "after_new": [
+   "                if (((var_f23 + (f32) var_s0) < temp_f21) || ((var_f23 == (f32) arg0->x) && (arg0->wrap == 1.0f))) {",
+   "                    Libc_Strncat(spC0, var_s4, var_s3);",
+   "                    var_s4 = var_s1;",
+   "                    var_f23 += (f32) var_s0;",
+   "#if REGION_PAL || REGION_KOR",
+   "                    var_s0 = 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 621,
+  "before": [
+   "                var_s0 = cFont_GetStringWidth(arg0->font, var_s4, var_s3);",
+   "#endif",
+   "                if (((var_f23 + (f32) var_s0) < temp_f21) || ((var_f23 == (f32) arg0->x) && (arg0->wrap == 1.0f))) {",
+   "                    Libc_Strncat(spC0, var_s4, var_s3);",
+   "                    var_s4 = var_s1;",
+   "                    var_f23 += (f32) var_s0;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                    var_s0 = 0;",
+   "#endif",
+   "                    goto block_102;",
+   "                }",
+   "                if ((arg0->wrap != 1.0f) && (var_f23 <= temp_f20_3)) {",
+   "            int buflen;"
+  ],
+  "after_new": [
+   "                    var_s0 = 0;",
+   "#endif",
+   "                    goto block_102;",
+   "                }",
+   "#if REGION_KOR",
+   "                if ((arg0->wrap != 1.0f) && (var_f23 <= temp_f20_3)) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 626,
+  "before": [
+   "                    var_f23 += (f32) var_s0;",
+   "#if REGION_PAL || REGION_KOR",
+   "                    var_s0 = 0;",
+   "#endif",
+   "                    goto block_102;",
+   "                }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                if ((arg0->wrap != 1.0f) && (var_f23 <= temp_f20_3)) {",
+   "            int buflen;",
+   "            char* next;",
+   "            int off;",
+   "            int wt;",
+   "            int ki;",
+   "            buflen=strlen(spC0); var_s7=0; next=var_s4; off=0;",
+   "            ki=0; wt=0;",
+   "            if(ki<kcnt){",
+   "            do {",
+   "                wt=cFont_GetStringWidth(arg0->font,var_s4,ki+1);",
+   "                if(!((var_f23+(float)wt)<temp_f21))break;",
+   "                var_s7=wt;",
+   "                var_s0=KOR_003F63C0(next);",
+   "                memcpy(spC0+buflen,var_s4+off,var_s0);",
+   "                ki++;buflen+=var_s0;next+=var_s0;off+=var_s0;",
+   "            }while(ki<kcnt);",
+   "            }",
+   "            if(var_s4==next){",
+   "                var_s7=wt;",
+   "                var_s0=KOR_003F63C0(next);",
+   "                memcpy(spC0+buflen,var_s4,var_s0);",
+   "                next+=var_s0;buflen+=var_s0;",
+   "            }",
+   "            spC0[buflen]=0;var_s4=next;var_f23+=(float)var_s7;",
+   "                } else {",
+   "#else"
+  ],
+  "after": [
+   "                if ((arg0->wrap != 1.0f) && (var_f23 <= temp_f20_3)) {",
+   "            int buflen;",
+   "            char* next;",
+   "            char* output;",
+   "            buflen=strlen(spC0); var_s7=0; next=var_s4;",
+   "            var_s0=0;"
+  ],
+  "after_new": [
+   "                if ((arg0->wrap != 1.0f) && (var_f23 <= temp_f20_3)) {",
+   "            int buflen;",
+   "            char* next;",
+   "            char* output;",
+   "            buflen=strlen(spC0); var_s7=0; next=var_s4;",
+   "            var_s0=0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 670,
+  "before": [
+   "                var_s7=temp_v0_8;buflen++;next++;",
+   "                *output=var_s4[var_s0];var_s0++;output++;",
+   "            }while(var_s0<var_s3);",
+   "            }",
+   "            spC0[buflen]=0;var_s4=next;var_f23+=(float)var_s7;",
+   "                } else {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "block_102:",
+   "#if REGION_PAL",
+   "                    if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0) && (*var_s4 != 0)) {",
+   "#else",
+   "                    if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0)) {",
+   "#endif"
+  ],
+  "after_new": [
+   "block_102:",
+   "#if REGION_PAL || REGION_KOR",
+   "                    if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0) && (*var_s4 != 0)) {",
+   "#else",
+   "                    if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0)) {",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 672,
+  "before": [
+   "            }while(var_s0<var_s3);",
+   "            }",
+   "            spC0[buflen]=0;var_s4=next;var_f23+=(float)var_s7;",
+   "                } else {",
+   "#endif",
+   "block_102:"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                    if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0) && (*var_s4 != 0)) {",
+   "#else",
+   "                    if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0)) {",
+   "#endif",
+   "                        if (!((var_f23 + (f32) var_s0) < temp_f21)) {",
+   ""
+  ],
+  "after_new": [
+   "                    if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0) && (*var_s4 != 0)) {",
+   "#else",
+   "                    if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0)) {",
+   "#endif",
+   "                        if (!((var_f23 + (f32) var_s0) < temp_f21)) {",
+   ""
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/text.c",
+  "line": 685,
+  "before": [
+   "                        } else {",
+   "                            goto loop_76;",
+   "                        }",
+   "                    }",
+   "                }",
+   "            }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            /* Korean measures the finished line again (unless the text is a single line). */",
+   "            if (var_fp != 1) {",
+   "                var_f23 = (f32) (arg0->x + cFont_GetStringWidth(arg0->font, spC0, strlen(spC0)));",
+   "            }",
+   "#endif"
+  ],
+  "after": [
+   "            temp_a0_2 = arg0->x;",
+   "            temp_v1_5 = arg0->align;",
+   "            temp_f1_4 = (f32) temp_a0_2;",
+   "            temp_f0_3 = var_f23 - temp_f1_4;",
+   "            if(temp_v1_5==0){",
+   "                var_f23 = temp_f1_4;"
+  ],
+  "after_new": [
+   "            temp_a0_2 = arg0->x;",
+   "            temp_v1_5 = arg0->align;",
+   "            temp_f1_4 = (f32) temp_a0_2;",
+   "            temp_f0_3 = var_f23 - temp_f1_4;",
+   "            if(temp_v1_5==0){",
+   "                var_f23 = temp_f1_4;"
   ]
  },
  {
@@ -19044,7 +22774,110 @@
  },
  {
   "file": "src/SFOGame/Source/AgentData_13.c",
-  "line": 63,
+  "line": 24,
+  "before": [
+   "static inline void W32_00331870(int v) { W16_00331870((unsigned short)v); W16_00331870(v >> 16); }",
+   "static inline void WF_00331870(float f) { W32_00331870(*(int*)&f); }",
+   "typedef struct E_00331870 { int v; char pad[0x1C]; } E_00331870;",
+   "typedef struct S_00331870 { char pad[8]; int a[31]; int b[17]; int n; E_00331870* e; char padd0[4]; float f; char padd8[0x8AC - 0xD8]; char sub[0xB74 - 0x8AC]; unsigned char c; } S_00331870;",
+   "extern int cBitArray_224_NumChunks(void);",
+   "extern void cNetMsg_PutString(void* p);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the records are reached through the embedded array object's accessor */",
+   "typedef struct Arr_00331870 { int x0; int count; E_00331870* data; } Arr_00331870;",
+   "static inline E_00331870** DataP_00331870(Arr_00331870* a) { return &a->data; }",
+   "static inline E_00331870* At_00331870(Arr_00331870* a, unsigned i) { return &a->data[i]; }",
+   "#endif"
+  ],
+  "after": [
+   "void cAgentData_NetPack(S_00331870* p) {",
+   "    int i;",
+   "    int n = cBitArray_224_NumChunks();",
+   "    for (i = 0; i < n; i++) W32_00331870(p->b[i]);",
+   "    { int j; for (j = 0; j < 31; j++) W32_00331870(p->a[j]); }",
+   "    { int j = 0; while (j < p->n) { int k = j++; W32_00331870(p->e[k].v); } }"
+  ],
+  "after_new": [
+   "void cAgentData_NetPack(S_00331870* p) {",
+   "    int i;",
+   "    int n = cBitArray_224_NumChunks();",
+   "    for (i = 0; i < n; i++) W32_00331870(p->b[i]);",
+   "    { int j; for (j = 0; j < 31; j++) W32_00331870(p->a[j]); }",
+   "#if REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_13.c",
+  "line": 35,
+  "before": [
+   "#endif",
+   "void cAgentData_NetPack(S_00331870* p) {",
+   "    int i;",
+   "    int n = cBitArray_224_NumChunks();",
+   "    for (i = 0; i < n; i++) W32_00331870(p->b[i]);",
+   "    { int j; for (j = 0; j < 31; j++) W32_00331870(p->a[j]); }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    { int j = 0; while (j < p->n) { int k = j++; W32_00331870((*DataP_00331870(((Arr_00331870*)((char*)&p->n - 4))))[k].v); } }",
+   "#else"
+  ],
+  "after": [
+   "    { int j = 0; while (j < p->n) { int k = j++; W32_00331870(p->e[k].v); } }",
+   "    cNetMsg_PutString(p->sub);",
+   "    WF_00331870(p->f);",
+   "    *D_005061D0++ = p->c;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ],
+  "after_new": [
+   "    { int j = 0; while (j < p->n) { int k = j++; W32_00331870(p->e[k].v); } }",
+   "#endif",
+   "    cNetMsg_PutString(p->sub);",
+   "    WF_00331870(p->f);",
+   "    *D_005061D0++ = p->c;",
+   "}"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_13.c",
+  "line": 39,
+  "before": [
+   "    for (i = 0; i < n; i++) W32_00331870(p->b[i]);",
+   "    { int j; for (j = 0; j < 31; j++) W32_00331870(p->a[j]); }",
+   "#if REGION_KOR",
+   "    { int j = 0; while (j < p->n) { int k = j++; W32_00331870((*DataP_00331870(((Arr_00331870*)((char*)&p->n - 4))))[k].v); } }",
+   "#else",
+   "    { int j = 0; while (j < p->n) { int k = j++; W32_00331870(p->e[k].v); } }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    cNetMsg_PutString(p->sub);",
+   "    WF_00331870(p->f);",
+   "    *D_005061D0++ = p->c;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_00331870(void) {} /* merge_units */"
+  ],
+  "after_new": [
+   "    cNetMsg_PutString(p->sub);",
+   "    WF_00331870(p->f);",
+   "    *D_005061D0++ = p->c;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_00331870(void) {} /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_13.c",
+  "line": 73,
   "before": [
    "        int j;",
    "        int last;",
@@ -19078,7 +22911,7 @@
  },
  {
   "file": "src/SFOGame/Source/AgentData_13.c",
-  "line": 67,
+  "line": 77,
   "before": [
    "        key = std_vector_charPtr_opIndex_uint_2(a->awards, i);",
    "        last = list->count - 1;",
@@ -19523,6 +23356,109 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/AgentData_2.c",
+  "line": 1038,
+  "before": [
+   "typedef struct E_003314F0 { int v; char pad[0x1C]; } E_003314F0;",
+   "typedef struct S_003314F0 {",
+   "    char pad0[8]; int v[31]; int w[17]; int count; E_003314F0* e; int pad_d0; float f;",
+   "    char padd8[0x8AC - 0xD8]; char s0[16]; char s1[16]; char s2[16];",
+   "    char pad8dc[0xB70 - 0x8DC]; unsigned char done; char padb71[3]; unsigned char flag;",
+   "} S_003314F0;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the records are reached through the embedded array object's accessor */",
+   "typedef struct Arr_003314F0 { int x0; int count; E_003314F0* data; } Arr_003314F0;",
+   "static inline E_003314F0** DataP_003314F0(Arr_003314F0* a) { return &a->data; }",
+   "static inline E_003314F0* At_003314F0(Arr_003314F0* a, unsigned i) { return &a->data[i]; }",
+   "#endif"
+  ],
+  "after": [
+   "#pragma push",
+   "#pragma opt_unroll_loops off",
+   "#pragma opt_strength_reduction off",
+   "void cAgentData_NetUnpack(S_003314F0* p, int awards) {",
+   "    int i; int j; int k; int n; S_003314F0* q; S_003314F0* r;",
+   "    cAgentData_Reset();"
+  ],
+  "after_new": [
+   "#pragma push",
+   "#pragma opt_unroll_loops off",
+   "#pragma opt_strength_reduction off",
+   "void cAgentData_NetUnpack(S_003314F0* p, int awards) {",
+   "    int i; int j; int k; int n; S_003314F0* q; S_003314F0* r;",
+   "    cAgentData_Reset();"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_2.c",
+  "line": 1056,
+  "before": [
+   "    p->s0[0] = 0;",
+   "    p->s1[0] = 0;",
+   "    p->s2[0] = 0;",
+   "    n = cBitArray_224_NumChunks();",
+   "    i = 0; if (i < n) { q = p; do { q->w[0] = R32_003314F0(); q = (S_003314F0*)((int*)q + 1); } while (++i < n); }",
+   "    for (j = 0, r = p; j < 31; j++) { r->v[0] = R32_003314F0(); r = (S_003314F0*)((int*)r + 1); }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    for (k = 0; k < p->count; k++) { E_003314F0* e = &(*DataP_003314F0(((Arr_003314F0*)((char*)&p->count - 4))))[k]; e->v = R32_003314F0(); }",
+   "#else"
+  ],
+  "after": [
+   "    for (k = 0; k < p->count; k++) { E_003314F0* e = &p->e[k]; e->v = R32_003314F0(); }",
+   "    cNetMsg_GetString(p->s0, 0x10);",
+   "    p->f = RF_003314F0();",
+   "    {",
+   "        char c = *D_005061D0++;",
+   "        p->flag = c != 0;"
+  ],
+  "after_new": [
+   "    for (k = 0; k < p->count; k++) { E_003314F0* e = &p->e[k]; e->v = R32_003314F0(); }",
+   "#endif",
+   "    cNetMsg_GetString(p->s0, 0x10);",
+   "    p->f = RF_003314F0();",
+   "    {",
+   "        char c = *D_005061D0++;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_2.c",
+  "line": 1060,
+  "before": [
+   "    i = 0; if (i < n) { q = p; do { q->w[0] = R32_003314F0(); q = (S_003314F0*)((int*)q + 1); } while (++i < n); }",
+   "    for (j = 0, r = p; j < 31; j++) { r->v[0] = R32_003314F0(); r = (S_003314F0*)((int*)r + 1); }",
+   "#if REGION_KOR",
+   "    for (k = 0; k < p->count; k++) { E_003314F0* e = &(*DataP_003314F0(((Arr_003314F0*)((char*)&p->count - 4))))[k]; e->v = R32_003314F0(); }",
+   "#else",
+   "    for (k = 0; k < p->count; k++) { E_003314F0* e = &p->e[k]; e->v = R32_003314F0(); }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    cNetMsg_GetString(p->s0, 0x10);",
+   "    p->f = RF_003314F0();",
+   "    {",
+   "        char c = *D_005061D0++;",
+   "        p->flag = c != 0;",
+   "    }"
+  ],
+  "after_new": [
+   "    cNetMsg_GetString(p->s0, 0x10);",
+   "    p->f = RF_003314F0();",
+   "    {",
+   "        char c = *D_005061D0++;",
+   "        p->flag = c != 0;",
+   "    }"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/AgentData_25.c",
   "line": 26,
   "before": [
@@ -19557,8 +23493,668 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/AgentData_27.c",
+  "line": 13,
+  "before": [
+   "",
+   "/* merge_units: begin func_00334110 */",
+   "#pragma push /* merge_units */",
+   "/* AgentData_Save 00334110 - mw38 MATCH (c62lg) */",
+   "#pragma cplusplus on",
+   "#include \"types.h\""
+  ],
+  "old": [
+   "struct Cfg4110 { char pad[0x59D]; unsigned char b59D; };"
+  ],
+  "new": [
+   "struct Cfg4110 { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; }; /* Korean: config bytes 4 higher */"
+  ],
+  "after": [
+   "struct Mc4110 { Cfg4110 *cfg; unsigned char busy; };",
+   "struct Ent4110 { int a, b, c; char s1[0x20]; char s2[0x80]; };",
+   "struct Rec4110 { int v[8]; };",
+   "struct A4110 {",
+   "    char pad00[4];",
+   "    int i4;"
+  ],
+  "after_new": [
+   "struct Mc4110 { Cfg4110 *cfg; unsigned char busy; };",
+   "struct Ent4110 { int a, b, c; char s1[0x20]; char s2[0x80]; };",
+   "struct Rec4110 { int v[8]; };",
+   "struct A4110 {",
+   "    char pad00[4];",
+   "    int i4;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_27.c",
+  "line": 63,
+  "before": [
+   "int strlen(const char *s);",
+   "void FrontEnd_FlushMessages(void *p);",
+   "int cBitArray_224_NumChunks(void);",
+   "int AgentFile_EncodeName(const char *in, char *out, int digit, unsigned int max);",
+   "int cMemCard_SaveFile(Mc4110 *mc, char *name, void *buf, int size, int flag);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the level records are written through the embedded array object's accessor */",
+   "struct RecArr4110 { int x0; int count; Rec4110* data; };",
+   "static inline Rec4110*& Recs4110(RecArr4110* v) { return v->data; }",
+   "#endif"
+  ],
+  "after": [
+   "static inline bool Idle4110(Mc4110 *m) { return !m->busy; }",
+   "static inline void WInt4110(int v) { *(int *)D_0052FDF0 = v; D_0052FDF0 += 4; }",
+   "static inline void WBuf4110(const void *p, int n) { memcpy(D_0052FDF0, p, n); D_0052FDF0 += n; }",
+   "extern \"C\" int AgentData_Save(A4110 *self)",
+   "{",
+   "    int a;"
+  ],
+  "after_new": [
+   "static inline bool Idle4110(Mc4110 *m) { return !m->busy; }",
+   "static inline void WInt4110(int v) { *(int *)D_0052FDF0 = v; D_0052FDF0 += 4; }",
+   "static inline void WBuf4110(const void *p, int n) { memcpy(D_0052FDF0, p, n); D_0052FDF0 += n; }",
+   "extern \"C\" int AgentData_Save(A4110 *self)",
+   "{",
+   "    int a;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_27.c",
+  "line": 97,
+  "before": [
+   "    if (self->name8AC[0] != 0) {",
+   "        FrontEnd_FlushMessages(D_004FFC04);",
+   "        mc = &g_MemCard;",
+   "        if (Idle4110(mc) && mc->cfg->b59D) {",
+   "            D_0052FDF0 = (char *)D_0052AFD0;",
+   "            start = D_0052FDF0;"
+  ],
+  "old": [
+   "            WInt4110(0x11);"
+  ],
+  "new": [
+   "            WInt4110(REGION_KSEL(0x11, 0x12));",
+   "#if REGION_KOR",
+   "            /* Korean save format 0x12: the agent name comes first, before the scrambled part */",
+   "            WBuf4110(self->name8AC, 0x10);",
+   "#endif"
+  ],
+  "after": [
+   "            { int t = *(int *)0x10000800 + g_TimerAccum; t += t << 16; WInt4110(t ^ 0xFFFF); }",
+   "            WBuf4110(self->stats, 0x38);",
+   "            for (a = 0; a < cBitArray_224_NumChunks(); a++) WInt4110(self->objectiveBits[a]);",
+   "            WBuf4110(self->name8AC, 0x10);",
+   "            WBuf4110(self->b8CC, 0x10);",
+   "            WBuf4110(self->b8BC, 0x10);"
+  ],
+  "after_new": [
+   "            { int t = *(int *)0x10000800 + g_TimerAccum; t += t << 16; WInt4110(t ^ 0xFFFF); }",
+   "            WBuf4110(self->stats, 0x38);",
+   "            for (a = 0; a < cBitArray_224_NumChunks(); a++) WInt4110(self->objectiveBits[a]);",
+   "#if !REGION_KOR",
+   "            WBuf4110(self->name8AC, 0x10);",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_27.c",
+  "line": 105,
+  "before": [
+   "            /* Korean save format 0x12: the agent name comes first, before the scrambled part */",
+   "            WBuf4110(self->name8AC, 0x10);",
+   "#endif",
+   "            { int t = *(int *)0x10000800 + g_TimerAccum; t += t << 16; WInt4110(t ^ 0xFFFF); }",
+   "            WBuf4110(self->stats, 0x38);",
+   "            for (a = 0; a < cBitArray_224_NumChunks(); a++) WInt4110(self->objectiveBits[a]);"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR"
+  ],
+  "after": [
+   "            WBuf4110(self->name8AC, 0x10);",
+   "            WBuf4110(self->b8CC, 0x10);",
+   "            WBuf4110(self->b8BC, 0x10);",
+   "            WBuf4110(self->b8DC, 0x40);",
+   "            WBuf4110(self->b91C, 0x80);",
+   "            WInt4110(self->i99C);"
+  ],
+  "after_new": [
+   "            WBuf4110(self->name8AC, 0x10);",
+   "#endif",
+   "            WBuf4110(self->b8CC, 0x10);",
+   "            WBuf4110(self->b8BC, 0x10);",
+   "            WBuf4110(self->b8DC, 0x40);",
+   "            WBuf4110(self->b91C, 0x80);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_27.c",
+  "line": 107,
+  "before": [
+   "#endif",
+   "            { int t = *(int *)0x10000800 + g_TimerAccum; t += t << 16; WInt4110(t ^ 0xFFFF); }",
+   "            WBuf4110(self->stats, 0x38);",
+   "            for (a = 0; a < cBitArray_224_NumChunks(); a++) WInt4110(self->objectiveBits[a]);",
+   "#if !REGION_KOR",
+   "            WBuf4110(self->name8AC, 0x10);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            WBuf4110(self->b8CC, 0x10);",
+   "            WBuf4110(self->b8BC, 0x10);",
+   "            WBuf4110(self->b8DC, 0x40);",
+   "            WBuf4110(self->b91C, 0x80);",
+   "            WInt4110(self->i99C);",
+   "            WBuf4110(self->b95C, 0x40);"
+  ],
+  "after_new": [
+   "            WBuf4110(self->b8CC, 0x10);",
+   "            WBuf4110(self->b8BC, 0x10);",
+   "            WBuf4110(self->b8DC, 0x40);",
+   "            WBuf4110(self->b91C, 0x80);",
+   "            WInt4110(self->i99C);",
+   "            WBuf4110(self->b95C, 0x40);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_27.c",
+  "line": 119,
+  "before": [
+   "            WBuf4110(self->b95C, 0x40);",
+   "            WInt4110(self->i9A0);",
+   "            WBuf4110(self->p9A4, 0x440);",
+   "            WBuf4110(self->b9A8, 0x100);",
+   "            WInt4110(self->iD8);",
+   "            WBuf4110(self->bufDC, 0x7D0);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            { int m; for (m = 0; m < self->nLevels; m++) WBuf4110(&Recs4110((RecArr4110*)((char*)&self->nLevels - 4))[(unsigned int)m], 0x20); }",
+   "#else"
+  ],
+  "after": [
+   "            for (i = 0; i < self->nLevels; i++) WBuf4110(&self->recs[(unsigned int)i], 0x20);",
+   "            memcpy(D_0052FDF0, &self->bB68, 1);",
+   "            D_0052FDF0 += 4;",
+   "            WInt4110(D_0052FE80);",
+   "            for (q = 0, e = D_0052FE90; q < 0x40; q++, e++) {",
+   "                if (q < D_0052FE80) WBuf4110(e, sizeof(Ent4110));"
+  ],
+  "after_new": [
+   "            for (i = 0; i < self->nLevels; i++) WBuf4110(&self->recs[(unsigned int)i], 0x20);",
+   "#endif",
+   "            memcpy(D_0052FDF0, &self->bB68, 1);",
+   "            D_0052FDF0 += 4;",
+   "            WInt4110(D_0052FE80);",
+   "            for (q = 0, e = D_0052FE90; q < 0x40; q++, e++) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_27.c",
+  "line": 123,
+  "before": [
+   "            WInt4110(self->iD8);",
+   "            WBuf4110(self->bufDC, 0x7D0);",
+   "#if REGION_KOR",
+   "            { int m; for (m = 0; m < self->nLevels; m++) WBuf4110(&Recs4110((RecArr4110*)((char*)&self->nLevels - 4))[(unsigned int)m], 0x20); }",
+   "#else",
+   "            for (i = 0; i < self->nLevels; i++) WBuf4110(&self->recs[(unsigned int)i], 0x20);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            memcpy(D_0052FDF0, &self->bB68, 1);",
+   "            D_0052FDF0 += 4;",
+   "            WInt4110(D_0052FE80);",
+   "            for (q = 0, e = D_0052FE90; q < 0x40; q++, e++) {",
+   "                if (q < D_0052FE80) WBuf4110(e, sizeof(Ent4110));",
+   "                else WBuf4110(&blank, sizeof(Ent4110));"
+  ],
+  "after_new": [
+   "            memcpy(D_0052FDF0, &self->bB68, 1);",
+   "            D_0052FDF0 += 4;",
+   "            WInt4110(D_0052FE80);",
+   "            for (q = 0, e = D_0052FE90; q < 0x40; q++, e++) {",
+   "                if (q < D_0052FE80) WBuf4110(e, sizeof(Ent4110));",
+   "                else WBuf4110(&blank, sizeof(Ent4110));"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_27.c",
+  "line": 138,
+  "before": [
+   "            n = (int *)D_0052FDF0 - D_0052AFD0;",
+   "            for (j = 0; j < n; j++) sum ^= (D_0052AFD0)[j];",
+   "            WInt4110(sum);",
+   "            len = strlen(D_004926D0);",
+   "            y = 0;",
+   "            buf = (char *)D_0052AFD0;"
+  ],
+  "old": [
+   "            k = buf[4];",
+   "            step = buf[5];",
+   "            for (i = 8; i < 20000; i++) {"
+  ],
+  "new": [
+   "            k = buf[REGION_KSEL(4, 0x14)];",
+   "            step = buf[REGION_KSEL(5, 0x15)];",
+   "            for (i = REGION_KSEL(8, 0x18); i < 20000; i++) {"
+  ],
+  "after": [
+   "                buf[i] ^= (char)(k + D_004926D0[y]);",
+   "                y++;",
+   "                if (y >= len) {",
+   "                    y = 0;",
+   "                    k += step;",
+   "                }"
+  ],
+  "after_new": [
+   "                buf[i] ^= (char)(k + D_004926D0[y]);",
+   "                y++;",
+   "                if (y >= len) {",
+   "                    y = 0;",
+   "                    k += step;",
+   "                }"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/AgentData_28.c",
-  "line": 370,
+  "line": 22,
+  "before": [
+   "int strlen(const char *);",
+   "",
+   "/* merge_units: begin func_00334790 */",
+   "#pragma push /* merge_units */",
+   "/* cAgentData_Load 00334790 - mw38 MATCH (c62lg) */",
+   "#pragma cplusplus on"
+  ],
+  "old": [
+   "struct Cfg4110 { char pad[0x59D]; unsigned char b59D; unsigned char b59E; char pad59F[0x5A8-0x59F]; int i5A8; };"
+  ],
+  "new": [
+   "struct Cfg4110 { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; /* Korean: config bytes 4 higher */ unsigned char b59E; char pad59F[0x5A8-0x59F]; int i5A8; };"
+  ],
+  "after": [
+   "struct Mc4110 { Cfg4110 *cfg; unsigned char busy; };",
+   "struct Ent4110 { int a, b, c; char s1[0x20]; char s2[0x80]; };",
+   "struct Rec4110 { int v[8]; };",
+   "struct A4110 {",
+   "    char pad00[4];",
+   "    int i4;"
+  ],
+  "after_new": [
+   "struct Mc4110 { Cfg4110 *cfg; unsigned char busy; };",
+   "struct Ent4110 { int a, b, c; char s1[0x20]; char s2[0x80]; };",
+   "struct Rec4110 { int v[8]; };",
+   "struct A4110 {",
+   "    char pad00[4];",
+   "    int i4;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 76,
+  "before": [
+   "int cMemCard_SaveFile(Mc4110 *mc, char *name, void *buf, int size, int flag);",
+   "int cMemCard_LoadFile(Mc4110 *mc, char *name, void *buf, int size);",
+   "void cAgentData_Reset(void *self);",
+   "void cAgentData_SetBonusBits(void *self, int a, int b);",
+   "extern char D_0052FE00[];",
+   "extern int g_CardSlotId;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "extern int D_pal_004F1C30;",
+   "char *strncpy(char *, const char *, unsigned int);",
+   "#endif",
+   "}",
+   "static inline bool Idle4110(Mc4110 *m) { return !m->busy; }",
+   "static inline void WInt4110(int v) { *(int *)D_0052FDF0 = v; D_0052FDF0 += 4; }"
+  ],
+  "after_new": [
+   "extern int D_pal_004F1C30;",
+   "char *strncpy(char *, const char *, unsigned int);",
+   "#endif",
+   "}",
+   "#if REGION_KOR",
+   "/* Korean: the level records are read through the embedded array object's accessor */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 81,
+  "before": [
+   "extern int g_CardSlotId;",
+   "#if REGION_PAL || REGION_KOR",
+   "extern int D_pal_004F1C30;",
+   "char *strncpy(char *, const char *, unsigned int);",
+   "#endif",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the level records are read through the embedded array object's accessor */",
+   "struct RecArr4110 { int x0; int count; Rec4110* data; };",
+   "static inline Rec4110*& Recs4110(RecArr4110* v) { return v->data; }",
+   "#endif"
+  ],
+  "after": [
+   "static inline bool Idle4110(Mc4110 *m) { return !m->busy; }",
+   "static inline void WInt4110(int v) { *(int *)D_0052FDF0 = v; D_0052FDF0 += 4; }",
+   "static inline void WBuf4110(const void *p, int n) { memcpy(D_0052FDF0, p, n); D_0052FDF0 += n; }",
+   "static inline bool Ready4110(Mc4110 *m) { return m->cfg->b59D && m->cfg->b59E; }",
+   "static inline int RInt4110(void) { int v = *(int *)D_0052FDF0; D_0052FDF0 += 4; return v; }",
+   "static inline void RBuf4110(void *p, int n) { memcpy(p, D_0052FDF0, n); D_0052FDF0 += n; }"
+  ],
+  "after_new": [
+   "static inline bool Idle4110(Mc4110 *m) { return !m->busy; }",
+   "static inline void WInt4110(int v) { *(int *)D_0052FDF0 = v; D_0052FDF0 += 4; }",
+   "static inline void WBuf4110(const void *p, int n) { memcpy(D_0052FDF0, p, n); D_0052FDF0 += n; }",
+   "static inline bool Ready4110(Mc4110 *m) { return m->cfg->b59D && m->cfg->b59E; }",
+   "static inline int RInt4110(void) { int v = *(int *)D_0052FDF0; D_0052FDF0 += 4; return v; }",
+   "static inline void RBuf4110(void *p, int n) { memcpy(p, D_0052FDF0, n); D_0052FDF0 += n; }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 93,
+  "before": [
+   "static inline void WInt4110(int v) { *(int *)D_0052FDF0 = v; D_0052FDF0 += 4; }",
+   "static inline void WBuf4110(const void *p, int n) { memcpy(D_0052FDF0, p, n); D_0052FDF0 += n; }",
+   "static inline bool Ready4110(Mc4110 *m) { return m->cfg->b59D && m->cfg->b59E; }",
+   "static inline int RInt4110(void) { int v = *(int *)D_0052FDF0; D_0052FDF0 += 4; return v; }",
+   "static inline void RBuf4110(void *p, int n) { memcpy(p, D_0052FDF0, n); D_0052FDF0 += n; }",
+   "static inline void RStr4110(char *dst) { int n = RInt4110(); memcpy(D_0052FE00, D_0052FDF0, n); D_0052FDF0 = (char *)((int *)D_0052FDF0 + ((unsigned int)(n + 3) >> 2));"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    strncpy(dst, D_0052FE00, 0x40);",
+   "#else",
+   "    Libc_Strcpy(dst, D_0052FE00);",
+   "#endif",
+   "}",
+   "extern \"C\" int cAgentData_Load(A4110 *self, char *name, int digit)"
+  ],
+  "after_new": [
+   "    strncpy(dst, D_0052FE00, 0x40);",
+   "#else",
+   "    Libc_Strcpy(dst, D_0052FE00);",
+   "#endif",
+   "}",
+   "extern \"C\" int cAgentData_Load(A4110 *self, char *name, int digit)"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 135,
+  "before": [
+   "    mc = &g_MemCard;",
+   "    if (Idle4110(mc) && Ready4110(mc)) {",
+   "        D_0052FDF0 = (char *)D_0052AFD0;",
+   "        ok = cMemCard_LoadFile(mc, fn, D_0052FDF0, 0x4E20) != 0;",
+   "        if (ok) {",
+   "            g_CardSlotId = mc->cfg->i5A8;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "            D_pal_004F1C30 = mc->cfg->i5A8;",
+   "#endif",
+   "            *(int *)self->pad00 = RInt4110();",
+   "#if REGION_PAL",
+   "            if (*(int *)self->pad00 != 0x11) return 2;",
+   "#endif"
+  ],
+  "after_new": [
+   "            D_pal_004F1C30 = mc->cfg->i5A8;",
+   "#endif",
+   "            *(int *)self->pad00 = RInt4110();",
+   "#if REGION_PAL || REGION_KOR",
+   "            if (*(int *)self->pad00 != REGION_KSEL(0x11, 0x12)) return 2;",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 139,
+  "before": [
+   "        if (ok) {",
+   "            g_CardSlotId = mc->cfg->i5A8;",
+   "#if REGION_PAL || REGION_KOR",
+   "            D_pal_004F1C30 = mc->cfg->i5A8;",
+   "#endif",
+   "            *(int *)self->pad00 = RInt4110();"
+  ],
+  "old": [
+   "#if REGION_PAL",
+   "            if (*(int *)self->pad00 != 0x11) return 2;"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR",
+   "            if (*(int *)self->pad00 != REGION_KSEL(0x11, 0x12)) return 2;",
+   "#endif",
+   "#if REGION_KOR",
+   "            /* Korean save format 0x12: the agent name comes first, before the scrambled part */",
+   "            if (*(int *)self->pad00 >= 0x12) RBuf4110(self->name8AC, 0x10);"
+  ],
+  "after": [
+   "#endif",
+   "            if (*(int *)self->pad00 >= 0xC) {",
+   "                D_0052FDF0 += 4;",
+   "                len = strlen(D_004926D0);",
+   "                y = 0;",
+   "                buf = (char *)D_0052AFD0;"
+  ],
+  "after_new": [
+   "#endif",
+   "            if (*(int *)self->pad00 >= 0xC) {",
+   "                D_0052FDF0 += 4;",
+   "                len = strlen(D_004926D0);",
+   "                y = 0;",
+   "                buf = (char *)D_0052AFD0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 151,
+  "before": [
+   "#endif",
+   "            if (*(int *)self->pad00 >= 0xC) {",
+   "                D_0052FDF0 += 4;",
+   "                len = strlen(D_004926D0);",
+   "                y = 0;",
+   "                buf = (char *)D_0052AFD0;"
+  ],
+  "old": [
+   "                k = buf[4];",
+   "                step = buf[5];",
+   "                for (i = 8; i < 20000; i++) {"
+  ],
+  "new": [
+   "                k = buf[REGION_KSEL(4, 0x14)];",
+   "                step = buf[REGION_KSEL(5, 0x15)];",
+   "                for (i = REGION_KSEL(8, 0x18); i < 20000; i++) {"
+  ],
+  "after": [
+   "                    buf[i] ^= (char)(k + D_004926D0[y]);",
+   "                    y++;",
+   "                    if (y >= len) {",
+   "                        y = 0;",
+   "                        k += step;",
+   "                    }"
+  ],
+  "after_new": [
+   "                    buf[i] ^= (char)(k + D_004926D0[y]);",
+   "                    y++;",
+   "                    if (y >= len) {",
+   "                        y = 0;",
+   "                        k += step;",
+   "                    }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 165,
+  "before": [
+   "                    }",
+   "                }",
+   "            }",
+   "            if (*(int *)self->pad00 >= 0xB) RBuf4110(self->stats, 0x38);",
+   "            else RBuf4110(self->stats, 0x1C);",
+   "            for (a = 0; a < cBitArray_224_NumChunks(); a++) self->objectiveBits[a] = RInt4110();"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            if (*(int *)self->pad00 < 0x12)",
+   "#endif"
+  ],
+  "after": [
+   "            RBuf4110(self->name8AC, 0x10);",
+   "            RBuf4110(self->b8CC, 0x10);",
+   "            RBuf4110(self->b8BC, 0x10);",
+   "            if (*(int *)self->pad00 >= 0x10) {",
+   "#if REGION_PAL",
+   "                RBuf4110(tmp, 0x40);"
+  ],
+  "after_new": [
+   "            RBuf4110(self->name8AC, 0x10);",
+   "            RBuf4110(self->b8CC, 0x10);",
+   "            RBuf4110(self->b8BC, 0x10);",
+   "            if (*(int *)self->pad00 >= 0x10) {",
+   "#if REGION_PAL || REGION_KOR",
+   "                RBuf4110(tmp, 0x40);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 172,
+  "before": [
+   "            if (*(int *)self->pad00 < 0x12)",
+   "#endif",
+   "            RBuf4110(self->name8AC, 0x10);",
+   "            RBuf4110(self->b8CC, 0x10);",
+   "            RBuf4110(self->b8BC, 0x10);",
+   "            if (*(int *)self->pad00 >= 0x10) {"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                RBuf4110(tmp, 0x40);",
+   "                strncpy(self->b8DC, tmp, 0x40);",
+   "                RBuf4110(tmp, 0x80);",
+   "                strncpy(self->b91C, tmp, 0x40);",
+   "                self->i99C = RInt4110();",
+   "                RBuf4110(tmp, 0x40);"
+  ],
+  "after_new": [
+   "                RBuf4110(tmp, 0x40);",
+   "                strncpy(self->b8DC, tmp, 0x40);",
+   "                RBuf4110(tmp, 0x80);",
+   "                strncpy(self->b91C, tmp, 0x40);",
+   "                self->i99C = RInt4110();",
+   "                RBuf4110(tmp, 0x40);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 204,
+  "before": [
+   "            if (*(int *)self->pad00 >= 0xA) RBuf4110(self->b9A8, 0x100);",
+   "            if (*(int *)self->pad00 >= 6) self->iD8 = RInt4110();",
+   "            else self->iD8 = 0;",
+   "            if (*(int *)self->pad00 >= 5) RBuf4110(self->bufDC, 0x7D0);",
+   "            else memset(self->bufDC, 0, 0x7D0);",
+   "            if (*(int *)self->pad00 >= 8) {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "                { int m; for (m = 0; m < self->nLevels; m++) RBuf4110(&Recs4110((RecArr4110*)((char*)&self->nLevels - 4))[(unsigned int)m], 0x20); }",
+   "#else"
+  ],
+  "after": [
+   "                for (i = 0; i < self->nLevels; i++) RBuf4110(&self->recs[(unsigned int)i], 0x20);",
+   "            }",
+   "            if (*(int *)self->pad00 >= 0xD) {",
+   "                memcpy(&self->bB68, D_0052FDF0, 1);",
+   "                D_0052FDF0 += 4;",
+   "            }"
+  ],
+  "after_new": [
+   "                for (i = 0; i < self->nLevels; i++) RBuf4110(&self->recs[(unsigned int)i], 0x20);",
+   "#endif",
+   "            }",
+   "            if (*(int *)self->pad00 >= 0xD) {",
+   "                memcpy(&self->bB68, D_0052FDF0, 1);",
+   "                D_0052FDF0 += 4;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 208,
+  "before": [
+   "            else memset(self->bufDC, 0, 0x7D0);",
+   "            if (*(int *)self->pad00 >= 8) {",
+   "#if REGION_KOR",
+   "                { int m; for (m = 0; m < self->nLevels; m++) RBuf4110(&Recs4110((RecArr4110*)((char*)&self->nLevels - 4))[(unsigned int)m], 0x20); }",
+   "#else",
+   "                for (i = 0; i < self->nLevels; i++) RBuf4110(&self->recs[(unsigned int)i], 0x20);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            }",
+   "            if (*(int *)self->pad00 >= 0xD) {",
+   "                memcpy(&self->bB68, D_0052FDF0, 1);",
+   "                D_0052FDF0 += 4;",
+   "            }",
+   "            if (*(int *)self->pad00 >= 0xE) {"
+  ],
+  "after_new": [
+   "            }",
+   "            if (*(int *)self->pad00 >= 0xD) {",
+   "                memcpy(&self->bB68, D_0052FDF0, 1);",
+   "                D_0052FDF0 += 4;",
+   "            }",
+   "            if (*(int *)self->pad00 >= 0xE) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/AgentData_28.c",
+  "line": 386,
   "before": [
    "#define cAgentData_UnlockPrize(a0, a1) (cAgentData_UnlockPrize((void *)(a0), (a1))) /* merge_units */",
    "",
@@ -19607,7 +24203,7 @@
  },
  {
   "file": "src/SFOGame/Source/AgentData_28.c",
-  "line": 399,
+  "line": 415,
   "before": [
    "            } else if (o->flags[i] == 0) {",
    "                o->flags[i] = 1;",
@@ -54443,6 +59039,215 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/human_35.c",
+  "line": 311,
+  "before": [
+   "    unsigned char b14;",
+   "    char pad15[0x58 - 0x15];",
+   "    Vis* p58;",
+   "    char pad5C[0x3584 - 0x5C];",
+   "    Net* p3584;",
+   "};"
+  ],
+  "old": [
+   "struct Agent { char pad[0xB70]; unsigned char bB70; };"
+  ],
+  "new": [
+   "struct Agent { char pad[0xB70]; unsigned char bB70; char padB71[3]; unsigned char bB74; };"
+  ],
+  "after": [
+   "struct Color { float r, g, b, a; };",
+   "extern \"C\" {",
+   "extern unsigned char D_00572418[];",
+   "extern unsigned char D_0055C780[];",
+   "extern char D_0055C7A0[];",
+   "extern unsigned char g_IsMultiplayer;"
+  ],
+  "after_new": [
+   "struct Color { float r, g, b, a; };",
+   "extern \"C\" {",
+   "extern unsigned char D_00572418[];",
+   "extern unsigned char D_0055C780[];",
+   "extern char D_0055C7A0[];",
+   "extern unsigned char g_IsMultiplayer;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_35.c",
+  "line": 338,
+  "before": [
+   "int cAssocArray_int_netSystemField_Iterator_opNe(Iter*, Iter*);",
+   "int cAssocArray_int_netSystemField_Erase(char*, Iter*);",
+   "void cBaseObjList_Remove(void*, Act*);",
+   "void cSystem_ActualScheduleDelete(Act*, float);",
+   "void NetFreeObject(int);",
+   "void cBackpack_ClearOwnerIdAll(int);"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "extern unsigned char D_pal_0057D440;",
+   "extern int D_005721A8;",
+   "extern int D_pal_00490F54[];",
+   "int NetGetPeerToPeerHostClientIndex(int, int*);",
+   "int cDME_GetTime(int);",
+   "#endif"
+  ],
+  "after_new": [
+   "extern unsigned char D_pal_0057D440;",
+   "extern int D_005721A8;",
+   "extern int D_pal_00490F54[];",
+   "int NetGetPeerToPeerHostClientIndex(int, int*);",
+   "int cDME_GetTime(int);",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_35.c",
+  "line": 429,
+  "before": [
+   "                    cHuman_PlayQuip(a, 3);",
+   "                    *t = -1;",
+   "                }",
+   "            }",
+   "        }",
+   "#else"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        /* Korean: nothing to do while the agent slot is flagged (byte 0xB74) */",
+   "        if (cGameSystem_GetAgentData(g_Game, idx)->bB74) return 0;",
+   "#endif"
+  ],
+  "after": [
+   "        if (D_00572418[idx]) {",
+   "            char buf[0x100];",
+   "            Color c;",
+   "            int key;",
+   "            int pl = NetIdx(a);",
+   "            char* fmt = nGlobalization_GetString_charP(D_0049E8B0);"
+  ],
+  "after_new": [
+   "        if (D_00572418[idx]) {",
+   "            char buf[0x100];",
+   "            Color c;",
+   "#if REGION_KOR",
+   "            int host;",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_35.c",
+  "line": 436,
+  "before": [
+   "        /* Korean: nothing to do while the agent slot is flagged (byte 0xB74) */",
+   "        if (cGameSystem_GetAgentData(g_Game, idx)->bB74) return 0;",
+   "#endif",
+   "        if (D_00572418[idx]) {",
+   "            char buf[0x100];",
+   "            Color c;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            int host;",
+   "#endif"
+  ],
+  "after": [
+   "            int key;",
+   "            int pl = NetIdx(a);",
+   "            char* fmt = nGlobalization_GetString_charP(D_0049E8B0);",
+   "            sprintf(buf, fmt, cGameSystem_GetClientPlayerName(g_Game, pl));",
+   "            c.r = 1.0f;",
+   "            c.g = 0.0f;"
+  ],
+  "after_new": [
+   "            int key;",
+   "#if REGION_KOR",
+   "            /* Korean: the \"player left\" message is skipped while leaving the game and for the host */",
+   "            if (!D_pal_0057D440) {",
+   "            NetGetPeerToPeerHostClientIndex(D_005721A8, &host);",
+   "            if (idx != host) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_35.c",
+  "line": 440,
+  "before": [
+   "            char buf[0x100];",
+   "            Color c;",
+   "#if REGION_KOR",
+   "            int host;",
+   "#endif",
+   "            int key;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            /* Korean: the \"player left\" message is skipped while leaving the game and for the host */",
+   "            if (!D_pal_0057D440) {",
+   "            NetGetPeerToPeerHostClientIndex(D_005721A8, &host);",
+   "            if (idx != host) {",
+   "#endif"
+  ],
+  "after": [
+   "            int pl = NetIdx(a);",
+   "            char* fmt = nGlobalization_GetString_charP(D_0049E8B0);",
+   "            sprintf(buf, fmt, cGameSystem_GetClientPlayerName(g_Game, pl));",
+   "            c.r = 1.0f;",
+   "            c.g = 0.0f;",
+   "            c.b = 0.0f;"
+  ],
+  "after_new": [
+   "            int pl = NetIdx(a);",
+   "            char* fmt = nGlobalization_GetString_charP(D_0049E8B0);",
+   "            sprintf(buf, fmt, cGameSystem_GetClientPlayerName(g_Game, pl));",
+   "            c.r = 1.0f;",
+   "            c.g = 0.0f;",
+   "            c.b = 0.0f;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_35.c",
+  "line": 455,
+  "before": [
+   "            c.r = 1.0f;",
+   "            c.g = 0.0f;",
+   "            c.b = 0.0f;",
+   "            c.a = 1.0f;",
+   "            cInfoBar_AddMessage(g_Hud + 0x100, buf, &c, 1, 0);",
+   "            cHuman_PlayQuip(a, 3);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "            }",
+   "            }",
+   "#endif"
+  ],
+  "after": [
+   "            D_0055C780[idx] = 0;",
+   "            cGameSystem_GetAgentData(g_Game, idx)->bB70 = 0;",
+   "            cNetObj_RemovePlayer_int(idx);",
+   "            key = a->wC;",
+   "            {",
+   "                Iter e, f;"
+  ],
+  "after_new": [
+   "            D_0055C780[idx] = 0;",
+   "            cGameSystem_GetAgentData(g_Game, idx)->bB70 = 0;",
+   "            cNetObj_RemovePlayer_int(idx);",
+   "            key = a->wC;",
+   "            {",
+   "                Iter e, f;"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/human_37.c",
   "line": 66,
   "before": [
@@ -54542,6 +59347,112 @@
    "                cHuman_CreateGobjController(a, 4, 0, m);",
    "            }",
    "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_4.c",
+  "line": 142,
+  "before": [
+   "extern int BodyPenetrationResistance;",
+   "extern int HeadPenetrationResistance;",
+   "extern int FireDmgToIgnite;",
+   "extern int D_0048A2C0;",
+   "extern int g_Hud;",
+   "extern char D_0049D8F0[];"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "extern char D_pal_004A4A90[];",
+   "char* nGlobalization_GetString_charP(char*);",
+   "#endif",
+   "extern char D_004D9180[], D_004DAE30[], D_004DCC30[], D_004DCD70[], D_004E01E0[], D_004E0840[], D_004E08A0[];",
+   "extern char g_LosCheckService[], D_004EF0B0[], D_004EF250[], D_004EF730[], D_004EFF50[], D_004F0290[], D_004F05D0[], D_004F0910[];",
+   "extern char g_ScriptAIUnconsciousMsgKey[], g_Game[], g_LosRequestMsgClass[], g_ActorActionMsgClass[];"
+  ],
+  "after_new": [
+   "extern char D_pal_004A4A90[];",
+   "char* nGlobalization_GetString_charP(char*);",
+   "#endif",
+   "extern char D_004D9180[], D_004DAE30[], D_004DCC30[], D_004DCD70[], D_004E01E0[], D_004E0840[], D_004E08A0[];",
+   "extern char g_LosCheckService[], D_004EF0B0[], D_004EF250[], D_004EF730[], D_004EFF50[], D_004F0290[], D_004F05D0[], D_004F0910[];",
+   "extern char g_ScriptAIUnconsciousMsgKey[], g_Game[], g_LosRequestMsgClass[], g_ActorActionMsgClass[];"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_4.c",
+  "line": 232,
+  "before": [
+   "    if (type == 4 && self->h3480.Get()) {",
+   "        if (!src || !IsHuman(src))",
+   "            src = self->h3480.Get();",
+   "    }",
+   "    if (!src || self->dead || (type == 4 && self->b33B8))",
+   "        return 0;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    /* Korean: damage dealt by a player to a non-player is scaled by a tunable */",
+   "    { extern float KOR_004968E0; /* 2.0 */",
+   "    if (IsHuman(src) && !IsHuman(self))",
+   "        dmg *= KOR_004968E0;",
+   "    }",
+   "#endif"
+  ],
+  "after": [
+   "    if (type == 2) {",
+   "        HitInfo info;",
+   "        V from = src->AimFrom(info.Init());",
+   "        if (hitPos) from = *hitPos;",
+   "        V to = self->Pos(0);",
+   "        MsgRay m(&info, from, Diff(to, from), src, self);"
+  ],
+  "after_new": [
+   "    if (type == 2) {",
+   "        HitInfo info;",
+   "        V from = src->AimFrom(info.Init());",
+   "        if (hitPos) from = *hitPos;",
+   "        V to = self->Pos(0);",
+   "        MsgRay m(&info, from, Diff(to, from), src, self);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_4.c",
+  "line": 284,
+  "before": [
+   "        } else {",
+   "            arm -= ArmorPenetrationResistance;",
+   "            if (type != 9) self->armorHP = (int)((float)self->armorHP - armorDmg);",
+   "            snd2 = D_004EF730;",
+   "            if (IsHuman(src) && !IsHuman(self))",
+   "                {"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "                    int h = g_Hud; const int* sr = &self->serial;",
+   "                    cHud_SetCallout(5.0f, h, sr, nGlobalization_GetString_charP(D_pal_004A4A90), -1, 0.0f, 0, 0);",
+   "#else",
+   "                    cHud_SetCallout(5.0f, g_Hud, &self->serial, D_0049D8F0, -1, 0.0f, 0, 0);",
+   "#endif",
+   "                }"
+  ],
+  "after_new": [
+   "                    int h = g_Hud; const int* sr = &self->serial;",
+   "                    cHud_SetCallout(5.0f, h, sr, nGlobalization_GetString_charP(D_pal_004A4A90), -1, 0.0f, 0, 0);",
+   "#else",
+   "                    cHud_SetCallout(5.0f, g_Hud, &self->serial, D_0049D8F0, -1, 0.0f, 0, 0);",
+   "#endif",
+   "                }"
   ]
  },
  {
@@ -56001,6 +60912,422 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 511,
+  "before": [
+   "static inline unsigned char IWA(char* a) { char* sec = AP(0x3314); return sec ? cHumanIkRoutine_IsWeaponAimed((int)sec) : 0; }",
+   "static inline unsigned char GateOk()",
+   "{",
+   "    if (g_IsMultiplayer) return D_005721C0;",
+   "    return 1;",
+   "}"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "/* PAL: the sticks are read with a mode flag, 0 while the control mode (s + 0x38) is 6, 7 or 8. */",
+   "static inline bool ModeIs(char* s, int m) { return PI(s, 0x38) == m; }",
+   "#define STICK_MODE_PARAM , int mode",
+   "#define STICK_MODE mode",
+   "#define STICK_MODE_ARG , stickMode",
+   "#else"
+  ],
+  "after_new": [
+   "/* PAL: the sticks are read with a mode flag, 0 while the control mode (s + 0x38) is 6, 7 or 8. */",
+   "static inline bool ModeIs(char* s, int m) { return PI(s, 0x38) == m; }",
+   "#define STICK_MODE_PARAM , int mode",
+   "#define STICK_MODE mode",
+   "#define STICK_MODE_ARG , stickMode",
+   "#else"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 835,
+  "before": [
+   "}",
+   "static inline void CpN(V4* d, const V4* src) { long128 q; __asm__ volatile(\"lq %0, 0x0(%1)\\n\\tsq %0, 0x0(%2)\" : \"=r\"(q) : \"r\"(src), \"r\"(d) : \"memory\"); }",
+   "static inline unsigned char IsZ4W(V4* p) { return IsZero4N(p); }",
+   "static inline void FlatSub(V4& out, V4* a, V4* b) { VC t = SubC(a, b); V4* o = &out; V4* p = (V4*)&t; p->z = 0.0f; CpN(o, p); }",
+   "static inline void Cp2(V4* d0, V4* s0, V4* d1, V4* s1) { long128 q; __asm__ volatile(\"lq %0, 0x0(%2)\\n\\tsq %0, 0x0(%1)\\n\\tlq %0, 0x0(%4)\\n\\tsq %0, 0x0(%3)\" : \"=&r\"(q) : \"r\"(d0), \"r\"(s0), \"r\"(d1), \"r\"(s1) : \"memory\"); }",
+   "/* PAL: the joystick pad block is 4 bytes further into cJoystick (see joystick_2.c). */"
+  ],
+  "old": [
+   "#define PJ REGION_SEL(0, 4)"
+  ],
+  "new": [
+   "#define PJ REGION_KSEL(REGION_SEL(0, 4), 4)"
+  ],
+  "after": [
+   "extern \"C\" void PlayerInput_Update(char* s, float dt, char* c, char* o)",
+   "{",
+   "    char* a;",
+   "    char* pd;",
+   "    unsigned char isA;",
+   "    isA = 0;"
+  ],
+  "after_new": [
+   "extern \"C\" void PlayerInput_Update(char* s, float dt, char* c, char* o)",
+   "{",
+   "    char* a;",
+   "    char* pd;",
+   "    unsigned char isA;",
+   "    isA = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 884,
+  "before": [
+   "            float a10 = AxR(pd, 0x194 + PJ);",
+   "            float a11 = AxR(pd, 0x190 + PJ);",
+   "            float a12 = AxR(pd, 0x18C + PJ);",
+   "            unsigned int q0 = (fl & 0x100) != 0;",
+   "            unsigned int q21 = (fl & 0x800) != 0;",
+   "            unsigned int q22 = (fl & 0x400) != 0;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "            b.f[0] = a11;",
+   "            b.f[1] = U2F(q0);",
+   "#else",
+   "            b.f[0] = U2F(q0);",
+   "#endif",
+   "            b.f[4] = a3;"
+  ],
+  "after_new": [
+   "            b.f[0] = a11;",
+   "            b.f[1] = U2F(q0);",
+   "#else",
+   "            b.f[0] = U2F(q0);",
+   "#endif",
+   "            b.f[4] = a3;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 894,
+  "before": [
+   "            b.f[0] = U2F(q0);",
+   "#endif",
+   "            b.f[4] = a3;",
+   "            b.f[7] = a7;",
+   "            b.f[8] = a5;",
+   "            b.f[12] = a10;"
+  ],
+  "old": [
+   "#if !REGION_PAL"
+  ],
+  "new": [
+   "#if !REGION_PAL && !REGION_KOR"
+  ],
+  "after": [
+   "            b.f[1] = a11;",
+   "#endif",
+   "            b.f[14] = a11;",
+   "            b.f[2] = a12;",
+   "            b.f[15] = a12;",
+   "            b.f[3] = a9;"
+  ],
+  "after_new": [
+   "            b.f[1] = a11;",
+   "#endif",
+   "            b.f[14] = a11;",
+   "            b.f[2] = a12;",
+   "            b.f[15] = a12;",
+   "            b.f[3] = a9;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 917,
+  "before": [
+   "            b.f[17] = a2;",
+   "            b.f[21] = U2F(q21);",
+   "            b.f[22] = U2F(q22);",
+   "            b.f[23] = t;",
+   "        }",
+   "    }"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "    int stickMode = (bool)((bool)(ModeIs(s, 8) || ModeIs(s, 7)) || ModeIs(s, 6)) ? 0 : 1;",
+   "#endif",
+   "    Vec2f l = StickL(pd + 0x40 STICK_MODE_ARG);",
+   "    Vec2f r = StickR(pd + 0x40 REGION_PAL_ARG(0));",
+   "    {",
+   "        float d = D_004BBE10;"
+  ],
+  "after_new": [
+   "    int stickMode = (bool)((bool)(ModeIs(s, 8) || ModeIs(s, 7)) || ModeIs(s, 6)) ? 0 : 1;",
+   "#endif",
+   "    Vec2f l = StickL(pd + 0x40 STICK_MODE_ARG);",
+   "    Vec2f r = StickR(pd + 0x40 REGION_PAL_ARG(0) REGION_KARG(0));",
+   "    {",
+   "        float d = D_004BBE10;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 921,
+  "before": [
+   "        }",
+   "    }",
+   "#if REGION_PAL || REGION_KOR",
+   "    int stickMode = (bool)((bool)(ModeIs(s, 8) || ModeIs(s, 7)) || ModeIs(s, 6)) ? 0 : 1;",
+   "#endif",
+   "    Vec2f l = StickL(pd + 0x40 STICK_MODE_ARG);"
+  ],
+  "old": [
+   "    Vec2f r = StickR(pd + 0x40 REGION_PAL_ARG(0));"
+  ],
+  "new": [
+   "    Vec2f r = StickR(pd + 0x40 REGION_PAL_ARG(0) REGION_KARG(0));"
+  ],
+  "after": [
+   "    {",
+   "        float d = D_004BBE10;",
+   "        k = 1.0f / d;",
+   "#if REGION_PAL",
+   "        dz = 0.43633232f;",
+   "        float dz2 = 0.17453292f;"
+  ],
+  "after_new": [
+   "    {",
+   "        float d = D_004BBE10;",
+   "        k = 1.0f / d;",
+   "#if REGION_PAL || REGION_KOR",
+   "        dz = 0.43633232f;",
+   "        float dz2 = 0.17453292f;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 925,
+  "before": [
+   "#endif",
+   "    Vec2f l = StickL(pd + 0x40 STICK_MODE_ARG);",
+   "    Vec2f r = StickR(pd + 0x40 REGION_PAL_ARG(0) REGION_KARG(0));",
+   "    {",
+   "        float d = D_004BBE10;",
+   "        k = 1.0f / d;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "        dz = 0.43633232f;",
+   "        float dz2 = 0.17453292f;",
+   "        sc = 1.0f / (1.5707964f - dz - dz2);",
+   "#else",
+   "        dz = 0.34906584f;",
+   "        sc = 1.0f / (1.5707964f - dz);"
+  ],
+  "after_new": [
+   "        dz = 0.43633232f;",
+   "        float dz2 = 0.17453292f;",
+   "        sc = 1.0f / (1.5707964f - dz - dz2);",
+   "#else",
+   "        dz = 0.34906584f;",
+   "        sc = 1.0f / (1.5707964f - dz);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 944,
+  "before": [
+   "        ls.y = -l.y * k;",
+   "        ls.x = l.x * k;",
+   "        rs.y = -r.y * k;",
+   "        rs.x = r.x * k;",
+   "    }",
+   "    {"
+  ],
+  "old": [
+   "        Vec2f l = StickL(pd + 0x200 REGION_PAL_ARG(0));",
+   "        Vec2f r = StickR(pd + 0x200 REGION_PAL_ARG(0));"
+  ],
+  "new": [
+   "        Vec2f l = StickL(pd + 0x200 REGION_PAL_ARG(0) REGION_KARG(0));",
+   "        Vec2f r = StickR(pd + 0x200 REGION_PAL_ARG(0) REGION_KARG(0));"
+  ],
+  "after": [
+   "        ls2.z = 0.0f;",
+   "        ls2.w = 0.0f;",
+   "        rs2.z = 0.0f;",
+   "        rs2.w = 0.0f;",
+   "        ls2.y = -l.y * k;",
+   "        ls2.x = l.x * k;"
+  ],
+  "after_new": [
+   "        ls2.z = 0.0f;",
+   "        ls2.w = 0.0f;",
+   "        rs2.z = 0.0f;",
+   "        rs2.w = 0.0f;",
+   "        ls2.y = -l.y * k;",
+   "        ls2.x = l.x * k;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1150,
+  "before": [
+   "                        *(unsigned char*)(q + 0x186) = 0;",
+   "                    }",
+   "                    cSndFx_SetSndFx(&sd, 3, D_004A77B8, 0, 0);",
+   "                    SendFx(&sd);",
+   "                    cFileMan_dtor(sd.c + 0xE4, -1);",
+   "                    cFileMan_dtor(sd.c + 0x48, -1);"
+  ],
+  "old": [
+   "                } else if (b.f[8]) {"
+  ],
+  "new": [
+   "                } else if (b.f[REGION_KSEL(8, 6)]) { /* Korean: the accept button is the other face button */"
+  ],
+  "after": [
+   "                    SB(0x2D) = 1;",
+   "                    if (!SB(0xAC)) {",
+   "                        SB(0xAC) = 1;",
+   "                        if (cPickupMenu_AcceptChoices(SP(0x128), a)) {",
+   "                            cPlayerControls_KillPickup(s);",
+   "                        }"
+  ],
+  "after_new": [
+   "                    SB(0x2D) = 1;",
+   "                    if (!SB(REGION_KSEL(0xAC, 0xAA))) {",
+   "                        SB(REGION_KSEL(0xAC, 0xAA)) = 1;",
+   "#if REGION_KOR",
+   "                        /* Korean: swallow the press (as the cancel branch does) and mask the button */",
+   "                        { char* jp = D_0055A300; b.f[6] = 0.0f; PI(jp, 0x3C0) = 0x20; cJoystick_Debounce(jp); }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1152,
+  "before": [
+   "                    cSndFx_SetSndFx(&sd, 3, D_004A77B8, 0, 0);",
+   "                    SendFx(&sd);",
+   "                    cFileMan_dtor(sd.c + 0xE4, -1);",
+   "                    cFileMan_dtor(sd.c + 0x48, -1);",
+   "                } else if (b.f[REGION_KSEL(8, 6)]) { /* Korean: the accept button is the other face button */",
+   "                    SB(0x2D) = 1;"
+  ],
+  "old": [
+   "                    if (!SB(0xAC)) {",
+   "                        SB(0xAC) = 1;"
+  ],
+  "new": [
+   "                    if (!SB(REGION_KSEL(0xAC, 0xAA))) {",
+   "                        SB(REGION_KSEL(0xAC, 0xAA)) = 1;",
+   "#if REGION_KOR",
+   "                        /* Korean: swallow the press (as the cancel branch does) and mask the button */",
+   "                        { char* jp = D_0055A300; b.f[6] = 0.0f; PI(jp, 0x3C0) = 0x20; cJoystick_Debounce(jp); }",
+   "#endif"
+  ],
+  "after": [
+   "                        if (cPickupMenu_AcceptChoices(SP(0x128), a)) {",
+   "                            cPlayerControls_KillPickup(s);",
+   "                        }",
+   "                    }",
+   "                }",
+   "            }"
+  ],
+  "after_new": [
+   "                        if (cPickupMenu_AcceptChoices(SP(0x128), a)) {",
+   "                            cPlayerControls_KillPickup(s);",
+   "                        }",
+   "                    }",
+   "                }",
+   "            }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1186,
+  "before": [
+   "                int h = *(int*)PP(g_Hud, 0x54);",
+   "                int bp = cBackpack_NewBackpack_cHumanP_bool_cObjectIdP(a, 0, 0);",
+   "                char* p;",
+   "                int tmp;",
+   "                cBackpack_InitForDropping(bp, id);",
+   "                cTimerDisable_ctor(&tmp);"
+  ],
+  "old": [
+   "                p = (char*)cMemMan_Allocate(0, 0xB8, D_004A75A0, REGION_SEL(0x31E, 0x367));"
+  ],
+  "new": [
+   "                p = (char*)cMemMan_Allocate(0, 0xB8, D_004A75A0, REGION_KSEL(REGION_SEL(0x31E, 0x367), 0x379));"
+  ],
+  "after": [
+   "                cTimerDisable_dtor(&tmp, -1);",
+   "                if (p) {",
+   "                    p = cPickupMenu_ctor(p, h, bp, a, 0, 1);",
+   "                }",
+   "                SP(0x128) = p;",
+   "            }"
+  ],
+  "after_new": [
+   "                cTimerDisable_dtor(&tmp, -1);",
+   "                if (p) {",
+   "                    p = cPickupMenu_ctor(p, h, bp, a, 0, 1);",
+   "                }",
+   "                SP(0x128) = p;",
+   "            }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1578,
+  "before": [
+   "            SendMot(o, &mv, m, lookY * rate, quiet);",
+   "            cPlayerControls_UpdateCharacterZRotation(s, a, bigWalk, hgt);",
+   "        }",
+   "        UpdCam(s, c, a, rate, &acc, &off, &rot, &cam);",
+   "        {",
+   "            char* hud = g_Hud;"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "            if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct && !PB(hud, 0x6A9)) {",
+   "#else",
+   "            if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct) {",
+   "#endif",
+   "                cHud_ToggleMap(hud);",
+   "            }"
+  ],
+  "after_new": [
+   "            if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct && !PB(hud, 0x6A9)) {",
+   "#else",
+   "            if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct) {",
+   "#endif",
+   "                cHud_ToggleMap(hud);",
+   "            }"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/playerControls_3.c",
   "line": 54,
   "before": [
@@ -56758,6 +62085,185 @@
    "}",
    "#undef std_vector_int_ctor_int_int /* merge_units */",
    "#undef std_vector_imp_cObjectId_reserve /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/weapon_9.c",
+  "line": 800,
+  "before": [
+   "        b++;",
+   "    }",
+   "}",
+   "",
+   "#define FREE64(p, line) { AllocGuard g; cMemMan_Deallocate(0, p, D_0049B1D0, line); }",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "/* Korean checks that the slot holds a model before comparing its name */",
+   "#if REGION_KOR",
+   "#define REGION_KARGX(x) x",
+   "#else",
+   "#define REGION_KARGX(x)",
+   "#endif"
+  ],
+  "after": [
+   "static inline void FreeAll(Wpn64 *w, char *name, int n, int& cnt)",
+   "{",
+   "    int i = 0;",
+   "    for (; i < n; i++) {",
+   "        Ent64 *e = &w->f14[i];",
+   "        if (!NameCmp_64(name, e->name)) {"
+  ],
+  "after_new": [
+   "static inline void FreeAll(Wpn64 *w, char *name, int n, int& cnt)",
+   "{",
+   "    int i = 0;",
+   "    for (; i < n; i++) {",
+   "        Ent64 *e = &w->f14[i];",
+   "        if (REGION_KARGX(e->f13C &&) !NameCmp_64(name, e->name)) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/weapon_9.c",
+  "line": 811,
+  "before": [
+   "#endif",
+   "static inline void FreeAll(Wpn64 *w, char *name, int n, int& cnt)",
+   "{",
+   "    int i = 0;",
+   "    for (; i < n; i++) {",
+   "        Ent64 *e = &w->f14[i];"
+  ],
+  "old": [
+   "        if (!NameCmp_64(name, e->name)) {"
+  ],
+  "new": [
+   "        if (REGION_KARGX(e->f13C &&) !NameCmp_64(name, e->name)) {"
+  ],
+  "after": [
+   "            if (!cnt) ActorModel_Release(e->f13C);",
+   "            { Blk64 *p = e->f13C; cnt++; FREE64(p, 0x270); }",
+   "            e->f13C = 0;",
+   "        }",
+   "        if (!NameCmp_64(name, e->name2)) {",
+   "            if (!cnt) ActorModel_Release(e->f11C);"
+  ],
+  "after_new": [
+   "            if (!cnt) ActorModel_Release(e->f13C);",
+   "            { Blk64 *p = e->f13C; cnt++; FREE64(p, 0x270); }",
+   "            e->f13C = 0;",
+   "        }",
+   "        if (REGION_KARGX(e->f11C &&) !NameCmp_64(name, e->name2)) {",
+   "            if (!cnt) ActorModel_Release(e->f11C);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/weapon_9.c",
+  "line": 816,
+  "before": [
+   "        Ent64 *e = &w->f14[i];",
+   "        if (REGION_KARGX(e->f13C &&) !NameCmp_64(name, e->name)) {",
+   "            if (!cnt) ActorModel_Release(e->f13C);",
+   "            { Blk64 *p = e->f13C; cnt++; FREE64(p, 0x270); }",
+   "            e->f13C = 0;",
+   "        }"
+  ],
+  "old": [
+   "        if (!NameCmp_64(name, e->name2)) {"
+  ],
+  "new": [
+   "        if (REGION_KARGX(e->f11C &&) !NameCmp_64(name, e->name2)) {"
+  ],
+  "after": [
+   "            if (!cnt) ActorModel_Release(e->f11C);",
+   "            { Blk64 *p = e->f11C; cnt++; FREE64(p, 0x279); }",
+   "            e->f11C = 0;",
+   "        }",
+   "    }",
+   "}"
+  ],
+  "after_new": [
+   "            if (!cnt) ActorModel_Release(e->f11C);",
+   "            { Blk64 *p = e->f11C; cnt++; FREE64(p, 0x279); }",
+   "            e->f11C = 0;",
+   "        }",
+   "    }",
+   "}"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/weapon_9.c",
+  "line": 832,
+  "before": [
+   "    char* const nm = name; /* const copy: keeps its own register (s3) */",
+   "    int total = 0;",
+   "    int n = w->f4->f4;",
+   "    int i;",
+   "    for (i = 0; i < n; i++) {",
+   "    Ent64 *e = &w->f14[i];"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    /* Korean checks that the slot holds a model before comparing its name */",
+   "    if (e->f13C && !NameCmp_64(nm, e->name)) {",
+   "        total += e->f13C->f41C;",
+   "        if (!e->f13C->f418) return;",
+   "    }",
+   "    if (e->f11C && !NameCmp_64(nm, e->name2)) {",
+   "        total += e->f11C->f41C;",
+   "        if (!e->f11C->f418) return;",
+   "    }",
+   "#else"
+  ],
+  "after": [
+   "    if (!NameCmp_64(nm, e->name)) {",
+   "        total += e->f13C->f41C;",
+   "        if (!e->f13C->f418) return;",
+   "    }",
+   "    if (!NameCmp_64(nm, e->name2)) {",
+   "        total += e->f11C->f41C;"
+  ],
+  "after_new": [
+   "    if (!NameCmp_64(nm, e->name)) {",
+   "        total += e->f13C->f41C;",
+   "        if (!e->f13C->f418) return;",
+   "    }",
+   "    if (!NameCmp_64(nm, e->name2)) {",
+   "        total += e->f11C->f41C;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/weapon_9.c",
+  "line": 851,
+  "before": [
+   "        if (!e->f13C->f418) return;",
+   "    }",
+   "    if (!NameCmp_64(nm, e->name2)) {",
+   "        total += e->f11C->f41C;",
+   "        if (!e->f11C->f418) return;",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    }",
+   "    if (total > 0) return;",
+   "    cnt = 0;",
+   "    FreeAll(w, nm, n, cnt);",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ],
+  "after_new": [
+   "    }",
+   "    if (total > 0) return;",
+   "    cnt = 0;",
+   "    FreeAll(w, nm, n, cnt);",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
   ]
  },
  {

@@ -78,6 +78,11 @@ extern void Libc_Strncat(char*,const char*,int);
 extern int cFont_GetCharH(void*);
 extern int cFont_GetStringWidth(void*,const char*,int);
 extern int strlen(const char*);
+#if REGION_KOR
+extern int KOR_003F63C0(const char* s); /* byte length of the UTF-8 character at s */
+extern int KOR_003F6520(const char* s, const char* end); /* number of UTF-8 characters in [s, end) */
+extern void* memcpy(void* d, const void* s, unsigned int n);
+#endif
 #if 0 /* merge_units */
 extern int TextObj_GetLineCount(TextLayout*);
 #endif /* merge_units */
@@ -101,9 +106,14 @@ s32 cTextArea_Render(TextLayout *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
     void* temp_a0;
     s8 *var_s4;
     s32 var_s3;
+#if REGION_KOR
+    int nb;
+#endif
     s32 var_s2;
     s32 temp_s1_2;
-#if REGION_PAL
+#if REGION_KOR
+    int cl;
+#elif REGION_PAL
     char *d;
 #endif
     s32 var_s0;
@@ -173,9 +183,34 @@ loop_16:
                 var_f23 += temp_f20;
                 Libc_Strcpy(spE0, D_004BD310);
             } else {
+#if REGION_KOR
+                /* Korean: UTF-8 text is copied one character (1..6 bytes) at a time. */
+                nb = 0;
+#endif
                 var_s2 = 0;
                 var_s0 = 0;
-#if REGION_PAL
+#if REGION_KOR
+                {
+                int over;
+                goto check31;
+loop_31:
+                if(temp_v1_2==10)goto end31;
+                cl=KOR_003F63C0(var_s4);
+                memcpy(spE0+nb,var_s4,cl);
+                var_s2++;
+                temp_s1_2=var_s0;
+                nb+=cl;
+                var_s4+=cl;
+                var_s0=cFont_GetStringWidth(arg0->font,spE0,var_s2);
+                over=(float)var_s0>temp_f24;
+                if(over){var_s0=temp_s1_2;goto end31;}
+check31:
+                temp_v1_2=*var_s4;
+                if(temp_v1_2!=0 && (float)var_s0<=temp_f24)goto loop_31;
+                }
+end31:
+                if (*var_s4 != 0xA) {
+#elif REGION_PAL
                 {
                 int over;
                 d = spE0;
@@ -212,9 +247,9 @@ check31:
 end31:
                 if (temp_v1_2 != 0xA) {
 #endif
-                    Libc_Strcpy(var_s2 + spE0, D_004BD310);
+                    Libc_Strcpy(REGION_KSEL(var_s2, nb) + spE0, D_004BD310);
                 } else {
-                    spE0[var_s2] = 0;
+                    spE0[REGION_KSEL(var_s2, nb)] = 0;
                 }
                 var_f23 += temp_f20 + (f32) var_s0;
             }
@@ -344,10 +379,19 @@ void TextObj_Draw(TextLayout *arg0) {
     f32 temp_f0;
     void* temp_a0;
     s8 *var_s4;
+#if REGION_KOR
+    s8 *var_s1; /* declared here in the Korean build (register order) */
+#endif
     s32 var_s3;
+#if REGION_KOR
+    int nb;
+    int kcnt;
+#endif
     s32 var_s2;
     s32 temp_s1;
-#if REGION_PAL
+#if REGION_KOR
+    int cl;
+#elif REGION_PAL
     char *d;
 #endif
     s32 var_s0;
@@ -374,7 +418,9 @@ void TextObj_Draw(TextLayout *arg0) {
     s64 var_v1;
     s64 var_a1;
     s8 *temp_v0_4;
+#if !REGION_KOR
     s8 *var_s1;
+#endif
     s8 *var_s6;
     int temp_v1;
     int temp_v1_2;
@@ -461,9 +507,27 @@ void TextObj_Draw(TextLayout *arg0) {
                         Libc_Strcpy(spC0, D_004BD310);
                         var_s4=0;goto ellipse_done;
                     }
+#if REGION_KOR
+                    nb = 0;
+#endif
                     var_s2 = 0;
                     var_s0 = 0;
-#if REGION_PAL
+#if REGION_KOR
+                    {
+                    int over;
+                    goto check55;
+loop_55:
+                    if(temp_v1==10)goto end55;
+                    cl=KOR_003F63C0(var_s4);
+                    memcpy(spC0+nb,var_s4,cl);
+                    var_s2++;
+                    temp_s1=var_s0;
+                    nb+=cl;
+                    var_s4+=cl;
+                    var_s0=cFont_GetStringWidth(arg0->font,spC0,var_s2);
+                    over=(float)var_s0>temp_f24;
+                    if(over){var_s0=temp_s1;goto end55;}
+#elif REGION_PAL
                     {
                     int over;
                     d = spC0;
@@ -488,11 +552,11 @@ loop_55:
 check55:
                     temp_v1=*var_s4;
                     if(temp_v1!=0 && (float)var_s0<=temp_f24)goto loop_55;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                     }
 #endif
 end55:
-                    Libc_Strcpy(var_s2 + spC0, D_004BD310);
+                    Libc_Strcpy(REGION_KSEL(var_s2, nb) + spC0, D_004BD310);
                     var_f23 += temp_f20_2 + (f32) var_s0;
                     if (1<var_fp) {
                         goto skipcheck;
@@ -529,21 +593,64 @@ loop_76:
                 } else {
                     var_s1 = 0;
                 }
+#if REGION_KOR
+                /* Korean: widths count UTF-8 characters, copies count bytes. */
+                if (var_s1 != 0) {
+                    kcnt = KOR_003F6520(var_s4, var_s1);
+                } else {
+                    kcnt = 1;
+                }
+                if (var_s1 != 0) {
+                    var_s3 = var_s1 - var_s4;
+                } else {
+                    var_s3 = KOR_003F63C0(var_s4);
+                }
+                var_s0 = cFont_GetStringWidth(arg0->font, var_s4, kcnt);
+#else
                 if (var_s1 != 0) {
                     var_s3 = var_s1 - var_s4;
                 } else {
                     var_s3 = strlen(var_s4) + 1;
                 }
                 var_s0 = cFont_GetStringWidth(arg0->font, var_s4, var_s3);
+#endif
                 if (((var_f23 + (f32) var_s0) < temp_f21) || ((var_f23 == (f32) arg0->x) && (arg0->wrap == 1.0f))) {
                     Libc_Strncat(spC0, var_s4, var_s3);
                     var_s4 = var_s1;
                     var_f23 += (f32) var_s0;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                     var_s0 = 0;
 #endif
                     goto block_102;
                 }
+#if REGION_KOR
+                if ((arg0->wrap != 1.0f) && (var_f23 <= temp_f20_3)) {
+            int buflen;
+            char* next;
+            int off;
+            int wt;
+            int ki;
+            buflen=strlen(spC0); var_s7=0; next=var_s4; off=0;
+            ki=0; wt=0;
+            if(ki<kcnt){
+            do {
+                wt=cFont_GetStringWidth(arg0->font,var_s4,ki+1);
+                if(!((var_f23+(float)wt)<temp_f21))break;
+                var_s7=wt;
+                var_s0=KOR_003F63C0(next);
+                memcpy(spC0+buflen,var_s4+off,var_s0);
+                ki++;buflen+=var_s0;next+=var_s0;off+=var_s0;
+            }while(ki<kcnt);
+            }
+            if(var_s4==next){
+                var_s7=wt;
+                var_s0=KOR_003F63C0(next);
+                memcpy(spC0+buflen,var_s4,var_s0);
+                next+=var_s0;buflen+=var_s0;
+            }
+            spC0[buflen]=0;var_s4=next;var_f23+=(float)var_s7;
+                } else {
+#else
                 if ((arg0->wrap != 1.0f) && (var_f23 <= temp_f20_3)) {
             int buflen;
             char* next;
@@ -560,8 +667,9 @@ loop_76:
             }
             spC0[buflen]=0;var_s4=next;var_f23+=(float)var_s7;
                 } else {
+#endif
 block_102:
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                     if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0) && (*var_s4 != 0)) {
 #else
                     if (((var_s1 == 0) || (*var_s1 != 0xA)) && (var_s4 != 0)) {
@@ -574,6 +682,12 @@ block_102:
                     }
                 }
             }
+#if REGION_KOR
+            /* Korean measures the finished line again (unless the text is a single line). */
+            if (var_fp != 1) {
+                var_f23 = (f32) (arg0->x + cFont_GetStringWidth(arg0->font, spC0, strlen(spC0)));
+            }
+#endif
             temp_a0_2 = arg0->x;
             temp_v1_5 = arg0->align;
             temp_f1_4 = (f32) temp_a0_2;

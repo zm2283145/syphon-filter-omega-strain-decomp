@@ -308,7 +308,7 @@ public:
     char pad5C[0x3584 - 0x5C];
     Net* p3584;
 };
-struct Agent { char pad[0xB70]; unsigned char bB70; };
+struct Agent { char pad[0xB70]; unsigned char bB70; char padB71[3]; unsigned char bB74; };
 struct Color { float r, g, b, a; };
 extern "C" {
 extern unsigned char D_00572418[];
@@ -335,7 +335,7 @@ void cBaseObjList_Remove(void*, Act*);
 void cSystem_ActualScheduleDelete(Act*, float);
 void NetFreeObject(int);
 void cBackpack_ClearOwnerIdAll(int);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_0057D440;
 extern int D_005721A8;
 extern int D_pal_00490F54[];
@@ -426,10 +426,23 @@ extern "C" bool cHuman_CheckForDisconnectedNetworkedPlayer(Act* a)
             }
         }
 #else
+#if REGION_KOR
+        /* Korean: nothing to do while the agent slot is flagged (byte 0xB74) */
+        if (cGameSystem_GetAgentData(g_Game, idx)->bB74) return 0;
+#endif
         if (D_00572418[idx]) {
             char buf[0x100];
             Color c;
+#if REGION_KOR
+            int host;
+#endif
             int key;
+#if REGION_KOR
+            /* Korean: the "player left" message is skipped while leaving the game and for the host */
+            if (!D_pal_0057D440) {
+            NetGetPeerToPeerHostClientIndex(D_005721A8, &host);
+            if (idx != host) {
+#endif
             int pl = NetIdx(a);
             char* fmt = nGlobalization_GetString_charP(D_0049E8B0);
             sprintf(buf, fmt, cGameSystem_GetClientPlayerName(g_Game, pl));
@@ -439,6 +452,10 @@ extern "C" bool cHuman_CheckForDisconnectedNetworkedPlayer(Act* a)
             c.a = 1.0f;
             cInfoBar_AddMessage(g_Hud + 0x100, buf, &c, 1, 0);
             cHuman_PlayQuip(a, 3);
+#if REGION_KOR
+            }
+            }
+#endif
             D_0055C780[idx] = 0;
             cGameSystem_GetAgentData(g_Game, idx)->bB70 = 0;
             cNetObj_RemovePlayer_int(idx);

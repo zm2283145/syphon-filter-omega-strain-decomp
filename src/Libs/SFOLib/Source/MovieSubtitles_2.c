@@ -16,7 +16,7 @@
 #pragma cplusplus on
 
 typedef struct SubEntry {
-    char text[REGION_SEL(3, 4)][100];   /* 0x000 */
+    char text[REGION_KSEL(REGION_SEL(3, 4), 4)][100];   /* 0x000 */
     int count;           /* 0x12C (PAL 0x190) */
     float start;         /* 0x130 */
     float end;           /* 0x134 */
@@ -67,7 +67,7 @@ static inline char* SkipBlank_40FF20(char* p)
 static inline SubEntry* Alloc_40FF20(int size)
 {
     AllocGuard g;
-    return (SubEntry*)cMemMan_Allocate(0, size, D_004BEE90, REGION_SEL(0x37E, 0x39A));
+    return (SubEntry*)cMemMan_Allocate(0, size, D_004BEE90, REGION_KSEL(REGION_SEL(0x37E, 0x39A), 0x52D));
 }
 
 extern "C" void cSubtitleFeed_ParseINISectionFEED(Subs40FF20* self, void* line)
@@ -122,13 +122,15 @@ extern "C" void cSubtitleFeed_ParseINISectionFEED(Subs40FF20* self, void* line)
         p = SkipBlank_40FF20(p);
         if (self->num > 0) {
             SubEntry* e = &self->entries[self->num - 1];
-            if (e->count < REGION_SEL(3, 4)) {
+            if (e->count < REGION_KSEL(REGION_SEL(3, 4), 4)) {
                 char* d = e->text[e->count];
                 int i;
                 if (*p == '"') p++;
                 for (i = 0; *p != '"' && i < 99; i++) *d++ = *p++;
                 *d = 0;
+#if !REGION_KOR /* Korean keeps the UTF-8 text (converted to glyphs when drawn) */
                 globalization_Utf8ToLocal_charP(e->text[e->count]);
+#endif
                 e->count++;
             }
         }
@@ -266,7 +268,7 @@ int cFileMan_GetSize(void* file);
 void cFileMan_Read_charPP_int(void* file, char** out, int z);
 void cFileMan_Close(void* file);
 void cSubtitleFeed_ParseINI(Subs410C20* self, const char* s, const char* end);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 typedef struct SubsFile410C20 { int pad0; char name[0x40]; } SubsFile410C20;
 int strlen(const char* s);
 char* Libc_Strcat(char* s1, const char* s2);
@@ -274,23 +276,35 @@ void cFileMan_ctor_void(void* fm);
 int cFileMan_EncodeFilename_charP_cFileIOP_bool(void* fm, const char* name, int arg, int opt);
 void* cFileMan_dtor(void* fm, short flags);
 #endif
+#if REGION_KOR
+void* cFileMan_Read_void(void* file);
+void* memcpy(void* d, const void* s, int n);
+#endif
 }
 
+/* Korean: the shared helper's own temporaries ($a0/$v0); the pad before `quads` falls away at this address. */
+#if REGION_KOR
+#define MC_T $a0
+#else
+#define MC_T $v1
+#endif
 static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d0;
     asm {
         .set noreorder
         blez n, done
         nop
-        andi $v1, dst, 0xF
+        andi MC_T, dst, 0xF
         andi $v0, n, 0xF
-        or $v1, $v1, $v0
+        or MC_T, MC_T, $v0
         nop
-        bgtz $v1, bytes
+        bgtz MC_T, bytes
         srl $v0, n, 4
         nop
         blez $v0, bytes
         nop
+#if !REGION_KOR
         nop
+#endif
     quads:
         addi $v0, $v0, -1
         sq $zero, 0(dst)
@@ -311,17 +325,17 @@ static inline void MemClear_410C20(void* d0, int n0) { int n = n0; void* dst = d
 static inline char* Alloc_410C20(int size)
 {
     AllocGuard g;
-    return (char*)cMemMan_Allocate(0, size, D_004BEE90, REGION_SEL(0x2A9, 0x2C5));
+    return (char*)cMemMan_Allocate(0, size, D_004BEE90, REGION_KSEL(REGION_SEL(0x2A9, 0x2C5), 0x454));
 }
 
 static inline void Free_410C20(void* p)
 {
     AllocGuard g;
-    cMemMan_Deallocate(0, p, D_004BEE90, REGION_SEL(0x2C6, 0x2E2));
+    cMemMan_Deallocate(0, p, D_004BEE90, REGION_KSEL(REGION_SEL(0x2C6, 0x2E2), 0x475));
 }
 
 #pragma opt_propagation off
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 static inline char* Name_410C20(void* f) { return ((SubsFile410C20*)f)->name; }
 /* PAL first looks for the subtitle file under ZMEDIA\ (last 12 characters of its name).
  * Code shape (no devices): the name goes through the inline accessor (name and offset stay separate values);
@@ -331,7 +345,12 @@ extern "C" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)
 {
     void* f;
     int size;
+#if REGION_KOR
+    /* Korean reads through the file's own buffer and copies it. */
+    char* buf;
+#else
     char* volatile buf;
+#endif
     char* s;
     char* e;
     int len;
@@ -354,7 +373,11 @@ extern "C" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)
         size = cFileMan_GetSize(f);
         buf = Alloc_410C20(size);
         MemClear_410C20(buf, size);
+#if REGION_KOR
+        { void* p = cFileMan_Read_void(f); if (p) memcpy(buf, p, size); }
+#else
         cFileMan_Read_charPP_int(f, (char**)&buf, 0);
+#endif
         cFileMan_Close(f);
         {
         unsigned char* u = (unsigned char*)buf;

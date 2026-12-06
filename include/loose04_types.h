@@ -1,5 +1,6 @@
 #ifndef LOOSE04_TYPES_H
 #define LOOSE04_TYPES_H
+#include "region.h"
 
 /*
  * Provisional types for loose functions directly under src/main/ (batch loose_04).
@@ -100,6 +101,9 @@ typedef struct Unk3F9380 {
     int unk188;                    /* 0x188 */
     int unk18C;                    /* 0x18C */
     char unk190[0x9C];             /* 0x190: cFileMan_ctor_void object */
+#if REGION_KOR
+    char korSubFile[0x9C];         /* Korean only, 0x22C: cFileMan of the subtitle file; later fields +0x9C */
+#endif
     int unk22C;                    /* 0x22C */
     char unk230;                   /* 0x230 */
     char unk231;                   /* 0x231 */

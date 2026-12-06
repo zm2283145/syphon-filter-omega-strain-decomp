@@ -396,6 +396,52 @@ matches, but a data relocation target differs); `mismatch`.
     function is now also tried as a candidate by `check_function`, because such tiny functions have more identical
     copies than the search limit.
 
+* **Round 12b (claude-kor-5): text, subtitles, memory card, save format, gameplay leftovers (in parallel with round 12; total now 687).**
+  * **UTF-8 text.** Korean keeps UTF-8 text and counts characters where US/PAL count bytes. Two Korean-only helpers
+    appear at every changed site: `KOR_003F6520(s, end)` (number of UTF-8 characters in a range) and `KOR_003F63C0(s)`
+    (byte length of the character at `s`). `cTextArea_Render` and `TextObj_Draw` are the PAL forms whose ellipsis and
+    wrap loops copy one character (1..6 bytes) with `memcpy` and advance by its length, pass the character count to
+    `cFont_GetStringWidth` and the byte count to `Libc_Strncat`; `TextObj_Draw` also measures the finished line again
+    unless the text has one line. The register order of these long mips2c-style functions follows the declaration
+    order of the locals (Korean-only locals are declared where their register falls; `var_s1` moves up under
+    `#if REGION_KOR`).
+  * **Inline UTF-8 decoder.** The decoder inlined into `cMovieSubtitles_NextFrame` (typewriter effect: the cursor
+    advances `(int)(q * characters)` characters) is the one of `globalization_2.c`, except that the continuation byte
+    is written as an expression at each use (`((base + at)[i] & 0xFF) & 0x80` ...) and not kept in a local: only then is
+    the first byte coloured after the hoisted constants 6/0xE/0x1E/0x3E/0x7E, as in every Korean copy of the decoder
+    (0x379D74, 0x3F6524, 0x438DB4, 0x4418D4, 0x441A7C). A named local in the loop is coloured first and takes the
+    lowest register.
+  * **Subtitles.** `cSubtitleFeed_LoadINI` is the PAL form reading through `cFileMan_Read_void` + `memcpy` (no
+    `volatile` buffer), Korean line numbers, and the shared memclear with its own temporaries (`$a0`; the pad before the
+    quadword loop falls away at the Korean address). `cSubtitleFeed_ParseINISectionFEED` does not convert the text
+    (`globalization_Utf8ToLocal_charP` is not called). `cMovieSubtitles_Init` allocates a 0xD00-byte subtitle font
+    whose out-of-line constructor takes the owner (`KOR_004384C0(font, self)`); `cMovieSubtitles_Render` reads the
+    font's texture index once. `D_004BEF20` (the time-text buffer) is at 0x004CE758 (`region_symbols.txt`).
+  * **Movie player.** The Korean `cMoviePlayer` has a third `cFileMan` member at 0x22C for the subtitle file (later
+    fields +0x9C); the constructor takes a second source record for it and `cMoviePlayer_Init` passes the member to
+    `cMovieSubtitles_Init` instead of building the `.SUB` path on the stack.
+  * **Memory card.** The Korean card object has its entry count at 0x564 and the status bytes 4 higher (0x5A1..0x5A4,
+    card slot 0x5AC). With these offsets `cMemCard_FullCheck` (Korean 0x432E70) and the PAL forms of
+    `cMemCard_GetClustersNeeded` and `cMemCard_IconExists` (0x432DD0) match. `cMemCard_MakeGameDir` is the PAL form
+    plus: size from the file's cache buffer when there is one (`GetBuffer(&r) ? BufSize(&r) : GetSize(&r)`, the
+    then-arm through an inline accessor), `Read(&r, &buf, size)`, Korean line numbers, and the directory file is
+    freed when the first save fails. `MemCard_MemCardMain` reads with an explicit size (field 0x55C, -1 = the
+    directory entry's size; the buffer address is taken into a local first).
+  * **Save format 0x12.** `AgentData_Save` / `cAgentData_Load` write/read the agent name right after the version
+    word, so the scrambled part starts at byte 0x18 and its key bytes are at 0x14/0x15; `cAgentData_Load` still reads
+    the name at the old place for older versions. The level records go through the embedded-array accessor of round 10
+    (C++ reference form in Save/Load with a block-scope counter, C `DataP` form in `cAgentData_NetPack` /
+    `cAgentData_NetUnpack`).
+  * **Gameplay.** `PlayerInput_Update` is the PAL form with the other face button as the pickup-menu accept button
+    (`b.f[6]`, latch 0xAA), which also swallows the press (`joy->mask = 0x20; b.f[6] = 0; cJoystick_Debounce(joy)`
+    through a pointer local) and the Korean line number. `cHuman_ReceiveDamage` is the PAL form plus a damage scale
+    for player-versus-NPC hits (`KOR_004968E0`, 2.0). `cHuman_CheckForDisconnectedNetworkedPlayer` is the US form
+    plus an early return while the agent's byte 0xB74 is set and the "player left" message only when not leaving
+    the game and not for the host. `WeaponDb_FreeModel` checks that a slot holds a model before comparing its name.
+  * **Not in the Korean executable (evidence only, totals unchanged).** `cMemCard_FileExists`: all eight Korean calls
+    of `WildcardCompare` lie inside matched functions and between `cMemCard_GetFilenames` and `cMemCard_MakeGameDir`
+    there is only a 0x7C-byte wait helper (0x4331F0); PAL lacks the function as well.
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
@@ -442,7 +488,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-666 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+687 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

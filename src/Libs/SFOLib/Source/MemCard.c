@@ -116,10 +116,11 @@ OD360* cAssocArray_cObjectId_cSystemPtr_dtor(OD360* o, short del)
 #pragma pop /* merge_units */
 /* merge_units: end func_0040D360 */
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 #pragma push
 typedef struct EIcon { char pad[0x1C]; char item[0x1C]; } EIcon;
-typedef struct PIcon { EIcon e[(0x560) / 0x38]; char pad[0x560 - (0x560 / 0x38) * 0x38]; int count; char pad564[0x59F - 0x564]; unsigned char ready; } PIcon;
+/* Korean: the entry count and the config bytes sit 4 higher */
+typedef struct PIcon { EIcon e[(0x560) / 0x38]; char pad[REGION_KSEL(0x560, 0x564) - (0x560 / 0x38) * 0x38]; int count; char pad564[0x59F - 0x564]; unsigned char ready; } PIcon;
 typedef struct OIcon { PIcon* p; } OIcon;
 extern char D_004BED48[];
 int WildcardCompare(char* pat, char* str);
@@ -153,7 +154,7 @@ int cMemCard_IconExists(OIcon* o) {
 #pragma cplusplus on
 
 struct Ctx_D3C0 {
-    char pad0[0x5A0];
+    char pad0[REGION_KSEL(0x5A0, 0x5A4)];
     unsigned char f5A0;
 };
 
@@ -201,7 +202,7 @@ typedef struct OD580 { CD580* cfg; } OD580;
 /* Number of 1 KB blocks needed for a payload, plus overhead. */
 int cMemCard_GetClustersNeeded(OD580* o, int bytes) {
     int n = (bytes + 0x3FF) / 1024 + 1;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     /* PAL: the icon.sys check of cMemCard_IconExists, and more overhead */
     if (!icon_exists((OIcon*)o))
         n += 0x31;

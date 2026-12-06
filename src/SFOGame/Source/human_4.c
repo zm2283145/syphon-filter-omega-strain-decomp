@@ -139,7 +139,7 @@ extern int FireDmgToIgnite;
 extern int D_0048A2C0;
 extern int g_Hud;
 extern char D_0049D8F0[];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern char D_pal_004A4A90[];
 char* nGlobalization_GetString_charP(char*);
 #endif
@@ -229,6 +229,13 @@ int cHuman_ReceiveDamage(Actor* self, float dmg, Actor* src, unsigned char loc, 
     }
     if (!src || self->dead || (type == 4 && self->b33B8))
         return 0;
+#if REGION_KOR
+    /* Korean: damage dealt by a player to a non-player is scaled by a tunable */
+    { extern float KOR_004968E0; /* 2.0 */
+    if (IsHuman(src) && !IsHuman(self))
+        dmg *= KOR_004968E0;
+    }
+#endif
     if (type == 2) {
         HitInfo info;
         V from = src->AimFrom(info.Init());
@@ -274,7 +281,7 @@ int cHuman_ReceiveDamage(Actor* self, float dmg, Actor* src, unsigned char loc, 
             snd2 = D_004EF730;
             if (IsHuman(src) && !IsHuman(self))
                 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                     int h = g_Hud; const int* sr = &self->serial;
                     cHud_SetCallout(5.0f, h, sr, nGlobalization_GetString_charP(D_pal_004A4A90), -1, 0.0f, 0, 0);
 #else

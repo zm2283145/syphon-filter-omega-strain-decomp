@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_001450F0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -796,17 +797,23 @@ static inline int NameCmp_64(const char *a, const char *b)
 
 #define FREE64(p, line) { AllocGuard g; cMemMan_Deallocate(0, p, D_0049B1D0, line); }
 
+/* Korean checks that the slot holds a model before comparing its name */
+#if REGION_KOR
+#define REGION_KARGX(x) x
+#else
+#define REGION_KARGX(x)
+#endif
 static inline void FreeAll(Wpn64 *w, char *name, int n, int& cnt)
 {
     int i = 0;
     for (; i < n; i++) {
         Ent64 *e = &w->f14[i];
-        if (!NameCmp_64(name, e->name)) {
+        if (REGION_KARGX(e->f13C &&) !NameCmp_64(name, e->name)) {
             if (!cnt) ActorModel_Release(e->f13C);
             { Blk64 *p = e->f13C; cnt++; FREE64(p, 0x270); }
             e->f13C = 0;
         }
-        if (!NameCmp_64(name, e->name2)) {
+        if (REGION_KARGX(e->f11C &&) !NameCmp_64(name, e->name2)) {
             if (!cnt) ActorModel_Release(e->f11C);
             { Blk64 *p = e->f11C; cnt++; FREE64(p, 0x279); }
             e->f11C = 0;
@@ -822,6 +829,17 @@ extern "C" void WeaponDb_FreeModel(Wpn64 *w, char *name)
     int i;
     for (i = 0; i < n; i++) {
     Ent64 *e = &w->f14[i];
+#if REGION_KOR
+    /* Korean checks that the slot holds a model before comparing its name */
+    if (e->f13C && !NameCmp_64(nm, e->name)) {
+        total += e->f13C->f41C;
+        if (!e->f13C->f418) return;
+    }
+    if (e->f11C && !NameCmp_64(nm, e->name2)) {
+        total += e->f11C->f41C;
+        if (!e->f11C->f418) return;
+    }
+#else
     if (!NameCmp_64(nm, e->name)) {
         total += e->f13C->f41C;
         if (!e->f13C->f418) return;
@@ -830,6 +848,7 @@ extern "C" void WeaponDb_FreeModel(Wpn64 *w, char *name)
         total += e->f11C->f41C;
         if (!e->f11C->f418) return;
     }
+#endif
     }
     if (total > 0) return;
     cnt = 0;

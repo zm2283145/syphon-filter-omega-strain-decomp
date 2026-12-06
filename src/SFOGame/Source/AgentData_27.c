@@ -4,12 +4,13 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00334110 */
 #pragma push /* merge_units */
 /* AgentData_Save 00334110 - mw38 MATCH (c62lg) */
 #pragma cplusplus on
 #include "types.h"
-struct Cfg4110 { char pad[0x59D]; unsigned char b59D; };
+struct Cfg4110 { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; }; /* Korean: config bytes 4 higher */
 struct Mc4110 { Cfg4110 *cfg; unsigned char busy; };
 struct Ent4110 { int a, b, c; char s1[0x20]; char s2[0x80]; };
 struct Rec4110 { int v[8]; };
@@ -59,6 +60,11 @@ int cBitArray_224_NumChunks(void);
 int AgentFile_EncodeName(const char *in, char *out, int digit, unsigned int max);
 int cMemCard_SaveFile(Mc4110 *mc, char *name, void *buf, int size, int flag);
 }
+#if REGION_KOR
+/* Korean: the level records are written through the embedded array object's accessor */
+struct RecArr4110 { int x0; int count; Rec4110* data; };
+static inline Rec4110*& Recs4110(RecArr4110* v) { return v->data; }
+#endif
 static inline bool Idle4110(Mc4110 *m) { return !m->busy; }
 static inline void WInt4110(int v) { *(int *)D_0052FDF0 = v; D_0052FDF0 += 4; }
 static inline void WBuf4110(const void *p, int n) { memcpy(D_0052FDF0, p, n); D_0052FDF0 += n; }
@@ -88,11 +94,17 @@ extern "C" int AgentData_Save(A4110 *self)
         if (Idle4110(mc) && mc->cfg->b59D) {
             D_0052FDF0 = (char *)D_0052AFD0;
             start = D_0052FDF0;
-            WInt4110(0x11);
+            WInt4110(REGION_KSEL(0x11, 0x12));
+#if REGION_KOR
+            /* Korean save format 0x12: the agent name comes first, before the scrambled part */
+            WBuf4110(self->name8AC, 0x10);
+#endif
             { int t = *(int *)0x10000800 + g_TimerAccum; t += t << 16; WInt4110(t ^ 0xFFFF); }
             WBuf4110(self->stats, 0x38);
             for (a = 0; a < cBitArray_224_NumChunks(); a++) WInt4110(self->objectiveBits[a]);
+#if !REGION_KOR
             WBuf4110(self->name8AC, 0x10);
+#endif
             WBuf4110(self->b8CC, 0x10);
             WBuf4110(self->b8BC, 0x10);
             WBuf4110(self->b8DC, 0x40);
@@ -104,7 +116,11 @@ extern "C" int AgentData_Save(A4110 *self)
             WBuf4110(self->b9A8, 0x100);
             WInt4110(self->iD8);
             WBuf4110(self->bufDC, 0x7D0);
+#if REGION_KOR
+            { int m; for (m = 0; m < self->nLevels; m++) WBuf4110(&Recs4110((RecArr4110*)((char*)&self->nLevels - 4))[(unsigned int)m], 0x20); }
+#else
             for (i = 0; i < self->nLevels; i++) WBuf4110(&self->recs[(unsigned int)i], 0x20);
+#endif
             memcpy(D_0052FDF0, &self->bB68, 1);
             D_0052FDF0 += 4;
             WInt4110(D_0052FE80);
@@ -119,9 +135,9 @@ extern "C" int AgentData_Save(A4110 *self)
             len = strlen(D_004926D0);
             y = 0;
             buf = (char *)D_0052AFD0;
-            k = buf[4];
-            step = buf[5];
-            for (i = 8; i < 20000; i++) {
+            k = buf[REGION_KSEL(4, 0x14)];
+            step = buf[REGION_KSEL(5, 0x15)];
+            for (i = REGION_KSEL(8, 0x18); i < 20000; i++) {
                 buf[i] ^= (char)(k + D_004926D0[y]);
                 y++;
                 if (y >= len) {

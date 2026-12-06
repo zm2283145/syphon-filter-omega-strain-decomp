@@ -88,7 +88,16 @@ int MemCard_MemCardMain(S40E5D0* s) {
         switch (s->sub) {
         case 0:
             sprintf(D_00571C50, "/%s/%s", D_00494010, s->ent[s->idx].name);
+#if REGION_KOR
+            { /* Korean: an explicit read size (field at 0x55C) overrides the directory entry's size */
+            int sz = s->p55C[0];
+            char* b = D_00571C50;
+            if (sz == -1) sz = s->ent[s->idx].size;
+            sceMc2ReadFileAsync(s->ent[0].h, b, s->arg, 0, sz);
+            }
+#else
             sceMc2ReadFileAsync(s->ent[0].h, D_00571C50, s->arg, 0, s->ent[s->idx].size);
+#endif
             s->sub = 2;
             break;
         case 2:

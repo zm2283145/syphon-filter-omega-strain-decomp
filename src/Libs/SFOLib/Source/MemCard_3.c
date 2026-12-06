@@ -74,7 +74,7 @@ extern unsigned long g_TickCounter64;
 extern char D_004BED20[]; extern char D_004BED38[]; extern char D_004BED48[]; extern char D_004BED58[];
 extern char* D_00494008;
 extern char* D_00494010;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern char* D_pal_0049B5F0;
 extern char* D_pal_0049B5F8;
 #endif
@@ -96,6 +96,10 @@ extern void Libc_Strcat(char* d, const char* s);
 extern void cFileMan_EncodeFilename_charP_cFileIOP_bool(Res* r, char* name, int a, int b);
 extern int cFileMan_Open(Res* r);
 extern int cFileMan_GetSize(Res* r);
+#if REGION_KOR
+typedef struct ResBuf { char pad[0x2C]; int size; } ResBuf;
+extern ResBuf* cFileMan_GetBuffer(Res* r);
+#endif
 extern void Alloc_Lock(int id);
 extern void EnableIntc(int id);
 extern void* cMemMan_Allocate(int heap, int size, const char* file, int line);
@@ -153,12 +157,15 @@ static inline void ClearMem(void* dd, int nn)
     }
 }
 
+#if REGION_KOR
+static inline int BufSize_D740(Res* f) { return cFileMan_GetBuffer(f)->size; }
+#endif
 #pragma push
 /* propagation off: retail's asm clear reads the copied size/buffer registers (and buf from memory) */
 #pragma opt_propagation off
 /* Creates the save directory: waits for the card command, then writes the directory
  * file (loaded from GAMEDATA\\COMMON), icon.sys and a timestamp id. */
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 int cMemCard_MakeGameDir(MC* c, void* data, int dsize)
 {
     Res r;
@@ -192,15 +199,20 @@ int cMemCard_MakeGameDir(MC* c, void* data, int dsize)
         Libc_Strcat(path, D_00494008);
         cFileMan_EncodeFilename_charP_cFileIOP_bool(&r, path, 0, 0);
         if (!(unsigned char)cFileMan_Open(&r)) {
+#if REGION_KOR
+            /* Korean: the size comes from the file's cache buffer when it has one */
+            size = cFileMan_GetBuffer(&r) ? BufSize_D740(&r) : cFileMan_GetSize(&r);
+#else
             size = cFileMan_GetSize(&r);
+#endif
             if (g_ProfileLockEnabled) Alloc_Lock(9);
             g_ProfileLockDepth++;
-            m = cMemMan_Allocate(0, size, D_004BED38, 1017);
+            m = cMemMan_Allocate(0, size, D_004BED38, REGION_KSEL(1017, 1039));
             if (g_ProfileLockEnabled) EnableIntc(9);
             g_ProfileLockDepth--;
             buf = m;
             ClearMem(buf, size);
-            cFileMan_Read_charPP_int(&r, &buf, 0);
+            cFileMan_Read_charPP_int(&r, &buf, REGION_KSEL(0, size));
             cFileMan_Close(&r);
             if ((unsigned char)(cMemCard_SaveFile(c, D_pal_0049B5F0, data, dsize, 1) != 0)) {
                 ok = cMemCard_SaveFile(c, D_00494008, buf, size, 1) != 0;
@@ -208,7 +220,7 @@ int cMemCard_MakeGameDir(MC* c, void* data, int dsize)
                     void* q = buf;
                     if (g_ProfileLockEnabled) Alloc_Lock(9);
                     g_ProfileLockDepth++;
-                    cMemMan_Deallocate(0, q, D_004BED38, 1028);
+                    cMemMan_Deallocate(0, q, D_004BED38, REGION_KSEL(1028, 1050));
                     if (g_ProfileLockEnabled) EnableIntc(9);
                     g_ProfileLockDepth--;
                 }
@@ -222,6 +234,16 @@ int cMemCard_MakeGameDir(MC* c, void* data, int dsize)
                     }
                 }
             }
+#if REGION_KOR
+            else { /* Korean frees the directory file when the first save fails */
+                void* q = buf;
+                if (g_ProfileLockEnabled) Alloc_Lock(9);
+                g_ProfileLockDepth++;
+                cMemMan_Deallocate(0, q, D_004BED38, 1067);
+                if (g_ProfileLockEnabled) EnableIntc(9);
+                g_ProfileLockDepth--;
+            }
+#endif
         }
         cFileMan_dtor(&r, -1);
     }

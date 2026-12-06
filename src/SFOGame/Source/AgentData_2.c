@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0032FCA0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -1034,6 +1035,12 @@ typedef struct S_003314F0 {
     char padd8[0x8AC - 0xD8]; char s0[16]; char s1[16]; char s2[16];
     char pad8dc[0xB70 - 0x8DC]; unsigned char done; char padb71[3]; unsigned char flag;
 } S_003314F0;
+#if REGION_KOR
+/* Korean: the records are reached through the embedded array object's accessor */
+typedef struct Arr_003314F0 { int x0; int count; E_003314F0* data; } Arr_003314F0;
+static inline E_003314F0** DataP_003314F0(Arr_003314F0* a) { return &a->data; }
+static inline E_003314F0* At_003314F0(Arr_003314F0* a, unsigned i) { return &a->data[i]; }
+#endif
 #pragma push
 #pragma opt_unroll_loops off
 #pragma opt_strength_reduction off
@@ -1046,7 +1053,11 @@ void cAgentData_NetUnpack(S_003314F0* p, int awards) {
     n = cBitArray_224_NumChunks();
     i = 0; if (i < n) { q = p; do { q->w[0] = R32_003314F0(); q = (S_003314F0*)((int*)q + 1); } while (++i < n); }
     for (j = 0, r = p; j < 31; j++) { r->v[0] = R32_003314F0(); r = (S_003314F0*)((int*)r + 1); }
+#if REGION_KOR
+    for (k = 0; k < p->count; k++) { E_003314F0* e = &(*DataP_003314F0(((Arr_003314F0*)((char*)&p->count - 4))))[k]; e->v = R32_003314F0(); }
+#else
     for (k = 0; k < p->count; k++) { E_003314F0* e = &p->e[k]; e->v = R32_003314F0(); }
+#endif
     cNetMsg_GetString(p->s0, 0x10);
     p->f = RF_003314F0();
     {

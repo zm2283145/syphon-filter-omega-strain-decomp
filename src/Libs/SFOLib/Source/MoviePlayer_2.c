@@ -102,6 +102,9 @@ typedef struct Sys8450 {
     int f18C;
     char part190[4];
     char name[0x22C - 0x194];
+#if REGION_KOR
+    char subFile[0x9C]; /* Korean only: cFileMan of the subtitle file (built by the constructor) */
+#endif
     int f22C;
     unsigned char f230;
     char pad231[4];
@@ -110,7 +113,7 @@ typedef struct Sys8450 {
 } Sys8450;
 extern int g_Video;
 extern unsigned char D_0055C740;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */
 #endif
 extern int g_TextureMgr;
@@ -165,24 +168,33 @@ extern void vblankHandler(void);
 extern void handler_endimage(void);
 void cMoviePlayer_Init(Sys8450* s)
 {
+#if !REGION_KOR
     char path[0x80];
     Obj8450 obj;
+#endif
     ThreadParam8450 tp;
+#if !REGION_KOR
     int len;
     char* name;
+#endif
     int n;
     D_0055C740 = (g_Video & 4) != 0;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     D_pal_00567888 = (g_Video & 2) != 0;
 #endif
     ClearVram(0, 0, 0, 0x80);
     cTexMan_AllocStaticVram(g_TextureMgr, 0x2D0, 0x240, 0x20);
+#if REGION_KOR
+    /* Korean: the subtitle file is a member set up by the constructor */
+    cMovieSubtitles_Init(D_00571CF0, (Obj8450*)s->subFile, s->f22C);
+#else
     name = s->name;
     len = strlen(name);
     strncpy(path, name, len);
     Libc_Strcpy(path + len - 3, D_004BE1D8);
     cFileMan_ctor_charP_cFileManR(&obj, path, s->part190);
     cMovieSubtitles_Init(D_00571CF0, &obj, s->f22C);
+#endif
     *(volatile int*)0x10003010 = 0;
     Alloc_Lock(5);
     ChangeThreadPriority(GetThreadId(), 5);
@@ -240,7 +252,9 @@ void cMoviePlayer_Init(Sys8450* s)
     s->f188 = s->f60;
     s->f18C = s->f60;
     s->f230 = 0;
+#if !REGION_KOR
     cFileMan_dtor(&obj, -1);
+#endif
 }
 #undef cFileMan_dtor /* merge_units */
 #undef sceGsSyncVCallback /* merge_units */
@@ -374,8 +388,14 @@ extern int MoviePlayer_AllocBuffers(Unk3F9380*);
 #define MoviePlayer_AllocBuffers(a0) (MoviePlayer_AllocBuffers((MovieBuffers *)(a0))) /* merge_units */
 
 
-/* Constructor: clears the object, copies *src into the second sub-object, then runs two setup passes. */
-Unk3F9380* cMoviePlayer_ctor(Unk3F9380* self, int* src, int arg) {
+/* Constructor: clears the object, copies *src into the second sub-object, then runs two setup passes.
+ * Korean: a second source record names the subtitle file. */
+#if REGION_KOR
+#define REGION_KOR_PARAM int* subSrc,
+#else
+#define REGION_KOR_PARAM
+#endif
+Unk3F9380* cMoviePlayer_ctor(Unk3F9380* self, int* src, REGION_KOR_PARAM int arg) {
     self->unk00[0] = 0;
     self->unk00[1] = 0;
     self->unk00[2] = 0;
@@ -400,6 +420,9 @@ Unk3F9380* cMoviePlayer_ctor(Unk3F9380* self, int* src, int arg) {
     self->unk188 = 0;
     self->unk18C = 0;
     cFileMan_ctor_void(self->unk190);
+#if REGION_KOR
+    cFileMan_ctor_void(self->korSubFile);
+#endif
     self->unk22C = arg;
     self->unk230 = 0;
     self->unk231 = 0;
@@ -409,6 +432,9 @@ Unk3F9380* cMoviePlayer_ctor(Unk3F9380* self, int* src, int arg) {
     self->unk235 = 0;
     self->unk236 = 1;
     cFileMan_EncodeFilename_charP_cFileManR(self->unk190, src + 1, src);
+#if REGION_KOR
+    cFileMan_EncodeFilename_charP_cFileManR(self->korSubFile, subSrc + 1, subSrc);
+#endif
     MoviePlayer_AllocBuffers(self);
     cMoviePlayer_Init(self);
     return self;

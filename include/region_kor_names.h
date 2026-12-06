@@ -106,5 +106,9 @@
 #define func_pal_00420160 KOR_00423AA0
 #define func_pal_0042F490 KOR_00432DD0
 #define func_pal_0042F6F0 KOR_00433030
+#define D_pal_0049B5F0 KOR_004A1100
+#define D_pal_0049B5F8 KOR_004A1108
+#define D_pal_004A4A90 KOR_004AA630
+#define D_pal_00567888 KOR_005743C8
 
 #endif /* REGION_KOR_NAMES_H */

@@ -66,23 +66,23 @@ typedef struct Sub_18E0 {
     char pad50[4];
     Font_18E0* font;      /* 0x54 */
     char pad58[8];
-    char* text[REGION_SEL(3, 4)];        /* 0x60 */
-    char* cur[REGION_SEL(3, 4)];         /* 0x6C */
+    char* text[REGION_KSEL(REGION_SEL(3, 4), 4)];        /* 0x60 */
+    char* cur[REGION_KSEL(REGION_SEL(3, 4), 4)];         /* 0x6C */
     int count;            /* 0x78 */
-    char pad7C[REGION_SEL(4, 0xC)];
+    char pad7C[REGION_KSEL(REGION_SEL(4, 0xC), 0xC)];
     Vec_18E0 color;       /* 0x80 */
-    char pad90[REGION_SEL(0x14, 0x18)];
+    char pad90[REGION_KSEL(REGION_SEL(0x14, 0x18), 0x18)];
     int flags;            /* 0xA4 */
     char padA8[4];
     unsigned char active; /* 0xAC */
-    char padAD[REGION_SEL(3, 0xF)];
+    char padAD[REGION_KSEL(REGION_SEL(3, 0xF), 0xF)];
     unsigned char showTime; /* 0xB0 */
     char padB1[3];
     float time;           /* 0xB4 */
 } Sub_18E0;
 
 extern "C" {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */
 #endif
 extern TexMgr_18E0* g_TextureMgr;
@@ -106,9 +106,18 @@ extern "C" void cMovieSubtitles_Render(Sub_18E0* self)
         self->pkt++;
         self->pkt++;
         self->pkt++;
+#if REGION_KOR
+        { /* Korean reads the font's texture index once */
+        int ti = self->font->tex;
+        *self->pkt++ = g_TextureMgr->ents[ti]->tex0;
+        *self->pkt++ = 6;
+        *self->pkt++ = *cTexture_GetTEX1_1(g_TextureMgr->ents[ti]);
+        }
+#else
         *self->pkt++ = g_TextureMgr->ents[self->font->tex]->tex0;
         *self->pkt++ = 6;
         *self->pkt++ = *cTexture_GetTEX1_1(g_TextureMgr->ents[self->font->tex]);
+#endif
         *self->pkt++ = 0x14;
         *self->pkt++ = 0x44;
         *self->pkt++ = 0x42;
@@ -117,9 +126,9 @@ extern "C" void cMovieSubtitles_Render(Sub_18E0* self)
         if (CanDraw(self)) {
             float tw;
             float th;
-            float xs[REGION_SEL(3, 4)];
-            float ys[REGION_SEL(3, 4)];
-#if REGION_PAL
+            float xs[REGION_KSEL(REGION_SEL(3, 4), 4)];
+            float ys[REGION_KSEL(REGION_SEL(3, 4), 4)];
+#if REGION_PAL || REGION_KOR
             float yoff;
 #endif
             int n = 0;
@@ -133,13 +142,13 @@ extern "C" void cMovieSubtitles_Render(Sub_18E0* self)
             } else {
                 n = self->count;
             }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             if (D_pal_00567888) yoff = 24.0f; else yoff = 0.0f;
 #endif
             for (j = 0; j < n; j++) {
                 xs[j] = 0.5f * -self->w;
                 ys[j] = 0.5f * -self->h
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                     + yoff
 #endif
                     ;
@@ -216,7 +225,7 @@ typedef struct Sub411DB0 {
 
 extern "C" {
 extern unsigned int D_0055C5A8;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */
 #endif
 #if 0 /* merge_units */
@@ -298,6 +307,69 @@ void cMovieSubtitles_ResetText(SubtitleBlock* b); /* merge_units */
 
 }
 
+#if REGION_KOR
+/* Korean subtitles stay UTF-8: the typewriter effect advances by characters, not bytes. */
+extern "C" int KOR_003F6520(const char* s, const char* end); /* number of UTF-8 characters in [s, end) */
+/* The inline UTF-8 decoder (as in globalization_2.c, but the continuation byte is written as an expression at
+ * each use, not kept in a local: the Korean build colours it after the hoisted constants). Only the length is used here. */
+static inline void Utf8Decode_411DB0(unsigned int* ch, int* len, const unsigned char* base, int at)
+{
+    int n;
+    const unsigned char* q;
+    unsigned int v;
+    int c;
+    int i;
+    *ch = 0;
+    q = base + at;
+    if (q == 0) {
+        *len = 0;
+        return;
+    }
+    c = *q;
+    if (c & 0x80) {
+        if (c >= 0xC0 && c < 0xFE) {
+            if (c >> 5 == 6)
+                n = 1;
+            else if (c >> 4 == 0xE)
+                n = 2;
+            else if (c >> 3 == 0x1E)
+                n = 3;
+            else if (c >> 2 == 0x3E)
+                n = 4;
+            else if (c >> 1 == 0x7E)
+                n = 5;
+            else {
+                *len = -1;
+                return;
+            }
+            v = ((1 << (6 - n)) - 1) & c;
+            for (i = 1; i <= n; i++) {
+                if (!(base + at)[i]) {
+                    *len = -i;
+                    return;
+                }
+                if (!(((base + at)[i] & 0xFF) & 0x80)) {
+                    *len = -i;
+                    return;
+                }
+                if (((base + at)[i] & 0xFF) & 0x40) {
+                    *len = -i;
+                    return;
+                }
+                v <<= 6;
+                v += ((base + at)[i] & 0xFF) & 0x3F;
+            }
+            *ch = v;
+            *len = n + 1;
+            return;
+        }
+        *len = -1;
+        return;
+    }
+    *ch = c;
+    *len = 1;
+}
+#endif
 extern "C" void cMovieSubtitles_NextFrame(Sub411DB0* s)
 {
     int j;
@@ -318,14 +390,36 @@ extern "C" void cMovieSubtitles_NextFrame(Sub411DB0* s)
                         if (flag) s->cur[i] = s->text[i];
                     }
                     {
+#if REGION_KOR
+                        char* c;
+                        char* e;
+#else
                         char* e;
                         char* c;
+#endif
+#if REGION_KOR
+                        int n = s->len[i];
+                        char* t = s->text[i];
+#else
                         char* t = s->text[i];
                         int n = s->len[i];
+#endif
                         e = t + n;
                         if ((c = s->cur[i]) != 0 && c < e) {
                             float q = (s->time - s->start) / (0.1f * n);
+#if REGION_KOR
+                            int k;
+                            int cnt = (int)(q * KOR_003F6520(t, e));
+                            s->cur[i] = s->text[i];
+                            for (k = 0; k <= cnt; k++) {
+                                unsigned int ch;
+                                int l;
+                                Utf8Decode_411DB0(&ch, &l, (const unsigned char*)s->cur[i], 0);
+                                s->cur[i] += (l > 0) ? l : -l;
+                            }
+#else
                             s->cur[i] = t + (int)(q * n) + 1;
+#endif
                         }
                     }
                 }
@@ -352,7 +446,7 @@ extern "C" void cMovieSubtitles_NextFrame(Sub411DB0* s)
             if (!(s->time < s->start)) s->active = 1;
         }
     }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     if (D_pal_00567888) s->time = (float)D_0055C5A8 / 50.0f; else
 #endif
     s->time = (float)D_0055C5A8 / 60.0f;
@@ -787,7 +881,7 @@ struct Subs {
     int f60, f64, f68;
     char pad6C[4];
 };
-struct VBig { char pad[REGION_SEL(0x8A74, 0xA2F4)]; void* vtbl; char pad8A78[8]; };
+struct VBig { char pad[REGION_KSEL(REGION_SEL(0x8A74, 0xA2F4), 0xA2F4)]; void* vtbl; char pad8A78[8]; };
 struct IdList { char pad[0x16]; unsigned char f16; char pad17; unsigned int n; short ids[0x200]; };
 struct Buf { char* buf; char* aligned; char* end; };
 struct Slot { Col color; char padF0[0xF0 - 0x10]; int fF0; int fF4; float fF8; char padFC[0x104 - 0xFC]; char b104; char b105; char b106; char pad107[0x110 - 0x107]; };
@@ -803,18 +897,18 @@ struct Self {
     Subs* p50;
     VBig* p54;
     char pad58[8];
-    int f60[REGION_SEL(3, 4)];
-    int f6C[REGION_SEL(3, 4)];
-    char pad78[REGION_SEL(8, 0x10)];
+    int f60[REGION_KSEL(REGION_SEL(3, 4), 4)];
+    int f6C[REGION_KSEL(REGION_SEL(3, 4), 4)];
+    char pad78[REGION_KSEL(REGION_SEL(8, 0x10), 0x10)];
     Col col80;
-    int f90[REGION_SEL(3, 4)];
+    int f90[REGION_KSEL(REGION_SEL(3, 4), 4)];
     float f9C;
     float fA0;
     int fA4;
     int fA8;
     unsigned char fAC;
     char padAD[3];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     char palB0[0xC];
 #endif
     unsigned char fB0;
@@ -884,7 +978,7 @@ static inline void MemClear(void* dst, int n) {
 static inline void* Alloc(unsigned int size, int line) { AllocGuard g; return cMemMan_Allocate(0, size, D_004BEE90, line); }
 
 static inline Subs* NewSubs(void) {
-    Subs* s = (Subs*)Alloc(sizeof(Subs), REGION_SEL(0x74, 0x75));
+    Subs* s = (Subs*)Alloc(sizeof(Subs), REGION_KSEL(REGION_SEL(0x74, 0x75), 0xA6));
     if (s) {
         s->lang = 0;
         s->col.r = 1.0f; s->col.g = 1.0f; s->col.b = 1.0f; s->col.a = 0.5f;
@@ -894,14 +988,24 @@ static inline Subs* NewSubs(void) {
     return s;
 }
 
+#if REGION_KOR
+/* Korean: the subtitle font is its own 0xD00-byte class; its out-of-line constructor takes the owner. */
+extern "C" void* KOR_004384C0(void* font, void* owner);
+static inline VBig* NewVBig(void* owner) {
+    VBig* v = (VBig*)Alloc(0xD00, 0xE6);
+    if (v) v = (VBig*)KOR_004384C0(v, owner);
+    return v;
+}
+#else
 static inline VBig* NewVBig(void) {
-    VBig* v = (VBig*)Alloc(sizeof(VBig), REGION_SEL(0xB4, 0xB5));
+    VBig* v = (VBig*)Alloc(sizeof(VBig), REGION_KSEL(REGION_SEL(0xB4, 0xB5), 0xB5));
     if (v) {
         cFont_ctor(v);
         v->vtbl = D_004E08B8;
     }
     return v;
 }
+#endif
 
 static inline void AddId(IdList* l, int id) {
     if (l->n < 0x200) {
@@ -919,7 +1023,7 @@ static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); q
 extern "C" void cMovieSubtitles_Init(Self* self, void* file, int lang)
 {
     int i;
-    for (i = 0; i < REGION_SEL(3, 4); i++) {
+    for (i = 0; i < REGION_KSEL(REGION_SEL(3, 4), 4); i++) {
         i[self->f60] = 0;
         i[self->f90] = 0;
         i[self->f6C] = 0;
@@ -932,9 +1036,9 @@ extern "C" void cMovieSubtitles_Init(Self* self, void* file, int lang)
     self->fAC = 0;
     { int i; for (i = 0; i < 2; i++) {
         Buf* b = &self->bufs[i];
-        b->buf = (char*)Alloc(REGION_SEL(0x7280, 0x9800), REGION_SEL(0x5E, 0x5F));
+        b->buf = (char*)Alloc(REGION_KSEL(REGION_SEL(0x7280, 0x9800), 0x9800), REGION_KSEL(REGION_SEL(0x5E, 0x5F), 0x90));
         b->aligned = (char*)(((int)b->buf + 0x7F) / 0x80 * 0x80);
-        b->end = b->buf + REGION_SEL(0x7280, 0x9800);
+        b->end = b->buf + REGION_KSEL(REGION_SEL(0x7280, 0x9800), 0x9800);
     } }
     FlushCache(0);
     { int i; for (i = 0; i < 4; i++) i[self->f24] = 0; }
@@ -951,7 +1055,11 @@ extern "C" void cMovieSubtitles_Init(Self* self, void* file, int lang)
         if (*name != 0) asm { .set reorder } /* empty scheduling barrier: keeps the retail b/nop branch shape */ else name = 0;
         if (self->p54 == 0) {
             if (name == 0) name = D_004BEEE8;
+#if REGION_KOR
+            self->p54 = NewVBig(self);
+#else
             self->p54 = NewVBig();
+#endif
             cFont_Load(self->p54, &D_0055C5D0, name);
             { IdList* l = g_TextureMgr; l->n = 0; l->f16 = 0; }
             AddId(g_TextureMgr, *(int*)self->p54);

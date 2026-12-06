@@ -274,7 +274,7 @@ matches, but a data relocation target differs); `mismatch`.
   * **Manifest note.** `include/region_kor_names.h` is a new file and, like `include/region.h`, is copied rather than produced
     by the hunks; the per-block pragma guards carry a block-name comment so each hunk is unique.
 
-* **Round 10 (claude-kor-2): container accessors (565 -> 602).**
+* **Round 10 (claude-kor-2): container accessors (565 -> 606).**
   * **Hoisted data-pointer address.** In about 40 functions whose PAL code equals US, the Korean code is 8 to 0x14 bytes
     longer: before a loop it computes the address of an array's data pointer (`addiu $sN, obj, off`) and reads the pointer
     through that register on every pass, where US reads `off(obj)` directly. The Korean accessor is an inline that takes
@@ -305,6 +305,10 @@ matches, but a data relocation target differs); `mismatch`.
     `GuiNetAgencyCell_PollLobby`, `GuiOnlineConnect_Back`, `GuiOnlineConnect_DnasRetry`, `GetDNASErrorStrings`,
     `std_vector_deleter_cString_clear`. `D_004AABF0` (an empty-string message-box title) is at 0x004B7A60 in Korean
     (`region_symbols.txt`; four references in two functions agree, contents equal).
+  * **Third batch.** `cNetObj_SendMessage` clears its five counters from the last one down (the same downward order);
+    `GuiOnlineConnect_onInput` is the PAL form with the cancel button 0x40 (confirm and cancel are exchanged in Korean);
+    `GuiOnlineOptions_onMessage` and `Actor_HandleObjectAction` take the PAL forms (four more names in
+    `region_kor_names.h`).
   * **Same family, still open** (right length, two registers swapped between the hoisted address and another temporary):
     `cBaseObjList_Purge`, `GuiMissionList_UpdateSelectList`, `cScriptInterpreter_SymbolTable_dtor`,
     `cScriptInterpreter_removeString` (also `i <= n`), `cNIEventFloatTrack_Init_cPopulationR` (one `nop`).
@@ -355,7 +359,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-602 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+606 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

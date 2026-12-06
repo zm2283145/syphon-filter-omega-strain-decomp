@@ -1111,7 +1111,7 @@ static inline void DP31d_L(Act_L* a, Name_L* n, int id)
     XDtor_L(&x);
 }
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: one scripted action is dropped (level BELARUS2, actor 0x9080F, animation "stone_slashed_with_knife"
  * while object 0x9080E is a human with byte 0x33A5 set). */
 extern "C" {
@@ -1144,7 +1144,7 @@ extern "C" void Actor_HandleObjectAction(Act_L* actor, Msg_L* msg)
         Msg3C_L m;
         int anchor;
         { MsgA_L* pc = &c; CopyA_L(pc, (MsgA_L*)msg); }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         {
             Id_L idA(0x9080F);
             if (*(Id_L*)((char*)actor + 0xC) == idA && !strcmp(D_pal_004F1C7C + 0x188, D_pal_004A4DD0) && !strcmp(c.key.c, D_pal_004A4DE0)) {

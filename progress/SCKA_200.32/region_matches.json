@@ -652,6 +652,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "Actor_HandleObjectAction",
+   "symbol": "Actor_HandleObjectAction",
+   "unit": "SFOGame/Source/human_10",
+   "region_address": "0x0018D940",
+   "us_address": "0x0018D2C0",
+   "size": 11640,
+   "carry_status": "absent"
+  },
+  {
    "name": "cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachParent",
    "symbol": "cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachParent",
    "unit": "SFOGame/Source/human_21",
@@ -2020,6 +2029,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiOnlineConnect_onInput",
+   "symbol": "GuiOnlineConnect_onInput",
+   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "region_address": "0x002A21B0",
+   "us_address": "0x0029E8C0",
+   "size": 900,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiOnlineConnect_onSleep",
    "symbol": "GuiOnlineConnect_onSleep",
    "unit": "SFOGame/Source/GuiOnlineConnect_2",
@@ -2522,6 +2540,15 @@
    "us_address": "0x002A97E0",
    "size": 12,
    "carry_status": "unplaced"
+  },
+  {
+   "name": "GuiOnlineOptions_onMessage",
+   "symbol": "GuiOnlineOptions_onMessage",
+   "unit": "SFOGame/Source/GuiOnlineOptions_2",
+   "region_address": "0x002BBD50",
+   "us_address": "0x002A97F0",
+   "size": 496,
+   "carry_status": "absent"
   },
   {
    "name": "GuiOnlineOptions_HandleInput",
@@ -4594,6 +4621,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cNetObj_SendMessage_int_int_ucharP_int_etc",
+   "symbol": "cNetObj_SendMessage_int_int_ucharP_int_etc",
+   "unit": "Libs/SFOLib/Source/NetObj_2",
+   "region_address": "0x004203D0",
+   "us_address": "0x003FAD50",
+   "size": 872,
+   "carry_status": "absent"
+  },
+  {
    "name": "CharMap_Lookup",
    "symbol": "CharMap_Lookup",
    "unit": "Libs/SFOLib/Source/globalization_2",
@@ -6132,12 +6168,6 @@
    "size": 120
   },
   {
-   "symbol": "GuiOnlineOptions_onMessage__FP7S2A97F0iUsii",
-   "unit": "SFOGame/Source/GuiOnlineOptions_2",
-   "region_address": "0x002BBD50",
-   "size": 496
-  },
-  {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiRatings",
    "region_address": "0x0012F7A0",
@@ -6780,6 +6810,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 602,
- "bytes": 356104
+ "count": 606,
+ "bytes": 370012
 }

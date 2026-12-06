@@ -171,11 +171,20 @@ unsigned char cNetObj_SendMessage_int_int_ucharP_int_etc(int a, int b, void *c, 
     if (D_005721D0) {
         if (D_0055C9E0 || D_0055C9D8 + 1000 < cDME_GetTime(1)) {
             D_0055C9D8 = cDME_GetTime(1);
+#if REGION_KOR
+            /* Korean: the five counters are cleared from the last one down */
+            D_0055C9B0 = 0;
+            D_0055C9AC = 0;
+            D_0055C9A8 = 0;
+            D_0055C9A4[0] = 0;
+            D_0055C9A0 = 0;
+#else
             D_0055C9A0 = 0;
             D_0055C9A4[0] = 0;
             D_0055C9A8 = 0;
             D_0055C9AC = 0;
             D_0055C9B0 = 0;
+#endif
             D_0055C9E0 = 0;
         }
         if (target > -1) {

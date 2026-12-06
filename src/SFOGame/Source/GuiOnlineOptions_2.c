@@ -81,7 +81,7 @@ static inline void pal_to_onoffsel(S2A97F0* s)
     FrontEnd_StopSplashThread(D_004FFC04);
 }
 #endif
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern "C"
 #endif
 int GuiOnlineOptions_onMessage(S2A97F0* s, int a, unsigned short b, int c, int d)

@@ -1653,7 +1653,7 @@ struct Ev_0029E8C0 { unsigned short type; unsigned short f2; unsigned short f4; 
 struct Str_0029E8C0 { char d[0x10]; };
 struct Fl_0029E8C0 { char pad[0x14]; unsigned short flags; };
 struct S_0029E8C0 {
-    char pad0[0x88]; int f88; char pad8C[0xF4 - 0x8C + REGION_SEL(0, 0x10)]; void* pF4; char padF8[8]; void* p100; char pad104[0xC + REGION_SEL(0, 8)]; Fl_0029E8C0* p110; Fl_0029E8C0* p114;
+    char pad0[0x88]; int f88; char pad8C[0xF4 - 0x8C + REGION_KSEL(REGION_SEL(0, 0x10), 0x10)]; void* pF4; char padF8[8]; void* p100; char pad104[0xC + REGION_KSEL(REGION_SEL(0, 8), 8)]; Fl_0029E8C0* p110; Fl_0029E8C0* p114;
 };
 extern "C" {
 #if 0 /* merge_units */
@@ -1718,21 +1718,21 @@ extern "C" int GuiOnlineConnect_onInput(S_0029E8C0* self, Ev_0029E8C0* ev)
             GuiOnlineConnect_Back(self, 0);
         } else {
             void* ui = D_004FFC04;
-            cGameFrontEnd_PushMessageBox(ui, 5, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0xE, 0, 0, 0, 0), self, REGION_SEL(0x1E, 0x1F));
+            cGameFrontEnd_PushMessageBox(ui, 5, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0xE, 0, 0, 0, 0), self, REGION_KSEL(REGION_SEL(0x1E, 0x1F), 0x1F));
         }
         return 1;
     } else {
-        bool b = ev->type == 1 && ev->f2 == 0 && ev->btn == 0x20 && ev->f6 == 0;
+        bool b = ev->type == 1 && ev->f2 == 0 && ev->btn == REGION_KSEL(0x20, 0x40) /* Korean: the cancel button is 0x40 (confirm and cancel are exchanged) */ && ev->f6 == 0;
         if (b) {
             if (self->f88 == 5) {
                 Str_0029E8C0 a;
                 Str_0029E8C0 c;
                 self->f88 = 3;
                 std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 7, 0, 0, 0, 0));
-                std_basic_string_char_char_traits_char_ctor_charP(&c, GuiLobbyScreen_GetLobbyString(self, REGION_SEL(8, 0x96), 0, 0, 0, 0));
+                std_basic_string_char_char_traits_char_ctor_charP(&c, GuiLobbyScreen_GetLobbyString(self, REGION_KSEL(REGION_SEL(8, 0x96), 0x96), 0, 0, 0, 0));
                 {
                     char* tc = std_basic_string_char_char_traits_char_c_str(&c);
-                    cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&a), tc, self, REGION_SEL(0x1F, 0x20));
+                    cGameFrontEnd_PushMessageBox(D_004FFC04, 5, std_basic_string_char_char_traits_char_c_str(&a), tc, self, REGION_KSEL(REGION_SEL(0x1F, 0x20), 0x20));
                 }
                 String_Dtor(&c, 0);
                 String_Dtor(&a, 0);

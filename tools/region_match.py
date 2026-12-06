@@ -59,6 +59,9 @@ REGION_DEFINES = {"SCES_520.33": "-DSFO_PAL", "SCKA_200.32": "-DSFO_KOR"}
 # Compiler builds a region release used in place of the US one (path component -> replacement).
 # Korean was built with CodeWarrior 3.0 b38 also for the units US compiles with b50.
 REGION_COMPILERS = {"SCKA_200.32": {"mwcps2-3.0b50-030527": "mwcps2-3.0b38-030307"}}
+# Region-only code/data without a US counterpart, named by its region address in region
+# source (e.g. func_pal_0041F810, D_pal_004C87B8).
+REGION_ADDR_NAME = re.compile(r"^(?:func|D)_pal_([0-9A-Fa-f]{8})$")
 SHN_UNDEF, SHN_ABS, SHN_COMMON = 0, 0xFFF1, 0xFFF2
 STT_FUNC, STT_SECTION = 2, 3
 R26, R32, HI16, LO16, GPREL16, PC16 = rp.R_MIPS_26, rp.R_MIPS_32, rp.R_MIPS_HI16, rp.R_MIPS_LO16, \
@@ -207,6 +210,7 @@ class Carry:
         for b in self.code:
             self.by_unit[b.unit].append(b)
         self.extra = {}  # US code address -> region address found by this tool
+        self.region_only = {}  # region-only function (no US counterpart) -> its matched address
         # US addresses of every symbol the US link defines.
         self.glob, self.local = {}, defaultdict(dict)
         for objname, obj in self.us.objs.items():
@@ -219,7 +223,7 @@ class Carry:
                 else:
                     self.local[objname].setdefault(name, addr)
         # Symbols the link script assigns (config/symbol_addrs.txt, undefined_syms).
-        assign = re.compile(r"^\s+0x([0-9a-f]+)\s+(?:PROVIDE \()?([A-Za-z_.$][\w.$]*) = ")
+        assign = re.compile(r"^\s+0x([0-9a-f]+)\s+(?:PROVIDE \()?([A-Za-z_.$][^\s=()]*) = ")
         for line in (ROOT / "build" / "SCUS_972.64.map").read_text(errors="replace").splitlines():
             m = assign.match(line)
             if m:
@@ -228,8 +232,8 @@ class Carry:
         self.region_only = {}
         p = ROOT / "config" / serial / "region_symbols.txt"
         if p.exists():
-            for m in re.finditer(r"^\s*([A-Za-z_.$][\w.$]*)\s*=\s*0x([0-9A-Fa-f]+)\s*;", p.read_text(), re.M):
-                self.region_only[m.group(1)] = int(m.group(2), 16)
+            for m in re.finditer(r'^\s*(?:"([^"\n]+)"|([A-Za-z_.$][\w.$]*))\s*=\s*0x([0-9A-Fa-f]+)\s*;', p.read_text(), re.M):
+                self.region_only[m.group(1) or m.group(2)] = int(m.group(3), 16)
         # Global symbols whose region address this tool inferred and verified.
         self.sym_region, self.sym_evidence, self.objx = {}, {}, {}
         self.glob_by_addr = defaultdict(list)
@@ -274,9 +278,38 @@ class Carry:
         data, mask = masked(obj.data[shndx], obj.relocs.get(shndx, []), off, size)
         if not any(d & m for d, m in zip(data, mask)):
             return None
+        # alignment padding after a string is not part of it (the region may place other data there)
+        n = len(data)
+        while n > 4 and data[n - 1] == 0 and data[n - 2] == 0 and mask[n - 1] == 0xFF:
+            n -= 1
+        data, mask, size = data[:n], mask[:n], n
         if not (self.img.vaddr <= ra and ra + size <= self.img.end):
             return False
         return MaskedPattern(data, mask).equal(self.img, ra)
+
+    def weak_data(self, name):
+        """Whether the region address of data symbol name comes only from a small data block
+        with nothing to compare (bss, all-zero data), placed by the carry-over between its
+        neighbours: references of compiled code may then vote for another address."""
+        ua = self.glob.get(name)
+        if ua is None or name in self.sym_region or ("sym", name) in self.resolved:
+            return False
+        if self.code_block(ua) is not None:
+            return False
+        d = self._find(self.data_starts, self.data, ua)
+        return (d is not None and d.region is not None and d.size <= 8
+                and self.symbol_contents_match(ua, d.region + ua - d.us) is None)
+
+    def weak_resolved(self, name):
+        """Whether name is a data symbol placed only by the carry-over's reference votes,
+        with nothing to compare at its address (bss, all-zero data)."""
+        ua = self.glob.get(name)
+        if ua is None or name in self.sym_region or ("sym", name) not in self.resolved:
+            return False
+        if self.code_block(ua) is not None:
+            return False
+        ra = (ua + self.resolved[("sym", name)]) & 0xFFFFFFFF
+        return self.symbol_contents_match(ua, ra) is None
 
     def neighbour_delta(self, name, ua, delta, span=0x400):
         """Whether a located US symbol near ua (other than name) has the same region delta."""
@@ -293,6 +326,18 @@ class Carry:
                     return True
         return False
 
+    def add_region_only(self, all_results):
+        """Record region-only functions (no US symbol of that name) that matched at a
+        unique place, so calls to them from other units resolve; True if any are new."""
+        grew = False
+        for res in all_results.values():
+            for name, r in res.items():
+                if (r["carry"] is None and r["status"] == "match" and name not in self.glob
+                        and self.region_only.get(name) != r["region"]):
+                    self.region_only[name] = r["region"]
+                    grew = True
+        return grew
+
     def validate_symbols(self, votes):
         """Accept inferred region addresses of global symbols {name: {addresses}}.
 
@@ -300,6 +345,7 @@ class Carry:
         all-zero data) a located neighbour moved by the same delta. Functions: all
         references agree and the address lies between the located US-order neighbours."""
         added = 0
+        unplaced = {}  # bss/zero data symbols with no located neighbour: name -> (US, region)
         for name, vals in votes.items():
             if name in self.sym_region or name not in self.glob:
                 continue
@@ -319,12 +365,22 @@ class Carry:
                 if ok is None:
                     ok = self.neighbour_delta(name, ua, (ra - ua) & 0xFFFFFFFF)
                     why = "neighbour delta"
+                    if not ok:
+                        unplaced[name] = (ua, ra)
             if ok:
                 self.sym_region[name] = ra
                 self.sym_evidence[name] = why
                 added += 1
             else:
                 self.sym_evidence[name] = "rejected (" + why + ")"
+        # A whole library's bss can move with no located neighbour; distinct symbols whose
+        # references agree on one delta (each unanimously) support each other.
+        for name, (ua, ra) in unplaced.items():
+            if any(n != name and (r - u - ra + ua) & 0xFFFFFFFF == 0 and abs(u - ua) <= 0x400 and u != ua
+                   for n, (u, r) in unplaced.items()):
+                self.sym_region[name] = ra
+                self.sym_evidence[name] = "inferred neighbours agree"
+                added += 1
         return added
 
     def _find(self, starts, blocks, addr):
@@ -379,6 +435,43 @@ def ninja_command(target):
     return r.stdout.strip().splitlines()[-1]
 
 
+# As tools/compile_aligned.py: ee-gcc2.96's output must not depend on the host CPU.
+GCC_GLIBC_TUNABLES = ("glibc.cpu.hwcaps=-SSSE3,-SSE4_1,-SSE4_2,-AVX,-AVX2,-ERMS,-FSRM,-BMI1,-BMI2,"
+                      "-POPCNT,-LZCNT,-MOVBE")
+_compiler_overrides = {}
+
+
+def region_compiler_overrides(serial):
+    """config/<serial>/compiler_overrides.json: {unit: {"compiler": build, "flags": str}}.
+
+    The region's EE-GCC (SDK library) units may come from another compiler
+    build than the US ones; units not listed use the US unit's compiler."""
+    if serial not in _compiler_overrides:
+        p = ROOT / "config" / serial / "compiler_overrides.json"
+        d = json.loads(p.read_text()) if p.exists() else {}
+        _compiler_overrides[serial] = {k: v for k, v in d.items() if not k.startswith("_")}
+    return _compiler_overrides[serial]
+
+
+def gcc_region_command(argv, unit, serial, out):
+    """Direct compile command for an EE-GCC unit (US: compile_aligned.py OBJCOPY ALIGN OUT IN -- CC...).
+
+    The alignment and literal-pool post-processing of the US build are not needed
+    to compare functions, so the compiler runs directly."""
+    sep = argv.index("--")
+    src, cc = argv[sep - 1], argv[sep + 1:]
+    ov = region_compiler_overrides(serial).get(unit)
+    if ov:
+        exe = next(i for i, a in enumerate(cc) if Path(a).name.lower() in ("ee-gcc", "ee-gcc.exe"))
+        d = ROOT / ".tools" / "eegcc" / ov["compiler"] / "bin"
+        if (d / "ee-gcc").is_file() and os.name != "nt":
+            path = [str(d / "ee-gcc")]
+        else:
+            path = cc[:exe] + [str(d / "ee-gcc.exe")]
+        cc = path + shlex.split(ov["flags"]) + [a for a in cc[exe + 1:] if a.startswith("-I")]
+    return cc + [REGION_DEFINES[serial], "-o", str(out), src]
+
+
 def compile_unit(us, unit, serial, outdir):
     """Compile a report unit with the region define; returns (object path, error)."""
     base = us.base_of.get(unit)
@@ -397,15 +490,20 @@ def compile_unit(us, unit, serial, outdir):
     out = outdir / "obj" / Path(base).relative_to("build")
     out.parent.mkdir(parents=True, exist_ok=True)
     argv = [str(out) if a == target else a for a in argv]
-    cc = next((i for i, a in enumerate(argv) if a.lower().endswith(("mwccps2.exe", "ee-gcc.exe"))), None)
-    if cc is None:
-        return None, "no compiler in command"
-    if argv[cc].lower().endswith("ee-gcc.exe"):
-        return None, "EE-GCC unit (not supported)"
-    for old, new in REGION_COMPILERS.get(serial, {}).items():
-        argv[cc] = argv[cc].replace(old, new)
-    argv.insert(cc + 1, REGION_DEFINES[serial])
-    r = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True)
+    env = None
+    if any(a.endswith("compile_aligned.py") for a in argv) and "--" in argv:
+        argv = gcc_region_command(argv, unit, serial, out)
+        env = dict(os.environ, GLIBC_TUNABLES=GCC_GLIBC_TUNABLES)
+    else:
+        cc = next((i for i, a in enumerate(argv) if a.lower().endswith(("mwccps2.exe", "ee-gcc.exe"))), None)
+        if cc is None:
+            return None, "no compiler in command"
+        if argv[cc].lower().endswith("ee-gcc.exe"):
+            return None, "EE-GCC unit (not supported)"
+        for old, new in REGION_COMPILERS.get(serial, {}).items():
+            argv[cc] = argv[cc].replace(old, new)
+        argv.insert(cc + 1, REGION_DEFINES[serial])
+    r = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True, env=env)
     if r.returncode:
         return None, "compile failed: " + (r.stdout + r.stderr).strip()[-2000:]
     return out, None
@@ -464,6 +562,11 @@ class UnitCheck:
             ua = c.glob.get(name)
             if ua is None and shndx not in (SHN_UNDEF, SHN_COMMON) and self.us_objname:
                 ua = c.local[self.us_objname].get(name)
+            if ua is None and name in c.region_only:
+                return ("sym", name), c.region_only[name], "region"
+            m = REGION_ADDR_NAME.match(name) if ua is None else None
+            if m:
+                return ("sym", name), int(m.group(1), 16), "region"
             if ua is None:
                 return ("sym", name), None, "unknown"
             return ("sym", name), c.to_region(("sym", name), ua), "us"
@@ -488,6 +591,12 @@ class UnitCheck:
         if u is not None and self.same_contents(shndx) and (self.us_objname, u) in self.c.us.sec_addr:
             ua = self.c.us.sec_addr[(self.us_objname, u)]
             r = self.c.to_region(("sec", self.us_objname, u), ua)
+            if r is not None and self.obj.types[shndx] != 8:
+                # The carry-over translates within located data blocks; PAL may have
+                # inserted data inside one, so the contents must be there too.
+                data, mask = masked(self.obj.data[shndx], self.obj.relocs.get(shndx, []), 0, self.obj.sizes[shndx])
+                if not MaskedPattern(data, mask).equal(self.c.img, r):
+                    r = None
             if r is not None:
                 self.section_base[shndx] = (r, True)
                 return r
@@ -559,15 +668,37 @@ class UnitCheck:
                     if inferred.setdefault(key, b) != b:
                         self.last_fail = (off, rtype, str(key), b, inferred[key])
                         return False, unknown, inferred
+                elif (key[0] == "sym" and stype == STT_FUNC and ssize and 0 < shndx < len(self.obj.sections)
+                      and self.obj.code[shndx] and a == 0 and self.function_at(shndx, value, ssize, got)):
+                    continue  # a (weak) function of this object whose code is at the target
                 unknown.add(key)
                 continue
             want = (base + a) & 0xFFFFFFFF
             if rtype == R26:
                 want &= 0x0FFFFFFC
+            if (got != want and kind == "us" and key[0] == "sym" and infer
+                    and (self.c.weak_data(name) or (getattr(self, "relax", False) and self.c.weak_resolved(name)))):
+                b = (got - a) & 0xFFFFFFFF
+                if inferred.setdefault(key, b) != b:
+                    self.last_fail = (off, rtype, str(key), b, inferred[key])
+                    return False, unknown, inferred
+                unknown.add(key)
+                continue
             if got != want:
+                if (kind == "sec" and 0 < shndx < len(self.obj.sections) and not self.obj.code[shndx]
+                        and self.obj.types[shndx] != 8 and self.content_at(shndx, (got - a) & 0xFFFFFFFF)):
+                    continue  # identical copy of the contents (e.g. zero constants) elsewhere
                 self.last_fail = (off, rtype, str(key), got, want)
                 return False, unknown, inferred
         return True, unknown, inferred
+
+    def content_at(self, shndx, addr):
+        data, mask = masked(self.obj.data[shndx], self.obj.relocs.get(shndx, []), 0, self.obj.sizes[shndx])
+        return MaskedPattern(data, mask).equal(self.c.img, addr)
+
+    def function_at(self, shndx, value, size, addr):
+        data, mask = masked(self.obj.data[shndx], self.obj.relocs.get(shndx, []), value, size)
+        return MaskedPattern(data, mask).equal(self.c.img, addr)
 
     def run(self, hints):
         """Place and check every function; returns {name: result}."""
@@ -636,6 +767,24 @@ class UnitCheck:
             ok, unknown, inferred = self.verify(sec, value, size, h, True)
             if ok:
                 good.append((h, unknown, inferred))
+        # Identical code (e.g. static initialisers) can sit at several places;
+        # prefer candidates whose inferred own sections hold the expected contents.
+        sound = [g for g in good if self.inferred_contents_ok(g[2])]
+        if sound and len(sound) < len(good):
+            good = sound
+        elif good and not sound:
+            # The carry-over may pair identical code (and its bss) wrongly; let the
+            # references to bss-only symbols vote instead, keeping only sound candidates.
+            self.relax = True
+            try:
+                again = [(h,) + tuple(self.verify(sec, value, size, h, True)[1:]) for h in order[:80]
+                         if self.verify(sec, value, size, h, True)[0]]
+            finally:
+                self.relax = False
+            again = [g for g in again if self.inferred_contents_ok(g[2])]
+            if again:
+                good = again
+                near = [g[0] for g in again if g[0] in near]
         if not order:
             res["status"] = "mismatch"
             return res
@@ -656,15 +805,20 @@ class UnitCheck:
         h, unknown, inferred = pick[0]
         res["region"] = h
         res["unknown"] = sorted(str(k) for k in unknown)
-        res["inferred"] = {self.sec_key(s): v for s, v in inferred.items() if isinstance(s, int)}
+        # Keyed by name and index: merged units have several sections of one name.
+        res["inferred"] = {f"{self.obj.sections[s]}#{s}": v for s, v in inferred.items() if isinstance(s, int)}
         res["sym_votes"] = {k[1]: v for k, v in inferred.items() if isinstance(k, tuple)}
         res["status"] = "unverified" if unknown else "match"
         return res
 
-    def sec_key(self, shndx):
-        """Section name, qualified by index when the object has several sections of that name."""
-        name = self.obj.sections[shndx]
-        return name if self.obj.sections.count(name) == 1 else f"{name}#{shndx}"
+    def inferred_contents_ok(self, inferred):
+        for s, base in inferred.items():
+            if not isinstance(s, int) or self.obj.types[s] == 8:
+                continue
+            data, mask = masked(self.obj.data[s], self.obj.relocs.get(s, []), 0, self.obj.sizes[s])
+            if not MaskedPattern(data, mask).equal(self.c.img, base):
+                return False
+        return True
 
     def check_inferred(self, results):
         """Unit-wide consistency of inferred own-section bases, and their contents."""
@@ -924,6 +1078,7 @@ def cmd_check(carry, units, jobs, out_json):
             continue
         checks[u] = UnitCheck(carry, u, path)
     for _ in range(4):
+        n_extra = len(carry.extra)
         for u, uc in checks.items():
             res = uc.run(hints)
             verdicts[u] = uc.check_inferred(res)
@@ -934,7 +1089,10 @@ def cmd_check(carry, units, jobs, out_json):
                 if r["status"] == "unverified":
                     for nm, v in r.get("sym_votes", {}).items():
                         votes[nm].add(v)
-        if not carry.validate_symbols(votes):
+        # Functions located this round (region_only, or US-named ones in `extra`) may
+        # resolve calls from units checked earlier in the round.
+        grew = carry.add_region_only(all_results) or len(carry.extra) != n_extra
+        if not carry.validate_symbols(votes) and not grew:
             break
     print(f"  {len(carry.sym_region)} referenced symbols located by inference: "
           + ", ".join(f"{n} {k}" for k, n in sorted(Counter(carry.sym_evidence[s] for s in carry.sym_region).items())))
@@ -975,6 +1133,10 @@ def cmd_check(carry, units, jobs, out_json):
                  "us_address": None if r["us"] is None else f"0x{r['us']:08X}",
                  "size": r["size"], "carry_status": r["carry"]}
                 for u, name, r in sorted(new, key=lambda t: t[2]["region"])],
+            "region_only": [
+                {"symbol": name, "unit": u, "region_address": f"0x{r['region']:08X}", "size": r["size"]}
+                for u, res in sorted(all_results.items()) for name, r in sorted(res.items())
+                if r["carry"] is None and r["status"] == "match" and name in carry.region_only],
             "unchanged_code": [
                 {"name": r["report_name"], "unit": u, "region_address": f"0x{r['region']:08X}",
                  "us_address": f"0x{r['us']:08X}", "size": r["size"], "carry_status": r["carry"]}

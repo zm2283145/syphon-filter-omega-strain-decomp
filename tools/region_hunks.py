@@ -219,10 +219,12 @@ def contains(lines, block):
 
 def cmd_apply(args):
     root = Path(args.root).resolve()
-    changes = []
+    changes, layer = [], []
     paths = [Path(m) if Path(m).exists() else root / m for m in manifests(args)]
-    for p in paths:
-        changes.extend(json.loads(p.read_text()))
+    for m, p in enumerate(paths):
+        cs = json.loads(p.read_text())
+        changes.extend(cs)
+        layer.extend([m] * len(cs))
     # Other regions' manifests are not applied, only consulted for rewritten changes.
     others = [c for p in sorted((root / "config").glob("*/region_hunks.json"))
               if p.resolve() not in {q.resolve() for q in paths} for c in json.loads(p.read_text())]
@@ -241,6 +243,29 @@ def cmd_apply(args):
                 crlf.add(p)
             texts[p] = t.replace("\r\n", "\n").split("\n")
         return texts[p]
+
+    views = {}
+
+    def reverted(p, m):
+        """The file as it was before the changes of later manifests and other regions, which
+        are undone (last first) where found with their full context. A change those edits
+        rewrote around (an insertion next to a Korean edit) is then found as applied."""
+        if (p, m) not in views:
+            view = raw_of(p).replace("\r\n", "\n").split("\n")
+            for later in reversed([c for c, n in zip(changes, layer) if n > m] + others):
+                for after in (later["after"], later.get("after_new", later["after"])):
+                    full = later["before"] + later["new"] + after
+                    if not full or "\n".join(full) not in "\n".join(view):
+                        continue
+                    hits = occurrences(view, full)
+                    if len(hits) > 1 and later["file"] == p.relative_to(root).as_posix():
+                        hits = [min(hits, key=lambda i: abs(i + 1 - later.get("line", 0)))]
+                    if len(hits) == 1:
+                        i = hits[0] + len(later["before"])
+                        view[i:i + len(later["new"])] = later["old"]
+                        break
+            views[(p, m)] = view
+        return views[(p, m)]
 
     def superseded(k, c):
         """A change rewritten by a later (or another region's) change that is already applied,
@@ -282,6 +307,13 @@ def cmd_apply(args):
             if done:
                 res = ("already", done[0])
                 break
+        if res is None and (layer[k] < layer[-1] or others):
+            for files in groups:
+                view = {p: reverted(p, layer[k]) for p in files}
+                done = [h for h in is_applied(view, files, c) if not pending or h[0] in preferred]
+                if done:
+                    res = ("already", done[0])
+                    break
         sup = superseded(k, c) if res is None else None
         if sup and (not pending or sup[1][0] in preferred):
             res = sup

@@ -173,6 +173,38 @@ matches, but a data relocation target differs); `mismatch`.
 * **Round 5: statement order.** `cMemMan_Init_void` clears the four `mBinReadyFlag`s in
   reverse order (code matches; still `unverified`, data section not placed).
 
+* **Round 6: loop hoists.** Several loops (cElevatorGOBJ door/callbox checks,
+  cNIEventOBJ child loops, cGameGOBJ_Enable/Disable, cSfxScheduler_ClearItemList,
+  cTexMan_FlushDeletedTextures, cScriptInterpreter_RemoveFromAllGroups) are compiled by
+  the Korean toolchain with the loop bound/base loaded before the loop; `#if REGION_KOR`
+  variants hoist the load into a local.
+* **Round 6: cGameSystem layout.** Korean cGameSystem has extra fields (offsets from 0x84
+  shift by 8); Init, Reset, NextFrame, Render, HandleMessage, FindVUMGOBJ (2) and
+  RemoveVUMGOBJNames use the KOR layout and call Korean-only functions through
+  `KOR_*` symbols in `config/SCKA_200.32/region_symbols.txt`.
+* **Round 6: movie player and subtitles.** Korean subtitles keep 4 text lines
+  (`include/MovieSubtitles_types.h`, KOR `SubtitleBlock`); cMovieSubtitles_FirstFrame/
+  ResetText, cSubtitleFeed_GetDisplayFlags, cSubtitleFont_dtor, cMoviePlayer_dtor and
+  GameFlow_StartMovie follow.
+* **Round 6: cFont.** The Korean cFont is 0xCE8 bytes; cFont_ctor/dtor use the KOR size and
+  a vtable override.
+* **Round 6: MGCL/lobby.** `SFOMGCL_Initialize_Module` (0x2FC-byte module object),
+  `SFOLobby_GetErrorDetails` (an inserted error code), `SFOLobby_ContactUpdateMemberList`.
+* **Round 6: UI text.** Language widths in GuiWeaponStats_onAdd, ASCII-only toupper in
+  GetCodename/GuiTextListWidget_FindItem, a language-suffixed loading screen, GuiMessageBox
+  font selection and callback (SetInfo, SetMessageText, onInput, onMessage),
+  `StringPool_Load`, GuiTitleScreen_onAdd (unk48), GuiAgentSave_SaveDone (a save flag),
+  GuiAgentLoad/Save_onWake, GuiAchievementScreen_PopulateList, cInfoBar_SetScrolling
+  (`include/label_text_refresh.h` `LTR_TAIL`).
+* **Round 6: C++ virtual casts.** GuiMapScreen_onAdd and GuiOnlineOfflineSelect_onAdd look
+  up child widgets and cast them with a virtual `IsClass` call (`$t9`). This needs a real
+  C++ class under `#pragma cplusplus on` (`VPAD16(a) VPAD4(b) virtual int IsClass(char*)`)
+  and an inline `(p && p->IsClass(name)) ? p : 0`. GuiOnlineOfflineSelect also caches four
+  widget pointers (KOR struct, ctor/Create).
+* **Round 6: hunk round-trip.** `region_hunks.py` does not export include-only lines and
+  re-inserts `#include "region.h"` after the leading header comment; sources now use that
+  position so that applying the hunks reproduces them exactly.
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
@@ -188,13 +220,14 @@ matches, but a data relocation target differs); `mismatch`.
 * `globalization_Utf8ToLocal_charP`/`_String`: Korean converts to 16-bit glyphs (larger
   rewrites).
 
-* `cGameSystem_Render` (offsets 0x84→0x8C, plus extra calls),
-  `GuiAgentLoad_onWake`/`GuiAgentSave_onWake`: Korean adds calls or stores to
-  Korean-only functions or globals (e.g. a byte at 0x004A0568).
-* `GuiAccountLogin_EditPassword`: an extra argument. `SFOMGCL_Initialize_Module`: a
-  changed store width and an extra global.
+* `cGameSystem_dtor`: one frame slot differs.
+* `GuiRadioLog_onAdd`: an extra `nop`.
+* `cMovieSubtitles_NextFrame`: not resolved.
+* `GuiOnlineOfflineSelect_SetOnlineState`/`onAdvanceTime`/`onWake`/`onInput`/`onMessage`:
+  Korean rewrote the class (a Korean-only state function at 0x2A5190, a state word at
+  0x58). SetOnlineState reloads `w48` and `g_MemCard` instead of reusing them and passes
+  booleans through `sltu`/`andi`; about 15 variants gave at best a 65-line diff.
 * `cSkaPlaybackGroup_Rewind`: register allocation swaps `$f0`/`$f1`.
-* `cMovieSubtitles_FirstFrame`/`ResetText`: many subtitle-struct offsets shift.
 * GuiOnlineConnect (17 functions): Korean restructures the object (0x144 bytes vs
   0x124) and the carry-over map points these names at unrelated Korean code.
 * `GuiOnlineOptions_onMessage`: Korean adds a handler for callback 0x21 that calls eight
@@ -209,10 +242,10 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-375 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
-round 3 reached 344, round 4 reached 359, and round 5 added 16: 12 through the
-data-symbol overrides (including `cGameSound_StopVAG`) and 4 through the Korean `CharMap` (`CharMap_ctor`,
-`CharMap_Load`, `CharMap_Lookup`, `nGlobalization_LoadCommonStrings`).
+450 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+round 3 reached 344, round 4 reached 359, round 5 reached 375, and round 6 added 75
+(loop hoists, the cGameSystem layout, movie/subtitle and cFont structures, MGCL and lobby,
+UI text and font changes, and the C++ virtual casts).
 
 The carried-over functions that the Korean check reports as not matching dropped from 29
 to 6, all from that earlier list:
@@ -247,10 +280,14 @@ and no PAL match is lost. The US build is byte-identical.
 | `cGameSystem_PlayMovie_void` | SFOGame/Source/game_5 | 0x001301F0 | 0x0012FF80 | 0x24C |
 | `Game_CountAttractMovies` | SFOGame/Source/game_5 | 0x00130560 | 0x001302F0 | 0xF4 |
 | `cGameSystem_QueueMovie` | SFOGame/Source/game_2 | 0x00130660 | 0x001303F0 | 0x130 |
+| `GameFlow_StartMovie` | SFOGame/Source/game_2 | 0x00130790 | 0x00130520 | 0x314 |
 | `cGameSystem_LoadHud` | SFOGame/Source/game_2 | 0x00130B30 | 0x001307F0 | 0x154 |
 | `cGameSystem_DestroySkeletons` | SFOGame/Source/game_2 | 0x00130C90 | 0x00130950 | 0x50 |
 | `cGameSystem_DestroyAnimationSets` | SFOGame/Source/game_2 | 0x00130CE0 | 0x001309A0 | 0x134 |
+| `cGameSystem_RemoveVUMGOBJNames` | SFOGame/Source/game_10 | 0x00130E50 | 0x00130B10 | 0x208 |
 | `cGameSystem_AddVUMGOBJ` | SFOGame/Source/game_10 | 0x00131060 | 0x00130D10 | 0x208 |
+| `cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP` | SFOGame/Source/game_10 | 0x00131290 | 0x00130F40 | 0xD4 |
+| `cGameSystem_FindVUMGOBJ_charP_charP_cVUMGOBJPP` | SFOGame/Source/game_10 | 0x00131370 | 0x00131010 | 0xE0 |
 | `cGameSystem_RemoveCamera` | SFOGame/Source/game_10 | 0x00131450 | 0x001310F0 | 0x148 |
 | `cGameSystem_PopCamera` | SFOGame/Source/game_10 | 0x001315A0 | 0x00131240 | 0xD8 |
 | `cGameSystem_PushCamera` | SFOGame/Source/game_10 | 0x00131680 | 0x00131320 | 0xA8 |
@@ -262,24 +299,32 @@ and no PAL match is lost. The US build is byte-identical.
 | `cGameSystem_PushWeaponCam` | SFOGame/Source/game_20 | 0x001318A0 | 0x00131540 | 0x5C8 |
 | `cGameSystem_DestroyPlayerCameraAndScene` | SFOGame/Source/game_22 | 0x00132DA0 | 0x00132A40 | 0x138 |
 | `cGameSystem_CreatePlayerCameraAndScene` | SFOGame/Source/game_28 | 0x00132F20 | 0x00132BC0 | 0x260 |
+| `cGameSystem_Render` | SFOGame/Source/game_23 | 0x001331B0 | 0x00132E50 | 0x358 |
 | `cGameSystem_UpdateTimeStep` | SFOGame/Source/game_4 | 0x001336C0 | 0x00133340 | 0xD4 |
+| `cGameSystem_NextFrame` | SFOGame/Source/game_4 | 0x001337A0 | 0x00133420 | 0x4E4 |
 | `cGameSystem_ShowEndMissionScreens` | SFOGame/Source/game_33 | 0x001344A0 | 0x00134110 | 0x52C |
+| `cGameSystem_Reset` | SFOGame/Source/game_11 | 0x001349D0 | 0x00134640 | 0x7C4 |
+| `cGameSystem_Init` | SFOGame/Source/game_11 | 0x00135480 | 0x001350E0 | 0x894 |
 | `cGameSystem_InitAgentData` | SFOGame/Source/game_6 | 0x00136AC0 | 0x00136710 | 0x1B4 |
 | `cGameSystem_LoadWeaponDB` | SFOGame/Source/game_6 | 0x00136E20 | 0x00136A70 | 0x20 |
+| `cGameSystem_HandleMessage` | SFOGame/Source/game_6 | 0x00136E40 | 0x00136A90 | 0x148 |
 | `cGameSystem_ClearNodeGroups` | SFOGame/Source/game_6 | 0x00136F90 | 0x00136BD0 | 0xFC |
 | `cGameSystem_ClearNodeList` | SFOGame/Source/game_6 | 0x00137090 | 0x00136CD0 | 0x6C |
+| `World_Construct` | SFOGame/Source/game_13 | 0x00137EE0 | 0x00137AB0 | 0x924 |
 | `cNetAgentUpdateMsg_Clone` | SFOGame/Source/game_53 | 0x00138DA0 | 0x001388E0 | 0x128 |
 | `std_vector_pod_int_insert` | main/game/game_5 | 0x001396C0 | 0x00139200 | 0x4B0 |
 | `std_vector_pod_int_reserve` | main/game/game_5 | 0x00139B70 | 0x001396D0 | 0x240 |
 | `cPlayer_HandleMessage` | SFOGame/Source/player_5 | 0x00142020 | 0x00177380 | 0x508 |
 | `cNPC_SystemInit` | SFOGame/Source/npc_31 | 0x0015BE80 | 0x00158A80 | 0x80 |
 | `std_vector_imp_tNodeLink_erase` | SFOGame/Source/Node_6 | 0x0015FDB0 | 0x0015CB10 | 0x150 |
+| `cPathSystem_Init` | SFOGame/Source/path_19 | 0x00167740 | 0x001644B0 | 0x164 |
 | `cMachine_UnloadLoadingScreen` | SFOGame/Source/machine_3 | 0x00176A30 | 0x00166190 | 0x29C |
 | `cMachine_SetLoadingScreen` | SFOGame/Source/machine_3 | 0x00176CD0 | 0x00166430 | 0x218 |
 | `RegisterVBLANKThread` | SFOGame/Source/machine_3 | 0x00176F30 | 0x00166690 | 0x12C |
 | `cMachine_DestroyNetworkLobbyScreen` | SFOGame/Source/machine_5 | 0x001777C0 | 0x00166F20 | 0xB4 |
 | `cMachine_CreateNetworkLobbyScreen` | SFOGame/Source/machine_5 | 0x00177D80 | 0x001674E0 | 0x148 |
 | `cMachine_ChooseNetworkServer` | SFOGame/Source/machine_5 | 0x00177ED0 | 0x00167630 | 0x60C |
+| `StringPool_Load` | SFOGame/Source/machine_2 | 0x00179F60 | 0x001695C0 | 0x130 |
 | `cMachine_ctor` | SFOGame/Source/machine_2 | 0x0017A140 | 0x00169780 | 0x138 |
 | `cHuman_LoadNetworkData` | SFOGame/Source/human_3 | 0x00185E40 | 0x00185840 | 0xF8 |
 | `cHuman_SetParticleEffect` | SFOGame/Source/human_3 | 0x00186340 | 0x00185D40 | 0x4B0 |
@@ -317,10 +362,24 @@ and no PAL match is lost. The US build is byte-identical.
 | `cElevatorGOBJ_CreateElevatorInfo` | SFOGame/Source/GameGOBJ_2 | 0x002121D0 | 0x00211980 | 0x418 |
 | `cPathedGOBJ_CreatePathedGobjInfo` | SFOGame/Source/GameGOBJ_3 | 0x00212A70 | 0x00212220 | 0x31C |
 | `cPathedGOBJ_PathedGobjCreationCallback` | SFOGame/Source/GameGOBJ_3 | 0x00212F50 | 0x00212700 | 0x19C |
+| `cElevatorGOBJ_OutsideDoorsAreOpen` | SFOGame/Source/GameGOBJ_24 | 0x00214840 | 0x00213FE0 | 0xA0 |
+| `cElevatorGOBJ_InsideDoorsAreOpen` | SFOGame/Source/GameGOBJ_24 | 0x002148E0 | 0x00214080 | 0xE0 |
+| `cElevatorGOBJ_OutsideDoorsAreClosed` | SFOGame/Source/GameGOBJ_25 | 0x00214A00 | 0x002141A0 | 0x98 |
+| `cElevatorGOBJ_InsideDoorsAreClosed` | SFOGame/Source/GameGOBJ_25 | 0x00214AA0 | 0x00214240 | 0xD8 |
+| `cElevatorGOBJ_ChooseFloor` | SFOGame/Source/GameGOBJ_11 | 0x00215450 | 0x00214BD0 | 0xC4 |
 | `cElevatorGOBJ_SetFloorName` | SFOGame/Source/GameGOBJ_11 | 0x002158A0 | 0x00215010 | 0x198 |
+| `cElevatorGOBJ_DisableCallboxes` | SFOGame/Source/GameGOBJ_29 | 0x00215CC0 | 0x00215430 | 0x80 |
+| `cElevatorGOBJ_EnableCallboxes` | SFOGame/Source/GameGOBJ_29 | 0x00215D40 | 0x002154B0 | 0x80 |
 | `cPathedGOBJ_dtor` | SFOGame/Source/GameGOBJ_22 | 0x00219D60 | 0x00219470 | 0x2B4 |
+| `cGameGOBJ_Disable` | SFOGame/Source/GameGOBJ_23 | 0x0021B230 | 0x0021A940 | 0xE0 |
+| `cGameGOBJ_Enable` | SFOGame/Source/GameGOBJ_23 | 0x0021B310 | 0x0021AA20 | 0xE8 |
 | `cTargetManager_RemoveGobj` | SFOGame/Source/targetManager_4 | 0x0022D020 | 0x0022C720 | 0x3A8 |
+| `Global_SetPlayersCheckpoint` | SFOGame/Source/Checkpoint | 0x0022E7C0 | 0x0022DED0 | 0xC0 |
+| `Global_SetCheckpoint` | SFOGame/Source/Checkpoint | 0x0022E8D0 | 0x0022E080 | 0x78 |
+| `cAddCheckpointMsg_Pack` | SFOGame/Source/Checkpoint | 0x0022EE30 | 0x0022E680 | 0x90 |
 | `cAddCheckpointMsg_AddCheckpointCallback` | SFOGame/Source/Checkpoint | 0x0022EEC0 | 0x0022E710 | 0xE4 |
+| `cAddCheckpointMsg_ctor` | SFOGame/Source/Checkpoint | 0x0022EFB0 | 0x0022E800 | 0x74 |
+| `cAddCheckpointMsg_Clone` | SFOGame/Source/Checkpoint | 0x0022F560 | 0x0022EE30 | 0x130 |
 | `cNetSpawnLightMsg_Clone` | SFOGame/Source/SpecFxDefs | 0x00230C40 | 0x002304F0 | 0x120 |
 | `Global_Shatter` | SFOGame/Source/SpecFxDefs_30 | 0x00231530 | 0x00230DE0 | 0x1074 |
 | `SfxAtmosphericParticleEffect_eEffectName_float_float_float_etc` | SFOGame/Source/SpecFxDefs_17 | 0x00233240 | 0x00232C00 | 0x1FC |
@@ -342,6 +401,11 @@ and no PAL match is lost. The US build is byte-identical.
 | `std_vector_imp_cTargetZRotationStackSlot_erase` | SFOGame/Source/pickup_menu | 0x00246F60 | 0x00250EE0 | 0x150 |
 | `cBackpack_Remove` | SFOGame/Source/backpack_3 | 0x0024A7E0 | 0x00254770 | 0x224 |
 | `AreaEffect_dtor` | SFOGame/Source/grenade_3 | 0x00250250 | 0x0025A1D0 | 0x100 |
+| `cNIEventFXTrack_Update` | SFOGame/Source/NIEvent_2 | 0x00255450 | 0x00238990 | 0xCC |
+| `cNIEventOBJ_UpdateChildren` | SFOGame/Source/NIEvent_6 | 0x00257C00 | 0x0023B120 | 0xA0 |
+| `cNIEventOBJ_NetDisable` | SFOGame/Source/NIEvent_7 | 0x002587A0 | 0x0023BCC0 | 0x80 |
+| `cNIEventOBJ_DeactivateChildren` | SFOGame/Source/NIEvent_7 | 0x002589D0 | 0x0023BEE0 | 0xF8 |
+| `cNIEventOBJ_ActivateChildren` | SFOGame/Source/NIEvent_18 | 0x00258B10 | 0x0023C010 | 0xF8 |
 | `std_vector_imp_FloatKey_erase` | main/NIEvent/NIEvent | 0x0025D0A0 | 0x00240570 | 0x1E0 |
 | `std_vector_imp_VisKey_erase` | main/NIEvent/NIEvent_2 | 0x0025DF50 | 0x00241430 | 0x150 |
 | `cAirTaser_Release` | SFOGame/Source/taser_3 | 0x00263870 | 0x00263080 | 0x7A0 |
@@ -353,10 +417,12 @@ and no PAL match is lost. The US build is byte-identical.
 | `cMap_Activate` | SFOGame/Source/map_8 | 0x0026E3E0 | 0x0026DBC0 | 0x204 |
 | `cMap_dtor` | SFOGame/Source/map_8 | 0x0026E5F0 | 0x0026DDC0 | 0x1C0 |
 | `cMap_ctor` | SFOGame/Source/map_8 | 0x0026E8A0 | 0x0026E070 | 0x8C4 |
+| `cBullet_RemoveBlastSibling` | SFOGame/Source/bullet_2 | 0x00275690 | 0x002756E0 | 0x78 |
 | `cBullet_Move` | SFOGame/Source/bullet_2 | 0x00276420 | 0x00276460 | 0x1638 |
 | `cBullet_InitBullet` | SFOGame/Source/bullet_2 | 0x00277A60 | 0x00277AA0 | 0x380 |
 | `GuiTitleScreen_onMessage` | SFOGame/Source/GuiTitleScreen | 0x00287DC0 | 0x00287E00 | 0x268 |
 | `GuiTitleScreen_onWake` | SFOGame/Source/GuiTitleScreen | 0x002882A0 | 0x002882B0 | 0x10C |
+| `GuiTitleScreen_onAdd` | main/tank/tank_2886D0 | 0x002889E0 | 0x002888E0 | 0x28 |
 | `GuiAccountLogin_SaveDone` | SFOGame/Source/GuiAccountLogin | 0x00289CE0 | 0x002891D0 | 0x268 |
 | `GuiAccountLogin_EditPassword` | SFOGame/Source/GuiAccountLogin | 0x0028ACA0 | 0x0028A180 | 0xA8 |
 | `GuiAgentCreate_onInput` | SFOGame/Source/GuiAgentCreate_2 | 0x0028BFB0 | 0x0028B3C0 | 0x6DC |
@@ -364,6 +430,9 @@ and no PAL match is lost. The US build is byte-identical.
 | `Vector_Insert_290CB0` | SFOGame/Source/GuiAgentCreate_15 | 0x002922B0 | 0x00290CB0 | 0x4B0 |
 | `Vector_Reserve_291180` | SFOGame/Source/GuiAgentCreate_15 | 0x00292760 | 0x00291180 | 0x240 |
 | `std_vector_imp_cSkaSwitchValue_erase_2` | SFOGame/Source/GuiAgentCreate_17 | 0x00293410 | 0x00291DF0 | 0x150 |
+| `GuiAgentSave_SaveDone` | SFOGame/Source/GuiAgentLoad_3 | 0x00293EF0 | 0x002928E0 | 0xA4 |
+| `GuiAgentSave_onWake` | SFOGame/Source/GuiAgentLoad_2 | 0x00294040 | 0x00292A20 | 0xAC |
+| `GuiAgentLoad_onWake` | SFOGame/Source/GuiAgentLoad_2 | 0x002944B0 | 0x00292DD0 | 0xAC |
 | `PtrVector_Erase_2939D0` | main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0 | 0x00295A80 | 0x002939D0 | 0x110 |
 | `Vector_Insert_293AF0` | main/GuiSaveAgentWidget/GuiSaveAgentWidget_2939D0 | 0x00295B90 | 0x00293AF0 | 0x4B0 |
 | `ConcreteWidgetClassRep_GuiAgentLoad_Create` | SFOGame/Source/GuiCommandCenter | 0x00296180 | 0x002940B0 | 0xDC |
@@ -384,6 +453,9 @@ and no PAL match is lost. The US build is byte-identical.
 | `GuiOnlineConnect_onSleep` | SFOGame/Source/GuiOnlineConnect_2 | 0x002A25C0 | 0x0029ECD0 | 0x70 |
 | `GuiOnlineConnect_onRemove` | SFOGame/Source/GuiOnlineConnect_2 | 0x002A28D0 | 0x0029EF30 | 0x54 |
 | `ConcreteWidgetClassRep_GuiOnlineConnect_Create` | SFOGame/Source/GuiOnlineConnect_12 | 0x002A4580 | 0x002A0070 | 0xAC |
+| `GuiOnlineOfflineSelect_onAdd` | SFOGame/Source/GuiOnlineOfflineSelect_3 | 0x002A5350 | 0x002A0970 | 0x144 |
+| `GuiOnlineOfflineSelect_ctor` | SFOGame/Source/GuiOnlineOfflineSelect_3 | 0x002A54A0 | 0x002A0A50 | 0x58 |
+| `GuiOnlineOfflineSelect_Create` | SFOGame/Source/GuiMissionSetup | 0x002A5500 | 0x002A0C30 | 0xD4 |
 | `FrontEnd_StopSplashThread` | main/gameFrontEnd/gameFrontEnd_2 | 0x002A62C0 | 0x002C81D0 | 0x11C |
 | `FrontEnd_StartSplashThread` | main/gameFrontEnd/gameFrontEnd_2 | 0x002A63E0 | 0x002C82F0 | 0x16C |
 | `cGameFrontEnd_Restore` | SFOGame/Source/gameFrontEnd | 0x002A7640 | 0x002C9510 | 0x290 |
@@ -400,7 +472,11 @@ and no PAL match is lost. The US build is byte-identical.
 | `GuiEquipmentSetup_dtor` | SFOGame/Source/GuiEquipmentSetup_3 | 0x002B0880 | 0x002A45A0 | 0x1D4 |
 | `GuiEquipmentSetup_ctor` | SFOGame/Source/GuiEquipmentSetup_3 | 0x002B0AC0 | 0x002A47E0 | 0xBBC |
 | `std_vector_imp_cSkaSwitchValue_erase_3` | SFOGame/Source/GuiEquipmentSetup_4 | 0x002B28A0 | 0x002A65C0 | 0x150 |
+| `GuiMessageBox_onInput` | SFOGame/Source/GuiMessageBox | 0x002B3DD0 | 0x002A7B00 | 0x13C |
+| `GuiMessageBox_onMessage` | SFOGame/Source/GuiMessageBox | 0x002B3F10 | 0x002A7C20 | 0x1CC |
 | `GuiMessageBox_SetEditBufferSize` | SFOGame/Source/GuiMessageBox | 0x002B40E0 | 0x002A7DD0 | 0x18 |
+| `GuiMessageBox_SetMessageText` | SFOGame/Source/GuiMessageBox | 0x002B4100 | 0x002A7DF0 | 0x118 |
+| `GuiMessageBox_SetInfo` | SFOGame/Source/GuiMessageBox | 0x002B4220 | 0x002A7E90 | 0x570 |
 | `GuiMessageBox_SetActiveMessageBox` | SFOGame/Source/GuiMessageBox | 0x002B47D0 | 0x002A8390 | 0x80 |
 | `GuiMessageBox_onAdd` | SFOGame/Source/GuiMessageBox | 0x002B4850 | 0x002A8410 | 0x284 |
 | `GuiMessageBox_onWake` | SFOGame/Source/GuiMessageBox | 0x002B4B30 | 0x002A86F0 | 0x50 |
@@ -428,8 +504,12 @@ and no PAL match is lost. The US build is byte-identical.
 | `GuiKeyboard_Sleep` | SFOGame/Source/GuiKeyboard_5 | 0x00333C80 | 0x0032C9A0 | 0x58 |
 | `GuiKeyboard_Wake` | SFOGame/Source/GuiKeyboard_5 | 0x00333CE0 | 0x0032CA00 | 0x138 |
 | `Vector_Insert_32DBA0` | main/GuiKeyboard/GuiKeyboard_2 | 0x00335490 | 0x0032DBA0 | 0x4B0 |
+| `Script_cAgentData_HasSoloPartime` | SFOGame/Source/AgentData_14 | 0x00337B20 | 0x0032F9C0 | 0xF0 |
 | `cAgentData_GetLockedParts_cArrayP` | SFOGame/Source/AgentData_13 | 0x0033A660 | 0x00332500 | 0x110 |
+| `cAgentData_UpdateRatings` | SFOGame/Source/AgentData_28 | 0x0033D3D0 | 0x003351E0 | 0xEC |
+| `cAgentData_SetBonusBits` | SFOGame/Source/AgentData_16 | 0x0033E050 | 0x00335E50 | 0x20C |
 | `cAgentData_dtor` | SFOGame/Source/AgentData_16 | 0x0033E680 | 0x00336460 | 0x134 |
+| `cAgentData_tAchievement_Reset` | SFOGame/Source/AgentData_18 | 0x0033EF60 | 0x00336D40 | 0x40 |
 | `cNetAddObjectiveMsg_Clone` | SFOGame/Source/AgentData_25 | 0x0033F250 | 0x00337030 | 0x110 |
 | `std_vector_imp_tMissionStats_erase` | main/func_0033AA80 | 0x00342CA0 | 0x0033AA80 | 0x300 |
 | `GuiLobbyScreen_ContactInviteAgent` | SFOGame/Source/GuiLobbyScreen | 0x00344A30 | 0x0033C7C0 | 0x220 |
@@ -446,9 +526,12 @@ and no PAL match is lost. The US build is byte-identical.
 | `GuiNetMessageArray_onElementRender` | SFOGame/Source/GuiNetMessages_2 | 0x003504E0 | 0x00348530 | 0x3D4 |
 | `GuiDossiers_ItemAction` | SFOGame/Source/GuiDossiers | 0x00351FB0 | 0x00349FD0 | 0x270 |
 | `GuiRatings_onInput` | SFOGame/Source/GuiRatings | 0x00352440 | 0x0034D2D0 | 0x32C |
+| `GuiAchievementScreen_PopulateList` | SFOGame/Source/GuiAchievementScreen_3 | 0x003656E0 | 0x00353700 | 0x90 |
 | `GuiPersonnelMenu_onInput` | SFOGame/Source/GuiPersonnelMenu | 0x00366AD0 | 0x00354A70 | 0xD8 |
+| `GetCodename` | SFOGame/Source/GuiScoresEquip | 0x0036EBC0 | 0x0035CB30 | 0xD4 |
 | `std_vector_imp_cSkaSwitchValue_erase_6` | main/GuiScoresEquip/GuiScoresEquip | 0x00371040 | 0x0035EF90 | 0x150 |
 | `GuiEquipmentPane_onInput` | SFOGame/Source/GuiStartMenu_9 | 0x00375490 | 0x00454B10 | 0x464 |
+| `GuiWeaponStats_onAdd` | SFOGame/Source/GuiStartMenu_3 | 0x003764E0 | 0x00455B60 | 0xB0 |
 | `GuiStartMenu_SetCurrentOption` | SFOGame/Source/GuiStartMenu_16 | 0x00377020 | 0x00456600 | 0xC4 |
 | `GuiStartMenu_onInput` | SFOGame/Source/GuiStartMenu_16 | 0x003770F0 | 0x004566D0 | 0x154 |
 | `GuiStartMenu_onAdd` | SFOGame/Source/GuiStartMenu_10 | 0x003776A0 | 0x00456BF0 | 0x194 |
@@ -463,6 +546,7 @@ and no PAL match is lost. The US build is byte-identical.
 | `Vector_Insert_459BD0` | SFOGame/Source/gameOptions | 0x0037ACB0 | 0x00459BD0 | 0x4B0 |
 | `cGameOptions_Load` | SFOGame/Source/gameOptions | 0x0037B300 | 0x0045A150 | 0x14C |
 | `SFOLobby_CheckMissionLobby` | Libs/SFOLobby/SFOLobby/SFOLobby_Mission | 0x0037BA50 | 0x00442510 | 0x154 |
+| `SFOMGCL_Initialize_Module` | Libs/SFOLobby/SFOLobby/SFO_MGCL | 0x0037E5A0 | 0x00444FF0 | 0x144 |
 | `SFOLobby_AccountLogoutRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037E8B0 | 0x004452F0 | 0x130 |
 | `SFOLobby_AccountLoginRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037E9E0 | 0x00445420 | 0x148 |
 | `SFOLobby_GetAnnouncements` | Libs/SFOLobby/SFOLobby/SFOLobby_Account | 0x0037EB30 | 0x00445570 | 0x150 |
@@ -503,6 +587,7 @@ and no PAL match is lost. The US build is byte-identical.
 | `SFOLobby_UniverseInformationRequest` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x003863B0 | 0x0044CD20 | 0x140 |
 | `SFOLobby_MediusConnectMLS` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x003864F0 | 0x0044CE60 | 0x394 |
 | `SFOLobby_MediusConnectMAS` | Libs/SFOLobby/SFOLobby/SFOLobby_Connect | 0x00386890 | 0x0044D200 | 0x1CC |
+| `SFOLobby_ContactUpdateMemberList` | Libs/SFOLobby/SFOLobby/SFOLobby_Contact | 0x00386D90 | 0x0044D700 | 0x88 |
 | `SFOLobby_JoinGame` | Libs/SFOLobby/SFOLobby/SFOLobby_Games | 0x00387AE0 | 0x0044E430 | 0x530 |
 | `SFOLobby_CreateGame` | Libs/SFOLobby/SFOLobby/SFOLobby_Games | 0x00388010 | 0x0044E960 | 0x264 |
 | `SFOLobby_UpdateStats` | Libs/SFOLobby/SFOLobby/SFOLobby_Lobby | 0x00389C90 | 0x004505E0 | 0x298 |
@@ -513,6 +598,7 @@ and no PAL match is lost. The US build is byte-identical.
 | `SFOLobby_FindAndJoinChannel` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_3 | 0x0038BD80 | 0x004526D0 | 0x388 |
 | `SFOLobby_JoinMissionChannel` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_2 | 0x0038C1F0 | 0x00452B40 | 0x12C |
 | `SFOLobby_InitializeMediusBare` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_2 | 0x0038C380 | 0x00452CD0 | 0x254 |
+| `SFOLobby_GetErrorDetails` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_2 | 0x0038C6A0 | 0x00452FF0 | 0x4B8 |
 | `SFOLobby_Poll` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_2 | 0x0038CB60 | 0x004534A0 | 0x20C |
 | `SFOLobby_ResetConnectionFlags` | Libs/SFOLobby/SFOLobby/SFOLobby_Main_2 | 0x0038CE90 | 0x004537D0 | 0xF8 |
 | `cFileIO_Read_charP_int_int` | Libs/SFOLib/Source/FileHalPS2 | 0x0038DA70 | 0x00369270 | 0x258 |
@@ -524,12 +610,16 @@ and no PAL match is lost. The US build is byte-identical.
 | `cJoyPad_Clear` | Libs/SFOLib/Source/joystick_2 | 0x0038E6E0 | 0x00369EE0 | 0xB8 |
 | `cJoystick_IsDormant` | Libs/SFOLib/Source/joystick_2 | 0x0038E7A0 | 0x00369F90 | 0x158 |
 | `cJoystick_AddPad` | Libs/SFOLib/Source/joystick_2 | 0x0038E970 | 0x0036A160 | 0xD8 |
+| `cFont_dtor` | Libs/SFOLib/Source/font_2 | 0x00390210 | 0x0036AF40 | 0x70 |
+| `cFont_ctor` | Libs/SFOLib/Source/font_2 | 0x00390280 | 0x0036AFC0 | 0xA8 |
 | `cMemMan_Init_int_uint_uint` | Libs/SFOLib/Source/mem_3 | 0x00390670 | 0x0036B3B0 | 0x274 |
+| `cXformNode_dtor` | Libs/SFOLib/Source/fileman_2 | 0x003938C0 | 0x0036E600 | 0xDC |
 | `cVU1Model_UpdateLighting` | Libs/SFOLib/Source/vu1model | 0x0039BAD0 | 0x003767E0 | 0x138 |
 | `XLib_DeferDeleteDmaData` | Libs/SFOLib/Source/xlib_4 | 0x003A0300 | 0x0037B0C0 | 0x1F4 |
 | `Renderer_Teardown` | Libs/SFOLib/Source/xlib_6 | 0x003A3440 | 0x0037E320 | 0x460 |
 | `cTexMan_AddTextureTDX` | Libs/SFOLib/Source/texman | 0x003A4FC0 | 0x0037FEA0 | 0x2D0 |
 | `cTexMan_AddTexture` | Libs/SFOLib/Source/texman_2 | 0x003A5ED0 | 0x00380DB0 | 0x1F8 |
+| `cTexMan_FlushDeletedTextures` | Libs/SFOLib/Source/texman_2 | 0x003A6470 | 0x003812D0 | 0xD4 |
 | `cTexMan_EndLockedBatch` | Libs/SFOLib/Source/texman_10 | 0x003A7340 | 0x00382190 | 0x3A8 |
 | `TexMan_UploadSlots` | Libs/SFOLib/Source/texman_10 | 0x003A76F0 | 0x00382540 | 0x3CC |
 | `cTexMan_EndBatch` | Libs/SFOLib/Source/texman_10 | 0x003A7AC0 | 0x00382910 | 0x314 |
@@ -547,15 +637,22 @@ and no PAL match is lost. The US build is byte-identical.
 | `cParticleShatter_NextFrame` | Libs/SFOLib/Source/particle_5 | 0x003C1D20 | 0x0039CB70 | 0x2380 |
 | `cParticleShatter_dtor` | Libs/SFOLib/Source/particle_6 | 0x003C48F0 | 0x0039F740 | 0x11C |
 | `cParticleSystem_Clear` | Libs/SFOLib/Source/particle_4 | 0x003C8830 | 0x003A3670 | 0x220 |
+| `Iop_LoadMcUsbModules` | Libs/SFOLib/Source/libinit | 0x003CB6B0 | 0x003A64F0 | 0x50 |
+| `Iop_LoadPadSoundModules` | Libs/SFOLib/Source/libinit | 0x003CB700 | 0x003A6560 | 0xA8 |
 | `SFOLibInit_RequestEzNetConfig` | Libs/SFOLib/Source/libinit | 0x003CB840 | 0x003A6680 | 0x78 |
 | `std_vector_imp_cBoneScale_erase` | Libs/SFOLib/Source/ska | 0x003CFEC0 | 0x003AAD00 | 0x1C8 |
+| `cScriptInterpreter_RemoveFromAllGroups` | Libs/SFOLib/Source/scriptManager_2 | 0x003FF550 | 0x003D9F40 | 0xD4 |
 | `std_vector_imp_EnumField_erase` | main/scriptManager/scriptManager | 0x00408B10 | 0x003E3480 | 0x1C8 |
 | `std_vector_imp_cObjectId_erase` | Libs/SFOLib/Source/character | 0x004091E0 | 0x003E3B60 | 0x110 |
+| `cFileStreamMan_Purge` | Libs/SFOLib/Source/fstream_2 | 0x00410DC0 | 0x003EB750 | 0x19C |
+| `cSfxScheduler_ClearItemList` | Libs/SFOLib/Source/specfx | 0x004117B0 | 0x003EC130 | 0xA8 |
 | `Subtitles_SelectTrack` | Libs/SFOLib/Source/MoviePlayer | 0x0041D640 | 0x003F7FB0 | 0x20 |
 | `cMoviePlayer_ReadMpeg` | Libs/SFOLib/Source/MoviePlayer | 0x0041D690 | 0x003F8000 | 0x214 |
 | `cMoviePlayer_NextFrame` | Libs/SFOLib/Source/MoviePlayer | 0x0041D8B0 | 0x003F8220 | 0x16C |
 | `cMoviePlayer_PurgeBuffers` | Libs/SFOLib/Source/MoviePlayer_2 | 0x0041DEA0 | 0x003F8840 | 0x4D8 |
 | `MoviePlayer_AllocBuffers` | Libs/SFOLib/Source/MoviePlayer_2 | 0x0041E380 | 0x003F8D20 | 0x5DC |
+| `cMoviePlayer_dtor` | Libs/SFOLib/Source/MoviePlayer_2 | 0x0041E960 | 0x003F9300 | 0x88 |
+| `cInfoBar_SetScrolling` | Libs/SFOLib/Source/infobar | 0x0041F840 | 0x003FA1B0 | 0x30 |
 | `CharMap_Lookup` | Libs/SFOLib/Source/globalization_2 | 0x004233A0 | 0x003FD6B0 | 0x98 |
 | `nGlobalization_UnloadLevelStrings` | Libs/SFOLib/Source/globalization_2 | 0x004235C0 | 0x003FDBB0 | 0xEC |
 | `nGlobalization_LoadLevelStrings` | Libs/SFOLib/Source/globalization_2 | 0x004236B0 | 0x003FDCA0 | 0x210 |
@@ -568,24 +665,34 @@ and no PAL match is lost. The US build is byte-identical.
 | `cMemCard_DeleteFile` | Libs/SFOLib/Source/MemCard_3 | 0x00433890 | 0x0040DC80 | 0x138 |
 | `cMemCard_RenameFile` | Libs/SFOLib/Source/MemCard_3 | 0x004339D0 | 0x0040DDC0 | 0x13C |
 | `cMemCard_SaveFile` | Libs/SFOLib/Source/MemCard_3 | 0x00433CB0 | 0x0040E090 | 0x290 |
+| `cMemCard_Init` | Libs/SFOLib/Source/MemCard_3 | 0x004340E0 | 0x0040E4C0 | 0x124 |
 | `MemCard_MemCardUpdateMan` | Libs/SFOLib/Source/MemCard_5 | 0x004345D0 | 0x0040E980 | 0x160 |
 | `MemCard_MemCardRenameMan` | Libs/SFOLib/Source/MemCard_5 | 0x00434730 | 0x0040EAE0 | 0x1A0 |
 | `MemCard_MemCardWriteMan` | Libs/SFOLib/Source/MemCard_5 | 0x004348D0 | 0x0040EC80 | 0x250 |
 | `MemCard_MemCardMakeSFO` | Libs/SFOLib/Source/MemCard_5 | 0x00434B20 | 0x0040EED0 | 0xC8 |
 | `MemCard_ctor` | Libs/SFOLib/Source/MemCard_5 | 0x00434DF0 | 0x0040F190 | 0xF8 |
+| `cSubtitleFont_dtor` | Libs/SFOLib/Source/MovieSubtitles_4 | 0x00438420 | 0x00411730 | 0xA0 |
+| `cMovieSubtitles_ResetText` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x00439100 | 0x00412050 | 0x70 |
 | `cSubtitleFeed_GetLanguage` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x004391A0 | 0x004120F0 | 0x28 |
 | `cSubtitleFeed_GetEndTime` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x004391D0 | 0x00412110 | 0x28 |
 | `cSubtitleFeed_GetStartTime` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x00439200 | 0x00412130 | 0x28 |
 | `cSubtitleFeed_GetText` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x00439270 | 0x00412190 | 0x3C |
 | `cSubtitleFeed_GetNumLines` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x004392B0 | 0x004121D0 | 0x28 |
+| `cSubtitleFeed_GetDisplayFlags` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x004392E0 | 0x004121F0 | 0x28 |
+| `cMovieSubtitles_FirstFrame` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x00439320 | 0x00412220 | 0xF8 |
 | `nSubtitles_GetLanguageId` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x00439D30 | 0x00412C40 | 0xA4 |
+| `GuiCanvas_dtor` | Libs/SFOLib/Source/guiCanvas | 0x0043C780 | 0x00415F00 | 0xBC |
+| `GuiManager_dtor` | Libs/SFOLib/Source/guiManager_4 | 0x0043FE50 | 0x00419590 | 0xDC |
 | `GuiWidget_dtor` | Libs/SFOLib/Source/guiWidget_5 | 0x004460D0 | 0x0041F370 | 0x240 |
 | `GuiButtonWidget_onInput` | Libs/SFOLib/Source/guiButtonWidget | 0x00447A80 | 0x00420C90 | 0xB4 |
+| `GuiTextListWidget_FindItem_charP` | Libs/SFOLib/Source/guiTextListWidget_2 | 0x00448330 | 0x00421540 | 0xAC |
 | `GuiArrayWidget_onInput` | Libs/SFOLib/Source/guiArrayWidget_6 | 0x0044AAD0 | 0x00423CC0 | 0x748 |
 | `Vector_Insert_425630` | Libs/SFOLib/Source/guiArrayWidget_4 | 0x0044C440 | 0x00425630 | 0x4B0 |
 | `Vector_Insert_427B30` | Libs/SFOLib/Source/guiTextArrayWidget_2 | 0x0044E920 | 0x00427B30 | 0x4B0 |
 | `cDME_CreateLobby` | Libs/SFOLib/Source/DME_3 | 0x004502E0 | 0x00429510 | 0xC4 |
 | `cDME_SvrResponseCallback` | Libs/SFOLib/Source/DME_3 | 0x00450430 | 0x00429660 | 0x104 |
+| `cDME_Init` | Libs/SFOLib/Source/DME_7 | 0x00451E10 | 0x0042AF00 | 0xBC |
+| `cDME_ExitGame` | Libs/SFOLib/Source/DME_7 | 0x00452130 | 0x0042B230 | 0x9C |
 | `cHeadSet_DetectAndSetupUSB` | Libs/SFOLib/Source/HeadSet | 0x0045F3C0 | 0x004384C0 | 0x2B0 |
 | `GuiMLTextWidget_Clear` | Libs/SFOLib/Source/guiMLTextWidget_3 | 0x00464A80 | 0x0043DB80 | 0x160 |
 | `GuiMLTextWidget_onRemove` | Libs/SFOLib/Source/guiMLTextWidget_3 | 0x00465130 | 0x0043E0E0 | 0xBC |
@@ -601,6 +708,7 @@ and no PAL match is lost. The US build is byte-identical.
 | `Vector_Insert_365D30` | SFOGame/Source/GuiAgentInfo_2 | 0x00478640 | 0x00365D30 | 0x4B0 |
 | `Vector_Reserve_366200` | SFOGame/Source/GuiAgentInfo_2 | 0x00478AF0 | 0x00366200 | 0x240 |
 | `std_vector_imp_cSkaSwitchValue_erase_7` | SFOGame/Source/GuiAgentInfo_8 | 0x004798F0 | 0x00367010 | 0x150 |
+| `GuiMapScreen_onAdd` | SFOGame/Source/GuiMapScreen | 0x0047A6A0 | 0x00464B70 | 0x18C |
 | `GuiFrontendCanvas_onMessage` | SFOGame/Source/gameCanvas_7 | 0x0047B2C0 | 0x00465610 | 0x1D4 |
 | `StaticInit_playerControls` | main/sinit/func_004CF9B0 | 0x004DCFA0 | 0x004CF9B0 | 0x304 |
 | `StaticInit_devices` | main/sinit/func_004D68C0 | 0x004E4440 | 0x004D68C0 | 0x94 |

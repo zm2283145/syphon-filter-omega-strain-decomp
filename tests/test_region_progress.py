@@ -151,5 +151,39 @@ class RegionMatchCreditTests(unittest.TestCase):
                          [(0x1100, "source"), (None, "absent"), (None, "absent")])
 
 
+class AbsentFunctionTests(unittest.TestCase):
+    def blocks(self):
+        kept = func("u", "kept", 0x1000, 0x10)
+        kept.region, kept.status = 0x1100, "matched"
+        gone = func("u", "gone", 0x2000, 0x20)
+        gone.status = "unplaced"
+        left = func("u", "left", 0x3000, 0x30)
+        left.status = "absent"
+        return kept, gone, left
+
+    def test_listed_functions_leave_the_region_totals(self):
+        kept, gone, left = self.blocks()
+        specific = rp.credit_region_matches([kept, gone, left], {})
+        specific -= rp.exclude_absent_functions([kept, gone, left], [("u", "gone")])
+        self.assertEqual((gone.region, gone.status), (None, rp.NOT_IN_REGION))
+        fns = [{"name": n} for n in ("kept", "gone", "left")]
+        unit = {"name": "u", "functions": fns, "measures": {"total_data": "0", "matched_data": "0"},
+                "metadata": {"progress_categories": ["main"]}}
+        us = SimpleNamespace(report={"units": [unit], "categories": [{"id": "main", "name": "main"}]})
+        report = rp.make_report(us, "SER", [kept, gone, left], {}, specific)
+        m = report["measures"]
+        self.assertEqual((m["matched_functions"], m["total_functions"], m["total_code"]), (1, 2, str(0x40)))
+        self.assertEqual([f["name"] for f in report["units"][0]["functions"]], ["kept", "left"])
+        self.assertEqual(len(unit["functions"]), 3)  # the US report is not changed
+        cats = {c["id"]: c["measures"] for c in report["categories"]}
+        self.assertEqual(cats["shared"]["total_functions"] + cats["region_specific"]["total_functions"], 2)
+
+    def test_entries_are_validated(self):
+        kept, gone, left = self.blocks()
+        for bad in ([("u", "kept")], [("u", "nosuch")], [("u", "gone"), ("u", "gone")]):
+            with self.assertRaises(SystemExit):
+                rp.exclude_absent_functions(list(self.blocks()), bad)
+
+
 if __name__ == "__main__":
     unittest.main()

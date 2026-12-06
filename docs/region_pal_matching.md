@@ -212,7 +212,9 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   `len - 12` in `v1` in the `bnez` delay slot and adds it to `file + 4` after the join),
   cGameFrontEnd_NextFrame (PAL computes `&o->s300` and `+ 4` in two instructions before
   the test), GuiCommandCenter_onAdvanceTime.
-* **No standalone PAL counterpart**: SaveAgentWidget_Prepare (inlined into StartChecks, PAL
+* **Not in the PAL executable** (`config/SCES_520.33/absent_functions.txt`, left out of the
+  PAL totals by `tools/region_progress.py`, so the PAL total is 14,343 functions = the US
+  list minus these five; see docs/region_progress.md): SaveAgentWidget_Prepare (inlined into StartChecks, PAL
   0x371590); cMemCard_FileExists (its search loop is inlined into
   cMemCard_GetClustersNeeded, PAL 0x42F738; PAL MemCard_3 runs GetFilenames 0x42F820 ->
   MakeGameDir 0x42F8B0 with no gap); GuiEndGameObjectives_dtor_void (PAL has two copies of

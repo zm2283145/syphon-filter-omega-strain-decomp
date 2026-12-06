@@ -1962,8 +1962,8 @@
    "",
    "#pragma opt_propagation off",
    "#if REGION_PAL",
-   "/* PAL first looks for the subtitle file under ZMEDIA\\ (last 12 characters of its name). */",
-   "extern \"C\" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)"
+   "static inline char* Name_410C20(void* f) { return ((SubsFile410C20*)f)->name; }",
+   "/* PAL first looks for the subtitle file under ZMEDIA\\ (last 12 characters of its name)."
   ]
  },
  {
@@ -1980,7 +1980,11 @@
   "old": [],
   "new": [
    "#if REGION_PAL",
-   "/* PAL first looks for the subtitle file under ZMEDIA\\ (last 12 characters of its name). */",
+   "static inline char* Name_410C20(void* f) { return ((SubsFile410C20*)f)->name; }",
+   "/* PAL first looks for the subtitle file under ZMEDIA\\ (last 12 characters of its name).",
+   " * Code shape (no devices): the name goes through the inline accessor (name and offset stay separate values);",
+   " * the offset is computed into a block-local temporary (the arm stays two statements until register",
+   " * allocation, so retail's `b; nop` after the arm survives); `f = 0` follows the first Open call. */",
    "extern \"C\" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)",
    "{",
    "    void* f;",
@@ -1990,17 +1994,19 @@
    "    char* e;",
    "    int len;",
    "    int off;",
+   "    unsigned char r;",
    "    self->lang = lang;",
    "    self->mode = 0;",
    "    char path[32] = \"ZMEDIA\\\\\";",
    "    char fm[0xA0];",
    "    len = strlen(((SubsFile410C20*)file)->name);",
-   "    if (len > 12) off = len - 12; else off = 0;",
-   "    Libc_Strcat(path, ((SubsFile410C20*)file)->name + off);",
+   "    if (len > 12) { int t = len - 12; off = t; } else off = 0;",
+   "    Libc_Strcat(path, Name_410C20(file) + off);",
    "    cFileMan_ctor_void(fm);",
    "    cFileMan_EncodeFilename_charP_cFileIOP_bool(fm, path, 0, 0);",
+   "    r = cFileMan_Open(fm);",
    "    f = 0;",
-   "    if (!(unsigned char)cFileMan_Open(fm)) f = fm;",
+   "    if (!r) f = fm;",
    "    else if (!(unsigned char)cFileMan_Open(file)) f = file;",
    "    if (f) {",
    "        size = cFileMan_GetSize(f);",
@@ -2047,7 +2053,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/MovieSubtitles_2.c",
-  "line": 401,
+  "line": 407,
   "before": [
    "    }",
    "    }",
@@ -31790,18 +31796,56 @@
   ],
   "after_new": [
    "",
-   "extern \"C\" void cGameFrontEnd_NextFrame(ObjCBB30* o)",
-   "{",
-   "    if (o->b28 || o->b2D) {",
-   "        unsigned long long now = cTimer_GetMillisecondTime();",
-   "        float dt;"
+   "#if REGION_PAL",
+   "/* PAL/Korean device (ladder step 2, optimisation pragma): retail forms the address of the list tail in two",
+   " * steps (`addiu v1,s3,0x300; addiu s0,v1,4`). With `#pragma opt_propagation off` the pointer local `l` below",
+   " * is not folded into `&l->p`; the pragma changes no other instruction of this function. s300 reads as an MSL",
+   " * std::list (size, tail node) whose back() is used twice. The US build is compiled without the pragma. */"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_7.c",
-  "line": 260,
+  "line": 255,
   "before": [
-   "",
+   "        Libc_Strcat(text, dots);",
+   "        func_pal_002B2360(box, std_basic_string_char_char_traits_char_c_str(&y->title), text);",
+   "    }",
+   "}",
+   "#endif",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "/* PAL/Korean device (ladder step 2, optimisation pragma): retail forms the address of the list tail in two",
+   " * steps (`addiu v1,s3,0x300; addiu s0,v1,4`). With `#pragma opt_propagation off` the pointer local `l` below",
+   " * is not folded into `&l->p`; the pragma changes no other instruction of this function. s300 reads as an MSL",
+   " * std::list (size, tail node) whose back() is used twice. The US build is compiled without the pragma. */",
+   "#pragma opt_propagation off",
+   "#endif"
+  ],
+  "after": [
+   "extern \"C\" void cGameFrontEnd_NextFrame(ObjCBB30* o)",
+   "{",
+   "    if (o->b28 || o->b2D) {",
+   "        unsigned long long now = cTimer_GetMillisecondTime();",
+   "        float dt;",
+   "        if (!o->last)"
+  ],
+  "after_new": [
+   "extern \"C\" void cGameFrontEnd_NextFrame(ObjCBB30* o)",
+   "{",
+   "    if (o->b28 || o->b2D) {",
+   "        unsigned long long now = cTimer_GetMillisecondTime();",
+   "        float dt;",
+   "#if REGION_PAL"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/gameFrontEnd_7.c",
+  "line": 267,
+  "before": [
+   "#endif",
    "extern \"C\" void cGameFrontEnd_NextFrame(ObjCBB30* o)",
    "{",
    "    if (o->b28 || o->b2D) {",
@@ -31834,7 +31878,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_7.c",
-  "line": 273,
+  "line": 280,
   "before": [
    "            o->last = now - 100;",
    "        dt = _f_ulltof(now - o->last) / 1000.0f;",
@@ -31847,8 +31891,10 @@
   "new": [
    "#if REGION_PAL",
    "            if (o->f258 && o->f2FC) {",
-   "                pp = &o->s300.p;",
-   "                if (o->s300.p->b30) {",
+   "                PalSubBB30* h = o->s300.p;",
+   "                ObjCBB30::PalS300BB30* l = &o->s300;",
+   "                pp = &l->p;",
+   "                if (h->b30) {",
    "                    char text[256];",
    "                    char dots[4];",
    "                    PalYBB30* y;",
@@ -31883,7 +31929,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_7.c",
-  "line": 410,
+  "line": 419,
   "before": [
    "    memset(&info->app, 0, sizeof(App_BD40));",
    "    CopyApp(&info->app, &a->app);",
@@ -35398,7 +35444,82 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 214,
+  "line": 39,
+  "before": [
+   " * - `i < sh + 1` in DivTime: retail keeps the shift count in a register (li v1,30; sllv; dsllv) and computes",
+   " *   sh + 1 into it once before the loop (addiu v1,v1,1; slt i,v1). b38 calls __udivdi3 for a 64-bit / 100, so",
+   " *   the shift/subtract loop is hand-written in the original and `sh + 1` iterations is its literal bound",
+   " *   (`i <= sh` compiles to different code). Judged original, not a device.",
+   " * - GCC-style asm for the VU0 identity-matrix store (sqc2/qmfc2/pcpyud/pexcw).",
+   " * Removed earlier: the Metrowerks asm register tie (`move a2, i / move a3, r`) with its merged VPTicks inline, and"
+  ],
+  "old": [
+   " * `#pragma opt_rotateloops off`. No register-tying asm remains."
+  ],
+  "new": [
+   " * `#pragma opt_rotateloops off`. No register-tying asm remains in the US build.",
+   " * PAL only (SCES_520.33, #if REGION_PAL): ONE FIXED REGISTER (ladder step 4). The PAL-only local `box` is",
+   " * initialised through `int none = -2; asm { move v0, none } int box = none;`. The asm statement emits no",
+   " * instruction; it ties the temporary `none` to $v0, so the copy into the callee-saved `box` cannot be",
+   " * coalesced and the compiler emits retail's `addiu v0,zero,-2 ... daddu s4,v0` (the Korean build has the same",
+   " * pair). Why: mwcc emits every constant assignment as temporary + move and the allocator coalesces the move",
+   " * unless temporary and target interfere; about 135 natural forms (types, casts, inline/enum/struct sources,",
+   " * chained and dead assignments, shared constants, function-level optimisation pragmas) all coalesce."
+  ],
+  "after": [
+   " *",
+   " * Integration: the message destructors (cStartLevelMsg 0x169210 and cPauseMusicMsg 0x169270, owned by machine_9;",
+   " * cNextFrameMsg 0x133900, owned elsewhere) are user-declared weak and placed in .dtors_drop, so only NextFrame lands",
+   " * in .text; the calls resolve to the retail routines through config/extra.ld. The unit owns the 24-byte switch table",
+   " * at 0x0049C500 (its .rodata). All other data stays extern.",
+   " */#pragma cplusplus on"
+  ],
+  "after_new": [
+   " *",
+   " * Integration: the message destructors (cStartLevelMsg 0x169210 and cPauseMusicMsg 0x169270, owned by machine_9;",
+   " * cNextFrameMsg 0x133900, owned elsewhere) are user-declared weak and placed in .dtors_drop, so only NextFrame lands",
+   " * in .text; the calls resolve to the retail routines through config/extra.ld. The unit owns the 24-byte switch table",
+   " * at 0x0049C500 (its .rodata). All other data stays extern.",
+   " */#pragma cplusplus on"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 94,
+  "before": [
+   "struct tServer { char pad[0x10]; int port; char pad14[0xC]; };",
+   "struct cString { char pad[0x10]; };",
+   "struct tRECT { float x0, y0, x1, y1; };",
+   "struct Viewport { tRECT win; char pad10[0xF0 - 0x10]; int ominz; int pminz; float omaxz; float pmaxz; float fov; unsigned char isOrtho; unsigned char isOnScreen; unsigned char isDirty; char pad107[0x110 - 0x107]; };",
+   "struct XLibT { char pad[0x1F0]; Viewport vp[8]; char padA70[0xA80 - 0xA70]; __int128 view[16][4]; };",
+   "// Only the proven retail frontend pointer is exposed; prefix remains opaque."
+  ],
+  "old": [
+   "struct GameSystemInterface { char opaque[0xB4]; FrontEnd* mFrontEnd; };"
+  ],
+  "new": [
+   "struct GameSystemInterface { char opaque[REGION_SEL(0xB4, 0xBC)]; FrontEnd* mFrontEnd; }; /* PAL: the front end pointer sits 8 bytes later */"
+  ],
+  "after": [
+   "struct cMachine {",
+   "    unsigned char NextFrame();",
+   "    char pad0[0x2C];",
+   "    char mConsole[0x250 - 0x2C];",
+   "    unsigned char mVideoMode;   /* 0x250 */",
+   "    int mScrResX;               /* 0x254 */"
+  ],
+  "after_new": [
+   "struct cMachine {",
+   "    unsigned char NextFrame();",
+   "    char pad0[0x2C];",
+   "    char mConsole[0x250 - 0x2C];",
+   "    unsigned char mVideoMode;   /* 0x250 */",
+   "    int mScrResX;               /* 0x254 */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 221,
   "before": [
    "void cHeadSet_NextFrame(int);",
    "unsigned char cGameFrontEnd_PopMessageBox(FrontEnd*, int);",
@@ -35432,7 +35553,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 332,
+  "line": 339,
   "before": [
    "static inline bool B2() { return g_IsMultiplayer ? D_005721C0 : true; }",
    "static inline unsigned short R1() { if (D_005723B0 == 1) return 0x668; return 0x667; }",
@@ -35491,7 +35612,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 367,
+  "line": 374,
   "before": [
    " * The quit-message getter is held in the function-pointer local `pf`, declared before `fe`: the callee",
    " * address is then a low-numbered virtual register, removed by the colourer's first simplify scan before",
@@ -35525,7 +35646,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 548,
+  "line": 555,
   "before": [
    "                GuiCanvas_ProcessInput_void(Gui_Canvas());",
    "                Gui_Canvas()->NextFrame(fstep);",
@@ -35537,9 +35658,12 @@
   "old": [],
   "new": [
    "#if REGION_PAL",
-   "                /* PAL near miss (2 words): retail initialises this local through a temporary and a",
-   "                 * copy (`addiu v0,zero,-2 ... daddu s4,v0`); every int form compiles to one addiu. */",
-   "                int box = -2;",
+   "                /* Retail initialises this local through a temporary and a copy (`addiu v0,zero,-2 ...",
+   "                 * daddu s4,v0`). FIXED REGISTER (see the file header): the asm emits nothing and ties",
+   "                 * `none` to $v0 so that the copy survives register allocation. */",
+   "                int none = -2;",
+   "                asm { move v0, none }",
+   "                int box = none;",
    "#endif"
   ],
   "after": [
@@ -35561,7 +35685,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 568,
+  "line": 578,
   "before": [
    "                        }",
    "                        gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C490);",
@@ -35603,7 +35727,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 589,
+  "line": 599,
   "before": [
    "                            cString title;",
    "                            cString message;",
@@ -35637,7 +35761,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 595,
+  "line": 605,
   "before": [
    "                                cGameFrontEnd_PushMessageBox(g_Game.mFrontEnd, 2, std_basic_string_char_char_traits_char_c_str(&title), m, 0, 0 REGION_PAL_ARG(0));",
    "                            }",
@@ -35669,7 +35793,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 658,
+  "line": 668,
   "before": [
    "        }",
    "    }",
@@ -37005,6 +37129,223 @@
   "after_new": [
    "    return sce_call_rpc(&D_00504080, p, 1);",
    "}"
+  ]
+ },
+ {
+  "file": "src/lib/func_0027C7B8.c",
+  "line": 99,
+  "before": [
+   "        sceNetcnfifLoadEntry(path, 0, e->name, dst);",
+   "        while (sceNetcnfifSync(block))",
+   "            ;",
+   "        sceNetcnfifGetResult(&res);",
+   "        if (res.result < 0)",
+   "            { Libc_Free(list1); Libc_Free(list2); return -1; }"
+  ],
+  "old": [],
+  "new": [
+   "#ifdef SFO_PAL",
+   "        /* PAL (netcnfif built with ee-gcc 2.96): the original compares in an if/else on the mode with the",
+   "           match bookkeeping written in both arms; cross-jumping merges the two tails into the code the",
+   "           conditional-expression form gives, but the register allocator has seen `match` referenced in",
+   "           both arms (11 references), so `match` and `path` keep registers and `mode`/`found` live in the",
+   "           frame, as in the PAL executable. No device. */",
+   "        if (mode == 1) {",
+   "            if (strcmp(found + 8, dst) == 0) {",
+   "                if (match != 0) {",
+   "                    Libc_Free(list1);",
+   "                    Libc_Free(list2);",
+   "                    return -12;",
+   "                }",
+   "                match = e;",
+   "            }",
+   "        } else {",
+   "            if (strcmp(found + 8, dst + 0x100) == 0) {",
+   "                if (match != 0) {",
+   "                    Libc_Free(list1);",
+   "                    Libc_Free(list2);",
+   "                    return -12;",
+   "                }",
+   "                match = e;",
+   "            }",
+   "        }",
+   "#else"
+  ],
+  "after": [
+   "        if ((mode == 1 ? strcmp(found + 8, dst) : strcmp(found + 8, dst + 0x100)) == 0) {",
+   "            if (match != 0) {",
+   "                Libc_Free(list1);",
+   "                Libc_Free(list2);",
+   "                return -12;",
+   "            }"
+  ],
+  "after_new": [
+   "        if ((mode == 1 ? strcmp(found + 8, dst) : strcmp(found + 8, dst + 0x100)) == 0) {",
+   "            if (match != 0) {",
+   "                Libc_Free(list1);",
+   "                Libc_Free(list2);",
+   "                return -12;",
+   "            }"
+  ]
+ },
+ {
+  "file": "src/lib/func_0027C7B8.c",
+  "line": 133,
+  "before": [
+   "                Libc_Free(list1);",
+   "                Libc_Free(list2);",
+   "                return -12;",
+   "            }",
+   "            match = e;",
+   "        }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    }",
+   "    if (match == 0)",
+   "        { Libc_Free(list1); Libc_Free(list2); return -8; }",
+   "    FlushCache(0);",
+   "    /* do-while(0) nesting raises match's loop-weighted ref count so global",
+   "       alloc spills found instead of match, as in retail */"
+  ],
+  "after_new": [
+   "    }",
+   "    if (match == 0)",
+   "        { Libc_Free(list1); Libc_Free(list2); return -8; }",
+   "    FlushCache(0);",
+   "#ifndef SFO_PAL",
+   "    /* do-while(0) nesting raises match's loop-weighted ref count so global"
+  ]
+ },
+ {
+  "file": "src/lib/func_0027C7B8.c",
+  "line": 138,
+  "before": [
+   "        }",
+   "#endif",
+   "    }",
+   "    if (match == 0)",
+   "        { Libc_Free(list1); Libc_Free(list2); return -8; }",
+   "    FlushCache(0);"
+  ],
+  "old": [],
+  "new": [
+   "#ifndef SFO_PAL"
+  ],
+  "after": [
+   "    /* do-while(0) nesting raises match's loop-weighted ref count so global",
+   "       alloc spills found instead of match, as in retail */",
+   "    do { do {",
+   "    sceNetcnfifLoadEntry(path, 0, match->name, dst);",
+   "    } while (0); } while (0);",
+   "    while (sceNetcnfifSync(block))"
+  ],
+  "after_new": [
+   "    /* do-while(0) nesting raises match's loop-weighted ref count so global",
+   "       alloc spills found instead of match, as in retail */",
+   "    do { do {",
+   "#endif",
+   "    sceNetcnfifLoadEntry(path, 0, match->name, dst);",
+   "#ifndef SFO_PAL"
+  ]
+ },
+ {
+  "file": "src/lib/func_0027C7B8.c",
+  "line": 142,
+  "before": [
+   "        { Libc_Free(list1); Libc_Free(list2); return -8; }",
+   "    FlushCache(0);",
+   "#ifndef SFO_PAL",
+   "    /* do-while(0) nesting raises match's loop-weighted ref count so global",
+   "       alloc spills found instead of match, as in retail */",
+   "    do { do {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    sceNetcnfifLoadEntry(path, 0, match->name, dst);",
+   "    } while (0); } while (0);",
+   "    while (sceNetcnfifSync(block))",
+   "        ;",
+   "    sceNetcnfifGetResult(&res);",
+   "    if (res.result < 0)"
+  ],
+  "after_new": [
+   "    sceNetcnfifLoadEntry(path, 0, match->name, dst);",
+   "#ifndef SFO_PAL",
+   "    } while (0); } while (0);",
+   "#endif",
+   "    while (sceNetcnfifSync(block))",
+   "        ;"
+  ]
+ },
+ {
+  "file": "src/lib/func_0027C7B8.c",
+  "line": 144,
+  "before": [
+   "#ifndef SFO_PAL",
+   "    /* do-while(0) nesting raises match's loop-weighted ref count so global",
+   "       alloc spills found instead of match, as in retail */",
+   "    do { do {",
+   "#endif",
+   "    sceNetcnfifLoadEntry(path, 0, match->name, dst);"
+  ],
+  "old": [],
+  "new": [
+   "#ifndef SFO_PAL"
+  ],
+  "after": [
+   "    } while (0); } while (0);",
+   "    while (sceNetcnfifSync(block))",
+   "        ;",
+   "    sceNetcnfifGetResult(&res);",
+   "    if (res.result < 0)",
+   "        { Libc_Free(list1); Libc_Free(list2); return -1; }"
+  ],
+  "after_new": [
+   "    } while (0); } while (0);",
+   "#endif",
+   "    while (sceNetcnfifSync(block))",
+   "        ;",
+   "    sceNetcnfifGetResult(&res);",
+   "    if (res.result < 0)"
+  ]
+ },
+ {
+  "file": "src/lib/func_0027C7B8.c",
+  "line": 146,
+  "before": [
+   "       alloc spills found instead of match, as in retail */",
+   "    do { do {",
+   "#endif",
+   "    sceNetcnfifLoadEntry(path, 0, match->name, dst);",
+   "#ifndef SFO_PAL",
+   "    } while (0); } while (0);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    while (sceNetcnfifSync(block))",
+   "        ;",
+   "    sceNetcnfifGetResult(&res);",
+   "    if (res.result < 0)",
+   "        { Libc_Free(list1); Libc_Free(list2); return -1; }",
+   "    Libc_Free(list1);"
+  ],
+  "after_new": [
+   "    while (sceNetcnfifSync(block))",
+   "        ;",
+   "    sceNetcnfifGetResult(&res);",
+   "    if (res.result < 0)",
+   "        { Libc_Free(list1); Libc_Free(list2); return -1; }",
+   "    Libc_Free(list1);"
   ]
  },
  {

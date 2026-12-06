@@ -41616,9 +41616,43 @@
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_7.c",
-  "line": 260,
+  "line": 255,
   "before": [
-   "",
+   "        Libc_Strcat(text, dots);",
+   "        func_pal_002B2360(box, std_basic_string_char_char_traits_char_c_str(&y->title), text);",
+   "    }",
+   "}",
+   "#endif",
+   ""
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "/* PAL/Korean device (ladder step 2, optimisation pragma): retail forms the address of the list tail in two",
+   " * steps (`addiu v1,s3,0x300; addiu s0,v1,4`). With `#pragma opt_propagation off` the pointer local `l` below",
+   " * is not folded into `&l->p`; the pragma changes no other instruction of this function. s300 reads as an MSL",
+   " * std::list (size, tail node) whose back() is used twice. The US build is compiled without the pragma. */",
+   "#pragma opt_propagation off",
+   "#endif"
+  ],
+  "after_new": [
+   "/* PAL/Korean device (ladder step 2, optimisation pragma): retail forms the address of the list tail in two",
+   " * steps (`addiu v1,s3,0x300; addiu s0,v1,4`). With `#pragma opt_propagation off` the pointer local `l` below",
+   " * is not folded into `&l->p`; the pragma changes no other instruction of this function. s300 reads as an MSL",
+   " * std::list (size, tail node) whose back() is used twice. The US build is compiled without the pragma. */",
+   "#pragma opt_propagation off",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/gameFrontEnd_7.c",
+  "line": 267,
+  "before": [
+   "#endif",
    "extern \"C\" void cGameFrontEnd_NextFrame(ObjCBB30* o)",
    "{",
    "    if (o->b28 || o->b2D) {",
@@ -41650,7 +41684,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_7.c",
-  "line": 273,
+  "line": 280,
   "before": [
    "            o->last = now - 100;",
    "        dt = _f_ulltof(now - o->last) / 1000.0f;",
@@ -41667,24 +41701,24 @@
   ],
   "after": [
    "            if (o->f258 && o->f2FC) {",
-   "                pp = &o->s300.p;",
-   "                if (o->s300.p->b30) {",
-   "                    char text[256];",
-   "                    char dots[4];",
-   "                    PalYBB30* y;"
+   "                PalSubBB30* h = o->s300.p;",
+   "                ObjCBB30::PalS300BB30* l = &o->s300;",
+   "                pp = &l->p;",
+   "                if (h->b30) {",
+   "                    char text[256];"
   ],
   "after_new": [
    "            if (o->f258 && o->f2FC) {",
-   "                pp = &o->s300.p;",
-   "                if (o->s300.p->b30) {",
-   "                    char text[256];",
-   "                    char dots[4];",
-   "                    PalYBB30* y;"
+   "                PalSubBB30* h = o->s300.p;",
+   "                ObjCBB30::PalS300BB30* l = &o->s300;",
+   "                pp = &l->p;",
+   "                if (h->b30) {",
+   "                    char text[256];"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameFrontEnd_7.c",
-  "line": 410,
+  "line": 419,
   "before": [
    "    memset(&info->app, 0, sizeof(App_BD40));",
    "    CopyApp(&info->app, &a->app);",
@@ -49654,7 +49688,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 214,
+  "line": 221,
   "before": [
    "void cHeadSet_NextFrame(int);",
    "unsigned char cGameFrontEnd_PopMessageBox(FrontEnd*, int);",
@@ -49688,7 +49722,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 367,
+  "line": 374,
   "before": [
    " * The quit-message getter is held in the function-pointer local `pf`, declared before `fe`: the callee",
    " * address is then a low-numbered virtual register, removed by the colourer's first simplify scan before",
@@ -49722,7 +49756,7 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 589,
+  "line": 599,
   "before": [
    "                            cString title;",
    "                            cString message;",

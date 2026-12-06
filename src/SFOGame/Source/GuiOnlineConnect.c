@@ -451,7 +451,11 @@ void GuiOnlineConnect_ShowGroup(S_0029D120* self, int a);
 #define GuiOnlineConnect_ShowGroup(a0, a1) (GuiOnlineConnect_ShowGroup((S_0029CBB0 *)(a0), (unsigned char)(a1))) /* merge_units */
 
 void SFOLobby_ConfigScreenExit(void* g);
+#if REGION_PAL
+int SFOLobby_GetErrorDetails(void* g, int a); /* PAL keeps the full register and narrows it at the first test */
+#else
 unsigned char SFOLobby_GetErrorDetails(void* g, int a);
+#endif
 void cGameFrontEnd_LobbyDestroy(void* ui, int a);
 #if 0 /* merge_units */
 char* GuiLobbyScreen_GetLobbyString(S_0029D120* self, int a, int b, int c, int d, int e);
@@ -474,6 +478,224 @@ int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, S_0029D120* 
 #define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (int)(a3), (int)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 }
+#if REGION_PAL
+/* PAL: wait box, network interface enumeration (hardware names), per-entry text and state. */
+struct PStr_0029D120;
+struct PV_0029D120;
+struct PMC_0029D120;
+extern "C" {
+extern char D_pal_004B1EC8[]; /* "MC_ALERT" */
+extern char D_pal_004B1ED8[]; /* "MC_NOREMOVECHK" */
+extern char D_pal_004B1EE8[]; /* "%s/%s" */
+extern char D_pal_004B1EF0[]; /* "%d) " */
+extern char D_pal_004B1EF8[];
+extern char D_pal_004B1F08[]; /* "aolnet" */
+extern char D_pal_004B1F10[]; /* ".userid." */
+extern char D_pal_0050D800[];
+extern PMC_0029D120* D_pal_00565970;
+extern char g_MemCard[];
+char* nGlobalization_GetString_charP(char*);
+void std_vector_deleter_cString_clear(void*);
+void std_vector_cString_ctor(void*);
+void std_vector_imp_cString_insert(void*, void*, int, const void*);
+int sceLibnetInitialize(void*, int, int, int);
+int sceLibnetRegisterHandler(void*, void*);
+int sceInetGetInterfaceList(void*, void*, int*, int);
+int sceInetInterfaceControl(void*, void*, int, int, void*, int);
+int sceLibnetTerminate(void*);
+int sprintf(char*, const char*, ...);
+void std_basic_string_char_char_traits_char_assign_basicstringR(void*, const void*);
+int String_CompareNoCase(const char*, const char*);
+char* Libc_Strcpy(char*, const char*);
+void func_pal_00129630(char*);
+unsigned int strlen(const char*);
+int Libc_Strncmp(const char*, const char*, unsigned int);
+char* strstr(const char*, const char*);
+void cMemCard_FullCheck(void*);
+void cGameFrontEnd_PopMessageBox(void*, int);
+void FrontEnd_StartSplashThread(void*);
+void FrontEnd_StopSplashThread(void*);
+}
+#define PUSHBOX(a, b, c, d, e, f, g) cGameFrontEnd_PushMessageBox(a, b, c, d, e, f)
+#define SCTOR(s, c) std_basic_string_char_char_traits_char_ctor_charP(s, c)
+#define SCSTR(s) std_basic_string_char_char_traits_char_c_str(s)
+#define SAPP(d, s) std_basic_string_char_char_traits_char_append_basicstringR((Str_0029CBB0*)(d), (Str_0029CBB0*)(s))
+#define SU8(s) globalization_Utf8ToLocal_String((Str_0029CBB0*)(s))
+#define SASG(d, s) std_basic_string_char_char_traits_char_assign_basicstringR(d, s)
+struct PStr_0029D120 {
+    int v[3];
+    PStr_0029D120() { int* q = (int*)this; q[0] = 0; q[1] = 0; q[2] = 0; }
+    PStr_0029D120(const char* s) { SCTOR(this, s); }
+    ~PStr_0029D120() { String_Dtor(this, 0); }
+    PStr_0029D120& operator=(const PStr_0029D120& o) { SASG(this, &o); return *this; }
+    PStr_0029D120& operator+=(const PStr_0029D120& o) { SAPP(this, &o); return *this; }
+    char* c_str() { return SCSTR(this); }
+};
+struct PV_0029D120 {
+    int a; int count; PStr_0029D120* data; unsigned char own;
+    PV_0029D120() { std_vector_cString_ctor(this); own = 1; }
+    ~PV_0029D120() { std_vector_deleter_cString_dtor(this, 0); }
+    struct It { PStr_0029D120* p; It(PStr_0029D120* q) : p(q) {} It operator+(int n) const { return It(p + n); } };
+    void push_back(const PStr_0029D120& s) { std_vector_imp_cString_insert(this, (It(data) + count).p, 1, &s); }
+    int size() { return count; }
+    PStr_0029D120& operator[](unsigned int i) { return data[i]; }
+    void clear() { std_vector_deleter_cString_clear(this); }
+};
+struct PE_0029D120 { unsigned char b0; char pad1[0xB]; int fC; char pad10[0x44]; char name54[0x40]; char name94[0xC00 - 0x94]; char fC00[0x100]; };
+struct PS_0029D120 {
+    char pad0[0x88]; int f88; char pad8C[8]; unsigned char b94; char pad95[3]; PV_0029D120 v98; char fA8[4]; int fAC; char padB0[0x14];
+    char fC4[0x1C]; char fE0[0x1C]; L_0029D120* pFC; char pad100[0x3C]; int f13C;
+};
+struct PFE_0029D120 { char pad[0x310]; unsigned char b310; };
+struct PMC_0029D120 { char pad[0x59D]; unsigned char b59D; };
+enum PIcon_0029D120 { PI0, PI1, PI2 };
+extern "C" void GuiOnlineConnect_ListConfigs(PS_0029D120* self)
+{
+    void* g = cDME_GetLobby();
+    if (!g)
+        return;
+    PStr_0029D120 title(nGlobalization_GetString_charP(D_pal_004B1EC8));
+    PStr_0029D120 msg(nGlobalization_GetString_charP(D_pal_004B1ED8));
+    self->f13C = PUSHBOX(D_004FFC04, 0, title.c_str(), msg.c_str(), 0, 0, 0);
+    self->v98.clear();
+    PV_0029D120 ifaces;
+    char cd[0x40];
+    if (sceLibnetInitialize(cd, 0x800, 0x2000, 0x20) == 0) {
+        if (sceLibnetRegisterHandler(cd, D_pal_0050D800) >= 0) {
+            int list[16];
+            int n = sceInetGetInterfaceList(cd, D_pal_0050D800, list, 16);
+            if (n > 0) {
+                for (int i = 0; i < n; i++) {
+                    char vendor[0x78] = {0};
+                    char product[0x78] = {0};
+                    if (sceInetInterfaceControl(cd, D_pal_0050D800, list[i], 2, vendor, 0x78) == 0 &&
+                        sceInetInterfaceControl(cd, D_pal_0050D800, list[i], 3, product, 0x78) == 0) {
+                        char path[0x100];
+                        sprintf(path, D_pal_004B1EE8, vendor, product);
+                        ifaces.push_back(PStr_0029D120(path));
+                    }
+                }
+            }
+        }
+        sceLibnetTerminate(cd);
+    }
+    if (SFOLobby_ConfigScreenStart(g, (void*)cGameFrontEnd_LobbyCallback, self->fA8, self->fC4, self->fE0)) {
+        int sel;
+        int i;
+        self->b94 = 1;
+        self->f88 = 5;
+        GuiTextListWidget_Clear(self->pFC);
+        sel = -1;
+        for (i = 0; i < self->fAC; i++) {
+            PE_0029D120* e = (PE_0029D120*)SFOLobbyList_GetSlot(self->fA8, i);
+            PStr_0029D120 text;
+            bool special = false;
+            char num[8];
+            int state;
+            sprintf(num, D_pal_004B1EF0, i + 1);
+            text = PStr_0029D120(num);
+            PStr_0029D120 hw;
+            if (e->fC == -8 || (e->name54[0] == 0 && e->name94[0] == 0)) {
+                text += PStr_0029D120(nGlobalization_GetString_charP(D_pal_004B1EF8));
+                special = true;
+            } else {
+                text += PStr_0029D120(e->name54);
+                bool found = false;
+                if (ifaces.size() != 0) {
+                    for (int j = 0; j < ifaces.size(); j++) {
+                        if (String_CompareNoCase(e->name94, ifaces[j].c_str()) == 0) {
+                            found = true;
+                            break;
+                        }
+                    }
+                } else {
+                    found = true;
+                }
+                if (!found)
+                    e->fC = -1;
+                hw = PStr_0029D120(e->name94);
+            }
+            SU8(&hw);
+            SU8(&text);
+            self->v98.push_back(hw);
+            if (e->fC >= 0) {
+                char tmp[0x100];
+                Libc_Strcpy(tmp, e->fC00);
+                func_pal_00129630(tmp);
+                const char* k1 = "aolnet";
+                const char* k2 = ".userid.";
+                if (Libc_Strncmp(tmp, k1, strlen(k1)) == 0 && strstr(tmp, k2))
+                    e->fC = -1;
+            }
+            state = special ? PI2 : (e->fC >= 0 ? PI0 : PI1);
+            GuiTextListWidget_AddItem(self->pFC, text.c_str(), i, state);
+            if (e->b0)
+                sel = i;
+        }
+        if (sel != -1)
+            GuiArrayWidget_SetSelected(self->pFC, 0, sel);
+        GuiOnlineConnect_ShowGroup(self, 0);
+    } else {
+        int err = SFOLobby_GetErrorDetails(g, 0);
+        SFOLobby_ConfigScreenExit(g);
+        cGameFrontEnd_LobbyDestroy(D_004FFC04, 1);
+        self->b94 = 0;
+        cMemCard_FullCheck(g_MemCard);
+        bool shown = false;
+        if (!D_pal_00565970->b59D) {
+            self->f88 = 4;
+            PStr_0029D120 t(nGlobalization_GetString_charP(D_pal_004B1EC8));
+            PStr_0029D120 m(GuiLobbyScreen_GetLobbyString(self, 0x92, 0, 0, 0, 0));
+            PUSHBOX(D_004FFC04, 2, t.c_str(), m.c_str(), self, 0, 0);
+            shown = true;
+        }
+        if ((unsigned char)shown == 0) {
+            unsigned char r = err;
+            if (r == 0x2F || r == 0x31 || r == 0x30) {
+                self->f88 = 3;
+                cGameFrontEnd_LobbyDestroy(D_004FFC04, 1);
+                PStr_0029D120 a(GuiLobbyScreen_GetLobbyString(self, 6, 0, 0, 0, 0));
+                if (r == 0x30) {
+                    PFE_0029D120* fe = (PFE_0029D120*)D_004FFC04;
+                    unsigned char was = fe->b310;
+                    if (was)
+                        FrontEnd_StopSplashThread(fe);
+                    if (was)
+                        FrontEnd_StartSplashThread(D_004FFC04);
+                }
+                PStr_0029D120 b;
+                switch (r) {
+                case 0x2F:
+                    a = PStr_0029D120(GuiLobbyScreen_GetLobbyString(self, 0x9B, 0, 0, 0, 0));
+                    nGlobalization_GetString_charP(D_pal_004B1EC8);
+                    b = PStr_0029D120(GuiLobbyScreen_GetLobbyString(self, 0x8F, 0, 0, 0, 0));
+                    break;
+                case 0x31:
+                    a = PStr_0029D120(nGlobalization_GetString_charP(D_pal_004B1EC8));
+                    b = PStr_0029D120(GuiLobbyScreen_GetLobbyString(self, 0x83, 0, 0, 0, 0));
+                    break;
+                case 0x30:
+                    b = PStr_0029D120(GuiLobbyScreen_GetLobbyString(self, 8, 0, 0, 0, 0));
+                    break;
+                }
+                PUSHBOX(D_004FFC04, 5, a.c_str(), b.c_str(), self, 0, 0);
+            } else {
+                self->f88 = 4;
+                PStr_0029D120 t(nGlobalization_GetString_charP(D_pal_004B1EC8));
+                PStr_0029D120 m(GuiLobbyScreen_GetLobbyString(self, 0x84, 0, 0, 0, 0));
+                PUSHBOX(D_004FFC04, 2, t.c_str(), m.c_str(), self, 0, 0);
+            }
+        }
+    }
+    cGameFrontEnd_PopMessageBox(D_004FFC04, self->f13C);
+}
+#undef PUSHBOX
+#undef SCTOR
+#undef SCSTR
+#undef SAPP
+#undef SU8
+#undef SASG
+#else
 extern "C" void GuiOnlineConnect_ListConfigs(S_0029D120* self)
 {
     void* g = cDME_GetLobby();
@@ -521,6 +743,7 @@ extern "C" void GuiOnlineConnect_ListConfigs(S_0029D120* self)
         }
     }
 }
+#endif
 #undef D_004FFC04 /* merge_units */
 #undef SFOLobbyList_GetSlot /* merge_units */
 #undef GuiOnlineConnect_ShowGroup /* merge_units */

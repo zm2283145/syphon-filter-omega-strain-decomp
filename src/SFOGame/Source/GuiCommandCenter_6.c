@@ -594,10 +594,16 @@ int n;
 int i;
     unsigned char st;
     GuiCommandCenter_UpdateBackground(self);
+#if REGION_PAL
+    /* PAL: the base class update runs last, after the highlight block (US: first, with an early return). */
+    st = self->state;
+    if (st == 1 || (unsigned int)(st - 3) <= 1 || st == 5) {
+#else
     GuiLobbyScreen_onAdvanceTime(self, dt);
     st = self->state;
     if (!(st == 1 || (unsigned int)(st - 3) <= 1 || st == 5))
         return;
+#endif
     self->f1B0 += 33.333332f * dt;
     self->f1B0 = Libc_Fmodf(self->f1B0, (*(float*)dat_004AA1F8));
     InterpolateColor_tRGBAR_tRGBAR_float(Fabs_00296660(1.0f - 2.0f * self->f1B0 / (*(float*)dat_004AA1F8)), &col, &D_00587B90, &D_00587B80);
@@ -673,6 +679,10 @@ int i;
             }
         }
     }
+#if REGION_PAL
+    }
+    GuiLobbyScreen_onAdvanceTime(self, dt);
+#endif
 }
 #undef g_Game /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */

@@ -50,7 +50,13 @@ static inline void merge_flush_func_0032D040(void) {} /* merge_units */
 
 /* merge_units: begin func_0032D0D0 */
 #pragma push /* merge_units */
+/* PAL: built with strength reduction on (the US text keeps its pragma and hand-written offsets). The two
+ * special-key loops are plain indexed `for` loops that the compiler reduces itself; the widget/type/index
+ * vectors are indexed with an unsigned value (vector operator[] takes size_type), which it does not reduce. */
+#if !REGION_PAL
 #pragma opt_strength_reduction off
+#endif
+#define KB_IDX(i) REGION_SEL(i, (unsigned int)(i))
 typedef struct KbEntry {
     unsigned char key;
     char p1[5];
@@ -109,7 +115,7 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
     self->tab = &D_0052AF60[mode];
     std_vector_pod_int_resize(self->vec80, *(volatile int *)&self->count, &D_004926C0);
     for (i = 0; i < *(volatile int *)&self->count; i++)
-        self->index[i] = -1;
+        self->index[KB_IDX(i)] = -1;
     if (self->count == self->count74) {
         if (self->tab) {
             self->b9C = 0;
@@ -123,11 +129,11 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
                 j = 0;
                 if (j < n) {
                     e = t->items;
-                    key = self->types[i];
+                    key = self->types[KB_IDX(i)];
                     do {
                         if (e->key == key) {
-                            self->index[i] = j;
-                            GuiTextWidget_SetText(self->widgets[i], D_004B8CF0, 0, j);
+                            self->index[KB_IDX(i)] = j;
+                            GuiTextWidget_SetText(self->widgets[KB_IDX(i)], D_004B8CF0, 0, j);
                             break;
                         }
                         j++;
@@ -153,7 +159,7 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
         }
         GuiKeyboard_Relabel(self, 0);
 #if REGION_PAL
-        /* PAL layout hash; 3 words left: PAL emits the hoisted &sp.count (s1) after the &sp.pairs / &pr.b hoists */
+        /* PAL layout hash */
         self->hash = 1;
         {
             int i2;
@@ -177,38 +183,23 @@ void GuiKeyboard_ApplyLayout(KbSelf *self, unsigned char mode)
             {
                 int i3;
                 int k3;
-                int off3;
-                int * pc;
-                int off4;
-                i3 = 0;
-                if (i3 < self->tab->pC) {
-                    off3 = 0;
-                    do {
-                        KbPalSpecial sp;
-                        sp = *(KbPalSpecial *)((char *)self->tab->p8 + off3);
-                        pc = &sp.count;
-                        self->hash = func_pal_00332A50(self->hash, sp.id);
-                        k3 = 0;
-                        if (k3 < *pc) {
-                            off4 = 0;
-                            do {
-                                KbPalPair pr;
-                                pr = *(KbPalPair *)((char *)*(KbPalPair * volatile *)&sp.pairs + off4);
-                                self->hash = func_pal_00332A50(self->hash, pr.a);
-                                self->hash = func_pal_00332A50(self->hash, pr.b);
-                                k3++;
-                                off4 += sizeof(KbPalPair);
-                            } while (k3 < *pc);
-                        }
-                        i3++;
-                        off3 += sizeof(KbPalSpecial);
-                    } while (i3 < self->tab->pC);
+                for (i3 = 0; i3 < self->tab->pC; i3++) {
+                    KbPalSpecial sp;
+                    sp = ((KbPalSpecial *)self->tab->p8)[i3];
+                    self->hash = func_pal_00332A50(self->hash, sp.id);
+                    for (k3 = 0; k3 < sp.count; k3++) {
+                        KbPalPair pr;
+                        pr = sp.pairs[k3];
+                        self->hash = func_pal_00332A50(self->hash, pr.a);
+                        self->hash = func_pal_00332A50(self->hash, pr.b);
+                    }
                 }
             }
         }
 #endif
     }
 }
+#undef KB_IDX
 static inline void merge_flush_func_0032D0D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032D0D0 */

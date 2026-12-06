@@ -179,11 +179,11 @@ void cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int REGION_PAL_
 #define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 extern void GuiScreen_PollLobby(S_002AF040* self);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern int func_pal_0041F810(String* s);
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* dst, String* src);
 #endif
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 static inline int PollLobby_MsgId(E_002AF040* e)
 {
     return e->id == 2 ? 0x2F : 0x7F;
@@ -196,7 +196,7 @@ void GuiNetAgencyCell_PollLobby(S_002AF040* self)
     E_002AF040* e;
     L_002AF040* list;
     int n;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     char* pb;
 #endif
     if (!self->b78)
@@ -210,13 +210,13 @@ void GuiNetAgencyCell_PollLobby(S_002AF040* self)
         e = SFOLobbyList_GetSlot(list, i);
         if (e && (e->id == 2 || e->id == 6) && !e->f4) {
             e->f4 = 1;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             pb = std_basic_string_char_char_traits_char_c_str(&self->s174);
             if (!String_CompareNoCase(&e->name, pb)) {
 #else
             if (!String_CompareNoCase(&e->name, std_basic_string_char_char_traits_char_c_str(&self->s174))) {
 #endif
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 String a;
                 String b;
                                 char* pa;

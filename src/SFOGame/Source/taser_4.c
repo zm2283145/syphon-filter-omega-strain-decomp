@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00264360 */
 #pragma push /* merge_units */
 /*
@@ -37,7 +38,14 @@ extern float D_0048B178;
 extern float D_0048B1B8;
 static inline float Abs264370(float x) { float r; asm { abs.s r, x } return r; }
 static inline float Sign264370(float x) { return x > 0.0f ? 1.0f : -1.0f; }
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object (x0, count, data) and reads its data pointer through its address; the address is hoisted out of the loop. */
+typedef struct A264370 { int x0; int n; E264370* d; } A264370;
+static inline E264370** DataP264370(A264370* a) { return &a->d; }
+static inline E264370* Get264370(V264370* v, int i) { return &(*DataP264370((A264370*)&v->p[0x10]))[i]; }
+#else
 static inline E264370* Get264370(V264370* v, int i) { return &v->d[i]; }
+#endif
 static inline float Calc264370(float k, float* p, float x, int flag)
 {
     float d = k * -x;

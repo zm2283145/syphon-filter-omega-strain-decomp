@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003E0D80 */
 #pragma push /* merge_units */
 /*
@@ -35,6 +36,14 @@ typedef struct Desc_E0D90 {
 extern Vec_E0D90* D_00554F20;
 int String_CompareNoCase(const char*, const char*);
 #pragma opt_strength_reduction off
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object (x0, count, data) with an unsigned index; the address of its data pointer is hoisted out of the loop. */
+typedef struct A_E0D90 { int x0; int count; void** data; } A_E0D90;
+static inline void* AAt_E0D90(A_E0D90* a, unsigned int i) { return a->data[i]; }
+#define ARR_E0D90(e, j) ((__typeof__((e)->arr[0]))AAt_E0D90((A_E0D90*)((char*)(e) + 8), j))
+#else
+#define ARR_E0D90(e, j) ((e)->arr[j])
+#endif
 Ent_E0D90* cScriptInterpreter_findFunc_FuncDefInitP(void* self, Desc_E0D90* d) {
     char* name = d->name;
     int count = d->count;
@@ -54,7 +63,7 @@ Ent_E0D90* cScriptInterpreter_findFunc_FuncDefInitP(void* self, Desc_E0D90* d) {
             int j;
             int* p;
             for (j = 0, p = vals; j < count && ok; p++, j++) {
-                if (*p != *e->arr[j]) ok = 0;
+                if (*p != *ARR_E0D90(e, j)) ok = 0;
             }
             if (ok) return e;
         }

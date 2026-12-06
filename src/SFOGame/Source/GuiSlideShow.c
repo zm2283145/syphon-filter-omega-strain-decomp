@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00326DA0 */
 #pragma push /* merge_units */
 /*
@@ -60,6 +61,14 @@ int cAgentData_HasZeusItem(int, int, int, int);
 int cHogFile_GetBlockIndex(int, char*, int);
 int sprintf(char*, const char*, ...);
 static inline Grp6DE0* G(Menu6DE0* m, int i) { return &m->groups[i]; }
+#if REGION_KOR
+/* Korean: the group accessor takes the embedded array object (x0, count, data) with an unsigned index; the address of its data pointer is hoisted out of the loops. */
+typedef struct A6DE0 { int x0; int n; Grp6DE0* d; } A6DE0;
+static inline Grp6DE0* GAt6DE0(A6DE0* a, unsigned int i) { return &a->d[i]; }
+#define GRP6DE0(m, i) GAt6DE0((A6DE0*)(m)->list, i)
+#else
+#define GRP6DE0(m, i) G(m, i)
+#endif
 void GuiSlideShow_BuildZeusSlideShow(Menu6DE0* self, int cat, int selIdx, int selVal, int flag)
 {
     int i;
@@ -92,7 +101,7 @@ void GuiSlideShow_BuildZeusSlideShow(Menu6DE0* self, int cat, int selIdx, int se
                 sprintf(buf2, D_004B8778, cat, i + 1, j);
                 r = GuiSlideShow_AddSlide(self, i, buf, db, buf2);
                 if (r != -1) {
-                    Item6DE0* it = &G(self, i)->items[r];
+                    Item6DE0* it = &GRP6DE0(self, i)->items[r];
                     it->used = 1;
                     it->cat = cat;
                     it->idx = i;

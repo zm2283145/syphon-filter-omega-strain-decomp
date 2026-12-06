@@ -77,6 +77,14 @@ void* cLList_cEnvSettingsPtr_opIndex(char* obj, int n); /* merge_units */
 extern void cEnvMan_SetCurrent(void*, int);
 extern void cGameSystem_RemoveCamera(char*, T171*);
 }
+#if REGION_KOR
+/* Korean: the element accessor takes the embedded array object and reads its data pointer through a reference; the address of the pointer is hoisted out of the loops. */
+struct A171 { int x0; int count; T171** data; };
+static inline T171**& Items171(A171* v) { return v->data; }
+#define ITEMS171(o) Items171((A171*)&(o)->pad[0x60])
+#else
+#define ITEMS171(o) ((o)->items)
+#endif
 #define BCAST171(o, ev, mi, me) \
     if (((V171*)(o))->v25()) { \
         int i; \
@@ -89,7 +97,7 @@ extern void cGameSystem_RemoveCamera(char*, T171*);
                 mi.f24 = id; \
                 mi.f1c = 0x40; \
                 mi.b20 = 2; \
-                QueueMessage_cMessageR_cSystemP_int(&mi, (o)->items[i], 0); \
+                QueueMessage_cMessageR_cSystemP_int(&mi, ITEMS171(o)[i], 0); \
                 mi.vt = ((char*)D_004E0860); \
                 cMessage_dtor(&mi, 0); \
             } else { \
@@ -97,7 +105,7 @@ extern void cGameSystem_RemoveCamera(char*, T171*);
                 me.vt = ((char*)D_004E0860); \
                 me.f24 = -1; \
                 me.f1c = 0x40; \
-                QueueMessage_cMessageR_cSystemP_int(&me, (o)->items[i], 0); \
+                QueueMessage_cMessageR_cSystemP_int(&me, ITEMS171(o)[i], 0); \
                 me.vt = ((char*)D_004E0860); \
                 cMessage_dtor(&me, 0); \
             } \

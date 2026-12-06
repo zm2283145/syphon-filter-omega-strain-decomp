@@ -133,3 +133,6 @@ KOR_005A2D68 = 0x005A2D68; /* Korean counterpart of PAL D_pal_005908A8 (include/
 KOR_005A2D6C = 0x005A2D6C; /* Korean counterpart of PAL D_pal_005908AC (include/region_kor_names.h), from StaticInit_guiConstants */
 KOR_002A62C0 = 0x002A62C0; /* Korean counterpart of PAL func_pal_002A4650 (include/region_kor_names.h), from GuiOnlineOptions_Activate */
 KOR_002A63E0 = 0x002A63E0; /* Korean counterpart of PAL func_pal_002A4770 (include/region_kor_names.h), from GuiOnlineOptions_Activate */
+KOR_00497FC0 = 0x00497FC0; /* Korean counterpart of PAL D_pal_00492720 (include/region_kor_names.h), from GetDNASErrorStrings */
+KOR_00498050 = 0x00498050; /* Korean counterpart of PAL D_pal_004927B0 (include/region_kor_names.h), from GetDNASErrorStrings */
+D_004AABF0 = 0x004B7A60; /* Korean address of the US empty-string object D_004AABF0 as GuiOnlineConnect uses it (message-box title; four references in GuiOnlineConnect_DnasRetry and GuiOnlineConnect_Back agree; contents equal) */

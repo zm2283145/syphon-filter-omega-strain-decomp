@@ -526,6 +526,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cHotbox_HandleExit",
+   "symbol": "cHotbox_HandleExit",
+   "unit": "SFOGame/Source/hotbox_4",
+   "region_address": "0x00170A30",
+   "us_address": "0x00171ED0",
+   "size": 1184,
+   "carry_status": "absent"
+  },
+  {
    "name": "cTerrain_AddActivation",
    "symbol": "cTerrain_AddActivation",
    "unit": "SFOGame/Source/terrain_2",
@@ -1534,6 +1543,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cAirTaser_AddTension",
+   "symbol": "cAirTaser_AddTension",
+   "unit": "SFOGame/Source/taser_4",
+   "region_address": "0x00264B60",
+   "us_address": "0x00264370",
+   "size": 456,
+   "carry_status": "absent"
+  },
+  {
    "name": "cAirTaser_UpdateShot",
    "symbol": "cAirTaser_UpdateShot",
    "unit": "SFOGame/Source/taser_9",
@@ -1966,12 +1984,30 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiOnlineConnect_DnasRetry",
+   "symbol": "GuiOnlineConnect_DnasRetry",
+   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "region_address": "0x002A0620",
+   "us_address": "0x0029D390",
+   "size": 1600,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiOnlineConnect_DisplayDNASError",
    "symbol": "GuiOnlineConnect_DisplayDNASError",
    "unit": "SFOGame/Source/GuiOnlineConnect_2",
    "region_address": "0x002A0C60",
    "us_address": "0x0029D980",
    "size": 368,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiOnlineConnect_Back",
+   "symbol": "GuiOnlineConnect_Back",
+   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "region_address": "0x002A1240",
+   "us_address": "0x0029DE70",
+   "size": 648,
    "carry_status": "absent"
   },
   {
@@ -2002,6 +2038,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GetDNASErrorStrings",
+   "symbol": "GetDNASErrorStrings",
+   "unit": "SFOGame/Source/GuiOnlineConnect_2",
+   "region_address": "0x002A2E00",
+   "us_address": "0x0029F340",
+   "size": 588,
+   "carry_status": "absent"
+  },
+  {
    "name": "std_fill_n_cString_int_fill_n",
    "symbol": "std_fill_n_cString_int_fill_n",
    "unit": "Libs/SFOLib/Source/gui",
@@ -2017,6 +2062,15 @@
    "region_address": "0x002A41C0",
    "us_address": "0x004144D0",
    "size": 100,
+   "carry_status": "absent"
+  },
+  {
+   "name": "std_vector_deleter_cString_clear",
+   "symbol": "std_vector_deleter_cString_clear",
+   "unit": "Libs/SFOLib/Source/interface_manager_5",
+   "region_address": "0x002A4230",
+   "us_address": "0x00413F20",
+   "size": 124,
    "carry_status": "absent"
   },
   {
@@ -2407,6 +2461,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiNetAgencyCell_PollLobby",
+   "symbol": "GuiNetAgencyCell_PollLobby",
+   "unit": "SFOGame/Source/GuiNetAgencyCell",
+   "region_address": "0x002B9EB0",
+   "us_address": "0x002AF040",
+   "size": 416,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiNetAgencyCell_SelectAgentRemove",
    "symbol": "GuiNetAgencyCell_SelectAgentRemove",
    "unit": "SFOGame/Source/GuiNetAgencyCell",
@@ -2540,6 +2603,15 @@
    "us_address": "0x0034BD18",
    "size": 12,
    "carry_status": "unconfirmed"
+  },
+  {
+   "name": "GuiSlideShow_BuildZeusSlideShow",
+   "symbol": "GuiSlideShow_BuildZeusSlideShow",
+   "unit": "SFOGame/Source/GuiSlideShow",
+   "region_address": "0x0032DAF0",
+   "us_address": "0x00326DE0",
+   "size": 576,
+   "carry_status": "absent"
   },
   {
    "name": "GuiKeyboard_dtor_2",
@@ -4189,6 +4261,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cParticleSystem_LoadRequestedEffects",
+   "symbol": "cParticleSystem_LoadRequestedEffects",
+   "unit": "Libs/SFOLib/Source/particle_3",
+   "region_address": "0x003BCCD0",
+   "us_address": "0x00397B20",
+   "size": 556,
+   "carry_status": "absent"
+  },
+  {
    "name": "cEffectRequest_dtor",
    "symbol": "cEffectRequest_dtor",
    "unit": "Libs/SFOLib/Source/particle_3",
@@ -4378,6 +4459,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cScriptInterpreter_findFunc_FuncDefInitP",
+   "symbol": "cScriptInterpreter_findFunc_FuncDefInitP",
+   "unit": "Libs/SFOLib/Source/scriptManager_25",
+   "region_address": "0x00406420",
+   "us_address": "0x003E0D90",
+   "size": 440,
+   "carry_status": "absent"
+  },
+  {
    "name": "cScriptInterpreter_Reset",
    "symbol": "cScriptInterpreter_Reset",
    "unit": "Libs/SFOLib/Source/scriptManager_20",
@@ -4564,6 +4654,15 @@
    "region_address": "0x00431240",
    "us_address": "0x0040B830",
    "size": 240,
+   "carry_status": "absent"
+  },
+  {
+   "name": "nGobjManager_InitIDs",
+   "symbol": "nGobjManager_InitIDs",
+   "unit": "Libs/SFOLib/Source/GobjMan_4",
+   "region_address": "0x00431CE0",
+   "us_address": "0x0040C2D0",
+   "size": 388,
    "carry_status": "absent"
   },
   {
@@ -5017,6 +5116,15 @@
    "carry_status": "relocation"
   },
   {
+   "name": "cDME_Init_PreLobby",
+   "symbol": "cDME_Init_PreLobby",
+   "unit": "Libs/SFOLib/Source/DME_7",
+   "region_address": "0x00451F10",
+   "us_address": "0x0042B000",
+   "size": 176,
+   "carry_status": "absent"
+  },
+  {
    "name": "cDME_ExitGame",
    "symbol": "cDME_ExitGame",
    "unit": "Libs/SFOLib/Source/DME_7",
@@ -5221,6 +5329,15 @@
    "region_address": "0x0047A9A0",
    "us_address": "0x00464D20",
    "size": 796,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiGameCanvas_DispatchInput",
+   "symbol": "GuiGameCanvas_DispatchInput",
+   "unit": "SFOGame/Source/gameCanvas_2",
+   "region_address": "0x0047ACC0",
+   "us_address": "0x004650C0",
+   "size": 460,
    "carry_status": "absent"
   },
   {
@@ -6663,6 +6780,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 589,
- "bytes": 348492
+ "count": 602,
+ "bytes": 356104
 }

@@ -134,14 +134,26 @@ void cParticleSystem_LoadRequestedEffects(S397B20* self, int arg1)
         } else if (strcmp(e->name, D_004BC630) == 0) {
             D_0053B5B8 = id;
         }
+#if REGION_KOR
+        /* Korean: the address of the reference array pointer is taken before the loop */
+        j = 0;
+        if (0 < e->count) {
+            int*** pp = &e->refs;
+            do {
+                *(*pp)[j] = id;
+                j++;
+            } while (j < e->count);
+        }
+#else
         for (j = 0; j < e->count; j++) {
             *e->refs[j] = id;
         }
+#endif
         {
             int g[1];
             cTimerDisable_ctor(g);
             cEffectRequest_dtor(e, -1);
-            cMemMan_Deallocate(0, e, D_004BC5D0, 0x11E1);
+            cMemMan_Deallocate(0, e, D_004BC5D0, REGION_KSEL(0x11E1, 0x11E9));
             cTimerDisable_dtor(g, -1);
         }
     }
@@ -150,7 +162,7 @@ void cParticleSystem_LoadRequestedEffects(S397B20* self, int arg1)
         int g[1];
         cTimerDisable_ctor(g);
         cArray_cEffectRequestPtr_dtor(l, -1);
-        cMemMan_Deallocate(0, l, D_004BC5D0, 0x11E4);
+        cMemMan_Deallocate(0, l, D_004BC5D0, REGION_KSEL(0x11E4, 0x11EC));
         cTimerDisable_dtor(g, -1);
     }
     D_0053BB58 = 0;

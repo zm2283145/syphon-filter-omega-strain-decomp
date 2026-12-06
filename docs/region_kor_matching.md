@@ -274,7 +274,7 @@ matches, but a data relocation target differs); `mismatch`.
   * **Manifest note.** `include/region_kor_names.h` is a new file and, like `include/region.h`, is copied rather than produced
     by the hunks; the per-block pragma guards carry a block-name comment so each hunk is unique.
 
-* **Round 10 (claude-kor-2): container accessors (565 -> 589).**
+* **Round 10 (claude-kor-2): container accessors (565 -> 602).**
   * **Hoisted data-pointer address.** In about 40 functions whose PAL code equals US, the Korean code is 8 to 0x14 bytes
     longer: before a loop it computes the address of an array's data pointer (`addiu $sN, obj, off`) and reads the pointer
     through that register on every pass, where US reads `off(obj)` directly. The Korean accessor is an inline that takes
@@ -294,6 +294,17 @@ matches, but a data relocation target differs); `mismatch`.
     `cAgentData_Reset`, `cAgentData_GetRequirements`, `cInteractGOBJ_HandleMessage`, `cPathedGOBJ_HandleMessage`,
     `cNIEventBase_NumChildrenActive`, `cNIEventBase_GetFirstVUM`, `cNIEventFXTrack_Init`, `cNetMsgThrottle_NextFrame`,
     `cTerrain_AddActivation`, `cTerrain_InitializeActivation_cPopulationR` and `_cArrayP`.
+  * **Second batch.** More of the same family: `cHotbox_HandleExit`, `cAirTaser_AddTension`,
+    `cScriptInterpreter_findFunc_FuncDefInitP` and `GuiSlideShow_BuildZeusSlideShow` (C units: an accessor with an
+    `unsigned` index on the embedded array object, or one returning the address of the data pointer),
+    `cParticleSystem_LoadRequestedEffects` (pointer taken before a `do`/`while`, plus `__LINE__` +8).
+  * **Arrays cleared downwards.** `nGobjManager_InitIDs` and `cDME_Init_PreLobby` clear their arrays from the last element
+    down (`for (i = 255; i >= 0; i--)`), as `StaticInit_AgentData` and `cMemMan_Init_void` do. `cNetObj_Clear` has the
+    same loop but is still open (one register).
+  * **PAL forms.** `GuiGameCanvas_DispatchInput` (PAL quick-chat path), and the PAL forms added in b76588de:
+    `GuiNetAgencyCell_PollLobby`, `GuiOnlineConnect_Back`, `GuiOnlineConnect_DnasRetry`, `GetDNASErrorStrings`,
+    `std_vector_deleter_cString_clear`. `D_004AABF0` (an empty-string message-box title) is at 0x004B7A60 in Korean
+    (`region_symbols.txt`; four references in two functions agree, contents equal).
   * **Same family, still open** (right length, two registers swapped between the hoisted address and another temporary):
     `cBaseObjList_Purge`, `GuiMissionList_UpdateSelectList`, `cScriptInterpreter_SymbolTable_dtor`,
     `cScriptInterpreter_removeString` (also `i <= n`), `cNIEventFloatTrack_Init_cPopulationR` (one `nop`).
@@ -344,7 +355,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-589 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+602 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

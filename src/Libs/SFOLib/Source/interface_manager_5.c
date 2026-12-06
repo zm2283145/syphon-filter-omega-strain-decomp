@@ -376,7 +376,7 @@ extern void* String_Dtor(void* e, short f);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL destroys each element through the string destructor that takes -1, without a null test. */
 extern void* String_Dtor_138350(void* e, short f);
 static inline void destroy_(E413F20* p) { String_Dtor_138350(p, -1); }

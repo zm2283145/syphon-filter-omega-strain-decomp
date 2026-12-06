@@ -14,7 +14,7 @@ struct Stack_D390 { virtual void v0(); virtual void v1(); virtual void v2(); vir
 typedef struct Str_D390 { int a; int b; int c; int d; } Str_D390;
 typedef struct List_D390 { void* data; int count; char pad8[0x18]; } List_D390;
 typedef struct Fe_D390 { char pad0[0x2A]; unsigned char b2A; char pad2B[0x265 - 0x2B]; unsigned char b265; char pad266[2]; int x268; } Fe_D390;
-typedef struct O_D390 { char pad0[0x88]; int x88; char pad8c[0x94 - 0x8C]; unsigned char b94; char pad95[0xD0 - 0x95 + REGION_SEL(0, 0x10)]; List_D390 lst; char padE8[0x108 - 0xD0 - 0x20]; void* x108; char pad10c[0x11C - 0x10C + REGION_SEL(0, 8)]; int x11C; int x120; } O_D390;
+typedef struct O_D390 { char pad0[0x88]; int x88; char pad8c[0x94 - 0x8C]; unsigned char b94; char pad95[0xD0 - 0x95 + REGION_KSEL(REGION_SEL(0, 0x10), 0x10)]; List_D390 lst; char padE8[0x108 - 0xD0 - 0x20]; void* x108; char pad10c[0x11C - 0x10C + REGION_KSEL(REGION_SEL(0, 8), 8)]; int x11C; int x120; } O_D390;
 typedef struct Agent_D390 { char pad0[0x8DC]; char sub[0xC4]; int key; } Agent_D390;
 typedef struct Ent_D390 { int key; char name[4]; } Ent_D390;
 extern "C" {
@@ -53,8 +53,8 @@ char* GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_un
 void GuiOnlineConnect_Back(O_D390* o, int a);
 #endif /* merge_units */
 struct O29D; /* merge_units */
-void GuiOnlineConnect_Back(O29D* o, int show REGION_PAL_ARG(int wait)); /* merge_units */
-#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0))) /* merge_units */
+void GuiOnlineConnect_Back(O29D* o, int show REGION_PAL_ARG(int wait) REGION_KARG(int wait)); /* merge_units */
+#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 #if 0 /* merge_units */
 void GuiOnlineConnect_Advance(O_D390* o);
@@ -152,7 +152,7 @@ static inline unsigned char Find_D390(int n, List_D390* l, bool any)
     }
     return ok;
 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: lobby entry names are localised (func_pal_0041F810) before comparing, the failure texts use
  * lobby string 0x99, a failed universe connect returns to the start screen behind the splash
  * thread, and the server notices are fetched by an out-of-line call. */
@@ -844,7 +844,7 @@ extern void* String_Dtor(void*, short);
 #endif /* merge_units */
 #define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 void GuiOnlineConnect_Back(O29D* o, int show, int wait) {
     int h = -2;
     void* w;
@@ -1076,7 +1076,7 @@ void GuiOnlineConnect_ListConfigs(S_0029E1A0* self);
 #if 0 /* merge_units */
 void GuiOnlineConnect_Back(S_0029E1A0* self, int a);
 #endif /* merge_units */
-#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0))) /* merge_units */
+#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 void cGameFrontEnd_LobbyStartAccountScreen(void* ui);
 #if 0 /* merge_units */
@@ -1295,7 +1295,7 @@ void SFOLobby_ConfigLaunchNetGui(void* a, char* b);
 #if 0 /* merge_units */
 void GuiOnlineConnect_Back(S_0029E440* self, int a);
 #endif /* merge_units */
-#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0))) /* merge_units */
+#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1659,7 +1659,7 @@ extern "C" {
 #if 0 /* merge_units */
 void GuiOnlineConnect_Back(S_0029E8C0* self, int a);
 #endif /* merge_units */
-#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0))) /* merge_units */
+#define GuiOnlineConnect_Back(a0, a1) (GuiOnlineConnect_Back((O29D *)(a0), (a1) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -2218,7 +2218,7 @@ extern char D_004AACE8[];
 extern char* nGlobalization_GetString_charP(char* key);
 extern void Libc_Strcpy(char* d, const char* s);
 extern int sprintf(char* d, const char* f, ...);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 typedef struct DnasErr_0029F340 { short code; signed char a; signed char b; } DnasErr_0029F340;
 extern DnasErr_0029F340 D_pal_00492720[];
 extern DnasErr_0029F340 D_pal_004927B0[];

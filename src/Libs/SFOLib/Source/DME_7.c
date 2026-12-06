@@ -515,7 +515,12 @@ unsigned char cDME_Init_PreLobby(void) {
     unsigned char ok;
     for (i = 0; i < 4; i++) {
         D_00572418[i] = 0;
+#if REGION_KOR
+        /* Korean: the row is cleared from the last element down */
+        { int* p = D_00572270[i]; for (j = 19; j >= 0; j--) p[j] = 0; }
+#else
         { int* p = D_00572270[i]; for (j = 0; j < 20; j++) p[j] = 0; }
+#endif
     }
     ok = 0;
     r = NetRegisterMallocFreeCallbacks(&Sfo_Malloc, &sfo_free);

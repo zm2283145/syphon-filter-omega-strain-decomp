@@ -28,7 +28,7 @@ static inline bool Down2_4650C0(Ev_4650C0* e) { return e->type == 1 && e->b2 == 
 static inline bool Plain2_4650C0(Ev_4650C0* e) { return Down2_4650C0(e) && e->b6 == 0; }
 static inline bool Btn2_4650C0(Ev_4650C0* e, int b) { return Down2_4650C0(e) && e->btn == b; }
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 struct G_4651F0;
 struct P_4651F0;
 typedef struct PalHud_4650C0 { char pad[0x6A4]; void* f6A4; unsigned char b6A8; unsigned char b6A9; unsigned char b6AA; } PalHud_4650C0;
@@ -49,7 +49,7 @@ static inline bool Btn3_4650C0(Ev_4650C0* e, int b) { return Btn2_4650C0(e, b) &
 
 extern "C" void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e)
 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     /* PAL: in multiplayer the 0x1000 button opens quick chat directly; otherwise 0x200 arms it. */
     if (g_IsMultiplayer && Btn3_4650C0(e, 0x1000) && e->f12 == 0 && !g_LoadoutPending && !cGameFrontEnd_IsMessageBoxAwake_void_2(D_004FFC04)
         && !PalHud_4650C0_g->b6A9 && !PalHud_4650C0_g->b6A8 && !PalHud_4650C0_g->b6AA

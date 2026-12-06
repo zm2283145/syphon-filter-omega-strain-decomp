@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin player_40BCC0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -473,9 +474,16 @@ extern "C" void nGobjManager_InitIDs(void)
         cBaseObjList_ctor(scope, 2500, g_GobjRootScope);
     }
     g_GobjWorldScope = scope;
+#if REGION_KOR
+    /* Korean: the array is cleared from the last element down */
+    for (i = 255; i >= 0; i--) {
+        g_GobjIdCounters[i] = 0;
+    }
+#else
     for (i = 0; i < 256; i++) {
         g_GobjIdCounters[i] = 0;
     }
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef g_GobjIdCounters /* merge_units */

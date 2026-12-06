@@ -141,6 +141,9 @@ After `ninja -t clean`, `ninja report` needs the target objects again
 * Round pal6 (claude-pal-2): 463 (+5), the ee-gcc 2.96 SDK units: sce_sync (0x27CEB0),
   sceNetcnfifSync (0x27BFB0), sceNetcnfifCheck (0x27BFC8), my_open (0x2C7428) and
   sceNetcnfifSetup (0x27BD88). See "EE-GCC 2.96 translation units" below.
+* Round pal7 (claude-pal-2): 478 (+15), the ez network libraries: libezctl (ezNetCtlInit
+  0x361BC0 ... dmaIOP 0x362488) and libezcnf (ezNetCnfInit 0x362B48 ... ezNetCnfGetProperties
+  0x363040). See "ez libraries" below.
 * 8 more functions match with unchanged US code. The carry-over missed them because their
   relocations point at different PAL addresses (`unchanged_code`). Static initializers
   (`__sinit_*`) are counted when their data references resolve by content
@@ -220,6 +223,21 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   unit that the US build compiles with MWCC through the alignment wrapper.
   sceNetcnfifSetup's PAL delay loop is the plain `i = 0x10000; while (i--);`: 2.96 steps it
   by 4 and the assembler pads the short loop with nops (the US source spells the nops out).
+* **ez libraries** (pal7): PAL links a later revision of the ezNetCnf/ezNetCtl client
+  sample code (same compiler as US, ee-gcc 2.96 -O2 -G0; link order ctl before cnf). Both
+  units carry it as an `#ifdef SFO_PAL` body: log headers name the function, names are
+  copied with `strncpy`, result buffers are checked for 64-byte alignment and their cache
+  lines flushed/invalidated, the RPC buffers are 0x180 bytes, `ezNetCtlExit` takes flags,
+  SetProperties/SetCombination wait for an interface event and return it, combination list
+  entries are 200 bytes, and there are three PAL-only entry points (`ezNetCtlUnloadModemCnf`
+  0x3620B0, `ezNetCtlWaitEventTO` 0x3623D0, `ezNetCnfGetCount` 0x362CE8, written as
+  `func_pal_*`). No Sony ez sample source exists on the build PC; the code was written from
+  the PAL disassembly on top of the US source.
+* **GNU as relocation pairs** (pal7): in EE-GCC objects the ELF partner of a HI16 is often a
+  LO16 in another function (as pairs a HI16 with any LO16 of the same symbol and addend).
+  `region_match.py` (`UnitCheck.local_partner`) now pairs such a field with the LO16/HI16 of
+  the same symbol and low addend inside the function, so both fields are compared with the
+  image; before, these functions stayed `unverified`.
 * **Address CSE** (pal4): when one member is read and written (or read several times around
   calls) through the same struct view, MWCC keeps the member's address in a callee-saved
   register; PAL reloads from the object. Reading through a second view of the same object
@@ -261,9 +279,7 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   this destructor, 0x375530 and 0x46BBC0, both carried by GuiObjectives_dtor_2 and
   GuiMapScreen_dtor_void; US has three); the two string-compare template copies of
   GuiOnlineOfflineSelect_3 (no copy inside the PAL unit 0x2A3390-0x2A3F50).
-* dmaIOP waits for the PAL libezctl data layout.
-* **SDK library versions**: the PAL libezcnf/libezctl (ezNetCnf*/ezNetCtl*, 14 functions)
-  are a different SDK release (other function sizes and an extra function); no cheap match.
+* **SDK**: the ez libraries match (pal7).
   sceNetcnfifLoadEntryAuto (gcc 2.96) is a register-allocation near miss: PAL keeps `match`
   in a register and `mode` on the stack, ours the reverse (20 bytes shorter); the US
   devices and earlier definitions in the unit do not change it.
@@ -493,6 +509,8 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `lib/func_002BC868`: create_mc2_socket 0x002C7328
 - `lib/func_002BC960`: my_open 0x002C7428
 - `lib/func_002BCA38`: my_read 0x002C7500
+- `lib/libezcnf/libezcnf`: ezNetCnfInit 0x00362B48, ezNetCnfExit 0x00362C68, ezNetCnfGetCombinationList 0x00362DA8, ezNetCnfGetCombination 0x00362EE0, ezNetCnfGetDefault 0x00362F90, ezNetCnfGetProperties 0x00363040
+- `lib/libezctl/libezctl`: ezNetCtlInit 0x00361BC0, ezNetCtlExit 0x00361CE0, ezNetCtlSetProperties 0x00361D68, ezNetCtlSetCombination 0x00361F00, ezNetCtlPreloadModemCnf 0x00361FF0, ezNetCtlUpInterface 0x00362160, ezNetCtlDownInterface 0x003621F0, ezNetCtlGetStatus 0x00362280, dmaIOP 0x00362488
 - `lib/libnet/libnet_34BCE0`: sceBInetGetVersionStringPtr 0x00326B98
 - `main/func_0027C538`: sceNetcnfifSync 0x0027BFB0
 - `main/func_0027C540`: sceNetcnfifCheck 0x0027BFC8

@@ -2785,6 +2785,141 @@
    "carry_status": "absent"
   },
   {
+   "name": "ezNetCtlInit",
+   "symbol": "ezNetCtlInit",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00361BC0",
+   "us_address": "0x00352CD0",
+   "size": 284,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlExit",
+   "symbol": "ezNetCtlExit",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00361CE0",
+   "us_address": "0x00352DD0",
+   "size": 136,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlSetProperties",
+   "symbol": "ezNetCtlSetProperties",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00361D68",
+   "us_address": "0x00352E50",
+   "size": 404,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlSetCombination",
+   "symbol": "ezNetCtlSetCombination",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00361F00",
+   "us_address": "0x00352F90",
+   "size": 240,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlPreloadModemCnf",
+   "symbol": "ezNetCtlPreloadModemCnf",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00361FF0",
+   "us_address": "0x00353070",
+   "size": 188,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlUpInterface",
+   "symbol": "ezNetCtlUpInterface",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00362160",
+   "us_address": "0x00353130",
+   "size": 140,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlDownInterface",
+   "symbol": "ezNetCtlDownInterface",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x003621F0",
+   "us_address": "0x003531B8",
+   "size": 140,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlGetStatus",
+   "symbol": "ezNetCtlGetStatus",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00362280",
+   "us_address": "0x00353240",
+   "size": 336,
+   "carry_status": "absent"
+  },
+  {
+   "name": "dmaIOP",
+   "symbol": "dmaIOP",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00362488",
+   "us_address": "0x003532F8",
+   "size": 172,
+   "carry_status": "relocation"
+  },
+  {
+   "name": "ezNetCnfInit",
+   "symbol": "ezNetCnfInit",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00362B48",
+   "us_address": "0x0033F508",
+   "size": 284,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCnfExit",
+   "symbol": "ezNetCnfExit",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00362C68",
+   "us_address": "0x0033F608",
+   "size": 128,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCnfGetCombinationList",
+   "symbol": "ezNetCnfGetCombinationList",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00362DA8",
+   "us_address": "0x0033F688",
+   "size": 308,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCnfGetCombination",
+   "symbol": "ezNetCnfGetCombination",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00362EE0",
+   "us_address": "0x0033F770",
+   "size": 176,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCnfGetDefault",
+   "symbol": "ezNetCnfGetDefault",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00362F90",
+   "us_address": "0x0033F820",
+   "size": 172,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCnfGetProperties",
+   "symbol": "ezNetCnfGetProperties",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00363040",
+   "us_address": "0x0033F8D0",
+   "size": 320,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiPersonnelMenu_SetMode",
    "symbol": "GuiPersonnelMenu_SetMode",
    "unit": "SFOGame/Source/GuiPersonnelMenu_2",
@@ -5181,6 +5316,24 @@
    "size": 120
   },
   {
+   "symbol": "func_pal_00362CE8",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00362CE8",
+   "size": 188
+  },
+  {
+   "symbol": "func_pal_003620B0",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x003620B0",
+   "size": 176
+  },
+  {
+   "symbol": "func_pal_003623D0",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x003623D0",
+   "size": 184
+  },
+  {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/GuiKeyboard/GuiKeyboard",
    "region_address": "0x0012F7A0",
@@ -5271,6 +5424,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 463,
- "bytes": 317264
+ "count": 478,
+ "bytes": 320692
 }

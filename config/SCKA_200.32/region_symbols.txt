@@ -80,7 +80,6 @@ ezNetCnfGetProperties = 0x00365250; /* libezcnf: Korean library version differs 
 D_00497720 = 0x0049FCF0; /* SFOLobby_Config: ezNetCnf device names */
 D_00584580 = 0x00542B40; /* SFOLobby_Config: combination list */
 func_1E68080 = 0x01ED87E0; /* DNAS overlay entry: Korean overlay is laid out differently */
-KOR_00542800 = 0x00542800; /* SFO_MGCL: Korean-only MGCL failure deadline (bss) */
 D_0059A980 = 0x005B5800; /* mem_3: linker _end (program image end) */
 D_0059C980 = 0x005B7800; /* mem_3: _end + 0x2000 */
 D_01FF0000 = 0x01FF0000; /* mem_3: linker _stack */

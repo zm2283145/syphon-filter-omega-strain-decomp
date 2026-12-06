@@ -497,9 +497,21 @@ extern "C" void cNIEventOBJ_NetEnable(G7Ev* e)
 {
     int i;
     e->b2C = 1;
+#if REGION_KOR
+    /* Korean: the item pointer is read through the address of the array member (as in cNIEventOBJ_NetDisable) */
+    i = 0;
+    if (0 < e->count) {
+        G7V*** pp = &e->arr;
+        do {
+            (*pp)[i]->fn(-1);
+            i++;
+        } while (i < e->count);
+    }
+#else
     for (i = 0; i < e->count; i++) {
         e->arr[i]->fn(-1);
     }
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0023BD40(void) {}

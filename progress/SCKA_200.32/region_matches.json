@@ -1183,6 +1183,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cElevatorGOBJ_dtor",
+   "symbol": "cElevatorGOBJ_dtor",
+   "unit": "SFOGame/Source/GameGOBJ_20",
+   "region_address": "0x00216810",
+   "us_address": "0x00215F50",
+   "size": 756,
+   "carry_status": "absent"
+  },
+  {
    "name": "cInteractGOBJ_HandleMessage",
    "symbol": "cInteractGOBJ_HandleMessage",
    "unit": "SFOGame/Source/GameGOBJ_20",
@@ -1306,6 +1315,15 @@
    "region_address": "0x00231530",
    "us_address": "0x00230DE0",
    "size": 4212,
+   "carry_status": "absent"
+  },
+  {
+   "name": "SfxAtmosphericParticleEffect_eAtmosphericEffect",
+   "symbol": "SfxAtmosphericParticleEffect_eAtmosphericEffect",
+   "unit": "SFOGame/Source/SpecFxDefs_6",
+   "region_address": "0x002331B0",
+   "us_address": "0x00232B50",
+   "size": 124,
    "carry_status": "absent"
   },
   {
@@ -1558,6 +1576,15 @@
    "region_address": "0x002587A0",
    "us_address": "0x0023BCC0",
    "size": 128,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cNIEventOBJ_NetEnable",
+   "symbol": "cNIEventOBJ_NetEnable",
+   "unit": "SFOGame/Source/NIEvent_7",
+   "region_address": "0x00258820",
+   "us_address": "0x0023BD40",
+   "size": 136,
    "carry_status": "absent"
   },
   {
@@ -7715,6 +7742,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 699,
- "bytes": 468940
+ "count": 702,
+ "bytes": 469956
 }

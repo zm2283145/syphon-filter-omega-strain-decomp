@@ -116,9 +116,26 @@ def cmd_export(args):
     print(f"{len(changes)} changes in {len({c['file'] for c in changes})} files -> {args.output}")
 
 
-def occurrences(lines, block):
+def occurrences(lines, block, at=0):
+    """Start indices of block in lines.
+
+    Exported context never contains `#include "region.h"` lines, but apply adds that line
+    to the files it changes (after the header comment, i.e. inside the context of a change
+    near the top of a file). When the block is not found as it stands, it is looked for in
+    the lines without those include lines; such a hit is accepted only when the include
+    lies in the first `at` lines of the block (the `before` context), and the index returned
+    is the one for which index + at is the true position of block[at]."""
     n = len(block)
-    return [i for i in range(len(lines) - n + 1) if lines[i:i + n] == block]
+    hits = [i for i in range(len(lines) - n + 1) if lines[i:i + n] == block]
+    if hits or not n or max(block, key=len) not in lines or any(is_include_line(l) for l in block):
+        return hits  # (a line of the block that the file lacks rules the file out cheaply)
+    keep = [i for i, l in enumerate(lines) if not is_include_line(l)]
+    if len(keep) == len(lines):
+        return hits
+    view = [lines[i] for i in keep]
+    keep.append(len(lines))
+    return [keep[j + at] - at for j in range(len(view) - n + 1)
+            if view[j:j + n] == block and (at >= n or keep[j + n - 1] - keep[j + at] == n - 1 - at)]
 
 
 def locate(texts, files, before, old, after, near=None):
@@ -131,7 +148,11 @@ def locate(texts, files, before, old, after, near=None):
         b = before[len(before) - min(k, len(before)):]
         a = after[:min(k, len(after))]
         block = b + old + a
-        found = [(f, i + len(b)) for f in files for i in occurrences(texts[f], block)]
+        if not block:
+            # An insertion without context is "found" at every line: that is no evidence, and
+            # the nearest-line choice below must not fall back on it.
+            continue
+        found = [(f, i + len(b)) for f in files for i in occurrences(texts[f], block, len(b))]
         if len(found) == 1:
             return found[0], None
         if not found:
@@ -205,12 +226,12 @@ def is_applied(texts, files, c):
     full_new = c["before"] + c["new"] + c.get("after_new", c["after"])
     full_old = c["before"] + c["new"] + c["after"]
     found = [(p, i + len(c["before"])) for p in files for full in (full_new, full_old)
-             for i in occurrences(texts[p], full)]
+             for i in occurrences(texts[p], full, len(c["before"]))]
     if found or any("REGION_K" in l for l in full_new + full_old):
         return found
     # A non-Korean change in text that Korean edits have since wrapped.
     return [(p, i + len(c["before"])) for p in files for view in [[without_kor(l) for l in texts[p]]]
-            for full in (full_new, full_old) for i in occurrences(view, full)]
+            for full in (full_new, full_old) for i in occurrences(view, full, len(c["before"]))]
 
 
 def contains(lines, block):
@@ -255,9 +276,11 @@ def cmd_apply(args):
             for later in reversed([c for c, n in zip(changes, layer) if n > m] + others):
                 for after in (later["after"], later.get("after_new", later["after"])):
                     full = later["before"] + later["new"] + after
-                    if not full or "\n".join(full) not in "\n".join(view):
+                    if not full:
                         continue
-                    hits = occurrences(view, full)
+                    hits = occurrences(view, full, len(later["before"]))
+                    if not hits:
+                        continue
                     if len(hits) > 1 and later["file"] == p.relative_to(root).as_posix():
                         hits = [min(hits, key=lambda i: abs(i + 1 - later.get("line", 0)))]
                     if len(hits) == 1:

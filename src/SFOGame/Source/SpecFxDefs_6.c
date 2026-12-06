@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00232730 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -149,9 +150,11 @@ void SfxAtmosphericParticleEffect_eAtmosphericEffect(unsigned char weather)
     case 2:
         Global_RainLorelei();
         break;
+#if !REGION_KOR /* the Korean build has no Belarus-2 snow effect */
     case 3:
         Global_SnowBelarus2();
         break;
+#endif
     case 4:
         Global_FogMyanmar();
         break;

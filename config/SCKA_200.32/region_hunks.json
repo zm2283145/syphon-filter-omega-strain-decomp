@@ -25341,7 +25341,147 @@
  },
  {
   "file": "src/SFOGame/Source/GameGOBJ_20.c",
-  "line": 343,
+  "line": 98,
+  "before": [
+   "    char pad12C[0x150 - 0x12C];",
+   "    ElevSnd snd[4];",
+   "};",
+   "#pragma opt_strength_reduction off",
+   "static inline void Free_215F50(void* p, int line) { AllocGuard g; cMemMan_Deallocate(0, p, D_004A4550, line); }",
+   "static inline void SndDtor(ElevSnd* s) { if (s) { cFileMan_dtor(s->b, -1); cFileMan_dtor(s->a, -1); } }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean: the cleared slot is reached through the embedded vector's accessor */",
+   "struct VecF8_215F50 { int x0; int count; void** data; };",
+   "static inline void**& Data_215F50(VecF8_215F50* v) { return v->data; }",
+   "#endif"
+  ],
+  "after": [
+   "extern \"C\" cElevatorGOBJ_00215F50* cElevatorGOBJ_dtor(cElevatorGOBJ_00215F50* self, short flag)",
+   "{",
+   "    if (self) {",
+   "        int i;",
+   "        self->vt = D_004DB040;",
+   "        if (g_IsMultiplayer) {"
+  ],
+  "after_new": [
+   "extern \"C\" cElevatorGOBJ_00215F50* cElevatorGOBJ_dtor(cElevatorGOBJ_00215F50* self, short flag)",
+   "{",
+   "    if (self) {",
+   "        int i;",
+   "        self->vt = D_004DB040;",
+   "        if (g_IsMultiplayer) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_20.c",
+  "line": 112,
+  "before": [
+   "        int i;",
+   "        self->vt = D_004DB040;",
+   "        if (g_IsMultiplayer) {",
+   "            ElevHandle* d = self->p128;",
+   "            if (d) {",
+   "                if (d->c) NetFreeObject(d->h);"
+  ],
+  "old": [
+   "                else Free_215F50(d, REGION_SEL(0xCAD, 0xcb1));"
+  ],
+  "new": [
+   "                else Free_215F50(d, REGION_KSEL(REGION_SEL(0xCAD, 0xcb1), 0xcb1));"
+  ],
+  "after": [
+   "                self->p128 = 0;",
+   "            }",
+   "        } else {",
+   "            if (self->p128) {",
+   "                void* t = *(void* volatile*)&self->pD0;",
+   "                self->pD0 = 0;"
+  ],
+  "after_new": [
+   "                self->p128 = 0;",
+   "            }",
+   "        } else {",
+   "            if (self->p128) {",
+   "                void* t = *(void* volatile*)&self->pD0;",
+   "                self->pD0 = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_20.c",
+  "line": 122,
+  "before": [
+   "            if (self->p128) {",
+   "                void* t = *(void* volatile*)&self->pD0;",
+   "                self->pD0 = 0;",
+   "                self->p128 = 0;",
+   "            }",
+   "        }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        for (i = 0; i < self->nFC; i++) {",
+   "            void* p = *std_vector_charPtr_opIndex_uint(self->mF8, i);",
+   "            Free_215F50(p, 0x5D8);",
+   "            Data_215F50((VecF8_215F50*)self->mF8)[i] = 0;",
+   "        }",
+   "#else"
+  ],
+  "after": [
+   "        for (i = 0; i < self->nFC; i++) {",
+   "            void* p = *std_vector_charPtr_opIndex_uint(self->mF8, i);",
+   "            Free_215F50(p, 0x5D8);",
+   "            self->p100[i] = 0;",
+   "        }",
+   "        SndDtor(&self->snd[3]);"
+  ],
+  "after_new": [
+   "        for (i = 0; i < self->nFC; i++) {",
+   "            void* p = *std_vector_charPtr_opIndex_uint(self->mF8, i);",
+   "            Free_215F50(p, 0x5D8);",
+   "            self->p100[i] = 0;",
+   "        }",
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_20.c",
+  "line": 134,
+  "before": [
+   "#else",
+   "        for (i = 0; i < self->nFC; i++) {",
+   "            void* p = *std_vector_charPtr_opIndex_uint(self->mF8, i);",
+   "            Free_215F50(p, 0x5D8);",
+   "            self->p100[i] = 0;",
+   "        }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        SndDtor(&self->snd[3]);",
+   "        SndDtor(&self->snd[2]);",
+   "        SndDtor(&self->snd[1]);",
+   "        SndDtor(&self->snd[0]);",
+   "        if (self->m118) std_vector_cHotboxPtr_dtor(self->m118, -1);",
+   "        if (self->m108) std_vector_imp_dtor_13A040(self->m108, -1);"
+  ],
+  "after_new": [
+   "        SndDtor(&self->snd[3]);",
+   "        SndDtor(&self->snd[2]);",
+   "        SndDtor(&self->snd[1]);",
+   "        SndDtor(&self->snd[0]);",
+   "        if (self->m118) std_vector_cHotboxPtr_dtor(self->m118, -1);",
+   "        if (self->m108) std_vector_imp_dtor_13A040(self->m108, -1);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GameGOBJ_20.c",
+  "line": 356,
   "before": [
    "#define cInteractGOBJ_HandleBuddyClimb(a0, a1) (cInteractGOBJ_HandleBuddyClimb((cInteractGOBJ *)(a0), (Notice *)(a1))) /* merge_units */",
    "",
@@ -25377,7 +25517,7 @@
  },
  {
   "file": "src/SFOGame/Source/GameGOBJ_20.c",
-  "line": 349,
+  "line": 362,
   "before": [
    "#if REGION_KOR",
    "/* Korean: the element accessor reads the array's data pointer through a reference; the address of the pointer is hoisted out of the loop. */",
@@ -49897,7 +50037,81 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent_7.c",
-  "line": 635,
+  "line": 500,
+  "before": [
+   "class G7V { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void fn(int x); };",
+   "struct G7Ev { char pad[0x2C]; unsigned char b2C; char pad2[0xA0 - 0x2D]; int count; G7V** arr; };",
+   "extern \"C\" void cNIEventOBJ_NetEnable(G7Ev* e)",
+   "{",
+   "    int i;",
+   "    e->b2C = 1;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    /* Korean: the item pointer is read through the address of the array member (as in cNIEventOBJ_NetDisable) */",
+   "    i = 0;",
+   "    if (0 < e->count) {",
+   "        G7V*** pp = &e->arr;",
+   "        do {",
+   "            (*pp)[i]->fn(-1);",
+   "            i++;",
+   "        } while (i < e->count);",
+   "    }",
+   "#else"
+  ],
+  "after": [
+   "    for (i = 0; i < e->count; i++) {",
+   "        e->arr[i]->fn(-1);",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0023BD40(void) {}"
+  ],
+  "after_new": [
+   "    for (i = 0; i < e->count; i++) {",
+   "        e->arr[i]->fn(-1);",
+   "    }",
+   "#endif",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NIEvent_7.c",
+  "line": 514,
+  "before": [
+   "        } while (i < e->count);",
+   "    }",
+   "#else",
+   "    for (i = 0; i < e->count; i++) {",
+   "        e->arr[i]->fn(-1);",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0023BD40(void) {}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0023BD40 */",
+   ""
+  ],
+  "after_new": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0023BD40(void) {}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0023BD40 */",
+   ""
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/NIEvent_7.c",
+  "line": 647,
   "before": [
    "#pragma opt_strength_reduction off",
    "extern \"C\" void cNIEventOBJ_DeactivateChildren(Node_23BEE0* self, int arg)",
@@ -49942,7 +50156,7 @@
  },
  {
   "file": "src/SFOGame/Source/NIEvent_7.c",
-  "line": 656,
+  "line": 668,
   "before": [
    "        Child_23BEE0* c = (Child_23BEE0*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);",
    "        if (c->kind == D_004F7C60)",
@@ -50930,6 +51144,70 @@
    "            nGobjManager_AddGOBJ(particleGobj);",
    "            particleGobj->Activate(1);",
    "            void* particle = particleGobj->particle;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
+  "line": 153,
+  "before": [
+   "    case 1:",
+   "        Global_RainTokyo();",
+   "        break;",
+   "    case 2:",
+   "        Global_RainLorelei();",
+   "        break;"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_KOR /* the Korean build has no Belarus-2 snow effect */"
+  ],
+  "after": [
+   "    case 3:",
+   "        Global_SnowBelarus2();",
+   "        break;",
+   "    case 4:",
+   "        Global_FogMyanmar();",
+   "        break;"
+  ],
+  "after_new": [
+   "    case 3:",
+   "        Global_SnowBelarus2();",
+   "        break;",
+   "#endif",
+   "    case 4:",
+   "        Global_FogMyanmar();"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/SpecFxDefs_6.c",
+  "line": 157,
+  "before": [
+   "        Global_RainLorelei();",
+   "        break;",
+   "#if !REGION_KOR /* the Korean build has no Belarus-2 snow effect */",
+   "    case 3:",
+   "        Global_SnowBelarus2();",
+   "        break;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    case 4:",
+   "        Global_FogMyanmar();",
+   "        break;",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ],
+  "after_new": [
+   "    case 4:",
+   "        Global_FogMyanmar();",
+   "        break;",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
   ]
  },
  {

@@ -95,6 +95,11 @@ struct cElevatorGOBJ_00215F50 {
 #pragma opt_strength_reduction off
 static inline void Free_215F50(void* p, int line) { AllocGuard g; cMemMan_Deallocate(0, p, D_004A4550, line); }
 static inline void SndDtor(ElevSnd* s) { if (s) { cFileMan_dtor(s->b, -1); cFileMan_dtor(s->a, -1); } }
+#if REGION_KOR
+/* Korean: the cleared slot is reached through the embedded vector's accessor */
+struct VecF8_215F50 { int x0; int count; void** data; };
+static inline void**& Data_215F50(VecF8_215F50* v) { return v->data; }
+#endif
 extern "C" cElevatorGOBJ_00215F50* cElevatorGOBJ_dtor(cElevatorGOBJ_00215F50* self, short flag)
 {
     if (self) {
@@ -104,7 +109,7 @@ extern "C" cElevatorGOBJ_00215F50* cElevatorGOBJ_dtor(cElevatorGOBJ_00215F50* se
             ElevHandle* d = self->p128;
             if (d) {
                 if (d->c) NetFreeObject(d->h);
-                else Free_215F50(d, REGION_SEL(0xCAD, 0xcb1));
+                else Free_215F50(d, REGION_KSEL(REGION_SEL(0xCAD, 0xcb1), 0xcb1));
                 self->p128 = 0;
             }
         } else {
@@ -114,11 +119,19 @@ extern "C" cElevatorGOBJ_00215F50* cElevatorGOBJ_dtor(cElevatorGOBJ_00215F50* se
                 self->p128 = 0;
             }
         }
+#if REGION_KOR
+        for (i = 0; i < self->nFC; i++) {
+            void* p = *std_vector_charPtr_opIndex_uint(self->mF8, i);
+            Free_215F50(p, 0x5D8);
+            Data_215F50((VecF8_215F50*)self->mF8)[i] = 0;
+        }
+#else
         for (i = 0; i < self->nFC; i++) {
             void* p = *std_vector_charPtr_opIndex_uint(self->mF8, i);
             Free_215F50(p, 0x5D8);
             self->p100[i] = 0;
         }
+#endif
         SndDtor(&self->snd[3]);
         SndDtor(&self->snd[2]);
         SndDtor(&self->snd[1]);

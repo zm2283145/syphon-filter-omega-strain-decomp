@@ -396,7 +396,7 @@ matches, but a data relocation target differs); `mismatch`.
     function is now also tried as a candidate by `check_function`, because such tiny functions have more identical
     copies than the search limit.
 
-* **Round 12b (claude-kor-5): text, subtitles, memory card, save format, gameplay leftovers (in parallel with round 12; total now 687).**
+* **Round 12b (claude-kor-5): text, subtitles, memory card, save format, gameplay leftovers (in parallel with round 12; total now 702).**
   * **UTF-8 text.** Korean keeps UTF-8 text and counts characters where US/PAL count bytes. Two Korean-only helpers
     appear at every changed site: `KOR_003F6520(s, end)` (number of UTF-8 characters in a range) and `KOR_003F63C0(s)`
     (byte length of the character at `s`). `cTextArea_Render` and `TextObj_Draw` are the PAL forms whose ellipsis and
@@ -441,6 +441,20 @@ matches, but a data relocation target differs); `mismatch`.
   * **Not in the Korean executable (evidence only, totals unchanged).** `cMemCard_FileExists`: all eight Korean calls
     of `WildcardCompare` lie inside matched functions and between `cMemCard_GetFilenames` and `cMemCard_MakeGameDir`
     there is only a 0x7C-byte wait helper (0x4331F0); PAL lacks the function as well.
+  * **Second batch: a removed effect and a real address.** The Korean build has no Belarus-2 snow effect:
+    `SfxAtmosphericParticleEffect_eAtmosphericEffect` has no `case 3` (`#if !REGION_KOR`), and `Script_SnowBelarus2` /
+    `Global_SnowBelarus2` have no Korean code (four `Script_*` natives and four `Global_*` bodies follow
+    `Script_AtmosphericEffect` without a gap, all matched; evidence only, totals unchanged). `cNIEventOBJ_NetEnable` is
+    at 0x258820 (the carried candidate was the next function) and takes the same address-of-array-member loop as
+    `cNIEventOBJ_NetDisable`. `cElevatorGOBJ_dtor` is at 0x216810: PAL line number plus the
+    embedded-vector accessor for the slot it clears.
+  * **`tools/region_hunks.py`: re-apply is idempotent again.** `apply` adds `#include "region.h"` after the header
+    comment, i.e. inside the 6-line context of a change near the top of a file, while exported context never contains
+    include lines. Such a change was no longer recognised as applied (two Korean insertions at the top of `xlib_9.c`
+    were offered again, one PAL change in `GuiSaveAgentWidget_3.c` that a Korean change rewrote was "not found").
+    `occurrences()` now retries without the include lines when the include falls in the `before` context, and an
+    insertion without any matching context is no longer placed by line number. Export format and from-pristine results
+    are unchanged (`tests/test_region_hunks.py`).
   * **Third batch: GuiOnlineConnect.** All of `GuiOnlineConnect.c` / `GuiOnlineConnect_2.c` now match on the PAL forms
     (the Korean object has the PAL layout, `include/loose02_types.h`). Korean additions: `ShowGroup` shows/hides
     `"label_launch_netgui_"`, `"textbackground7"`, `"label_hardware"` and `"hardwareconfig"` after the tab loop;
@@ -499,7 +513,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-699 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+702 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

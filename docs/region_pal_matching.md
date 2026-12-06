@@ -144,6 +144,9 @@ After `ninja -t clean`, `ninja report` needs the target objects again
 * Round pal7 (claude-pal-2): 478 (+15), the ez network libraries: libezctl (ezNetCtlInit
   0x361BC0 ... dmaIOP 0x362488) and libezcnf (ezNetCnfInit 0x362B48 ... ezNetCnfGetProperties
   0x363040). See "ez libraries" below.
+* Round pal8 (claude-pal-3): 481 (+3). GuiCommandCenter_onAdvanceTime (0x297A80),
+  GuiKeyboard_ApplyLayout (0x332240) and GuiOnlineConnect_ListConfigs (0x29E830); see
+  "US devices are not PAL source" and "Natural C++ for new PAL code" below.
 * 8 more functions match with unchanged US code. The carry-over missed them because their
   relocations point at different PAL addresses (`unchanged_code`). Static initializers
   (`__sinit_*`) are counted when their data references resolve by content
@@ -238,6 +241,45 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   `region_match.py` (`UnitCheck.local_partner`) now pairs such a field with the LO16/HI16 of
   the same symbol and low addend inside the function, so both fields are compared with the
   image; before, these functions stayed `unverified`.
+* **US devices are not PAL source** (pal8): two long-standing near misses were not compiler
+  puzzles. Where the US text reproduces the compiler's output by hand, PAL's new code has to be
+  written the way the original was, not in the style of the emulation.
+  * GuiCommandCenter_onAdvanceTime: every temporary used `a0/v1` where PAL has `v1/v0`. PAL
+    calls the base class update (`GuiLobbyScreen_onAdvanceTime`) *last* and wraps the highlight
+    block in the `if` instead of returning early; the register shift was only a consequence.
+    Read the whole PAL function before treating a register difference as allocation noise.
+  * GuiKeyboard_ApplyLayout: the US function is built with `#pragma opt_strength_reduction off`
+    and hand-written offset variables. PAL's two new loops over the special keys only come out
+    right (order of the three hoisted stack addresses) when the compiler does the strength
+    reduction itself: the PAL build drops the pragma (`#if !REGION_PAL`), writes those loops as
+    plain indexed `for` loops, and indexes the widget/type/index vectors with an unsigned value
+    (`KB_IDX`, what `vector::operator[](size_type)` does), which MWCC does not reduce. A pragma
+    placed inside a function body applies to the whole function (the state at the end counts).
+* **Natural C++ for new PAL code** (pal8, GuiOnlineConnect_ListConfigs): the PAL function
+  (wait box, network interface enumeration through libnet, per-entry text and icon state,
+  memory card check on failure) matches as ordinary C++ with small inline wrapper classes
+  over the existing `std_basic_string_*` / `std_vector_*` routines. What decided the bytes:
+  * A 12-byte string class with inline constructor/destructor/`operator=`/`operator+=`/
+    `c_str()`: the compiler's own temporaries then get PAL's stack slots (named locals first,
+    in source order; temporaries after them; arrays and objects of 16 bytes or more in a
+    lower area).
+  * The default constructor clears the three words through a cast of `this`
+    (`int* q = (int*)this; q[0] = 0; ...`). The object's base address is then a value that MWCC
+    hoists out of the loop (`&text`, `&hw`), and the loop gets PAL's out-of-line preheader at
+    the end of the function. Plain member stores become `sp`-relative stores instead.
+  * `vector::operator[](unsigned)` keeps the hardware-name search loop unreduced; the
+    `push_back` position is formed through a small iterator class (`(It(data) + count).p`),
+    which gives PAL's order of the two hoisted member addresses.
+  * The icon state is a conditional expression with **enum** arms
+    (`special ? PI2 : (e->fC >= 0 ? PI0 : PI1)`): branches with unaligned labels and
+    target-filled delay slots. Integer arms fold to `slt`; `if`/`else` statements align the
+    join label.
+  * `SFOLobby_GetErrorDetails` is declared as returning `int` for PAL (the register is
+    narrowed once, at the first test); the "box shown" flag is a `bool` tested as
+    `(unsigned char)shown == 0`.
+  * `"aolnet"` and `".userid."` are string literals held in locals: the address of a literal
+    stays in a register across calls, the address of an extern array is re-materialised at
+    every use.
 * **Address CSE** (pal4): when one member is read and written (or read several times around
   calls) through the same struct view, MWCC keeps the member's address in a callee-saved
   register; PAL reloads from the object. Reading through a second view of the same object
@@ -260,11 +302,10 @@ After `ninja -t clean`, `ninja report` needs the target objects again
 * Earlier blockers that are now matched: the `PushMessageBox` callers, the PAL video
   rewrites (GetDisplayFlags, Render, FirstFrame, Init), cFont_ctor/dtor, cDME_ExitGame,
   SFOLibInit_RequestEzNetConfig and GuiOnlineConnect_ctor.
-* **Near misses** (pal4 state): GuiKeyboard_ApplyLayout (3 words: PAL emits the hoisted
-  `&sp.count` after the two other hoisted addresses), cSubtitleFeed_LoadINI (PAL keeps
+* **Near misses**: cSubtitleFeed_LoadINI (PAL keeps
   `len - 12` in `v1` in the `bnez` delay slot and adds it to `file + 4` after the join),
   cGameFrontEnd_NextFrame (PAL computes `&o->s300` and `+ 4` in two instructions before
-  the test), GuiCommandCenter_onAdvanceTime, cMachine_NextFrame (pal5: PAL logic written in
+  the test), cMachine_NextFrame (pal5: PAL logic written in
   machine_4.c; 2 words and a register rotation are left: PAL initialises the local `box = -2`
   through a temporary and a copy, `addiu v0,zero,-2 ... daddu s4,v0`, every `int` form folds
   to one `addiu`; an `unsigned short` box reproduces the copy and all registers).
@@ -372,7 +413,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `SFOGame/Source/GuiAgentModify`: GuiAgentModify_onInput 0x003457C0, GuiAgentModify_HandleEvent 0x003469C0
 - `SFOGame/Source/GuiCommandCenter_11`: GuiCommandCenter_Activate 0x002987D0
 - `SFOGame/Source/GuiCommandCenter_5`: GuiCommandCenter_SaveDone 0x00296690
-- `SFOGame/Source/GuiCommandCenter_6`: GuiCommandCenter_onInput 0x002968A0, GuiCommandCenter_onMessage 0x00296B10
+- `SFOGame/Source/GuiCommandCenter_6`: GuiCommandCenter_onInput 0x002968A0, GuiCommandCenter_onMessage 0x00296B10, GuiCommandCenter_onAdvanceTime 0x00297A80
 - `SFOGame/Source/GuiDossiers`: GuiDossiers_ItemAction 0x0034FDC0
 - `SFOGame/Source/GuiEquipmentModify`: GuiEquipmentModify_onInput 0x002C7620
 - `SFOGame/Source/GuiEquipmentSetup`: GuiEquipmentSetup_onInput 0x002AC290
@@ -384,7 +425,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `SFOGame/Source/GuiKeyboard`: GuiKeyboard_UpdateStateKeys 0x0032FF20
 - `SFOGame/Source/GuiKeyboard_3`: GuiKeyboard_FindKey 0x003301A0, GuiKeyboard_Close 0x00330210, GuiKeyboard_Display 0x00330430, GuiKeyboard_Relabel 0x00330540, GuiKeyboard_HandleInput 0x00330960
 - `SFOGame/Source/GuiKeyboard_5`: GuiKeyboard_GetKeyChar 0x00331180, GuiKeyboard_FindSpecialKey 0x00331240, GuiKeyboard_GetModifierIndex 0x00331330, GuiKeyboard_HandleEvent 0x003313F0, GuiKeyboard_Update 0x003319D0, GuiKeyboard_Wake 0x00331B70, GuiKeyboard_onAdd 0x00331CB0
-- `SFOGame/Source/GuiKeyboard_6`: GuiKeyboard_ctor 0x003325A0
+- `SFOGame/Source/GuiKeyboard_6`: GuiKeyboard_ApplyLayout 0x00332240, GuiKeyboard_ctor 0x003325A0
 - `SFOGame/Source/GuiLobbyScreen`: GuiLobbyScreen_PushLobbyScreen 0x00342300, GuiLobbyScreen_ContactInviteAgent 0x00342800, GuiLobbyScreen_CellInviteAgent 0x00342A20, GuiLobbyScreen_onMessage 0x00342FF0
 - `SFOGame/Source/GuiLobbyScreen_2`: GuiLobbyScreen_ReturnToOnlineOfflineSelect 0x00343120
 - `SFOGame/Source/GuiMessageBox`: GuiMessageBox_SetMessageText 0x002B2360, GuiMessageBox_SetInfo 0x002B2480
@@ -402,7 +443,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `SFOGame/Source/GuiNetJoinMission_8`: GuiNetJoinMission_onMessage 0x002B3390, GuiNetJoinMission_Activate 0x002B3660
 - `SFOGame/Source/GuiNetMessages`: GuiNetMessages_onMessage 0x0034CAA0
 - `SFOGame/Source/GuiNetMessages_2`: GuiNetMessages_MessageSelected 0x0034CCF0, GuiNetMessages_onWake 0x0034D590, GuiNetMessageArray_onElementRender 0x0034E2F0
-- `SFOGame/Source/GuiOnlineConnect`: GuiOnlineConnect_dtor 0x0029E130, GuiOnlineConnect_ShowGroup 0x0029E240, GuiOnlineConnect_RetrieveServerNotices 0x0029E6B0
+- `SFOGame/Source/GuiOnlineConnect`: GuiOnlineConnect_dtor 0x0029E130, GuiOnlineConnect_ShowGroup 0x0029E240, GuiOnlineConnect_RetrieveServerNotices 0x0029E6B0, GuiOnlineConnect_ListConfigs 0x0029E830
 - `SFOGame/Source/GuiOnlineConnect_12`: ConcreteWidgetClassRep_GuiOnlineConnect_Create 0x002A3240
 - `SFOGame/Source/GuiOnlineConnect_2`: GuiOnlineConnect_DnasRetry 0x0029F390, GuiOnlineConnect_DisplayDNASError 0x0029F9D0, GuiOnlineConnect_Connect 0x0029FB40, GuiOnlineConnect_Back 0x0029FFF0, GuiOnlineConnect_Advance 0x002A0280, GuiOnlineConnect_Update 0x002A0460, GuiOnlineConnect_HandleEvent 0x002A0630, GuiOnlineConnect_onInput 0x002A0F00, GuiOnlineConnect_onSleep 0x002A1310, GuiOnlineConnect_onWake 0x002A1380, GuiOnlineConnect_onRemove 0x002A15C0, GuiOnlineConnect_onAdd 0x002A1620, GuiOnlineConnect_ctor 0x002A1A00, GetDNASErrorStrings 0x002A1AC0, GuiOnlineConnect_IsRetryableError 0x002A1E00
 - `SFOGame/Source/GuiOnlineOfflineSelect`: GuiOnlineOfflineSelect_onMessage 0x002A3390

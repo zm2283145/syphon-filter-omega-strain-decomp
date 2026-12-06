@@ -510,12 +510,12 @@ typedef struct World_36DF0 {
     void* vt;
     char pad4[0x2C - 0x4];
     char m2C[0x3C - 0x2C];
-#if REGION_KOR
+#if REGION_KOR || REGION_PAL
     void* k3C;
 #endif
     char m3C[0x54 - 0x3C];
     char m54[0x70 - 0x54];
-#if REGION_KOR
+#if REGION_KOR || REGION_PAL
     char k74[4];
 #endif
     char m70[0x80 - 0x70];
@@ -537,7 +537,7 @@ typedef struct World_36DF0 {
     char pad1D8[0x1E0 - 0x1D8];
     void* p1E0;
 } World_36DF0;
-#if REGION_KOR
+#if REGION_KOR || REGION_PAL
 typedef struct KGuard_36DF0 { char pad[0xC]; Guard_36DF0 g; } KGuard_36DF0;
 #endif
 
@@ -622,38 +622,38 @@ extern "C" World_36DF0* cGameSystem_dtor(World_36DF0* self, short del)
 {
     if (self) {
         self->vt = D_004D9060;
-        DELETE_36DF0(self->pDC, cHud_dtor, REGION_KSEL(0xCA, 0xCD))
-        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, REGION_KSEL(0xCD, 0xD0))
-        DELETE_36DF0(self->pE4, cWaterFx_dtor, REGION_KSEL(0xCF, 0xD2))
+        DELETE_36DF0(self->pDC, cHud_dtor, REGION_KSEL(REGION_SEL(0xCA, 0xCD), 0xCD))
+        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, REGION_KSEL(REGION_SEL(0xCD, 0xD0), 0xD0))
+        DELETE_36DF0(self->pE4, cWaterFx_dtor, REGION_KSEL(REGION_SEL(0xCF, 0xD2), 0xD2))
         {
             void* q = self->pE8;
-            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD1, 0xD4)); }
+            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xD1, 0xD4), 0xD4)); }
         }
-        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_KSEL(0xD3, 0xD6))
+        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_KSEL(REGION_SEL(0xD3, 0xD6), 0xD6))
         if (self->objs) {
             int i;
             for (i = self->objs->count - 1; i >= 0; i--) {
                 VObj_36DF0* q = *std_vector_cNodePtr_opIndex(self->objs, i);
                 AllocGuard g;
                 q->Destroy(-1);
-                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD7, 0xDA));
+                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xD7, 0xDA), 0xDA));
             }
         }
         {
             VObj_36DF0* q = self->p80;
             AllocGuard g;
             q->Destroy(-1);
-            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD9, 0xDC));
+            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xD9, 0xDC), 0xDC));
         }
         {
             void* q = self->p88;
             AllocGuard g;
             if (q) cLoader_DeallocateAllAnimationBuffers(q);
-            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDA, 0xDD));
+            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xDA, 0xDD), 0xDD));
         }
         {
             /* this block's allocator guard was not inlined: explicit calls to its out-of-line ctor/dtor */
-#if REGION_KOR
+#if REGION_KOR || REGION_PAL
             /* Korean: the guard sits 0xC bytes into a 0x1C-byte local */
             KGuard_36DF0 kg;
             void* q = self->p84;
@@ -664,24 +664,24 @@ extern "C" World_36DF0* cGameSystem_dtor(World_36DF0* self, short del)
             cTimerDisable_ctor(&g);
 #endif
             cEnvMan_dtor(q, -1);
-            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDB, 0xDE));
-            cTimerDisable_dtor(REGION_KSEL(&g, &kg.g), -1);
+            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xDB, 0xDE), 0xDE));
+            cTimerDisable_dtor(REGION_KSEL(REGION_SEL(&g, &kg.g), &kg.g), -1);
         }
-        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(0xDE, 0xE1))
+        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(REGION_SEL(0xDE, 0xE1), 0xE1))
         {
             void* q = self->p1E0;
             AllocGuard g;
             cWeaponDB_dtor(q, -1);
-            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xE0, 0xE3));
+            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xE0, 0xE3), 0xE3));
         }
         int i;
         void** pp;
         for (i = 0, pp = (void**)self; i < 4; i++, pp++) {
-            void* q = pp[REGION_KSEL(0x1C8, 0x1D0) / 4]; /* self->p1C8[i] */
+            void* q = pp[REGION_KSEL(REGION_SEL(0x1C8, 0x1D0), 0x1D0) / 4]; /* self->p1C8[i] */
             if (q) {
                 AllocGuard g;
                 cAgentData_dtor(q, -1);
-                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xE4, 0xE7));
+                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xE4, 0xE7), 0xE7));
             }
         }
         cGameSystem_ClearNodeList(self);
@@ -689,7 +689,7 @@ extern "C" World_36DF0* cGameSystem_dtor(World_36DF0* self, short del)
         cGameSystem_DestroyAnimationSets(self);
         cGameSystem_DestroySkeletons(self);
         cGameSystem_DestroyPlayerCameraAndScene(self);
-#if REGION_KOR
+#if REGION_KOR || REGION_PAL
         {
             void* q = self->k3C;
             LOCKC_36DF0()

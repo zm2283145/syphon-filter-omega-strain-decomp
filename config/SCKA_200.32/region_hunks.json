@@ -4076,6 +4076,387 @@
   ]
  },
  {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 231,
+  "before": [
+   "   dead address local after the first copy and the repeated 2.0f / &base->w loads stay",
+   "   as in retail. GC1L declares its source local first to get retail's register order. */",
+   "static inline void GC1(void* d, const void* s) { __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(q) : \"r\"(d), \"r\"(s) : \"memory\"); }",
+   "static inline void GC1L(void* d, const void* s) { const void* ss = s; void* dd = d; __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(q) : \"r\"(dd), \"r\"(ss) : \"memory\"); }",
+   "static inline float Yv(E_4173B0* e) { return e->y; }",
+   "static inline float Tm(Inst_4173B0* i) { return i->t; }"
+  ],
+  "old": [],
+  "new": [
+   "#define KC_4173B0(n) ((n) + REGION_KSEL(0, 4))"
+  ],
+  "after": [
+   "extern \"C\" bool GuiInterfaceDecorator_onMessage(Self_4173B0* self, int a1, unsigned short msg, int p1, int p2)",
+   "{",
+   "    switch (msg - 4) {",
+   "    case 11: {",
+   "        E_4173B0* e = self->cur;",
+   "        Inst_4173B0* inst;"
+  ],
+  "after_new": [
+   "extern \"C\" bool GuiInterfaceDecorator_onMessage(Self_4173B0* self, int a1, unsigned short msg, int p1, int p2)",
+   "{",
+   "#if REGION_KOR",
+   "    switch (msg) {",
+   "#else",
+   "    switch (msg - 4) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 234,
+  "before": [
+   "static inline void GC1L(void* d, const void* s) { const void* ss = s; void* dd = d; __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(q) : \"r\"(dd), \"r\"(ss) : \"memory\"); }",
+   "static inline float Yv(E_4173B0* e) { return e->y; }",
+   "static inline float Tm(Inst_4173B0* i) { return i->t; }",
+   "#define KC_4173B0(n) ((n) + REGION_KSEL(0, 4))",
+   "extern \"C\" bool GuiInterfaceDecorator_onMessage(Self_4173B0* self, int a1, unsigned short msg, int p1, int p2)",
+   "{"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    switch (msg) {",
+   "#else"
+  ],
+  "after": [
+   "    switch (msg - 4) {",
+   "    case 11: {",
+   "        E_4173B0* e = self->cur;",
+   "        Inst_4173B0* inst;",
+   "        bool r;",
+   "        if (e == 0 || (inst = self->inst) == 0 || e->kind != 1 || Yv(e) == Tm(inst)) r = 1; else r = 0;"
+  ],
+  "after_new": [
+   "    switch (msg - 4) {",
+   "#endif",
+   "    case KC_4173B0(11): {",
+   "        E_4173B0* e = self->cur;",
+   "        Inst_4173B0* inst;",
+   "        bool r;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 238,
+  "before": [
+   "extern \"C\" bool GuiInterfaceDecorator_onMessage(Self_4173B0* self, int a1, unsigned short msg, int p1, int p2)",
+   "{",
+   "#if REGION_KOR",
+   "    switch (msg) {",
+   "#else",
+   "    switch (msg - 4) {"
+  ],
+  "old": [
+   "    case 11: {"
+  ],
+  "new": [
+   "#endif",
+   "    case KC_4173B0(11): {"
+  ],
+  "after": [
+   "        E_4173B0* e = self->cur;",
+   "        Inst_4173B0* inst;",
+   "        bool r;",
+   "        if (e == 0 || (inst = self->inst) == 0 || e->kind != 1 || Yv(e) == Tm(inst)) r = 1; else r = 0;",
+   "        return r;",
+   ""
+  ],
+  "after_new": [
+   "        E_4173B0* e = self->cur;",
+   "        Inst_4173B0* inst;",
+   "        bool r;",
+   "        if (e == 0 || (inst = self->inst) == 0 || e->kind != 1 || Yv(e) == Tm(inst)) r = 1; else r = 0;",
+   "        return r;",
+   ""
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 247,
+  "before": [
+   "        Inst_4173B0* inst;",
+   "        bool r;",
+   "        if (e == 0 || (inst = self->inst) == 0 || e->kind != 1 || Yv(e) == Tm(inst)) r = 1; else r = 0;",
+   "        return r;",
+   "",
+   "    }"
+  ],
+  "old": [
+   "    case 2:"
+  ],
+  "new": [
+   "    case KC_4173B0(2):"
+  ],
+  "after": [
+   "        GuiInterfaceDecorator_StartAnimation(self, (char*)p1);",
+   "        return 0;",
+   "    case 1:",
+   "        if (p1) *(Inst_4173B0**)p1 = self->inst;",
+   "        return 1;",
+   "    case 3:"
+  ],
+  "after_new": [
+   "        GuiInterfaceDecorator_StartAnimation(self, (char*)p1);",
+   "        return 0;",
+   "    case KC_4173B0(1):",
+   "        if (p1) *(Inst_4173B0**)p1 = self->inst;",
+   "        return 1;",
+   "    case KC_4173B0(3):"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 250,
+  "before": [
+   "        return r;",
+   "",
+   "    }",
+   "    case KC_4173B0(2):",
+   "        GuiInterfaceDecorator_StartAnimation(self, (char*)p1);",
+   "        return 0;"
+  ],
+  "old": [
+   "    case 1:"
+  ],
+  "new": [
+   "    case KC_4173B0(1):"
+  ],
+  "after": [
+   "        if (p1) *(Inst_4173B0**)p1 = self->inst;",
+   "        return 1;",
+   "    case 3:",
+   "        if (p1 == 0 || 0.0f == *(float*)p1) return 1;",
+   "        if (self->inst) cAnimator_NextFrame(self->inst, *(float*)p1);",
+   "        return 0;"
+  ],
+  "after_new": [
+   "        if (p1) *(Inst_4173B0**)p1 = self->inst;",
+   "        return 1;",
+   "    case KC_4173B0(3):",
+   "        if (p1 == 0 || 0.0f == *(float*)p1) return 1;",
+   "        if (self->inst) cAnimator_NextFrame(self->inst, *(float*)p1);",
+   "        return 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 253,
+  "before": [
+   "    case KC_4173B0(2):",
+   "        GuiInterfaceDecorator_StartAnimation(self, (char*)p1);",
+   "        return 0;",
+   "    case KC_4173B0(1):",
+   "        if (p1) *(Inst_4173B0**)p1 = self->inst;",
+   "        return 1;"
+  ],
+  "old": [
+   "    case 3:"
+  ],
+  "new": [
+   "    case KC_4173B0(3):"
+  ],
+  "after": [
+   "        if (p1 == 0 || 0.0f == *(float*)p1) return 1;",
+   "        if (self->inst) cAnimator_NextFrame(self->inst, *(float*)p1);",
+   "        return 0;",
+   "    case 5:",
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->t;",
+   "        return 1;"
+  ],
+  "after_new": [
+   "        if (p1 == 0 || 0.0f == *(float*)p1) return 1;",
+   "        if (self->inst) cAnimator_NextFrame(self->inst, *(float*)p1);",
+   "        return 0;",
+   "    case KC_4173B0(5):",
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->t;",
+   "        return 1;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 257,
+  "before": [
+   "        if (p1) *(Inst_4173B0**)p1 = self->inst;",
+   "        return 1;",
+   "    case KC_4173B0(3):",
+   "        if (p1 == 0 || 0.0f == *(float*)p1) return 1;",
+   "        if (self->inst) cAnimator_NextFrame(self->inst, *(float*)p1);",
+   "        return 0;"
+  ],
+  "old": [
+   "    case 5:"
+  ],
+  "new": [
+   "    case KC_4173B0(5):"
+  ],
+  "after": [
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->t;",
+   "        return 1;",
+   "    case 4:",
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->Time();",
+   "        return 1;",
+   "    case 0: {"
+  ],
+  "after_new": [
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->t;",
+   "        return 1;",
+   "    case KC_4173B0(4):",
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->Time();",
+   "        return 1;",
+   "    case KC_4173B0(0): {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 260,
+  "before": [
+   "        if (p1 == 0 || 0.0f == *(float*)p1) return 1;",
+   "        if (self->inst) cAnimator_NextFrame(self->inst, *(float*)p1);",
+   "        return 0;",
+   "    case KC_4173B0(5):",
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->t;",
+   "        return 1;"
+  ],
+  "old": [
+   "    case 4:"
+  ],
+  "new": [
+   "    case KC_4173B0(4):"
+  ],
+  "after": [
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->Time();",
+   "        return 1;",
+   "    case 0: {",
+   "        E_4173B0* e = GuiInterfaceDecorator_FindEvent(self, (char*)p1);",
+   "        if (e && p2) {",
+   "            *(E_4173B0**)p2 = e;"
+  ],
+  "after_new": [
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->Time();",
+   "        return 1;",
+   "    case KC_4173B0(0): {",
+   "        E_4173B0* e = GuiInterfaceDecorator_FindEvent(self, (char*)p1);",
+   "        if (e && p2) {",
+   "            *(E_4173B0**)p2 = e;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 263,
+  "before": [
+   "    case KC_4173B0(5):",
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->t;",
+   "        return 1;",
+   "    case KC_4173B0(4):",
+   "        if (p1 && self->inst) *(float*)p1 = self->inst->Time();",
+   "        return 1;"
+  ],
+  "old": [
+   "    case 0: {"
+  ],
+  "new": [
+   "    case KC_4173B0(0): {"
+  ],
+  "after": [
+   "        E_4173B0* e = GuiInterfaceDecorator_FindEvent(self, (char*)p1);",
+   "        if (e && p2) {",
+   "            *(E_4173B0**)p2 = e;",
+   "            return 1;",
+   "        }",
+   "        return 0;"
+  ],
+  "after_new": [
+   "        E_4173B0* e = GuiInterfaceDecorator_FindEvent(self, (char*)p1);",
+   "        if (e && p2) {",
+   "            *(E_4173B0**)p2 = e;",
+   "            return 1;",
+   "        }",
+   "        return 0;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 271,
+  "before": [
+   "        if (e && p2) {",
+   "            *(E_4173B0**)p2 = e;",
+   "            return 1;",
+   "        }",
+   "        return 0;",
+   "    }"
+  ],
+  "old": [
+   "    case 6:",
+   "    case 7:",
+   "    case 8:",
+   "    case 9:",
+   "    case 10: {"
+  ],
+  "new": [
+   "    case KC_4173B0(6):",
+   "    case KC_4173B0(7):",
+   "    case KC_4173B0(8):",
+   "    case KC_4173B0(9):",
+   "    case KC_4173B0(10): {"
+  ],
+  "after": [
+   "        if (self->inst == 0) break;",
+   "        switch (msg) {",
+   "        case 10:",
+   "            cAnimator_SetFrame(self->inst, p1);",
+   "        case 11:",
+   "            cAnimator_AnimateTo(self->inst, p1);"
+  ],
+  "after_new": [
+   "        if (self->inst == 0) break;",
+   "        switch (msg) {",
+   "        case 10:",
+   "            cAnimator_SetFrame(self->inst, p1);",
+   "        case 11:",
+   "            cAnimator_AnimateTo(self->inst, p1);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 299,
+  "before": [
+   "            cAnimator_StartAnimation(self->inst, p1, p2, 1);",
+   "            break;",
+   "        }",
+   "        self->cur = 0;",
+   "        return 0;",
+   "    }"
+  ],
+  "old": [
+   "    case 14: {"
+  ],
+  "new": [
+   "    case KC_4173B0(14): {"
+  ],
+  "after": [
+   "        V4_4173B0 v;",
+   "        GC1L(&v, &self->v60);",
+   "        void* xx = &self->v60; /* dead on purpose */",
+   "        v.x = (float)p1 + self->base->W() / 2.0f;",
+   "        v.z = (float)p2 - self->base->H() / 2.0f;",
+   "        GC1(&self->v60, &v);"
+  ],
+  "after_new": [
+   "        V4_4173B0 v;",
+   "        GC1L(&v, &self->v60);",
+   "        void* xx = &self->v60; /* dead on purpose */",
+   "        v.x = (float)p1 + self->base->W() / 2.0f;",
+   "        v.z = (float)p2 - self->base->H() / 2.0f;",
+   "        GC1(&self->v60, &v);"
+  ]
+ },
+ {
   "file": "src/Libs/SFOLib/Source/guiMLTextWidget_3.c",
   "line": 41,
   "before": [
@@ -34339,27 +34720,27 @@
    "    char pad4[0x2C - 0x4];",
    "    char m2C[0x3C - 0x2C];"
   ],
-  "old": [],
+  "old": [
+   "#if REGION_PAL"
+  ],
   "new": [
-   "#if REGION_KOR",
-   "    void* k3C;",
-   "#endif"
+   "#if REGION_KOR || REGION_PAL"
   ],
   "after": [
+   "    void* k3C;",
+   "#endif",
    "    char m3C[0x54 - 0x3C];",
    "    char m54[0x70 - 0x54];",
-   "    char m70[0x80 - 0x70];",
-   "    VObj_36DF0* p80;",
-   "    void* p84;",
-   "    void* p88;"
+   "#if REGION_PAL",
+   "    char k74[4];"
   ],
   "after_new": [
+   "    void* k3C;",
+   "#endif",
    "    char m3C[0x54 - 0x3C];",
    "    char m54[0x70 - 0x54];",
-   "#if REGION_KOR",
-   "    char k74[4];",
-   "#endif",
-   "    char m70[0x80 - 0x70];"
+   "#if REGION_KOR || REGION_PAL",
+   "    char k74[4];"
   ]
  },
  {
@@ -34367,33 +34748,33 @@
   "line": 518,
   "before": [
    "    char m2C[0x3C - 0x2C];",
-   "#if REGION_KOR",
+   "#if REGION_KOR || REGION_PAL",
    "    void* k3C;",
    "#endif",
    "    char m3C[0x54 - 0x3C];",
    "    char m54[0x70 - 0x54];"
   ],
-  "old": [],
+  "old": [
+   "#if REGION_PAL"
+  ],
   "new": [
-   "#if REGION_KOR",
-   "    char k74[4];",
-   "#endif"
+   "#if REGION_KOR || REGION_PAL"
   ],
   "after": [
+   "    char k74[4];",
+   "#endif",
    "    char m70[0x80 - 0x70];",
    "    VObj_36DF0* p80;",
    "    void* p84;",
-   "    void* p88;",
-   "    void* p8C;",
-   "    PtrVec_36DF0* objs;"
+   "    void* p88;"
   ],
   "after_new": [
+   "    char k74[4];",
+   "#endif",
    "    char m70[0x80 - 0x70];",
    "    VObj_36DF0* p80;",
    "    void* p84;",
-   "    void* p88;",
-   "    void* p8C;",
-   "    PtrVec_36DF0* objs;"
+   "    void* p88;"
   ]
  },
  {
@@ -34407,27 +34788,27 @@
    "    void* p1E0;",
    "} World_36DF0;"
   ],
-  "old": [],
+  "old": [
+   "#if REGION_PAL"
+  ],
   "new": [
-   "#if REGION_KOR",
-   "typedef struct KGuard_36DF0 { char pad[0xC]; Guard_36DF0 g; } KGuard_36DF0;",
-   "#endif"
+   "#if REGION_KOR || REGION_PAL"
   ],
   "after": [
+   "typedef struct KGuard_36DF0 { char pad[0xC]; Guard_36DF0 g; } KGuard_36DF0;",
+   "#endif",
    "",
    "extern \"C\" {",
    "void EnableIntc(int id);",
-   "extern char D_004D9060[];",
-   "#if 0 /* merge_units */",
-   "void cMemMan_Deallocate(int pool, void* p, char* file, int line);"
+   "extern char D_004D9060[];"
   ],
   "after_new": [
+   "typedef struct KGuard_36DF0 { char pad[0xC]; Guard_36DF0 g; } KGuard_36DF0;",
+   "#endif",
    "",
    "extern \"C\" {",
    "void EnableIntc(int id);",
-   "extern char D_004D9060[];",
-   "#if 0 /* merge_units */",
-   "void cMemMan_Deallocate(int pool, void* p, char* file, int line);"
+   "extern char D_004D9060[];"
   ]
  },
  {
@@ -34442,29 +34823,29 @@
    "        self->vt = D_004D9060;"
   ],
   "old": [
-   "        DELETE_36DF0(self->pDC, cHud_dtor, 0xCA)",
-   "        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, 0xCD)",
-   "        DELETE_36DF0(self->pE4, cWaterFx_dtor, 0xCF)"
+   "        DELETE_36DF0(self->pDC, cHud_dtor, REGION_SEL(0xCA, 0xCD))",
+   "        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, REGION_SEL(0xCD, 0xD0))",
+   "        DELETE_36DF0(self->pE4, cWaterFx_dtor, REGION_SEL(0xCF, 0xD2))"
   ],
   "new": [
-   "        DELETE_36DF0(self->pDC, cHud_dtor, REGION_KSEL(0xCA, 0xCD))",
-   "        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, REGION_KSEL(0xCD, 0xD0))",
-   "        DELETE_36DF0(self->pE4, cWaterFx_dtor, REGION_KSEL(0xCF, 0xD2))"
+   "        DELETE_36DF0(self->pDC, cHud_dtor, REGION_KSEL(REGION_SEL(0xCA, 0xCD), 0xCD))",
+   "        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, REGION_KSEL(REGION_SEL(0xCD, 0xD0), 0xD0))",
+   "        DELETE_36DF0(self->pE4, cWaterFx_dtor, REGION_KSEL(REGION_SEL(0xCF, 0xD2), 0xD2))"
   ],
   "after": [
    "        {",
    "            void* q = self->pE8;",
-   "            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, 0xD1); }",
+   "            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xD1, 0xD4)); }",
    "        }",
-   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, 0xD3)",
+   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_SEL(0xD3, 0xD6))",
    "        if (self->objs) {"
   ],
   "after_new": [
    "        {",
    "            void* q = self->pE8;",
-   "            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD1, 0xD4)); }",
+   "            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xD1, 0xD4), 0xD4)); }",
    "        }",
-   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_KSEL(0xD3, 0xD6))",
+   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_KSEL(REGION_SEL(0xD3, 0xD6), 0xD6))",
    "        if (self->objs) {"
   ]
  },
@@ -34473,21 +34854,21 @@
   "line": 630,
   "before": [
    "        self->vt = D_004D9060;",
-   "        DELETE_36DF0(self->pDC, cHud_dtor, REGION_KSEL(0xCA, 0xCD))",
-   "        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, REGION_KSEL(0xCD, 0xD0))",
-   "        DELETE_36DF0(self->pE4, cWaterFx_dtor, REGION_KSEL(0xCF, 0xD2))",
+   "        DELETE_36DF0(self->pDC, cHud_dtor, REGION_KSEL(REGION_SEL(0xCA, 0xCD), 0xCD))",
+   "        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, REGION_KSEL(REGION_SEL(0xCD, 0xD0), 0xD0))",
+   "        DELETE_36DF0(self->pE4, cWaterFx_dtor, REGION_KSEL(REGION_SEL(0xCF, 0xD2), 0xD2))",
    "        {",
    "            void* q = self->pE8;"
   ],
   "old": [
-   "            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, 0xD1); }"
+   "            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xD1, 0xD4)); }"
   ],
   "new": [
-   "            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD1, 0xD4)); }"
+   "            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xD1, 0xD4), 0xD4)); }"
   ],
   "after": [
    "        }",
-   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, 0xD3)",
+   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_SEL(0xD3, 0xD6))",
    "        if (self->objs) {",
    "            int i;",
    "            for (i = self->objs->count - 1; i >= 0; i--) {",
@@ -34495,7 +34876,7 @@
   ],
   "after_new": [
    "        }",
-   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_KSEL(0xD3, 0xD6))",
+   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_KSEL(REGION_SEL(0xD3, 0xD6), 0xD6))",
    "        if (self->objs) {",
    "            int i;",
    "            for (i = self->objs->count - 1; i >= 0; i--) {",
@@ -34506,18 +34887,18 @@
   "file": "src/SFOGame/Source/game_6.c",
   "line": 632,
   "before": [
-   "        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, REGION_KSEL(0xCD, 0xD0))",
-   "        DELETE_36DF0(self->pE4, cWaterFx_dtor, REGION_KSEL(0xCF, 0xD2))",
+   "        DELETE_36DF0(self->pE0, cVisionFxMan_dtor, REGION_KSEL(REGION_SEL(0xCD, 0xD0), 0xD0))",
+   "        DELETE_36DF0(self->pE4, cWaterFx_dtor, REGION_KSEL(REGION_SEL(0xCF, 0xD2), 0xD2))",
    "        {",
    "            void* q = self->pE8;",
-   "            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD1, 0xD4)); }",
+   "            if (q) { AllocGuard g; cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xD1, 0xD4), 0xD4)); }",
    "        }"
   ],
   "old": [
-   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, 0xD3)"
+   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_SEL(0xD3, 0xD6))"
   ],
   "new": [
-   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_KSEL(0xD3, 0xD6))"
+   "        DELETE_36DF0(self->pEC, cDecalMan_dtor, REGION_KSEL(REGION_SEL(0xD3, 0xD6), 0xD6))"
   ],
   "after": [
    "        if (self->objs) {",
@@ -34548,10 +34929,10 @@
    "                q->Destroy(-1);"
   ],
   "old": [
-   "                cMemMan_Deallocate(0, q, D_0049A890, 0xD7);"
+   "                cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xD7, 0xDA));"
   ],
   "new": [
-   "                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD7, 0xDA));"
+   "                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xD7, 0xDA), 0xDA));"
   ],
   "after": [
    "            }",
@@ -34582,10 +34963,10 @@
    "            q->Destroy(-1);"
   ],
   "old": [
-   "            cMemMan_Deallocate(0, q, D_0049A890, 0xD9);"
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xD9, 0xDC));"
   ],
   "new": [
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD9, 0xDC));"
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xD9, 0xDC), 0xDC));"
   ],
   "after": [
    "        }",
@@ -34593,7 +34974,7 @@
    "            void* q = self->p88;",
    "            AllocGuard g;",
    "            if (q) cLoader_DeallocateAllAnimationBuffers(q);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, 0xDA);"
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xDA, 0xDD));"
   ],
   "after_new": [
    "        }",
@@ -34601,14 +34982,14 @@
    "            void* q = self->p88;",
    "            AllocGuard g;",
    "            if (q) cLoader_DeallocateAllAnimationBuffers(q);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDA, 0xDD));"
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xDA, 0xDD), 0xDD));"
   ]
  },
  {
   "file": "src/SFOGame/Source/game_6.c",
   "line": 652,
   "before": [
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xD9, 0xDC));",
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xD9, 0xDC), 0xDC));",
    "        }",
    "        {",
    "            void* q = self->p88;",
@@ -34616,24 +34997,24 @@
    "            if (q) cLoader_DeallocateAllAnimationBuffers(q);"
   ],
   "old": [
-   "            cMemMan_Deallocate(0, q, D_0049A890, 0xDA);"
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xDA, 0xDD));"
   ],
   "new": [
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDA, 0xDD));"
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xDA, 0xDD), 0xDD));"
   ],
   "after": [
    "        }",
    "        {",
    "            /* this block's allocator guard was not inlined: explicit calls to its out-of-line ctor/dtor */",
-   "            Guard_36DF0 g;",
-   "            void* q = self->p84;",
-   "            cTimerDisable_ctor(&g);"
+   "#if REGION_PAL",
+   "            /* Korean: the guard sits 0xC bytes into a 0x1C-byte local */",
+   "            KGuard_36DF0 kg;"
   ],
   "after_new": [
    "        }",
    "        {",
    "            /* this block's allocator guard was not inlined: explicit calls to its out-of-line ctor/dtor */",
-   "#if REGION_KOR",
+   "#if REGION_KOR || REGION_PAL",
    "            /* Korean: the guard sits 0xC bytes into a 0x1C-byte local */",
    "            KGuard_36DF0 kg;"
   ]
@@ -34644,67 +35025,32 @@
   "before": [
    "            AllocGuard g;",
    "            if (q) cLoader_DeallocateAllAnimationBuffers(q);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDA, 0xDD));",
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xDA, 0xDD), 0xDD));",
    "        }",
    "        {",
    "            /* this block's allocator guard was not inlined: explicit calls to its out-of-line ctor/dtor */"
   ],
-  "old": [],
+  "old": [
+   "#if REGION_PAL"
+  ],
   "new": [
-   "#if REGION_KOR",
+   "#if REGION_KOR || REGION_PAL"
+  ],
+  "after": [
    "            /* Korean: the guard sits 0xC bytes into a 0x1C-byte local */",
    "            KGuard_36DF0 kg;",
    "            void* q = self->p84;",
    "            cTimerDisable_ctor((char*)&kg + 0xC);",
-   "#else"
-  ],
-  "after": [
-   "            Guard_36DF0 g;",
-   "            void* q = self->p84;",
-   "            cTimerDisable_ctor(&g);",
-   "            cEnvMan_dtor(q, -1);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, 0xDB);",
-   "            cTimerDisable_dtor(&g, -1);"
+   "#else",
+   "            Guard_36DF0 g;"
   ],
   "after_new": [
-   "            Guard_36DF0 g;",
-   "            void* q = self->p84;",
-   "            cTimerDisable_ctor(&g);",
-   "#endif",
-   "            cEnvMan_dtor(q, -1);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDB, 0xDE));"
-  ]
- },
- {
-  "file": "src/SFOGame/Source/game_6.c",
-  "line": 665,
-  "before": [
+   "            /* Korean: the guard sits 0xC bytes into a 0x1C-byte local */",
+   "            KGuard_36DF0 kg;",
    "            void* q = self->p84;",
    "            cTimerDisable_ctor((char*)&kg + 0xC);",
    "#else",
-   "            Guard_36DF0 g;",
-   "            void* q = self->p84;",
-   "            cTimerDisable_ctor(&g);"
-  ],
-  "old": [],
-  "new": [
-   "#endif"
-  ],
-  "after": [
-   "            cEnvMan_dtor(q, -1);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, 0xDB);",
-   "            cTimerDisable_dtor(&g, -1);",
-   "        }",
-   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, 0xDE)",
-   "        {"
-  ],
-  "after_new": [
-   "            cEnvMan_dtor(q, -1);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDB, 0xDE));",
-   "            cTimerDisable_dtor(REGION_KSEL(&g, &kg.g), -1);",
-   "        }",
-   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(0xDE, 0xE1))",
-   "        {"
+   "            Guard_36DF0 g;"
   ]
  },
  {
@@ -34719,16 +35065,16 @@
    "            cEnvMan_dtor(q, -1);"
   ],
   "old": [
-   "            cMemMan_Deallocate(0, q, D_0049A890, 0xDB);",
-   "            cTimerDisable_dtor(&g, -1);"
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xDB, 0xDE));",
+   "            cTimerDisable_dtor(REGION_SEL(&g, &kg.g), -1);"
   ],
   "new": [
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDB, 0xDE));",
-   "            cTimerDisable_dtor(REGION_KSEL(&g, &kg.g), -1);"
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xDB, 0xDE), 0xDE));",
+   "            cTimerDisable_dtor(REGION_KSEL(REGION_SEL(&g, &kg.g), &kg.g), -1);"
   ],
   "after": [
    "        }",
-   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, 0xDE)",
+   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_SEL(0xDE, 0xE1))",
    "        {",
    "            void* q = self->p1E0;",
    "            AllocGuard g;",
@@ -34736,7 +35082,7 @@
   ],
   "after_new": [
    "        }",
-   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(0xDE, 0xE1))",
+   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(REGION_SEL(0xDE, 0xE1), 0xE1))",
    "        {",
    "            void* q = self->p1E0;",
    "            AllocGuard g;",
@@ -34750,22 +35096,22 @@
    "            cTimerDisable_ctor(&g);",
    "#endif",
    "            cEnvMan_dtor(q, -1);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xDB, 0xDE));",
-   "            cTimerDisable_dtor(REGION_KSEL(&g, &kg.g), -1);",
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xDB, 0xDE), 0xDE));",
+   "            cTimerDisable_dtor(REGION_KSEL(REGION_SEL(&g, &kg.g), &kg.g), -1);",
    "        }"
   ],
   "old": [
-   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, 0xDE)"
+   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_SEL(0xDE, 0xE1))"
   ],
   "new": [
-   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(0xDE, 0xE1))"
+   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(REGION_SEL(0xDE, 0xE1), 0xE1))"
   ],
   "after": [
    "        {",
    "            void* q = self->p1E0;",
    "            AllocGuard g;",
    "            cWeaponDB_dtor(q, -1);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, 0xE0);",
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xE0, 0xE3));",
    "        }"
   ],
   "after_new": [
@@ -34773,7 +35119,7 @@
    "            void* q = self->p1E0;",
    "            AllocGuard g;",
    "            cWeaponDB_dtor(q, -1);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xE0, 0xE3));",
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xE0, 0xE3), 0xE3));",
    "        }"
   ]
  },
@@ -34782,24 +35128,24 @@
   "line": 675,
   "before": [
    "        }",
-   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(0xDE, 0xE1))",
+   "        DELETE_36DF0(self->p8C, cTremorManager_dtor, REGION_KSEL(REGION_SEL(0xDE, 0xE1), 0xE1))",
    "        {",
    "            void* q = self->p1E0;",
    "            AllocGuard g;",
    "            cWeaponDB_dtor(q, -1);"
   ],
   "old": [
-   "            cMemMan_Deallocate(0, q, D_0049A890, 0xE0);"
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xE0, 0xE3));"
   ],
   "new": [
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xE0, 0xE3));"
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xE0, 0xE3), 0xE3));"
   ],
   "after": [
    "        }",
    "        int i;",
    "        void** pp;",
    "        for (i = 0, pp = (void**)self; i < 4; i++, pp++) {",
-   "            void* q = pp[0x1C8 / 4]; /* self->p1C8[i] */",
+   "            void* q = pp[REGION_SEL(0x1C8, 0x1D0) / 4]; /* self->p1C8[i] */",
    "            if (q) {"
   ],
   "after_new": [
@@ -34807,7 +35153,7 @@
    "        int i;",
    "        void** pp;",
    "        for (i = 0, pp = (void**)self; i < 4; i++, pp++) {",
-   "            void* q = pp[REGION_KSEL(0x1C8, 0x1D0) / 4]; /* self->p1C8[i] */",
+   "            void* q = pp[REGION_KSEL(REGION_SEL(0x1C8, 0x1D0), 0x1D0) / 4]; /* self->p1C8[i] */",
    "            if (q) {"
   ]
  },
@@ -34816,23 +35162,23 @@
   "line": 680,
   "before": [
    "            cWeaponDB_dtor(q, -1);",
-   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xE0, 0xE3));",
+   "            cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xE0, 0xE3), 0xE3));",
    "        }",
    "        int i;",
    "        void** pp;",
    "        for (i = 0, pp = (void**)self; i < 4; i++, pp++) {"
   ],
   "old": [
-   "            void* q = pp[0x1C8 / 4]; /* self->p1C8[i] */"
+   "            void* q = pp[REGION_SEL(0x1C8, 0x1D0) / 4]; /* self->p1C8[i] */"
   ],
   "new": [
-   "            void* q = pp[REGION_KSEL(0x1C8, 0x1D0) / 4]; /* self->p1C8[i] */"
+   "            void* q = pp[REGION_KSEL(REGION_SEL(0x1C8, 0x1D0), 0x1D0) / 4]; /* self->p1C8[i] */"
   ],
   "after": [
    "            if (q) {",
    "                AllocGuard g;",
    "                cAgentData_dtor(q, -1);",
-   "                cMemMan_Deallocate(0, q, D_0049A890, 0xE4);",
+   "                cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xE4, 0xE7));",
    "            }",
    "        }"
   ],
@@ -34840,7 +35186,7 @@
    "            if (q) {",
    "                AllocGuard g;",
    "                cAgentData_dtor(q, -1);",
-   "                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xE4, 0xE7));",
+   "                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xE4, 0xE7), 0xE7));",
    "            }",
    "        }"
   ]
@@ -34851,16 +35197,16 @@
   "before": [
    "        void** pp;",
    "        for (i = 0, pp = (void**)self; i < 4; i++, pp++) {",
-   "            void* q = pp[REGION_KSEL(0x1C8, 0x1D0) / 4]; /* self->p1C8[i] */",
+   "            void* q = pp[REGION_KSEL(REGION_SEL(0x1C8, 0x1D0), 0x1D0) / 4]; /* self->p1C8[i] */",
    "            if (q) {",
    "                AllocGuard g;",
    "                cAgentData_dtor(q, -1);"
   ],
   "old": [
-   "                cMemMan_Deallocate(0, q, D_0049A890, 0xE4);"
+   "                cMemMan_Deallocate(0, q, D_0049A890, REGION_SEL(0xE4, 0xE7));"
   ],
   "new": [
-   "                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(0xE4, 0xE7));"
+   "                cMemMan_Deallocate(0, q, D_0049A890, REGION_KSEL(REGION_SEL(0xE4, 0xE7), 0xE7));"
   ],
   "after": [
    "            }",
@@ -34890,32 +35236,27 @@
    "        cGameSystem_DestroySkeletons(self);",
    "        cGameSystem_DestroyPlayerCameraAndScene(self);"
   ],
-  "old": [],
+  "old": [
+   "#if REGION_PAL"
+  ],
   "new": [
-   "#if REGION_KOR",
+   "#if REGION_KOR || REGION_PAL"
+  ],
+  "after": [
    "        {",
    "            void* q = self->k3C;",
    "            LOCKC_36DF0()",
    "            cMemMan_Deallocate(0, q, D_0049A890, 0xF8);",
    "            UNLOCKC_36DF0()",
-   "        }",
-   "#endif"
-  ],
-  "after": [
-   "        /* member destructors (the null tests are the compiler's this-checks) */",
-   "        if (self->mC4) std_list_cCAMERA_GOBJPtr_dtor(self->mC4, 0);",
-   "        if (self->m9C) std_list_cGOBJPtr_dtor(self->m9C, 0);",
-   "        if (self->m70) std_map_cString_cSkaAnimationSetPtr_dtor(self->m70, -1);",
-   "        if (self->m54) String_Dtor(self->m54, 0);",
-   "        if (self->m3C) cLList_cHogFile_dtor(self->m3C, -1);"
+   "        }"
   ],
   "after_new": [
-   "        /* member destructors (the null tests are the compiler's this-checks) */",
-   "        if (self->mC4) std_list_cCAMERA_GOBJPtr_dtor(self->mC4, 0);",
-   "        if (self->m9C) std_list_cGOBJPtr_dtor(self->m9C, 0);",
-   "        if (self->m70) std_map_cString_cSkaAnimationSetPtr_dtor(self->m70, -1);",
-   "        if (self->m54) String_Dtor(self->m54, 0);",
-   "        if (self->m3C) cLList_cHogFile_dtor(self->m3C, -1);"
+   "        {",
+   "            void* q = self->k3C;",
+   "            LOCKC_36DF0()",
+   "            cMemMan_Deallocate(0, q, D_0049A890, 0xF8);",
+   "            UNLOCKC_36DF0()",
+   "        }"
   ]
  },
  {
@@ -34982,6 +35323,139 @@
    "                    last--;",
    "                }",
    "            }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/grenade_4.c",
+  "line": 563,
+  "before": [
+   "        if (HGet(&s->owner)) {",
+   "            Svc* svc = cSystemContainer_GetSystem(g_Game, D_004EE5C0);",
+   "            int* id = &HGet(&s->owner)->serial;",
+   "            float one = 1.0f;",
+   "            AiMsg(one, s->rec->noise, id, &ident.r3, 4).Send(svc);",
+   "        }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        switch (s->rec->kind) {",
+   "        case 3:",
+   "#else"
+  ],
+  "after": [
+   "        switch (s->rec->kind - 3) {",
+   "        case 0:",
+   "            { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x1F6); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), ident.r3, s->rec, 1); }",
+   "            break;",
+   "        case 1: case 2: case 3: case 4: case 5:",
+   "            if (hit) {"
+  ],
+  "after_new": [
+   "        switch (s->rec->kind - 3) {",
+   "        case 0:",
+   "#endif",
+   "            { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x1F6); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), ident.r3, s->rec, 1); }",
+   "            break;",
+   "#if REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/grenade_4.c",
+  "line": 569,
+  "before": [
+   "#if REGION_KOR",
+   "        switch (s->rec->kind) {",
+   "        case 3:",
+   "#else",
+   "        switch (s->rec->kind - 3) {",
+   "        case 0:"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x1F6); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), ident.r3, s->rec, 1); }",
+   "            break;",
+   "        case 1: case 2: case 3: case 4: case 5:",
+   "            if (hit) {",
+   "                V d = impact.Sub2(s->prev);",
+   "                V p = s->prev + d * 0.9f;"
+  ],
+  "after_new": [
+   "            { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x1F6); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), ident.r3, s->rec, 1); }",
+   "            break;",
+   "#if REGION_KOR",
+   "        case 4: case 5: case 6: case 7: case 8:",
+   "#else",
+   "        case 1: case 2: case 3: case 4: case 5:"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/grenade_4.c",
+  "line": 572,
+  "before": [
+   "#else",
+   "        switch (s->rec->kind - 3) {",
+   "        case 0:",
+   "#endif",
+   "            { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x1F6); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), ident.r3, s->rec, 1); }",
+   "            break;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        case 4: case 5: case 6: case 7: case 8:",
+   "#else"
+  ],
+  "after": [
+   "        case 1: case 2: case 3: case 4: case 5:",
+   "            if (hit) {",
+   "                V d = impact.Sub2(s->prev);",
+   "                V p = s->prev + d * 0.9f;",
+   "                { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x202); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), p, s->rec, 0); }",
+   "            } else {"
+  ],
+  "after_new": [
+   "        case 1: case 2: case 3: case 4: case 5:",
+   "#endif",
+   "            if (hit) {",
+   "                V d = impact.Sub2(s->prev);",
+   "                V p = s->prev + d * 0.9f;",
+   "                { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x202); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), p, s->rec, 0); }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/grenade_4.c",
+  "line": 576,
+  "before": [
+   "            { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x1F6); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), ident.r3, s->rec, 1); }",
+   "            break;",
+   "#if REGION_KOR",
+   "        case 4: case 5: case 6: case 7: case 8:",
+   "#else",
+   "        case 1: case 2: case 3: case 4: case 5:"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            if (hit) {",
+   "                V d = impact.Sub2(s->prev);",
+   "                V p = s->prev + d * 0.9f;",
+   "                { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x202); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), p, s->rec, 0); }",
+   "            } else {",
+   "                { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x205); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), ident.r3, s->rec, 0); }"
+  ],
+  "after_new": [
+   "            if (hit) {",
+   "                V d = impact.Sub2(s->prev);",
+   "                V p = s->prev + d * 0.9f;",
+   "                { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x202); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), p, s->rec, 0); }",
+   "            } else {",
+   "                { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x205); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), ident.r3, s->rec, 0); }"
   ]
  },
  {
@@ -36362,6 +36836,143 @@
    "        callback->b4 = 1;",
    "        callback->duration = callbackWaitDuration;",
    "        callback->b5 = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_9.c",
+  "line": 941,
+  "before": [
+   "        Ctl* c = self->ctl;",
+   "        if (c && c->State() == 4) return c->Handle(e);",
+   "    } else if ((t = *cMessage_Name(e), t == g_CasEventMsgClass) || (t = *cMessage_Name(e), t == D_004EE550) || (t = *cMessage_Name(e), t == D_00588038)) {",
+   "        Ctl* c = self->ctl;",
+   "        if (c && c->State() != 2 && c->State() != 4) return c->Handle(e);",
+   "    } else if ((t = *cMessage_Name(e), t == D_004EE698)) {"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "        switch (e->x28) {",
+   "        case 8: case 9: case 12: case 13: case 14: case 15: case 16: case 18:",
+   "            if (self->ctl) return self->ctl->Handle(e);",
+   "        case 10: case 11: case 17:",
+   "#else"
+  ],
+  "after": [
+   "        switch (e->x28 - 8) {",
+   "        case 8 - 8: case 9 - 8: case 12 - 8: case 13 - 8: case 14 - 8: case 15 - 8: case 16 - 8: case 18 - 8:",
+   "            if (self->ctl) return self->ctl->Handle(e);",
+   "        case 10 - 8: case 11 - 8: case 17 - 8:",
+   "        default:",
+   "            return 0;"
+  ],
+  "after_new": [
+   "        switch (e->x28 - 8) {",
+   "        case 8 - 8: case 9 - 8: case 12 - 8: case 13 - 8: case 14 - 8: case 15 - 8: case 16 - 8: case 18 - 8:",
+   "            if (self->ctl) return self->ctl->Handle(e);",
+   "        case 10 - 8: case 11 - 8: case 17 - 8:",
+   "#endif",
+   "        default:"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_9.c",
+  "line": 951,
+  "before": [
+   "        case 10: case 11: case 17:",
+   "#else",
+   "        switch (e->x28 - 8) {",
+   "        case 8 - 8: case 9 - 8: case 12 - 8: case 13 - 8: case 14 - 8: case 15 - 8: case 16 - 8: case 18 - 8:",
+   "            if (self->ctl) return self->ctl->Handle(e);",
+   "        case 10 - 8: case 11 - 8: case 17 - 8:"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        default:",
+   "            return 0;",
+   "        }",
+   "    } else if ((t = *cMessage_Name(e), t == D_00582680)) {",
+   "        if (self->ctl->State() == 2) cHuman_CreateGobjController(self, 2, 0, 0);",
+   "        self->Activate(0);"
+  ],
+  "after_new": [
+   "        default:",
+   "            return 0;",
+   "        }",
+   "    } else if ((t = *cMessage_Name(e), t == D_00582680)) {",
+   "        if (self->ctl->State() == 2) cHuman_CreateGobjController(self, 2, 0, 0);",
+   "        self->Activate(0);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_9.c",
+  "line": 966,
+  "before": [
+   "        case 2: {",
+   "            Ctl* c = self->ctl;",
+   "            void* p;",
+   "            if (!c || (c && c->State() != 2)) {",
+   "                if (g_ProfileLockEnabled) Alloc_Lock(9);",
+   "                g_ProfileLockDepth++;"
+  ],
+  "old": [
+   "                p = cMemMan_Allocate(0, 0x220, &D_0049D8D0, REGION_SEL(0x543, 0x548));"
+  ],
+  "new": [
+   "                p = cMemMan_Allocate(0, 0x220, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x543, 0x548), 0x54F));"
+  ],
+  "after": [
+   "                if (g_ProfileLockEnabled) EnableIntc(9);",
+   "                g_ProfileLockDepth--;",
+   "                if (p) p = cNetNPC_ctor(p, 0, self);",
+   "                cHuman_CreateGobjController(self, 4, 0, p);",
+   "                if (Active(self)) self->ctl->f48();",
+   "            }"
+  ],
+  "after_new": [
+   "                if (g_ProfileLockEnabled) EnableIntc(9);",
+   "                g_ProfileLockDepth--;",
+   "                if (p) p = cNetNPC_ctor(p, 0, self);",
+   "                cHuman_CreateGobjController(self, 4, 0, p);",
+   "                if (Active(self)) self->ctl->f48();",
+   "            }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_9.c",
+  "line": 1069,
+  "before": [
+   "            if (((unsigned char*)m2)[0x50]) m2->Update();",
+   "            x2->SetMtx(m2->mtx);",
+   "            }",
+   "        }",
+   "        self->x3450 = (int)self->x40;",
+   "        self->x3458 = self->x33A0;"
+  ],
+  "old": [
+   "        cCheckpoint_SetString(self->x33F0, REGION_SEL(e->x28, 0));"
+  ],
+  "new": [
+   "        cCheckpoint_SetString(self->x33F0, REGION_KSEL(REGION_SEL(e->x28, 0), 0));"
+  ],
+  "after": [
+   "        return 1;",
+   "    } else if ((t = *cMessage_Name(e), t == D_004F7940)) {",
+   "        self->x3594 = e->xC;",
+   "        if (!IsPl(self) || !self->b14 || (self->x3210 >> 31) & 1)",
+   "            Actor_Revive(self);",
+   "        else"
+  ],
+  "after_new": [
+   "        return 1;",
+   "    } else if ((t = *cMessage_Name(e), t == D_004F7940)) {",
+   "        self->x3594 = e->xC;",
+   "        if (!IsPl(self) || !self->b14 || (self->x3210 >> 31) & 1)",
+   "            Actor_Revive(self);",
+   "        else"
   ]
  },
  {

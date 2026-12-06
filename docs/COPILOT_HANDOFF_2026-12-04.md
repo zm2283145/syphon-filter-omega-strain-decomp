@@ -1,5 +1,34 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Final PAL and Korean matching batch (pal3)
+
+**441** PAL-different functions match the PAL build (up from 440) and **506**
+Korean-different functions match the Korean build (up from 503), with no
+earlier match lost. Region matching was stopped after this batch at the
+user's request.
+
+- PAL: `cGameSystem_dtor` (`src/SFOGame/Source/game_6.c`). PAL's
+  `cGameSystem` is 8 bytes larger, with the extra fields where the Korean
+  layout already has them, so the destructor shares the Korean path under
+  `#if REGION_KOR || REGION_PAL` and `REGION_KSEL(REGION_SEL(us, pal), kor)`.
+  Other units with Korean struct-layout guards may yield more PAL matches the
+  same way.
+- Korean round 8: `cGrenade_NextFrame`, `GuiInterfaceDecorator_onMessage` and
+  `cHuman_HandleMessage`. The Korean build switches on the raw value with the
+  original case labels (`addi`, not `addiu`); `cHuman_HandleMessage` also needs
+  nested `REGION_KSEL(REGION_SEL(...), ...)` values for its `__LINE__` constant
+  and its `cCheckpoint_SetString` argument.
+- Manifests: `config/SCES_520.33/region_hunks.json` has 950 PAL edits relative
+  to 6931875b, and `config/SCKA_200.32/region_hunks.json` has 1113 Korean edits
+  relative to the PAL-applied text.
+
+Verification: applying the hunks to main gives 950 already and 2063 already; a
+clean US build gives SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`. The PAL
+check gives 441 and the Korean check 506, with no failures and match lists
+identical to the agents' combined tree (`967b8d26`). Evidence:
+`build/agents/copilot_source_merge_20261204_goal/pal3/`.
+
 ## PAL round 2 and Korean round 7 (pal2)
 
 **440** PAL-different functions now match the PAL build (up from 213) and

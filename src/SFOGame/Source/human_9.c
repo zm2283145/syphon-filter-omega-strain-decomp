@@ -938,10 +938,17 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
         Ctl* c = self->ctl;
         if (c && c->State() != 2 && c->State() != 4) return c->Handle(e);
     } else if ((t = *cMessage_Name(e), t == D_004EE698)) {
+#if REGION_KOR
+        switch (e->x28) {
+        case 8: case 9: case 12: case 13: case 14: case 15: case 16: case 18:
+            if (self->ctl) return self->ctl->Handle(e);
+        case 10: case 11: case 17:
+#else
         switch (e->x28 - 8) {
         case 8 - 8: case 9 - 8: case 12 - 8: case 13 - 8: case 14 - 8: case 15 - 8: case 16 - 8: case 18 - 8:
             if (self->ctl) return self->ctl->Handle(e);
         case 10 - 8: case 11 - 8: case 17 - 8:
+#endif
         default:
             return 0;
         }
@@ -956,7 +963,7 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
             if (!c || (c && c->State() != 2)) {
                 if (g_ProfileLockEnabled) Alloc_Lock(9);
                 g_ProfileLockDepth++;
-                p = cMemMan_Allocate(0, 0x220, &D_0049D8D0, REGION_SEL(0x543, 0x548));
+                p = cMemMan_Allocate(0, 0x220, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x543, 0x548), 0x54F));
                 if (g_ProfileLockEnabled) EnableIntc(9);
                 g_ProfileLockDepth--;
                 if (p) p = cNetNPC_ctor(p, 0, self);
@@ -1059,7 +1066,7 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
         }
         self->x3450 = (int)self->x40;
         self->x3458 = self->x33A0;
-        cCheckpoint_SetString(self->x33F0, REGION_SEL(e->x28, 0));
+        cCheckpoint_SetString(self->x33F0, REGION_KSEL(REGION_SEL(e->x28, 0), 0));
         return 1;
     } else if ((t = *cMessage_Name(e), t == D_004F7940)) {
         self->x3594 = e->xC;

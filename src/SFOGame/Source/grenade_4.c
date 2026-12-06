@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0025AD80 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -559,11 +560,20 @@ extern "C" void cGrenade_NextFrame(Projectile* s, float dt)
             float one = 1.0f;
             AiMsg(one, s->rec->noise, id, &ident.r3, 4).Send(svc);
         }
+#if REGION_KOR
+        switch (s->rec->kind) {
+        case 3:
+#else
         switch (s->rec->kind - 3) {
         case 0:
+#endif
             { AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x1F6); if (ae) cAreaEffect_ctor(ae, HGet(&s->owner), ident.r3, s->rec, 1); }
             break;
+#if REGION_KOR
+        case 4: case 5: case 6: case 7: case 8:
+#else
         case 1: case 2: case 3: case 4: case 5:
+#endif
             if (hit) {
                 V d = impact.Sub2(s->prev);
                 V p = s->prev + d * 0.9f;

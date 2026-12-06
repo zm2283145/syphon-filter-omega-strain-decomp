@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin std_vector_GuiAnimationTrack_pointer2iterator */
 #pragma push /* merge_units */
 /*
@@ -227,10 +228,15 @@ static inline void GC1(void* d, const void* s) { __int128 q; __asm__ volatile("l
 static inline void GC1L(void* d, const void* s) { const void* ss = s; void* dd = d; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q) : "r"(dd), "r"(ss) : "memory"); }
 static inline float Yv(E_4173B0* e) { return e->y; }
 static inline float Tm(Inst_4173B0* i) { return i->t; }
+#define KC_4173B0(n) ((n) + REGION_KSEL(0, 4))
 extern "C" bool GuiInterfaceDecorator_onMessage(Self_4173B0* self, int a1, unsigned short msg, int p1, int p2)
 {
+#if REGION_KOR
+    switch (msg) {
+#else
     switch (msg - 4) {
-    case 11: {
+#endif
+    case KC_4173B0(11): {
         E_4173B0* e = self->cur;
         Inst_4173B0* inst;
         bool r;
@@ -238,23 +244,23 @@ extern "C" bool GuiInterfaceDecorator_onMessage(Self_4173B0* self, int a1, unsig
         return r;
 
     }
-    case 2:
+    case KC_4173B0(2):
         GuiInterfaceDecorator_StartAnimation(self, (char*)p1);
         return 0;
-    case 1:
+    case KC_4173B0(1):
         if (p1) *(Inst_4173B0**)p1 = self->inst;
         return 1;
-    case 3:
+    case KC_4173B0(3):
         if (p1 == 0 || 0.0f == *(float*)p1) return 1;
         if (self->inst) cAnimator_NextFrame(self->inst, *(float*)p1);
         return 0;
-    case 5:
+    case KC_4173B0(5):
         if (p1 && self->inst) *(float*)p1 = self->inst->t;
         return 1;
-    case 4:
+    case KC_4173B0(4):
         if (p1 && self->inst) *(float*)p1 = self->inst->Time();
         return 1;
-    case 0: {
+    case KC_4173B0(0): {
         E_4173B0* e = GuiInterfaceDecorator_FindEvent(self, (char*)p1);
         if (e && p2) {
             *(E_4173B0**)p2 = e;
@@ -262,11 +268,11 @@ extern "C" bool GuiInterfaceDecorator_onMessage(Self_4173B0* self, int a1, unsig
         }
         return 0;
     }
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10: {
+    case KC_4173B0(6):
+    case KC_4173B0(7):
+    case KC_4173B0(8):
+    case KC_4173B0(9):
+    case KC_4173B0(10): {
         if (self->inst == 0) break;
         switch (msg) {
         case 10:
@@ -290,7 +296,7 @@ extern "C" bool GuiInterfaceDecorator_onMessage(Self_4173B0* self, int a1, unsig
         self->cur = 0;
         return 0;
     }
-    case 14: {
+    case KC_4173B0(14): {
         V4_4173B0 v;
         GC1L(&v, &self->v60);
         void* xx = &self->v60; /* dead on purpose */

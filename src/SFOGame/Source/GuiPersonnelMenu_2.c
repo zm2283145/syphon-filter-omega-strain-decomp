@@ -131,7 +131,7 @@ extern void* cMessage_dtor(void* msg, short flags);
 void GuiPersonnelMenu_SetMode(Self_355490* self, int on)
 {
     char buf[0x20];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     self->state = on;
 #endif
     if (on == 1) {
@@ -160,7 +160,7 @@ void GuiPersonnelMenu_SetMode(Self_355490* self, int on)
         }
         StopVoice_355490(self);
     }
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
     self->state = on;
 #endif
 }

@@ -124,21 +124,40 @@ void GuiCanvas_Transition(void* ui, void* self, void* pg);
 int GuiWidget_onMessage(void* self, W_2A01C0* w, int msg, int sub, char* text);
 }
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: the buttons are cached widgets; page 0 picks online/offline, page 1 (online) picks the network. */
+#if REGION_KOR
+/* Korean: connection state at 0x10, reconnect prompt bytes at 0x5E/0x5F */
+struct S_pal_2A01C0 { char pad[0x10]; int state10; char pad14[0x34]; W_2A01C0* w48; W_2A01C0* w4C; W_2A01C0* w50; W_2A01C0* w54; int state58; char pad5C[2]; unsigned char b5E; unsigned char b5F; };
+#else
 struct S_pal_2A01C0 { char pad[0x48]; W_2A01C0* w48; W_2A01C0* w4C; W_2A01C0* w50; W_2A01C0* w54; int state58; };
+#endif
 struct FE_pal_2A01C0 { char pad[0x2ED]; unsigned char b2ED; };
 extern "C" void GuiOnlineOfflineSelect_SetMode(void* self, int mode);
 #endif
 extern "C" int GuiOnlineOfflineSelect_onMessage(void* self, W_2A01C0* w, int msg, int sub, char* text)
 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     S_pal_2A01C0* s = (S_pal_2A01C0*)self;
     unsigned short m = msg;
     if (m == 2) {
+#if REGION_KOR
+        if (s->state10 == 0) {
+#endif
         if (s->state58 == 0) {
             if (w == s->w48) {
+#if REGION_KOR
+                /* Korean: "online" connects at once (no second page) */
+                void* pg;
+                ((FE_pal_2A01C0*)D_004FFC04)->b2ED = 0;
+                D_00532FE8 = 0;
+                FrontEnd_SetOnlineMode(D_004FFC04, 1);
+                D_004FFC04->b32 = 0;
+                pg = GuiManager_OpenGui(Gui_Manager(), D_004AAE80, D_004AAE98);
+                GuiCanvas_Transition(Gui_Canvas(), self, pg);
+#else
                 GuiOnlineOfflineSelect_SetMode(self, 1);
+#endif
                 return 1;
             }
             if (w == s->w4C) {
@@ -169,7 +188,20 @@ extern "C" int GuiOnlineOfflineSelect_onMessage(void* self, W_2A01C0* w, int msg
                 return 1;
             }
         }
+#if REGION_KOR
+        }
+#endif
     }
+#if REGION_KOR
+    /* Korean: the reconnect prompt (box 0x15B3) records its answer */
+    if (m == 0x1A || m == 0x1B) {
+        if (sub == 0x15B3) {
+            s->b5E = 0;
+            s->b5F = m == 0x1A;
+            return 1;
+        }
+    }
+#endif
 #else
     unsigned short m = msg;
     if (m == 2) {

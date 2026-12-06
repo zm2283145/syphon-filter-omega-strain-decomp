@@ -579,7 +579,18 @@ extern "C" void GuiStartMenu_ActivateOption(Self_4562E0* self, int which)
     case 5:
         pg = GuiManager_OpenGui(Gui_Manager(), D_004C1BF8, D_004C1C08);
         break;
-    case 6:
+#if REGION_KOR
+    case 6: /* Korean: "restart" entry (box id 1); quit moves to 7 */
+        if (g_GameState != 0x13 && g_GameState != 0x14) {
+            char* t = nGlobalization_GetString_charP("RestartTitle");
+            char* m = nGlobalization_GetString_charP("RestartMessage");
+            if (t && m) {
+                cGameFrontEnd_PushMessageBox(D_004FFC04, 5, t, m, self, 1, 0);
+            }
+        }
+        break;
+#endif
+    case REGION_KSEL(6, 7):
         if (g_GameState != 0x13 && g_GameState != 0x14) {
             char* t = nGlobalization_GetString_charP(D_004C1C18);
             char* m = nGlobalization_GetString_charP(D_004C1C28);

@@ -571,6 +571,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cMachine_InitINI",
+   "symbol": "cMachine_InitINI",
+   "unit": "SFOGame/Source/machine",
+   "region_address": "0x00175EB0",
+   "us_address": "0x00165630",
+   "size": 820,
+   "carry_status": "absent"
+  },
+  {
    "name": "cMachine_UnloadLoadingScreen",
    "symbol": "cMachine_UnloadLoadingScreen",
    "unit": "SFOGame/Source/machine_3",
@@ -2137,6 +2146,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiGameOptions_onAdd",
+   "symbol": "GuiGameOptions_onAdd",
+   "unit": "SFOGame/Source/GuiGameOptions_11",
+   "region_address": "0x0029D690",
+   "us_address": "0x0029B360",
+   "size": 1492,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiGameOptions_onAdvanceTime",
    "symbol": "GuiGameOptions_onAdvanceTime",
    "unit": "SFOGame/Source/GuiGameOptions_11",
@@ -2387,6 +2405,15 @@
    "us_address": "0x002A0070",
    "size": 172,
    "carry_status": "unplaced"
+  },
+  {
+   "name": "GuiOnlineOfflineSelect_onMessage",
+   "symbol": "GuiOnlineOfflineSelect_onMessage",
+   "unit": "SFOGame/Source/GuiOnlineOfflineSelect",
+   "region_address": "0x002A46D0",
+   "us_address": "0x002A01C0",
+   "size": 612,
+   "carry_status": "absent"
   },
   {
    "name": "GuiOnlineOfflineSelect_onInput",
@@ -3649,6 +3676,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiPersonnelMenu_SetMode",
+   "symbol": "GuiPersonnelMenu_SetMode",
+   "unit": "SFOGame/Source/GuiPersonnelMenu_2",
+   "region_address": "0x00367550",
+   "us_address": "0x00355490",
+   "size": 592,
+   "carry_status": "absent"
+  },
+  {
    "name": "GetCodename",
    "symbol": "GetCodename",
    "unit": "SFOGame/Source/GuiScoresEquip",
@@ -3745,6 +3781,15 @@
    "region_address": "0x003764E0",
    "us_address": "0x00455B60",
    "size": 176,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiStartMenu_ActivateOption",
+   "symbol": "GuiStartMenu_ActivateOption",
+   "unit": "SFOGame/Source/GuiStartMenu_3",
+   "region_address": "0x00376C80",
+   "us_address": "0x004562E0",
+   "size": 916,
    "carry_status": "absent"
   },
   {
@@ -7670,6 +7715,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 694,
- "bytes": 464508
+ "count": 699,
+ "bytes": 468940
 }

@@ -353,7 +353,7 @@ matches, but a data relocation target differs); `mismatch`.
     helper is called from `GuiTitleScreen_VerifyMemCard` (2), `FrontEnd_SetLoadingScreen`, `SaveAgentWidget_Prepare` and
     `SaveAgentWidget_SpaceCheck`, where the Korean code has the compiled shape.
 
-* **Round 12 (claude-kor-4): the unit compiler, memory-card messages, more PAL forms (628 -> 694).**
+* **Round 12 (claude-kor-4): the unit compiler, memory-card messages, more PAL forms (628 -> 699).**
   * **The "unfilled delay slot / aligned label" signature is the compiler build.** Korean is CodeWarrior b38 output
     throughout. `tools/region_match.py` only mapped b50 to b38; units the US configuration compiles with
     `mwcps2-3.0.3-020716` (`AgentData_9`, `GuiStartMenu_8`) were therefore compiled with 3.0.3 for Korean too, and 3.0.3
@@ -448,6 +448,10 @@ matches, but a data relocation target differs); `mismatch`.
     `onWake` / `ListConfigs` take a short path when the reconnect prompt was accepted (`KOR_005446D8`, state 0xB);
     `HandleEvent` records the answer of box 0x22 in two bytes at 0x140; `onAdd` shows `"label_press"` on the logo page.
     `ListConfigs` is pal-3's natural C++ with a `Data()` accessor in `push_back` (hoisted data-pointer address, spilled).
+  * **Fourth batch.** `cMachine_InitINI` (PAL form; eight languages; one start flag), `GuiGameOptions_onAdd` (PAL form
+    without the PAL-only hidden video-mode row), `GuiPersonnelMenu_SetMode` (state stored first, no PAL language cases),
+    `GuiStartMenu_ActivateOption` (Korean menu entry 6 = restart, quit moves to 7), `GuiOnlineOfflineSelect_onMessage`
+    (state gate at 0x10, "online" connects at once, the reconnect box 0x15B3 records its answer).
 
 ## Blockers / skipped
 
@@ -495,7 +499,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-694 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+699 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

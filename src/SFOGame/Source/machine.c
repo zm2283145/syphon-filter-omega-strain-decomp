@@ -191,7 +191,9 @@ void cMachine_InitINI(Game* g) {
         g->height = 0x1C0;
         g->fps = 0x1E;
     } }}
+#if !REGION_KOR /* Korean sets only the second flag here */
     D_004FFBB5 = 1;
+#endif
     D_004FFBB1 = 1;
     g->invFps = 1.0f / g->fps;
     { char* net = cSFOini_GetKeyValue("NET_BUFFER_SIZE");
@@ -205,12 +207,12 @@ void cMachine_InitINI(Game* g) {
         if (String_CompareNoCase(s, "PS2_SETTING") == 0) {
             Language_FromSystem(ukEnglish);
         } else {
-            for (i = 0; i < 7; i++) {
+            for (i = 0; i < REGION_KSEL(7, 8); i++) { /* Korean: eight languages */
                 if (String_CompareNoCase(s, nGlobalization_GetLanguageName_eLanguage(i)) == 0) {
                     Loc_SetLanguage(i);
                     break;
                 }
-                if (i == 6) {
+                if (i == REGION_KSEL(6, 7)) {
                     Language_FromSystem(ukEnglish);
                     break;
                 }
@@ -222,14 +224,14 @@ void cMachine_InitINI(Game* g) {
     v = cSFOini_GetKeyValue("BOOT_VALID_LANGUAGES");
     if (v && *v) {
         if (strstr(v, nGlobalization_GetLanguageName_void()) == 0) {
-            for (j = 0; j < 7; j++) {
+            for (j = 0; j < REGION_KSEL(7, 8); j++) {
                 char* name = nGlobalization_GetLanguageName_eLanguage(j);
                 if (Libc_Strncmp(v, name, strlen(name)) == 0) {
                     Loc_SetLanguage(j);
                     return;
                 }
-                if (j == 6) {
-#if REGION_PAL
+                if (j == REGION_KSEL(6, 7)) {
+#if REGION_PAL || REGION_KOR
                     if (ukEnglish) {
                         Loc_SetLanguage(1);
                     } else {

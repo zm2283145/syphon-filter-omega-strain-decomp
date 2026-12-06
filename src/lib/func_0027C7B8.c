@@ -96,6 +96,32 @@ int sceNetcnfifLoadEntryAuto(const char *path, unsigned int flags, const char *n
         sceNetcnfifGetResult(&res);
         if (res.result < 0)
             { Libc_Free(list1); Libc_Free(list2); return -1; }
+#ifdef SFO_PAL
+        /* PAL (netcnfif built with ee-gcc 2.96): the original compares in an if/else on the mode with the
+           match bookkeeping written in both arms; cross-jumping merges the two tails into the code the
+           conditional-expression form gives, but the register allocator has seen `match` referenced in
+           both arms (11 references), so `match` and `path` keep registers and `mode`/`found` live in the
+           frame, as in the PAL executable. No device. */
+        if (mode == 1) {
+            if (strcmp(found + 8, dst) == 0) {
+                if (match != 0) {
+                    Libc_Free(list1);
+                    Libc_Free(list2);
+                    return -12;
+                }
+                match = e;
+            }
+        } else {
+            if (strcmp(found + 8, dst + 0x100) == 0) {
+                if (match != 0) {
+                    Libc_Free(list1);
+                    Libc_Free(list2);
+                    return -12;
+                }
+                match = e;
+            }
+        }
+#else
         if ((mode == 1 ? strcmp(found + 8, dst) : strcmp(found + 8, dst + 0x100)) == 0) {
             if (match != 0) {
                 Libc_Free(list1);
@@ -104,15 +130,20 @@ int sceNetcnfifLoadEntryAuto(const char *path, unsigned int flags, const char *n
             }
             match = e;
         }
+#endif
     }
     if (match == 0)
         { Libc_Free(list1); Libc_Free(list2); return -8; }
     FlushCache(0);
+#ifndef SFO_PAL
     /* do-while(0) nesting raises match's loop-weighted ref count so global
        alloc spills found instead of match, as in retail */
     do { do {
+#endif
     sceNetcnfifLoadEntry(path, 0, match->name, dst);
+#ifndef SFO_PAL
     } while (0); } while (0);
+#endif
     while (sceNetcnfifSync(block))
         ;
     sceNetcnfifGetResult(&res);

@@ -1,0 +1,2 @@
+/* PAL-only symbol names (absent from the US link), resolved by tools/region_match.py. */
+__umoddi3 = 0x0011B278; /* compiler runtime helper for 64-bit unsigned %; the routine is Libgcc_Umoddi3 (same address in US). The US build never emits a call to it from MWCC code; PAL cGameFrontEnd_NextFrame does. */

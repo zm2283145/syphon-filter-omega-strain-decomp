@@ -499,6 +499,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cMachine_NextFrame",
+   "symbol": "NextFrame__8cMachineFv",
+   "unit": "SFOGame/Source/machine_4",
+   "region_address": "0x001783C0",
+   "us_address": "0x00167C40",
+   "size": 5784,
+   "carry_status": "absent"
+  },
+  {
    "name": "StringPool_Load",
    "symbol": "StringPool_Load",
    "unit": "SFOGame/Source/machine_2",
@@ -1162,6 +1171,15 @@
    "region_address": "0x0027C1A8",
    "us_address": "0x0027C720",
    "size": 148,
+   "carry_status": "absent"
+  },
+  {
+   "name": "sceNetcnfifLoadEntryAuto",
+   "symbol": "sceNetcnfifLoadEntryAuto",
+   "unit": "lib/func_0027C7B8",
+   "region_address": "0x0027C240",
+   "us_address": "0x0027C7B8",
+   "size": 972,
    "carry_status": "absent"
   },
   {
@@ -2134,6 +2152,15 @@
    "region_address": "0x002A8080",
    "us_address": "0x002CB8C0",
    "size": 568,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cGameFrontEnd_NextFrame",
+   "symbol": "cGameFrontEnd_NextFrame",
+   "unit": "SFOGame/Source/gameFrontEnd_7",
+   "region_address": "0x002A8330",
+   "us_address": "0x002CBB30",
+   "size": 664,
    "carry_status": "absent"
   },
   {
@@ -3991,6 +4018,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cSubtitleFeed_LoadINI",
+   "symbol": "cSubtitleFeed_LoadINI",
+   "unit": "Libs/SFOLib/Source/MovieSubtitles_2",
+   "region_address": "0x00432E10",
+   "us_address": "0x00410C20",
+   "size": 720,
+   "carry_status": "absent"
+  },
+  {
    "name": "cSubtitleFont_Display",
    "symbol": "cSubtitleFont_Display",
    "unit": "Libs/SFOLib/Source/MovieSubtitles_2",
@@ -5463,6 +5499,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 481,
- "bytes": 325176
+ "count": 485,
+ "bytes": 333316
 }

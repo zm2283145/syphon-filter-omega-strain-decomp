@@ -36,7 +36,14 @@
  *   (`i <= sh` compiles to different code). Judged original, not a device.
  * - GCC-style asm for the VU0 identity-matrix store (sqc2/qmfc2/pcpyud/pexcw).
  * Removed earlier: the Metrowerks asm register tie (`move a2, i / move a3, r`) with its merged VPTicks inline, and
- * `#pragma opt_rotateloops off`. No register-tying asm remains.
+ * `#pragma opt_rotateloops off`. No register-tying asm remains in the US build.
+ * PAL only (SCES_520.33, #if REGION_PAL): ONE FIXED REGISTER (ladder step 4). The PAL-only local `box` is
+ * initialised through `int none = -2; asm { move v0, none } int box = none;`. The asm statement emits no
+ * instruction; it ties the temporary `none` to $v0, so the copy into the callee-saved `box` cannot be
+ * coalesced and the compiler emits retail's `addiu v0,zero,-2 ... daddu s4,v0` (the Korean build has the same
+ * pair). Why: mwcc emits every constant assignment as temporary + move and the allocator coalesces the move
+ * unless temporary and target interfere; about 135 natural forms (types, casts, inline/enum/struct sources,
+ * chained and dead assignments, shared constants, function-level optimisation pragmas) all coalesce.
  *
  * Integration: the message destructors (cStartLevelMsg 0x169210 and cPauseMusicMsg 0x169270, owned by machine_9;
  * cNextFrameMsg 0x133900, owned elsewhere) are user-declared weak and placed in .dtors_drop, so only NextFrame lands
@@ -84,7 +91,7 @@ struct tRECT { float x0, y0, x1, y1; };
 struct Viewport { tRECT win; char pad10[0xF0 - 0x10]; int ominz; int pminz; float omaxz; float pmaxz; float fov; unsigned char isOrtho; unsigned char isOnScreen; unsigned char isDirty; char pad107[0x110 - 0x107]; };
 struct XLibT { char pad[0x1F0]; Viewport vp[8]; char padA70[0xA80 - 0xA70]; __int128 view[16][4]; };
 // Only the proven retail frontend pointer is exposed; prefix remains opaque.
-struct GameSystemInterface { char opaque[0xB4]; FrontEnd* mFrontEnd; };
+struct GameSystemInterface { char opaque[REGION_SEL(0xB4, 0xBC)]; FrontEnd* mFrontEnd; }; /* PAL: the front end pointer sits 8 bytes later */
 struct cMachine {
     unsigned char NextFrame();
     char pad0[0x2C];
@@ -546,9 +553,12 @@ unsigned char cMachine::NextFrame()
                     QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGLIB::cNextFrameMsg(), gameSound, 1);
                 }
 #if REGION_PAL
-                /* PAL near miss (2 words): retail initialises this local through a temporary and a
-                 * copy (`addiu v0,zero,-2 ... daddu s4,v0`); every int form compiles to one addiu. */
-                int box = -2;
+                /* Retail initialises this local through a temporary and a copy (`addiu v0,zero,-2 ...
+                 * daddu s4,v0`). FIXED REGISTER (see the file header): the asm emits nothing and ties
+                 * `none` to $v0 so that the copy survives register allocation. */
+                int none = -2;
+                asm { move v0, none }
+                int box = none;
 #endif
                 if (g_IsMultiplayer) {
                     cHeadSet_NextFrame(0);

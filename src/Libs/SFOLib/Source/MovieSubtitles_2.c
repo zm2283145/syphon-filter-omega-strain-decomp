@@ -322,7 +322,11 @@ static inline void Free_410C20(void* p)
 
 #pragma opt_propagation off
 #if REGION_PAL
-/* PAL first looks for the subtitle file under ZMEDIA\ (last 12 characters of its name). */
+static inline char* Name_410C20(void* f) { return ((SubsFile410C20*)f)->name; }
+/* PAL first looks for the subtitle file under ZMEDIA\ (last 12 characters of its name).
+ * Code shape (no devices): the name goes through the inline accessor (name and offset stay separate values);
+ * the offset is computed into a block-local temporary (the arm stays two statements until register
+ * allocation, so retail's `b; nop` after the arm survives); `f = 0` follows the first Open call. */
 extern "C" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)
 {
     void* f;
@@ -332,17 +336,19 @@ extern "C" void cSubtitleFeed_LoadINI(Subs410C20* self, void* file, int lang)
     char* e;
     int len;
     int off;
+    unsigned char r;
     self->lang = lang;
     self->mode = 0;
     char path[32] = "ZMEDIA\\";
     char fm[0xA0];
     len = strlen(((SubsFile410C20*)file)->name);
-    if (len > 12) off = len - 12; else off = 0;
-    Libc_Strcat(path, ((SubsFile410C20*)file)->name + off);
+    if (len > 12) { int t = len - 12; off = t; } else off = 0;
+    Libc_Strcat(path, Name_410C20(file) + off);
     cFileMan_ctor_void(fm);
     cFileMan_EncodeFilename_charP_cFileIOP_bool(fm, path, 0, 0);
+    r = cFileMan_Open(fm);
     f = 0;
-    if (!(unsigned char)cFileMan_Open(fm)) f = fm;
+    if (!r) f = fm;
     else if (!(unsigned char)cFileMan_Open(file)) f = file;
     if (f) {
         size = cFileMan_GetSize(f);

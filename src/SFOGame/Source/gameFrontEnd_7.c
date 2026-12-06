@@ -252,6 +252,13 @@ static inline void PalLoadingDotsBB30(int box, ObjCBB30::PalS300BB30* s)
 }
 #endif
 
+#if REGION_PAL || REGION_KOR
+/* PAL/Korean device (ladder step 2, optimisation pragma): retail forms the address of the list tail in two
+ * steps (`addiu v1,s3,0x300; addiu s0,v1,4`). With `#pragma opt_propagation off` the pointer local `l` below
+ * is not folded into `&l->p`; the pragma changes no other instruction of this function. s300 reads as an MSL
+ * std::list (size, tail node) whose back() is used twice. The US build is compiled without the pragma. */
+#pragma opt_propagation off
+#endif
 extern "C" void cGameFrontEnd_NextFrame(ObjCBB30* o)
 {
     if (o->b28 || o->b2D) {
@@ -272,8 +279,10 @@ extern "C" void cGameFrontEnd_NextFrame(ObjCBB30* o)
             GuiCanvas_AdvanceAnimations(Gui_Canvas(), dt);
 #if REGION_PAL || REGION_KOR
             if (o->f258 && o->f2FC) {
-                pp = &o->s300.p;
-                if (o->s300.p->b30) {
+                PalSubBB30* h = o->s300.p;
+                ObjCBB30::PalS300BB30* l = &o->s300;
+                pp = &l->p;
+                if (h->b30) {
                     char text[256];
                     char dots[4];
                     PalYBB30* y;

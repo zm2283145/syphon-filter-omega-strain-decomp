@@ -147,6 +147,9 @@ After `ninja -t clean`, `ninja report` needs the target objects again
 * Round pal8 (claude-pal-3): 481 (+3). GuiCommandCenter_onAdvanceTime (0x297A80),
   GuiKeyboard_ApplyLayout (0x332240) and GuiOnlineConnect_ListConfigs (0x29E830); see
   "US devices are not PAL source" and "Natural C++ for new PAL code" below.
+* Round pal9 (claude-pal-4): 485 (+4), every PAL function matches (14,342 / 14,342).
+  cMachine_NextFrame (0x1783C0), cGameFrontEnd_NextFrame (0x2A8330), cSubtitleFeed_LoadINI
+  (0x432E10) and sceNetcnfifLoadEntryAuto (0x27C240); see "The last four" below.
 * 8 more functions match with unchanged US code. The carry-over missed them because their
   relocations point at different PAL addresses (`unchanged_code`). Static initializers
   (`__sinit_*`) are counted when their data references resolve by content
@@ -280,6 +283,46 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   * `"aolnet"` and `".userid."` are string literals held in locals: the address of a literal
     stays in a register across calls, the address of an extern array is re-materialised at
     every use.
+* **The last four** (pal9). Each was a near miss for several rounds; what closed them:
+  * *cSubtitleFeed_LoadINI* (natural source). MWCC turns `if (c) x = a; else x = 0;` into the
+    short form `x = 0; if (c) x = a;` when both arms are single instructions. PAL keeps the
+    if/else with the arm's instruction in the branch delay slot and an empty `b; nop` behind
+    it. A block-local temporary gives that: `if (len > 12) { int t = len - 12; off = t; } else
+    off = 0;` keeps the arm two statements until register allocation coalesces the copy. The
+    name goes through an inline accessor (array decay keeps name and offset separate), and
+    `f = 0` follows the first `cFileMan_Open` (`r = Open(fm); f = 0; if (!r) f = fm; ...`).
+  * *sceNetcnfifLoadEntryAuto* (ee-gcc 2.96, natural source). The residue was global register
+    allocation only (PAL: `match` and `path` in registers, `mode` and `found` in the frame).
+    The `-dl`/`-dg` dumps give references and live length per pseudo; 2.96 orders by
+    `floor_log2(refs) * refs / live_length`, and a pseudo whose first set is a constant has its
+    live length doubled (`update_equiv_regs`), which is why `found` and `match` lose. PAL's
+    order needs 10 to 15 references to `match`. Writing the mode test as `if (mode == 1) { if
+    (!strcmp(...)) { if (match) return -12; match = e; } } else { ...same... }` gives 11: the
+    allocator sees both arms, and cross-jumping after reload merges the two tails into the
+    code the conditional-expression form produces. The US unit's `do { } while (0)` device is
+    compiled out for PAL; loop wrappers leave no loop notes in 2.96.
+  * *cGameFrontEnd_NextFrame* (ladder step 2, pragma). PAL forms the address of the message
+    list's tail node in two instructions (`addiu v1,s3,0x300; addiu s0,v1,4`). Every accessor,
+    array, iterator and upcast form folds to one `addiu` (a `this` upcast keeps a null check).
+    The US image has 33 such two-step addresses; the matched sources get them with
+    `#pragma opt_propagation off` and a pointer local, and so does this function
+    (`PalSubBB30* h = o->s300.p; PalS300BB30* l = &o->s300; pp = &l->p;`). The pragma is under
+    `#if REGION_PAL || REGION_KOR` and changes no other instruction. The `% 1000` on the
+    64-bit time calls the compiler helper `__umoddi3`; the US link has no symbol of that
+    name, so `config/SCES_520.33/region_symbols.txt` names PAL 0x11B278 (the routine carried
+    as Libgcc_Umoddi3).
+  * *cMachine_NextFrame* (ladder step 4, one fixed register). PAL and Korean initialise the
+    local `box` with `addiu v0,zero,-2 ... daddu s4,v0`. MWCC emits every constant assignment
+    as temporary + move and the allocator coalesces the move unless the two interfere (the
+    only other MWCC instance in the US image is cGameSystem_Reset's `if (x == 1) mode = 1`,
+    where the constant is shared with the compare and `mode` is live). About 135 natural
+    forms coalesce; function-level optimisation pragmas change nothing. The source uses
+    `int none = -2; asm { move v0, none } int box = none;`: the asm statement emits no
+    instruction and ties `none` to `$v0`. Also needed: PAL's `g_Game.mFrontEnd` is at +0xBC
+    (US +0xB4); the quick compare masks relocations and did not show it.
+  * None of the three MWCC residues comes from the compiler build: the units are b38 in the US
+    configuration, b50 and b52 give identical PAL code, 3.0.3 and the 3.0.1 builds differ in
+    hundreds of words and show none of the three shapes.
 * **Address CSE** (pal4): when one member is read and written (or read several times around
   calls) through the same struct view, MWCC keeps the member's address in a callee-saved
   register; PAL reloads from the object. Reading through a second view of the same object
@@ -302,13 +345,8 @@ After `ninja -t clean`, `ninja report` needs the target objects again
 * Earlier blockers that are now matched: the `PushMessageBox` callers, the PAL video
   rewrites (GetDisplayFlags, Render, FirstFrame, Init), cFont_ctor/dtor, cDME_ExitGame,
   SFOLibInit_RequestEzNetConfig and GuiOnlineConnect_ctor.
-* **Near misses**: cSubtitleFeed_LoadINI (PAL keeps
-  `len - 12` in `v1` in the `bnez` delay slot and adds it to `file + 4` after the join),
-  cGameFrontEnd_NextFrame (PAL computes `&o->s300` and `+ 4` in two instructions before
-  the test), cMachine_NextFrame (pal5: PAL logic written in
-  machine_4.c; 2 words and a register rotation are left: PAL initialises the local `box = -2`
-  through a temporary and a copy, `addiu v0,zero,-2 ... daddu s4,v0`, every `int` form folds
-  to one `addiu`; an `unsigned short` box reproduces the copy and all registers).
+* **Near misses**: none left (pal9 matched cSubtitleFeed_LoadINI, cGameFrontEnd_NextFrame,
+  cMachine_NextFrame and sceNetcnfifLoadEntryAuto; see "The last four").
 * **Not in the PAL executable** (`config/SCES_520.33/absent_functions.txt`, left out of the
   PAL totals by `tools/region_progress.py`, so the PAL total is 14,343 functions = the US
   list minus these six; see docs/region_progress.md): cMan_BloodHitPart (removed with its only
@@ -320,10 +358,7 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   this destructor, 0x375530 and 0x46BBC0, both carried by GuiObjectives_dtor_2 and
   GuiMapScreen_dtor_void; US has three); the two string-compare template copies of
   GuiOnlineOfflineSelect_3 (no copy inside the PAL unit 0x2A3390-0x2A3F50).
-* **SDK**: the ez libraries match (pal7).
-  sceNetcnfifLoadEntryAuto (gcc 2.96) is a register-allocation near miss: PAL keeps `match`
-  in a register and `mode` on the stack, ours the reverse (20 bytes shorter); the US
-  devices and earlier definitions in the unit do not change it.
+* **SDK**: the ez libraries (pal7) and sceNetcnfifLoadEntryAuto (pal9) match.
 * About 260 remaining functions differ in length or control flow. `classify` and `diff`
   show them, ranked by how many lines differ.
 
@@ -360,7 +395,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `Libs/SFOLib/Source/MemCard_3`: cMemCard_MakeGameDir 0x0042F8B0, cMemCard_Init 0x00430680
 - `Libs/SFOLib/Source/MemCard_5`: MemCard_MemCardIdle 0x00431160
 - `Libs/SFOLib/Source/MoviePlayer_2`: cMoviePlayer_Init 0x00419E60, cMoviePlayer_PurgeBuffers 0x0041A260, MoviePlayer_AllocBuffers 0x0041A740
-- `Libs/SFOLib/Source/MovieSubtitles_2`: cSubtitleFeed_ParseINISectionFEED 0x004320F0, cSubtitleFont_Display 0x004330E0
+- `Libs/SFOLib/Source/MovieSubtitles_2`: cSubtitleFeed_ParseINISectionFEED 0x004320F0, cSubtitleFeed_LoadINI 0x00432E10, cSubtitleFont_Display 0x004330E0
 - `Libs/SFOLib/Source/MovieSubtitles_3`: cMovieSubtitles_Render 0x00433B70, cMovieSubtitles_NextFrame 0x00434060, cMovieSubtitles_ResetText 0x00434360, cSubtitleFeed_GetLanguage 0x00434400, cSubtitleFeed_GetEndTime 0x00434430, cSubtitleFeed_GetStartTime 0x00434460, cSubtitleFeed_GetText 0x004344D0, cSubtitleFeed_GetNumLines 0x00434510, cSubtitleFeed_GetDisplayFlags 0x00434540, cMovieSubtitles_FirstFrame 0x00434580, cMovieSubtitles_Purge 0x00434680, cMovieSubtitles_Init 0x00434960
 - `Libs/SFOLib/Source/MovieSubtitles_4`: cSubtitleFont_GetBounds 0x00433890, cSubtitleFont_dtor 0x004339C0
 - `Libs/SFOLib/Source/NetObj_2`: cNetObj_SendMessage_int_int_ucharP_int_etc 0x0041C770
@@ -466,7 +501,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `SFOGame/Source/gameFrontEnd_2`: cGameFrontEnd_CloseCharacter 0x002A6140, FrontEnd_GetCharacterData 0x002A6210, cGameFrontEnd_CloseZeusHog 0x002A62E0, cGameFrontEnd_OpenZeusHog 0x002A63A0, cGameFrontEnd_LobbyStopAccountScreen 0x002A6620, cGameFrontEnd_LobbyStartAccountScreen 0x002A6810, cGameFrontEnd_LobbyCreate 0x002A6BD0
 - `SFOGame/Source/gameFrontEnd_4`: cGameFrontEnd_LobbyCallback 0x002A8BC0, cGameFrontEnd_Init 0x002A8DE0, cGameFrontEnd_ctor 0x002A8FC0
 - `SFOGame/Source/gameFrontEnd_6`: cGameFrontEnd_PushMessageBox 0x002A7410, cGameFrontEnd_DestroyGui 0x002A7750, cGameFrontEnd_InitGui 0x002A79D0
-- `SFOGame/Source/gameFrontEnd_7`: FrontEnd_CreateCanvas 0x002A8080
+- `SFOGame/Source/gameFrontEnd_7`: FrontEnd_CreateCanvas 0x002A8080, cGameFrontEnd_NextFrame 0x002A8330
 - `SFOGame/Source/gameFrontEnd_8`: std_list_deleter_MessageBoxEntry_insert 0x002AAC00
 - `SFOGame/Source/gameOptions`: cGameOptions_Save 0x00378AC0
 - `SFOGame/Source/gameSound_2`: cGameSound_PauseMusic 0x001C8490, cGameSound_StopVAG 0x001C8A30
@@ -512,6 +547,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `SFOGame/Source/machine`: cMachine_InitINI 0x00175D90
 - `SFOGame/Source/machine_2`: StringPool_Load 0x00179DF0, cMachine_ctor 0x00179FD0
 - `SFOGame/Source/machine_3`: cMachine_UnloadLoadingScreen 0x00176910, cMachine_SetLoadingScreen 0x00176BB0, RegisterVBLANKThread 0x00176E10
+- `SFOGame/Source/machine_4`: cMachine_NextFrame 0x001783C0
 - `SFOGame/Source/machine_5`: cMachine_DestroyNetworkLobbyScreen 0x001776A0, cMachine_CreateNetworkLobbyScreen 0x00177C60, cMachine_ChooseNetworkServer 0x00177DB0
 - `SFOGame/Source/netBackpackMsg`: cNetBackpackMsg_UnpackAndProcess 0x00281100
 - `SFOGame/Source/playerControls_2`: PlayerInput_Update 0x00241480
@@ -527,6 +563,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `lib/func_0027C628`: sceNetcnfifGetCount 0x0027C0C8
 - `lib/func_0027C690`: sceNetcnfifGetList 0x0027C128
 - `lib/func_0027C720`: sceNetcnfifLoadEntry 0x0027C1A8
+- `lib/func_0027C7B8`: sceNetcnfifLoadEntryAuto 0x0027C240
 - `lib/func_0027CB80`: sceNetcnfifAddEntry 0x0027C610
 - `lib/func_0027CC08`: sceNetcnfifEditEntry 0x0027C698
 - `lib/func_0027CCA8`: sceNetcnfifDeleteEntry 0x0027C738

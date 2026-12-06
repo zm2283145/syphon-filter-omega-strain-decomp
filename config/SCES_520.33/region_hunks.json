@@ -4015,6 +4015,70 @@
   ]
  },
  {
+  "file": "src/Libs/SFOLib/Source/man_8.c",
+  "line": 1142,
+  "before": [
+   "                            hitInfo->farthestY = results[k].y;",
+   "                            hitInfo->farthestHitType = partHitType;",
+   "                        }",
+   "                        if (applyBlood) break;",
+   "                    }",
+   "                }"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_PAL"
+  ],
+  "after": [
+   "                if (blood && applyBlood) {",
+   "                    bloodSpurt = 1;",
+   "                    if (!self->parts.bloodData[j]) {",
+   "                        bloodQWC = self->parts.bodyParts[0][j].patchCount * 2;",
+   "                        {",
+   "                            void* p;"
+  ],
+  "after_new": [
+   "                if (blood && applyBlood) {",
+   "                    bloodSpurt = 1;",
+   "                    if (!self->parts.bloodData[j]) {",
+   "                        bloodQWC = self->parts.bodyParts[0][j].patchCount * 2;",
+   "                        {",
+   "                            void* p;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/man_8.c",
+  "line": 1160,
+  "before": [
+   "                        }",
+   "                        ckc_qzero(self->parts.bloodData[j], bloodQWC);",
+   "                    }",
+   "                    cMan_BloodHitPart(self, hitInfo, j, bloodyAll);",
+   "                    break;",
+   "                }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            }",
+   "        }",
+   "    }",
+   "    if (hit) {",
+   "        cMan_BloodHitVert(self, hitInfo);",
+   "        if (bloodSpurt) self->bloodSpurt = 1;"
+  ],
+  "after_new": [
+   "            }",
+   "        }",
+   "    }",
+   "    if (hit) {",
+   "        cMan_BloodHitVert(self, hitInfo);",
+   "        if (bloodSpurt) self->bloodSpurt = 1;"
+  ]
+ },
+ {
   "file": "src/Libs/SFOLib/Source/text.c",
   "line": 106,
   "before": [
@@ -27690,7 +27754,75 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSaveAgentWidget_3.c",
-  "line": 517,
+  "line": 510,
+  "before": [
+   "#if 0 /* merge_units */",
+   "void cMemCard_FullCheck(Net_441CA0*);",
+   "#endif /* merge_units */",
+   "#define cMemCard_FullCheck(a0) (cMemCard_FullCheck((void *)(a0))) /* merge_units */",
+   "",
+   "int cMemCard_Format(Net_441CA0*);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "int cMemCard_MakeGameDir(Net_441CA0*, void*, int);",
+   "void* func_pal_00378880(int);",
+   "extern int D_pal_004F1DA4;",
+   "#else"
+  ],
+  "after": [
+   "int cMemCard_MakeGameDir(Net_441CA0*);",
+   "#if 0 /* merge_units */",
+   "int SaveAgentWidget_FindSlotFile(int, const char*, char*);",
+   "#endif /* merge_units */",
+   "#define SaveAgentWidget_FindSlotFile(a0, a1, a2) (SaveAgentWidget_FindSlotFile((a0), (const char *)(a1), (a2))) /* merge_units */",
+   ""
+  ],
+  "after_new": [
+   "int cMemCard_MakeGameDir(Net_441CA0*);",
+   "#endif",
+   "#if 0 /* merge_units */",
+   "int SaveAgentWidget_FindSlotFile(int, const char*, char*);",
+   "#endif /* merge_units */",
+   "#define SaveAgentWidget_FindSlotFile(a0, a1, a2) (SaveAgentWidget_FindSlotFile((a0), (const char *)(a1), (a2))) /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSaveAgentWidget_3.c",
+  "line": 516,
+  "before": [
+   "#if REGION_PAL",
+   "int cMemCard_MakeGameDir(Net_441CA0*, void*, int);",
+   "void* func_pal_00378880(int);",
+   "extern int D_pal_004F1DA4;",
+   "#else",
+   "int cMemCard_MakeGameDir(Net_441CA0*);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "#if 0 /* merge_units */",
+   "int SaveAgentWidget_FindSlotFile(int, const char*, char*);",
+   "#endif /* merge_units */",
+   "#define SaveAgentWidget_FindSlotFile(a0, a1, a2) (SaveAgentWidget_FindSlotFile((a0), (const char *)(a1), (a2))) /* merge_units */",
+   "",
+   ""
+  ],
+  "after_new": [
+   "#if 0 /* merge_units */",
+   "int SaveAgentWidget_FindSlotFile(int, const char*, char*);",
+   "#endif /* merge_units */",
+   "#define SaveAgentWidget_FindSlotFile(a0, a1, a2) (SaveAgentWidget_FindSlotFile((a0), (const char *)(a1), (a2))) /* merge_units */",
+   "",
+   ""
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSaveAgentWidget_3.c",
+  "line": 523,
   "before": [
    "#if 0 /* merge_units */",
    "int SaveAgentWidget_FindSlotFile(int, const char*, char*);",
@@ -27724,7 +27856,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSaveAgentWidget_3.c",
-  "line": 521,
+  "line": 527,
   "before": [
    "",
    "",
@@ -27756,7 +27888,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiSaveAgentWidget_3.c",
-  "line": 537,
+  "line": 543,
   "before": [
    "",
    "",
@@ -27771,7 +27903,45 @@
   ],
   "new": [
    "static inline int Open1(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, t, nGlobalization_GetString_charP(key), cb, x REGION_PAL_ARG(0)); }",
-   "static inline int Open2(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(key), cb, x REGION_PAL_ARG(0)); }"
+   "static inline int Open2(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(key), cb, x REGION_PAL_ARG(0)); }",
+   "",
+   "#if REGION_PAL",
+   "/* PAL: the card-change latches (D_pal_004F1C30 / D_pal_004F1C34), the game directory with the options",
+   " * record as its first file, a \"continue without saving\" question (MC_CONTNOSAVE) and event 4 (create",
+   " * directory confirmed, see StartChecks). */",
+   "static inline int MakeDirP(void) { return cMemCard_MakeGameDir(&g_MemCard, func_pal_00378880(D_pal_004F1DA4), 0x24) != 0; }",
+   "static inline void CancelP(Obj_441CA0* self, char* title)",
+   "{",
+   "    if (self->mode == 2)",
+   "        self->dlg = Open1(D_004FFC04, 5, title, D_004C0530, self, 9);",
+   "    else if (self->mode == 0)",
+   "        self->dlg = Open1(D_004FFC04, 5, title, \"MC_CONTNOSAVE\", self, 11);",
+   "    else",
+   "        self->Close(0);",
+   "}",
+   "static inline void SaveP(Obj_441CA0* self)",
+   "{",
+   "    Net_441CA0* net = &g_MemCard;",
+   "    char* agent = cGameSystem_GetAgentData(g_Game, -1);",
+   "    int changed = g_MemCard.impl->f5A8 != D_pal_004F1C34;",
+   "    if (self->mode != 4) {",
+   "        char* name = 0;",
+   "        if (self->mode && !changed)",
+   "            name = (self->mode == 3) ? self->name : agent + 0x8AC;",
+   "        if (SaveAgentWidget_FindSlotFile(self->f50, name, 0)) {",
+   "            D_pal_004F1C30 = net->impl->f5A8;",
+   "            self->dlg = Open2(D_004FFC04, 5, D_004C0448, D_004C0498, self, 1);",
+   "            return;",
+   "        }",
+   "    }",
+   "    GuiSaveAgentWidget_Write(self);",
+   "}",
+   "extern \"C\" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, int sub, void* arg)",
+   "{",
+   "    Net_441CA0* net = &g_MemCard;",
+   "    char* err = nGlobalization_GetString_charP(D_004C0468);",
+   "    char* title = nGlobalization_GetString_charP(D_004C0448);",
+   "    unsigned short m = msg;"
   ],
   "after": [
    "",
@@ -27783,11 +27953,220 @@
   ],
   "after_new": [
    "",
+   "    if (m == 27) {",
+   "        if (sub == 3 || sub == 9) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            GuiSaveAgentWidget_HandleEvent(self);",
+   "            return 1;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSaveAgentWidget_3.c",
+  "line": 584,
+  "before": [
+   "{",
+   "    Net_441CA0* net = &g_MemCard;",
+   "    char* err = nGlobalization_GetString_charP(D_004C0468);",
+   "    char* title = nGlobalization_GetString_charP(D_004C0448);",
+   "    unsigned short m = msg;",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "    if (m == 27) {",
+   "        if (sub == 3 || sub == 9) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            GuiSaveAgentWidget_HandleEvent(self);",
+   "            return 1;",
+   "        }",
+   "        if (sub == 2) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            net->cb = 0;",
+   "            self->Close(0);",
+   "            return 1;",
+   "        }",
+   "        if (sub == 0 || sub == 1 || sub == 5 || sub == 11 || sub == 4) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            if (self->mode == 2)",
+   "                self->dlg = Open1(D_004FFC04, 5, title, D_004C0530, self, 9);",
+   "            else if ((sub == 0 || sub == 4) && self->mode == 0)",
+   "                self->dlg = Open1(D_004FFC04, 5, title, \"MC_CONTNOSAVE\", self, 11);",
+   "            else",
+   "                self->Close(0);",
+   "            return 1;",
+   "        }",
+   "    } else if (m == 26) {",
+   "        if (sub == 3 || sub == 11) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            if (!self->mode)",
+   "                cAgentData_Create(cGameSystem_GetAgentData(g_Game, -1), self->f50, 1);",
+   "            if (sub != 11) {",
+   "                if (self->mode == 3 || !self->mode) {",
+   "                    D_pal_004F1C34 = -1;",
+   "                    D_pal_004F1C30 = g_MemCard.impl->f5A8;",
+   "                }",
+   "            }",
+   "            net->cb = 0;",
+   "            D_004FFBB8 = 0;",
+   "            if (sub == 11 && self->mode == 0)",
+   "                self->Close(1);",
+   "            else",
+   "                self->Close(0);",
+   "            return 1;",
+   "        }",
+   "        if (sub == 8) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            if (self->mode == 2)",
+   "                self->dlg = Open1(D_004FFC04, 5, title, D_004C0530, self, 9);",
+   "            return 1;",
+   "        }",
+   "        if (sub == 0) {",
+   "            NetImpl_441CA0* impl;",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            cMemCard_FullCheck(net);",
+   "            impl = net->impl;",
+   "            if (!impl->f59D) {",
+   "                GuiSaveAgentWidget_HandleEvent(self);",
+   "            } else if (impl->f59E) {",
+   "                self->dlg = Open1(D_004FFC04, 2, err, D_004C0540, self, 8);",
+   "            } else {",
+   "                int ok;",
+   "                self->dlg = Open1(D_004FFC04, 0, title, D_004C0550, self, 0);",
+   "                ok = cMemCard_Format(net);",
+   "                cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "                if (!ok) {",
+   "                    self->dlg = Open1(D_004FFC04, 2, err, D_004C0560, self, 2);",
+   "                } else {",
+   "                    if (!self->shown) {",
+   "                        self->shown = 1;",
+   "                        self->dlg = Open2(D_004FFC04, 0, D_004C0448, D_004C0458, self, 0);",
+   "                    }",
+   "                    if (!MakeDirP()) {",
+   "                        cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "                        self->dlg = Open1(D_004FFC04, 2, err, D_004C04A8, self, 2);",
+   "                    } else {",
+   "                        SaveP(self);",
+   "                    }",
+   "                }",
+   "            }",
+   "            return 1;",
+   "        }",
+   "        if (sub == 1) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            cMemCard_FullCheck(net);",
+   "            if (!net->impl->f59D) {",
+   "                GuiSaveAgentWidget_HandleEvent(self);",
+   "            } else {",
+   "                int changed = g_MemCard.impl->f5A8 != D_pal_004F1C30;",
+   "                D_pal_004F1C30 = g_MemCard.impl->f5A8;",
+   "                if (changed) {",
+   "                    D_004FFBB8 = 1;",
+   "                    self->dlg = Open2(D_004FFC04, 5, D_004C0448, D_004C0520, self, 5);",
+   "                }",
+   "                if (!changed)",
+   "                    GuiSaveAgentWidget_Write(self);",
+   "            }",
+   "            return 1;",
+   "        }",
+   "        if (sub == 2) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            GuiSaveAgentWidget_HandleEvent(self);",
+   "            return 1;",
+   "        }",
+   "        if (sub == 10) {",
+   "            self->Close(0);",
+   "            return 1;",
+   "        }",
+   "        if (sub == 7) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            CancelP(self, title);",
+   "            return 1;",
+   "        }",
+   "        if (sub == 5) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            cMemCard_FullCheck(net);",
+   "            GuiSaveAgentWidget_StartChecks(self);",
+   "            return 1;",
+   "        }",
+   "        if (sub == 9) {",
+   "            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);",
+   "            net->cb = 0;",
+   "            self->Close(0);",
+   "            return 1;",
+   "        }",
+   "        if (sub == 4) {",
+   "            if (SaveAgentWidget_SpaceCheck((Obj_441780*)self)) {",
+   "                int old; /* declared before `made`: register order (old s3, made s2) */",
+   "                unsigned char made;",
+   "                if (!self->shown) {",
+   "                    self->shown = 1;",
+   "                    self->dlg = Open2(D_004FFC04, 0, D_004C0448, D_004C0458, self, 0);",
+   "                }",
+   "                made = MakeDirP();",
+   "                if (!made) {",
+   "                    old = ((O441*)self)->f48; /* second struct view, as in PrepareP */",
+   "                    D_pal_004F1C30 = g_MemCard.impl->f5A8;",
+   "                    self->dlg = Open2(D_004FFC04, 2, D_004C0468, D_004C04A8, self, 2);",
+   "                    cGameFrontEnd_PopMessageBox(D_004FFC04, old);",
+   "                }",
+   "                if (made)",
+   "                    SaveP(self);",
+   "            }",
+   "            return 1;",
+   "        }",
+   "        return 1;",
+   "    }",
+   "    return GuiWidget_onMessage(self, w, msg, sub, arg);",
+   "}",
+   "#else"
+  ],
+  "after": [
    "extern \"C\" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, int sub, void* arg)",
    "{",
    "    Net_441CA0* net = &g_MemCard;",
    "    char* err = nGlobalization_GetString_charP(D_004C0468);",
-   "    char* title = nGlobalization_GetString_charP(D_004C0448);"
+   "    char* title = nGlobalization_GetString_charP(D_004C0448);",
+   "    unsigned short m = msg;"
+  ],
+  "after_new": [
+   "extern \"C\" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, int sub, void* arg)",
+   "{",
+   "    Net_441CA0* net = &g_MemCard;",
+   "    char* err = nGlobalization_GetString_charP(D_004C0468);",
+   "    char* title = nGlobalization_GetString_charP(D_004C0448);",
+   "    unsigned short m = msg;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiSaveAgentWidget_3.c",
+  "line": 851,
+  "before": [
+   "            return 1;",
+   "        }",
+   "        return 1;",
+   "    }",
+   "    return GuiWidget_onMessage(self, w, msg, sub, arg);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "#undef g_MemCard /* merge_units */",
+   "#undef cGameSystem_GetAgentData /* merge_units */",
+   "#undef cMemCard_FullCheck /* merge_units */",
+   "#undef SaveAgentWidget_FindSlotFile /* merge_units */",
+   "#undef GuiSaveAgentWidget_StartChecks /* merge_units */",
+   "#undef GuiSaveAgentWidget_HandleEvent /* merge_units */"
+  ],
+  "after_new": [
+   "#undef g_MemCard /* merge_units */",
+   "#undef cGameSystem_GetAgentData /* merge_units */",
+   "#undef cMemCard_FullCheck /* merge_units */",
+   "#undef SaveAgentWidget_FindSlotFile /* merge_units */",
+   "#undef GuiSaveAgentWidget_StartChecks /* merge_units */",
+   "#undef GuiSaveAgentWidget_HandleEvent /* merge_units */"
   ]
  },
  {
@@ -28384,6 +28763,138 @@
    "static inline void merge_flush_GuiTitleScreen_288310(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end GuiTitleScreen_288310 */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/bullet_2.c",
+  "line": 705,
+  "before": [
+   "                int dmg = s->type->DamageAt(s->age);",
+   "                tgt->Hit(src, 1, s->type->kind, 0, 0, 0, (float)dmg);",
+   "            }",
+   "        }",
+   "        if (q.hit || (HGet(&s->h70) && clamped)) {",
+   "            if (s->type->kind != 4) {"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_PAL"
+  ],
+  "after": [
+   "                if (q.hit && q.kind == 2 && HGet(&s->h70) && s->type->kind != 7 && s->range < D_0048B318 && SameTeam(q.hit)) {",
+   "                    int id = *nSfxLoader_GetHandle(0x26);",
+   "                    if (id > -1) {",
+   "                        V a = s->pos; int z = 0;",
+   "                        V d = s->m3 - s->pos;",
+   "                        a += Scl(&d);"
+  ],
+  "after_new": [
+   "                if (q.hit && q.kind == 2 && HGet(&s->h70) && s->type->kind != 7 && s->range < D_0048B318 && SameTeam(q.hit)) {",
+   "                    int id = *nSfxLoader_GetHandle(0x26);",
+   "                    if (id > -1) {",
+   "                        V a = s->pos; int z = 0;",
+   "                        V d = s->m3 - s->pos;",
+   "                        a += Scl(&d);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/bullet_2.c",
+  "line": 715,
+  "before": [
+   "                        V a = s->pos; int z = 0;",
+   "                        V d = s->m3 - s->pos;",
+   "                        a += Scl(&d);",
+   "                        cDecalMan_AddProjectedDecal(g_DecalMgr, &a, id, z, D_0048B320);",
+   "                    }",
+   "                }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                if (s->type->rC4 > 0.0f) {",
+   "                    if (s->type->fxD8 != -1) SfxParticleEffect_int_cMatrixR(s->type->fxD8, (M*)&s->m0);",
+   "                    V a; a = s->pos;",
+   "                    a += s->m1.Mul2(D_0048B348);",
+   "                    V b = a;",
+   "                    Blast_Prepare(HGet(&s->h68), s->type->d64, 1, &b, 0, 1, 1.0f, s->type->rC4, s->type->rC8);"
+  ],
+  "after_new": [
+   "                if (s->type->rC4 > 0.0f) {",
+   "                    if (s->type->fxD8 != -1) SfxParticleEffect_int_cMatrixR(s->type->fxD8, (M*)&s->m0);",
+   "                    V a; a = s->pos;",
+   "                    a += s->m1.Mul2(D_0048B348);",
+   "                    V b = a;",
+   "                    Blast_Prepare(HGet(&s->h68), s->type->d64, 1, &b, 0, 1, 1.0f, s->type->rC4, s->type->rC8);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/bullet_2.c",
+  "line": 735,
+  "before": [
+   "            if (c == 9 || (c == 8 && (q.hit || HGet(&s->h70)))) {",
+   "                if (s->type->fxD8 != -1) SfxParticleEffect_int_cMatrixR(s->type->fxD8, (M*)&s->m0);",
+   "                if (q.hit) {",
+   "                    if (HasCtl(HGet(&s->h68)) && HGet(&s->h68)->b14 && s->type->cls == 9 && !HasCtl(q.hit) && SameTeam(q.hit))",
+   "                        cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 0xA, 1);",
+   "                }"
+  ],
+  "old": [
+   "                AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, 0x1F5); if (ae) cAreaEffect_ctor(ae, HGet(&s->h68), s->m3, s->type, 1);"
+  ],
+  "new": [
+   "                AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, REGION_SEL(0x1F5, 0x1F7)); if (ae) cAreaEffect_ctor(ae, HGet(&s->h68), s->m3, s->type, 1);"
+  ],
+  "after": [
+   "                V b; b = s->m3;",
+   "                Blast_Prepare(HGet(&s->h68), 1, 1, &b, 1, 1, 0.0f, 10.0f, 10.0f);",
+   "                if (s->type->cls == 9) {",
+   "                    SoundRequest req;",
+   "                    SoundMsg msg;",
+   "                    cSndFx_ctor_int_charP_cGOBJP_int(&req, 1, D_004A91B0, 0, 0);"
+  ],
+  "after_new": [
+   "                V b; b = s->m3;",
+   "                Blast_Prepare(HGet(&s->h68), 1, 1, &b, 1, 1, 0.0f, 10.0f, 10.0f);",
+   "                if (s->type->cls == 9) {",
+   "                    SoundRequest req;",
+   "                    SoundMsg msg;",
+   "                    cSndFx_ctor_int_charP_cGOBJP_int(&req, 1, D_004A91B0, 0, 0);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/bullet_2.c",
+  "line": 767,
+  "before": [
+   "        Emitter* e = s->emitter;",
+   "        if (e) {",
+   "            if (e->busy == 0) {",
+   "                {",
+   "                    AllocGuard g;",
+   "                    cParticle_dtor(e, -1);"
+  ],
+  "old": [
+   "                    cMemMan_Deallocate(0, e, D_004A91A0, 0x216);"
+  ],
+  "new": [
+   "                    cMemMan_Deallocate(0, e, D_004A91A0, REGION_SEL(0x216, 0x218));"
+  ],
+  "after": [
+   "                }",
+   "                s->emitter = 0;",
+   "            }",
+   "        } else {",
+   "            int i;",
+   "            s->b115 = 0;"
+  ],
+  "after_new": [
+   "                }",
+   "                s->emitter = 0;",
+   "            }",
+   "        } else {",
+   "            int i;",
+   "            s->b115 = 0;"
   ]
  },
  {
@@ -33233,6 +33744,99 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/human_10.c",
+  "line": 1114,
+  "before": [
+   "    sys = &a->sys;",
+   "    m = cSkaAnimationSet_GetNode_cString16NR(sys->lib, n);",
+   "    if (m) Mot1_L(sys, m, &r, px);",
+   "    XDtor_L(&x);",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "/* PAL: one scripted action is dropped (level BELARUS2, actor 0x9080F, animation \"stone_slashed_with_knife\"",
+   " * while object 0x9080E is a human with byte 0x33A5 set). */",
+   "extern \"C\" {",
+   "extern char* D_pal_004F1C7C; /* g_Game.mFrontEnd */",
+   "extern char D_pal_004A4DD0[]; /* \"BELARUS2\" */",
+   "extern char D_pal_004A4DE0[]; /* \"stone_slashed_with_knife\" */",
+   "extern int D_pal_004A41B0[]; /* human actor class key */",
+   "int strcmp(const char*, const char*);",
+   "}",
+   "/* cObjectId as a class: the named id object lives on the stack and is compared through operator== */",
+   "struct Id_L { int id; Id_L(int i) { id = i; } };",
+   "static inline bool operator==(const Id_L& a, const Id_L& b) { return a.id == b.id; }",
+   "#endif"
+  ],
+  "after": [
+   "#pragma push",
+   "#pragma opt_common_subs on",
+   "#pragma opt_propagation off",
+   "#pragma opt_dead_assignments off",
+   "#pragma opt_unroll_loops off",
+   "extern \"C\" void Actor_HandleObjectAction(Act_L* actor, Msg_L* msg)"
+  ],
+  "after_new": [
+   "#pragma push",
+   "#pragma opt_common_subs on",
+   "#pragma opt_propagation off",
+   "#pragma opt_dead_assignments off",
+   "#pragma opt_unroll_loops off",
+   "extern \"C\" void Actor_HandleObjectAction(Act_L* actor, Msg_L* msg)"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/human_10.c",
+  "line": 1147,
+  "before": [
+   "    int dummy;",
+   "    if ((type == 0x25 || type == 0x26 || type == 0x27) && msg->kind == 0xA) {",
+   "        MsgA_L c;",
+   "        Msg3C_L m;",
+   "        int anchor;",
+   "        { MsgA_L* pc = &c; CopyA_L(pc, (MsgA_L*)msg); }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "        {",
+   "            Id_L idA(0x9080F);",
+   "            if (*(Id_L*)((char*)actor + 0xC) == idA && !strcmp(D_pal_004F1C7C + 0x188, D_pal_004A4DD0) && !strcmp(c.key.c, D_pal_004A4DE0)) {",
+   "                int idB = 0x9080E;",
+   "                Obj_L* o = nGobjManager_LookupGOBJ_cObjectIdR(&idB);",
+   "                if (o) {",
+   "                    int* k = D_pal_004A41B0; int t = k[0];",
+   "                    if (*(int*)((char*)o + 0x4C) == t && *((unsigned char*)o + 0x33A5)) {",
+   "                        c.vtable = D_004E0840;",
+   "                        cMessage_dtor(&c, 0);",
+   "                        return;",
+   "                    }",
+   "                }",
+   "            }",
+   "        }",
+   "#endif"
+  ],
+  "after": [
+   "        anchor = IsEmpty_L(&c.key) ? -1 : FindAnchor_L(actor, &c.key);",
+   "        {",
+   "            Msg3C_L* p = &m;",
+   "            int* idp;",
+   "            unsigned char flag = c.flag;",
+   "            float val = c.val;"
+  ],
+  "after_new": [
+   "        anchor = IsEmpty_L(&c.key) ? -1 : FindAnchor_L(actor, &c.key);",
+   "        {",
+   "            Msg3C_L* p = &m;",
+   "            int* idp;",
+   "            unsigned char flag = c.flag;",
+   "            float val = c.val;"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/human_23.c",
   "line": 105,
   "before": [
@@ -34190,7 +34794,66 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 339,
+  "line": 332,
+  "before": [
+   "static inline bool B2() { return g_IsMultiplayer ? D_005721C0 : true; }",
+   "static inline unsigned short R1() { if (D_005723B0 == 1) return 0x668; return 0x667; }",
+   "static inline unsigned short R2() { return D_005723B0 == 1 ? 0x668 : 0x667; }",
+   "static inline int R3() { if (D_005723B0 == 1) return 0x668; return 0x667; }",
+   "static inline unsigned short R4() { unsigned short r; if (D_005723B0 == 1) r = 0x668; else r = 0x667; return r; }",
+   "typedef char* (*QMF)();"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "/* PAL: the quit request (cDME::DoQuit, see GuiGameOptions_11.c) is latched once; NextFrame expands it inline. */",
+   "extern \"C\" {",
+   "extern unsigned char D_pal_0057D440; /* quit already requested */",
+   "extern unsigned char D_pal_004F6380; /* quit box shown */",
+   "extern int D_pal_0057D660;",
+   "extern unsigned char D_005721D8;",
+   "extern char D_005721E0[];",
+   "extern char D_005721F0[];",
+   "extern char D_pal_004A3EC8[]; /* \"MC_ALERT\" */",
+   "extern char D_pal_004A3ED8[]; /* \"HOST_LOST_NET\" */",
+   "extern char D_pal_004A3EF0[]; /* \"GAME_DISCONNECT\" */",
+   "extern char D_pal_004A3F10[]; /* \"HOST_ABORT_M\" */",
+   "extern char D_pal_004A3F20[]; /* \"HOST_ABORT_T\" */",
+   "char* strncpy(char*, const char*, unsigned int);",
+   "}",
+   "static inline void DoQuit(unsigned char mode, const char* title, const char* msg)",
+   "{",
+   "    if (!D_pal_0057D440) {",
+   "        D_005723B0 = mode;",
+   "        D_005721D8 = 1;",
+   "        strncpy(D_005721E0, title, 0x10);",
+   "        if (msg) strncpy(D_005721F0, msg, 0x80);",
+   "        else D_005721F0[0] = 0;",
+   "        D_pal_0057D440 = 1;",
+   "    }",
+   "}",
+   "#endif"
+  ],
+  "after": [
+   "/* Quit message box, used at both quit tests of NextFrame (one helper; the earlier unit had two bodies).",
+   " * The quit-message getter is held in the function-pointer local `pf`, declared before `fe`: the callee",
+   " * address is then a low-numbered virtual register, removed by the colourer's first simplify scan before",
+   " * `fe` is examined, so `fe` (24 neighbours instead of 25) is coloured after the message (retail: message",
+   " * s4, front end s5 at the first site; s2/s3 at the second). No instruction is added. */",
+   "static inline void QuitBox(void)"
+  ],
+  "after_new": [
+   "/* Quit message box, used at both quit tests of NextFrame (one helper; the earlier unit had two bodies).",
+   " * The quit-message getter is held in the function-pointer local `pf`, declared before `fe`: the callee",
+   " * address is then a low-numbered virtual register, removed by the colourer's first simplify scan before",
+   " * `fe` is examined, so `fe` (24 neighbours instead of 25) is coloured after the message (retail: message",
+   " * s4, front end s5 at the first site; s2/s3 at the second). No instruction is added. */",
+   "static inline void QuitBox(void)"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 367,
   "before": [
    " * The quit-message getter is held in the function-pointer local `pf`, declared before `fe`: the callee",
    " * address is then a low-numbered virtual register, removed by the colourer's first simplify scan before",
@@ -34203,7 +34866,7 @@
    " char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(D_0049C4B8); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID);"
   ],
   "new": [
-   " char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(D_0049C4B8); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0));"
+   " char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(REGION_SEL(D_0049C4B8, D_pal_004A3EC8)); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0));"
   ],
   "after": [
    "}",
@@ -34224,7 +34887,85 @@
  },
  {
   "file": "src/SFOGame/Source/machine_4.c",
-  "line": 545,
+  "line": 548,
+  "before": [
+   "                GuiCanvas_ProcessInput_void(Gui_Canvas());",
+   "                Gui_Canvas()->NextFrame(fstep);",
+   "                {",
+   "                    void* gameSound = cSystemContainer_GetSystem((&g_Game), D_004F2CC0);",
+   "                    QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGLIB::cNextFrameMsg(), gameSound, 1);",
+   "                }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "                /* PAL near miss (2 words): retail initialises this local through a temporary and a",
+   "                 * copy (`addiu v0,zero,-2 ... daddu s4,v0`); every int form compiles to one addiu. */",
+   "                int box = -2;",
+   "#endif"
+  ],
+  "after": [
+   "                if (g_IsMultiplayer) {",
+   "                    cHeadSet_NextFrame(0);",
+   "                    if (D_00572400) {",
+   "                        void* gui;",
+   "                        g_LoadoutPending = 0;",
+   "                        gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C470);"
+  ],
+  "after_new": [
+   "                if (g_IsMultiplayer) {",
+   "                    cHeadSet_NextFrame(0);",
+   "                    if (D_00572400) {",
+   "                        void* gui;",
+   "                        g_LoadoutPending = 0;",
+   "                        gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C470);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 568,
+  "before": [
+   "                        }",
+   "                        gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C490);",
+   "                        if (gui) Gui_Canvas()->RemoveWidget(gui);",
+   "                        while (cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, -1)) ;",
+   "                        ((VObj*)g_LocalPlayer->man)->SetState(4);",
+   "                    }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "                    if (((unsigned char(*)())cDME::Quit)() && !D_pal_004F6380) {",
+   "                        QuitBox();",
+   "                        if (box != -2) cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, box);",
+   "                        D_pal_004F6380 = 1;",
+   "                    }",
+   "                    if (TestAndClear(D_005723B8)) {",
+   "                        cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);",
+   "                        DoQuit(0, D_pal_004A3EF0, nGlobalization_GetString_charP(D_pal_004A3ED8));",
+   "                    }",
+   "#else"
+  ],
+  "after": [
+   "                    if (((unsigned char(*)())cDME::Quit)()) QuitBox();",
+   "                    if (TestAndClear(D_005723B8)) {",
+   "                        cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);",
+   "                        if (B3()) {",
+   "                            cString title;",
+   "                            cString message;"
+  ],
+  "after_new": [
+   "                    if (((unsigned char(*)())cDME::Quit)()) QuitBox();",
+   "                    if (TestAndClear(D_005723B8)) {",
+   "                        cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);",
+   "                        if (B3()) {",
+   "                            cString title;",
+   "                            cString message;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 589,
   "before": [
    "                            cString title;",
    "                            cString message;",
@@ -34253,7 +34994,73 @@
    "                            String_Dtor(&title, 0);",
    "                        }",
    "                    }",
-   "                }"
+   "#endif"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 595,
+  "before": [
+   "                                cGameFrontEnd_PushMessageBox(g_Game.mFrontEnd, 2, std_basic_string_char_char_traits_char_c_str(&title), m, 0, 0 REGION_PAL_ARG(0));",
+   "                            }",
+   "                            String_Dtor(&message, 0);",
+   "                            String_Dtor(&title, 0);",
+   "                        }",
+   "                    }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                }",
+   "                Gui_Canvas()->Render();",
+   "                D_004EE478 = time;",
+   "            } else {",
+   "                cSKM_GOBJ* m = g_LocalPlayer->man;",
+   "                cScene* scene = cSceneManager_GetSceneBelongingTo(GetSceneManager(), m);"
+  ],
+  "after_new": [
+   "                }",
+   "                Gui_Canvas()->Render();",
+   "                D_004EE478 = time;",
+   "            } else {",
+   "                cSKM_GOBJ* m = g_LocalPlayer->man;",
+   "                cScene* scene = cSceneManager_GetSceneBelongingTo(GetSceneManager(), m);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/machine_4.c",
+  "line": 658,
+  "before": [
+   "        }",
+   "    }",
+   "    {",
+   "        if (STATE == 15 || STATE == 19) {",
+   "            if (g_IsMultiplayer) {",
+   "                cNetObj_NextFrame();"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "                if (B3() && D_pal_0057D660 == 0) DoQuit(0, D_pal_004A3F20, nGlobalization_GetString_charP(D_pal_004A3F10));",
+   "#endif"
+  ],
+  "after": [
+   "                if (STATE != 19 && ((unsigned char(*)())cDME::Quit)()) QuitBox();",
+   "                if (TestAndClear(D_005723B8)) cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);",
+   "            }",
+   "            if (STATE == 19 && g_Fader->level == 0.0f && cGameSystem_AllAgentDataReceived((&g_Game))) SetGameState(20);",
+   "            XLib_NextFrame(&g_Video);",
+   "            ResetViewport();"
+  ],
+  "after_new": [
+   "                if (STATE != 19 && ((unsigned char(*)())cDME::Quit)()) QuitBox();",
+   "                if (TestAndClear(D_005723B8)) cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);",
+   "            }",
+   "            if (STATE == 19 && g_Fader->level == 0.0f && cGameSystem_AllAgentDataReceived((&g_Game))) SetGameState(20);",
+   "            XLib_NextFrame(&g_Video);",
+   "            ResetViewport();"
   ]
  },
  {
@@ -34354,6 +35161,672 @@
    "            { O_00281680* ob = p->obj; if (!ob->b2F2) ob->b2F2 = 1; }",
    "            cPlayer_BeginPickup(g_LocalPlayer, p->obj);",
    "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 511,
+  "before": [
+   "static inline unsigned char IWA(char* a) { char* sec = AP(0x3314); return sec ? cHumanIkRoutine_IsWeaponAimed((int)sec) : 0; }",
+   "static inline unsigned char GateOk()",
+   "{",
+   "    if (g_IsMultiplayer) return D_005721C0;",
+   "    return 1;",
+   "}"
+  ],
+  "old": [
+   "static inline Vec2f StickL(char* p)"
+  ],
+  "new": [
+   "#if REGION_PAL",
+   "/* PAL: the sticks are read with a mode flag, 0 while the control mode (s + 0x38) is 6, 7 or 8. */",
+   "static inline bool ModeIs(char* s, int m) { return PI(s, 0x38) == m; }",
+   "#define STICK_MODE_PARAM , int mode",
+   "#define STICK_MODE mode",
+   "#define STICK_MODE_ARG , stickMode",
+   "#else",
+   "#define STICK_MODE_PARAM",
+   "#define STICK_MODE 0",
+   "#define STICK_MODE_ARG",
+   "#endif",
+   "static inline Vec2f StickL(char* p STICK_MODE_PARAM)"
+  ],
+  "after": [
+   "{",
+   "    Vec2f l(0, 0);",
+   "    Vec2f r(0, 0);",
+   "    cJoyPad_GetStickPosition(p, &l, &r, 0);",
+   "    return l;",
+   "}"
+  ],
+  "after_new": [
+   "{",
+   "    Vec2f l(0, 0);",
+   "    Vec2f r(0, 0);",
+   "    cJoyPad_GetStickPosition(p, &l, &r, STICK_MODE);",
+   "    return l;",
+   "}"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 526,
+  "before": [
+   "#define STICK_MODE_ARG",
+   "#endif",
+   "static inline Vec2f StickL(char* p STICK_MODE_PARAM)",
+   "{",
+   "    Vec2f l(0, 0);",
+   "    Vec2f r(0, 0);"
+  ],
+  "old": [
+   "    cJoyPad_GetStickPosition(p, &l, &r, 0);"
+  ],
+  "new": [
+   "    cJoyPad_GetStickPosition(p, &l, &r, STICK_MODE);"
+  ],
+  "after": [
+   "    return l;",
+   "}",
+   "static inline Vec2f StickR(char* p)",
+   "{",
+   "    Vec2f l(0, 0);",
+   "    Vec2f r(0, 0);"
+  ],
+  "after_new": [
+   "    return l;",
+   "}",
+   "static inline Vec2f StickR(char* p STICK_MODE_PARAM)",
+   "{",
+   "    Vec2f l(0, 0);",
+   "    Vec2f r(0, 0);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 529,
+  "before": [
+   "{",
+   "    Vec2f l(0, 0);",
+   "    Vec2f r(0, 0);",
+   "    cJoyPad_GetStickPosition(p, &l, &r, STICK_MODE);",
+   "    return l;",
+   "}"
+  ],
+  "old": [
+   "static inline Vec2f StickR(char* p)"
+  ],
+  "new": [
+   "static inline Vec2f StickR(char* p STICK_MODE_PARAM)"
+  ],
+  "after": [
+   "{",
+   "    Vec2f l(0, 0);",
+   "    Vec2f r(0, 0);",
+   "    cJoyPad_GetStickPosition(p, &l, &r, 0);",
+   "    return r;",
+   "}"
+  ],
+  "after_new": [
+   "{",
+   "    Vec2f l(0, 0);",
+   "    Vec2f r(0, 0);",
+   "    cJoyPad_GetStickPosition(p, &l, &r, STICK_MODE);",
+   "    return r;",
+   "}"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 533,
+  "before": [
+   "    return l;",
+   "}",
+   "static inline Vec2f StickR(char* p STICK_MODE_PARAM)",
+   "{",
+   "    Vec2f l(0, 0);",
+   "    Vec2f r(0, 0);"
+  ],
+  "old": [
+   "    cJoyPad_GetStickPosition(p, &l, &r, 0);"
+  ],
+  "new": [
+   "    cJoyPad_GetStickPosition(p, &l, &r, STICK_MODE);"
+  ],
+  "after": [
+   "    return r;",
+   "}",
+   "/* Original cVector quadword copy; keep the store visible to C scheduling. */",
+   "static inline void CopyVectorQ(V4* d, const V4* s) {",
+   "    long128 reg0;",
+   "    const V4* src = s;"
+  ],
+  "after_new": [
+   "    return r;",
+   "}",
+   "/* Original cVector quadword copy; keep the store visible to C scheduling. */",
+   "static inline void CopyVectorQ(V4* d, const V4* s) {",
+   "    long128 reg0;",
+   "    const V4* src = s;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 834,
+  "before": [
+   "    CopyR(ang3, nSFOMath_ExpressAngleAsValueBetweenNegAndPos180_cEulerAngleTR(&ang3));",
+   "}",
+   "static inline void CpN(V4* d, const V4* src) { long128 q; __asm__ volatile(\"lq %0, 0x0(%1)\\n\\tsq %0, 0x0(%2)\" : \"=r\"(q) : \"r\"(src), \"r\"(d) : \"memory\"); }",
+   "static inline unsigned char IsZ4W(V4* p) { return IsZero4N(p); }",
+   "static inline void FlatSub(V4& out, V4* a, V4* b) { VC t = SubC(a, b); V4* o = &out; V4* p = (V4*)&t; p->z = 0.0f; CpN(o, p); }",
+   "static inline void Cp2(V4* d0, V4* s0, V4* d1, V4* s1) { long128 q; __asm__ volatile(\"lq %0, 0x0(%2)\\n\\tsq %0, 0x0(%1)\\n\\tlq %0, 0x0(%4)\\n\\tsq %0, 0x0(%3)\" : \"=&r\"(q) : \"r\"(d0), \"r\"(s0), \"r\"(d1), \"r\"(s1) : \"memory\"); }"
+  ],
+  "old": [],
+  "new": [
+   "/* PAL: the joystick pad block is 4 bytes further into cJoystick (see joystick_2.c). */",
+   "#define PJ REGION_SEL(0, 4)"
+  ],
+  "after": [
+   "extern \"C\" void PlayerInput_Update(char* s, float dt, char* c, char* o)",
+   "{",
+   "    char* a;",
+   "    char* pd;",
+   "    unsigned char isA;",
+   "    isA = 0;"
+  ],
+  "after_new": [
+   "extern \"C\" void PlayerInput_Update(char* s, float dt, char* c, char* o)",
+   "{",
+   "    char* a;",
+   "    char* pd;",
+   "    unsigned char isA;",
+   "    isA = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 848,
+  "before": [
+   "    if (!o) goto skip;",
+   "    if (!IsA(o)) goto skip;",
+   "    isA = 1;",
+   "skip:",
+   "    if (isA) a = o; else a = 0;",
+   "    pd = D_0055A300;"
+  ],
+  "old": [
+   "    float x0 = U2F(PU(pd, 0x36C));",
+   "    float x1 = U2F(PU(pd, 0x374));",
+   "    float x2 = U2F(PU(pd, 0x370));",
+   "    float x3 = U2F(PU(pd, 0x378));",
+   "    float x4 = U2F(PU(pd, 0x364)) / D_004BBE18;",
+   "    float x5 = U2F(PU(pd, 0x35C));",
+   "    float x6 = U2F(PU(pd, 0x368));",
+   "    float x7 = U2F(PU(pd, 0x360));",
+   "    float x8 = U2F(PU(pd, 0x358));",
+   "    float x9 = U2F(PU(pd, 0x354));",
+   "    float x10 = U2F(PU(pd, 0x350));",
+   "    float x11 = U2F(PU(pd, 0x34C));"
+  ],
+  "new": [
+   "    float x0 = U2F(PU(pd, 0x36C + PJ));",
+   "    float x1 = U2F(PU(pd, 0x374 + PJ));",
+   "    float x2 = U2F(PU(pd, 0x370 + PJ));",
+   "    float x3 = U2F(PU(pd, 0x378 + PJ));",
+   "    float x4 = U2F(PU(pd, 0x364 + PJ)) / D_004BBE18;",
+   "    float x5 = U2F(PU(pd, 0x35C + PJ));",
+   "    float x6 = U2F(PU(pd, 0x368 + PJ));",
+   "    float x7 = U2F(PU(pd, 0x360 + PJ));",
+   "    float x8 = U2F(PU(pd, 0x358 + PJ));",
+   "    float x9 = U2F(PU(pd, 0x354 + PJ));",
+   "    float x10 = U2F(PU(pd, 0x350 + PJ));",
+   "    float x11 = U2F(PU(pd, 0x34C + PJ));"
+  ],
+  "after": [
+   "    float t = x4;",
+   "    In b;",
+   "    V4 ls, rs, ls2, rs2;",
+   "    float k, dz, sc, rate;",
+   "    unsigned char moving, still2, aim8, menu, pause, hudAct, hasSel;",
+   "    float clampY;"
+  ],
+  "after_new": [
+   "    float t = x4;",
+   "    In b;",
+   "    V4 ls, rs, ls2, rs2;",
+   "    float k, dz, sc, rate;",
+   "    unsigned char moving, still2, aim8, menu, pause, hudAct, hasSel;",
+   "    float clampY;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 869,
+  "before": [
+   "    float k, dz, sc, rate;",
+   "    unsigned char moving, still2, aim8, menu, pause, hudAct, hasSel;",
+   "    float clampY;",
+   "    {",
+   "        {",
+   "            unsigned int fl = PU(pd, 0x14C);"
+  ],
+  "old": [
+   "            float a1 = AxR(pd, 0x1AC);",
+   "            float a2 = AxR(pd, 0x1B4);",
+   "            float a3 = AxR(pd, 0x1B0);",
+   "            float a4 = AxR(pd, 0x1B8);",
+   "            float a5 = AxR(pd, 0x1A4);",
+   "            float a6 = AxR(pd, 0x19C);",
+   "            float a7 = AxR(pd, 0x1A8);",
+   "            float a8 = AxR(pd, 0x1A0);",
+   "            float a9 = AxR(pd, 0x198);",
+   "            float a10 = AxR(pd, 0x194);",
+   "            float a11 = AxR(pd, 0x190);",
+   "            float a12 = AxR(pd, 0x18C);"
+  ],
+  "new": [
+   "            float a1 = AxR(pd, 0x1AC + PJ);",
+   "            float a2 = AxR(pd, 0x1B4 + PJ);",
+   "            float a3 = AxR(pd, 0x1B0 + PJ);",
+   "            float a4 = AxR(pd, 0x1B8 + PJ);",
+   "            float a5 = AxR(pd, 0x1A4 + PJ);",
+   "            float a6 = AxR(pd, 0x19C + PJ);",
+   "            float a7 = AxR(pd, 0x1A8 + PJ);",
+   "            float a8 = AxR(pd, 0x1A0 + PJ);",
+   "            float a9 = AxR(pd, 0x198 + PJ);",
+   "            float a10 = AxR(pd, 0x194 + PJ);",
+   "            float a11 = AxR(pd, 0x190 + PJ);",
+   "            float a12 = AxR(pd, 0x18C + PJ);"
+  ],
+  "after": [
+   "            unsigned int q0 = (fl & 0x100) != 0;",
+   "            unsigned int q21 = (fl & 0x800) != 0;",
+   "            unsigned int q22 = (fl & 0x400) != 0;",
+   "            b.f[0] = U2F(q0);",
+   "            b.f[4] = a3;",
+   "            b.f[7] = a7;"
+  ],
+  "after_new": [
+   "            unsigned int q0 = (fl & 0x100) != 0;",
+   "            unsigned int q21 = (fl & 0x800) != 0;",
+   "            unsigned int q22 = (fl & 0x400) != 0;",
+   "#if REGION_PAL",
+   "            b.f[0] = a11;",
+   "            b.f[1] = U2F(q0);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 884,
+  "before": [
+   "            float a10 = AxR(pd, 0x194 + PJ);",
+   "            float a11 = AxR(pd, 0x190 + PJ);",
+   "            float a12 = AxR(pd, 0x18C + PJ);",
+   "            unsigned int q0 = (fl & 0x100) != 0;",
+   "            unsigned int q21 = (fl & 0x800) != 0;",
+   "            unsigned int q22 = (fl & 0x400) != 0;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "            b.f[0] = a11;",
+   "            b.f[1] = U2F(q0);",
+   "#else"
+  ],
+  "after": [
+   "            b.f[0] = U2F(q0);",
+   "            b.f[4] = a3;",
+   "            b.f[7] = a7;",
+   "            b.f[8] = a5;",
+   "            b.f[12] = a10;",
+   "            b.f[1] = a11;"
+  ],
+  "after_new": [
+   "            b.f[0] = U2F(q0);",
+   "#endif",
+   "            b.f[4] = a3;",
+   "            b.f[7] = a7;",
+   "            b.f[8] = a5;",
+   "            b.f[12] = a10;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 889,
+  "before": [
+   "            unsigned int q22 = (fl & 0x400) != 0;",
+   "#if REGION_PAL",
+   "            b.f[0] = a11;",
+   "            b.f[1] = U2F(q0);",
+   "#else",
+   "            b.f[0] = U2F(q0);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            b.f[4] = a3;",
+   "            b.f[7] = a7;",
+   "            b.f[8] = a5;",
+   "            b.f[12] = a10;",
+   "            b.f[1] = a11;",
+   "            b.f[14] = a11;"
+  ],
+  "after_new": [
+   "            b.f[4] = a3;",
+   "            b.f[7] = a7;",
+   "            b.f[8] = a5;",
+   "            b.f[12] = a10;",
+   "#if !REGION_PAL",
+   "            b.f[1] = a11;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 894,
+  "before": [
+   "            b.f[0] = U2F(q0);",
+   "#endif",
+   "            b.f[4] = a3;",
+   "            b.f[7] = a7;",
+   "            b.f[8] = a5;",
+   "            b.f[12] = a10;"
+  ],
+  "old": [],
+  "new": [
+   "#if !REGION_PAL"
+  ],
+  "after": [
+   "            b.f[1] = a11;",
+   "            b.f[14] = a11;",
+   "            b.f[2] = a12;",
+   "            b.f[15] = a12;",
+   "            b.f[3] = a9;",
+   "            b.f[13] = a9;"
+  ],
+  "after_new": [
+   "            b.f[1] = a11;",
+   "#endif",
+   "            b.f[14] = a11;",
+   "            b.f[2] = a12;",
+   "            b.f[15] = a12;",
+   "            b.f[3] = a9;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 896,
+  "before": [
+   "            b.f[4] = a3;",
+   "            b.f[7] = a7;",
+   "            b.f[8] = a5;",
+   "            b.f[12] = a10;",
+   "#if !REGION_PAL",
+   "            b.f[1] = a11;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "            b.f[14] = a11;",
+   "            b.f[2] = a12;",
+   "            b.f[15] = a12;",
+   "            b.f[3] = a9;",
+   "            b.f[13] = a9;",
+   "            b.f[5] = a1;"
+  ],
+  "after_new": [
+   "            b.f[14] = a11;",
+   "            b.f[2] = a12;",
+   "            b.f[15] = a12;",
+   "            b.f[3] = a9;",
+   "            b.f[13] = a9;",
+   "            b.f[5] = a1;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 917,
+  "before": [
+   "            b.f[17] = a2;",
+   "            b.f[21] = U2F(q21);",
+   "            b.f[22] = U2F(q22);",
+   "            b.f[23] = t;",
+   "        }",
+   "    }"
+  ],
+  "old": [
+   "    Vec2f l = StickL(pd + 0x40);",
+   "    Vec2f r = StickR(pd + 0x40);"
+  ],
+  "new": [
+   "#if REGION_PAL",
+   "    int stickMode = (bool)((bool)(ModeIs(s, 8) || ModeIs(s, 7)) || ModeIs(s, 6)) ? 0 : 1;",
+   "#endif",
+   "    Vec2f l = StickL(pd + 0x40 STICK_MODE_ARG);",
+   "    Vec2f r = StickR(pd + 0x40 REGION_PAL_ARG(0));"
+  ],
+  "after": [
+   "    {",
+   "        float d = D_004BBE10;",
+   "        k = 1.0f / d;",
+   "        dz = 0.34906584f;",
+   "        sc = 1.0f / (1.5707964f - dz);",
+   "        rate = 2.2514746f;"
+  ],
+  "after_new": [
+   "    {",
+   "        float d = D_004BBE10;",
+   "        k = 1.0f / d;",
+   "#if REGION_PAL",
+   "        dz = 0.43633232f;",
+   "        float dz2 = 0.17453292f;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 925,
+  "before": [
+   "#endif",
+   "    Vec2f l = StickL(pd + 0x40 STICK_MODE_ARG);",
+   "    Vec2f r = StickR(pd + 0x40 REGION_PAL_ARG(0));",
+   "    {",
+   "        float d = D_004BBE10;",
+   "        k = 1.0f / d;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "        dz = 0.43633232f;",
+   "        float dz2 = 0.17453292f;",
+   "        sc = 1.0f / (1.5707964f - dz - dz2);",
+   "#else"
+  ],
+  "after": [
+   "        dz = 0.34906584f;",
+   "        sc = 1.0f / (1.5707964f - dz);",
+   "        rate = 2.2514746f;",
+   "        ls.z = 0.0f;",
+   "        ls.w = 0.0f;",
+   "        rs.z = 0.0f;"
+  ],
+  "after_new": [
+   "        dz = 0.34906584f;",
+   "        sc = 1.0f / (1.5707964f - dz);",
+   "#endif",
+   "        rate = 2.2514746f;",
+   "        ls.z = 0.0f;",
+   "        ls.w = 0.0f;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 932,
+  "before": [
+   "        dz = 0.43633232f;",
+   "        float dz2 = 0.17453292f;",
+   "        sc = 1.0f / (1.5707964f - dz - dz2);",
+   "#else",
+   "        dz = 0.34906584f;",
+   "        sc = 1.0f / (1.5707964f - dz);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "        rate = 2.2514746f;",
+   "        ls.z = 0.0f;",
+   "        ls.w = 0.0f;",
+   "        rs.z = 0.0f;",
+   "        rs.w = 0.0f;",
+   "        ls.y = -l.y * k;"
+  ],
+  "after_new": [
+   "        rate = 2.2514746f;",
+   "        ls.z = 0.0f;",
+   "        ls.w = 0.0f;",
+   "        rs.z = 0.0f;",
+   "        rs.w = 0.0f;",
+   "        ls.y = -l.y * k;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 944,
+  "before": [
+   "        ls.y = -l.y * k;",
+   "        ls.x = l.x * k;",
+   "        rs.y = -r.y * k;",
+   "        rs.x = r.x * k;",
+   "    }",
+   "    {"
+  ],
+  "old": [
+   "        Vec2f l = StickL(pd + 0x200);",
+   "        Vec2f r = StickR(pd + 0x200);"
+  ],
+  "new": [
+   "        Vec2f l = StickL(pd + 0x200 REGION_PAL_ARG(0));",
+   "        Vec2f r = StickR(pd + 0x200 REGION_PAL_ARG(0));"
+  ],
+  "after": [
+   "        ls2.z = 0.0f;",
+   "        ls2.w = 0.0f;",
+   "        rs2.z = 0.0f;",
+   "        rs2.w = 0.0f;",
+   "        ls2.y = -l.y * k;",
+   "        ls2.x = l.x * k;"
+  ],
+  "after_new": [
+   "        ls2.z = 0.0f;",
+   "        ls2.w = 0.0f;",
+   "        rs2.z = 0.0f;",
+   "        rs2.w = 0.0f;",
+   "        ls2.y = -l.y * k;",
+   "        ls2.x = l.x * k;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1182,
+  "before": [
+   "                int h = *(int*)PP(g_Hud, 0x54);",
+   "                int bp = cBackpack_NewBackpack_cHumanP_bool_cObjectIdP(a, 0, 0);",
+   "                char* p;",
+   "                int tmp;",
+   "                cBackpack_InitForDropping(bp, id);",
+   "                cTimerDisable_ctor(&tmp);"
+  ],
+  "old": [
+   "                p = (char*)cMemMan_Allocate(0, 0xB8, D_004A75A0, 0x31E);"
+  ],
+  "new": [
+   "                p = (char*)cMemMan_Allocate(0, 0xB8, D_004A75A0, REGION_SEL(0x31E, 0x367));"
+  ],
+  "after": [
+   "                cTimerDisable_dtor(&tmp, -1);",
+   "                if (p) {",
+   "                    p = cPickupMenu_ctor(p, h, bp, a, 0, 1);",
+   "                }",
+   "                SP(0x128) = p;",
+   "            }"
+  ],
+  "after_new": [
+   "                cTimerDisable_dtor(&tmp, -1);",
+   "                if (p) {",
+   "                    p = cPickupMenu_ctor(p, h, bp, a, 0, 1);",
+   "                }",
+   "                SP(0x128) = p;",
+   "            }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1574,
+  "before": [
+   "            SendMot(o, &mv, m, lookY * rate, quiet);",
+   "            cPlayerControls_UpdateCharacterZRotation(s, a, bigWalk, hgt);",
+   "        }",
+   "        UpdCam(s, c, a, rate, &acc, &off, &rot, &cam);",
+   "        {",
+   "            char* hud = g_Hud;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_PAL",
+   "            if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct && !PB(hud, 0x6A9)) {",
+   "#else"
+  ],
+  "after": [
+   "            if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct) {",
+   "                cHud_ToggleMap(hud);",
+   "            }",
+   "            if (PB(hud, 0x6A9)) {",
+   "                cMap_MapUserInterface(PP(hud, 0x6A0), pd);",
+   "            }"
+  ],
+  "after_new": [
+   "            if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct) {",
+   "#endif",
+   "                cHud_ToggleMap(hud);",
+   "            }",
+   "            if (PB(hud, 0x6A9)) {",
+   "                cMap_MapUserInterface(PP(hud, 0x6A0), pd);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/playerControls_2.c",
+  "line": 1578,
+  "before": [
+   "        {",
+   "            char* hud = g_Hud;",
+   "#if REGION_PAL",
+   "            if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct && !PB(hud, 0x6A9)) {",
+   "#else",
+   "            if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct) {"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "                cHud_ToggleMap(hud);",
+   "            }",
+   "            if (PB(hud, 0x6A9)) {",
+   "                cMap_MapUserInterface(PP(hud, 0x6A0), pd);",
+   "            }",
+   "            if (SP(0x128) && a) {"
+  ],
+  "after_new": [
+   "                cHud_ToggleMap(hud);",
+   "            }",
+   "            if (PB(hud, 0x6A9)) {",
+   "                cMap_MapUserInterface(PP(hud, 0x6A0), pd);",
+   "            }",
+   "            if (SP(0x128) && a) {"
   ]
  },
  {
@@ -34534,6 +36007,71 @@
    "            }",
    "        } else {",
    "            cAirTaser_Release(self);"
+  ]
+ },
+ {
+  "file": "src/lib/func_0027C328.c",
+  "line": 14,
+  "before": [
+   "    int i;",
+   "    if (D_0048B374) return 0;",
+   "    while (1) {",
+   "        if (sceSifBindRpc(&D_00504080, 0x80001101, 1) < 0) return -1;",
+   "        while (sceSifCheckStatRpc(&D_00504080));",
+   "        if (D_00504080.serve != 0) break;"
+  ],
+  "old": [],
+  "new": [
+   "#ifdef SFO_PAL",
+   "        /* PAL (ee-gcc 2.96): the plain empty delay loop; the compiler steps it by 4 and the",
+   "         * assembler pads the short loop with nops. */",
+   "        i = 0x10000;",
+   "        while (i--);",
+   "#else"
+  ],
+  "after": [
+   "        i = 0x10000;",
+   "        do { i--; __asm__ volatile (\"nop\"); __asm__ volatile (\"nop\"); __asm__ volatile (\"nop\"); __asm__ volatile (\"nop\"); } while (i != -1);",
+   "    }",
+   "    D_0048B374 = 1;",
+   "    return 0;",
+   "}"
+  ],
+  "after_new": [
+   "        i = 0x10000;",
+   "        do { i--; __asm__ volatile (\"nop\"); __asm__ volatile (\"nop\"); __asm__ volatile (\"nop\"); __asm__ volatile (\"nop\"); } while (i != -1);",
+   "#endif",
+   "    }",
+   "    D_0048B374 = 1;",
+   "    return 0;"
+  ]
+ },
+ {
+  "file": "src/lib/func_0027C328.c",
+  "line": 22,
+  "before": [
+   "         * assembler pads the short loop with nops. */",
+   "        i = 0x10000;",
+   "        while (i--);",
+   "#else",
+   "        i = 0x10000;",
+   "        do { i--; __asm__ volatile (\"nop\"); __asm__ volatile (\"nop\"); __asm__ volatile (\"nop\"); __asm__ volatile (\"nop\"); } while (i != -1);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    }",
+   "    D_0048B374 = 1;",
+   "    return 0;",
+   "}"
+  ],
+  "after_new": [
+   "    }",
+   "    D_0048B374 = 1;",
+   "    return 0;",
+   "}"
   ]
  },
  {
@@ -35152,6 +36690,84 @@
   ]
  },
  {
+  "file": "src/lib/func_0027D438.c",
+  "line": 4,
+  "before": [
+   "extern volatile int D_0048B378;",
+   "extern int WaitSema(int);",
+   "extern int PollSema(int);"
+  ],
+  "old": [],
+  "new": [
+   "#ifdef SFO_PAL",
+   "/* PAL netcnfif (ee-gcc 2.96): rpc.c is one translation unit and sce_delete_sema is defined before",
+   " * sce_sync. The compiler then knows the callee when it fills sce_sync's delay slots (plain `beq`",
+   " * with `move v0,s0` instead of `beql`). The body is the one of lib/func_0027D350.c. */",
+   "extern int DIntr(void);",
+   "extern void EIntr(void);",
+   "extern int DeleteSema(int);",
+   "",
+   "int sce_delete_sema(void)",
+   "{",
+   "    int s = DIntr();",
+   "    int sem = D_0048B378;",
+   "    D_0048B378 = -1;",
+   "    if (s) EIntr();",
+   "    if (sem >= 0) DeleteSema(sem);",
+   "    return 0;",
+   "}",
+   "#else"
+  ],
+  "after": [
+   "extern int sce_delete_sema(void);",
+   "",
+   "int sce_sync(int mode)",
+   "{",
+   "    int r = 1;",
+   "    if (D_0048B378 < 0) return -1;"
+  ],
+  "after_new": [
+   "extern int sce_delete_sema(void);",
+   "#endif",
+   "",
+   "int sce_sync(int mode)",
+   "{",
+   "    int r = 1;"
+  ]
+ },
+ {
+  "file": "src/lib/func_0027D438.c",
+  "line": 23,
+  "before": [
+   "    if (s) EIntr();",
+   "    if (sem >= 0) DeleteSema(sem);",
+   "    return 0;",
+   "}",
+   "#else",
+   "extern int sce_delete_sema(void);"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "",
+   "int sce_sync(int mode)",
+   "{",
+   "    int r = 1;",
+   "    if (D_0048B378 < 0) return -1;",
+   "    switch (mode) {"
+  ],
+  "after_new": [
+   "",
+   "int sce_sync(int mode)",
+   "{",
+   "    int r = 1;",
+   "    if (D_0048B378 < 0) return -1;",
+   "    switch (mode) {"
+  ]
+ },
+ {
   "file": "src/lib/func_002BC828.c",
   "line": 9,
   "before": [
@@ -35202,6 +36818,96 @@
   "after_new": [
    "}"
   ]
+ },
+ {
+  "file": "src/lib/func_002BC960.c",
+  "line": 7,
+  "before": [
+   "typedef struct CtxC960 { int state; int x4; int x8; int pad[5]; int x20; int x24; } CtxC960;",
+   "extern CtxC960 D_0051ECC0;",
+   "extern int Libc_Strncmp(const char *, const char *, int);",
+   "extern int create_mc2_socket(int);",
+   "extern int sceMc2GetInfo(int, int);",
+   "extern int sceMc2GetDir(int, int, int, int, int *, int *);"
+  ],
+  "old": [],
+  "new": [
+   "#ifdef SFO_PAL",
+   "/* PAL netifmc2 (ee-gcc 2.96): userdef.c is one translation unit and delete_mc2_socket is defined",
+   " * before my_open (SDK object order: initialize_mc2_socket, create_mc2_socket, delete_mc2_socket,",
+   " * my_open, ...). The compiler then knows the callee when it fills my_open's delay slots (`beql`",
+   " * on the `n == 1` test). The body is the one of lib/func_002BC910.c. */",
+   "extern int sceMc2DeleteSocket(int);",
+   "extern void initialize_mc2_socket(void);",
+   "int delete_mc2_socket(void)",
+   "{",
+   "    D_0051ECC0.x24--;",
+   "    if (D_0051ECC0.x24 <= 0) {",
+   "        if (D_0051ECC0.x4 != -1) {",
+   "            sceMc2DeleteSocket(D_0051ECC0.x20);",
+   "        }",
+   "        initialize_mc2_socket();",
+   "    }",
+   "    return 0;",
+   "}",
+   "/* PAL: every failure after the socket exists releases it, and a directory count other than 1 fails. */",
+   "int my_open(const char *name, int a1, int a2, int a3, int *out)",
+   "{",
+   "    int buf[16];",
+   "    int n;",
+   "    int r;",
+   "    if (create_mc2_socket(Libc_Strncmp(name, \"mc1\", 3) == 0 ? 3 : 2) < 0) return -1;",
+   "    r = sceMc2GetInfo(D_0051ECC0.x20, 0);",
+   "    if (r < 0 && (r & 0xFFFF) != 0x9003) {",
+   "        delete_mc2_socket();",
+   "        return -1;",
+   "    }",
+   "    if (sceMc2GetDir(D_0051ECC0.x20, a1, 0, 1, buf, &n) < 0 || n != 1) {",
+   "        delete_mc2_socket();",
+   "        return -1;",
+   "    }",
+   "    *out = buf[4];",
+   "    return D_0051ECC0.x24;",
+   "}",
+   "#else"
+  ],
+  "after": [
+   "extern void delete_mc2_socket(void);",
+   "int my_open(const char *name, int a1, int a2, int a3, int *out)",
+   "{",
+   "    int buf[16];",
+   "    int n;",
+   "    int r;"
+  ],
+  "after_new": [
+   "extern void delete_mc2_socket(void);",
+   "int my_open(const char *name, int a1, int a2, int a3, int *out)",
+   "{",
+   "    int buf[16];",
+   "    int n;",
+   "    int r;"
+  ]
+ },
+ {
+  "file": "src/lib/func_002BC960.c",
+  "line": 64,
+  "before": [
+   "        delete_mc2_socket();",
+   "        return -1;",
+   "    }",
+   "    *out = 0;",
+   "    if (n == 1) *out = buf[4];",
+   "    return D_0051ECC0.x24;"
+  ],
+  "old": [
+   "}"
+  ],
+  "new": [
+   "}",
+   "#endif"
+  ],
+  "after": [],
+  "after_new": []
  },
  {
   "file": "src/main/GuiKeyboard/GuiKeyboard.c",

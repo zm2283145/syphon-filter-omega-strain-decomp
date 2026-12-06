@@ -390,6 +390,15 @@
    "#define D_pal_004C9460 KOR_004CF200",
    "#define D_pal_004F1C7C KOR_004F7A7C",
    "#define D_pal_0050E018 KOR_00513E58",
+   "#define D_pal_0053B640 KOR_00541500",
+   "#define D_pal_0053B7C0 KOR_00541680",
+   "#define D_pal_0053B7E8 KOR_005416A8",
+   "#define D_pal_0053B7EC KOR_005416AC",
+   "#define D_pal_0053B7F0 KOR_005416B0",
+   "#define D_pal_0053BA00 KOR_005418C0",
+   "#define D_pal_0053BB80 KOR_00541A40",
+   "#define D_pal_0053BBA8 KOR_00541A68",
+   "#define D_pal_0053BBAC KOR_00541A6C",
    "#define D_pal_0053E990 KOR_00544850",
    "#define D_pal_00544440 KOR_00550F60",
    "#define D_pal_00565630 KOR_00572170",
@@ -406,6 +415,8 @@
    "#define func_pal_002A4770 KOR_002A63E0",
    "#define func_pal_002A8630 KOR_002AA330",
    "#define func_pal_002B82C0 KOR_002BA100",
+   "#define func_pal_003625E0 KOR_003647F0",
+   "#define func_pal_003628A8 KOR_00364AB8",
    "#define func_pal_00378880 KOR_0037B210",
    "#define func_pal_0041F3A0 KOR_00422FF0",
    "#define func_pal_0041F810 KOR_00423440",
@@ -22488,6 +22499,253 @@
   ]
  },
  {
+  "file": "src/SFOGame/Source/GuiAccountLogin.c",
+  "line": 1415,
+  "before": [
+   "extern int D_0048B410;",
+   "extern int D_0048B418;",
+   "extern int D_0048B420;",
+   "extern int D_0048B428;",
+   "void GuiLobbyScreen_onAdd(void);",
+   "int cGameSystem_GetAgentData(void* a, int b);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "/* Korean passes a string literal too, so the name parameter is a pointer there */",
+   "W28A5C0* GuiWidget_FindChild_charP(S_28A5C0* a, const char* b);",
+   "#define FC_NAME_28A5C0(x) ((const char*)(x))",
+   "#else"
+  ],
+  "after": [
+   "W28A5C0* GuiWidget_FindChild_charP(S_28A5C0* a, int b);",
+   "",
+   "}",
+   "/* Finds the screen's child widgets and sets their initial text when added. */",
+   "extern \"C\" void GuiAccountLogin_onAdd(S_28A5C0* self)",
+   "{"
+  ],
+  "after_new": [
+   "W28A5C0* GuiWidget_FindChild_charP(S_28A5C0* a, int b);",
+   "#define FC_NAME_28A5C0(x) (x)",
+   "#endif",
+   "",
+   "}",
+   "/* Finds the screen's child widgets and sets their initial text when added. */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAccountLogin.c",
+  "line": 1421,
+  "before": [
+   "#if REGION_KOR",
+   "/* Korean passes a string literal too, so the name parameter is a pointer there */",
+   "W28A5C0* GuiWidget_FindChild_charP(S_28A5C0* a, const char* b);",
+   "#define FC_NAME_28A5C0(x) ((const char*)(x))",
+   "#else",
+   "W28A5C0* GuiWidget_FindChild_charP(S_28A5C0* a, int b);"
+  ],
+  "old": [],
+  "new": [
+   "#define FC_NAME_28A5C0(x) (x)",
+   "#endif"
+  ],
+  "after": [
+   "",
+   "}",
+   "/* Finds the screen's child widgets and sets their initial text when added. */",
+   "extern \"C\" void GuiAccountLogin_onAdd(S_28A5C0* self)",
+   "{",
+   "    W28A5C0* p;"
+  ],
+  "after_new": [
+   "",
+   "}",
+   "/* Finds the screen's child widgets and sets their initial text when added. */",
+   "extern \"C\" void GuiAccountLogin_onAdd(S_28A5C0* self)",
+   "{",
+   "    W28A5C0* p;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAccountLogin.c",
+  "line": 1431,
+  "before": [
+   "/* Finds the screen's child widgets and sets their initial text when added. */",
+   "extern \"C\" void GuiAccountLogin_onAdd(S_28A5C0* self)",
+   "{",
+   "    W28A5C0* p;",
+   "    GuiLobbyScreen_onAdd();",
+   "    self->f9C = cGameSystem_GetAgentData(g_Game, -1);"
+  ],
+  "old": [
+   "    self->p88 = GuiWidget_FindChild_charP(self, D_0048B400);",
+   "    p = GuiWidget_FindChild_charP(self, D_0048B408);"
+  ],
+  "new": [
+   "    self->p88 = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B400));",
+   "    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B408));"
+  ],
+  "after": [
+   "    p = (p && p->IsA(D_004A9880)) ? p : 0;",
+   "    self->p8C = p;",
+   "    if (self->p8C)",
+   "        self->p8C->f84 = 15;",
+   "    self->p90 = GuiWidget_FindChild_charP(self, D_0048B410);",
+   "    p = GuiWidget_FindChild_charP(self, D_0048B418);"
+  ],
+  "after_new": [
+   "    p = (p && p->IsA(D_004A9880)) ? p : 0;",
+   "    self->p8C = p;",
+   "    if (self->p8C)",
+   "        self->p8C->f84 = 15;",
+   "    self->p90 = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B410));",
+   "    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B418));"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAccountLogin.c",
+  "line": 1437,
+  "before": [
+   "    self->p88 = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B400));",
+   "    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B408));",
+   "    p = (p && p->IsA(D_004A9880)) ? p : 0;",
+   "    self->p8C = p;",
+   "    if (self->p8C)",
+   "        self->p8C->f84 = 15;"
+  ],
+  "old": [
+   "    self->p90 = GuiWidget_FindChild_charP(self, D_0048B410);",
+   "    p = GuiWidget_FindChild_charP(self, D_0048B418);"
+  ],
+  "new": [
+   "    self->p90 = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B410));",
+   "    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B418));"
+  ],
+  "after": [
+   "    p = (p && p->IsA(D_004A9880)) ? p : 0;",
+   "    self->p94 = p;",
+   "    if (self->p94)",
+   "        self->p94->f84 = 15;",
+   "    p = GuiWidget_FindChild_charP(self, D_0048B420);",
+   "    p = (p && p->IsA(D_004A9870)) ? p : 0;"
+  ],
+  "after_new": [
+   "    p = (p && p->IsA(D_004A9880)) ? p : 0;",
+   "    self->p94 = p;",
+   "    if (self->p94)",
+   "        self->p94->f84 = 15;",
+   "    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B420));",
+   "    p = (p && p->IsA(D_004A9870)) ? p : 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAccountLogin.c",
+  "line": 1443,
+  "before": [
+   "    self->p90 = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B410));",
+   "    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B418));",
+   "    p = (p && p->IsA(D_004A9880)) ? p : 0;",
+   "    self->p94 = p;",
+   "    if (self->p94)",
+   "        self->p94->f84 = 15;"
+  ],
+  "old": [
+   "    p = GuiWidget_FindChild_charP(self, D_0048B420);"
+  ],
+  "new": [
+   "    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B420));"
+  ],
+  "after": [
+   "    p = (p && p->IsA(D_004A9870)) ? p : 0;",
+   "    self->p98 = p;",
+   "    p = GuiWidget_FindChild_charP(self, D_0048B428);",
+   "    p = (p && p->IsA(D_004A7520)) ? p : 0;",
+   "    self->pA0 = p;",
+   "    if (self->pA0)"
+  ],
+  "after_new": [
+   "    p = (p && p->IsA(D_004A9870)) ? p : 0;",
+   "    self->p98 = p;",
+   "    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B428));",
+   "    p = (p && p->IsA(D_004A7520)) ? p : 0;",
+   "    self->pA0 = p;",
+   "    if (self->pA0)"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAccountLogin.c",
+  "line": 1446,
+  "before": [
+   "    self->p94 = p;",
+   "    if (self->p94)",
+   "        self->p94->f84 = 15;",
+   "    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B420));",
+   "    p = (p && p->IsA(D_004A9870)) ? p : 0;",
+   "    self->p98 = p;"
+  ],
+  "old": [
+   "    p = GuiWidget_FindChild_charP(self, D_0048B428);"
+  ],
+  "new": [
+   "    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B428));"
+  ],
+  "after": [
+   "    p = (p && p->IsA(D_004A7520)) ? p : 0;",
+   "    self->pA0 = p;",
+   "    if (self->pA0)",
+   "        GuiTextWidget_SetText(self->pA0, nGlobalization_GetString_charP(D_004A96F8), 0);",
+   "    if (self->p98)",
+   "        GuiTextWidget_SetText(self->p98, nGlobalization_GetString_charP(D_004A9718), 0);"
+  ],
+  "after_new": [
+   "    p = (p && p->IsA(D_004A7520)) ? p : 0;",
+   "    self->pA0 = p;",
+   "    if (self->pA0)",
+   "        GuiTextWidget_SetText(self->pA0, nGlobalization_GetString_charP(D_004A96F8), 0);",
+   "    if (self->p98)",
+   "        GuiTextWidget_SetText(self->p98, nGlobalization_GetString_charP(D_004A9718), 0);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAccountLogin.c",
+  "line": 1456,
+  "before": [
+   "        GuiTextWidget_SetText(self->pA0, nGlobalization_GetString_charP(D_004A96F8), 0);",
+   "    if (self->p98)",
+   "        GuiTextWidget_SetText(self->p98, nGlobalization_GetString_charP(D_004A9718), 0);",
+   "    self->bAD = 0;",
+   "    if (!D_004FFC04->b265)",
+   "        self->p20 = self->p98;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    /* Korean: the circle button prompt is shown */",
+   "    {",
+   "        void* w;",
+   "        if ((w = GuiWidget_FindChild_charP(self, \"buttoncircle\")) != 0) *(unsigned short*)((char*)w + 0x14) &= ~2;",
+   "    }",
+   "#endif"
+  ],
+  "after": [
+   "    self->fA8 = -1;",
+   "}",
+   "#undef nGlobalization_GetString_charP /* merge_units */",
+   "#undef GuiTextWidget_SetText /* merge_units */",
+   "#undef D_004FFC04 /* merge_units */",
+   "static inline void merge_flush_func_0028A5C0(void) {} /* merge_units */"
+  ],
+  "after_new": [
+   "    self->fA8 = -1;",
+   "}",
+   "#undef nGlobalization_GetString_charP /* merge_units */",
+   "#undef GuiTextWidget_SetText /* merge_units */",
+   "#undef D_004FFC04 /* merge_units */",
+   "static inline void merge_flush_func_0028A5C0(void) {} /* merge_units */"
+  ]
+ },
+ {
   "file": "src/SFOGame/Source/GuiAchievementScreen_3.c",
   "line": 125,
   "before": [
@@ -25832,6 +26090,44 @@
    "            if ((w = GuiWidget_FindChild_charP(g, \"buttonsquare\")) != 0) w->flags &= ~2;",
    "            if ((w = GuiWidget_FindChild_charP(g, \"accept\")) != 0) w->flags &= ~2;",
    "        }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiGameOptions.c",
+  "line": 1519,
+  "before": [
+   "            if ((w = GuiWidget_FindChild_charP(g, \"textbackground4\")) != 0) w->flags &= ~2;",
+   "            if ((w = GuiWidget_FindChild_charP(g, \"buttonsquare\")) != 0) w->flags &= ~2;",
+   "            if ((w = GuiWidget_FindChild_charP(g, \"accept\")) != 0) w->flags &= ~2;",
+   "        }",
+   "#endif",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    {",
+   "        /* Korean: the press label is shown in both cases */",
+   "        W29B* w;",
+   "        if ((w = GuiWidget_FindChild_charP(g, \"label_press\")) != 0) w->flags &= ~2;",
+   "    }",
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef g_OptionsRecord /* merge_units */",
+   "#undef GuiGameOptions_SetValues /* merge_units */",
+   "#undef Gui_Canvas /* merge_units */",
+   "static inline void merge_flush_func_0029B1E0(void) {} /* merge_units */"
+  ],
+  "after_new": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef g_OptionsRecord /* merge_units */",
+   "#undef GuiGameOptions_SetValues /* merge_units */",
+   "#undef Gui_Canvas /* merge_units */",
+   "static inline void merge_flush_func_0029B1E0(void) {} /* merge_units */"
   ]
  },
  {
@@ -41491,7 +41787,78 @@
  },
  {
   "file": "src/SFOGame/Source/gameSound_3.c",
-  "line": 247,
+  "line": 171,
+  "before": [
+   "#if REGION_PAL",
+   "#define D_0049F550 D_pal_004A6730 /* PAL format has a language suffix */",
+   "#endif",
+   "extern char D_0049F550[];",
+   "extern char D_0049F570[];",
+   "extern char D_0049F590[];"
+  ],
+  "old": [
+   "#if REGION_PAL"
+  ],
+  "new": [
+   "#if REGION_PAL || REGION_KOR"
+  ],
+  "after": [
+   "extern char* Loc_GetLanguageSuffix(void);",
+   "#endif",
+   "#pragma opt_propagation off",
+   "void cGameSound_Unload(char* arg0) {",
+   "    int i;",
+   "    snd_StopAllSounds();"
+  ],
+  "after_new": [
+   "extern char* Loc_GetLanguageSuffix(void);",
+   "#endif",
+   "#pragma opt_propagation off",
+   "void cGameSound_Unload(char* arg0) {",
+   "    int i;",
+   "    snd_StopAllSounds();"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/gameSound_3.c",
+  "line": 211,
+  "before": [
+   "    }",
+   "    {",
+   "    char a[0x80];",
+   "    char b[0x80];",
+   "    char c[0x80];",
+   "    char* fs = D_004FFB8C;"
+  ],
+  "old": [
+   "    sprintf(a, D_0049F550, D_0048B2F8, g_LevelDirName REGION_PAL_ARG(Loc_GetLanguageSuffix()));",
+   "    sprintf(b, D_0049F570);"
+  ],
+  "new": [
+   "    /* Korean: both the voice and the second bank name carry the language suffix */",
+   "    sprintf(a, D_0049F550, D_0048B2F8, g_LevelDirName REGION_PAL_ARG(Loc_GetLanguageSuffix()) REGION_KARG(Loc_GetLanguageSuffix()));",
+   "    sprintf(b, D_0049F570 REGION_KARG(Loc_GetLanguageSuffix()));"
+  ],
+  "after": [
+   "    sprintf(c, D_0049F590, g_LevelDirName);",
+   "    cHogList_Close(fs, a);",
+   "    cHogList_Close(fs, b);",
+   "    cHogList_Close(fs, c);",
+   "    }",
+   "    F_(arg0, 0x54A8, int) = 0;"
+  ],
+  "after_new": [
+   "    sprintf(c, D_0049F590, g_LevelDirName);",
+   "    cHogList_Close(fs, a);",
+   "    cHogList_Close(fs, b);",
+   "    cHogList_Close(fs, c);",
+   "    }",
+   "    F_(arg0, 0x54A8, int) = 0;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/gameSound_3.c",
+  "line": 248,
   "before": [
    "extern void snd_SetVAGStreamChannelRange(int, int, int);",
    "extern void snd_InitVAGStreamingEx(int, int, int, int);",
@@ -41525,7 +41892,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameSound_3.c",
-  "line": 265,
+  "line": 266,
   "before": [
    "",
    "    snd_InitVAGStreamingEx(4, 0xE000, 1, 1);",
@@ -41559,7 +41926,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameSound_3.c",
-  "line": 903,
+  "line": 904,
   "before": [
    "#include \"net_write_two_words.h\"",
    "",
@@ -41593,7 +41960,7 @@
  },
  {
   "file": "src/SFOGame/Source/gameSound_3.c",
-  "line": 950,
+  "line": 951,
   "before": [
    "#pragma cplusplus on",
    "",
@@ -50381,6 +50748,82 @@
    "}",
    "#undef std_vector_int_ctor_int_int /* merge_units */",
    "#undef std_vector_imp_cObjectId_reserve /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/lib/libezcnf/libezcnf.c",
+  "line": 26,
+  "before": [
+   "    unsigned int listLength;",
+   "    unsigned int defaultNumber;",
+   "    char pad[0x28];",
+   "    EzNetCnfCombination list[1];",
+   "} EzNetCnfCombinationListU;",
+   ""
+  ],
+  "old": [
+   "#ifdef SFO_PAL"
+  ],
+  "new": [
+   "#ifdef SFO_KOR",
+   "/* Korean links the same later library revision as PAL; the PAL-addressed names map to Korean addresses */",
+   "#include \"region_kor_names.h\"",
+   "#endif",
+   "#if defined(SFO_PAL) || defined(SFO_KOR)"
+  ],
+  "after": [
+   "/* PAL (SCES_520.33) links a later revision of the ezNetCnf client: per-function log headers, bounded name",
+   " * copies, DMA alignment checks and cache invalidation for the result buffers, 200-byte list entries and",
+   " * one more entry point (ezNetCnfGetCount). */",
+   "extern int D_pal_0053BBA8;              /* module id */",
+   "extern int D_pal_0053BBAC;              /* 1 while the RPC service is bound */",
+   "extern SifRpcClientData D_pal_0053BB80;"
+  ],
+  "after_new": [
+   "/* PAL (SCES_520.33) links a later revision of the ezNetCnf client: per-function log headers, bounded name",
+   " * copies, DMA alignment checks and cache invalidation for the result buffers, 200-byte list entries and",
+   " * one more entry point (ezNetCnfGetCount). */",
+   "extern int D_pal_0053BBA8;              /* module id */",
+   "extern int D_pal_0053BBAC;              /* 1 while the RPC service is bound */",
+   "extern SifRpcClientData D_pal_0053BB80;"
+  ]
+ },
+ {
+  "file": "src/lib/libezctl/libezctl.c",
+  "line": 21,
+  "before": [
+   "extern int sceSifDmaStat(int);",
+   "",
+   "#define EZNETCTL_LOG_HEADER() scePrintf(\"%s> \", \"libezctl.c\")",
+   "",
+   "int dmaIOP(int src, int dst, int size, int async);",
+   ""
+  ],
+  "old": [
+   "#ifdef SFO_PAL"
+  ],
+  "new": [
+   "#ifdef SFO_KOR",
+   "/* Korean links the same later library revision as PAL; the PAL-addressed names map to Korean addresses */",
+   "#include \"region_kor_names.h\"",
+   "#endif",
+   "#if defined(SFO_PAL) || defined(SFO_KOR)"
+  ],
+  "after": [
+   "/* PAL (SCES_520.33) links a later revision of the ezNetCtl client: per-function log headers, a quit flag for",
+   " * Exit, DMA alignment check and cache flush in SetProperties, bounded name copies, an event wait after the",
+   " * calls that change the interface state, and three more entry points. */",
+   "extern int D_pal_0053B7E8;              /* module id */",
+   "extern int D_pal_0053B7EC;              /* 1 while the RPC service is bound */",
+   "extern SifRpcClientData D_pal_0053B7C0;"
+  ],
+  "after_new": [
+   "/* PAL (SCES_520.33) links a later revision of the ezNetCtl client: per-function log headers, a quit flag for",
+   " * Exit, DMA alignment check and cache flush in SetProperties, bounded name copies, an event wait after the",
+   " * calls that change the interface state, and three more entry points. */",
+   "extern int D_pal_0053B7E8;              /* module id */",
+   "extern int D_pal_0053B7EC;              /* 1 while the RPC service is bound */",
+   "extern SifRpcClientData D_pal_0053B7C0;"
   ]
  },
  {

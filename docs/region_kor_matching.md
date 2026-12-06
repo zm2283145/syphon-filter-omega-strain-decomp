@@ -313,6 +313,33 @@ matches, but a data relocation target differs); `mismatch`.
     `cBaseObjList_Purge`, `GuiMissionList_UpdateSelectList`, `cScriptInterpreter_SymbolTable_dtor`,
     `cScriptInterpreter_removeString` (also `i <= n`), `cNIEventFloatTrack_Init_cPopulationR` (one `nop`).
 
+* **Round 11 (claude-kor-3): SDK ez libraries and UI additions (606 -> 624).**
+  * **libezctl / libezcnf.** Korean links the same later revision of the ezNetCtl / ezNetCnf client libraries as PAL. The
+    PAL bodies added in 02361849 (`src/lib/libezctl/libezctl.c`, `src/lib/libezcnf/libezcnf.c`) are selected with
+    `#if defined(SFO_PAL) || defined(SFO_KOR)`; under `SFO_KOR` the two units include `region_kor_names.h` (macros only),
+    which maps the eleven PAL-addressed names to their Korean objects (each decoded from Korean code that is otherwise
+    byte-identical; names used by several functions agree). `config/SCKA_200.32/compiler_overrides.json` lists the two
+    units with the same compiler entry as the PAL file, so `region_match.py` compiles them for Korean. All fourteen
+    `ezNetCtl*` / `ezNetCnf*` functions and `dmaIOP` match.
+  * **Sound archives.** `cGameSound_Unload` formats the voice archive names with the language suffix
+    (`"%s\\%s\\SNDVAG%s.HOG"`, `"ZMEDIA\\SNDVAG%s.HOG"`): `REGION_KARG(Loc_GetLanguageSuffix())` on two `sprintf`
+    calls. The three format strings are US data symbols whose Korean addresses are given in `region_symbols.txt`
+    (contents checked); with them `cGameSound_Load` verifies as well.
+  * **Extra widget lookups.** `GuiGameOptions_onWake` shows a fourth widget (`"label_press"`) after the `if`/`else` (in
+    both cases, not only in the front-end branch); `GuiAccountLogin_onAdd` shows `"buttoncircle"`. In the second one the
+    name parameter of `GuiWidget_FindChild_charP` is a pointer in the Korean build (with an `int` parameter MWCC
+    materialises the literal's address before the object argument).
+  * **Reading a diff.** A positional word count hides structure: in `GuiGameOptions_onWake` every register of the
+    then-branch differed only because the fourth lookup had been put inside the `else`; the branch offsets of the
+    Korean code show where a join is.
+  * **Near miss.** `GuiAgentCreate_NextScreen` (6 words): Korean builds the "no card" text as a `String`, passes it to
+    the Korean-only `KOR_002A55E0(String*, int)` (replaces a marker in the text by the space needed, from
+    `cMemCard_GetClustersNeeded`) and uses `c_str()` as the message. The form
+    `{ Str* ps = &s; ctor(ps, m ? m : ""); }` gives the right length; Korean keeps the `? :` result in `$v0` and copies it
+    after the join (`b; nop; nop` before an 8-aligned else label), the compiled code copies in both arms. The same
+    helper is called from `GuiTitleScreen_VerifyMemCard` (2), `FrontEnd_SetLoadingScreen`, `SaveAgentWidget_Prepare` and
+    `SaveAgentWidget_SpaceCheck`, where the Korean code has the compiled shape.
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
@@ -359,7 +386,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-606 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+624 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

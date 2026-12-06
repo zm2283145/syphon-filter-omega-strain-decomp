@@ -18,7 +18,11 @@ extern int sceSifDmaStat(int);
 
 int dmaIOP(int src, int dst, int size, int async);
 
-#ifdef SFO_PAL
+#ifdef SFO_KOR
+/* Korean links the same later library revision as PAL; the PAL-addressed names map to Korean addresses */
+#include "region_kor_names.h"
+#endif
+#if defined(SFO_PAL) || defined(SFO_KOR)
 /* PAL (SCES_520.33) links a later revision of the ezNetCtl client: per-function log headers, a quit flag for
  * Exit, DMA alignment check and cache flush in SetProperties, bounded name copies, an event wait after the
  * calls that change the interface state, and three more entry points. */

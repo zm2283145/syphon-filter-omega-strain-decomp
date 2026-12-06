@@ -168,7 +168,7 @@ extern char g_LevelDirName[];
 extern char D_0049F550[];
 extern char D_0049F570[];
 extern char D_0049F590[];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern char* Loc_GetLanguageSuffix(void);
 #endif
 #pragma opt_propagation off
@@ -208,8 +208,9 @@ void cGameSound_Unload(char* arg0) {
     char b[0x80];
     char c[0x80];
     char* fs = D_004FFB8C;
-    sprintf(a, D_0049F550, D_0048B2F8, g_LevelDirName REGION_PAL_ARG(Loc_GetLanguageSuffix()));
-    sprintf(b, D_0049F570);
+    /* Korean: both the voice and the second bank name carry the language suffix */
+    sprintf(a, D_0049F550, D_0048B2F8, g_LevelDirName REGION_PAL_ARG(Loc_GetLanguageSuffix()) REGION_KARG(Loc_GetLanguageSuffix()));
+    sprintf(b, D_0049F570 REGION_KARG(Loc_GetLanguageSuffix()));
     sprintf(c, D_0049F590, g_LevelDirName);
     cHogList_Close(fs, a);
     cHogList_Close(fs, b);

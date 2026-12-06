@@ -1412,7 +1412,14 @@ extern int D_0048B420;
 extern int D_0048B428;
 void GuiLobbyScreen_onAdd(void);
 int cGameSystem_GetAgentData(void* a, int b);
+#if REGION_KOR
+/* Korean passes a string literal too, so the name parameter is a pointer there */
+W28A5C0* GuiWidget_FindChild_charP(S_28A5C0* a, const char* b);
+#define FC_NAME_28A5C0(x) ((const char*)(x))
+#else
 W28A5C0* GuiWidget_FindChild_charP(S_28A5C0* a, int b);
+#define FC_NAME_28A5C0(x) (x)
+#endif
 
 }
 /* Finds the screen's child widgets and sets their initial text when added. */
@@ -1421,22 +1428,22 @@ extern "C" void GuiAccountLogin_onAdd(S_28A5C0* self)
     W28A5C0* p;
     GuiLobbyScreen_onAdd();
     self->f9C = cGameSystem_GetAgentData(g_Game, -1);
-    self->p88 = GuiWidget_FindChild_charP(self, D_0048B400);
-    p = GuiWidget_FindChild_charP(self, D_0048B408);
+    self->p88 = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B400));
+    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B408));
     p = (p && p->IsA(D_004A9880)) ? p : 0;
     self->p8C = p;
     if (self->p8C)
         self->p8C->f84 = 15;
-    self->p90 = GuiWidget_FindChild_charP(self, D_0048B410);
-    p = GuiWidget_FindChild_charP(self, D_0048B418);
+    self->p90 = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B410));
+    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B418));
     p = (p && p->IsA(D_004A9880)) ? p : 0;
     self->p94 = p;
     if (self->p94)
         self->p94->f84 = 15;
-    p = GuiWidget_FindChild_charP(self, D_0048B420);
+    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B420));
     p = (p && p->IsA(D_004A9870)) ? p : 0;
     self->p98 = p;
-    p = GuiWidget_FindChild_charP(self, D_0048B428);
+    p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B428));
     p = (p && p->IsA(D_004A7520)) ? p : 0;
     self->pA0 = p;
     if (self->pA0)
@@ -1446,6 +1453,13 @@ extern "C" void GuiAccountLogin_onAdd(S_28A5C0* self)
     self->bAD = 0;
     if (!D_004FFC04->b265)
         self->p20 = self->p98;
+#if REGION_KOR
+    /* Korean: the circle button prompt is shown */
+    {
+        void* w;
+        if ((w = GuiWidget_FindChild_charP(self, "buttoncircle")) != 0) *(unsigned short*)((char*)w + 0x14) &= ~2;
+    }
+#endif
     self->fA8 = -1;
 }
 #undef nGlobalization_GetString_charP /* merge_units */

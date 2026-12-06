@@ -1516,6 +1516,13 @@ extern "C" void GuiGameOptions_onWake(G29B* g) {
         }
 #endif
     }
+#if REGION_KOR
+    {
+        /* Korean: the press label is shown in both cases */
+        W29B* w;
+        if ((w = GuiWidget_FindChild_charP(g, "label_press")) != 0) w->flags &= ~2;
+    }
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef g_OptionsRecord /* merge_units */

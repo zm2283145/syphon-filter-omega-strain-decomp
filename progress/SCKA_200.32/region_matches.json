@@ -940,6 +940,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cGameSound_Unload",
+   "symbol": "cGameSound_Unload",
+   "unit": "SFOGame/Source/gameSound_3",
+   "region_address": "0x001C9EB0",
+   "us_address": "0x001C9710",
+   "size": 464,
+   "carry_status": "absent"
+  },
+  {
    "name": "cGameSound_Load",
    "symbol": "cGameSound_Load",
    "unit": "SFOGame/Source/gameSound_3",
@@ -1723,6 +1732,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiAccountLogin_onAdd",
+   "symbol": "GuiAccountLogin_onAdd",
+   "unit": "SFOGame/Source/GuiAccountLogin",
+   "region_address": "0x0028B0F0",
+   "us_address": "0x0028A5C0",
+   "size": 580,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiAgentCreate_onInput",
    "symbol": "GuiAgentCreate_onInput",
    "unit": "SFOGame/Source/GuiAgentCreate_2",
@@ -1936,6 +1954,15 @@
    "region_address": "0x0029D0F0",
    "us_address": "0x0029AE60",
    "size": 524,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiGameOptions_onWake",
+   "symbol": "GuiGameOptions_onWake",
+   "unit": "SFOGame/Source/GuiGameOptions",
+   "region_address": "0x0029D470",
+   "us_address": "0x0029B1E0",
+   "size": 528,
    "carry_status": "absent"
   },
   {
@@ -3034,6 +3061,141 @@
    "region_address": "0x00352E90",
    "us_address": "0x0034DD20",
    "size": 544,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlInit",
+   "symbol": "ezNetCtlInit",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00363DD0",
+   "us_address": "0x00352CD0",
+   "size": 284,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlExit",
+   "symbol": "ezNetCtlExit",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00363EF0",
+   "us_address": "0x00352DD0",
+   "size": 136,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlSetProperties",
+   "symbol": "ezNetCtlSetProperties",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00363F78",
+   "us_address": "0x00352E50",
+   "size": 404,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlSetCombination",
+   "symbol": "ezNetCtlSetCombination",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00364110",
+   "us_address": "0x00352F90",
+   "size": 240,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlPreloadModemCnf",
+   "symbol": "ezNetCtlPreloadModemCnf",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00364200",
+   "us_address": "0x00353070",
+   "size": 188,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlUpInterface",
+   "symbol": "ezNetCtlUpInterface",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00364370",
+   "us_address": "0x00353130",
+   "size": 140,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlDownInterface",
+   "symbol": "ezNetCtlDownInterface",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00364400",
+   "us_address": "0x003531B8",
+   "size": 140,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCtlGetStatus",
+   "symbol": "ezNetCtlGetStatus",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00364490",
+   "us_address": "0x00353240",
+   "size": 336,
+   "carry_status": "absent"
+  },
+  {
+   "name": "dmaIOP",
+   "symbol": "dmaIOP",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x00364698",
+   "us_address": "0x003532F8",
+   "size": 172,
+   "carry_status": "relocation"
+  },
+  {
+   "name": "ezNetCnfInit",
+   "symbol": "ezNetCnfInit",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00364D58",
+   "us_address": "0x0033F508",
+   "size": 284,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCnfExit",
+   "symbol": "ezNetCnfExit",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00364E78",
+   "us_address": "0x0033F608",
+   "size": 128,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCnfGetCombinationList",
+   "symbol": "ezNetCnfGetCombinationList",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00364FB8",
+   "us_address": "0x0033F688",
+   "size": 308,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCnfGetCombination",
+   "symbol": "ezNetCnfGetCombination",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x003650F0",
+   "us_address": "0x0033F770",
+   "size": 176,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCnfGetDefault",
+   "symbol": "ezNetCnfGetDefault",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x003651A0",
+   "us_address": "0x0033F820",
+   "size": 172,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ezNetCnfGetProperties",
+   "symbol": "ezNetCnfGetProperties",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00365250",
+   "us_address": "0x0033F8D0",
+   "size": 320,
    "carry_status": "absent"
   },
   {
@@ -6612,6 +6774,24 @@
    "size": 120
   },
   {
+   "symbol": "func_pal_00362CE8",
+   "unit": "lib/libezcnf/libezcnf",
+   "region_address": "0x00364EF8",
+   "size": 188
+  },
+  {
+   "symbol": "func_pal_003620B0",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x003642C0",
+   "size": 176
+  },
+  {
+   "symbol": "func_pal_003623D0",
+   "unit": "lib/libezctl/libezctl",
+   "region_address": "0x003645E0",
+   "size": 184
+  },
+  {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "main/GuiKeyboard/GuiKeyboard",
    "region_address": "0x0012F7A0",
@@ -6810,6 +6990,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 606,
- "bytes": 370012
+ "count": 624,
+ "bytes": 375012
 }

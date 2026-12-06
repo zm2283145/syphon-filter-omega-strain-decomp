@@ -23,7 +23,11 @@ typedef struct EzNetCnfCombinationListU {
     EzNetCnfCombination list[1];
 } EzNetCnfCombinationListU;
 
-#ifdef SFO_PAL
+#ifdef SFO_KOR
+/* Korean links the same later library revision as PAL; the PAL-addressed names map to Korean addresses */
+#include "region_kor_names.h"
+#endif
+#if defined(SFO_PAL) || defined(SFO_KOR)
 /* PAL (SCES_520.33) links a later revision of the ezNetCnf client: per-function log headers, bounded name
  * copies, DMA alignment checks and cache invalidation for the result buffers, 200-byte list entries and
  * one more entry point (ezNetCnfGetCount). */

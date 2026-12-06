@@ -113,8 +113,14 @@ After `ninja -t clean`, `ninja report` needs the target objects again
 
 ## Results
 
-* 440 functions newly match PAL byte for byte through region source (205 at main
+* 441 functions newly match PAL byte for byte through region source (205 at main
   `835dc829`). They are listed in `progress/SCES_520.33/region_matches.json` (`matched`).
+* After merging main `c0d07589` (Korean round 7): PAL 441, Korean 503 (no loss in either).
+* After merging Korean round 8 (kor-match `e6bde1b8`): PAL 441, Korean 506 (no loss in either).
+  `cGameSystem_dtor` (game_6) is new: PAL's `cGameSystem` has its 8 extra bytes where the
+  Korean layout has them (`k3C`, `k74`), so the dtor reuses the Korean path with
+  `#if REGION_KOR || REGION_PAL` and `REGION_KSEL(REGION_SEL(us, pal), kor)`. Other units
+  with `#if REGION_KOR` layout guards may yield more PAL matches the same way.
 * 8 more functions match with unchanged US code. The carry-over missed them because their
   relocations point at different PAL addresses (`unchanged_code`). Static initializers
   (`__sinit_*`) are counted when their data references resolve by content
@@ -197,12 +203,12 @@ reproduce its `src/`/`include/` exactly from pristine `6931875b` sources:
 1. Copy `include/region.h`, `tools/region_hunks.py`, `tools/region_match.py`,
    `config/SCES_520.33/*`, `config/SCKA_200.32/region_hunks.json`, this doc and the
    `progress/*/region_matches.json` files (or merge the branch).
-2. On `6931875b` sources: `python tools/region_hunks.py apply` (933 apply), then
-   `python tools/region_hunks.py apply --serial SCKA_200.32` (933 already, 928 apply).
+2. On `6931875b` sources: `python tools/region_hunks.py apply` (950 apply), then
+   `python tools/region_hunks.py apply --serial SCKA_200.32` (950 already, 1113 apply).
    Rerunning either reports everything as `already`.
 3. `ninja` (must print OK) and `sha256sum build/SCUS_972.64` = `9924da91…dd31dc6`.
-4. `ninja report`, `python tools/region_match.py check` (PAL, 440) and
-   `python tools/region_match.py --serial SCKA_200.32 check` (Korean, 452).
+4. `ninja report`, `python tools/region_match.py check` (PAL, 441) and
+   `python tools/region_match.py --serial SCKA_200.32 check` (Korean, 506).
 5. Optional hook for `tools/region_progress.py`: after the carry-over, credit each
    `matched` and `unchanged_code` entry of `progress/<serial>/region_matches.json`
    (`name`, `region_address`, `size`) that the carry-over didn't credit already.
@@ -345,7 +351,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `SFOGame/Source/game_33`: cGameSystem_ShowEndMissionScreens 0x00134390
 - `SFOGame/Source/game_4`: cGameSystem_UpdateTimeStep 0x001335B0, cGameSystem_NextFrame 0x00133690
 - `SFOGame/Source/game_5`: cGameSystem_Restart 0x0012FCD0, cGameSystem_ShutdownFrontEnd 0x0012FEA0, cGameSystem_UpdateFrontEnd 0x0012FEF0, cGameSystem_InitFrontEnd 0x0012FF40, cGameSystem_FrontEndRunning 0x0012FFB0, cGameSystem_UpdateMovie 0x0012FFD0, cGameSystem_EndMovie 0x001301C0, cGameSystem_PlayMovie_void 0x001301F0, Game_CountAttractMovies 0x00130560
-- `SFOGame/Source/game_6`: cGameSystem_InitAgentData 0x001369B0, cGameSystem_LoadWeaponDB 0x00136D10, cGameSystem_HandleMessage 0x00136D30, cGameSystem_ClearNodeGroups 0x00136E70, cGameSystem_ClearNodeList 0x00136F70
+- `SFOGame/Source/game_6`: cGameSystem_InitAgentData 0x001369B0, cGameSystem_LoadWeaponDB 0x00136D10, cGameSystem_HandleMessage 0x00136D30, cGameSystem_ClearNodeGroups 0x00136E70, cGameSystem_ClearNodeList 0x00136F70, cGameSystem_dtor 0x00137090
 - `SFOGame/Source/game_msg`: cEndLevelMsg_NetEndLevelCallback 0x0020EA20
 - `SFOGame/Source/hotbox_4`: cHotbox_HandleEnter 0x00170E70
 - `SFOGame/Source/hud`: LoadInterface_charP_cHogFileR 0x00237A10

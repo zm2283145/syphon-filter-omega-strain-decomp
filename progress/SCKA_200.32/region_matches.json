@@ -670,6 +670,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cHuman_HandleMessage",
+   "symbol": "cHuman_HandleMessage",
+   "unit": "SFOGame/Source/human_9",
+   "region_address": "0x001B42F0",
+   "us_address": "0x001B3B60",
+   "size": 3584,
+   "carry_status": "absent"
+  },
+  {
    "name": "cHuman_NetDeactivate",
    "symbol": "cHuman_NetDeactivate",
    "unit": "SFOGame/Source/human_37",
@@ -1306,6 +1315,15 @@
    "region_address": "0x00250250",
    "us_address": "0x0025A1D0",
    "size": 256,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cGrenade_NextFrame",
+   "symbol": "cGrenade_NextFrame",
+   "unit": "SFOGame/Source/grenade_4",
+   "region_address": "0x00250E00",
+   "us_address": "0x0025AD80",
+   "size": 6340,
    "carry_status": "absent"
   },
   {
@@ -4153,6 +4171,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiInterfaceDecorator_onMessage",
+   "symbol": "GuiInterfaceDecorator_onMessage",
+   "unit": "Libs/SFOLib/Source/guiInterfaceDecorator_3",
+   "region_address": "0x0043DBD0",
+   "us_address": "0x004173B0",
+   "size": 984,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiManager_ConstructGui",
    "symbol": "GuiManager_ConstructGui",
    "unit": "Libs/SFOLib/Source/guiManager_2",
@@ -5865,6 +5892,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 503,
- "bytes": 264488
+ "count": 506,
+ "bytes": 275396
 }

@@ -409,6 +409,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cGameSystem_dtor",
+   "symbol": "cGameSystem_dtor",
+   "unit": "SFOGame/Source/game_6",
+   "region_address": "0x00137090",
+   "us_address": "0x00136DF0",
+   "size": 2036,
+   "carry_status": "absent"
+  },
+  {
    "name": "World_Construct",
    "symbol": "World_Construct",
    "unit": "SFOGame/Source/game_13",
@@ -4087,6 +4096,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "Libs/SFOLib/Source/guiInterfaceDecorator_3",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/guiMLTextWidget_3",
    "region_address": "0x0012F7A0",
    "size": 120
@@ -4758,6 +4773,18 @@
    "size": 120
   },
   {
+   "symbol": "__dt__5AiMsgFv",
+   "unit": "SFOGame/Source/grenade_4",
+   "region_address": "0x0014AF80",
+   "size": 96
+  },
+  {
+   "symbol": "__dt__7FireMsgFv",
+   "unit": "SFOGame/Source/grenade_4",
+   "region_address": "0x0014AF80",
+   "size": 96
+  },
+  {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/human_130",
    "region_address": "0x0012F7A0",
@@ -4992,6 +5019,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 440,
- "bytes": 270192
+ "count": 441,
+ "bytes": 272228
 }

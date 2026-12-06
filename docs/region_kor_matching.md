@@ -238,13 +238,19 @@ matches, but a data relocation target differs); `mismatch`.
   `GuiOnlineConnect_DisplayDNASError` uses 0x200-byte buffers and flag 0x21;
   `GuiAccountLogin_EditUserName` a different message-box id.
 
+* Round 8: `switch` on the raw value. Korean code that tests a switch value with `addi`
+  (instead of `addiu`) before the `sltiu` range check comes from `switch (x)` with the
+  original case labels; the US form `switch (x - k)` with shifted labels emits `addiu`.
+  Under `#if REGION_KOR` the switch head is rewritten and the labels are shifted back
+  (`cGrenade_NextFrame`, `GuiInterfaceDecorator_onMessage`, `cHuman_HandleMessage`; the
+  last one also takes PAL's `cCheckpoint_SetString(..., 0)` and the `__LINE__` 0x54F).
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
   matches with a `do { i--; } while (...)` form, but the second loop needs
   `addiu v1,a0,0x28; lw a1,0(v1)`. The best variant allocates `a1` instead of `v1`.
   About 30 variants were tried; the change was reverted.
-* `GuiInterfaceDecorator_onMessage`: `addi`/`addiu` selection differs.
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
 * `CharMap_Parse` (Korean 0x00466F80, char_util.cc): Korean grows an owned character
   buffer with two `AllocGuard` scopes (lines 0x5C/0x5E) and returns 1. A C++ variant
@@ -277,17 +283,19 @@ matches, but a data relocation target differs); `mismatch`.
 * `GuiOnlineConnect_IsRetryableError`: the carried Korean address is inside another
   function.
 * Register swaps: `EnumDef_exportData`, `ClassDef_exportFields`, `cBaseObjList_Purge`.
+* `cMachine_NextFrame`: the compiled diff does not resolve the unit's relocations, so it
+  could not be compared.
 * Misaligned or unresolved: `cMemCard_GetClustersNeeded`, `cMemCard_FileExists`,
   `GuiDecorator_ctor`, `GuiOnlineOfflineSelect_onInput`, `GuiPersonnelMenu_onAdd`
   (relocation into an unplaced `.data` section).
 
 ## Results
 
-503 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
-round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450, and
+506 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at
-ced0e1b2, one more function verifies).
+ced0e1b2, one more function verifies), and round 8 reached 506 (raw-value switches).
 
 The carried-over functions that the Korean check reports as not matching dropped from 29
 to 6, all from that earlier list:
@@ -297,8 +305,8 @@ to 6, all from that earlier list:
 * `GuiGameOptions_ExitScreen` (unverified);
 * `GuiMapScreen_GetClassName` and `GuiPersonnelMenu_onAdd` (relocation).
 
-The PAL check now reports 213 matches, with 2 carried-over non-matches (was 205 and 26),
-and no PAL match is lost. The US build is byte-identical.
+The PAL check reports 441 matches (after merging the PAL work at 94abb999), with 0 carried-over non-matches, and no PAL match
+is lost. The US build is byte-identical.
 
 ### Matched functions
 
@@ -378,6 +386,7 @@ and no PAL match is lost. The US build is byte-identical.
 | `cHuman_CreateGobjController` | SFOGame/Source/human_26 | 0x001AEB90 | 0x001AE450 | 0x37C |
 | `cHuman_UnInitStatics` | SFOGame/Source/human_33 | 0x001AFEE0 | 0x001AF7A0 | 0xE0 |
 | `cHuman_InitStatics` | SFOGame/Source/human_33 | 0x001B0260 | 0x001AFB20 | 0x1D0 |
+| `cHuman_HandleMessage` | SFOGame/Source/human_9 | 0x001B42F0 | 0x001B3B60 | 0xE00 |
 | `cHuman_NetDeactivate` | SFOGame/Source/human_37 | 0x001B5100 | 0x001B4970 | 0x1A0 |
 | `cHuman_NetActivate` | SFOGame/Source/human_37 | 0x001B56D0 | 0x001B4F40 | 0x244 |
 | `cHuman_Deactivate` | SFOGame/Source/human_120 | 0x001B5920 | 0x001B5190 | 0x238 |
@@ -449,6 +458,7 @@ and no PAL match is lost. The US build is byte-identical.
 | `std_vector_imp_cTargetZRotationStackSlot_erase` | SFOGame/Source/pickup_menu | 0x00246F60 | 0x00250EE0 | 0x150 |
 | `cBackpack_Remove` | SFOGame/Source/backpack_3 | 0x0024A7E0 | 0x00254770 | 0x224 |
 | `AreaEffect_dtor` | SFOGame/Source/grenade_3 | 0x00250250 | 0x0025A1D0 | 0x100 |
+| `cGrenade_NextFrame` | SFOGame/Source/grenade_4 | 0x00250E00 | 0x0025AD80 | 0x18C4 |
 | `cNIEventFXTrack_Update` | SFOGame/Source/NIEvent_2 | 0x00255450 | 0x00238990 | 0xCC |
 | `cNIEventOBJ_UpdateChildren` | SFOGame/Source/NIEvent_6 | 0x00257C00 | 0x0023B120 | 0xA0 |
 | `cNIEventOBJ_NetDisable` | SFOGame/Source/NIEvent_7 | 0x002587A0 | 0x0023BCC0 | 0x80 |
@@ -765,6 +775,7 @@ and no PAL match is lost. The US build is byte-identical.
 | `cMovieSubtitles_FirstFrame` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x00439320 | 0x00412220 | 0xF8 |
 | `nSubtitles_GetLanguageId` | Libs/SFOLib/Source/MovieSubtitles_3 | 0x00439D30 | 0x00412C40 | 0xA4 |
 | `GuiCanvas_dtor` | Libs/SFOLib/Source/guiCanvas | 0x0043C780 | 0x00415F00 | 0xBC |
+| `GuiInterfaceDecorator_onMessage` | Libs/SFOLib/Source/guiInterfaceDecorator_3 | 0x0043DBD0 | 0x004173B0 | 0x3D8 |
 | `GuiManager_ConstructGui` | Libs/SFOLib/Source/guiManager_2 | 0x0043EFE0 | 0x004187C0 | 0x11C |
 | `GuiManager_dtor` | Libs/SFOLib/Source/guiManager_4 | 0x0043FE50 | 0x00419590 | 0xDC |
 | `GuiTextEditWidget_SetCursorPos` | Libs/SFOLib/Source/guiTextEditWidget_4 | 0x004409D0 | 0x0041A100 | 0x84 |

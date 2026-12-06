@@ -183,7 +183,7 @@ void GuiGameCanvas_NextFrame(O_464D20* o, float dt)
                     cHeadSet_Record(0);
                     (*(int*)D_00497BF0) = -1;
                 }
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
                 else if (!g_LoadoutPending && !cGameFrontEnd_IsMessageBoxAwake_void_2(D_004FFC04) && !g_Hud->b6A9 && !g_Hud->b6A8
                            && !g_Hud->b6AA && !GuiGameScreen_IsChooseMenuActive(g_Hud->f6A4) && !g_LocalPlayer->f178) {
                     cHud_ActivateQuickChat(g_Hud);

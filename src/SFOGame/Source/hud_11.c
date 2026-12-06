@@ -66,7 +66,7 @@ int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, 
     int gap;
     Buf_242FA0 buf;
     { int* q = &gap; }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     if (!(char*)a2 || !*(char*)a2)
         return 0;
 #endif
@@ -80,7 +80,7 @@ int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, 
         Ent_242FA0* e;
         if (g_ProfileLockEnabled) Alloc_Lock(9);
         g_ProfileLockDepth++;
-        e = cMemMan_Allocate(0, 0x1C, D_004A7210, REGION_SEL(0x505, 0x508));
+        e = cMemMan_Allocate(0, 0x1C, D_004A7210, REGION_KSEL(REGION_SEL(0x505, 0x508), 0x508));
         if (g_ProfileLockEnabled) EnableIntc(9);
         g_ProfileLockDepth--;
         if (e) {

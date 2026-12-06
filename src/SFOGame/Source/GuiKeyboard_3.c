@@ -90,10 +90,10 @@ static inline void merge_flush_func_0032B2D0(void) {} /* merge_units */
 #include "vslot_pad.h"
 class Stk { public: VPAD16(a) VPAD4(b) VPAD2(c) VPAD1(d) virtual void Push(void* o, int pri); };
 struct Dlg { char p0[0x48]; void* title; void* body; int f50;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     int fN;
 #endif
-    int f54; int f58; char p5c[REGION_SEL(0xE0 - 0x5C, 0xE8 - 0x60)]; unsigned char fE0; };
+    int f54; int f58; char p5c[REGION_KSEL(REGION_SEL(0xE0 - 0x5C, 0xE8 - 0x60), 0xE8 - 0x60)]; unsigned char fE0; };
 extern "C" {
 void GuiTextWidget_SetText(void* w, char* s, int a);
 void GuiTextEditWidget_SetCursorPos(void* w, int a);
@@ -104,7 +104,7 @@ Stk* Gui_Canvas(void);
 
 
 }
-extern "C" void GuiKeyboard_Display(Dlg* d, char* title, char* body, int a, int b REGION_PAL_ARG(int n), int c, unsigned char e)
+extern "C" void GuiKeyboard_Display(Dlg* d, char* title, char* body, int a, int b REGION_PAL_ARG(int n) REGION_KARG(int n), int c, unsigned char e)
 {
     if (d->title) GuiTextWidget_SetText(d->title, title ? title : D_004B8CF0, 0);
     if (d->body) {
@@ -114,7 +114,7 @@ extern "C" void GuiKeyboard_Display(Dlg* d, char* title, char* body, int a, int 
     d->f54 = a;
     d->f58 = c;
     d->f50 = b;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     d->fN = n;
 #endif
     d->fE0 = e;

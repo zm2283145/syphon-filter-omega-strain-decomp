@@ -78,7 +78,7 @@ extern float D_00587C98;
 extern float D_00587C9C;
 extern float D_00587CB0;
 extern float D_00587CC0;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern float D_pal_005908A0, D_pal_005908A4, D_pal_005908A8, D_pal_005908AC;
 #endif
 extern float D_00587CD0;
@@ -208,7 +208,7 @@ void StaticInit_guiConstants(void)
     D_00587C84 = 1.0f;
     D_00587C88 = 1.0f;
     D_00587C8C = 1.0f;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     D_pal_005908A0 = 0.6274510025978088f;
     D_pal_005908A4 = 0.6274510025978088f;
     D_pal_005908A8 = 0.6274510025978088f;

@@ -15,7 +15,7 @@
 int sceSifLoadModule();                       
 int sprintf();                      
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: retries until the module loads, without the attempt counter. */
 int LibInit_LoadIrxModule(char *arg0, int arg1, int arg2, int arg3) {
     int sp90[20];

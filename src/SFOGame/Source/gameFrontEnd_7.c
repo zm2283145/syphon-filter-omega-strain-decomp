@@ -49,7 +49,7 @@ typedef struct SlotB8C0 {
     char f2F6;
 } SlotB8C0;
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern char* cSFOini_GetKeyValue(char* key);
 extern int String_CompareNoCase(const char* a, const char* b);
 extern char D_pal_004B2AD8[]; /* "BOOT_VIDEOMODE" */
@@ -59,7 +59,7 @@ extern char D_pal_004B2AF0[]; /* "NTSC" */
 void FrontEnd_CreateCanvas(SelfB8C0* self, int flag)
 {
     char buf[0x80];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     char* hog;
 #endif
 
@@ -87,7 +87,7 @@ void FrontEnd_CreateCanvas(SelfB8C0* self, int flag)
     GuiCanvas_Activate(Gui_Canvas(), 1);
     cInterfaceManager_Init(D_00571DC0);
     cInterfaceManager_SetHogList(D_00571DC0, D_004FFB8C);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     {
         int pal = String_CompareNoCase(cSFOini_GetKeyValue(D_pal_004B2AD8), D_pal_004B2AE8) == 0;
         hog = pal ? D_pal_004B2AE8 : D_pal_004B2AF0;
@@ -95,7 +95,7 @@ void FrontEnd_CreateCanvas(SelfB8C0* self, int flag)
 #endif
     sprintf(buf, D_004AD098, D_0048B2F8);
     cInterfaceManager_AddHogPath(D_00571DC0, buf);
-    cInterfaceManager_OpenHogOfHog(D_00571DC0, REGION_SEL(D_004AD0A8, hog));
+    cInterfaceManager_OpenHogOfHog(D_00571DC0, REGION_KSEL(REGION_SEL(D_004AD0A8, hog), hog));
     cInterfaceManager_RemoveHogPath(D_00571DC0, buf);
     if (!flag) {
         SlotB8C0* s = (SlotB8C0*)(g_Video + D_00538C60 * 0x110);
@@ -214,7 +214,7 @@ struct ObjCBB30 {
     unsigned char b2B;
     unsigned char b2C;
     unsigned char b2D;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     char pad2E[0x258 - 0x2E];
     int f258;
     char pad25C[0x2FC - 0x25C];
@@ -222,7 +222,7 @@ struct ObjCBB30 {
     struct PalS300BB30 { int a; struct PalSubBB30* p; } s300;
 #endif
 };
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 struct PalStrBB30 { int a[3]; };
 struct PalYBB30 { char pad[8]; PalStrBB30 title; PalStrBB30 text; };
 struct PalSubBB30 { char pad[8]; PalYBB30 y; char pad2[0x30 - 0x28]; unsigned char b30; };
@@ -257,7 +257,7 @@ extern "C" void cGameFrontEnd_NextFrame(ObjCBB30* o)
     if (o->b28 || o->b2D) {
         unsigned long long now = cTimer_GetMillisecondTime();
         float dt;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         int n;
         PalSubBB30** pp;
 #endif
@@ -270,7 +270,7 @@ extern "C" void cGameFrontEnd_NextFrame(ObjCBB30* o)
             cMemCard_NextFrame(g_MemCard);
         if (g_DebugTriangle) {
             GuiCanvas_AdvanceAnimations(Gui_Canvas(), dt);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             if (o->f258 && o->f2FC) {
                 pp = &o->s300.p;
                 if (o->s300.p->b30) {
@@ -407,7 +407,7 @@ extern "C" void cGameFrontEnd_LobbySetAgentStats(void* self, Info_BD40* info)
 static inline void merge_flush_func_002CBD40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002CBD40 */
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 
 /* PAL-only (0x002A8630): set the front end's status line text. */
 #pragma push

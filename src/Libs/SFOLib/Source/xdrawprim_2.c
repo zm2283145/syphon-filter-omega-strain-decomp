@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003701B0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -76,6 +77,15 @@ void XLib_DrawLines(S* o)
                 ep->pk[k].tag = (long long)m | (0x8000 | ((u64_t)0x20014000 << 32));
                 ep->pk[k].regs = o->f8 | 0x41;
                 addr = 0;
+#if REGION_KOR
+                Emit(p, 0xC, addr, (int)&ep->pk[k]);
+                addr += 0xC;
+                p[1].a = DMATAG3(m, 3, b);
+                p[1].b = (u64_t)(unsigned int)(addr | 0x8000 | (m << 16) | 0x6C000000) << 32;
+                addr += m;
+                b += m * 16;
+                p += 2;
+#else
                 p = Emit(p, 0xC, addr, (int)&ep->pk[k]);
                 addr += 0xC;
                 p->a = DMATAG3(m, 3, b);
@@ -83,6 +93,7 @@ void XLib_DrawLines(S* o)
                 addr += m;
                 b += m * 16;
                 p++;
+#endif
                 if (c) {
                     p = Emit(p, m, addr, c);
                     c += m * 16;
@@ -126,6 +137,26 @@ extern void XLib_ApplyContext(S_00370550* o, unsigned int flags);
 
 
 
+/* Korean build: the second tag is written at p[1] and the pointer advanced once (no intermediate p++). */
+#if REGION_KOR
+#define PKT_HEAD2() \
+            Emit(p, 0xC, addr, (int)&ep->pk[k]); \
+            addr += 0xC; \
+            p[1].a = DMATAG3(m, 3, b); \
+            p[1].b = (u64_t)(unsigned int)(addr | 0x8000 | (m << 16) | 0x6C000000) << 32; \
+            addr += m; \
+            b += m * 16; \
+            p += 2;
+#else
+#define PKT_HEAD2() \
+            p = Emit(p, 0xC, addr, (int)&ep->pk[k]); \
+            addr += 0xC; \
+            p->a = DMATAG3(m, 3, b); \
+            p->b = (u64_t)(unsigned int)(addr | 0x8000 | (m << 16) | 0x6C000000) << 32; \
+            addr += m; \
+            b += m * 16; \
+            p++;
+#endif
 #define EMIT_BODY(TAG, REGS, MC, NQ)                                                   \
     cVU1Man_NewProgBatch(D_00538080);                                                        \
     cVU1Man_RequestProg(D_00538080, MC);                                              \
@@ -144,13 +175,7 @@ extern void XLib_ApplyContext(S_00370550* o, unsigned int flags);
             ep->pk[k].tag = (long long)m | (0x8000 | ((u64_t)TAG << 32));            \
             ep->pk[k].regs = o->f8 | REGS;                                            \
             addr = 0;                                                                 \
-            p = Emit(p, 0xC, addr, (int)&ep->pk[k]);                                  \
-            addr += 0xC;                                                              \
-            p->a = DMATAG3(m, 3, b);                                            \
-            p->b = (u64_t)(unsigned int)(addr | 0x8000 | (m << 16) | 0x6C000000) << 32; \
-            addr += m;                                                                \
-            b += m * 16;                                                              \
-            p++;                                                                      \
+            PKT_HEAD2()                                                            \
             if (c) {                                                                  \
                 p = Emit(p, m, addr, c);                                              \
                 c += m * 16;                                                          \
@@ -466,13 +491,7 @@ extern void XLib_ApplyContext(S* o, unsigned int flags);
             ep->pk[k].tag = (long long)m | (0x8000 | ((u64_t)TAG << 32));            \
             ep->pk[k].regs = o->f8 | REGS;                                            \
             addr = 0;                                                                 \
-            p = Emit(p, 0xC, addr, (int)&ep->pk[k]);                                  \
-            addr += 0xC;                                                              \
-            p->a = DMATAG3(m, 3, b);                                            \
-            p->b = (u64_t)(unsigned int)(addr | 0x8000 | (m << 16) | 0x6C000000) << 32; \
-            addr += m;                                                                \
-            b += m * 16;                                                              \
-            p++;                                                                      \
+            PKT_HEAD2() /* same head as in the XLib_DrawSprites2 builder */                    \
             if (c) {                                                                  \
                 p = Emit(p, m, addr, c);                                              \
                 c += m * 16;                                                          \

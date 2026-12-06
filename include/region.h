@@ -51,6 +51,7 @@
 #define REGION_KOR 1
 #define REGION_KSEL(other, kor) (kor)
 #define REGION_KARG(x) , x
+#include "region_kor_names.h" /* Korean names of PAL-addressed symbols */
 #else
 #define REGION_KOR 0
 #define REGION_KSEL(other, kor) (other)

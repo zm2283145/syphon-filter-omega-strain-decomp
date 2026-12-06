@@ -137,7 +137,7 @@ static inline void merge_flush_func_0045A150(void) {} /* merge_units */
 extern "C" {
 extern int cMemCard_SaveFile(Net*, int, void*, int, int);
 int cGameOptions_Save(Msg* src);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 Msg* func_pal_00378880(Msg* src);
 #endif
 }
@@ -146,7 +146,7 @@ int cGameOptions_Save(Msg* src)
 {
     Net* n = &g_MemCard;
     if (((n->busy != 0) ^ 1) && n->obj->ready) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         return cMemCard_SaveFile(n, D_004979A0, func_pal_00378880(src), sizeof(Msg), 1) != 0;
 #else
         Msg m(*src);

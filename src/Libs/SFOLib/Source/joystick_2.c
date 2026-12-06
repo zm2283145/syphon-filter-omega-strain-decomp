@@ -120,7 +120,7 @@ typedef struct Pad369C50 {
     int x110;
     int x114;
     int prev;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     int raw;
 #endif
     char pad11C[0x10];
@@ -167,7 +167,7 @@ void cJoyPad_Read(Pad369C50* p)
             bits = (b.hi << 8) | b.lo;
             p->held |= bits;
             bits ^= 0xFFFF;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             p->raw = bits;
 #endif
             bits &= p->held;

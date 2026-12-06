@@ -120,7 +120,7 @@ void NetGetNetUpdateErrors(int* arr);
 int snprintf(char* s, int n, const char* fmt, ...);
 void cNetObj_Update(char* p);
 void SFOLobby_Intel(int v);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_0057D440;
 extern char D_pal_0057D450[16];
 extern char D_pal_0057D460[0x80];
@@ -136,7 +136,7 @@ static inline void NetBusyLeave(void) { D_005723C8 = 0; }
    pumps the network and checks for dropped connections; also updates the lobby. */
 int DME_Update(void)
 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     int g0;
 #endif
     int obj;
@@ -161,14 +161,14 @@ int DME_Update(void)
             r = NetLevelInfoMsg_Send(&m, 0, &out, 0, 0, 0x20, buf);
             if (r > -1) {
                 int e = NetSendMessage((signed char)m.size, D_005721A8, i + 1, 2, out, r, buf);
-                if (e) printf("%s : %d SHIT - %d\n", D_004BF9B0, REGION_SEL(0x528, 0x537), e);
+                if (e) printf("%s : %d SHIT - %d\n", D_004BF9B0, REGION_KSEL(REGION_SEL(0x528, 0x537), 0x537), e);
             }
             D_00572428[i] = -1;
             m.vt = D_004E1180;
             cMessage_dtor(&m, 0);
         }
     }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     { int* p0 = &g0; int* p1 = &g1; }
 #else
     { int* p1 = &g1; int* p2 = &g2; } /* two unused frame slots in retail */
@@ -177,7 +177,7 @@ int DME_Update(void)
     if (D_005723D0) {
         if (!D_005723C8) {
             NetBusyEnter();
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
             NetBusyLeave();
 #endif
             if (D_005721D0 && D_00572420) D_005724E0 = 0;
@@ -214,7 +214,7 @@ int DME_Update(void)
                         if (k != D_005721A8) {
                             if (v != 2) D_005723B8 = 1;
                         } else if (v != 0xC) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                             if (!D_pal_0057D440) {
                                 D_005721D8 = 1;
                                 snprintf(D_pal_0057D450, 0x10, D_pal_004C9420);
@@ -229,7 +229,7 @@ int DME_Update(void)
                     }
                 }
             }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             NetBusyLeave();
 #endif
         }
@@ -237,7 +237,7 @@ int DME_Update(void)
     }
     if (D_00572528 && g_DmeLobby && g_DmeLobbyActive && !D_005723C8) {
         NetBusyEnter();
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         SFOLobby_Intel(g_DmeLobby);
         NetBusyLeave();
 #else
@@ -288,7 +288,7 @@ extern int D_005721A8;
 extern char D_00497540;
 extern char D_004BFA10[]; /* "Foo" */
 extern char D_004BFA18[]; /* "F_TO_JOINGAME" */
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_0057D440;
 extern char D_pal_0057D450[16];
 extern char D_pal_0057D460[0x80];
@@ -334,7 +334,7 @@ static inline void AbortJoin(void)
     NetLeave(0);
     NetDisconnect(0);
     cDME_ExitGame();
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     if (!D_pal_0057D440) {
         D_005721D8 = 1;
         sprintf(D_pal_0057D450, D_pal_004C9460);

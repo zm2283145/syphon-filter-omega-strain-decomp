@@ -46,7 +46,7 @@ static inline void merge_flush_GuiKeyboard_32DBA0(void) {} /* merge_units */
 #include "guarded_new.h"
 
 extern "C" { char D_004B8D60[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiKeyboard_Create, REGION_SEL(0xEC, 0xF4), D_004B8D60, GuiKeyboard_ctor)
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiKeyboard_Create, REGION_KSEL(REGION_SEL(0xEC, 0xF4), 0xF4), D_004B8D60, GuiKeyboard_ctor)
 static inline void merge_flush_func_0032E070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0032E070 */

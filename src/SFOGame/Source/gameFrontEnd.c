@@ -105,7 +105,7 @@ static inline void SpLoad(void* src)
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_rotateloops off
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 struct FE_2C84B0 { char pad[0x2EE]; unsigned char b2EE; };
 extern "C" unsigned char D_pal_0050E018;
 extern "C" void FrontEnd_SplashThreadMain(FE_2C84B0* arg)
@@ -113,16 +113,16 @@ extern "C" void FrontEnd_SplashThreadMain(FE_2C84B0* arg)
 extern "C" void FrontEnd_SplashThreadMain(int arg)
 #endif
 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     FE_2C84B0* fe;
 #endif
     char buf[0x4000];
     int last;
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
     void (*fp)(int, int);
 #endif
     if (arg) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         fe = arg;
 #endif
         last = 0;
@@ -134,7 +134,7 @@ extern "C" void FrontEnd_SplashThreadMain(int arg)
             if (DivTime() - last >= 10 && !g_ProfileLockDepth) {
                 SuspendThread_2(D_0048C348);
                 SpSave(buf);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 if (!D_pal_0050E018)
                     g_GuiSoundGate = 1;
                 D_0051EE90 = 1;
@@ -145,7 +145,7 @@ extern "C" void FrontEnd_SplashThreadMain(int arg)
                 fp(0, 0x3039);
 #endif
                 unsigned char b;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 if (fe->b2EE && !D_00572528 && !(b = D_005723C8)) {
                     O2C84B0* o;
                     Reent_84B0 r(b);
@@ -165,7 +165,7 @@ extern "C" void FrontEnd_SplashThreadMain(int arg)
                         }
                     }
                 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 if (!D_pal_0050E018)
 #endif
                 g_GuiSoundGate = 0;

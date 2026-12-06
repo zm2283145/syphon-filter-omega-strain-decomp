@@ -39,7 +39,7 @@ static inline void merge_flush_func_004143D0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "short_string_assign.h"
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: the string assignment is an out-of-line function that inlines
  * replace(0, size(), str) down to do_replace(begin, end, str.begin, str.end). */
 typedef struct PalAlloc414410 { char tag; } PalAlloc414410;
@@ -101,7 +101,7 @@ static inline void merge_flush_func_00414410(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern "C" ShortStr* func_pal_002A2DC0(ShortStr* self, const ShortStr* src);
 
 extern "C" ShortStr* std_copy_backward_cString_copy_backward(ShortStr* first, ShortStr* last, ShortStr* result)

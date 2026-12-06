@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003796C0 */
 #pragma push /* merge_units */
 /*
@@ -150,7 +151,9 @@ static inline void merge_flush_func_00379840(void) {} /* merge_units */
 
 /* merge_units: begin func_003798A0 */
 #pragma push /* merge_units */
+#if !REGION_KOR /* func_003798A0: the Korean build compiles this with default propagation */
 #pragma opt_propagation off
+#endif /* !REGION_KOR (func_003798A0) */
 
 typedef unsigned long long u64_t;
 typedef struct Ent { char pad[0x108]; u64_t v108; } Ent;
@@ -174,6 +177,30 @@ void XLib_UpdateRenderFrameEnv(Ctx* c)
 {
     GsQ_98A0* q = (GsQ_98A0*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 0x10, 0, 1);
     Ent* e;
+#if REGION_KOR
+    q[0].lo = 0x11000000;
+    q[0].hi = 0x0300002EULL | ((u64_t)0x020001E9 << 32);
+    q[1].lo = 0x01000404ULL | ((u64_t)0x5000000F << 32);
+    q[1].hi = 0x800EULL | ((u64_t)0x10000000 << 32);
+    q[2].lo = 0xE;
+    e = &c->ents[((CtxCur*)c)->cur];
+    cXViewport_Validate(e);
+    c->scissor = e->v108;
+    q[2].hi = c->frame1; q[3].lo = 0x4C;
+    q[3].hi = c->frame2; q[4].lo = 0x4D;
+    q[4].hi = c->zbuf; q[5].lo = 0x4E;
+    q[5].hi = c->zbuf; q[6].lo = 0x4F;
+    q[6].hi = c->xyoff; q[7].lo = 0x18;
+    q[7].hi = c->xyoff; q[8].lo = 0x19;
+    q[8].hi = c->scissor; q[9].lo = 0x40;
+    q[9].hi = c->scissor; q[10].lo = 0x41;
+    q[10].hi = c->alpha1; q[11].lo = 0x44;
+    q[11].hi = c->alpha2; q[12].lo = 0x45;
+    q[12].hi = 0; q[13].lo = 0x49;
+    q[13].hi = c->fba; q[14].lo = 0x4A;
+    q[14].hi = 0; q[15].lo = 0x4B;
+    q[15].hi = 0x8080ULL | ((u64_t)0x80 << 32); q[16].lo = 0x3B;
+#else
     q->lo = 0x11000000;
     q->hi = 0x0300002EULL | ((u64_t)0x020001E9 << 32);
     q++;
@@ -198,6 +225,7 @@ void XLib_UpdateRenderFrameEnv(Ctx* c)
     q->hi = c->fba; q++; q->lo = 0x4A;
     q->hi = 0; q++; q->lo = 0x4B;
     q->hi = 0x8080ULL | ((u64_t)0x80 << 32); q++; q->lo = 0x3B;
+#endif
 }
 static inline void merge_flush_func_003798A0(void) {} /* merge_units */
 #pragma pop /* merge_units */

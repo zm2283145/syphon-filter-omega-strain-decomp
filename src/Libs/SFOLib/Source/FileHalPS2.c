@@ -82,11 +82,13 @@ extern void printf(char* tag, char* msg);
 /* Poll the current read: 1 done, 0 still busy, -1 error or timeout (read aborted). */
 #if REGION_PAL
 extern unsigned char D_pal_0053E990;
+#elif REGION_KOR
+extern unsigned char KOR_00544850; /* Korean address of the CD-error flag (PAL 0x53E990) */
 #endif
 int cFileIO_IsReadDone(FileHalFile* o)
 {
     char msg2[128];
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
     char msg1[128];
 #endif
     int r = 1;
@@ -102,7 +104,7 @@ int cFileIO_IsReadDone(FileHalFile* o)
             r = 0;
         }
     } else if (err) {
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
         sprintf(msg1, D_004BBE00, err);
         printf(D_004BBDF8, msg1);
 #endif
@@ -115,6 +117,10 @@ int cFileIO_IsReadDone(FileHalFile* o)
         D_pal_0053E990 = 1;
     } else {
         D_pal_0053E990 = 0;
+#elif REGION_KOR
+        KOR_00544850 = 1;
+    } else {
+        KOR_00544850 = 0;
 #endif
     }
     if (r) g_CdReadStatus = 0;

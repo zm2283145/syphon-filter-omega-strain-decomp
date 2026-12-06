@@ -58,13 +58,13 @@ extern char D_005721F0;
 extern char g_Game[];
 char* strncpy(char*, const char*, unsigned int);
 void cGameSystem_Restart(void*, int);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_0057D440;
 extern char D_pal_0057D450[];
 extern char D_pal_0057D460[];
 #endif
 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 static inline void EndLevel_HostLeft(void) {
     if (!D_pal_0057D440) {
         D_005721D8 = 1;
@@ -80,7 +80,7 @@ static inline void EndLevel_HostLeft(void) {
 /* Network receive handler: restarts the game for the next level, flagging a host-left disconnect when requested. */
 extern "C" int cEndLevelMsg_NetEndLevelCallback(int a0, int a1, int a2, Pk20E350* arg) {
     NetRecvGuard g;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     if (D_005721D0) {
         Pk20E350* p = arg;
         int st = g_GameState;

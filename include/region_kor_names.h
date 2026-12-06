@@ -1,0 +1,56 @@
+#ifndef REGION_KOR_NAMES_H
+#define REGION_KOR_NAMES_H
+
+/*
+ * Korean (SCKA_200.32) counterparts of code and data that PAL region source names by its PAL
+ * address (func_pal_XXXXXXXX / D_pal_XXXXXXXX, docs/region_pal_matching.md). Where the Korean
+ * release has the same PAL-lineage logic, the shared `#if REGION_PAL || REGION_KOR` source refers
+ * to the Korean object through these names; the addresses are in
+ * config/SCKA_200.32/region_symbols.txt. Each pair was read from Korean code that is otherwise
+ * byte-identical to the PAL form compiled for Korea (docs/region_kor_matching.md, round 8).
+ * Included by region.h in the Korean build only: macros, no code.
+ */
+#define D_pal_004923E8 KOR_00497C88
+#define D_pal_004923F0 KOR_00497C90
+#define D_pal_00492410 KOR_00497CB0
+#define D_pal_00492418 KOR_00497CB8
+#define D_pal_00492420 KOR_00497CC0
+#define D_pal_00492428 KOR_00497CC8
+#define D_pal_00492430 KOR_00497CD0
+#define D_pal_00492488 KOR_00497D28
+#define D_pal_00492498 KOR_00497D38
+#define D_pal_00492DB0 KOR_00498660
+#define D_pal_00492DC0 KOR_00498670
+#define D_pal_0049F038 KOR_004A4AE0
+#define D_pal_004AF3D0 KOR_004B4F40
+#define D_pal_004B0EC8 KOR_004B6AB0
+#define D_pal_004B0EE0 KOR_004B6AC0
+#define D_pal_004B1710 KOR_004B72E0
+#define D_pal_004C7DA0 KOR_004CDAA0
+#define D_pal_004C7DB0 KOR_004CDAB0
+#define D_pal_004C9420 KOR_004CF1C0
+#define D_pal_004C9430 KOR_004CF1D0
+#define D_pal_004C9460 KOR_004CF200
+#define D_pal_0050E018 KOR_00513E58
+#define D_pal_0053E990 KOR_00544850
+#define D_pal_00544440 KOR_00550F60
+#define D_pal_00565630 KOR_00572170
+#define D_pal_0057D440 KOR_0058F900
+#define D_pal_0057D450 KOR_0058F910
+#define D_pal_0057D460 KOR_0058F920
+#define D_pal_0057D638 KOR_0058FAF8
+#define D_pal_005908A0 KOR_005A2D60
+#define D_pal_005908A4 KOR_005A2D64
+#define D_pal_005908A8 KOR_005A2D68
+#define D_pal_005908AC KOR_005A2D6C
+#define func_pal_002A2DC0 KOR_002A4100
+#define func_pal_002A4650 KOR_002A62C0
+#define func_pal_002A4770 KOR_002A63E0
+#define func_pal_002A8630 KOR_002AA330
+#define func_pal_002B82C0 KOR_002BA100
+#define func_pal_00378880 KOR_0037B210
+#define func_pal_0041F3A0 KOR_00422FF0
+#define func_pal_0041F810 KOR_00423440
+#define func_pal_00420160 KOR_00423AA0
+
+#endif /* REGION_KOR_NAMES_H */

@@ -1153,9 +1153,11 @@ static inline void SetBuffers(XLib_0037E780* self, unsigned int fbw, unsigned in
 
 #if REGION_PAL
 extern "C" int D_pal_00544440;
+#elif REGION_KOR
+extern "C" int KOR_00550F60; /* Korean address of the int XLib_Init clears first (PAL 0x544440) */
 #endif
-/* PAL's xlib.cpp has eight more lines above XLib_Init */
-#define LN_XI(x) ((x) + REGION_SEL(0, 8))
+/* PAL's xlib.cpp has eight more lines above XLib_Init, the Korean one twelve */
+#define LN_XI(x) ((x) + REGION_KSEL(REGION_SEL(0, 8), 0xC))
 void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, int zDepth, unsigned int modeFlags, int maxVerts, int maxStrips)
 {
     unsigned int kVertBuffByteSize;
@@ -1166,6 +1168,8 @@ void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, i
 
 #if REGION_PAL
     D_pal_00544440 = 0;
+#elif REGION_KOR
+    KOR_00550F60 = 0;
 #endif
     if (self->displayFlags != -1)
         Renderer_Teardown(self);

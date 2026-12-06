@@ -147,12 +147,16 @@ extern int StopGuiSound(void*, void*);
 extern int GuiCommonCanvas_onMessage(void*, void*, unsigned short, int, int);
 #if REGION_PAL
 extern unsigned char D_pal_004F6380;
+#elif REGION_KOR
+extern unsigned char KOR_004FC180; /* Korean address of the byte cleared before the restart (PAL 0x4F6380) */
 #endif
 int GuiGameCanvas_onMessage(void* self, void* b, unsigned short type, int idx, int e)
 {
     if (type == 0x1A && idx == 0x667) {
 #if REGION_PAL
         D_pal_004F6380 = 0;
+#elif REGION_KOR
+        KOR_004FC180 = 0;
 #endif
         cGameSystem_Restart(g_Game, D_00572400 ? 2 : 3);
         return 1;

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003A1450 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -344,9 +345,15 @@ static inline void PushMul(M* m)
     MulBy(&RS->mtx[D_00538C64], m);
     D_00538C68 = 1;
 }
+#if REGION_KOR
+extern "C" unsigned char KOR_004A0568; /* Korean-only flag (set by cMap_Deactivate, cleared by cMap_Activate) */
+#endif
 extern "C" void cParticle_Render(Obj2* o, int flags, M* mtx)
 {
     Obj* self = (Obj*)o;
+#if REGION_KOR
+    if (!KOR_004A0568) return;
+#endif
     if (flags == 0x80) return;
     if (!o->f1C) return;
     D_005381C4 = 0;

@@ -188,7 +188,9 @@ static inline void merge_flush_func_0037A1C0(void) {} /* merge_units */
 
 /* merge_units: begin func_0037A1E0 */
 #pragma push /* merge_units */
+#if !REGION_KOR /* func_0037A1E0: the Korean build compiles this with default propagation */
 #pragma opt_propagation off
+#endif /* !REGION_KOR (func_0037A1E0) */
 typedef unsigned long long u64_t;
 typedef struct GsQ { u64_t lo, hi; } GsQ;
 typedef struct R1E0 {
@@ -210,6 +212,18 @@ void XLib_ClearZBuffer(R1E0* o)
 {
     unsigned int tbp = o->tbp[o->cur];
     GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 8, 0, 1);
+#if REGION_KOR
+    q[0].lo = 0x11000000ULL | ((u64_t)0x50000008 << 32);
+    q[0].hi = 0x8007ULL | ((u64_t)0x10000000 << 32);
+    q[1].lo = 0xE;
+    q[1].hi = 1; q[2].lo = 0x1A;
+    q[2].hi = (u64_t)tbp | ((u64_t)(o->w >> 6) << 16) | ((u64_t)o->psm << 24); q[3].lo = 0x4C;
+    q[3].hi = 0x32001; q[4].lo = 0x47;
+    q[4].hi = 6; q[5].lo = 0;
+    q[5].hi = 0; q[6].lo = 1;
+    q[6].hi = ((0x800 - (o->w >> 1)) << 4) | ((u64_t)((0x800 - (o->h >> 1)) << 4) << 16); q[7].lo = 5;
+    q[7].hi = (((o->w >> 1) + 0x800) << 4) | ((u64_t)(((o->h >> 1) + 0x800) << 4) << 16); q[8].lo = 5;
+#else
     q->lo = 0x11000000ULL | ((u64_t)0x50000008 << 32);
     q->hi = 0x8007ULL | ((u64_t)0x10000000 << 32);
     q++;
@@ -221,6 +235,7 @@ void XLib_ClearZBuffer(R1E0* o)
     q->hi = 0; q++; q->lo = 1;
     q->hi = ((0x800 - (o->w >> 1)) << 4) | ((u64_t)((0x800 - (o->h >> 1)) << 4) << 16); q++; q->lo = 5;
     q->hi = (((o->w >> 1) + 0x800) << 4) | ((u64_t)(((o->h >> 1) + 0x800) << 4) << 16); q++; q->lo = 5;
+#endif
     o->ready = 1;
 }
 static inline void merge_flush_func_0037A1E0(void) {} /* merge_units */
@@ -229,7 +244,9 @@ static inline void merge_flush_func_0037A1E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0037A370 */
 #pragma push /* merge_units */
+#if !REGION_KOR /* func_0037A370: the Korean build compiles this with default propagation */
 #pragma opt_propagation off
+#endif /* !REGION_KOR (func_0037A370) */
 #pragma cplusplus on
 /* XLib_ClearActiveBuffer: queues a GS packet that clears a w x h rectangle of the
  * renderer's frame/z buffers with the given RGBA colour (z test off when
@@ -251,6 +268,22 @@ extern u64_t D_004BC1B0[];
 extern "C" void XLib_ClearActiveBuffer(R370* o, int w, int h, int* rgba, int flag, int idx)
 {
     GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 12, 0, 1);
+#if REGION_KOR
+    q[0].lo = 0x11000000ULL | ((u64_t)0x5000000C << 32);
+    q[0].hi = 0x800BULL | ((u64_t)0x10000000 << 32);
+    q[1].lo = 0xE;
+    q[1].hi = o->frame; q[2].lo = 0x4C;
+    q[2].hi = o->zbuf; q[3].lo = 0x4E;
+    q[3].hi = o->test; q[4].lo = 0x18;
+    q[4].hi = ((u64_t)(unsigned int)(w - 1) << 16) | ((u64_t)(unsigned int)(h - 1) << 48); q[5].lo = 0x40;
+    q[5].hi = (u64_t)!(bool)flag | 0x31000; q[6].lo = 0x47;
+    q[6].hi = 1; q[7].lo = 0x1A;
+    q[7].hi = 0x4E; q[8].lo = 0;
+    q[8].hi = (u64_t)rgba[0] | ((u64_t)rgba[1] << 8) | ((u64_t)rgba[2] << 16) | ((u64_t)rgba[3] << 24) | ((u64_t)0x3F800000 << 32); q[9].lo = 1;
+    q[9].hi = D_004BC1B0[idx]; q[10].lo = 0x42;
+    q[10].hi = (u64_t)((0x800 - ((unsigned int)w >> 1)) << 4) | ((u64_t)((0x800 - ((unsigned int)h >> 1)) << 4) << 16); q[11].lo = 5;
+    q[11].hi = (u64_t)((((unsigned int)w >> 1) + 0x800) << 4) | ((u64_t)((((unsigned int)h >> 1) + 0x800) << 4) << 16); q[12].lo = 5;
+#else
     q->lo = 0x11000000ULL | ((u64_t)0x5000000C << 32);
     q->hi = 0x800BULL | ((u64_t)0x10000000 << 32);
     q++;
@@ -266,6 +299,7 @@ extern "C" void XLib_ClearActiveBuffer(R370* o, int w, int h, int* rgba, int fla
     q->hi = D_004BC1B0[idx]; q++; q->lo = 0x42;
     q->hi = (u64_t)((0x800 - ((unsigned int)w >> 1)) << 4) | ((u64_t)((0x800 - ((unsigned int)h >> 1)) << 4) << 16); q++; q->lo = 5;
     q->hi = (u64_t)((((unsigned int)w >> 1) + 0x800) << 4) | ((u64_t)((((unsigned int)h >> 1) + 0x800) << 4) << 16); q++; q->lo = 5;
+#endif
     o->ready = 1;
 }
 static inline void merge_flush_func_0037A370(void) {} /* merge_units */
@@ -274,7 +308,9 @@ static inline void merge_flush_func_0037A370(void) {} /* merge_units */
 
 /* merge_units: begin func_0037A5C0 */
 #pragma push /* merge_units */
+#if !REGION_KOR /* func_0037A5C0: the Korean build compiles this with default propagation */
 #pragma opt_propagation off
+#endif /* !REGION_KOR (func_0037A5C0) */
 
 typedef struct R5C0 {
     char pad0[0x1C];
@@ -294,6 +330,18 @@ void XLib_ClearScreen_void(R5C0* o)
 {
     unsigned int tbp = o->tbp[o->cur];
     GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 8, 0, 1);
+#if REGION_KOR
+    q[0].lo = 0x11000000ULL | ((u64_t)0x50000008 << 32);
+    q[0].hi = 0x8007ULL | ((u64_t)0x10000000 << 32);
+    q[1].lo = 0xE;
+    q[1].hi = 1; q[2].lo = 0x1A;
+    q[2].hi = (u64_t)tbp | ((u64_t)(o->w >> 6) << 16) | ((u64_t)o->psm << 24); q[3].lo = 0x4C;
+    q[3].hi = 0x30000; q[4].lo = 0x47;
+    q[4].hi = 6; q[5].lo = 0;
+    q[5].hi = o->alpha; q[6].lo = 1;
+    q[6].hi = ((0x800 - (o->w >> 1)) << 4) | ((u64_t)((0x800 - (o->h >> 1)) << 4) << 16); q[7].lo = 5;
+    q[7].hi = (((o->w >> 1) + 0x800) << 4) | ((u64_t)(((o->h >> 1) + 0x800) << 4) << 16); q[8].lo = 5;
+#else
     q->lo = 0x11000000ULL | ((u64_t)0x50000008 << 32);
     q->hi = 0x8007ULL | ((u64_t)0x10000000 << 32);
     q++;
@@ -305,6 +353,7 @@ void XLib_ClearScreen_void(R5C0* o)
     q->hi = o->alpha; q++; q->lo = 1;
     q->hi = ((0x800 - (o->w >> 1)) << 4) | ((u64_t)((0x800 - (o->h >> 1)) << 4) << 16); q++; q->lo = 5;
     q->hi = (((o->w >> 1) + 0x800) << 4) | ((u64_t)(((o->h >> 1) + 0x800) << 4) << 16); q++; q->lo = 5;
+#endif
     o->ready = 1;
 }
 static inline void merge_flush_func_0037A5C0(void) {} /* merge_units */
@@ -521,7 +570,7 @@ static inline void GsCtx_SetBufferRegs_0037A9F0(GsCtx37A9F0* c, unsigned int w, 
     c->dirty = 1;
 }
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern void (*D_pal_00544440)(void);
 #endif
 void XLib_NextFrame(GsCtx37A9F0* c)
@@ -551,7 +600,7 @@ void XLib_NextFrame(GsCtx37A9F0* c)
         col[2] = 0x80;
         XLib_ClearActiveBuffer(c, c->w, c->h, col, 0, 3);
     }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     if (D_pal_00544440) {
         D_pal_00544440();
         D_pal_00544440 = 0;

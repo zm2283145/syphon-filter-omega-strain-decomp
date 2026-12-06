@@ -106,7 +106,7 @@ void cJoystick_Poll(void*);
 void* Gui_Canvas(void);
 void GuiCanvas_ProcessInput_void(void*);
 void GuiWidget_SendChildrenMessage(void*, int, int, int);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 char* nGlobalization_GetString_charP(char*);
 void func_pal_002A8630(struct ObjCC260*, char*);
 #endif
@@ -127,7 +127,7 @@ void cGameFrontEnd_LobbyCallback(int arg0, int arg1)
     } else if (arg0 == 1) {
         cJoystick_Poll(D_0055A300);
         GuiCanvas_ProcessInput_void(Gui_Canvas());
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         if (arg1) {
             char* s = nGlobalization_GetString_charP((char*)arg1);
             if (s) func_pal_002A8630(D_004FFC04, s);
@@ -138,7 +138,7 @@ void cGameFrontEnd_LobbyCallback(int arg0, int arg1)
             cGameFrontEnd_Render(D_004FFC04);
         }
     } else if (arg0 == 2) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         if (arg1 == 2 || arg1 == 3) {
             GuiWidget_SendChildrenMessage(Gui_Canvas(), arg1 == 2 ? 0x2001 : 0x2002, 0, 0);
 #else
@@ -152,7 +152,7 @@ void cGameFrontEnd_LobbyCallback(int arg0, int arg1)
                 }
             }
         }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         else if (arg1 == 5) {
             GuiWidget_SendChildrenMessage(Gui_Canvas(), 0x2003, 0, 0);
         } else if (arg1 == 4) {
@@ -160,7 +160,7 @@ void cGameFrontEnd_LobbyCallback(int arg0, int arg1)
         }
 #endif
     } else if (arg0 == 3) {
-        GuiWidget_SendChildrenMessage(Gui_Canvas(), REGION_SEL(0x2002, 0x2004), arg1, 0);
+        GuiWidget_SendChildrenMessage(Gui_Canvas(), REGION_KSEL(REGION_SEL(0x2002, 0x2004), 0x2004), arg1, 0);
     }
     g_DebugTriangle = 0;
 }

@@ -331,13 +331,13 @@ typedef struct S362D00 { char pad[0x7C]; float angle; char pad80[0x4E0 - 0x80]; 
 extern void GuiWidget_onAdvanceTime(S362D00* self, float dt);
 #pragma opt_propagation off
 void GuiAgentDisplay_onAdvanceTime(S362D00* self, float dt) {
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
     GuiWidget_onAdvanceTime(self, dt);
 #endif
     self->angle += 3.1415927f * (dt / 30.0f) * self->speed;
     if (self->angle > 3.1415927f) self->angle -= 6.2831855f;
     else if (self->angle < -3.1415927f) self->angle += 6.2831855f;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     GuiWidget_onAdvanceTime(self, dt);
 #endif
 }

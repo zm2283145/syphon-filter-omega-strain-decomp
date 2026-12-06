@@ -11,7 +11,7 @@
 #include "types.h"
 struct P_002A0F60 { char pad[0x40]; int f40; char pad44; unsigned char b45; };
 struct Ui_002A0F60 { char pad[0x32]; unsigned char b32; char pad33[0x248 - 0x33]; int f248; char pad24C[8]; int f254;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     char pad258[0x2EE - 0x258]; unsigned char b2EE;
 #endif
 };
@@ -36,7 +36,7 @@ void cGameFrontEnd_PopMessageBox(void* ui, int id);
 void cGameFrontEnd_LobbyCallback(int a, int b);
 void SFOLobby_Intel(void* g);
 void GuiMissionSetup_SuccessLobbyConnect(void* self);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 void FrontEnd_StartSplashThread(void* ui);
 void FrontEnd_StopSplashThread(void* ui);
 unsigned long long cTimer_GetMillisecondTime(void);
@@ -54,7 +54,7 @@ extern "C" void GuiMissionSetup_CreateMission(S_002A0F60* self)
             int k = ui->f248;
             int h = cGameFrontEnd_PushMessageBox(ui, 0, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x16, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
             int res;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             D_004FFC04->b2EE = 0;
             FrontEnd_StartSplashThread(D_004FFC04);
 #endif
@@ -64,16 +64,16 @@ extern "C" void GuiMissionSetup_CreateMission(S_002A0F60* self)
             D_005064B0 = 0;
             D_005064B8 = 0;
             res = SFOLobby_CreateGame(g, k, self->pF4->f40, self->pF4->b45);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             D_004FFC04->b2EE = 1;
             FrontEnd_StopSplashThread(D_004FFC04);
 #endif
-            if (res == 0 && SFOLobby_GetErrorDetails(g, 0) == REGION_SEL(0x31, 0x32)) {
+            if (res == 0 && SFOLobby_GetErrorDetails(g, 0) == REGION_KSEL(REGION_SEL(0x31, 0x32), 0x32)) {
                 GuiMissionSetup_FailedLobbyConnect(self, 1);
                 cGameFrontEnd_PopMessageBox(D_004FFC04, h);
                 return;
             }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             {
                 int deadline = cTimer_GetMillisecondTime() + 30000;
                 while (Nz_002A0F60(D_005064A8) ^ 1) {

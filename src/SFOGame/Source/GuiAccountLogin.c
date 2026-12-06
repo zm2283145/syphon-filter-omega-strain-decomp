@@ -922,7 +922,7 @@ void GuiTextWidget_SetText(void* w, char* s, int a);
 void cGameFrontEnd_LobbyDestroy(void* ui, int a);
 void* GuiManager_OpenGui(void* a, char* b, char* c);
 void GuiCanvas_Transition(void* ui, S_00289C80* self, void* pg);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_0057D638;
 void FrontEnd_StartSplashThread(void* ui);
 void FrontEnd_StopSplashThread(void* ui);
@@ -979,7 +979,7 @@ extern "C" int GuiAccountLogin_onMessage(S_00289C80* self, void* w, int msg, int
     }
     if (m == 0x1A || m == 0x1B) {
         if (m == 0x1A) {
-            if (sub == REGION_SEL(0x23, 0x24) || sub == REGION_SEL(0x24, 0x25)) {
+            if (sub == REGION_KSEL(REGION_SEL(0x23, 0x24), 0x24) || sub == REGION_KSEL(REGION_SEL(0x24, 0x25), 0x25)) {
                 unsigned char changed;
                 char* cur;
                 char* n;
@@ -1011,7 +1011,7 @@ extern "C" int GuiAccountLogin_onMessage(S_00289C80* self, void* w, int msg, int
                 }
                 return 1;
             }
-            if (sub == REGION_SEL(0x1F, 0x20)) {
+            if (sub == REGION_KSEL(REGION_SEL(0x1F, 0x20), 0x20)) {
                 if (self->pA0)
                     GuiTextWidget_SetText(self->pA0, nGlobalization_GetString_charP(D_004A9708), 0);
                 if (self->p98)
@@ -1019,7 +1019,7 @@ extern "C" int GuiAccountLogin_onMessage(S_00289C80* self, void* w, int msg, int
                 self->bAD = 1;
                 return 1;
             }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             if (sub == 0x1F) {
                 {
                     Busy_00289C80 busy;
@@ -1047,19 +1047,19 @@ extern "C" int GuiAccountLogin_onMessage(S_00289C80* self, void* w, int msg, int
                 return 1;
             }
 #endif
-            if (sub == REGION_SEL(0x21, 0x22)) {
+            if (sub == REGION_KSEL(REGION_SEL(0x21, 0x22), 0x22)) {
                 if (self->p8C) {
                     GuiTextWidget_SetText(self->p8C, text ? text : D_004A9730, 0);
                 }
                 return 1;
             }
-            if (sub == REGION_SEL(0x22, 0x23)) {
+            if (sub == REGION_KSEL(REGION_SEL(0x22, 0x23), 0x23)) {
                 if (self->p94) {
                     GuiTextWidget_SetText(self->p94, text ? text : D_004A9730, 0);
                 }
                 return 1;
             }
-            if (sub == REGION_SEL(0x25, 0x26)) {
+            if (sub == REGION_KSEL(REGION_SEL(0x25, 0x26), 0x26)) {
                 self->bA4 = 1;
                 GuiAccountLogin_EditUserName(self);
                 return 1;

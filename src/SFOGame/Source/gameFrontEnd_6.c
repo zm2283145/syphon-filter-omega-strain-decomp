@@ -247,7 +247,7 @@ struct Ent_002CAE30 {
     Str s14;
     int a20;
     int a24;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     bool a28;
 #endif
     __declspec(weak) __declspec(DROPDTOR) ~Ent_002CAE30() {}
@@ -276,7 +276,7 @@ struct SelfCAE30 {
     int counter;
 };
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern "C" int cGameFrontEnd_PushMessageBox(SelfCAE30* self, int a4, const char* n1, const char* n2, int a20, int a24, bool a28)
 #else
 extern "C" int cGameFrontEnd_PushMessageBox(SelfCAE30* self, int a4, const char* n1, const char* n2, int a20, int a24)
@@ -298,7 +298,7 @@ extern "C" int cGameFrontEnd_PushMessageBox(SelfCAE30* self, int a4, const char*
         e.s14 = Str(n2);
         e.a20 = a20;
         e.a24 = a24;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         e.a28 = a28;
 #endif
         first = 1;
@@ -420,7 +420,7 @@ void std_list_deleter_MessageBoxEntry_erase_listdeleter_listdeleter(Node_002CB16
 }
 extern "C" void cGameFrontEnd_DestroyGui(Self_002CB160* self)
 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     if (self->b29) {
 #else
     if (self->b28) {
@@ -429,7 +429,7 @@ extern "C" void cGameFrontEnd_DestroyGui(Self_002CB160* self)
         cInterfaceManager_Reset(D_00571DC0);
         if (self->b310)
             FrontEnd_StopSplashThread(self);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         if (self->b28 && !self->b36) {
 #else
         if (!self->b36) {
@@ -443,7 +443,7 @@ extern "C" void cGameFrontEnd_DestroyGui(Self_002CB160* self)
             if (p) {
                 AllocGuard g;
                 p->Destroy(-1);
-                cMemMan_Deallocate(0, p, D_004ACF10, REGION_SEL(0x465, 0x4F1));
+                cMemMan_Deallocate(0, p, D_004ACF10, REGION_KSEL(REGION_SEL(0x465, 0x4F1), 0x4FC));
             }
             self->p260 = 0;
             { W_002CB160* w = GetMachine(); w->b278 = 1; }

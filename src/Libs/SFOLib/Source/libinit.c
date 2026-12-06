@@ -368,13 +368,13 @@ int Iop_LoadNetModules(int arg0) {
         if (D_004934B0 != 0) {
             LibInit_LoadIrxModule("INET.IRX", 0xA, "mem=100KB", 1);
             D_0053BBA0 = LibInit_LoadIrxModule("NETCNF.IRX", 0x58, "icon=cdrom0:\\GAMEDATA\\NETWORK\\SYS_NET.ICO;1\0iconsys=cdrom0:\\GAMEDATA\\NETWORK\\ICON.SYS;1", 1);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             if (D_0053BBA0 < 0) {
                 return 0;
             }
 #endif
             D_0053BBA8 = LibInit_LoadIrxModule("NETCNFIF.IRX", 0, NULL, 1);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             if (D_0053BBA8 < 0) {
                 return 0;
             }

@@ -60,7 +60,7 @@ extern int g_OnlineMissionTable[];
 extern int D_0051EF10[];
 extern RankArray g_RankRows;
 extern char D_004AB980[];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 void globalization_Utf8ToLocal_charP(char*);
 #endif
 }
@@ -106,7 +106,7 @@ extern "C" void GuiMissionList_onElementRender(GuiMissionList* self,unsigned col
         case 0:
         case 3:
             ellipsis=1;Libc_Strcpy(text,elem->name);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             globalization_Utf8ToLocal_charP(text);
 #endif
             break;

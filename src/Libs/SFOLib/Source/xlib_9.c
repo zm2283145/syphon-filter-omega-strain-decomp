@@ -4,9 +4,12 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0037B810 */
 #pragma push /* merge_units */
+#if !REGION_KOR /* func_0037B810: the Korean build compiles this with default propagation */
 #pragma opt_propagation off
+#endif /* !REGION_KOR (func_0037B810) */
 typedef unsigned long long u64_t;
 typedef struct GsQ { u64_t lo, hi; } GsQ;
 typedef struct RB810 {
@@ -42,9 +45,17 @@ extern void XLib_UpdateRenderFrameEnv(RB810 *o);
 void XLib_FullScreenSprite(RB810 *o, int *rgba, int fbp, unsigned int fbw, int tv, int psm, int ai)
 {
     unsigned int x1;
+#if REGION_KOR
+    unsigned int y1;
+#else
     int y1;
+#endif
     unsigned int tu;
+#if REGION_KOR
+    unsigned int tv16;
+#else
     int tv16;
+#endif
     int x0;
     int y0;
     int n;
@@ -108,8 +119,13 @@ void XLib_FullScreenSprite(RB810 *o, int *rgba, int fbp, unsigned int fbw, int t
     q->hi = (long long)rgba[0] | ((long long)rgba[1] << 8) | ((long long)rgba[2] << 16) | ((long long)rgba[3] << 24) | ((u64_t)0x3F800000 << 32); q++; q->lo = 1;
     q->hi = 0; q++; q->lo = 3;
     q->hi = (u64_t)(unsigned int)x0 | ((u64_t)(unsigned int)y0 << 16); q++; q->lo = 5;
+#if REGION_KOR
+    q->hi = (u64_t)tu | ((u64_t)tv16 << 16); q++; q->lo = 3;
+    q->hi = (u64_t)x1 | ((u64_t)y1 << 16); q++; q->lo = 5;
+#else
     { u64_t t = tu; q->hi = t | ((u64_t)(unsigned int)tv16 << 16); } q++; q->lo = 3;
     { u64_t t = x1; q->hi = t | ((u64_t)(unsigned int)y1 << 16); } q++; q->lo = 5;
+#endif
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0037B810(void) {}
@@ -118,7 +134,9 @@ static inline void merge_flush_func_0037B810(void) {}
 
 /* merge_units: begin func_0037BD40 */
 #pragma push /* merge_units */
+#if !REGION_KOR /* func_0037BD40: the Korean build compiles this with default propagation */
 #pragma opt_propagation off
+#endif /* !REGION_KOR (func_0037BD40) */
 
 typedef struct Sub10CC { int unk0; int unk4; int unk8; } Sub10CC;
 typedef struct RB810_0037BD40 {
@@ -274,8 +292,12 @@ static inline void merge_flush_func_0037BD40(void) {}
 
 /* merge_units: begin func_0037C350 */
 #pragma push /* merge_units */
+#if !REGION_KOR /* func_0037C350: the Korean build compiles this with default propagation */
 #pragma opt_propagation off
+#endif /* !REGION_KOR (func_0037C350) */
+#if !REGION_KOR
 #pragma opt_common_subs off
+#endif
 
 
 typedef struct R7C350 {

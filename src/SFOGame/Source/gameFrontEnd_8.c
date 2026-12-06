@@ -366,7 +366,7 @@ struct Val_CE1A0 {
     Str_CE1A0 s14;
     int f20;
     int f24;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     unsigned char f28;
 #endif
 };
@@ -415,7 +415,7 @@ extern "C" int std_list_deleter_MessageBoxEntry_insert(Node_CE1A0** result, List
     Flag_CE1A0 flag;
     {
         AllocGuard guard;
-        n = (Node_CE1A0*)cMemMan_Allocate(0, REGION_SEL(0x30, 0x34), D_004AD148, 0x5C);
+        n = (Node_CE1A0*)cMemMan_Allocate(0, REGION_KSEL(REGION_SEL(0x30, 0x34), 0x34), D_004AD148, 0x5C);
     }
     Holder_CE1A0 h;
     h.alloc = alloc;
@@ -428,7 +428,7 @@ extern "C" int std_list_deleter_MessageBoxEntry_insert(Node_CE1A0** result, List
         std_basic_string_char_char_traits_char_ctor_basicstringR(&v->s14, &value->s14);
         v->f20 = value->f20;
         v->f24 = value->f24;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         v->f28 = value->f28;
 #endif
     }

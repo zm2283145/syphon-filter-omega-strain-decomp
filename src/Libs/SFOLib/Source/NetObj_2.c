@@ -133,7 +133,7 @@ extern char D_004BE2B0[];
 extern char D_004BE2E0[];
 extern char D_004BE320[];
 extern char D_004BE330[];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern char D_pal_004C7DA0[];
 extern char D_pal_004C7DB0[]; /* "MC_ALERT" (US D_004BE320 "NET_ERROR") */
 extern unsigned char D_pal_0057D440;

@@ -68,7 +68,7 @@ void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */
 #define GuiWidget_FindChild_charP(a0, a1) (GuiWidget_FindChild_charP((void *)(a0), (a1))) /* merge_units */
 
 char* nGlobalization_GetString_charP(char* key);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 int func_pal_0041F810(Str_002AFA80* s);
 char* std_basic_string_char_char_traits_char_c_str(Str_002AFA80* s);
 void func_pal_002B82C0(Self_002AFA80* self);
@@ -99,15 +99,15 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
         if (g->f255C == 4)
             SFOLobby_MissionScreenExit(g);
         if (SFOLobby_CellScreenStart(g, (void*)cGameFrontEnd_LobbyCallback, self->fC8, self->fAC)) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             Ag_002AFA80* ag;
 #endif
             char* n = g->name;
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
             G_002AFA80* g2;
 #endif
             if (n) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 ag = cGameSystem_GetAgentData(g_Game, -1);
                 Str_002AFA80 tmp;
                 Str_002AFA80 s;
@@ -131,7 +131,7 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
                 std_basic_string_char_char_traits_char_assign_basicstringR(&self->s174, &s2);
                 String_Dtor(&s2, 0);
             }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             func_pal_002B82C0(self);
 #else
             g2 = cDME_GetLobby();
@@ -144,7 +144,7 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
             self->b170 = SFOLobby_CellIsPlayerCellLeader(g);
         } else {
             void* ui = D_004FFC04;
-            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(self, 0x58, 0, 0, 0, 0), self, REGION_SEL(0xF, 0x10) REGION_PAL_ARG(0) REGION_KARG(0));
+            cGameFrontEnd_PushMessageBox(ui, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(self, 0x58, 0, 0, 0, 0), self, REGION_KSEL(REGION_SEL(0xF, 0x10), 0x10) REGION_PAL_ARG(0) REGION_KARG(0));
         }
     }
     w = FindAs_002AFA80(self, D_0048BCF0, D_004A7520);

@@ -244,7 +244,7 @@ extern void snd_ResolveBankXREFS(void);
 extern int cHogList_Get(void* a, char* name);
 extern int snd_BankLoadByLoc(int loc, int size);
 extern signed char D_0048A330;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char Loc_GetLanguage(void);
 extern char* func_pal_00420160(unsigned char lang);
 #endif
@@ -262,7 +262,7 @@ int cGameSound_Load(char* arg0) {
     snd_SetVAGStreamChannelRange(1, 0, 1);
     snd_SetVAGStreamChannelRange(2, 2, 2);
     snd_SetVAGStreamChannelRange(0xE, 2, 2);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     {
         char* suf;
         if (Loc_GetLanguage() == 1)

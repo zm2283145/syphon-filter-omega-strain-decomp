@@ -94,7 +94,7 @@ extern int D_005721A8;
 extern int D_00494178;
 extern int g_LocalPlayer;
 extern int g_Hud;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern "C" char* nGlobalization_GetString_charP(const char* tag);
 #endif
 void cNetMsg_GetID(int* id);
@@ -185,7 +185,7 @@ extern "C" void cNetBackpackMsg_UnpackAndProcess(S_00281680* p, T_00281680* t) {
         if (p->owner != LocalId_00281680()) p->obj->owner = p->owner;
     } else if (ty == 5) {
         p->obj->owner = p->owner;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         cHud_Message(g_Hud, nGlobalization_GetString_charP("Backpack_InUse"));
 #else
         cHud_Message(g_Hud, "Backpack already in use");

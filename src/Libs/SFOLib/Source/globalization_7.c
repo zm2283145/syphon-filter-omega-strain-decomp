@@ -24,7 +24,7 @@ extern unsigned char D_0055D470;
 extern int sceScfGetLanguage(int);
 void Language_FromSystem(int arg) {
     int r = sceScfGetLanguage(arg);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     switch (r) {
     case 2: D_0055D470 = 2; break;
     case 5: D_0055D470 = 3; break;

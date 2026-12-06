@@ -85,7 +85,7 @@ void GuiCanvas_Transition(void* a, void* b, void* c);
 
 int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 int GuiSaveAgentWidget_OnEvent(void* self, Obj_00292B90* o, int msg);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern char D_pal_004B0EC8[];
 extern char D_pal_004B0EE0[];
 void std_basic_string_char_char_traits_char_ctor_charP(Str_00292B90* s, const char* c);
@@ -126,7 +126,7 @@ extern "C" int GuiAgentLoad_onMessage(void* self, Obj_00292B90* o, int msg)
         }
         o = p;
         if (o) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             Str_00292B90 a;
             Str_00292B90 b;
             int h;
@@ -162,7 +162,7 @@ extern "C" int GuiAgentLoad_onMessage(void* self, Obj_00292B90* o, int msg)
                 char* t = nGlobalization_GetString_charP(D_004A9D38);
                 cGameFrontEnd_PushMessageBox(ui, 2, t, nGlobalization_GetString_charP(D_004A9D58), self, -1 REGION_PAL_ARG(0) REGION_KARG(0));
             }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             FrontEnd_StopSplashThread(D_004FFC04);
             cGameFrontEnd_PopMessageBox(D_004FFC04, h);
             String_Dtor(&b, 0);

@@ -184,7 +184,7 @@ extern char*D_0048C1A0;
 extern char*D_0048B658;extern char*D_0048B660;extern char*D_0048B680;extern char*D_0048B688;extern char*D_0048B690;extern char*D_0048B698;extern char*D_0048B6A0;extern char*D_0048B6F8;extern char*D_0048B708;
 extern char D_004A7520[],D_004A9870[],D_004AA270[],D_004AA288[],D_004AA2C8[],D_004AA2E8[],D_004AA308[],D_004AA4A8[],D_004AA4B8[],D_004AA4C8[];
 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern "C" char D_pal_004B1710[];
 /* this string-pointer table sits 0x10 later in PAL than the inferred spot */
 extern "C" char *D_pal_004923E8, *D_pal_004923F0, *D_pal_00492410, *D_pal_00492418, *D_pal_00492420,
@@ -224,7 +224,7 @@ extern "C" void GuiCommandCenter_Activate(CcBindings*self){
   GuiCommandCenter_RefreshSeenLevelZeus(self);
   {int i;CcBindings*walk;i=0;walk=self;for(;i<24;i++,walk=(CcBindings*)((char*)walk+4)){if(walk->buttons[0]){if(!self->unlocked[i])GuiWidget_SendMessage(self,walk->buttons[0],6,(int)D_004AA2E8,0);else if((i<17&&self->states[i])||(i==20&&self->states[17]))GuiWidget_SendMessage(self,walk->buttons[0],6,(int)D_004AA2C8,0);}}
   }cGameFrontEnd_PlayMusic(D_004FFC04,0);GuiCommandCenter_RestoreGuiState(self);
-  if(popup){std_basic_string_char_char_traits_char_ctor_charP(&title,REGION_SEL(GuiLobbyScreen_GetLobbyString(self,20,0,0,0,0),nGlobalization_GetString_charP(D_pal_004B1710 /* "NET_ERROR" */)));std_basic_string_char_char_traits_char_ctor_charP(&message,GuiLobbyScreen_GetLobbyString(self,134,0,0,0,0));char*msg=std_basic_string_char_char_traits_char_c_str(&message);self->popupId=cGameFrontEnd_PushMessageBox(D_004FFC04,2,std_basic_string_char_char_traits_char_c_str(&title),msg,self,REGION_SEL(25,26) REGION_PAL_ARG(0) REGION_KARG(0));String_Dtor(&message,0);String_Dtor(&title,0);}
+  if(popup){std_basic_string_char_char_traits_char_ctor_charP(&title,REGION_KSEL(REGION_SEL(GuiLobbyScreen_GetLobbyString(self,20,0,0,0,0),nGlobalization_GetString_charP(D_pal_004B1710 /* "NET_ERROR" */)), nGlobalization_GetString_charP(D_pal_004B1710 /* "NET_ERROR" */)));std_basic_string_char_char_traits_char_ctor_charP(&message,GuiLobbyScreen_GetLobbyString(self,134,0,0,0,0));char*msg=std_basic_string_char_char_traits_char_c_str(&message);self->popupId=cGameFrontEnd_PushMessageBox(D_004FFC04,2,std_basic_string_char_char_traits_char_c_str(&title),msg,self,REGION_KSEL(REGION_SEL(25,26), 26) REGION_PAL_ARG(0) REGION_KARG(0));String_Dtor(&message,0);String_Dtor(&title,0);}
   self->screen.active=1;
  }
 }

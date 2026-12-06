@@ -135,7 +135,7 @@ char* GuiLobbyScreen_GetLobbyString(void*, int, char*, char*, int, int); /* merg
 
 int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
 int GuiLobbyScreen_onMessage(MenuScreen* o, void* w, unsigned short kind, int code, char* data);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 typedef struct Str33E4 { int a[4]; } Str33E4;
 void std_basic_string_char_char_traits_char_ctor_charP(Str33E4*, char*);
 void globalization_Utf8ToLocal_String(Str33E4*);
@@ -185,9 +185,9 @@ extern "C" int GuiMissionLobbyScreen_onMessage(MenuScreen* o, void* w, unsigned 
         return 1;
     }
     if (kind == 26 || kind == 27) {
-        if (code == REGION_SEL(29, 30)) {
+        if (code == REGION_KSEL(REGION_SEL(29, 30), 30)) {
             if (o->lobbyId != -1 && data && *data) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 Str33E4 s;
                 char* t;
                 std_basic_string_char_char_traits_char_ctor_charP(&s, data);
@@ -197,7 +197,7 @@ extern "C" int GuiMissionLobbyScreen_onMessage(MenuScreen* o, void* w, unsigned 
                 }
                 {
                     FrontEnd* dlg = D_004FFC04;
-                    cGameFrontEnd_PushMessageBox(dlg, 2, D_004B9C60, GuiLobbyScreen_GetLobbyString(o, 101, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0));
+                    cGameFrontEnd_PushMessageBox(dlg, 2, D_004B9C60, GuiLobbyScreen_GetLobbyString(o, 101, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                 }
             sent:
                 String_Dtor(&s, 0);
@@ -210,7 +210,7 @@ extern "C" int GuiMissionLobbyScreen_onMessage(MenuScreen* o, void* w, unsigned 
             }
             return 1;
         }
-        if (code == REGION_SEL(30, 31) && kind == 26) {
+        if (code == REGION_KSEL(REGION_SEL(30, 31), 31) && kind == 26) {
             ((MenuScreen2*)o)->Join(o->name, 0);
             return 1;
         }
@@ -304,13 +304,13 @@ extern V33E4* Gui_Canvas(void);
 extern void cGameFrontEnd_PopMessageBox(int, int);
 }
 extern "C" void GuiMissionLobbyScreen_SelectAgentInfo(O33E4* o, I33E4* info) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     Str33E4 s;
 #endif
     char buf[0x100];
     if (!o->fa8 || !cDME_GetLobby()) return;
     if (SFOLobby_GetAgentInfo(cDME_GetLobby(), info->f0, buf)) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         char* t;
         int g;
         int h;
@@ -334,7 +334,7 @@ extern "C" void GuiMissionLobbyScreen_SelectAgentInfo(O33E4* o, I33E4* info) {
         o->flags &= ~2;
         Gui_Canvas()->v23(w, 0x14);
         cGameFrontEnd_PopMessageBox(D_004FFC04, h);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         String_Dtor(&s, 0);
 #endif
     } else {

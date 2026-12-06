@@ -55,22 +55,22 @@ extern char D_004BA338[];
 }
 extern "C" void GuiWidget_SendMessage(O346*, W346*, int, int, int);
 extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     S346 n9;
     S346 t9;
 #endif
     S346 s;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     S346 n;
     S346 t;
 #endif
     char buf[0x80];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     char* tt;
     int c;
 #endif
     int b0, b1, b2;
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
     unsigned short mask;
 #endif
     if (!self->w8c || !self->w90 || !self->w94) return;
@@ -83,7 +83,7 @@ extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
         case 0: case 1:
             GuiTextWidget_SetText(self->w8c, nGlobalization_GetString_charP("MB_Decline"), 0);
             GuiTextWidget_SetText(self->w90, nGlobalization_GetString_charP("MB_Accept"), 0);
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
             mask = ~2;
 #endif
             self->w8c->flags |= 2;
@@ -92,7 +92,7 @@ extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
             break;
         default:
             GuiTextWidget_SetText(self->w94, nGlobalization_GetString_charP("MB_OK"), 0);
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
             mask = ~2;
 #endif
             self->w8c->flags &= ~2;
@@ -101,7 +101,7 @@ extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
             break;
         }
         if (info->type == 9) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             std_basic_string_char_char_traits_char_ctor_charP(&n9, info->name);
             std_basic_string_char_char_traits_char_ctor_charP(&t9, info->text);
             globalization_Utf8ToLocal_String(&n9);
@@ -121,7 +121,7 @@ extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
             GuiTextWidget_SetText(self->wa0, std_basic_string_char_char_traits_char_c_str(&s), 0);
             String_Dtor(&s, 0);
         } else {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             char* tx;
             c = -1;
 #else
@@ -140,7 +140,7 @@ extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
             case 8: c = 0x34; break;
             case 11: c = 0x87; break;
             }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             std_basic_string_char_char_traits_char_ctor_charP(&n, info->name);
             std_basic_string_char_char_traits_char_ctor_charP(&t, info->text);
             globalization_Utf8ToLocal_String(&n);
@@ -156,7 +156,7 @@ extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
             GuiTextWidget_SetText(self->wa0, t, 0);
 #endif
         }
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
         self->wa4->flags &= mask;
 #endif
     } else {
@@ -164,7 +164,7 @@ extern "C" void GuiNetMessages_MessageSelected(O346* self, I346* info) {
         self->w90->flags &= ~2;
         self->w94->flags &= ~2;
         GuiTextWidget_SetText(self->wa0, D_004BA338, 0);
-#if !REGION_PAL
+#if !REGION_PAL && !REGION_KOR
         self->wa4->flags |= 2;
 #endif
     }

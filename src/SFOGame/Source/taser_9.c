@@ -264,7 +264,7 @@ extern float D_0048B100;
 extern float D_0048B108;
 extern int g_HumanActorClassKey;
 extern char D_004A8210[];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern char D_pal_004AF3D0[]; /* "FlakJacket" */
 char* nGlobalization_GetString_charP(const char*);
 #endif
@@ -425,7 +425,7 @@ extern "C" void cAirTaser_UpdateShot(HeldItem_00264E10* self, float dt) {
             if (blocked || t->x320C == 2 || t->x320C == 0x1A || cHuman_IsInvulnerable(t) || t->b346A || cAirTaser_LosBlocked(self)) {
                 cAirTaser_Release(self);
             } else if ((m2 || q.hit == 3) && t->x33A0) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 {
                     int hud;
                     char* pos = (char*)t + 0xC;

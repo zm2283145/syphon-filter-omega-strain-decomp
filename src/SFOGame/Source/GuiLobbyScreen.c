@@ -84,9 +84,9 @@ extern void GuiManager_CloseGui(int, W33*);
 extern int cDME_GetLobby(void);
 extern int SFOLobby_CheckMissionLobby(int, int);
 extern int SFOLobby_CellIsPlayerInCell(int);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern int SFOLobby_ContactListContainsAgent(int, int);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char SFOLobby_ContactUpdateMemberList(int, int);
 #endif
 #endif
@@ -148,7 +148,7 @@ extern "C" int GuiLobbyScreen_PushLobbyScreen(O33* self, int type) {
                 return 0;
             }
         }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         if (type == 4) {
             int p = cDME_GetLobby();
             if (!p || !SFOLobby_ContactUpdateMemberList(p, 1)) {
@@ -273,7 +273,7 @@ void GuiLobbyScreen_CellInviteAgent(O33* self, int buddy, char* name)
         cGameFrontEnd_PushMessageBox(g, 2, D_004B99D8, GuiLobbyScreen_GetLobbyString(self, 0x4B, name, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     } else {
         unsigned char r = SFOLobby_GetErrorDetails(lobby, 0);
-        if (r == REGION_SEL(0x3F, 0x40)) {
+        if (r == REGION_KSEL(REGION_SEL(0x3F, 0x40), 0x40)) {
             String a;
             String b;
             std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 0x4C, 0, 0, 0, 0));
@@ -293,7 +293,7 @@ void GuiLobbyScreen_CellInviteAgent(O33* self, int buddy, char* name)
             case 0x1D: c = 0x17; break;
             case 0x1F: c = 0x4E; break;
             case 0x2A: c = 0x4F; break;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             case 0x25: c = 0x97; break;
 #endif
             default: c = 0x4D; break;

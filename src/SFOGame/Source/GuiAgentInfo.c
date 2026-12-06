@@ -129,7 +129,7 @@ extern void* cGameSystem_GetAgentData(void*, int);
 extern void SKL_UncompressSKL(Blk*, char*);
 extern void Monster_LoadMenSKLs(void*, char*, char*);
 extern void GuiAgentInfo_SetupWidgets(char*);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern int func_pal_0041F810(char*);
 extern char* std_basic_string_char_char_traits_char_c_str(char*);
 #endif
@@ -149,13 +149,13 @@ extern Q64 D_0055D550;
 
 typedef struct Msg { unsigned char type, b1, b2, b3; unsigned short h4, h6, h8, hA, hC, hE; int x10, x14, x18, x1C, x20, mask; char data[0xC0]; int xE8; } Msg;
 void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     char nm[16];
     char cn[16];
     char cl[16];
 #endif
     char s1[16];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     char e1[16];
     char s2[16];
     char s3[16];
@@ -174,7 +174,7 @@ void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
 
     GuiAgentInfo_AgentInfo_Reset(self + 0x88);
     F_(self, 0xD0, int) = arg2->b1;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     std_basic_string_char_char_traits_char_ctor_charP(nm, (char*)(arg1 + 1));
     func_pal_0041F810(nm);
     std_basic_string_char_char_traits_char_ctor_charP(s1, std_basic_string_char_char_traits_char_c_str(nm));
@@ -189,7 +189,7 @@ void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
         if (!(unsigned char)SFOLobby_GetErrorDetails(o, 0)) {
             if (arg1[0] == F_(o, 0x2480, int)) {
                 F_(self, 0xF8, int) = -1;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 r = SFOLobby_CellGetName(o);
                 { char* p = cn; std_basic_string_char_char_traits_char_ctor_charP(p, r ? r : D_004BB868); }
                 if (!func_pal_0041F810(cn)) {
@@ -214,7 +214,7 @@ void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
                 if (arg2->xE8 != -1) {
                     r = SFOLobby_GetClanNameByID(o, arg2->xE8);
                     if (r) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                         std_basic_string_char_char_traits_char_ctor_charP(cl, r);
                         if (!func_pal_0041F810(cl)) {
                             std_basic_string_char_char_traits_char_ctor_charP(e2, D_004BB868);
@@ -277,7 +277,7 @@ void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
     }
     F_(self, 0xFC, int) = 1;
     GuiAgentInfo_SetupWidgets(self);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     String_Dtor(nm, 0);
 #endif
 }
@@ -398,7 +398,7 @@ extern "C" void GuiAgentInfo_DisplayLocalAgent(Panel_09F0* p)
 {
     Agent_09F0* a;
     char* g;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     Str_09F0 t;
     Str_09F0 s1;
     Str_09F0 e;
@@ -416,7 +416,7 @@ extern "C" void GuiAgentInfo_DisplayLocalAgent(Panel_09F0* p)
     std_basic_string_char_char_traits_char_assign_basicstringR(p->strB8, &s1);
     String_Dtor(&s1, 0);
     g = cDME_GetLobby();
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     if (g) {
         char* n = g + 0xE8C;
         { Str_09F0* q = &t; std_basic_string_char_char_traits_char_ctor_charP(q, n ? n : (char*)D_004BB868); }

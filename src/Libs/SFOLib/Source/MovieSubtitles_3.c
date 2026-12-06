@@ -704,7 +704,7 @@ static inline void merge_flush_func_00412220(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(10)
 
-struct VBig_412320 { char pad[REGION_KSEL(REGION_SEL(0x8A74, 0xa2f4), 0xa2f4)]; virtual void dtor(int f); };
+struct VBig_412320 { char pad[REGION_KSEL(REGION_SEL(0x8A74, 0xa2f4), 0xCE4)]; virtual void dtor(int f); };
 typedef struct Buf_412320 { void* buf; int n; int cap; } Buf_412320;
 typedef struct Sub_412320 { char pad[0x60]; void* p60; } Sub_412320;
 typedef struct Slot_412320 { char pad[0x110]; } Slot_412320;
@@ -722,7 +722,7 @@ extern char D_00538C68;
 void sceGsSyncPath(int a, int b, int c, int d);
 }
 static inline void Free_412320(void* p, int line) { AllocGuard g; cMemMan_Deallocate(0, p, D_004BEE90, line); }
-static inline void SubDtor_412320(Sub_412320* s) { if (s) { if (s->p60) Free_412320(s->p60, REGION_SEL(0x29A, 0x29F)); } }
+static inline void SubDtor_412320(Sub_412320* s) { if (s) { if (s->p60) Free_412320(s->p60, REGION_KSEL(REGION_SEL(0x29A, 0x29F), 0x42D)); } }
 
 extern "C" void cMovieSubtitles_Purge(Self_412320* self)
 {
@@ -736,7 +736,7 @@ extern "C" void cMovieSubtitles_Purge(Self_412320* self)
         sceGsSyncPath(0, 0, idx, 1);
     }
     for (i = 0; i < 2; i++) {
-        Free_412320(self->bufs[i].buf, REGION_SEL(0x94, 0x95));
+        Free_412320(self->bufs[i].buf, REGION_KSEL(REGION_SEL(0x94, 0x95), 0xC6));
         self->bufs[i].buf = 0;
         self->bufs[i].n = 0;
         self->bufs[i].cap = 0;
@@ -744,14 +744,14 @@ extern "C" void cMovieSubtitles_Purge(Self_412320* self)
     {
         Sub_412320* p = self->p50;
         if (p) {
-            { AllocGuard g; SubDtor_412320(p); cMemMan_Deallocate(0, p, D_004BEE90, REGION_SEL(0x9C, 0x9d)); }
+            { AllocGuard g; SubDtor_412320(p); cMemMan_Deallocate(0, p, D_004BEE90, REGION_KSEL(REGION_SEL(0x9C, 0x9d), 0xCE)); }
             self->p50 = 0;
         }
     }
     {
         VBig_412320* q = self->p54;
         if (q) {
-            { AllocGuard g; q->dtor(-1); cMemMan_Deallocate(0, q, D_004BEE90, REGION_SEL(0xA2, 0xa3)); }
+            { AllocGuard g; q->dtor(-1); cMemMan_Deallocate(0, q, D_004BEE90, REGION_KSEL(REGION_SEL(0xA2, 0xa3), 0xD4)); }
             self->p54 = 0;
         }
     }

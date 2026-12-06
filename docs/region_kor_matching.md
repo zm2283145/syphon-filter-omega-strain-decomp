@@ -245,6 +245,35 @@ matches, but a data relocation target differs); `mismatch`.
   (`cGrenade_NextFrame`, `GuiInterfaceDecorator_onMessage`, `cHuman_HandleMessage`; the
   last one also takes PAL's `cCheckpoint_SetString(..., 0)` and the `__LINE__` 0x54F).
 
+* **Round 9 (claude-kor-1): PAL-lineage forms and GS packet builders (506 -> 565).**
+  * **PAL forms reused.** The PAL forms added in the pal2/pal3 rounds also fit Korean for about 45 functions (lobby and GUI
+    screens, DME, front end, memory card idle, joypad read, subtitles purge, XLib_Init/NextFrame, cHuman_InitHuman ...). Per
+    function (or per file where prototypes interlock) the guards are widened: `#if REGION_PAL` -> `#if REGION_PAL || REGION_KOR`,
+    `#if !REGION_PAL` -> `#if !REGION_PAL && !REGION_KOR`, `REGION_SEL(us, pal)` -> `REGION_KSEL(REGION_SEL(us, pal), pal)`,
+    `REGION_PAL_ARG(x)` -> `REGION_PAL_ARG(x) REGION_KARG(x)`; an edit is kept only when the function then matches the Korean
+    bytes and no other Korean or PAL match is lost. Korean-specific values replace the PAL one where they differ (line numbers,
+    `cGameFrontEnd_DestroyGui` 0x4FC, `cMovieSubtitles_Purge` 0xC6/0x42D/0xCE/0xD4 and the 0xCE8-byte font).
+  * **`include/region_kor_names.h`.** PAL region source names PAL-only code/data by PAL address (`func_pal_XXXXXXXX`,
+    `D_pal_XXXXXXXX`). Where Korean shares the form, the header (macros only, included by `region.h` under `SFO_KOR`) maps each
+    such name to `KOR_XXXXXXXX`, whose address is in `config/SCKA_200.32/region_symbols.txt`. Each pair was decoded from Korean
+    code that is otherwise byte-identical to the PAL form compiled for Korea; pairs referenced from several functions agree, and
+    seven reproduce symbols found independently in earlier rounds (0x58F900, 0x58F920, 0x4CF1D0, 0x423440, 0x423AA0, and this
+    round's 0x544850, 0x550F60). PAL-only helper functions defined in source (`func_pal_002A2DC0`, `func_pal_002A8630`) then
+    also match their Korean copies (`KOR_002A4100`, `KOR_002AA330`).
+  * **GS packet builders (PAL == US code).** `XLib_ClearZBuffer`, `XLib_ClearScreen_void`, `XLib_ClearActiveBuffer`,
+    `XLib_UpdateRenderFrameEnv`, `XLib_FrameBuffToUserEnv`, `XLib_SetModelContext`, `XLib_FullScreenSprite`, `XLib_DrawLines`,
+    `XLib_DrawSprites2`, `XLib_DrawStrip`: the Korean code keeps the packet base and stores at growing offsets where US
+    re-increments the pointer. The US sources need `#pragma opt_propagation off`; Korean is the default (the pragma is guarded
+    `#if !REGION_KOR`, xlib_2/4/9), xlib_2/xlib_4 also carry the equivalent indexed `q[i]` form, `XLib_FullScreenSprite` uses
+    `unsigned` y1/tv16 with plain expressions, and xdrawprim_2 writes the second tag at `p[1]` and advances once (`PKT_HEAD2`).
+  * **Korean-only globals.** `cParticle_Render` returns early unless `KOR_004A0568` (the map flag); `cHuman_InitHuman` resets
+    `KOR_004967D8/DC/E0`; `XLib_Init` clears `KOR_00550F60`; `cFileIO_IsReadDone` sets `KOR_00544850`;
+    `GuiGameCanvas_onMessage` clears `KOR_004FC180`.
+  * **Compiler check.** Every unit was compiled with ten CodeWarrior builds (3.0b38 ... 3.0.1b103): b38 is right for Korean; the
+    functions whose PAL code equals US but whose Korean code differs need source forms, not another compiler.
+  * **Manifest note.** `include/region_kor_names.h` is a new file and, like `include/region.h`, is copied rather than produced
+    by the hunks; the per-block pragma guards carry a block-name comment so each hunk is unique.
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
@@ -291,7 +320,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-506 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+565 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

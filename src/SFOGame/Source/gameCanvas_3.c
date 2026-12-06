@@ -12,15 +12,15 @@
 typedef struct S465 { int a[4]; } S465;
 typedef struct W465 { char pad[0x14]; unsigned short flags; } W465;
 typedef struct G465 { char pad[0x6A8]; unsigned char b6a8; } G465;
-typedef struct X465 { char pad[REGION_SEL(0x1EC, 0x1F0)]; int f1ec; } X465;
-#if REGION_PAL
+typedef struct X465 { char pad[REGION_KSEL(REGION_SEL(0x1EC, 0x1F0), 0x1F0)]; int f1ec; } X465;
+#if REGION_PAL || REGION_KOR
 #define g_Pad0State D_pal_00565630
 #endif
 extern int g_Pad0State;
 extern X465 D_0055A300;
 extern int D_00587B20;
 extern int D_00497BE8;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_0053E990;
 extern int D_pal_0049F038;
 #endif
@@ -62,7 +62,7 @@ void GuiCommonCanvas_NextFrame(W465* w, float t) {
             D_00497BE8 = -1;
             if (!g_Hud || !g_Hud->b6a8) cGameSystem_PauseGame(g_Game, 0);
         }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         if (D_pal_0053E990) {
             if (D_pal_0049F038 == -1 || !cGameFrontEnd_FindMessageBox(D_004FFC04, D_pal_0049F038)) {
                 S465 a;

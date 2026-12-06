@@ -134,8 +134,8 @@ typedef struct T3DE00 {
     char p0[0x8C]; void* p8C; char p90[0xAC - 0x90];
     char lAC[4]; int count;
 } T3DE00;
-extern void GuiLobbyScreen_onAdvanceTime(T3DE00* self REGION_PAL_ARG(float dt));
-#if REGION_PAL
+extern void GuiLobbyScreen_onAdvanceTime(T3DE00* self REGION_PAL_ARG(float dt) REGION_KARG(float dt));
+#if REGION_PAL || REGION_KOR
 typedef struct SPal3DE00 { char d[0xC]; } SPal3DE00;
 extern void std_basic_string_char_char_traits_char_ctor_charP(SPal3DE00* dst, char* src);
 extern char* std_basic_string_char_char_traits_char_c_str(SPal3DE00* s);
@@ -156,7 +156,7 @@ extern int cDME_GetLobby(void);
 extern E3DE00* SFOLobbyList_GetSlot(void* list, int i);
 extern void GuiChatWindow_AddChatLine(void* p, char* a, char* b, unsigned char c);
 extern void SFOLobbyList_ClearList(void* list);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: the base call comes after the canvas flags, and chat lines go through
  * func_pal_0041F810 on string copies. */
 void GuiMissionLobbyScreen_onAdvanceTime(T3DE00* self, float dt)

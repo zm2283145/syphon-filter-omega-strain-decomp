@@ -1,5 +1,40 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging with rework (rm4)
+
+Declaration-only rework merged 11 more units (4,096 → 4,085):
+
+| Module | Units | Change |
+|---|---|---|
+| guiSliderWidget | 2 → 1 | Consistent prototypes |
+| GuiZeusShell | 2 → 1 | Consistent prototypes |
+| main/gameobj | 3 → 2 | gameobj_2 uses gameobj_3's real helper prototypes, with casts at the calls |
+| Libs/SFOLib/Source/system | 5 → 1 | See below |
+| lights | 4 → 2 | `CompareSources(const void*, const void*)`; self-call dtor written out |
+| vu0man | 3 → 2 | `do_assign` takes 4 arguments everywhere |
+| SFOGame/Source/Generator | 7 → 6 | `GeneratorMessageBase_Pack` guarded by `#ifndef` |
+
+The system changes were:
+- a consistent trailing count argument for `deallocate_nodeP_uint_4/_5`;
+- list helpers in the out-param form;
+- the VT8 dtor and guarded release written out with shared types;
+- the `char[]` data externs unified.
+
+NetMsgThrottle was skipped because it contains `#if REGION_KOR`.
+
+Verification: the US SHA-256 is unchanged (`9924da91…dd31dc6`). PAL has 485
+region-source functions and Korean 715, with 0 carried-over losses.
+
+Still deferred:
+- **Iterator by-value return ABI:** animtexman, NPCInfoObject, Generator_3.
+- **Prototype or overload clashes:** Generator `std_swap_*_17`, vu0man.c
+  `Reset_CommonCode`, humanLadder, collision, targetManager.
+- **Duplicate type or inline definitions:** playerCamera `V4`/`Vec3f`,
+  texture `Pair`, lights.c `FASTDMA_Wait_ToSPR`.
+- **mp_videodec:** the `printf` prototype breaks matching.
+
+Evidence: `build/agents/copilot_source_merge_20261204_goal/rm4/`.
+
 ## Merge tool improvement (rm3)
 
 Many "code differs" blockers were really a data-order problem. When a group's

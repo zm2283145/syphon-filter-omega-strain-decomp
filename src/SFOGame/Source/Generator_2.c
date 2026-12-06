@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/Generator: 21 files, 0021C7E0-0021D240
+ * SFOGame/Source/Generator: 22 files, 0021C7E0-0021D420
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -49,11 +49,13 @@ extern "C" void cGeneratorDataMessage_dtor();
 extern "C" void* cGeneratorDataMessage_dtor(void* self, short deleteFlag); /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern "C" void cGeneratorDataMessage_Pack();
 #endif /* merge_units */
 extern "C" int cGeneratorDataMessage_Pack(void* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf); /* merge_units */
 #define cGeneratorDataMessage_Pack(a0, a1, a2, a3, a4, a5, a6) ((void)cGeneratorDataMessage_Pack((void *)(a0), (int)(a1), (int *)(a2), (int)(a3), (int)(a4), (unsigned int)(a5), (void *)(a6))) /* merge_units */
+
 
 
 extern void * const D_004DB5E0[];
@@ -97,11 +99,13 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg0021C9A0* m, void* target, int a);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 
 
@@ -147,10 +151,12 @@ extern char D_004A4A78[];
 
 
 
+
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(E7Msg* msg, void* name);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -161,10 +167,12 @@ extern void QueueMessage_cMessageR_cSystemP_int(E7Msg* msg, void* target, int fl
 
 
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -199,12 +207,14 @@ static inline void merge_flush_func_0021CA30(void) {} /* merge_units */
 
 /* merge_units: begin func_0021CAF0 */
 #pragma push /* merge_units */
+#define D_004A4A78 ((char*)&D_004A4A78) /* merge_units */
 typedef struct Msg_21CAF0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int state; signed char b28; char pad29[3]; } Msg_21CAF0;
 typedef struct Gen_21CAF0 { char pad[0xD1]; unsigned char paused; } Gen_21CAF0;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_21CAF0* m, void* type);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -219,10 +229,12 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg_21CAF0* m, void* target, int
 
 
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -249,6 +261,7 @@ int Script_cGenerator_Unpause(Gen_21CAF0** args)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef D_004A4A78 /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
@@ -258,12 +271,14 @@ static inline void merge_flush_func_0021CAF0(void) {} /* merge_units */
 
 /* merge_units: begin func_0021CB90 */
 #pragma push /* merge_units */
+#define D_004A4A78 ((char*)&D_004A4A78) /* merge_units */
 typedef struct Msg_21CB90 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int state; signed char b28; char pad29[3]; } Msg_21CB90;
 typedef struct Gen_21CB90 { char pad[0xD1]; unsigned char paused; } Gen_21CB90;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_21CB90* m, void* type);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 
@@ -278,10 +293,12 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg_21CB90* m, void* target, int
 
 
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -308,6 +325,7 @@ int Script_cGenerator_Pause(Gen_21CB90** args)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef D_004A4A78 /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
@@ -392,6 +410,7 @@ void* cGOBJ_SOBJ_convert(int); /* merge_units */
 
 
 
+
 void cNPCInfoObject_ctor(int* t);
 int cNPCInfoObject_GetOwner_cObjectIdR(int* t, unsigned int* id);
 void* cNPCInfoObject_dtor(void* t, short f);
@@ -444,6 +463,7 @@ extern "C" {
 F8Gen_21C* cGOBJ_SOBJ_convert(int h);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((F8Gen_21C *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 
 
@@ -669,6 +689,7 @@ extern char D_004F56D0[];
 
 
 
+
 #if 0 /* merge_units */
 extern void cGeneratorDataMessage_GeneratorDataMessageCallback(void);
 #endif /* merge_units */
@@ -678,6 +699,7 @@ struct Arg21D240; /* merge_units */
 #pragma pop /* merge_units */
 int cGeneratorDataMessage_GeneratorDataMessageCallback(int a0, int a1, int a2, struct Arg21D240* arg); /* merge_units */
 #define cGeneratorDataMessage_GeneratorDataMessageCallback(a0, a1, a2, a3) ((void)cGeneratorDataMessage_GeneratorDataMessageCallback((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
 
 
 NETREG_BEGIN_KEEP(cGeneratorDataMessage_InitNet, Proto_0021D190)
@@ -703,11 +725,13 @@ extern void cMessage_ctor_cMessageNameR(Evt21D240* e, void* type);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
+
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt21D240* e, void* obj, int a, int b);
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 extern char D_0055C7A0[];
 extern void std_tree_pair_int_value_compare_find_intR(Node21D240** out, void* map, int* key);
@@ -718,16 +742,19 @@ void std_map_int_netSystemField_end(Iter* out, Tree* t); /* merge_units */
 #define std_map_int_netSystemField_end(a0, a1) (std_map_int_netSystemField_end((Iter *)(a0), (Tree *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node21D240** out, void* in);
 #endif /* merge_units */
 Word* cAssocArray_int_netSystemField_Iterator_ctor(Word* dst, Word* src); /* merge_units */
 #define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) ((void)cAssocArray_int_netSystemField_Iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char D_004A4A78[];
 #endif /* merge_units */
 #define D_004A4A78 ((char*)&D_004A4A78) /* merge_units */
+
 
 extern unsigned char D_005721D0;
 }
@@ -797,10 +824,25 @@ static inline void merge_flush_func_0021D350(void) {} /* merge_units */
 /* merge_units: begin func_0021D370 */
 #pragma push /* merge_units */
 #define BASE_BODY(e, b) MP_I(b, 0xC) = MP_I(MP_P(e, 0x24), 0xC); MP_S(b, 8) = 0;
+#ifndef GENERATOR_MESSAGE_BASE_PACK
+#define GENERATOR_MESSAGE_BASE_PACK /* one inline base serialiser per merged translation unit */
 DEFINE_MESSAGE_PACK_INLINE(GeneratorMessageBase_Pack, 0x14, D_004F56C8, BASE_BODY)
+#endif
 
 #define PACK_TAIL(e, b) MP_H(b, 0x10) = MP_U(e, 0x28); MP_S(b, 8) = 3;
 DEFINE_MESSAGE_PACK_DERIVED(cGeneratorMessage_Pack, 0x14, GeneratorMessageBase_Pack, PACK_TAIL)
 static inline void merge_flush_func_0021D370(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021D370 */
+
+/* merge_units: begin func_0021D420 */
+#pragma push /* merge_units */
+#ifndef GENERATOR_MESSAGE_BASE_PACK
+DEFINE_MESSAGE_PACK_INLINE(GeneratorMessageBase_Pack, 0x14, D_004F56C8, BASE_BODY)
+#endif
+
+#define PACK_TAIL(e, b) MP_S(b, 8) = 2;
+DEFINE_MESSAGE_PACK_DERIVED(cDespawnedNPCMsg_Pack, 0x14, GeneratorMessageBase_Pack, PACK_TAIL)
+static inline void merge_flush_func_0021D420(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0021D420 */

@@ -1,6 +1,23 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, source merging batch rm3)
+## Latest verified snapshot (2026-12-06, source merging batch rm4)
+
+Hand rework merged 11 more units, taking the tree from 4,096 to 4,085.
+Modules: guiSliderWidget 2 → 1, GuiZeusShell 2 → 1, main/gameobj 3 → 2,
+SFOLib system 5 → 1, lights 4 → 2, vu0man 3 → 2 and Generator 7 → 6. Every
+edit is declaration-only:
+- consistent prototypes, with casts at the calls;
+- unused trailing parameters;
+- macro-built functions written out with shared types;
+- a guard on Generator's shared inline helper.
+
+The US build is unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match. Region matching is unaffected:
+PAL 14,342 / 14,342 (485 region-source) and Korean 14,289 / 14,348 (715
+region-source), with no carried-over match lost.
+
+## Previous verified snapshot (2026-12-06, source merging batch rm3)
 
 `merge_units.py --section-aware` now retries a failing group with each data
 section linked at its own retail address. It also accepts more data-placement

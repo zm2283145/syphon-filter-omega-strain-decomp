@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/guiSliderWidget: 11 files, 0043EEC0-0043F6F0
+ * Libs/SFOLib/Source/guiSliderWidget: 12 files, 0043EEC0-0043F990
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -44,6 +44,7 @@ extern void GuiWidget_SendChildrenMessage(W43EF00* w, int kind, int pos, int z);
 int GuiWidget_SendChildrenMessage(char*, int, int, int); /* merge_units */
 #define GuiWidget_SendChildrenMessage(a0, a1, a2, a3) ((void)GuiWidget_SendChildrenMessage((char *)(a0), (a1), (a2), (a3))) /* merge_units */
 
+
 #pragma push
 static inline float Mul43EF00(float a, float b) { return a * b; }
 static inline int Lerp43EF00(int a, int b, float t) { return a + (int)Mul43EF00(t, (float)(b - a)); }
@@ -70,6 +71,7 @@ extern void GuiWidget_SendParentsMessage(void* w, int kind, int v, int z);
 extern void GuiWidget_SendChildrenMessage(W43EFA0* w, int kind, int pos, int z);
 #endif /* merge_units */
 #define GuiWidget_SendChildrenMessage(a0, a1, a2, a3) ((void)GuiWidget_SendChildrenMessage((char *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 
@@ -101,6 +103,7 @@ extern void GuiWidget_SendChildrenMessage(W43F070* w, int kind, int pos, int z);
 
 
 
+
 #pragma push
 static inline float Mul43F070(float a, float b) { return a * b; }
 static inline int Lerp43F070(int a, int b, float t) { return a + (int)Mul43F070(t, (float)(b - a)); }
@@ -127,6 +130,7 @@ typedef struct W43F150 { char p[0x48]; int sel; unsigned char vis[4]; int x0[2];
 extern void GuiWidget_SendChildrenMessage(W43F150* w, int kind, int pos, int z);
 #endif /* merge_units */
 #define GuiWidget_SendChildrenMessage(a0, a1, a2, a3) ((void)GuiWidget_SendChildrenMessage((char *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 
@@ -163,6 +167,7 @@ void GuiWidget_SendParentsMessage(void* w, int kind, int v, int z);
 void GuiWidget_SendChildrenMessage(W43F200* w, int kind, int pos, int z);
 #endif /* merge_units */
 #define GuiWidget_SendChildrenMessage(a0, a1, a2, a3) ((void)GuiWidget_SendChildrenMessage((char *)(a0), (a1), (a2), (a3))) /* merge_units */
+
 
 
 
@@ -352,3 +357,34 @@ GuiWidget43F910* GuiSliderWidget_ctor_2(GuiWidget43F910* self) {
 static inline void merge_flush_guiMLTextWidget_43F910(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end guiMLTextWidget_43F910 */
+
+/* merge_units: begin guiMLTextWidget_43F990 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_new.h"
+
+/* Factory: allocate and construct. */
+extern "C" { char D_004C0200[] = "guiWidget.hh"; }
+/* DEFINE_GUARDED_NEW_CTOR written out: the ctor keeps its typed prototype. */
+extern "C" {
+#if 0 /* merge_units */
+struct GuiWidget43F910* GuiSliderWidget_ctor_2(struct GuiWidget43F910* self);
+#endif /* merge_units */
+#define GuiSliderWidget_ctor_2(a0) ((struct GuiWidget43F910 *)GuiSliderWidget_ctor_2((GuiWidget43F910 *)(a0))) /* merge_units */
+
+}
+extern "C" void* ConcreteWidgetClassRep_GuiSliderWidget_Create(void)
+{
+    void* p;
+    {
+        AllocGuard guard;
+        p = cMemMan_Allocate(0, (0x74), D_004C0200, 0x2A);
+    }
+    if (p)
+        p = GuiSliderWidget_ctor_2((struct GuiWidget43F910*)p);
+    return p;
+}
+#undef GuiSliderWidget_ctor_2 /* merge_units */
+static inline void merge_flush_guiMLTextWidget_43F990(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end guiMLTextWidget_43F990 */

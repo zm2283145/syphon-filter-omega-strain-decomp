@@ -8,15 +8,6 @@
       "D_004AB358"
     ]
   },
-  "SFOGame/Source/GuiZeusShell": {
-    "merge_data/d_004ABE98": [
-      "D_004ABE98",
-      "@27"
-    ],
-    "merge_data/d_004DDDE0": [
-      "D_004DDDE0"
-    ]
-  },
   "SFOGame/Source/AgentData_25": {
     "merge_data/d_004B9320": [
       "D_004B9320"
@@ -719,18 +710,6 @@
       "@117"
     ]
   },
-  "SFOGame/Source/GuiZeusShell_2": {
-    "merge_data/d_004ABE50": [
-      "D_004ABE50",
-      "D_004ABE68"
-    ],
-    "merge_data/d_004ABE88": [
-      "D_004ABE88"
-    ],
-    "merge_data/d_004DDE60": [
-      "D_004DDE60"
-    ]
-  },
   "SFOGame/Source/GuiEquipmentModify_3": {
     "merge_data/d_0048C0A8": [
       "D_0048C0A8"
@@ -1125,14 +1104,6 @@
       "@130"
     ]
   },
-  "Libs/SFOLib/Source/system_3": {
-    "merge_data/d_004BD1E8": [
-      "@167"
-    ],
-    "merge_data/d_004DFE20": [
-      "D_004DFE20"
-    ]
-  },
   "Libs/SFOLib/Source/db": {
     "merge_data/d_004BD208": [
       "@35"
@@ -1353,15 +1324,6 @@
     ],
     "merge_data/d_004E10C0": [
       "D_004E10C0"
-    ]
-  },
-  "Libs/SFOLib/Source/guiSliderWidget": {
-    "merge_data/d_004976C0": [
-      "D_004976C0"
-    ],
-    "merge_data/d_004C0210": [
-      "@5",
-      "D_004C0220"
     ]
   },
   "SFOGame/Source/GuiWeaponDisplay": {
@@ -2444,14 +2406,6 @@
       "@1899"
     ]
   },
-  "SFOGame/Source/Generator_2": {
-    "merge_data/d_004A4A78": [
-      "D_004A4A78"
-    ],
-    "merge_data/d_004DB5E0": [
-      "D_004DB5E0"
-    ]
-  },
   "SFOGame/Source/frontCharacter": {
     "merge_data/d_004A6320": [
       "@48"
@@ -3439,6 +3393,67 @@
     ],
     "merge_data/d_00497588": [
       "dat_00497588"
+    ]
+  },
+  "SFOGame/Source/GuiZeusShell": {
+    "merge_data/d_004ABE50": [
+      "D_004ABE50",
+      "D_004ABE68"
+    ],
+    "merge_data/d_004ABE88": [
+      "D_004ABE88"
+    ],
+    "merge_data/d_004ABE98": [
+      "D_004ABE98",
+      "@27"
+    ],
+    "merge_data/d_004DDDE0": [
+      "D_004DDDE0"
+    ],
+    "merge_data/d_004DDE60": [
+      "D_004DDE60"
+    ]
+  },
+  "Libs/SFOLib/Source/guiSliderWidget": {
+    "merge_data/d_004976C0": [
+      "D_004976C0"
+    ],
+    "merge_data/d_004C0200": [
+      "D_004C0200"
+    ],
+    "merge_data/d_004C0210": [
+      "@5",
+      "D_004C0220"
+    ]
+  },
+  "main/gameobj/gameobj_2": {
+    "merge_data/d_004BC4C0": [
+      "D_004BC4C0"
+    ],
+    "merge_data/d_004BC528": [
+      "@96"
+    ]
+  },
+  "Libs/SFOLib/Source/system": {
+    "merge_data/d_004BD178": [
+      "@163"
+    ],
+    "merge_data/d_004BD1D8": [
+      "D_004BD1D8"
+    ],
+    "merge_data/d_004BD1E8": [
+      "@584"
+    ],
+    "merge_data/d_004DFE20": [
+      "D_004DFE20"
+    ]
+  },
+  "SFOGame/Source/Generator_2": {
+    "merge_data/d_004A4A78": [
+      "D_004A4A78"
+    ],
+    "merge_data/d_004DB5E0": [
+      "D_004DB5E0"
     ]
   }
 }

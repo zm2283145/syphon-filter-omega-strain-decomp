@@ -5,7 +5,7 @@
  */
 
 #include "region.h"
-/* merge_units: begin func_00234110 */
+/* merge_units: begin KeepInBox */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(10)
@@ -44,7 +44,7 @@ struct Box : Box0 {
 };
 
 /* Intersection of two boxes in x/y (z from b), widened in x and y to at least 16 units inside b. */
-extern "C" Box func_00234110(Box0* a, Box0* b)
+extern "C" Box KeepInBox(Box0* a, Box0* b)
 {
     V4 p;
     Box r;
@@ -75,7 +75,7 @@ extern "C" Box func_00234110(Box0* a, Box0* b)
 }
 static inline void merge_flush_func_00234110(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00234110 */
+/* merge_units: end KeepInBox */
 
 /* merge_units: begin func_002345D0 */
 #pragma push /* merge_units */

@@ -1,5 +1,5 @@
 /*
- * main/collision: 6 files, 003C3C40-003C5190
+ * main/collision: 7 files, 003C3C40-003C55C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -67,6 +67,7 @@ V* cCollisionFace_UnitNormal(Cand* c);
 void* cCollisionFace_UnitNormal(void*); /* merge_units */
 #define cCollisionFace_UnitNormal(a0) ((V *)cCollisionFace_UnitNormal((void *)(a0))) /* merge_units */
 
+
 float cVector_X_void(V* v);
 float cVector_Y_void(V* v);
 float cVector_Z_void(V* v);
@@ -76,6 +77,7 @@ V* cCollisionFace_Vertex(Cand* c, int i);
 #endif /* merge_units */
 void* cCollisionFace_Vertex(void*, int); /* merge_units */
 #define cCollisionFace_Vertex(a0, a1) ((V *)cCollisionFace_Vertex((void *)(a0), (a1))) /* merge_units */
+
 
 V cVector_opSub(const V* a, const V* b);
 int cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR(LosQ* q, Cand* c);
@@ -198,10 +200,12 @@ V* cCollisionFace_UnitNormal(Cand_003C4120* c);
 #endif /* merge_units */
 #define cCollisionFace_UnitNormal(a0) ((V *)cCollisionFace_UnitNormal((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 V* cCollisionFace_Vertex(Cand_003C4120* c, int i);
 #endif /* merge_units */
 #define cCollisionFace_Vertex(a0, a1) ((V *)cCollisionFace_Vertex((void *)(a0), (a1))) /* merge_units */
+
 
 int cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_2(LosQ_003C4120* q, Cand_003C4120* c);
 }
@@ -308,10 +312,12 @@ V* cCollisionFace_UnitNormal(Cand* c);
 #endif /* merge_units */
 #define cCollisionFace_UnitNormal(a0) ((V *)cCollisionFace_UnitNormal((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 V* cCollisionFace_Vertex(Cand* c, int i);
 #endif /* merge_units */
 #define cCollisionFace_Vertex(a0, a1) ((V *)cCollisionFace_Vertex((void *)(a0), (a1))) /* merge_units */
+
 
 int cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_3(LosQ* q, Cand* c);
 }
@@ -383,10 +389,12 @@ V* cCollisionFace_UnitNormal(Cand_003C4A80* c);
 #endif /* merge_units */
 #define cCollisionFace_UnitNormal(a0) ((V *)cCollisionFace_UnitNormal((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 V* cCollisionFace_Vertex(Cand_003C4A80* c, int i);
 #endif /* merge_units */
 #define cCollisionFace_Vertex(a0, a1) ((V *)cCollisionFace_Vertex((void *)(a0), (a1))) /* merge_units */
+
 
 int cCollisionProbe_Ray_DetectForCollision_cCollisionFaceR_4(LosQ_003C4A80* q, Cand_003C4A80* c);
 }
@@ -515,17 +523,20 @@ Xf* cGOBJ_GetXform_void_2(Actor*);
 void* cGOBJ_GetXform_void_2(void*); /* merge_units */
 #define cGOBJ_GetXform_void_2(a0) ((Xf *)cGOBJ_GetXform_void_2((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int cGOBJ_IsActive(Actor*);
 #endif /* merge_units */
 int cGOBJ_IsActive(void*); /* merge_units */
 #define cGOBJ_IsActive(a0) (cGOBJ_IsActive((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int* cArray_FixedCapacity_cGOBJPtr_2_Find(PA*, Actor**);
 #endif /* merge_units */
 int* cArray_FixedCapacity_cGOBJPtr_2_Find(void*, void*); /* merge_units */
 #define cArray_FixedCapacity_cGOBJPtr_2_Find(a0, a1) (cArray_FixedCapacity_cGOBJPtr_2_Find((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 int* cArray_FixedCapacity_cGOBJPtr_2_End(PA*);
 void cRayMatrix_ctor_void(Q70*);
@@ -535,11 +546,13 @@ void nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cRayMatr
 void nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cRayMatrixR_cRayMatrixR_cGOBJP_cXformP(void*, void*, void*, void*); /* merge_units */
 #define nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cRayMatrixR_cRayMatrixR_cGOBJP_cXformP(a0, a1, a2, a3) (nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cRayMatrixR_cRayMatrixR_cGOBJP_cXformP((void *)(a0), (void *)(a1), (void *)(a2), (void *)(a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cCollisionModel_GetNearFaces_cCollisionFaceCollector_cRayMatrixR(Shape*, void*, void*);
 #endif /* merge_units */
 void cCollisionModel_GetNearFaces_cCollisionFaceCollector_cRayMatrixR(void*, void*, void*); /* merge_units */
 #define cCollisionModel_GetNearFaces_cCollisionFaceCollector_cRayMatrixR(a0, a1, a2) (cCollisionModel_GetNearFaces_cCollisionFaceCollector_cRayMatrixR((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 void cArray_cGOBJPtr_Begin(It*, void*);
 void cArray_cGOBJPtr_End(It*, void*);
@@ -550,6 +563,7 @@ Actor** cArray_cGOBJPtr_Iterator_opMul(It*);
 void* cArray_cGOBJPtr_Iterator_opMul(void*); /* merge_units */
 #define cArray_cGOBJPtr_Iterator_opMul(a0) ((Actor * *)cArray_cGOBJPtr_Iterator_opMul((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cRayMatrixR_cSphereR(Gath*, void*, Actor*, Box*, Sph*);
 #endif /* merge_units */
@@ -557,6 +571,7 @@ struct Src; /* merge_units */
 struct Actor_003C5190; /* merge_units */
 void cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cRayMatrixR_cSphereR(Gath* self, Src* src, Actor_003C5190* node, Box* box, Sph* e0); /* merge_units */
 #define cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cRayMatrixR_cSphereR(a0, a1, a2, a3, a4) (cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cRayMatrixR_cSphereR((a0), (Src *)(a1), (Actor_003C5190 *)(a2), (a3), (a4))) /* merge_units */
+
 
 It* cArray_cGOBJPtr_Iterator_opInc(It*);
 void cCollisionModelList_CalculateFaceNormals(Gath*, Scene*);
@@ -644,6 +659,9 @@ static inline void merge_flush_func_003C4F00(void) {} /* merge_units */
 
 struct Src { float x, y, z; };
 struct Mesh;
+struct CtMeshS;
+struct CtOut;
+struct CtBox;
 struct Shp { int pad0; int mesh; };
 struct M40 { V4 r[4]; };
 struct Scene;
@@ -676,7 +694,7 @@ void cXform_GetInverseMatrix(M40*, Xf*);
 void cRayMatrix_Transform(Q70*, M40*);
 void cCollisionFaceCollector_ResetModelInstance(Src*, Shp*);
 Mesh* cCollisionModelMaster_GetData(int);
-void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(Mesh*, Src*, void*);
+void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(CtMeshS* m, CtOut* out, CtBox* box);
 int std_vector_imp_cGOBJPtr_1_begin(void*);
 int std_vector_imp_cGOBJPtr_1_end_void(void*);
 void std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR(It*, void*, int*);
@@ -685,30 +703,36 @@ Xf* cGOBJ_GetXform_void_2(Actor_003C5190*);
 #endif /* merge_units */
 #define cGOBJ_GetXform_void_2(a0) ((Xf *)cGOBJ_GetXform_void_2((void *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 int cGOBJ_IsActive(Actor_003C5190*);
 #endif /* merge_units */
 #define cGOBJ_IsActive(a0) (cGOBJ_IsActive((void *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int* cArray_FixedCapacity_cGOBJPtr_2_Find(PA*, Actor_003C5190**);
 #endif /* merge_units */
 #define cArray_FixedCapacity_cGOBJPtr_2_Find(a0, a1) (cArray_FixedCapacity_cGOBJPtr_2_Find((void *)(a0), (void *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cRayMatrixR_cRayMatrixR_cGOBJP_cXformP(Q70*, Box*, Actor_003C5190*, Xf*);
 #endif /* merge_units */
 #define nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cRayMatrixR_cRayMatrixR_cGOBJP_cXformP(a0, a1, a2, a3) (nCollision_GetTransformedCollectorObject_RelativeToObjectWithXform_cRayMatrixR_cRayMatrixR_cGOBJP_cXformP((void *)(a0), (void *)(a1), (void *)(a2), (void *)(a3))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void cCollisionModel_GetNearFaces_cCollisionFaceCollector_cRayMatrixR(Shp*, Src*, void*);
 #endif /* merge_units */
 #define cCollisionModel_GetNearFaces_cCollisionFaceCollector_cRayMatrixR(a0, a1, a2) (cCollisionModel_GetNearFaces_cCollisionFaceCollector_cRayMatrixR((void *)(a0), (void *)(a1), (a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 Actor_003C5190** cArray_cGOBJPtr_Iterator_opMul(It*);
 #endif /* merge_units */
 #define cArray_cGOBJPtr_Iterator_opMul(a0) ((Actor_003C5190 * *)cArray_cGOBJPtr_Iterator_opMul((void *)(a0))) /* merge_units */
+
 
 void cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cRayMatrixR_cSphereR(Gath* self, Src* src, Actor_003C5190* node, Box* box, Sph* e0);
 }
@@ -739,13 +763,13 @@ void cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cRayMatrix
                 cRayMatrix_Transform(&bx, &inv);
                 Src s1 = *src;
                 cCollisionFaceCollector_ResetModelInstance(&s1, sh);
-                cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(cCollisionModelMaster_GetData(sh->mesh), &s1, &bx);
+                cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR((CtMeshS*)cCollisionModelMaster_GetData(sh->mesh), (CtOut*)&s1, (CtBox*)&bx);
             }
         } else {
             if (Live(node) && !Has(&self->list, node)) {
                 Src s2 = *src;
                 cCollisionFaceCollector_ResetModelInstance(&s2, sh);
-                cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(cCollisionModelMaster_GetData(sh->mesh), &s2, box);
+                cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR((CtMeshS*)cCollisionModelMaster_GetData(sh->mesh), (CtOut*)&s2, (CtBox*)box);
             }
         }
     }
@@ -808,3 +832,146 @@ void cCollisionModelList_CollectFaces_cCollisionFaceCollectorR_cGOBJP_cRayMatrix
 static inline void merge_flush_func_003C5190(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003C5190 */
+
+/* merge_units: begin func_003C55C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR: collision-tree box query root - upload the query box to VU0, then walk the root
+ * node's children (cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cRayMatrixR / cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cRayMatrixR) or test the single leaf's triangles. */
+
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_003C55C0;
+struct H { int v; H(int x) { v = x; } };
+struct HO { int v; };
+struct CtNode { V4_003C55C0 box[2]; int child[8]; };
+struct CtLeaf { V4_003C55C0 box[2]; unsigned int count; int idx; };
+struct CtTri { char pad[4]; unsigned short v[3]; };
+struct CtMeshS { char pad0[2]; signed char kind; char pad3; int nNodes; int root; char padC[4]; int leaf; };
+typedef CtMeshS CtMesh;
+struct CtBox { V4_003C55C0 v[6]; };
+struct CtOut;
+
+extern "C" {
+extern int D_00542D10;
+int cCollisionModel_Data_IsTreeLeaf(CtMesh* m, const H& h);
+CtNode* cCollisionModel_Data_GetTreeNode(CtMesh* m, const H& h);
+unsigned char cCollisionModel_Data_TestBox(CtMesh* m, void* box);
+int cCollisionModel_TreeLink_opNe(int* p, int z);
+void cCollisionModel_TreeLink_ctor(HO* d, int* s);
+void cCollisionModel_TreeLink_dtor(HO* h, int f);
+CtLeaf* cCollisionModel_Data_GetTreeLeaf(CtMesh* m, const H& h);
+void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cRayMatrixR(CtMesh* m, CtOut* out, CtLeaf* l, CtBox* box);
+int cVU0Man_GetProgAddr(int* d, int n);
+void cCollisionModel_Address_int_ctor(HO* d, int* s);
+int* cCollisionModel_Data_GetFaceIndices(CtMesh* m, HO* h);
+void cCollisionModel_Address_int_dtor(HO* h, int f);
+CtTri* cCollisionModel_Data_GetFace(CtMesh* m, int t);
+V4_003C55C0* cCollisionModel_Data_GetVertex(CtMesh* m, unsigned short v);
+unsigned char cCollisionModel_Data_TestFace(CtMesh* m, V4_003C55C0* a, V4_003C55C0* b, V4_003C55C0* c);
+void cCollisionFaceCollector_AddFace(CtOut* out, CtMesh* m, CtTri* t, int i);
+void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cRayMatrixR(CtMesh* m, CtOut* out, CtNode* node, CtBox* box);
+CtNode* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(CtMesh* m, H* h);
+CtLeaf* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(CtMesh* m, H* h);
+void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(CtMesh* m, CtOut* out, CtBox* box);
+}
+
+static inline void SetMpg(int a) {
+    asm {
+        .set noreorder
+        ctc2 a, vi27
+        vnop
+        vnop
+        .set reorder
+    }
+}
+
+
+extern "C" void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(CtMesh* m, CtOut* out, CtBox* box)
+{
+    HO hr;
+    HO hl;
+    if (m->kind != 'F') return;
+    {
+        CtBox* d = (CtBox*)0x11004000;
+        __int128 a;
+        __int128 b;
+        /* upload the query box to VU0 data memory (hand-scheduled quad copy), then wait for VU0 */
+        asm volatile {
+            lq a, 0(box)
+            lq b, 16(box)
+            sq a, 0(d)
+            lq a, 32(box)
+            sq b, 16(d)
+            lq b, 48(box)
+            sq a, 32(d)
+            lq a, 64(box)
+            sq b, 48(d)
+            lq b, 80(box)
+            sq a, 64(d)
+            sq b, 80(d)
+            vnop
+            sync
+        }
+    }
+    if (m->nNodes > 0) {
+        CtNode* node;
+        hr.v = m->root;
+        node = cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(m, (H*)&hr);
+        if ((unsigned char)cCollisionModel_Data_TestBox(m, node)) {
+            int* c;
+            unsigned int j;
+            c = node->child;
+            for (j = 0; j < 8; j++, c++) {
+                if (cCollisionModel_TreeLink_opNe(c, 0)) {
+                    unsigned char leaf;
+                    {
+                        HO h;
+                        cCollisionModel_TreeLink_ctor(&h, c);
+                        leaf = cCollisionModel_Data_IsTreeLeaf(m, *(H*)&h);
+                        cCollisionModel_TreeLink_dtor(&h, -1);
+                    }
+                    if (!leaf) {
+                        HO h;
+                        cCollisionModel_TreeLink_ctor(&h, c);
+                        cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cRayMatrixR(m, out, cCollisionModel_Data_GetTreeNode(m, *(H*)&h), box);
+                        cCollisionModel_TreeLink_dtor(&h, -1);
+                    } else {
+                        HO h;
+                        cCollisionModel_TreeLink_ctor(&h, c);
+                        cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cRayMatrixR(m, out, cCollisionModel_Data_GetTreeLeaf(m, *(H*)&h), box);
+                        cCollisionModel_TreeLink_dtor(&h, -1);
+                    }
+                }
+            }
+        }
+    } else {
+        CtLeaf* l;
+        hl.v = m->leaf;
+        l = cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(m, (H*)&hl);
+        if (cCollisionModel_Data_TestBox(m, l)) {
+            unsigned int n;
+            int* ip;
+            unsigned int k;
+            SetMpg(cVU0Man_GetProgAddr(&D_00542D10, 4));
+            n = l->count;
+            {
+                HO h;
+                cCollisionModel_Address_int_ctor(&h, &l->idx);
+                ip = cCollisionModel_Data_GetFaceIndices(m, &h);
+                cCollisionModel_Address_int_dtor(&h, -1);
+            }
+            for (k = 0; k < n; k++, ip++) {
+                int t = *ip;
+                CtTri* tr = cCollisionModel_Data_GetFace(m, t);
+                V4_003C55C0* a = cCollisionModel_Data_GetVertex(m, tr->v[0]);
+                V4_003C55C0* b = cCollisionModel_Data_GetVertex(m, tr->v[1]);
+                V4_003C55C0* c = cCollisionModel_Data_GetVertex(m, tr->v[2]);
+                if (cCollisionModel_Data_TestFace(m, a, b, c)) cCollisionFaceCollector_AddFace(out, m, tr, t);
+            }
+            SetMpg(cVU0Man_GetProgAddr(&D_00542D10, 3));
+        }
+    }
+}
+static inline void merge_flush_func_003C55C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003C55C0 */

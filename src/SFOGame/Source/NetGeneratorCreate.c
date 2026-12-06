@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/NetGeneratorCreate: 5 files, 002D0FE0-002D1290
+ * SFOGame/Source/NetGeneratorCreate: 6 files, 002D0FE0-002D1430
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -12,11 +12,7 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* f);
 extern int NetMessageField(void* f, void* buf, int size, int count);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-#if 0 /* merge_units */
-extern char D_0051F060[];
-#endif /* merge_units */
-extern int D_0051F060; /* merge_units */
-#define D_0051F060 ((char*)&D_0051F060) /* merge_units */
+extern int D_0051F060;
 
 #if 0 /* merge_units */
 extern void cNetGeneratorCreateMsg_GeneratorCreateCallback(void);
@@ -27,6 +23,7 @@ struct Arg2D11D0; /* merge_units */
 #pragma pop /* merge_units */
 int cNetGeneratorCreateMsg_GeneratorCreateCallback(int a0, int a1, int a2, struct Arg2D11D0* arg); /* merge_units */
 #define cNetGeneratorCreateMsg_GeneratorCreateCallback(a0, a1, a2, a3) ((void)cNetGeneratorCreateMsg_GeneratorCreateCallback((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
+
 
 unsigned char cNetGeneratorCreateMsg_InitNet(void)
 {
@@ -40,11 +37,10 @@ unsigned char cNetGeneratorCreateMsg_InitNet(void)
         NetMessageField(&L.file, L.e, 12, 3) == 0 &&
         NetMessageField(&L.file, &L.f, 4, 1) == 0 &&
         NetMessageField(&L.file, &L.g, 4, 1) == 0 &&
-        NetRegisterMessage(D_0051F060, 2, cNetGeneratorCreateMsg_GeneratorCreateCallback) == 0)
+        NetRegisterMessage(&D_0051F060, 2, cNetGeneratorCreateMsg_GeneratorCreateCallback) == 0)
         ok = 1;
     return ok;
 }
-#undef D_0051F060 /* merge_units */
 #undef cNetGeneratorCreateMsg_GeneratorCreateCallback /* merge_units */
 static inline void merge_flush_func_002D0FE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -76,6 +72,7 @@ struct Src2D1290; /* merge_units */
 Evt2D1290* cNetGeneratorCreateMsg_ctor(Evt2D1290* self, Src2D1290* s); /* merge_units */
 #define cNetGeneratorCreateMsg_ctor(a0, a1) ((void)cNetGeneratorCreateMsg_ctor((Evt2D1290 *)(a0), (Src2D1290 *)(a1))) /* merge_units */
 
+
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt2D11D0* e, void* obj, int a, int b);
 extern void* cMessage_dtor(void* e, short f);
 extern char D_0055C7A0[];
@@ -87,6 +84,7 @@ struct C3NrPair; /* merge_units */
 struct C3NrMap; /* merge_units */
 C3NrPair* std_tree_pair_int_value_compare_find_or_insert(C3NrMap* m, int* key); /* merge_units */
 #define std_tree_pair_int_value_compare_find_or_insert(a0, a1) ((Ent2D11D0 *)std_tree_pair_int_value_compare_find_or_insert((C3NrMap *)(a0), (a1))) /* merge_units */
+
 
 extern char D_004DE240[];
 extern unsigned char D_005721D0;
@@ -155,7 +153,24 @@ static inline void merge_flush_func_002D1290(void) {} /* merge_units */
 typedef struct C3NrPair { int key; int recv; int id; unsigned char flag; int a; int b; } C3NrPair;
 typedef struct C3NrNode { struct C3NrNode* left; struct C3NrNode* right; int pad; C3NrPair v; } C3NrNode;
 typedef struct C3NrMap { int pad; C3NrNode* root; } C3NrMap;
+#if 0 /* merge_units */
 extern C3NrNode* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR(C3NrMap* m, C3NrNode* parent, unsigned char left, unsigned char leftmost, C3NrPair* v);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_Node; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_Tree; /* merge_units */
+#pragma pop /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct TIV_002D1430; /* merge_units */
+#pragma pop /* merge_units */
+struct std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_Node* std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR(struct std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_Tree* tree, struct std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR_Node* parent, unsigned char left, unsigned char first, const struct TIV_002D1430* src); /* merge_units */
+#define std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR(a0, a1, a2, a3, a4) ((C3NrNode *)std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR((void *)(a0), (void *)(a1), (a2), (a3), (void *)(a4))) /* merge_units */
+
 C3NrPair* std_tree_pair_int_value_compare_find_or_insert(C3NrMap* m, int* key)
 {
     C3NrNode* cand = 0;
@@ -187,6 +202,68 @@ C3NrPair* std_tree_pair_int_value_compare_find_or_insert(C3NrMap* m, int* key)
     }
     return &cand->v;
 }
+#undef std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR /* merge_units */
 static inline void merge_flush_func_002D1360(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002D1360 */
+
+/* merge_units: begin func_002D1430 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#ifndef TREE_INSERT_V8X_H
+#define TREE_INSERT_V8X_H
+
+/*
+ * Red-black tree node insert for an 8-byte value (node: left, right,
+ * parent|color, value at +0xC; tree: count, root, -, leftmost): count
+ * overflow check, allocate the 0x14-byte node under the allocator guard,
+ * placement-copy the value, link it under parent, bump the count and
+ * rebalance (rebalanceFn). VT is TIValueFI (float, int) or TIValueII.
+ * C++ only (#pragma cplusplus on before including).
+ */
+#include "tstr_types.h"
+
+struct TIValueFI { float f; int i; };
+struct TIValueII { int a; int b; };
+
+#define DEFINE_TREE_INSERT_V8X(name, VT, errSym, allocFile, allocLine, rebalanceFn) \
+    struct name##_Node { name##_Node* left; name##_Node* right; unsigned int parentAndColor; VT value; }; \
+    struct name##_Tree { unsigned int count; name##_Node* root; int pad; name##_Node* leftmost; }; \
+    extern "C" {                                                              \
+    extern char errSym[];                                                     \
+    extern char allocFile[];                                                  \
+    void rebalanceFn(void* node, void* root);                                 \
+    }                                                                         \
+    extern "C" name##_Node* name(name##_Tree* tree, name##_Node* parent,      \
+                                 unsigned char left, unsigned char first, const VT* src)          \
+    {                                                                         \
+        if (tree->count > 0xFFFFFFFFU - 1) {                                  \
+            Libc_Fprintf(D_00489738->stream, errSym);                        \
+            Libc_Abort();                                                  \
+        }                                                                     \
+        name##_Node* node = (name##_Node*)TStr_Alloc(sizeof(name##_Node), allocFile, (allocLine)); \
+        VT* v = &node->value;                                                 \
+        if (v)                                                                \
+            *v = *src;                                                        \
+        node->right = 0;                                                      \
+        node->left = 0;                                                       \
+        node->parentAndColor = (unsigned int)parent | (node->parentAndColor & 1); \
+        if (left)                                                             \
+            parent->left = node;                                              \
+        else                                                                  \
+            parent->right = node;                                             \
+        tree->count++;                                                        \
+        rebalanceFn(node, tree->root);                                        \
+        if (first)                                                            \
+            tree->leftmost = node;                                            \
+        return node;                                                          \
+    }
+
+#endif /* TREE_INSERT_V8X_H */
+struct TIV_002D1430 { int w0; int w1; int w2; unsigned char w3; int w4; int w5; };
+
+extern "C" { char D_004AD4C0[] = "tree::insert length error\n"; }
+DEFINE_TREE_INSERT_V8X(std_tree_pair_int_value_compare_insert_node_at_nodeP_bool_bool_pairR, TIV_002D1430, D_004AD4C0, D_004AD508, 0x5C, std_red_black_tree_1_balance_insert)
+static inline void merge_flush_func_002D1430(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002D1430 */

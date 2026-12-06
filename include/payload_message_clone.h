@@ -40,4 +40,29 @@ struct PayloadMessage {
         return p;                                                             \
     }
 
+/*
+ * As DEFINE_PAYLOAD_MESSAGE_CLONE, for a payloadCopy the caller has already
+ * declared with its real signature (taking PayloadT pointers); the result of
+ * payloadCopy is ignored.
+ */
+#define DEFINE_PAYLOAD_MESSAGE_CLONE_TYPED(name, size, fileSym, line,         \
+                                           vtableSym, payloadCopy, PayloadT)  \
+    extern "C" {                                                              \
+    extern char fileSym[];                                                    \
+    extern char vtableSym[];                                                  \
+    }                                                                         \
+    extern "C" PayloadMessage* name(PayloadMessage* self)                     \
+    {                                                                         \
+        PayloadMessage* p;                                                    \
+        {                                                                     \
+            AllocGuard guard;                                                 \
+            p = (PayloadMessage*)cMemMan_Allocate(0, (size), fileSym, (line));       \
+        }                                                                     \
+        if (p) {                                                              \
+            cMessage_ctor_cMessageR(p, self);                                           \
+            p->vtable = vtableSym;                                            \
+            payloadCopy((PayloadT*)p->payload, (const PayloadT*)self->payload); \
+        }                                                                     \
+        return p;                                                             \
+    }
 #endif /* PAYLOAD_MESSAGE_CLONE_H */

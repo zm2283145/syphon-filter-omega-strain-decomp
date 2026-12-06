@@ -367,7 +367,7 @@ void cParticle_SetBoxData_cGOBJP_float_float_float_etc(Tracer10* t, float a, flo
 void cParticleBox_SetBoxData(Tracer10* t, Cam10* cam, Box0* box, bool flag);
 void cParticle_SetBoxData_float_float(Tracer10* t, float s, float f);
 void cWind_NextFrame(void* p, float dt);
-Box func_00234110(Box0* a, Box0* b);
+Box KeepInBox(Box0* a, Box0* b);
 }
 
 static inline FxDef* GetDef_(int id)
@@ -576,7 +576,7 @@ extern "C" void SnowField_Update(Self10* self, float dt)
             if (e->t && e->vis) {
                 cParticle_SetBoxData_cGOBJP_float_float_float_etc(e->t, self->fB0, self->size, cam, self->fB8, self->id != 0x16);
                 Box b2;
-                b2 = func_00234110(&big, e->obj->GetBox());
+                b2 = KeepInBox(&big, e->obj->GetBox());
                 SetCP(&m, &b2, V4());
                 cParticleBox_SetBoxData(e->t, cam, &b2, self->id != 0x16);
                 cParticle_SetBoxData_float_float(e->t, scale, ((CamF*)*cLList_cCAMERA_GOBJPtr_Front(g_CameraObject))->f60);

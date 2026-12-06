@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/interface_element: 11 files, 003E7EB0-003E87D0
+ * Libs/SFOLib/Source/interface_element: 15 files, 003E7EB0-003E8E80
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -61,7 +61,7 @@ void cInterfaceElement_SetFilterColor(O_E7EE0* o, float* c)
     o->a = a;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003E7EE0(void) {}
+static inline void merge_flush_func_003E7EE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E7EE0 */
 
@@ -82,7 +82,7 @@ void cInterfaceElement_SetView(S_8040* s, M_8040* m)
 }
 #pragma peephole reset
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003E8040(void) {}
+static inline void merge_flush_func_003E8040(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E8040 */
 
@@ -244,9 +244,24 @@ struct cInterfaceElement {
 
 extern "C" {
 extern char g_Video[];
+#if 0 /* merge_units */
 extern int D_00538C64;
+#endif /* merge_units */
+extern char D_00538C64 []; /* merge_units */
+#define D_00538C64 (*(int*)&D_00538C64) /* merge_units */
+
+#if 0 /* merge_units */
 extern unsigned char D_00538C68;
+#endif /* merge_units */
+extern char D_00538C68 []; /* merge_units */
+#define D_00538C68 (*(unsigned char*)&D_00538C68) /* merge_units */
+
+#if 0 /* merge_units */
 extern tRGBA g_TextColourBlock;
+#endif /* merge_units */
+extern char g_TextColourBlock []; /* merge_units */
+#define g_TextColourBlock (*(tRGBA*)&g_TextColourBlock) /* merge_units */
+
 void cTextArea_SetColor(cTextArea*, const tRGBA*);
 }
 #define TOP() (*(M*)(g_Video + 0xA80 + D_00538C64 * 0x40))
@@ -297,6 +312,9 @@ extern "C" void cInterfaceElement_DrawText(const cInterfaceElement* self)
         PopView();
     }
 }
+#undef D_00538C64 /* merge_units */
+#undef D_00538C68 /* merge_units */
+#undef g_TextColourBlock /* merge_units */
 static inline void merge_flush_func_003E8190(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E8190 */
@@ -310,10 +328,12 @@ extern char D_00538C64[];   /* int counter */
 #endif /* merge_units */
 #define D_00538C64 ((char*)&D_00538C64) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char D_00538C68[];   /* char flag */
 #endif /* merge_units */
 #define D_00538C68 ((char*)&D_00538C68) /* merge_units */
+
 
 
 /* Decrement the global counter and set the companion flag. */
@@ -340,15 +360,23 @@ typedef struct Info_E88 { char pad[0x62]; unsigned char b62; } Info_E88;
 typedef struct Elem_E88 { char pad[0x20]; V4_E88 v20; float m30[16]; Info_E88* p70; } Elem_E88;
 extern "C" {
 #if 0 /* merge_units */
+extern int D_00538C64;
+#endif /* merge_units */
+#define D_00538C64 (*(int*)&D_00538C64) /* merge_units */
+
+#if 0 /* merge_units */
 extern MStack_E88 g_Video;
 #endif /* merge_units */
+extern char g_Video []; /* merge_units */
 #define g_Video (*(MStack_E88*)&g_Video) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern char D_00538C68;
 #endif /* merge_units */
 #define D_00538C68 (*(char*)&D_00538C68) /* merge_units */
+
 
 
 }
@@ -429,6 +457,7 @@ extern "C" void cInterfaceElement_SetupView(Elem_E88* e)
         D_00538C68 = 1;
     }
 }
+#undef D_00538C64 /* merge_units */
 #undef g_Video /* merge_units */
 #undef D_00538C68 /* merge_units */
 static inline void merge_flush_func_003E8800(void) {} /* merge_units */
@@ -454,8 +483,8 @@ struct Eq_8DE0 {};
 struct Pred_8DE0 { Eq_8DE0 op; int* ref; Pred_8DE0(Eq_8DE0 o, int* r) : op(o), ref(r) {} };
 extern "C" {
 void std_list_imp_voidPtr_remove_if(void* list, Pred_8DE0 p);
-char* GetTextSystem(unsigned char);
-void cLList_cTextAreaPtr_PushBackActual(void*, int*);
+char* GetTextSystem(...);
+int cLList_cTextAreaPtr_PushBackActual(void*, int*);
 }
 struct O_8DE0 { char pad[0x18]; unsigned char on; char pad2[0x74 - 0x19]; int id; };
 extern "C" void cInterfaceElement_Activate(O_8DE0* o, int on) {
@@ -481,3 +510,189 @@ extern "C" void cInterfaceElement_Activate(O_8DE0* o, int on) {
 static inline void merge_flush_func_003E8DE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E8DE0 */
+
+/* merge_units: begin func_003E8E80 */
+#pragma push /* merge_units */
+extern int std_list_deleter_voidPtr_insert(int** out, StdList* list, int** pos, int value);
+extern int cInterfaceModel_DestroyInstance(int owner, IfElement* elem);
+
+/* list.push_back(value): insert before the sentinel. */
+int cLList_cTextAreaPtr_PushBackActual(void* list, int* value) {
+    ListInsertArgs it;
+
+    it.pos = &((StdList*)list)->header;
+    return std_list_deleter_voidPtr_insert(&it.result, (StdList*)list, &it.pos, (int)value);
+}
+
+/* Forward the element to cInterfaceModel_DestroyInstance on its owner. */
+int cInterfaceElement_Destroy(IfElement* elem) {
+    return cInterfaceModel_DestroyInstance(elem->owner, elem);
+}
+static inline void merge_flush_func_003E8E80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E8E80 */
+
+/* merge_units: begin func_003E8EC0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+
+struct Str_8EC0 { int a, b, c; };
+struct Item_8EC0 { char pad[0x14]; Str_8EC0 str; };
+extern "C" {
+extern char D_004E0220[];
+extern char D_004E0800[];
+extern char D_004BDFB0[];
+void* String_Dtor(void*, short);
+void cMemMan_Deallocate(int, void*, char*, int);
+void operator_delete(void*);
+}
+static inline Pred_8DE0 MakePred_8DE0(int* p) { Eq_8DE0 c; return Pred_8DE0(c, p); }
+struct O_8EC0 { void* vt; char pad[0x70]; Item_8EC0* id; };
+extern "C" O_8EC0* cInterfaceElement_dtor(O_8EC0* self, short del)
+{
+    if (self) {
+        self->vt = D_004E0220;
+        if (self->id) {
+            int id = (int)self->id;
+            Eq_8DE0 e;
+            char* x = GetTextSystem();
+            std_list_imp_voidPtr_remove_if(x + 0x10, MakePred_8DE0(&id));
+            {
+                Item_8EC0* p = self->id;
+                AllocGuard g;
+                if (p) {
+                    Str_8EC0* s = &p->str;
+                    if (s) String_Dtor(s, 0);
+                }
+                cMemMan_Deallocate(0, p, D_004BDFB0, 0x41);
+            }
+        }
+        if (self) self->vt = D_004E0800;
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+static inline void merge_flush_func_003E8EC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E8EC0 */
+
+/* merge_units: begin func_003E9000 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/* cInterfaceElement_ctor (interface_element.cc): base IfItem fields, then derived vtable,
+ * identity matrix, optional text object from info->rD0, and RGBA bytes from info->colA0. */
+struct V4_9000 { float x, y, z, w; V4_9000(const V4_9000& o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
+struct C4_9000 { unsigned char r, g, b, a; C4_9000() {} C4_9000(V4_9000 v) : r(255.0f * v.x), g(255.0f * v.y), b(255.0f * v.z), a(255.0f * v.w) {} };
+typedef struct Rect_9000 { float f0, f4; char pad8[8]; float f10, f14; char pad18[4]; float f1C; } Rect_9000;
+typedef struct Info_9000 { char pad[0xA0]; V4_9000 colA0; char padB0[0x20]; Rect_9000* rD0; } Info_9000;
+typedef struct Text_9000 { char pad[0x20]; int font; } Text_9000;
+typedef struct M4_9000 { __int128 q[4]; } M4_9000;
+struct Ie_9000 {
+    void* vt;
+    float f4;
+    float f8;
+    float fC;
+    int f10;
+    unsigned char b14;
+    char pad15[3];
+    unsigned char b18;
+    unsigned char b19;
+    C4_9000 col;
+    char pad1E[2];
+    int f20;
+    int f24;
+    int f28;
+    float f2C;
+    M4_9000 m30;
+    Info_9000* info;
+    Text_9000* text;
+    int f78;
+};
+extern "C" {
+extern int g_InterfaceFont;
+#if 0 /* merge_units */
+extern V4_9000 g_TextColourBlock;
+#endif /* merge_units */
+#define g_TextColourBlock (*(V4_9000*)&g_TextColourBlock) /* merge_units */
+
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+Text_9000* cTextArea_ctor(Text_9000* s, int a, int b, int c, int d, int e, V4_9000* v);
+#if 0 /* merge_units */
+int cLList_cTextAreaPtr_PushBackActual(void* list, int* id);
+#endif /* merge_units */
+#define cLList_cTextAreaPtr_PushBackActual(a0, a1) (cLList_cTextAreaPtr_PushBackActual((a0), (a1))) /* merge_units */
+
+}
+static inline void* NewMem(unsigned int size) { AllocGuard g; return cMemMan_Allocate(0, size, D_004BDFB0, 0x31); }
+static inline void AddText(Text_9000* t) { cLList_cTextAreaPtr_PushBackActual(GetTextSystem() + 0x10, (int*)&t); }
+extern "C" Ie_9000* cInterfaceElement_ctor(Ie_9000* self, Info_9000* info)
+{
+    Rect_9000* r;
+    self->vt = D_004E0800;
+    self->f4 = 0.0f;
+    self->f8 = -1.0f;
+    self->fC = -1.0f;
+    self->f10 = 0;
+    self->b14 = 0;
+    self->vt = D_004E0220;
+    self->b18 = 1;
+    self->b19 = 1;
+    self->f20 = 0;
+    self->f24 = 0;
+    self->f28 = 0;
+    self->f2C = 1.0f;
+    UM(&self->m30);
+    self->info = info;
+    self->text = 0;
+    self->f78 = 0;
+    r = self->info->rD0;
+    if (r) {
+        float w, h;
+        Text_9000* t;
+        if (r->f1C > 0.0f) {
+            w = r->f10 - r->f0;
+            h = r->f4 - r->f14;
+        } else {
+            h = 1000.0f;
+            w = h;
+        }
+        t = (Text_9000*)NewMem(0x60);
+        if (t)
+            t = cTextArea_ctor(t, (int)r->f0, (int)r->f4, (int)w, (int)h, 0, &g_TextColourBlock);
+        self->text = t;
+        { Text_9000* tt = self->text; tt->font = g_InterfaceFont; }
+        AddText(self->text);
+    }
+    self->col = C4_9000(info->colA0);
+    return self;
+}
+#undef g_TextColourBlock /* merge_units */
+#undef cLList_cTextAreaPtr_PushBackActual /* merge_units */
+static inline void merge_flush_func_003E9000(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E9000 */
+
+/* merge_units: begin func_003E9390 */
+#pragma push /* merge_units */
+typedef struct T9390 { void* vt; } T9390;
+#if 0 /* merge_units */
+extern void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+
+T9390* cAnimator_dtor(T9390* self, short del)
+{
+    if (self) {
+        self->vt = D_004E0800;
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+#undef operator_delete /* merge_units */
+static inline void merge_flush_func_003E9390(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E9390 */

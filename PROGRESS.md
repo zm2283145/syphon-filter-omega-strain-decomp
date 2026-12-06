@@ -1,6 +1,21 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, final PAL and Korean matching batch)
+## Latest verified snapshot (2026-12-06, source merging batch rm2)
+
+21 more units are merged into their modules: 4,133 → 4,112 units, with 13
+modules now in a single file (bone, interface, interface_element, vu1model,
+xform, NetGeneratorCreate, VisionFxMan, hud_loading, hud_radar, humanIk,
+Loader, mp_vibuf, gameSound_msg). Others are partly merged: collision,
+GameParticle, LargeInt and vu0man. These merges needed small source rework
+(unified prototypes, renamed clashing local types, shared declarations), with
+generated code unchanged. `func_00234110` is renamed `KeepInBox`. The US build
+is unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match. Region matching is unaffected:
+PAL 14,342 / 14,342 (485 region-source) and Korean 14,285 / 14,348 (711
+region-source), with no carried-over match lost.
+
+## Previous verified snapshot (2026-12-06, final PAL and Korean matching batch)
 
 **441** PAL-different functions now match the PAL build (SCES-52033), up from
 440, and **506** Korean-different functions match the Korean build

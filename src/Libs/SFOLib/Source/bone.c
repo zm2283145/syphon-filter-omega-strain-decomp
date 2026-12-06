@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/bone: 13 files, 003B9C20-003BA2B0
+ * Libs/SFOLib/Source/bone: 18 files, 003B9C20-003BA840
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -20,6 +20,7 @@ unsigned int _cdeque_deleter_common_int_suggest_new_cap(DqBuf* self, unsigned in
 struct Deq; /* merge_units */
 unsigned int _cdeque_deleter_common_int_suggest_new_cap(Deq* self, unsigned int n); /* merge_units */
 #define _cdeque_deleter_common_int_suggest_new_cap(a0, a1) (_cdeque_deleter_common_int_suggest_new_cap((Deq *)(a0), (a1))) /* merge_units */
+
 
 }
 static inline void Dealloc(int* p)
@@ -134,11 +135,13 @@ extern void Libc_Fprintf(int, const char*);
 #endif /* merge_units */
 #define Libc_Fprintf(a0, a1) (Libc_Fprintf((a0), (a1))) /* merge_units */
 
+
 extern void Libc_Abort(void);
 #if 0 /* merge_units */
 extern char* D_00489738;
 #endif /* merge_units */
 #define D_00489738 (*(char **)&D_00489738) /* merge_units */
+
 
 
 unsigned int _cdeque_deleter_common_int_suggest_new_cap(Deq* self, unsigned int n)
@@ -156,9 +159,9 @@ unsigned int _cdeque_deleter_common_int_suggest_new_cap(Deq* self, unsigned int 
     return c;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BA0C0(void) {}
 #undef Libc_Fprintf /* merge_units */
 #undef D_00489738 /* merge_units */
+static inline void merge_flush_func_003BA0C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BA0C0 */
 
@@ -195,7 +198,7 @@ extern "C" M* cArray_FixedSize_cVector_4_ctor_cVectorR(M* d, const V* s)
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BA1B0(void) {}
+static inline void merge_flush_func_003BA1B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BA1B0 */
 
@@ -207,6 +210,7 @@ static inline void merge_flush_func_003BA1B0(void) {}
 SkaRelFlag* cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor_void(SkaRelFlag* self); /* gsynth: defined below */
 #endif /* merge_units */
 SkaRelFlag * cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor_void(); /* merge_units */
+
 
 typedef struct TmpB0 {
     char b[0xB0];
@@ -228,6 +232,7 @@ SkaRelFlag * cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor_void(); /* mer
 
 
 
+
 /* Constructor: initializes from a default temporary and sets up the sub-object at +0xB4. */
 ObjB0* cSkaAnimAnchor_TreeNode_ctor_void(ObjB0* o) {
     TmpB0 tmp;
@@ -238,7 +243,7 @@ ObjB0* cSkaAnimAnchor_TreeNode_ctor_void(ObjB0* o) {
     return o;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BA210(void) {}
+static inline void merge_flush_func_003BA210(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BA210 */
 
@@ -259,7 +264,7 @@ SkaRelFlag* cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor_void(SkaRelFlag
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BA260(void) {}
+static inline void merge_flush_func_003BA260(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BA260 */
 
@@ -272,7 +277,7 @@ Rel* std_vector_imp_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_1_ctor(Rel* r) {
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BA290(void) {}
+static inline void merge_flush_func_003BA290(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BA290 */
 
@@ -557,7 +562,7 @@ void cBone_AnimationClearAccumulation(Bone_3BA710* b)
 #pragma opt_propagation reset
 #pragma peephole reset
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BA710(void) {}
+static inline void merge_flush_func_003BA710(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BA710 */
 
@@ -578,7 +583,7 @@ void cBone_SetMeshSpaceToBoneSpaceMatrix(SBA730_* dst, MBA730_* src)
 }
 #pragma peephole reset
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BA730(void) {}
+static inline void merge_flush_func_003BA730(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BA730 */
 
@@ -612,20 +617,38 @@ extern "C" void cBone_SetParent(SkelSA* n, void* parent)
     n->SetName(g_IdentityMatrix);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BA760(void) {}
+static inline void merge_flush_func_003BA760(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BA760 */
 
 /* merge_units: begin func_003BA7F0 */
 #pragma push /* merge_units */
 typedef struct SkelInit { char data[0x1D0]; } SkelInit; /* temporary built from the record */
-typedef struct SkelNode { char pad[0xC0]; void* record; } SkelNode;
+typedef struct BoneRecNode { char pad[0xC0]; void* record; } BoneRecNode;
 extern void cBone_ctor_void(SkelInit* init, void* record);
-extern void cBone_opAssign(SkelNode* node, SkelInit* init);
+#if 0 /* merge_units */
+extern void cBone_opAssign(BoneRecNode* node, SkelInit* init);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct SkelNode; /* merge_units */
+#pragma pop /* merge_units */
+struct SkelNode* cBone_opAssign(struct SkelNode* d, struct SkelNode* s); /* merge_units */
+#define cBone_opAssign(a0, a1) ((void)cBone_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 extern void cBone_dtor(SkelInit* init, int flags);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Obj3BA9A0; /* merge_units */
+#pragma pop /* merge_units */
+struct Obj3BA9A0* cBone_dtor(struct Obj3BA9A0* self, short del); /* merge_units */
+#define cBone_dtor(a0, a1) ((void)cBone_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 
 /* Initializes the node from a record via a temporary init block, then remembers the record. */
-void cBone_Init(SkelNode* self, void* record)
+void cBone_Init(BoneRecNode* self, void* record)
 {
     SkelInit init;
     cBone_ctor_void(&init, record);
@@ -633,6 +656,152 @@ void cBone_Init(SkelNode* self, void* record)
     self->record = record;
     cBone_dtor(&init, -1);
 }
+#undef cBone_opAssign /* merge_units */
+#undef cBone_dtor /* merge_units */
 static inline void merge_flush_func_003BA7F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BA7F0 */
+
+/* merge_units: begin func_003BA840 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vslot_pad.h"
+/* lq/sq quad copies written as GCC-style volatile asm; the unused xx reproduces retail's dead addiu */
+struct V_003BA840 { float x, y, z, w; V_003BA840& operator=(const V_003BA840& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); void* xx = this; return *this; } } __attribute__((aligned(16)));
+struct M_003BA840 { __int128 q[4];
+    M_003BA840& operator=(const M_003BA840& o) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(this), "r"(&o) : "memory"); void* xx = this; return *this; }
+};
+struct MN { __int128 q[4];
+    MN& operator=(const MN& o) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(this), "r"(&o) : "memory"); return *this; }
+};
+struct SkelNode {
+    VPAD8(a) virtual int Get(); VPAD2(b) virtual void Set(int);
+    char pad04[0xBC];
+    int fC0;
+    MN mD0;
+    M_003BA840 m110;
+    struct S150 { unsigned char b150, b151; float f154; V_003BA840 v160; float f170; } s150;
+    V_003BA840 v180, v190, v1A0, v1B0, v1C0;
+};
+extern "C" SkelNode* cBone_opAssign(SkelNode* d, SkelNode* s);
+SkelNode* cBone_opAssign(SkelNode* d, SkelNode* s)
+{
+    d->fC0 = s->fC0;
+    d->mD0 = s->mD0;
+    d->m110 = s->m110;
+    d->s150 = s->s150;
+    d->v180 = s->v180;
+    d->v190 = s->v190;
+    d->v1A0 = s->v1A0;
+    d->v1B0 = s->v1B0;
+    d->v1C0 = s->v1C0;
+    d->Set(s->Get());
+    return d;
+}
+static inline void merge_flush_func_003BA840(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003BA840 */
+
+/* merge_units: begin func_003BA9A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct Obj3BA9A0 { VPAD16(a) VPAD1(b) virtual void Clear(int f); virtual void s18(); virtual void Remove(void* e, int f);
+    char pad[0xA0]; char mA4[0xC]; };
+extern "C" {
+extern char D_004DF640[];
+#if 0 /* merge_units */
+int cArray_cXformNodePtr_Empty(void* l);
+#endif /* merge_units */
+int cArray_cXformNodePtr_Empty(int* self); /* merge_units */
+#define cArray_cXformNodePtr_Empty(a0) (cArray_cXformNodePtr_Empty((int *)(a0))) /* merge_units */
+
+
+#if 0 /* merge_units */
+void** cArray_cXformNodePtr_Back(void* l);
+#endif /* merge_units */
+int* cArray_cXformNodePtr_Back(PtrVec* v); /* merge_units */
+#define cArray_cXformNodePtr_Back(a0) ((void * *)cArray_cXformNodePtr_Back((PtrVec *)(a0))) /* merge_units */
+
+
+void cArray_cXformNodePtr_dtor(void* p, int f);
+void cXform_dtor(void* p, int f);
+void operator_delete(void* p);
+}
+static inline bool Empty3BA9A0(void* l) { return cArray_cXformNodePtr_Empty(l); }
+static inline void Base3BA9A0(Obj3BA9A0* self)
+{
+    if (self) {
+        *(void**)self = D_004DF640;
+        self->Clear(1);
+        while (!Empty3BA9A0(self->mA4)) self->Remove(*cArray_cXformNodePtr_Back(self->mA4), 1);
+        cArray_cXformNodePtr_dtor(self->mA4, -1);
+        cXform_dtor(self, 0);
+    }
+}
+extern "C" Obj3BA9A0* cBone_dtor(Obj3BA9A0* self, short del)
+{
+    if (self) {
+        Base3BA9A0(self);
+        if (del > 0) operator_delete(self);
+    }
+    return self;
+}
+#undef cArray_cXformNodePtr_Empty /* merge_units */
+#undef cArray_cXformNodePtr_Back /* merge_units */
+static inline void merge_flush_func_003BA9A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003BA9A0 */
+
+/* merge_units: begin func_003BAA80 */
+#pragma push /* merge_units */
+/* Returns whether the word at +4 is zero. */
+int cArray_cXformNodePtr_Empty(int* self)
+{
+    return self[1] == 0;
+}
+static inline void merge_flush_func_003BAA80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003BAA80 */
+
+/* merge_units: begin func_003BAA90 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose03_types.h"
+
+/* back(): address of the last element. */
+int* cArray_cXformNodePtr_Back(PtrVec* v) {
+    return v->data + v->count - 1;
+}
+static inline void merge_flush_func_003BAA90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003BAA90 */
+
+/* merge_units: begin func_003BAAB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+extern "C" void cXformNode_ctor_void(SkelNode* x);
+extern "C" SkelNode* cBone_ctor_cBoneR(SkelNode* d, SkelNode* s);
+SkelNode* cBone_ctor_cBoneR(SkelNode* d, SkelNode* s)
+{
+    cXformNode_ctor_void(d);
+    d->fC0 = s->fC0;
+    d->mD0 = s->mD0;
+    d->m110 = s->m110;
+    d->s150 = s->s150;
+    d->v180 = s->v180;
+    d->v190 = s->v190;
+    d->v1A0 = s->v1A0;
+    d->v1B0 = s->v1B0;
+    d->v1C0 = s->v1C0;
+    d->Set(s->Get());
+    return d;
+}
+static inline void merge_flush_func_003BAAB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003BAAB0 */

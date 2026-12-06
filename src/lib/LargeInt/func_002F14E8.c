@@ -3,11 +3,13 @@ extern void __assert(const char *, int, const char *);
 extern unsigned int lintGetBits(B *);
 extern int LargeInt_IsZero(B *);
 /* weak never-linked stub (section discarded at link): steers reorg's delay-slot liveness like retail */
-int __attribute__((weak, section(".dtors_drop"))) IsEven(B *p0) { return 0; }
+int __attribute__((weak, section(".dtors_drop"))) IsEven(void *p0) { return 0; }
 /* weak never-linked stub (section discarded at link): steers reorg's delay-slot liveness like retail */
-void __attribute__((weak, section(".dtors_drop"))) lintSetSmallValue(B *p0, int p1) { }
+void __attribute__((weak, section(".dtors_drop"))) lintSetSmallValue(void *p0, int p1) { }
+#ifndef LARGEINT_CORE_DEFINED /* the real lintGetBit precedes this when built in one unit */
 /* weak never-linked stub (section discarded at link): steers reorg's delay-slot liveness like retail */
 int __attribute__((weak, section(".dtors_drop"))) lintGetBit(B *p0, unsigned int p1) { return 0; }
+#endif
 extern void lintSetBit(B *, unsigned int);
 extern void lintIncrement(B *, int);
 extern void EMOD(B *, B *, B *, B *);

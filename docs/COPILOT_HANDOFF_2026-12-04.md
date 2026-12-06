@@ -1,5 +1,49 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging with rework (rm2)
+
+A full `merge_units.py --all --section-aware --lookahead 3` scan on 4b2aeb6a
+found no further automatic merges: every remaining multi-unit module stops on
+a blocker. The blockers break down as about 800 compile conflicts when units
+are concatenated, 265 "code differs", about 150 size differences, 115 section
+layouts without a unique retail anchor, and 38 link problems. Region-guarded
+modules (147), modules with open Korean functions (13) and region-manifest
+files (7) were excluded.
+
+This batch reworks modules whose only blockers were compile conflicts:
+
+- **Fixes:** unified prototypes, renamed clashing file-local struct tags,
+  removed duplicate externs and fixed macro-pasted declarations. The macros
+  are in `include/queue_two_member_msg.h` and `include/payload_message_clone.h`.
+- **Result:** units went 4,133 → 4,112.
+  - Fully merged: bone, interface, interface_element, vu1model, xform,
+    NetGeneratorCreate, VisionFxMan, hud_loading, hud_radar, humanIk, Loader,
+    mp_vibuf, gameSound_msg.
+  - Partly merged: main/collision 4→3, GameParticle 3→2, LargeInt 4→2,
+    vu0man 4→3.
+- **Deferred:**
+  - SFOGame/Source/main: cascading C++ clashes.
+  - AgentData: retail string order is the reverse of the unit order.
+  - NetCopyMsg: mixed compilers.
+  - collision_181260/270: mw vs mw38.
+  - vu0man: `do_assign` declared with 3 vs 4 arguments.
+  - LargeInt `func_002F14E8`: weak stub rejected by the standalone link.
+  - Not attempted: pickup_menu, libc, playerCamera, humanLadder, lights,
+    animtexman, Generator, targetManager, system, SFOLib collision,
+    NPCInfoObject.
+- **Naming round 11:** `func_00234110` is renamed `KeepInBox` (prototype ELF
+  `KeepInBox(const cBox&, const cBox*)` in the same slot).
+  `func_0025C650` → `cGrenade_RenderArc` is proposed but deferred, because it
+  appears in `config/SCKA_200.32/region_hunks.json`.
+
+Verification:
+
+- A clean US build gives SHA-256
+  `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+- On top of 87d47cd9, the PAL check gives 485 and the Korean check 711, with
+  0 carried-over losses.
+- Evidence: `build/agents/copilot_source_merge_20261204_goal/rm2/`.
+
 ## Final PAL and Korean matching batch (pal3)
 
 **441** PAL-different functions match the PAL build (up from 440) and **506**

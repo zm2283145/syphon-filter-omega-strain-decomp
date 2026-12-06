@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/vu1model: 10 files, 00376250-00377780
+ * Libs/SFOLib/Source/vu1model: 13 files, 00376250-00377920
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -65,7 +65,12 @@ extern char D_00543790[];
 extern Q6250 D_005381D0;
 extern int D_00538C64;
 extern char D_00538C68;
+#if 0 /* merge_units */
 extern TexMgr6250* g_TextureMgr;
+#endif /* merge_units */
+extern char g_TextureMgr []; /* merge_units */
+#define g_TextureMgr (*(TexMgr6250 **)&g_TextureMgr) /* merge_units */
+
 extern int D_005381C4;
 extern int D_005380F8;
 extern int D_00538170;
@@ -230,6 +235,7 @@ void cVU1Model_Render(Model6250* m, unsigned int flags, Mtx6250* xf)
         D_00538C68 = 1;
     }
 }
+#undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_00376250(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00376250 */
@@ -289,7 +295,12 @@ int cMemMan_Deallocate();
 struct E376930 { int x0; void* p; int x8; int xC; };
 struct S376930 { char pad[0xC]; E376930* arr; int count; };
 extern "C" {
+#if 0 /* merge_units */
 extern void* D_0053924C;
+#endif /* merge_units */
+extern char D_0053924C []; /* merge_units */
+#define D_0053924C (*(void **)&D_0053924C) /* merge_units */
+
 void cAnimTexMan_Remove(void* mgr, void* p);
 void cAnimTexture_dtor(void* p, int f);
 }
@@ -322,6 +333,7 @@ extern "C" void cVU1Model_FreeAnimTextures(S376930* s)
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00376930(void) {}
+#undef D_0053924C /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cVU1Model_FreeAnimTextures */
 
@@ -333,13 +345,19 @@ void *cMemMan_Allocate(int, int, char *, int);
 void *cScrollAnimTexture_ctor(void *, void *, void *, void *, int);
 void *cCellAnimTexture_ctor(void *, void *, void *, void *, int);
 void cAnimTexMan_Add(int, void *);
+#if 0 /* merge_units */
 extern char D_004BC170;
+#endif /* merge_units */
+extern char D_004BC170 []; /* merge_units */
+#define D_004BC170 (*(char*)&D_004BC170) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int D_0053924C;
 #endif /* merge_units */
 #define D_0053924C (*(int*)&D_0053924C) /* merge_units */
+
 
 
 
@@ -485,8 +503,9 @@ extern "C" void cVU1Model_BuildTex01Patchup(FxModel *m)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00376AD0(void) {}
+#undef D_004BC170 /* merge_units */
 #undef D_0053924C /* merge_units */
+static inline void merge_flush_func_00376AD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00376AD0 */
 
@@ -508,7 +527,7 @@ int cVU1Model_GetAnimTextures(S376FF0* o, int* out, int max)
     return n;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00376FF0(void) {}
+static inline void merge_flush_func_00376FF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00376FF0 */
 
@@ -644,6 +663,7 @@ extern TMU g_TextureMgr;
 #define g_TextureMgr (*(TMU*)&g_TextureMgr) /* merge_units */
 
 
+
 extern unsigned int D_00538080[];
 
 #define FIX(f, T) ((f) = (T)((int)self->memHead + (int)(f)))
@@ -709,14 +729,19 @@ static inline void merge_flush_func_00377270(void) {} /* merge_units */
 
 /* merge_units: begin func_00377570 */
 #pragma push /* merge_units */
+#define D_004BC170 (*(char*)&D_004BC170) /* merge_units */
 #pragma mpwc_relax on
 #if 0 /* merge_units */
 int Alloc_Lock();
 #endif /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((int)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 int EnableIntc();
 #endif /* merge_units */
+#define EnableIntc(a0) (EnableIntc((int)(a0))) /* merge_units */
+
 
 int cFileMan_EncodeFilename_charP_cFileManR();
 int cFileMan_EncodeFilename_charP_cFileIOP_bool();
@@ -733,6 +758,7 @@ extern int g_ProfileLockDepth;
 extern int g_TextureMgr;
 #endif /* merge_units */
 #define g_TextureMgr (*(int*)&g_TextureMgr) /* merge_units */
+
 
 
 typedef struct MdlDesc {
@@ -792,6 +818,9 @@ void cVU1Model_LoadTextures(Mdl* self, int arg1) {
         self->flags |= 0x200000;
     }
 }
+#undef D_004BC170 /* merge_units */
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
 #undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_00377570(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -809,11 +838,13 @@ extern char D_004BC170[];
 #endif /* merge_units */
 #define D_004BC170 ((char*)&D_004BC170) /* merge_units */
 
+
 extern char g_LightMgr[];
 #if 0 /* merge_units */
 extern void* g_TextureMgr;
 #endif /* merge_units */
 #define g_TextureMgr (*(void **)&g_TextureMgr) /* merge_units */
+
 
 void cLightMan_RemoveSceneLightRef(void* mgr, void* light, void* owner);
 void cTexMan_RemoveTexture(void* mgr, int id, int f);
@@ -822,9 +853,11 @@ void cVU1Model_FreeAnimTextures(M377780* m);
 #endif /* merge_units */
 #define cVU1Model_FreeAnimTextures(a0) (cVU1Model_FreeAnimTextures((S376930 *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 #endif /* merge_units */
+
 
 }
 static inline void Rel377780(void* p, int line)
@@ -863,3 +896,173 @@ extern "C" void cVU1Model_Unload(M377780* m)
 static inline void merge_flush_func_00377780(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00377780 */
+
+/* merge_units: begin func_00377920 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+typedef struct MatL { char pad[0x58]; int n; } MatL;
+typedef struct MeshL { int pad0; int count; int pad8; int mat; } MeshL;
+typedef struct LightL { int id; int pad; } LightL;
+typedef struct HdrL {
+    char pad0[0x10];
+    int nMesh;
+    char pad14[4];
+    int n18;
+    int nLight;
+    char pad20[0x1C];
+    float f3C;
+    char pad40[0xC];
+    float f4C;
+    MatL* mats;
+    MeshL* meshes;
+    LightL* lights;
+    LightL* p5C;
+    LightL* p60;
+    unsigned char loaded;
+} HdrL;
+typedef struct ModelL {
+    char* base;
+    HdrL* hdr;
+    char pad8[8];
+    int cnt;
+    int n14;
+    int tris;
+    char pad1C[0x10];
+    unsigned char ok;
+} ModelL;
+extern "C" {
+extern void cFileMan_Open(void* f);
+extern void cFileMan_Read_charPP_int(void* f, ModelL* m, int z);
+extern void cFileMan_Close(void* f);
+#if 0 /* merge_units */
+extern void cVU1Model_LoadTextures(ModelL* m, void* t);
+#endif /* merge_units */
+#define cVU1Model_LoadTextures(a0, a1) (cVU1Model_LoadTextures((Mdl *)(a0), (int)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cVU1Model_PatchMaterials(ModelL* m);
+#endif /* merge_units */
+#define cVU1Model_PatchMaterials(a0) (cVU1Model_PatchMaterials((Pt2_Model *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cVU1Model_PatchMeshes(ModelL* m);
+#endif /* merge_units */
+#define cVU1Model_PatchMeshes(a0) (cVU1Model_PatchMeshes((cVU1Model *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cVU1Model_PatchLights(ModelL* m);
+#endif /* merge_units */
+#define cVU1Model_PatchLights(a0) (cVU1Model_PatchLights((Model *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cVU1Model_BuildTex01Patchup(ModelL* m);
+#endif /* merge_units */
+#define cVU1Model_BuildTex01Patchup(a0) (cVU1Model_BuildTex01Patchup((FxModel *)(a0))) /* merge_units */
+
+extern void cLightMan_AddSceneLightRef(void* mgr, int id, ModelL* m, int i);
+}
+/* Relocates a freshly read model header in place, then counts triangles, binds textures,
+   registers lights and sizes the draw list. */
+extern "C" void cVU1Model_Load(ModelL* m, void* f, void* tex) {
+    cFileMan_Open(f);
+    cFileMan_Read_charPP_int(f, m, 0);
+    cFileMan_Close(f);
+    m->hdr = (HdrL*)m->base;
+    if (!m->hdr->loaded) {
+        m->hdr->mats = (MatL*)((int)m->base + (int)m->hdr->mats);
+        m->hdr->meshes = (MeshL*)((int)m->base + (int)m->hdr->meshes);
+        m->hdr->f3C = 1.0f;
+        m->hdr->f4C = 1.0f;
+        m->hdr->p5C = (LightL*)((int)m->base + (int)m->hdr->p5C);
+        m->hdr->p60 = (LightL*)((int)m->base + (int)m->hdr->p60);
+        m->n14 = (m->hdr->p60 - m->hdr->p5C) >> 1;
+    }
+    if (m->hdr->n18 == 0 || m->hdr->nMesh == 0) {
+        m->ok = 0;
+        return;
+    }
+    m->tris = 0;
+    for (int i = 0; i < m->hdr->nMesh; i++) {
+        m->tris += m->hdr->meshes[i].count * 2;
+    }
+    cVU1Model_LoadTextures(m, tex);
+    if (!m->hdr->loaded) {
+        cVU1Model_PatchMaterials(m);
+        cVU1Model_PatchMeshes(m);
+        cVU1Model_PatchLights(m);
+    }
+    for (int j = 0; j < m->hdr->nLight; j++) {
+        cLightMan_AddSceneLightRef(g_LightMgr, m->hdr->lights[j].id, m, j);
+    }
+    m->cnt = 0;
+    for (int i = 0; i < m->hdr->nMesh; i++) {
+        MeshL* me = &m->hdr->meshes[i];
+        int n = m->hdr->mats[me->mat].n;
+        if (n == 1) {
+            m->cnt++;
+        } else {
+            m->cnt += me->count * n;
+        }
+    }
+    cVU1Model_BuildTex01Patchup(m);
+    m->hdr->loaded = 1;
+}
+#undef cVU1Model_LoadTextures /* merge_units */
+#undef cVU1Model_PatchMaterials /* merge_units */
+#undef cVU1Model_PatchMeshes /* merge_units */
+#undef cVU1Model_PatchLights /* merge_units */
+#undef cVU1Model_BuildTex01Patchup /* merge_units */
+static inline void merge_flush_func_00377920(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00377920 */
+
+/* merge_units: begin func_00377BD0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "self_call_dtor.h"
+
+/* DEFINE_SELF_CALL_DTOR written out, with the model type cVU1Model_Unload is defined with */
+struct M377780;
+extern "C" void cVU1Model_Unload(M377780* m);
+extern "C" void* cVU1Model_dtor(void* self, short deleteFlag)
+{
+    if (self) {
+        cVU1Model_Unload((M377780*)self);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+static inline void merge_flush_func_00377BD0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00377BD0 */
+
+/* merge_units: begin func_00377C30 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "loose03_types.h"
+
+/* Rec377C30 constructor: zero all words, set the flag byte. */
+Rec377C30* cVU1Model_ctor(Rec377C30* self) {
+    self->unk[0] = 0;
+    self->unk[1] = 0;
+    self->unk[2] = 0;
+    self->unk[3] = 0;
+    self->unk[4] = 0;
+    self->unk[5] = 0;
+    self->unk[6] = 0;
+    self->unk[7] = 0;
+    self->unk[8] = 0;
+    self->unk[9] = 0;
+    self->unk[10] = 0;
+    self->unk2C = 1;
+    return self;
+}
+static inline void merge_flush_func_00377C30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00377C30 */

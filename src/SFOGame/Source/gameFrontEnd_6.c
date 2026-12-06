@@ -601,7 +601,7 @@ W3D0* GetMachine(void);
 
 void cUSBKeybd_SetKeyMode(void* p);
 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 struct PStrIG { int w; int l; char* d; };
 extern "C" {
 extern unsigned char D_pal_004929F0;
@@ -644,7 +644,7 @@ extern "C" void cGameFrontEnd_InitGui(Self3D0* self, unsigned char flag)
         PStr3D0 buf;
         Msg3D0 m1;
         Msg3D0 m2;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         if (D_pal_004929F0) {
             PStrIG t1;
             PStrIG t2;
@@ -752,6 +752,11 @@ extern "C" void cGameFrontEnd_InitGui(Self3D0* self, unsigned char flag)
         if (had) cDME_StopUpdateThread();
         Gui_Canvas()->Push(next, 0);
         if (go && !cDME_GetLobby()) {
+#if REGION_KOR
+            /* Korean: the front end is marked initialised before the lobby shutdown is sent */
+            self->b28 = 1;
+            self->b36 = flag;
+#endif
             cGameFrontEnd_SendLobbyShutdown(self);
             cDME_ActivateLobby(1);
             if (cDME_GetLobby()) {

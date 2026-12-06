@@ -195,7 +195,7 @@ void* cMemMan_Allocate(int, int, const char*, int);
 
 void nCallback_SetCallback(Ev_A130*);
 void Actor_FireRespawnTimer(Self_A130* self);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern void* D_pal_004F1BFC;
 void func_pal_0012EF90(void* t, unsigned char on, int ms);
 #endif
@@ -237,19 +237,19 @@ extern "C" void Actor_FireRespawnTimer(Self_A130* self)
             self->actor->b3269 = 0;
             {
                 AllocGuard g;
-                e = (Ev_A130*)cMemMan_Allocate(0, 0x14, D_0049ED88, REGION_SEL(0x3DC3, 0x3E00));
+                e = (Ev_A130*)cMemMan_Allocate(0, 0x14, D_0049ED88, REGION_KSEL(REGION_SEL(0x3DC3, 0x3E00), 0x3E16));
             }
             if (e)
                 InitEv(e, self->actor, 3000, 1);
             nCallback_SetCallback(e);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             func_pal_0012EF90(D_pal_004F1BFC, 0, 1000);
 #endif
         } else {
             Ev_A130* e;
             {
                 AllocGuard g;
-                e = (Ev_A130*)cMemMan_Allocate(0, 0x14, D_0049ED78, REGION_SEL(0x3DC7, 0x3E07));
+                e = (Ev_A130*)cMemMan_Allocate(0, 0x14, D_0049ED78, REGION_KSEL(REGION_SEL(0x3DC7, 0x3E07), 0x3E1D));
             }
             if (e)
                 InitEv(e, self->actor, 1000, 0);
@@ -263,7 +263,7 @@ extern "C" void Actor_FireRespawnTimer(Self_A130* self)
             Ev_A130* e;
             {
                 AllocGuard g;
-                e = (Ev_A130*)cMemMan_Allocate(0, 0x14, D_0049ED68, REGION_SEL(0x3DD2, 0x3E11));
+                e = (Ev_A130*)cMemMan_Allocate(0, 0x14, D_0049ED68, REGION_KSEL(REGION_SEL(0x3DD2, 0x3E11), 0x3E27));
             }
             if (e)
                 InitEv(e, self->actor, 1000, 1);

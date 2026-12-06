@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin message_454910 */
 #pragma push /* merge_units */
 /* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
@@ -49,23 +50,35 @@ extern "C" Obj* GuiWidget_FindChild_charP(Screen* self, const char* name);
 
 static inline Obj* AsPanel(Obj* obj)
 {
+#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): the cast is one conditional expression */
+    return (obj && obj->IsA(D_004AA640)) ? obj : 0;
+#else
     if (obj == 0 || !obj->IsA(D_004AA640))
         obj = 0;
     return obj;
+#endif
 }
 
 static inline Obj* AsIcon(Obj* obj)
 {
+#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): the cast is one conditional expression */
+    return (obj && obj->IsA(D_004AAE00)) ? obj : 0;
+#else
     if (obj == 0 || !obj->IsA(D_004AAE00))
         obj = 0;
     return obj;
+#endif
 }
 
 static inline Obj* AsList(Obj* obj)
 {
+#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): the cast is one conditional expression */
+    return (obj && obj->IsA(D_004C1D10)) ? obj : 0;
+#else
     if (obj == 0 || !obj->IsA(D_004C1D10))
         obj = 0;
     return obj;
+#endif
 }
 
 static inline void SetColor(Panel* panel, Color color)
@@ -87,6 +100,9 @@ extern "C" void GuiRadioLog_onAdd(Screen* self)
         self->panel->label = widget;
         if (widget)
             widget->flags &= ~0x80;
+#if REGION_KOR
+        *((unsigned char*)self->panel + 0xF0) = 1; /* Korean-only panel flag */
+#endif
     }
     self->list = AsList(GuiWidget_FindChild_charP(self, "sub_titles"));
 }

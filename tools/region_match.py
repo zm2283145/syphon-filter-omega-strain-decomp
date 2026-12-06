@@ -464,6 +464,17 @@ def region_compiler_overrides(serial):
     return _compiler_overrides[serial]
 
 
+_mwcc_paths = {}
+
+
+def mwcc_build_path(build):
+    """Path of mwccps2.exe of a CodeWarrior build, as some unit's command in build.ninja names it."""
+    if build not in _mwcc_paths:
+        m = re.search(r"(\S*%s[/\\]mwccps2\.exe)" % re.escape(build), (ROOT / "build.ninja").read_text(), re.I)
+        _mwcc_paths[build] = m.group(1) if m else None
+    return _mwcc_paths[build]
+
+
 def gcc_region_command(argv, unit, serial, out):
     """Direct compile command for an EE-GCC unit (US: compile_aligned.py OBJCOPY ALIGN OUT IN -- CC...).
 
@@ -510,6 +521,19 @@ def compile_unit(us, unit, serial, outdir):
     if any(a.endswith("compile_aligned.py") for a in argv) and "--" in argv:
         argv = gcc_region_command(argv, unit, serial, out)
         env = dict(os.environ, GLIBC_TUNABLES=GCC_GLIBC_TUNABLES)
+    elif region_compiler_overrides(serial).get(unit, {}).get("compiler", "").startswith("mwcps2-"):
+        # The region built this unit with another CodeWarrior build than the one the US unit is
+        # compiled with (per-unit US compilers are a matching choice; the region override names the
+        # build that reproduces the region's code). Flags stay those of the US unit.
+        ov = region_compiler_overrides(serial)[unit]
+        cc = next((i for i, a in enumerate(argv) if a.lower().endswith("mwccps2.exe")), None)
+        if cc is None:
+            return None, "no MWCC compiler in command"
+        exe = mwcc_build_path(ov["compiler"])
+        if not exe:
+            return None, f"compiler build {ov['compiler']} not found in build.ninja"
+        argv[cc] = exe
+        argv.insert(cc + 1, REGION_DEFINES[serial])
     elif region_compiler_overrides(serial).get(unit):
         # A unit the US build compiles with MWCC but the region built with EE-GCC
         # (an SDK function written for MWCC in the US tree): run the region compiler directly.

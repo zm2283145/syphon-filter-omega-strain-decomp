@@ -594,7 +594,7 @@ int n;
 int i;
     unsigned char st;
     GuiCommandCenter_UpdateBackground(self);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     /* PAL: the base class update runs last, after the highlight block (US: first, with an early return). */
     st = self->state;
     if (st == 1 || (unsigned int)(st - 3) <= 1 || st == 5) {
@@ -679,7 +679,7 @@ int i;
             }
         }
     }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     }
     GuiLobbyScreen_onAdvanceTime(self, dt);
 #endif

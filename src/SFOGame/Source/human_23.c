@@ -102,7 +102,7 @@ void ActionFlags_Clear(void* p);
 void cMan_UnDead(void* p);
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void nCallback_SetCallback(void* p);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern void* D_pal_004F1BFC;
 void func_pal_0012EF90(void* t, unsigned char on, int ms);
 #endif
@@ -214,7 +214,7 @@ extern "C" void Actor_Revive(Act_898F0* self)
                 self->s3584->b34 = 1;
             {
                 AllocGuard guard;
-                o = (Obj_898F0*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_SEL(0x3E38, 0x3E77));
+                o = (Obj_898F0*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_KSEL(REGION_SEL(0x3E38, 0x3E77), 0x3E8D));
             }
             if (o) {
                 o->vt = D_004D9DE0;
@@ -226,7 +226,7 @@ extern "C" void Actor_Revive(Act_898F0* self)
                 o->b10 = 0;
             }
             nCallback_SetCallback(o);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             func_pal_0012EF90(D_pal_004F1BFC, 1, 1000);
 #endif
             self->b3269 = 1;

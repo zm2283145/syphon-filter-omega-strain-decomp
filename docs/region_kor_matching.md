@@ -353,6 +353,35 @@ matches, but a data relocation target differs); `mismatch`.
     helper is called from `GuiTitleScreen_VerifyMemCard` (2), `FrontEnd_SetLoadingScreen`, `SaveAgentWidget_Prepare` and
     `SaveAgentWidget_SpaceCheck`, where the Korean code has the compiled shape.
 
+* **Round 12 (claude-kor-4): the unit compiler, memory-card messages, more PAL forms (628 -> 652).**
+  * **The "unfilled delay slot / aligned label" signature is the compiler build.** Korean is CodeWarrior b38 output
+    throughout. `tools/region_match.py` only mapped b50 to b38; units the US configuration compiles with
+    `mwcps2-3.0.3-020716` (`AgentData_9`, `GuiStartMenu_8`) were therefore compiled with 3.0.3 for Korean too, and 3.0.3
+    never emits the `nop` delay slot, the 8-byte aligned join label and the reloaded constant that b38 produces for a
+    small `if` block. `config/SCKA_200.32/compiler_overrides.json` may now name a CodeWarrior build for a unit
+    (`{"compiler": "mwcps2-3.0b38-030307"}`; flags stay those of the US unit). With b38: `Script_cAgentData__RegisterLevel_2`
+    and `Script_cAgentData__RegisterLevel` (Korean adds `if (bv != -1) bv += 0x78; if (cv != -1) cv += 0xF0;`, longer par
+    times) and `GuiRadioLog_onAdd` (Korean sets the panel byte 0xF0) match. US source that is tuned to 3.0.3 needs its b38
+    spelling under `#if REGION_KOR`: the declaration order of the argument slots and locals in the four other
+    `AgentData_9` script natives, and the widget cast written as one conditional expression
+    (`return (obj && obj->IsA(x)) ? obj : 0;`) in `GuiStartMenu_8`.
+  * **Memory-card messages through `KOR_002A55E0`.** `GuiTitleScreen_VerifyMemCard` builds each message as a `String`
+    (`ctor(&s, text ? text : "")`), lets the Korean-only helper `KOR_002A55E0(String*, int clusters)` fill in the space
+    marker (-1: computed there), and passes `c_str()`; the "checked" flag is set at the end, and the no-card message
+    additionally needs the flag or `force`. Configuration bytes sit 4 higher than in US (0x5A1/0x5A2, free clusters 0x5A8,
+    card slot 0x5AC): the same offsets finish `GuiSaveAgentWidget_Write`, `GuiAgentCreate_onMessage` and
+    `GuiOnlineOfflineSelect_SetOnlineState` on top of their PAL forms.
+  * **PAL forms.** `GuiCommandCenter_onAdvanceTime` (pal8 form), `GuiOnlineConnect_RetrieveServerNotices`,
+    `GuiOnlineConnect_IsRetryableError`, `Actor_Revive` and `Actor_FireRespawnTimer` (PAL form with Korean line numbers,
+    +0x16), `cElevatorGOBJ_ctor` (PAL form plus the embedded-vector accessor of round 10 with a block-scope counter).
+  * **GuiOnlineOfflineSelect.** Korean keeps a connection state at `self+0x10`: `onInput` only reacts in state 0;
+    `onAdvanceTime` (state 2) clears `KOR_00541158`, switches the front end online and opens `GuiOnlineConnect`
+    (state 3); `onWake` (state 1) pumps the front end until pending boxes are gone (`KOR_002A8DF0`), asks
+    `MC_ALERT`/`NET_RECONNECT` (answer id 0x15B3), pumps until answered and goes to state 2 or 0. `onAdd` and the
+    constructor keep their existing Korean forms (widening every PAL guard of the file loses the constructor).
+  * **Tools (workspace).** `allon.py` widens all PAL guards per merge block and lists functions that then match or change
+    size; `qd.py` is a fast compiled-vs-Korean instruction diff; `cscan.py` compiles a variant with every CodeWarrior build.
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
@@ -399,7 +428,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-628 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+652 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

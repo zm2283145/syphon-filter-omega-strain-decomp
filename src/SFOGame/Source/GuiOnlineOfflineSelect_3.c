@@ -15,7 +15,7 @@
 /* Play a sound on a matching event. */
 extern "C" { char D_004AAED8[] = "GuiTitleScreen"; }
 extern "C" { char D_004AAEE8[] = "titlescr"; }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: the select screen has a second (online/offline) page; back returns to the first. */
 struct Ctl_002A05B0;
 struct Ui_002A05B0;
@@ -30,6 +30,8 @@ typedef struct Self_pal_OOS {
     int state58;
     unsigned char b5C;
     unsigned char b5D;
+    unsigned char b5E; /* Korean: reconnect prompt open */
+    unsigned char b5F; /* Korean: reconnect prompt answer */
 } Self_pal_OOS;
 extern "C" void GuiOnlineOfflineSelect_SetMode(Self_pal_OOS* self, int mode);
 extern "C" void GuiCanvas_SetFocus(Ui_002A05B0* ui, void* w);
@@ -38,7 +40,11 @@ extern "C" char D_pal_004B2298[]; /* "titlescr" */
 extern "C" bool GuiOnlineOfflineSelect_onInput(Self_pal_OOS* self, EvtSndEvent* e)
 {
     bool b = e->type == 1 && e->sub == 0 && e->id == 0x10 && e->arg6 == 0;
-    if (b) {
+    if (b
+#if REGION_KOR
+        && *(int*)((char*)self + 0x10) == 0 /* Korean: only in state 0 */
+#endif
+        ) {
         if (self->state58 == 0) {
             int s = GuiManager_OpenGui(Gui_Manager(), D_pal_004B2288, D_pal_004B2298);
             GuiCanvas_Transition(Gui_Canvas(), self, s);
@@ -173,9 +179,13 @@ struct Hnd_002A05B0 {
     virtual void* Make(Ctl_002A05B0* w, int a);
 };
 struct Ctl_002A05B0 { char pad[0x14]; unsigned short flags; char pad16[0xE]; Hnd_002A05B0* h; };
+#if REGION_KOR
+struct Self_002A05B0 { char pad[0x10]; int state10; char pad14[0xC]; Ctl_002A05B0* p20; }; /* Korean: connection state at 0x10 */
+#else
 struct Self_002A05B0 { char pad[0x20]; Ctl_002A05B0* p20; };
+#endif
 struct Mgr_002A05B0 { char pad[0x31]; unsigned char b31; };
-struct G_002A05B0 { char pad[0x59D]; unsigned char b59D; };
+struct G_002A05B0 { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; };
 struct Ui_002A05B0 { char pad[0x20]; Ctl_002A05B0* p20; };
 
 extern "C" {
@@ -204,8 +214,8 @@ static inline void SetHidden_002A05B0(Ctl_002A05B0* w, bool h)
     else
         w->flags &= ~4;
 }
-#if REGION_PAL
-struct G_pal_002A05B0 { char pad[0x59D]; unsigned char b59D; unsigned char b59E; };
+#if REGION_PAL || REGION_KOR
+struct G_pal_002A05B0 { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; unsigned char b59E; };
 static inline G_pal_002A05B0* const& Card_pal_OOS() { return *(G_pal_002A05B0**)&g_MemCard; }
 static inline bool CardReady_pal_OOS() { return Card_pal_OOS()->b59E && Card_pal_OOS()->b59D; }
 static inline bool CardReady2_pal_OOS()
@@ -243,11 +253,26 @@ static inline void Refresh_pal_OOS(Self_pal_OOS* self)
     }
 }
 #endif
+#if REGION_KOR
+/* Korean: connection state at self+0x10 (2: leave for the online connect screen) */
+extern "C" unsigned char KOR_00541158;
+#endif
 extern "C" void GuiOnlineOfflineSelect_onAdvanceTime(Self_002A05B0* self)
 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     GuiWidget_onAdvanceTime(self);
     Refresh_pal_OOS((Self_pal_OOS*)self);
+#if REGION_KOR
+    if (self->state10 == 2) {
+        int w;
+        KOR_00541158 = 0;
+        FrontEnd_SetOnlineMode((Game*)D_004FFC04, 1);
+        *((unsigned char*)D_004FFC04 + 0x32) = 0;
+        w = (int)GuiManager_OpenGui(Gui_Manager(), (char*)"GuiOnlineConnect", (char*)"ONLINECN");
+        GuiCanvas_Transition(Gui_Canvas(), self, w);
+        self->state10 = 3;
+    }
+#endif
 #else
     Ctl_002A05B0* w;
     GuiWidget_onAdvanceTime(self);
@@ -281,9 +306,13 @@ struct Hnd_002A06C0 {
     virtual void* Make(Ctl_002A06C0* w, int a);
 };
 struct Ctl_002A06C0 { char pad[0x14]; unsigned short flags; char pad16[0xE]; Hnd_002A06C0* h; };
+#if REGION_KOR
+struct Self_002A06C0 { char pad[0x10]; int state10; char pad14[0xC]; Ctl_002A06C0* p20; char pad24[0x24]; unsigned char b48; }; /* Korean: connection state at 0x10 */
+#else
 struct Self_002A06C0 { char pad[0x20]; Ctl_002A06C0* p20; char pad24[0x24]; unsigned char b48; };
+#endif
 struct Mgr_002A06C0 { char pad[0x31]; unsigned char b31; };
-struct G_002A06C0 { char pad[0x59D]; unsigned char b59D; };
+struct G_002A06C0 { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; };
 struct Ui_002A06C0 { char pad[0x20]; Ctl_002A06C0* p20; };
 
 extern "C" {
@@ -327,9 +356,23 @@ static inline void SetHidden_002A06C0(Ctl_002A06C0* w, bool h)
         w->flags &= ~4;
 }
 
+#if REGION_KOR
+/* Korean: after a lost connection (state 1) the screen asks whether to reconnect and pumps the front end until answered */
+extern "C" {
+extern unsigned char KOR_005446D8;
+extern char D_0055A300[];
+int KOR_002A8DF0(void* fe);
+void cJoystick_Poll(void* p);
+void cGameFrontEnd_NextFrame(void* p);
+void cGameFrontEnd_Render(void* p);
+int cGameFrontEnd_PopMessageBox(void* fe, int id);
+int cGameFrontEnd_PushMessageBox(void* fe, int kind, char* a, char* b, void* owner, int flag, int x);
+char* nGlobalization_GetString_charP(char* key);
+}
+#endif
 extern "C" void GuiOnlineOfflineSelect_onWake(Self_002A06C0* self)
 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     Self_pal_OOS* s = (Self_pal_OOS*)self;
     GuiWidget_onWake(self);
     GuiOnlineOfflineSelect_SetMode(s, 0);
@@ -338,6 +381,37 @@ extern "C" void GuiOnlineOfflineSelect_onWake(Self_002A06C0* self)
     if (s->w50)
         SetHidden_002A05B0(s->w50, !D_0051EEA8);
     Refresh_pal_OOS(s);
+#if REGION_KOR
+    if (self->state10 == 1) {
+        s->b5E = 1;
+        s->b5F = 0;
+        while (KOR_002A8DF0(D_004FFC04)) {
+            cJoystick_Poll(D_0055A300);
+            cGameFrontEnd_NextFrame(D_004FFC04);
+            cGameFrontEnd_Render(D_004FFC04);
+        }
+        while (cGameFrontEnd_PopMessageBox(D_004FFC04, -1)) {
+        }
+        {
+            void* ui = D_004FFC04;
+            char* t = nGlobalization_GetString_charP("MC_ALERT");
+            cGameFrontEnd_PushMessageBox(ui, 4, t, nGlobalization_GetString_charP("NET_RECONNECT"), self, 0x15B3, 0);
+        }
+        while (s->b5E) {
+            cJoystick_Poll(D_0055A300);
+            cGameFrontEnd_NextFrame(D_004FFC04);
+            cGameFrontEnd_Render(D_004FFC04);
+        }
+        KOR_005446D8 = s->b5F;
+        if (KOR_005446D8)
+            self->state10 = 2;
+        else
+            self->state10 = 0;
+    } else {
+        KOR_005446D8 = 0;
+        self->state10 = 0;
+    }
+#endif
 #else
     Ctl_002A06C0* w;
     GuiWidget_onWake(self);
@@ -381,7 +455,7 @@ struct Hnd_002A0860 {
 struct Ctl_002A0860 { char pad[0x14]; unsigned short flags; char pad16[0xE]; Hnd_002A0860* h; };
 struct Self_002A0860 { char pad[0x20]; Ctl_002A0860* p20; };
 struct Mgr_002A0860 { char pad[0x31]; unsigned char b31; };
-struct G_002A0860 { char pad[0x59D]; unsigned char b59D; };
+struct G_002A0860 { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; };
 struct Ui_002A0860 { char pad[0x20]; Ctl_002A0860* p20; };
 
 extern "C" {
@@ -426,7 +500,7 @@ static inline void SetHidden_002A0860(Ctl_002A0860* w, bool h)
 }
 extern "C" void GuiOnlineOfflineSelect_SetOnlineState(Self_002A0860* self)
 {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     Refresh_pal_OOS((Self_pal_OOS*)self);
 #else
     Ctl_002A0860* w;
@@ -446,7 +520,7 @@ extern "C" void GuiOnlineOfflineSelect_SetOnlineState(Self_002A0860* self)
     }
 #endif
 }
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern "C" {
 extern char D_pal_004B22A8[];
 extern char D_pal_004B22B8[];

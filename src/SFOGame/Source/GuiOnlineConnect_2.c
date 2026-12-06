@@ -2313,7 +2313,7 @@ static inline void merge_flush_func_0029F340(void) {} /* merge_units */
 
 /* merge_units: begin GuiOnlineConnect_IsRetryableError */
 #pragma push /* merge_units */
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL-only: is lobby list slot i present with a non-negative id? */
 int func_pal_0029FFB0(void* o, int i)
 {
@@ -2321,7 +2321,7 @@ int func_pal_0029FFB0(void* o, int i)
     return e && *(int*)(e + 0xC) >= 0;
 }
 #endif
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL-only out-of-line copies of the DNAS error table helpers. */
 int func_pal_002A1D10(void)
 {
@@ -2342,7 +2342,7 @@ DnasErr_0029F340* func_pal_002A1D80(void)
 #endif
 /* True unless code is -701 or -703. */
 int GuiOnlineConnect_IsRetryableError(int code) {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     return !((unsigned int)(code + 703) < 3);
 #else
     return code != -701 && code != -703;

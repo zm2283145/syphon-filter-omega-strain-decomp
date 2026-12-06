@@ -337,6 +337,10 @@ struct Act_215700 {
 };
 struct Vec_215700 { int f0; int count; void** data; unsigned char flag; char pad[3]; };
 struct Coll_215700 { char pad[0xE4]; Act_215700* snd; };
+#if REGION_KOR
+/* Korean build: the element array is read through an accessor of the embedded vector */
+static inline void**& VecData_215700(Vec_215700* v) { return v->data; }
+#endif
 struct State_215700 { int f0; int f4; char pad8[4]; unsigned char bC; char padD[0x13]; int f20; int f24; int f28; int f2C; };
 struct Reader_215700 { int version; int a, b; char* cur; };
 struct Lift_215700 {
@@ -382,7 +386,7 @@ void* cMemMan_Allocate(int heap, int size, char* file, int line);
 void cSndFx_SetSndFx(void* act, int kind, char* name, void* owner, int b);
 void std_vector_pod_int_resize(void* v, int n, const void* fill);
 Coll_215700* nGobjManager_LookupGOBJ_int_int(int a, int b);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 char* nGlobalization_GetString_charP(const char* tag);
 extern char D_pal_004AB7E0[]; /* "Elev_Floor%d" */
 #endif
@@ -482,7 +486,7 @@ extern "C" Lift_215700* cElevatorGOBJ_ctor(Lift_215700* self, int a, Reader_2157
                             NetFreeObject(func_00211DA0());
                         } else {
                             AllocGuard g;
-                            cMemMan_Deallocate(0, q, D_004A4550, REGION_SEL(0xB83, 0xB87));
+                            cMemMan_Deallocate(0, q, D_004A4550, REGION_KSEL(REGION_SEL(0xB83, 0xB87), 0xB87));
                         }
                         self->prev = 0;
                     }
@@ -513,12 +517,16 @@ extern "C" Lift_215700* cElevatorGOBJ_ctor(Lift_215700* self, int a, Reader_2157
         c->snd = p;
     }
     std_vector_pod_int_resize(&self->ints, self->count, &D_0048A9C0);
+#if REGION_KOR
+    { int k; for (k = 0; k < self->ints.count; k++) VecData_215700(&self->ints)[k] = 0; }
+#else
     for (i = 0; i < self->ints.count; i++) self->ints.data[i] = 0;
+#endif
     z2 = 0;
     std_vector_pod_int_resize(&self->names, self->count, &z2);
     for (j = 0; j < self->names.count; j++) {
-        sprintf(buf, REGION_SEL(D_004A4620, D_pal_004AB7E0), j + 1);
-#if REGION_PAL
+        sprintf(buf, REGION_KSEL(REGION_SEL(D_004A4620, D_pal_004AB7E0), D_pal_004AB7E0), j + 1);
+#if REGION_PAL || REGION_KOR
         if (nGlobalization_GetString_charP(buf)) {
             void* m;
             void** slot = &self->names.data[j];

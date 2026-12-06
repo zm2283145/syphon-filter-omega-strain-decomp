@@ -10,8 +10,8 @@
 #pragma cplusplus on
 #include "types.h"
 
-struct NetImpl_441780 { char pad[0x59D]; unsigned char f59D; unsigned char f59E; char pad59F[5]; int f5A4;
-#if REGION_PAL
+struct NetImpl_441780 { char pad[REGION_KSEL(0x59D, 0x5A1)] /* Korean: the card state bytes sit 4 higher */; unsigned char f59D; unsigned char f59E; char pad59F[5]; int f5A4;
+#if REGION_PAL || REGION_KOR
     int f5A8;
 #endif
 };
@@ -61,7 +61,17 @@ void Libc_Strcpy(char*, const char*);
 
 static inline int ShowMsg(int mgr, int type, char* t, char* msg, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), msg, cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
 
-#if REGION_PAL
+#if REGION_KOR
+/* Korean: memory-card messages are Strings whose space marker KOR_002A55E0 fills in */
+struct KStr_441780 { char b[0x10]; };
+extern "C" {
+void std_basic_string_char_char_traits_char_ctor_charP(KStr_441780* s, const char* t);
+char* std_basic_string_char_char_traits_char_c_str(KStr_441780* s);
+void String_Dtor(KStr_441780* s, int f);
+void KOR_002A55E0(KStr_441780* s, int n);
+}
+#endif
+#if REGION_PAL || REGION_KOR
 extern "C" {
 extern char D_004C0448[];
 extern unsigned char D_004FFBB8;
@@ -94,15 +104,30 @@ extern "C" int SaveAgentWidget_SpaceCheck(Obj_441780* self)
         return 0;
     }
     if (lim < have) {
+#if !REGION_KOR
         char num[8];
         char msg[0x108];
         char* fmt;
         char* p;
         int n;
+#endif
         if (self->mode == 2 && !D_004FFBB8) {
             ((NetCb_441780*)net)->cb = 0;
             ((VObj_441780*)self)->Close(0);
         } else {
+#if REGION_KOR
+        KStr_441780 str;
+        { char* q = nGlobalization_GetString_charP(D_004C04C8); KStr_441780* ps = &str; std_basic_string_char_char_traits_char_ctor_charP(ps, q ? q : ""); }
+        KOR_002A55E0(&str, have);
+        D_pal_004F1C30 = net->impl->f5A8;
+        cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+        {
+            char* t = std_basic_string_char_char_traits_char_c_str(&str);
+            int ui = D_004FFC04;
+            self->dlg = cGameFrontEnd_PushMessageBox(ui, 2, nGlobalization_GetString_charP(D_004C0448), t, self, 7, 0);
+        }
+        String_Dtor(&str, 0);
+#else
         sprintf(num, D_004C04C0, have);
         fmt = nGlobalization_GetString_charP(D_004C04C8);
         p = strstr(fmt, D_004C04D8);
@@ -118,6 +143,7 @@ extern "C" int SaveAgentWidget_SpaceCheck(Obj_441780* self)
         D_pal_004F1C30 = net->impl->f5A8;
         cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
         self->dlg = ShowMsg(D_004FFC04, 2, D_004C0448, msg, self, 7);
+#endif
         }
         return 0;
     }
@@ -175,7 +201,7 @@ static inline void merge_flush_GuiSaveAgentWidget_441780(void) {} /* merge_units
 
 /* merge_units: begin GuiSaveAgentWidget_441960 */
 #pragma push /* merge_units */
-typedef struct G441 { char pad[0x59D]; unsigned char b59d; unsigned char b59e; } G441;
+typedef struct G441 { char pad[REGION_KSEL(0x59D, 0x5A1)] /* Korean: the card state bytes sit 4 higher */; unsigned char b59d; unsigned char b59e; } G441;
 typedef struct O441 { char pad[0x48]; int f48; } O441;
 #if 0 /* merge_units */
 extern G441* g_MemCard;
@@ -198,7 +224,7 @@ extern int cGameFrontEnd_PushMessageBox(int, int, char*, char*, O441*, int REGIO
 #define cGameFrontEnd_PushMessageBox(a0, a1, a2, a3, a4, a5) (cGameFrontEnd_PushMessageBox((a0), (a1), (a2), (a3), (void *)(a4), (a5) REGION_PAL_ARG(0) REGION_KARG(0))) /* merge_units */
 
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 #pragma push
 #pragma cplusplus on
 extern "C" {
@@ -283,7 +309,7 @@ static inline void merge_flush_GuiSaveAgentWidget_441960(void) {} /* merge_units
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-struct NetImpl_441A10 { char pad[0x59D]; unsigned char f59D; char pad59E[0xA]; int f5A8; };
+struct NetImpl_441A10 { char pad[REGION_KSEL(0x59D, 0x5A1)] /* Korean: the card state bytes sit 4 higher */; unsigned char f59D; char pad59E[0xA]; int f5A8; };
 struct Net_441A10 { NetImpl_441A10* impl; int f4; void* cb; };
 
 struct Obj_441A10 {
@@ -330,12 +356,12 @@ void SaveCallback(void);
 
 static inline int ShowDlg(int mgr, int type, char* t, char* m, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(m), cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern "C" int D_pal_004F1C30;
 extern "C" void func_pal_00371590(Obj_441A10*);
 #endif
 extern "C" void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self)
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 {
     Net_441A10* net = &g_MemCard;
     int present;
@@ -358,10 +384,26 @@ extern "C" void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self)
             self->dlg = ShowDlg(D_004FFC04, 2, D_004C0448, D_004C04F0, self, 10);
             return;
         }
+#if REGION_KOR
+        {
+            /* Korean: the "no card" text is a String whose space marker KOR_002A55E0 fills in */
+            char* m = self->mode ? D_004C0500 : D_004C0510;
+            KStr_441780 str;
+            { char* q = nGlobalization_GetString_charP(m); KStr_441780* ps = &str; std_basic_string_char_char_traits_char_ctor_charP(ps, q ? q : ""); }
+            KOR_002A55E0(&str, -1);
+            {
+                char* t = std_basic_string_char_char_traits_char_c_str(&str);
+                int ui = D_004FFC04;
+                self->dlg = cGameFrontEnd_PushMessageBox(ui, 5, nGlobalization_GetString_charP(D_004C0448), t, self, 3, 0);
+            }
+            String_Dtor(&str, 0);
+        }
+#else
         {
             char* m = self->mode ? D_004C0500 : D_004C0510;
             self->dlg = ShowDlg(D_004FFC04, 5, D_004C0448, m, self, 3);
         }
+#endif
         return;
     }
     changed = g_MemCard.impl->f5A8 != D_pal_004F1C30;
@@ -469,7 +511,7 @@ static inline void merge_flush_GuiSaveAgentWidget_441C20(void) {} /* merge_units
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-struct NetImpl_441CA0 { char pad[0x59D]; unsigned char f59D; unsigned char f59E; unsigned char f59F; char pad5A0[8]; int f5A8; };
+struct NetImpl_441CA0 { char pad[REGION_KSEL(0x59D, 0x5A1)] /* Korean: the card state bytes sit 4 higher */; unsigned char f59D; unsigned char f59E; unsigned char f59F; char pad5A0[8]; int f5A8; };
 struct Net_441CA0 { NetImpl_441CA0* impl; int f4; int cb; };
 
 struct Obj_441CA0 {
@@ -507,7 +549,7 @@ void cMemCard_FullCheck(Net_441CA0*);
 #define cMemCard_FullCheck(a0) (cMemCard_FullCheck((void *)(a0))) /* merge_units */
 
 int cMemCard_Format(Net_441CA0*);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 int cMemCard_MakeGameDir(Net_441CA0*, void*, int);
 void* func_pal_00378880(int);
 extern int D_pal_004F1DA4;
@@ -520,7 +562,7 @@ int SaveAgentWidget_FindSlotFile(int, const char*, char*);
 #define SaveAgentWidget_FindSlotFile(a0, a1, a2) (SaveAgentWidget_FindSlotFile((a0), (const char *)(a1), (a2))) /* merge_units */
 
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 #define GuiSaveAgentWidget_Write(a0) (GuiSaveAgentWidget_Write((void *)(a0)))
 #else
 void GuiSaveAgentWidget_Write(Obj_441CA0*);
@@ -543,7 +585,7 @@ int GuiWidget_onMessage(void*, void*, int, int, void*);
 static inline int Open1(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, t, nGlobalization_GetString_charP(key), cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
 static inline int Open2(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(key), cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 /* PAL: the card-change latches (D_pal_004F1C30 / D_pal_004F1C34), the game directory with the options
  * record as its first file, a "continue without saving" question (MC_CONTNOSAVE) and event 4 (create
  * directory confirmed, see StartChecks). */
@@ -888,6 +930,9 @@ void Libc_Strcpy(char* d, const char* s);
 
 
 }
+#if REGION_KOR
+extern "C" unsigned int strlen(const char* s);
+#endif
 extern "C" int SaveAgentWidget_FindSlotFile(int slot, const char* want, char* out)
 {
     Vec_4422D0 v;
@@ -898,7 +943,13 @@ extern "C" int SaveAgentWidget_FindSlotFile(int slot, const char* want, char* ou
     v.owns = 1;
     cMemCard_GetFilenames(&g_MemCard, &v);
     for (i = 0; i < v.Size(); i++) {
+#if REGION_KOR
+        /* Korean: the LAST character of the file name must be a digit */
+        char* p = v.data[i];
+        if (!strchr(p, '.') && ((D_00499C70 + 1)[p[strlen(p) - 1]] & 4) &&
+#else
         if (!strchr(v.data[i], '.') && ((D_00499C70 + 1)[**std_vector_charPtr_opIndex_uint_2(&v, i)] & 4) &&
+#endif
             AgentFile_DecodeName((unsigned char*)v.data[i], name, &digit, 0x10)) {
             if ((!want || strcmp(name, want)) && slot == digit) {
                 if (out) Libc_Strcpy(out, v.data[i]);

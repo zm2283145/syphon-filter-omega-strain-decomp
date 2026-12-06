@@ -331,7 +331,7 @@ static inline void merge_flush_GuiOnlineConnect_29CBB0(void) {} /* merge_units *
 
 /* merge_units: begin GuiOnlineConnect_29D020 */
 #pragma push /* merge_units */
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 #pragma cplusplus on
 extern "C" unsigned char D_pal_0057D638;
 struct Busy_0029D020 {
@@ -340,7 +340,7 @@ struct Busy_0029D020 {
 };
 extern "C" {
 #endif
-typedef struct Self { char pad[REGION_SEL(0x120, 0x138)]; int handle; } Self;
+typedef struct Self { char pad[REGION_KSEL(REGION_SEL(0x120, 0x138), 0x138)]; int handle; } Self;
 #if 0 /* merge_units */
 extern void* D_004FFC04;
 #endif /* merge_units */
@@ -354,7 +354,7 @@ extern void* cDME_GetLobby(Self*);
 void* cDME_GetLobby(...); /* merge_units */
 #define cDME_GetLobby(a0) (cDME_GetLobby((Self *)(a0))) /* merge_units */
 
-extern void GuiOnlineConnect_Back(Self*, int REGION_PAL_ARG(int));
+extern void GuiOnlineConnect_Back(Self*, int REGION_PAL_ARG(int) REGION_KARG(int));
 #if 0 /* merge_units */
 extern int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int);
 #endif /* merge_units */
@@ -365,7 +365,7 @@ extern int GuiLobbyScreen_GetLobbyString(Self*, int, int, int, int, int);
 extern int cGameFrontEnd_PushMessageBox(void*, int, char*, int, int, int REGION_PAL_ARG(int) REGION_KARG(int));
 extern void cGameFrontEnd_PopMessageBox(void*, int);
 extern void cGameFrontEnd_LobbyStartAccountScreen(void*);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern int SFOLobby_GetAnnouncements(void*);
 extern int SFOLobby_GetUsagePolicy(void*);
 extern int SFOLobby_GetPrivacyPolicy(void*);
@@ -382,14 +382,14 @@ int GuiOnlineConnect_RetrieveServerNotices(Self* self)
     void* g;
     int h;
     if (r == 0) {
-        GuiOnlineConnect_Back(self, REGION_SEL(1, 2) REGION_PAL_ARG(0));
+        GuiOnlineConnect_Back(self, REGION_KSEL(REGION_SEL(1, 2), 2) REGION_PAL_ARG(0) REGION_KARG(0));
         return 0;
     }
     g = D_004FFC04;
     h = cGameFrontEnd_PushMessageBox(g, 0, D_004AABF0, GuiLobbyScreen_GetLobbyString(self, 0xD, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     if (self->handle != -1) cGameFrontEnd_PopMessageBox(D_004FFC04, self->handle);
     cGameFrontEnd_LobbyStartAccountScreen(D_004FFC04);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
     if (!SFOLobby_GetAnnouncements(r) || !SFOLobby_GetUsagePolicy(r) || !SFOLobby_GetPrivacyPolicy(r)) {
         Busy_0029D020 busy;
         FrontEnd_StartSplashThread(D_004FFC04);
@@ -408,7 +408,7 @@ int GuiOnlineConnect_RetrieveServerNotices(Self* self)
 #undef D_004FFC04 /* merge_units */
 #undef cDME_GetLobby /* merge_units */
 #undef GuiLobbyScreen_GetLobbyString /* merge_units */
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 }
 #endif
 static inline void merge_flush_GuiOnlineConnect_29D020(void) {} /* merge_units */

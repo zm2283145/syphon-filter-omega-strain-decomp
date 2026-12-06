@@ -323,7 +323,7 @@ extern "C" {
 extern char D_004A7520[];
 extern unsigned char D_004FFBB8;
 extern int g_CardSlotId;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern int D_pal_004F1C30;
 #endif
 #if 0 /* merge_units */
@@ -423,8 +423,8 @@ extern "C" int GuiAgentCreate_onMessage(Self_0028BBE0* self, Src_0028BBE0* w, in
             void* pg;
             D_004FFBB8 = 0;
             g_CardSlotId = -1;
-#if REGION_PAL
-            D_pal_004F1C30 = *(int*)((char*)g_MemCard.cfg + 0x5A8);
+#if REGION_PAL || REGION_KOR
+            D_pal_004F1C30 = *(int*)((char*)g_MemCard.cfg + REGION_KSEL(0x5A8, 0x5AC));
 #endif
             cAgentData_Create(cGameSystem_GetAgentData(g_Game, -1), 0, 1);
             if (D_004FFC04->b2E)

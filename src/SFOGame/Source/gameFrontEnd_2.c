@@ -569,7 +569,7 @@ void sfo_free(void* p); /* merge_units */
 extern int cGameFrontEnd_LobbyStatsCallback();
 
 typedef struct Ids {
-    int v[REGION_SEL(10, 8)];
+    int v[REGION_KSEL(REGION_SEL(10, 8), 8)];
 } Ids;
 
 typedef struct Info {
@@ -586,7 +586,7 @@ extern char D_004ACFA8[];
 extern int g_OnlineMissionTable[];
 extern unsigned char D_0051EEA8;
 
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 typedef struct Ids2 { int v[2]; } Ids2;
 typedef struct StrCA710 { int a[4]; } StrCA710;
 typedef struct Self2ED { char pad[0x2ED]; unsigned char b2ED; } Self2ED;
@@ -694,6 +694,9 @@ int cGameFrontEnd_LobbyCreate(Self2ED* self)
         case 4: lang = 7; break;
         case 5: lang = 6; break;
         case 6: lang = 3; break;
+#if REGION_KOR
+        case 7: lang = 4; break; /* Korean */
+#endif
         default: lang = 1; break;
         }
         *(int*)(o + 0x26A4) = lang;

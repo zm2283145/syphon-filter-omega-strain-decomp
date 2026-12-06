@@ -42,7 +42,7 @@ void std_basic_string_char_char_traits_char_assign_basicstringR(void* d, const v
 void* String_Dtor(void* s, short f);
 char* std_basic_string_char_char_traits_char_c_str(void* s);
 void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self);
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 char* nGlobalization_GetString_charP(const char* tag);
 #endif
 }
@@ -56,6 +56,9 @@ struct Str_3D0C0 {
     __declspec(weak) __declspec(DROPDTOR) ~Str_3D0C0() { String_Dtor(this, 0); }
     Str_3D0C0& operator=(const Str_3D0C0& o) { std_basic_string_char_char_traits_char_assign_basicstringR(this, &o); return *this; }
 };
+#if REGION_KOR
+struct KScr_3D0C0 { char pad[0x10]; int state10; };
+#endif
 void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self)
 {
     if (D_00532FE8) {
@@ -72,7 +75,7 @@ void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self)
                 if (D_00532DD0[0]) text = Str_3D0C0(D_00532DD0);
                 else text = Str_3D0C0(GuiLobbyScreen_GetLobbyString(self, 0x85, 0, 0, 0, 0));
             } else {
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
                 title = Str_3D0C0(nGlobalization_GetString_charP("NET_ERROR"));
 #endif
                 text = Str_3D0C0(GuiLobbyScreen_GetLobbyString(self, 0x86, 0, 0, 0, 0));
@@ -84,6 +87,11 @@ void GuiLobbyScreen_ReturnToOnlineOfflineSelect(void* self)
             }
             {
                 void* scr = GuiManager_OpenGui(Gui_Manager(), D_004B9B80, D_004B9B98);
+#if REGION_KOR
+                /* Korean: the online/offline select screen starts in state 1 (connection lost: ask to reconnect) */
+                if (scr)
+                    ((KScr_3D0C0*)scr)->state10 = 1;
+#endif
                 Gui_Canvas()->Show(scr, 0);
             }
             D_00532FE8 = 0;

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0032EB90 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -21,6 +22,17 @@ extern int cArray_tRankInfo_PushBackActual(Vec36* registry, Elem36* item);
 int Script_cAgentData__RegisterRank_3(AgentScriptArg* args)
 {
     Rank r;
+#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): slots/registers follow the reverse declaration order */
+    int p0[1];
+    int p1[1];
+    int p2[1];
+    int p3[1];
+    int a3;
+    int a1;
+    int a0;
+    int req;
+    int a2;
+#else
     int p3[1];
     int p2[1];
     int p1[1];
@@ -30,6 +42,7 @@ int Script_cAgentData__RegisterRank_3(AgentScriptArg* args)
     int a0;
     int a1;
     int a2;
+#endif
     p3[0] = args[3].i;
     a3 = *(int*)p3;
     p2[0] = args[2].i;
@@ -61,8 +74,13 @@ typedef struct RankRec {
 /* Script native: cAgentData._RegisterRank(a0, a1, weapon). */
 int Script_cAgentData__RegisterRank_2(RankArgs* args) {
     RankRec rec;
+#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): slots/registers follow the reverse declaration order */
+    int v1, v0, id, v2;
+    volatile int w0, w1, w2;
+#else
     int id, v0, v1, v2;
     volatile int w2, w1, w0;
+#endif
     w2 = args->weapon;
     v2 = w2;
     w1 = args->a1;
@@ -83,11 +101,19 @@ typedef struct Rank_0032ECF0 { char pad[0x28]; } Rank_0032ECF0;
 /* Script native: registers rank args[0] with threshold args[1]; returns 0. */
 int Script_cAgentData__RegisterRank(AgentScriptArg* args)
 {
+#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): slots/registers follow the reverse declaration order */
+    int name[1];
+    int score[1];
+    int s;
+    int n;
+    int agent;
+#else
     int score[1];
     int name[1];
     int agent;
     int n;
     int s;
+#endif
     Rank_0032ECF0 rank;
     score[0] = args[1].i;
     s = *(volatile int*)score;
@@ -113,9 +139,15 @@ extern void cArray_Record_PushBackActual(void* list, void* item);
 int Script_cAgentData__RegisterBonusLevel(ScriptArg_0032ED90* args)
 {
     BonusReq req;
+#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): slots/registers follow the reverse declaration order */
+    int level[1];
+    int b[1];
+    int c[1];
+#else
     int c[1];
     int b[1];
     int level[1];
+#endif
     c[0] = args[2].i;
     b[0] = args[1].i;
     level[0] = args[0].i;
@@ -151,10 +183,17 @@ extern void cArray_tParTimes_PushBackActual(void*, void*);
 int Script_cAgentData__RegisterLevel_2(AgentScriptArg* args) {
     LevelReq req;
     LevelKey key;
+#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): slots/registers follow the reverse declaration order */
+    int a[1];
+    int b[1];
+    int c[1];
+    int d[1];
+#else
     int d[1];
     int c[1];
     int b[1];
     int a[1];
+#endif
     int index;
     int bv;
     int cv;
@@ -167,6 +206,11 @@ int Script_cAgentData__RegisterLevel_2(AgentScriptArg* args) {
     cv = *(int*)c;
     bv = *(int*)b;
     cArray_Record_PushBackActual(&D_00532AF0, cAgentData_Record_ctor_charP_int_int(&req, *(int*)a, *(int*)d, index));
+#if REGION_KOR
+    /* Korean: longer par times (2 and 4 minutes more) unless unset */
+    if (bv != -1) bv += 0x78;
+    if (cv != -1) cv += 0xF0;
+#endif
     cArray_tParTimes_PushBackActual(&D_00532B90, cAgentData_tParTimes_ctor(&key, bv, cv));
     return 0;
 }

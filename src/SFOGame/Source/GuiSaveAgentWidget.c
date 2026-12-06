@@ -77,7 +77,7 @@ static inline void merge_flush_func_00441270(void) {} /* merge_units */
 #pragma cplusplus on
 
 struct Net_441370 { struct NetImpl_441370* impl; int f4; int f8; };
-struct NetImpl_441370 { char pad[0x5A8]; int f5A8; };
+struct NetImpl_441370 { char pad[REGION_KSEL(0x5A8, 0x5AC)]; int f5A8; }; /* Korean: card slot id at 0x5AC */
 
 struct Obj_441370 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -98,7 +98,7 @@ extern char g_Game[];
 extern int D_004FFC04;
 extern int g_OptionsRecord;
 extern int g_CardSlotId;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
 extern unsigned char D_004FFBB8;
 extern int D_pal_004F1C30;
 #endif
@@ -134,7 +134,7 @@ extern "C" void GuiSaveAgentWidget_Write(Obj_441370* self)
             ok = cGameOptions_Save(g_OptionsRecord);
         } else {
             char addr[0x20];
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             D_004FFBB8 = 1;
 #endif
             if (SaveAgentWidget_FindSlotFile(self->f50, (char*)cGameSystem_GetAgentData(g_Game, -1) + 0x8AC, addr))
@@ -143,19 +143,19 @@ extern "C" void GuiSaveAgentWidget_Write(Obj_441370* self)
             else ok = AgentData_Save(agent);
         }
         old = self->dlg;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
         D_pal_004F1C30 = net->impl->f5A8;
 #endif
         if (!ok) {
             if (self->mode == 2)
                 self->dlg = ShowDlg(D_004FFC04, 4, D_004C0468, D_004C0478, self, 2);
             else
-                self->dlg = ShowDlg(D_004FFC04, REGION_SEL(2, 4), D_004C0468, REGION_SEL(D_004C0488, D_004C0478), self, 2);
+                self->dlg = ShowDlg(D_004FFC04, REGION_KSEL(REGION_SEL(2, 4), 4), D_004C0468, REGION_KSEL(REGION_SEL(D_004C0488, D_004C0478), D_004C0478), self, 2);
         } else {
             net->f8 = 0;
             self->Close(1);
             g_CardSlotId = net->impl->f5A8;
-#if REGION_PAL
+#if REGION_PAL || REGION_KOR
             D_pal_004F1C30 = net->impl->f5A8;
 #endif
         }

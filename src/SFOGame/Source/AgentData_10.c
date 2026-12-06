@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0032EEA0 */
 #pragma push /* merge_units */
 /*
@@ -82,6 +83,11 @@ int Script_cAgentData__RegisterLevel(ScriptArg* args) {
     a[0] = args[0].i;
     D_004926E0 = index + 1;
     cArray_Record_PushBackActual(&D_00532AF0, cAgentData_Record_ctor_charP_int_int(&req, *(int*)a, -1, index));
+#if REGION_KOR
+    /* Korean: longer par times (2 and 4 minutes more) unless unset */
+    if (bv != -1) bv += 0x78;
+    if (cv != -1) cv += 0xF0;
+#endif
     cArray_tParTimes_PushBackActual(&D_00532B90, cAgentData_tParTimes_ctor(&key, bv, cv));
     return 0;
 }

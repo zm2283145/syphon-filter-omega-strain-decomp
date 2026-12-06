@@ -222,6 +222,9 @@ void* Gui_Canvas(void);
 void GuiCanvas_Transition(void* ui, S_002A2170* self, void* pg);
 G_002A2170* cDME_GetLobby(void);
 void GuiTextWidget_SetText(void* w, char* s, int a);
+#if REGION_KOR
+void* GuiWidget_FindChild_charP(void* self, char* name);
+#endif
 void* Gui_Manager(void);
 void* GuiManager_OpenGui(void* a, char* b, char* c);
 void cGameSystem_Restart(void* a, int b);
@@ -290,6 +293,16 @@ extern "C" int GuiEquipmentSetup_onMessage(S_002A2170* self, W_002A2170* w, int 
         if (!strcmp(n, "equipbutton")) {
             void* pg = GuiManager_OpenGui(Gui_Manager(), "GuiEquipmentModify", "eqmodify");
             g_LocalPlayer->p30->SetState(1);
+#if REGION_KOR
+            {
+                /* Korean: the ready button text is reset to "equip" before the screen changes */
+                W_002A2170* b = (W_002A2170*)GuiWidget_FindChild_charP(self, "readybutton");
+                char* t;
+                b = (b && b->IsA(D_004A9870)) ? b : 0;
+                t = nGlobalization_GetString_charP("EQS_EQUIP");
+                if (b && t) GuiTextWidget_SetText(b, t, 0);
+            }
+#endif
             GuiCanvas_Transition(Gui_Canvas(), self, pg);
             return 1;
         }

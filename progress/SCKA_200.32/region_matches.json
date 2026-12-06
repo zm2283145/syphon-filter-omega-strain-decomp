@@ -2344,6 +2344,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiEquipmentSetup_onMessage",
+   "symbol": "GuiEquipmentSetup_onMessage",
+   "unit": "SFOGame/Source/GuiEquipmentSetup",
+   "region_address": "0x002AE3E0",
+   "us_address": "0x002A2170",
+   "size": 1168,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiEquipmentSetup_dtor",
    "symbol": "GuiEquipmentSetup_dtor",
    "unit": "SFOGame/Source/GuiEquipmentSetup_3",
@@ -3217,6 +3226,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiPersonnelMenu_SetInfo",
+   "symbol": "GuiPersonnelMenu_SetInfo",
+   "unit": "SFOGame/Source/GuiPersonnelMenu_3",
+   "region_address": "0x00366EA0",
+   "us_address": "0x00354E40",
+   "size": 708,
+   "carry_status": "absent"
+  },
+  {
    "name": "GetCodename",
    "symbol": "GetCodename",
    "unit": "SFOGame/Source/GuiScoresEquip",
@@ -3268,6 +3286,24 @@
    "region_address": "0x003770F0",
    "us_address": "0x004566D0",
    "size": 340,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiStartMenu_onMessage",
+   "symbol": "GuiStartMenu_onMessage",
+   "unit": "SFOGame/Source/GuiStartMenu_17",
+   "region_address": "0x00377250",
+   "us_address": "0x00456830",
+   "size": 536,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiStartMenu_onWake",
+   "symbol": "GuiStartMenu_onWake",
+   "unit": "SFOGame/Source/GuiStartMenu_17",
+   "region_address": "0x003774F0",
+   "us_address": "0x00456AB0",
+   "size": 428,
    "carry_status": "absent"
   },
   {
@@ -6990,6 +7026,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 624,
- "bytes": 375012
+ "count": 628,
+ "bytes": 377852
 }

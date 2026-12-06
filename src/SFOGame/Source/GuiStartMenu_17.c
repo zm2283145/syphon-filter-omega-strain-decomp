@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00456830 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -11,7 +12,7 @@
 struct VObj45 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(void*); };
 struct Ev45 { char p[0x10]; int id; };
 struct Mgr45 { char p[0x20]; Ev45* sel; };
-struct W456830 { char p[0xB0]; int id; };
+struct W456830 { char p[REGION_KSEL(0xB0, 0xB4)]; int id; };
 extern "C" {
 extern char D_004C1C60[];
 extern char D_004C1C70[];
@@ -63,10 +64,11 @@ extern "C" int GuiStartMenu_onMessage(W456830* self, Ev45* ev, int code, int a3,
             return 1;
         }
     }
-    if (c == 0x1A && a3 == 0) {
+    /* Korean: answer 1 restarts too (restart kind 1 instead of 2) */
+    if (c == 0x1A && REGION_KSEL(a3 == 0, (a3 == 0 || a3 == 1))) {
         if (g_GameState != 0x13 && g_GameState != 0x14) {
             cHud_DeactivateObjectiveMenu(g_Hud);
-            cGameSystem_Restart(g_Game, 2);
+            cGameSystem_Restart(g_Game, REGION_KSEL(2, a3 == 0 ? 2 : 1));
             cGameSystem_PauseGame(g_Game, 0);
         }
         return 1;
@@ -120,9 +122,15 @@ int GuiStartMenu_FindFirstFocus(S456 *p) {
 #pragma cplusplus on
 struct VObj_456AB0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(void*); };
 struct C_456AB0 { char p[0x14]; unsigned short flags; };
-struct W_456AB0 { char p[0x10]; int focus; char p14[0x8C - 0x14]; C_456AB0* f8C; void* items[8]; int id; };
+struct W_456AB0 { char p[0x10]; int focus; char p14[0x8C - 0x14]; C_456AB0* f8C; void* items[REGION_KSEL(8, 9)]; int id; };
 extern "C" {
 extern unsigned char D_004FFBB7;
+#if REGION_KOR
+extern unsigned char g_IsMultiplayer;
+}
+static inline void KSetGrey_456AB0(C_456AB0* w, bool on) { if (on) w->flags |= 4; else w->flags &= ~4; }
+extern "C" {
+#endif
 void GuiObjectives_onWake(W_456AB0*);
 #if 0 /* merge_units */
 VObj_456AB0* GuiWidget_FindChild_charP(W_456AB0*, char*);
@@ -163,6 +171,14 @@ extern "C" void GuiStartMenu_onWake(W_456AB0* self)
         if (D_004FFBB7) self->f8C->flags |= 2;
         else self->f8C->flags &= ~2;
     }
+#if REGION_KOR
+    /* Korean: the press label is shown, and item 6 is greyed out outside multiplayer */
+    {
+        C_456AB0* w;
+        if ((w = (C_456AB0*)GuiWidget_FindChild_charP(self, "label_press")) != 0) w->flags &= ~2;
+    }
+    if (self->items[6]) KSetGrey_456AB0((C_456AB0*)self->items[6], !g_IsMultiplayer);
+#endif
 }
 #undef GuiWidget_FindChild_charP /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */

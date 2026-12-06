@@ -313,7 +313,7 @@ matches, but a data relocation target differs); `mismatch`.
     `cBaseObjList_Purge`, `GuiMissionList_UpdateSelectList`, `cScriptInterpreter_SymbolTable_dtor`,
     `cScriptInterpreter_removeString` (also `i <= n`), `cNIEventFloatTrack_Init_cPopulationR` (one `nop`).
 
-* **Round 11 (claude-kor-3): SDK ez libraries and UI additions (606 -> 624).**
+* **Round 11 (claude-kor-3): SDK ez libraries and UI additions (606 -> 628).**
   * **libezctl / libezcnf.** Korean links the same later revision of the ezNetCtl / ezNetCnf client libraries as PAL. The
     PAL bodies added in 02361849 (`src/lib/libezctl/libezctl.c`, `src/lib/libezcnf/libezcnf.c`) are selected with
     `#if defined(SFO_PAL) || defined(SFO_KOR)`; under `SFO_KOR` the two units include `region_kor_names.h` (macros only),
@@ -332,6 +332,19 @@ matches, but a data relocation target differs); `mismatch`.
   * **Reading a diff.** A positional word count hides structure: in `GuiGameOptions_onWake` every register of the
     then-branch differed only because the fourth lookup had been put inside the `else`; the branch offsets of the
     Korean code show where a join is.
+  * **Second batch: more Korean UI additions.** `GuiPersonnelMenu_SetInfo` looks up `"buttoncircle"` and `"select"` by name
+    (instead of the cached widget at 0xA4) and hides both while a voice line plays; `GuiStartMenu_onWake` shows
+    `"label_press"` and greys out menu item 6 outside multiplayer (an inline with a `bool` parameter gives the
+    `sltu`/`xori` normalisation of `!g_IsMultiplayer`; Korean has nine item slots, `id` at 0xB4);
+    `GuiStartMenu_onMessage` accepts answer 1 as well and restarts with kind `a3 == 0 ? 2 : 1`;
+    `GuiEquipmentSetup_onMessage` resets the `"readybutton"` text to `EQS_EQUIP` before opening the equipment screen.
+  * **Open signature: unfilled delay slots and aligned labels in Korean-added code.** In `GuiAgentCreate_NextScreen`,
+    `GuiRadioLog_onAdd` (Korean adds `panel->bF0 = 1` at the end of the `if` block) and
+    `Script_cAgentData__RegisterLevel(_2)` (Korean adds `if (bv != -1) bv += 0x78; if (cv != -1) cv += 0xF0;` before the
+    par-time record) the natural source gives the right instructions, but the compiled code moves the instruction after a
+    skipped block into the branch delay slot (and shares the constant -1), while the Korean code leaves a `nop`, pads the
+    join label to 8 bytes and reloads the constant. Directive-only asm barriers, inline helpers, `goto`, `switch` and
+    `? :` forms did not reproduce it; the cause is probably one compiler state shared by these functions.
   * **Near miss.** `GuiAgentCreate_NextScreen` (6 words): Korean builds the "no card" text as a `String`, passes it to
     the Korean-only `KOR_002A55E0(String*, int)` (replaces a marker in the text by the space needed, from
     `cMemCard_GetClustersNeeded`) and uses `c_str()` as the message. The form
@@ -386,7 +399,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-624 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+628 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

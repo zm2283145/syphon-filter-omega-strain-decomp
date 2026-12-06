@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin cArray_tRequirementInfo_dtor_3 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -164,6 +165,28 @@ void GuiPersonnelMenu_SetInfo(O4E40* self, const char* a, const char* b, unsigne
             GuiPersonnelMenu_SetMode(self, ON0);
         }
     }
+#if REGION_KOR
+    /* Korean: the circle button and the select prompt are looked up by name and hidden while a line plays */
+    {
+        P4E40* x;
+        if ((x = (P4E40*)GuiWidget_FindChild_charP(self, "buttoncircle")) != 0) {
+            if (self->on)
+                x->flags |= 2;
+            else
+                x->flags &= ~2;
+        }
+    }
+    {
+        P4E40* x;
+        if ((x = (P4E40*)GuiWidget_FindChild_charP(self, "select")) != 0) {
+            if (self->on)
+                x->flags |= 2;
+            else
+                x->flags &= ~2;
+        }
+    }
+}
+#else
     if (self->fA4) {
         if (self->on)
             self->fA4->flags |= 2;
@@ -171,6 +194,7 @@ void GuiPersonnelMenu_SetInfo(O4E40* self, const char* a, const char* b, unsigne
             self->fA4->flags &= ~2;
     }
 }
+#endif
 #undef std_vector_deleter_tAchievementInfo_dtor /* merge_units */
 static inline void merge_flush_message_354E40(void) {} /* merge_units */
 #pragma pop /* merge_units */

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0024B5D0 */
 #pragma push /* merge_units */
 /*
@@ -507,18 +508,29 @@ static inline unsigned char GateOk()
     if (g_IsMultiplayer) return D_005721C0;
     return 1;
 }
-static inline Vec2f StickL(char* p)
+#if REGION_PAL
+/* PAL: the sticks are read with a mode flag, 0 while the control mode (s + 0x38) is 6, 7 or 8. */
+static inline bool ModeIs(char* s, int m) { return PI(s, 0x38) == m; }
+#define STICK_MODE_PARAM , int mode
+#define STICK_MODE mode
+#define STICK_MODE_ARG , stickMode
+#else
+#define STICK_MODE_PARAM
+#define STICK_MODE 0
+#define STICK_MODE_ARG
+#endif
+static inline Vec2f StickL(char* p STICK_MODE_PARAM)
 {
     Vec2f l(0, 0);
     Vec2f r(0, 0);
-    cJoyPad_GetStickPosition(p, &l, &r, 0);
+    cJoyPad_GetStickPosition(p, &l, &r, STICK_MODE);
     return l;
 }
-static inline Vec2f StickR(char* p)
+static inline Vec2f StickR(char* p STICK_MODE_PARAM)
 {
     Vec2f l(0, 0);
     Vec2f r(0, 0);
-    cJoyPad_GetStickPosition(p, &l, &r, 0);
+    cJoyPad_GetStickPosition(p, &l, &r, STICK_MODE);
     return r;
 }
 /* Original cVector quadword copy; keep the store visible to C scheduling. */
@@ -819,6 +831,8 @@ static inline void CpN(V4* d, const V4* src) { long128 q; __asm__ volatile("lq %
 static inline unsigned char IsZ4W(V4* p) { return IsZero4N(p); }
 static inline void FlatSub(V4& out, V4* a, V4* b) { VC t = SubC(a, b); V4* o = &out; V4* p = (V4*)&t; p->z = 0.0f; CpN(o, p); }
 static inline void Cp2(V4* d0, V4* s0, V4* d1, V4* s1) { long128 q; __asm__ volatile("lq %0, 0x0(%2)\n\tsq %0, 0x0(%1)\n\tlq %0, 0x0(%4)\n\tsq %0, 0x0(%3)" : "=&r"(q) : "r"(d0), "r"(s0), "r"(d1), "r"(s1) : "memory"); }
+/* PAL: the joystick pad block is 4 bytes further into cJoystick (see joystick_2.c). */
+#define PJ REGION_SEL(0, 4)
 extern "C" void PlayerInput_Update(char* s, float dt, char* c, char* o)
 {
     char* a;
@@ -831,18 +845,18 @@ extern "C" void PlayerInput_Update(char* s, float dt, char* c, char* o)
 skip:
     if (isA) a = o; else a = 0;
     pd = D_0055A300;
-    float x0 = U2F(PU(pd, 0x36C));
-    float x1 = U2F(PU(pd, 0x374));
-    float x2 = U2F(PU(pd, 0x370));
-    float x3 = U2F(PU(pd, 0x378));
-    float x4 = U2F(PU(pd, 0x364)) / D_004BBE18;
-    float x5 = U2F(PU(pd, 0x35C));
-    float x6 = U2F(PU(pd, 0x368));
-    float x7 = U2F(PU(pd, 0x360));
-    float x8 = U2F(PU(pd, 0x358));
-    float x9 = U2F(PU(pd, 0x354));
-    float x10 = U2F(PU(pd, 0x350));
-    float x11 = U2F(PU(pd, 0x34C));
+    float x0 = U2F(PU(pd, 0x36C + PJ));
+    float x1 = U2F(PU(pd, 0x374 + PJ));
+    float x2 = U2F(PU(pd, 0x370 + PJ));
+    float x3 = U2F(PU(pd, 0x378 + PJ));
+    float x4 = U2F(PU(pd, 0x364 + PJ)) / D_004BBE18;
+    float x5 = U2F(PU(pd, 0x35C + PJ));
+    float x6 = U2F(PU(pd, 0x368 + PJ));
+    float x7 = U2F(PU(pd, 0x360 + PJ));
+    float x8 = U2F(PU(pd, 0x358 + PJ));
+    float x9 = U2F(PU(pd, 0x354 + PJ));
+    float x10 = U2F(PU(pd, 0x350 + PJ));
+    float x11 = U2F(PU(pd, 0x34C + PJ));
     float t = x4;
     In b;
     V4 ls, rs, ls2, rs2;
@@ -852,27 +866,34 @@ skip:
     {
         {
             unsigned int fl = PU(pd, 0x14C);
-            float a1 = AxR(pd, 0x1AC);
-            float a2 = AxR(pd, 0x1B4);
-            float a3 = AxR(pd, 0x1B0);
-            float a4 = AxR(pd, 0x1B8);
-            float a5 = AxR(pd, 0x1A4);
-            float a6 = AxR(pd, 0x19C);
-            float a7 = AxR(pd, 0x1A8);
-            float a8 = AxR(pd, 0x1A0);
-            float a9 = AxR(pd, 0x198);
-            float a10 = AxR(pd, 0x194);
-            float a11 = AxR(pd, 0x190);
-            float a12 = AxR(pd, 0x18C);
+            float a1 = AxR(pd, 0x1AC + PJ);
+            float a2 = AxR(pd, 0x1B4 + PJ);
+            float a3 = AxR(pd, 0x1B0 + PJ);
+            float a4 = AxR(pd, 0x1B8 + PJ);
+            float a5 = AxR(pd, 0x1A4 + PJ);
+            float a6 = AxR(pd, 0x19C + PJ);
+            float a7 = AxR(pd, 0x1A8 + PJ);
+            float a8 = AxR(pd, 0x1A0 + PJ);
+            float a9 = AxR(pd, 0x198 + PJ);
+            float a10 = AxR(pd, 0x194 + PJ);
+            float a11 = AxR(pd, 0x190 + PJ);
+            float a12 = AxR(pd, 0x18C + PJ);
             unsigned int q0 = (fl & 0x100) != 0;
             unsigned int q21 = (fl & 0x800) != 0;
             unsigned int q22 = (fl & 0x400) != 0;
+#if REGION_PAL
+            b.f[0] = a11;
+            b.f[1] = U2F(q0);
+#else
             b.f[0] = U2F(q0);
+#endif
             b.f[4] = a3;
             b.f[7] = a7;
             b.f[8] = a5;
             b.f[12] = a10;
+#if !REGION_PAL
             b.f[1] = a11;
+#endif
             b.f[14] = a11;
             b.f[2] = a12;
             b.f[15] = a12;
@@ -893,13 +914,22 @@ skip:
             b.f[23] = t;
         }
     }
-    Vec2f l = StickL(pd + 0x40);
-    Vec2f r = StickR(pd + 0x40);
+#if REGION_PAL
+    int stickMode = (bool)((bool)(ModeIs(s, 8) || ModeIs(s, 7)) || ModeIs(s, 6)) ? 0 : 1;
+#endif
+    Vec2f l = StickL(pd + 0x40 STICK_MODE_ARG);
+    Vec2f r = StickR(pd + 0x40 REGION_PAL_ARG(0));
     {
         float d = D_004BBE10;
         k = 1.0f / d;
+#if REGION_PAL
+        dz = 0.43633232f;
+        float dz2 = 0.17453292f;
+        sc = 1.0f / (1.5707964f - dz - dz2);
+#else
         dz = 0.34906584f;
         sc = 1.0f / (1.5707964f - dz);
+#endif
         rate = 2.2514746f;
         ls.z = 0.0f;
         ls.w = 0.0f;
@@ -911,8 +941,8 @@ skip:
         rs.x = r.x * k;
     }
     {
-        Vec2f l = StickL(pd + 0x200);
-        Vec2f r = StickR(pd + 0x200);
+        Vec2f l = StickL(pd + 0x200 REGION_PAL_ARG(0));
+        Vec2f r = StickR(pd + 0x200 REGION_PAL_ARG(0));
         ls2.z = 0.0f;
         ls2.w = 0.0f;
         rs2.z = 0.0f;
@@ -1149,7 +1179,7 @@ skip:
                 int tmp;
                 cBackpack_InitForDropping(bp, id);
                 cTimerDisable_ctor(&tmp);
-                p = (char*)cMemMan_Allocate(0, 0xB8, D_004A75A0, 0x31E);
+                p = (char*)cMemMan_Allocate(0, 0xB8, D_004A75A0, REGION_SEL(0x31E, 0x367));
                 cTimerDisable_dtor(&tmp, -1);
                 if (p) {
                     p = cPickupMenu_ctor(p, h, bp, a, 0, 1);
@@ -1541,7 +1571,11 @@ skip:
         UpdCam(s, c, a, rate, &acc, &off, &rot, &cam);
         {
             char* hud = g_Hud;
+#if REGION_PAL
+            if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct && !PB(hud, 0x6A9)) {
+#else
             if (b.f[1] && !SB(0xA5) && !SP(0x128) && !pause && !hudAct) {
+#endif
                 cHud_ToggleMap(hud);
             }
             if (PB(hud, 0x6A9)) {

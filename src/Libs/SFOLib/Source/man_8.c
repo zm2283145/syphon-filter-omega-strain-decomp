@@ -1139,6 +1139,7 @@ extern "C" unsigned int cMan_BloodHit(cMan_0038C050* self, bloodHitInfo* hitInfo
                         if (applyBlood) break;
                     }
                 }
+#if !REGION_PAL
                 if (blood && applyBlood) {
                     bloodSpurt = 1;
                     if (!self->parts.bloodData[j]) {
@@ -1156,6 +1157,7 @@ extern "C" unsigned int cMan_BloodHit(cMan_0038C050* self, bloodHitInfo* hitInfo
                     cMan_BloodHitPart(self, hitInfo, j, bloodyAll);
                     break;
                 }
+#endif
             }
         }
     }

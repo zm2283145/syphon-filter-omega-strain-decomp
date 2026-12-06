@@ -507,7 +507,13 @@ void cMemCard_FullCheck(Net_441CA0*);
 #define cMemCard_FullCheck(a0) (cMemCard_FullCheck((void *)(a0))) /* merge_units */
 
 int cMemCard_Format(Net_441CA0*);
+#if REGION_PAL
+int cMemCard_MakeGameDir(Net_441CA0*, void*, int);
+void* func_pal_00378880(int);
+extern int D_pal_004F1DA4;
+#else
 int cMemCard_MakeGameDir(Net_441CA0*);
+#endif
 #if 0 /* merge_units */
 int SaveAgentWidget_FindSlotFile(int, const char*, char*);
 #endif /* merge_units */
@@ -537,6 +543,190 @@ int GuiWidget_onMessage(void*, void*, int, int, void*);
 static inline int Open1(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, t, nGlobalization_GetString_charP(key), cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
 static inline int Open2(int mgr, int type, char* t, char* key, void* cb, int x) { return cGameFrontEnd_PushMessageBox(mgr, type, nGlobalization_GetString_charP(t), nGlobalization_GetString_charP(key), cb, x REGION_PAL_ARG(0) REGION_KARG(0)); }
 
+#if REGION_PAL
+/* PAL: the card-change latches (D_pal_004F1C30 / D_pal_004F1C34), the game directory with the options
+ * record as its first file, a "continue without saving" question (MC_CONTNOSAVE) and event 4 (create
+ * directory confirmed, see StartChecks). */
+static inline int MakeDirP(void) { return cMemCard_MakeGameDir(&g_MemCard, func_pal_00378880(D_pal_004F1DA4), 0x24) != 0; }
+static inline void CancelP(Obj_441CA0* self, char* title)
+{
+    if (self->mode == 2)
+        self->dlg = Open1(D_004FFC04, 5, title, D_004C0530, self, 9);
+    else if (self->mode == 0)
+        self->dlg = Open1(D_004FFC04, 5, title, "MC_CONTNOSAVE", self, 11);
+    else
+        self->Close(0);
+}
+static inline void SaveP(Obj_441CA0* self)
+{
+    Net_441CA0* net = &g_MemCard;
+    char* agent = cGameSystem_GetAgentData(g_Game, -1);
+    int changed = g_MemCard.impl->f5A8 != D_pal_004F1C34;
+    if (self->mode != 4) {
+        char* name = 0;
+        if (self->mode && !changed)
+            name = (self->mode == 3) ? self->name : agent + 0x8AC;
+        if (SaveAgentWidget_FindSlotFile(self->f50, name, 0)) {
+            D_pal_004F1C30 = net->impl->f5A8;
+            self->dlg = Open2(D_004FFC04, 5, D_004C0448, D_004C0498, self, 1);
+            return;
+        }
+    }
+    GuiSaveAgentWidget_Write(self);
+}
+extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, int sub, void* arg)
+{
+    Net_441CA0* net = &g_MemCard;
+    char* err = nGlobalization_GetString_charP(D_004C0468);
+    char* title = nGlobalization_GetString_charP(D_004C0448);
+    unsigned short m = msg;
+
+    if (m == 27) {
+        if (sub == 3 || sub == 9) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            GuiSaveAgentWidget_HandleEvent(self);
+            return 1;
+        }
+        if (sub == 2) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            net->cb = 0;
+            self->Close(0);
+            return 1;
+        }
+        if (sub == 0 || sub == 1 || sub == 5 || sub == 11 || sub == 4) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            if (self->mode == 2)
+                self->dlg = Open1(D_004FFC04, 5, title, D_004C0530, self, 9);
+            else if ((sub == 0 || sub == 4) && self->mode == 0)
+                self->dlg = Open1(D_004FFC04, 5, title, "MC_CONTNOSAVE", self, 11);
+            else
+                self->Close(0);
+            return 1;
+        }
+    } else if (m == 26) {
+        if (sub == 3 || sub == 11) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            if (!self->mode)
+                cAgentData_Create(cGameSystem_GetAgentData(g_Game, -1), self->f50, 1);
+            if (sub != 11) {
+                if (self->mode == 3 || !self->mode) {
+                    D_pal_004F1C34 = -1;
+                    D_pal_004F1C30 = g_MemCard.impl->f5A8;
+                }
+            }
+            net->cb = 0;
+            D_004FFBB8 = 0;
+            if (sub == 11 && self->mode == 0)
+                self->Close(1);
+            else
+                self->Close(0);
+            return 1;
+        }
+        if (sub == 8) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            if (self->mode == 2)
+                self->dlg = Open1(D_004FFC04, 5, title, D_004C0530, self, 9);
+            return 1;
+        }
+        if (sub == 0) {
+            NetImpl_441CA0* impl;
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            cMemCard_FullCheck(net);
+            impl = net->impl;
+            if (!impl->f59D) {
+                GuiSaveAgentWidget_HandleEvent(self);
+            } else if (impl->f59E) {
+                self->dlg = Open1(D_004FFC04, 2, err, D_004C0540, self, 8);
+            } else {
+                int ok;
+                self->dlg = Open1(D_004FFC04, 0, title, D_004C0550, self, 0);
+                ok = cMemCard_Format(net);
+                cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+                if (!ok) {
+                    self->dlg = Open1(D_004FFC04, 2, err, D_004C0560, self, 2);
+                } else {
+                    if (!self->shown) {
+                        self->shown = 1;
+                        self->dlg = Open2(D_004FFC04, 0, D_004C0448, D_004C0458, self, 0);
+                    }
+                    if (!MakeDirP()) {
+                        cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+                        self->dlg = Open1(D_004FFC04, 2, err, D_004C04A8, self, 2);
+                    } else {
+                        SaveP(self);
+                    }
+                }
+            }
+            return 1;
+        }
+        if (sub == 1) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            cMemCard_FullCheck(net);
+            if (!net->impl->f59D) {
+                GuiSaveAgentWidget_HandleEvent(self);
+            } else {
+                int changed = g_MemCard.impl->f5A8 != D_pal_004F1C30;
+                D_pal_004F1C30 = g_MemCard.impl->f5A8;
+                if (changed) {
+                    D_004FFBB8 = 1;
+                    self->dlg = Open2(D_004FFC04, 5, D_004C0448, D_004C0520, self, 5);
+                }
+                if (!changed)
+                    GuiSaveAgentWidget_Write(self);
+            }
+            return 1;
+        }
+        if (sub == 2) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            GuiSaveAgentWidget_HandleEvent(self);
+            return 1;
+        }
+        if (sub == 10) {
+            self->Close(0);
+            return 1;
+        }
+        if (sub == 7) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            CancelP(self, title);
+            return 1;
+        }
+        if (sub == 5) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            cMemCard_FullCheck(net);
+            GuiSaveAgentWidget_StartChecks(self);
+            return 1;
+        }
+        if (sub == 9) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
+            net->cb = 0;
+            self->Close(0);
+            return 1;
+        }
+        if (sub == 4) {
+            if (SaveAgentWidget_SpaceCheck((Obj_441780*)self)) {
+                int old; /* declared before `made`: register order (old s3, made s2) */
+                unsigned char made;
+                if (!self->shown) {
+                    self->shown = 1;
+                    self->dlg = Open2(D_004FFC04, 0, D_004C0448, D_004C0458, self, 0);
+                }
+                made = MakeDirP();
+                if (!made) {
+                    old = ((O441*)self)->f48; /* second struct view, as in PrepareP */
+                    D_pal_004F1C30 = g_MemCard.impl->f5A8;
+                    self->dlg = Open2(D_004FFC04, 2, D_004C0468, D_004C04A8, self, 2);
+                    cGameFrontEnd_PopMessageBox(D_004FFC04, old);
+                }
+                if (made)
+                    SaveP(self);
+            }
+            return 1;
+        }
+        return 1;
+    }
+    return GuiWidget_onMessage(self, w, msg, sub, arg);
+}
+#else
 extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, int sub, void* arg)
 {
     Net_441CA0* net = &g_MemCard;
@@ -658,6 +848,7 @@ extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, in
     }
     return GuiWidget_onMessage(self, w, msg, sub, arg);
 }
+#endif
 #undef g_MemCard /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */
 #undef cMemCard_FullCheck /* merge_units */

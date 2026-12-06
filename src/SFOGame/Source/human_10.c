@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin cPlaySoundMsg_dtor_18C940 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -1110,6 +1111,20 @@ static inline void DP31d_L(Act_L* a, Name_L* n, int id)
     XDtor_L(&x);
 }
 
+#if REGION_PAL
+/* PAL: one scripted action is dropped (level BELARUS2, actor 0x9080F, animation "stone_slashed_with_knife"
+ * while object 0x9080E is a human with byte 0x33A5 set). */
+extern "C" {
+extern char* D_pal_004F1C7C; /* g_Game.mFrontEnd */
+extern char D_pal_004A4DD0[]; /* "BELARUS2" */
+extern char D_pal_004A4DE0[]; /* "stone_slashed_with_knife" */
+extern int D_pal_004A41B0[]; /* human actor class key */
+int strcmp(const char*, const char*);
+}
+/* cObjectId as a class: the named id object lives on the stack and is compared through operator== */
+struct Id_L { int id; Id_L(int i) { id = i; } };
+static inline bool operator==(const Id_L& a, const Id_L& b) { return a.id == b.id; }
+#endif
 #pragma push
 #pragma opt_common_subs on
 #pragma opt_propagation off
@@ -1129,6 +1144,23 @@ extern "C" void Actor_HandleObjectAction(Act_L* actor, Msg_L* msg)
         Msg3C_L m;
         int anchor;
         { MsgA_L* pc = &c; CopyA_L(pc, (MsgA_L*)msg); }
+#if REGION_PAL
+        {
+            Id_L idA(0x9080F);
+            if (*(Id_L*)((char*)actor + 0xC) == idA && !strcmp(D_pal_004F1C7C + 0x188, D_pal_004A4DD0) && !strcmp(c.key.c, D_pal_004A4DE0)) {
+                int idB = 0x9080E;
+                Obj_L* o = nGobjManager_LookupGOBJ_cObjectIdR(&idB);
+                if (o) {
+                    int* k = D_pal_004A41B0; int t = k[0];
+                    if (*(int*)((char*)o + 0x4C) == t && *((unsigned char*)o + 0x33A5)) {
+                        c.vtable = D_004E0840;
+                        cMessage_dtor(&c, 0);
+                        return;
+                    }
+                }
+            }
+        }
+#endif
         anchor = IsEmpty_L(&c.key) ? -1 : FindAnchor_L(actor, &c.key);
         {
             Msg3C_L* p = &m;

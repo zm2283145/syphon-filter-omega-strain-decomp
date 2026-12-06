@@ -132,6 +132,12 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   GuiOnlineOfflineSelect_onAdvanceTime/onWake/SetOnlineState,
   std_vector_deleter_cString_clear (PAL 0x2A2EF0), sce_callback_function,
   sceNetcnfifCreateMc2Thread and sceNetcnfifFreeWorkarea. Korean stays 506.
+* Round pal5 (claude-pal-2, 2026-12-06): 458 (+5), and one more function shown absent.
+  cMan_BloodHit (PAL 0x3ADB50) and cBullet_Move (0x276040) lose their blood blocks,
+  Actor_HandleObjectAction (0x18D770) gains a scripted-action skip, PlayerInput_Update
+  (0x241480) has the shifted pad block, another dead zone and a mode flag for the left stick,
+  and GuiSaveAgentWidget_OnEvent (0x371AA0) is the PAL memory card dialogue flow. Korean
+  stays 565.
 * 8 more functions match with unchanged US code. The carry-over missed them because their
   relocations point at different PAL addresses (`unchanged_code`). Static initializers
   (`__sinit_*`) are counted when their data references resolve by content
@@ -185,6 +191,18 @@ After `ninja -t clean`, `ninja report` needs the target objects again
 * **Checker mapping fixes**: when a US data symbol maps to the wrong PAL address (pointer
   variables, or functions without a verified PAL address such as a PAL-rewritten
   StartChecks), use a `D_pal_`/`func_pal_` literal inside the `REGION_PAL` code.
+* **Reduced violence** (pal5): PAL takes the blood out with plain `#if` blocks. cMan_BloodHit
+  no longer allocates blood data or calls cMan_BloodHitPart (which PAL does not contain),
+  cBullet_Move drops the blood decal on a hit team mate (its cMemMan line numbers grow by
+  exactly the two `#if`/`#endif` lines), and Actor_HandleObjectAction drops one scripted
+  action (level `BELARUS2`, animation `stone_slashed_with_knife`).
+* **PAL controls** (pal5): PlayerInput_Update reads the pad block 4 bytes further into
+  cJoystick (the button word stays at 0x14C), swaps two inputs (`b.f[0]`/`b.f[1]`), uses a
+  25 degree dead zone with a second 10 degree term, and reads the left stick with a flag that
+  is 0 in control modes 6, 7 and 8. The map toggle also needs the map to be closed.
+* **Quit requests** (pal5): PAL latches cDME's quit request (`D_pal_0057D440`, see
+  cDME_DoQuit in GuiGameOptions_11.c); cMachine_NextFrame expands that inline for a lost
+  host (`HOST_LOST_NET`, `HOST_ABORT_M`) where US pushes a message box.
 * **Address CSE** (pal4): when one member is read and written (or read several times around
   calls) through the same struct view, MWCC keeps the member's address in a callee-saved
   register; PAL reloads from the object. Reading through a second view of the same object
@@ -211,10 +229,15 @@ After `ninja -t clean`, `ninja report` needs the target objects again
   `&sp.count` after the two other hoisted addresses), cSubtitleFeed_LoadINI (PAL keeps
   `len - 12` in `v1` in the `bnez` delay slot and adds it to `file + 4` after the join),
   cGameFrontEnd_NextFrame (PAL computes `&o->s300` and `+ 4` in two instructions before
-  the test), GuiCommandCenter_onAdvanceTime.
+  the test), GuiCommandCenter_onAdvanceTime, cMachine_NextFrame (pal5: PAL logic written in
+  machine_4.c; 2 words and a register rotation are left: PAL initialises the local `box = -2`
+  through a temporary and a copy, `addiu v0,zero,-2 ... daddu s4,v0`, every `int` form folds
+  to one `addiu`; an `unsigned short` box reproduces the copy and all registers).
 * **Not in the PAL executable** (`config/SCES_520.33/absent_functions.txt`, left out of the
   PAL totals by `tools/region_progress.py`, so the PAL total is 14,343 functions = the US
-  list minus these five; see docs/region_progress.md): SaveAgentWidget_Prepare (inlined into StartChecks, PAL
+  list minus these six; see docs/region_progress.md): cMan_BloodHitPart (removed with its only
+  call site: PAL cMan_BloodHit, which matches, has no blood block; PAL man_8 runs BloodHitVert
+  0x3AD8A0, BloodHit 0x3ADB50, then cMan_UpdateHandMorphs 0x3ADFC0); SaveAgentWidget_Prepare (inlined into StartChecks, PAL
   0x371590); cMemCard_FileExists (its search loop is inlined into
   cMemCard_GetClustersNeeded, PAL 0x42F738; PAL MemCard_3 runs GetFilenames 0x42F820 ->
   MakeGameDir 0x42F8B0 with no gap); GuiEndGameObjectives_dtor_void (PAL has two copies of
@@ -279,6 +302,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `Libs/SFOLib/Source/libinit`: SFOLibInit_RequestEzNetConfig 0x003C8060, Iop_LoadNetModules 0x003C80F0
 - `Libs/SFOLib/Source/man_12`: cMan_AddDisguise 0x003B2A00, cMan_RemoveCostume 0x003B2BF0, cMan_dtor 0x003B3C40
 - `Libs/SFOLib/Source/man_5`: cMan_MergeSKLs 0x003B2320
+- `Libs/SFOLib/Source/man_8`: cMan_BloodHit 0x003ADB50
 - `Libs/SFOLib/Source/text`: cTextArea_Render 0x003F0D70, TextObj_Draw 0x003F1490, TextObj_GetLineCount 0x003F1EC0
 - `Libs/SFOLib/Source/xlib_4`: XLib_NextFrame 0x0039C7F0, XLib_DeferDeleteDmaData 0x0039CEE0
 - `Libs/SFOLib/Source/xlib_6`: Renderer_Teardown 0x003A0140, XLib_Init 0x003A05A0
@@ -354,10 +378,11 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `SFOGame/Source/GuiOnlineOptions_2`: GuiOnlineOptions_SaveDone 0x002B9F10, GuiOnlineOptions_HandleInput 0x002BA110, GuiOnlineOptions_ApplyChanges 0x002BA270, GuiOnlineOptions_Activate 0x002BA4F0
 - `SFOGame/Source/GuiPersonnelMenu_2`: GuiPersonnelMenu_SetMode 0x00365260
 - `SFOGame/Source/GuiSaveAgentWidget`: GuiSaveAgentWidget_Write 0x00371110
-- `SFOGame/Source/GuiSaveAgentWidget_3`: SaveAgentWidget_SpaceCheck 0x00371380, GuiSaveAgentWidget_HandleEvent 0x003717C0
+- `SFOGame/Source/GuiSaveAgentWidget_3`: SaveAgentWidget_SpaceCheck 0x00371380, GuiSaveAgentWidget_StartChecks 0x00371590, GuiSaveAgentWidget_HandleEvent 0x003717C0, GuiSaveAgentWidget_OnEvent 0x00371AA0
 - `SFOGame/Source/GuiStartMenu_3`: GuiWeaponStats_onAdd 0x00374260, GuiStartMenu_ActivateOption 0x00374A00
 - `SFOGame/Source/GuiTitleScreen`: GuiTitleScreen_onMessage 0x00287880, GuiTitleScreen_onAdvanceTime 0x00287AF0, GuiTitleScreen_onWake 0x00287D60
 - `SFOGame/Source/GuiTitleScreen_5`: GuiTitleScreen_VerifyMemCard 0x00287E60
+- `SFOGame/Source/bullet_2`: cBullet_Move 0x00276040
 - `SFOGame/Source/gameCanvas`: GuiGameCanvas_NextFrame 0x00475230
 - `SFOGame/Source/gameCanvas_2`: GuiGameCanvas_DispatchInput 0x00475550, GuiGameCanvas_onMessage 0x004758E0
 - `SFOGame/Source/gameCanvas_3`: GuiCommonCanvas_NextFrame 0x00475DC0
@@ -393,6 +418,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `SFOGame/Source/hud_11`: cHud_SetCallout 0x00238E40
 - `SFOGame/Source/hud_2`: LoadInterface_charP_cHogListR 0x00237B10
 - `SFOGame/Source/hud_4`: cHud_ClearCallout 0x002389E0
+- `SFOGame/Source/human_10`: Actor_HandleObjectAction 0x0018D770
 - `SFOGame/Source/human_120`: cHuman_Deactivate 0x001B57A0
 - `SFOGame/Source/human_130`: cEquipGogglesMsg_Clone 0x001B9E20, cNetThrowStarMsg_Clone 0x001BA0E0, cNetMeleeAttackMsg_Clone 0x001BA260
 - `SFOGame/Source/human_137`: cNetShockMsg_Clone 0x001BB160
@@ -414,6 +440,7 @@ edits only), carry each PAL commit's `src`/`include` diff onto it, then
 - `SFOGame/Source/machine_3`: cMachine_UnloadLoadingScreen 0x00176910, cMachine_SetLoadingScreen 0x00176BB0, RegisterVBLANKThread 0x00176E10
 - `SFOGame/Source/machine_5`: cMachine_DestroyNetworkLobbyScreen 0x001776A0, cMachine_CreateNetworkLobbyScreen 0x00177C60, cMachine_ChooseNetworkServer 0x00177DB0
 - `SFOGame/Source/netBackpackMsg`: cNetBackpackMsg_UnpackAndProcess 0x00281100
+- `SFOGame/Source/playerControls_2`: PlayerInput_Update 0x00241480
 - `SFOGame/Source/playerControls_3`: cPlayerControls_KillPickup 0x0023D1D0
 - `SFOGame/Source/taser_15`: cAirTaser_UpdateShock 0x00263EE0
 - `SFOGame/Source/taser_3`: cAirTaser_Release 0x002636D0

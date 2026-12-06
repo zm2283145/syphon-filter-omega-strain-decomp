@@ -294,18 +294,22 @@ of that region's totals, explicitly:
 
 * `config/<serial>/absent_functions.txt` lists them, one `unit function  # evidence` per
   line. An entry needs positive evidence of absence: the caller's region code contains
-  the inlined body and matches, or every identical copy in the region executable is
-  credited to another US function. "Could not find it" is not enough; functions of
+  the inlined body and matches, every identical copy in the region executable is
+  credited to another US function, or the function went away with its only call site
+  (the caller matches without the call and matched functions cover the unit's whole
+  address range in the region). "Could not find it" is not enough; functions of
   another SDK release and unmatched rewrites do not belong on the list.
 * `tools/region_progress.py` validates the list (each entry must be a US report function,
   listed once, and not credited) and leaves those functions and their bytes out of the
   region report: they are not in `units[].functions`, not in any total, and have status
   `not_in_region` in `symbol_map.txt`. The US report is not affected.
 * The region total is therefore **the US function list minus the functions absent from
-  that executable**. PAL: 14,348 - 5 = 14,343 functions (3,659,332 code bytes); the five
+  that executable**. PAL: 14,348 - 6 = 14,342 functions (3,658,540 code bytes); the six
   are SaveAgentWidget_Prepare and cMemCard_FileExists (inlined into matched callers),
   GuiEndGameObjectives_dtor_void and two string-compare template copies (PAL links one
-  copy fewer of each). Korea has no list yet.
+  copy fewer of each), and cMan_BloodHitPart (removed with its only call site: the PAL
+  build has no blood decals, and PAL cMan_BloodHit matches without the call). Korea has no
+  list yet.
 
 ## Caveats
 

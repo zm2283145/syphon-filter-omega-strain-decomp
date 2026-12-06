@@ -329,6 +329,34 @@ static inline unsigned short R2() { return D_005723B0 == 1 ? 0x668 : 0x667; }
 static inline int R3() { if (D_005723B0 == 1) return 0x668; return 0x667; }
 static inline unsigned short R4() { unsigned short r; if (D_005723B0 == 1) r = 0x668; else r = 0x667; return r; }
 typedef char* (*QMF)();
+#if REGION_PAL
+/* PAL: the quit request (cDME::DoQuit, see GuiGameOptions_11.c) is latched once; NextFrame expands it inline. */
+extern "C" {
+extern unsigned char D_pal_0057D440; /* quit already requested */
+extern unsigned char D_pal_004F6380; /* quit box shown */
+extern int D_pal_0057D660;
+extern unsigned char D_005721D8;
+extern char D_005721E0[];
+extern char D_005721F0[];
+extern char D_pal_004A3EC8[]; /* "MC_ALERT" */
+extern char D_pal_004A3ED8[]; /* "HOST_LOST_NET" */
+extern char D_pal_004A3EF0[]; /* "GAME_DISCONNECT" */
+extern char D_pal_004A3F10[]; /* "HOST_ABORT_M" */
+extern char D_pal_004A3F20[]; /* "HOST_ABORT_T" */
+char* strncpy(char*, const char*, unsigned int);
+}
+static inline void DoQuit(unsigned char mode, const char* title, const char* msg)
+{
+    if (!D_pal_0057D440) {
+        D_005723B0 = mode;
+        D_005721D8 = 1;
+        strncpy(D_005721E0, title, 0x10);
+        if (msg) strncpy(D_005721F0, msg, 0x80);
+        else D_005721F0[0] = 0;
+        D_pal_0057D440 = 1;
+    }
+}
+#endif
 /* Quit message box, used at both quit tests of NextFrame (one helper; the earlier unit had two bodies).
  * The quit-message getter is held in the function-pointer local `pf`, declared before `fe`: the callee
  * address is then a low-numbered virtual register, removed by the colourer's first simplify scan before
@@ -336,7 +364,7 @@ typedef char* (*QMF)();
  * s4, front end s5 at the first site; s2/s3 at the second). No instruction is added. */
 static inline void QuitBox(void)
 {
- char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(D_0049C4B8); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0) REGION_KARG(0));
+ char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(REGION_SEL(D_0049C4B8, D_pal_004A3EC8)); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0) REGION_KARG(0));
 }
 unsigned char cMachine::NextFrame()
 {
@@ -517,6 +545,11 @@ unsigned char cMachine::NextFrame()
                     void* gameSound = cSystemContainer_GetSystem((&g_Game), D_004F2CC0);
                     QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGLIB::cNextFrameMsg(), gameSound, 1);
                 }
+#if REGION_PAL
+                /* PAL near miss (2 words): retail initialises this local through a temporary and a
+                 * copy (`addiu v0,zero,-2 ... daddu s4,v0`); every int form compiles to one addiu. */
+                int box = -2;
+#endif
                 if (g_IsMultiplayer) {
                     cHeadSet_NextFrame(0);
                     if (D_00572400) {
@@ -532,6 +565,17 @@ unsigned char cMachine::NextFrame()
                         while (cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, -1)) ;
                         ((VObj*)g_LocalPlayer->man)->SetState(4);
                     }
+#if REGION_PAL
+                    if (((unsigned char(*)())cDME::Quit)() && !D_pal_004F6380) {
+                        QuitBox();
+                        if (box != -2) cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, box);
+                        D_pal_004F6380 = 1;
+                    }
+                    if (TestAndClear(D_005723B8)) {
+                        cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);
+                        DoQuit(0, D_pal_004A3EF0, nGlobalization_GetString_charP(D_pal_004A3ED8));
+                    }
+#else
                     if (((unsigned char(*)())cDME::Quit)()) QuitBox();
                     if (TestAndClear(D_005723B8)) {
                         cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);
@@ -548,6 +592,7 @@ unsigned char cMachine::NextFrame()
                             String_Dtor(&title, 0);
                         }
                     }
+#endif
                 }
                 Gui_Canvas()->Render();
                 D_004EE478 = time;
@@ -610,6 +655,9 @@ unsigned char cMachine::NextFrame()
         if (STATE == 15 || STATE == 19) {
             if (g_IsMultiplayer) {
                 cNetObj_NextFrame();
+#if REGION_PAL
+                if (B3() && D_pal_0057D660 == 0) DoQuit(0, D_pal_004A3F20, nGlobalization_GetString_charP(D_pal_004A3F10));
+#endif
                 if (STATE != 19 && ((unsigned char(*)())cDME::Quit)()) QuitBox();
                 if (TestAndClear(D_005723B8)) cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);
             }

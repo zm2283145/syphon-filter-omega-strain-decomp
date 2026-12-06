@@ -718,6 +718,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
         }
         if (q.hit || (HGet(&s->h70) && clamped)) {
             if (s->type->kind != 4) {
+#if !REGION_PAL
                 if (q.hit && q.kind == 2 && HGet(&s->h70) && s->type->kind != 7 && s->range < D_0048B318 && SameTeam(q.hit)) {
                     int id = *nSfxLoader_GetHandle(0x26);
                     if (id > -1) {
@@ -727,6 +728,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
                         cDecalMan_AddProjectedDecal(g_DecalMgr, &a, id, z, D_0048B320);
                     }
                 }
+#endif
                 if (s->type->rC4 > 0.0f) {
                     if (s->type->fxD8 != -1) SfxParticleEffect_int_cMatrixR(s->type->fxD8, (M*)&s->m0);
                     V a; a = s->pos;
@@ -746,7 +748,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
                     if (HasCtl(HGet(&s->h68)) && HGet(&s->h68)->b14 && s->type->cls == 9 && !HasCtl(q.hit) && SameTeam(q.hit))
                         cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 0xA, 1);
                 }
-                AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, REGION_KSEL(0x1F5, 0x1f8)); if (ae) cAreaEffect_ctor(ae, HGet(&s->h68), s->m3, s->type, 1);
+                AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, REGION_KSEL(REGION_SEL(0x1F5, 0x1F7), 0x1f8)); if (ae) cAreaEffect_ctor(ae, HGet(&s->h68), s->m3, s->type, 1);
                 V b; b = s->m3;
                 Blast_Prepare(HGet(&s->h68), 1, 1, &b, 1, 1, 0.0f, 10.0f, 10.0f);
                 if (s->type->cls == 9) {
@@ -778,7 +780,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
                 {
                     AllocGuard g;
                     cParticle_dtor(e, -1);
-                    cMemMan_Deallocate(0, e, D_004A91A0, REGION_KSEL(0x216, 0x219));
+                    cMemMan_Deallocate(0, e, D_004A91A0, REGION_KSEL(REGION_SEL(0x216, 0x218), 0x219));
                 }
                 s->emitter = 0;
             }

@@ -3550,6 +3550,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiAgentModify_UserInterface",
+   "symbol": "GuiAgentModify_UserInterface",
+   "unit": "SFOGame/Source/GuiAgentModify",
+   "region_address": "0x003492B0",
+   "us_address": "0x00341330",
+   "size": 1600,
+   "carry_status": "absent"
+  },
+  {
    "name": "Vector_Insert_345110",
    "symbol": "Vector_Insert_345110",
    "unit": "SFOGame/Source/GuiAgentModify_3",
@@ -4915,6 +4924,15 @@
    "region_address": "0x0039BAD0",
    "us_address": "0x003767E0",
    "size": 312,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cVU1Man_SetView",
+   "symbol": "cVU1Man_SetView",
+   "unit": "Libs/SFOLib/Source/vu1man",
+   "region_address": "0x0039CF50",
+   "us_address": "0x00377C70",
+   "size": 660,
    "carry_status": "absent"
   },
   {
@@ -7943,6 +7961,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 725,
- "bytes": 504932
+ "count": 727,
+ "bytes": 507192
 }

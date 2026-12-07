@@ -1056,6 +1056,10 @@ static inline void Slider_1330(S_1330* o, W_1330* w, int kind, int v, int f)
     if (w) GuiWidget_SendMessage(o, w, kind, v, f);
 }
 
+#if REGION_KOR
+extern void cMan_SortParts(void* man);
+#endif
+
 void GuiAgentModify_UserInterface(S_1330* self, int back, int fwd)
 {
     int dir = 1;
@@ -1152,6 +1156,9 @@ void GuiAgentModify_UserInterface(S_1330* self, int back, int fwd)
         if (self->fEC == 2)
             GuiAgentModify_TattooPatchesLockout(self);
     }
+#if REGION_KOR
+    cMan_SortParts(&self->tbl->skel);
+#endif
 }
 #undef g_AgentPartCache /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */

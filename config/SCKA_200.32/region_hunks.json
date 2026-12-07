@@ -24907,6 +24907,79 @@
   "after_new": []
  },
  {
+  "file": "src/Libs/SFOLib/Source/vu1man.c",
+  "line": 68,
+  "before": [
+   "    float sx = 1.0f / wa;",
+   "    float sy = 1.0f / D_00538268[D_00538278];",
+   "    float* m = CamMtx(CurCam());",
+   "    V4f v(m[0] * sx, m[5] * sy, m[10], m[15]);",
+   "    __int128* pkt = (__int128*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 14, 0, 1);",
+   "    *(unsigned long*)pkt = 0x6C0E000111000000;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    __int128* p = (__int128*)((char*)pkt + 8);",
+   "    p[0] = view->r[0]; p[1] = view->r[1];",
+   "    p[2] = view->r[2]; p[3] = view->r[3];",
+   "    p[4] = proj->r[0]; p[5] = proj->r[1];",
+   "    p[6] = proj->r[2]; p[7] = proj->r[3];",
+   "    p[8] = *p90; p[9] = *pA0;",
+   "    p[10] = *pB0; p[11] = o->q150;",
+   "    p[12] = *(__int128*)&k; p[13] = *(__int128*)&v;",
+   "#else"
+  ],
+  "after": [
+   "    __int128* p = (__int128*)((char*)pkt + 8);",
+   "    p[0] = view->r[0]; p[1] = view->r[1]; p += 2;",
+   "    p[0] = view->r[2]; p[1] = view->r[3]; p += 2;",
+   "    p[0] = proj->r[0]; p[1] = proj->r[1]; p += 2;",
+   "    p[0] = proj->r[2]; p[1] = proj->r[3]; p += 2;",
+   "    p[0] = *p90; p[1] = *pA0; p += 2;"
+  ],
+  "after_new": [
+   "    __int128* p = (__int128*)((char*)pkt + 8);",
+   "    p[0] = view->r[0]; p[1] = view->r[1]; p += 2;",
+   "    p[0] = view->r[2]; p[1] = view->r[3]; p += 2;",
+   "    p[0] = proj->r[0]; p[1] = proj->r[1]; p += 2;",
+   "    p[0] = proj->r[2]; p[1] = proj->r[3]; p += 2;",
+   "    p[0] = *p90; p[1] = *pA0; p += 2;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/vu1man.c",
+  "line": 86,
+  "before": [
+   "    p[0] = view->r[2]; p[1] = view->r[3]; p += 2;",
+   "    p[0] = proj->r[0]; p[1] = proj->r[1]; p += 2;",
+   "    p[0] = proj->r[2]; p[1] = proj->r[3]; p += 2;",
+   "    p[0] = *p90; p[1] = *pA0; p += 2;",
+   "    p[0] = *pB0; p[1] = o->q150; p += 2;",
+   "    p[0] = *(__int128*)&k; p[1] = *(__int128*)&v;"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "static inline void merge_flush_func_00377C70(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00377C70 */",
+   "",
+   "/* merge_units: begin func_00377F20 */"
+  ],
+  "after_new": [
+   "}",
+   "static inline void merge_flush_func_00377C70(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00377C70 */",
+   "",
+   "/* merge_units: begin func_00377F20 */"
+  ]
+ },
+ {
   "file": "src/Libs/SFOLib/Source/vu1model.c",
   "line": 2,
   "before": [
@@ -45357,6 +45430,75 @@
    "        w = GuiManager_OpenGui(Gui_Manager(), D_004B9ED0, D_004B9EE8);",
    "        GuiCanvas_Transition(Gui_Canvas(), o, w);",
    "        return 1;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAgentModify.c",
+  "line": 1059,
+  "before": [
+   "",
+   "static inline void Slider_1330(S_1330* o, W_1330* w, int kind, int v, int f)",
+   "{",
+   "    if (w) GuiWidget_SendMessage(o, w, kind, v, f);",
+   "}",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "extern void cMan_SortParts(void* man);",
+   "#endif",
+   ""
+  ],
+  "after": [
+   "void GuiAgentModify_UserInterface(S_1330* self, int back, int fwd)",
+   "{",
+   "    int dir = 1;",
+   "    if ((back || fwd) && self->cur < 16 && self->count) {",
+   "        int old;",
+   "        int v;"
+  ],
+  "after_new": [
+   "void GuiAgentModify_UserInterface(S_1330* self, int back, int fwd)",
+   "{",
+   "    int dir = 1;",
+   "    if ((back || fwd) && self->cur < 16 && self->count) {",
+   "        int old;",
+   "        int v;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/GuiAgentModify.c",
+  "line": 1159,
+  "before": [
+   "                GuiTextWidget_SetText(self->w7C, D_004B9F78, 0);",
+   "            }",
+   "        }",
+   "        if (self->fEC == 2)",
+   "            GuiAgentModify_TattooPatchesLockout(self);",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    cMan_SortParts(&self->tbl->skel);",
+   "#endif"
+  ],
+  "after": [
+   "}",
+   "#undef g_AgentPartCache /* merge_units */",
+   "#undef GuiTextWidget_SetText /* merge_units */",
+   "#undef GuiWidget_SendMessage /* merge_units */",
+   "#undef GuiAgentModify_TattooPatchesLockout /* merge_units */",
+   "static inline void merge_flush_func_00341330(void) {} /* merge_units */"
+  ],
+  "after_new": [
+   "}",
+   "#undef g_AgentPartCache /* merge_units */",
+   "#undef GuiTextWidget_SetText /* merge_units */",
+   "#undef GuiWidget_SendMessage /* merge_units */",
+   "#undef GuiAgentModify_TattooPatchesLockout /* merge_units */",
+   "static inline void merge_flush_func_00341330(void) {} /* merge_units */"
   ]
  },
  {

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00377C70 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -64,6 +65,16 @@ extern "C" void cVU1Man_SetView(Obj7C70* o) {
     V4f v(m[0] * sx, m[5] * sy, m[10], m[15]);
     __int128* pkt = (__int128*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 14, 0, 1);
     *(unsigned long*)pkt = 0x6C0E000111000000;
+#if REGION_KOR
+    __int128* p = (__int128*)((char*)pkt + 8);
+    p[0] = view->r[0]; p[1] = view->r[1];
+    p[2] = view->r[2]; p[3] = view->r[3];
+    p[4] = proj->r[0]; p[5] = proj->r[1];
+    p[6] = proj->r[2]; p[7] = proj->r[3];
+    p[8] = *p90; p[9] = *pA0;
+    p[10] = *pB0; p[11] = o->q150;
+    p[12] = *(__int128*)&k; p[13] = *(__int128*)&v;
+#else
     __int128* p = (__int128*)((char*)pkt + 8);
     p[0] = view->r[0]; p[1] = view->r[1]; p += 2;
     p[0] = view->r[2]; p[1] = view->r[3]; p += 2;
@@ -72,6 +83,7 @@ extern "C" void cVU1Man_SetView(Obj7C70* o) {
     p[0] = *p90; p[1] = *pA0; p += 2;
     p[0] = *pB0; p[1] = o->q150; p += 2;
     p[0] = *(__int128*)&k; p[1] = *(__int128*)&v;
+#endif
 }
 static inline void merge_flush_func_00377C70(void) {} /* merge_units */
 #pragma pop /* merge_units */

@@ -1,6 +1,21 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, Korean round 19)
+## Latest verified snapshot (2026-12-06, Korean round 20)
+
+Korean matching (SCKA_200.32): two more functions match through region source,
+so 727 functions match by region source.
+- `GuiAgentModify_UserInterface`: the Korean build calls `cMan_SortParts` on
+  the agent's skeleton at the end of the function.
+- `cVU1Man_SetView`: the Korean build writes the view packet's quadwords at
+  fixed offsets from one base pointer, without advancing it.
+
+Korean: 14,301 / 14,342 functions, 3,622,460 / 3,659,108 code bytes (99.00%).
+PAL is unchanged at 14,342 / 14,342 (485 region-source). The US build is
+unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`. No
+carried-over match was lost in either region.
+
+## Previous verified snapshot (2026-12-06, Korean round 19)
 
 Korean matching (SCKA_200.32): two more functions match through region source,
 so 725 functions match by region source.

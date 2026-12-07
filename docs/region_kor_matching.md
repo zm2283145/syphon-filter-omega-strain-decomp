@@ -548,6 +548,16 @@ matches, but a data relocation target differs); `mismatch`.
     data pointer, which changes the register colours) and `cHotbox_HandleEnter` (the hoist works, but the Korean frame
     is 0x40 bytes larger and the body differs elsewhere).
 
+* **Round 20 (copilot-kor-7): an extra call and indexed packet stores.**
+  * **`GuiAgentModify_UserInterface`.** The Korean build ends with an unconditional
+    `cMan_SortParts(&self->tbl->skel);` (`REGION_KOR`). The extra call alone explains every differing word, including
+    the register colours.
+  * **`cVU1Man_SetView`.** The Korean build stores the 14 packet quadwords as `p[0]`..`p[13]` from one base pointer
+    instead of `p[0]; p[1]; p += 2;` pairs (`REGION_KOR` block in `vu1man.c`), which also removes the pointer
+    increments (0xC bytes smaller).
+  * Still open: `Parts_SetTypeFlag` (28 calls where Korean computes `a1` before `a0`, 56 words; no source form or
+    MW build tried reproduces that order) and `cModeSwitch_33_ctor` (rewritten, frame 0x10 bytes larger).
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop

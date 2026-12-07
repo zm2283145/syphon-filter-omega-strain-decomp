@@ -89,6 +89,10 @@ rounds; in practice 2–3). No two blocks may overlap.
    exactly one in the neighbour gap), and it has independent evidence (a
    field agreeing with another block's resolution or an anchor) or is
    strong.
+   A block placed at a neighbour's displacement remembers that neighbour.
+   If the neighbour is later unplaced (step 4 moves it, or it is found to
+   belong to another function), the blocks placed through it are unplaced
+   too, so later passes can place them on their own evidence.
 4. **Move functions to their references.** A function moves to address A
    when its masked bytes occur at A, and more referring blocks point at A
    than at its current place or any other address. A referrer counts only
@@ -193,14 +197,14 @@ sizes and categories. The `main` category is named after the serial.
 | --- | --- | --- | --- | --- |
 | `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 (100%) | 339,640 / 339,664 | 4,132 / 4,133 |
 | `SCES_520.33` | 14,054 / 14,348 | 3,441,560 (94.02%) | 298,669 (87.93%) | 3,815 / 4,133 |
-| `SCKA_200.32` | 14,301 / 14,342 | 3,622,460 (99.00%) | 296,531 (87.30%) | 3,823 / 4,054 |
+| `SCKA_200.32` | 14,307 / 14,342 | 3,623,188 (99.02%) | 296,887 (87.41%) | 3,799 / 4,022 |
 
 Region differences (code only):
 
 | | Shared with US | Region-specific |
 | --- | --- | --- |
 | `SCES_520.33` | 13,850 / 13,869 functions, 99.95% of 3,341,596 B | 204 / 479 functions, 31.87% of 318,876 B |
-| `SCKA_200.32` | 13,574 / 13,577 functions, 99.99% of 3,134,060 B | 727 / 765 functions, 93.05% of 525,048 B |
+| `SCKA_200.32` | 13,575 / 13,576 functions, 100.00% of 3,134,028 B | 732 / 766 functions, 93.18% of 525,080 B |
 
 Credited functions by kind:
 

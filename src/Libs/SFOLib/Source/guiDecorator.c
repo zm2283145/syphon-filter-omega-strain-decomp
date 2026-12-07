@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_00416830 */
 #pragma push /* merge_units */
 /* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
@@ -202,10 +203,14 @@ char * GuiDecorator_dtor(char * arg0, long long arg1) {
         if (temp_v0 != NULL) {
             F_(temp_v0, 0x44, int) = (int)(temp_v0);
         }
+#if REGION_KOR
+        GuiAbstractInterface_dtor((struct GuiObject*)arg0, 0);
+#else
         if (arg0 != NULL) {
             F_(arg0, 0x0, int) = (int)(&(*(char*)D_004E09B0));
             D_00572130 -= 1;
         }
+#endif
         if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
             operator_delete(arg0);
         }
@@ -237,9 +242,16 @@ static inline void merge_flush_func_00416A00(void) {} /* merge_units */
 
 
 /* Constructor of a direct GuiObject subclass. */
+#if REGION_KOR
+extern GuiObject* GuiAbstractInterface_ctor(GuiObject* self);
+#endif
 GuiObject* GuiDecorator_ctor(GuiObject* self) {
+#if REGION_KOR
+    GuiAbstractInterface_ctor(self);
+#else
     self->vtable = ((char*)D_004E09B0);
     D_00572130 = D_00572130 + 1;
+#endif
     self->vtable = ((char*)D_004E0960);
     self->unk04 = 0;
     return self;

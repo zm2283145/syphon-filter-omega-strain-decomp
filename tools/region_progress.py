@@ -546,6 +546,9 @@ class Matcher:
         self.anchors = Anchors([], [])
         self.located_us, self.located_starts = [], []
         self.agree_refs = {}
+        # block index -> indices of the placed blocks its neighbour placement
+        # relied on
+        self.basis = {}
 
     # -- placement bookkeeping --
 
@@ -555,8 +558,18 @@ class Matcher:
         self.ambiguous.discard(b.index)
 
     def unplace(self, b):
+        if b.region is None:
+            return
         self.occupied.remove(b.region, b)
         b.region, b.status = None, "missing"
+        # A block placed only because it sat next to b (no relocation
+        # evidence of its own) loses that justification with b.
+        self.basis.pop(b.index, None)
+        for i in [i for i, refs in self.basis.items() if b.index in refs]:
+            c = self.blocks[i]
+            if i in self.basis and c.index not in self.moved:
+                self.unplace(c)
+            self.basis.pop(i, None)
 
     def to_region(self, addr):
         i = bisect.bisect_right(self.located_starts, addr) - 1
@@ -712,12 +725,13 @@ class Matcher:
                     prev = b
                     continue
                 nb = following[b.index]
-                cands = []
+                cands, used = [], {}
                 for ref in (prev, nb):
                     if ref is not None:
                         r = b.us + ref.region - ref.us
                         if r not in cands and self.occupied.free(r, b.size) and p.equal(region, r, b.size):
                             cands.append(r)
+                            used[r] = {ref.index}
                 if not cands:
                     wlo = prev.region + prev.size if prev else lo
                     whi = nb.region if nb else hi
@@ -732,7 +746,9 @@ class Matcher:
                                 continue
                             cands = good
                 if cands:
+                    refs = used.get(cands[0], {x.index for x in (prev, nb) if x is not None})
                     self.place(b, cands[0])
+                    self.basis[b.index] = refs
                     prev = b
                     changed = placed_any = True
         return placed_any

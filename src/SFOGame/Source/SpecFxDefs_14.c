@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* headers shared by the blocks below */
 #include "types.h"
 
@@ -115,7 +116,9 @@ extern int Global_SmokeToronto3(void);
 extern int Global_SnowBelarus2(void);
 
 int Script_SnowBelarus2(void) {
+#if !REGION_KOR
     Global_SnowBelarus2();
+#endif
     return 0;
 }
 

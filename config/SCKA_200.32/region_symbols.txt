@@ -289,3 +289,6 @@ KOR_0058FB20 = 0x0058FB20; /* Korean counterpart of PAL D_pal_0057D660 (include/
 ezNetCtlUnloadModemCnf = 0x003642C0; /* libezctl: Korean copy of the PAL-only ezNetCtlUnloadModemCnf (PAL 0x003620B0) */
 ezNetCtlWaitEventTO = 0x003645E0; /* libezctl: Korean copy of the PAL-only ezNetCtlWaitEventTO (PAL 0x003623D0) */
 ezNetCnfGetCount = 0x00364EF8; /* libezcnf: Korean copy of the PAL-only ezNetCnfGetCount (PAL 0x00362CE8) */
+CharMap_dtor = 0x00466E30; /* Korean-only CharMap destructor (self, flags), registered by StaticInit_globalization */
+KOR_00574708 = 0x00574708; /* __register_global_object link record for the Korean CharMap object (D_0055CA90) */
+GuiAbstractInterface_ctor = 0x00446720; /* Korean-only out-of-line GuiAbstractInterface constructor, called by GuiDecorator_ctor (inlined in US/PAL) */

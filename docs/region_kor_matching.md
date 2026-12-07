@@ -558,6 +558,20 @@ matches, but a data relocation target differs); `mismatch`.
   * Still open: `Parts_SetTypeFlag` (28 calls where Korean computes `a1` before `a0`, 56 words; no source form or
     MW build tried reproduces that order) and `cModeSwitch_33_ctor` (rewritten, frame 0x10 bytes larger).
 
+* **Round 21 (copilot-kor-7): small Korean differences and a carry-over fix.**
+  * **`Script_SnowBelarus2`.** The Korean build no longer calls `Global_SnowBelarus2` (absent in Korean) and only returns 0 (`#if !REGION_KOR` in `SpecFxDefs_14.c`).
+  * **`StaticInit_globalization`.** The Korean build calls `CharMap_ctor(map, 0, 0)` and registers the global `CharMap` for destruction (`CharMap_dtor`
+    and `KOR_00574708` added to `region_symbols.txt`).
+  * **`GuiDecorator_dtor` / `GuiDecorator_ctor`.** The Korean build calls `GuiAbstractInterface_dtor` and
+    `GuiAbstractInterface_ctor` (new in `region_symbols.txt`) out of line, where US and PAL inline them.
+  * **`ConcreteWidgetClassRep_GuiAgentSave_Create`.** The Korean object is 4 bytes larger (`REGION_KSEL(0x80, 0x84)`).
+  * **Carry-over fix.** `tools/region_progress.py` now records which neighbour each displacement placement relied on,
+    and unplaces those blocks when the neighbour is unplaced. As a result, `GuiObjectives_IsClass` is no longer
+    credited at 0x47A3C0, which is `GuiMapScreen_IsClass`; it is now compiled at 0x46C100. PAL function
+    placements are unchanged.
+  * Still open: `cSnowEffect_Render` (Korean prefix checks the level and the player's zone area; the best source
+    form is one word off, because our compiler fills the last `beq` delay slot, where Korean has a `nop`).
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop

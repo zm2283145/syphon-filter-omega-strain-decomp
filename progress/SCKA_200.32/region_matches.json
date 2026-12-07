@@ -1345,6 +1345,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "Script_SnowBelarus2",
+   "symbol": "Script_SnowBelarus2",
+   "unit": "SFOGame/Source/SpecFxDefs_14",
+   "region_address": "0x00232DE0",
+   "us_address": "0x00232690",
+   "size": 8,
+   "carry_status": "ambiguous"
+  },
+  {
    "name": "SfxAtmosphericParticleEffect_eAtmosphericEffect",
    "symbol": "SfxAtmosphericParticleEffect_eAtmosphericEffect",
    "unit": "SFOGame/Source/SpecFxDefs_6",
@@ -2053,6 +2062,15 @@
    "region_address": "0x00295B90",
    "us_address": "0x00293AF0",
    "size": 1200,
+   "carry_status": "absent"
+  },
+  {
+   "name": "ConcreteWidgetClassRep_GuiAgentSave_Create",
+   "symbol": "ConcreteWidgetClassRep_GuiAgentSave_Create",
+   "unit": "SFOGame/Source/GuiCommandCenter",
+   "region_address": "0x00296090",
+   "us_address": "0x00293FC0",
+   "size": 228,
    "carry_status": "absent"
   },
   {
@@ -6034,6 +6052,24 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiDecorator_dtor",
+   "symbol": "GuiDecorator_dtor",
+   "unit": "Libs/SFOLib/Source/guiDecorator",
+   "region_address": "0x0043D280",
+   "us_address": "0x00416A00",
+   "size": 120,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiDecorator_ctor",
+   "symbol": "GuiDecorator_ctor",
+   "unit": "Libs/SFOLib/Source/guiDecorator",
+   "region_address": "0x0043D300",
+   "us_address": "0x00416A90",
+   "size": 56,
+   "carry_status": "absent"
+  },
+  {
    "name": "GuiInterfaceDecorator_Load",
    "symbol": "GuiInterfaceDecorator_Load",
    "unit": "Libs/SFOLib/Source/guiInterfaceDecorator_3",
@@ -6535,6 +6571,15 @@
    "region_address": "0x004E4440",
    "us_address": "0x004D68C0",
    "size": 148,
+   "carry_status": "absent"
+  },
+  {
+   "name": "StaticInit_globalization",
+   "symbol": "StaticInit_globalization",
+   "unit": "main/sinit/func_004D6B50",
+   "region_address": "0x004E46D0",
+   "us_address": "0x004D6B50",
+   "size": 276,
    "carry_status": "absent"
   },
   {
@@ -7245,6 +7290,12 @@
    "size": 120
   },
   {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/GuiObjectives",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
    "symbol": "__dt__11PV_0029D120Fv",
    "unit": "SFOGame/Source/GuiOnlineConnect",
    "region_address": "0x002A05C0",
@@ -7857,10 +7908,10 @@
    "carry_status": "unplaced"
   },
   {
-   "name": "GuiMapScreen_IsClass",
-   "unit": "SFOGame/Source/GuiMapScreen",
-   "region_address": "0x0047A3C0",
-   "us_address": "0x00464890",
+   "name": "GuiObjectives_IsClass",
+   "unit": "SFOGame/Source/GuiObjectives",
+   "region_address": "0x0046C100",
+   "us_address": "0x00367AF0",
    "size": 40,
    "carry_status": "unplaced"
   },
@@ -7869,14 +7920,6 @@
    "unit": "main/sinit/func_004D2E80",
    "region_address": "0x004E0880",
    "us_address": "0x004D2E80",
-   "size": 44,
-   "carry_status": "unconfirmed"
-  },
-  {
-   "name": "StaticInit_GuiOnlineOfflineSelect",
-   "unit": "main/sinit/func_004D30D0",
-   "region_address": "0x004E0AD0",
-   "us_address": "0x004D30D0",
    "size": 44,
    "carry_status": "unconfirmed"
   },
@@ -7961,6 +8004,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 727,
- "bytes": 507192
+ "count": 732,
+ "bytes": 507880
 }

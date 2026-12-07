@@ -1,6 +1,23 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, source merging batch rm11)
+## Latest verified snapshot (2026-12-07, Korean round 21)
+
+Korean matching (SCKA_200.32): five more functions match through region
+source, so 732 functions match by region source.
+- `Script_SnowBelarus2`, `StaticInit_globalization`, `GuiDecorator_dtor`,
+  `GuiDecorator_ctor`, and `ConcreteWidgetClassRep_GuiAgentSave_Create`.
+- Carry-over fix in `tools/region_progress.py`: a block placed at a
+  neighbour's displacement is unplaced again when that neighbour is unplaced.
+  This moves `GuiObjectives_IsClass` off a false spot at 0x47A3C0 (now
+  `GuiMapScreen_IsClass`) and to the compiled copy at 0x46C100.
+
+Korean: 14,307 / 14,342 functions, 3,623,188 / 3,659,108 code bytes (99.02%).
+PAL is unchanged at 14,342 / 14,342 (485 region-source); with the fix, two more
+PAL data blocks match (298,705 data bytes). The US build is unchanged: retail
+SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+No carried-over match was lost in either region.
+
+## Previous verified snapshot (2026-12-07, source merging batch rm11)
 
 Declaration-only source rework merged 11 more units, taking the tree from 4,033 to 4,022 units:
 

@@ -40,7 +40,7 @@ extern "C" {
     char* std_basic_string_char_char_traits_char_c_str(PStrNA*);
     void* String_Dtor(void*, short);
     int func_pal_0041ED90(PStrNA*);
-    void func_pal_002B82C0(Screen*);
+    void GuiNetAgencyCell_UpdateCellMessage(Screen*);
 }
 #endif
 #define AC(x) ((x) + REGION_KSEL(REGION_SEL(0, 1), 1))
@@ -94,7 +94,7 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
 #else
                 if (func_pal_0041ED90(&t) && SFOLobby_CellSetMessage(temp_v0_3, std_basic_string_char_char_traits_char_c_str(&t)) != 0) {
 #endif
-                    func_pal_002B82C0(temp_s4);
+                    GuiNetAgencyCell_UpdateCellMessage(temp_s4);
 #else
                 if (SFOLobby_CellSetMessage(temp_v0_3, var_s0) != 0) {
                     int temp_v0_4 = cDME_GetLobby();

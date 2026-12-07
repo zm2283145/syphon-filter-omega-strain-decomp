@@ -609,7 +609,7 @@ static inline void merge_flush_func_0025AD80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0025AD80 */
 
-/* merge_units: begin func_0025C650 */
+/* merge_units: begin cGrenade_RenderArc */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #pragma opt_loop_invariants off
@@ -671,7 +671,7 @@ void cVector_opAssign(V4_2A20* d, V_0025C650* s);
 void tIRGBA_opAssign_tRGBAR(V4_2A20* d, tRGBA* s);
 void XLib_DrawStrip(void* s);
 void std_vector_deleter_cVector_clear(VList* l);
-void func_0025C650(void);
+void cGrenade_RenderArc(void);
 }
 #define D_00539224 (D_00539210.f24)
 #define D_00539228 (D_00539210.f28)
@@ -693,7 +693,7 @@ static inline void Emit_2A20(V_0025C650* pos, tRGBA* col)
     D_005381F8 = 2LL << 32;
 }
 
-extern "C" void func_0025C650(void)
+extern "C" void cGrenade_RenderArc(void)
 {
     tRGBA arcCol(D_0048AFB0, D_0048AFB8, D_0048AFC0, D_0048AFC8);
     int saved;
@@ -733,4 +733,4 @@ extern "C" void func_0025C650(void)
 #undef cVector_opAssign /* merge_units */
 static inline void merge_flush_func_0025C650(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0025C650 */
+/* merge_units: end cGrenade_RenderArc */

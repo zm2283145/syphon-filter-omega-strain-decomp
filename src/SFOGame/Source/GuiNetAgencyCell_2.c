@@ -69,9 +69,12 @@ void* GuiWidget_FindChild_charP(void*, char*); /* merge_units */
 
 char* nGlobalization_GetString_charP(char* key);
 #if REGION_PAL || REGION_KOR
-int func_pal_0041F810(Str_002AFA80* s);
+#if REGION_KOR /* Korean links these under other names */
+#define globalization_Utf8ToLocal_String KOR_00423440
+#endif
+int globalization_Utf8ToLocal_String(Str_002AFA80* s);
 char* std_basic_string_char_char_traits_char_c_str(Str_002AFA80* s);
-void func_pal_002B82C0(Self_002AFA80* self);
+void GuiNetAgencyCell_UpdateCellMessage(Self_002AFA80* self);
 #endif
 }
 static inline W_002AFA80* FindAs_002AFA80(Self_002AFA80* self, char* name, char* type)
@@ -112,7 +115,7 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
                 Str_002AFA80 tmp;
                 Str_002AFA80 s;
                 std_basic_string_char_char_traits_char_ctor_charP(&tmp, n);
-                func_pal_0041F810(&tmp);
+                globalization_Utf8ToLocal_String(&tmp);
                 Libc_Strcpy(ag->name, std_basic_string_char_char_traits_char_c_str(&tmp));
                 std_basic_string_char_char_traits_char_ctor_charP(&s, n);
                 std_basic_string_char_char_traits_char_assign_basicstringR(&self->s174, &s);
@@ -132,7 +135,7 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
                 String_Dtor(&s2, 0);
             }
 #if REGION_PAL || REGION_KOR
-            func_pal_002B82C0(self);
+            GuiNetAgencyCell_UpdateCellMessage(self);
 #else
             g2 = cDME_GetLobby();
             if (g2) {

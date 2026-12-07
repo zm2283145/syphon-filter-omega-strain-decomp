@@ -45,16 +45,16 @@ static inline void merge_flush_func_004143D0(void) {} /* merge_units */
 typedef struct PalAlloc414410 { char tag; } PalAlloc414410;
 extern "C" ShortStr* std_basic_string_char_char_traits_char_do_replace(ShortStr* self, unsigned int pos, unsigned int n,
                                    const char* first, const char* last, PalAlloc414410 alloc);
-extern "C" ShortStr* func_pal_002A2DC0(ShortStr* self, const ShortStr* src);
+extern "C" ShortStr* std_basic_string_char_char_traits_char_assign_basicstringR_pal2A2DC0(ShortStr* self, const ShortStr* src);
 
 extern "C" void std_fill_n_cString_int_fill_n(ShortStr* first, unsigned int n, const ShortStr* value)
 {
     for (; n != 0; --n, ++first) {
-        func_pal_002A2DC0(first, value);
+        std_basic_string_char_char_traits_char_assign_basicstringR_pal2A2DC0(first, value);
     }
 }
 
-extern "C" ShortStr* func_pal_002A2DC0(ShortStr* self, const ShortStr* src)
+extern "C" ShortStr* std_basic_string_char_char_traits_char_assign_basicstringR_pal2A2DC0(ShortStr* self, const ShortStr* src)
 {
     bool selfLong = ShortStr_IsLong(self);
     if (!selfLong && !ShortStr_IsLong(src)) {
@@ -102,14 +102,14 @@ static inline void merge_flush_func_00414410(void) {} /* merge_units */
 #pragma cplusplus on
 
 #if REGION_PAL || REGION_KOR
-extern "C" ShortStr* func_pal_002A2DC0(ShortStr* self, const ShortStr* src);
+extern "C" ShortStr* std_basic_string_char_char_traits_char_assign_basicstringR_pal2A2DC0(ShortStr* self, const ShortStr* src);
 
 extern "C" ShortStr* std_copy_backward_cString_copy_backward(ShortStr* first, ShortStr* last, ShortStr* result)
 {
     while (first < last) {
         --last;
         --result;
-        func_pal_002A2DC0(result, last);
+        std_basic_string_char_char_traits_char_assign_basicstringR_pal2A2DC0(result, last);
     }
     return result;
 }

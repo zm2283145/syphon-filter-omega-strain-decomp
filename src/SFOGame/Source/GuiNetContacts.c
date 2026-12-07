@@ -205,7 +205,10 @@ const unsigned int D_004ABB08[2] = { 0x0, 0x0 };
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
 extern void std_basic_string_char_char_traits_char_assign_basicstringR(String* dst, String* src);
 #if REGION_PAL
-extern int func_pal_0041F810(String* s);
+#if REGION_KOR /* Korean links these under other names */
+#define globalization_Utf8ToLocal_String KOR_00423440
+#endif
+extern int globalization_Utf8ToLocal_String(String* s);
 #elif REGION_KOR
 extern int KOR_00423440(String* s);
 #endif
@@ -247,7 +250,7 @@ void GuiNetContacts_SelectAgentRemove(Obj2AD* o, NameRec* rec)
     std_basic_string_char_char_traits_char_assign_basicstringR(&o->name, &tmp);
     String_Dtor(&tmp, 0);
 #if REGION_PAL
-    func_pal_0041F810(&o->name);
+    globalization_Utf8ToLocal_String(&o->name);
 #elif REGION_KOR
     KOR_00423440(&o->name);
 #endif

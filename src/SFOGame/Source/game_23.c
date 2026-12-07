@@ -49,7 +49,7 @@ int GetSceneManager(void);
 void cSceneManager_UpdateActivation(int z);
 void cSceneManager_Render(int z);
 void cBulletManager_Render(void);
-void func_0025C650(void);
+void cGrenade_RenderArc(void);
 void cAirTaser_RenderAll(void);
 void cHud_Render(int x);
 void cScreenFader_Render(int x, int y);
@@ -127,7 +127,7 @@ void cGameSystem_Render(World* self)
     if (!self->bD9) {
         cSceneManager_Render(GetSceneManager());
         cBulletManager_Render();
-        func_0025C650();
+        cGrenade_RenderArc();
         cAirTaser_RenderAll();
     }
     cHud_Render(self->xDC);

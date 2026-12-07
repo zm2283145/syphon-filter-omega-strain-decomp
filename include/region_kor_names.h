@@ -107,24 +107,13 @@
 #define D_pal_005908A4 KOR_005A2D64
 #define D_pal_005908A8 KOR_005A2D68
 #define D_pal_005908AC KOR_005A2D6C
-#define func_pal_00129630 KOR_00129630
 #define func_pal_0012EF90 KOR_0012EF90
-#define func_pal_002A2DC0 KOR_002A4100
-#define func_pal_002A4650 KOR_002A62C0
-#define func_pal_002A4770 KOR_002A63E0
 #define func_pal_002A8630 KOR_002AA330
-#define func_pal_002B2360 KOR_002B4100
-#define func_pal_002B82C0 KOR_002BA100
 #define func_pal_00332A50 KOR_00334C00
 #define func_pal_003625E0 KOR_003647F0
 #define func_pal_003628A8 KOR_00364AB8
-#define func_pal_00371590 KOR_003737A0
 #define func_pal_00378880 KOR_0037B210
 #define func_pal_0041ED90 KOR_004229E0
-#define func_pal_0041F3A0 KOR_00422FF0
-#define func_pal_0041F810 KOR_00423440
-#define func_pal_00420160 KOR_00423AA0
 #define func_pal_0042F490 KOR_00432DD0
-#define func_pal_0042F6F0 KOR_00433030
 
 #endif /* REGION_KOR_NAMES_H */

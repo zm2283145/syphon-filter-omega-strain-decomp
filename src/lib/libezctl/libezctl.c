@@ -35,7 +35,7 @@ extern char *strncpy(char *, const char *, unsigned int);
 extern void SyncDCache(void *, void *);
 extern void func_pal_003628A8(char *, void *, char *);
 extern void func_pal_003625E0(void *, char *, int, int);
-int func_pal_003623D0(int timeout);
+int ezNetCtlWaitEventTO(int timeout);
 
 #define EZ_LOG(fn) scePrintf("%s> ", fn)
 #define EZ_BUF_SIZE 0x180
@@ -111,7 +111,7 @@ int ezNetCtlSetProperties(int props)
     EZ_LOG("ezNetCtlSetProperties");
     scePrintf("returned %d\n", r);
     do {
-        r = func_pal_003623D0(2000);
+        r = ezNetCtlWaitEventTO(2000);
     } while (r >= 2);
     return r;
 }
@@ -132,7 +132,7 @@ int ezNetCtlSetCombination(char *fname, char *usrName)
     EZ_LOG("ezNetCtlSetCombination");
     scePrintf("returned %d\n", r);
     do {
-        r = func_pal_003623D0(2000);
+        r = ezNetCtlWaitEventTO(2000);
     } while (r >= 2);
     return r;
 }
@@ -153,7 +153,7 @@ int ezNetCtlPreloadModemCnf(char *name)
 }
 
 /* ezNetCtlUnloadModemCnf (PAL only) */
-int func_pal_003620B0(void)
+int ezNetCtlUnloadModemCnf(void)
 {
     int *res = (int *)D_pal_0053B640;
     if (!D_pal_0053B7EC) {
@@ -210,7 +210,7 @@ int ezNetCtlGetStatus(EzNetCtlState *st, int a1, int a2)
 }
 
 /* ezNetCtlWaitEventTO (PAL only): waits up to `timeout` for an interface event. */
-int func_pal_003623D0(int timeout)
+int ezNetCtlWaitEventTO(int timeout)
 {
     int *res = (int *)D_pal_0053B640;
     if (!D_pal_0053B7EC) {

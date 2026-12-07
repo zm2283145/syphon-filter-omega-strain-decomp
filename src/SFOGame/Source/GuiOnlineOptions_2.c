@@ -41,7 +41,7 @@ extern int GuiLobbyScreen_onMessage(S2A97F0* s, int a, unsigned short b, int c, 
 #if REGION_PAL || REGION_KOR
 extern void* D_004FFC04;
 extern unsigned char D_pal_0057D638; /* busy flag of the 0x21 handler */
-extern void func_pal_002A4770(void*);
+extern void FrontEnd_StartSplashThread(void*);
 extern void FrontEnd_StopSplashThread(void*);
 extern void* Gui_Manager(void);
 extern void* Gui_Canvas(void);
@@ -70,7 +70,7 @@ static inline void pal_to_onoffsel(S2A97F0* s)
     void* scr;
     void* ui;
     int box;
-    func_pal_002A4770(D_004FFC04);
+    FrontEnd_StartSplashThread(D_004FFC04);
     scr = GuiManager_OpenGui(Gui_Manager(), "GuiOnlineOfflineSelect", "ONOFFSEL");
     ui = D_004FFC04;
     box = cGameFrontEnd_PushMessageBox(ui, 0, "", GuiLobbyScreen_GetLobbyString(s, 0x77, 0, 0, 0, 0), 0, 0, 0);
@@ -478,8 +478,8 @@ static inline W_002A9BA0* FindAs_002A9BA0(S_002A9BA0* self, char* name, char* ty
 extern "C" unsigned char D_pal_0057D638;
 extern "C" char* D_pal_00492DC0;
 extern "C" char* D_pal_00492DB0;
-extern "C" void func_pal_002A4770(void*);
-extern "C" void func_pal_002A4650(void*);
+extern "C" void FrontEnd_StartSplashThread(void*);
+extern "C" void FrontEnd_StopSplashThread(void*);
 #endif
 extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
 {
@@ -530,7 +530,7 @@ extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
             void* ui = D_004FFC04;
             box = cGameFrontEnd_PushMessageBox(ui, 0, D_004AB808, GuiLobbyScreen_GetLobbyString(self, 0xF, 0, 0, 0, 0), 0, 0);
         }
-        func_pal_002A4770(D_004FFC04);
+        FrontEnd_StartSplashThread(D_004FFC04);
 #endif
         ok = SFOLobby_ServerMuisGetRegionList(g);
         if (ok) {
@@ -550,7 +550,7 @@ extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
         }
 #if REGION_PAL || REGION_KOR
         cGameFrontEnd_PopMessageBox(D_004FFC04, box);
-        func_pal_002A4650(D_004FFC04);
+        FrontEnd_StopSplashThread(D_004FFC04);
 #endif
         if (!ok || !self->p90->f94) {
             void* ui = D_004FFC04;

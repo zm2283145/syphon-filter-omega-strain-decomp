@@ -80130,7 +80130,7 @@
   "before": [
    "void cSceneManager_Render(int z);",
    "void cBulletManager_Render(void);",
-   "void func_0025C650(void);",
+   "void cGrenade_RenderArc(void);",
    "void cAirTaser_RenderAll(void);",
    "void cHud_Render(int x);",
    "void cScreenFader_Render(int x, int y);"

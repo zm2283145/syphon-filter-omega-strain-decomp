@@ -153,12 +153,15 @@ static inline unsigned char Find_D390(int n, List_D390* l, bool any)
     return ok;
 }
 #if REGION_PAL || REGION_KOR
-/* PAL: lobby entry names are localised (func_pal_0041F810) before comparing, the failure texts use
+/* PAL: lobby entry names are localised (globalization_Utf8ToLocal_String) before comparing, the failure texts use
  * lobby string 0x99, a failed universe connect returns to the start screen behind the splash
  * thread, and the server notices are fetched by an out-of-line call. */
 extern "C" {
 extern unsigned char D_pal_0057D638;
-int func_pal_0041F810(void*);
+#if REGION_KOR /* Korean links these under other names */
+#define globalization_Utf8ToLocal_String KOR_00423440
+#endif
+int globalization_Utf8ToLocal_String(void*);
 void FrontEnd_StartSplashThread(void*);
 void FrontEnd_StopSplashThread(void*);
 int GuiOnlineConnect_RetrieveServerNotices(void*);
@@ -177,7 +180,7 @@ static inline unsigned char Find_pal_D390(int n, List_D390* l, bool any, Str_D39
         for (j = 0; j < l->count; j++) {
             Ent_D390* e = (Ent_D390*)SFOLobbyList_GetSlot(l, j);
             std_basic_string_char_char_traits_char_ctor_charP(k, e->name);
-            func_pal_0041F810(k);
+            globalization_Utf8ToLocal_String(k);
             if (e && e->key == key && String_CompareNoCase(std_basic_string_char_char_traits_char_c_str(k), name) == 0) {
                 if (SFOLobby_RegionSelect(n, j)) ok = 1;
                 String_Dtor(k, 0);
@@ -231,10 +234,10 @@ extern "C" void GuiOnlineConnect_DnasRetry(O_D390* o)
         for (i = 0; i < o->lst.count; i++) {
             e = (char*)SFOLobbyList_GetSlot(&o->lst, i);
             std_basic_string_char_char_traits_char_ctor_charP(&u, e);
-            func_pal_0041F810(&u);
+            globalization_Utf8ToLocal_String(&u);
             if (e && (String_CompareNoCase(std_basic_string_char_char_traits_char_c_str(&u), cur) == 0 || any)) {
                 std_basic_string_char_char_traits_char_ctor_charP(&nm, e + 0x104);
-                func_pal_0041F810(&nm);
+                globalization_Utf8ToLocal_String(&nm);
                 cGameFrontEnd_SetName(D_004FFC04, std_basic_string_char_char_traits_char_c_str(&nm));
                 found = i;
                 String_Dtor(&nm, 0);

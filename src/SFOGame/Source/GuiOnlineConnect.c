@@ -534,7 +534,7 @@ int sprintf(char*, const char*, ...);
 void std_basic_string_char_char_traits_char_assign_basicstringR(void*, const void*);
 int String_CompareNoCase(const char*, const char*);
 char* Libc_Strcpy(char*, const char*);
-void func_pal_00129630(char*);
+void strlwr(char*);
 unsigned int strlen(const char*);
 int Libc_Strncmp(const char*, const char*, unsigned int);
 char* strstr(const char*, const char*);
@@ -672,7 +672,7 @@ extern "C" void GuiOnlineConnect_ListConfigs(PS_0029D120* self)
             if (e->fC >= 0) {
                 char tmp[0x100];
                 Libc_Strcpy(tmp, e->fC00);
-                func_pal_00129630(tmp);
+                strlwr(tmp);
                 const char* k1 = "aolnet";
                 const char* k2 = ".userid.";
                 if (Libc_Strncmp(tmp, k1, strlen(k1)) == 0 && strstr(tmp, k2))

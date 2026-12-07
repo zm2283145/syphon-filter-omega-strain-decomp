@@ -90,7 +90,7 @@ int ezNetCnfExit(void)
 }
 
 /* ezNetCnfGetCount (PAL only) */
-int func_pal_00362CE8(char *fname)
+int ezNetCnfGetCount(char *fname)
 {
     char *res = D_pal_0053BA00;
     if (!D_pal_0053BBAC) {

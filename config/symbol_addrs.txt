@@ -14479,3 +14479,4 @@ cArray_int_Iterator_opMul = 0x0045C9B0; // type:func
 cArray_int_Begin = 0x0045C9E0; // type:func
 cArray_int_Iterator_ctor_wrapiteratorR = 0x0045C9F0; // type:func
 KeepInBox = 0x00234110; // type:func
+cGrenade_RenderArc = 0x0025C650; // type:func

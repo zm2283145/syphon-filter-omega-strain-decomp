@@ -1,5 +1,19 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Naming round 12 (nm12)
+
+Round 12 named 23 functions: 1 in the US build (`func_0025C650` → `cGrenade_RenderArc`) and 22 PAL-only `func_pal_*` functions. The full list is in `build/agents/copilot_source_merge_20261204_goal/nm12/names/`.
+
+Integration notes:
+- PAL-only names are listed in `config/SCES_520.33/region_symbols.txt` (and the Korean file where relevant), because the matcher only resolves `func_pal_` names by address.
+- Korean keeps its own Utf8ToLocal bodies (KOR_00422FF0 / KOR_00423440) through a Korean-only define.
+- `cGrenade_RenderArc` is also renamed in the Korean `region_hunks.json`.
+- Don't run `tools/apply_names.py`. It is out of date: it turns the named merge_units markers back into addresses.
+
+108 names were skipped for lack of evidence: 93 `func_` functions and 15 `func_pal_` names.
+
+Verification: US SHA unchanged; PAL 485 and Korean 727 region-source functions, with 0 carried-over losses.
+
 ## Source merging with rework (rm10)
 
 Declaration-only rework merged 6 more units (4,039 → 4,033):

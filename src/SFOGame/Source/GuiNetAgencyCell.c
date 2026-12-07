@@ -180,7 +180,10 @@ void cGameFrontEnd_PushMessageBox(void*, int, char*, int, void*, int REGION_PAL_
 
 extern void GuiScreen_PollLobby(S_002AF040* self);
 #if REGION_PAL || REGION_KOR
-extern int func_pal_0041F810(String* s);
+#if REGION_KOR /* Korean links these under other names */
+#define globalization_Utf8ToLocal_String KOR_00423440
+#endif
+extern int globalization_Utf8ToLocal_String(String* s);
 extern void std_basic_string_char_char_traits_char_ctor_charP(String* dst, String* src);
 #endif
 #if REGION_PAL || REGION_KOR
@@ -225,8 +228,8 @@ void GuiNetAgencyCell_PollLobby(S_002AF040* self)
                 self->b78 = 0;
                 std_basic_string_char_char_traits_char_ctor_charP(&a, &e->fC);
                 std_basic_string_char_char_traits_char_ctor_charP(&b, &e->name);
-                func_pal_0041F810(&a);
-                func_pal_0041F810(&b);
+                globalization_Utf8ToLocal_String(&a);
+                globalization_Utf8ToLocal_String(&b);
                 k = PollLobby_MsgId(e);
                 pb = std_basic_string_char_char_traits_char_c_str(&b);
                 pa = std_basic_string_char_char_traits_char_c_str(&a);
@@ -282,7 +285,7 @@ extern void cGameFrontEnd_PushMessageBox(void* mgr, int a, char* fmt, int v, Ite
 
 
 #if REGION_PAL
-extern int func_pal_0041F810(String* s);
+extern int globalization_Utf8ToLocal_String(String* s);
 #endif
 /* Copies kind and name from src, then registers the item. */
 void GuiNetAgencyCell_SelectAgentRemove(Item* it, Src* src)
@@ -294,7 +297,7 @@ void GuiNetAgencyCell_SelectAgentRemove(Item* it, Src* src)
     std_basic_string_char_char_traits_char_assign_basicstringR(&it->name, &tmp);
     String_Dtor(&tmp, 0);
 #if REGION_PAL
-    func_pal_0041F810(&it->name);
+    globalization_Utf8ToLocal_String(&it->name);
     {
     String* h = (String*)std_basic_string_char_char_traits_char_c_str(&it->name);
     mgr = D_004FFC04;
@@ -349,7 +352,7 @@ void GuiNetAgencyCell_UpdateCellMessage(Obj2AF230* o)
         String* tp = &tmp;
         std_basic_string_char_char_traits_char_ctor_charP(tp, (String*)(text ? text : D_004ABCD0));
         if (o->target) {
-            func_pal_0041F810(&tmp);
+            globalization_Utf8ToLocal_String(&tmp);
             GuiTextWidget_SetText(o->target, std_basic_string_char_char_traits_char_c_str(&tmp), 0);
         }
         String_Dtor(&tmp, 0);

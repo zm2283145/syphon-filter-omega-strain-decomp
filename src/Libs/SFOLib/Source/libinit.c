@@ -299,11 +299,6 @@ static inline void merge_flush_func_003A65F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Load or unload the IRX modules of the sound/pad subsystems. */
 extern int LibInit_LoadIrxModule(const char* path, int argc, const char* argv, int flag);
-#if REGION_PAL
-/* PAL links a newer ezNetCnf at different addresses. */
-#define ezNetCnfInit func_pal_00362B48
-#define ezNetCnfExit func_pal_00362C68
-#endif
 extern void ezNetCnfInit(void);
 extern void ezNetCtlInit(void);
 extern void ezNetCnfExit(void);

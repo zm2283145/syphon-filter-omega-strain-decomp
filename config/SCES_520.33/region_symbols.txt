@@ -1,2 +1,8 @@
 /* PAL-only symbol names (absent from the US link), resolved by tools/region_match.py. */
 __umoddi3 = 0x0011B278; /* compiler runtime helper for 64-bit unsigned %; the routine is Libgcc_Umoddi3 (same address in US). The US build never emits a call to it from MWCC code; PAL cGameFrontEnd_NextFrame does. */
+ezNetCtlUnloadModemCnf = 0x003620B0; /* libezctl: PAL-only, named by its EZ_LOG string */
+ezNetCtlWaitEventTO = 0x003623D0; /* libezctl: PAL-only, named by its EZ_LOG string */
+ezNetCnfGetCount = 0x00362CE8; /* libezcnf: PAL-only, named by its EZ_LOG string */
+Loc_GetLanguageSuffix_eLanguage = 0x00420160; /* globalization: language suffix of a given language (Loc_GetLanguageSuffix takes the current one) */
+strlwr = 0x00129630; /* MSL strlwr: lower-cases a string in place */
+std_basic_string_char_char_traits_char_assign_basicstringR_pal2A2DC0 = 0x002A2DC0; /* PAL-only out-of-line string assign helper (std_basic_string_char_char_traits_char_assign_basicstringR is the US inline) */

@@ -76,7 +76,7 @@ extern "C" {
 extern char D_004C0448[];
 extern unsigned char D_004FFBB8;
 extern int D_pal_004F1C30;
-int func_pal_0042F6F0(Net_441780*, int);
+int cMemCard_GetClustersNeeded(Net_441780*, int);
 }
 struct NetCb_441780 { NetImpl_441780* impl; int f4; void* cb; };
 struct VObj_441780 {
@@ -96,7 +96,7 @@ extern "C" int SaveAgentWidget_SpaceCheck(Obj_441780* self)
     int lim;
     if (self->mode != 4 && !SaveAgentWidget_FindSlotFile(self->f50, 0, 0))
         need = cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1));
-    have = func_pal_0042F6F0(net, need);
+    have = cMemCard_GetClustersNeeded(net, need);
     lim = net->impl->f5A4;
     if (!net->impl->f59D || !net->impl->f59E) {
         cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
@@ -358,7 +358,6 @@ static inline int ShowDlg(int mgr, int type, char* t, char* m, void* cb, int x) 
 
 #if REGION_PAL || REGION_KOR
 extern "C" int D_pal_004F1C30;
-extern "C" void func_pal_00371590(Obj_441A10*);
 #endif
 extern "C" void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self)
 #if REGION_PAL || REGION_KOR
@@ -413,7 +412,7 @@ extern "C" void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self)
         self->dlg = ShowDlg(D_004FFC04, 5, D_004C0448, D_004C0520, self, 5);
     }
     if (!changed)
-        func_pal_00371590(self);
+        GuiSaveAgentWidget_StartChecks(self);
 }
 #else
 {

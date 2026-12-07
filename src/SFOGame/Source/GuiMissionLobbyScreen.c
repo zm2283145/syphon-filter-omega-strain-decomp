@@ -139,7 +139,10 @@ extern void GuiLobbyScreen_onAdvanceTime(T3DE00* self REGION_PAL_ARG(float dt) R
 typedef struct SPal3DE00 { char d[0xC]; } SPal3DE00;
 extern void std_basic_string_char_char_traits_char_ctor_charP(SPal3DE00* dst, char* src);
 extern char* std_basic_string_char_char_traits_char_c_str(SPal3DE00* s);
-extern int func_pal_0041F810(SPal3DE00* s);
+#if REGION_KOR /* Korean links these under other names */
+#define globalization_Utf8ToLocal_String KOR_00423440
+#endif
+extern int globalization_Utf8ToLocal_String(SPal3DE00* s);
 extern void String_Dtor(SPal3DE00* s, int f);
 #endif
 #if 0 /* merge_units */
@@ -158,7 +161,7 @@ extern void GuiChatWindow_AddChatLine(void* p, char* a, char* b, unsigned char c
 extern void SFOLobbyList_ClearList(void* list);
 #if REGION_PAL || REGION_KOR
 /* PAL: the base call comes after the canvas flags, and chat lines go through
- * func_pal_0041F810 on string copies. */
+ * globalization_Utf8ToLocal_String on string copies. */
 void GuiMissionLobbyScreen_onAdvanceTime(T3DE00* self, float dt)
 {
     G3DE00* g;
@@ -181,8 +184,8 @@ void GuiMissionLobbyScreen_onAdvanceTime(T3DE00* self, float dt)
                 char* pb;
                 std_basic_string_char_char_traits_char_ctor_charP(&a, e->a);
                 std_basic_string_char_char_traits_char_ctor_charP(&b, e->b);
-                func_pal_0041F810(&a);
-                func_pal_0041F810(&b);
+                globalization_Utf8ToLocal_String(&a);
+                globalization_Utf8ToLocal_String(&b);
                 pb = std_basic_string_char_char_traits_char_c_str(&b);
                 pa = std_basic_string_char_char_traits_char_c_str(&a);
                 GuiChatWindow_AddChatLine(self->p8C, pa, pb, e->c);

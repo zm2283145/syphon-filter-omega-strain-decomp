@@ -130,7 +130,10 @@ extern void SKL_UncompressSKL(Blk*, char*);
 extern void Monster_LoadMenSKLs(void*, char*, char*);
 extern void GuiAgentInfo_SetupWidgets(char*);
 #if REGION_PAL || REGION_KOR
-extern int func_pal_0041F810(char*);
+#if REGION_KOR /* Korean links these under other names */
+#define globalization_Utf8ToLocal_String KOR_00423440
+#endif
+extern int globalization_Utf8ToLocal_String(char*);
 extern char* std_basic_string_char_char_traits_char_c_str(char*);
 #endif
 #if 0 /* merge_units */
@@ -176,7 +179,7 @@ void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
     F_(self, 0xD0, int) = arg2->b1;
 #if REGION_PAL || REGION_KOR
     std_basic_string_char_char_traits_char_ctor_charP(nm, (char*)(arg1 + 1));
-    func_pal_0041F810(nm);
+    globalization_Utf8ToLocal_String(nm);
     std_basic_string_char_char_traits_char_ctor_charP(s1, std_basic_string_char_char_traits_char_c_str(nm));
 #else
     std_basic_string_char_char_traits_char_ctor_charP(s1, (char*)(arg1 + 1));
@@ -192,7 +195,7 @@ void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
 #if REGION_PAL || REGION_KOR
                 r = SFOLobby_CellGetName(o);
                 { char* p = cn; std_basic_string_char_char_traits_char_ctor_charP(p, r ? r : D_004BB868); }
-                if (!func_pal_0041F810(cn)) {
+                if (!globalization_Utf8ToLocal_String(cn)) {
                     std_basic_string_char_char_traits_char_ctor_charP(e1, D_004BB868);
                     std_basic_string_char_char_traits_char_assign_basicstringR(cn, e1);
                     String_Dtor(e1, 0);
@@ -216,7 +219,7 @@ void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
                     if (r) {
 #if REGION_PAL || REGION_KOR
                         std_basic_string_char_char_traits_char_ctor_charP(cl, r);
-                        if (!func_pal_0041F810(cl)) {
+                        if (!globalization_Utf8ToLocal_String(cl)) {
                             std_basic_string_char_char_traits_char_ctor_charP(e2, D_004BB868);
                             std_basic_string_char_char_traits_char_assign_basicstringR(cl, e2);
                             String_Dtor(e2, 0);
@@ -420,7 +423,7 @@ extern "C" void GuiAgentInfo_DisplayLocalAgent(Panel_09F0* p)
     if (g) {
         char* n = g + 0xE8C;
         { Str_09F0* q = &t; std_basic_string_char_char_traits_char_ctor_charP(q, n ? n : (char*)D_004BB868); }
-        if (!func_pal_0041F810((char*)&t)) {
+        if (!globalization_Utf8ToLocal_String((char*)&t)) {
             std_basic_string_char_char_traits_char_ctor_charP(&e, (char*)D_004BB868);
             std_basic_string_char_char_traits_char_assign_basicstringR(&t, &e);
             String_Dtor(&e, 0);

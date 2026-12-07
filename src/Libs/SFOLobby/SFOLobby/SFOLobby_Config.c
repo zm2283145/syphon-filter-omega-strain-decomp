@@ -472,14 +472,9 @@ static inline void merge_flush_func_0044BAB0(void) {}
 /* merge_units: begin func_0044BDE0 */
 #pragma push /* merge_units */
 void FlushCache(int);
-#if REGION_PAL
-/* PAL links a newer ezNetCtl at different addresses. */
-#define ezNetCtlSetProperties func_pal_00361D68
-#define ezNetCtlUpInterface func_pal_00362160
-#endif
 int ezNetCtlSetProperties(int);
-#if REGION_KOR
-int ezNetCtlGetStatus(); /* Korean SDK: (buf, out, size) */
+#if REGION_PAL || REGION_KOR
+int ezNetCtlGetStatus(); /* PAL/Korean SDK: (buf, out, size) */
 #else
 int ezNetCtlGetStatus(void*);
 #endif
@@ -501,7 +496,7 @@ extern int D_pal_0053E800;
 /* Applies the network configuration, waits at least 2.5 s after the last
  * shutdown, starts the network and waits (60 s timeout) for it to come up. */
 #if REGION_PAL
-extern int func_pal_00362280(void*, char*, int);
+extern int ezNetCtlGetStatus(void*, char*, int);
 extern char* strstr(const char*, const char*);
 #endif
 #if REGION_KOR
@@ -610,7 +605,7 @@ int SFOLobby_NetUp(SFOLobby* self, int props)
     for (;;) {
         char* p;
         char* msg;
-        if (func_pal_00362280(D_00585D40, buf, 0x100) < 0)
+        if (ezNetCtlGetStatus(D_00585D40, buf, 0x100) < 0)
             return 0;
         p = strstr(buf, "$$");
         msg = 0;
@@ -678,19 +673,12 @@ static inline void merge_flush_func_0044BDE0(void) {}
 
 /* merge_units: begin func_0044BFF0 */
 #pragma push /* merge_units */
-#if REGION_PAL
-#define ezNetCtlDownInterface func_pal_003621F0
-#endif
 extern int ezNetCtlDownInterface(SFOLobby *);
 
-#if REGION_KOR
+#if REGION_PAL || REGION_KOR
 extern int ezNetCtlGetStatus();
 #else
 extern int ezNetCtlGetStatus(void *);
-#endif
-#if REGION_PAL
-/* PAL links a newer ezNetCtl whose status query takes two more arguments. */
-#define ezNetCtlGetStatus(p) func_pal_00362280((p), 0, 0)
 #endif
 
 /* Stops the network and waits (60 s timeout) until it reports down. */
@@ -704,7 +692,7 @@ int SFOLobby_DownCtl(SFOLobby *a) {
     D_00585D00 = t;
     for (;;) {
         SFOLobby_GuiCallback(a, 0, 0);
-#if REGION_KOR
+#if REGION_PAL || REGION_KOR
         if (ezNetCtlGetStatus(D_00585D40, 0, 0) < 0 || D_00585D4C == 5) {
 #else
         if (ezNetCtlGetStatus(D_00585D40) < 0 || D_00585D4C == 5) {
@@ -719,9 +707,6 @@ int SFOLobby_DownCtl(SFOLobby *a) {
     }
     return 1;
 }
-#if REGION_PAL
-#undef ezNetCtlGetStatus
-#endif
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0044BFF0(void) {}
 #pragma pop /* merge_units */
@@ -774,9 +759,6 @@ extern char* D_pal_0049A1F0[];
 #define D_00497720 D_pal_0049A1F0
 extern CombList D_pal_0053CC80;
 #define D_00584580 D_pal_0053CC80
-/* PAL links a newer ezNetCnf at different addresses. */
-#define ezNetCnfGetCombinationList func_pal_00362DA8
-#define ezNetCnfGetProperties func_pal_00363040
 #endif
 
 

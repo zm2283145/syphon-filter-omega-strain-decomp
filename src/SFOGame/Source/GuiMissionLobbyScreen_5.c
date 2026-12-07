@@ -42,8 +42,12 @@ extern int cGameFrontEnd_PushMessageBox(FE5B0*, int, char*, char*, O5B0*, int RE
 extern void cGameFrontEnd_PopMessageBox(FE5B0*, int);
 extern void std_basic_string_char_char_traits_char_ctor_charP(Str5B0*, const char*);
 #if REGION_PAL || REGION_KOR
-extern int func_pal_0041F810(Str5B0*);
-extern void func_pal_0041F3A0(char*);
+#if REGION_KOR /* Korean links these under other names */
+#define globalization_Utf8ToLocal_String KOR_00423440
+#define globalization_Utf8ToLocal_charP KOR_00422FF0
+#endif
+extern int globalization_Utf8ToLocal_String(Str5B0*);
+extern void globalization_Utf8ToLocal_charP(char*);
 #endif
 extern char* std_basic_string_char_char_traits_char_c_str(void*);
 extern void* String_Dtor(void*, short);
@@ -109,7 +113,7 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
         std_basic_string_char_char_traits_char_ctor_charP(&a1, GuiLobbyScreen_GetLobbyString(o, 0x66, 0, 0, 0, 0));
 #if REGION_PAL || REGION_KOR
         std_basic_string_char_char_traits_char_ctor_charP(&n1, info->name.c);
-        func_pal_0041F810(&n1);
+        globalization_Utf8ToLocal_String(&n1);
         std_basic_string_char_char_traits_char_ctor_charP(&b1, GuiLobbyScreen_GetLobbyString(o, 0x68, std_basic_string_char_char_traits_char_c_str(&n1), 0, 0, 0));
 #else
         std_basic_string_char_char_traits_char_ctor_charP(&b1, GuiLobbyScreen_GetLobbyString(o, 0x68, info->name.c, 0, 0, 0));
@@ -141,7 +145,7 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
                     if (len < 1 || len > REGION_KSEL(REGION_SEL(15, 31), 31)) fail = true;
                     else strncpy(buf, e->nm, len);
 #if REGION_PAL || REGION_KOR
-                    func_pal_0041F3A0(buf);
+                    globalization_Utf8ToLocal_charP(buf);
 #endif
                     if (!fail) {
                         o->id = info->id;
@@ -181,7 +185,7 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
         std_basic_string_char_char_traits_char_ctor_charP(&a3, GuiLobbyScreen_GetLobbyString(o, 0x66, 0, 0, 0, 0));
 #if REGION_PAL || REGION_KOR
         std_basic_string_char_char_traits_char_ctor_charP(&n3, info->name.c);
-        func_pal_0041F810(&n3);
+        globalization_Utf8ToLocal_String(&n3);
         std_basic_string_char_char_traits_char_ctor_charP(&b3, GuiLobbyScreen_GetLobbyString(o, 0x68, std_basic_string_char_char_traits_char_c_str(&n3), 0, 0, 0));
 #else
         std_basic_string_char_char_traits_char_ctor_charP(&b3, GuiLobbyScreen_GetLobbyString(o, 0x68, info->name.c, 0, 0, 0));
@@ -258,7 +262,7 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
                 std_basic_string_char_char_traits_char_ctor_charP(&a5, GuiLobbyScreen_GetLobbyString(o, 0x66, 0, 0, 0, 0));
 #if REGION_PAL || REGION_KOR
                 std_basic_string_char_char_traits_char_ctor_charP(&n5, info->name.c);
-                func_pal_0041F810(&n5);
+                globalization_Utf8ToLocal_String(&n5);
                 std_basic_string_char_char_traits_char_ctor_charP(&b5, GuiLobbyScreen_GetLobbyString(o, code, std_basic_string_char_char_traits_char_c_str(&n5), 0, 0, 0));
 #else
                 std_basic_string_char_char_traits_char_ctor_charP(&b5, GuiLobbyScreen_GetLobbyString(o, code, info->name.c, 0, 0, 0));

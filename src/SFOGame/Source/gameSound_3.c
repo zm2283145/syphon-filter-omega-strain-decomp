@@ -247,7 +247,7 @@ extern int snd_BankLoadByLoc(int loc, int size);
 extern signed char D_0048A330;
 #if REGION_PAL || REGION_KOR
 extern unsigned char Loc_GetLanguage(void);
-extern char* func_pal_00420160(unsigned char lang);
+extern char* Loc_GetLanguageSuffix_eLanguage(unsigned char lang);
 #endif
 
 int cGameSound_Load(char* arg0) {
@@ -267,7 +267,7 @@ int cGameSound_Load(char* arg0) {
     {
         char* suf;
         if (Loc_GetLanguage() == 1)
-            suf = func_pal_00420160(0);
+            suf = Loc_GetLanguageSuffix_eLanguage(0);
         else
             suf = Loc_GetLanguageSuffix();
         sprintf(snd, "%s\\%s\\SND.HOG", D_0048B2F8, g_LevelDirName);

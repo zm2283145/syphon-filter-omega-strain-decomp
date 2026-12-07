@@ -238,7 +238,7 @@ void* memset(void*, int, unsigned int);
 char* Libc_Strcpy(char*, const char*);
 char* Libc_Strcat(char*, const char*);
 char* std_basic_string_char_char_traits_char_c_str(PalStrBB30*);
-void func_pal_002B2360(int, char*, char*);
+void GuiMessageBox_SetMessageText(int, char*, char*);
 }
 static inline void PalLoadingDotsBB30(int box, ObjCBB30::PalS300BB30* s)
 {
@@ -253,7 +253,7 @@ static inline void PalLoadingDotsBB30(int box, ObjCBB30::PalS300BB30* s)
         dots[n] = 0;
         Libc_Strcpy(text, std_basic_string_char_char_traits_char_c_str(&y->text));
         Libc_Strcat(text, dots);
-        func_pal_002B2360(box, std_basic_string_char_char_traits_char_c_str(&y->title), text);
+        GuiMessageBox_SetMessageText(box, std_basic_string_char_char_traits_char_c_str(&y->title), text);
     }
 }
 #endif
@@ -299,7 +299,7 @@ extern "C" void cGameFrontEnd_NextFrame(ObjCBB30* o)
                     dots[n] = 0;
                     Libc_Strcpy(text, std_basic_string_char_char_traits_char_c_str(&y->text));
                     Libc_Strcat(text, dots);
-                    func_pal_002B2360(o->f258, std_basic_string_char_char_traits_char_c_str(&y->title), text);
+                    GuiMessageBox_SetMessageText(o->f258, std_basic_string_char_char_traits_char_c_str(&y->title), text);
                 }
             }
 #endif

@@ -1,6 +1,16 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, source merging batch rm10)
+## Latest verified snapshot (2026-12-07, naming round 12)
+
+23 more functions got evidence-backed names:
+- **US:** `func_0025C650` is now `cGrenade_RenderArc`.
+- **PAL-only:** 22 `func_pal_*` functions. 14 of them are PAL copies of functions that already had names: the splash thread pair, `GuiMessageBox_SetMessageText`, `cMemCard_GetClustersNeeded` and 8 ezNetCtl/ezNetCnf functions. 3 ez functions are named from their own log strings, and 5 are medium-confidence names: the 2 `globalization_Utf8ToLocal_*` functions, `Loc_GetLanguageSuffix_eLanguage`, `strlwr` and a duplicate string assign.
+
+The PAL-only names have entries in `region_symbols.txt`. Korean keeps its own Utf8ToLocal replacement bodies through a Korean-only define. 76 `func_XXXXXXXX` definitions remain in the US source, and round 12 found no new evidence for them.
+
+US build unchanged: retail SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, 14,348/14,348 functions, 4,033 units. PAL is 14,342/14,342 (485 region-source) and Korean is 14,301/14,342 (727 region-source). Neither region lost a carried-over match.
+
+## Previous verified snapshot (2026-12-06, source merging batch rm10)
 
 Declaration-only source rework merged 6 more units, taking the tree from 4,039 to 4,033 units:
 - **scriptUtils:** 16 → 14.

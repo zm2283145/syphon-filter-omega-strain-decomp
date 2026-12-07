@@ -510,7 +510,7 @@
   {
    "name": "std_vector_imp_tNodeLink_erase",
    "symbol": "std_vector_imp_tNodeLink_erase",
-   "unit": "SFOGame/Source/Node_6",
+   "unit": "SFOGame/Source/Node_5",
    "region_address": "0x0015FDB0",
    "us_address": "0x0015CB10",
    "size": 336,
@@ -6207,7 +6207,7 @@
   {
    "name": "Vector_Insert_427B30",
    "symbol": "Vector_Insert_427B30",
-   "unit": "Libs/SFOLib/Source/guiTextArrayWidget_2",
+   "unit": "Libs/SFOLib/Source/guiTextArrayWidget",
    "region_address": "0x0044E920",
    "us_address": "0x00427B30",
    "size": 1200,
@@ -6757,7 +6757,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "Libs/SFOLib/Source/guiTextArrayWidget_2",
+   "unit": "Libs/SFOLib/Source/guiTextArrayWidget",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7400,6 +7400,12 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/NetMsgThrottle_3",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/Node_5",
    "region_address": "0x0012F7A0",
    "size": 120
   },

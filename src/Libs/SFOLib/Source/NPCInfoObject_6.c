@@ -12,14 +12,14 @@
 #define NULL 0
 #pragma mpwc_relax on
 #if 0 /* merge_units */
-int Alloc_Lock(int);
+void Alloc_Lock(int id);
 #endif /* merge_units */
 void Alloc_Lock(int id); /* merge_units */
 #define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
 
                                     
 #if 0 /* merge_units */
-int EnableIntc(int);
+void EnableIntc(int id);
 #endif /* merge_units */
 void EnableIntc(int id); /* merge_units */
 #define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */

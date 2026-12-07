@@ -1,5 +1,29 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging with rework (rm6)
+
+Declaration-only rework merged 4 more units (4,080 → 4,076):
+
+| Module | Units | Change |
+|---|---|---|
+| targetManager | 8 → 7 | `_2`'s local `union V4` renamed; helper prototypes copied from `_3`; `g_Hud` declared `extern struct World*`, with a cast at its two uses |
+| Libs/SFOLib/Source/GenInfoObject | 15 → 14 | `_14`/`_15` share one guarded `E43AA40` typedef and one `D_00583888` extern |
+| Libs/SFOLib/Source/NPCInfoObject | 14 → 12 | `Setup`/`GetPrivateCopy` now match `npc_info_rec.h`; old-style `SetOwner` declaration; `_6` prototypes normalised |
+
+Verification: the US SHA-256 is unchanged (`9924da91…dd31dc6`). PAL has 485
+region-source functions and Korean 720, with 0 carried-over losses.
+
+Still deferred:
+- **targetManager `_11`:** the erase arguments land in swapped stack slots (6 words differ after 4 attempts).
+- **GenInfoObject `_16`:** a cast through the bitfield struct changes register allocation.
+- **GenInfoObject `_2`/`_9`:** the conflict comes from a header shared with the region-listed `_8`, so it was left alone.
+- **NPCInfoObject `_6`/`_16`:** `cNPCInfoObject_Find` takes an `int` key in some units and an `int*` key in others.
+- **Both modules:** list/tree iterator helpers are declared by value in some units and with the pointer form in others.
+- **collision:** `SphereSweptRay_TestPoint` has a different arity and return type between units; by-value `V` conversions.
+- **Not retried (no new idea):** playerCamera, Generator, humanLadder, lights.
+
+Evidence: `build/agents/copilot_source_merge_20261204_goal/rm6/`.
+
 ## Source merging with rework (rm5)
 
 Declaration-only rework merged 5 more units (4,085 → 4,080):

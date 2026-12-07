@@ -1,6 +1,22 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, source merging batch rm5)
+## Latest verified snapshot (2026-12-06, source merging batch rm6)
+
+Hand rework merged 4 more units, taking the tree from 4,080 to 4,076.
+Modules: targetManager 8 → 7, SFOLib GenInfoObject 15 → 14 and SFOLib
+NPCInfoObject 14 → 12. Every edit is declaration-only:
+- a renamed local union;
+- shared helper prototypes and typedefs, with guards;
+- `cNPCInfoObject_Setup` and `GetPrivateCopy` now match `npc_info_rec.h`;
+- casts at the calls.
+
+The US build is unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match. Region matching is unaffected:
+PAL 14,342 / 14,342 (485 region-source) and Korean 14,294 / 14,348 (720
+region-source), with no carried-over match lost.
+
+## Previous verified snapshot (2026-12-06, source merging batch rm5)
 
 Hand rework merged 5 more units, taking the tree from 4,085 to 4,080.
 Modules: playerCamera 4 → 3, SFOLib texture 3 → 1, humanLadder 4 → 3 and

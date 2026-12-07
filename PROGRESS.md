@@ -1,6 +1,25 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, source merging batch rm6)
+## Latest verified snapshot (2026-12-06, Korean round 17 and absent functions)
+
+Korean matching (SCKA_200.32): cScriptInterpreter_removeString and
+GuiInterfaceDecorator_Load now match through region source, so 722 functions
+match by region source. Six US functions that the Korean executable does not
+contain are now listed in `config/SCKA_200.32/absent_functions.txt`, each with
+positive evidence, and left out of the Korean totals (status `not_in_region`),
+as is already done for PAL:
+- SaveAgentWidget_Prepare and cMemCard_FileExists are inlined into matched callers;
+- GuiEndGameObjectives_dtor_void and two string-compare template copies are
+  duplicates, and every Korean copy is credited to another function;
+- Global_SnowBelarus2 was removed with its call sites.
+
+Korean: 14,296 / 14,342 functions, 3,617,532 / 3,659,108 code bytes (98.86%);
+before the change it was 14,294 / 14,348. PAL is unchanged at 14,342 / 14,342
+(485 region-source). The US build is unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`. No
+carried-over match was lost in either region.
+
+## Previous verified snapshot (2026-12-06, source merging batch rm6)
 
 Hand rework merged 4 more units, taking the tree from 4,080 to 4,076.
 Modules: targetManager 8 → 7, SFOLib GenInfoObject 15 → 14 and SFOLib

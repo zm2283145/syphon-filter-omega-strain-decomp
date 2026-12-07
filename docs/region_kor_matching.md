@@ -565,7 +565,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-720 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+722 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

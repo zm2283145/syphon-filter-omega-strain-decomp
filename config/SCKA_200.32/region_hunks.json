@@ -1900,7 +1900,7 @@
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_8.c",
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
   "line": 2,
   "before": [
    "/*"
@@ -1909,7 +1909,7 @@
    " * main/GenInfoObject: range (2 files, 00439D00-0043A030)"
   ],
   "new": [
-   " * Libs/SFOLib/Source/GenInfoObject: 3 files, 00439D00-0043A420"
+   " * Libs/SFOLib/Source/GenInfoObject: 5 files, 0043A810-0043AB20"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
@@ -1924,86 +1924,263 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00439D00 */",
+   "/* merge_units: begin func_0043A810 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_8.c",
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
   "line": 7,
   "before": [
    "/*",
-   " * Libs/SFOLib/Source/GenInfoObject: 3 files, 00439D00-0043A420",
+   " * Libs/SFOLib/Source/GenInfoObject: 5 files, 0043A810-0043AB20",
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    ""
   ],
   "old": [
-   "/* headers shared by the blocks below */"
-  ],
-  "new": [
-   "/* merge_units: begin func_00439D00 */",
-   "#pragma push /* merge_units */"
-  ],
-  "after": [
+   "/* headers shared by the blocks below */",
    "#include \"types.h\"",
    "#pragma push",
    "#pragma cplusplus on",
    "#include \"alloc_guard.h\"",
    "#pragma pop",
-   "#include \"net_local_id.h\""
-  ],
-  "after_new": [
-   "#include \"types.h\"",
-   "#pragma push",
-   "#pragma cplusplus on",
-   "#include \"alloc_guard.h\"",
-   "#pragma pop",
-   "#include \"net_local_id.h\""
-  ]
- },
- {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_8.c",
-  "line": 20,
-  "before": [
    "#include \"net_local_id.h\"",
    "#pragma push",
    "#pragma cplusplus on",
    "#include \"net_owner_map.h\"",
    "#pragma pop",
-   ""
+   "",
+   "/* merge_units: begin func_00439D00 */"
   ],
-  "old": [
-   "/* merge_units: begin func_00439D00 */",
-   "#pragma push /* merge_units */"
+  "new": [
+   "/* merge_units: begin func_0043A810 */"
   ],
-  "new": [],
   "after": [
+   "#pragma push /* merge_units */",
    "#pragma cplusplus on",
    "extern \"C\" {}typedef struct LNode_9D00 { struct LNode_9D00* prev; struct LNode_9D00* next; NetOwnEnt* data; } LNode_9D00;",
    "struct LIt_9D00 { LNode_9D00* node; LIt_9D00() {} };",
    "extern \"C\" {",
-   "extern char D_005838D8[];",
-   "LIt_9D00 std_list_deleter_voidPtr_begin_void(void* list);"
+   "extern char D_005838D8[];"
   ],
   "after_new": [
-   "#pragma cplusplus on",
-   "extern \"C\" {}typedef struct LNode_9D00 { struct LNode_9D00* prev; struct LNode_9D00* next; NetOwnEnt* data; } LNode_9D00;",
-   "struct LIt_9D00 { LNode_9D00* node; LIt_9D00() {} };",
-   "extern \"C\" {",
-   "extern char D_005838D8[];",
-   "LIt_9D00 std_list_deleter_voidPtr_begin_void(void* list);"
+   "#pragma push /* merge_units */",
+   "#include \"NetObjectMgr_types.h\"",
+   "",
+   "extern void* D_00497578;",
+   "extern unsigned char D_00583890;",
+   "extern int D_005721A8;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_8.c",
-  "line": 71,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 9,
   "before": [
+   " * One translation unit merged from per-function files by tools/merge_units.py",
+   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
+   " */",
+   "",
+   "/* merge_units: begin func_0043A810 */",
+   "#pragma push /* merge_units */"
+  ],
+  "old": [
+   "#pragma cplusplus on",
+   "extern \"C\" {}typedef struct LNode_9D00 { struct LNode_9D00* prev; struct LNode_9D00* next; NetOwnEnt* data; } LNode_9D00;",
+   "struct LIt_9D00 { LNode_9D00* node; LIt_9D00() {} };",
+   "extern \"C\" {",
+   "extern char D_005838D8[];",
+   "LIt_9D00 std_list_deleter_voidPtr_begin_void(void* list);",
+   "void std_list_tGenInfoPtr_generic_iterator_ctor(LIt_9D00* r, const LIt_9D00& s);",
+   "LIt_9D00 std_list_tGenInfoPtr_end(void* list);",
+   "void cLListIterator_tGenInfoPtr_ctor(LIt_9D00* r, const LIt_9D00& s);",
+   "void std_list_tGenInfoPtr_push_back(void* list, NetOwnEnt** p);",
+   "}",
+   "typedef struct Bits_9D00 { unsigned char lo : 4; unsigned char hi : 4; } Bits_9D00;",
+   "typedef struct Ent2_9D00 { int key; Bits_9D00 b; } Ent2_9D00;",
+   "extern \"C\" void cGenInfoObject_SetOwner(void* self, int* key, int owner)"
+  ],
+  "new": [
+   "#include \"NetObjectMgr_types.h\"",
+   "",
+   "extern void* D_00497578;",
+   "extern unsigned char D_00583890;",
+   "extern int D_005721A8;",
+   "extern unsigned char g_IsMultiplayer;",
+   "extern int D_00494178;",
+   "extern int NetGetObject(NetSessionEntry** entry, void* key);",
+   "extern int NetGetMyClientIndex(int* id, int session);",
+   "extern int NetReleaseObjectPrivateOwnership(void* key);",
+   "",
+   "/* Process a pending session request only when its peer ID matches. */",
+   "void cGenInfoObject_ReleasePrivate(void)"
+  ],
+  "after": [
+   "{",
+   "    NetOwnEnt* e = NetOwn_Find(*key);",
+   "    if (e && e->lo != (owner >= 0 ? owner : 0xF)) {",
+   "        LIt_9D00 end;",
+   "        LIt_9D00 end2;",
+   "        NetOwnEnt* p;"
+  ],
+  "after_new": [
+   "{",
+   "    NetSessionEntry* entry;",
+   "    NetGetObject(&entry, D_00497578);",
+   "    if (D_00583890) {",
+   "        int session = D_005721A8;",
+   "        int peer;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 23,
+  "before": [
+   "extern int NetGetMyClientIndex(int* id, int session);",
+   "extern int NetReleaseObjectPrivateOwnership(void* key);",
+   "",
+   "/* Process a pending session request only when its peer ID matches. */",
+   "void cGenInfoObject_ReleasePrivate(void)",
+   "{"
+  ],
+  "old": [
+   "    NetOwnEnt* e = NetOwn_Find(*key);",
+   "    if (e && e->lo != (owner >= 0 ? owner : 0xF)) {",
+   "        LIt_9D00 end;",
+   "        LIt_9D00 end2;",
+   "        NetOwnEnt* p;",
+   "        LIt_9D00 it;",
+   "        int o; if (owner >= 0) o = owner; else o = 0xF;",
+   "        LNode_9D00* n;",
+   "        std_list_tGenInfoPtr_generic_iterator_ctor(&it, std_list_deleter_voidPtr_begin_void(D_005838D8));",
+   "        n = it.node;",
+   "        while (cLListIterator_tGenInfoPtr_ctor(&end, std_list_tGenInfoPtr_end(D_005838D8)), n != end.node) {",
+   "            NetOwnEnt* d = n->data;",
+   "            if (d->key == *key) {",
+   "                Bits_9D00* b = &((Ent2_9D00*)d)->b; if (o != b->lo) b->lo = owner;",
+   "                break;",
+   "            }",
+   "            n = n->next;",
+   "        }",
+   "        cLListIterator_tGenInfoPtr_ctor(&end2, std_list_tGenInfoPtr_end(D_005838D8));",
+   "        if (n == end2.node) {",
+   "            NetOwnEnt* ne;",
+   "            {",
+   "                AllocGuard g;",
+   "                ne = (NetOwnEnt*)cMemMan_Allocate(0, 8, D_004BFD60, 0x1BB);",
+   "            }",
+   "            if (ne) { ne->key = *key; ne->lo = o; ne->hi = 0; }",
+   "            NetOwnHdl* h;",
+   "            p = ne;",
+   "            std_list_tGenInfoPtr_push_back(D_005838D8, &p);",
+   "            NetGetObject(&h, D_00497578);",
    "            if (h->owner == NetLocalId())",
-   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);",
+   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);"
+  ],
+  "new": [
+   "    NetSessionEntry* entry;",
+   "    NetGetObject(&entry, D_00497578);",
+   "    if (D_00583890) {",
+   "        int session = D_005721A8;",
+   "        int peer;",
+   "        if (g_IsMultiplayer) {",
+   "            if (D_00494178 == -1)",
+   "                NetGetMyClientIndex(&D_00494178, session);",
+   "            peer = D_00494178;",
+   "        } else {",
+   "            peer = 0;"
+  ],
+  "after": [
    "        }",
    "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_00439D00(void) {}",
+   "#pragma pop /* merge_units */"
+  ],
+  "after_new": [
+   "        }",
+   "        if (entry->id == peer)",
+   "            NetReleaseObjectPrivateOwnership(D_00497578);",
+   "    }",
+   "    D_00583890 = 0;",
+   "}"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 35,
+  "before": [
+   "            if (D_00494178 == -1)",
+   "                NetGetMyClientIndex(&D_00494178, session);",
+   "            peer = D_00494178;",
+   "        } else {",
+   "            peer = 0;",
+   "        }"
+  ],
+  "old": [],
+  "new": [
+   "        if (entry->id == peer)",
+   "            NetReleaseObjectPrivateOwnership(D_00497578);"
+  ],
+  "after": [
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_00439D00(void) {}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00439D00 */"
+  ],
+  "after_new": [
+   "    }",
+   "    D_00583890 = 0;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0043A810(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 38,
+  "before": [
+   "        } else {",
+   "            peer = 0;",
+   "        }",
+   "        if (entry->id == peer)",
+   "            NetReleaseObjectPrivateOwnership(D_00497578);",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "    D_00583890 = 0;"
+  ],
+  "after": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_00439D00(void) {}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00439D00 */",
+   ""
+  ],
+  "after_new": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0043A810(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0043A810 */",
+   ""
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 41,
+  "before": [
+   "        if (entry->id == peer)",
+   "            NetReleaseObjectPrivateOwnership(D_00497578);",
+   "    }",
+   "    D_00583890 = 0;",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */"
   ],
@@ -2011,7 +2188,7 @@
    "static inline void merge_flush_func_00439D00(void) {}"
   ],
   "new": [
-   "static inline void merge_flush_func_00439D00(void) {} /* merge_units */"
+   "static inline void merge_flush_func_0043A810(void) {} /* merge_units */"
   ],
   "after": [
    "#pragma pop /* merge_units */",
@@ -2023,20 +2200,312 @@
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_00439D00 */",
+   "/* merge_units: end func_0043A810 */",
    "",
-   "/* merge_units: begin func_0043A030 */",
+   "/* merge_units: begin cGenInfoObject_CheckForScheduledRequest */",
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on"
+   "extern unsigned int D_00583910;"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_8.c",
-  "line": 114,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 43,
   "before": [
-   "            if (h->owner == NetLocalId())",
-   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);",
+   "    }",
+   "    D_00583890 = 0;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0043A810(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ],
+  "old": [
+   "/* merge_units: end func_00439D00 */"
+  ],
+  "new": [
+   "/* merge_units: end func_0043A810 */"
+  ],
+  "after": [
+   "",
+   "/* merge_units: begin func_0043A030 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "extern \"C\" {}extern \"C\" {",
+   "static const unsigned int dat_00497588[2] = { 0 };"
+  ],
+  "after_new": [
+   "",
+   "/* merge_units: begin cGenInfoObject_CheckForScheduledRequest */",
+   "#pragma push /* merge_units */",
+   "extern unsigned int D_00583910;",
+   "extern int D_005838B8;",
+   "extern int D_005838D8;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 45,
+  "before": [
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0043A810(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0043A810 */",
+   ""
+  ],
+  "old": [
+   "/* merge_units: begin func_0043A030 */"
+  ],
+  "new": [
+   "/* merge_units: begin cGenInfoObject_CheckForScheduledRequest */"
+  ],
+  "after": [
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "extern \"C\" {}extern \"C\" {",
+   "static const unsigned int dat_00497588[2] = { 0 };",
+   "}",
+   "extern \"C\" void cGenInfoObject_Deactivate(void* self, int* key)"
+  ],
+  "after_new": [
+   "#pragma push /* merge_units */",
+   "extern unsigned int D_00583910;",
+   "extern int D_005838B8;",
+   "extern int D_005838D8;",
+   "extern int D_00583900;",
+   "extern unsigned char D_005838A0[4];"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 47,
+  "before": [
+   "static inline void merge_flush_func_0043A810(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0043A810 */",
+   "",
+   "/* merge_units: begin cGenInfoObject_CheckForScheduledRequest */",
+   "#pragma push /* merge_units */"
+  ],
+  "old": [
+   "#pragma cplusplus on",
+   "extern \"C\" {}extern \"C\" {",
+   "static const unsigned int dat_00497588[2] = { 0 };"
+  ],
+  "new": [
+   "extern unsigned int D_00583910;",
+   "extern int D_005838B8;",
+   "extern int D_005838D8;",
+   "extern int D_00583900;",
+   "extern unsigned char D_005838A0[4];",
+   "",
+   "extern unsigned int cDME_GetTime(int synchronized);",
+   "extern int NetRequestObjectPrivateOwnership(void* key);",
+   "extern void cGenInfoObject_GenInfoUpdateCallback(int peer, void* key, int event);",
+   "",
+   "static inline int current_peer(void)",
+   "{",
+   "    int session = D_005721A8;",
+   "    if (g_IsMultiplayer) {",
+   "        if (D_00494178 == -1)",
+   "            NetGetMyClientIndex(&D_00494178, session);",
+   "        return D_00494178;",
+   "    }",
+   "    return 0;"
+  ],
+  "after": [
+   "}",
+   "extern \"C\" void cGenInfoObject_Deactivate(void* self, int* key)",
+   "{",
+   "    NetOwnEnt* e = NetOwn_Find(*key);",
+   "    if (e && NET_OWN_HAS(e->hi, 1 << NetLocalId())) {",
+   "        NetOwnIt it; NetOwnIt end; NetOwnIt end2; NetOwnIt t;"
+  ],
+  "after_new": [
+   "}",
+   "",
+   "/* Poll pending session changes at 500-tick intervals. */",
+   "void cGenInfoObject_CheckForScheduledRequest(void)",
+   "{",
+   "    if (D_00583910 < cDME_GetTime(1)) {"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 67,
+  "before": [
+   "        if (D_00494178 == -1)",
+   "            NetGetMyClientIndex(&D_00494178, session);",
+   "        return D_00494178;",
+   "    }",
+   "    return 0;",
+   "}"
+  ],
+  "old": [
+   "extern \"C\" void cGenInfoObject_Deactivate(void* self, int* key)"
+  ],
+  "new": [
+   "",
+   "/* Poll pending session changes at 500-tick intervals. */",
+   "void cGenInfoObject_CheckForScheduledRequest(void)"
+  ],
+  "after": [
+   "{",
+   "    NetOwnEnt* e = NetOwn_Find(*key);",
+   "    if (e && NET_OWN_HAS(e->hi, 1 << NetLocalId())) {",
+   "        NetOwnIt it; NetOwnIt end; NetOwnIt end2; NetOwnIt t;",
+   "        NetOwnHdl* h;",
+   "        std_tree_pair_tGenInfoPtr_value_compare_begin(&t, D_00583900);"
+  ],
+  "after_new": [
+   "{",
+   "    if (D_00583910 < cDME_GetTime(1)) {",
+   "        if (D_005838B8 || D_005838D8 || D_00583900 ||",
+   "            D_005838A0[0] || D_005838A0[1] ||",
+   "            D_005838A0[2] || D_005838A0[3]) {",
+   "            NetSessionEntry* entry;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 71,
+  "before": [
+   "    return 0;",
+   "}",
+   "",
+   "/* Poll pending session changes at 500-tick intervals. */",
+   "void cGenInfoObject_CheckForScheduledRequest(void)",
+   "{"
+  ],
+  "old": [
+   "    NetOwnEnt* e = NetOwn_Find(*key);",
+   "    if (e && NET_OWN_HAS(e->hi, 1 << NetLocalId())) {",
+   "        NetOwnIt it; NetOwnIt end; NetOwnIt end2; NetOwnIt t;",
+   "        NetOwnHdl* h;",
+   "        std_tree_pair_tGenInfoPtr_value_compare_begin(&t, D_00583900);",
+   "        it = t;",
+   "        while (cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end, std_map_tGenInfoPtr_bool_end(D_00583900)),",
+   "               NetOwn_Ne(&it, &end)) {",
+   "            NetOwnVal* v = &it.node->v;",
+   "            if (v->first->key == *key) { v->second = (0); break; }",
+   "            std_red_black_tree_1_increment(&it);",
    "        }",
+   "        cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end2, std_map_tGenInfoPtr_bool_end(D_00583900));",
+   "        if (it.node == end2.node) {",
+   "            NetOwnEnt* n; char res[8]; NetOwnVal pv;",
+   "            NET_OWN_CLEAR(e->hi, 1 << NetLocalId());",
+   "            {",
+   "                AllocGuard g;",
+   "                n = (NetOwnEnt*)cMemMan_Allocate(0, 8, D_004BFD60, (0x196));"
+  ],
+  "new": [
+   "    if (D_00583910 < cDME_GetTime(1)) {",
+   "        if (D_005838B8 || D_005838D8 || D_00583900 ||",
+   "            D_005838A0[0] || D_005838A0[1] ||",
+   "            D_005838A0[2] || D_005838A0[3]) {",
+   "            NetSessionEntry* entry;",
+   "            int peer;",
+   "            NetGetObject(&entry, D_00497578);",
+   "            peer = current_peer();",
+   "            if (entry->id != peer) {",
+   "                NetRequestObjectPrivateOwnership(D_00497578);",
+   "            } else {",
+   "                peer = current_peer();",
+   "                cGenInfoObject_GenInfoUpdateCallback(peer, D_00497578, -2);"
+  ],
+  "after": [
+   "            }",
+   "            if (n) { n->key = *key; n->lo = 0xF; n->hi = 0; }",
+   "            pv.first = n;",
+   "            pv.second = (*(unsigned char*)dat_00497588);",
+   "            std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);",
+   "            NetGetObject(&h, D_00497578);"
+  ],
+  "after_new": [
+   "            }",
+   "        }",
+   "        D_00583910 = cDME_GetTime(1) + 500;",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 85,
+  "before": [
+   "            if (entry->id != peer) {",
+   "                NetRequestObjectPrivateOwnership(D_00497578);",
+   "            } else {",
+   "                peer = current_peer();",
+   "                cGenInfoObject_GenInfoUpdateCallback(peer, D_00497578, -2);",
+   "            }"
+  ],
+  "old": [
+   "            if (n) { n->key = *key; n->lo = 0xF; n->hi = 0; }",
+   "            pv.first = n;",
+   "            pv.second = (*(unsigned char*)dat_00497588);",
+   "            std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);",
+   "            NetGetObject(&h, D_00497578);",
+   "            if (h->owner == NetLocalId())",
+   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);"
+  ],
+  "new": [],
+  "after": [
+   "        }",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0043A030(void) {}",
+   "#pragma pop /* merge_units */"
+  ],
+  "after_new": [
+   "        }",
+   "        D_00583910 = cDME_GetTime(1) + 500;",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0043A8B0(void) {}"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 86,
+  "before": [
+   "                NetRequestObjectPrivateOwnership(D_00497578);",
+   "            } else {",
+   "                peer = current_peer();",
+   "                cGenInfoObject_GenInfoUpdateCallback(peer, D_00497578, -2);",
+   "            }",
+   "        }"
+  ],
+  "old": [],
+  "new": [
+   "        D_00583910 = cDME_GetTime(1) + 500;"
+  ],
+  "after": [
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0043A030(void) {}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0043A030 */"
+  ],
+  "after_new": [
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_0043A8B0(void) {}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end cGenInfoObject_CheckForScheduledRequest */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 90,
+  "before": [
+   "            }",
+   "        }",
+   "        D_00583910 = cDME_GetTime(1) + 500;",
    "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */"
@@ -2045,7 +2514,99 @@
    "static inline void merge_flush_func_0043A030(void) {}"
   ],
   "new": [
-   "static inline void merge_flush_func_0043A030(void) {} /* merge_units */"
+   "static inline void merge_flush_func_0043A8B0(void) {}",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end cGenInfoObject_CheckForScheduledRequest */",
+   "",
+   "/* merge_units: begin cGenInfoObject_NextFrame */",
+   "#pragma push /* merge_units */",
+   "/*",
+   " * Matched functions (byte-identical with the retail executable).",
+   " * Original translation unit not identified yet; functions are named by address",
+   " * until real names are known.",
+   " */",
+   "",
+   "#include \"types.h\"",
+   "",
+   "extern void cGenInfoObject_CheckForScheduledRequest(void);",
+   "",
+   "void cGenInfoObject_NextFrame(void) {",
+   "    cGenInfoObject_CheckForScheduledRequest();",
+   "}",
+   "static inline void merge_flush_cGenInfoObject_NextFrame(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end cGenInfoObject_NextFrame */",
+   "",
+   "/* merge_units: begin func_0043AA40 */",
+   "#pragma push /* merge_units */",
+   "#ifndef E43AA40_DEFINED",
+   "#define E43AA40_DEFINED",
+   "typedef struct E43AA40 { int id; unsigned char flags; char pad[3]; } E43AA40;",
+   "extern E43AA40 *D_00583888;",
+   "#endif",
+   "int NetGetMyClientIndex(int *, int);",
+   "static inline int Get43AA40(int a) {",
+   "    if (g_IsMultiplayer != 0) {",
+   "        if (D_00494178 == -1) {",
+   "            NetGetMyClientIndex(&D_00494178, a);",
+   "        }",
+   "        return D_00494178;",
+   "    }",
+   "    return 0;",
+   "}",
+   "int cGenInfoObject_IsOwner(int d0, int *arg1) {",
+   "    E43AA40 *e;",
+   "    E43AA40 *t = D_00583888;",
+   "    int key = *arg1;",
+   "    int v;",
+   "    if (t != 0) {",
+   "        int i = 0;",
+   "        E43AA40 *p = t;",
+   "        do {",
+   "            if (key == p->id) { e = &t[i]; goto found; }",
+   "            i++;",
+   "            p++;",
+   "        } while (i != 0x37);",
+   "    }",
+   "    e = 0;",
+   "found:",
+   "    if (e != 0) {",
+   "        v = Get43AA40(D_005721A8);",
+   "        return (e->flags & 0xF) == v;",
+   "    }",
+   "    return 0;",
+   "}",
+   "static inline void merge_flush_func_0043AA40(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0043AA40 */",
+   "",
+   "/* merge_units: begin func_0043AB20 */",
+   "#pragma push /* merge_units */",
+   "#ifndef E43AA40_DEFINED",
+   "",
+   "#endif",
+   "typedef E43AA40 E43AB20;",
+   "int cGenInfoObject_HasOwner(int d0, int *arg1) {",
+   "    E43AB20 *e;",
+   "    E43AB20 *t = D_00583888;",
+   "    int key = *arg1;",
+   "    if (t != 0) {",
+   "        int i = 0;",
+   "        E43AB20 *p = t;",
+   "        do {",
+   "            if (key == p->id) { e = &t[i]; goto found; }",
+   "            i++;",
+   "            p++;",
+   "        } while (i != 0x37);",
+   "    }",
+   "    e = 0;",
+   "found:",
+   "    if (e != 0) {",
+   "        return (e->flags & 0xF) != 0xF;",
+   "    }",
+   "    return 0;",
+   "}",
+   "static inline void merge_flush_func_0043AB20(void) {} /* merge_units */"
   ],
   "after": [
    "#pragma pop /* merge_units */",
@@ -2053,26 +2614,151 @@
   ],
   "after_new": [
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0043A030 */",
-   "",
-   "/* merge_units: begin func_0043A420 */",
-   "#pragma push /* merge_units */",
-   "#pragma cplusplus on"
+   "/* merge_units: end func_0043AB20 */"
   ]
  },
  {
-  "file": "src/Libs/SFOLib/Source/GenInfoObject_8.c",
-  "line": 117,
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_12.c",
+  "line": 184,
   "before": [
+   "        return (e->flags & 0xF) != 0xF;",
+   "    }",
+   "    return 0;",
+   "}",
+   "static inline void merge_flush_func_0043AB20(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */"
+  ],
+  "old": [
+   "/* merge_units: end func_0043A030 */"
+  ],
+  "new": [
+   "/* merge_units: end func_0043AB20 */"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/GenInfoObject_8.c",
+  "line": 1,
+  "before": [],
+  "old": [],
+  "new": [
+   "/*",
+   " * Libs/SFOLib/Source/GenInfoObject: 3 files, 00439D00-0043A420",
+   " * One translation unit merged from per-function files by tools/merge_units.py",
+   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
+   " */",
+   "",
+   "/* merge_units: begin func_00439D00 */",
+   "#pragma push /* merge_units */",
+   "#include \"types.h\"",
+   "#pragma push",
+   "#pragma cplusplus on",
+   "#include \"alloc_guard.h\"",
+   "#pragma pop",
+   "#include \"net_local_id.h\"",
+   "#pragma push",
+   "#pragma cplusplus on",
+   "#include \"net_owner_map.h\"",
+   "#pragma pop",
+   "",
+   "#pragma cplusplus on",
+   "extern \"C\" {}typedef struct LNode_9D00 { struct LNode_9D00* prev; struct LNode_9D00* next; NetOwnEnt* data; } LNode_9D00;",
+   "struct LIt_9D00 { LNode_9D00* node; LIt_9D00() {} };",
+   "extern \"C\" {",
+   "extern char D_005838D8[];",
+   "LIt_9D00 std_list_deleter_voidPtr_begin_void(void* list);",
+   "void std_list_tGenInfoPtr_generic_iterator_ctor(LIt_9D00* r, const LIt_9D00& s);",
+   "LIt_9D00 std_list_tGenInfoPtr_end(void* list);",
+   "void cLListIterator_tGenInfoPtr_ctor(LIt_9D00* r, const LIt_9D00& s);",
+   "void std_list_tGenInfoPtr_push_back(void* list, NetOwnEnt** p);",
+   "}",
+   "typedef struct Bits_9D00 { unsigned char lo : 4; unsigned char hi : 4; } Bits_9D00;",
+   "typedef struct Ent2_9D00 { int key; Bits_9D00 b; } Ent2_9D00;",
+   "extern \"C\" void cGenInfoObject_SetOwner(void* self, int* key, int owner)",
+   "{",
+   "    NetOwnEnt* e = NetOwn_Find(*key);",
+   "    if (e && e->lo != (owner >= 0 ? owner : 0xF)) {",
+   "        LIt_9D00 end;",
+   "        LIt_9D00 end2;",
+   "        NetOwnEnt* p;",
+   "        LIt_9D00 it;",
+   "        int o; if (owner >= 0) o = owner; else o = 0xF;",
+   "        LNode_9D00* n;",
+   "        std_list_tGenInfoPtr_generic_iterator_ctor(&it, std_list_deleter_voidPtr_begin_void(D_005838D8));",
+   "        n = it.node;",
+   "        while (cLListIterator_tGenInfoPtr_ctor(&end, std_list_tGenInfoPtr_end(D_005838D8)), n != end.node) {",
+   "            NetOwnEnt* d = n->data;",
+   "            if (d->key == *key) {",
+   "                Bits_9D00* b = &((Ent2_9D00*)d)->b; if (o != b->lo) b->lo = owner;",
+   "                break;",
+   "            }",
+   "            n = n->next;",
+   "        }",
+   "        cLListIterator_tGenInfoPtr_ctor(&end2, std_list_tGenInfoPtr_end(D_005838D8));",
+   "        if (n == end2.node) {",
+   "            NetOwnEnt* ne;",
+   "            {",
+   "                AllocGuard g;",
+   "                ne = (NetOwnEnt*)cMemMan_Allocate(0, 8, D_004BFD60, 0x1BB);",
+   "            }",
+   "            if (ne) { ne->key = *key; ne->lo = o; ne->hi = 0; }",
+   "            NetOwnHdl* h;",
+   "            p = ne;",
+   "            std_list_tGenInfoPtr_push_back(D_005838D8, &p);",
+   "            NetGetObject(&h, D_00497578);",
+   "            if (h->owner == NetLocalId())",
+   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);",
+   "        }",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_00439D00(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00439D00 */",
+   "",
+   "/* merge_units: begin func_0043A030 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "extern \"C\" {}extern \"C\" {",
+   "static const unsigned int dat_00497588[2] = { 0 };",
+   "}",
+   "extern \"C\" void cGenInfoObject_Deactivate(void* self, int* key)",
+   "{",
+   "    NetOwnEnt* e = NetOwn_Find(*key);",
+   "    if (e && NET_OWN_HAS(e->hi, 1 << NetLocalId())) {",
+   "        NetOwnIt it; NetOwnIt end; NetOwnIt end2; NetOwnIt t;",
+   "        NetOwnHdl* h;",
+   "        std_tree_pair_tGenInfoPtr_value_compare_begin(&t, D_00583900);",
+   "        it = t;",
+   "        while (cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end, std_map_tGenInfoPtr_bool_end(D_00583900)),",
+   "               NetOwn_Ne(&it, &end)) {",
+   "            NetOwnVal* v = &it.node->v;",
+   "            if (v->first->key == *key) { v->second = (0); break; }",
+   "            std_red_black_tree_1_increment(&it);",
+   "        }",
+   "        cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end2, std_map_tGenInfoPtr_bool_end(D_00583900));",
+   "        if (it.node == end2.node) {",
+   "            NetOwnEnt* n; char res[8]; NetOwnVal pv;",
+   "            NET_OWN_CLEAR(e->hi, 1 << NetLocalId());",
+   "            {",
+   "                AllocGuard g;",
+   "                n = (NetOwnEnt*)cMemMan_Allocate(0, 8, D_004BFD60, (0x196));",
+   "            }",
+   "            if (n) { n->key = *key; n->lo = 0xF; n->hi = 0; }",
+   "            pv.first = n;",
+   "            pv.second = (*(unsigned char*)dat_00497588);",
+   "            std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);",
+   "            NetGetObject(&h, D_00497578);",
+   "            if (h->owner == NetLocalId())",
+   "                cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), D_00497578, -2);",
+   "        }",
    "    }",
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
    "static inline void merge_flush_func_0043A030(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0043A030 */"
-  ],
-  "old": [],
-  "new": [
+   "/* merge_units: end func_0043A030 */",
    "",
    "/* merge_units: begin func_0043A420 */",
    "#pragma push /* merge_units */",
@@ -7234,6 +7920,608 @@
   ]
  },
  {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_6.c",
+  "line": 15,
+  "before": [
+   "#include \"types.h\"",
+   "",
+   "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
+   "#define NULL 0",
+   "#pragma mpwc_relax on",
+   "#if 0 /* merge_units */"
+  ],
+  "old": [
+   "int Alloc_Lock(int);"
+  ],
+  "new": [
+   "void Alloc_Lock(int id);"
+  ],
+  "after": [
+   "#endif /* merge_units */",
+   "void Alloc_Lock(int id); /* merge_units */",
+   "#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */",
+   "",
+   "                                    ",
+   "#if 0 /* merge_units */"
+  ],
+  "after_new": [
+   "#endif /* merge_units */",
+   "void Alloc_Lock(int id); /* merge_units */",
+   "#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */",
+   "",
+   "                                    ",
+   "#if 0 /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_6.c",
+  "line": 22,
+  "before": [
+   "#endif /* merge_units */",
+   "void Alloc_Lock(int id); /* merge_units */",
+   "#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */",
+   "",
+   "                                    ",
+   "#if 0 /* merge_units */"
+  ],
+  "old": [
+   "int EnableIntc(int);"
+  ],
+  "new": [
+   "void EnableIntc(int id);"
+  ],
+  "after": [
+   "#endif /* merge_units */",
+   "void EnableIntc(int id); /* merge_units */",
+   "#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */",
+   "",
+   "                                  ",
+   "#if 0 /* merge_units */"
+  ],
+  "after_new": [
+   "#endif /* merge_units */",
+   "void EnableIntc(int id); /* merge_units */",
+   "#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */",
+   "",
+   "                                  ",
+   "#if 0 /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_9.c",
+  "line": 2,
+  "before": [
+   "/*"
+  ],
+  "old": [
+   " * main/NPCInfoObject: 3 files, 004343E0-004344A0"
+  ],
+  "new": [
+   " * Libs/SFOLib/Source/NPCInfoObject: 8 files, 004343E0-00434740"
+  ],
+  "after": [
+   " * One translation unit merged from per-function files by tools/merge_units.py",
+   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
+   " */",
+   "",
+   "/* merge_units: begin func_004343E0 */",
+   "#pragma push /* merge_units */"
+  ],
+  "after_new": [
+   " * One translation unit merged from per-function files by tools/merge_units.py",
+   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
+   " */",
+   "",
+   "/* merge_units: begin func_004343E0 */",
+   "#pragma push /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_9.c",
+  "line": 12,
+  "before": [
+   "",
+   "/* merge_units: begin func_004343E0 */",
+   "#pragma push /* merge_units */",
+   "#define F_(b, o, T) (*(T*)((char*)(b) + (o)))",
+   "#define NULL 0",
+   "#pragma mpwc_relax on"
+  ],
+  "old": [
+   "int cNPCInfoObject_Setup();                                  "
+  ],
+  "new": [
+   "void cNPCInfoObject_Setup(int self);                                  "
+  ],
+  "after": [
+   "char * cNPCInfoObject_Find(int *, int);                      ",
+   "",
+   "int cNPCInfoObject_GetOwner_uint(int d0, int arg1) {",
+   "    int sp1C;",
+   "    unsigned char temp_v0;",
+   "    char * temp_v0_2;"
+  ],
+  "after_new": [
+   "char * cNPCInfoObject_Find(int *, int);                      ",
+   "",
+   "int cNPCInfoObject_GetOwner_uint(int d0, int arg1) {",
+   "    int sp1C;",
+   "    unsigned char temp_v0;",
+   "    char * temp_v0_2;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_9.c",
+  "line": 21,
+  "before": [
+   "int cNPCInfoObject_GetOwner_uint(int d0, int arg1) {",
+   "    int sp1C;",
+   "    unsigned char temp_v0;",
+   "    char * temp_v0_2;",
+   "",
+   "    sp1C = arg1;"
+  ],
+  "old": [
+   "    cNPCInfoObject_Setup();"
+  ],
+  "new": [
+   "    cNPCInfoObject_Setup(d0);"
+  ],
+  "after": [
+   "    temp_v0_2 = cNPCInfoObject_Find(&sp1C, 0);",
+   "    if (temp_v0_2 != NULL) {",
+   "        temp_v0 = F_(temp_v0_2, 0x4, unsigned char);",
+   "        if (temp_v0 != 0xFF) {",
+   "            return temp_v0;",
+   "        }"
+  ],
+  "after_new": [
+   "    temp_v0_2 = cNPCInfoObject_Find(&sp1C, 0);",
+   "    if (temp_v0_2 != NULL) {",
+   "        temp_v0 = F_(temp_v0_2, 0x4, unsigned char);",
+   "        if (temp_v0 != 0xFF) {",
+   "            return temp_v0;",
+   "        }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_9.c",
+  "line": 32,
+  "before": [
+   "            return temp_v0;",
+   "        }",
+   "    }",
+   "    return -1;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ],
+  "old": [
+   "static inline void merge_flush_func_004343E0(void) {}"
+  ],
+  "new": [
+   "static inline void merge_flush_func_004343E0(void) {} /* merge_units */"
+  ],
+  "after": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_004343E0 */",
+   "",
+   "/* merge_units: begin func_00434440 */",
+   "#pragma push /* merge_units */",
+   "typedef struct E4440 { char pad[4]; unsigned char state; } E4440;"
+  ],
+  "after_new": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_004343E0 */",
+   "",
+   "/* merge_units: begin func_00434440 */",
+   "#pragma push /* merge_units */",
+   "typedef struct E4440 { char pad[4]; unsigned char state; } E4440;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_9.c",
+  "line": 39,
+  "before": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_004343E0 */",
+   "",
+   "/* merge_units: begin func_00434440 */",
+   "#pragma push /* merge_units */",
+   "typedef struct E4440 { char pad[4]; unsigned char state; } E4440;"
+  ],
+  "old": [
+   "extern int cNPCInfoObject_Setup(int a);"
+  ],
+  "new": [],
+  "after": [
+   "#if 0 /* merge_units */",
+   "extern E4440* cNPCInfoObject_Find(int key, int b);",
+   "#endif /* merge_units */",
+   "#define cNPCInfoObject_Find(a0, a1) ((E4440 *)cNPCInfoObject_Find((int *)(a0), (a1))) /* merge_units */",
+   "",
+   ""
+  ],
+  "after_new": [
+   "#if 0 /* merge_units */",
+   "extern E4440* cNPCInfoObject_Find(int key, int b);",
+   "#endif /* merge_units */",
+   "#define cNPCInfoObject_Find(a0, a1) ((E4440 *)cNPCInfoObject_Find((int *)(a0), (a1))) /* merge_units */",
+   "",
+   ""
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_9.c",
+  "line": 54,
+  "before": [
+   "    cNPCInfoObject_Setup(a);",
+   "    p = cNPCInfoObject_Find(key, 0);",
+   "    if (p != 0 && p->state != 0xFF) return p->state;",
+   "    return -1;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */"
+  ],
+  "old": [
+   "static inline void merge_flush_func_00434440(void) {}"
+  ],
+  "new": [],
+  "after": [
+   "#undef cNPCInfoObject_Find /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00434440 */",
+   "",
+   "/* merge_units: begin func_004344A0 */",
+   "#pragma push /* merge_units */"
+  ],
+  "after_new": [
+   "#undef cNPCInfoObject_Find /* merge_units */",
+   "static inline void merge_flush_func_00434440(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00434440 */",
+   "",
+   "/* merge_units: begin func_004344A0 */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_9.c",
+  "line": 55,
+  "before": [
+   "    p = cNPCInfoObject_Find(key, 0);",
+   "    if (p != 0 && p->state != 0xFF) return p->state;",
+   "    return -1;",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cNPCInfoObject_Find /* merge_units */"
+  ],
+  "old": [],
+  "new": [
+   "static inline void merge_flush_func_00434440(void) {} /* merge_units */"
+  ],
+  "after": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00434440 */",
+   "",
+   "/* merge_units: begin func_004344A0 */",
+   "#pragma push /* merge_units */",
+   "/*"
+  ],
+  "after_new": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00434440 */",
+   "",
+   "/* merge_units: begin func_004344A0 */",
+   "#pragma push /* merge_units */",
+   "/*"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_9.c",
+  "line": 68,
+  "before": [
+   " * Matched functions (byte-identical with the retail executable).",
+   " * Translation unit: NPCInfoObject.cc.",
+   " */",
+   "",
+   "#include \"npc_types.h\"",
+   ""
+  ],
+  "old": [
+   "extern void cNPCInfoObject_SetOwner_cObjectIdR_int(void* self, int* key);"
+  ],
+  "new": [
+   "#if 0 /* merge_units */",
+   "extern void cNPCInfoObject_SetOwner_cObjectIdR_int();",
+   "#endif /* merge_units */",
+   "void cNPCInfoObject_SetOwner_cObjectIdR_int(); /* merge_units */",
+   ""
+  ],
+  "after": [
+   "",
+   "/* Calls cNPCInfoObject_SetOwner_cObjectIdR_int with the key passed by address. */",
+   "void cNPCInfoObject_SetOwner_uint_int(void* self, int key) {",
+   "    int k[1];",
+   "",
+   "    *(int*)(char*)k = key;"
+  ],
+  "after_new": [
+   "",
+   "/* Calls cNPCInfoObject_SetOwner_cObjectIdR_int with the key passed by address. */",
+   "void cNPCInfoObject_SetOwner_uint_int(void* self, int key) {",
+   "    int k[1];",
+   "",
+   "    *(int*)(char*)k = key;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_9.c",
+  "line": 81,
+  "before": [
+   "void cNPCInfoObject_SetOwner_uint_int(void* self, int key) {",
+   "    int k[1];",
+   "",
+   "    *(int*)(char*)k = key;",
+   "    cNPCInfoObject_SetOwner_cObjectIdR_int(self, k);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "static inline void merge_flush_func_004344A0(void) {} /* merge_units */"
+  ],
+  "after": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_004344A0 */"
+  ],
+  "after_new": [
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_004344A0 */",
+   "",
+   "/* merge_units: begin cNPCInfoObject_SetOwnerState */",
+   "#pragma push /* merge_units */",
+   "#include \"types.h\""
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/NPCInfoObject_9.c",
+  "line": 84,
+  "before": [
+   "    *(int*)(char*)k = key;",
+   "    cNPCInfoObject_SetOwner_cObjectIdR_int(self, k);",
+   "}",
+   "static inline void merge_flush_func_004344A0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_004344A0 */"
+  ],
+  "old": [],
+  "new": [
+   "",
+   "/* merge_units: begin cNPCInfoObject_SetOwnerState */",
+   "#pragma push /* merge_units */",
+   "#include \"types.h\"",
+   "#include \"npc_auth.h\"",
+   "#define cNPCInfoObject_Find cNPCInfoObject_Find__mu_cNPCInfoObject_SetOwnerState /* merge_units */",
+   "#include \"npc_info_rec.h\"",
+   "#undef cNPCInfoObject_Find /* merge_units */",
+   "#define cNPCInfoObject_Find(a0, a1) ((NpcInfoRec *)cNPCInfoObject_Find((int *)(a0), (int)(a1))) /* merge_units */",
+   "",
+   "void cNPCInfoObject_AddPendingOwnership(int self, NpcInfoMsg* m);",
+   "",
+   "void cNPCInfoObject_SetOwnerState(int self, int key, int v)",
+   "{",
+   "    int h;",
+   "    NpcInfoMsg m;",
+   "    NpcInfoRec* r;",
+   "    if (g_IsMultiplayer) {",
+   "        cNPCInfoObject_Setup(self);",
+   "        if (NpcAuth_IsLocal()) {",
+   "            r = cNPCInfoObject_Find(key, &h);",
+   "            v = v >= 0 ? v : 0xFF;",
+   "            if (r && r->state != v) {",
+   "                NPC_INFO_COPY(m, r)",
+   "                m.state = v;",
+   "                m.b4 = r->b4;",
+   "                m.f10 = h;",
+   "                r->state = v;",
+   "                cNPCInfoObject_AddPendingOwnership(self, &m);",
+   "                cNPCInfoObject_GetPrivateCopy(self, h);",
+   "            }",
+   "        }",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_004344C0(void) {}",
+   "#undef cNPCInfoObject_Find /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end cNPCInfoObject_SetOwnerState */",
+   "",
+   "/* merge_units: begin func_00434600 */",
+   "#pragma push /* merge_units */",
+   "#define cNPCInfoObject_Find(a0, a1) ((NpcInfoRec *)cNPCInfoObject_Find((int *)(a0), (int)(a1))) /* merge_units */",
+   "void cNPCInfoObject_SetOwner_cObjectIdR_int(int self, int key, int v)",
+   "{",
+   "    int h;",
+   "    NpcInfoMsg m;",
+   "    NpcInfoRec* r;",
+   "    if (g_IsMultiplayer) {",
+   "        cNPCInfoObject_Setup(self);",
+   "        if (NpcAuth_IsLocal()) {",
+   "            r = cNPCInfoObject_Find(key, &h);",
+   "            v = v >= 0 ? v : 0xFF;",
+   "            if (r && r->b4 != v) {",
+   "                NPC_INFO_COPY(m, r)",
+   "                m.state = r->b4;",
+   "                m.b4 = v;",
+   "                m.f10 = h;",
+   "                r->state = r->b4;",
+   "                r->b4 = v;",
+   "                cNPCInfoObject_AddPendingOwnership(self, &m);",
+   "                cNPCInfoObject_GetPrivateCopy(self, h);",
+   "            }",
+   "        }",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "#undef cNPCInfoObject_Find /* merge_units */",
+   "static inline void merge_flush_func_00434600(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00434600 */",
+   "",
+   "/* merge_units: begin func_00434740 */",
+   "#pragma push /* merge_units */",
+   "#include \"NetObjectMgr_types.h\"",
+   "",
+   "extern unsigned int D_00582B60;",
+   "extern unsigned int D_00582B68;",
+   "extern unsigned int D_00582B70;",
+   "extern unsigned int D_00582B78;",
+   "extern unsigned int D_00582B80;",
+   "extern unsigned char D_005827C8;",
+   "extern unsigned char D_005827D0;",
+   "extern unsigned char D_005827D8;",
+   "extern unsigned char D_005827E0;",
+   "extern unsigned char D_005827E8;",
+   "extern void* D_00582A78;",
+   "extern void* D_00582A80;",
+   "extern void* D_00582A88;",
+   "extern void* D_00582A90;",
+   "extern void* D_00582A98;",
+   "extern int D_005721A8;",
+   "extern unsigned char g_IsMultiplayer;",
+   "extern int D_00494178;",
+   "",
+   "extern unsigned int cDME_GetTime(int clock);",
+   "extern int NetRequestObjectPrivateOwnership(void* key);",
+   "extern int NetGetObject(NetSessionEntry** entry, void* key);",
+   "extern int NetGetMyClientIndex(int* id, int session);",
+   "extern void cNPCInfoObject_NPCInfoUpdateCallback(int peer, void* key, int mode);",
+   "",
+   "static inline void service_slot(unsigned int* deadline, unsigned char* pending,",
+   "                                void** key, unsigned int interval)",
+   "{",
+   "    unsigned int previous = *deadline;",
+   "    if (previous < cDME_GetTime(1)) {",
+   "        if (*pending && !NetRequestObjectPrivateOwnership(*key))",
+   "            *pending = 0;",
+   "        *deadline = cDME_GetTime(1) + interval;",
+   "    }",
+   "}",
+   "",
+   "static inline int current_peer(void)",
+   "{",
+   "    int session = D_005721A8;",
+   "    if (g_IsMultiplayer) {",
+   "        if (D_00494178 == -1)",
+   "            NetGetMyClientIndex(&D_00494178, session);",
+   "        return D_00494178;",
+   "    }",
+   "    return 0;",
+   "}",
+   "",
+   "/* Service five pending NPC requests on their independent polling intervals. */",
+   "void cNPCInfoObject_CheckForScheduledRequest(int unused)",
+   "{",
+   "    service_slot(&D_00582B60, &D_005827C8, &D_00582A78, 120);",
+   "    service_slot(&D_00582B68, &D_005827D0, &D_00582A80, 150);",
+   "    service_slot(&D_00582B70, &D_005827D8, &D_00582A88, 180);",
+   "    service_slot(&D_00582B78, &D_005827E0, &D_00582A90, 210);",
+   "    service_slot(&D_00582B80, &D_005827E8, &D_00582A98, 240);",
+   "}",
+   "",
+   "/* Queue a remote-peer request by key, or process a local/missing entry directly. */",
+   "void cNPCInfoObject_GetPrivateCopy(int unused, int key)",
+   "{",
+   "    NetSessionEntry* entry;",
+   "    NetGetObject(&entry, (void*)key);",
+   "    if (entry && entry->id != current_peer()) {",
+   "        if ((void*)key == D_00582A78)",
+   "            D_005827C8 = 1;",
+   "        else if ((void*)key == D_00582A80)",
+   "            D_005827D0 = 1;",
+   "        else if ((void*)key == D_00582A88)",
+   "            D_005827D8 = 1;",
+   "        else if ((void*)key == D_00582A90)",
+   "            D_005827E0 = 1;",
+   "        else if ((void*)key == D_00582A98)",
+   "            D_005827E8 = 1;",
+   "    } else {",
+   "        cNPCInfoObject_NPCInfoUpdateCallback(current_peer(), (void*)key, -2);",
+   "    }",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_00434740(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00434740 */",
+   "",
+   "/* merge_units: begin func_00434AA0 */",
+   "#pragma push /* merge_units */",
+   "#pragma mpwc_relax on",
+   "void Alloc_Lock(int id);",
+   "void EnableIntc(int id);",
+   "char * cMemMan_Allocate(int, int, char *, int);                      ",
+   "#if 0 /* merge_units */",
+   "int std_list_tNPCInfoPtr_push_back(char *, void **);",
+   "#endif /* merge_units */",
+   "Iter * std_list_tNPCInfoPtr_push_back(); /* merge_units */",
+   "",
+   "                      ",
+   "extern char D_004BFCA0;",
+   "extern unsigned char g_ProfileLockEnabled;",
+   "extern int g_ProfileLockDepth;",
+   "extern char D_00582AF0;",
+   "",
+   "void cNPCInfoObject_AddPendingAdd(int d0, char * arg1) {",
+   "    char * sp3C;",
+   "    char * temp_s0;",
+   "",
+   "    if (g_ProfileLockEnabled != 0) {",
+   "        Alloc_Lock(9);",
+   "    }",
+   "    g_ProfileLockDepth += 1;",
+   "    temp_s0 = cMemMan_Allocate(0, 0x14, &D_004BFCA0, 0x30B);",
+   "    if (g_ProfileLockEnabled != 0) {",
+   "        EnableIntc(9);",
+   "    }",
+   "    g_ProfileLockDepth -= 1;",
+   "    if (temp_s0 != NULL) {",
+   "        F_(temp_s0, 0x4, unsigned char) = F_(arg1, 0x4, unsigned char);",
+   "        F_(temp_s0, 0x0, int) = F_(arg1, 0x0, int);",
+   "        F_(temp_s0, 0x5, unsigned char) = F_(arg1, 0x5, unsigned char);",
+   "        F_(temp_s0, 0x6, unsigned char) = F_(arg1, 0x6, unsigned char);",
+   "        F_(temp_s0, 0xA, unsigned char) = F_(arg1, 0xA, unsigned char);",
+   "        F_(temp_s0, 0x7, unsigned char) = F_(arg1, 0x7, unsigned char);",
+   "        F_(temp_s0, 0xB, unsigned char) = F_(arg1, 0xB, unsigned char);",
+   "        F_(temp_s0, 0x8, unsigned char) = F_(arg1, 0x8, unsigned char);",
+   "        F_(temp_s0, 0xC, unsigned char) = F_(arg1, 0xC, unsigned char);",
+   "        F_(temp_s0, 0x9, unsigned char) = F_(arg1, 0x9, unsigned char);",
+   "        F_(temp_s0, 0xD, unsigned char) = F_(arg1, 0xD, unsigned char);",
+   "        F_(temp_s0, 0x10, int) = F_(arg1, 0x10, int);",
+   "    }",
+   "    sp3C = temp_s0;",
+   "    std_list_tNPCInfoPtr_push_back(&D_00582AF0, &sp3C);",
+   "}",
+   "/* merge_units: generate this block's code under its own pragmas */",
+   "static inline void merge_flush_func_00434AA0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00434AA0 */",
+   "",
+   "/* merge_units: begin func_00434BB0 */",
+   "#pragma push /* merge_units */",
+   "extern Iter* std_list_deleter_voidPtr_insert(Iter* out, Tree* t, Iter* hint, int value);",
+   "",
+   "/* map insert(value): inserts with an end() hint, result iterator in it[1]. */",
+   "Iter* std_list_tNPCInfoPtr_push_back(Tree* t, int value) {",
+   "    Iter it[2];",
+   "",
+   "    it[0].p = &t->header;",
+   "    return std_list_deleter_voidPtr_insert(&it[1], t, &it[0], value);",
+   "}",
+   "static inline void merge_flush_func_00434BB0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00434BB0 */"
+  ],
+  "after": [],
+  "after_new": []
+ },
+ {
   "file": "src/Libs/SFOLib/Source/NetObj_2.c",
   "line": 136,
   "before": [
@@ -10099,7 +11387,93 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 231,
+  "line": 113,
+  "before": [
+   "    RdV_416F70(cur, &b, 0.0f);",
+   "    RdV_416F70(cur, &c, 0.0f);",
+   "    RdV_416F70(cur, &d, 1.0f);",
+   "    cMatrix_SetAxes(o->m30, &a, &b, &c);",
+   "    cMatrix_SetTranslation(o->m30, &d);",
+   "    n = Rd16_416F70(cur);"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    i = 0;",
+   "    if (i < n) {",
+   "        unsigned char* pb = &e.b;",
+   "        int* pc = &e.c;",
+   "        int* pd = &e.d;",
+   "        E_416F70** pv = &o->v78;",
+   "        do {",
+   "            cString_ctor_void(&e);",
+   "            s = *cur;",
+   "            while (*(*cur)++ != 0);",
+   "            std_basic_string_char_char_traits_char_ctor_charP(&t3, s);",
+   "            std_basic_string_char_char_traits_char_assign_basicstringR(&e.name, &t3);",
+   "            String_Dtor(&t3, 0);",
+   "            *cur = (char*)(((int)*cur + 3) & ~3);",
+   "            *pb = Rd16_416F70(cur);",
+   "            *pc = Rd16_416F70(cur);",
+   "            *pd = Rd16_416F70(cur);",
+   "            std_vector_imp_GuiAnimationTrack_insert(o->v70, *pv + o->n74, 1, &e);",
+   "            String_Dtor(&e, 0);",
+   "        } while (++i < n);",
+   "    }",
+   "#else"
+  ],
+  "after": [
+   "    for (i = 0; i < n; i++) {",
+   "        cString_ctor_void(&e);",
+   "        s = *cur;",
+   "        while (*(*cur)++ != 0);",
+   "        std_basic_string_char_char_traits_char_ctor_charP(&t3, s);",
+   "        std_basic_string_char_char_traits_char_assign_basicstringR(&e.name, &t3);"
+  ],
+  "after_new": [
+   "    for (i = 0; i < n; i++) {",
+   "        cString_ctor_void(&e);",
+   "        s = *cur;",
+   "        while (*(*cur)++ != 0);",
+   "        std_basic_string_char_char_traits_char_ctor_charP(&t3, s);",
+   "        std_basic_string_char_char_traits_char_assign_basicstringR(&e.name, &t3);"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 150,
+  "before": [
+   "        e.b = Rd16_416F70(cur);",
+   "        e.c = Rd16_416F70(cur);",
+   "        e.d = Rd16_416F70(cur);",
+   "        std_vector_imp_GuiAnimationTrack_insert(o->v70, o->v78 + o->n74, 1, &e);",
+   "        String_Dtor(&e, 0);",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    return 1;",
+   "}",
+   "#undef std_vector_imp_GuiAnimationTrack_insert /* merge_units */",
+   "static inline void merge_flush_func_00416F70(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00416F70 */"
+  ],
+  "after_new": [
+   "    return 1;",
+   "}",
+   "#undef std_vector_imp_GuiAnimationTrack_insert /* merge_units */",
+   "static inline void merge_flush_func_00416F70(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_00416F70 */"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
+  "line": 255,
   "before": [
    "   dead address local after the first copy and the repeated 2.0f / &base->w loads stay",
    "   as in retail. GC1L declares its source local first to get retail's register order. */",
@@ -10131,7 +11505,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 234,
+  "line": 258,
   "before": [
    "static inline void GC1L(void* d, const void* s) { const void* ss = s; void* dd = d; __int128 q; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(q) : \"r\"(dd), \"r\"(ss) : \"memory\"); }",
    "static inline float Yv(E_4173B0* e) { return e->y; }",
@@ -10165,7 +11539,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 238,
+  "line": 262,
   "before": [
    "extern \"C\" bool GuiInterfaceDecorator_onMessage(Self_4173B0* self, int a1, unsigned short msg, int p1, int p2)",
    "{",
@@ -10200,7 +11574,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 247,
+  "line": 271,
   "before": [
    "        Inst_4173B0* inst;",
    "        bool r;",
@@ -10234,7 +11608,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 250,
+  "line": 274,
   "before": [
    "        return r;",
    "",
@@ -10268,7 +11642,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 253,
+  "line": 277,
   "before": [
    "    case KC_4173B0(2):",
    "        GuiInterfaceDecorator_StartAnimation(self, (char*)p1);",
@@ -10302,7 +11676,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 257,
+  "line": 281,
   "before": [
    "        if (p1) *(Inst_4173B0**)p1 = self->inst;",
    "        return 1;",
@@ -10336,7 +11710,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 260,
+  "line": 284,
   "before": [
    "        if (p1 == 0 || 0.0f == *(float*)p1) return 1;",
    "        if (self->inst) cAnimator_NextFrame(self->inst, *(float*)p1);",
@@ -10370,7 +11744,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 263,
+  "line": 287,
   "before": [
    "    case KC_4173B0(5):",
    "        if (p1 && self->inst) *(float*)p1 = self->inst->t;",
@@ -10404,7 +11778,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 271,
+  "line": 295,
   "before": [
    "        if (e && p2) {",
    "            *(E_4173B0**)p2 = e;",
@@ -10446,7 +11820,7 @@
  },
  {
   "file": "src/Libs/SFOLib/Source/guiInterfaceDecorator_3.c",
-  "line": 299,
+  "line": 323,
   "before": [
    "            cAnimator_StartAnimation(self->inst, p1, p2, 1);",
    "            break;",
@@ -16963,6 +18337,116 @@
    "                }",
    "                j++;",
    "                args++;"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_18.c",
+  "line": 142,
+  "before": [
+   "}",
+   "#pragma opt_strength_reduction off",
+   "extern \"C\" void cScriptInterpreter_removeString(M3E00* m, S3E00* s) {",
+   "    int z[1];",
+   "    void* buf = s->buf;",
+   "    int i, n;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    S3E00** e;",
+   "#endif"
+  ],
+  "after": [
+   "    if (buf) {",
+   "        AllocGuard g;",
+   "        cMemMan_Deallocate(0, buf, \"scriptManager.hh\", 0x90);",
+   "    }",
+   "    n = m->n - 1;",
+   "    for (i = 0; n >= i; i++) {"
+  ],
+  "after_new": [
+   "    if (buf) {",
+   "        AllocGuard g;",
+   "        cMemMan_Deallocate(0, buf, \"scriptManager.hh\", 0x90);",
+   "    }",
+   "    n = m->n - 1;",
+   "#if REGION_KOR"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_18.c",
+  "line": 150,
+  "before": [
+   "#endif",
+   "    if (buf) {",
+   "        AllocGuard g;",
+   "        cMemMan_Deallocate(0, buf, \"scriptManager.hh\", 0x90);",
+   "    }",
+   "    n = m->n - 1;"
+  ],
+  "old": [],
+  "new": [
+   "#if REGION_KOR",
+   "    i = 0;",
+   "    if (i <= n) {",
+   "        S3E00*** pi = &m->items;",
+   "        do {",
+   "            e = &(*pi)[i];",
+   "            if (*e == s) {",
+   "                *e = (*pi)[n];",
+   "                n--;",
+   "            }",
+   "        } while (++i <= n);",
+   "    }",
+   "#else"
+  ],
+  "after": [
+   "    for (i = 0; n >= i; i++) {",
+   "        if (m->items[i] == s) {",
+   "            m->items[i] = m->items[n];",
+   "            n--;",
+   "        }",
+   "    }"
+  ],
+  "after_new": [
+   "    for (i = 0; n >= i; i++) {",
+   "        if (m->items[i] == s) {",
+   "            m->items[i] = m->items[n];",
+   "            n--;",
+   "        }",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/Libs/SFOLib/Source/scriptManager_18.c",
+  "line": 169,
+  "before": [
+   "    for (i = 0; n >= i; i++) {",
+   "        if (m->items[i] == s) {",
+   "            m->items[i] = m->items[n];",
+   "            n--;",
+   "        }",
+   "    }"
+  ],
+  "old": [],
+  "new": [
+   "#endif"
+  ],
+  "after": [
+   "    z[0] = 0;",
+   "    std_vector_pod_int_resize(m->vec, n + 1, z);",
+   "    {",
+   "        AllocGuard g;",
+   "        cMemMan_Deallocate(0, s, D_004BD4C0, 0x683);",
+   "    }"
+  ],
+  "after_new": [
+   "    z[0] = 0;",
+   "    std_vector_pod_int_resize(m->vec, n + 1, z);",
+   "    {",
+   "        AllocGuard g;",
+   "        cMemMan_Deallocate(0, s, D_004BD4C0, 0x683);",
+   "    }"
   ]
  },
  {
@@ -87789,6 +89273,1805 @@
    "static inline void setH(H* d, int v) { H h; H* hp; h.v = v; hp = &h; *d = *hp; }",
    "#pragma push",
    "#pragma opt_propagation off"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 2,
+  "before": [
+   "/*"
+  ],
+  "old": [
+   " * SFOGame/Source/targetManager: 3 files, 0022BA30-0022C0A0"
+  ],
+  "new": [
+   " * SFOGame/Source/targetManager: 6 files, 0022ABC0-0022BA30"
+  ],
+  "after": [
+   " * One translation unit merged from per-function files by tools/merge_units.py",
+   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
+   " */",
+   "",
+   "/* merge_units: begin func_0022BA30 */",
+   "#pragma push /* merge_units */"
+  ],
+  "after_new": [
+   " * One translation unit merged from per-function files by tools/merge_units.py",
+   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
+   " */",
+   "",
+   "/* merge_units: begin func_0022ABC0 */",
+   "#pragma push /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 7,
+  "before": [
+   "/*",
+   " * SFOGame/Source/targetManager: 6 files, 0022ABC0-0022BA30",
+   " * One translation unit merged from per-function files by tools/merge_units.py",
+   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
+   " */",
+   ""
+  ],
+  "old": [],
+  "new": [
+   "/* merge_units: begin func_0022ABC0 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "#include \"types.h\"",
+   "#pragma always_inline on",
+   "#pragma inline_depth(8)",
+   "struct V {",
+   "    float x, y, z, w;",
+   "    V() {}",
+   "    V(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }",
+   "    V(const V& o) { __int128 t; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(t) : \"r\"(this), \"r\"(&o) : \"memory\"); }",
+   "    V& operator=(const V& o) { __int128 t; __asm__ volatile(\"lq %0, 0x0(%1); sq %0, 0x0(%2)\" : \"=&r\"(t) : \"r\"(&o), \"r\"(this) : \"memory\"); return *this; }",
+   "    V operator-(const V& b) const {",
+   "        V c;",
+   "        __asm__ volatile(\"lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)\" : : \"r\"(this), \"r\"(&c), \"r\"(&b) : \"memory\");",
+   "        return c;",
+   "    }",
+   "} __attribute__((aligned(16)));",
+   "struct M {",
+   "    V r0, r1, r2, t;",
+   "    M() {}",
+   "    M& operator=(const M& o) { M* d = this; const M* s = &o; __int128 qa, qb; __asm__ volatile(\"lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)\" : \"=&r\"(qa), \"=&r\"(qb) : \"r\"(d), \"r\"(s) : \"memory\"); return *this; }",
+   "    M(const M& o) { const M* s = &o; M* d = this; __int128 qa, qb; __asm__ volatile(\"lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)\" : \"=&r\"(qa), \"=&r\"(qb) : \"r\"(d), \"r\"(s) : \"memory\"); }",
+   "};",
+   "static inline void MulV(V* v, M* m) { __asm__ volatile(\"lqc2 $vf8, 0x0(%0); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; sqc2 $vf12, 0x0(%0)\" : : \"r\"(v), \"r\"(m) : \"memory\"); }",
+   "extern \"C\" {",
+   "V* cVector_ctor_cVectorR(V* d, V* s);",
+   "void cMatrix_InvertRot(M* m);",
+   "int cMatrix_IsZeroTranslation(M* m);",
+   "V* cMatrix_GetTranslation(M* m);",
+   "void cVector_NegateXYZ(V* v);",
+   "void cVector_Rotate_cMatrixR(V* v, M* m);",
+   "void cMatrix_SetTranslation(M* m, V* v);",
+   "float Libc_Atan2f(float y, float x);",
+   "float GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(M* m, V* p, V* out);",
+   "}",
+   "static inline void InvertRigid(M* m)",
+   "{",
+   "    cMatrix_InvertRot(m);",
+   "    if (!cMatrix_IsZeroTranslation(m)) {",
+   "        V t;",
+   "        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));",
+   "        cVector_NegateXYZ(&t);",
+   "        cVector_Rotate_cMatrixR(&t, m);",
+   "        cMatrix_SetTranslation(m, &t);",
+   "    }",
+   "}",
+   "static inline void CP1(V* d, const V* s) { __int128 t; asm volatile { lq t, 0(s); sq t, 0(d) } }",
+   "static inline void MulVO(V* o, V* v, M* m) { __asm__ volatile(\"lqc2 $vf8, 0x0(%2); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; sqc2 $vf12, 0x0(%0)\" : : \"r\"(o), \"r\"(m), \"r\"(v) : \"memory\"); }",
+   "static inline float Len(V* v) {",
+   "    float r = 0.0f;",
+   "    int t;",
+   "    asm {",
+   "        lqc2 vf1, 0x0(v)",
+   "        vmul.xyz vf2, vf1, vf1",
+   "        vmulax.w ACC, vf0, vf2x",
+   "        vmadday.w ACC, vf0, vf2y",
+   "        vmaddz.w vf3, vf0, vf2z",
+   "        vsqrt Q, vf3w",
+   "        vwaitq",
+   "        vaddq.x vf4, vf0, Q",
+   "        qmfc2 t, vf4",
+   "        mtc1 t, r",
+   "    }",
+   "    return r;",
+   "}",
+   "/* GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP: hit point in the target frame; yaw/pitch of it into out, returns the horizontal distance */",
+   "float GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(M* m, V* p, V* out)",
+   "{",
+   "    M inv = *m;",
+   "    InvertRigid(&inv);",
+   "    V l;",
+   "    CP1(&l, p);",
+   "    MulVO(&l, &l, &inv);",
+   "    V h(l.x, l.y, 0.0f, 0.0f);",
+   "    float d = Len(&h);",
+   "    out->x = Libc_Atan2f(l.z, d);",
+   "    out->y = 0.0f;",
+   "    out->z = Libc_Atan2f(-l.x, l.y);",
+   "    return d;",
+   "}",
+   "static inline void merge_flush_func_0022ABC0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0022ABC0 */",
+   "",
+   "/* merge_units: begin func_0022AD30 */",
+   "#pragma push /* merge_units */",
+   "#pragma cplusplus on",
+   "#pragma always_inline on",
+   "#pragma inline_depth(8)",
+   "#pragma opt_rebuildconditionals off",
+   "",
+   "#pragma opt_dead_assignments off",
+   "#pragma opt_rotateloops off",
+   "#pragma opt_strength_reduction off",
+   "#pragma opt_loop_invariants off",
+   "",
+   "struct V4 {",
+   "    union { struct { float x, y, z, w; } f; __int128 q; } u;",
+   "    V4() {}",
+   "    V4(float a, float b, float c, float d) { u.f.x = a; u.f.y = b; u.f.z = c; u.f.w = d; }",
+   "    void Set(const V4& o) { u.q = o.u.q; }",
+   "};",
+   "struct Mtx { V4 r[4]; };",
+   "struct Mtx3 { V4 r[3]; };",
+   "struct Cam {",
+   "    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();",
+   "    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();",
+   "    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();",
+   "    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();",
+   "    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B(); virtual void v1C(); virtual void v1D();",
+   "    virtual void v1E(); virtual void v1F(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();",
+   "    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();",
+   "    virtual void v2A(); virtual void v2B(); virtual void v2C(); virtual void v2D(); virtual void v2E(); virtual void v2F();",
+   "    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();",
+   "    virtual Mtx3 GetMtx();",
+   "};",
+   "struct Ctl { char p[0x20]; float x20; };",
+   "struct Inv;",
+   "struct Item { char p[0x3C]; int x3C; char p40[0xF0 - 0x40]; unsigned char kind; };",
+   "struct Tgt {",
+   "    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();",
+   "    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();",
+   "    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();",
+   "    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();",
+   "    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B(); virtual void v1C(); virtual void v1D();",
+   "    virtual void v1E(); virtual void v1F(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();",
+   "    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();",
+   "    virtual void v2A(); virtual void v2B(); virtual void v2C(); virtual void v2D();",
+   "    virtual V4 GetPos(int a); /* 0xC0 */",
+   "    virtual unsigned char Kind(); /* 0xC4 */",
+   "    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();",
+   "    virtual Mtx GetMtx(); /* 0xD8 */",
+   "    virtual void v35(); virtual void v36();",
+   "    virtual V4 GetDir(); /* 0xE4 */",
+   "    int pad4[2];",
+   "    int id;",
+   "    char p10[0x2C - 0x10];",
+   "    bool x2C; bool x2D; bool x2E; char p2F;",
+   "    char p30[0x44 - 0x30];",
+   "    int x44;",
+   "    char p48[0x4C - 0x48];",
+   "    int x4C;",
+   "    char p50[0x58 - 0x50];",
+   "    Ctl* x58;",
+   "    char p5C[0x33A8 - 0x5C];",
+   "    float x33A8;",
+   "    char p33AC[0x346C - 0x33AC];",
+   "    unsigned char x346C;",
+   "    char p346D[0x3470 - 0x346D];",
+   "    unsigned char x3470;",
+   "    char p3471[0x3524 - 0x3471];",
+   "    Inv* inv;",
+   "    bool Alive() { bool r = 0; if (x2D && x2C) r = 1; return r; }",
+   "    bool Live() { return !x2E; }",
+   "    bool Targetable() { bool r = 0; if (Alive() && Live()) r = 1; return r; }",
+   "};",
+   "struct Hnd { Tgt* p; int id; };",
+   "static inline bool IdEq(Tgt* p, Hnd* h) { return p->id == h->id; }",
+   "static inline Tgt* HGet(Hnd* h) {",
+   "    bool ok = !h->p || IdEq(h->p, h);",
+   "    return ok ? h->p : 0;",
+   "}",
+   "struct HndT {",
+   "    Tgt* p; int id;",
+   "    HndT(Tgt* a) { id = -1; p = a; int none; id = *(a ? &a->id : (none = -1, &none)); }",
+   "};",
+   "struct WNode { WNode* prev; WNode* next; Hnd h; };",
+   "struct WIt {",
+   "    WNode* volatile n;",
+   "    WIt() {}",
+   "    WIt(WNode* a) { n = a; }",
+   "    Hnd& operator*() { return n->h; }",
+   "    WIt Post() { WIt old = *this; n = n->next; return old; }",
+   "    WIt operator++(int) { WIt r = Post(); return r; }",
+   "    bool operator!=(const WIt& o) const { return n != o.n; }",
+   "    bool operator==(const WIt& o) const { return n == o.n; }",
+   "};",
+   "struct WIt2 {",
+   "    WNode* volatile n;",
+   "    WIt2() {}",
+   "    WIt2(WNode* a) { n = a; }",
+   "    Hnd& operator*() { return n->h; }",
+   "    WIt2 Post1() { WNode* c = n; WIt2 old(c); n = c->next; return old; }",
+   "    WIt2 Post() { return Post1(); }",
+   "    WIt2 operator++(int) { WIt2 r = Post(); return r; }",
+   "    bool operator!=(const WIt2& o) const { return n != o.n; }",
+   "    bool operator==(const WIt2& o) const { return n == o.n; }",
+   "};",
+   "struct Eq {};",
+   "struct Pred { Eq op; HndT* value; Pred(const Eq& o, HndT& v) : op(o) { value = &v; } };",
+   "struct RList { volatile int count; WNode* head; };",
+   "struct WList { int x0; int list; };",
+   "struct Sys { char p[0x18]; WList objs; };",
+   "struct World { char p[0x90]; Sys sys; Sys* S() { return &sys; } };",
+   "",
+   "extern \"C\" {",
+   "#if 0 /* merge_units */",
+   "extern World* g_Hud;",
+   "#endif /* merge_units */",
+   "extern char g_Hud []; /* merge_units */",
+   "#define g_Hud (*(World **)&g_Hud) /* merge_units */",
+   "",
+   "extern char g_CameraObject;",
+   "extern int g_HumanActorClassKey;",
+   "extern float D_0048AC24;",
+   "extern float D_0048AC28;",
+   "extern float D_0048AC2C;",
+   "extern float D_0048AC34;",
+   "extern float D_0048AC38;",
+   "extern float D_0048AC3C;",
+   "extern float D_0048AC40;",
+   "extern float D_0048AC44;",
+   "extern char g_TargetVisMgr;",
+   "#if 0 /* merge_units */",
+   "WNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* l);",
+   "#endif /* merge_units */",
+   "void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void*); /* merge_units */",
+   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(a0) ((WNode *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2((a0))) /* merge_units */",
+   "",
+   "int cLList_cCAMERA_GOBJPtr_Size_2(void* p);",
+   "#if 0 /* merge_units */",
+   "Cam** cLList_cCAMERA_GOBJPtr_Front(void* p);",
+   "#endif /* merge_units */",
+   "void* cLList_cCAMERA_GOBJPtr_Front(void*); /* merge_units */",
+   "#define cLList_cCAMERA_GOBJPtr_Front(a0) ((Cam * *)cLList_cCAMERA_GOBJPtr_Front((a0))) /* merge_units */",
+   "",
+   "Item* cWeapon_GetWeaponEntry(Inv* inv);",
+   "#if 0 /* merge_units */",
+   "int cGOBJ_Enemy(Tgt* a, Tgt* b);",
+   "#endif /* merge_units */",
+   "int cGOBJ_Enemy(void*, void*); /* merge_units */",
+   "#define cGOBJ_Enemy(a0, a1) (cGOBJ_Enemy((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "void GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(Mtx3* m, V4* v, V4* out);",
+   "#endif /* merge_units */",
+   "#define GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(a0, a1, a2) ((void)GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP((M *)(a0), (V *)(a1), (V *)(a2))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "Tgt* cGobjController_GetTarget(Ctl* c);",
+   "#endif /* merge_units */",
+   "void* cGobjController_GetTarget(void*); /* merge_units */",
+   "#define cGobjController_GetTarget(a0) ((Tgt *)cGobjController_GetTarget((void *)(a0))) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "WNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(void* n);",
+   "#endif /* merge_units */",
+   "void* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(void*); /* merge_units */",
+   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(a0) ((WNode *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4((a0))) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "WNode* std_list_deleter_cSafePtr_cGOBJ_tail(void* l);",
+   "#endif /* merge_units */",
+   "void* std_list_deleter_cSafePtr_cGOBJ_tail(void*); /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_tail(a0) ((WNode *)std_list_deleter_cSafePtr_cGOBJ_tail((a0))) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "WNode** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(WIt* it, WNode* n);",
+   "#endif /* merge_units */",
+   "void* std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(void*, void*); /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(a0, a1) ((WNode * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "WNode** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(WIt* it, WNode* n);",
+   "#endif /* merge_units */",
+   "void* std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(void*, void*); /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(a0, a1) ((WNode * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
+   "#if 0 /* merge_units */",
+   "int cTargetManager_IsLosBlocked(void* mgr, Tgt* a, Tgt* b, int c, int d);",
+   "#endif /* merge_units */",
+   "int cTargetManager_IsLosBlocked(void*, void*, void*, int, int); /* merge_units */",
+   "#define cTargetManager_IsLosBlocked(a0, a1, a2, a3, a4) (cTargetManager_IsLosBlocked((a0), (void *)(a1), (void *)(a2), (a3), (a4))) /* merge_units */",
+   "",
+   "void std_list_imp_cSafePtr_cGOBJ_remove_if(RList* l, Pred p);",
+   "WIt std_list_deleter_cSafePtr_cGOBJ_insert(RList* list, const WIt& pos, HndT* h);",
+   "Tgt* ChooseTarget(Tgt* self, Tgt* cur, RList* recent);",
+   "}",
+   "",
+   "static inline float Sq(float x) { return x * x; }",
+   "static inline bool NotVis(Tgt* a, Tgt* b) { return !cTargetManager_IsLosBlocked(&g_TargetVisMgr, a, b, 0, 1); }",
+   "static inline WIt Next(WIt& i) { return i++; }",
+   "static inline WIt2 WBegin(WList& l) { WIt2 r(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(&l.list)->next); return r; }",
+   "static inline WIt2 WEnd(WList& l) { WIt2 r(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(&l.list)); return r; }",
+   "static inline WIt RHead(RList* l) { WIt r(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(&l->head)->next); return r; }",
+   "static inline WIt RBegin(RList* l) { WIt t; std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(&t, std_list_deleter_cSafePtr_cGOBJ_tail(l)->next); return t; }",
+   "static inline WIt REnd(RList* l) { WIt t; std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(&t, std_list_deleter_cSafePtr_cGOBJ_tail(l)); return t; }",
+   "static inline void RPush(RList* l, const HndT& h) { WNode* hd = (WNode*)&l->head; std_list_deleter_cSafePtr_cGOBJ_insert(l, WIt(hd), (HndT*)&h); }",
+   "",
+   "static inline V4 Xform(const Mtx& m, const V4& in) {",
+   "    V4 v;",
+   "    V4* d = &v;",
+   "    const V4* s = &in;",
+   "    __int128 t;",
+   "    __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(t) : \"r\"(d), \"r\"(s) : \"memory\");",
+   "    V4* p = &v;",
+   "    __asm__ volatile(\"lqc2 vf8, 0x0(%2); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); lqc2 vf7, 0x30(%1); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; sqc2 vf12, 0x0(%0)\" : : \"r\"(p), \"r\"(&m), \"r\"(p) : \"memory\");",
+   "    return *p;",
+   "}",
+   "static inline V4 Sub(const V4& a, const V4& b) {",
+   "    V4 r;",
+   "    V4* pr = &r; const V4* pa = &a; const V4* pb = &b;",
+   "    asm {",
+   "        lqc2 vf1, 0x0(pa)",
+   "        lqc2 vf2, 0x0(pb)",
+   "        vsub.xyzw vf1, vf1, vf2",
+   "        sqc2 vf1, 0x0(pr)",
+   "    }",
+   "    return r;",
+   "}",
+   "static inline float LenSq(V4* v) {",
+   "    float r = 0.0f; int t;",
+   "    asm {",
+   "        lqc2 vf1, 0x0(v)",
+   "        vaddw.x vf3, vf0, vf0w",
+   "        vmul.xyz vf2, vf1, vf1",
+   "        vmulax.x ACC, vf3, vf2x",
+   "        vmadday.x ACC, vf3, vf2y",
+   "        vmaddz.x vf4, vf3, vf2z",
+   "        qmfc2.ni t, vf4",
+   "        mtc1 t, r",
+   "    }",
+   "    return r;",
+   "}",
+   "static inline float Abs(float x) { float r = 0.0f; asm { abs.s r, x } return r; }",
+   "",
+   "static inline void Leave2(RList* l, const HndT& h) { Eq eq; std_list_imp_cSafePtr_cGOBJ_remove_if(l, Pred(eq, (HndT&)h)); }",
+   "static inline void Leave3(RList* l, Tgt* t) { Leave2(l, HndT(t)); }",
+   "static inline void Push2(RList* l, Tgt* t) { RPush(l, HndT(t)); }",
+   "Tgt* ChooseTarget(Tgt* self, Tgt* cur, RList* recent)",
+   "{",
+   "    WList& wl = g_Hud->S()->objs;",
+   "    WIt2 it = WBegin(wl);",
+   "    WIt2 end = WEnd(wl);",
+   "    V4 off(0.0f, 0.0f, 5.0f, 1.0f);",
+   "    Mtx sm = self->GetMtx();",
+   "    V4 aim = Xform(sm, off);",
+   "    Cam* cam = cLList_cCAMERA_GOBJPtr_Size_2(&g_CameraObject) ? *cLList_cCAMERA_GOBJPtr_Front(&g_CameraObject) : 0;",
+   "    V4 aim2;",
+   "    Mtx3 cm = cam->GetMtx();",
+   "    aim2 = aim;",
+   "    int cnt = recent->count;",
+   "    bool sawCur = false;",
+   "    Item* item = cWeapon_GetWeaponEntry(self->inv);",
+   "    Tgt* tgts[16];",
+   "    float scores[16];",
+   "    int n;",
+   "    int best;",
+   "    if (!item || item->kind == 1 || item->kind == 3 || item->kind == 4 || item->kind == 10)",
+   "        return 0;",
+   "    float maxSq = (float)(item ? item->x3C * item->x3C : 0);",
+   "    float closeSq = Sq(D_0048AC38);",
+   "    n = 0;",
+   "    for (; it != end; it++) {",
+   "        Tgt* t = HGet(&*it);",
+   "        if (!t) continue;",
+   "        if (!t->Targetable()) continue;",
+   "        if (t == self || !cGOBJ_Enemy(self, t)) continue;",
+   "        if (t->Kind() != 2) continue;",
+   "        int cover = t->x44;",
+   "        {",
+   "            int* pd = &g_HumanActorClassKey;",
+   "            int ty = *pd;",
+   "            if (t->x4C == ty && t->x346C) continue;",
+   "        }",
+   "        if (self->x33A8 > 0.0f) cover = 100;",
+   "        else if (self->x3470 == 1) cover = 0;",
+   "        if (cover >= 100) continue;",
+   "        V4 pos = t->GetPos(-1);",
+   "        V4 diff = Sub(pos, aim);",
+   "        float dsq = LenSq(&diff);",
+   "        float wd;",
+   "        float lvlScore, yaw, dist, rec, pitch, score;",
+   "        lvlScore = 0.0f; yaw = 0.0f; pitch = 0.0f; rec = 0.0f; dist = 0.0f; score = 0.0f;",
+   "        wd = dsq;",
+   "        if (cover) {",
+   "            float k = 100.0f / (float)(100 - cover);",
+   "            wd = dsq * (k * k);",
+   "        }",
+   "        if (wd < maxSq) {",
+   "            V4 hd;",
+   "            V4 dir = t->GetDir();",
+   "            GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(&cm, &dir, &hd);",
+   "            dist = D_0048AC24 * (maxSq - wd);",
+   "            pitch = 1.0f - Abs(hd.u.f.z) / 3.1415927f;",
+   "            yaw = 1.0f - Abs(hd.u.f.x) / 3.1415927f;",
+   "            dist = dist / maxSq;",
+   "            int lvl;",
+   "            Ctl* c = t->x58;",
+   "            lvl = 4;",
+   "            if (pitch > D_0048AC3C || wd < closeSq) lvl = 1;",
+   "            else if (pitch > D_0048AC40) lvl = 2;",
+   "            else if (pitch > D_0048AC44) lvl = 3;",
+   "            if (c && cGobjController_GetTarget(c) == self && dsq < 200.0f && c->x20 > 0.75f) lvl = 1;",
+   "            lvlScore = (4.0f - (float)lvl) / 3.0f * D_0048AC34;",
+   "            pitch = pitch * D_0048AC2C;",
+   "            int found = -1;",
+   "            {",
+   "                WIt i = RHead(recent);",
+   "                int idx = 0;",
+   "                for (i = RBegin(recent); i != REnd(recent) && found < 0; ) {",
+   "                    if (HGet(&*Next(i)) == t) found = idx;",
+   "                    idx++;",
+   "                }",
+   "            }",
+   "            rec = (float)(5 - found) / 6.0f * D_0048AC28;",
+   "            score = pitch + (rec + (dist + lvlScore));",
+   "        }",
+   "        if (score <= 0.0f) continue;",
+   "        if (t == cur) {",
+   "            sawCur = true;",
+   "            continue;",
+   "        }",
+   "        tgts[n] = t;",
+   "        scores[n] = score;",
+   "        n++;",
+   "    }",
+   "    do {",
+   "        best = -1;",
+   "        float z = 0.0f;",
+   "        for (int i = 0; i < n; i++) {",
+   "            bool better;",
+   "            if (best < 0) better = scores[i] > z;",
+   "            else better = scores[i] > scores[best];",
+   "            if (better) best = i;",
+   "        }",
+   "        if (best >= 0) {",
+   "            scores[best] = -1.0f;",
+   "            if (NotVis(self, tgts[best])) {",
+   "                Leave3(recent, tgts[best]);",
+   "                Push2(recent, tgts[best]);",
+   "                return tgts[best];",
+   "            }",
+   "        }",
+   "    } while (best >= 0);",
+   "    return sawCur ? cur : 0;",
+   "}",
+   "#undef g_Hud /* merge_units */",
+   "#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2 /* merge_units */",
+   "#undef cLList_cCAMERA_GOBJPtr_Front /* merge_units */",
+   "#undef cGOBJ_Enemy /* merge_units */",
+   "#undef GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP /* merge_units */",
+   "#undef cGobjController_GetTarget /* merge_units */",
+   "#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4 /* merge_units */",
+   "#undef std_list_deleter_cSafePtr_cGOBJ_tail /* merge_units */",
+   "#undef std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP /* merge_units */",
+   "#undef std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP /* merge_units */",
+   "#undef cTargetManager_IsLosBlocked /* merge_units */",
+   "static inline void merge_flush_func_0022AD30(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0022AD30 */",
+   "",
+   "/* merge_units: begin func_0022B660 */",
+   "#pragma push /* merge_units */",
+   "#define g_Hud (*(World **)&g_Hud) /* merge_units */",
+   "#pragma cplusplus on",
+   "#pragma always_inline on",
+   "#pragma inline_depth(8)",
+   "#pragma opt_rebuildconditionals off",
+   "",
+   "#pragma opt_dead_assignments off",
+   "#pragma opt_rotateloops off",
+   "#pragma opt_strength_reduction off",
+   "#pragma opt_loop_invariants off",
+   "",
+   "struct V4_0022B660 {",
+   "    union { struct { float x, y, z, w; } f; __int128 q; } u;",
+   "    V4_0022B660() {}",
+   "    V4_0022B660(const V4_0022B660& o) { V4_0022B660* d = this; const V4_0022B660* s = &o; __int128 t; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(t) : \"r\"(d), \"r\"(s) : \"memory\"); }",
+   "    V4_0022B660(float a, float b, float c, float d) { u.f.x = a; u.f.y = b; u.f.z = c; u.f.w = d; }",
+   "    void Set(const V4_0022B660& o) { u.q = o.u.q; }",
+   "};",
+   "struct Mtx_0022B660 { V4_0022B660 r[4]; };",
+   "struct Mtx3_0022B660 { V4_0022B660 r[3]; };",
+   "struct Cam_0022B660 {",
+   "    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();",
+   "    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();",
+   "    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();",
+   "    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();",
+   "    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B(); virtual void v1C(); virtual void v1D();",
+   "    virtual void v1E(); virtual void v1F(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();",
+   "    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();",
+   "    virtual void v2A(); virtual void v2B(); virtual void v2C(); virtual void v2D(); virtual void v2E(); virtual void v2F();",
+   "    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();",
+   "    virtual Mtx3_0022B660 GetMtx();",
+   "};",
+   "struct Inv;",
+   "struct Tgt_0022B660 {",
+   "    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();",
+   "    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();",
+   "    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F(); virtual void v10(); virtual void v11();",
+   "    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();",
+   "    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B(); virtual void v1C(); virtual void v1D();",
+   "    virtual void v1E(); virtual void v1F(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();",
+   "    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();",
+   "    virtual void v2A(); virtual void v2B(); virtual void v2C(); virtual void v2D();",
+   "    virtual V4_0022B660 GetPos(int a); /* 0xC0 */",
+   "    virtual unsigned char Kind(); /* 0xC4 */",
+   "    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();",
+   "    virtual Mtx_0022B660 GetMtx(); /* 0xD8 */",
+   "    virtual void v35(); virtual void v36();",
+   "    virtual V4_0022B660 GetDir(); /* 0xE4 */",
+   "    virtual void v3A(); virtual void v3B(); virtual void v3C();",
+   "    virtual Mtx3_0022B660 GetViewMtx(); /* 0xF4 */",
+   "    int pad4[2];",
+   "    int id;",
+   "    char p10[0x2C - 0x10];",
+   "    bool x2C; bool x2D; bool x2E; char p2F;",
+   "    char p30[0x44 - 0x30];",
+   "    int x44;",
+   "    char p48[0x4C - 0x48];",
+   "    int x4C;",
+   "    char p50[0x58 - 0x50];",
+   "    Ctl* x58;",
+   "    char p5C[0x33A8 - 0x5C];",
+   "    float x33A8;",
+   "    char p33AC[0x346C - 0x33AC];",
+   "    unsigned char x346C;",
+   "    char p346D[0x3470 - 0x346D];",
+   "    unsigned char x3470;",
+   "    char p3471[0x3524 - 0x3471];",
+   "    Inv* inv;",
+   "    bool Alive() { bool r = 0; if (x2D && x2C) r = 1; return r; }",
+   "    bool Live() { return !x2E; }",
+   "    bool Targetable() { bool r = 0; if (Alive() && Live()) r = 1; return r; }",
+   "};",
+   "struct Hnd_0022B660 { Tgt_0022B660* p; int id; };",
+   "static inline bool IdEq_0022B660(Tgt_0022B660* p, Hnd_0022B660* h) { return p->id == h->id; }",
+   "static inline Tgt_0022B660* HGet_0022B660(Hnd_0022B660* h) {",
+   "    bool ok = !h->p || IdEq_0022B660(h->p, h);",
+   "    return ok ? h->p : 0;",
+   "}",
+   "struct HndT_0022B660 {",
+   "    Tgt_0022B660* p; int id;",
+   "    HndT_0022B660(Tgt_0022B660* a) { id = -1; p = a; int none; id = *(a ? &a->id : (none = -1, &none)); }",
+   "};",
+   "struct WNode_0022B660 { WNode_0022B660* prev; WNode_0022B660* next; Hnd_0022B660 h; };",
+   "struct WIt_0022B660 {",
+   "    WNode_0022B660* volatile n;",
+   "    WIt_0022B660() {}",
+   "    WIt_0022B660(WNode_0022B660* a) { n = a; }",
+   "    Hnd_0022B660& operator*() { return n->h; }",
+   "    WIt_0022B660 Post() { WIt_0022B660 old = *this; n = n->next; return old; }",
+   "    WIt_0022B660 operator++(int) { WIt_0022B660 r = Post(); return r; }",
+   "    bool operator!=(const WIt_0022B660& o) const { return n != o.n; }",
+   "    bool operator==(const WIt_0022B660& o) const { return n == o.n; }",
+   "};",
+   "struct WIt2_0022B660 {",
+   "    WNode_0022B660* volatile n;",
+   "    WIt2_0022B660() {}",
+   "    WIt2_0022B660(WNode_0022B660* a) { n = a; }",
+   "    Hnd_0022B660& operator*() { return n->h; }",
+   "    WIt2_0022B660 Post1() { WNode_0022B660* c = n; WIt2_0022B660 old(c); n = c->next; return old; }",
+   "    WIt2_0022B660 Post() { return Post1(); }",
+   "    WIt2_0022B660 operator++(int) { WIt2_0022B660 r = Post(); return r; }",
+   "    bool operator!=(const WIt2_0022B660& o) const { return n != o.n; }",
+   "    bool operator==(const WIt2_0022B660& o) const { return n == o.n; }",
+   "};",
+   "struct Pred_0022B660 { Eq op; HndT_0022B660* value; Pred_0022B660(const Eq& o, HndT_0022B660& v) : op(o) { value = &v; } };",
+   "struct RList_0022B660 { volatile int count; WNode_0022B660* head; };",
+   "",
+   "extern \"C\" {",
+   "extern float D_0048AC4C;",
+   "extern float D_0048AC54;",
+   "#if 0 /* merge_units */",
+   "WNode_0022B660* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* l);",
+   "#endif /* merge_units */",
+   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(a0) ((WNode_0022B660 *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2((a0))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "Cam_0022B660** cLList_cCAMERA_GOBJPtr_Front(void* p);",
+   "#endif /* merge_units */",
+   "#define cLList_cCAMERA_GOBJPtr_Front(a0) ((Cam_0022B660 * *)cLList_cCAMERA_GOBJPtr_Front((a0))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "int cGOBJ_Enemy(Tgt_0022B660* a, Tgt_0022B660* b);",
+   "#endif /* merge_units */",
+   "#define cGOBJ_Enemy(a0, a1) (cGOBJ_Enemy((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "void GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(Mtx3_0022B660* m, V4_0022B660* v, V4_0022B660* out);",
+   "#endif /* merge_units */",
+   "#define GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(a0, a1, a2) ((void)GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP((M *)(a0), (V *)(a1), (V *)(a2))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "Tgt_0022B660* cGobjController_GetTarget(Ctl* c);",
+   "#endif /* merge_units */",
+   "#define cGobjController_GetTarget(a0) ((Tgt_0022B660 *)cGobjController_GetTarget((void *)(a0))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "WNode_0022B660* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(void* n);",
+   "#endif /* merge_units */",
+   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4(a0) ((WNode_0022B660 *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4((a0))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "WNode_0022B660* std_list_deleter_cSafePtr_cGOBJ_tail(void* l);",
+   "#endif /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_tail(a0) ((WNode_0022B660 *)std_list_deleter_cSafePtr_cGOBJ_tail((a0))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "WNode_0022B660** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(WIt_0022B660* it, WNode_0022B660* n);",
+   "#endif /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP(a0, a1) ((WNode_0022B660 * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "WNode_0022B660** std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(WIt_0022B660* it, WNode_0022B660* n);",
+   "#endif /* merge_units */",
+   "#define std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP(a0, a1) ((WNode_0022B660 * *)std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "int cTargetManager_IsLosBlocked(void* mgr, Tgt_0022B660* a, Tgt_0022B660* b, int c, int d);",
+   "#endif /* merge_units */",
+   "#define cTargetManager_IsLosBlocked(a0, a1, a2, a3, a4) (cTargetManager_IsLosBlocked((a0), (void *)(a1), (void *)(a2), (a3), (a4))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "void std_list_imp_cSafePtr_cGOBJ_remove_if(RList_0022B660* l, Pred_0022B660 p);",
+   "#endif /* merge_units */",
+   "#define std_list_imp_cSafePtr_cGOBJ_remove_if(a0, a1) (std_list_imp_cSafePtr_cGOBJ_remove_if((RList *)(a0), (Pred)(a1))) /* merge_units */",
+   "",
+   "",
+   "#if 0 /* merge_units */",
+   "WIt_0022B660 std_list_deleter_cSafePtr_cGOBJ_insert(RList_0022B660* list, const WIt_0022B660& pos, HndT_0022B660* h);",
+   "#endif /* merge_units */",
+   "",
+   "",
+   "Tgt_0022B660* ChooseAutoTarget(Tgt_0022B660* self, Tgt_0022B660* cur);",
+   "}",
+   "",
+   "static inline WIt2_0022B660 WBegin_0022B660(WList& l) { WIt2_0022B660 r(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(&l.list)->next); return r; }",
+   "static inline WIt2_0022B660 WEnd_0022B660(WList& l) { WIt2_0022B660 r(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(&l.list)); return r; }",
+   "static inline V4_0022B660 Sub_0022B660(const V4_0022B660& a, const V4_0022B660& b) {",
+   "    V4_0022B660 r;",
+   "    V4_0022B660* pr = &r; const V4_0022B660* pa = &a; const V4_0022B660* pb = &b;",
+   "    asm {",
+   "        lqc2 vf1, 0x0(pa)",
+   "        lqc2 vf2, 0x0(pb)",
+   "        vsub.xyzw vf1, vf1, vf2",
+   "        sqc2 vf1, 0x0(pr)",
+   "    }",
+   "    return r;",
+   "}",
+   "static inline float LenSq_0022B660(V4_0022B660* v) {",
+   "    float r = 0.0f; int t;",
+   "    asm {",
+   "        lqc2 vf1, 0x0(v)",
+   "        vaddw.x vf3, vf0, vf0w",
+   "        vmul.xyz vf2, vf1, vf1",
+   "        vmulax.x ACC, vf3, vf2x",
+   "        vmadday.x ACC, vf3, vf2y",
+   "        vmaddz.x vf4, vf3, vf2z",
+   "        qmfc2.ni t, vf4",
+   "        mtc1 t, r",
+   "    }",
+   "    return r;",
+   "}",
+   "/* lq/sq: 128-bit quadword moves have no C equivalent (asm). */",
+   "static inline void QCp(V4_0022B660* d, const V4_0022B660* s) { __int128 t; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=&r\"(t) : \"r\"(d), \"r\"(s) : \"memory\"); }",
+   "/* sqrt.s: no C equivalent */",
+   "static inline float SqrtZ(float x) { float r = 0.0f; asm { sqrt.s r, x } return r; }",
+   "static inline bool Vis(Tgt_0022B660* a, Tgt_0022B660* b) { return cTargetManager_IsLosBlocked(&g_TargetVisMgr, a, b, 0, 0); }",
+   "",
+   "/* ChooseAutoTarget: nearest visible enemy within the held weapon's range,",
+   " * weighted by its cover level and by how far off the aim direction it is. */",
+   "Tgt_0022B660* ChooseAutoTarget(Tgt_0022B660* self, Tgt_0022B660* cur)",
+   "{",
+   "    WList& wl = g_Hud->S()->objs;",
+   "    WIt2_0022B660 it = WBegin_0022B660(wl);",
+   "    WIt2_0022B660 end = WEnd_0022B660(wl);",
+   "    V4_0022B660 dir = self->GetDir();",
+   "    V4_0022B660 org;",
+   "    Mtx3_0022B660 cm = self->GetViewMtx();",
+   "    QCp(&org, &dir);",
+   "    Tgt_0022B660* best = 0;",
+   "    Item* item = cWeapon_GetWeaponEntry(self->inv);",
+   "    if (!item || item->kind == 1 || item->kind == 3 || item->kind == 4 || item->kind == 10)",
+   "        return 0;",
+   "    float bestSq = (float)(item ? item->x3C * item->x3C : 0);",
+   "    for (; it != end; it++) {",
+   "        Tgt_0022B660* t = HGet_0022B660(&*it);",
+   "        if (!t) continue;",
+   "        if (!t->Targetable()) continue;",
+   "        if (t == self || !cGOBJ_Enemy(self, t)) continue;",
+   "        if (t->Kind() != 2) continue;",
+   "        if (Vis(self, t)) continue;",
+   "        V4_0022B660 pos = t->GetPos(-1);",
+   "        V4_0022B660 diff = Sub_0022B660(pos, dir);",
+   "        V4_0022B660 hd;",
+   "        V4_0022B660 tdir = t->GetDir();",
+   "        GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP(&cm, &tdir, &hd);",
+   "        float aim = SqrtZ(Sq(hd.u.f.x) + Sq(hd.u.f.z));",
+   "        aim = 1.0f - aim / 3.1415927f;",
+   "        if (t == cur) aim += D_0048AC54;",
+   "        if (aim <= D_0048AC4C) continue;",
+   "        float dsq = LenSq_0022B660(&diff);",
+   "        int cover = t->x44;",
+   "        if (self->x33A8 > 0.0f) cover = 100;",
+   "        else if (self->x3470 == 1) cover = 0;",
+   "        if (cover >= 100) continue;",
+   "        if (cover) {",
+   "            float k = 100.0f / (float)(100 - cover);",
+   "            dsq = dsq * (k * k);",
+   "        }",
+   "        if (dsq < bestSq) {",
+   "            bestSq = dsq;",
+   "            best = t;",
+   "        }",
+   "    }",
+   "    return best;",
+   "}",
+   "#undef g_Hud /* merge_units */",
+   "#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2 /* merge_units */",
+   "#undef cLList_cCAMERA_GOBJPtr_Front /* merge_units */",
+   "#undef cGOBJ_Enemy /* merge_units */",
+   "#undef GetTargetAngle_cMatrixR_cVectorR_cEulerAngleTP /* merge_units */",
+   "#undef cGobjController_GetTarget /* merge_units */",
+   "#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_4 /* merge_units */",
+   "#undef std_list_deleter_cSafePtr_cGOBJ_tail /* merge_units */",
+   "#undef std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodebaseP /* merge_units */",
+   "#undef std_list_deleter_cSafePtr_cGOBJ_generic_iterator_ctor_nodeP /* merge_units */",
+   "#undef cTargetManager_IsLosBlocked /* merge_units */",
+   "#undef std_list_imp_cSafePtr_cGOBJ_remove_if /* merge_units */",
+   "static inline void merge_flush_func_0022B660(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0022B660 */",
+   ""
+  ],
+  "after": [
+   "/* merge_units: begin func_0022BA30 */",
+   "#pragma push /* merge_units */",
+   "/* 0022BA30 CheckBulletCollisions(tBulletCollisionInfo*) (targetManager.cc), CodeWarrior PS2 3.0b38.",
+   " * Locals follow the prototype debug info (targ/end iterators, gobjsToCheck/distsToCheck[20],",
+   " * invBulMat, aimAt, center, msg).",
+   " *"
+  ],
+  "after_new": [
+   "/* merge_units: begin func_0022BA30 */",
+   "#pragma push /* merge_units */",
+   "/* 0022BA30 CheckBulletCollisions(tBulletCollisionInfo*) (targetManager.cc), CodeWarrior PS2 3.0b38.",
+   " * Locals follow the prototype debug info (targ/end iterators, gobjsToCheck/distsToCheck[20],",
+   " * invBulMat, aimAt, center, msg).",
+   " *"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 769,
+  "before": [
+   " * - lq/sq quadword copies and VU0 macro-mode operations are volatile asm statements, as in the accepted",
+   " *   gameCamera and collision units. */#pragma cplusplus on",
+   "#pragma inline_depth(8)",
+   "#include \"types.h\"",
+   "#include \"cmessage.h\"",
+   ""
+  ],
+  "old": [
+   "union V4 {"
+  ],
+  "new": [
+   "union V4_2BA30 {"
+  ],
+  "after": [
+   "    __int128 q; float f[4];",
+   "    V4() {}",
+   "    V4(const V4& o) { V4& refThis = *this; __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(&refThis), \"r\"(&o) : \"memory\"); }",
+   "    V4& operator=(const V4& o) { __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }",
+   "};",
+   "struct Mtx {"
+  ],
+  "after_new": [
+   "    __int128 q; float f[4];",
+   "    V4_2BA30() {}",
+   "    V4_2BA30(const V4_2BA30& o) { V4_2BA30& refThis = *this; __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(&refThis), \"r\"(&o) : \"memory\"); }",
+   "    V4_2BA30& operator=(const V4_2BA30& o) { __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }",
+   "};",
+   "struct Mtx_0022BA30 {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 771,
+  "before": [
+   "#pragma inline_depth(8)",
+   "#include \"types.h\"",
+   "#include \"cmessage.h\"",
+   "",
+   "union V4_2BA30 {",
+   "    __int128 q; float f[4];"
+  ],
+  "old": [
+   "    V4() {}",
+   "    V4(const V4& o) { V4& refThis = *this; __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(&refThis), \"r\"(&o) : \"memory\"); }",
+   "    V4& operator=(const V4& o) { __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }"
+  ],
+  "new": [
+   "    V4_2BA30() {}",
+   "    V4_2BA30(const V4_2BA30& o) { V4_2BA30& refThis = *this; __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(&refThis), \"r\"(&o) : \"memory\"); }",
+   "    V4_2BA30& operator=(const V4_2BA30& o) { __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }"
+  ],
+  "after": [
+   "};",
+   "struct Mtx {",
+   "    __int128 q[4];",
+   "    Mtx() {}",
+   "    Mtx(const Mtx& o) {",
+   "        const Mtx* src = &o; Mtx* d = this; __int128 qa, qb;"
+  ],
+  "after_new": [
+   "};",
+   "struct Mtx_0022BA30 {",
+   "    __int128 q[4];",
+   "    Mtx_0022BA30() {}",
+   "    Mtx_0022BA30(const Mtx_0022BA30& o) {",
+   "        const Mtx_0022BA30* src = &o; Mtx_0022BA30* d = this; __int128 qa, qb;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 775,
+  "before": [
+   "union V4_2BA30 {",
+   "    __int128 q; float f[4];",
+   "    V4_2BA30() {}",
+   "    V4_2BA30(const V4_2BA30& o) { V4_2BA30& refThis = *this; __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(&refThis), \"r\"(&o) : \"memory\"); }",
+   "    V4_2BA30& operator=(const V4_2BA30& o) { __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }",
+   "};"
+  ],
+  "old": [
+   "struct Mtx {"
+  ],
+  "new": [
+   "struct Mtx_0022BA30 {"
+  ],
+  "after": [
+   "    __int128 q[4];",
+   "    Mtx() {}",
+   "    Mtx(const Mtx& o) {",
+   "        const Mtx* src = &o; Mtx* d = this; __int128 qa, qb;",
+   "        __asm__ volatile(\"lq %0, 0(%3); lq %1, 16(%3); sq %0, 0(%2); lq %0, 32(%3); sq %1, 16(%2); lq %1, 48(%3); sq %0, 32(%2); sq %1, 48(%2)\" : \"=&r\"(qa), \"=&r\"(qb) : \"r\"(d), \"r\"(src) : \"memory\");",
+   "    }"
+  ],
+  "after_new": [
+   "    __int128 q[4];",
+   "    Mtx_0022BA30() {}",
+   "    Mtx_0022BA30(const Mtx_0022BA30& o) {",
+   "        const Mtx_0022BA30* src = &o; Mtx_0022BA30* d = this; __int128 qa, qb;",
+   "        __asm__ volatile(\"lq %0, 0(%3); lq %1, 16(%3); sq %0, 0(%2); lq %0, 32(%3); sq %1, 16(%2); lq %1, 48(%3); sq %0, 32(%2); sq %1, 48(%2)\" : \"=&r\"(qa), \"=&r\"(qb) : \"r\"(d), \"r\"(src) : \"memory\");",
+   "    }"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 777,
+  "before": [
+   "    V4_2BA30() {}",
+   "    V4_2BA30(const V4_2BA30& o) { V4_2BA30& refThis = *this; __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(&refThis), \"r\"(&o) : \"memory\"); }",
+   "    V4_2BA30& operator=(const V4_2BA30& o) { __int128 t; asm volatile(\"lq %0,0(%2)\\n\\tsq %0,0(%1)\" : \"=r\"(t) : \"r\"(this), \"r\"(&o) : \"memory\"); return *this; }",
+   "};",
+   "struct Mtx_0022BA30 {",
+   "    __int128 q[4];"
+  ],
+  "old": [
+   "    Mtx() {}",
+   "    Mtx(const Mtx& o) {",
+   "        const Mtx* src = &o; Mtx* d = this; __int128 qa, qb;"
+  ],
+  "new": [
+   "    Mtx_0022BA30() {}",
+   "    Mtx_0022BA30(const Mtx_0022BA30& o) {",
+   "        const Mtx_0022BA30* src = &o; Mtx_0022BA30* d = this; __int128 qa, qb;"
+  ],
+  "after": [
+   "        __asm__ volatile(\"lq %0, 0(%3); lq %1, 16(%3); sq %0, 0(%2); lq %0, 32(%3); sq %1, 16(%2); lq %1, 48(%3); sq %0, 32(%2); sq %1, 48(%2)\" : \"=&r\"(qa), \"=&r\"(qb) : \"r\"(d), \"r\"(src) : \"memory\");",
+   "    }",
+   "};",
+   "struct Bounds { V4 mn; V4 mx; };",
+   "typedef V4 cVector;",
+   "typedef Mtx cMatrix;"
+  ],
+  "after_new": [
+   "        __asm__ volatile(\"lq %0, 0(%3); lq %1, 16(%3); sq %0, 0(%2); lq %0, 32(%3); sq %1, 16(%2); lq %1, 48(%3); sq %0, 32(%2); sq %1, 48(%2)\" : \"=&r\"(qa), \"=&r\"(qb) : \"r\"(d), \"r\"(src) : \"memory\");",
+   "    }",
+   "};",
+   "struct Bounds { V4_2BA30 mn; V4_2BA30 mx; };",
+   "typedef V4_2BA30 cVector;",
+   "typedef Mtx_0022BA30 cMatrix;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 783,
+  "before": [
+   "    Mtx_0022BA30() {}",
+   "    Mtx_0022BA30(const Mtx_0022BA30& o) {",
+   "        const Mtx_0022BA30* src = &o; Mtx_0022BA30* d = this; __int128 qa, qb;",
+   "        __asm__ volatile(\"lq %0, 0(%3); lq %1, 16(%3); sq %0, 0(%2); lq %0, 32(%3); sq %1, 16(%2); lq %1, 48(%3); sq %0, 32(%2); sq %1, 48(%2)\" : \"=&r\"(qa), \"=&r\"(qb) : \"r\"(d), \"r\"(src) : \"memory\");",
+   "    }",
+   "};"
+  ],
+  "old": [
+   "struct Bounds { V4 mn; V4 mx; };",
+   "typedef V4 cVector;",
+   "typedef Mtx cMatrix;"
+  ],
+  "new": [
+   "struct Bounds { V4_2BA30 mn; V4_2BA30 mx; };",
+   "typedef V4_2BA30 cVector;",
+   "typedef Mtx_0022BA30 cMatrix;"
+  ],
+  "after": [
+   "typedef Bounds cBox;",
+   "struct cMessage; struct cGOBJ; struct cGobjController; struct cMovement; struct cXform; struct cXformNode;",
+   "struct cCollisionModel; struct cArray; struct cPlane; struct tBulletCollisionInfo;",
+   "struct cObjectId { unsigned int mId; };",
+   "#pragma push",
+   "#pragma enumsalwaysint off"
+  ],
+  "after_new": [
+   "typedef Bounds cBox;",
+   "struct cMessage; struct cGOBJ; struct cGobjController; struct cMovement; struct cXform; struct cXformNode;",
+   "struct cCollisionModel; struct cArray; struct cPlane; struct tBulletCollisionInfo;",
+   "struct cObjectId { unsigned int mId; };",
+   "#pragma push",
+   "#pragma enumsalwaysint off"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 913,
+  "before": [
+   "    bool operator!=(const It& o) const { return n != o.n; }",
+   "    It() {}",
+   "    It operator++(int) { It r; It old = *this; n = n->next; r = old; return r; }",
+   "};",
+   "struct Tbl { char pad0[0x34]; int a; int b; int c; char pad40[0x24]; int va; int vb; int vc; };",
+   "struct tBulletCollisionInfo {"
+  ],
+  "old": [
+   "    cGOBJ* owner; Mtx* xf; cGOBJ* target; unsigned char bC; char padD[3]; int k; float range;"
+  ],
+  "new": [
+   "    cGOBJ* owner; Mtx_0022BA30* xf; cGOBJ* target; unsigned char bC; char padD[3]; int k; float range;"
+  ],
+  "after": [
+   "    Tbl* tbl; float bias; unsigned char b20; char pad21[3]; int f24; char pad28[5]; unsigned char b2D; char pad2E[2];",
+   "    int f30; int pad34; int f38; int pad3C; float f40;",
+   "};",
+   "struct SndMsg { CMSG_HEADER; char pad[0x19C]; };",
+   "",
+   "extern \"C\" {"
+  ],
+  "after_new": [
+   "    Tbl* tbl; float bias; unsigned char b20; char pad21[3]; int f24; char pad28[5]; unsigned char b2D; char pad2E[2];",
+   "    int f30; int pad34; int f38; int pad3C; float f40;",
+   "};",
+   "struct M;",
+   "struct V;",
+   "struct WNode;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 917,
+  "before": [
+   "struct Tbl { char pad0[0x34]; int a; int b; int c; char pad40[0x24]; int va; int vb; int vc; };",
+   "struct tBulletCollisionInfo {",
+   "    cGOBJ* owner; Mtx_0022BA30* xf; cGOBJ* target; unsigned char bC; char padD[3]; int k; float range;",
+   "    Tbl* tbl; float bias; unsigned char b20; char pad21[3]; int f24; char pad28[5]; unsigned char b2D; char pad2E[2];",
+   "    int f30; int pad34; int f38; int pad3C; float f40;",
+   "};"
+  ],
+  "old": [],
+  "new": [
+   "struct M;",
+   "struct V;",
+   "struct WNode;"
+  ],
+  "after": [
+   "struct SndMsg { CMSG_HEADER; char pad[0x19C]; };",
+   "",
+   "extern \"C\" {",
+   "extern char D_004F78DC[];",
+   "extern char D_004A6470[];",
+   "extern char D_004EF3F0[];"
+  ],
+  "after_new": [
+   "struct SndMsg { CMSG_HEADER; char pad[0x19C]; };",
+   "",
+   "extern \"C\" {",
+   "extern char D_004F78DC[];",
+   "extern char D_004A6470[];",
+   "extern char D_004EF3F0[];"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 928,
+  "before": [
+   "extern \"C\" {",
+   "extern char D_004F78DC[];",
+   "extern char D_004A6470[];",
+   "extern char D_004EF3F0[];",
+   "extern char g_Game[];",
+   "extern char D_004DAE30[];"
+  ],
+  "old": [
+   "LNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* p);",
+   "Mtx* cMatrix_InvertRot(Mtx* d);",
+   "unsigned char cMatrix_IsZeroTranslation(Mtx* m);",
+   "V4* cMatrix_GetTranslation(Mtx* m);",
+   "V4* cVector_ctor_cVectorR(V4* d, V4* s);",
+   "V4* cVector_NegateXYZ(V4* v);",
+   "V4* cVector_Rotate_cMatrixR(V4* v, Mtx* m);",
+   "Mtx* cMatrix_SetTranslation(Mtx* m, V4* v);"
+  ],
+  "new": [
+   "#if 0 /* merge_units */",
+   "WNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* l);",
+   "#endif /* merge_units */",
+   "#define details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(a0) ((WNode *)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2((a0))) /* merge_units */",
+   ""
+  ],
+  "after": [
+   "void printf(char* fmt, int n);",
+   "void* cPlaySoundMsg_ctor_cSndFxR(void* m, void* preset, cGOBJ* o);",
+   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* dst, int f);",
+   "void* cFileMan_dtor(void* p, short f);",
+   "}",
+   ""
+  ],
+  "after_new": [
+   "void printf(char* fmt, int n);",
+   "void* cPlaySoundMsg_ctor_cSndFxR(void* m, void* preset, cGOBJ* o);",
+   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* dst, int f);",
+   "void* cFileMan_dtor(void* p, short f);",
+   "}",
+   ""
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 939,
+  "before": [
+   "void printf(char* fmt, int n);",
+   "void* cPlaySoundMsg_ctor_cSndFxR(void* m, void* preset, cGOBJ* o);",
+   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* dst, int f);",
+   "void* cFileMan_dtor(void* p, short f);",
+   "}",
+   ""
+  ],
+  "old": [
+   "static inline void InvRT(Mtx* m)"
+  ],
+  "new": [
+   "static inline void InvRT(Mtx_0022BA30* m)"
+  ],
+  "after": [
+   "{",
+   "    if (!cMatrix_IsZeroTranslation(m)) {",
+   "        V4 t;",
+   "        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));",
+   "        cVector_NegateXYZ(&t);",
+   "        cVector_Rotate_cMatrixR(&t, m);"
+  ],
+  "after_new": [
+   "{",
+   "    if (!cMatrix_IsZeroTranslation((M*)m)) {",
+   "        V4_2BA30 t;",
+   "        cVector_ctor_cVectorR((V*)&t, cMatrix_GetTranslation((M*)m));",
+   "        cVector_NegateXYZ((V*)&t);",
+   "        cVector_Rotate_cMatrixR((V*)&t, (M*)m);"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 941,
+  "before": [
+   "void QueueMessage_cMessageR_cSystemP_int(void* m, void* dst, int f);",
+   "void* cFileMan_dtor(void* p, short f);",
+   "}",
+   "",
+   "static inline void InvRT(Mtx_0022BA30* m)",
+   "{"
+  ],
+  "old": [
+   "    if (!cMatrix_IsZeroTranslation(m)) {",
+   "        V4 t;",
+   "        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));",
+   "        cVector_NegateXYZ(&t);",
+   "        cVector_Rotate_cMatrixR(&t, m);",
+   "        cMatrix_SetTranslation(m, &t);"
+  ],
+  "new": [
+   "    if (!cMatrix_IsZeroTranslation((M*)m)) {",
+   "        V4_2BA30 t;",
+   "        cVector_ctor_cVectorR((V*)&t, cMatrix_GetTranslation((M*)m));",
+   "        cVector_NegateXYZ((V*)&t);",
+   "        cVector_Rotate_cMatrixR((V*)&t, (M*)m);",
+   "        cMatrix_SetTranslation((M*)m, (V*)&t);"
+  ],
+  "after": [
+   "    }",
+   "}",
+   "static inline It Begin(LNode* l) { It r(l->next); return r; }",
+   "static inline It End(LNode* l) { It r(l); return r; }",
+   "static inline cGOBJ* Get(Handle* h)",
+   "{"
+  ],
+  "after_new": [
+   "    }",
+   "}",
+   "static inline It Begin(LNode* l) { It r(l->next); return r; }",
+   "static inline It End(LNode* l) { It r(l); return r; }",
+   "static inline cGOBJ* Get(Handle* h)",
+   "{"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 957,
+  "before": [
+   "static inline cGOBJ* Get(Handle* h)",
+   "{",
+   "    bool ok = !h->P() || h->Same();",
+   "    if (ok) return h->p;",
+   "    return 0;",
+   "}"
+  ],
+  "old": [
+   "static inline void MulV(Mtx* m, V4* v, V4* o)"
+  ],
+  "new": [
+   "static inline void MulV_0022BA30(Mtx_0022BA30* m, V4_2BA30* v, V4_2BA30* o)"
+  ],
+  "after": [
+   "{",
+   "    V4* oo = o; Mtx* mm = m; V4* vv = v;",
+   "    asm volatile {",
+   "        lqc2 vf8, 0(vv)",
+   "        lqc2 vf4, 0x0(mm)",
+   "        lqc2 vf5, 0x10(mm)"
+  ],
+  "after_new": [
+   "{",
+   "    V4_2BA30* oo = o; Mtx_0022BA30* mm = m; V4_2BA30* vv = v;",
+   "    asm volatile {",
+   "        lqc2 vf8, 0(vv)",
+   "        lqc2 vf4, 0x0(mm)",
+   "        lqc2 vf5, 0x10(mm)"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 959,
+  "before": [
+   "    bool ok = !h->P() || h->Same();",
+   "    if (ok) return h->p;",
+   "    return 0;",
+   "}",
+   "static inline void MulV_0022BA30(Mtx_0022BA30* m, V4_2BA30* v, V4_2BA30* o)",
+   "{"
+  ],
+  "old": [
+   "    V4* oo = o; Mtx* mm = m; V4* vv = v;"
+  ],
+  "new": [
+   "    V4_2BA30* oo = o; Mtx_0022BA30* mm = m; V4_2BA30* vv = v;"
+  ],
+  "after": [
+   "    asm volatile {",
+   "        lqc2 vf8, 0(vv)",
+   "        lqc2 vf4, 0x0(mm)",
+   "        lqc2 vf5, 0x10(mm)",
+   "        lqc2 vf6, 0x20(mm)",
+   "        lqc2 vf7, 0x30(mm)"
+  ],
+  "after_new": [
+   "    asm volatile {",
+   "        lqc2 vf8, 0(vv)",
+   "        lqc2 vf4, 0x0(mm)",
+   "        lqc2 vf5, 0x10(mm)",
+   "        lqc2 vf6, 0x20(mm)",
+   "        lqc2 vf7, 0x30(mm)"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 973,
+  "before": [
+   "        vmadday.xyzw ACC, vf5, vf8y",
+   "        vmaddaz.xyzw ACC, vf6, vf8z",
+   "        vmaddw.xyzw vf12, vf7, vf8w",
+   "        sqc2 vf12, 0(oo)",
+   "    }",
+   "}"
+  ],
+  "old": [
+   "static inline void SubEq(V4* o, V4* a, V4* b)"
+  ],
+  "new": [
+   "static inline void SubEq(V4_2BA30* o, V4_2BA30* a, V4_2BA30* b)"
+  ],
+  "after": [
+   "{",
+   "    asm volatile(\"lqc2 vf1,0(%1)\\n\\tlqc2 vf2,0(%2)\\n\\tvsub.xyzw vf1,vf1,vf2\\n\\tsqc2 vf1,0(%0)\" : : \"r\"(o), \"r\"(a), \"r\"(b) : \"memory\");",
+   "}",
+   "static inline float Len(V4* v)",
+   "{",
+   "    float r = 0.0f;"
+  ],
+  "after_new": [
+   "{",
+   "    asm volatile(\"lqc2 vf1,0(%1)\\n\\tlqc2 vf2,0(%2)\\n\\tvsub.xyzw vf1,vf1,vf2\\n\\tsqc2 vf1,0(%0)\" : : \"r\"(o), \"r\"(a), \"r\"(b) : \"memory\");",
+   "}",
+   "static inline float Len_0022BA30(V4_2BA30* v)",
+   "{",
+   "    float r = 0.0f;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 977,
+  "before": [
+   "    }",
+   "}",
+   "static inline void SubEq(V4_2BA30* o, V4_2BA30* a, V4_2BA30* b)",
+   "{",
+   "    asm volatile(\"lqc2 vf1,0(%1)\\n\\tlqc2 vf2,0(%2)\\n\\tvsub.xyzw vf1,vf1,vf2\\n\\tsqc2 vf1,0(%0)\" : : \"r\"(o), \"r\"(a), \"r\"(b) : \"memory\");",
+   "}"
+  ],
+  "old": [
+   "static inline float Len(V4* v)"
+  ],
+  "new": [
+   "static inline float Len_0022BA30(V4_2BA30* v)"
+  ],
+  "after": [
+   "{",
+   "    float r = 0.0f;",
+   "    int t;",
+   "    asm volatile {",
+   "        lqc2 vf1, 0(v)",
+   "        vmul.xyz vf2, vf1, vf1"
+  ],
+  "after_new": [
+   "{",
+   "    float r = 0.0f;",
+   "    int t;",
+   "    asm volatile {",
+   "        lqc2 vf1, 0(v)",
+   "        vmul.xyz vf2, vf1, vf1"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 995,
+  "before": [
+   "        vaddq.x vf4, vf0, Q",
+   "        qmfc2.ni t, vf4",
+   "        mtc1 t, r",
+   "    }",
+   "    return r;",
+   "}"
+  ],
+  "old": [
+   "static inline float LenSq(V4* v)"
+  ],
+  "new": [
+   "static inline float LenSq_0022BA30(V4_2BA30* v)"
+  ],
+  "after": [
+   "{",
+   "    float r = 0.0f;",
+   "    int t;",
+   "    asm volatile {",
+   "        lqc2 vf1, 0(v)",
+   "        vaddw.x vf3, vf0, vf0w"
+  ],
+  "after_new": [
+   "{",
+   "    float r = 0.0f;",
+   "    int t;",
+   "    asm volatile {",
+   "        lqc2 vf1, 0(v)",
+   "        vaddw.x vf3, vf0, vf0w"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1012,
+  "before": [
+   "        qmfc2.ni t, vf4",
+   "        mtc1 t, r",
+   "    }",
+   "    return r;",
+   "}",
+   ""
+  ],
+  "old": [
+   "static inline void VScale(V4* d, const V4* v, float k) { __int128 t = 0; __asm__ volatile(\".set noreorder; lqc2 vf1, 0x0(%1); mfc1 %0, %3; qmtc2.ni %0, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(%2); .set reorder\" : \"+r\"(t) : \"r\"(v), \"r\"(d), \"f\"(k) : \"memory\"); }",
+   "static inline V4 operator*(float k, const V4& v) { V4 result; VScale(&result, &v, k); return result; }",
+   "static inline V4 operator+(const V4& a, const V4& b) { V4 result; V4* pr = &result; const V4* pa = &a; const V4* pb = &b; __asm__ volatile(\"lqc2 vf1, 0x0(%0); lqc2 vf2, 0x0(%1); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(%2)\" : : \"r\"(pa), \"r\"(pb), \"r\"(pr) : \"memory\"); return result; }",
+   "static inline V4 Center(const Bounds* b) { return 0.5f * (b->mn + b->mx); }",
+   "static inline void InvRT2(Mtx* m) { InvRT(m); }",
+   "static inline void InvRT3(Mtx* m) { InvRT2(m); }static inline void InvRT4(Mtx* m) { InvRT3(m); }",
+   "static inline void InvRT5(Mtx* m) { InvRT4(m); }"
+  ],
+  "new": [
+   "static inline void VScale(V4_2BA30* d, const V4_2BA30* v, float k) { __int128 t = 0; __asm__ volatile(\".set noreorder; lqc2 vf1, 0x0(%1); mfc1 %0, %3; qmtc2.ni %0, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(%2); .set reorder\" : \"+r\"(t) : \"r\"(v), \"r\"(d), \"f\"(k) : \"memory\"); }",
+   "static inline V4_2BA30 operator*(float k, const V4_2BA30& v) { V4_2BA30 result; VScale(&result, &v, k); return result; }",
+   "static inline V4_2BA30 operator+(const V4_2BA30& a, const V4_2BA30& b) { V4_2BA30 result; V4_2BA30* pr = &result; const V4_2BA30* pa = &a; const V4_2BA30* pb = &b; __asm__ volatile(\"lqc2 vf1, 0x0(%0); lqc2 vf2, 0x0(%1); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(%2)\" : : \"r\"(pa), \"r\"(pb), \"r\"(pr) : \"memory\"); return result; }",
+   "static inline V4_2BA30 Center(const Bounds* b) { return 0.5f * (b->mn + b->mx); }",
+   "static inline void InvRT2(Mtx_0022BA30* m) { InvRT(m); }",
+   "static inline void InvRT3(Mtx_0022BA30* m) { InvRT2(m); }static inline void InvRT4(Mtx_0022BA30* m) { InvRT3(m); }",
+   "static inline void InvRT5(Mtx_0022BA30* m) { InvRT4(m); }"
+  ],
+  "after": [
+   "",
+   "extern \"C\" void CheckBulletCollisions(tBulletCollisionInfo* self)",
+   "{",
+   "    char* w = D_004F78DC;",
+   "    It it = Begin(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));",
+   "    It end = End(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));"
+  ],
+  "after_new": [
+   "",
+   "extern \"C\" void CheckBulletCollisions(tBulletCollisionInfo* self)",
+   "{",
+   "    char* w = D_004F78DC;",
+   "    It it = Begin((LNode*)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));",
+   "    It end = End((LNode*)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1023,
+  "before": [
+   "static inline void InvRT3(Mtx_0022BA30* m) { InvRT2(m); }static inline void InvRT4(Mtx_0022BA30* m) { InvRT3(m); }",
+   "static inline void InvRT5(Mtx_0022BA30* m) { InvRT4(m); }",
+   "",
+   "extern \"C\" void CheckBulletCollisions(tBulletCollisionInfo* self)",
+   "{",
+   "    char* w = D_004F78DC;"
+  ],
+  "old": [
+   "    It it = Begin(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));",
+   "    It end = End(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));"
+  ],
+  "new": [
+   "    It it = Begin((LNode*)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));",
+   "    It end = End((LNode*)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));"
+  ],
+  "after": [
+   "    int n = 0;",
+   "    bool done;",
+   "    cGOBJ* objs[20];",
+   "    float dists[20];",
+   "    Mtx m(*self->xf);",
+   "    V4 pos;"
+  ],
+  "after_new": [
+   "    int n = 0;",
+   "    bool done;",
+   "    cGOBJ* objs[20];",
+   "    float dists[20];",
+   "    Mtx_0022BA30 m(*self->xf);",
+   "    V4_2BA30 pos;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1029,
+  "before": [
+   "    It it = Begin((LNode*)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));",
+   "    It end = End((LNode*)details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(w + 4));",
+   "    int n = 0;",
+   "    bool done;",
+   "    cGOBJ* objs[20];",
+   "    float dists[20];"
+  ],
+  "old": [
+   "    Mtx m(*self->xf);",
+   "    V4 pos;",
+   "    V4 ext;"
+  ],
+  "new": [
+   "    Mtx_0022BA30 m(*self->xf);",
+   "    V4_2BA30 pos;",
+   "    V4_2BA30 ext;"
+  ],
+  "after": [
+   "",
+   "    cMatrix_InvertRot(&m);",
+   "    InvRT5(&m);",
+   "    for (; it != end; it++) {",
+   "        cGOBJ* o = Get(&it.n->h);",
+   "        Bounds* b;"
+  ],
+  "after_new": [
+   "",
+   "    cMatrix_InvertRot((M*)&m);",
+   "    InvRT5(&m);",
+   "    for (; it != end; it++) {",
+   "        cGOBJ* o = Get(&it.n->h);",
+   "        Bounds* b;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1033,
+  "before": [
+   "    cGOBJ* objs[20];",
+   "    float dists[20];",
+   "    Mtx_0022BA30 m(*self->xf);",
+   "    V4_2BA30 pos;",
+   "    V4_2BA30 ext;",
+   ""
+  ],
+  "old": [
+   "    cMatrix_InvertRot(&m);"
+  ],
+  "new": [
+   "    cMatrix_InvertRot((M*)&m);"
+  ],
+  "after": [
+   "    InvRT5(&m);",
+   "    for (; it != end; it++) {",
+   "        cGOBJ* o = Get(&it.n->h);",
+   "        Bounds* b;",
+   "        if (o && o != self->owner) {",
+   "        b = o->GetBBox();"
+  ],
+  "after_new": [
+   "    InvRT5(&m);",
+   "    for (; it != end; it++) {",
+   "        cGOBJ* o = Get(&it.n->h);",
+   "        Bounds* b;",
+   "        if (o && o != self->owner) {",
+   "        b = o->GetBBox();"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1048,
+  "before": [
+   "            float y;",
+   "            float len;",
+   "            if (o == self->target)",
+   "                pos = o->GetTargetPosition(self->k);",
+   "            else",
+   "                pos = o->GetCenterOfMass();"
+  ],
+  "old": [
+   "            MulV(&m, &pos, &pos);"
+  ],
+  "new": [
+   "            MulV_0022BA30(&m, &pos, &pos);"
+  ],
+  "after": [
+   "            hit = 0;",
+   "            y = pos.f[1];",
+   "            ext = Center(b);",
+   "            SubEq(&ext, &ext, &b->mn);",
+   "            len = Len(&ext);",
+   "            if (!(y <= 0.0f) && y - len < self->range) {"
+  ],
+  "after_new": [
+   "            hit = 0;",
+   "            y = pos.f[1];",
+   "            ext = Center(b);",
+   "            SubEq(&ext, &ext, &b->mn);",
+   "            len = Len_0022BA30(&ext);",
+   "            if (!(y <= 0.0f) && y - len < self->range) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1053,
+  "before": [
+   "                pos = o->GetCenterOfMass();",
+   "            MulV_0022BA30(&m, &pos, &pos);",
+   "            hit = 0;",
+   "            y = pos.f[1];",
+   "            ext = Center(b);",
+   "            SubEq(&ext, &ext, &b->mn);"
+  ],
+  "old": [
+   "            len = Len(&ext);"
+  ],
+  "new": [
+   "            len = Len_0022BA30(&ext);"
+  ],
+  "after": [
+   "            if (!(y <= 0.0f) && y - len < self->range) {",
+   "                pos.f[1] = 0.0f;",
+   "                hit = LenSq(&pos) < len * len;",
+   "            }",
+   "            if (hit) {",
+   "                if (n < 20) {"
+  ],
+  "after_new": [
+   "            if (!(y <= 0.0f) && y - len < self->range) {",
+   "                pos.f[1] = 0.0f;",
+   "                hit = LenSq_0022BA30(&pos) < len * len;",
+   "            }",
+   "            if (hit) {",
+   "                if (n < 20) {"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1056,
+  "before": [
+   "            y = pos.f[1];",
+   "            ext = Center(b);",
+   "            SubEq(&ext, &ext, &b->mn);",
+   "            len = Len_0022BA30(&ext);",
+   "            if (!(y <= 0.0f) && y - len < self->range) {",
+   "                pos.f[1] = 0.0f;"
+  ],
+  "old": [
+   "                hit = LenSq(&pos) < len * len;"
+  ],
+  "new": [
+   "                hit = LenSq_0022BA30(&pos) < len * len;"
+  ],
+  "after": [
+   "            }",
+   "            if (hit) {",
+   "                if (n < 20) {",
+   "                    objs[n] = o;",
+   "                    dists[n] = y;",
+   "                    n++;"
+  ],
+  "after_new": [
+   "            }",
+   "            if (hit) {",
+   "                if (n < 20) {",
+   "                    objs[n] = o;",
+   "                    dists[n] = y;",
+   "                    n++;"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1127,
+  "before": [
+   "                cMessage_dtor(&msg, 0);",
+   "            }",
+   "            objs[best] = 0;",
+   "        }",
+   "    }",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2 /* merge_units */"
+  ],
+  "after": [
+   "static inline void merge_flush_func_0022BA30(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0022BA30 */",
+   "",
+   "/* merge_units: begin func_0022C0A0 */",
+   "#pragma push /* merge_units */"
+  ],
+  "after_new": [
+   "static inline void merge_flush_func_0022BA30(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0022BA30 */",
+   "",
+   "/* merge_units: begin func_0022C0A0 */",
+   "#pragma push /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1140,
+  "before": [
+   "/*",
+   " * Matched functions (byte-identical with the retail executable).",
+   " * Original translation unit not identified yet; functions are named by address",
+   " * until real names are known.",
+   " */",
+   ""
+  ],
+  "old": [
+   "#include \"types.h\""
+  ],
+  "new": [],
+  "after": [
+   "#include \"loose01_types.h\"",
+   "",
+   "extern GameUI* g_Hud;",
+   "#if 0 /* merge_units */",
+   "extern MarkerTarget* cGOBJ_SOBJ_convert(void*);",
+   "#endif /* merge_units */"
+  ],
+  "after_new": [
+   "#include \"loose01_types.h\"",
+   "",
+   "struct World;",
+   "#if 0 /* merge_units */",
+   "extern struct World* g_Hud;",
+   "#endif /* merge_units */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1142,
+  "before": [
+   " * Original translation unit not identified yet; functions are named by address",
+   " * until real names are known.",
+   " */",
+   "",
+   "#include \"loose01_types.h\"",
+   ""
+  ],
+  "old": [
+   "extern GameUI* g_Hud;"
+  ],
+  "new": [
+   "struct World;",
+   "#if 0 /* merge_units */",
+   "extern struct World* g_Hud;",
+   "#endif /* merge_units */",
+   "#define g_Hud (*(struct World **)&g_Hud) /* merge_units */",
+   ""
+  ],
+  "after": [
+   "#if 0 /* merge_units */",
+   "extern MarkerTarget* cGOBJ_SOBJ_convert(void*);",
+   "#endif /* merge_units */",
+   "void* cGOBJ_SOBJ_convert(void* p); /* merge_units */",
+   "#define cGOBJ_SOBJ_convert(a0) ((MarkerTarget *)cGOBJ_SOBJ_convert((a0))) /* merge_units */",
+   ""
+  ],
+  "after_new": [
+   "#if 0 /* merge_units */",
+   "extern MarkerTarget* cGOBJ_SOBJ_convert(void*);",
+   "#endif /* merge_units */",
+   "void* cGOBJ_SOBJ_convert(void* p); /* merge_units */",
+   "#define cGOBJ_SOBJ_convert(a0) ((MarkerTarget *)cGOBJ_SOBJ_convert((a0))) /* merge_units */",
+   ""
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1166,
+  "before": [
+   "int Script_SetWaypoint(ScriptArg* args) {",
+   "    Global_SetWaypoint(cGOBJ_SOBJ_convert(args[0].p));",
+   "    return 0;",
+   "}",
+   "",
+   "void Global_SetWaypoint(MarkerTarget* obj) {"
+  ],
+  "old": [
+   "    cHudTargetManager_SetWaypoint(g_Hud->markerMgr, obj);"
+  ],
+  "new": [
+   "    cHudTargetManager_SetWaypoint(((GameUI*)g_Hud)->markerMgr, obj);"
+  ],
+  "after": [
+   "}",
+   "",
+   "int Script_ClearRadarBlip(ScriptArg* args) {",
+   "    Global_ClearRadarBlip(cGOBJ_SOBJ_convert(args[0].p));",
+   "    return 0;",
+   "}"
+  ],
+  "after_new": [
+   "}",
+   "",
+   "int Script_ClearRadarBlip(ScriptArg* args) {",
+   "    Global_ClearRadarBlip(cGOBJ_SOBJ_convert(args[0].p));",
+   "    return 0;",
+   "}"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1175,
+  "before": [
+   "int Script_ClearRadarBlip(ScriptArg* args) {",
+   "    Global_ClearRadarBlip(cGOBJ_SOBJ_convert(args[0].p));",
+   "    return 0;",
+   "}",
+   "",
+   "int Global_ClearRadarBlip(MarkerTarget* obj) {"
+  ],
+  "old": [
+   "    return cHudTargetManager_Remove(g_Hud->markerMgr, &obj->markerKey, 0);"
+  ],
+  "new": [
+   "    return cHudTargetManager_Remove(((GameUI*)g_Hud)->markerMgr, &obj->markerKey, 0);"
+  ],
+  "after": [
+   "}",
+   "#undef cGOBJ_SOBJ_convert /* merge_units */",
+   "static inline void merge_flush_func_0022C0A0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0022C0A0 */",
+   ""
+  ],
+  "after_new": [
+   "}",
+   "#undef g_Hud /* merge_units */",
+   "#undef cGOBJ_SOBJ_convert /* merge_units */",
+   "static inline void merge_flush_func_0022C0A0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0022C0A0 */"
+  ]
+ },
+ {
+  "file": "src/SFOGame/Source/targetManager_2.c",
+  "line": 1177,
+  "before": [
+   "    return 0;",
+   "}",
+   "",
+   "int Global_ClearRadarBlip(MarkerTarget* obj) {",
+   "    return cHudTargetManager_Remove(((GameUI*)g_Hud)->markerMgr, &obj->markerKey, 0);",
+   "}"
+  ],
+  "old": [],
+  "new": [
+   "#undef g_Hud /* merge_units */"
+  ],
+  "after": [
+   "#undef cGOBJ_SOBJ_convert /* merge_units */",
+   "static inline void merge_flush_func_0022C0A0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0022C0A0 */",
+   "",
+   "/* merge_units: begin func_0022C140 */"
+  ],
+  "after_new": [
+   "#undef cGOBJ_SOBJ_convert /* merge_units */",
+   "static inline void merge_flush_func_0022C0A0(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_0022C0A0 */",
+   "",
+   "/* merge_units: begin func_0022C140 */"
   ]
  },
  {

@@ -110,6 +110,29 @@ int GuiInterfaceDecorator_Load(O_416F70* o, char** cur)
     cMatrix_SetAxes(o->m30, &a, &b, &c);
     cMatrix_SetTranslation(o->m30, &d);
     n = Rd16_416F70(cur);
+#if REGION_KOR
+    i = 0;
+    if (i < n) {
+        unsigned char* pb = &e.b;
+        int* pc = &e.c;
+        int* pd = &e.d;
+        E_416F70** pv = &o->v78;
+        do {
+            cString_ctor_void(&e);
+            s = *cur;
+            while (*(*cur)++ != 0);
+            std_basic_string_char_char_traits_char_ctor_charP(&t3, s);
+            std_basic_string_char_char_traits_char_assign_basicstringR(&e.name, &t3);
+            String_Dtor(&t3, 0);
+            *cur = (char*)(((int)*cur + 3) & ~3);
+            *pb = Rd16_416F70(cur);
+            *pc = Rd16_416F70(cur);
+            *pd = Rd16_416F70(cur);
+            std_vector_imp_GuiAnimationTrack_insert(o->v70, *pv + o->n74, 1, &e);
+            String_Dtor(&e, 0);
+        } while (++i < n);
+    }
+#else
     for (i = 0; i < n; i++) {
         cString_ctor_void(&e);
         s = *cur;
@@ -124,6 +147,7 @@ int GuiInterfaceDecorator_Load(O_416F70* o, char** cur)
         std_vector_imp_GuiAnimationTrack_insert(o->v70, o->v78 + o->n74, 1, &e);
         String_Dtor(&e, 0);
     }
+#endif
     return 1;
 }
 #undef std_vector_imp_GuiAnimationTrack_insert /* merge_units */

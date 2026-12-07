@@ -5386,6 +5386,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cScriptInterpreter_removeString",
+   "symbol": "cScriptInterpreter_removeString",
+   "unit": "Libs/SFOLib/Source/scriptManager_18",
+   "region_address": "0x00405760",
+   "us_address": "0x003E00E0",
+   "size": 404,
+   "carry_status": "absent"
+  },
+  {
    "name": "cScriptInterpreter_findFunc_FuncDefInitP",
    "symbol": "cScriptInterpreter_findFunc_FuncDefInitP",
    "unit": "Libs/SFOLib/Source/scriptManager_25",
@@ -5977,6 +5986,15 @@
    "region_address": "0x0043C780",
    "us_address": "0x00415F00",
    "size": 188,
+   "carry_status": "absent"
+  },
+  {
+   "name": "GuiInterfaceDecorator_Load",
+   "symbol": "GuiInterfaceDecorator_Load",
+   "unit": "Libs/SFOLib/Source/guiInterfaceDecorator_3",
+   "region_address": "0x0043D780",
+   "us_address": "0x00416F70",
+   "size": 888,
    "carry_status": "absent"
   },
   {
@@ -7898,6 +7916,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 720,
- "bytes": 500940
+ "count": 722,
+ "bytes": 502232
 }

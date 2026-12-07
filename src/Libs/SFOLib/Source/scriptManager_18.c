@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003DFDA0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -138,17 +139,34 @@ extern "C" void cScriptInterpreter_removeString(M3E00* m, S3E00* s) {
     int z[1];
     void* buf = s->buf;
     int i, n;
+#if REGION_KOR
+    S3E00** e;
+#endif
     if (buf) {
         AllocGuard g;
         cMemMan_Deallocate(0, buf, "scriptManager.hh", 0x90);
     }
     n = m->n - 1;
+#if REGION_KOR
+    i = 0;
+    if (i <= n) {
+        S3E00*** pi = &m->items;
+        do {
+            e = &(*pi)[i];
+            if (*e == s) {
+                *e = (*pi)[n];
+                n--;
+            }
+        } while (++i <= n);
+    }
+#else
     for (i = 0; n >= i; i++) {
         if (m->items[i] == s) {
             m->items[i] = m->items[n];
             n--;
         }
     }
+#endif
     z[0] = 0;
     std_vector_pod_int_resize(m->vec, n + 1, z);
     {

@@ -193,14 +193,14 @@ sizes and categories. The `main` category is named after the serial.
 | --- | --- | --- | --- | --- |
 | `SCUS_972.64` | 14,348 / 14,348 | 3,660,472 (100%) | 339,640 / 339,664 | 4,132 / 4,133 |
 | `SCES_520.33` | 14,054 / 14,348 | 3,441,560 (94.02%) | 298,669 (87.93%) | 3,815 / 4,133 |
-| `SCKA_200.32` | 13,910 / 14,348 | 3,330,012 (90.97%) | 296,531 (87.30%) | 3,736 / 4,133 |
+| `SCKA_200.32` | 14,296 / 14,342 | 3,617,532 (98.86%) | 296,531 (87.30%) | 3,840 / 4,076 |
 
 Region differences (code only):
 
 | | Shared with US | Region-specific |
 | --- | --- | --- |
 | `SCES_520.33` | 13,850 / 13,869 functions, 99.95% of 3,341,596 B | 204 / 479 functions, 31.87% of 318,876 B |
-| `SCKA_200.32` | 13,566 / 13,588 functions, 99.78% of 3,140,540 B | 344 / 760 functions, 37.78% of 519,932 B |
+| `SCKA_200.32` | 13,574 / 13,577 functions, 99.99% of 3,134,060 B | 722 / 765 functions, 92.11% of 525,048 B |
 
 Credited functions by kind:
 
@@ -308,8 +308,12 @@ of that region's totals, explicitly:
   are SaveAgentWidget_Prepare and cMemCard_FileExists (inlined into matched callers),
   GuiEndGameObjectives_dtor_void and two string-compare template copies (PAL links one
   copy fewer of each), and cMan_BloodHitPart (removed with its only call site: the PAL
-  build has no blood decals, and PAL cMan_BloodHit matches without the call). Korea has no
-  list yet.
+  build has no blood decals, and PAL cMan_BloodHit matches without the call). Korea:
+  14,348 - 6 = 14,342 functions (3,659,108 code bytes); the six are
+  SaveAgentWidget_Prepare and cMemCard_FileExists (inlined into matched callers, as in
+  PAL), GuiEndGameObjectives_dtor_void and the same two string-compare template copies
+  (one copy fewer of each), and Global_SnowBelarus2 (removed with its call sites: the
+  Korean build has no Belarus-2 snow effect).
 
 ## Caveats
 

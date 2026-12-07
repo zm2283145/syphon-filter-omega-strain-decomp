@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/humanAnimData: 29 files, 001F04E0-001F2870
+ * SFOGame/Source/humanAnimData: 46 files, 001F04E0-001F3060
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -44,6 +44,7 @@ static inline void merge_flush_func_001F04E0(void) {} /* merge_units */
 extern void* D_004DFC10;
 #endif /* merge_units */
 #define D_004DFC10 (*(void **)&D_004DFC10) /* merge_units */
+
 
 
 
@@ -96,11 +97,13 @@ extern void* cSkaAnim_dtor(void*, short);
 #define cSkaAnim_dtor(a0, a1) (cSkaAnim_dtor((a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void* cSkaAnimPlaybackRange_ctor(void*, float, float);
 #endif /* merge_units */
 Vec2f* cSkaAnimPlaybackRange_ctor(Vec2f* self, float x, float y); /* merge_units */
 #define cSkaAnimPlaybackRange_ctor(a0, a1, a2) ((void *)cSkaAnimPlaybackRange_ctor((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc(void*, void*, void*, int, int, void*, void*, int, float, int, int);
@@ -111,12 +114,14 @@ extern float Deg2Rad(float);
 #define Deg2Rad(a0) (Deg2Rad((a0))) /* merge_units */
 
 
+
 extern void* cSkaAnimPlaybackRange_Normalized_ctor(void*, float, float);
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_bool_bool_etc_2(void*, void*, void*, int, int, void*, void*, int, float, int, int);
 #if 0 /* merge_units */
 extern void cString_ctor_charP(void*, void*);
 #endif /* merge_units */
 int cString_ctor_charP(); /* merge_units */
+
 
 
 extern void BuildAnimationBlend_ForRotatingANonTranslatingAnimation(void*, void*, void*, void*, int, int, int, float, float, int);
@@ -376,6 +381,7 @@ extern void* cSkaAnim_dtor(void*, short);
 #define cSkaAnim_dtor(a0, a1) (cSkaAnim_dtor((a0), (a1))) /* merge_units */
 
 
+
 extern void cSkaAnim_ctor_cString16NR_cSkaAnimationSetR_eModifier(void*, void*, void*, int);
 extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_ctor(void*);
 extern void cSkaBlendSequenceExtents_ctor_float_float(void*, float, float);
@@ -398,6 +404,7 @@ extern void cSkaSwitch_ctor(void*, int, void*, void*);
 #endif /* merge_units */
 MotionSlider * cSkaSwitch_ctor(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cSkaSwitch_dtor(void*, int);
 #endif /* merge_units */
@@ -407,6 +414,7 @@ struct O1F2990; /* merge_units */
 #pragma pop /* merge_units */
 struct O1F2990* cSkaSwitch_dtor(struct O1F2990* self, short deleteFlag); /* merge_units */
 #define cSkaSwitch_dtor(a0, a1) ((void)cSkaSwitch_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
 
 extern void* cSkaSwitchItem_dtor(void*, short);
 
@@ -420,6 +428,7 @@ extern void* cSkaInitListOfPointers_cSkaSwitchItem_dtor(void*, short);
 extern float Deg2Rad(float);
 #endif /* merge_units */
 #define Deg2Rad(a0) (Deg2Rad((a0))) /* merge_units */
+
 
 
 extern void* cSkaTransBLEND_dtor(void*, short);
@@ -811,6 +820,7 @@ extern "C" void cArray_cSkaTransBLEND_dtor(void* m, int flags);
 extern "C" void* cArray_cSkaTransBLEND_dtor(void* self, short deleteFlag); /* merge_units */
 #define cArray_cSkaTransBLEND_dtor(a0, a1) ((void)cArray_cSkaTransBLEND_dtor((a0), (short)(a1))) /* merge_units */
 
+
 extern "C" void cPointer_cSkaNode_dtor(void* m, int flags);
 extern "C" void* cSkaSwitchItem_dtor(void* self, short deleteFlag)
 {
@@ -865,6 +875,7 @@ void* cSkaNode_dtor(void* self, short deleteFlag);
 struct VtableChainObject; /* merge_units */
 VtableChainObject* cSkaNode_dtor(VtableChainObject* self, short deleteFlag); /* merge_units */
 #define cSkaNode_dtor(a0, a1) ((void *)cSkaNode_dtor((VtableChainObject *)(a0), (a1))) /* merge_units */
+
 
 
 void operator_delete(void* allocation);
@@ -940,6 +951,7 @@ extern void* D_004DFBB0;
 #define D_004DFBB0 (*(void **)&D_004DFBB0) /* merge_units */
 
 
+
 extern MotionNode* cSkaNode_ctor_eType_cQuaternionR(MotionNode*, int, int);
 #if 0 /* merge_units */
 extern void cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray(int, ObjVec*);
@@ -949,7 +961,12 @@ void cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray(void* src,
 
 
 
+
+#if 0 /* merge_units */
 extern ObjVec* cArray_cSkaSwitchItem_ctor_void(ObjVec*);
+#endif /* merge_units */
+ObjVec * cArray_cSkaSwitchItem_ctor_void(); /* merge_units */
+
 
 /* Constructor of the type-3 motion node (same layout as MotionSlider up to 0x34). */
 MotionSlider* cSkaSwitch_ctor(MotionSlider* self, int a1, int a2, int a3) {
@@ -975,3 +992,411 @@ DEFINE_PTR_COPY_LOOP(cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsTo
 static inline void merge_flush_func_001F2BE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001F2BE0 */
+
+/* merge_units: begin func_001F2C80 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void std_opNe_listR_listR(void);
+#endif /* merge_units */
+int std_opNe_listR_listR(); /* merge_units */
+
+
+
+struct PtrCopyIter;
+int opNe_cConstLListIteratorR_cConstLListIteratorR_2(struct PtrCopyIter* a, struct PtrCopyIter* b) {
+    return std_opNe_listR_listR();
+}
+static inline void merge_flush_func_001F2C80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2C80 */
+
+/* merge_units: begin func_001F2C90 */
+#pragma push /* merge_units */
+extern int std_opNe_listdeleterR_listdeleterR(ListIter*, ListIter*);
+extern ListIter* std_list_cSkaSwitchItemPtr_generic_iterator_1_opInc(ListIter*);
+extern ListIter* std_list_deleter_voidPtr_generic_iterator_1_opInc(ListIter*);
+#if 0 /* merge_units */
+extern void std_vector_cSkaSwitchItem_push_back(void);
+#endif /* merge_units */
+void std_vector_cSkaSwitchItem_push_back(); /* merge_units */
+
+
+
+
+int std_opNe_listR_listR(ListIter* a, ListIter* b) {
+    return std_opNe_listdeleterR_listdeleterR(a, b);
+}
+
+/* Iterator inequality. */
+int std_opNe_listdeleterR_listdeleterR(ListIter* a, ListIter* b) {
+    return ((unsigned int)(0) < (unsigned int)(((int)a->node ^ (int)b->node)));
+}
+
+struct PtrCopyIter;
+struct PtrCopyIter* cConstLListIterator_cSkaSwitchItemPtr_opInc(struct PtrCopyIter* itv) {
+    ListIter* it = (ListIter*)itv;
+    std_list_cSkaSwitchItemPtr_generic_iterator_1_opInc(it);
+    return itv;
+}
+
+ListIter* std_list_cSkaSwitchItemPtr_generic_iterator_1_opInc(ListIter* it) {
+    std_list_deleter_voidPtr_generic_iterator_1_opInc(it);
+    return it;
+}
+
+/* Iterator increment: advance to the next node. */
+ListIter* std_list_deleter_voidPtr_generic_iterator_1_opInc(ListIter* it) {
+    it->node = it->node->next;
+    return it;
+}
+
+void cArray_cSkaSwitchItem_PushBackActual(void* dst, void* value) {
+    std_vector_cSkaSwitchItem_push_back();
+}
+static inline void merge_flush_func_001F2C90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2C90 */
+
+/* merge_units: begin func_001F2D50 */
+#pragma push /* merge_units */
+extern int std_vector_imp_cSkaSwitchItem_push_back(ObjVec*, int);
+extern char* std_vector_imp_cSkaSwitchItem_end(ObjVec*);
+#if 0 /* merge_units */
+extern char** std_vector_deleter_cSkaSwitchItem_data(ObjVec*);
+#endif /* merge_units */
+char * * std_vector_deleter_cSkaSwitchItem_data(); /* merge_units */
+
+
+
+extern int std_vector_imp_cSkaSwitchItem_insert(ObjVec*, char*, int, int);
+
+void std_vector_cSkaSwitchItem_push_back(ObjVec* v, int value) {
+    std_vector_imp_cSkaSwitchItem_push_back(v, value);
+}
+
+/* Append one element at the end. */
+int std_vector_imp_cSkaSwitchItem_push_back(ObjVec* v, int value) {
+    return std_vector_imp_cSkaSwitchItem_insert(v, std_vector_imp_cSkaSwitchItem_end(v), 1, value);
+}
+
+/* End pointer for 20-byte elements. */
+char* std_vector_imp_cSkaSwitchItem_end(ObjVec* v) {
+    char** data;
+    int count;
+
+    data = std_vector_deleter_cSkaSwitchItem_data(v);
+    count = v->count;
+    return *data + count * 20;
+}
+static inline void merge_flush_func_001F2D50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2D50 */
+
+/* merge_units: begin func_001F2DF0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void std_list_cSkaSwitchItemPtr_generic_iterator_1_opMul(void);
+#endif /* merge_units */
+char * std_list_cSkaSwitchItemPtr_generic_iterator_1_opMul(); /* merge_units */
+
+
+
+/* Address of the data pointer. */
+char** std_vector_deleter_cSkaSwitchItem_data(ObjVec* v) {
+    return &v->data;
+}
+
+void** cConstLListIterator_cSkaSwitchItemPtr_opMul(struct PtrCopyIter* it) {
+    return (void**)std_list_cSkaSwitchItemPtr_generic_iterator_1_opMul();
+}
+static inline void merge_flush_func_001F2DF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2DF0 */
+
+/* merge_units: begin func_001F2E10 */
+#pragma push /* merge_units */
+extern char* std_list_deleter_voidPtr_generic_iterator_1_opMul(Iter16*);
+
+char* std_list_cSkaSwitchItemPtr_generic_iterator_1_opMul(Iter16* it) {
+    return std_list_deleter_voidPtr_generic_iterator_1_opMul(it);
+}
+
+/* Address 8 bytes past the pointed-to node. */
+char* std_list_deleter_voidPtr_generic_iterator_1_opMul(Iter16* it) {
+    return it->p + 8;
+}
+static inline void merge_flush_func_001F2E10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2E10 */
+
+/* merge_units: begin func_001F2E30 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void std_list_cSkaSwitchItemPtr_end(int* out);
+#endif /* merge_units */
+void std_list_cSkaSwitchItemPtr_end(); /* merge_units */
+
+#if 0 /* merge_units */
+extern void cConstLListIterator_cSkaSwitchItemPtr_ctor(void* self, int* value);
+#endif /* merge_units */
+void * cConstLListIterator_cSkaSwitchItemPtr_ctor(); /* merge_units */
+
+
+
+/* Fetches a value with std_list_cSkaSwitchItemPtr_end and passes it to cConstLListIterator_cSkaSwitchItemPtr_ctor. */
+void cLList_cSkaSwitchItemPtr_End(struct PtrCopyIter* self, void* src)
+{
+    int value;
+    std_list_cSkaSwitchItemPtr_end(&value);
+    cConstLListIterator_cSkaSwitchItemPtr_ctor(self, &value);
+}
+static inline void merge_flush_func_001F2E30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2E30 */
+
+/* merge_units: begin func_001F2E70 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listR(void* s);
+#endif /* merge_units */
+int std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listR(); /* merge_units */
+
+
+void* cConstLListIterator_cSkaSwitchItemPtr_ctor(void* s, int* value) { std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listR(s); return s; }
+static inline void merge_flush_func_001F2E70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2E70 */
+
+/* merge_units: begin func_001F2EA0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern int std_list_deleter_voidPtr_generic_iterator_1_ctor(int, int);
+#endif /* merge_units */
+Word * std_list_deleter_voidPtr_generic_iterator_1_ctor(); /* merge_units */
+
+
+int std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listR(int a0, int a1) {
+    std_list_deleter_voidPtr_generic_iterator_1_ctor(a0, a1);
+    return a0;
+}
+static inline void merge_flush_func_001F2EA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2EA0 */
+
+/* merge_units: begin func_001F2ED0 */
+#pragma push /* merge_units */
+extern void std_list_deleter_voidPtr_end_void_2(Word*, int);
+#if 0 /* merge_units */
+extern Word* std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listdeleter(Word*, int);
+#endif /* merge_units */
+Word * std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listdeleter(); /* merge_units */
+
+
+
+
+Word* std_list_deleter_voidPtr_generic_iterator_1_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void std_list_cSkaSwitchItemPtr_end(Word* self, int a1) {
+    Word tmp;
+
+    std_list_deleter_voidPtr_end_void_2(&tmp, a1);
+    std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listdeleter(self, tmp.value);
+}
+static inline void merge_flush_func_001F2ED0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2ED0 */
+
+/* merge_units: begin func_001F2F20 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern Word* std_list_deleter_voidPtr_generic_iterator_1_ctor(Word*, Word*);
+#endif /* merge_units */
+#define std_list_deleter_voidPtr_generic_iterator_1_ctor(a0, a1) (std_list_deleter_voidPtr_generic_iterator_1_ctor((a0), (a1))) /* merge_units */
+
+
+
+
+Word* std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listdeleter(Word* dst, int value) {
+    Word tmp;
+
+    tmp.value = value;
+    std_list_deleter_voidPtr_generic_iterator_1_ctor(dst, &tmp);
+    return dst;
+}
+#undef std_list_deleter_voidPtr_generic_iterator_1_ctor /* merge_units */
+static inline void merge_flush_func_001F2F20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2F20 */
+
+/* merge_units: begin func_001F2F50 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void std_list_cSkaSwitchItemPtr_begin(int* out, int a1);
+#endif /* merge_units */
+void std_list_cSkaSwitchItemPtr_begin(); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void* cConstLListIterator_cSkaSwitchItemPtr_ctor(void* self, int* value);
+#endif /* merge_units */
+#define cConstLListIterator_cSkaSwitchItemPtr_ctor(a0, a1) (cConstLListIterator_cSkaSwitchItemPtr_ctor((a0), (a1))) /* merge_units */
+
+
+/* Fetches a value with std_list_cSkaSwitchItemPtr_begin into a temporary and passes it to cConstLListIterator_cSkaSwitchItemPtr_ctor. */
+struct PtrCopyIter;
+void cLList_cSkaSwitchItemPtr_Begin(struct PtrCopyIter* self, void* a1)
+{
+    int value;
+    std_list_cSkaSwitchItemPtr_begin(&value, (int)a1);
+    cConstLListIterator_cSkaSwitchItemPtr_ctor(self, &value);
+}
+#undef cConstLListIterator_cSkaSwitchItemPtr_ctor /* merge_units */
+static inline void merge_flush_func_001F2F50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2F50 */
+
+/* merge_units: begin func_001F2F90 */
+#pragma push /* merge_units */
+extern void std_list_deleter_voidPtr_begin_void_2(Word*, int);
+#if 0 /* merge_units */
+extern Word* std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listdeleter(Word*, int);
+#endif /* merge_units */
+#define std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listdeleter(a0, a1) (std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listdeleter((a0), (a1))) /* merge_units */
+
+
+
+extern void std_vector_cSkaSwitchItem_clear(void);
+#if 0 /* merge_units */
+extern void std_vector_imp_cSkaSwitchItem_clear(void);
+#endif /* merge_units */
+void std_vector_imp_cSkaSwitchItem_clear(); /* merge_units */
+
+
+
+
+void std_list_cSkaSwitchItemPtr_begin(Word* self, int a1) {
+    Word tmp;
+
+    std_list_deleter_voidPtr_begin_void_2(&tmp, a1);
+    std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listdeleter(self, tmp.value);
+}
+
+void cArray_cSkaSwitchItem_Clear(void* dst) {
+    std_vector_cSkaSwitchItem_clear();
+}
+
+void std_vector_cSkaSwitchItem_clear(void) {
+    std_vector_imp_cSkaSwitchItem_clear();
+}
+#undef std_list_cSkaSwitchItemPtr_generic_iterator_1_ctor_listdeleter /* merge_units */
+static inline void merge_flush_func_001F2F90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2F90 */
+
+/* merge_units: begin func_001F2FF0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void std_vector_cSkaSwitchItem_reserve(void);
+#endif /* merge_units */
+int std_vector_cSkaSwitchItem_reserve(); /* merge_units */
+
+
+extern void std_vector_deleter_cSkaSwitchItem_clear(int);
+
+void std_vector_imp_cSkaSwitchItem_clear(int a0) {
+    std_vector_deleter_cSkaSwitchItem_clear(a0);
+}
+
+void cArray_cSkaSwitchItem_ReserveActual(void* dst, int n) {
+    std_vector_cSkaSwitchItem_reserve();
+}
+static inline void merge_flush_func_001F2FF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F2FF0 */
+
+/* merge_units: begin func_001F3010 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern int std_list_imp_voidPtr_size(void);
+#endif /* merge_units */
+int std_list_imp_voidPtr_size(); /* merge_units */
+
+
+
+extern int std_vector_imp_cSkaSwitchItem_reserve(int, int);
+
+int std_vector_cSkaSwitchItem_reserve(int a0, int a1) {
+    return std_vector_imp_cSkaSwitchItem_reserve(a0, a1);
+}
+
+int cLList_cSkaSwitchItemPtr_Size(void* src) {
+    return std_list_imp_voidPtr_size();
+}
+static inline void merge_flush_func_001F3010(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F3010 */
+
+/* merge_units: begin func_001F3030 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern int* std_list_deleter_voidPtr_sz_void_2(void* obj);
+#endif /* merge_units */
+int * std_list_deleter_voidPtr_sz_void_2(); /* merge_units */
+
+
+/* Returns the int pointed to by std_list_deleter_voidPtr_sz_void_2's result. */
+int std_list_imp_voidPtr_size(void* obj) {
+    return *std_list_deleter_voidPtr_sz_void_2(obj);
+}
+static inline void merge_flush_func_001F3030(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F3030 */
+
+/* merge_units: begin func_001F3050 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void* details_compressed_pair_imp_cAllocator_voidPtr_int_1_second(void*);
+#endif /* merge_units */
+void * details_compressed_pair_imp_cAllocator_voidPtr_int_1_second(); /* merge_units */
+
+
+int* std_list_deleter_voidPtr_sz_void_2(void* a0) {
+    return (int*)details_compressed_pair_imp_cAllocator_voidPtr_int_1_second(a0);
+}
+static inline void merge_flush_func_001F3050(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F3050 */
+
+/* merge_units: begin func_001F3060 */
+#pragma push /* merge_units */
+extern ObjVec* std_vector_cSkaSwitchItem_ctor(ObjVec*);
+extern ObjVec* std_vector_imp_cSkaSwitchItem_ctor_void(ObjVec*);
+extern ObjVec* std_vector_deleter_cSkaSwitchItem_ctor_void(ObjVec*);
+
+void* details_compressed_pair_imp_cAllocator_voidPtr_int_1_second(void* self) {
+    return self;
+}
+
+/* Array constructor: sets the owns-storage flag. */
+ObjVec* cArray_cSkaSwitchItem_ctor_void(ObjVec* self) {
+    std_vector_cSkaSwitchItem_ctor(self);
+    self->owned = 1;
+    return self;
+}
+
+ObjVec* std_vector_cSkaSwitchItem_ctor(ObjVec* self) {
+    std_vector_imp_cSkaSwitchItem_ctor_void(self);
+    return self;
+}
+
+ObjVec* std_vector_imp_cSkaSwitchItem_ctor_void(ObjVec* self) {
+    std_vector_deleter_cSkaSwitchItem_ctor_void(self);
+    return self;
+}
+static inline void merge_flush_func_001F3060(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001F3060 */

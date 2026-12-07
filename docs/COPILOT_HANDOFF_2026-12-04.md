@@ -1,5 +1,30 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging with rework (rm8)
+
+Declaration-only rework merged 17 more units (4,071 → 4,054):
+
+| Module | Parts | Change |
+|---|---|---|
+| humanAnimData | 28 → 14 | Each clashing iterator, cString and vector helper now has one shared prototype (`void*` or `struct PtrCopyIter*` parameters, with casts). |
+| humanIk | 27 → 24 | One V4 typedef tag; `UpperBodyNodeTable` declared as `char[]` and read through a cast; a prototype moved into the function that calls it; `void` externs for the init statics; a forward-declared `cQuaternion`; a macro guard on a duplicate `inline V::operator*`. |
+
+Verification:
+- The US build is unchanged (SHA-256 `9924da91…dd31dc6`).
+- Region-source matches: PAL 485, Korean 723.
+- 0 carried-over losses.
+
+Modules listed in `rm1_exclude.json` were not touched: human, humanCollision, ska, scriptManager, GameGOBJ, AgentData, SpecFxDefs, weapon, hud, game and path. These carry region-specific code.
+
+Deferred:
+- **humanAnimData literal pooling.** Seven adjacent pairs compile to identical instructions, but merging pools duplicate string and float literals, which shifts data addresses. This needs a `merge_units.py` option to keep literals per unit.
+- **humanAnimData `_15`/`_4`.** The two units use different compilers.
+- **Tool renames in humanIk asm.** The tool renames classes and `Q` inside asm blocks (`_8`, `_37`, `_48`, `_15`).
+- **humanIk merged-size differences** (`_5`, `_20`, `_25`).
+- **humanIk generated prototypes.** Declaration syntax errors from tool-generated K&R prototypes.
+
+Evidence: `build/agents/copilot_source_merge_20261204_goal/rm8/`.
+
 ## Source merging with rework (rm7)
 
 Declaration-only rework merged 5 more units (4,076 → 4,071):

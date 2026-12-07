@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/humanIk: 9 files, 001D7C90-001D8610
+ * SFOGame/Source/humanIk: 13 files, 001D7C90-001D8730
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -231,6 +231,7 @@ struct IntPair; /* merge_units */
 IntPair* func_001D8700(IntPair* p); /* merge_units */
 #define func_001D8700(a0) ((void)func_001D8700((IntPair *)(a0))) /* merge_units */
 
+
 void func_001B4C70(void);
 #if 0 /* merge_units */
 void cSkaAnimDataIterator_ctor_void(void);
@@ -238,6 +239,7 @@ void cSkaAnimDataIterator_ctor_void(void);
 struct Rec24; /* merge_units */
 Rec24* cSkaAnimDataIterator_ctor_void(Rec24* r); /* merge_units */
 #define cSkaAnimDataIterator_ctor_void(a0) ((void)cSkaAnimDataIterator_ctor_void((Rec24 *)(a0))) /* merge_units */
+
 
 void cSkaAnimDataIterator_dtor(void);
 #if 0 /* merge_units */
@@ -248,12 +250,14 @@ O8500* cIkTargetWithSplinedTransition_ctor(O8500* o_); /* merge_units */
 #define cIkTargetWithSplinedTransition_ctor(a0) ((void)cIkTargetWithSplinedTransition_ctor((O8500 *)(a0))) /* merge_units */
 
 
+
 void cIkTargetWithSplinedTransition_dtor(void);
 #if 0 /* merge_units */
 void cQuaternion_GetIdentity(V* q);
 #endif /* merge_units */
 void cQuaternion_GetIdentity(void*); /* merge_units */
 #define cQuaternion_GetIdentity(a0) (cQuaternion_GetIdentity((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -263,11 +267,13 @@ void cQuaternion_GetZero(void*); /* merge_units */
 #define cQuaternion_GetZero(a0) (cQuaternion_GetZero((void *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cSplinedMotion_cQuaternion_ctor(CurveR* c, V* q, V* v);
 #endif /* merge_units */
 void cSplinedMotion_cQuaternion_ctor(void*, void*, void*); /* merge_units */
 #define cSplinedMotion_cQuaternion_ctor(a0, a1, a2) (cSplinedMotion_cQuaternion_ctor((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
+
 
 
 void cMessage_ctor_cMessageNameR(void* e, void* type);
@@ -277,6 +283,7 @@ void cArray_FixedSize_cAimComponent_2_ctor(LookR* l);
 struct E_1D8610; /* merge_units */
 E_1D8610* cArray_FixedSize_cAimComponent_2_ctor(E_1D8610* arr); /* merge_units */
 #define cArray_FixedSize_cAimComponent_2_ctor(a0) ((void)cArray_FixedSize_cAimComponent_2_ctor((E_1D8610 *)(a0))) /* merge_units */
+
 
 ActorS* cHumanIkRoutine_ctor(ActorS* self);
 }
@@ -425,6 +432,7 @@ void cQuaternion_GetIdentity(V_001D8500* q);
 #define cQuaternion_GetIdentity(a0) (cQuaternion_GetIdentity((void *)(a0))) /* merge_units */
 
 
+
 void cVector_Get0001(V_001D8500* v);
 void cQuatVec_ctor_cQuaternionR_cVectorR(VP* p, V_001D8500* q, V_001D8500* v);
 void cQuatVec_ctor_cQuatVecR(VP* d, VP* s);
@@ -434,10 +442,12 @@ void cQuaternion_GetZero(V_001D8500* v);
 #define cQuaternion_GetZero(a0) (cQuaternion_GetZero((void *)(a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cSplinedMotion_cQuaternion_ctor(Curve8500* c, V_001D8500* q, V_001D8500* v);
 #endif /* merge_units */
 #define cSplinedMotion_cQuaternion_ctor(a0, a1, a2) (cSplinedMotion_cQuaternion_ctor((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -445,6 +455,7 @@ V_001D8500* cVector_GetZero(void);
 #endif /* merge_units */
 void* cVector_GetZero(void); /* merge_units */
 #define cVector_GetZero() ((V_001D8500 *)cVector_GetZero()) /* merge_units */
+
 
 void cSplinedMotion_cVector_ctor(VCurve8500* c, V_001D8500* a, V_001D8500* b);
 O8500* cIkTargetWithSplinedTransition_ctor(O8500* o);
@@ -513,6 +524,7 @@ extern void cQuaternion_GetIdentity(Q_1D8610* q);
 #endif /* merge_units */
 #define cQuaternion_GetIdentity(a0) (cQuaternion_GetIdentity((void *)(a0))) /* merge_units */
 
+
 extern void cQuaternion_ctor_cQuaternionR(Q_1D8610* d, Q_1D8610* s);
 E_1D8610* cArray_FixedSize_cAimComponent_2_ctor(E_1D8610* arr)
 {
@@ -557,8 +569,8 @@ static inline void merge_flush_func_001D8610(void) {} /* merge_units */
 
 #include "loose00_types.h"
 
-extern int cDrawAndHolsterWeapon_ActionManager_UnInitStatics(void);
-extern int cDrawAndHolsterWeapon_ActionManager_InitStatics(void);
+extern void cDrawAndHolsterWeapon_ActionManager_UnInitStatics(void);
+extern void cDrawAndHolsterWeapon_ActionManager_InitStatics(void);
 
 /* Rec24 constructor (+0x08 is left untouched). */
 Rec24* cSkaAnimDataIterator_ctor_void(Rec24* r) {
@@ -580,12 +592,179 @@ IntPair* func_001D8700(IntPair* p) {
 }
 
 int cHumanIkRoutine_UnInitStatics(void) {
-    return cDrawAndHolsterWeapon_ActionManager_UnInitStatics();
+    cDrawAndHolsterWeapon_ActionManager_UnInitStatics();
 }
 
 int cHumanIkRoutine_InitStatics(void) {
-    return cDrawAndHolsterWeapon_ActionManager_InitStatics();
+    cDrawAndHolsterWeapon_ActionManager_InitStatics();
 }
 static inline void merge_flush_humanIk_1D86D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end humanIk_1D86D0 */
+
+/* merge_units: begin func_001D8730 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+#if 0 /* merge_units */
+int Alloc_Lock(int);
+#endif /* merge_units */
+void Alloc_Lock(int id); /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
+
+                                    
+#if 0 /* merge_units */
+int EnableIntc(int);
+#endif /* merge_units */
+void EnableIntc(int id); /* merge_units */
+#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+
+                                  
+#if 0 /* merge_units */
+int cMemMan_Deallocate(int, int, char *, int);
+#endif /* merge_units */
+void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
+                         
+int cTimerDisable_dtor(char *, int);                            
+int cTimerDisable_ctor(char *);                               
+#if 0 /* merge_units */
+int cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_dtor(int, int);
+#endif /* merge_units */
+void* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_dtor(void* self, short deleteFlag); /* merge_units */
+#define cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_dtor(a0, a1) ((int)cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_dtor((void *)(a0), (short)(a1))) /* merge_units */
+
+
+                            
+extern int D_004F2D80;
+extern int D_004F2D88;
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+
+void cDrawAndHolsterWeapon_ActionManager_UnInitStatics(void) {
+    int sp28[2];
+    int temp_s0;
+    int temp_s0_2;
+
+    temp_s0 = D_004F2D80;
+    if (temp_s0 != 0) {
+        if (g_ProfileLockEnabled != 0) {
+            Alloc_Lock(9);
+        }
+        g_ProfileLockDepth += 1;
+        cMemMan_Deallocate(0, temp_s0, "humanIk.cc", 0x27E);
+        if (g_ProfileLockEnabled != 0) {
+            EnableIntc(9);
+        }
+        D_004F2D80 = 0;
+        g_ProfileLockDepth -= 1;
+    }
+    temp_s0_2 = D_004F2D88;
+    if (temp_s0_2 != 0) {
+        cTimerDisable_ctor(sp28);
+        cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_dtor(temp_s0_2, -1);
+        cMemMan_Deallocate(0, temp_s0_2, "humanIk.cc", 0x283);
+        cTimerDisable_dtor(sp28, -1);
+        D_004F2D88 = 0;
+    }
+}
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+#undef cMemMan_Deallocate /* merge_units */
+#undef cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_dtor /* merge_units */
+static inline void merge_flush_func_001D8730(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001D8730 */
+
+/* merge_units: begin func_001D8830 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "member0_dtor.h"
+DEFINE_NESTED_MEMBER0_DTOR(cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_dtor, std_map_cWeaponSlotPair_cIkTarget_LeftRight_dtor)
+static inline void merge_flush_func_001D8830(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001D8830 */
+
+/* merge_units: begin func_001D8890 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "tree_node_free.h"
+#pragma pop
+
+#pragma cplusplus on
+DEFINE_TREE_ROOT_DTOR(std_map_cWeaponSlotPair_cIkTarget_LeftRight_dtor, std_tree_pair_cWeaponSlotPair_value_compare_destroy)
+static inline void merge_flush_func_001D8890(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001D8890 */
+
+/* merge_units: begin func_001D8900 */
+#pragma push /* merge_units */
+#pragma mpwc_relax on
+#if 0 /* merge_units */
+int Alloc_Lock(int);
+#endif /* merge_units */
+#define Alloc_Lock(a0) (Alloc_Lock((a0))) /* merge_units */
+
+
+                                    
+#if 0 /* merge_units */
+int EnableIntc(int);
+#endif /* merge_units */
+#define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
+
+
+                                  
+int cMemMan_Allocate(int, int, char *, int);                        
+int cArray_FixedCapacity_cIkTarget_LeftRight_6_ctor(int);                               
+int cDrawAndHolsterWeapon_ActionManager_InitWeaponSlotTransitionTable();                                  
+int cDrawAndHolsterWeapon_ActionManager_InitWeaponSlotIkTargetTable();                                  
+int std_tree_pair_cWeaponSlotPair_value_compare_ctor(int, char *, char *);                     
+extern char D_004A0170;
+
+void cDrawAndHolsterWeapon_ActionManager_InitStatics(void) {
+    struct { int f20; int f24[3]; } sl;
+    int temp_s0;
+    int temp_s0_2;
+
+    if (D_004F2D80 == 0) {
+        if (g_ProfileLockEnabled != 0) {
+            Alloc_Lock(9);
+        }
+        g_ProfileLockDepth += 1;
+        temp_s0 = cMemMan_Allocate(0, 0x250, &D_004A0170, 0x271);
+        if (g_ProfileLockEnabled != 0) {
+            EnableIntc(9);
+        }
+        g_ProfileLockDepth -= 1;
+        if (temp_s0 != 0) {
+            cArray_FixedCapacity_cIkTarget_LeftRight_6_ctor(temp_s0);
+        }
+        D_004F2D80 = temp_s0;
+    }
+    cDrawAndHolsterWeapon_ActionManager_InitWeaponSlotIkTargetTable();
+    if (D_004F2D88 == 0) {
+        if (g_ProfileLockEnabled != 0) {
+            Alloc_Lock(9);
+        }
+        g_ProfileLockDepth += 1;
+        temp_s0_2 = cMemMan_Allocate(0, 0x10, &D_004A0170, 0x275);
+        if (g_ProfileLockEnabled != 0) {
+            EnableIntc(9);
+        }
+        g_ProfileLockDepth -= 1;
+        if (temp_s0_2 != 0) {
+            std_tree_pair_cWeaponSlotPair_value_compare_ctor(temp_s0_2, sl.f24, &sl.f20);
+        }
+        D_004F2D88 = temp_s0_2;
+    }
+    cDrawAndHolsterWeapon_ActionManager_InitWeaponSlotTransitionTable();
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef Alloc_Lock /* merge_units */
+#undef EnableIntc /* merge_units */
+static inline void merge_flush_func_001D8900(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001D8900 */

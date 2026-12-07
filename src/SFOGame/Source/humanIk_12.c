@@ -1,14 +1,49 @@
 /*
- * SFOGame/Source/humanIk: 2 files, 001D5FA0-001D6120
+ * SFOGame/Source/humanIk: 5 files, 001D5E50-001D5FA0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001D5FA0 */
+/* merge_units: begin func_001D5E50 */
 #pragma push /* merge_units */
-// cBoneIk_LimbPose_CalculateSkelSpaceInfo: like cBoneIk_LimbPose_CalculateSkelSpacePos, but also composes the rotation with the parent quaternion (VU0).
-#pragma cplusplus on
 #include "types.h"
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
+struct cQuaternion;
+void nIk_NegateIfWNegative(struct cQuaternion* qv) {
+    V4* q = (V4*)qv;
+    if (q->w < 0.0f) {
+        asm {
+            lqc2 vf1, 0(q)
+            vmulax.xyzw ACC, vf0, vf0x
+            vmsubw.xyzw vf1, vf1, vf0w
+            sqc2 vf1, 0(q)
+        }
+    }
+}
+static inline void merge_flush_func_001D5E50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001D5E50 */
+
+/* merge_units: begin func_001D5E80 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+void* std_vector_deleter_cBone_data_void_2(char* self) {
+    return self + 8;
+}
+static inline void merge_flush_func_001D5E80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001D5E80 */
+
+/* merge_units: begin func_001D5E90 */
+#pragma push /* merge_units */
+// cBoneIk_LimbPose_CalculateSkelSpacePos: copy the source position into the object transform, then apply the parent rotation/translation (VU0).
+#pragma cplusplus on
 #pragma always_inline on
 #pragma inline_depth(8)
 #pragma opt_propagation off
@@ -43,6 +78,52 @@ struct Obj {
     Xf xf;
 };
 
+// .set noreorder keeps the VU0 block intact (retail ends it with the scheduler nop).
+static inline void ScaleTo(V* d, const V* s, float k) { int r; V* dd = d; asm {
+        .set noreorder
+        lqc2 vf1, 0x0(s)
+        mfc1 r, k
+        qmtc2.ni r, vf2
+        vmulx.xyzw vf1, vf1, vf2x
+        sqc2 vf1, 0x0(dd)
+        .set reorder
+    } }
+inline V V::operator*(float k) const { V t; ScaleTo(&t, this, k); return t; }
+#define HUMANIK_V_OPMUL_SCALAR_DEFINED
+static inline void ApplyParent(Obj* rx, Obj* px, V& p)
+{
+    const V& ppos = px->xf.Pos();
+    const V& prot = rx->xf.Rot();
+    p.Rotate(prot);
+    float* w = &p.w;
+    float wv = *w;
+    if (wv == 1.0f) {
+        p.Add3(ppos);
+    } else {
+        p.AddP(ppos * wv);
+    }
+}
+
+extern "C" void cBoneIk_LimbPose_CalculateSkelSpacePos(Obj* o)
+{
+    o->xf.Pos() = o->src->Get();
+    if (o->parent) {
+        ApplyParent(o->parent, o->parent, o->xf.Pos());
+    }
+}
+static inline void merge_flush_func_001D5E90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001D5E90 */
+
+/* merge_units: begin func_001D5FA0 */
+#pragma push /* merge_units */
+// cBoneIk_LimbPose_CalculateSkelSpaceInfo: like cBoneIk_LimbPose_CalculateSkelSpacePos, but also composes the rotation with the parent quaternion (VU0).
+#pragma cplusplus on
+#pragma always_inline on
+#pragma inline_depth(8)
+#pragma opt_propagation off
+
+
 static inline V QMul(const V* a, const V* b)
 {
     V l0;
@@ -65,17 +146,10 @@ static inline V QMul(const V* a, const V* b)
 
 static inline V QW(const V* a, const V* b) { return QMul(a, b); }
 static inline V QW2(const V* a, const V* b) { return QW(a, b); }
-// .set noreorder keeps the VU0 block intact (retail ends it with the scheduler nop).
-static inline void ScaleTo(V* d, const V* s, float k) { int r; V* dd = d; asm {
-        .set noreorder
-        lqc2 vf1, 0x0(s)
-        mfc1 r, k
-        qmtc2.ni r, vf2
-        vmulx.xyzw vf1, vf1, vf2x
-        sqc2 vf1, 0x0(dd)
-        .set reorder
-    } }
+#ifndef HUMANIK_V_OPMUL_SCALAR_DEFINED
 inline V V::operator*(float k) const { V t; ScaleTo(&t, this, k); return t; }
+#define HUMANIK_V_OPMUL_SCALAR_DEFINED
+#endif
 static inline void Apply(const V& prot, const V& ppos, V& p)
 {
     p.Rotate(prot);
@@ -338,7 +412,11 @@ struct KList {
     It Begin();
     It End();
 };
+#if 0 /* merge_units */
 extern "C" Elem** std_vector_deleter_cBone_data_void_2(KList* l);
+#endif /* merge_units */
+#define std_vector_deleter_cBone_data_void_2(a0) ((Elem * *)std_vector_deleter_cBone_data_void_2((char *)(a0))) /* merge_units */
+
 inline It KList::Begin() { It r; r.p = *std_vector_deleter_cBone_data_void_2(this); return r; }
 inline It KList::End() { It r; r.p = *std_vector_deleter_cBone_data_void_2(this) + count; return r; }
 struct Owner { char pad[0x18]; KList KList; };
@@ -536,6 +614,7 @@ extern "C" void cHumanIkRoutine_CalculateBaseIkPose(Sec* self, const V_001D6120*
         }
     }
 }
+#undef std_vector_deleter_cBone_data_void_2 /* merge_units */
 static inline void merge_flush_func_001D6120(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001D6120 */

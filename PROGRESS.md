@@ -1,6 +1,18 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, Korean round 18)
+## Latest verified snapshot (2026-12-06, source merging batch rm8)
+
+Hand rework merged 17 more units: 4,071 → 4,054 units.
+- humanAnimData: 28 → 14 parts. Each clashing iterator, cString and vector helper now has one shared prototype (`void*` or `struct PtrCopyIter*` parameters, with casts).
+- humanIk: 27 → 24 parts. One typedef tag for V4, `UpperBodyNodeTable` declared as `char[]` and read through a cast, `void` externs for the init statics, a forward-declared `cQuaternion` parameter, and a macro guard on a duplicated inline operator.
+
+Every edit is to declarations only. The US build is unchanged: retail SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, with all 14,348 functions (3,660,472 code bytes) matching. Region matching is unaffected:
+- PAL: 14,342 / 14,342 functions (485 region-source)
+- Korean: 14,297 / 14,342 functions (723 region-source)
+
+Neither region lost a previously matched function. Modules that carry region-specific code stay unmerged.
+
+## Previous verified snapshot (2026-12-06, Korean round 18)
 
 Korean matching (SCKA_200.32): cScriptInterpreter_SymbolTable_dtor now matches
 through region source (its two clear loops become guarded do-while loops with a

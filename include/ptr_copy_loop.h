@@ -22,7 +22,7 @@ typedef struct PtrCopyIter {
     extern void endFn(PtrCopyIter* out, void* src);                           \
     extern void** derefFn(PtrCopyIter* it);                                   \
     extern void pushFn(void* dst, void* value);                               \
-    extern void incFn(PtrCopyIter* it);                                       \
+    extern PtrCopyIter* incFn(PtrCopyIter* it);                               \
     extern int neFn(PtrCopyIter* a, PtrCopyIter* b);                          \
     void name(void* src, void* dst)                                           \
     {                                                                         \

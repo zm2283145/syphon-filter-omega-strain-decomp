@@ -532,6 +532,22 @@ matches, but a data relocation target differs); `mismatch`.
     `GuiSlideShow_NextSlide` (5 words, two registers swapped in the forward search) and
     `GuiAgentCreate_NextScreen` (5 words, join-block copy placement).
 
+* **Round 19 (copilot-kor-7): field type and another hoisted loop.**
+  * **`cMan_UpdateHandMorphs`.** The Korean code clears the morph weight with `mtc1 zero,f0; swc1 f0`, so the
+    `EquipAnim.cur` field is a `float` under `REGION_KOR` (an `int` in US/PAL, `man_10.c`).
+  * **`GuiMissionStatistics_UpdateMissionStats`.** Same block-scoped pointer form as round 18
+    (`i = 0; if (i < n) { Ent** pe = &self->ents; ... do { e = &(*pe)[i]; ...`), which gives Korean's hoisted
+    `addiu sX,base,off` + `lw 0(sX)`.
+  * **Compiler sweep for the folded loads.** `cNIEventFloatTrack_Init_cPopulationR`, the keyframe updates and
+    `GuiSlideShow_onInput` were compiled with every available MW build: b50/b52 give the same code as b38, 3.04/3.0.3
+    are much further off, and the 3.0.1 builds emit the `addiu`+`lw` form but lay out the whole function differently.
+    No build matches, so no compiler override. `#pragma padloop` is on by default; the extra Korean nops are
+    loop-head alignment plus code-shape differences, not a flag.
+  * Still open: `GuiSlideShow_NextSlide` and `GuiAgentCreate_NextScreen` (5 words each after a few more tries),
+    `GuiMissionList_UpdateSelectList` (5 words with the hoist form; Korean also hoists `&it.idx` / `&it.fl` before the
+    data pointer, which changes the register colours) and `cHotbox_HandleEnter` (the hoist works, but the Korean frame
+    is 0x40 bytes larger and the body differs elsewhere).
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop

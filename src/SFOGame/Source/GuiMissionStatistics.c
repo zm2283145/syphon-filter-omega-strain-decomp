@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0034F2D0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
@@ -164,8 +165,13 @@ void GuiMissionStatistics_UpdateMissionStats(Self* self)
     if (ag->sub.count < 0x11) return;
     none = nGlobalization_GetString_charP(D_004BAAA8);
     if (!none) none = D_004BAAB8;
+#if REGION_KOR
+    i = 0; if (i < self->n) { Ent** pe = &self->ents; names = D_0048C160; do {
+        e = &(*pe)[i];
+#else
     i = 0; if (i < self->n) { names = D_0048C160; do {
         e = &self->ents[i];
+#endif
         a2 = cGameSystem_GetAgentData(g_Game, -1);
         e->done = HasBonusLevel__10cAgentDataF1(a2, nGlobalization_MakeTag(*names));
         if (e->done) {

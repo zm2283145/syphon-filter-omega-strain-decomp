@@ -3640,6 +3640,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "GuiMissionStatistics_UpdateMissionStats",
+   "symbol": "GuiMissionStatistics_UpdateMissionStats",
+   "unit": "SFOGame/Source/GuiMissionStatistics",
+   "region_address": "0x00354520",
+   "us_address": "0x0034F3B0",
+   "size": 724,
+   "carry_status": "absent"
+  },
+  {
    "name": "ezNetCtlInit",
    "symbol": "ezNetCtlInit",
    "unit": "lib/libezctl/libezctl",
@@ -5077,6 +5086,15 @@
    "region_address": "0x003B1200",
    "us_address": "0x0038C050",
    "size": 1412,
+   "carry_status": "absent"
+  },
+  {
+   "name": "cMan_UpdateHandMorphs",
+   "symbol": "cMan_UpdateHandMorphs",
+   "unit": "Libs/SFOLib/Source/man_10",
+   "region_address": "0x003B1790",
+   "us_address": "0x0038C5E0",
+   "size": 456,
    "carry_status": "absent"
   },
   {
@@ -7925,6 +7943,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 723,
- "bytes": 503752
+ "count": 725,
+ "bytes": 504932
 }

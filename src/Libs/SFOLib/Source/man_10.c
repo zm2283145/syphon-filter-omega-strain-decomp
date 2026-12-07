@@ -4,12 +4,17 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_0038C5E0 */
 #pragma push /* merge_units */
 #include "types.h"
 
 typedef struct EquipAnim {
+#if REGION_KOR
+    float cur;    /* 0x0 */
+#else
     int cur;      /* 0x0 */
+#endif
     float weight; /* 0x4 */
     int a;        /* 0x8 */
     int b;        /* 0xC */

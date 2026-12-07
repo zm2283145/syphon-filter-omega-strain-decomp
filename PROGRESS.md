@@ -1,6 +1,24 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, source merging batch rm8)
+## Latest verified snapshot (2026-12-06, Korean round 19)
+
+Korean matching (SCKA_200.32): two more functions match through region source,
+so 725 functions match by region source.
+- `cMan_UpdateHandMorphs`: the morph weight it clears is a `float` in the
+  Korean build (an `int` in US/PAL).
+- `GuiMissionStatistics_UpdateMissionStats`: the loop is a guarded do-while
+  with a block-scoped pointer to the entry vector's data.
+
+The Korean region_hunks manifest is regenerated, which also refreshes the hunks
+for the rm8 files.
+
+Korean: 14,299 / 14,342 functions, 3,620,168 / 3,659,108 code bytes (98.94%).
+PAL is unchanged at 14,342 / 14,342 (485 region-source). The US build is
+unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`. No
+carried-over match was lost in either region.
+
+## Previous verified snapshot (2026-12-06, source merging batch rm8)
 
 Hand rework merged 17 more units: 4,071 → 4,054 units.
 - humanAnimData: 28 → 14 parts. Each clashing iterator, cString and vector helper now has one shared prototype (`void*` or `struct PtrCopyIter*` parameters, with casts).

@@ -1286,14 +1286,6 @@
       "@111"
     ]
   },
-  "Libs/SFOLib/Source/guiBitmapWidget_4": {
-    "merge_data/d_004C00A0": [
-      "D_004C00A0"
-    ],
-    "merge_data/d_004C01A0": [
-      "@58"
-    ]
-  },
   "Libs/SFOLib/Source/guiMLTextWidget_5": {
     "merge_data/d_004C0140": [
       "D_004C0140"
@@ -3506,6 +3498,24 @@
     ],
     "merge_data/d_004DE110": [
       "D_004DE110"
+    ]
+  },
+  "Libs/SFOLib/Source/guiBitmapWidget": {
+    "merge_data/d_004C0018": [
+      "D_004C0018",
+      "D_004C0020",
+      "D_004C0040",
+      "D_004C0060"
+    ],
+    "merge_data/d_004C00A0": [
+      "D_004C00A0"
+    ],
+    "merge_data/d_004C00D0": [
+      "@5",
+      "@15"
+    ],
+    "merge_data/d_004C01A0": [
+      "@835"
     ]
   }
 }

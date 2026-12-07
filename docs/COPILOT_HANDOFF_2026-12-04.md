@@ -1,5 +1,22 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging with rework (rm10)
+
+Declaration-only rework merged 6 more units (4,039 → 4,033):
+
+| Module | Units |
+|---|---|
+| scriptUtils | 16 → 14 |
+| guiBitmapWidget | 4 → 1 (now a whole file) |
+| NetCopyMsg | 3 → 2 |
+
+Deferred:
+- gobj, materialProperties and NetCopyMsg.c: the code differs after merging.
+- tank: `cTurret_Fire` is called with different argument counts.
+- character, hud_netlobby, the GenInfoObject/npc SetMoveMode/hudTargets retries and the library modules: not reached yet.
+
+Verification: US SHA unchanged; PAL 485 and Korean 727 region-source functions, with 0 carried-over losses. Evidence: `build/agents/copilot_source_merge_20261204_goal/rm10/`.
+
 ## Merge-tool fixes (tm9)
 
 Fixes to `tools/merge_units.py` merged 5 more units (4,044 → 4,039). The tool's documentation is in `docs/merge_units.md`.

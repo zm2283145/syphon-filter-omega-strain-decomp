@@ -7,6 +7,7 @@
 /* merge_units: begin func_00269430 */
 #pragma push /* merge_units */
 #include "types.h"
+#include "scriptUtils_types.h"
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on

@@ -9,6 +9,8 @@
 
 /* merge_units: begin func_002675B0 */
 #pragma push /* merge_units */
+#ifndef SCRIPT_ARG_DEFINED
+#define SCRIPT_ARG_DEFINED
 typedef union ScriptArg {
     int i;
     float f;
@@ -16,6 +18,7 @@ typedef union ScriptArg {
     unsigned char uc;
     signed char c;
 } ScriptArg;
+#endif
 
 extern int Global_AddMaterialProperties(int, unsigned char, int, signed char, int, int, int, float);
 

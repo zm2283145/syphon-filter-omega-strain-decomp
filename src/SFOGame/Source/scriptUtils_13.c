@@ -11,7 +11,10 @@
 #pragma push /* merge_units */
 typedef struct Callout002682C0 { char pad[0xC]; char label[1]; } Callout002682C0;
 void nScriptUtils_SetCalloutLabel_cGOBJP_charP_int_bool(Callout002682C0* callout, int a, int x, int d); /* gsynth: defined below */
+#ifndef SCRIPT_ARG_DEFINED
+#define SCRIPT_ARG_DEFINED
 typedef union ScriptArg { int i; void* p; } ScriptArg;
+#endif
 
 extern void* cGOBJ_SOBJ_convert(void* p);
 #if 0 /* merge_units */

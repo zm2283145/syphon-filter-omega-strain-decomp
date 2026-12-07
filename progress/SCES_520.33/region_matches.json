@@ -4642,6 +4642,18 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "Libs/SFOLib/Source/ska_21",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__8Str_5580Fv",
+   "unit": "Libs/SFOLib/Source/ska_21",
+   "region_address": "0x001386F0",
+   "size": 88
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "Libs/SFOLib/Source/ska_8",
    "region_address": "0x0012F7A0",
    "size": 120

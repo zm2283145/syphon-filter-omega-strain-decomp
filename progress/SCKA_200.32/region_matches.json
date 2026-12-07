@@ -7894,6 +7894,12 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
+   "unit": "main/interface_model/interface_model_4",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
    "unit": "main/scriptManager/scriptManager",
    "region_address": "0x0012F7A0",
    "size": 120

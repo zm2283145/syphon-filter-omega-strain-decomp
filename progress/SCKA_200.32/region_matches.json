@@ -6663,7 +6663,7 @@
    "size": 120
   },
   {
-   "symbol": "KOR_002A4100",
+   "symbol": "std_basic_string_char_char_traits_char_assign_basicstringR_pal2A2DC0",
    "unit": "Libs/SFOLib/Source/gui",
    "region_address": "0x002A4100",
    "size": 192
@@ -7737,19 +7737,19 @@
    "size": 120
   },
   {
-   "symbol": "func_pal_00362CE8",
+   "symbol": "ezNetCnfGetCount",
    "unit": "lib/libezcnf/libezcnf",
    "region_address": "0x00364EF8",
    "size": 188
   },
   {
-   "symbol": "func_pal_003620B0",
+   "symbol": "ezNetCtlUnloadModemCnf",
    "unit": "lib/libezctl/libezctl",
    "region_address": "0x003642C0",
    "size": 176
   },
   {
-   "symbol": "func_pal_003623D0",
+   "symbol": "ezNetCtlWaitEventTO",
    "unit": "lib/libezctl/libezctl",
    "region_address": "0x003645E0",
    "size": 184

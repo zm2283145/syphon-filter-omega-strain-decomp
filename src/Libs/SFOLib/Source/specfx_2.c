@@ -1,13 +1,46 @@
 /*
- * Libs/SFOLib/Source/specfx: 12 files, 003EC300-003EC710
+ * Libs/SFOLib/Source/specfx: 13 files, 003EC2A0-003EC300
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_003EC2A0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Global special-effect list registration.
+ */
+
+#include "types.h"
+#include "specfx_types.h"
+
+extern char D_0055C0A8[];   /* global effect list */
+extern SpecFxListPos* std_list_deleter_voidPtr_insert(SpecFxListPos* result, void* list, SpecFxListPos* pos, int* value);
+extern SpecFxListPos* std_list_cSfxSchedulerPtr_push_back(void* list, int* value);
+
+/* Appends fx to the global effect list. */
+void nDynamicSfxList_Add(SpecFx* fx) {
+    int value[1];
+
+    value[0] = (int)fx;
+    std_list_cSfxSchedulerPtr_push_back(D_0055C0A8, value);
+}
+
+/* push_back on a list whose sentinel node is at +4. */
+SpecFxListPos* std_list_cSfxSchedulerPtr_push_back(void* list, int* value) {
+    SpecFxListPos result;
+    SpecFxListPos end;
+
+    end.node = (char*)list + 4;
+    return std_list_deleter_voidPtr_insert(&result, list, &end, value);
+}
+static inline void merge_flush_func_003EC2A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003EC2A0 */
+
 /* merge_units: begin func_003EC300 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "types.h"
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #define VC_(p) ((int (*)())(p))
@@ -24,6 +57,7 @@ Word* cLListIterator_cSfxSchedulerPtr_ctor(Word* dst, Word* src); /* merge_units
 namespace mu_func_003EC300 { extern "C" int cLListIterator_cSfxSchedulerPtr_ctor(...); } /* merge_units */
 #define cLListIterator_cSfxSchedulerPtr_ctor mu_func_003EC300::cLListIterator_cSfxSchedulerPtr_ctor /* merge_units */
 
+
                         
 #if 0 /* merge_units */
 int std_list_cSfxSchedulerPtr_end(...);
@@ -31,6 +65,7 @@ int std_list_cSfxSchedulerPtr_end(...);
 int std_list_cSfxSchedulerPtr_end(Iter* out, Tree* t); /* merge_units */
 namespace mu_func_003EC300 { extern "C" int std_list_cSfxSchedulerPtr_end(...); } /* merge_units */
 #define std_list_cSfxSchedulerPtr_end mu_func_003EC300::std_list_cSfxSchedulerPtr_end /* merge_units */
+
 
                           
 #if 0 /* merge_units */
@@ -40,8 +75,14 @@ Word* std_list_cSfxSchedulerPtr_generic_iterator_ctor(Word* dst, Word* src); /* 
 namespace mu_func_003EC300 { extern "C" int std_list_cSfxSchedulerPtr_generic_iterator_ctor(...); } /* merge_units */
 #define std_list_cSfxSchedulerPtr_generic_iterator_ctor mu_func_003EC300::std_list_cSfxSchedulerPtr_generic_iterator_ctor /* merge_units */
 
+
                       
+#if 0 /* merge_units */
 extern char D_0055C0A8;
+#endif /* merge_units */
+extern char D_0055C0A8 []; /* merge_units */
+#define D_0055C0A8 (*(char*)&D_0055C0A8) /* merge_units */
+
 }
 extern "C" void nDynamicSfxList_Render(void) {
     int sp2C;
@@ -69,6 +110,7 @@ extern "C" void nDynamicSfxList_Render(void) {
 #undef cLListIterator_cSfxSchedulerPtr_ctor /* merge_units */
 #undef std_list_cSfxSchedulerPtr_end /* merge_units */
 #undef std_list_cSfxSchedulerPtr_generic_iterator_ctor /* merge_units */
+#undef D_0055C0A8 /* merge_units */
 static inline void merge_flush_func_003EC300(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003EC300 */
@@ -100,6 +142,7 @@ static inline void merge_flush_func_003EC3B0(void) {} /* merge_units */
 
 /* merge_units: begin func_003EC3E0 */
 #pragma push /* merge_units */
+#define D_0055C0A8 (*(char*)&D_0055C0A8) /* merge_units */
 #pragma cplusplus on
 #pragma mpwc_relax on
 
@@ -114,6 +157,7 @@ int cLListIterator_cSfxSchedulerPtr_ctor(...);
 namespace mu_func_003EC3E0 { extern "C" int cLListIterator_cSfxSchedulerPtr_ctor(...); } /* merge_units */
 #define cLListIterator_cSfxSchedulerPtr_ctor mu_func_003EC3E0::cLListIterator_cSfxSchedulerPtr_ctor /* merge_units */
 
+
                         
 #if 0 /* merge_units */
 int std_list_cSfxSchedulerPtr_end(...);
@@ -121,12 +165,14 @@ int std_list_cSfxSchedulerPtr_end(...);
 namespace mu_func_003EC3E0 { extern "C" int std_list_cSfxSchedulerPtr_end(...); } /* merge_units */
 #define std_list_cSfxSchedulerPtr_end mu_func_003EC3E0::std_list_cSfxSchedulerPtr_end /* merge_units */
 
+
                           
 #if 0 /* merge_units */
 int std_list_cSfxSchedulerPtr_generic_iterator_ctor(...);
 #endif /* merge_units */
 namespace mu_func_003EC3E0 { extern "C" int std_list_cSfxSchedulerPtr_generic_iterator_ctor(...); } /* merge_units */
 #define std_list_cSfxSchedulerPtr_generic_iterator_ctor mu_func_003EC3E0::std_list_cSfxSchedulerPtr_generic_iterator_ctor /* merge_units */
+
 
 
 }
@@ -163,6 +209,7 @@ extern "C" void nDynamicSfxList_Clear(void) {
         } while ((int)(var_s0) != (int)(sp3C));
     }
 }
+#undef D_0055C0A8 /* merge_units */
 #undef cLListIterator_cSfxSchedulerPtr_ctor /* merge_units */
 #undef std_list_cSfxSchedulerPtr_end /* merge_units */
 #undef std_list_cSfxSchedulerPtr_generic_iterator_ctor /* merge_units */
@@ -187,6 +234,7 @@ namespace mu_func_003EC4C0 { extern "C" int std_list_cSfxSchedulerPtr_end(...); 
 namespace mu_func_003EC4C0 { extern "C" int std_list_cSfxSchedulerPtr_generic_iterator_ctor(...); } /* merge_units */
 #pragma pop /* merge_units */
 #define std_list_cSfxSchedulerPtr_generic_iterator_ctor mu_func_003EC4C0::std_list_cSfxSchedulerPtr_generic_iterator_ctor /* merge_units */
+#define D_0055C0A8 (*(char*)&D_0055C0A8) /* merge_units */
 #pragma cplusplus on
 #pragma mpwc_relax on
 
@@ -234,6 +282,7 @@ extern "C" void nDynamicSfxList_NextFrame(float dt) {
 #undef cLListIterator_cSfxSchedulerPtr_ctor /* merge_units */
 #undef std_list_cSfxSchedulerPtr_end /* merge_units */
 #undef std_list_cSfxSchedulerPtr_generic_iterator_ctor /* merge_units */
+#undef D_0055C0A8 /* merge_units */
 static inline void merge_flush_func_003EC4C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003EC4C0 */
@@ -260,12 +309,14 @@ namespace mu_func_003EC5E0 { extern "C" void std_list_deleter_voidPtr_begin_void
 
 
 
+
 #if 0 /* merge_units */
 void std_list_tItemPtr_generic_iterator_ctor(NC5E0** out, int* in);
 #endif /* merge_units */
 Word* std_list_tItemPtr_generic_iterator_ctor(Word* dst, Word* src); /* merge_units */
 namespace mu_func_003EC5E0 { extern "C" void std_list_tItemPtr_generic_iterator_ctor(NC5E0** out, int* in); } /* merge_units */
 #define std_list_tItemPtr_generic_iterator_ctor mu_func_003EC5E0::std_list_tItemPtr_generic_iterator_ctor /* merge_units */
+
 
 
 
@@ -278,12 +329,14 @@ namespace mu_func_003EC5E0 { extern "C" void std_list_tItemPtr_end(int* out, voi
 
 
 
+
 #if 0 /* merge_units */
 void cLListIterator_tItemPtr_ctor(NC5E0** out, int* in);
 #endif /* merge_units */
 Word* cLListIterator_tItemPtr_ctor(Word* dst, Word* src); /* merge_units */
 namespace mu_func_003EC5E0 { extern "C" void cLListIterator_tItemPtr_ctor(NC5E0** out, int* in); } /* merge_units */
 #define cLListIterator_tItemPtr_ctor mu_func_003EC5E0::cLListIterator_tItemPtr_ctor /* merge_units */
+
 
 
 
@@ -345,6 +398,7 @@ struct HC710; /* merge_units */
 #pragma pop /* merge_units */
 void cSfxScheduler_UpdateItemList(struct HC710* self, void* list, float dt); /* merge_units */
 
+
 void cSfxScheduler_NextFrame(OC6C0* s, float dt) { extern void cSfxScheduler_UpdateItemList(OC6C0* a, OC6C0* b); /* merge_units */
     s->time += dt;
     cSfxScheduler_UpdateItemList(s, s);
@@ -377,11 +431,13 @@ void std_list_deleter_voidPtr_begin_void(int* out, void* list);
 namespace mu_func_003EC710 { extern "C" void std_list_deleter_voidPtr_begin_void(int* out, void* list); } /* merge_units */
 #define std_list_deleter_voidPtr_begin_void mu_func_003EC710::std_list_deleter_voidPtr_begin_void /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_list_tItemPtr_generic_iterator_ctor(NC710** out, int* in);
 #endif /* merge_units */
 namespace mu_func_003EC710 { extern "C" void std_list_tItemPtr_generic_iterator_ctor(NC710** out, int* in); } /* merge_units */
 #define std_list_tItemPtr_generic_iterator_ctor mu_func_003EC710::std_list_tItemPtr_generic_iterator_ctor /* merge_units */
+
 
 #if 0 /* merge_units */
 void std_list_tItemPtr_end(int* out, void* list);
@@ -389,11 +445,13 @@ void std_list_tItemPtr_end(int* out, void* list);
 namespace mu_func_003EC710 { extern "C" void std_list_tItemPtr_end(int* out, void* list); } /* merge_units */
 #define std_list_tItemPtr_end mu_func_003EC710::std_list_tItemPtr_end /* merge_units */
 
+
 #if 0 /* merge_units */
 void cLListIterator_tItemPtr_ctor(NC710** out, int* in);
 #endif /* merge_units */
 namespace mu_func_003EC710 { extern "C" void cLListIterator_tItemPtr_ctor(NC710** out, int* in); } /* merge_units */
 #define cLListIterator_tItemPtr_ctor mu_func_003EC710::cLListIterator_tItemPtr_ctor /* merge_units */
+
 
 #if 0 /* merge_units */
 void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(int* out, NC710** in);
@@ -401,11 +459,13 @@ void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(int* out, NC710
 namespace mu_func_003EC710 { extern "C" void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(int* out, NC710** in); } /* merge_units */
 #define std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR mu_func_003EC710::std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_list_deleter_voidPtr_erase_listdeleter(int* out, void* list, int* in);
 #endif /* merge_units */
 namespace mu_func_003EC710 { extern "C" void std_list_deleter_voidPtr_erase_listdeleter(int* out, void* list, int* in); } /* merge_units */
 #define std_list_deleter_voidPtr_erase_listdeleter mu_func_003EC710::std_list_deleter_voidPtr_erase_listdeleter /* merge_units */
+
 
 }
 extern "C" void cSfxScheduler_UpdateItemList(HC710* self, void* list, float dt)

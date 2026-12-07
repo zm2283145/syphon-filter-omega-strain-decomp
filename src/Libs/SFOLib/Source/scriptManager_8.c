@@ -1,19 +1,164 @@
 /*
- * Libs/SFOLib/Source/scriptManager: 6 files, 003E1520-003E1680
+ * Libs/SFOLib/Source/scriptManager: 16 files, 003E13B0-003E1900
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003E1520 */
+/* merge_units: begin func_003E13B0 */
 #pragma push /* merge_units */
+#include "types.h"
+#include "scriptManager_types.h"
+
 /*
  * Matched functions (byte-identical with the retail executable).
  * Original translation unit not identified yet; functions are named by address
  * until real names are known.
  */
 
-#include "types.h"
 
+Word* cLListIterator_SymbolTablePtr_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void std_list_SymbolTablePtr_end(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+
+Word* std_list_SymbolTablePtr_generic_iterator_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E13B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E13B0 */
+
+/* merge_units: begin func_003E13E0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void* cScriptInterpreter_SOBJ_convert(int handle);
+#endif /* merge_units */
+void * cScriptInterpreter_SOBJ_convert(); /* merge_units */
+
+#if 0 /* merge_units */
+extern int cScriptInterpreter_ReloadScript(void* mgr, int name);
+#endif /* merge_units */
+int cScriptInterpreter_ReloadScript(); /* merge_units */
+
+/* Script: cScriptInterpreter.ReloadScript(name). */
+int Script_cScriptInterpreter_ReloadScript(int* args)
+{
+    volatile int name = args[1];
+    volatile int result; /* both staged through the stack */
+    result = cScriptInterpreter_ReloadScript(cScriptInterpreter_SOBJ_convert(args[0]), name);
+    return result;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E13E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E13E0 */
+
+/* merge_units: begin func_003E1420 */
+#pragma push /* merge_units */
+typedef struct LoadScriptArgs {
+    int interp;
+    int name;
+    int flag;
+} LoadScriptArgs;
+
+#if 0 /* merge_units */
+extern int cScriptInterpreter_SOBJ_convert(int handle);
+#endif /* merge_units */
+void * cScriptInterpreter_SOBJ_convert(); /* merge_units */
+#define cScriptInterpreter_SOBJ_convert(...) ((int)cScriptInterpreter_SOBJ_convert(__VA_ARGS__)) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern int cScriptInterpreter_LoadScript(int interp, int name, int flag);
+#endif /* merge_units */
+int cScriptInterpreter_LoadScript(); /* merge_units */
+
+
+/* Script native: cScriptInterpreter.LoadScript(name, flag). */
+int Script_cScriptInterpreter_LoadScript_2(LoadScriptArgs* args) {
+    volatile int name;
+    volatile int result;
+    int flag = args->flag != 0;
+    int interp;
+    name = args->name;
+    interp = cScriptInterpreter_SOBJ_convert(args->interp);
+    result = cScriptInterpreter_LoadScript(interp, name, flag);
+    return result;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cScriptInterpreter_SOBJ_convert /* merge_units */
+static inline void merge_flush_func_003E1420(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E1420 */
+
+/* merge_units: begin func_003E1470 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern int cScriptInterpreter_LoadScript(void* mgr, int name, int flags);
+#endif /* merge_units */
+int cScriptInterpreter_LoadScript(); /* merge_units */
+
+
+/* Script: cScriptInterpreter.LoadScript(name). */
+int Script_cScriptInterpreter_LoadScript(int* args)
+{
+    volatile int name = args[1];
+    volatile int result; /* both staged through the stack */
+    result = cScriptInterpreter_LoadScript(cScriptInterpreter_SOBJ_convert(args[0]), name, 0);
+    return result;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E1470(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E1470 */
+
+/* merge_units: begin func_003E14B0 */
+#pragma push /* merge_units */
+#if 0 /* merge_units */
+extern void* cScriptInterpreter_SOBJ_convert(void* p);
+#endif /* merge_units */
+void * cScriptInterpreter_SOBJ_convert(); /* merge_units */
+
+
+extern int cScriptInterpreter_CheckAllReferences(void* p);
+
+/* Script native: checks all references of the interpreter's script. */
+unsigned char Script_cScriptInterp_CheckAllReferences(void** self)
+{
+    return cScriptInterpreter_CheckAllReferences(cScriptInterpreter_SOBJ_convert(*self));
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E14B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E14B0 */
+
+/* merge_units: begin func_003E14E0 */
+#pragma push /* merge_units */
+extern void cScriptInterpreter_ExecuteInitCode(void* interp);
+extern void* cScriptInterpreter_SOBJ_convert(void* self);
+
+
+/* Script native: runs the init code of interpreter args[0]. */
+int Script_cScriptInterp_ExecuteInitCode(ScriptArg* args) {
+    cScriptInterpreter_ExecuteInitCode(cScriptInterpreter_SOBJ_convert(args[0].p));
+    return 0;
+}
+
+void cScriptInterpreter_SOBJ_init(void) {
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E14E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E14E0 */
+
+/* merge_units: begin func_003E1520 */
+#pragma push /* merge_units */
 extern char D_00559FA0[];
 
 void* cScriptInterpreter_SOBJ_convert(void* self) {
@@ -61,6 +206,7 @@ static inline void merge_flush_func_003E1540(void) {} /* merge_units */
 int cScriptInterpreter_LoadScript(int, int, int);
 #endif /* merge_units */
 int cScriptInterpreter_LoadScript(); /* merge_units */
+
                 
 char * cScriptInterpreter_findScriptObj();                        
 unsigned int D_004938D0[2] = { 0x1, 0x0 };
@@ -129,6 +275,7 @@ char * cMemMan_Allocate(int, int, char *, int);
 int cScriptInterpreter_SymbolTable_loadScript(char * , int, int);
 #endif /* merge_units */
 
+
                   
 int cArray_charPtr_ctor(char * );                            
 int cArray_intPtr_ctor(char * );                          
@@ -136,11 +283,32 @@ int cArray_int_ctor(char * );
 #if 0 /* merge_units */
 int cScriptInterpreter_findContext();
 #endif /* merge_units */
+
                                 
-int std_list_SymbolTablePtr_push_back(char * , void **);                   
-int cArray_SubScriptPtr_ctor(char * );                            
-int cArray_FuncDefPtr_ctor(char * );                            
-int cArray_VarDefPtr_ctor(char * );                            
+#if 0 /* merge_units */
+int std_list_SymbolTablePtr_push_back(char * , void **);
+#endif /* merge_units */
+ListPos * std_list_SymbolTablePtr_push_back(); /* merge_units */
+#define std_list_SymbolTablePtr_push_back(...) ((int)std_list_SymbolTablePtr_push_back(__VA_ARGS__)) /* merge_units */
+                   
+#if 0 /* merge_units */
+int cArray_SubScriptPtr_ctor(char * );
+#endif /* merge_units */
+OwnedVec * cArray_SubScriptPtr_ctor(); /* merge_units */
+#define cArray_SubScriptPtr_ctor(...) ((int)cArray_SubScriptPtr_ctor(__VA_ARGS__)) /* merge_units */
+                            
+#if 0 /* merge_units */
+int cArray_FuncDefPtr_ctor(char * );
+#endif /* merge_units */
+OwnedVec * cArray_FuncDefPtr_ctor(); /* merge_units */
+#define cArray_FuncDefPtr_ctor(...) ((int)cArray_FuncDefPtr_ctor(__VA_ARGS__)) /* merge_units */
+                            
+#if 0 /* merge_units */
+int cArray_VarDefPtr_ctor(char * );
+#endif /* merge_units */
+OwnedVec * cArray_VarDefPtr_ctor(); /* merge_units */
+#define cArray_VarDefPtr_ctor(...) ((int)cArray_VarDefPtr_ctor(__VA_ARGS__)) /* merge_units */
+                            
 extern char D_004BD4C0;
 extern char D_004BD890;
 extern unsigned char g_ProfileLockEnabled;
@@ -184,6 +352,10 @@ int cScriptInterpreter_LoadScript(char * arg0, int arg1, int arg2) { extern int 
     return var_s2;
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef std_list_SymbolTablePtr_push_back /* merge_units */
+#undef cArray_SubScriptPtr_ctor /* merge_units */
+#undef cArray_FuncDefPtr_ctor /* merge_units */
+#undef cArray_VarDefPtr_ctor /* merge_units */
 static inline void merge_flush_func_003E1720(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E1720 */
@@ -206,3 +378,92 @@ void* cArray_FuncDefPtr_dtor(void* self, short del)
 static inline void merge_flush_func_003E18A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E18A0 */
+
+/* merge_units: begin func_003E1900 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+extern ListPos* std_list_deleter_voidPtr_insert(ListPos* result, void* list, ListPos* pos, int value);
+extern OwnedVec* std_vector_imp_SubScriptPtr_1_ctor(OwnedVec* v);
+
+/* push_back on a list whose sentinel node is at +4. */
+ListPos* std_list_SymbolTablePtr_push_back(void* list, int value) {
+    ListPos result;
+    ListPos end;
+
+    end.node = (char*)list + 4;
+    return std_list_deleter_voidPtr_insert(&result, list, &end, value);
+}
+
+OwnedVec* cArray_SubScriptPtr_ctor(OwnedVec* v) {
+    std_vector_imp_SubScriptPtr_1_ctor(v);
+    v->unk0C = 1;
+    return v;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E1900(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E1900 */
+
+/* merge_units: begin func_003E1960 */
+#pragma push /* merge_units */
+extern OwnedVec* std_vector_imp_FuncDefPtr_1_ctor(OwnedVec* v);
+
+/* Clears the three PtrVec words. */
+OwnedVec* std_vector_imp_SubScriptPtr_1_ctor(OwnedVec* v) {
+    v->unk0 = 0;
+    v->count = 0;
+    v->data = 0;
+    return v;
+}
+
+OwnedVec* cArray_FuncDefPtr_ctor(OwnedVec* v) {
+    std_vector_imp_FuncDefPtr_1_ctor(v);
+    v->unk0C = 1;
+    return v;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E1960(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E1960 */
+
+/* merge_units: begin func_003E19B0 */
+#pragma push /* merge_units */
+extern OwnedVec* std_vector_imp_VarDefPtr_1_ctor(OwnedVec* v);
+
+/* Clears the three PtrVec words. */
+OwnedVec* std_vector_imp_FuncDefPtr_1_ctor(OwnedVec* v) {
+    v->unk0 = 0;
+    v->count = 0;
+    v->data = 0;
+    return v;
+}
+
+OwnedVec* cArray_VarDefPtr_ctor(OwnedVec* v) {
+    std_vector_imp_VarDefPtr_1_ctor(v);
+    v->unk0C = 1;
+    return v;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E19B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E19B0 */
+
+/* merge_units: begin func_003E1A00 */
+#pragma push /* merge_units */
+/* Clears the three PtrVec words. */
+OwnedVec* std_vector_imp_VarDefPtr_1_ctor(OwnedVec* v) {
+    v->unk0 = 0;
+    v->count = 0;
+    v->data = 0;
+    return v;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003E1A00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003E1A00 */

@@ -712,6 +712,20 @@ def is_cpp(text):
     return bool(re.search(r"^\s*#\s*pragma\s+cplusplus\s+on\b", text, re.M))
 
 
+def untag(lines):
+    """lines without the generated (TAG-ended) ones; a function's opening line that
+    with_local_decls extended keeps its own text."""
+    out = []
+    for x in lines:
+        if not x.rstrip().endswith(TAG):
+            out.append(x)
+            continue
+        m = re.match(r"^(.*\{) extern\b.*; " + re.escape(TAG) + r"\s*$", x)
+        if m and m.group(1).strip():
+            out.append(m.group(1))
+    return out
+
+
 def read_chunks(path, kind):
     """The chunks of a unit's source: one for a per-function file, the blocks of a merged one."""
     text = path.read_text(errors="replace")
@@ -727,14 +741,14 @@ def read_chunks(path, kind):
     pre = "\n".join(lines[:first])
     pre = re.sub(r"\A\s*/\*.*?\*/\n?", lambda m: "" if "merge_units" in m.group(0) else m.group(0), pre, flags=re.S)
     pre = re.sub(r"^/\* headers shared by the blocks below \*/\n", "", pre.strip("\n") + "\n", flags=re.M)
-    preamble = [l for l in pre.split("\n") if not l.rstrip().endswith(TAG)] if pre.strip() else []
+    preamble = untag(pre.split("\n")) if pre.strip() else []
     for l in lines:
         m = BEGIN.match(l)
         if m:
             cur, label = ([] if chunks else list(preamble)), m.group(1); continue
         m = END.match(l)
         if m and cur is not None:
-            body = [x for x in cur if not x.rstrip().endswith(TAG)]
+            body = untag(cur)
             flush = re.compile(r"\s*static inline void merge_flush_" + re.escape(label)
                                + r"\((?:void)?\)\s*\{\s*\}\s*")
             body = [x for x in body if not flush.fullmatch(x)]
@@ -1860,13 +1874,81 @@ def infer_layout(blob, specs, address, references=None):
     return out
 
 
+# --------------------------------------------------------------------------- local declaration order
+# Metrowerks builds allocate registers and stack slots partly in declaration order, so a block
+# that matched under its own compiler may match under the group's one with its leading local
+# declarations in another order (or a `T a, b;` split into `T a; T b;`). --permute-locals
+# searches those orders; the per-group byte check still decides.
+DECL_LINE = re.compile(
+    r"^[ \t]+(?!(?:return|if|while|for|do|switch|goto|else|case|default|break|continue|delete|throw"
+    r"|asm|__asm|__asm__|static|extern|typedef)\b)"
+    r"(?:(?:const|unsigned|signed|struct|union|enum|volatile|register|class)\s+)*[A-Za-z_][\w:]*"
+    r"[\s*&]+[*&\s]*[A-Za-z_]\w*(?:\[[^\]]*\])*"
+    r"(?:\s*,\s*[*&]*\s*[A-Za-z_]\w*(?:\[[^\]]*\])*)*(?:\s*=\s*[^;]+)?;[ \t]*(?://.*|/\*.*\*/)?$")
+SPLIT_DECL = re.compile(
+    r"^([ \t]+)((?:(?:const|unsigned|signed|struct|union|enum|volatile|register|class)\s+)*"
+    r"[A-Za-z_][\w:]*)(\s*)([*&\s]*[A-Za-z_]\w*(?:\[[^\]]*\])*(?:\s*,\s*[*&]*\s*[A-Za-z_]\w*(?:\[[^\]]*\])*)+);"
+    r"[ \t]*$")
+
+
+def local_decl_blocks(text):
+    """[(first line, end line)]: the leading local declarations of each function definition
+    in text (lines right after a definition's opening `{` line)."""
+    lines = text.split("\n")
+    out = []
+    i = 0
+    while i < len(lines):
+        l = lines[i]
+        if l and not l[0].isspace() and l[0] not in "#}/" and "(" in l and not l.rstrip().endswith(";"):
+            j = i
+            while j < len(lines) and j < i + 8 and "{" not in lines[j] and not lines[j].rstrip().endswith(";"):
+                j += 1
+            if j < len(lines) and lines[j].rstrip().endswith("{") and lines[j].count("{") == 1:
+                d0 = d1 = j + 1
+                while d1 < len(lines) and DECL_LINE.match(lines[d1]):
+                    d1 += 1
+                if d1 > d0:
+                    out.append((d0, d1))
+                i = max(j, d1)
+        i += 1
+    return out
+
+
+def split_decl(line):
+    """`T a, *b;` -> [`T a;`, `T *b;`]; a line without a plain declarator list stays as it is."""
+    m = SPLIT_DECL.match(line)
+    if not m or "=" in line or "(" in line:
+        return [line]
+    return [f"{m.group(1)}{m.group(2)} {d.strip()};" for d in m.group(4).split(",")]
+
+
+def decl_orders(decls, limit):
+    """Up to limit declaration line lists: the declarators one per line, then their
+    permutations (the original order first)."""
+    import itertools
+    split = [x for d in decls for x in split_decl(d)]
+    seen = {tuple(decls)}
+    n = 0
+    for perm in itertools.permutations(split):
+        if n >= limit:
+            return
+        if perm in seen:
+            continue
+        seen.add(perm)
+        n += 1
+        yield list(perm)
+
+
 class Checker:
     def __init__(self, segs, end_off, section_aware=False):
         import check_match as cm
         import configure
         self.cm = cm
         self.rom = (ROOT / "build" / "orig" / "SCUS_972.64.rom").read_bytes()
-        self.names, _ = cm.symbols()
+        self.names, self.starts = cm.symbols()
+        self.ends = cm.function_ends()
+        self.permute_limit = 0
+        self.local_fixes = {}
         self.explicit_aliases = cm.absolute_symbols((ROOT / "config" / "extra.ld").read_text())
         # symbols the build's link gets from these scripts (addresses outside the
         # executable, data inside C-owned blocks)
@@ -1969,6 +2051,80 @@ class Checker:
 
     def nxt(self, k):
         return self.segs[k + 1][0] if k + 1 < len(self.segs) else self.end_off
+
+    def score(self, text, kind, unit_dir):
+        """Differing words of the retail functions text defines, compiled alone with kind
+        (relocated fields masked), or None if it does not compile or defines none."""
+        fd, src = tempfile.mkstemp(prefix=".merge_units_", suffix=".c", dir=unit_dir)
+        os.close(fd)
+        Path(src).write_text(text, newline="\n")
+        obj = None
+        try:
+            obj, _ = self.cm.compile_with(kind, Path(src), ["-maxerrors", "1", "-Iinclude", "-Isrc"]
+                                          if kind in MW_KINDS else ["-Iinclude", "-Isrc"], self.dirs)
+            if obj is None:
+                return None
+            results, _ = self.cm.compare(obj, self.rom, self.names, self.starts, self.ends)
+        finally:
+            for p in (src, obj):
+                if p and os.path.exists(p):
+                    os.unlink(p)
+        total, known = 0, False
+        for _, a, res in results:
+            if a is None:
+                continue
+            known = True
+            if res != "MATCH":
+                bad = res[len("DIFF at "):]
+                m = re.search(r"\(\+(\d+)\)$", bad)
+                total += len(bad.split(",")) + (int(m.group(1)) if m else 0)
+        return total if known else None
+
+    def fix_locals(self, chunks, kind, unit_dir, mw, log=None):
+        """chunks with the blocks built with another compiler than kind rewritten to a local
+        declaration order that matches under kind on its own, or None if no block needs or
+        has one. Each block costs at most permute_limit compiles (cached per text)."""
+        out, changed = list(chunks), False
+        for ci, c in enumerate(chunks):
+            if c.kind == kind or not self.permute_limit:
+                continue
+            base = standalone(out, ci, unit_dir, mw)
+            key = (base, kind)
+            if key not in self.local_fixes:
+                self.local_fixes[key] = None
+                best = self.score(base, kind, unit_dir)
+                if best:
+                    lines = c.text.split("\n")
+                    budget = self.permute_limit
+                    nblock = 0
+                    while best and budget > 0:
+                        blocks = local_decl_blocks("\n".join(lines))
+                        if nblock >= len(blocks):
+                            break
+                        d0, d1 = blocks[nblock]
+                        nblock += 1
+                        cur = lines
+                        for order in decl_orders(lines[d0:d1], budget):
+                            budget -= 1
+                            t = "\n".join(lines[:d0] + order + lines[d1:])
+                            trial = out[:ci] + [Chunk(c.label, t, c.kind, c.cpp)] + out[ci + 1:]
+                            s = self.score(standalone(trial, ci, unit_dir, mw), kind, unit_dir)
+                            if s is not None and s < best:
+                                best, cur = s, t.split("\n")
+                                if not s:
+                                    break
+                        lines = cur
+                    if best == 0:
+                        self.local_fixes[key] = "\n".join(lines)
+                if log:
+                    log(f"  {c.label}: local declarations under {kind}: "
+                        + ("match" if self.local_fixes[key] is not None
+                           else "no change needed" if best == 0 else f"no match ({best} words)"))
+            fixed = self.local_fixes[key]
+            if fixed is not None:
+                out[ci] = Chunk(c.label, fixed, c.kind, c.cpp)
+                changed = True
+        return out if changed else None
 
     def addr_of(self, name):
         a = self.names.get(name)
@@ -2185,6 +2341,15 @@ def plan_run(chk, mod, idx, segs, overrides, dpieces, log, lookahead=1):
                 why = chk.check(text, k, unit_dir, members, ps, earlier) or chk.dependents_ok(text, unit_dir, names)
                 if why is None:
                     return [k, members, cs, text, cast, cur[5]], None
+                if chk.permute_limit and family(k) == "mw" and why.startswith(("code differs", "code 0x")):
+                    fixed = chk.fix_locals(cs, k, unit_dir, True, log)
+                    if fixed is not None:
+                        ftext = synthesize(fixed, unit_dir, True, mod, cast, cur[5])
+                        fwhy = chk.check(ftext, k, unit_dir, members, ps, earlier) \
+                            or chk.dependents_ok(ftext, unit_dir, names)
+                        if fwhy is None:
+                            return [k, members, fixed, ftext, cast, cur[5]], None
+                        why = f"{why} (local declarations reordered: {fwhy})"
                 if not cur[5] and family(k) == "mw" and not why.startswith(("compile", "same_invocation")) \
                         and shared_strings(text):
                     # string literals pooled across the merged blocks
@@ -2280,6 +2445,10 @@ def main():
     ap.add_argument("--skip-units", metavar="FILE",
                     help="file of unit names (one per line) that are never merged or renamed;\n"
                          "a merged group never takes one of these names either")
+    ap.add_argument("--permute-locals", type=int, default=0, metavar="COMPILES",
+                    help="a Metrowerks block that differs under the group's compiler (another build\n"
+                         "than its own) may take another order of its leading local declarations;\n"
+                         "try up to COMPILES orders per block (default: 0, off)")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
     if args.lookahead < 1:
@@ -2314,6 +2483,7 @@ def main():
             if m in want and (len(idx) > 1 or (needs_part_name(m, segs[idx[0]][2]) and tuple(idx) in unsplit))]
     chk = Checker(segs, end_off, args.section_aware)
     chk.overrides = overrides
+    chk.permute_limit = args.permute_locals
 
     def work(r):
         m, idx = r

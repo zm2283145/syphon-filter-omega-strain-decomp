@@ -1,20 +1,121 @@
 /*
- * SFOGame/Source/hud_netlobby: 2 files, 0027ADA0-0027AEA0
+ * SFOGame/Source/hud_netlobby: 5 files, 0027AC70-0027B4A0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_0027AC70 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+#include "types.h"
+
+Word* cLListIterator_GameInfoPtr_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void std_list_GameInfoPtr_end(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+static inline void merge_flush_func_0027AC70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0027AC70 */
+
+/* merge_units: begin func_0027AC90 */
+#pragma push /* merge_units */
+typedef struct Item27A { char pad[0x14]; void* widget; } Item27A;
+typedef struct ListNode27A { struct ListNode27A* prev; struct ListNode27A* next; Item27A* item; } ListNode27A;
+typedef struct Iter27A { ListNode27A* node; } Iter27A;
+typedef struct List27A { void* head; } List27A;
+typedef struct Panel27A {
+    int unk0;
+    void* w4;
+    void* w8;
+    void* wC;
+    void* w10;
+    char pad[0x14];
+    void* w28;
+    List27A items;
+} Panel27A;
+extern void cInterfaceElement_Activate(void* widget, int visible);
+extern void cAnimator_SetFrame(void* widget, float alpha);
+#if 0 /* merge_units */
+extern void std_list_deleter_voidPtr_begin_void(Iter27A* out, List27A* list);
+#endif /* merge_units */
+void std_list_deleter_voidPtr_begin_void(void*, void*); /* merge_units */
+
+#if 0 /* merge_units */
+extern void std_list_GameInfoPtr_generic_iterator_ctor(Iter27A* out, Iter27A* in);
+#endif /* merge_units */
+void std_list_GameInfoPtr_generic_iterator_ctor(void*, void*); /* merge_units */
+
+#if 0 /* merge_units */
+extern void std_list_GameInfoPtr_end(Iter27A* out, List27A* list);
+#endif /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cLListIterator_GameInfoPtr_ctor(Iter27A* out, Iter27A* in);
+#endif /* merge_units */
+
+
+
+static inline ListNode27A* std_list_cCBDataPtr_push_back(List27A* list, Iter27A* raw, Iter27A* end)
+{ extern void std_list_GameInfoPtr_end(Iter27A* out, List27A* list); extern void cLListIterator_GameInfoPtr_ctor(Iter27A* out, Iter27A* in); /* merge_units */
+    std_list_GameInfoPtr_end(raw, list);
+    cLListIterator_GameInfoPtr_ctor(end, raw);
+    return end->node;
+}
+
+/* Hides all of the panel's widgets (and fades some to 0), including every item widget in its list. */
+void cHudNetLobby_DeactivateControls(Panel27A* p)
+{ extern void std_list_deleter_voidPtr_begin_void(Iter27A* out, List27A* list); extern void std_list_GameInfoPtr_generic_iterator_ctor(Iter27A* out, Iter27A* in); /* merge_units */
+    Iter27A end;
+    Iter27A it;
+    Iter27A beginRaw;
+    Iter27A endRaw;
+    ListNode27A* node;
+    cInterfaceElement_Activate(p->w4, 0);
+    cInterfaceElement_Activate(p->wC, 0);
+    cInterfaceElement_Activate(p->w8, 0);
+    cAnimator_SetFrame(p->w8, 0.0f);
+    cInterfaceElement_Activate(p->w10, 0);
+    cAnimator_SetFrame(p->w10, 0.0f);
+    cInterfaceElement_Activate(p->w28, 0);
+    std_list_deleter_voidPtr_begin_void(&beginRaw, &p->items);
+    std_list_GameInfoPtr_generic_iterator_ctor(&it, &beginRaw);
+    node = it.node;
+    if (node != std_list_cCBDataPtr_push_back(&p->items, &endRaw, &end)) {
+        do {
+            cInterfaceElement_Activate(node->item->widget, 0);
+            cAnimator_SetFrame(node->item->widget, 0.0f);
+            node = node->next;
+        } while (node != std_list_cCBDataPtr_push_back(&p->items, &endRaw, &end));
+    }
+}
+static inline void merge_flush_func_0027AC90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0027AC90 */
+
 /* merge_units: begin func_0027ADA0 */
 #pragma push /* merge_units */
-#include "types.h"
 typedef struct Col27AD { float r, g, b, a; } Col27AD;
 typedef struct Menu27AD { char pad0[4]; void* p4; char pad8[4]; void* pC; char pad10[0x1C]; int count; char pad30[8]; int sel; int mode; } Menu27AD;
 extern unsigned char D_00504040;
+#if 0 /* merge_units */
 extern void cHudNetLobby_SetActive(Menu27AD* s);
+#endif /* merge_units */
+void cHudNetLobby_SetActive(void*); /* merge_units */
+
 extern void cInterfaceElement_SetFilterColor(void* o, Col27AD* c);
 
 void cHudNetLobby_UpdateGameAvailable(Menu27AD* s)
-{
+{ extern void cHudNetLobby_SetActive(Menu27AD* s); /* merge_units */
     if (s->mode == 0 && s->count && D_00504040 && s->sel == 0) {
         s->sel = 1;
         cHudNetLobby_SetActive(s);
@@ -102,23 +203,60 @@ struct cHudNetLobby {
 };
 
 extern "C" {
+#if 0 /* merge_units */
 void std_list_deleter_voidPtr_begin_void(It*, GList*);
+#endif /* merge_units */
+namespace mu_func_0027AEA0 { extern "C" void std_list_deleter_voidPtr_begin_void(It*, GList*); } /* merge_units */
+#define std_list_deleter_voidPtr_begin_void mu_func_0027AEA0::std_list_deleter_voidPtr_begin_void /* merge_units */
+
+#if 0 /* merge_units */
 void std_list_GameInfoPtr_generic_iterator_ctor(It*, It*);
+#endif /* merge_units */
+namespace mu_func_0027AEA0 { extern "C" void std_list_GameInfoPtr_generic_iterator_ctor(It*, It*); } /* merge_units */
+#define std_list_GameInfoPtr_generic_iterator_ctor mu_func_0027AEA0::std_list_GameInfoPtr_generic_iterator_ctor /* merge_units */
+
+#if 0 /* merge_units */
 void std_list_GameInfoPtr_end(It*, GList*);
+#endif /* merge_units */
+namespace mu_func_0027AEA0 { extern "C" void std_list_GameInfoPtr_end(It*, GList*); } /* merge_units */
+#define std_list_GameInfoPtr_end mu_func_0027AEA0::std_list_GameInfoPtr_end /* merge_units */
+
+#if 0 /* merge_units */
 void cLListIterator_GameInfoPtr_ctor(It*, It*);
+#endif /* merge_units */
+namespace mu_func_0027AEA0 { extern "C" void cLListIterator_GameInfoPtr_ctor(It*, It*); } /* merge_units */
+#define cLListIterator_GameInfoPtr_ctor mu_func_0027AEA0::cLListIterator_GameInfoPtr_ctor /* merge_units */
+
 void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(It*, It*);
+#if 0 /* merge_units */
 void std_list_GameInfoPtr_generic_iterator_opCast(It*, It*);
+#endif /* merge_units */
+void std_list_GameInfoPtr_generic_iterator_opCast(int* dst, int* src); /* merge_units */
+namespace mu_func_0027AEA0 { extern "C" void std_list_GameInfoPtr_generic_iterator_opCast(It*, It*); } /* merge_units */
+#define std_list_GameInfoPtr_generic_iterator_opCast mu_func_0027AEA0::std_list_GameInfoPtr_generic_iterator_opCast /* merge_units */
+
 void std_list_deleter_voidPtr_erase_listdeleter(It*, GList*, It*);
+#if 0 /* merge_units */
 void std_list_GameInfoPtr_push_back(GList*, GameInfo* const&);
+#endif /* merge_units */
+struct ListPos; /* merge_units */
+ListPos* std_list_GameInfoPtr_push_back(void* list, int value); /* merge_units */
+namespace mu_func_0027AEA0 { extern "C" void std_list_GameInfoPtr_push_back(GList*, GameInfo* const&); } /* merge_units */
+#define std_list_GameInfoPtr_push_back mu_func_0027AEA0::std_list_GameInfoPtr_push_back /* merge_units */
+
 #if 0 /* merge_units */
 void cHudNetLobby_SetActive(cHudNetLobby*);
 #endif /* merge_units */
-#define cHudNetLobby_SetActive(a0) (cHudNetLobby_SetActive((Menu27AD *)(a0))) /* merge_units */
+namespace mu_func_0027AEA0 { extern "C" void cHudNetLobby_SetActive(cHudNetLobby*); } /* merge_units */
+#define cHudNetLobby_SetActive mu_func_0027AEA0::cHudNetLobby_SetActive /* merge_units */
+
 
 #if 0 /* merge_units */
 void cHudNetLobby_UpdateGameAvailable(cHudNetLobby*);
 #endif /* merge_units */
-#define cHudNetLobby_UpdateGameAvailable(a0) (cHudNetLobby_UpdateGameAvailable((Menu27AD *)(a0))) /* merge_units */
+namespace mu_func_0027AEA0 { extern "C" void cHudNetLobby_UpdateGameAvailable(cHudNetLobby*); } /* merge_units */
+#define cHudNetLobby_UpdateGameAvailable mu_func_0027AEA0::cHudNetLobby_UpdateGameAvailable /* merge_units */
+
 
 void cDME_CreateServerList(void);
 int cDME_GetServerFromList(tServer*);
@@ -130,7 +268,12 @@ void cInterfaceElement_Destroy(cInterfaceElement*);
 cInterfaceElement* nHud_CreateHudElement(cInterfaceModel*, const char*);
 void cInterfaceElement_SetText(cInterfaceElement*, const char*);
 void cTextArea_SetColor(cTextArea*, const int*);
+#if 0 /* merge_units */
 void cInterfaceElement_Activate(cInterfaceElement*, bool);
+#endif /* merge_units */
+namespace mu_func_0027AEA0 { extern "C" void cInterfaceElement_Activate(cInterfaceElement*, bool); } /* merge_units */
+#define cInterfaceElement_Activate mu_func_0027AEA0::cInterfaceElement_Activate /* merge_units */
+
 void cInterfaceElement_SetLocation(cInterfaceElement*, const cVector&);
 extern int D_004A9260[];
 extern char D_004A9270[];
@@ -262,8 +405,43 @@ extern "C" void cHudNetLobby_UpdateGameInfo(cHudNetLobby* self)
         cHudNetLobby_SetActive(self);
     cHudNetLobby_UpdateGameAvailable(self);
 }
+#undef std_list_deleter_voidPtr_begin_void /* merge_units */
+#undef std_list_GameInfoPtr_generic_iterator_ctor /* merge_units */
+#undef std_list_GameInfoPtr_end /* merge_units */
+#undef cLListIterator_GameInfoPtr_ctor /* merge_units */
+#undef std_list_GameInfoPtr_generic_iterator_opCast /* merge_units */
+#undef std_list_GameInfoPtr_push_back /* merge_units */
 #undef cHudNetLobby_SetActive /* merge_units */
 #undef cHudNetLobby_UpdateGameAvailable /* merge_units */
+#undef cInterfaceElement_Activate /* merge_units */
 static inline void merge_flush_func_0027AEA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0027AEA0 */
+
+/* merge_units: begin func_0027B4A0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit: hud_netlobby.cc. Functions are named by address
+ * until real names are known.
+ */
+
+#include "hud_netlobby_types.h"
+
+extern ListPos* std_list_deleter_voidPtr_insert(ListPos* result, void* list, ListPos* pos, int value);
+
+void std_list_GameInfoPtr_generic_iterator_opCast(int* dst, int* src) {
+    *dst = *src;
+}
+
+/* push_back on a list whose sentinel node is at +4. */
+ListPos* std_list_GameInfoPtr_push_back(void* list, int value) {
+    ListPos result;
+    ListPos end;
+
+    end.node = (char*)list + 4;
+    return std_list_deleter_voidPtr_insert(&result, list, &end, value);
+}
+static inline void merge_flush_func_0027B4A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0027B4A0 */

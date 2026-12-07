@@ -1,12 +1,73 @@
 /*
- * main/GuiMissionStatList: 4 files, 003527F0-00352AD0
+ * main/GuiMissionStatList: 6 files, 00352750-003527F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_00352750 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "types.h"
+
+/* Container assignment: assign [src.data, src.data + src.count) unless self-assignment. */
+struct Tag352750 { char c; };
+struct V352750 { int capacity; int count; char* data; };
+extern "C" {
+#if 0 /* merge_units */
+void std_vector_pod_StatType_do_assign(V352750* self, char* first, char* last, Tag352750 tag);
+#endif /* merge_units */
+struct V352910; /* merge_units */
+void std_vector_pod_StatType_do_assign(V352910* v, char* first, char* last); /* merge_units */
+namespace mu_func_00352750 { extern "C" void std_vector_pod_StatType_do_assign(V352750* self, char* first, char* last, Tag352750 tag); } /* merge_units */
+#define std_vector_pod_StatType_do_assign mu_func_00352750::std_vector_pod_StatType_do_assign /* merge_units */
+
+V352750* std_vector_pod_StatType_opAssign(V352750* self, V352750* src);
+}
+V352750* std_vector_pod_StatType_opAssign(V352750* self, V352750* src)
+{
+    if (self != src) {
+        Tag352750 tag;
+        std_vector_pod_StatType_do_assign(self, src->data, src->data + src->count, tag);
+    }
+    return self;
+}
+#undef std_vector_pod_StatType_do_assign /* merge_units */
+static inline void merge_flush_func_00352750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00352750 */
+
+/* merge_units: begin func_003527A0 */
+#pragma push /* merge_units */
+typedef struct Alloc { char unused; } Alloc;
+typedef struct Vec { int begin; int end; int cap; } Vec;
+typedef struct Src { int unk0; int count; int data; } Src;
+#if 0 /* merge_units */
+extern void std_vector_pod_StatType_init(Vec* self, int first, int last, Alloc alloc);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct V3527F0; /* merge_units */
+#pragma pop /* merge_units */
+void std_vector_pod_StatType_init(struct V3527F0* v, char* first, char* last); /* merge_units */
+
+
+/* Copy-constructs a range container from src's [data, data+count). */
+Vec* std_vector_pod_StatType_ctor(Vec* self, Src* src)
+{ extern void std_vector_pod_StatType_init(Vec* self, int first, int last, Alloc alloc); /* merge_units */
+    Alloc alloc;
+    self->begin = 0;
+    self->end = 0;
+    self->cap = 0;
+    std_vector_pod_StatType_init(self, src->data, src->data + src->count, alloc);
+    return self;
+}
+static inline void merge_flush_func_003527A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003527A0 */
+
 /* merge_units: begin func_003527F0 */
 #pragma push /* merge_units */
-#include "types.h"
 #pragma cplusplus on
 #include "tstr_types.h"
 

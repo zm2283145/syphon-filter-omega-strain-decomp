@@ -1,5 +1,5 @@
 /*
- * main/GuiSaveAgentWidget: 4 files, 00294210-00294300
+ * SFOGame/Source/GuiCommandCenter: 5 files, 00294210-00294AB0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -20,6 +20,7 @@ char D_004AA600[] = "GuiCommandCenter";   /* "GuiCommandCenter" */
 char* GuiCommandCenter_GetClassName(void) {
     return D_004AA600;
 }
+static inline void merge_flush_func_00294210(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00294210 */
 
@@ -32,6 +33,7 @@ int GuiCommandCenter_IsClass(void* self, const char* name)
 {
     return strcmp("GuiCommandCenter", name) == 0;
 }
+static inline void merge_flush_func_00294220(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00294220 */
 
@@ -61,6 +63,7 @@ T294250* GuiCommandCenter_FindFirstFocus(S294250* s)
     }
     return GuiWidget_FindFirstFocus(s);
 }
+static inline void merge_flush_func_00294250(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00294250 */
 
@@ -83,6 +86,7 @@ extern "C" {
 void*Gui_Canvas();
 #endif /* merge_units */
 #define Gui_Canvas() ((void *)Gui_Canvas()) /* merge_units */
+
 void GuiCanvas_SetFocus(void*,void*);void GuiWidget_SendMessage(void*,void*,int,int,int);void GuiTextWidget_SetText(void*,const char*,int);
 int cGameSystem_GetAgentData(void*,int);int cAgentData_IsObjectiveComplete(int,const char*);int cAgentData_HasZeusItem(int,int,int,int);int cAgentData_GetLevelPrefix(int,const char*);
 int String_CompareNoCase(const char*,const char*);void Libc_Strcpy(char*,const char*);int atoi(const char*);char*nGlobalization_GetString_charP(const char*);int sprintf(char*,const char*,...);
@@ -139,5 +143,34 @@ extern "C" void GuiCommandCenter_ActivateGroup(CcBindings*self,unsigned char req
  }
 }
 #undef Gui_Canvas /* merge_units */
+static inline void merge_flush_func_00294300(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00294300 */
+
+/* merge_units: begin GuiSaveAgentWidget_294AB0 */
+#pragma push /* merge_units */
+typedef struct Part294 { char pad[0x14]; unsigned short flags; } Part294;
+typedef struct Obj294 { char pad[0x1D4]; unsigned char unk1D4; char pad2[3]; Part294* parts[6]; } Obj294;
+
+/* Clears flag bits 1 and 2 on all six parts, then sets them on the first part. */
+void GuiCommandCenter_ResetGroups(Obj294* self)
+{
+    int i;
+    Obj294* p; /* walks self by one part slot per iteration so p->parts[0] is part i */
+    i = 0;
+    p = self;
+    for (; i < 6; i++, p = (Obj294*)((Part294**)p + 1)) {
+        if (p->parts[0]) {
+            p->parts[0]->flags &= ~4;
+            p->parts[0]->flags &= ~2;
+        }
+    }
+    if (self->parts[0]) {
+        self->parts[0]->flags |= 4;
+        self->parts[0]->flags |= 2;
+    }
+    self->unk1D4 = 0;
+}
+static inline void merge_flush_GuiSaveAgentWidget_294AB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiSaveAgentWidget_294AB0 */

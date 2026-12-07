@@ -1,370 +1,949 @@
 /*
- * SFOGame/Source/Loader: 9 files, 001BFE90-001C01D0
+ * SFOGame/Source/Loader: 24 files, 001C2F20-001C3C30
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001BFE90 */
+/* merge_units: begin func_001C2F20 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * Original translation unit not identified yet; functions are named by address
- * until real names are known.
+ * Loader.cc
  */
 
 #include "types.h"
-#include "loose00_types.h"
 
-int std_opNe_wrapiteratorR_wrapiteratorR(Iter* a, Iter* b) {
-    return !(a->p == b->p);
+extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
+
+/* v.push_back(value): insert one copy at end(). */
+int std_vector_cTerrainPtr_push_back(PtrVec* v, int value) {
+    return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
 
-/* Advance a byte iterator. */
-ByteIter* std_wrap_iterator_basic_string_char_charPtr_opInc(ByteIter* it) {
-    it->p = it->p + 1;
-    return it;
+/* Zero-initialise a three-word vector. */
+Rel* std_vector_cTerrainPtr_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
 }
-
-unsigned char* std_wrap_iterator_basic_string_char_charPtr_opMul(ByteIter* it) {
-    return it->p;
-}
-static inline void merge_flush_func_001BFE90(void) {} /* merge_units */
+static inline void merge_flush_func_001C2F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001BFE90 */
+/* merge_units: end func_001C2F20 */
 
-/* merge_units: begin func_001BFEE0 */
-#pragma push /* merge_units */
-typedef struct SB_1BFEE0 { unsigned char len : 7; unsigned char isLong : 1; } SB_1BFEE0;
-typedef union SW_1BFEE0 { unsigned int word; SB_1BFEE0 b; } SW_1BFEE0;
-typedef struct SS_1BFEE0 { SW_1BFEE0 h; unsigned int length; char* data; } SS_1BFEE0;
-void std_basic_string_char_char_traits_char_end(char** out, SS_1BFEE0* s)
-{
-    char* d;
-    unsigned int n;
-    if (!(s->h.word & 1)) { d = (char*)s + 1; n = (unsigned char)(((unsigned long long)*(unsigned char*)s << 56) >> 57); }
-    else { d = s->data; n = s->length; }
-    *out = d + n;
-}
-static inline void merge_flush_func_001BFEE0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001BFEE0 */
-
-/* merge_units: begin func_001BFF20 */
-#pragma push /* merge_units */
-typedef struct Str_1BFF20 { unsigned int w0; int w4; char* ptr; } Str_1BFF20;
-void std_basic_string_char_char_traits_char_begin(char** out, Str_1BFF20* s)
-{
-    *out = (s->w0 & 1) ? s->ptr : (char*)s + 1;
-}
-static inline void merge_flush_func_001BFF20(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001BFF20 */
-
-/* merge_units: begin func_001BFF40 */
-#pragma push /* merge_units */
-typedef struct Str_1BFF40 { unsigned int word; unsigned int length; char* data; } Str_1BFF40;
-typedef struct TN_1BFF40 { char pad[0x18]; void* anim; } TN_1BFF40;
-typedef struct It_1BFF40 { TN_1BFF40* n; } It_1BFF40;
-typedef struct { char d[0xA0]; } __attribute__((aligned(16))) File_1BFF40;
-extern int SkaRegistry_AllModelsHaveKey(void* mgr, char* name);
-extern int sprintf(char* buf, const char* fmt, ...);
-extern void* cHogList_Get(void* fs, char* path);
-#if 0 /* merge_units */
-extern void std_basic_string_char_char_traits_char_ctor_charP(Str_1BFF40* s, char* c);
-#endif /* merge_units */
-void std_basic_string_char_char_traits_char_ctor_charP(void*, char*); /* merge_units */
-#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */
-
-#if 0 /* merge_units */
-extern void opAdd_cStringR_charP(Str_1BFF40* out, Str_1BFF40* a, char* b);
-#endif /* merge_units */
-int opAdd_cStringR_charP(); /* merge_units */
-
-
-extern char* std_basic_string_char_char_traits_char_c_str(Str_1BFF40* s);
-extern void cFileMan_ctor_charP_cHogFileR_bool(File_1BFF40* f, char* name, void* h, int x);
-extern void* String_Dtor(void* s, short f);
-extern void* cLoader_AllocateAndFillAnimationBuffer(void* mgr, File_1BFF40* f);
-extern void std_tree_pair_cString_value_compare_begin(It_1BFF40* out, void* tree);
-#if 0 /* merge_units */
-extern void std_tree_pair_cString_value_compare_end(It_1BFF40* out, void* tree);
-#endif /* merge_units */
-void std_tree_pair_cString_value_compare_end(); /* merge_units */
-
-
-extern void cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(void* anim, Str_1BFF40* name, void* r);
-extern void std_red_black_tree_1_increment(It_1BFF40* it);
-extern void* cFileMan_dtor(void* f, short x);
-extern char D_0048B2F8[];
-extern char D_004FFB8C[];
-extern char D_004FFBC0[];
-static inline int Eq_1BFF40(void* a, void* b) { return a == b; }
-void cLoader_LoadSingleAnimation_FromHogWithLevelSpecificAnimations(void* mgr, char* name)
-{
-    It_1BFF40 it;
-    It_1BFF40 b;
-    It_1BFF40 e;
-    Str_1BFF40 s1;
-    Str_1BFF40 s2;
-    Str_1BFF40 s3;
-    char buf[0x88];
-    File_1BFF40 file;
-    void* h;
-    void* r;
-    if (SkaRegistry_AllModelsHaveKey(mgr, name)) return;
-    sprintf(buf, "%s\\COMMON\\SKALEVEL.HOG", D_0048B2F8);
-    h = cHogList_Get(D_004FFB8C, buf);
-    if (!h) return;
-    std_basic_string_char_char_traits_char_ctor_charP(&s1, name);
-    opAdd_cStringR_charP(&s2, &s1, ".ska");
-    cFileMan_ctor_charP_cHogFileR_bool(&file, std_basic_string_char_char_traits_char_c_str(&s2), h, 0);
-    String_Dtor(&s2, 0);
-    String_Dtor(&s1, 0);
-    r = cLoader_AllocateAndFillAnimationBuffer(mgr, &file);
-    if (r) {
-        std_tree_pair_cString_value_compare_begin(&b, D_004FFBC0);
-        it.n = b.n;
-        std_tree_pair_cString_value_compare_end(&e, D_004FFBC0);
-        h = e.n;
-        while (Eq_1BFF40(it.n, h) ^ 1) {
-            std_basic_string_char_char_traits_char_ctor_charP(&s3, name);
-            cSkaAnimationSet_AddAnimation_cStringR_cSkaAnimDataR(it.n->anim, &s3, r);
-            String_Dtor(&s3, 0);
-            std_red_black_tree_1_increment(&it);
-        }
-    }
-    cFileMan_dtor(&file, -1);
-}
-#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
-static inline void merge_flush_func_001BFF40(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001BFF40 */
-
-/* merge_units: begin func_001C00C0 */
-#pragma push /* merge_units */
-void std_tree_pair_cString_value_compare_end(Iter* out, Tree* t) {
-    out->p = &t->header;
-}
-static inline void merge_flush_func_001C00C0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001C00C0 */
-
-/* merge_units: begin func_001C00D0 */
-#pragma push /* merge_units */
-typedef struct String { int w[3]; } String;
-#if 0 /* merge_units */
-extern void std_basic_string_char_char_traits_char_ctor_basicstringR(String* dst, String* src);
-#endif /* merge_units */
-void std_basic_string_char_char_traits_char_ctor_basicstringR(void*, void*); /* merge_units */
-#define std_basic_string_char_char_traits_char_ctor_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_ctor_basicstringR((void *)(a0), (void *)(a1))) /* merge_units */
-
-extern void std_basic_string_char_char_traits_char_append_charP(String* s, int arg);
-#if 0 /* merge_units */
-extern void* String_Dtor(void* s, short flags);
-#endif /* merge_units */
-#define String_Dtor(a0, a1) (String_Dtor((a0), (a1))) /* merge_units */
-
-
-/* Copies src, transforms the copy with arg, and assigns it to dst. */
-int opAdd_cStringR_charP(String* dst, String* src, int arg)
-{
-    String tmp;
-    std_basic_string_char_char_traits_char_ctor_basicstringR(&tmp, src);
-    std_basic_string_char_char_traits_char_append_charP(&tmp, arg);
-    std_basic_string_char_char_traits_char_ctor_basicstringR(dst, &tmp);
-    String_Dtor(&tmp, 0);
-    return 0;
-}
-#undef std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */
-#undef String_Dtor /* merge_units */
-static inline void merge_flush_func_001C00D0(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001C00D0 */
-
-/* merge_units: begin func_001C0130 */
-#pragma push /* merge_units */
-extern char D_0049EE30[]; /* format string */
-extern void cHogList_Close(void* target, const char* text);
-
-/* Formats D_0048B2F8 into a local buffer and passes it to cHogList_Close. */
-void cLoader_CloseHogWithLevelSpecificAnimations(void* self, void* target)
-{
-    char buf[0x80];
-    sprintf(buf, D_0049EE30, D_0048B2F8);
-    cHogList_Close(target, buf);
-}
-static inline void merge_flush_func_001C0130(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001C0130 */
-
-/* merge_units: begin func_001C0180 */
-#pragma push /* merge_units */
-#if 0 /* merge_units */
-extern void cHogList_Open(void* target, char* text, int a, int b);
-#endif /* merge_units */
-void* cHogList_Open(void* target, char* text, int a, int b); /* merge_units */
-
-
-/* Formats D_0048B2F8 with the D_0049EE30 format and passes the text to cHogList_Open. */
-void cLoader_OpenHogWithLevelSpecificAnimations_ForAccessByInitScript(void* self, void* target)
-{
-    char buf[0x80];
-    sprintf(buf, D_0049EE30, D_0048B2F8);
-    cHogList_Open(target, buf, 1, 0);
-}
-static inline void merge_flush_func_001C0180(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001C0180 */
-
-/* merge_units: begin func_001C01D0 */
+/* merge_units: begin func_001C2F60 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "alloc_guard.h"
-struct Str_1C01D0 { unsigned int word; unsigned int length; char* data; };
-struct It_1C01D0 { char* p; };
-struct Pair_1C01D0 { Str_1C01D0 key; void* val; };
-struct Ins_1C01D0 { void* node; unsigned char inserted; };
-struct Tbl_1C01D0 { int f0; int count; };
-struct Arc_1C01D0 { char pad0[0x148]; Tbl_1C01D0* f148; };
-struct Ska_1C01D0 {
-    int f0;
-    char v4[0x10];
-    char v14[0x10];
-    char v24[0x10];
-    char v34[0x10];
-    char v44[0x10];
-    int f54;
-    int f58;
-};
-extern "C" {
-int sprintf(char* buf, const char* fmt, ...);
-#if 0 /* merge_units */
-Arc_1C01D0* cHogList_Open(void* a, char* name, int b, int c);
-#endif /* merge_units */
-#define cHogList_Open(a0, a1, a2, a3) ((Arc_1C01D0 *)cHogList_Open((a0), (a1), (a2), (a3))) /* merge_units */
 
-void* cMemMan_Allocate(int pool, int size, char* file, int line);
-void cArray_cString4_ctor(void*);
-void cArray_charPtr_ctor(void*);
-void cAssocArray_cString16N_3_int_ctor(void*);
-void cArray_cSkaNodePtr_ctor(void*);
-void cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(void*);
-int cHogFile_GetBlock_int(Arc_1C01D0* a, int i);
-int cHogFile_GetBlockSize(Arc_1C01D0* a, int i);
-char* cHogFile_GetBlockName(Arc_1C01D0* a, int i);
-void cSkaAnimationSet_InitWithSkasFile_And_AddAllAnimationsFromSkaHog(Ska_1C01D0* p, int a, int b, Arc_1C01D0* c);
+#include "buf_holder_dtor.h"
+
+/* Destroy a buffer holder: free its buffer, optionally delete. */
+DEFINE_BUF_HOLDER_DTOR_SHALLOW(std_vector_imp_cTerrainPtr_1_dtor)
+static inline void merge_flush_func_001C2F60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C2F60 */
+
+/* merge_units: begin func_001C3050 */
+#pragma push /* merge_units */
 #if 0 /* merge_units */
-void std_basic_string_char_char_traits_char_ctor_charP(Str_1C01D0* s, char* c);
+extern int cLoader_LoadNILights(int a0, int a1);
 #endif /* merge_units */
-#define std_basic_string_char_char_traits_char_ctor_charP(a0, a1) (std_basic_string_char_char_traits_char_ctor_charP((void *)(a0), (a1))) /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct PopReader_1C30A0; /* merge_units */
+#pragma pop /* merge_units */
+int cLoader_LoadNILights(void* a0, struct PopReader_1C30A0* r); /* merge_units */
+
 
 #if 0 /* merge_units */
-void std_basic_string_char_char_traits_char_begin(It_1C01D0* out, Str_1C01D0* s);
+extern int cLoader_LoadNIObjs(int a0, int a1, int a2);
 #endif /* merge_units */
-#define std_basic_string_char_char_traits_char_begin(a0, a1) (std_basic_string_char_char_traits_char_begin((char * *)(a0), (Str_1BFF20 *)(a1))) /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct PopReader_1C3210; /* merge_units */
+#pragma pop /* merge_units */
+int cLoader_LoadNIObjs(void* a0, struct PopReader_1C3210* r, void* x); /* merge_units */
 
-#if 0 /* merge_units */
-void std_basic_string_char_char_traits_char_end(It_1C01D0* out, Str_1C01D0* s);
-#endif /* merge_units */
-#define std_basic_string_char_char_traits_char_end(a0, a1) (std_basic_string_char_char_traits_char_end((char * *)(a0), (SS_1BFEE0 *)(a1))) /* merge_units */
 
-#if 0 /* merge_units */
-int std_opNe_wrapiteratorR_wrapiteratorR(It_1C01D0* a, It_1C01D0* b);
-#endif /* merge_units */
-#define std_opNe_wrapiteratorR_wrapiteratorR(a0, a1) (std_opNe_wrapiteratorR_wrapiteratorR((Iter *)(a0), (Iter *)(a1))) /* merge_units */
 
-#if 0 /* merge_units */
-char* std_wrap_iterator_basic_string_char_charPtr_opMul(It_1C01D0* a);
-#endif /* merge_units */
-#define std_wrap_iterator_basic_string_char_charPtr_opMul(a0) ((char *)std_wrap_iterator_basic_string_char_charPtr_opMul((ByteIter *)(a0))) /* merge_units */
-
-#if 0 /* merge_units */
-void std_wrap_iterator_basic_string_char_charPtr_opInc(It_1C01D0* a);
-#endif /* merge_units */
-#define std_wrap_iterator_basic_string_char_charPtr_opInc(a0) ((void)std_wrap_iterator_basic_string_char_charPtr_opInc((ByteIter *)(a0))) /* merge_units */
-
-int std_basic_string_char_char_traits_char_compare_charP(Str_1C01D0* a, char* b);
-void nHumanAnimData_BuildAnimations(Ska_1C01D0* p);
-#if 0 /* merge_units */
-void std_basic_string_char_char_traits_char_ctor_basicstringR(Str_1C01D0* d, Str_1C01D0* s);
-#endif /* merge_units */
-#define std_basic_string_char_char_traits_char_ctor_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_ctor_basicstringR((void *)(a0), (void *)(a1))) /* merge_units */
-
-void std_make_pair_cString_cSkaAnimationSetP(Pair_1C01D0* out, Str_1C01D0* k, Ska_1C01D0* v);
-void std_tree_pair_cString_value_compare_insert_one_pairR_2(Ins_1C01D0* out, void* t, Pair_1C01D0* k);
-void* String_Dtor(void* s, short f);
+/* Initialise NI event lights, then NI event objects. */
+int cLoader_LoadNIEvents(int a0, int a1, int a2) { extern int cLoader_LoadNILights(int a0, int a1); extern int cLoader_LoadNIObjs(int a0, int a1, int a2); /* merge_units */
+    cLoader_LoadNILights(a0, a1);
+    return cLoader_LoadNIObjs(a0, a1, a2);
 }
-extern "C" void cLoader_LoadCoreAnimations(void* self, void* fs)
+static inline void merge_flush_func_001C3050(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3050 */
+
+/* merge_units: begin func_001C30A0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "alloc_guard.h"
+#pragma pop
+
+#pragma cplusplus on
+struct PopReader_1C30A0 { int unk0; int size; unsigned int base; char* cur; };
+extern "C" {
+extern char D_0049EE88[];
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+void nGobjManager_AddGOBJ(void* o);
+#if 0 /* merge_units */
+int cPopulation_SeekBlock(PopReader_1C30A0* r, int tag);
+#endif /* merge_units */
+int cPopulation_SeekBlock(void*, int); /* merge_units */
+namespace mu_func_001C30A0 { extern "C" int cPopulation_SeekBlock(PopReader_1C30A0* r, int tag); } /* merge_units */
+#define cPopulation_SeekBlock mu_func_001C30A0::cPopulation_SeekBlock /* merge_units */
+
+
+
+void* cNIEventLight_ctor(void* p, PopReader_1C30A0* r);
+void cMachine_ShowLoadingScreen(void* a, char* name, int x);
+void* GetMachine(void);
+}
+extern "C" int cLoader_LoadNILights(void* a0, PopReader_1C30A0* r)
 {
-    char buf[0x80];
-    Arc_1C01D0* tex;
-    Arc_1C01D0* a;
-    int n;
-    int i;
-    sprintf(buf, "%s\\COMMON\\SKA.HOG", D_0048B2F8);
-    tex = cHogList_Open(fs, buf, 0, 0);
-    sprintf(buf, "%s\\COMMON\\SKAS.HOG", D_0048B2F8);
-    a = cHogList_Open(fs, buf, 0, 0);
-    n = a->f148->count;
-    for (i = 0; i < n; i++) {
-        Ska_1C01D0* p;
-        {
-            AllocGuard g;
-            p = (Ska_1C01D0*)cMemMan_Allocate(0, 0x5C, "Loader.cc", 0x637);
-        }
-        if (p) {
-            p->f0 = 0;
-            cArray_cString4_ctor(p->v4);
-            cArray_charPtr_ctor(p->v14);
-            cAssocArray_cString16N_3_int_ctor(p->v24);
-            cArray_cSkaNodePtr_ctor(p->v34);
-            cAssocArray_cString16N_2_cSkaAnimationBlendPtr_ctor(p->v44);
-            p->f54 = 0;
-            p->f58 = 0;
-        }
-        {
-            int x = cHogFile_GetBlock_int(a, i);
-            cSkaAnimationSet_InitWithSkasFile_And_AddAllAnimationsFromSkaHog(p, x, cHogFile_GetBlockSize(a, i), tex);
-        }
-        {
-            Str_1C01D0 s;
-            It_1C01D0 it;
-            It_1C01D0 end;
-            std_basic_string_char_char_traits_char_ctor_charP(&s, cHogFile_GetBlockName(a, i));
-            std_basic_string_char_char_traits_char_begin(&it, &s);
-            std_basic_string_char_char_traits_char_end(&end, &s);
-            while (std_opNe_wrapiteratorR_wrapiteratorR(&it, &end)) {
-                if (*std_wrap_iterator_basic_string_char_charPtr_opMul(&it) >= 'a' && *std_wrap_iterator_basic_string_char_charPtr_opMul(&it) <= 'z') *std_wrap_iterator_basic_string_char_charPtr_opMul(&it) -= 0x20;
-                std_wrap_iterator_basic_string_char_charPtr_opInc(&it);
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A4C494E)) {
+        int n;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        if (n) {
+            int i;
+            int mis;
+            cMachine_ShowLoadingScreen(GetMachine(), "Initializing NI Event Lights...", 0);
+            for (i = 0; i < n; i++) {
+                void* p;
+                {
+                    AllocGuard g;
+                    p = cMemMan_Allocate(0, 0x1B0, D_0049EE88, 0x1FE);
+                }
+                if (p)
+                    p = cNIEventLight_ctor(p, r);
+                nGobjManager_AddGOBJ(p);
             }
-            if (!std_basic_string_char_char_traits_char_compare_charP(&s, "FEMALE.SKAS") || !std_basic_string_char_char_traits_char_compare_charP(&s, "MALE.SKAS"))
-                nHumanAnimData_BuildAnimations(p);
-            {
-                Ins_1C01D0 r;
-                Str_1C01D0 t;
-                Pair_1C01D0 pa;
-                Pair_1C01D0 pb;
-                std_basic_string_char_char_traits_char_ctor_basicstringR(&t, &s);
-                std_make_pair_cString_cSkaAnimationSetP(&pa, &t, p);
-                std_basic_string_char_char_traits_char_ctor_basicstringR(&pb.key, &pa.key);
-                pb.val = pa.val;
-                std_tree_pair_cString_value_compare_insert_one_pairR_2(&r, D_004FFBC0, &pb);
-                String_Dtor(&pb, 0);
-                String_Dtor(&pa, 0);
-                String_Dtor(&t, 0);
-            }
-            String_Dtor(&s, 0);
+            mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+            if (mis)
+                r->cur += 4 - mis;
         }
     }
 }
-#undef cHogList_Open /* merge_units */
-#undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
-#undef std_basic_string_char_char_traits_char_begin /* merge_units */
-#undef std_basic_string_char_char_traits_char_end /* merge_units */
-#undef std_opNe_wrapiteratorR_wrapiteratorR /* merge_units */
-#undef std_wrap_iterator_basic_string_char_charPtr_opMul /* merge_units */
-#undef std_wrap_iterator_basic_string_char_charPtr_opInc /* merge_units */
-#undef std_basic_string_char_char_traits_char_ctor_basicstringR /* merge_units */
-static inline void merge_flush_func_001C01D0(void) {} /* merge_units */
+/* merge_units: generate this block's code under its own pragmas */
+#undef cPopulation_SeekBlock /* merge_units */
+static inline void merge_flush_func_001C30A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001C01D0 */
+/* merge_units: end func_001C30A0 */
+
+/* merge_units: begin func_001C3210 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct PopReader_1C3210 { int unk0; int size; unsigned int base; char* cur; };
+extern "C" {
+#if 0 /* merge_units */
+int cPopulation_SeekBlock(PopReader_1C3210* r, int tag);
+#endif /* merge_units */
+namespace mu_func_001C3210 { extern "C" int cPopulation_SeekBlock(PopReader_1C3210* r, int tag); } /* merge_units */
+#define cPopulation_SeekBlock mu_func_001C3210::cPopulation_SeekBlock /* merge_units */
+
+
+
+
+void* cNIEventOBJ_ctor(void* p, void* x, PopReader_1C3210* r);
+void cNIEventFXTrack_LoadStringTable(PopReader_1C3210* r);
+}
+extern "C" int cLoader_LoadNIObjs(void* a0, PopReader_1C3210* r, void* x)
+{
+    cNIEventFXTrack_LoadStringTable(r);
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A45494E)) {
+        int n;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        if (n) {
+            int i;
+            int mis;
+            cMachine_ShowLoadingScreen(GetMachine(), "Initializing NI Event Objects...", 0);
+            for (i = 0; i < n; i++) {
+                void* p;
+                {
+                    AllocGuard g;
+                    p = cMemMan_Allocate(0, 0x1C0, D_0049EE88, 0x1DE);
+                }
+                if (p)
+                    p = cNIEventOBJ_ctor(p, x, r);
+                nGobjManager_AddGOBJ(p);
+            }
+            mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+            if (mis)
+                r->cur += 4 - mis;
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cPopulation_SeekBlock /* merge_units */
+static inline void merge_flush_func_001C3210(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3210 */
+
+/* merge_units: begin func_001C3390 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct PopReader_1C3390 { int unk0; int size; unsigned int base; char* cur; };
+extern "C" {
+#if 0 /* merge_units */
+int cPopulation_SeekBlock(PopReader_1C3390* r, int tag);
+#endif /* merge_units */
+namespace mu_func_001C3390 { extern "C" int cPopulation_SeekBlock(PopReader_1C3390* r, int tag); } /* merge_units */
+#define cPopulation_SeekBlock mu_func_001C3390::cPopulation_SeekBlock /* merge_units */
+
+
+
+
+void* cSoundGOBJ_ctor(void* p, PopReader_1C3390* r, int flag);
+}
+extern "C" void cLoader_LoadSoundGOBJs(void* a0, PopReader_1C3390* r)
+{
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A444E53)) {
+        int n;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        if (n) {
+            int i;
+            int mis;
+            cMachine_ShowLoadingScreen(GetMachine(), "Initializing SoundGOBJs...", 0);
+            for (i = 0; i < n; i++) {
+                int kind;
+                void* p;
+                kind = *(int*)r->cur;
+                r->cur += 4;
+                {
+                    AllocGuard g;
+                    p = cMemMan_Allocate(0, 0x200, D_0049EE88, 0x1BB);
+                }
+                if (p)
+                    p = cSoundGOBJ_ctor(p, r, kind != 1);
+                nGobjManager_AddGOBJ(p);
+            }
+            mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+            if (mis)
+                r->cur += 4 - mis;
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cPopulation_SeekBlock /* merge_units */
+static inline void merge_flush_func_001C3390(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3390 */
+
+/* merge_units: begin func_001C3510 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/* cLoader_LoadGOBJs: reads the "GOB:" block of a pop file and creates one game
+ * object per record (kind 1/4 generic, 2 path, 3 lift, 5 interact, 6 kind-6
+ * GOBJ), registering each; same reader/allocator shape as cLoader_LoadHotboxes. */
+struct PopReader_3510 { int version; int size; unsigned int base; char* cur; };
+extern "C" {
+void* cMemMan_Allocate(int heap, int size, char* file, int line);
+
+
+void cMachine_ShowLoadingScreen(void* app, char* text, int n);
+
+
+#if 0 /* merge_units */
+int cPopulation_SeekBlock(PopReader_3510* r, int tag);
+#endif /* merge_units */
+namespace mu_func_001C3510 { extern "C" int cPopulation_SeekBlock(PopReader_3510* r, int tag); } /* merge_units */
+#define cPopulation_SeekBlock mu_func_001C3510::cPopulation_SeekBlock /* merge_units */
+
+
+
+void nGobjManager_AddGOBJ(void* p);
+
+
+void* cGameGOBJ_ctor(void* p, int h, PopReader_3510* r, int kind);
+void* cPathedGOBJ_ctor(void* p, int h, PopReader_3510* r);
+void* cElevatorGOBJ_ctor(void* p, int h, PopReader_3510* r);
+void* cFacingGOBJ_ctor(void* p, int h, PopReader_3510* r);
+void* cInteractGOBJ_ctor(void* p, int h, PopReader_3510* r);
+}
+
+static inline void* GAlloc(int size, int line)
+{
+    void* p;
+    {
+        AllocGuard g;
+        p = cMemMan_Allocate(0, size, D_0049EE88, line);
+    }
+    return p;
+}
+
+extern "C" void cLoader_LoadGOBJs(void* l, PopReader_3510* r, int h)
+{
+    if ((unsigned char)cPopulation_SeekBlock(r, 0x3A424F47)) {
+        int n;
+        int i;
+        int mis;
+        n = *(int*)r->cur;
+        r->cur += 4;
+        if (n) {
+            cMachine_ShowLoadingScreen(GetMachine(), "Initializing GOBJs...", 0);
+            for (i = 0; i < n; i++) {
+                int type = *(int*)r->cur;
+                void* p;
+                r->cur += 4;
+                switch (type) {
+                case 1:
+                case 4:
+                    {
+                        void* t = GAlloc(0x94, 0x17F);
+                        if (t)
+                            t = cGameGOBJ_ctor(t, h, r, type);
+                        p = t;
+                    }
+                    break;
+                case 2:
+                    {
+                        void* t = GAlloc(0xE8, 0x183);
+                        if (t)
+                            t = cPathedGOBJ_ctor(t, h, r);
+                        p = t;
+                    }
+                    break;
+                case 3:
+                    {
+                        void* t = GAlloc(0x7A0, 0x187);
+                        if (t)
+                            t = cElevatorGOBJ_ctor(t, h, r);
+                        p = t;
+                    }
+                    break;
+                case 6:
+                    {
+                        void* t = GAlloc(0x94, 0x18B);
+                        if (t)
+                            t = cFacingGOBJ_ctor(t, h, r);
+                        p = t;
+                    }
+                    break;
+                case 5:
+                    {
+                        void* t = GAlloc(0xC0, 0x18F);
+                        if (t)
+                            t = cInteractGOBJ_ctor(t, h, r);
+                        p = t;
+                    }
+                    break;
+                default:
+                    return;
+                }
+                nGobjManager_AddGOBJ(p);
+            }
+            mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+            if (mis)
+                r->cur += 4 - mis;
+        }
+    }
+}
+#undef cPopulation_SeekBlock /* merge_units */
+static inline void merge_flush_func_001C3510(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3510 */
+
+/* merge_units: begin func_001C3940 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
+int cMemMan_Deallocate();
+#endif /* merge_units */
+
+int sprintf(void *, const void *, ...);
+
+typedef struct PopReader_1C3940 { int unk0; int size; unsigned int base; char* cur; } PopReader_1C3940;
+extern char D_0048B2F8[];
+extern char D_0049F030[];
+extern char g_LevelDirName[];
+extern void cMachine_ShowLoadingScreen(void* a, char* name, int x);
+extern void* GetMachine(void);
+extern int cHogList_Open(void* a, char* name, int b, int c);
+extern void cLoader_LoadVUMs(void* l, void* a1, PopReader_1C3940* r, void* arc);
+extern void cLoader_LoadActivation(void* l, PopReader_1C3940* r);
+extern void cLoader_LoadNodes(void* l, PopReader_1C3940* r);
+#if 0 /* merge_units */
+extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void cLoader_LoadGOBJs(void* l, PopReader_1C3940* r, int h);
+#endif /* merge_units */
+
+extern void cLoader_LoadSKMs(void* l, PopReader_1C3940* r, void* arc);
+extern void cLoader_LoadPARs(void* l, PopReader_1C3940* r, void* arc);
+extern void cLoader_LoadSKY(void* l, void* a1, PopReader_1C3940* r, void* arc);
+#if 0 /* merge_units */
+extern void cLoader_LoadNIEvents(void* l, PopReader_1C3940* r, int h);
+#endif /* merge_units */
+
+void cLoader_LoadModels(void* l, void* a1, PopReader_1C3940* r, void* arc)
+{ extern void cLoader_LoadSoundGOBJs(void* l, PopReader_1C3940* r, void* arc); extern void cLoader_LoadGOBJs(void* l, PopReader_1C3940* r, int h); extern void cLoader_LoadNIEvents(void* l, PopReader_1C3940* r, int h); /* merge_units */
+    if (r->cur) {
+        char name[128];
+        int h;
+        int mis;
+        sprintf(name, "%s\\%s\\OBJECTS.HOG", D_0048B2F8, g_LevelDirName, g_LevelDirName);
+        h = cHogList_Open(arc, name, 1, 0);
+        cMachine_ShowLoadingScreen(GetMachine(), "Initializing Terrain and GOBJ's...", 0);
+        cLoader_LoadVUMs(l, a1, r, arc);
+        cLoader_LoadActivation(l, r);
+        cLoader_LoadNodes(l, r);
+        cLoader_LoadSoundGOBJs(l, r, arc);
+        cLoader_LoadGOBJs(l, r, h);
+        cMachine_ShowLoadingScreen(GetMachine(), "Loading Character Models...", 0);
+        cLoader_LoadSKMs(l, r, arc);
+        cMachine_ShowLoadingScreen(GetMachine(), D_0049F030, 0);
+        cLoader_LoadPARs(l, r, arc);
+        mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
+        if (mis)
+            r->cur += 4 - mis;
+        cMachine_ShowLoadingScreen(GetMachine(), "Loading Skybox...", 0);
+        cLoader_LoadSKY(l, a1, r, arc);
+        cLoader_LoadNIEvents(l, r, h);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C3940(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3940 */
+
+/* merge_units: begin func_001C3B00 */
+#pragma push /* merge_units */
+typedef struct Vec_1C3B00 { int cap; int count; void** data; } Vec_1C3B00;
+typedef struct Obj_1C3B00 { char pad[0x10]; Vec_1C3B00* vec; } Obj_1C3B00;
+extern unsigned char g_ProfileLockEnabled;
+extern int g_ProfileLockDepth;
+extern void Alloc_Lock(int n);
+extern void EnableIntc(int n);
+#if 0 /* merge_units */
+extern void** std_vector_charPtr_back(Vec_1C3B00* v);
+#endif /* merge_units */
+int * std_vector_charPtr_back(); /* merge_units */
+#define std_vector_charPtr_back(...) ((void * *)std_vector_charPtr_back(__VA_ARGS__)) /* merge_units */
+
+extern void cTimerDisable_ctor(int* g);
+extern void cTimerDisable_dtor(int* g, int f);
+extern void cArray_charPtr_dtor_void(Vec_1C3B00* v, int f);
+void cLoader_DeallocateAllAnimationBuffers(Obj_1C3B00* o)
+{ extern int cMemMan_Deallocate(); /* merge_units */
+    Vec_1C3B00* v = o->vec;
+    if (v) {
+        int g[2];
+        while (v->count) {
+            void* p = *std_vector_charPtr_back(v);
+            if (g_ProfileLockEnabled)
+                Alloc_Lock(9);
+            g_ProfileLockDepth++;
+            cMemMan_Deallocate(0, p, D_0049EE88, 0x10D);
+            if (g_ProfileLockEnabled)
+                EnableIntc(9);
+            g_ProfileLockDepth--;
+            o->vec->count--;
+            v = o->vec;
+        }
+        cTimerDisable_ctor(g);
+        cArray_charPtr_dtor_void(v, -1);
+        cMemMan_Deallocate(0, v, D_0049EE88, 0x111);
+        cTimerDisable_dtor(g, -1);
+        o->vec = 0;
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef std_vector_charPtr_back /* merge_units */
+static inline void merge_flush_func_001C3B00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3B00 */
+
+/* merge_units: begin func_001C3C30 */
+#pragma push /* merge_units */
+/* v.back(): address of the last element. */
+int* std_vector_charPtr_back(PtrVec* v) {
+    return v->data + v->count - 1;
+}
+static inline void merge_flush_func_001C3C30(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3C30 */
+
+/* merge_units: begin func_001C3C50 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/* load a file member into a fresh buffer and hand it to the owner's buffer list (creating the list on first use) */
+struct Buf_3C50 { char* p; };
+typedef struct File_3C50 { int a; char name[1]; } File_3C50;
+struct List_3C50 { char pad[0xC]; unsigned char owned; };
+typedef struct Self_3C50 { char pad[0x10]; List_3C50* list; } Self_3C50;
+extern "C" {
+int cFileMan_Open(File_3C50* f);
+int cFileMan_GetSize(File_3C50* f);
+int cFileMan_Read_charPP_int(File_3C50* f, char** buf, int size);
+void cFileMan_Close(File_3C50* f);
+void* cMemMan_Allocate(int a, int size, char* file, int line);
+void std_vector_charPtr_ctor_void(List_3C50* l);
+void std_vector_charPtr_push_back_charPR(List_3C50* list, Buf_3C50* buf);
+#if 0 /* merge_units */
+extern char D_0049EE88;
+#endif /* merge_units */
+extern char D_0049EE88 []; /* merge_units */
+#define D_0049EE88 (*(char*)&D_0049EE88) /* merge_units */
+
+char* cLoader_AllocateAndFillAnimationBuffer(Self_3C50* self, File_3C50* f);
+}
+static inline void MemCopy_3C50(void* dst, void* src, int n0)
+{
+    int n = n0;
+    int t;
+    int m;
+    asm {
+        .set noreorder
+        blez n, done
+        andi m, src, 0xF
+        andi t, dst, 0xF
+        or m, m, t
+        andi t, n, 0xF
+        or m, m, t
+        nop
+        bgtz m, bytes
+        nop
+    quads:
+        lq t, 0(src)
+        addiu dst, dst, 0x10
+        addi n, n, -0x10
+        addiu src, src, 0x10
+        bgtz n, quads
+        sq t, -0x10(dst)
+        b done
+        nop
+    bytes:
+        lb t, 0(src)
+        addiu dst, dst, 1
+        addi n, n, -1
+        addiu src, src, 1
+        bgtz n, bytes
+        sb t, -1(dst)
+    done:
+        .set reorder
+    }
+}
+char* cLoader_AllocateAndFillAnimationBuffer(Self_3C50* self, File_3C50* f)
+{
+    Buf_3C50 buf;
+    Buf_3C50 tmp;
+    int size;
+    int r;
+    r = cFileMan_Open(f);
+    if (!(r & 0xFF)) {
+        size = cFileMan_GetSize(f);
+        { char* p; { AllocGuard g; p = (char*)cMemMan_Allocate(0, size, &D_0049EE88, 0xDB); } buf.p = p; }
+        if (buf.p) {
+            tmp = buf;
+            r = cFileMan_Read_charPP_int(f, &tmp.p, size);
+            cFileMan_Close(f);
+            if (!(r & 0xFF)) {
+                { char* dst; char* src = tmp.p; dst = buf.p; if (src != dst) MemCopy_3C50(dst, src, size); }
+                if (!self->list) {
+                    List_3C50* l;
+                    { AllocGuard g; l = (List_3C50*)cMemMan_Allocate(0, 0x10, &D_0049EE88, 0xF1); }
+                    if (l) { std_vector_charPtr_ctor_void(l); l->owned = 1; }
+                    self->list = l;
+                }
+                std_vector_charPtr_push_back_charPR(self->list, &buf);
+            }
+        }
+    }
+    if (r & 0xFF) buf.p = 0;
+    return buf.p;
+}
+#undef D_0049EE88 /* merge_units */
+static inline void merge_flush_func_001C3C50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3C50 */
+
+/* merge_units: begin func_001C3E90 */
+#pragma push /* merge_units */
+#include "canonical_key_copy.h"
+
+/* library prototypes shared by the blocks below (C linkage) */
+#if 0 /* merge_units */
+int cMemMan_Deallocate();
+#endif /* merge_units */
+
+
+
+typedef struct { char c[0x30]; } __attribute__((aligned(16))) Key_1C3E90;
+typedef struct Map_1C3E90 { char pad[0x24]; int tree; } Map_1C3E90;
+typedef struct Val_1C3E90 { char pad[0xC]; Map_1C3E90* second; } Val_1C3E90;
+typedef struct Node_1C3E90 { char pad[0xC]; Val_1C3E90 v; } Node_1C3E90;
+typedef struct It_1C3E90 { Node_1C3E90* n; } It_1C3E90;
+extern char D_004FFBC0[];
+extern void std_tree_pair_cString_value_compare_begin(It_1C3E90* out, void* tree);
+extern void std_tree_pair_cString_value_compare_end(It_1C3E90* out, int tree);
+extern void std_red_black_tree_1_increment(It_1C3E90* it);
+extern void cAssocArray_cString16N_3_int_Find(It_1C3E90* out, int* tree, Key_1C3E90* key);
+extern void cAssocArray_cString16N_3_int_End(It_1C3E90* out, int* tree);
+extern int cAssocArray_cString16N_3_int_ConstIterator_opNe(It_1C3E90* a, It_1C3E90* b);
+static inline unsigned char EqB_1C3E90(void* a, void* b) { return a == b; }
+static inline int Eq_1C3E90(void* a, void* b) { return a == b; }
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_rotateloops off
+#pragma opt_strength_reduction off
+#pragma opt_propagation off
+unsigned char SkaRegistry_AllModelsHaveKey(void* mgr, char* name)
+{
+    It_1C3E90 it;
+    It_1C3E90 end;
+    It_1C3E90 b;
+    It_1C3E90 e;
+    It_1C3E90 f;
+    It_1C3E90 g;
+    Key_1C3E90 key;
+    unsigned char ok = 1;
+    std_tree_pair_cString_value_compare_begin(&b, D_004FFBC0);
+    it.n = b.n;
+    std_tree_pair_cString_value_compare_end(&e, (int)D_004FFBC0);
+    end.n = e.n;
+    while ((Eq_1C3E90(it.n, end.n) != 0) ^ 1) {
+        Val_1C3E90* v = &it.n->v;
+        Map_1C3E90** pm = &v->second;
+        Map_1C3E90* m;
+        CANONICAL_KEY_INIT_IX(key.c, name)
+        m = *pm;
+        cAssocArray_cString16N_3_int_Find(&f, &m->tree, &key);
+        cAssocArray_cString16N_3_int_End(&g, &m->tree);
+        if (!cAssocArray_cString16N_3_int_ConstIterator_opNe(&f, &g)) { ok = 0; break; }
+        std_red_black_tree_1_increment(&it);
+    }
+    return ok;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C3E90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C3E90 */
+
+/* merge_units: begin func_001C4000 */
+#pragma push /* merge_units */
+typedef struct It_1C4000 { int* p; } It_1C4000;
+typedef struct Vec_1C4000 { int cap; int count; int* data; } Vec_1C4000;
+typedef struct Obj_1C4000 { char pad[0xC]; Vec_1C4000* vec; } Obj_1C4000;
+
+
+
+#if 0 /* merge_units */
+extern int* std_vector_imp_cTerrainPtr_1_begin(Vec_1C4000* v);
+#endif /* merge_units */
+int * std_vector_imp_cTerrainPtr_1_begin(); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern int* std_vector_imp_cTerrainPtr_1_end(Vec_1C4000* v);
+#endif /* merge_units */
+int * std_vector_imp_cTerrainPtr_1_end(); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void std_vector_cTerrainPtr_pointer2iterator(It_1C4000* out, Vec_1C4000* v, int** src);
+#endif /* merge_units */
+void std_vector_cTerrainPtr_pointer2iterator(); /* merge_units */
+
+
+
+extern void cTerrain_FinalizeActivation(int id);
+#if 0 /* merge_units */
+extern void cArray_cTerrainPtr_dtor(Vec_1C4000* v, int f);
+#endif /* merge_units */
+void* cArray_cTerrainPtr_dtor(void* self, short deleteFlag); /* merge_units */
+
+
+
+void cLoader_FinalizeActivation(Obj_1C4000* o)
+{ extern int cMemMan_Deallocate(); extern void cArray_cTerrainPtr_dtor(Vec_1C4000* v, int f); /* merge_units */
+    It_1C4000 it;
+    It_1C4000 end;
+    int* tb;
+    int* te;
+    int g[1];
+    Vec_1C4000* v;
+    int* p;
+    int* e;
+    v = o->vec;
+    tb = std_vector_imp_cTerrainPtr_1_begin(v);
+    std_vector_cTerrainPtr_pointer2iterator(&it, v, &tb);
+    v = o->vec;
+    p = it.p;
+    te = std_vector_imp_cTerrainPtr_1_end(v);
+    std_vector_cTerrainPtr_pointer2iterator(&end, v, &te);
+    e = end.p;
+    if ((p == *(int* volatile*)&end.p) ^ 1) {
+        do {
+            cTerrain_FinalizeActivation(*p++);
+        } while ((p == e) ^ 1);
+    }
+    v = o->vec;
+    cTimerDisable_ctor(g);
+    cArray_cTerrainPtr_dtor(v, -1);
+    cMemMan_Deallocate(0, v, D_0049EE88, 0xAC);
+    cTimerDisable_dtor(g, -1);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C4000(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4000 */
+
+/* merge_units: begin func_001C40F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "base_dtor_chain.h"
+DEFINE_BASE_DTOR_CHAIN(cArray_cTerrainPtr_dtor, std_vector_imp_cTerrainPtr_1_dtor)
+static inline void merge_flush_func_001C40F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C40F0 */
+
+/* merge_units: begin func_001C4150 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Loader.cc: pointer-vector helpers.
+ */
+
+
+/* End pointer. */
+int* std_vector_imp_cTerrainPtr_1_end(PtrVec* v) {
+    return v->data + v->count;
+}
+
+/* Copy an iterator. */
+void std_vector_cTerrainPtr_pointer2iterator(Iter* out, void* self, Iter* src) {
+    out->p = src->p;
+}
+
+/* Data pointer. */
+int* std_vector_imp_cTerrainPtr_1_begin(PtrVec* v) {
+    return v->data;
+}
+static inline void merge_flush_func_001C4150(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4150 */
+
+/* merge_units: begin func_001C4190 */
+#pragma push /* merge_units */
+typedef struct Pop_1C4190 { int w[8]; } Pop_1C4190;
+extern char g_Game[];
+#if 0 /* merge_units */
+extern int sprintf(char* buf, const char* fmt, ...);
+#endif /* merge_units */
+
+extern void cPopulation_ctor(Pop_1C4190* p, char* name, int h);
+extern void cGameSystem_LoadWeaponDB(void* w, Pop_1C4190* p, void* arc);
+extern void cLoader_PreAllocLights(void* l, Pop_1C4190* p);
+extern void cLoader_LoadLights(void* l, Pop_1C4190* p);
+extern void cLoader_LoadCameras(void* l, Pop_1C4190* p);
+extern void cLoader_LoadEffects(void* l, Pop_1C4190* p, void* arc);
+#if 0 /* merge_units */
+extern void cLoader_LoadModels(void* l, int h, Pop_1C4190* p, void* arc);
+#endif /* merge_units */
+
+extern void cLoader_ProcessLightsActivation(void* l, Pop_1C4190* p);
+extern void cLoader_LoadEnvSettings(void* l, Pop_1C4190* p);
+extern void cLoader_LoadGenerators(void* l, Pop_1C4190* p);
+extern void cLoader_LoadWeaponCrates(void* l, Pop_1C4190* p);
+extern void cMemMan_DisallowConsolidation(void);
+extern void cLoader_LoadNodeGroups(void* l, Pop_1C4190* p);
+extern void cMemMan_AllowConsolidation(void);
+extern void cLoader_LoadHotboxes(void* l, Pop_1C4190* p);
+extern void cLoader_LoadFireObjs(void* l, Pop_1C4190* p);
+#if 0 /* merge_units */
+extern void cLoader_FinalizeActivation(void* l);
+#endif /* merge_units */
+
+
+
+extern void cPopulation_dtor(Pop_1C4190* p, int f);
+void cLoader_LoadPop(void* l, void* arc)
+{ extern int sprintf(char* buf, const char* fmt, ...); extern void cLoader_LoadModels(void* l, int h, Pop_1C4190* p, void* arc); extern void cLoader_FinalizeActivation(void* l); /* merge_units */
+    char name[128];
+    Pop_1C4190 pop;
+    int h;
+    cMachine_ShowLoadingScreen(GetMachine(), "Loading Level Data...", 0);
+    sprintf(name, "%s\\%s\\DATA.HOG", D_0048B2F8, g_LevelDirName, g_LevelDirName);
+    h = cHogList_Open(arc, name, 1, 0);
+    cPopulation_ctor(&pop, g_LevelDirName, h);
+    cGameSystem_LoadWeaponDB(g_Game, &pop, arc);
+    cLoader_PreAllocLights(l, &pop);
+    cLoader_LoadLights(l, &pop);
+    cLoader_LoadCameras(l, &pop);
+    cLoader_LoadEffects(l, &pop, arc);
+    cLoader_LoadModels(l, h, &pop, arc);
+    cLoader_ProcessLightsActivation(l, &pop);
+    cLoader_LoadEnvSettings(l, &pop);
+    cLoader_LoadGenerators(l, &pop);
+    cLoader_LoadWeaponCrates(l, &pop);
+    cMemMan_DisallowConsolidation();
+    cLoader_LoadNodeGroups(l, &pop);
+    cMemMan_AllowConsolidation();
+    cLoader_LoadHotboxes(l, &pop);
+    cLoader_LoadFireObjs(l, &pop);
+    cLoader_FinalizeActivation(l);
+    cPopulation_dtor(&pop, -1);
+}
+static inline void merge_flush_func_001C4190(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4190 */
+
+/* merge_units: begin func_001C4300 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+int strlen(const char *);
+
+typedef struct String { int w0, w4, w8; } String;
+#if 0 /* merge_units */
+String* std_basic_string_char_char_traits_char_replace_uint_uint_charP(String* str, int pos, int count, const char* s); /* gsynth: defined below */
+#endif /* merge_units */
+String * std_basic_string_char_char_traits_char_replace_uint_uint_charP(); /* merge_units */
+
+
+
+/* Short/long string header: bit 0 = long form, bits 1-7 = inline length. */
+typedef struct StrHdr {
+    unsigned isLong : 1;
+    unsigned shortLen : 7;
+    int longLen;
+} StrHdr;
+
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_replace_uint_uint_charP(StrHdr* str, int len, int start, int arg);
+#endif /* merge_units */
+String * std_basic_string_char_char_traits_char_replace_uint_uint_charP(); /* merge_units */
+
+
+
+
+
+
+/* Forwards to std_basic_string_char_char_traits_char_replace_uint_uint_charP with the string's current length and start 0. */
+void std_basic_string_char_char_traits_char_append_charP(StrHdr* str, int arg) {
+    int len;
+    if (*(int*)str & 1) {
+        len = str->longLen;
+    } else {
+        len = (unsigned char)str->shortLen;
+    }
+    std_basic_string_char_char_traits_char_replace_uint_uint_charP(str, len, 0, arg);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C4300(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4300 */
+
+/* merge_units: begin func_001C4330 */
+#pragma push /* merge_units */
+typedef struct Alloc { char unused; } Alloc; /* empty allocator object passed by value */
+
+extern String* std_basic_string_char_char_traits_char_do_replace(String* str, int pos, int count, const char* first, const char* last, Alloc alloc);
+/* Replaces count characters at pos with the C string s. */
+String* std_basic_string_char_char_traits_char_replace_uint_uint_charP(String* str, int pos, int count, const char* s)
+{
+    Alloc alloc;
+    return std_basic_string_char_char_traits_char_do_replace(str, pos, count, s, s + strlen(s), alloc);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C4330(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4330 */
+
+/* merge_units: begin func_001C43A0 */
+#pragma push /* merge_units */
+typedef struct ShortHdr { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
+typedef struct SsoString { union { unsigned int word; ShortHdr s; } hdr; int longLen; char* longData; } SsoString;
+
+extern int std_basic_string_char_char_traits_char_compare_uint_uint_charP_uint(SsoString* self, int pos, int n, const char* s, int len);
+
+/* Compare the entire string with a C string; retain the legacy symbol name. */
+int std_basic_string_char_char_traits_char_compare_charP(SsoString* self, const char* s)
+{
+    int len = strlen(s);
+    return std_basic_string_char_char_traits_char_compare_uint_uint_charP_uint(self, 0, (self->hdr.word & 1) ? self->longLen : (unsigned char)self->hdr.s.len, s, len);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C43A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C43A0 */
+
+/* merge_units: begin func_001C4410 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "vector_resize.h"
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "guarded_buffer_dtor.h"
+#pragma pop
+
+#pragma cplusplus on
+DEFINE_RESIZE_ELEMENT(Elem1C4410, 16)
+#pragma opt_common_subs off
+DEFINE_VECTOR_RESIZE(std_vector_imp_cArray_int_resize, Elem1C4410, std_vector_imp_cArray_int_insert, std_vector_imp_cArray_int_erase)
+#pragma opt_common_subs reset
+static inline void merge_flush_func_001C4410(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4410 */
+
+/* merge_units: begin func_001C4480 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+char D_0049F388[] = "allocator.hh";
+}
+DEFINE_GUARDED_BUFFER_CALL_DTOR(std_vector_deleter_cString4_dtor, std_vector_deleter_cString4_clear, D_0049F388)
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001C4480(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4480 */
+
+/* merge_units: begin func_001C4570 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tree_node_free.h"
+extern "C" { char D_0049F378[] = "allocator.hh"; }
+DEFINE_TREE_NODE_FREE(std_tree_pair_cString16N_value_compare_cAllocator_pair_destroy_nodeP, D_0049F378)
+static inline void merge_flush_func_001C4570(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4570 */
+
+/* merge_units: begin func_001C4650 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Loader.cc
+ */
+
+
+/* Construct an empty map with comparator byte *cmp. */
+Map* std_tree_pair_cString16N_value_compare_cAllocator_pair_ctor_valuecompareR_cAllocatorR(Map* m, unsigned char* cmp) {
+    m->count = 0;
+    m->head = 0;
+    m->cmp = *cmp;
+    m->hp = &m->head;
+    return m;
+}
+static inline void merge_flush_func_001C4650(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4650 */
+
+/* merge_units: begin func_001C4670 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" { char D_0049F368[] = "allocator.hh"; }
+DEFINE_TREE_NODE_FREE(std_tree_pair_cString16N_value_compare_cAllocator_pair_destroy_nodeP_2, D_0049F368)
+static inline void merge_flush_func_001C4670(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C4670 */

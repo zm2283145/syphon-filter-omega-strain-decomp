@@ -105,6 +105,16 @@ merged group never takes a skipped name either, so a stale manifest entry
 for a file that no longer exists cannot start applying to a new merged
 file.
 
+`--permute-locals N` (default 0, off) lets a Metrowerks block built with
+another MW kind join a group by reordering its leading local declarations;
+see "Compiler alternation" below.
+
+When a merged file is merged again, the generated lines (ending in
+`/* merge_units */`) are dropped and regenerated. The exception is a
+function's opening line that carries the block-scope `extern` prototypes
+added for local names (`{ extern T f(int); /* merge_units */`): only its
+generated tail is dropped, and the `{` is kept.
+
 ### Section-aware merging
 
 `--section-aware` also tries nonadjacent data blocks without concatenating
@@ -386,6 +396,24 @@ writing:
 - **Different compiler family.** MW and EE-GCC units are never mixed. Two MW
   units built with different kinds (mw38/mw50/mw304/mw) join only if the
   merged file matches with one of the two kinds.
+- **Compiler alternation** (`--permute-locals N`). Retail built each
+  original file with one compiler, so when a module's parts alternate
+  between `mw` (3.0.3) and `mw38` (b38), the parts were matched under the
+  wrong build. The two builds mostly differ in register and stack-slot
+  assignment, which follows the order of the local declarations. With
+  `--permute-locals N`, a group that differs under kind k is retried with
+  each block built with another MW kind rewritten. Its standalone source is
+  compiled under k and scored per function against the retail bytes
+  (differing words, with relocated fields masked). If the score is nonzero,
+  the leading local declarations of each function are tried in other
+  orders, up to N compiles per block, starting with `T a, b;` split into
+  one declarator per line. Declarations with initialisers keep their text.
+  The first order that scores 0 replaces the block. The rewritten group is
+  then checked like any other, compiled whole and linked at the retail
+  addresses, and the written file holds the rewritten block. Nothing is
+  accepted on the standalone score alone. Results are cached per (block
+  source, kind). Example: `SFOGame/Source/player` (mw38/mw alternating)
+  merges 6 → 1 with `--permute-locals 120`.
 - **Same-invocation units** (`config/same_invocation.json`, e.g. `machine_3`
   and `machine_4` are compiled in one `cwps2-3.0b38` run after `Node_4`,
   because they depend on its compiler state). A group that contains a key or

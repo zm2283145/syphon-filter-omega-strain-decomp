@@ -1,5 +1,5 @@
 /*
- * main/guiWidget: 8 files, 0041E560-0041F090
+ * Libs/SFOLib/Source/guiWidget: 9 files, 0041E560-0041F150
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -119,6 +119,7 @@ extern "C" void GuiWidget_RenderFrame(Widget* self, V4* colorp)
     D_00538C68 = 1;
     D_00538C64--;
 }
+static inline void merge_flush_func_0041E560(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041E560 */
 
@@ -138,6 +139,7 @@ Quad* Quad_opAssign_41EB70(Quad* d, Quad* s) {
     d->d = s->d;
     return d;
 }
+static inline void merge_flush_Quad_opAssign_41EB70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end Quad_opAssign_41EB70 */
 
@@ -154,6 +156,7 @@ extern "C" void GuiWidget_SetPosition(W41EBA0* w, float x, float y)
     w->y = y;
     if (w) w->handler->OnEvent(w, 0x12, (int)x, (int)y);
 }
+static inline void merge_flush_func_0041EBA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041EBA0 */
 
@@ -164,10 +167,30 @@ extern "C" void GuiWidget_SetPosition(W41EBA0* w, float x, float y)
 #include "gui_traversal_types.h"
 
 extern "C" {
+#if 0 /* merge_units */
 void std_list_deleter_voidPtr_begin_void(ChildIterator* result, ChildList* list);
+#endif /* merge_units */
+void std_list_deleter_voidPtr_begin_void(void*, void*); /* merge_units */
+#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 void std_list_GuiWidgetPtr_generic_iterator_ctor(ChildIterator* result, const ChildIterator* source);
+#endif /* merge_units */
+void std_list_GuiWidgetPtr_generic_iterator_ctor(void*, void*); /* merge_units */
+#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 void std_list_GuiWidgetPtr_end(ChildIterator* result, ChildList* list);
+#endif /* merge_units */
+void std_list_GuiWidgetPtr_end(void*, void*); /* merge_units */
+#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 void cLListIterator_GuiWidgetPtr_ctor_listR(ChildIterator* result, const ChildIterator* source);
+#endif /* merge_units */
+void cLListIterator_GuiWidgetPtr_ctor_listR(void*, void*); /* merge_units */
+#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */
+
 void GuiWidget_CheckSleepStatus(TraversalWidget* self);
 }
 
@@ -207,11 +230,20 @@ extern "C" void GuiWidget_onSleep(TraversalWidget* self)
         GuiWidget_CheckSleepStatus(self);
     }
 }
+#undef std_list_deleter_voidPtr_begin_void /* merge_units */
+#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
+#undef std_list_GuiWidgetPtr_end /* merge_units */
+#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+static inline void merge_flush_func_0041EBF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041EBF0 */
 
 /* merge_units: begin func_0041ED20 */
 #pragma push /* merge_units */
+#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */
+#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */
+#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */
 #pragma cplusplus on
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -244,11 +276,20 @@ extern "C" void GuiWidget_CheckSleepStatus(TraversalWidget* self)
         notify(self->parent, self, 3);
     }
 }
+#undef std_list_deleter_voidPtr_begin_void /* merge_units */
+#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
+#undef std_list_GuiWidgetPtr_end /* merge_units */
+#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+static inline void merge_flush_func_0041ED20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041ED20 */
 
 /* merge_units: begin func_0041EE50 */
 #pragma push /* merge_units */
+#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */
+#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */
+#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */
 #pragma cplusplus on
 
 extern "C" {
@@ -317,6 +358,11 @@ extern "C" void GuiWidget_onWake(TraversalWidget* self)
         }
     }
 }
+#undef std_list_deleter_voidPtr_begin_void /* merge_units */
+#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
+#undef std_list_GuiWidgetPtr_end /* merge_units */
+#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+static inline void merge_flush_func_0041EE50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041EE50 */
 
@@ -339,11 +385,16 @@ void GuiWidget_onActivate(GuiWidget* self) {
     flags = self->flags;
     self->flags = flags | 4;
 }
+static inline void merge_flush_func_0041F070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F070 */
 
 /* merge_units: begin func_0041F090 */
 #pragma push /* merge_units */
+#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */
+#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */
+#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */
 #pragma cplusplus on
 
 extern "C" {
@@ -369,5 +420,87 @@ extern "C" void GuiWidget_onRemove(TraversalWidget* self)
         cLListIterator_GuiWidgetPtr_ctor_listR(&end, &rawEnd);
     }
 }
+#undef std_list_deleter_voidPtr_begin_void /* merge_units */
+#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
+#undef std_list_GuiWidgetPtr_end /* merge_units */
+#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+static inline void merge_flush_func_0041F090(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F090 */
+
+/* merge_units: begin guiWidget_41F150 */
+#pragma push /* merge_units */
+/* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
+#pragma cplusplus on
+
+struct Child {
+    virtual void v00();
+    virtual void MethodC(); /* +0xC */
+};
+
+typedef struct ListNode {
+    struct ListNode* prev;  /* +0x00 */
+    struct ListNode* next;  /* +0x04 */
+    struct Widget_dget_41F150* data;    /* +0x08 */
+} ListNode;
+typedef struct ListIter { ListNode* node; } ListIter;
+typedef struct NodeList { int unk0; } NodeList;
+typedef struct Widget_dget_41F150 {
+    char pad[0x14];
+    unsigned short flags;   /* +0x14 */
+    char pad16[0x28 - 0x16];
+    NodeList children;          /* +0x28 */
+    char pad2C[0x44 - 0x2C];
+    Child* child;           /* +0x44 */
+} Widget_dget_41F150;
+#if 0 /* merge_units */
+extern "C" void std_list_deleter_voidPtr_begin_void(ListIter* out, NodeList* list);  /* list.begin() */
+#endif /* merge_units */
+#define std_list_deleter_voidPtr_begin_void(a0, a1) (std_list_deleter_voidPtr_begin_void((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void std_list_GuiWidgetPtr_generic_iterator_ctor(ListIter* out, ListIter* in);    /* iterator -> const_iterator */
+#endif /* merge_units */
+#define std_list_GuiWidgetPtr_generic_iterator_ctor(a0, a1) (std_list_GuiWidgetPtr_generic_iterator_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void std_list_GuiWidgetPtr_end(ListIter* out, NodeList* list);  /* list.end() */
+#endif /* merge_units */
+#define std_list_GuiWidgetPtr_end(a0, a1) (std_list_GuiWidgetPtr_end((void *)(a0), (void *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void cLListIterator_GuiWidgetPtr_ctor_listR(ListIter* out, ListIter* in);    /* iterator -> const_iterator */
+#endif /* merge_units */
+#define cLListIterator_GuiWidgetPtr_ctor_listR(a0, a1) (cLListIterator_GuiWidgetPtr_ctor_listR((void *)(a0), (void *)(a1))) /* merge_units */
+
+
+/* Sets flag 0x1 and notifies every child widget in the +0x28 list (child +0x44, virtual +0xC). */
+extern "C" void GuiWidget_onAdd(Widget_dget_41F150* self)
+{
+    ListIter last;
+    ListIter it;
+    ListIter beginIt;
+    ListIter endIt;
+    ListNode* node;
+    self->flags |= 1;
+    std_list_deleter_voidPtr_begin_void(&beginIt, &self->children);
+    std_list_GuiWidgetPtr_generic_iterator_ctor(&it, &beginIt);
+    node = it.node;
+    std_list_GuiWidgetPtr_end(&endIt, &self->children);
+    cLListIterator_GuiWidgetPtr_ctor_listR(&last, &endIt);
+    if (node != last.node) {
+    do {
+    node->data->child->MethodC();
+    node = node->next;
+    std_list_GuiWidgetPtr_end(&endIt, &self->children);
+    cLListIterator_GuiWidgetPtr_ctor_listR(&last, &endIt);
+    } while (node != last.node);
+    }
+}
+#undef std_list_deleter_voidPtr_begin_void /* merge_units */
+#undef std_list_GuiWidgetPtr_generic_iterator_ctor /* merge_units */
+#undef std_list_GuiWidgetPtr_end /* merge_units */
+#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+static inline void merge_flush_guiWidget_41F150(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end guiWidget_41F150 */

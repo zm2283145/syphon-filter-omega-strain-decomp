@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/guiManager: 7 files, 00418980-00418A80
+ * Libs/SFOLib/Source/guiManager: 8 files, 00418980-00419110
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -60,6 +60,7 @@ typedef struct E418A80 { char pad[0x18]; unsigned short count; } E418A80;
 #if 0 /* merge_units */
 extern E418A80* GuiManager_FindOpenGui(void* a, void* b, void* c);
 #endif /* merge_units */
+
 
 extern E418A80* GuiManager_ConstructGui(void* a, void* b, void* c);
 E418A80* GuiManager_OpenGui(void* a, void* b, void* c) { extern E418A80* GuiManager_FindOpenGui(void* a, void* b, void* c); /* merge_units */
@@ -203,11 +204,13 @@ NI_418 std_list_GuiWidgetPtr_end(void* list);
 namespace mu_func_00418E00 { extern "C" NI_418 std_list_GuiWidgetPtr_end(void* list); } /* merge_units */
 #define std_list_GuiWidgetPtr_end mu_func_00418E00::std_list_GuiWidgetPtr_end /* merge_units */
 
+
 #if 0 /* merge_units */
 void cLListIterator_GuiWidgetPtr_ctor_listR(void* dst, const NI_418& src);
 #endif /* merge_units */
 namespace mu_func_00418E00 { extern "C" void cLListIterator_GuiWidgetPtr_ctor_listR(void* dst, const NI_418& src); } /* merge_units */
 #define cLListIterator_GuiWidgetPtr_ctor_listR mu_func_00418E00::cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+
 
 void GuiManager_Remove(M_418E00* m, W_418E00* w);
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
@@ -276,6 +279,7 @@ extern GuiWidget* GuiManager_LoadWidget(GuiScreenList* self, char** cursor, GuiW
 #endif /* merge_units */
 
 
+
 extern void GuiManager_Add(GuiScreenList* self, GuiWidget* widget);
 
 /* Read a widget tree at *cursor and add the root when creation succeeds. */
@@ -321,3 +325,41 @@ GuiWidget* GuiManager_ConstructWidgetFromFile(GuiScreenList* self, void* file, G
 static inline void merge_flush_func_00419020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00419020 */
+
+/* merge_units: begin func_00419110 */
+#pragma push /* merge_units */
+typedef struct String { char* begin; char* end; char* cap; } String;
+typedef struct HogFile { char data[0xA0]; } HogFile;     /* file object read from a HOG archive */
+
+extern void std_basic_string_char_char_traits_char_ctor_charP(String* s, const char* text);
+extern void std_basic_string_char_char_traits_char_assign_basicstringR(void* list, String* s);  /* list<String>::push_back */
+extern void* String_Dtor(void* s, short flags);   /* String dtor */
+extern int sprintf(char* buf, const char* fmt, ...);
+extern void cFileMan_ctor_void(HogFile* file);           /* ctor */
+extern void cFileMan_EncodeFilename_charP_cHogFileR_bool(HogFile* file, char* name, int hog, int b);
+#if 0 /* merge_units */
+extern int GuiManager_ConstructWidgetFromFile(GuiScreenList* self, HogFile* file, int existing);
+#endif /* merge_units */
+
+extern void* cFileMan_dtor(void* file, short flags); /* dtor */
+
+/* Remember name as loaded, open "<name>.GUI" from the given HOG and load its widget tree. */
+int GuiManager_ConstructWidget_cHogFileR_charP_GuiWidgetP(GuiScreenList* self, int hog, const char* name, int existing)
+{ extern int GuiManager_ConstructWidgetFromFile(GuiScreenList* self, HogFile* file, int existing); /* merge_units */
+    char path[0x20];
+    HogFile file;
+    String str;
+    int root;
+    std_basic_string_char_char_traits_char_ctor_charP(&str, name);
+    std_basic_string_char_char_traits_char_assign_basicstringR(self->loadedNames, &str);
+    String_Dtor(&str, 0);
+    sprintf(path, "%s.GUI", name);
+    cFileMan_ctor_void(&file);
+    cFileMan_EncodeFilename_charP_cHogFileR_bool(&file, path, hog, 0);
+    root = GuiManager_ConstructWidgetFromFile(self, &file, existing);
+    cFileMan_dtor(&file, -1);
+    return root;
+}
+static inline void merge_flush_func_00419110(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00419110 */

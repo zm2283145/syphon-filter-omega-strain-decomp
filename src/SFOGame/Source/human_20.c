@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/human: 9 files, 0019F2A0-0019F7C0
+ * SFOGame/Source/human: 11 files, 0019F2A0-0019FDE0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -187,15 +187,18 @@ struct E7PS2; /* merge_units */
 struct E7PS2* Actor_ShiftPriorityHistory(struct E7PS2* dst, struct E7PS2* src); /* merge_units */
 #define Actor_ShiftPriorityHistory(a0, a1) ((void)Actor_ShiftPriorityHistory((void *)(a0), (void *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void func_0019F7E0(void* a);
 #endif /* merge_units */
 void func_0019F7E0(); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cBitArray_34_opAssign(void* a, void* b);
 #endif /* merge_units */
 int * cBitArray_34_opAssign(); /* merge_units */
+
 
 #if 0 /* merge_units */
 extern void Actor_ReactToActionChanges(C3Ag19F* p);
@@ -206,6 +209,7 @@ struct Actor9F; /* merge_units */
 #pragma pop /* merge_units */
 void Actor_ReactToActionChanges(struct Actor9F* a); /* merge_units */
 #define Actor_ReactToActionChanges(a0) (Actor_ReactToActionChanges((void *)(a0))) /* merge_units */
+
 
 extern void Actor_ClearAction(C3Ag19F* p, int idx);
 extern void cHuman_JumpFallLand_NextFrame(C3Ag19F* p, float dt);
@@ -466,9 +470,17 @@ static inline void merge_flush_func_0019F890(void) {} /* merge_units */
 /* merge_units: begin func_0019FD60 */
 #pragma push /* merge_units */
 extern void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(void* r);
+#if 0 /* merge_units */
 extern int cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Empty(void* v);
+#endif /* merge_units */
+int cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Empty(); /* merge_units */
+
 extern void** cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Back(void* v);
+#if 0 /* merge_units */
 extern void cSkaAnimAnchor_TreeNode_DetachChild(void* r, void* c);
+#endif /* merge_units */
+void cSkaAnimAnchor_TreeNode_DetachChild(); /* merge_units */
+
 void cSkaAnimAnchor_DetachChildren(void* r)
 {
     while (!cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Empty(cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(r))) {
@@ -479,3 +491,61 @@ void cSkaAnimAnchor_DetachChildren(void* r)
 static inline void merge_flush_func_0019FD60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0019FD60 */
+
+/* merge_units: begin func_0019FDE0 */
+#pragma push /* merge_units */
+typedef struct Obj4 { int unk0; int unk4; } Obj4;
+/* Returns whether the field at +4 is zero. */
+int cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Empty(Obj4* o) { return o->unk4 == 0; }
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0019FDE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0019FDE0 */
+
+/* merge_units: begin func_0019FDF0 */
+#pragma push /* merge_units */
+typedef struct VecPair {
+    Q a;
+    Q b;
+} VecPair;
+
+typedef struct RootB0 {
+    char pad00[0xB0];
+    void* owner; /* 0xB0 */
+} RootB0;
+
+extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(RootB0* root);
+#if 0 /* merge_units */
+extern void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootB0* root);
+#endif /* merge_units */
+#define cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(a0) (cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace((void *)(a0))) /* merge_units */
+
+extern void cQuatVec_ctor_cQuatVecR(VecPair* dst, void* src);
+extern void* cSkaAnimAnchor_TreeNode_GetDeltaPos_WorldSpace(RootB0* root);
+extern void cVector_ctor_cVectorR(Q* dst, void* src);
+extern void* cSkaAnimAnchor_TreeNode_GetSkeletonTarget_WorldSpace(RootB0* root);
+extern void cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachParent(RootB0* root);
+extern void cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(RootB0* root, VecPair* placement);
+extern void cSkaAnimAnchor_TreeNode_SetDeltaPos_WorldSpace(RootB0* root, Q* motion);
+extern void cSkaAnimAnchor_TreeNode_SetSkeletonTarget_WorldSpace(RootB0* root, VecPair* pair);
+
+/* When owned by owner and dirty, snapshots placement/motion, resets the root and restores them. */
+void cSkaAnimAnchor_TreeNode_DetachChild(void* owner, RootB0* root) {
+    VecPair placement;
+    Q motion;
+    VecPair saved;
+    if (root->owner == owner && cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(root)) {
+        cQuatVec_ctor_cQuatVecR(&placement, cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(root));
+        cVector_ctor_cVectorR(&motion, cSkaAnimAnchor_TreeNode_GetDeltaPos_WorldSpace(root));
+        cQuatVec_ctor_cQuatVecR(&saved, cSkaAnimAnchor_TreeNode_GetSkeletonTarget_WorldSpace(root));
+        cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachParent(root);
+        cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(root, &placement);
+        cSkaAnimAnchor_TreeNode_SetDeltaPos_WorldSpace(root, &motion);
+        cSkaAnimAnchor_TreeNode_SetSkeletonTarget_WorldSpace(root, &saved);
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */
+static inline void merge_flush_func_0019FDF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0019FDF0 */

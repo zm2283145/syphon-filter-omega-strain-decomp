@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/hud: 7 files, 00245C90-00245EE0
+ * SFOGame/Source/hud: 19 files, 00245C90-002468B0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -66,6 +66,7 @@ extern int nHud_CreateHudElement(int ctx, int id);
 extern void std_vector_cInterfaceElementPtr_push_back(void* set, int* h);
 #endif /* merge_units */
 int std_vector_cInterfaceElementPtr_push_back(); /* merge_units */
+
 
 extern void cInterfaceElement_Activate(int h, int v);
 #pragma opt_strength_reduction off
@@ -219,7 +220,12 @@ extern char D_004A7410[];
 extern char D_004A7420[];
 extern char D_004A7438[];
 extern char D_004A7520[];
+#if 0 /* merge_units */
 extern signed char D_004F7D40;
+#endif /* merge_units */
+extern char D_004F7D40 []; /* merge_units */
+#define D_004F7D40 (*(signed char*)&D_004F7D40) /* merge_units */
+
 extern Node_245F00* D_004F7D90;
 extern Node_245F00* D_004F7DA0;
 extern Node_245F00* D_004F7DA4;
@@ -230,22 +236,47 @@ extern void* D_004FFC04;
 void* Gui_Manager(void);
 Stack_245F00* Gui_Canvas(void);
 void cHud_ChangeGadget(Hud_245F00* h, int on);
+#if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
+#endif /* merge_units */
+void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* merge_units */
+namespace mu_func_00245F00 { extern "C" void* cMemMan_Allocate(int pool, int size, char* file, int line); } /* merge_units */
+#define cMemMan_Allocate mu_func_00245F00::cMemMan_Allocate /* merge_units */
+
 void cHudTargetManager_ctor(void* p);
 void std_list_deleter_voidPtr_ctor_void(void* p);
 Snd_245F00* GetMachine(void);
 void** LoadInterface_charP_cHogListR(int a, int b);
 void cHud_UseNightVisionColors(Hud_245F00* h, int a);
 void Hud_InitCalloutRects(Hud_245F00* h);
+#if 0 /* merge_units */
 void cLList_cHudTargetsObserverPtr_PushBackActual(void* mgr, Link_245F00** l);
+#endif /* merge_units */
+ListPos* cLList_cHudTargetsObserverPtr_PushBackActual(void* list, int value); /* merge_units */
+namespace mu_func_00245F00 { extern "C" void cLList_cHudTargetsObserverPtr_PushBackActual(void* mgr, Link_245F00** l); } /* merge_units */
+#define cLList_cHudTargetsObserverPtr_PushBackActual mu_func_00245F00::cLList_cHudTargetsObserverPtr_PushBackActual /* merge_units */
+
+#if 0 /* merge_units */
 void std_vector_cInterfaceElementPtr_ctor(void* p);
+#endif /* merge_units */
+Rel* std_vector_cInterfaceElementPtr_ctor(Rel* r); /* merge_units */
+namespace mu_func_00245F00 { extern "C" void std_vector_cInterfaceElementPtr_ctor(void* p); } /* merge_units */
+#define std_vector_cInterfaceElementPtr_ctor mu_func_00245F00::std_vector_cInterfaceElementPtr_ctor /* merge_units */
+
+#if 0 /* merge_units */
 void std_vector_PDAQuip_ctor(Hud_245F00* h);
+#endif /* merge_units */
+Rel* std_vector_PDAQuip_ctor(Rel* r); /* merge_units */
+namespace mu_func_00245F00 { extern "C" void std_vector_PDAQuip_ctor(Hud_245F00* h); } /* merge_units */
+#define std_vector_PDAQuip_ctor mu_func_00245F00::std_vector_PDAQuip_ctor /* merge_units */
+
 void cHudWeapon_ctor(void* p);
 #if 0 /* merge_units */
 int nHud_CreateHudElement(void* a, char* name);
 #endif /* merge_units */
 namespace mu_func_00245F00 { extern "C" int nHud_CreateHudElement(void* a, char* name); } /* merge_units */
 #define nHud_CreateHudElement mu_func_00245F00::nHud_CreateHudElement /* merge_units */
+
 
 void cHudRadar_ctor(void* a, void* b);
 Link_245F00* cMap_ctor(void* p, int a, int b);
@@ -375,6 +406,11 @@ extern "C" Hud_245F00* cHud_ctor(Hud_245F00* h, int a1, int a2, int a3)
     return h;
 }
 /* merge_units: generate this block's code under its own pragmas */
+#undef D_004F7D40 /* merge_units */
+#undef cMemMan_Allocate /* merge_units */
+#undef cLList_cHudTargetsObserverPtr_PushBackActual /* merge_units */
+#undef std_vector_cInterfaceElementPtr_ctor /* merge_units */
+#undef std_vector_PDAQuip_ctor /* merge_units */
 #undef nHud_CreateHudElement /* merge_units */
 static inline void merge_flush_func_00245F00(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -388,3 +424,285 @@ DEFINE_VTABLE_BASE_DTOR(cHudWeapon_dtor, D_004DC4A0, cGOBJ_dtor)
 static inline void merge_flush_func_002464B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002464B0 */
+
+/* merge_units: begin func_00246510 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+int strcmp(const void *, const void *);
+
+char D_004A7530[] = "GuiWidget"; /* "GuiWidget" */
+
+/* GuiWidget::IsA: returns 1 if the given class name is "GuiWidget". */
+int GuiWidget_IsClass(void* self, const char* name)
+{
+    return strcmp(D_004A7530, name) == 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00246510(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00246510 */
+
+/* merge_units: begin func_00246540 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit: hud.cc. Functions are named by address
+ * until real names are known.
+ */
+
+
+extern ListPos* std_list_deleter_voidPtr_insert(ListPos* result, void* list, ListPos* pos, int value);
+
+/* push_back on a list whose sentinel node is at +4. */
+ListPos* cLList_cHudTargetsObserverPtr_PushBackActual(void* list, int value) {
+    ListPos result;
+    ListPos end;
+
+    end.node = (char*)list + 4;
+    return std_list_deleter_voidPtr_insert(&result, list, &end, value);
+}
+
+Rel* std_vector_cInterfaceElementPtr_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+
+Rel* std_vector_PDAQuip_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00246540(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00246540 */
+
+/* merge_units: begin func_002465B0 */
+#pragma push /* merge_units */
+typedef struct B8P_2465B0 { float x, y; } B8P_2465B0;
+typedef struct B8R_2465B0 { float x, y, w, h; } B8R_2465B0;
+unsigned char PointInRect(B8P_2465B0* p, B8R_2465B0* r) {
+    unsigned char res = 0;
+    unsigned char iny = 0;
+    unsigned char inx = 0;
+    if (p->x >= r->x && p->x <= r->x + r->w) inx = 1;
+    if (inx && p->y >= r->y) iny = 1;
+    if (iny && p->y <= r->y + r->h) res = 1;
+    return res;
+}
+static inline void merge_flush_func_002465B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002465B0 */
+
+/* merge_units: begin func_00246640 */
+#pragma push /* merge_units */
+void Global_SetNVInterfaceTextColor(int r, int g, int b, float a); /* gsynth: defined below */
+extern void Global_SetNVInterfaceTextColor(int a, int b, int c, float d);
+
+
+/* Script native: sets the night-vision interface text colour. */
+int Script_SetNVInterfaceTextColor(ScriptArg* args)
+{
+    int a0[1];
+    int a1[1];
+    int a2[1];
+    int a3[1];
+    a3[0] = args[3].i;
+    a2[0] = args[2].i;
+    a1[0] = args[1].i;
+    a0[0] = args[0].i;
+    Global_SetNVInterfaceTextColor(*(int*)a0, *(int*)a1, *(int*)a2, *(float*)a3);
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00246640(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00246640 */
+
+/* merge_units: begin func_00246690 */
+#pragma push /* merge_units */
+extern float g_NvHudTextColour;
+extern float D_004F7D74;
+extern float D_004F7D78;
+extern float D_004F7D7C;
+
+/* Sets the night-vision interface text color from 0..255 components and an alpha. */
+void Global_SetNVInterfaceTextColor(int r, int g, int b, float a)
+{
+    D_004F7D7C = a;
+    g_NvHudTextColour = (float)r / 255.0f;
+    D_004F7D74 = (float)g / 255.0f;
+    D_004F7D78 = (float)b / 255.0f;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00246690(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00246690 */
+
+/* merge_units: begin func_002466F0 */
+#pragma push /* merge_units */
+void Global_SetInterfaceTextColor(int r, int g, int b, float a); /* gsynth: defined below */
+extern void Global_SetInterfaceTextColor(int item, int r, int g, float alpha);
+
+
+/* Script native: sets interface text color (item, r, g, alpha); returns 0. */
+int Script_SetInterfaceTextColor(ScriptArg* args)
+{
+    int a0[1];
+    int a1[1];
+    int a2[1];
+    int a3[1];
+    a3[0] = args[3].i;
+    a2[0] = args[2].i;
+    a1[0] = args[1].i;
+    a0[0] = args[0].i;
+    Global_SetInterfaceTextColor(*(int*)a0, *(int*)a1, *(int*)a2, *(float*)a3);
+    return 0;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002466F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002466F0 */
+
+/* merge_units: begin func_00246740 */
+#pragma push /* merge_units */
+extern float g_HudTextColour;
+extern float D_004F7D64;
+extern float D_004F7D68;
+extern float D_004F7D6C;
+
+/* Sets the interface text colour from 0-255 RGB and a float alpha. */
+void Global_SetInterfaceTextColor(int r, int g, int b, float a)
+{
+    D_004F7D6C = a;
+    g_HudTextColour = r / 255.0f;
+    D_004F7D64 = g / 255.0f;
+    D_004F7D68 = b / 255.0f;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_00246740(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00246740 */
+
+/* merge_units: begin func_002467A0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit: hud.cc. Functions are named by address
+ * until real names are known.
+ */
+
+
+#if 0 /* merge_units */
+extern unsigned char D_004F7D40;
+#endif /* merge_units */
+#define D_004F7D40 (*(unsigned char*)&D_004F7D40) /* merge_units */
+
+extern void Global_SetInfoBarFont(int font);
+
+/* Script native: SetInfoBarFont(font). */
+int Script_SetInfoBarFont(ScriptArg* args) {
+    Global_SetInfoBarFont((unsigned char)args[0].i);
+    return 0;
+}
+
+/* Sets the info bar font index (Global_SetInfoBarFont). */
+void Global_SetInfoBarFont(int font) {
+    D_004F7D40 = font;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004F7D40 /* merge_units */
+static inline void merge_flush_func_002467A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002467A0 */
+
+/* merge_units: begin func_002467D0 */
+#pragma push /* merge_units */
+typedef struct cNetTimerMsg { char pad[0x24]; float time; char sub[1]; } cNetTimerMsg;
+
+extern unsigned char* D_005061D0; /* network write cursor */
+extern void cNetMsg_PutString(void* sub);
+
+static inline void write16(int v)
+{
+    short s = v;
+    *D_005061D0++ = s;
+    *D_005061D0++ = s >> 8;
+}
+
+/* cNetTimerMsg virtual 4: writes the time (raw float bits) little-endian, then serializes the payload. */
+void cNetTimerMsg_Pack(cNetTimerMsg* self)
+{
+    float time = self->time;
+    int value = *(int*)&time;
+    write16((unsigned short)value);
+    write16(value >> 16);
+    cNetMsg_PutString(self->sub);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002467D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002467D0 */
+
+/* merge_units: begin func_002468A0 */
+#pragma push /* merge_units */
+extern int D_004F7DC8;
+
+int cNetTimerMsg_GetMsgId(void) {
+    return D_004F7DC8;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_002468A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002468A0 */
+
+/* merge_units: begin func_002468B0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "msg_clone.h"
+#if 0 /* merge_units */
+extern "C" char D_004A7210[];
+#endif /* merge_units */
+#define D_004A7210 ((char*)&D_004A7210) /* merge_units */
+
+extern "C" char D_004DC310[];
+extern "C" char D_004DCF10[];
+extern "C" char D_004DFD80[];
+struct Chars16 { char c[16]; };
+MSG_CLONE_BEGIN(cNetTimerMsg_Clone, 0x38, D_004A7210, 0x1FF)
+    p->vt = D_004DFD80;
+    F(int, 0x4) = S(int, 0x4);
+    F(int, 0x8) = S(int, 0x8);
+    F(int, 0xC) = S(int, 0xC);
+    F(int, 0x10) = S(int, 0x10);
+    F(int, 0x14) = S(int, 0x14);
+    F(int, 0x18) = S(int, 0x18);
+    F(int, 0x1C) = S(int, 0x1C);
+    F(char, 0x20) = S(char, 0x20);
+    p->vt = D_004DCF10;
+    p->vt = D_004DC310;
+    F(float, 0x24) = S(float, 0x24);
+    F(Chars16, 0x28) = S(Chars16, 0x28);
+MSG_CLONE_END
+#undef D_004A7210 /* merge_units */
+static inline void merge_flush_func_002468B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002468B0 */
+
+/* merge_units: begin func_002469F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vector_insert_fill_cnt.h"
+#define VIFC_ASSIGN(d, s) ((d)->a.m0 = (s)->a.m0, (d)->a.m1 = (s)->a.m1, (d)->a.m2 = (s)->a.m2)
+#define VIFC_COPY(d, s) ((d)->c.m0 = (s)->c.m0)
+struct B33_002469F0 { char a[33]; };
+struct B16_002469F0 { char a[16]; };
+union E_002469F0 { struct { B33_002469F0 m0; } c; struct { unsigned char m0; B16_002469F0 m1; B16_002469F0 m2; } a; };
+static char D_004A7450[] = "vector::insert length error\n";
+DEFINE_VECTOR_INSERT_FILL_CNT(std_vector_imp_PDAQuip_insert, E_002469F0, 0x2E8BA2, 0x1745D1, D_004A7450, D_004A74F8, 0x5C, std_swap_vectordeleterR_vectordeleterR_22, void std_vector_deleter_PDAQuip_dtor(std_vector_imp_PDAQuip_insert_V* v, int flags);, std_vector_deleter_PDAQuip_dtor(&tmp, -1), VIFC_ASSIGN, VIFC_COPY)
+static inline void merge_flush_func_002469F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002469F0 */

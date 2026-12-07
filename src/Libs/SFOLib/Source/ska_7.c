@@ -1,13 +1,33 @@
 /*
- * Libs/SFOLib/Source/ska: 17 files, 003AF2D0-003B0CB0
+ * Libs/SFOLib/Source/ska: 25 files, 003AECE0-003AF2D0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003AF2D0 */
+/* merge_units: begin func_003AECE0 */
+#pragma push /* merge_units */
+#include "types.h"
+
+typedef struct RootElem_3AECE0 { char d[0x180]; } RootElem_3AECE0;
+typedef struct RootColl_3AECE0 { int pad0; int count; RootElem_3AECE0* data; unsigned char flag; } RootColl_3AECE0;
+typedef struct Tag_3AECE0 { signed char c; } Tag_3AECE0;
+extern void std_vector_imp_cSkaAnimAnchorListEntry_do_assign(RootColl_3AECE0* self, RootElem_3AECE0* first, RootElem_3AECE0* last, Tag_3AECE0 tag);
+RootColl_3AECE0* cArray_cSkaAnimAnchorListEntry_opAssign(RootColl_3AECE0* self, RootColl_3AECE0* o) {
+    if (self != o) {
+        Tag_3AECE0 tag;
+        std_vector_imp_cSkaAnimAnchorListEntry_do_assign(self, o->data, o->data + o->count, tag);
+    }
+    self->flag = o->flag;
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003AECE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AECE0 */
+
+/* merge_units: begin func_003AED40 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "types.h"
 #pragma always_inline on
 #pragma inline_depth(8)
 /* lq/sq copies as GCC-style volatile asm; unused xx locals reproduce retail's dead addius (they survive only after an earlier GCC asm) */
@@ -18,7 +38,13 @@ struct V {
     V& operator=(const V& o) { void* xx = this; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q) : "r"(this), "r"(&o) : "memory"); return *this; }
 } __attribute__((aligned(16)));
 struct Plc;
+#if 0 /* merge_units */
 extern "C" void cQuatVec_ctor_cQuatVecR(Plc* d, const Plc* s);
+#endif /* merge_units */
+extern "C" void cQuatVec_ctor_cQuatVecR(void*, void*); /* merge_units */
+namespace mu_func_003AED40 { extern "C" void cQuatVec_ctor_cQuatVecR(Plc* d, const Plc* s); } /* merge_units */
+#define cQuatVec_ctor_cQuatVecR mu_func_003AED40::cQuatVec_ctor_cQuatVecR /* merge_units */
+
 struct Plc { V rot; V pos; Plc() {} Plc(const Plc& o) { cQuatVec_ctor_cQuatVecR(this, &o); void* xx = this; } };
 extern "C" {
 extern signed char D_004E1D80;
@@ -26,7 +52,13 @@ extern Plc D_00497F00;
 void cQuaternion_GetIdentity(V* q);
 void cVector_Get0001(V* v);
 void cQuatVec_ctor_cQuaternionR_cVectorR(Plc* p, V* q, V* v);
+#if 0 /* merge_units */
 void std_vector_cSkaAnimAnchorListEntry_ctor(void* self);
+#endif /* merge_units */
+Rel* std_vector_cSkaAnimAnchorListEntry_ctor(Rel* r); /* merge_units */
+namespace mu_func_003AED40 { extern "C" void std_vector_cSkaAnimAnchorListEntry_ctor(void* self); } /* merge_units */
+#define std_vector_cSkaAnimAnchorListEntry_ctor mu_func_003AED40::std_vector_cSkaAnimAnchorListEntry_ctor /* merge_units */
+
 }
 static inline Plc Ident()
 {
@@ -39,9 +71,401 @@ static inline Plc Ident()
     }
     return D_00497F00;
 }
-struct S { char pad0[0xC]; unsigned char bC; Plc p10; Plc p30; };
-extern "C" S* cSkaAnimAnchorList_ctor_void(S* s);
-S* cSkaAnimAnchorList_ctor_void(S* s)
+struct Wd { int value; };
+extern "C" {
+#if 0 /* merge_units */
+Wd* cString4_ctor(Wd* dst, Wd* src);
+#endif /* merge_units */
+Word* cString4_ctor(Word* dst, Word* src); /* merge_units */
+namespace mu_func_003AED40 { extern "C" Wd* cString4_ctor(Wd* dst, Wd* src); } /* merge_units */
+#define cString4_ctor mu_func_003AED40::cString4_ctor /* merge_units */
+
+#if 0 /* merge_units */
+void* std_vector_deleter_cString4_data(void* self);
+#endif /* merge_units */
+void* std_vector_deleter_cString4_data(char* self); /* merge_units */
+namespace mu_func_003AED40 { extern "C" void* std_vector_deleter_cString4_data(void* self); } /* merge_units */
+#define std_vector_deleter_cString4_data mu_func_003AED40::std_vector_deleter_cString4_data /* merge_units */
+
+#if 0 /* merge_units */
+int std_vector_cSkaAnimAnchorListEntry_reserve(void* a0, int a1);
+#endif /* merge_units */
+int std_vector_cSkaAnimAnchorListEntry_reserve(int a0, int a1); /* merge_units */
+namespace mu_func_003AED40 { extern "C" int std_vector_cSkaAnimAnchorListEntry_reserve(void* a0, int a1); } /* merge_units */
+#define std_vector_cSkaAnimAnchorListEntry_reserve mu_func_003AED40::std_vector_cSkaAnimAnchorListEntry_reserve /* merge_units */
+
+int cArrayCapacity_Int(int* n);
+#if 0 /* merge_units */
+void cSkaAnimAnchor_ctor(void* p);
+#endif /* merge_units */
+struct AnimRoot; /* merge_units */
+AnimRoot* cSkaAnimAnchor_ctor(AnimRoot* self); /* merge_units */
+namespace mu_func_003AED40 { extern "C" void cSkaAnimAnchor_ctor(void* p); } /* merge_units */
+#define cSkaAnimAnchor_ctor mu_func_003AED40::cSkaAnimAnchor_ctor /* merge_units */
+
+
+
+struct Elem;
+void std_vector_imp_cSkaAnimAnchorListEntry_insert(void* self, void* pos, int n, const Elem& v);
+void* cSkaAnimAnchor_dtor(void* self, short flags);
+}
+/* cSkaAnimAnchorList_ctor_cArrayR: Elem dtor uses the weak .dtors_drop idiom (include/alloc_guard.h); "Elem* t = this" keeps the element address in s0; iterators default-constructed then assigned give retail's temp+copy stack slots */
+struct It {
+    Wd* p;
+    It() {}
+    It(Wd* q) : p(q) {}
+    bool operator==(const It& o) const { Wd* b = o.p; Wd* a = p; return a == b; }
+    bool operator!=(const It& o) const { return !(*this == o); }
+    void operator++() { p++; }
+};
+struct WVec {
+    int x0; int size; Wd* data;
+    It begin() { return It(*(Wd**)std_vector_deleter_cString4_data(this)); }
+    It end() { return It(*(Wd**)std_vector_deleter_cString4_data(this) + size); }
+};
+#pragma define_section ELEM_DTOR ".dtors_drop" far_absolute RX
+struct Elem { Wd w; char pad[0xC]; char root[0x170]; Elem(Wd& x) { Elem* t = this; cString4_ctor(&t->w, &x); cSkaAnimAnchor_ctor(t->root); } __declspec(weak) __declspec(ELEM_DTOR) ~Elem() { cSkaAnimAnchor_dtor(root, -1); } } __attribute__((aligned(16)));
+struct S { int x0; int size; char* data; unsigned char bC; Plc p10; Plc p30; };
+extern "C" S* cSkaAnimAnchorList_ctor_cArrayR(S* s, WVec* src);
+S* cSkaAnimAnchorList_ctor_cArrayR(S* s, WVec* src)
+{
+    It it; It e;
+    int n = src->size;
+    std_vector_cSkaAnimAnchorListEntry_ctor(s);
+    std_vector_cSkaAnimAnchorListEntry_reserve(s, cArrayCapacity_Int(&n));
+    s->bC = 1;
+    s->p10 = Ident();
+    s->p30 = Ident();
+    it = src->begin();
+    e = src->end();
+    while (it != e) {
+        std_vector_imp_cSkaAnimAnchorListEntry_insert(s, s->data + s->size * 0x180, 1, Elem(*it.p));
+        ++it;
+    }
+    return s;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cQuatVec_ctor_cQuatVecR /* merge_units */
+#undef std_vector_cSkaAnimAnchorListEntry_ctor /* merge_units */
+#undef cString4_ctor /* merge_units */
+#undef std_vector_deleter_cString4_data /* merge_units */
+#undef std_vector_cSkaAnimAnchorListEntry_reserve /* merge_units */
+#undef cSkaAnimAnchor_ctor /* merge_units */
+static inline void merge_flush_func_003AED40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AED40 */
+
+/* merge_units: begin func_003AEF50 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct V_003AEF50 {
+    float x, y, z, w;
+    V_003AEF50() {}
+    V_003AEF50(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    V_003AEF50(const V_003AEF50& o) { void* xx = this; __int128 q; __asm__ ("lq %0, 0x0(%1)" : "=r"(q) : "r"(&o)); __asm__ volatile("sq %0, 0x0(%1)" : : "r"(q), "r"(this) : "memory"); }
+    V_003AEF50& operator=(const V_003AEF50& o) { void* xx = this; /* dead on purpose: retail keeps this addiu */ __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(this), "r"(&o) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+struct W {
+    float x, y, z, w;
+    W() {}
+    W& operator=(const V_003AEF50& o) { __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(this), "r"(&o) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+extern "C" signed char D_004E1D88;
+extern "C" V_003AEF50 D_004E1D90;
+static inline const V_003AEF50& GetZero() {
+    if (!D_004E1D88) {
+        D_004E1D90.x = 0.0f;
+        D_004E1D88 = 1;
+        D_004E1D90.y = 0.0f;
+        D_004E1D90.z = 0.0f;
+        D_004E1D90.w = 0.0f;
+    }
+    return D_004E1D90;
+}
+static inline V_003AEF50 Zero() { V_003AEF50 r; __asm__ volatile("sq $0, 0x0(%0)" : : "r"(&r) : "memory"); return r; }
+struct Base { char pad[0xA4]; } __attribute__((aligned(16)));
+static inline void Fill(W* a, const V_003AEF50& z) { for (int i = 0; i <= 3; i++) a[i] = z; }
+struct AnimRoot {
+    char base[0xD0];
+    float d0;
+    V_003AEF50 vE0;
+    V_003AEF50 vF0;
+    float f100;
+    W m110[4];
+    int pad150[4];
+    int f160;
+    int f164;
+};
+#if 0 /* merge_units */
+extern "C" Base* cSkaAnimAnchor_TreeNodeData_ctor_void(Base* b);
+#endif /* merge_units */
+struct AnimRootBase; /* merge_units */
+extern "C" AnimRootBase* cSkaAnimAnchor_TreeNodeData_ctor_void(AnimRootBase* self); /* merge_units */
+namespace mu_func_003AEF50 { extern "C" Base* cSkaAnimAnchor_TreeNodeData_ctor_void(Base* b); } /* merge_units */
+#define cSkaAnimAnchor_TreeNodeData_ctor_void mu_func_003AEF50::cSkaAnimAnchor_TreeNodeData_ctor_void /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void cTreeNode_cSkaAnimAnchor_TreeNodeData_ctor(AnimRoot* d, Base* s);
+#endif /* merge_units */
+struct AnimRoot_003AF0C0; /* merge_units */
+extern "C" AnimRoot_003AF0C0* cTreeNode_cSkaAnimAnchor_TreeNodeData_ctor(AnimRoot_003AF0C0* dst, AnimRoot_003AF0C0* src); /* merge_units */
+namespace mu_func_003AEF50 { extern "C" void cTreeNode_cSkaAnimAnchor_TreeNodeData_ctor(AnimRoot* d, Base* s); } /* merge_units */
+#define cTreeNode_cSkaAnimAnchor_TreeNodeData_ctor mu_func_003AEF50::cTreeNode_cSkaAnimAnchor_TreeNodeData_ctor /* merge_units */
+
+
+static inline void InitB(AnimRoot* self) { Base t; cTreeNode_cSkaAnimAnchor_TreeNodeData_ctor(self, cSkaAnimAnchor_TreeNodeData_ctor_void(&t)); }
+static inline void InitB2(AnimRoot* self) { InitB(self); }
+extern "C" AnimRoot* cSkaAnimAnchor_ctor(AnimRoot* self)
+{
+    InitB2(self);
+    self->d0 = 0.0f;
+    V_003AEF50 vt = Zero();
+    self->vE0 = vt;
+    self->vF0 = GetZero();
+    self->f100 = 0.0f;
+    {
+        const V_003AEF50& z = GetZero();
+        { W* p = self->m110; do { ++p; } while (p != self->m110 + 4); }
+        Fill(self->m110, z);
+    }
+    self->f160 = 0;
+    self->f164 = 0;
+    return self;
+}
+#undef cSkaAnimAnchor_TreeNodeData_ctor_void /* merge_units */
+#undef cTreeNode_cSkaAnimAnchor_TreeNodeData_ctor /* merge_units */
+static inline void merge_flush_func_003AEF50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AEF50 */
+
+/* merge_units: begin func_003AF0C0 */
+#pragma push /* merge_units */
+#include "ska_types.h"
+
+#if 0 /* merge_units */
+SkaDirtyFlags* cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(SkaDirtyFlags* dst, SkaDirtyFlags* src); /* gsynth: defined below */
+#endif /* merge_units */
+SkaDirtyFlags * cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(); /* merge_units */
+
+
+#if 0 /* merge_units */
+Rel* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(Rel* r); /* gsynth: defined below */
+#endif /* merge_units */
+Rel * std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(); /* merge_units */
+
+
+
+typedef struct AnimRegion { char b[0x50]; } AnimRegion;
+typedef struct AnimDirty { char b[0x10]; } AnimDirty;
+typedef struct AnimRelations { char b[0xC]; unsigned char valid; } AnimRelations;
+typedef struct AnimRoot_003AF0C0 {
+    AnimRegion a;
+    AnimRegion b;
+    AnimDirty dirty;
+    int unkB0;
+    AnimRelations rel;
+} AnimRoot_003AF0C0;
+#if 0 /* merge_units */
+extern void cSkaAnimAnchor_TreeNodeData_tData_ctor(AnimRegion* dst, AnimRegion* src);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct T5; /* merge_units */
+#pragma pop /* merge_units */
+struct T5* cSkaAnimAnchor_TreeNodeData_tData_ctor(struct T5* t, const struct T5* s); /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(AnimDirty* dst, AnimDirty* src);
+#endif /* merge_units */
+SkaDirtyFlags * cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(); /* merge_units */
+
+
+
+
+#if 0 /* merge_units */
+extern void std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(AnimRelations* rel);
+#endif /* merge_units */
+Rel * std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(); /* merge_units */
+
+
+
+
+
+/* Copies an animation root: both regions and the dirty flags; resets the relations. */
+AnimRoot_003AF0C0* cTreeNode_cSkaAnimAnchor_TreeNodeData_ctor(AnimRoot_003AF0C0* dst, AnimRoot_003AF0C0* src)
+{ extern void cSkaAnimAnchor_TreeNodeData_tData_ctor(AnimRegion* dst, AnimRegion* src); /* merge_units */
+    AnimRelations* rel;
+    cSkaAnimAnchor_TreeNodeData_tData_ctor(&dst->a, &src->a);
+    cSkaAnimAnchor_TreeNodeData_tData_ctor(&dst->b, &src->b);
+    cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(&dst->dirty, &src->dirty);
+    rel = &dst->rel;
+    dst->unkB0 = 0;
+    std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(rel);
+    rel->valid = 1;
+    return dst;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003AF0C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AF0C0 */
+
+/* merge_units: begin func_003AF130 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Part of ska.cc (skeletal animation).
+ */
+
+
+Rel* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+
+SkaDirtyFlags* cSkaAnimAnchor_TreeNodeData_tNeedsUpdate_ctor(SkaDirtyFlags* dst, SkaDirtyFlags* src) {
+    dst->f0 = src->f0;
+    dst->f1 = src->f1;
+    dst->f2 = src->f2;
+    return dst;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003AF130(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AF130 */
+
+/* merge_units: begin func_003AF170 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+/* lq/sq quad copy written as GCC-style volatile asm; the unused `xx` reproduces retail's dead addiu */
+struct V_003AF170 { float x, y, z, w; V_003AF170& operator=(const V_003AF170& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); void* xx = this; return *this; } } __attribute__((aligned(16)));
+struct H0 { V_003AF170 m0; V_003AF170 m1; };
+struct H2 { V_003AF170 m0; V_003AF170 m1; };
+struct T5 { H0 m0; V_003AF170 m1; H2 m2; };
+extern "C" T5* cSkaAnimAnchor_TreeNodeData_tData_ctor(T5* t, const T5* s);
+T5* cSkaAnimAnchor_TreeNodeData_tData_ctor(T5* t, const T5* s) {
+    *t = *s;
+    return t;
+}
+static inline void merge_flush_func_003AF170(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AF170 */
+
+/* merge_units: begin func_003AF1D0 */
+#pragma push /* merge_units */
+/* 32-byte temporary transform/curve value. */
+typedef struct Temp32 {
+    Q a;
+    Q b;
+} Temp32;
+
+typedef struct AnimRootBase {
+    char channel0[0x20];
+    char ref20[0x10];
+    char channel30[0x20];
+    char channel50[0x20];
+    char ref70[0x10];
+    char channel80[0x20];
+    unsigned char flagA0;
+    unsigned char flagA1;
+    unsigned char flagA2;
+} AnimRootBase;
+
+extern void cQuatVec_GetUnit(Temp32* t);
+#if 0 /* merge_units */
+extern void cQuatVec_ctor_cQuatVecR(void* channel, Temp32* t);
+#endif /* merge_units */
+
+extern void* cVector_GetZero(void);
+extern void cVector_ctor_cVectorR(void* dst, void* src);
+
+/* Constructs the base part of an animation root: four channels, two default refs, flags cleared. */
+AnimRootBase* cSkaAnimAnchor_TreeNodeData_ctor_void(AnimRootBase* self) { extern void cQuatVec_ctor_cQuatVecR(void* channel, Temp32* t); /* merge_units */
+    Temp32 t1;
+    Temp32 t2;
+    Temp32 t3;
+    Temp32 t4;
+    cQuatVec_GetUnit(&t1);
+    cQuatVec_ctor_cQuatVecR(self->channel0, &t1);
+    cVector_ctor_cVectorR(self->ref20, cVector_GetZero());
+    cQuatVec_GetUnit(&t2);
+    cQuatVec_ctor_cQuatVecR(self->channel30, &t2);
+    cQuatVec_GetUnit(&t3);
+    cQuatVec_ctor_cQuatVecR(self->channel50, &t3);
+    cVector_ctor_cVectorR(self->ref70, cVector_GetZero());
+    cQuatVec_GetUnit(&t4);
+    cQuatVec_ctor_cQuatVecR(self->channel80, &t4);
+    self->flagA0 = 0;
+    self->flagA1 = 0;
+    self->flagA2 = 0;
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003AF1D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AF1D0 */
+
+/* merge_units: begin func_003AF280 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Part of ska.cc (skeletal animation).
+ */
+
+
+extern int std_vector_imp_cSkaAnimAnchorListEntry_reserve(int, int);
+
+Word* cString4_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void* std_vector_deleter_cString4_data(char* self) {
+    return self + 8;
+}
+
+int std_vector_cSkaAnimAnchorListEntry_reserve(int a0, int a1) {
+    return std_vector_imp_cSkaAnimAnchorListEntry_reserve(a0, a1);
+}
+
+Rel* std_vector_cSkaAnimAnchorListEntry_ctor(Rel* r) {
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+    return r;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003AF280(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AF280 */
+
+/* merge_units: begin func_003AF2D0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma always_inline on
+#pragma inline_depth(8)
+
+struct Plc;
+#if 0 /* merge_units */
+extern "C" void cQuatVec_ctor_cQuatVecR(Plc* d, const Plc* s);
+#endif /* merge_units */
+namespace mu_func_003AF2D0 { extern "C" void cQuatVec_ctor_cQuatVecR(Plc* d, const Plc* s); } /* merge_units */
+#define cQuatVec_ctor_cQuatVecR mu_func_003AF2D0::cQuatVec_ctor_cQuatVecR /* merge_units */
+
+extern "C" {
+#if 0 /* merge_units */
+void std_vector_cSkaAnimAnchorListEntry_ctor(void* self);
+#endif /* merge_units */
+namespace mu_func_003AF2D0 { extern "C" void std_vector_cSkaAnimAnchorListEntry_ctor(void* self); } /* merge_units */
+#define std_vector_cSkaAnimAnchorListEntry_ctor mu_func_003AF2D0::std_vector_cSkaAnimAnchorListEntry_ctor /* merge_units */
+
+}
+struct S_003AF2D0 { char pad0[0xC]; unsigned char bC; Plc p10; Plc p30; };
+extern "C" S_003AF2D0* cSkaAnimAnchorList_ctor_void(S_003AF2D0* s);
+S_003AF2D0* cSkaAnimAnchorList_ctor_void(S_003AF2D0* s)
 {
     std_vector_cSkaAnimAnchorListEntry_ctor(s);
     s->bC = 1;
@@ -49,6 +473,8 @@ S* cSkaAnimAnchorList_ctor_void(S* s)
     s->p30 = Ident();
     return s;
 }
+#undef cQuatVec_ctor_cQuatVecR /* merge_units */
+#undef std_vector_cSkaAnimAnchorListEntry_ctor /* merge_units */
 static inline void merge_flush_func_003AF2D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AF2D0 */
@@ -371,22 +797,23 @@ namespace mu_func_003AFCB0 { extern "C" Child* cSkaParams_GetTransPlayback(Ctx* 
 #define cSkaParams_GetTransPlayback mu_func_003AFCB0::cSkaParams_GetTransPlayback /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int cSkaParams_GetSwitchCurrGoalState(Ctx* c, int i);
 #endif /* merge_units */
-struct SkaPairTableOwner; /* merge_units */
 int cSkaParams_GetSwitchCurrGoalState(SkaPairTableOwner* owner, int i); /* merge_units */
 namespace mu_func_003AFCB0 { extern "C" int cSkaParams_GetSwitchCurrGoalState(Ctx* c, int i); } /* merge_units */
 #define cSkaParams_GetSwitchCurrGoalState mu_func_003AFCB0::cSkaParams_GetSwitchCurrGoalState /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void* cArray_cSkaSwitchItem_opIndex(void* v, int i);
 #endif /* merge_units */
-struct SkaVec; /* merge_units */
 char* cArray_cSkaSwitchItem_opIndex(SkaVec* v, int i); /* merge_units */
 namespace mu_func_003AFCB0 { extern "C" void* cArray_cSkaSwitchItem_opIndex(void* v, int i); } /* merge_units */
 #define cArray_cSkaSwitchItem_opIndex mu_func_003AFCB0::cArray_cSkaSwitchItem_opIndex /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -397,15 +824,14 @@ namespace mu_func_003AFCB0 { extern "C" EvNode* cSkaSwitchItem_WhatToPlay(void* 
 #define cSkaSwitchItem_WhatToPlay mu_func_003AFCB0::cSkaSwitchItem_WhatToPlay /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void* cSkaSwitch_GetSwitchValue(Sel* s, Ctx* c);
 #endif /* merge_units */
-struct SkaPair; /* merge_units */
-struct SkaPairIndex; /* merge_units */
-struct SkaPairTableOwner; /* merge_units */
 SkaPair* cSkaSwitch_GetSwitchValue(SkaPairIndex* idx, SkaPairTableOwner* owner); /* merge_units */
 namespace mu_func_003AFCB0 { extern "C" void* cSkaSwitch_GetSwitchValue(Sel* s, Ctx* c); } /* merge_units */
 #define cSkaSwitch_GetSwitchValue mu_func_003AFCB0::cSkaSwitch_GetSwitchValue /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -416,12 +842,14 @@ namespace mu_func_003AFCB0 { extern "C" int cSkaSwitchValue_NextGoalState(void* 
 #define cSkaSwitchValue_NextGoalState mu_func_003AFCB0::cSkaSwitchValue_NextGoalState /* merge_units */
 
 
+
 #if 0 /* merge_units */
 int cSkaSwitchValue_CurrGoalState(void* p);
 #endif /* merge_units */
 int cSkaSwitchValue_CurrGoalState(char* self); /* merge_units */
 namespace mu_func_003AFCB0 { extern "C" int cSkaSwitchValue_CurrGoalState(void* p); } /* merge_units */
 #define cSkaSwitchValue_CurrGoalState mu_func_003AFCB0::cSkaSwitchValue_CurrGoalState /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -433,12 +861,14 @@ namespace mu_func_003AFCB0 { extern "C" int cSkaSwitch_GetTransPlayback(Sel* s, 
 #define cSkaSwitch_GetTransPlayback mu_func_003AFCB0::cSkaSwitch_GetTransPlayback /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void* cSkaParams_StartTransPlayback(Ctx* c, int a, int b, Sel* s);
 #endif /* merge_units */
 AnimTrans_f3* cSkaParams_StartTransPlayback(AnimSel_f3* sel, int a, int b, int target); /* merge_units */
 namespace mu_func_003AFCB0 { extern "C" void* cSkaParams_StartTransPlayback(Ctx* c, int a, int b, Sel* s); } /* merge_units */
 #define cSkaParams_StartTransPlayback mu_func_003AFCB0::cSkaParams_StartTransPlayback /* merge_units */
+
 
 
 
@@ -491,6 +921,7 @@ extern void std_list_cSkaTransPlaybackPtr_push_back(int* list, AnimTrans_f3** it
 int std_list_cSkaTransPlaybackPtr_push_back(); /* merge_units */
 
 
+
 static inline void* AllocL_f3(int size, char* file, int line)
 {
     void* p;
@@ -530,13 +961,6 @@ static inline void merge_flush_func_003AFF10(void) {} /* merge_units */
 
 /* merge_units: begin func_003B0020 */
 #pragma push /* merge_units */
-/*
- * Matched functions (byte-identical with the retail executable).
- * Part of ska.cc (skeletal animation).
- */
-
-#include "ska_types.h"
-
 extern int std_list_deleter_voidPtr_insert(int* result, List* list, void** pos, int value);
 
 /* Append value at the end of the list (insert before the sentinel at +4). */
@@ -573,6 +997,7 @@ int cSkaTransPlayback_CheckId(int entry, void* key);
 int cSkaTransPlayback_CheckId(Word* w, int value); /* merge_units */
 namespace mu_func_003B0050 { extern "C" int cSkaTransPlayback_CheckId(int entry, void* key); } /* merge_units */
 #define cSkaTransPlayback_CheckId mu_func_003B0050::cSkaTransPlayback_CheckId /* merge_units */
+
 
 
 
@@ -676,13 +1101,13 @@ static inline void merge_flush_func_003B01C0(void) {} /* merge_units */
 #pragma inline_depth(8)
 struct Item { void* what; float start; float end; };
 struct Wrap { Item* p; };
-struct It {
+struct It_003B0280 {
     Wrap m;
-    It(Item* e) { m.p = e; }
-    It(const It& o) { m.p = o.m.p; } It(const Wrap& w) : m(w) {} 
+    It_003B0280(Item* e) { m.p = e; }
+    It_003B0280(const It_003B0280& o) { m.p = o.m.p; } It_003B0280(const Wrap& w) : m(w) {} 
     Item* operator->() const { return &*m.p; }
-    bool operator==(const It& o) const { return m.p == o.m.p; }
-    bool operator!=(const It& o) const { return !(m.p == o.m.p); }
+    bool operator==(const It_003B0280& o) const { return m.p == o.m.p; }
+    bool operator!=(const It_003B0280& o) const { return !(m.p == o.m.p); }
     void Inc() { m.p++; }
 };
 struct SwItem { void* what; char pad[16]; };
@@ -696,11 +1121,12 @@ extern "C" void* std_vector_deleter_cSkaBlendSequenceItem_data_void_2(void*); /*
 namespace mu_func_003B0280 { extern "C" Item** std_vector_deleter_cSkaBlendSequenceItem_data_void_2(const void* v); } /* merge_units */
 #define std_vector_deleter_cSkaBlendSequenceItem_data_void_2 mu_func_003B0280::std_vector_deleter_cSkaBlendSequenceItem_data_void_2 /* merge_units */
 
+
 static inline float MinF(float a, float b) { float r = 0.0f; asm { min.s r, a, b } return r; }
 static inline float Clamp01(float x) { float r; float hi; int t; asm { lui t, 0x3F80; mtc1 zero, r; mtc1 t, hi; max.s r, x, r; min.s r, r, hi } return r; }
 // hi is read from v1, loaded by a separate asm at the start of the block
 static inline float Clamp01W(float x) { float r; asm { mtc1 zero, r; mtc1 v1, f4; max.s r, x, r; min.s r, r, f4 } return r; }
-static inline It End(const Blend* b) { return It(*std_vector_deleter_cSkaBlendSequenceItem_data_void_2(b) + b->n); }
+static inline It_003B0280 End(const Blend* b) { return It_003B0280(*std_vector_deleter_cSkaBlendSequenceItem_data_void_2(b) + b->n); }
 
 static inline void* What(TP* s, int st) { return s->sw->items[st].what; }
 extern "C" void cSkaTransPlayback_UpdateWhatToPlay(TP* self, const Blend* trans, float duration)
@@ -710,12 +1136,12 @@ extern "C" void cSkaTransPlayback_UpdateWhatToPlay(TP* self, const Blend* trans,
     int listSize = trans->n;
     play0 = What(self, self->cur);
     play1 = What(self, self->nxt);
-    It end = End(trans);
-    It prev = end;
-    It next = listSize > 0 ? It(trans->first) : end;
+    It_003B0280 end = End(trans);
+    It_003B0280 prev = end;
+    It_003B0280 next = listSize > 0 ? It_003B0280(trans->first) : end;
     float prevEnd = 0.0f;
     for (int i = 0; i < listSize + 1; i++) {
-        if (i == listSize) next = It(end.m);
+        if (i == listSize) next = It_003B0280(end.m);
         bool notEnd = next != end;
         float nextStart = notEnd ? next->start : 1.0f;
         if (tn <= nextStart) {
@@ -773,16 +1199,19 @@ void* cArray_cSkaSwitchItem_opIndex(void* v, int i);
 
 
 
+
 #if 0 /* merge_units */
 TElem* cSkaSwitchItem_GetTrans(void* t, int i);
 #endif /* merge_units */
 char * cSkaSwitchItem_GetTrans(); /* merge_units */
 #define cSkaSwitchItem_GetTrans(...) ((TElem *)cSkaSwitchItem_GetTrans(__VA_ARGS__)) /* merge_units */
 
+
 #if 0 /* merge_units */
 float cSkaParams_GetSliderValue(TCtx* c, int i);
 #endif /* merge_units */
 float cSkaParams_GetSliderValue(void*, int); /* merge_units */
+
 
 #if 0 /* merge_units */
 void* cSkaParams_GetSwitchValue(TCtx* c, int i);
@@ -790,15 +1219,18 @@ void* cSkaParams_GetSwitchValue(TCtx* c, int i);
 SkaPair * cSkaParams_GetSwitchValue(); /* merge_units */
 #define cSkaParams_GetSwitchValue(...) ((void *)cSkaParams_GetSwitchValue(__VA_ARGS__)) /* merge_units */
 
+
 #if 0 /* merge_units */
 int cSkaSwitchValue_CurrGoalState(void* p);
 #endif /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 void cSkaTransPlayback_UpdateWhatToPlay(TTrans* t, TElem* e, float w);
 #endif /* merge_units */
+
 
 
 
@@ -903,11 +1335,11 @@ struct EvNode_003B0760 {
     virtual void v0();
     virtual void Eval(float t, const V_003B0760* q, Ctx* c);
 };
-struct Elem { EvNode_003B0760* node; float start; float fade; };
+struct Elem_003B0760 { EvNode_003B0760* node; float start; float fade; };
 struct Sel_003B0760 { char pad0[0x10]; V_003B0760 rot; int idx; char vec[4]; unsigned int n; char pad2C[8]; unsigned char smooth; };
 /* child-array iterator: Begin2 returns a named copy (temp slot 0xA4); operator= copies the 4-byte object through an FPR as retail does */
-struct It_003B0760 { Elem* p; It_003B0760(Elem* e) : p(e) {} It_003B0760(const It_003B0760& o) : p(o.p) {} void Inc() { p++; } Elem* operator->() const { return p; } It_003B0760& operator=(const It_003B0760& o) { const It_003B0760* s = &o; It_003B0760* d = this; *(float*)d = *(const float*)s; return *this; } };
-static inline It_003B0760 Begin2(Elem** d) { It_003B0760 r(*d); return r; }
+struct It_003B0760 { Elem_003B0760* p; It_003B0760(Elem_003B0760* e) : p(e) {} It_003B0760(const It_003B0760& o) : p(o.p) {} void Inc() { p++; } Elem_003B0760* operator->() const { return p; } It_003B0760& operator=(const It_003B0760& o) { const It_003B0760* s = &o; It_003B0760* d = this; *(float*)d = *(const float*)s; return *this; } };
+static inline It_003B0760 Begin2(Elem_003B0760** d) { It_003B0760 r(*d); return r; }
 
 static inline float MinF_003B0760(float a, float b) { float r = 0.0f; __asm__ volatile("min.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 
@@ -933,11 +1365,13 @@ float cSkaParams_GetSliderValue(Ctx* c, int i);
 namespace mu_func_003B0760 { extern "C" float cSkaParams_GetSliderValue(Ctx* c, int i); } /* merge_units */
 #define cSkaParams_GetSliderValue mu_func_003B0760::cSkaParams_GetSliderValue /* merge_units */
 
+
 #if 0 /* merge_units */
-Elem** std_vector_deleter_cSkaBlendSequenceItem_data_void_2(void* v);
+Elem_003B0760** std_vector_deleter_cSkaBlendSequenceItem_data_void_2(void* v);
 #endif /* merge_units */
-namespace mu_func_003B0760 { extern "C" Elem** std_vector_deleter_cSkaBlendSequenceItem_data_void_2(void* v); } /* merge_units */
+namespace mu_func_003B0760 { extern "C" Elem_003B0760** std_vector_deleter_cSkaBlendSequenceItem_data_void_2(void* v); } /* merge_units */
 #define std_vector_deleter_cSkaBlendSequenceItem_data_void_2 mu_func_003B0760::std_vector_deleter_cSkaBlendSequenceItem_data_void_2 /* merge_units */
+
 
 void cSkaSlider_UpdateNodes(Sel_003B0760* self, float t, const V_003B0760* q, Ctx* ctx);
 }
@@ -1023,12 +1457,14 @@ void cSkaPlaybackList_Add(float weight, AnimGroup* g, Clip* clip, int id); /* me
 namespace mu_func_003B0A50 { extern "C" void cSkaPlaybackList_Add(void* g, AnimContribution* c, int id, float w); } /* merge_units */
 #define cSkaPlaybackList_Add mu_func_003B0A50::cSkaPlaybackList_Add /* merge_units */
 
+
 #if 0 /* merge_units */
 void cSkaPlaybackItem_dtor(AnimContribution* c, int f);
 #endif /* merge_units */
 void* cSkaPlaybackItem_dtor(void* self, short deleteFlag); /* merge_units */
 namespace mu_func_003B0A50 { extern "C" void cSkaPlaybackItem_dtor(AnimContribution* c, int f); } /* merge_units */
 #define cSkaPlaybackItem_dtor mu_func_003B0A50::cSkaPlaybackItem_dtor /* merge_units */
+
 
 }
 static inline void Submit(Sel_003B0A50* self, const V_003B0A50* r, char* ctx, float w)
@@ -1127,6 +1563,7 @@ void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 namespace mu_func_003B0D00 { extern "C" void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); } /* merge_units */
 #define cMemMan_Allocate mu_func_003B0D00::cMemMan_Allocate /* merge_units */
 
+
 extern char D_004BCFE8[];
 extern char D_004BCFF0[];
 #if 0 /* merge_units */
@@ -1134,6 +1571,7 @@ Raw std_list_deleter_voidPtr_begin_void(AnimGroup* g);
 #endif /* merge_units */
 namespace mu_func_003B0D00 { extern "C" Raw std_list_deleter_voidPtr_begin_void(AnimGroup* g); } /* merge_units */
 #define std_list_deleter_voidPtr_begin_void mu_func_003B0D00::std_list_deleter_voidPtr_begin_void /* merge_units */
+
 
 void std_list_cSkaPlaybackGroupPtr_generic_iterator_ctor(LIt* out, const Raw& r);
 Raw std_list_cSkaPlaybackGroupPtr_end(AnimGroup* g);
@@ -1162,12 +1600,14 @@ namespace mu_func_003B0D00 { extern "C" void cSkaPlaybackGroup_Add(Contrib* c, C
 #define cSkaPlaybackGroup_Add mu_func_003B0D00::cSkaPlaybackGroup_Add /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void std_list_cSkaPlaybackGroupPtr_push_back(AnimGroup* g, Contrib** c);
 #endif /* merge_units */
 int std_list_cSkaPlaybackGroupPtr_push_back(List* list, int value); /* merge_units */
 namespace mu_func_003B0D00 { extern "C" void std_list_cSkaPlaybackGroupPtr_push_back(AnimGroup* g, Contrib** c); } /* merge_units */
 #define std_list_cSkaPlaybackGroupPtr_push_back mu_func_003B0D00::std_list_cSkaPlaybackGroupPtr_push_back /* merge_units */
+
 
 
 }

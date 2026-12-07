@@ -1,6 +1,25 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, source merging batch rm14)
+## Latest verified snapshot (2026-12-07, merge-tool batch tm12)
+
+Tool-level merging took 3,869 -> 3,746 units (-123) across 53 modules.
+- `tools/merge_units.py --permute-locals N` (+93): when a module's parts
+  alternate between the 3.0.3 and b38 compilers, a part's leading local
+  declarations are reordered until it matches under the group's compiler.
+  Candidates are only accepted after the whole merged file compiles and links
+  byte-identically at the retail addresses; 129 such rewrites were used.
+- Re-merging an already merged file no longer drops a function's `{` when
+  that line carries a generated `extern` declaration (+30).
+- Largest gains: npc, Loader, ai, player (6 -> 1), hud, human,
+  humanCollision, ska and AgentData.
+
+Region manifests, symbol maps and `config/same_invocation.json` are
+unchanged. US: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+PAL 485 and Korean 733 region-source; no carried-over match was lost in
+either region.
+
+## Previous verified snapshot (2026-12-07, source merging batch rm14)
 
 Declaration-only source rework merged 3 more units (3,872 -> 3,869).
 - NetQuickChatMsg 2 -> 1 is now a whole original file; one global

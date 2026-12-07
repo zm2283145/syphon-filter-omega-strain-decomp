@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/humanLadder: 6 files, 00472740-00474050
+ * SFOGame/Source/humanLadder: 10 files, 00472740-00475B40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -35,10 +35,7 @@ static inline void merge_flush_func_00472740(void) {} /* merge_units */
 extern char D_004C3460[];
 extern void cTimerDisable_ctor(int* g);
 extern void cTimerDisable_dtor(int* g, int del);
-#if 0 /* merge_units */
 extern void cMemMan_Deallocate(int heap, void* p, char* file, int line);
-#endif /* merge_units */
-#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (char *)(a2), (a3))) /* merge_units */
 
 
 void cAllocator_node_deallocate_nodeP_uint_19(void* self, void* p)
@@ -50,7 +47,6 @@ void cAllocator_node_deallocate_nodeP_uint_19(void* self, void* p)
         cTimerDisable_dtor(g, -1);
     }
 }
-#undef cMemMan_Deallocate /* merge_units */
 static inline void merge_flush_func_00472820(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00472820 */
@@ -78,7 +74,7 @@ void cAllocator_pair_int_destroy_pairP_7(int unused, char* obj) {
 void* std_tree_pair_int_value_compare_alloc_void_5(void* self) {
     return self;
 }
-static inline void merge_flush_func_00472880(void) {} /* merge_units */
+static inline void merge_flush_std_tree_pair_int_value_compare_node_alloc_void_5(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_tree_pair_int_value_compare_node_alloc_void_5 */
 
@@ -148,7 +144,13 @@ struct Msg;
 extern "C" {
 V cHuman_CalculateClosestLadderRungToStopAt(Lad* l, int i);
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);
+#if 0 /* merge_units */
 V* cQuatVec_Translation(void*);
+#endif /* merge_units */
+float* cQuatVec_Translation(void* p); /* merge_units */
+namespace mu_func_004728D0 { extern "C" V* cQuatVec_Translation(void*); } /* merge_units */
+#define cQuatVec_Translation mu_func_004728D0::cQuatVec_Translation /* merge_units */
+
 V* cQuatVec_Rotation(void*);
 float cSkaParams_GetSliderValue(char* owner, int i);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
@@ -216,6 +218,7 @@ void cHuman_DismountFromLadder(Lad* a)
         }
     }
 }
+#undef cQuatVec_Translation /* merge_units */
 static inline void merge_flush_func_004728D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004728D0 */
@@ -318,21 +321,23 @@ void* cSkaAnimEvent_dtor(void* p, short f);
 #if 0 /* merge_units */
 float cSkaParams_GetSliderValue(void* p, int i);
 #endif /* merge_units */
-#define cSkaParams_GetSliderValue(a0, a1) (cSkaParams_GetSliderValue((char *)(a0), (a1))) /* merge_units */
+namespace mu_func_00472E10 { extern "C" float cSkaParams_GetSliderValue(void* p, int i); } /* merge_units */
+#define cSkaParams_GetSliderValue mu_func_00472E10::cSkaParams_GetSliderValue /* merge_units */
 
 
+
+#if 0 /* merge_units */
 int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L* a, int f);
+#endif /* merge_units */
+int cHuman_ShouldLeftHandBeGraspingTheHigherRung(void*, int); /* merge_units */
+namespace mu_func_00472E10 { extern "C" int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L* a, int f); } /* merge_units */
+#define cHuman_ShouldLeftHandBeGraspingTheHigherRung mu_func_00472E10::cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
+
 void cMessage_ctor_cMessageNameR(void* m, void* t);
-#if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
-#endif /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */
 
 
-#if 0 /* merge_units */
 void* cMessage_dtor(void* m, short f);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
 
 void cAssocArray_cString16N_3_int_Find(It_L* out, int* tree, Name_L* key);
@@ -627,8 +632,7 @@ extern "C" void cHuman_HandleGetOffLadderMessage(Act_L* actor0, Msg_L* msg)
 }
 #pragma pop
 #undef cSkaParams_GetSliderValue /* merge_units */
-#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
-#undef cMessage_dtor /* merge_units */
+#undef cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
 static inline void merge_flush_func_00472E10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00472E10 */
@@ -678,22 +682,16 @@ extern "C" {
 #if 0 /* merge_units */
 float cSkaParams_GetSliderValue(void* p, int i);
 #endif /* merge_units */
-#define cSkaParams_GetSliderValue(a0, a1) (cSkaParams_GetSliderValue((char *)(a0), (a1))) /* merge_units */
+namespace mu_NetMsgThrottle_474050 { extern "C" float cSkaParams_GetSliderValue(void* p, int i); } /* merge_units */
+#define cSkaParams_GetSliderValue mu_NetMsgThrottle_474050::cSkaParams_GetSliderValue /* merge_units */
+
 
 #if 0 /* merge_units */
 int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L_gThrottle_474050* a, int f);
 #endif /* merge_units */
-#define cHuman_ShouldLeftHandBeGraspingTheHigherRung(a0, a1) (cHuman_ShouldLeftHandBeGraspingTheHigherRung((Act_L *)(a0), (a1))) /* merge_units */
+namespace mu_NetMsgThrottle_474050 { extern "C" int cHuman_ShouldLeftHandBeGraspingTheHigherRung(Act_L_gThrottle_474050* a, int f); } /* merge_units */
+#define cHuman_ShouldLeftHandBeGraspingTheHigherRung mu_NetMsgThrottle_474050::cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
 
-#if 0 /* merge_units */
-void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f);
-#endif /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((a0), (a1), (a2))) /* merge_units */
-
-#if 0 /* merge_units */
-void* cMessage_dtor(void* m, short f);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
 }static inline void NameAssignT_L(Name_L* dst, Name_L* tmp, char* src) {
     unsigned char ckc_end = 0; int ckc_i = 0; char ckc_c;
@@ -834,23 +832,23 @@ typedef struct { char c[0x20]; } __attribute__((aligned(16))) Name2_L;
 typedef struct Pr_L { float a; float b; signed char f; } Pr_L;
 
 extern "C" {
-extern float D_004A0410; extern float D_004A0418;
 extern char D_004C35B0[]; extern char D_004C35D0[]; extern char D_004C35F0[]; extern char D_004C3610[]; extern char D_004C3630[];
 extern char D_004C3650[]; extern char D_004C3670[];
 void cHuman_ClearMotionSettings(Act_L_gThrottle_474050* a, int b, int c, int d, int e);
 void cHuman_GetLadderMotionRequests(Act_L_gThrottle_474050* a, unsigned char* s, unsigned char* u, unsigned char* d, unsigned char* x, unsigned char* y, unsigned char* z);
-#if 0 /* merge_units */
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);
-#endif /* merge_units */
-#define cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(a0) (cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace((a0))) /* merge_units */
 
-#if 0 /* merge_units */
 float* cQuatVec_Translation(void* p);
-#endif /* merge_units */
-#define cQuatVec_Translation(a0) ((float *)cQuatVec_Translation((a0))) /* merge_units */
 
 float Libc_Fmodf(float x, float y);
+#if 0 /* merge_units */
 unsigned char cSkaParams_HasJustArrivedAtTarget(void* a, int ch, float thr);
+#endif /* merge_units */
+struct H1Anim; /* merge_units */
+unsigned char cSkaParams_HasJustArrivedAtTarget(H1Anim* a, int ch, float thr); /* merge_units */
+namespace mu_NetMsgThrottle_474050 { extern "C" unsigned char cSkaParams_HasJustArrivedAtTarget(void* a, int ch, float thr); } /* merge_units */
+#define cSkaParams_HasJustArrivedAtTarget mu_NetMsgThrottle_474050::cSkaParams_HasJustArrivedAtTarget /* merge_units */
+
 void cHuman_HandleLadderStepEvent(Act_L_gThrottle_474050* a);
 void cSkaParams_SetSliderValue_int_float(void* a, int ch, float v);
 unsigned char AnimPriority_Helper3(void* p, int i);
@@ -860,13 +858,36 @@ void AnimPriority_Helper0(void* p, int i, unsigned char t);
 void cString16N_3_ctor_cString16NR(void* p, void* name);
 void std_tree_pair_cString16N_value_compare_cAllocator_pair_find_cString16NR_2(It_L* out, void* map, Name2_L* key);
 X_L* cSkaAnimCheckpoints_ScheduleEvent(X_L* x, Pr_L* p, unsigned char id, Act_L_gThrottle_474050* a);
+#if 0 /* merge_units */
 void cHuman_LadderClearOneRungOff(Act_L_gThrottle_474050* a);
+#endif /* merge_units */
+struct Char475BB0; /* merge_units */
+int cHuman_LadderClearOneRungOff(Char475BB0* self); /* merge_units */
+namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_LadderClearOneRungOff(Act_L_gThrottle_474050* a); } /* merge_units */
+#define cHuman_LadderClearOneRungOff mu_NetMsgThrottle_474050::cHuman_LadderClearOneRungOff /* merge_units */
+
+#if 0 /* merge_units */
 void cHuman_LadderSetOneRungOff(Act_L_gThrottle_474050* a, bool top);
+#endif /* merge_units */
+struct Ladder; /* merge_units */
+void cHuman_LadderSetOneRungOff(Ladder* l, int top); /* merge_units */
+namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_LadderSetOneRungOff(Act_L_gThrottle_474050* a, bool top); } /* merge_units */
+#define cHuman_LadderSetOneRungOff mu_NetMsgThrottle_474050::cHuman_LadderSetOneRungOff /* merge_units */
+
+#if 0 /* merge_units */
 void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary(Act_L_gThrottle_474050* a, float t);
+#endif /* merge_units */
+struct Ladder_00475D80; /* merge_units */
+void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary(Ladder_00475D80* l, float t); /* merge_units */
+namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary(Act_L_gThrottle_474050* a, float t); } /* merge_units */
+#define cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary mu_NetMsgThrottle_474050::cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary /* merge_units */
+
 #if 0 /* merge_units */
 void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a);
 #endif /* merge_units */
-#define cHuman_DismountFromLadder(a0) (cHuman_DismountFromLadder((Lad *)(a0))) /* merge_units */
+namespace mu_NetMsgThrottle_474050 { extern "C" void cHuman_DismountFromLadder(Act_L_gThrottle_474050* a); } /* merge_units */
+#define cHuman_DismountFromLadder mu_NetMsgThrottle_474050::cHuman_DismountFromLadder /* merge_units */
+
 
 }
 
@@ -1206,11 +1227,198 @@ extern "C" void cHuman_LadderMotion_NextFrame(Act_L_gThrottle_474050* actor, flo
 #pragma pop
 #undef cSkaParams_GetSliderValue /* merge_units */
 #undef cHuman_ShouldLeftHandBeGraspingTheHigherRung /* merge_units */
-#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
-#undef cMessage_dtor /* merge_units */
-#undef cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */
-#undef cQuatVec_Translation /* merge_units */
+#undef cSkaParams_HasJustArrivedAtTarget /* merge_units */
+#undef cHuman_LadderClearOneRungOff /* merge_units */
+#undef cHuman_LadderSetOneRungOff /* merge_units */
+#undef cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary /* merge_units */
 #undef cHuman_DismountFromLadder /* merge_units */
 static inline void merge_flush_NetMsgThrottle_474050(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end NetMsgThrottle_474050 */
+
+/* merge_units: begin func_00475B40 */
+#pragma push /* merge_units */
+typedef struct H1Chan { float unk0; float prev; float last; float pad0C; float cur; char pad14[0x3C - 0x14]; } H1Chan;
+typedef struct H1Anim { char pad00[0x80]; H1Chan* chans; } H1Anim;
+static inline float h1_fabs(float x) { float r; asm { abs.s r, x } return r; }
+static inline unsigned char h1_far(float a, float b, float t) { return h1_fabs(a - b) > t; }
+unsigned char cSkaParams_HasJustArrivedAtTarget(H1Anim* a, int ch, float thr) {
+    H1Chan* c = &a->chans[ch];
+    float cur = c->cur;
+    unsigned char r = h1_fabs(cur - c->last) <= thr;
+    if (r) r = h1_far(cur, c->prev, thr);
+    return r;
+}
+static inline void merge_flush_func_00475B40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00475B40 */
+
+/* merge_units: begin func_00475BB0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Address lies after NetMsgThrottle.cc (ends 0x00472370).
+ */
+
+#include "loose05_types.h"
+
+extern int cSkaParams_SetSliderValue_UsingSplineForInterpolation(void* channel, int anim, int arg, float weight, float blend, float start);
+
+/* Clears flag bits 25 and 26, then retargets the animation channel to anim 21. */
+int cHuman_LadderClearOneRungOff(Char475BB0* self) {
+    unsigned int flags;
+
+    flags = self->flags;
+    self->flags = flags & 0xfdffffff;
+    flags = self->flags;
+    self->flags = flags & 0xfbffffff;
+    return cSkaParams_SetSliderValue_UsingSplineForInterpolation(self->animChannel, 21, 0, 1.0f, 0.5f, 0.0f);
+}
+static inline void merge_flush_func_00475BB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00475BB0 */
+
+/* merge_units: begin func_00475C00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma always_inline on
+#pragma inline_depth(8)
+
+extern "C" int cSkaParams_SetSliderValue_UsingSplineForInterpolation(void* channel, int anim, int arg, float weight, float blend, float start);
+struct V_00475C00 {
+    float x, y, z, w;
+    V_00475C00() {}
+    V_00475C00(const V_00475C00& o) { Q16(this, &o); }
+    V_00475C00& operator=(const V_00475C00& o) { V_00475C00* d = this; Q16(d, &o); return *this; }
+} __attribute__((aligned(16)));
+struct P4 : V_00475C00 {
+    P4() {}
+    P4& Set(const V_00475C00& o) { P4* d = this; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q) : "r"(d), "r"(&o) : "memory"); return *this; }
+    V_00475C00& SetZ(float nz) { z = nz; return *this; }
+};
+struct Rung_00475C00 { char pad[0x990]; float f990; float f994; float f998; };
+struct Anim { char pad[0x10]; char chan[1]; void Play() { Anim* a = this; cSkaParams_SetSliderValue_UsingSplineForInterpolation(a->chan, 0x15, 0, 0.0f, 0.5f, 0.0f); } };
+struct Ladder { char pad[0x2EC0]; Anim anim; char pad2ED4[0x3248 - 0x2ED1]; unsigned int flags; char pad324C[0x3294 - 0x324C]; void* root; char pad2[0x3310 - 0x3298]; Rung_00475C00* rung; };
+struct LChar { char pad[0x2EC0]; struct { char pad[0x10]; char chan[1]; } anim; };
+extern "C" void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);
+#if 0 /* merge_units */
+extern "C" V_00475C00* cQuatVec_Translation(void*);
+#endif /* merge_units */
+namespace mu_func_00475C00 { extern "C" V_00475C00* cQuatVec_Translation(void*); } /* merge_units */
+#define cQuatVec_Translation mu_func_00475C00::cQuatVec_Translation /* merge_units */
+
+
+#if 0 /* merge_units */
+extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475C00*);
+#endif /* merge_units */
+extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, void*); /* merge_units */
+namespace mu_func_00475C00 { extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475C00*); } /* merge_units */
+#define cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace mu_func_00475C00::cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */
+
+
+extern "C" int AnimChannel_SetTarget_(void* channel, int anim, int arg, float weight, float blend, float start);
+static inline bool Rung_Valid_00475C00(Rung_00475C00* r) { return r->f990 > -3.4028235e38f && r->f998 < 3.4028235e38f; }
+extern "C" void cHuman_LadderSetOneRungOff(Ladder* l, int top)
+{
+    V_00475C00 t1;
+    V_00475C00 t2;
+    P4 p1;
+    P4 p2;
+    void* root;
+    V_00475C00* pos;
+    if (l->rung && Rung_Valid_00475C00(l->rung)) {
+        root = l->root;
+        pos = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(root));
+        if (top) {
+            float y = l->rung->f998 + D_004A0410;
+            V_00475C00& r = p1.Set(*pos).SetZ(y - 1.0f); t1 = r;
+            cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(root, &t1);
+            l->flags |= 0x02000000;
+        } else {
+            Rung_00475C00* r = l->rung;
+            V_00475C00& q = p2.Set(*pos).SetZ(r->f990); t2 = q;
+            cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(root, &t2);
+            l->flags |= 0x04000000;
+        }
+        l->anim.Play();
+    }
+}
+#undef cQuatVec_Translation /* merge_units */
+#undef cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */
+static inline void merge_flush_func_00475C00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00475C00 */
+
+/* merge_units: begin func_00475D80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma always_inline on
+#pragma inline_depth(8)
+
+struct V_00475D80 {
+    float x, y, z, w;
+    V_00475D80() {}
+    V_00475D80(const V_00475D80& o) { Q16(this, &o); }
+    V_00475D80& operator=(const V_00475D80& o) { Q16(this, &o); return *this; }
+} __attribute__((aligned(16)));
+struct P4_00475D80 : V_00475D80 {
+    P4_00475D80() {}
+    /* xx: retail keeps the dead address addiu before the copy */
+    P4_00475D80& Set(const V_00475D80& o) { void* xx = this; Q16(this, &o); return *this; }
+    V_00475D80& Pt() { w = 1.0f; return *this; }
+};
+struct Ladder_00475D80 { char pad[0x3298]; void* root; char pad2[0x3310 - 0x329C]; Rung* rung; };
+#if 0 /* merge_units */
+extern "C" V_00475D80 cHuman_CalculateClosestLadderRungToStopAt(Ladder_00475D80* l, int i);
+#endif /* merge_units */
+namespace mu_func_00475D80 { extern "C" V_00475D80 cHuman_CalculateClosestLadderRungToStopAt(Ladder_00475D80* l, int i); } /* merge_units */
+#define cHuman_CalculateClosestLadderRungToStopAt mu_func_00475D80::cHuman_CalculateClosestLadderRungToStopAt /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" V_00475D80* cQuatVec_Translation(void*);
+#endif /* merge_units */
+namespace mu_func_00475D80 { extern "C" V_00475D80* cQuatVec_Translation(void*); } /* merge_units */
+#define cQuatVec_Translation mu_func_00475D80::cQuatVec_Translation /* merge_units */
+
+
+#if 0 /* merge_units */
+extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475D80*);
+#endif /* merge_units */
+namespace mu_func_00475D80 { extern "C" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(void*, V_00475D80*); } /* merge_units */
+#define cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace mu_func_00475D80::cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */
+
+
+extern "C" void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary(Ladder_00475D80* l, float t);
+void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingOffIfNecessary(Ladder_00475D80* l, float t)
+{
+    void* root = l->root;
+    V_00475D80 tgt = cHuman_CalculateClosestLadderRungToStopAt(l, 0);
+    float k = 9.0f * t;
+    V_00475D80* pos = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(root));
+    /* declaration order fixes the stack slots: tgt 0x70, p 0x60, tp 0x50, l0 0x40 */
+    V_00475D80 p;
+    P4_00475D80 tp;
+    V_00475D80 l0;
+    V_00475D80* q1 = &l0;
+    V_00475D80* c = &tgt;
+    int rv1;
+    /* VU0 lerp (same sequence as src/main/human/Vec4_Lerp.c) */
+    __asm__ volatile("lqc2 vf1, 0x0(%1); lqc2 vf2, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, vf3; vaddax.xyzw ACC, vf1, vf0x; vmaddax.xyzw ACC, vf2, vf3x; vmsubx.xyzw vf4, vf1, vf3x; sqc2 vf4, 0x0(%4)"
+                     : "=&r"(rv1) : "r"(pos), "r"(c), "f"(k), "r"(q1) : "memory");
+    p = tp.Set(l0).Pt();
+    if (l->rung && Rung_Valid(l->rung)) {
+        float v = 0.0f;
+        float lo = l->rung->f998 + D_004A0410;
+        float hi = l->rung->f990;
+        float y = p.z;
+        asm { max.s v, y, lo; min.s v, v, hi }
+        p.z = v;
+    }
+    cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(root, &p);
+}
+#undef cHuman_CalculateClosestLadderRungToStopAt /* merge_units */
+#undef cQuatVec_Translation /* merge_units */
+#undef cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace /* merge_units */
+static inline void merge_flush_func_00475D80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00475D80 */

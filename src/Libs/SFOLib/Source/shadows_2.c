@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/shadows: 18 files, 003D35D0-003D4350
+ * Libs/SFOLib/Source/shadows: 19 files, 003D35D0-003D5750
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -200,12 +200,14 @@ struct Q5600; /* merge_units */
 void cShadowMan_AddReflectionSource(S5600* s, Q5600* pos, Q5600* v, float dist); /* merge_units */
 #define cShadowMan_AddReflectionSource(a0, a1, a2, a3) (cShadowMan_AddReflectionSource((S5600 *)(a0), (Q5600 *)(a1), (Q5600 *)(a2), (a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cShadowMan_ProcessCaster(Shadow* sh, int idx);
 #endif /* merge_units */
 struct Shadow_003D4810; /* merge_units */
 void cShadowMan_ProcessCaster(Shadow_003D4810* sh, int idx); /* merge_units */
 #define cShadowMan_ProcessCaster(a0, a1) (cShadowMan_ProcessCaster((Shadow_003D4810 *)(a0), (a1))) /* merge_units */
+
 
 void cShadowMan_ProcessShadows(Shadow* sh);
 }
@@ -472,6 +474,7 @@ extern "C" int g_DrawMode;
 #endif /* merge_units */
 #define g_DrawMode (*(int*)&g_DrawMode) /* merge_units */
 
+
 static inline void Add(V_003D40D0* r, const V_003D40D0* a, const V_003D40D0* b);
 static inline void Add(V_003D40D0* r, const V_003D40D0* a, const V_003D40D0* b) { __asm__ volatile("lqc2 vf1, 0x0(%1); lqc2 vf2, 0x0(%2); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(%0)" : : "r"(r), "r"(a), "r"(b) : "memory"); }
 inline V_003D40D0 Box_003D40D0::Sum() const { V_003D40D0 c; Add(&c, &mn, &mx); return c; }
@@ -573,10 +576,12 @@ int cShadowMan_AddReceiver(Shadow_003D4350* sh, Obj* o, int force);
 #endif /* merge_units */
 #define cShadowMan_AddReceiver(a0, a1, a2) (cShadowMan_AddReceiver((Shadow_003D40D0 *)(a0), (Obj_003D40D0 *)(a1), (a2))) /* merge_units */
 
+
 #if 0 /* merge_units */
 float XLib_GetFogVal(Renderer* r, const V_003D4350* p);
 #endif /* merge_units */
 #define XLib_GetFogVal(a0, a1) (XLib_GetFogVal((a0), (const V *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void BuildLookatMatrix(V_003D4350* pos, V_003D4350* dir, M_003D4350* m);
@@ -585,13 +590,20 @@ void BuildLookatMatrix(void*, void*, void*); /* merge_units */
 #define BuildLookatMatrix(a0, a1, a2) (BuildLookatMatrix((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void BuildProjection(M_003D4350* out, float* a, float* b, float fov, float f13, float f14, float f15, float f16, float n, float f, float f19, float s0, float s8);
 #endif /* merge_units */
 void BuildProjection(void*, float*, float*, float, float, float, float, float, float, float, float, float, float); /* merge_units */
 #define BuildProjection(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12) (BuildProjection((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7), (a8), (a9), (a10), (a11), (a12))) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern M_003D4350 D_00539070;
+#endif /* merge_units */
+extern char D_00539070 []; /* merge_units */
+#define D_00539070 (*(M_003D4350*)&D_00539070) /* merge_units */
+
 int cShadowMan_AddProjTex(Shadow_003D4350* sh, Obj* o, V_003D4350* pos, V_003D4350* dir, int id, float size, float strength);
 }
 static inline void Add_003D4350(V_003D4350* r, const V_003D4350* a, const V_003D4350* b) { __asm__ volatile("lqc2 vf1, 0x0(%1); lqc2 vf2, 0x0(%2); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(%0)" : : "r"(r), "r"(a), "r"(b) : "memory"); }
@@ -664,6 +676,7 @@ extern "C" int cShadowMan_AddProjTex(Shadow_003D4350* sh, Obj* o, V_003D4350* po
 #undef XLib_GetFogVal /* merge_units */
 #undef BuildLookatMatrix /* merge_units */
 #undef BuildProjection /* merge_units */
+#undef D_00539070 /* merge_units */
 static inline void merge_flush_func_003D4350(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D4350 */
@@ -739,10 +752,12 @@ void BuildLookatMatrix(V_003D4810* pos, V_003D4810* dir, M_003D4810* m);
 #define BuildLookatMatrix(a0, a1, a2) (BuildLookatMatrix((void *)(a0), (void *)(a1), (void *)(a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void BuildProjection(M_003D4810* out, float* a, float* b, float fov, float f13, float f14, float f15, float f16, float n, float f, float f19, float s0, float s8);
 #endif /* merge_units */
 #define BuildProjection(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12) (BuildProjection((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6), (a7), (a8), (a9), (a10), (a11), (a12))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -750,11 +765,13 @@ void cShadowMan_AssignShadow(Shadow_003D4810* sh, int idx, V_003D4810* c);
 #endif /* merge_units */
 #define cShadowMan_AssignShadow(a0, a1, a2) (cShadowMan_AssignShadow((Shadow_003D3D50 *)(a0), (a1), (V_003D3D50 *)(a2))) /* merge_units */
 
+
 extern int D_00538C64;
 #if 0 /* merge_units */
 extern M_003D4810 D_00539070;
 #endif /* merge_units */
 #define D_00539070 (*(M_003D4810*)&D_00539070) /* merge_units */
+
 
 
 }
@@ -905,6 +922,7 @@ extern "C" int g_DrawMode;
 #endif /* merge_units */
 #define g_DrawMode (*(int*)&g_DrawMode) /* merge_units */
 
+
 extern "C" void cShadowMan_AddCaster(F6Sys* s, F6Act* a, int arg)
 {
     if (g_DrawMode & 0x60) {
@@ -936,6 +954,7 @@ static inline void merge_flush_func_003D5360(void) {} /* merge_units */
 
 /* merge_units: begin func_003D5370 */
 #pragma push /* merge_units */
+#define g_DrawMode (*(int*)&g_DrawMode) /* merge_units */
 typedef struct Q5600 { __int128 q; } Q5600;
 typedef struct E5600 { unsigned char b0; float dist; char pad8[8]; Q5600 pos; Q5600 v; } E5600;
 typedef struct G5600 { int f0; int count; int max; int fC; E5600 e[6]; } G5600;
@@ -982,12 +1001,14 @@ void cShadowMan_AddReflectionSource(S5600* s, Q5600* pos, Q5600* v, float dist)
         }
     }
 }
+#undef g_DrawMode /* merge_units */
 static inline void merge_flush_func_003D5370(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D5370 */
 
 /* merge_units: begin func_003D54B0 */
 #pragma push /* merge_units */
+#define g_DrawMode (*(int*)&g_DrawMode) /* merge_units */
 #pragma peephole on
 #pragma opt_rotateloops off
 #pragma opt_common_subs off
@@ -1037,12 +1058,14 @@ void cShadowMan_AddParallelSource(S5600* s, Q5600* v, float dist)
         }
     }
 }
+#undef g_DrawMode /* merge_units */
 static inline void merge_flush_func_003D54B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D54B0 */
 
 /* merge_units: begin func_003D5600 */
 #pragma push /* merge_units */
+#define g_DrawMode (*(int*)&g_DrawMode) /* merge_units */
 #pragma peephole off
 #pragma opt_rotateloops off
 #pragma opt_common_subs off
@@ -1089,6 +1112,27 @@ void cShadowMan_AddPointSource(S5600* s, Q5600* pos, float dist)
         }
     }
 }
+#undef g_DrawMode /* merge_units */
 static inline void merge_flush_func_003D5600(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D5600 */
+
+/* merge_units: begin func_003D5750 */
+#pragma push /* merge_units */
+typedef struct ListHead { int head; int value; } ListHead;
+extern void std_list_deleter_int_erase_listdeleter_listdeleter(int* out, void* list, int* value, ListHead** head);
+
+/* Calls std_list_deleter_int_erase_listdeleter_listdeleter on the list at +0x1175C with the head at +0x11760 and its value. */
+void cShadowMan_Purge(char* self)
+{
+    int result;
+    int value;
+    ListHead* headp;
+    ListHead* head = (ListHead*)(self + 0x11760);
+    headp = head;
+    value = head->value;
+    std_list_deleter_int_erase_listdeleter_listdeleter(&result, self + 0x1175C, &value, &headp);
+}
+static inline void merge_flush_func_003D5750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D5750 */

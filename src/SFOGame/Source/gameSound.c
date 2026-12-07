@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/gameSound: 7 files, 001C61A0-001C6650
+ * SFOGame/Source/gameSound: 8 files, 001C61A0-001C6720
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -55,6 +55,7 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
+
 extern int nGlobalization_GetStringIndex(const char* s);
 #if 0 /* merge_units */
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_1C6200* m, int b, int c);
@@ -63,11 +64,8 @@ void cNetObj_SendMessage_int_cMessageR_int_int(int, void*, int, int); /* merge_u
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) (cNetObj_SendMessage_int_cMessageR_int_int((a0), (void *)(a1), (a2), (a3))) /* merge_units */
 
 
-#if 0 /* merge_units */
+
 extern void* cMessage_dtor(void* m, short f);
-#endif /* merge_units */
-void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 
 /* add a PDA quip (name, text); broadcast it unless silent */
@@ -100,10 +98,9 @@ void nGameSound_AddPDAQuip(char* name, char* text0, int silent)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001C6200(void) {}
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */
-#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_001C6200(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C6200 */
 
@@ -126,16 +123,12 @@ extern void cMessage_ctor_cMessageNameR(Msg_1C63B0* m, void* type);
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int a, Msg_1C63B0* m, int b, int c);
 #endif /* merge_units */
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) (cNetObj_SendMessage_int_cMessageR_int_int((a0), (void *)(a1), (a2), (a3))) /* merge_units */
 
-
-#if 0 /* merge_units */
-extern void* cMessage_dtor(void* m, short f);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((void)cMessage_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 
 /* script: add a PDA quip (name, text) and broadcast it when networked */
@@ -174,15 +167,16 @@ int Script_AddPDAQuip_2(ScriptArg_1C63B0* args)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001C63B0(void) {}
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */
-#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_001C63B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C63B0 */
 
 /* merge_units: begin func_001C6500 */
 #pragma push /* merge_units */
+#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+#define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) (cNetObj_SendMessage_int_cMessageR_int_int((a0), (void *)(a1), (a2), (a3))) /* merge_units */
 /* retail keeps the dead skeleton of (t && *t) ? t : D with t propagated to $zero: opt_dead_code off */
 
 /* script: add a PDA quip (name, text) and broadcast it when networked */
@@ -219,7 +213,9 @@ int Script_AddPDAQuip(ScriptArg_1C63B0* args)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001C6500(void) {}
+#undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */
+static inline void merge_flush_func_001C6500(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C6500 */
 
@@ -231,7 +227,8 @@ int cSndFx_ctor_int_charP_cGOBJP_int(void*, int, void*, int, int);
 #if 0 /* merge_units */
 void* cMessage_dtor(void*, short);
 #endif /* merge_units */
-#define cMessage_dtor(a0, a1) ((int)cMessage_dtor((a0), (short)(a1))) /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 void* cFileMan_dtor(void*, short);
 extern char D_004DADF0[];
@@ -258,8 +255,8 @@ void nGameSound_StopAllQuips(void) {
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001C6650(void) {}
 #undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_001C6650(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C6650 */
 
@@ -268,6 +265,65 @@ static inline void merge_flush_func_001C6650(void) {}
 extern unsigned char D_005721C0;
 unsigned char func_001C6700(void) { if (g_IsMultiplayer) return D_005721C0; return 1; }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_001C6700(void) {}
+static inline void merge_flush_func_001C6700(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C6700 */
+
+/* merge_units: begin func_001C6720 */
+#pragma push /* merge_units */
+typedef struct SoundRequest {
+    char pad000[0x48];
+    char partA[0x9C];   /* 0x048 */
+    char partB[0xAC];   /* 0x0E4 */
+} SoundRequest; /* size 0x190 */
+
+typedef struct SoundMsg {
+    void* vtbl;
+    char pad004[0x74];
+    char partA[0x9C];   /* 0x078 */
+    char partB[0xAC];   /* 0x114 */
+} SoundMsg; /* size 0x1C0 */
+extern char D_004DAE10[];
+#if 0 /* merge_units */
+extern void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, int a, int b, int c);
+#endif /* merge_units */
+#define cSndFx_ctor_int_charP_cGOBJP_int(a0, a1, a2, a3, a4) ((void)cSndFx_ctor_int_charP_cGOBJP_int((void *)(a0), (a1), (void *)(a2), (a3), (a4))) /* merge_units */
+
+extern void SoundMsg_WrapAction(SoundMsg* msg, SoundRequest* req);
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(SoundMsg* msg, void* target, int flags);
+#endif /* merge_units */
+#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) ((void)QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cFileMan_dtor(void* part, short flags);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* cMessage_dtor(void* msg, short flags);
+#endif /* merge_units */
+#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
+
+/* Builds a quip sound request and broadcasts it as a sound message. */
+void nGameSound_PlayQuip_charP_cGOBJP_int(int a, int b, int c) {
+    SoundRequest req;
+    SoundMsg msg;
+    cSndFx_ctor_int_charP_cGOBJP_int(&req, 4, a, b, c);
+    SoundMsg_WrapAction(&msg, &req);
+    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+    msg.vtbl = D_004DAE10;
+    cFileMan_dtor(msg.partB, -1);
+    cFileMan_dtor(msg.partA, -1);
+    cMessage_dtor(&msg, 0);
+    cFileMan_dtor(req.partB, -1);
+    cFileMan_dtor(req.partA, -1);
+}
+#undef cSndFx_ctor_int_charP_cGOBJP_int /* merge_units */
+#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef cFileMan_dtor /* merge_units */
+#undef cMessage_dtor /* merge_units */
+static inline void merge_flush_func_001C6720(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001C6720 */

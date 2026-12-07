@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/GenInfoObject: 3 files, 00438AE0-00438C40
+ * Libs/SFOLib/Source/GenInfoObject: 4 files, 00438AE0-00438DF0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -16,7 +16,11 @@ extern int NetRegisterRemoteObjectCallback(int table, void* a, void* b, void* c)
 extern int D_00497570;
 extern void cGenInfoObject_GenInfoCreationCallback();
 extern void cGenInfoObject_GenInfoUpdateCallback();
+#if 0 /* merge_units */
 extern void cGenInfoObject_GenInfoDeleteCallback();
+#endif /* merge_units */
+void cGenInfoObject_GenInfoDeleteCallback(); /* merge_units */
+
 
 static inline void Reset_38AE0(T_438AE0* r)
 {
@@ -87,9 +91,27 @@ extern "C" {
 void cMemMan_Deallocate(int, void*, char*, int);
 void std_list_deleter_voidPtr_erase_listdeleter(int*, char*, int*);
 Raw_8C40 std_list_deleter_voidPtr_begin_void(void*);
+#if 0 /* merge_units */
 Raw_8C40 std_list_tGenInfoPtr_end(void*);
+#endif /* merge_units */
+void std_list_tGenInfoPtr_end(Iter* out, Tree* t); /* merge_units */
+namespace mu_func_00438C40 { extern "C" Raw_8C40 std_list_tGenInfoPtr_end(void*); } /* merge_units */
+#define std_list_tGenInfoPtr_end mu_func_00438C40::std_list_tGenInfoPtr_end /* merge_units */
+
+#if 0 /* merge_units */
 void std_list_tGenInfoPtr_generic_iterator_ctor(char**, const Raw_8C40&);
+#endif /* merge_units */
+Word* std_list_tGenInfoPtr_generic_iterator_ctor(Word* dst, Word* src); /* merge_units */
+namespace mu_func_00438C40 { extern "C" void std_list_tGenInfoPtr_generic_iterator_ctor(char**, const Raw_8C40&); } /* merge_units */
+#define std_list_tGenInfoPtr_generic_iterator_ctor mu_func_00438C40::std_list_tGenInfoPtr_generic_iterator_ctor /* merge_units */
+
+#if 0 /* merge_units */
 void cLListIterator_tGenInfoPtr_ctor(char**, const Raw_8C40&);
+#endif /* merge_units */
+Word* cLListIterator_tGenInfoPtr_ctor(Word* dst, Word* src); /* merge_units */
+namespace mu_func_00438C40 { extern "C" void cLListIterator_tGenInfoPtr_ctor(char**, const Raw_8C40&); } /* merge_units */
+#define cLListIterator_tGenInfoPtr_ctor mu_func_00438C40::cLListIterator_tGenInfoPtr_ctor /* merge_units */
+
 void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(int*, char**);
 extern char D_005838D8;
 }
@@ -126,6 +148,28 @@ extern "C" void cGenInfoObject_DoPendingOwner(Ent_8C40* tbl) {
         }
     }
 }
+#undef std_list_tGenInfoPtr_end /* merge_units */
+#undef std_list_tGenInfoPtr_generic_iterator_ctor /* merge_units */
+#undef cLListIterator_tGenInfoPtr_ctor /* merge_units */
 static inline void merge_flush_func_00438C40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00438C40 */
+
+/* merge_units: begin func_00438DF0 */
+#pragma push /* merge_units */
+Word* cLListIterator_tGenInfoPtr_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void std_list_tGenInfoPtr_end(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+
+Word* std_list_tGenInfoPtr_generic_iterator_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+static inline void merge_flush_func_00438DF0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00438DF0 */

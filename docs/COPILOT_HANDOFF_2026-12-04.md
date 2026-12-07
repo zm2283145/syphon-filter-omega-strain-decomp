@@ -1,5 +1,16 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Merge-tool batch tm12
+
+3,869 -> 3,746 units. `merge_units.py --permute-locals N` reorders a part's
+leading local declarations so parts matched under the other Metrowerks
+compiler also match under the group's compiler (+93; 129 rewrites). A fix
+keeps a function's `{` when re-merging already merged files (+30). Still
+blocked: 363 conflicting declarations between parts (need manual prototype
+alignment), 58 code differences, 55 length differences, 50 data-layout
+problems, 13 link problems, and asm stubs between C parts (mostly libkernl
+and medius). Evidence: `build/agents/copilot_source_merge_20261204_goal/tm12/`.
+
 ## Source merging batch rm14
 
 3,872 -> 3,869 units. NetQuickChatMsg is now whole, and player went from 9 to 7

@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/human: 13 files, 001A3170-001A6DF0
+ * SFOGame/Source/human: 17 files, 001A3170-001A6FC0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -69,11 +69,13 @@ void cHuman_FigurePickupLoc(struct M4u* out, struct Obj* o); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 extern void cBackpack_SetBodyLoc(int h, Buf_1A3200* b, int f);
 #endif /* merge_units */
 void cBackpack_SetBodyLoc(int, void*, int); /* merge_units */
 #define cBackpack_SetBodyLoc(a0, a1, a2) (cBackpack_SetBodyLoc((a0), (void *)(a1), (a2))) /* merge_units */
+
 
 
 
@@ -104,10 +106,12 @@ extern void cHuman_FigurePickupLoc(Buf_1A3250* b, O_1A3250* o);
 
 
 
+
 #if 0 /* merge_units */
 extern void cBackpack_SetBodyLoc(int h, Buf_1A3250* b, int f);
 #endif /* merge_units */
 #define cBackpack_SetBodyLoc(a0, a1, a2) (cBackpack_SetBodyLoc((a0), (void *)(a1), (a2))) /* merge_units */
+
 
 
 
@@ -253,6 +257,7 @@ extern "C" void cNetBackpackMsg_dtor();
 void* cNetBackpackMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
 
+
 extern "C" void cNetBackpackMsg_Clone();
 extern "C" void cNetBackpackMsg_Pack();
 extern "C" void cNetBackpackMsg_GetMsgId();
@@ -263,6 +268,7 @@ extern char D_004DCF10;
 #endif /* merge_units */
 extern char D_004DCF10 []; /* merge_units */
 #define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */
+
 
 
 extern char D_005061B0;
@@ -331,6 +337,7 @@ extern int ItemInv_Any(int handle);
 
 
 
+
 /* True when neither flag is set and ItemInv_Any(handle) returns 0 (as a byte). */
 int cHuman_CanPackBeDeleted(Human3468* h) {
     int result = !(h->flagA != 0 || h->flagB != 0);
@@ -375,10 +382,12 @@ void cHuman_SetupWeaponPickup(char* a);
 #define cHuman_SetupWeaponPickup(a0) (cHuman_SetupWeaponPickup((a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(void* e, char* t);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -387,10 +396,12 @@ void QueueMessage_cMessageR_cSystemP_int(void* e, char* t, int f);
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) ((void)QueueMessage_cMessageR_cSystemP_int((char * *)(a0), (a1), (a2))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -587,6 +598,7 @@ void QueueMessage_cMessageR_cSystemP_int(void* m, void* tgt, int n);
 
 
 
+
 void* cFileMan_dtor(void* s, short flag);
 #if 0 /* merge_units */
 void* cMessage_dtor(void* m, short flag);
@@ -596,10 +608,12 @@ void* cMessage_dtor(void* m, short flag);
 
 
 
+
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(void* m, void* t);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
+
 
 
 
@@ -629,7 +643,12 @@ void* cSkaSystem_GetAnimation(void* s, Name_L* n);
 void* cSkaParams_Skeleton(void* p);
 int cSkeleton_GetSkeletonData(void* p);
 Plc_L cSkaAnim_GetLastFrameRootTransform(void* node, int k);
+#if 0 /* merge_units */
 void cQuatVec_ctor_cQuatVecR(Plc_L* d, Plc_L* s);
+#endif /* merge_units */
+void cQuatVec_ctor_cQuatVecR(void*, void*); /* merge_units */
+#define cQuatVec_ctor_cQuatVecR(a0, a1) (cQuatVec_ctor_cQuatVecR((void *)(a0), (void *)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 void cQuatVec_GetUnit(Plc_L* p);
 #endif /* merge_units */
@@ -638,17 +657,33 @@ void cQuatVec_GetUnit(void*); /* merge_units */
 
 
 
+
+#if 0 /* merge_units */
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(Root_L* r);
+#endif /* merge_units */
+void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*); /* merge_units */
+#define cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(a0) (cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace((void *)(a0))) /* merge_units */
+
 Q_L* cQuatVec_Rotation(void* p);
 void* cMatrix_GetXAxis(Mtx_L* m);
 void* cMatrix_GetYAxis_19D190(Mtx_L* m);
+#if 0 /* merge_units */
 void cVector_ctor_cVectorR(Q_L* d, void* s);
+#endif /* merge_units */
+void cVector_ctor_cVectorR(void*, void*); /* merge_units */
+#define cVector_ctor_cVectorR(a0, a1) (cVector_ctor_cVectorR((void *)(a0), (a1))) /* merge_units */
+
 float cVector_Z_void(Q_L* v);
 float nSFOMath_GetZRotationFromXAxis(Q_L* v);
 float nSFOMath_GetZRotationFromYAxis(Q_L* v);
 void cHuman_LadderClearOneRungOff(Act_L* a);
 void cHuman_HandleLadderStepEvent(Act_L* a);
+#if 0 /* merge_units */
 void cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(Root_L* r, Plc_L* p);
+#endif /* merge_units */
+void cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(void*, void*); /* merge_units */
+#define cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(a0, a1) (cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace((void *)(a0), (void *)(a1))) /* merge_units */
+
 Plc_L* cSkaAnimAnchor_GetTransform(Root_L* r);
 void cSkaParams_SetSliderValue_int_float(float f, void* ch, int k);
 void* cSkaSystem_GetAnchor(void* sys, int* key);
@@ -665,11 +700,13 @@ int cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opNe(Iter* a, Iter* b); /* merge_
 
 
 
+
 #if 0 /* merge_units */
 void cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opInc(int* a);
 #endif /* merge_units */
 Iter* cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opInc(Iter* it); /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opInc(a0) ((void)cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opInc((Iter *)(a0))) /* merge_units */
+
 
 
 
@@ -679,6 +716,7 @@ void** cTreeNode_cSkaSystemPtr_Data(int v);
 void Actor_EnterDeadState(Act_L* a);
 #endif /* merge_units */
 #define Actor_EnterDeadState(a0) (Actor_EnterDeadState((char *)(a0))) /* merge_units */
+
 
 
 
@@ -1701,7 +1739,11 @@ extern "C" int AnimToken_Handle(Act_L* a, Ev_L* e)
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
+#undef cQuatVec_ctor_cQuatVecR /* merge_units */
 #undef cQuatVec_GetUnit /* merge_units */
+#undef cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */
+#undef cVector_ctor_cVectorR /* merge_units */
+#undef cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace /* merge_units */
 #undef cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opNe /* merge_units */
 #undef cArray_cTreeNode_cSkaSystemPtrPtr_Iterator_opInc /* merge_units */
 #undef Actor_EnterDeadState /* merge_units */
@@ -1732,11 +1774,16 @@ static inline void merge_flush_func_001A6D00(void) {} /* merge_units */
 
 /* merge_units: begin func_001A6D40 */
 #pragma push /* merge_units */
+#if 0 /* merge_units */
 extern void cSkaAnimAnchor_TreeNode_AttachParent(void* child, void* parent);
+#endif /* merge_units */
+void cSkaAnimAnchor_TreeNode_AttachParent(); /* merge_units */
+
 #if 0 /* merge_units */
 extern void cSkaAnimAnchor_ClearLocalTransform(void* child);
 #endif /* merge_units */
 void cSkaAnimAnchor_ClearLocalTransform(); /* merge_units */
+
 
 
 
@@ -1770,8 +1817,19 @@ extern void cQuatVec_GetUnit(VecPair* base);
 
 
 
+
+#if 0 /* merge_units */
 extern RootIdentity* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(void* root);
+#endif /* merge_units */
+void * cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(); /* merge_units */
+#define cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(...) ((RootIdentity *)cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(__VA_ARGS__)) /* merge_units */
+
+#if 0 /* merge_units */
 extern void cQuatVec_opAssign(void* xform, VecPair* base);
+#endif /* merge_units */
+void cQuatVec_opAssign(void*, void*); /* merge_units */
+#define cQuatVec_opAssign(a0, a1) (cQuatVec_opAssign((a0), (void *)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 extern void cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate(void* root);
 #endif /* merge_units */
@@ -1781,6 +1839,7 @@ struct RNode; /* merge_units */
 #pragma pop /* merge_units */
 void cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate(struct RNode* self); /* merge_units */
 #define cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate(a0) (cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate((void *)(a0))) /* merge_units */
+
 
 
 /* Resets the root's local base to identity and propagates it to the children. */
@@ -1794,6 +1853,8 @@ void cSkaAnimAnchor_ClearLocalTransform(void* root) {
     cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate(root);
 }
 #undef cQuatVec_GetUnit /* merge_units */
+#undef cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2 /* merge_units */
+#undef cQuatVec_opAssign /* merge_units */
 #undef cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate /* merge_units */
 static inline void merge_flush_func_001A6D90(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1816,14 +1877,55 @@ struct RNode {
     Vec kids;               /* 0xB4 */
 };
 extern "C" {
+#if 0 /* merge_units */
 RNode** std_vector_pod_int_begin(Vec* v);
+#endif /* merge_units */
+int std_vector_pod_int_begin(char* self); /* merge_units */
+#define std_vector_pod_int_begin(a0) ((RNode * *)std_vector_pod_int_begin((char *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
 RNode** std_vector_pod_int_end(Vec* v);
+#endif /* merge_units */
+int* std_vector_pod_int_end(PtrVec* v); /* merge_units */
+#define std_vector_pod_int_end(a0) ((RNode * *)std_vector_pod_int_end((PtrVec *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
 unsigned char std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_empty(Vec* v);
+#endif /* merge_units */
+struct S; /* merge_units */
+int std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_empty(S* s); /* merge_units */
+#define std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_empty(a0) ((unsigned char)std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_empty((S *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
 It* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_begin(It* out, Vec* v);
+#endif /* merge_units */
+void* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_begin(Iter* out, PtrVec* v); /* merge_units */
+#define std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_begin(a0, a1) ((It *)std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 It* std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_ctor(It* d, It* s);
+#endif /* merge_units */
+Word* std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_ctor(Word* dst, Word* src); /* merge_units */
+#define std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_ctor(a0, a1) ((It *)std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 It* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_end(It* out, Vec* v);
+#endif /* merge_units */
+void* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_end(Iter* out, PtrVec* v); /* merge_units */
+#define std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_end(a0, a1) ((It *)std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_end((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 unsigned char std_opEq_wrapiteratorR_wrapiteratorR(It* a, It* b);
+#endif /* merge_units */
+int std_opEq_wrapiteratorR_wrapiteratorR(Iter* a, Iter* b); /* merge_units */
+#define std_opEq_wrapiteratorR_wrapiteratorR(a0, a1) ((unsigned char)std_opEq_wrapiteratorR_wrapiteratorR((Iter *)(a0), (Iter *)(a1))) /* merge_units */
+
+#if 0 /* merge_units */
 RNode** std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_opMul(It* it);
+#endif /* merge_units */
+int std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_opMul(char* self); /* merge_units */
+#define std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_opMul(a0) ((RNode * *)std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_opMul((char *)(a0))) /* merge_units */
+
 }
 static inline bool NotEmpty(Vec* v) { return !(v->count == 0); }
 static inline bool NotEmpty2(Vec* v) { return !(std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_empty(v) != 0); }
@@ -1870,6 +1972,270 @@ extern "C" void cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate(RNode* self)
         }
     }
 }
+#undef std_vector_pod_int_begin /* merge_units */
+#undef std_vector_pod_int_end /* merge_units */
+#undef std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_empty /* merge_units */
+#undef std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_begin /* merge_units */
+#undef std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_ctor /* merge_units */
+#undef std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_end /* merge_units */
+#undef std_opEq_wrapiteratorR_wrapiteratorR /* merge_units */
+#undef std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_opMul /* merge_units */
 static inline void merge_flush_func_001A6DF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001A6DF0 */
+
+/* merge_units: begin func_001A6FC0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+int std_opEq_wrapiteratorR_wrapiteratorR(Iter* a, Iter* b) {
+    return a->p == b->p;
+}
+
+int std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_opMul(char* self) {
+    return *(int*)(self + 0);
+}
+
+void* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_end(Iter* out, PtrVec* v) {
+    out->p = v->data + v->count;
+}
+
+Word* std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtrPtr_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void* std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_begin(Iter* out, PtrVec* v) {
+    out->p = v->data;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001A6FC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001A6FC0 */
+
+/* merge_units: begin func_001A7030 */
+#pragma push /* merge_units */
+typedef struct S { int unk0; void* p; } S;
+/* Returns whether the second field is null. */
+int std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_empty(S* s) { return s->p == 0; }
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001A7030(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001A7030 */
+
+/* merge_units: begin func_001A7040 */
+#pragma push /* merge_units */
+int* std_vector_pod_int_end(PtrVec* v) {
+    return v->data + v->count;
+}
+
+int std_vector_pod_int_begin(char* self) {
+    return *(int*)(self + 8);
+}
+
+void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(void* self) {
+    return self;
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_001A7040(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001A7040 */
+
+/* merge_units: begin func_001A7080 */
+#pragma push /* merge_units */
+typedef struct Plc { V4 q; V4 pos; } Plc;
+typedef struct PV { int count; int* data; int cap; } PV;
+typedef struct RId {
+    Plc world;
+    V4 x20;
+    Plc x30;
+    Plc local;
+    V4 x70;
+    Plc x80;
+    unsigned char fA0;
+    unsigned char fA1;
+    unsigned char fA2;
+} RId;
+typedef struct Root {
+    char pad[0xB0];
+    struct Root* parent;
+    PV children;
+} Root;
+
+extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(Root* r);
+#if 0 /* merge_units */
+extern Plc* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(Root* r);
+#endif /* merge_units */
+#define cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(a0) ((Plc *)cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace((void *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cQuatVec_ctor_cQuatVecR(Plc* d, const Plc* s);
+#endif /* merge_units */
+#define cQuatVec_ctor_cQuatVecR(a0, a1) (cQuatVec_ctor_cQuatVecR((void *)(a0), (void *)(a1))) /* merge_units */
+
+extern V4* cSkaAnimAnchor_TreeNode_GetDeltaPos_WorldSpace(Root* r);
+#if 0 /* merge_units */
+extern void cVector_ctor_cVectorR(V4* d, V4* s);
+#endif /* merge_units */
+#define cVector_ctor_cVectorR(a0, a1) (cVector_ctor_cVectorR((void *)(a0), (void *)(a1))) /* merge_units */
+
+extern Plc* cSkaAnimAnchor_TreeNode_GetSkeletonTarget_WorldSpace(Root* r);
+extern void cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachParent(Root* r);
+#if 0 /* merge_units */
+extern void cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(Root* r, Plc* p);
+#endif /* merge_units */
+#define cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(a0, a1) (cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace((void *)(a0), (void *)(a1))) /* merge_units */
+
+extern void cSkaAnimAnchor_TreeNode_SetDeltaPos_WorldSpace(Root* r, V4* v);
+extern void cSkaAnimAnchor_TreeNode_SetSkeletonTarget_WorldSpace(Root* r, Plc* p);
+extern int cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(Root* r);
+extern void cSkaAnimAnchor_TreeNode_UpdateTransform(Root* r);
+extern RId* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(Root* r);
+extern void cSkaAnimAnchor_TreeNode_UpdateDeltaPos(Root* r);
+extern void cSkaAnimAnchor_TreeNode_UpdateSkeletonTarget(Root* r);
+extern int cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_PushBackActual(PV* v, Root* volatile* value);
+#if 0 /* merge_units */
+extern RId* cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(Root* r);
+#endif /* merge_units */
+#define cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(a0) ((RId *)cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2((void *)(a0))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cQuatVec_opAssign(Plc* d, Plc* s);
+#endif /* merge_units */
+#define cQuatVec_opAssign(a0, a1) (cQuatVec_opAssign((void *)(a0), (void *)(a1))) /* merge_units */
+
+extern Plc* cQuatVec_ctor_void(Plc* p);
+extern Plc* cSkaAnimAnchor_TreeNode_GetParentInverseTransform(Root* r, Plc* out);
+extern void cQuatVec_Transform(Plc* d, Plc* s);
+#if 0 /* merge_units */
+extern void cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate(Root* r);
+#endif /* merge_units */
+#define cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate(a0) (cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate((void *)(a0))) /* merge_units */
+
+extern void cVector_opAssign(V4* d, V4* s);
+extern V4* cQuaternion_ctor_void(V4* v);
+extern V4* cSkaAnimAnchor_TreeNode_GetParentInverseRotation(Root* r, V4* out);
+extern void cVector_Rotate_cQuaternionR(V4* d, V4* s);
+
+static inline Plc* RootPlc_(Root* r)
+{
+    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(r)) {
+        cSkaAnimAnchor_TreeNode_UpdateTransform(r);
+        return &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r)->world;
+    }
+    return &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r)->local;
+}
+
+static inline V4* RootMot_(Root* r)
+{
+    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(r)) {
+        cSkaAnimAnchor_TreeNode_UpdateDeltaPos(r);
+        return &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r)->x20;
+    }
+    return &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r)->x70;
+}
+
+static inline Plc* RootPose_(Root* r)
+{
+    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(r)) {
+        cSkaAnimAnchor_TreeNode_UpdateSkeletonTarget(r);
+        return &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r)->x30;
+    }
+    return &cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void(r)->x80;
+}
+
+static inline void Attach_(Root* parent, Root* volatile child)
+{
+    cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachParent(child);
+    child->parent = parent;
+    cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_PushBackActual(&parent->children, &child);
+}
+
+static inline void SetA0_(Root* r, unsigned char v) { cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(r)->fA0 = v; }
+static inline void SetA1_(Root* r, unsigned char v) { cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(r)->fA1 = v; }
+static inline void SetA2_(Root* r, unsigned char v) { cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(r)->fA2 = v; }
+
+static inline void SetLocalPlc_(Root* r, Plc* p)
+{
+    cQuatVec_opAssign(&cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(r)->local, p);
+    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(r)) {
+        Plc t;
+        RId* id;
+        cQuatVec_ctor_void(&t);
+        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(r);
+        cQuatVec_Transform(&id->local, cSkaAnimAnchor_TreeNode_GetParentInverseTransform(r, &t));
+    }
+    SetA0_(r, 1);
+}
+
+static inline void SetLocalMot_(Root* r, V4* m)
+{
+    cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate(r);
+    cVector_opAssign(&cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(r)->x70, m);
+    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(r)) {
+        V4 t;
+        RId* id;
+        cQuaternion_ctor_void(&t);
+        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(r);
+        cVector_Rotate_cQuaternionR(&id->x70, cSkaAnimAnchor_TreeNode_GetParentInverseRotation(r, &t));
+    }
+    SetA1_(r, 1);
+}
+
+static inline void SetLocalPose_(Root* r, Plc* p)
+{
+    cQuatVec_opAssign(&cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(r)->x80, p);
+    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(r)) {
+        Plc t;
+        RId* id;
+        cQuatVec_ctor_void(&t);
+        id = cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2(r);
+        cQuatVec_Transform(&id->x80, cSkaAnimAnchor_TreeNode_GetParentInverseTransform(r, &t));
+    }
+    SetA2_(r, 1);
+}
+
+/* gcc-style asm copy: MW asm{} or plain struct copy mis-orders the &p1 address vs the lq */
+static inline void GCp(void* d, const void* s) { void* dd = d; const void* ss = s; __int128 t; __asm__ volatile("lq %0, 0(%1); sq %0, 0(%2)" : "=&r"(t) : "r"(ss), "r"(dd) : "memory"); }
+void cSkaAnimAnchor_TreeNode_AttachParent(Root* r, Root* parent)
+{
+    Plc p1;
+    V4 m;
+    Plc p2;
+
+    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void_2(r)) {
+        Plc a;
+        V4 b;
+        Plc c;
+        cQuatVec_ctor_cQuatVecR(&a, cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(r));
+        cVector_ctor_cVectorR(&b, cSkaAnimAnchor_TreeNode_GetDeltaPos_WorldSpace(r));
+        cQuatVec_ctor_cQuatVecR(&c, cSkaAnimAnchor_TreeNode_GetSkeletonTarget_WorldSpace(r));
+        cTreeNode_cSkaAnimAnchor_TreeNodeData_DetachParent(r);
+        cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(r, &a);
+        cSkaAnimAnchor_TreeNode_SetDeltaPos_WorldSpace(r, &b);
+        cSkaAnimAnchor_TreeNode_SetSkeletonTarget_WorldSpace(r, &c);
+    }
+    { Plc* s = RootPlc_(r); GCp(&p1.q, &s->q); GCp(&p1.pos, &s->pos); }
+    m = *RootMot_(r);
+    { Plc* s = RootPose_(r); GCp(&p2.q, &s->q); GCp(&p2.pos, &s->pos); }
+    Attach_(parent, r);
+    SetLocalPlc_(r, &p1);
+    SetLocalMot_(r, &m);
+    SetLocalPose_(r, &p2);
+}
+#undef cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */
+#undef cQuatVec_ctor_cQuatVecR /* merge_units */
+#undef cVector_ctor_cVectorR /* merge_units */
+#undef cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace /* merge_units */
+#undef cTreeNode_cSkaAnimAnchor_TreeNodeData_Data_void_2 /* merge_units */
+#undef cQuatVec_opAssign /* merge_units */
+#undef cSkaAnimAnchor_TreeNode_TellChildrenNeedToUpdate /* merge_units */
+static inline void merge_flush_func_001A7080(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001A7080 */

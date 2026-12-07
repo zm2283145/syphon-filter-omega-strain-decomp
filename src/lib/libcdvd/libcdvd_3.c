@@ -1,17 +1,35 @@
 /*
- * lib/libcdvd: 3 files, 00118948-00118CD8
+ * lib/libcdvd: 6 files, 001188F0-00118CF8
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin func_001188F0 */
+extern int D_004878A4;
+extern void (*D_004E9D08)(void *);
+extern int D_004E9D0C;
+extern void *D_004E9D10;
+void _sceCd_Poff_Intr(void)
+{
+    void (*fn)(void *) = D_004E9D08;
+    if (fn && D_004878A4 == 0) {
+        register int sgp asm("$16");
+        /* $gp cannot be named in C: save it, load the callback's gp, restore it after the call */
+        __asm__ volatile ("move %0, $gp; lw $gp, %1" : "=r" (sgp) : "m" (D_004E9D0C));
+        fn(D_004E9D10);
+        __asm__ volatile ("move $gp, %0" : : "r" (sgp));
+    }
+}
+/* merge_units: end func_001188F0 */
 
 /* merge_units: begin func_00118948 */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 int sceSifAddCmdHandler(int, int *, int);                         
 int DIntr();                                
-int EIntr();                                  
-extern int D_004878A4;
+int EIntr();
 extern int D_004878C0;
-extern int _sceCd_Poff_Intr;
+#define _sceCd_Poff_Intr _sceCd_Poff_Intr__mu_func_00118948 /* merge_units */
+extern int _sceCd_Poff_Intr __asm__("_sceCd_Poff_Intr");
 
 int PowerOffCB(void) {
     int temp_s0;
@@ -26,6 +44,7 @@ int PowerOffCB(void) {
     D_004878C0 = 1;
     return 1;
 }
+#undef _sceCd_Poff_Intr /* merge_units */
 /* merge_units: end func_00118948 */
 
 /* merge_units: begin func_001189C0 */
@@ -116,10 +135,8 @@ int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer)
 
 #include "types.h"
 
-#if 0 /* merge_units */
-extern int sceCdLayerSearchFile(int, int, int);
-#endif /* merge_units */
-#define sceCdLayerSearchFile(a0, a1, a2) (sceCdLayerSearchFile((sceCdlFILE *)(a0), (const char *)(a1), (a2))) /* merge_units */
+#define sceCdLayerSearchFile sceCdLayerSearchFile__mu_func_00118CD8 /* merge_units */
+extern int sceCdLayerSearchFile(int, int, int) __asm__("sceCdLayerSearchFile");
 
 
 int sceCdSearchFile_2(int a0, int a1) {
@@ -130,3 +147,74 @@ int sceCdSearchFile_2(int a0, int a1) {
 }
 #undef sceCdLayerSearchFile /* merge_units */
 /* merge_units: end func_00118CD8 */
+
+/* merge_units: begin func_00118CF8 */
+extern int D_004878BC;
+extern RpcCd D_00488A50;
+extern char D_00498CD0[];
+extern char D_00498CF8[];
+#define scePrintf scePrintf__mu_func_00118CF8 /* merge_units */
+extern int scePrintf(const char *, ...) __asm__("scePrintf");
+
+int _sceCd_ncmd_prechk(int cmd)
+{
+    int i;
+    cmd_sem_init();
+    if (D_004878A8 != PollSema(D_004878A8)) {
+        if (D_00487890 > 0) scePrintf(D_00498CD0, cmd, D_0048789C);
+        return 0;
+    }
+    D_0048789C = cmd;
+    ReferThreadStatus(D_004E9D18, &D_004E9D20);
+    if (sceCdSync(1)) {
+        SignalSema(D_004878A8);
+        return 0;
+    }
+    sceSifInitRpc(0);
+    if (D_004878BC >= 0) return 1;
+    while (1) {
+        if (sceSifBindRpc(&D_00488A50, 0x80000595, 0) < 0) {
+            if (D_00487890 > 0) scePrintf(D_00498CF8);
+            i = 0x100000;
+            while (i--) ;
+            continue;
+        }
+        if (D_00488A50.serve != 0) break;
+        i = 0x100000;
+        while (i--) ;
+    }
+    D_004878BC = 0;
+    return 1;
+}
+#undef scePrintf /* merge_units */
+/* merge_units: end func_00118CF8 */
+
+/* merge_units: begin func_00118E68 */
+#define D_00488A50 D_00488A50__mu_func_00118E68 /* merge_units */
+extern char D_00488A50[] __asm__("D_00488A50");
+
+const unsigned int D_00487900[32] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+#define D_004878A8 D_004878A8__mu_func_00118E68 /* merge_units */
+extern int D_004878A8 __asm__("D_004878A8");
+
+extern int _sceCd_ncmd_prechk(int);
+
+#define sceSifCallRpc sceSifCallRpc__mu_func_00118E68 /* merge_units */
+extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *endf, void *endp) __asm__("sceSifCallRpc");
+
+int sceCdNcmdDiskReady(void)
+{
+    int r;
+    if (!_sceCd_ncmd_prechk(2)) return 0;
+    if (sceSifCallRpc(D_00488A50, 0xE, 0, 0, 0, ((int*)D_00487900), 4, 0, 0) < 0) {
+        SignalSema(D_004878A8);
+        return 0;
+    }
+    r = *(int *)((unsigned int)((int*)D_00487900) | 0x20000000);
+    SignalSema(D_004878A8);
+    return r;
+}
+#undef D_00488A50 /* merge_units */
+#undef D_004878A8 /* merge_units */
+#undef sceSifCallRpc /* merge_units */
+/* merge_units: end func_00118E68 */

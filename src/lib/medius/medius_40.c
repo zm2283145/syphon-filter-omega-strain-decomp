@@ -1,5 +1,5 @@
 /*
- * lib/medius: 5 files, 002F3228-002F3308
+ * lib/medius: 6 files, 002F3228-002F3388
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -75,7 +75,8 @@ void DestroyPlayerSet(int handle)
 /* merge_units: begin medius_2F3308 */
 typedef struct L2F3308 { struct L2F3308 *prev; struct L2F3308 *next; } L2F3308;
 typedef struct List2F3308 { int count; L2F3308 *head; } List2F3308;
-extern int GetRefFromSet(List2F3308 *, int);
+#define GetRefFromSet GetRefFromSet__mu_medius_2F3308 /* merge_units */
+extern int GetRefFromSet(List2F3308 *, int) __asm__("GetRefFromSet");
 extern L2F3308 *CreatePlayerRef(char *);
 void AddRefToSet(List2F3308 *l, char *item)
 {
@@ -93,4 +94,24 @@ void AddRefToSet(List2F3308 *l, char *item)
     h->prev = n;
     n->prev->next = n;
 }
+#undef GetRefFromSet /* merge_units */
 /* merge_units: end medius_2F3308 */
+
+/* merge_units: begin medius_2F3388 */
+typedef struct I2F33 { char pad[0x34]; int key; } I2F33;
+typedef struct N2F33 { int unk0; struct N2F33* next; I2F33* item; } N2F33;
+typedef struct L2F33 { int unk0; N2F33* head; } L2F33;N2F33* GetRefFromSet(L2F33* l, int key)
+{
+    N2F33* n = l->head;
+    N2F33* first;
+    if (n != 0) {
+        first = n;
+        do {
+            if (n->item->key == key) return n;
+            n = n->next;
+            if (n == first) n = 0;
+        } while (n != 0);
+    }
+    return 0;
+}
+/* merge_units: end medius_2F3388 */

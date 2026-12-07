@@ -249,7 +249,11 @@ How each block is put together:
   `((T*)&D_X)`. An `extern "C"` linkage specifier stays in declarations but
   is excluded from the generated cast type. A later block that uses the
   object without declaring it (its duplicate declaration was dropped when
-  its own unit was first merged) gets the same object macro. Pointers to
+  its own unit was first merged) gets the same   object macro). A carried object macro is not added to a block that names
+  the object in a top-level item other than a function definition (a
+  declaring macro such as `DEFINE_VTABLE_BASE_DTOR(f, D_X, base)` or an
+  `extern "C" { ... }` line), since the macro would expand inside that
+  declaration. Pointers to
   arrays (`T (*D_X)[16]`) use `(*(T (**)[16])&D_X)` and two-dimensional arrays
   (`T D_X[][11]`) use `((T (*)[11])&D_X)`. When only the blocks declare the
   object (no header or shared declaration) and they disagree, the first block
@@ -304,6 +308,38 @@ How each block is put together:
   block's declaration in its own file) gets the same redeclaration, but only
   if every use is inside a function definition. A file-scope macro might
   define the function.
+- **Assembler-label aliases** (GCC kinds only; the last form tried for a
+  gcc/gcc29/gcc296 group). GCC rejects a block-scope `extern` whose type
+  conflicts with a visible file-scope declaration, so LOCAL cannot help in C.
+  Instead, a block whose own prototype or object declaration differs from the
+  file's canonical one (the first non-static definition in the group, else
+  the first prototype a quoted header declares, else the first block
+  declaration) renames the identifier for the rest of the block and binds it
+  to the real symbol with an assembler label:
+
+  ```c
+  #define IsNullRCKey IsNullRCKey__mu_medius_2F8C50 /* merge_units */
+  extern int IsNullRCKey(B2F8C50 *) __asm__("IsNullRCKey");
+  ...
+  #undef IsNullRCKey /* merge_units */
+  ```
+
+  The block's calls and loads then compile against its own declaration,
+  exactly as in its unit's file, while the object file still references the
+  one symbol (`jal IsNullRCKey`, or a `.data`-relative relocation when the
+  alias names an object the same file defines). ee-gcc 2.9 and 2.95 accept
+  an asm label on a symbol that the same file defines. MWCC rejects
+  `__asm__` labels, so this mode is never tried for Metrowerks groups.
+  Static names, macros, declarations with `__attribute__`, and C++ / `extern
+  "C" {}` blocks are left alone.
+  A weak callee stub, `int __attribute__((weak, section(".dtors_drop")))
+  f(...) { return 0; }` (see MATCHING_TECHNIQUES.md), for a function that an
+  earlier block already defines is handled the same way: an identical stub
+  is dropped, and a stub with other parameter types is disabled with `#if 0`.
+  It is replaced by the aliased `extern` declaration of its own prototype, so
+  each block keeps its own view of the callee and the file does not define
+  the symbol twice.
+  The group's byte check still decides whether the result matches.
 - **Blocks that disagree on the number of parameters** (`void *h(S *p, int n);`
   in one block, `void h(void *p);` or `int h(void);` in another): when no
   prototype is variadic and every parameter and non-void result is word-sized

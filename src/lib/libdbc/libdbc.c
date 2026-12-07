@@ -1,5 +1,5 @@
 /*
- * lib/libdbc: 3 files, 0026A2D0-0026B1F0
+ * lib/libdbc: 11 files, 0026A2D0-0026B838
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -384,16 +384,12 @@ int scePad2Init(void) {
 
 /* merge_units: begin libdbc_26B230 */
 typedef struct E26B230 { int used; char pad[0x330]; } E26B230;
-#if 0 /* merge_units */
-extern int D_0048B250;
-#endif /* merge_units */
-#define D_0048B250 (*(int*)&D_0048B250) /* merge_units */
+#define D_0048B250 D_0048B250__mu_libdbc_26B230 /* merge_units */
+extern int D_0048B250 __asm__("D_0048B250");
 
 
-#if 0 /* merge_units */
-extern E26B230 D_004FBB88[16];
-#endif /* merge_units */
-#define D_004FBB88 ((E26B230*)&D_004FBB88) /* merge_units */
+#define D_004FBB88 D_004FBB88__mu_libdbc_26B230 /* merge_units */
+extern E26B230 D_004FBB88[16] __asm__("D_004FBB88");
 
 
 extern int scePad2DeleteSocket(int i);
@@ -412,3 +408,271 @@ int scePad2End(void)
 #undef D_0048B250 /* merge_units */
 #undef D_004FBB88 /* merge_units */
 /* merge_units: end libdbc_26B230 */
+
+/* merge_units: begin libdbc_26B298 */
+typedef struct N26B298 { unsigned char b[16]; } N26B298;
+typedef struct P26B298 { int f0; int f4; int f8; int fc; N26B298 name; } P26B298;
+typedef struct S26B298 { int f0; int f4; int f8; int fc; int f10; N26B298 name; } S26B298;
+typedef struct E26B298 { int used; char pad[0xC]; void* buf; char pad2[0x334 - 0x14]; } E26B298;
+#define D_004FBB88 D_004FBB88__mu_libdbc_26B298 /* merge_units */
+extern E26B298 D_004FBB88[] __asm__("D_004FBB88");
+#define sceDbcCreateSocket sceDbcCreateSocket__mu_libdbc_26B298 /* merge_units */
+extern int sceDbcCreateSocket(S26B298* p, void* rbuf, void* sbuf) __asm__("sceDbcCreateSocket");
+extern int scePrintf(const char* fmt, ...);
+extern void scePad2InitDmaDBuff(int i);
+int scePad2CreateSocket(P26B298* p, void* buf)
+{
+    S26B298 s;
+    int r;
+    if ((int)buf & 0x3F) {
+        scePrintf("libpad2: buffer addr is not 64 byte align. %08x\n", buf);
+        return -1;
+    }
+    if (p) {
+        s.f0 = p->f0;
+        s.f8 = p->f4;
+        s.fc = p->f8;
+        s.f10 = p->fc;
+        s.name = p->name;
+    } else {
+        s.f0 = 0;
+        s.f8 = 0;
+        s.fc = 0;
+        s.f10 = 0;
+        s.name.b[0] = 0;
+    }
+    s.f4 = 1;
+    s.f0 |= 1;
+    r = sceDbcCreateSocket(&s, buf, (char*)buf + 0x80);
+    if (r < 0) return r;
+    D_004FBB88[r].used = 1;
+    D_004FBB88[r].buf = buf;
+    scePad2InitDmaDBuff(r);
+    return r;
+}
+#undef D_004FBB88 /* merge_units */
+#undef sceDbcCreateSocket /* merge_units */
+/* merge_units: end libdbc_26B298 */
+
+/* merge_units: begin libdbc_26B3A0 */
+typedef struct E26B3A0 { int f0; int f4; int f8; int fc; char pad[0x334 - 0x10]; } E26B3A0;
+#define D_004FBB88 D_004FBB88__mu_libdbc_26B3A0 /* merge_units */
+extern E26B3A0 D_004FBB88[] __asm__("D_004FBB88");
+extern int sceDbcDeleteSocket(int port);
+int scePad2DeleteSocket(int port)
+{
+    int r = sceDbcDeleteSocket(port);
+    if (r >= 0) {
+        int off = port * sizeof(E26B3A0);
+        ((E26B3A0*)(off + (int)D_004FBB88))->f0 = 0;
+        D_004FBB88[port].f4 = 0;
+        D_004FBB88[port].fc = 0;
+        return 1;
+    }
+    return r;
+}
+#undef D_004FBB88 /* merge_units */
+/* merge_units: end libdbc_26B3A0 */
+
+/* merge_units: begin libdbc_26B3F8 */
+typedef struct R26B3F8 { unsigned char b0, b1, b2, b3; int f4; char pad[0x14]; unsigned char name[0x20]; } R26B3F8;
+typedef struct E26B3F8 { int f0; int f4; char pad[0xC]; unsigned char f14[0x334 - 0x14]; } E26B3F8;
+#define D_004FBB88 D_004FBB88__mu_libdbc_26B3F8 /* merge_units */
+extern E26B3F8 D_004FBB88[] __asm__("D_004FBB88");
+extern void* memcpy(void* d, const void* s, unsigned int n);
+extern int scePad2LinkDriver(int port);
+extern R26B3F8* scePad2GetSide(int port);
+extern void scePad2SetButtonOrder(unsigned char* p, unsigned char* q);
+int scePad2Read(int port, unsigned char* dst)
+{
+    R26B3F8* r;
+    if (D_004FBB88[port].f0 == 0) return -1;
+    if (D_004FBB88[port].f4 == 0) {
+        if (scePad2LinkDriver(port) < 0) return -1;
+    }
+    r = scePad2GetSide(port);
+    if (r->b2 && r->name) {
+        memcpy(dst, r->name, r->b2);
+        scePad2SetButtonOrder(r->name + r->b2, D_004FBB88[port].f14);
+    }
+    if (r->f4 == 0) return -1;
+    return r->b2;
+}
+#undef D_004FBB88 /* merge_units */
+/* merge_units: end libdbc_26B3F8 */
+
+/* merge_units: begin libdbc_26B4D0 */
+typedef struct R26B4D0 { unsigned char b0, b1, b2, b3; int f4; char pad[0x14]; unsigned char name[0x20]; } R26B4D0;
+typedef struct E26B4D0 { int f0; int f4; char pad[0xC]; unsigned char f14[0x334 - 0x14]; } E26B4D0;
+#define D_004FBB88 D_004FBB88__mu_libdbc_26B4D0 /* merge_units */
+extern E26B4D0 D_004FBB88[] __asm__("D_004FBB88");
+#define scePad2GetState scePad2GetState__mu_libdbc_26B4D0 /* merge_units */
+extern void scePad2GetState() __asm__("scePad2GetState");
+extern R26B4D0* scePad2GetSide2(int port);
+int scePad2GetButtonProfile(int port, unsigned char* dst)
+{
+    R26B4D0* r;
+    scePad2GetState(port);
+    if (D_004FBB88[port].f4 == 0) {
+        if (scePad2LinkDriver(port) < 0) return -1;
+    }
+    r = scePad2GetSide2(port);
+    if (r->b3 && r->name) {
+        memcpy(dst, r->name + r->b2, r->b3);
+        scePad2SetButtonOrder(r->name + r->b2, D_004FBB88[port].f14);
+    }
+    if (r->f4 == 0) return -1;
+    return r->b3;
+}
+#undef D_004FBB88 /* merge_units */
+#undef scePad2GetState /* merge_units */
+/* merge_units: end libdbc_26B4D0 */
+
+/* merge_units: begin libdbc_26B5A0 */
+typedef struct DbcCmd_b5a0 {
+    unsigned long cmd : 14;
+    unsigned long mode : 2;
+    unsigned long len : 8;
+    unsigned long dev : 8;
+} DbcCmd_b5a0;
+
+
+typedef struct Dev_b5a0 {
+    int h0;
+    int active;
+    char rest[0x334 - 8];
+} Dev_b5a0;
+
+typedef struct Ent_b5a0 {
+    unsigned char b0;
+    int active;
+} Ent_b5a0;
+
+#define D_004FBB88 D_004FBB88__mu_libdbc_26B5A0 /* merge_units */
+extern Dev_b5a0 D_004FBB88[] __asm__("D_004FBB88");
+extern int scePad2LinkDriver(int dev);
+extern int scePad2CheckDma(int dev);
+#define scePad2GetSide2 scePad2GetSide2__mu_libdbc_26B5A0 /* merge_units */
+extern Ent_b5a0 *scePad2GetSide2(int dev) __asm__("scePad2GetSide2");
+extern void scePad2InitDmaDBuff(int dev);
+extern int sceDbcReceiveData(int a, int b, int *len, unsigned char *out);
+
+int scePad2GetState(int dev)
+{
+    unsigned char data;
+    int len;
+    long c;
+    Ent_b5a0 *p;
+
+    if (D_004FBB88[dev].active == 0) {
+        if (scePad2LinkDriver(dev) < 0) return 0;
+    }
+    if (scePad2CheckDma(dev) != 0) {
+        p = scePad2GetSide2(dev);
+        if (p->active == 0) {
+            if (scePad2LinkDriver(dev) < 0) goto fail;
+        }
+        data = p->b0;
+    } else {
+        c &= ~0x3FFFL;
+        c |= 12;
+        c &= ~0xC000L;
+        c |= 0x8000;
+        c &= ~0xFF0000L;
+        c |= 0x10000;
+        c &= ~0xFF000000L;
+        c |= 0x1000000;
+        if (sceDbcReceiveData(dev, c, &len, &data) < 0) {
+        fail:
+            D_004FBB88[dev].active = 0;
+            scePad2InitDmaDBuff(dev);
+            return 0;
+        }
+    }
+    return data;
+}
+#undef D_004FBB88 /* merge_units */
+#undef scePad2GetSide2 /* merge_units */
+/* merge_units: end libdbc_26B5A0 */
+
+/* merge_units: begin libdbc_26B6E0 */
+typedef struct Field_b6e0 {
+    int valid;
+    int nbits;
+    int byte;
+    int shift;
+} Field_b6e0;
+
+typedef struct Dev_b6e0 {
+    char hdr[0x14];
+    Field_b6e0 f[50]; /* sizeof == 0x334 */
+} Dev_b6e0;
+
+#define D_004FBB88 D_004FBB88__mu_libdbc_26B6E0 /* merge_units */
+extern Dev_b6e0 D_004FBB88[] __asm__("D_004FBB88");
+
+int scePad2GetButtonInfo(int dev, unsigned char *data, int idx)
+{
+    Field_b6e0 e = D_004FBB88[dev].f[idx];
+    unsigned char v;
+
+    if (e.valid != 0) {
+        switch (e.nbits) {
+        case 1:
+            if ((data[e.byte] >> e.shift) & 1) return 0;
+            return 1;
+        case 8:
+            v = data[e.byte] >> e.shift;
+            if (e.shift != 0) {
+                e.byte++;
+                v |= data[e.byte] << (8 - e.shift);
+            }
+            return v;
+        default:
+            return -1;
+        }
+    }
+    return -1;
+}
+#undef D_004FBB88 /* merge_units */
+/* merge_units: end libdbc_26B6E0 */
+
+/* merge_units: begin libdbc_26B7C0 */
+typedef struct R26B7C0 { unsigned char b0, b1, b2, b3; int f4; char pad[0x14]; unsigned char name[0x20]; char pad2[0x7C - 0x3C]; int f7c; } R26B7C0;
+typedef struct E26B7C0 { char pad[0x10]; R26B7C0* recs; char pad2[0x334 - 0x14]; } E26B7C0;
+#define D_004FBB88 D_004FBB88__mu_libdbc_26B7C0 /* merge_units */
+extern E26B7C0 D_004FBB88[] __asm__("D_004FBB88");
+extern void* memset(void* d, int c, unsigned int n);
+void scePad2InitDmaDBuff(int i)
+{
+    R26B7C0* r = D_004FBB88[i].recs;
+    int n;
+    for (n = 1; n >= 0; n--) {
+        r->b0 = 0;
+        r->f7c = 0;
+        r->b1 = 0;
+        r->b3 = 0;
+        r->b2 = 0;
+        r->f4 = 0;
+        memset(r->name, 0xFF, 0x20);
+        r++;
+    }
+}
+#undef D_004FBB88 /* merge_units */
+/* merge_units: end libdbc_26B7C0 */
+
+/* merge_units: begin libdbc_26B838 */
+typedef struct E26B838 { int f0; int f4; int f8; int fc; char pad[0x334 - 0x10]; } E26B838;
+#define D_004FBB88 D_004FBB88__mu_libdbc_26B838 /* merge_units */
+extern E26B838 D_004FBB88[] __asm__("D_004FBB88");
+extern int sceDbcGetDepNumber(int port);
+int scePad2LinkDriver(int port)
+{
+    int n = sceDbcGetDepNumber(port);
+    if (n < 0) return n;
+    D_004FBB88[port].fc = n;
+    D_004FBB88[port].f4 = 1;
+    return n;
+}
+#undef D_004FBB88 /* merge_units */
+/* merge_units: end libdbc_26B838 */

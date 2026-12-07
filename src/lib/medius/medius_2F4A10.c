@@ -1,8 +1,0 @@
-#include "types.h"
-
-static const unsigned int dat_00490808[16] = { 0x11, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
-extern int RSADecryptBlock(int, int, int, int);
-
-int RSAEncryptBlock(int a0, int a1, int a2) {
-    return RSADecryptBlock(a0, (int)((char*)dat_00490808), a1, a2);
-}

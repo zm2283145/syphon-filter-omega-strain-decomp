@@ -1,6 +1,29 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, naming round 13)
+## Latest verified snapshot (2026-12-07, merge-tool batch tm13)
+
+Tool-level merging took 3,746 -> 3,696 units (-50).
+- `tools/merge_units.py` now handles parts that declare the same function or
+  global differently. In gcc modules each part keeps its own declaration under
+  a temporary alias bound to the real symbol (the Metrowerks compiler rejects
+  this, so it is never used there). Identical repeated weak stubs are dropped,
+  and differing ones become aliased declarations. Names after
+  `__attribute__((...))` are parsed correctly, and object macros are no
+  longer carried into parts that declare the object another way.
+- gcc conflicting-type split points fell from 132 to 15, and compile errors
+  overall from 363 to 212. The remaining Metrowerks conflicts (redeclarations
+  and overloads) need source-level fixes.
+- Gains: medius +22, libdbc +9, libkernl +5, rt_xmlparse +3, libcdvd and
+  libinsck +2 each, and libgcc, libmpeg, usbkb, human, npc, path and weapon
+  +1 each.
+
+Region manifests, symbol maps and `config/same_invocation.json` are
+unchanged. US: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+PAL 485 and Korean 733 region-source; no carried-over match was lost in
+either region.
+
+## Previous verified snapshot (2026-12-07, naming round 13)
 
 Five more names (4 of the 79 remaining `func_` names, plus one correction).
 - `cHermiteSplineWithScaledDuration_cQuaternion_dtor` (0x17D7F0, corrected)

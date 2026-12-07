@@ -1,8 +1,21 @@
 /*
- * lib/medius: 28 files, 002F4A38-002F4FF0
+ * lib/medius: 29 files, 002F4A10-002F4A38
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin medius_2F4A10 */
+#include "types.h"
+
+static const unsigned int dat_00490808[16] = { 0x11, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+#define RSADecryptBlock RSADecryptBlock__mu_medius_2F4A10 /* merge_units */
+extern int RSADecryptBlock(int, int, int, int) __asm__("RSADecryptBlock");
+
+int RSAEncryptBlock(int a0, int a1, int a2) {
+    return RSADecryptBlock(a0, (int)((char*)dat_00490808), a1, a2);
+}
+#undef RSADecryptBlock /* merge_units */
+/* merge_units: end medius_2F4A10 */
 
 /* merge_units: begin medius_2F4A38 */
 typedef struct B_002F4A38 { int w[32]; } B_002F4A38;
@@ -27,25 +40,20 @@ void RSADecryptBlock(void *m, void *x, void *y, void *out)
 /* merge_units: end medius_2F4A38 */
 
 /* merge_units: begin medius_2F4CD0 */
-#include "types.h"
-
 static const unsigned int dat_00490848[16] = { 0x11, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
-#if 0 /* merge_units */
-extern int RSADecrypt(int, int, int, int, int);
-#endif /* merge_units */
-int RSADecrypt(); /* merge_units */
+#define RSADecrypt RSADecrypt__mu_medius_2F4CD0 /* merge_units */
+extern int RSADecrypt(int, int, int, int, int) __asm__("RSADecrypt");
 
 
 int RSAEncrypt(int a0, int a1, int a2, int a3) {
     return RSADecrypt(a0, (int)((char*)dat_00490848), a1, a2, a3);
 }
+#undef RSADecrypt /* merge_units */
 /* merge_units: end medius_2F4CD0 */
 
 /* merge_units: begin medius_2F4D00 */
-#if 0 /* merge_units */
-extern void RSADecryptBlock(int, int, char *, char *);
-#endif /* merge_units */
-#define RSADecryptBlock(a0, a1, a2, a3) (RSADecryptBlock((void *)(a0), (void *)(a1), (void *)(a2), (void *)(a3))) /* merge_units */
+#define RSADecryptBlock RSADecryptBlock__mu_medius_2F4D00 /* merge_units */
+extern void RSADecryptBlock(int, int, char *, char *) __asm__("RSADecryptBlock");
 
 int RSADecrypt(int a, int b, char *src, char *dst, unsigned int len)
 {

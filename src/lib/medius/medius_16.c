@@ -1,319 +1,178 @@
 /*
- * lib/medius: 12 files, 002DABD8-002DB140
+ * lib/medius: 8 files, 002EF200-002EF230
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_002DABD8 */
-extern char *GetPlayerFromGroup(int);
-extern char *GetGrid(char *, int);
-extern void GridRemovePlayer(char *, int);
-extern int GetResourceManager(char *);
-extern void ReleaseSequencer(int, int);
-extern void ReleaseCodec(int, int);
-extern void RemovePlayerFromGroup(char *, int);
-void RemovePlayer(char *s)
-{
-    char *c = GetPlayerFromGroup(*(int *)(s + 0x6C));
-    char *n;
-    if (c == 0) return;
-    if (*(int *)(c + 0x30) > 0) {
-        n = GetGrid(s, *(int *)(c + 0x30));
-        if (n) GridRemovePlayer(n, *(int *)(c + 0x34));
-    }
-    if (*(char **)(s + 0x64)) GridRemovePlayer(*(char **)(s + 0x64), *(int *)(c + 0x34));
-    if (*(int *)(c + 0x848)) {
-        ReleaseSequencer(GetResourceManager(s), *(int *)(c + 0x848));
-        *(int *)(c + 0x848) = 0;
-    }
-    if (*(int *)(c + 0x84C)) {
-        ReleaseCodec(GetResourceManager(s), *(int *)(c + 0x84C));
-        *(int *)(c + 0x84C) = 0;
-    }
-    RemovePlayerFromGroup(s + 0x6C, *(int *)(c + 0x34));
-}
-/* merge_units: end func_002DABD8 */
-
-/* merge_units: begin func_002DACB0 */
-#if 0 /* merge_units */
-extern void GetGrid(char *, int);
-#endif /* merge_units */
-#define GetGrid(a0, a1) ((void)GetGrid((a0), (a1))) /* merge_units */
-
-
-
-extern int GetSpeakAllowedGrid(char *);
-int GetState(char *o)
-{
-    int n = *(int *)(o + 0x98);
-    if (n > 0) GetGrid(o, n);
-    if (GetSpeakAllowedGrid(o)) *(int *)(o + 0x70) |= 8;
-    else *(int *)(o + 0x70) &= ~8;
-    return *(int *)(o + 0x70);
-}
-#undef GetGrid /* merge_units */
-/* merge_units: end func_002DACB0 */
-
-/* merge_units: begin func_002DAD10 */
+/* merge_units: begin medius_2EF200 */
 #include "types.h"
-typedef struct S_002DAD10 {
-    char pad[0x28];
-    unsigned int t0, t1;
-    unsigned int n0, n1;
-    unsigned int t2, t3;
-    unsigned int n2, n3;
-} S_002DAD10;
-void GetCPULoad(S_002DAD10* s, float* a, float* b, float* c, float* d)
-{
-    if (s->t0 != 0) *a = ((float)s->n0 * 1600.0f) / (float)s->t0;
-    else *a = 0;
-    if (s->t1 != 0) *b = ((float)s->n1 * 1600.0f) / (float)s->t1;
-    else *b = 0;
-    if (s->t2 != 0) *c = (float)s->n2 / (float)s->t2;
-    else *c = 0;
-    if (s->t3 != 0) *d = (float)s->n3 / (float)s->t3;
-    else *d = 0;
-}
-/* merge_units: end func_002DAD10 */
 
-/* merge_units: begin func_002DAF00 */
-typedef enum { TyEnum_0 } TyEnum;
-typedef struct C2DAF00 { char p[0x20]; int x20; int x24; int x28; } C2DAF00;
-typedef struct S2DAF00 { char p0[0x68]; C2DAF00 *x68; char p1[0x84 - 0x6C]; int x84; int x88; int x8C; char p2[0xBC - 0x90]; TyEnum xBC; char p3[0xD4 - 0xC0]; void (*xD4)(void *, int, int); } S2DAF00;
-extern void rt_udp_get_resolved_address(int, char *, int *);
-extern int rt_audio_stringtoip(char *);
-void rt_audio_process_resolve_event(S2DAF00 *s, int flag)
+#define GridUpdateSpeakStatus GridUpdateSpeakStatus__mu_medius_2EF200 /* merge_units */
+extern int GridUpdateSpeakStatus(int) __asm__("GridUpdateSpeakStatus");
+
+int IsSpeakDisallowedInGrid(int a0) {
+    int s0, v0, v1;
+
+    s0 = a0;
+    v0 = GridUpdateSpeakStatus(a0);
+    v1 = *(int*)((char*)s0 + 104);
+    v0 = 0 + -1;
+    if (v1 != 0) v0 = 0;
+    goto ret;
+ret:
+    return v0;
+}
+#undef GridUpdateSpeakStatus /* merge_units */
+/* merge_units: end medius_2EF200 */
+
+/* merge_units: begin func_002EF230 */
+#define F(p,T,o) (*(T *)((char *)(p) + (o)))
+typedef struct E2EF230 { int key; int a; int used; int b; int c; } E2EF230;
+extern int GetLocalID(void *, int *);
+extern int GetResourceManager(int);
+extern int GetResourceLimit(int);
+extern int GetUsedSequencerCount(int);
+extern int GetPlayerCountInSet(void *);
+void GridUpdateSpeakStatus(void *s)
+{
+    int me = 0xFFFF;
+    int h, a, i;
+    GetLocalID(F(s, void *, 8), &me);
+    for (i = 0; i < F(s, int, 0x5C); i++)
+        if (F(s, E2EF230 *, 0x60)[i].used == 2) break;
+    if (i < F(s, int, 0x5C)) {
+        h = GetResourceManager(F(s, int, 8));
+        a = GetResourceLimit(h);
+        if (GetUsedSequencerCount(h) < a) goto one;
+        if (GetPlayerCountInSet((char *)s + 0x50) <= a + 1) goto one;
+    }
+    F(s, int, 0x68) = 0;
+    return;
+one:
+    F(s, int, 0x68) = 1;
+}
+/* merge_units: end func_002EF230 */
+
+/* merge_units: begin func_002EF330 */
+typedef struct H2EF330 { short type; short id; unsigned short count; short pad; int self; int pad2; } H2EF330;
+typedef struct E2EF330 { int key; int a; int used; int b; int c; } E2EF330;
+extern int GetCurChannel(int);
+extern void GridSetPackHeader(void *, void *, int, int);
+extern int SendPackage(int, int, void *, void *, int);
+int GridSendGreeting(void *s, int key, int force)
 {
     char buf[16];
-    int v;
-    if (flag == 0) {
-        rt_udp_get_resolved_address(s->x8C, buf, &s->x88);
-        v = rt_audio_stringtoip(buf);
-        s->x84 = v;
-        s->x68->x20 = v;
-        s->xBC = 2;
-        s->x68->x28 = s->x88;
-        if (s->xD4) s->xD4(s, s->x84, s->x88);
-    } else {
-        s->x88 = 0;
-        s->x84 = 0;
-        s->x68->x20 = 0;
-        s->xBC = 2;
-        s->x68->x28 = s->x88;
-        if (s->xD4) s->xD4(s, s->x84, s->x88);
+    H2EF330 h;
+    int me = 0xFFFF;
+    int n, c;
+    E2EF330 *e;
+    GetLocalID(F(s, void *, 8), &me);
+    h.self = me;
+    h.id = GetCurChannel(F(s, int, 8));
+    h.type = 0xC;
+    h.count = 0;
+    n = F(s, int, 0x5C);
+    if (n > 0) {
+        e = F(s, E2EF330 *, 0x60);
+        c = 0;
+        for (; n != 0; n--, e++)
+            if (e->used == 0 || e->key == key) c++;
+        h.count = c;
     }
-}
-/* merge_units: end func_002DAF00 */
-
-/* merge_units: begin func_002DAFB8 */
-typedef struct S2DAFB8 {
-    char p0[0x8C];
-    int x8C;
-} S2DAFB8;
-extern void rt_udp_disconnect(int h, int key);
-extern void rt_udp_deny(int h, int key);
-#if 0 /* merge_units */
-extern void rt_audio_process_resolve_event(S2DAFB8 *s, int flag);
-#endif /* merge_units */
-#define rt_audio_process_resolve_event(a0, a1) (rt_audio_process_resolve_event((S2DAF00 *)(a0), (a1))) /* merge_units */
-
-
-
-void rt_audio_udp_event_callback(int a, int key, unsigned int kind, int flag, S2DAFB8 *s)
-{
-    if (s == 0) return;
-    switch (kind) {
-    case 0:
-    case 1:
-        return;
-    case 2:
-        rt_udp_deny(s->x8C, key);
-        return;
-    case 3:
-        rt_udp_disconnect(s->x8C, key);
-        return;
-    case 4:
-        rt_udp_disconnect(s->x8C, key);
-        return;
-    case 5:
-        rt_audio_process_resolve_event(s, flag);
-        return;
-    case 6:
-        rt_udp_disconnect(s->x8C, key);
-        return;
-    case 7:
-        rt_udp_disconnect(s->x8C, key);
-        return;
-    case 8:
-        rt_udp_disconnect(s->x8C, key);
-        return;
-    }
-}
-#undef rt_audio_process_resolve_event /* merge_units */
-/* merge_units: end func_002DAFB8 */
-
-/* merge_units: begin func_002DB070 */
-extern void GridSetPackHeader(int, char *, int, int);
-extern void SendPackage(char *, int, char *, short *, int);
-void SendRedundancyMessage(char *o, short a, int b, short c)
-{
-    char buf[16];
-    short s[2];
-    s[0] = a;
-    s[1] = c;
-    GridSetPackHeader(*(int *)(o + 0x64), buf, 0x12, 4);
-    SendPackage(o, b, buf, s, 4);
-}
-/* merge_units: end func_002DB070 */
-
-/* merge_units: begin medius_2DB0D0 */
-typedef struct Hdr {
-    unsigned char type;
-    unsigned char flag;
-    unsigned short len;
-    unsigned short seq;
-    unsigned short id;
-} Hdr;
-extern int GetPackSequence(void *, int, int);
-#if 0 /* merge_units */
-extern void SendPackage(char *, int, Hdr *, unsigned short *, int);
-#endif /* merge_units */
-#define SendPackage(a0, a1, a2, a3, a4) (SendPackage((a0), (a1), (char *)(a2), (short *)(a3), (a4))) /* merge_units */
-
-
-void AudioSendPingMessage(char *o, int b)
-{
-    Hdr h;
-    unsigned short s[1];
-    register int n asm("$6") = 2;
-    register signed char t asm("$2") = 0x81;
-    h.len = n;
-    /* scheduling barrier: retail stores h.len before loading o+0x98 */
-    __asm__ volatile("" ::: "memory");
-    s[0] = *(unsigned short *)(o + 0x98);
-    h.type = t;
-    h.id = GetPackSequence(o, b, n);
-    h.seq = *(unsigned short *)(o + 0x78);
-    h.flag = 0;
-    SendPackage(o, b, &h, s, 2);
-}
-#undef SendPackage /* merge_units */
-/* merge_units: end medius_2DB0D0 */
-
-/* merge_units: begin func_002DB140 */
-extern void *memset(void *, int, unsigned int);
-extern char *DMEmalloc(int);
-extern char *D_0051F0D0;
-unsigned int D_0048C440[2] = { 0x0, 0x0 };
-void NetInitializeClients(void)
-{
-    char **pp = &D_0051F0D0;
-    *pp = DMEmalloc(0x400);
-    (*(char*)D_0048C440) = 0;
-    memset(*pp, 0, 0x400);
-}
-/* merge_units: end func_002DB140 */
-
-/* merge_units: begin func_002DB188 */
-extern int D_0048C450;
-#if 0 /* merge_units */
-extern int *D_0051F0D0;
-#endif /* merge_units */
-#define D_0051F0D0 (*(int **)&D_0051F0D0) /* merge_units */
-
-
-int NetIGetClient(int *out, unsigned int a, unsigned int i)
-{
-    if (out == 0) return 0x17;
-    *out = 0;
-    if (i >= 0x100) return 0x17;
-    if (a >= 4) return 0x17;
-    if (a != D_0048C450) return 0;
-    if (D_0051F0D0 != 0) {
-        *out = D_0051F0D0[i];
-        return 0;
-    }
-    return 0x15;
-}
-#undef D_0051F0D0 /* merge_units */
-/* merge_units: end func_002DB188 */
-
-/* merge_units: begin func_002DB1F0 */
-extern int NetGetClientInfo(unsigned int, unsigned int, int *);
-int NetIGetClientStatus(int *out, unsigned int a, unsigned int i)
-{
-    int t;
-    int r;
-    if (out == 0) return 0x17;
-    *out = 0;
-    if (i < 0x100 && a < 4) {
-        t = 0;
-        r = NetGetClientInfo(a, i, &t);
-        if (t != 0 && r == 0) *out = ((int *)t)[5];
-        return 0;
-    }
-    return 8;
-}
-/* merge_units: end func_002DB1F0 */
-
-/* merge_units: begin func_002DB270 */
-typedef struct Ent {
-    int f0;
-    short f4, f6, f8, fA, fC;
-    char fE;
-} Ent;
-#if 0 /* merge_units */
-extern Ent **D_0051F0D0;
-#endif /* merge_units */
-#define D_0051F0D0 (*(Ent * **)&D_0051F0D0) /* merge_units */
-
-
-extern int NetIsValidClientIndex(int);
-#if 0 /* merge_units */
-extern Ent *DMEmalloc(int);
-#endif /* merge_units */
-#define DMEmalloc(a0) ((Ent *)DMEmalloc((a0))) /* merge_units */
-
-
-Ent *NetCreateClient(unsigned int a, unsigned int i)
-{
-    Ent *p = 0;
-    if (NetIsValidClientIndex(i) != 1) return 0;
-    if (a < 4) {
-        if (i < 0x100) {
-            p = DMEmalloc(0x1C);
-            D_0051F0D0[i] = p;
-            p->f0 = 0;
-            p->f4 = 0;
-            p->f6 = 0;
-            p->f8 = 0;
-            p->fA = 0;
-            p->fC = 0;
-            p->fE = 0;
-        }
-        return p;
+    if (h.count == 0 && F(s, int, 0x58) == 0) h.count++;
+    if (force != 0 || h.count != 0) {
+        GridSetPackHeader(s, buf, 5, 0xC);
+        return SendPackage(F(s, int, 8), key, buf, &h, 0xC);
     }
     return 0;
 }
-#undef D_0051F0D0 /* merge_units */
-#undef DMEmalloc /* merge_units */
-/* merge_units: end func_002DB270 */
+/* merge_units: end func_002EF330 */
 
-/* merge_units: begin func_002DB320 */
-#if 0 /* merge_units */
-extern int *D_0051F0D0;
-#endif /* merge_units */
-#define D_0051F0D0 (*(int **)&D_0051F0D0) /* merge_units */
-
-
-extern void DmeFree(int *);
-void NetFreeClient(unsigned int a, unsigned int i)
+/* merge_units: begin medius_2EF440 */
+typedef struct G7E20 { int key; int a, b, c, d; } G7E20;
+typedef struct G7T20 { char pad[0x5C]; int count; G7E20* arr; } G7T20;
+G7E20* GridGetConnection(G7T20* t, int key)
 {
-    if (NetIsValidClientIndex(i) == 1 && a < 4 && i < 0x100) {
-        DmeFree(&D_0051F0D0[i]);
-        /* barrier: retail keeps jal + epilogue, no tail call */
-        __asm__ __volatile__("");
+    int i;
+    G7E20* e;
+    for (i = 0; i < t->count; i++) {
+        e = &t->arr[i];
+        if (e->key == key) return e;
     }
+    return 0;
 }
-#undef D_0051F0D0 /* merge_units */
-/* merge_units: end func_002DB320 */
+/* merge_units: end medius_2EF440 */
+
+/* merge_units: begin func_002EF488 */
+#define GetLocalID GetLocalID__mu_func_002EF488 /* merge_units */
+extern void GetLocalID(int, int *) __asm__("GetLocalID");
+
+#define GridSetPackHeader GridSetPackHeader__mu_func_002EF488 /* merge_units */
+extern void GridSetPackHeader(char *, char *, int, int) __asm__("GridSetPackHeader");
+
+extern int GridSendPackage(char *, int, char *, int, int);
+int GridInviteConnect(char *s)
+{
+    char buf[16];
+    int h = 0xFFFF;
+    if (s == 0 || *(int *)(s + 0xC) == 0) return -1;
+    GetLocalID(*(int *)(s + 8), &h);
+    GridSetPackHeader(s, buf, 0xF, 0);
+    return GridSendPackage(s, h, buf, 0, 0);
+}
+#undef GetLocalID /* merge_units */
+#undef GridSetPackHeader /* merge_units */
+/* merge_units: end func_002EF488 */
+
+/* merge_units: begin func_002EF500 */
+#define GetLocalID GetLocalID__mu_func_002EF500 /* merge_units */
+extern void GetLocalID(void *, int *) __asm__("GetLocalID");
+
+
+extern void CleanupPlayerSet(char *);
+extern void InvalidateConnection(char *);
+void GridQuit(char *s)
+{
+    char buf[16];
+    int h = 0xFFFF;
+    int i;
+    GetLocalID(*(void **)(s + 8), &h);
+    GridSetPackHeader(s, buf, 0x10, 0);
+    GridSendPackage(s, h, buf, 0, 0);
+    CleanupPlayerSet(s + 0x50);
+    for (i = 0; i < *(int *)(s + 0x5C); i++)
+        InvalidateConnection(*(char **)(s + 0x60) + i * 0x14);
+}
+#undef GetLocalID /* merge_units */
+/* merge_units: end func_002EF500 */
+
+/* merge_units: begin func_002EF5B0 */
+typedef struct S2EF5B0 { int w[8]; } S2EF5B0;
+typedef struct E2EF5B0 { int key; char *obj; int type; int b; int c; } E2EF5B0;
+extern int GetPlayerStatus(char *);
+int EnumGridConnectedPlayer(void *s, int (*cb)(void *, int, S2EF5B0 *), int arg)
+{
+    int i;
+    E2EF5B0 *e;
+    S2EF5B0 tmp;
+    for (i = 0; i < F(s, int, 0x5C); i++) {
+        e = &F(s, E2EF5B0 *, 0x60)[i];
+        if (e->type != 2) continue;
+        if (e->obj == 0) continue;
+        tmp = *(S2EF5B0 *)(e->obj + 0x20);
+        if (GetPlayerStatus(e->obj) & 0x4000) tmp.w[6] |= 0x8000;
+        else tmp.w[6] &= ~0x8000;
+        if (cb(F(s, void *, 8), arg, &tmp) == 0) break;
+    }
+    return 0;
+}
+/* merge_units: end func_002EF5B0 */
+
+/* merge_units: begin func_002EF6E0 */
+void GridInvalidateAllConnection(char *o)
+{
+    int i;
+    for (i = 0; i < *(int *)(o + 0x5C); i++)
+        InvalidateConnection(*(char **)(o + 0x60) + i * 0x14);
+}
+/* merge_units: end func_002EF6E0 */

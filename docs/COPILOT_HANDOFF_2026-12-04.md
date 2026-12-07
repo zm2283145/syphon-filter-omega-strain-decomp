@@ -1,5 +1,17 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Merge-tool batch tm13
+
+3,746 -> 3,696 units. `merge_units.py` resolves conflicting declarations
+between gcc parts with per-part aliases bound to the real symbol, drops
+duplicate weak stubs, parses names after `__attribute__`, and stops
+carrying object macros into parts that declare the object differently. Most
+gains are in SDK libraries (medius +22). 212 compile-error split points
+remain; the Metrowerks redeclaration/overload cases need source edits (list
+in the evidence's `deferred.txt`). Region-aware merging (retargeting
+region_hunks entries during a merge) was planned as tm14 but not started.
+Evidence: `build/agents/copilot_source_merge_20261204_goal/tm13/`.
+
 ## Naming round 13
 
 Five renames: the two `cHermiteSplineWithScaledDuration` destructors

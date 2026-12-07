@@ -1,231 +1,359 @@
 /*
- * lib/medius: 9 files, 00319E00-0031A490
+ * lib/medius: 11 files, 00300BD8-00301220
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00319E00 */
-extern float D_004E1BCC;
-extern float Libc_Cosf(float x);
-void WindowKernel(float *buf, int n, float a, float b)
+/* merge_units: begin func_00300BD8 */
+typedef struct C { int type; char pad[0x1C]; char f20[0x48]; char q[4]; } C;
+extern unsigned char D_004908EC;
+extern int D_004908F8;
+extern int rt_msg_client_is_valid_channel(void);
+extern int rt_circ_buf_get_used_nowrap(void *, int *);
+extern int rt_circ_buf_is_wrapped(void *, unsigned char *);
+extern int rt_circ_buf_normalize_with_buf(void *, int, int);
+extern int rt_circ_buf_get_start_used_ptr(void*, char**);
+extern int rt_circ_buf_free(void *, unsigned short);
+extern int rt_time_start(void *);
+extern int rt_msg_client_channel_send_buf(C *, unsigned char *, int, unsigned short *);
+int rt_msg_client_send_channel_circ_buf(C *c)
 {
-    int half = n >> 1;
-    float *lo = buf;
-    float *hi = buf + n - 1;
-    float p2 = b;
-    float k, p1, t, w;
-    int i;
-    k = Libc_Cosf(D_004E1BCC / (float)(n - 1));
-    p1 = k * b;
-    k = k + k;
-    w = a - b;
-    *lo++ *= w;
-    *hi-- *= w;
-    w = a - p1;
-    *lo++ *= w;
-    *hi-- *= w;
-    for (i = 2; i + 2 < half; i += 3) {
-        t = k * p1; t -= p2;
-        w = a - t;
-        *lo++ *= w;
-        *hi-- *= w;
-        p2 = k * t; p2 -= p1;
-        w = a - p2;
-        *lo++ *= w;
-        *hi-- *= w;
-        p1 = k * p2; p1 -= t;
-        w = a - p1;
-        *lo++ *= w;
-        *hi-- *= w;
-    }
-    if (i < half) {
-        t = k * p1; t -= p2;
-        w = a - t;
-        *lo++ *= w;
-        *hi-- *= w;
-        i++;
-        if (i < half) {
-            p2 = k * t; p2 -= p1;
-            w = a - p2;
-            *lo++ *= w;
-            *hi-- *= w;
+    unsigned char flag;
+    unsigned short wrote;
+    int avail;
+    unsigned char *data;
+    void *q;
+    int r;
+    data = 0;
+    avail = 0;
+    wrote = 0;
+    if (D_004908EC != 1) return 5;
+    if (rt_msg_client_is_valid_channel() != 1) return 2;
+    q = c->q;
+    if ((q != 0) != 1) return 2;
+    if (rt_circ_buf_get_used_nowrap(q, &avail) != 0) return 0x15;
+    if (avail == 0) goto done;
+    if (c->type == 1) {
+        flag = 1;
+        if (rt_circ_buf_is_wrapped(q, &flag) != 0) return 0x15;
+        if (flag == 1) {
+            if (rt_circ_buf_normalize_with_buf(q, 1, D_004908F8) != 0) return 0x15;
+            if (rt_circ_buf_get_used_nowrap(q, &avail) != 0) return 0x15;
         }
     }
-    if (n & 1)
-        *lo *= a + b;
-}
-/* merge_units: end func_00319E00 */
-
-/* merge_units: begin func_0031A018 */
-typedef struct ObjA018 { int n; int x4; void *buf; } ObjA018;
-extern void *(*D_004E1D34)(int n, int size);
-int InitSpCBM(int n, ObjA018 **out)
-{
-    ObjA018 *o = D_004E1D34(1, 0xC);
-    if (o == 0) return 1;
-    *out = o;
-    o->n = n;
-    o->x4 = 0;
-    o->buf = D_004E1D34(n, 4);
+    do {
+        if (rt_circ_buf_get_start_used_ptr(q, &data) != 0) return 0x15;
+        wrote = 0;
+        r = rt_msg_client_channel_send_buf(c, data, avail, &wrote);
+        if (r != 0) return r;
+        if (wrote != 0) {
+            if (rt_time_start(c->f20) != 0) return 0x18;
+        }
+        if (rt_circ_buf_free(q, wrote) != 0) return 0x15;
+        if (rt_circ_buf_get_used_nowrap(q, &avail) != 0) return 0x15;
+    } while (avail != 0 && wrote != 0);
+done:
     return 0;
 }
-/* merge_units: end func_0031A018 */
+/* merge_units: end func_00300BD8 */
 
-/* merge_units: begin func_0031A090 */
-typedef struct ObjA090 { char pad[8]; void *buf; } ObjA090;
-extern void (*D_004E1D38)(void *p);
-void FreeSpCBM(ObjA090 **pp)
+/* merge_units: begin func_00300D68 */
+typedef struct R {
+    int type;
+    char pad4;
+    unsigned char ready;
+    char pad6[2];
+    char addr[0x10];
+    unsigned short port;
+    char pad1a[2];
+    int h;
+    char pad20[8];
+    char f28[0x28];
+    char q[4];
+} R;
+extern int rt_circ_buf_get_avail_nowrap(void *, unsigned int *);
+extern int rt_circ_buf_get_start_avail_ptr(void *, unsigned char **);
+extern int rt_comm_receive(int, char*, unsigned short, unsigned short*);
+extern int rt_comm_receive_from(int, char *, unsigned short *, unsigned char *, int, unsigned short *);
+extern int rt_msg_client_map_comm_error(int);
+extern int rt_circ_buf_use(void *, unsigned short);
+extern int strcmp(const char *, const char *);
+int rt_msg_client_recv_channel_circ_buf(R *c)
 {
-    if (*pp == 0) return;
-    if ((*pp)->buf) {
-        D_004E1D38((*pp)->buf);
-        (*pp)->buf = 0;
-    }
-    if (*pp) {
-        D_004E1D38(*pp);
-        *pp = 0;
-    }
+    volatile unsigned short got;
+    char addr[0x10];
+    unsigned short port;
+    unsigned int avail;
+    unsigned char *data;
+    void *q;
+    unsigned short n;
+    int more;
+    int r;
+    data = 0;
+    avail = 0;
+    got = 0;
+    if (D_004908EC != 1) return 5;
+    if (rt_msg_client_is_valid_channel() != 1) return 2;
+    if (c->ready != 1) return 2;
+    q = c->q;
+    if ((q != 0) != 1) return 2;
+    if (rt_circ_buf_normalize_with_buf(q, 0, 0) != 0) return 0x15;
+    if (rt_circ_buf_get_avail_nowrap(q, &avail) != 0) return 0x15;
+    if (avail == 0) goto done;
+    do {
+        got = 0;
+        more = 0;
+        if (rt_circ_buf_get_start_avail_ptr(q, &data) != 0) return 0x15;
+        if (c->type == 0) {
+            n = 0x1000;
+            if (avail <= 0x1000) n = avail;
+            r = rt_msg_client_map_comm_error(rt_comm_receive(c->h, data, n, &got));
+            if (r != 0) return r;
+            if (got == n) more = 1;
+        } else if (c->type == 1) {
+            if (avail >= 0x248) {
+                r = rt_msg_client_map_comm_error(rt_comm_receive_from(c->h, addr, &port, data, 0x248, &got));
+                if (r != 0) return r;
+                if (got != 0) {
+                    if (port != c->port || strcmp(addr, c->addr) != 0) got = 0;
+                    more = 1;
+                }
+            }
+        } else {
+            return 3;
+        }
+        if (got != 0) {
+            if (rt_time_start(c->f28) != 0) return 0x18;
+            if (rt_circ_buf_use(q, got) != 0) return 0x15;
+        }
+        if (rt_circ_buf_get_avail_nowrap(q, &avail) != 0) return 0x15;
+    } while (avail != 0 && more == 1);
+done:
+    return 0;
 }
-/* merge_units: end func_0031A090 */
+/* merge_units: end func_00300D68 */
 
-/* merge_units: begin func_0031A0F0 */
-typedef struct RingA0F0 { int pos; int size; float *buf; } RingA0F0;
-extern int (*D_004E1D40)(void *d, const void *s, int n);
-extern int CalcCircBufPosition(int a, int size, int pos);
-void PutFrameSpCBM(RingA0F0 *r, int off, int n, float *in)
+/* merge_units: begin func_00300F80 */
+int rt_msg_client_is_valid_outgoing_msg(int x)
 {
-    int pos = r->pos;
-    int size = r->size;
-    float *buf = r->buf;
-    int i = CalcCircBufPosition(off, size, pos);
-    int rem = pos - i;
-    if (rem >= n) {
-        D_004E1D40(buf + i, in, n * 4);
-    } else {
-        D_004E1D40(buf + i, in, rem * 4);
-        D_004E1D40(buf, in + rem, (n - rem) * 4);
-    }
-    r->size = CalcCircBufPosition(n, size, pos);
+    if (x == 2 || x == 0xB || x == 5 || x == 0xE || x == 0xF || x == 0x10 || x == 0 || x == 0x15 || x == 0x16 || x == 0x17 || x == 0xD || x == 0x12 || x == 0x1B || x == 3 || x == 0x1D) return 1;
+    return 0;
 }
-/* merge_units: end func_0031A0F0 */
+/* merge_units: end func_00300F80 */
 
-/* merge_units: begin func_0031A1E0 */
-typedef struct RingA1E0 { int pos; int size; float *buf; } RingA1E0;
-void GetFrameSpCBM(RingA1E0 *r, int off, int n, float *out)
+/* merge_units: begin func_00301038 */
+typedef struct ScfObj_038 { int f0; int f4; unsigned int f8; } ScfObj_038;
+int rt_msg_client_change_state(ScfObj_038 *o, unsigned int v)
 {
-    int pos = r->pos;
-    int size = r->size;
-    float *buf = r->buf;
-    int i = CalcCircBufPosition(-(off + ((n + 1) >> 1)), size, pos);
-    int rem = pos - i;
-    if (rem >= n) {
-        D_004E1D40(out, buf + i, n * 4);
-    } else {
-        D_004E1D40(out, buf + i, rem * 4);
-        D_004E1D40(out + rem, buf, (n - rem) * 4);
-    }
+    int ret = 2;
+    if (o == 0) return ret;
+    if (v >= 12) return 0x17;
+    o->f8 = v;
+    return 0;
 }
-/* merge_units: end func_0031A1E0 */
+/* merge_units: end func_00301038 */
 
-/* merge_units: begin medius_31A2A8 */
-int CalcCircBufPosition(int a, int b, int m)
+/* merge_units: begin func_00301060 */
+int rt_msg_client_is_waiting_to_connect(int x)
 {
-    return (m + (b + a % m)) % m;
+    if (x == 2 || x == 4 || x == 3 || x == 5 || x == 6 || x == 7 || x == 9 || x == 10) return 1;
+    return 0;
 }
-/* merge_units: end medius_31A2A8 */
+/* merge_units: end func_00301060 */
 
-/* merge_units: begin medius_31A2D0 */
-void NellyDurbin(float *r, int p, float *a, float *k, float *err)
-{
-    float tmp[20];
-    float *prev;
-    float *t;
-    float e;
-    float acc;
-    float km;
-    int i;
-    int j;
-    int m;
+/* merge_units: begin medius_3010C8 */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
 
-    e = r[0];
-    if (e == 0.0f)
-        e = 0x1.1039d4p-123f;
-    prev = a;
-    if (p & 1)
-        a = tmp;
-    else
-        prev = tmp;
-    prev[0] = 1.0f;
-    a[0] = 1.0f;
-    for (i = 0; i < p; i++) {
-        acc = 0.0f;
-        for (j = 0; j <= i; j++)
-            acc += a[j] * r[i + 1 - j];
-        km = acc / e;
-        if (km > 0x1.fff2e4p-1f)
-            km = 0x1.fff2e4p-1f;
-        if (km < -0x1.fff2e4p-1f)
-            km = -0x1.fff2e4p-1f;
-        t = a;
-        a = prev;
-        prev = t;
-        *k++ = km;
-        a[i + 1] = -km;
-        for (m = 1; m <= i; m++)
-            a[m] = t[m] - km * t[i + 1 - m];
-        e *= 1.0f - km * km;
-    }
-    *err = e;
-}
-/* merge_units: end medius_31A2D0 */
-
-/* merge_units: begin medius_31A418 */
 #include "types.h"
-void PeakPick(float* a, int start, int end, int max, int* out, int* count) {
-    int n = 0;
-    int i;
-    for (i = start + 1; i < end - 1; i++) {
-        if (a[i - 1] <= a[i] && a[i + 1] < a[i]) {
-            n++;
-            *out++ = i++;
-            if (n == max) break;
-        }
-    }
-    *count = n;
+
+int rt_msg_client_map_comm_error(int a0) {
+    int v0;
+
+    v0 = 0 + 6;
+    if (a0 == 0) v0 = 0;
+    goto ret;
+ret:
+    return v0;
 }
-/* merge_units: end medius_31A418 */
+/* merge_units: end medius_3010C8 */
 
-/* merge_units: begin medius_31A490 */
-extern float D_004E1BAC;
-extern const float D_004E1BB0;
-float NellyLog2(float);
-float NellyInvLog2(float);
-int NellySeevocPeaksFast(int, int, int, int, float*, float*, int);
-
-void NellySeevocFlattop(float f, int a0, int a1, int a2, int a3, float* out, int t1)
+/* merge_units: begin func_003010D8 */
+int rt_msg_client_map_reject_reason(int *out, unsigned char v)
 {
-    float vals[100];
-    float pos[256];
-    int j = 0;
-    int end = 0;
-    int n = NellySeevocPeaksFast(a0, a1, a2, a3, vals, pos, t1);
-    float v = NellyInvLog2(NellyLog2(vals[0]) + D_004E1BAC);
-    float last = 0.0f;
-    int i;
-    int k;
-    for (i = 0; i < n; i++) {
-        float p = pos[i];
-        {
-            int start = end;
-            end = (int)((last + p) * 0.5f + 0.5f);
-            for (j = start; j < end; j++) out[j] = v;
-        }
-        v = vals[i];
-        last = p;
+    if (out == 0) return 2;
+    switch (v) {
+    case 0: *out = 2; break;
+    case 1: *out = 4; break;
+    case 2: *out = 5; break;
+    case 3: *out = 6; break;
+    case 4: *out = 7; break;
+    case 5: *out = 8; break;
+    case 6: *out = 9; break;
+    default: return 1;
     }
-    end += (int)f;
-    if (end > 256) end = 256;
-    for (k = j; k < end; k++) out[k] = v;
-    for (k = end; k < 256; k++) out[k] = out[k - 1] * D_004E1BB0;
+    return 0;
 }
-/* merge_units: end medius_31A490 */
+/* merge_units: end func_003010D8 */
+
+/* merge_units: begin func_00301190 */
+int rt_msg_client_map_fdisconnect_reason(int *out, unsigned char v)
+{
+    if (out == 0) return 2;
+    switch (v) {
+    case 0: *out = 0; break;
+    case 1: *out = 1; break;
+    case 2: *out = 2; break;
+    case 3: *out = 3; break;
+    case 4: *out = 4; break;
+    default: return 1;
+    }
+    return 0;
+}
+/* merge_units: end func_00301190 */
+
+/* merge_units: begin func_00301220 */
+extern unsigned int D_004908FC;
+extern void rt_memory_free(int *);
+extern int rt_memory_allocate_init_zero(int *, unsigned long);
+
+int rt_msg_client_set_scratch_buf_min_size(unsigned int n)
+{
+    if (n == 0) return 2;
+    if (D_004908FC < n) {
+        if (D_004908F8 != 0) rt_memory_free(&D_004908F8);
+        if (rt_memory_allocate_init_zero(&D_004908F8, n)) return 8;
+        D_004908FC = n;
+    }
+    return 0;
+}
+/* merge_units: end func_00301220 */
+
+/* merge_units: begin func_003012B0 */
+typedef struct M { unsigned int w0; unsigned short f4; unsigned short len; unsigned short pending; unsigned char data[1]; } M;
+typedef struct C_003012B0 { char pad0[6]; unsigned short h; char pad8[0x18]; char f20[0x48]; char q[0x18]; M msg; } C_003012B0;
+typedef struct H { unsigned char type; char pad; unsigned short size; } H;
+extern int rt_msg_client_create_send_buf_space(C_003012B0 *, unsigned int);
+extern int rt_msg_client_get_encryption_key(unsigned short, int*);
+extern int rt_msg_client_get_client_security_mode(void);
+extern int rt_msg_set_u2byte(unsigned char *, unsigned int);
+extern void *memcpy(void *, const void *, unsigned int);
+extern void *memset(void *, int, unsigned int);
+extern unsigned int KM_Encrypt(unsigned short, int, unsigned char *, unsigned int);
+extern int rt_msg_client_set_header(unsigned char *, H *, volatile int *);
+extern void rt_msg_set_u4byte(unsigned char *, unsigned int);
+#define rt_circ_buf_use rt_circ_buf_use__mu_func_003012B0 /* merge_units */
+extern int rt_circ_buf_use(void *, int) __asm__("rt_circ_buf_use");
+int rt_msg_client_transfer_last_msg(C_003012B0 *c)
+{
+    H hdr;
+    volatile int x;
+    unsigned int key;
+    unsigned char *buf;
+    void *q;
+    M *m;
+    unsigned int type;
+    unsigned int len;
+    unsigned int n;
+    unsigned char *p;
+    int total;
+    int enc;
+    int r;
+    int ok;
+    void *t;
+    key = 0;
+    buf = 0;
+    ok = rt_msg_client_is_valid_channel();
+    if (ok != 1) return 2;
+    q = c->q;
+    if (q == 0) return 9;
+    m = &c->msg;
+    if (m == 0) return 9;
+    type = m->w0 & 0x7F;
+    len = m->len;
+    t = c->f20;
+    if (t == 0) return 9;
+    if (m->pending == 0) return 0;
+    if (len + 0x48 > 0x248) return 2;
+    if (rt_msg_client_create_send_buf_space(c, len + 0x48) != 0) return 8;
+    r = rt_msg_client_get_encryption_key(c->h, &key);
+    if (r != 0) return r;
+    enc = key != 0;
+    if (enc == 1) {
+        if (rt_msg_client_get_client_security_mode() != 1) return 0x1C;
+    }
+    if (rt_circ_buf_get_start_avail_ptr(q, &buf) != 0) return 0x15;
+    p = buf;
+    total = 0;
+    if (enc && len != 0) p += 7;
+    else p += 3;
+    if (type == 3 || type == 0x1B) {
+        if (rt_msg_set_u2byte(p, m->f4) != 0) return 7;
+        p += 2;
+        total = 2;
+    }
+    if (len != 0) {
+        memcpy(p, m->data, len);
+        if (enc == 1) {
+            if ((key & 0xE0000000) == 0xE0000000) {
+                n = (len + 0x3F) & 0xFFC0;
+                if (len < n) {
+                    memset(p + len, 0, n - len);
+                    len = n;
+                }
+            }
+            key = KM_Encrypt(c->h, 0xFFFF, p, len);
+        }
+        p += len;
+        total += len;
+    }
+    hdr.type = type;
+    if (enc) hdr.type = type | 0x80;
+    hdr.size = total;
+    r = rt_msg_client_set_header(buf, &hdr, &x);
+    if (r != 0) return r;
+    if (enc == 1 && len != 0) rt_msg_set_u4byte(buf + 3, key);
+    if (rt_circ_buf_use(q, p - buf) != 0) return 0x15;
+    if ((unsigned int)(p - buf) > 0x248) return 2;
+    m->len = 0;
+    m->pending = 0;
+    return 0;
+}
+#undef rt_circ_buf_use /* merge_units */
+/* merge_units: end func_003012B0 */
+
+/* merge_units: begin func_00301518 */
+typedef struct H_00301518 { unsigned char f0; char pad; unsigned short f2; } H_00301518;
+extern int rt_msg_client_get_header(unsigned char *, H_00301518 *, unsigned short *);
+int rt_msg_client_calc_send_size(unsigned char *buf, unsigned int len, unsigned int max, unsigned int *out)
+{
+    H_00301518 h;
+    unsigned short x = 0;
+    unsigned char *end;
+    unsigned short sz;
+    unsigned int v;
+    int r;
+    if (out == 0) return 2;
+    *out = 0;
+    if (buf == 0) return 2;
+    end = buf + len;
+    if (len <= max) {
+        *out = len;
+        return 0;
+    }
+    while (buf < end) {
+        r = rt_msg_client_get_header(buf, &h, &x);
+        if (r != 0) return r;
+        sz = x + h.f2;
+        if (h.f2 != 0 && (h.f0 & 0x80)) sz += 4;
+        v = *out + sz;
+        if (max < v) return 0;
+        buf += sz;
+        *out = v;
+    }
+    return 0;
+}
+/* merge_units: end func_00301518 */

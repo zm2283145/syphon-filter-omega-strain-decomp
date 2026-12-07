@@ -1,5 +1,5 @@
 /*
- * lib/medius: 10 files, 002FD7D8-002FDAE8
+ * lib/medius: 12 files, 002FD7D8-002FE090
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -123,30 +123,17 @@ typedef struct O {
     char pad2[0x84 - 0xC];
     void (*cb)(unsigned short, int, int, int, int);
 } O;
-#if 0 /* merge_units */
-extern int rt_msg_client_get_valid_connection(unsigned short, O **);
-#endif /* merge_units */
-#define rt_msg_client_get_valid_connection(a0, a1) (rt_msg_client_get_valid_connection((a0), (char * *)(a1))) /* merge_units */
+#define rt_msg_client_get_valid_connection rt_msg_client_get_valid_connection__mu_func_002FDA18 /* merge_units */
+extern int rt_msg_client_get_valid_connection(unsigned short, O **) __asm__("rt_msg_client_get_valid_connection");
 
 
 
-#if 0 /* merge_units */
-extern int rt_msg_client_update_connection(O *, unsigned char);
-#endif /* merge_units */
-#pragma push /* merge_units */
-#pragma cplusplus on /* merge_units */
-struct O_s_2FDAE8; /* merge_units */
-#pragma pop /* merge_units */
-int rt_msg_client_update_connection(struct O_s_2FDAE8* o, unsigned char flag); /* merge_units */
-#define rt_msg_client_update_connection(a0, a1) (rt_msg_client_update_connection((void *)(a0), (a1))) /* merge_units */
+#define rt_msg_client_update_connection rt_msg_client_update_connection__mu_func_002FDA18 /* merge_units */
+extern int rt_msg_client_update_connection(O *, unsigned char) __asm__("rt_msg_client_update_connection");
 
 extern int rt_msg_client_is_waiting_to_connect(int);
 extern int rt_msg_client_is_valid_connection_id(unsigned short);
-#if 0 /* merge_units */
 extern int rt_msg_client_change_state(O *, int);
-#endif /* merge_units */
-int rt_msg_client_change_state(void*, int); /* merge_units */
-#define rt_msg_client_change_state(a0, a1) (rt_msg_client_change_state((void *)(a0), (a1))) /* merge_units */
 
 int rt_msg_client_update_single(unsigned short id, unsigned char k)
 {
@@ -168,33 +155,25 @@ int rt_msg_client_update_single(unsigned short id, unsigned char k)
 }
 #undef rt_msg_client_get_valid_connection /* merge_units */
 #undef rt_msg_client_update_connection /* merge_units */
-#undef rt_msg_client_change_state /* merge_units */
 /* merge_units: end func_002FDA18 */
 
 /* merge_units: begin medius_2FDAE8 */
 typedef struct S { char pad[5]; unsigned char f5; } S;
 typedef struct M { char pad[0x28]; char f28[8]; int f30; } M;
 typedef struct O_s_2FDAE8 { unsigned short id; char pad[6]; int f8; char pad2[0x6C]; S *sub[2]; M *main; } O_s_2FDAE8;
-#if 0 /* merge_units */
 extern int rt_msg_client_is_valid_connection(O_s_2FDAE8 *);
-#endif /* merge_units */
-int rt_msg_client_is_valid_connection(void*); /* merge_units */
-#define rt_msg_client_is_valid_connection(a0) (rt_msg_client_is_valid_connection((void *)(a0))) /* merge_units */
 
 
-#if 0 /* merge_units */
-extern int rt_msg_client_update_comm_wait(O_s_2FDAE8 *);
-#endif /* merge_units */
-int rt_msg_client_update_comm_wait(); /* merge_units */
+#define rt_msg_client_update_comm_wait rt_msg_client_update_comm_wait__mu_medius_2FDAE8 /* merge_units */
+extern int rt_msg_client_update_comm_wait(O_s_2FDAE8 *) __asm__("rt_msg_client_update_comm_wait");
 
 
-#if 0 /* merge_units */
-extern int rt_msg_client_update_send(O_s_2FDAE8 *, S *);
-#endif /* merge_units */
-int rt_msg_client_update_send(); /* merge_units */
+#define rt_msg_client_update_send rt_msg_client_update_send__mu_medius_2FDAE8 /* merge_units */
+extern int rt_msg_client_update_send(O_s_2FDAE8 *, S *) __asm__("rt_msg_client_update_send");
 
 
-extern int rt_msg_client_update_receive(O_s_2FDAE8 *, S *, unsigned char);
+#define rt_msg_client_update_receive rt_msg_client_update_receive__mu_medius_2FDAE8 /* merge_units */
+extern int rt_msg_client_update_receive(O_s_2FDAE8 *, S *, unsigned char) __asm__("rt_msg_client_update_receive");
 extern int rt_time_elapsed(void *, unsigned int *);
 int rt_msg_client_update_connection(O_s_2FDAE8 *o, unsigned char flag)
 {
@@ -230,17 +209,17 @@ int rt_msg_client_update_connection(O_s_2FDAE8 *o, unsigned char flag)
     }
     return 0;
 }
-#undef rt_msg_client_is_valid_connection /* merge_units */
+#undef rt_msg_client_update_comm_wait /* merge_units */
+#undef rt_msg_client_update_send /* merge_units */
+#undef rt_msg_client_update_receive /* merge_units */
 /* merge_units: end medius_2FDAE8 */
 
 /* merge_units: begin func_002FDC60 */
 typedef struct S_002FDC60 { char pad[0x20]; char f20[8]; char f28[0xC]; char f34[4]; } S_002FDC60;
 typedef struct M_002FDC60 { char pad[0x1C]; int f1C; } M_002FDC60;
 typedef struct O_002FDC60 { unsigned short id; char pad[2]; int f4; int f8; char pad2[0x16]; unsigned short f22; char pad3[0x18]; int f3C; unsigned short f40; char pad4[0x36]; S_002FDC60 *sub[2]; M_002FDC60 *main; } O_002FDC60;
-#if 0 /* merge_units */
-extern int rt_msg_client_is_valid_connection(O_002FDC60 *);
-#endif /* merge_units */
-#define rt_msg_client_is_valid_connection(a0) (rt_msg_client_is_valid_connection((void *)(a0))) /* merge_units */
+#define rt_msg_client_is_valid_connection rt_msg_client_is_valid_connection__mu_func_002FDC60 /* merge_units */
+extern int rt_msg_client_is_valid_connection(O_002FDC60 *) __asm__("rt_msg_client_is_valid_connection");
 
 
 extern int rt_comm_is_connected(int, unsigned char *);
@@ -248,10 +227,8 @@ extern int rt_time_start(void *);
 extern int rt_msg_client_have_encryption_key(unsigned short, unsigned char *);
 extern int rt_msg_client_store_pkey_msg_in_send_buf(M_002FDC60 *, unsigned short);
 extern int rt_msg_client_store_connect_msg_in_send_buf(int, M_002FDC60 *, unsigned short, int, unsigned short);
-#if 0 /* merge_units */
-extern int rt_msg_client_change_state(O_002FDC60 *, int);
-#endif /* merge_units */
-#define rt_msg_client_change_state(a0, a1) (rt_msg_client_change_state((void *)(a0), (a1))) /* merge_units */
+#define rt_msg_client_change_state rt_msg_client_change_state__mu_func_002FDC60 /* merge_units */
+extern int rt_msg_client_change_state(O_002FDC60 *, int) __asm__("rt_msg_client_change_state");
 
 int rt_msg_client_update_comm_wait(O_002FDC60 *o)
 {
@@ -301,18 +278,14 @@ typedef struct S_002FDDF0 {
     unsigned int f40; unsigned char f44; char p45; unsigned short f46; char p48[0x20]; char f68[4];
 } S_002FDDF0;
 typedef struct O_002FDDF0 { unsigned short id; char p2[6]; int f8; char pC[0x64]; char f70[8]; } O_002FDDF0;
-#if 0 /* merge_units */
-extern int rt_msg_client_is_valid_connection(O_002FDDF0 *);
-#endif /* merge_units */
-#define rt_msg_client_is_valid_connection(a0) (rt_msg_client_is_valid_connection((void *)(a0))) /* merge_units */
+#define rt_msg_client_is_valid_connection rt_msg_client_is_valid_connection__mu_func_002FDDF0 /* merge_units */
+extern int rt_msg_client_is_valid_connection(O_002FDDF0 *) __asm__("rt_msg_client_is_valid_connection");
 
 
 
 extern int rt_msg_client_is_valid_channel(S_002FDDF0 *);
-#if 0 /* merge_units */
-extern int rt_msg_client_store_msg_in_send_buf(S_002FDDF0 *, int, int, unsigned char *, int, int);
-#endif /* merge_units */
-#define rt_msg_client_store_msg_in_send_buf(a0, a1, a2, a3, a4, a5) (rt_msg_client_store_msg_in_send_buf((int)(a0), (a1), (a2), (char *)(a3), (a4), (a5))) /* merge_units */
+#define rt_msg_client_store_msg_in_send_buf rt_msg_client_store_msg_in_send_buf__mu_func_002FDDF0 /* merge_units */
+extern int rt_msg_client_store_msg_in_send_buf(S_002FDDF0 *, int, int, unsigned char *, int, int) __asm__("rt_msg_client_store_msg_in_send_buf");
 
 extern int rt_msg_client_store_connect_aux_udp(O_002FDDF0 *, S_002FDDF0 *);
 extern int rt_msg_client_store_flush_msg_in_send_buf(S_002FDDF0 *, unsigned short);
@@ -377,3 +350,57 @@ int rt_msg_client_update_send(O_002FDDF0 *o, S_002FDDF0 *s)
 #undef rt_msg_client_is_valid_connection /* merge_units */
 #undef rt_msg_client_store_msg_in_send_buf /* merge_units */
 /* merge_units: end func_002FDDF0 */
+
+/* merge_units: begin func_002FE090 */
+typedef struct B { char p[5]; unsigned char f5; unsigned short f6; } B;
+#define rt_msg_client_is_valid_connection rt_msg_client_is_valid_connection__mu_func_002FE090 /* merge_units */
+extern int rt_msg_client_is_valid_connection(void) __asm__("rt_msg_client_is_valid_connection");
+#define rt_msg_client_is_valid_channel rt_msg_client_is_valid_channel__mu_func_002FE090 /* merge_units */
+extern int rt_msg_client_is_valid_channel(B *) __asm__("rt_msg_client_is_valid_channel");
+extern int rt_msg_client_recv_channel_circ_buf(B *);
+extern int rt_msg_client_process_recv_buf(unsigned short *, B *);
+int rt_msg_client_update_receive(unsigned short *a, B *b, unsigned char c)
+{
+    int r;
+    if (D_004908EC != 1) return 5;
+    if (rt_msg_client_is_valid_connection() != 1) return 2;
+    if (rt_msg_client_is_valid_channel(b) != 1) return 2;
+    if (b->f5 != 1) return 2;
+    if (*a != b->f6) return 2;
+    r = rt_msg_client_recv_channel_circ_buf(b);
+    if (r) return r;
+    if (c == 1) {
+        r = rt_msg_client_process_recv_buf(a, b);
+        if (r) return r;
+    }
+    return 0;
+}
+#undef rt_msg_client_is_valid_connection /* merge_units */
+#undef rt_msg_client_is_valid_channel /* merge_units */
+/* merge_units: end func_002FE090 */
+
+/* merge_units: begin func_002FE168 */
+typedef struct S2FE168 { unsigned char flag; char pad[3]; int x4; void (*cb)(char *, unsigned short); } S2FE168;
+extern S2FE168 D_005297E0;
+extern int rt_comm_receive_echo(int, unsigned char *, char *, unsigned short *);
+int rt_msg_client_iecho_update(void)
+{
+    char buf[16];
+    unsigned char y;
+    unsigned short x;
+    int r;
+    unsigned char st;
+    x = 0;
+    y = 0;
+    st = D_004908EC;
+    if (st != 1) return 5;
+    if (D_005297E0.flag != st) return 5;
+    do {
+        r = rt_msg_client_map_comm_error(rt_comm_receive_echo(D_005297E0.x4, &y, buf, &x));
+        if (r) return r;
+        if (y != 1) break;
+        if (D_005297E0.cb) D_005297E0.cb(buf, x);
+    } while (y == 1);
+    return 0;
+}
+/* merge_units: end func_002FE168 */

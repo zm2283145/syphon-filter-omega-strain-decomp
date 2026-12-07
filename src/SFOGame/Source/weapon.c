@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/weapon: 8 files, 0013F990-0013FF40
+ * SFOGame/Source/weapon: 11 files, 0013F990-00140D40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -70,10 +70,12 @@ extern void* g_WeaponDatabase;
 extern char g_WeaponDatabase []; /* merge_units */
 #define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern WeapEntD4* cWeaponDB_GetEntry(void* db, int id);
 #endif /* merge_units */
 int cWeaponDB_GetEntry(int db, int id); /* merge_units */
+
 
 
 float cWeapon_GetMaxRange(LosD4* p)
@@ -105,6 +107,7 @@ extern int g_WeaponDatabase;
 
 
 
+
 typedef struct S_FB50 { char pad[0x68]; int weapon; } S_FB50;
 int cWeapon_GetGoggleEntry(S_FB50* p)
 {
@@ -132,6 +135,7 @@ typedef struct PS0_0013FD20 { int f0; Slot13F s[6]; char p64[0x20]; unsigned cha
 int cWeapon_StealAmmoFromInactiveWeapons(PS0_0013FD20* arg0, int arg1, int arg2); /* gsynth: defined below */
 #endif /* merge_units */
 int cWeapon_StealAmmoFromInactiveWeapons(); /* merge_units */
+
 
 
 typedef struct Str_FB90 { char d[0x9C]; } Str_FB90;
@@ -168,11 +172,13 @@ extern int g_WeaponDatabase;
 #define g_WeaponDatabase (*(int*)&g_WeaponDatabase) /* merge_units */
 
 
+
 extern char g_Game[];
 extern char D_004DAE30[];
 #if 0 /* merge_units */
 Db_FB90* cWeaponDB_GetEntry(int db, int id);
 #endif /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -182,15 +188,18 @@ int cWeapon_StealAmmoFromInactiveWeapons(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 void cSndFx_ctor_int_charP_cGOBJP_int(Req_FB90* r, int a, void* preset, int b, int c);
 #endif /* merge_units */
 void cSndFx_ctor_int_charP_cGOBJP_int(void*, int, char*, int, int); /* merge_units */
 
+
 #if 0 /* merge_units */
 void cPlaySoundMsg_ctor_cSndFxR(Snd_FB90* e, Req_FB90* r, void* owner);
 #endif /* merge_units */
 void cPlaySoundMsg_ctor_cSndFxR(void*, void*, void*); /* merge_units */
+
 
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
 void* cMessage_dtor(void* msg, short flags);
@@ -252,6 +261,7 @@ int nGlobalization_GetString_charP(char *);
 #if 0 /* merge_units */
 char *cWeaponDB_GetEntry(int, int);
 #endif /* merge_units */
+
 
 
 
@@ -467,24 +477,38 @@ extern void* g_Game;
 extern char g_Game []; /* merge_units */
 #define g_Game (*(void **)&g_Game) /* merge_units */
 
+
 extern int D_004EE5C0;
 #if 0 /* merge_units */
 extern void* g_WeaponDatabase;
 #endif /* merge_units */
 #define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern int D_004D92A0;
+#endif /* merge_units */
+extern char D_004D92A0 []; /* merge_units */
+#define D_004D92A0 (*(int*)&D_004D92A0) /* merge_units */
+
 #if 0 /* merge_units */
 extern int D_004DAE30;
 #endif /* merge_units */
 extern char D_004DAE30 []; /* merge_units */
 #define D_004DAE30 (*(int*)&D_004DAE30) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern int D_004E0840;
+#endif /* merge_units */
+extern char D_004E0840 []; /* merge_units */
+#define D_004E0840 (*(int*)&D_004E0840) /* merge_units */
+
 #if 0 /* merge_units */
 extern int D_004D91E0;
 #endif /* merge_units */
 #define D_004D91E0 (*(int*)&D_004D91E0) /* merge_units */
+
 
 extern int g_ActorActionMsgClass;
 extern int g_OutOfAmmoMsgClass;
@@ -502,6 +526,7 @@ extern WDef* cWeaponDB_GetEntry(void*, int);
 namespace mu_func_0013FF40 { extern "C" WDef* cWeaponDB_GetEntry(void*, int); } /* merge_units */
 #define cWeaponDB_GetEntry mu_func_0013FF40::cWeaponDB_GetEntry /* merge_units */
 
+
 extern int cAirTaser_Shoot_cGOBJP_bool_int(void*, VObj*, unsigned char, int);
 extern void* cSystemContainer_GetSystem(void*, void*);
 extern void cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float(Ev*, void*, float, float, int);
@@ -518,14 +543,27 @@ extern void cPlaySoundMsg_ctor_cSndFxR(void*, void*, Act*);
 namespace mu_func_0013FF40 { extern "C" void cPlaySoundMsg_ctor_cSndFxR(void*, void*, Act*); } /* merge_units */
 #define cPlaySoundMsg_ctor_cSndFxR mu_func_0013FF40::cPlaySoundMsg_ctor_cSndFxR /* merge_units */
 
+
 extern void* cFileMan_dtor(void*, short);
 extern int* nSfxLoader_GetHandle(int);
 extern void* cSfxBundle_opNew(int);
 extern void cWeaponFx_ctor(void*, void*);
 extern int cGobjController_ShouldHitTarget(VObj*);
 extern int Libc_Rand(void);
+#if 0 /* merge_units */
 extern float COS(float);
+#endif /* merge_units */
+int COS(float f12); /* merge_units */
+namespace mu_func_0013FF40 { extern "C" float COS(float); } /* merge_units */
+#define COS mu_func_0013FF40::COS /* merge_units */
+
+#if 0 /* merge_units */
 extern float SIN(float);
+#endif /* merge_units */
+int SIN(float f12); /* merge_units */
+namespace mu_func_0013FF40 { extern "C" float SIN(float); } /* merge_units */
+#define SIN mu_func_0013FF40::SIN /* merge_units */
+
 extern void Mtx44_SetRotation(void*, float, float, float);
 extern void cHuman_DoWeaponRecoil(Act*, float, float);
 extern int cBulletManager_AddBullet(void*);
@@ -538,6 +576,7 @@ extern void* cMemMan_Allocate(int, int, void*, int);
 namespace mu_func_0013FF40 { extern "C" void* cMemMan_Allocate(int, int, void*, int); } /* merge_units */
 #define cMemMan_Allocate mu_func_0013FF40::cMemMan_Allocate /* merge_units */
 
+
 extern void* cGrenade_ctor(void*, Act*, void*, WDef*);
 extern void cGrenade_SetInitialVelocity(void*, float, void*);
 extern void cMan_FireShell(void*, int);
@@ -547,6 +586,7 @@ extern void cWeapon_AddShotStat(Wpn*, unsigned char);
 #endif /* merge_units */
 namespace mu_func_0013FF40 { extern "C" void cWeapon_AddShotStat(Wpn*, unsigned char); } /* merge_units */
 #define cWeapon_AddShotStat mu_func_0013FF40::cWeapon_AddShotStat /* merge_units */
+
 
 
 }
@@ -586,7 +626,13 @@ typedef struct FxReq { char flag; char pad[3]; void* shot; int fx; } FxReq;
 
 typedef struct Euler { float x; float y; float z; unsigned int pad; } Euler;
 typedef struct Mtx16 { float m[4][4]; } __attribute__((aligned(16))) Mtx16;
+#if 0 /* merge_units */
 extern "C" void cMatrix_Set_ColumnMajorForm(Mtx16* m, float a, float b, float c, float d, float e, float f, float g, float h, float i);
+#endif /* merge_units */
+extern "C" Mtx44* cMatrix_Set_ColumnMajorForm(Mtx44* m, float a, float b, float c, float d, float e, float f, float g, float h, float i); /* merge_units */
+namespace mu_func_0013FF40 { extern "C" void cMatrix_Set_ColumnMajorForm(Mtx16* m, float a, float b, float c, float d, float e, float f, float g, float h, float i); } /* merge_units */
+#define cMatrix_Set_ColumnMajorForm mu_func_0013FF40::cMatrix_Set_ColumnMajorForm /* merge_units */
+
 static inline void EulerToMatrix(Mtx16* m, const Euler* a)
 {
     float az = a->z; float ax = a->x; float ay = a->y;
@@ -874,12 +920,123 @@ extern "C" unsigned char cWeapon_FireIfReady(Wpn* self, VObj* tgt, int id, unsig
 }
 #undef g_Game /* merge_units */
 #undef g_WeaponDatabase /* merge_units */
+#undef D_004D92A0 /* merge_units */
 #undef D_004DAE30 /* merge_units */
+#undef D_004E0840 /* merge_units */
 #undef D_004D91E0 /* merge_units */
 #undef cWeaponDB_GetEntry /* merge_units */
 #undef cPlaySoundMsg_ctor_cSndFxR /* merge_units */
+#undef COS /* merge_units */
+#undef SIN /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 #undef cWeapon_AddShotStat /* merge_units */
+#undef cMatrix_Set_ColumnMajorForm /* merge_units */
 static inline void merge_flush_func_0013FF40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0013FF40 */
+
+/* merge_units: begin func_00140D40 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#include "vtable2_base_dtor.h"
+#pragma pop
+
+#pragma cplusplus on
+
+DEFINE_VTABLE_BASE_DTOR(cCharActionMsg_dtor, D_004E0840, cMessage_dtor)
+static inline void merge_flush_func_00140D40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00140D40 */
+
+/* merge_units: begin func_00140DA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+/* Two-level destructor: restore vtables, run base destructor, optionally delete. */
+extern "C" {
+extern "C" void Event_PackHeader();
+extern "C" void cMessage_getSOBJClassId();
+extern "C" void cAISoundSystemGOBJMessage_Clone();
+extern void * const D_004D92C0[];
+#if 0 /* merge_units */
+extern char D_004D92A0[];
+#endif /* merge_units */
+#define D_004D92A0 ((char*)&D_004D92A0) /* merge_units */
+
+void* cMessage_dtor(void* self, short deleteFlag);
+}
+extern "C" Vtable2Object* cAISoundSystemGOBJMessage_dtor(Vtable2Object* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004D92C0);
+        if (self) {
+            self->vtable = D_004D92A0;
+            cMessage_dtor(self, 0);
+        }
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004D92C0[8] = { (void*)0x0, (void*)0x0, (void*)cAISoundSystemGOBJMessage_dtor, (void*)cAISoundSystemGOBJMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_004D92A0 /* merge_units */
+static inline void merge_flush_func_00140DA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00140DA0 */
+
+/* merge_units: begin func_00140E10 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+extern int Libc_Cosf(float);
+extern int Libc_Sinf(float);
+
+int cGobjController_IsNPC(void) {
+    return 0;
+}
+
+Mtx44* cMatrix_Set_ColumnMajorForm(Mtx44* m, float a, float b, float c, float d, float e, float f,
+                     float g, float h, float i) {
+    m->m[0][0] = a;
+    m->m[0][1] = d;
+    m->m[0][2] = g;
+    m->m[1][0] = b;
+    m->m[1][1] = e;
+    m->m[1][2] = h;
+    m->m[2][0] = c;
+    m->m[2][1] = f;
+    m->m[2][2] = i;
+    m->m[0][3] = 0;
+    m->m[1][3] = 0;
+    m->m[2][3] = 0;
+    m->m[3][0] = 0;
+    m->m[3][1] = 0;
+    m->m[3][2] = 0;
+    m->m[3][3] = 1.0f;
+    return m;
+}
+
+int SIN(float f12) {
+    return Libc_Sinf(f12);
+}
+
+int COS(float f12) {
+    return Libc_Cosf(f12);
+}
+
+int cGOBJ_GetMovementState_140E90(void) {
+    return 0;
+}
+static inline void merge_flush_func_00140E10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00140E10 */

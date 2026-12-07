@@ -226,6 +226,9 @@ class Item:
     def func_name(self):
         vals = [v for _, v in self.s]
         k = vals.index("(")
+        # `T __attribute__((weak)) f(...)`: the name follows the attribute's parentheses
+        while k > 0 and vals[k - 1] == "__attribute__" and "(" in vals[self.match_close(k) + 1:]:
+            k = vals.index("(", self.match_close(k) + 1)
         # `V operator*(float, V)`, `bool operator()(...)`: the name is `operator` plus its symbol
         if "operator" in vals[:k]:
             o = vals.index("operator")
@@ -1158,6 +1161,59 @@ def shared_strings(text):
 LOCAL = "local"  # synthesize(cast=LOCAL): cast, plus block-scope redeclarations
 
 
+ALIAS = "alias"  # synthesize(cast=ALIAS), GCC only: conflicting declarations become asm-label aliases
+
+
+def decl_key(it):
+    """What a declaration says about its one name: ("f", prototype signature) or
+    ("o", object type), else None."""
+    if (p := proto(it)) and (s := proto_sig(p[0], p[1])) is not None:
+        return p[0], ("f", s)
+    if (o := obj_form(it)):
+        return o[0], ("o", o[1])
+    return None
+
+
+def alias_canon(chunks, unit_dir):
+    """(name -> declaration key that is in force in a merged GCC file, names declared
+    static somewhere): a definition's, else a header's. A block that declares such a
+    name otherwise keeps its own declaration through an alias (see synthesize)."""
+    canon, hdr, static = {}, {}, set()
+    for c in chunks:
+        for it in split_items(c.text):
+            if it.pp:
+                m = re.match(r'\s*#\s*include\s*"([^"]+)"', it.text)
+                if m and (hp := HEADERS.resolve(m.group(1), unit_dir)):
+                    for n, d in HEADERS.defs(hp)[2].items():
+                        if (s := proto_sig(n, d)) is not None:
+                            hdr.setdefault(n, ("f", s))
+                continue
+            if it.static:
+                static.update(it.names)
+            elif it.kind in ("func", "var") and (k := decl_key(it)):
+                canon.setdefault(k[0], k[1])
+    for n, k in hdr.items():
+        canon.setdefault(n, k)
+    return canon, static
+
+
+def alias_decl(text, name):
+    """A declaration's text with the asm label `name` (its C name is a block macro)."""
+    t = text.rstrip()
+    return t[:-1].rstrip() + f' __asm__("{name}");' + text[len(t):]
+
+
+# a weak stub that only tells GCC the callee is defined in the file (the link drops it)
+DROP_STUB = re.compile(r"__attribute__\s*\(\(\s*weak\s*,\s*section\s*\(\s*\"\.dtors_drop\"\s*\)\s*\)\)")
+ATTRIBUTE = re.compile(r"__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\)\s*")
+
+
+def stub_decl(text):
+    """`T f(params);` of a function definition's text, without attributes."""
+    head = text[:text.index("{")]
+    return ATTRIBUTE.sub("", head).strip() + ";"
+
+
 def local_ok(it, p, cxx, in_c, here):
     """True if a block's prototype p of a function declared earlier with another
     prototype (e.g. returning a struct by value vs. through a hidden pointer) can be
@@ -1209,7 +1265,15 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     cast: a function declared again with another prototype is called through
     a cast to the block's prototype instead of being redeclared.
     noreuse: each Metrowerks block keeps its own copies of string literals
-    (#pragma dont_reuse_strings), as the separately compiled files did."""
+    (#pragma dont_reuse_strings), as the separately compiled files did.
+    cast=ALIAS (GCC): a block that declares a function or object otherwise than the
+    definition, a header or the first declaration does keeps its declaration under
+    a block-local name with an asm label of the real symbol."""
+    alias = cast == ALIAS
+    if alias:
+        cast = False
+        canon, alias_static = alias_canon(chunks, unit_dir)
+        first_key, alias_defs = {}, {}
     out = [f"/*\n * {title}\n * One translation unit merged from per-function files by tools/merge_units.py\n"
            f" * (docs/merge_units.md); each `merge_units: begin` block is one original file.\n */\n"]
     types = {}       # type name -> normalized defining text (in scope)
@@ -1342,10 +1406,15 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             if n in block_objs or n in here or n in undefs \
                     or re.search(r"#\s*define\s+" + re.escape(n) + r"\b", text):
                 continue
+            # a macro invocation or linkage block that may declare the object itself
+            if any(not it.pp and it.kind != "func" and re.search(r"\b" + re.escape(n) + r"\b", it.text)
+                   for it in items):
+                continue
             if any(not it.pp and re.search(r"\b" + re.escape(n) + r"\b", it.text) for it in items):
                 block.append(f"{mac} {TAG}\n")
                 undefs.append(n)
         block_obj = {}
+        block_alias = set()
         for it in items:
             lead = it.lead
             keep = True
@@ -1418,6 +1487,22 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             elif it.kind == "decl":
                 nt = norm(it.text)
                 p = proto(it)
+                ak = decl_key(it) if alias and not cxx and not in_c and not it.static else None
+                if ak and ak[0] not in here and ak[0] not in alias_static and ak[0] not in macros \
+                        and "__attribute__" not in it.text and it.text.rstrip().endswith(";") \
+                        and (ak[0] in block_alias or ak[1] != canon.get(ak[0], first_key.get(ak[0], ak[1]))):
+                    # the block's own declaration, under a block-local name that the
+                    # assembler resolves to the real symbol
+                    n = ak[0]
+                    if n not in block_alias:
+                        block.append(f"{lead}{bol(block, lead)}#define {n} {n}__mu_{c.label} {TAG}\n")
+                        lead = ""
+                        block_alias.add(n)
+                        undefs.append(n)
+                    block.append(lead + alias_decl(it.text, n))
+                    continue
+                if ak:
+                    first_key.setdefault(ak[0], ak[1])
                 if nt in decl_seen:
                     keep = False
                     if p:
@@ -1534,6 +1619,24 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 declared.update(it.names)
             elif it.kind in ("func", "var"):
                 p = proto(it)
+                if alias and it.kind == "func" and p and not it.static and not cxx and not in_c \
+                        and p[0] in alias_defs and DROP_STUB.search(it.text):
+                    # a weak stub of a function an earlier block defines already (see
+                    # MATCHING_TECHNIQUES.md): the same stub is dropped, another prototype's
+                    # becomes the block's alias declaration
+                    if alias_defs[p[0]] != norm(it.text):
+                        n = p[0]
+                        if n not in block_alias:
+                            block.append(f"{lead}{bol(block, lead)}#define {n} {n}__mu_{c.label} {TAG}\n")
+                            block_alias.add(n)
+                            undefs.append(n)
+                        block.append(f"#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n"
+                                     + alias_decl("extern " + stub_decl(it.text), n) + "\n")
+                    elif lead.strip() and lead.strip() not in comments:
+                        block.append(lead)
+                    continue
+                if alias and it.kind == "func" and p and not it.static:
+                    alias_defs.setdefault(p[0], norm(it.text))
                 if it.kind == "func" and block_local and not cxx and not in_c:
                     it.text = with_local_decls(it.text, block_local)
                 if it.kind == "func" and p and p[0] in upgrades and not it.static \
@@ -2331,7 +2434,10 @@ def plan_run(chk, mod, idx, segs, overrides, dpieces, log, lookahead=1):
             if earlier is None:
                 continue
             prev = None
-            for cast in ([LOCAL] if cur[4] == LOCAL else [True, LOCAL] if cur[4] else [False, True, LOCAL]):
+            casts = [LOCAL] if cur[4] == LOCAL else [True, LOCAL] if cur[4] else [False, True, LOCAL]
+            if family(k) != "mw":
+                casts = [ALIAS] if cur[4] == ALIAS else casts + [ALIAS]
+            for cast in casts:
                 text = synthesize(cs, unit_dir, family(k) == "mw", mod, cast, cur[5])
                 if text == prev or (cast is True and not cur[4] and (not why.startswith("compile") or (
                         f"#if 0 {TAG}" not in text and f"__mu_" not in text))):

@@ -1,6 +1,20 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, merge-tool batch tm10)
+## Latest verified snapshot (2026-12-07, Korean round 22)
+
+Korean matching (SCKA_200.32): `cSkaAnimationSet_InitWithSkasFile` now
+matches through region source, so 733 functions match by region source.
+The Korean key-vector insert reads the data pointer through an accessor
+on the embedded vector, so `&self->keys.data` is hoisted out of the
+outer loop and spilled.
+
+Korean: 14,308 / 14,342 functions, 3,626,212 / 3,659,108 code bytes (99.10%).
+PAL is unchanged at 14,342 / 14,342 (485 region-source). The US build is
+unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+No carried-over match was lost in either region.
+
+## Previous verified snapshot (2026-12-07, merge-tool batch tm10)
 
 Tool improvements merged 27 more units, taking the tree from 4,011 to 3,984 units. Merged modules:
 - mwUtils_PS2

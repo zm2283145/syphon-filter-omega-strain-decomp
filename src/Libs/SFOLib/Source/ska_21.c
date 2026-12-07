@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003B50A0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -279,6 +280,12 @@ typedef struct Src_5580 { char* data; unsigned int len; } Src_5580;
 typedef struct Tok_5580 { Src_5580* s; unsigned int pos; unsigned char empty; } Tok_5580;
 typedef struct Vec_5580 { unsigned int cap; unsigned int count; int* data; } Vec_5580;
 typedef struct Skas_5580 { float f0; Vec_5580 keys; char pad10[0x24]; Vec_5580 clips; } Skas_5580;
+#if REGION_KOR
+static inline int*& Data_5580(Vec_5580* v) { return v->data; }
+#define KDATA_5580(v) Data_5580(&(v))
+#else
+#define KDATA_5580(v) ((v).data)
+#endif
 #if 0 /* merge_units */
 extern void std_basic_string_char_char_traits_char_ctor_charP(StrP_5580* s, char* c);
 #endif /* merge_units */
@@ -468,7 +475,7 @@ extern "C" void cSkaAnimationSet_InitWithSkasFile(Skas_5580* self, Tok_5580* tok
                                 int i;
                                 for (i = 0; i < sizeof(key); i++)
                                     key[i] = (i < cString_Length(&a)) ? cString_opCast_constcharPtr(&a)[i] : 0;
-                                std_vector_imp_cString4_insert(&self->keys, self->keys.data + self->keys.count, 1, key);
+                                std_vector_imp_cString4_insert(&self->keys, KDATA_5580(self->keys) + self->keys.count, 1, key);
                                 break;
                             }
                             }

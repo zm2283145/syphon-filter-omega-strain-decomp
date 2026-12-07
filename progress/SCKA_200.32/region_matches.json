@@ -5350,6 +5350,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cSkaAnimationSet_InitWithSkasFile",
+   "symbol": "cSkaAnimationSet_InitWithSkasFile",
+   "unit": "Libs/SFOLib/Source/ska_21",
+   "region_address": "0x003DA730",
+   "us_address": "0x003B5580",
+   "size": 3040,
+   "carry_status": "absent"
+  },
+  {
    "name": "cTextArea_Render",
    "symbol": "cTextArea_Render",
    "unit": "Libs/SFOLib/Source/text",
@@ -8010,6 +8019,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 732,
- "bytes": 507880
+ "count": 733,
+ "bytes": 510920
 }

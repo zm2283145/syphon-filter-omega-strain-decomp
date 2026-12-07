@@ -572,6 +572,21 @@ matches, but a data relocation target differs); `mismatch`.
   * Still open: `cSnowEffect_Render` (Korean prefix checks the level and the player's zone area; the best source
     form is one word off, because our compiler fills the last `beq` delay slot, where Korean has a `nop`).
 
+* **Round 22 (copilot-kor-7): one more hoisted data-pointer match and two closer near misses.**
+  * **`cSkaAnimationSet_InitWithSkasFile` (matched).** The Korean `std_vector_imp_cString4_insert` call reads
+    `self->keys.data` through a `#if REGION_KOR` reference accessor on the embedded vector (`Data_5580(&self->keys)`).
+    MWCC hoists `self + 0xC` above the outer loop and spills it, which also accounts for the larger frame (+0x10).
+  * **`GuiMissionList_UpdateSelectList` (still open, 162 → 4 words).** The same accessor on `self->list` gives the
+    right length. Two hoisted registers are swapped (`&self->list.data` and `&it.idx`). Changing the scope and order
+    of `it` and the accessor form did not help.
+  * **`cHotbox_HandleEnter` (still open, 324 → 7 words).** The accessor on `unk60`, plus PAL's larger `SimpleMsg`
+    (`#if REGION_PAL || REGION_KOR`), gives the right length. Cases 3 and 4 match. In case 1, Korean hoists the data
+    address after the three `EnableMsg` field addresses; ours hoists it first. Loop form, local scope and order did
+    not change this.
+  * Not tractable within three tries: `cModeSwitch_33_ctor` (inlined bit-array setup with one more saved register and
+    a different temporary-register assignment throughout). `cSubtitleFont_GetBounds` and the other text/font
+    functions are Korean (DBCS) rewrites. The keyframe updates already had the `DataP` accessor tried (kf1).
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop

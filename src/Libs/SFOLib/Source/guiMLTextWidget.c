@@ -1,5 +1,5 @@
 /*
- * main/GenInfoObject: 4 files, 0043D730-0043D8B0
+ * Libs/SFOLib/Source/guiMLTextWidget: 5 files, 0043D730-0043DB50
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -15,6 +15,7 @@ int GuiMLTextWidget_IsClass(void* self, const char* name)
 {
     return strcmp("GuiMLTextWidget", name) == 0;
 }
+static inline void merge_flush_func_0043D730(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043D730 */
 
@@ -35,6 +36,7 @@ void GuiMLTextWidget_ScrollDown(L43D760* l, int big)
         if (l->sb) GuiScrollBarWidget_SetValues(l->sb, 0, l->pos, 0, l->total - l->page);
     }
 }
+static inline void merge_flush_func_0043D760(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043D760 */
 
@@ -51,6 +53,7 @@ void GuiMLTextWidget_ScrollUp(L43D820* l, int big)
         if (l->sb) GuiScrollBarWidget_SetValues(l->sb, 0, l->pos, 0, l->total - l->page);
     }
 }
+static inline void merge_flush_func_0043D820(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043D820 */
 
@@ -97,9 +100,27 @@ extern char D_00538C68;
 void GuiWidget_onRender(Self* self);
 int cFont_GetCharH(Font* f);
 LineIter std_list_deleter_voidPtr_begin_void(LineList*);
+#if 0 /* merge_units */
 LineIter std_list_charPtr_end(LineList*);
+#endif /* merge_units */
+void std_list_charPtr_end(Iter* out, Tree* t); /* merge_units */
+namespace mu_func_0043D8B0 { extern "C" LineIter std_list_charPtr_end(LineList*); } /* merge_units */
+#define std_list_charPtr_end mu_func_0043D8B0::std_list_charPtr_end /* merge_units */
+
+#if 0 /* merge_units */
 void std_list_charPtr_generic_iterator_ctor(LineIter*, const LineIter&);
+#endif /* merge_units */
+Word* std_list_charPtr_generic_iterator_ctor(Word* dst, Word* src); /* merge_units */
+namespace mu_func_0043D8B0 { extern "C" void std_list_charPtr_generic_iterator_ctor(LineIter*, const LineIter&); } /* merge_units */
+#define std_list_charPtr_generic_iterator_ctor mu_func_0043D8B0::std_list_charPtr_generic_iterator_ctor /* merge_units */
+
+#if 0 /* merge_units */
 void cLListIterator_charPtr_ctor(LineIter*, const LineIter&);
+#endif /* merge_units */
+Word* cLListIterator_charPtr_ctor(Word* dst, Word* src); /* merge_units */
+namespace mu_func_0043D8B0 { extern "C" void cLListIterator_charPtr_ctor(LineIter*, const LineIter&); } /* merge_units */
+#define cLListIterator_charPtr_ctor mu_func_0043D8B0::cLListIterator_charPtr_ctor /* merge_units */
+
 void cTextArea_SetText(Box* b, char* text);
 void TextObj_Draw(Box* b);
 }
@@ -149,5 +170,35 @@ extern "C" void GuiMLTextWidget_onRender(Self* self)
     D_00538C68 = 1;
     D_00538C64--;
 }
+#undef std_list_charPtr_end /* merge_units */
+#undef std_list_charPtr_generic_iterator_ctor /* merge_units */
+#undef cLListIterator_charPtr_ctor /* merge_units */
+static inline void merge_flush_func_0043D8B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043D8B0 */
+
+/* merge_units: begin func_0043DB50 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Not inside a known source-file range: after GenInfoObject.cc (ends 0x0043BA00),
+ * before guiMLTextWidget.cc (starts 0x0043DB80).
+ */
+
+
+Word* cLListIterator_charPtr_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void std_list_charPtr_end(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+
+Word* std_list_charPtr_generic_iterator_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+static inline void merge_flush_func_0043DB50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0043DB50 */

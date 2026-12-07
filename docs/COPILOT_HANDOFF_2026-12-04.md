@@ -1,5 +1,29 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Merge batches rm13 + tm11 (published together)
+
+3,984 -> 3,872 units. rm13's rework tree was reused for rm14 before rm13 was
+published, so both batches were verified and published together from the tool
+tree (d171e720 + rm13 + tm11 + Korean round 22).
+
+- **rm13 (-23):** declaration-only rework; 13 new whole files (gobj,
+  charActionMsg, DeactivateMsg, callback, interface_gobj, skybox,
+  NetCreateBlastMsg, NetShatterMsg, SwitchBodies, NetLabelMsg,
+  enableSuperJumpMsg, gameGobjController, GuiOmegaStrain).
+- **tm11 (-89):** `tools/merge_units.py --skip-units` gates merges per unit
+  instead of per module. The 489 skipped units are those named by
+  `region_hunks.json` (including stale names, which stay reserved), region
+  `compiler_overrides.json`, `region_matches.json`, or sources using
+  `region.h`/`REGION_`. 143 units -> 54 files in 33 previously excluded
+  modules. `config/same_invocation.json` keeps one line per unit. See
+  `docs/merge_units.md`.
+- The shared configs (`splat.yaml`, `compiler_overrides.json`,
+  `section_layouts.json`, `same_invocation.json`) were merged per key with
+  no conflicts.
+- Verification: clean US rebuild matches retail SHA; PAL 485 and Korean 733
+  region-source with 0 carried-over losses. Evidence:
+  `build/agents/copilot_source_merge_20261204_goal/rt13/`.
+- Deferred: NetObjectMgr_3, which is in the Korean hunks.
 ## Merge-tool fixes (tm10)
 
 Tool improvements merged 27 more units (4,011 → 3,984). Merged modules:

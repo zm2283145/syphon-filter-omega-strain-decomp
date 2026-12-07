@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/weapon: 6 files, 00142450-001425C0
+ * SFOGame/Source/weapon: 7 files, 00142450-001429D0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -12,7 +12,12 @@ typedef struct Slot_2450 { int pad0; int id; int x8; int count; } Slot_2450;
 typedef struct Own_2450 { char pad[0x60]; char equip[4]; } Own_2450;
 typedef struct W_2450 { char pad[0x139]; unsigned char keep; } W_2450;
 typedef struct S_2450 { int pad0; Slot_2450 slots[8]; unsigned char cur; char pad85[3]; Own_2450* own; } S_2450;
+#if 0 /* merge_units */
 extern void* g_WeaponDatabase;
+#endif /* merge_units */
+extern char g_WeaponDatabase []; /* merge_units */
+#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */
+
 extern unsigned char g_IsMultiplayer;
 extern unsigned char WeaponHolsterAttachPoints[];
 extern unsigned char WeaponHandAttachPoints[];
@@ -23,6 +28,7 @@ extern void cNetWeaponMsg_dtor();
 #endif /* merge_units */
 void* cNetWeaponMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
+
 extern void cNetWeaponMsg_Clone();
 extern void cNetWeaponMsg_Pack();
 void * const D_004DE610[8] = { (void*)0x0, (void*)0x0, (void*)cNetWeaponMsg_dtor, (void*)cNetWeaponMsg_Clone, (void*)cNetWeaponMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
@@ -30,7 +36,7 @@ void * const D_004DE610[8] = { (void*)0x0, (void*)0x0, (void*)cNetWeaponMsg_dtor
 W_2450* cWeaponDB_GetEntry(void* db, int id);
 #endif /* merge_units */
 void* cWeaponDB_GetEntry(int db, int id); /* merge_units */
-#define cWeaponDB_GetEntry(a0, a1) ((W_2450 *)cWeaponDB_GetEntry((int)(a0), (a1))) /* merge_units */
+
 
 void cMan_RemoveGun(void* eq, unsigned char kind, int slot);
 void cWeaponDB_UnloadWeapon(void* db, int id, int a);
@@ -38,17 +44,17 @@ void cWeaponDB_UnloadWeapon(void* db, int id, int a);
 void cMessage_ctor_cMessageNameR(Ev_2450* e, void* type);
 #endif /* merge_units */
 void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(Ev_2450* e, void* target, int a);
 #endif /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 void* cMessage_dtor(void* e, short f);
 void cWeapon_RemoveWeapon(S_2450* self, int slot, int unused, int drop, int remote)
-{
+{ extern W_2450* cWeaponDB_GetEntry(void* db, int id); extern void cMessage_ctor_cMessageNameR(Ev_2450* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_2450* e, void* target, int a); /* merge_units */
     int i = (unsigned char)slot;
     Slot_2450* s = &self->slots[i];
     unsigned char cur;
@@ -81,9 +87,7 @@ void cWeapon_RemoveWeapon(S_2450* self, int slot, int unused, int drop, int remo
         cMessage_dtor(&e, 0);
     }
 }
-#undef cWeaponDB_GetEntry /* merge_units */
-#undef cMessage_ctor_cMessageNameR /* merge_units */
-#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
+#undef g_WeaponDatabase /* merge_units */
 static inline void merge_flush_func_00142450(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00142450 */
@@ -108,17 +112,17 @@ extern void* const D_004DE610[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Ev_2620* e, void* type);
 #endif /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a);
 #endif /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
+
 
 
 int cWeapon_RemoveAmmo(S_2620* self, int slot, int amount, int remote)
-{
+{ extern void cMessage_ctor_cMessageNameR(Ev_2620* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_2620* e, void* target, int a); /* merge_units */
     unsigned char dbl;
     Slot_2620* s;
     int max;
@@ -152,8 +156,6 @@ int cWeapon_RemoveAmmo(S_2620* self, int slot, int amount, int remote)
     return n;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef cMessage_ctor_cMessageNameR /* merge_units */
-#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 static inline void merge_flush_func_00142620(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00142620 */
@@ -177,26 +179,23 @@ typedef struct INV { E_INV e[8]; char pad[0x88 - 0x80]; void* owner; } INV;
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name);
 #endif /* merge_units */
-#define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
+
 
 
 
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags);
 #endif /* merge_units */
-#define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2))) /* merge_units */
 
 
 
-#if 0 /* merge_units */
+
 extern void* cMessage_dtor(void* msg, short flags);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
 
 
 int cWeapon_PickupClip(INV* self, unsigned char slot, int v, int quiet)
-{
+{ extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); /* merge_units */
     self->e[slot].d = v;
     if (g_IsMultiplayer && !quiet) {
         Msg_INV msg;
@@ -214,9 +213,6 @@ int cWeapon_PickupClip(INV* self, unsigned char slot, int v, int quiet)
     return 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef cMessage_ctor_cMessageNameR /* merge_units */
-#undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
-#undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_00142760(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00142760 */
@@ -229,12 +225,14 @@ int cWeapon_AmmoMatches(void* unused, S2960* a, S2960* b); /* gsynth: defined be
 #endif /* merge_units */
 int cWeapon_AmmoMatches(); /* merge_units */
 
+
 typedef struct E_830 { int a; int id; int c; int d; } E_830;
 typedef struct INV_830 { int pad; E_830 e[7]; char pad2[0x84 - 0x74]; signed char held; } INV_830;
 #if 0 /* merge_units */
 extern int g_WeaponDatabase;
 #endif /* merge_units */
 #define g_WeaponDatabase (*(int*)&g_WeaponDatabase) /* merge_units */
+
 
 extern void* cWeapon_GetWeaponEntry(INV_830* self);
 extern void* cWeaponDB_GetEntry(int db, int id);
@@ -245,10 +243,19 @@ int cWeapon_AmmoMatches(); /* merge_units */
 
 
 
+
+#if 0 /* merge_units */
 extern int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV_830* self, int slot, int req, int quiet);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct INV_001429D0; /* merge_units */
+#pragma pop /* merge_units */
+int cWeapon_PickupAmmo_eWpnSlot_int_bool(struct INV_001429D0* self, unsigned char slot, int req, int quiet); /* merge_units */
+
 extern void cWeapon_EqualizeDualWieldAmmo(INV_830* self);
 int cWeapon_PickupAmmo_tWDBDataP_int(INV_830* self, void* who, int req)
-{
+{ extern int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV_830* self, int slot, int req, int quiet); /* merge_units */
     int total = 0;
     void* held = cWeapon_GetWeaponEntry(self);
     int i;
@@ -290,3 +297,39 @@ int cWeapon_AmmoMatches(void* unused, S2960* a, S2960* b)
 static inline void merge_flush_func_00142960(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00142960 */
+
+/* merge_units: begin func_001429D0 */
+#pragma push /* merge_units */
+typedef struct INV_001429D0 { int pad; E_INV e[7]; char pad2[0x88 - 0x74]; void* owner; } INV_001429D0;
+#if 0 /* merge_units */
+extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags);
+#endif /* merge_units */
+
+extern int cWeapon_NeededAmmo(INV_001429D0* self, unsigned char slot);
+int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV_001429D0* self, unsigned char slot, int req, int quiet)
+{ extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); /* merge_units */
+    int room = cWeapon_NeededAmmo(self, slot);
+    int n = (req < room || quiet) ? req : room;
+    self->e[slot].d += n;
+    if (g_IsMultiplayer && !quiet) {
+        Msg_INV msg;
+        cMessage_ctor_cMessageNameR(&msg, D_0052ACC8);
+        msg.vtable = ((char*)D_004DE610);
+        msg.slot = slot;
+        msg.value = req;
+        msg.op = 4;
+        msg.x1C = 0x40;
+        msg.kind = 4;
+        QueueMessage_cMessageR_cSystemP_int(&msg, self->owner, 0);
+        msg.vtable = ((char*)D_004DE610);
+        cMessage_dtor(&msg, 0);
+    }
+    return n;
+}
+static inline void merge_flush_func_001429D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001429D0 */

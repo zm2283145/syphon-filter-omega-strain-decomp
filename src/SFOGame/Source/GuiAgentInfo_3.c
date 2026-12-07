@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiAgentInfo: 32 files, 00363CD0-003643A0
+ * SFOGame/Source/GuiAgentInfo: 34 files, 00363CD0-00364B10
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -57,7 +57,7 @@ Obj290860* cBone_SkeletonBBoxContribution_ctor_00363CD0(Obj290860* o, Vec4* v, f
     return o;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00363CD0(void) {}
+static inline void merge_flush_func_00363CD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00363CD0 */
 
@@ -67,7 +67,7 @@ static inline void merge_flush_func_00363CD0(void) {}
 
 /* Deleting destructor with nothing to destroy. */
 DEFINE_TRIVIAL_DTOR(cBone_SkeletonBBoxContribution_dtor_2)
-static inline void merge_flush_func_00363D60(void) {} /* merge_units */
+static inline void merge_flush_cBone_SkeletonBBoxContribution_dtor_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cBone_SkeletonBBoxContribution_dtor_2 */
 
@@ -99,7 +99,7 @@ void* func_00363DF0(char* self) {
 void* cSKM_GOBJ_GetSkeleton_void_3(char* self) {
     return self + 11856;
 }
-static inline void merge_flush_func_00363DB0(void) {} /* merge_units */
+static inline void merge_flush_std_vector_imp_cSkeletonBBoxContributionPtr_1_end_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_imp_cSkeletonBBoxContributionPtr_1_end_2 */
 
@@ -123,7 +123,7 @@ extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
 int cArray_cSkeletonBBoxContributionPtr_PushBackActual_2(PtrVec* v, int value) {
     return std_vector_pod_int_insert(v, v->data + v->count, 1, value);
 }
-static inline void merge_flush_func_00363E60(void) {} /* merge_units */
+static inline void merge_flush_cArray_cSkeletonBBoxContributionPtr_PushBackActual_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cArray_cSkeletonBBoxContributionPtr_PushBackActual_2 */
 
@@ -194,7 +194,7 @@ ObjC0* cArray_cSkeletonBBoxContributionPtr_ctor_2(ObjC0* o, int* src, int flag) 
     o->flag = flag;
     return o;
 }
-static inline void merge_flush_func_00363F10(void) {} /* merge_units */
+static inline void merge_flush_cArray_cSkeletonBBoxContributionPtr_ctor_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cArray_cSkeletonBBoxContributionPtr_ctor_2 */
 
@@ -206,7 +206,7 @@ static inline void merge_flush_func_00363F10(void) {} /* merge_units */
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
 DEFINE_BUF_HOLDER_DTOR(std_vector_cSkeletonBBoxContributionPtr_dtor_363F60)
-static inline void merge_flush_func_00363F60(void) {} /* merge_units */
+static inline void merge_flush_std_vector_cSkeletonBBoxContributionPtr_dtor_363F60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_cSkeletonBBoxContributionPtr_dtor_363F60 */
 
@@ -218,7 +218,7 @@ Rel* std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_4(Rel* r) {
     r->c = 0;
     return r;
 }
-static inline void merge_flush_func_00364050(void) {} /* merge_units */
+static inline void merge_flush_std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_4(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_imp_cSkeletonBBoxContributionPtr_1_ctor_4 */
 
@@ -271,6 +271,7 @@ int cMemMan_Deallocate();
 #endif /* merge_units */
 
 
+
 #pragma cplusplus on
 struct V3641C0 { virtual void v0(int f); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual void v22(int f); };
 struct O3641C0 { char pad[0x48]; V3641C0* p48; char pad4C[0x44]; V3641C0* p90; };
@@ -303,7 +304,7 @@ extern "C" void GuiAgentDisplay_onRemove(O3641C0* s)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003641C0(void) {}
+static inline void merge_flush_func_003641C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003641C0 */
 
@@ -313,7 +314,7 @@ static inline void merge_flush_func_003641C0(void) {}
 
 /* Derived destructor: restore vtable, run cGOBJ base destructor, optionally delete. */
 DEFINE_VTABLE_BASE_DTOR(cCAMERA_GOBJ_dtor_7, D_004DA470, cGOBJ_dtor)
-static inline void merge_flush_func_00364340(void) {} /* merge_units */
+static inline void merge_flush_cCAMERA_GOBJ_dtor_7(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cCAMERA_GOBJ_dtor_7 */
 
@@ -348,6 +349,7 @@ extern char D_004BBA20;
 extern char D_004DA470;
 #endif /* merge_units */
 #define D_004DA470 (*(char*)&D_004DA470) /* merge_units */
+
 
 extern unsigned char g_ProfileLockEnabled;
 extern char g_IdentityMatrix;
@@ -388,8 +390,8 @@ extern "C" void GuiAgentDisplay_onAdd(char * arg0) {
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003643A0(void) {}
 #undef D_004DA470 /* merge_units */
+static inline void merge_flush_func_003643A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003643A0 */
 
@@ -423,7 +425,7 @@ extern "C" S364590* GuiAgentDisplay_ctor(S364590* self) {
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00364590(void) {}
+static inline void merge_flush_func_00364590(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00364590 */
 
@@ -441,7 +443,7 @@ void cCAMERA_GOBJ_Init_7(void) {
 
 void cCAMERA_GOBJ_Load_6(void) {
 }
-static inline void merge_flush_func_00364600(void) {} /* merge_units */
+static inline void merge_flush_cCAMERA_GOBJ_Init_7(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cCAMERA_GOBJ_Init_7 */
 
@@ -469,7 +471,7 @@ extern "C" void cCAMERA_GOBJ_NextFrame_7(A364620* a, float dt)
     a->heading = Libc_Atan2f(p.f.x, *(volatile float*)&p.f.y);
     cGOBJ_NextFrame(a, dt);
 }
-static inline void merge_flush_func_00364620(void) {} /* merge_units */
+static inline void merge_flush_cCAMERA_GOBJ_NextFrame_7(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cCAMERA_GOBJ_NextFrame_7 */
 
@@ -549,7 +551,7 @@ extern "C" int cGOBJ_GetMovementState_2(void);
 R364 cGOBJ_GetLosPosition_2(VO364* o) { return o->GetE4(); }
 R364 cGOBJ_GetTargetPosition_2(VO364* o) { return o->GetE4(); }
 int cGOBJ_GetMovementState_2(void) { return 0; }
-static inline void merge_flush_func_00364780(void) {} /* merge_units */
+static inline void merge_flush_cGOBJ_GetLosPosition_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cGOBJ_GetLosPosition_2 */
 
@@ -735,7 +737,7 @@ extern "C" void Curve_Retarget_364920(B5kObj* o) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00364920(void) {}
+static inline void merge_flush_func_00364920(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00364920 */
 
@@ -763,7 +765,7 @@ extern "C" Crv_4A20b* cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_00364A20(void) {}
+static inline void merge_flush_func_00364A20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00364A20 */
 
@@ -780,3 +782,114 @@ void cSplinedMotion_float_TeleportByDelta_00364AB0(ShiftRange* self, float* delt
 static inline void merge_flush_func_00364AB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00364AB0 */
+
+/* merge_units: begin cSplinedMotion_Scalar0To1_TeleportByDelta_2 */
+#pragma push /* merge_units */
+/* Retail reloads the clamp constants each time and keeps 0.5f in one register: CSE and propagation off. */
+#pragma opt_common_subs off
+#pragma opt_propagation off
+
+typedef struct A364B10 {
+    char pad0[4];
+    float f4;
+    float f8;
+    float fC;
+    float f10;
+    char pad14[4];
+    float f18;
+    char pad1C[4];
+    float f20;
+    char pad24[4];
+    float f28;
+    char pad2C[0x38 - 0x2C];
+    unsigned char b38;
+} A364B10;
+
+extern float Libc_Fmodf(float, float);
+#if 0 /* merge_units */
+extern void func_0017CA90(float* p, int a);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void* opNew_uint_voidP(int type, float* p);
+#endif /* merge_units */
+
+#if 0 /* merge_units */
+extern void cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(void* r, float* a, float* b, float* c, void* d, float e);
+#endif /* merge_units */
+
+extern char D_00492EE0[];
+
+static inline float clamp01(float x, float lo, float hi) { float r; asm { max.s r, x, lo; min.s r, r, hi } return r; }
+
+static inline float Wrap01(A364B10* p, float t)
+{
+    float r;
+    if (!p->b38) {
+        r = clamp01(t, 0.0f, 1.0f);
+    } else {
+        r = Libc_Fmodf(t, 1.0f);
+        if (r < 0.0f) r += 1.0f;
+    }
+    return r;
+}
+
+static inline float WrapDelta(A364B10* p, float d)
+{
+    float r;
+    float h;
+    if (!p->b38) {
+        return d;
+    }
+    r = Libc_Fmodf(d, 1.0f);
+    h = 0.5f;
+    if (r < h) {
+        r += 1.0f;
+    } else if (r > h) {
+        r -= 1.0f;
+    }
+    return r;
+}
+
+/* Advance the anim channel times by *dt, clamp or wrap them, then apply to the target. */
+void cSplinedMotion_Scalar0To1_TeleportByDelta_2(A364B10* p, float* dt)
+{ extern void func_0017CA90(float* p, int a); extern void* opNew_uint_voidP(int type, float* p); extern void cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(void* r, float* a, float* b, float* c, void* d, float e); /* merge_units */
+    float d;
+    p->f4 += *dt;
+    p->f8 += *dt;
+    p->f10 += *dt;
+    p->f18 += *dt;
+    p->f20 += *dt;
+    p->f4 = Wrap01(p, p->f4);
+    p->f8 = Wrap01(p, p->f8);
+    d = WrapDelta(p, p->f10 - p->f8);
+    p->f10 = p->f8 + d;
+    func_0017CA90(&p->f18, -1);
+    {
+        void* r = opNew_uint_voidP(0x18, &p->f18);
+        if (r) cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(r, &p->f8, &p->fC, &p->f10, D_00492EE0, p->f28);
+    }
+}
+static inline void merge_flush_cSplinedMotion_Scalar0To1_TeleportByDelta_2(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end cSplinedMotion_Scalar0To1_TeleportByDelta_2 */
+
+/* merge_units: begin cSplinedMotion_Scalar0To1_InitPos_2 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit: GuiAgentInfo.cc. Functions are named by address
+ * until real names are known.
+ */
+
+
+float cSplinedMotion_Scalar0To1_InitPos_2(void) {
+    return 0.0f;
+}
+
+float cSplinedMotion_Scalar0To1_ZeroVel_2(void) {
+    return 0.0f;
+}
+static inline void merge_flush_cSplinedMotion_Scalar0To1_InitPos_2(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end cSplinedMotion_Scalar0To1_InitPos_2 */

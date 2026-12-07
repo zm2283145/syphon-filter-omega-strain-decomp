@@ -1,192 +1,10 @@
 /*
- * SFOGame/Source/humanCollision: 3 files, 001E8760-001E8C90
+ * SFOGame/Source/humanCollision: 5 files, 001ED0E0-001ED7B0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001E8760 */
-#pragma push /* merge_units */
-#pragma cplusplus on
-#pragma inline_depth(8)
-#include "types.h"
-#include "vslot_pad.h"
-
-struct cVector {
-    float x, y, z, w;
-    cVector() {}
-    cVector(const cVector& o) { const cVector* s = &o; cVector* d = this; __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(s)); __asm__ volatile("sq %0, 0x0(%1)" : : "r"(t), "r"(d) : "memory"); }
-    float LengthSquared() const {
-        int t; float r = 0.0f;
-        __asm__ volatile("lqc2 $vf1, 0x0(%2); vaddw.x $vf3, $vf0, $vf0w; vmul.xyz $vf2, $vf1, $vf1; vmulax.x $ACC, $vf3, $vf2x; vmadday.x $ACC, $vf3, $vf2y; vmaddz.x $vf4, $vf3, $vf2z; qmfc2.ni %1, $vf4; mtc1 %1, %0" : "+f"(r), "=&r"(t) : "r"(this) : "memory");
-        return r;
-    }
-    void Normalize() {
-        __asm__ volatile("lqc2 $vf1, 0x0(%0); vmul.xyz $vf2, $vf1, $vf1; vmulax.w $ACC, $vf0, $vf2x; vmadday.w $ACC, $vf0, $vf2y; vmaddz.w $vf3, $vf0, $vf2z; vrsqrt $Q, $vf0w, $vf3w; vwaitq; vmulq.xyz $vf1, $vf1, $Q; sqc2 $vf1, 0x0(%0)" : : "r"(this) : "memory");
-    }
-    cVector GetNormalized() const { cVector r(*this); cVector* p = &r; p->Normalize(); return *p; }
-    float& Z() { return z; } float GX() const { return x; } float PX() const { const cVector* p = this; return p->x; }
-    float& Y() { cVector* p = this; return p->y; }
-    cVector& ZSet0() { z = 0.0f; return *this; } cVector GetXY() const { return cVector(*this).ZSet0(); }
-} __attribute__((aligned(16)));
-
-static inline void SubV(cVector* r, const cVector* a, const cVector* b)
-{
-    __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(r), "r"(a), "r"(b) : "memory");
-}
-static inline cVector operator-(const cVector& a, const cVector& b) { cVector r; SubV(&r, &a, &b); return r; }
-
-struct cMatrix { float m[16]; } __attribute__((aligned(16)));
-struct cBox {
-    cVector min, max;
-    cBox(const cBox& o) : min(o.min), max(o.max) {}
-};
-
-extern "C" {
-cVector* cVector_ctor_cVectorR(cVector* d, const cVector* s);
-void cVector_WSet1(cVector* v);
-void cBox_Empty(cBox* b);
-cVector cVector_GetTransformed(const cVector* v, const cMatrix* m);
-cVector* cVector_Transform_cMatrixR(cVector* v, const cMatrix* m);
-cVector* cVector_ctor_float_float_float_float(cVector* o, float x, float y, float z, float w);
-void cBox_Include(cBox* b, const cVector* v);
-}
-
-static inline void TB0(cBox* b, const cMatrix* m)
-{
-    cVector mn; cVector_ctor_cVectorR(&mn, &b->min); cVector_WSet1(&mn);
-    cVector mx; cVector_ctor_cVectorR(&mx, &b->max); cVector_WSet1(&mx);
-    cBox_Empty(b);
-    { cVector t = cVector_GetTransformed(&mn, m); cBox_Include(b, &t); }
-    { cVector t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mn.x, mn.y, mx.z, 1.0f), m)); }
-    { cVector t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mn.x, mx.y, mn.z, 1.0f), m)); }
-    { cVector t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mn.x, mx.y, mx.z, 1.0f), m)); }
-    { cVector t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mx.x, mn.y, mn.z, 1.0f), m)); }
-    { cVector t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mx.x, mn.y, mx.z, 1.0f), m)); }
-    { cVector t; cBox_Include(b, cVector_Transform_cMatrixR(cVector_ctor_float_float_float_float(&t, mx.x, mx.y, mn.z, 1.0f), m)); }
-    { cVector t = cVector_GetTransformed(&mx, m); cBox_Include(b, &t); }
-}
-
-static inline void TB(cBox* b, const cMatrix* m) { TB0(b, m); }
-struct cXform {
-    VPAD16(a) VPAD4(b)
-    virtual void Update();
-    char pad4[0xC];
-    cMatrix mMatrix;
-    unsigned char mDirty;
-    const cMatrix& GetMatrix() { if (mDirty) Update(); return mMatrix; }
-};
-struct cController {
-    VPAD16(a) VPAD2(b) VPAD1(c)
-    virtual unsigned char IsActive();
-};
-struct cTreeNode; 
-#if 0 /* merge_units */
-extern "C" unsigned char cTreeNode_cSkaSystemPtr_IsAttached(const cTreeNode* a, const cTreeNode* b);
-#endif /* merge_units */
-struct RNode; /* merge_units */
-extern "C" unsigned char cTreeNode_cSkaSystemPtr_IsAttached(RNode* n, RNode* t); /* merge_units */
-#define cTreeNode_cSkaSystemPtr_IsAttached(a0, a1) (cTreeNode_cSkaSystemPtr_IsAttached((RNode *)(a0), (RNode *)(a1))) /* merge_units */
-
-struct cTreeNode { char pad[4]; unsigned char IsAttached(const cTreeNode& o) const { return cTreeNode_cSkaSystemPtr_IsAttached(this, &o); } };
-struct cSkaSystem { char pad[0x100]; cTreeNode node; };
-
-class cSKM_GOBJ {
-public:
-    VPAD32(a)
-    virtual cBox& GetBox();
-    VPAD16(b) VPAD4(c) VPAD1(d)
-    virtual cVector GetPosition() const;
-    VPAD8(e) VPAD1(f)
-    virtual unsigned char GetState();
-    int pad4[10];
-    unsigned char b2C, b2D, b2E;
-    char pad2F[0x50 - 0x2F];
-    cXform* mXform;
-    int pad54;
-    cController* mController;
-    char pad5C[0x2EC0 - 0x5C];
-    cSkaSystem mSkaSystem;
-    cSkaSystem* GetSkaSystem() const { return (cSkaSystem*)&mSkaSystem; }
-};
-
-struct cHumanCollisionRoutine {
-    void* vt;
-    cSKM_GOBJ* mGobj;
-    void* skeleton;
-    cSkaSystem* animationSystem;
-    char pad10[0x3D0 - 0x10];
-    unsigned char mDoCollisionWithHumans;
-};
-
-static inline unsigned char Att(cHumanCollisionRoutine* self, cSKM_GOBJ& g) { const cSkaSystem* m = self->animationSystem; const cSkaSystem* o = g.GetSkaSystem(); return m->node.IsAttached(o->node); }
-static inline unsigned char IsActive(cSKM_GOBJ* g)
-{
-    unsigned char r = 0;
-    cController* c = g->mController;
-    if (c && c->IsActive()) r = 1;
-    return r;
-}
-static inline unsigned char IsSpawned(cSKM_GOBJ* g)
-{
-    unsigned char r = 0;
-    if (g->b2D && g->b2C) r = 1;
-    return r;
-}
-static inline bool Not(unsigned char x) { return !x; }
-static inline unsigned char IsAlive(cSKM_GOBJ* g)
-{
-    unsigned char r = 0;
-    if (IsSpawned(g) && Not(g->b2E)) r = 1;
-    return r;
-}
-static inline unsigned char IsDying(cSKM_GOBJ* g)
-{
-    bool r; unsigned char s = g->GetState();
-    r = 1;
-    if (s != 3 && s != 2) r = 0;
-    return r;
-}
-static inline unsigned char ZOverlap(const cBox& a, const cBox& b)
-{
-    unsigned char r = 0;
-    if (a.max.z >= b.min.z && a.min.z <= b.max.z) r = 1;
-    return r;
-}
-static inline float Lerp(float a, float b, float t) { return a + t * (b - a); }
-static inline float Push(float o, float d, float p, float t) { return p + Lerp(o, 2.8f * d, t); }
-
-extern "C" unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithHuman(cHumanCollisionRoutine* self, cVector& detector_NewPosition, const cBox& detector_Box_WorldSpace, cSKM_GOBJ& detectee_Gobj, float scale)
-{
-    unsigned char collisionDetected = 0;
-    if (IsActive(self->mGobj) || IsActive(&detectee_Gobj)) {
-        if (IsAlive(&detectee_Gobj) && !IsDying(&detectee_Gobj) && self->mDoCollisionWithHumans && &detectee_Gobj != self->mGobj
-            && !Att(self, detectee_Gobj)) {
-            cVector position_OfOtherHuman = detectee_Gobj.GetPosition();
-            cVector offsetVector = detector_NewPosition - position_OfOtherHuman;
-            cVector xyOffsetVector = offsetVector.GetXY();
-            float xyDistSquared = xyOffsetVector.LengthSquared();
-            unsigned char xyIntersects = xyDistSquared < 2.8f * 2.8f;
-            if (xyIntersects) {
-                cBox& box_OfOtherHuman = detectee_Gobj.GetBox();
-                cBox detector_Box_WorldSpace_OfOtherHuman = box_OfOtherHuman;
-                TB(&detector_Box_WorldSpace_OfOtherHuman, &detectee_Gobj.mXform->GetMatrix());
-                if (ZOverlap(detector_Box_WorldSpace_OfOtherHuman, detector_Box_WorldSpace) && xyDistSquared != 0.0f) {
-                    cVector xyOffsetDir = xyOffsetVector.GetNormalized();
-                    
-                    detector_NewPosition.x = Push(xyOffsetVector.GX(), xyOffsetDir.GX(), position_OfOtherHuman.GX(), scale);
-                    detector_NewPosition.Y() = Push(xyOffsetVector.y, xyOffsetDir.y, position_OfOtherHuman.y, scale); collisionDetected = 1;
-                }
-            }
-        }
-    }
-    return collisionDetected;
-}
-#undef cTreeNode_cSkaSystemPtr_IsAttached /* merge_units */
-static inline void merge_flush_func_001E8760(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001E8760 */
-
-/* merge_units: begin func_001E8C90 */
+/* merge_units: begin func_001ED0E0 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -194,88 +12,336 @@ static inline void merge_flush_func_001E8760(void) {} /* merge_units */
  * until real names are known.
  */
 
+#include "types.h"
 
-void* cSKM_GOBJ_GetBBox(char* self) {
-    return self + 96;
+int cArray_cEdgeGroup_ConstIterator_opNe(Iter* a, Iter* b) {
+    return !(a->p == b->p);
 }
-static inline void merge_flush_func_001E8C90(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_001E8C90 */
 
-/* merge_units: begin func_001E8CA0 */
+Iter16* cArray_cEdgeGroup_ConstIterator_opInc(Iter16* it) {
+    it->p += 16;
+    return it;
+}
+static inline void merge_flush_func_001ED0E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001ED0E0 */
+
+/* merge_units: begin func_001ED120 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#pragma inline_depth(8)
+#pragma opt_rotateloops off
+#pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
+struct cCollisionEdge;
+struct WI { cCollisionEdge* const* p; };
+static inline bool weq(const WI& a, const WI& b) { return a.p == b.p; }
+static inline bool wne(const WI& a, const WI& b) { return !(weq(a, b) != 0); }
+struct CI {
+    WI it;
+    CI() {}
+    
+    cCollisionEdge& operator*() const { cCollisionEdge* const& r = *it.p; return *r; }
+    CI& operator++() { ++it.p; return *this; }
+    CI operator++(int) { CI t = *this; ++it.p; return t; }
+    CI& inc2() { WI t = it; ++t.p; it = t; return *this; }
+    bool operator!=(const CI& o) const { return wne(it, o.it); }
+};
+struct EL {
+    unsigned long long edgeIndex; void* parentModel; unsigned int pad;
+    unsigned char operator==(const EL& b) const
+    {
+        unsigned long long r; long long m = -1; __asm__("" : "+r"(m));
+        const EL* pe = this; const EL* pb = &b;
+        unsigned char res;
+        asm volatile { lq a1, 0(pe); lq a3, 0(pb); pceqw a1, a1, a3; ppach a1, a1, a1; sltu a1, a1, m; xori a1, a1, 1; andi res, a1, 0xff }
+        return res;
+    }
+};
+struct cCollisionEdge { char pad[0x50]; EL edgeLocator; };
+struct cEdgeGroup;
 extern "C" {
-typedef struct RNode RNode;
-typedef struct RVec { RNode** data; int count; } RVec;
-typedef struct RIt { RNode** p; } RIt;
-struct RNode { int f0; RNode* parent; RVec children; };
-extern int cTreeNode_cSkaSystemPtr_HasChildren(RNode* n);
-extern unsigned char cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(RNode* n, RNode* t);
-extern int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq(RIt* a, RIt* b);
-extern RIt* std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaSystemPtrPtrPtr_opInc(RIt* it);
-extern RIt std_vector_cTreeNode_cSkaSystemPtrPtr_end(RVec* v);
-extern RIt* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor(RIt* dst, const RIt& src);
-extern RIt std_vector_cTreeNode_cSkaSystemPtrPtr_begin(RVec* v);
-extern int cArray_cTreeNode_cSkaSystemPtrPtr_Empty(RVec* v);
-static inline bool NotEmpty(RVec* v) { return !cArray_cTreeNode_cSkaSystemPtrPtr_Empty(v); }
-extern int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(RIt* a, RIt* b);
-extern RIt* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(RIt* it);
-extern RNode** cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(RIt* w);
-extern void cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2(RIt* out, RVec* v);
-extern void cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(RIt* out, RVec* v);
-unsigned char cTreeNode_cSkaSystemPtr_IsAttached(RNode* n, RNode* t);
+cCollisionEdge* const* std_vector_imp_cCollisionEdgePtr_1_begin(const cEdgeGroup* v);
+cCollisionEdge* const* std_vector_imp_cCollisionEdgePtr_1_end(const cEdgeGroup* v);
+WI std_vector_cCollisionEdgePtr_pointer2iterator(const cEdgeGroup* v, cCollisionEdge* const* const& p);
+unsigned char cEdgeGroup_IsEdgeInsideGroup(const cEdgeGroup* self, const cCollisionEdge& inputEdge);
 }
+static inline WI vbegin(const cEdgeGroup* self) { return std_vector_cCollisionEdgePtr_pointer2iterator(self, std_vector_imp_cCollisionEdgePtr_1_begin(self)); }
+static inline WI vend(const cEdgeGroup* self) { return std_vector_cCollisionEdgePtr_pointer2iterator(self, std_vector_imp_cCollisionEdgePtr_1_end(self)); }
 
-static inline bool Check(RNode* n, RNode* t) {
-    if (n == t) return 1;
-    if (cTreeNode_cSkaSystemPtr_HasChildren(n)) {
-        bool found = 0;
-        RIt it, end;
-        cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(&it, &n->children);
-        cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2(&end, &n->children);
-        while (cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(&it, &end)) {
-            if (cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(*cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(&it), t)) { found = 1; break; }
-            cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(&it);
-        }
-        return found;
+unsigned char cEdgeGroup_IsEdgeInsideGroup(const cEdgeGroup* self, const cCollisionEdge& inputEdge)
+{
+    unsigned char res;
+    CI currEdge;
+    CI end;
+    currEdge.it = vbegin(self);
+    end.it = vend(self);
+    for (; currEdge != end; ++currEdge) {
+        cCollisionEdge& edge = *currEdge;
+        const EL* pe = &edge.edgeLocator; long long m = -1; __asm__("" : "+r"(m)); const EL* pb = &inputEdge.edgeLocator;
+        asm volatile { lq a1, 0(pe); lq a3, 0(pb); pceqw a1, a1, a3; ppach a1, a1, a1; sltu a1, a1, m; xori a1, a1, 1; andi res, a1, 0xff }
+        if (res)
+            return 1;
     }
-    return 0;
+    return false;
 }
-
-static inline unsigned char Up2(RNode* g, RNode* t) {
-    if (g->parent) return cTreeNode_cSkaSystemPtr_IsAttached(g->parent, t);
-    return cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(g, t);
-}
-
-static inline unsigned char Up1(RNode* p, RNode* t) {
-    if (p->parent) return Up2(p->parent, t);
-    return Check(p, t);
-}
-
-static inline void ItBegin(RIt* it, RVec* v) { cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor(it, std_vector_cTreeNode_cSkaSystemPtrPtr_begin(v)); }
-static inline void ItEnd(RIt* it, RVec* v) { cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor(it, std_vector_cTreeNode_cSkaSystemPtrPtr_end(v)); }
-static inline bool Search(RNode* n, RNode* t) {
-    if (n == t) return 1;
-    if (NotEmpty(&n->children)) {
-        bool found = 0;
-        RIt it, end;
-        ItBegin(&it, &n->children);
-        ItEnd(&end, &n->children);
-        while (!cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq(&it, &end)) {
-            if (Check(*it.p, t)) { found = 1; break; }
-            std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaSystemPtrPtrPtr_opInc(&it);
-        }
-        return found;
-    }
-    return 0;
-}
-
-extern "C" unsigned char cTreeNode_cSkaSystemPtr_IsAttached(RNode* n, RNode* t) {
-    if (n->parent) return Up1(n->parent, t);
-    return Search(n, t);
-}
-static inline void merge_flush_func_001E8CA0(void) {} /* merge_units */
+static inline void merge_flush_func_001ED120(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001E8CA0 */
+/* merge_units: end func_001ED120 */
+
+/* merge_units: begin func_001ED210 */
+#pragma push /* merge_units */
+#include "loose00_types.h"
+
+FlagElem16* cArray_cEdgeGroup_ConstIterator_opMul(FlagElem16Iter* it) {
+    return it->p;
+}
+
+/* End iterator of an array of 16-byte elements. */
+void cArray_cEdgeGroup_End_void_2(FlagElem16Iter* out, Vec16Array* v) {
+    out->p = v->data + v->count;
+}
+
+void cArray_cEdgeGroup_Begin_void_2(Iter* out, PtrVec* v) {
+    out->p = v->data;
+}
+static inline void merge_flush_func_001ED210(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001ED210 */
+
+/* merge_units: begin func_001ED250 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct V {
+    float x, y, z, w;
+    V() {}
+    V(const V& o) { V* pd = this; const V* ps = &o; asm volatile { lq ps, 0(ps); sq ps, 0(pd) } }
+    V& operator=(const V& o) { V* pd = this; const V* ps = &o; __int128 t; asm volatile { lq t, 0(ps); sq t, 0(pd) } return *this; }
+} __attribute__((aligned(16)));
+
+struct Mask { int w[1]; };
+struct Flags { unsigned char b; };
+struct Range { float lo, hi; bool Contains(float v) const { bool r = false; if (!(v < lo) && v <= hi) r = true; return r; } };
+struct Loc { int a, b, c, d; } __attribute__((aligned(16)));
+struct Edge {
+    V v0;            /* 00 */
+    V v1;            /* 10 */
+    V v2;            /* 20 */
+    Flags flags;     /* 30 */
+    float len;       /* 34 */
+    V dir;           /* 40 */
+    V loc;           /* 50 */
+};
+struct SingleResult { int a, b; };
+struct LedgeValidator { SingleResult up; SingleResult down; void* faces; };
+
+struct Info {
+    signed char mDefaultSubtype;  /* 00 */
+    Mask m4;                      /* 04 */
+    Mask m8;                      /* 08 */
+    Mask mC;                      /* 0C */
+    Mask m10;                     /* 10 */
+    Range zR;  /* 14 */
+    Range dR;  /* 1C */
+    Range cR;  /* 24 */
+    unsigned char flip;           /* 2C */
+    char pad2D[3];
+    unsigned char mDetectForWhileInAir;   /* 30 */
+    unsigned char mIsLedgeSearchRequested;/* 31 */
+    unsigned char mClimbingEdgeFound;     /* 32 */
+    Edge mClimbingEdge;           /* 40 */
+    Mask mSubtypes;               /* A0 */
+    V mPerp;                      /* B0 */
+    V mStart;                     /* C0 */
+    V mClimb;                     /* D0 */
+    float mMaxZ;                  /* E0 */
+    float mCos;                   /* E4 */
+};
+
+extern "C" {
+int cBitArray_19_opAnd(Mask* out, Mask* a, Mask* b);
+int cBitArray_19_opCompl(Mask* out, Mask* a);
+bool cBitArray_19_opEq(Mask* a, Mask* b);
+void* cBitArray_19_dtor(Mask* self, short flag);
+int cBitArray_5_opAnd(Mask* out, Mask* a, Mask* b);
+int cBitArray_5_opCompl(Mask* out, Mask* a);
+#if 0 /* merge_units */
+bool cBitArray_5_opEq(Mask* a, Mask* b);
+#endif /* merge_units */
+int cBitArray_5_opEq(int* a, int* b); /* merge_units */
+namespace mu_func_001ED250 { extern "C" bool cBitArray_5_opEq(Mask* a, Mask* b); } /* merge_units */
+#define cBitArray_5_opEq mu_func_001ED250::cBitArray_5_opEq /* merge_units */
+
+void* cBitArray_5_dtor(Mask* self, short flag);
+V CalculateUnitEdgeOutwardXYNormal(const Edge* e);
+Mask* cLedgeValidator_cSingleResult_Validate(SingleResult* r, const V& p, const V& n, const V& d, void* faces);
+int cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_TranslateTestResultsToSubtypes(Mask* out, void* self, Mask* q);
+void cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_RecordLedge(Info* self, LedgeValidator& lv, Mask* subtypes,
+    const Edge& edge, const V& xyPerp, const V& startPt, const V& climbPoint, float zHeight, const V& refDir,
+    bool isInAir, bool doValidation);
+}
+
+static inline float Dot3(const V* a, const V* b) {
+    int rv0;
+    float ret = 0.0f;
+    asm {
+        lqc2 vf1, 0x0(a)
+        lqc2 vf2, 0x0(b)
+        vmul.xyzw vf3, vf1, vf2
+        mtsah zero, 0x6
+        vmulax.w ACC, vf0, vf3x
+        vmadday.w ACC, vf0, vf3y
+        vmaddz.w vf4, vf0, vf3z
+        qmfc2.ni rv0, vf4
+        qfsrv rv0, rv0, rv0
+        mtc1 rv0, ret
+    }
+    return ret;
+}
+static inline float Dot3b(const V* a, const V* b) {
+    int rv0;
+    int rv1;
+    float ret = 0.0f;
+    asm {
+        lqc2 vf1, 0x0(a)
+        lqc2 vf2, 0x0(b)
+        vmul.xyzw vf3, vf1, vf2
+        mtsah zero, 0x6
+        vmulax.w ACC, vf0, vf3x
+        vmadday.w ACC, vf0, vf3y
+        vmaddz.w vf4, vf0, vf3z
+        qmfc2.ni rv0, vf4
+        qfsrv rv1, rv0, rv0
+        mtc1 rv1, ret
+    }
+    return ret;
+}
+static inline float LenSq(const V* a) {
+    int rv0;
+    float ret;
+    asm {
+        lqc2 vf1, 0x0(a)
+        vaddw.x vf3, vf0, vf0w
+        vmul.xyz vf2, vf1, vf1
+        vmulax.x ACC, vf3, vf2x
+        vmadday.x ACC, vf3, vf2y
+        vmaddz.x vf4, vf3, vf2z
+        qmfc2.ni rv0, vf4
+        mtc1 rv0, ret
+    }
+    return ret;
+}
+
+static inline bool MaskEq(Mask* a, Mask* b)
+{
+    int i;
+    for (i = 0; i < 1; i++) {
+        if (a->w[i] != b->w[i]) return false;
+    }
+    return true;
+}
+static inline float Clamp(float x, float hi, float lo) { asm { max.s x, x, lo
+ min.s x, x, hi } return x; }
+static inline bool Eq2(Mask* a, Mask* b) { return MaskEq(a, b); }
+static inline float MaxF(float x, float y) { asm { max.s x, x, y } return x; }
+static inline float MinF(float x, float y) { asm { min.s x, x, y } return x; }
+static inline float Clamp2(float x, float lo, float hi) { asm { max.s x, x, lo
+ min.s x, x, hi } return x; }
+static inline bool InRange(float v, float lo, float hi) { bool r = false; if (!(v < lo) && v <= hi) r = true; return r; }
+
+void cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_RecordLedge(Info* self, LedgeValidator& lv, Mask* subtypes,
+    const Edge& edge, const V& xyPerp, const V& startPt, const V& climbPoint, float zHeight, const V& refDir,
+    bool isInAir, bool doValidation)
+{
+    Mask r;
+    Mask t1;
+    Mask t2;
+    bool m1;
+    if (self->mIsLedgeSearchRequested) {
+        cBitArray_19_opAnd(&t1, subtypes, &self->m4);
+        m1 = MaskEq(&t1, &self->m4);
+        if (m1) {
+            Mask c1;
+            Mask a1;
+            bool ok1;
+            cBitArray_19_opCompl(&c1, subtypes);
+            cBitArray_19_opAnd(&a1, &c1, &self->m8);
+            ok1 = cBitArray_19_opEq(&a1, &self->m8);
+            cBitArray_19_dtor(&a1, -1);
+            cBitArray_19_dtor(&c1, -1);
+            if (ok1 && !(zHeight <= self->mMaxZ) && self->zR.Contains(zHeight)) {
+                V n = CalculateUnitEdgeOutwardXYNormal(&edge);
+                float cosAngle = Dot3b(&refDir, &n);
+                if (!self->flip) cosAngle = -cosAngle;
+                { float lo = -1.0f; float hi = 1.0f; cosAngle = Clamp2(cosAngle, lo, hi); }
+                if (self->cR.Contains(cosAngle)) {
+                    float xyDistSquared = LenSq(&xyPerp);
+                    float d = xyDistSquared * (Dot3(&xyPerp, &n) > 0.0f ? 1.0f : -1.0f);
+                    if (self->flip) d = -d;
+                    if (self->dR.Contains(d) && (self->mDetectForWhileInAir || !isInAir)) {
+                        unsigned char hasBeenValidated;
+                        if (doValidation) {
+                            Mask* testResults;
+                            bool e;
+                            int i;
+                            const V& dir = edge.dir;
+                            testResults = self->flip ? cLedgeValidator_cSingleResult_Validate(&lv.down, climbPoint, n, dir, lv.faces)
+                                                     : cLedgeValidator_cSingleResult_Validate(&lv.up, climbPoint, n, dir, lv.faces);
+                            cBitArray_5_opAnd(&t2, testResults, &self->mC);
+                            e = MaskEq(&t2, &self->mC);
+                            if (e) {
+                                Mask c2;
+                                Mask a2;
+                                bool ok2;
+                                cBitArray_5_opCompl(&c2, testResults);
+                                cBitArray_5_opAnd(&a2, &c2, &self->m10);
+                                ok2 = cBitArray_5_opEq(&a2, &self->m10);
+                                cBitArray_5_dtor(&a2, -1);
+                                cBitArray_5_dtor(&c2, -1);
+                                e = ok2;
+                            }
+                            hasBeenValidated = e;
+                            cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_TranslateTestResultsToSubtypes(&r, self, testResults);
+                            for (i = 0; i < 1; i++) { int v = r.w[i]; subtypes->w[i] |= v; }
+                        } else {
+                            hasBeenValidated = 1;
+                        }
+                        if (hasBeenValidated) {
+                            int i;
+                            int b;
+                            self->mClimbingEdgeFound = 1;
+                            self->mClimbingEdge = edge;
+                            for (i = 0; i < 1; i++) self->mSubtypes.w[i] = subtypes->w[i];
+                            self->mPerp = n;
+                            self->mStart = startPt;
+                            self->mClimb = climbPoint;
+                            self->mMaxZ = zHeight;
+                            self->mCos = cosAngle;
+                            b = self->mDefaultSubtype;
+                            self->mSubtypes.w[b / 32] |= 1 << (b & 31);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+#undef cBitArray_5_opEq /* merge_units */
+static inline void merge_flush_func_001ED250(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001ED250 */
+
+/* merge_units: begin func_001ED7B0 */
+#pragma push /* merge_units */
+int cBitArray_5_opEq(int* a, int* b)
+{
+    int i;
+    for (i = 0; i < 1; i++) {
+        if (a[i] != b[i]) {
+            return 0;
+        }
+    }
+    return 1;
+}
+static inline void merge_flush_func_001ED7B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001ED7B0 */

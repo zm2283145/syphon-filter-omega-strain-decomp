@@ -1,16 +1,68 @@
 /*
- * Libs/SFOLib/Source/guiManager: 5 files, 00418A80-00418FD0
+ * Libs/SFOLib/Source/guiManager: 7 files, 00418980-00418A80
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_00418980 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "types.h"
+#include "vslot_pad.h"
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+struct Obj_8980 { VPAD16(a) VPAD2(b) VPAD1(c) virtual char* GetName(); };
+struct Raw_8980 { int p; };
+extern "C" {
+Raw_8980 std_list_deleter_voidPtr_begin_void(void*);
+Raw_8980 std_list_GuiWidgetPtr_end(void*);
+void std_list_GuiWidgetPtr_generic_iterator_ctor(char**, const Raw_8980&);
+void cLListIterator_GuiWidgetPtr_ctor_listR(char**, const Raw_8980&);
+int String_CompareNoCase(const char*, const char*);
+}
+#pragma opt_common_subs off
+extern "C" Obj_8980* GuiManager_FindOpenGui(char* self, char* name) {
+    char* end;
+    char* n;
+    char* it;
+    if (!name || !*name) return 0;
+    std_list_GuiWidgetPtr_generic_iterator_ctor(&it, std_list_deleter_voidPtr_begin_void(self + 0x14));
+    n = it;
+    while ((cLListIterator_GuiWidgetPtr_ctor_listR(&end, std_list_GuiWidgetPtr_end(self + 0x14)), n != end)) {
+        if (String_CompareNoCase(F_(n, 0x8, Obj_8980*)->GetName(), name) == 0) return F_(n, 0x8, Obj_8980*);
+        n = F_(n, 0x4, char*);
+    }
+    return 0;
+}
+static inline void merge_flush_func_00418980(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00418980 */
+
+/* merge_units: begin func_00418A70 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+
+int GuiWidget_GetClassName(void) {
+    return (int)"GuiWidget";
+}
+static inline void merge_flush_func_00418A70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00418A70 */
+
 /* merge_units: begin guiManager_418A80 */
 #pragma push /* merge_units */
-#include "types.h"
 typedef struct E418A80 { char pad[0x18]; unsigned short count; } E418A80;
+#if 0 /* merge_units */
 extern E418A80* GuiManager_FindOpenGui(void* a, void* b, void* c);
+#endif /* merge_units */
+
 extern E418A80* GuiManager_ConstructGui(void* a, void* b, void* c);
-E418A80* GuiManager_OpenGui(void* a, void* b, void* c) {
+E418A80* GuiManager_OpenGui(void* a, void* b, void* c) { extern E418A80* GuiManager_FindOpenGui(void* a, void* b, void* c); /* merge_units */
     E418A80* e = GuiManager_FindOpenGui(a, b, c);
     if (e) {
         if (e->count) e->count++;
@@ -27,7 +79,6 @@ static inline void merge_flush_guiManager_418A80(void) {} /* merge_units */
 /* merge_units: begin func_00418B10 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-#include "vslot_pad.h"
 #include "alloc_guard.h"
 
 struct PStr_418B10 {
@@ -146,8 +197,18 @@ void cLListIterator_GuiWidgetPtr_opAssign(void* dst, void* src);
 void cLList_GuiWidgetPtr_Begin(void* out, void* list);
 void cLListIterator_GuiWidgetPtr_ctor_void(void* it);
 void std_list_GuiWidgetPtr_push_back_GuiWidgetPR(void* list, W_418E00** v);
+#if 0 /* merge_units */
 NI_418 std_list_GuiWidgetPtr_end(void* list);
+#endif /* merge_units */
+namespace mu_func_00418E00 { extern "C" NI_418 std_list_GuiWidgetPtr_end(void* list); } /* merge_units */
+#define std_list_GuiWidgetPtr_end mu_func_00418E00::std_list_GuiWidgetPtr_end /* merge_units */
+
+#if 0 /* merge_units */
 void cLListIterator_GuiWidgetPtr_ctor_listR(void* dst, const NI_418& src);
+#endif /* merge_units */
+namespace mu_func_00418E00 { extern "C" void cLListIterator_GuiWidgetPtr_ctor_listR(void* dst, const NI_418& src); } /* merge_units */
+#define cLListIterator_GuiWidgetPtr_ctor_listR mu_func_00418E00::cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
+
 void GuiManager_Remove(M_418E00* m, W_418E00* w);
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 }
@@ -199,6 +260,8 @@ extern "C" void GuiManager_DestroyWidget(M_418E00* m, W_418E00* w, int del)
         }
     }
 }
+#undef std_list_GuiWidgetPtr_end /* merge_units */
+#undef cLListIterator_GuiWidgetPtr_ctor_listR /* merge_units */
 static inline void merge_flush_func_00418E00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00418E00 */
@@ -211,19 +274,18 @@ static inline void merge_flush_func_00418E00(void) {} /* merge_units */
 #if 0 /* merge_units */
 extern GuiWidget* GuiManager_LoadWidget(GuiScreenList* self, char** cursor, GuiWidget* existing);
 #endif /* merge_units */
-#define GuiManager_LoadWidget(a0, a1, a2) ((GuiWidget *)GuiManager_LoadWidget((void *)(a0), (a1), (void *)(a2))) /* merge_units */
+
 
 extern void GuiManager_Add(GuiScreenList* self, GuiWidget* widget);
 
 /* Read a widget tree at *cursor and add the root when creation succeeds. */
-GuiWidget* GuiManager_ConstructWidget_cStreamingBufferR_GuiWidgetP(GuiScreenList* self, char** cursor, GuiWidget* existing) {
+GuiWidget* GuiManager_ConstructWidget_cStreamingBufferR_GuiWidgetP(GuiScreenList* self, char** cursor, GuiWidget* existing) { extern GuiWidget* GuiManager_LoadWidget(GuiScreenList* self, char** cursor, GuiWidget* existing); /* merge_units */
     GuiWidget* widget = GuiManager_LoadWidget(self, cursor, existing);
     if (widget != 0) {
         GuiManager_Add(self, widget);
     }
     return widget;
 }
-#undef GuiManager_LoadWidget /* merge_units */
 static inline void merge_flush_func_00418FD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00418FD0 */

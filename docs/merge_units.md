@@ -95,6 +95,16 @@ directories left empty). It does not touch `include/`, `asm/` or
 count. Large original files take a while: each unit that joins a group
 recompiles the whole group so far.
 
+`--skip-units FILE` names units (one per line, `#` starts a comment) that
+must stay exactly as they are, for example every file named in the region
+manifests (`config/*/region_hunks.json`, the region `compiler_overrides.json`,
+`progress/*/region_matches.json`). A skipped unit is never merged or renamed:
+it splits its module's run, so only the units between skipped ones are
+grouped, and a lone unit left between two skipped ones keeps its name. A
+merged group never takes a skipped name either, so a stale manifest entry
+for a file that no longer exists cannot start applying to a new merged
+file.
+
 ### Section-aware merging
 
 `--section-aware` also tries nonadjacent data blocks without concatenating

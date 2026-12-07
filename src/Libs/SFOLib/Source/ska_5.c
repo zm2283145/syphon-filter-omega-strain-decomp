@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/ska: 1 file, 003AB510
+ * Libs/SFOLib/Source/ska: 5 files, 003AB510-003AB960
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -77,14 +77,27 @@ typedef struct AnimModel_3AB510 {
 } AnimModel_3AB510;
 
 extern "C" {
+#if 0 /* merge_units */
 void cSkaSliderValueList_NextFrame(void* ch, float dt, float inv);
+#endif /* merge_units */
+struct ChannelsE6; /* merge_units */
+void cSkaSliderValueList_NextFrame(ChannelsE6* self, float dt, float rate); /* merge_units */
+namespace mu_func_003AB510 { extern "C" void cSkaSliderValueList_NextFrame(void* ch, float dt, float inv); } /* merge_units */
+#define cSkaSliderValueList_NextFrame mu_func_003AB510::cSkaSliderValueList_NextFrame /* merge_units */
+
 void cLList_cSkaTransPlaybackPtr_Begin(LIt_3AB510* out, void* list);
 void cLList_cSkaTransPlaybackPtr_End(LIt_3AB510* out, void* list);
 int opNe_cLListIteratorR_cLListIteratorR_8(LIt_3AB510* a, LIt_3AB510* b);
 int* cLListIterator_cSkaTransPlaybackPtr_opMul(LIt_3AB510* it);
 void cLListIterator_cSkaTransPlaybackPtr_opInc(LIt_3AB510* it);
 int cSkaTransPlayback_NextFrame(int e, void* key);
+#if 0 /* merge_units */
 void cLList_cSkaTransPlaybackPtr_Remove(void* list, int* v);
+#endif /* merge_units */
+void cLList_cSkaTransPlaybackPtr_Remove(void* self, int value); /* merge_units */
+namespace mu_func_003AB510 { extern "C" void cLList_cSkaTransPlaybackPtr_Remove(void* list, int* v); } /* merge_units */
+#define cLList_cSkaTransPlaybackPtr_Remove mu_func_003AB510::cLList_cSkaTransPlaybackPtr_Remove /* merge_units */
+
 void opDelete_cSkaTransPlaybackP_int_bool_charP_etc(int p, int pool, int flags, char* file, int line);
 void cBone_AnimationClearAccumulation(char* b);
 void cBone_AnimationSetWeightedOffset(char* b);
@@ -229,6 +242,119 @@ extern "C" void cSkaSystem_NextFrame(AnimModel_3AB510* m, float dt)
         }
     }
 }
+#undef cSkaSliderValueList_NextFrame /* merge_units */
+#undef cLList_cSkaTransPlaybackPtr_Remove /* merge_units */
 static inline void merge_flush_func_003AB510(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003AB510 */
+
+/* merge_units: begin func_003AB880 */
+#pragma push /* merge_units */
+typedef struct Alloc { char unused; } Alloc;
+typedef struct TaggedInt { Alloc alloc; int value; } TaggedInt;
+extern void std_list_imp_voidPtr_remove_if(void* self, TaggedInt arg);
+/* Forwards value, paired with an empty allocator tag, to std_list_imp_voidPtr_remove_if. */
+void cLList_cSkaTransPlaybackPtr_Remove(void* self, int value)
+{
+    Alloc alloc;
+    TaggedInt arg;
+    arg.alloc = alloc;
+    arg.value = value;
+    std_list_imp_voidPtr_remove_if(self, arg);
+}
+static inline void merge_flush_func_003AB880(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AB880 */
+
+/* merge_units: begin func_003AB8B0 */
+#pragma push /* merge_units */
+#pragma bool off
+
+typedef struct CurveE6 { char pad[0x3C]; } CurveE6;
+typedef struct ChannelsE6 { CurveE6* data; int count; } ChannelsE6;
+
+#if 0 /* merge_units */
+extern CurveE6** std_vector_deleter_cSkaSliderValue_data(ChannelsE6* self);
+#endif /* merge_units */
+void * std_vector_deleter_cSkaSliderValue_data(); /* merge_units */
+#define std_vector_deleter_cSkaSliderValue_data(...) ((CurveE6 * *)std_vector_deleter_cSkaSliderValue_data(__VA_ARGS__)) /* merge_units */
+
+extern void cSplinedMotion_float_NextFrame(CurveE6* c, float dt, float rate);
+
+static inline int CurveE6_Ne(CurveE6* a, CurveE6* b) { return (a == b) ^ 1; }
+
+/* Advances every scalar curve channel. */
+void cSkaSliderValueList_NextFrame(ChannelsE6* self, float dt, float rate)
+{
+    CurveE6* it = *std_vector_deleter_cSkaSliderValue_data(self);
+    CurveE6* end = *std_vector_deleter_cSkaSliderValue_data(self) + self->count;
+    for (; CurveE6_Ne(it, end); it++) {
+        cSplinedMotion_float_NextFrame(it, dt, rate);
+    }
+}
+#undef std_vector_deleter_cSkaSliderValue_data /* merge_units */
+static inline void merge_flush_func_003AB8B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AB8B0 */
+
+/* merge_units: begin func_003AB960 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Part of ska.cc (skeletal animation).
+ */
+
+
+void* std_vector_deleter_cSkaSliderValue_data(char* self) {
+    return self + 8;
+}
+static inline void merge_flush_func_003AB960(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AB960 */
+
+/* merge_units: begin func_003AB970 */
+#pragma push /* merge_units */
+typedef struct F6Msg { void* vtable; char pad[0x20]; int value; } F6Msg;
+typedef struct F6Link { int id; int target; } F6Link;
+typedef struct F6Slot { unsigned char active; char pad[0x17]; float weight; char pad2[0x78]; unsigned char notify; char pad3[3]; F6Link link; } F6Slot;
+typedef struct F6Host { char pad[0x18]; char arr[1]; } F6Host;
+extern void std_deque_deleter_cSkaSystem_Request_push_back(void* arr, void* item);
+extern F6Slot* std_deque_deleter_common_cSkaSystem_Request_back_void(void* arr);
+extern char D_00542B68[];
+extern void Event_PackHeader();
+extern void cMessage_getSOBJClassId();
+extern void cSkaAnimEventMessage_dtor();
+extern void cSkaAnimEventMessage_Clone();
+void * const D_004DFBD0[8] = { (void*)0x0, (void*)0x0, (void*)cSkaAnimEventMessage_dtor, (void*)cSkaAnimEventMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+extern void cMessage_ctor_cMessageNameR(F6Msg* m, void* type);
+extern void QueueMessage_cMessageR_cSystemP_int(F6Msg* m, int target, int immediate);
+extern void* cMessage_dtor(void* m, short flags);
+static inline int F6LinkValid(F6Link* l) { return l->target != 0 && ~l->id != 0; }
+void cSkaRequestStream_StartPlayingItem(float w, F6Host* h, void* req, int stop)
+{
+    F6Slot* s;
+    std_deque_deleter_cSkaSystem_Request_push_back(h->arr, req);
+    s = std_deque_deleter_common_cSkaSystem_Request_back_void(h->arr);
+    s->weight = w;
+    s->active = 1;
+    if (stop) {
+        F6Slot* e = std_deque_deleter_common_cSkaSystem_Request_back_void(h->arr);
+        if (e->notify) {
+            F6Link* l = &e->link;
+            if (F6LinkValid(l)) {
+                int v = l->id;
+                F6Msg msg;
+                cMessage_ctor_cMessageNameR(&msg, D_00542B68);
+                msg.vtable = ((char*)D_004DFBD0);
+                msg.value = v;
+                QueueMessage_cMessageR_cSystemP_int(&msg, l->target, 1);
+                msg.vtable = ((char*)D_004DFBD0);
+                cMessage_dtor(&msg, 0);
+            }
+        }
+        e->active = 0;
+    }
+}
+static inline void merge_flush_func_003AB970(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003AB970 */

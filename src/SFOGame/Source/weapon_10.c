@@ -1,53 +1,89 @@
 /*
- * SFOGame/Source/weapon: 1 file, 001429D0
+ * SFOGame/Source/weapon: 2 files, 00143A60-00143B60
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_001429D0 */
+/* merge_units: begin func_00143A60 */
 #pragma push /* merge_units */
 #include "types.h"
-typedef struct Msg_INV {
-    void* vtable;
-    char base[0x18];
-    int x1C;
-    unsigned char kind;
-    char pad21[0xB];
-    unsigned char op;
-    char pad2D[7];
-    char slot;
-    char pad35[3];
-    int value;
-} Msg_INV;
-typedef struct E_INV { int a; int b; int c; int d; } E_INV;
-typedef struct INV { int pad; E_INV e[7]; char pad2[0x88 - 0x74]; void* owner; } INV;
-extern char D_0052ACC8[];
-extern void* const D_004DE610[];
-extern unsigned char g_IsMultiplayer;
-extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name);
-extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags);
-extern void* cMessage_dtor(void* msg, short flags);
-extern int cWeapon_NeededAmmo(INV* self, unsigned char slot);
-int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV* self, unsigned char slot, int req, int quiet)
-{
-    int room = cWeapon_NeededAmmo(self, slot);
-    int n = (req < room || quiet) ? req : room;
-    self->e[slot].d += n;
-    if (g_IsMultiplayer && !quiet) {
-        Msg_INV msg;
-        cMessage_ctor_cMessageNameR(&msg, D_0052ACC8);
-        msg.vtable = ((char*)D_004DE610);
-        msg.slot = slot;
-        msg.value = req;
-        msg.op = 4;
-        msg.x1C = 0x40;
-        msg.kind = 4;
-        QueueMessage_cMessageR_cSystemP_int(&msg, self->owner, 0);
-        msg.vtable = ((char*)D_004DE610);
-        cMessage_dtor(&msg, 0);
+typedef struct E3A60 { int a0; int a4; int id; int ac; } E3A60;
+typedef struct S3A60 { E3A60 e[8]; char pad[4]; unsigned char cur; } S3A60;
+#if 0 /* merge_units */
+extern int cWeapon_CanChangeWeapon(S3A60* self);
+#endif /* merge_units */
+int cWeapon_CanChangeWeapon(int); /* merge_units */
+
+extern void cWeapon_DrawWeapon_void(S3A60* self);
+extern void cWeapon_DrawWeapon_eWpnSlot(S3A60* self, unsigned char slot, int a, unsigned char prev);
+#if 0 /* merge_units */
+extern void cWeapon_StoreWeapon_eWpnSlot(S3A60* self, char slot, int a, unsigned char prev);
+#endif /* merge_units */
+int cWeapon_StoreWeapon_eWpnSlot(int, int); /* merge_units */
+
+#pragma opt_rotateloops off
+#pragma opt_propagation off
+void cWeapon_SelectNext(S3A60* self, int wrap)
+{ extern int cWeapon_CanChangeWeapon(S3A60* self); extern void cWeapon_StoreWeapon_eWpnSlot(S3A60* self, char slot, int a, unsigned char prev); /* merge_units */
+    unsigned char cur;
+    int i;
+    unsigned char stop;
+    int one;
+    if (cWeapon_CanChangeWeapon(self)) {
+        cur = self->cur;
+        if (cur == 6) {
+            cWeapon_DrawWeapon_void(self);
+            return;
+        }
+        i = cur + 1;
+        stop = wrap ? 6 : *(char*)&self->cur;
+        one = 1;
+        while (i != stop && (i == one || self->e[i].id == -1 || i == 6)) {
+            i++;
+            if (!wrap && i >= 6)
+                i = 0;
+        }
+        if (i != cur && i != 6) {
+            cWeapon_DrawWeapon_eWpnSlot(self, i, one, cur);
+            return;
+        }
+        if (wrap)
+            cWeapon_StoreWeapon_eWpnSlot(self, *(char*)&self->cur, one, cur);
     }
-    return n;
 }
-static inline void merge_flush_func_001429D0(void) {} /* merge_units */
+#pragma opt_rotateloops reset
+#pragma opt_propagation reset
+static inline void merge_flush_func_00143A60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_001429D0 */
+/* merge_units: end func_00143A60 */
+
+/* merge_units: begin func_00143B60 */
+#pragma push /* merge_units */
+extern int cWeapon_StoreWeapon_eWpnSlot(int, int);
+extern int cWeapon_CanChangeWeapon(int);
+
+void cWeapon_StoreWeapon_void(int a0) {
+    int a1, s0, v0, v1;
+    int cond;
+
+    s0 = a0;
+    v0 = cWeapon_CanChangeWeapon(a0);
+    cond = v0 == 0;
+    if (cond) goto L00143BA8;
+    a0 = *(unsigned char*)((char*)s0 + 132);
+    v1 = 0 + 6;
+    cond = a0 == v1;
+    if (cond) goto L00143BA0;
+    a1 = *(signed char*)((char*)s0 + 132);
+    a0 = s0;
+    v0 = cWeapon_StoreWeapon_eWpnSlot(a0, a1);
+    goto L00143BA8;
+L00143BA0:;
+    *(char*)((char*)s0 + 133) = v1;
+L00143BA8:;
+    goto ret;
+ret:;
+}
+static inline void merge_flush_func_00143B60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00143B60 */

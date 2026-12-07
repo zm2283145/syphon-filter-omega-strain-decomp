@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/callback: 4 files, 003E9DF0-003E9E30
+ * Libs/SFOLib/Source/callback: 6 files, 003E9DF0-003EA2B0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -55,19 +55,23 @@ void std_list_deleter_voidPtr_begin_void(EQPos*,void*);
 void std_list_cCBDataPtr_end(EQPos*,void*);
 #endif /* merge_units */
 #define std_list_cCBDataPtr_end(a0, a1) (std_list_cCBDataPtr_end((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 void std_list_cCBDataPtr_begin(EQPos*,void*);
 #endif /* merge_units */
 #define std_list_cCBDataPtr_begin(a0, a1) (std_list_cCBDataPtr_begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void EQPos_CopyConst(EQPos*,const EQPos*);
 #endif /* merge_units */
 #define EQPos_CopyConst(a0, a1) ((void)EQPos_CopyConst((Word *)(a0), (Word *)(a1))) /* merge_units */
+
 #if 0 /* merge_units */
 void EQPos_Copy(EQPos*,const EQPos*);
 #endif /* merge_units */
 #define EQPos_Copy(a0, a1) ((void)EQPos_Copy((Word *)(a0), (Word *)(a1))) /* merge_units */
+
 
 }
 static inline void BeginQ(EQPos*p){EQPos r;std_list_deleter_voidPtr_begin_void(&r,g_EventQueue);EQPos_CopyConst(p,&r);}
@@ -128,10 +132,12 @@ void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 #endif /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void std_list_imp_voidPtr_remove_if(void* list, EQPred pred);
 #endif /* merge_units */
 #define std_list_imp_voidPtr_remove_if(a0, a1) (std_list_imp_voidPtr_remove_if((a0), (a1))) /* merge_units */
+
 
 }
 
@@ -163,10 +169,17 @@ static inline void merge_flush_func_003EA0E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003EA1D0 */
 #pragma push /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
 #pragma cplusplus on
 extern "C" {
 extern unsigned char g_EventQueueClosed;            /* queue closed: drop new events */
+#if 0 /* merge_units */
 void std_list_cCBDataPtr_push_back(void* list, void* item);      /* push_back */
+#endif /* merge_units */
+struct CbListPos; /* merge_units */
+CbListPos* std_list_cCBDataPtr_push_back(void* list, void* value); /* merge_units */
+#define std_list_cCBDataPtr_push_back(a0, a1) ((void)std_list_cCBDataPtr_push_back((a0), (a1))) /* merge_units */
+
 }
 /* Queues an event; destroys it right away when the queue is closed. */
 extern "C" void nCallback_SetCallback(EQEvent* e)
@@ -182,6 +195,37 @@ extern "C" void nCallback_SetCallback(EQEvent* e)
     }
     std_list_cCBDataPtr_push_back(g_EventQueue, &e);
 }
+#undef cMemMan_Deallocate /* merge_units */
+#undef std_list_cCBDataPtr_push_back /* merge_units */
 static inline void merge_flush_func_003EA1D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003EA1D0 */
+
+/* merge_units: begin func_003EA2B0 */
+#pragma push /* merge_units */
+#include "callback_types.h"
+
+extern CbListPos* std_list_deleter_voidPtr_insert(CbListPos* result, void* list, CbListPos* pos, int value);
+
+/* push_back on a list whose sentinel node is at +4 (named std_list_cCBDataPtr_push_back in the symbol map). */
+CbListPos* std_list_cCBDataPtr_push_back(void* list, void* value) {
+    CbListPos result;
+    CbListPos end;
+
+    end.node = (char*)list + 4;
+    return std_list_deleter_voidPtr_insert(&result, list, &end, (int)value);
+}
+static inline void merge_flush_func_003EA2B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003EA2B0 */
+
+/* merge_units: begin func_003EA2E0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "base_dtor_chain.h"
+
+/* Deleting destructor that runs the base destructor. */
+DEFINE_BASE_DTOR_CHAIN(cLList_cCBDataPtr_dtor, cLList_voidPtr_dtor)
+static inline void merge_flush_func_003EA2E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003EA2E0 */

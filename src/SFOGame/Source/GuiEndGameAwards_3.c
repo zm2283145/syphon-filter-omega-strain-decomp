@@ -1,14 +1,292 @@
 /*
- * SFOGame/Source/GuiEndGameAwards: 12 files, 00460170-00460450
+ * SFOGame/Source/GuiEndGameAwards: 14 files, 0045F860-00460170
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+/* merge_units: begin func_0045F860 */
+#pragma push /* merge_units */
+#include "types.h"
+
+typedef struct F860W {
+    char pad00[0x14];
+    unsigned short flags;
+} F860W;
+
+typedef struct F860Slot {
+    F860W* w;
+    char pad04[0x14];
+} F860Slot;
+
+typedef struct F860X {
+    char pad00[0x34];
+    float x;
+    float y;
+} F860X;
+
+typedef struct F860 {
+    char pad00[0x48];
+    F860Slot slots[15];
+    F860X* anchor;
+    int layout;
+} F860;
+
+extern int D_00497B20[][3];
+extern void GuiWidget_SendMessage(F860* self, F860W* w, int a, int b, int c);
+extern void GuiWidget_SetPosition(float x, float y, F860W* w);
+
+void GuiEndGameAwards_PositionAwards(F860* self) {
+    int i;
+    F860Slot* s;
+    F860X* a;
+    float ax;
+    float ay;
+    int rows;
+    int j;
+    float y;
+    int r;
+    int n;
+    float x;
+    float yy;
+    int c;
+    int k;
+
+    for (i = 0; i < 15; i++) {
+        if (self->slots[i].w) {
+            self->slots[i].w->flags &= ~2;
+            GuiWidget_SendMessage(self, self->slots[i].w, 10, 0, 0);
+        } else {
+            return;
+        }
+    }
+    if (self->layout <= 0 || self->layout >= 16 || (a = self->anchor) == 0)
+        return;
+    rows = 0;
+    ax = a->x;
+    ay = a->y;
+    for (j = 0; j < 3; j++) {
+        if (D_00497B20[self->layout - 1][j])
+            rows++;
+    }
+    y = -120.0f;
+    y = ((3 - rows) * y) / 2.0f;
+    k = 0;
+    for (r = 0; r < rows; r++) {
+        n = D_00497B20[self->layout - 1][r];
+        x = 120.0f;
+        x = ((5 - n) * x) / 2.0f;
+        for (c = 0; c < n; c++) {
+            GuiWidget_SetPosition(ax + x, ay + y, self->slots[k].w);
+            k++;
+            x += 120.0f;
+        }
+        y += -120.0f;
+    }
+}
+static inline void merge_flush_func_0045F860(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045F860 */
+
+/* merge_units: begin GuiNewParts_45FAB0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma opt_strength_reduction off
+
+typedef struct EntFAB0 {
+    void *obj;
+    int val;
+    char name[16];
+} EntFAB0;
+
+typedef struct ObjFAB0 {
+    char pad0[0x48];
+    EntFAB0 e[15];
+    int pad1B0;
+    int n;
+} ObjFAB0;
+
+typedef struct ItemFAB0 {
+    int text;
+    int unk4;
+    unsigned char type;
+    char pad9[0xB];
+} ItemFAB0;
+
+struct ListFAB0 {
+    int unk0;
+    int count;
+    ItemFAB0 *items;
+    unsigned char flag;
+    int Count() const { return count; }
+};
+
+typedef struct CurFAB0 {
+    int text;
+    int idx;
+} CurFAB0;
+
+typedef struct AgentFAB0 {
+    char pad0[0xB50];
+    CurFAB0 *cur;
+    CurFAB0 *b54;
+} AgentFAB0;
+
+typedef struct GFAB0 {
+    char pad[0x25C];
+    int f25C;
+} GFAB0;
+
+extern "C" {
+extern char D_004C24A8[];
+extern char D_004C24B0[];
+extern char D_004C24B8[];
+extern char D_004C24C0[];
+extern char D_004C24C8[];
+extern char D_004C24D8[];
+extern char g_Game[];
+#if 0 /* merge_units */
+extern GFAB0 *D_004FFC04;
+#endif /* merge_units */
+extern char D_004FFC04 []; /* merge_units */
+#define D_004FFC04 (*(GFAB0 **)&D_004FFC04) /* merge_units */
+
+int sprintf(char *buf, const char *fmt, ...);
+void Libc_Strcpy(char *d, const char *s);
+void Libc_Strcat(char *d, const char *s);
+void GuiBitmapWidget_SetBitmap(void *obj, char *name, int x);
+#if 0 /* merge_units */
+AgentFAB0 *cGameSystem_GetAgentData(void *a, int i);
+#endif /* merge_units */
+void* cGameSystem_GetAgentData(void*, int); /* merge_units */
+namespace mu_GuiNewParts_45FAB0 { extern "C" AgentFAB0 *cGameSystem_GetAgentData(void *a, int i); } /* merge_units */
+#define cGameSystem_GetAgentData mu_GuiNewParts_45FAB0::cGameSystem_GetAgentData /* merge_units */
+
+int nGlobalization_GetString_charP(void *key);
+int cAgentData_HasSpecialBonus(AgentFAB0 *a, unsigned char i);
+int cAgentData_HadSpecialBonus(AgentFAB0 *a, unsigned char i);
+#if 0 /* merge_units */
+void cAgentData_GetAchievements(AgentFAB0 *a, unsigned char type, ListFAB0 *out);
+#endif /* merge_units */
+void cAgentData_GetAchievements(void*, unsigned char, void*); /* merge_units */
+namespace mu_GuiNewParts_45FAB0 { extern "C" void cAgentData_GetAchievements(AgentFAB0 *a, unsigned char type, ListFAB0 *out); } /* merge_units */
+#define cAgentData_GetAchievements mu_GuiNewParts_45FAB0::cAgentData_GetAchievements /* merge_units */
+
+#if 0 /* merge_units */
+void cAgentData_GetRatings(AgentFAB0 *a, ListFAB0 *out);
+#endif /* merge_units */
+void cAgentData_GetRatings(void*, void*); /* merge_units */
+namespace mu_GuiNewParts_45FAB0 { extern "C" void cAgentData_GetRatings(AgentFAB0 *a, ListFAB0 *out); } /* merge_units */
+#define cAgentData_GetRatings mu_GuiNewParts_45FAB0::cAgentData_GetRatings /* merge_units */
+
+#if 0 /* merge_units */
+void std_vector_tAchievementInfo_ctor_void(ListFAB0 *l);
+#endif /* merge_units */
+void std_vector_tAchievementInfo_ctor_void(void*); /* merge_units */
+namespace mu_GuiNewParts_45FAB0 { extern "C" void std_vector_tAchievementInfo_ctor_void(ListFAB0 *l); } /* merge_units */
+#define std_vector_tAchievementInfo_ctor_void mu_GuiNewParts_45FAB0::std_vector_tAchievementInfo_ctor_void /* merge_units */
+
+void* std_vector_deleter_tAchievementInfo_dtor(void* l, short f);
+void GuiEndGameAwards_PopulateAwards(ObjFAB0 *o);
+}
+
+static inline void AddEntry(ObjFAB0 *o, int x, int type, int sub, int val)
+{
+    char buf[256];
+    EntFAB0 *e;
+    if (o->n < 15) {
+        e = &o->e[o->n];
+        sprintf(buf, D_004C24A8, type, sub);
+        Libc_Strcpy(e->name, D_004C24B0);
+        if (type != 7)
+            Libc_Strcat(buf, D_004C24B8);
+        Libc_Strcat(buf, D_004C24C0);
+        if (e->obj)
+            GuiBitmapWidget_SetBitmap(e->obj, buf, x);
+        e->val = val;
+        o->n++;
+    }
+}
+
+static inline bool HasCur(AgentFAB0 *a)
+{
+    bool ok = false;
+    if (a->b54 != 0 && a->cur != a->b54)
+        ok = true;
+    return ok;
+}
+
+void GuiEndGameAwards_PopulateAwards(ObjFAB0 *o)
+{
+    int x = D_004FFC04->f25C;
+    o->n = 0;
+    if (x != 0) {
+        AgentFAB0 *agent = cGameSystem_GetAgentData(g_Game, -1);
+        ListFAB0 list;
+        char *key;
+        std_vector_tAchievementInfo_ctor_void(&list);
+        list.flag = 1;
+        if (HasCur(agent)) {
+            CurFAB0 *cur = agent->cur;
+            AddEntry(o, x, 6, cur->idx + 1, nGlobalization_GetString_charP((void *)cur->text));
+            AddEntry(o, x, 7, 7, nGlobalization_GetString_charP(D_004C24C8));
+        }
+        {
+        int i;
+        key = D_004C24D8;
+        for (i = 0; i < 6; i++) {
+            if (cAgentData_HasSpecialBonus(agent, i) && !cAgentData_HadSpecialBonus(agent, i)) {
+                key[11] = i + '0';
+                AddEntry(o, x, 7, i + 1, nGlobalization_GetString_charP(key));
+            }
+        }
+        }
+        cAgentData_GetAchievements(agent, 2, &list);
+        {
+        int i;
+        for (i = 0; i < list.Count(); i++) {
+            if (list.items[i].type == 1)
+                AddEntry(o, x, 2, i + 1, list.items[i].text);
+        }
+        }
+        cAgentData_GetAchievements(agent, 1, &list);
+        {
+        int i;
+        for (i = 0; i < list.Count(); i++) {
+            if (list.items[i].type == 1)
+                AddEntry(o, x, 4, i + 1, list.items[i].text);
+        }
+        }
+        cAgentData_GetRatings(agent, &list);
+        {
+        int i;
+        for (i = 0; i < list.Count(); i++) {
+            if (list.items[i].type == 1)
+                AddEntry(o, x, 3, i + 1, list.items[i].text);
+        }
+        }
+        cAgentData_GetAchievements(agent, 0, &list);
+        {
+        int i;
+        for (i = 0; i < list.Count(); i++) {
+            if (list.items[i].type == 1)
+                AddEntry(o, x, 3, i + 0x1A, list.items[i].text);
+        }
+        }
+        std_vector_deleter_tAchievementInfo_dtor(&list, 0);
+    }
+}
+#undef D_004FFC04 /* merge_units */
+#undef cGameSystem_GetAgentData /* merge_units */
+#undef cAgentData_GetAchievements /* merge_units */
+#undef cAgentData_GetRatings /* merge_units */
+#undef std_vector_tAchievementInfo_ctor_void /* merge_units */
+static inline void merge_flush_GuiNewParts_45FAB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiNewParts_45FAB0 */
+
 /* merge_units: begin cArray_tAchievementInfo_dtor_void_7 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-
-#include "types.h"
 #include "member_dtor_chain.h"
 
 /* Deleting destructor that runs the member destructor. */
@@ -71,14 +349,6 @@ typedef struct O_4602C0 {
     int pad1B0;
     int n;
 } O_4602C0;
-extern char D_004C24A8[];
-extern char D_004C24B0[];
-extern char D_004C24B8[];
-extern char D_004C24C0[];
-int sprintf(char* buf, const char* fmt, ...);
-void Libc_Strcpy(char* d, const char* s);
-void Libc_Strcat(char* d, const char* s);
-void GuiBitmapWidget_SetBitmap(void* obj, char* name, int x);
 
 void GuiEndGameAwards_AddAward(O_4602C0* o, int x, int type, int sub, int val)
 {
@@ -111,8 +381,14 @@ int GuiManager_Add(int, int);
 int GuiWidget_onWake(char * );                            
 int AbstractWidgetClassRep_Create(char *);                             
 int GuiEndGameAwards_ActivateNextAward(char * );                            
-int GuiEndGameAwards_PositionAwards(char * );                            
-int GuiEndGameAwards_PopulateAwards();                                  
+#if 0 /* merge_units */
+int GuiEndGameAwards_PositionAwards(char * );
+#endif /* merge_units */
+                            
+#if 0 /* merge_units */
+int GuiEndGameAwards_PopulateAwards();
+#endif /* merge_units */
+                                  
 #if 0 /* merge_units */
 int GuiEndGameAwards_PlayQuips(char * );
 #endif /* merge_units */
@@ -121,11 +397,11 @@ int GuiEndGameAwards_PlayQuips(char * );
 struct Obj0450; /* merge_units */
 #pragma pop /* merge_units */
 void GuiEndGameAwards_PlayQuips(struct Obj0450* o); /* merge_units */
-#define GuiEndGameAwards_PlayQuips(a0) (GuiEndGameAwards_PlayQuips((void *)(a0))) /* merge_units */
+
                             
 extern char D_004C2460;
 
-void GuiEndGameAwards_onWake(char * arg0) {
+void GuiEndGameAwards_onWake(char * arg0) { extern int GuiEndGameAwards_PositionAwards(char * ); extern int GuiEndGameAwards_PopulateAwards(); extern int GuiEndGameAwards_PlayQuips(char * ); /* merge_units */
     int temp_v0;
 
     GuiEndGameAwards_PopulateAwards();
@@ -143,7 +419,6 @@ void GuiEndGameAwards_onWake(char * arg0) {
         GuiEndGameAwards_ActivateNextAward(arg0);
     }
 }
-#undef GuiEndGameAwards_PlayQuips /* merge_units */
 static inline void merge_flush_func_004603A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004603A0 */
@@ -191,42 +466,66 @@ extern "C" {
 extern char D_004C25F8[];
 extern char D_004C2608[];
 extern char D_004C2610[];
-extern char g_Game[];
 extern unsigned char g_IsMultiplayer;
+#if 0 /* merge_units */
 Agent0450 *cGameSystem_GetAgentData(void *a, int i);
+#endif /* merge_units */
+namespace mu_func_00460450 { extern "C" Agent0450 *cGameSystem_GetAgentData(void *a, int i); } /* merge_units */
+#define cGameSystem_GetAgentData mu_func_00460450::cGameSystem_GetAgentData /* merge_units */
+
 void std_vector_int_push_back(VecI0450 *v, int *p);
 void* std_vector_imp_dtor_13A040(void* v, short f);
 void std_vector_int_ctor_void(VecI0450 *v);
+#if 0 /* merge_units */
 void std_vector_tAchievementInfo_ctor_void(List0450 *l);
-void* std_vector_deleter_tAchievementInfo_dtor(void* l, short f);
+#endif /* merge_units */
+namespace mu_func_00460450 { extern "C" void std_vector_tAchievementInfo_ctor_void(List0450 *l); } /* merge_units */
+#define std_vector_tAchievementInfo_ctor_void mu_func_00460450::std_vector_tAchievementInfo_ctor_void /* merge_units */
+
+#if 0 /* merge_units */
 void cAgentData_GetAchievements(Agent0450 *a, unsigned char type, List0450 *out);
+#endif /* merge_units */
+namespace mu_func_00460450 { extern "C" void cAgentData_GetAchievements(Agent0450 *a, unsigned char type, List0450 *out); } /* merge_units */
+#define cAgentData_GetAchievements mu_func_00460450::cAgentData_GetAchievements /* merge_units */
+
+#if 0 /* merge_units */
 void cAgentData_GetRatings(Agent0450 *a, List0450 *out);
+#endif /* merge_units */
+namespace mu_func_00460450 { extern "C" void cAgentData_GetRatings(Agent0450 *a, List0450 *out); } /* merge_units */
+#define cAgentData_GetRatings mu_func_00460450::cAgentData_GetRatings /* merge_units */
+
 #if 0 /* merge_units */
 void cQuipList_QueueUp(void *vec, char *name, float seconds);
 #endif /* merge_units */
 struct Vec12; /* merge_units */
 void cQuipList_QueueUp(Vec12* vec, const char* name, float seconds); /* merge_units */
-#define cQuipList_QueueUp(a0, a1, a2) (cQuipList_QueueUp((Vec12 *)(a0), (const char *)(a1), (a2))) /* merge_units */
+namespace mu_func_00460450 { extern "C" void cQuipList_QueueUp(void *vec, char *name, float seconds); } /* merge_units */
+#define cQuipList_QueueUp mu_func_00460450::cQuipList_QueueUp /* merge_units */
+
 
 
 #if 0 /* merge_units */
 int *cArray_int_opIndex(VecI0450 *v, int i);
 #endif /* merge_units */
 int* cArray_int_opIndex(PtrVec* v, int i); /* merge_units */
-#define cArray_int_opIndex(a0, a1) (cArray_int_opIndex((PtrVec *)(a0), (a1))) /* merge_units */
+namespace mu_func_00460450 { extern "C" int *cArray_int_opIndex(VecI0450 *v, int i); } /* merge_units */
+#define cArray_int_opIndex mu_func_00460450::cArray_int_opIndex /* merge_units */
+
 
 
 #if 0 /* merge_units */
 int cArray_int_Size(VecI0450 *v);
 #endif /* merge_units */
 int cArray_int_Size(PtrVec* v); /* merge_units */
-#define cArray_int_Size(a0) (cArray_int_Size((PtrVec *)(a0))) /* merge_units */
+namespace mu_func_00460450 { extern "C" int cArray_int_Size(VecI0450 *v); } /* merge_units */
+#define cArray_int_Size mu_func_00460450::cArray_int_Size /* merge_units */
+
 
 
 void GuiEndGameAwards_PlayQuips(Obj0450 *o);
 }
 
-static inline bool HasCur(Agent0450 *a)
+static inline bool HasCur_00460450(Agent0450 *a)
 {
     bool ok = false;
     if (a->b54 != 0 && a->cur != a->b54)
@@ -278,7 +577,7 @@ void GuiEndGameAwards_PlayQuips(Obj0450 *o)
         std_vector_tAchievementInfo_ctor_void(&list);
         list.flag = 1;
         if (agent->b70) {
-            if (HasCur(agent))
+            if (HasCur_00460450(agent))
                 std_vector_int_push_back(&v6, &idx);
             cAgentData_GetRatings(agent, &list);
                         { int j = 0; Item0450** pit = &list.items;
@@ -317,6 +616,10 @@ void GuiEndGameAwards_PlayQuips(Obj0450 *o)
     std_vector_imp_dtor_13A040(&v9, -1);
     std_vector_imp_dtor_13A040(&v6, -1);
 }
+#undef cGameSystem_GetAgentData /* merge_units */
+#undef std_vector_tAchievementInfo_ctor_void /* merge_units */
+#undef cAgentData_GetAchievements /* merge_units */
+#undef cAgentData_GetRatings /* merge_units */
 #undef cQuipList_QueueUp /* merge_units */
 #undef cArray_int_opIndex /* merge_units */
 #undef cArray_int_Size /* merge_units */
@@ -360,7 +663,11 @@ static inline void merge_flush_func_00460AC0(void) {} /* merge_units */
  */
 
 
+#if 0 /* merge_units */
 extern int D_004FFC04;
+#endif /* merge_units */
+#define D_004FFC04 (*(int*)&D_004FFC04) /* merge_units */
+
 extern int std_vector_pod_int_insert(PtrVec* v, int* pos, int n, int value);
 extern int cGameFrontEnd_CloseZeusHog(int);
 extern int GuiWidget_onRemove(void* self);
@@ -387,6 +694,7 @@ int GuiEndGameAwards_onRemove(void* self) {
     GuiWidget_onRemove(self);
     return cGameFrontEnd_CloseZeusHog(D_004FFC04);
 }
+#undef D_004FFC04 /* merge_units */
 static inline void merge_flush_GuiGameScreen_460B40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiGameScreen_460B40 */
@@ -406,6 +714,7 @@ extern "C" {
 extern void* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
+
 
 
 
@@ -564,10 +873,10 @@ int std_vector_deleter_tQuip_dtor_461DC0(int, int);
 #if 0 /* merge_units */
 int operator_delete(int);
 #endif /* merge_units */
-#define operator_delete(a0) (operator_delete((void *)(a0))) /* merge_units */
+
                              
 
-int cQuipList_dtor(int arg0, long long arg1) {
+int cQuipList_dtor(int arg0, long long arg1) { extern int operator_delete(int); /* merge_units */
     if (arg0 != 0) {
         if ((arg0 + 0x20) != 0) {
             cFileMan_dtor(arg0 + 0x104, -1);
@@ -582,7 +891,6 @@ int cQuipList_dtor(int arg0, long long arg1) {
     }
     return arg0;
 }
-#undef operator_delete /* merge_units */
 static inline void merge_flush_func_00460E00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00460E00 */

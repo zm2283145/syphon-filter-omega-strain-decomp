@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/GuiGameScreen: 11 files, 0045BCC0-0045BCD0
+ * SFOGame/Source/GuiGameScreen: 15 files, 0045BCC0-0045C480
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -79,7 +79,9 @@ extern "C" int GuiGameScreen_CloseChooseMenu(Scr* s);
 #endif /* merge_units */
 struct ObjF0; /* merge_units */
 extern "C" void GuiGameScreen_CloseChooseMenu(ObjF0* o); /* merge_units */
-#define GuiGameScreen_CloseChooseMenu(a0) (GuiGameScreen_CloseChooseMenu((ObjF0 *)(a0))) /* merge_units */
+namespace mu_func_0045BD30 { extern "C" int GuiGameScreen_CloseChooseMenu(Scr* s); } /* merge_units */
+#define GuiGameScreen_CloseChooseMenu mu_func_0045BD30::GuiGameScreen_CloseChooseMenu /* merge_units */
+
 
 
 #pragma opt_propagation off
@@ -138,15 +140,25 @@ void* cMessage_dtor(void* self, short deleteFlag);
 #if 0 /* merge_units */
 int GuiGameScreen_CloseChooseMenu();
 #endif /* merge_units */
-#define GuiGameScreen_CloseChooseMenu(a0) (GuiGameScreen_CloseChooseMenu((void *)(a0))) /* merge_units */
+
 
                             
+#if 0 /* merge_units */
 extern char D_004DC330;
+#endif /* merge_units */
+extern char D_004DC330 []; /* merge_units */
+#define D_004DC330 (*(char*)&D_004DC330) /* merge_units */
+
+#if 0 /* merge_units */
 extern char D_004F7E48;
+#endif /* merge_units */
+extern char D_004F7E48 []; /* merge_units */
+#define D_004F7E48 (*(char*)&D_004F7E48) /* merge_units */
+
 
 #pragma push
 #pragma opt_common_subs off
-void GuiGameScreen_AcceptChooseMenu(char * arg0) {
+void GuiGameScreen_AcceptChooseMenu(char * arg0) { extern int GuiGameScreen_CloseChooseMenu(); /* merge_units */
     struct { char * f40[9]; int f64; unsigned int f68[2]; } sl;
     int temp_s2;
     unsigned int temp_s0;
@@ -170,7 +182,8 @@ void GuiGameScreen_AcceptChooseMenu(char * arg0) {
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-#undef GuiGameScreen_CloseChooseMenu /* merge_units */
+#undef D_004DC330 /* merge_units */
+#undef D_004F7E48 /* merge_units */
 static inline void merge_flush_func_0045BDF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045BDF0 */
@@ -227,17 +240,16 @@ static inline void merge_flush_func_0045BF10(void) {} /* merge_units */
 extern int GuiTextListWidget_AddItem(GuiChoiceList* choices, const char* text, int value, int flags);
 #endif /* merge_units */
 int GuiTextListWidget_AddItem(void*, void*, int, int); /* merge_units */
-#define GuiTextListWidget_AddItem(a0, a1, a2, a3) (GuiTextListWidget_AddItem((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
+
 
 
 
 /* Append a text choice only when the in-game menu is available. */
 void GuiGameScreen_AddMenuChoice(GuiGameScreen* screen, const char* text)
-{
+{ extern int GuiTextListWidget_AddItem(GuiChoiceList* choices, const char* text, int value, int flags); /* merge_units */
     if (screen->menu)
         GuiTextListWidget_AddItem(screen->choices, text, -1, 0);
 }
-#undef GuiTextListWidget_AddItem /* merge_units */
 static inline void merge_flush_func_0045BF40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045BF40 */
@@ -274,10 +286,12 @@ extern int D_004F7E48;
 #define D_004F7E48 (*(int*)&D_004F7E48) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern int D_004DC330;
 #endif /* merge_units */
 #define D_004DC330 (*(int*)&D_004DC330) /* merge_units */
+
 
 
 extern void GuiTextListWidget_Clear(int);
@@ -286,21 +300,20 @@ extern void cMessage_ctor_cMessageNameR(NotifyMsg*, void*);
 #endif /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(NotifyMsg*, void*, int);
 #endif /* merge_units */
 
 
-#if 0 /* merge_units */
+
 extern void* cMessage_dtor(void*, short);
-#endif /* merge_units */
-#define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
 
 
 extern void GuiGameScreen_ReleaseInput(ObjF0*);
 
 /* Closes the attached widget, notifies the owner (code -255) and detaches. */
-void GuiGameScreen_CloseChooseMenu(ObjF0* o) {
+void GuiGameScreen_CloseChooseMenu(ObjF0* o) { extern void cMessage_ctor_cMessageNameR(NotifyMsg*, void*); extern void QueueMessage_cMessageR_cSystemP_int(NotifyMsg*, void*, int); /* merge_units */
     void* owner;
     NotifyMsg msg;
     if (o->widget == 0) return;
@@ -322,7 +335,6 @@ void GuiGameScreen_CloseChooseMenu(ObjF0* o) {
 }
 #undef D_004F7E48 /* merge_units */
 #undef D_004DC330 /* merge_units */
-#undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_0045BF80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045BF80 */
@@ -339,18 +351,22 @@ extern char* nGlobalization_GetString_charP(char*);
 #if 0 /* merge_units */
 extern void GuiTextListWidget_AddItem(M45C*, char*, int, int);
 #endif /* merge_units */
-#define GuiTextListWidget_AddItem(a0, a1, a2, a3) ((void)GuiTextListWidget_AddItem((void *)(a0), (void *)(a1), (a2), (a3))) /* merge_units */
 
 
+
+#if 0 /* merge_units */
 extern void GuiWidget_SendMessage(W45C*, void*, int, int, int);
+#endif /* merge_units */
+void GuiWidget_SendMessage(void* w, void* src, int kind, int a, int b); /* merge_units */
+
 #if 0 /* merge_units */
 extern void GuiGameScreen_CloseChooseMenu(P45C*);
 #endif /* merge_units */
-#define GuiGameScreen_CloseChooseMenu(a0) (GuiGameScreen_CloseChooseMenu((void *)(a0))) /* merge_units */
 
 
 
-void GuiGameScreen_BeginChooseMenu(P45C* p, int arg) {
+
+void GuiGameScreen_BeginChooseMenu(P45C* p, int arg) { extern void GuiTextListWidget_AddItem(M45C*, char*, int, int); extern void GuiWidget_SendMessage(W45C*, void*, int, int, int); extern void GuiGameScreen_CloseChooseMenu(P45C*); /* merge_units */
     if (p->fe0) {
         if (p->fe8->f94) {
             p->fe0->flags |= 2;
@@ -364,8 +380,6 @@ void GuiGameScreen_BeginChooseMenu(P45C* p, int arg) {
         }
     }
 }
-#undef GuiTextListWidget_AddItem /* merge_units */
-#undef GuiGameScreen_CloseChooseMenu /* merge_units */
 static inline void merge_flush_func_0045C030(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045C030 */
@@ -399,12 +413,34 @@ extern "C" {
 extern char g_Video[];
 extern int D_00538C64;
 extern char D_00538C68;
+#if 0 /* merge_units */
 extern Player_C0F0* g_LocalPlayer;
+#endif /* merge_units */
+extern char g_LocalPlayer []; /* merge_units */
+#define g_LocalPlayer (*(Player_C0F0 **)&g_LocalPlayer) /* merge_units */
+
+#if 0 /* merge_units */
 extern void* g_WeaponDatabase;
+#endif /* merge_units */
+extern char g_WeaponDatabase []; /* merge_units */
+#define g_WeaponDatabase (*(void **)&g_WeaponDatabase) /* merge_units */
+
 extern Col_C0F0 D_00587D80;
 int sprintf(void*, const void*, ...);
+#if 0 /* merge_units */
 Wpn_C0F0* cWeaponDB_GetEntry(void* db, int id);
+#endif /* merge_units */
+int cWeaponDB_GetEntry(int, int); /* merge_units */
+namespace mu_func_0045C0F0 { extern "C" Wpn_C0F0* cWeaponDB_GetEntry(void* db, int id); } /* merge_units */
+#define cWeaponDB_GetEntry mu_func_0045C0F0::cWeaponDB_GetEntry /* merge_units */
+
+#if 0 /* merge_units */
 int cWeapon_GetWeaponSlot(int id);
+#endif /* merge_units */
+int cWeapon_GetWeaponSlot(...); /* merge_units */
+namespace mu_func_0045C0F0 { extern "C" int cWeapon_GetWeaponSlot(int id); } /* merge_units */
+#define cWeapon_GetWeaponSlot mu_func_0045C0F0::cWeapon_GetWeaponSlot /* merge_units */
+
 int cWeapon_GetAmmo(void* inv, int slot);
 int cWeapon_GetClipAmmo(void* inv, int slot);
 int cWeapon_HasAmmoCount(void* inv, int id);
@@ -472,6 +508,235 @@ extern "C" void GuiGameScreen_DrawWeaponPanelText(Screen_C0F0* o)
             idx = 0;
     }
 }
+#undef g_LocalPlayer /* merge_units */
+#undef g_WeaponDatabase /* merge_units */
+#undef cWeaponDB_GetEntry /* merge_units */
+#undef cWeapon_GetWeaponSlot /* merge_units */
 static inline void merge_flush_func_0045C0F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045C0F0 */
+
+/* merge_units: begin func_0045C480 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#define VC_(p) ((int (*)())(p))
+#pragma mpwc_relax on
+int cWeaponDB_GetEntry(int, int);
+int cWeapon_GetWeaponEntry(int);
+int cWeapon_StoreWeapon_void(int, int);
+#if 0 /* merge_units */
+int cWeapon_GetWeaponSlot(int, int);
+#endif /* merge_units */
+
+
+int cPlayer_SelectWeapon(char * , int);
+#if 0 /* merge_units */
+extern char * g_LocalPlayer;
+#endif /* merge_units */
+#define g_LocalPlayer (*(char **)&g_LocalPlayer) /* merge_units */
+
+#if 0 /* merge_units */
+extern int g_WeaponDatabase;
+#endif /* merge_units */
+#define g_WeaponDatabase (*(int*)&g_WeaponDatabase) /* merge_units */
+
+
+void GuiGameScreen_SelectCurrentWeapon(char * arg0) { extern int cWeapon_GetWeaponSlot(int, int); /* merge_units */
+    int temp_a1;
+    int temp_s2;
+    int temp_a1_2;
+    char * temp_s1;
+    int temp_v0;
+
+    temp_a1 = F_(arg0, 0x90, int);
+    if (temp_a1 != -1) {
+        temp_a1_2 = temp_a1 * 4;
+        temp_s2 = *(int *)((char *)F_(arg0, 0x78, int) + temp_a1_2);
+        temp_s1 = (char *)(F_(g_LocalPlayer, 0x30, int));
+        if (temp_s2 != -2) {
+            if ((cWeapon_GetWeaponSlot(temp_s2, temp_a1_2) & 0xFF) < 6) {
+                temp_v0 = cWeaponDB_GetEntry(g_WeaponDatabase, temp_s2);
+                if ((temp_v0 != 0) && (temp_v0 != cWeapon_GetWeaponEntry(F_(temp_s1, 0x3524, int)))) {
+                    cPlayer_SelectWeapon(g_LocalPlayer, temp_s2);
+                }
+            }
+        } else {
+            cWeapon_StoreWeapon_void(F_(temp_s1, 0x3524, int), temp_a1_2);
+        }
+    }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef g_LocalPlayer /* merge_units */
+#undef g_WeaponDatabase /* merge_units */
+static inline void merge_flush_func_0045C480(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045C480 */
+
+/* merge_units: begin func_0045C540 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct W45C540 { char p[0x6C]; void* f6C; char p70[4]; int count; char p78[0x18]; int sel; char p94[8]; unsigned char b9C; } W45C540;
+#if 0 /* merge_units */
+extern void GuiGameScreen_UpdateWeaponPanels(W45C540* w);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Scr_5C5E0; /* merge_units */
+#pragma pop /* merge_units */
+void GuiGameScreen_UpdateWeaponPanels(struct Scr_5C5E0* s); /* merge_units */
+
+extern void GuiWidget_SendMessage(void* w, void* src, int kind, int a, int b);
+void GuiGameScreen_CycleWeaponSelect(W45C540* w, int dir)
+{ extern void GuiGameScreen_UpdateWeaponPanels(W45C540* w); /* merge_units */
+    int i;
+    if (w->count <= 1) return;
+    w->b9C = 1;
+    i = w->sel + (dir ? 1 : -1);
+    if (i < 0) i = w->count - 1; else if (!(i < w->count)) i = 0;
+    w->sel = i;
+    GuiGameScreen_UpdateWeaponPanels(w);
+    GuiWidget_SendMessage(w->f6C, Gui_Canvas(), 0x10, 0, 0);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_0045C540(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045C540 */
+
+/* merge_units: begin func_0045C5E0 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+struct Wd_5C5E0 { char pad[0x50]; float f50; char pad54[0xC]; char m60[0x40]; char padA0[4]; unsigned char bA4; };
+struct Sub_5C5E0 { char pad[0x14]; unsigned short flags; };
+struct Scr_5C5E0 {
+    char pad[0x6C];
+    Sub_5C5E0* sub;
+    char pad70[4];
+    int count;
+    int* items;
+    char pad7C[0x90 - 0x7C];
+    int cur;
+    char pad94[0xA8 - 0x94];
+    Wd_5C5E0* panels[5];
+    char padBC[0xD8 - 0xBC];
+    int xD8;
+};
+extern "C" {
+void GuiWeaponDisplay_SetItem(Wd_5C5E0* w, int item, int a, int b);
+void GuiWeaponDisplay_SetWeapon(Wd_5C5E0* w, int item);
+void GuiGameScreen_UpdateWeaponPanels(Scr_5C5E0* s);
+}
+static inline void UM_0045C5E0(void* p0) { void* p = p0; int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
+#pragma opt_rotateloops off
+void GuiGameScreen_UpdateWeaponPanels(Scr_5C5E0* s)
+{
+    int idx;
+    bool done;
+    int i;
+    if (!s->sub || !(s->sub->flags & 4)) return;
+    idx = s->cur;
+    done = false;
+    for (i = 0; i < 5; i++) {
+        if (!done) {
+            int item = s->items[idx];
+            if (item == -2) GuiWeaponDisplay_SetItem(s->panels[i], -2, s->xD8, 0);
+            else GuiWeaponDisplay_SetWeapon(s->panels[i], item);
+            idx++;
+            if (idx >= s->count) idx = 0;
+            if (idx == s->cur) done = true;
+        } else {
+            GuiWeaponDisplay_SetWeapon(s->panels[i], -1);
+        }
+    }
+    { Wd_5C5E0* p = s->panels[0]; p->bA4 = s->items[s->cur] != -2; }
+    {
+        Wd_5C5E0* w = s->panels[0];
+        UM_0045C5E0(w->m60);
+        w->f50 = 0.0f;
+    }
+}
+static inline void merge_flush_func_0045C5E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045C5E0 */
+
+/* merge_units: begin func_0045C760 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct Slot45 { char p0[8]; int id; char pc[4]; } Slot45;
+typedef struct Slots45 { Slot45 e[8]; char p80[4]; unsigned char sel; } Slots45;
+typedef struct Gm45 { char p[0x3524]; Slots45* s; } Gm45;
+typedef struct Root45 { char p[0x30]; Gm45* g; } Root45;
+typedef struct W45C760 { char p[0x70]; PtrVec vec; char p7c[0x14]; int idx; char p94[0x48]; int vis; } W45C760;
+#if 0 /* merge_units */
+extern Root45* g_LocalPlayer;
+#endif /* merge_units */
+#define g_LocalPlayer (*(Root45 **)&g_LocalPlayer) /* merge_units */
+
+
+extern int D_00497B18;
+#if 0 /* merge_units */
+extern int cWeapon_GetWeaponSlot(int);
+#endif /* merge_units */
+
+
+extern void std_vector_int_push_back(PtrVec*, int*);
+extern int cArray_int_Iterator_opNe(Iter*, Iter*);
+extern Iter* cArray_int_Iterator_opInc(Iter*);
+extern Word* cArray_int_Iterator_ctor_IteratorR(Word*, Iter*);
+extern int* cArray_int_Iterator_opMul(Iter*);
+extern void cArray_int_End(Iter*, PtrVec*);
+extern void cArray_int_Begin(Iter*, PtrVec*);
+extern Word* cArray_int_Iterator_ctor_wrapiteratorR(Word*, Iter*);
+extern void std_vector_int_end_void_2(Iter*, PtrVec*);
+static inline Word* find45(Word* out, Iter* b, Iter* e, int* v)
+{
+    while (cArray_int_Iterator_opNe(b, e)) {
+        if (*v == *cArray_int_Iterator_opMul(b)) {
+            cArray_int_Iterator_ctor_IteratorR(out, b);
+            return out;
+        }
+        cArray_int_Iterator_opInc(b);
+    }
+    cArray_int_Iterator_ctor_IteratorR(out, e);
+    return out;
+}
+void GuiGameScreen_BuildWeaponSelectList(W45C760* w)
+{ extern int cWeapon_GetWeaponSlot(int); /* merge_units */
+    Slots45* s = g_LocalPlayer->g->s;
+    int cur;
+    int start, i, n;
+    cur = s->sel != 6 ? s->e[s->sel].id : -1;
+    w->vec.count = 0;
+    w->idx = -1;
+    start = cur != -1 ? (unsigned char)cWeapon_GetWeaponSlot(cur) : 0;
+    i = start;
+    n = 0;
+    do {
+        int item;
+        Word found;
+        Word endc;
+        Iter tmp;
+        Iter b;
+        Iter e; Word* r;
+        if ((item = s->e[i & 0xFF].id) != -1) {
+            std_vector_int_end_void_2(&tmp, &w->vec);
+            cArray_int_Iterator_ctor_wrapiteratorR(&endc, &tmp);
+            cArray_int_Begin(&b, &w->vec);
+            cArray_int_End(&e, &w->vec);
+            if (r = find45(&found, &b, &e, &item), r->value == endc.value) {
+                std_vector_int_push_back(&w->vec, &item);
+                if (cur == item) w->idx = n;
+                n++;
+            }
+        }
+        i++;
+        if (i >= 6) i = 0;
+    } while (i != start);
+    std_vector_int_push_back(&w->vec, &D_00497B18);
+    if (w->idx == -1) w->idx = w->vec.count - 1;
+    w->vis = w->vec.count < 5 ? w->vec.count : 5;
+}
+#undef g_LocalPlayer /* merge_units */
+static inline void merge_flush_func_0045C760(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0045C760 */

@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/skybox: 8 files, 003BBD00-003BC270
+ * Libs/SFOLib/Source/skybox: 12 files, 003BBD00-003BC7F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -30,7 +30,7 @@ extern "C" int Script_cSKYBOX_GOBJ_Disable(ScriptArg* args)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BBD00(void) {}
+static inline void merge_flush_func_003BBD00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BBD00 */
 
@@ -57,7 +57,7 @@ extern "C" int Script_cSKYBOX_GOBJ_Enable(ScriptArg_003BBD30* args)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BBD30(void) {}
+static inline void merge_flush_func_003BBD30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BBD30 */
 
@@ -91,7 +91,7 @@ int cSKYBOX_GOBJ_ScriptHandleMessage(int a0, int a1) {
     return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BBD60(void) {}
+static inline void merge_flush_func_003BBD60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BBD60 */
 
@@ -204,7 +204,14 @@ void cFileMan_EncodeFilename_charP_cFileIOP_bool(cFileMan* fm, const char* name,
 void Alloc_Lock(int);
 void EnableIntc(int);
 void* cMemMan_Allocate(int, int, char*, int);
+#if 0 /* merge_units */
 cSLayer* cSLayer_ctor(void* p, cFileMan* fm, cFileMan* tf);
+#endif /* merge_units */
+struct O3BC; /* merge_units */
+struct S3BC; /* merge_units */
+O3BC* cSLayer_ctor(O3BC* o, S3BC* src, void* arg); /* merge_units */
+#define cSLayer_ctor(a0, a1, a2) ((cSLayer *)cSLayer_ctor((O3BC *)(a0), (S3BC *)(a1), (void *)(a2))) /* merge_units */
+
 char* strchr(const char*, int);
 void Libc_Strcpy(char*, const char*);
 }
@@ -333,6 +340,7 @@ extern "C" void cSKYBOX_GOBJ_Load(cSKYBOX_GOBJ_003BBDC0* self)
     cFileMan_dtor(&tf, -1);
     cFileMan_dtor(&fm, -1);
 }
+#undef cSLayer_ctor /* merge_units */
 static inline void merge_flush_func_003BBDC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BBDC0 */
@@ -390,7 +398,13 @@ extern unsigned int D_005382E4;    /* XLib pixenv.ztst */
 extern unsigned int D_005382EC;    /* XLib pixenv.zmsk */
 extern int D_00538C64;             /* XLib viewNum */
 extern unsigned char D_00538C68;   /* XLib compMatDirty */
+#if 0 /* merge_units */
 void cSLayer_Render(cSLayer* l);
+#endif /* merge_units */
+struct Sky; /* merge_units */
+void cSLayer_Render(Sky* o); /* merge_units */
+#define cSLayer_Render(a0) (cSLayer_Render((Sky *)(a0))) /* merge_units */
+
 void cSKYBOX_GOBJ_Render(cSKYBOX_GOBJ_003BC280* self);
 }
 #define STK(i) (*(M*)(g_Video + 0xA80 + (i) * 0x40))
@@ -433,6 +447,7 @@ void cSKYBOX_GOBJ_Render(cSKYBOX_GOBJ_003BC280* self)
     UpdateZBuf();
     D_005382E4 = 2;
 }
+#undef cSLayer_Render /* merge_units */
 static inline void merge_flush_func_003BC280(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BC280 */
@@ -448,7 +463,16 @@ static inline void merge_flush_func_003BC280(void) {} /* merge_units */
 int cMemMan_Deallocate();
 
 typedef struct G4_Act { char pad[0x68]; int count; void* items[1]; } G4_Act;
+#if 0 /* merge_units */
 extern void cSLayer_Update(void* a);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct Sky_BCB90; /* merge_units */
+#pragma pop /* merge_units */
+void cSLayer_Update(struct Sky_BCB90* o); /* merge_units */
+#define cSLayer_Update(a0) (cSLayer_Update((void *)(a0))) /* merge_units */
+
 extern void cGOBJ_NextFrame(G4_Act* a, float dt);
 void cSKYBOX_GOBJ_NextFrame(G4_Act* a, float dt)
 {
@@ -459,7 +483,8 @@ void cSKYBOX_GOBJ_NextFrame(G4_Act* a, float dt)
     cGOBJ_NextFrame(a, dt);
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BC520(void) {}
+#undef cSLayer_Update /* merge_units */
+static inline void merge_flush_func_003BC520(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BC520 */
 
@@ -511,6 +536,267 @@ extern "C" SkyG* cSKYBOX_GOBJ_dtor(SkyG* self, short flag)
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_003BC5A0(void) {}
+static inline void merge_flush_func_003BC5A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BC5A0 */
+
+/* merge_units: begin func_003BC780 */
+#pragma push /* merge_units */
+typedef struct cSKYBOX_GOBJ_003BC780 {
+    void* vtbl;
+    char pad04[0x2B];
+    unsigned char visible;  /* 0x2F */
+    char pad30[0x38];
+    int unk68;              /* 0x68 */
+    char data6C[0x20];      /* 0x6C */
+} cSKYBOX_GOBJ_003BC780;
+extern void nGobjManager_GetNextId(int* outId, int type);
+extern void cGOBJ_ctor(cSKYBOX_GOBJ_003BC780* self, int* id, int kind, int* parent);
+extern void memset(void* dst, int value, int size);
+
+/* cSKYBOX_GOBJ constructor. */
+cSKYBOX_GOBJ_003BC780* cSKYBOX_GOBJ_ctor(cSKYBOX_GOBJ_003BC780* self) {
+    int id;
+    int parent;
+    parent = 0;
+    nGobjManager_GetNextId(&id, 0xDC);
+    cGOBJ_ctor(self, &id, 5, &parent);
+    self->vtbl = D_004DFC70;
+    self->visible = 1;
+    self->unk68 = 0;
+    memset(self->data6C, 0, 0x20);
+    return self;
+}
+static inline void merge_flush_func_003BC780(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003BC780 */
+
+/* merge_units: begin func_003BC7F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(8)
+
+struct M_003BC7F0 {
+    float m[4][4];
+    M_003BC7F0() {}
+    V& r(int i) { return *(V*)m[i]; }
+} __attribute__((aligned(16)));
+struct TM { M_003BC7F0 m; };
+struct VA : V { VA(float ax, float ay, float az, float aw) { void* xx = this; x = ax; y = ay; z = az; w = aw; } };
+
+struct Sky {
+    char p0[0x174];
+    char model[0x1B0 - 0x174];
+    V rot;
+    V acc;
+    char p1d0[8];
+    float heading;
+    char p1dc[4];
+    V dir;
+    V base;
+    float ang;
+    float angVel;
+    float angMax;
+    unsigned int flags;
+};
+
+extern "C" {
+extern float D_005392E0;
+extern float D_005392E4;
+extern float D_005392E8;
+extern float D_005392EC;
+float Libc_Atan2f(float y, float x);
+void cMatrix_ctor_void(TM* m);
+void cMatrix_SetWithAxisAngle(TM* m, float x, float y, float z, float a);
+void cMatrix_Rotate(M_003BC7F0* a, TM* b);
+void cVU1Model_Render(void* model, int mode, M_003BC7F0* m);
+void cSLayer_Render(Sky* o);
+}
+
+#undef STK /* merge_units */
+#define STK(i) ((M_003BC7F0*)(g_Video + 0xA80 + (i) * 0x40))
+
+static inline void UnitM(M_003BC7F0* m) { M_003BC7F0* p = m; int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
+static inline void Rot2(M_003BC7F0* m, const V& ax, float a)
+{
+    TM t;
+    cMatrix_ctor_void(&t);
+    cMatrix_SetWithAxisAngle(&t, ax.x, ax.y, ax.z, a);
+    cMatrix_Rotate(m, &t);
+}
+static inline void Rot(M_003BC7F0* m, const V& ax, float a) { Rot2(m, ax, a); }
+static inline float AbsF(float a) { float r; __asm__ ("abs.s %0, %1" : "=f"(r) : "f"(a)); return r; }
+static inline void SetFog(const V& c)
+{
+    float k = 128.0f;
+    D_005392E0 = k * c.x;
+    D_005392E4 = k * c.y;
+    D_005392E8 = k * c.z;
+    D_005392EC = k * c.w;
+}
+
+#define PI 3.1415927f
+#define HPI 1.5707964f
+
+void cSLayer_Render(Sky* o)
+{
+    int dm = g_DrawMode;
+    if (o->flags & 0x10) {
+        g_DrawMode = dm & ~0x4000;
+        SetFog(V(0.0f, 0.0f, 0.0f, 0.0f));
+    } else {
+        g_DrawMode = dm | 0x4000;
+        float r = AbsF(o->ang) / o->angMax;
+        r = r < 1.0f ? r : 1.0f;
+        SetFog(V(0.0f, 0.0f, 0.0f, -r));
+    }
+    if (o->flags & 8) {
+        V row(STK(D_00538C64)->r(1));
+        float a = Libc_Atan2f(row.y, row.x);
+        float prev = o->heading;
+        if (prev != a) {
+            float na = a;
+            if (prev < -HPI && !(na <= HPI)) {
+                na = na - (PI + prev);
+                prev = prev * -1.0f;
+            } else if (na < -HPI && !(prev <= HPI)) {
+                prev = prev - (PI + na);
+                na = na * -1.0f;
+            }
+            o->rot.z = o->rot.z + o->acc.z * (na - prev);
+            o->heading = a;
+        }
+    }
+    M_003BC7F0 mm;
+    UnitM(&mm);
+    Rot(&mm, VA(1.0f, 0.0f, 0.0f, 0.0f), o->rot.x);
+    Rot(&mm, V(0.0f, 1.0f, 0.0f, 0.0f), o->rot.y);
+    Rot(&mm, V(0.0f, 0.0f, 1.0f, 0.0f), o->rot.z);
+    CpV((V*)mm.m[3], &o->dir);
+    cVU1Model_Render(o->model, 2, &mm);
+}
+static inline void merge_flush_func_003BC7F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003BC7F0 */
+
+/* merge_units: begin func_003BCB90 */
+#pragma push /* merge_units */
+/* library prototypes shared by the blocks below (C linkage) */
+char *strncpy(void *, const void *, int);
+
+#pragma cplusplus on
+struct V4 {
+    float x, y, z, w;
+    V4 operator*(float s) const {
+        V4 r; V4* q = &r; int t; const V4* v = this;
+        asm {
+            .set noreorder
+            lqc2 vf1, 0x0(v)
+            mfc1 t, s
+            qmtc2.ni t, vf2
+            vmulx.xyzw vf1, vf1, vf2x
+            sqc2 vf1, 0x0(q)
+            .set reorder
+        }
+        return *q;
+    }
+    V4& operator=(const V4& a) { __int128* d = (__int128*)this; const __int128* s = (const __int128*)&a; *d = *s; return *this; }
+    V4& operator+=(const V4& a) {
+        V4* d = this; const V4* p = &a;
+        asm {
+            lqc2 vf1, 0x0(d)
+            lqc2 vf2, 0x0(p)
+            vadd.xyzw vf1, vf1, vf2
+            sqc2 vf1, 0x0(d)
+        }
+        return *this;
+    }
+} __attribute__((aligned(16)));
+struct Sky_BCB90 {
+    char p0[0x1B0];
+    V4 vel;
+    V4 acc;
+    char p1d0[0x10];
+    V4 dir;
+    V4 base;
+    float ang;
+    float angVel;
+    float angMax;
+    unsigned int flags;
+};
+#pragma push
+#pragma peephole off
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma opt_dead_assignments off
+extern "C" void cSLayer_Update(Sky_BCB90* o) {
+    o->ang = o->ang + o->angVel;
+    if (!(o->flags & 8)) {
+        o->vel += o->acc;
+    }
+    if (o->flags & 4) {
+        { float a = o->ang; float m = o->angMax; if (a > m) o->ang = -m; }
+        { float a; float m = o->angMax; a = o->ang; if (a < -m) o->ang = m; }
+    }
+    {
+        V4* d; /* dead store: retail keeps the unused &dir addiu */
+        o->dir = o->base * o->ang;
+        d = &o->dir;
+    }
+    o->dir.w = 1.0f;
+}
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003BCB90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003BCB90 */
+
+/* merge_units: begin func_003BCC70 */
+#pragma push /* merge_units */
+typedef struct H3BC { int a[0x28]; } H3BC;
+typedef struct T3BC { char pad[0x14C]; unsigned char b14c; } T3BC;
+typedef struct S3BC { int a; char name[0x94]; T3BC* f98; } S3BC;
+typedef struct O3BC { char pad[0x16C]; int f16c; unsigned char b170; char p171[3]; char f174[0x3C]; float m[24]; } O3BC;
+extern void cHogFile_ctor(O3BC*);
+extern void cVU1Model_ctor(char*);
+extern void cFileMan_Open(S3BC*);
+extern void cFileMan_Read_charPP_int(S3BC*, int*, int);
+extern void cHogFile_Open(O3BC*, char*, int, int);
+extern char* strchr(const char*, int);
+extern void cFileMan_ctor_charP_cHogFileR_bool(H3BC*, char*, O3BC*, int);
+extern void cVU1Model_Load(char*, H3BC*, int);
+#if 0 /* merge_units */
+extern void* cFileMan_dtor(void*, short);
+#endif /* merge_units */
+#define cFileMan_dtor(a0, a1) (cFileMan_dtor((a0), (a1))) /* merge_units */
+
+O3BC* cSLayer_ctor(O3BC* o, S3BC* src, void* arg) {
+    H3BC h;
+    cHogFile_ctor(o);
+    o->f16c = 0;
+    cVU1Model_ctor(o->f174);
+    o->m[0] = 0.0f; o->m[1] = 0.0f; o->m[2] = 0.0f; o->m[3] = 0.0f;
+    o->m[4] = 0.0f; o->m[5] = 0.0f; o->m[6] = 0.0f; o->m[7] = 0.0f;
+    o->m[8] = 0.0f; o->m[9] = 0.0f; o->m[10] = 0.0f; o->m[11] = 0.0f;
+    o->m[12] = 0.0f; o->m[13] = 0.0f; o->m[14] = 0.0f; o->m[15] = 1.0f;
+    o->m[16] = 0.0f; o->m[17] = 0.0f; o->m[18] = 0.0f; o->m[19] = 0.0f;
+    o->m[20] = 0.0f; o->m[21] = 0.0f; o->m[22] = 0.0f; o->m[23] = 0.0f;
+    cFileMan_Open(src);
+    cFileMan_Read_charPP_int(src, &o->f16c, 0);
+    if (src->f98->b14c == 2) o->b170 = 1;
+    else o->b170 = 0;
+    cHogFile_Open(o, src->name, o->f16c, 0);
+    {
+        char* name = src->name;
+        strncpy(strchr(name, '.'), ".VUM", 4);
+        cFileMan_ctor_charP_cHogFileR_bool(&h, name, o, 0);
+    }
+    cVU1Model_Load(o->f174, &h, (int)arg);
+    cFileMan_dtor(&h, -1);
+    return o;
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef cFileMan_dtor /* merge_units */
+static inline void merge_flush_func_003BCC70(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003BCC70 */

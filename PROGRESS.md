@@ -1,6 +1,31 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, Korean round 22)
+## Latest verified snapshot (2026-12-07, merge batches rm13 + tm11)
+
+Two merge batches were verified together and published as one change:
+3,984 -> 3,872 units (-112).
+
+- **rm13 (declaration-only source rework, -23).** New whole original files:
+  gobj, charActionMsg, DeactivateMsg, callback, interface_gobj, skybox,
+  NetCreateBlastMsg, NetShatterMsg, SwitchBodies, NetLabelMsg,
+  enableSuperJumpMsg, gameGobjController and GuiOmegaStrain.
+- **tm11 (merge-tool `--skip-units`, -89).** 143 units were merged into 54
+  files across 33 modules that had been excluded module-wide until now.
+  Units named by the region manifests, region overrides, region matches or
+  `region.h` (489 units) are skipped per unit, not per module. Modules: DME,
+  gameobj, guiArrayWidget, guiManager, guiMLTextWidget, guiTextEditWidget,
+  guiWidget, interface_model, man, manUtils, particle, scriptBase,
+  scriptManager, ska, specfx, text, SFO_MGCL, main/gameFrontEnd, game,
+  GameGOBJ, grenade, GuiAgentCreate, GuiAgentInfo, GuiEndGameAwards,
+  GuiGameScreen, GuiPersonnelMenu, hud, human, humanCollision, NIEvent,
+  path, playerControls, weapon.
+
+US: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`,
+14,348 / 14,348 functions. PAL 14,342 / 14,342 (485 region-source); Korean
+14,308 / 14,342 (733 region-source); no carried-over match was lost in either
+region. Region manifests are unchanged.
+## Previous verified snapshot (2026-12-07, Korean round 22)
 
 Korean matching (SCKA_200.32): `cSkaAnimationSet_InitWithSkasFile` now
 matches through region source, so 733 functions match by region source.

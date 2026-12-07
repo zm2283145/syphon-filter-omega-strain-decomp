@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/guiWidget: 17 files, 0041F7A0-004201A0
+ * Libs/SFOLib/Source/guiWidget: 20 files, 0041F7A0-00420A40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -68,7 +68,12 @@ static inline void merge_flush_func_0041F890(void) {} /* merge_units */
 struct N41F960 { int id; N41F960 *next; virtual int v0(); };
 extern "C" {
 int String_CompareNoCase(int, int);
+#if 0 /* merge_units */
 extern N41F960 *D_00572118;
+#endif /* merge_units */
+extern char D_00572118 []; /* merge_units */
+#define D_00572118 (*(N41F960 **)&D_00572118) /* merge_units */
+
 }
 extern "C" int AbstractWidgetClassRep_Create(int arg0) {
     N41F960 *n;
@@ -79,6 +84,7 @@ extern "C" int AbstractWidgetClassRep_Create(int arg0) {
     }
     return 0;
 }
+#undef D_00572118 /* merge_units */
 static inline void merge_flush_func_0041F960(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F960 */
@@ -97,6 +103,7 @@ static inline void merge_flush_func_0041F960(void) {} /* merge_units */
 extern L4FreeNode* D_00572118;    /* free-list head */
 #endif /* merge_units */
 #define D_00572118 (*(L4FreeNode **)&D_00572118) /* merge_units */
+
 
 
 
@@ -291,3 +298,81 @@ DEFINE_SHORT_STRING_REPLACE(std_basic_string_char_char_traits_char_replace_uint_
 static inline void merge_flush_std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_basic_string_char_char_traits_char_replace_uint_uint_basicstringR_7 */
+
+/* merge_units: begin std_basic_string_char_char_traits_char_assign_charP_charP_intP_12 */
+#pragma push /* merge_units */
+typedef struct Alloc { char tag; } Alloc;
+typedef struct ShortHdr { unsigned char isLong : 1; unsigned char len : 7; } ShortHdr;
+typedef struct SsoString_asic_string_char_char_traits_char_assign_charP_charP_intP_12 { union { unsigned int word; ShortHdr s; } hdr; int longLen; } SsoString_asic_string_char_char_traits_char_assign_charP_charP_intP_12;
+
+#if 0 /* merge_units */
+extern void std_basic_string_char_char_traits_char_do_replace(SsoString_asic_string_char_char_traits_char_assign_charP_charP_intP_12* self, int pos, int n, const char* first, const char* last, Alloc alloc);
+#endif /* merge_units */
+
+
+/* Assigns [first, last) to the string by replacing its whole contents. */
+void std_basic_string_char_char_traits_char_assign_charP_charP_intP_12(SsoString_asic_string_char_char_traits_char_assign_charP_charP_intP_12* self, const char* first, const char* last)
+{ extern void std_basic_string_char_char_traits_char_do_replace(SsoString_asic_string_char_char_traits_char_assign_charP_charP_intP_12* self, int pos, int n, const char* first, const char* last, Alloc alloc); /* merge_units */
+    Alloc alloc;
+    std_basic_string_char_char_traits_char_do_replace(self, 0, (self->hdr.word & 1) ? self->longLen : (unsigned char)self->hdr.s.len, first, last, alloc);
+}
+static inline void merge_flush_std_basic_string_char_char_traits_char_assign_charP_charP_intP_12(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_12 */
+
+/* merge_units: begin func_00420A90 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_new.h"
+
+/* Factory: allocate and construct. */
+extern "C" { char D_004BF478[] = "guiWidget.hh"; }
+DEFINE_GUARDED_NEW_CTOR(ConcreteWidgetClassRep_GuiWidget_Create, 0x48, D_004BF478, GuiWidget_ctor)
+static inline void merge_flush_func_00420A90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00420A90 */
+
+/* merge_units: begin guiWidget_420B40 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vtable_base_dtor.h"
+
+extern "C" {
+extern "C" void GuiTextWidget_UpdateText();
+extern "C" void GuiTextWidget_onRender();
+extern "C" void GuiTextWidget_onSleep();
+extern "C" void GuiTextWidget_Load();
+extern "C" void GuiWidget_FindPrevFocus();
+extern "C" void GuiWidget_FindNextFocus();
+extern "C" void GuiWidget_FindLastFocus();
+extern "C" void GuiWidget_FindFirstFocus();
+extern "C" void GuiWidget_onAction();
+extern "C" void GuiWidget_onLoseFocus();
+extern "C" void GuiWidget_onGainFocus();
+extern "C" void GuiWidget_onAdvanceTime();
+extern "C" void GuiWidget_onDeactivate();
+extern "C" void GuiWidget_onActivate();
+extern "C" void GuiWidget_onRemove();
+extern "C" void GuiWidget_onAdd();
+extern "C" void GuiButtonWidget_GetClassName();
+extern "C" void GuiButtonWidget_IsClass();
+extern "C" void GuiButtonWidget_onWake();
+extern "C" void GuiButtonWidget_onMessage();
+extern "C" void GuiButtonWidget_onInput();
+extern void * const D_004E0C00[];
+void* GuiTextWidget_dtor(void* self, short deleteFlag);
+}
+extern "C" VtableObject* GuiButtonWidget_dtor(VtableObject* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004E0C00);
+        GuiTextWidget_dtor(self, 0);
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004E0C00[24] = { (void*)0x0, (void*)0x0, (void*)GuiButtonWidget_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiButtonWidget_onWake, (void*)GuiTextWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiButtonWidget_onInput, (void*)GuiTextWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiButtonWidget_onMessage, (void*)GuiTextWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiButtonWidget_GetClassName, (void*)GuiButtonWidget_IsClass, (void*)GuiTextWidget_UpdateText };
+static inline void merge_flush_guiWidget_420B40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end guiWidget_420B40 */

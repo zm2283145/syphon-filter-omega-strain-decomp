@@ -75,6 +75,7 @@ BEGIN = re.compile(r"^/\* merge_units: begin (\S+) \*/$")
 END = re.compile(r"^/\* merge_units: end (\S+) \*/$")
 FUNC_UNIT = re.compile(r"func_([0-9A-F]{8})$")
 EXCLUDE_MODULES = ("main/sinit",)   # static initialisers of many modules, in the tail
+RESERVED_NAMES = set()   # --skip-units: unit names a merged group must never take
 
 
 # --------------------------------------------------------------------------- C text
@@ -1718,11 +1719,12 @@ def files_dir(mod):
     return ROOT / "src" / (mod.rsplit("/", 1)[0] if is_source_module(mod) else mod)
 
 
-def runs(segs):
-    """[(module, [segment index])]: maximal runs of adjacent c units of one module."""
+def runs(segs, skip=frozenset()):
+    """[(module, [segment index])]: maximal runs of adjacent c units of one module.
+    A unit in skip belongs to no run, so it splits its module's run in two."""
     out, cur, mod = [], [], None
     for i, (s, t, n, _) in enumerate(segs):
-        m = module_of(n) if t == "c" else None
+        m = module_of(n) if t == "c" and n not in skip else None
         if m is not None and m == mod:
             cur.append(i); continue
         if cur:
@@ -2251,7 +2253,7 @@ def name_groups(mod, groups, segs):
     # file, where it moves out of the per-function directory to a part-file name
     merged = [g for g in groups if len(g[1]) > 1 or needs_part_name(mod, segs[g[1][0]][2])]
     mine = {segs[i][2] for g in merged for i in g[1]}
-    taken = {n for _, t, n, _ in segs if t == "c" and n and n not in mine}
+    taken = {n for _, t, n, _ in segs if t == "c" and n and n not in mine} | (RESERVED_NAMES - mine)
     rel = files_dir(mod).relative_to(ROOT / "src").as_posix()
     taken |= {f"{rel}/{p.stem}" for p in files_dir(mod).glob("*.c")} - mine
     names, n = {}, 1
@@ -2275,6 +2277,9 @@ def main():
                     help="try up to UNITS following units after a failed pair (default: 1)")
     ap.add_argument("--unmerge", action="store_true", help="split the named merged units into per-function files")
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
+    ap.add_argument("--skip-units", metavar="FILE",
+                    help="file of unit names (one per line) that are never merged or renamed;\n"
+                         "a merged group never takes one of these names either")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
     if args.lookahead < 1:
@@ -2288,18 +2293,25 @@ def main():
     lp = ROOT / "config" / "section_layouts.json"
     layouts = json.loads(lp.read_text()) if lp.exists() else {}
     dpieces = data_of(segs, layouts)
-    allruns = runs(segs)
+    skip = set()
+    if args.skip_units:
+        skip = {l.split("#")[0].strip() for l in open(args.skip_units)} - {""}
+        RESERVED_NAMES.update(skip)
+    whole = runs(segs)
+    allruns = runs(segs, skip)
+    unsplit = {tuple(idx) for _, idx in whole}
     if args.all:
         want = {m for m, _ in allruns}
     elif args.all_complete:
         want = complete_modules(segs)
     else:
         want = set(args.modules)
-        unknown = want - {m for m, _ in allruns}
+        unknown = want - {m for m, _ in whole}
         if unknown:
             sys.exit(f"no units for module(s): {', '.join(sorted(unknown))}")
+    # a lone unit left between skipped units keeps its name
     todo = [(m, idx) for m, idx in allruns
-            if m in want and (len(idx) > 1 or needs_part_name(m, segs[idx[0]][2]))]
+            if m in want and (len(idx) > 1 or (needs_part_name(m, segs[idx[0]][2]) and tuple(idx) in unsplit))]
     chk = Checker(segs, end_off, args.section_aware)
     chk.overrides = overrides
 
@@ -2427,7 +2439,9 @@ def main():
         after = {}
         for k, v in chk.after.items():
             after[rename.get(k, k)] = list(dict.fromkeys(rename.get(e, e) for e in v))
-        SAME_INVOCATION.write_text(json.dumps(after, indent=2) + "\n", newline="\n")
+        # one line per unit, as the file is written by hand
+        body = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in after.items())
+        SAME_INVOCATION.write_text("{\n" + body + "\n}\n", newline="\n")
     print(f"merged {len(old_files)} units into {len(new_files)}")
 
 

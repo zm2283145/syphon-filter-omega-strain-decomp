@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/charActionMsg: 6 files, 003FEED0-003FF210
+ * Libs/SFOLib/Source/charActionMsg: 7 files, 003FEED0-003FF2C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -40,6 +40,7 @@ extern void std_vector_imp_1_dtor(void* self, short del);
 extern void operator_delete(void* p);
 #endif /* merge_units */
 #define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
 
 void* cArray_1_dtor(void* self, short del)
 {
@@ -84,7 +85,12 @@ static inline void merge_flush_func_003FF030(void) {} /* merge_units */
 typedef struct PkFF140 { int kind, id; unsigned char action, on; } PkFF140;
 typedef struct MsgFF140 { void* vt; char p4[0x20]; int action; unsigned char on; char p29[3]; } MsgFF140;
 extern unsigned char D_005723C8; extern unsigned char D_005721D0;
-extern char g_ActorActionMsgClass[]; extern char D_004E0840[];
+extern char g_ActorActionMsgClass[]; 
+#if 0 /* merge_units */
+extern char D_004E0840[];
+#endif /* merge_units */
+#define D_004E0840 ((char*)&D_004E0840) /* merge_units */
+
 void cMessage_ctor_cMessageNameR_messagebaseR(MsgFF140*, void*, PkFF140*);
 void** cNetObj_GetNetSystem(int);
 void QueueMessage_cMessageR_cSystemP_int_int(MsgFF140*, void*, int, int);
@@ -109,6 +115,7 @@ int cCharActionMsg_NetCharActionReq(int a, int b, int c, PkFF140* p0) {
     return 0xC;
 }
 #pragma pop
+#undef D_004E0840 /* merge_units */
 static inline void merge_flush_func_003FF140(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FF140 */
@@ -121,11 +128,18 @@ int NetRegisterMessageStart(...);
 int NetMessageField(...);
 int NetRegisterApplicationMessage(...);
 int cMessage_RegisterFields(...);
+#if 0 /* merge_units */
 extern int D_0055D488;
+#endif /* merge_units */
+extern char D_0055D488 []; /* merge_units */
+#define D_0055D488 (*(int*)&D_0055D488) /* merge_units */
+
 extern char D_0055D490;
 #if 0 /* merge_units */
 void cCharActionMsg_NetCharActionReq();
 #endif /* merge_units */
+#define cCharActionMsg_NetCharActionReq(a0, a1, a2, a3) ((void)cCharActionMsg_NetCharActionReq((int)(a0), (int)(a1), (int)(a2), (PkFF140 *)(a3))) /* merge_units */
+
 
 }
 extern "C" bool cCharActionMsg_InitNet(void) {
@@ -141,6 +155,46 @@ extern "C" bool cCharActionMsg_InitNet(void) {
     }
     return ok;
 }
+#undef D_0055D488 /* merge_units */
+#undef cCharActionMsg_NetCharActionReq /* merge_units */
 static inline void merge_flush_globalization_3FF210(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end globalization_3FF210 */
+
+/* merge_units: begin globalization_3FF2C0 */
+#pragma push /* merge_units */
+typedef struct Reader { int words[2]; } Reader;
+#if 0 /* merge_units */
+extern unsigned int D_0055D488;
+#endif /* merge_units */
+#define D_0055D488 (*(unsigned int*)&D_0055D488) /* merge_units */
+
+#if 0 /* merge_units */
+extern int cMessage_RegisterFields(Reader* r);
+#endif /* merge_units */
+#define cMessage_RegisterFields(a0) (cMessage_RegisterFields((Reader *)(a0))) /* merge_units */
+
+#if 0 /* merge_units */
+extern int NetMessageField(Reader* r, unsigned char* out, int size, int count);
+#endif /* merge_units */
+#define NetMessageField(a0, a1, a2, a3) (NetMessageField((Reader *)(a0), (unsigned char *)(a1), (int)(a2), (int)(a3))) /* merge_units */
+
+
+/* Opens a reader and reads two bytes; on success clears D_0055D488 and returns 1. */
+unsigned char cCharActionMsg_RegisterFields(void)
+{
+    unsigned char bytes[8]; /* header buffer; only the first two bytes are read here */
+    Reader r;
+    unsigned char ok = 0;
+    if (cMessage_RegisterFields(&r) && NetMessageField(&r, &bytes[0], 1, 1) == 0 && NetMessageField(&r, &bytes[1], 1, 1) == 0) {
+        ok = 1;
+        D_0055D488 = 0;
+    }
+    return ok;
+}
+#undef D_0055D488 /* merge_units */
+#undef cMessage_RegisterFields /* merge_units */
+#undef NetMessageField /* merge_units */
+static inline void merge_flush_globalization_3FF2C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end globalization_3FF2C0 */

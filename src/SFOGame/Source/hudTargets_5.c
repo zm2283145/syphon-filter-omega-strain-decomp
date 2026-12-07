@@ -22,7 +22,7 @@ ListPos* std_list_cHudTargetInfoPtr_push_back(MarkerList* list, int value) {
     ListPos end;
     ListPos result;
 
-    end.node = (ListNode*)&list->unk04;
+    end.node = (HudListNode*)&list->unk04;
     return std_list_deleter_voidPtr_insert(&result, list, &end, value);
 }
 static inline void merge_flush_func_00273540(void) {} /* merge_units */

@@ -17,14 +17,14 @@
 
 /* Sends message (id, 8, arg) to the owner. */
 #if 0 /* merge_units */
-extern int cNetNPCMsgs_SendMessage(ControllerOwner* owner, int id, int kind, int arg, int a4, int a5, int a6);
+extern void cNetNPCMsgs_SendMessage(void* owner, int id, int kind, int arg, int a4, int a5, int a6);
 #endif /* merge_units */
-int cNetNPCMsgs_SendMessage(void* ent, int id, int size, int a, int b, int c, int d); /* merge_units */
+void cNetNPCMsgs_SendMessage(void* ent, int id, int size, int a, int b, int c, int d); /* merge_units */
 #define cNetNPCMsgs_SendMessage(a0, a1, a2, a3, a4, a5, a6) (cNetNPCMsgs_SendMessage((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */
 
 
-int cNetNPC_SetHitPoints(Controller2D* self, int arg) {
-    return cNetNPCMsgs_SendMessage(self->owner, 56, 8, arg, 0, 0, 0);
+void cNetNPC_SetHitPoints(Controller2D* self, int arg) {
+    cNetNPCMsgs_SendMessage(self->owner, 56, 8, arg, 0, 0, 0);
 }
 #undef cNetNPCMsgs_SendMessage /* merge_units */
 static inline void merge_flush_func_002D3990(void) {} /* merge_units */
@@ -116,13 +116,13 @@ static inline void merge_flush_func_002D3B10(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Sends message (id, 8, arg) to the owner. */
 #if 0 /* merge_units */
-extern int cNetNPCMsgs_SendMessage(ControllerOwner* owner, int id, int kind, int arg, int a4, int a5, int a6);
+extern void cNetNPCMsgs_SendMessage(void* owner, int id, int kind, int arg, int a4, int a5, int a6);
 #endif /* merge_units */
 #define cNetNPCMsgs_SendMessage(a0, a1, a2, a3, a4, a5, a6) (cNetNPCMsgs_SendMessage((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */
 
 
-int cNetNPC_StoreWeapon(Controller2D* self) {
-    return cNetNPCMsgs_SendMessage(self->owner, 31, 8, 0, 0, 0, 0);
+void cNetNPC_StoreWeapon(Controller2D* self) {
+    cNetNPCMsgs_SendMessage(self->owner, 31, 8, 0, 0, 0, 0);
 }
 #undef cNetNPCMsgs_SendMessage /* merge_units */
 static inline void merge_flush_func_002D3B90(void) {} /* merge_units */
@@ -172,13 +172,13 @@ static inline void merge_flush_func_002D3C20(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Sends message (id, 8, arg) to the owner. */
 #if 0 /* merge_units */
-extern int cNetNPCMsgs_SendMessage(ControllerOwner* owner, int id, int kind, int arg, int a4, int a5, int a6);
+extern void cNetNPCMsgs_SendMessage(void* owner, int id, int kind, int arg, int a4, int a5, int a6);
 #endif /* merge_units */
 #define cNetNPCMsgs_SendMessage(a0, a1, a2, a3, a4, a5, a6) (cNetNPCMsgs_SendMessage((void *)(a0), (a1), (a2), (a3), (a4), (a5), (a6))) /* merge_units */
 
 
-int cNetNPC_SendNewAwarenessOfPlayers(Controller2D* self) {
-    return cNetNPCMsgs_SendMessage(self->owner, 54, 8, 0, 0, 0, 0);
+void cNetNPC_SendNewAwarenessOfPlayers(Controller2D* self) {
+    cNetNPCMsgs_SendMessage(self->owner, 54, 8, 0, 0, 0, 0);
 }
 #undef cNetNPCMsgs_SendMessage /* merge_units */
 static inline void merge_flush_func_002D3CE0(void) {} /* merge_units */

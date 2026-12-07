@@ -122,14 +122,6 @@
       "D_004C1FC8"
     ]
   },
-  "SFOGame/Source/ai_12": {
-    "merge_data/d_0049C810": [
-      "@137"
-    ],
-    "merge_data/d_004D9890": [
-      "D_004D9890"
-    ]
-  },
   "SFOGame/Source/player_4": {
     "merge_data/d_0049CAE8": [
       "@192"
@@ -520,14 +512,6 @@
     ],
     "merge_data/d_004DCF50": [
       "D_004DCF50"
-    ]
-  },
-  "SFOGame/Source/tank": {
-    "merge_data/d_004A9540": [
-      "D_004A9540"
-    ],
-    "merge_data/d_004DCF70": [
-      "cNetCreateTankMsg_vtable"
     ]
   },
   "SFOGame/Source/GuiAgentLoad": {
@@ -1797,14 +1781,6 @@
       "D_004D9140"
     ]
   },
-  "SFOGame/Source/npc_5": {
-    "merge_data/d_0049B680": [
-      "@115"
-    ],
-    "merge_data/d_004D9340": [
-      "D_004D9340"
-    ]
-  },
   "SFOGame/Source/Generator_10": {
     "merge_data/d_004A4C88": [
       "D_004A4C88",
@@ -1866,17 +1842,6 @@
     ],
     "merge_data/d_004DDD40": [
       "D_004DDD40"
-    ]
-  },
-  "SFOGame/Source/ai_15": {
-    "merge_data/d_004DCC10": [
-      "D_004DCC10"
-    ],
-    "merge_data/d_004DCD10": [
-      "D_004DCD10"
-    ],
-    "merge_data/d_004DCD30": [
-      "D_004DCD30"
     ]
   },
   "SFOGame/Source/hotbox": {
@@ -3471,6 +3436,47 @@
     ],
     "merge_data/d_004A3CE8": [
       "@131"
+    ]
+  },
+  "SFOGame/Source/npc_3": {
+    "merge_data/d_0049B680": [
+      "@115"
+    ],
+    "merge_data/d_004D9340": [
+      "D_004D9340"
+    ]
+  },
+  "SFOGame/Source/tank": {
+    "merge_data/d_004A9540": [
+      "D_004A9540"
+    ],
+    "merge_data/d_004DCF70": [
+      "cNetCreateTankMsg_vtable"
+    ]
+  },
+  "SFOGame/Source/ai_3": {
+    "merge_data/d_0049C810": [
+      "@322"
+    ],
+    "merge_data/d_004D9890": [
+      "D_004D9890"
+    ],
+    "merge_data/d_004DCC10": [
+      "D_004DCC10"
+    ],
+    "merge_data/d_004DCD10": [
+      "D_004DCD10"
+    ],
+    "merge_data/d_004DCD30": [
+      "D_004DCD30"
+    ]
+  },
+  "SFOGame/Source/npc_5": {
+    "merge_data/d_004D9380": [
+      "D_004D9380"
+    ],
+    "merge_data/d_004DE110": [
+      "D_004DE110"
     ]
   }
 }

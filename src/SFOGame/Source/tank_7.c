@@ -301,7 +301,7 @@ static inline void merge_flush_func_00285D60(void) {} /* merge_units */
 #pragma cplusplus on
 struct T285EE0 { void* vt; char pad[0x5C]; int x60; void* p64; void* p68; void* p6C; };
 extern "C" {
-extern char cTank_vtable[];
+extern void* const cTank_vtable[];
 extern char g_TargetVisMgr[];
 void cTargetManager_RemoveGobj(void* mgr, int id);
 void* cGOBJ_dtor(void* p, short f);
@@ -317,7 +317,7 @@ static inline void Rel285EE0(void* p, int line)
 extern "C" T285EE0* cTank_dtor(T285EE0* self, short del)
 {
     if (self) {
-        self->vt = cTank_vtable;
+        self->vt = (void*)cTank_vtable;
         Rel285EE0(self->p64, 0x1DA);
         Rel285EE0(self->p68, 0x1DD);
         Rel285EE0(self->p6C, 0x1E0);
@@ -382,7 +382,7 @@ extern "C" Tank_60F0* cTank_ctor_cNIEventOBJP(Tank_60F0* o, int arg1)
     z[0] = 0;
     nGobjManager_GetNextId(id, 0xF9);
     cGOBJ_ctor(o, id, 0, z);
-    *(char**)o = cTank_vtable;
+    *(void* const**)o = cTank_vtable;
     o->f60 = arg1;
     o->f6C = 0;
     o->f68 = 0;
@@ -451,7 +451,7 @@ extern "C" Tank_6270* cTank_ctor_cNIEventOBJP_cObjectIdR(Tank_6270* o, int arg1,
     int z[1];
     z[0] = 0;
     cGOBJ_ctor(o, id, 0, z);
-    *(char**)o = cTank_vtable;
+    *(void* const**)o = cTank_vtable;
     o->f60 = arg1;
     o->f6C = 0;
     o->f68 = 0;

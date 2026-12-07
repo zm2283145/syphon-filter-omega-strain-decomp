@@ -314,11 +314,8 @@ typedef struct NotifyMsg {
 } NotifyMsg;
 
 extern int g_NetCreateTankMsgKey;
-extern int cNetCreateTankMsg_vtable;
-#if 0 /* merge_units */
-extern int D_004DCF10;
-#endif /* merge_units */
-#define D_004DCF10 (*(int*)&D_004DCF10) /* merge_units */
+extern void* const cNetCreateTankMsg_vtable[];
+extern char D_004DCF10[];
 
 
 #if 0 /* merge_units */
@@ -346,18 +343,17 @@ void cTank_NetCreate(Obj60* o) {
     int* idField;
     cMessage_ctor_cMessageNameR(&msg, &g_NetCreateTankMsgKey);
     idField = &msg.id;
-    msg.vtable = &cNetCreateTankMsg_vtable;
+    msg.vtable = (void*)cNetCreateTankMsg_vtable;
     *idField = -1;
     msg.sender = o;
     *idField = o->id;
     msg.kind = 4;
     msg.size = 0x40;
     QueueMessage_cMessageR_cSystemP_int(&msg, o->target, 0);
-    msg.vtable = &D_004DCF10;
+    msg.vtable = D_004DCF10;
     cMessage_dtor(&msg, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DCF10 /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */

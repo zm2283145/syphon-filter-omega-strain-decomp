@@ -101,10 +101,7 @@ static inline void merge_flush_func_00269120(void) {} /* merge_units */
 
 /* merge_units: begin func_00269130 */
 #pragma push /* merge_units */
-#if 0 /* merge_units */
 void Global_Randomize(void); /* gsynth: defined below */
-#endif /* merge_units */
-void Global_Randomize(); /* merge_units */
 
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -113,10 +110,7 @@ void Global_Randomize(); /* merge_units */
  */
 
 
-#if 0 /* merge_units */
-extern int Global_Randomize(void);
-#endif /* merge_units */
-void Global_Randomize(); /* merge_units */
+extern void Global_Randomize(void);
 
 
 

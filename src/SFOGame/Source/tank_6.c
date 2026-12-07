@@ -29,7 +29,7 @@ static inline void merge_flush_func_00283CA0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Msg { void* vtable; char pad[0x24]; int value; char pad2[4]; } Msg;
 extern char g_NetCreateTankMsgKey[];
-extern char cNetCreateTankMsg_vtable[];
+extern void* const cNetCreateTankMsg_vtable[];
 extern char D_004DCF10[];
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
 #if 0 /* merge_units */
@@ -48,7 +48,7 @@ void cNetCreateTankMsg_NetReceive(void* target)
 {
     Msg msg;
     cMessage_ctor_cMessageNameR(&msg, g_NetCreateTankMsgKey);
-    msg.vtable = cNetCreateTankMsg_vtable;
+    msg.vtable = (void*)cNetCreateTankMsg_vtable;
     msg.value = -1;
     cNetCreateTankMsg_UnpackAndProcess(&msg, target);
     msg.vtable = D_004DCF10;
@@ -67,7 +67,7 @@ static inline void merge_flush_func_00283DA0(void) {} /* merge_units */
 extern "C" {
 #include "net_local_id.h"
 }
-#include "tank_obj_init_vt.h"
+#include "tank_obj_init.h"
 extern "C" {
 void cTank_dtor();
 void cGOBJ_HandleMessage();

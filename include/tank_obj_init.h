@@ -12,7 +12,7 @@ struct TankObj {
 };
 extern "C" {
 extern char g_TargetVisMgr[];
-extern char cTank_vtable[];
+extern void* const cTank_vtable[]; /* defined by the cTank factory unit */
 void cTargetManager_AddGobj(void* list, int arg);
 void nGobjManager_AddGOBJ(TankObj* o);
 int cNetObj_AddSystem(int id, int owner, TankObj* o);
@@ -20,7 +20,7 @@ int cNetObj_AddSystem(int id, int owner, TankObj* o);
 static inline int TankObj_HostOk(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
 static inline void TankObj_Init(TankObj* o, int arg)
 {
-    *(char**)o = cTank_vtable;
+    *(void* const**)o = cTank_vtable;
     o->f60 = arg;
     o->f6C = 0;
     o->f68 = 0;

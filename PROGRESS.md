@@ -1,6 +1,23 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, Korean round 20)
+## Latest verified snapshot (2026-12-06, source merging batch rm9)
+
+Hand rework merged 10 more units (4,054 → 4,044):
+
+| Module | Units | Fix |
+|---|---|---|
+| NetNPC | 7 → 6 | Matching void declarations |
+| npc | 29 → 26 | Renamed a local `cNPC` struct that clashed with the shared header |
+| targetManager | 7 → 6 | Renamed a local `TargetSlot` |
+| tank | 11 → 10 | Retyped vtable/data externs as arrays |
+| ai | 16 → 15 | Renamed a local `cAI` |
+| hudTargets | 10 → 7 | Renamed `ListNode` to `HudListNode`, cleaned up externs, unified one prototype |
+
+The gameCamera merge was rolled back because its files appear in the Korean `region_hunks.json`.
+
+The US build is unchanged: SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all 14,348 functions match. PAL is at 14,342 / 14,342 and Korean at 14,301 / 14,342 (727 region-source). Neither region lost a carried-over match.
+
+## Previous verified snapshot (2026-12-06, Korean round 20)
 
 Korean matching (SCKA_200.32): two more functions match through region source,
 so 727 functions match by region source.

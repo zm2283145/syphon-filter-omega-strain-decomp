@@ -9,15 +9,15 @@
 #include "types.h"
 
 /* Doubly linked list node (next at +4, payload at +8). */
-typedef struct ListNode {
-    struct ListNode* prev;          /* 0x00 */
-    struct ListNode* next;          /* 0x04 */
+typedef struct HudListNode {
+    struct HudListNode* prev;          /* 0x00 */
+    struct HudListNode* next;          /* 0x04 */
     int value;                      /* 0x08 */
-} ListNode;
+} HudListNode;
 
 /* List iterator (one node pointer). */
 typedef struct ListPos {
-    ListNode* node;
+    HudListNode* node;
 } ListPos;
 
 /* 12-byte collection header (initialized by std_list_deleter_voidPtr_ctor_void). */

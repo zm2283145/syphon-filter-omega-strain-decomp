@@ -1,5 +1,34 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging with rework (rm9)
+
+Declaration-only rework merged 10 more units (4,054 → 4,044):
+
+| Module | Parts | Change |
+|---|---|---|
+| NetNPC | 7 → 6 | `SendMessage` and the stubs are now declared `void` everywhere |
+| npc | 29 → 26 | Renamed the local `cNPC` struct in npc_5/_24/_26, which clashed with `npc_types.h` |
+| targetManager | 7 → 6 | Renamed the local `TargetSlot` in targetManager_8 |
+| tank | 11 → 10 | Retyped the vtable/data externs as arrays (also in `include/tank_obj_init.h`) |
+| ai | 16 → 15 | Renamed the local `cAI` in ai_15 |
+| hudTargets | 10 → 7 | Renamed `ListNode` to `HudListNode`; replaced the corrupted extern declarations in hudTargets_7; one prototype for `cHudTargetManager_Remove` |
+
+Verification: the US SHA-256 is unchanged (`9924da91…dd31dc6`). PAL has 485 region-source functions and Korean 727, with 0 carried-over losses. All 375 files named in a `region_hunks.json` are byte-identical to HEAD.
+
+Rolled back: **gameCamera**. Both gameCamera_3 and the `anim_channel_*.h` headers are named in the Korean `region_hunks.json`, so gameCamera stays split.
+
+Deferred:
+
+| Module | Reason |
+|---|---|
+| GenInfoObject | Retyping `D_00583888` changes the code of `cGenInfoObject_Add` |
+| npc_16 / npc_3 | Use the return value of `cNPC_SetMoveMode`, which is defined as returning void |
+| hudTargets_4 / _10 | `cHudTargetInfo_Update` returns `unsigned char`, but the caller only matches with an `int` return |
+| gobj, materialProperties | Merging changes the code or its size |
+| scriptUtils_24 | Code layout differs |
+
+Evidence: `build/agents/copilot_source_merge_20261204_goal/rm9/`.
+
 ## Source merging with rework (rm8)
 
 Declaration-only rework merged 17 more units (4,071 → 4,054):

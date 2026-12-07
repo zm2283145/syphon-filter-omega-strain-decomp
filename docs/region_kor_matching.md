@@ -587,6 +587,26 @@ matches, but a data relocation target differs); `mismatch`.
     a different temporary-register assignment throughout). `cSubtitleFont_GetBounds` and the other text/font
     functions are Korean (DBCS) rewrites. The keyframe updates already had the `DataP` accessor tried (kf1).
 
+* **Round 23 (copilot-kor-7): three functions credited without new region source.**
+  * **`_copyRefImage` and `_copyAddRefImage` (hasm/1056C8).** splat had emitted `_copyRefImage` as data words, so
+    its `lui`/`addiu` of the 0xFF00FF clamp constant `D_00106460` carried the US absolute address. It is now written
+    as instructions with `%hi`/`%lo` relocations (same US bytes). The Korean copy at 0x00106408 matches, with the
+    constant 0x10 lower like the rest of the unit. `_copyAddRefImage` (0x001063A8) loads the same constant; it was
+    dangling (it pointed into a function with no Korean address) and is matched now.
+  * **`PtrVector_Erase_32DA80`.** Unchanged code, but four identical Korean copies made it ambiguous, and the
+    window search failed because a tiny shared neighbour (`gsmCreate`) sits elsewhere. It is pinned in
+    `config/SCKA_200.32/region_symbols.txt` to 0x00335380: the copy between String_Compare_32D950 (0x003350D0) and
+    Vector_Insert_32DBA0 (0x00335490), which ends where Vector_Insert starts. The pin is verified like any other
+    candidate.
+  * **Near misses, three more tries each, still open.**
+    * `GuiMissionList_UpdateSelectList` (4 words): tried an insert-position local, store order, an aggregate or
+      helper initialiser for `it`, and a reference local `It*& data`. Swapping the `idx`/`fl` stores only rotates
+      which field address takes s0; `&list.data` stays in s1.
+    * `cHotbox_HandleEnter` (7 words): tried a pointer accessor, a reference local and a plain `.data` for case 1,
+      an inline message initialiser, a count accessor, field store order, and the order of the `var_s4`/`var_s5`
+      initialisations. Korean hoists the data address last; ours hoists it first.
+  * `GuiSlideShow_onWake` is a Korean rewrite (0x238 vs 0x184 bytes).
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop

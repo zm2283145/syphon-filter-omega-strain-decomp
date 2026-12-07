@@ -3271,6 +3271,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "PtrVector_Erase_32DA80",
+   "symbol": "PtrVector_Erase_32DA80",
+   "unit": "main/GuiKeyboard/GuiKeyboard_2",
+   "region_address": "0x00335380",
+   "us_address": "0x0032DA80",
+   "size": 272,
+   "carry_status": "absent"
+  },
+  {
    "name": "Vector_Insert_32DBA0",
    "symbol": "Vector_Insert_32DBA0",
    "unit": "main/GuiKeyboard/GuiKeyboard_2",
@@ -8025,6 +8034,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 733,
- "bytes": 510920
+ "count": 734,
+ "bytes": 511192
 }

@@ -978,24 +978,25 @@ endlabel _copyAddRefImage
 
 
 dlabel _copyRefImage
-    .word 0x240C0018
-    .word 0x3C0A0010
-    .word 0x254A6460
-    .word 0x794B0000
-    .word 0x78A80000
-    .word 0x218CFFFF
-    .word 0x710B41E8
-    .word 0x78A90010
-    .word 0x710041C8
-    .word 0x712B49E8
-    .word 0x24A50020
-    .word 0x712049C8
-    .word 0x24840010
-    .word 0x712856C8
-    .word 0x1580FFF5
-    .word 0x7C8AFFF0
-    .word 0x00000000
-    .word 0x00000000
+    addiu      $t4, $zero, 0x18
+    lui        $t2, %hi(D_00106460)
+    addiu      $t2, $t2, %lo(D_00106460)
+    lq         $t3, 0x0($t2)
+  .L00106428:
+    lq         $t0, 0x0($a1)
+    addi       $t4, $t4, -0x1 /* handwritten instruction */
+    pminh      $t0, $t0, $t3
+    lq         $t1, 0x10($a1)
+    pmaxh      $t0, $t0, $zero
+    pminh      $t1, $t1, $t3
+    addiu      $a1, $a1, 0x20
+    pmaxh      $t1, $t1, $zero
+    addiu      $a0, $a0, 0x10
+    ppacb      $t2, $t1, $t0
+    bnez       $t4, .L00106428
+    sq         $t2, -0x10($a0)
+    nop
+    nop
 
 
 dlabel D_00106460

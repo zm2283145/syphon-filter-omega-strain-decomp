@@ -1,6 +1,27 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, merge-tool batch tm13)
+## Latest verified snapshot (2026-12-07, Korean round 23)
+
+Korean matching (SCKA_200.32): three more functions are credited
+(14,311 / 14,342).
+- `_copyRefImage` (handwritten asm) was emitted as raw `.word`s with
+  the absolute address of its constant baked in. It is now written as
+  instructions with `%hi`/`%lo` relocations; the US bytes are identical.
+  Korean has the same code with the constant 0x10 lower, so it now
+  matches, and `_copyAddRefImage` (which loads the same constant) is no
+  longer dangling.
+- `PtrVector_Erase_32DA80` is the US code byte for byte, but Korean has
+  four identical copies. It is pinned in region_symbols.txt to the copy
+  between its unit neighbours.
+- The Korean region_hunks.json is regenerated against 226090af.
+
+Korean: 14,311 / 14,342 functions, 3,626,688 / 3,659,108 code bytes (99.11%).
+PAL is unchanged at 14,342 / 14,342 (485 region-source). The US build is
+unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+No carried-over match was lost in either region.
+
+## Previous verified snapshot (2026-12-07, merge-tool batch tm13)
 
 Tool-level merging took 3,746 -> 3,696 units (-50).
 - `tools/merge_units.py` now handles parts that declare the same function or

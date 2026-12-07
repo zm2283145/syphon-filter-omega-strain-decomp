@@ -1,5 +1,17 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Naming round 14
+
+Seven names applied (list and evidence in PROGRESS.md and the evidence
+folder). New rule: a name that should survive the regeneration of the
+region symbol maps needs a `config/symbol_addrs.txt` entry. Round 14 added
+entries for its own names and for round 13's two names. The US objdiff now
+reports `_copyRefImage` at 99.92%: Korean round 23 emits %hi/%lo relocations
+there, and the retail target object has raw words. This is cosmetic because
+the SHA matches. A clean fix is to have the target split emit the same
+relocations. All agents stopped after this round at the user's request.
+Evidence: `build/agents/copilot_source_merge_20261204_goal/nm14/`.
+
 ## Merge-tool batch tm13
 
 3,746 -> 3,696 units. `merge_units.py` resolves conflicting declarations

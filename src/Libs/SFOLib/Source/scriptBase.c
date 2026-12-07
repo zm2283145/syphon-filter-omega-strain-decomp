@@ -514,7 +514,7 @@ struct Obj3D6580 {
 
 extern "C" {
 void* opNewArray(unsigned int size, int pool, char* file, int line);
-void func_003D6680(void* allocation, int pool, int flags, char* file, int line);
+void opDelete_intP_int_bool_charP_etc(void* allocation, int pool, int flags, char* file, int line);
 }
 
 extern "C" void ScriptFileBuff_put(Obj3D6580* o, int x)
@@ -528,7 +528,7 @@ extern "C" void ScriptFileBuff_put(Obj3D6580* o, int x)
         }
         o->v.end = p + (o->v.end - o->v.data);
         if (o->v.data) {
-            func_003D6680(o->v.data, 0, 1, D_004BD418, 0xD3);
+            opDelete_intP_int_bool_charP_etc(o->v.data, 0, 1, D_004BD418, 0xD3);
         }
         o->v.data = p;
     }
@@ -542,16 +542,16 @@ static inline void merge_flush_func_003D6580(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D6580 */
 
-/* merge_units: begin func_003D6680 */
+/* merge_units: begin opDelete_intP_int_bool_charP_etc */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "guarded_release.h"
 
 /* Free an allocation under the allocator guard. */
-DEFINE_GUARDED_RELEASE(func_003D6680)
+DEFINE_GUARDED_RELEASE(opDelete_intP_int_bool_charP_etc)
 static inline void merge_flush_func_003D6680(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003D6680 */
+/* merge_units: end opDelete_intP_int_bool_charP_etc */
 
 /* merge_units: begin func_003D6730 */
 #pragma push /* merge_units */

@@ -237,7 +237,7 @@ void* details_compressed_pair_imp_cAllocator_node_compressed_pair_number_second_
     return self + 4;
 }
 
-List* func_002CDED0(List* l) {
+List* std_list_deleter_voidPtr_ctor_void_2(List* l) {
     l->count = 0;
     l->first = l->last = &l->first;
     return l;

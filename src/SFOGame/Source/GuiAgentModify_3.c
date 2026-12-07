@@ -29,17 +29,17 @@ static inline void merge_flush_func_00344B90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiSaveAgentWidget_dtor_3 */
 
-/* merge_units: begin func_00344BF0 */
+/* merge_units: begin std_vector_charPtr_dtor_void_4 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Destroy a buffer holder: free its buffer, optionally delete. */
-DEFINE_BUF_HOLDER_DTOR(func_00344BF0)
+DEFINE_BUF_HOLDER_DTOR(std_vector_charPtr_dtor_void_4)
 static inline void merge_flush_func_00344BF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00344BF0 */
+/* merge_units: end std_vector_charPtr_dtor_void_4 */
 
-/* merge_units: begin func_00344CE0 */
+/* merge_units: begin std_vector_charPtr_ctor_void_4 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -48,7 +48,7 @@ static inline void merge_flush_func_00344BF0(void) {} /* merge_units */
  */
 
 
-Rel* func_00344CE0(Rel* r) {
+Rel* std_vector_charPtr_ctor_void_4(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -56,7 +56,7 @@ Rel* func_00344CE0(Rel* r) {
 }
 static inline void merge_flush_func_00344CE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00344CE0 */
+/* merge_units: end std_vector_charPtr_ctor_void_4 */
 
 /* merge_units: begin cArray_cSkeletonBBoxContributionPtr_dtor_4 */
 #pragma push /* merge_units */

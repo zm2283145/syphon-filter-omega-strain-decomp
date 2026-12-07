@@ -29,7 +29,7 @@ static inline void merge_flush_func_00424D70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_vector_imp_int_1_dtor_424D70 */
 
-/* merge_units: begin func_00424E60 */
+/* merge_units: begin std_vector_int_ctor_void_2 */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
@@ -38,7 +38,7 @@ static inline void merge_flush_func_00424D70(void) {} /* merge_units */
  */
 
 
-Rel* func_00424E60(Rel* r) {
+Rel* std_vector_int_ctor_void_2(Rel* r) {
     r->a = 0;
     r->b = 0;
     r->c = 0;
@@ -46,7 +46,7 @@ Rel* func_00424E60(Rel* r) {
 }
 static inline void merge_flush_func_00424E60(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_00424E60 */
+/* merge_units: end std_vector_int_ctor_void_2 */
 
 /* merge_units: begin func_00424E80 */
 #pragma push /* merge_units */

@@ -9,7 +9,7 @@ extern signed char D_004EA0C8;
 extern char* g_LosCheckService;
 extern void std_vector_cVector_ctor(void* p);
 extern void std_vector_cVector_reserve(void* p, int n);
-extern void func_0025DBA0(void* p);
+extern void std_vector_cAreaEffectPtr_ctor(void* p);
 extern void PtrVec_Reserve_Thunk_25DB90(void* p, int n);
 extern int cArrayCapacity_Int(int* n);
 extern int cScriptBase_registerGlobalVar();
@@ -31,7 +31,7 @@ void StaticInit_grenade(void)
         int n[1];
         Obj_4D0190* o = (Obj_4D0190*)D_004F8040;
         n[0] = 0x80;
-        func_0025DBA0(o);
+        std_vector_cAreaEffectPtr_ctor(o);
         PtrVec_Reserve_Thunk_25DB90(o, cArrayCapacity_Int(n));
         o->ready = 0;
         __register_global_object(o, cLList_cAreaEffectPtr_dtor, D_004F8030);

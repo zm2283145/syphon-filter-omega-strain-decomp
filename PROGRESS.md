@@ -1,6 +1,32 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, Korean round 23)
+## Latest verified snapshot (2026-12-07, naming round 14)
+
+Seven more `func_` names recovered (3 high, 4 medium confidence):
+`std_vector_cAreaEffectPtr_ctor` (0x0025DBA0),
+`std_vector_int_ctor_void_2` (0x00424E60),
+`std_vector_charPtr_ctor_void_4` (0x00344CE0),
+`std_vector_charPtr_dtor_void_4` (0x00344BF0),
+`opDelete_intP_int_bool_charP_etc` (0x003D6680),
+`std_list_deleter_voidPtr_ctor_void_2` (0x002CDED0) and
+`std_list_deleter_voidPtr_ctor_void_3` (0x0026A0F0).
+- `config/symbol_addrs.txt` now has entries for these seven and for the
+  two round 13 names (0x0017CA90, 0x001AE0B0). Without them the region
+  symbol maps fell back to `func_` names on regeneration.
+- The one Korean region_hunks.json hunk quoting `func_0025DBA0` is
+  renamed with it.
+
+The US objdiff report shows 14,347 / 14,348. The one partial function is
+`_copyRefImage` (99.92%) from Korean round 23, a relocation-only
+difference. The retail target object has the code as raw words without
+`%hi`/`%lo` relocations. The bytes and the SHA are identical.
+
+US: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+PAL 14,342 / 14,342 (485 region-source); Korean 14,311 / 14,342 (734).
+No carried-over match was lost.
+
+## Previous verified snapshot (2026-12-07, Korean round 23)
 
 Korean matching (SCKA_200.32): three more functions are credited
 (14,311 / 14,342).

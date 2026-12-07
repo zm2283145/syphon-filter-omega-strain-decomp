@@ -101,7 +101,7 @@ void* func_0026A0E0(char* self) {
     return self + 4;
 }
 
-List* func_0026A0F0(List* l) {
+List* std_list_deleter_voidPtr_ctor_void_3(List* l) {
     l->count = 0;
     l->first = l->last = &l->first;
     return l;

@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/shadows: 6 files, 003D57A0-003D5AA0
+ * Libs/SFOLib/Source/shadows: 7 files, 003D57A0-003D5B90
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -93,15 +93,18 @@ extern void cShadowMan_tShadow_dtor(void);
 #endif /* merge_units */
 void* cShadowMan_tShadow_dtor(void* self, short deleteFlag); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cShadowMan_tReceiver_dtor(void);
 #endif /* merge_units */
 void* cShadowMan_tReceiver_dtor(void* self, short deleteFlag); /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cShadowMan_tCaster_dtor(void);
 #endif /* merge_units */
 void* cShadowMan_tCaster_dtor(void* self, short deleteFlag); /* merge_units */
+
 
 extern void __destroy_array(void* arr, void* dtor, int size, int n);
 extern void operator_delete(void* p);
@@ -131,10 +134,12 @@ extern "C" {
 void __destroy_array(void* p, void* dtor, int size, int n);
 #endif /* merge_units */
 #define __destroy_array(a0, a1, a2, a3) (__destroy_array((a0), (a1), (a2), (a3))) /* merge_units */
+
 #if 0 /* merge_units */
 void cShadowMan_tSource_dtor(void);
 #endif /* merge_units */
 void* cShadowMan_tSource_dtor(void* self, short deleteFlag); /* merge_units */
+
 void operator_delete(void* p); }
 extern "C" void* cShadowMan_tCaster_dtor(void* self, short deleteFlag)
 {
@@ -180,3 +185,27 @@ DEFINE_TRIVIAL_DTOR(cShadowMan_tShadow_dtor)
 static inline void merge_flush_func_003D5B40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D5B40 */
+
+/* merge_units: begin scriptBase_3D5B90 */
+#pragma push /* merge_units */
+typedef struct Obj003D5B90 { char pad[0x1175C]; char tail[1]; } Obj003D5B90;
+extern void __construct_array(void* arr, void* ctor, void* dtor, int size, int count);
+extern void cShadowMan_tCaster_ctor(void);
+extern void* cShadowMan_tCaster_dtor(void* self, short deleteFlag);
+extern void cShadowMan_tReceiver_ctor(void);
+extern void* cShadowMan_tReceiver_dtor(void* self, short deleteFlag);
+extern void cShadowMan_tShadow_ctor(void);
+extern void* cShadowMan_tShadow_dtor(void* self, short deleteFlag);
+extern void std_list_deleter_int_ctor(void* p);
+/* Constructor: build the three member arrays and the trailing member. */
+Obj003D5B90* cShadowMan_ctor(Obj003D5B90* obj)
+{
+    __construct_array(obj->pad + 0x10, (void*)cShadowMan_tCaster_ctor, (void*)cShadowMan_tCaster_dtor, 0x130, 4);
+    __construct_array(obj->pad + 0x4D0, (void*)cShadowMan_tReceiver_ctor, (void*)cShadowMan_tReceiver_dtor, 0x80, 0x200);
+    __construct_array(obj->pad + 0x10540, (void*)cShadowMan_tShadow_ctor, (void*)cShadowMan_tShadow_dtor, 0xC0, 0x18);
+    std_list_deleter_int_ctor(obj->tail);
+    return obj;
+}
+static inline void merge_flush_scriptBase_3D5B90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end scriptBase_3D5B90 */

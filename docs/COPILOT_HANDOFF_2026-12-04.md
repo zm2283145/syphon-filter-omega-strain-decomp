@@ -1,5 +1,31 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging with rework (rm11)
+
+Declaration-only rework merged 11 more units (4,033 → 4,022):
+- tank −3
+- character −2
+- hudTargets −1
+- main −1 (`main.cc` is now a whole file)
+- pickup_menu −1
+- GuiQuickChat −1
+- NetMsg −1
+- shadows −1
+
+Deferred:
+
+| Module | Reason |
+|---|---|
+| hud_netlobby | Merging changes the stack-slot order |
+| GenInfoObject | Conflicting declaration in a shared header that region files also use |
+| tank_11 | Calls `cTurret_Fire` with one argument |
+| shadows_2 | `BuildProjection` overloading error |
+| mp_videodec_2 | 16-argument `printf` shim |
+| guiTextArrayWidget, guiTextWidget, animtexman | Conflicting prototype families |
+| SDK/gcc library archives | `tu_ranges.txt` spans are guesses, so no evidence the parts came from one file |
+
+Verification: US SHA unchanged; PAL 485 and Korean 727 region-source functions, with 0 carried-over losses. Evidence: `build/agents/copilot_source_merge_20261204_goal/rm11/`.
+
 ## Naming round 12 (nm12)
 
 Round 12 named 23 functions: 1 in the US build (`func_0025C650` → `cGrenade_RenderArc`) and 22 PAL-only `func_pal_*` functions. The full list is in `build/agents/copilot_source_merge_20261204_goal/nm12/names/`.

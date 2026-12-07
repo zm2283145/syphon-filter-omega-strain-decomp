@@ -1,17 +1,148 @@
 /*
- * SFOGame/Source/hudTargets: 14 files, 00274A60-00274C20
+ * SFOGame/Source/hudTargets: 16 files, 00274750-00274A60
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_00274A60 */
+/* merge_units: begin func_00274750 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
+#include "alloc_guard.h"
+
+extern "C" {
+void* cMemMan_Allocate(int, int, char*, int);
+int cInterfaceModel_CreateInstance(int);
+void cIE_GOBJ_ctor(void*, int, void*);
+void cInterfaceElement_SetFilterColor(int, void*);
+extern char D_004A8F40[];
+extern char D_004A8F50[];
+extern char D_004A8F60[];
+extern char D_004DC810[];
+extern char D_004E0360[];
+extern int D_004FFD50;
+extern int D_004FFD58;
+extern int D_004FFD60;
+extern int D_004FFD68;
+extern int D_004FFD70;
+extern int D_004FFD78;
+extern char g_IdentityMatrix[];
+}
+
+#define S4(n) virtual void s##n##a(); virtual void s##n##b(); virtual void s##n##c(); virtual void s##n##d();
+struct Icon274750 {
+    S4(0) S4(1) S4(2) S4(3) S4(4) S4(5) S4(6) S4(7)
+    virtual void s32(); virtual void s33();
+    virtual void SetProp(void*, int);
+};
+
+struct Marker274750 {
+    int pad0;
+    Icon274750* icon;
+    void* label;
+    signed char big;
+    int type;
+};
+
+extern "C" void cHudTargetInfo_SetModel(Marker274750* m, signed char big)
+{
+    int s1;
+    void* o;
+    int id;
+    unsigned char f;
+
+    m->big = big;
+    f = 1;
+    if (!(m->type == 1 || m->type == 2))
+        f = 0;
+    id = f ? D_004FFD78 : (big ? D_004FFD68 : D_004FFD70);
+    s1 = cInterfaceModel_CreateInstance(id);
+    {
+        AllocGuard g;
+        o = cMemMan_Allocate(0, 0x90, D_004A8F60, 0xE9);
+    }
+    if (o) {
+        cIE_GOBJ_ctor(o, s1, m);
+        *(char**)o = D_004E0360;
+    }
+    m->label = o;
+    cInterfaceElement_SetFilterColor(s1, big ? D_004A8F50 : D_004A8F40);
+    f = 1;
+    if (!(m->type == 1 || m->type == 2))
+        f = 0;
+    id = f ? D_004FFD60 : (big ? D_004FFD50 : D_004FFD58);
+    {
+        AllocGuard g;
+        o = cMemMan_Allocate(0, 0x90, D_004A8F60, 0xF3);
+    }
+    if (o) {
+        cIE_GOBJ_ctor(o, cInterfaceModel_CreateInstance(id), m);
+        *(char**)o = D_004DC810;
+    }
+    m->icon = (Icon274750*)o;
+    m->icon->SetProp(g_IdentityMatrix, 0);
+}
+static inline void merge_flush_func_00274750(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00274750 */
+
+/* merge_units: begin func_002749B0 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+int nGlobalization_GetString_charP(signed char *);                           
+signed char *std_basic_string_char_char_traits_char_c_str(int);                             
+#if 0 /* merge_units */
+int cHudTargetInfo_GetObjectiveString(int);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct W274A60; /* merge_units */
+#pragma pop /* merge_units */
+int cHudTargetInfo_GetObjectiveString(struct W274A60* w); /* merge_units */
+#define cHudTargetInfo_GetObjectiveString(a0) (cHudTargetInfo_GetObjectiveString((void *)(a0))) /* merge_units */
+                                
+int sprintf(int, int *, int, int);                      
+
+int cHudTargetInfo_GetObjectiveLocationString(int arg0, int arg1) {
+    int temp_v0;
+    int var_a3;
+    signed char *temp_v0_2;
+
+    if (arg1 == 0) {
+        return 0;
+    }
+    temp_v0 = cHudTargetInfo_GetObjectiveString(arg0);
+    if (temp_v0 == 0) {
+        return 0;
+    }
+    temp_v0_2 = std_basic_string_char_char_traits_char_c_str(arg0 + 0x28);
+    var_a3 = 0;
+    if ((temp_v0_2 != NULL) && (*temp_v0_2 != 0)) {
+        var_a3 = nGlobalization_GetString_charP(temp_v0_2);
+    }
+    if (var_a3 != 0) {
+        sprintf(arg1, ((int*)"%s %s"), temp_v0, var_a3);
+        return arg1;
+    }
+    return temp_v0;
+}
+#undef cHudTargetInfo_GetObjectiveString /* merge_units */
+static inline void merge_flush_func_002749B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002749B0 */
+
+/* merge_units: begin func_00274A60 */
+#pragma push /* merge_units */
+#pragma cplusplus on
 struct O274A60 { char p[0xC]; int id; char pad[0x6C - 0x10]; int f6C; };
 struct H274A60 { int type; O274A60* p; int id; };
 struct W274A60 { char pad[0x10]; H274A60 h; char str[4]; };
+#if 0 /* merge_units */
 extern "C" int std_basic_string_char_char_traits_char_c_str(void*);
+#endif /* merge_units */
+#define std_basic_string_char_char_traits_char_c_str(a0) ((int)std_basic_string_char_char_traits_char_c_str((int)(a0))) /* merge_units */
+
 static inline O274A60* Get274A60(H274A60* h) {
     bool isNull;
     bool ok;
@@ -38,6 +169,7 @@ extern "C" int cHudTargetInfo_GetObjectiveString(W274A60* w)
     }
     return 0;
 }
+#undef std_basic_string_char_char_traits_char_c_str /* merge_units */
 static inline void merge_flush_func_00274A60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00274A60 */
@@ -83,6 +215,7 @@ extern E2GObj* cGOBJ_SOBJ_convert(int);
 void* cGOBJ_SOBJ_convert(int); /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((E2GObj *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
 
+
 extern unsigned char g_IsMultiplayer;
 extern char D_0052ACF8[];
 extern void cMessage_getSOBJClassId();
@@ -90,6 +223,7 @@ extern void cMessage_getSOBJClassId();
 extern void cNetRemoveHudObjectiveMsg_dtor();
 #endif /* merge_units */
 void* cNetRemoveHudObjectiveMsg_dtor(void* self, short deleteFlag); /* merge_units */
+
 
 extern void cNetRemoveHudObjectiveMsg_Clone();
 extern void cNetRemoveHudObjectiveMsg_Pack();
@@ -101,11 +235,13 @@ extern void cMessage_ctor_cMessageNameR(E2HudMsg*, void*);
 int cMessage_ctor_cMessageNameR(char**, char*); /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int, E2HudMsg*, int, int);
 #endif /* merge_units */
 int cNetObj_SendMessage_int_cMessageR_int_int(int, char**, int, int); /* merge_units */
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) ((void)cNetObj_SendMessage_int_cMessageR_int_int((a0), (char * *)(a1), (a2), (a3))) /* merge_units */
+
 
 extern void* cMessage_dtor(void*, short);
 extern int cHudTargetManager_Remove(char*, int*, unsigned char);
@@ -162,10 +298,12 @@ extern GObjId_e1* cGOBJ_SOBJ_convert(int);
 #define cGOBJ_SOBJ_convert(a0) ((GObjId_e1 *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(HudObjMsg_e1* msg, void* name);
 #endif /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) ((void)cMessage_ctor_cMessageNameR((char * *)(a0), (char *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -174,10 +312,12 @@ extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, HudObjMsg_e1* 
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) ((void)cNetObj_SendMessage_int_cMessageR_int_int((a0), (char * *)(a1), (a2), (a3))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* msg, short flags);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 int Game_RemoveHudObjective(int* args)
@@ -223,10 +363,12 @@ extern void cMessage_ctor_cMessageNameR(HudObjMsg_274D40* m, void* type);
 
 
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -237,13 +379,19 @@ extern void cNetObj_SendMessage_int_cMessageR_int_int(int, HudObjMsg_274D40*, in
 
 
 
+
+#if 0 /* merge_units */
 extern char* nGlobalization_GetString_charP(char*);
+#endif /* merge_units */
+#define nGlobalization_GetString_charP(a0) ((char *)nGlobalization_GetString_charP((signed char *)(a0))) /* merge_units */
+
 extern int nGlobalization_GetStringIndex(const char*);
 extern void printf(char*);
 #if 0 /* merge_units */
 extern HudObjGObj_274D40* cGOBJ_SOBJ_convert(int);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((HudObjGObj_274D40 *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 
 
@@ -289,6 +437,7 @@ extern "C" int Game_AddHudObjective3(int* args)
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cMessage_dtor /* merge_units */
 #undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */
+#undef nGlobalization_GetString_charP /* merge_units */
 #undef cGOBJ_SOBJ_convert /* merge_units */
 static inline void merge_flush_func_00274D40(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -296,6 +445,7 @@ static inline void merge_flush_func_00274D40(void) {} /* merge_units */
 
 /* merge_units: begin func_00274EC0 */
 #pragma push /* merge_units */
+#define nGlobalization_GetString_charP(a0) ((char *)nGlobalization_GetString_charP((signed char *)(a0))) /* merge_units */
 #pragma opt_propagation off
 #pragma cplusplus on
 typedef struct HudObjMsg_274EC0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_274EC0;
@@ -309,10 +459,12 @@ extern void cMessage_ctor_cMessageNameR(HudObjMsg_274EC0* m, void* type);
 
 
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
+
 
 
 
@@ -323,10 +475,12 @@ extern void cNetObj_SendMessage_int_cMessageR_int_int(int, HudObjMsg_274EC0*, in
 
 
 
+
 #if 0 /* merge_units */
 extern HudObjGObj_274EC0* cGOBJ_SOBJ_convert(int);
 #endif /* merge_units */
 #define cGOBJ_SOBJ_convert(a0) ((HudObjGObj_274EC0 *)cGOBJ_SOBJ_convert((a0))) /* merge_units */
+
 
 
 
@@ -366,6 +520,7 @@ extern "C" int Game_AddHudObjective2(int* args)
     }
     return 0;
 }
+#undef nGlobalization_GetString_charP /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cMessage_dtor /* merge_units */
 #undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */
@@ -376,8 +531,6 @@ static inline void merge_flush_func_00274EC0(void) {} /* merge_units */
 
 /* merge_units: begin func_00275030 */
 #pragma push /* merge_units */
-#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
-#define NULL 0
 #pragma mpwc_relax on
 int cMessage_ctor_cMessageNameR(char **, char *);                       
 int cHudTargetManager_Remove(char*, int*, unsigned char);
@@ -390,6 +543,7 @@ extern char D_0052ACF8;
 #endif /* merge_units */
 extern char D_0052ACF8 []; /* merge_units */
 #define D_0052ACF8 (*(char*)&D_0052ACF8) /* merge_units */
+
 
 
 
@@ -416,6 +570,7 @@ static inline void merge_flush_func_00275030(void) {} /* merge_units */
 
 /* merge_units: begin func_002750E0 */
 #pragma push /* merge_units */
+#define nGlobalization_GetString_charP(a0) ((char *)nGlobalization_GetString_charP((signed char *)(a0))) /* merge_units */
 #pragma cplusplus on
 typedef struct HudObjMsg_2750E0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } HudObjMsg_2750E0;
 typedef struct HudObjGObj_2750E0 { char pad[0xC]; int marker; } HudObjGObj_2750E0;
@@ -428,6 +583,7 @@ extern void cMessage_ctor_cMessageNameR(HudObjMsg_2750E0* m, void* type);
 
 
 
+
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void* m, short f);
 #endif /* merge_units */
@@ -435,10 +591,12 @@ extern void* cMessage_dtor(void* m, short f);
 
 
 
+
 #if 0 /* merge_units */
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int, HudObjMsg_2750E0*, int, int);
 #endif /* merge_units */
 #define cNetObj_SendMessage_int_cMessageR_int_int(a0, a1, a2, a3) ((void)cNetObj_SendMessage_int_cMessageR_int_int((a0), (char * *)(a1), (a2), (a3))) /* merge_units */
+
 
 
 }
@@ -467,6 +625,7 @@ extern "C" void nHudTargets_AddHudObjective(HudObjGObj_2750E0* obj, char* a, cha
     }
     cHudTargetManager_AddObjective_cObjectIdR_charP_charP(g_Hud + 0x90, &obj->marker, text, b);
 }
+#undef nGlobalization_GetString_charP /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cMessage_dtor /* merge_units */
 #undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */

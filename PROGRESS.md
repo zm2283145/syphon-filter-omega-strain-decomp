@@ -1,6 +1,31 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, naming round 12)
+## Latest verified snapshot (2026-12-07, source merging batch rm11)
+
+Declaration-only source rework merged 11 more units, taking the tree from 4,033 to 4,022 units:
+
+| Module | Units removed |
+|---|---|
+| tank | 3 |
+| character | 2 |
+| hudTargets | 1 |
+| main | 1 (`main.cc` is now one whole file) |
+| pickup_menu | 1 |
+| GuiQuickChat | 1 |
+| NetMsg | 1 |
+| shadows | 1 |
+
+Still deferred:
+- **hud_netlobby:** merging changes the stack-slot order, and a reference/int mismatch remains.
+- **GenInfoObject:** its conflicting declaration is in a shared header that region files also use.
+- **tank_11:** it calls `cTurret_Fire` with one argument.
+- **shadows_2:** fails with "illegal function overloading" on `BuildProjection`.
+- **mp_videodec_2:** uses a 16-argument `printf` shim.
+- **SDK and gcc library archives:** their `tu_ranges.txt` spans are guesses, so there's no evidence their parts came from one file.
+
+US build unchanged: retail SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, 14,348/14,348 functions. PAL is 14,342/14,342 (485 region-source) and Korean is 14,301/14,342 (727 region-source). Neither region lost a carried-over match.
+
+## Previous verified snapshot (2026-12-07, naming round 12)
 
 23 more functions got evidence-backed names:
 - **US:** `func_0025C650` is now `cGrenade_RenderArc`.

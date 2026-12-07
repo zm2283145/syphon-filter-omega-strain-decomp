@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/NetMsg: 6 files, 002821A0-002822F0
+ * SFOGame/Source/NetMsg: 7 files, 002821A0-002825C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -44,6 +44,7 @@ int cNetMsg_Callback(int a0, int a1, int a2, struct Pk2822F0* arg); /* merge_uni
 #define cNetMsg_Callback(a0, a1, a2, a3) ((void)cNetMsg_Callback((int)(a0), (int)(a1), (int)(a2), (void *)(a3))) /* merge_units */
 
 
+
 NETREG_BEGIN(cPlaySoundMsg_InitNet_void_2, Proto_00282240)
 NETREG_FIELD(b, 2, 1)
 NETREG_FIELD(a, 2, 1)
@@ -70,6 +71,7 @@ Vec2822F0* cNetMsg_GetFuncList(void);
 #endif /* merge_units */
 int* cNetMsg_GetFuncList(void); /* merge_units */
 #define cNetMsg_GetFuncList() ((Vec2822F0 *)cNetMsg_GetFuncList()) /* merge_units */
+
 
 
 }
@@ -112,7 +114,9 @@ extern "C" {
 #if 0 /* merge_units */
 extern int D_005061C8;
 #endif /* merge_units */
+extern char D_005061C8 []; /* merge_units */
 #define D_005061C8 (*(int*)&D_005061C8) /* merge_units */
+
 
 void Event_PackHeader(Msg2823E0* e, int a1, int* type, int a3, int a4, unsigned int size, void* buf);
 void printf(char* format, ...);
@@ -167,6 +171,7 @@ extern PtrVec* cNetMsg_GetFuncList(void);
 
 
 
+
 /* Appends a value to the list from cNetMsg_GetFuncList and hands out the next id from D_005061D8. */
 int cNetMsg_RegisterMsg(int value, int* outId) {
     int tmp;
@@ -196,13 +201,13 @@ extern signed char D_005061E0;
 extern int D_005061E8;
 extern int D_00506200;
 extern signed char D_0050620C;
-extern int cArray_void_cSystem_dtor;
+extern void* cArray_void_cSystem_dtor(void*, short);
 
 int *cNetMsg_GetFuncList(void) {
     if (D_005061E0 == 0) {
         std_vector_void_cSystem_ctor(&D_00506200);
         D_0050620C = 1;
-        __register_global_object(&D_00506200, &cArray_void_cSystem_dtor, &D_005061E8);
+        __register_global_object(&D_00506200, (int *)&cArray_void_cSystem_dtor, &D_005061E8);
         D_005061E0 = 1;
     }
     return &D_00506200;
@@ -210,3 +215,14 @@ int *cNetMsg_GetFuncList(void) {
 static inline void merge_flush_tank_282550(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end tank_282550 */
+
+/* merge_units: begin tank_2825C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "nested_null_dtor.h"
+
+/* Deleting destructor around an out-of-line base destructor. */
+DEFINE_NESTED_NULL_DTOR2(cArray_void_cSystem_dtor, std_vector_imp_void_cSystem_1_dtor)
+static inline void merge_flush_tank_2825C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end tank_2825C0 */

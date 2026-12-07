@@ -86,15 +86,6 @@
       "@64"
     ]
   },
-  "SFOGame/Source/main": {
-    "merge_data/d_0049AD80": [
-      "D_0049AD80"
-    ],
-    "merge_data/d_0049ADA0": [
-      "@187",
-      "@188"
-    ]
-  },
   "SFOGame/Source/npc_19": {
     "merge_data/d_0049C050": [
       "D_0049C050",
@@ -2628,17 +2619,6 @@
       "@349"
     ]
   },
-  "Libs/SFOLib/Source/character": {
-    "merge_data/d_004BDA80": [
-      "D_004BDA80"
-    ],
-    "merge_data/d_004BDBC8": [
-      "D_004BDBC8"
-    ],
-    "merge_data/d_004BDDD8": [
-      "D_004BDDD8"
-    ]
-  },
   "Libs/SFOLib/Source/guiWidget_2": {
     "merge_data/d_004BF3E0": [
       "D_004BF3E0",
@@ -3516,6 +3496,34 @@
     ],
     "merge_data/d_004C01A0": [
       "@835"
+    ]
+  },
+  "Libs/SFOLib/Source/character": {
+    "merge_data/d_004BDA80": [
+      "D_004BDA80"
+    ],
+    "merge_data/d_004BDBC8": [
+      "D_004BDBC8"
+    ],
+    "merge_data/d_004BDDD8": [
+      "D_004BDDD8"
+    ]
+  },
+  "SFOGame/Source/hudTargets_2": {
+    "merge_data/d_004A8F78": [
+      "@120"
+    ],
+    "merge_data/d_004DE650": [
+      "D_004DE650"
+    ]
+  },
+  "SFOGame/Source/main": {
+    "merge_data/d_0049AD80": [
+      "D_0049AD80"
+    ],
+    "merge_data/d_0049ADA0": [
+      "@187",
+      "@188"
     ]
   }
 }

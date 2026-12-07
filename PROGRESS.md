@@ -1,6 +1,20 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, source merging batch rm9)
+## Latest verified snapshot (2026-12-06, merge-tool batch tm9)
+
+Fixes to `tools/merge_units.py` allowed 5 more units to merge, taking the tree from 4,044 to 4,039 units:
+- **humanIk:** 24 → 20. `_10`, `_37`, `_22` and `_48` folded into `_4`, `_6` and `_7`.
+- **humanAnimData:** 14 → 13. `_16` folded into `_10`.
+
+The tool fixes:
+- The per-unit type rename now skips asm function bodies, asm blocks, and assembler registers and mnemonics.
+- When an earlier block declares a function with a different return type, the tool keeps that block's own type (via a scoped cast macro).
+- The tool no longer converts arguments between int and float when prototypes conflict.
+- MW check compiles now stop after 3 errors.
+
+US build unchanged: retail SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, 14,348/14,348 functions. PAL is 14,342/14,342 (485 region-source) and Korean is 14,301/14,342 (727 region-source). Neither region lost a carried-over match.
+
+## Previous verified snapshot (2026-12-06, source merging batch rm9)
 
 Hand rework merged 10 more units (4,054 → 4,044):
 

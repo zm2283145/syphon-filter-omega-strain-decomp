@@ -357,15 +357,70 @@ def split_items(text):
     return items
 
 
+ASM_WORDS = ("asm", "__asm", "__asm__")
+# operands of Metrowerks asm statements that are registers, not C names: GPRs, FPRs,
+# VU0 float/integer registers (with a field suffix: vf0w), ACC/Q/P/I/R, $names
+ASM_REGISTER = re.compile(r"\$\w*|(?:vf|vi|f|\$f)\d+[xyzw]{0,4}|ACC|Q|P|I|R|zero|at|v[01]|a[0-3]"
+                          r"|t[0-9]|s[0-8]|k[01]|gp|sp|fp|ra")
+
+
 def rename_text(text, mapping):
-    """Replace identifiers outside strings, comments and #include lines."""
+    """Replace identifiers outside strings, comments and #include lines.
+
+    In a Metrowerks asm body (`asm { ... }`, `asm volatile { ... }`, an `asm` function's
+    body) only C operands are renamed: never an instruction mnemonic, a directive, a
+    field suffix (`vadd.xyz`), a relocation operator (`%hi`) or a register name, so a
+    renamed type or static `Q` leaves `vsqrt Q, vf3w` alone."""
     if not mapping:
         return text
     out = []
+    asm = 0         # brace depth inside an asm body (0: C)
+    pending = None  # after `asm`: "kw" (until `{` or `(`), "func" (an asm function, until its body)
+    start = True    # at the start of an asm statement (the next identifier is the mnemonic)
+    directive = False
+    prev = None     # the previous significant token
     for is_pp, frag in pp_lines(text):
         if is_pp and re.match(r"\s*#\s*include\b", frag):
             out.append(frag); continue
-        out.append("".join(mapping.get(v, v) if k == "id" else v for k, v, _, _ in tokens(frag)))
+        if is_pp:
+            out.append("".join(mapping.get(v, v) if k == "id" else v for k, v, _, _ in tokens(frag)))
+            continue
+        for k, v, _, _ in tokens(frag):
+            if k in ("ws", "cmt"):
+                if asm and k == "ws" and "\n" in v:
+                    start, directive = True, False
+                out.append(v); continue
+            if asm:
+                if v == "{":
+                    asm += 1
+                elif v == "}":
+                    asm -= 1
+                elif v == ";":
+                    start, directive = True, False
+                elif v == "." and start:
+                    directive = True
+                elif k == "id":
+                    first, start = start, False
+                    if first or directive or prev in (".", "%") or ASM_REGISTER.fullmatch(v):
+                        out.append(v); prev = v; continue
+                elif k != "op" or v != ":":
+                    start = False
+                else:
+                    start = True  # after a label
+            elif k == "id" and v in ASM_WORDS:
+                pending = "kw"
+            elif pending == "kw" and v == "{":
+                asm, start, directive, pending = 1, True, False, None
+            elif pending == "kw" and v == "(":
+                pending = None  # GCC asm("..." : operands): C expressions
+            elif pending == "kw" and v not in ("volatile", "__volatile__", "__volatile"):
+                pending = "func"
+            elif pending == "func" and v == "{":
+                asm, start, directive, pending = 1, True, False, None
+            elif pending == "func" and v == ";":
+                pending = None  # an asm function's declaration
+            out.append(mapping.get(v, v) if k == "id" else v)
+            prev = v
     return "".join(out)
 
 
@@ -604,6 +659,12 @@ def call_macro(name, mine, theirs, c_mode=False, structs=False):
     if not loose and any(ta != tb and ("&" in ta or "&" in tb) for ta, tb in zip(a[1], b[1])):
         return None  # a C++ reference parameter: a cast would not convert the argument
     args = [f"a{i}" for i in range(len(a[1]))]
+    floating = {"float", "double"}
+    if not loose and any(ta != tb and bool(set(ta) & floating) != bool(set(tb) & floating)
+                         and "*" not in ta and "*" not in tb for ta, tb in zip(a[1], b[1])):
+        # an integer argument converted to a float parameter (or back) changes its value
+        # and its register: the calls cannot compile as in the block's own file
+        return None
 
     def conv(tb):
         # A pointer to a builtin type is spelled the same in C and C++ (the
@@ -1039,6 +1100,8 @@ def pin_decl(it, p, pin, ci, cpp, in_c, types, done, tags=()):
     if ci < first and not done:
         text += ('extern "C" ' if cpp and not in_c else "") + c_text(vals) + f"; {TAG}\n"
     mac = call_macro(p[0], p[1], vals, not cpp)
+    if not mac and len(a[1]) == len(b[1]) and a[1] != b[1]:
+        return None  # the calls cannot keep the block's own argument conversions
     if mac:
         text += f"{mac} {TAG}\n"
     return text, bool(mac)
@@ -1270,11 +1333,20 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     keep = False
                     if p:
                         block_plain.add(p[0])
-                elif p and (ci, p[0]) in kr and p[0] not in protos and p[0] not in macros:
+                elif p and (ci, p[0]) in kr and p[0] not in protos and p[0] not in macros \
+                        and all(w in BUILTIN_TYPE_WORDS or w in types or not re.fullmatch(r"[A-Za-z_]\w*", w)
+                                for w in kr[(ci, p[0])].split()):
                     # a later C block defines the function with another prototype: declare it
-                    # without one here, so that the definition is compatible
+                    # without one here, so that the definition is compatible (its result
+                    # type must be in scope here)
                     ret = kr[(ci, p[0])]
                     block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{ret} {p[0]}(); {TAG}\n")
+                    own = split_proto(p[0], p[1])
+                    if own and own[0] not in (ret.split(), ["void"]) and ret != "void":
+                        # the block's calls keep their own result type (`*f(x)` loads
+                        # an int, not the definition's char)
+                        block.append(f"#define {p[0]}(...) (({' '.join(own[0])}){p[0]}(__VA_ARGS__)) {TAG}\n")
+                        undefs.append(p[0])
                     declared.add(p[0])
                     continue
                 elif p and (not cxx or in_c or '"C"' in [v for _, v in it.s]) and p[0] in upgrades \
@@ -1734,7 +1806,10 @@ class Checker:
         Path(src).write_text(text, newline="\n")
         obj = elf = script = None
         try:
-            obj, err = self.cm.compile_with(kind, Path(src), ["-Iinclude", "-Isrc"], self.dirs)
+            # Metrowerks: stop after a few errors so that the (tail-truncated) output keeps the
+            # first one, not a cascade (e.g. a whole block parsed as "unknown assembler instruction")
+            limit = ["-maxerrors", "3"] if kind in MW_KINDS else []
+            obj, err = self.cm.compile_with(kind, Path(src), limit + ["-Iinclude", "-Isrc"], self.dirs)
             if obj is None:
                 return "compile: " + first_error(err)
             start = self.segs[text_idx[0]][0] + BASE

@@ -1,5 +1,29 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Merge-tool fixes (tm9)
+
+Fixes to `tools/merge_units.py` merged 5 more units (4,044 → 4,039). The tool's documentation is in `docs/merge_units.md`.
+
+| Module | Units | Merged |
+|---|---|---|
+| humanIk | 24 → 20 | `_10`+`_37` and `_22`+`_48`+`_7`, folded into `_4`/`_6`/`_7` |
+| humanAnimData | 14 → 13 | `_16` into `_10` |
+
+Tool fixes:
+1. The per-unit type rename (`Q` → `Q_<ADDR>`, `cVector` → `cVector_<ADDR>`) now skips asm function bodies, `asm {}`/`__asm__()` blocks and assembler words such as registers and VU/COP2 mnemonics.
+2. **K&R return types.** If an earlier block declares `int *f()` and a later block defines `char *f()`, the earlier block keeps its own result type. This uses a scoped `#define f(...) ((int *)f(__VA_ARGS__))` that is `#undef`'d at the end of the block. Without it the call loaded a byte (`lb`) instead of a word (`lw`).
+3. Conflicting prototypes no longer convert arguments between int and float.
+4. MW check compiles stop after 3 errors, so the logs show the first real error.
+
+Still blocked in humanAnimData:
+- `_5/_6`, `_6/_7`, `_7/_10`: the code matches, but the merged file shares string literals across the former units. No `dont_reuse_strings` setting reproduced the original layout.
+- `_9/_63`, `_63/_5`: the stack-slot layout differs.
+- `_50/_8`: the code differs.
+
+The remaining humanIk blockers need the shared vector, quaternion and IK structs moved into one header.
+
+Verification: US SHA unchanged; PAL 485 and Korean 727 region-source functions, with 0 carried-over losses. Evidence: `build/agents/copilot_source_merge_20261204_goal/tm9/`.
+
 ## Source merging with rework (rm9)
 
 Declaration-only rework merged 10 more units (4,054 → 4,044):

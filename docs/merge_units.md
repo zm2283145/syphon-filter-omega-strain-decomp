@@ -198,6 +198,11 @@ How each block is put together:
   repeats are dropped as well.
 - **Conflicting names.** A type (also `struct V {...} __attribute__((aligned(16)))`, `class C`, `struct D : B`) or `static` name that clashes with an
   earlier, different definition is renamed `<name>_<ADDR>` inside the block.
+  The rename skips the bodies of `asm` functions and `asm { }` / `__asm__ (...)`
+  blocks, and does not touch assembler words (registers such as `$f12`,
+  `vf1`, `Q`, `I`, `ACC`, and VU/COP2 mnemonics). A block type named `Q`
+  is therefore renamed in C code, but `vsqrt Q, vf1x` keeps the VU0 Q
+  register.
 - **Macros.** A macro that was defined differently before is `#undef`'d first.
 - **Conflicting function prototypes** (the same extern function declared with
   other parameter or return types). The block's prototype is disabled with
@@ -212,7 +217,12 @@ How each block is put together:
   replaced by an unprototyped declaration with the definition's return type,
   `int f(); /* merge_units */`, which C accepts before the definition. Not
   used when the definition has `char`, `short` or `float` parameters (default
-  promotions would make it incompatible). The byte check decides whether the
+  promotions would make it incompatible), or when the definition's result type
+  names a type that is not in scope in the early block. If the early block
+  declared another non-void result type, its calls also go through
+  `#define f(...) ((own_ret)f(__VA_ARGS__))`, so `*f(x)` still loads the
+  type the block expects (an `int *` block calling a `char *` definition loads
+  a word, not a byte). The byte check decides whether the
   early block's calls still give the retail code.
 - **Conflicting object declarations** (`extern char D_X;` against
   `char D_X[]`): the same approach with `#define D_X (*(T*)&D_X)` or
@@ -243,7 +253,9 @@ How each block is put together:
   macro). When only the blocks disagree, the prototype that accepts the most
   calls (variadic, with a result) is pinned if it names only built-in types,
   else a common one (pointers to block types become `void*`).
-- **No call macro possible** (another number of parameters, `int f();`): the
+- **No call macro possible** (another number of parameters, `int f();`, or a
+  parameter that is an integer in one prototype and `float`/`double` in the
+  other, where a cast would change the argument's value and register): the
   block's prototype is disabled and its calls use the one in scope. No call
   macro is made for a function the block itself defines, or across C++
   reference parameters.
@@ -302,6 +314,17 @@ How each block is put together:
   copy. When a group fails and a string literal occurs in more than one
   block, the tool retries with `#pragma dont_reuse_strings on` after each
   block's `push`; a group that needs it keeps it for later units.
+  This cannot handle a block that itself uses one literal several times
+  (as the humanAnimData `BuildAnimationBlend_*` units do). The pool is not
+  reset by toggling the pragma between functions, and the pragma state is
+  read once per function, so it cannot be changed mid-body. Such a block
+  needs its own single copy, while the blocks must not share copies with each
+  other. Neither pragma setting gives both, so these groups fail the section
+  check ("data section N (.data) lacks a unique retail anchor": a pooled
+  literal is referenced from two retail addresses).
+- **Diagnostics.** MW compilers get `-maxerrors 3` for the check. A failing
+  merge then stops early instead of flooding (or hanging on) cascade errors,
+  and the reported first error survives `check_match`'s output truncation.
 
 ## Grouping and what forces a split
 

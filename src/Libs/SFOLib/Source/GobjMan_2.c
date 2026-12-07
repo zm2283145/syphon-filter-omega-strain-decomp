@@ -88,6 +88,12 @@ void std_vector_deleter_cObjectId_clear(GobjVec* v);
 void cBaseObjList_Purge(GobjScope* self);
 }
 static inline int Ne_40B510(int* a, int* b) { return !(a == b); }
+#if REGION_KOR
+static inline int*& GData_40B510(GobjVec* v) { return v->data; }
+#define GDATA_40B510(v) GData_40B510(v)
+#else
+#define GDATA_40B510(v) ((v)->data)
+#endif
 static inline void Remove_40B510(GobjVec* v, int value, int* fill)
 {
     int i;
@@ -97,9 +103,9 @@ static inline void Remove_40B510(GobjVec* v, int value, int* fill)
 #else
     for (i = 0; last >= i; i++) {
 #endif
-        int* e = &v->data[i];
+        int* e = &GDATA_40B510(v)[i];
         if (*e == value) {
-            *e = v->data[last];
+            *e = GDATA_40B510(v)[last];
             last--;
         }
     }
@@ -125,8 +131,12 @@ void cBaseObjList_Purge(GobjScope* self)
         GobjMapNode* nd;
         id.word = *it.p;
         std_tree_pair_cObjectId_value_compare_find(&node, &D_00571C10, &id);
+#if REGION_KOR
+        if (Ne_40B510((int*)(nd = node), (int*)&D_00571C14)) {
+#else
         nd = node;
         if (Ne_40B510((int*)nd, (int*)&D_00571C14)) {
+#endif
             Remove_40B510(&self->objects, (int)nd->object, &fill);
             if (!self->parent) {
                 n = nd;

@@ -14,7 +14,7 @@ struct E5830 { int name; int idx; int pad[4]; };
 struct V5830 { int a; int count; E5830 *data; };
 struct Lvl5830 { int name; int pad[5]; };
 struct Rec5830 { int t0; int t4; int pad8[2]; int i10; int i14; int pad18[2]; };
-struct Game5830 { char pad[REGION_SEL(0x140, 0x148)]; char levelName[0x40]; };
+struct Game5830 { char pad[REGION_KSEL(REGION_SEL(0x140, 0x148), 0x148)]; char levelName[0x40]; };
 struct Awd5830 { int a; int b; int c; unsigned char flag; char pad[3]; };
 struct A5830 {
     char pad00[0x3C];
@@ -79,6 +79,11 @@ void* std_vector_charPtr_dtor_void_2(void*, short); /* merge_units */
 void cAgentData_GetLockedParts_cArrayP(A5830 *agent, Awd5830 *a);
 void SKL_UpgradePatches(void *p, Awd5830 *a);
 }
+#if REGION_KOR
+struct VR5830 { int a; int count; Rec5830 *data; };
+static inline Rec5830*& RData5830(VR5830 *v) { return v->data; }
+static inline Rec5830** RDataP5830(VR5830 *v) { return &v->data; }
+#endif
 static inline bool Neq5830(E5830 *a, E5830 *b) { return !(a == b); }
 static inline bool Bit5830(int *bits, int idx)
 {
@@ -87,6 +92,22 @@ static inline bool Bit5830(int *bits, int idx)
     else { r = 0; asm { .set reorder } } /* empty asm block: scheduling barrier that keeps retail's branch layout */
     return r;
 }
+#if REGION_KOR
+static inline void Code5830K(const char *s)
+{
+    int i;
+    int len;
+    char c;
+    len = strlen(s) - 1;
+    { int j; for (j = 2; j >= 0; j--) D_00532990[j] = s[j]; }
+    i = 3;
+    c = s[len];
+    if ((D_00499C70 + 1)[c] & 4) {
+        D_00532990[i++] = c;
+    }
+    D_00532990[i] = 0;
+}
+#endif
 static inline void Code5830(const char *s)
 {
     int i;
@@ -117,7 +138,11 @@ extern "C" void cAgentData_EndLevel(A5830 *self, unsigned char done)
     self->bB74 = done;
     if (self->fD4 < 0.0f) self->fD4 = cHud_GetMissionTime(g_Hud);
     for (i = 0; i < self->nLevels; i++) {
+#if REGION_KOR
+        rec = &RData5830((VR5830 *)&self->padC4)[i];
+#else
         rec = &self->recs[i];
+#endif
         name = nGlobalization_GetStringTag(D_00532AF8[i].name);
         if (String_CompareNoCase(name, g_Game.levelName) == 0 && done) {
             ok = 1;
@@ -148,7 +173,11 @@ extern "C" void cAgentData_EndLevel(A5830 *self, unsigned char done)
             }
             if (rec->i14 < 0 || self->i70 < rec->i14) rec->i14 = self->i70;
             if (rec->i10 < 0 || self->i6C < rec->i10) rec->i10 = self->i6C;
+#if REGION_KOR
+            Code5830K(g_Game.levelName);
+#else
             Code5830(g_Game.levelName);
+#endif
             sprintf(buf, D_004B92D0, D_00532990);
             cAgentData_AddObjective(self, buf, 0);
         }

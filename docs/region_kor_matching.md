@@ -97,7 +97,7 @@ matches, but a data relocation target differs); `mismatch`.
   `bltz` + `nop`; the Korean form gives `slt $at` + `bnez`. The fix is
   `#if REGION_KOR` around the `for` line, in GobjMan_2 (2 sites), gameobj_5,
   AgentData_13, taser_6, grenade_3, human_93, backpack_3 and human_21: 8 matches.
-  `cBaseObjList_Purge` still differs.
+  `cBaseObjList_Purge` matched in round 15.
 * **PAL-lineage layouts.** Many struct offsets match PAL rather than US, e.g.
   `cGameSystem` (game_2/22/28) and sound/lobby `__LINE__` sites, so many fixes reuse the
   PAL value (`REGION_KSEL(REGION_SEL(us, pal), pal)`). Not every PAL difference carries
@@ -310,7 +310,7 @@ matches, but a data relocation target differs); `mismatch`.
     `GuiOnlineOptions_onMessage` and `Actor_HandleObjectAction` take the PAL forms (four more names in
     `region_kor_names.h`).
   * **Same family, still open** (right length, two registers swapped between the hoisted address and another temporary):
-    `cBaseObjList_Purge`, `GuiMissionList_UpdateSelectList`, `cScriptInterpreter_SymbolTable_dtor`,
+    `cBaseObjList_Purge` (matched in round 15), `GuiMissionList_UpdateSelectList`, `cScriptInterpreter_SymbolTable_dtor`,
     `cScriptInterpreter_removeString` (also `i <= n`), `cNIEventFloatTrack_Init_cPopulationR` (one `nop`).
 
 * **Round 11 (claude-kor-3): SDK ez libraries and UI additions (606 -> 628).**
@@ -505,12 +505,30 @@ matches, but a data relocation target differs); `mismatch`.
   * **`ClassDef_init`.** The definition vector's data pointer is read through the round 10 reference accessor
     (`E**& Data(V*)`), which hoists `self + 0xC` and keeps `self` in a saved register.
 
+* **Round 15 (copilot-kor-7): swap, level-end codes, ledge presets, purge accessor, clamp.**
+  * **`cMan_SortParts`.** The selection sort swaps both entries (`int t = which[bi]; which[bi] = which[i]; which[i] = t;`)
+    where US only copies one.
+  * **`cAgentData_EndLevel`.** The `cGame` pad before the level-code buffer is the PAL size (0x148). The second level
+    code (`g_Game.levelName`) goes through a Korean-only copy helper that copies the first three bytes backwards
+    (`for (j = 2; j >= 0; j--)`), and the record vector is read through a reference accessor on the embedded vector
+    (the round 10 form), which hoists its data address.
+  * **`cHumanCollisionRoutine_InitLedgeSearchWorkSpace`.** The ranges' upper angle is `-0.0f` (Korean `Libc_Cosf` gets
+    `lui 0x8000`): one preset passes it as a literal (`LEDGE_ANG_HI`), and the presets whose range already starts at
+    `-0.0f` share one local `z = -0.0f` for both bounds, which also gives the Korean store order.
+  * **`cBaseObjList_Purge`.** The removal loop reads the objects vector's data through a reference accessor (hoists
+    `self + 0xC`), and the lookup result is assigned inside the `if` condition (`Ne(nd = node, end)`), which gives the
+    Korean register assignment. The Korean function ends at 0x4310D0 (the 0x1B8 size of the search includes the next
+    function).
+  * **`cSkaPlaybackGroup_Rewind`.** The clamp's upper bound is a local (`float hi = 1.0f;`), which puts `0.0f` in `$f0`.
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
   matches with a `do { i--; } while (...)` form, but the second loop needs
   `addiu v1,a0,0x28; lw a1,0(v1)`. The best variant allocates `a1` instead of `v1`.
-  About 30 variants were tried; the change was reverted.
+  About 30 variants were tried; the change was reverted. Round 15: a `do`-loop that reloads `*pk` fixes the first
+  loop (2 words left in `cXyz_Update`); reference/pointer accessors, `cplusplus` and index forms all fold the
+  second loop's address into `lw a1,0x28(a0)`.
 * `GuiAgentDirectoryWidget_onWake`: not resolved.
 * `CharMap_Parse` (Korean 0x00466F80, char_util.cc): Korean grows an owned character
   buffer with two `AllocGuard` scopes (lines 0x5C/0x5E) and returns 1. A C++ variant
@@ -525,7 +543,6 @@ matches, but a data relocation target differs); `mismatch`.
   Korean rewrote the class (a Korean-only state function at 0x2A5190, a state word at
   0x58). SetOnlineState reloads `w48` and `g_MemCard` instead of reusing them and passes
   booleans through `sltu`/`andi`; about 15 variants gave at best a 65-line diff.
-* `cSkaPlaybackGroup_Rewind`: register allocation swaps `$f0`/`$f1`.
 * GuiOnlineConnect (17 functions): Korean restructures the object (0x144 bytes vs
   0x124) and the carry-over map points these names at unrelated Korean code.
 * `GuiOnlineOptions_onMessage`: Korean adds a handler for callback 0x21 that calls eight
@@ -542,14 +559,13 @@ matches, but a data relocation target differs); `mismatch`.
   GuiEndGameObjectives registration; the mapping is suspect.
 * `GuiOnlineConnect_IsRetryableError`: the carried Korean address is inside another
   function.
-* Register swaps: `cBaseObjList_Purge` (see round 10).
 * Misaligned or unresolved: `cMemCard_GetClustersNeeded`, `cMemCard_FileExists`,
   `GuiDecorator_ctor`, `GuiOnlineOfflineSelect_onInput`, `GuiPersonnelMenu_onAdd`
   (relocation into an unplaced `.data` section).
 
 ## Results
 
-715 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+720 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003ADD80 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -208,7 +209,12 @@ static inline float clamp_DFF0(float x, float lo, float hi) { asm { max.s lo, x,
  min.s lo, lo, hi } return lo; }
 #pragma opt_propagation off
 void cSkaPlaybackGroup_Rewind(XDFF0* t) {
+#if REGION_KOR
+    float hi = 1.0f;
+    float v = clamp_DFF0(0.0f, 0.0f, hi);
+#else
     float v = clamp_DFF0(0.0f, 0.0f, 1.0f);
+#endif
     t->b = v;
     t->a = v;
     t->c = 0;

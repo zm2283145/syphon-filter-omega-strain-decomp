@@ -1210,7 +1210,11 @@ extern "C" void cMan_SortParts(Self390570* self)
             }
         }
         if (found) {
+#if REGION_KOR
+            { int t = which[bi]; which[bi] = which[i]; which[i] = t; }
+#else
             which[bi] = which[i];
+#endif
             ta = self->pairs[i].a;
             tb = self->pairs[i].b;
             s0 = self->x22C0[i];

@@ -1,6 +1,22 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, source merging batch rm4)
+## Latest verified snapshot (2026-12-06, source merging batch rm5)
+
+Hand rework merged 5 more units, taking the tree from 4,085 to 4,080.
+Modules: playerCamera 4 → 3, SFOLib texture 3 → 1, humanLadder 4 → 3 and
+SFOGame Generator 6 → 5. Every edit is declaration-only:
+- real prototypes, with casts at the calls;
+- an unused trailing parameter;
+- a renamed local typedef;
+- one consistent `g_TextureMgr` declaration, with value casts at the uses.
+
+The US build is unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match. Region matching is unaffected:
+PAL 14,342 / 14,342 (485 region-source) and Korean 14,294 / 14,348 (720
+region-source, including Korean round 15), with no carried-over match lost.
+
+## Previous verified snapshot (2026-12-06, source merging batch rm4)
 
 Hand rework merged 11 more units, taking the tree from 4,096 to 4,085.
 Modules: guiSliderWidget 2 → 1, GuiZeusShell 2 → 1, main/gameobj 3 → 2,

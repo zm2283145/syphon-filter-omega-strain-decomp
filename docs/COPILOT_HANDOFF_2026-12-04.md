@@ -1,5 +1,30 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging with rework (rm5)
+
+Declaration-only rework merged 5 more units (4,085 → 4,080):
+
+| Module | Units | Change |
+|---|---|---|
+| playerCamera | 4 → 3 | `GetCameraPitchAlongSlope` uses its real prototype; call arguments cast |
+| Libs/SFOLib/Source/texture | 3 → 1 | texture_3's local `Pair` renamed; one `extern struct Mgr* g_TextureMgr` with value casts (the merger's address-deref shims removed) |
+| humanLadder | 4 → 3 | `..._GetDistanceAlongLadder...` gets one `(struct H1Actor*, int)` prototype; unused trailing parameter |
+| SFOGame/Source/Generator | 6 → 5 | `std_swap_..._17` takes the shared forward-declared vector type, with casts inside |
+
+Verification: the US SHA-256 is unchanged (`9924da91…dd31dc6`). PAL has 485
+region-source functions and Korean 720, with 0 carried-over losses.
+
+Still deferred (about 3 attempts each):
+- **playerCamera_3/_4:** `GetTargetLockAngle` arity mismatch; clashing `Vec3f`.
+- **humanLadder.c/_2/_4:** three different `V` classes returned by value.
+- **lights.c:** the merged candidate differs inside lights_2, with prototype conflicts.
+- **Generator_3/_7/_8/_10:** iterator by-value or `char[]` type conflicts; overloads.
+- **vu0man.c:** `Reset_CommonCode` takes `V` by value.
+- **Not attempted beyond a scan:** collision, NPCInfoObject (five `Setup`
+  prototypes), targetManager, the rest of GenInfoObject.
+
+Evidence: `build/agents/copilot_source_merge_20261204_goal/rm5/`.
+
 ## Source merging with rework (rm4)
 
 Declaration-only rework merged 11 more units (4,096 → 4,085):

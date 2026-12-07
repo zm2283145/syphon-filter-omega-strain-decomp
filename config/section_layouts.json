@@ -3448,7 +3448,10 @@
       "D_004DFE20"
     ]
   },
-  "SFOGame/Source/Generator_2": {
+  "SFOGame/Source/Generator": {
+    "merge_data/d_004A4650": [
+      "D_004A4650"
+    ],
     "merge_data/d_004A4A78": [
       "D_004A4A78"
     ],

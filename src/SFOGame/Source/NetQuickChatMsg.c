@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/NetQuickChatMsg: 3 files, 003239A0-00323AD0
+ * SFOGame/Source/NetQuickChatMsg: 6 files, 003239A0-00323D40
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -74,3 +74,75 @@ extern "C" void cNetQuickChatMsg_UnpackAndProcess(M_00323AD0* m, O_00323AD0* o) 
 static inline void merge_flush_func_00323AD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00323AD0 */
+
+/* merge_units: begin func_00323D40 */
+#pragma push /* merge_units */
+static inline void write16(int v)
+{
+    short s = v;
+    *D_005061D0++ = s;
+    *D_005061D0++ = s >> 8;
+}
+
+static inline void write32(int v)
+{
+    write16((unsigned short)v);
+    write16(v >> 16);
+}
+
+typedef struct cNetQuickChatMsg { char pad[0x1C]; int size; char pad2[4]; int a; int b; } cNetQuickChatMsg;
+
+/* cNetQuickChatMsg virtual 4: writes two 32-bit values and sets the message size to 0x40. */
+void cNetQuickChatMsg_Pack(cNetQuickChatMsg* self)
+{
+    write32(self->a);
+    write32(self->b);
+    self->size = 0x40;
+}
+static inline void merge_flush_func_00323D40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00323D40 */
+
+/* merge_units: begin cNetQuickChatMsg_NetReceive */
+#pragma push /* merge_units */
+/* Stack message object: vtable followed by the base message data. */
+typedef struct Msg {
+    void* vtable;
+    char data[0x2C];
+} Msg;
+
+extern char D_0052ACD8[];
+extern char D_004DE630[];        /* derived message vtable */
+extern char D_004DCF10[]; /* base message vtable */
+extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name);
+#if 0 /* merge_units */
+extern void cNetQuickChatMsg_UnpackAndProcess(Msg* msg, void* target);
+#endif /* merge_units */
+#define cNetQuickChatMsg_UnpackAndProcess(a0, a1) (cNetQuickChatMsg_UnpackAndProcess((void *)(a0), (void *)(a1))) /* merge_units */
+
+extern void* cMessage_dtor(void* msg, short flags);
+
+/* Builds a temporary message, sends it to target, then destroys it. */
+void cNetQuickChatMsg_NetReceive(void* target) {
+    Msg msg;
+    cMessage_ctor_cMessageNameR(&msg, D_0052ACD8);
+    msg.vtable = D_004DE630;
+    cNetQuickChatMsg_UnpackAndProcess(&msg, target);
+    msg.vtable = D_004DCF10;
+    cMessage_dtor(&msg, 0);
+}
+#undef cNetQuickChatMsg_UnpackAndProcess /* merge_units */
+static inline void merge_flush_cNetQuickChatMsg_NetReceive(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end cNetQuickChatMsg_NetReceive */
+
+/* merge_units: begin func_00323F00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "msg_clone_inline28.h"
+
+extern "C" { char D_004B7CE0[] = "NetRemoveHudObjectiveMsg.hh"; }
+DEFINE_MSG_CLONE_INLINE28(cNetRemoveHudObjectiveMsg_Clone, 0x28, D_004B7CE0, 0x16, D_004DFD80, D_004DE650)
+static inline void merge_flush_func_00323F00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00323F00 */

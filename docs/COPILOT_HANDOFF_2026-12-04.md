@@ -1,5 +1,13 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging batch rm14
+
+3,872 -> 3,869 units. NetQuickChatMsg is now whole, and player went from 9 to 7
+parts. Declaration-only edits: one global type, one actor-key type and one
+prototype. Deferred: player's remaining parts and mp_videodec alternate between
+compilers; GuiWeaponDisplay has a size mismatch; dmaman contains gcc units;
+gcc_wrapper has asm between its parts. Evidence:
+`build/agents/copilot_source_merge_20261204_goal/rm14/`.
 ## Merge batches rm13 + tm11 (published together)
 
 3,984 -> 3,872 units. rm13's rework tree was reused for rm14 before rm13 was

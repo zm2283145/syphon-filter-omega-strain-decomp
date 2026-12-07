@@ -1041,8 +1041,6 @@
   "SFOGame/Source/hotbox_11": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_17": "cwps2-3.0b38",
   "SFOGame/Source/hotbox_22": "cwps2-3.0b38",
-  "SFOGame/Source/player_10": "cwps2-3.0b38",
-  "SFOGame/Source/player_11": "cwps2-3.0b38",
   "SFOGame/Source/population": "cwps2-3.0b38",
   "SFOGame/Source/gameCollision": "cwps2-3.0b38",
   "SFOGame/Source/gameCamera_15": "cwps2-3.0b38",
@@ -1148,8 +1146,6 @@
   "SFOGame/Source/GuiQuickChat_6": "cwps2-3.0b38",
   "SFOGame/Source/NetNPC": "cwps2-3.0b38",
   "SFOGame/Source/NetTargetInfo": "cwps2-3.0b38",
-  "SFOGame/Source/NetQuickChatMsg": "cwps2-3.0b38",
-  "SFOGame/Source/NetQuickChatMsg_2": "cwps2-3.0b38",
   "SFOGame/Source/NetRemoveHudObjectiveMsg": "cwps2-3.0b38",
   "SFOGame/Source/enableSuperJumpMsg": "cwps2-3.0b38",
   "SFOGame/Source/GuiSlideShow_8": "cwps2-3.0b38",
@@ -1632,7 +1628,6 @@
   "main/game/game_5": "cwps2-3.0b50",
   "SFOGame/Source/npc_19": "cwps2-3.0b38",
   "SFOGame/Source/machine": "cwps2-3.0b38",
-  "SFOGame/Source/player_4": "cwps2-3.0b38",
   "SFOGame/Source/player_5": "cwps2-3.0b50",
   "SFOGame/Source/gameCamera_5": "cwps2-3.0b38",
   "SFOGame/Source/human_9": "cwps2-3.0b38",
@@ -2139,5 +2134,7 @@
   "Libs/SFOLobby/SFOLobby/SFO_MGCL_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiGameScreen": "cwps2-3.0b38",
   "SFOGame/Source/GuiEndGameAwards_3": "cwps2-3.0b38",
-  "Libs/SFOLib/Source/gobj": "cwps2-3.0b38"
+  "Libs/SFOLib/Source/gobj": "cwps2-3.0b38",
+  "SFOGame/Source/NetQuickChatMsg": "cwps2-3.0b38",
+  "SFOGame/Source/player_3": "cwps2-3.0b38"
 }

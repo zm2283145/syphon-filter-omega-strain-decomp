@@ -1,6 +1,21 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, merge batches rm13 + tm11)
+## Latest verified snapshot (2026-12-07, source merging batch rm14)
+
+Declaration-only source rework merged 3 more units (3,872 -> 3,869).
+- NetQuickChatMsg 2 -> 1 is now a whole original file; one global
+  (`D_005061D0`) now has the same type in both parts.
+- player 9 -> 7: `player_10`, `_11` and `_4` became `player_3.c`, with one
+  consistent type for `g_HumanActorClassKey` and one prototype for
+  `cPlayer_RemoveWeapon`.
+
+Only 6 split files were still eligible for this kind of rework. The rest are
+gated by region manifests, compiler alternation, gcc units or asm parts.
+US: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+PAL 485 and Korean 733 region-source; no carried-over match was lost in
+either region.
+## Previous verified snapshot (2026-12-07, merge batches rm13 + tm11)
 
 Two merge batches were verified together and published as one change:
 3,984 -> 3,872 units (-112).

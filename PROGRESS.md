@@ -1,6 +1,22 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, Korean round 17 and absent functions)
+## Latest verified snapshot (2026-12-06, source merging batch rm7)
+
+Hand rework merged 5 more units, taking the tree from 4,076 to 4,071.
+Modules: frontCharacter 3 → 2, hud_weapon 3 → 2, inventory 6 → 5 and npc
+31 → 29. Every edit is declaration-only:
+- each vector swap definition takes the struct type its vector macro declares,
+  with a cast to `PtrVec*` inside;
+- the `Record_dtor` and `Record_clear` prototypes are unified;
+- a `ClearBufferVector` forward declaration.
+
+The US build is unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, all
+14,348 functions / 3,660,472 code bytes match. Region matching is unaffected:
+PAL 14,342 / 14,342 (485 region-source) and Korean 14,296 / 14,342 (722
+region-source, 6 absent functions excluded), with no carried-over match lost.
+
+## Previous verified snapshot (2026-12-06, Korean round 17 and absent functions)
 
 Korean matching (SCKA_200.32): cScriptInterpreter_removeString and
 GuiInterfaceDecorator_Load now match through region source, so 722 functions

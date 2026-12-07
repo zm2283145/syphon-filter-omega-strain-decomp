@@ -1,5 +1,31 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging with rework (rm7)
+
+Declaration-only rework merged 5 more units (4,076 → 4,071):
+
+| Module | Units | Change |
+|---|---|---|
+| frontCharacter | 3 → 2 | The vector swap takes the struct type its macro declares, with a `PtrVec*` cast inside |
+| hud_weapon | 3 → 2 | Same swap fix |
+| inventory | 6 → 5 | Same swap fix; `ClearBufferVector` forward-declared in inventory_9 |
+| npc | 31 → 29 | Swap fix in npc_3; `Record_dtor` declared `void*(void*, short)` in npc.c; npc_4's `Record_clear` takes `GuardedBuffer*` |
+
+Verification: the US SHA-256 is unchanged (`9924da91…dd31dc6`). PAL has 485
+region-source functions and Korean 722, with 0 carried-over losses.
+
+Rolled back: **Loader** merged 11 → 9 cleanly, but `Loader.c` is listed in
+`config/SCKA_200.32/region_hunks.json`, so it was reverted. Its declaration
+fixes are recorded in the evidence `rework/deferred.txt`.
+
+Still deferred:
+- **Compiler mismatches:** scriptUtils_20 (default) and _24 (b38); hud_netlobby_4 (default) next to b38 units.
+- **materialProperties_9:** every cast form for the fill loop changes the generated code.
+- **NPCInfoObject:** `Find(int)` plus a cast matches, but the neighbouring units have their own blockers.
+- **Not reached:** the GenInfoObject/collision wrapper idea; humanAnimData `opNe`; tank `cPlaySoundMsg`.
+
+Evidence: `build/agents/copilot_source_merge_20261204_goal/rm7/`.
+
 ## Source merging with rework (rm6)
 
 Declaration-only rework merged 4 more units (4,080 → 4,076):

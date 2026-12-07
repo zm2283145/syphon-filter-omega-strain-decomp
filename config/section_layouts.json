@@ -95,14 +95,6 @@
       "@188"
     ]
   },
-  "SFOGame/Source/npc": {
-    "merge_data/d_0049B330": [
-      "D_0049B330"
-    ],
-    "merge_data/d_0049B418": [
-      "@30"
-    ]
-  },
   "SFOGame/Source/npc_19": {
     "merge_data/d_0049C050": [
       "D_0049C050",
@@ -3322,14 +3314,6 @@
       "D_0049ED18"
     ]
   },
-  "SFOGame/Source/Loader": {
-    "merge_data/d_0049ECC8": [
-      "D_0049ECC8"
-    ],
-    "merge_data/d_0049ECD8": [
-      "D_0049ECD8"
-    ]
-  },
   "main/GameGOBJ/GameGOBJ_2": {
     "merge_data/d_004A49F8": [
       "D_004A49F8"
@@ -3457,6 +3441,36 @@
     ],
     "merge_data/d_004DB5E0": [
       "D_004DB5E0"
+    ]
+  },
+  "SFOGame/Source/Loader": {
+    "merge_data/d_0049ECC8": [
+      "D_0049ECC8"
+    ],
+    "merge_data/d_0049ECD8": [
+      "D_0049ECD8"
+    ]
+  },
+  "SFOGame/Source/frontCharacter_2": {
+    "merge_data/d_004A6440": [
+      "D_004A6440"
+    ],
+    "merge_data/d_004DB850": [
+      "D_004DB850"
+    ]
+  },
+  "SFOGame/Source/npc": {
+    "merge_data/d_0049B330": [
+      "D_0049B330"
+    ],
+    "merge_data/d_0049B3F8": [
+      "D_0049B3F8"
+    ],
+    "merge_data/d_0049B418": [
+      "@30"
+    ],
+    "merge_data/d_004D92E0": [
+      "D_004D92E0"
     ]
   }
 }

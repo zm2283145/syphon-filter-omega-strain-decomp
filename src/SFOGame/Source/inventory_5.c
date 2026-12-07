@@ -1,5 +1,5 @@
 /*
- * main/inventory: 2 files, 00471250-00471290
+ * SFOGame/Source/inventory: 4 files, 00471250-00471960
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -15,7 +15,11 @@
 #include "types.h"
 
 /* swap(a, b) */
-void std_swap_vectordeleterR_vectordeleterR_53(PtrVec* a, PtrVec* b) {
+/* Declared by DEFINE_VECTOR_INSERT_FILL_* with the vector type of std_vector_imp_tItem_insert. */
+struct std_vector_imp_tItem_insert_V;
+void std_swap_vectordeleterR_vectordeleterR_53(struct std_vector_imp_tItem_insert_V* av, struct std_vector_imp_tItem_insert_V* bv) {
+    PtrVec* a = (PtrVec*)av;
+    PtrVec* b = (PtrVec*)bv;
     if (a != b) {
         int t;
         int* p;
@@ -30,6 +34,7 @@ void std_swap_vectordeleterR_vectordeleterR_53(PtrVec* a, PtrVec* b) {
         b->count = t;
     }
 }
+static inline void merge_flush_func_00471250(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00471250 */
 
@@ -150,6 +155,51 @@ struct W_00471290 { int a; int b; char s[32]; int d; };
 union E_00471290 { W_00471290 w; struct { float f[11]; } c; };
 #define VIFC_ASSIGN(d, s) ((d)->w = (s)->w)
 #define VIFC_COPY(d, s) (*(d) = *(s))
-DEFINE_VECTOR_INSERT_FILL_CNT(ItemRegTable_Append, E_00471290, 0x22E8BA, 0x11745D, D_004C3360, D_004C33F0, 0x5C, std_swap_vectordeleterR_vectordeleterR_54, void std_vector_deleter_tRecord_dtor(ItemRegTable_Append_V* v, int flags);, std_vector_deleter_tRecord_dtor(&tmp, -1), VIFC_ASSIGN, VIFC_COPY)
+struct ClearBufferVector;
+DEFINE_VECTOR_INSERT_FILL_CNT(ItemRegTable_Append, E_00471290, 0x22E8BA, 0x11745D, D_004C3360, D_004C33F0, 0x5C, std_swap_vectordeleterR_vectordeleterR_54, ClearBufferVector* std_vector_deleter_tRecord_dtor(ClearBufferVector* self, short deleteFlag);, std_vector_deleter_tRecord_dtor((ClearBufferVector*)&tmp, -1), VIFC_ASSIGN, VIFC_COPY)
+static inline void merge_flush_func_00471290(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00471290 */
+
+/* merge_units: begin func_00471960 */
+#pragma push /* merge_units */
+/* swap(a, b) */
+/* Declared by DEFINE_VECTOR_INSERT_FILL_* with the vector type of ItemRegTable_Append. */
+struct ItemRegTable_Append_V;
+void std_swap_vectordeleterR_vectordeleterR_54(struct ItemRegTable_Append_V* av, struct ItemRegTable_Append_V* bv) {
+    PtrVec* a = (PtrVec*)av;
+    PtrVec* b = (PtrVec*)bv;
+    if (a != b) {
+        int t;
+        int* p;
+        t = a->unk0;
+        a->unk0 = b->unk0;
+        b->unk0 = t;
+        p = a->data;
+        a->data = b->data;
+        b->data = p;
+        t = a->count;
+        a->count = b->count;
+        b->count = t;
+    }
+}
+
+/* clear(): count = 0 */
+void std_vector_deleter_tRecord_clear(PtrVec* v) {
+    v->count = 0;
+}
+static inline void merge_flush_func_00471960(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00471960 */
+
+/* merge_units: begin func_004719B0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "clear_buffer_dtor.h"
+
+/* Clear and free a vector, optionally delete. */
+extern "C" { char D_004C33E0[] = "allocator.hh"; }
+DEFINE_CLEAR_BUFFER_DTOR(std_vector_deleter_tRecord_dtor, D_004C33E0)
+static inline void merge_flush_func_004719B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_004719B0 */

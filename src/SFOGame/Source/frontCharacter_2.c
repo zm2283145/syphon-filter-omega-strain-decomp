@@ -1,8 +1,22 @@
 /*
- * main/frontCharacter: 2 files, 0022A770-0022A7B0
+ * SFOGame/Source/frontCharacter: 3 files, 0022A360-0022A770
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
+
+/* merge_units: begin frontCharacter_22A360 */
+#pragma push /* merge_units */
+#include "types.h"
+#pragma cplusplus on
+#include "vector_insert_fill_cse.h"
+#define VIFC_ASSIGN(d, s) (*(d) = *(s))
+#define VIFC_COPY(d, s) (*(d) = *(s))
+struct E_0022A360 { int f0; };
+static char D_004A6440[] = "vector::insert length error\n";
+DEFINE_VECTOR_INSERT_FILL_CSE(std_vector_imp_cString4_insert, E_0022A360, 0x1800000, 0xC00000, D_004A6440, D_004A6460, 0x5C, std_swap_vectordeleterR_vectordeleterR_18, void std_vector_deleter_cString4_dtor(std_vector_imp_cString4_insert_V* v, int flags);, std_vector_deleter_cString4_dtor(&tmp, -1), VIFC_ASSIGN, VIFC_COPY)
+static inline void merge_flush_frontCharacter_22A360(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end frontCharacter_22A360 */
 
 /* merge_units: begin func_0022A770 */
 #pragma push /* merge_units */
@@ -12,9 +26,12 @@
  * until real names are known.
  */
 
-#include "types.h"
 
-void std_swap_vectordeleterR_vectordeleterR_18(PtrVec* a, PtrVec* b) {
+/* Declared by DEFINE_VECTOR_INSERT_FILL_* with the vector type of std_vector_imp_cString4_insert. */
+struct std_vector_imp_cString4_insert_V;
+void std_swap_vectordeleterR_vectordeleterR_18(struct std_vector_imp_cString4_insert_V* av, struct std_vector_imp_cString4_insert_V* bv) {
+    PtrVec* a = (PtrVec*)av;
+    PtrVec* b = (PtrVec*)bv;
     if (a != b) {
         int t;
         int* p;
@@ -29,6 +46,7 @@ void std_swap_vectordeleterR_vectordeleterR_18(PtrVec* a, PtrVec* b) {
         b->count = t;
     }
 }
+static inline void merge_flush_func_0022A770(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022A770 */
 
@@ -70,5 +88,6 @@ S_D170* cTargetManager_dtor(S_D170* self, short flag)
     return self;
 }
 void * const D_004DB850[16] = { (void*)0x0, (void*)0x0, (void*)cTargetManager_dtor, (void*)cTargetManager_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
+static inline void merge_flush_func_0022A7B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022A7B0 */

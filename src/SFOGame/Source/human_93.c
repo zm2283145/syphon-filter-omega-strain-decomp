@@ -641,15 +641,15 @@ static inline void merge_flush_func_001AE080(void) {}
 #pragma pop /* merge_units */
 /* merge_units: end func_001AE080 */
 
-/* merge_units: begin func_001AE0B0 */
+/* merge_units: begin cHumanCollisionRoutine_WasLowCeilingFound */
 #pragma push /* merge_units */
-unsigned char func_001AE0B0(unsigned char* self, int i) {
+unsigned char cHumanCollisionRoutine_WasLowCeilingFound(unsigned char* self, int i) {
     return self[((i & 255) << 1) + 978];
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001AE0B0(void) {}
 #pragma pop /* merge_units */
-/* merge_units: end func_001AE0B0 */
+/* merge_units: end cHumanCollisionRoutine_WasLowCeilingFound */
 
 /* merge_units: begin func_001AE0D0 */
 #pragma push /* merge_units */

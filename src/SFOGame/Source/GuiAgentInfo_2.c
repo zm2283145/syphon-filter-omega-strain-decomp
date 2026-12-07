@@ -37,7 +37,7 @@ extern "C" int cSplinedMotion_float_HasTransitionJustBeenStarted(Ch364D20*);
 extern "C" int cSplinedMotion_float_IsTransitionInProgress(Ch364D20*);
 extern "C" void cHermiteSplineWithScaledDuration_float_Reset(void*, float*, float*, float*, float*);
 extern "C" void cHermiteSplineWithScaledDuration_float_ResetPoint(void*, int, float*, float*);
-extern "C" void func_0017CA90(void* p, float d, int n);
+extern "C" void cHermiteSplineWithScaledDuration_float_dtor(void* p, float d, int n);
 extern "C" void* opNew_uint_voidP(int kind, void* p);
 extern "C" void cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(void* p, float s, void* a, void* b, void* c, float* r);
 extern float D_00492ED0;
@@ -77,7 +77,7 @@ extern "C" void cSplinedMotion_Scalar0To1_UpdateSplinePoints_2(Ch364D20* o)
             void* p;
             float d = Wrap_364D20(o, o->b10 - o->b8);
             o->b10 = o->b8 + d;
-            func_0017CA90(&o->b18, d, -1);
+            cHermiteSplineWithScaledDuration_float_dtor(&o->b18, d, -1);
             p = opNew_uint_voidP(0x18, &o->b18);
             if (p) {
                 cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(p, o->scale, &o->b8, &o->bc, &o->b10, &D_00492ED0);

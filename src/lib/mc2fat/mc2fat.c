@@ -446,7 +446,7 @@ extern int _sceMcpGetCardSpec(int);
 extern int func_002BAA20(int, int *);
 extern int _sceMcpReadSysInfo(int);
 extern void _sceMcCoreWriteBack(int);
-extern int func_002BB358(int, int);
+extern int _sceMcpIsSpeckOutClust(int, int);
 int _sceMcFatGetInfo(int idx, MC2Info_7360 *info)
 {
     int tmp[2];
@@ -488,7 +488,7 @@ int _sceMcFatGetInfo(int idx, MC2Info_7360 *info)
         cnt = 0;
         for (i = 0; i < sb->f38; i++) {
             if (cnt == lim) sb->f170 = cl - sb->f34;
-            if (func_002BB358(idx, cl++) == 0) cnt++;
+            if (_sceMcpIsSpeckOutClust(idx, cl++) == 0) cnt++;
         }
         err = _GetEntryByPos(idx, &ent, sb->f3C, 0);
         if (err) return err;
@@ -557,7 +557,7 @@ extern MC2Cache_7718 D_00512C88_7718[] __asm__("D_00512C88");
 extern MC2Super_7718 D_0048BD90_7718[] __asm__("D_0048BD90");
 extern MCEnt_7718 D_00513DC0_7718[] __asm__("D_00513DC0");
 extern int _sceMcpMakeSpecoutBlock(int, int *, int *);
-extern int func_002BB300(int, int);
+extern int _sceMcpIsSpeckOutBlock(int, int);
 extern int _sceMcCoreReadClock(int, void *);
 extern int _sceMcpWriteUserClust(int, void *, int, int);
 extern int _sceMcpFlushCache(int);
@@ -611,9 +611,9 @@ int _sceMcFatFormat(int idx)
     sb->f17C = -1;
     sb->f180 = -1;
     sb->bb1 = info[2] / info[1] - 1;
-    while (func_002BB300(idx, sb->bb1)) sb->bb1--;
+    while (_sceMcpIsSpeckOutBlock(idx, sb->bb1)) sb->bb1--;
     sb->bb2 = sb->bb1 - 1;
-    while ((r = func_002BB300(idx, sb->bb2))) sb->bb2--;
+    while ((r = _sceMcpIsSpeckOutBlock(idx, sb->bb2))) sb->bb2--;
     fatlen = (sb->cpc * 4 - 1) / 1024 + 1;
     ifclen = (fatlen * 4 - 1) / 1024 + 1;
     m = info[1] * info[0] / 1024;
@@ -625,7 +625,7 @@ int _sceMcFatFormat(int idx)
     memset(sb->ifc, 0, 0x80);
     for (i = 0; i < ifclen; i++) {
         do {
-            r = func_002BB358(idx, cl);
+            r = _sceMcpIsSpeckOutClust(idx, cl);
             if (r == 1) cl++;
         } while (r);
         sb->ifc[i] = cl++;
@@ -635,7 +635,7 @@ int _sceMcFatFormat(int idx)
     for (i = 0; i < 256; i++) D_00512C88_7718[idx].buf[i] = -1;
     for (i = 0; i < 256; i++) D_00512C88_7718[idx].buf2[i] = -1;
     for (i = fatlen - 1; i >= 0; i--, cl++) {
-        while (func_002BB358(idx, cl)) cl++;
+        while (_sceMcpIsSpeckOutClust(idx, cl)) cl++;
         if (!_sceMcpWriteClust(idx, D_00512C88_7718[idx].buf2, cl, 1)) goto fail;
         D_00512C88_7718[idx].buf[j++] = cl;
         if (j >= 0x100 || i == 0) {
@@ -650,7 +650,7 @@ int _sceMcFatFormat(int idx)
     lim = sb->cpc / 1000 * 1000 + 1;
     for (i = 0; i < sb->alloc_end; i++, cl++) {
         if (n == lim) sb->maxalloc = cl - sb->alloc_off;
-        if (func_002BB358(idx, cl) == 1) {
+        if (_sceMcpIsSpeckOutClust(idx, cl) == 1) {
             _sceMcFatWriteFatData(idx, i, -3, &err);
             if (err) return err;
         } else {

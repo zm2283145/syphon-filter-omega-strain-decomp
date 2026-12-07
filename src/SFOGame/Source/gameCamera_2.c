@@ -38,15 +38,15 @@ static inline void merge_flush_func_0017CA00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0017CA00 */
 
-/* merge_units: begin func_0017CA90 */
+/* merge_units: begin cHermiteSplineWithScaledDuration_float_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(func_0017CA90)
+DEFINE_TRIVIAL_DTOR(cHermiteSplineWithScaledDuration_float_dtor)
 static inline void merge_flush_func_0017CA90(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_0017CA90 */
+/* merge_units: end cHermiteSplineWithScaledDuration_float_dtor */
 
 /* merge_units: begin func_0017CAE0 */
 #pragma push /* merge_units */
@@ -694,7 +694,7 @@ struct Cam_0017D5A0 {
 };
 
 extern "C" {
-void* cHermiteSplineWithScaledDuration_float_dtor(void* p, short f);
+void* cHermiteSplineWithScaledDuration_cQuaternion_dtor(void* p, short f);
 
 #if 0 /* merge_units */
 void cHermiteSplineWithScaledDuration_cQuaternion_ctor(void* p, V_0017D5A0* a, V_0017D5A0* b, V_0017D5A0* c, V_0017D5A0* d, float t);
@@ -711,7 +711,7 @@ extern "C" void cSplinedMotion_cQuaternion_UpdateSplinePoints(Cam_0017D5A0* c)
     Ref* r = c->ref; bool go = 0; float f = r->f40; bool eq = c->fB4 == f; if (eq && !(c->sp.t <= 0.0f)) go = 1;
     if (go) {
         V_0017D5A0 z = c->GetSpeed();
-        cHermiteSplineWithScaledDuration_float_dtor(&c->sp, -1);
+        cHermiteSplineWithScaledDuration_cQuaternion_dtor(&c->sp, -1);
         void* p = opNew_uint_voidP(0x50, &c->sp);
         if (p)
             cHermiteSplineWithScaledDuration_cQuaternion_ctor(p, &c->p20, &c->p30, &c->p40, &z, c->sp.t);
@@ -751,7 +751,7 @@ static inline void merge_flush_func_0017D700(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with nothing to destroy. */
-DEFINE_TRIVIAL_DTOR(cHermiteSplineWithScaledDuration_float_dtor)
+DEFINE_TRIVIAL_DTOR(cHermiteSplineWithScaledDuration_cQuaternion_dtor)
 static inline void merge_flush_func_0017D7F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0017D7F0 */

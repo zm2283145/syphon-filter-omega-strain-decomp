@@ -1,5 +1,13 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Naming round 13
+
+Five renames: the two `cHermiteSplineWithScaledDuration` destructors
+(0x17D7F0, 0x17CA90), `cHumanCollisionRoutine_WasLowCeilingFound`
+(0x1AE0B0) and `_sceMcpIsSpeckOutBlock`/`Clust` (0x2BB300/0x2BB358).
+About 75 `func_` definitions remain; most have no string, vtable or
+prototype evidence. Evidence: `build/agents/copilot_source_merge_20261204_goal/nm13/`.
+
 ## Merge-tool batch tm12
 
 3,869 -> 3,746 units. `merge_units.py --permute-locals N` reorders a part's

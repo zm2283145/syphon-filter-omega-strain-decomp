@@ -712,7 +712,7 @@ public:
     B5kRef* ref;
     float cur;
 };
-extern "C" void func_0017CA90(void* p, int n);
+extern "C" void cHermiteSplineWithScaledDuration_float_dtor(void* p, int n);
 extern "C" void* opNew_uint_voidP(int kind, void* p);
 extern "C" void cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(void* p, float s, void* a, void* b, void* c, float* r);
 static inline int B5kIsZero(float f) { return 0.0f == f; }
@@ -724,7 +724,7 @@ extern "C" void Curve_Retarget_364920(B5kObj* o) {
     if (flag) {
         float r = o->GetRate();
         void* p;
-        func_0017CA90(&o->b18, -1);
+        cHermiteSplineWithScaledDuration_float_dtor(&o->b18, -1);
         p = opNew_uint_voidP(0x18, &o->b18);
         if (p) {
             cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(p, o->scale, &o->b8, &o->bc, &o->b10, &r);
@@ -807,7 +807,7 @@ typedef struct A364B10 {
 
 extern float Libc_Fmodf(float, float);
 #if 0 /* merge_units */
-extern void func_0017CA90(float* p, int a);
+extern void cHermiteSplineWithScaledDuration_float_dtor(float* p, int a);
 #endif /* merge_units */
 
 #if 0 /* merge_units */
@@ -853,7 +853,7 @@ static inline float WrapDelta(A364B10* p, float d)
 
 /* Advance the anim channel times by *dt, clamp or wrap them, then apply to the target. */
 void cSplinedMotion_Scalar0To1_TeleportByDelta_2(A364B10* p, float* dt)
-{ extern void func_0017CA90(float* p, int a); extern void* opNew_uint_voidP(int type, float* p); extern void cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(void* r, float* a, float* b, float* c, void* d, float e); /* merge_units */
+{ extern void cHermiteSplineWithScaledDuration_float_dtor(float* p, int a); extern void* opNew_uint_voidP(int type, float* p); extern void cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(void* r, float* a, float* b, float* c, void* d, float e); /* merge_units */
     float d;
     p->f4 += *dt;
     p->f8 += *dt;
@@ -864,7 +864,7 @@ void cSplinedMotion_Scalar0To1_TeleportByDelta_2(A364B10* p, float* dt)
     p->f8 = Wrap01(p, p->f8);
     d = WrapDelta(p, p->f10 - p->f8);
     p->f10 = p->f8 + d;
-    func_0017CA90(&p->f18, -1);
+    cHermiteSplineWithScaledDuration_float_dtor(&p->f18, -1);
     {
         void* r = opNew_uint_voidP(0x18, &p->f18);
         if (r) cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(r, &p->f8, &p->fC, &p->f10, D_00492EE0, p->f28);

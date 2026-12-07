@@ -1,6 +1,20 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, merge-tool batch tm12)
+## Latest verified snapshot (2026-12-07, naming round 13)
+
+Five more names (4 of the 79 remaining `func_` names, plus one correction).
+- `cHermiteSplineWithScaledDuration_cQuaternion_dtor` (0x17D7F0, corrected)
+  and `cHermiteSplineWithScaledDuration_float_dtor` (0x17CA90).
+- `cHumanCollisionRoutine_WasLowCeilingFound` (0x1AE0B0).
+- `_sceMcpIsSpeckOutBlock` (0x2BB300) and `_sceMcpIsSpeckOutClust`
+  (0x2BB358) in the memory-card library.
+
+Units stay at 3,746. US: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
+PAL 485 and Korean 733 region-source; no carried-over match was lost in
+either region.
+
+## Previous verified snapshot (2026-12-07, merge-tool batch tm12)
 
 Tool-level merging took 3,869 -> 3,746 units (-123) across 53 modules.
 - `tools/merge_units.py --permute-locals N` (+93): when a module's parts
@@ -34,6 +48,7 @@ US: retail SHA-256
 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`.
 PAL 485 and Korean 733 region-source; no carried-over match was lost in
 either region.
+
 ## Previous verified snapshot (2026-12-07, merge batches rm13 + tm11)
 
 Two merge batches were verified together and published as one change:

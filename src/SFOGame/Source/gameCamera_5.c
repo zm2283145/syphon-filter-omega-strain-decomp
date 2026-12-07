@@ -622,7 +622,7 @@ struct Cam310 {
 };
 
 extern "C" {
-void* cHermiteSplineWithScaledDuration_float_dtor(void* p, short f);
+void* cHermiteSplineWithScaledDuration_cQuaternion_dtor(void* p, short f);
 void* opNew_uint_voidP(int size, void* p);
 void cHermiteSplineWithScaledDuration_cQuaternion_ctor(void* p, V* a, V* b, V* c, V* d, float t);
 }
@@ -637,7 +637,7 @@ extern "C" void cSplinedMotion_QuaternionLERP_1_UpdateSplinePoints(Cam310* c)
                 Neg1(p);
         }
         VX z = ZeroX();
-        cHermiteSplineWithScaledDuration_float_dtor(&c->sp, -1);
+        cHermiteSplineWithScaledDuration_cQuaternion_dtor(&c->sp, -1);
         void* p = opNew_uint_voidP(0x50, &c->sp);
         if (p)
             cHermiteSplineWithScaledDuration_cQuaternion_ctor(p, &c->p20, &c->p30, &c->p40, &z, c->sp.t);

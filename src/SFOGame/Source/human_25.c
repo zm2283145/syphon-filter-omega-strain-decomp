@@ -1747,7 +1747,7 @@ void cPointer_cSkaNode_ctor_cSkaNodeP(void* p, int v);
 void* cSkaRequestStream_opShl(void* d, void* s);
 void* cSkaTimeSpan_Normalized_ctor_float_bool(void* d, int k, float f);
 void* cSkaAnimCheckpoints_ActivateCheckpoint(void* x, int i, int id, char* a);
-int func_001AE0B0(char* p, int v);
+int cHumanCollisionRoutine_WasLowCeilingFound(char* p, int v);
 int cHuman_CheckState(char* a, int v);
 char* cSKM_GOBJ_GetModel(char* a);
 void MEMCPY16(void* d, void* s, int n);
@@ -2771,7 +2771,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                 unsigned char h = 0;
                 unsigned char g = 0;
                 if (cHuman_CheckState(a, 4) && AP(0x3310)) g = 1;
-                if (g && func_001AE0B0(AP(0x3310), 0)) h = 1;
+                if (g && cHumanCollisionRoutine_WasLowCeilingFound(AP(0x3310), 0)) h = 1;
                 if (!h) {
                     float cur = ((CtlS*)(a + 0x2EC0))->Cur(0xF);
                     unsigned char f3 = 0;

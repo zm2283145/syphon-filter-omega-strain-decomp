@@ -1040,7 +1040,7 @@ public:
     B4CurveTgt* tgt;
     float f34;
 };
-extern "C" void func_0017CA90(void*, int);
+extern "C" void cHermiteSplineWithScaledDuration_float_dtor(void*, int);
 extern "C" void* opNew_uint_voidP(int, void*);
 extern "C" void cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(float, void*, float*, float*, float*, float*);
 static inline bool b4NonZero(float x) { return !(0.0f == x); }
@@ -1051,7 +1051,7 @@ extern "C" void cSplinedMotion_float_UpdateSplinePoints(B4Curve* p) {
         float s[1];
         void* n;
         s[0] = p->GetSpeed();
-        func_0017CA90(p->f18, -1);
+        cHermiteSplineWithScaledDuration_float_dtor(p->f18, -1);
         n = opNew_uint_voidP(0x18, p->f18);
         if (n) cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(p->f28, n, &p->f8, &p->fC, &p->f10, s);
     } else if (b4NonZero(p->f34)) {

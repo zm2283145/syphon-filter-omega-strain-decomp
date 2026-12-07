@@ -562,7 +562,7 @@ typedef struct AC {
 extern "C" {
 extern float D_0048A1B0;
 extern char D_0048A1A8;
-extern void func_0017CA90(void*, int);
+extern void cHermiteSplineWithScaledDuration_float_dtor(void*, int);
 extern void* opNew_uint_voidP(int, void*);
 extern void cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(void*, float*, float*, float*, void*, float);
 }
@@ -586,7 +586,7 @@ extern "C" void cSplinedMotion_Angle_UpdateSplinePoints(AC* c)
     if (go) {
         void* v;
         c->f10 = c->f8 + WrapPi(c->f10 - c->f8);
-        func_0017CA90(c->a18, -1);
+        cHermiteSplineWithScaledDuration_float_dtor(c->a18, -1);
         v = opNew_uint_voidP(0x18, c->a18);
         if (v) cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(v, &c->f8, &c->fC, &c->f10, &D_0048A1A8, c->f28);
     } else {
@@ -855,7 +855,7 @@ void cSplinedMotion_Scalar0To1_TeleportByDelta(Ch* c, float* dt)
     c->f4 = Clamp(c, c->f4);
     c->f8 = Clamp(c, c->f8);
     c->f10 = c->f8 + Wrap(c, c->f10 - c->f8);
-    func_0017CA90(&c->f18, -1);
+    cHermiteSplineWithScaledDuration_float_dtor(&c->f18, -1);
     v = opNew_uint_voidP(0x18, &c->f18);
     if (v) cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(v, &c->f8, &c->fC, &c->f10, &D_0048A190, c->f28);
 }
@@ -957,7 +957,7 @@ extern "C" void cSplinedMotion_Scalar0To1_UpdateSplinePoints(Ch_001B9050* c)
         if (go) {
             void* v;
             c->f10 = c->f8 + Wrap_001B9050(c, c->f10 - c->f8);
-            func_0017CA90(c->a18, -1);
+            cHermiteSplineWithScaledDuration_float_dtor(c->a18, -1);
             v = opNew_uint_voidP(0x18, c->a18);
             if (v) cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_floatR_floatR_etc(v, &c->f8, &c->fC, &c->f10, &D_0048A180, c->f28);
         } else {

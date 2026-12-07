@@ -1235,15 +1235,6 @@
       "D_004BF710"
     ]
   },
-  "Libs/SFOLib/Source/guiTextArrayWidget": {
-    "merge_data/d_004BF7A8": [
-      "@366"
-    ],
-    "merge_data/d_004BF8E0": [
-      "@5",
-      "D_004BF900"
-    ]
-  },
   "Libs/SFOLib/Source/DME_5": {
     "merge_data/d_004941A0": [
       "dat_004941A0"
@@ -1648,18 +1639,6 @@
     "merge_data/d_004BE470": [
       "@465",
       "@466"
-    ]
-  },
-  "Libs/SFOLib/Source/guiTextWidget_2": {
-    "merge_data/d_004BF2D0": [
-      "@219"
-    ],
-    "merge_data/d_004BF2F0": [
-      "D_004BF2F0",
-      "D_004BF310"
-    ],
-    "merge_data/d_004E0AC0": [
-      "D_004E0AC0"
     ]
   },
   "SFOGame/Source/GuiSubTitleDisplay": {
@@ -2198,24 +2177,6 @@
       "D_004E09F0"
     ]
   },
-  "Libs/SFOLib/Source/guiTextArrayWidget_2": {
-    "merge_data/d_004BF7B0": [
-      "D_004BF7B0"
-    ],
-    "merge_data/d_004BF7C0": [
-      "D_004BF7C0",
-      "D_004BF7E0"
-    ],
-    "merge_data/d_004BF800": [
-      "D_004BF800"
-    ],
-    "merge_data/d_004BF830": [
-      "D_004BF830"
-    ],
-    "merge_data/d_004E0DC0": [
-      "D_004E0DC0"
-    ]
-  },
   "Libs/SFOLib/Source/NPCInfoObject_13": {
     "merge_data/d_00494220": [
       "dat_00494220",
@@ -2738,15 +2699,6 @@
     ],
     "merge_data/d_004BA1B0": [
       "@15"
-    ]
-  },
-  "Libs/SFOLib/Source/animtexman": {
-    "merge_data/d_004BD340": [
-      "@53",
-      "@77"
-    ],
-    "merge_data/d_004E0090": [
-      "D_004E0090"
     ]
   },
   "Libs/SFOLib/Source/motionManager": {
@@ -3524,6 +3476,61 @@
     "merge_data/d_0049ADA0": [
       "@187",
       "@188"
+    ]
+  },
+  "Libs/SFOLib/Source/guiTextWidget": {
+    "merge_data/d_004BF2D0": [
+      "@287"
+    ],
+    "merge_data/d_004BF2F0": [
+      "D_004BF2F0",
+      "D_004BF310"
+    ],
+    "merge_data/d_004BF330": [
+      "D_004BF330"
+    ],
+    "merge_data/d_004BF368": [
+      "D_004BF368"
+    ],
+    "merge_data/d_004E0AC0": [
+      "D_004E0AC0"
+    ]
+  },
+  "Libs/SFOLib/Source/guiTextArrayWidget": {
+    "merge_data/d_004BF7A8": [
+      "@366"
+    ],
+    "merge_data/d_004BF7B0": [
+      "D_004BF7B0"
+    ],
+    "merge_data/d_004BF7C0": [
+      "D_004BF7C0",
+      "D_004BF7E0"
+    ],
+    "merge_data/d_004BF800": [
+      "D_004BF800"
+    ],
+    "merge_data/d_004BF830": [
+      "D_004BF830"
+    ],
+    "merge_data/d_004BF888": [
+      "D_004BF888"
+    ],
+    "merge_data/d_004BF8E0": [
+      "@5",
+      "D_004BF900"
+    ],
+    "merge_data/d_004E0DC0": [
+      "D_004E0DC0"
+    ]
+  },
+  "Libs/SFOLib/Source/animtexman": {
+    "merge_data/d_004BD340": [
+      "@53",
+      "@77"
+    ],
+    "merge_data/d_004E0090": [
+      "D_004E0090"
     ]
   }
 }

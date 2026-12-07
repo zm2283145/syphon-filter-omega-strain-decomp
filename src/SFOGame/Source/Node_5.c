@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/Node: 5 files, 0015C860-0015CA20
+ * SFOGame/Source/Node: 6 files, 0015C860-0015CB10
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -59,6 +59,7 @@ void std_vector_tNodeLink_ctor(Rel_C88* r);
 #endif /* merge_units */
 #define std_vector_tNodeLink_ctor(a0) ((void)std_vector_tNodeLink_ctor((Rel *)(a0))) /* merge_units */
 
+
 Node_C88* cNode_ctor_int_float_float_float_etc(Node_C88* self, int a, int b, int c, float x, float y, float z);
 }
 typedef void (*SetM_C88)(Node_C88*, M_C88*, int);
@@ -83,8 +84,8 @@ Node_C88* cNode_ctor_int_float_float_float_etc(Node_C88* self, int a, int b, int
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-static inline void merge_flush_func_0015C880(void) {}
 #undef std_vector_tNodeLink_ctor /* merge_units */
+static inline void merge_flush_func_0015C880(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0015C880 */
 
@@ -92,7 +93,10 @@ static inline void merge_flush_func_0015C880(void) {}
 #pragma push /* merge_units */
 #pragma cplusplus on
 
+#ifndef NODE_ELEM8_DEFINED
+#define NODE_ELEM8_DEFINED
 DEFINE_RESIZE_ELEMENT(Elem8, 8)
+#endif
 #pragma opt_common_subs off
 DEFINE_VECTOR_RESIZE(std_vector_imp_tNodeLink_resize, Elem8, std_vector_imp_tNodeLink_insert, std_vector_imp_tNodeLink_erase)
 #pragma opt_common_subs reset
@@ -127,3 +131,36 @@ DEFINE_CLEAR_BUFFER_DTOR(std_vector_deleter_tNodeLink_dtor, D_0049C1A8)
 static inline void merge_flush_func_0015CA20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0015CA20 */
+
+/* merge_units: begin func_0015CB10 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#ifndef NODE_ELEM8_DEFINED
+DEFINE_RESIZE_ELEMENT(Elem8, 8)
+#endif
+
+/* Erase a range from a vector of 8-byte elements (same element type as resize). */
+extern "C" Elem8* std_vector_imp_tNodeLink_erase(Elem8ResizeVector* v, Elem8* first, Elem8* last)
+{
+    Elem8* end;
+    Elem8* s;
+    Elem8* d;
+    if (first == last)
+        return first;
+    end = v->data + v->count;
+    if (end - last != 0) {
+        d = first;
+        s = last;
+        while (s < end) {
+            d->words[0] = s->words[0];
+            d->words[1] = s->words[1];
+            s++;
+            d++;
+        }
+    }
+    v->count -= last - first;
+    return first;
+}
+static inline void merge_flush_func_0015CB10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0015CB10 */

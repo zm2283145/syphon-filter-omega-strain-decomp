@@ -1,5 +1,28 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Source merging with rework (rm12)
+
+Declaration-only rework merged 11 more units (4,022 → 4,011):
+
+| Module | Parts | Note |
+|---|---|---|
+| guiTextWidget | 4 → 1 | Whole file |
+| guiTextArrayWidget | 3 → 1 | Whole file |
+| animtexman | 4 → 2 | |
+| Node | 6 → 5 | |
+| scene | 7 → 4 | |
+
+The rework unified prototype families and gave shared inline definitions include guards. The edits are listed in `build/agents/copilot_source_merge_20261204_goal/rm12/rework/edits.txt`.
+
+**Tool gap:** `tools/merge_units.py` does not check `config/same_invocation.json` when a merge changes a unit's compiler. Node_4 had to be backed out because it must be built with b38 together with machine_3/_4.
+
+**Deferred:**
+- iterator functions that return by value in one unit and through a hidden pointer in another (animtexman, scene_3, activation, NetObjectMgr);
+- pickup_menu_4, which belongs to `main/backpack`;
+- player_14/player_5, which use different compilers.
+
+This batch was re-verified on top of Korean round 21 (9c39746d): US SHA unchanged; PAL 485 and Korean 732 region-source functions, with 0 carried-over losses.
+
 ## Source merging with rework (rm11)
 
 Declaration-only rework merged 11 more units (4,033 → 4,022):

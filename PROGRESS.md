@@ -1,6 +1,22 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, Korean round 21)
+## Latest verified snapshot (2026-12-07, source merging batch rm12)
+
+Declaration-only source rework merged 11 more units, taking the tree from 4,022 to 4,011 units:
+- **guiTextWidget:** 4 → 1. `guiTextWidget.cc` is now a whole file.
+- **guiTextArrayWidget:** 3 → 1. `guiTextArrayWidget.cc` is now a whole file.
+- **animtexman:** 4 → 2.
+- **Node:** 6 → 5.
+- **scene:** 7 → 4.
+
+A Node_4 merge was backed out because `config/same_invocation.json` requires that unit to be built with the b38 compiler together with machine_3/_4. Still deferred:
+- iterator functions that return by value in one unit and through a hidden pointer in another (animtexman, scene_3, activation, NetObjectMgr);
+- units that belong to another original file or need another compiler (pickup_menu_4, player);
+- many 2-part files with real code or size differences.
+
+US build unchanged: retail SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, 14,348/14,348 functions. PAL is 14,342/14,342 (485 region-source) and Korean is 14,307/14,342 (732 region-source). Neither region lost a carried-over match.
+
+## Previous verified snapshot (2026-12-07, Korean round 21)
 
 Korean matching (SCKA_200.32): five more functions match through region
 source, so 732 functions match by region source.

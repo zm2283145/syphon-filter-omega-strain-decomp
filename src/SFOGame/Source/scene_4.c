@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/scene: 7 files, 0013DF80-0013E1B0
+ * SFOGame/Source/scene: 23 files, 0013DF80-0013F5F0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -85,11 +85,13 @@ Vec_E070* cObjList_cGOBJPtr_GetList(void* arr);
 void* cObjList_cGOBJPtr_GetList(void*); /* merge_units */
 #define cObjList_cGOBJPtr_GetList(a0) ((Vec_E070 *)cObjList_cGOBJPtr_GetList((a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cArray_cGOBJPtr_Begin(It_E070* out, Vec_E070* v);
 #endif /* merge_units */
 void cArray_cGOBJPtr_Begin(void*, void*); /* merge_units */
 #define cArray_cGOBJPtr_Begin(a0, a1) (cArray_cGOBJPtr_Begin((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 #if 0 /* merge_units */
 void cArray_cGOBJPtr_End(It_E070* out, Vec_E070* v);
@@ -97,11 +99,13 @@ void cArray_cGOBJPtr_End(It_E070* out, Vec_E070* v);
 void cArray_cGOBJPtr_End(void*, void*); /* merge_units */
 #define cArray_cGOBJPtr_End(a0, a1) (cArray_cGOBJPtr_End((void *)(a0), (void *)(a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(It_E070* out, It_E070* in);
 #endif /* merge_units */
 void cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(void*, void*); /* merge_units */
 #define cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(a0, a1) (cArray_cGOBJPtr_ConstIterator_ctor_IteratorR((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 void* GetGOBJActivationMan(void);
 void cGOBJActivationMan_Deactivate(void* mgr, A_E070* a, int f);
@@ -155,6 +159,8 @@ static inline void merge_flush_func_0013E1A0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma bool off
 #pragma cplusplus on
+#ifndef SCENE_VM_DEFINED
+#define SCENE_VM_DEFINED
 static inline void G1(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
 struct V { float x, y, z, w; V& operator=(const V& o) { void* xx = this; G1(this, &o); return *this; } } __attribute__((aligned(16)));
 struct M { V r[4];
@@ -162,6 +168,7 @@ struct M { V r[4];
     const V& GetTrans() const { return r[3]; }
     M(const M& o) { void* d = this; __int128 qa, qb; __asm__ volatile("lq %1, 0x0(%2); lq %0, 0x10(%2); sq %1, 0x0(%3); lq %1, 0x20(%2); sq %0, 0x10(%3); lq %0, 0x30(%2); sq %1, 0x20(%3); sq %0, 0x30(%3)" : "=&r"(qb), "=&r"(qa) : "r"(&o), "r"(d) : "memory"); }
 };
+#endif
 struct tRGBA { float r, g, b, a; };
 struct tIRGBA { int r, g, b, a; };
 struct tFogEnv { float min, max, fnear, ffar; tIRGBA color; tRGBA colorf; char pad[0x50]; };
@@ -233,15 +240,18 @@ void cArray_cGOBJPtr_Begin(It*, void*);
 #endif /* merge_units */
 #define cArray_cGOBJPtr_Begin(a0, a1) (cArray_cGOBJPtr_Begin((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cArray_cGOBJPtr_End(It*, void*);
 #endif /* merge_units */
 #define cArray_cGOBJPtr_End(a0, a1) (cArray_cGOBJPtr_End((void *)(a0), (a1))) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(It*, It*);
 #endif /* merge_units */
 #define cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(a0, a1) (cArray_cGOBJPtr_ConstIterator_ctor_IteratorR((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 void cBBoxMan_SingleVisibilityTest(void*, cBox*, M*, unsigned int*, float*);
 int cNIEventOBJ_GetPAR(cGOBJ_0013E1B0*);
@@ -250,10 +260,22 @@ void cVisionFxMan_ActivateFx(cVisionFxMan*);
 void cLightMan_BuildVisibleLightSubset(void*);
 void cShadowMan_ClearCasters(void*);
 void cShadowMan_ClearReceivers(void*);
+#if 0 /* merge_units */
 void ProcessShadows(FC*);
+#endif /* merge_units */
+struct List_F1A0; /* merge_units */
+void ProcessShadows(List_F1A0* list); /* merge_units */
+#define ProcessShadows(a0) (ProcessShadows((List_F1A0 *)(a0))) /* merge_units */
+
 void cShadowMan_ProcessShadows(void*);
 void cDecalMan_PreRender(void*);
+#if 0 /* merge_units */
 void BatchDraw(FC*, int);
+#endif /* merge_units */
+struct DbWorld; /* merge_units */
+void BatchDraw(DbWorld* w, int sorted); /* merge_units */
+#define BatchDraw(a0, a1) (BatchDraw((DbWorld *)(a0), (a1))) /* merge_units */
+
 void qsort(void*, unsigned int, unsigned int, int (*)(const void*, const void*));
 int CompareVUMs(const void*, const void*);
 void cWaterFx_Render(void*);
@@ -484,6 +506,505 @@ extern "C" void cScene_Render(void* self)
 #undef cArray_cGOBJPtr_Begin /* merge_units */
 #undef cArray_cGOBJPtr_End /* merge_units */
 #undef cArray_cGOBJPtr_ConstIterator_ctor_IteratorR /* merge_units */
+#undef ProcessShadows /* merge_units */
+#undef BatchDraw /* merge_units */
 static inline void merge_flush_func_0013E1B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0013E1B0 */
+
+/* merge_units: begin func_0013ECA0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#ifndef SCENE_VM_DEFINED
+
+#endif
+extern "C" {
+void* cMatrix_InvertRot(void* m);
+int cMatrix_IsZeroTranslation(void* m);
+V* cMatrix_GetTranslation(M* m);
+void cVector_ctor_cVectorR(V* d, V* s);
+void* cVector_NegateXYZ(void* a);
+void* cVector_Rotate_cMatrixR(void* a, void* b);
+void cMatrix_SetTranslation(M* m, V* v);
+}
+extern "C" M cMatrix_Copy_InvertRotTrans(const M* s)
+{
+    M m = *s;
+    M* pm = &m;
+    V tmp;
+    cMatrix_InvertRot(pm);
+    if (!cMatrix_IsZeroTranslation(pm)) {
+        cVector_ctor_cVectorR(&tmp, cMatrix_GetTranslation(pm));
+        cVector_NegateXYZ(&tmp);
+        cVector_Rotate_cMatrixR(&tmp, pm);
+        cMatrix_SetTranslation(pm, &tmp);
+    }
+    return *pm;
+}
+static inline void merge_flush_func_0013ECA0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013ECA0 */
+
+/* merge_units: begin func_0013ED60 */
+#pragma push /* merge_units */
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
+void* cVector_Rotate_cMatrixR(void* a, void* b) {
+    asm {
+        lqc2 vf8, 0x0(a)
+        lqc2 vf4, 0x0(b)
+        lqc2 vf5, 0x10(b)
+        lqc2 vf6, 0x20(b)
+        vmulax.xyz ACC, vf4, vf8x
+        vmadday.xyz ACC, vf5, vf8y
+        vmaddz.xyz vf8, vf6, vf8z
+        sqc2 vf8, 0x0(a)
+    }
+    return a;
+}
+static inline void merge_flush_func_0013ED60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013ED60 */
+
+/* merge_units: begin func_0013ED90 */
+#pragma push /* merge_units */
+void* cVector_NegateXYZ(void* a) {
+    asm {
+        lqc2 vf1, 0x0(a)
+        vsub.xyz vf1, vf0, vf1
+        sqc2 vf1, 0x0(a)
+    }
+    return a;
+}
+static inline void merge_flush_func_0013ED90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013ED90 */
+
+/* merge_units: begin func_0013EDB0 */
+#pragma push /* merge_units */
+int cMatrix_IsZeroTranslation(void* mv) { float* m = (float*)mv; return m[12] == 0.0f && m[13] == 0.0f && m[14] == 0.0f; }
+static inline void merge_flush_func_0013EDB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013EDB0 */
+
+/* merge_units: begin func_0013EE20 */
+#pragma push /* merge_units */
+extern int nActivation_GetFirstTerrainPieceOnGobjList(void);
+
+/* Transpose the upper 3x3 of a 4x4 matrix in place. */
+void* cMatrix_InvertRot(void* mv) {
+    Mtx44* m = (Mtx44*)mv;
+    float m01;
+    float m10;
+    float m02;
+    float m20;
+    float m12;
+    float m21;
+
+    m01 = m->m[0][1];
+    m10 = m->m[1][0];
+    m->m[0][1] = m10;
+    m->m[1][0] = m01;
+    m02 = m->m[0][2];
+    m20 = m->m[2][0];
+    m->m[0][2] = m20;
+    m->m[2][0] = m02;
+    m12 = m->m[1][2];
+    m21 = m->m[2][1];
+    m->m[1][2] = m21;
+    m->m[2][1] = m12;
+    return m;
+}
+
+int cGOBJ_GetBBox(void) {
+    return 0;
+}
+
+/* Init: owner, a value from nActivation_GetFirstTerrainPieceOnGobjList and a set flag. */
+Unk0013EE70* cScene_ctor(Unk0013EE70* self, int owner) {
+    int value;
+
+    self->owner = owner;
+    value = nActivation_GetFirstTerrainPieceOnGobjList();
+    self->value = value;
+    self->valid = 1;
+    return self;
+}
+static inline void merge_flush_func_0013EE20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013EE20 */
+
+/* merge_units: begin func_0013EEB0 */
+#pragma push /* merge_units */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#pragma push
+#pragma optimization_level 3
+int CompareVUMs(const void* arg0, const void* arg1) {
+    unsigned int b = F_(arg1, 0x68, int);
+    unsigned int a = F_(arg0, 0x68, int);
+    if (a < b) return -1; asm { .set reorder } /* barrier: keeps retail label padding */ return b < a;
+}
+#pragma pop
+static inline void merge_flush_func_0013EEB0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013EEB0 */
+
+/* merge_units: begin func_0013EEE0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "vslot_pad.h"
+struct DbObj { VPAD16(a) VPAD4(b) virtual void Draw(); char pad[0x38]; float depth; };
+typedef struct DbWorld { int count; DbObj* items[1]; } DbWorld;
+typedef struct DbMap { int a, b, c, d; } DbMap;
+typedef struct DbPair { float f; DbObj* o; } DbPair;
+typedef struct DbIt { char* p; } DbIt;
+extern "C" {
+extern void* std_tree_pair_float_value_compare_ctor(void* m, unsigned char* cmp, void* alloc);
+#if 0 /* merge_units */
+extern void std_pair_float_cGOBJPtr_ctor(DbPair* p, float* f, DbObj** o);
+#endif /* merge_units */
+FloatIntPair* std_pair_float_cGOBJPtr_ctor(FloatIntPair* p, float* f, int* i); /* merge_units */
+#define std_pair_float_cGOBJPtr_ctor(a0, a1, a2) ((void)std_pair_float_cGOBJPtr_ctor((FloatIntPair *)(a0), (a1), (int *)(a2))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void std_tree_pair_float_value_compare_insert_multi(DbIt* out, DbMap* m, DbPair* kv);
+#endif /* merge_units */
+struct C3FtNode; /* merge_units */
+struct C3FtTree; /* merge_units */
+void std_tree_pair_float_value_compare_insert_multi(C3FtNode** out, C3FtTree* t, float* key); /* merge_units */
+#define std_tree_pair_float_value_compare_insert_multi(a0, a1, a2) (std_tree_pair_float_value_compare_insert_multi((C3FtNode * *)(a0), (C3FtTree *)(a1), (float *)(a2))) /* merge_units */
+
+#if 0 /* merge_units */
+extern void cAssocMultiArray_float_cGOBJPtr_Begin(DbIt* out, DbMap* m);
+#endif /* merge_units */
+void cAssocMultiArray_float_cGOBJPtr_Begin(Iter* out, Tree* t); /* merge_units */
+#define cAssocMultiArray_float_cGOBJPtr_Begin(a0, a1) (cAssocMultiArray_float_cGOBJPtr_Begin((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cAssocMultiArray_float_cGOBJPtr_End(DbIt* out, DbMap* m);
+#endif /* merge_units */
+void cAssocMultiArray_float_cGOBJPtr_End(Iter* out, Tree* t); /* merge_units */
+#define cAssocMultiArray_float_cGOBJPtr_End(a0, a1) (cAssocMultiArray_float_cGOBJPtr_End((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern int cAssocMultiArray_float_cGOBJPtr_Iterator_opNe(DbIt* a, DbIt* b);
+#endif /* merge_units */
+int cAssocMultiArray_float_cGOBJPtr_Iterator_opNe(Iter* a, Iter* b); /* merge_units */
+#define cAssocMultiArray_float_cGOBJPtr_Iterator_opNe(a0, a1) (cAssocMultiArray_float_cGOBJPtr_Iterator_opNe((Iter *)(a0), (Iter *)(a1))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern DbObj** cAssocMultiArray_float_cGOBJPtr_Iterator_opMul(DbIt* it);
+#endif /* merge_units */
+char* cAssocMultiArray_float_cGOBJPtr_Iterator_opMul(Iter16* it); /* merge_units */
+#define cAssocMultiArray_float_cGOBJPtr_Iterator_opMul(a0) ((DbObj * *)cAssocMultiArray_float_cGOBJPtr_Iterator_opMul((Iter16 *)(a0))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cAssocMultiArray_float_cGOBJPtr_Iterator_opInc(DbIt* it);
+#endif /* merge_units */
+Iter* cAssocMultiArray_float_cGOBJPtr_Iterator_opInc(Iter* it); /* merge_units */
+#define cAssocMultiArray_float_cGOBJPtr_Iterator_opInc(a0) ((void)cAssocMultiArray_float_cGOBJPtr_Iterator_opInc((Iter *)(a0))) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void cAssocMultiArray_float_cGOBJPtr_dtor(DbMap* m, short del);
+#endif /* merge_units */
+struct TB5C0; /* merge_units */
+TB5C0* cAssocMultiArray_float_cGOBJPtr_dtor(TB5C0* t, short del); /* merge_units */
+#define cAssocMultiArray_float_cGOBJPtr_dtor(a0, a1) ((void)cAssocMultiArray_float_cGOBJPtr_dtor((TB5C0 *)(a0), (a1))) /* merge_units */
+
+
+}
+
+extern "C" void BatchDraw(DbWorld* w, int sorted)
+{
+    if (!sorted) {
+        DbObj** p;
+        for (p = w->items; p != w->items + w->count; p++)
+            (*p)->Draw();
+    } else {
+        DbMap m;
+        DbPair kv;
+        DbPair tmp;
+        DbIt res;
+        char cmp[4];
+        char alloc[4];
+        float f;
+        DbObj* o;
+        DbIt it;
+        DbIt e;
+        DbObj** p;
+        std_tree_pair_float_value_compare_ctor(&m, (unsigned char*)cmp, alloc);
+        for (p = w->items; p != w->items + w->count; p++) {
+            DbObj* q = *p;
+            float d = q->depth;
+            o = q;
+            f = d;
+            std_pair_float_cGOBJPtr_ctor(&tmp, &f, &o);
+            kv.f = tmp.f;
+            kv.o = tmp.o;
+            std_tree_pair_float_value_compare_insert_multi(&res, &m, &kv);
+        }
+        cAssocMultiArray_float_cGOBJPtr_Begin(&it, &m);
+        cAssocMultiArray_float_cGOBJPtr_End(&e, &m);
+        while (cAssocMultiArray_float_cGOBJPtr_Iterator_opNe(&it, &e)) {
+            DbObj* d = *cAssocMultiArray_float_cGOBJPtr_Iterator_opMul(&it);
+            d->Draw();
+            cAssocMultiArray_float_cGOBJPtr_Iterator_opInc(&it);
+            cAssocMultiArray_float_cGOBJPtr_End(&e, &m);
+        }
+        cAssocMultiArray_float_cGOBJPtr_dtor(&m, -1);
+    }
+}
+#undef std_pair_float_cGOBJPtr_ctor /* merge_units */
+#undef std_tree_pair_float_value_compare_insert_multi /* merge_units */
+#undef cAssocMultiArray_float_cGOBJPtr_Begin /* merge_units */
+#undef cAssocMultiArray_float_cGOBJPtr_End /* merge_units */
+#undef cAssocMultiArray_float_cGOBJPtr_Iterator_opNe /* merge_units */
+#undef cAssocMultiArray_float_cGOBJPtr_Iterator_opMul /* merge_units */
+#undef cAssocMultiArray_float_cGOBJPtr_Iterator_opInc /* merge_units */
+#undef cAssocMultiArray_float_cGOBJPtr_dtor /* merge_units */
+static inline void merge_flush_func_0013EEE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013EEE0 */
+
+/* merge_units: begin func_0013F090 */
+#pragma push /* merge_units */
+typedef struct TB5C0 { int m0; void* m4; } TB5C0;
+#if 0 /* merge_units */
+extern void std_tree_pair_float_value_compare_destroy(TB5C0* t, void* n);
+#endif /* merge_units */
+#pragma push /* merge_units */
+#pragma cplusplus on /* merge_units */
+struct TENode; /* merge_units */
+#pragma pop /* merge_units */
+void std_tree_pair_float_value_compare_destroy(void* t, struct TENode* x); /* merge_units */
+#define std_tree_pair_float_value_compare_destroy(a0, a1) (std_tree_pair_float_value_compare_destroy((void *)(a0), (void *)(a1))) /* merge_units */
+
+
+
+#if 0 /* merge_units */
+extern void operator_delete(void* p);
+#endif /* merge_units */
+#define operator_delete(a0) (operator_delete((a0))) /* merge_units */
+
+TB5C0* cAssocMultiArray_float_cGOBJPtr_dtor(TB5C0* t, short del)
+{
+    if (t) {
+        if (t) {
+            if (t) {
+                if (t->m4)
+                    std_tree_pair_float_value_compare_destroy(t, t->m4);
+            }
+        }
+        if (del > 0)
+            operator_delete(t);
+    }
+    return t;
+}
+#undef std_tree_pair_float_value_compare_destroy /* merge_units */
+#undef operator_delete /* merge_units */
+static inline void merge_flush_func_0013F090(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013F090 */
+
+/* merge_units: begin func_0013F100 */
+#pragma push /* merge_units */
+extern void std_red_black_tree_1_increment(Iter* it);
+
+int cAssocMultiArray_float_cGOBJPtr_Iterator_opNe(Iter* a, Iter* b) {
+    return !(a->p == b->p);
+}
+
+void cAssocMultiArray_float_cGOBJPtr_End(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+
+/* ++it on a tree iterator. */
+Iter* cAssocMultiArray_float_cGOBJPtr_Iterator_opInc(Iter* it) {
+    std_red_black_tree_1_increment(it);
+    return it;
+}
+
+/* Value part of the current tree node (+0x10). */
+char* cAssocMultiArray_float_cGOBJPtr_Iterator_opMul(Iter16* it) {
+    return it->p + 16;
+}
+
+void cAssocMultiArray_float_cGOBJPtr_Begin(Iter* out, Tree* t) {
+    out->p = t->leftmost;
+}
+
+/* Build a (float, int) pair from pointers. */
+FloatIntPair* std_pair_float_cGOBJPtr_ctor(FloatIntPair* p, float* f, int* i) {
+    p->f = *f;
+    p->i = *i;
+    return p;
+}
+static inline void merge_flush_func_0013F100(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013F100 */
+
+/* merge_units: begin func_0013F1A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma opt_propagation off
+class R_F1A0 {
+public:
+    VPAD16(a) VPAD2(b) VPAD1(c)
+    virtual int IsLocal();
+};
+struct Ren_F1A0 { unsigned int f0; char pad4[0x20]; unsigned int f24; };
+struct Obj_F1A0 { char pad[0x49]; unsigned char kind; char pad4a[0xE]; R_F1A0* recv; char pad5c[0xC]; Ren_F1A0* ren; };
+struct List_F1A0 { int n; Obj_F1A0* items[1]; };
+extern "C" {
+extern unsigned char g_IsMultiplayer;
+void cShadowMan_AddReceiver(void* mgr, Obj_F1A0* o, int flag);
+void cShadowMan_AddCaster(void* mgr, Obj_F1A0* o, int mode);
+}
+extern "C" void ProcessShadows(List_F1A0* list)
+{
+    Obj_F1A0** p;
+    for (p = list->items; p != list->items + list->n; p++) {
+        Obj_F1A0* o = *p;
+        if (o->kind == 1) {
+            Ren_F1A0* r = o->ren;
+            if (r->f24 & 0x60) { unsigned char v = r->f0 != 0; if (v)
+                cShadowMan_AddReceiver(D_00543790, o, 0); }
+        } else if (o->kind == 2) {
+            Obj_F1A0* c = o;
+            unsigned char local = 0;
+            R_F1A0* rc = c->recv;
+            if (rc && rc->IsLocal())
+                local = 1;
+            if (g_IsMultiplayer) {
+                if (local)
+                    cShadowMan_AddCaster(D_00543790, c, 2);
+            } else if (local) {
+                cShadowMan_AddCaster(D_00543790, c, 2);
+            } else {
+                cShadowMan_AddCaster(D_00543790, c, 1);
+            }
+        }
+    }
+}
+static inline void merge_flush_func_0013F1A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013F1A0 */
+
+/* merge_units: begin weapon_13F310 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "tree_erase3.h"
+
+extern "C" { char D_0049B030[] = "allocator.hh"; }
+DEFINE_TREE_ERASE3(std_tree_pair_float_value_compare_destroy, 0xC, std_tree_pair_float_value_compare_alloc, std_tree_pair_float_value_compare_node_alloc, cAllocator_pair_float_destroy, cAllocator_node_deallocate_nodeP_uint, opDelete_nodeP_int_bool_charP_etc, D_0049B030, 0x64)
+static inline void merge_flush_weapon_13F310(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end weapon_13F310 */
+
+/* merge_units: begin func_0013F5F0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+
+#if 0 /* merge_units */
+extern "C" void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
+#endif /* merge_units */
+#define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((a0), (a1), (a2), (a3))) /* merge_units */
+
+
+/* Free an allocation under the allocator guard (TENode* as declared by tree_erase3.h). */
+extern "C" void opDelete_nodeP_int_bool_charP_etc(TENode* allocation, int pool, int flags, char* file, int line)
+{
+    AllocGuard guard;
+    cMemMan_Deallocate(pool, allocation, file, line);
+}
+#undef cMemMan_Deallocate /* merge_units */
+static inline void merge_flush_func_0013F5F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013F5F0 */
+
+/* merge_units: begin func_0013F6A0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" { extern char D_0049B030[]; void cMemMan_Deallocate(int pool, void* p, char* file, int line); }
+extern "C" void cAllocator_node_deallocate_nodeP_uint(void* tree, TENode* node, int count)
+{
+    if (node) {
+        AllocGuard guard;
+        cMemMan_Deallocate(0, node, D_0049B030, 0x64);
+    }
+}
+static inline void merge_flush_func_0013F6A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013F6A0 */
+
+/* merge_units: begin func_0013F740 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+void* std_tree_pair_float_value_compare_node_alloc(void* self) {
+    return (char*)self + 4;
+}
+
+void cAllocator_pair_float_destroy(void* a, void* v) {
+}
+
+void* std_tree_pair_float_value_compare_alloc(void* self) {
+    return self;
+}
+static inline void merge_flush_func_0013F740(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013F740 */
+
+/* merge_units: begin func_0013F770 */
+#pragma push /* merge_units */
+/* float-keyed tree: find insert position, then insert via std_tree_pair_float_value_compare_insert_node_at */
+typedef struct C3FtNode { struct C3FtNode* left; struct C3FtNode* right; int pad; float key; } C3FtNode;
+typedef struct C3FtTree { int pad; C3FtNode* root; } C3FtTree;
+extern C3FtNode* std_tree_pair_float_value_compare_insert_node_at(C3FtTree* t, C3FtNode* parent, unsigned char left, unsigned char leftmost, float* key);
+void std_tree_pair_float_value_compare_insert_multi(C3FtNode** out, C3FtTree* t, float* key)
+{
+    C3FtNode* parent = (C3FtNode*)&t->root;
+    C3FtNode* n = t->root;
+    unsigned char left = 1;
+    unsigned char leftmost = left;
+    while (n != 0) {
+        parent = n;
+        if (*key < n->key) {
+            n = n->left;
+            left = 1;
+        } else {
+            n = n->right;
+            left = 0;
+            leftmost = 0;
+        }
+    }
+    *out = std_tree_pair_float_value_compare_insert_node_at(t, parent, left, leftmost, key);
+}
+static inline void merge_flush_func_0013F770(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013F770 */
+
+/* merge_units: begin func_0013F800 */
+#pragma push /* merge_units */
+void* std_tree_pair_float_value_compare_ctor(void* mv, unsigned char* cmp, void* alloc) {
+    Map* m = (Map*)mv;
+    m->count = 0;
+    m->head = 0;
+    m->cmp = *cmp;
+    m->hp = &m->head;
+    return m;
+}
+static inline void merge_flush_func_0013F800(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013F800 */

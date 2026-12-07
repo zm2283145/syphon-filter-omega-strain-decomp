@@ -310,7 +310,7 @@ matches, but a data relocation target differs); `mismatch`.
     `GuiOnlineOptions_onMessage` and `Actor_HandleObjectAction` take the PAL forms (four more names in
     `region_kor_names.h`).
   * **Same family, still open** (right length, two registers swapped between the hoisted address and another temporary):
-    `cBaseObjList_Purge` (matched in round 15), `GuiMissionList_UpdateSelectList`, `cScriptInterpreter_SymbolTable_dtor`,
+    `cBaseObjList_Purge` (matched in round 15), `GuiMissionList_UpdateSelectList`, `cScriptInterpreter_SymbolTable_dtor` (matched in round 18),
     `cScriptInterpreter_removeString` (also `i <= n`), `cNIEventFloatTrack_Init_cPopulationR` (one `nop`).
 
 * **Round 11 (claude-kor-3): SDK ez libraries and UI additions (606 -> 628).**
@@ -521,6 +521,17 @@ matches, but a data relocation target differs); `mismatch`.
     function).
   * **`cSkaPlaybackGroup_Rewind`.** The clamp's upper bound is a local (`float hi = 1.0f;`), which puts `0.0f` in `$f0`.
 
+* **Round 18 (copilot-kor-7): symbol-table clear loops.**
+  * **`cScriptInterpreter_SymbolTable_dtor`.** Both clear loops (the vectors at 0x20 and 0x10) are guarded `do`-loops
+    (`i = 0; if (0 < n) { void*** pd = &self->v.data; do { ... (*pd)[i] ... } while (++i < n); }`), which hoists the
+    vector's data address as in Korean. The declaration order (`pd, i, n` for the first loop, `pd, n, i` for the
+    second) gives the Korean register assignment.
+  * Still open with the same form: `cNIEventFloatTrack_Init_cPopulationR` (2 words: Korean keeps an empty preheader
+    `addiu; nop`), the keyframe updates and `GuiSlideShow_onInput` (2 and 4 words: Korean keeps a loop-invariant load
+    as `addiu rX,base,off; lw rY,0(rX)`, which this compiler always folds to `lw rY,off(base)`),
+    `GuiSlideShow_NextSlide` (5 words, two registers swapped in the forward search) and
+    `GuiAgentCreate_NextScreen` (5 words, join-block copy placement).
+
 ## Blockers / skipped
 
 * Keyframe updates (`cKeyframeAnimation_float/cXyz/tRGB_Update`): the first search loop
@@ -565,7 +576,7 @@ matches, but a data relocation target differs); `mismatch`.
 
 ## Results
 
-722 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
+723 Korean-different functions match. Round 1 matched 269, round 2 reached 323,
 round 3 reached 344, round 4 reached 359, round 5 reached 375, round 6 reached 450,
 round 7 reached 503 (SFOLobby and lobby UI, data strings, address overrides, the
 KOREAN language entry, and the cGameSystem_dtor frame; after merging the PAL work at

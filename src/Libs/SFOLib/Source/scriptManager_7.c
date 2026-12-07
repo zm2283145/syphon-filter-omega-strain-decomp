@@ -4,6 +4,7 @@
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
+#include "region.h"
 /* merge_units: begin func_003DC5A0 */
 #pragma push /* merge_units */
 #include "types.h"
@@ -217,9 +218,20 @@ extern "C" Self_3DC8A0* cScriptInterpreter_SymbolTable_dtor(Self_3DC8A0* self, s
             self->v60.count = 0;
         }
         {
+#if REGION_KOR
+            void*** pd; int i; int n = self->v20.count;
+            i = 0;
+            if (0 < n) {
+                pd = &self->v20.data;
+                do {
+                    if ((*pd)[i]) Free_3DC8A0(*std_vector_intPtr_opIndex(&self->v20, i), 0xB3D);
+                } while (++i < n);
+            }
+#else
             int i; int n = self->v20.count;
             for (i = 0; i < n; i++)
                 if (self->v20.data[i]) Free_3DC8A0(*std_vector_intPtr_opIndex(&self->v20, i), 0xB3D);
+#endif
         }
         {
             int n = self->v0.count; int i;
@@ -229,11 +241,23 @@ extern "C" Self_3DC8A0* cScriptInterpreter_SymbolTable_dtor(Self_3DC8A0* self, s
             }
         }
         {
+#if REGION_KOR
+            void*** pd; int n = self->v10.count; int i;
+            i = 0;
+            if (0 < n) {
+                pd = &self->v10.data;
+                do {
+                    RefB_3DC8A0* r = (RefB_3DC8A0*)(*pd)[i];
+                    if (r) r->refs--;
+                } while (++i < n);
+            }
+#else
             int n = self->v10.count; int i;
             for (i = 0; i < n; i++) {
                 RefB_3DC8A0* r = (RefB_3DC8A0*)self->v10.data[i];
                 if (r) r->refs--;
             }
+#endif
         }
         {
             VObj_3DC8A0* o; int n = self->v50.count; int i;

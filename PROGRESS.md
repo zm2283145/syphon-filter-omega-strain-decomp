@@ -1,6 +1,20 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-06, source merging batch rm7)
+## Latest verified snapshot (2026-12-06, Korean round 18)
+
+Korean matching (SCKA_200.32): cScriptInterpreter_SymbolTable_dtor now matches
+through region source (its two clear loops become guarded do-while loops with a
+block-scoped pointer to the vector data), so 723 functions match by region
+source. The Korean region_hunks manifest is regenerated, which also refreshes
+the hunks for the rm7 files.
+
+Korean: 14,297 / 14,342 functions, 3,619,032 / 3,659,108 code bytes (98.90%).
+PAL is unchanged at 14,342 / 14,342 (485 region-source). The US build is
+unchanged: retail SHA-256
+`9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`. No
+carried-over match was lost in either region.
+
+## Previous verified snapshot (2026-12-06, source merging batch rm7)
 
 Hand rework merged 5 more units, taking the tree from 4,076 to 4,071.
 Modules: frontCharacter 3 → 2, hud_weapon 3 → 2, inventory 6 → 5 and npc

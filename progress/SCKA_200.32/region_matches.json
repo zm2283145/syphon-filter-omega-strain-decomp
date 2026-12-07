@@ -5359,6 +5359,15 @@
    "carry_status": "absent"
   },
   {
+   "name": "cScriptInterpreter_SymbolTable_dtor",
+   "symbol": "cScriptInterpreter_SymbolTable_dtor",
+   "unit": "Libs/SFOLib/Source/scriptManager_7",
+   "region_address": "0x00401F00",
+   "us_address": "0x003DC8A0",
+   "size": 1520,
+   "carry_status": "absent"
+  },
+  {
    "name": "cScriptInterpreter_exportData",
    "symbol": "cScriptInterpreter_exportData",
    "unit": "Libs/SFOLib/Source/scriptManager_5",
@@ -7916,6 +7925,6 @@
    "carry_status": "unconfirmed"
   }
  ],
- "count": 722,
- "bytes": 502232
+ "count": 723,
+ "bytes": 503752
 }

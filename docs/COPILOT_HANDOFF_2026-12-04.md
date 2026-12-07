@@ -1,5 +1,35 @@
 # GitHub Copilot handoff · December 4, 2026
 
+## Merge-tool fixes (tm10)
+
+Tool improvements merged 27 more units (4,011 → 3,984). Merged modules:
+- mwUtils_PS2
+- main/game
+- main/NetObjectMgr (the 0x42CF30 run)
+- scene
+- activation
+- tremor
+- hud_netlobby
+- WaterFx
+- lib/medius (one run)
+- collision
+- animtexman
+- materialProperties
+- SFOLib NetObjectMgr
+
+Tool changes, documented in `docs/merge_units.md`:
+1. **Same-invocation guard.** The tool refuses a merge that would change the compiler of a unit listed in `config/same_invocation.json`. Node_3/_4/_5 are refused this way. Allowed groups are checked inside the shared compile run, but no real case has exercised that path yet.
+2. **Return-type conflicts.** Each block gets its own prototype re-declared inside it, so MW emits the same direct call. In C the prototype goes inside the function body; in C++ it goes in a per-block namespace. Casting through a function pointer is not byte-neutral because it becomes an indirect call. This fix unblocked 15 of the 17 merged files.
+
+Still blocked:
+- humanAnimData literal pooling.
+- `main/NetObjectMgr_3`, which needs hand prototype alignment.
+- `main/gameFrontEnd`, a front-end module that would merge 2 → 1 but was deliberately skipped.
+
+`build/agents/copilot_source_merge_20261204_goal/tm10/tool/deferred.txt` lists the 386 units in eligible modules that remain blocked.
+
+Verification: US SHA unchanged; PAL 485 and Korean 732 region-source functions, with 0 carried-over losses.
+
 ## Source merging with rework (rm12)
 
 Declaration-only rework merged 11 more units (4,022 → 4,011):

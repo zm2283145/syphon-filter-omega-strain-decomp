@@ -1,5 +1,5 @@
 /*
- * Libs/SFOLib/Source/animtexman: 12 files, 003D1950-003D20F0
+ * Libs/SFOLib/Source/animtexman: 19 files, 003D1950-003D2600
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -43,6 +43,7 @@ extern AnimTbl* g_TextureMgr;
 #endif /* merge_units */
 extern char g_TextureMgr []; /* merge_units */
 #define g_TextureMgr (*(AnimTbl **)&g_TextureMgr) /* merge_units */
+
 
 int Libc_Rand(void);
 static inline float RandF() { return (float)Libc_Rand() / 2147483648.0f; }
@@ -116,11 +117,13 @@ extern VT3D1B60 D_004E0080;
 extern char D_004E0080 []; /* merge_units */
 #define D_004E0080 (*(VT3D1B60*)&D_004E0080) /* merge_units */
 
+
 extern VT3D1B60 D_004E0060;
 #if 0 /* merge_units */
 extern M3D1B60* g_TextureMgr;
 #endif /* merge_units */
 #define g_TextureMgr (*(M3D1B60 **)&g_TextureMgr) /* merge_units */
+
 
 
 
@@ -258,18 +261,31 @@ extern char D_004E0080[];
 #define D_004E0080 ((char*)&D_004E0080) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern "C" void cScrollAnimTexture_Update();
 #endif /* merge_units */
+namespace mu_func_003D1E90 { extern "C" void cScrollAnimTexture_Update(); } /* merge_units */
+#define cScrollAnimTexture_Update mu_func_003D1E90::cScrollAnimTexture_Update /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern "C" void cScrollAnimTexture_Reset();
 #endif /* merge_units */
-#define cScrollAnimTexture_Reset(a0) (cScrollAnimTexture_Reset((Link2 *)(a0))) /* merge_units */
+namespace mu_func_003D1E90 { extern "C" void cScrollAnimTexture_Reset(); } /* merge_units */
+#define cScrollAnimTexture_Reset mu_func_003D1E90::cScrollAnimTexture_Reset /* merge_units */
 
 
+
+#if 0 /* merge_units */
 extern "C" void cScrollAnimTexture_dtor();
+#endif /* merge_units */
+struct VC_003D2910; /* merge_units */
+extern "C" VC_003D2910* cScrollAnimTexture_dtor(VC_003D2910* self, short deleteFlag); /* merge_units */
+namespace mu_func_003D1E90 { extern "C" void cScrollAnimTexture_dtor(); } /* merge_units */
+#define cScrollAnimTexture_dtor mu_func_003D1E90::cScrollAnimTexture_dtor /* merge_units */
+
 void * const D_004E0090[6] = { (void*)0x0, (void*)0x0, (void*)cScrollAnimTexture_Update, (void*)cScrollAnimTexture_Reset, (void*)cScrollAnimTexture_dtor, (void*)0x0 };
 
 /* Constructor: installs the base vtable D_004E0080, stores the leading fields, installs vtable ((char*)D_004E0090), copies pos[0..1] and calls virtual +0xC. */
@@ -287,7 +303,9 @@ extern "C" Obj* cScrollAnimTexture_ctor(Obj* self, float* pos, int a2, int a3, i
     return self;
 }
 #undef D_004E0080 /* merge_units */
+#undef cScrollAnimTexture_Update /* merge_units */
 #undef cScrollAnimTexture_Reset /* merge_units */
+#undef cScrollAnimTexture_dtor /* merge_units */
 static inline void merge_flush_func_003D1E90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D1E90 */
@@ -335,10 +353,12 @@ extern char g_Video;
 extern char g_Video []; /* merge_units */
 #define g_Video (*(char*)&g_Video) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern char * g_TextureMgr;
 #endif /* merge_units */
 #define g_TextureMgr (*(char **)&g_TextureMgr) /* merge_units */
+
 
 
 
@@ -452,49 +472,49 @@ extern int XLib_GetTexMan(char*);
 #if 0 /* merge_units */
 extern int opNe_cConstLListIteratorR_cConstLListIteratorR_5(int*, int);
 #endif /* merge_units */
-#define opNe_cConstLListIteratorR_cConstLListIteratorR_5(a0, a1) (opNe_cConstLListIteratorR_cConstLListIteratorR_5((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cLList_cAnimTexturePtr_End(int*, int);
 #endif /* merge_units */
-#define cLList_cAnimTexturePtr_End(a0, a1) (cLList_cAnimTexturePtr_End((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cConstLListIterator_cAnimTexturePtr_opInc(int*);
 #endif /* merge_units */
-#define cConstLListIterator_cAnimTexturePtr_opInc(a0) ((void)cConstLListIterator_cAnimTexturePtr_opInc((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int cTexture_GetName(int);
 #endif /* merge_units */
-#define cTexture_GetName(a0) ((int)cTexture_GetName((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int cAnimTexture_GetTextureId(Ent3D2190*);
 #endif /* merge_units */
-#define cAnimTexture_GetTextureId(a0) (cAnimTexture_GetTextureId((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern Ent3D2190** cConstLListIterator_cAnimTexturePtr_opMul(int*);
 #endif /* merge_units */
-#define cConstLListIterator_cAnimTexturePtr_opMul(a0) ((Ent3D2190 * *)cConstLListIterator_cAnimTexturePtr_opMul((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int cConstLListIterator_cAnimTexturePtr_ctor(int*, int*);
 #endif /* merge_units */
-#define cConstLListIterator_cAnimTexturePtr_ctor(a0, a1) ((int)cConstLListIterator_cAnimTexturePtr_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cLList_cAnimTexturePtr_Begin(int*, int);
 #endif /* merge_units */
-#define cLList_cAnimTexturePtr_Begin(a0, a1) (cLList_cAnimTexturePtr_Begin((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 extern int strcmp(int, int);
@@ -503,15 +523,17 @@ extern char g_Video[];
 #endif /* merge_units */
 #define g_Video ((char*)&g_Video) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern Mgr3D2190* g_TextureMgr;
 #endif /* merge_units */
 #define g_TextureMgr (*(Mgr3D2190 **)&g_TextureMgr) /* merge_units */
 
+
 #pragma push
 #pragma opt_common_subs off
 void cAnimTexMan_DecTextureFrame(int list, int name)
-{
+{ extern int opNe_cConstLListIteratorR_cConstLListIteratorR_5(int*, int); extern void cLList_cAnimTexturePtr_End(int*, int); extern void cConstLListIterator_cAnimTexturePtr_opInc(int*); extern int cTexture_GetName(int); extern int cAnimTexture_GetTextureId(Ent3D2190*); extern Ent3D2190** cConstLListIterator_cAnimTexturePtr_opMul(int*); extern int cConstLListIterator_cAnimTexturePtr_ctor(int*, int*); extern void cLList_cAnimTexturePtr_Begin(int*, int); /* merge_units */
     int it[1];
     int b[1];
     int e[1];
@@ -550,14 +572,6 @@ int db;
     }
 }
 #pragma pop
-#undef opNe_cConstLListIteratorR_cConstLListIteratorR_5 /* merge_units */
-#undef cLList_cAnimTexturePtr_End /* merge_units */
-#undef cConstLListIterator_cAnimTexturePtr_opInc /* merge_units */
-#undef cTexture_GetName /* merge_units */
-#undef cAnimTexture_GetTextureId /* merge_units */
-#undef cConstLListIterator_cAnimTexturePtr_opMul /* merge_units */
-#undef cConstLListIterator_cAnimTexturePtr_ctor /* merge_units */
-#undef cLList_cAnimTexturePtr_Begin /* merge_units */
 #undef g_Video /* merge_units */
 #undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_003D2190(void) {} /* merge_units */
@@ -574,49 +588,49 @@ typedef struct Mgr3D2320 { char p0[8]; Tex3D2320** list; } Mgr3D2320;
 #if 0 /* merge_units */
 extern int opNe_cConstLListIteratorR_cConstLListIteratorR_5(int*, int);
 #endif /* merge_units */
-#define opNe_cConstLListIteratorR_cConstLListIteratorR_5(a0, a1) (opNe_cConstLListIteratorR_cConstLListIteratorR_5((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cLList_cAnimTexturePtr_End(int*, int);
 #endif /* merge_units */
-#define cLList_cAnimTexturePtr_End(a0, a1) (cLList_cAnimTexturePtr_End((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cConstLListIterator_cAnimTexturePtr_opInc(int*);
 #endif /* merge_units */
-#define cConstLListIterator_cAnimTexturePtr_opInc(a0) ((void)cConstLListIterator_cAnimTexturePtr_opInc((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int cTexture_GetName(int);
 #endif /* merge_units */
-#define cTexture_GetName(a0) ((int)cTexture_GetName((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int cAnimTexture_GetTextureId(Ent3D2320*);
 #endif /* merge_units */
-#define cAnimTexture_GetTextureId(a0) (cAnimTexture_GetTextureId((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern Ent3D2320** cConstLListIterator_cAnimTexturePtr_opMul(int*);
 #endif /* merge_units */
-#define cConstLListIterator_cAnimTexturePtr_opMul(a0) ((Ent3D2320 * *)cConstLListIterator_cAnimTexturePtr_opMul((void *)(a0))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int cConstLListIterator_cAnimTexturePtr_ctor(int*, int*);
 #endif /* merge_units */
-#define cConstLListIterator_cAnimTexturePtr_ctor(a0, a1) ((int)cConstLListIterator_cAnimTexturePtr_ctor((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern void cLList_cAnimTexturePtr_Begin(int*, int);
 #endif /* merge_units */
-#define cLList_cAnimTexturePtr_Begin(a0, a1) (cLList_cAnimTexturePtr_Begin((void *)(a0), (void *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -625,10 +639,11 @@ extern Mgr3D2320* g_TextureMgr;
 #define g_TextureMgr (*(Mgr3D2320 **)&g_TextureMgr) /* merge_units */
 
 
+
 #pragma push
 #pragma opt_common_subs off
 void cAnimTexMan_IncTextureFrame(int list, int name)
-{
+{ extern int opNe_cConstLListIteratorR_cConstLListIteratorR_5(int*, int); extern void cLList_cAnimTexturePtr_End(int*, int); extern void cConstLListIterator_cAnimTexturePtr_opInc(int*); extern int cTexture_GetName(int); extern int cAnimTexture_GetTextureId(Ent3D2320*); extern Ent3D2320** cConstLListIterator_cAnimTexturePtr_opMul(int*); extern int cConstLListIterator_cAnimTexturePtr_ctor(int*, int*); extern void cLList_cAnimTexturePtr_Begin(int*, int); /* merge_units */
     int it[1];
     int b[1];
     int e[1];
@@ -668,14 +683,6 @@ int db;
 }
 #pragma pop
 #undef g_Video /* merge_units */
-#undef opNe_cConstLListIteratorR_cConstLListIteratorR_5 /* merge_units */
-#undef cLList_cAnimTexturePtr_End /* merge_units */
-#undef cConstLListIterator_cAnimTexturePtr_opInc /* merge_units */
-#undef cTexture_GetName /* merge_units */
-#undef cAnimTexture_GetTextureId /* merge_units */
-#undef cConstLListIterator_cAnimTexturePtr_opMul /* merge_units */
-#undef cConstLListIterator_cAnimTexturePtr_ctor /* merge_units */
-#undef cLList_cAnimTexturePtr_Begin /* merge_units */
 #undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_003D2320(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -690,9 +697,27 @@ struct Raw_24B0 { int p; };
 struct S_24B0 { int a, b, c; unsigned char dirty; };
 extern "C" {
 Raw_24B0 std_list_deleter_voidPtr_begin_void(void*);
+#if 0 /* merge_units */
 Raw_24B0 std_list_cAnimTexturePtr_end(void*);
+#endif /* merge_units */
+void std_list_cAnimTexturePtr_end(Iter* out, Tree* t); /* merge_units */
+namespace mu_func_003D24B0 { extern "C" Raw_24B0 std_list_cAnimTexturePtr_end(void*); } /* merge_units */
+#define std_list_cAnimTexturePtr_end mu_func_003D24B0::std_list_cAnimTexturePtr_end /* merge_units */
+
+#if 0 /* merge_units */
 void std_list_cAnimTexturePtr_generic_iterator_ctor(char**, const Raw_24B0&);
+#endif /* merge_units */
+Word* std_list_cAnimTexturePtr_generic_iterator_ctor(Word* dst, Word* src); /* merge_units */
+namespace mu_func_003D24B0 { extern "C" void std_list_cAnimTexturePtr_generic_iterator_ctor(char**, const Raw_24B0&); } /* merge_units */
+#define std_list_cAnimTexturePtr_generic_iterator_ctor mu_func_003D24B0::std_list_cAnimTexturePtr_generic_iterator_ctor /* merge_units */
+
+#if 0 /* merge_units */
 void cLListIterator_cAnimTexturePtr_ctor_listR(char**, const Raw_24B0&);
+#endif /* merge_units */
+Word* cLListIterator_cAnimTexturePtr_ctor_listR(Word* dst, Word* src); /* merge_units */
+namespace mu_func_003D24B0 { extern "C" void cLListIterator_cAnimTexturePtr_ctor_listR(char**, const Raw_24B0&); } /* merge_units */
+#define cLListIterator_cAnimTexturePtr_ctor_listR mu_func_003D24B0::cLListIterator_cAnimTexturePtr_ctor_listR /* merge_units */
+
 }
 extern "C" void cAnimTexMan_NextFrame(S_24B0* self, float dt) {
     char* end1;
@@ -719,6 +744,208 @@ extern "C" void cAnimTexMan_NextFrame(S_24B0* self, float dt) {
         }
     }
 }
+#undef std_list_cAnimTexturePtr_end /* merge_units */
+#undef std_list_cAnimTexturePtr_generic_iterator_ctor /* merge_units */
+#undef cLListIterator_cAnimTexturePtr_ctor_listR /* merge_units */
 static inline void merge_flush_func_003D24B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D24B0 */
+
+/* merge_units: begin func_003D2600 */
+#pragma push /* merge_units */
+Word* cLListIterator_cAnimTexturePtr_ctor_listR(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+void std_list_cAnimTexturePtr_end(Iter* out, Tree* t) {
+    out->p = &t->header;
+}
+
+Word* std_list_cAnimTexturePtr_generic_iterator_ctor(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+static inline void merge_flush_func_003D2600(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D2600 */
+
+/* merge_units: begin func_003D2630 */
+#pragma push /* merge_units */
+#pragma mpwc_relax on
+int std_list_deleter_voidPtr_erase_listdeleter(char *, int, char *);                     
+int std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(char *, int *);
+Word* cLListIterator_cAnimTexturePtr_ctor_cLListIteratorR(Word* dst, Word* src);
+int opNe_cLListIteratorR_cLListIteratorR_10(L4Iter* a, L4Iter* b);
+L4Iter* cLListIterator_cAnimTexturePtr_opInc(L4Iter* it);
+int* cLListIterator_cAnimTexturePtr_opMul(L4Iter* it);
+float* cLListIterator_cAnimTexturePtr_opAssign(float* dst, float* src);
+void* cLListIterator_cAnimTexturePtr_ctor_void(void* self);
+
+void cAnimTexMan_Remove(int arg0, int arg1) {
+    int sp4C;
+    int sp48;
+    int sp44;
+    int sp40;
+    int sp3C;
+    int sp38;
+    int sp34;
+
+    cLListIterator_cAnimTexturePtr_ctor_void((void*)&sp3C);
+    cLList_cAnimTexturePtr_Begin((Iter*)&sp38, (PtrVec*)arg0);
+    cLListIterator_cAnimTexturePtr_opAssign((float*)&sp3C, (float*)&sp38);
+    cLList_cAnimTexturePtr_End((Iter*)&sp34, (Tree*)arg0);
+    while (opNe_cLListIteratorR_cLListIteratorR_10((L4Iter*)&sp3C, (L4Iter*)&sp34) != 0) {
+        { int v = *cLListIterator_cAnimTexturePtr_opMul((L4Iter*)&sp3C); if (v == arg1) break; }
+        cLListIterator_cAnimTexturePtr_opInc((L4Iter*)&sp3C);
+        cLList_cAnimTexturePtr_End((Iter*)&sp34, (Tree*)arg0);
+    }
+    cLListIterator_cAnimTexturePtr_ctor_cLListIteratorR((Word*)&sp4C, (Word*)&sp3C);
+    sp48 = sp4C;
+    std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&sp40, &sp48);
+    std_list_deleter_voidPtr_erase_listdeleter(&sp44, arg0, &sp40);
+}
+static inline void merge_flush_func_003D2630(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D2630 */
+
+/* merge_units: begin func_003D2710 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Container/iterator helpers; original translation unit not identified yet.
+ */
+
+
+extern L4Iter* std_list_deleter_voidPtr_insert(L4Iter* out, Tree* t, L4Iter* pos, int* value);
+L4Iter* std_list_cAnimTexturePtr_push_front(Tree* t, int* value);
+
+Word* cLListIterator_cAnimTexturePtr_ctor_cLListIteratorR(Word* dst, Word* src) {
+    dst->value = src->value;
+    return dst;
+}
+
+/* Iterator inequality. */
+int opNe_cLListIteratorR_cLListIteratorR_10(L4Iter* a, L4Iter* b) {
+    return a->node != b->node;
+}
+
+/* Iterator increment. */
+L4Iter* cLListIterator_cAnimTexturePtr_opInc(L4Iter* it) {
+    it->node = it->node->next;
+    return it;
+}
+
+/* Iterator dereference. */
+int* cLListIterator_cAnimTexturePtr_opMul(L4Iter* it) {
+    return &it->node->value;
+}
+
+float* cLListIterator_cAnimTexturePtr_opAssign(float* dst, float* src) {
+    *dst = *src;
+    return dst;
+}
+
+void* cLListIterator_cAnimTexturePtr_ctor_void(void* self) {
+    return self;
+}
+
+/* Inserts a value (by copy). */
+void cAnimTexMan_Add(Tree* t, int value) {
+    int loc[1];
+
+    loc[0] = value;
+    std_list_cAnimTexturePtr_push_front(t, loc);
+}
+
+/* Inserts *value using the word at +8 of the container as the position hint. */
+L4Iter* std_list_cAnimTexturePtr_push_front(Tree* t, int* value) {
+    L4Iter it[2];
+
+    it[0].node = (L4Node*)t->unk8;
+    return std_list_deleter_voidPtr_insert(&it[1], t, &it[0], value);
+}
+static inline void merge_flush_func_003D2710(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D2710 */
+
+/* merge_units: begin func_003D27E0 */
+#pragma push /* merge_units */
+typedef struct TC8E0 { char pad[0x10]; void* vt; } TC8E0;
+extern void * const D_004E00A8[];
+#if 0 /* merge_units */
+extern void std_list_cAnimTexturePtr_dtor(void* self, short del);
+#endif /* merge_units */
+void* std_list_cAnimTexturePtr_dtor(void* self, short deleteFlag); /* merge_units */
+
+TC8E0* cAnimTexMan_dtor(TC8E0* self, short del)
+{ extern void std_list_cAnimTexturePtr_dtor(void* self, short del); /* merge_units */
+    if (self) {
+        self->vt = ((char*)((char*)D_004E00A8));
+        if (self)
+            std_list_cAnimTexturePtr_dtor(self, 0);
+        if (del > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004E00A8[3] = { (void*)0x0, (void*)0x0, (void*)cAnimTexMan_dtor };
+static inline void merge_flush_func_003D27E0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D27E0 */
+
+/* merge_units: begin func_003D2850 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "obj_list_dtor.h"
+
+/* Destroy an object list: erase all nodes, optionally delete. */
+DEFINE_OBJ_LIST_DTOR(std_list_cAnimTexturePtr_dtor)
+static inline void merge_flush_func_003D2850(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D2850 */
+
+/* merge_units: begin func_003D28D0 */
+#pragma push /* merge_units */
+extern int std_list_deleter_voidPtr_ctor_void(L4ScalarCollection*);
+
+Unk3D28D0* cAnimTexMan_ctor(Unk3D28D0* self) {
+    self->vtable = ((char*)D_004E00A8);
+    std_list_deleter_voidPtr_ctor_void(&self->coll);
+    self->unk0C = 0;
+    return self;
+}
+static inline void merge_flush_func_003D28D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D28D0 */
+
+/* merge_units: begin func_003D2910 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" void operator_delete(void* allocation);
+
+
+
+extern "C" void* const D_004E0090[];
+#if 0 /* merge_units */
+extern "C" char D_004E0080[];
+#endif /* merge_units */
+#define D_004E0080 ((char*)&D_004E0080) /* merge_units */
+
+struct VC_003D2910 { char pad[0x10]; void* vtable; };
+extern "C" VC_003D2910* cScrollAnimTexture_dtor(VC_003D2910* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004E0090);
+        if (self)
+            self->vtable = D_004E0080;
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+#undef D_004E0080 /* merge_units */
+static inline void merge_flush_func_003D2910(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003D2910 */

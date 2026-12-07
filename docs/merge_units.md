@@ -264,6 +264,26 @@ How each block is put together:
   prototype (undefined at the end of the block), so they keep their
   argument count (MWCC then calls through a register, `lui`/`addiu`/`jalr`,
   so such merges rarely match).
+- **Block-scope redeclarations** (last resort, tried after the forms above
+  fail to compile or match). A typical case: one unit's iterator helper
+  returns a struct by value (`Iter f_end(void *)`), while the unit that
+  defines it uses a hidden result pointer (`void f_end(Iter *out, Tree *t)`),
+  as in animtexman, scene, activation and NetObjectMgr. The block's own
+  prototype is disabled at file scope as usual. Then:
+  - in a C block, each function that uses the name gets
+    `extern <own prototype>;` at the start of its body;
+  - in a C++ block (the prototype must be `extern "C"`), the block declares
+    `namespace mu_<block> { extern "C" <own prototype>; }` and
+    `#define f mu_<block>::f` until its end.
+  MWCC accepts both forms after the other prototype or definition, and emits
+  the same direct `jal` and argument setup as in the unit's own file (tested
+  on mw38). It is only byte-neutral when the other declaration is in scope
+  *before* the block. With the definition later in the file, the code
+  differed in tests, and the group's byte check rejects it. A later block
+  that uses the function without declaring it (it relied on the earlier
+  block's declaration in its own file) gets the same redeclaration, but only
+  if every use is inside a function definition. A file-scope macro might
+  define the function.
 - **Blocks that disagree on the number of parameters** (`void *h(S *p, int n);`
   in one block, `void h(void *p);` or `int h(void);` in another): when no
   prototype is variadic and every parameter and non-void result is word-sized
@@ -356,6 +376,19 @@ writing:
 - **Different compiler family.** MW and EE-GCC units are never mixed. Two MW
   units built with different kinds (mw38/mw50/mw304/mw) join only if the
   merged file matches with one of the two kinds.
+- **Same-invocation units** (`config/same_invocation.json`, e.g. `machine_3`
+  and `machine_4` are compiled in one `cwps2-3.0b38` run after `Node_4`,
+  because they depend on its compiler state). A group that contains a key or
+  an earlier unit, or one of its dependents, must keep every such unit's
+  compiler kind, and all keys in a group must list the same earlier units.
+  A key also needs an MW kind with a 16-byte aligned rule. Otherwise the
+  candidate is refused ("same_invocation: ... would change compiler to ...").
+  When a group contains keys, the check compiles the merged file after their
+  earlier units, as `tools/compile_after.py` does. When it contains earlier
+  units, each dependent is compiled after the merged file instead of the
+  original earlier sources, and its object must stay byte-identical. When a
+  merge renames such a unit, `config/same_invocation.json` is rewritten with
+  the new name.
 - **Data pieces not adjacent**, without `--section-aware`, in `splat.yaml`. A `data/` unit, another
   module's data, or out-of-order data lies between them. This was the most
   common reason. In `SFOGame/Source/AIMsgs` (then `main/aiMsgs`), each function's 12-byte `.data` string is

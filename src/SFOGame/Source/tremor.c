@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/tremor: 5 files, 002722B0-002728F0
+ * SFOGame/Source/tremor: 6 files, 002722B0-00272920
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -304,3 +304,83 @@ ret:
 static inline void merge_flush_func_002728F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002728F0 */
+
+/* merge_units: begin func_00272920 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(10)
+#include "alloc_guard.h"
+
+struct cTremorObj;
+struct TNode;
+struct cTremorManager { cLList mTremors; };
+
+extern "C" {
+#if 0 /* merge_units */
+LIt* std_list_cTremorObjPtr_generic_iterator_ctor(LIt* d, DIt* s);
+#endif /* merge_units */
+namespace mu_func_00272920 { extern "C" LIt* std_list_cTremorObjPtr_generic_iterator_ctor(LIt* d, DIt* s); } /* merge_units */
+#define std_list_cTremorObjPtr_generic_iterator_ctor mu_func_00272920::std_list_cTremorObjPtr_generic_iterator_ctor /* merge_units */
+
+#if 0 /* merge_units */
+void std_list_cTremorObjPtr_end(LIt* out, cLList* l);
+#endif /* merge_units */
+namespace mu_func_00272920 { extern "C" void std_list_cTremorObjPtr_end(LIt* out, cLList* l); } /* merge_units */
+#define std_list_cTremorObjPtr_end mu_func_00272920::std_list_cTremorObjPtr_end /* merge_units */
+
+#if 0 /* merge_units */
+cLListIterator* cLListIterator_cTremorObjPtr_ctor(cLListIterator* d, LIt* s);
+#endif /* merge_units */
+namespace mu_func_00272920 { extern "C" cLListIterator* cLListIterator_cTremorObjPtr_ctor(cLListIterator* d, LIt* s); } /* merge_units */
+#define cLListIterator_cTremorObjPtr_ctor mu_func_00272920::cLListIterator_cTremorObjPtr_ctor /* merge_units */
+
+#if 0 /* merge_units */
+void std_list_cTremorObjPtr_generic_iterator_opCast(DIt* out, LIt* s);
+#endif /* merge_units */
+namespace mu_func_00272920 { extern "C" void std_list_cTremorObjPtr_generic_iterator_opCast(DIt* out, LIt* s); } /* merge_units */
+#define std_list_cTremorObjPtr_generic_iterator_opCast mu_func_00272920::std_list_cTremorObjPtr_generic_iterator_opCast /* merge_units */
+
+void std_list_cTremorObjPtr_dtor(void*, int);
+void operator_delete(void*);
+}
+
+static inline void Free_00272920(void* p) { AllocGuard g; cMemMan_Deallocate(0, p, D_004A8EF0, 0x31); }
+/* delete of a cTremorObj: class operator delete wrapping the allocator lock */
+static inline void Free1(void* p) { Free_00272920(p); }
+
+static inline void Begin3_00272920(cLList* l, LIt* b) { DIt a; std_list_deleter_voidPtr_begin_void(&a, l); std_list_cTremorObjPtr_generic_iterator_ctor(b, &a); }
+static inline void Begin2_00272920(cLList* l, LIt* b) { Begin3_00272920(l, b); }
+static inline void Begin1_00272920(cLList* l, cLListIterator* out) { LIt b; Begin2_00272920(l, &b); out->p = b.p; }
+static inline void Begin0_00272920(cLList* l, cLListIterator* out) { Begin1_00272920(l, out); }
+static inline void End4_00272920(cLList* l, cLListIterator* f);
+static inline void End3_00272920(cLList* l, cLListIterator* f) { End4_00272920(l, f); }
+static inline void End4_00272920(cLList* l, cLListIterator* f) { LIt e; std_list_cTremorObjPtr_end(&e, l); cLListIterator_cTremorObjPtr_ctor(f, &e); }
+static inline void End2_00272920(cLList* l, cLListIterator* f) { End3_00272920(l, f); }
+static inline void Erase3_00272920(cLList* l, LIt* c, LIt* g) { DIt r; DIt d; LIt* pc = c; std_list_cTremorObjPtr_generic_iterator_opCast(&d, pc); std_list_deleter_voidPtr_erase_listdeleter(&r, l, &d); std_list_cTremorObjPtr_generic_iterator_ctor(g, &r); }
+static inline cLListIterator Erase0_00272920(cLList* l, cLListIterator* cur);
+static inline cLListIterator Erase1_00272920(cLList* l, cLListIterator* cur) { return Erase0_00272920(l, cur); }
+static inline cLListIterator Erase0_00272920(cLList* l, cLListIterator* cur) { LIt g; LIt c; std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&c, cur); Erase3_00272920(l, &c, &g); return cLListIterator(g); }
+static inline bool NotEnd_00272920(cLList* l, cLListIterator& c) { cLListIterator f; End2_00272920(l, &f); return c.p != f.p; }
+
+extern "C" cTremorManager* cTremorManager_dtor(cTremorManager* self, short flag)
+{
+    if (self) {
+        cLListIterator curr;
+        cTremorObj* obj;
+        for (Begin0_00272920(&self->mTremors, &curr); NotEnd_00272920(&self->mTremors, curr); ) {
+            obj = curr.p->data;
+            curr = Erase1_00272920(&self->mTremors, &curr);
+            Free1(obj);
+        }
+        if (self) std_list_cTremorObjPtr_dtor(self, 0);
+        if (flag > 0) operator_delete(self);
+    }
+    return self;
+}
+#undef std_list_cTremorObjPtr_generic_iterator_ctor /* merge_units */
+#undef std_list_cTremorObjPtr_end /* merge_units */
+#undef cLListIterator_cTremorObjPtr_ctor /* merge_units */
+#undef std_list_cTremorObjPtr_generic_iterator_opCast /* merge_units */
+static inline void merge_flush_func_00272920(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00272920 */

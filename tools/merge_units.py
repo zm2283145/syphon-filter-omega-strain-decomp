@@ -50,6 +50,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -1054,9 +1055,11 @@ def struct_tags(text):
     return out
 
 
-def pin_decl(it, p, pin, ci, cpp, in_c, types, done, tags=()):
+def pin_decl(it, p, pin, ci, cpp, in_c, types, done, tags=(), local=False):
     """(replacement text, has call macro) for a block's prototype p of a function
-    that a macro or header declares as pin = (tokens, chunk index), or None."""
+    that a macro or header declares as pin = (tokens, chunk index), or None.
+    local: the block redeclares the function itself (see local_ok), so no call
+    macro is needed."""
     vals, first = pin
     a, b = proto_sig(p[0], p[1]), proto_sig(p[0], vals)
     if a is None or b is None or a == b:
@@ -1099,6 +1102,8 @@ def pin_decl(it, p, pin, ci, cpp, in_c, types, done, tags=()):
     text = "".join(fwd)
     if ci < first and not done:
         text += ('extern "C" ' if cpp and not in_c else "") + c_text(vals) + f"; {TAG}\n"
+    if local:
+        return text, False
     mac = call_macro(p[0], p[1], vals, not cpp)
     if not mac and len(a[1]) == len(b[1]) and a[1] != b[1]:
         return None  # the calls cannot keep the block's own argument conversions
@@ -1135,6 +1140,54 @@ def shared_strings(text):
     return False
 
 
+LOCAL = "local"  # synthesize(cast=LOCAL): cast, plus block-scope redeclarations
+
+
+def local_ok(it, p, cxx, in_c, here):
+    """True if a block's prototype p of a function declared earlier with another
+    prototype (e.g. returning a struct by value vs. through a hidden pointer) can be
+    repeated in the block: at block scope in its functions (C), or as the same
+    extern "C" function in a namespace of the block (C++)."""
+    if p[0] in here or it.static or "(" not in p[1][p[1].index(p[0]):]:
+        return False
+    if cxx:
+        return bool(in_c) or '"C"' in [v for _, v in it.s]
+    return not in_c and '"C"' not in [v for _, v in it.s]
+
+
+def cxx_local(it, name, label):
+    """A C++ block's own extern "C" prototype of name, in a namespace of the block,
+    and a macro that makes the block's uses of name refer to it (MW accepts the
+    second extern "C" declaration with another type there)."""
+    d = re.sub(r'^\s*extern\s+"C"\s*', "", it.text.strip())
+    d = re.sub(r"^\s*extern\s+", "", d).rstrip().rstrip(";")
+    ns = f"mu_{label}"
+    return (f'namespace {ns} {{ extern "C" {d}; }} {TAG}\n'
+            f"#define {name} {ns}::{name} {TAG}\n")
+
+
+def with_local_decls(text, local):
+    """A function definition with `extern <prototype>;` for each function of local
+    (name -> prototype text) it uses, at the start of its body."""
+    toks = tokens(text)
+    depth = 0
+    for k, v, s, e in toks:
+        if k in ("ws", "cmt"):
+            continue
+        if v in "([":
+            depth += 1
+        elif v in ")]":
+            depth -= 1
+        elif v == "{" and depth == 0:
+            body = text[e:]
+            decls = [d if d.startswith("extern") else "extern " + d
+                     for n, d in local.items() if re.search(r"\b" + re.escape(n) + r"\b", body)]
+            if not decls:
+                return text
+            return text[:e] + " " + " ".join(d.rstrip(";").rstrip() + ";" for d in decls) + f" {TAG}" + text[e:]
+    return text
+
+
 def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     """Merged source for chunks (in order). Returns the text.
 
@@ -1167,6 +1220,7 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
     pin_done = set()
     carried = {}  # function -> call macro of the latest block that declared it with one
     obj_carried = {}  # object -> object macro of the latest block that declared it with one
+    local_carried = {}  # function -> prototype the latest block redeclared it with (cast=LOCAL)
     hdr_cast = {}  # function -> (pointer type, signature) of a header declaration renamed away
     for ci, c in enumerate(chunks):
         text = c.text
@@ -1218,6 +1272,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 for n, d in HEADERS.defs(hp)[2].items():
                     hdr_sigs.setdefault(n, proto_sig(n, d))
         block_mac, block_plain, block_hdr = {}, set(), {}
+        block_local = {}  # function -> the block's own prototype, declared in its functions (cast=LOCAL)
+        block_local_x = {}  # likewise, declared in a namespace of a C++ block
         modes, mode, stack = [], False, []
         for it in items:
             pm = re.match(r"\s*#\s*pragma\s+(push|pop|cplusplus\s+(on|off|reset))\b", it.text) if it.pp else None
@@ -1236,6 +1292,24 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
             if use is not None and (mac := call_macro(n, mine, theirs, not use)):
                 block.append(f"{mac} {TAG}\n")
                 undefs.append(n)
+        for n, d in local_carried.items():
+            # a later block using a function an earlier block redeclared for itself (its
+            # declaration was in scope from that block in their original file)
+            if n in own or n in undefs or re.search(r"#\s*define\s+" + re.escape(n) + r"\b", text):
+                continue
+            uses = [(it, md) for it, md in zip(items, modes)
+                    if not it.pp and re.search(r"\b" + re.escape(n) + r"\b", it.text)]
+            if not uses or any(it.kind != "func" or n in it.names for it, _ in uses):
+                continue  # e.g. a macro at file scope that defines the function
+            use = uses[0][1]
+            if use:
+                fake = SimpleNamespace(text=d)
+                block.append(f"#pragma push {TAG}\n#pragma cplusplus on {TAG}\n"
+                             + cxx_local(fake, n, c.label).split("\n")[0]
+                             + f"\n#pragma pop {TAG}\n#define {n} mu_{c.label}::{n} {TAG}\n")
+                undefs.append(n)
+            elif use is not None:
+                block_local[n] = re.sub(r'^\s*extern\s+"C"\s*', "", d)
         for n, (mac, sig) in hdr_cast.items():
             # a later block calling a function whose header declaration was renamed away
             # (its own copy of the include was dropped as a duplicate) calls it through
@@ -1367,7 +1441,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 elif p and p[0] in here:
                     pass
                 elif cast and p and len(pinned.get(p[0], ())) == 2 and p[0] not in macros and (ci, p[0]) not in kr \
-                        and (pin := pin_decl(it, p, pinned[p[0]], ci, cxx, in_c, types, p[0] in pin_done, tags)):
+                        and (pin := pin_decl(it, p, pinned[p[0]], ci, cxx, in_c, types, p[0] in pin_done, tags,
+                                             cast == LOCAL and local_ok(it, p, cxx, in_c, here))):
                     # a macro or header declares the function with another prototype: declare
                     # it like that (once) and call it through a call macro
                     block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{pin[0]}")
@@ -1376,11 +1451,19 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                         block_mac[p[0]] = (p[1], pinned[p[0]][0])
                     else:
                         block_plain.add(p[0])
+                        if cast == LOCAL and local_ok(it, p, cxx, in_c, here):
+                            if cxx:
+                                block.append(cxx_local(it, p[0], c.label))
+                                undefs.append(p[0])
+                                block_local_x[p[0]] = it.text.strip()
+                            else:
+                                block_local[p[0]] = it.text.strip()
                     pin_done.add(p[0])
                     protos[p[0]] = pinned[p[0]][0]
                     declared.add(p[0])
                     continue
                 elif cast and p and p[0] in protos and protos[p[0]] != p[1] and p[0] not in macros \
+                        and not (cast == LOCAL and local_ok(it, p, cxx, in_c, here)) \
                         and (mac := call_macro(p[0], p[1], protos[p[0]], not cxx)):
                     n = p[0]
                     block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n{mac} {TAG}\n")
@@ -1393,7 +1476,17 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                     # in C, the calls go through a pointer cast to the block's own prototype
                     # (an object-like macro, so the block's argument count still compiles)
                     block.append(f"{lead}{bol(block, lead)}#if 0 {TAG}\n{it.text.strip()}\n#endif {TAG}\n")
-                    if not cxx and p[0] not in here and "(" in p[1][p[1].index(p[0]):]:
+                    if cast == LOCAL and local_ok(it, p, cxx, in_c, here):
+                        # the block's functions declare the function again with the
+                        # block's own prototype (C: at block scope; C++: in a namespace),
+                        # so that their calls compile as in the block's own file
+                        if cxx:
+                            block.append(cxx_local(it, p[0], c.label))
+                            undefs.append(p[0])
+                            block_local_x[p[0]] = it.text.strip()
+                        else:
+                            block_local[p[0]] = it.text.strip()
+                    elif not cxx and p[0] not in here and "(" in p[1][p[1].index(p[0]):]:
                         k = p[1].index(p[0])
                         ftype = c_text(p[1][:k] + ["(", "*", ")"] + p[1][k + 1:])
                         block.append(f"#define {p[0]} (({ftype}){p[0]}) {TAG}\n")
@@ -1426,6 +1519,8 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
                 declared.update(it.names)
             elif it.kind in ("func", "var"):
                 p = proto(it)
+                if it.kind == "func" and block_local and not cxx and not in_c:
+                    it.text = with_local_decls(it.text, block_local)
                 if it.kind == "func" and p and p[0] in upgrades and not it.static \
                         and (not cxx or in_c or '"C"' in [v for _, v in it.s]) \
                         and (m := re.match(r'(\s*(?:extern\s+"C"\s+)?)void(\s+)' + re.escape(p[0]) + r"\s*\(", it.text)):
@@ -1454,7 +1549,10 @@ def synthesize(chunks, unit_dir, mw, title, cast=False, noreuse=False):
         for n in block_plain:
             carried.pop(n, None)
             hdr_cast.pop(n, None)
+            local_carried.pop(n, None)
         carried.update(block_mac)
+        local_carried.update(block_local)
+        local_carried.update(block_local_x)
         hdr_cast.update(block_hdr)
         for n in block_objs:
             obj_carried.pop(n, None)
@@ -1559,6 +1657,15 @@ def load_layout():
     i0, i1, segs, indent = ip.load_segments(y)
     end_off = ip.end_of_segments(y, i1)
     return y, i0, i1, segs, indent, end_off
+
+
+SAME_INVOCATION = ROOT / "config" / "same_invocation.json"
+
+
+def load_same_invocation():
+    """{unit: [earlier units]}: units configure.py compiles in one Metrowerks run after
+    the earlier units' sources (config/same_invocation.json)."""
+    return json.loads(SAME_INVOCATION.read_text()) if SAME_INVOCATION.exists() else {}
 
 
 def unit_kind(name, overrides):
@@ -1782,6 +1889,81 @@ class Checker:
                      "mw50": os.environ.get("CW50_DIR")}
         self.work = ROOT / "build" / "merge_units"
         self.work.mkdir(parents=True, exist_ok=True)
+        # config/same_invocation.json: {unit: [earlier units]} compiled in one compiler run
+        self.after = load_same_invocation()
+        self.dependents = {}
+        for unit, earlier in self.after.items():
+            for e in earlier:
+                self.dependents.setdefault(e, []).append(unit)
+        self.overrides = {}
+        self._dep_objects = {}
+
+    def invocation(self, names, kind, start):
+        """(earlier sources, None) for a group of units under config/same_invocation.json,
+        or (None, reason) if the group cannot keep the same compiler and invocation.
+
+        A unit compiled after earlier units (a key) passes its earlier sources on to the
+        whole group; an earlier unit (a value) keeps its dependents only if they are built
+        with the group's compiler (dependents_ok then compares their objects)."""
+        keys = [n for n in names if n in self.after]
+        earlier = list(dict.fromkeys(e for n in keys for e in self.after[n]))
+        for n in keys:
+            if set(self.after[n]) != set(earlier):
+                return None, f"same_invocation: {n} and {keys[0]} are compiled after different units"
+        for n in names:
+            if (n in self.after or n in self.dependents) and unit_kind(n, self.overrides) != kind:
+                return None, f"same_invocation: {n} would change compiler to {kind}"
+        for e in earlier:
+            if e in names:
+                return None, f"same_invocation: {e} is compiled before {keys[0]} in one run"
+            if unit_kind(e, self.overrides) != kind:
+                return None, f"same_invocation: {e} is not built with {kind}"
+        if keys and (kind not in MW_KINDS or start % 16):
+            return None, "same_invocation: the group is not a 16-byte aligned Metrowerks unit"
+        for n in names:
+            for d in self.dependents.get(n, []):
+                if d in names:
+                    return None, f"same_invocation: {n} is compiled before {d} in one run"
+                if unit_kind(d, self.overrides) != kind:
+                    return None, f"same_invocation: {d} (compiled after {n}) is not built with {kind}"
+        return [ROOT / "src" / (e + ".c") for e in earlier], None
+
+    def _dependent_object(self, unit, sources):
+        """Bytes of unit's object compiled in one run after sources, or None."""
+        kind = unit_kind(unit, self.overrides)
+        obj, _ = self.cm.compile_with(kind, ROOT / "src" / (unit + ".c"), ["-Iinclude", "-Isrc"],
+                                      self.dirs, sources)
+        if obj is None:
+            return None
+        try:
+            return Path(obj).read_bytes()
+        finally:
+            os.unlink(obj)
+
+    def dependents_ok(self, text, unit_dir, names):
+        """None if every unit compiled after one of names (config/same_invocation.json)
+        gives the same object when compiled after the merged text instead, else the reason."""
+        deps = list(dict.fromkeys(d for n in names for d in self.dependents.get(n, [])))
+        if not deps:
+            return None
+        fd, src = tempfile.mkstemp(prefix=".merge_units_", suffix=".c", dir=unit_dir)
+        os.close(fd)
+        Path(src).write_text(text, newline="\n")
+        try:
+            for d in deps:
+                old = [ROOT / "src" / (e + ".c") for e in self.after[d]]
+                new = list(dict.fromkeys(Path(src) if e in names else ROOT / "src" / (e + ".c")
+                                         for e in self.after[d]))
+                if d not in self._dep_objects:
+                    self._dep_objects[d] = self._dependent_object(d, old)
+                before = self._dep_objects[d]
+                if before is None:
+                    return f"same_invocation: {d} does not compile after {', '.join(self.after[d])}"
+                if self._dependent_object(d, new) != before:
+                    return f"same_invocation: {d} compiles differently after the merged text"
+            return None
+        finally:
+            os.unlink(src)
 
     def nxt(self, k):
         return self.segs[k + 1][0] if k + 1 < len(self.segs) else self.end_off
@@ -1794,11 +1976,12 @@ class Checker:
                 a = int(m.group(1), 16)
         return a
 
-    def check(self, text, kind, unit_dir, text_idx, pieces):
+    def check(self, text, kind, unit_dir, text_idx, pieces, after=()):
         """None if the merged text reproduces the retail code/data of the group, else the reason.
 
         text_idx: segment indices of the group's c units; pieces: segment indices
-        of its data subsegments (adjacent, in order)."""
+        of its data subsegments (adjacent, in order); after: earlier sources compiled
+        before the text in one Metrowerks run (config/same_invocation.json)."""
         from elftools.elf.elffile import ELFFile
         # in the unit's directory, so that #include "x.h" finds the same files as in the build
         fd, src = tempfile.mkstemp(prefix=".merge_units_", suffix=".c", dir=unit_dir)
@@ -1809,7 +1992,7 @@ class Checker:
             # Metrowerks: stop after a few errors so that the (tail-truncated) output keeps the
             # first one, not a cascade (e.g. a whole block parsed as "unknown assembler instruction")
             limit = ["-maxerrors", "3"] if kind in MW_KINDS else []
-            obj, err = self.cm.compile_with(kind, Path(src), limit + ["-Iinclude", "-Isrc"], self.dirs)
+            obj, err = self.cm.compile_with(kind, Path(src), limit + ["-Iinclude", "-Isrc"], self.dirs, after)
             if obj is None:
                 return "compile: " + first_error(err)
             start = self.segs[text_idx[0]][0] + BASE
@@ -1983,21 +2166,29 @@ def plan_run(chk, mod, idx, segs, overrides, dpieces, log, lookahead=1):
                 segs[j][2] in chk.section_layouts for j in members):
             return None, "data subsegments not adjacent to the group's"
         cs = cur[2] + [chunk for u in following for chunk in u[3]]
+        names = [segs[j][2] for j in members]
         why = None
         for k in dict.fromkeys([cur[0], *(u[2] for u in following)]):
-            for cast in ([True] if cur[4] else [False, True]):
+            earlier, why = chk.invocation(names, k, segs[members[0]][0] + BASE)
+            if earlier is None:
+                continue
+            prev = None
+            for cast in ([LOCAL] if cur[4] == LOCAL else [True, LOCAL] if cur[4] else [False, True, LOCAL]):
                 text = synthesize(cs, unit_dir, family(k) == "mw", mod, cast, cur[5])
-                if cast and not cur[4] and (not why.startswith("compile") or (
-                        f"#if 0 {TAG}" not in text and f"__mu_" not in text)):
+                if text == prev or (cast is True and not cur[4] and (not why.startswith("compile") or (
+                        f"#if 0 {TAG}" not in text and f"__mu_" not in text))):
+                    prev = text
                     continue
-                why = chk.check(text, k, unit_dir, members, ps)
+                prev = text
+                why = chk.check(text, k, unit_dir, members, ps, earlier) or chk.dependents_ok(text, unit_dir, names)
                 if why is None:
                     return [k, members, cs, text, cast, cur[5]], None
-                if not cur[5] and family(k) == "mw" and not why.startswith("compile") \
+                if not cur[5] and family(k) == "mw" and not why.startswith(("compile", "same_invocation")) \
                         and shared_strings(text):
                     # string literals pooled across the merged blocks
                     text = synthesize(cs, unit_dir, True, mod, cast, True)
-                    if chk.check(text, k, unit_dir, members, ps) is None:
+                    if chk.check(text, k, unit_dir, members, ps, earlier) is None \
+                            and chk.dependents_ok(text, unit_dir, names) is None:
                         return [k, members, cs, text, cast, True], None
         return None, why
 
@@ -2110,6 +2301,7 @@ def main():
     todo = [(m, idx) for m, idx in allruns
             if m in want and (len(idx) > 1 or needs_part_name(m, segs[idx[0]][2]))]
     chk = Checker(segs, end_off, args.section_aware)
+    chk.overrides = overrides
 
     def work(r):
         m, idx = r
@@ -2163,7 +2355,10 @@ def main():
                 if not any(BEGIN.match(l) for l in text.split("\n")):
                     text = synthesize(chunks, files_dir(m), kind in MW_KINDS,
                                       f"{m}: 1 file, {segs[members[0]][0] + BASE:08X}")
-                    why = chk.check(text, kind, files_dir(m), members, dpieces.get(old, []))
+                    earlier, why = chk.invocation([old], kind, segs[members[0]][0] + BASE)
+                    if earlier is not None:
+                        why = (chk.check(text, kind, files_dir(m), members, dpieces.get(old, []), earlier)
+                               or chk.dependents_ok(text, files_dir(m), [old]))
                     if why is not None:
                         print(f"  {old}: stays (as a one-block file: {why})")
                         continue
@@ -2227,6 +2422,12 @@ def main():
     op.write_text(json.dumps(overrides, indent=2) + "\n", newline="\n")
     if layouts or lp.exists():
         lp.write_text(json.dumps(layouts, indent=2) + "\n", newline="\n")
+    if any(n in rename for k, v in chk.after.items() for n in [k, *v]):
+        # the merged units keep their place in their compiler run under their new names
+        after = {}
+        for k, v in chk.after.items():
+            after[rename.get(k, k)] = list(dict.fromkeys(rename.get(e, e) for e in v))
+        SAME_INVOCATION.write_text(json.dumps(after, indent=2) + "\n", newline="\n")
     print(f"merged {len(old_files)} units into {len(new_files)}")
 
 

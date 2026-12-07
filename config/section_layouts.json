@@ -3524,6 +3524,15 @@
       "D_004E0DC0"
     ]
   },
+  "main/game/game_4": {
+    "merge_data/d_00489BF8": [
+      "dat_00489BF8",
+      "dat_00489C00"
+    ],
+    "merge_data/d_0049ADD0": [
+      "@93"
+    ]
+  },
   "Libs/SFOLib/Source/animtexman": {
     "merge_data/d_004BD340": [
       "@53",
@@ -3531,6 +3540,20 @@
     ],
     "merge_data/d_004E0090": [
       "D_004E0090"
+    ],
+    "merge_data/d_004E00A8": [
+      "D_004E00A8"
+    ]
+  },
+  "Libs/SFOLib/Source/NetObjectMgr_2": {
+    "merge_data/d_004BFB00": [
+      "@140"
+    ],
+    "merge_data/d_004BFBB8": [
+      "D_004BFBB8"
+    ],
+    "merge_data/d_004E0F20": [
+      "D_004E0F20"
     ]
   }
 }

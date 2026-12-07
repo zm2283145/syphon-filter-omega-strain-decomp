@@ -1,589 +1,838 @@
 /*
- * Libs/SFOLib/Source/collision: 2 files, 003BDF20-003BDF60
+ * Libs/SFOLib/Source/collision: 8 files, 003C19A0-003C26D0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_003BDF20 */
+/* merge_units: begin func_003C19A0 */
 #pragma push /* merge_units */
 #include "types.h"
-#include "vu0_ops.h"
-int cVector_IsZero(void* v) {
-    return VU0_IsZero4(v);
-}
-static inline void merge_flush_func_003BDF20(void) {} /* merge_units */
-#pragma pop /* merge_units */
-/* merge_units: end func_003BDF20 */
 
-/* merge_units: begin func_003BDF60 */
+#define F_(b, o, T) (*(T*)((char*)(b) + (o)))
+#define NULL 0
+#pragma mpwc_relax on
+int cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(int, int *);                             
+int cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(int, int *);                             
+
+void cCollisionModel_Data_BoundingBox(int arg0) {
+    int sp1C;
+    int sp18;
+
+    if (F_(arg0, 0x4, int) > 0) {
+        sp1C = F_(arg0, 0x8, int);
+        cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_2(arg0, &sp1C);
+        return;
+    }
+    sp18 = F_(arg0, 0x10, int);
+    cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress(arg0, &sp18);
+}
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003C19A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003C19A0 */
+
+/* merge_units: begin func_003C19F0 */
 #pragma push /* merge_units */
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
+typedef struct Bytes4 { unsigned char c[4]; } Bytes4;
+
+typedef struct ColNode {
+    char pad[0x20];
+    int child[8];
+} ColNode;
+
+typedef struct ColLeaf {
+    char pad[0x24];
+    int p;
+    char pad2[8];
+} ColLeaf;
+
+typedef struct ColTri {
+    float f0;
+    short idx[3];
+    unsigned char col[1];
+    unsigned char rgb[3];
+    char pad[2];
+} ColTri;
+
+typedef struct ColTri20 {
+    char pad[0x20];
+} ColTri20;
+
+typedef struct ColTri40 {
+    char pad[0x40];
+} ColTri40;
+
+typedef struct ColSurf {
+    char b0;
+    char b1;
+    char name[14];
+} ColSurf;
+
+typedef struct ColHdr {
+    char magic[2];
+    signed char tag;
+    unsigned char version;
+    unsigned int nNodes;
+    int nodes;
+    unsigned int nLeaves;
+    int leaves;
+    unsigned int nTris;
+    int tris;
+    int pad1C;
+    int verts;
+    int p24;
+    unsigned int nSurf;
+    int surf;
+} ColHdr;
+
+#if 0 /* merge_units */
+extern void cVector_ctor_cVectorR(V4* d, V4* s);
+#endif /* merge_units */
+void* cVector_ctor_cVectorR(void*, void*); /* merge_units */
+
+
+#if 0 /* merge_units */
+extern char* tFaceFlags_ctor(Bytes4* p);
+#endif /* merge_units */
+char * tFaceFlags_ctor(); /* merge_units */
+
+
+
+extern Bytes4* tFaceFlags_opAssign(Bytes4* dst, Bytes4* src);
+extern void cVector_opSub(V4* out, V4* a, V4* b);
+#if 0 /* merge_units */
+extern void cVector_Cross(V4* out, V4* a, V4* b);
+#endif /* merge_units */
+void cVector_Cross(void*, void*, void*); /* merge_units */
+
+
+extern float cVector_GetLength(V4* v);
+extern float cVector_Dot(V4* a, V4* b);
+extern char cMaterialPropertiesTable_Lookup_charP(void* tbl, char* name);
+extern char D_0053BB90[];
+
+/* cCollisionModel_Data_FixUpPointers: fixes up offsets in a loaded collision blob and converts
+ * old-format triangles (v<4: 0x40 stride, v==4: 0x20) to the packed form. */
+#pragma push
+#pragma opt_unroll_loops off
+
+static inline void Col_FixTri(char* tri, V4* verts, int v)
+{ extern void cVector_ctor_cVectorR(V4* d, V4* s); extern void cVector_Cross(V4* out, V4* a, V4* b); /* merge_units */
+    unsigned int j;
+    unsigned int j2;
+    unsigned int j3;
+    V4 n;
+    V4 e1;
+    V4 e2;
+    V4 c;
+    int idx[3];
+    Bytes4 col;
+    char* p;
+    int* ip;
+
+    if (v < 5) {
+        p = tri;
+        cVector_ctor_cVectorR(&n, (V4*)tri);
+        tFaceFlags_ctor(&col);
+        if (v < 4) {
+            ip = idx; p += 0x30;
+            for (j = 0; j < 3; j++) {
+                ip[j] = *(int*)p; p += 4;
+            }
+            tFaceFlags_opAssign(&col, (Bytes4*)p);
+        } else {
+            ip = idx; p += 0x10;
+            for (j2 = 0; j2 < 3; j2++) {
+                ip[j2] = *(int*)p; p += 4;
+            }
+            tFaceFlags_opAssign(&col, (Bytes4*)p);
+        }
+        cVector_opSub(&e1, &verts[idx[1]], &verts[idx[0]]);
+        cVector_opSub(&e2, &verts[idx[2]], &verts[idx[0]]);
+        cVector_Cross(&c, &e1, &e2);
+        ((ColTri*)tri)->f0 = 1.0f / cVector_GetLength(&c);
+        if (cVector_Dot(&c, &n) < 0.0f) {
+            ((ColTri*)tri)->f0 = -((ColTri*)tri)->f0;
+        }
+        for (j3 = 0; j3 < 3; j3++) {
+            ((ColTri*)tri)->idx[j3] = ip[j3];
+        }
+        tFaceFlags_opAssign((Bytes4*)((ColTri*)tri)->col, &col);
+    }
+}
+
+void cCollisionModel_Data_FixUpPointers(ColHdr* h)
+{
+    unsigned int x;
+    unsigned int y;
+    unsigned int m;
+    unsigned int k;
+    unsigned int i;
+    ColNode* n;
+    unsigned int j;
+    int v;
+
+    if (h->tag == 'F') {
+        return;
+    }
+    if (h->nodes) h->nodes = (int)((char*)h + h->nodes);
+    if (h->leaves) h->leaves = (int)((char*)h + h->leaves);
+    if (h->tris) h->tris = (int)((char*)h + h->tris);
+    if (h->verts) h->verts = (int)((char*)h + h->verts);
+    if (h->p24) h->p24 = (int)((char*)h + h->p24);
+    if (h->version >= 3) {
+        if (h->surf) h->surf = (int)((char*)h + h->surf);
+    }
+
+    for (i = 0; i < h->nNodes; i++) {
+        n = &((ColNode*)h->nodes)[i];
+        for (j = 0; j < 8; j++) {
+            int* p = &n->child[j]; if (*p) *p = (int)((char*)h + *p);
+        }
+    }
+
+    for (m = 0; m < h->nLeaves; m++) {
+        ColLeaf* l = &((ColLeaf*)h->leaves)[m];
+        if (l->p) l->p = (int)((char*)h + l->p);
+    }
+
+    for (k = 0; k < h->nTris; k++) {
+        v = h->version;
+        if (v < 4) {
+            Col_FixTri((char*)&((ColTri40*)h->tris)[k], (V4*)h->verts, v);
+        } else if (v < 5) {
+            Col_FixTri((char*)&((ColTri20*)h->tris)[k], (V4*)h->verts, v);
+        } else {
+            Col_FixTri((char*)&((ColTri*)h->tris)[k], (V4*)0, v);
+        }
+    }
+
+    if (h->version >= 3) {
+        for (i = 0; i < h->nSurf; i++) {
+            ColSurf* s = &((ColSurf*)h->surf)[i];
+            s->b1 = cMaterialPropertiesTable_Lookup_charP(D_0053BB90, s->name);
+        }
+    }
+
+    if (h->version < 2) {
+        for (x = 0; x < h->nTris; x++) {
+            for (y = 0; y < 3; y++) {
+                unsigned char* p = &((ColTri*)h->tris)[x].rgb[y];
+                if (h->version < 2) {
+                    *p <<= 1;
+                }
+            }
+        }
+    }
+
+    h->tag = 'F';
+}
+
+#pragma pop
+/* merge_units: generate this block's code under its own pragmas */
+static inline void merge_flush_func_003C19F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003C19F0 */
+
+/* merge_units: begin func_003C21A0 */
+#pragma push /* merge_units */
+/* Retail loads the byte fields before storing them (copy propagation off). */
+#pragma opt_propagation off
+
+
+/* Copies four bytes (e.g. an RGBA color) and returns the destination. */
+Bytes4* tFaceFlags_opAssign(Bytes4* dst, Bytes4* src)
+{
+    unsigned char g, b, a;
+    dst->c[0] = src->c[0];
+    g = src->c[1];
+    b = src->c[2];
+    a = src->c[3];
+    dst->c[1] = g;
+    dst->c[2] = b;
+    dst->c[3] = a;
+    return dst;
+}
+static inline void merge_flush_func_003C21A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003C21A0 */
+
+/* merge_units: begin func_003C21D0 */
+#pragma push /* merge_units */
+char* tFaceFlags_ctor(char* p)
+{
+    volatile char* q;
+    *p = 0;
+    q = p + 1;
+    do {
+        *q = 0;
+        q++;
+    } while (q != p + 4);
+    return p;
+}
+static inline void merge_flush_func_003C21D0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003C21D0 */
+
+/* merge_units: begin func_003C2210 */
+#pragma push /* merge_units */
+/* cRayMatrix::cRayMatrix(const cVector& losStartPoint, const cVector& losVector, float losRadius) (003C2210).
+ * Inline-local stack order follows inline nesting depth: MakeAxes/Invert are reached through 3-deep inline wrappers.
+ * The void* xx = this locals keep retail's dead addius; function-local statics are written as explicit guards. */
 #pragma cplusplus on
+#pragma inline_depth(4)
 #pragma always_inline on
-#pragma inline_depth(8)
-static inline void QQ(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
-struct V {
+
+struct cMatrix;
+struct cVector {
     float x, y, z, w;
-    V() {}
-    V(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-    V(const V& o) { void* xx = this; QQ(this, &o); }
-    V& operator=(const V& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(this), "r"(&o) : "memory"); return *this; }
-    V operator+(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory");
-        return c;
-    }
-    V operator-(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory");
-        return c;
-    }
-    V operator*(float s) const {
-        V c; __int128 t = 0; V* q = &c; const V* v = this;
-        __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory");
-        return c;
-    }
-    V SubA(const V& b) const { V c; __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(this), "r"(&c), "r"(&b) : "memory"); return c; }
-    V SubB(const V& b) const { V c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%0); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(&b), "r"(this), "r"(&c) : "memory"); return c; }
-    V SubC(const V& b) const { V c; __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%0); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(&b), "r"(&c), "r"(this) : "memory"); return c; }
-    V SubD(const V& b) const { V c; __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%1); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&b), "r"(this) : "memory"); return c; }
-    V SubE(const V& b) const { V c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-    V SubF(const V& b) const { V c; const V* bb = &b; __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(this), "r"(bb), "r"(&c) : "memory"); return c; }
-    V SubG(const V& b) const { V c; const V* tt = this; __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(tt), "r"(&b), "r"(&c) : "memory"); return c; }
-    V SubP(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(this), "r"(&c), "r"(&b) : "memory");
-        return c;
-    }
-    V S0(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory");
-        return c;
-    }
-    V A0(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory");
-        return c;
-    }
-    V S1(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%1); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&b), "r"(this) : "memory");
-        return c;
-    }
-    V A1(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%1); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&b), "r"(this) : "memory");
-        return c;
-    }
-    V S2(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(this), "r"(&c), "r"(&b) : "memory");
-        return c;
-    }
-    V A2(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(this), "r"(&c), "r"(&b) : "memory");
-        return c;
-    }
-    V S3(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(this), "r"(&b), "r"(&c) : "memory");
-        return c;
-    }
-    V A3(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(this), "r"(&b), "r"(&c) : "memory");
-        return c;
-    }
-    V S4(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%0); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(&b), "r"(&c), "r"(this) : "memory");
-        return c;
-    }
-    V S3B(const V& b) const { V c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-    V S4B(const V& b) const { V c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-    V A4B(const V& b) const { V c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-    V A4(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%0); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(&b), "r"(&c), "r"(this) : "memory");
-        return c;
-    }
-    V S5(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%0); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(&b), "r"(this), "r"(&c) : "memory");
-        return c;
-    }
-    V A5(const V& b) const {
-        V c;
-        __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%0); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(&b), "r"(this), "r"(&c) : "memory");
-        return c;
-    }
-    float DotV(const V& b) const {
-        float r = 0.0f; int t;
-        __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%3); vmul.xyzw $vf3, $vf1, $vf2; mtsah $0, 6; vmulax.w $ACC, $vf0, $vf3x; vmadday.w $ACC, $vf0, $vf3y; vmaddz.w $vf4, $vf0, $vf3z; qmfc2.ni %1, $vf4; qfsrv %1, %1, %1; mtc1 %1, %0" : "+f"(r), "=&r"(t) : "r"(this), "r"(&b) : "memory");
-        return r;
-    }
-    V MulB(float s) const {
-        V c; const V* v = this; __int128 t = 0; V* q = &c;
-        __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory");
-        return c;
-    }
-    float Dot2(const V& b) const {
-        float r = 0.0f; int t;
-        __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%3); vmul.xyzw $vf3, $vf1, $vf2; mtsah $0, 6; vmulax.w $ACC, $vf0, $vf3x; vmadday.w $ACC, $vf0, $vf3y; vmaddz.w $vf4, $vf0, $vf3z; qmfc2.ni %1, $vf4; qfsrv %1, %1, %1; mtc1 %1, %0" : "+f"(r), "=&r"(t) : "r"(&b), "r"(this) : "memory");
-        return r;
-    }
-    float Dot(const V& b) const {
-        float r = 0.0f; int t;
-        __asm__ volatile("lqc2 $vf1, 0x0(%3); lqc2 $vf2, 0x0(%2); vmul.xyzw $vf3, $vf1, $vf2; mtsah $0, 6; vmulax.w $ACC, $vf0, $vf3x; vmadday.w $ACC, $vf0, $vf3y; vmaddz.w $vf4, $vf0, $vf3z; qmfc2.ni %1, $vf4; qfsrv %1, %1, %1; mtc1 %1, %0" : "+f"(r), "=&r"(t) : "r"(&b), "r"(this) : "memory");
-        return r;
-    }
-    float DotX(const V& b) const {
-        float r = 0.0f; int t, u;
-        __asm__ volatile("lqc2 $vf1, 0x0(%4); lqc2 $vf2, 0x0(%3); vmul.xyzw $vf3, $vf1, $vf2; mtsah $0, 6; vmulax.w $ACC, $vf0, $vf3x; vmadday.w $ACC, $vf0, $vf3y; vmaddz.w $vf4, $vf0, $vf3z; qmfc2.ni %1, $vf4; qfsrv %2, %1, %1; mtc1 %2, %0" : "+f"(r), "=&r"(t), "=&r"(u) : "r"(&b), "r"(this) : "memory");
-        return r;
-    }
-    void Neg() { __asm__ volatile("lqc2 $vf1, 0x0(%0); vmulax.xyzw $ACC, $vf0, $vf0x; vmsubw.xyzw $vf1, $vf1, $vf0w; sqc2 $vf1, 0x0(%0)" : : "r"(this) : "memory"); }
-    V& N2() { V* p = this; __asm__ volatile("lqc2 $vf1, 0x0(%0); vmul.xyz $vf2, $vf1, $vf1; vmulax.w $ACC, $vf0, $vf2x; vmadday.w $ACC, $vf0, $vf2y; vmaddz.w $vf3, $vf0, $vf2z; vrsqrt $Q, $vf0w, $vf3w; vwaitq; vmulq.xyz $vf1, $vf1, $Q; sqc2 $vf1, 0x0(%0)" : : "r"(p) : "memory"); return *p; }
-    V& Normalize() {
-        void* xx = this;
-        __asm__ volatile("lqc2 $vf1, 0x0(%0); vmul.xyz $vf2, $vf1, $vf1; vmulax.w $ACC, $vf0, $vf2x; vmadday.w $ACC, $vf0, $vf2y; vmaddz.w $vf3, $vf0, $vf2z; vrsqrt $Q, $vf0w, $vf3w; vwaitq; vmulq.xyz $vf1, $vf1, $Q; sqc2 $vf1, 0x0(%0)" : : "r"(this) : "memory");
+    cVector() {}
+    cVector(float a, float b, float c, float d);
+    cVector(float a, float b, float c) : x(a), y(b), z(c), w(0.0f) {}
+    cVector(const cVector& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(this), "r"(&o) : "memory"); }
+    cVector& Asg0(const cVector& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(this), "r"(&o) : "memory"); return *this; }
+    cVector& operator=(const cVector& o)
+    {
+        void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=r"(t) : "r"(&o), "r"(this) : "memory");
         return *this;
     }
-    unsigned char IsZero() const {
-        const void* xx = this;
-        int z = 0;
-        int k, fl, r;
-        const V* v = this;
+    cVector operator+(const cVector& o) const
+    {
+        cVector r;
+        __asm__ volatile("lqc2 vf1, 0x0(%1); lqc2 vf2, 0x0(%2); vadd.xyzw vf1, vf1, vf2; sqc2 vf1, 0x0(%0)" : : "r"(&r), "r"(this), "r"(&o) : "memory");
+        return r;
+    }
+    cVector operator*(float s) const
+    {
+        cVector r;
+        __int128 t; __asm__ volatile(".set noreorder; lqc2 vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, vf2; vmulx.xyzw vf1, vf1, vf2x; sqc2 vf1, 0x0(%1); .set reorder" : "=r"(t) : "r"(&r), "r"(this), "f"(s) : "memory");
+        return r;
+    }
+    float Length() const
+    {
+        float len;
+        __asm__ volatile("lqc2 vf1, 0x0(%1); vmul.xyz vf2, vf1, vf1; vmulax.w ACC, vf0, vf2x; vmadday.w ACC, vf0, vf2y; vmaddz.w vf3, vf0, vf2z; vsqrt Q, vf3w; vwaitq; vaddq.x vf4, vf0, Q; qmfc2 %0, vf4" : "=r"(len) : "r"(this) : "memory");
+        return len;
+    }
+} __attribute__((aligned(16)));
+
+struct cLineSegment {
+    cVector p[2];
+};
+
+struct cMatrix {
+    cVector row[4];
+};
+
+struct cRayMatrix {
+    cMatrix m;
+    cLineSegment lineSegment;
+};
+
+extern "C" {
+extern signed char D_00542CE8;
+extern signed char D_00542CF0;
+extern signed char D_00542CF8;
+extern cVector D_004BD070;
+extern cVector D_004BD080;
+extern cVector D_004BD090;
+cVector* cVector_ctor_float_float_float_float(cVector*, float, float, float, float);
+#if 0 /* merge_units */
+cVector* cVector_ctor_cVectorR(cVector*, const cVector*);
+#endif /* merge_units */
+namespace mu_func_003C2210 { extern "C" cVector* cVector_ctor_cVectorR(cVector*, const cVector*); } /* merge_units */
+#define cVector_ctor_cVectorR mu_func_003C2210::cVector_ctor_cVectorR /* merge_units */
+
+
+#if 0 /* merge_units */
+void cVector_Cross(cVector* ret, const cVector* a, const cVector* b);
+#endif /* merge_units */
+namespace mu_func_003C2210 { extern "C" void cVector_Cross(cVector* ret, const cVector* a, const cVector* b); } /* merge_units */
+#define cVector_Cross mu_func_003C2210::cVector_Cross /* merge_units */
+
+
+unsigned char cVector_IsZeroXYZ(const cVector*);
+void cVector_GetNormalized_void(cVector* ret, const cVector*);
+cVector* cVector_Normalize_void(cVector*);
+void cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(cMatrix*, const cVector*, const cVector*, const cVector*, const cVector*);
+void cMatrix_MakeLookAtMatrix_cVectorR(cMatrix*, const cVector*);
+void cMatrix_SetUnit(cMatrix*);
+void cMatrix_InvertRot(cMatrix*);
+unsigned char cMatrix_IsZeroTranslation(const cMatrix*);
+const cVector* cMatrix_GetTranslation(const cMatrix*);
+void cVector_NegateXYZ(cVector*);
+void cVector_Rotate_cMatrixR(cVector*, const cMatrix*);
+void cMatrix_SetTranslation(cMatrix*, const cVector*);
+void cMatrix_SetAxes(cMatrix*, const cVector*, const cVector*, const cVector*);
+}
+
+#define worldX D_004BD070
+#define worldY D_004BD080
+#define worldZ D_004BD090
+static inline float Abs(float f) { float r = 0.0f; __asm__ volatile("abs.s %0, %1" : "=f"(r) : "f"(f)); return r; }
+static inline float Min(float a, float b) { float r = 0.0f; __asm__ volatile("min.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
+
+static inline void Construct(cLineSegment& ls, const cVector& a, const cVector& b) { cVector* p = ls.p; do { ++p; } while (p != ls.p + 2); ls.p[0].Asg0(a); ls.p[1].Asg0(b); }
+static inline void MakeAxes(cMatrix* m, const cVector& dir, const cVector& up)
+{
+    cVector side;
+    cVector_Cross(&side, &dir, &up);
+    if (!cVector_IsZeroXYZ(&side)) {
+        cVector fwd; cVector x; cVector y; cVector t;
+        cVector_GetNormalized_void(&fwd, &dir);
+        cVector_ctor_cVectorR(&x, cVector_Normalize_void(&side));
+        cVector_Cross(&y, &x, &fwd);
+        cMatrix_Set_cVectorR_cVectorR_cVectorR_cVectorR(m, &x, &fwd, &y, cVector_ctor_float_float_float_float(&t, 0.0f, 0.0f, 0.0f, 1.0f));
+    } else if (!cVector_IsZeroXYZ(&dir)) {
+        cMatrix_MakeLookAtMatrix_cVectorR(m, &dir);
+    } else {
+        cMatrix_SetUnit(m);
+    }
+}
+static inline void Invert(cMatrix* m)
+{
+    cMatrix_InvertRot(m);
+    if (!cMatrix_IsZeroTranslation(m)) {
+        cVector t;
+        cVector_ctor_cVectorR(&t, cMatrix_GetTranslation(m));
+        cVector_NegateXYZ(&t);
+        cVector_Rotate_cMatrixR(&t, m);
+        cMatrix_SetTranslation(m, &t);
+    }
+}
+static inline void MakeAxes2(cMatrix* m, const cVector& dir, const cVector& up) { MakeAxes(m, dir, up); }
+static inline void Invert2(cMatrix* m) { Invert(m); }
+static inline void MakeAxes3(cMatrix* m, const cVector& dir, const cVector& up) { MakeAxes2(m, dir, up); }
+static inline void Invert3(cMatrix* m) { Invert2(m); }
+static inline void SetT0(cMatrix* m, const cVector& t) { m->row[3].Asg0(t); }
+static inline cVector AsPoint(cVector v) { cVector* p = &v; p->w = 1.0f; return *p; }
+
+extern "C" cRayMatrix* cRayMatrix_ctor_cVectorR_cVectorR_float(cRayMatrix* self, const cVector& losStartPoint, const cVector& losVector, float losRadius)
+{
+    Construct(self->lineSegment, losStartPoint, losStartPoint + losVector);
+    {
+        const cVector* crossVector;
+        float absLosX, absLosY, absLosZ, minComponent;
+        if (!D_00542CE8) { worldX.x = 1.0f; worldX.y = 0.0f; worldX.z = 0.0f; worldX.w = 0.0f; D_00542CE8 = 1; }
+        if (!D_00542CF0) { worldY.x = 0.0f; worldY.y = 1.0f; worldY.z = 0.0f; worldY.w = 0.0f; D_00542CF0 = 1; }
+        if (!D_00542CF8) { worldZ.x = 0.0f; worldZ.y = 0.0f; worldZ.z = 1.0f; worldZ.w = 0.0f; D_00542CF8 = 1; }
+        absLosX = Abs(losVector.x);
+        absLosY = Abs(losVector.y);
+        absLosZ = Abs(losVector.z);
+        minComponent = Min(Min(absLosX, absLosY), absLosZ);
+        if (minComponent == absLosZ) {
+            crossVector = &worldZ;
+        } else if (minComponent == absLosY) {
+            crossVector = &worldY;
+        } else {
+            crossVector = &worldX;
+        }
+        MakeAxes3(&self->m, losVector, *crossVector);
+    }
+    {
+        cVector halfLosVector = losVector * 0.5f;
+        cVector trans = AsPoint(losStartPoint + halfLosVector);
+        SetT0(&self->m, trans);
+        Invert3(&self->m);
+        {
+            float invXZScale = 1.0f / losRadius;
+            float yScale = 0.0f;
+            float invYScale;
+            cVector xAxis, yAxis, zAxis, trans;
+            yScale = halfLosVector.Length();
+            invYScale = 1.0f / yScale;
+            xAxis = self->m.row[0];
+            yAxis = self->m.row[1];
+            zAxis = self->m.row[2];
+            trans = self->m.row[3];
+            xAxis.x *= invXZScale;
+            yAxis.x *= invXZScale;
+            zAxis.x *= invXZScale;
+            trans.x *= invXZScale;
+            xAxis.y *= invYScale;
+            yAxis.y *= invYScale;
+            zAxis.y *= invYScale;
+            trans.y *= invYScale;
+            xAxis.z *= invXZScale;
+            yAxis.z *= invXZScale;
+            zAxis.z *= invXZScale;
+            trans.z *= invXZScale;
+            cMatrix_SetAxes(&self->m, &xAxis, &yAxis, &zAxis);
+            cMatrix_SetTranslation(&self->m, &trans);
+        }
+    }
+    return self;
+}
+#undef cVector_ctor_cVectorR /* merge_units */
+#undef cVector_Cross /* merge_units */
+static inline void merge_flush_func_003C2210(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003C2210 */
+
+/* merge_units: begin func_003C26D0 */
+#pragma push /* merge_units */
+#pragma push
+#pragma cplusplus on
+#include "alloc_guard.h"
+#pragma pop
+
+/* library prototypes shared by the blocks below (C linkage) */
+int cMemMan_Deallocate();
+
+/* nCollision_DetectForIntersectionBetweenRayAndFaces */
+#pragma opt_propagation off
+
+typedef struct { char pad[0x60]; } __attribute__((aligned(16))) Bnd26;
+typedef struct Tri26 {
+    V4 v[3];
+    V4 n;
+    char part40[0x10];
+    unsigned char flag50;
+    unsigned char flag51;
+    unsigned char flag52;
+    char pad53[0xD];
+    int part60[4];
+} Tri26;
+typedef struct Q26 {
+    unsigned char hit;
+    V4 a;
+    V4 b;
+    char part30[0x10];
+    V4 to;
+    V4 from;
+    unsigned char b60;
+    unsigned char b61;
+    unsigned char b62;
+    void* p64;
+} Q26;
+#if 0 /* merge_units */
+extern int D_00542CC8;
+#endif /* merge_units */
+extern char D_00542CC8 []; /* merge_units */
+#define D_00542CC8 (*(int*)&D_00542CC8) /* merge_units */
+
+extern int D_00542D38;
+extern int D_00542D48;
+extern int D_00542D1C;
+extern int D_004937C0[];
+extern int D_004937D0[];
+extern void std_vector_deleter_cCollisionFace_clear(int s);
+#if 0 /* merge_units */
+extern void cRayMatrix_ctor_cVectorR_cVectorR_float(float r, Bnd26* b, V4* from, V4* to);
+#endif /* merge_units */
+
+extern void cCollisionModelList_CollectFaces_MainCode_cArrayR_cRayMatrixR_int(int g, int s, Bnd26* b, int a3);
+extern V4* cVector_GetZero(void);
+#if 0 /* merge_units */
+extern void cVector_ctor_cVectorR(V4* d, V4* s);
+#endif /* merge_units */
+
+extern void cVector_Get0001(V4* d);
+extern void cVector_opAssign(V4* d, V4* s);
+extern void cCollisionModel_FaceLocator_ctor(void* p);
+extern void cCollisionModel_FaceProperties_ctor(void* p);
+extern void cCollisionProbe_Ray_DetectForCollision_cArrayR_4(Q26* q, int s);
+extern void cCollisionProbe_Ray_DetectForCollision_cArrayR_3(Q26* q, int s);
+extern void cCollisionProbe_Ray_DetectForCollision_cArrayR_2(Q26* q, int s);
+extern void cCollisionProbe_Ray_DetectForCollision_cArrayR(Q26* q, int s);
+extern void* cVector_ctor_void(void* p);
+extern void cCollisionFace_Set_cCollisionModelFaceLocatorR(Tri26* t, void* p);
+extern void cCollisionModel_FaceProperties_opAssign(void* d, void* s);
+extern void cCollisionModel_FaceLocator_opAssign(void* d, void* s);
+
+static inline void Tri_Init(Tri26* t) {
+    V4* p;
+    p = t->v;
+    do {
+        cVector_ctor_void(p);
+        p++;
+    } while (p != t->v + 3);
+    cVector_ctor_void(&t->n);
+    cCollisionModel_FaceProperties_ctor(t->part40);
+    cCollisionModel_FaceLocator_ctor(t->part60);
+}
+static inline unsigned char HasCtx(Q26* q) { return q->b62 != 0; }
+static inline void SetMpg26(int a) {
+    asm {
+        .set noreorder
+        ctc2.ni a, vi27
+        vnop
+        vnop
+        .set reorder
+    }
+}
+static inline void Q_Init(Q26* q, V4* to, V4* from) { extern void cVector_ctor_cVectorR(V4* d, V4* s); /* merge_units */
+    V4 org;
+    q->hit = 0;
+    cVector_ctor_cVectorR(&q->a, cVector_GetZero());
+    cVector_Get0001(&org);
+    cVector_ctor_cVectorR(&q->b, &org);
+    cCollisionModel_FaceLocator_ctor(q->part30);
+    cVector_ctor_cVectorR(&q->to, to);
+    cVector_ctor_cVectorR(&q->from, from);
+    q->b60 = 0;
+    q->b61 = 0;
+    q->b62 = 0;
+    q->p64 = 0;
+}
+unsigned char nCollision_DetectForIntersectionBetweenRayAndFaces(V4* out, Tri26* tri, V4* from, V4* to, int g, unsigned char m0, unsigned char m1, unsigned char m2, void* ctx, unsigned char under)
+{ extern void cRayMatrix_ctor_cVectorR_cVectorR_float(float r, Bnd26* b, V4* from, V4* to); /* merge_units */
+    int s;
+    Bnd26 bnd;
+    Q26 q;
+    Q26* qp;
+    Tri26 t;
+    Tri26* tp;
+    unsigned char res;
+
+    {
+        int k, f, r;
         asm {
             .set noreorder
-            lqc2 vf1, 0(v)
-            vaddx.xyzw vf1, vf1, vf0x
+            lqc2 vf1, 0(to)
+            vaddx.xyz vf1, vf1, vf0x
             and r, zero, zero
-            ori k, zero, 0xF
+            ori k, zero, 0xE
             vnop
             vnop
             vnop
             vnop
-            cfc2.ni fl, vi17
-            bne k, fl, done
+            cfc2.ni f, vi17
+            bne k, f, done
             nop
             ori r, zero, 1
         done:
             .set reorder
         }
-        return r;
+        if ((unsigned char)r)
+            return 0;
     }
-    V SubPV(V b) const { V c; __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(this), "r"(&c), "r"(&b) : "memory"); return c; }
-    V A2V(V b) const { V c; __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(this), "r"(&c), "r"(&b) : "memory"); return c; }
-    void MulOutB(float s, V* out) const { __int128 t = 0; const V* v = this; V* q = out; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); }
-    void MulOut(float s, V* out) const { __int128 t = 0; V* q = out; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); }
-    void MulOutR(float s, V*& out) const { __int128 t = 0; V* q = out; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); }
-    struct VD0 MulD0(float s) const; struct VD0 SubD0(const V& b) const; struct VD0 AddD0(const V& b) const;
-    struct VD1 MulD1(float s) const; struct VD1 SubD1(const V& b) const; struct VD1 AddD1(const V& b) const;
-    struct VD2 MulD2(float s) const; struct VD2 SubD2(const V& b) const; struct VD2 AddD2(const V& b) const;
-    struct VD3 MulD3(float s) const; struct VD3 SubD3(const V& b) const; struct VD3 AddD3(const V& b) const;
-    struct VD4 MulD4(float s) const; struct VD4 SubD4(const V& b) const; struct VD4 AddD4(const V& b) const;
-    struct VD5 MulD5(float s) const; struct VD5 SubD5(const V& b) const; struct VD5 AddD5(const V& b) const;
-    struct VD6 MulD6(float s) const; struct VD6 SubD6(const V& b) const; struct VD6 AddD6(const V& b) const;
-    struct VD7 MulD7(float s) const; struct VD7 SubD7(const V& b) const; struct VD7 AddD7(const V& b) const;
-    struct VD8 MulD8(float s) const; struct VD8 SubD8(const V& b) const; struct VD8 AddD8(const V& b) const;
-    struct VD9 MulD9(float s) const; struct VD9 SubD9(const V& b) const; struct VD9 AddD9(const V& b) const;
-    V Unit() const { const V* s = this; V r = *s; V& n = r.N2(); return n; }
-    V Unit0() const { V r = *this; V& n = r.N2(); return n; }
-} __attribute__((aligned(16)));
-static inline V MulV(const V& n, float s) { V m; n.MulOutB(s, &m); return m; }
-static inline V MulV2(const V& n, float s) { V m; V* mp = &m; n.MulOutR(s, mp); return *mp; }
-struct VD0 : V { VD0() {} VD0(const VD0& o) { void* xx = this; QQ(this, &o); } } __attribute__((aligned(16)));
-inline VD0 V::MulD0(float s) const { VD0 c; __int128 t = 0; VD0* q = &c; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); return c; }
-inline VD0 V::SubD0(const V& b) const { VD0 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-inline VD0 V::AddD0(const V& b) const { VD0 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-struct VD1 : V { VD1() {} VD1(const VD1& o) { QQ(this, &o); } } __attribute__((aligned(16)));
-inline VD1 V::MulD1(float s) const { VD1 c; __int128 t = 0; VD1* q = &c; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); return c; }
-inline VD1 V::SubD1(const V& b) const { VD1 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-inline VD1 V::AddD1(const V& b) const { VD1 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-struct VD2 : V { VD2() {} VD2(const VD2& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=r"(t) : "r"(&o), "r"(this) : "memory"); } } __attribute__((aligned(16)));
-inline VD2 V::MulD2(float s) const { VD2 c; __int128 t = 0; VD2* q = &c; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); return c; }
-inline VD2 V::SubD2(const V& b) const { VD2 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-inline VD2 V::AddD2(const V& b) const { VD2 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-struct VD3 : V { VD3() {} VD3(const VD3& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=r"(t) : "r"(&o), "r"(this) : "memory"); } } __attribute__((aligned(16)));
-inline VD3 V::MulD3(float s) const { VD3 c; __int128 t = 0; VD3* q = &c; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); return c; }
-inline VD3 V::SubD3(const V& b) const { VD3 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-inline VD3 V::AddD3(const V& b) const { VD3 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-struct VD4 : V { VD4() {} VD4(const VD4& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(this), "r"(&o) : "memory"); } } __attribute__((aligned(16)));
-inline VD4 V::MulD4(float s) const { VD4 c; __int128 t = 0; VD4* q = &c; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); return c; }
-inline VD4 V::SubD4(const V& b) const { VD4 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-inline VD4 V::AddD4(const V& b) const { VD4 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-struct VD5 : V { VD5() {} VD5(const VD5& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(&o), "r"(this) : "memory"); } } __attribute__((aligned(16)));
-inline VD5 V::MulD5(float s) const { VD5 c; __int128 t = 0; VD5* q = &c; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); return c; }
-inline VD5 V::SubD5(const V& b) const { VD5 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-inline VD5 V::AddD5(const V& b) const { VD5 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-struct VD6 : V { VD6() {} VD6(const VD6& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(&o) : "memory"); __asm__ volatile("sq %0, 0x0(%1)" : : "r"(t), "r"(this) : "memory"); } } __attribute__((aligned(16)));
-inline VD6 V::MulD6(float s) const { VD6 c; __int128 t = 0; VD6* q = &c; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); return c; }
-inline VD6 V::SubD6(const V& b) const { VD6 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-inline VD6 V::AddD6(const V& b) const { VD6 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-struct VD7 : V { VD7() {} VD7(const VD7& o) { __int128 t; __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t) : "r"(&o) : "memory"); __asm__ volatile("sq %1, 0x0(%0)" : : "r"(this), "r"(t) : "memory"); } } __attribute__((aligned(16)));
-inline VD7 V::MulD7(float s) const { VD7 c; __int128 t = 0; VD7* q = &c; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); return c; }
-inline VD7 V::SubD7(const V& b) const { VD7 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-inline VD7 V::AddD7(const V& b) const { VD7 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-struct VD8 : V { VD8() {} VD8(const VD8& o) { const V* s = &o; void* d = this; QQ(d, s); } } __attribute__((aligned(16)));
-inline VD8 V::MulD8(float s) const { VD8 c; __int128 t = 0; VD8* q = &c; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); return c; }
-inline VD8 V::SubD8(const V& b) const { VD8 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-inline VD8 V::AddD8(const V& b) const { VD8 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-struct VD9 : V { VD9() {} VD9(const VD9& o) { const V* s = &o; QQ(this, s); } } __attribute__((aligned(16)));
-inline VD9 V::MulD9(float s) const { VD9 c; __int128 t = 0; VD9* q = &c; const V* v = this; __asm__ volatile(".set noreorder; lqc2 $vf1, 0x0(%2); mfc1 %0, %3; qmtc2.ni %0, $vf2; vmulx.xyzw $vf1, $vf1, $vf2x; sqc2 $vf1, 0x0(%1); .set reorder" : "+r"(t) : "r"(q), "r"(v), "f"(s) : "memory"); return c; }
-inline VD9 V::SubD9(const V& b) const { VD9 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-inline VD9 V::AddD9(const V& b) const { VD9 c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(this), "r"(&b) : "memory"); return c; }
-static inline VD0 MulVD0(const V& n, float s) { VD0 m; n.MulOut(s, &m); return m; }
-static inline VD1 MulVD1(const V& n, float s) { VD1 m; n.MulOut(s, &m); return m; }
-static inline VD2 MulVD2(const V& n, float s) { VD2 m; n.MulOut(s, &m); return m; }
-static inline VD3 MulVD3(const V& n, float s) { VD3 m; n.MulOut(s, &m); return m; }
-static inline VD4 MulVD4(const V& n, float s) { VD4 m; n.MulOut(s, &m); return m; }
-static inline VD5 MulVD5(const V& n, float s) { VD5 m; n.MulOut(s, &m); return m; }
-static inline VD6 MulVD6(const V& n, float s) { VD6 m; n.MulOut(s, &m); return m; }
-static inline VD7 MulVD7(const V& n, float s) { VD7 m; n.MulOut(s, &m); return m; }
-static inline VD8 MulVD8(const V& n, float s) { VD8 m; n.MulOut(s, &m); return m; }
-static inline VD9 MulVD9(const V& n, float s) { VD9 m; n.MulOut(s, &m); return m; }
-struct VM : V { VM() {} VM(const VM& o) { void* d; __int128 t; const V* s = &o; d = this; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); } } __attribute__((aligned(16)));
-struct VT : V { VT() {} VT(const VT& o) { void* xx = this; const V* s = &o; void* d; __int128 t; d = this; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); } VT& operator=(const V& o) { V::operator=(o); return *this; } } __attribute__((aligned(16)));
-static inline VT SubT(const V& a, const V& b) { VT c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&a), "r"(&b) : "memory"); return c; }
-struct VN : V { VN() {} VN(const VN& o) { void* xx = this; const V* s = &o; void* d; __int128 t; d = this; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); } } __attribute__((aligned(16)));
-static inline VN MulN(const V& n, float s) { VN m; n.MulOutB(s, &m); return m; }
-static inline VM MulM(const V& q, float s) { VM c; q.MulOut(s, &c); return c; }
-static inline V FS0(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&a), "r"(&b) : "memory");
-    return c;
-}
-static inline V FA0(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&a), "r"(&b) : "memory");
-    return c;
-}
-static inline V FS1(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%1); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&b), "r"(&a) : "memory");
-    return c;
-}
-static inline V FA1(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%1); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&b), "r"(&a) : "memory");
-    return c;
-}
-static inline V FS2(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(&a), "r"(&c), "r"(&b) : "memory");
-    return c;
-}
-static inline V FA2(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(&a), "r"(&c), "r"(&b) : "memory");
-    return c;
-}
-struct VE : V { VE() {} VE(const VE& o) { void* xx = this; __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(this), "r"(&o) : "memory"); } } __attribute__((aligned(16)));
-static inline VE AddE(const V& a, const V& b) { VE c; __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(&c), "r"(&a), "r"(&b) : "memory"); return c; }
-static inline V SubE(const V& a, const V& b) { V c; __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(&a), "r"(&c), "r"(&b) : "memory"); return c; }
-static inline void SubTo(V* c, const V& a, const V& b) { __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(&a), "r"(c), "r"(&b) : "memory"); }
-static inline void SubTo2(V* c, const V& a, const V& b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(c), "r"(&a), "r"(&b) : "memory"); }
-static inline V SubW1(const V& a, const V& b) { V c; SubTo(&c, a, b); return c; }
-static inline V SubW2(const V& a, const V& b) { V c; SubTo2(&c, a, b); return c; }
-static inline V SubE2(const V& a, const V& b) { return SubE(a, b); }
-static inline void SubTo3(V* c, const V& a, const V& b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%0); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(&b), "r"(&a), "r"(c) : "memory"); }
-static inline void SubTo4(V* c, const V& a, const V& b) { __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(&a), "r"(&b), "r"(c) : "memory"); }
-static inline V SubW3(const V& a, const V& b) { V c; SubTo3(&c, a, b); return c; }
-static inline V SubW4(const V& a, const V& b) { V c; SubTo4(&c, a, b); return c; }
-static inline void ZA2(V* c, const V& a, const V& b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(c), "r"(&a), "r"(&b) : "memory"); }
-static inline void ZB2(V* c, const V& a, const V& b) { ZA2(c, a, b); }
-static inline void ZC2(V* c, const V& a, const V& b) { ZB2(c, a, b); }
-static inline V ZW3_2(const V& a, const V& b) { V c; ZB2(&c, a, b); return c; }
-static inline V ZW4_2(const V& a, const V& b) { V c; ZC2(&c, a, b); return c; }
-static inline V FS3(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(&a), "r"(&b), "r"(&c) : "memory");
-    return c;
-}
-static inline V FA3(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(&a), "r"(&b), "r"(&c) : "memory");
-    return c;
-}
-static inline V FS4(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%0); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(&b), "r"(&c), "r"(&a) : "memory");
-    return c;
-}
-static inline V FA4(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%2); lqc2 $vf2, 0x0(%0); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%1)" : : "r"(&b), "r"(&c), "r"(&a) : "memory");
-    return c;
-}
-static inline V FS5(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%0); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(&b), "r"(&a), "r"(&c) : "memory");
-    return c;
-}
-static inline V FA5(const V& a, const V& b) {
-    V c;
-    __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%0); vadd.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%2)" : : "r"(&b), "r"(&a), "r"(&c) : "memory");
-    return c;
-}
-struct Box { V mn; V mx; };
-struct CT {
-    V p[3];
-    V n;
-    unsigned char flags; char pad41[0x1F];
-    V v60;
-};
-struct VecRecordList;
-extern "C" int std_vector_imp_cVector_insert(VecRecordList* list, V* pos, int n, V* value);
-struct VecRecordList { int unk0; int count; V* data; V* End() { V** p = &data; return *p + count; } void Push(V* v) { std_vector_imp_cVector_insert(this, End(), 1, v); } };
-extern "C" {
-extern VecRecordList* D_00542D00;
-V* cCollisionFace_UnitNormal(CT* t);
-float cVector_X_void(V* v);
-float cVector_Y_void(V* v);
-float cVector_Z_void(V* v);
-float Math_Fabs(float f);
-V* cCollisionFace_Vertex(CT* t, int i);
-void cVector_opSub(V* out, const V* a, const V* b);
-int CheckPotentiallyStoppedByTaperingSpace(V* a, V* b, VecRecordList* l);
-void cBox_Empty(Box* b);
-void cBox_Include(Box* b, const V* v);
-void cVector_opAdd(V* out, V* a, V* b);
-void cBox_Grow(Box* b, float r);
-int std_vector_imp_cVector_insert(VecRecordList* list, V* pos, int n, V* value);
-}
-struct CQ {
-    unsigned char b0; char pad1[0xF];
-    V v10; char pad20[0x20];
-    V v40; char pad50[0x10];
-    V v60;
-    V v70; char pad80[0x10];
-    V v90;
-    float fA0; char padA4[0xC];
-    Box box;
-    int xD0; float fD4; float fD8; char padDC[4];
-    V vE0; char padF0[0x10];
-    float f100, f104, f108, f10C;
-    unsigned char b110; char pad111[3]; float f114; unsigned char b118; unsigned char b119;
-    V Dest() const { return vE0 + v70; }
-    void UM3() {
-        fA0 = v70.Dot2(v70);
-        cBox_Empty(&box);
-        cBox_Include(&box, &vE0);
-        V t;
-        cVector_opAdd(&t, &vE0, &v70);
-        cBox_Include(&box, &t);
-        cBox_Grow(&box, fD4);
+    s = D_00542CC8;
+    std_vector_deleter_cCollisionFace_clear(s);
+    cRayMatrix_ctor_cVectorR_cVectorR_float(0.01f, &bnd, from, to);
+    if (D_00542D38 != D_00542D48) {
+        int i = D_00542D38;
+        int e = D_004937D0[i];
+        int st = D_004937C0[i];
+        *(unsigned int*)0x10008020 = (unsigned int)(e - st) >> 4;
+        *(int*)0x10008010 = st;
+        *(int*)0x10008000 = 0x101;
+        asm __volatile__("sync");
+        D_00542D48 = i;
     }
-    void UM2() { UM3(); }
-    void UM1() { UM2(); }
-    void UpdateMove() { UM1(); }
-};
-extern "C" unsigned char cCollisionProbe_SphereSweptRay_TestFaceEdgesAndVertices(CQ* q, CT* tri, void* r);
-
-static inline unsigned char TriBoxOverlap(CT* tri, Box* b)
-{
-    int r;
-    V* p0 = &tri->p[0];
-    V* p1;
-    V* p2;
-    p2 = &tri->p[2];
-    p1 = &tri->p[1];
-    V* mn = &b->mn;
-    V* mx = &b->mx;
-    asm {
-        .set noreorder
-        lqc2 vf1, 0(p0)
-        lqc2 vf2, 0(p1)
-        vmax.xyz vf5, vf1, vf2
-        vmini.xyz vf4, vf1, vf2
-        lqc2 vf3, 0(p2)
-        vmax.xyz vf5, vf5, vf3
-        vmini.xyz vf4, vf4, vf3
-        lqc2 vf6, 0(mn)
-        vsub.xyz vf7, vf5, vf6
-        vnop
-        vnop
-        vnop
-        vnop
-        vnop
-        cfc2.ni r, vi17
-        andi r, r, 0xE0
-        bnel r, zero, done
-        addi r, zero, 0
-        lqc2 vf6, 0(mx)
-        vsub.xyz vf7, vf6, vf4
-        vnop
-        vnop
-        vnop
-        vnop
-        vnop
-        cfc2.ni r, vi17
-        andi r, r, 0xE0
-        bnel r, zero, done
-        addi r, zero, 0
-        addi r, zero, 1
-    done:
-        .set reorder
+    SetMpg26(D_00542D1C);
+    {
+        unsigned char busy;
+        do {
+            unsigned char tt;
+            busy = 1;
+            tt = busy;
+            if (!(*(volatile int*)0x10008000 & 0x100) && !(*(volatile int*)0x10003800 & 3)) tt = 0;
+            if (!tt && !(*(volatile int*)0x10003800 & 0x0F000000)) busy = 0;
+        } while (busy);
+        asm __volatile__("vnop");
+        asm __volatile__("sync");
     }
-    return r;
+    cCollisionModelList_CollectFaces_MainCode_cArrayR_cRayMatrixR_int(g, s, &bnd, m1);
+    qp = &q;
+    Q_Init(qp, to, from);
+    q.b60 = m0;
+    q.b61 = m1;
+    if (ctx) {
+        q.b62 = m2;
+        q.p64 = *(void* volatile*)&ctx; /* retail reloads the stack argument */
+    }
+    if (HasCtx(&q)) {
+        if (under) cCollisionProbe_Ray_DetectForCollision_cArrayR_4(&q, s);
+        else cCollisionProbe_Ray_DetectForCollision_cArrayR_3(&q, s);
+    } else {
+        if (under) cCollisionProbe_Ray_DetectForCollision_cArrayR_2(&q, s);
+        else cCollisionProbe_Ray_DetectForCollision_cArrayR(&q, s);
+    }
+    if (q.hit) {
+        *out = q.b;
+        tp = &t;
+        Tri_Init(tp);
+        cCollisionFace_Set_cCollisionModelFaceLocatorR(tp, q.part30);
+        cVector_opAssign(&tri->v[0], &t.v[0]);
+        cVector_opAssign(&tri->v[1], &t.v[1]);
+        cVector_opAssign(&tri->v[2], &t.v[2]);
+        cVector_opAssign(&tri->n, &t.n);
+        tri->flag50 = t.flag50;
+        cCollisionModel_FaceProperties_opAssign(tri->part40, t.part40);
+        cCollisionModel_FaceLocator_opAssign(tri->part60, t.part60);
+        tri->flag51 = t.flag51;
+        tri->flag52 = t.flag52;
+        res = 1;
+    } else {
+        res = 0;
+    }
+    return res;
 }
-static inline float Clamp(float x, float lo, float hi) { float r = 0.0f; __asm__ volatile("max.s %0, %1, %2; min.s %0, %0, %3" : "+f"(r) : "f"(x), "f"(lo), "f"(hi)); return r; }
-static inline float Sign(float x) { return x > 0.0f ? 1.0f : -1.0f; }
-static inline bool InUnit(float u, float v) { return u >= 0.0f && v >= 0.0f; }
-static inline bool PIT3(CT* tri, const V* P)
-{
-    int axis;
-    float ax = Math_Fabs(cVector_X_void(cCollisionFace_UnitNormal(tri)));
-    float ay = Math_Fabs(cVector_Y_void(cCollisionFace_UnitNormal(tri)));
-    float az = Math_Fabs(cVector_Z_void(cCollisionFace_UnitNormal(tri)));
-    if (!(ax <= ay)) { if (!(az <= ax)) axis = 2; else axis = 0; }
-    else { if (!(ay <= az)) axis = 1; else axis = 2; }
-    V e1; cVector_opSub(&e1, cCollisionFace_Vertex(tri, 1), cCollisionFace_Vertex(tri, 0));
-    V e2; cVector_opSub(&e2, cCollisionFace_Vertex(tri, 2), cCollisionFace_Vertex(tri, 0));
-    V d; cVector_opSub(&d, P, cCollisionFace_Vertex(tri, 0));
-    float u, v;
-    switch ((unsigned char)axis) {
-    case 0: {
-        float det = e1.y * e2.z - e1.z * e2.y;
-        float inv = 1.0f / det;
-        u = inv * (e2.z * d.y - e2.y * d.z);
-        v = inv * (d.z * e1.y - d.y * e1.z);
-        break;
-    }
-    case 1: {
-        float det = e1.z * e2.x - e1.x * e2.z;
-        float inv = 1.0f / det;
-        u = inv * (e2.x * d.z - e2.z * d.x);
-        v = inv * (d.x * e1.z - d.z * e1.x);
-        break;
-    }
-    case 2: {
-        float det = e1.x * e2.y - e1.y * e2.x;
-        float inv = 1.0f / det;
-        u = inv * (e2.y * d.x - e2.x * d.y);
-        v = inv * (d.y * e1.x - d.x * e1.y);
-        break;
-    }
-    }
-    bool r = false;
-    if (InUnit(u, v) && u + v <= 1.0f) r = true;
-    return r;
-}
-static inline bool PIT2(CT* tri, const V* P) { return PIT3(tri, P); }
-static inline bool PIT1(CT* tri, const V* P) { return PIT2(tri, P); }
-static inline bool PointInTri(CT* tri, const V* P) { return PIT1(tri, P); }
-static inline int Is(unsigned char m, int k) { return m == k; }
-static inline bool A1(CQ* q)
-{
-    unsigned char m = q->b110;
-    return Is(m, 4) || Is(m, 5);
-}
-static inline bool A2(CQ* q) { bool r = true; if (!A1(q) && !Is(q->b110, 1)) r = false; return r; }
-static inline bool A3(CQ* q) { bool r = true; if (!A2(q) && !Is(q->b110, 2)) r = false; return r; }
-static inline bool A4(CQ* q) { bool r = true; if (!A3(q) && !Is(q->b110, 3)) r = false; return r; }
-static inline bool Allowed(CQ* q) { bool r = false; if (A4(q) && q->b118) r = true; return r; }
-
-
-extern "C" unsigned char cCollisionProbe_SphereSweptRay_DetectForCollision_cCollisionFaceR(CQ* q, CT* tri)
-{
-    unsigned char hit = 0;
-    if (!TriBoxOverlap(tri, &q->box))
-        return 0;
-    V d = q->vE0 - tri->p[0];
-    float dist = d.DotX(tri->n);
-    if ((tri->flags & 2) && dist < 0.0f) {
-        tri->n.Neg();
-        dist = -dist;
-    }
-    if (!(dist < q->f108)) {
-        float nd = -q->v90.Dot(tri->n);
-        if (!(nd < q->f100)) {
-            float md = -q->v70.Dot(tri->n);
-            if (dist - md <= q->f10C) {
-                unsigned char pri0 = 0;
-                if (Allowed(q)) { V* tn = &tri->n; if (CheckPotentiallyStoppedByTaperingSpace(&q->v90, tn, D_00542D00))
-                    pri0 = 1; }
-                unsigned char pri = pri0;
-                if ((!(nd < q->f104) || pri) && !(md <= 0.0f)) {
-                    if (q->b110 && !pri)
-                        return 0;
-                    float t = Clamp((dist - q->fD4) / md, 0.0f, 1.0f);
-                    VM move = MulM(q->v70, t);
-                    V P = q->vE0.S4B(MulN(tri->n, q->fD4)) + move;
-                    if (PointInTri(tri, &P)) {
-                        q->b0 = 1;
-                        q->v10 = tri->n;
-                        q->v40 = P;
-                        q->v70 = move;
-                        q->UpdateMove();
-                        hit = 1;
-                    } else {
-                        hit = cCollisionProbe_SphereSweptRay_TestFaceEdgesAndVertices(q, tri, 0);
-                    }
-                } else {
-                    if (!q->b110)
-                        return 0;
-                    VE e = AddE(q->vE0, q->v70);
-                    V ep = SubW2(e, tri->p[0]);
-                    float dd = ep.Dot(tri->n);
-                    V proj = e - tri->n.MulB(dd);
-                    if (PointInTri(tri, &proj)) {
-                        switch (q->b110) {
-                        case 1: case 5: case 4: break;
-                        default: return 0;
-                        }
-                        q->b0 = 1;
-                        { V* tn = &tri->n; q->v10 = *tn; }
-                        q->v40 = proj;
-                        if (!(nd < 0.0f) && dd < q->fD4) {
-                            q->v70 = proj.A4B(MulN(tri->n, q->fD4)) - q->vE0;
-                            q->v90 = !q->v70.IsZero() ? q->v70.Unit() : V(0.0f, 0.0f, 0.0f, 0.0f);
-                            q->UpdateMove();
-                        }
-                        hit = 1;
-                    } else {
-                        if (q->b110 != 4 && q->b110 != 5 && q->b110 != 2 && q->b110 != 3) return 0;
-                        if (cCollisionProbe_SphereSweptRay_TestFaceEdgesAndVertices(q, tri, 0)) {
-                            unsigned char pri20 = 0;
-                            if (q->b118 && CheckPotentiallyStoppedByTaperingSpace(&q->v90, &q->v10, D_00542D00))
-                                pri20 = 1;
-                            unsigned char pri2 = pri20;
-                            if (!pri2) {
-                                V n2 = q->v10;
-                                V s = q->Dest();
-                                V w = e - s;
-                                float d = w.DotV(n2);
-                                VT t = SubT(e, n2 * d);
-                                q->v70 = t.S3B(q->vE0);
-                                if (q->b110 == 5 || q->b110 == 3) {
-                                    if (Sign(q->v70.z) == Sign(n2.z)) {
-                                        n2.z *= q->f114;
-                                        if (n2.IsZero()) {
-                                            n2 = q->v10;
-                                        } else {
-                                            n2.Normalize();
-                                            t = e - n2 * w.DotV(n2);
-                                            q->v70 = ZW3_2(t, q->vE0);
-                                        }
-                                    }
-                                }
-                                q->v90 = !q->v70.IsZero() ? q->v70.Unit0() : V(0.0f, 0.0f, 0.0f, 0.0f);
-                                q->UpdateMove();
-                            }
-                            hit = 1;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    if (hit) {
-        { V* s = &tri->v60; QQ(&q->v60, s); }
-        D_00542D00->Push(&q->v10);
-    }
-    return hit;
-}
-static inline void merge_flush_func_003BDF60(void) {} /* merge_units */
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_00542CC8 /* merge_units */
+static inline void merge_flush_func_003C26D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
-/* merge_units: end func_003BDF60 */
+/* merge_units: end func_003C26D0 */
+
+/* merge_units: begin func_003C2A80 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+struct VObj_3C2A80 { virtual void dtor(int f); };
+extern "C" {
+extern char D_004BD0A0[];
+#if 0 /* merge_units */
+extern void* D_00542CC8;
+#endif /* merge_units */
+#define D_00542CC8 (*(void **)&D_00542CC8) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern void* D_00542CD0;
+#endif /* merge_units */
+extern char D_00542CD0 []; /* merge_units */
+#define D_00542CD0 (*(void **)&D_00542CD0) /* merge_units */
+
+#if 0 /* merge_units */
+extern void* D_00542CD8;
+#endif /* merge_units */
+extern char D_00542CD8 []; /* merge_units */
+#define D_00542CD8 (*(void **)&D_00542CD8) /* merge_units */
+
+#if 0 /* merge_units */
+extern VObj_3C2A80* D_00542CE0;
+#endif /* merge_units */
+extern char D_00542CE0 []; /* merge_units */
+#define D_00542CE0 (*(VObj_3C2A80 **)&D_00542CE0) /* merge_units */
+
+extern void* D_00542D00;
+void* std_vector_deleter_cCollisionFace_dtor(void* p, short f);
+void std_vector_deleter_cVector_dtor(void* p, short f);
+void* std_vector_deleter_cCollisionEdge_dtor(void* p, short f);
+}
+static inline void A3_3C2A80(void* p) { if (p) std_vector_deleter_cCollisionFace_dtor(p, 0); }
+static inline void A2_3C2A80(void* p) { if (p) A3_3C2A80(p); }
+static inline void A1_3C2A80(void* p) { if (p) A2_3C2A80(p); }
+static inline void B3_3C2A80(void* p) { if (p) std_vector_deleter_cCollisionEdge_dtor(p, 0); }
+static inline void B2_3C2A80(void* p) { if (p) B3_3C2A80(p); }
+static inline void B1_3C2A80(void* p) { if (p) B2_3C2A80(p); }
+static inline void C3_3C2A80(void* p) { if (p) std_vector_deleter_cVector_dtor(p, 0); }
+static inline void C2_3C2A80(void* p) { if (p) C3_3C2A80(p); }
+static inline void C1_3C2A80(void* p) { if (p) C2_3C2A80(p); }
+
+extern "C" void nCollision_UnInitStatics(void)
+{
+    void* p;
+    if ((p = D_00542CC8) != 0) { { AllocGuard g; A1_3C2A80(p); cMemMan_Deallocate(0, p, D_004BD0A0, 0x41); } D_00542CC8 = 0; }
+    if ((p = D_00542CD0) != 0) { { AllocGuard g; A1_3C2A80(p); cMemMan_Deallocate(0, p, D_004BD0A0, 0x47); } D_00542CD0 = 0; }
+    if ((p = D_00542CD8) != 0) { { AllocGuard g; B1_3C2A80(p); cMemMan_Deallocate(0, p, D_004BD0A0, 0x4D); } D_00542CD8 = 0; }
+    { VObj_3C2A80* v; if ((v = D_00542CE0) != 0) { { AllocGuard g; v->dtor(-1); cMemMan_Deallocate(0, v, D_004BD0A0, 0x53); } D_00542CE0 = 0; } }
+    if ((p = D_00542D00) != 0) { { AllocGuard g; C1_3C2A80(p); cMemMan_Deallocate(0, p, D_004BD0A0, 0x68E); } D_00542D00 = 0; }
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_00542CC8 /* merge_units */
+#undef D_00542CD0 /* merge_units */
+#undef D_00542CD8 /* merge_units */
+#undef D_00542CE0 /* merge_units */
+static inline void merge_flush_func_003C2A80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003C2A80 */
+
+/* merge_units: begin func_003C2DE0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" {
+extern char D_004D9140[];
+void* cMemMan_Allocate(int pool, int size, char* file, int line);
+void std_vector_cCollisionFace_ctor(void* p);
+int cArrayCapacity_Int(int* n);
+void std_vector_cCollisionFace_reserve(void* p, int n);
+void std_vector_cCollisionEdge_ctor(void* p);
+void std_vector_cCollisionEdge_reserve(void* p, int n);
+void cArray_cGOBJPtr_ctor(void* p, int* n, int k);
+void cArray_FixedCapacity_cGOBJPtr_2_ctor(void* p);
+void cCollisionProbe_SphereSweptRay_InitStatics(int a);
+}
+struct ScrA { int w[3]; unsigned char bC; };
+struct ScrB { void* vt; int w[4]; int x[3]; };
+#if 0 /* merge_units */
+extern "C" ScrA* D_00542CC8;
+#endif /* merge_units */
+#define D_00542CC8 (*(ScrA **)&D_00542CC8) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern "C" ScrA* D_00542CD0;
+#endif /* merge_units */
+#define D_00542CD0 (*(ScrA **)&D_00542CD0) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern "C" ScrA* D_00542CD8;
+#endif /* merge_units */
+#define D_00542CD8 (*(ScrA **)&D_00542CD8) /* merge_units */
+
+
+#if 0 /* merge_units */
+extern "C" ScrB* D_00542CE0;
+#endif /* merge_units */
+#define D_00542CE0 (*(ScrB **)&D_00542CE0) /* merge_units */
+
+
+static inline void* AllocL(int size, int line) {
+    AllocGuard g;
+    return cMemMan_Allocate(0, size, D_004BD0A0, line);
+}
+extern "C" void nCollision_InitStatics(int a0, int a1, int a2, int a3) {
+    if (!D_00542CC8) {
+        ScrA* p = (ScrA*)AllocL(0x10, 0x2E);
+        if (p) {
+            int n = a0;
+            std_vector_cCollisionFace_ctor(p);
+            std_vector_cCollisionFace_reserve(p, cArrayCapacity_Int(&n));
+            p->bC = 1;
+        }
+        D_00542CC8 = p;
+    }
+    if (!D_00542CD0) {
+        ScrA* p = (ScrA*)AllocL(0x10, 0x31);
+        if (p) {
+            int n = a0;
+            std_vector_cCollisionFace_ctor(p);
+            std_vector_cCollisionFace_reserve(p, cArrayCapacity_Int(&n));
+            p->bC = 1;
+        }
+        D_00542CD0 = p;
+    }
+    if (!D_00542CD8) {
+        ScrA* p = (ScrA*)AllocL(0x10, 0x34);
+        if (p) {
+            int n = a1;
+            std_vector_cCollisionEdge_ctor(p);
+            std_vector_cCollisionEdge_reserve(p, cArrayCapacity_Int(&n));
+            p->bC = 1;
+        }
+        D_00542CD8 = p;
+    }
+    if (!D_00542CE0) {
+        ScrB* p = (ScrB*)AllocL(0x20, 0x37);
+        if (p) {
+            int n = a2;
+            p->vt = D_004D9140;
+            cArray_cGOBJPtr_ctor(p->w, &n, 1);
+            cArray_FixedCapacity_cGOBJPtr_2_ctor(p->x);
+        }
+        D_00542CE0 = p;
+    }
+    cCollisionProbe_SphereSweptRay_InitStatics(a3);
+}
+/* merge_units: generate this block's code under its own pragmas */
+#undef D_00542CC8 /* merge_units */
+#undef D_00542CD0 /* merge_units */
+#undef D_00542CD8 /* merge_units */
+#undef D_00542CE0 /* merge_units */
+static inline void merge_flush_func_003C2DE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_003C2DE0 */

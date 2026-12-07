@@ -1,6 +1,29 @@
 # Matching decomp — progress log
 
-## Latest verified snapshot (2026-12-07, source merging batch rm12)
+## Latest verified snapshot (2026-12-07, merge-tool batch tm10)
+
+Tool improvements merged 27 more units, taking the tree from 4,011 to 3,984 units. Merged modules:
+- mwUtils_PS2
+- main/game
+- main/NetObjectMgr: one run
+- scene
+- activation
+- tremor
+- hud_netlobby
+- WaterFx
+- lib/medius: one run
+- collision
+- animtexman
+- materialProperties
+- SFOLib NetObjectMgr
+
+Changes to `tools/merge_units.py`:
+- **Same-invocation sets:** the tool now refuses a merge that would change the compiler of any unit in a `config/same_invocation.json` set.
+- **Return-type conflicts:** when units disagree on a function's return type (for example by-value vs hidden-pointer iterator returns), each block now gets its own prototype re-declared inside it. Inside function bodies this is C; in a per-block namespace it is C++. MW then emits the same direct call.
+
+US build unchanged: retail SHA-256 `9924da91767c8145411f37fa6c14c9d77208264c17f1ce9ee157d51abdd31dc6`, 14,348/14,348 functions. PAL is 14,342/14,342 (485 region-source) and Korean is 14,307/14,342 (732 region-source). Neither region lost a carried-over match.
+
+## Previous verified snapshot (2026-12-07, source merging batch rm12)
 
 Declaration-only source rework merged 11 more units, taking the tree from 4,022 to 4,011 units:
 - **guiTextWidget:** 4 → 1. `guiTextWidget.cc` is now a whole file.

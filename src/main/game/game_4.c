@@ -1,13 +1,103 @@
 /*
- * main/game: 5 files, 0013C130-0013C2F0
+ * main/game: 9 files, 0013BF00-0013C130
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-/* merge_units: begin func_0013C130 */
+/* merge_units: begin func_0013BF00 */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
+#include "member0_dtor.h"
+DEFINE_NESTED_MEMBER0_DTOR(cKeyedRegistry_cString_cConsCommand_dtor, std_map_cString_cConsCommandPtr_dtor)
+static inline void merge_flush_func_0013BF00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013BF00 */
+
+/* merge_units: begin func_0013BF60 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+extern "C" { void* cKeyedAutoRegisterObject_cString_cConsCommand_GetNonConstRegistry(void); 
+#if 0 /* merge_units */
+void cKeyedRegistry_cString_cConsCommand_Unregister(void* a, void* b, void* c);
+#endif /* merge_units */
+void cKeyedRegistry_cString_cConsCommand_Unregister(void* t, int k); /* merge_units */
+namespace mu_func_0013BF60 { extern "C" void cKeyedRegistry_cString_cConsCommand_Unregister(void* a, void* b, void* c); } /* merge_units */
+#define cKeyedRegistry_cString_cConsCommand_Unregister mu_func_0013BF60::cKeyedRegistry_cString_cConsCommand_Unregister /* merge_units */
+void* String_Dtor(void* p, short f); void operator_delete(void* p); }
+extern "C" void* cConsCommand_dtor(void* self, short del)
+{
+    if (self) {
+        if (self) {
+            cKeyedRegistry_cString_cConsCommand_Unregister(cKeyedAutoRegisterObject_cString_cConsCommand_GetNonConstRegistry(), self, self);
+            if (self) String_Dtor(self, 0);
+        }
+        if (del > 0) operator_delete(self);
+    }
+    return self;
+}
+#undef cKeyedRegistry_cString_cConsCommand_Unregister /* merge_units */
+static inline void merge_flush_func_0013BF60(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013BF60 */
+
+/* merge_units: begin func_0013BFE0 */
+#pragma push /* merge_units */
+/* Short-string-optimized string: bit 0 of the first byte marks heap storage. */
+typedef struct SsoString {
+    union {
+        struct { unsigned char isLong : 1; unsigned char shortLen : 7; } s;
+        int flags;
+    } h;
+    int longLen;
+    char* longData;
+} SsoString;
+
+typedef struct Allocator { char unused; } Allocator; /* empty allocator object passed by value */
+
+/* Replaces count characters at pos with the range [first, last). */
+extern void* std_basic_string_char_char_traits_char_do_replace(SsoString* str, int pos, int count, const char* first, const char* last, Allocator alloc);
+
+/* Assigns the range [first, last) to the string (replaces the whole contents). */
+void* std_basic_string_char_char_traits_char_assign_charP_charP_intP(SsoString* str, const char* first, const char* last)
+{
+    Allocator alloc;
+    int len;
+    if (!(str->h.flags & 1))
+        len = (unsigned char)str->h.s.shortLen;
+    else
+        len = str->longLen;
+    return std_basic_string_char_char_traits_char_do_replace(str, 0, len, first, last, alloc);
+}
+static inline void merge_flush_func_0013BFE0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013BFE0 */
+
+/* merge_units: begin func_0013C030 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "alloc_guard.h"
+struct N_0013C030 { N_0013C030* left; N_0013C030* right; int f8; char val[4]; };
+extern "C" {
+void cMemMan_Deallocate(int pool, void* p, char* file, int line);
+}
+extern "C" void std_tree_pair_cString_value_compare_destroy_nodeP_2(void* t, N_0013C030* n)
+{
+    if (n->left) std_tree_pair_cString_value_compare_destroy_nodeP_2(t, n->left);
+    if (n->right) std_tree_pair_cString_value_compare_destroy_nodeP_2(t, n->right);
+    if (n->val) { if (n->val) String_Dtor(n->val, 0); }
+    if (n) {
+        AllocGuard g;
+        cMemMan_Deallocate(0, n, "allocator.hh", 0x64);
+    }
+}
+static inline void merge_flush_func_0013C030(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_0013C030 */
+
+/* merge_units: begin func_0013C130 */
+#pragma push /* merge_units */
+#pragma cplusplus on
 struct K1C4770 { int w[4]; };
 struct N1C4770 { N1C4770* left; N1C4770* right; int color; K1C4770 key; };
 struct T1C4770 { int count; N1C4770* root; };
@@ -20,7 +110,9 @@ int std_basic_string_char_char_traits_char_compare_basicstringR(const K1C4770* a
 #endif /* merge_units */
 struct ShortStrC; /* merge_units */
 int std_basic_string_char_char_traits_char_compare_basicstringR(const ShortStrC* a, const ShortStrC* b); /* merge_units */
-#define std_basic_string_char_char_traits_char_compare_basicstringR(a0, a1) (std_basic_string_char_char_traits_char_compare_basicstringR((const ShortStrC *)(a0), (const ShortStrC *)(a1))) /* merge_units */
+namespace mu_func_0013C130 { extern "C" int std_basic_string_char_char_traits_char_compare_basicstringR(const K1C4770* a, const K1C4770* b); } /* merge_units */
+#define std_basic_string_char_char_traits_char_compare_basicstringR mu_func_0013C130::std_basic_string_char_char_traits_char_compare_basicstringR /* merge_units */
+
 
 N1C4770* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR(T1C4770* t, N1C4770* parent, bool left, bool leftmost, const K1C4770* k); }
 static inline int K1C4770_less(const K1C4770* a, const K1C4770* b) { int r = std_basic_string_char_char_traits_char_compare_basicstringR(a, b) < 0; return r; }
@@ -93,13 +185,17 @@ extern "C" { void std_tree_pair_cString_value_compare_find_cStringR(It_0013C270*
 void std_map_cString_cConsCommandPtr_end_void(It_0013C270* r, void* t);
 #endif /* merge_units */
 void std_map_cString_cConsCommandPtr_end_void(Iter* out, Tree* t); /* merge_units */
-#define std_map_cString_cConsCommandPtr_end_void(a0, a1) (std_map_cString_cConsCommandPtr_end_void((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+namespace mu_func_0013C270 { extern "C" void std_map_cString_cConsCommandPtr_end_void(It_0013C270* r, void* t); } /* merge_units */
+#define std_map_cString_cConsCommandPtr_end_void mu_func_0013C270::std_map_cString_cConsCommandPtr_end_void /* merge_units */
+
 
 #if 0 /* merge_units */
 void cAssocArray_cString_cConsCommandPtr_Iterator_ctor(It_0013C270* r, It_0013C270* s);
 #endif /* merge_units */
 Word* cAssocArray_cString_cConsCommandPtr_Iterator_ctor(Word* dst, Word* src); /* merge_units */
-#define cAssocArray_cString_cConsCommandPtr_Iterator_ctor(a0, a1) ((void)cAssocArray_cString_cConsCommandPtr_Iterator_ctor((Word *)(a0), (Word *)(a1))) /* merge_units */
+namespace mu_func_0013C270 { extern "C" void cAssocArray_cString_cConsCommandPtr_Iterator_ctor(It_0013C270* r, It_0013C270* s); } /* merge_units */
+#define cAssocArray_cString_cConsCommandPtr_Iterator_ctor mu_func_0013C270::cAssocArray_cString_cConsCommandPtr_Iterator_ctor /* merge_units */
+
 void std_tree_pair_cString_value_compare_erase(void* t, It_0013C270* it); }
 extern "C" void cKeyedRegistry_cString_cConsCommand_Unregister(void* t, int k)
 {

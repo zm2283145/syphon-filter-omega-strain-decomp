@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/activation: 10 files, 00224180-00224A80
+ * SFOGame/Source/activation: 11 files, 00224180-00224E00
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -47,7 +47,9 @@ void std_list_imp_voidPtr_remove_if(Man_4180* l, Binder_4180 pred);
 VUM_4180* IsVUM(GOBJ_4180* g);
 #endif /* merge_units */
 int IsVUM(int a0); /* merge_units */
-#define IsVUM(a0) ((VUM_4180 *)IsVUM((int)(a0))) /* merge_units */
+namespace mu_func_00224180 { extern "C" VUM_4180* IsVUM(GOBJ_4180* g); } /* merge_units */
+#define IsVUM mu_func_00224180::IsVUM /* merge_units */
+
 
 extern char g_Game[];
 extern int D_004F56B0;
@@ -55,7 +57,9 @@ extern int D_004F56B0;
 unsigned char cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(void* game, const char* name, VUM_4180** out);
 #endif /* merge_units */
 unsigned char cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(void*, const char*, void*); /* merge_units */
-#define cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(a0, a1, a2) (cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP((a0), (a1), (void *)(a2))) /* merge_units */
+namespace mu_func_00224180 { extern "C" unsigned char cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(void* game, const char* name, VUM_4180** out); } /* merge_units */
+#define cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP mu_func_00224180::cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP /* merge_units */
+
 
 void* GetFileStreamMan(void);
 void cFileStreamMan_StreamRequestFlush_cFileManR_voidPcFSHandlePvoidPbool_voidP_eStreamMode(void* fsm, FileMan_4180* f, void* cb, void* data, int mode);
@@ -136,13 +140,17 @@ void std_list_cGOBJPtr_push_back(Man_4330* l, GOBJ_4330** p);
 #if 0 /* merge_units */
 VUM_4330* IsVUM(GOBJ_4330* g);
 #endif /* merge_units */
-#define IsVUM(a0) ((VUM_4330 *)IsVUM((int)(a0))) /* merge_units */
+namespace mu_func_00224330 { extern "C" VUM_4330* IsVUM(GOBJ_4330* g); } /* merge_units */
+#define IsVUM mu_func_00224330::IsVUM /* merge_units */
+
 
 
 #if 0 /* merge_units */
 unsigned char cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(void* game, const char* name, VUM_4330** out);
 #endif /* merge_units */
-#define cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(a0, a1, a2) (cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP((a0), (a1), (void *)(a2))) /* merge_units */
+namespace mu_func_00224330 { extern "C" unsigned char cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(void* game, const char* name, VUM_4330** out); } /* merge_units */
+#define cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP mu_func_00224330::cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP /* merge_units */
+
 
 
 unsigned char cNIEventBase_AreVUMsActive(GOBJ_4330* self, int n);
@@ -247,8 +255,9 @@ extern void cGOBJActivationMan_dtor(void);
 void* cGOBJActivationMan_dtor(void* self, short deleteFlag); /* merge_units */
 
 
+
 /* Returns the lazily constructed static collection. */
-void* GetGOBJActivationMan(void) {
+void* GetGOBJActivationMan(void) { extern void cGOBJActivationMan_dtor(void); /* merge_units */
     if (!D_004F7530) {
         std_list_deleter_voidPtr_ctor_void(D_004F7548);
         __register_global_object(D_004F7548, cGOBJActivationMan_dtor, D_004F7538);
@@ -358,7 +367,9 @@ struct GObj; /* merge_units */
 struct V_00224AC0; /* merge_units */
 struct Self; /* merge_units */
 GObj* nActivation_FindBestSectorInActivation(const V_00224AC0* p, Self* self); /* merge_units */
-#define nActivation_FindBestSectorInActivation(a0, a1) ((cTerrain *)nActivation_FindBestSectorInActivation((const V_00224AC0 *)(a0), (Self *)(a1))) /* merge_units */
+namespace mu_func_002245F0 { extern "C" cTerrain* nActivation_FindBestSectorInActivation(const V* p, cTerrain* t); } /* merge_units */
+#define nActivation_FindBestSectorInActivation mu_func_002245F0::nActivation_FindBestSectorInActivation /* merge_units */
+
 
 #if 0 /* merge_units */
 cTerrain* nActivation_GetClosestTerrainPiece(const V* p);
@@ -366,7 +377,9 @@ cTerrain* nActivation_GetClosestTerrainPiece(const V* p);
 struct LosRegion; /* merge_units */
 struct V_002248A0; /* merge_units */
 LosRegion* nActivation_GetClosestTerrainPiece(const V_002248A0* p); /* merge_units */
-#define nActivation_GetClosestTerrainPiece(a0) ((cTerrain *)nActivation_GetClosestTerrainPiece((const V_002248A0 *)(a0))) /* merge_units */
+namespace mu_func_002245F0 { extern "C" cTerrain* nActivation_GetClosestTerrainPiece(const V* p); } /* merge_units */
+#define nActivation_GetClosestTerrainPiece mu_func_002245F0::nActivation_GetClosestTerrainPiece /* merge_units */
+
 
 cArray* nActivation_GetActivationFor(cActivationTracker* t);
 }
@@ -447,19 +460,25 @@ extern void* D_004FFD48;
 void* cObjList_cTerrainPtr_GetList(void* list);
 #endif /* merge_units */
 void* cObjList_cTerrainPtr_GetList(char* self); /* merge_units */
-#define cObjList_cTerrainPtr_GetList(a0) (cObjList_cTerrainPtr_GetList((char *)(a0))) /* merge_units */
+namespace mu_func_002248A0 { extern "C" void* cObjList_cTerrainPtr_GetList(void* list); } /* merge_units */
+#define cObjList_cTerrainPtr_GetList mu_func_002248A0::cObjList_cTerrainPtr_GetList /* merge_units */
+
 
 #if 0 /* merge_units */
 void cArray_cTerrainPtr_Begin(It* it, void* node);
 #endif /* merge_units */
 void cArray_cTerrainPtr_Begin(Iter* out, PtrVec* v); /* merge_units */
-#define cArray_cTerrainPtr_Begin(a0, a1) (cArray_cTerrainPtr_Begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+namespace mu_func_002248A0 { extern "C" void cArray_cTerrainPtr_Begin(It* it, void* node); } /* merge_units */
+#define cArray_cTerrainPtr_Begin mu_func_002248A0::cArray_cTerrainPtr_Begin /* merge_units */
+
 
 #if 0 /* merge_units */
 void cArray_cTerrainPtr_End(It* it, void* node);
 #endif /* merge_units */
 void cArray_cTerrainPtr_End(Iter* out, PtrVec* v); /* merge_units */
-#define cArray_cTerrainPtr_End(a0, a1) (cArray_cTerrainPtr_End((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+namespace mu_func_002248A0 { extern "C" void cArray_cTerrainPtr_End(It* it, void* node); } /* merge_units */
+#define cArray_cTerrainPtr_End mu_func_002248A0::cArray_cTerrainPtr_End /* merge_units */
+
 
 }
 extern "C" LosRegion* nActivation_GetClosestTerrainPiece(const V_002248A0* p)
@@ -607,7 +626,13 @@ struct LIt {
 };
 struct Self { char pad[0x1F4]; LPVec list; };
 extern "C" {
+#if 0 /* merge_units */
 extern GObj** std_vector_imp_cGOBJPtr_1_end_void_2(LPVec* v);
+#endif /* merge_units */
+void* std_vector_imp_cGOBJPtr_1_end_void_2(void*); /* merge_units */
+namespace mu_func_00224AC0 { extern "C" GObj** std_vector_imp_cGOBJPtr_1_end_void_2(LPVec* v); } /* merge_units */
+#define std_vector_imp_cGOBJPtr_1_end_void_2 mu_func_00224AC0::std_vector_imp_cGOBJPtr_1_end_void_2 /* merge_units */
+
 extern LIt std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2(LPVec* self, GObj** const& src);
 extern LIt std_vector_cGOBJPtr_begin(LPVec* v);
 extern LIt cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR(const LIt& s);
@@ -642,6 +667,7 @@ GObj* nActivation_FindBestSectorInActivation(const V_00224AC0* p, Self* self)
     }
     return found;
 }
+#undef std_vector_imp_cGOBJPtr_1_end_void_2 /* merge_units */
 static inline void merge_flush_func_00224AC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00224AC0 */
@@ -659,19 +685,25 @@ extern "C" {
 #if 0 /* merge_units */
 void* cObjList_cTerrainPtr_GetList(void* list);
 #endif /* merge_units */
-#define cObjList_cTerrainPtr_GetList(a0) (cObjList_cTerrainPtr_GetList((char *)(a0))) /* merge_units */
+namespace mu_func_00224D80 { extern "C" void* cObjList_cTerrainPtr_GetList(void* list); } /* merge_units */
+#define cObjList_cTerrainPtr_GetList mu_func_00224D80::cObjList_cTerrainPtr_GetList /* merge_units */
+
 
 
 #if 0 /* merge_units */
 void cArray_cTerrainPtr_Begin(Pt1FlIt* it, void* node);
 #endif /* merge_units */
-#define cArray_cTerrainPtr_Begin(a0, a1) (cArray_cTerrainPtr_Begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+namespace mu_func_00224D80 { extern "C" void cArray_cTerrainPtr_Begin(Pt1FlIt* it, void* node); } /* merge_units */
+#define cArray_cTerrainPtr_Begin mu_func_00224D80::cArray_cTerrainPtr_Begin /* merge_units */
+
 
 
 #if 0 /* merge_units */
 void cArray_cTerrainPtr_End(Pt1FlIt* it, void* node);
 #endif /* merge_units */
-#define cArray_cTerrainPtr_End(a0, a1) (cArray_cTerrainPtr_End((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+namespace mu_func_00224D80 { extern "C" void cArray_cTerrainPtr_End(Pt1FlIt* it, void* node); } /* merge_units */
+#define cArray_cTerrainPtr_End mu_func_00224D80::cArray_cTerrainPtr_End /* merge_units */
+
 
 
 }
@@ -694,3 +726,79 @@ extern "C" int nActivation_GetFirstTerrainPieceOnGobjList(void)
 static inline void merge_flush_func_00224D80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00224D80 */
+
+/* merge_units: begin gobj_224E00 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+struct GObj_224E00 {
+    char pad00[0x2C];
+    unsigned char x2C;
+    unsigned char x2D;
+    unsigned char x2E;
+    char pad2F[0x1A];
+    unsigned char x49;
+    char pad4A[2];
+    int x4C;
+    bool Own();
+    bool Active() { return x2D != 0 && x2C != 0 && !(x2E != 0); }
+};
+struct PtrVec_224E00 { int count; int cap; GObj_224E00** data; };
+struct Iter_224E00 {
+    GObj_224E00** p;
+    bool operator==(const Iter_224E00& o) const { return p == o.p; }
+    bool operator!=(const Iter_224E00& o) const { return !(*this == o); }
+    GObj_224E00*& operator*() const { return *p; }
+    Iter_224E00& operator++() { p++; return *this; }
+};
+struct Self_224E00 { char pad[0x1F4]; PtrVec_224E00 list; };
+extern "C" {
+#if 0 /* merge_units */
+extern GObj_224E00** std_vector_imp_cGOBJPtr_1_end_void_2(PtrVec_224E00* v);
+#endif /* merge_units */
+namespace mu_gobj_224E00 { extern "C" GObj_224E00** std_vector_imp_cGOBJPtr_1_end_void_2(PtrVec_224E00* v); } /* merge_units */
+#define std_vector_imp_cGOBJPtr_1_end_void_2 mu_gobj_224E00::std_vector_imp_cGOBJPtr_1_end_void_2 /* merge_units */
+
+#if 0 /* merge_units */
+extern Iter_224E00 std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2(PtrVec_224E00* self, GObj_224E00** const& src);
+#endif /* merge_units */
+namespace mu_gobj_224E00 { extern "C" Iter_224E00 std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2(PtrVec_224E00* self, GObj_224E00** const& src); } /* merge_units */
+#define std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2 mu_gobj_224E00::std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2 /* merge_units */
+
+#if 0 /* merge_units */
+extern Iter_224E00 std_vector_cGOBJPtr_begin(PtrVec_224E00* v);
+#endif /* merge_units */
+namespace mu_gobj_224E00 { extern "C" Iter_224E00 std_vector_cGOBJPtr_begin(PtrVec_224E00* v); } /* merge_units */
+#define std_vector_cGOBJPtr_begin mu_gobj_224E00::std_vector_cGOBJPtr_begin /* merge_units */
+
+#if 0 /* merge_units */
+extern Iter_224E00 cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR(const Iter_224E00& s);
+#endif /* merge_units */
+namespace mu_gobj_224E00 { extern "C" Iter_224E00 cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR(const Iter_224E00& s); } /* merge_units */
+#define cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR mu_gobj_224E00::cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR /* merge_units */
+
+unsigned char nActivation_IsActivationLoaded(Self_224E00* self);
+}
+static inline void EndO_224E00(Iter_224E00* o, PtrVec_224E00* v) { *o = std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2(v, std_vector_imp_cGOBJPtr_1_end_void_2(v)); }
+static inline Iter_224E00 FirstI_224E00(PtrVec_224E00* v) { return cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR(std_vector_cGOBJPtr_begin(v)); }
+inline bool GObj_224E00::Own() { return x4C == D_004EE780; }
+unsigned char nActivation_IsActivationLoaded(Self_224E00* self)
+{
+    unsigned char r = 1;
+    PtrVec_224E00* v = &self->list;
+    Iter_224E00 last;
+    EndO_224E00(&last, v);
+    for (Iter_224E00 cur = FirstI_224E00(v); cur != last; ++cur) {
+        if (*cur && (*cur)->x49 == 1 && (*cur)->Own() && !(*cur)->Active()) {
+            r = 0;
+            break;
+        }
+    }
+    return r;
+}
+#undef std_vector_imp_cGOBJPtr_1_end_void_2 /* merge_units */
+#undef std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2 /* merge_units */
+#undef std_vector_cGOBJPtr_begin /* merge_units */
+#undef cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR /* merge_units */
+static inline void merge_flush_gobj_224E00(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end gobj_224E00 */

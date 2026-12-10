@@ -1,11 +1,13 @@
 /*
- * main/GuiNetJoinMission: 2 files, 002A9240-002A9340
+ * SFOGame/Source/GuiNetJoinMission: 5 files, 002A9240-002A9390
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
 /* merge_units: begin func_002A9240 */
 #pragma push /* merge_units */
+#pragma push
+#pragma optimize_for_size on
 /* Compiled as C++ (virtual calls through $t9 only come from real virtual dispatch). */
 #pragma cplusplus on
 #include "types.h"
@@ -53,11 +55,15 @@ extern "C" void GuiNetJoinMission_Init(Screen* self)
     self->item1 = AsLabel(GuiWidget_FindChild_charP(self, (*(const char**)dat_0048BBB8)));
     self->item2 = AsLabel(GuiWidget_FindChild_charP(self, (*(const char**)dat_0048BBC0)));
 }
+#pragma pop
+static inline void merge_flush_func_002A9240(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A9240 */
 
 /* merge_units: begin func_002A9340 */
 #pragma push /* merge_units */
+#pragma push
+#pragma optimize_for_size on
 /*
  * Matched functions (byte-identical with the retail executable).
  * Original translation unit not identified yet; functions are named by address
@@ -67,8 +73,18 @@ extern "C" void GuiNetJoinMission_Init(Screen* self)
 #include "loose02_types.h"
 
 
+#if 0 /* merge_units */
 extern void* const D_004DDA50[];   /* GuiNetJoinMission vtable */
+#endif /* merge_units */
+extern char D_004DDA50 []; /* merge_units */
+#define D_004DDA50 (*(void * const (*)[])&D_004DDA50) /* merge_units */
+
+#if 0 /* merge_units */
 extern GuiMenuScreen* GuiMissionLobbyScreen_ctor(GuiMenuScreen* self);
+#endif /* merge_units */
+void GuiMissionLobbyScreen_ctor(void* self); /* merge_units */
+#define GuiMissionLobbyScreen_ctor(a0) (GuiMissionLobbyScreen_ctor((void *)(a0))) /* merge_units */
+
 
 /* GuiNetJoinMission constructor. */
 GuiNetListScreen* GuiNetJoinMission_ctor(GuiNetListScreen* self) {
@@ -79,5 +95,45 @@ GuiNetListScreen* GuiNetJoinMission_ctor(GuiNetListScreen* self) {
     self->unk164 = 0;
     return self;
 }
+#pragma pop
+#undef D_004DDA50 /* merge_units */
+#undef GuiMissionLobbyScreen_ctor /* merge_units */
+static inline void merge_flush_func_002A9340(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A9340 */
+
+/* merge_units: begin func_002A9390 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "triple_member_dtor_de8a0.h"
+
+/* Destructor: members, base, optionally delete. */
+DEFINE_TRIPLE_MEMBER_DTOR_DE8A0(GuiMissionLobbyScreen_dtor)
+static inline void merge_flush_func_002A9390(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A9390 */
+
+/* merge_units: begin func_002A9430 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+
+#include "stream_string_dtor.h"
+
+/* Destroy a string holder: free heap storage, optionally delete. */
+DEFINE_STREAM_STRING_DTOR(std_vector_deleter_SelectElem_dtor_void)
+static inline void merge_flush_func_002A9430(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A9430 */
+
+/* merge_units: begin func_002A9520 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#include "guarded_new_init.h"
+
+/* Factory: allocate, run the base constructor, set the vtable and members. */
+extern "C" { char D_004AB6D8[] = "guiWidget.hh"; }
+DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiNetAgencyCell_Create, 0x16C, D_004AB6D8, GuiMissionLobbyScreen_ctor, D_004DDA50,
+                           GN_W(0x84, 2); GN_W(0x160, 0); GN_W(0x164, 0))
+static inline void merge_flush_func_002A9520(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A9520 */

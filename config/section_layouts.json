@@ -4395,5 +4395,15 @@
     "merge_data/d_004DB680": [
       "D_004DB680"
     ]
+  },
+  "SFOGame/Source/GuiNetJoinMission_9": {
+    "merge_data/d_0048BBB0": [
+      "dat_0048BBB0",
+      "dat_0048BBB8",
+      "dat_0048BBC0"
+    ],
+    "merge_data/d_004AB6D8": [
+      "D_004AB6D8"
+    ]
   }
 }

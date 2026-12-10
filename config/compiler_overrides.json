@@ -923,7 +923,6 @@
   "SFOGame/Source/GuiAgentCreate_10": "cwps2-3.0b38",
   "SFOGame/Source/GuiAgentLoad_3": "cwps2-3.0b38",
   "SFOGame/Source/GuiCommandCenter_11": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetJoinMission_10": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionList_5": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetAgencyCell_5": "cwps2-3.0b38",
   "SFOGame/Source/NetNPC": "cwps2-3.0b38",
@@ -1763,5 +1762,6 @@
   "SFOGame/Source/gameCanvas": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetContacts": "cwps2-3.0b38",
   "SFOGame/Source/Generator": "cwps2-3.0b38",
-  "SFOGame/Source/humanIk": "cwps2-3.0b38"
+  "SFOGame/Source/humanIk": "cwps2-3.0b38",
+  "SFOGame/Source/GuiNetJoinMission_9": "cwps2-3.0b38"
 }

@@ -2210,14 +2210,6 @@
       "D_0049F388"
     ]
   },
-  "SFOGame/Source/gameSound": {
-    "merge_data/d_0049F498": [
-      "@180"
-    ],
-    "merge_data/d_004DAC30": [
-      "D_004DAC30"
-    ]
-  },
   "SFOGame/Source/humanAnimData_5": {
     "merge_data/d_004A2FD8": [
       "@245",
@@ -3735,29 +3727,6 @@
       "D_004DFBF0"
     ]
   },
-  "SFOGame/Source/gameSound_2": {
-    "merge_data/d_0049F5A8": [
-      "@1949",
-      "@1950",
-      "@1951",
-      "@1952",
-      "@1953",
-      "@1954",
-      "@1955"
-    ],
-    "merge_data/d_0049F6F8": [
-      "D_0049F6F8"
-    ],
-    "merge_data/d_0049F708": [
-      "D_0049F708"
-    ],
-    "merge_data/d_004DAC50": [
-      "D_004DAC50"
-    ],
-    "merge_data/d_004DACB0": [
-      "D_004DACB0"
-    ]
-  },
   "SFOGame/Source/GameGOBJ_3": {
     "merge_data/d_004A4590": [
       "@120",
@@ -4407,6 +4376,35 @@
     ],
     "merge_data/d_004A7800": [
       "@3532"
+    ]
+  },
+  "SFOGame/Source/gameSound": {
+    "merge_data/d_0049F498": [
+      "@181"
+    ],
+    "merge_data/d_0049F5A8": [
+      "@2290",
+      "@2291",
+      "@2292",
+      "@2293",
+      "@2294",
+      "@2295",
+      "@2296"
+    ],
+    "merge_data/d_0049F6F8": [
+      "D_0049F6F8"
+    ],
+    "merge_data/d_0049F708": [
+      "D_0049F708"
+    ],
+    "merge_data/d_004DAC30": [
+      "D_004DAC30"
+    ],
+    "merge_data/d_004DAC50": [
+      "D_004DAC50"
+    ],
+    "merge_data/d_004DACB0": [
+      "D_004DACB0"
     ]
   }
 }

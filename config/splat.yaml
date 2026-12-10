@@ -517,7 +517,6 @@ segments:
       - [0x0C50A0, c, SFOGame/Source/GameParticle]
       - [0x0C5E50, c, SFOGame/Source/GameSky]
       - [0x0C61A0, c, SFOGame/Source/gameSound]
-      - [0x0C6C50, c, SFOGame/Source/gameSound_2]
       - [0x0CA7D0, c, SFOGame/Source/humanIk]
       - [0x0CEA70, c, SFOGame/Source/humanIk_4]
       - [0x0D0770, c, SFOGame/Source/humanIk_2]

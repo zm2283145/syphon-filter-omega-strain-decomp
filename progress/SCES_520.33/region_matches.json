@@ -807,7 +807,7 @@
   {
    "name": "cGameSound_PauseMusic",
    "symbol": "cGameSound_PauseMusic",
-   "unit": "SFOGame/Source/gameSound_2",
+   "unit": "SFOGame/Source/gameSound",
    "region_address": "0x001C8490",
    "us_address": "0x001C7E00",
    "size": 684,
@@ -816,7 +816,7 @@
   {
    "name": "cGameSound_StopVAG",
    "symbol": "cGameSound_StopVAG",
-   "unit": "SFOGame/Source/gameSound_2",
+   "unit": "SFOGame/Source/gameSound",
    "region_address": "0x001C8A30",
    "us_address": "0x001C83A0",
    "size": 840,
@@ -825,7 +825,7 @@
   {
    "name": "cGameSound_Unload",
    "symbol": "cGameSound_Unload",
-   "unit": "SFOGame/Source/gameSound_2",
+   "unit": "SFOGame/Source/gameSound",
    "region_address": "0x001C9DA0",
    "us_address": "0x001C9710",
    "size": 452,
@@ -834,7 +834,7 @@
   {
    "name": "cGameSound_Load",
    "symbol": "cGameSound_Load",
-   "unit": "SFOGame/Source/gameSound_2",
+   "unit": "SFOGame/Source/gameSound",
    "region_address": "0x001C9F70",
    "us_address": "0x001C98D0",
    "size": 836,
@@ -843,7 +843,7 @@
   {
    "name": "cPlayQuipMsg_Clone",
    "symbol": "cPlayQuipMsg_Clone",
-   "unit": "SFOGame/Source/gameSound_2",
+   "unit": "SFOGame/Source/gameSound",
    "region_address": "0x001CAA30",
    "us_address": "0x001CA360",
    "size": 264,
@@ -852,7 +852,7 @@
   {
    "name": "cStopAllQuipsMsg_Clone",
    "symbol": "cStopAllQuipsMsg_Clone",
-   "unit": "SFOGame/Source/gameSound_2",
+   "unit": "SFOGame/Source/gameSound",
    "region_address": "0x001CACA0",
    "us_address": "0x001CA5D0",
    "size": 280,
@@ -5200,7 +5200,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/gameSound_2",
+   "unit": "SFOGame/Source/gameSound",
    "region_address": "0x0012F7A0",
    "size": 120
   },

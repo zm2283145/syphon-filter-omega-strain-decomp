@@ -32950,8 +32950,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameSound_2.c",
-  "line": 1911,
+  "file": "src/SFOGame/Source/gameSound.c",
+  "line": 2413,
   "before": [
    "typedef struct E1C9710 { char pad[0x90]; void* ptr; unsigned char flag; char pad2[0x1B0 - 0x95]; } E1C9710;",
    "extern void snd_CloseVAGStreaming(void);",
@@ -32984,8 +32984,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameSound_2.c",
-  "line": 1917,
+  "file": "src/SFOGame/Source/gameSound.c",
+  "line": 2419,
   "before": [
    "#if REGION_PAL",
    "#define D_0049F550 D_pal_004A6730 /* PAL format has a language suffix */",
@@ -33018,8 +33018,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameSound_2.c",
-  "line": 1957,
+  "file": "src/SFOGame/Source/gameSound.c",
+  "line": 2459,
   "before": [
    "    }",
    "    {",
@@ -33052,58 +33052,46 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameSound_2.c",
-  "line": 1616,
+  "file": "src/SFOGame/Source/gameSound.c",
+  "line": 2508,
   "before": [
-   "extern int snd_BankLoadByLoc(int loc, int size);",
-   "#if 0 /* merge_units */",
-   "extern signed char D_0048A330;",
-   "#endif /* merge_units */",
    "#define D_0048A330 (*(signed char*)&D_0048A330) /* merge_units */",
+   "",
    ""
   ],
   "old": [],
   "new": [
-   "#if REGION_PAL",
+   "#if REGION_PAL || REGION_KOR",
    "extern unsigned char Loc_GetLanguage(void);",
-   "extern char* func_pal_00420160(unsigned char lang);",
+   "extern char* Loc_GetLanguageSuffix_eLanguage(unsigned char lang);",
    "#endif"
   ],
   "after": [
    "",
    "int cGameSound_Load(char* arg0) { extern int cHogFile_GetBlockIndex(Arc1C98D0* a, char* name, int c); extern int cHogFile_GetBlockOffset(Arc1C98D0* a, int idx); /* merge_units */",
-   "    char snd[0x80];",
-   "    char vag[0x80];",
-   "    char vagloc[0x80];",
-   "    char music[0x80];"
+   "    char snd[0x80];"
   ],
   "after_new": [
    "",
    "int cGameSound_Load(char* arg0) { extern int cHogFile_GetBlockIndex(Arc1C98D0* a, char* name, int c); extern int cHogFile_GetBlockOffset(Arc1C98D0* a, int idx); /* merge_units */",
-   "    char snd[0x80];",
-   "    char vag[0x80];",
-   "    char vagloc[0x80];",
-   "    char music[0x80];"
+   "    char snd[0x80];"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameSound_2.c",
-  "line": 1634,
+  "file": "src/SFOGame/Source/gameSound.c",
+  "line": 2526,
   "before": [
-   "",
-   "    snd_InitVAGStreamingEx(4, 0xE000, 1, 1);",
-   "    D_0048A330 = 1;",
    "    snd_SetVAGStreamChannelRange(1, 0, 1);",
    "    snd_SetVAGStreamChannelRange(2, 2, 2);",
    "    snd_SetVAGStreamChannelRange(0xE, 2, 2);"
   ],
   "old": [],
   "new": [
-   "#if REGION_PAL",
+   "#if REGION_PAL || REGION_KOR",
    "    {",
    "        char* suf;",
    "        if (Loc_GetLanguage() == 1)",
-   "            suf = func_pal_00420160(0);",
+   "            suf = Loc_GetLanguageSuffix_eLanguage(0);",
    "        else",
    "            suf = Loc_GetLanguageSuffix();",
    "        sprintf(snd, \"%s\\\\%s\\\\SND.HOG\", D_0048B2F8, g_LevelDirName);",
@@ -33115,23 +33103,17 @@
   "after": [
    "    sprintf(snd, \"%s\\\\%s\\\\SND.HOG\", D_0048B2F8, g_LevelDirName);",
    "    sprintf(vag, \"%s\\\\%s\\\\SNDVAG.HOG%s\", D_0048B2F8, g_LevelDirName, Loc_GetLanguageSuffix());",
-   "    sprintf(vagloc, \"ZMEDIA\\\\SNDVAG%s.HOG\", Loc_GetLanguageSuffix());",
-   "    sprintf(music, D_0049F590);",
-   "    arc = cHogList_Open(fs, snd, 1, 0);",
-   "    if (arc->f14C) {"
+   "    sprintf(vagloc, \"ZMEDIA\\\\SNDVAG%s.HOG\", Loc_GetLanguageSuffix());"
   ],
   "after_new": [
    "    sprintf(snd, \"%s\\\\%s\\\\SND.HOG\", D_0048B2F8, g_LevelDirName);",
    "    sprintf(vag, \"%s\\\\%s\\\\SNDVAG.HOG%s\", D_0048B2F8, g_LevelDirName, Loc_GetLanguageSuffix());",
-   "    sprintf(vagloc, \"ZMEDIA\\\\SNDVAG%s.HOG\", Loc_GetLanguageSuffix());",
-   "#endif",
-   "    sprintf(music, D_0049F590);",
-   "    arc = cHogList_Open(fs, snd, 1, 0);"
+   "    sprintf(vagloc, \"ZMEDIA\\\\SNDVAG%s.HOG\", Loc_GetLanguageSuffix());"
   ]
  },
  {
-  "file": "src/SFOGame/Source/gameSound_2.c",
-  "line": 2036,
+  "file": "src/SFOGame/Source/gameSound.c",
+  "line": 2541,
   "before": [
    "        sprintf(vagloc, \"ZMEDIA\\\\SNDVAG%s.HOG\", suf);",
    "    }",
@@ -33163,13 +33145,13 @@
  },
  {
   "file": "src/SFOGame/Source/gameSound.c",
-  "line": 371,
+  "line": 350,
   "before": [
+   "#undef SOUND_EVENT_NO_PROTOS",
+   "#pragma pop",
+   "",
+   "typedef struct E2SoundReq { char pad[0x48]; char a[0x9C]; char b[0xA2]; unsigned char play; char pad2[9]; } E2SoundReq;",
    "typedef struct E2SoundMsg { void* vtbl; char pad[0x74]; char a[0x9C]; char b[0xAC]; } E2SoundMsg;",
-   "#if 0 /* merge_units */",
-   "extern void cSndFx_ctor_int_charP_cGOBJP_int(E2SoundReq*, int, char*, int, int);",
-   "#endif /* merge_units */",
-   "#define cSndFx_ctor_int_charP_cGOBJP_int(a0, a1, a2, a3, a4) ((void)cSndFx_ctor_int_charP_cGOBJP_int((void *)(a0), (a1), (void *)(a2), (a3), (a4))) /* merge_units */",
    ""
   ],
   "old": [],
@@ -33183,7 +33165,7 @@
    "#if 0 /* merge_units */",
    "extern void SoundMsg_WrapAction(E2SoundMsg*, E2SoundReq*);",
    "#endif /* merge_units */",
-   "#define SoundMsg_WrapAction(a0, a1) (SoundMsg_WrapAction((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    ""
   ],
@@ -33191,18 +33173,18 @@
    "#if 0 /* merge_units */",
    "extern void SoundMsg_WrapAction(E2SoundMsg*, E2SoundReq*);",
    "#endif /* merge_units */",
-   "#define SoundMsg_WrapAction(a0, a1) (SoundMsg_WrapAction((void *)(a0), (void *)(a1))) /* merge_units */",
+   "",
    "",
    ""
   ]
  },
  {
   "file": "src/SFOGame/Source/gameSound.c",
-  "line": 399,
+  "line": 369,
   "before": [
    "",
    "",
-   "void Voice_PlayQuip(char* name, int arg) {",
+   "void Voice_PlayQuip(char* name, int arg, int flags) { extern void SoundMsg_WrapAction(E2SoundMsg*, E2SoundReq*); /* merge_units */",
    "    E2SoundReq req;",
    "    E2SoundMsg msg;",
    "    int ok;"
@@ -33217,7 +33199,7 @@
    "    req.play = 1;",
    "    ok = g_IsMultiplayer ? D_005721C0 : 1;",
    "    if (ok) {",
-   "        SoundMsg_WrapAction(&msg, &req);"
+   "    cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&req, 4, name, 0, arg);"
   ],
   "after_new": [
    "    if (name == 0 || *name == 0) return;",
@@ -33225,14 +33207,14 @@
    "#else",
    "    if (name == 0 || *name == 0) return;",
    "#endif",
-   "    cSndFx_ctor_int_charP_cGOBJP_int(&req, 4, name, 0, arg);"
+   "    cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&req, 4, name, 0, arg);"
   ]
  },
  {
   "file": "src/SFOGame/Source/gameSound.c",
-  "line": 401,
+  "line": 371,
   "before": [
-   "void Voice_PlayQuip(char* name, int arg) {",
+   "void Voice_PlayQuip(char* name, int arg, int flags) { extern void SoundMsg_WrapAction(E2SoundMsg*, E2SoundReq*); /* merge_units */",
    "    E2SoundReq req;",
    "    E2SoundMsg msg;",
    "    int ok;",
@@ -33247,7 +33229,7 @@
    "#endif"
   ],
   "after": [
-   "    cSndFx_ctor_int_charP_cGOBJP_int(&req, 4, name, 0, arg);",
+   "    cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&req, 4, name, 0, arg);",
    "    req.play = 1;",
    "    ok = g_IsMultiplayer ? D_005721C0 : 1;",
    "    if (ok) {",
@@ -33255,7 +33237,7 @@
    "        QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);"
   ],
   "after_new": [
-   "    cSndFx_ctor_int_charP_cGOBJP_int(&req, 4, name, 0, arg);",
+   "    cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&req, 4, name, 0, arg);",
    "    req.play = 1;",
    "    ok = g_IsMultiplayer ? D_005721C0 : 1;",
    "    if (ok) {",

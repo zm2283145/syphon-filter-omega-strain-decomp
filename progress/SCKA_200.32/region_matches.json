@@ -6540,7 +6540,7 @@
   {
    "name": "GuiCommonCanvas_NextFrame",
    "symbol": "GuiCommonCanvas_NextFrame",
-   "unit": "SFOGame/Source/gameCanvas_3",
+   "unit": "SFOGame/Source/gameCanvas",
    "region_address": "0x0047B530",
    "us_address": "0x00465870",
    "size": 748,
@@ -6549,7 +6549,7 @@
   {
    "name": "PlayGuiSound",
    "symbol": "PlayGuiSound",
-   "unit": "SFOGame/Source/gameCanvas_3",
+   "unit": "SFOGame/Source/gameCanvas",
    "region_address": "0x0047BA30",
    "us_address": "0x00465C50",
    "size": 132,

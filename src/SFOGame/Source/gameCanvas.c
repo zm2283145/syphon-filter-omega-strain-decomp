@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/gameCanvas: 12 files, 00464C70-00465570
+ * SFOGame/Source/gameCanvas: 27 files, 00464C70-00465870
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -23,6 +23,7 @@ extern "C" void GuiCanvas_onInput();
 #endif /* merge_units */
 int GuiCanvas_onInput(); /* merge_units */
 
+
 extern "C" void GuiCanvas_Render();
 extern "C" void GuiWidget_FindPrevFocus();
 extern "C" void GuiWidget_FindNextFocus();
@@ -40,30 +41,14 @@ extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_onAdd();
 extern "C" void GuiWidget_Load();
-#if 0 /* merge_units */
-extern "C" void GuiGameCanvas_GetClassName();
-#endif /* merge_units */
-char* GuiGameCanvas_GetClassName(void); /* merge_units */
-namespace mu_GuiGameScreen_464C70 { extern "C" void GuiGameCanvas_GetClassName(); } /* merge_units */
-#define GuiGameCanvas_GetClassName mu_GuiGameScreen_464C70::GuiGameCanvas_GetClassName /* merge_units */
+extern "C" char* GuiGameCanvas_GetClassName(void);
 
 
 
-#if 0 /* merge_units */
-extern "C" void GuiGameCanvas_IsClass();
-#endif /* merge_units */
-int GuiGameCanvas_IsClass(void* self, const char* name); /* merge_units */
-namespace mu_GuiGameScreen_464C70 { extern "C" void GuiGameCanvas_IsClass(); } /* merge_units */
-#define GuiGameCanvas_IsClass mu_GuiGameScreen_464C70::GuiGameCanvas_IsClass /* merge_units */
+extern "C" int GuiGameCanvas_IsClass(void* self, const char* name);
 
 
-#if 0 /* merge_units */
-extern "C" void GuiGameCanvas_NextFrame();
-#endif /* merge_units */
-struct O_464D20; /* merge_units */
-void GuiGameCanvas_NextFrame(O_464D20* o, float dt); /* merge_units */
-namespace mu_GuiGameScreen_464C70 { extern "C" void GuiGameCanvas_NextFrame(); } /* merge_units */
-#define GuiGameCanvas_NextFrame mu_GuiGameScreen_464C70::GuiGameCanvas_NextFrame /* merge_units */
+extern "C" void GuiGameCanvas_NextFrame(void* self, float dt);
 
 
 #if 0 /* merge_units */
@@ -75,12 +60,14 @@ void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e); /* merge_units */
 namespace mu_GuiGameScreen_464C70 { extern "C" void GuiGameCanvas_DispatchInput(); } /* merge_units */
 #define GuiGameCanvas_DispatchInput mu_GuiGameScreen_464C70::GuiGameCanvas_DispatchInput /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiGameCanvas_onMessage();
 #endif /* merge_units */
 int GuiGameCanvas_onMessage(void* self, void* b, unsigned short type, int idx, int e); /* merge_units */
 namespace mu_GuiGameScreen_464C70 { extern "C" void GuiGameCanvas_onMessage(); } /* merge_units */
 #define GuiGameCanvas_onMessage mu_GuiGameScreen_464C70::GuiGameCanvas_onMessage /* merge_units */
+
 
 extern void * const D_004E1940[];
 extern char D_004E1A20[];
@@ -100,9 +87,6 @@ extern "C" Vtable2Object* GuiGameCanvas_dtor(Vtable2Object* self, short deleteFl
     return self;
 }
 void * const D_004E1940[28] = { (void*)0x0, (void*)0x0, (void*)GuiGameCanvas_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiCanvas_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiGameCanvas_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiGameCanvas_GetClassName, (void*)GuiGameCanvas_IsClass, (void*)GuiCanvas_Render, (void*)GuiGameCanvas_NextFrame, (void*)GuiCanvas_PushGui, (void*)GuiCanvas_PopGui, (void*)GuiGameCanvas_DispatchInput };
-#undef GuiGameCanvas_GetClassName /* merge_units */
-#undef GuiGameCanvas_IsClass /* merge_units */
-#undef GuiGameCanvas_NextFrame /* merge_units */
 #undef GuiGameCanvas_DispatchInput /* merge_units */
 #undef GuiGameCanvas_onMessage /* merge_units */
 static inline void merge_flush_GuiGameScreen_464C70(void) {} /* merge_units */
@@ -162,17 +146,16 @@ extern void* D_004FFC04;
 extern char D_004FFC04 []; /* merge_units */
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
 
+
+#if 0 /* merge_units */
 extern G_464D20* g_Hud;
+#endif /* merge_units */
+extern char g_Hud []; /* merge_units */
+#define g_Hud (*(G_464D20 **)&g_Hud) /* merge_units */
+
 extern P_464D20* g_LocalPlayer;
 int HeadsetSemaphore_GetOwner(void* p);
-#if 0 /* merge_units */
-int GuiGameCanvas_IsQuickChatAllowed(void);
-#endif /* merge_units */
-#pragma push /* merge_units */
-#pragma cplusplus on /* merge_units */
-struct O_4651F0; /* merge_units */
-#pragma pop /* merge_units */
-unsigned char GuiGameCanvas_IsQuickChatAllowed(struct O_4651F0* o); /* merge_units */
+unsigned char GuiGameCanvas_IsQuickChatAllowed(void* self);
 
 void cHeadSet_Record(int v);
 int cDME_GetTime(int v);
@@ -184,7 +167,8 @@ M_464D20* Gui_Canvas(void);
 #endif /* merge_units */
 void* Gui_Canvas(void); /* merge_units */
 
-void GuiCommonCanvas_NextFrame(O_464D20* o, float dt);
+
+void GuiCommonCanvas_NextFrame(void* o, float dt);
 
 static inline int IsMine_464D20(void)
 {
@@ -195,11 +179,12 @@ static inline int IsMine_464D20(void)
     return 0;
 }
 
-void GuiGameCanvas_NextFrame(O_464D20* o, float dt)
-{ extern int GuiGameCanvas_IsQuickChatAllowed(void); extern M_464D20* Gui_Canvas(void); /* merge_units */
+void GuiGameCanvas_NextFrame(void* self, float dt)
+{ extern M_464D20* Gui_Canvas(void); /* merge_units */
+    O_464D20* o = (O_464D20*)self;
     if (g_IsMultiplayer) {
         if (o->b6C) {
-            unsigned char act = GuiGameCanvas_IsQuickChatAllowed();
+            unsigned char act = GuiGameCanvas_IsQuickChatAllowed(o);
             if (!D_00582B88 || !act) {
                 if (IsMine_464D20()) {
                     cHeadSet_Record(0);
@@ -225,7 +210,7 @@ void GuiGameCanvas_NextFrame(O_464D20* o, float dt)
             }
         } else {
             if (o->b6D) {
-                if (!GuiGameCanvas_IsQuickChatAllowed() || o->f70 < cDME_GetTime(1)) {
+                if (!GuiGameCanvas_IsQuickChatAllowed(o) || o->f70 < cDME_GetTime(1)) {
                     cHeadSet_Record(0);
                     (*(int*)D_00497BF0) = -1;
                 }
@@ -262,6 +247,7 @@ void GuiGameCanvas_NextFrame(O_464D20* o, float dt)
     GuiCommonCanvas_NextFrame(o, dt);
 }
 #undef D_004FFC04 /* merge_units */
+#undef g_Hud /* merge_units */
 static inline void merge_flush_GuiGameScreen_464D20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiGameScreen_464D20 */
@@ -273,18 +259,15 @@ static inline void merge_flush_GuiGameScreen_464D20(void) {} /* merge_units */
 typedef struct Ev_4650C0 { unsigned short type; unsigned short b2; char pad4[2]; unsigned short b6; unsigned short btn; char padA[8]; unsigned short f12; } Ev_4650C0;
 typedef struct O_4650C0 { char pad[0x6C]; unsigned char b6C; } O_4650C0;
 extern "C" {
-#if 0 /* merge_units */
-unsigned char GuiGameCanvas_IsQuickChatAllowed(O_4650C0* o);
-#endif /* merge_units */
-struct O_4651F0; /* merge_units */
-namespace mu_GuiGameScreen_4650C0 { extern "C" unsigned char GuiGameCanvas_IsQuickChatAllowed(O_4650C0* o); } /* merge_units */
-#define GuiGameCanvas_IsQuickChatAllowed mu_GuiGameScreen_4650C0::GuiGameCanvas_IsQuickChatAllowed /* merge_units */
 
 
 #if 0 /* merge_units */
 void GuiCommonCanvas_ProcessInputEvent(O_4650C0* o, Ev_4650C0* e);
 #endif /* merge_units */
-int GuiCommonCanvas_ProcessInputEvent(O_4650C0* o, Ev_4650C0* e); /* merge_units */
+int GuiCommonCanvas_ProcessInputEvent(int a0, int a1); /* merge_units */
+namespace mu_GuiGameScreen_4650C0 { extern "C" void GuiCommonCanvas_ProcessInputEvent(O_4650C0* o, Ev_4650C0* e); } /* merge_units */
+#define GuiCommonCanvas_ProcessInputEvent mu_GuiGameScreen_4650C0::GuiCommonCanvas_ProcessInputEvent /* merge_units */
+
 
 void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e);
 }
@@ -306,21 +289,25 @@ extern void* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern G_4651F0* g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(G_4651F0 **)&g_Hud) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern P_4651F0* g_LocalPlayer;
 #endif /* merge_units */
 #define g_LocalPlayer (*(P_4651F0 **)&g_LocalPlayer) /* merge_units */
 
+
 #if 0 /* merge_units */
 void cHud_ActivateQuickChat(G_4651F0* h);
 #endif /* merge_units */
 namespace mu_GuiGameScreen_4650C0 { extern "C" void cHud_ActivateQuickChat(G_4651F0* h); } /* merge_units */
 #define cHud_ActivateQuickChat mu_GuiGameScreen_4650C0::cHud_ActivateQuickChat /* merge_units */
+
 
 }
 static inline bool Btn3_4650C0(Ev_4650C0* e, int b) { return Btn2_4650C0(e, b) && e->b6 == 0; }
@@ -352,7 +339,7 @@ extern "C" void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e)
     GuiCommonCanvas_ProcessInputEvent(o, e);
 #endif
 }
-#undef GuiGameCanvas_IsQuickChatAllowed /* merge_units */
+#undef GuiCommonCanvas_ProcessInputEvent /* merge_units */
 #undef D_004FFC04 /* merge_units */
 #undef g_Hud /* merge_units */
 #undef g_LocalPlayer /* merge_units */
@@ -383,15 +370,18 @@ extern void* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(void **)&D_004FFC04) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern G_4651F0* g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(G_4651F0 **)&g_Hud) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern P_4651F0* g_LocalPlayer;
 #endif /* merge_units */
 #define g_LocalPlayer (*(P_4651F0 **)&g_LocalPlayer) /* merge_units */
+
 
 extern char D_004C2910[];
 extern char D_004C2930[];
@@ -403,10 +393,12 @@ M_4651F0* Gui_Canvas(void);
 namespace mu_GuiGameCanvas_IsQuickChatAllowed { extern "C" M_4651F0* Gui_Canvas(void); } /* merge_units */
 #define Gui_Canvas mu_GuiGameCanvas_IsQuickChatAllowed::Gui_Canvas /* merge_units */
 
+
 }
 static inline bool NotBusy(void) { return !g_Hud->b6AA && !GuiGameScreen_IsChooseMenuActive(g_Hud->f6A4); }
-extern "C" unsigned char GuiGameCanvas_IsQuickChatAllowed(O_4651F0* o)
+extern "C" unsigned char GuiGameCanvas_IsQuickChatAllowed(void* self)
 {
+    O_4651F0* o = (O_4651F0*)self;
     unsigned char r;
     M_4651F0* m = Gui_Canvas();
     L_4651F0* l = &m->l;
@@ -446,15 +438,9 @@ extern char g_Game[];
 extern unsigned char D_00572400;
 extern char D_00587310[]; extern char D_005874B0[]; extern char D_00587650[]; extern char D_005877F0[]; extern char D_00587990[];
 void cGameSystem_Restart(void*, int);
-#if 0 /* merge_units */
-extern int PlayGuiSound(void*, void*);
-#endif /* merge_units */
-int PlayGuiSound(...); /* merge_units */
+extern int PlayGuiSound(void* self, void* sound);
 
-#if 0 /* merge_units */
-extern int StopGuiSound(void*, void*);
-#endif /* merge_units */
-int StopGuiSound(...); /* merge_units */
+extern int StopGuiSound(void* self, int id);
 
 extern int GuiCommonCanvas_onMessage(void*, void*, unsigned short, int, int);
 #if REGION_PAL
@@ -463,7 +449,7 @@ extern unsigned char D_pal_004F6380;
 extern unsigned char KOR_004FC180; /* Korean address of the byte cleared before the restart (PAL 0x4F6380) */
 #endif
 int GuiGameCanvas_onMessage(void* self, void* b, unsigned short type, int idx, int e)
-{ extern int PlayGuiSound(void*, void*); extern int StopGuiSound(void*, void*); /* merge_units */
+{
     if (type == 0x1A && idx == 0x667) {
 #if REGION_PAL
         D_pal_004F6380 = 0;
@@ -489,7 +475,7 @@ int GuiGameCanvas_onMessage(void* self, void* b, unsigned short type, int idx, i
         if (t) {
             int r;
             if (type == 0x10) r = PlayGuiSound(b, t);
-            else r = StopGuiSound(b, t);
+            else r = StopGuiSound(b, (int)t);
             return r;
         }
     }
@@ -503,13 +489,12 @@ static inline void merge_flush_func_004653B0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 typedef struct T465500 { char pad[0x6C]; float t; } T465500;
-#if 0 /* merge_units */
-extern void GuiCommonCanvas_NextFrame(T465500* p);
-#endif /* merge_units */
+extern void GuiCommonCanvas_NextFrame(void* p, float dt);
 
-void GuiFrontendCanvas_NextFrame(T465500* p, float dt) { extern void GuiCommonCanvas_NextFrame(T465500* p); /* merge_units */
+void GuiFrontendCanvas_NextFrame(void* self, float dt) {
+    T465500* p = (T465500*)self;
     float v;
-    GuiCommonCanvas_NextFrame(p);
+    GuiCommonCanvas_NextFrame(p, dt);
     v = p->t + 30.0f * dt;
     p->t = v;
     if (v > 300.0f) p->t = v - 300.0f;
@@ -525,6 +510,7 @@ typedef struct W465570 { char p[0x6C]; float f6C; } W465570;
 #if 0 /* merge_units */
 extern void GuiCanvas_PushGui(W465570* w);
 #endif /* merge_units */
+
 
 extern void* GuiWidget_FindChild_charP(void* x, int key);
 extern void GuiWidget_SendMessage(void* w, void* src, int kind, int a, int b);
@@ -560,6 +546,7 @@ extern int GuiCanvas_onInput(int, int);
 #endif /* merge_units */
 
 
+
 int GuiFrontendCanvas_HandleInput(int a0, int a1) { extern int GuiCanvas_onInput(int, int); /* merge_units */
     return GuiCanvas_onInput(a0, a1);
 }
@@ -578,6 +565,7 @@ extern Ui_00465610* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(Ui_00465610 **)&D_004FFC04) /* merge_units */
 
+
 extern signed char g_GameState;
 extern signed char g_PrevGameState;
 extern unsigned char g_GuiSoundGate;
@@ -588,25 +576,19 @@ extern char D_00586E30[];
 extern char D_00586FD0[];
 extern char D_00587170[];
 char* nGlobalization_GetString_charP(int key);
-int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, void* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
+int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));
 int GuiWidget_SendChildrenMessage(void* self, int message, int first, int second);
 #if 0 /* merge_units */
 int GuiCommonCanvas_onMessage(void* self, void* sender, int message, int first, int second);
 #endif /* merge_units */
+int GuiCommonCanvas_onMessage(void* self, void* b, unsigned short type, int idx, int e); /* merge_units */
 namespace mu_func_00465610 { extern "C" int GuiCommonCanvas_onMessage(void* self, void* sender, int message, int first, int second); } /* merge_units */
 #define GuiCommonCanvas_onMessage mu_func_00465610::GuiCommonCanvas_onMessage /* merge_units */
 
-#if 0 /* merge_units */
-int StopGuiSound(void* sender, char* tbl, int message);
-#endif /* merge_units */
-namespace mu_func_00465610 { extern "C" int StopGuiSound(void* sender, char* tbl, int message); } /* merge_units */
-#define StopGuiSound mu_func_00465610::StopGuiSound /* merge_units */
 
-#if 0 /* merge_units */
-int PlayGuiSound(void* sender, char* tbl, int message);
-#endif /* merge_units */
-namespace mu_func_00465610 { extern "C" int PlayGuiSound(void* sender, char* tbl, int message); } /* merge_units */
-#define PlayGuiSound mu_func_00465610::PlayGuiSound /* merge_units */
+int StopGuiSound(void* self, int id);
+
+int PlayGuiSound(void* self, void* sound);
 
 }
 extern "C" int GuiFrontendCanvas_onMessage(void* self, void* sender, int message, int first, int second)
@@ -620,7 +602,7 @@ extern "C" int GuiFrontendCanvas_onMessage(void* self, void* sender, int message
             } else {
                 D_004FFC04->f35 = 0;
                 D_004FFC04->f33 = 0;
-                { Ui_00465610* ui = D_004FFC04; cGameFrontEnd_PushMessageBox(ui, 2, D_004C2988, nGlobalization_GetString_charP(second), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0)); }
+                { Ui_00465610* ui = D_004FFC04; cGameFrontEnd_PushMessageBox((void*)(ui), 2, (const char*)(D_004C2988), (const char*)(nGlobalization_GetString_charP(second)), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0)); }
             }
         }
         return 1;
@@ -639,17 +621,15 @@ extern "C" int GuiFrontendCanvas_onMessage(void* self, void* sender, int message
         }
         if (tbl) {
             if (m == 0x10)
-                return PlayGuiSound(sender, tbl, message);
+                return PlayGuiSound(sender, tbl);
             else
-                return StopGuiSound(sender, tbl, message);
+                return StopGuiSound(sender, (int)tbl);
         }
     }
     return GuiCommonCanvas_onMessage(self, sender, message, first, second);
 }
 #undef D_004FFC04 /* merge_units */
 #undef GuiCommonCanvas_onMessage /* merge_units */
-#undef StopGuiSound /* merge_units */
-#undef PlayGuiSound /* merge_units */
 static inline void merge_flush_func_00465610(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00465610 */
@@ -664,6 +644,7 @@ int SFOLibInit_RequestCancel(int);
 #if 0 /* merge_units */
 int GuiCommonCanvas_ProcessInputEvent();
 #endif /* merge_units */
+
                                   
 extern unsigned char g_DebugTriangle;
 
@@ -689,3 +670,463 @@ void GuiFrontendCanvas_ProcessInputEvent(int d0, char * arg1) { extern int GuiCo
 static inline void merge_flush_func_004657E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004657E0 */
+
+/* merge_units: begin func_00465870 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct S465 { int a[4]; } S465;
+typedef struct W465 { char pad[0x14]; unsigned short flags; } W465;
+typedef struct G465 { char pad[0x6A8]; unsigned char b6a8; } G465;
+typedef struct X465 { char pad[REGION_KSEL(REGION_SEL(0x1EC, 0x1F0), 0x1F0)]; int f1ec; } X465;
+#if REGION_PAL || REGION_KOR
+#define g_Pad0State D_pal_00565630
+#endif
+extern int g_Pad0State;
+extern X465 D_0055A300;
+extern int D_00587B20;
+extern int D_00497BE8;
+#if REGION_PAL || REGION_KOR
+extern unsigned char D_pal_0053E990;
+extern int D_pal_0049F038;
+#endif
+#if 0 /* merge_units */
+extern int D_004FFC04;
+#endif /* merge_units */
+#define D_004FFC04 (*(int*)&D_004FFC04) /* merge_units */
+
+#if 0 /* merge_units */
+extern G465* g_Hud;
+#endif /* merge_units */
+#define g_Hud (*(G465 **)&g_Hud) /* merge_units */
+
+extern int cGameFrontEnd_FindMessageBox(int, int);
+#if 0 /* merge_units */
+extern char* nGlobalization_GetString_charP(char*);
+#endif /* merge_units */
+
+extern void std_basic_string_char_char_traits_char_ctor_charP(S465*, char*);
+extern char* std_basic_string_char_char_traits_char_c_str(S465*);
+extern int cGameFrontEnd_PushMessageBox(void* ui, int kind, const char* title, const char* text, int recipient, int command REGION_PAL_ARG(int) REGION_KARG(int));
+extern void cGameSystem_PauseGame(char*, int);
+extern void* String_Dtor(void*, short);
+extern void cGameFrontEnd_PopMessageBox(int, int);
+extern void GuiCanvas_NextFrame(W465*, float);
+static inline int st465(X465* x) { return x->f1ec; }
+void GuiCommonCanvas_NextFrame(void* self, float t) { extern char* nGlobalization_GetString_charP(char*); /* merge_units */
+    W465* w = (W465*)self;
+    if (w->flags & 4) {
+        X465* x = &D_0055A300;
+        int ok = g_Pad0State == 0 || x->f1ec == 3;
+        if (ok) D_00587B20++;
+        else D_00587B20 = 0;
+        if (D_00587B20 >= 3) {
+            if (D_00497BE8 == -1 || !cGameFrontEnd_FindMessageBox(D_004FFC04, D_00497BE8)) {
+                S465 a;
+                S465 b;
+                std_basic_string_char_char_traits_char_ctor_charP(&a, nGlobalization_GetString_charP("NoCtrlTitle"));
+                std_basic_string_char_char_traits_char_ctor_charP(&b, nGlobalization_GetString_charP("NoCtrlMessage"));
+                {
+                    char* tb = std_basic_string_char_char_traits_char_c_str(&b);
+                    D_00497BE8 = cGameFrontEnd_PushMessageBox((void*)(D_004FFC04), 1, (const char*)(std_basic_string_char_char_traits_char_c_str(&a)), (const char*)(tb), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
+                }
+                cGameSystem_PauseGame(g_Game, 1);
+                String_Dtor(&b, 0);
+                String_Dtor(&a, 0);
+            }
+        } else if (D_00497BE8 != -1) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, D_00497BE8);
+            D_00497BE8 = -1;
+            if (!g_Hud || !g_Hud->b6a8) cGameSystem_PauseGame(g_Game, 0);
+        }
+#if REGION_PAL || REGION_KOR
+        if (D_pal_0053E990) {
+            if (D_pal_0049F038 == -1 || !cGameFrontEnd_FindMessageBox(D_004FFC04, D_pal_0049F038)) {
+                S465 a;
+                S465 b;
+                std_basic_string_char_char_traits_char_ctor_charP(&a, nGlobalization_GetString_charP("MC_ALERT"));
+                std_basic_string_char_char_traits_char_ctor_charP(&b, nGlobalization_GetString_charP("CdError"));
+                {
+                    char* tb = std_basic_string_char_char_traits_char_c_str(&b);
+                    D_pal_0049F038 = cGameFrontEnd_PushMessageBox((void*)(D_004FFC04), 1, (const char*)(std_basic_string_char_char_traits_char_c_str(&a)), (const char*)(tb), 0, 0, 0);
+                }
+                cGameSystem_PauseGame(g_Game, 1);
+                String_Dtor(&b, 0);
+                String_Dtor(&a, 0);
+            }
+        } else if (D_pal_0049F038 != -1) {
+            cGameFrontEnd_PopMessageBox(D_004FFC04, D_pal_0049F038);
+            D_pal_0049F038 = -1;
+            if (!g_Hud || !g_Hud->b6a8) cGameSystem_PauseGame(g_Game, 0);
+        }
+#endif
+    }
+    GuiCanvas_NextFrame(w, t);
+}
+#undef D_004FFC04 /* merge_units */
+#undef g_Hud /* merge_units */
+static inline void merge_flush_func_00465870(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465870 */
+
+/* merge_units: begin func_00465A40 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Not inside a known source-file range: after GuiGameScreen.cc (ends 0x0045F090),
+ * before inventory.cc (starts 0x004702A0).
+ */
+
+
+extern int GuiCanvas_ProcessInputEvent(int, int);
+
+int GuiCommonCanvas_ProcessInputEvent(int a0, int a1) {
+    return GuiCanvas_ProcessInputEvent(a0, a1);
+}
+static inline void merge_flush_func_00465A40(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465A40 */
+
+/* merge_units: begin func_00465A50 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+extern char D_00586610[]; extern char D_005867B0[]; extern char D_005862D0[]; extern char D_00586470[]; extern char D_00586950[];
+
+
+
+
+extern int GuiCanvas_onMessage(void*, void*, unsigned short, int, int);
+int GuiCommonCanvas_onMessage(void* self, void* b, unsigned short type, int idx, int e)
+{
+    if (type == 0x10 || type == 0x11) {
+        void* t = 0;
+        switch (idx) {
+        case 0: t = D_00586610; break;
+        case 1: t = D_005867B0; break;
+        case 2: t = D_005862D0; break;
+        case 3: t = D_00586470; break;
+        case 4: t = D_00586950; break;
+        }
+        if (t) {
+            int r;
+            if (type == 0x10) r = PlayGuiSound(b, t);
+            else r = StopGuiSound(b, (int)t);
+            return r;
+        }
+    }
+    return GuiCanvas_onMessage(self, b, type, idx, e);
+}
+static inline void merge_flush_func_00465A50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465A50 */
+
+/* merge_units: begin GuiSound_465B50 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct SoundPart { char b[0x9C]; } SoundPart;
+typedef struct SoundEvent {
+    void* vtable;
+    char base[0x1C];
+    unsigned char local;
+    char pad[0x57];
+    SoundPart a;
+    SoundPart b;
+    char pad2[0x20];
+} SoundEvent;
+extern char D_004DADF0[];
+extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEvent* ev, int id, int flags);
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(SoundEvent* ev, void* target, int flags);
+#endif /* merge_units */
+void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
+
+
+
+
+extern void* cFileMan_dtor(void* p, short flags);
+
+
+extern void* cMessage_dtor(void* ev, short flags);
+
+
+
+/* Builds a local sound event for id and sends it to the sound system; returns 1. */
+int StopGuiSound(void* self, int id)
+{ extern void QueueMessage_cMessageR_cSystemP_int(SoundEvent* ev, void* target, int flags); /* merge_units */
+    SoundEvent ev;
+    cStopSoundMsg_ctor_cSndFxR_bool(&ev, id, 0);
+    ev.local = 1;
+    QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
+    ev.vtable = D_004DADF0;
+    cFileMan_dtor(&ev.b, -1);
+    cFileMan_dtor(&ev.a, -1);
+    cMessage_dtor(&ev, 0);
+    return 1;
+}
+static inline void merge_flush_GuiSound_465B50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end GuiSound_465B50 */
+
+/* merge_units: begin cStopSoundMsg_dtor_6 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "message_two_member_dtor.h"
+
+/* Message destructor: payload members, then cMessage base. */
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_6, D_004DADF0)
+static inline void merge_flush_cStopSoundMsg_dtor_6(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end cStopSoundMsg_dtor_6 */
+
+/* merge_units: begin func_00465C50 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct Msg00239780 {
+    void* vtable;
+    char pad04[0x1C];
+    char b20;
+    char pad21[0x57];
+    char memberA[0x9C];
+    char memberB[0xAC];
+} Msg00239780;
+extern char D_004DAE30[];
+extern void EffectMsg_WrapRequest(Msg00239780* m, void* sound);
+#if 0 /* merge_units */
+extern void QueueMessage_cMessageR_cSystemP_int(Msg00239780* m, void* target, int a);
+#endif /* merge_units */
+
+
+
+
+extern void* cFileMan_dtor(void* member, short flags);
+
+extern void* cMessage_dtor(void* m, short flags);
+
+
+
+
+
+#if REGION_KOR
+extern unsigned char KOR_005A2C08;
+#endif
+int PlayGuiSound(void* self, void* sound)
+{ extern void QueueMessage_cMessageR_cSystemP_int(Msg00239780* m, void* target, int a); /* merge_units */
+    Msg00239780 m;
+#if REGION_KOR
+    if (KOR_005A2C08) return 1;
+#endif
+    EffectMsg_WrapRequest(&m, sound);
+    m.b20 = 1;
+    QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
+    m.vtable = D_004DAE30;
+    cFileMan_dtor(m.memberB, -1);
+    cFileMan_dtor(m.memberA, -1);
+    cMessage_dtor(&m, 0);
+    return 1;
+}
+static inline void merge_flush_func_00465C50(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465C50 */
+
+/* merge_units: begin func_00465CC0 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+
+/* Message destructor: payload members, then cMessage base. */
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_void_2, D_004DAE30)
+static inline void merge_flush_func_00465CC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465CC0 */
+
+/* merge_units: begin TeamDelEnemy_int_int_4 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct Bits00465D50 { unsigned char flag : 1; unsigned char rest : 7; } Bits00465D50;
+typedef struct Row00465D50 { Bits00465D50 slots[16]; } Row00465D50;
+#if 0 /* merge_units */
+extern Row00465D50* D_004EE620;
+#endif /* merge_units */
+extern unsigned char* D_004EE620; /* merge_units */
+#define D_004EE620 (*(Row00465D50 **)&D_004EE620) /* merge_units */
+
+
+
+/* Clear the low flag bit of slot (row, col). */
+void TeamDelEnemy_int_int_4(int row, int col)
+{
+    D_004EE620[row].slots[col].flag = 0;
+}
+#undef D_004EE620 /* merge_units */
+static inline void merge_flush_TeamDelEnemy_int_int_4(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end TeamDelEnemy_int_int_4 */
+
+/* merge_units: begin func_00465D80 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct FlagByte {
+    unsigned char set : 1;
+    unsigned char rest : 7;
+} FlagByte;
+
+typedef FlagByte FlagRow[16];
+
+#if 0 /* merge_units */
+extern FlagRow* D_004EE620;
+#endif /* merge_units */
+#define D_004EE620 (*(FlagRow **)&D_004EE620) /* merge_units */
+
+
+
+
+
+
+/* Sets bit 0 of entry [row][col] in the 16-column flag table. */
+void TeamTable_SetBit0_465D80(int row, int col) {
+    D_004EE620[row][col].set = 1;
+}
+#undef D_004EE620 /* merge_units */
+static inline void merge_flush_func_00465D80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465D80 */
+
+/* merge_units: begin TeamEnemy_int_int_4 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#include "grid16_flag_test.h"
+
+DEFINE_GRID16_FLAG_TEST(TeamEnemy_int_int_4, D_004EE620)
+static inline void merge_flush_TeamEnemy_int_int_4(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end TeamEnemy_int_int_4 */
+
+/* merge_units: begin func_00465E10 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+
+extern "C" {
+extern "C" int GuiFrontendCanvas_IsClass(void* self, const char* name);
+extern "C" void GuiFrontendCanvas_NextFrame(void* self, float dt);
+#if 0 /* merge_units */
+extern "C" void GuiFrontendCanvas_PushGui();
+#endif /* merge_units */
+namespace mu_func_00465E10 { extern "C" void GuiFrontendCanvas_PushGui(); } /* merge_units */
+#define GuiFrontendCanvas_PushGui mu_func_00465E10::GuiFrontendCanvas_PushGui /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void GuiFrontendCanvas_HandleInput();
+#endif /* merge_units */
+namespace mu_func_00465E10 { extern "C" void GuiFrontendCanvas_HandleInput(); } /* merge_units */
+#define GuiFrontendCanvas_HandleInput mu_func_00465E10::GuiFrontendCanvas_HandleInput /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void GuiFrontendCanvas_onMessage();
+#endif /* merge_units */
+namespace mu_func_00465E10 { extern "C" void GuiFrontendCanvas_onMessage(); } /* merge_units */
+#define GuiFrontendCanvas_onMessage mu_func_00465E10::GuiFrontendCanvas_onMessage /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void GuiFrontendCanvas_ProcessInputEvent();
+#endif /* merge_units */
+namespace mu_func_00465E10 { extern "C" void GuiFrontendCanvas_ProcessInputEvent(); } /* merge_units */
+#define GuiFrontendCanvas_ProcessInputEvent mu_func_00465E10::GuiFrontendCanvas_ProcessInputEvent /* merge_units */
+
+#if 0 /* merge_units */
+extern "C" void GuiFrontendCanvas_GetClassName();
+#endif /* merge_units */
+char* GuiFrontendCanvas_GetClassName(void); /* merge_units */
+namespace mu_func_00465E10 { extern "C" void GuiFrontendCanvas_GetClassName(); } /* merge_units */
+#define GuiFrontendCanvas_GetClassName mu_func_00465E10::GuiFrontendCanvas_GetClassName /* merge_units */
+
+
+
+extern void * const D_004E19B0[];
+}
+extern "C" Vtable2Object* GuiFrontendCanvas_dtor(Vtable2Object* self, short deleteFlag)
+{
+    if (self) {
+        self->vtable = ((char*)D_004E19B0);
+        if (self) {
+            self->vtable = D_004E1A20;
+            GuiCanvas_dtor(self, 0);
+        }
+        if (deleteFlag > 0)
+            operator_delete(self);
+    }
+    return self;
+}
+void * const D_004E19B0[28] = { (void*)0x0, (void*)0x0, (void*)GuiFrontendCanvas_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiFrontendCanvas_HandleInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiFrontendCanvas_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiFrontendCanvas_GetClassName, (void*)GuiFrontendCanvas_IsClass, (void*)GuiCanvas_Render, (void*)GuiFrontendCanvas_NextFrame, (void*)GuiFrontendCanvas_PushGui, (void*)GuiCanvas_PopGui, (void*)GuiFrontendCanvas_ProcessInputEvent };
+#undef GuiFrontendCanvas_PushGui /* merge_units */
+#undef GuiFrontendCanvas_HandleInput /* merge_units */
+#undef GuiFrontendCanvas_onMessage /* merge_units */
+#undef GuiFrontendCanvas_ProcessInputEvent /* merge_units */
+#undef GuiFrontendCanvas_GetClassName /* merge_units */
+static inline void merge_flush_func_00465E10(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465E10 */
+
+/* merge_units: begin func_00465E80 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+char* GuiFrontendCanvas_GetClassName(void) {
+    return "GuiFrontendCanvas";
+}
+static inline void merge_flush_func_00465E80(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465E80 */
+
+/* merge_units: begin func_00465E90 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+/* strcmp */
+
+/* "GuiFrontendCanvas" */
+
+/* GuiFrontendCanvas type check: true when name equals the class name "GuiFrontendCanvas". */
+int GuiFrontendCanvas_IsClass(void* self, const char* name) {
+    return strcmp("GuiFrontendCanvas", name) == 0;
+}
+static inline void merge_flush_func_00465E90(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465E90 */
+
+/* merge_units: begin func_00465EC0 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+#pragma cplusplus on
+#include "vtable_base_dtor.h"
+
+DEFINE_VTABLE_BASE_DTOR(GuiCommonCanvas_dtor, D_004E1A20, GuiCanvas_dtor)
+static inline void merge_flush_func_00465EC0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465EC0 */
+
+/* merge_units: begin func_00465F20 */
+#pragma push /* merge_units */
+#pragma dont_reuse_strings on /* merge_units */
+typedef struct Alloc { char tag; } Alloc;
+typedef struct String { char* begin; char* end; char* cap; } String;
+
+extern int strlen(const char* s); /* strlen */
+extern void std_basic_string_char_char_traits_char_reserve(String* self, int n);
+extern void std_basic_string_char_char_traits_char_do_replace(String* self, char* at, int unused, const char* first, const char* last, Alloc alloc);
+
+/* Constructs a string from a C string; returns self. */
+String* String_CtorCStr_465F20(String* self, const char* s)
+{
+    int len;
+    Alloc alloc;
+    self->begin = 0;
+    self->end = 0;
+    self->cap = 0;
+    len = strlen(s);
+    std_basic_string_char_char_traits_char_reserve(self, len);
+    std_basic_string_char_char_traits_char_do_replace(self, 0, 0, s, s + len, alloc);
+    return self;
+}
+static inline void merge_flush_func_00465F20(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_00465F20 */

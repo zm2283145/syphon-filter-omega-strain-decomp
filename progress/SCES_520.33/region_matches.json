@@ -4326,7 +4326,7 @@
   {
    "name": "GuiCommonCanvas_NextFrame",
    "symbol": "GuiCommonCanvas_NextFrame",
-   "unit": "SFOGame/Source/gameCanvas_3",
+   "unit": "SFOGame/Source/gameCanvas",
    "region_address": "0x00475DC0",
    "us_address": "0x00465870",
    "size": 748,

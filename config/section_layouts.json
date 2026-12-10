@@ -1132,21 +1132,6 @@
       "D_004E18C0"
     ]
   },
-  "SFOGame/Source/gameCanvas_3": {
-    "merge_data/d_004C2990": [
-      "@47",
-      "@48"
-    ],
-    "merge_data/d_004C2B90": [
-      "@203"
-    ],
-    "merge_data/d_004C2BB0": [
-      "@213"
-    ],
-    "merge_data/d_004E19B0": [
-      "D_004E19B0"
-    ]
-  },
   "SFOGame/Source/hud_2": {
     "merge_data/d_004A71F0": [
       "@17"
@@ -1458,26 +1443,6 @@
     ],
     "merge_data/d_004E16D0": [
       "D_004E16D0"
-    ]
-  },
-  "SFOGame/Source/gameCanvas": {
-    "merge_data/d_00497BE0": [
-      "D_00497BE0"
-    ],
-    "merge_data/d_00497BF0": [
-      "D_00497BF0"
-    ],
-    "merge_data/d_004C2960": [
-      "@324"
-    ],
-    "merge_data/d_004C2B68": [
-      "@20"
-    ],
-    "merge_data/d_004C2B78": [
-      "@30"
-    ],
-    "merge_data/d_004E1940": [
-      "D_004E1940"
     ]
   },
   "lib/libkernl/libkernl_10": {
@@ -4389,6 +4354,39 @@
     ],
     "merge_data/d_004DD0A0": [
       "D_004DD0A0"
+    ]
+  },
+  "SFOGame/Source/gameCanvas": {
+    "merge_data/d_00497BE0": [
+      "D_00497BE0"
+    ],
+    "merge_data/d_00497BF0": [
+      "D_00497BF0"
+    ],
+    "merge_data/d_004C2960": [
+      "@324"
+    ],
+    "merge_data/d_004C2990": [
+      "@489",
+      "@490"
+    ],
+    "merge_data/d_004C2B68": [
+      "@20"
+    ],
+    "merge_data/d_004C2B78": [
+      "@30"
+    ],
+    "merge_data/d_004C2B90": [
+      "@644"
+    ],
+    "merge_data/d_004C2BB0": [
+      "@654"
+    ],
+    "merge_data/d_004E1940": [
+      "D_004E1940"
+    ],
+    "merge_data/d_004E19B0": [
+      "D_004E19B0"
     ]
   }
 }

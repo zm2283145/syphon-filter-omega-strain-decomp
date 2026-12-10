@@ -1979,7 +1979,6 @@ segments:
       - [0x364810, c, main/func_00464810]
       - [0x364820, c, SFOGame/Source/GuiMapScreen]
       - [0x364C70, c, SFOGame/Source/gameCanvas]
-      - [0x365870, c, SFOGame/Source/gameCanvas_3]
       - [0x365FA0, c, main/GuiFrontendCanvas/GuiFrontendCanvas]
       - [0x366A28, c, lib/medius/medius_108]
       - [0x367DD0, c, lib/medius/medius_122]

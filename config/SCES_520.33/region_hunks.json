@@ -16011,7 +16011,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMessageBox.c",
-  "line": 336,
+  "line": 360,
   "before": [
    "typedef struct LabelSet {",
    "    char pad00[0x54];",
@@ -16047,7 +16047,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMessageBox.c",
-  "line": 342,
+  "line": 366,
   "before": [
    "#if REGION_PAL",
    "/* PAL places this ahead of the font names below, not at the US-relative address. */",
@@ -16062,6 +16062,10 @@
   ],
   "after": [
    "extern void GuiTextWidget_SetText(void* widget, const char* text, int flags);",
+   "#if 0 /* merge_units */",
+   "#endif /* merge_units */",
+   "#define GuiTextWidget_SetFont(a0, a1) (GuiTextWidget_SetFont((a0), (a1))) /* merge_units */",
+   "",
    "",
    "/* Sets the title/body text of the current label, using \"\" for null strings. */",
    "void GuiMessageBox_SetMessageText(LabelSet* set, const char* title, const char* body) {",
@@ -16073,13 +16077,17 @@
    "#if REGION_PAL",
    "extern int TextObj_GetLineCount(void* t);",
    "extern void GuiTextWidget_SetFont(void* widget, const char* name);",
+   "#if 0 /* merge_units */",
+   "#endif /* merge_units */",
+   "#define GuiTextWidget_SetFont(a0, a1) (GuiTextWidget_SetFont((a0), (a1))) /* merge_units */",
+   "",
    "#endif",
    ""
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiMessageBox.c",
-  "line": 344,
+  "line": 368,
   "before": [
    "#define D_004AB580 D_pal_004B3270",
    "const unsigned int D_004AB580[2] = { 0x0, 0x0 };",
@@ -16096,25 +16104,25 @@
    "#endif"
   ],
   "after": [
-   "",
-   "/* Sets the title/body text of the current label, using \"\" for null strings. */",
-   "void GuiMessageBox_SetMessageText(LabelSet* set, const char* title, const char* body) {",
-   "    Label14* label = &set->labels[set->current];",
-   "    if (label->title) {",
-   "        GuiTextWidget_SetText(label->title, title ? title : ((char*)D_004AB580), 0);"
+   "#if REGION_KOR",
+   "#if 0 /* merge_units */",
+   "extern void GuiTextWidget_SetFont(void* widget, const char* font);",
+   "#endif /* merge_units */",
+   "#define GuiTextWidget_SetFont(a0, a1) (GuiTextWidget_SetFont((a0), (a1))) /* merge_units */",
+   ""
   ],
   "after_new": [
-   "",
-   "/* Sets the title/body text of the current label, using \"\" for null strings. */",
-   "void GuiMessageBox_SetMessageText(LabelSet* set, const char* title, const char* body) {",
-   "    Label14* label = &set->labels[set->current];",
-   "    if (label->title) {",
-   "        GuiTextWidget_SetText(label->title, title ? title : ((char*)D_004AB580), 0);"
+   "#if REGION_KOR",
+   "#if 0 /* merge_units */",
+   "extern void GuiTextWidget_SetFont(void* widget, const char* font);",
+   "#endif /* merge_units */",
+   "#define GuiTextWidget_SetFont(a0, a1) (GuiTextWidget_SetFont((a0), (a1))) /* merge_units */",
+   ""
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiMessageBox.c",
-  "line": 357,
+  "line": 387,
   "before": [
    "    Label14* label = &set->labels[set->current];",
    "    if (label->title) {",
@@ -16145,6 +16153,7 @@
   "after": [
    "    }",
    "}",
+   "#undef GuiTextWidget_SetFont /* merge_units */",
    "static inline void merge_flush_GuiMessageBox_2A7DF0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end GuiMessageBox_2A7DF0 */",
@@ -16153,6 +16162,7 @@
   "after_new": [
    "    }",
    "}",
+   "#undef GuiTextWidget_SetFont /* merge_units */",
    "static inline void merge_flush_GuiMessageBox_2A7DF0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end GuiMessageBox_2A7DF0 */",
@@ -16161,7 +16171,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMessageBox.c",
-  "line": 404,
+  "line": 450,
   "before": [
    "class St7E;",
    "extern \"C\" {",
@@ -16199,7 +16209,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMessageBox.c",
-  "line": 508,
+  "line": 560,
   "before": [
    "            GuiTextWidget_SetText(e->w10, nGlobalization_GetString_charP(D_0048BBA8), 0);",
    "            break;",
@@ -16248,9 +16258,17 @@
  },
  {
   "file": "src/SFOGame/Source/GuiMessageBox.c",
-  "line": 527,
+  "line": 315,
   "before": [
    "                }",
+   "#if 0 /* merge_units */",
+   "#endif /* merge_units */",
+   "#define GuiTextWidget_SetFont(a0, a1) (GuiTextWidget_SetFont((a0), (a1))) /* merge_units */",
+   "",
+   "#undef GuiTextWidget_SetFont /* merge_units */",
+   "",
+   "",
+   "",
    "            }",
    "        }",
    "    }",
@@ -36047,9 +36065,9 @@
  },
  {
   "file": "src/SFOGame/Source/netBackpackMsg.c",
-  "line": 97,
+  "line": 100,
   "before": [
-   "extern char* D_005061D0;",
+   "extern unsigned char* D_005061D0;",
    "extern unsigned char g_IsMultiplayer;",
    "extern int D_005721A8;",
    "extern int D_00494178;",
@@ -36081,7 +36099,7 @@
  },
  {
   "file": "src/SFOGame/Source/netBackpackMsg.c",
-  "line": 188,
+  "line": 193,
   "before": [
    "            cMessage_dtor(&m3, 0);",
    "        }",
@@ -36115,7 +36133,7 @@
  },
  {
   "file": "src/SFOGame/Source/netBackpackMsg.c",
-  "line": 192,
+  "line": 197,
   "before": [
    "    } else if (ty == 5) {",
    "        p->obj->owner = p->owner;",

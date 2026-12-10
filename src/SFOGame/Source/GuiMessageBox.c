@@ -1,19 +1,20 @@
 /*
- * SFOGame/Source/GuiMessageBox: 17 files, 002A7920-002A8410
+ * SFOGame/Source/GuiMessageBox: 19 files, 002A7920-002A88C0
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
 
-#include "region.h"
 /* merge_units: begin String_Dtor_7 */
 #pragma push /* merge_units */
+#include "region.h"
+
 #pragma cplusplus on
 
 #include "stream_string_dtor.h"
 
 /* Destroy a string holder: free heap storage, optionally delete. */
 DEFINE_STREAM_STRING_DTOR(String_Dtor_7)
-static inline void merge_flush_func_002A7920(void) {} /* merge_units */
+static inline void merge_flush_String_Dtor_7(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end String_Dtor_7 */
 
@@ -47,7 +48,7 @@ void* std_basic_string_char_char_traits_char_assign_charP_charP_intP_5(SsoString
         len = str->longLen;
     return std_basic_string_char_char_traits_char_do_replace(str, 0, len, first, last, alloc);
 }
-static inline void merge_flush_func_002A7A10(void) {} /* merge_units */
+static inline void merge_flush_std_basic_string_char_char_traits_char_assign_charP_charP_intP_5(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end std_basic_string_char_char_traits_char_assign_charP_charP_intP_5 */
 
@@ -65,11 +66,13 @@ char* GuiMessageBox_GetClassName(void); /* merge_units */
 #define GuiMessageBox_GetClassName() ((void)GuiMessageBox_GetClassName()) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern "C" void GuiMessageBox_IsClass();
 #endif /* merge_units */
 int GuiMessageBox_IsClass(void* self, const char* name); /* merge_units */
-#define GuiMessageBox_IsClass() ((void)GuiMessageBox_IsClass()) /* merge_units */
+#define GuiMessageBox_IsClass(a0, a1) ((void)GuiMessageBox_IsClass((void *)(a0), (const char *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -80,11 +83,13 @@ int GuiMessageBox_onInput(O2A7B00* o, char* ev); /* merge_units */
 #define GuiMessageBox_onInput(a0, a1) ((void)GuiMessageBox_onInput((O2A7B00 *)(a0), (char *)(a1))) /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern "C" void GuiMessageBox_onMessage();
 #endif /* merge_units */
 struct O2A7C20; /* merge_units */
 int GuiMessageBox_onMessage(O2A7C20* o, void* sender, unsigned short msg); /* merge_units */
+
 
 
 #if 0 /* merge_units */
@@ -94,11 +99,13 @@ struct Self_002A8410; /* merge_units */
 void GuiMessageBox_onAdd(Self_002A8410* self); /* merge_units */
 #define GuiMessageBox_onAdd(a0) (GuiMessageBox_onAdd((Self_002A8410 *)(a0))) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" void GuiMessageBox_onSleep();
 #endif /* merge_units */
 void GuiMessageBox_onSleep(void* self); /* merge_units */
 #define GuiMessageBox_onSleep(a0) (GuiMessageBox_onSleep((void *)(a0))) /* merge_units */
+
 
 #if 0 /* merge_units */
 extern "C" void GuiMessageBox_onWake();
@@ -106,6 +113,7 @@ extern "C" void GuiMessageBox_onWake();
 struct Selector; /* merge_units */
 void GuiMessageBox_onWake(Selector* self); /* merge_units */
 #define GuiMessageBox_onWake(a0) (GuiMessageBox_onWake((Selector *)(a0))) /* merge_units */
+
 
 extern "C" void GuiWidget_FindPrevFocus();
 extern "C" void GuiWidget_FindNextFocus();
@@ -188,11 +196,7 @@ struct O2A7B00 { char p0[0x10]; int sel; char p14[0x34]; int mode; int cur; int 
 };
 extern "C" {
 extern void* D_004FFC04;
-#if 0 /* merge_units */
-int ValidateWidget_GuiWidgetP(int v);
-#endif /* merge_units */
-void* ValidateWidget_GuiWidgetP(void* o); /* merge_units */
-#define ValidateWidget_GuiWidgetP(a0) ((int)ValidateWidget_GuiWidgetP((void *)(a0))) /* merge_units */
+void* ValidateWidget_GuiWidgetP(void* v);
 
 #if 0 /* merge_units */
 void GuiWidget_SendMessage(O2A7B00* o, int a, int b, int c, int d);
@@ -200,12 +204,14 @@ void GuiWidget_SendMessage(O2A7B00* o, int a, int b, int c, int d);
 void GuiWidget_SendMessage(void* self, int a, int b, int c, int d); /* merge_units */
 #define GuiWidget_SendMessage(a0, a1, a2, a3, a4) (GuiWidget_SendMessage((void *)(a0), (a1), (a2), (a3), (a4))) /* merge_units */
 
+
 int cGameFrontEnd_PopMessageBox(void* g, int sel);
 #if 0 /* merge_units */
 M2A7B00* Gui_Canvas(void);
 #endif /* merge_units */
 int Gui_Canvas(void); /* merge_units */
 #define Gui_Canvas() ((M2A7B00 *)Gui_Canvas()) /* merge_units */
+
 
 
 }
@@ -224,7 +230,7 @@ extern "C" int GuiMessageBox_onInput(O2A7B00* o, char* ev)
     if (v != 0) {
         if (o->mode != 0 && o->mode != 1) {
             int old;
-            o->cur = ValidateWidget_GuiWidgetP(o->cur);
+            o->cur = (int)ValidateWidget_GuiWidgetP((void*)o->cur);
             old = o->sel;
             GuiWidget_SendMessage(o, o->cur, o->mode == 2 ? 0x1A : 0x1B, o->f50, 0);
 #if REGION_KOR
@@ -239,7 +245,6 @@ extern "C" int GuiMessageBox_onInput(O2A7B00* o, char* ev)
     }
     return 0;
 }
-#undef ValidateWidget_GuiWidgetP /* merge_units */
 #undef GuiWidget_SendMessage /* merge_units */
 #undef Gui_Canvas /* merge_units */
 static inline void merge_flush_func_002A7B00(void) {} /* merge_units */
@@ -248,7 +253,6 @@ static inline void merge_flush_func_002A7B00(void) {} /* merge_units */
 
 /* merge_units: begin func_002A7C20 */
 #pragma push /* merge_units */
-#define ValidateWidget_GuiWidgetP(a0) ((int)ValidateWidget_GuiWidgetP((void *)(a0))) /* merge_units */
 #pragma cplusplus on
 class M2A7C20 { public: VPAD16(a) VPAD8(b) virtual void Remove(void* o); };
 struct E2A7C20 { int f0; int f4; void* item; void* btnA; void* btnB; };
@@ -265,6 +269,7 @@ void GuiWidget_SendMessage(O2A7C20* o, int a, int b, int c, int d);
 
 
 
+
 int std_basic_string_char_char_traits_char_c_str(void* p);
 int GuiWidget_onMessage(O2A7C20* o, void* sender, unsigned short msg);
 #if 0 /* merge_units */
@@ -274,18 +279,20 @@ M2A7C20* Gui_Canvas(void);
 
 
 
+
 }
 
 #if REGION_KOR
 #define KOR_MB_CB(c) if (o->cb) o->cb(c)
 #else
+#undef KOR_MB_CB /* merge_units */
 #define KOR_MB_CB(c)
 #endif
 extern "C" int GuiMessageBox_onMessage(O2A7C20* o, void* sender, unsigned short msg)
 {
     if (msg == 2) {
         E2A7C20* e; int old; old = o->sel; e = &o->entries[o->idx];
-        o->cur = ValidateWidget_GuiWidgetP(o->cur);
+        o->cur = (int)ValidateWidget_GuiWidgetP((void*)o->cur);
         if (o->mode == 6) {
             if (sender == e->btnA || sender == e->item) {
                 int v = 0;
@@ -313,7 +320,6 @@ extern "C" int GuiMessageBox_onMessage(O2A7C20* o, void* sender, unsigned short 
     }
     return GuiWidget_onMessage(o, sender, msg);
 }
-#undef ValidateWidget_GuiWidgetP /* merge_units */
 #undef GuiWidget_SendMessage /* merge_units */
 #undef Gui_Canvas /* merge_units */
 static inline void merge_flush_func_002A7C20(void) {} /* merge_units */
@@ -362,9 +368,13 @@ extern void GuiTextWidget_SetText(void* widget, const char* text, int flags);
 #if REGION_PAL
 extern int TextObj_GetLineCount(void* t);
 extern void GuiTextWidget_SetFont(void* widget, const char* name);
-#elif REGION_KOR
+#endif
+#if REGION_KOR
+#if 0 /* merge_units */
 extern void GuiTextWidget_SetFont(void* widget, const char* font);
-extern int TextObj_GetLineCount(void* t);
+#endif /* merge_units */
+#define GuiTextWidget_SetFont(a0, a1) (GuiTextWidget_SetFont((a0), (a1))) /* merge_units */
+
 #endif
 
 /* Sets the title/body text of the current label, using "" for null strings. */
@@ -405,6 +415,7 @@ void GuiMessageBox_SetMessageText(LabelSet* set, const char* title, const char* 
 #endif
     }
 }
+#undef GuiTextWidget_SetFont /* merge_units */
 static inline void merge_flush_GuiMessageBox_2A7DF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiMessageBox_2A7DF0 */
@@ -450,10 +461,12 @@ void GuiTextWidget_SetText(W7E* w, char* text, int flags);
 
 
 
+
 #if 0 /* merge_units */
 St7E* Gui_Canvas(void);
 #endif /* merge_units */
 #define Gui_Canvas() ((St7E *)Gui_Canvas()) /* merge_units */
+
 
 
 void GuiCanvas_SetFocus(St7E* s, W7E* w);
@@ -461,6 +474,7 @@ void GuiCanvas_SetFocus(St7E* s, W7E* w);
 void GuiWidget_SendMessage(S7E* o, St7E* s, int a, int b, int c);
 #endif /* merge_units */
 #define GuiWidget_SendMessage(a0, a1, a2, a3, a4) (GuiWidget_SendMessage((void *)(a0), (int)(a1), (a2), (a3), (a4))) /* merge_units */
+
 
 
 }
@@ -733,10 +747,6 @@ static inline void merge_flush_func_002A86F0(void) {} /* merge_units */
 /* merge_units: begin func_002A8740 */
 #pragma push /* merge_units */
 extern char D_004AB5B0[];   /* "%s%d" */
-#if 0 /* merge_units */
-extern void* const D_004DD9D0[];   /* GuiMessageBox vtable */
-#endif /* merge_units */
-#define D_004DD9D0 ((char*)&D_004DD9D0) /* merge_units */
 
 extern int sprintf(char* buf, const char* fmt, ...); /* sprintf */
 extern void GuiWidget_ctor(GuiWidget* self);
@@ -775,13 +785,16 @@ GuiMessageBox* GuiMessageBox_ctor(GuiMessageBox* self) {
     self->unk54 = 0;
     return self;
 }
-#undef D_004DD9D0 /* merge_units */
 static inline void merge_flush_func_002A8740(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A8740 */
 
 /* merge_units: begin func_002A8800 */
 #pragma push /* merge_units */
+#pragma cplusplus on
+struct LNode_88C0;
+struct LItS_88C0 { LNode_88C0* p; LItS_88C0(LNode_88C0* n) : p(n) {} };
+extern "C" {
 typedef struct Mgr2A8800 { char p0[0x14]; char set[1]; } Mgr2A8800;
 #if 0 /* merge_units */
 extern void* Gui_Canvas(void);
@@ -791,18 +804,23 @@ extern void* Gui_Canvas(void);
 
 
 
+
 extern Mgr2A8800* Gui_Manager(void);
-extern void cLList_GuiWidgetPtr_Find(int* it, void* set, int* key);
+LItS_88C0 cLList_GuiWidgetPtr_Find(void* list, const int& val);
 #if 0 /* merge_units */
 extern void cLList_GuiWidgetPtr_End(int* it, void* set);
 #endif /* merge_units */
-void cLList_GuiWidgetPtr_End(); /* merge_units */
+void cLList_GuiWidgetPtr_End(Iter* out, Tree* t); /* merge_units */
+#define cLList_GuiWidgetPtr_End(a0, a1) (cLList_GuiWidgetPtr_End((Iter *)(a0), (Tree *)(a1))) /* merge_units */
+
 
 
 #if 0 /* merge_units */
 extern int opNe_cLListIteratorR_cLListIteratorR_6(int* a, int* b);
 #endif /* merge_units */
-int opNe_cLListIteratorR_cLListIteratorR_6(); /* merge_units */
+int opNe_cLListIteratorR_cLListIteratorR_6(Iter* a, Iter* b); /* merge_units */
+#define opNe_cLListIteratorR_cLListIteratorR_6(a0, a1) (opNe_cLListIteratorR_cLListIteratorR_6((Iter *)(a0), (Iter *)(a1))) /* merge_units */
+
 
 
 /* Returns o when it is the root widget or is registered with the manager, else 0. */
@@ -810,17 +828,20 @@ void* ValidateWidget_GuiWidgetP(void* o)
 {
     Mgr2A8800* m;
 int key[1];
-int it[1];
-int end[1];
+
     if (!o) return 0;
     if (o == Gui_Canvas()) return o;
     key[0] = (int)o;
     m = Gui_Manager();
-    cLList_GuiWidgetPtr_Find(it, m->set, key);
+    LItS_88C0 it = cLList_GuiWidgetPtr_Find(m->set, key[0]);
+    int end[1];
     cLList_GuiWidgetPtr_End(end, m->set);
-    return opNe_cLListIteratorR_cLListIteratorR_6(it, end) ? o : 0;
+    return opNe_cLListIteratorR_cLListIteratorR_6((int*)&it, end) ? o : 0;
+}
 }
 #undef Gui_Canvas /* merge_units */
+#undef cLList_GuiWidgetPtr_End /* merge_units */
+#undef opNe_cLListIteratorR_cLListIteratorR_6 /* merge_units */
 static inline void merge_flush_func_002A8800(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A8800 */
@@ -838,3 +859,54 @@ void cLList_GuiWidgetPtr_End(Iter* out, Tree* t) {
 static inline void merge_flush_func_002A8890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A8890 */
+
+/* merge_units: begin func_002A88C0 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+typedef struct LNode_88C0 { struct LNode_88C0* prev; struct LNode_88C0* next; int data; } LNode_88C0;
+typedef union LIt_88C0 { LNode_88C0* p; LNode_88C0* volatile vp; } LIt_88C0;
+extern "C" {
+#if 0 /* merge_units */
+void std_list_GuiWidgetPtr_begin(LIt_88C0* out, void* list);
+#endif /* merge_units */
+void std_list_GuiWidgetPtr_begin(Iter* out, PtrVec* v); /* merge_units */
+#define std_list_GuiWidgetPtr_begin(a0, a1) (std_list_GuiWidgetPtr_begin((Iter *)(a0), (PtrVec *)(a1))) /* merge_units */
+
+
+void std_list_GuiWidgetPtr_end(LIt_88C0* out, void* list);
+void cLListIterator_GuiWidgetPtr_ctor_listR(LIt_88C0* r, LIt_88C0* s);
+}
+extern "C" LItS_88C0 cLList_GuiWidgetPtr_Find(void* list, const int& val)
+{
+    LIt_88C0 it;
+    LIt_88C0 c;
+    LIt_88C0 end;
+    LIt_88C0 b0;
+    LIt_88C0 e0;
+    std_list_GuiWidgetPtr_begin(&b0, list);
+    cLListIterator_GuiWidgetPtr_ctor_listR(&c, &b0);
+    for (it = c; std_list_GuiWidgetPtr_end(&e0, list), cLListIterator_GuiWidgetPtr_ctor_listR(&end, &e0), it.p != end.p; it.p = it.vp->next) {
+        if (it.p->data == val) break;
+    }
+    return LItS_88C0(it.p);
+}
+#undef std_list_GuiWidgetPtr_begin /* merge_units */
+static inline void merge_flush_func_002A88C0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A88C0 */
+
+/* merge_units: begin func_002A89A0 */
+#pragma push /* merge_units */
+/*
+ * Matched functions (byte-identical with the retail executable).
+ * Original translation unit not identified yet; functions are named by address
+ * until real names are known.
+ */
+
+
+void std_list_GuiWidgetPtr_begin(Iter* out, PtrVec* v) {
+    out->p = v->data;
+}
+static inline void merge_flush_func_002A89A0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_002A89A0 */

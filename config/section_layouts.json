@@ -871,22 +871,6 @@
       "D_004D97B0"
     ]
   },
-  "SFOGame/Source/GuiMessageBox": {
-    "merge_data/d_004AB580": [
-      "D_004AB580",
-      "@380"
-    ],
-    "merge_data/d_004AB5B0": [
-      "@526"
-    ],
-    "merge_data/d_004AB618": [
-      "D_004AB618",
-      "@97"
-    ],
-    "merge_data/d_004DD9D0": [
-      "D_004DD9D0"
-    ]
-  },
   "Libs/SFOLib/Source/scriptBase_2": {
     "merge_data/d_004938B0": [
       "dat_004938B0"
@@ -1240,14 +1224,6 @@
     ],
     "merge_data/d_004E1AC0": [
       "D_004E1AC0"
-    ]
-  },
-  "SFOGame/Source/netBackpackMsg": {
-    "merge_data/d_004A9350": [
-      "@186"
-    ],
-    "merge_data/d_004A9380": [
-      "D_004A9380"
     ]
   },
   "SFOGame/Source/GuiTitleScreen": {
@@ -4362,6 +4338,30 @@
     ],
     "merge_data/d_004DC350": [
       "D_004DC350"
+    ]
+  },
+  "SFOGame/Source/netBackpackMsg": {
+    "merge_data/d_004A9350": [
+      "@186"
+    ],
+    "merge_data/d_004A9380": [
+      "D_004A9380"
+    ]
+  },
+  "SFOGame/Source/GuiMessageBox": {
+    "merge_data/d_004AB580": [
+      "D_004AB580",
+      "@380"
+    ],
+    "merge_data/d_004AB5B0": [
+      "@526"
+    ],
+    "merge_data/d_004AB618": [
+      "D_004AB618",
+      "@97"
+    ],
+    "merge_data/d_004DD9D0": [
+      "D_004DD9D0"
     ]
   }
 }

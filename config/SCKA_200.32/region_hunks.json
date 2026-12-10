@@ -109751,8 +109751,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiAchievementScreen_2.c",
-  "line": 141,
+  "file": "src/SFOGame/Source/GuiAchievementScreen.c",
+  "line": 297,
   "before": [
    "extern \"C\" void GuiTextListWidget_AddItem(void* t, int id, int i, Mode3700 m);",
    "",
@@ -109793,8 +109793,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiAchievementScreen_2.c",
-  "line": 156,
+  "file": "src/SFOGame/Source/GuiAchievementScreen.c",
+  "line": 312,
   "before": [
    "    }",
    "#else",
@@ -129465,14 +129465,14 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetMessages.c",
-  "line": 122,
+  "line": 174,
   "before": [
-   "extern void* D_004FFC04;",
-   "extern int Gui_Manager(void);",
-   "extern int Gui_Canvas(void);",
-   "extern void* GuiManager_OpenGui(int, char*, char*);",
    "extern void* cDME_GetLobby(void);",
-   "extern int GuiLobbyScreen_GetLobbyString(S_46D60*, int, int, int, int, int);"
+   "#if 0 /* merge_units */",
+   "extern int GuiLobbyScreen_GetLobbyString(S_46D60*, int, int, int, int, int);",
+   "#endif /* merge_units */",
+   "int GuiLobbyScreen_GetLobbyString(void*, int, int, int, int, int); /* merge_units */",
+   ""
   ],
   "old": [
    "extern int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, int c, void* d, int e REGION_PAL_ARG(int));"
@@ -129485,28 +129485,28 @@
    "extern void cGameFrontEnd_LobbyDestroy(void* ui, int a);",
    "extern void GuiCanvas_Transition(int, S_46D60*, void*);",
    "extern int SFOLobby_MessageGet(void* l, int id);",
-   "extern void GuiNetMessages_MessageSelected(S_46D60* s, int x);",
-   "extern void SFOLobby_MessageAck(void* l, int id, int ok);"
+   "#if 0 /* merge_units */",
+   "extern void GuiNetMessages_MessageSelected(S_46D60* s, int x);"
   ],
   "after_new": [
    "extern void cGameFrontEnd_PopMessageBox(void* ui, int p);",
    "extern void cGameFrontEnd_LobbyDestroy(void* ui, int a);",
    "extern void GuiCanvas_Transition(int, S_46D60*, void*);",
    "extern int SFOLobby_MessageGet(void* l, int id);",
-   "extern void GuiNetMessages_MessageSelected(S_46D60* s, int x);",
-   "extern void SFOLobby_MessageAck(void* l, int id, int ok);"
+   "#if 0 /* merge_units */",
+   "extern void GuiNetMessages_MessageSelected(S_46D60* s, int x);"
   ]
  },
  {
   "file": "src/SFOGame/Source/GuiNetMessages.c",
-  "line": 133,
+  "line": 197,
   "before": [
-   "extern void GuiNetMessages_MessageSelected(S_46D60* s, int x);",
+   "",
    "extern void SFOLobby_MessageAck(void* l, int id, int ok);",
    "extern void SFOLobbyList_SetUpdateFlag(void* l, int a);",
    "extern int GuiLobbyScreen_onMessage(S_46D60* s, void* from, unsigned short ev, int kind, int data);",
    "int GuiNetMessages_onMessage(S_46D60* self, void* from, unsigned short ev, int kind, int data)",
-   "{"
+   "{ extern int GuiLobbyScreen_GetLobbyString(S_46D60*, int, int, int, int, int); extern void GuiNetMessages_MessageSelected(S_46D60* s, int x); /* merge_units */"
   ],
   "old": [
    "    if (kind == REGION_SEL(0x19, 0x1A) && ev == 0x1A) {"
@@ -129533,10 +129533,10 @@
  },
  {
   "file": "src/SFOGame/Source/GuiNetMessages.c",
-  "line": 137,
+  "line": 201,
   "before": [
    "int GuiNetMessages_onMessage(S_46D60* self, void* from, unsigned short ev, int kind, int data)",
-   "{",
+   "{ extern int GuiLobbyScreen_GetLobbyString(S_46D60*, int, int, int, int, int); extern void GuiNetMessages_MessageSelected(S_46D60* s, int x); /* merge_units */",
    "    if (kind == REGION_KSEL(REGION_SEL(0x19, 0x1A), 0x1A) && ev == 0x1A) {",
    "        void* scr = GuiManager_OpenGui(Gui_Manager(), D_004BA310, D_004BA328);",
    "        if (cDME_GetLobby()) {",
@@ -129566,12 +129566,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 58,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 295,
   "before": [
-   "extern int Gui_Canvas(void);",
+   "#define GuiLobbyScreen_GetLobbyString mu_func_00346FB0::GuiLobbyScreen_GetLobbyString /* merge_units */",
+   "",
    "extern void GuiCanvas_SetFocus(int, int);",
-   "extern char D_004BA338[];",
    "}",
    "extern \"C\" void GuiWidget_SendMessage(O346*, W346*, int, int, int);",
    "extern \"C\" void GuiNetMessages_MessageSelected(O346* self, I346* info) {"
@@ -129600,8 +129600,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 63,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 300,
   "before": [
    "extern \"C\" void GuiNetMessages_MessageSelected(O346* self, I346* info) {",
    "#if REGION_PAL || REGION_KOR",
@@ -129634,8 +129634,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 68,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 305,
   "before": [
    "    S346 s;",
    "#if REGION_PAL || REGION_KOR",
@@ -129668,8 +129668,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 73,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 310,
   "before": [
    "    char buf[0x80];",
    "#if REGION_PAL || REGION_KOR",
@@ -129702,8 +129702,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 86,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 323,
   "before": [
    "    b2 = (self->w94->flags & 2) != 0;",
    "    if (info) {",
@@ -129736,8 +129736,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 95,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 332,
   "before": [
    "            self->w8c->flags |= 2;",
    "            self->w90->flags |= 2;",
@@ -129770,8 +129770,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 104,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 341,
   "before": [
    "            self->w8c->flags &= ~2;",
    "            self->w90->flags &= ~2;",
@@ -129804,8 +129804,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 124,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 361,
   "before": [
    "        } else if (info->type == 10) {",
    "            std_basic_string_char_char_traits_char_ctor_charP(&s, info->text);",
@@ -129838,8 +129838,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 143,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 380,
   "before": [
    "            case 1: c = 0x2E; break;",
    "            case 3: c = 0x30; break;",
@@ -129872,8 +129872,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 159,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 396,
   "before": [
    "#else",
    "            if (c == -1) t = D_004BA338;",
@@ -129906,8 +129906,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 167,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 404,
   "before": [
    "#endif",
    "    } else {",
@@ -129940,8 +129940,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 314,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 556,
   "before": [
    "#pragma opt_common_subs off",
    "void GuiNetMessages_onWake(Screen* s)",
@@ -129974,8 +129974,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 694,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 939,
   "before": [
    "Msg* SFOLobbyList_GetSlot(Arr* a, unsigned int i);",
    "void GuiWidget_SetPosition(IconW* w, float x, float y);",
@@ -130010,8 +130010,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiNetMessages_2.c",
-  "line": 780,
+  "file": "src/SFOGame/Source/GuiNetMessages.c",
+  "line": 1025,
   "before": [
    "#if REGION_PAL",
    "            S346 s;",
@@ -139842,7 +139842,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiScoresEquip.c",
-  "line": 780,
+  "line": 808,
   "before": [
    "                unsigned int k;",
    "                int d;",
@@ -139877,7 +139877,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiScoresEquip.c",
-  "line": 786,
+  "line": 814,
   "before": [
    "#if REGION_KOR",
    "                for (k = 0; k < strlen(D_00533790); k++)",
@@ -139909,7 +139909,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiScoresEquip.c",
-  "line": 915,
+  "line": 944,
   "before": [
    "char* GetCodename(int n)",
    "{",
@@ -139944,7 +139944,7 @@
  },
  {
   "file": "src/SFOGame/Source/GuiScoresEquip.c",
-  "line": 920,
+  "line": 949,
   "before": [
    "    sprintf(D_00533790, D_004BB568, 0x11, nGlobalization_GetString_charP(buf), 0x10);",
    "#if REGION_KOR",

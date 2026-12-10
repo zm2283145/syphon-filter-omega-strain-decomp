@@ -567,54 +567,6 @@
       "D_004B9CF0"
     ]
   },
-  "SFOGame/Source/GuiNetMessages_2": {
-    "merge_data/d_00492B60": [
-      "dat_00492B60",
-      "dat_00492B68",
-      "dat_00492B70",
-      "dat_00492B78",
-      "dat_00492B80"
-    ],
-    "merge_data/d_00492B88": [
-      "dat_00492B88",
-      "dat_00492B90"
-    ],
-    "merge_data/d_004BA340": [
-      "@82",
-      "@83",
-      "@84",
-      "@85",
-      "@86",
-      "@87"
-    ],
-    "merge_data/d_004BA3D0": [
-      "@1117",
-      "@1170"
-    ],
-    "merge_data/d_004BA400": [
-      "@1313"
-    ],
-    "merge_data/d_004BA410": [
-      "D_004BA410",
-      "D_004BA430"
-    ],
-    "merge_data/d_004BA450": [
-      "D_004BA450"
-    ],
-    "merge_data/d_004BA500": [
-      "@1359",
-      "D_004BA520"
-    ]
-  },
-  "SFOGame/Source/GuiAchievementScreen": {
-    "merge_data/d_004BB050": [
-      "D_004BB050",
-      "@39"
-    ],
-    "merge_data/d_004DEF90": [
-      "D_004DEF90"
-    ]
-  },
   "main/GuiPersonnelScreen/GuiPersonnelScreen": {
     "merge_data/d_004BB2E8": [
       "D_004BB2E8",
@@ -1368,19 +1320,6 @@
       "D_004DE6F0"
     ]
   },
-  "SFOGame/Source/GuiScoresEquip": {
-    "merge_data/d_004BB4E8": [
-      "@181",
-      "@182",
-      "@183"
-    ],
-    "merge_data/d_004BB7E8": [
-      "@5"
-    ],
-    "merge_data/d_004BB7F8": [
-      "@15"
-    ]
-  },
   "Libs/SFOLib/Source/guiButtonWidget": {
     "merge_data/d_004BF500": [
       "@98"
@@ -1621,17 +1560,6 @@
     "merge_data/d_004B9C78": [
       "@130",
       "@131"
-    ]
-  },
-  "SFOGame/Source/GuiNetMessages": {
-    "merge_data/d_004BA4D8": [
-      "@18"
-    ],
-    "merge_data/d_004BA4E8": [
-      "@28"
-    ],
-    "merge_data/d_004DEB10": [
-      "D_004DEB10"
     ]
   },
   "SFOGame/Source/GuiDossiers": {
@@ -3835,25 +3763,6 @@
       "D_004DEEE0"
     ]
   },
-  "SFOGame/Source/GuiAchievementScreen_2": {
-    "merge_data/d_004BAF40": [
-      "@19",
-      "@20",
-      "@21",
-      "@22",
-      "@23",
-      "dat_004BAF98",
-      "D_004BAFA0",
-      "D_004BAFC0",
-      "D_004BAFE0"
-    ],
-    "merge_data/d_004BB008": [
-      "@581"
-    ],
-    "merge_data/d_004DF020": [
-      "D_004DF020"
-    ]
-  },
   "SFOGame/Source/GuiPersonnelMenu": {
     "merge_data/d_00492C48": [
       "D_00492C48"
@@ -3882,6 +3791,96 @@
     "merge_data/d_004BB200": [
       "D_004BB200",
       "@14"
+    ]
+  },
+  "SFOGame/Source/GuiNetMessages": {
+    "merge_data/d_00492B60": [
+      "dat_00492B60",
+      "dat_00492B68",
+      "dat_00492B70",
+      "dat_00492B78",
+      "dat_00492B80"
+    ],
+    "merge_data/d_00492B88": [
+      "dat_00492B88",
+      "dat_00492B90"
+    ],
+    "merge_data/d_004BA340": [
+      "@151",
+      "@152",
+      "@153",
+      "@154",
+      "@155",
+      "@156"
+    ],
+    "merge_data/d_004BA3D0": [
+      "@1186",
+      "@1239"
+    ],
+    "merge_data/d_004BA400": [
+      "@1382"
+    ],
+    "merge_data/d_004BA410": [
+      "D_004BA410",
+      "D_004BA430"
+    ],
+    "merge_data/d_004BA450": [
+      "D_004BA450"
+    ],
+    "merge_data/d_004BA4D8": [
+      "@18"
+    ],
+    "merge_data/d_004BA4E8": [
+      "@28"
+    ],
+    "merge_data/d_004BA500": [
+      "@1428",
+      "D_004BA520"
+    ],
+    "merge_data/d_004DEB10": [
+      "D_004DEB10"
+    ]
+  },
+  "SFOGame/Source/GuiAchievementScreen": {
+    "merge_data/d_004BAF40": [
+      "@60",
+      "@61",
+      "@62",
+      "@63",
+      "@64",
+      "dat_004BAF98",
+      "D_004BAFA0",
+      "D_004BAFC0",
+      "D_004BAFE0"
+    ],
+    "merge_data/d_004BB008": [
+      "@622"
+    ],
+    "merge_data/d_004BB050": [
+      "D_004BB050",
+      "dat_004BB070"
+    ],
+    "merge_data/d_004DEF90": [
+      "D_004DEF90"
+    ],
+    "merge_data/d_004DF020": [
+      "D_004DF020"
+    ]
+  },
+  "SFOGame/Source/GuiScoresEquip": {
+    "merge_data/d_004BB4E8": [
+      "@181",
+      "@182",
+      "@183"
+    ],
+    "merge_data/d_004BB600": [
+      "@1761"
+    ],
+    "merge_data/d_004BB7E8": [
+      "@5"
+    ],
+    "merge_data/d_004BB7F8": [
+      "@15"
     ]
   }
 }

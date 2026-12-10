@@ -3624,7 +3624,7 @@
   {
    "name": "GuiNetMessages_MessageSelected",
    "symbol": "GuiNetMessages_MessageSelected",
-   "unit": "SFOGame/Source/GuiNetMessages_2",
+   "unit": "SFOGame/Source/GuiNetMessages",
    "region_address": "0x0034EEE0",
    "us_address": "0x00346FB0",
    "size": 1188,
@@ -3633,7 +3633,7 @@
   {
    "name": "GuiNetMessages_onWake",
    "symbol": "GuiNetMessages_onWake",
-   "unit": "SFOGame/Source/GuiNetMessages_2",
+   "unit": "SFOGame/Source/GuiNetMessages",
    "region_address": "0x0034F780",
    "us_address": "0x003477D0",
    "size": 68,
@@ -3642,7 +3642,7 @@
   {
    "name": "GuiNetMessageArray_onElementRender",
    "symbol": "GuiNetMessageArray_onElementRender",
-   "unit": "SFOGame/Source/GuiNetMessages_2",
+   "unit": "SFOGame/Source/GuiNetMessages",
    "region_address": "0x003504E0",
    "us_address": "0x00348530",
    "size": 980,
@@ -3822,7 +3822,7 @@
   {
    "name": "GuiAchievementScreen_PopulateList",
    "symbol": "GuiAchievementScreen_PopulateList",
-   "unit": "SFOGame/Source/GuiAchievementScreen_2",
+   "unit": "SFOGame/Source/GuiAchievementScreen",
    "region_address": "0x003656E0",
    "us_address": "0x00353700",
    "size": 144,
@@ -7135,7 +7135,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiAchievementScreen_2",
+   "unit": "SFOGame/Source/GuiAchievementScreen",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7327,7 +7327,7 @@
   },
   {
    "symbol": "__dt__10AllocGuardFv",
-   "unit": "SFOGame/Source/GuiNetMessages_2",
+   "unit": "SFOGame/Source/GuiNetMessages",
    "region_address": "0x0012F7A0",
    "size": 120
   },
@@ -7406,6 +7406,12 @@
   {
    "symbol": "__dt__10AllocGuardFv",
    "unit": "SFOGame/Source/GuiSaveAgentWidget_3",
+   "region_address": "0x0012F7A0",
+   "size": 120
+  },
+  {
+   "symbol": "__dt__10AllocGuardFv",
+   "unit": "SFOGame/Source/GuiScoresEquip",
    "region_address": "0x0012F7A0",
    "size": 120
   },

@@ -1107,7 +1107,6 @@
   "SFOGame/Source/GuiGameScreen_6": "cwps2-3.0b38",
   "SFOGame/Source/GuiLobbyScreen": "cwps2-3.0b38",
   "SFOGame/Source/GuiMessageBox_5": "cwps2-3.0b38",
-  "SFOGame/Source/GuiScoresEquip_4": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_6": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_6": "cwps2-3.0b38",
   "SFOGame/Source/SpecFxDefs_7": "cwps2-3.0b38",
@@ -1368,8 +1367,6 @@
   "SFOGame/Source/GuiKeyboard": "cwps2-3.0b38",
   "SFOGame/Source/GuiLobbyScreen_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionLobbyScreen_4": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetMessages_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiAchievementScreen": "cwps2-3.0b38",
   "main/GuiPersonnelScreen/GuiPersonnelScreen": "cwps2-3.0b38",
   "main/GuiScoresEquip/GuiScoresEquip": "cwps2-3.0b50",
   "SFOGame/Source/GuiAgentInfo": "cwps2-3.0b38",
@@ -1454,7 +1451,6 @@
   "Libs/SFOLib/Source/guiDecorator": "cwps2-3.0b38",
   "SFOGame/Source/GuiEquipmentSetup": "cwps2-3.0b38",
   "SFOGame/Source/GuiCharacterDisplay": "cwps2-3.0b38",
-  "SFOGame/Source/GuiScoresEquip": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiButtonWidget": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_2": "cwps2-3.0b38",
@@ -1500,7 +1496,6 @@
   "lib/medius/medius_120": "ee-gcc2.96",
   "SFOGame/Source/NetNPCMsgs": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionLobbyScreen_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiNetMessages": "cwps2-3.0b38",
   "SFOGame/Source/GuiDossiers": "cwps2-3.0b38",
   "SFOGame/Source/GuiRanks": "cwps2-3.0b38",
   "SFOGame/Source/GuiOmegaStrain": "cwps2-3.0b38",
@@ -1874,6 +1869,8 @@
   "SFOGame/Source/GuiRatings": "cwps2-3.0b38",
   "SFOGame/Source/GuiEndGameObjectives": "cwps2-3.0b38",
   "SFOGame/Source/GuiMissionStatistics": "cwps2-3.0b38",
-  "SFOGame/Source/GuiAchievementScreen_2": "cwps2-3.0b38",
-  "SFOGame/Source/GuiPersonnelMenu": "cwps2-3.0b38"
+  "SFOGame/Source/GuiPersonnelMenu": "cwps2-3.0b38",
+  "SFOGame/Source/GuiNetMessages": "cwps2-3.0b38",
+  "SFOGame/Source/GuiAchievementScreen": "cwps2-3.0b38",
+  "SFOGame/Source/GuiScoresEquip": "cwps2-3.0b38"
 }

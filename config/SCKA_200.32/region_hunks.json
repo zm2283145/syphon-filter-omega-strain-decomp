@@ -230914,7 +230914,7 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
+  "file": "src/SFOGame/Source/humanCollision.c",
   "line": 2,
   "before": [
    "/*"
@@ -230923,14 +230923,14 @@
    " * SFOGame/Source/humanCollision: 3 files, 001E8760-001E8C90"
   ],
   "new": [
-   " * SFOGame/Source/humanCollision: 8 files, 001E1D00-001E1F10"
+   " * SFOGame/Source/humanCollision: 34 files, 001DFA30-001E1D00"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_001E8760 */",
+   "/* merge_units: begin humanIk_1DFA30 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -230938,19 +230938,19 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_001E1D00 */",
+   "/* merge_units: begin humanIk_1DFA30 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 7,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1829,
   "before": [
-   "/*",
-   " * SFOGame/Source/humanCollision: 8 files, 001E1D00-001E1F10",
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "#undef cVector_W /* merge_units */",
+   "#undef cCollisionModel_GetVertex /* merge_units */",
+   "static inline void merge_flush_func_001E1B70(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001E1B70 */",
    ""
   ],
   "old": [
@@ -230961,28 +230961,28 @@
   ],
   "after": [
    "#pragma push /* merge_units */",
-   "#pragma cplusplus on",
    "#pragma inline_depth(8)",
    "#include \"types.h\"",
    "#include \"vslot_pad.h\"",
-   ""
+   "",
+   "/* Copies a quadword into the object's field at +0x30. */"
   ],
   "after_new": [
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
    "#pragma peephole off",
    "",
    "typedef struct Obj30 { char pad[0x30]; Q v; } Obj30;",
-   ""
+   "",
+   "/* Copies a quadword into the object's field at +0x30. */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 9,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1831,
   "before": [
-   " * One translation unit merged from per-function files by tools/merge_units.py",
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "static inline void merge_flush_func_001E1B70(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001E1B70 */",
    "",
    "/* merge_units: begin func_001E1D00 */",
    "#pragma push /* merge_units */"
@@ -230993,32 +230993,32 @@
   ],
   "new": [],
   "after": [
-   "#include \"types.h\"",
    "#include \"vslot_pad.h\"",
    "",
    "struct cVector {",
    "    float x, y, z, w;",
-   "    cVector() {}"
+   "    cVector() {}",
+   "int cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)"
   ],
   "after_new": [
-   "#include \"types.h\"",
    "#pragma peephole off",
    "",
    "typedef struct Obj30 { char pad[0x30]; Q v; } Obj30;",
    "",
-   "/* Copies a quadword into the object's field at +0x30. */"
+   "/* Copies a quadword into the object's field at +0x30. */",
+   "int cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 10,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1831,
   "before": [
-   " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
-   " */",
+   "static inline void merge_flush_func_001E1B70(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001E1B70 */",
    "",
    "/* merge_units: begin func_001E1D00 */",
-   "#pragma push /* merge_units */",
-   "#include \"types.h\""
+   "#pragma push /* merge_units */"
   ],
   "old": [
    "#include \"vslot_pad.h\"",
@@ -231049,7 +231049,7 @@
    "static inline void SubV(cVector* r, const cVector* a, const cVector* b)",
    "{",
    "    __asm__ volatile(\"lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)\" : : \"r\"(r), \"r\"(a), \"r\"(b) : \"memory\");",
-   "}",
+   "int cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)",
    "static inline cVector operator-(const cVector& a, const cVector& b) { cVector r; SubV(&r, &a, &b); return r; }"
   ],
   "after_new": [
@@ -231057,18 +231057,18 @@
    "typedef struct Obj30 { char pad[0x30]; Q v; } Obj30;",
    "",
    "/* Copies a quadword into the object's field at +0x30. */",
-   "void cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)",
+   "int cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)",
    "{"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 12,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1833,
   "before": [
+   "/* merge_units: end func_001E1B70 */",
    "",
    "/* merge_units: begin func_001E1D00 */",
    "#pragma push /* merge_units */",
-   "#include \"types.h\"",
    "#pragma peephole off",
    ""
   ],
@@ -231079,15 +231079,15 @@
    "typedef struct Obj30 { char pad[0x30]; Q v; } Obj30;",
    "",
    "/* Copies a quadword into the object's field at +0x30. */",
-   "void cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)"
+   "int cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)"
   ],
   "after": [
    "{",
-   "    __asm__ volatile(\"lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)\" : : \"r\"(r), \"r\"(a), \"r\"(b) : \"memory\");",
+   "    obj->v = *v;",
    "}",
-   "static inline cVector operator-(const cVector& a, const cVector& b) { cVector r; SubV(&r, &a, &b); return r; }",
-   "",
-   "struct cMatrix { float m[16]; } __attribute__((aligned(16)));"
+   "static inline void merge_flush_func_001E1D00(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001E1D00 */"
   ],
   "after_new": [
    "{",
@@ -231099,14 +231099,14 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 17,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1838,
   "before": [
    "",
    "typedef struct Obj30 { char pad[0x30]; Q v; } Obj30;",
    "",
    "/* Copies a quadword into the object's field at +0x30. */",
-   "void cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)",
+   "int cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)",
    "{"
   ],
   "old": [
@@ -231133,12 +231133,12 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 19,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1840,
   "before": [
    "",
    "/* Copies a quadword into the object's field at +0x30. */",
-   "void cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)",
+   "int cCollisionFace_SetUnitNormal(Obj30* obj, Q* v)",
    "{",
    "    obj->v = *v;",
    "}"
@@ -231155,22 +231155,22 @@
    "",
    "struct cMatrix { float m[16]; } __attribute__((aligned(16)));",
    "struct cBox {",
-   "    cVector min, max;",
-   "    cBox(const cBox& o) : min(o.min), max(o.max) {}",
-   "};"
+   "/* Iterator dereference (returns *it). */",
+   "extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_4(TableOwner* owner, char** it);",
+   ""
   ],
   "after_new": [
    "",
    "/* merge_units: begin func_001E1D10 */",
    "#pragma push /* merge_units */",
-   "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit not identified yet; functions are named by address"
+   "/* Iterator dereference (returns *it). */",
+   "extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_4(TableOwner* owner, char** it);",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 23,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1844,
   "before": [
    "    obj->v = *v;",
    "}",
@@ -231189,36 +231189,33 @@
   "new": [
    "/* merge_units: begin func_001E1D10 */",
    "#pragma push /* merge_units */",
-   "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit not identified yet; functions are named by address",
-   " * until real names are known.",
-   " */"
-  ],
-  "after": [
-   "",
-   "extern \"C\" {",
-   "cVector* cVector_ctor_cVectorR(cVector* d, const cVector* s);",
-   "void cVector_WSet1(cVector* v);",
-   "void cBox_Empty(cBox* b);",
-   "cVector cVector_GetTransformed(const cVector* v, const cMatrix* m);"
-  ],
-  "after_new": [
-   "",
-   "#include \"loose00_types.h\"",
-   "",
    "/* Iterator dereference (returns *it). */",
    "extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_4(TableOwner* owner, char** it);",
-   ""
+   "",
+   "float cCollisionFace_NormalScale(Unk001E1D10* self) {",
+   "    return self->unk3C;"
+  ],
+  "after": [
+   "}",
+   "",
+   "int cCollisionModel_FaceLocator_Set(IntPair* self, int a, int b) {",
+   "    self->a = a;",
+   "    self->b = b;",
+   "}"
+  ],
+  "after_new": [
+   "}",
+   "",
+   "int cCollisionModel_FaceLocator_Set(IntPair* self, int a, int b) {",
+   "    self->a = a;",
+   "    self->b = b;",
+   "}"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 31,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 64,
   "before": [
-   "/*",
-   " * Matched functions (byte-identical with the retail executable).",
-   " * Original translation unit not identified yet; functions are named by address",
    " * until real names are known.",
    " */",
    ""
@@ -231239,31 +231236,25 @@
   ],
   "after": [
    "",
-   "static inline void TB0(cBox* b, const cMatrix* m)",
-   "{",
-   "    cVector mn; cVector_ctor_cVectorR(&mn, &b->min); cVector_WSet1(&mn);",
-   "    cVector mx; cVector_ctor_cVectorR(&mx, &b->max); cVector_WSet1(&mx);",
-   "    cBox_Empty(b);"
+   "ByteBool* cBoneIk_cIntermediatePose_cAnimSource_ctor(ByteBool* self) {",
+   "    self->value = 0;"
   ],
   "after_new": [
    "",
-   "/* Iterator dereference (returns *it). */",
-   "extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_4(TableOwner* owner, char** it);",
-   "",
-   "float cCollisionFace_NormalScale(Unk001E1D10* self) {",
-   "    return self->unk3C;"
+   "ByteBool* cBoneIk_cIntermediatePose_cAnimSource_ctor(ByteBool* self) {",
+   "    self->value = 0;"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 33,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1846,
   "before": [
-   " * Original translation unit not identified yet; functions are named by address",
-   " * until real names are known.",
-   " */",
+   "static inline void merge_flush_func_001E1D00(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001E1D00 */",
    "",
-   "#include \"loose00_types.h\"",
-   ""
+   "/* merge_units: begin func_001E1D10 */",
+   "#pragma push /* merge_units */"
   ],
   "old": [
    "static inline void TB0(cBox* b, const cMatrix* m)",
@@ -231290,7 +231281,7 @@
   "after": [
    "}",
    "",
-   "static inline void TB(cBox* b, const cMatrix* m) { TB0(b, m); }",
+   "int cCollisionModel_FaceLocator_Set(IntPair* self, int a, int b) {",
    "struct cXform {",
    "    VPAD16(a) VPAD4(b)",
    "    virtual void Update();"
@@ -231298,15 +231289,15 @@
   "after_new": [
    "}",
    "",
-   "void cCollisionModel_FaceLocator_Set(IntPair* self, int a, int b) {",
+   "int cCollisionModel_FaceLocator_Set(IntPair* self, int a, int b) {",
    "    self->a = a;",
    "    self->b = b;",
    "}"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 40,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1853,
   "before": [
    "extern char* cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_4(TableOwner* owner, char** it);",
    "",
@@ -231360,18 +231351,18 @@
    "};"
   ],
   "new": [
-   "void cCollisionModel_FaceLocator_Set(IntPair* self, int a, int b) {",
+   "int cCollisionModel_FaceLocator_Set(IntPair* self, int a, int b) {",
    "    self->a = a;",
    "    self->b = b;",
    "}"
   ],
   "after": [
    "",
-   "struct cHumanCollisionRoutine {",
-   "    void* vt;",
-   "    cSKM_GOBJ* mGobj;",
-   "    void* skeleton;",
-   "    cSkaSystem* animationSystem;"
+   "/* Bit 7 of byte +0x0C. */",
+   "int cCollisionModel_Face_IsReceiveReflection(unsigned char* flags) {",
+   "    return (flags[12] & 128) != 0;",
+   "}",
+   ""
   ],
   "after_new": [
    "",
@@ -231383,11 +231374,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 45,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1858,
   "before": [
    "",
-   "void cCollisionModel_FaceLocator_Set(IntPair* self, int a, int b) {",
+   "int cCollisionModel_FaceLocator_Set(IntPair* self, int a, int b) {",
    "    self->a = a;",
    "    self->b = b;",
    "}",
@@ -231427,8 +231418,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 50,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1863,
   "before": [
    "",
    "/* Bit 7 of byte +0x0C. */",
@@ -231469,8 +231460,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 54,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1867,
   "before": [
    "}",
    "",
@@ -231509,8 +231500,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 58,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1871,
   "before": [
    "    return (flags[11] & 128) != 0;",
    "}",
@@ -231550,8 +231541,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 62,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1875,
   "before": [
    "    return 0;",
    "}",
@@ -231591,8 +231582,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 66,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1879,
   "before": [
    "    return (*self)->unk50;",
    "}",
@@ -231637,8 +231628,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 76,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1889,
   "before": [
    "    TableOwner* owner;",
    "",
@@ -231690,8 +231681,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 96,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1909,
   "before": [
    "    char pad0[3];",
    "    unsigned char kind;",
@@ -231735,8 +231726,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 109,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1922,
   "before": [
    "",
    "/* Returns the surface entry for an index, or a static default for old formats. */",
@@ -231795,8 +231786,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 118,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1931,
   "before": [
    "        if (D_004E9F98 == 0) {",
    "            D_004E9FA0.a = 0;",
@@ -231827,8 +231818,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 120,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1933,
   "before": [
    "            D_004E9FA2 = 0;",
    "            __register_global_object(&D_004E9FA0, cCollisionModel_FaceProperties_dtor, &D_004F4FD0);",
@@ -231862,8 +231853,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 123,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1936,
   "before": [
    "        }",
    "        return &D_004E9FA0;",
@@ -231897,8 +231888,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 125,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1938,
   "before": [
    "    }",
    "    key[0] = owner->key;",
@@ -231931,8 +231922,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 127,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1940,
   "before": [
    "    return (SurfE6*)(cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_3(owner, key) + index * 16);",
    "}",
@@ -231965,8 +231956,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 129,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1942,
   "before": [
    "static inline void merge_flush_func_001E1DC0(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -232008,8 +231999,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 136,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1949,
   "before": [
    "    char pad00[3];",
    "    unsigned char version; /* 0x03 */",
@@ -232042,8 +232033,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 140,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1953,
   "before": [
    "} AnimHdr;",
    "",
@@ -232099,8 +232090,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 164,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1977,
   "before": [
    "        return cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_5(hdr, &offset32) + index * 32;",
    "    } else {",
@@ -232133,8 +232124,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 166,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1979,
   "before": [
    "        offset16 = hdr->dataOffset;",
    "        return cCollisionModel_Data_GetAbsoluteAddress_cCollisionModelAddress_5(hdr, &offset16) + index * 16;",
@@ -232167,8 +232158,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 168,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1981,
   "before": [
    "    }",
    "}",
@@ -232201,8 +232192,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 170,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1983,
   "before": [
    "static inline void merge_flush_func_001E1E60(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
@@ -232226,34 +232217,34 @@
    "",
    "/* merge_units: begin func_001E1F10 */",
    "#pragma push /* merge_units */",
-   "typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;"
+   "typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_001E1F10;"
   ],
   "after": [
    "#pragma cplusplus on",
-   "#pragma inline_depth(8)",
-   "extern \"C\" {",
-   "typedef struct RNode RNode;",
-   "typedef struct RVec { RNode** data; int count; } RVec;",
-   "typedef struct RIt { RNode** p; } RIt;"
+   "",
+   "typedef struct Plc { V4_001E1F10 rot; V4_001E1F10 pos; } Plc;",
+   "static inline void QRot(V4_001E1F10* v, V4_001E1F10* q) {",
+   "    asm {",
+   "        lqc2 vf1, 0x0(v)"
   ],
   "after_new": [
    "#pragma cplusplus on",
    "",
-   "typedef struct Plc { V4 rot; V4 pos; } Plc;",
-   "static inline void QRot(V4* v, V4* q) {",
+   "typedef struct Plc { V4_001E1F10 rot; V4_001E1F10 pos; } Plc;",
+   "static inline void QRot(V4_001E1F10* v, V4_001E1F10* q) {",
    "    asm {",
    "        lqc2 vf1, 0x0(v)"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 185,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 1998,
   "before": [
    "/* merge_units: end func_001E1EF0 */",
    "",
    "/* merge_units: begin func_001E1F10 */",
    "#pragma push /* merge_units */",
-   "typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;",
+   "typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4_001E1F10;",
    "#pragma cplusplus on"
   ],
   "old": [
@@ -232261,8 +232252,8 @@
   ],
   "new": [
    "",
-   "typedef struct Plc { V4 rot; V4 pos; } Plc;",
-   "static inline void QRot(V4* v, V4* q) {",
+   "typedef struct Plc { V4_001E1F10 rot; V4_001E1F10 pos; } Plc;",
+   "static inline void QRot(V4_001E1F10* v, V4_001E1F10* q) {",
    "    asm {",
    "        lqc2 vf1, 0x0(v)",
    "        vmove.w vf6, vf1",
@@ -232284,7 +232275,7 @@
    "        sqc2 vf6, 0x0(v)",
    "    }",
    "}",
-   "static inline void VAdd3(V4* s, V4* d) {",
+   "static inline void VAdd3(V4_001E1F10* s, V4_001E1F10* d) {",
    "    asm {",
    "        lqc2 vf1, 0x0(d)",
    "        lqc2 vf2, 0x0(s)",
@@ -232292,9 +232283,9 @@
    "        sqc2 vf1, 0x0(d)",
    "    }",
    "}",
-   "static inline V4 MulS(V4* a, float k) {",
-   "    V4 r;",
-   "    V4* d = &r;",
+   "static inline V4_001E1F10 MulS(V4_001E1F10* a, float k) {",
+   "    V4_001E1F10 r;",
+   "    V4_001E1F10* d = &r;",
    "    int t;",
    "    asm {",
    "        .set noreorder",
@@ -232307,7 +232298,7 @@
    "    }",
    "    return r;",
    "}",
-   "static inline void MulS2(V4* d, V4* a, float k) {",
+   "static inline void MulS2(V4_001E1F10* d, V4_001E1F10* a, float k) {",
    "    int t;",
    "    asm {",
    "        .set noreorder",
@@ -232319,10 +232310,10 @@
    "        .set reorder",
    "    }",
    "}",
-   "static inline V4 MulS3(V4* a, float k) { V4 r; MulS2(&r, a, k); return r; }",
+   "static inline V4_001E1F10 MulS3(V4_001E1F10* a, float k) { V4_001E1F10 r; MulS2(&r, a, k); return r; }",
    "static inline void QC(void* d, const void* s) { __int128 t; __asm__ volatile(\"lq %0, 0x0(%2); sq %0, 0x0(%1)\" : \"=r\"(t) : \"r\"(d), \"r\"(s) : \"memory\"); }",
    "struct VC { float x, y, z, w; VC() {} VC(const VC& o) { VC* dd = this; QC(dd, &o); } } __attribute__((aligned(16)));",
-   "static inline VC MulV(V4* a, float k) { VC r; int t; VC* d = &r; asm {",
+   "static inline VC MulV(V4_001E1F10* a, float k) { VC r; int t; VC* d = &r; asm {",
    "        .set noreorder",
    "        lqc2 vf1, 0x0(a)",
    "        mfc1 t, k",
@@ -232331,39 +232322,39 @@
    "        sqc2 vf1, 0x0(d)",
    "        .set reorder",
    "    } return r; }",
-   "static inline VC MulV2(V4* a, float k) { VC r; VC* d = &r; MulS2((V4*)d, a, k); return *d; }",
-   "static inline V4 MulW(V4* a, float k) { V4 r; V4* d = &r; MulS2(d, a, k); return *d; }",
-   "static inline void SetPos(Plc* p, V4* v) { V4* dd = &p->pos; QC(dd, v); }",
-   "static inline void SetPos2(V4* d, V4* v) { V4* dd = d; QC(dd, v); }",
+   "static inline VC MulV2(V4_001E1F10* a, float k) { VC r; VC* d = &r; MulS2((V4_001E1F10*)d, a, k); return *d; }",
+   "static inline V4_001E1F10 MulW(V4_001E1F10* a, float k) { V4_001E1F10 r; V4_001E1F10* d = &r; MulS2(d, a, k); return *d; }",
+   "static inline void SetPos(Plc* p, V4_001E1F10* v) { V4_001E1F10* dd = &p->pos; QC(dd, v); }",
+   "static inline void SetPos2(V4_001E1F10* d, V4_001E1F10* v) { V4_001E1F10* dd = d; QC(dd, v); }",
    "struct Nd { char pad[0x50]; Plc p; char pad70[0x30]; unsigned char dirty; char padA1[0xF]; int bB0; };",
-   "typedef struct It { int w[1]; } It;"
+   "typedef struct It_001E1F10 { int w[1]; } It_001E1F10;"
   ],
   "after": [
    "extern \"C\" {",
-   "typedef struct RNode RNode;",
-   "typedef struct RVec { RNode** data; int count; } RVec;",
-   "typedef struct RIt { RNode** p; } RIt;",
-   "struct RNode { int f0; RNode* parent; RVec children; };",
-   "extern int cTreeNode_cSkaSystemPtr_HasChildren(RNode* n);"
+   "void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(Nd* n);",
+   "#if 0 /* merge_units */",
+   "Plc* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);",
+   "#endif /* merge_units */",
+   "namespace mu_func_001E1F10 { extern \"C\" Plc* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r); } /* merge_units */"
   ],
   "after_new": [
    "extern \"C\" {",
    "void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(Nd* n);",
+   "#if 0 /* merge_units */",
    "Plc* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);",
-   "void cQuatVec_opAssign(Plc* d, Plc* s);",
-   "void cQuatVec_InvertAssumingUnitQuat(Plc* p);",
-   "int cTreeNode_cSkaAnimAnchor_TreeNodeData_HasChildren(Nd* n);"
+   "#endif /* merge_units */",
+   "namespace mu_func_001E1F10 { extern \"C\" Plc* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r); } /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 263,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2076,
   "before": [
-   "static inline V4 MulW(V4* a, float k) { V4 r; V4* d = &r; MulS2(d, a, k); return *d; }",
-   "static inline void SetPos(Plc* p, V4* v) { V4* dd = &p->pos; QC(dd, v); }",
-   "static inline void SetPos2(V4* d, V4* v) { V4* dd = d; QC(dd, v); }",
+   "static inline V4_001E1F10 MulW(V4_001E1F10* a, float k) { V4_001E1F10 r; V4_001E1F10* d = &r; MulS2(d, a, k); return *d; }",
+   "static inline void SetPos(Plc* p, V4_001E1F10* v) { V4_001E1F10* dd = &p->pos; QC(dd, v); }",
+   "static inline void SetPos2(V4_001E1F10* d, V4_001E1F10* v) { V4_001E1F10* dd = d; QC(dd, v); }",
    "struct Nd { char pad[0x50]; Plc p; char pad70[0x30]; unsigned char dirty; char padA1[0xF]; int bB0; };",
-   "typedef struct It { int w[1]; } It;",
+   "typedef struct It_001E1F10 { int w[1]; } It_001E1F10;",
    "extern \"C\" {"
   ],
   "old": [
@@ -232389,44 +232380,49 @@
   ],
   "new": [
    "void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(Nd* n);",
+   "#if 0 /* merge_units */",
    "Plc* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);",
+   "#endif /* merge_units */",
+   "namespace mu_func_001E1F10 { extern \"C\" Plc* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r); } /* merge_units */",
+   "#define cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace mu_func_001E1F10::cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */",
+   "",
    "void cQuatVec_opAssign(Plc* d, Plc* s);",
    "void cQuatVec_InvertAssumingUnitQuat(Plc* p);",
    "int cTreeNode_cSkaAnimAnchor_TreeNodeData_HasChildren(Nd* n);",
    "void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(Nd* n);",
-   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Begin(It* out, void* vec);",
-   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_End(It* out, void* vec);",
-   "bool cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe(It* a, It* b);",
-   "Nd** cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opMul(It* it);",
+   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Begin(It_001E1F10* out, void* vec);",
+   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_End(It_001E1F10* out, void* vec);",
+   "bool cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe(It_001E1F10* a, It_001E1F10* b);",
+   "Nd** cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opMul(It_001E1F10* it);",
    "void cSkaAnimAnchor_TreeNode_TellNeedToUpdate(Nd* n);",
-   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opInc(It* it);"
+   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opInc(It_001E1F10* it);"
   ],
   "after": [
    "}",
-   "",
-   "static inline bool Check(RNode* n, RNode* t) {",
-   "    if (n == t) return 1;",
-   "    if (cTreeNode_cSkaSystemPtr_HasChildren(n)) {",
-   "        bool found = 0;"
+   "#pragma opt_propagation off",
+   "extern \"C\" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(Nd* self, V4_001E1F10* pos)",
+   "{",
+   "    { Plc* d = &self->p; V4_001E1F10* dd = &d->pos; QC(dd, pos); }",
+   "    if (self->bB0) {"
   ],
   "after_new": [
    "}",
    "#pragma opt_propagation off",
-   "extern \"C\" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(Nd* self, V4* pos)",
+   "extern \"C\" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(Nd* self, V4_001E1F10* pos)",
    "{",
-   "    { Plc* d = &self->p; V4* dd = &d->pos; QC(dd, pos); }",
+   "    { Plc* d = &self->p; V4_001E1F10* dd = &d->pos; QC(dd, pos); }",
    "    if (self->bB0) {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 276,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2094,
   "before": [
-   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_End(It* out, void* vec);",
-   "bool cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe(It* a, It* b);",
-   "Nd** cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opMul(It* it);",
+   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_End(It_001E1F10* out, void* vec);",
+   "bool cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe(It_001E1F10* a, It_001E1F10* b);",
+   "Nd** cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opMul(It_001E1F10* it);",
    "void cSkaAnimAnchor_TreeNode_TellNeedToUpdate(Nd* n);",
-   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opInc(It* it);",
+   "void cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opInc(It_001E1F10* it);",
    "}"
   ],
   "old": [
@@ -232444,11 +232440,11 @@
   ],
   "new": [
    "#pragma opt_propagation off",
-   "extern \"C\" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(Nd* self, V4* pos)",
+   "extern \"C\" void cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(Nd* self, V4_001E1F10* pos)",
    "{",
-   "    { Plc* d = &self->p; V4* dd = &d->pos; QC(dd, pos); }",
+   "    { Plc* d = &self->p; V4_001E1F10* dd = &d->pos; QC(dd, pos); }",
    "    if (self->bB0) {",
-   "        Plc inv; Plc* ip; Plc* p; V4* ipos; V4* v;",
+   "        Plc inv; Plc* ip; Plc* p; V4_001E1F10* ipos; V4_001E1F10* v;",
    "        cQuatVec_opAssign(&inv, cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(self)));",
    "        cQuatVec_InvertAssumingUnitQuat(&inv);",
    "        p = &self->p;",
@@ -232461,34 +232457,34 @@
    "        if (1.0f == w) {",
    "            VAdd3(ipos, v);",
    "        } else {",
-   "            VC t = MulV(ipos, w); V4* tq = (V4*)&t;",
+   "            VC t = MulV(ipos, w); V4_001E1F10* tq = (V4_001E1F10*)&t;",
    "            VAdd3(tq, v);",
    "            float* pw2 = &v->w; *pw2 = t.w;"
   ],
   "after": [
    "        }",
-   "        return found;",
    "    }",
-   "    return 0;",
-   "}",
-   ""
+   "    self->dirty = 1;",
+   "    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_HasChildren(self)) {",
+   "        It_001E1F10 it, end;",
+   "        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Begin(&it, cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(self));"
   ],
   "after_new": [
    "        }",
    "    }",
    "    self->dirty = 1;",
    "    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_HasChildren(self)) {",
-   "        It it, end;",
+   "        It_001E1F10 it, end;",
    "        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Begin(&it, cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(self));"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 298,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2116,
   "before": [
    "            VAdd3(ipos, v);",
    "        } else {",
-   "            VC t = MulV(ipos, w); V4* tq = (V4*)&t;",
+   "            VC t = MulV(ipos, w); V4_001E1F10* tq = (V4_001E1F10*)&t;",
    "            VAdd3(tq, v);",
    "            float* pw2 = &v->w; *pw2 = t.w;",
    "        }"
@@ -232501,7 +232497,7 @@
    "    }",
    "    return 0;",
    "}",
-   "",
+   "        It_001E1F10 it, end;",
    "static inline unsigned char Up2(RNode* g, RNode* t) {",
    "    if (g->parent) return cTreeNode_cSkaSystemPtr_IsAttached(g->parent, t);"
   ],
@@ -232509,17 +232505,17 @@
    "    }",
    "    self->dirty = 1;",
    "    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_HasChildren(self)) {",
-   "        It it, end;",
+   "        It_001E1F10 it, end;",
    "        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Begin(&it, cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(self));",
    "        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_End(&end, cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(self));"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 299,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2117,
   "before": [
    "        } else {",
-   "            VC t = MulV(ipos, w); V4* tq = (V4*)&t;",
+   "            VC t = MulV(ipos, w); V4_001E1F10* tq = (V4_001E1F10*)&t;",
    "            VAdd3(tq, v);",
    "            float* pw2 = &v->w; *pw2 = t.w;",
    "        }",
@@ -232531,7 +232527,7 @@
   "new": [
    "    self->dirty = 1;",
    "    if (cTreeNode_cSkaAnimAnchor_TreeNodeData_HasChildren(self)) {",
-   "        It it, end;",
+   "        It_001E1F10 it, end;",
    "        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Begin(&it, cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(self));",
    "        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_End(&end, cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(self));",
    "        for (; cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe(&it, &end); cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opInc(&it))",
@@ -232540,31 +232536,31 @@
   ],
   "after": [
    "}",
-   "",
-   "static inline unsigned char Up2(RNode* g, RNode* t) {",
-   "    if (g->parent) return cTreeNode_cSkaSystemPtr_IsAttached(g->parent, t);",
-   "    return cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(g, t);",
-   "}"
-  ],
-  "after_new": [
-   "}",
+   "#undef cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */",
    "static inline void merge_flush_func_001E1F10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001E1F10 */",
-   "",
-   "/* merge_units: begin func_001E20C0 */"
+   ""
+  ],
+  "after_new": [
+   "}",
+   "#undef cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */",
+   "static inline void merge_flush_func_001E1F10(void) {} /* merge_units */",
+   "#pragma pop /* merge_units */",
+   "/* merge_units: end func_001E1F10 */",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 308,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2127,
   "before": [
-   "        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Begin(&it, cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(self));",
    "        cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_End(&end, cTreeNode_cSkaAnimAnchor_TreeNodeData_Children(self));",
    "        for (; cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opNe(&it, &end); cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opInc(&it))",
    "            cSkaAnimAnchor_TreeNode_TellNeedToUpdate(*cArray_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_Iterator_opMul(&it));",
    "    }",
-   "}"
+   "}",
+   "#undef cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */"
   ],
   "old": [],
   "new": [
@@ -232590,11 +232586,11 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 312,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2131,
   "before": [
-   "    }",
    "}",
+   "#undef cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */",
    "static inline void merge_flush_func_001E1F10(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
    "/* merge_units: end func_001E1F10 */",
@@ -232630,8 +232626,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 317,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2136,
   "before": [
    "",
    "/* merge_units: begin func_001E20C0 */",
@@ -232677,8 +232673,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 329,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2148,
   "before": [
    "    virtual void Method58(); /* +0x58 */",
    "    char pad04[0x40 - 4];",
@@ -232731,8 +232727,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 336,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2155,
   "before": [
    "extern \"C\" void* cXform_GetTranslation(FxNode* self)",
    "{",
@@ -232751,7 +232747,7 @@
    "",
    "extern \"C\" unsigned char cTreeNode_cSkaSystemPtr_IsAttached(RNode* n, RNode* t) {",
    "    if (n->parent) return Up1(n->parent, t);",
-   "    return Search(n, t);",
+   "void cXform_Transform(V4_001E1F10* a, V4_001E1F10* b) {",
    "}",
    "static inline void merge_flush_func_001E8CA0(void) {} /* merge_units */"
   ],
@@ -232759,14 +232755,14 @@
    "",
    "/* merge_units: begin func_001E2100 */",
    "#pragma push /* merge_units */",
-   "void cXform_Transform(V4* a, V4* b) {",
+   "void cXform_Transform(V4_001E1F10* a, V4_001E1F10* b) {",
    "    char* pv1 = (char*)a + 0x10;",
    "    asm {"
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 340,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2159,
   "before": [
    "    return self->sub40;",
    "}",
@@ -232783,7 +232779,7 @@
   "new": [
    "/* merge_units: begin func_001E2100 */",
    "#pragma push /* merge_units */",
-   "void cXform_Transform(V4* a, V4* b) {",
+   "void cXform_Transform(V4_001E1F10* a, V4_001E1F10* b) {",
    "    char* pv1 = (char*)a + 0x10;",
    "    asm {",
    "        lqc2 vf4, 0x0(b)",
@@ -232818,20 +232814,22 @@
   ],
   "after": [
    "}",
-   "static inline void merge_flush_func_001E8CA0(void) {} /* merge_units */",
+   "static inline void merge_flush_func_001E2100(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001E8CA0 */"
+   "/* merge_units: end func_001E2100 */",
+   ""
   ],
   "after_new": [
    "}",
    "static inline void merge_flush_func_001E2100(void) {} /* merge_units */",
    "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001E2100 */"
+   "/* merge_units: end func_001E2100 */",
+   ""
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 375,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2194,
   "before": [
    "        sqc2 vf12, 0x0(pv1)",
    "        sqc2 vf13, 0x10(pv1)",
@@ -232856,8 +232854,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/humanCollision_7.c",
-  "line": 377,
+  "file": "src/SFOGame/Source/humanCollision.c",
+  "line": 2196,
   "before": [
    "        sqc2 vf14, 0x20(pv1)",
    "        sqc2 vf15, 0x30(pv1)",

@@ -530,7 +530,6 @@ segments:
       - [0x0DD0C0, c, SFOGame/Source/humanIk_3]
       - [0x0DF780, c, main/humanIk/humanIk]
       - [0x0DFA30, c, SFOGame/Source/humanCollision]
-      - [0x0E1D00, c, SFOGame/Source/humanCollision_7]
       - [0x0E2180, c, SFOGame/Source/humanCollision_4]
       - [0x0E5070, c, SFOGame/Source/humanCollision_5]
       - [0x0EAD50, c, SFOGame/Source/humanCollision_3]

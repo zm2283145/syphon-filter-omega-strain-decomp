@@ -282907,7 +282907,7 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/inventory_5.c",
+  "file": "src/SFOGame/Source/inventory_4.c",
   "line": 2,
   "before": [
    "/*"
@@ -282916,14 +282916,14 @@
    " * main/inventory: 2 files, 00471250-00471290"
   ],
   "new": [
-   " * SFOGame/Source/inventory: 4 files, 00471250-00471960"
+   " * SFOGame/Source/inventory: 16 files, 004704F0-00471960"
   ],
   "after": [
    " * One translation unit merged from per-function files by tools/merge_units.py",
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00471250 */",
+   "/* merge_units: begin func_004704F0 */",
    "#pragma push /* merge_units */"
   ],
   "after_new": [
@@ -282931,13 +282931,13 @@
    " * (docs/merge_units.md); each `merge_units: begin` block is one original file.",
    " */",
    "",
-   "/* merge_units: begin func_00471250 */",
+   "/* merge_units: begin func_004704F0 */",
    "#pragma push /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/inventory_5.c",
-  "line": 18,
+  "file": "src/SFOGame/Source/inventory_4.c",
+  "line": 479,
   "before": [
    " * until real names are known.",
    " */",
@@ -282974,8 +282974,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/inventory_5.c",
-  "line": 37,
+  "file": "src/SFOGame/Source/inventory_4.c",
+  "line": 498,
   "before": [
    "        b->data = p;",
    "        t = a->count;",
@@ -283006,8 +283006,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/inventory_5.c",
-  "line": 158,
+  "file": "src/SFOGame/Source/inventory_4.c",
+  "line": 619,
   "before": [
    "",
    "",
@@ -283038,8 +283038,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/inventory_5.c",
-  "line": 163,
+  "file": "src/SFOGame/Source/inventory_4.c",
+  "line": 624,
   "before": [
    "#define VIFC_COPY(d, s) (*(d) = *(s))",
    "struct ClearBufferVector;",

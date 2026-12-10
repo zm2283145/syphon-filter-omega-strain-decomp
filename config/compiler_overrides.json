@@ -1359,7 +1359,6 @@
   "Libs/SFOLib/Source/interface_manager_5": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiInterfaceDecorator_3": "cwps2-3.0b38",
   "Libs/SFOLobby/SFOLobby/SFOLobby_Callback_2": "cwps2-3.0b38",
-  "SFOGame/Source/inventory_4": "cwps2-3.0b38",
   "SFOGame/Source/game_4": "cwps2-3.0b38",
   "SFOGame/Source/human_6": "cwps2-3.0b38",
   "SFOGame/Source/human_18": "cwps2-3.0b38",
@@ -1470,7 +1469,6 @@
   "Libs/SFOLib/Source/GenInfoObject_12": "cwps2-3.0b38",
   "Libs/SFOLib/Source/NPCInfoObject_9": "cwps2-3.0b38",
   "SFOGame/Source/Loader": "cwps2-3.0b38",
-  "SFOGame/Source/inventory_5": "cwps2-3.0b38",
   "SFOGame/Source/humanAnimData_10": "cwps2-3.0b38",
   "SFOGame/Source/humanIk_12": "cwps2-3.0b38",
   "SFOGame/Source/NetNPC_2": "cwps2-3.0b38",
@@ -1756,5 +1754,6 @@
   "SFOGame/Source/NIEvent_4": "cwps2-3.0b38",
   "SFOGame/Source/humanCollision": "cwps2-3.0b38",
   "SFOGame/Source/GuiOnlineOptions_2": "cwps2-3.0b38",
-  "SFOGame/Source/game_27": "cwps2-3.0b38"
+  "SFOGame/Source/game_27": "cwps2-3.0b38",
+  "SFOGame/Source/inventory_4": "cwps2-3.0b38"
 }

@@ -1048,14 +1048,6 @@
       "@109"
     ]
   },
-  "SFOGame/Source/GuiStartMenu": {
-    "merge_data/d_004C1CF0": [
-      "@5"
-    ],
-    "merge_data/d_004C1D00": [
-      "@15"
-    ]
-  },
   "SFOGame/Source/GuiStartMenu_2": {
     "merge_data/d_004C1CA0": [
       "@185",
@@ -4405,6 +4397,19 @@
     ],
     "merge_data/d_004DACB0": [
       "D_004DACB0"
+    ]
+  },
+  "SFOGame/Source/GuiStartMenu": {
+    "merge_data/d_004C19F8": [
+      "@364",
+      "@365",
+      "@366"
+    ],
+    "merge_data/d_004C1CF0": [
+      "@5"
+    ],
+    "merge_data/d_004C1D00": [
+      "@15"
     ]
   }
 }

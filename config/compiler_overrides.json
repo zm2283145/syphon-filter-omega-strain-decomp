@@ -1350,7 +1350,6 @@
   "Libs/SFOLib/Source/guiDecorator": "cwps2-3.0b38",
   "SFOGame/Source/GuiCharacterDisplay": "cwps2-3.0b38",
   "Libs/SFOLib/Source/guiButtonWidget": "cwps2-3.0b38",
-  "SFOGame/Source/GuiStartMenu": "cwps2-3.0b38",
   "SFOGame/Source/GuiStartMenu_2": "cwps2-3.0b38",
   "SFOGame/Source/GuiMapScreen": "cwps2-3.0b38",
   "SFOGame/Source/game_3": "cwps2-3.0b38",
@@ -1759,7 +1758,7 @@
   "SFOGame/Source/humanIk": "cwps2-3.0b38",
   "SFOGame/Source/GuiNetJoinMission_9": "cwps2-3.0b38",
   "SFOGame/Source/GuiWeaponDisplay": "cwps2-3.0b38",
-  "SFOGame/Source/GuiStartMenu_8": "cwps2-3.0b38",
   "SFOGame/Source/playerControls_11": "cwps2-3.0b38",
-  "SFOGame/Source/gameSound": "cwps2-3.0b38"
+  "SFOGame/Source/gameSound": "cwps2-3.0b38",
+  "SFOGame/Source/GuiStartMenu": "cwps2-3.0b38"
 }

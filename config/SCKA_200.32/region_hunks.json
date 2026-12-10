@@ -143819,8 +143819,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 58,
+  "file": "src/SFOGame/Source/GuiStartMenu.c",
+  "line": 559,
   "before": [
    "extern Color D_00587D40;",
    "extern \"C\" void GuiWidget_onAdd(Screen* self);",
@@ -143853,8 +143853,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 64,
+  "file": "src/SFOGame/Source/GuiStartMenu.c",
+  "line": 565,
   "before": [
    "#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): the cast is one conditional expression */",
    "    return (obj && obj->IsA(D_004AA640)) ? obj : 0;",
@@ -143885,8 +143885,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 69,
+  "file": "src/SFOGame/Source/GuiStartMenu.c",
+  "line": 570,
   "before": [
    "    return obj;",
    "#endif",
@@ -143919,8 +143919,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 75,
+  "file": "src/SFOGame/Source/GuiStartMenu.c",
+  "line": 576,
   "before": [
    "#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): the cast is one conditional expression */",
    "    return (obj && obj->IsA(D_004AAE00)) ? obj : 0;",
@@ -143951,8 +143951,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 80,
+  "file": "src/SFOGame/Source/GuiStartMenu.c",
+  "line": 581,
   "before": [
    "    return obj;",
    "#endif",
@@ -143985,8 +143985,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 86,
+  "file": "src/SFOGame/Source/GuiStartMenu.c",
+  "line": 587,
   "before": [
    "#if REGION_KOR /* Korean (CodeWarrior b38 for this unit): the cast is one conditional expression */",
    "    return (obj && obj->IsA(D_004C1D10)) ? obj : 0;",
@@ -144017,8 +144017,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 108,
+  "file": "src/SFOGame/Source/GuiStartMenu.c",
+  "line": 609,
   "before": [
    "        SetColor(self->panel, D_00587D40);",
    "        self->panel->icon = AsIcon(GuiWidget_FindChild_charP(self, D_004C19B0));",
@@ -144051,8 +144051,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/GuiStartMenu_8.c",
-  "line": 217,
+  "file": "src/SFOGame/Source/GuiStartMenu.c",
+  "line": 754,
   "before": [
    "        return 1;",
    "    }",

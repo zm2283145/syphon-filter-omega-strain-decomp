@@ -3939,7 +3939,7 @@
   {
    "name": "GuiRadioLog_onAdd",
    "symbol": "GuiRadioLog_onAdd",
-   "unit": "SFOGame/Source/GuiStartMenu_8",
+   "unit": "SFOGame/Source/GuiStartMenu",
    "region_address": "0x00375280",
    "us_address": "0x00454910",
    "size": 384,
@@ -3948,7 +3948,7 @@
   {
    "name": "GuiEquipmentPane_onInput",
    "symbol": "GuiEquipmentPane_onInput",
-   "unit": "SFOGame/Source/GuiStartMenu_8",
+   "unit": "SFOGame/Source/GuiStartMenu",
    "region_address": "0x00375490",
    "us_address": "0x00454B10",
    "size": 1124,

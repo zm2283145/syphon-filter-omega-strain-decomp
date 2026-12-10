@@ -34623,8 +34623,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_10.c",
-  "line": 1114,
+  "file": "src/SFOGame/Source/human_3.c",
+  "line": 2987,
   "before": [
    "    sys = &a->sys;",
    "    m = cSkaAnimationSet_GetNode_cString16NR(sys->lib, n);",
@@ -34656,7 +34656,7 @@
    "#pragma opt_propagation off",
    "#pragma opt_dead_assignments off",
    "#pragma opt_unroll_loops off",
-   "extern \"C\" void Actor_HandleObjectAction(Act_L* actor, Msg_L* msg)"
+   "extern \"C\" void Actor_HandleObjectAction(Act_L_0018D2C0* actor, Msg_L* msg)"
   ],
   "after_new": [
    "#pragma push",
@@ -34664,12 +34664,12 @@
    "#pragma opt_propagation off",
    "#pragma opt_dead_assignments off",
    "#pragma opt_unroll_loops off",
-   "extern \"C\" void Actor_HandleObjectAction(Act_L* actor, Msg_L* msg)"
+   "extern \"C\" void Actor_HandleObjectAction(Act_L_0018D2C0* actor, Msg_L* msg)"
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_10.c",
-  "line": 1147,
+  "file": "src/SFOGame/Source/human_3.c",
+  "line": 3020,
   "before": [
    "    int dummy;",
    "    if ((type == 0x25 || type == 0x26 || type == 0x27) && msg->kind == 0xA) {",
@@ -34819,8 +34819,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_24.c",
-  "line": 728,
+  "file": "src/SFOGame/Source/human_15.c",
+  "line": 792,
   "before": [
    "        if (D_00494178 == -1)",
    "            NetGetMyClientIndex(&D_00494178, a);",
@@ -34855,8 +34855,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_24.c",
-  "line": 749,
+  "file": "src/SFOGame/Source/human_15.c",
+  "line": 818,
   "before": [
    "    HogH hog;",
    "    Mtx m;",
@@ -34889,8 +34889,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_24.c",
-  "line": 758,
+  "file": "src/SFOGame/Source/human_15.c",
+  "line": 827,
   "before": [
    "            l->owner = a;",
    "        }",
@@ -34923,8 +34923,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_24.c",
-  "line": 797,
+  "file": "src/SFOGame/Source/human_15.c",
+  "line": 866,
   "before": [
    "    cGOBJ_SetHitpoints(a, health, 0);",
    "    a->x339C = maxh;",
@@ -34957,8 +34957,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_24.c",
-  "line": 908,
+  "file": "src/SFOGame/Source/human_15.c",
+  "line": 977,
   "before": [
    "            if (cAgentData_HasSpecialBonus(ag, 4)) {",
    "                int h = (int)(a->x40 * D_0048A1D0);",
@@ -34993,29 +34993,28 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_35.c",
-  "line": 338,
+  "file": "src/SFOGame/Source/human_13.c",
+  "line": 1650,
   "before": [
    "int cAssocArray_int_netSystemField_Iterator_opNe(Iter*, Iter*);",
    "int cAssocArray_int_netSystemField_Erase(char*, Iter*);",
-   "void cBaseObjList_Remove(void*, Act*);",
-   "void cSystem_ActualScheduleDelete(Act*, float);",
+   "void cBaseObjList_Remove(void*, Act_001B2E90*);",
+   "void cSystem_ActualScheduleDelete(Act_001B2E90*, float);",
    "void NetFreeObject(int);",
    "void cBackpack_ClearOwnerIdAll(int);"
   ],
   "old": [],
   "new": [
-   "#if REGION_PAL",
+   "#if REGION_PAL || REGION_KOR",
    "extern unsigned char D_pal_0057D440;",
    "extern int D_005721A8;",
    "extern int D_pal_00490F54[];",
    "int NetGetPeerToPeerHostClientIndex(int, int*);",
-   "int cDME_GetTime(int);",
    "#endif"
   ],
   "after": [
    "}",
-   "static inline bool IsOn(Act* a)",
+   "static inline bool IsOn(Act_001B2E90* a)",
    "{",
    "    bool on = 0;",
    "    if (a->p58 && a->p58->IsOn()) on = 1;",
@@ -35023,7 +35022,7 @@
   ],
   "after_new": [
    "}",
-   "static inline bool IsOn(Act* a)",
+   "static inline bool IsOn(Act_001B2E90* a)",
    "{",
    "    bool on = 0;",
    "    if (a->p58 && a->p58->IsOn()) on = 1;",
@@ -35031,10 +35030,9 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_35.c",
-  "line": 375,
+  "file": "src/SFOGame/Source/human_13.c",
+  "line": 1687,
   "before": [
-   "extern \"C\" bool cHuman_CheckForDisconnectedNetworkedPlayer(Act* a)",
    "{",
    "    bool ret = 0;",
    "    int idx;",
@@ -35116,8 +35114,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_35.c",
-  "line": 466,
+  "file": "src/SFOGame/Source/human_13.c",
+  "line": 1795,
   "before": [
    "            {",
    "                unsigned char mp = Mp();",
@@ -35134,22 +35132,22 @@
    "    }",
    "    return ret;",
    "}",
-   "static inline void merge_flush_func_001B2E90(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001B2E90 */"
+   "} /* merge_units */",
+   "#define cHuman_CheckForDisconnectedNetworkedPlayer mu_func_001B2E90::cHuman_CheckForDisconnectedNetworkedPlayer /* merge_units */",
+   "#undef cHuman_CheckForDisconnectedNetworkedPlayer /* merge_units */"
   ],
   "after_new": [
    "    }",
    "    return ret;",
    "}",
-   "static inline void merge_flush_func_001B2E90(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_001B2E90 */"
+   "} /* merge_units */",
+   "#define cHuman_CheckForDisconnectedNetworkedPlayer mu_func_001B2E90::cHuman_CheckForDisconnectedNetworkedPlayer /* merge_units */",
+   "#undef cHuman_CheckForDisconnectedNetworkedPlayer /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_4.c",
-  "line": 142,
+  "file": "src/SFOGame/Source/human_2.c",
+  "line": 1661,
   "before": [
    "extern int BodyPenetrationResistance;",
    "extern int HeadPenetrationResistance;",
@@ -35170,21 +35168,21 @@
    "extern char g_LosCheckService[], D_004EF0B0[], D_004EF250[], D_004EF730[], D_004EFF50[], D_004F0290[], D_004F05D0[], D_004F0910[];",
    "extern char g_ScriptAIUnconsciousMsgKey[], g_Game[], g_LosRequestMsgClass[], g_ActorActionMsgClass[];",
    "extern int g_MsgLibDamageRequestKey;",
-   "void cMessage_ctor_cMessageNameR(void*, void*);",
-   ""
+   "#if 0 /* merge_units */",
+   "void cMessage_ctor_cMessageNameR(void*, void*);"
   ],
   "after_new": [
    "extern char D_004D9180[], D_004DAE30[], D_004DCC30[], D_004DCD70[], D_004E01E0[], D_004E0840[], D_004E08A0[];",
    "extern char g_LosCheckService[], D_004EF0B0[], D_004EF250[], D_004EF730[], D_004EFF50[], D_004F0290[], D_004F05D0[], D_004F0910[];",
    "extern char g_ScriptAIUnconsciousMsgKey[], g_Game[], g_LosRequestMsgClass[], g_ActorActionMsgClass[];",
    "extern int g_MsgLibDamageRequestKey;",
-   "void cMessage_ctor_cMessageNameR(void*, void*);",
-   ""
+   "#if 0 /* merge_units */",
+   "void cMessage_ctor_cMessageNameR(void*, void*);"
   ]
  },
  {
-  "file": "src/SFOGame/Source/human_4.c",
-  "line": 276,
+  "file": "src/SFOGame/Source/human_2.c",
+  "line": 1824,
   "before": [
    "            if (type != 9) self->armorHP = 0;",
    "        } else {",

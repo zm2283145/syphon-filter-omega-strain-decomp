@@ -1,5 +1,5 @@
 /*
- * SFOGame/Source/humanCollision: 54 files, 001E5070-001E9600
+ * SFOGame/Source/humanCollision: 59 files, 001E5070-001EA140
  * One translation unit merged from per-function files by tools/merge_units.py
  * (docs/merge_units.md); each `merge_units: begin` block is one original file.
  */
@@ -115,6 +115,7 @@ namespace mu_func_001E5120 { extern "C" char** std_vector_imp_cTreeNode_cSkaAnim
 
 
 
+
 #if 0 /* merge_units */
 char** std_vector_imp_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_1_end(int* v);
 #endif /* merge_units */
@@ -124,12 +125,14 @@ namespace mu_func_001E5120 { extern "C" char** std_vector_imp_cTreeNode_cSkaAnim
 
 
 
+
 #if 0 /* merge_units */
 void std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_pointer2iterator(It_1E5120* out, int* v, char*** p);
 #endif /* merge_units */
 void std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_pointer2iterator(Iter* out, void* self, Iter* src); /* merge_units */
 namespace mu_func_001E5120 { extern "C" void std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_pointer2iterator(It_1E5120* out, int* v, char*** p); } /* merge_units */
 #define std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_pointer2iterator mu_func_001E5120::std_vector_cTreeNode_cSkaAnimAnchor_TreeNodeDataPtr_pointer2iterator /* merge_units */
+
 
 
 
@@ -488,6 +491,7 @@ extern void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(void* r);
 
 
 
+
 extern void* cSkaAnimAnchor_TreeNode_UpdateSkeletonTarget(void* r);
 void* cSkaAnimAnchor_GetSkeletonTargetTransform(void* r) { extern void* cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(void* r); /* merge_units */
     if (cTreeNode_cSkaAnimAnchor_TreeNodeData_Parent_void(r) != 0) {
@@ -809,6 +813,7 @@ namespace mu_func_001E5A10 { extern "C" void* RootCollection_FindByKey(void* col
 #define RootCollection_FindByKey mu_func_001E5A10::RootCollection_FindByKey /* merge_units */
 
 
+
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* root);
 void* cQuatVec_Translation(void* xf);
 void cMessage_ctor_cMessageNameR(cGameEventMsg* m, void* name);
@@ -818,6 +823,7 @@ void QueueMessage_cMessageR_cSystemP_int(cGameEventMsg* m, void* target, int imm
 void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 namespace mu_func_001E5A10 { extern "C" void QueueMessage_cMessageR_cSystemP_int(cGameEventMsg* m, void* target, int immediate); } /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int mu_func_001E5A10::QueueMessage_cMessageR_cSystemP_int /* merge_units */
+
 
 void* cMessage_dtor(void* m, short flags);
 void cHumanCollisionRoutine_HandleAnyLethalCollisions(Actor* self, void* target, Contact* c);
@@ -1009,6 +1015,7 @@ int cWaterFx_RemoveBody(int, int); /* merge_units */
 namespace mu_func_001E5CF0 { extern "C" void cWaterFx_RemoveBody(int, O_5CF0*); } /* merge_units */
 #define cWaterFx_RemoveBody mu_func_001E5CF0::cWaterFx_RemoveBody /* merge_units */
 
+
 void cWaterFx_ChangeWaterHeight(float, int, O_5CF0*);
 }
 extern float g_NegFltMax;
@@ -1018,6 +1025,7 @@ extern int g_HumanActorClassKey;
 #endif /* merge_units */
 extern char g_HumanActorClassKey []; /* merge_units */
 #define g_HumanActorClassKey (*(int*)&g_HumanActorClassKey) /* merge_units */
+
 
 static inline unsigned char C54(O_5CF0* o) { unsigned char r = 0; Ctl5CF0* c = o->ctl; if (c && c->Check54()) r = 1; return r; }
 #pragma opt_common_subs off
@@ -1078,10 +1086,12 @@ void cCollisionFace_Set_cCollisionModelFaceLocatorR(); /* merge_units */
 
 
 
+
 #if 0 /* merge_units */
 void cVector_opAssign(void*, void*);
 #endif /* merge_units */
 void* cVector_opAssign(void*, void*); /* merge_units */
+
 
 void cCollisionModel_FaceProperties_opAssign(void*, void*);
 void cCollisionModel_FaceLocator_opAssign(void*, void*);
@@ -1148,6 +1158,7 @@ extern void cCollisionFace_SetWithoutCalculatingNormal(void* out, unsigned char*
 extern void cCollisionFace_CalculateUnitNormal(void* out);
 #endif /* merge_units */
 void cCollisionFace_CalculateUnitNormal(); /* merge_units */
+
 
 
 
@@ -1294,12 +1305,14 @@ extern "C" void* cQuatVec_ctor_cQuatVecR(void*, void*); /* merge_units */
 namespace mu_func_001E6300 { extern "C" PlcC* cQuatVec_ctor_cQuatVecR(PlcC*, const PlcC*); } /* merge_units */
 #define cQuatVec_ctor_cQuatVecR mu_func_001E6300::cQuatVec_ctor_cQuatVecR /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" PlcC* cQuatVec_Transform(PlcC*, const PlcC*);
 #endif /* merge_units */
 extern "C" void* cQuatVec_Transform(void*, void*); /* merge_units */
 namespace mu_func_001E6300 { extern "C" PlcC* cQuatVec_Transform(PlcC*, const PlcC*); } /* merge_units */
 #define cQuatVec_Transform mu_func_001E6300::cQuatVec_Transform /* merge_units */
+
 
 struct PlcC {
     V4C rot; V4C pos;
@@ -1334,6 +1347,7 @@ RootC* RootCollection_FindByKey(void*, void*);
 #endif /* merge_units */
 namespace mu_func_001E6300 { extern "C" RootC* RootCollection_FindByKey(void*, void*); } /* merge_units */
 #define RootCollection_FindByKey mu_func_001E6300::RootCollection_FindByKey /* merge_units */
+
 
 
 void cMatrix_Copy_InvertRotTrans(MtxC*, MtxC*);
@@ -1552,11 +1566,13 @@ extern "C" PlcC_001E7110* cQuatVec_ctor_cQuatVecR(PlcC_001E7110*, const PlcC_001
 namespace mu_func_001E7110 { extern "C" PlcC_001E7110* cQuatVec_ctor_cQuatVecR(PlcC_001E7110*, const PlcC_001E7110*); } /* merge_units */
 #define cQuatVec_ctor_cQuatVecR mu_func_001E7110::cQuatVec_ctor_cQuatVecR /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" PlcC_001E7110* cQuatVec_Transform(PlcC_001E7110*, const PlcC_001E7110*);
 #endif /* merge_units */
 namespace mu_func_001E7110 { extern "C" PlcC_001E7110* cQuatVec_Transform(PlcC_001E7110*, const PlcC_001E7110*); } /* merge_units */
 #define cQuatVec_Transform mu_func_001E7110::cQuatVec_Transform /* merge_units */
+
 
 extern "C" PlcC_001E7110* cQuatVec_InvertAssumingUnitQuat(PlcC_001E7110*);
 #if 0 /* merge_units */
@@ -1566,11 +1582,13 @@ extern "C" void* cQuatVec_Rotation(void*); /* merge_units */
 namespace mu_func_001E7110 { extern "C" const V_001E7110* cQuatVec_Rotation(const PlcC_001E7110*); } /* merge_units */
 #define cQuatVec_Rotation mu_func_001E7110::cQuatVec_Rotation /* merge_units */
 
+
 #if 0 /* merge_units */
 extern "C" const V_001E7110* cQuatVec_Translation(const PlcC_001E7110*);
 #endif /* merge_units */
 namespace mu_func_001E7110 { extern "C" const V_001E7110* cQuatVec_Translation(const PlcC_001E7110*); } /* merge_units */
 #define cQuatVec_Translation mu_func_001E7110::cQuatVec_Translation /* merge_units */
+
 
 extern "C" PlcC_001E7110* cQuatVec_Rotate(PlcC_001E7110*, const V_001E7110*);
 extern "C" PlcC_001E7110* cQuatVec_Translate(PlcC_001E7110*, const V_001E7110*);
@@ -1621,11 +1639,13 @@ AnchorC* RootCollection_FindByKey(void*, void*);
 namespace mu_func_001E7110 { extern "C" AnchorC* RootCollection_FindByKey(void*, void*); } /* merge_units */
 #define RootCollection_FindByKey mu_func_001E7110::RootCollection_FindByKey /* merge_units */
 
+
 #if 0 /* merge_units */
 PlcC_001E7110* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(AnchorC*);
 #endif /* merge_units */
 namespace mu_func_001E7110 { extern "C" PlcC_001E7110* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(AnchorC*); } /* merge_units */
 #define cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace mu_func_001E7110::cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */
+
 
 void cSkaAnimAnchor_TreeNode_SetTransformRotation_WorldSpace(AnchorC*, const V_001E7110*);
 void cSkaAnimAnchor_TreeNode_SetTransform_WorldSpace(AnchorC*, const PlcC_001E7110*);
@@ -2035,6 +2055,7 @@ void* cVector_ctor_cVectorR(void*, void*); /* merge_units */
 namespace mu_func_001E7F40 { extern "C" cVector* cVector_ctor_cVectorR(cVector* d, const cVector* s); } /* merge_units */
 #define cVector_ctor_cVectorR mu_func_001E7F40::cVector_ctor_cVectorR /* merge_units */
 
+
 #if 0 /* merge_units */
 void cVector_WSet1(cVector* v);
 #endif /* merge_units */
@@ -2042,12 +2063,14 @@ void cVector_WSet1(void*); /* merge_units */
 namespace mu_func_001E7F40 { extern "C" void cVector_WSet1(cVector* v); } /* merge_units */
 #define cVector_WSet1 mu_func_001E7F40::cVector_WSet1 /* merge_units */
 
+
 #if 0 /* merge_units */
 void cBox_Empty(cBox* b);
 #endif /* merge_units */
 void cBox_Empty(void*); /* merge_units */
 namespace mu_func_001E7F40 { extern "C" void cBox_Empty(cBox* b); } /* merge_units */
 #define cBox_Empty mu_func_001E7F40::cBox_Empty /* merge_units */
+
 
 cVector cVector_GetTransformed(const cVector* v, const cMatrix* m);
 #if 0 /* merge_units */
@@ -2057,6 +2080,7 @@ void* cVector_Transform_cMatrixR(void*, void*); /* merge_units */
 namespace mu_func_001E7F40 { extern "C" cVector* cVector_Transform_cMatrixR(cVector* v, const cMatrix* m); } /* merge_units */
 #define cVector_Transform_cMatrixR mu_func_001E7F40::cVector_Transform_cMatrixR /* merge_units */
 
+
 #if 0 /* merge_units */
 cVector* cVector_ctor_float_float_float_float(cVector* o, float x, float y, float z, float w);
 #endif /* merge_units */
@@ -2064,12 +2088,14 @@ void* cVector_ctor_float_float_float_float(void*, float, float, float, float); /
 namespace mu_func_001E7F40 { extern "C" cVector* cVector_ctor_float_float_float_float(cVector* o, float x, float y, float z, float w); } /* merge_units */
 #define cVector_ctor_float_float_float_float mu_func_001E7F40::cVector_ctor_float_float_float_float /* merge_units */
 
+
 #if 0 /* merge_units */
 void cBox_Include(cBox* b, const cVector* v);
 #endif /* merge_units */
 void cBox_Include(void*, void*); /* merge_units */
 namespace mu_func_001E7F40 { extern "C" void cBox_Include(cBox* b, const cVector* v); } /* merge_units */
 #define cBox_Include mu_func_001E7F40::cBox_Include /* merge_units */
+
 
 }
 static inline void TB0(cBox* b, const cMatrix* m)
@@ -2163,6 +2189,7 @@ extern void* g_HumanActorClassKey;
 #endif /* merge_units */
 #define g_HumanActorClassKey (*(void **)&g_HumanActorClassKey) /* merge_units */
 
+
 extern char g_NpcThinkList[];
 extern char g_Game[];
 extern char D_004EE5C0[];
@@ -2174,6 +2201,7 @@ void QueueMessage_cMessageR_cSystemP_int(cMessage*, cSystem*, int);
 #endif /* merge_units */
 namespace mu_func_001E7F40 { extern "C" void QueueMessage_cMessageR_cSystemP_int(cMessage*, cSystem*, int); } /* merge_units */
 #define QueueMessage_cMessageR_cSystemP_int mu_func_001E7F40::QueueMessage_cMessageR_cSystemP_int /* merge_units */
+
 
 void* cMessage_dtor(void*, short);
 cSKM_GOBJ* cNetObj_GetPlayer(int);
@@ -2187,6 +2215,7 @@ class cSKM_GOBJ_001E8760; /* merge_units */
 unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithHuman(cHumanCollisionRoutine_001E8760* self, cVector_001E8760& detector_NewPosition, const cBox_001E8760& detector_Box_WorldSpace, cSKM_GOBJ_001E8760& detectee_Gobj, float scale); /* merge_units */
 namespace mu_func_001E7F40 { extern "C" unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithHuman(cHumanCollisionRoutine* self, cVector& pos, const cBox& box, cSKM_GOBJ& g, float scale); } /* merge_units */
 #define cHumanCollisionRoutine_DetectForAndHandleCollisionWithHuman mu_func_001E7F40::cHumanCollisionRoutine_DetectForAndHandleCollisionWithHuman /* merge_units */
+
 
 }
 
@@ -2353,11 +2382,13 @@ cVector_001E8760* cVector_ctor_cVectorR(cVector_001E8760* d, const cVector_001E8
 namespace mu_func_001E8760 { extern "C" cVector_001E8760* cVector_ctor_cVectorR(cVector_001E8760* d, const cVector_001E8760* s); } /* merge_units */
 #define cVector_ctor_cVectorR mu_func_001E8760::cVector_ctor_cVectorR /* merge_units */
 
+
 #if 0 /* merge_units */
 void cVector_WSet1(cVector_001E8760* v);
 #endif /* merge_units */
 namespace mu_func_001E8760 { extern "C" void cVector_WSet1(cVector_001E8760* v); } /* merge_units */
 #define cVector_WSet1 mu_func_001E8760::cVector_WSet1 /* merge_units */
+
 
 #if 0 /* merge_units */
 void cBox_Empty(cBox_001E8760* b);
@@ -2365,11 +2396,13 @@ void cBox_Empty(cBox_001E8760* b);
 namespace mu_func_001E8760 { extern "C" void cBox_Empty(cBox_001E8760* b); } /* merge_units */
 #define cBox_Empty mu_func_001E8760::cBox_Empty /* merge_units */
 
+
 #if 0 /* merge_units */
 cVector_001E8760 cVector_GetTransformed(const cVector_001E8760* v, const cMatrix* m);
 #endif /* merge_units */
 namespace mu_func_001E8760 { extern "C" cVector_001E8760 cVector_GetTransformed(const cVector_001E8760* v, const cMatrix* m); } /* merge_units */
 #define cVector_GetTransformed mu_func_001E8760::cVector_GetTransformed /* merge_units */
+
 
 #if 0 /* merge_units */
 cVector_001E8760* cVector_Transform_cMatrixR(cVector_001E8760* v, const cMatrix* m);
@@ -2377,17 +2410,20 @@ cVector_001E8760* cVector_Transform_cMatrixR(cVector_001E8760* v, const cMatrix*
 namespace mu_func_001E8760 { extern "C" cVector_001E8760* cVector_Transform_cMatrixR(cVector_001E8760* v, const cMatrix* m); } /* merge_units */
 #define cVector_Transform_cMatrixR mu_func_001E8760::cVector_Transform_cMatrixR /* merge_units */
 
+
 #if 0 /* merge_units */
 cVector_001E8760* cVector_ctor_float_float_float_float(cVector_001E8760* o, float x, float y, float z, float w);
 #endif /* merge_units */
 namespace mu_func_001E8760 { extern "C" cVector_001E8760* cVector_ctor_float_float_float_float(cVector_001E8760* o, float x, float y, float z, float w); } /* merge_units */
 #define cVector_ctor_float_float_float_float mu_func_001E8760::cVector_ctor_float_float_float_float /* merge_units */
 
+
 #if 0 /* merge_units */
 void cBox_Include(cBox_001E8760* b, const cVector_001E8760* v);
 #endif /* merge_units */
 namespace mu_func_001E8760 { extern "C" void cBox_Include(cBox_001E8760* b, const cVector_001E8760* v); } /* merge_units */
 #define cBox_Include mu_func_001E8760::cBox_Include /* merge_units */
+
 
 }
 
@@ -2419,6 +2455,7 @@ struct RNode; /* merge_units */
 extern "C" unsigned char cTreeNode_cSkaSystemPtr_IsAttached(RNode* n, RNode* t); /* merge_units */
 namespace mu_func_001E8760 { extern "C" unsigned char cTreeNode_cSkaSystemPtr_IsAttached(const cTreeNode* a, const cTreeNode* b); } /* merge_units */
 #define cTreeNode_cSkaSystemPtr_IsAttached mu_func_001E8760::cTreeNode_cSkaSystemPtr_IsAttached /* merge_units */
+
 
 
 struct cTreeNode { char pad[4]; unsigned char IsAttached(const cTreeNode& o) const { return cTreeNode_cSkaSystemPtr_IsAttached(this, &o); } };
@@ -2559,6 +2596,7 @@ int cTreeNode_cSkaSystemPtr_HasChildren(Node* n); /* merge_units */
 namespace mu_func_001E8CA0 { extern "C" int cTreeNode_cSkaSystemPtr_HasChildren(RNode* n); } /* merge_units */
 #define cTreeNode_cSkaSystemPtr_HasChildren mu_func_001E8CA0::cTreeNode_cSkaSystemPtr_HasChildren /* merge_units */
 
+
 extern unsigned char cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(RNode* n, RNode* t);
 #if 0 /* merge_units */
 extern int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq(RIt* a, RIt* b);
@@ -2567,12 +2605,14 @@ int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq(Word* a, Word* b); /* m
 namespace mu_func_001E8CA0 { extern "C" int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq(RIt* a, RIt* b); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq mu_func_001E8CA0::cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opEq /* merge_units */
 
+
 #if 0 /* merge_units */
 extern RIt* std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaSystemPtrPtrPtr_opInc(RIt* it);
 #endif /* merge_units */
 Iter* std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaSystemPtrPtrPtr_opInc(Iter* it); /* merge_units */
 namespace mu_func_001E8CA0 { extern "C" RIt* std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaSystemPtrPtrPtr_opInc(RIt* it); } /* merge_units */
 #define std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaSystemPtrPtrPtr_opInc mu_func_001E8CA0::std_wrap_iterator_vector_cTreeNodePtr_cTreeNode_cSkaSystemPtrPtrPtr_opInc /* merge_units */
+
 
 #if 0 /* merge_units */
 extern RIt std_vector_cTreeNode_cSkaSystemPtrPtr_end(RVec* v);
@@ -2581,12 +2621,14 @@ void std_vector_cTreeNode_cSkaSystemPtrPtr_end(Iter* out, PtrVec* v); /* merge_u
 namespace mu_func_001E8CA0 { extern "C" RIt std_vector_cTreeNode_cSkaSystemPtrPtr_end(RVec* v); } /* merge_units */
 #define std_vector_cTreeNode_cSkaSystemPtrPtr_end mu_func_001E8CA0::std_vector_cTreeNode_cSkaSystemPtrPtr_end /* merge_units */
 
+
 #if 0 /* merge_units */
 extern RIt* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor(RIt* dst, const RIt& src);
 #endif /* merge_units */
 Word* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor(Word* dst, Word* src); /* merge_units */
 namespace mu_func_001E8CA0 { extern "C" RIt* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor(RIt* dst, const RIt& src); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor mu_func_001E8CA0::cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_ctor /* merge_units */
+
 
 #if 0 /* merge_units */
 extern RIt std_vector_cTreeNode_cSkaSystemPtrPtr_begin(RVec* v);
@@ -2595,12 +2637,14 @@ void std_vector_cTreeNode_cSkaSystemPtrPtr_begin(Iter* out, PtrVec* v); /* merge
 namespace mu_func_001E8CA0 { extern "C" RIt std_vector_cTreeNode_cSkaSystemPtrPtr_begin(RVec* v); } /* merge_units */
 #define std_vector_cTreeNode_cSkaSystemPtrPtr_begin mu_func_001E8CA0::std_vector_cTreeNode_cSkaSystemPtrPtr_begin /* merge_units */
 
+
 #if 0 /* merge_units */
 extern int cArray_cTreeNode_cSkaSystemPtrPtr_Empty(RVec* v);
 #endif /* merge_units */
 int cArray_cTreeNode_cSkaSystemPtrPtr_Empty(int* self); /* merge_units */
 namespace mu_func_001E8CA0 { extern "C" int cArray_cTreeNode_cSkaSystemPtrPtr_Empty(RVec* v); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_Empty mu_func_001E8CA0::cArray_cTreeNode_cSkaSystemPtrPtr_Empty /* merge_units */
+
 
 static inline bool NotEmpty(RVec* v) { return !cArray_cTreeNode_cSkaSystemPtrPtr_Empty(v); }
 #if 0 /* merge_units */
@@ -2610,12 +2654,14 @@ int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(Iter* a, Iter* b); /* m
 namespace mu_func_001E8CA0 { extern "C" int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(RIt* a, RIt* b); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe mu_func_001E8CA0::cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe /* merge_units */
 
+
 #if 0 /* merge_units */
 extern RIt* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(RIt* it);
 #endif /* merge_units */
 Iter* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(Iter* it); /* merge_units */
 namespace mu_func_001E8CA0 { extern "C" RIt* cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc(RIt* it); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc mu_func_001E8CA0::cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opInc /* merge_units */
+
 
 #if 0 /* merge_units */
 extern RNode** cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(RIt* w);
@@ -2624,6 +2670,7 @@ int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(Word* w); /* merge_uni
 namespace mu_func_001E8CA0 { extern "C" RNode** cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(RIt* w); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul mu_func_001E8CA0::cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2(RIt* out, RVec* v);
 #endif /* merge_units */
@@ -2631,12 +2678,14 @@ void cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2(Iter* out, PtrVec* v); /* merg
 namespace mu_func_001E8CA0 { extern "C" void cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2(RIt* out, RVec* v); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2 mu_func_001E8CA0::cArray_cTreeNode_cSkaSystemPtrPtr_End_void_2 /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(RIt* out, RVec* v);
 #endif /* merge_units */
 void cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(Iter* out, PtrVec* v); /* merge_units */
 namespace mu_func_001E8CA0 { extern "C" void cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(RIt* out, RVec* v); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2 mu_func_001E8CA0::cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2 /* merge_units */
+
 
 unsigned char cTreeNode_cSkaSystemPtr_IsAttached(RNode* n, RNode* t);
 }
@@ -2786,11 +2835,13 @@ namespace mu_func_001E9090 { extern "C" int cTreeNode_cSkaSystemPtr_HasChildren(
 
 
 
+
 #if 0 /* merge_units */
 extern int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(RIt* a, RIt* b);
 #endif /* merge_units */
 namespace mu_func_001E9090 { extern "C" int cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe(RIt* a, RIt* b); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe mu_func_001E9090::cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opNe /* merge_units */
+
 
 
 
@@ -2802,11 +2853,13 @@ namespace mu_func_001E9090 { extern "C" RIt* cArray_cTreeNode_cSkaSystemPtrPtr_C
 
 
 
+
 #if 0 /* merge_units */
 extern RNode** cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(RIt* w);
 #endif /* merge_units */
 namespace mu_func_001E9090 { extern "C" RNode** cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul(RIt* w); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul mu_func_001E9090::cArray_cTreeNode_cSkaSystemPtrPtr_ConstIterator_opMul /* merge_units */
+
 
 
 
@@ -2818,11 +2871,13 @@ namespace mu_func_001E9090 { extern "C" void cArray_cTreeNode_cSkaSystemPtrPtr_E
 
 
 
+
 #if 0 /* merge_units */
 extern void cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(RIt* out, RVec* v);
 #endif /* merge_units */
 namespace mu_func_001E9090 { extern "C" void cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2(RIt* out, RVec* v); } /* merge_units */
 #define cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2 mu_func_001E9090::cArray_cTreeNode_cSkaSystemPtrPtr_Begin_void_2 /* merge_units */
+
 
 
 
@@ -2834,6 +2889,7 @@ namespace mu_func_001E9090 { extern "C" RNode** std_vector_imp_cTreeNode_cSkaSys
 #define std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2 mu_func_001E9090::std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_end_void_2 /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern void std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2(RIt* out, RVec* self, RIt* src);
 #endif /* merge_units */
@@ -2842,12 +2898,14 @@ namespace mu_func_001E9090 { extern "C" void std_vector_cTreeNode_cSkaSystemPtrP
 #define std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2 mu_func_001E9090::std_vector_cTreeNode_cSkaSystemPtrPtr_pointer2iterator_cTreeNodePPR_2 /* merge_units */
 
 
+
 #if 0 /* merge_units */
 extern RNode** std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2(RVec* v);
 #endif /* merge_units */
 int* std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2(PtrVec* v); /* merge_units */
 namespace mu_func_001E9090 { extern "C" RNode** std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2(RVec* v); } /* merge_units */
 #define std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2 mu_func_001E9090::std_vector_imp_cTreeNode_cSkaSystemPtrPtr_1_begin_void_2 /* merge_units */
+
 
 
 unsigned char cTreeNode_cSkaSystemPtr_IsAttached_SearchDown(RNode* n, RNode* t);
@@ -3093,6 +3151,7 @@ void* RootCollection_FindByKey(void* list, void* name);
 namespace mu_func_001E9380 { extern "C" void* RootCollection_FindByKey(void* list, void* name); } /* merge_units */
 #define RootCollection_FindByKey mu_func_001E9380::RootCollection_FindByKey /* merge_units */
 
+
 void* cSkaAnimAnchor_GetSkeletonTargetTransform(void* a);
 #if 0 /* merge_units */
 VC* cQuatVec_Rotation(void* t);
@@ -3100,11 +3159,13 @@ VC* cQuatVec_Rotation(void* t);
 namespace mu_func_001E9380 { extern "C" VC* cQuatVec_Rotation(void* t); } /* merge_units */
 #define cQuatVec_Rotation mu_func_001E9380::cQuatVec_Rotation /* merge_units */
 
+
 #if 0 /* merge_units */
 VC* cQuatVec_Translation(void* t);
 #endif /* merge_units */
 namespace mu_func_001E9380 { extern "C" VC* cQuatVec_Translation(void* t); } /* merge_units */
 #define cQuatVec_Translation mu_func_001E9380::cQuatVec_Translation /* merge_units */
+
 
 Mtx* cMatrix_ctor_cQuaternionR(Mtx* m, VC* q);
 void cMatrix_Set_cMatrixR_cVectorR(Mtx* m, Mtx* r, VC* t);
@@ -3115,6 +3176,7 @@ VC* cVector_ctor_cVectorR(VC* d, VC* s);
 namespace mu_func_001E9380 { extern "C" VC* cVector_ctor_cVectorR(VC* d, VC* s); } /* merge_units */
 #define cVector_ctor_cVectorR mu_func_001E9380::cVector_ctor_cVectorR /* merge_units */
 
+
 #if 0 /* merge_units */
 void cPointMass_Teleport(void* pm, VC* v);
 #endif /* merge_units */
@@ -3123,6 +3185,7 @@ void cPointMass_Teleport(PS* s, V4* t); /* merge_units */
 namespace mu_func_001E9380 { extern "C" void cPointMass_Teleport(void* pm, VC* v); } /* merge_units */
 #define cPointMass_Teleport mu_func_001E9380::cPointMass_Teleport /* merge_units */
 
+
 #if 0 /* merge_units */
 void cPointMass_ClearPhysics(void* pm);
 #endif /* merge_units */
@@ -3130,6 +3193,7 @@ struct P_9600; /* merge_units */
 void cPointMass_ClearPhysics(P_9600* p); /* merge_units */
 namespace mu_func_001E9380 { extern "C" void cPointMass_ClearPhysics(void* pm); } /* merge_units */
 #define cPointMass_ClearPhysics mu_func_001E9380::cPointMass_ClearPhysics /* merge_units */
+
 
 void cHumanCollisionRoutine_InitializePosition(HCR* self);
 }
@@ -3250,14 +3314,17 @@ extern int D_004A03C8;
 extern char D_004A03C8 []; /* merge_units */
 #define D_004A03C8 (*(int*)&D_004A03C8) /* merge_units */
 
+
 #if 0 /* merge_units */
 extern void* RootCollection_FindByKey(void* coll, void* key);
 #endif /* merge_units */
+
 
 extern void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);
 #if 0 /* merge_units */
 extern float* cQuatVec_Translation(void* p);
 #endif /* merge_units */
+
 
 float cHumanCollisionRoutine_GetWaterDepth(B5aObj* o) { extern void* RootCollection_FindByKey(void* coll, void* key); extern float* cQuatVec_Translation(void* p); /* merge_units */
     float r;
@@ -3292,6 +3359,7 @@ namespace mu_func_001E9710 { extern "C" VC_001E9710* cVector_ctor_cVectorR(VC_00
 #define cVector_ctor_cVectorR mu_func_001E9710::cVector_ctor_cVectorR /* merge_units */
 
 
+
 struct VC_001E9710 {
     float x, y, z, w;
     VC_001E9710(const VC_001E9710& o) { cVector_ctor_cVectorR(this, &o); }
@@ -3311,11 +3379,13 @@ VC_001E9710 cVector_GetTransformed(VC_001E9710* v, Mtx* m);
 namespace mu_func_001E9710 { extern "C" VC_001E9710 cVector_GetTransformed(VC_001E9710* v, Mtx* m); } /* merge_units */
 #define cVector_GetTransformed mu_func_001E9710::cVector_GetTransformed /* merge_units */
 
+
 #if 0 /* merge_units */
 float cPlane_C(void*);
 #endif /* merge_units */
 namespace mu_func_001E9710 { extern "C" float cPlane_C(void*); } /* merge_units */
 #define cPlane_C mu_func_001E9710::cPlane_C /* merge_units */
+
 
 #if 0 /* merge_units */
 float Plane_HeightAt(void*, V_001E9710*);
@@ -3323,11 +3393,13 @@ float Plane_HeightAt(void*, V_001E9710*);
 namespace mu_func_001E9710 { extern "C" float Plane_HeightAt(void*, V_001E9710*); } /* merge_units */
 #define Plane_HeightAt mu_func_001E9710::Plane_HeightAt /* merge_units */
 
+
 #if 0 /* merge_units */
 V_001E9710* cVector_ctor_float_float_float_float(V_001E9710* o, float x, float y, float z, float w);
 #endif /* merge_units */
 namespace mu_func_001E9710 { extern "C" V_001E9710* cVector_ctor_float_float_float_float(V_001E9710* o, float x, float y, float z, float w); } /* merge_units */
 #define cVector_ctor_float_float_float_float mu_func_001E9710::cVector_ctor_float_float_float_float /* merge_units */
+
 
 }
 static inline V_001E9710 Unit_001E9710() { V_001E9710 l0; V_001E9710* q1 = &l0; asm { sqc2 vf0, 0x0(q1) } return l0; }
@@ -3457,13 +3529,21 @@ V_001E9980* cVector_opAssign(V_001E9980* d, const V_001E9980* s);
 namespace mu_func_001E9980 { extern "C" V_001E9980* cVector_opAssign(V_001E9980* d, const V_001E9980* s); } /* merge_units */
 #define cVector_opAssign mu_func_001E9980::cVector_opAssign /* merge_units */
 
+
 #if 0 /* merge_units */
 void cVector_WSet1(V_001E9980* v);
 #endif /* merge_units */
 namespace mu_func_001E9980 { extern "C" void cVector_WSet1(V_001E9980* v); } /* merge_units */
 #define cVector_WSet1 mu_func_001E9980::cVector_WSet1 /* merge_units */
 
+
+#if 0 /* merge_units */
 V_001E9980* cVector_WSet0(V_001E9980* v);
+#endif /* merge_units */
+Rec* cVector_WSet0(Rec* r); /* merge_units */
+namespace mu_func_001E9980 { extern "C" V_001E9980* cVector_WSet0(V_001E9980* v); } /* merge_units */
+#define cVector_WSet0 mu_func_001E9980::cVector_WSet0 /* merge_units */
+
 #if 0 /* merge_units */
 V_001E9980* cVector_ctor_cVectorR(V_001E9980* d, const V_001E9980* s);
 #endif /* merge_units */
@@ -3471,8 +3551,16 @@ namespace mu_func_001E9980 { extern "C" V_001E9980* cVector_ctor_cVectorR(V_001E
 #define cVector_ctor_cVectorR mu_func_001E9980::cVector_ctor_cVectorR /* merge_units */
 
 
+
 unsigned char cVector_IsZeroXYZ(const V_001E9980* v);
+#if 0 /* merge_units */
 V_001E9980 cVector_GetNormalized_floatR(const V_001E9980* v, float* len);
+#endif /* merge_units */
+struct V4_001EA150; /* merge_units */
+void cVector_GetNormalized_floatR(V4_001EA150* out, V4_001EA150* in, float* len); /* merge_units */
+namespace mu_func_001E9980 { extern "C" V_001E9980 cVector_GetNormalized_floatR(const V_001E9980* v, float* len); } /* merge_units */
+#define cVector_GetNormalized_floatR mu_func_001E9980::cVector_GetNormalized_floatR /* merge_units */
+
 }
 
 static inline V_001E9980 ImpulseToForce(V_001E9980 impulse, float timeStep) { const V_001E9980* pv = &impulse; return *pv * (1.0f / timeStep); }
@@ -3551,13 +3639,22 @@ void cHumanCollisionRoutine_InitializePosition(cHumanCollisionRoutine_001E9980*)
 namespace mu_func_001E9980 { extern "C" void cHumanCollisionRoutine_InitializePosition(cHumanCollisionRoutine_001E9980*); } /* merge_units */
 #define cHumanCollisionRoutine_InitializePosition mu_func_001E9980::cHumanCollisionRoutine_InitializePosition /* merge_units */
 
+
+#if 0 /* merge_units */
 void Physical_CopyModeRecord(void* d, const void* s);
+#endif /* merge_units */
+struct B1EA1B0; /* merge_units */
+B1EA1B0* Physical_CopyModeRecord(B1EA1B0* d, const B1EA1B0* s); /* merge_units */
+namespace mu_func_001E9980 { extern "C" void Physical_CopyModeRecord(void* d, const void* s); } /* merge_units */
+#define Physical_CopyModeRecord mu_func_001E9980::Physical_CopyModeRecord /* merge_units */
+
 void cHumanCollisionRoutine_UpdateClimbingEdge(cHumanCollisionRoutine_001E9980*, cSystem&, const cArray&);
 #if 0 /* merge_units */
 void cHumanCollisionRoutine_Transport_StartOfFrameUpdate(cHumanCollisionRoutine_001E9980*, V_001E9980*, V_001E9980*, cQuatVec*, float);
 #endif /* merge_units */
 namespace mu_func_001E9980 { extern "C" void cHumanCollisionRoutine_Transport_StartOfFrameUpdate(cHumanCollisionRoutine_001E9980*, V_001E9980*, V_001E9980*, cQuatVec*, float); } /* merge_units */
 #define cHumanCollisionRoutine_Transport_StartOfFrameUpdate mu_func_001E9980::cHumanCollisionRoutine_Transport_StartOfFrameUpdate /* merge_units */
+
 
 void ActorPhys_RunResponse(cHumanCollisionRoutine_001E9980*, cSystem&, float, float, const cArray&, const V_001E9980*, const V_001E9980*);
 #if 0 /* merge_units */
@@ -3566,11 +3663,13 @@ void cHumanCollisionRoutine_Transport_EndOfFrameUpdate(cHumanCollisionRoutine_00
 namespace mu_func_001E9980 { extern "C" void cHumanCollisionRoutine_Transport_EndOfFrameUpdate(cHumanCollisionRoutine_001E9980*); } /* merge_units */
 #define cHumanCollisionRoutine_Transport_EndOfFrameUpdate mu_func_001E9980::cHumanCollisionRoutine_Transport_EndOfFrameUpdate /* merge_units */
 
+
 #if 0 /* merge_units */
 void* RootCollection_FindByKey(void*, void*);
 #endif /* merge_units */
 namespace mu_func_001E9980 { extern "C" void* RootCollection_FindByKey(void*, void*); } /* merge_units */
 #define RootCollection_FindByKey mu_func_001E9980::RootCollection_FindByKey /* merge_units */
+
 
 
 V_001E9980* Physical_GetPositionPtr(cPointMass*);
@@ -3582,6 +3681,7 @@ void cHumanCollisionRoutine_HandleWaterCollisionIfDetected(cHumanCollisionRoutin
 #endif /* merge_units */
 namespace mu_func_001E9980 { extern "C" void cHumanCollisionRoutine_HandleWaterCollisionIfDetected(cHumanCollisionRoutine_001E9980*, float); } /* merge_units */
 #define cHumanCollisionRoutine_HandleWaterCollisionIfDetected mu_func_001E9980::cHumanCollisionRoutine_HandleWaterCollisionIfDetected /* merge_units */
+
 
 }
 struct cModeSwitch { int a, b; };
@@ -3676,8 +3776,11 @@ extern "C" void cHumanCollisionRoutine_NextFrame(cHumanCollisionRoutine_001E9980
 }
 #undef cVector_opAssign /* merge_units */
 #undef cVector_WSet1 /* merge_units */
+#undef cVector_WSet0 /* merge_units */
 #undef cVector_ctor_cVectorR /* merge_units */
+#undef cVector_GetNormalized_floatR /* merge_units */
 #undef cHumanCollisionRoutine_InitializePosition /* merge_units */
+#undef Physical_CopyModeRecord /* merge_units */
 #undef cHumanCollisionRoutine_Transport_StartOfFrameUpdate /* merge_units */
 #undef cHumanCollisionRoutine_Transport_EndOfFrameUpdate /* merge_units */
 #undef RootCollection_FindByKey /* merge_units */
@@ -3685,3 +3788,359 @@ extern "C" void cHumanCollisionRoutine_NextFrame(cHumanCollisionRoutine_001E9980
 static inline void merge_flush_func_001E9980(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001E9980 */
+
+/* merge_units: begin func_001EA140 */
+#pragma push /* merge_units */
+#include "region.h"
+
+Rec* cVector_WSet0(Rec* r) {
+    r->v = 0;
+    return r;
+}
+static inline void merge_flush_func_001EA140(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EA140 */
+
+/* merge_units: begin func_001EA150 */
+#pragma push /* merge_units */
+#pragma opt_common_subs off
+#pragma cplusplus on
+struct V4_001EA150 { float x, y, z, w; } __attribute__((aligned(16)));
+static inline V4_001EA150* NormXYZ_(V4_001EA150* v, float* len) {
+    int t;
+    asm {
+        lqc2 vf1, 0(v)
+        vmul.xyz vf2, vf1, vf1
+        vmulax.w ACC, vf0, vf2x
+        vmadday.w ACC, vf0, vf2y
+        vmaddz.w vf3, vf0, vf2z
+        vsqrt Q, vf3w
+        vwaitq
+        vaddq.x vf4, vf0, Q
+        vdiv Q, vf0w, vf4x
+        vwaitq
+        vmulq.xyz vf1, vf1, Q
+        sqc2 vf1, 0(v)
+        qmfc2.ni t, vf4
+    }
+    *(int*)len = t;
+    return v;
+}
+extern "C" void cVector_GetNormalized_floatR(V4_001EA150* out, V4_001EA150* in, float* len);
+void cVector_GetNormalized_floatR(V4_001EA150* out, V4_001EA150* in, float* len)
+{
+    V4_001EA150 t;
+    V4_001EA150* p = &t;
+    { V4_001EA150* d = &t; __int128 q; asm volatile { lq q, 0(in); sq q, 0(d) } }
+    __int128 tt = 0; /* dead: retail's paddub zero */
+    NormXYZ_(p, len);
+    { __int128 q; asm volatile { lq q, 0(p); sq q, 0(out) } }
+}
+static inline void merge_flush_func_001EA150(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EA150 */
+
+/* merge_units: begin func_001EA1B0 */
+#pragma push /* merge_units */
+typedef struct B1EA1B0 { int head; int bits[1]; } B1EA1B0;
+#pragma optimization_level 3
+B1EA1B0* Physical_CopyModeRecord(B1EA1B0* d, const B1EA1B0* s)
+{
+    int i;
+    d->head = s->head;
+    for (i = 0; i < 13; i++) {
+        int w = i / 32;
+        int b = i & 31;
+        if ((s->bits[w] >> b) & 1)
+            d->bits[w] |= 1 << b;
+        else
+            d->bits[w] &= ~(1 << b);
+    }
+    return d;
+}
+static inline void merge_flush_func_001EA1B0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EA1B0 */
+
+/* merge_units: begin func_001EA240 */
+#pragma push /* merge_units */
+#pragma cplusplus on
+#pragma inline_depth(8)
+/* cHumanCollisionRoutine_ConstructTestObjectForFirstPassCull: world-space box swept by the actor's collision
+ * cylinder this frame: radius (2, or 3 while carrying), height (8, larger
+ * when crouched/prone per the posture flags, 14 for type 9) and floor depth,
+ * grown by 1 unit, unioned with its copy moved by the frame's motion, then
+ * placed at the root's world position. */
+/* lq/sq: 128-bit quadword moves have no C equivalent (asm). */
+struct V_001EA240 {
+    float x, y, z, w;
+    V_001EA240() {}
+    V_001EA240(const V_001EA240& o) { V_001EA240* d = this; __int128 t; const V_001EA240* s = &o; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
+    V_001EA240& operator=(const V_001EA240& o) { void* d = this; __int128 q; const void* s = &o; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(s) : "memory"); return *this; }
+} __attribute__((aligned(16)));
+struct Box { V_001EA240 lo, hi; Box() {} Box& operator=(const Box& o) { const Box* s = &o; Box* d = this; __int128 a, b; __asm__ volatile("lq %0, 0x0(%2); lq %1, 0x10(%2); sq %0, 0x0(%3); sq %1, 0x10(%3)" : "=&r"(a), "=r"(b) : "r"(s), "r"(d) : "memory"); return *this; } };
+struct Owner_001EA240 { char pad[0xB0]; char coll[4]; };
+/* 9 per-posture state slots of 160 bytes; [1] deep, [3] prone, [4] swim */
+struct Slot { unsigned char on; char pad[159]; };
+struct Phys_001EA240 {
+    char pad0[0xC]; Owner_001EA240* owner; char pad10[0x20 - 0x10]; int type; char pad24[0x2F0 - 0x24];
+    V_001EA240 pos; V_001EA240 prev; char pad310[0x3D3 - 0x310]; unsigned char crouch;
+    char pad3D4[0x3E0 - 0x3D4]; Slot st[9];
+};
+extern "C" {
+extern float D_004A0358;
+extern float D_004A0400;
+extern float D_004A0408;
+#if 0 /* merge_units */
+void* RootCollection_FindByKey(void* coll, void* key);
+#endif /* merge_units */
+namespace mu_func_001EA240 { extern "C" void* RootCollection_FindByKey(void* coll, void* key); } /* merge_units */
+#define RootCollection_FindByKey mu_func_001EA240::RootCollection_FindByKey /* merge_units */
+
+void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void* r);
+#if 0 /* merge_units */
+V_001EA240* cQuatVec_Translation(void* p);
+#endif /* merge_units */
+namespace mu_func_001EA240 { extern "C" V_001EA240* cQuatVec_Translation(void* p); } /* merge_units */
+#define cQuatVec_Translation mu_func_001EA240::cQuatVec_Translation /* merge_units */
+
+void cBox_ctor_cBoxR(Box* d, Box* s);
+void cBox_opAddAssign(Box* a, Box* b);
+void cHumanCollisionRoutine_ConstructTestObjectForFirstPassCull(Phys_001EA240* self, Box* out);
+}
+static inline void AddXYZ(V_001EA240* a, const V_001EA240* b) { __asm__ volatile("lqc2 $vf1, 0x0(%0); lqc2 $vf2, 0x0(%1); vadd.xyz $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(a), "r"(b) : "memory"); }
+static inline void SubV_001EA240(V_001EA240* r, const V_001EA240* a, const V_001EA240* b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(r), "r"(a), "r"(b) : "memory"); }
+static inline void UnionInto(Box* o, Box* a, Box* b) { Box r; cBox_ctor_cBoxR(&r, a); cBox_opAddAssign(&r, b); cBox_ctor_cBoxR(o, &r); }
+static inline V_001EA240 operator-(const V_001EA240& a, const V_001EA240& b) { V_001EA240 r; SubV_001EA240(&r, &a, &b); return r; }
+
+void cHumanCollisionRoutine_ConstructTestObjectForFirstPassCull(Phys_001EA240* self, Box* out)
+{
+    float pad = 1.0f; float height = 8.0f; float floor = -3.5f; float radius = 2.0f;
+    int i;
+    if (self->st[4].on)
+        height = D_004A0408;
+    else if (self->st[3].on)
+        height = D_004A0400;
+    else if (self->crouch)
+        height += D_004A0358;
+    if (self->st[1].on)
+        floor = -8.0f;
+    if (self->type == 9) {
+        height = 14.0f;
+        floor = -8.0f;
+    }
+    for (i = 0; i < 9; i++) {
+        if (self->st[i].on) {
+            radius = 3.0f;
+            break;
+        }
+    }
+    {
+        V_001EA240 pos = *cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(self->owner->coll, D_004A03C8)));
+        V_001EA240 d = self->pos - self->prev;
+        V_001EA240 lo, hi;
+        lo.x = -radius - pad; lo.y = -radius - pad; lo.z = floor - pad; lo.w = 1.0f;
+        hi.x = radius + pad; hi.y = radius + pad; hi.z = height + pad; hi.w = 1.0f;
+        Box b0; b0.lo = lo; b0.hi = hi;
+        Box b1; b1.lo = b0.lo; b1.hi = b0.hi;
+        Box o2;
+        AddXYZ(&b1.lo, &d);
+        AddXYZ(&b1.hi, &d);
+        UnionInto(&o2, &b0, &b1);
+        { Box* p = &o2; *out = o2; } /* p: retail keeps a dead sp+112 address here */
+        AddXYZ(&out->lo, &pos);
+        AddXYZ(&out->hi, &pos);
+    }
+}
+#undef RootCollection_FindByKey /* merge_units */
+#undef cQuatVec_Translation /* merge_units */
+static inline void merge_flush_func_001EA240(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EA240 */
+
+/* merge_units: begin func_001EA4F0 */
+#pragma push /* merge_units */
+/*
+ * cHumanCollisionRoutine_InitLedgeSearchWorkSpace: builds the nine collision preset descriptors on the
+ * stack (candidate masks, height/distance/cosine ranges) and appends them to
+ * g_HumanColPresetMgr; the last append is expanded in place.
+ */
+#include "humanCollision_types.h"
+
+/* Preset descriptor built on the stack and appended to the manager. */
+typedef struct HumanColDesc {
+    signed char selector;           /* 0x00 */
+    signed char kind;               /* 0x01 */
+    char pad02[2];
+    int masks[4];                   /* 0x04 */
+    HumanColPresetCfg cfg;          /* 0x14 */
+    unsigned char descFlag;         /* 0x30 */
+} HumanColDesc;
+
+extern float Libc_Cosf(float);
+extern int* cBitArray_19_ctor_cBitArrayR(int* dst, int* src);
+extern int* cBitArray_5_ctor_cBitArrayR(int* dst, int* src);
+extern HumanColPresetCfg* cHumanCollisionRoutine_cLedgeSearchLimits_ctor(HumanColPresetCfg* dst, HumanColPresetCfg* src);
+extern HumanColPresetMgr* cHumanCollisionRoutine_cIntermediateLedgeSearchInfoList_opShl(HumanColPresetMgr* mgr, HumanColDesc* desc);
+extern HumanColPreset* cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_ctor_eLedgeSubtype_cBitArrayR_cBitArrayR_cBitArrayR_etc(HumanColPreset* p, int selector, int* mask0, int* mask1,
+                                                int* mask2, int* mask3, HumanColPresetCfg* cfg, int enabled);
+extern void cArray_FixedCapacity_cIntermediateLedgeSearchInfo_9_PushBackActual(HumanColPresetMgr* mgr, HumanColPreset* p);
+extern HumanColPreset* cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_dtor(HumanColPreset* self, short flag);
+extern HumanColPresetMgr* g_HumanColPresetMgr;
+
+static inline void Range_Set(float* r, float lo, float hi) {
+    r[0] = lo;
+    r[1] = hi;
+}
+
+#define Cfg_Init(c, a, b, d, e, angLo, angHi, en) \
+    ((c)->range0Min = (a), (c)->range0Max = (b), (c)->range1Min = (d), (c)->range1Max = (e), \
+     Range_Set(&(c)->range2Min, Libc_Cosf(angLo), Libc_Cosf(angHi)), (c)->enabled = (en))
+
+static inline void Desc_Tail(HumanColDesc* d, int* m2, int* m3, HumanColPresetCfg* cfg, int flag) {
+    cBitArray_5_ctor_cBitArrayR(&d->masks[2], m2);
+    cBitArray_5_ctor_cBitArrayR(&d->masks[3], m3);
+    cHumanCollisionRoutine_cLedgeSearchLimits_ctor(&d->cfg, cfg);
+    d->descFlag = flag;
+}
+
+static inline void Desc_Head(HumanColDesc* d, int kind, int sel, int* m0, int* m1) {
+    d->selector = sel;
+    d->kind = kind;
+    cBitArray_19_ctor_cBitArrayR(&d->masks[0], m0);
+    cBitArray_19_ctor_cBitArrayR(&d->masks[1], m1);
+}
+
+/* Korean: the upper angle of every range is -0.0f. */
+#define LEDGE_ANG_HI REGION_KSEL(0.0f, -0.0f)
+#if REGION_KOR
+#define LEDGE_Z0 (z = -0.0f)
+#define LEDGE_Z z
+#else
+#undef LEDGE_Z0 /* merge_units */
+#define LEDGE_Z0 -0.0f
+#undef LEDGE_Z /* merge_units */
+#define LEDGE_Z 0.0f
+#endif
+
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+void cHumanCollisionRoutine_InitLedgeSearchWorkSpace(void) {
+    int a0, a1, a2, a3;
+    int b0, b1, b2, b3;
+    int c0, c1, c2, c3;
+    int d0, d1, d2, d3;
+    int e0, e1, e2, e3;
+    int f0, f1, f2, f3;
+    int g0, g1, g2, g3;
+    int h0, h1, h2, h3;
+    int i0, i1, i2, i3;
+    HumanColPresetCfg ca;
+    HumanColDesc da;
+    HumanColPresetCfg cb;
+    HumanColDesc db;
+    HumanColPresetCfg cc;
+    HumanColDesc dc;
+    HumanColPresetCfg cd;
+    HumanColDesc dd;
+    HumanColPresetCfg ce;
+    HumanColDesc de;
+    HumanColPresetCfg cf;
+    HumanColDesc df;
+    HumanColPresetCfg cg;
+    HumanColDesc dg;
+    HumanColPresetCfg ch;
+    HumanColDesc dh;
+    HumanColPresetCfg ci;
+    HumanColDesc di;
+    HumanColPreset tmp;
+    HumanColPresetMgr* mgr;
+    int one;
+    float q;
+    float r;
+    HumanColDesc* p;
+#if REGION_KOR
+    float z;
+#endif
+
+    a0 = 0; a1 = 0; a2 = 0; a3 = 0;
+    Cfg_Init(&ca, -1.5f, 0.5f, LEDGE_Z0, 9.0f, 1.0471976f, LEDGE_Z, 1);
+    a3 |= 1; a1 |= 0x1000; a3 |= 8;
+    p = &da;
+    Desc_Head(&da, 0, 0, &a0, &a1);
+    Desc_Tail(p, &a2, &a3, &ca, 0);
+
+    b0 = 0; b1 = 0; b2 = 0; b3 = 0;
+    Cfg_Init(&cb, -1.5f, 0.5f, -0.25f, 9.0f, 1.4835298f, LEDGE_ANG_HI, one = 1);
+    b3 |= 1; b1 |= 0x1000; b3 |= 8;
+    p = &db;
+    Desc_Head(&db, one, one, &b0, &b1);
+    Desc_Tail(p, &b2, &b3, &cb, 0);
+
+    c0 = 0; c1 = 0; c2 = 0; c3 = 0;
+    Cfg_Init(&cc, 1.5f, 7.0f, LEDGE_Z0, 16.0f, 1.7453293f, LEDGE_Z, 0);
+    c3 |= 1; c1 |= 0x1000; c0 |= 0x10; c3 |= 8;
+    p = &dc;
+    Desc_Head(&dc, 3, 2, &c0, &c1);
+    Desc_Tail(p, &c2, &c3, &cc, 0);
+
+    d0 = 0; d1 = 0; d2 = 0; d3 = 0;
+    Cfg_Init(&cd, 7.0f, 0.25f + D_004A0400, LEDGE_Z0, 16.0f, 3.1503193378448486f, LEDGE_Z, 0);
+    d3 |= 1; d1 |= 0x1000; d3 |= 8;
+    p = &dd;
+    Desc_Head(&dd, 5, 3, &d0, &d1);
+    Desc_Tail(p, &d2, &d3, &cd, 0);
+
+    e0 = 0; e1 = 0; e2 = 0; e3 = 0;
+    q = 0.25f;
+    Cfg_Init(&ce, q + D_004A0400, q + D_004A0408, LEDGE_Z0, 16.0f, 3.1503193378448486f, LEDGE_Z, 0);
+    e3 |= 1; e1 |= 0x1000; e3 |= 8;
+    p = &de;
+    Desc_Head(&de, 6, 4, &e0, &e1);
+    Desc_Tail(p, &e2, &e3, &ce, 0);
+
+    f0 = 0; f1 = 0; f2 = 0; f3 = 0;
+    Cfg_Init(&cf, 2.5f, 5.0f, LEDGE_Z0, 25.0f, 1.4835298f, LEDGE_Z, 0);
+    f3 |= 1; f1 |= 0x1000; f3 |= 4; f3 |= 8;
+    p = &df;
+    Desc_Head(&df, 7, 5, &f0, &f1);
+    Desc_Tail(p, &f2, &f3, &cf, 1);
+
+    g0 = 0; g1 = 0; g2 = 0; g3 = 0;
+    Cfg_Init(&cg, 5.5f, r = 9.0f, -2.25f, r, 1.0471976f, LEDGE_ANG_HI, 0);
+    g1 |= 0x1000;
+    p = &dg;
+    Desc_Head(&dg, 8, 6, &g0, &g1);
+    Desc_Tail(p, &g2, &g3, &cg, 0);
+
+    h0 = 0; h1 = 0; h2 = 0; h3 = 0;
+    Cfg_Init(&ch, -3.4028235e38f, 0.5f, LEDGE_Z0, 25.0f, 3.1503193378448486f, LEDGE_Z, 1);
+    h3 |= 1; h3 |= 8; h1 |= 0x40000; h0 |= 0x1000;
+    p = &dh;
+    Desc_Head(&dh, 12, 7, &h0, &h1);
+    Desc_Tail(p, &h2, &h3, &ch, 0);
+
+    i0 = 0; i1 = 0; i2 = 0; i3 = 0;
+    Cfg_Init(&ci, 1.5f, 8.5f, LEDGE_Z0, 25.0f, 3.1503193378448486f, LEDGE_Z, 0);
+    i3 |= 1; i1 |= 0x40000; i0 |= 0x1000; i3 |= 8;
+    p = &di;
+    Desc_Head(&di, 12, 8, &i0, &i1);
+    Desc_Tail(p, &i2, &i3, &ci, 0);
+
+    mgr = cHumanCollisionRoutine_cIntermediateLedgeSearchInfoList_opShl(g_HumanColPresetMgr, &da);
+    mgr = cHumanCollisionRoutine_cIntermediateLedgeSearchInfoList_opShl(mgr, &db);
+    mgr = cHumanCollisionRoutine_cIntermediateLedgeSearchInfoList_opShl(mgr, &dc);
+    mgr = cHumanCollisionRoutine_cIntermediateLedgeSearchInfoList_opShl(mgr, &dd);
+    mgr = cHumanCollisionRoutine_cIntermediateLedgeSearchInfoList_opShl(mgr, &de);
+    mgr = cHumanCollisionRoutine_cIntermediateLedgeSearchInfoList_opShl(mgr, &df);
+    mgr = cHumanCollisionRoutine_cIntermediateLedgeSearchInfoList_opShl(mgr, &dg);
+    mgr = cHumanCollisionRoutine_cIntermediateLedgeSearchInfoList_opShl(mgr, &dh);
+    cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_ctor_eLedgeSubtype_cBitArrayR_cBitArrayR_cBitArrayR_etc(&tmp, di.kind, &di.masks[0], &di.masks[1], &di.masks[2], &di.masks[3], &di.cfg, di.descFlag);
+    cArray_FixedCapacity_cIntermediateLedgeSearchInfo_9_PushBackActual(mgr, &tmp);
+    cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_dtor(&tmp, -1);
+}
+#pragma pop
+static inline void merge_flush_func_001EA4F0(void) {} /* merge_units */
+#pragma pop /* merge_units */
+/* merge_units: end func_001EA4F0 */

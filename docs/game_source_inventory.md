@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Current verified game-source merges | 271 | 152 | 119 | 839 | 568 |
+| Current verified game-source merges | 271 | 152 | 119 | 817 | 546 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -11,7 +11,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 ## Verification
 
-The project went from 3,529 to 3,483 compilation units. The rebuilt US executable matches the retail file byte for byte. All 303 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
+The project went from 3,529 to 3,461 compilation units. The rebuilt US executable matches the retail file byte for byte. All 303 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
 
 ## Newly in one source file
 
@@ -21,7 +21,7 @@ The project went from 3,529 to 3,483 compilation units. The rebuilt US executabl
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 80 | 71 | 529 |
+| SFOGame | 80 | 71 | 507 |
 | SFOLib | 57 | 43 | 282 |
 | SFOLobby | 12 | 4 | 23 |
 | Legacy named game modules | 3 | 1 | 5 |
@@ -33,15 +33,15 @@ The project went from 3,529 to 3,483 compilation units. The rebuilt US executabl
 | 1 | 152 |
 | 2 | 32 |
 | 3 | 13 |
-| 4–5 | 31 |
-| 6–9 | 31 |
+| 4–5 | 32 |
+| 6–9 | 30 |
 | 10 or more | 12 |
 
 ## Still split
 
 | Game module | GitHub baseline | Current files |
 | --- | ---: | ---: |
-| `SFOGame/Source/human` | 55 | 55 |
+| `SFOGame/Source/human` | 55 | 37 |
 | `SFOGame/Source/game` | 28 | 25 |
 | `Libs/SFOLib/Source/scriptManager` | 20 | 20 |
 | `Libs/SFOLib/Source/ska` | 18 | 18 |
@@ -49,26 +49,25 @@ The project went from 3,529 to 3,483 compilation units. The rebuilt US executabl
 | `SFOGame/Source/AgentData` | 16 | 16 |
 | `SFOGame/Source/SpecFxDefs` | 16 | 16 |
 | `SFOGame/Source/GuiAgentCreate` | 14 | 14 |
-| `SFOGame/Source/humanIk` | 14 | 14 |
+| `SFOGame/Source/humanIk` | 14 | 13 |
 | `SFOGame/Source/scriptUtils` | 12 | 12 |
 | `SFOGame/Source/playerControls` | 11 | 11 |
 | `Libs/SFOLib/Source/collision` | 10 | 10 |
 | `Libs/SFOLib/Source/GenInfoObject` | 9 | 9 |
 | `Libs/SFOLib/Source/particle` | 9 | 9 |
 | `SFOGame/Source/GuiCommandCenter` | 9 | 9 |
-| `SFOGame/Source/humanCollision` | 9 | 9 |
 | `SFOGame/Source/npc` | 15 | 9 |
 | `Libs/SFOLib/Source/interface_model` | 8 | 8 |
 | `Libs/SFOLib/Source/man` | 8 | 8 |
 | `SFOGame/Source/GuiKeyboard` | 8 | 8 |
 | `SFOGame/Source/GuiStartMenu` | 8 | 8 |
 | `SFOGame/Source/hud` | 8 | 8 |
+| `SFOGame/Source/humanCollision` | 9 | 8 |
 | `SFOGame/Source/NIEvent` | 8 | 8 |
 | `SFOGame/Source/path` | 11 | 8 |
 | `Libs/SFOLib/Source/NPCInfoObject` | 7 | 7 |
 | `Libs/SFOLib/Source/texman` | 7 | 7 |
 | `Libs/SFOLib/Source/xlib` | 7 | 7 |
-| `SFOGame/Source/humanAnimData` | 7 | 7 |
 | `SFOGame/Source/tank` | 7 | 7 |
 | `SFOGame/Source/weapon` | 12 | 7 |
 | `Libs/SFOLib/Source/character` | 6 | 6 |
@@ -92,6 +91,7 @@ The project went from 3,529 to 3,483 compilation units. The rebuilt US executabl
 | `SFOGame/Source/GuiAgentLoad` | 5 | 5 |
 | `SFOGame/Source/GuiEquipmentSetup` | 5 | 5 |
 | `SFOGame/Source/hudTargets` | 5 | 5 |
+| `SFOGame/Source/humanAnimData` | 7 | 5 |
 | `SFOGame/Source/machine` | 5 | 5 |
 | `SFOGame/Source/Node` | 5 | 5 |
 | `SFOGame/Source/targetManager` | 5 | 5 |
@@ -1066,45 +1066,27 @@ The project went from 3,529 to 3,483 compilation units. The rebuilt US executabl
 
 - `src/main/human/func_00184AF0.c`
 - `src/SFOGame/Source/human.c`
-- `src/SFOGame/Source/human_3.c`
-- `src/SFOGame/Source/human_15.c`
-- `src/SFOGame/Source/human_4.c`
+- `src/SFOGame/Source/human_2.c`
 - `src/SFOGame/Source/human_22.c`
 - `src/SFOGame/Source/human_23.c`
 - `src/SFOGame/Source/human_6.c`
 - `src/SFOGame/Source/human_28.c`
-- `src/SFOGame/Source/human_12.c`
-- `src/SFOGame/Source/human_31.c`
-- `src/SFOGame/Source/human_10.c`
-- `src/SFOGame/Source/human_2.c`
-- `src/SFOGame/Source/human_11.c`
+- `src/SFOGame/Source/human_3.c`
 - `src/SFOGame/Source/human_7.c`
-- `src/SFOGame/Source/human_30.c`
-- `src/SFOGame/Source/human_13.c`
-- `src/SFOGame/Source/human_14.c`
+- `src/SFOGame/Source/human_4.c`
 - `src/SFOGame/Source/human_8.c`
 - `src/SFOGame/Source/human_18.c`
 - `src/SFOGame/Source/human_17.c`
-- `src/SFOGame/Source/human_20.c`
-- `src/SFOGame/Source/human_21.c`
-- `src/SFOGame/Source/human_62.c`
-- `src/SFOGame/Source/human_16.c`
-- `src/SFOGame/Source/human_19.c`
-- `src/SFOGame/Source/human_80.c`
 - `src/SFOGame/Source/human_5.c`
-- `src/SFOGame/Source/human_25.c`
-- `src/SFOGame/Source/human_93.c`
+- `src/SFOGame/Source/human_19.c`
+- `src/SFOGame/Source/human_10.c`
+- `src/SFOGame/Source/human_11.c`
 - `src/SFOGame/Source/human_26.c`
-- `src/SFOGame/Source/human_29.c`
-- `src/SFOGame/Source/human_33.c`
-- `src/SFOGame/Source/human_34.c`
-- `src/SFOGame/Source/human_111.c`
-- `src/SFOGame/Source/human_35.c`
+- `src/SFOGame/Source/human_12.c`
+- `src/SFOGame/Source/human_13.c`
 - `src/SFOGame/Source/human_9.c`
-- `src/SFOGame/Source/human_37.c`
-- `src/SFOGame/Source/human_120.c`
-- `src/SFOGame/Source/human_24.c`
-- `src/SFOGame/Source/human_27.c`
+- `src/SFOGame/Source/human_14.c`
+- `src/SFOGame/Source/human_15.c`
 - `src/SFOGame/Source/human_130.c`
 - `src/SFOGame/Source/human_46.c`
 - `src/SFOGame/Source/human_136.c`
@@ -1123,8 +1105,6 @@ The project went from 3,529 to 3,483 compilation units. The rebuilt US executabl
 ### SFOGame/Source/humanAnimData
 
 - `src/SFOGame/Source/humanAnimData.c`
-- `src/SFOGame/Source/humanAnimData_4.c`
-- `src/SFOGame/Source/humanAnimData_50.c`
 - `src/SFOGame/Source/humanAnimData_2.c`
 - `src/SFOGame/Source/humanAnimData_63.c`
 - `src/SFOGame/Source/humanAnimData_5.c`
@@ -1135,8 +1115,7 @@ The project went from 3,529 to 3,483 compilation units. The rebuilt US executabl
 - `src/SFOGame/Source/humanCollision.c`
 - `src/SFOGame/Source/humanCollision_7.c`
 - `src/SFOGame/Source/humanCollision_4.c`
-- `src/SFOGame/Source/humanCollision_6.c`
-- `src/SFOGame/Source/humanCollision_22.c`
+- `src/SFOGame/Source/humanCollision_5.c`
 - `src/SFOGame/Source/humanCollision_3.c`
 - `src/SFOGame/Source/humanCollision_9.c`
 - `src/SFOGame/Source/humanCollision_2.c`
@@ -1154,8 +1133,7 @@ The project went from 3,529 to 3,483 compilation units. The rebuilt US executabl
 - `src/SFOGame/Source/humanIk/func_001D5730.c`
 - `src/SFOGame/Source/humanIk_12.c`
 - `src/SFOGame/Source/humanIk_9.c`
-- `src/SFOGame/Source/humanIk_23.c`
-- `src/SFOGame/Source/humanIk_10.c`
+- `src/SFOGame/Source/humanIk_8.c`
 - `src/SFOGame/Source/humanIk_3.c`
 - `src/main/humanIk/humanIk.c`
 

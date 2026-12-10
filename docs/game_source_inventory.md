@@ -3,7 +3,7 @@
 | Source map | Named game modules | One file | Still split | Active game C files | Additional joins to reach one per module |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Previous verified batch `c13a92f8` | 271 | 139 | 132 | 885 | 614 |
-| Current verified game-source merges | 271 | 152 | 119 | 842 | 571 |
+| Current verified game-source merges | 271 | 152 | 119 | 839 | 568 |
 
 Counts use active C entries in `config/splat.yaml`. Game code includes SFOGame, SFOLib, SFOLobby, and named game fragments in legacy directories. A legacy folder joins the recovered module when its name identifies a unique game source path. Each row below uses the complete module name. One file means one attributed, active C compilation unit. Original file completeness can change when additional anonymous code is identified.
 
@@ -11,7 +11,7 @@ The current map also has **203** separate static-initializer stubs and **519** u
 
 ## Verification
 
-The project went from 3,529 to 3,486 compilation units. The rebuilt US executable matches the retail file byte for byte. All 303 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
+The project went from 3,529 to 3,483 compilation units. The rebuilt US executable matches the retail file byte for byte. All 303 tests passed. PAL retained 485 region-specific function matches and Korean retained 734 region-specific function matches. All 287,379 matched PAL data bytes and 285,615 matched Korean data bytes retain their original address pairs.
 
 ## Newly in one source file
 
@@ -21,7 +21,7 @@ The project went from 3,529 to 3,486 compilation units. The rebuilt US executabl
 
 | Area | In one file | Still split | Active C files |
 | --- | ---: | ---: | ---: |
-| SFOGame | 80 | 71 | 532 |
+| SFOGame | 80 | 71 | 529 |
 | SFOLib | 57 | 43 | 282 |
 | SFOLobby | 12 | 4 | 23 |
 | Legacy named game modules | 3 | 1 | 5 |
@@ -33,8 +33,8 @@ The project went from 3,529 to 3,486 compilation units. The rebuilt US executabl
 | 1 | 152 |
 | 2 | 32 |
 | 3 | 13 |
-| 4–5 | 30 |
-| 6–9 | 32 |
+| 4–5 | 31 |
+| 6–9 | 31 |
 | 10 or more | 12 |
 
 ## Still split
@@ -84,12 +84,10 @@ The project went from 3,529 to 3,486 compilation units. The rebuilt US executabl
 | `SFOGame/Source/GuiMissionList` | 6 | 6 |
 | `SFOGame/Source/hotbox` | 7 | 6 |
 | `SFOGame/Source/Loader` | 6 | 6 |
-| `SFOGame/Source/map` | 6 | 6 |
 | `Libs/SFOLib/Source/guiArrayWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/guiMLTextWidget` | 5 | 5 |
 | `Libs/SFOLib/Source/NetObj` | 5 | 5 |
 | `SFOGame/Source/ai` | 5 | 5 |
-| `SFOGame/Source/backpack` | 5 | 5 |
 | `SFOGame/Source/gameSound` | 5 | 5 |
 | `SFOGame/Source/GuiAgentLoad` | 5 | 5 |
 | `SFOGame/Source/GuiEquipmentSetup` | 5 | 5 |
@@ -108,11 +106,13 @@ The project went from 3,529 to 3,486 compilation units. The rebuilt US executabl
 | `Libs/SFOLib/Source/scriptBase` | 4 | 4 |
 | `Libs/SFOLib/Source/text` | 4 | 4 |
 | `Libs/SFOLobby/SFOLobby/SFOLobby_Callback` | 4 | 4 |
+| `SFOGame/Source/backpack` | 5 | 4 |
 | `SFOGame/Source/GuiEndGameAwards` | 4 | 4 |
 | `SFOGame/Source/GuiMissionLobbyScreen` | 4 | 4 |
 | `SFOGame/Source/GuiOnlineConnect` | 4 | 4 |
 | `SFOGame/Source/GuiSubTitleDisplay` | 4 | 4 |
 | `SFOGame/Source/inventory` | 4 | 4 |
+| `SFOGame/Source/map` | 6 | 4 |
 | `SFOGame/Source/NetNPC` | 4 | 4 |
 | `SFOGame/Source/player` | 4 | 4 |
 | `Libs/SFOLib/Source/dmaman` | 3 | 3 |
@@ -733,7 +733,6 @@ The project went from 3,529 to 3,486 compilation units. The rebuilt US executabl
 
 - `src/SFOGame/Source/backpack.c`
 - `src/SFOGame/Source/backpack_2.c`
-- `src/SFOGame/Source/backpack_3.c`
 - `src/SFOGame/Source/backpack_4.c`
 - `src/main/backpack/func_00258CF0.c`
 
@@ -1190,8 +1189,6 @@ The project went from 3,529 to 3,486 compilation units. The rebuilt US executabl
 - `src/SFOGame/Source/map_2.c`
 - `src/SFOGame/Source/map_3.c`
 - `src/SFOGame/Source/map_4.c`
-- `src/SFOGame/Source/map_8.c`
-- `src/SFOGame/Source/map_10.c`
 
 ### SFOGame/Source/netBackpackMsg
 

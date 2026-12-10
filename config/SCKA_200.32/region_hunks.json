@@ -170324,8 +170324,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/backpack_3.c",
-  "line": 440,
+  "file": "src/SFOGame/Source/backpack_2.c",
+  "line": 572,
   "before": [
    "    nGobjManager_RemoveGOBJ(self);",
    "    {",
@@ -170358,8 +170358,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/backpack_3.c",
-  "line": 444,
+  "file": "src/SFOGame/Source/backpack_2.c",
+  "line": 576,
   "before": [
    "        int last = v->count - 1;",
    "        int fill;",
@@ -271816,8 +271816,8 @@
   "after_new": []
  },
  {
-  "file": "src/SFOGame/Source/map_4.c",
-  "line": 370,
+  "file": "src/SFOGame/Source/map_3.c",
+  "line": 920,
   "before": [
    "void* Gui_Canvas(void);",
    "void GuiWidget_SendMessage(void* a, void* b, int c, int d, int e);",
@@ -271850,8 +271850,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_4.c",
-  "line": 391,
+  "file": "src/SFOGame/Source/map_3.c",
+  "line": 941,
   "before": [
    "    cInfoBar_ClearPriorityMessages(cam->x100, 2, 1);",
    "    if (D_004FF060) {",
@@ -271884,8 +271884,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_8.c",
-  "line": 83,
+  "file": "src/SFOGame/Source/map_4.c",
+  "line": 94,
   "before": [
    "void cMap_UpdateModelPerspective(float t, Self26DBC0* self);",
    "void cMap_AddCallouts(Self26DBC0* self);",
@@ -271918,8 +271918,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_8.c",
-  "line": 102,
+  "file": "src/SFOGame/Source/map_4.c",
+  "line": 113,
   "before": [
    "    cInterfaceElement_SetFilterColor(h, D_004FF0B0);",
    "    hd = g_LocalPlayer;",
@@ -271952,8 +271952,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_8.c",
-  "line": 133,
+  "file": "src/SFOGame/Source/map_4.c",
+  "line": 144,
   "before": [
    "    cInfoBar_SetMinPriority(c->x100, 2);",
    "    cMap_ObjectiveSelected(self);",
@@ -271971,23 +271971,23 @@
   "after": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef cMemMan_Deallocate /* merge_units */",
+   "#undef D_004FFD70 /* merge_units */",
+   "#undef D_004FFD68 /* merge_units */",
    "static inline void merge_flush_func_0026DBC0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0026DBC0 */"
+   "#pragma pop /* merge_units */"
   ],
   "after_new": [
    "}",
    "/* merge_units: generate this block's code under its own pragmas */",
-   "#undef cMemMan_Deallocate /* merge_units */",
+   "#undef D_004FFD70 /* merge_units */",
+   "#undef D_004FFD68 /* merge_units */",
    "static inline void merge_flush_func_0026DBC0(void) {} /* merge_units */",
-   "#pragma pop /* merge_units */",
-   "/* merge_units: end func_0026DBC0 */"
+   "#pragma pop /* merge_units */"
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_8.c",
-  "line": 180,
+  "file": "src/SFOGame/Source/map_4.c",
+  "line": 193,
   "before": [
    "    if (self) {",
    "        self->vtbl = D_004DCBB0;",
@@ -272020,8 +272020,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_8.c",
-  "line": 188,
+  "file": "src/SFOGame/Source/map_4.c",
+  "line": 201,
   "before": [
    "        {",
    "            int i;",
@@ -272054,8 +272054,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_8.c",
-  "line": 387,
+  "file": "src/SFOGame/Source/map_4.c",
+  "line": 421,
   "before": [
    "float Libc_Atanf(float x);",
    "void cMap_ResetCamera(cMap* m);",
@@ -272088,8 +272088,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_8.c",
-  "line": 449,
+  "file": "src/SFOGame/Source/map_4.c",
+  "line": 483,
   "before": [
    "        if (strcmp(ext, D_004A88A8) == 0) {",
    "            cFileMan_EncodeFilename_charP_cHogFileR_bool(&vumFile, blockName, &vumHog, 0);",
@@ -272122,8 +272122,8 @@
   ]
  },
  {
-  "file": "src/SFOGame/Source/map_8.c",
-  "line": 503,
+  "file": "src/SFOGame/Source/map_4.c",
+  "line": 537,
   "before": [
    "        D_0048B2A8 = m;",
    "    }",
@@ -272143,16 +272143,16 @@
    "    cFileMan_dtor(&vumFile, -1);",
    "    return self;",
    "}",
-   "#undef D_004FFD70 /* merge_units */",
-   "#undef D_004FFD68 /* merge_units */"
+   "#undef std_vector_cVUM_GOBJPtr_ctor /* merge_units */",
+   "#undef D_004FFD70 /* merge_units */"
   ],
   "after_new": [
    "    cFileMan_dtor(&texFile, -1);",
    "    cFileMan_dtor(&vumFile, -1);",
    "    return self;",
    "}",
-   "#undef D_004FFD70 /* merge_units */",
-   "#undef D_004FFD68 /* merge_units */"
+   "#undef std_vector_cVUM_GOBJPtr_ctor /* merge_units */",
+   "#undef D_004FFD70 /* merge_units */"
   ]
  },
  {
